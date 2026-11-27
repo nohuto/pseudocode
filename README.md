@@ -26,3 +26,7 @@ Created using [Winbindex](https://winbindex.m417z.com/), PDBs (and [PHNT types](
 | `24H2` | Windows 11 24H2 | `26100` |
 | `25H2` | Windows 11 25H2 | `26200` |
 | `26H1` | Windows 11 26H1 | `28000` |
+
+## Rights
+
+Windows and every binary listed here belong to Microsoft, this repo holds no binaries, symbol files or MS source code. If you hold rights to this content and want something removed, [open an issue](https://github.com/nohuto/decompiled-pseudocode/issues) and I'll remove it.
