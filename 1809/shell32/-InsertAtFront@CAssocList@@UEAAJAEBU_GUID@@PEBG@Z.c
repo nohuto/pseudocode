@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?InsertAtFront@CAssocList@@UEAAJAEBU_GUID@@PEBG@Z @ 0x180202010
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$CComPtr@UIShellItem@@@ATL@@QEAA@XZ @ 0x1800021DC (--1-$CComPtr@UIShellItem@@@ATL@@QEAA@XZ.c)
+ *     ?AssocElemCreateForClass@@YAJAEBU_GUID@@PEBG0PEAPEAX@Z @ 0x1800B6BE8 (-AssocElemCreateForClass@@YAJAEBU_GUID@@PEBG0PEAPEAX@Z.c)
+ *     __security_check_cookie @ 0x18010DC90 (__security_check_cookie.c)
+ *     ??$_InsertAt@AEBV?$CComPtr@UIAssociationElement@@@ATL@@@?$CTSimpleArray@V?$CComPtr@UIAssociationElement@@@ATL@@$0PPPPPPPO@V?$CTPolicyLocalMem@V?$CComPtr@UIAssociationElement@@@ATL@@@@V?$CSimpleArrayStandardCompareHelper@V?$CComPtr@UIAssociationElement@@@ATL@@@@V?$CSimpleArrayStandardMergeHelper@V?$CComPtr@UIAssociationElement@@@ATL@@@@@@QEAAJAEBV?$CComPtr@UIAssociationElement@@@ATL@@_K@Z @ 0x180201DA0 (--$_InsertAt@AEBV-$CComPtr@UIAssociationElement@@@ATL@@@-$CTSimpleArray@V-$CComPtr@UIAssociation.c)
+ */
+
+__int64 __fastcall CAssocList::InsertAtFront(CAssocList *this, struct _GUID *a2, const unsigned __int16 *a3)
+{
+  int v4; // ebx
+  void *v6; // [rsp+20h] [rbp-18h] BYREF
+
+  v6 = 0LL;
+  v4 = AssocElemCreateForClass(a2, a3, &GUID_d8f6ad5b_b44f_4bcc_88fd_eb3473db7502, &v6);
+  if ( v4 >= 0 )
+    v4 = CTSimpleArray<ATL::CComPtr<IAssociationElement>,4294967294,CTPolicyLocalMem<ATL::CComPtr<IAssociationElement>>,CSimpleArrayStandardCompareHelper<ATL::CComPtr<IAssociationElement>>,CSimpleArrayStandardMergeHelper<ATL::CComPtr<IAssociationElement>>>::_InsertAt<ATL::CComPtr<IAssociationElement> const &>(
+           (_QWORD *)this + 3,
+           (__int64 *)&v6);
+  ATL::CComPtr<IShellItem>::~CComPtr<IShellItem>((__int64 *)&v6);
+  return (unsigned int)v4;
+}

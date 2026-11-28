@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CAppInstanceView::OnHostedApplicationTerminated_::_1_::dtor$2 @ 0x1802E876F
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CAppInstanceView::OnHostedApplicationTerminated_::_1_::dtor_2(__int64 a1, __int64 a2)
+{
+  Microsoft::WRL::ComPtr<IComponentUIEventHandler>::~ComPtr<IComponentUIEventHandler>((__int64 *)(a2 + 40));
+}

@@ -1,0 +1,124 @@
+/*
+ * XREFs of ?_CreateDesktopView@CDesktopBrowser@@IEAAJXZ @ 0x1800D4BB8
+ * Callers:
+ *     ?_OnCreate@CDesktopBrowser@@IEAAJPEBUtagCREATESTRUCTW@@@Z @ 0x1800D48BC (-_OnCreate@CDesktopBrowser@@IEAAJPEBUtagCREATESTRUCTW@@@Z.c)
+ * Callees:
+ *     SHBindToObject @ 0x1800934F0 (SHBindToObject.c)
+ *     SHRestricted @ 0x1800AA6C0 (SHRestricted.c)
+ *     SHGetSetSettings @ 0x1800AAC40 (SHGetSetSettings.c)
+ *     ?_ActivateView@CDesktopBrowser@@IEAAJXZ @ 0x1800D4F38 (-_ActivateView@CDesktopBrowser@@IEAAJXZ.c)
+ *     __security_check_cookie @ 0x1800EF190 (__security_check_cookie.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x180169100 (_guard_xfg_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CDesktopBrowser::_CreateDesktopView(CDesktopBrowser *this)
+{
+  HRESULT v2; // ebx
+  unsigned int *v3; // rsi
+  unsigned int v4; // edx
+  DWORD v5; // eax
+  unsigned int v6; // ecx
+  unsigned int v7; // ecx
+  _QWORD *v8; // r14
+  HWND v9; // rcx
+  LPITEMIDLIST ppidl; // [rsp+60h] [rbp-A0h] BYREF
+  IPropertyBag *propBag; // [rsp+68h] [rbp-98h] BYREF
+  __int64 v13; // [rsp+70h] [rbp-90h] BYREF
+  void *ppv; // [rsp+78h] [rbp-88h] BYREF
+  tagRECT Rect; // [rsp+80h] [rbp-80h] BYREF
+  struct $D321FDA48A4D82B6F6ABB6499405B63E v16; // [rsp+90h] [rbp-70h] BYREF
+  WCHAR Buffer[264]; // [rsp+B0h] [rbp-50h] BYREF
+
+  v2 = SHGetKnownFolderIDList(&FOLDERID_Desktop, 0x4000u, 0LL, &ppidl);
+  if ( v2 < 0 )
+  {
+    LoadStringW(g_hinst, 0x765Fu, Buffer, 260);
+    MessageBoxW(0LL, Buffer, 0LL, 0x10u);
+  }
+  else
+  {
+    *((_DWORD *)this + 71) = -1;
+    if ( GetSystemMetrics(67)
+      || SHGetViewStatePropertyBag(
+           ppidl,
+           L"Desktop",
+           0x25u,
+           &GUID_55272a00_42cb_11ce_8135_00aa004bb851,
+           (void **)&propBag) < 0 )
+    {
+      v3 = (unsigned int *)((char *)this + 260);
+      *((_DWORD *)this + 65) = 548;
+    }
+    else
+    {
+      v3 = (unsigned int *)((char *)this + 260);
+      if ( PSPropertyBag_ReadDWORD(propBag, L"FFlags", (DWORD *)this + 65) < 0 )
+        *v3 = 548;
+      ((void (__fastcall *)(IPropertyBag *))propBag->lpVtbl->Release)(propBag);
+    }
+    memset(&v16, 0, sizeof(v16));
+    SHGetSetSettings(&v16, 0x4000u, 0);
+    v4 = *v3 | 0x1000;
+    if ( (*(_WORD *)&v16 & 0x1000) == 0 )
+      v4 = *v3 & 0xFFFFEFFF;
+    *v3 = v4;
+    v5 = SHRestricted(REST_NODESKTOP);
+    v6 = *v3;
+    if ( v5 )
+      v7 = v6 | 0x80000;
+    else
+      v7 = v6 & 0xFFF7FFFF;
+    *v3 = v7;
+    v2 = SHBindToObject(0LL, ppidl, 0LL, &GUID_000214e6_0000_0000_c000_000000000046, &ppv);
+    if ( v2 >= 0 )
+    {
+      v8 = (_QWORD *)((char *)this + 160);
+      v2 = (*(__int64 (__fastcall **)(void *, _QWORD, GUID *, char *))(*(_QWORD *)ppv + 64LL))(
+             ppv,
+             *((_QWORD *)this + 18),
+             &GUID_000214e3_0000_0000_c000_000000000046,
+             (char *)this + 160);
+      if ( v2 >= 0 )
+      {
+        v9 = (HWND)*((_QWORD *)this + 18);
+        Rect = 0LL;
+        GetClientRect(v9, &Rect);
+        v2 = (**(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))*v8)(
+               *v8,
+               &GUID_ec39fa88_f8af_41c5_8421_38bed28f4673,
+               &v13);
+        if ( v2 >= 0 )
+        {
+          v2 = (*(__int64 (__fastcall **)(__int64, CDesktopBrowser *, _QWORD, __int64, int, unsigned int, _DWORD, _QWORD, tagRECT *, char *))(*(_QWORD *)v13 + 160LL))(
+                 v13,
+                 this,
+                 0LL,
+                 14LL,
+                 -1,
+                 *v3,
+                 *((_DWORD *)this + 64),
+                 0LL,
+                 &Rect,
+                 (char *)this + 152);
+          if ( v2 >= 0 )
+          {
+            v2 = (*(__int64 (__fastcall **)(_QWORD, __int64))(*(_QWORD *)*v8 + 56LL))(*v8, 3LL);
+            if ( v2 >= 0 )
+            {
+              v2 = CDesktopBrowser::_ActivateView(this);
+              if ( v2 >= 0 )
+                (**(void (__fastcall ***)(_QWORD, GUID *, char *))*v8)(
+                  *v8,
+                  &GUID_00000122_0000_0000_c000_000000000046,
+                  (char *)this + 184);
+            }
+          }
+          (*(void (__fastcall **)(__int64))(*(_QWORD *)v13 + 16LL))(v13);
+        }
+      }
+      (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);
+    }
+    CoTaskMemFree(ppidl);
+  }
+  return (unsigned int)v2;
+}

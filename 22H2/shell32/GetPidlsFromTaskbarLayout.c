@@ -1,0 +1,472 @@
+/*
+ * XREFs of GetPidlsFromTaskbarLayout @ 0x1800C3C28
+ * Callers:
+ *     ?ApplyInPlaceTaskbarLayout@CPinnedList@@UEAAJW4TaskbarLayoutType@@@Z @ 0x1800C3680 (-ApplyInPlaceTaskbarLayout@CPinnedList@@UEAAJW4TaskbarLayoutType@@@Z.c)
+ *     ?ApplyPrependDefaultTaskbarLayout@CPinnedList@@UEAAJXZ @ 0x1801346E0 (-ApplyPrependDefaultTaskbarLayout@CPinnedList@@UEAAJXZ.c)
+ *     ?ApplyReorderTaskbarLayout@CPinnedList@@UEAAJW4TaskbarLayoutType@@H@Z @ 0x180493180 (-ApplyReorderTaskbarLayout@CPinnedList@@UEAAJW4TaskbarLayoutType@@H@Z.c)
+ * Callees:
+ *     ?GetTaskbarPinnableItem@TaskbarPinHelper@@YAJPEAUIShellItem@@PEAPEAU2@@Z @ 0x18000C998 (-GetTaskbarPinnableItem@TaskbarPinHelper@@YAJPEAUIShellItem@@PEAPEAU2@@Z.c)
+ *     ?IsBrowserReplacementFeaturePresent@@YA_NXZ @ 0x180012D40 (-IsBrowserReplacementFeaturePresent@@YA_NXZ.c)
+ *     ?InternalRelease@?$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ @ 0x1800204EC (-InternalRelease@-$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ?InternalRelease@?$ComPtr@UIAssociationElement@@@WRL@Microsoft@@IEAAKXZ @ 0x180021000 (-InternalRelease@-$ComPtr@UIAssociationElement@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ?InternalAddRef@?$ComPtr@UIInspectable@@@WRL@Microsoft@@IEBAXXZ @ 0x180024F74 (-InternalAddRef@-$ComPtr@UIInspectable@@@WRL@Microsoft@@IEBAXXZ.c)
+ *     SHCreateItemFromParsingName @ 0x180070200 (SHCreateItemFromParsingName.c)
+ *     SHGetIDListFromObject @ 0x18007D270 (SHGetIDListFromObject.c)
+ *     SHCreateItemInKnownFolder @ 0x18007E760 (SHCreateItemInKnownFolder.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180096B30 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     __security_check_cookie @ 0x180113DD0 (__security_check_cookie.c)
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1801215C4 (-_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ??1?$ComPtr@UIApplicationAssociationRegistration@@@WRL@Microsoft@@QEAA@XZ @ 0x180121E60 (--1-$ComPtr@UIApplicationAssociationRegistration@@@WRL@Microsoft@@QEAA@XZ.c)
+ *     ?c_str@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEBAPEBGXZ @ 0x180122668 (-c_str@-$basic_string@GU-$char_traits@G@std@@V-$allocator@G@2@@std@@QEBAPEBGXZ.c)
+ *     ??$?6GU?$char_traits@G@std@@@std@@YAAEAV?$basic_ostream@GU?$char_traits@G@std@@@0@AEAV10@PEBG@Z @ 0x180133B00 (--$-6GU-$char_traits@G@std@@@std@@YAAEAV-$basic_ostream@GU-$char_traits@G@std@@@0@AEAV10@PEBG@Z.c)
+ *     ??$?9H$0A@@std@@YA_NAEBV?$fpos@U_Mbstatet@@@0@H@Z @ 0x180133D6C (--$-9H$0A@@std@@YA_NAEBV-$fpos@U_Mbstatet@@@0@H@Z.c)
+ *     ??$FailureEvent@W4FailureCases@ProgrammableTaskbarTelemetry@@@ProgrammableTaskbarTelemetryProvider@ProgrammableTaskbarTelemetry@@SAX$$QEAW4FailureCases@1@@Z @ 0x180133D80 (--$FailureEvent@W4FailureCases@ProgrammableTaskbarTelemetry@@@ProgrammableTaskbarTelemetryProvid.c)
+ *     ??$PinningEvent@W4PinningEventType@ProgrammableTaskbarTelemetry@@AEAIPEBG@ProgrammableTaskbarTelemetryProvider@ProgrammableTaskbarTelemetry@@SAX$$QEAW4PinningEventType@1@AEAI$$QEAPEBG@Z @ 0x180133E10 (--$PinningEvent@W4PinningEventType@ProgrammableTaskbarTelemetry@@AEAIPEBG@ProgrammableTaskbarTel.c)
+ *     ??0?$basic_ostringstream@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAA@H@Z @ 0x180133FA4 (--0-$basic_ostringstream@GU-$char_traits@G@std@@V-$allocator@G@2@@std@@QEAA@H@Z.c)
+ *     ??6?$basic_ostream@GU?$char_traits@G@std@@@std@@QEAAAEAV01@G@Z @ 0x1801343E4 (--6-$basic_ostream@GU-$char_traits@G@std@@@std@@QEAAAEAV01@G@Z.c)
+ *     ??_D?$basic_ostringstream@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAAXXZ @ 0x180134624 (--_D-$basic_ostringstream@GU-$char_traits@G@std@@V-$allocator@G@2@@std@@QEAAXXZ.c)
+ *     ?CensorAppID@LoggingUtil@@YAPEBGPEBG@Z @ 0x1801349EC (-CensorAppID@LoggingUtil@@YAPEBGPEBG@Z.c)
+ *     ?LegacyBrowserUpgrade@TaskbarFlexibleLayoutTelemetry@@SAXXZ @ 0x180135174 (-LegacyBrowserUpgrade@TaskbarFlexibleLayoutTelemetry@@SAXXZ.c)
+ *     ?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_ProgrammableTaskbarDefaultPins@@@details@wil@@QEAA_NXZ @ 0x180135C70 (-__private_IsEnabled@-$FeatureImpl@U__WilFeatureTraits_Feature_ProgrammableTaskbarDefaultPins@@@.c)
+ *     ?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_ReplaceLegacyBrowserForGroupPolicyAndOEMTaskbarLayouts@@@details@wil@@QEAA_NXZ @ 0x180135CAC (-__private_IsEnabled@-$FeatureImpl@U__WilFeatureTraits_Feature_ReplaceLegacyBrowserForGroupPolic.c)
+ *     ?str@?$basic_ostringstream@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEBA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@XZ @ 0x1801363CC (-str@-$basic_ostringstream@GU-$char_traits@G@std@@V-$allocator@G@2@@std@@QEBA-AV-$basic_string@G.c)
+ *     _guard_dispatch_icall_nop @ 0x180151490 (_guard_dispatch_icall_nop.c)
+ *     ??1last_error_context@wil@@QEAA@XZ @ 0x1801DAFDC (--1last_error_context@wil@@QEAA@XZ.c)
+ *     ?_EnsureCapacity@?$CTSimpleArray@PEAU_ITEMIDLIST_ABSOLUTE@@$0PPPPPPPO@V?$CTPolicyCoTaskMem@PEAU_ITEMIDLIST_ABSOLUTE@@@@V?$CSimpleArrayStandardCompareHelper@PEAU_ITEMIDLIST_ABSOLUTE@@@@V?$CSimpleArrayStandardMergeHelper@PEAU_ITEMIDLIST_ABSOLUTE@@@@@@QEAAJ_K0@Z @ 0x1801E2564 (-_EnsureCapacity@-$CTSimpleArray@PEAU_ITEMIDLIST_ABSOLUTE@@$0PPPPPPPO@V-$CTPolicyCoTaskMem@PEAU_.c)
+ *     ??$IID_PPV_ARGS_Helper@V?$ComPtr@UIShellItem@@@WRL@Microsoft@@@@YAPEAPEAXV?$ComPtrRef@V?$ComPtr@UIShellItem@@@WRL@Microsoft@@@Details@WRL@Microsoft@@@Z @ 0x1802037B4 (--$IID_PPV_ARGS_Helper@V-$ComPtr@UIShellItem@@@WRL@Microsoft@@@@YAPEAPEAXV-$ComPtrRef@V-$ComPtr@.c)
+ *     ?_Log_GetLastError@in1diag3@details@wil@@YAXPEAXIPEBD@Z @ 0x18021E9F4 (-_Log_GetLastError@in1diag3@details@wil@@YAXPEAXIPEBD@Z.c)
+ *     ??1?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAA@XZ @ 0x1802300A0 (--1-$basic_string@GU-$char_traits@G@std@@V-$allocator@G@2@@std@@QEAA@XZ.c)
+ *     ??0?$ObjectArrayAdapterImpl@UITaskbarLayoutItem@@V?$ComPtr@UITaskbarLayoutItem@@@WRL@Microsoft@@@details@@QEAA@PEAUIObjectArray@@@Z @ 0x180492DAC (--0-$ObjectArrayAdapterImpl@UITaskbarLayoutItem@@V-$ComPtr@UITaskbarLayoutItem@@@WRL@Microsoft@@.c)
+ *     ??0Iterator@?$ObjectArrayAdapterImpl@UITaskbarLayoutItem@@V?$ComPtr@UITaskbarLayoutItem@@@WRL@Microsoft@@@details@@QEAA@QEAV12@I@Z @ 0x180492E30 (--0Iterator@-$ObjectArrayAdapterImpl@UITaskbarLayoutItem@@V-$ComPtr@UITaskbarLayoutItem@@@WRL@Mi.c)
+ *     ?GetCurrentObject@Iterator@?$ObjectArrayAdapterImpl@UITaskbarLayoutItem@@V?$ComPtr@UITaskbarLayoutItem@@@WRL@Microsoft@@@details@@AEAAXXZ @ 0x1804950AC (-GetCurrentObject@Iterator@-$ObjectArrayAdapterImpl@UITaskbarLayoutItem@@V-$ComPtr@UITaskbarLayo.c)
+ *     ?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_OEMWebsitePinning@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z @ 0x180498AF0 (-ReportUsage@-$FeatureImpl@U__WilFeatureTraits_Feature_OEMWebsitePinning@@@details@wil@@QEAAX_NW.c)
+ *     SetPinSourceForPinnedItem @ 0x180499338 (SetPinSourceForPinnedItem.c)
+ *     ?ParseAppUserModelId@@YAJPEBGPEAPEAG1@Z @ 0x1805779D8 (-ParseAppUserModelId@@YAJPEBGPEAPEAG1@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=11
+__int64 __fastcall GetPidlsFromTaskbarLayout(unsigned int a1, _QWORD *a2, _DWORD *a3, _DWORD *a4)
+{
+  _DWORD *v5; // r14
+  HRESULT v8; // eax
+  unsigned int v9; // ebx
+  __int64 result; // rax
+  int v11; // eax
+  unsigned int v12; // ebx
+  const char *v13; // r9
+  int v14; // eax
+  LPVOID v15; // rbx
+  __int64 (__fastcall *v16)(LPVOID, _QWORD, __int64 *); // rdi
+  int v17; // eax
+  unsigned int v18; // ebx
+  __int64 v19; // rax
+  __int64 v20; // rbx
+  __int64 v21; // rax
+  int v22; // eax
+  HSTRING v23; // rdi
+  const unsigned __int16 *v24; // rdi
+  HRESULT v25; // eax
+  __int64 v26; // rdx
+  wil::details::in1diag3 *v27; // rcx
+  __int64 v28; // rdx
+  void **v29; // rax
+  void **v30; // rax
+  __int64 v31; // rax
+  const unsigned __int16 *v32; // rdx
+  const unsigned __int16 *v33; // rax
+  int (__fastcall *v34)(__int64, HSTRING *); // r14
+  const WCHAR *v35; // rdi
+  __int64 v36; // rax
+  const unsigned __int16 *v37; // rdx
+  const unsigned __int16 *v38; // rax
+  void **v39; // rax
+  HRESULT v40; // eax
+  struct IShellItem **v41; // r8
+  int (__fastcall *v42)(__int64, HSTRING *); // r14
+  HSTRING v43; // rdi
+  const WCHAR *StringRawBuffer; // rdi
+  __int64 v45; // rax
+  const unsigned __int16 *v46; // rdx
+  const unsigned __int16 *v47; // rax
+  const char *v48; // r9
+  void **v49; // rax
+  HRESULT v50; // eax
+  const char *v51; // r9
+  __int64 v52; // rdx
+  int v53; // eax
+  LPITEMIDLIST *v54; // rdx
+  int ppv; // [rsp+20h] [rbp-438h]
+  __int64 v56; // [rsp+30h] [rbp-428h] BYREF
+  _BYTE v57[4]; // [rsp+38h] [rbp-420h] BYREF
+  DWORD LastError; // [rsp+3Ch] [rbp-41Ch]
+  _BYTE v59[4]; // [rsp+40h] [rbp-418h] BYREF
+  DWORD v60; // [rsp+44h] [rbp-414h]
+  _DWORD *v61; // [rsp+48h] [rbp-410h]
+  _BYTE v62[32]; // [rsp+50h] [rbp-408h] BYREF
+  LPITEMIDLIST ppidl; // [rsp+70h] [rbp-3E8h] BYREF
+  unsigned int v64; // [rsp+78h] [rbp-3E0h] BYREF
+  IUnknown *punk; // [rsp+80h] [rbp-3D8h] BYREF
+  HSTRING string; // [rsp+88h] [rbp-3D0h] BYREF
+  LPVOID v67; // [rsp+90h] [rbp-3C8h] BYREF
+  int v68; // [rsp+98h] [rbp-3C0h] BYREF
+  int v69; // [rsp+9Ch] [rbp-3BCh]
+  __int64 v70; // [rsp+A0h] [rbp-3B8h] BYREF
+  HSTRING v71; // [rsp+A8h] [rbp-3B0h] BYREF
+  int v72; // [rsp+B0h] [rbp-3A8h]
+  struct IShellItem v73; // [rsp+B8h] [rbp-3A0h] BYREF
+  int v74; // [rsp+C0h] [rbp-398h] BYREF
+  __int64 v75[2]; // [rsp+C8h] [rbp-390h] BYREF
+  __int64 v76; // [rsp+D8h] [rbp-380h] BYREF
+  unsigned int v77; // [rsp+E0h] [rbp-378h]
+  HSTRING v78; // [rsp+E8h] [rbp-370h]
+  int v79; // [rsp+F0h] [rbp-368h] BYREF
+  __int64 v80[3]; // [rsp+F8h] [rbp-360h] BYREF
+  _BYTE v81[240]; // [rsp+110h] [rbp-348h] BYREF
+  WCHAR pszPath[264]; // [rsp+200h] [rbp-258h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+458h] [rbp+0h]
+
+  v5 = a3;
+  v61 = a3;
+  *a3 = 0;
+  if ( a4 )
+    *a4 = 0;
+  v69 = 0;
+  v72 = 0;
+  v67 = 0LL;
+  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v67);
+  v8 = CoCreateInstance(&CLSID_TaskbarLayoutPolicyManager, 0LL, 1u, &GUID_99846e14_d914_4eb8_97e0_5432c32b2f40, &v67);
+  v9 = v8;
+  if ( v8 < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)0x4A,
+      (__int64)"shell\\shell32\\pinnedlist.cpp",
+      (const char *)(unsigned int)v8);
+    Microsoft::WRL::ComPtr<IApplicationAssociationRegistration>::~ComPtr<IApplicationAssociationRegistration>(&v67);
+    return v9;
+  }
+  try
+  {
+    v11 = (*(__int64 (**)(void))(*(_QWORD *)v67 + 24LL))();
+    v12 = v11;
+    if ( v11 < 0 )
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        (void *)0x4C,
+        (__int64)"shell\\shell32\\pinnedlist.cpp",
+        (const char *)(unsigned int)v11);
+      Microsoft::WRL::ComPtr<IApplicationAssociationRegistration>::~ComPtr<IApplicationAssociationRegistration>(&v67);
+      return v12;
+    }
+    v14 = v69;
+    if ( !v69 )
+      goto LABEL_22;
+    v70 = 0LL;
+    v15 = v67;
+    v16 = *(__int64 (__fastcall **)(LPVOID, _QWORD, __int64 *))(*(_QWORD *)v67 + 32LL);
+    Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v70);
+    v17 = v16(v15, a1, &v70);
+    v18 = v17;
+    if ( v17 < 0 )
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        (void *)0x51,
+        (__int64)"shell\\shell32\\pinnedlist.cpp",
+        (const char *)(unsigned int)v17);
+      Microsoft::WRL::ComPtr<IApplicationAssociationRegistration>::~ComPtr<IApplicationAssociationRegistration>(&v70);
+      Microsoft::WRL::ComPtr<IApplicationAssociationRegistration>::~ComPtr<IApplicationAssociationRegistration>(&v67);
+      return v18;
+    }
+    std::basic_ostringstream<unsigned short>::basic_ostringstream<unsigned short>(v81);
+    v68 = 0;
+    if ( (unsigned __int8)wil::details::FeatureImpl<__WilFeatureTraits_Feature_ProgrammableTaskbarDefaultPins>::__private_IsEnabled(&`wil::Feature<__WilFeatureTraits_Feature_ProgrammableTaskbarDefaultPins>::GetImpl'::`2'::impl)
+      && a1 == 3 )
+    {
+      (*(void (__fastcall **)(__int64, int *))(*(_QWORD *)v70 + 24LL))(v70, &v68);
+    }
+    details::ObjectArrayAdapterImpl<ITaskbarLayoutItem,Microsoft::WRL::ComPtr<ITaskbarLayoutItem>>::ObjectArrayAdapterImpl<ITaskbarLayoutItem,Microsoft::WRL::ComPtr<ITaskbarLayoutItem>>(
+      &v76,
+      v70);
+    details::ObjectArrayAdapterImpl<ITaskbarLayoutItem,Microsoft::WRL::ComPtr<ITaskbarLayoutItem>>::Iterator::Iterator(
+      &v74,
+      &v76,
+      0LL);
+    details::ObjectArrayAdapterImpl<ITaskbarLayoutItem,Microsoft::WRL::ComPtr<ITaskbarLayoutItem>>::Iterator::Iterator(
+      &v79,
+      &v76,
+      v77);
+    while ( 1 )
+    {
+      if ( v74 == v79 && v75[1] == v80[1] )
+      {
+        Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(v80);
+        Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(v75);
+        Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v76);
+        if ( (unsigned __int8)wil::details::FeatureImpl<__WilFeatureTraits_Feature_ProgrammableTaskbarDefaultPins>::__private_IsEnabled(&`wil::Feature<__WilFeatureTraits_Feature_ProgrammableTaskbarDefaultPins>::GetImpl'::`2'::impl)
+          && a1 == 3 )
+        {
+          if ( v68 != a2[1] )
+          {
+            v64 = 4;
+            ProgrammableTaskbarTelemetry::ProgrammableTaskbarTelemetryProvider::FailureEvent<enum ProgrammableTaskbarTelemetry::FailureCases>(&v64);
+            std::basic_ostringstream<unsigned short>::`vbase destructor'(v81);
+            Microsoft::WRL::ComPtr<IApplicationAssociationRegistration>::~ComPtr<IApplicationAssociationRegistration>(&v70);
+            Microsoft::WRL::ComPtr<IApplicationAssociationRegistration>::~ComPtr<IApplicationAssociationRegistration>(&v67);
+            return 2147500037LL;
+          }
+          v19 = std::basic_ostringstream<unsigned short>::str(v81, v62);
+          v56 = std::wstring::c_str(v19);
+          v64 = 1;
+          ProgrammableTaskbarTelemetry::ProgrammableTaskbarTelemetryProvider::PinningEvent<enum ProgrammableTaskbarTelemetry::PinningEventType,unsigned int &,unsigned short const *>(
+            &v64,
+            &v68,
+            &v56);
+          std::wstring::~wstring(v62);
+        }
+        std::basic_ostringstream<unsigned short>::`vbase destructor'(v81);
+        Microsoft::WRL::ComPtr<IApplicationAssociationRegistration>::~ComPtr<IApplicationAssociationRegistration>(&v70);
+        v14 = v69;
+        v5 = v61;
+LABEL_22:
+        *v5 = v14;
+        if ( a4 )
+          *a4 = v72;
+        Microsoft::WRL::ComPtr<IApplicationAssociationRegistration>::~ComPtr<IApplicationAssociationRegistration>(&v67);
+        return 0LL;
+      }
+      v20 = v75[0];
+      v56 = v75[0];
+      if ( v75[0] )
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v75[0] + 8LL))(v75[0]);
+      punk = 0LL;
+      string = 0LL;
+      v71 = 0LL;
+      v21 = *(_QWORD *)v20;
+      string = 0LL;
+      v22 = (*(__int64 (__fastcall **)(__int64, HSTRING *))(v21 + 24))(v20, &string);
+      v23 = string;
+      if ( v22 >= 0 )
+      {
+        if ( string )
+          break;
+      }
+      v34 = *(int (__fastcall **)(__int64, HSTRING *))(*(_QWORD *)v20 + 56LL);
+      if ( string )
+      {
+        v57[0] = 0;
+        LastError = GetLastError();
+        WindowsDeleteString(v23);
+        wil::last_error_context::~last_error_context((wil::last_error_context *)v57);
+      }
+      string = 0LL;
+      if ( v34(v20, &string) < 0 || !string )
+      {
+        v42 = *(int (__fastcall **)(__int64, HSTRING *))(*(_QWORD *)v20 + 32LL);
+        v43 = v71;
+        if ( v71 )
+        {
+          v59[0] = 0;
+          v60 = GetLastError();
+          WindowsDeleteString(v43);
+          wil::last_error_context::~last_error_context((wil::last_error_context *)v59);
+        }
+        v71 = 0LL;
+        if ( v42(v20, &v71) >= 0 && v71 )
+        {
+          StringRawBuffer = WindowsGetStringRawBuffer(v71, 0LL);
+          if ( (unsigned __int8)wil::details::FeatureImpl<__WilFeatureTraits_Feature_ProgrammableTaskbarDefaultPins>::__private_IsEnabled(&`wil::Feature<__WilFeatureTraits_Feature_ProgrammableTaskbarDefaultPins>::GetImpl'::`2'::impl) )
+          {
+            v45 = std::basic_ostream<unsigned short>::tellp(v81, v62);
+            if ( (unsigned __int8)std::operator!=<int,0>(v45) )
+              std::basic_ostream<unsigned short>::operator<<(v81);
+            v47 = LoggingUtil::CensorAppID(StringRawBuffer, v46);
+            std::operator<<<unsigned short,std::char_traits<unsigned short>>(v81, v47);
+          }
+          if ( StringRawBuffer )
+          {
+            if ( (unsigned int)SHExpandEnvironmentStringsW(StringRawBuffer, pszPath, 260LL) )
+            {
+              v49 = (void **)IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IShellItem>>(&punk);
+              v50 = SHCreateItemFromParsingName(pszPath, 0LL, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, v49);
+              if ( v50 < 0 )
+                wil::details::in1diag3::_Log_Hr(
+                  retaddr,
+                  (void *)0xA9,
+                  (unsigned int)"shell\\shell32\\pinnedlist.cpp",
+                  (const char *)(unsigned int)v50,
+                  ppv);
+            }
+            else
+            {
+              wil::details::in1diag3::_Log_GetLastError(
+                retaddr,
+                (void *)0xA7,
+                (unsigned int)"shell\\shell32\\pinnedlist.cpp",
+                v48);
+            }
+          }
+        }
+        goto LABEL_73;
+      }
+      v35 = WindowsGetStringRawBuffer(string, 0LL);
+      if ( (unsigned __int8)wil::details::FeatureImpl<__WilFeatureTraits_Feature_ProgrammableTaskbarDefaultPins>::__private_IsEnabled(&`wil::Feature<__WilFeatureTraits_Feature_ProgrammableTaskbarDefaultPins>::GetImpl'::`2'::impl) )
+      {
+        v36 = std::basic_ostream<unsigned short>::tellp(v81, v62);
+        if ( (unsigned __int8)std::operator!=<int,0>(v36) )
+          std::basic_ostream<unsigned short>::operator<<(v81);
+        v38 = LoggingUtil::CensorAppID(v35, v37);
+        std::operator<<<unsigned short,std::char_traits<unsigned short>>(v81, v38);
+      }
+      v39 = (void **)IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IShellItem>>(&punk);
+      v40 = SHCreateItemInKnownFolder(
+              &FOLDERID_AppsFolder,
+              0x4000u,
+              v35,
+              &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
+              v39);
+      if ( v40 < 0 )
+        wil::details::in1diag3::_Log_Hr(
+          retaddr,
+          (void *)0x90,
+          (unsigned int)"shell\\shell32\\pinnedlist.cpp",
+          (const char *)(unsigned int)v40,
+          ppv);
+      if ( punk )
+      {
+        v73.lpVtbl = 0LL;
+        Microsoft::WRL::ComPtr<IAssociationElement>::InternalRelease((__int64 *)&v73);
+        if ( (int)TaskbarPinHelper::GetTaskbarPinnableItem((TaskbarPinHelper *)punk, &v73, v41) >= 0 )
+        {
+          Microsoft::WRL::ComPtr<IAssociationElement>::InternalRelease((__int64 *)&punk);
+          Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v73);
+          punk = (IUnknown *)v73.lpVtbl;
+        }
+        Microsoft::WRL::ComPtr<IAssociationElement>::InternalRelease((__int64 *)&v73);
+        goto LABEL_73;
+      }
+LABEL_84:
+      if ( v71 )
+        WindowsDeleteString(v71);
+      if ( string )
+        WindowsDeleteString(string);
+      Microsoft::WRL::ComPtr<IAssociationElement>::InternalRelease((__int64 *)&punk);
+      Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v56);
+      ++v74;
+      details::ObjectArrayAdapterImpl<ITaskbarLayoutItem,Microsoft::WRL::ComPtr<ITaskbarLayoutItem>>::Iterator::GetCurrentObject(&v74);
+    }
+    v24 = WindowsGetStringRawBuffer(string, 0LL);
+    v78 = 0LL;
+    wil::details::FeatureImpl<__WilFeatureTraits_Feature_OEMWebsitePinning>::ReportUsage(
+      &`wil::Feature<__WilFeatureTraits_Feature_OEMWebsitePinning>::GetImpl'::`2'::impl,
+      0LL);
+    if ( v24 )
+    {
+      v25 = ParseAppUserModelId(v24, 0LL, 0LL);
+      v27 = retaddr;
+      if ( v25 < 0 )
+      {
+        v28 = 105LL;
+LABEL_39:
+        wil::details::in1diag3::_Log_Hr(
+          v27,
+          (void *)v28,
+          (unsigned int)"shell\\shell32\\pinnedlist.cpp",
+          (const char *)(unsigned int)v25,
+          ppv);
+        goto LABEL_40;
+      }
+      if ( IsBrowserReplacementFeaturePresent((__int64)retaddr, v26)
+        && (unsigned __int8)wil::details::FeatureImpl<__WilFeatureTraits_Feature_ReplaceLegacyBrowserForGroupPolicyAndOEMTaskbarLayouts>::__private_IsEnabled(&`wil::Feature<__WilFeatureTraits_Feature_ReplaceLegacyBrowserForGroupPolicyAndOEMTaskbarLayouts>::GetImpl'::`2'::impl)
+        && CompareStringOrdinal(v24, -1, L"Microsoft.MicrosoftEdge_8wekyb3d8bbwe!MicrosoftEdge", -1, 1) == 2 )
+      {
+        TaskbarFlexibleLayoutTelemetry::LegacyBrowserUpgrade();
+        v29 = (void **)IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IShellItem>>(&punk);
+        v25 = SHCreateItemInKnownFolder(
+                &FOLDERID_CommonPrograms,
+                0x4000u,
+                L"Microsoft Edge.lnk",
+                &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
+                v29);
+        v27 = retaddr;
+        if ( v25 < 0 )
+        {
+          v28 = 114LL;
+          goto LABEL_39;
+        }
+      }
+      else
+      {
+        v30 = (void **)IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IShellItem>>(&punk);
+        v25 = SHCreateItemInKnownFolder(
+                &FOLDERID_AppsFolder,
+                0x4000u,
+                v24,
+                &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
+                v30);
+        v27 = retaddr;
+        if ( v25 < 0 )
+        {
+          v28 = 118LL;
+          goto LABEL_39;
+        }
+      }
+    }
+LABEL_40:
+    if ( (unsigned __int8)wil::details::FeatureImpl<__WilFeatureTraits_Feature_ProgrammableTaskbarDefaultPins>::__private_IsEnabled(&`wil::Feature<__WilFeatureTraits_Feature_ProgrammableTaskbarDefaultPins>::GetImpl'::`2'::impl) )
+    {
+      v31 = std::basic_ostream<unsigned short>::tellp(v81, v62);
+      if ( (unsigned __int8)std::operator!=<int,0>(v31) )
+        std::basic_ostream<unsigned short>::operator<<(v81);
+      v33 = LoggingUtil::CensorAppID(v24, v32);
+      std::operator<<<unsigned short,std::char_traits<unsigned short>>(v81, v33);
+    }
+    if ( v78 )
+      WindowsDeleteString(v78);
+LABEL_73:
+    if ( punk )
+    {
+      if ( SHGetIDListFromObject(punk, &ppidl) < 0
+        || (*(int (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v20 + 40LL))(v20, &v64) < 0
+        || (int)SetPinSourceForPinnedItem(ppidl, &ppidl, v64) < 0 )
+      {
+        CoTaskMemFree(ppidl);
+      }
+      else
+      {
+        v51 = 0LL;
+        v52 = a2[1];
+        if ( v52 != a2[3]
+          || (v53 = CTSimpleArray<_ITEMIDLIST_ABSOLUTE *,4294967294,CTPolicyCoTaskMem<_ITEMIDLIST_ABSOLUTE *>,CSimpleArrayStandardCompareHelper<_ITEMIDLIST_ABSOLUTE *>,CSimpleArrayStandardMergeHelper<_ITEMIDLIST_ABSOLUTE *>>::_EnsureCapacity(
+                      a2,
+                      v52 + 1),
+              v51 = (const char *)(unsigned int)v53,
+              v53 >= 0) )
+        {
+          v54 = (LPITEMIDLIST *)(*a2 + 8 * a2[1]++);
+          if ( v54 )
+            *v54 = ppidl;
+        }
+        if ( (int)v51 < 0 )
+          wil::details::in1diag3::_Log_Hr(
+            retaddr,
+            (void *)0xB9,
+            (unsigned int)"shell\\shell32\\pinnedlist.cpp",
+            v51,
+            ppv);
+      }
+    }
+    goto LABEL_84;
+  }
+  catch ( ... )
+  {
+    return (unsigned int)wil::details::in1diag3::Return_CaughtException(
+                           retaddr,
+                           (void *)0xDA,
+                           (unsigned int)"shell\\shell32\\pinnedlist.cpp",
+                           v13);
+  }
+  return result;
+}

@@ -1,0 +1,64 @@
+/*
+ * XREFs of IppTimerEvaluateMode @ 0x140044CAC
+ * Callers:
+ *     IppTimeout @ 0x1400448D0 (IppTimeout.c)
+ * Callees:
+ *     McTemplateK0qqqqq_EtwWriteTransfer @ 0x140036F18 (McTemplateK0qqqqq_EtwWriteTransfer.c)
+ */
+
+__int64 __fastcall IppTimerEvaluateMode(int a1)
+{
+  char v2; // r10
+  _DWORD *v3; // r9
+  __int64 v4; // r8
+  unsigned int v5; // ecx
+  unsigned int v6; // eax
+  __int64 result; // rax
+  int v8; // edx
+  char v9; // cl
+  int v10; // [rsp+58h] [rbp+18h] BYREF
+  int v11; // [rsp+60h] [rbp+20h] BYREF
+  unsigned int v12; // [rsp+68h] [rbp+28h] BYREF
+
+  v10 = 0;
+  v11 = 0;
+  v12 = 0;
+  ExGetCurrentProcessorCounts(&v10, &v11, &v12);
+  v2 = v12;
+  v3 = IppPerProcessorCounts;
+  v4 = 3LL * v12;
+  v5 = v11 - *((_DWORD *)IppPerProcessorCounts + 3 * v12 + 2);
+  if ( v11 != *((_DWORD *)IppPerProcessorCounts + 3 * v12 + 2) )
+  {
+    v6 = 100 * (v10 - *((_DWORD *)IppPerProcessorCounts + 3 * v12 + 1));
+    IppTimerLastCpuMeasuredTick = a1;
+    *((_DWORD *)IppPerProcessorCounts + 3 * v12) = (*((_DWORD *)IppPerProcessorCounts + 3 * v12) - v6 / v5 + 100) >> 1;
+    v3[v4 + 1] = v10;
+    v3[v4 + 2] = v11;
+    v2 = v12;
+  }
+  result = (unsigned int)v3[v4];
+  v8 = v3[v4];
+  if ( IppTimerAperiodicMode )
+  {
+    if ( (unsigned int)result < 0x5A )
+      return result;
+  }
+  else if ( (unsigned int)result > 0x46 )
+  {
+    return result;
+  }
+  v9 = IppTimerAperiodicMode == 0;
+  IppTimerAperiodicMode = IppTimerAperiodicMode == 0;
+  if ( (byte_1402338A7 & 1) != 0 )
+    return McTemplateK0qqqqq_EtwWriteTransfer(
+             (__int64)&MICROSOFT_TCPIP_PROVIDER_Context,
+             (__int64)&TCPIP_TIMER_STATE_CHANGE,
+             (__int64)&MICROSOFT_TCPIP_PROVIDER,
+             0,
+             v2,
+             v9,
+             v8,
+             IppTimerLastCpuMeasuredTick);
+  return result;
+}

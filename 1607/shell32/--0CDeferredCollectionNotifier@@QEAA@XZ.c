@@ -1,0 +1,31 @@
+/*
+ * XREFs of ??0CDeferredCollectionNotifier@@QEAA@XZ @ 0x1802DDD60
+ * Callers:
+ *     ??$MakeAndInitialize@VCDeferredCollectionNotifier@@V1@PEAUIItemCollection@@PEAUIUnknown@@@Details@WRL@Microsoft@@YAJPEAPEAVCDeferredCollectionNotifier@@$$QEAPEAUIItemCollection@@$$QEAPEAUIUnknown@@@Z @ 0x1802DD9A4 (--$MakeAndInitialize@VCDeferredCollectionNotifier@@V1@PEAUIItemCollection@@PEAUIUnknown@@@Detail.c)
+ * Callees:
+ *     ??0FtmBase@WRL@Microsoft@@QEAA@XZ @ 0x18002EFF4 (--0FtmBase@WRL@Microsoft@@QEAA@XZ.c)
+ *     _guard_dispatch_icall_nop @ 0x1801B2170 (_guard_dispatch_icall_nop.c)
+ */
+
+CDeferredCollectionNotifier *__fastcall CDeferredCollectionNotifier::CDeferredCollectionNotifier(
+        CDeferredCollectionNotifier *this)
+{
+  _QWORD *v1; // rdi
+  struct Microsoft::WRL::Details::ModuleBase *v3; // rcx
+  CDeferredCollectionNotifier *result; // rax
+
+  v1 = (_QWORD *)((char *)this + 8);
+  Microsoft::WRL::FtmBase::FtmBase((CDeferredCollectionNotifier *)((char *)this + 8));
+  v3 = Microsoft::WRL::Details::ModuleBase::module_;
+  *(_QWORD *)this = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Microsoft::WRL::CloakedIid<IAgileObject>,Microsoft::WRL::FtmBase,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::`vftable'{for `IAgileObject'};
+  *v1 = &CDeferredCollectionNotifier::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,Microsoft::WRL::Details::InterfaceList<Microsoft::WRL::FtmBase,Microsoft::WRL::Details::Nil>,1,1>'};
+  *((_DWORD *)this + 9) = 1;
+  if ( v3 )
+    (*(void (__fastcall **)(struct Microsoft::WRL::Details::ModuleBase *))(*(_QWORD *)v3 + 8LL))(v3);
+  *(_QWORD *)this = &CDeferredCollectionNotifier::`vftable'{for `IAgileObject'};
+  *v1 = &CDeferredCollectionNotifier::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,Microsoft::WRL::Details::InterfaceList<Microsoft::WRL::FtmBase,Microsoft::WRL::Details::Nil>,1,1>'};
+  result = this;
+  *((_QWORD *)this + 5) = 0LL;
+  *((_QWORD *)this + 6) = 0LL;
+  return result;
+}

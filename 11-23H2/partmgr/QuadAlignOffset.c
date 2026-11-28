@@ -1,7 +1,7 @@
 /*
- * XREFs of QuadAlignOffset @ 0x1C000B434
+ * XREFs of QuadAlignOffset @ 0x1C000B54C
  * Callers:
- *     PartitionIoctlDsm @ 0x1C001D0A8 (PartitionIoctlDsm.c)
+ *     PartitionIoctlDsm @ 0x1C001E498 (PartitionIoctlDsm.c)
  * Callees:
  *     <none>
  */

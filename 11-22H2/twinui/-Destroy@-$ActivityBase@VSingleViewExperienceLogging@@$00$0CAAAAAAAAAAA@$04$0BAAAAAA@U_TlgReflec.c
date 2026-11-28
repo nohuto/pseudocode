@@ -1,0 +1,60 @@
+/*
+ * XREFs of ?Destroy@?$ActivityBase@VSingleViewExperienceLogging@@$00$0CAAAAAAAAAAA@$04$0BAAAAAA@U_TlgReflectorTag_Param0IsProviderType@@@wil@@IEAAXXZ @ 0x180008244
+ * Callers:
+ *     ??1OnViewCreatedBase@SingleViewExperienceTelemetry@@QEAA@XZ @ 0x180007D4C (--1OnViewCreatedBase@SingleViewExperienceTelemetry@@QEAA@XZ.c)
+ *     ??1Hide@SingleViewExperienceTelemetry@@QEAA@XZ @ 0x1800080B4 (--1Hide@SingleViewExperienceTelemetry@@QEAA@XZ.c)
+ *     ??1CancelWaitForWindowReadyForPresentation@SingleViewExperienceTelemetry@@QEAA@XZ @ 0x180252408 (--1CancelWaitForWindowReadyForPresentation@SingleViewExperienceTelemetry@@QEAA@XZ.c)
+ *     ??1Launch@SingleViewExperienceTelemetry@@QEAA@XZ @ 0x180252434 (--1Launch@SingleViewExperienceTelemetry@@QEAA@XZ.c)
+ *     ??1OnClientWindowReadinessProcessed@SingleViewExperienceTelemetry@@QEAA@XZ @ 0x180252460 (--1OnClientWindowReadinessProcessed@SingleViewExperienceTelemetry@@QEAA@XZ.c)
+ *     ??1OnViewDestroyedBase@SingleViewExperienceTelemetry@@QEAA@XZ @ 0x1802524B8 (--1OnViewDestroyedBase@SingleViewExperienceTelemetry@@QEAA@XZ.c)
+ *     ??1Show@SingleViewExperienceTelemetry@@QEAA@XZ @ 0x180252510 (--1Show@SingleViewExperienceTelemetry@@QEAA@XZ.c)
+ *     ??1Uncloak@SingleViewExperienceTelemetry@@QEAA@XZ @ 0x18025253C (--1Uncloak@SingleViewExperienceTelemetry@@QEAA@XZ.c)
+ *     ??1WaitForWindowReadyForPresentation@SingleViewExperienceTelemetry@@QEAA@XZ @ 0x180252568 (--1WaitForWindowReadyForPresentation@SingleViewExperienceTelemetry@@QEAA@XZ.c)
+ * Callees:
+ *     ?reset@?$shared_object@V?$ActivityData@VSingleViewExperienceLogging@@U_TlgReflectorTag_Param0IsProviderType@@@?$ActivityBase@VSingleViewExperienceLogging@@$00$0CAAAAAAAAAAA@$04$0BAAAAAA@U_TlgReflectorTag_Param0IsProviderType@@@wil@@@details@wil@@QEAAXXZ @ 0x1800157AC (-reset@-$shared_object@V-$ActivityData@VSingleViewExperienceLogging@@U_TlgReflectorTag_Param0IsP.c)
+ *     ?LockExclusive@?$ActivityBase@VModalExperienceManagerTelemetry@@$00$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@AEAA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@2@XZ @ 0x18003C5E4 (-LockExclusive@-$ActivityBase@VModalExperienceManagerTelemetry@@$00$0A@$04$0A@U_TlgReflectorTag_.c)
+ *     ?SetStopResult@?$ActivityData@VMSAWindowManagerLogging@@U_TlgReflectorTag_Param0IsProviderType@@@?$ActivityBase@VMSAWindowManagerLogging@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA_NJPEAJ@Z @ 0x180040CE4 (-SetStopResult@-$ActivityData@VMSAWindowManagerLogging@@U_TlgReflectorTag_Param0IsProviderType@@.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x1800D75C0 (_guard_xfg_dispatch_icall_nop.c)
+ */
+
+void __fastcall wil::ActivityBase<SingleViewExperienceLogging,1,35184372088832,5,16777216,_TlgReflectorTag_Param0IsProviderType>::Destroy(
+        _QWORD *a1)
+{
+  _QWORD *v1; // rdi
+  char v3; // si
+  _DWORD *v4; // rcx
+  __int64 v5; // rdx
+  PSRWLOCK SRWLock; // [rsp+30h] [rbp+8h] BYREF
+
+  v1 = a1 + 39;
+  v3 = 1;
+  if ( !a1[39] )
+    goto LABEL_2;
+  wil::ActivityBase<ModalExperienceManagerTelemetry,1,0,5,0,_TlgReflectorTag_Param0IsProviderType>::LockExclusive(
+    a1,
+    &SRWLock);
+  if ( !*v1 || *(_DWORD *)*v1 != 1 )
+  {
+    v3 = 0;
+    wil::details::shared_object<wil::ActivityBase<SingleViewExperienceLogging,1,35184372088832,5,16777216,_TlgReflectorTag_Param0IsProviderType>::ActivityData<SingleViewExperienceLogging,_TlgReflectorTag_Param0IsProviderType>>::reset(v1);
+  }
+  if ( SRWLock )
+    ReleaseSRWLockExclusive(SRWLock);
+  if ( v3 )
+  {
+LABEL_2:
+    v4 = (_DWORD *)a1[6];
+    if ( *v4 == 1 )
+    {
+      LODWORD(SRWLock) = v4[22];
+      v5 = 2147942974LL;
+      if ( (int)SRWLock < 0 )
+        v5 = (unsigned int)SRWLock;
+      wil::ActivityBase<MSAWindowManagerLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityData<MSAWindowManagerLogging,_TlgReflectorTag_Param0IsProviderType>::SetStopResult(
+        v4,
+        v5,
+        &SRWLock);
+      (*(void (__fastcall **)(_QWORD *))(*a1 + 8LL))(a1);
+    }
+  }
+}

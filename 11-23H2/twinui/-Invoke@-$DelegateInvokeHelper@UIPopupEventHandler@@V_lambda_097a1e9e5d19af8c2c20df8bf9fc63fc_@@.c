@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?Invoke@?$DelegateInvokeHelper@UIPopupEventHandler@@V_lambda_097a1e9e5d19af8c2c20df8bf9fc63fc_@@$0?0PEAUIPopupWindow@@@?$DelegateArgTraits@P8IPopupEventHandler@@EAAJPEAUIPopupWindow@@@Z@Details@WRL@Microsoft@@UEAAJPEAUIPopupWindow@@@Z @ 0x180198AE0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop @ 0x1800D6F40 (_guard_xfg_dispatch_icall_nop.c)
+ *     ?EnsureStackSnapshot@?$DelegateTraits@$0?0@WRL@Microsoft@@SAXJ@Z @ 0x1801548BC (-EnsureStackSnapshot@-$DelegateTraits@$0-0@WRL@Microsoft@@SAXJ@Z.c)
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::DelegateArgTraits<long (IPopupEventHandler::*)(IPopupWindow *)>::DelegateInvokeHelper<IPopupEventHandler,_lambda_097a1e9e5d19af8c2c20df8bf9fc63fc_,-1,IPopupWindow *>::Invoke(
+        __int64 a1)
+{
+  signed int v1; // eax
+  unsigned int v2; // ebx
+
+  v1 = (*(__int64 (__fastcall **)(_QWORD))(a1 + 24))(*(_QWORD *)(a1 + 16));
+  v2 = v1;
+  if ( v1 < 0 )
+    Microsoft::WRL::DelegateTraits<-1>::EnsureStackSnapshot(v1);
+  return v2;
+}

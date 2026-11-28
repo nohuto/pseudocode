@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?OnDismissCommand@AccountsSettingsController@@QEAAJPEAUIPopupWindow@@@Z @ 0x18036FAC0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIDCompositionSurface@@@WRL@Microsoft@@IEAAKXZ @ 0x180014D44 (-InternalRelease@-$ComPtr@UIDCompositionSurface@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     _guard_dispatch_icall_nop @ 0x1800E7C20 (_guard_dispatch_icall_nop.c)
+ *     ?_CleanUp@AccountsSettingsController@@AEAAXXZ @ 0x180370044 (-_CleanUp@AccountsSettingsController@@AEAAXXZ.c)
+ */
+
+__int64 __fastcall AccountsSettingsController::OnDismissCommand(
+        AccountsSettingsController *this,
+        struct IPopupWindow *a2)
+{
+  __int64 v3; // rcx
+
+  *((_BYTE *)this + 155) = 1;
+  AccountsSettingsController::_CleanUp(this);
+  v3 = *((_QWORD *)this + 7);
+  if ( v3 )
+  {
+    (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v3 + 168LL))(v3, 0LL);
+    (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 7) + 296LL))(*((_QWORD *)this + 7));
+    Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)this + 7);
+  }
+  return 0LL;
+}

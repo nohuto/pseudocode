@@ -1,0 +1,55 @@
+/*
+ * XREFs of ??0?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@std@@QEAA@XZ @ 0x180243D5C
+ * Callers:
+ *     _dynamic_initializer_for__Windows::Data::BlueLightReduction::ScheduleTime::Schema::metadata__ @ 0x18000AB40 (_dynamic_initializer_for__Windows--Data--BlueLightReduction--ScheduleTime--Schema--metadata__.c)
+ *     _dynamic_initializer_for__Windows::Data::BlueLightReduction::Settings::Schema::s_automaticOnSchedule_metadata__ @ 0x18000AC00 (_dynamic_initializer_for__Windows--Data--BlueLightReduction--Settings--Schema--s_automaticOnSche.c)
+ *     _dynamic_initializer_for__Windows::Data::BlueLightReduction::Settings::Schema::s_automaticOnSunset_metadata__ @ 0x18000AC60 (_dynamic_initializer_for__Windows--Data--BlueLightReduction--Settings--Schema--s_automaticOnSuns.c)
+ *     _dynamic_initializer_for__Windows::Data::BlueLightReduction::Settings::Schema::s_darkMode_metadata__ @ 0x18000ACC0 (_dynamic_initializer_for__Windows--Data--BlueLightReduction--Settings--Schema--s_darkMode_metada.c)
+ *     _dynamic_initializer_for__Windows::Data::BlueLightReduction::ScheduleTime::Schema::s_hour_metadata__ @ 0x18000AD20 (_dynamic_initializer_for__Windows--Data--BlueLightReduction--ScheduleTime--Schema--s_hour_metada.c)
+ *     _dynamic_initializer_for__Windows::Data::BlueLightReduction::BlueLightReductionState::Schema::s_isSupported_metadata__ @ 0x18000AD80 (_dynamic_initializer_for__Windows--Data--BlueLightReduction--BlueLightReductionState--Schema--s_.c)
+ *     _dynamic_initializer_for__Windows::Data::BlueLightReduction::Settings::Schema::s_manualScheduleBlueLightReductionOffTime_metadata__ @ 0x18000ADE0 (_dynamic_initializer_for__Windows--Data--BlueLightReduction--Settings--Schema--s_manualScheduleB.c)
+ *     _dynamic_initializer_for__Windows::Data::BlueLightReduction::Settings::Schema::s_manualScheduleBlueLightReductionOnTime_metadata__ @ 0x18000AE30 (_dynamic_initializer_for__Windows--Data--BlueLightReduction--Settings--Schema--s_ma_ea_18000AE30.c)
+ *     _dynamic_initializer_for__Windows::Data::BlueLightReduction::ScheduleTime::Schema::s_minute_metadata__ @ 0x18000AE80 (_dynamic_initializer_for__Windows--Data--BlueLightReduction--ScheduleTime--Schema--s_minute_meta.c)
+ *     _dynamic_initializer_for__Windows::Data::BlueLightReduction::Settings::Schema::s_previewColorTemperatureChanges_metadata__ @ 0x18000AEE0 (_dynamic_initializer_for__Windows--Data--BlueLightReduction--Settings--Schema--s_previewColorTem.c)
+ *     _dynamic_initializer_for__Windows::Data::BlueLightReduction::BlueLightReductionState::Schema::s_source_metadata__ @ 0x18000AF40 (_dynamic_initializer_for__Windows--Data--BlueLightReduction--BlueLightReductionStat_ea_18000AF40.c)
+ *     _dynamic_initializer_for__Windows::Data::BlueLightReduction::BlueLightReductionState::Schema::s_state_metadata__ @ 0x18000AFA0 (_dynamic_initializer_for__Windows--Data--BlueLightReduction--BlueLightReductionStat_ea_18000AFA0.c)
+ *     _dynamic_initializer_for__Windows::Data::BlueLightReduction::Settings::Schema::s_sunriseTime_metadata__ @ 0x18000B000 (_dynamic_initializer_for__Windows--Data--BlueLightReduction--Settings--Schema--s_sunriseTime_met.c)
+ *     _dynamic_initializer_for__Windows::Data::BlueLightReduction::Settings::Schema::s_sunsetTime_metadata__ @ 0x18000B050 (_dynamic_initializer_for__Windows--Data--BlueLightReduction--Settings--Schema--s_sunsetTime_meta.c)
+ *     _dynamic_initializer_for__Windows::Data::BlueLightReduction::Settings::Schema::s_targetColorTemperature_metadata__ @ 0x18000B0A0 (_dynamic_initializer_for__Windows--Data--BlueLightReduction--Settings--Schema--s_targetColorTemp.c)
+ *     _dynamic_initializer_for__Windows::Data::BlueLightReduction::BlueLightReductionState::Schema::s_timestampUTC_metadata__ @ 0x18000B100 (_dynamic_initializer_for__Windows--Data--BlueLightReduction--BlueLightReductionStat_ea_18000B100.c)
+ *     _dynamic_initializer_for__Windows::Data::LunarCalendar::Schema::s_languageType_metadata__ @ 0x18000B400 (_dynamic_initializer_for__Windows--Data--LunarCalendar--Schema--s_languageType_metadata__.c)
+ *     _dynamic_initializer_for__Windows::Data::Settings::MultiTasking::SnapWindows::Schema::s_aeroSnapEnabled_metadata__ @ 0x18000B650 (_dynamic_initializer_for__Windows--Data--Settings--MultiTasking--SnapWindows--Schema--s_aeroSnap.c)
+ *     _dynamic_initializer_for__Windows::Data::Settings::MultiTasking::MultiTaskOthers::Schema::s_multiTaskingAltTabFilter_metadata__ @ 0x18000B6B0 (_dynamic_initializer_for__Windows--Data--Settings--MultiTasking--MultiTaskOthers--Schema--s_mult.c)
+ *     _dynamic_initializer_for__Windows::Data::Settings::MultiTasking::SnapWindows::Schema::s_showSnapGroupsInSwitchers_metadata__ @ 0x18000B710 (_dynamic_initializer_for__Windows--Data--Settings--MultiTasking--SnapWindows--Schema--s_showSnap.c)
+ *     _dynamic_initializer_for__Windows::Data::Settings::MultiTasking::SnapWindows::Schema::s_snapAssistEnabled_metadata__ @ 0x18000B770 (_dynamic_initializer_for__Windows--Data--Settings--MultiTasking--SnapWindows--Schema--s_snapAssi.c)
+ *     _dynamic_initializer_for__Windows::Data::Settings::MultiTasking::SnapWindows::Schema::s_snapAssistFlyoutEnabled_metadata__ @ 0x18000B7D0 (_dynamic_initializer_for__Windows--Data--Settings--MultiTasking--SnapWindows--Schem_ea_18000B7D0.c)
+ *     _dynamic_initializer_for__Windows::Data::Settings::MultiTasking::MultiTaskOthers::Schema::s_titleBarWindowShakeEnabled_metadata__ @ 0x18000B830 (_dynamic_initializer_for__Windows--Data--Settings--MultiTasking--MultiTaskOthers--Schema--s_titl.c)
+ *     _dynamic_initializer_for__Windows::Data::Settings::MultiTasking::MultiTaskDesktop::Schema::s_virtualDesktopsAltTabFilter_metadata__ @ 0x18000B890 (_dynamic_initializer_for__Windows--Data--Settings--MultiTasking--MultiTaskDesktop--Schema--s_vir.c)
+ *     _dynamic_initializer_for__Windows::Data::Settings::MultiTasking::MultiTaskDesktop::Schema::s_virtualDesktopsTaskbarFilter_metadata__ @ 0x18000B8F0 (_dynamic_initializer_for__Windows--Data--Settings--MultiTasking--MultiTaskDesktop--_ea_18000B8F0.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerActionTriggers::Schema::metadata__ @ 0x18000B950 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerActionTriggers--Schema--metadata.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerActions::Schema::metadata__ @ 0x18000B9B0 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerActions--Schema--metadata__.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerTool::Schema::metadata__ @ 0x18000BAA0 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerTool--Schema--metadata__.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerActions::Schema::s_actions_metadata__ @ 0x18000BB00 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerActions--Schema--s_actions_metad.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerSettingsCache::Schema::s_appConfigurations_metadata__ @ 0x18000BB50 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerSettingsCache--Schema--s_appConf.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerSettings::Schema::s_appTools_metadata__ @ 0x18000BBA0 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerSettings--Schema--s_appTools_met.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerActions::Schema::s_defaultActionId_metadata__ @ 0x18000BCC0 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerActions--Schema--s_defaultAction.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerActions::Schema::s_defaultActionIndex_metadata__ @ 0x18000BD20 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerActions--Schema--s__ea_18000BD20.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerSettings::Schema::s_defaultActions_metadata__ @ 0x18000BD80 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerSettings--Schema--s_defaultActio.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerActionsCache::Schema::s_displayName_metadata__ @ 0x18000BDD0 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerActionsCache--Schema--s_displayN.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerTool::Schema::s_displayName_metadata__ @ 0x18000BE20 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerTool--Schema--s_displayName_meta.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerActionsCache::Schema::s_iconPath_metadata__ @ 0x18000BE70 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerActionsCache--Schema--s_iconPath.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerTool::Schema::s_iconText_metadata__ @ 0x18000BEC0 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerTool--Schema--s_iconText_metadat.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerActionsCache::Schema::s_imagePath_metadata__ @ 0x18000BF10 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerActionsCache--Schema--s_imagePat.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerTool::Schema::s_toolId_metadata__ @ 0x18000C100 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerTool--Schema--s_toolId_metadata_.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerActions::Schema::s_triggers_metadata__ @ 0x18000C160 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerActions--Schema--s_triggers_meta.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerTool::Schema::s_virtualKeyActions_metadata__ @ 0x18000C1B0 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerTool--Schema--s_virtualKeyAction.c)
+ *     ??0Metadata@bond@@QEAA@XZ @ 0x180243EF0 (--0Metadata@bond@@QEAA@XZ.c)
+ * Callees:
+ *     ??0?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@$0A@@std@@@std@@QEAA@AEBU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@1@@Z @ 0x180243D30 (--0-$_Tree@V-$_Tmap_traits@V-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@V12@U-$.c)
+ */
+
+_QWORD *__fastcall std::map<std::string,std::string>::map<std::string,std::string>(_QWORD *a1)
+{
+  std::_Tree<std::_Tmap_traits<std::string,std::string,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>,0>>::_Tree<std::_Tmap_traits<std::string,std::string,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>,0>>(a1);
+  return a1;
+}

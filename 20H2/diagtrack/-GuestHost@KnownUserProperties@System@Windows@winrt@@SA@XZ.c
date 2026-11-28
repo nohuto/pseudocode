@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?GuestHost@KnownUserProperties@System@Windows@winrt@@SA@XZ @ 0x180187238
+ * Callers:
+ *     ?OnUserAuthStatusChanged@UserManager@Diagnostics@Microsoft@@AEAAJUUserWatcher@System@Windows@winrt@@UUserChangedEventArgs@567@@Z @ 0x180187600 (-OnUserAuthStatusChanged@UserManager@Diagnostics@Microsoft@@AEAAJUUserWatcher@System@Windows@win.c)
+ *     ?OnUserRemoved@UserManager@Diagnostics@Microsoft@@AEAAJUUserWatcher@System@Windows@winrt@@UUserChangedEventArgs@567@@Z @ 0x180187A80 (-OnUserRemoved@UserManager@Diagnostics@Microsoft@@AEAAJUUserWatcher@System@Windows@winrt@@UUserC.c)
+ * Callees:
+ *     ??$call@AEAV_lambda_a9e282ac04def724209d88fb167881cd_@@@?$factory_cache_entry@UKnownUserProperties@System@Windows@winrt@@UIKnownUserPropertiesStatics@234@@impl@winrt@@QEAA?AUhstring@2@AEAV_lambda_a9e282ac04def724209d88fb167881cd_@@@Z @ 0x180184E08 (--$call@AEAV_lambda_a9e282ac04def724209d88fb167881cd_@@@-$factory_cache_entry@UKnownUserProperti.c)
+ */
+
+__int64 __fastcall winrt::Windows::System::KnownUserProperties::GuestHost(__int64 a1)
+{
+  winrt::impl::factory_cache_entry<winrt::Windows::System::KnownUserProperties,winrt::Windows::System::IKnownUserPropertiesStatics>::call<_lambda_a9e282ac04def724209d88fb167881cd_ &>(
+    a1,
+    a1);
+  return a1;
+}

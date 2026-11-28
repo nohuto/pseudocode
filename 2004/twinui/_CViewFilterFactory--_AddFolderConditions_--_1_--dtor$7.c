@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CViewFilterFactory::_AddFolderConditions_::_1_::dtor$7 @ 0x180308470
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CViewFilterFactory::_AddFolderConditions_::_1_::dtor_7(__int64 a1, __int64 a2)
+{
+  Microsoft::WRL::ComPtr<IComponentUIEventHandler>::~ComPtr<IComponentUIEventHandler>((__int64 *)(a2 + 80));
+}

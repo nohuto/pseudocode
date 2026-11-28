@@ -1,0 +1,14 @@
+/*
+ * XREFs of _std::_Tree_std::_Tmap_traits_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____const__Microsoft::Diagnostics::PrivacyEvents::PersonalizationInformation_std::less_void__std::allocator_std::pair_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____const__Microsoft::Diagnostics::PrivacyEvents::PersonalizationInformation____0___::_Emplace_std::basic_string_view_wchar_t_std::char_traits_wchar_t____&_Microsoft::Diagnostics::PrivacyEvents::PersonalizationInformation_&__::_1_::dtor$0 @ 0x18037A537
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall std::_Tree_std::_Tmap_traits_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____const__Microsoft::Diagnostics::PrivacyEvents::PersonalizationInformation_std::less_void__std::allocator_std::pair_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____const__Microsoft::Diagnostics::PrivacyEvents::PersonalizationInformation____0___::_Emplace_std::basic_string_view_wchar_t_std::char_traits_wchar_t______Microsoft::Diagnostics::PrivacyEvents::PersonalizationInformation____::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2)
+{
+  std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::pair<std::wstring,long> const,long>,void *>>>::~_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::pair<std::wstring,long> const,long>,void *>>>(a2 + 32);
+}

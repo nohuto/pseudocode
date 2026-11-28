@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?Append@CAssocList@@UAGJABU_GUID@@PBG@Z @ 0x69A714B0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$CComPtr@UIDiscMaster2@@@ATL@@QAE@XZ @ 0x698A8960 (--1-$CComPtr@UIDiscMaster2@@@ATL@@QAE@XZ.c)
+ *     ?AssocElemCreateForClass@@YGJABU_GUID@@PBG0PAPAX@Z @ 0x69927B59 (-AssocElemCreateForClass@@YGJABU_GUID@@PBG0PAPAX@Z.c)
+ *     ??$_Add@ABV?$CComPtr@UIAssociationElement@@@ATL@@@?$CTSimpleArray@V?$CComPtr@UIAssociationElement@@@ATL@@$0PPPPPPPO@V?$CTPolicyLocalMem@V?$CComPtr@UIAssociationElement@@@ATL@@@@V?$CSimpleArrayStandardCompareHelper@V?$CComPtr@UIAssociationElement@@@ATL@@@@V?$CSimpleArrayStandardMergeHelper@V?$CComPtr@UIAssociationElement@@@ATL@@@@@@QAEJABV?$CComPtr@UIAssociationElement@@@ATL@@PAI@Z @ 0x6996AC5B (--$_Add@ABV-$CComPtr@UIAssociationElement@@@ATL@@@-$CTSimpleArray@V-$CComPtr@UIAssociationElemen.c)
+ *     @__security_check_cookie@4 @ 0x6997BDB0 (@__security_check_cookie@4.c)
+ *     __EH_epilog3_GS @ 0x699A816A (__EH_epilog3_GS.c)
+ *     __EH_prolog3_GS @ 0x699A81C0 (__EH_prolog3_GS.c)
+ */
+
+int __userpurge CAssocList::Append@<eax>(
+        void **a1@<ebx>,
+        CAssocList *this,
+        const struct _GUID *a3,
+        const unsigned __int16 *a4)
+{
+  int v4; // ecx
+  int v5; // esi
+  const struct _GUID *v7; // [esp+0h] [ebp-24h]
+  void **v8; // [esp+4h] [ebp-20h]
+  unsigned __int16 v9[2]; // [esp+10h] [ebp-14h] BYREF
+  int v10; // [esp+20h] [ebp-4h]
+
+  *(_DWORD *)v9 = 0;
+  v10 = 0;
+  v5 = AssocElemCreateForClass(a4, (int)a3, &_GUID_d8f6ad5b_b44f_4bcc_88fd_eb3473db7502, v9, v7, v8);
+  if ( v5 >= 0 )
+    v5 = CTSimpleArray<ATL::CComPtr<IAssociationElement>,4294967294,CTPolicyLocalMem<ATL::CComPtr<IAssociationElement>>,CSimpleArrayStandardCompareHelper<ATL::CComPtr<IAssociationElement>>,CSimpleArrayStandardMergeHelper<ATL::CComPtr<IAssociationElement>>>::_Add<ATL::CComPtr<IAssociationElement> const &>(
+           (_DWORD *)this + 3,
+           a1,
+           (int *)v9,
+           v4);
+  ATL::CComPtr<IDiscMaster2>::~CComPtr<IDiscMaster2>((int *)v9);
+  return v5;
+}

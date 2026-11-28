@@ -1,0 +1,58 @@
+/*
+ * XREFs of PmQueryStorageProperty @ 0x1C001C4B4
+ * Callers:
+ *     PmStartDevice @ 0x1C00053CC (PmStartDevice.c)
+ * Callees:
+ *     __security_check_cookie @ 0x1C0008050 (__security_check_cookie.c)
+ *     memset @ 0x1C0008800 (memset.c)
+ *     PmSendDeviceControl @ 0x1C001C5E8 (PmSendDeviceControl.c)
+ */
+
+__int64 __fastcall PmQueryStorageProperty(__int64 a1, int a2, ULONG a3, PVOID *a4)
+{
+  int v8; // esi
+  _DWORD *PoolWithTag; // rax
+  _DWORD *v10; // rbx
+  _DEVICE_OBJECT *v11; // rcx
+  __int64 v13; // [rsp+40h] [rbp-58h] BYREF
+  int NumberOfBytes_4; // [rsp+48h] [rbp-50h] BYREF
+  int v15; // [rsp+4Ch] [rbp-4Ch]
+  int v16; // [rsp+50h] [rbp-48h]
+
+  NumberOfBytes_4 = a2;
+  v16 = 0;
+  v15 = 0;
+  v13 = 0LL;
+  v8 = PmSendDeviceControl(*(PDEVICE_OBJECT *)(a1 + 24), 0x2D1400u, &NumberOfBytes_4, 0xCu, &v13, 8u, 0);
+  if ( v8 >= 0 )
+  {
+    if ( HIDWORD(v13) > a3 )
+      a3 = HIDWORD(v13);
+    PoolWithTag = ExAllocatePoolWithTag((POOL_TYPE)512, a3, 0x42496D50u);
+    v10 = PoolWithTag;
+    if ( PoolWithTag )
+    {
+      memset(PoolWithTag, 0, a3);
+      v11 = *(_DEVICE_OBJECT **)(a1 + 24);
+      v15 = 0;
+      NumberOfBytes_4 = a2;
+      v8 = PmSendDeviceControl(v11, 0x2D1400u, &NumberOfBytes_4, 0xCu, v10, a3, 0);
+      if ( v8 >= 0 )
+      {
+        if ( v10[1] != a3 )
+          v10[1] = a3;
+        if ( *a4 )
+          ExFreePoolWithTag(*a4, 0);
+        *a4 = v10;
+        v10 = 0LL;
+      }
+      if ( v10 )
+        ExFreePoolWithTag(v10, 0);
+    }
+    else
+    {
+      return (unsigned int)-1073741670;
+    }
+  }
+  return (unsigned int)v8;
+}

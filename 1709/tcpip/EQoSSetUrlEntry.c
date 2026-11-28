@@ -1,0 +1,45 @@
+/*
+ * XREFs of EQoSSetUrlEntry @ 0x1C015D018
+ * Callers:
+ *     EQoSpBuildFinalUrlTable @ 0x1C021CD44 (EQoSpBuildFinalUrlTable.c)
+ * Callees:
+ *     memmove @ 0x1C00BBF00 (memmove.c)
+ *     memset @ 0x1C00BC240 (memset.c)
+ *     WPP_SF_Z @ 0x1C015F4C8 (WPP_SF_Z.c)
+ */
+
+__int64 __fastcall EQoSSetUrlEntry(unsigned __int16 *a1, const void **a2, _OWORD *a3, __int64 a4, _QWORD *a5)
+{
+  SIZE_T v7; // rdx
+  PVOID PoolWithTag; // rax
+
+  v7 = *(unsigned __int16 *)a2;
+  *a1 = v7;
+  a1[1] = v7;
+  PoolWithTag = ExAllocatePoolWithTag((POOL_TYPE)512, v7, 0x72555145u);
+  *((_QWORD *)a1 + 1) = PoolWithTag;
+  if ( PoolWithTag )
+  {
+    memmove(PoolWithTag, a2[1], *a1);
+    *(_OWORD *)(a1 + 28) = *(_OWORD *)a4;
+    *((_QWORD *)a1 + 9) = *(_QWORD *)(a4 + 16);
+    *((_DWORD *)a1 + 20) = *(_DWORD *)(a4 + 24);
+    *((_OWORD *)a1 + 1) = *a3;
+    *((_OWORD *)a1 + 2) = a3[1];
+    *((_QWORD *)a1 + 6) = *((_QWORD *)a3 + 4);
+    memset(a3, 0, 0x28uLL);
+    *((_QWORD *)a1 + 11) = *a5;
+    *a5 = 0LL;
+    return 0LL;
+  }
+  else
+  {
+    if ( WPP_GLOBAL_Control != (PDEVICE_OBJECT)&WPP_GLOBAL_Control
+      && *((_BYTE *)WPP_GLOBAL_Control + 41) >= 2u
+      && (*((_DWORD *)WPP_GLOBAL_Control + 11) & 0x40000) != 0 )
+    {
+      WPP_SF_Z(*((_QWORD *)WPP_GLOBAL_Control + 3), 23LL, &WPP_8fa90324313334072315313b79c75b93_Traceguids, a2);
+    }
+    return 3221225495LL;
+  }
+}

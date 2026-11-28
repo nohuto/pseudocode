@@ -1,0 +1,14 @@
+/*
+ * XREFs of ?get_FileOpenPickerUI@CFileOpenPickerActivatedEventArgs@@UEAAJPEAPEAUIFileOpenPickerUI@Provider@Pickers@Storage@Windows@@@Z @ 0x1804785A0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CFileOpenPickerActivatedEventArgs::get_FileOpenPickerUI(
+        SizeConversionViewInfo **this,
+        struct Windows::Storage::Pickers::Provider::IFileOpenPickerUI **a2)
+{
+  return CMarshaledInterface::_Unmarshal(this + 8, &GUID_dda45a10_f9d4_40c4_8af5_c5b6b5a61d1d, (void **)a2, 0);
+}

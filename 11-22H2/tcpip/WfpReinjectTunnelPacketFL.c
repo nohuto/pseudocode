@@ -1,0 +1,74 @@
+/*
+ * XREFs of WfpReinjectTunnelPacketFL @ 0x1C015D29C
+ * Callers:
+ *     IppInspectQueryRealNextHopInterfaceComplete @ 0x1C015C4F0 (IppInspectQueryRealNextHopInterfaceComplete.c)
+ *     WfpDiscoverPhysicalNexthopInterfaceComplete @ 0x1C015D0FC (WfpDiscoverPhysicalNexthopInterfaceComplete.c)
+ * Callees:
+ *     WfpReportSysErrorAsNtStatus @ 0x1C005B124 (WfpReportSysErrorAsNtStatus.c)
+ *     WfpRaiseIrqlToDispatchLevel @ 0x1C00CE244 (WfpRaiseIrqlToDispatchLevel.c)
+ *     memset @ 0x1C00D4400 (memset.c)
+ *     IppInspectForwardedPacket @ 0x1C0160600 (IppInspectForwardedPacket.c)
+ *     IppInspectInjectForward @ 0x1C018EDA0 (IppInspectInjectForward.c)
+ */
+
+__int64 __fastcall WfpReinjectTunnelPacketFL(__int64 a1)
+{
+  unsigned int v2; // edi
+  char v3; // si
+  KIRQL v4; // r14
+  __int64 v5; // r8
+  int v6; // eax
+  __int64 v7; // rcx
+  int v8; // r9d
+  _DWORD *v9; // rcx
+  _QWORD v11[12]; // [rsp+38h] [rbp-9h] BYREF
+
+  v2 = 0;
+  memset(v11, 0, 0x58uLL);
+  v3 = 0;
+  v11[0] = *(_QWORD *)(a1 + 136);
+  v4 = 0;
+  LODWORD(v11[1]) = *(_DWORD *)(a1 + 144);
+  BYTE4(v11[1]) = *(_BYTE *)(a1 + 164);
+  v11[2] = *(_QWORD *)(a1 + 152);
+  LODWORD(v11[3]) = *(_DWORD *)(a1 + 160);
+  BYTE4(v11[3]) = *(_BYTE *)(a1 + 165);
+  v11[4] = a1 + 166;
+  v11[5] = a1 + 52;
+  LODWORD(v11[6]) = *(_DWORD *)(a1 + 184);
+  v11[7] = *(_QWORD *)a1;
+  v11[8] = *(_QWORD *)(a1 + 72);
+  if ( KeGetCurrentIrql() != 2 )
+  {
+    v4 = WfpRaiseIrqlToDispatchLevel();
+    v3 = 1;
+  }
+  v6 = IppInspectForwardedPacket(*(unsigned int *)(a1 + 48), v11, v5);
+  if ( v6 )
+  {
+    if ( v6 != 3 )
+      v2 = WfpReportSysErrorAsNtStatus(v7, (int)"WfpReinjectTunnelPacketFL", -1073741285);
+  }
+  else
+  {
+    LOBYTE(v8) = 1;
+    IppInspectInjectForward(
+      *(_DWORD *)(a1 + 48),
+      *(_DWORD *)(a1 + 80),
+      *(_DWORD *)(*(_QWORD *)(a1 + 152) + 8LL),
+      v8,
+      *(_QWORD *)(a1 + 72));
+    *(_QWORD *)(a1 + 72) = 0LL;
+  }
+  if ( v3 )
+  {
+    if ( gWfpPerProContext )
+    {
+      v9 = *(_DWORD **)(72 * KeGetCurrentProcessorNumberEx(0LL) + gWfpPerProContext);
+      if ( (unsigned int)(*v9 - 4) <= 1 )
+        *v9 = 0;
+    }
+    KeLowerIrql(v4);
+  }
+  return v2;
+}

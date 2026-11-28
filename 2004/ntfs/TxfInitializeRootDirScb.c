@@ -1,0 +1,104 @@
+/*
+ * XREFs of TxfInitializeRootDirScb @ 0x1C017D838
+ * Callers:
+ *     TxfStartRm @ 0x1C0180F50 (TxfStartRm.c)
+ *     TxfFsctlCreateSecondaryRm @ 0x1C025E230 (TxfFsctlCreateSecondaryRm.c)
+ * Callees:
+ *     NtfsDecrementCloseCounts @ 0x1C0003940 (NtfsDecrementCloseCounts.c)
+ *     NtfsAcquireExclusiveFcb @ 0x1C0003CB0 (NtfsAcquireExclusiveFcb.c)
+ *     NtfsReleaseFcbEx @ 0x1C00047D0 (NtfsReleaseFcbEx.c)
+ *     NtfsSetCcFileSizes @ 0x1C001318C (NtfsSetCcFileSizes.c)
+ *     NtfsStatusTraceAndDebugInternal @ 0x1C0018BA0 (NtfsStatusTraceAndDebugInternal.c)
+ *     NtfsIncrementCloseCounts @ 0x1C00231E0 (NtfsIncrementCloseCounts.c)
+ *     memset @ 0x1C0033900 (memset.c)
+ *     NtfsTryOpenFcb @ 0x1C00D4EE8 (NtfsTryOpenFcb.c)
+ *     NtfsBuildNormalizedNameWithTxfIsolation @ 0x1C00D9134 (NtfsBuildNormalizedNameWithTxfIsolation.c)
+ *     NtfsLookupInFileRecord @ 0x1C00DCA50 (NtfsLookupInFileRecord.c)
+ *     NtfsDeleteInternalAttributeStream @ 0x1C00F7C68 (NtfsDeleteInternalAttributeStream.c)
+ *     NtfsCleanupAttributeContext @ 0x1C0138FAC (NtfsCleanupAttributeContext.c)
+ *     NtfsCheckpointCurrentTransaction @ 0x1C0146F9C (NtfsCheckpointCurrentTransaction.c)
+ *     NtfsUpdateScbFromAttribute @ 0x1C0151750 (NtfsUpdateScbFromAttribute.c)
+ *     TxfReadTxfEpoch @ 0x1C017EAA4 (TxfReadTxfEpoch.c)
+ *     NtfsInitializeDirectory @ 0x1C0185D9C (NtfsInitializeDirectory.c)
+ */
+
+void __fastcall TxfInitializeRootDirScb(__int64 a1, __int64 a2, __int64 a3)
+{
+  char v6; // r15
+  __int64 *v7; // r14
+  __int64 v8; // rcx
+  int v9; // eax
+  NTSTATUS v10; // edi
+  __int64 v11; // rcx
+  int v12; // [rsp+54h] [rbp-A4h] BYREF
+  __int64 v13; // [rsp+58h] [rbp-A0h]
+  __int64 v14[11]; // [rsp+60h] [rbp-98h] BYREF
+  __int64 v15; // [rsp+110h] [rbp+18h] BYREF
+  NTSTATUS Status; // [rsp+118h] [rbp+20h]
+
+  v15 = a3;
+  memset(v14, 0, sizeof(v14));
+  v13 = 0LL;
+  v6 = 0;
+  v12 = 0;
+  if ( !a3 )
+  {
+    v6 = 1;
+    Status = NtfsTryOpenFcb(a1, *(_QWORD *)(a2 + 16), 1, &v15, *(_QWORD *)(a2 + 88));
+    if ( Status < 0 )
+    {
+      v10 = Status;
+      if ( NtfsStatusDebugFlags
+        && (unsigned int)Status < 0xFFFFFFED
+        && Status != -1073741802
+        && (unsigned int)(Status + 2147483643) > 1
+        && Status != -1073741608 )
+      {
+        NtfsStatusTraceAndDebugInternal(a1, (unsigned int)Status, 3342610LL);
+      }
+      ExRaiseStatus(v10);
+    }
+  }
+  NtfsAcquireExclusiveFcb(a1, v15, 0LL, 0);
+  v7 = (__int64 *)(a2 + 96);
+  if ( !*(_QWORD *)(a2 + 96) )
+  {
+    v13 = a2 + 96;
+    NtfsInitializeDirectory(a1, a2 + 96);
+    NtfsIncrementCloseCounts(*v7, a2 == *(_QWORD *)(*(_QWORD *)(a2 + 16) + 6296LL), 0);
+    if ( NtfsLookupInFileRecord(a1, v15, (_DWORD *)(v15 + 8), 0xA0u, &NtfsFileNameIndex, 0LL, 0, 0LL, 0, (__int64)v14) )
+    {
+      NtfsUpdateScbFromAttribute(a1, *v7, v14[0]);
+      NtfsSetCcFileSizes(*(_FILE_OBJECT **)(*v7 + 264), *v7, (struct _CC_FILE_SIZES *)(*v7 + 24));
+    }
+    NtfsCleanupAttributeContext(v8, v14);
+    NtfsDeleteInternalAttributeStream(a1, *v7, 0, 0);
+    v13 = 0LL;
+  }
+  if ( (unsigned __int8)TxfReadTxfEpoch(a1, v15, &v12) )
+  {
+    v9 = v12;
+    if ( !v12 )
+      v9 = 1;
+    *(_DWORD *)(a2 + 584) = v9;
+  }
+  else
+  {
+    *(_DWORD *)(a2 + 584) = 1;
+  }
+  if ( !*(_WORD *)(*v7 + 624) )
+    NtfsBuildNormalizedNameWithTxfIsolation(a1, *(_QWORD *)(*v7 + 168), *v7, 0, 0LL, 0LL, (_OWORD *)(*v7 + 624));
+  if ( *(_DWORD *)(a1 + 24) )
+    NtfsCheckpointCurrentTransaction(a1);
+  NtfsReleaseFcbEx(a1, v15, 0);
+  NtfsCleanupAttributeContext(v11, v14);
+  if ( v6 )
+  {
+    if ( v15 )
+    {
+      ExAcquirePushLockSharedEx(*(_QWORD *)(v15 + 96) + 656LL, 0LL);
+      _InterlockedDecrement((volatile signed __int32 *)(v15 + 28));
+      ExReleasePushLockEx(*(_QWORD *)(v15 + 96) + 656LL, 0LL);
+    }
+  }
+}

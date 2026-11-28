@@ -1,0 +1,20 @@
+/*
+ * XREFs of ??1CInsertDiscDialog@@AEAA@XZ @ 0x18053AFE4
+ * Callers:
+ *     ?IsValidMediaPresent@@YAHPEAUHWND__@@HHH@Z @ 0x18053B04C (-IsValidMediaPresent@@YAHPEAUHWND__@@HHH@Z.c)
+ * Callees:
+ *     ??$SafeRelease@VCSuppressAutoplay@@@@YAXPEAPEAVCSuppressAutoplay@@@Z @ 0x18025C638 (--$SafeRelease@VCSuppressAutoplay@@@@YAXPEAPEAVCSuppressAutoplay@@@Z.c)
+ */
+
+void __fastcall CInsertDiscDialog::~CInsertDiscDialog(CInsertDiscDialog *this)
+{
+  HICON v2; // rcx
+
+  v2 = (HICON)*((_QWORD *)this + 5);
+  if ( v2 )
+    DestroyIcon(v2);
+  SafeRelease<CSuppressAutoplay>((CSuppressAutoplay **)this + 8);
+  LocalFree(*((HLOCAL *)this + 6));
+  LocalFree(*((HLOCAL *)this + 7));
+  CoTaskMemFree(*((LPVOID *)this + 2));
+}

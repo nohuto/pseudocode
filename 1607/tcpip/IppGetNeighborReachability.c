@@ -1,0 +1,24 @@
+/*
+ * XREFs of IppGetNeighborReachability @ 0x1C01629E4
+ * Callers:
+ *     IppFindNextBestRouteAtDpc @ 0x1C0021B6C (IppFindNextBestRouteAtDpc.c)
+ * Callees:
+ *     RtlAcquireReadLockAtDpcLevel @ 0x1C00250BC (RtlAcquireReadLockAtDpcLevel.c)
+ */
+
+__int64 __fastcall IppGetNeighborReachability(__int64 a1)
+{
+  __int64 v1; // rbx
+  __int64 v3; // rdi
+  __int64 result; // rax
+
+  v1 = *(_QWORD *)(a1 + 16);
+  v3 = *(_QWORD *)(v1 + 8);
+  RtlAcquireReadLockAtDpcLevel((volatile signed __int32 *)(v3 + 288));
+  if ( *(_DWORD *)(v1 + 88) == 1 )
+    result = 2 - (unsigned int)(*(_BYTE *)(a1 + 68) != 0);
+  else
+    result = 0LL;
+  _InterlockedDecrement((volatile signed __int32 *)(v3 + 296));
+  return result;
+}

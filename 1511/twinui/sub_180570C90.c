@@ -1,0 +1,40 @@
+/*
+ * XREFs of sub_180570C90 @ 0x180570C90
+ * Callers:
+ *     sub_18015AF70 @ 0x18015AF70 (sub_18015AF70.c)
+ *     sub_18015AF80 @ 0x18015AF80 (sub_18015AF80.c)
+ *     sub_18015AF90 @ 0x18015AF90 (sub_18015AF90.c)
+ *     sub_18015AFA0 @ 0x18015AFA0 (sub_18015AFA0.c)
+ *     sub_18015AFB0 @ 0x18015AFB0 (sub_18015AFB0.c)
+ *     sub_18015BCB0 @ 0x18015BCB0 (sub_18015BCB0.c)
+ *     sub_18015D910 @ 0x18015D910 (sub_18015D910.c)
+ *     sub_18015D920 @ 0x18015D920 (sub_18015D920.c)
+ *     sub_18015D930 @ 0x18015D930 (sub_18015D930.c)
+ *     sub_18015D940 @ 0x18015D940 (sub_18015D940.c)
+ *     sub_18015D950 @ 0x18015D950 (sub_18015D950.c)
+ *     sub_18015D960 @ 0x18015D960 (sub_18015D960.c)
+ *     sub_18015F250 @ 0x18015F250 (sub_18015F250.c)
+ *     sub_18015F870 @ 0x18015F870 (sub_18015F870.c)
+ *     sub_18015FEF0 @ 0x18015FEF0 (sub_18015FEF0.c)
+ *     sub_18015FF00 @ 0x18015FF00 (sub_18015FF00.c)
+ *     sub_180161320 @ 0x180161320 (sub_180161320.c)
+ *     sub_180161CC0 @ 0x180161CC0 (sub_180161CC0.c)
+ *     sub_180161CD0 @ 0x180161CD0 (sub_180161CD0.c)
+ *     sub_1801626D0 @ 0x1801626D0 (sub_1801626D0.c)
+ *     sub_180165D90 @ 0x180165D90 (sub_180165D90.c)
+ *     sub_180168180 @ 0x180168180 (sub_180168180.c)
+ *     sub_180168D10 @ 0x180168D10 (sub_180168D10.c)
+ *     sub_180169DC0 @ 0x180169DC0 (sub_180169DC0.c)
+ *     sub_180169DD0 @ 0x180169DD0 (sub_180169DD0.c)
+ *     sub_180169DE0 @ 0x180169DE0 (sub_180169DE0.c)
+ *     sub_180169DF0 @ 0x180169DF0 (sub_180169DF0.c)
+ *     sub_18016B600 @ 0x18016B600 (sub_18016B600.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 sub_180570C90()
+{
+  RoOriginateError(2147500033LL, 0LL);
+  return 2147500033LL;
+}

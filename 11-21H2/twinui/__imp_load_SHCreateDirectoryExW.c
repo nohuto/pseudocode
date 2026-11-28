@@ -1,0 +1,12 @@
+/*
+ * XREFs of __imp_load_SHCreateDirectoryExW @ 0x1800B13DD
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 load_SHCreateDirectoryExW()
+{
+  return _tailMerge_api_ms_win_shell_shdirectory_l1_1_0_dll();
+}

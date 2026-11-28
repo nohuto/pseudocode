@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CPinnedList::ApplyAppendDefaultTaskbarLayout_::_1_::dtor$1 @ 0x180139763
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CPinnedList::ApplyAppendDefaultTaskbarLayout_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  return CCoSimpleArray<_tagpropertykey,4294967294,CSimpleArrayStandardCompareHelper<_tagpropertykey>>::~CCoSimpleArray<_tagpropertykey,4294967294,CSimpleArrayStandardCompareHelper<_tagpropertykey>>(a2 + 56);
+}

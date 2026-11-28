@@ -1,0 +1,26 @@
+/*
+ * XREFs of sub_1803C8F34 @ 0x1803C8F34
+ * Callers:
+ *     sub_1803CACA0 @ 0x1803CACA0 (sub_1803CACA0.c)
+ * Callees:
+ *     __security_check_cookie @ 0x180111690 (__security_check_cookie.c)
+ */
+
+__int64 __fastcall sub_1803C8F34(__int64 a1, __int64 a2)
+{
+  unsigned int v3; // ebx
+  __int64 v4; // rax
+  _QWORD v6[2]; // [rsp+20h] [rbp-38h] BYREF
+  _QWORD v7[2]; // [rsp+30h] [rbp-28h] BYREF
+
+  v3 = 0;
+  if ( (int)SHCORE_142(a1, v6) >= 0 && (int)SHCORE_142(a2, v7) >= 0 )
+  {
+    v4 = v6[0] - v7[0];
+    if ( v6[0] == v7[0] )
+      v4 = v6[1] - v7[1];
+    if ( !v4 )
+      return 1;
+  }
+  return v3;
+}

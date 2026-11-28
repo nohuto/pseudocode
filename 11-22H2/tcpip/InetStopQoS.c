@@ -1,0 +1,16 @@
+/*
+ * XREFs of InetStopQoS @ 0x1C01D3B80
+ * Callers:
+ *     TcpStopQoSClientModule @ 0x1C0153A80 (TcpStopQoSClientModule.c)
+ *     UdpStopQoSClientModule @ 0x1C0159030 (UdpStopQoSClientModule.c)
+ * Callees:
+ *     InetDereferenceTransport @ 0x1C01409AC (InetDereferenceTransport.c)
+ */
+
+__int64 __fastcall InetStopQoS(__int64 a1)
+{
+  NmrDeregisterClient(*(HANDLE *)(a1 + 424));
+  NmrWaitForClientDeregisterComplete(*(HANDLE *)(a1 + 424));
+  *(_QWORD *)(a1 + 424) = 0LL;
+  return InetDereferenceTransport((volatile signed __int32 *)a1);
+}

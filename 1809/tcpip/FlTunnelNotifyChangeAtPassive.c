@@ -1,0 +1,40 @@
+/*
+ * XREFs of FlTunnelNotifyChangeAtPassive @ 0x1C01B1990
+ * Callers:
+ *     <none>
+ * Callees:
+ *     RoReferenceEx @ 0x1C009A15C (RoReferenceEx.c)
+ *     _guard_dispatch_icall_nop @ 0x1C00E5800 (_guard_dispatch_icall_nop.c)
+ *     memset @ 0x1C00E5B80 (memset.c)
+ */
+
+void __fastcall FlTunnelNotifyChangeAtPassive(PDEVICE_OBJECT DeviceObject, char *Context)
+{
+  __int64 v3; // r14
+  __int128 v4; // xmm0
+  __int64 v5; // xmm1_8
+  _OWORD v6[4]; // [rsp+20h] [rbp-48h] BYREF
+
+  v3 = *(_QWORD *)(*(_QWORD *)Context + 224LL);
+  if ( RoReferenceEx((volatile signed __int32 *)(*(_QWORD *)Context + 232LL)) )
+  {
+    if ( RoReferenceEx((volatile signed __int32 *)(v3 + 48)) )
+    {
+      memset(v6, 0, sizeof(v6));
+      v4 = *(_OWORD *)(Context + 24);
+      *(_QWORD *)&v6[0] = *(_QWORD *)v3;
+      v5 = *((_QWORD *)Context + 5);
+      HIDWORD(v6[0]) = *((_DWORD *)Context + 4);
+      v6[2] = v4;
+      WORD4(v6[0]) = 0;
+      *(_QWORD *)&v6[3] = v5;
+      DWORD2(v6[3]) = 1;
+      (*(void (__fastcall **)(_OWORD *))(*(_QWORD *)(v3 + 8) + 8LL))(v6);
+      if ( _InterlockedExchangeAdd((volatile signed __int32 *)(v3 + 48), 0xFFFFFFFE) == 3 )
+        KeSetEvent((PRKEVENT)(v3 + 56), 0, 0);
+    }
+    _InterlockedExchangeAdd((volatile signed __int32 *)(*(_QWORD *)Context + 232LL), 0xFFFFFFFE);
+  }
+  IoFreeWorkItem(*((PIO_WORKITEM *)Context + 1));
+  ExFreePoolWithTag(Context, 0x676E7049u);
+}

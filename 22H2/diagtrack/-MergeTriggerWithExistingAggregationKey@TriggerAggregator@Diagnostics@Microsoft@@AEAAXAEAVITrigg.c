@@ -1,0 +1,263 @@
+/*
+ * XREFs of ?MergeTriggerWithExistingAggregationKey@TriggerAggregator@Diagnostics@Microsoft@@AEAAXAEAVITriggerInst@23@0@Z @ 0x18003F2AC
+ * Callers:
+ *     ?AddTrigger@TriggerAggregator@Diagnostics@Microsoft@@QEAAXAEBV?$shared_ptr@VITriggerInst@Diagnostics@Microsoft@@@std@@@Z @ 0x18003EE94 (-AddTrigger@TriggerAggregator@Diagnostics@Microsoft@@QEAAXAEBV-$shared_ptr@VITriggerInst@Diagnos.c)
+ * Callees:
+ *     _tlgKeywordOn @ 0x180001010 (_tlgKeywordOn.c)
+ *     ??$Write@U_tlgWrapperBinary@@U?$_tlgWrapperByVal@$07@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU_tlgWrapperBinary@@AEBU?$_tlgWrapperByVal@$07@@@Z @ 0x180006E64 (--$Write@U_tlgWrapperBinary@@U-$_tlgWrapperByVal@$07@@@-$_tlgWriteTemplate@$$A6AJPEBU_tlgProvide.c)
+ *     ??$Write@U?$_tlgWrapSz@_W@@U?$_tlgWrapSz@D@@U2@U2@U2@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapSz@_W@@AEBU?$_tlgWrapSz@D@@444@Z @ 0x18000C508 (--$Write@U-$_tlgWrapSz@_W@@U-$_tlgWrapSz@D@@U2@U2@U2@@-$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider.c)
+ *     ?Throw_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180015A7C (-Throw_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?_Tidy_deallocate@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@AEAAXXZ @ 0x18001DA40 (-_Tidy_deallocate@-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@AEAAXXZ.c)
+ *     ?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAAXXZ @ 0x18002CB30 (-_Tidy_deallocate@-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@AEAAXXZ.c)
+ *     ?compare@?$_WcharTraitsBase@_W@utl@@SAHPEB_W0_K@Z @ 0x18003DE90 (-compare@-$_WcharTraitsBase@_W@utl@@SAHPEB_W0_K@Z.c)
+ *     ?at@?$vector@UAggregateField@Diagnostics@Microsoft@@V?$allocator@UAggregateField@Diagnostics@Microsoft@@@std@@@std@@QEAAAEAUAggregateField@Diagnostics@Microsoft@@_K@Z @ 0x18003FE04 (-at@-$vector@UAggregateField@Diagnostics@Microsoft@@V-$allocator@UAggregateField@Diagnostics@Mic.c)
+ *     ?Deallocate@PodVectorBase@JsonInternal@@KAXPEAX@Z @ 0x180041400 (-Deallocate@PodVectorBase@JsonInternal@@KAXPEAX@Z.c)
+ *     ??0?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEAA@QEB_W_K@Z @ 0x1800B4860 (--0-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@QEAA@QEB_W_K@Z.c)
+ *     ??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA@QEBD_K@Z @ 0x1800BE8A4 (--0-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@QEAA@QEBD_K@Z.c)
+ *     ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@QEBD_K@Z @ 0x1800E04B0 (-assign@-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@QEAAAEAV12@QEBD_K@Z.c)
+ *     ?GetFullyQualifiedName@ITriggerInst@Diagnostics@Microsoft@@QEBA?AV?$basic_string_view@_WU?$char_traits@_W@std@@@std@@XZ @ 0x1800FBE10 (-GetFullyQualifiedName@ITriggerInst@Diagnostics@Microsoft@@QEBA-AV-$basic_string_view@_WU-$char_.c)
+ *     __security_check_cookie @ 0x1801490F0 (__security_check_cookie.c)
+ *     ?_to_string@FieldAggregationMode@Diagnostics@Microsoft@@QEBAPEBDXZ @ 0x180236BA0 (-_to_string@FieldAggregationMode@Diagnostics@Microsoft@@QEBAPEBDXZ.c)
+ *     ?Render@JsonRenderer@@QEAA?AV?$basic_string_view@DU?$char_traits@D@utl@@@utl@@AEBVJsonConstIterator@@@Z @ 0x180250C00 (-Render@JsonRenderer@@QEAA-AV-$basic_string_view@DU-$char_traits@D@utl@@@utl@@AEBVJsonConstItera.c)
+ *     _guard_dispatch_icall_nop @ 0x1802B24C0 (_guard_dispatch_icall_nop.c)
+ */
+
+// Hidden C++ exception states: #wind=6
+void __fastcall Microsoft::Diagnostics::TriggerAggregator::MergeTriggerWithExistingAggregationKey(
+        Microsoft::Diagnostics::TriggerAggregator *this,
+        struct Microsoft::Diagnostics::ITriggerInst *a2,
+        struct Microsoft::Diagnostics::ITriggerInst *a3)
+{
+  __int64 v5; // rbx
+  __int64 v6; // r8
+  __int64 v7; // r9
+  char *v8; // r15
+  unsigned __int64 i; // rbx
+  unsigned __int8 *v10; // rdi
+  __int64 v11; // r12
+  unsigned int v12; // edx
+  __int64 v13; // r9
+  __int64 v14; // r10
+  int v15; // r8d
+  int v16; // r11d
+  unsigned __int16 *v17; // rdx
+  int v18; // eax
+  int v19; // r10d
+  wil::details::in1diag3 *v20; // rcx
+  char v21; // al
+  char v22; // al
+  const wchar_t *v23; // rax
+  const wchar_t *v24; // rax
+  const wchar_t *v25; // rax
+  __int64 v26; // rcx
+  __int64 v27; // r8
+  __int64 v28; // r9
+  const wchar_t *v29; // rax
+  unsigned int v30; // eax
+  int v31; // ecx
+  const wchar_t *v32; // [rsp+50h] [rbp-B0h] BYREF
+  __m128i v33; // [rsp+58h] [rbp-A8h] BYREF
+  void **v34; // [rsp+70h] [rbp-90h] BYREF
+  void *lpMem; // [rsp+78h] [rbp-88h]
+  __int64 v36; // [rsp+80h] [rbp-80h]
+  char v37; // [rsp+88h] [rbp-78h]
+  const char *v38; // [rsp+90h] [rbp-70h]
+  __int64 v39; // [rsp+98h] [rbp-68h]
+  int v40; // [rsp+A0h] [rbp-60h]
+  char v41; // [rsp+A8h] [rbp-58h]
+  const wchar_t *v42; // [rsp+B0h] [rbp-50h] BYREF
+  const wchar_t *v43; // [rsp+B8h] [rbp-48h] BYREF
+  const wchar_t *v44; // [rsp+C0h] [rbp-40h] BYREF
+  const wchar_t *v45; // [rsp+C8h] [rbp-38h] BYREF
+  void *v46[6]; // [rsp+D0h] [rbp-30h] BYREF
+  __m128i v47; // [rsp+100h] [rbp+0h]
+  __m128i v48; // [rsp+110h] [rbp+10h] BYREF
+  char *v49[3]; // [rsp+120h] [rbp+20h] BYREF
+  unsigned __int64 v50; // [rsp+138h] [rbp+38h]
+  char *v51[4]; // [rsp+140h] [rbp+40h] BYREF
+  char *v52[4]; // [rsp+160h] [rbp+60h] BYREF
+  char *v53[4]; // [rsp+180h] [rbp+80h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+1E8h] [rbp+E8h]
+
+  if ( *(_DWORD *)&CallbackContext > 4u && (qword_18038A278 & 1) != 0 && (qword_18038A280 & 1) == qword_18038A280 )
+  {
+    v32 = (const wchar_t *)*((_QWORD *)a2 + 93);
+    v5 = *(_QWORD *)(Microsoft::Diagnostics::ITriggerInst::GetFullyQualifiedName(a2, &v48) + 8);
+    v33.m128i_i64[0] = *(_QWORD *)Microsoft::Diagnostics::ITriggerInst::GetFullyQualifiedName(a2, v46);
+    v33.m128i_i16[4] = 2 * v5;
+    _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperBinary,_tlgWrapperByVal<8>>(
+      v33.m128i_i64[0],
+      byte_18033E80A,
+      v6,
+      v7,
+      v33.m128i_i64,
+      (__int64)&v32);
+  }
+  v8 = (char *)a2 + 768;
+  if ( (((*((_QWORD *)a3 + 97) - *((_QWORD *)a3 + 96)) ^ (*((_QWORD *)a2 + 97) - *((_QWORD *)a2 + 96))) & 0xFFFFFFFFFFFFFFE0uLL) != 0 )
+  {
+    wil::details::in1diag3::Throw_Hr(
+      retaddr,
+      (void *)0xCD,
+      (__int64)"onecore\\base\\telemetry\\utc\\service\\triggers\\triggeraggregator.cpp",
+      (const char *)0x8007000DLL);
+    __debugbreak();
+  }
+  for ( i = 0LL; i < (__int64)(*((_QWORD *)a3 + 97) - *((_QWORD *)a3 + 96)) >> 5; ++i )
+  {
+    v10 = (unsigned __int8 *)std::vector<Microsoft::Diagnostics::AggregateField>::at((char *)a3 + 768, i);
+    v33 = *(__m128i *)(v10 + 8);
+    if ( !_mm_cvtsi128_si32(_mm_srli_si128(v33, 8)) )
+    {
+      wil::details::in1diag3::Throw_Hr(
+        retaddr,
+        (void *)0xD4,
+        (__int64)"onecore\\base\\telemetry\\utc\\service\\triggers\\triggeraggregator.cpp",
+        (const char *)0x80070490LL);
+      __debugbreak();
+    }
+    v11 = std::vector<Microsoft::Diagnostics::AggregateField>::at(v8, i);
+    v47 = *(__m128i *)(v11 + 8);
+    v12 = _mm_cvtsi128_si32(_mm_srli_si128(v47, 8));
+    if ( !v12 )
+    {
+      wil::details::in1diag3::Throw_Hr(
+        retaddr,
+        (void *)0xD8,
+        (__int64)"onecore\\base\\telemetry\\utc\\service\\triggers\\triggeraggregator.cpp",
+        (const char *)0x80070490LL);
+      __debugbreak();
+    }
+    v13 = *(_QWORD *)v47.m128i_i64[0];
+    v14 = *(_QWORD *)v33.m128i_i64[0];
+    if ( *(_BYTE *)(*(_QWORD *)v33.m128i_i64[0] + 4LL * v33.m128i_u32[2] + 7) != *(_BYTE *)(*(_QWORD *)v47.m128i_i64[0]
+                                                                                          + 4LL * v12
+                                                                                          + 7) )
+    {
+      wil::details::in1diag3::Throw_Hr(
+        retaddr,
+        (void *)0xDB,
+        (__int64)"onecore\\base\\telemetry\\utc\\service\\triggers\\triggeraggregator.cpp",
+        (const char *)0x8007070CLL);
+      __debugbreak();
+    }
+    v15 = *(_DWORD *)(v14 + 4LL * v33.m128i_u32[2] + 4);
+    v16 = *(_DWORD *)(v13 + 4LL * v12 + 4);
+    v17 = (unsigned __int16 *)(v13 + 4 * (v12 + 3LL));
+    if ( (v15 & 0xFFFFFFu) >= (unsigned __int64)(v16 & 0xFFFFFF) )
+      v15 = v16;
+    v18 = utl::_WcharTraitsBase<wchar_t>::compare(v14 + 4LL * v33.m128i_u32[2] + 12, v17, v15 & 0xFFFFFF);
+    v20 = retaddr;
+    if ( !v18 )
+      v18 = v19;
+    if ( v18 )
+      goto LABEL_43;
+    v49[2] = 0LL;
+    v50 = 15LL;
+    LOBYTE(v49[0]) = 0;
+    if ( !*(_DWORD *)&CallbackContext
+      || (qword_18038A278 & 1) == 0
+      || (v21 = 1, (qword_18038A280 & 1) != qword_18038A280) )
+    {
+      v21 = 0;
+    }
+    if ( v21 )
+    {
+      lpMem = 0LL;
+      v36 = 0LL;
+      v37 = 0;
+      v38 = "\r\n";
+      v39 = 2LL;
+      v40 = 2;
+      v41 = 0;
+      v34 = &UtcJsonRenderer::`vftable';
+      JsonRenderer::Render((JsonRenderer *)&v34);
+      std::string::assign(v49, v46[2], (size_t)v46[3]);
+      JsonInternal::PodVectorBase::Deallocate(lpMem);
+    }
+    if ( *v10 >= 7u )
+    {
+      wil::details::in1diag3::Throw_Hr(
+        retaddr,
+        (void *)0xE7,
+        (__int64)"onecore\\base\\telemetry\\utc\\service\\triggers\\triggeraggregator.cpp",
+        (const char *)0x80004001LL);
+LABEL_43:
+      wil::details::in1diag3::Throw_Hr(
+        v20,
+        (void *)0xDC,
+        (__int64)"onecore\\base\\telemetry\\utc\\service\\triggers\\triggeraggregator.cpp",
+        (const char *)0x8007000DLL);
+      __debugbreak();
+    }
+    ((void (__fastcall *)(unsigned __int8 *, __int64, struct Microsoft::Diagnostics::ITriggerInst *))(&Microsoft::Diagnostics::TriggerAggregator::k_fieldAggregationFunctions)[*v10])(
+      v10,
+      v11,
+      a3);
+    if ( !*(_DWORD *)&CallbackContext
+      || (qword_18038A278 & 1) == 0
+      || (v22 = 1, (qword_18038A280 & 1) != qword_18038A280) )
+    {
+      v22 = 0;
+    }
+    if ( v22 )
+    {
+      v48 = *(__m128i *)(v10 + 8);
+      std::wstring::wstring(
+        v53,
+        (void *)(*(_QWORD *)v48.m128i_i64[0] + 12LL + 4LL * (unsigned int)_mm_cvtsi128_si32(_mm_srli_si128(v48, 8))));
+      lpMem = 0LL;
+      v36 = 0LL;
+      v37 = 0;
+      v38 = "\r\n";
+      v39 = 2LL;
+      v40 = 2;
+      v41 = 0;
+      v34 = &UtcJsonRenderer::`vftable';
+      JsonRenderer::Render((JsonRenderer *)&v34);
+      std::string::string(v52, v46[4], (size_t)v46[5]);
+      JsonRenderer::Render((JsonRenderer *)&v34);
+      std::string::string(v51, v46[0], (size_t)v46[1]);
+      if ( *(_DWORD *)&CallbackContext > 4u && tlgKeywordOn((__int64)&CallbackContext, 1LL) )
+      {
+        v23 = (const wchar_t *)v52;
+        if ( v52[3] >= (char *)0x10 )
+          v23 = (const wchar_t *)v52[0];
+        v32 = v23;
+        v24 = (const wchar_t *)v51;
+        if ( v51[3] >= (char *)0x10 )
+          v24 = (const wchar_t *)v51[0];
+        v42 = v24;
+        v25 = (const wchar_t *)v49;
+        if ( v50 >= 0x10 )
+          v25 = (const wchar_t *)v49[0];
+        v43 = v25;
+        v44 = (const wchar_t *)Microsoft::Diagnostics::FieldAggregationMode::_to_string((Microsoft::Diagnostics::FieldAggregationMode *)v10);
+        v29 = (const wchar_t *)v53;
+        if ( v53[3] >= (char *)8 )
+          v29 = (const wchar_t *)v53[0];
+        v45 = v29;
+        _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<wchar_t>,_tlgWrapSz<char>,_tlgWrapSz<char>,_tlgWrapSz<char>,_tlgWrapSz<char>>(
+          v26,
+          byte_18033E747,
+          v27,
+          v28,
+          &v45,
+          &v44,
+          &v43,
+          &v42,
+          &v32);
+      }
+      std::string::_Tidy_deallocate(v51);
+      std::string::_Tidy_deallocate(v52);
+      JsonInternal::PodVectorBase::Deallocate(lpMem);
+      std::wstring::_Tidy_deallocate(v53);
+    }
+    std::string::_Tidy_deallocate(v49);
+  }
+  v30 = *((_DWORD *)a3 + 210);
+  v31 = v30 + 1;
+  if ( v30 + 1 < v30 )
+    v31 = -1;
+  *((_DWORD *)a3 + 210) = v31;
+}

@@ -1,0 +1,37 @@
+/*
+ * XREFs of ?SetUserCustomizedFlagIfNeeded@LockScreenHelper@Personalization@SystemSettings@@SAJXZ @ 0x18016B810
+ * Callers:
+ *     ?Delete@LockScreenWidgetSetting@Personalization@SystemSettings@@QEAAXXZ @ 0x18015AE60 (-Delete@LockScreenWidgetSetting@Personalization@SystemSettings@@QEAAXXZ.c)
+ *     SystemSettings::Personalization::LockScreenWidgetPicker::Open$_ResumeCoro$1 @ 0x180167AE0 (SystemSettings--Personalization--LockScreenWidgetPicker--Open$_ResumeCoro$1.c)
+ *     ?ReorderWidgetsInUIList@LockScreenWidgetsList@Personalization@SystemSettings@@AEAAXH@Z @ 0x180169B20 (-ReorderWidgetsInUIList@LockScreenWidgetsList@Personalization@SystemSettings@@AEAAXH@Z.c)
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18001A390 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ */
+
+__int64 SystemSettings::Personalization::LockScreenHelper::SetUserCustomizedFlagIfNeeded(void)
+{
+  LSTATUS v0; // eax
+  unsigned int v1; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+  int Data; // [rsp+40h] [rbp+8h] BYREF
+
+  Data = 1;
+  v0 = RegSetKeyValueW(
+         HKEY_CURRENT_USER,
+         L"Software\\Microsoft\\Windows\\CurrentVersion\\Dsh\\Widgets\\WidgetOnLock",
+         L"HasUserCustomizedWidgets",
+         4u,
+         &Data,
+         4u);
+  v1 = v0;
+  if ( v0 > 0 )
+    v1 = (unsigned __int16)v0 | 0x80070000;
+  if ( (v1 & 0x80000000) == 0 )
+    return 0LL;
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    (void *)0x1B6,
+    (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\LockScreenHelper.h",
+    (const char *)v1);
+  return v1;
+}

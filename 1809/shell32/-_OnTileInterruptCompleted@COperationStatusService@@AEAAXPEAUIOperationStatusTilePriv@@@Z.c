@@ -1,0 +1,59 @@
+/*
+ * XREFs of ?_OnTileInterruptCompleted@COperationStatusService@@AEAAXPEAUIOperationStatusTilePriv@@@Z @ 0x1802DB830
+ * Callers:
+ *     ?NotifyTileInterruptCompleted@COperationStatusService@@UEAAXPEAUIOperationStatusTilePriv@@@Z @ 0x1802CE4B0 (-NotifyTileInterruptCompleted@COperationStatusService@@UEAAXPEAUIOperationStatusTilePriv@@@Z.c)
+ * Callees:
+ *     DSA_GetItemPtr @ 0x1800A8460 (DSA_GetItemPtr.c)
+ *     DSA_DeleteItem @ 0x1800B1540 (DSA_DeleteItem.c)
+ *     __security_check_cookie @ 0x18010DC90 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180122960 (_guard_dispatch_icall_nop.c)
+ *     ?_AlertTileTimeRemainingCalculation@COperationStatusService@@AEAAXXZ @ 0x1802D3BE8 (-_AlertTileTimeRemainingCalculation@COperationStatusService@@AEAAXXZ.c)
+ *     ?_ScrollWindowToTile@COperationStatusService@@AEAAXK@Z @ 0x1802DD7C8 (-_ScrollWindowToTile@COperationStatusService@@AEAAXK@Z.c)
+ */
+
+void __fastcall COperationStatusService::_OnTileInterruptCompleted(
+        COperationStatusService *this,
+        struct IOperationStatusTilePriv *a2)
+{
+  int *v3; // rax
+  char v4; // bp
+  int v5; // esi
+  int i; // edi
+  _DWORD *ItemPtr; // rax
+  unsigned int *v8; // rax
+  int v9; // [rsp+20h] [rbp-28h] BYREF
+
+  if ( (*(int (__fastcall **)(struct IOperationStatusTilePriv *, int *))(*(_QWORD *)a2 + 72LL))(a2, &v9) >= 0 )
+  {
+    v3 = (int *)*((_QWORD *)this + 26);
+    v4 = 0;
+    if ( v3 )
+      v5 = *v3;
+    else
+      v5 = 0;
+    for ( i = 0; i < v5; ++i )
+    {
+      if ( v4 )
+        break;
+      ItemPtr = g_pfn_DSA_GetItemPtr(*((HDSA *)this + 26), i);
+      if ( ItemPtr && *ItemPtr == v9 )
+      {
+        g_pfn_DSA_DeleteItem(*((HDSA *)this + 26), i);
+        v4 = 1;
+        if ( i )
+        {
+          *((_BYTE *)this + 246) = 0;
+        }
+        else if ( *((_BYTE *)this + 246) )
+        {
+          if ( v5 > 1 )
+          {
+            v8 = (unsigned int *)g_pfn_DSA_GetItemPtr(*((HDSA *)this + 26), 0);
+            COperationStatusService::_ScrollWindowToTile(this, *v8);
+          }
+        }
+      }
+    }
+    COperationStatusService::_AlertTileTimeRemainingCalculation(this);
+  }
+}

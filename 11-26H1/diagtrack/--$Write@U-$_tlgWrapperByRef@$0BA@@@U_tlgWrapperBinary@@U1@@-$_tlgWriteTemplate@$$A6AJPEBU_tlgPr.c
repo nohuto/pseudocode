@@ -1,0 +1,41 @@
+/*
+ * XREFs of ??$Write@U?$_tlgWrapperByRef@$0BA@@@U_tlgWrapperBinary@@U1@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByRef@$0BA@@@AEBU_tlgWrapperBinary@@3@Z @ 0x180009270
+ * Callers:
+ *     ?CheckScenarioSinkStates@MatchEngine@Diagnostics@Microsoft@@AEAA_NAEBV?$shared_ptr@$$CBVIScenarioDef@Diagnostics@Microsoft@@@std@@AEBV?$shared_ptr@VScenarioInst@Diagnostics@Microsoft@@@5@@Z @ 0x1800F4338 (-CheckScenarioSinkStates@MatchEngine@Diagnostics@Microsoft@@AEAA_NAEBV-$shared_ptr@$$CBVIScenari.c)
+ * Callees:
+ *     _tlgWriteTransfer_EventWriteTransfer @ 0x1800E06F8 (_tlgWriteTransfer_EventWriteTransfer.c)
+ *     __security_check_cookie @ 0x1801FE4B0 (__security_check_cookie.c)
+ */
+
+__int64 __fastcall _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByRef<16>,_tlgWrapperBinary,_tlgWrapperByRef<16>>(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4,
+        __int64 *a5,
+        __int64 *a6,
+        __int64 *a7)
+{
+  __int64 v7; // rcx
+  _BYTE v9[32]; // [rsp+30h] [rbp-31h] BYREF
+  __int64 v10; // [rsp+50h] [rbp-11h]
+  __int64 v11; // [rsp+58h] [rbp-9h]
+  _DWORD *v12; // [rsp+60h] [rbp-1h]
+  __int64 v13; // [rsp+68h] [rbp+7h]
+  __int64 v14; // [rsp+70h] [rbp+Fh]
+  _DWORD v15[2]; // [rsp+78h] [rbp+17h] BYREF
+  __int64 v16; // [rsp+80h] [rbp+1Fh]
+  __int64 v17; // [rsp+88h] [rbp+27h]
+
+  v17 = 16LL;
+  v13 = 2LL;
+  v15[1] = 0;
+  v7 = *a7;
+  v12 = v15;
+  v16 = v7;
+  v11 = 16LL;
+  v14 = *a6;
+  v15[0] = *((unsigned __int16 *)a6 + 4);
+  v10 = *a5;
+  return tlgWriteTransfer_EventWriteTransfer(&dword_1804793B8, a2, 0LL, 0LL, 6, v9);
+}

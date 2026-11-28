@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?DeleteEntry@CUserAssist@@UEAAJPEBU_GUID@@PEBG@Z @ 0x1804EC0F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_GetLogAndEncodedPath@@YAHPEBU_GUID@@PEBGPEAGKPEAPEAVCUADBLog@@@Z @ 0x180046430 (-_GetLogAndEncodedPath@@YAHPEBU_GUID@@PEBGPEAGKPEAPEAVCUADBLog@@@Z.c)
+ *     McGenEventWrite_EtwEventWriteTransfer @ 0x1800BEC50 (McGenEventWrite_EtwEventWriteTransfer.c)
+ *     __security_check_cookie @ 0x1801117C0 (__security_check_cookie.c)
+ *     _alloca_probe @ 0x18012BE70 (_alloca_probe.c)
+ *     ?DeleteEntry2@CUADBLog@@QEAAJPEBGH@Z @ 0x1804ECC9C (-DeleteEntry2@CUADBLog@@QEAAJPEBGH@Z.c)
+ */
+
+__int64 __fastcall CUserAssist::DeleteEntry(
+        CUserAssist *this,
+        struct _GUID *a2,
+        const unsigned __int16 *a3,
+        __int64 a4)
+{
+  __int64 v6; // rcx
+  __int64 v7; // r8
+  struct CUADBLog *v9[2]; // [rsp+30h] [rbp-1078h] BYREF
+  unsigned __int16 v10[2088]; // [rsp+40h] [rbp-1068h] BYREF
+
+  if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
+    McGenEventWrite_EtwEventWriteTransfer(
+      (__int64)this,
+      &Shell32_UA_DeleteEntry_Start,
+      (__int64)a3,
+      1u,
+      (PEVENT_DATA_DESCRIPTOR)v9);
+  if ( (unsigned int)_GetLogAndEncodedPath(a2, a3, v10, a4, v9) )
+    CUADBLog::DeleteEntry2(v9[0], v10, 0);
+  if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
+    McGenEventWrite_EtwEventWriteTransfer(v6, &Shell32_UA_DeleteEntry_Stop, v7, 1u, (PEVENT_DATA_DESCRIPTOR)v9);
+  return 0LL;
+}

@@ -1,0 +1,15 @@
+/*
+ * XREFs of ??_GCQuickLinkInfoPriv@@QEAAPEAXI@Z @ 0x1803796F8
+ * Callers:
+ *     ?Add@CQuickLinkList@@IEAAJPEAVCQuickLinkInfoPriv@@@Z @ 0x180379728 (-Add@CQuickLinkList@@IEAAJPEAVCQuickLinkInfoPriv@@@Z.c)
+ *     ?_ClearList@CQuickLinkList@@IEAAXXZ @ 0x18037B0E8 (-_ClearList@CQuickLinkList@@IEAAXXZ.c)
+ * Callees:
+ *     ??1CQuickLinkInfoPriv@@QEAA@XZ @ 0x1803796C8 (--1CQuickLinkInfoPriv@@QEAA@XZ.c)
+ */
+
+CQuickLinkInfoPriv *__fastcall CQuickLinkInfoPriv::`scalar deleting destructor'(CQuickLinkInfoPriv *this)
+{
+  CQuickLinkInfoPriv::~CQuickLinkInfoPriv(this);
+  operator delete(this);
+  return this;
+}

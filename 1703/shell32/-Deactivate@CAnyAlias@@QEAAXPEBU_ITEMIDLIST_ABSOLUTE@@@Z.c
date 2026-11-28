@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?Deactivate@CAnyAlias@@QEAAXPEBU_ITEMIDLIST_ABSOLUTE@@@Z @ 0x18001C054
+ * Callers:
+ *     ?_UpdateAliases@CChangeNotify@@QEAAXPEBU_ITEMIDLIST_ABSOLUTE@@PEAUIShellItemArray@@1@Z @ 0x18005DF30 (-_UpdateAliases@CChangeNotify@@QEAAXPEBU_ITEMIDLIST_ABSOLUTE@@PEAUIShellItemArray@@1@Z.c)
+ *     ?RemoveAlias@CChangeNotify@@QEAAJPEBU_ITEMIDLIST_ABSOLUTE@@PEAVCAnyAlias@@@Z @ 0x18005EA94 (-RemoveAlias@CChangeNotify@@QEAAJPEBU_ITEMIDLIST_ABSOLUTE@@PEAVCAnyAlias@@@Z.c)
+ * Callees:
+ *     ?SetFlush@CChangeNotify@@QEAAXW4FLUSH@@@Z @ 0x18005B2D0 (-SetFlush@CChangeNotify@@QEAAXW4FLUSH@@@Z.c)
+ *     ?ReleaseInterruptSource@CChangeNotify@@QEAAXPEBU_ITEMIDLIST_ABSOLUTE@@@Z @ 0x18005CBB8 (-ReleaseInterruptSource@CChangeNotify@@QEAAXPEBU_ITEMIDLIST_ABSOLUTE@@@Z.c)
+ *     ?TranslateAliasWithEvent@@YAPEAU_ITEMIDLIST_ABSOLUTE@@JPEBU1@00@Z @ 0x18005FAF0 (-TranslateAliasWithEvent@@YAPEAU_ITEMIDLIST_ABSOLUTE@@JPEBU1@00@Z.c)
+ *     ?ShouldReceiveInterrupt@CAnyAlias@@AEAA_NXZ @ 0x180063EF4 (-ShouldReceiveInterrupt@CAnyAlias@@AEAA_NXZ.c)
+ */
+
+void __fastcall CAnyAlias::Deactivate(const struct _ITEMIDLIST_ABSOLUTE **this, const struct _ITEMIDLIST_ABSOLUTE *a2)
+{
+  int v2; // edi
+  const struct _ITEMIDLIST_ABSOLUTE *v5; // rsi
+
+  v2 = 0;
+  if ( ((_BYTE)this[13] & 1) != 0 && CAnyAlias::ShouldReceiveInterrupt((CAnyAlias *)this) )
+  {
+    v5 = TranslateAliasWithEvent(0, a2, this[11], this[1]);
+    CoTaskMemFree(0LL);
+    if ( v5 )
+      CChangeNotify::ReleaseInterruptSource(this[6], v5);
+    CoTaskMemFree(v5);
+  }
+  if ( (*((_DWORD *)this + 21))-- == 1 )
+  {
+    CChangeNotify::SetFlush(this[6], 2LL);
+    LOBYTE(v2) = *((_DWORD *)this + 28) == 0;
+    *((_DWORD *)this + 10) = v2;
+  }
+}

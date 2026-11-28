@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??_GCCHSPinyinIME_IsSelfLearningEnabled@DataModel@SystemSettings@@UEAAPEAXI@Z @ 0x180130AA0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1CCHSPinyinIME_IsSelfLearningEnabled@DataModel@SystemSettings@@UEAA@XZ @ 0x18012AFA0 (--1CCHSPinyinIME_IsSelfLearningEnabled@DataModel@SystemSettings@@UEAA@XZ.c)
+ */
+
+SystemSettings::DataModel::CCHSPinyinIME_IsSelfLearningEnabled *__fastcall SystemSettings::DataModel::CCHSPinyinIME_IsSelfLearningEnabled::`scalar deleting destructor'(
+        SystemSettings::DataModel::CCHSPinyinIME_IsSelfLearningEnabled *this,
+        char a2)
+{
+  SystemSettings::DataModel::CCHSPinyinIME_IsSelfLearningEnabled::~CCHSPinyinIME_IsSelfLearningEnabled(this);
+  if ( (a2 & 1) != 0 )
+    operator delete(this);
+  return this;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of ??_ECShellExperienceManagerFactory@@WCI@EAAPEAXI@Z @ 0x18012F940
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void *__fastcall CShellExperienceManagerFactory::`vector deleting destructor'(__int64 a1, unsigned int a2)
+{
+  return CShellExperienceManagerFactory::`scalar deleting destructor'((CShellExperienceManagerFactory *)(a1 - 40), a2);
+}

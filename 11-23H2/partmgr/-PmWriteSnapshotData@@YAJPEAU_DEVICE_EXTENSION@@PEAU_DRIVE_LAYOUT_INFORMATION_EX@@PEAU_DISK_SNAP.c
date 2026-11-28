@@ -1,11 +1,11 @@
 /*
- * XREFs of ?PmWriteSnapshotData@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@PEAU_DISK_SNAPSHOT_DATA@@K@Z @ 0x1C00278F0
+ * XREFs of ?PmWriteSnapshotData@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@PEAU_DISK_SNAPSHOT_DATA@@K@Z @ 0x1C0028E50
  * Callers:
- *     PmSetSnapshotData @ 0x1C000FD58 (PmSetSnapshotData.c)
+ *     PmSetSnapshotData @ 0x1C00108E8 (PmSetSnapshotData.c)
  * Callees:
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
- *     memmove @ 0x1C000B740 (memmove.c)
- *     PmGetDriveGeometry @ 0x1C002006C (PmGetDriveGeometry.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
+ *     memmove @ 0x1C000C2C0 (memmove.c)
+ *     PmGetDriveGeometry @ 0x1C00214EC (PmGetDriveGeometry.c)
  */
 
 __int64 __fastcall PmWriteSnapshotData(
@@ -15,7 +15,7 @@ __int64 __fastcall PmWriteSnapshotData(
         unsigned int a4)
 {
   size_t v4; // rsi
-  struct _DEVICE_OBJECT *v7; // rcx
+  _DEVICE_OBJECT *v7; // rcx
   int DriveGeometry; // ebx
   DWORD PartitionCount; // r8d
   __int64 v11; // rdx
@@ -23,21 +23,21 @@ __int64 __fastcall PmWriteSnapshotData(
   DWORD LowPart; // ebx
   DWORD v14; // r8d
   DWORD v15; // r9d
-  union _LARGE_INTEGER v16; // rax
+  LARGE_INTEGER v16; // rax
   LARGE_INTEGER *p_StartingOffset; // rdi
   void *Pool2; // rax
   void *v19; // rdi
   PIRP v20; // rax
-  union _LARGE_INTEGER Timeout; // [rsp+40h] [rbp-29h] BYREF
+  LARGE_INTEGER Timeout; // [rsp+40h] [rbp-29h] BYREF
   struct _KEVENT Event; // [rsp+48h] [rbp-21h] BYREF
-  struct _IO_STATUS_BLOCK IoStatusBlock; // [rsp+60h] [rbp-9h] BYREF
+  _IO_STATUS_BLOCK IoStatusBlock; // [rsp+60h] [rbp-9h] BYREF
   __int128 v25; // [rsp+70h] [rbp+7h] BYREF
   __int64 v26; // [rsp+80h] [rbp+17h]
 
   v4 = a4;
   Timeout.QuadPart = 0LL;
   v26 = 0LL;
-  v7 = (struct _DEVICE_OBJECT *)*((_QWORD *)a1 + 1);
+  v7 = (_DEVICE_OBJECT *)*((_QWORD *)a1 + 1);
   memset(&Event, 0, sizeof(Event));
   v25 = 0LL;
   IoStatusBlock = 0LL;
@@ -54,7 +54,7 @@ __int64 __fastcall PmWriteSnapshotData(
       {
         while ( 1 )
         {
-          v12 = *(_QWORD *)&a2->PartitionEntry[v11].Mbr - *(_QWORD *)&PARTITION_MSFT_SNAPSHOT_GUID.Data1;
+          v12 = *(_QWORD *)&a2->PartitionEntry[v11].Mbr.PartitionType - *(_QWORD *)&PARTITION_MSFT_SNAPSHOT_GUID.Data1;
           if ( !v12 )
             v12 = *(_QWORD *)a2->PartitionEntry[v11].Gpt.PartitionType.Data4
                 - *(_QWORD *)PARTITION_MSFT_SNAPSHOT_GUID.Data4;
@@ -98,7 +98,7 @@ LABEL_11:
     v20 = IoBuildSynchronousFsdRequest(4u, *((PDEVICE_OBJECT *)a1 + 1), v19, LowPart, &Timeout, &Event, &IoStatusBlock);
     if ( v20 )
     {
-      v20->Tail.Overlay.CurrentStackLocation[-1].Flags |= 0x12u;
+      *(_BYTE *)(*((_QWORD *)v20 + 23) - 70LL) |= 0x12u;
       DriveGeometry = IofCallDriver(*((PDEVICE_OBJECT *)a1 + 1), v20);
       if ( DriveGeometry == 259 )
       {

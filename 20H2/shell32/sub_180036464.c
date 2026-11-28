@@ -1,0 +1,40 @@
+/*
+ * XREFs of sub_180036464 @ 0x180036464
+ * Callers:
+ *     sub_1800364E0 @ 0x1800364E0 (sub_1800364E0.c)
+ *     sub_18022CF8C @ 0x18022CF8C (sub_18022CF8C.c)
+ *     SHELL32_SHAddSparseIcon_0 @ 0x18026E06C (SHELL32_SHAddSparseIcon_0.c)
+ *     SHELL32_StampIconForFile @ 0x1802AA150 (SHELL32_StampIconForFile.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall sub_180036464(__int16 a1)
+{
+  int v2; // r8d
+  int v4; // ecx
+  int v5; // edx
+  int v6; // ecx
+  unsigned int v7; // edx
+  __int64 result; // rax
+
+  v2 = (16 * (a1 & 1)) | 0x20;
+  if ( (a1 & 0x200) == 0 )
+    v2 = 16 * (a1 & 1);
+  v4 = v2 | 0x40;
+  if ( (a1 & 0x400) == 0 )
+    v4 = v2;
+  v5 = v4 | 0x80;
+  if ( (a1 & 0x28) != 0 )
+    v5 = v4;
+  v6 = v5 | 0x100;
+  if ( (a1 & 0x800) == 0 )
+    v6 = v5;
+  v7 = v6 | 0x400;
+  if ( (a1 & 0x2000) == 0 )
+    v7 = v6;
+  result = v7 | 0x200;
+  if ( (a1 & 0x1000) == 0 )
+    return v7;
+  return result;
+}

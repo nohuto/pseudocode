@@ -1,0 +1,90 @@
+/*
+ * XREFs of ?GetImmersiveAppIdFromWindow@CallerIdentity@@YAJPEAUHWND__@@PEAPEAG@Z @ 0x1802836A4
+ * Callers:
+ *     ?EnumAppWindowProc@RadialControllerSettings@SystemSettings@@YAHPEAUHWND__@@_J@Z @ 0x18027B150 (-EnumAppWindowProc@RadialControllerSettings@SystemSettings@@YAHPEAUHWND__@@_J@Z.c)
+ * Callees:
+ *     ??$_AllocStringWorker@VCTCoAllocPolicy@@@@YAJPEAXKPEBG_K2PEAPEAG@Z @ 0x180054944 (--$_AllocStringWorker@VCTCoAllocPolicy@@@@YAJPEAXKPEBG_K2PEAPEAG@Z.c)
+ *     ?ResultFromKnownLastError@@YAJXZ @ 0x18005AEE0 (-ResultFromKnownLastError@@YAJXZ.c)
+ *     ?GetProcessAppId@CallerIdentity@@YAJPEAXPEAPEAG@Z @ 0x1802832E4 (-GetProcessAppId@CallerIdentity@@YAJPEAXPEAPEAG@Z.c)
+ */
+
+__int64 __fastcall CallerIdentity::GetImmersiveAppIdFromWindow(HWND hWnd, LPWSTR *a2, unsigned __int16 **a3)
+{
+  int ProcessAppId; // edi
+  int v6; // ecx
+  HANDLE v7; // rsi
+  unsigned __int16 **v8; // r8
+  ATOM PropW; // bp
+  __int64 v10; // rdx
+  unsigned __int64 v11; // rcx
+  LPWSTR v12; // rbx
+  signed int LastError; // eax
+  LPWSTR v14; // rax
+  __int64 v16; // [rsp+20h] [rbp-48h]
+  int v17[14]; // [rsp+30h] [rbp-38h] BYREF
+  unsigned int v18; // [rsp+78h] [rbp+10h] BYREF
+  DWORD dwProcessId; // [rsp+80h] [rbp+18h] BYREF
+  LPWSTR lpBuffer; // [rsp+88h] [rbp+20h] BYREF
+
+  *a2 = 0LL;
+  if ( !(unsigned int)GetWindowBand(hWnd, &v18, a3) )
+    return (unsigned int)-2147024890;
+  if ( v18 > 0x12 )
+    return (unsigned int)-2147024809;
+  v6 = 438098;
+  if ( !_bittest(&v6, v18) )
+    return (unsigned int)-2147024809;
+  if ( GetWindowThreadProcessId(hWnd, &dwProcessId) || (ProcessAppId = ResultFromKnownLastError(), ProcessAppId >= 0) )
+  {
+    v7 = OpenProcess(0x1000u, 0, dwProcessId);
+    if ( v7 || (ProcessAppId = ResultFromKnownLastError(), ProcessAppId >= 0) )
+    {
+      if ( !(unsigned int)GetProcessUIContextInformation(v7, v17) )
+      {
+        ProcessAppId = -2147024890;
+        goto LABEL_24;
+      }
+      ProcessAppId = 0;
+      if ( v17[0] != 2 || (PropW = (unsigned __int16)GetPropW(hWnd, L"{9F4C2855-9F79-4B39-A8D0-E1D42DE1D5F3} 5")) == 0 )
+      {
+LABEL_21:
+        if ( !*a2 )
+          ProcessAppId = CallerIdentity::GetProcessAppId(v7, a2, v8);
+        goto LABEL_24;
+      }
+      lpBuffer = 0LL;
+      CoTaskMemFree(0LL);
+      ProcessAppId = _AllocStringWorker<CTCoAllocPolicy>(v11, v10, 0LL, 0x104uLL, v16, (STRSAFE_LPWSTR *)&lpBuffer);
+      if ( ProcessAppId < 0 )
+      {
+        v12 = lpBuffer;
+      }
+      else
+      {
+        v12 = lpBuffer;
+        if ( GlobalGetAtomNameW(PropW, lpBuffer, 260) )
+        {
+          ProcessAppId = 0;
+LABEL_18:
+          v14 = v12;
+          v12 = 0LL;
+          *a2 = v14;
+          goto LABEL_20;
+        }
+        LastError = GetLastError();
+        ProcessAppId = LastError;
+        if ( LastError > 0 )
+          ProcessAppId = (unsigned __int16)LastError | 0x80070000;
+        if ( ProcessAppId >= 0 )
+          goto LABEL_18;
+      }
+LABEL_20:
+      CoTaskMemFree(v12);
+      if ( ProcessAppId >= 0 )
+        goto LABEL_21;
+LABEL_24:
+      CloseHandle(v7);
+    }
+  }
+  return (unsigned int)ProcessAppId;
+}

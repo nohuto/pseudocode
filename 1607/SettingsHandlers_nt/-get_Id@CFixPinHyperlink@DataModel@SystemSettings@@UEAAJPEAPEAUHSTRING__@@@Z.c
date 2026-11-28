@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?get_Id@CFixPinHyperlink@DataModel@SystemSettings@@UEAAJPEAPEAUHSTRING__@@@Z @ 0x18021B080
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180052584 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?WindowsCreateString@DataModel@SystemSettings@@YAJPEBGPEAPEAUHSTRING__@@@Z @ 0x180078754 (-WindowsCreateString@DataModel@SystemSettings@@YAJPEBGPEAPEAUHSTRING__@@@Z.c)
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CFixPinHyperlink::get_Id(
+        SystemSettings::DataModel::CFixPinHyperlink *this,
+        HSTRING *a2,
+        HSTRING *a3)
+{
+  int String; // eax
+  unsigned int v4; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  *a2 = 0LL;
+  String = SystemSettings::DataModel::WindowsCreateString(
+             (SystemSettings::DataModel *)L"CFixPinHyperlink",
+             (unsigned __int16 *)a2,
+             a3);
+  v4 = String;
+  if ( String >= 0 )
+    return 0LL;
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    (void *)0xCAA,
+    (__int64)"shell\\systemsettingsthreshold\\handlers\\lib\\useraccountmanagement.cpp",
+    (const char *)(unsigned int)String);
+  return v4;
+}

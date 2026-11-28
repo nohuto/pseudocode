@@ -1,0 +1,14 @@
+/*
+ * XREFs of _Microsoft::Diagnostics::EventTranscriptManager::InsertTagInfoWorkItem::InsertTagInfoWorkItem_::_1_::dtor$0 @ 0x1802B644E
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Microsoft::Diagnostics::EventTranscriptManager::InsertTagInfoWorkItem::InsertTagInfoWorkItem_::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2)
+{
+  Microsoft::Diagnostics::EventTranscriptManager::EtmWorkItem::~EtmWorkItem(*(Microsoft::Diagnostics::EventTranscriptManager::EtmWorkItem **)(a2 + 48));
+}

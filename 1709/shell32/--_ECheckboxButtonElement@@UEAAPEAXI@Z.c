@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??_ECheckboxButtonElement@@UEAAPEAXI@Z @ 0x1803E1B30
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3CZeroInitNew@@SAXPEAX@Z @ 0x18008D6D8 (--3CZeroInitNew@@SAXPEAX@Z.c)
+ */
+
+CheckboxButtonElement *__fastcall CheckboxButtonElement::`vector deleting destructor'(
+        CheckboxButtonElement *this,
+        char a2)
+{
+  DirectUI::Button::~Button(this);
+  if ( (a2 & 1) != 0 )
+    CZeroInitNew::operator delete(this);
+  return this;
+}

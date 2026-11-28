@@ -1,0 +1,17 @@
+/*
+ * XREFs of Microsoft::WRL::Details::DelegateArgTraits_long_(__cdecl_IDataTransferBrokerFetchHandler::_)(void)_::DelegateInvokeHelper_IDataTransferBrokerFetchHandler__lambda_b0b00bc5e89a884dcd0ae52fe8f23c0b___1_::_scalar_deleting_destructor_ @ 0x1800195D0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+_DWORD *__fastcall Microsoft::WRL::Details::DelegateArgTraits_long____cdecl_IDataTransferBrokerFetchHandler::___void__::DelegateInvokeHelper_IDataTransferBrokerFetchHandler__lambda_b0b00bc5e89a884dcd0ae52fe8f23c0b___1_::_scalar_deleting_destructor_(
+        _DWORD *a1,
+        char a2)
+{
+  a1[3] = -1073741823;
+  if ( (a2 & 1) != 0 )
+    operator delete(a1);
+  return a1;
+}

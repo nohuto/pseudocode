@@ -1,0 +1,12 @@
+/*
+ * XREFs of _wil::ActivityBase_0_0_5_::ActivityData::_ActivityData_::_1_::dtor$2 @ 0x180163EF7
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall wil::ActivityBase_0_0_5_::ActivityData::_ActivityData_::_1_::dtor_2(__int64 a1, __int64 a2)
+{
+  wil::StoredFailureInfo::~StoredFailureInfo((wil::StoredFailureInfo *)(*(_QWORD *)(a2 + 64) + 88LL));
+}

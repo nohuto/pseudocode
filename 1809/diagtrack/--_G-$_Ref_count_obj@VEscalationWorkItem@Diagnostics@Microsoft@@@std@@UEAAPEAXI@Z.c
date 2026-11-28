@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??_G?$_Ref_count_obj@VEscalationWorkItem@Diagnostics@Microsoft@@@std@@UEAAPEAXI@Z @ 0x18012C440
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z @ 0x18000BDBC (--3@YAXPEAXAEBUnothrow_t@std@@@Z.c)
+ */
+
+void *__fastcall std::_Ref_count_obj<Microsoft::Diagnostics::EscalationWorkItem>::`scalar deleting destructor'(
+        void *a1,
+        char a2)
+{
+  if ( (a2 & 1) != 0 )
+    operator delete(a1, (const struct std::nothrow_t *)0x278);
+  return a1;
+}

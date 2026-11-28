@@ -1,0 +1,24 @@
+/*
+ * XREFs of ?FindUniqueName@CFSTransfer@@UEAAJPEBG00PEAPEAG@Z @ 0x1804421F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_FindUniqueName@CFSTransfer@@AEAAJPEBG000PEAPEAG@Z @ 0x18044706C (-_FindUniqueName@CFSTransfer@@AEAAJPEBG000PEAPEAG@Z.c)
+ */
+
+__int64 __fastcall CFSTransfer::FindUniqueName(
+        CFSTransfer *this,
+        const unsigned __int16 *a2,
+        const unsigned __int16 *a3,
+        const unsigned __int16 *a4,
+        unsigned __int16 **ppwsz)
+{
+  const unsigned __int16 *v6; // rdx
+
+  *ppwsz = 0LL;
+  v6 = (const unsigned __int16 *)*((_QWORD *)this + 18);
+  if ( v6 )
+    return CFSTransfer::_FindUniqueName((CFSTransfer *)((char *)this - 24), v6, a2, a3, a4, ppwsz);
+  else
+    return 2147500037LL;
+}

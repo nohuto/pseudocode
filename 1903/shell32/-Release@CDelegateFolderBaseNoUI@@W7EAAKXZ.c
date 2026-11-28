@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?Release@CDelegateFolderBaseNoUI@@W7EAAKXZ @ 0x18011BD20
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+unsigned int __fastcall CDelegateFolderBaseNoUI::Release(__int64 a1)
+{
+  return CDelegateFolderBaseNoUI::Release((CDelegateFolderBaseNoUI *)(a1 - 8));
+}

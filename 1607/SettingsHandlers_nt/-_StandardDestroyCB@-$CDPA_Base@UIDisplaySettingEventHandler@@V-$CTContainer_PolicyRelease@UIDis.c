@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?_StandardDestroyCB@?$CDPA_Base@UIDisplaySettingEventHandler@@V?$CTContainer_PolicyRelease@UIDisplaySettingEventHandler@@@@@@CAHPEAUIDisplaySettingEventHandler@@PEAX@Z @ 0x1800E05C0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x18003FAF0 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CDPA_Base<IDisplaySettingEventHandler,CTContainer_PolicyRelease<IDisplaySettingEventHandler>>::_StandardDestroyCB(
+        void *p,
+        void *pData)
+{
+  if ( p )
+    (*(void (__fastcall **)(void *, void *))(*(_QWORD *)p + 16LL))(p, pData);
+  return 1LL;
+}

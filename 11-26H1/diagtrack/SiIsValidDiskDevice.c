@@ -1,0 +1,47 @@
+/*
+ * XREFs of SiIsValidDiskDevice @ 0x1803601AC
+ * Callers:
+ *     SyspartEnumerateDisks @ 0x180360280 (SyspartEnumerateDisks.c)
+ * Callees:
+ *     _wcsicmp @ 0x1801FF894 (_wcsicmp.c)
+ *     _wcsnicmp @ 0x1801FF8AC (_wcsnicmp.c)
+ */
+
+char __fastcall SiIsValidDiskDevice(wchar_t *String1, wchar_t *a2, int *a3)
+{
+  wchar_t *v6; // r8
+  wchar_t v7; // cx
+  int v8; // edx
+  __int16 v10; // r9
+
+  if ( wcsicmp(a2, L"Directory") && wcsicmp(a2, L"SymbolicLink") )
+    return 0;
+  if ( wcsnicmp(String1, L"Harddisk", 8uLL) )
+    return 0;
+  v6 = String1 + 8;
+  v7 = String1[8];
+  if ( !v7 )
+    return 0;
+  v8 = 0;
+  if ( v7 != 48 )
+  {
+    v10 = 0;
+    while ( (unsigned __int16)(v7 - 48) <= 9u )
+    {
+      if ( (unsigned __int16)++v10 > 0xAu )
+        break;
+      ++v6;
+      v8 = v7 + 2 * (5 * v8 - 24);
+      v7 = *v6;
+      if ( !*v6 )
+        goto LABEL_12;
+    }
+    return 0;
+  }
+  if ( String1[9] )
+    return 0;
+LABEL_12:
+  if ( a3 )
+    *a3 = v8;
+  return 1;
+}

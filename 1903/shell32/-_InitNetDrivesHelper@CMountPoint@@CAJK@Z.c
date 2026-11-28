@@ -1,0 +1,83 @@
+/*
+ * XREFs of ?_InitNetDrivesHelper@CMountPoint@@CAJK@Z @ 0x18009C678
+ * Callers:
+ *     ?_InitNetDrives@CMountPoint@@CAJXZ @ 0x18009C510 (-_InitNetDrives@CMountPoint@@CAJXZ.c)
+ * Callees:
+ *     ?GetDriveLetterData@CDriveLetterCache@@QEAAPEAVCDriveLetterData@@H@Z @ 0x18009C660 (-GetDriveLetterData@CDriveLetterCache@@QEAAPEAVCDriveLetterData@@H@Z.c)
+ *     __security_check_cookie @ 0x180105910 (__security_check_cookie.c)
+ *     ?_CreateMtPtRemote@CMtPtRemote@@CAJPEBG0H@Z @ 0x18046F940 (-_CreateMtPtRemote@CMtPtRemote@@CAJPEBG0H@Z.c)
+ */
+
+__int64 __fastcall CMountPoint::_InitNetDrivesHelper(DWORD a1)
+{
+  int MtPtRemote; // r15d
+  LPCWSTR *v3; // rax
+  LPCWSTR *v4; // rdi
+  DWORD v5; // eax
+  __int64 v6; // rcx
+  LPCWSTR *v8; // rax
+  DWORD v9; // r14d
+  LPCWSTR *v10; // rsi
+  __int64 v11; // rbx
+  unsigned int DriveNumberW; // eax
+  struct CDriveLetterData *DriveLetterData; // rax
+  struct CDriveLetterData *v14; // rbx
+  DWORD BufferSize; // [rsp+30h] [rbp-20h] BYREF
+  HANDLE hEnum; // [rsp+38h] [rbp-18h] BYREF
+  DWORD cCount; // [rsp+40h] [rbp-10h] BYREF
+
+  MtPtRemote = 1;
+  if ( !WNetOpenEnumW(a1, 1u, 0, 0LL, &hEnum) )
+  {
+    BufferSize = 0x4000;
+    v3 = (LPCWSTR *)LocalAlloc(0x40u, 0x4000uLL);
+    v4 = v3;
+    if ( v3 )
+    {
+      cCount = -1;
+      v5 = WNetEnumResourceW(hEnum, &cCount, v3, &BufferSize);
+      if ( v5 == 234 )
+      {
+        LocalFree(v4);
+        v8 = (LPCWSTR *)LocalAlloc(0x40u, BufferSize);
+        v4 = v8;
+        if ( v8 )
+          v5 = WNetEnumResourceW(hEnum, &cCount, v8, &BufferSize);
+        else
+          v5 = 8;
+      }
+      if ( !v5 )
+      {
+        v9 = 0;
+        v10 = v4 + 2;
+        do
+        {
+          if ( v9 >= cCount )
+            break;
+          if ( *v10 )
+          {
+            v11 = Global_WindowsStorage_Untyped_MountPoint(v6);
+            DriveNumberW = PathGetDriveNumberW(*v10);
+            DriveLetterData = CDriveLetterCache::GetDriveLetterData((CDriveLetterCache *)(v11 + 264), DriveNumberW);
+            v14 = DriveLetterData;
+            if ( DriveLetterData )
+            {
+              if ( !*((_QWORD *)DriveLetterData + 1) )
+              {
+                MtPtRemote = CMtPtRemote::_CreateMtPtRemote(*v10, v10[1], a1 == 1);
+                if ( a1 == 3 )
+                  *((_DWORD *)v14 + 4) = 1;
+              }
+            }
+          }
+          v10 += 6;
+          ++v9;
+        }
+        while ( MtPtRemote >= 0 );
+      }
+      LocalFree(v4);
+    }
+    WNetCloseEnum(hEnum);
+  }
+  return (unsigned int)MtPtRemote;
+}

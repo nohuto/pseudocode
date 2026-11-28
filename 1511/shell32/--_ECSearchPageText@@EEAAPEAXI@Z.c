@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??_ECSearchPageText@@EEAAPEAXI@Z @ 0x180416DD0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3CZeroInitNew@@SAXPEAX@Z @ 0x1800A8E24 (--3CZeroInitNew@@SAXPEAX@Z.c)
+ *     ??1CSearchPageText@@EEAA@XZ @ 0x180416D2C (--1CSearchPageText@@EEAA@XZ.c)
+ */
+
+CSearchPageText *__fastcall CSearchPageText::`vector deleting destructor'(CSearchPageText *this, char a2)
+{
+  CSearchPageText::~CSearchPageText(this);
+  if ( (a2 & 1) != 0 )
+    CZeroInitNew::operator delete(this);
+  return this;
+}

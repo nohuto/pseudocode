@@ -1,7 +1,7 @@
 /*
- * XREFs of ?IsRecognized@SC_PART_ENTRY@@QEAAEXZ @ 0x1C0010C88
+ * XREFs of ?IsRecognized@SC_PART_ENTRY@@QEAAEXZ @ 0x1C0011818
  * Callers:
- *     PmGetDriveLayoutEx @ 0x1C0002B60 (PmGetDriveLayoutEx.c)
+ *     PmGetDriveLayoutEx @ 0x1C0002B90 (PmGetDriveLayoutEx.c)
  * Callees:
  *     <none>
  */

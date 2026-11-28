@@ -1,0 +1,12 @@
+/*
+ * XREFs of __CanRestoreWithHistoryVault_::_1_::dtor$1 @ 0x1802B8359
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall _CanRestoreWithHistoryVault_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  CCoTaskMemPtr<unsigned char>::~CCoTaskMemPtr<unsigned char>((void **)(a2 + 64));
+}

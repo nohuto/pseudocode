@@ -1,0 +1,12 @@
+/*
+ * XREFs of _Microsoft::Diagnostics::MetadataEngine::EventUpdateThreadProc_::_1_::dtor$0 @ 0x18034E5CE
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Microsoft::Diagnostics::MetadataEngine::EventUpdateThreadProc_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  Microsoft::Diagnostics::ThreadPrivilegeManager::~ThreadPrivilegeManager((void **)(a2 + 64));
+}

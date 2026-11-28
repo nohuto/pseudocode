@@ -1,0 +1,94 @@
+/*
+ * XREFs of ?LookupIcon@CIconCache@@QEAAJPEAVAppInfo@@PEBGPEAPEAUHICON__@@@Z @ 0x1802EFA60
+ * Callers:
+ *     ?Initialize@CAccountWidget@@IEAAJPEAVCIconCache@@IPEAVAppInfo@@W4ACCOUNT_CMD_TYPE@@PEBG333W4tagACCOUNTSTATE@@W4ACCOUNT_ACTION@@@Z @ 0x1802EF808 (-Initialize@CAccountWidget@@IEAAJPEAVCIconCache@@IPEAVAppInfo@@W4ACCOUNT_CMD_TYPE@@PEBG333W4tagA.c)
+ * Callees:
+ *     ?_Free@?$NativeString@V?$LocalMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ @ 0x18001ECAC (-_Free@-$NativeString@V-$LocalMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ.c)
+ *     ?_Initialize@?$NativeString@V?$LocalMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAJPEBG_K@Z @ 0x1801A9144 (-_Initialize@-$NativeString@V-$LocalMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAJPEBG_K.c)
+ *     ?CreateIconFromImagePath@@YAJPEAVAppInfo@@PEBGPEAPEAUHICON__@@@Z @ 0x1802EED80 (-CreateIconFromImagePath@@YAJPEAVAppInfo@@PEBGPEAPEAUHICON__@@@Z.c)
+ *     ?Release@?$CTSmartObj@PEAUHICON__@@V?$CAutoHandle_Policy@PEAUHICON__@@@@@@QEAAXXZ @ 0x1802EFBF0 (-Release@-$CTSmartObj@PEAUHICON__@@V-$CAutoHandle_Policy@PEAUHICON__@@@@@@QEAAXXZ.c)
+ */
+
+__int64 __fastcall CIconCache::LookupIcon(CIconCache *this, struct AppInfo *a2, WCHAR *a3, HICON *a4)
+{
+  int IconFromImagePath; // edi
+  unsigned int i; // esi
+  HICON v10; // rdx
+  HICON v11; // rsi
+  unsigned int v12; // eax
+  __int64 v13; // rdx
+  __int64 v14; // rcx
+  __int64 v15; // rax
+  __int64 v16; // rcx
+  __int64 v17; // rax
+  HICON v18; // rax
+  __int64 v20; // [rsp+20h] [rbp-20h] BYREF
+  __int64 v21; // [rsp+28h] [rbp-18h]
+  __int64 v22; // [rsp+30h] [rbp-10h]
+  HICON v23; // [rsp+70h] [rbp+30h] BYREF
+
+  *a4 = 0LL;
+  IconFromImagePath = 0;
+  if ( *(_QWORD *)this && a3 && *a3 )
+  {
+    for ( i = 0; i < *((_DWORD *)this + 3); ++i )
+    {
+      if ( !(unsigned int)_o__wcsicmp(a3, *(_QWORD *)(*(_QWORD *)this + 16LL * i)) )
+        break;
+    }
+    if ( i == *((_DWORD *)this + 3) )
+    {
+      IconFromImagePath = CreateIconFromImagePath(a2, a3, a4);
+      if ( IconFromImagePath >= 0 )
+      {
+        v10 = *a4;
+        v23 = 0LL;
+        v20 = 0LL;
+        v21 = 0LL;
+        v22 = 0LL;
+        v11 = DuplicateIcon(0LL, v10);
+        if ( v11 )
+        {
+          CTSmartObj<HICON__ *,CAutoHandle_Policy<HICON__ *>>::Release(&v23);
+          v23 = v11;
+          if ( (int)Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Initialize(
+                      (__int64)&v20,
+                      (char *)a3,
+                      0xFFFFFFFFFFFFFFFFuLL) >= 0 )
+          {
+            v12 = *((_DWORD *)this + 3);
+            if ( v12 != *((_DWORD *)this + 2) )
+            {
+              v13 = v20;
+              v14 = v12;
+              v15 = *(_QWORD *)this;
+              v20 = 0LL;
+              v22 = 0LL;
+              v21 = 0LL;
+              *(_QWORD *)(v15 + 16 * v14) = v13;
+              v16 = *((unsigned int *)this + 3);
+              v17 = *(_QWORD *)this;
+              v23 = 0LL;
+              *(_QWORD *)(v17 + 16 * v16 + 8) = v11;
+              ++*((_DWORD *)this + 3);
+            }
+          }
+        }
+        Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)&v20);
+        CTSmartObj<HICON__ *,CAutoHandle_Policy<HICON__ *>>::Release(&v23);
+      }
+    }
+    else
+    {
+      v18 = DuplicateIcon(0LL, *(HICON *)(*(_QWORD *)this + 16LL * i + 8));
+      *a4 = v18;
+      if ( !v18 )
+        return (unsigned int)-2147024882;
+    }
+  }
+  else
+  {
+    return (unsigned int)-2147221497;
+  }
+  return (unsigned int)IconFromImagePath;
+}

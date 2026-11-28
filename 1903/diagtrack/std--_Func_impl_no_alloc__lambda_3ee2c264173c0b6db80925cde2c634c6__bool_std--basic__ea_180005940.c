@@ -1,0 +1,12 @@
+/*
+ * XREFs of std::_Func_impl_no_alloc__lambda_3ee2c264173c0b6db80925cde2c634c6__bool_std::basic_string_view_wchar_t_std::char_traits_wchar_t_____::_Target_type @ 0x180005940
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void *std::_Func_impl_no_alloc__lambda_3ee2c264173c0b6db80925cde2c634c6__bool_std::basic_string_view_wchar_t_std::char_traits_wchar_t_____::_Target_type()
+{
+  return &_lambda_3ee2c264173c0b6db80925cde2c634c6_ `RTTI Type Descriptor';
+}

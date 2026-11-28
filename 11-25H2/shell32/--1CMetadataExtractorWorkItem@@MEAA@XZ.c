@@ -1,0 +1,37 @@
+/*
+ * XREFs of ??1CMetadataExtractorWorkItem@@MEAA@XZ @ 0x180356F38
+ * Callers:
+ *     ??_ECMetadataExtractorWorkItem@@MEAAPEAXI@Z @ 0x180357010 (--_ECMetadataExtractorWorkItem@@MEAAPEAXI@Z.c)
+ * Callees:
+ *     ??$SafeRelease@UIViewSettings@@@@YAXPEAPEAUIViewSettings@@@Z @ 0x18000DE1C (--$SafeRelease@UIViewSettings@@@@YAXPEAPEAUIViewSettings@@@Z.c)
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180014EC8 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x18060E010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+void __fastcall CMetadataExtractorWorkItem::~CMetadataExtractorWorkItem(CMetadataExtractorWorkItem *this)
+{
+  __int64 v2; // rcx
+
+  *(_QWORD *)this = &CMetadataExtractorWorkItem::`vftable';
+  SafeRelease<IViewSettings>((__int64 *)this + 10);
+  SafeRelease<IViewSettings>((__int64 *)this + 12);
+  SafeRelease<IViewSettings>((__int64 *)this + 21);
+  CoTaskMemFree(*((LPVOID *)this + 16));
+  CoTaskMemFree(*((LPVOID *)this + 17));
+  ILFree(*((LPITEMIDLIST *)this + 19));
+  if ( !*((_DWORD *)this + 28) )
+  {
+    v2 = *((_QWORD *)this + 13);
+    if ( v2 )
+      (*(void (__fastcall **)(__int64, const wchar_t *, _QWORD, __int64))(*(_QWORD *)v2 + 24LL))(
+        v2,
+        L"MetadataExtractorWorkItem",
+        0LL,
+        1LL);
+  }
+  SafeRelease<IViewSettings>((__int64 *)this + 13);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 9);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 8);
+  *(_QWORD *)this = &CFrameWorkItem::`vftable';
+  DeleteCriticalSection((LPCRITICAL_SECTION)((char *)this + 24));
+}

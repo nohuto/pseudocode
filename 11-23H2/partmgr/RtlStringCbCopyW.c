@@ -1,8 +1,8 @@
 /*
- * XREFs of RtlStringCbCopyW @ 0x1C00070A0
+ * XREFs of RtlStringCbCopyW @ 0x1C00070F0
  * Callers:
- *     PmIoctlQueryProperty @ 0x1C001C8F4 (PmIoctlQueryProperty.c)
- *     ?PmConstructDeviceLocationDefault@@YAJPEAU_DEVICE_EXTENSION@@@Z @ 0x1C001FBE4 (-PmConstructDeviceLocationDefault@@YAJPEAU_DEVICE_EXTENSION@@@Z.c)
+ *     PmIoctlQueryProperty @ 0x1C001DCE4 (PmIoctlQueryProperty.c)
+ *     ?PmConstructDeviceLocationDefault@@YAJPEAU_DEVICE_EXTENSION@@@Z @ 0x1C0021064 (-PmConstructDeviceLocationDefault@@YAJPEAU_DEVICE_EXTENSION@@@Z.c)
  * Callees:
  *     <none>
  */

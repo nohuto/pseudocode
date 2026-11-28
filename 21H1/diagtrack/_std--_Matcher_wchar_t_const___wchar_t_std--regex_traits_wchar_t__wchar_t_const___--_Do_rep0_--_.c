@@ -1,0 +1,14 @@
+/*
+ * XREFs of _std::_Matcher_wchar_t_const___wchar_t_std::regex_traits_wchar_t__wchar_t_const___::_Do_rep0_::_1_::dtor$0 @ 0x1802AC57B
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall std::_Matcher_wchar_t_const___wchar_t_std::regex_traits_wchar_t__wchar_t_const___::_Do_rep0_::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2)
+{
+  return std::_Tgt_state_t<wchar_t const *>::~_Tgt_state_t<wchar_t const *>(a2 + 32);
+}

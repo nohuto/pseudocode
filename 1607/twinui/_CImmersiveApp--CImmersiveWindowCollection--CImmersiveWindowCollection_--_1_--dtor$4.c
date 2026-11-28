@@ -1,0 +1,14 @@
+/*
+ * XREFs of _CImmersiveApp::CImmersiveWindowCollection::CImmersiveWindowCollection_::_1_::dtor$4 @ 0x1801F227C
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CImmersiveApp::CImmersiveWindowCollection::CImmersiveWindowCollection_::_1_::dtor_4(
+        __int64 a1,
+        __int64 a2)
+{
+  return CCoSimpleArray<Microsoft::WRL::ComPtr<ITaskWindow>,4294967294,CSimpleArrayStandardCompareHelper<Microsoft::WRL::ComPtr<ITaskWindow>>>::~CCoSimpleArray<Microsoft::WRL::ComPtr<ITaskWindow>,4294967294,CSimpleArrayStandardCompareHelper<Microsoft::WRL::ComPtr<ITaskWindow>>>(*(_QWORD *)(a2 + 64) + 216LL);
+}

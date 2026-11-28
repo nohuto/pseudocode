@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?CreateInstance@CMVQueryEnumFactory@@UEAAJPEAUIUnknown@@AEBU_GUID@@PEAPEAX@Z @ 0x18035BCA0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CMVQueryEnumFactory::CreateInstance(
+        CMVQueryEnumFactory *this,
+        struct IUnknown *a2,
+        const struct _GUID *a3,
+        void **a4)
+{
+  return CMVQueryEnumString_Create((const struct _tagpropertykey *)((char *)this + 12), a3, a4);
+}

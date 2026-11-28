@@ -1,15 +1,15 @@
 /*
- * XREFs of ?PmAddDevice@@YAJPEAU_DRIVER_OBJECT@@PEAU_DEVICE_OBJECT@@@Z @ 0x1C0022900
+ * XREFs of ?PmAddDevice@@YAJPEAU_DRIVER_OBJECT@@PEAU_DEVICE_OBJECT@@@Z @ 0x1C0023DB0
  * Callers:
  *     <none>
  * Callees:
- *     memset @ 0x1C000BA40 (memset.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
  */
 
 __int64 __fastcall PmAddDevice(struct _DRIVER_OBJECT *a1, struct _DEVICE_OBJECT *a2)
 {
   _QWORD *v2; // rbx
-  char *DeviceExtension; // r14
+  __int64 v4; // r14
   NTSTATUS v5; // edi
   PDEVICE_OBJECT v6; // rax
   _QWORD *v7; // rsi
@@ -17,16 +17,16 @@ __int64 __fastcall PmAddDevice(struct _DRIVER_OBJECT *a1, struct _DEVICE_OBJECT 
   PIO_WORKITEM v9; // rax
   PIRP Irp; // rax
   __int64 v11; // rax
-  PVOID *v12; // rcx
-  IRP *v14; // rcx
+  _QWORD *v12; // rcx
+  _IRP *v14; // rcx
   struct _IO_WORKITEM *v15; // rcx
   struct _IO_WORKITEM *v16; // rcx
-  struct _DEVICE_OBJECT *v17; // rcx
+  _DEVICE_OBJECT *v17; // rcx
   PDEVICE_OBJECT SourceDevice; // [rsp+70h] [rbp+30h] BYREF
 
   v2 = 0LL;
   SourceDevice = 0LL;
-  DeviceExtension = (char *)PmControlObject->DeviceExtension;
+  v4 = *((_QWORD *)PmControlObject + 8);
   v5 = IoCreateDevice(a1, 0x480u, 0LL, 0x2Du, 0x100u, 0, &SourceDevice);
   if ( v5 < 0 )
   {
@@ -34,7 +34,7 @@ __int64 __fastcall PmAddDevice(struct _DRIVER_OBJECT *a1, struct _DEVICE_OBJECT 
   }
   else
   {
-    v2 = SourceDevice->DeviceExtension;
+    v2 = (_QWORD *)*((_QWORD *)SourceDevice + 8);
     memset(v2, 0, 0x480uLL);
     v6 = IoAttachDeviceToDeviceStack(SourceDevice, a2);
     v2[2] = v6;
@@ -96,19 +96,19 @@ __int64 __fastcall PmAddDevice(struct _DRIVER_OBJECT *a1, struct _DEVICE_OBJECT 
             v11 = v2[2];
             *((_BYTE *)v2 + 524) = 1;
             *((_DWORD *)v2 + 140) = 32;
-            SourceDevice->DeviceType = *(_DWORD *)(v11 + 72);
-            SourceDevice->Flags |= 0x10u;
-            SourceDevice->Flags |= (*(_DWORD *)(v2[2] + 48LL) & 0x4000) != 0 ? 0x4000 : 0x2000;
-            KeWaitForSingleObject(DeviceExtension + 16, Executive, 0, 0, 0LL);
-            v12 = (PVOID *)*((_QWORD *)DeviceExtension + 12);
-            if ( *v12 != DeviceExtension + 88 )
+            *((_DWORD *)SourceDevice + 18) = *(_DWORD *)(v11 + 72);
+            *((_DWORD *)SourceDevice + 12) |= 0x10u;
+            *((_DWORD *)SourceDevice + 12) |= (*(_DWORD *)(v2[2] + 48LL) & 0x4000) != 0 ? 0x4000 : 0x2000;
+            KeWaitForSingleObject((PVOID)(v4 + 16), Executive, 0, 0, 0LL);
+            v12 = *(_QWORD **)(v4 + 96);
+            if ( *v12 != v4 + 88 )
               __fastfail(3u);
             v2[20] = v12;
-            *v7 = DeviceExtension + 88;
+            *v7 = v4 + 88;
             *v12 = v7;
-            *((_QWORD *)DeviceExtension + 12) = v7;
-            KeReleaseMutex((PRKMUTEX)(DeviceExtension + 16), 0);
-            SourceDevice->Flags &= ~0x80u;
+            *(_QWORD *)(v4 + 96) = v7;
+            KeReleaseMutex((PRKMUTEX)(v4 + 16), 0);
+            *((_DWORD *)SourceDevice + 12) &= ~0x80u;
             return (unsigned int)v5;
           }
         }
@@ -122,7 +122,7 @@ __int64 __fastcall PmAddDevice(struct _DRIVER_OBJECT *a1, struct _DEVICE_OBJECT 
   }
   if ( SourceDevice )
   {
-    v14 = (IRP *)v2[107];
+    v14 = (_IRP *)v2[107];
     if ( v14 )
       IoFreeIrp(v14);
     v15 = (struct _IO_WORKITEM *)v2[106];
@@ -131,7 +131,7 @@ __int64 __fastcall PmAddDevice(struct _DRIVER_OBJECT *a1, struct _DEVICE_OBJECT 
     v16 = (struct _IO_WORKITEM *)v2[111];
     if ( v16 )
       IoFreeWorkItem(v16);
-    v17 = (struct _DEVICE_OBJECT *)v2[2];
+    v17 = (_DEVICE_OBJECT *)v2[2];
     if ( v17 )
       IoDetachDevice(v17);
     IoDeleteDevice(SourceDevice);

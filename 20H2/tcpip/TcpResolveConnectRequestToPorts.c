@@ -1,0 +1,235 @@
+/*
+ * XREFs of TcpResolveConnectRequestToPorts @ 0x1C00187BC
+ * Callers:
+ *     TcpCreateAndConnectTcbInspectConnectRequestComplete @ 0x1C0018630 (TcpCreateAndConnectTcbInspectConnectRequestComplete.c)
+ * Callees:
+ *     InetFormatLocalSockAddrAtDispatchLevel @ 0x1C0003018 (InetFormatLocalSockAddrAtDispatchLevel.c)
+ *     InetFormatSockAddrAtDispatchLevel @ 0x1C0004088 (InetFormatSockAddrAtDispatchLevel.c)
+ *     InetTryToAcquireWeakReferencePort @ 0x1C0009BC0 (InetTryToAcquireWeakReferencePort.c)
+ *     TcpTcbInheritPortFromEndpoint @ 0x1C0018890 (TcpTcbInheritPortFromEndpoint.c)
+ *     InetAcquirePort @ 0x1C006FC78 (InetAcquirePort.c)
+ *     InetGetCompartmentContext @ 0x1C0087EA0 (InetGetCompartmentContext.c)
+ *     SOCKADDR_SIZE @ 0x1C0088000 (SOCKADDR_SIZE.c)
+ *     __security_check_cookie @ 0x1C00A4E90 (__security_check_cookie.c)
+ *     InetAcquirePortFromReservation @ 0x1C00F20B0 (InetAcquirePortFromReservation.c)
+ *     McTemplateK0phqp_EtwWriteTransfer @ 0x1C00F3D30 (McTemplateK0phqp_EtwWriteTransfer.c)
+ *     InetTraceFailData @ 0x1C0100D00 (InetTraceFailData.c)
+ *     McTemplateK0qbr0qbr2qqqpx_EtwWriteTransfer @ 0x1C0101D18 (McTemplateK0qbr0qbr2qqqpx_EtwWriteTransfer.c)
+ *     TcpAcquireAndInspectWildcardPort @ 0x1C01023EC (TcpAcquireAndInspectWildcardPort.c)
+ *     TcpFinishDeferredPortSelection @ 0x1C01038F8 (TcpFinishDeferredPortSelection.c)
+ */
+
+__int64 __fastcall TcpResolveConnectRequestToPorts(__int64 a1)
+{
+  __int64 v2; // rcx
+  __int64 v3; // rax
+  __int64 v4; // rax
+  int v5; // edx
+  unsigned int v6; // r14d
+  __int16 v8; // r9
+  __int16 *v9; // r15
+  __int64 v10; // rsi
+  __int64 v11; // rax
+  unsigned __int16 v12; // dx
+  int v13; // eax
+  unsigned __int16 v14; // cx
+  ADDRESS_FAMILY v15; // r12
+  __int64 v16; // rcx
+  ADDRESS_FAMILY v17; // r13
+  int v18; // r8d
+  bool v19; // bl
+  char *v20; // rax
+  __int64 v21; // rsi
+  UCHAR v22; // al
+  int v23; // edx
+  int v24; // edi
+  UCHAR v25; // al
+  __int64 v26; // rdx
+  __int64 v27; // rdx
+  PERESOURCE *v28; // rax
+  int v29; // eax
+  PERESOURCE *v30; // rax
+  __int64 *CompartmentContext; // rax
+  int v32; // r8d
+  __int64 v33; // rax
+  char v34; // cl
+  char v35; // [rsp+20h] [rbp-88h]
+  KIRQL NewIrql; // [rsp+60h] [rbp-48h]
+  __int64 v37; // [rsp+68h] [rbp-40h] BYREF
+  __int64 v38; // [rsp+70h] [rbp-38h]
+
+  v2 = *(_QWORD *)(a1 + 568);
+  v3 = *(_QWORD *)(v2 + 72);
+  if ( v3 )
+  {
+    *(_WORD *)(a1 + 112) = *(_WORD *)(v3 + 114);
+    *(_WORD *)(a1 + 114) = *(_WORD *)(v2 + 158);
+    CompartmentContext = (__int64 *)InetGetCompartmentContext(TcpCompartmentSet, **(unsigned int **)(a1 + 984));
+    v32 = *(_DWORD *)(a1 + 116) & 0x7FFFFFFF | ((unsigned __int8)InetTryToAcquireWeakReferencePort(
+                                                                   *CompartmentContext,
+                                                                   *(_WORD *)(a1 + 112)) << 31);
+    *(_DWORD *)(a1 + 116) = v32;
+    if ( dword_1C0200D24 == 1 && (!TcpipTraceFiltersExist || (*(_WORD *)(a1 + 690) & 0x200) != 0) && byte_1C0208D85 < 0 )
+    {
+      v33 = *(_QWORD *)(a1 + 568);
+      v34 = __ROR2__(*(_WORD *)(a1 + 112), 8);
+      v38 = 0LL;
+      v37 = a1;
+      McTemplateK0phqp_EtwWriteTransfer(
+        (unsigned int)&MICROSOFT_TCPIP_PROVIDER_Context,
+        (unsigned int)&TCP_ACQUIRE_WEAKREF_PORT,
+        (unsigned int)&v37,
+        a1,
+        v34,
+        v32 < 0,
+        *(_QWORD *)(v33 + 72));
+    }
+    return 0;
+  }
+  else
+  {
+    v4 = *(_QWORD *)(v2 + 64);
+    if ( v4 )
+    {
+      v5 = *(_DWORD *)(v4 + 12);
+      if ( (v5 & 1) != 0 )
+      {
+        if ( (v5 & 2) != 0 )
+          v6 = TcpAcquireAndInspectWildcardPort(a1);
+        else
+          v6 = 0;
+        if ( v6 != 259 )
+        {
+          if ( (*(_DWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 568) + 64LL) + 12LL) & 2) != 0 )
+            TcpFinishDeferredPortSelection(v6);
+          else
+            TcpTcbInheritPortFromEndpoint(a1);
+        }
+        return v6;
+      }
+    }
+    v8 = *(_WORD *)(v2 + 130);
+    v9 = (__int16 *)(a1 + 112);
+    *(_WORD *)(a1 + 112) = v8;
+    *(_WORD *)(a1 + 114) = *(_WORD *)(v2 + 158);
+    if ( (*(_DWORD *)(a1 + 116) & 0x20) != 0 )
+      v10 = 0LL;
+    else
+      v10 = **(_QWORD **)(a1 + 24);
+    if ( v8 )
+    {
+      v11 = InetGetCompartmentContext(TcpCompartmentSet, **(unsigned int **)(a1 + 984));
+      v12 = __ROR2__(*v9, 8);
+      v13 = *(_DWORD *)(*(_QWORD *)v11 + 148LL);
+      v14 = __ROR2__(v13, 8);
+      if ( v14 )
+      {
+        if ( v12 >= v14 && v12 <= (unsigned __int16)(v14 + HIWORD(v13) - 1) )
+        {
+          v6 = -1073741790;
+          goto LABEL_20;
+        }
+      }
+    }
+    v27 = **(unsigned int **)(a1 + 984);
+    if ( *(_QWORD *)(*(_QWORD *)(a1 + 568) + 208LL) )
+    {
+      v30 = (PERESOURCE *)InetGetCompartmentContext(TcpCompartmentSet, v27);
+      v29 = InetAcquirePortFromReservation(
+              *v30,
+              *(_QWORD *)(*(_QWORD *)(a1 + 568) + 88LL),
+              a1 + 112,
+              *(_WORD *)(a1 + 698),
+              v10,
+              a1 + 704,
+              3);
+    }
+    else
+    {
+      v28 = (PERESOURCE *)InetGetCompartmentContext(TcpCompartmentSet, v27);
+      v29 = InetAcquirePort(
+              *v28,
+              *(_QWORD *)(*(_QWORD *)(a1 + 568) + 88LL),
+              a1 + 112,
+              *(_WORD *)(a1 + 698),
+              v10,
+              a1 + 704,
+              3,
+              0);
+    }
+    v6 = v29;
+    if ( v29 < 0 )
+    {
+LABEL_20:
+      InetTraceFailData(&TcpInetTransport, 1553LL, v6);
+      if ( Microsoft_Windows_TCPIPEnableBits < 0 )
+      {
+        NewIrql = KfRaiseIrql(2u);
+        if ( dword_1C0200D24 == 1 && (!TcpipTraceFiltersExist || (*(_WORD *)(a1 + 690) & 0x200) != 0) )
+        {
+          v38 = 0LL;
+          if ( Microsoft_Windows_TCPIPEnableBits < 0 )
+          {
+            v15 = 23;
+            v16 = *(_QWORD *)(a1 + 16);
+            v17 = 23;
+            v18 = *(_DWORD *)(a1 + 116) & 0x10;
+            if ( !v18 )
+            {
+              v17 = *(_WORD *)(v16 + 24);
+              v16 = *(_QWORD *)(a1 + 16);
+              v15 = *(_WORD *)(v16 + 24);
+            }
+            v19 = v18 != 0;
+            v20 = InetFormatSockAddrAtDispatchLevel(
+                    *(_WORD *)(v16 + 24),
+                    v18 != 0,
+                    1,
+                    *(_QWORD *)(*(_QWORD *)(a1 + 24) + 16LL),
+                    *(_DWORD *)(*(_QWORD *)(a1 + 24) + 8LL),
+                    *(_WORD *)(a1 + 114));
+            v38 = 0LL;
+            v21 = (__int64)v20;
+            v37 = a1;
+            v22 = SOCKADDR_SIZE(v17);
+            LOBYTE(v23) = v19;
+            v24 = v22;
+            InetFormatLocalSockAddrAtDispatchLevel(*(_QWORD *)(a1 + 16), v23, **(_QWORD **)(a1 + 24), *v9);
+            v25 = SOCKADDR_SIZE(v15);
+            McTemplateK0qbr0qbr2qqqpx_EtwWriteTransfer(
+              (unsigned int)&MICROSOFT_TCPIP_PROVIDER_Context,
+              (unsigned int)&TCP_CONNECT_FAILED_PORT_ACQUIRE,
+              (unsigned int)&v37,
+              v25,
+              v26,
+              v24,
+              v21,
+              v6,
+              0,
+              0,
+              a1,
+              0);
+          }
+        }
+        KeLowerIrql(NewIrql);
+      }
+      return v6;
+    }
+    if ( dword_1C0200D24 == 1 && (!TcpipTraceFiltersExist || (*(_WORD *)(a1 + 690) & 0x200) != 0) && byte_1C0208D85 < 0 )
+    {
+      v35 = __ROR2__(*v9, 8);
+      v38 = 0LL;
+      v37 = a1;
+      McTemplateK0phqp_EtwWriteTransfer(
+        (unsigned int)&MICROSOFT_TCPIP_PROVIDER_Context,
+        (unsigned int)&TCP_ACQUIRE_PORT,
+        (unsigned int)&v37,
+        a1,
+        v35,
+        0,
+        0);
+    }
+    *(_DWORD *)(a1 + 116) |= 2u;
+  }
+  return v6;
+}

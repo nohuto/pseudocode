@@ -1,0 +1,105 @@
+/*
+ * XREFs of ?OnSingletonInit@CStartSingleton@Personalization@SystemSettings@@MEAAJXZ @ 0x1801A6CA0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180010CD8 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     __security_check_cookie @ 0x1800193A0 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x18003FAF0 (_guard_dispatch_icall_nop.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180052584 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18005CD08 (-_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ??0TDLViewInfoHelper@TileDataLayerItemWrappers@@QEAA@PEAUITileViewInformation@@@Z @ 0x1801A6A40 (--0TDLViewInfoHelper@TileDataLayerItemWrappers@@QEAA@PEAUITileViewInformation@@@Z.c)
+ *     ??1TDLViewInfoHelper@TileDataLayerItemWrappers@@QEAA@XZ @ 0x1801A6BAC (--1TDLViewInfoHelper@TileDataLayerItemWrappers@@QEAA@XZ.c)
+ *     ?GetProperty@TDLViewInfoHelper@TileDataLayerItemWrappers@@QEAAJW4ViewUintProperty@2@PEAI@Z @ 0x1802DC0F8 (-GetProperty@TDLViewInfoHelper@TileDataLayerItemWrappers@@QEAAJW4ViewUintProperty@2@PEAI@Z.c)
+ *     ?TileDataLayerProvider_CreateInstance@@YAJW4TDLProviderFlags@@PEAPEAUITileDataLayerProvider@@@Z @ 0x1802DEAB8 (-TileDataLayerProvider_CreateInstance@@YAJW4TDLProviderFlags@@PEAPEAUITileDataLayerProvider@@@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=4
+__int64 __fastcall SystemSettings::Personalization::CStartSingleton::OnSingletonInit(
+        SystemSettings::Personalization::CStartSingleton *this)
+{
+  __int64 v2; // rcx
+  int v3; // eax
+  unsigned int v4; // ebx
+  int v5; // eax
+  __int64 v6; // rdx
+  __int64 v7; // rbx
+  int Property; // eax
+  __int64 v10; // [rsp+28h] [rbp-E0h] BYREF
+  __int64 v11; // [rsp+30h] [rbp-D8h] BYREF
+  struct ITileViewInformation *v12; // [rsp+38h] [rbp-D0h] BYREF
+  _QWORD v13[2]; // [rsp+40h] [rbp-C8h] BYREF
+  _QWORD v14[3]; // [rsp+50h] [rbp-B8h] BYREF
+  _BYTE v15[176]; // [rsp+68h] [rbp-A0h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+130h] [rbp+28h]
+
+  v13[1] = -2LL;
+  v12 = 0LL;
+  v11 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v11);
+  v3 = TileDataLayerProvider_CreateInstance(v2, &v11);
+  v4 = v3;
+  if ( v3 >= 0 )
+  {
+    v10 = 0LL;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v10);
+    v5 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v11 + 24LL))(v11, &v10);
+    v4 = v5;
+    if ( v5 >= 0 )
+    {
+      *(_OWORD *)&v14[1] = VIEW_START;
+      v7 = v10;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v12);
+      v5 = (*(__int64 (__fastcall **)(__int64, _QWORD *, struct ITileViewInformation **))(*(_QWORD *)v7 + 64LL))(
+             v7,
+             &v14[1],
+             &v12);
+      v4 = v5;
+      if ( v5 >= 0 )
+      {
+        TileDataLayerItemWrappers::TDLViewInfoHelper::TDLViewInfoHelper(
+          (TileDataLayerItemWrappers::TDLViewInfoHelper *)v15,
+          v12);
+        Property = TileDataLayerItemWrappers::TDLViewInfoHelper::GetProperty(v15, 6LL, v13);
+        if ( Property >= 0 )
+        {
+          *((_BYTE *)this + 168) = LODWORD(v13[0]) == 8;
+        }
+        else
+        {
+          wil::details::in1diag3::_Log_Hr(
+            retaddr,
+            (void *)0x32,
+            (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\startsingleton.cpp",
+            (const char *)(unsigned int)Property);
+          *((_BYTE *)this + 168) = 0;
+        }
+        v4 = 0;
+        TileDataLayerItemWrappers::TDLViewInfoHelper::~TDLViewInfoHelper((TileDataLayerItemWrappers::TDLViewInfoHelper *)v15);
+        goto LABEL_12;
+      }
+      v6 = 46LL;
+    }
+    else
+    {
+      v6 = 45LL;
+    }
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)v6,
+      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\startsingleton.cpp",
+      (const char *)(unsigned int)v5);
+LABEL_12:
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v10);
+    goto LABEL_13;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    (void *)0x2B,
+    (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\startsingleton.cpp",
+    (const char *)(unsigned int)v3);
+LABEL_13:
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v11);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v12);
+  return v4;
+}

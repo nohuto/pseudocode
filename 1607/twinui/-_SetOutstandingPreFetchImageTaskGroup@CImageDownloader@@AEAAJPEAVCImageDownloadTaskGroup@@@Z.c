@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?_SetOutstandingPreFetchImageTaskGroup@CImageDownloader@@AEAAJPEAVCImageDownloadTaskGroup@@@Z @ 0x18031F2B0
+ * Callers:
+ *     _lambda_faeac713c2c818dcef7c74a603a1c626_::operator() @ 0x18031DDF0 (_lambda_faeac713c2c818dcef7c74a603a1c626_--operator().c)
+ * Callees:
+ *     ??4?$ComPtr@UIAutoplayHandler@@@WRL@Microsoft@@QEAAAEAV012@PEAUIAutoplayHandler@@@Z @ 0x18006B824 (--4-$ComPtr@UIAutoplayHandler@@@WRL@Microsoft@@QEAAAEAV012@PEAUIAutoplayHandler@@@Z.c)
+ *     ?LockExclusive@SRWLock@Wrappers@WRL@Microsoft@@QEAA?AVSyncLockExclusive@Details@234@XZ @ 0x1800882B0 (-LockExclusive@SRWLock@Wrappers@WRL@Microsoft@@QEAA-AVSyncLockExclusive@Details@234@XZ.c)
+ *     ?InternalUnlock@SyncLockExclusive@Details@Wrappers@WRL@Microsoft@@AEAAXXZ @ 0x180181E98 (-InternalUnlock@SyncLockExclusive@Details@Wrappers@WRL@Microsoft@@AEAAXXZ.c)
+ */
+
+__int64 __fastcall CImageDownloader::_SetOutstandingPreFetchImageTaskGroup(
+        CImageDownloader *this,
+        struct CImageDownloadTaskGroup *a2)
+{
+  unsigned int v4; // ebx
+  RTL_SRWLOCK *v6; // [rsp+30h] [rbp+8h] BYREF
+
+  Microsoft::WRL::Wrappers::SRWLock::LockExclusive((__int64)this + 56, (__int64)&v6);
+  v4 = 0;
+  if ( *((_BYTE *)this + 80) )
+    v4 = -2147467260;
+  else
+    Microsoft::WRL::ComPtr<IAutoplayHandler>::operator=((__int64 *)this + 8, (__int64)a2);
+  Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v6);
+  return v4;
+}

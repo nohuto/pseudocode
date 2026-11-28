@@ -1,0 +1,12 @@
+/*
+ * XREFs of _ScheduleThumbnailDownload_::_1_::dtor$6 @ 0x180344880
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall ScheduleThumbnailDownload_::_1_::dtor_6(__int64 a1, __int64 a2)
+{
+  lambda_db52d903f89c4305ddc399af05c298fe_::__lambda_db52d903f89c4305ddc399af05c298fe_(a2 + 80);
+}

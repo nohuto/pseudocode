@@ -1,0 +1,51 @@
+/*
+ * XREFs of ?_OpenMutexForDrive@CUdfFormatter@@AEAAJXZ @ 0x18053A7C0
+ * Callers:
+ *     ?Initialize@CUdfFormatter@@AEAAJH@Z @ 0x18053A02C (-Initialize@CUdfFormatter@@AEAAJH@Z.c)
+ * Callees:
+ *     ?StringCchCatW@@YAJPEAG_KPEBG@Z @ 0x18008D2E4 (-StringCchCatW@@YAJPEAG_KPEBG@Z.c)
+ *     SHCreateSharedMutex @ 0x18009FB10 (SHCreateSharedMutex.c)
+ *     __security_check_cookie @ 0x1800EEEA0 (__security_check_cookie.c)
+ */
+
+__int64 __fastcall CUdfFormatter::_OpenMutexForDrive(CUdfFormatter *this)
+{
+  int v2; // ebx
+  __int64 v3; // rcx
+  WCHAR pszRoot[4]; // [rsp+20h] [rbp-58h] BYREF
+  unsigned __int16 v6[8]; // [rsp+28h] [rbp-50h] BYREF
+  __int128 v7; // [rsp+38h] [rbp-40h]
+  __int64 v8; // [rsp+48h] [rbp-30h]
+  int v9; // [rsp+50h] [rbp-28h]
+  __int64 v10; // [rsp+54h] [rbp-24h]
+
+  v2 = -2147467259;
+  if ( PathBuildRootW(pszRoot, *(_DWORD *)this) )
+  {
+    v9 = *(_DWORD *)L"_";
+    *(_OWORD *)v6 = *(_OWORD *)L"UdfFormatterForDrive_";
+    pszRoot[1] = 0;
+    v8 = *(_QWORD *)L"rive_";
+    v7 = *(_OWORD *)L"tterForDrive_";
+    v10 = 0LL;
+    v2 = StringCchCatW(v6, 26LL, (char *)pszRoot);
+    if ( v2 >= 0 )
+    {
+      v2 = SHCreateSharedMutex(v3, v6, (_QWORD *)this + 4);
+      if ( v2 >= 0 )
+      {
+        if ( WaitForSingleObject(*((HANDLE *)this + 4), 0) )
+        {
+          v2 = -2147467259;
+          CloseHandle(*((HANDLE *)this + 4));
+          *((_QWORD *)this + 4) = 0LL;
+        }
+        else
+        {
+          return 0;
+        }
+      }
+    }
+  }
+  return (unsigned int)v2;
+}

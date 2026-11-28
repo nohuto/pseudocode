@@ -3,17 +3,17 @@
  * Callers:
  *     <none>
  * Callees:
- *     _guard_dispatch_icall_nop @ 0x1C000B6C0 (_guard_dispatch_icall_nop.c)
- *     McTemplateK0pxxu_EtwWriteTransfer @ 0x1C000CA94 (McTemplateK0pxxu_EtwWriteTransfer.c)
+ *     _guard_dispatch_icall_nop @ 0x1C000C220 (_guard_dispatch_icall_nop.c)
+ *     McTemplateK0pxxu_EtwWriteTransfer @ 0x1C000D614 (McTemplateK0pxxu_EtwWriteTransfer.c)
  */
 
 NTSTATUS __fastcall PmIo(struct _DEVICE_OBJECT *a1, struct _IRP *a2)
 {
-  PVOID DeviceExtension; // rbp
-  struct _IO_STACK_LOCATION *CurrentStackLocation; // rsi
+  __int64 v2; // rbp
+  __int128 *v4; // rsi
   __int128 v5; // xmm0
-  struct _IO_STACK_LOCATION *v6; // rcx
-  void *Options; // rax
+  __int64 v6; // rcx
+  __int64 v7; // rax
   char v8; // di
   __int64 v9; // r15
   ULONG64 v10; // rax
@@ -43,29 +43,28 @@ NTSTATUS __fastcall PmIo(struct _DEVICE_OBJECT *a1, struct _IRP *a2)
   unsigned __int64 v35; // [rsp+80h] [rbp+8h]
   unsigned __int64 v36; // [rsp+88h] [rbp+10h] BYREF
 
-  DeviceExtension = a1->DeviceExtension;
-  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
-  v5 = *(_OWORD *)&CurrentStackLocation->MajorFunction;
+  v2 = *((_QWORD *)a1 + 8);
+  v4 = (__int128 *)*((_QWORD *)a2 + 23);
+  v5 = *v4;
   v36 = 0LL;
-  *(_OWORD *)&CurrentStackLocation[-1].MajorFunction = v5;
-  *(_OWORD *)&CurrentStackLocation[-1].Parameters.NotifyDirectoryEx.CompletionFilter = *(_OWORD *)&CurrentStackLocation->Parameters.NotifyDirectoryEx.CompletionFilter;
-  *(_OWORD *)(&CurrentStackLocation[-1].Parameters.SetQuota + 6) = *(_OWORD *)(&CurrentStackLocation->Parameters.SetQuota
-                                                                             + 6);
-  CurrentStackLocation[-1].FileObject = CurrentStackLocation->FileObject;
-  CurrentStackLocation[-1].Control = 0;
-  v6 = a2->Tail.Overlay.CurrentStackLocation;
-  Options = (void *)CurrentStackLocation->Parameters.Create.Options;
-  v6[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)PmIoCompletion;
-  v6[-1].Context = Options;
-  v6[-1].Control = -32;
-  v8 = *((_BYTE *)DeviceExtension + 704);
-  v9 = *((_QWORD *)DeviceExtension + 90);
+  *(__int128 *)((char *)v4 - 72) = v5;
+  *(__int128 *)((char *)v4 - 56) = v4[1];
+  *(__int128 *)((char *)v4 - 40) = v4[2];
+  *((_QWORD *)v4 - 3) = *((_QWORD *)v4 + 6);
+  *((_BYTE *)v4 - 69) = 0;
+  v6 = *((_QWORD *)a2 + 23);
+  v7 = *((unsigned int *)v4 + 4);
+  *(_QWORD *)(v6 - 16) = PmIoCompletion;
+  *(_QWORD *)(v6 - 8) = v7;
+  *(_BYTE *)(v6 - 69) = -32;
+  v8 = *(_BYTE *)(v2 + 704);
+  v9 = *(_QWORD *)(v2 + 720);
   v10 = KeQueryUnbiasedInterruptTimePrecise(&v36);
-  CurrentStackLocation->Parameters.WMI.ProviderId = v10;
+  *((_QWORD *)v4 + 1) = v10;
   v11 = v10;
   if ( v8 )
   {
-    CurrentStackLocation->MinorFunction = 1;
+    *((_BYTE *)v4 + 1) = 1;
     if ( IoGetIoPriorityHint(a2) <= IoPriorityLow )
     {
       LOBYTE(v14) = 0;
@@ -73,7 +72,7 @@ NTSTATUS __fastcall PmIo(struct _DEVICE_OBJECT *a1, struct _IRP *a2)
     }
     else
     {
-      CurrentStackLocation->MinorFunction |= 2u;
+      *((_BYTE *)v4 + 1) |= 2u;
       LOBYTE(v14) = 1;
       v35 = 0x100000001LL;
     }
@@ -110,7 +109,7 @@ NTSTATUS __fastcall PmIo(struct _DEVICE_OBJECT *a1, struct _IRP *a2)
     }
     if ( v16 )
     {
-      v21 = *((_QWORD *)DeviceExtension + 143);
+      v21 = *(_QWORD *)(v2 + 1144);
       if ( (unsigned __int8)PoEnergyEstimationEnabled(v15, LockArray_high, v13, v14) )
       {
         if ( v21 )
@@ -159,14 +158,14 @@ LABEL_29:
   }
   else
   {
-    CurrentStackLocation->MinorFunction = 0;
+    *((_BYTE *)v4 + 1) = 0;
   }
-  v18 = *((_QWORD *)DeviceExtension + 89);
+  v18 = *(_QWORD *)(v2 + 712);
   if ( v18 )
   {
     v19 = *(void (__fastcall **)(struct _IRP *))(v18 + 8);
     if ( v19 )
       v19(a2);
   }
-  return IofCallDriver(*((PDEVICE_OBJECT *)DeviceExtension + 2), a2);
+  return IofCallDriver(*(PDEVICE_OBJECT *)(v2 + 16), a2);
 }

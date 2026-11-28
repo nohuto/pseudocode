@@ -1,19 +1,19 @@
 /*
- * XREFs of ?PmBuildInstanceId@@YAJPEAU_DEVICE_EXTENSION@@PEAU_PARTITION_EXTENSION@@@Z @ 0x1C001FAA4
+ * XREFs of ?PmBuildInstanceId@@YAJPEAU_DEVICE_EXTENSION@@PEAU_PARTITION_EXTENSION@@@Z @ 0x1C0020F24
  * Callers:
- *     ?PmCreatePartition@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@KPEAU_PARTITION_INFORMATION_EX@@PEAPEAU_PARTITION_EXTENSION@@@Z @ 0x1C001F7CC (-PmCreatePartition@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@KPEAU_PARTITION_.c)
+ *     ?PmCreatePartition@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@KPEAU_PARTITION_INFORMATION_EX@@PEAPEAU_PARTITION_EXTENSION@@@Z @ 0x1C0020C4C (-PmCreatePartition@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@KPEAU_PARTITION_.c)
  * Callees:
- *     RtlStringCbPrintfW @ 0x1C0007B40 (RtlStringCbPrintfW.c)
+ *     RtlStringCbPrintfW @ 0x1C0007B90 (RtlStringCbPrintfW.c)
  */
 
-__int64 __fastcall PmBuildInstanceId(const UNICODE_STRING *a1, struct _UNICODE_STRING *a2)
+__int64 __fastcall PmBuildInstanceId(const UNICODE_STRING *a1, _UNICODE_STRING *a2)
 {
   wchar_t *Pool2; // r12
   NTSTATUS v5; // ebx
   __int64 v7; // r14
   unsigned int v8; // eax
   __int64 v9; // rcx
-  PWSTR Buffer; // rdx
+  PWCH Buffer; // rdx
   WCHAR v11; // ax
 
   if ( ((__int64)a2[2].Buffer & 0x200) != 0 )
@@ -67,7 +67,7 @@ __int64 __fastcall PmBuildInstanceId(const UNICODE_STRING *a1, struct _UNICODE_S
       else
       {
         *(_DWORD *)&a2[3].Length = 7340142;
-        a2[3].Buffer = Pool2;
+        a2[3].Buffer = (PWCH)Pool2;
       }
     }
     else

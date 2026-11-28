@@ -1,0 +1,31 @@
+/*
+ * XREFs of IppUndoRemoveSourcesFromMulticastSessionState @ 0x1C01754C8
+ * Callers:
+ *     IppModifyMulticastSessionState @ 0x1C0096704 (IppModifyMulticastSessionState.c)
+ *     IppRemoveSourcesFromMulticastSessionState @ 0x1C0097D8C (IppRemoveSourcesFromMulticastSessionState.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall IppUndoRemoveSourcesFromMulticastSessionState(__int64 a1, _QWORD *a2)
+{
+  _QWORD *v2; // rax
+  _QWORD *v3; // r8
+  _QWORD *v4; // r8
+
+  while ( (_QWORD *)*a2 != a2 )
+  {
+    v2 = (_QWORD *)a2[1];
+    if ( (_QWORD *)*v2 != a2
+      || (v3 = (_QWORD *)v2[1], (_QWORD *)*v3 != v2)
+      || (a2[1] = v3, *v3 = a2, v4 = *(_QWORD **)(a1 + 40), *v4 != a1 + 32) )
+    {
+      __fastfail(3u);
+    }
+    *v2 = a1 + 32;
+    v2[1] = v4;
+    *v4 = v2;
+    *(_QWORD *)(a1 + 40) = v2;
+    ++*(_DWORD *)(a1 + 48);
+  }
+}

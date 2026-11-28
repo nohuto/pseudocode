@@ -1,0 +1,60 @@
+/*
+ * XREFs of ?OnGameModeEnableChange@BroadcastDVRComponent@@UEAAJPEAUHWND__@@E@Z @ 0x180162EF0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalAddRef@?$ComPtr@UIWindowingEnvironmentConfig@@@WRL@Microsoft@@IEBAXXZ @ 0x180012DE0 (-InternalAddRef@-$ComPtr@UIWindowingEnvironmentConfig@@@WRL@Microsoft@@IEBAXXZ.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180041E90 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?Release@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UIComPoolTask@Internal@Windows@@@Details@WRL@Microsoft@@UEAAKXZ @ 0x180061200 (-Release@-$RuntimeClassImpl@U-$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UIComPoolTask@Int.c)
+ *     _guard_dispatch_icall_nop @ 0x1800C8490 (_guard_dispatch_icall_nop.c)
+ *     Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_29434eac48e771f96d62fc3fdb3bf30f_____lambda_29434eac48e771f96d62fc3fdb3bf30f___ @ 0x18015C14C (Microsoft--WRL--Details--Make_Windows--Internal--ComTaskPool--CTaskWrapper__lambda_29434eac48e77.c)
+ */
+
+__int64 __fastcall BroadcastDVRComponent::OnGameModeEnableChange(BroadcastDVRComponent *this, HWND a2, char a3)
+{
+  unsigned int v6; // edi
+  __int64 *v7; // rax
+  volatile int *v8; // rdx
+  __int64 v9; // rbx
+  __int64 v10; // rcx
+  int v11; // edi
+  HWND v13; // [rsp+30h] [rbp-28h] BYREF
+  char v14; // [rsp+38h] [rbp-20h]
+  BroadcastDVRComponent *v15; // [rsp+40h] [rbp-18h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
+  BroadcastDVRComponent *v17; // [rsp+60h] [rbp+8h] BYREF
+
+  v17 = this;
+  Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v17);
+  v13 = a2;
+  v14 = a3;
+  v15 = this;
+  Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v15);
+  v6 = *((_DWORD *)this + 67);
+  v7 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_29434eac48e771f96d62fc3fdb3bf30f_____lambda_29434eac48e771f96d62fc3fdb3bf30f___(
+         (__int64 *)&v17,
+         (__int64)&v13);
+  v9 = *v7;
+  *v7 = 0LL;
+  v10 = (__int64)v17;
+  if ( v17 )
+  {
+    v17 = 0LL;
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Windows::Internal::IComPoolTask>::Release(
+      v10,
+      v8);
+  }
+  v11 = SHTaskPoolQueueTask(3LL, 2LL, v6);
+  if ( v9 )
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 16LL))(v9);
+  if ( v15 )
+    (*(void (__fastcall **)(BroadcastDVRComponent *))(*(_QWORD *)v15 + 16LL))(v15);
+  if ( v11 < 0 )
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)0x1FA,
+      (__int64)"shell\\twinui\\broadcastdvrcomponent\\lib\\broadcastdvrprovider.cpp",
+      (const char *)(unsigned int)v11);
+  (*(void (__fastcall **)(BroadcastDVRComponent *))(*(_QWORD *)this + 16LL))(this);
+  return (unsigned int)v11;
+}

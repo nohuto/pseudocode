@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_BASBF@@@details@wil@@QEAA_NXZ @ 0x14004C0CC
+ * Callers:
+ *     ?B2CIsPhysicalDeviceAccessConfigured@@YA_NXZ @ 0x140046574 (-B2CIsPhysicalDeviceAccessConfigured@@YA_NXZ.c)
+ *     ?IsPhysicalDeviceAccessConfigured@CloudPCHelpers@@YA_NXZ @ 0x14004C7CC (-IsPhysicalDeviceAccessConfigured@CloudPCHelpers@@YA_NXZ.c)
+ * Callees:
+ *     ?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_BASBF@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ @ 0x1400467F4 (-GetCachedFeatureEnabledState@-$FeatureImpl@U__WilFeatureTraits_Feature_BASBF@@@details@wil@@AEA.c)
+ *     ?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_BASBF@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z @ 0x14004AE54 (-ReportUsage@-$FeatureImpl@U__WilFeatureTraits_Feature_BASBF@@@details@wil@@QEAAX_NW4ReportingKi.c)
+ */
+
+char __fastcall wil::details::FeatureImpl<__WilFeatureTraits_Feature_BASBF>::__private_IsEnabled(wil::details *a1)
+{
+  char v2; // bl
+  __int64 v3; // r8
+  __int64 v4; // r9
+  signed __int32 v6; // [rsp+38h] [rbp+10h] BYREF
+
+  wil::details::FeatureImpl<__WilFeatureTraits_Feature_BASBF>::GetCachedFeatureEnabledState(a1, &v6);
+  v2 = v6 & 1;
+  wil::details::FeatureImpl<__WilFeatureTraits_Feature_BASBF>::ReportUsage(a1, v6 & 1, v3, v4);
+  return v2;
+}

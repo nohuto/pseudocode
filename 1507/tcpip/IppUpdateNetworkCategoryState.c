@@ -1,0 +1,144 @@
+/*
+ * XREFs of IppUpdateNetworkCategoryState @ 0x1C00871AC
+ * Callers:
+ *     IppCommitSetAllInterfaceParameters @ 0x1C0086DA4 (IppCommitSetAllInterfaceParameters.c)
+ * Callees:
+ *     IppDeferNetworkStateUpdateProcessing @ 0x1C007EDC4 (IppDeferNetworkStateUpdateProcessing.c)
+ *     IppNotifyInterfaceChange @ 0x1C00877C4 (IppNotifyInterfaceChange.c)
+ *     IppSetAoAcWolStateHelper @ 0x1C008AC6C (IppSetAoAcWolStateHelper.c)
+ */
+
+__int64 __fastcall IppUpdateNetworkCategoryState(
+        __int64 a1,
+        unsigned int a2,
+        int a3,
+        int a4,
+        _QWORD *a5,
+        _BYTE *a6,
+        char a7)
+{
+  __int64 result; // rax
+  __int64 v9; // r8
+  unsigned int v12; // esi
+  char v13; // al
+  char v14; // al
+  int *v15; // r9
+  int v16; // ecx
+  __int64 v17; // rax
+  int v18; // edx
+  char v19; // al
+  char v20; // al
+  char v21; // al
+  int v22; // [rsp+20h] [rbp-48h] BYREF
+  __int64 v23; // [rsp+28h] [rbp-40h]
+  int v24; // [rsp+30h] [rbp-38h]
+  int v25; // [rsp+34h] [rbp-34h]
+  __int128 v26; // [rsp+40h] [rbp-28h] BYREF
+
+  result = a2;
+  v9 = 0LL;
+  *(_QWORD *)&v26 = 0LL;
+  v12 = 0;
+  if ( a2 == -1 && a4 == -1 && a3 == -1 && !a7 )
+    return result;
+  v22 = 0;
+  v23 = 0LL;
+  v24 = 0;
+  v25 = 16;
+  if ( a2 != -1 )
+  {
+    v12 = 1;
+    if ( a2 == 2 )
+    {
+      v19 = *(_BYTE *)(a1 + 412);
+      if ( (v19 & 4) == 0 )
+      {
+        *(_BYTE *)(a1 + 412) = v19 | 4;
+        *a6 |= 1u;
+      }
+      v14 = *(_BYTE *)(a1 + 412);
+      *(_DWORD *)(a1 + 48) = 3;
+      if ( (v14 & 8) == 0 )
+      {
+LABEL_12:
+        if ( (v14 & 1) == 0 )
+          goto LABEL_13;
+        v20 = v14 & 0xFE;
+LABEL_39:
+        *(_BYTE *)(a1 + 412) = v20;
+        *a6 |= 2u;
+        goto LABEL_13;
+      }
+    }
+    else
+    {
+      if ( a2 != 1 )
+      {
+        if ( a2 )
+        {
+LABEL_13:
+          IppSetAoAcWolStateHelper(a1, a6);
+          v9 = v26;
+          goto LABEL_14;
+        }
+        v13 = *(_BYTE *)(a1 + 412);
+        if ( (v13 & 4) != 0 )
+        {
+          *(_BYTE *)(a1 + 412) = v13 & 0xFB;
+          *a6 |= 1u;
+        }
+        v14 = *(_BYTE *)(a1 + 412);
+        *(_DWORD *)(a1 + 48) = 1;
+        goto LABEL_12;
+      }
+      v21 = *(_BYTE *)(a1 + 412);
+      if ( (v21 & 4) == 0 )
+      {
+        *(_BYTE *)(a1 + 412) = v21 | 4;
+        *a6 |= 1u;
+      }
+      v14 = *(_BYTE *)(a1 + 412);
+      *(_DWORD *)(a1 + 48) = 2;
+    }
+    if ( (v14 & 1) != 0 )
+      goto LABEL_13;
+    v20 = v14 | 1;
+    goto LABEL_39;
+  }
+LABEL_14:
+  if ( a3 != -1 )
+  {
+    v25 = 168;
+    ++v12;
+    *(_DWORD *)(a1 + 904) = a3;
+  }
+  if ( a4 != -1 )
+  {
+    v25 = 188;
+    ++v12;
+    *(_DWORD *)(a1 + 908) = a4;
+  }
+  if ( a7 )
+  {
+    v16 = *(unsigned __int8 *)(a1 + 888);
+    v25 = 192;
+    if ( v16 != *(unsigned __int8 *)a5 )
+    {
+      v17 = *a5 - v9;
+      if ( *a5 == v9 )
+        v17 = a5[1] - v9;
+      if ( v17 )
+      {
+        v18 = *(_DWORD *)(a1 + 48);
+        v26 = *(_OWORD *)a5;
+        IppDeferNetworkStateUpdateProcessing(&v26, v18, a1, 0);
+      }
+      *(_OWORD *)(a1 + 888) = *(_OWORD *)a5;
+    }
+    ++v12;
+  }
+  v15 = &v22;
+  if ( v12 > 1 )
+    v15 = 0LL;
+  return IppNotifyInterfaceChange(a1, 0LL, 0LL, v15);
+}

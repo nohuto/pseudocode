@@ -1,0 +1,24 @@
+/*
+ * XREFs of ?GetTopViewPersistence@CFolderTypeDescription@@UEAAJPEAW4FTTV_PERSIST_TYPE@@@Z @ 0x180252BE0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie @ 0x180109700 (__security_check_cookie.c)
+ *     CSRWLockResourceGuardBase::ExecuteReader__lambda_be867e445a83cde18ec617e14ff0b16f___ @ 0x180250A24 (CSRWLockResourceGuardBase--ExecuteReader__lambda_be867e445a83cde18ec617e14ff0b16f___.c)
+ */
+
+__int64 __fastcall CFolderTypeDescription::GetTopViewPersistence(RTL_SRWLOCK *this, enum FTTV_PERSIST_TYPE *a2)
+{
+  _QWORD v3[2]; // [rsp+20h] [rbp-48h] BYREF
+  enum FTTV_PERSIST_TYPE *v4; // [rsp+30h] [rbp-38h] BYREF
+  PSRWLOCK v5[3]; // [rsp+38h] [rbp-30h] BYREF
+
+  v4 = a2;
+  *(_DWORD *)a2 = 0;
+  v5[1] = this + 3;
+  v5[0] = (PSRWLOCK)&CFolderTypeDescription::CFolderTypeInfoResourceGuard::`vftable';
+  v5[2] = this;
+  v3[1] = this;
+  v3[0] = &v4;
+  return CSRWLockResourceGuardBase::ExecuteReader__lambda_be867e445a83cde18ec617e14ff0b16f___(v5, (__int64)v3);
+}

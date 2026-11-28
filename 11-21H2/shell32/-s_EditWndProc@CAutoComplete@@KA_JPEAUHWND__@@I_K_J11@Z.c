@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?s_EditWndProc@CAutoComplete@@KA_JPEAUHWND__@@I_K_J11@Z @ 0x180170F10
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+LRESULT __fastcall CAutoComplete::s_EditWndProc(
+        HWND hWnd,
+        UINT uMsg,
+        CAutoComplete *wParam,
+        struct _DPA *lParam,
+        UINT_PTR uIdSubclass,
+        CAutoComplete *dwRefData)
+{
+  if ( dwRefData )
+    return CAutoComplete::_EditWndProc(dwRefData, uMsg, wParam, lParam);
+  else
+    return DefWindowProcW(hWnd, uMsg, (WPARAM)wParam, (LPARAM)lParam);
+}

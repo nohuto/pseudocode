@@ -1,0 +1,91 @@
+/*
+ * XREFs of ?SetColumnInfo@CDefView@@UEAAJAEBU_tagpropertykey@@PEBUCM_COLUMNINFO@@@Z @ 0x1801C7D10
+ * Callers:
+ *     ?_SetTileViewProperties@CDefView@@AEAAJPEFBU_ITEMID_CHILD@@AEBU_tagpropertykey@@PEBG@Z @ 0x1801D494C (-_SetTileViewProperties@CDefView@@AEAAJPEFBU_ITEMID_CHILD@@AEBU_tagpropertykey@@PEBG@Z.c)
+ * Callees:
+ *     ??1?$CComPtr@UIShellTaskScheduler@@@ATL@@QEAA@XZ @ 0x180001C98 (--1-$CComPtr@UIShellTaskScheduler@@@ATL@@QEAA@XZ.c)
+ *     __security_check_cookie @ 0x180108740 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1801122D0 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CDefView::SetColumnInfo(
+        CDefView *this,
+        const struct _tagpropertykey *a2,
+        const struct CM_COLUMNINFO *a3)
+{
+  __int128 v4; // xmm1
+  int v6; // ebx
+  __int128 v7; // xmm0
+  __int128 v8; // xmm1
+  __int128 v9; // xmm0
+  __int128 v10; // xmm1
+  __int128 v11; // xmm0
+  __int128 v12; // xmm0
+  WCHAR *v13; // r8
+  __int64 v14; // rax
+  __int128 v15; // xmm0
+  __int128 v16; // xmm1
+  int v17; // edi
+  __int64 (__fastcall ***v18)(_QWORD, GUID *, __int64 *); // rcx
+  __int64 v19; // rcx
+  __int64 v21[2]; // [rsp+20h] [rbp-F8h] BYREF
+  _OWORD v22[11]; // [rsp+30h] [rbp-E8h] BYREF
+  __int64 v23; // [rsp+E0h] [rbp-38h]
+
+  v4 = *(_OWORD *)&a3->uDefaultWidth;
+  v22[0] = *(_OWORD *)&a3->cbSize;
+  v6 = -2147024809;
+  v7 = *(_OWORD *)&a3->wszName[4];
+  v22[1] = v4;
+  v8 = *(_OWORD *)&a3->wszName[12];
+  v22[2] = v7;
+  v9 = *(_OWORD *)&a3->wszName[20];
+  v22[3] = v8;
+  v10 = *(_OWORD *)&a3->wszName[28];
+  v22[4] = v9;
+  v11 = *(_OWORD *)&a3->wszName[36];
+  v22[5] = v10;
+  v22[6] = v11;
+  v12 = *(_OWORD *)&a3->wszName[44];
+  v13 = &a3->wszName[52];
+  v22[7] = v12;
+  v14 = *((_QWORD *)v13 + 6);
+  v15 = *((_OWORD *)v13 + 1);
+  v22[8] = *(_OWORD *)v13;
+  v16 = *((_OWORD *)v13 + 2);
+  v22[9] = v15;
+  v22[10] = v16;
+  v23 = v14;
+  if ( LODWORD(v22[0]) == 184 )
+  {
+    v17 = 1;
+    if ( (BYTE4(v22[0]) & 1) != 0 && HIDWORD(v22[0]) == -2 )
+      DWORD1(v22[0]) &= ~1u;
+    else
+      v17 = 0;
+    v18 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))*((_QWORD *)this + 161);
+    v21[0] = 0LL;
+    v6 = (**v18)(v18, &GUID_d8ec27bb_3f3b_4042_b10a_4acfd924d453, v21);
+    if ( v6 >= 0 )
+    {
+      v6 = (*(__int64 (__fastcall **)(__int64, const struct _tagpropertykey *, _OWORD *))(*(_QWORD *)v21[0] + 24LL))(
+             v21[0],
+             a2,
+             v22);
+      if ( v6 >= 0 )
+      {
+        if ( v17 )
+        {
+          v19 = *((_QWORD *)this + 150);
+          if ( v19 )
+            v6 = (*(__int64 (__fastcall **)(__int64, const struct _tagpropertykey *, _QWORD))(*(_QWORD *)v19 + 288LL))(
+                   v19,
+                   a2,
+                   0LL);
+        }
+      }
+    }
+    ATL::CComPtr<IShellTaskScheduler>::~CComPtr<IShellTaskScheduler>(v21);
+  }
+  return (unsigned int)v6;
+}

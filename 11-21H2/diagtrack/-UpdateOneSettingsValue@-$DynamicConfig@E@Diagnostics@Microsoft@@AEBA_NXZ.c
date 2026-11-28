@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?UpdateOneSettingsValue@?$DynamicConfig@E@Diagnostics@Microsoft@@AEBA_NXZ @ 0x180162538
+ * Callers:
+ *     ?GetValueByInitType@?$DynamicConfig@E@Diagnostics@Microsoft@@AEBA_NVDynamicConfigInitOrder@23@AEAE@Z @ 0x18001F9BC (-GetValueByInitType@-$DynamicConfig@E@Diagnostics@Microsoft@@AEBA_NVDynamicConfigInitOrder@23@AE.c)
+ *     ??0?$DynamicConfig@E@Diagnostics@Microsoft@@QEAA@EV?$array@VDynamicConfigInitOrder@Diagnostics@Microsoft@@$02@std@@V?$basic_string_view@_WU?$char_traits@_W@std@@@4@1_N12@Z @ 0x1800AB67C (--0-$DynamicConfig@E@Diagnostics@Microsoft@@QEAA@EV-$array@VDynamicConfigInitOrder@Diagnostics@M.c)
+ * Callees:
+ *     ?GetSetting@SettingsManager@Diagnostics@Microsoft@@QEAA_NV?$basic_string_view@_WU?$char_traits@_W@std@@@std@@AEAK@Z @ 0x18002CBFC (-GetSetting@SettingsManager@Diagnostics@Microsoft@@QEAA_NV-$basic_string_view@_WU-$char_traits@_.c)
+ *     ?GetSettingsManager@LifetimeManager@Diagnostics@Microsoft@@QEAAAEAVSettingsManager@23@XZ @ 0x180046204 (-GetSettingsManager@LifetimeManager@Diagnostics@Microsoft@@QEAAAEAVSettingsManager@23@XZ.c)
+ */
+
+char __fastcall Microsoft::Diagnostics::DynamicConfig<unsigned char>::UpdateOneSettingsValue(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        const char *a4)
+{
+  struct Microsoft::Diagnostics::SettingsManager *SettingsManager; // rax
+  _QWORD *v6; // rdx
+  char result; // al
+  unsigned __int128 v8; // [rsp+20h] [rbp-18h] BYREF
+  int v9; // [rsp+40h] [rbp+8h] BYREF
+
+  v9 = 0;
+  SettingsManager = Microsoft::Diagnostics::LifetimeManager::GetSettingsManager(
+                      (Microsoft::Diagnostics::LifetimeManager *)&gs_lifetimeManager,
+                      a2,
+                      a3,
+                      a4);
+  v6 = (_QWORD *)(a1 + 176);
+  if ( *(_QWORD *)(a1 + 200) >= 8uLL )
+    v6 = (_QWORD *)*v6;
+  v8 = __PAIR128__(*(_QWORD *)(a1 + 192), (unsigned __int64)v6);
+  result = Microsoft::Diagnostics::SettingsManager::GetSetting((__int64)SettingsManager, (__int128 *)&v8, (__int64)&v9);
+  if ( result )
+  {
+    *(_BYTE *)(a1 + 211) = v9;
+    return 1;
+  }
+  return result;
+}

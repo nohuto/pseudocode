@@ -1,0 +1,12 @@
+/*
+ * XREFs of ??_ECBaseShellFolderViewCB@@OCI@EAAPEAXI@Z @ 0x180308CF0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void *__fastcall CBaseShellFolderViewCB::`vector deleting destructor'(__int64 a1, unsigned int a2)
+{
+  return CBaseShellFolderViewCB::`vector deleting destructor'((CBaseShellFolderViewCB *)(a1 - 40), a2);
+}

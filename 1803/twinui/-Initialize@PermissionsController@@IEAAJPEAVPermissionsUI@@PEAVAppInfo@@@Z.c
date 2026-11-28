@@ -1,0 +1,32 @@
+/*
+ * XREFs of ?Initialize@PermissionsController@@IEAAJPEAVPermissionsUI@@PEAVAppInfo@@@Z @ 0x1803EFD78
+ * Callers:
+ *     ?Create@PermissionsController@@SAJPEAVPermissionsUI@@PEAVAppInfo@@PEAPEAV1@@Z @ 0x1803EFB9C (-Create@PermissionsController@@SAJPEAVPermissionsUI@@PEAVAppInfo@@PEAPEAV1@@Z.c)
+ * Callees:
+ *     ?ResultFromKnownLastError@@YAJXZ @ 0x180035ACC (-ResultFromKnownLastError@@YAJXZ.c)
+ *     ??4?$ComPtr@VAppInfo@@@WRL@Microsoft@@QEAAAEAV012@PEAVAppInfo@@@Z @ 0x1802FB328 (--4-$ComPtr@VAppInfo@@@WRL@Microsoft@@QEAAAEAV012@PEAVAppInfo@@@Z.c)
+ *     ?StartBackgroundLoad@PermissionsController@@IEAAJXZ @ 0x1803EFDE0 (-StartBackgroundLoad@PermissionsController@@IEAAJXZ.c)
+ */
+
+signed int __fastcall PermissionsController::Initialize(
+        volatile signed __int32 **this,
+        struct PermissionsUI *a2,
+        struct AppInfo *a3)
+{
+  signed int result; // eax
+  volatile signed __int32 *EventW; // rax
+
+  Microsoft::WRL::ComPtr<AppInfo>::operator=(this + 6, (volatile signed __int32 *)a3);
+  result = CSafeElementProxy::Initialize((CSafeElementProxy *)this, a2);
+  if ( result >= 0 )
+  {
+    EventW = (volatile signed __int32 *)CreateEventW(0LL, 1, 0, L"PermissionsGITUseCompletedEvent");
+    this[11] = EventW;
+    if ( EventW )
+      return PermissionsController::StartBackgroundLoad((PermissionsController *)this);
+    result = ResultFromKnownLastError();
+    if ( result >= 0 )
+      return PermissionsController::StartBackgroundLoad((PermissionsController *)this);
+  }
+  return result;
+}

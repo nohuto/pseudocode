@@ -1,0 +1,60 @@
+/*
+ * XREFs of ?Execute@LaunchSettingsPageHandler@@UEAAJXZ @ 0x18046FDF0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800550D8 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ShellExecuteExW @ 0x1800ABA10 (ShellExecuteExW.c)
+ *     ?GetWindowFromSite@@YAJPEAUIUnknown@@PEAPEAUHWND__@@@Z @ 0x1800E94F4 (-GetWindowFromSite@@YAJPEAUIUnknown@@PEAPEAUHWND__@@@Z.c)
+ *     __security_check_cookie @ 0x180109700 (__security_check_cookie.c)
+ *     memset_0 @ 0x18010AAA4 (memset_0.c)
+ *     ?Return_GetLastError@in1diag3@details@wil@@YAJPEAXIPEBD@Z @ 0x1801F0050 (-Return_GetLastError@in1diag3@details@wil@@YAJPEAXIPEBD@Z.c)
+ */
+
+__int64 __fastcall LaunchSettingsPageHandler::Execute(LaunchSettingsPageHandler *this)
+{
+  IUnknown *v3; // rcx
+  bool v4; // zf
+  HMONITOR v5; // rax
+  const char *v6; // r9
+  HWND phwnd; // [rsp+20h] [rbp-39h] BYREF
+  SHELLEXECUTEINFOW pExecInfo; // [rsp+30h] [rbp-29h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+B8h] [rbp+5Fh]
+
+  if ( *((_QWORD *)this + 17) )
+  {
+    memset_0(&pExecInfo, 0, sizeof(pExecInfo));
+    v3 = (IUnknown *)*((_QWORD *)this + 5);
+    pExecInfo.cbSize = 112;
+    GetWindowFromSite(v3, &phwnd);
+    v4 = (*((_BYTE *)this + 56) & 8) == 0;
+    pExecInfo.hwnd = phwnd;
+    pExecInfo.lpVerb = L"open";
+    pExecInfo.lpFile = (LPCWSTR)*((_QWORD *)this + 17);
+    pExecInfo.nShow = 1;
+    pExecInfo.fMask = 256;
+    if ( !v4 )
+    {
+      v5 = MonitorFromPoint(*(POINT *)((char *)this + 64), 0);
+      pExecInfo.fMask |= 0x200000u;
+      pExecInfo.hIcon = v5;
+    }
+    if ( ShellExecuteExW(&pExecInfo) )
+      return 0LL;
+    else
+      return wil::details::in1diag3::Return_GetLastError(
+               retaddr,
+               (void *)0x39,
+               (__int64)"shell\\shell32\\launchsettingspagehandler.cpp",
+               v6);
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)0x28,
+      (int)"shell\\shell32\\launchsettingspagehandler.cpp",
+      (const char *)0x80070490LL);
+    return 2147943568LL;
+  }
+}

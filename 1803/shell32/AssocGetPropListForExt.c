@@ -1,0 +1,45 @@
+/*
+ * XREFs of AssocGetPropListForExt @ 0x1800C3F80
+ * Callers:
+ *     SHAddDefaultPropertiesByExt @ 0x1800C1C20 (SHAddDefaultPropertiesByExt.c)
+ * Callees:
+ *     ??1?$CComPtr@UIShellTaskScheduler@@@ATL@@QEAA@XZ @ 0x180056F18 (--1-$CComPtr@UIShellTaskScheduler@@@ATL@@QEAA@XZ.c)
+ *     ?_GetAssocAt@@YAJPEAUIQueryAssociations@@KPEAPEAG@Z @ 0x1800C4074 (-_GetAssocAt@@YAJPEAUIQueryAssociations@@KPEAPEAG@Z.c)
+ *     _FindAssocPropKey @ 0x1800C4128 (_FindAssocPropKey.c)
+ *     __security_check_cookie @ 0x1800DF240 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1800ECC70 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall AssocGetPropListForExt(__int64 a1, __int64 a2, const IID *a3, void **a4)
+{
+  HRESULT AssocPropKey; // ebx
+  void *v8; // rcx
+  unsigned int v10; // [rsp+30h] [rbp-30h] BYREF
+  void *ppv; // [rsp+38h] [rbp-28h] BYREF
+  CLSID clsid; // [rsp+40h] [rbp-20h] BYREF
+
+  *a4 = 0LL;
+  AssocPropKey = FindAssocPropKey(a2, &v10);
+  if ( AssocPropKey >= 0 )
+  {
+    ppv = 0LL;
+    clsid = CLSID_QueryAssociations;
+    AssocPropKey = AssocCreate(&clsid, &GUID_c46ca590_3c3f_11d2_bee6_0000f805ca57, &ppv);
+    if ( AssocPropKey >= 0 )
+    {
+      AssocPropKey = (*(__int64 (__fastcall **)(void *, __int64, __int64))(*(_QWORD *)ppv + 24LL))(ppv, 4LL, a1);
+      if ( AssocPropKey >= 0 )
+      {
+        *(_QWORD *)&clsid.Data1 = 0LL;
+        AssocPropKey = _GetAssocAt((struct IQueryAssociations *)ppv, v10, (unsigned __int16 **)&clsid);
+        if ( AssocPropKey >= 0 )
+          AssocPropKey = PSGetPropertyDescriptionListFromString(*(LPCWSTR *)&clsid.Data1, a3, a4);
+        v8 = *(void **)&clsid.Data1;
+        *(_QWORD *)&clsid.Data1 = 0LL;
+        CoTaskMemFree(v8);
+      }
+    }
+    ATL::CComPtr<IShellTaskScheduler>::~CComPtr<IShellTaskScheduler>((__int64 *)&ppv);
+  }
+  return (unsigned int)AssocPropKey;
+}

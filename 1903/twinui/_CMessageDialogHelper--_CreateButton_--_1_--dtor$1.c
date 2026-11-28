@@ -1,0 +1,14 @@
+/*
+ * XREFs of _CMessageDialogHelper::_CreateButton_::_1_::dtor$1 @ 0x18016B74B
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CMessageDialogHelper::_CreateButton_::_1_::dtor_1(
+        __int64 a1,
+        Microsoft::WRL::ComPtr<ITouchpadGestureInputProvider> *a2)
+{
+  Microsoft::WRL::WeakRef::~WeakRef(a2 + 7);
+}

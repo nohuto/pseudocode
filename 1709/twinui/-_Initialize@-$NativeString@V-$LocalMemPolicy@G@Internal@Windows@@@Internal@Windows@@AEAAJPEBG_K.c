@@ -1,0 +1,76 @@
+/*
+ * XREFs of ?_Initialize@?$NativeString@V?$LocalMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAJPEBG_K@Z @ 0x18021A270
+ * Callers:
+ *     ?InitializeResMessage@?$NativeString@V?$LocalMemPolicy@G@Internal@Windows@@@Internal@Windows@@QEAAJPEAUHINSTANCE__@@HZZ @ 0x180218EB4 (-InitializeResMessage@-$NativeString@V-$LocalMemPolicy@G@Internal@Windows@@@Internal@Windows@@QE.c)
+ *     _lambda_5830ad5a92bbb85241a65ffe53ef9bde_::operator() @ 0x180222CE8 (_lambda_5830ad5a92bbb85241a65ffe53ef9bde_--operator().c)
+ *     ?LookupIcon@CIconCache@@QEAAJPEAVAppInfo@@PEBGPEAPEAUHICON__@@@Z @ 0x1803B5648 (-LookupIcon@CIconCache@@QEAAJPEAVAppInfo@@PEBGPEAPEAUHICON__@@@Z.c)
+ *     ?GetDeviceInstanceIDFromInterfaceID@@YAJPEBGPEAPEAG@Z @ 0x1803C0580 (-GetDeviceInstanceIDFromInterfaceID@@YAJPEBGPEAPEAG@Z.c)
+ *     ?CopyTo@?$NativeString@V?$LocalMemPolicy@G@Internal@Windows@@@Internal@Windows@@QEBAJPEAPEAG@Z @ 0x1803C1F20 (-CopyTo@-$NativeString@V-$LocalMemPolicy@G@Internal@Windows@@@Internal@Windows@@QEBAJPEAPEAG@Z.c)
+ *     ?RuntimeClassInitialize@MiracastConnection@@QEAAJPEAUIUnknown@@PEBG@Z @ 0x1803C30DC (-RuntimeClassInitialize@MiracastConnection@@QEAAJPEAUIUnknown@@PEBG@Z.c)
+ *     ?RuntimeClassInitialize@DeviceUninstaller@@QEAAJPEBGPEAUIDeviceUninstallerListener@@@Z @ 0x1803CF5EC (-RuntimeClassInitialize@DeviceUninstaller@@QEAAJPEBGPEAUIDeviceUninstallerListener@@@Z.c)
+ *     ?RuntimeClassInitialize@MiracastDeviceChallenge@@QEAAJPEBGPEAUIMiracastDeviceChallengeListener@@@Z @ 0x1803CFD48 (-RuntimeClassInitialize@MiracastDeviceChallenge@@QEAAJPEBGPEAUIMiracastDeviceChallengeListener@@.c)
+ *     ?GetMiracastDeviceInterfaceIDFromDisplayName@@YAJPEBGPEAPEAG@Z @ 0x18047D974 (-GetMiracastDeviceInterfaceIDFromDisplayName@@YAJPEBGPEAPEAG@Z.c)
+ *     ?SetProjectionDeviceStatus@DevicesUI@@AEAAJPEBG_N1I@Z @ 0x1804B388C (-SetProjectionDeviceStatus@DevicesUI@@AEAAJPEBG_N1I@Z.c)
+ *     ?_BeginProjectDeviceRePair@DevicesUI@@AEAAXPEBG@Z @ 0x1804B40FC (-_BeginProjectDeviceRePair@DevicesUI@@AEAAXPEBG@Z.c)
+ *     ?_ProjectHandleButtonClickEvent@DevicesUI@@AEAAXPEAUEvent@DirectUI@@@Z @ 0x1804B5DF0 (-_ProjectHandleButtonClickEvent@DevicesUI@@AEAAXPEAUEvent@DirectUI@@@Z.c)
+ *     ?_ProjectPopulateUI@DevicesUI@@AEAAJXZ @ 0x1804B6154 (-_ProjectPopulateUI@DevicesUI@@AEAAJXZ.c)
+ *     ?_ProjectUpdateErrorString@DevicesUI@@AEAAXXZ @ 0x1804B6448 (-_ProjectUpdateErrorString@DevicesUI@@AEAAXXZ.c)
+ * Callees:
+ *     ?_Free@?$NativeString@V?$LocalMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ @ 0x1800B6E34 (-_Free@-$NativeString@V-$LocalMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ.c)
+ *     ?StringCchCopyNW@@YAJPEAG_KPEBG1@Z @ 0x1800CD580 (-StringCchCopyNW@@YAJPEAG_KPEBG1@Z.c)
+ *     ?_EnsureCapacity@?$NativeString@V?$LocalMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAJ_K@Z @ 0x18021A0E0 (-_EnsureCapacity@-$NativeString@V-$LocalMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAJ_K.c)
+ */
+
+__int64 __fastcall Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Initialize(
+        Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short> > *this,
+        const wchar_t *psz,
+        unsigned __int64 cch)
+{
+  unsigned __int64 v3; // rdi
+  int v6; // esi
+  unsigned __int64 v7; // rbx
+  unsigned __int64 v8; // rax
+
+  v3 = cch;
+  v6 = 0;
+  if ( psz )
+  {
+    v7 = -1LL;
+    if ( cch == -1LL )
+    {
+      v3 = -1LL;
+      do
+        ++v3;
+      while ( psz[v3] );
+      v7 = v3;
+    }
+    else
+    {
+      v8 = -1LL;
+      do
+        ++v8;
+      while ( psz[v8] );
+      if ( cch >= v8 )
+      {
+        do
+          ++v7;
+        while ( psz[v7] );
+      }
+      else
+      {
+        v7 = cch;
+      }
+    }
+    v6 = Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_EnsureCapacity(this, v3);
+    if ( v6 >= 0 )
+    {
+      StringCchCopyNW(this->_pszStringData, v3 + 1, psz, v7);
+      this->_cchStringData = v7;
+    }
+  }
+  else
+  {
+    Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free(this);
+  }
+  return (unsigned int)v6;
+}

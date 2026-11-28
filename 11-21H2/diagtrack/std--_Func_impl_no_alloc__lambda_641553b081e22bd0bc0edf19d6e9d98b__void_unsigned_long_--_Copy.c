@@ -1,0 +1,16 @@
+/*
+ * XREFs of std::_Func_impl_no_alloc__lambda_641553b081e22bd0bc0edf19d6e9d98b__void_unsigned_long_::_Copy @ 0x1801AFF20
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+_QWORD *__fastcall std::_Func_impl_no_alloc__lambda_641553b081e22bd0bc0edf19d6e9d98b__void_unsigned_long_::_Copy(
+        __int64 a1,
+        _QWORD *a2)
+{
+  *a2 = off_1803385E0;
+  a2[1] = *(_QWORD *)(a1 + 8);
+  return a2;
+}

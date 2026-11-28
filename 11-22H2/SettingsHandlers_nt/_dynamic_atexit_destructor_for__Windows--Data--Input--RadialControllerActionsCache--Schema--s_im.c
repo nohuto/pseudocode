@@ -1,0 +1,12 @@
+/*
+ * XREFs of _dynamic_atexit_destructor_for__Windows::Data::Input::RadialControllerActionsCache::Schema::s_imagePath_metadata__ @ 0x18027C940
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void dynamic_atexit_destructor_for__Windows::Data::Input::RadialControllerActionsCache::Schema::s_imagePath_metadata__()
+{
+  bond::Metadata::~Metadata((void **)&Windows::Data::Input::RadialControllerActionsCache::Schema::s_imagePath_metadata);
+}

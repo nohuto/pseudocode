@@ -1,10 +1,10 @@
 /*
- * XREFs of ?PmInitializeSnapshotData@@YAXPEAU_DISK_SNAPSHOT_DATA@@K@Z @ 0x1C0022E30
+ * XREFs of ?PmInitializeSnapshotData@@YAXPEAU_DISK_SNAPSHOT_DATA@@K@Z @ 0x1C00242E0
  * Callers:
- *     PmGetSnapshotData @ 0x1C0003EE0 (PmGetSnapshotData.c)
- *     PmSetSnapshotInfo @ 0x1C0027BA4 (PmSetSnapshotInfo.c)
+ *     PmGetSnapshotData @ 0x1C0003F10 (PmGetSnapshotData.c)
+ *     PmSetSnapshotInfo @ 0x1C0029104 (PmSetSnapshotInfo.c)
  * Callees:
- *     memset @ 0x1C000BA40 (memset.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
  */
 
 void __fastcall PmInitializeSnapshotData(_QWORD *Buffer, size_t Size)

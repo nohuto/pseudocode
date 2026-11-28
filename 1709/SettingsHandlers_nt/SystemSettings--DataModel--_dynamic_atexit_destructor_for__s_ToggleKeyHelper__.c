@@ -1,0 +1,12 @@
+/*
+ * XREFs of SystemSettings::DataModel::_dynamic_atexit_destructor_for__s_ToggleKeyHelper__ @ 0x180045920
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+int SystemSettings::DataModel::_dynamic_atexit_destructor_for__s_ToggleKeyHelper__()
+{
+  return SystemSettings::DataModel::CSingletonHelper<SystemSettings::DataModel::MbnSimPinEventData>::~CSingletonHelper<SystemSettings::DataModel::MbnSimPinEventData>((__int64)&unk_1803B70A0);
+}

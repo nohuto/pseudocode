@@ -1,0 +1,61 @@
+/*
+ * XREFs of ?_Unmarshal@CMarshaledInterface@@AEAAJAEBU_GUID@@PEAPEAX_N@Z @ 0x180223EB8
+ * Callers:
+ *     ?RuntimeClassInitialize@CProtocolActivatedEventArgs@@QEAAJAEAV?$CMarshalInterfaceOnce@UIUriRuntimeClass@Foundation@Windows@@@@@Z @ 0x180223DCC (-RuntimeClassInitialize@CProtocolActivatedEventArgs@@QEAAJAEAV-$CMarshalInterfaceOnce@UIUriRunti.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180013514 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     ?CopyTo@AgileRef@WRL@Microsoft@@QEBAJAEBU_GUID@@PEAPEAUIUnknown@@@Z @ 0x180054F6C (-CopyTo@AgileRef@WRL@Microsoft@@QEBAJAEBU_GUID@@PEAPEAUIUnknown@@@Z.c)
+ *     ?Attach@?$ComPtr@VCMarshalStream@CMarshaledInterface@@@WRL@Microsoft@@QEAAXPEAVCMarshalStream@CMarshaledInterface@@@Z @ 0x1801AC81C (-Attach@-$ComPtr@VCMarshalStream@CMarshaledInterface@@@WRL@Microsoft@@QEAAXPEAVCMarshalStream@CM.c)
+ */
+
+__int64 __fastcall CMarshaledInterface::_Unmarshal(
+        CMarshaledInterface *this,
+        const struct _GUID *a2,
+        struct IUnknown **a3)
+{
+  __int64 v4; // rdx
+  unsigned int v5; // ebx
+  __int64 v6; // rax
+  HRESULT InterfaceAndReleaseStream; // eax
+  IStream *v8; // rcx
+  const struct _GUID *v10; // [rsp+38h] [rbp+10h] BYREF
+
+  v10 = a2;
+  *a3 = 0LL;
+  v4 = *(_QWORD *)this;
+  v5 = -2147467259;
+  if ( *(_QWORD *)this )
+  {
+    *(_QWORD *)this = 0LL;
+    v10 = 0LL;
+    Microsoft::WRL::ComPtr<CMarshaledInterface::CMarshalStream>::Attach((__int64 *)&v10, v4);
+    v6 = (__int64)v10;
+    *a3 = 0LL;
+    if ( *(_DWORD *)(v6 + 24) == 2 )
+    {
+      if ( !*(_QWORD *)(v6 + 32) )
+      {
+        v5 = -2147024809;
+LABEL_8:
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v10);
+        return v5;
+      }
+      InterfaceAndReleaseStream = Microsoft::WRL::AgileRef::CopyTo(
+                                    (Microsoft::WRL::AgileRef *)(v6 + 32),
+                                    &GUID_9e365e57_48b2_4160_956f_c7385120bbfc,
+                                    a3);
+    }
+    else
+    {
+      v8 = *(IStream **)(v6 + 16);
+      *(_QWORD *)(v6 + 16) = 0LL;
+      InterfaceAndReleaseStream = CoGetInterfaceAndReleaseStream(
+                                    v8,
+                                    &GUID_9e365e57_48b2_4160_956f_c7385120bbfc,
+                                    (LPVOID *)a3);
+    }
+    v5 = InterfaceAndReleaseStream;
+    goto LABEL_8;
+  }
+  return v5;
+}

@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?ReadContainerBegin@?$CompactBinaryReader@VInputBuffer@bond@@@bond@@QEAAXAEAIAEAW4BondDataType@3_bond_enumerators@2@@Z @ 0x180282D98
+ * Callers:
+ *     ??$Deserialize@V?$vector@URadialControllerTool@Input@Data@Windows@@V?$allocator@URadialControllerTool@Input@Data@Windows@@@std@@@std@@@?$value@V?$vector@URadialControllerTool@Input@Data@Windows@@V?$allocator@URadialControllerTool@Input@Data@Windows@@@std@@@std@@AEAV?$CompactBinaryReader@VInputBuffer@bond@@@bond@@X@bond@@QEBAXAEAV?$vector@URadialControllerTool@Input@Data@Windows@@V?$allocator@URadialControllerTool@Input@Data@Windows@@@std@@@std@@@Z @ 0x180278F04 (--$Deserialize@V-$vector@URadialControllerTool@Input@Data@Windows@@V-$allocator@URadialControlle.c)
+ *     ??$DeserializeContainer@V?$vector@HV?$allocator@H@std@@@std@@V?$value@HAEAV?$CompactBinaryReader@VInputBuffer@bond@@@bond@@X@bond@@V?$CompactBinaryReader@VInputBuffer@bond@@@4@@bond@@YAXAEAV?$vector@HV?$allocator@H@std@@@std@@AEBV?$value@HAEAV?$CompactBinaryReader@VInputBuffer@bond@@@bond@@X@0@AEAV?$CompactBinaryReader@VInputBuffer@bond@@@0@@Z @ 0x180278FB0 (--$DeserializeContainer@V-$vector@HV-$allocator@H@std@@@std@@V-$value@HAEAV-$CompactBinaryReader.c)
+ *     ?Skip@?$CompactBinaryReader@VInputBuffer@bond@@@bond@@QEAAXW4BondDataType@3_bond_enumerators@2@@Z @ 0x180283E18 (-Skip@-$CompactBinaryReader@VInputBuffer@bond@@@bond@@QEAAXW4BondDataType@3_bond_enumerators@2@@.c)
+ * Callees:
+ *     ??$ReadVariableUnsigned@I@InputBuffer@bond@@QEAAXAEAI@Z @ 0x18027A744 (--$ReadVariableUnsigned@I@InputBuffer@bond@@QEAAXAEAI@Z.c)
+ *     ?Read@InputBuffer@bond@@QEAAXAEAE@Z @ 0x180282CFC (-Read@InputBuffer@bond@@QEAAXAEAE@Z.c)
+ */
+
+__int64 __fastcall bond::CompactBinaryReader<bond::InputBuffer>::ReadContainerBegin(
+        bond::InputBuffer *this,
+        int *a2,
+        int *a3)
+{
+  unsigned int v6; // r8d
+  __int64 result; // rax
+  unsigned __int8 v8; // [rsp+30h] [rbp+8h] BYREF
+
+  bond::InputBuffer::Read(this, &v8);
+  v6 = v8;
+  *a3 = v8 & 0x1F;
+  result = 2LL;
+  if ( *((_WORD *)this + 20) != 2 || (v8 & 0xE0) == 0 )
+    return bond::InputBuffer::ReadVariableUnsigned<unsigned int>(this, a2);
+  *a2 = (v6 >> 5) - 1;
+  return result;
+}

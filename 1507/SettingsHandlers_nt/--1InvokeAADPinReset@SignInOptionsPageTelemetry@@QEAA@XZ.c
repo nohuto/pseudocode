@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??1InvokeAADPinReset@SignInOptionsPageTelemetry@@QEAA@XZ @ 0x1801BCF7C
+ * Callers:
+ *     ?InvokeAADPinReset@DataModel@SystemSettings@@YAJPEAUHWND__@@@Z @ 0x1801C64B0 (-InvokeAADPinReset@DataModel@SystemSettings@@YAJPEAUHWND__@@@Z.c)
+ *     _SystemSettings::DataModel::InvokeAADPinReset_::_1_::dtor$0 @ 0x1801C6548 (_SystemSettings--DataModel--InvokeAADPinReset_--_1_--dtor$0.c)
+ * Callees:
+ *     ?Destroy@?$ActivityBase@$00$0EAAAAAAAAAAA@$04@wil@@IEAAXXZ @ 0x18008AAA0 (-Destroy@-$ActivityBase@$00$0EAAAAAAAAAAA@$04@wil@@IEAAXXZ.c)
+ */
+
+void __fastcall SignInOptionsPageTelemetry::InvokeAADPinReset::~InvokeAADPinReset(
+        SignInOptionsPageTelemetry::InvokeAADPinReset *this)
+{
+  *(_QWORD *)this = &SignInOptionsPageTelemetry::InvokeAADPinReset::`vftable';
+  wil::ActivityBase<1,70368744177664,5>::Destroy((__int64)this);
+  wil::ActivityBase<1,70368744177664,5>::~ActivityBase<1,70368744177664,5>((__int64)this);
+}

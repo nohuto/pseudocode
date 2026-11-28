@@ -1,0 +1,18 @@
+/*
+ * XREFs of _std::_Tree_std::_Tmap_traits_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____std::weak_ptr_Microsoft::Diagnostics::AsimovHttpClient__std::less_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short______std::allocator_std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____const__std::weak_ptr_Microsoft::Diagnostics::AsimovHttpClient______0___::_Insert_hint_std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____const__std::weak_ptr_Microsoft::Diagnostics::AsimovHttpClient____&___ptr64_std::_Tree_node_std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____const__std::weak_ptr_Microsoft::Diagnostics::AsimovHttpClient____void_____ptr64______ptr64__::_1_::catch$135 @ 0x180055C3D
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _CxxThrowException_0 @ 0x18000C21E (_CxxThrowException_0.c)
+ *     ?_Destroy_if_node@?$_Tree@V?$_Tmap_traits@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@V?$weak_ptr@VAsimovHttpClient@Diagnostics@Microsoft@@@2@U?$less@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@V?$weak_ptr@VAsimovHttpClient@Diagnostics@Microsoft@@@2@@std@@@2@$0A@@std@@@std@@IEAAXPEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@V?$weak_ptr@VAsimovHttpClient@Diagnostics@Microsoft@@@2@@std@@PEAX@2@@Z @ 0x18005C5E8 (-_Destroy_if_node@-$_Tree@V-$_Tmap_traits@V-$basic_string@GU-$char_traits@G@std@@V-_ea_18005C5E8.c)
+ */
+
+void __fastcall __noreturn std::_Tree_std::_Tmap_traits_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____std::weak_ptr_Microsoft::Diagnostics::AsimovHttpClient__std::less_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short______std::allocator_std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____const__std::weak_ptr_Microsoft::Diagnostics::AsimovHttpClient______0___::_Insert_hint_std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____const__std::weak_ptr_Microsoft::Diagnostics::AsimovHttpClient________ptr64_std::_Tree_node_std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____const__std::weak_ptr_Microsoft::Diagnostics::AsimovHttpClient____void_____ptr64______ptr64__::_1_::catch_135(
+        __int64 a1,
+        __int64 a2)
+{
+  std::_Tree<std::_Tmap_traits<std::wstring,std::weak_ptr<Microsoft::Diagnostics::AsimovHttpClient>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::weak_ptr<Microsoft::Diagnostics::AsimovHttpClient>>>,0>>::_Destroy_if_node(
+    a1,
+    *(_QWORD *)(a2 + 160));
+  throw;
+}

@@ -1,0 +1,16 @@
+/*
+ * XREFs of MFCreateSinkWriterFromURL @ 0x18009EFF0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __stdcall MFCreateSinkWriterFromURL(
+        LPCWSTR pwszOutputURL,
+        IMFByteStream *pByteStream,
+        IMFAttributes *pAttributes,
+        IMFSinkWriter **ppSinkWriter)
+{
+  return -2147467263;
+}

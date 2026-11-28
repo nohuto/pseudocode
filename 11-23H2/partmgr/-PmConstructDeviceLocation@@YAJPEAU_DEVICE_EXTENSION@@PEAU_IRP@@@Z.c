@@ -1,21 +1,21 @@
 /*
- * XREFs of ?PmConstructDeviceLocation@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z @ 0x1C001F3AC
+ * XREFs of ?PmConstructDeviceLocation@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z @ 0x1C002082C
  * Callers:
- *     ?PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z @ 0x1C0008570 (-PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z.c)
+ *     ?PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z @ 0x1C00085C0 (-PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z.c)
  * Callees:
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
- *     memset @ 0x1C000BA40 (memset.c)
- *     ?PmGetDevicePropertyString@@YAJPEAU_DEVICE_OBJECT@@PEBU_DEVPROPKEY@@PEAU_UNICODE_STRING@@@Z @ 0x1C001F240 (-PmGetDevicePropertyString@@YAJPEAU_DEVICE_OBJECT@@PEBU_DEVPROPKEY@@PEAU_UNICODE_STRING@@@Z.c)
- *     ?PmConstructDeviceLocationDefault@@YAJPEAU_DEVICE_EXTENSION@@@Z @ 0x1C001FBE4 (-PmConstructDeviceLocationDefault@@YAJPEAU_DEVICE_EXTENSION@@@Z.c)
- *     PmSendDeviceControl @ 0x1C0021354 (PmSendDeviceControl.c)
- *     ?PmConstructDeviceLocationVhd@@YAJPEAU_DEVICE_EXTENSION@@@Z @ 0x1C0026718 (-PmConstructDeviceLocationVhd@@YAJPEAU_DEVICE_EXTENSION@@@Z.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
+ *     ?PmGetDevicePropertyString@@YAJPEAU_DEVICE_OBJECT@@PEBU_DEVPROPKEY@@PEAU_UNICODE_STRING@@@Z @ 0x1C00206C0 (-PmGetDevicePropertyString@@YAJPEAU_DEVICE_OBJECT@@PEBU_DEVPROPKEY@@PEAU_UNICODE_STRING@@@Z.c)
+ *     ?PmConstructDeviceLocationDefault@@YAJPEAU_DEVICE_EXTENSION@@@Z @ 0x1C0021064 (-PmConstructDeviceLocationDefault@@YAJPEAU_DEVICE_EXTENSION@@@Z.c)
+ *     PmSendDeviceControl @ 0x1C0022804 (PmSendDeviceControl.c)
+ *     ?PmConstructDeviceLocationVhd@@YAJPEAU_DEVICE_EXTENSION@@@Z @ 0x1C0027C48 (-PmConstructDeviceLocationVhd@@YAJPEAU_DEVICE_EXTENSION@@@Z.c)
  */
 
 __int64 __fastcall PmConstructDeviceLocation(struct _DEVICE_EXTENSION *a1, struct _IRP *a2)
 {
   __int64 v4; // rax
-  struct _DEVICE_OBJECT *v5; // rsi
-  struct _IO_STACK_LOCATION *CurrentStackLocation; // rbx
+  _DEVICE_OBJECT *v5; // rsi
+  _QWORD *v6; // rbx
   int DevicePropertyString; // ebx
   int v8; // ecx
   int v9; // ecx
@@ -49,17 +49,17 @@ __int64 __fastcall PmConstructDeviceLocation(struct _DEVICE_EXTENSION *a1, struc
   Type = 0;
   Data = 0;
   if ( v4 )
-    v5 = *(struct _DEVICE_OBJECT **)(*(_QWORD *)(v4 + 16) + 32LL);
-  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+    v5 = *(_DEVICE_OBJECT **)(*(_QWORD *)(v4 + 16) + 32LL);
+  v6 = (_QWORD *)*((_QWORD *)a2 + 23);
   v28[0] = 65600;
-  --CurrentStackLocation;
+  v6 -= 9;
   v28[3] = -1;
   v28[2] = -1;
-  memset(CurrentStackLocation, 0, sizeof(struct _IO_STACK_LOCATION));
-  *(_WORD *)&CurrentStackLocation->MajorFunction = 2331;
-  CurrentStackLocation->Parameters.WMI.ProviderId = (ULONG_PTR)v28;
-  a2->IoStatus.Information = 0LL;
-  a2->IoStatus.Status = -1073741637;
+  memset(v6, 0, 0x48uLL);
+  *(_WORD *)v6 = 2331;
+  v6[1] = v28;
+  *((_QWORD *)a2 + 7) = 0LL;
+  *((_DWORD *)a2 + 12) = -1073741637;
   if ( (int)IoSynchronousCallDriver(*((_QWORD *)a1 + 2), a2) >= 0 )
     *((_DWORD *)a1 + 103) = v28[3];
   if ( v5 )

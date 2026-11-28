@@ -1,0 +1,24 @@
+/*
+ * XREFs of ?WLGeneric_FindDestinationSession_Exit@@YAXPEAU_StateMachineCallContext@@@Z @ 0x140027C70
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?AbortBlockedThread@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@PEAX@Z @ 0x14000B4E0 (-AbortBlockedThread@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@PEAX@Z.c)
+ *     IsWinLogonExtPresent @ 0x140029794 (IsWinLogonExtPresent.c)
+ *     WPP_SF_ @ 0x1400374F4 (WPP_SF_.c)
+ */
+
+void __fastcall WLGeneric_FindDestinationSession_Exit(struct _StateMachineCallContext *a1)
+{
+  void *v2; // rbx
+
+  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
+    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
+    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  {
+    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 109LL, &WPP_08546c53a7a214a25f9917d61aa048f7_Traceguids);
+  }
+  v2 = (void *)*((_QWORD *)a1 + 4);
+  if ( (unsigned __int8)IsWinLogonExtPresent() )
+    AbortBlockedThread(0LL, v2);
+}

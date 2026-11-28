@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?_Destroy@?$_Ref_count_obj2@UAggregateEventMetadata@Diagnostics@Microsoft@@@std@@EEAAXXZ @ 0x180286A60
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall std::_Ref_count_obj2<Microsoft::Diagnostics::AggregateEventMetadata>::_Destroy(__int64 a1)
+{
+  Microsoft::Diagnostics::AggregateEventMetadata::~AggregateEventMetadata((char **)(a1 + 16));
+}

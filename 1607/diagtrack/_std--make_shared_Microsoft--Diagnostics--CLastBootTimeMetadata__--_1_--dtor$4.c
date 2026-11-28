@@ -1,0 +1,12 @@
+/*
+ * XREFs of _std::make_shared_Microsoft::Diagnostics::CLastBootTimeMetadata__::_1_::dtor$4 @ 0x18005A4D1
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall std::make_shared_Microsoft::Diagnostics::CLastBootTimeMetadata__::_1_::dtor_4(__int64 a1, __int64 a2)
+{
+  Microsoft::Diagnostics::CStaticMetadata::~CStaticMetadata(*(Microsoft::Diagnostics::CStaticMetadata **)(a2 + 72));
+}

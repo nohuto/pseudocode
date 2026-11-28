@@ -1,0 +1,31 @@
+/*
+ * XREFs of IsValidExtensionWorker @ 0x180052138
+ * Callers:
+ *     PathCchRenameExtension @ 0x180051D90 (PathCchRenameExtension.c)
+ *     PathCchAddExtension @ 0x180051EB0 (PathCchAddExtension.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall IsValidExtensionWorker(wchar_t *Str)
+{
+  unsigned int v1; // ebx
+  unsigned __int64 v3; // rdi
+
+  v1 = 0;
+  if ( Str )
+  {
+    v3 = -1LL;
+    do
+      ++v3;
+    while ( Str[v3] );
+    if ( (v3 < 0x100 || v3 == 256 && *Str == 46)
+      && !wcschr(Str, 0x20u)
+      && !wcschr(Str, 0x5Cu)
+      && (!v3 || !wcschr(Str + 1, 0x2Eu)) )
+    {
+      return 1;
+    }
+  }
+  return v1;
+}

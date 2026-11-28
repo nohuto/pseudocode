@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?FillArrayWithIid@?$ImplementsHelper@U?$RuntimeClassFlags@$00@WRL@Microsoft@@$0A@UIVectorChangedEventArgs@Collections@Foundation@Windows@@UIWeakReferenceSource@@@Details@WRL@Microsoft@@IEAAXPEAKPEAU_GUID@@@Z @ 0x1801CF070
+ * Callers:
+ *     ?GetIids@VectorChangedEventArgs@Internal@Collections@Foundation@Windows@@UEAAJPEAKPEAPEAU_GUID@@@Z @ 0x1801CF9B0 (-GetIids@VectorChangedEventArgs@Internal@Collections@Foundation@Windows@@UEAAJPEAKPEAPEAU_GUID@@.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,0,Windows::Foundation::Collections::IVectorChangedEventArgs,IWeakReferenceSource>::FillArrayWithIid(
+        __int64 a1,
+        unsigned int *a2,
+        __int64 a3)
+{
+  int v3; // r9d
+
+  v3 = *a2;
+  *(GUID *)(a3 + 16LL * *a2) = GUID_575933df_34fe_4480_af15_07691f3d5d9b;
+  *(GUID *)(a3 + 16LL * (unsigned int)(v3 + 1)) = GUID_00000038_0000_0000_c000_000000000046;
+  *a2 = v3 + 2;
+  Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,>::FillArrayWithIid();
+}

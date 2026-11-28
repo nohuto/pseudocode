@@ -1,0 +1,40 @@
+/*
+ * XREFs of ??$_Med3_unchecked@PEAVIndexValue@?$SparseArray@H@re2@@P6A_NAEBV123@0@Z@std@@YAXPEAVIndexValue@?$SparseArray@H@re2@@00P6A_NAEBV123@1@Z@Z @ 0x18029AF48
+ * Callers:
+ *     ??$_Guess_median_unchecked@PEAVIndexValue@?$SparseArray@H@re2@@P6A_NAEBV123@0@Z@std@@YAXPEAVIndexValue@?$SparseArray@H@re2@@00P6A_NAEBV123@1@Z@Z @ 0x18029AD98 (--$_Guess_median_unchecked@PEAVIndexValue@-$SparseArray@H@re2@@P6A_NAEBV123@0@Z@std@@YAXPEAVInde.c)
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop @ 0x18030A970 (_guard_xfg_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall std::_Med3_unchecked<re2::SparseArray<int>::IndexValue *,bool (*)(re2::SparseArray<int>::IndexValue const &,re2::SparseArray<int>::IndexValue const &)>(
+        __int64 *a1,
+        __int64 *a2,
+        __int64 *a3,
+        unsigned __int8 (__fastcall *a4)(__int64 *, __int64 *))
+{
+  __int64 v8; // rax
+  __int64 result; // rax
+  __int64 v10; // rax
+
+  if ( a4(a2, a1) )
+  {
+    v8 = *a2;
+    *a2 = *a1;
+    *a1 = v8;
+  }
+  result = ((__int64 (__fastcall *)(__int64 *, __int64 *))a4)(a3, a2);
+  if ( (_BYTE)result )
+  {
+    v10 = *a3;
+    *a3 = *a2;
+    *a2 = v10;
+    result = ((__int64 (__fastcall *)(__int64 *, __int64 *))a4)(a2, a1);
+    if ( (_BYTE)result )
+    {
+      result = *a2;
+      *a2 = *a1;
+      *a1 = result;
+    }
+  }
+  return result;
+}

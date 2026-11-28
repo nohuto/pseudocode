@@ -1,0 +1,28 @@
+/*
+ * XREFs of ??0EDPNotificationHost@@QEAA@XZ @ 0x180093E70
+ * Callers:
+ *     ??$MakeAndInitialize@VEDPNotificationHost@@UIUnknown@@$$V@Details@WRL@Microsoft@@YAJPEAPEAUIUnknown@@@Z @ 0x180093D94 (--$MakeAndInitialize@VEDPNotificationHost@@UIUnknown@@$$V@Details@WRL@Microsoft@@YAJPEAPEAUIUnkn.c)
+ * Callees:
+ *     ??0CGITRegistrationList@@QEAA@XZ @ 0x18002860C (--0CGITRegistrationList@@QEAA@XZ.c)
+ *     ??0?$RuntimeClass@U?$RuntimeClassFlags@$01@WRL@Microsoft@@VCImmersiveShellComponentWithGITSite@@UIEDPNotificationHost@@UIEnterpriseIdChangeNotificationProvider@@UIPopupCommandHandler@@@WRL@Microsoft@@QEAA@XZ @ 0x180093F28 (--0-$RuntimeClass@U-$RuntimeClassFlags@$01@WRL@Microsoft@@VCImmersiveShellComponent_ea_180093F28.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+EDPNotificationHost *__fastcall EDPNotificationHost::EDPNotificationHost(EDPNotificationHost *this)
+{
+  Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CImmersiveShellComponentWithGITSite,IEDPNotificationHost,IEnterpriseIdChangeNotificationProvider,IPopupCommandHandler>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CImmersiveShellComponentWithGITSite,IEDPNotificationHost,IEnterpriseIdChangeNotificationProvider,IPopupCommandHandler>(this);
+  *(_QWORD *)this = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CImmersiveShellComponentWithGITSite,IEDPNotificationHost,IEnterpriseIdChangeNotificationProvider,IPopupCommandHandler>::`vftable'{for `Microsoft::WRL::Details::Selector<CImmersiveShellComponentWithGITSite,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<CImmersiveShellComponentWithGITSite>,IEDPNotificationHost,IEnterpriseIdChangeNotificationProvider,IPopupCommandHandler>>'};
+  *((_QWORD *)this + 5) = &EDPNotificationHost::`vftable'{for `IImmersiveShellComponent'};
+  *((_QWORD *)this + 6) = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CImmersiveShellComponentWithGITSite,IEDPNotificationHost,IEnterpriseIdChangeNotificationProvider,IPopupCommandHandler>::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IServiceProvider>'};
+  *((_QWORD *)this + 13) = &EDPNotificationHost::`vftable'{for `Microsoft::WRL::Details::Selector<Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IEDPNotificationHost,IEnterpriseIdChangeNotificationProvider,IPopupCommandHandler>,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<CImmersiveShellComponentWithGITSite>,IEDPNotificationHost,IEnterpriseIdChangeNotificationProvider,IPopupCommandHandler>>'};
+  *((_QWORD *)this + 14) = &EDPNotificationHost::`vftable'{for `IEnterpriseIdChangeNotificationProvider'};
+  *((_QWORD *)this + 15) = &EDPNotificationHost::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IPopupCommandHandler>'};
+  *((_QWORD *)this + 17) = &EDPNotificationHost::`vftable';
+  *((_QWORD *)this + 18) = 0LL;
+  *((_QWORD *)this + 19) = 0LL;
+  *((_DWORD *)this + 40) = 12421;
+  *((_DWORD *)this + 41) = SHTaskPoolGetUniqueContext();
+  CGITRegistrationList::CGITRegistrationList((EDPNotificationHost *)((char *)this + 168));
+  *((_DWORD *)this + 54) = 0;
+  return this;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?QueryInterface@CCurrentLocationRequest@@W7EAAJAEBU_GUID@@PEAPEAX@Z @ 0x180135230
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __fastcall CCurrentLocationRequest::QueryInterface(__int64 a1, const _GUID *a2, void **a3)
+{
+  return CCurrentLocationRequest::QueryInterface((CCurrentLocationRequest *)(a1 - 8), a2, a3);
+}

@@ -1,0 +1,24 @@
+/*
+ * XREFs of NtfsQueryKnownFolderInfo @ 0x1C0225AF8
+ * Callers:
+ *     NtfsCommonQueryInformation @ 0x1C00D8E70 (NtfsCommonQueryInformation.c)
+ * Callees:
+ *     NtfsStatusTraceAndDebugInternal @ 0x1C001C4B0 (NtfsStatusTraceAndDebugInternal.c)
+ */
+
+__int64 __fastcall NtfsQueryKnownFolderInfo(__int64 a1, __int64 a2, _DWORD *a3, _DWORD *a4)
+{
+  if ( *a4 >= 4u )
+  {
+    *a3 = 0;
+    *a3 = *(unsigned __int8 *)(*(_QWORD *)(a2 + 176) + 36LL);
+    *a4 -= 4;
+    return 0LL;
+  }
+  else
+  {
+    if ( NtfsStatusDebugFlags )
+      NtfsStatusTraceAndDebugInternal(0LL, 0xC0000023, 0xF0DF6u);
+    return 3221225507LL;
+  }
+}

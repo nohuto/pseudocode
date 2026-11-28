@@ -1,0 +1,54 @@
+/*
+ * XREFs of ??$at@AEAY04$$CBD$0A@@?$basic_json@Vmap@std@@Vvector@2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@_N_J_KNVallocator@2@Uadl_serializer@json_abi_v3_11_2@nlohmann@@V?$vector@EV?$allocator@E@std@@@2@@json_abi_v3_11_2@nlohmann@@QEAAAEAV012@AEAY04$$CBD@Z @ 0x18035C608
+ * Callers:
+ *     ?PopulateRules@FileRulesManager@Diagnostics@Microsoft@@QEAAJXZ @ 0x18012EC84 (-PopulateRules@FileRulesManager@Diagnostics@Microsoft@@QEAAJXZ.c)
+ * Callees:
+ *     ??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA@QEBD@Z @ 0x180047634 (--0-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@QEAA@QEBD@Z.c)
+ *     ??$find@$$BY06DU?$less@X@std@@$0A@@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$basic_json@Vmap@std@@Vvector@2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@_N_J_KNVallocator@2@Uadl_serializer@json_abi_v3_11_2@nlohmann@@V?$vector@EV?$allocator@E@std@@@2@@json_abi_v3_11_2@nlohmann@@U?$less@X@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$basic_json@Vmap@std@@Vvector@2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@_N_J_KNVallocator@2@Uadl_serializer@json_abi_v3_11_2@nlohmann@@V?$vector@EV?$allocator@E@std@@@2@@json_abi_v3_11_2@nlohmann@@@std@@@2@$0A@@std@@@std@@QEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$basic_json@Vmap@std@@Vvector@2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@_N_J_KNVallocator@2@Uadl_serializer@json_abi_v3_11_2@nlohmann@@V?$vector@EV?$allocator@E@std@@@2@@json_abi_v3_11_2@nlohmann@@@std@@@std@@@std@@@1@AEAY06$$CBD@Z @ 0x1801C4118 (--$find@$$BY06DU-$less@X@std@@$0A@@-$_Tree@V-$_Tmap_traits@V-$basic_string@DU-$char_traits@D@std.c)
+ *     ??$concat@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAY05$$CBDAEBV12@AEAY0M@$$CBD@detail@json_abi_v3_11_2@nlohmann@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAY05$$CBDAEBV34@AEAY0M@$$CBD@Z @ 0x1801C7580 (--$concat@V-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@AEAY05$$CBDAEBV12@AEAY0M.c)
+ *     ??$create@$$T$0A@@out_of_range@detail@json_abi_v3_11_2@nlohmann@@SA?AV0123@HAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@$$T@Z @ 0x1801C75F8 (--$create@$$T$0A@@out_of_range@detail@json_abi_v3_11_2@nlohmann@@SA-AV0123@HAEBV-$basic_string@D.c)
+ *     ??$create@$$T$0A@@type_error@detail@json_abi_v3_11_2@nlohmann@@SA?AV0123@HAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@$$T@Z @ 0x1801C77A8 (--$create@$$T$0A@@type_error@detail@json_abi_v3_11_2@nlohmann@@SA-AV0123@HAEBV-$basic_string@DU-.c)
+ *     ?type_name@?$basic_json@Vmap@std@@Vvector@2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@_N_J_KNVallocator@2@Uadl_serializer@json_abi_v3_11_2@nlohmann@@V?$vector@EV?$allocator@E@std@@@2@@json_abi_v3_11_2@nlohmann@@QEBAPEBDXZ @ 0x1801C7958 (-type_name@-$basic_json@Vmap@std@@Vvector@2@V-$basic_string@DU-$char_traits@D@std@@V-$allocator@.c)
+ *     ??$concat@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAY0BG@$$CBDPEBD@detail@json_abi_v3_11_2@nlohmann@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAY0BG@$$CBD$$QEAPEBD@Z @ 0x1801C79DC (--$concat@V-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@AEAY0BG@$$CBDPEBD@detail.c)
+ *     __security_check_cookie @ 0x1801FE4B0 (__security_check_cookie.c)
+ *     _CxxThrowException_0 @ 0x1801FF990 (_CxxThrowException_0.c)
+ */
+
+const char *__fastcall nlohmann::json_abi_v3_11_2::basic_json<std::map,std::vector,std::string,bool,__int64,unsigned __int64,double,std::allocator,nlohmann::json_abi_v3_11_2::adl_serializer,std::vector<unsigned char>>::at<char const (&)[5],0>(
+        __int64 a1)
+{
+  __int64 v2; // rdx
+  _QWORD *v4; // rax
+  __int64 v5; // rdx
+  const char *v6; // [rsp+20h] [rbp-A8h] BYREF
+  _BYTE v7[56]; // [rsp+28h] [rbp-A0h] BYREF
+  const void *Src[4]; // [rsp+60h] [rbp-68h] BYREF
+  const void *pExceptionObject[7]; // [rsp+80h] [rbp-48h] BYREF
+
+  if ( *(_BYTE *)a1 != 1 )
+  {
+    v6 = nlohmann::json_abi_v3_11_2::basic_json<std::map,std::vector,std::string,bool,__int64,unsigned __int64,double,std::allocator,nlohmann::json_abi_v3_11_2::adl_serializer,std::vector<unsigned char>>::type_name((_BYTE *)a1);
+    nlohmann::json_abi_v3_11_2::detail::concat<std::string,char const (&)[22],char const *>(Src, v2, (_BYTE **)&v6);
+    nlohmann::json_abi_v3_11_2::detail::type_error::create<std::nullptr_t,0>(
+      (nlohmann::json_abi_v3_11_2::detail::type_error *)pExceptionObject,
+      0x130u);
+    throw (nlohmann::json_abi_v3_11_2::detail::type_error *)pExceptionObject;
+  }
+  std::_Tree<std::_Tmap_traits<std::string,nlohmann::json_abi_v3_11_2::basic_json<std::map,std::vector,std::string,bool,__int64,unsigned __int64,double,std::allocator,nlohmann::json_abi_v3_11_2::adl_serializer,std::vector<unsigned char>>,std::less<void>,std::allocator<std::pair<std::string const,nlohmann::json_abi_v3_11_2::basic_json<std::map,std::vector,std::string,bool,__int64,unsigned __int64,double,std::allocator,nlohmann::json_abi_v3_11_2::adl_serializer,std::vector<unsigned char>>>>,0>>::find<char [7],std::less<void>,0>(
+    *(__int64 **)(a1 + 8),
+    &v6,
+    "Deny");
+  if ( v6 == **(const char ***)(a1 + 8) )
+  {
+    v4 = (_QWORD *)std::string::string((__int64)Src, (__int64)"Deny");
+    nlohmann::json_abi_v3_11_2::detail::concat<std::string,char const (&)[6],std::string const &,char const (&)[12]>(
+      pExceptionObject,
+      v5,
+      v4);
+    nlohmann::json_abi_v3_11_2::detail::out_of_range::create<std::nullptr_t,0>(
+      (nlohmann::json_abi_v3_11_2::detail::type_error *)v7,
+      0x193u);
+    throw (nlohmann::json_abi_v3_11_2::detail::out_of_range *)v7;
+  }
+  return v6 + 64;
+}

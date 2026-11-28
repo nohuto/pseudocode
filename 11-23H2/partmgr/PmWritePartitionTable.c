@@ -1,22 +1,22 @@
 /*
- * XREFs of PmWritePartitionTable @ 0x1C001ED64
+ * XREFs of PmWritePartitionTable @ 0x1C00201E4
  * Callers:
- *     PmGrowPartition @ 0x1C000F6AC (PmGrowPartition.c)
- *     PmSetSnapshotData @ 0x1C000FD58 (PmSetSnapshotData.c)
- *     PmSetDriveLayoutEx @ 0x1C001ED08 (PmSetDriveLayoutEx.c)
- *     PmUpdateIds @ 0x1C002745C (PmUpdateIds.c)
- *     ?PmCreateSnapshotPartition@@YAJPEAU_DEVICE_EXTENSION@@@Z @ 0x1C0027564 (-PmCreateSnapshotPartition@@YAJPEAU_DEVICE_EXTENSION@@@Z.c)
+ *     PmGrowPartition @ 0x1C001023C (PmGrowPartition.c)
+ *     PmSetSnapshotData @ 0x1C00108E8 (PmSetSnapshotData.c)
+ *     PmSetDriveLayoutEx @ 0x1C0020188 (PmSetDriveLayoutEx.c)
+ *     PmUpdateIds @ 0x1C0028994 (PmUpdateIds.c)
+ *     ?PmCreateSnapshotPartition@@YAJPEAU_DEVICE_EXTENSION@@@Z @ 0x1C0028A9C (-PmCreateSnapshotPartition@@YAJPEAU_DEVICE_EXTENSION@@@Z.c)
  * Callees:
- *     ?WritePartitionTable@SC_DISK@@QEAAJPEAVSC_DISK_LAYOUT@@@Z @ 0x1C00066F8 (-WritePartitionTable@SC_DISK@@QEAAJPEAVSC_DISK_LAYOUT@@@Z.c)
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
- *     ?Initialize@PM_DISK@@QEAAJPEAU_DEVICE_OBJECT@@E@Z @ 0x1C002152C (-Initialize@PM_DISK@@QEAAJPEAU_DEVICE_OBJECT@@E@Z.c)
- *     ??0PM_DISK@@QEAA@XZ @ 0x1C0021594 (--0PM_DISK@@QEAA@XZ.c)
- *     ??1PM_DISK@@UEAA@XZ @ 0x1C00215C8 (--1PM_DISK@@UEAA@XZ.c)
+ *     ?WritePartitionTable@SC_DISK@@QEAAJPEAVSC_DISK_LAYOUT@@@Z @ 0x1C0006748 (-WritePartitionTable@SC_DISK@@QEAAJPEAVSC_DISK_LAYOUT@@@Z.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
+ *     ?Initialize@PM_DISK@@QEAAJPEAU_DEVICE_OBJECT@@E@Z @ 0x1C00229DC (-Initialize@PM_DISK@@QEAAJPEAU_DEVICE_OBJECT@@E@Z.c)
+ *     ??0PM_DISK@@QEAA@XZ @ 0x1C0022A44 (--0PM_DISK@@QEAA@XZ.c)
+ *     ??1PM_DISK@@UEAA@XZ @ 0x1C0022A78 (--1PM_DISK@@UEAA@XZ.c)
  */
 
 __int64 __fastcall PmWritePartitionTable(__int64 a1, struct SC_DISK_LAYOUT *a2)
 {
-  struct _DEVICE_OBJECT *v3; // r9
+  _DEVICE_OBJECT *v3; // r9
   int v4; // ebx
   _BYTE v6[416]; // [rsp+20h] [rbp-1B8h] BYREF
 

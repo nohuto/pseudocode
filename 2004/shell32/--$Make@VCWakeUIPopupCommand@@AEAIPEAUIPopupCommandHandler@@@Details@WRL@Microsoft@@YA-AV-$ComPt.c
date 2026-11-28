@@ -1,0 +1,39 @@
+/*
+ * XREFs of ??$Make@VCWakeUIPopupCommand@@AEAIPEAUIPopupCommandHandler@@@Details@WRL@Microsoft@@YA?AV?$ComPtr@VCWakeUIPopupCommand@@@12@AEAI$$QEAPEAUIPopupCommandHandler@@@Z @ 0x180482194
+ * Callers:
+ *     ?_CreateCommand@CWakeUI@@AEAAJIPEAPEAUIPopupCommand@@@Z @ 0x180483028 (-_CreateCommand@CWakeUI@@AEAAJIPEAPEAUIPopupCommand@@@Z.c)
+ * Callees:
+ *     ?InternalAddRef@?$ComPtr@UIInspectable@@@WRL@Microsoft@@IEBAXXZ @ 0x180021644 (-InternalAddRef@-$ComPtr@UIInspectable@@@WRL@Microsoft@@IEBAXXZ.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x180111AE0 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x18012BF50 (_guard_dispatch_icall_nop.c)
+ *     ??0?$RuntimeClass@U?$RuntimeClassFlags@$01@WRL@Microsoft@@UIPopupCommand@@@WRL@Microsoft@@QEAA@XZ @ 0x1802AAEB0 (--0-$RuntimeClass@U-$RuntimeClassFlags@$01@WRL@Microsoft@@UIPopupCommand@@@WRL@Microsoft@@QEAA@X.c)
+ */
+
+_QWORD *__fastcall Microsoft::WRL::Details::Make<CWakeUIPopupCommand,unsigned int &,IPopupCommandHandler *>(
+        _QWORD *a1,
+        int *a2,
+        __int64 *a3)
+{
+  LPVOID v6; // rax
+  LPVOID v7; // rbx
+  __int64 v8; // rsi
+  int v9; // edi
+
+  *a1 = 0LL;
+  v6 = operator new(0x20uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v7 = v6;
+  if ( v6 )
+  {
+    v8 = *a3;
+    v9 = *a2;
+    Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IPopupCommand>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IPopupCommand>((__int64)v6);
+    *((_DWORD *)v7 + 4) = v9;
+    *(_QWORD *)v7 = &CWakeUIPopupCommand::`vftable';
+    *((_QWORD *)v7 + 3) = v8;
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)v7 + 3);
+    if ( *a1 )
+      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a1 + 16LL))(*a1);
+    *a1 = v7;
+  }
+  return a1;
+}

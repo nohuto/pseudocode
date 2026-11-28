@@ -1,0 +1,93 @@
+/*
+ * XREFs of ConvertToJsonUInt_unsigned_short_ @ 0x1800FBF28
+ * Callers:
+ *     ?CreateTriggerFromTelemetryMessage@AgentManager@Diagnostics@Microsoft@@CA?AV?$shared_ptr@VETWTriggerInst@Diagnostics@Microsoft@@@std@@AEBUAgentTelemetryEventMessage@23@$$QEAVJsonBuilder@@K_N@Z @ 0x1801B9BBC (-CreateTriggerFromTelemetryMessage@AgentManager@Diagnostics@Microsoft@@CA-AV-$shared_ptr@VETWTri.c)
+ *     ?CreateFromAgentMessage@IActionDef@Diagnostics@Microsoft@@SA?AV?$shared_ptr@$$CBVIActionDef@Diagnostics@Microsoft@@@std@@AEBVJsonBuilder@@VJsonIterator@@@Z @ 0x180205F78 (-CreateFromAgentMessage@IActionDef@Diagnostics@Microsoft@@SA-AV-$shared_ptr@$$CBVIActionDef@Diag.c)
+ *     ?ParseJson@ScriptFilterParser@Diagnostics@Microsoft@@SA?AV?$shared_ptr@VIFilterNode@Diagnostics@Microsoft@@@std@@AEBVJsonBuilder@@VJsonConstIterator@@@Z @ 0x18020BE3C (-ParseJson@ScriptFilterParser@Diagnostics@Microsoft@@SA-AV-$shared_ptr@VIFilterNode@Diagnostics@.c)
+ * Callees:
+ *     ?GetUnchecked@?$JsonImplementType@_J@@SA_JAEBVJsonValue@@@Z @ 0x180028AE0 (-GetUnchecked@-$JsonImplementType@_J@@SA_JAEBVJsonValue@@@Z.c)
+ *     ?GetUnchecked@?$JsonImplementType@N@@SANAEBVJsonValue@@@Z @ 0x18011CD88 (-GetUnchecked@-$JsonImplementType@N@@SANAEBVJsonValue@@@Z.c)
+ */
+
+char __fastcall ConvertToJsonUInt_unsigned_short_(__int64 a1, _WORD *a2)
+{
+  __int16 v2; // r9
+  _WORD *v3; // r10
+  unsigned __int64 v5; // rax
+  int v6; // ecx
+  int v7; // ecx
+  int v8; // ecx
+  unsigned __int64 Unchecked; // rax
+  double v11; // xmm0_8
+  unsigned __int64 v12; // rcx
+
+  v2 = 0;
+  v3 = a2;
+  switch ( *(unsigned __int8 *)(a1 + 7) )
+  {
+    case 0xF6u:
+      v5 = (2 * (unsigned __int64)(*(_DWORD *)(a1 + 4) & 0xFFFFFF) + 15) >> 2;
+      v6 = *(_DWORD *)(a1 + 8) - 1;
+      if ( v6 )
+      {
+        v7 = v6 - 1;
+        if ( v7 )
+        {
+          v8 = v7 - 2;
+          if ( v8 )
+          {
+            if ( v8 == 4 )
+              Unchecked = *(_QWORD *)(a1 + 4 * v5);
+            else
+              Unchecked = 0LL;
+          }
+          else
+          {
+            Unchecked = *(unsigned int *)(a1 + 4 * v5);
+          }
+        }
+        else
+        {
+          Unchecked = *(unsigned __int16 *)(a1 + 4 * v5);
+        }
+      }
+      else
+      {
+        Unchecked = *(unsigned __int8 *)(a1 + 4 * v5);
+      }
+      break;
+    case 0xF7u:
+      Unchecked = JsonImplementType<__int64>::GetUnchecked(a1);
+      if ( Unchecked >= 0x8000000000000000uLL )
+        goto LABEL_15;
+      break;
+    case 0xF8u:
+      v11 = JsonImplementType<double>::GetUnchecked(a1);
+      if ( v11 < *(double *)&`Microsoft::Diagnostics::FileWrapStream::SetSize'::`2'::zeroDisplacement.QuadPart
+        || v11 >= 1.844674407370955e19 )
+      {
+        goto LABEL_15;
+      }
+      v12 = 0LL;
+      if ( v11 >= 9.223372036854776e18 )
+      {
+        v11 = v11 - 9.223372036854776e18;
+        if ( v11 < 9.223372036854776e18 )
+          v12 = 0x8000000000000000uLL;
+      }
+      Unchecked = v12 + (unsigned int)(int)v11;
+      break;
+    default:
+      goto LABEL_15;
+  }
+  if ( Unchecked >= 0x10000 )
+  {
+LABEL_15:
+    LOWORD(Unchecked) = v2;
+    goto LABEL_8;
+  }
+  LOBYTE(v2) = 1;
+LABEL_8:
+  *v3 = Unchecked;
+  return v2;
+}

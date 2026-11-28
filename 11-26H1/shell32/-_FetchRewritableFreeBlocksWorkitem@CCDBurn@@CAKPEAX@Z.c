@@ -1,0 +1,125 @@
+/*
+ * XREFs of ?_FetchRewritableFreeBlocksWorkitem@CCDBurn@@CAKPEAX@Z @ 0x1802CA390
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$com_ptr_t@UIDataObject@@Uerr_exception_policy@wil@@@wil@@QEAA@XZ @ 0x180060750 (--1-$com_ptr_t@UIDataObject@@Uerr_exception_policy@wil@@@wil@@QEAA@XZ.c)
+ *     __security_check_cookie @ 0x1802AA930 (__security_check_cookie.c)
+ *     ??_GFetchFreeBlocksParams@@QEAAPEAXI@Z @ 0x1802C1D2C (--_GFetchFreeBlocksParams@@QEAAPEAXI@Z.c)
+ *     ?_GetIDListForDriveIndex@CCDBurn@@CAJHPEAPEAU_ITEMIDLIST_ABSOLUTE@@@Z @ 0x1802CBA28 (-_GetIDListForDriveIndex@CCDBurn@@CAJHPEAPEAU_ITEMIDLIST_ABSOLUTE@@@Z.c)
+ *     WPP_SF_d @ 0x1802D13A0 (WPP_SF_d.c)
+ *     WPP_SF_Sdd @ 0x1802D1818 (WPP_SF_Sdd_ea_1802D1818.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x1805DB010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+// Hidden C++ exception states: #wind=3
+__int64 __fastcall CCDBurn::_FetchRewritableFreeBlocksWorkitem(FetchFreeBlocksParams *this)
+{
+  HRESULT v2; // ebx
+  int v3; // eax
+  _QWORD *v4; // rcx
+  __int64 v5; // rdx
+  LPCVOID dwItem1; // [rsp+30h] [rbp-19h] BYREF
+  SAFEARRAY *psa; // [rsp+38h] [rbp-11h] BYREF
+  int v9; // [rsp+40h] [rbp-9h] BYREF
+  LPVOID v10; // [rsp+48h] [rbp-1h] BYREF
+  LPVOID v11; // [rsp+50h] [rbp+7h] BYREF
+  LPVOID ppv; // [rsp+58h] [rbp+Fh] BYREF
+  int v13; // [rsp+60h] [rbp+17h] BYREF
+  BYTE Data[8]; // [rsp+68h] [rbp+1Fh] BYREF
+
+  if ( CoInitializeEx(0LL, 0) < 0 )
+    return 0LL;
+  ppv = 0LL;
+  v11 = 0LL;
+  v10 = 0LL;
+  psa = 0LL;
+  v2 = CoCreateInstance(&CLSID_MsftDiscRecorder2, 0LL, 0x17u, &GUID_27354133_7f64_5b0f_8f00_5d77afbe261e, &ppv);
+  if ( v2 < 0 )
+    goto LABEL_23;
+  v2 = (*(__int64 (__fastcall **)(LPVOID, _QWORD))(*(_QWORD *)ppv + 104LL))(ppv, *((_QWORD *)this + 1));
+  if ( v2 < 0 )
+    goto LABEL_23;
+  v2 = CoCreateInstance(&CLSID_MsftDiscFormat2Data, 0LL, 0x17u, &GUID_27354153_9f64_5b0f_8f00_5d77afbe261e, &v11);
+  if ( v2 < 0 )
+    goto LABEL_23;
+  v2 = (*(__int64 (__fastcall **)(LPVOID, LPVOID))(*(_QWORD *)v11 + 96LL))(v11, ppv);
+  if ( v2 < 0 )
+    goto LABEL_23;
+  v2 = CoCreateInstance(&CLSID_MsftFileSystemImage, 0LL, 0x17u, &GUID_2c941fe1_975b_59be_a960_9a2a262853a5, &v10);
+  if ( v2 < 0 )
+    goto LABEL_23;
+  v2 = (*(__int64 (__fastcall **)(LPVOID, SAFEARRAY **))(*(_QWORD *)v11 + 320LL))(v11, &psa);
+  if ( v2 < 0 )
+    goto LABEL_23;
+  v2 = (*(__int64 (__fastcall **)(LPVOID, SAFEARRAY *))(*(_QWORD *)v10 + 448LL))(v10, psa);
+  if ( v2 < 0 )
+    goto LABEL_23;
+  v13 = 0;
+  v3 = (*(__int64 (__fastcall **)(LPVOID, int *))(*(_QWORD *)v10 + 352LL))(v10, &v13);
+  v2 = v3;
+  if ( v3 >= 0 )
+  {
+    v9 = 0;
+    v3 = (*(__int64 (__fastcall **)(LPVOID, int *))(*(_QWORD *)v10 + 80LL))(v10, &v9);
+    v2 = v3;
+    if ( v3 >= 0 )
+    {
+      *(_QWORD *)Data = (__int64)v9 << 11;
+      RegSetValueExW(*(HKEY *)this, L"FreeBytes", 0, 3u, Data, 8u);
+      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+        WPP_SF_Sdd(
+          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          41,
+          (unsigned int)&WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids,
+          (unsigned int)L"FreeBytes",
+          Data[0],
+          v9);
+      dwItem1 = 0LL;
+      if ( (int)CCDBurn::_GetIDListForDriveIndex(*((_DWORD *)this + 4), (LPITEMIDLIST *)&dwItem1) >= 0 )
+      {
+        SHChangeNotify(0x2000, 0, dwItem1, 0LL);
+        ILFree((LPITEMIDLIST)dwItem1);
+      }
+      goto LABEL_23;
+    }
+    v4 = WPP_GLOBAL_Control;
+    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control )
+    {
+      if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+      {
+        v5 = 40LL;
+        goto LABEL_13;
+      }
+LABEL_24:
+      if ( v4 != &WPP_GLOBAL_Control && (*((_BYTE *)v4 + 28) & 2) != 0 )
+        WPP_SF_d(v4[2], 42LL, &WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids, (unsigned int)v2);
+    }
+  }
+  else
+  {
+    v4 = WPP_GLOBAL_Control;
+    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control )
+    {
+      if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+      {
+        v5 = 39LL;
+LABEL_13:
+        WPP_SF_d(v4[2], v5, &WPP_2c171f8589b6374cb5d8377d0b4c3925_Traceguids, (unsigned int)v3);
+LABEL_23:
+        v4 = WPP_GLOBAL_Control;
+        goto LABEL_24;
+      }
+      goto LABEL_24;
+    }
+  }
+  if ( psa )
+    SafeArrayDestroy(psa);
+  if ( this )
+    FetchFreeBlocksParams::`scalar deleting destructor'(this);
+  CoUninitialize();
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v10);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v11);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&ppv);
+  return 0LL;
+}

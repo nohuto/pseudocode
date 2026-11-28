@@ -1,0 +1,17 @@
+/*
+ * XREFs of std::_Func_impl_no_alloc__lambda_e3e970a5c09fb8ed437b777349dd3f56__void_::_Delete_this @ 0x180087F80
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAX_K@Z @ 0x18000BCDC (--3@YAXPEAX_K@Z.c)
+ *     ?_Tidy_deallocate@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEAAXXZ @ 0x1800350BC (-_Tidy_deallocate@-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@QEAAXXZ.c)
+ */
+
+void __fastcall std::_Func_impl_no_alloc__lambda_e3e970a5c09fb8ed437b777349dd3f56__void_::_Delete_this(
+        void *a1,
+        char a2)
+{
+  std::wstring::_Tidy_deallocate((__int64)a1 + 8);
+  if ( a2 )
+    operator delete(a1);
+}

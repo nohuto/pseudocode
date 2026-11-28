@@ -1,0 +1,18 @@
+/*
+ * XREFs of SetConsoleTitleA @ 0x180172980
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+BOOL __stdcall SetConsoleTitleA(LPCSTR lpConsoleTitle)
+{
+  __int64 v1; // rax
+
+  v1 = -1LL;
+  do
+    ++v1;
+  while ( lpConsoleTitle[v1] );
+  return sub_1800B0798((__int64)lpConsoleTitle, v1, 0);
+}

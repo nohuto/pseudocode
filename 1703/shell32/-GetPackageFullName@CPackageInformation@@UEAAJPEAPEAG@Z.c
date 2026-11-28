@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?GetPackageFullName@CPackageInformation@@UEAAJPEAPEAG@Z @ 0x18038C820
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$_AllocStringWorker@VCTCoAllocPolicy@@@@YAJPEAXKPEBG_K2PEAPEAG@Z @ 0x1800962F0 (--$_AllocStringWorker@VCTCoAllocPolicy@@@@YAJPEAXKPEBG_K2PEAPEAG@Z.c)
+ */
+
+__int64 __fastcall CPackageInformation::GetPackageFullName(CPackageInformation *this, char **a2)
+{
+  __int64 result; // rax
+  const WCHAR *v3; // r8
+  unsigned __int64 v4; // r9
+  __int64 v5; // [rsp+20h] [rbp-18h]
+
+  result = 2147549183LL;
+  *a2 = 0LL;
+  v3 = (const WCHAR *)*((_QWORD *)this + 9);
+  if ( v3 && *v3 )
+  {
+    v4 = -1LL;
+    do
+      ++v4;
+    while ( v3[v4] );
+    return _AllocStringWorker<CTCoAllocPolicy>((__int64)this, (__int64)a2, v3, v4, v5, a2);
+  }
+  return result;
+}

@@ -1,0 +1,72 @@
+/*
+ * XREFs of ?SetScenarioLastEscalationTimeByType@ScenarioCounterStorage@Diagnostics@Microsoft@@QEAAXAEBVIScenarioDef@23@VReservedStateOrdinal@23@_K@Z @ 0x180160110
+ * Callers:
+ *     ?Execute@EscalationWorkItem@Diagnostics@Microsoft@@UEAAJXZ @ 0x18015FA50 (-Execute@EscalationWorkItem@Diagnostics@Microsoft@@UEAAJXZ.c)
+ * Callees:
+ *     ?GetScenarioCounters@ScenarioCounterStorage@Diagnostics@Microsoft@@AEAAAEAUScenarioCounters@23@AEBU_GUID@@@Z @ 0x18003B578 (-GetScenarioCounters@ScenarioCounterStorage@Diagnostics@Microsoft@@AEAAAEAUScenarioCounters@23@A.c)
+ *     ??0?$unique_lock@Vrecursive_mutex@std@@@std@@QEAA@AEAVrecursive_mutex@1@@Z @ 0x18003FD14 (--0-$unique_lock@Vrecursive_mutex@std@@@std@@QEAA@AEAVrecursive_mutex@1@@Z.c)
+ *     ?GetTelemetryAssert@LifetimeManager@Diagnostics@Microsoft@@QEAAAEAVTelemetryAssert@23@XZ @ 0x1800F6B80 (-GetTelemetryAssert@LifetimeManager@Diagnostics@Microsoft@@QEAAAEAVTelemetryAssert@23@XZ.c)
+ *     ??$Write@U?$_tlgWrapSz@D@@U1@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapSz@D@@3@Z @ 0x1800F6BC0 (--$Write@U-$_tlgWrapSz@D@@U1@@-$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEA.c)
+ *     ?IsTelemetryAssertReady@LifetimeManager@Diagnostics@Microsoft@@QEAA_NXZ @ 0x1800F6F44 (-IsTelemetryAssertReady@LifetimeManager@Diagnostics@Microsoft@@QEAA_NXZ.c)
+ *     ?Assert@TelemetryAssert@Diagnostics@Microsoft@@QEAAXXZ @ 0x1801C7BAC (-Assert@TelemetryAssert@Diagnostics@Microsoft@@QEAAXXZ.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x18038F010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall Microsoft::Diagnostics::ScenarioCounterStorage::SetScenarioLastEscalationTimeByType(
+        Microsoft::Diagnostics::ScenarioCounterStorage *a1,
+        __int64 a2,
+        unsigned __int8 a3,
+        __int64 a4)
+{
+  int v5; // ebx
+  const struct _GUID *v8; // rax
+  struct Microsoft::Diagnostics::ScenarioCounters *ScenarioCounters; // rax
+  __int64 v10; // rcx
+  __int64 v11; // r8
+  __int64 v12; // r9
+  __int64 v13; // rdx
+  Microsoft::Diagnostics::LifetimeManager *v14; // rcx
+  __int64 v15; // r8
+  const char *v16; // r9
+  Microsoft::Diagnostics::TelemetryAssert *TelemetryAssert; // rax
+  _Mtx_t v18; // [rsp+30h] [rbp-28h] BYREF
+  char v19; // [rsp+38h] [rbp-20h]
+  const wchar_t *v20; // [rsp+60h] [rbp+8h] BYREF
+  const wchar_t *v21; // [rsp+68h] [rbp+10h] BYREF
+
+  v5 = a3;
+  std::unique_lock<std::recursive_mutex>::unique_lock<std::recursive_mutex>((__int64)&v18, (__int64)a1 + 8);
+  v8 = (const struct _GUID *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a2 + 72LL))(a2);
+  ScenarioCounters = Microsoft::Diagnostics::ScenarioCounterStorage::GetScenarioCounters(a1, v8);
+  if ( v5 == 252 )
+  {
+    *((_QWORD *)ScenarioCounters + 5) = a4;
+  }
+  else if ( v5 == 253 )
+  {
+    *((_QWORD *)ScenarioCounters + 4) = a4;
+  }
+  else
+  {
+    if ( (unsigned int)dword_1804793B8 > 2 )
+    {
+      v20 = (const wchar_t *)"SetScenarioLastEscalationTimeByType";
+      v21 = (const wchar_t *)"false";
+      _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapSz<char>>(
+        v10,
+        byte_1804156D6,
+        v11,
+        v12,
+        &v21,
+        &v20);
+    }
+    if ( Microsoft::Diagnostics::LifetimeManager::IsTelemetryAssertReady((Microsoft::Diagnostics::LifetimeManager *)&gs_lifetimeManager) )
+    {
+      TelemetryAssert = Microsoft::Diagnostics::LifetimeManager::GetTelemetryAssert(v14, v13, v15, v16);
+      Microsoft::Diagnostics::TelemetryAssert::Assert(TelemetryAssert);
+    }
+  }
+  if ( v19 )
+    _Mtx_unlock(v18);
+}

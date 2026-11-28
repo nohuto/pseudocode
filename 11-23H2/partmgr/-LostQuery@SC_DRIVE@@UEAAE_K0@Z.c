@@ -1,5 +1,5 @@
 /*
- * XREFs of ?LostQuery@SC_DRIVE@@UEAAE_K0@Z @ 0x1C0004460
+ * XREFs of ?LostQuery@SC_DRIVE@@UEAAE_K0@Z @ 0x1C00044B0
  * Callers:
  *     <none>
  * Callees:

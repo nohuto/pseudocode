@@ -1,0 +1,91 @@
+/*
+ * XREFs of ?DoVerbProperties@CComControlBase@ATL@@QEAAJPEBUtagRECT@@PEAUHWND__@@@Z @ 0x1804A7B70
+ * Callers:
+ *     ?DoVerb@?$IOleObjectImpl@VCShellFolderViewOC@@@ATL@@UEAAJJPEAUtagMSG@@PEAUIOleClientSite@@JPEAUHWND__@@PEBUtagRECT@@@Z @ 0x1804A7910 (-DoVerb@-$IOleObjectImpl@VCShellFolderViewOC@@@ATL@@UEAAJJPEAUtagMSG@@PEAUIOleClientSite@@JPEAUH.c)
+ *     ?DoVerbPrimary@?$IOleObjectImpl@VCShellFolderViewOC@@@ATL@@QEAAJPEBUtagRECT@@PEAUHWND__@@@Z @ 0x1804A7A94 (-DoVerbPrimary@-$IOleObjectImpl@VCShellFolderViewOC@@@ATL@@QEAAJPEBUtagRECT@@PEAUHWND__@@@Z.c)
+ * Callees:
+ *     ??1?$CComPtr@UIShellItem@@@ATL@@QEAA@XZ @ 0x18006BC10 (--1-$CComPtr@UIShellItem@@@ATL@@QEAA@XZ.c)
+ *     ??1?$CComPtr@UIShellTaskScheduler@@@ATL@@QEAA@XZ @ 0x1800D2540 (--1-$CComPtr@UIShellTaskScheduler@@@ATL@@QEAA@XZ.c)
+ *     __security_check_cookie @ 0x180105D80 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1801183B0 (_guard_dispatch_icall_nop.c)
+ *     ?AtlComQIPtrAssign@ATL@@YAPEAUIUnknown@@PEAPEAU2@PEAU2@AEBU_GUID@@@Z @ 0x1803135C0 (-AtlComQIPtrAssign@ATL@@YAPEAUIUnknown@@PEAPEAU2@PEAU2@AEBU_GUID@@@Z.c)
+ *     ?GetAmbientLocaleID@CComControlBase@ATL@@QEAAJAEAK@Z @ 0x1804A8438 (-GetAmbientLocaleID@CComControlBase@ATL@@QEAAJAEAK@Z.c)
+ */
+
+__int64 __fastcall ATL::CComControlBase::DoVerbProperties(
+        ATL::CComControlBase *this,
+        const struct tagRECT *a2,
+        HWND a3)
+{
+  void (__fastcall ***v4)(_QWORD, GUID *, __int64 *); // rcx
+  HRESULT v6; // ebx
+  __int64 v7; // rax
+  int AmbientLocaleID; // eax
+  LCID lcid; // r8d
+  unsigned int v11; // [rsp+60h] [rbp-9h] BYREF
+  LPCOLESTR lpszCaption; // [rsp+68h] [rbp-1h] BYREF
+  ULONG cPages; // [rsp+70h] [rbp+7h] BYREF
+  LPCLSID pPageClsID; // [rsp+78h] [rbp+Fh]
+  LPUNKNOWN ppUnk; // [rsp+80h] [rbp+17h] BYREF
+  __int64 v16; // [rsp+88h] [rbp+1Fh] BYREF
+  struct IUnknown *v17; // [rsp+90h] [rbp+27h] BYREF
+  struct IUnknown *v18; // [rsp+98h] [rbp+2Fh] BYREF
+
+  v18 = 0LL;
+  v4 = (void (__fastcall ***)(_QWORD, GUID *, __int64 *))*((_QWORD *)this + 4);
+  v17 = 0LL;
+  v16 = 0LL;
+  if ( !v4
+    || ((**v4)(v4, &IID_IOleControlSite, &v16), !v16)
+    || (v6 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v16 + 72LL))(v16), v6 < 0) )
+  {
+    v7 = *(_QWORD *)this;
+    ppUnk = 0LL;
+    (*(void (__fastcall **)(ATL::CComControlBase *, GUID *, LPUNKNOWN *))(v7 + 8))(this, &IID_IUnknown, &ppUnk);
+    ATL::AtlComQIPtrAssign(&v18, ppUnk, &IID_ISpecifyPropertyPages);
+    if ( v18 )
+    {
+      v6 = ((__int64 (__fastcall *)(struct IUnknown *, ULONG *))v18->lpVtbl[1].QueryInterface)(v18, &cPages);
+      if ( v6 >= 0 )
+      {
+        ATL::AtlComQIPtrAssign(&v17, ppUnk, &IID_IOleObject);
+        if ( v17 )
+        {
+          lpszCaption = 0LL;
+          ((void (__fastcall *)(struct IUnknown *, __int64, LPCOLESTR *))v17->lpVtbl[5].AddRef)(v17, 2LL, &lpszCaption);
+          AmbientLocaleID = ATL::CComControlBase::GetAmbientLocaleID(this, &v11);
+          lcid = v11;
+          if ( AmbientLocaleID < 0 )
+            lcid = 1024;
+          v6 = OleCreatePropertyFrame(
+                 a3,
+                 *((_DWORD *)this + 19),
+                 *((_DWORD *)this + 18),
+                 lpszCaption,
+                 1u,
+                 &ppUnk,
+                 cPages,
+                 pPageClsID,
+                 lcid,
+                 0,
+                 0LL);
+          CoTaskMemFree((LPVOID)lpszCaption);
+        }
+        else
+        {
+          v6 = 262529;
+        }
+        CoTaskMemFree(pPageClsID);
+      }
+    }
+    else
+    {
+      v6 = 262529;
+    }
+    ATL::CComPtr<IShellItem>::~CComPtr<IShellItem>((__int64 *)&ppUnk);
+  }
+  ATL::CComPtr<IShellTaskScheduler>::~CComPtr<IShellTaskScheduler>(&v16);
+  ATL::CComPtr<IShellTaskScheduler>::~CComPtr<IShellTaskScheduler>((__int64 *)&v17);
+  ATL::CComPtr<IShellTaskScheduler>::~CComPtr<IShellTaskScheduler>((__int64 *)&v18);
+  return (unsigned int)v6;
+}

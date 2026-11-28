@@ -1,0 +1,223 @@
+/*
+ * XREFs of IppAllocatePathUnderLock @ 0x1C00707D0
+ * Callers:
+ *     IppFindOrCreatePath @ 0x1C004CC60 (IppFindOrCreatePath.c)
+ * Callees:
+ *     IppTimerUpdateNextExpirationTick @ 0x1C005705C (IppTimerUpdateNextExpirationTick.c)
+ *     CarAcquireCacheAwareReference @ 0x1C0071748 (CarAcquireCacheAwareReference.c)
+ *     IppDereferenceRoute @ 0x1C008BDEC (IppDereferenceRoute.c)
+ *     _guard_dispatch_icall_nop @ 0x1C00B40B0 (_guard_dispatch_icall_nop.c)
+ *     memmove @ 0x1C00B40C0 (memmove.c)
+ *     memset @ 0x1C00B4400 (memset.c)
+ *     Template_z @ 0x1C011C480 (Template_z.c)
+ *     IppPathGenerateFragmentIdBase @ 0x1C015D0A0 (IppPathGenerateFragmentIdBase.c)
+ */
+
+char *__fastcall IppAllocatePathUnderLock(
+        __int64 a1,
+        int a2,
+        const void *a3,
+        __int64 a4,
+        __int64 a5,
+        __int64 a6,
+        int a7)
+{
+  char *v10; // rax
+  __int64 v11; // rcx
+  __int64 v12; // r8
+  char *v13; // rsi
+  unsigned __int64 v14; // kr00_8
+  __int64 v15; // rdx
+  bool v16; // zf
+  __int64 v17; // rdx
+  __int64 v18; // rcx
+  int v19; // eax
+  _DWORD *v20; // rbx
+  int v21; // eax
+  unsigned int v22; // eax
+  int v23; // ecx
+  __int64 v24; // r10
+  int v25; // r11d
+  unsigned __int64 v26; // kr08_8
+  __int64 v27; // rdx
+  unsigned __int64 v28; // rbx
+  __int64 v29; // rdi
+  __int64 v30; // rax
+  unsigned int v31; // eax
+  int v32; // r15d
+  unsigned int v33; // ecx
+  int v34; // eax
+  unsigned int v35; // edx
+  int v36; // ecx
+  unsigned int v38; // ebx
+  int v39; // edi
+  int v40; // eax
+  unsigned int v41; // ebx
+  int v42; // edi
+  __int16 v43[36]; // [rsp+30h] [rbp-48h] BYREF
+  int v44; // [rsp+80h] [rbp+8h] BYREF
+  int v45; // [rsp+88h] [rbp+10h]
+
+  v45 = a2;
+  v10 = (char *)FsbAllocate(*(_QWORD *)(*(_QWORD *)(a1 + 120) + 18064LL));
+  v13 = v10;
+  if ( v10 )
+  {
+    memset(v10, 0, 0xF0uLL);
+    *((_DWORD *)v13 + 36) = 1;
+    _InterlockedAdd((volatile signed __int32 *)v13 + 36, 1u);
+    v14 = MEMORY[0xFFFFF78000000008];
+    *((_DWORD *)v13 + 35) = 1634758729;
+    *(_QWORD *)v13 = a4;
+    v15 = (v14 / 0x2710 * (unsigned __int128)0x624DD2F1A9FBE77uLL) >> 64;
+    LOWORD(v44) = 0;
+    *((_QWORD *)v13 + 2) = v13 + 240;
+    v43[0] = 0;
+    v16 = IpRssUseLocalHashContext == 0;
+    *((_DWORD *)v13 + 37) = (v15 + ((v14 / 0x2710 - v15) >> 1)) >> 8;
+    v17 = **(_QWORD **)(a4 + 16);
+    v18 = *(unsigned __int16 *)(*(_QWORD *)(a1 + 120) + 28LL);
+    if ( v16 )
+    {
+      v19 = (*(__int64 (__fastcall **)(__int64, __int64, const void *, _QWORD, _WORD))IpRssHash)(v18, v17, a3, 0LL, 0);
+    }
+    else
+    {
+      v38 = 16;
+      if ( (_WORD)v18 == 2 )
+        v38 = 4;
+      v39 = RtlComputeToeplitzHash(&IpRssToeplitzHashContext, v17, v38, v38);
+      v40 = RtlComputeToeplitzHash(&IpRssToeplitzHashContext, a3, v38, 0LL);
+      v41 = 2 * v38;
+      v42 = RtlComputeToeplitzHash(&IpRssToeplitzHashContext, &v44, 2LL, v41) ^ v40 ^ v39;
+      v19 = v42 ^ RtlComputeToeplitzHash(&IpRssToeplitzHashContext, v43, 2LL, v41 + 2);
+    }
+    *((_DWORD *)v13 + 3) = v19;
+    memmove(*((void **)v13 + 2), a3, *(unsigned __int16 *)(*(_QWORD *)(*(_QWORD *)(a1 + 120) + 16LL) + 6LL));
+    v20 = *(_DWORD **)(a4 + 8);
+    v21 = (*(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)(*(_QWORD *)v20 + 120LL) + 168LL))(*((_QWORD *)v13 + 2));
+    v22 = v44 & 0xFFFFFFF | (v21 << 28);
+    if ( v22 >> 28 <= 1 )
+    {
+      v23 = v20[2];
+    }
+    else if ( v22 >> 28 < 0xE )
+    {
+      v23 = v20[(v22 >> 28) + 190] & 0xFFFFFFF;
+    }
+    else
+    {
+      v23 = **(_DWORD **)v20;
+    }
+    *((_DWORD *)v13 + 2) = v22 ^ (v22 ^ v23) & 0xFFFFFFF;
+    InitializeSListHead((PSLIST_HEADER)v13 + 3);
+    InitializeSListHead((PSLIST_HEADER)v13 + 4);
+    v24 = a5;
+    v25 = 1701736521;
+    *((_DWORD *)v13 + 10) = v45;
+    v26 = MEMORY[0xFFFFF78000000008];
+    *((_QWORD *)v13 + 29) = v24;
+    v27 = (v26 / 0x2710 * (unsigned __int128)0x624DD2F1A9FBE77uLL) >> 64;
+    v28 = (v27 + ((v26 / 0x2710 - v27) >> 1)) >> 8;
+    *((_DWORD *)v13 + 38) = v28 - 2;
+    if ( *(_DWORD *)v24 == 1634496585 )
+    {
+      CarAcquireCacheAwareReference(*(_QWORD *)(v24 + 32), 1LL);
+    }
+    else if ( *(_DWORD *)v24 == 1701736521 )
+    {
+      _InterlockedAdd((volatile signed __int32 *)(v24 + 4), 1u);
+    }
+    if ( *(_DWORD *)v24 == v25 )
+      *((_DWORD *)v13 + 39) = *(_DWORD *)(*(_QWORD *)(v24 + 16) + 84LL);
+    else
+      *((_DWORD *)v13 + 39) = 1500;
+    *((_DWORD *)v13 + 6) = a7;
+    *((_DWORD *)v13 + 8) = v28 - 1;
+    *((_DWORD *)v13 + 40) = 0;
+    *((_DWORD *)v13 + 7) = 1;
+    KeInitializeSpinLock((PKSPIN_LOCK)v13 + 24);
+    KeInitializeSpinLock((PKSPIN_LOCK)v13 + 21);
+    v13[136] = 1;
+    IppPathGenerateFragmentIdBase(v13, a1);
+    v29 = a6;
+    if ( a6 )
+      _InterlockedAdd((volatile signed __int32 *)(a6 + 32), 1u);
+    v30 = *((_QWORD *)v13 + 28);
+    if ( v30 )
+    {
+      _InterlockedDecrement((volatile signed __int32 *)(v30 + 116));
+      IppDereferenceRoute(*((_QWORD *)v13 + 28));
+    }
+    *((_QWORD *)v13 + 28) = v29;
+    if ( v29 )
+      _InterlockedAdd((volatile signed __int32 *)(v29 + 116), 1u);
+    v31 = RtlCompute37Hash(
+            (unsigned int)g_37HashSeed,
+            *((_QWORD *)v13 + 2),
+            *(unsigned __int16 *)(*(_QWORD *)(*(_QWORD *)(a1 + 120) + 16LL) + 6LL));
+    RtlInsertEntryHashTable(
+      (PRTL_DYNAMIC_HASH_TABLE)(a1 + 1168),
+      (PRTL_DYNAMIC_HASH_TABLE_ENTRY)(v13 + 112),
+      v31 | 0x80000000LL,
+      0LL);
+    v32 = 8;
+    if ( *(_DWORD *)(a1 + 1188) > (unsigned int)(4 * *(_DWORD *)(a1 + 1192)) )
+    {
+      do
+      {
+        if ( !RtlExpandHashTable((PRTL_DYNAMIC_HASH_TABLE)(a1 + 1168)) )
+          break;
+        --v32;
+        if ( *(_DWORD *)(a1 + 1188) <= (unsigned int)(4 * *(_DWORD *)(a1 + 1192)) )
+          break;
+      }
+      while ( v32 );
+    }
+    if ( *(_DWORD *)(a1 + 1100) == (_DWORD)v28 )
+    {
+      ++*(_DWORD *)(a1 + 1104);
+    }
+    else
+    {
+      *(_DWORD *)(a1 + 1104) = 1;
+      *(_DWORD *)(a1 + 1100) = v28;
+    }
+    v33 = *(_DWORD *)(a1 + 1188);
+    if ( *(_DWORD *)(a1 + 1104) >= 0x1388u )
+      *(_DWORD *)(a1 + 1120) |= 1u;
+    if ( v33 >= IppMaxPaths || (*(_DWORD *)(a1 + 1120) & 1) != 0 )
+      v34 = 2;
+    else
+      v34 = v33 >= IppPathSetGcThreshold;
+    if ( *(_DWORD *)(a1 + 1196) || v34 == 2 )
+    {
+      v35 = v28 + 1;
+      if ( (_DWORD)v28 == -1 )
+        v35 = 1;
+    }
+    else if ( v34 == 1 )
+    {
+      v35 = v28 + 120;
+      if ( (_DWORD)v28 == -120 )
+        v35 = 1;
+    }
+    else
+    {
+      v35 = 0;
+    }
+    v36 = *(_DWORD *)(a1 + 1088);
+    if ( v35 && (!v36 || (int)(v35 - v36) < 0) )
+    {
+      *(_DWORD *)(a1 + 1088) = v35;
+      IppTimerUpdateNextExpirationTick(v28, v35);
+    }
+    return v13;
+  }
+  else
+  {
+    if ( dword_1C01C00E4 == 1 && (Microsoft_Windows_TCPIPEnableBits & 0x8000000) != 0 )
+      Template_z(v11, &TCPIP_MEMORY_FAILURES, v12, L"path (IPNG)");
+    return 0LL;
+  }
+}

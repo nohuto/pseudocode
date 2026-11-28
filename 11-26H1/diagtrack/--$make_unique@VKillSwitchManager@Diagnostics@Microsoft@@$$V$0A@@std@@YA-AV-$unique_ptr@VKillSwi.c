@@ -1,0 +1,32 @@
+/*
+ * XREFs of ??$make_unique@VKillSwitchManager@Diagnostics@Microsoft@@$$V$0A@@std@@YA?AV?$unique_ptr@VKillSwitchManager@Diagnostics@Microsoft@@U?$default_delete@VKillSwitchManager@Diagnostics@Microsoft@@@std@@@0@XZ @ 0x1801EDFCC
+ * Callers:
+ *     ?InitializeHost@LifetimeManager@Diagnostics@Microsoft@@QEAAXXZ @ 0x180247478 (-InitializeHost@LifetimeManager@Diagnostics@Microsoft@@QEAAXXZ.c)
+ *     ?InitializeInProc@LifetimeManager@Diagnostics@Microsoft@@QEAAXAEBUInProcInitConfig@123@@Z @ 0x18024A3D8 (-InitializeInProc@LifetimeManager@Diagnostics@Microsoft@@QEAAXAEBUInProcInitConfig@123@@Z.c)
+ * Callees:
+ *     ??$_Get_size_of_n@$0FA@@std@@YA_K_K@Z @ 0x180023418 (--$_Get_size_of_n@$0FA@@std@@YA_K_K@Z.c)
+ *     ??$_Allocate@$0BA@U_Default_allocate_traits@std@@@std@@YAPEAX_K@Z @ 0x1801CEFC4 (--$_Allocate@$0BA@U_Default_allocate_traits@std@@@std@@YAPEAX_K@Z.c)
+ *     ??2@YAPEAX_K@Z @ 0x1801FE4D4 (--2@YAPEAX_K@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+_QWORD *__fastcall std::make_unique<Microsoft::Diagnostics::KillSwitchManager,,0>(_QWORD *a1)
+{
+  unsigned __int64 size_of; // rax
+  _QWORD *v3; // rax
+  _QWORD *v5; // [rsp+40h] [rbp+8h]
+
+  v5 = operator new(0x10uLL);
+  *(_OWORD *)v5 = 0LL;
+  *v5 = 0LL;
+  v5[1] = 0LL;
+  size_of = std::_Get_size_of_n<80>(1uLL);
+  v3 = std::_Allocate<16,std::_Default_allocate_traits>(size_of);
+  *v3 = v3;
+  v3[1] = v3;
+  v3[2] = v3;
+  *((_WORD *)v3 + 12) = 257;
+  *v5 = v3;
+  *a1 = v5;
+  return a1;
+}

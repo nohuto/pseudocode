@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?WLGeneric_DifferentCredsAreRequiredReminder_Enter@@YAXPEAU_StateMachineCallContext@@@Z @ 0x14008EC00
+ * Callers:
+ *     <none>
+ * Callees:
+ *     WPP_SF_l @ 0x14001604C (WPP_SF_l.c)
+ *     WPP_SF_ @ 0x14001B790 (WPP_SF_.c)
+ *     ?WlRemindersDisplay@@YAKW4WlReminderType@@PEAX1H@Z @ 0x1400925F0 (-WlRemindersDisplay@@YAKW4WlReminderType@@PEAX1H@Z.c)
+ *     ?IsSmartCardLogon@CUser@@QEAAHXZ @ 0x14009C73C (-IsSmartCardLogon@CUser@@QEAAHXZ.c)
+ */
+
+void __fastcall WLGeneric_DifferentCredsAreRequiredReminder_Enter(struct _StateMachineCallContext *a1)
+{
+  __int64 v1; // rdi
+  unsigned int v2; // ebx
+  __int64 v3; // r9
+
+  v1 = *((_QWORD *)a1 + 1);
+  v2 = *((_DWORD *)a1 + 12);
+  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
+    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
+    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  {
+    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 270LL, (__int64)&WPP_35d8a26df2733280af40fbd5fbc99f6b_Traceguids);
+  }
+  if ( v2 == 8 && (unsigned int)CUser::IsSmartCardLogon(*(CUser **)(v1 + 32)) == 1 )
+  {
+    if ( (CUser **)v3 != &WPP_GLOBAL_Control && (*(_DWORD *)(v3 + 28) & 0x1000) != 0 && *(_BYTE *)(v3 + 25) >= 2u )
+      WPP_SF_(*(_QWORD *)(v3 + 16), 272LL, (__int64)&WPP_35d8a26df2733280af40fbd5fbc99f6b_Traceguids);
+  }
+  else if ( (unsigned int)WlRemindersDisplay(v2, 0LL, 0LL, 0LL)
+         && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
+         && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x1000) != 0
+         && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  {
+    WPP_SF_l(*((_QWORD *)WPP_GLOBAL_Control + 2), 271LL, (__int64)&WPP_35d8a26df2733280af40fbd5fbc99f6b_Traceguids);
+  }
+}

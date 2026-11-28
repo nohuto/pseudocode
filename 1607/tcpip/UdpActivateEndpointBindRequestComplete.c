@@ -1,0 +1,47 @@
+/*
+ * XREFs of UdpActivateEndpointBindRequestComplete @ 0x1C00ADD70
+ * Callers:
+ *     UdpActivateEndpoint @ 0x1C0136160 (UdpActivateEndpoint.c)
+ * Callees:
+ *     RtlAcquireWriteLock @ 0x1C000345C (RtlAcquireWriteLock.c)
+ *     UdpCloseEndpoint @ 0x1C0009968 (UdpCloseEndpoint.c)
+ *     UdpDereferenceEndpoint @ 0x1C00ACB30 (UdpDereferenceEndpoint.c)
+ *     _guard_dispatch_icall_nop @ 0x1C00C5D10 (_guard_dispatch_icall_nop.c)
+ */
+
+void __fastcall UdpActivateEndpointBindRequestComplete(__int64 a1, __int64 a2, __int64 a3)
+{
+  __int64 v3; // rdi
+  unsigned int v5; // esi
+  struct _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-28h] BYREF
+
+  v3 = *(_QWORD *)(a1 + 8);
+  v5 = a2;
+  if ( (int)a2 < 0 )
+  {
+    (*(void (__fastcall **)(_QWORD, __int64, _QWORD, _QWORD))(a1 + 16))(*(_QWORD *)(a1 + 24), a2, 0LL, 0LL);
+    UdpCloseEndpoint(v3, 0LL);
+  }
+  else
+  {
+    RtlAcquireWriteLock(v3, &LockHandle);
+    *(_DWORD *)(v3 + 20) |= 4u;
+    *(_QWORD *)(v3 + 144) = *(_QWORD *)(a1 + 32);
+    *(_QWORD *)(v3 + 152) = *(_QWORD *)(a1 + 40);
+    KeReleaseInStackQueuedSpinLock(&LockHandle);
+    _InterlockedIncrement((volatile signed __int32 *)(32LL * HIDWORD(KeGetPcr()[1].LockArray)
+                                                    + *(_QWORD *)(*(_QWORD *)(v3 + 104) + 128LL)
+                                                    + 24));
+    (*(void (__fastcall **)(_QWORD, _QWORD, __int64, __int64 (__fastcall **)()))(a1 + 16))(
+      *(_QWORD *)(a1 + 24),
+      v5,
+      v3,
+      UdpTlProviderMessageDispatch);
+    RtlAcquireWriteLock(v3, &LockHandle);
+    *(_DWORD *)(v3 + 20) |= 8u;
+    KeReleaseInStackQueuedSpinLock(&LockHandle);
+  }
+  UdpDereferenceEndpoint(*(_QWORD *)(a1 + 8));
+  if ( a3 != -1 )
+    FsbFree(a1);
+}

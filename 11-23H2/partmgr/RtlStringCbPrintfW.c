@@ -1,11 +1,11 @@
 /*
- * XREFs of RtlStringCbPrintfW @ 0x1C0007B40
+ * XREFs of RtlStringCbPrintfW @ 0x1C0007B90
  * Callers:
- *     ?PmBuildInstanceId@@YAJPEAU_DEVICE_EXTENSION@@PEAU_PARTITION_EXTENSION@@@Z @ 0x1C001FAA4 (-PmBuildInstanceId@@YAJPEAU_DEVICE_EXTENSION@@PEAU_PARTITION_EXTENSION@@@Z.c)
- *     ?PmConstructDeviceLocationDefault@@YAJPEAU_DEVICE_EXTENSION@@@Z @ 0x1C001FBE4 (-PmConstructDeviceLocationDefault@@YAJPEAU_DEVICE_EXTENSION@@@Z.c)
- *     ?PmLogError@@YAXPEAU_DEVICE_EXTENSION@@0J@Z @ 0x1C0027074 (-PmLogError@@YAXPEAU_DEVICE_EXTENSION@@0J@Z.c)
+ *     ?PmBuildInstanceId@@YAJPEAU_DEVICE_EXTENSION@@PEAU_PARTITION_EXTENSION@@@Z @ 0x1C0020F24 (-PmBuildInstanceId@@YAJPEAU_DEVICE_EXTENSION@@PEAU_PARTITION_EXTENSION@@@Z.c)
+ *     ?PmConstructDeviceLocationDefault@@YAJPEAU_DEVICE_EXTENSION@@@Z @ 0x1C0021064 (-PmConstructDeviceLocationDefault@@YAJPEAU_DEVICE_EXTENSION@@@Z.c)
+ *     ?PmLogError@@YAXPEAU_DEVICE_EXTENSION@@0J@Z @ 0x1C00285AC (-PmLogError@@YAXPEAU_DEVICE_EXTENSION@@0J@Z.c)
  * Callees:
- *     RtlStringVPrintfWorkerW @ 0x1C0004188 (RtlStringVPrintfWorkerW.c)
+ *     RtlStringVPrintfWorkerW @ 0x1C00041D8 (RtlStringVPrintfWorkerW.c)
  */
 
 NTSTATUS RtlStringCbPrintfW(NTSTRSAFE_PWSTR pszDest, size_t cbDest, NTSTRSAFE_PCWSTR pszFormat, ...)

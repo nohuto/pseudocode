@@ -1,0 +1,66 @@
+/*
+ * XREFs of SHRegGetUSValueA @ 0x1800561F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     SHRegOpenUSKeyA @ 0x1800562E0 (SHRegOpenUSKeyA.c)
+ *     SHRegCloseUSKey @ 0x1800565E0 (SHRegCloseUSKey.c)
+ *     SHRegQueryUSValueA @ 0x1800753A0 (SHRegQueryUSValueA.c)
+ */
+
+LSTATUS __stdcall SHRegGetUSValueA(
+        LPCSTR pszSubKey,
+        LPCSTR pszValue,
+        DWORD *pdwType,
+        void *pvData,
+        DWORD *pcbData,
+        BOOL fIgnoreHKCU,
+        void *pvDefaultData,
+        DWORD dwDefaultDataSize)
+{
+  DWORD *v8; // rsi
+  DWORD v11; // r15d
+  DWORD v12; // r14d
+  LSTATUS v13; // eax
+  size_t v14; // rdi
+  LSTATUS USValueA; // ebp
+  void *v16; // r13
+
+  v8 = pcbData;
+  if ( pcbData )
+    v11 = *pcbData;
+  else
+    v11 = 0;
+  if ( pdwType )
+    v12 = *pdwType;
+  else
+    v12 = 0;
+  v13 = SHRegOpenUSKeyA(pszSubKey, 1u, 0LL, (PHUSKEY)&pcbData, fIgnoreHKCU);
+  v14 = dwDefaultDataSize;
+  USValueA = v13;
+  v16 = pvDefaultData;
+  if ( v13
+    || (USValueA = SHRegQueryUSValueA(
+                     pcbData,
+                     pszValue,
+                     pdwType,
+                     pvData,
+                     v8,
+                     fIgnoreHKCU,
+                     pvDefaultData,
+                     dwDefaultDataSize),
+        SHRegCloseUSKey(pcbData),
+        USValueA) )
+  {
+    if ( v16 && (_DWORD)v14 && pvData && v11 >= (unsigned int)v14 )
+    {
+      memmove(pvData, v16, v14);
+      if ( v8 )
+        *v8 = v14;
+      if ( pdwType )
+        *pdwType = v12;
+      return 0;
+    }
+  }
+  return USValueA;
+}

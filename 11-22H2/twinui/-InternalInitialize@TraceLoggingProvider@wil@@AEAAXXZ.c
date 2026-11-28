@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?InternalInitialize@TraceLoggingProvider@wil@@AEAAXXZ @ 0x1801479E4
+ * Callers:
+ *     ??1Completer@?$static_lazy@VNearbyShareUXTraceLogging@@@details@wil@@QEAA@XZ @ 0x1800B0F60 (--1Completer@-$static_lazy@VNearbyShareUXTraceLogging@@@details@wil@@QEAA@XZ.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall wil::TraceLoggingProvider::InternalInitialize(wil::TraceLoggingProvider *this)
+{
+  __int64 v1; // rax
+
+  v1 = *(_QWORD *)this;
+  *((_DWORD *)this + 5) = 1;
+  (*(void (**)(void))(v1 + 8))();
+}

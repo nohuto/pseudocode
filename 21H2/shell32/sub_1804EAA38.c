@@ -1,0 +1,31 @@
+/*
+ * XREFs of sub_1804EAA38 @ 0x1804EAA38
+ * Callers:
+ *     sub_1804EB140 @ 0x1804EB140 (sub_1804EB140.c)
+ * Callees:
+ *     sub_1800056F0 @ 0x1800056F0 (sub_1800056F0.c)
+ *     __security_check_cookie @ 0x180114150 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180153CB0 (_guard_dispatch_icall_nop.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall sub_1804EAA38(__int64 a1, __int64 a2, __int64 a3)
+{
+  HRESULT v5; // ebx
+  LPVOID v7; // [rsp+30h] [rbp-18h] BYREF
+
+  v7 = 0LL;
+  v5 = CoCreateInstance(&stru_18062EAF8, 0LL, 3u, &stru_180618C18, &v7);
+  if ( v5 >= 0 )
+  {
+    v5 = (*(__int64 (__fastcall **)(LPVOID, _QWORD, _QWORD, _QWORD))(*(_QWORD *)v7 + 24LL))(
+           v7,
+           *(_QWORD *)(a1 + 40),
+           0LL,
+           0LL);
+    if ( v5 >= 0 )
+      v5 = (**(__int64 (__fastcall ***)(LPVOID, const IID *, __int64))v7)(v7, &stru_180631D48, a3);
+  }
+  sub_1800056F0((__int64 *)&v7);
+  return (unsigned int)v5;
+}

@@ -1,0 +1,22 @@
+/*
+ * XREFs of ??1CSnapRTask@@MEAA@XZ @ 0x1804D23E4
+ * Callers:
+ *     ??_GCSnapRTask@@MEAAPEAXI@Z @ 0x1804D2520 (--_GCSnapRTask@@MEAAPEAXI@Z.c)
+ * Callees:
+ *     ?Release@CUADBLog@@QEAAKXZ @ 0x18009A0C4 (-Release@CUADBLog@@QEAAKXZ.c)
+ */
+
+void __fastcall CSnapRTask::~CSnapRTask(CSnapRTask *this)
+{
+  CUADBLog *v2; // rcx
+
+  *(_QWORD *)this = &CSnapRTask::`vftable'{for `IRunnableTask'};
+  *((_QWORD *)this + 1) = &CTaskEnumHKCR::`vftable'{for `IServiceProvider'};
+  *((_QWORD *)this + 2) = &CSaveDiskCacheTask::`vftable'{for `IQueryContinue'};
+  *((_QWORD *)this + 3) = &CSnapRTask::`vftable'{for `IObjectWithCancelEvent'};
+  *((_QWORD *)this + 4) = &CFrameTask::`vftable'{for `ITestRunnableTask'};
+  v2 = (CUADBLog *)*((_QWORD *)this + 9);
+  if ( v2 )
+    CUADBLog::Release(v2);
+  CRunnableTask::~CRunnableTask(this);
+}

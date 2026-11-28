@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?_UpdateProgressThemeState@COperationStatusTileRateChart@@AEAAXXZ @ 0x18036DE2C
+ * Callers:
+ *     ?OnDPIChanged@COperationStatusTileRateChart@@QEAAXXZ @ 0x18035EA14 (-OnDPIChanged@COperationStatusTileRateChart@@QEAAXXZ.c)
+ *     ?ThemeChange@COperationStatusTileRateChart@@QEAAXXZ @ 0x180362508 (-ThemeChange@COperationStatusTileRateChart@@QEAAXXZ.c)
+ *     ?_CreateOverlay@COperationStatusTileRateChart@@AEAA_NPEAUHWND__@@@Z @ 0x18036438C (-_CreateOverlay@COperationStatusTileRateChart@@AEAA_NPEAUHWND__@@@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall COperationStatusTileRateChart::_UpdateProgressThemeState(COperationStatusTileRateChart *this)
+{
+  void *v2; // rcx
+  HTHEME v3; // rax
+
+  v2 = (void *)*((_QWORD *)this + 184);
+  if ( v2 )
+  {
+    CloseThemeData(v2);
+    *((_QWORD *)this + 184) = 0LL;
+  }
+  v3 = OpenThemeData(*((HWND *)this + 182), L"PROGRESS");
+  *((_QWORD *)this + 184) = v3;
+  *((_BYTE *)this + 1480) = v3 != 0LL;
+}

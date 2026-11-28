@@ -1,0 +1,17 @@
+/*
+ * XREFs of ?SetAnchorHWND@CProjectionContext@@UEAAXPEAUHWND__@@@Z @ 0x1802C6740
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1CAutoSRWExclusiveLock@@QEAA@XZ @ 0x18006FDC4 (--1CAutoSRWExclusiveLock@@QEAA@XZ.c)
+ *     ??0CAutoSRWExclusiveLock@@QEAA@AEAVCSRWLock@@@Z @ 0x1800CDE40 (--0CAutoSRWExclusiveLock@@QEAA@AEAVCSRWLock@@@Z.c)
+ */
+
+void __fastcall CProjectionContext::SetAnchorHWND(RTL_SRWLOCK *this, HWND a2)
+{
+  RTL_SRWLOCK *v4; // [rsp+30h] [rbp+8h] BYREF
+
+  CAutoSRWExclusiveLock::CAutoSRWExclusiveLock((CAutoSRWExclusiveLock *)&v4, this + 6);
+  this[8].Ptr = a2;
+  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v4);
+}

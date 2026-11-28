@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?Release@CEditElement@@UEAAKXZ @ 0x1800D6B40
+ * Callers:
+ *     ?Release@CEditElement@@W7EAAKXZ @ 0x18011AFB0 (-Release@CEditElement@@W7EAAKXZ.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CEditElement::Release(CEditElement *this)
+{
+  return (unsigned int)_InterlockedDecrement((volatile signed __int32 *)this + 4);
+}

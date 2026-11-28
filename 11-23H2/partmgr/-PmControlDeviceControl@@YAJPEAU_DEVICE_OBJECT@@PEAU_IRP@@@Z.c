@@ -1,26 +1,26 @@
 /*
- * XREFs of ?PmControlDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C000E8A0
+ * XREFs of ?PmControlDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C000F430
  * Callers:
  *     <none>
  * Callees:
- *     PmIoctlGetSanSettings @ 0x1C0025B14 (PmIoctlGetSanSettings.c)
- *     PmIoctlSetSanSettings @ 0x1C002619C (PmIoctlSetSanSettings.c)
+ *     PmIoctlGetSanSettings @ 0x1C0027038 (PmIoctlGetSanSettings.c)
+ *     PmIoctlSetSanSettings @ 0x1C00276C0 (PmIoctlSetSanSettings.c)
  */
 
 __int64 __fastcall PmControlDeviceControl(struct _DEVICE_OBJECT *a1, struct _IRP *a2)
 {
-  DWORD LowPart; // edx
+  int v3; // edx
   unsigned int v4; // edi
   unsigned int SanSettings; // eax
 
-  a2->IoStatus.Information = 0LL;
-  LowPart = a2->Tail.Overlay.CurrentStackLocation->Parameters.Read.ByteOffset.LowPart;
-  if ( LowPart == 475648 )
+  *((_QWORD *)a2 + 7) = 0LL;
+  v3 = *(_DWORD *)(*((_QWORD *)a2 + 23) + 24LL);
+  if ( v3 == 475648 )
   {
     SanSettings = PmIoctlGetSanSettings(a1, a2);
     goto LABEL_6;
   }
-  if ( LowPart == 508420 )
+  if ( v3 == 508420 )
   {
     SanSettings = PmIoctlSetSanSettings(a1, a2);
 LABEL_6:
@@ -29,7 +29,7 @@ LABEL_6:
   }
   v4 = -1073741808;
 LABEL_7:
-  a2->IoStatus.Status = v4;
+  *((_DWORD *)a2 + 12) = v4;
   IofCompleteRequest(a2, 0);
   return v4;
 }

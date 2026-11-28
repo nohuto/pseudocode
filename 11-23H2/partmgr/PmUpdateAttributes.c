@@ -1,11 +1,11 @@
 /*
- * XREFs of PmUpdateAttributes @ 0x1C001CAC8
+ * XREFs of PmUpdateAttributes @ 0x1C001DEB8
  * Callers:
- *     ?PmUpdateLayoutEx@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@E@Z @ 0x1C0002D88 (-PmUpdateLayoutEx@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@E@Z.c)
+ *     ?PmUpdateLayoutEx@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@E@Z @ 0x1C0002DB8 (-PmUpdateLayoutEx@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@E@Z.c)
  * Callees:
- *     PmGetSnapshotData @ 0x1C0003EE0 (PmGetSnapshotData.c)
- *     PmSetDiskAttributes @ 0x1C0009178 (PmSetDiskAttributes.c)
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
+ *     PmGetSnapshotData @ 0x1C0003F10 (PmGetSnapshotData.c)
+ *     PmSetDiskAttributes @ 0x1C00091C8 (PmSetDiskAttributes.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
  */
 
 __int64 __fastcall PmUpdateAttributes(__int64 a1, struct _DRIVE_LAYOUT_INFORMATION_EX *a2)

@@ -1,0 +1,17 @@
+/*
+ * XREFs of ?IsDirty@CImageData@@UEAAJXZ @ 0x1803BE190
+ * Callers:
+ *     ?IsDirty@CImageData@@W7EAAJXZ @ 0x180171B30 (-IsDirty@CImageData@@W7EAAJXZ.c)
+ * Callees:
+ *     <none>
+ */
+
+_BOOL8 __fastcall CImageData::IsDirty(CImageData *this)
+{
+  _BOOL8 result; // rax
+
+  result = 0LL;
+  if ( !*((_DWORD *)this + 28) )
+    return *((_QWORD *)this + 13) == 0LL;
+  return result;
+}

@@ -1,0 +1,32 @@
+/*
+ * XREFs of ?SetToolbar@CMenuBand@@UEAAJPEAUHWND__@@K@Z @ 0x180556F30
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??2@YAPEAX_K@Z @ 0x18007BB10 (--2@YAPEAX_K@Z.c)
+ *     ?SetMenuToolbar@CMenuBand@@UEAAJPEAUIUnknown@@K@Z @ 0x180556B10 (-SetMenuToolbar@CMenuBand@@UEAAJPEAUIUnknown@@K@Z.c)
+ */
+
+__int64 __fastcall CMenuBand::SetToolbar(CMenuBand *this, struct IUnknownVtbl *a2, int a3)
+{
+  unsigned int v6; // ebx
+  struct IUnknown *v7; // rax
+
+  v6 = -2147024882;
+  v7 = (struct IUnknown *)operator new(0x90uLL);
+  if ( v7 )
+  {
+    LODWORD(v7[15].lpVtbl) |= 0x2000u;
+    LODWORD(v7[7].lpVtbl) = -1;
+    HIDWORD(v7[7].lpVtbl) = -1;
+    HIDWORD(v7[9].lpVtbl) = -1;
+    v7->lpVtbl = (struct IUnknownVtbl *)&CToolbarMenu::`vftable'{for `IWinEventHandler'};
+    v7[1].lpVtbl = (struct IUnknownVtbl *)&CToolbarMenu::`vftable'{for `IObjectWithSite'};
+    v7[5].lpVtbl = 0LL;
+    v7[3].lpVtbl = 0LL;
+    LODWORD(v7[6].lpVtbl) = 0;
+    v7[16].lpVtbl = a2;
+    return (unsigned int)CMenuBand::SetMenuToolbar(this, v7, a3);
+  }
+  return v6;
+}

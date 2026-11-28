@@ -1,0 +1,42 @@
+/*
+ * XREFs of ?_CalculateTileToWindowAdjustment@COperationStatusService@@AEAA?AUtagSIZE@@XZ @ 0x180058808
+ * Callers:
+ *     ?_OnGetMinMaxInfo@COperationStatusService@@AEAAXPEAUtagMINMAXINFO@@@Z @ 0x180058748 (-_OnGetMinMaxInfo@COperationStatusService@@AEAAXPEAUtagMINMAXINFO@@@Z.c)
+ *     ?_OnTileSizeChange@COperationStatusService@@AEAAXXZ @ 0x180058D34 (-_OnTileSizeChange@COperationStatusService@@AEAAXXZ.c)
+ * Callees:
+ *     ?SHComputeDPI@@YAXPEAUHWND__@@PEAH1@Z @ 0x180058988 (-SHComputeDPI@@YAXPEAUHWND__@@PEAH1@Z.c)
+ *     __security_check_cookie @ 0x180232D10 (__security_check_cookie.c)
+ */
+
+struct tagSIZE __fastcall COperationStatusService::_CalculateTileToWindowAdjustment(
+        DirectUI::Element **this,
+        struct tagSIZE a2)
+{
+  HWND HWND; // rdi
+  LONG WindowLongW; // ebx
+  LONG v6; // eax
+  DirectUI::Element *v7; // rbx
+  unsigned __int16 v8; // ax
+  DirectUI::Element *Descendent; // rax
+  LONG cy; // ecx
+  struct tagSIZE result; // rax
+  UINT dpi; // [rsp+30h] [rbp-38h] BYREF
+  tagRECT Rect; // [rsp+38h] [rbp-30h] BYREF
+
+  dpi = 0;
+  **(_QWORD **)&a2 = 0LL;
+  HWND = DirectUI::NativeHWNDHost::GetHWND((DirectUI::NativeHWNDHost *)this);
+  SHComputeDPI(HWND, (int *)&dpi, 0LL);
+  Rect = 0LL;
+  WindowLongW = GetWindowLongW(HWND, -20);
+  v6 = GetWindowLongW(HWND, -16);
+  AdjustWindowRectExForDpi(&Rect, v6, 0, WindowLongW, dpi);
+  v7 = this[29];
+  v8 = StrToID(L"eltFooterArea");
+  Descendent = DirectUI::Element::FindDescendent(v7, v8);
+  cy = DirectUI::Element::GetDesiredSize(Descendent)->cy;
+  result = a2;
+  *(_DWORD *)(*(_QWORD *)&a2 + 4LL) = Rect.bottom + cy - Rect.top;
+  *(_DWORD *)a2.cx = Rect.right - Rect.left;
+  return result;
+}

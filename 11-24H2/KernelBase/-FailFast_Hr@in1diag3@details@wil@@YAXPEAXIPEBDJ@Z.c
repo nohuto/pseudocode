@@ -1,0 +1,101 @@
+/*
+ * XREFs of ?FailFast_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18012361C
+ * Callers:
+ *     ?EnumeratePackageAliases@@YAJ_NIIIPEAXAEAI2@Z @ 0x180029E88 (-EnumeratePackageAliases@@YAJ_NIIIPEAXAEAI2@Z.c)
+ *     ?GetPackageAliases@@YAJIPEAIPEAX0@Z @ 0x18002A118 (-GetPackageAliases@@YAJIPEAIPEAX0@Z.c)
+ *     ?RtlAllocateFastFailOnErr@details_abi@tip2@@YAPEAX_K@Z @ 0x1800829BC (-RtlAllocateFastFailOnErr@details_abi@tip2@@YAPEAX_K@Z.c)
+ *     ?OpenTestKey@TipRegistryStorage@details@tip2@@AEAA?AVkey_cache@123@IU_GUID@@W4OpenMode@123@@Z @ 0x180087630 (-OpenTestKey@TipRegistryStorage@details@tip2@@AEAA-AVkey_cache@123@IU_GUID@@W4OpenMode@123@@Z.c)
+ *     WriteStateAtomValue @ 0x1800A48B0 (WriteStateAtomValue.c)
+ *     DeleteStateAtomValue @ 0x1800A4990 (DeleteStateAtomValue.c)
+ *     ReadStateContainerValue @ 0x1800A4AE0 (ReadStateContainerValue.c)
+ *     ?AddPackageNameAliases@ProcessPackageGraphEntry@ARI@@QEAAJIPEAPEBG@Z @ 0x1800A5C90 (-AddPackageNameAliases@ProcessPackageGraphEntry@ARI@@QEAAJIPEAPEBG@Z.c)
+ *     WriteStateContainerValue @ 0x1800AEC10 (WriteStateContainerValue.c)
+ *     ?duplicate_tson_string@tson@@YAJAEAV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEADP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEADPEAD$0A@$$T@details@wil@@@details@wil@@@wil@@PEBD@Z @ 0x1800DF55C (-duplicate_tson_string@tson@@YAJAEAV-$unique_any_t@V-$unique_storage@U-$resource_policy@PEADP6AX.c)
+ *     CloseStateContainer @ 0x1800E6E50 (CloseStateContainer.c)
+ *     QueryStateContainerCreatedNew @ 0x1800ED550 (QueryStateContainerCreatedNew.c)
+ *     DuplicateStateContainerHandle @ 0x1800F1630 (DuplicateStateContainerHandle.c)
+ *     CloseState @ 0x1800F4EF0 (CloseState.c)
+ *     OpenStateAtom @ 0x1800F68A0 (OpenStateAtom.c)
+ *     CloseStateAtom @ 0x1800F76B0 (CloseStateAtom.c)
+ *     DeleteStateContainer @ 0x1801017A0 (DeleteStateContainer.c)
+ *     ??$_Emplace_reallocate@AEBI@?$vector@IU?$allocator@I@details_abi@tip2@@@std@@AEAAPEAIQEAIAEBI@Z @ 0x180102158 (--$_Emplace_reallocate@AEBI@-$vector@IU-$allocator@I@details_abi@tip2@@@std@@AEAAPEAIQEAIAEBI@Z.c)
+ *     CreateStateAtom @ 0x180102DE0 (CreateStateAtom.c)
+ *     RegisterStateChangeNotification @ 0x180103CF0 (RegisterStateChangeNotification.c)
+ *     SubscribeStateChangeNotification @ 0x180105E90 (SubscribeStateChangeNotification.c)
+ *     ?Delete@TipRegistryStorage@details@tip2@@QEAAXIU_GUID@@@Z @ 0x180106808 (-Delete@TipRegistryStorage@details@tip2@@QEAAXIU_GUID@@@Z.c)
+ *     ??$_Emplace_reallocate@UTestIdentifier@details@tip2@@@?$vector@UTestIdentifier@details@tip2@@U?$allocator@UTestIdentifier@details@tip2@@@details_abi@3@@std@@AEAAPEAUTestIdentifier@details@tip2@@QEAU234@$$QEAU234@@Z @ 0x18010ABBC (--$_Emplace_reallocate@UTestIdentifier@details@tip2@@@-$vector@UTestIdentifier@details@tip2@@U-$.c)
+ *     UnsubscribeStateChangeNotification @ 0x18010CF60 (UnsubscribeStateChangeNotification.c)
+ *     CloseStateChangeNotification @ 0x18010D940 (CloseStateChangeNotification.c)
+ *     AcquireStateLock @ 0x18010EC50 (AcquireStateLock.c)
+ *     CreateStateLock @ 0x18010ECF0 (CreateStateLock.c)
+ *     CloseStateLock @ 0x1801113D0 (CloseStateLock.c)
+ *     CheckIfStateChangeNotificationExists @ 0x180111EF0 (CheckIfStateChangeNotificationExists.c)
+ *     ReleaseStateLock @ 0x180113650 (ReleaseStateLock.c)
+ *     CreateStateChangeNotification @ 0x180118790 (CreateStateChangeNotification.c)
+ *     CreateStateContainer @ 0x1801188D0 (CreateStateContainer.c)
+ *     CreateStateSubcontainer @ 0x180118A40 (CreateStateSubcontainer.c)
+ *     DeleteStateContainerValue @ 0x180118BB0 (DeleteStateContainerValue.c)
+ *     EnumerateStateAtomValues @ 0x180118CE0 (EnumerateStateAtomValues.c)
+ *     EnumerateStateContainerItems @ 0x180118DA0 (EnumerateStateContainerItems.c)
+ *     GetAppDataFolder @ 0x180118E70 (GetAppDataFolder.c)
+ *     GetHivePath @ 0x180118F30 (GetHivePath.c)
+ *     GetPublisherCacheFolder @ 0x180119000 (GetPublisherCacheFolder.c)
+ *     GetPublisherRootFolder @ 0x1801190D0 (GetPublisherRootFolder.c)
+ *     GetSecureSystemAppDataFolder @ 0x180119190 (GetSecureSystemAppDataFolder.c)
+ *     GetSerializedAtomBytes @ 0x180119250 (GetSerializedAtomBytes.c)
+ *     GetStateFolder @ 0x180119310 (GetStateFolder.c)
+ *     GetStateRootFolder @ 0x1801193E0 (GetStateRootFolder.c)
+ *     GetStateRootFolderBase @ 0x1801194A0 (GetStateRootFolderBase.c)
+ *     GetSystemAppDataFolder @ 0x180119560 (GetSystemAppDataFolder.c)
+ *     GetSystemAppDataKey @ 0x180119620 (GetSystemAppDataKey.c)
+ *     OpenState @ 0x1801196F0 (OpenState.c)
+ *     OpenStateExplicit @ 0x180119810 (OpenStateExplicit.c)
+ *     OpenStateExplicitForUserSid @ 0x180119930 (OpenStateExplicitForUserSid.c)
+ *     OpenStateExplicitForUserSidString @ 0x180119A50 (OpenStateExplicitForUserSidString.c)
+ *     QueryStateAtomValueInfo @ 0x180119B70 (QueryStateAtomValueInfo.c)
+ *     QueryStateContainerItemInfo @ 0x180119C30 (QueryStateContainerItemInfo.c)
+ *     ReadStateAtomValue @ 0x180119CF0 (ReadStateAtomValue.c)
+ *     ?OpenTestCaseKey@TipRegistryStorage@details@tip2@@AEAA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAUHKEY__@@P6AJPEAU1@@Z$1?RegCloseKey@@YAJ0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@wil@@I@Z @ 0x18011C70C (-OpenTestCaseKey@TipRegistryStorage@details@tip2@@AEAA-AV-$unique_any_t@V-$unique_storage@U-$res.c)
+ *     ??0PersistedRegistryKeyPath@details@tip2@@QEAA@PEBG_N@Z @ 0x18011F7B4 (--0PersistedRegistryKeyPath@details@tip2@@QEAA@PEBG_N@Z.c)
+ *     ??$_Reallocate@$0A@@?$vector@IU?$allocator@I@details_abi@tip2@@@std@@AEAAXAEA_K@Z @ 0x18012319C (--$_Reallocate@$0A@@-$vector@IU-$allocator@I@details_abi@tip2@@@std@@AEAAXAEA_K@Z.c)
+ *     ??$_Reallocate@$0A@@?$vector@GU?$allocator@G@details_abi@tip2@@@std@@AEAAXAEA_K@Z @ 0x18012323C (--$_Reallocate@$0A@@-$vector@GU-$allocator@G@details_abi@tip2@@@std@@AEAAXAEA_K@Z.c)
+ *     CommitStateAtom @ 0x18013EE60 (CommitStateAtom.c)
+ *     GetRoamingLastObservedChangeTime @ 0x18013EFB0 (GetRoamingLastObservedChangeTime.c)
+ *     GetSharedLocalFolder @ 0x18013F060 (GetSharedLocalFolder.c)
+ *     GetStateContainerDepth @ 0x18013F120 (GetStateContainerDepth.c)
+ *     GetStateSettingsFolder @ 0x18013F1D0 (GetStateSettingsFolder.c)
+ *     GetStateVersion @ 0x18013F290 (GetStateVersion.c)
+ *     OverrideRoamingDataModificationTimesInRange @ 0x18013F410 (OverrideRoamingDataModificationTimesInRange.c)
+ *     PublishStateChangeNotification @ 0x18013F4D0 (PublishStateChangeNotification.c)
+ *     RegisterStateLock @ 0x18013F570 (RegisterStateLock.c)
+ *     ResetState @ 0x18013F610 (ResetState.c)
+ *     SetRoamingLastObservedChangeTime @ 0x18013F6B0 (SetRoamingLastObservedChangeTime.c)
+ *     SetStateVersion @ 0x18013F760 (SetStateVersion.c)
+ *     UnregisterStateChangeNotification @ 0x18013F8B0 (UnregisterStateChangeNotification.c)
+ *     UnregisterStateLock @ 0x18013F950 (UnregisterStateLock.c)
+ *     ??$_Construct@$00PEBG@?$basic_string@GU?$char_traits@G@std@@U?$allocator@G@details_abi@tip2@@@std@@AEAAXQEBG_K@Z @ 0x18016FE74 (--$_Construct@$00PEBG@-$basic_string@GU-$char_traits@G@std@@U-$allocator@G@details_abi@tip2@@@st.c)
+ *     ??$_Emplace_reallocate@AEBG@?$vector@GU?$allocator@G@details_abi@tip2@@@std@@AEAAPEAGQEAGAEBG@Z @ 0x180170124 (--$_Emplace_reallocate@AEBG@-$vector@GU-$allocator@G@details_abi@tip2@@@std@@AEAAPEAGQEAGAEBG@Z.c)
+ *     ??$_Emplace_reallocate@AEBUAggregateReport@tip2@@@?$vector@UAggregateReport@tip2@@U?$allocator@UAggregateReport@tip2@@@details_abi@2@@std@@AEAAPEAUAggregateReport@tip2@@QEAU23@AEBU23@@Z @ 0x180170248 (--$_Emplace_reallocate@AEBUAggregateReport@tip2@@@-$vector@UAggregateReport@tip2@@U-$allocator@U.c)
+ *     ??$_Emplace_reallocate@AEBU_GUID@@@?$vector@U_GUID@@U?$allocator@U_GUID@@@details_abi@tip2@@@std@@AEAAPEAU_GUID@@QEAU2@AEBU2@@Z @ 0x1801703C8 (--$_Emplace_reallocate@AEBU_GUID@@@-$vector@U_GUID@@U-$allocator@U_GUID@@@details_abi@tip2@@@std.c)
+ *     ??$_Emplace_reallocate@UTestIdentifierAndProps@details@tip2@@@?$vector@UTestIdentifierAndProps@details@tip2@@U?$allocator@UTestIdentifierAndProps@details@tip2@@@details_abi@3@@std@@AEAAPEAUTestIdentifierAndProps@details@tip2@@QEAU234@$$QEAU234@@Z @ 0x180170500 (--$_Emplace_reallocate@UTestIdentifierAndProps@details@tip2@@@-$vector@UTestIdentifierAndProps@d.c)
+ *     ??$_Emplace_reallocate@_K@?$vector@_KU?$allocator@_K@details_abi@tip2@@@std@@AEAAPEA_KQEA_K$$QEA_K@Z @ 0x18017068C (--$_Emplace_reallocate@_K@-$vector@_KU-$allocator@_K@details_abi@tip2@@@std@@AEAAPEA_KQEA_K$$QEA.c)
+ *     ??$_Reallocate@$0A@@?$vector@U_GUID@@U?$allocator@U_GUID@@@details_abi@tip2@@@std@@AEAAXAEA_K@Z @ 0x180171298 (--$_Reallocate@$0A@@-$vector@U_GUID@@U-$allocator@U_GUID@@@details_abi@tip2@@@std@@AEAAXAEA_K@Z.c)
+ *     ??$_Reallocate@$0A@@?$vector@_KU?$allocator@_K@details_abi@tip2@@@std@@AEAAXAEA_K@Z @ 0x180171340 (--$_Reallocate@$0A@@-$vector@_KU-$allocator@_K@details_abi@tip2@@@std@@AEAAXAEA_K@Z.c)
+ * Callees:
+ *     ??$ReportFailure_Hr@$02@details@wil@@YAXPEAXIPEBD110J@Z @ 0x180112DEC (--$ReportFailure_Hr@$02@details@wil@@YAXPEAXIPEBD110J@Z.c)
+ */
+
+void __fastcall __noreturn wil::details::in1diag3::FailFast_Hr(
+        wil::details::in1diag3 *this,
+        __int64 a2,
+        __int64 a3,
+        const char *a4,
+        int a5)
+{
+  int v5; // [rsp+20h] [rbp-28h]
+  wil::details *v6; // [rsp+30h] [rbp-18h]
+  __int64 retaddr; // [rsp+48h] [rbp+0h]
+
+  LODWORD(v6) = (_DWORD)a4;
+  wil::details::ReportFailure_Hr<3>((__int64)this, a2, a3, (__int64)a4, v5, retaddr, v6);
+}

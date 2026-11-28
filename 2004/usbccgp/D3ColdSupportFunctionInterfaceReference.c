@@ -1,0 +1,12 @@
+/*
+ * XREFs of D3ColdSupportFunctionInterfaceReference @ 0x1C0011750
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1C000F1A0 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall D3ColdSupportFunctionInterfaceReference(__int64 a1)
+{
+  return (*(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)(a1 + 232) + 464LL))(*(_QWORD *)(*(_QWORD *)(a1 + 232) + 456LL));
+}

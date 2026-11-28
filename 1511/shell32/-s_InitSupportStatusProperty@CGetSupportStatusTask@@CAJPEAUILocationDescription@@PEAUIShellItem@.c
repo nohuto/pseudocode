@@ -1,0 +1,49 @@
+/*
+ * XREFs of ?s_InitSupportStatusProperty@CGetSupportStatusTask@@CAJPEAUILocationDescription@@PEAUIShellItem@@HPEAUtagPROPVARIANT@@@Z @ 0x18041A520
+ * Callers:
+ *     ?s_UpdateLocationSupportStatus@CGetSupportStatusTask@@SAKPEAX@Z @ 0x18041A870 (-s_UpdateLocationSupportStatus@CGetSupportStatusTask@@SAKPEAX@Z.c)
+ * Callees:
+ *     CanEnumerateItem @ 0x1804DEC40 (CanEnumerateItem.c)
+ *     AllowFullLibraryExperience @ 0x1804FD740 (AllowFullLibraryExperience.c)
+ *     IsFastLocation @ 0x1804FE8A8 (IsFastLocation.c)
+ *     IsUnsupportedLocation @ 0x1804FF0A0 (IsUnsupportedLocation.c)
+ *     IsNetworkItem @ 0x18050323C (IsNetworkItem.c)
+ */
+
+__int64 __fastcall CGetSupportStatusTask::s_InitSupportStatusProperty(
+        struct ILocationDescription *a1,
+        struct IShellItem *a2,
+        int a3,
+        struct tagPROPVARIANT *a4)
+{
+  int v8; // esi
+
+  if ( !(unsigned int)AllowFullLibraryExperience() || a3 && (unsigned int)IsNetworkItem(a2) )
+  {
+    v8 = 1;
+  }
+  else
+  {
+    v8 = 0;
+    if ( (unsigned int)IsUnsupportedLocation(a1) )
+    {
+      a4->lVal = 1;
+LABEL_12:
+      a4->vt = 19;
+      return 0LL;
+    }
+  }
+  a4->lVal = 0;
+  a4->vt = 19;
+  if ( !(unsigned int)CanEnumerateItem(a2) )
+  {
+    a4->lVal = 2;
+    goto LABEL_12;
+  }
+  if ( !v8 && !(unsigned int)IsFastLocation(a2, 0LL) )
+  {
+    a4->lVal = 3;
+    goto LABEL_12;
+  }
+  return 0LL;
+}

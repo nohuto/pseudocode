@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?SkipExtendedLengthDosDevicePathPrefix@@YAPEBGPEBG@Z @ 0x1803DF0D4
+ * Callers:
+ *     ?_PathIsEqualOrSubFolder@CStorageProviderRootsCache@@AEAA_NPEBG0PEAK@Z @ 0x1803DFA24 (-_PathIsEqualOrSubFolder@CStorageProviderRootsCache@@AEAA_NPEBG0PEAK@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+wchar_t *__fastcall SkipExtendedLengthDosDevicePathPrefix(wchar_t *String1)
+{
+  unsigned __int64 v1; // rax
+  wchar_t *v2; // rbx
+  wchar_t *v3; // rdi
+
+  v1 = -1LL;
+  v2 = String1;
+  do
+    ++v1;
+  while ( String1[v1] );
+  if ( v1 >= 6 )
+  {
+    v3 = String1 + 4;
+    if ( iswalpha(String1[4]) )
+    {
+      if ( v2[5] == 58 && !wcsncmp(v2, L"\\\\?\\", 4uLL) )
+        return v3;
+    }
+  }
+  return v2;
+}

@@ -1,0 +1,51 @@
+/*
+ * XREFs of ?Parse@CGetKernelDumpAction@Diagnostics@Microsoft@@UEAAJAEAVCXMLFacade@23@PEAVCParsingErrorInfo@23@@Z @ 0x1800FE6A0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_HrPreRelease@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18002C690 (-Return_HrPreRelease@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?ExitCurrentElement@CXMLFacade@Diagnostics@Microsoft@@QEAAJXZ @ 0x180056C50 (-ExitCurrentElement@CXMLFacade@Diagnostics@Microsoft@@QEAAJXZ.c)
+ */
+
+__int64 __fastcall Microsoft::Diagnostics::CGetKernelDumpAction::Parse(
+        Microsoft::Diagnostics::CGetKernelDumpAction *this,
+        struct Microsoft::Diagnostics::CXMLFacade *a2,
+        struct Microsoft::Diagnostics::CParsingErrorInfo *a3)
+{
+  int v3; // eax
+  wil *v4; // rcx
+  unsigned int v5; // ebx
+  __int64 result; // rax
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+  unsigned int v9; // [rsp+58h] [rbp+20h]
+
+  try
+  {
+    v3 = Microsoft::Diagnostics::CXMLFacade::ExitCurrentElement(a2);
+    v5 = v3;
+    if ( v3 >= 0 )
+    {
+      result = 0LL;
+    }
+    else
+    {
+      wil::details::in1diag3::Return_HrPreRelease(
+        retaddr,
+        (void *)0x62,
+        (__int64)"base\\diagnosis\\diagtrack\\extension\\lib\\coreexternal\\getkerneldumpaction.cpp",
+        (const char *)(unsigned int)v3);
+      result = v5;
+    }
+  }
+  catch ( ... )
+  {
+    v9 = wil::ResultFromCaughtException(v4);
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      102LL,
+      (__int64)"base\\diagnosis\\diagtrack\\extension\\lib\\coreexternal\\getkerneldumpaction.cpp",
+      (const char *)v9);
+    return v9;
+  }
+  return result;
+}

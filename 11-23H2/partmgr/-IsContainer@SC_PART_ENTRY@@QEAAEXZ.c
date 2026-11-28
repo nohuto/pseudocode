@@ -1,8 +1,8 @@
 /*
- * XREFs of ?IsContainer@SC_PART_ENTRY@@QEAAEXZ @ 0x1C000CBE8
+ * XREFs of ?IsContainer@SC_PART_ENTRY@@QEAAEXZ @ 0x1C000D768
  * Callers:
- *     PmSetLegacyRemovableFlag @ 0x1C0002E64 (PmSetLegacyRemovableFlag.c)
- *     ?PmUpdatePartitionsLegacyRemovable@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@@Z @ 0x1C000C838 (-PmUpdatePartitionsLegacyRemovable@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@.c)
+ *     PmSetLegacyRemovableFlag @ 0x1C0002E94 (PmSetLegacyRemovableFlag.c)
+ *     ?PmUpdatePartitionsLegacyRemovable@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@@Z @ 0x1C000D3B8 (-PmUpdatePartitionsLegacyRemovable@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@.c)
  * Callees:
  *     <none>
  */

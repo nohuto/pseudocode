@@ -1,0 +1,81 @@
+/*
+ * XREFs of ?UpdateUserEnvironment@CUser@@AEAAKPEAPEAX@Z @ 0x1400402A0
+ * Callers:
+ *     ?CreateUserEnvironment@CUser@@QEAAKHPEAPEAX@Z @ 0x140003A70 (-CreateUserEnvironment@CUser@@QEAAKHPEAPEAX@Z.c)
+ * Callees:
+ *     ?SetUserEnvironmentVariable@@YAHPEAPEAXPEBG1H@Z @ 0x140004990 (-SetUserEnvironmentVariable@@YAHPEAPEAXPEBG1H@Z.c)
+ *     WPP_SF_S @ 0x14000C970 (WPP_SF_S.c)
+ *     WPP_SF_d @ 0x140029F68 (WPP_SF_d.c)
+ */
+
+__int64 __fastcall CUser::UpdateUserEnvironment(CUser *this, PWSTR *a2)
+{
+  unsigned int v4; // ebx
+  WCHAR *v5; // r8
+  CMachine *v6; // rcx
+  unsigned __int16 v7; // dx
+  WCHAR *v8; // r8
+  const char *v9; // r9
+
+  v4 = 0;
+  v5 = *(WCHAR **)(*((_QWORD *)this + 30) + 144LL);
+  if ( !v5 || SetUserEnvironmentVariable(a2, (const WCHAR *)L"UserInitLogonServer", v5) )
+  {
+    v8 = *(WCHAR **)(*((_QWORD *)this + 30) + 64LL);
+    if ( !v8 || SetUserEnvironmentVariable(a2, (const WCHAR *)L"UserInitLogonScript", v8) )
+    {
+      v9 = (const char *)*((_QWORD *)this + 33);
+      if ( v9 )
+      {
+        if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
+          && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
+          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+        {
+          WPP_SF_S(
+            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            0x43u,
+            (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids,
+            v9);
+        }
+        if ( !SetUserEnvironmentVariable(a2, (const WCHAR *)L"UserInitMprLogonScript", *((WCHAR **)this + 33)) )
+        {
+          v4 = 14;
+          v6 = WPP_GLOBAL_Control;
+          if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
+            && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
+            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+          {
+            v7 = 68;
+            goto LABEL_23;
+          }
+        }
+      }
+    }
+    else
+    {
+      v4 = 14;
+      v6 = WPP_GLOBAL_Control;
+      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
+        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
+        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      {
+        v7 = 66;
+        goto LABEL_23;
+      }
+    }
+  }
+  else
+  {
+    v4 = 14;
+    v6 = WPP_GLOBAL_Control;
+    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
+      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
+      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    {
+      v7 = 65;
+LABEL_23:
+      WPP_SF_d(*((_QWORD *)v6 + 2), v7, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids, 14);
+    }
+  }
+  return v4;
+}

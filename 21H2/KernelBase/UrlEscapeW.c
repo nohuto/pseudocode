@@ -1,0 +1,30 @@
+/*
+ * XREFs of UrlEscapeW @ 0x180022500
+ * Callers:
+ *     ?FormUrlCombineResultW@@YAJPEBG0PEAGPEAKK@Z @ 0x180021A28 (-FormUrlCombineResultW@@YAJPEBG0PEAGPEAKK@Z.c)
+ * Callees:
+ *     ?Reset@ShStrW@@QEAAXXZ @ 0x180020A30 (-Reset@ShStrW@@QEAAXXZ.c)
+ *     ?CopyOutW@@YAJPEAVShStrW@@PEAGPEAK@Z @ 0x1800210D0 (-CopyOutW@@YAJPEAVShStrW@@PEAGPEAK@Z.c)
+ *     ?SHUrlEscape@@YAJPEBGPEAVShStrW@@K@Z @ 0x1800225B0 (-SHUrlEscape@@YAJPEBGPEAVShStrW@@K@Z.c)
+ *     __security_check_cookie @ 0x18008ED50 (__security_check_cookie.c)
+ */
+
+HRESULT __stdcall UrlEscapeW(PCWSTR pszUrl, PWSTR pszEscaped, DWORD *pcchEscaped, DWORD dwFlags)
+{
+  HRESULT v6; // ebx
+  _WORD v8[68]; // [rsp+20h] [rbp-D8h] BYREF
+  _WORD *v9; // [rsp+A8h] [rbp-50h]
+  int v10; // [rsp+B0h] [rbp-48h]
+
+  v8[0] = 0;
+  v9 = v8;
+  v10 = 65;
+  if ( pszUrl && pszEscaped && pcchEscaped && *pcchEscaped )
+    v6 = SHUrlEscape(pszUrl, (struct ShStrW *)v8, dwFlags);
+  else
+    v6 = -2147024809;
+  if ( v6 >= 0 )
+    v6 = CopyOutW((struct ShStrW *)v8, pszEscaped, pcchEscaped);
+  ShStrW::Reset((ShStrW *)v8);
+  return v6;
+}

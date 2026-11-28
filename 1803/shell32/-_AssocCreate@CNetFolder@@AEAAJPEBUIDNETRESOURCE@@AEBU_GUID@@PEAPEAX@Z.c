@@ -1,0 +1,54 @@
+/*
+ * XREFs of ?_AssocCreate@CNetFolder@@AEAAJPEBUIDNETRESOURCE@@AEBU_GUID@@PEAPEAX@Z @ 0x180321234
+ * Callers:
+ *     ?GetUIObjectOf@CNetFolder@@UEAAJPEAUHWND__@@IPEBQEFBU_ITEMID_CHILD@@AEBU_GUID@@PEAIPEAPEAX@Z @ 0x180320600 (-GetUIObjectOf@CNetFolder@@UEAAJPEAUHWND__@@IPEBQEFBU_ITEMID_CHILD@@AEBU_GUID@@PEAIPEAPEAX@Z.c)
+ * Callees:
+ *     ?HAllocAndZero@DirectUI@@YAPEAX_K@Z @ 0x18005A840 (-HAllocAndZero@DirectUI@@YAPEAX_K@Z.c)
+ *     __security_check_cookie @ 0x1800DF240 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1800ECC70 (_guard_dispatch_icall_nop.c)
+ *     ??0CNetAssocList@@QEAA@PEAVCNetFolder@@PEBUIDNETRESOURCE@@@Z @ 0x18031E3D4 (--0CNetAssocList@@QEAA@PEAVCNetFolder@@PEBUIDNETRESOURCE@@@Z.c)
+ */
+
+__int64 __fastcall CNetFolder::_AssocCreate(
+        CNetFolder *this,
+        const struct IDNETRESOURCE *a2,
+        const struct _GUID *a3,
+        void **a4)
+{
+  CNetAssocList *v8; // rax
+  CNetAssocList *v9; // rdi
+  HRESULT v10; // ebx
+  CLSID clsid; // [rsp+20h] [rbp-58h] BYREF
+  void *ppv; // [rsp+30h] [rbp-48h] BYREF
+  __int64 v14; // [rsp+38h] [rbp-40h] BYREF
+
+  *a4 = 0LL;
+  v8 = (CNetAssocList *)DirectUI::HAllocAndZero((DirectUI *)0x360);
+  if ( v8 )
+    v9 = CNetAssocList::CNetAssocList(v8, this, a2);
+  else
+    v9 = 0LL;
+  v10 = v9 == 0LL ? 0x8007000E : 0;
+  if ( v9 )
+  {
+    v10 = (**(__int64 (__fastcall ***)(CNetAssocList *, GUID *, __int64 *))v9)(
+            v9,
+            &GUID_6f2fcee2_9d7c_4080_bec2_a37162b69599,
+            &v14);
+    (*(void (__fastcall **)(CNetAssocList *))(*(_QWORD *)v9 + 16LL))(v9);
+  }
+  if ( v10 >= 0 )
+  {
+    clsid = CLSID_QueryAssociations;
+    v10 = AssocCreate(&clsid, &GUID_d8820afb_ada1_45db_bd57_cf29047ee2bf, &ppv);
+    if ( v10 >= 0 )
+    {
+      v10 = (*(__int64 (__fastcall **)(void *, __int64))(*(_QWORD *)ppv + 24LL))(ppv, v14);
+      if ( v10 >= 0 )
+        v10 = (**(__int64 (__fastcall ***)(void *, const struct _GUID *, void **))ppv)(ppv, a3, a4);
+      (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);
+    }
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 16LL))(v14);
+  }
+  return (unsigned int)v10;
+}

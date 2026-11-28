@@ -1,0 +1,55 @@
+/*
+ * XREFs of ??$MakeAndInitialize@VCObservableProperty@@UICustomProperty@Data@Xaml@UI@Windows@@PEBGPEAUIInspectable@@AEAIPEAVCObservableItem@@@Details@WRL@Microsoft@@YAJPEAPEAUICustomProperty@Data@Xaml@UI@Windows@@$$QEAPEBG$$QEAPEAUIInspectable@@AEAI$$QEAPEAVCObservableItem@@@Z @ 0x1803610B4
+ * Callers:
+ *     ?GetCustomProperty@CObservableItem@@UEAAJPEAUHSTRING__@@PEAPEAUICustomProperty@Data@Xaml@UI@Windows@@@Z @ 0x1803636D0 (-GetCustomProperty@CObservableItem@@UEAAJPEAUHSTRING__@@PEAPEAUICustomProperty@Data@Xaml@UI@Wind.c)
+ * Callees:
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x1801040B0 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x180112960 (_guard_dispatch_icall_nop.c)
+ *     ??0CObservableProperty@@QEAA@XZ @ 0x18036203C (--0CObservableProperty@@QEAA@XZ.c)
+ *     ?Attach@?$ComPtr@VCFilePlaceholder@@@WRL@Microsoft@@QEAAXPEAVCFilePlaceholder@@@Z @ 0x180363010 (-Attach@-$ComPtr@VCFilePlaceholder@@@WRL@Microsoft@@QEAAXPEAVCFilePlaceholder@@@Z.c)
+ *     ?RuntimeClassInitialize@CObservableProperty@@QEAAJPEBGPEAUIInspectable@@IPEAUIPropertyValueProvider@Storage@Internal@Windows@@@Z @ 0x18036688C (-RuntimeClassInitialize@CObservableProperty@@QEAAJPEBGPEAUIInspectable@@IPEAUIPropertyValueProvi.c)
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CObservableProperty,Windows::UI::Xaml::Data::ICustomProperty,unsigned short const *,IInspectable *,unsigned int &,CObservableItem *>(
+        _QWORD *a1,
+        const unsigned __int16 **a2,
+        struct IInspectable **a3,
+        unsigned int *a4,
+        _QWORD *a5)
+{
+  CObservableProperty *v9; // rax
+  int v10; // edi
+  CObservableProperty *v11; // rax
+  unsigned int v12; // r9d
+  CObservableProperty *v13; // rbx
+  CObservableProperty *v15; // [rsp+40h] [rbp+8h] BYREF
+
+  *a1 = 0LL;
+  v9 = (CObservableProperty *)operator new((DirectUI *)0x48, (const struct std::nothrow_t *)&TLV::nothrow);
+  if ( v9 )
+  {
+    v11 = CObservableProperty::CObservableProperty(v9);
+    v15 = 0LL;
+    Microsoft::WRL::ComPtr<CFilePlaceholder>::Attach(&v15, v11);
+    v12 = *a4;
+    v13 = v15;
+    v10 = CObservableProperty::RuntimeClassInitialize(
+            v15,
+            *a2,
+            *a3,
+            v12,
+            (struct Windows::Internal::Storage::IPropertyValueProvider *)((*a5 + 48LL) & -(__int64)(*a5 != 0LL)));
+    if ( v10 >= 0 )
+      v10 = (**(__int64 (__fastcall ***)(CObservableProperty *, GUID *, _QWORD *))v13)(
+              v13,
+              &GUID_30da92c0_23e8_42a0_ae7c_734a0e5d2782,
+              a1);
+    if ( v13 )
+      (*(void (__fastcall **)(CObservableProperty *))(*(_QWORD *)v13 + 16LL))(v13);
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return (unsigned int)v10;
+}

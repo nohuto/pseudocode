@@ -1,21 +1,18 @@
 /*
- * XREFs of PmTableSignatureCompareRoutine @ 0x1C001C1F0
+ * XREFs of PmTableSignatureCompareRoutine @ 0x1C001D5E0
  * Callers:
  *     <none>
  * Callees:
  *     <none>
  */
 
-__int64 __fastcall PmTableSignatureCompareRoutine(
-        struct _RTL_AVL_TABLE *Table,
-        _DWORD *FirstStruct,
-        _DWORD *SecondStruct)
+__int64 __fastcall PmTableSignatureCompareRoutine(_RTL_AVL_TABLE *a1, _DWORD *a2, _DWORD *a3)
 {
   unsigned int v3; // eax
   unsigned int v4; // ecx
 
-  v3 = FirstStruct[6];
-  v4 = SecondStruct[6];
+  v3 = a2[6];
+  v4 = a3[6];
   if ( v4 > v3 )
     return 0LL;
   else

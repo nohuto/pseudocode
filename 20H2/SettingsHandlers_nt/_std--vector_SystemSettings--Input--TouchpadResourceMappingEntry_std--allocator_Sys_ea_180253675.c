@@ -1,0 +1,16 @@
+/*
+ * XREFs of _std::vector_SystemSettings::Input::TouchpadResourceMappingEntry_std::allocator_SystemSettings::Input::TouchpadResourceMappingEntry___::_Insert_SystemSettings::Input::TouchpadResourceMappingEntry_const____::_1_::catch$0 @ 0x180253675
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?deallocate@?$_Wrap_alloc@V?$allocator@W4PRECISIONTOUCHPAD_ADVANCED_SLIDE_ACTION@@@std@@@std@@QEAAXPEAW4PRECISIONTOUCHPAD_ADVANCED_SLIDE_ACTION@@_K@Z @ 0x1800153D0 (-deallocate@-$_Wrap_alloc@V-$allocator@W4PRECISIONTOUCHPAD_ADVANCED_SLIDE_ACTION@@@std@@@std@@QE.c)
+ *     _CxxThrowException_0 @ 0x18023986C (_CxxThrowException_0.c)
+ */
+
+void __fastcall __noreturn std::vector_SystemSettings::Input::TouchpadResourceMappingEntry_std::allocator_SystemSettings::Input::TouchpadResourceMappingEntry___::_Insert_SystemSettings::Input::TouchpadResourceMappingEntry_const____::_1_::catch_0(
+        _RTL_AVL_TABLE *a1,
+        __int64 a2)
+{
+  std::_Wrap_alloc<std::allocator<enum PRECISIONTOUCHPAD_ADVANCED_SLIDE_ACTION>>::deallocate(a1, *(PVOID *)(a2 + 128));
+  throw;
+}

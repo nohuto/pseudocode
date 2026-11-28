@@ -1,0 +1,47 @@
+/*
+ * XREFs of UtcApi_ClearTimerConfiguration @ 0x18013CFF0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18002DBFC (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ??0UtcWatchdogActionWrapper@Diagnostics@Microsoft@@QEAA@K@Z @ 0x18004FC74 (--0UtcWatchdogActionWrapper@Diagnostics@Microsoft@@QEAA@K@Z.c)
+ *     ??1UtcWatchdogActionWrapper@Diagnostics@Microsoft@@QEAA@XZ @ 0x1800504D0 (--1UtcWatchdogActionWrapper@Diagnostics@Microsoft@@QEAA@XZ.c)
+ *     ?ClearTimerConfiguration@UtcApiManager@Diagnostics@Microsoft@@QEAAJPEBG@Z @ 0x1800A2F2C (-ClearTimerConfiguration@UtcApiManager@Diagnostics@Microsoft@@QEAAJPEBG@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall UtcApi_ClearTimerConfiguration(__int64 a1, WCHAR *a2)
+{
+  int v3; // eax
+  unsigned int v4; // ebx
+  const char *v5; // r9
+  __int64 result; // rax
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+  int v8; // [rsp+50h] [rbp+18h] BYREF
+
+  try
+  {
+    Microsoft::Diagnostics::UtcWatchdogActionWrapper::UtcWatchdogActionWrapper(
+      (Microsoft::Diagnostics::UtcWatchdogActionWrapper *)&v8,
+      0x493E0u);
+    v3 = Microsoft::Diagnostics::UtcApiManager::ClearTimerConfiguration(xmmword_18026EB48, a2);
+    v4 = v3;
+    if ( v3 < 0 )
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        (void *)0xAF,
+        (__int64)"onecore\\base\\telemetry\\utc\\service\\api\\server\\utcapiforwarders.cpp",
+        (const char *)(unsigned int)v3);
+    Microsoft::Diagnostics::UtcWatchdogActionWrapper::~UtcWatchdogActionWrapper((Microsoft::Diagnostics::UtcWatchdogActionWrapper *)&v8);
+    result = v4;
+  }
+  catch ( ... )
+  {
+    return (unsigned int)wil::details::in1diag3::Return_CaughtException(
+                           retaddr,
+                           (void *)0xAF,
+                           (__int64)"onecore\\base\\telemetry\\utc\\service\\api\\server\\utcapiforwarders.cpp",
+                           v5);
+  }
+  return result;
+}

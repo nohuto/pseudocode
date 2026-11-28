@@ -1,0 +1,20 @@
+/*
+ * XREFs of WfpCleanupTimerManager @ 0x1C0164DE0
+ * Callers:
+ *     WfpAleBfeWatchDogShutdown @ 0x1C00BB9F0 (WfpAleBfeWatchDogShutdown.c)
+ *     IdpMainShutdown @ 0x1C02216C0 (IdpMainShutdown.c)
+ *     IPSecUnInitAllModules @ 0x1C022853C (IPSecUnInitAllModules.c)
+ * Callees:
+ *     WfpSysTimerModuleShutdown @ 0x1C01650DC (WfpSysTimerModuleShutdown.c)
+ */
+
+void __fastcall WfpCleanupTimerManager(__int64 a1)
+{
+  if ( *(_DWORD *)(a1 + 8) )
+  {
+    *(_DWORD *)(a1 + 8) = 0;
+    WfpSysTimerModuleShutdown((PNPAGED_LOOKASIDE_LIST)(a1 + 64));
+    NdisFreeRWLock(*(PNDIS_RW_LOCK_EX *)a1);
+    *(_QWORD *)a1 = 0LL;
+  }
+}

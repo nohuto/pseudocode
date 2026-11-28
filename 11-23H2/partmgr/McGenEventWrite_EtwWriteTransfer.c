@@ -1,12 +1,12 @@
 /*
- * XREFs of McGenEventWrite_EtwWriteTransfer @ 0x1C0008518
+ * XREFs of McGenEventWrite_EtwWriteTransfer @ 0x1C0008568
  * Callers:
- *     McTemplateK0qqqtqqqqxqzzzzzzdddddddddxqjjjjtuqqqqqbr37qqqqtttqqqtttxxqqqqqtxqqqzqtqqqbr69qbr71qbr73qbr75qbr77qbr79_EtwWriteTransfer @ 0x1C0007BB4 (McTemplateK0qqqtqqqqxqzzzzzzdddddddddxqjjjjtuqqqqqbr37qqqqtttqqqtttxxqqqqqtxqqqzqtqqqbr69qbr71qb.c)
- *     McTemplateK0pxxu_EtwWriteTransfer @ 0x1C000CA94 (McTemplateK0pxxu_EtwWriteTransfer.c)
- *     McTemplateK0pxxxquu_EtwWriteTransfer @ 0x1C000CB2E (McTemplateK0pxxxquu_EtwWriteTransfer.c)
- *     McTemplateK0qq_EtwWriteTransfer @ 0x1C000EFC4 (McTemplateK0qq_EtwWriteTransfer.c)
- *     McTemplateK0qqq_EtwWriteTransfer @ 0x1C000F038 (McTemplateK0qqq_EtwWriteTransfer.c)
- *     McTemplateK0xxx_EtwWriteTransfer @ 0x1C000FBA4 (McTemplateK0xxx_EtwWriteTransfer.c)
+ *     McTemplateK0qqqtqqqqxqzzzzzzdddddddddxqjjjjtuqqqqqbr37qqqqtttqqqtttxxqqqqqtxqqqzqtqqqbr69qbr71qbr73qbr75qbr77qbr79_EtwWriteTransfer @ 0x1C0007C04 (McTemplateK0qqqtqqqqxqzzzzzzdddddddddxqjjjjtuqqqqqbr37qqqqtttqqqtttxxqqqqqtxqqqzqtqqqbr69qbr71qb.c)
+ *     McTemplateK0pxxu_EtwWriteTransfer @ 0x1C000D614 (McTemplateK0pxxu_EtwWriteTransfer.c)
+ *     McTemplateK0pxxxquu_EtwWriteTransfer @ 0x1C000D6AE (McTemplateK0pxxxquu_EtwWriteTransfer.c)
+ *     McTemplateK0qq_EtwWriteTransfer @ 0x1C000FB54 (McTemplateK0qq_EtwWriteTransfer.c)
+ *     McTemplateK0qqq_EtwWriteTransfer @ 0x1C000FBC8 (McTemplateK0qqq_EtwWriteTransfer.c)
+ *     McTemplateK0xxx_EtwWriteTransfer @ 0x1C0010734 (McTemplateK0xxx_EtwWriteTransfer.c)
  * Callees:
  *     <none>
  */
@@ -20,22 +20,22 @@ NTSTATUS __fastcall McGenEventWrite_EtwWriteTransfer(
 {
   unsigned __int16 *v5; // r10
   int v6; // eax
-  ULONG v8; // r9d
+  int v8; // r9d
 
-  v5 = (unsigned __int16 *)qword_1C0017008;
+  v5 = (unsigned __int16 *)qword_1C0018008;
   v6 = 0;
-  if ( qword_1C0017008 )
+  if ( qword_1C0018008 )
   {
-    UserData->Ptr = qword_1C0017008;
+    *(_QWORD *)UserData = qword_1C0018008;
     v6 = 2;
     v8 = *v5;
   }
   else
   {
-    UserData->Ptr = 0LL;
+    *(_QWORD *)UserData = 0LL;
     v8 = 0;
   }
-  UserData->Size = v8;
-  UserData->Reserved = v6;
+  *((_DWORD *)UserData + 2) = v8;
+  *((_DWORD *)UserData + 3) = v6;
   return EtwWriteTransfer(Microsoft_Windows_Partition_Context, a2, a3, 0LL, a4, UserData);
 }

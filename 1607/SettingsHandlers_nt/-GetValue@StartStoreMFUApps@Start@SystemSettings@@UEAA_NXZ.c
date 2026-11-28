@@ -1,0 +1,82 @@
+/*
+ * XREFs of ?GetValue@StartStoreMFUApps@Start@SystemSettings@@UEAA_NXZ @ 0x1802380C0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$AutoTlsPtr@UTracingContext@TracingInternal@@@TracingInternal@@QEAA@XZ @ 0x18000FD4C (--1-$AutoTlsPtr@UTracingContext@TracingInternal@@@TracingInternal@@QEAA@XZ.c)
+ *     WPP_SF_sq @ 0x18005D5E0 (WPP_SF_sq.c)
+ *     WPP_SF_sqd @ 0x18005D650 (WPP_SF_sqd.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+bool __fastcall SystemSettings::Start::StartStoreMFUApps::GetValue(SystemSettings::Start::StartStoreMFUApps *this)
+{
+  int *Value; // rbx
+  unsigned int v3; // ecx
+  bool BoolValueFromHKCUHKLM; // si
+  unsigned int v5; // ecx
+  __int64 v6; // rdi
+  int v8; // [rsp+28h] [rbp-40h]
+  DWORD v9; // [rsp+78h] [rbp+10h] BYREF
+  int TlsValue; // [rsp+80h] [rbp+18h] BYREF
+  int *v11; // [rsp+88h] [rbp+20h]
+
+  Value = (int *)TlsGetValue(__g_tracingTlsSlot);
+  v9 = -1;
+  if ( !Value )
+  {
+    Value = &TlsValue;
+    TlsValue = 0;
+    v9 = __g_tracingTlsSlot;
+    TlsSetValue(__g_tracingTlsSlot, &TlsValue);
+  }
+  v11 = Value;
+  if ( Value )
+    ++*Value;
+  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && *((char *)WPP_GLOBAL_Control + 28) < 0 )
+  {
+    v3 = 5 * *Value;
+    if ( v3 > 0x1E1 )
+      WPP_SF_sq(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x14u,
+        &WPP_256688ac168e3a160698b75ab5f3ba52_Traceguids,
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                ",
+        this);
+    else
+      WPP_SF_sq(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x14u,
+        &WPP_256688ac168e3a160698b75ab5f3ba52_Traceguids,
+        &asc_1803BEF60[479LL - v3],
+        this);
+  }
+  BoolValueFromHKCUHKLM = SHRegGetBoolValueFromHKCUHKLM(
+                            (LPCSTR)L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+                            L"Start_TrackProgs");
+  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && *((char *)WPP_GLOBAL_Control + 28) < 0 )
+  {
+    v5 = 5 * *Value;
+    if ( v5 > 0x1E1 )
+      v6 = 0LL;
+    else
+      v6 = 479LL - v5;
+    v8 = BoolValueFromHKCUHKLM;
+    WPP_SF_sqd(
+      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      0x15u,
+      &WPP_256688ac168e3a160698b75ab5f3ba52_Traceguids,
+      &asc_1803BEF60[v6],
+      this,
+      v8,
+      -2LL);
+  }
+  if ( Value )
+    --*Value;
+  TracingInternal::AutoTlsPtr<TracingInternal::TracingContext>::~AutoTlsPtr<TracingInternal::TracingContext>(&v9);
+  return BoolValueFromHKCUHKLM;
+}

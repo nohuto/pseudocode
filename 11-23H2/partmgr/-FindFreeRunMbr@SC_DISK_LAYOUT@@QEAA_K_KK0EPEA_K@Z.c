@@ -1,9 +1,9 @@
 /*
- * XREFs of ?FindFreeRunMbr@SC_DISK_LAYOUT@@QEAA_K_KK0EPEA_K@Z @ 0x1C0010AE4
+ * XREFs of ?FindFreeRunMbr@SC_DISK_LAYOUT@@QEAA_K_KK0EPEA_K@Z @ 0x1C0011674
  * Callers:
- *     ?FindLargestFreeRun@SC_DISK@@QEAA_KPEAVSC_DISK_LAYOUT@@PEA_K@Z @ 0x1C0005604 (-FindLargestFreeRun@SC_DISK@@QEAA_KPEAVSC_DISK_LAYOUT@@PEA_K@Z.c)
+ *     ?FindLargestFreeRun@SC_DISK@@QEAA_KPEAVSC_DISK_LAYOUT@@PEA_K@Z @ 0x1C0005654 (-FindLargestFreeRun@SC_DISK@@QEAA_KPEAVSC_DISK_LAYOUT@@PEA_K@Z.c)
  * Callees:
- *     ?IsUnused@SC_PART_ENTRY@@QEAAEXZ @ 0x1C0006DB0 (-IsUnused@SC_PART_ENTRY@@QEAAEXZ.c)
+ *     ?IsUnused@SC_PART_ENTRY@@QEAAEXZ @ 0x1C0006E00 (-IsUnused@SC_PART_ENTRY@@QEAAEXZ.c)
  */
 
 unsigned __int64 __fastcall SC_DISK_LAYOUT::FindFreeRunMbr(

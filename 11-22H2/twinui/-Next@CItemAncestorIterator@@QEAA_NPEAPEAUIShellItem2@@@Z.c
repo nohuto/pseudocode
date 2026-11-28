@@ -1,0 +1,83 @@
+/*
+ * XREFs of ?Next@CItemAncestorIterator@@QEAA_NPEAPEAUIShellItem2@@@Z @ 0x18033F550
+ * Callers:
+ *     ??R_lambda_e955e288030a3ffc947ee5c021b65380_@@QEBA@XZ @ 0x180331B70 (--R_lambda_e955e288030a3ffc947ee5c021b65380_@@QEBA@XZ.c)
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop @ 0x1800D75C0 (_guard_xfg_dispatch_icall_nop.c)
+ *     ??4?$ComPtr@UIShellFolder@@@WRL@Microsoft@@QEAAAEAV012@PEAUIShellFolder@@@Z @ 0x180331730 (--4-$ComPtr@UIShellFolder@@@WRL@Microsoft@@QEAAAEAV012@PEAUIShellFolder@@@Z.c)
+ */
+
+bool __fastcall CItemAncestorIterator::Next(CItemAncestorIterator *this, struct IShellItem2 **a2)
+{
+  bool v4; // bp
+  _WORD *v5; // rdx
+  IShellFolder **v6; // r14
+  __int64 v7; // rcx
+  bool v8; // zf
+  __int16 *v9; // rcx
+  __int16 v10; // bx
+  int v11; // eax
+  __int16 *v12; // rdi
+  __int16 v13; // bx
+  HRESULT v14; // eax
+  __int64 v16; // [rsp+60h] [rbp+8h] BYREF
+
+  *a2 = 0LL;
+  v4 = 0;
+  if ( *(int *)this >= 0 )
+  {
+    v5 = (_WORD *)*((_QWORD *)this + 2);
+    if ( !v5 )
+    {
+      v6 = (IShellFolder **)((char *)this + 24);
+      *((_QWORD *)this + 2) = *((_QWORD *)this + 1);
+LABEL_10:
+      v12 = (__int16 *)(*((_QWORD *)this + 2) + **((unsigned __int16 **)this + 2));
+      v13 = *v12;
+      *v12 = 0;
+      v14 = SHCreateItemWithParent(
+              0LL,
+              *v6,
+              *((LPCITEMIDLIST *)this + 2),
+              &GUID_7e9fb0d3_919f_4307_ab2e_9b1860310c93,
+              (void **)a2);
+      *(_DWORD *)this = v14;
+      v4 = v14 >= 0;
+      *v12 = v13;
+      return v4;
+    }
+    if ( *v5 )
+    {
+      v7 = (unsigned __int16)*v5;
+      v8 = (_WORD *)((char *)v5 + v7) == 0LL;
+      v9 = (_WORD *)((char *)v5 + v7);
+      *((_QWORD *)this + 2) = v9;
+      if ( !v8 )
+      {
+        if ( *v9 )
+        {
+          v10 = *v9;
+          v6 = (IShellFolder **)((char *)this + 24);
+          *v9 = 0;
+          v11 = (*(__int64 (__fastcall **)(_QWORD, _WORD *, _QWORD, GUID *, __int64 *))(**((_QWORD **)this + 3) + 40LL))(
+                  *((_QWORD *)this + 3),
+                  v5,
+                  0LL,
+                  &GUID_000214e6_0000_0000_c000_000000000046,
+                  &v16);
+          *(_DWORD *)this = v11;
+          if ( v11 >= 0 )
+          {
+            Microsoft::WRL::ComPtr<IShellFolder>::operator=((__int64 *)this + 3, v16);
+            v4 = 1;
+            (*(void (__fastcall **)(__int64))(*(_QWORD *)v16 + 16LL))(v16);
+          }
+          **((_WORD **)this + 2) = v10;
+          if ( v4 )
+            goto LABEL_10;
+        }
+      }
+    }
+  }
+  return v4;
+}

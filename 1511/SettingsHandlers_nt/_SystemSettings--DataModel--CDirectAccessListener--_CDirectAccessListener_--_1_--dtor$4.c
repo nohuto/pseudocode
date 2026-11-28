@@ -1,0 +1,14 @@
+/*
+ * XREFs of _SystemSettings::DataModel::CDirectAccessListener::_CDirectAccessListener_::_1_::dtor$4 @ 0x180009E1A
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CDirectAccessListener::_CDirectAccessListener_::_1_::dtor_4(
+        __int64 a1,
+        __int64 a2)
+{
+  return CSimplePointerArrayCoTaskMem<unsigned short,CSimpleArrayUserDefaultLocaleCaseInsensitiveCompareHelper>::~CSimplePointerArrayCoTaskMem<unsigned short,CSimpleArrayUserDefaultLocaleCaseInsensitiveCompareHelper>(*(_QWORD *)(a2 + 72));
+}

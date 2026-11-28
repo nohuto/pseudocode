@@ -1,0 +1,24 @@
+/*
+ * XREFs of ?_IsCurrentInputFromMouseOrPen@CEdgeUiInput@@AEAAHXZ @ 0x18024C55C
+ * Callers:
+ *     ?_WndProc@CEdgeUiInput@@AEAA_JI_K_J@Z @ 0x180045F50 (-_WndProc@CEdgeUiInput@@AEAA_JI_K_J@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CEdgeUiInput::_IsCurrentInputFromMouseOrPen(CEdgeUiInput *this)
+{
+  BOOL CurrentInputMessageSource; // eax
+  unsigned int v2; // ecx
+  INPUT_MESSAGE_SOURCE inputMessageSource; // [rsp+30h] [rbp+8h] BYREF
+
+  inputMessageSource = (INPUT_MESSAGE_SOURCE)this;
+  CurrentInputMessageSource = GetCurrentInputMessageSource(&inputMessageSource);
+  v2 = 0;
+  if ( CurrentInputMessageSource
+    && (inputMessageSource.deviceType == IMDT_MOUSE || inputMessageSource.deviceType == IMDT_PEN) )
+  {
+    return 1;
+  }
+  return v2;
+}

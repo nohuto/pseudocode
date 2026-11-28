@@ -1,0 +1,20 @@
+/*
+ * XREFs of _Microsoft::WRL::Details::Make_CPickerFileType__::_1_::dtor$0 @ 0x1803FAD0C
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$ComPtr@VCPickerFileType@@@WRL@Microsoft@@QEAA@XZ @ 0x180400C08 (--1-$ComPtr@VCPickerFileType@@@WRL@Microsoft@@QEAA@XZ.c)
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::Make_CPickerFileType__::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  __int64 result; // rax
+
+  result = *(_DWORD *)(a2 + 32) & 1;
+  if ( (_DWORD)result )
+  {
+    *(_DWORD *)(a2 + 32) &= ~1u;
+    return Microsoft::WRL::ComPtr<CPickerFileType>::~ComPtr<CPickerFileType>(*(_QWORD *)(a2 + 80));
+  }
+  return result;
+}

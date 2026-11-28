@@ -1,0 +1,112 @@
+/*
+ * XREFs of ?CallRegexFunction@FilterFunction@Diagnostics@Microsoft@@SAJV?$basic_string_view@_WU?$char_traits@_W@std@@@std@@AEBV?$vector@V?$variant@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@_J_KN@std@@V?$allocator@V?$variant@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@_J_KN@std@@@2@@5@AEAV?$variant@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@_J_KN@5@@Z @ 0x1800AE97C
+ * Callers:
+ *     ?Evaluate@FilterFunction@Diagnostics@Microsoft@@UEAAJAEAUScriptTriggerSelector@23@AEBV?$map@U?$pair@VDataModelType@Diagnostics@Microsoft@@_K@std@@JU?$less@U?$pair@VDataModelType@Diagnostics@Microsoft@@_K@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@VDataModelType@Diagnostics@Microsoft@@_K@std@@J@std@@@2@@std@@AEAV?$map@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$variant@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@_J_KN@2@U?$less@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$variant@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@_J_KN@2@@std@@@2@@6@AEAV?$variant@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@_J_KN@6@@Z @ 0x180261680 (-Evaluate@FilterFunction@Diagnostics@Microsoft@@UEAAJAEAUScriptTriggerSelector@23@AEBV-$map@U-$p.c)
+ * Callees:
+ *     ??1EscalationProperties@ScenarioDef@Diagnostics@Microsoft@@QEAA@XZ @ 0x18003AF50 (--1EscalationProperties@ScenarioDef@Diagnostics@Microsoft@@QEAA@XZ.c)
+ *     ??0?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEAA@AEBV01@@Z @ 0x18003B0D0 (--0-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@QEAA@AEBV01@@Z.c)
+ *     ??$?4_K$0A@@?$variant@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@_J_KN@std@@QEAAAEAV01@$$QEA_K@Z @ 0x1800ADFE8 (--$-4_K$0A@@-$variant@V-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@_J_KN@std.c)
+ *     ??1locale@std@@QEAA@XZ @ 0x1800AE920 (--1locale@std@@QEAA@XZ.c)
+ *     ??$_Reset@PEB_W@?$basic_regex@_WV?$regex_traits@_W@std@@@std@@AEAAXPEB_W0W4syntax_option_type@regex_constants@1@Uforward_iterator_tag@1@@Z @ 0x1800AF668 (--$_Reset@PEB_W@-$basic_regex@_WV-$regex_traits@_W@std@@@std@@AEAAXPEB_W0W4syntax_option_type@re.c)
+ *     ??0?$regex_traits@_W@std@@QEAA@XZ @ 0x1800AF9FC (--0-$regex_traits@_W@std@@QEAA@XZ.c)
+ *     ??1?$basic_regex@_WV?$regex_traits@_W@std@@@std@@QEAA@XZ @ 0x1800AFA50 (--1-$basic_regex@_WV-$regex_traits@_W@std@@@std@@QEAA@XZ.c)
+ *     ?_Destroy_node@std@@YAXPEAV_Node_base@1@0@Z @ 0x1800AFAB0 (-_Destroy_node@std@@YAXPEAV_Node_base@1@0@Z.c)
+ *     ??$_Regex_search2@PEB_WV?$allocator@V?$sub_match@PEB_W@std@@@std@@_WV?$regex_traits@_W@2@PEB_W@std@@YA_NPEB_W0PEAV?$match_results@PEB_WV?$allocator@V?$sub_match@PEB_W@std@@@std@@@0@AEBV?$basic_regex@_WV?$regex_traits@_W@std@@@0@W4match_flag_type@regex_constants@0@0@Z @ 0x180145A48 (--$_Regex_search2@PEB_WV-$allocator@V-$sub_match@PEB_W@std@@@std@@_WV-$regex_traits@_W@2@PEB_W@s.c)
+ *     __security_check_cookie @ 0x180168000 (__security_check_cookie.c)
+ *     ??$regex_match@U?$char_traits@_W@std@@V?$allocator@_W@2@_WV?$regex_traits@_W@2@@std@@YA_NAEBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@0@AEBV?$basic_regex@_WV?$regex_traits@_W@std@@@0@W4match_flag_type@regex_constants@0@@Z @ 0x1801DD28C (--$regex_match@U-$char_traits@_W@std@@V-$allocator@_W@2@_WV-$regex_traits@_W@2@@std@@YA_NAEBV-$b.c)
+ *     ?_Throw_bad_variant_access@std@@YAXXZ @ 0x18025E870 (-_Throw_bad_variant_access@std@@YAXXZ.c)
+ */
+
+// Hidden C++ exception states: #wind=4 #try_helpers=1
+__int64 __fastcall Microsoft::Diagnostics::FilterFunction::CallRegexFunction(__m128i *a1, __int64 *a2, __int64 a3)
+{
+  __int64 v6; // rdx
+  __int64 v8; // rbx
+  _QWORD *v9; // rcx
+  _QWORD *v10; // rdx
+  unsigned __int64 v11; // xmm0_8
+  __int64 v12; // r8
+  _QWORD *v13; // rcx
+  char v14; // al
+  unsigned __int64 v15; // xmm0_8
+  __int64 v16; // r8
+  __int128 v17; // [rsp+30h] [rbp-B8h] BYREF
+  struct std::_Node_base *v18; // [rsp+40h] [rbp-A8h] BYREF
+  _BYTE v19[16]; // [rsp+48h] [rbp-A0h] BYREF
+  _BYTE v20[24]; // [rsp+58h] [rbp-90h] BYREF
+  __int128 v21; // [rsp+70h] [rbp-78h]
+  _QWORD v22[3]; // [rsp+80h] [rbp-68h] BYREF
+  unsigned __int64 v23; // [rsp+98h] [rbp-50h]
+  _QWORD v24[2]; // [rsp+A0h] [rbp-48h] BYREF
+  __int64 v25; // [rsp+B0h] [rbp-38h]
+  unsigned __int64 v26; // [rsp+B8h] [rbp-30h]
+
+  v6 = *a2;
+  if ( a2[1] - v6 != 80 )
+    return 2277838928LL;
+  v8 = 0LL;
+  if ( *(_BYTE *)(v6 + 32) )
+    std::_Throw_bad_variant_access();
+  std::wstring::wstring(v24, v6);
+  if ( *(_BYTE *)(*a2 + 72) )
+    std::_Throw_bad_variant_access();
+  std::wstring::wstring(v22, *a2 + 40);
+  v18 = 0LL;
+  std::regex_traits<wchar_t>::regex_traits<wchar_t>(v19);
+  v9 = v22;
+  if ( v23 >= 8 )
+    v9 = (_QWORD *)v22[0];
+  v10 = v22;
+  if ( v23 >= 8 )
+    v10 = (_QWORD *)v22[0];
+  std::basic_regex<wchar_t,std::regex_traits<wchar_t>>::_Reset<wchar_t const *>(
+    &v18,
+    v10,
+    (char *)v9 + 2 * v22[2],
+    256LL);
+  v17 = *(_OWORD *)&off_180371E08;
+  v11 = _mm_srli_si128(*a1, 8).m128i_u64[0];
+  v12 = 8LL;
+  if ( v11 <= 8 )
+    v12 = v11;
+  if ( !(unsigned int)_o__wcsnicmp(a1->m128i_i64[0], L"contains", v12) && (_DWORD)v11 == DWORD2(v17) )
+  {
+    v13 = v24;
+    if ( v26 >= 8 )
+      v13 = (_QWORD *)v24[0];
+    v14 = std::_Regex_search2<wchar_t const *,std::allocator<std::sub_match<wchar_t const *>>,wchar_t,std::regex_traits<wchar_t>,wchar_t const *>(
+            (_DWORD)v13,
+            (int)v13 + 2 * (int)v25,
+            0,
+            (unsigned int)&v18,
+            16,
+            (__int64)v13);
+    goto LABEL_23;
+  }
+  v21 = *(_OWORD *)&off_180371DF8;
+  v15 = _mm_srli_si128(*a1, 8).m128i_u64[0];
+  v16 = 5LL;
+  if ( v15 <= 5 )
+    v16 = v15;
+  if ( !(unsigned int)_o__wcsnicmp(a1->m128i_i64[0], L"match", v16) && (_DWORD)v15 == DWORD2(v21) )
+  {
+    v14 = std::regex_match<std::char_traits<wchar_t>,std::allocator<wchar_t>,wchar_t,std::regex_traits<wchar_t>>(
+            v24,
+            &v18);
+LABEL_23:
+    LOBYTE(v8) = v14 != 0;
+    *(_QWORD *)&v17 = v8;
+    std::variant<std::wstring,__int64,unsigned __int64,double>::operator=<unsigned __int64,0>(a3, (__int64 *)&v17);
+    std::basic_regex<wchar_t,std::regex_traits<wchar_t>>::~basic_regex<wchar_t,std::regex_traits<wchar_t>>(&v18);
+    Microsoft::Diagnostics::ScenarioDef::EscalationProperties::~EscalationProperties((Microsoft::Diagnostics::ScenarioDef::EscalationProperties *)v22);
+    Microsoft::Diagnostics::ScenarioDef::EscalationProperties::~EscalationProperties((Microsoft::Diagnostics::ScenarioDef::EscalationProperties *)v24);
+    return 0LL;
+  }
+  if ( v18 && _InterlockedExchangeAdd((volatile signed __int32 *)v18 + 11, 0xFFFFFFFF) == 1 )
+    std::_Destroy_node(v18, 0LL);
+  v18 = 0LL;
+  std::locale::~locale((std::locale *)v20);
+  Microsoft::Diagnostics::ScenarioDef::EscalationProperties::~EscalationProperties((Microsoft::Diagnostics::ScenarioDef::EscalationProperties *)v22);
+  Microsoft::Diagnostics::ScenarioDef::EscalationProperties::~EscalationProperties((Microsoft::Diagnostics::ScenarioDef::EscalationProperties *)v24);
+  return 2277838928LL;
+}

@@ -1,0 +1,75 @@
+/*
+ * XREFs of ?SetEnlightenedUserAboutApp@CEnlightenmentPromptHelpers@@UEAAJPEAUHSTRING__@@@Z @ 0x1803B4170
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?reset@?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAG$0A@$$T@details@wil@@@details@wil@@QEAAXPEAG@Z @ 0x1800300EC (-reset@-$unique_storage@U-$resource_policy@PEAGP6AXPEAX@Z$1-CoTaskMemFree@@YAX0@ZU-$integral_con.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18007F9D4 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     __security_check_cookie @ 0x18010DC90 (__security_check_cookie.c)
+ *     ?SHRegSetString@@YAJPEAUHKEY__@@PEBG11@Z @ 0x1801A278C (-SHRegSetString@@YAJPEAUHKEY__@@PEBG11@Z.c)
+ *     ?ComputeUserHash@@YAJPEBGPEAPEAG@Z @ 0x1803B3BA4 (-ComputeUserHash@@YAJPEBGPEAPEAG@Z.c)
+ *     ?EnsureCallingProcessIsShellExperience@CallerIdentity@@YAJXZ @ 0x18052AE50 (-EnsureCallingProcessIsShellExperience@CallerIdentity@@YAJXZ.c)
+ */
+
+__int64 __fastcall CEnlightenmentPromptHelpers::SetEnlightenedUserAboutApp(
+        CEnlightenmentPromptHelpers *this,
+        HSTRING a2)
+{
+  int IsShellExperience; // eax
+  unsigned int v4; // ebx
+  char *StringRawBuffer; // rsi
+  int v7; // eax
+  void *v8; // rbx
+  unsigned int v9; // edi
+  __int64 v10; // rdx
+  LPVOID pv; // [rsp+20h] [rbp-18h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+
+  IsShellExperience = CallerIdentity::EnsureCallingProcessIsShellExperience(this);
+  v4 = IsShellExperience;
+  if ( IsShellExperience < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      135LL,
+      (__int64)"internal\\onecoreuapshell\\private\\inc\\sharedstoragesources\\enlightenmentprompthelpers.cpp",
+      (const char *)(unsigned int)IsShellExperience);
+    return v4;
+  }
+  pv = 0LL;
+  StringRawBuffer = (char *)WindowsGetStringRawBuffer(a2, 0LL);
+  wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,0,std::nullptr_t>>::reset(
+    &pv,
+    0LL);
+  v7 = ComputeUserHash(StringRawBuffer, (char **)&pv);
+  v8 = pv;
+  v9 = v7;
+  if ( v7 >= 0 )
+  {
+    v7 = SHRegSetString(
+           HKEY_CURRENT_USER,
+           L"Software\\Microsoft\\Windows\\CurrentVersion\\FileAssociations\\MicrosoftExperiences",
+           (const unsigned __int16 *)StringRawBuffer,
+           (BYTE *)pv);
+    v9 = v7;
+    if ( v7 >= 0 )
+    {
+      v9 = 0;
+      goto LABEL_9;
+    }
+    v10 = 142LL;
+  }
+  else
+  {
+    v10 = 139LL;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    v10,
+    (__int64)"internal\\onecoreuapshell\\private\\inc\\sharedstoragesources\\enlightenmentprompthelpers.cpp",
+    (const char *)(unsigned int)v7);
+LABEL_9:
+  if ( v8 )
+    CoTaskMemFree(v8);
+  return v9;
+}

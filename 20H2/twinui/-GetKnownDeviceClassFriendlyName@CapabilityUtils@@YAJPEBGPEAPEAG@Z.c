@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?GetKnownDeviceClassFriendlyName@CapabilityUtils@@YAJPEBGPEAPEAG@Z @ 0x180359014
+ * Callers:
+ *     ?GetCapabilityNameFromInterfaceClassGuid@CDeviceSettingsProvider@@AEAAJPEBGPEAPEAG@Z @ 0x18034B70C (-GetCapabilityNameFromInterfaceClassGuid@CDeviceSettingsProvider@@AEAAJPEBGPEAPEAG@Z.c)
+ *     ?GetDeviceClassFriendlyName@CapabilityUtils@@YAJPEBG0KPEAPEAG@Z @ 0x180358D6C (-GetDeviceClassFriendlyName@CapabilityUtils@@YAJPEBG0KPEAPEAG@Z.c)
+ * Callees:
+ *     ?_Initialize@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAJPEBG_K@Z @ 0x18006AC88 (-_Initialize@-$NativeString@V-$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAJPEBG_.c)
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ @ 0x18006B2C0 (-_Free@-$NativeString@V-$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ.c)
+ *     _Init_thread_footer @ 0x1800B8B04 (_Init_thread_footer.c)
+ *     _Init_thread_header @ 0x1800B8B74 (_Init_thread_header.c)
+ */
+
+__int64 __fastcall CapabilityUtils::GetKnownDeviceClassFriendlyName(
+        CapabilityUtils *this,
+        const unsigned __int16 *a2,
+        unsigned __int16 **a3)
+{
+  _QWORD *ThreadLocalStoragePointer; // rax
+  __int64 v5; // r8
+  int ObjectProperties; // ebx
+
+  ThreadLocalStoragePointer = NtCurrentTeb()->ThreadLocalStoragePointer;
+  v5 = (unsigned int)tls_index;
+  *(_QWORD *)a2 = 0LL;
+  if ( dword_1805A0DF0 > *(_DWORD *)(ThreadLocalStoragePointer[v5] + 4LL) )
+  {
+    Init_thread_header(&dword_1805A0DF0);
+    if ( dword_1805A0DF0 == -1 )
+    {
+      dword_1805A0594 = 0;
+      qword_1805A0598 = 0LL;
+      *(DEVPROPKEY *)byte_1805A0580 = DEVPKEY_DeviceInterfaceClass_Name;
+      Init_thread_footer(&dword_1805A0DF0);
+    }
+  }
+  ObjectProperties = DevGetObjectProperties(4LL, this, 4LL, 1LL);
+  if ( ObjectProperties >= 0 )
+    return (unsigned int)-2147467259;
+  return (unsigned int)ObjectProperties;
+}

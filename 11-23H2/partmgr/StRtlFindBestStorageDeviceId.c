@@ -1,8 +1,8 @@
 /*
- * XREFs of StRtlFindBestStorageDeviceId @ 0x1C000A878
+ * XREFs of StRtlFindBestStorageDeviceId @ 0x1C000A8E8
  * Callers:
- *     ?PmCollectTelemetry@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAU_DISK_TELEMETRY_INFO@@@Z @ 0x1C0021608 (-PmCollectTelemetry@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAU_DISK_TELEMETRY_INFO@@@Z.c)
- *     PmSetSnapshotInfo @ 0x1C0027BA4 (PmSetSnapshotInfo.c)
+ *     ?PmCollectTelemetry@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAU_DISK_TELEMETRY_INFO@@@Z @ 0x1C0022AB8 (-PmCollectTelemetry@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAU_DISK_TELEMETRY_INFO@@@Z.c)
+ *     PmSetSnapshotInfo @ 0x1C0029104 (PmSetSnapshotInfo.c)
  * Callees:
  *     <none>
  */
@@ -41,7 +41,7 @@ __int64 __fastcall StRtlFindBestStorageDeviceId(__int64 a1)
           if ( v5 != v8 )
           {
             v9 = 0;
-            v10 = &unk_1C0013BA0;
+            v10 = &unk_1C0014BA0;
             while ( v8 != *v10 )
             {
               if ( v5 == *v10 )
@@ -58,7 +58,7 @@ LABEL_15:
           if ( v6 != v11 )
           {
             v12 = 0;
-            v13 = &unk_1C0013BA8;
+            v13 = &unk_1C0014BA8;
             while ( v11 != *v13 )
             {
               if ( v6 == *v13 )

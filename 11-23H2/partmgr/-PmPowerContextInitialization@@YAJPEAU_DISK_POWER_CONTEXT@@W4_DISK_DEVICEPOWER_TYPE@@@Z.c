@@ -1,10 +1,10 @@
 /*
- * XREFs of ?PmPowerContextInitialization@@YAJPEAU_DISK_POWER_CONTEXT@@W4_DISK_DEVICEPOWER_TYPE@@@Z @ 0x1C000AA10
+ * XREFs of ?PmPowerContextInitialization@@YAJPEAU_DISK_POWER_CONTEXT@@W4_DISK_DEVICEPOWER_TYPE@@@Z @ 0x1C000AA80
  * Callers:
- *     PmPowerCounterEnable @ 0x1C000B084 (PmPowerCounterEnable.c)
+ *     PmPowerCounterEnable @ 0x1C000B0F4 (PmPowerCounterEnable.c)
  * Callees:
- *     ?PmQueryDWORDValueKey@@YAJPEAXPEBGPEAK@Z @ 0x1C000AE24 (-PmQueryDWORDValueKey@@YAJPEAXPEBGPEAK@Z.c)
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
+ *     ?PmQueryDWORDValueKey@@YAJPEAXPEBGPEAK@Z @ 0x1C000AE94 (-PmQueryDWORDValueKey@@YAJPEAXPEBGPEAK@Z.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
  */
 
 __int64 __fastcall PmPowerContextInitialization(_WORD *a1, int a2)
@@ -12,7 +12,7 @@ __int64 __fastcall PmPowerContextInitialization(_WORD *a1, int a2)
   NTSTATUS DWORDValueKey; // ebx
   int v4; // edx
   int v5; // edx
-  const WCHAR *v6; // rdx
+  const wchar_t *v6; // rdx
   _DWORD *v7; // rdi
   unsigned int v8; // esi
   const unsigned __int16 **v9; // r14
@@ -24,11 +24,11 @@ __int64 __fastcall PmPowerContextInitialization(_WORD *a1, int a2)
   unsigned int v15; // eax
   unsigned int v17[2]; // [rsp+28h] [rbp-E0h] BYREF
   HANDLE Handle; // [rsp+30h] [rbp-D8h] BYREF
-  void *DestinationString; // [rsp+38h] [rbp-D0h] BYREF
-  struct _UNICODE_STRING DestinationString_8; // [rsp+40h] [rbp-C8h] BYREF
-  struct _OBJECT_ATTRIBUTES ObjectAttributes_8; // [rsp+50h] [rbp-B8h] BYREF
-  void *KeyHandle; // [rsp+80h] [rbp-88h] BYREF
-  struct _UNICODE_STRING String; // [rsp+88h] [rbp-80h] BYREF
+  HANDLE DestinationString; // [rsp+38h] [rbp-D0h] BYREF
+  _UNICODE_STRING DestinationString_8; // [rsp+40h] [rbp-C8h] BYREF
+  _OBJECT_ATTRIBUTES ObjectAttributes_8; // [rsp+50h] [rbp-B8h] BYREF
+  HANDLE KeyHandle; // [rsp+80h] [rbp-88h] BYREF
+  _UNICODE_STRING String; // [rsp+88h] [rbp-80h] BYREF
   _QWORD v24[10]; // [rsp+98h] [rbp-70h] BYREF
   char v25; // [rsp+E8h] [rbp-20h] BYREF
 
@@ -59,7 +59,7 @@ __int64 __fastcall PmPowerContextInitialization(_WORD *a1, int a2)
       {
         if ( v5 != 1 )
           return (unsigned int)DWORDValueKey;
-        v6 = L"\\Registry\\Machine\\System\\CurrentControlSet\\Control\\Power\\EnergyEstimation\\Storage\\NVME";
+        v6 = (const wchar_t *)L"\\Registry\\Machine\\System\\CurrentControlSet\\Control\\Power\\EnergyEstimation\\Storage\\NVME";
       }
       else
       {
@@ -75,7 +75,7 @@ __int64 __fastcall PmPowerContextInitialization(_WORD *a1, int a2)
   {
     v6 = L"\\Registry\\Machine\\System\\CurrentControlSet\\Control\\Power\\EnergyEstimation\\Storage\\SD";
   }
-  RtlInitUnicodeString(&DestinationString_8, v6);
+  RtlInitUnicodeString(&DestinationString_8, (PCWSTR)v6);
   ObjectAttributes_8.Length = 48;
   ObjectAttributes_8.ObjectName = &DestinationString_8;
   ObjectAttributes_8.RootDirectory = 0LL;
@@ -121,7 +121,7 @@ __int64 __fastcall PmPowerContextInitialization(_WORD *a1, int a2)
               v11 = 0LL;
               v12 = 0;
               String.MaximumLength = 28;
-              String.Buffer = (PWSTR)&v25;
+              String.Buffer = (PWCH)&v25;
               if ( *a1 )
               {
                 while ( 1 )

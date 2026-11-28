@@ -1,0 +1,43 @@
+/*
+ * XREFs of ?InkWorkspace_LightDismissEvent@PWSExperienceManagerTelemetry@@SAXXZ @ 0x180235670
+ * Callers:
+ *     ?OnDismiss@CPenWorkspaceExperienceManager@@EEAAJXZ @ 0x180236C10 (-OnDismiss@CPenWorkspaceExperienceManager@@EEAAJXZ.c)
+ * Callees:
+ *     _tlgKeywordOn @ 0x18003EDAC (_tlgKeywordOn.c)
+ *     _tlgWriteTransfer_EventWriteTransfer @ 0x180041CFC (_tlgWriteTransfer_EventWriteTransfer.c)
+ *     __security_check_cookie @ 0x18009A680 (__security_check_cookie.c)
+ *     ?get@?$static_lazy@VPWSExperienceManagerLogging@@@details@wil@@QEAAPEAVPWSExperienceManagerLogging@@P6AXXZ@Z @ 0x18023EFB4 (-get@-$static_lazy@VPWSExperienceManagerLogging@@@details@wil@@QEAAPEAVPWSExperienceManagerLoggi.c)
+ */
+
+void __fastcall PWSExperienceManagerTelemetry::InkWorkspace_LightDismissEvent(__int64 a1)
+{
+  _DWORD *v1; // rcx
+  __int64 v2; // rcx
+  __int64 v3; // [rsp+30h] [rbp-48h] BYREF
+  _BYTE v4[32]; // [rsp+38h] [rbp-40h] BYREF
+  __int64 *v5; // [rsp+58h] [rbp-20h]
+  int v6; // [rsp+60h] [rbp-18h]
+  int v7; // [rsp+64h] [rbp-14h]
+
+  v1 = *(_DWORD **)(wil::details::static_lazy<PWSExperienceManagerLogging>::get(
+                      a1,
+                      _lambda_9fad4907241141dd7653dcd0fa4ba47d_::_lambda_invoker_cdecl_)
+                  + 8);
+  if ( *v1 > 5u )
+  {
+    if ( tlgKeywordOn((__int64)v1, 0x400000000000LL) )
+    {
+      v7 = 0;
+      v5 = &v3;
+      v3 = 0x2000000LL;
+      v6 = 8;
+      tlgWriteTransfer_EventWriteTransfer(
+        v2,
+        (unsigned __int8 *)dword_1804B15A5,
+        0LL,
+        0LL,
+        3u,
+        (PEVENT_DATA_DESCRIPTOR)v4);
+    }
+  }
+}

@@ -1,0 +1,48 @@
+/*
+ * XREFs of ??$emplace_hint@AEBUpiecewise_construct_t@std@@V?$tuple@AEBU_GUID@@@2@V?$tuple@$$V@2@@?$_Tree@V?$_Tmap_traits@U_GUID@@UStoredTestData@details@tip@@UCompareGUID@34@U?$allocator@U?$pair@$$CBU_GUID@@UStoredTestData@details@tip@@@std@@@details_abi@4@$0A@@std@@@std@@QEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBU_GUID@@UStoredTestData@details@tip@@@std@@@std@@@std@@@1@V?$_Tree_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBU_GUID@@UStoredTestData@details@tip@@@std@@@std@@@std@@@1@AEBUpiecewise_construct_t@1@$$QEAV?$tuple@AEBU_GUID@@@1@$$QEAV?$tuple@$$V@1@@Z @ 0x1800A96E4
+ * Callers:
+ *     ??A?$map@U_GUID@@UStoredTestData@details@tip@@UCompareGUID@34@U?$allocator@U?$pair@$$CBU_GUID@@UStoredTestData@details@tip@@@std@@@details_abi@4@@std@@QEAAAEAUStoredTestData@details@tip@@AEBU_GUID@@@Z @ 0x1800AADC8 (--A-$map@U_GUID@@UStoredTestData@details@tip@@UCompareGUID@34@U-$allocator@U-$pair@$$CBU_GUID@@U.c)
+ * Callees:
+ *     ??$_Insert_hint@AEAU?$pair@$$CBU_GUID@@UStoredTestData@details@tip@@@std@@PEAU?$_Tree_node@U?$pair@$$CBU_GUID@@UStoredTestData@details@tip@@@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@U_GUID@@UStoredTestData@details@tip@@UCompareGUID@34@U?$allocator@U?$pair@$$CBU_GUID@@UStoredTestData@details@tip@@@std@@@details_abi@4@$0A@@std@@@std@@IEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBU_GUID@@UStoredTestData@details@tip@@@std@@@std@@@std@@@1@V?$_Tree_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBU_GUID@@UStoredTestData@details@tip@@@std@@@std@@@std@@@1@AEAU?$pair@$$CBU_GUID@@UStoredTestData@details@tip@@@1@PEAU?$_Tree_node@U?$pair@$$CBU_GUID@@UStoredTestData@details@tip@@@std@@PEAX@1@@Z @ 0x1800A7CE0 (--$_Insert_hint@AEAU-$pair@$$CBU_GUID@@UStoredTestData@details@tip@@@std@@PEAU-$_Tree_node@U-$pa.c)
+ *     ?RtlAllocateFastFailOnErr@details_abi@tip@@YAPEAX_K@Z @ 0x1800B2E30 (-RtlAllocateFastFailOnErr@details_abi@tip@@YAPEAX_K@Z.c)
+ *     memset_0 @ 0x1800B5F9F (memset_0.c)
+ */
+
+__int64 *__fastcall std::_Tree<std::_Tmap_traits<_GUID,tip::details::StoredTestData,tip::details::CompareGUID,tip::details_abi::allocator<std::pair<_GUID const,tip::details::StoredTestData>>,0>>::emplace_hint<std::piecewise_construct_t const &,std::tuple<_GUID const &>,std::tuple<>>(
+        __int64 *a1,
+        __int64 *a2,
+        __int64 a3,
+        __int64 a4,
+        _OWORD **a5)
+{
+  __int64 v5; // rdi
+  _OWORD *FastFailOnErr; // rsi
+
+  v5 = *a1;
+  FastFailOnErr = tip::details_abi::RtlAllocateFastFailOnErr(0x90uLL, (unsigned __int64)a2);
+  FastFailOnErr[2] = **a5;
+  memset_0((char *)FastFailOnErr + 52, 0, 0x5CuLL);
+  *((_WORD *)FastFailOnErr + 26) = 1;
+  *((_DWORD *)FastFailOnErr + 12) = 0;
+  *((_DWORD *)FastFailOnErr + 14) = 0;
+  *(_OWORD *)((char *)FastFailOnErr + 60) = 0LL;
+  *((_QWORD *)FastFailOnErr + 10) = 0LL;
+  *((_DWORD *)FastFailOnErr + 22) = 0;
+  *((_QWORD *)FastFailOnErr + 12) = 0LL;
+  *((_QWORD *)FastFailOnErr + 13) = 0LL;
+  *((_DWORD *)FastFailOnErr + 28) = 0;
+  *((_QWORD *)FastFailOnErr + 15) = 0LL;
+  *((_QWORD *)FastFailOnErr + 16) = 0LL;
+  *((_DWORD *)FastFailOnErr + 34) = 0;
+  *(_QWORD *)FastFailOnErr = v5;
+  *((_QWORD *)FastFailOnErr + 1) = v5;
+  *((_QWORD *)FastFailOnErr + 2) = v5;
+  *((_WORD *)FastFailOnErr + 12) = 0;
+  std::_Tree<std::_Tmap_traits<_GUID,tip::details::StoredTestData,tip::details::CompareGUID,tip::details_abi::allocator<std::pair<_GUID const,tip::details::StoredTestData>>,0>>::_Insert_hint<std::pair<_GUID const,tip::details::StoredTestData> &,std::_Tree_node<std::pair<_GUID const,tip::details::StoredTestData>,void *> *>(
+    a1,
+    a2,
+    a3,
+    FastFailOnErr + 2,
+    (__int64)FastFailOnErr);
+  return a2;
+}

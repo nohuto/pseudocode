@@ -1,0 +1,81 @@
+/*
+ * XREFs of NtfsMoveQuotaOwner @ 0x1C00F60D0
+ * Callers:
+ *     NtfsModifySecurity @ 0x1C00F5CA0 (NtfsModifySecurity.c)
+ * Callees:
+ *     NtfsAcquireExclusiveScbEx @ 0x1C0006E3C (NtfsAcquireExclusiveScbEx.c)
+ *     NtfsReleaseFcb @ 0x1C000F4D0 (NtfsReleaseFcb.c)
+ *     NtfsRaiseStatusInternal @ 0x1C001B020 (NtfsRaiseStatusInternal.c)
+ *     memset @ 0x1C0026280 (memset.c)
+ *     NtfsStatusTraceAndDebugInternal @ 0x1C0026380 (NtfsStatusTraceAndDebugInternal.c)
+ *     NtfsAttachRepairInfoPriv @ 0x1C003BF88 (NtfsAttachRepairInfoPriv.c)
+ *     NtfsLookupInFileRecord @ 0x1C00C4CC0 (NtfsLookupInFileRecord.c)
+ *     NtfsCleanupAttributeContext @ 0x1C00E48A0 (NtfsCleanupAttributeContext.c)
+ *     NtfsGetOwnerId @ 0x1C0107EE8 (NtfsGetOwnerId.c)
+ *     NtfsAttachCorruption_BadFRS @ 0x1C016940C (NtfsAttachCorruption_BadFRS.c)
+ *     NtfsInitializeQuotaControlBlock @ 0x1C0192DD4 (NtfsInitializeQuotaControlBlock.c)
+ *     NtfsUpdateFileQuota @ 0x1C01949A0 (NtfsUpdateFileQuota.c)
+ */
+
+void __fastcall NtfsMoveQuotaOwner(__int64 a1, __int64 a2, PSECURITY_DESCRIPTOR SecurityDescriptor, __int64 a4)
+{
+  int OwnerSecurityDescriptor; // eax
+  int v8; // esi
+  unsigned int OwnerId; // r15d
+  int v10; // r9d
+  __int64 v11; // rcx
+  __int64 v12; // rsi
+  __int64 v13; // rcx
+  BOOLEAN OwnerDefaulted[8]; // [rsp+50h] [rbp-98h] BYREF
+  __int64 v15; // [rsp+58h] [rbp-90h]
+  PSID Owner; // [rsp+60h] [rbp-88h] BYREF
+  _QWORD v17[12]; // [rsp+70h] [rbp-78h] BYREF
+
+  Owner = 0LL;
+  if ( *(_QWORD *)(a2 + 200) )
+  {
+    OwnerSecurityDescriptor = RtlGetOwnerSecurityDescriptor(SecurityDescriptor, &Owner, OwnerDefaulted);
+    v8 = OwnerSecurityDescriptor;
+    if ( OwnerSecurityDescriptor < 0 )
+    {
+      if ( (_BYTE)NtfsStatusDebugFlags )
+        NtfsStatusTraceAndDebugInternal(a1, OwnerSecurityDescriptor, 2755751);
+      NtfsRaiseStatusInternal(a1, v8, 0, a2, 2755751LL);
+    }
+    if ( Owner )
+    {
+      OwnerId = NtfsGetOwnerId(a1, Owner);
+      if ( OwnerId != *(_DWORD *)(a2 + 240) )
+      {
+        memset(v17, 0, 0x58uLL);
+        NtfsAcquireExclusiveScbEx(a1, *(_QWORD *)(*(_QWORD *)(a2 + 88) + 136LL));
+        if ( !NtfsLookupInFileRecord(a1, a2, (_DWORD *)(a2 + 8), 16, 0LL, 0LL, 0, 0LL, 0, (__int64)v17) )
+        {
+          NtfsAttachCorruption_BadFRS(a1, 2, 2755808, v10, a2 + 8, a2);
+          NtfsAttachRepairInfoPriv(a1, 256, 0LL, (_LIST_ENTRY *)0x8E002A0CE0LL);
+          if ( (_BYTE)NtfsStatusDebugFlags )
+            NtfsStatusTraceAndDebugInternal(a1, -1073741566, 2755808);
+          NtfsRaiseStatusInternal(a1, -1073741566, a2 + 8, a2, 2755808LL);
+        }
+        v11 = *(unsigned __int16 *)(v17[0] + 20LL);
+        v12 = -*(_QWORD *)(v11 + v17[0] + 56);
+        v15 = v12;
+        NtfsCleanupAttributeContext(v11, v17);
+        NtfsUpdateFileQuota(a1, a2, 0);
+        if ( a4 )
+        {
+          *(_QWORD *)a4 = -v12;
+          *(_QWORD *)(a4 + 8) = *(_QWORD *)(a2 + 200);
+          *(_WORD *)(a4 + 16) |= 1u;
+        }
+        *(_DWORD *)(a2 + 240) = OwnerId;
+        *(_QWORD *)(a2 + 200) = NtfsInitializeQuotaControlBlock(*(_QWORD *)(a2 + 88), OwnerId);
+        v15 = -v12;
+        NtfsUpdateFileQuota(a1, a2, 1);
+        *(_DWORD *)(a2 + 4) |= 0x10u;
+        NtfsCleanupAttributeContext(v13, v17);
+        NtfsReleaseFcb(a1, *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a2 + 88) + 136LL) + 168LL));
+      }
+    }
+  }
+}

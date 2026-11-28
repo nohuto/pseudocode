@@ -1,0 +1,238 @@
+/*
+ * XREFs of ?_InitializeColumnListWithEncryptionOwners@CTopViewDescription@@AEAAJPEBGPEAUIPropertyBag@@@Z @ 0x180088D98
+ * Callers:
+ *     ?Initialize@CTopViewDescription@@QEAAJPEBG@Z @ 0x180088E68 (-Initialize@CTopViewDescription@@QEAAJPEBG@Z.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIStartMenuAppItems2@@@WRL@Microsoft@@IEAAKXZ @ 0x18004DB28 (-InternalRelease@-$ComPtr@UIStartMenuAppItems2@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ?Return_HrPreRelease@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18008A354 (-Return_HrPreRelease@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ @ 0x18009DB8C (-_Free@-$NativeString@V-$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ.c)
+ *     ?SetProgressForApp@CStateChangeRegistryPackageChangeListener@@MEAAXPEBGI@Z @ 0x18010AAD0 (-SetProgressForApp@CStateChangeRegistryPackageChangeListener@@MEAAXPEBGI@Z.c)
+ *     __security_check_cookie @ 0x180156EB0 (__security_check_cookie.c)
+ *     ?_StringFromPropertyDescriptionList@CTopViewDescription@@AEAAJPEAUIPropertyDescriptionList@@PEAPEAG@Z @ 0x1802068E0 (-_StringFromPropertyDescriptionList@CTopViewDescription@@AEAAJPEAUIPropertyDescriptionList@@PEAP.c)
+ */
+
+__int64 __fastcall CTopViewDescription::_InitializeColumnListWithEncryptionOwners(
+        unsigned __int16 **this,
+        const unsigned __int16 *a2,
+        struct IPropertyBag *a3)
+{
+  HRESULT v5; // eax
+  unsigned int v6; // ebx
+  __int64 v7; // rdx
+  __int64 v9; // rdx
+  __int64 v10; // rdx
+  __int64 v11; // rdx
+  __int64 v12; // rdx
+  __int64 v13; // rdx
+  __int64 v14; // rdx
+  __int64 v15; // rdx
+  __int64 v16; // rdx
+  __int64 v17; // rax
+  HRESULT v18; // eax
+  int v19; // eax
+  __int64 v20; // rdx
+  int v21; // eax
+  __int64 v22; // rdx
+  int v23; // eax
+  CTopViewDescription *v24; // rcx
+  __int64 v25; // rdx
+  __int64 v26; // [rsp+20h] [rbp-50h] BYREF
+  __int64 v27; // [rsp+28h] [rbp-48h] BYREF
+  struct IPropertyDescriptionList *v28; // [rsp+30h] [rbp-40h] BYREF
+  PWSTR value; // [rsp+38h] [rbp-38h] BYREF
+  __int64 v30; // [rsp+40h] [rbp-30h]
+  __int64 v31; // [rsp+48h] [rbp-28h]
+  CLSID pclsid; // [rsp+50h] [rbp-20h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+18h]
+
+  v5 = CLSIDFromString(a2, &pclsid);
+  v6 = v5;
+  if ( v5 >= 0 )
+  {
+    v7 = *(_QWORD *)&pclsid.Data1 - *(_QWORD *)&FOLDERTYPEID_Generic.Data1;
+    if ( *(_QWORD *)&pclsid.Data1 == *(_QWORD *)&FOLDERTYPEID_Generic.Data1 )
+      v7 = *(_QWORD *)pclsid.Data4 - *(_QWORD *)FOLDERTYPEID_Generic.Data4;
+    if ( v7 )
+    {
+      v9 = *(_QWORD *)&pclsid.Data1 - *(_QWORD *)&FOLDERTYPEID_Documents.Data1;
+      if ( *(_QWORD *)&pclsid.Data1 == *(_QWORD *)&FOLDERTYPEID_Documents.Data1 )
+        v9 = *(_QWORD *)pclsid.Data4 - *(_QWORD *)FOLDERTYPEID_Documents.Data4;
+      if ( v9 )
+      {
+        v10 = *(_QWORD *)&pclsid.Data1 - *(_QWORD *)&FOLDERTYPEID_Pictures.Data1;
+        if ( *(_QWORD *)&pclsid.Data1 == *(_QWORD *)&FOLDERTYPEID_Pictures.Data1 )
+          v10 = *(_QWORD *)pclsid.Data4 - *(_QWORD *)FOLDERTYPEID_Pictures.Data4;
+        if ( v10 )
+        {
+          v11 = *(_QWORD *)&pclsid.Data1 - *(_QWORD *)&FOLDERTYPEID_Music.Data1;
+          if ( *(_QWORD *)&pclsid.Data1 == *(_QWORD *)&FOLDERTYPEID_Music.Data1 )
+            v11 = *(_QWORD *)pclsid.Data4 - *(_QWORD *)FOLDERTYPEID_Music.Data4;
+          if ( v11 )
+          {
+            v12 = *(_QWORD *)&pclsid.Data1 - *(_QWORD *)&FOLDERTYPEID_Videos.Data1;
+            if ( *(_QWORD *)&pclsid.Data1 == *(_QWORD *)&FOLDERTYPEID_Videos.Data1 )
+              v12 = *(_QWORD *)pclsid.Data4 - *(_QWORD *)FOLDERTYPEID_Videos.Data4;
+            if ( v12 )
+            {
+              v13 = *(_QWORD *)&pclsid.Data1 - *(_QWORD *)&FOLDERTYPEID_StorageProviderGeneric.Data1;
+              if ( *(_QWORD *)&pclsid.Data1 == *(_QWORD *)&FOLDERTYPEID_StorageProviderGeneric.Data1 )
+                v13 = *(_QWORD *)pclsid.Data4 - *(_QWORD *)FOLDERTYPEID_StorageProviderGeneric.Data4;
+              if ( v13 )
+              {
+                v14 = *(_QWORD *)&pclsid.Data1 - *(_QWORD *)&FOLDERTYPEID_StorageProviderDocuments.Data1;
+                if ( *(_QWORD *)&pclsid.Data1 == *(_QWORD *)&FOLDERTYPEID_StorageProviderDocuments.Data1 )
+                  v14 = *(_QWORD *)pclsid.Data4 - *(_QWORD *)FOLDERTYPEID_StorageProviderDocuments.Data4;
+                if ( v14 )
+                {
+                  v15 = *(_QWORD *)&pclsid.Data1 - *(_QWORD *)&FOLDERTYPEID_StorageProviderPictures.Data1;
+                  if ( *(_QWORD *)&pclsid.Data1 == *(_QWORD *)&FOLDERTYPEID_StorageProviderPictures.Data1 )
+                    v15 = *(_QWORD *)pclsid.Data4 - *(_QWORD *)FOLDERTYPEID_StorageProviderPictures.Data4;
+                  if ( v15 )
+                  {
+                    v16 = *(_QWORD *)&pclsid.Data1 - *(_QWORD *)&FOLDERTYPEID_StorageProviderMusic.Data1;
+                    if ( *(_QWORD *)&pclsid.Data1 == *(_QWORD *)&FOLDERTYPEID_StorageProviderMusic.Data1 )
+                      v16 = *(_QWORD *)pclsid.Data4 - *(_QWORD *)FOLDERTYPEID_StorageProviderMusic.Data4;
+                    if ( v16 )
+                    {
+                      v17 = *(_QWORD *)&pclsid.Data1 - *(_QWORD *)&FOLDERTYPEID_StorageProviderVideos.Data1;
+                      if ( *(_QWORD *)&pclsid.Data1 == *(_QWORD *)&FOLDERTYPEID_StorageProviderVideos.Data1 )
+                        v17 = *(_QWORD *)pclsid.Data4 - *(_QWORD *)FOLDERTYPEID_StorageProviderVideos.Data4;
+                      if ( v17 )
+                        return 2147942487LL;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    if ( !(unsigned int)EdpGetIsManaged(*(_QWORD *)pclsid.Data4) )
+      return 2147500037LL;
+    value = 0LL;
+    v30 = 0LL;
+    v31 = 0LL;
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(&value);
+    v30 = -1LL;
+    v31 = -1LL;
+    v18 = PSPropertyBag_ReadStrAlloc(a3, L"ColumnList", &value);
+    v6 = v18;
+    if ( v18 < 0 )
+    {
+      wil::details::in1diag3::Return_HrPreRelease(
+        retaddr,
+        (void *)0x493,
+        (unsigned int)"shell\\shell32\\foldertypes.cpp",
+        (const char *)(unsigned int)v18,
+        v26);
+LABEL_60:
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(&value);
+      return v6;
+    }
+    v26 = 0LL;
+    Microsoft::WRL::ComPtr<IStartMenuAppItems2>::InternalRelease(&v26);
+    v19 = PSCreatePropertyDescriptionList(&GUID_1c943eb9_337c_46de_a85a_77942b039099, &v26);
+    v6 = v19;
+    if ( v19 < 0 )
+    {
+      v20 = 1174LL;
+LABEL_45:
+      wil::details::in1diag3::Return_HrPreRelease(
+        retaddr,
+        (void *)v20,
+        (unsigned int)"shell\\shell32\\foldertypes.cpp",
+        (const char *)(unsigned int)v19,
+        v26);
+LABEL_59:
+      Microsoft::WRL::ComPtr<IStartMenuAppItems2>::InternalRelease(&v26);
+      goto LABEL_60;
+    }
+    v19 = (*(__int64 (__fastcall **)(__int64, PWSTR))(*(_QWORD *)v26 + 32LL))(v26, value);
+    v6 = v19;
+    if ( v19 < 0 )
+    {
+      v20 = 1176LL;
+      goto LABEL_45;
+    }
+    v19 = (*(__int64 (__fastcall **)(__int64, const PROPERTYKEY *, __int64))(*(_QWORD *)v26 + 56LL))(
+            v26,
+            &PKEY_Security_EncryptionOwners,
+            16LL);
+    v6 = v19;
+    if ( v19 < 0 )
+    {
+      v20 = 1179LL;
+      goto LABEL_45;
+    }
+    v27 = 0LL;
+    Microsoft::WRL::ComPtr<IStartMenuAppItems2>::InternalRelease(&v27);
+    v21 = (**(__int64 (__fastcall ***)(__int64, GUID *, __int64 *))v26)(
+            v26,
+            &GUID_706db0c9_ebd7_4b5e_82cc_0fe1b932f455,
+            &v27);
+    v6 = v21;
+    if ( v21 < 0 )
+    {
+      v22 = 1182LL;
+LABEL_50:
+      wil::details::in1diag3::Return_HrPreRelease(
+        retaddr,
+        (void *)v22,
+        (unsigned int)"shell\\shell32\\foldertypes.cpp",
+        (const char *)(unsigned int)v21,
+        v26);
+LABEL_58:
+      Microsoft::WRL::ComPtr<IStartMenuAppItems2>::InternalRelease(&v27);
+      goto LABEL_59;
+    }
+    v21 = (*(__int64 (__fastcall **)(__int64, PROPERTYKEY **, __int64))(*(_QWORD *)v27 + 24LL))(
+            v27,
+            &off_1806862C0,
+            2LL);
+    v6 = v21;
+    if ( v21 < 0 )
+    {
+      v22 = 1185LL;
+      goto LABEL_50;
+    }
+    v28 = 0LL;
+    Microsoft::WRL::ComPtr<IStartMenuAppItems2>::InternalRelease((__int64 *)&v28);
+    v23 = (**(__int64 (__fastcall ***)(__int64, GUID *, struct IPropertyDescriptionList **))v27)(
+            v27,
+            &GUID_1f9fc1d0_c39b_4b26_817f_011967d3440e,
+            &v28);
+    v6 = v23;
+    if ( v23 >= 0 )
+    {
+      v23 = CTopViewDescription::_StringFromPropertyDescriptionList(v24, v28, this + 149);
+      v6 = v23;
+      if ( v23 >= 0 )
+      {
+        v6 = 0;
+        goto LABEL_57;
+      }
+      v25 = 1191LL;
+    }
+    else
+    {
+      v25 = 1188LL;
+    }
+    wil::details::in1diag3::Return_HrPreRelease(
+      retaddr,
+      (void *)v25,
+      (unsigned int)"shell\\shell32\\foldertypes.cpp",
+      (const char *)(unsigned int)v23,
+      v26);
+LABEL_57:
+    Microsoft::WRL::ComPtr<IStartMenuAppItems2>::InternalRelease((__int64 *)&v28);
+    goto LABEL_58;
+  }
+  wil::details::in1diag3::Return_HrPreRelease(
+    retaddr,
+    (void *)0x47A,
+    (unsigned int)"shell\\shell32\\foldertypes.cpp",
+    (const char *)(unsigned int)v5,
+    v26);
+  return v6;
+}

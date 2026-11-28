@@ -1,0 +1,12 @@
+/*
+ * XREFs of __lambda_61f6224c0980ca8388a5a985b192704f_::operator()_::_1_::dtor$0 @ 0x18017146F
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall _lambda_61f6224c0980ca8388a5a985b192704f_::operator()_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  wil::ActivityThreadWatcher::~ActivityThreadWatcher((LPVOID *)(a2 + 64));
+}

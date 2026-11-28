@@ -1,0 +1,21 @@
+/*
+ * XREFs of ??4?$cloud_store_data@ULunarCalendar@Data@Windows@@@wil@@QEAAAEAV01@$$QEAV01@@Z @ 0x180105AD4
+ * Callers:
+ *     wil::details::functor_wrapper_other__lambda_a6a77821d949a0a2b5f7c05532d6e8b2__&___ptr64_wil::cloud_store_data_Windows::Data::LunarCalendar___::Run @ 0x18003E660 (wil--details--functor_wrapper_other__lambda_a6a77821d949a0a2b5f7c05532d6e8b2__-___ptr64_wil--clo.c)
+ *     ?DoGetValueAsyncWork@CLunarCalendarLanguageSetting@DataModel@SystemSettings@@MEAAXXZ @ 0x1801063A0 (-DoGetValueAsyncWork@CLunarCalendarLanguageSetting@DataModel@SystemSettings@@MEAAXXZ.c)
+ * Callees:
+ *     ??4?$com_ptr_t@UICloudStoreData@Cloud@Storage@Internal@Windows@@Uerr_exception_policy@wil@@@wil@@QEAAAEAV01@$$QEAV01@@Z @ 0x18003DEB8 (--4-$com_ptr_t@UICloudStoreData@Cloud@Storage@Internal@Windows@@Uerr_exception_policy@wil@@@wil@.c)
+ */
+
+__int64 __fastcall wil::cloud_store_data<Windows::Data::LunarCalendar>::operator=(__int64 a1, __int64 a2)
+{
+  *(_DWORD *)a1 = *(_DWORD *)a2;
+  *(_QWORD *)(a1 + 8) = *(_QWORD *)(a2 + 8);
+  wil::com_ptr_t<Windows::Internal::Storage::Cloud::ICloudStoreData,wil::err_exception_policy>::operator=(
+    (__int64 *)(a1 + 16),
+    (__int64 *)(a2 + 16));
+  *(_BYTE *)(a1 + 24) = *(_BYTE *)(a2 + 24);
+  *(_BYTE *)(a1 + 25) = *(_BYTE *)(a2 + 25);
+  *(_BYTE *)(a1 + 26) = *(_BYTE *)(a2 + 26);
+  return a1;
+}

@@ -1,9 +1,9 @@
 /*
- * XREFs of PartitionIoctlGetDeviceNumberEx @ 0x1C001DB38
+ * XREFs of PartitionIoctlGetDeviceNumberEx @ 0x1C001EFB8
  * Callers:
- *     ?PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C00027E0 (-PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0002810 (-PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
- *     PartitionForwardIrpSynchronously @ 0x1C001DBB8 (PartitionForwardIrpSynchronously.c)
+ *     PartitionForwardIrpSynchronously @ 0x1C001F038 (PartitionForwardIrpSynchronously.c)
  */
 
 __int64 __fastcall PartitionIoctlGetDeviceNumberEx(__int64 a1, __int64 a2)

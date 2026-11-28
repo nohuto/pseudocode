@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CCHTQuickIMEData::_OnModeChangeKeyChanged_::_1_::dtor$3 @ 0x1801354E2
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CCHTQuickIMEData::_OnModeChangeKeyChanged_::_1_::dtor_3(__int64 a1, __int64 a2)
+{
+  IMENotification::~IMENotification((void **)(a2 + 48));
+}

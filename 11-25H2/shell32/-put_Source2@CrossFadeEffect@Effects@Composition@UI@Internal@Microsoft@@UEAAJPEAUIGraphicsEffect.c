@@ -1,0 +1,15 @@
+/*
+ * XREFs of ?put_Source2@CrossFadeEffect@Effects@Composition@UI@Internal@Microsoft@@UEAAJPEAUIGraphicsEffectSource@2Graphics@Windows@@@Z @ 0x180179C90
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??4?$ComPtr@UIItemValueProvider@Storage@Internal@Windows@@@WRL@Microsoft@@QEAAAEAV012@PEAUIItemValueProvider@Storage@Internal@Windows@@@Z @ 0x18001ED98 (--4-$ComPtr@UIItemValueProvider@Storage@Internal@Windows@@@WRL@Microsoft@@QEAAAEAV012@PEAUIItemV.c)
+ */
+
+__int64 __fastcall Microsoft::Internal::UI::Composition::Effects::CrossFadeEffect::put_Source2(
+        Microsoft::Internal::UI::Composition::Effects::CrossFadeEffect *this,
+        struct Windows::Graphics::Effects::IGraphicsEffectSource *a2)
+{
+  Microsoft::WRL::ComPtr<Windows::Internal::Storage::IItemValueProvider>::operator=((__int64 *)this + 5, (__int64)a2);
+  return 0LL;
+}

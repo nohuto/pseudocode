@@ -1,0 +1,14 @@
+/*
+ * XREFs of _bond::detail::NextProtocol_bond::InputBuffer_bond::To_bond::Void_bond::RequiredFieldValiadator_bond::Void____boost::mpl::l_iter_boost::mpl::l_item_boost::mpl::long__3__bond::MafiaBinaryReader_bond::InputBuffer__boost::mpl::l_item_boost::mpl::long__2__bond::SimpleProtocolReader_bond::InputBuffer__boost::mpl::l_item_boost::mpl::long__1__bond::CompactBinaryReader_bond::InputBuffer__boost::mpl::l_end__________::_1_::dtor$2 @ 0x1802B1194
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall bond::detail::NextProtocol_bond::InputBuffer_bond::To_bond::Void_bond::RequiredFieldValiadator_bond::Void____boost::mpl::l_iter_boost::mpl::l_item_boost::mpl::long__3__bond::MafiaBinaryReader_bond::InputBuffer__boost::mpl::l_item_boost::mpl::long__2__bond::SimpleProtocolReader_bond::InputBuffer__boost::mpl::l_item_boost::mpl::long__1__bond::CompactBinaryReader_bond::InputBuffer__boost::mpl::l_end__________::_1_::dtor_2(
+        __int64 a1,
+        __int64 a2)
+{
+  bond::bonded<void,bond::ProtocolReader<bond::InputBuffer>>::~bonded<void,bond::ProtocolReader<bond::InputBuffer>>((bond::bonded<void,bond::ProtocolReader<bond::InputBuffer> > *)(a2 + 400));
+}

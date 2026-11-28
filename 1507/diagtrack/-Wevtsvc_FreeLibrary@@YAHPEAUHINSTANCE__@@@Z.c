@@ -1,0 +1,49 @@
+/*
+ * XREFs of ?Wevtsvc_FreeLibrary@@YAHPEAUHINSTANCE__@@@Z @ 0x1800D5194
+ * Callers:
+ *     ?LoadAndValidateGlobalResource@ResourceHolder@@QEAAKPEBG00E@Z @ 0x1800D4130 (-LoadAndValidateGlobalResource@ResourceHolder@@QEAAKPEBG00E@Z.c)
+ *     ?Close@ResourceHolder@@QEAAXXZ @ 0x1800D4654 (-Close@ResourceHolder@@QEAAXXZ.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall Wevtsvc_FreeLibrary(HINSTANCE hLibModule)
+{
+  int v2; // esi
+  unsigned int v3; // edi
+  HINSTANCE *i; // rbx
+  bool v6; // zf
+  HINSTANCE v7; // rcx
+  HINSTANCE **v8; // rax
+  HANDLE ProcessHeap; // rax
+
+  v2 = 0;
+  v3 = 0;
+  EnterCriticalSection(&g_LibraryCache);
+  for ( i = (HINSTANCE *)lpMem; i != (HINSTANCE *)&lpMem; i = (HINSTANCE *)*i )
+  {
+    if ( i[2] == hLibModule )
+    {
+      v6 = (*((_DWORD *)i + 6))-- == 1;
+      v2 = 1;
+      v3 = 1;
+      if ( v6 )
+      {
+        v7 = *i;
+        v8 = (HINSTANCE **)i[1];
+        if ( *((HINSTANCE **)*i + 1) != i || *v8 != i )
+          __fastfail(3u);
+        *v8 = (HINSTANCE *)v7;
+        *((_QWORD *)v7 + 1) = v8;
+        v3 = FreeLibrary(i[2]);
+        ProcessHeap = GetProcessHeap();
+        HeapFree(ProcessHeap, 0, i);
+      }
+      break;
+    }
+  }
+  LeaveCriticalSection(&g_LibraryCache);
+  if ( !v2 )
+    return FreeLibrary(hLibModule);
+  return v3;
+}

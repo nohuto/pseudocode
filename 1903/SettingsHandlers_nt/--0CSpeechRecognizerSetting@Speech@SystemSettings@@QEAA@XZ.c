@@ -1,0 +1,26 @@
+/*
+ * XREFs of ??0CSpeechRecognizerSetting@Speech@SystemSettings@@QEAA@XZ @ 0x180126D44
+ * Callers:
+ *     ?CreateInstance@CSpeechRecognizerSetting@Speech@SystemSettings@@SAJPEBUSettingDBItem@DataModel@3@PEAPEAUISettingItem@53@@Z @ 0x1801272A0 (-CreateInstance@CSpeechRecognizerSetting@Speech@SystemSettings@@SAJPEBUSettingDBItem@DataModel@3.c)
+ * Callees:
+ *     ??0CListSetting@DataModel@SystemSettings@@QEAA@XZ @ 0x1800B6DA4 (--0CListSetting@DataModel@SystemSettings@@QEAA@XZ.c)
+ */
+
+SystemSettings::Speech::CSpeechRecognizerSetting *__fastcall SystemSettings::Speech::CSpeechRecognizerSetting::CSpeechRecognizerSetting(
+        SystemSettings::Speech::CSpeechRecognizerSetting *this)
+{
+  SystemSettings::DataModel::CListSetting::CListSetting(this);
+  *((_QWORD *)this + 26) = 0LL;
+  *((_QWORD *)this + 27) = 0LL;
+  *((_QWORD *)this + 28) = 0LL;
+  *((_QWORD *)this + 29) = 0LL;
+  *((_QWORD *)this + 30) = 0LL;
+  *((_BYTE *)this + 248) = 0;
+  *(_QWORD *)this = &SystemSettings::Speech::CSpeechRecognizerSetting::`vftable'{for `SystemSettings::DataModel::ISettingItem'};
+  *((_QWORD *)this + 1) = &SystemSettings::RadialControllerSettings::CDevicesRadialControllerAvailableGlobalTool::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,IWeakReferenceSource,SystemSettings::DataModel::ISettingItemTelemetry,SystemSettings::DataModel::ISettingsAppNotification,SystemSettings::DataModel::ISettingItem2,Microsoft::WRL::FtmBase>'};
+  *((_QWORD *)this + 2) = &SystemSettings::DataModel::CCursorThicknessSetting::`vftable'{for `SystemSettings::DataModel::ISettingItemTelemetry'};
+  *((_QWORD *)this + 3) = &SystemSettings::DataModel::CGenericAsyncHelper<SystemSettings::DataModel::CCollectionSetting>::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,SystemSettings::DataModel::ISettingsAppNotification,SystemSettings::DataModel::ISettingItem2,Microsoft::WRL::FtmBase>'};
+  *((_QWORD *)this + 4) = &SystemSettings::Personalization::CSlideshowEnabledOnBattery::`vftable'{for `SystemSettings::DataModel::ISettingItem2'};
+  *((_QWORD *)this + 5) = &SystemSettings::DataModel::CDirectAccessMediaItemHandler::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>>'};
+  return this;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CIconListControl::_AddToolTipToList_::_1_::dtor$2 @ 0x1801B658A
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __fastcall CIconListControl::_AddToolTipToList_::_1_::dtor_2(__int64 a1, PROPVARIANT *a2)
+{
+  return CPropVariant::~CPropVariant(a2 + 3);
+}

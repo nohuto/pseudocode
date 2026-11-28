@@ -1,0 +1,15 @@
+/*
+ * XREFs of ?QueryInterface@CTypeAheadLocalMetadataProvider@@UEAAJAEBU_GUID@@PEAPEAX@Z @ 0x180536DB0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __fastcall CTypeAheadLocalMetadataProvider::QueryInterface(
+        CTypeAheadLocalMetadataProvider *this,
+        const struct _GUID *a2,
+        void **a3)
+{
+  return QISearch(this, &stru_18065A960, a2, a3);
+}

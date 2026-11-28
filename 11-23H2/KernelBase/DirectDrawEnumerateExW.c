@@ -1,0 +1,12 @@
+/*
+ * XREFs of DirectDrawEnumerateExW @ 0x18008FD80
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __stdcall DirectDrawEnumerateExW(LPDDENUMCALLBACKEXW lpCallback, LPVOID lpContext, DWORD dwFlags)
+{
+  return -2147467259;
+}

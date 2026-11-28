@@ -1,0 +1,30 @@
+/*
+ * XREFs of InitTablePointer_CounterSetTable_ @ 0x1800FAEE0
+ * Callers:
+ *     ?Open@PublisherManifestResource@@QEAAKPEB_WPEBU_GUID@@_N2@Z @ 0x1800FA108 (-Open@PublisherManifestResource@@QEAAKPEB_WPEBU_GUID@@_N2@Z.c)
+ * Callees:
+ *     ??$ValidateRecord@E@ResourceHolder@@QEBA_NKK@Z @ 0x1800FA4A0 (--$ValidateRecord@E@ResourceHolder@@QEBA_NKK@Z.c)
+ */
+
+char __fastcall InitTablePointer_CounterSetTable_(_QWORD *a1, _DWORD *a2, __int64 a3)
+{
+  unsigned int v4; // edx
+  _DWORD *v5; // rcx
+  _DWORD *v6; // r10
+  unsigned int v7; // r8d
+  __int64 v8; // r10
+  _QWORD *v9; // r11
+
+  if ( *a1 )
+    return 0;
+  if ( !ResourceHolder::ValidateRecord<unsigned char>(a2, *(_DWORD *)(a3 + 4), 16) )
+    return 0;
+  v6 = (_DWORD *)(*(_QWORD *)a2 + v4);
+  if ( *v6 != 1414681667 )
+    return 0;
+  v7 = v6[2];
+  if ( v7 > 0x7FFFFFF || !ResourceHolder::ValidateRecord<unsigned char>(v5, v4, 32 * v7 + 16) )
+    return 0;
+  *v9 = v8;
+  return 1;
+}

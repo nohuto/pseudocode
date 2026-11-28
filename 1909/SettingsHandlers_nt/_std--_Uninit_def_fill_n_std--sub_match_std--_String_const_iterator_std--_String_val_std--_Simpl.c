@@ -1,0 +1,12 @@
+/*
+ * XREFs of _std::_Uninit_def_fill_n_std::sub_match_std::_String_const_iterator_std::_String_val_std::_Simple_types_unsigned_short__________unsigned___int64_std::allocator_std::sub_match_std::_String_const_iterator_std::_String_val_std::_Simple_types_unsigned_short__________std::sub_match_std::_String_const_iterator_std::_String_val_std::_Simple_types_unsigned_short__________::_1_::catch$0 @ 0x18012C3F1
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _CxxThrowException_0 @ 0x180019D3C (_CxxThrowException_0.c)
+ */
+
+void __noreturn std::_Uninit_def_fill_n_std::sub_match_std::_String_const_iterator_std::_String_val_std::_Simple_types_unsigned_short__________unsigned___int64_std::allocator_std::sub_match_std::_String_const_iterator_std::_String_val_std::_Simple_types_unsigned_short__________std::sub_match_std::_String_const_iterator_std::_String_val_std::_Simple_types_unsigned_short__________::_1_::catch_0()
+{
+  throw;
+}

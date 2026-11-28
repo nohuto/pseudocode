@@ -1,0 +1,54 @@
+/*
+ * XREFs of NtfsFlushDiskCache @ 0x1C001F9F0
+ * Callers:
+ *     NtfsCheckpointVolume @ 0x1C00ABC20 (NtfsCheckpointVolume.c)
+ *     NtfsUpdateCorruptLogHeader @ 0x1C018AAAC (NtfsUpdateCorruptLogHeader.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1C0028E70 (_guard_dispatch_icall_nop.c)
+ *     NtfsStatusTraceAndDebugInternal @ 0x1C00292C0 (NtfsStatusTraceAndDebugInternal.c)
+ */
+
+__int64 __fastcall NtfsFlushDiskCache(__int64 a1)
+{
+  _DEVICE_OBJECT *v2; // rdi
+  PIRP v3; // rax
+  PIRP v4; // rbx
+  __int64 v5; // rax
+  __int64 v6; // rax
+  int v7; // eax
+  unsigned int v8; // edi
+  struct _KEVENT Event; // [rsp+38h] [rbp-20h] BYREF
+
+  v2 = *(_DEVICE_OBJECT **)(*(_QWORD *)(a1 + 16) + 16LL);
+  v3 = IoBuildAsynchronousFsdRequest(9u, v2, 0LL, 0, 0LL, 0LL);
+  v4 = v3;
+  if ( !v3 )
+    return 3221225626LL;
+  *((_QWORD *)v3 + 24) = a1;
+  v5 = *((_QWORD *)v3 + 23);
+  *(_QWORD *)(v5 - 24) = a1;
+  *(_QWORD *)(v5 - 32) = v2;
+  KeInitializeEvent(&Event, NotificationEvent, 0);
+  v6 = *((_QWORD *)v4 + 23);
+  *(_QWORD *)(v6 - 16) = &NtfsFlushDiskCacheCompletionRoutine;
+  *(_QWORD *)(v6 - 8) = &Event;
+  *(_BYTE *)(v6 - 69) = -32;
+  --*((_BYTE *)v4 + 67);
+  *((_QWORD *)v4 + 23) -= 72LL;
+  v7 = (*(__int64 (__fastcall **)(_DEVICE_OBJECT *, PIRP))(*((_QWORD *)v2 + 1) + 184LL))(v2, v4);
+  v8 = v7;
+  if ( v7 >= 0 )
+  {
+    if ( v7 == 259 )
+    {
+      KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
+      v8 = *((_DWORD *)v4 + 12);
+    }
+    else
+    {
+      KeClearEvent(&Event);
+    }
+  }
+  IoFreeIrp(v4);
+  return v8;
+}

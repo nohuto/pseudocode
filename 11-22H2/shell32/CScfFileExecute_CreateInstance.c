@@ -1,0 +1,35 @@
+/*
+ * XREFs of CScfFileExecute_CreateInstance @ 0x18044FD50
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x1800EF190 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x180168C10 (_guard_xfg_dispatch_icall_nop.c)
+ *     ??0CExecuteCommandBase@@QEAA@XZ @ 0x1802526A8 (--0CExecuteCommandBase@@QEAA@XZ.c)
+ */
+
+__int64 __fastcall CScfFileExecute_CreateInstance(__int64 a1, __int64 a2, _QWORD *a3)
+{
+  unsigned int v5; // edi
+  CExecuteCommandBase *v6; // rax
+  CExecuteCommandBase *v7; // rbx
+
+  *a3 = 0LL;
+  v5 = -2147024882;
+  v6 = (CExecuteCommandBase *)operator new(0x70uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v7 = v6;
+  if ( v6 )
+  {
+    CExecuteCommandBase::CExecuteCommandBase(v6);
+    *((_QWORD *)v7 + 2) = &CScfFileExecute::`vftable'{for `IExecuteCommand'};
+    *(_QWORD *)v7 = &CHelpExecute::`vftable'{for `CObjectWithSite'};
+    *((_QWORD *)v7 + 3) = &CRunAsNewUser::`vftable'{for `IObjectWithAssociationElement'};
+    *((_QWORD *)v7 + 4) = &CHelpExecute::`vftable'{for `IObjectWithSelection'};
+    v5 = ((__int64 (__fastcall *)(CExecuteCommandBase *, __int64, _QWORD *))CHelpExecute::`vftable'{for `CObjectWithSite'})(
+           v7,
+           a2,
+           a3);
+    (*(void (__fastcall **)(CExecuteCommandBase *))(*(_QWORD *)v7 + 16LL))(v7);
+  }
+  return v5;
+}

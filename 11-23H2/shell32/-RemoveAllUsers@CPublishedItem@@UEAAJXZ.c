@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?RemoveAllUsers@CPublishedItem@@UEAAJXZ @ 0x1805ABB60
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop @ 0x180169100 (_guard_xfg_dispatch_icall_nop.c)
+ *     DPA_DeletePtr @ 0x1801E01C4 (DPA_DeletePtr.c)
+ */
+
+__int64 __fastcall CPublishedItem::RemoveAllUsers(CPublishedItem *this)
+{
+  int *v1; // rax
+  int v3; // ebx
+  PVOID v4; // rax
+
+  v1 = (int *)*((_QWORD *)this + 11);
+  if ( v1 )
+  {
+    v3 = *v1;
+    while ( --v3 >= 0 )
+    {
+      v4 = DPA_DeletePtr(*((HDPA *)this + 11), v3);
+      (*(void (__fastcall **)(PVOID))(*(_QWORD *)v4 + 16LL))(v4);
+    }
+  }
+  return 0LL;
+}

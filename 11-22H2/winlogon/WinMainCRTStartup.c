@@ -1,0 +1,13 @@
+/*
+ * XREFs of WinMainCRTStartup @ 0x1400428F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_init_cookie @ 0x1400432B4 (__security_init_cookie.c)
+ */
+
+__int64 WinMainCRTStartup()
+{
+  _security_init_cookie();
+  return _mainCRTStartup();
+}

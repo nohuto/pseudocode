@@ -1,8 +1,8 @@
 /*
- * XREFs of RtlStringVPrintfWorkerW @ 0x1C0004188
+ * XREFs of RtlStringVPrintfWorkerW @ 0x1C00041D8
  * Callers:
- *     RtlStringCchPrintfW @ 0x1C000414C (RtlStringCchPrintfW.c)
- *     RtlStringCbPrintfW @ 0x1C0007B40 (RtlStringCbPrintfW.c)
+ *     RtlStringCchPrintfW @ 0x1C000419C (RtlStringCchPrintfW.c)
+ *     RtlStringCbPrintfW @ 0x1C0007B90 (RtlStringCbPrintfW.c)
  * Callees:
  *     <none>
  */

@@ -1,0 +1,31 @@
+/*
+ * XREFs of sub_18012CC50 @ 0x18012CC50
+ * Callers:
+ *     sub_180009540 @ 0x180009540 (sub_180009540.c)
+ *     sub_180009978 @ 0x180009978 (sub_180009978.c)
+ *     sub_180009A70 @ 0x180009A70 (sub_180009A70.c)
+ *     sub_180015500 @ 0x180015500 (sub_180015500.c)
+ *     sub_180015740 @ 0x180015740 (sub_180015740.c)
+ *     sub_18001D790 @ 0x18001D790 (sub_18001D790.c)
+ *     sub_180020020 @ 0x180020020 (sub_180020020.c)
+ *     sub_18058E550 @ 0x18058E550 (sub_18058E550.c)
+ *     sub_18058E5C0 @ 0x18058E5C0 (sub_18058E5C0.c)
+ *     sub_18058E620 @ 0x18058E620 (sub_18058E620.c)
+ *     sub_18058E670 @ 0x18058E670 (sub_18058E670.c)
+ *     sub_18058E6E0 @ 0x18058E6E0 (sub_18058E6E0.c)
+ *     sub_18058E770 @ 0x18058E770 (sub_18058E770.c)
+ *     sub_18058E830 @ 0x18058E830 (sub_18058E830.c)
+ *     sub_18058E8B0 @ 0x18058E8B0 (sub_18058E8B0.c)
+ *     sub_18058EB50 @ 0x18058EB50 (sub_18058EB50.c)
+ *     sub_18058EE90 @ 0x18058EE90 (sub_18058EE90.c)
+ *     sub_18058F1E0 @ 0x18058F1E0 (sub_18058F1E0.c)
+ * Callees:
+ *     <none>
+ */
+
+_RTL_CRITICAL_SECTION **__fastcall sub_18012CC50(_RTL_CRITICAL_SECTION **a1, _RTL_CRITICAL_SECTION *a2)
+{
+  EnterCriticalSection(a2);
+  *a1 = a2;
+  return a1;
+}

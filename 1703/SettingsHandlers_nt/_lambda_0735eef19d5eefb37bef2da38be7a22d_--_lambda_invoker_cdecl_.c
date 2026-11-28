@@ -1,0 +1,19 @@
+/*
+ * XREFs of _lambda_0735eef19d5eefb37bef2da38be7a22d_::_lambda_invoker_cdecl_ @ 0x1801DFB50
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1800404D0 (_guard_dispatch_icall_nop.c)
+ */
+
+void __fastcall lambda_0735eef19d5eefb37bef2da38be7a22d_::_lambda_invoker_cdecl_()
+{
+  BOOL fPending; // [rsp+30h] [rbp+8h] BYREF
+  LPVOID Context; // [rsp+38h] [rbp+10h] BYREF
+
+  if ( InitOnceBeginInitialize(&`VirtualDesktopsSettingsTelemetry::Instance'::`2'::wrapper, 1u, &fPending, &Context) )
+  {
+    if ( !fPending )
+      (*(void (__fastcall **)(LPVOID, _QWORD))(*(_QWORD *)Context + 24LL))(Context, 0LL);
+  }
+}

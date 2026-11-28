@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?AddJsonObjectToPayload@CJsonSerializerHelper@@QEAAJPEAUIJsonObject@Json@Data@Windows@@@Z @ 0x1801F7E94
+ * Callers:
+ *     ?AddMenuItemToJsonPayload@CInputDialExperienceManager@@AEAAJAEBUInputDialMenuItem@@@Z @ 0x1801E6AB0 (-AddMenuItemToJsonPayload@CInputDialExperienceManager@@AEAAJAEBUInputDialMenuItem@@@Z.c)
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180020E44 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?_AddObjectToArray@CJsonSerializerHelper@@AEAAJPEAUIJsonObject@Json@Data@Windows@@PEAUIJsonArray@345@@Z @ 0x1801F825C (-_AddObjectToArray@CJsonSerializerHelper@@AEAAJPEAUIJsonObject@Json@Data@Windows@@PEAUIJsonArray.c)
+ */
+
+__int64 __fastcall CJsonSerializerHelper::AddJsonObjectToPayload(
+        CJsonSerializerHelper *this,
+        struct Windows::Data::Json::IJsonObject *a2)
+{
+  int v2; // eax
+  unsigned int v3; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  v2 = CJsonSerializerHelper::_AddObjectToArray(this, a2, *(struct Windows::Data::Json::IJsonArray **)this);
+  v3 = v2;
+  if ( v2 < 0 )
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      81LL,
+      (__int64)"shell\\twinui\\inputdial\\experiencemanager\\jsonserializerhelper.cpp",
+      (const char *)(unsigned int)v2);
+  return v3;
+}

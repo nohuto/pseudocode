@@ -1,17 +1,17 @@
 /*
- * XREFs of PmCreateSpacesMetadata @ 0x1C001EEA8
+ * XREFs of PmCreateSpacesMetadata @ 0x1C0020328
  * Callers:
- *     PmIoctlCreateSpacesMetadata @ 0x1C001F0B8 (PmIoctlCreateSpacesMetadata.c)
+ *     PmIoctlCreateSpacesMetadata @ 0x1C0020538 (PmIoctlCreateSpacesMetadata.c)
  * Callees:
- *     ?CreateMetadata@SC_DRIVE@@QEAAJPEAGPEAVSC_DRIVE_HEADER@@_KE@Z @ 0x1C0005704 (-CreateMetadata@SC_DRIVE@@QEAAJPEAGPEAVSC_DRIVE_HEADER@@_KE@Z.c)
- *     ??1SC_DRIVE@@UEAA@XZ @ 0x1C0006FDC (--1SC_DRIVE@@UEAA@XZ.c)
- *     ?UpdateControl@SC_DISK@@QEAAJXZ @ 0x1C0007024 (-UpdateControl@SC_DISK@@QEAAJXZ.c)
- *     ?Initialize@PM_DRIVE@@QEAAJPEAU_DEVICE_EXTENSION@@@Z @ 0x1C0007058 (-Initialize@PM_DRIVE@@QEAAJPEAU_DEVICE_EXTENSION@@@Z.c)
- *     ?ScGetDriveHeaderVersion@@YAEW4_SC_VERSION@@@Z @ 0x1C0007088 (-ScGetDriveHeaderVersion@@YAEW4_SC_VERSION@@@Z.c)
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
- *     memset @ 0x1C000BA40 (memset.c)
- *     ??0PM_DRIVE@@QEAA@XZ @ 0x1C001EE78 (--0PM_DRIVE@@QEAA@XZ.c)
- *     ?Flush@PM_DRIVE@@QEAAJXZ @ 0x1C001EFE0 (-Flush@PM_DRIVE@@QEAAJXZ.c)
+ *     ?CreateMetadata@SC_DRIVE@@QEAAJPEAGPEAVSC_DRIVE_HEADER@@_KE@Z @ 0x1C0005754 (-CreateMetadata@SC_DRIVE@@QEAAJPEAGPEAVSC_DRIVE_HEADER@@_KE@Z.c)
+ *     ??1SC_DRIVE@@UEAA@XZ @ 0x1C000702C (--1SC_DRIVE@@UEAA@XZ.c)
+ *     ?UpdateControl@SC_DISK@@QEAAJXZ @ 0x1C0007074 (-UpdateControl@SC_DISK@@QEAAJXZ.c)
+ *     ?Initialize@PM_DRIVE@@QEAAJPEAU_DEVICE_EXTENSION@@@Z @ 0x1C00070A8 (-Initialize@PM_DRIVE@@QEAAJPEAU_DEVICE_EXTENSION@@@Z.c)
+ *     ?ScGetDriveHeaderVersion@@YAEW4_SC_VERSION@@@Z @ 0x1C00070D8 (-ScGetDriveHeaderVersion@@YAEW4_SC_VERSION@@@Z.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
+ *     ??0PM_DRIVE@@QEAA@XZ @ 0x1C00202F8 (--0PM_DRIVE@@QEAA@XZ.c)
+ *     ?Flush@PM_DRIVE@@QEAAJXZ @ 0x1C0020460 (-Flush@PM_DRIVE@@QEAAJXZ.c)
  */
 
 __int64 __fastcall PmCreateSpacesMetadata(struct _DEVICE_EXTENSION *a1, __int64 a2)

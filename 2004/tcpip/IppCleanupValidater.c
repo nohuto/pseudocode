@@ -1,0 +1,13 @@
+/*
+ * XREFs of IppCleanupValidater @ 0x1C015F6B0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall IppCleanupValidater(__int64 a1)
+{
+  FsbDestroyPool(*(_QWORD *)(a1 + 18112));
+  ExFreePoolWithTag(*(PVOID *)(a1 + 18216), 0);
+}

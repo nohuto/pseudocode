@@ -1,0 +1,145 @@
+/*
+ * XREFs of ?_CloseFile@CFileInUsePLMResolver@@AEAAJW4CloseType@1@@Z @ 0x18040C488
+ * Callers:
+ *     ?CloseFile@CFileInUsePLMResolver@@UEAAJXZ @ 0x18040BD90 (-CloseFile@CFileInUsePLMResolver@@UEAAJXZ.c)
+ *     ?_CloseFile@CFileInUsePLMResolver@@AEAAJW4CloseType@1@@Z @ 0x18040C488 (-_CloseFile@CFileInUsePLMResolver@@AEAAJW4CloseType@1@@Z.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ @ 0x180001FD8 (-InternalRelease@-$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ?SHProcessMessagesUntilEvent@@YAKPEAUHWND__@@PEAXK@Z @ 0x18007499C (-SHProcessMessagesUntilEvent@@YAKPEAUHWND__@@PEAXK@Z.c)
+ *     ?Release@?$CTSmartObj@PEAXV?$CAutoHandle_Policy@PEAX@@@@QEAAXXZ @ 0x18007AC64 (-Release@-$CTSmartObj@PEAXV-$CAutoHandle_Policy@PEAX@@@@QEAAXXZ.c)
+ *     ResultFromKnownLastError @ 0x1800C5D8C (ResultFromKnownLastError.c)
+ *     __security_check_cookie @ 0x1801A33D0 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1801B2170 (_guard_dispatch_icall_nop.c)
+ *     ?_CloseFile@CFileInUsePLMResolver@@AEAAJW4CloseType@1@@Z @ 0x18040C488 (-_CloseFile@CFileInUsePLMResolver@@AEAAJW4CloseType@1@@Z.c)
+ *     ?OpenTokenForProcess@SysAppId@ProcessToken@ARI@@YAJPEAXPEAPEAX@Z @ 0x18052D220 (-OpenTokenForProcess@SysAppId@ProcessToken@ARI@@YAJPEAXPEAPEAX@Z.c)
+ *     ?IsStronglyNamed@SysAppId@ProcessToken@ARI@@YAJPEAXPEA_N@Z @ 0x18052D5BC (-IsStronglyNamed@SysAppId@ProcessToken@ARI@@YAJPEAXPEA_N@Z.c)
+ */
+
+__int64 __fastcall CFileInUsePLMResolver::_CloseFile(__int64 a1, int a2)
+{
+  HANDLE FileW; // rdi
+  int Error; // esi
+  _DWORD *v4; // rax
+  _DWORD *v5; // rbx
+  NTSTATUS v6; // eax
+  signed int v7; // eax
+  LPVOID v8; // rdi
+  __int64 v9; // rax
+  DWORD v10; // ecx
+  HANDLE v11; // rax
+  void **v12; // r8
+  signed int IsStronglyNamed; // edi
+  bool *v14; // r8
+  bool v15; // sf
+  int v16; // eax
+  HWND v17; // rcx
+  _BYTE v19[4]; // [rsp+48h] [rbp-9h] BYREF
+  int i; // [rsp+4Ch] [rbp-5h]
+  DWORD v21; // [rsp+50h] [rbp-1h]
+  int v22; // [rsp+54h] [rbp+3h]
+  HANDLE hObject; // [rsp+58h] [rbp+7h] BYREF
+  HANDLE v24; // [rsp+60h] [rbp+Fh]
+  __int64 v25; // [rsp+68h] [rbp+17h]
+  __int64 v26; // [rsp+70h] [rbp+1Fh] BYREF
+  LPVOID ppv; // [rsp+78h] [rbp+27h] BYREF
+  void *v28; // [rsp+80h] [rbp+2Fh] BYREF
+  _IO_STATUS_BLOCK IoStatusBlock; // [rsp+88h] [rbp+37h] BYREF
+
+  v22 = a2;
+  v25 = a1;
+  FileW = CreateFileW((LPCWSTR)(a1 + 32), 0x80u, 7u, 0LL, 3u, 0x80u, 0LL);
+  v28 = FileW;
+  if ( (((unsigned __int64)FileW + 1) & 0xFFFFFFFFFFFFFFFEuLL) != 0 || (Error = ResultFromKnownLastError(), Error >= 0) )
+  {
+    v4 = CoTaskMemAlloc(0x1000uLL);
+    v5 = v4;
+    if ( v4 )
+    {
+      v6 = NtQueryInformationFile(FileW, &IoStatusBlock, v4, 0x1000u, FileProcessIdsUsingFileInformation);
+      v7 = RtlNtStatusToDosError(v6);
+      Error = v7;
+      if ( v7 > 0 )
+        Error = (unsigned __int16)v7 | 0x80070000;
+      if ( Error >= 0 )
+      {
+        if ( *v5 )
+        {
+          ppv = 0LL;
+          Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&ppv);
+          Error = CoCreateInstance(&CLSID_ImmersiveShell, 0LL, 4u, &GUID_6d5140c1_7436_11ce_8034_00aa006009fa, &ppv);
+          if ( Error >= 0 )
+          {
+            v26 = 0LL;
+            v8 = ppv;
+            Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v26);
+            Error = (*(__int64 (__fastcall **)(LPVOID, SID *, GUID *, __int64 *))(*(_QWORD *)v8 + 24LL))(
+                      v8,
+                      &SID_ProcessLifetimeManagerControl,
+                      &GUID_69c083b1_7f6f_490d_9d77_c0219a95b25d,
+                      &v26);
+            v9 = 0LL;
+            for ( i = 0; Error >= 0; v9 = (unsigned int)++i )
+            {
+              if ( (unsigned int)v9 >= *v5 )
+                break;
+              v10 = -1;
+              if ( *(_QWORD *)&v5[2 * v9 + 2] <= 0xFFFFFFFFuLL )
+                v10 = v5[2 * v9 + 2];
+              v21 = v10;
+              v11 = OpenProcess(0x1000u, 0, v10);
+              v24 = v11;
+              if ( v11 )
+              {
+                IsStronglyNamed = ARI::ProcessToken::SysAppId::OpenTokenForProcess(v11, &hObject, v12);
+                if ( !IsStronglyNamed )
+                {
+                  IsStronglyNamed = ARI::ProcessToken::SysAppId::IsStronglyNamed(hObject, v19, v14);
+                  if ( hObject != (HANDLE)-4LL )
+                    CloseHandle(hObject);
+                }
+                CloseHandle(v24);
+              }
+              else
+              {
+                IsStronglyNamed = GetLastError();
+              }
+              v15 = IsStronglyNamed < 0;
+              if ( IsStronglyNamed > 0 )
+                v15 = 1;
+              if ( !v15 && v19[0] )
+              {
+                v16 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v26 + 56LL))(v26, v21);
+                Error = v16;
+                if ( v16 < 0 )
+                {
+                  if ( v16 == -2147483638 && !v22 )
+                  {
+                    SHProcessMessagesUntilEvent(v17, 0LL, 0x1388u);
+                    Error = CFileInUsePLMResolver::_CloseFile(v25, 1LL);
+                  }
+                }
+                else
+                {
+                  SHProcessMessagesUntilEvent(v17, 0LL, 0x3E8u);
+                }
+              }
+            }
+            Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v26);
+          }
+          Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&ppv);
+        }
+        else
+        {
+          Error = -2147467259;
+        }
+      }
+    }
+    else
+    {
+      Error = -2147024882;
+    }
+    CoTaskMemFree(v5);
+  }
+  CTSmartObj<void *,CAutoHandle_Policy<void *>>::Release(&v28);
+  return (unsigned int)Error;
+}

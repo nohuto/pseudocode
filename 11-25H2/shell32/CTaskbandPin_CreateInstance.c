@@ -1,0 +1,15 @@
+/*
+ * XREFs of CTaskbandPin_CreateInstance @ 0x180131640
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CTaskbandPin_CreateInstance(__int64 a1)
+{
+  if ( a1 )
+    return ATL::CComCreator<ATL::CComAggObject<CTaskbandPin>>::CreateInstance();
+  else
+    return ATL::CComCreator<ATL::CComObject<CTaskbandPin>>::CreateInstance();
+}

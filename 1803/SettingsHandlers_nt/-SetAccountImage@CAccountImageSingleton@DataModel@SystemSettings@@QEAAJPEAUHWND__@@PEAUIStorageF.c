@@ -1,0 +1,49 @@
+/*
+ * XREFs of ?SetAccountImage@CAccountImageSingleton@DataModel@SystemSettings@@QEAAJPEAUHWND__@@PEAUIStorageFile@Storage@Windows@@@Z @ 0x1801D90E8
+ * Callers:
+ *     _lambda_6d8c50e05a3f3e75758060cc40971ef6_::operator() @ 0x1801D6E44 (_lambda_6d8c50e05a3f3e75758060cc40971ef6_--operator().c)
+ *     ?_SetImage@CAccountPicturePicker@DataModel@SystemSettings@@EEAAJPEAUHWND__@@PEAUIStorageFile@Storage@Windows@@@Z @ 0x1801DA420 (-_SetImage@CAccountPicturePicker@DataModel@SystemSettings@@EEAAJPEAUHWND__@@PEAUIStorageFile@Sto.c)
+ * Callees:
+ *     SystemSettings::DataModel::CSingletonHelper_enum_SystemSettings::DataModel::AccountImageEvent_::_Notify__lambda_2880b5f102bccd2b5c977f3d892df2ad___ @ 0x1801D5D0C (SystemSettings--DataModel--CSingletonHelper_enum_SystemSettings--DataModel--AccountImageEvent_--.c)
+ *     ?_SetAccountImage@CAccountImageSingleton@DataModel@SystemSettings@@AEAAJPEAUIStorageFile@Storage@Windows@@@Z @ 0x1801DA084 (-_SetAccountImage@CAccountImageSingleton@DataModel@SystemSettings@@AEAAJPEAUIStorageFile@Storage.c)
+ *     ?_ShowError@CAccountImageSingleton@DataModel@SystemSettings@@AEAAXPEAUHWND__@@J@Z @ 0x1801DAE54 (-_ShowError@CAccountImageSingleton@DataModel@SystemSettings@@AEAAXPEAUHWND__@@J@Z.c)
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CAccountImageSingleton::SetAccountImage(
+        RTL_SRWLOCK *this,
+        HWND a2,
+        struct Windows::Storage::IStorageFile *a3)
+{
+  SystemSettings::DataModel::CAccountImageSingleton *v5; // rcx
+  RTL_SRWLOCK *v6; // rcx
+  int v7; // ebx
+  SystemSettings::DataModel::CAccountImageSingleton *v8; // rcx
+  int v10; // [rsp+30h] [rbp+10h] BYREF
+  int v11; // [rsp+34h] [rbp+14h]
+  unsigned int *v12; // [rsp+48h] [rbp+28h] BYREF
+
+  v11 = HIDWORD(this);
+  v10 = 0;
+  v12 = (unsigned int *)&v10;
+  SystemSettings::DataModel::CSingletonHelper_enum_SystemSettings::DataModel::AccountImageEvent_::_Notify__lambda_2880b5f102bccd2b5c977f3d892df2ad___(
+    this,
+    &v12);
+  v7 = SystemSettings::DataModel::CAccountImageSingleton::_SetAccountImage(v5, a3);
+  v12 = (unsigned int *)&v10;
+  if ( v7 < 0 )
+  {
+    v10 = 1;
+    SystemSettings::DataModel::CSingletonHelper_enum_SystemSettings::DataModel::AccountImageEvent_::_Notify__lambda_2880b5f102bccd2b5c977f3d892df2ad___(
+      v6,
+      &v12);
+    SystemSettings::DataModel::CAccountImageSingleton::_ShowError(v8, a2, v7);
+  }
+  else
+  {
+    v10 = 2;
+    SystemSettings::DataModel::CSingletonHelper_enum_SystemSettings::DataModel::AccountImageEvent_::_Notify__lambda_2880b5f102bccd2b5c977f3d892df2ad___(
+      v6,
+      &v12);
+  }
+  return (unsigned int)v7;
+}

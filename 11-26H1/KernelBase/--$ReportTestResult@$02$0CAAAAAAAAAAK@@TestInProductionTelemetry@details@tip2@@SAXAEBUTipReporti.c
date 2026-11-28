@@ -1,0 +1,50 @@
+/*
+ * XREFs of ??$ReportTestResult@$02$0CAAAAAAAAAAK@@TestInProductionTelemetry@details@tip2@@SAXAEBUTipReportingInfo@@@Z @ 0x18016A8AC
+ * Callers:
+ *     ?ReportTestResult@TipTelemetryReporter@details@tip2@@SAX_NAEBUTipReportingInfo@@@Z @ 0x18012036C (-ReportTestResult@TipTelemetryReporter@details@tip2@@SAX_NAEBUTipReportingInfo@@@Z.c)
+ * Callees:
+ *     ?is_tson_string@fc_tson@@YA_NPEBDAEA_K@Z @ 0x18003FABC (-is_tson_string@fc_tson@@YA_NPEBDAEA_K@Z.c)
+ *     ?tson_to_json@tson@@YAJPEBDAEAVjson_write_buffer@1@@Z @ 0x18003FD7C (-tson_to_json@tson@@YAJPEBDAEAVjson_write_buffer@1@@Z.c)
+ *     ?IsEnabled@TestInProductionTelemetry@details@tip2@@SA_NE_K@Z @ 0x180074EAC (-IsEnabled@TestInProductionTelemetry@details@tip2@@SA_NE_K@Z.c)
+ *     ??1?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@QEAA@XZ @ 0x1800A5A24 (--1-$unique_storage@U-$resource_policy@PEAXP6AXPEAX@Z$1-CoTaskMemFree@@YAX0@ZU-$integral_constan.c)
+ *     ??$ReportTestResult@$02$0CAAAAAAAAAAK@@TestInProductionTelemetryDynamic@details@tip2@@SAXAEBUTipReportingInfo@@QEBD@Z @ 0x18016A9B4 (--$ReportTestResult@$02$0CAAAAAAAAAAK@@TestInProductionTelemetryDynamic@details@tip2@@SAXAEBUTip.c)
+ *     __security_check_cookie @ 0x180198230 (__security_check_cookie.c)
+ */
+
+void __fastcall tip2::details::TestInProductionTelemetry::ReportTestResult<3,35184372088842>(__int64 a1)
+{
+  unsigned __int64 *v2; // r8
+  tson *v3; // r9
+  struct tson::json_write_buffer *v4; // r8
+  char v5[16]; // [rsp+20h] [rbp-E0h] BYREF
+  char v6[8]; // [rsp+30h] [rbp-D0h] BYREF
+  char v7; // [rsp+38h] [rbp-C8h]
+  int v8; // [rsp+39h] [rbp-C7h] BYREF
+  char v9; // [rsp+3Dh] [rbp-C3h]
+  char v10; // [rsp+3Eh] [rbp-C2h] BYREF
+  char v11; // [rsp+839h] [rbp+739h] BYREF
+  int *v12; // [rsp+840h] [rbp+740h]
+  char *v13; // [rsp+848h] [rbp+748h]
+  char *v14; // [rsp+850h] [rbp+750h]
+
+  if ( tip2::details::TestInProductionTelemetry::IsEnabled(3u, 0x20000000000ALL) )
+  {
+    v3 = *(tson **)(a1 + 72);
+    v12 = &v8;
+    v14 = &v11;
+    v13 = &v10;
+    *(_QWORD *)v6 = 0LL;
+    v7 = 0;
+    v8 = -2143256512;
+    v9 = 0;
+    if ( v3 && (*(_DWORD *)(a1 + 16) & 0x4000) != 0 && fc_tson::is_tson_string(v3, v5, v2) )
+    {
+      if ( (int)tson::tson_to_json(v3, (struct tson::json_write_buffer *)v6, v4) < 0 )
+        v3 = (tson *)"{}";
+      else
+        v3 = (tson *)((char *)v12 + 5);
+    }
+    tip2::details::TestInProductionTelemetryDynamic::ReportTestResult<3,35184372088842>(a1, v3);
+    wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>((void **)v6);
+  }
+}

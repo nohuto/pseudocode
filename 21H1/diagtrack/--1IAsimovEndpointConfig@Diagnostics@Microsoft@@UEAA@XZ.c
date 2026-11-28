@@ -1,0 +1,14 @@
+/*
+ * XREFs of ??1IAsimovEndpointConfig@Diagnostics@Microsoft@@UEAA@XZ @ 0x18018955C
+ * Callers:
+ *     _std::make_unique_Microsoft::Diagnostics::AsimovEndpointConfigInProc_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____const_&_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____const_&_0__::_1_::dtor$2 @ 0x1802B7E69 (_std--make_unique_Microsoft--Diagnostics--AsimovEndpointConfigInProc_std--basic_str_ea_1802B7E69.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$0 @ 0x1802B8120 (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$0.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Microsoft::Diagnostics::IAsimovEndpointConfig::~IAsimovEndpointConfig(
+        Microsoft::Diagnostics::IAsimovEndpointConfig *this)
+{
+  *(_QWORD *)this = &Microsoft::Diagnostics::IAsimovEndpointConfig::`vftable';
+}

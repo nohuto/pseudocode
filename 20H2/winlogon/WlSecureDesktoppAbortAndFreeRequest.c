@@ -1,0 +1,27 @@
+/*
+ * XREFs of WlSecureDesktoppAbortAndFreeRequest @ 0x14008CF70
+ * Callers:
+ *     WlSecureDesktopiShutdown @ 0x140022BF4 (WlSecureDesktopiShutdown.c)
+ *     WlSecureDesktopiCompletePromptingRequest @ 0x14008CC38 (WlSecureDesktopiCompletePromptingRequest.c)
+ *     WlSecureDesktopiCompleteRequest @ 0x14008CCD4 (WlSecureDesktopiCompleteRequest.c)
+ *     WlSecureDesktopiGenericRequest @ 0x14008CDC4 (WlSecureDesktopiGenericRequest.c)
+ *     WlSecureDesktopiReferencePendingRequest @ 0x14008CED8 (WlSecureDesktopiReferencePendingRequest.c)
+ *     WlSecureDesktoppTimeoutTimerCallback @ 0x14008D4A0 (WlSecureDesktoppTimeoutTimerCallback.c)
+ * Callees:
+ *     WlSecureDesktoppFreeRequest @ 0x14008D188 (WlSecureDesktoppFreeRequest.c)
+ *     WlSecureDesktoppUnsubscribeEvents @ 0x14008D590 (WlSecureDesktoppUnsubscribeEvents.c)
+ */
+
+__int64 __fastcall WlSecureDesktoppAbortAndFreeRequest(__int64 a1, unsigned int a2)
+{
+  __int64 v2; // rdi
+  RPC_STATUS v4; // eax
+  unsigned int v5; // ebx
+
+  v2 = SecureDesktopPendingRequest;
+  WlSecureDesktoppUnsubscribeEvents(SecureDesktopPendingRequest);
+  v4 = RpcAsyncAbortCall(*(PRPC_ASYNC_STATE *)(v2 + 232), a2);
+  v5 = I_RpcMapWin32Status(v4);
+  WlSecureDesktoppFreeRequest(v2);
+  return v5;
+}

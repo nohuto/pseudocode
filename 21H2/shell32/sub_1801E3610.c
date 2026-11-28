@@ -1,0 +1,24 @@
+/*
+ * XREFs of sub_1801E3610 @ 0x1801E3610
+ * Callers:
+ *     <none>
+ * Callees:
+ *     sub_1800198F8 @ 0x1800198F8 (sub_1800198F8.c)
+ *     sub_180040E20 @ 0x180040E20 (sub_180040E20.c)
+ */
+
+__int64 __fastcall sub_1801E3610(__int64 a1, int a2, PROPVARIANT *a3)
+{
+  int v6; // ebx
+  const PROPVARIANT *v7; // rax
+
+  v6 = sub_1800198F8(a1);
+  if ( v6 >= 0 )
+  {
+    v6 = -2147467259;
+    v7 = (const PROPVARIANT *)sub_180040E20(*(_QWORD *)(a1 + 56), a2);
+    if ( v7 )
+      return (unsigned int)PropVariantCopy(a3, v7);
+  }
+  return (unsigned int)v6;
+}

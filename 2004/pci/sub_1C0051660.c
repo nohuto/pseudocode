@@ -1,0 +1,18 @@
+/*
+ * XREFs of sub_1C0051660 @ 0x1C0051660
+ * Callers:
+ *     <none>
+ * Callees:
+ *     sub_1C00516A0 @ 0x1C00516A0 (sub_1C00516A0.c)
+ */
+
+__int64 __fastcall sub_1C0051660(__int64 a1, __int64 a2)
+{
+  return (unsigned __int8)sub_1C00516A0(
+                            *(_QWORD *)(*(_QWORD *)(a1 + 320) + 64LL),
+                            *(_QWORD *)(**(_QWORD **)a2 + 32LL),
+                            *(_QWORD *)(**(_QWORD **)a2 + 24LL),
+                            *(unsigned int *)(**(_QWORD **)a2 + 16LL)) == 0
+       ? 0xC0000001
+       : 0;
+}

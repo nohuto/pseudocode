@@ -1,0 +1,12 @@
+/*
+ * XREFs of InetInspectInjectRemoteDisconnect @ 0x1C0116F60
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall InetInspectInjectRemoteDisconnect(__int64 a1, KSPIN_LOCK *a2)
+{
+  return TcpInjectFin(a2);
+}

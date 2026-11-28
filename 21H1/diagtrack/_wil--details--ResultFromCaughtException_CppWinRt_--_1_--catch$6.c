@@ -1,0 +1,18 @@
+/*
+ * XREFs of _wil::details::ResultFromCaughtException_CppWinRt_::_1_::catch$6 @ 0x1802B6CFA
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?MaybeGetExceptionString@details@wil@@YAXAEBVResultException@2@PEA_W_K@Z @ 0x18016F400 (-MaybeGetExceptionString@details@wil@@YAXAEBVResultException@2@PEA_W_K@Z.c)
+ */
+
+__int64 __fastcall wil::details::ResultFromCaughtException_CppWinRt_::_1_::catch_6(__int64 a1, __int64 a2)
+{
+  wil::details *v3; // rbx
+
+  **(_BYTE **)(a2 + 160) = 1;
+  v3 = *(wil::details **)(a2 + 80);
+  wil::details::MaybeGetExceptionString(v3, *(wchar_t **)(a2 + 144), *(wchar_t **)(a2 + 152));
+  *(_DWORD *)(a2 + 168) = *((_DWORD *)v3 + 7);
+  return 0LL;
+}

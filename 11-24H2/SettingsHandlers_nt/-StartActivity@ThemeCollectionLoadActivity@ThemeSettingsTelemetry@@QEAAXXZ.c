@@ -1,0 +1,123 @@
+/*
+ * XREFs of ?StartActivity@ThemeCollectionLoadActivity@ThemeSettingsTelemetry@@QEAAXXZ @ 0x18004E2C8
+ * Callers:
+ *     ??$Start@$$V@ThemeCollectionLoadActivity@ThemeSettingsTelemetry@@SA?AV01@XZ @ 0x18004E1F8 (--$Start@$$V@ThemeCollectionLoadActivity@ThemeSettingsTelemetry@@SA-AV01@XZ.c)
+ * Callees:
+ *     ??$Write@U?$_tlgWrapperByVal@$07@@U?$_tlgWrapperByVal@$03@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$07@@AEBU?$_tlgWrapperByVal@$03@@@Z @ 0x18000295C (--$Write@U-$_tlgWrapperByVal@$07@@U-$_tlgWrapperByVal@$03@@@-$_tlgWriteTemplate@$$A6AJPEBU_tlgPr.c)
+ *     ?WilFailFast@details@wil@@YAXAEBUFailureInfo@2@@Z @ 0x18002F660 (-WilFailFast@details@wil@@YAXAEBUFailureInfo@2@@Z.c)
+ *     _tlgKeywordOn @ 0x1800459DC (_tlgKeywordOn.c)
+ *     ?zInternalStart@?$ActivityBase@VThemeSettingsLogging@@$00$0EAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAAXXZ @ 0x18004E4E0 (-zInternalStart@-$ActivityBase@VThemeSettingsLogging@@$00$0EAAAAAAAAAAA@$04$0A@U_TlgReflectorTag.c)
+ *     atexit @ 0x18005E12C (atexit.c)
+ *     memset_0 @ 0x18005EBBC (memset_0.c)
+ *     ??1Completer@?$static_lazy@VDelayAllocateTLSLogging@@@details@wil@@QEAA@XZ @ 0x180063008 (--1Completer@-$static_lazy@VDelayAllocateTLSLogging@@@details@wil@@QEAA@XZ.c)
+ *     ?ProcessHeapAlloc@details@wil@@YAPEAXK_K@Z @ 0x180065E90 (-ProcessHeapAlloc@details@wil@@YAPEAXK_K@Z.c)
+ *     ?zInternalRelatedId@?$ActivityBase@VCoCreateInstanceAsSystemLogging@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEBAPEBU_GUID@@XZ @ 0x1800BFFF4 (-zInternalRelatedId@-$ActivityBase@VCoCreateInstanceAsSystemLogging@@$00$0CAAAAAAAAAAA@$04$0A@U_.c)
+ */
+
+void __fastcall ThemeSettingsTelemetry::ThemeCollectionLoadActivity::StartActivity(
+        ThemeSettingsTelemetry::ThemeCollectionLoadActivity *this)
+{
+  _DWORD *v2; // rdi
+  const GUID *v3; // rax
+  char *v4; // rbx
+  const struct wil::FailureInfo *v5; // rdx
+  __int64 v6; // rdi
+  unsigned __int64 v7; // r8
+  DWORD v8; // r14d
+  unsigned __int64 v9; // rsi
+  __int64 i; // rcx
+  _QWORD *v11; // rcx
+  char *v12; // rax
+  signed __int64 v13; // rdx
+  signed __int64 v14; // rax
+  _RTL_RUN_ONCE *v15; // [rsp+30h] [rbp-89h] BYREF
+  int v16; // [rsp+38h] [rbp-81h]
+  _BYTE v17[208]; // [rsp+40h] [rbp-79h] BYREF
+  BOOL fPending; // [rsp+120h] [rbp+67h] BYREF
+  DWORD CurrentThreadId; // [rsp+128h] [rbp+6Fh] BYREF
+  LPVOID Context; // [rsp+130h] [rbp+77h] BYREF
+  __int64 v21; // [rsp+138h] [rbp+7Fh] BYREF
+
+  wil::ActivityBase<ThemeSettingsLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::zInternalStart();
+  Context = 0LL;
+  fPending = 0;
+  if ( __std_init_once_begin_initialize(&`ThemeSettingsLogging::Instance'::`2'::wrapper, 0, &fPending, &Context)
+    && fPending )
+  {
+    v15 = &`ThemeSettingsLogging::Instance'::`2'::wrapper;
+    Context = &qword_180408DA8;
+    qword_180408DB0 = 0LL;
+    byte_180408DB8 = 0;
+    dword_180408DBC = 0;
+    qword_180408DA8 = (__int64)&ImmersiveColorTelemetry::`vftable';
+    qword_180408DC0 = (__int64)&`ThemeSettingsLogging::StaticHandle::StaticHandle'::`2'::__hInner;
+    atexit(_lambda_12ff2636a79e3bb46950aa2eef33891e_::_lambda_invoker_cdecl_);
+    v16 = 0;
+    wil::details::static_lazy<DelayAllocateTLSLogging>::Completer::~Completer(&v15);
+  }
+  v2 = (_DWORD *)*((_QWORD *)Context + 1);
+  if ( *v2 > 5u && tlgKeywordOn(*((_QWORD *)Context + 1), 0x400000000000LL) )
+  {
+    CurrentThreadId = GetCurrentThreadId();
+    v21 = 0LL;
+    v3 = (const GUID *)wil::ActivityBase<CoCreateInstanceAsSystemLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::zInternalRelatedId(this);
+    _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>>(
+      (__int64)v2,
+      byte_1803A0A87,
+      (const GUID *)(*((_QWORD *)this + 34) + 8LL),
+      v3,
+      (__int64)&v21,
+      (__int64)&CurrentThreadId);
+  }
+  if ( !*((_DWORD *)this + 78) )
+  {
+    v4 = (char *)this + 288;
+    if ( *((_DWORD *)v4 + 6) )
+    {
+      memset_0(v17, 0, 0x98uLL);
+      wil::details::WilFailFast((wil::details *)v17, v5);
+    }
+    v6 = wil::details::g_pThreadFailureCallbacks;
+    if ( !wil::details::g_pThreadFailureCallbacks )
+      goto LABEL_20;
+    v8 = GetCurrentThreadId();
+    v9 = v8 % 0xAuLL;
+    for ( i = *(_QWORD *)(v6 + 8 * v9); i; i = *(_QWORD *)(i + 8) )
+    {
+      if ( *(_DWORD *)i == v8 )
+      {
+        v11 = (_QWORD *)(i + 16);
+        goto LABEL_21;
+      }
+    }
+    v12 = (char *)wil::details::ProcessHeapAlloc(0, 0x18uLL, v7);
+    v13 = (signed __int64)v12;
+    if ( v12 )
+    {
+      *(_DWORD *)v12 = v8;
+      *((_DWORD *)v12 + 1) = 0;
+      *((_QWORD *)v12 + 1) = 0LL;
+      v11 = v12 + 16;
+      *((_QWORD *)v12 + 2) = 0LL;
+      do
+      {
+        v14 = *(_QWORD *)(v6 + 8 * v9);
+        *(_QWORD *)(v13 + 8) = v14;
+      }
+      while ( v14 != _InterlockedCompareExchange64((volatile signed __int64 *)(v6 + 8 * v9), v13, v14) );
+    }
+    else
+    {
+LABEL_20:
+      v11 = 0LL;
+    }
+LABEL_21:
+    *(_QWORD *)v4 = v11;
+    if ( v11 )
+    {
+      *((_QWORD *)v4 + 2) = *v11;
+      *v11 = v4;
+      *((_DWORD *)v4 + 6) = GetCurrentThreadId();
+    }
+  }
+}

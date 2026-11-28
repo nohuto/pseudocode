@@ -1,0 +1,55 @@
+/*
+ * XREFs of PopIoRingCompletion @ 0x1800757E0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800586DC (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?PopCompletion@um_io_ring@ioring_impl@@QEAA?AU?$pair@UIORING_CQE@@_N@utl@@XZ @ 0x180075894 (-PopCompletion@um_io_ring@ioring_impl@@QEAA-AU-$pair@UIORING_CQE@@_N@utl@@XZ.c)
+ */
+
+__int64 __fastcall PopIoRingCompletion(__int64 a1, __int64 a2)
+{
+  __int64 result; // rax
+  __int64 v4; // xmm1_8
+  __int128 v5; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v6; // [rsp+30h] [rbp-18h]
+  char v7; // [rsp+38h] [rbp-10h]
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+
+  if ( !a2 )
+    return 2147500035LL;
+  if ( ((a1 + 1) & 0xFFFFFFFFFFFFFFFEuLL) != 0 )
+  {
+    ioring_impl::um_io_ring::PopCompletion(a1, &v5);
+    if ( v7 )
+    {
+      result = 0LL;
+      v4 = v6;
+      *(_OWORD *)a2 = v5;
+      *(_QWORD *)(a2 + 16) = v4;
+    }
+    else
+    {
+      *(_OWORD *)a2 = 0LL;
+      *(_QWORD *)(a2 + 16) = 0LL;
+      return 1LL;
+    }
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)0x38,
+      (int)"mincore\\ioringlib\\src\\ioring.cpp",
+      (const char *)0x80070006LL);
+    *(_OWORD *)a2 = 0LL;
+    *(_QWORD *)(a2 + 16) = 0LL;
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)0xB8,
+      (int)"mincore\\ioringlib\\src\\ioring.cpp",
+      (const char *)0x80070006LL);
+    return 2147942406LL;
+  }
+  return result;
+}

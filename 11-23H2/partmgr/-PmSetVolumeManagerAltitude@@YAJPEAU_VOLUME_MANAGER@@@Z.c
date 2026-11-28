@@ -1,15 +1,15 @@
 /*
- * XREFs of ?PmSetVolumeManagerAltitude@@YAJPEAU_VOLUME_MANAGER@@@Z @ 0x1C0022F08
+ * XREFs of ?PmSetVolumeManagerAltitude@@YAJPEAU_VOLUME_MANAGER@@@Z @ 0x1C00243B8
  * Callers:
- *     ?PmVolumeManagerArrival@@YAJPEAU_CONTROL_EXTENSION@@PEAU_UNICODE_STRING@@@Z @ 0x1C000AEE4 (-PmVolumeManagerArrival@@YAJPEAU_CONTROL_EXTENSION@@PEAU_UNICODE_STRING@@@Z.c)
+ *     ?PmVolumeManagerArrival@@YAJPEAU_CONTROL_EXTENSION@@PEAU_UNICODE_STRING@@@Z @ 0x1C000AF54 (-PmVolumeManagerArrival@@YAJPEAU_CONTROL_EXTENSION@@PEAU_UNICODE_STRING@@@Z.c)
  * Callees:
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
  */
 
 __int64 __fastcall PmSetVolumeManagerAltitude(struct _VOLUME_MANAGER *a1)
 {
   __int64 v2; // rcx
-  _QWORD *DeviceExtension; // rsi
+  __int64 v3; // rsi
   NTSTATUS DevicePropertyData; // ebx
   __int64 v5; // rcx
   unsigned int v6; // ecx
@@ -17,9 +17,9 @@ __int64 __fastcall PmSetVolumeManagerAltitude(struct _VOLUME_MANAGER *a1)
   ULONG ResultLength; // [rsp+40h] [rbp-29h] BYREF
   ULONG Type; // [rsp+44h] [rbp-25h] BYREF
   HANDLE Handle; // [rsp+48h] [rbp-21h] BYREF
-  void *KeyHandle; // [rsp+50h] [rbp-19h] BYREF
-  struct _UNICODE_STRING ValueName; // [rsp+58h] [rbp-11h] BYREF
-  struct _OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+68h] [rbp-1h] BYREF
+  HANDLE KeyHandle; // [rsp+50h] [rbp-19h] BYREF
+  _UNICODE_STRING ValueName; // [rsp+58h] [rbp-11h] BYREF
+  _OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+68h] [rbp-1h] BYREF
   _BYTE KeyValueInformation[4]; // [rsp+98h] [rbp+2Fh] BYREF
   int v16; // [rsp+9Ch] [rbp+33h]
   int v17; // [rsp+A0h] [rbp+37h]
@@ -28,7 +28,7 @@ __int64 __fastcall PmSetVolumeManagerAltitude(struct _VOLUME_MANAGER *a1)
   KeyHandle = 0LL;
   Type = 0;
   v2 = *((_QWORD *)a1 + 6);
-  DeviceExtension = PmControlObject->DeviceExtension;
+  v3 = *((_QWORD *)PmControlObject + 8);
   Handle = 0LL;
   ResultLength = 0;
   ValueName = 0LL;
@@ -44,7 +44,7 @@ __int64 __fastcall PmSetVolumeManagerAltitude(struct _VOLUME_MANAGER *a1)
                          &Type);
   if ( DevicePropertyData == -1073741789 )
   {
-    ValueName.Buffer = (PWSTR)ExAllocatePool2(64LL, ResultLength, 1163291984LL);
+    ValueName.Buffer = (PWCH)ExAllocatePool2(64LL, ResultLength, 1163291984LL);
     if ( !ValueName.Buffer )
       return (unsigned int)-1073741670;
     v5 = *((_QWORD *)a1 + 6);
@@ -62,7 +62,7 @@ __int64 __fastcall PmSetVolumeManagerAltitude(struct _VOLUME_MANAGER *a1)
   }
   if ( DevicePropertyData >= 0 )
   {
-    DevicePropertyData = IoOpenDriverRegistryKey(DeviceExtension[1], 0LL, 131097LL, 0LL, &Handle);
+    DevicePropertyData = IoOpenDriverRegistryKey(*(_QWORD *)(v3 + 8), 0LL, 131097LL, 0LL, &Handle);
     if ( DevicePropertyData >= 0 )
     {
       ObjectAttributes.RootDirectory = Handle;

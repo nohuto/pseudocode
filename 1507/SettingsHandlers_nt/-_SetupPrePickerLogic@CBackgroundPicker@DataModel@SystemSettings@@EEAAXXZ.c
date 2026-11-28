@@ -1,0 +1,45 @@
+/*
+ * XREFs of ?_SetupPrePickerLogic@CBackgroundPicker@DataModel@SystemSettings@@EEAAXXZ @ 0x1801B5FF0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GetCurrentProcessDefaultSettingsIdentifier@DataModel@SystemSettings@@YAJPEBGPEAPEAG@Z @ 0x1801B26F4 (-GetCurrentProcessDefaultSettingsIdentifier@DataModel@SystemSettings@@YAJPEBGPEAPEAG@Z.c)
+ *     ?ClearLastVisitedFolder@@YAJPEBG0@Z @ 0x1801EC1E8 (-ClearLastVisitedFolder@@YAJPEBG0@Z.c)
+ *     SHRegGetBOOLWithREGSAM @ 0x1801F7928 (SHRegGetBOOLWithREGSAM.c)
+ *     SHRegSetBOOLW @ 0x1801F7B0C (SHRegSetBOOLW.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall SystemSettings::DataModel::CBackgroundPicker::_SetupPrePickerLogic(
+        SystemSettings::DataModel::CBackgroundPicker *this,
+        __int64 a2,
+        __int64 a3,
+        int a4)
+{
+  unsigned __int16 **v4; // r8
+  const unsigned __int16 *v5; // rcx
+  LPVOID pv; // [rsp+58h] [rbp+10h] BYREF
+
+  if ( (int)SHRegGetBOOLWithREGSAM(
+              -2147483647,
+              (unsigned int)L"Software\\Microsoft\\Windows\\CurrentVersion\\Background",
+              (unsigned int)L"UseLastPickerLocation",
+              a4,
+              (__int64)&pv) < 0
+    || !(_DWORD)pv )
+  {
+    pv = 0LL;
+    CoTaskMemFree(0LL);
+    if ( SystemSettings::DataModel::GetCurrentProcessDefaultSettingsIdentifier(
+           (SystemSettings::DataModel *)L"BackgroundPage",
+           (STRSAFE_LPWSTR *)&pv,
+           v4) >= 0 )
+      ClearLastVisitedFolder(v5, (const unsigned __int16 *)pv);
+    SHRegSetBOOLW(
+      -2147483647LL,
+      L"Software\\Microsoft\\Windows\\CurrentVersion\\Background",
+      L"UseLastPickerLocation",
+      1LL);
+    CoTaskMemFree(pv);
+  }
+}

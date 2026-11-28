@@ -1,0 +1,12 @@
+/*
+ * XREFs of _Concurrency::task_long_::_CreateImpl_::_1_::dtor$4 @ 0x18018076D
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Concurrency::task_long_::_CreateImpl_::_1_::dtor_4(__int64 a1, __int64 a2)
+{
+  Concurrency::task<wil::cloud_store_data<Windows::Data::Input::RadialControllerSettingsCache>>::~task<wil::cloud_store_data<Windows::Data::Input::RadialControllerSettingsCache>>(*(_QWORD *)(a2 + 168));
+}

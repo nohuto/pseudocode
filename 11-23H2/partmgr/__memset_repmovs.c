@@ -1,9 +1,9 @@
 /*
- * XREFs of __memset_repmovs @ 0x1C000BB80
+ * XREFs of __memset_repmovs @ 0x1C000C700
  * Callers:
- *     memset @ 0x1C000BA40 (memset.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
  * Callees:
- *     __memset_query @ 0x1C000BC00 (__memset_query.c)
+ *     __memset_query @ 0x1C000C780 (__memset_query.c)
  */
 
 __int64 __fastcall _memset_repmovs(_OWORD *a1, __int64 a2, __int64 a3)

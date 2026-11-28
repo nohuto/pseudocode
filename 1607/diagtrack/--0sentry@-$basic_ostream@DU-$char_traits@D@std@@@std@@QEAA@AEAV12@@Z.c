@@ -1,0 +1,31 @@
+/*
+ * XREFs of ??0sentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAA@AEAV12@@Z @ 0x1800FCBE0
+ * Callers:
+ *     ??$?6DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YAAEAV?$basic_ostream@DU?$char_traits@D@std@@@0@AEAV10@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@@Z @ 0x1800FBC04 (--$-6DU-$char_traits@D@std@@V-$allocator@D@1@@std@@YAAEAV-$basic_ostream@DU-$char_traits@D@std@@.c)
+ *     ??$?6U?$char_traits@D@std@@@std@@YAAEAV?$basic_ostream@DU?$char_traits@D@std@@@0@AEAV10@D@Z @ 0x1800FBE18 (--$-6U-$char_traits@D@std@@@std@@YAAEAV-$basic_ostream@DU-$char_traits@D@std@@@0@AEAV10@D@Z.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x180052A30 (_guard_dispatch_icall_nop.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+_BYTE *__fastcall std::ostream::sentry::sentry(_BYTE *a1, __int64 a2)
+{
+  __int64 v4; // rax
+  __int64 v5; // rax
+
+  *(_QWORD *)a1 = a2;
+  if ( std::ios::rdbuf(a2 + *(int *)(*(_QWORD *)a2 + 4LL)) )
+  {
+    v4 = std::ios::rdbuf(*(_QWORD *)a1 + *(int *)(**(_QWORD **)a1 + 4LL));
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 8LL))(v4);
+  }
+  if ( std::ios_base::good((std::ios_base *)(a2 + *(int *)(*(_QWORD *)a2 + 4LL)))
+    && std::ios::tie(a2 + *(int *)(*(_QWORD *)a2 + 4LL))
+    && std::ios::tie(a2 + *(int *)(*(_QWORD *)a2 + 4LL)) != a2 )
+  {
+    v5 = std::ios::tie(a2 + *(int *)(*(_QWORD *)a2 + 4LL));
+    std::ostream::flush(v5);
+  }
+  a1[8] = std::ios_base::good((std::ios_base *)(a2 + *(int *)(*(_QWORD *)a2 + 4LL)));
+  return a1;
+}

@@ -1,0 +1,26 @@
+/*
+ * XREFs of WilFailureNotifyWatchers @ 0x180016620
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?notify@failure_subscription_manager@details@wil@@QEAA?AUWilFailureReportInformation@@KAEBUWilFailureReport@@KK@Z @ 0x180016694 (-notify@failure_subscription_manager@details@wil@@QEAA-AUWilFailureReportInformation@@KAEBUWilFa.c)
+ *     GetCurrentThreadId @ 0x1800167E0 (GetCurrentThreadId.c)
+ */
+
+void __fastcall WilFailureNotifyWatchers(__int64 a1, __int64 a2, _QWORD *a3)
+{
+  unsigned __int64 v5; // rbx
+  DWORD CurrentThreadId; // eax
+  __int64 v7; // rcx
+  char v8; // [rsp+48h] [rbp+10h] BYREF
+
+  if ( a2 )
+  {
+    if ( wil::details::g_failure_subscription_manager )
+    {
+      v5 = (MEMORY[0x7FFE0320] * (unsigned __int64)MEMORY[0x7FFE0004]) >> 24;
+      CurrentThreadId = GetCurrentThreadId();
+      *a3 = *(_QWORD *)wil::details::failure_subscription_manager::notify(v7, &v8, CurrentThreadId, a2, v5);
+    }
+  }
+}

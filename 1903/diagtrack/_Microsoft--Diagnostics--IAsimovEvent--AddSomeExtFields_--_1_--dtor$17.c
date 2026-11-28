@@ -1,0 +1,12 @@
+/*
+ * XREFs of _Microsoft::Diagnostics::IAsimovEvent::AddSomeExtFields_::_1_::dtor$17 @ 0x1800587D1
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall Microsoft::Diagnostics::IAsimovEvent::AddSomeExtFields_::_1_::dtor_17(__int64 a1, __int64 a2)
+{
+  return std::wstring::~wstring(a2 + 2096);
+}

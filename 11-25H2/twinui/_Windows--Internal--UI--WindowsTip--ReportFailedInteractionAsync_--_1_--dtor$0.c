@@ -1,0 +1,12 @@
+/*
+ * XREFs of _Windows::Internal::UI::WindowsTip::ReportFailedInteractionAsync_::_1_::dtor$0 @ 0x1803BC30A
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Windows::Internal::UI::WindowsTip::ReportFailedInteractionAsync_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  winrt::hstring::~hstring(*(void ***)(a2 + 264));
+}

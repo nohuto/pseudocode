@@ -1,0 +1,12 @@
+/*
+ * XREFs of __anonymous_namespace_::LaunchUriAsyncSimpleHelper_::_1_::dtor$2 @ 0x1803EBBA9
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall _anonymous_namespace_::LaunchUriAsyncSimpleHelper_::_1_::dtor_2(__int64 a1, __int64 a2)
+{
+  Microsoft::WRL::ComPtr<IComponentUIEventHandler>::~ComPtr<IComponentUIEventHandler>((__int64 *)(a2 + 40));
+}

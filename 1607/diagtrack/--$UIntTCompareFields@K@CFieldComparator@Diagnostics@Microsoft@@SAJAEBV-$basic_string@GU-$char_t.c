@@ -1,0 +1,69 @@
+/*
+ * XREFs of ??$UIntTCompareFields@K@CFieldComparator@Diagnostics@Microsoft@@SAJAEBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@0W4FilterMathOperator@12@_J0012@Z @ 0x1801405F8
+ * Callers:
+ *     ?CompareFieldsWithType@CFieldComparator@Diagnostics@Microsoft@@SAJAEBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@0W4FilterMathOperator@23@00010W4_TDH_IN_TYPE@@W4FilterComparisonOperator@23@@Z @ 0x180141204 (-CompareFieldsWithType@CFieldComparator@Diagnostics@Microsoft@@SAJAEBV-$basic_strin_ea_180141204.c)
+ * Callees:
+ *     ??$PerformMathOpT@K@Utils@Diagnostics@Microsoft@@SAXAEAKW4FilterMathOperator@12@_J@Z @ 0x1801402EC (--$PerformMathOpT@K@Utils@Diagnostics@Microsoft@@SAXAEAKW4FilterMathOperator@12@_J@Z.c)
+ */
+
+__int64 __fastcall Microsoft::Diagnostics::CFieldComparator::UIntTCompareFields<unsigned long>(
+        _QWORD *a1,
+        _QWORD *a2,
+        int a3,
+        __int64 a4,
+        _QWORD *a5,
+        _QWORD *a6,
+        int a7,
+        __int64 a8)
+{
+  unsigned int v11; // eax
+  _QWORD *v12; // rcx
+  unsigned int v13; // edi
+  unsigned int v14; // eax
+  bool v15; // zf
+  unsigned int v16; // ebx
+  _QWORD *v17; // rcx
+  unsigned int v19; // [rsp+50h] [rbp+18h] BYREF
+
+  if ( a1[3] >= 8uLL )
+    a1 = (_QWORD *)*a1;
+  v11 = _o__wcstoui64(a1, 0LL, 0LL);
+  v12 = a5;
+  v13 = v11;
+  v19 = v11;
+  if ( a5[3] >= 8uLL )
+    v12 = (_QWORD *)*a5;
+  v14 = _o__wcstoui64(v12, 0LL, 0LL);
+  v15 = a2[2] == 0LL;
+  v16 = v14;
+  LODWORD(a5) = v14;
+  if ( !v15 )
+  {
+    if ( a2[3] >= 8uLL )
+      a2 = (_QWORD *)*a2;
+    v13 &= _o__wcstoui64(a2, 0LL, 0LL);
+    v19 = v13;
+  }
+  v17 = a6;
+  if ( a6[2] )
+  {
+    if ( a6[3] >= 8uLL )
+      v17 = (_QWORD *)*a6;
+    v16 &= _o__wcstoui64(v17, 0LL, 0LL);
+    LODWORD(a5) = v16;
+  }
+  if ( a3 )
+  {
+    Microsoft::Diagnostics::Utils::PerformMathOpT<unsigned long>(&v19, a3, a4);
+    v13 = v19;
+  }
+  if ( a7 )
+  {
+    Microsoft::Diagnostics::Utils::PerformMathOpT<unsigned long>(&a5, a7, a8);
+    v16 = (unsigned int)a5;
+  }
+  if ( v13 <= v16 )
+    return (unsigned int)-(v13 < v16);
+  else
+    return 1LL;
+}

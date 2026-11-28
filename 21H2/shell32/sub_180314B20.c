@@ -1,0 +1,115 @@
+/*
+ * XREFs of sub_180314B20 @ 0x180314B20
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie @ 0x180114150 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180153CB0 (_guard_dispatch_icall_nop.c)
+ *     sub_180312E5C @ 0x180312E5C (sub_180312E5C.c)
+ */
+
+__int64 __fastcall sub_180314B20(__int64 a1, HDC a2, tagRECT *a3, char a4, int a5)
+{
+  int v9; // r13d
+  DWORD Layout; // eax
+  int v11; // ebx
+  int v12; // ebx
+  HRESULT ThemePartSize; // esi
+  __int64 v14; // rcx
+  HRESULT v15; // eax
+  int SystemMetrics; // eax
+  LONG right; // ecx
+  UINT v18; // ebx
+  COLORREF TextColor; // eax
+  SIZE psz; // [rsp+48h] [rbp-38h] BYREF
+  tagRECT rc; // [rsp+50h] [rbp-30h] BYREF
+  DTBGOPTS pOptions; // [rsp+60h] [rbp-20h] BYREF
+
+  memset(&pOptions, 0, sizeof(pOptions));
+  pOptions.dwSize = 24;
+  v9 = 0;
+  Layout = GetLayout(a2);
+  if ( (*(_DWORD *)(a1 + 144) & 0x200) != 0 && (Layout == -1 || (Layout & 1) == 0) )
+  {
+    v9 = 1;
+    pOptions.dwFlags = 32;
+  }
+  v11 = 0;
+  if ( !a5 && (a4 & 0x10) == 0 )
+  {
+    psz = 0LL;
+    v12 = ((a4 & 2) != 0) + 1;
+    DrawThemeBackgroundEx(*(HTHEME *)(a1 + 344), a2, 1, v12, a3, &pOptions);
+    ThemePartSize = GetThemePartSize(*(HTHEME *)(a1 + 344), a2, 1, v12, 0LL, TS_TRUE, &psz);
+    if ( ThemePartSize < 0 )
+      return (unsigned int)ThemePartSize;
+    v11 = psz.cx + 6;
+  }
+  psz = 0LL;
+  ThemePartSize = -2147467259;
+  if ( *(_DWORD *)(a1 + 356) )
+  {
+    ThemePartSize = (*(__int64 (__fastcall **)(__int64, _QWORD, SIZE *))(*(_QWORD *)a1 + 248LL))(
+                      a1,
+                      *(unsigned int *)(a1 + 352),
+                      &psz);
+    if ( ThemePartSize >= 0 )
+      goto LABEL_18;
+  }
+  v14 = *(_QWORD *)(a1 + 88);
+  if ( v14 && (*(_BYTE *)(a1 + 144) & 8) != 0 )
+  {
+    if ( *(_DWORD *)(a1 + 360) )
+      v15 = sub_180312E5C((char **)&psz);
+    else
+      v15 = (*(__int64 (__fastcall **)(__int64, SIZE *))(*(_QWORD *)v14 + 56LL))(v14, &psz);
+    ThemePartSize = v15;
+  }
+  if ( ThemePartSize >= 0 )
+  {
+LABEL_18:
+    rc = *a3;
+    if ( (a4 & 6) != 0 )
+    {
+      SystemMetrics = GetSystemMetrics(7);
+      if ( v9 )
+      {
+        right = rc.right - SystemMetrics;
+LABEL_24:
+        rc.right = right - v11;
+        v18 = ((a4 & 0x10) != 0 ? 2576 : 34852) | 0x20002;
+        if ( !v9 )
+          v18 = (a4 & 0x10) != 0 ? 2576 : 34852;
+        if ( a5 )
+          v18 = v18 & 0xFFFB7BFF | 0x400;
+        if ( (*(_DWORD *)(a1 + 144) & 0x100) != 0 )
+        {
+          TextColor = GetTextColor(a2);
+          ((void (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD, _DWORD, _DWORD))DUIDrawShadowText)(
+            a2,
+            psz,
+            0xFFFFFFFFLL,
+            &rc,
+            v18,
+            TextColor);
+        }
+        else
+        {
+          DrawTextW(a2, *(LPCWSTR *)&psz, -1, &rc, v18);
+        }
+        if ( a5 )
+          *a3 = rc;
+        CoTaskMemFree(*(LPVOID *)&psz);
+        return (unsigned int)ThemePartSize;
+      }
+      rc.left += SystemMetrics;
+    }
+    else
+    {
+      rc.top += 3;
+    }
+    right = rc.right;
+    goto LABEL_24;
+  }
+  return (unsigned int)ThemePartSize;
+}

@@ -1,0 +1,136 @@
+/*
+ * XREFs of ?HandlerEx@CServiceModule@@QEAAKKKPEAX0@Z @ 0x180001440
+ * Callers:
+ *     ?ServiceHandler@CServiceModule@@SAKKKPEAX0@Z @ 0x180001090 (-ServiceHandler@CServiceModule@@SAKKKPEAX0@Z.c)
+ * Callees:
+ *     ?AddScmEvent@CServiceModule@@QEAAJKKKPEAX@Z @ 0x1800010AC (-AddScmEvent@CServiceModule@@QEAAJKKKPEAX@Z.c)
+ *     ?SetServiceStatusHelper@CServiceModule@@QEAAXK@Z @ 0x1800053D4 (-SetServiceStatusHelper@CServiceModule@@QEAAXK@Z.c)
+ *     ?_StopServiceAsync@CServiceModule@@AEAAHXZ @ 0x180018E04 (-_StopServiceAsync@CServiceModule@@AEAAHXZ.c)
+ *     WPP_SF_s @ 0x180018E8C (WPP_SF_s.c)
+ *     WPP_SF_sd @ 0x180018EE8 (WPP_SF_sd.c)
+ *     WPP_SF_sL @ 0x180018F58 (WPP_SF_sL.c)
+ */
+
+__int64 __fastcall CServiceModule::HandlerEx(CServiceModule *this, int a2, int a3, _DWORD *a4)
+{
+  CServiceModule *v7; // rbx
+  int v8; // edi
+  _SLIST_ENTRY *v9; // rax
+  int v11; // edi
+  int v12; // edi
+  int v13; // edi
+  int v14; // edi
+  int v15; // eax
+  CServiceModule *v16; // rcx
+
+  v7 = WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (CServiceModule *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x10) != 0 )
+  {
+    WPP_SF_s(
+      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      86LL,
+      &WPP_f92a80a6990ada410fe535503f808926_Traceguids,
+      "PENSERVICE_CServiceModule::HandlerEx");
+    v7 = WPP_GLOBAL_Control;
+  }
+  if ( a2 == 14 )
+  {
+    if ( v7 != (CServiceModule *)&WPP_GLOBAL_Control && (*((_BYTE *)v7 + 28) & 0x10) != 0 )
+    {
+      WPP_SF_sd(
+        *((_QWORD *)v7 + 2),
+        91,
+        (unsigned int)&WPP_f92a80a6990ada410fe535503f808926_Traceguids,
+        (unsigned int)"PENSERVICE_CServiceModule::HandlerEx",
+        a3);
+      v7 = WPP_GLOBAL_Control;
+    }
+    v8 = a4[1];
+    v9 = (_SLIST_ENTRY *)_aligned_malloc(0x30uLL, 0x10uLL);
+    if ( v9 )
+    {
+      LODWORD(v9[1].Next) = 14;
+      v9[2].Next = 0LL;
+      HIDWORD(v9[1].Next) = a3;
+      *((_DWORD *)&v9[1].Next + 2) = v8;
+      InterlockedPushEntrySList(&ListHead, v9);
+      SetEvent(hEvent);
+LABEL_10:
+      v7 = WPP_GLOBAL_Control;
+      goto LABEL_11;
+    }
+  }
+  else
+  {
+    v11 = a2 - 1;
+    if ( !v11 )
+    {
+      if ( v7 != (CServiceModule *)&WPP_GLOBAL_Control && (*((_BYTE *)v7 + 28) & 0x10) != 0 )
+        WPP_SF_s(
+          *((_QWORD *)v7 + 2),
+          90LL,
+          &WPP_f92a80a6990ada410fe535503f808926_Traceguids,
+          "PENSERVICE_CServiceModule::HandlerEx");
+      CServiceModule::SetServiceStatusHelper((CServiceModule *)&_Module, 3u);
+      CServiceModule::_StopServiceAsync(v16);
+      goto LABEL_10;
+    }
+    v12 = v11 - 1;
+    if ( !v12 )
+    {
+      if ( v7 != (CServiceModule *)&WPP_GLOBAL_Control && (*((_BYTE *)v7 + 28) & 0x10) != 0 )
+        WPP_SF_s(
+          *((_QWORD *)v7 + 2),
+          88LL,
+          &WPP_f92a80a6990ada410fe535503f808926_Traceguids,
+          "PENSERVICE_CServiceModule::HandlerEx");
+      CServiceModule::SetServiceStatusHelper((CServiceModule *)&_Module, 7u);
+      goto LABEL_10;
+    }
+    v13 = v12 - 1;
+    if ( !v13 )
+    {
+      if ( v7 != (CServiceModule *)&WPP_GLOBAL_Control && (*((_BYTE *)v7 + 28) & 0x10) != 0 )
+        WPP_SF_s(
+          *((_QWORD *)v7 + 2),
+          89LL,
+          &WPP_f92a80a6990ada410fe535503f808926_Traceguids,
+          "PENSERVICE_CServiceModule::HandlerEx");
+      CServiceModule::SetServiceStatusHelper((CServiceModule *)&_Module, 4u);
+      goto LABEL_10;
+    }
+    v14 = v13 - 1;
+    if ( !v14 )
+    {
+      if ( v7 != (CServiceModule *)&WPP_GLOBAL_Control && (*((_BYTE *)v7 + 28) & 0x10) != 0 )
+        WPP_SF_s(
+          *((_QWORD *)v7 + 2),
+          87LL,
+          &WPP_f92a80a6990ada410fe535503f808926_Traceguids,
+          "PENSERVICE_CServiceModule::HandlerEx");
+      CServiceModule::SetServiceStatusHelper((CServiceModule *)&_Module, dword_180024914);
+      goto LABEL_10;
+    }
+    if ( v14 != 7 )
+      goto LABEL_11;
+    v15 = CServiceModule::AddScmEvent((CServiceModule *)&_Module, 11, a3, -1, 0LL);
+    v7 = WPP_GLOBAL_Control;
+    if ( v15 >= 0 )
+      goto LABEL_11;
+  }
+  if ( v7 == (CServiceModule *)&WPP_GLOBAL_Control )
+    return 1LL;
+  if ( (*((_BYTE *)v7 + 28) & 4) != 0 )
+  {
+    WPP_SF_sL(*((_QWORD *)v7 + 2));
+    goto LABEL_10;
+  }
+LABEL_11:
+  if ( v7 != (CServiceModule *)&WPP_GLOBAL_Control && (*((_BYTE *)v7 + 28) & 0x10) != 0 )
+    WPP_SF_s(
+      *((_QWORD *)v7 + 2),
+      93LL,
+      &WPP_f92a80a6990ada410fe535503f808926_Traceguids,
+      "PENSERVICE_CServiceModule::HandlerEx");
+  return 1LL;
+}

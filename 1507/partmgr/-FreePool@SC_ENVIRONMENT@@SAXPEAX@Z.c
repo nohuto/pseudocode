@@ -1,0 +1,14 @@
+/*
+ * XREFs of ?FreePool@SC_ENVIRONMENT@@SAXPEAX@Z @ 0x1C001B5E0
+ * Callers:
+ *     ??_ESC_DRIVE@@UEAAPEAXI@Z @ 0x1C000A880 (--_ESC_DRIVE@@UEAAPEAXI@Z.c)
+ *     ?WriteHeader@SC_DRIVE@@QEAAJW4_SC_VERSION@@PEAVSC_DRIVE_HEADER@@@Z @ 0x1C000A98C (-WriteHeader@SC_DRIVE@@QEAAJW4_SC_VERSION@@PEAVSC_DRIVE_HEADER@@@Z.c)
+ *     ??3SC_ALLOCATION@@SAXPEAX@Z @ 0x1C000AA94 (--3SC_ALLOCATION@@SAXPEAX@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall SC_ENVIRONMENT::FreePool(void *a1)
+{
+  ExFreePoolWithTag(a1, 0);
+}

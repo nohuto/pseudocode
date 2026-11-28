@@ -1,0 +1,16 @@
+/*
+ * XREFs of _Microsoft::Diagnostics::FileRulesManager::PopulateRules_::_1_::dtor$19 @ 0x18037D1C4
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@K@std@@QEAA@XZ @ 0x180018910 (--1-$pair@V-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@K@std@@QEAA@XZ.c)
+ */
+
+void __fastcall Microsoft::Diagnostics::FileRulesManager::PopulateRules_::_1_::dtor_19(__int64 a1, __int64 a2)
+{
+  if ( (*(_DWORD *)(a2 + 64) & 8) != 0 )
+  {
+    *(_DWORD *)(a2 + 64) &= ~8u;
+    std::pair<std::string,unsigned long>::~pair<std::string,unsigned long>((_QWORD *)(a2 + 256));
+  }
+}

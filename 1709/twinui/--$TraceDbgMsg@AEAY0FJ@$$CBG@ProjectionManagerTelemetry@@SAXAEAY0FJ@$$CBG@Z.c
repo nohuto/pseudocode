@@ -1,0 +1,47 @@
+/*
+ * XREFs of ??$TraceDbgMsg@AEAY0FJ@$$CBG@ProjectionManagerTelemetry@@SAXAEAY0FJ@$$CBG@Z @ 0x18038C8AC
+ * Callers:
+ *     ?DisplaySettingsChange@CProjectionManager@@UEAAJPEAUIImmersiveMonitor@@W4IMMERSIVE_MONITOR_DISPLAY_CHANGE_FLAGS@@@Z @ 0x18038DE70 (-DisplaySettingsChange@CProjectionManager@@UEAAJPEAUIImmersiveMonitor@@W4IMMERSIVE_MONITOR_DISPL.c)
+ * Callees:
+ *     ??1Completer@?$static_lazy@VProjectionManagerTelemetry@@@details@wil@@QEAA@XZ @ 0x18001E344 (--1Completer@-$static_lazy@VProjectionManagerTelemetry@@@details@wil@@QEAA@XZ.c)
+ *     ?TraceDbgMsg_@ProjectionManagerTelemetry@@QEAAXPEBGZZ @ 0x18001E3A8 (-TraceDbgMsg_@ProjectionManagerTelemetry@@QEAAXPEBGZZ.c)
+ *     atexit @ 0x1800EEA00 (atexit.c)
+ */
+
+void __fastcall ProjectionManagerTelemetry::TraceDbgMsg<unsigned short const (&)[89]>(
+        const unsigned __int16 (*<args_0>)[89])
+{
+  _DWORD *v1; // rdx
+  wil::details::static_lazy<ProjectionManagerTelemetry>::Completer v2; // [rsp+20h] [rbp-10h] BYREF
+  const unsigned __int16 *fPending; // [rsp+50h] [rbp+20h] BYREF
+  LPVOID Context; // [rsp+58h] [rbp+28h] BYREF
+
+  fPending = (const unsigned __int16 *)<args_0>;
+  InitOnceBeginInitialize(&`ProjectionManagerTelemetry::Instance'::`2'::wrapper, 0, (PBOOL)&fPending, &Context);
+  if ( (_DWORD)fPending )
+  {
+    v2.m_pSelf = (wil::details::static_lazy<ProjectionManagerTelemetry> *)&`ProjectionManagerTelemetry::Instance'::`2'::wrapper;
+    Context = &qword_180636058;
+    qword_180636058 = (__int64)ImmersiveIconsLogging::`vftable';
+    atexit((int (__fastcall *)())lambda_a51e1503973a49f82e89838d18921ef3_::_lambda_invoker_cdecl_);
+    v2.m_flags = 0;
+    wil::details::static_lazy<ProjectionManagerTelemetry>::Completer::~Completer(&v2);
+  }
+  v1 = (_DWORD *)*((_QWORD *)Context + 1);
+  if ( v1 && *v1 )
+  {
+    InitOnceBeginInitialize(&`ProjectionManagerTelemetry::Instance'::`2'::wrapper, 0, (PBOOL)&fPending, &Context);
+    if ( (_DWORD)fPending )
+    {
+      v2.m_pSelf = (wil::details::static_lazy<ProjectionManagerTelemetry> *)&`ProjectionManagerTelemetry::Instance'::`2'::wrapper;
+      Context = &qword_180636058;
+      qword_180636058 = (__int64)ImmersiveIconsLogging::`vftable';
+      atexit((int (__fastcall *)())lambda_a51e1503973a49f82e89838d18921ef3_::_lambda_invoker_cdecl_);
+      v2.m_flags = 0;
+      wil::details::static_lazy<ProjectionManagerTelemetry>::Completer::~Completer(&v2);
+    }
+    ProjectionManagerTelemetry::TraceDbgMsg_(
+      (ProjectionManagerTelemetry *)Context,
+      L"CProjectionManager::DisplaySettingsChange - close projected view on disconnected monitor");
+  }
+}

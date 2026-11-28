@@ -1,0 +1,28 @@
+/*
+ * XREFs of UsbDevice_CompleteUsbDeviceStartToHub @ 0x1C0008F40
+ * Callers:
+ *     <none>
+ * Callees:
+ *     WPP_RECORDER_SF_q @ 0x1C0001608 (WPP_RECORDER_SF_q.c)
+ *     _guard_dispatch_icall_nop @ 0x1C001B090 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall UsbDevice_CompleteUsbDeviceStartToHub(__int64 a1)
+{
+  __int64 v1; // rbx
+
+  v1 = *(_QWORD *)(a1 + 376);
+  *(_QWORD *)(a1 + 376) = 0LL;
+  if ( LOWORD(WPP_GLOBAL_Control->DeviceType) )
+    WPP_RECORDER_SF_q(
+      (__int64)WPP_GLOBAL_Control->DeviceExtension,
+      5u,
+      5u,
+      0x1Fu,
+      (__int64)&WPP_e3b3aedf7bb031f204d049d01b55d88d_Traceguids,
+      v1);
+  return (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, _QWORD))(WdfFunctions_01015 + 2104))(
+           WdfDriverGlobals,
+           v1,
+           0LL);
+}

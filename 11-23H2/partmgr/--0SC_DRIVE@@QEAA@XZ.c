@@ -1,10 +1,10 @@
 /*
- * XREFs of ??0SC_DRIVE@@QEAA@XZ @ 0x1C0006EF0
+ * XREFs of ??0SC_DRIVE@@QEAA@XZ @ 0x1C0006F40
  * Callers:
- *     ??0PM_DRIVE@@QEAA@XZ @ 0x1C001EE78 (--0PM_DRIVE@@QEAA@XZ.c)
+ *     ??0PM_DRIVE@@QEAA@XZ @ 0x1C00202F8 (--0PM_DRIVE@@QEAA@XZ.c)
  * Callees:
- *     ??0SC_DISK@@QEAA@XZ @ 0x1C00097CC (--0SC_DISK@@QEAA@XZ.c)
- *     memset @ 0x1C000BA40 (memset.c)
+ *     ??0SC_DISK@@QEAA@XZ @ 0x1C0009838 (--0SC_DISK@@QEAA@XZ.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
  */
 
 SC_DRIVE *__fastcall SC_DRIVE::SC_DRIVE(SC_DRIVE *this)

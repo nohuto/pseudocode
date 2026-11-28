@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??0CEmptyLibraryPage@@QEAA@XZ @ 0x1804A29C8
+ * Callers:
+ *     ??$FrameModule_CreateImpl@VCEmptyLibraryPage@@$0A@$0A@$0A@@@YAJPEAVElement@DirectUI@@PEAKPEAPEAV01@@Z @ 0x1804A2828 (--$FrameModule_CreateImpl@VCEmptyLibraryPage@@$0A@$0A@$0A@@@YAJPEAVElement@DirectUI@@PEAKPEAPEAV.c)
+ * Callees:
+ *     ??0CBarrierPage@@QEAA@XZ @ 0x1804A2958 (--0CBarrierPage@@QEAA@XZ.c)
+ */
+
+CEmptyLibraryPage *__fastcall CEmptyLibraryPage::CEmptyLibraryPage(CEmptyLibraryPage *this)
+{
+  CBarrierPage::CBarrierPage(this);
+  *(_QWORD *)this = &CEmptyLibraryPage::`vftable'{for `DirectUI::Element'};
+  *((_QWORD *)this + 25) = &CEmptyLibraryPage::`vftable'{for `IUnknown'};
+  *((_QWORD *)this + 26) = &CBarrierPage::`vftable'{for `CElementWithSite'};
+  *((_QWORD *)this + 28) = &CEmptyLibraryPage::`vftable'{for `IFrameNotificationClient'};
+  *((_QWORD *)this + 29) = &CBarrierPage::`vftable'{for `IFrameFocusHost'};
+  *((_QWORD *)this + 30) = &CEmptyLibraryPage::`vftable'{for `IDispatch'};
+  return this;
+}

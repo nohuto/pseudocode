@@ -1,0 +1,23 @@
+/*
+ * XREFs of McTemplateK0d_EtwWriteTransfer @ 0x1C014AF80
+ * Callers:
+ *     EQoSpLogAppMarkingSettingAndStatus @ 0x1C022CE5C (EQoSpLogAppMarkingSettingAndStatus.c)
+ *     EQoSpLogAutoTuningSettingAndStatus @ 0x1C022CEBC (EQoSpLogAutoTuningSettingAndStatus.c)
+ * Callees:
+ *     __security_check_cookie @ 0x1C009DD80 (__security_check_cookie.c)
+ *     McGenEventWrite_EtwWriteTransfer @ 0x1C00EECFC (McGenEventWrite_EtwWriteTransfer.c)
+ */
+
+NTSTATUS __fastcall McTemplateK0d_EtwWriteTransfer(__int64 a1, const EVENT_DESCRIPTOR *a2, __int64 a3, int a4)
+{
+  _QWORD v5[3]; // [rsp+30h] [rbp-38h] BYREF
+  int v6; // [rsp+48h] [rbp-20h]
+  int v7; // [rsp+4Ch] [rbp-1Ch]
+  int v8; // [rsp+88h] [rbp+20h] BYREF
+
+  v8 = a4;
+  v5[2] = &v8;
+  v7 = 0;
+  v6 = 4;
+  return McGenEventWrite_EtwWriteTransfer(EQOS_EVENT_PROVIDER_Context, a2, 0LL, 2u, (PEVENT_DATA_DESCRIPTOR)v5);
+}

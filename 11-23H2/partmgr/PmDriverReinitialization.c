@@ -1,5 +1,5 @@
 /*
- * XREFs of PmDriverReinitialization @ 0x1C001DDE0
+ * XREFs of PmDriverReinitialization @ 0x1C001F260
  * Callers:
  *     <none>
  * Callees:
@@ -8,5 +8,5 @@
 
 void __fastcall PmDriverReinitialization(struct _DRIVER_OBJECT *DriverObject, PVOID Context, ULONG Count)
 {
-  *((_BYTE *)PmControlObject->DeviceExtension + 165) = 0;
+  *(_BYTE *)(*((_QWORD *)PmControlObject + 8) + 165LL) = 0;
 }

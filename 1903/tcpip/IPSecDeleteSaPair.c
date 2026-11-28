@@ -1,0 +1,63 @@
+/*
+ * XREFs of IPSecDeleteSaPair @ 0x1C023FBA0
+ * Callers:
+ *     IPSecDriverInitiateDeleteSaPairFromInboundSa @ 0x1C023FE7C (IPSecDriverInitiateDeleteSaPairFromInboundSa.c)
+ *     IPSecUpdateSaPair @ 0x1C0241444 (IPSecUpdateSaPair.c)
+ *     IPSecDeleteInboundOutboundSaPairHndlr @ 0x1C0251B24 (IPSecDeleteInboundOutboundSaPairHndlr.c)
+ * Callees:
+ *     WPP_SF_ @ 0x1C0132A78 (WPP_SF_.c)
+ *     WfpReportAppErrorAsNtStatus @ 0x1C0176928 (WfpReportAppErrorAsNtStatus.c)
+ *     WfpReportErrorIPSec @ 0x1C017693C (WfpReportErrorIPSec.c)
+ *     IPSecDeleteInboundSa @ 0x1C023F970 (IPSecDeleteInboundSa.c)
+ *     IPSecDeleteOutboundSa @ 0x1C023FABC (IPSecDeleteOutboundSa.c)
+ *     IPSecTraceSaV4 @ 0x1C024ECF4 (IPSecTraceSaV4.c)
+ *     IPSecTraceSaV6 @ 0x1C024EFDC (IPSecTraceSaV6.c)
+ */
+
+__int64 __fastcall IPSecDeleteSaPair(__int64 a1)
+{
+  __int64 v1; // rdi
+  __int64 v2; // rbx
+  __int64 v3; // rcx
+  __int64 v4; // rax
+  int v5; // ecx
+  bool v6; // zf
+  __int64 v8; // [rsp+40h] [rbp+8h] BYREF
+  __int64 v9; // [rsp+48h] [rbp+10h] BYREF
+
+  v8 = 0LL;
+  v1 = 0LL;
+  v2 = a1;
+  if ( *(_DWORD *)(a1 + 116) == 5 )
+  {
+    if ( WPP_GLOBAL_Control != (PDEVICE_OBJECT)&WPP_GLOBAL_Control
+      && *((_BYTE *)WPP_GLOBAL_Control + 41) >= 4u
+      && (*((_DWORD *)WPP_GLOBAL_Control + 11) & 0x8000) != 0 )
+    {
+      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 3), 0xCu, (__int64)&WPP_ad5d2bbd4a1434b04581e9a51c353d16_Traceguids);
+    }
+    if ( *(_DWORD *)(v2 + 120) == 4 )
+      IPSecTraceSaV4(v2);
+    else
+      IPSecTraceSaV6(v2);
+    v1 = WfpReportAppErrorAsNtStatus(v3, (int)"IPSecDeleteSaPair", -1073741823);
+  }
+  else
+  {
+    v4 = a1;
+    v5 = *(_DWORD *)(a1 + 504) & 2;
+    if ( !v5 )
+      v4 = *(_QWORD *)(v2 + 8);
+    v8 = v4;
+    if ( v5 )
+      v2 = *(_QWORD *)(v2 + 8);
+    v6 = *(_DWORD *)(v4 + 116) == 3;
+    v9 = v2;
+    if ( v6 )
+      IPSecDeleteOutboundSa(&v9);
+    IPSecDeleteInboundSa(&v8);
+  }
+  if ( v1 )
+    WfpReportErrorIPSec(v1, "IPSecDeleteSaPair");
+  return v1;
+}

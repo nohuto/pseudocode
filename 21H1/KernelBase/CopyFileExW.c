@@ -1,0 +1,66 @@
+/*
+ * XREFs of CopyFileExW @ 0x1800504A0
+ * Callers:
+ *     CopyFileW @ 0x180050250 (CopyFileW.c)
+ * Callees:
+ *     CloseHandle @ 0x180029F40 (CloseHandle.c)
+ *     BaseSetLastNTError @ 0x18002AEF0 (BaseSetLastNTError.c)
+ *     BasepCopyFileExW @ 0x180051BC0 (BasepCopyFileExW.c)
+ */
+
+BOOL __stdcall CopyFileExW(
+        LPCWSTR lpExistingFileName,
+        LPCWSTR lpNewFileName,
+        LPPROGRESS_ROUTINE lpProgressRoutine,
+        LPVOID lpData,
+        LPBOOL pbCancel,
+        DWORD dwCopyFlags)
+{
+  int v6; // esi
+  int v8; // r15d
+  int v9; // r12d
+  HANDLE TransactionHandle; // rbx
+  int v11; // edi
+  __int64 v13; // [rsp+38h] [rbp-70h]
+  HANDLE hObject; // [rsp+60h] [rbp-48h] BYREF
+  HANDLE v15[2]; // [rsp+68h] [rbp-40h] BYREF
+  __int128 v16; // [rsp+78h] [rbp-30h] BYREF
+
+  v6 = (int)lpData;
+  v8 = (int)lpNewFileName;
+  v9 = (int)lpExistingFileName;
+  hObject = (HANDLE)-1LL;
+  v15[0] = (HANDLE)-1LL;
+  if ( (dwCopyFlags & 0xE91B4770) != 0 )
+  {
+    BaseSetLastNTError(-1073741811);
+    return 0;
+  }
+  else
+  {
+    TransactionHandle = RtlGetCurrentTransaction();
+    v15[1] = TransactionHandle;
+    RtlSetCurrentTransaction(0LL);
+    v16 = (unsigned __int64)lpProgressRoutine;
+    LODWORD(v13) = dwCopyFlags & 0x16E4B88F;
+    v11 = BasepCopyFileExW(
+            v9,
+            v8,
+            (int)&v16,
+            v6,
+            (__int64)pbCancel,
+            0LL,
+            0LL,
+            v13,
+            0,
+            (__int64)v15,
+            (__int64)&hObject,
+            TransactionHandle);
+    RtlSetCurrentTransaction(TransactionHandle);
+    if ( hObject != (HANDLE)-1LL )
+      CloseHandle(hObject);
+    if ( v15[0] != (HANDLE)-1LL )
+      CloseHandle(v15[0]);
+    return v11;
+  }
+}

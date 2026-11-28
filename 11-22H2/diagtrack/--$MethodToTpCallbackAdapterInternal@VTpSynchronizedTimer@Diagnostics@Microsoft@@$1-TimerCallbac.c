@@ -1,0 +1,13 @@
+/*
+ * XREFs of ??$MethodToTpCallbackAdapterInternal@VTpSynchronizedTimer@Diagnostics@Microsoft@@$1?TimerCallback@123@AEAAXXZ@Os@Utils@Diagnostics@Microsoft@@CAXAEAVTpSynchronizedTimer@23@@Z @ 0x18010758C
+ * Callers:
+ *     ??$MethodToTpTimerCallbackAdapter@VTpSynchronizedTimer@Diagnostics@Microsoft@@$1?TimerCallback@123@AEAAXXZ@Os@Utils@Diagnostics@Microsoft@@SAXPEAU_TP_CALLBACK_INSTANCE@@PEAXPEAU_TP_TIMER@@@Z @ 0x180107570 (--$MethodToTpTimerCallbackAdapter@VTpSynchronizedTimer@Diagnostics@Microsoft@@$1-TimerCallback@1.c)
+ * Callees:
+ *     ?TimerCallback@TpSynchronizedTimer@Diagnostics@Microsoft@@AEAAXXZ @ 0x1801075A4 (-TimerCallback@TpSynchronizedTimer@Diagnostics@Microsoft@@AEAAXXZ.c)
+ */
+
+void __fastcall Microsoft::Diagnostics::Utils::Os::MethodToTpCallbackAdapterInternal<Microsoft::Diagnostics::TpSynchronizedTimer,&private: void Microsoft::Diagnostics::TpSynchronizedTimer::TimerCallback(void)>(
+        Microsoft::Diagnostics::TpSynchronizedTimer *a1)
+{
+  Microsoft::Diagnostics::TpSynchronizedTimer::TimerCallback(a1);
+}

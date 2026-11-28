@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?GetFromIdentity@CImmersiveMonitorManager@@EEAAJKPEAPEAUIImmersiveMonitor@@@Z @ 0x1802DB510
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_FindImmersiveMonitor@CImmersiveMonitorManager@@AEAAJW4FindMonitorHow@1@QEAXAEBU_GUID@@PEAPEAX@Z @ 0x1802DC51C (-_FindImmersiveMonitor@CImmersiveMonitorManager@@AEAAJW4FindMonitorHow@1@QEAXAEBU_GUID@@PEAPEAX@.c)
+ */
+
+__int64 __fastcall CImmersiveMonitorManager::GetFromIdentity(
+        CImmersiveMonitorManager *this,
+        int a2,
+        struct IImmersiveMonitor **a3)
+{
+  unsigned int ImmersiveMonitor; // ebx
+  int v7; // [rsp+48h] [rbp+10h] BYREF
+
+  v7 = a2;
+  *a3 = 0LL;
+  AcquireSRWLockExclusive(&SRWLock);
+  if ( *((_BYTE *)this + 280) )
+    ImmersiveMonitor = CImmersiveMonitorManager::_FindImmersiveMonitor(
+                         (char *)this - 96,
+                         1LL,
+                         &v7,
+                         &GUID_880b26f8_9197_43d0_8045_8702d0d72000,
+                         a3);
+  else
+    ImmersiveMonitor = -2147019873;
+  ReleaseSRWLockExclusive(&SRWLock);
+  return ImmersiveMonitor;
+}

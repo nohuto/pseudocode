@@ -1,0 +1,47 @@
+/*
+ * XREFs of ?_AddAccountCommandElements@AccountsSettingsController@@AEAAXXZ @ 0x1802FFA48
+ * Callers:
+ *     ?_ShowAppAccountSettings@AccountsSettingsController@@AEAAX_N@Z @ 0x180300094 (-_ShowAppAccountSettings@AccountsSettingsController@@AEAAX_N@Z.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x180065F90 (_guard_dispatch_icall_nop.c)
+ *     ?AddAccountCommandLink@AccountsSettingsUI@@QEAAJPEAVElement@DirectUI@@@Z @ 0x1802FD280 (-AddAccountCommandLink@AccountsSettingsUI@@QEAAJPEAVElement@DirectUI@@@Z.c)
+ */
+
+void __fastcall AccountsSettingsController::_AddAccountCommandElements(AccountsSettingsController *this)
+{
+  __int64 v1; // rdi
+  unsigned int *v2; // rsi
+  struct CSettingsWidget ***i; // r14
+  struct CSettingsWidget *v5; // rcx
+  bool v6; // zf
+  struct DirectUI::Element *v7; // rax
+  struct DirectUI::Element *v8; // [rsp+40h] [rbp+8h] BYREF
+
+  v1 = 0LL;
+  v2 = (unsigned int *)((char *)this + 200);
+  for ( i = (struct CSettingsWidget ***)((char *)this + 192); (unsigned int)v1 < *v2; v1 = (unsigned int)(v1 + 1) )
+  {
+    v5 = (*i)[v1];
+    if ( v5
+      && (**(int (__fastcall ***)(struct CSettingsWidget *, _QWORD, _QWORD, struct DirectUI::Element **))v5)(
+           v5,
+           *((_QWORD *)this + 7),
+           0LL,
+           &v8) >= 0 )
+    {
+      if ( AccountsSettingsUI::AddAccountCommandLink(*((AccountsSettingsUI **)this + 14), v8) < 0 )
+      {
+        DirectUI::Element::Destroy(v8, 0);
+      }
+      else
+      {
+        v6 = *((_QWORD *)this + 11) == 0LL;
+        v7 = v8;
+        *((_QWORD *)this + 10) = v8;
+        if ( v6 )
+          *((_QWORD *)this + 11) = v7;
+      }
+    }
+  }
+  CSettingsWidgetFactory::s_FreeWidgets(i, v2);
+}

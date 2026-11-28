@@ -1,0 +1,14 @@
+/*
+ * XREFs of _Microsoft::WRL::Details::MakeAndInitialize_CLaunchToMonitor_CLaunchToMonitor_HMONITOR_______ptr64_&___ptr64__::_1_::dtor$2 @ 0x180076BE0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize_CLaunchToMonitor_CLaunchToMonitor_HMONITOR_______ptr64_____ptr64__::_1_::dtor_2(
+        __int64 a1,
+        __int64 a2)
+{
+  return Microsoft::WRL::ComPtr<CLaunchToMonitor>::~ComPtr<CLaunchToMonitor>(a2 + 80);
+}

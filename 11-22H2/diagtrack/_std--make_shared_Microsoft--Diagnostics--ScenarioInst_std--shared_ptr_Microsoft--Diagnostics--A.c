@@ -1,0 +1,14 @@
+/*
+ * XREFs of _std::make_shared_Microsoft::Diagnostics::ScenarioInst_std::shared_ptr_Microsoft::Diagnostics::AgentEscalationScenarioDef__&__GUID_&_bool__::_1_::dtor$0 @ 0x1803614F3
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAX_K@Z @ 0x180168F40 (--3@YAXPEAX_K@Z.c)
+ */
+
+void __fastcall std::make_shared_Microsoft::Diagnostics::ScenarioInst_std::shared_ptr_Microsoft::Diagnostics::AgentEscalationScenarioDef_____GUID___bool__::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2)
+{
+  operator delete(*(void **)(a2 + 96));
+}

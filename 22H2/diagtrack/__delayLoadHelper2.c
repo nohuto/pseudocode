@@ -1,0 +1,88 @@
+/*
+ * XREFs of __delayLoadHelper2 @ 0x180137610
+ * Callers:
+ *     __tailMerge_api_ms_win_service_core_l1_1_0_dll @ 0x18014A88C (__tailMerge_api_ms_win_service_core_l1_1_0_dll.c)
+ *     __tailMerge_userenv_dll @ 0x18014A917 (__tailMerge_userenv_dll.c)
+ *     __tailMerge_api_ms_win_security_base_l1_1_0_dll @ 0x18014A9A2 (__tailMerge_api_ms_win_security_base_l1_1_0_dll.c)
+ *     __tailMerge_api_ms_win_service_winsvc_l1_1_0_dll @ 0x18014AA3F (__tailMerge_api_ms_win_service_winsvc_l1_1_0_dll.c)
+ *     __tailMerge_api_ms_win_service_management_l1_1_0_dll @ 0x18014AADC (__tailMerge_api_ms_win_service_management_l1_1_0_dll.c)
+ *     __tailMerge_api_ms_win_eventing_controller_l1_1_0_dll @ 0x18014AB8B (__tailMerge_api_ms_win_eventing_controller_l1_1_0_dll.c)
+ *     __tailMerge_api_ms_win_core_rtlsupport_l1_1_0_dll @ 0x18014AC16 (__tailMerge_api_ms_win_core_rtlsupport_l1_1_0_dll.c)
+ *     __tailMerge_ext_ms_win_xblauth_console_l1_1_0_dll @ 0x18014ACC5 (__tailMerge_ext_ms_win_xblauth_console_l1_1_0_dll.c)
+ *     __tailMerge_api_ms_win_core_com_l1_1_0_dll @ 0x18014AE00 (__tailMerge_api_ms_win_core_com_l1_1_0_dll.c)
+ *     __tailMerge_bcrypt_dll @ 0x18014AEBC (__tailMerge_bcrypt_dll.c)
+ *     __tailMerge_api_ms_win_security_sddl_l1_1_0_dll @ 0x18014AF8F (__tailMerge_api_ms_win_security_sddl_l1_1_0_dll.c)
+ *     __tailMerge_api_ms_win_security_lsalookup_l2_1_0_dll @ 0x18014B01A (__tailMerge_api_ms_win_security_lsalookup_l2_1_0_dll.c)
+ *     __tailMerge_logoncli_dll @ 0x18014B0A5 (__tailMerge_logoncli_dll.c)
+ *     __tailMerge_api_ms_win_core_kernel32_legacy_l1_1_1_dll @ 0x18014B154 (__tailMerge_api_ms_win_core_kernel32_legacy_l1_1_1_dll.c)
+ *     __tailMerge_crypt32_dll @ 0x18014B1DF (__tailMerge_crypt32_dll.c)
+ *     __tailMerge_winhttp_dll @ 0x18014B288 (__tailMerge_winhttp_dll.c)
+ *     __tailMerge_api_ms_win_power_base_l1_1_0_dll @ 0x18014B337 (__tailMerge_api_ms_win_power_base_l1_1_0_dll.c)
+ *     __tailMerge_api_ms_win_shcore_sysinfo_l1_1_0_dll @ 0x18014B3C2 (__tailMerge_api_ms_win_shcore_sysinfo_l1_1_0_dll.c)
+ *     __tailMerge_api_ms_win_core_processtopology_obsolete_l1_1_0_dll @ 0x18014B44D (__tailMerge_api_ms_win_core_processtopology_obsolete_l1_1_0_dll.c)
+ *     __tailMerge_api_ms_win_oobe_notification_l1_1_0_dll @ 0x18014B52C (__tailMerge_api_ms_win_oobe_notification_l1_1_0_dll.c)
+ *     __tailMerge_api_ms_win_power_setting_l1_1_0_dll @ 0x18014B5FF (__tailMerge_api_ms_win_power_setting_l1_1_0_dll.c)
+ *     __tailMerge_rpcrt4_dll @ 0x18014B702 (__tailMerge_rpcrt4_dll.c)
+ *     __tailMerge_api_ms_win_service_management_l2_1_0_dll @ 0x18014B78D (__tailMerge_api_ms_win_service_management_l2_1_0_dll.c)
+ *     __tailMerge_api_ms_win_core_windowserrorreporting_l1_1_0_dll @ 0x18014B818 (__tailMerge_api_ms_win_core_windowserrorreporting_l1_1_0_dll.c)
+ *     __tailMerge_api_ms_win_core_winrt_string_l1_1_0_dll @ 0x18014B8C1 (__tailMerge_api_ms_win_core_winrt_string_l1_1_0_dll.c)
+ *     __tailMerge_api_ms_win_core_winrt_l1_1_0_dll @ 0x18014B94C (__tailMerge_api_ms_win_core_winrt_l1_1_0_dll.c)
+ *     __tailMerge_ws2_32_dll @ 0x18014B9D7 (__tailMerge_ws2_32_dll.c)
+ *     __tailMerge_oleaut32_dll @ 0x18014BB8E (__tailMerge_oleaut32_dll.c)
+ *     __tailMerge_api_ms_win_core_kernel32_legacy_l1_1_0_dll @ 0x18014BD21 (__tailMerge_api_ms_win_core_kernel32_legacy_l1_1_0_dll.c)
+ *     __tailMerge_api_ms_win_core_toolhelp_l1_1_0_dll @ 0x18014BDAC (__tailMerge_api_ms_win_core_toolhelp_l1_1_0_dll.c)
+ *     __tailMerge_api_ms_win_security_provider_l1_1_0_dll @ 0x18014BE5B (__tailMerge_api_ms_win_security_provider_l1_1_0_dll.c)
+ *     __tailMerge_api_ms_win_eventing_consumer_l1_1_0_dll @ 0x18014BF9A (__tailMerge_api_ms_win_eventing_consumer_l1_1_0_dll.c)
+ *     __tailMerge_api_ms_win_security_cryptoapi_l1_1_0_dll @ 0x18014C1A6 (__tailMerge_api_ms_win_security_cryptoapi_l1_1_0_dll.c)
+ *     __tailMerge_api_ms_win_service_core_l1_1_1_dll @ 0x18014C255 (__tailMerge_api_ms_win_service_core_l1_1_1_dll.c)
+ *     __tailMerge_windowsperformancerecordercontrol_dll @ 0x18014C2F2 (__tailMerge_windowsperformancerecordercontrol_dll.c)
+ *     __tailMerge_ext_ms_win_session_wtsapi32_l1_1_0_dll @ 0x18014C3A1 (__tailMerge_ext_ms_win_session_wtsapi32_l1_1_0_dll.c)
+ *     __tailMerge_ext_ms_win_wer_reporting_l1_1_1_dll @ 0x18014C492 (__tailMerge_ext_ms_win_wer_reporting_l1_1_1_dll.c)
+ *     __tailMerge_ext_ms_win_wer_reporting_l1_1_3_dll @ 0x18014C541 (__tailMerge_ext_ms_win_wer_reporting_l1_1_3_dll.c)
+ *     __tailMerge_ext_ms_win_wer_reporting_l1_1_0_dll @ 0x18014C5FE (__tailMerge_ext_ms_win_wer_reporting_l1_1_0_dll.c)
+ *     __tailMerge_wer_dll @ 0x18014C69E (__tailMerge_wer_dll.c)
+ *     __tailMerge_ext_ms_win_session_usermgr_l1_1_0_dll @ 0x18014C73B (__tailMerge_ext_ms_win_session_usermgr_l1_1_0_dll.c)
+ *     __tailMerge_ext_ms_win_devmgmt_policy_l1_1_0_dll @ 0x18014C840 (__tailMerge_ext_ms_win_devmgmt_policy_l1_1_0_dll.c)
+ *     __tailMerge_ext_ms_win_shell32_shellfolders_l1_1_0_dll @ 0x18014C934 (__tailMerge_ext_ms_win_shell32_shellfolders_l1_1_0_dll.c)
+ *     __tailMerge_ext_ms_win_appcompat_aepic_l1_1_0_dll @ 0x18014C9BF (__tailMerge_ext_ms_win_appcompat_aepic_l1_1_0_dll.c)
+ *     __tailMerge_winsqlite3_dll @ 0x18014CAB2 (__tailMerge_winsqlite3_dll.c)
+ *     __tailMerge_api_ms_win_containers_cmclient_l1_2_0_dll @ 0x18014CCB7 (__tailMerge_api_ms_win_containers_cmclient_l1_2_0_dll.c)
+ *     __tailMerge_api_ms_win_containers_cmclient_l1_1_1_dll @ 0x18014CD42 (__tailMerge_api_ms_win_containers_cmclient_l1_1_1_dll.c)
+ *     __tailMerge_api_ms_win_containers_cmclient_l1_1_0_dll @ 0x18014CDDF (__tailMerge_api_ms_win_containers_cmclient_l1_1_0_dll.c)
+ *     __tailMerge_ext_ms_win_kernel32_package_l1_1_0_dll @ 0x18014CF14 (__tailMerge_ext_ms_win_kernel32_package_l1_1_0_dll.c)
+ *     __tailMerge_ext_ms_win_kernel32_package_l1_1_2_dll @ 0x18014CF9F (__tailMerge_ext_ms_win_kernel32_package_l1_1_2_dll.c)
+ *     __tailMerge_ext_ms_onecore_appmodel_staterepository_cache_l1_1_0_dll @ 0x18014D02A (__tailMerge_ext_ms_onecore_appmodel_staterepository_cache_l1_1_0_dll.c)
+ *     __tailMerge_onesettingsclient_dll @ 0x18014D133 (__tailMerge_onesettingsclient_dll.c)
+ *     __tailMerge_api_ms_win_security_lsalookup_l1_1_2_dll @ 0x18014D8B7 (__tailMerge_api_ms_win_security_lsalookup_l1_1_2_dll.c)
+ *     __tailMerge_api_ms_win_stateseparation_helpers_l1_1_0_dll @ 0x18014D942 (__tailMerge_api_ms_win_stateseparation_helpers_l1_1_0_dll.c)
+ *     __tailMerge_api_ms_win_core_shlwapi_legacy_l1_1_0_dll @ 0x18014D9CD (__tailMerge_api_ms_win_core_shlwapi_legacy_l1_1_0_dll.c)
+ *     __tailMerge_api_ms_win_security_capability_l1_1_0_dll @ 0x18014DA58 (__tailMerge_api_ms_win_security_capability_l1_1_0_dll.c)
+ *     __tailMerge_api_ms_win_core_apiquery_l1_1_0_dll @ 0x18014DAF6 (__tailMerge_api_ms_win_core_apiquery_l1_1_0_dll.c)
+ *     __tailMerge_xmllite_dll @ 0x18014DBC9 (__tailMerge_xmllite_dll.c)
+ *     __tailMerge_api_ms_win_core_string_obsolete_l1_1_0_dll @ 0x18014DCF6 (__tailMerge_api_ms_win_core_string_obsolete_l1_1_0_dll.c)
+ *     __tailMerge_api_ms_win_shcore_stream_l1_1_0_dll @ 0x18014DDF4 (__tailMerge_api_ms_win_shcore_stream_l1_1_0_dll.c)
+ *     __tailMerge_api_ms_win_appmodel_runtime_internal_l1_1_3_dll @ 0x18014DE91 (__tailMerge_api_ms_win_appmodel_runtime_internal_l1_1_3_dll.c)
+ *     __tailMerge_umpdc_dll @ 0x180152592 (__tailMerge_umpdc_dll.c)
+ *     __tailMerge_api_ms_win_perf_legacy_l1_1_0_dll @ 0x18015277A (__tailMerge_api_ms_win_perf_legacy_l1_1_0_dll.c)
+ *     __tailMerge_api_ms_win_core_job_l2_1_0_dll @ 0x1801528EA (__tailMerge_api_ms_win_core_job_l2_1_0_dll.c)
+ *     __tailMerge_netapi32_dll @ 0x1801529F3 (__tailMerge_netapi32_dll.c)
+ *     __tailMerge_ext_ms_win_appmodel_state_ext_l1_2_0_dll @ 0x180152AEC (__tailMerge_ext_ms_win_appmodel_state_ext_l1_2_0_dll.c)
+ *     __tailMerge_weretw_dll @ 0x180152CA6 (__tailMerge_weretw_dll.c)
+ *     __tailMerge_ext_ms_win_edputil_policy_l1_1_0_dll @ 0x180152E04 (__tailMerge_ext_ms_win_edputil_policy_l1_1_0_dll.c)
+ *     __tailMerge_api_ms_win_security_isolationapi_l1_2_0_dll @ 0x180152EA1 (__tailMerge_api_ms_win_security_isolationapi_l1_2_0_dll.c)
+ *     __tailMerge_api_ms_win_core_winrt_error_l1_1_0_dll @ 0x180152F61 (__tailMerge_api_ms_win_core_winrt_error_l1_1_0_dll.c)
+ *     __tailMerge_api_ms_win_core_winrt_error_l1_1_1_dll @ 0x180153016 (__tailMerge_api_ms_win_core_winrt_error_l1_1_1_dll.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall _delayLoadHelper2(__int64 a1, __int64 a2)
+{
+  return ResolveDelayLoadedAPI(
+           &_ImageBase,
+           a1,
+           _pfnDefaultDliFailureHook2,
+           DelayLoadFailureHook,
+           a2,
+           _ResolveDelayLoadedAPIFlags);
+}

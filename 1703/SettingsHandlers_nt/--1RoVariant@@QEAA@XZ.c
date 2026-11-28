@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??1RoVariant@@QEAA@XZ @ 0x18022A9C8
+ * Callers:
+ *     ?_GetCustomStringProperty@CExtensionListItem@@AEAAJPEBGPEAPEAG@Z @ 0x180231148 (-_GetCustomStringProperty@CExtensionListItem@@AEAAJPEBGPEAPEAG@Z.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1800404D0 (_guard_dispatch_icall_nop.c)
+ */
+
+void __fastcall RoVariant::~RoVariant(RoVariant *this)
+{
+  __int64 v2; // rcx
+
+  v2 = *(_QWORD *)this;
+  if ( v2 )
+  {
+    if ( ((*((_DWORD *)this + 2) - 3) & 0xFFFFFFFB) == 0 )
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
+  }
+}

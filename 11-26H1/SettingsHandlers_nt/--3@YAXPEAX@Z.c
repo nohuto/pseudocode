@@ -1,0 +1,63 @@
+/*
+ * XREFs of ??3@YAXPEAX@Z @ 0x18000C9F4
+ * Callers:
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z @ 0x18000CB10 (--3@YAXPEAXAEBUnothrow_t@std@@@Z.c)
+ *     ??_Gtype_info@@UEAAPEAXI@Z @ 0x18000CB20 (--_Gtype_info@@UEAAPEAXI@Z.c)
+ *     ??$get_token_information_nothrow@U_TOKEN_USER@@$0A@@wil@@YAJAEAV?$unique_ptr@U_TOKEN_USER@@Utoken_info_deleter@details@wil@@@wistd@@PEAX@Z @ 0x180069AEC (--$get_token_information_nothrow@U_TOKEN_USER@@$0A@@wil@@YAJAEAV-$unique_ptr@U_TOKEN_USER@@Utoke.c)
+ *     ??1?$unique_ptr@U_TOKEN_USER@@Utoken_info_deleter@details@wil@@@wistd@@QEAA@XZ @ 0x18006AE14 (--1-$unique_ptr@U_TOKEN_USER@@Utoken_info_deleter@details@wil@@@wistd@@QEAA@XZ.c)
+ *     ?CreateAccessibilityKeyWithSecurityDescriptor@CMouseCursorHelper@DataModel@SystemSettings@@AEAAJXZ @ 0x18006BC40 (-CreateAccessibilityKeyWithSecurityDescriptor@CMouseCursorHelper@DataModel@SystemSettings@@AEAAJ.c)
+ *     SystemSettings::DataModel::_anonymous_namespace_::GetCurrentUserSid @ 0x1800855A0 (SystemSettings--DataModel--_anonymous_namespace_--GetCurrentUserSid.c)
+ *     ?unconditional_release_ref@?$com_ptr@U?$event_array@U?$delegate@_N@winrt@@@impl@winrt@@@winrt@@AEAAXXZ @ 0x180173450 (-unconditional_release_ref@-$com_ptr@U-$event_array@U-$delegate@_N@winrt@@@impl@winrt@@@winrt@@A.c)
+ *     ??_GCoCreateInstanceAsSystemTelemetry@@UEAAPEAXI@Z @ 0x1802214F0 (--_GCoCreateInstanceAsSystemTelemetry@@UEAAPEAXI@Z.c)
+ *     ?reset@?$shared_object@V?$ActivityData@VCoCreateInstanceAsSystemLogging@@U_TlgReflectorTag_Param0IsProviderType@@@?$ActivityBase@VCoCreateInstanceAsSystemLogging@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@@details@wil@@QEAAXXZ @ 0x1802222F4 (-reset@-$shared_object@V-$ActivityData@VCoCreateInstanceAsSystemLogging@@U_TlgReflectorTag_Param.c)
+ *     ?Release@CRegistryChangeListener@@UEAAKXZ @ 0x180222A50 (-Release@CRegistryChangeListener@@UEAAKXZ.c)
+ *     ?Release@CDummyUnknown@@UEAAKXZ @ 0x1802235A0 (-Release@CDummyUnknown@@UEAAKXZ.c)
+ *     ??_G?$__func@V_lambda_0e39b4e02d07fc3330b16054b36d48cc_@@$$A6AJPEAG_KPEA_K@Z@__function@wistd@@UEAAPEAXI@Z @ 0x180223C40 (--_G-$__func@V_lambda_0e39b4e02d07fc3330b16054b36d48cc_@@$$A6AJPEAG_KPEA_K@Z@__function@wistd@@U.c)
+ *     ?Release@CCachedSTAObject@@UEAAKXZ @ 0x180224880 (-Release@CCachedSTAObject@@UEAAKXZ.c)
+ *     ?GetTZIForYear@CTimeZoneInformationCache_InitOnDemand@@QEAAQEAU_TIME_ZONE_INFORMATION@@GPEAU2@@Z @ 0x180225D04 (-GetTZIForYear@CTimeZoneInformationCache_InitOnDemand@@QEAAQEAU_TIME_ZONE_INFORMATION@@GPEAU2@@Z.c)
+ *     ??_E?$RuntimeClass@U?$RuntimeClassFlags@$02@WRL@Microsoft@@VCImmersiveWindowFactoryBase@@@WRL@Microsoft@@UEAAPEAXI@Z @ 0x180226940 (--_E-$RuntimeClass@U-$RuntimeClassFlags@$02@WRL@Microsoft@@VCImmersiveWindowFactoryBase@@@WRL@Mi.c)
+ *     ??_ECImmersiveWindowFactory@@EEAAPEAXI@Z @ 0x180226980 (--_ECImmersiveWindowFactory@@EEAAPEAXI@Z.c)
+ *     ??_ECImmersiveWindowFactoryBase@@MEAAPEAXI@Z @ 0x1802269C0 (--_ECImmersiveWindowFactoryBase@@MEAAPEAXI@Z.c)
+ *     Microsoft::WRL::Details::MakeAllocator_ServiceProviderImpl::Details::CServiceProviderImpl__lambda_c0828ba839c9b98e640d08a0c85a758f_____::_MakeAllocator_ServiceProviderImpl::Details::CServiceProviderImpl__lambda_c0828ba839c9b98e640d08a0c85a758f_____ @ 0x18022A388 (Microsoft--WRL--Details--MakeAllocator_ServiceProviderImpl--Details--CServiceProviderImpl__lambd.c)
+ *     ??1?$MakeAllocator@VCExtensionStateManager@@@Details@WRL@Microsoft@@QEAA@XZ @ 0x18022A3A8 (--1-$MakeAllocator@VCExtensionStateManager@@@Details@WRL@Microsoft@@QEAA@XZ.c)
+ *     ServiceProviderImpl::Details::CServiceProviderImpl__lambda_c0828ba839c9b98e640d08a0c85a758f___::_scalar_deleting_destructor_ @ 0x18022A430 (ServiceProviderImpl--Details--CServiceProviderImpl__lambda_c0828ba839c9b98e640d08a0_ea_18022A430.c)
+ *     ??_E?$RuntimeClass@U?$RuntimeClassFlags@$01@WRL@Microsoft@@UIPersist@@UIOleWindow@@@WRL@Microsoft@@UEAAPEAXI@Z @ 0x18022A470 (--_E-$RuntimeClass@U-$RuntimeClassFlags@$01@WRL@Microsoft@@UIPersist@@UIOleWindow@@@WRL@Microsof.c)
+ *     ??_E?$RuntimeClass@U?$RuntimeClassFlags@$01@WRL@Microsoft@@UIExtensionStateManager@@@WRL@Microsoft@@UEAAPEAXI@Z @ 0x18022A4A0 (--_E-$RuntimeClass@U-$RuntimeClassFlags@$01@WRL@Microsoft@@UIExtensionStateManager@@@WRL@Microso.c)
+ *     ??_G?$RuntimeClass@U?$RuntimeClassFlags@$01@WRL@Microsoft@@UIExtensionListItem@@UIExtensionListItemInternal@@UIObjectWithPropertyStore@@@WRL@Microsoft@@UEAAPEAXI@Z @ 0x18022C9D0 (--_G-$RuntimeClass@U-$RuntimeClassFlags@$01@WRL@Microsoft@@UIExtensionListItem@@UIExtensionListI.c)
+ *     ??_GCAppListExtensionItem@@UEAAPEAXI@Z @ 0x18022CA00 (--_GCAppListExtensionItem@@UEAAPEAXI@Z.c)
+ *     ??_ECConditionEvaluator@@UEAAPEAXI@Z @ 0x18022CA40 (--_ECConditionEvaluator@@UEAAPEAXI@Z.c)
+ *     ??_GCExtensionList@@UEAAPEAXI@Z @ 0x18022CA80 (--_GCExtensionList@@UEAAPEAXI@Z.c)
+ *     ??_GCExtensionListItem@@UEAAPEAXI@Z @ 0x18022CAC0 (--_GCExtensionListItem@@UEAAPEAXI@Z.c)
+ *     ??_GCExtensionStateManager@@EEAAPEAXI@Z @ 0x18022CB00 (--_GCExtensionStateManager@@EEAAPEAXI@Z.c)
+ *     ??_ECGrepConditionEvaluator@@UEAAPEAXI@Z @ 0x18022CB40 (--_ECGrepConditionEvaluator@@UEAAPEAXI@Z.c)
+ *     ?Release@CMultipleValues@@UEAAKXZ @ 0x1802319F0 (-Release@CMultipleValues@@UEAAKXZ.c)
+ *     ??_GAccommodation@@QEAAPEAXI@Z @ 0x18023BF70 (--_GAccommodation@@QEAAPEAXI@Z.c)
+ *     ?Reset@?$SP@UCPostData@?$CWinHttpConnectionT@VCEmptyType@@@@V?$SP_COM@UCPostData@?$CWinHttpConnectionT@VCEmptyType@@@@@@@@QEAAXXZ @ 0x180250164 (-Reset@-$SP@UCPostData@-$CWinHttpConnectionT@VCEmptyType@@@@V-$SP_COM@UCPostData@-$CWinHttpConne.c)
+ *     ?Reset@?$SP@UCResponseInfo@?$CWinHttpConnectionT@VCEmptyType@@@@V?$SP_COM@UCResponseInfo@?$CWinHttpConnectionT@VCEmptyType@@@@@@@@QEAAXXZ @ 0x1802501BC (-Reset@-$SP@UCResponseInfo@-$CWinHttpConnectionT@VCEmptyType@@@@V-$SP_COM@UCResponseInfo@-$CWinH.c)
+ *     ?Reset@?$SP@V?$CWinHttpConnectionT@VCEmptyType@@@@V?$SP_COM@V?$CWinHttpConnectionT@VCEmptyType@@@@@@@@QEAAXXZ @ 0x180250208 (-Reset@-$SP@V-$CWinHttpConnectionT@VCEmptyType@@@@V-$SP_COM@V-$CWinHttpConnectionT@VCEmptyType@@.c)
+ *     ?GetUserSidString@UserHelpers@@YA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEA_WP6APEAXPEAX@Z$1?LocalFree@@YAPEAX0@ZU?$integral_constant@_K$0A@@wistd@@PEA_WPEA_W$0A@$$T@details@wil@@@details@wil@@@wil@@PEAUIUser@System@Windows@@@Z @ 0x180256A1C (-GetUserSidString@UserHelpers@@YA-AV-$unique_any_t@V-$unique_storage@U-$resource_policy@PEA_WP6A.c)
+ *     ??_GCustomProfile@@QEAAPEAXI@Z @ 0x18025B5D0 (--_GCustomProfile@@QEAAPEAXI@Z.c)
+ *     ??_GKeyboardInputProfile@@QEAAPEAXI@Z @ 0x18025B5F8 (--_GKeyboardInputProfile@@QEAAPEAXI@Z.c)
+ *     ??1?$CList@PEAVCLanguageAssemblyList@@@@QEAA@XZ @ 0x18025E7FC (--1-$CList@PEAVCLanguageAssemblyList@@@@QEAA@XZ.c)
+ *     ?Delete@?$CListEntry@PEAVCLanguageAssemblyList@@@@QEAAJXZ @ 0x18025EF70 (-Delete@-$CListEntry@PEAVCLanguageAssemblyList@@@@QEAAJXZ.c)
+ *     ?reset@?$shared_object@V?$ActivityData@VInputTraceLogging@@U_TlgReflectorTag_Param0IsProviderType@@@?$ActivityBase@VInputTraceLogging@@$0A@$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@@details@wil@@QEAAXXZ @ 0x180262F74 (-reset@-$shared_object@V-$ActivityData@VInputTraceLogging@@U_TlgReflectorTag_Param0IsProviderTyp.c)
+ *     ??_G?$CStructArray@Utag_SKEYBOARDTOINSTALLITEM@@@@UEAAPEAXI@Z @ 0x180264940 (--_G-$CStructArray@Utag_SKEYBOARDTOINSTALLITEM@@@@UEAAPEAXI@Z.c)
+ *     ??_GCAtlStringMgr@ATL@@UEAAPEAXI@Z @ 0x180265420 (--_GCAtlStringMgr@ATL@@UEAAPEAXI@Z.c)
+ *     ??_ECWin32Heap@ATL@@UEAAPEAXI@Z @ 0x180265450 (--_ECWin32Heap@ATL@@UEAAPEAXI@Z.c)
+ *     ??_G?$CTaskWrapper@V_lambda_7ef6cf09cd6767662dbbd6a639c92cb6_@@@ComTaskPool@Internal@Windows@@UEAAPEAXI@Z @ 0x180265FE0 (--_G-$CTaskWrapper@V_lambda_7ef6cf09cd6767662dbbd6a639c92cb6_@@@ComTaskPool@Internal@Windows@@UE.c)
+ *     ??_G?$RuntimeClass@VCActivatedEventArgsWithPrelaunchAndViewIdBase@@UILaunchActivatedEventArgs@Activation@ApplicationModel@Windows@@UILaunchActivatedEventArgs2@345@U?$CloakedIid@UIValueMarshalByPropertySet@Internal@Marshaling@Foundation@Windows@@@WRL@Microsoft@@@WRL@Microsoft@@UEAAPEAXI@Z @ 0x180266010 (--_G-$RuntimeClass@VCActivatedEventArgsWithPrelaunchAndViewIdBase@@UILaunchActivatedEventArgs@Ac.c)
+ *     ??_ECActivatedEventArgsWithPrelaunchAndViewIdBase@@MEAAPEAXI@Z @ 0x180266050 (--_ECActivatedEventArgsWithPrelaunchAndViewIdBase@@MEAAPEAXI@Z.c)
+ *     ??_GCLaunchActivatedEventArgs@@EEAAPEAXI@Z @ 0x180266090 (--_GCLaunchActivatedEventArgs@@EEAAPEAXI@Z.c)
+ *     ??$DeallocateArray@PEBG@Common@@YAXPEBG@Z @ 0x180272740 (--$DeallocateArray@PEBG@Common@@YAXPEBG@Z.c)
+ *     ?GenericMapFree@?$GenericMap@PEBGPEBG@Common@@CAXPEAU_RTL_AVL_TABLE@@PEAX@Z @ 0x180272910 (-GenericMapFree@-$GenericMap@PEBGPEBG@Common@@CAXPEAU_RTL_AVL_TABLE@@PEAX@Z.c)
+ *     ?GetPersistedRegKeyPath@StateSeparation@Common@@SAJAEBUStateSeparationRedirectionMapping@2@PEAPEAG@Z @ 0x180272A00 (-GetPersistedRegKeyPath@StateSeparation@Common@@SAJAEBUStateSeparationRedirectionMapping@2@PEAPE.c)
+ *     _Accommodation::Open_::_1_::dtor$2 @ 0x180288EF7 (_Accommodation--Open_--_1_--dtor$2.c)
+ * Callees:
+ *     <none>
+ */
+
+// attributes: thunk
+void __cdecl operator delete(void *Block)
+{
+  free(Block);
+}

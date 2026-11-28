@@ -1,0 +1,25 @@
+/*
+ * XREFs of Ipv4pUnAddressInterface @ 0x1C0088730
+ * Callers:
+ *     <none>
+ * Callees:
+ *     IppStopRouterDiscovery @ 0x1C00886DC (IppStopRouterDiscovery.c)
+ *     IppFindAndDereferenceMulticastGroup @ 0x1C0088800 (IppFindAndDereferenceMulticastGroup.c)
+ *     IppResetAllMulticastGroups @ 0x1C00890D0 (IppResetAllMulticastGroups.c)
+ *     IppUnAddressInterfaceUnderLock @ 0x1C00891F4 (IppUnAddressInterfaceUnderLock.c)
+ *     _guard_dispatch_icall_nop @ 0x1C00D4070 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall Ipv4pUnAddressInterface(_BYTE *a1)
+{
+  IppUnAddressInterfaceUnderLock();
+  IppFindAndDereferenceMulticastGroup(a1, &in4addr_allnodesonlink);
+  if ( (a1[408] & 2) != 0 )
+  {
+    (*(void (__fastcall **)(_BYTE *))(*(_QWORD *)(*(_QWORD *)a1 + 40LL) + 160LL))(a1);
+    a1[408] |= 2u;
+  }
+  if ( (a1[409] & 8) != 0 )
+    IppStopRouterDiscovery((__int64)a1);
+  return IppResetAllMulticastGroups(a1);
+}

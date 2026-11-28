@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?deserialize@?$merged_data@U_tip_ShowStoreSACDialogTest@TipTests@@U12@@details@tip2@@EEAAXAEAVinput_archive@tson@@@Z @ 0x18013AD20
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$process@V?$nvp@AEA_N@tson@@@input_archive@tson@@AEAAX$$QEAV?$nvp@AEA_N@1@@Z @ 0x18012BA78 (--$process@V-$nvp@AEA_N@tson@@@input_archive@tson@@AEAAX$$QEAV-$nvp@AEA_N@1@@Z.c)
+ *     ?startNode@input_archive@tson@@QEAAXXZ @ 0x18013D11C (-startNode@input_archive@tson@@QEAAXXZ.c)
+ */
+
+void __fastcall tip2::details::merged_data<TipTests::_tip_ShowStoreSACDialogTest,TipTests::_tip_ShowStoreSACDialogTest>::deserialize(
+        __int64 a1,
+        __int64 a2)
+{
+  __int64 v4; // rax
+  const char *v5; // [rsp+20h] [rbp-28h] BYREF
+  char v6; // [rsp+28h] [rbp-20h]
+  __int64 v7; // [rsp+30h] [rbp-18h]
+
+  *(_BYTE *)(a2 + 24) = 4;
+  *(_QWORD *)(a2 + 16) = "test";
+  tson::input_archive::startNode((tson::input_archive *)a2);
+  v6 = 23;
+  v5 = "storeSACDialogDisplayed";
+  v4 = a1 + 272;
+  if ( !a1 )
+    v4 = 16LL;
+  v7 = v4;
+  tson::input_archive::process<tson::nvp<bool &>>((__int64 *)a2, (__int64)&v5);
+  tson::input_archive::finishNode((tson::input_archive *)a2);
+}

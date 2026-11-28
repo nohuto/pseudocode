@@ -1,0 +1,12 @@
+/*
+ * XREFs of _SvcInit_::_1_::dtor$5 @ 0x1802B89F8
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall SvcInit_::_1_::dtor_5(__int64 a1, __int64 a2)
+{
+  Microsoft::Diagnostics::LifetimeManager::InProcInitConfig::~InProcInitConfig((char **)(a2 + 32));
+}

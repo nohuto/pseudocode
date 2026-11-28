@@ -1,0 +1,52 @@
+/*
+ * XREFs of ?CanCastTo@?$ImplementsHelper@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$0A@U?$ImplementsMarker@VCLockScreenApplicationManagerBase@@@Details@23@UILockScreenContentionFlyout@@@Details@WRL@Microsoft@@IEAAJAEBU_GUID@@PEAPEAXPEA_N@Z @ 0x1802A7B44
+ * Callers:
+ *     ?QueryInterface@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@VCLockScreenApplicationManagerBase@@UILockScreenContentionFlyout@@@Details@WRL@Microsoft@@UEAAJAEBU_GUID@@PEAPEAX@Z @ 0x1802A7C60 (-QueryInterface@-$RuntimeClassImpl@U-$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$_ea_1802A7C60.c)
+ * Callees:
+ *     InlineIsEqualGUID @ 0x180076190 (InlineIsEqualGUID.c)
+ *     ?CanCastTo@FtmBase@WRL@Microsoft@@IEAAJAEBU_GUID@@PEAPEAX@Z @ 0x180077800 (-CanCastTo@FtmBase@WRL@Microsoft@@IEAAJAEBU_GUID@@PEAPEAX@Z.c)
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<CLockScreenApplicationManagerBase>,ILockScreenContentionFlyout>::CanCastTo(
+        Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<CLockScreenApplicationManagerBase>,ILockScreenContentionFlyout> *this,
+        const _GUID *riid,
+        void **ppv,
+        bool *a4)
+{
+  const _GUID *v4; // rcx
+  _QWORD *v5; // r8
+  __int64 v6; // r10
+  Microsoft::WRL::FtmBase **v7; // r8
+  __int64 v8; // r9
+  const _GUID *v9; // r11
+  __int64 result; // rax
+  _QWORD *v11; // r8
+  __int64 v12; // r10
+
+  if ( InlineIsEqualGUID(riid, &GUID_b7ef4299_3fd3_4ef4_b75b_6d4fe925691d) )
+  {
+    *v5 = v6;
+    return 0LL;
+  }
+  if ( InlineIsEqualGUID(v4, &GUID_220c5c06_247b_4ca3_9409_7bcc7e994b30) )
+  {
+    *v7 = (Microsoft::WRL::FtmBase *)v8;
+    result = 0LL;
+  }
+  else
+  {
+    result = Microsoft::WRL::FtmBase::CanCastTo((Microsoft::WRL::FtmBase *)(v8 + 8), v9, v7);
+    if ( (_DWORD)result == -2147467262 )
+      result = 2147500034LL;
+  }
+  if ( (_DWORD)result == -2147467262 )
+  {
+    if ( InlineIsEqualGUID(v9, &GUID_991cc8d2_5bdb_4ad5_bbb8_5eecb53a9c49) )
+    {
+      *v11 = v12 + 64;
+      return 0LL;
+    }
+    return 2147500034LL;
+  }
+  return result;
+}

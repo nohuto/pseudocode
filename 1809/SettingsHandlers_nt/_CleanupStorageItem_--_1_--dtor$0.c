@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CleanupStorageItem_::_1_::dtor$0 @ 0x18026280D
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CleanupStorageItem_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  return Microsoft::WRL::ComPtr<Windows::Internal::StateRepository::IPackage>::~ComPtr<Windows::Internal::StateRepository::IPackage>((__int64 *)(a2 + 64));
+}

@@ -1,0 +1,34 @@
+/*
+ * XREFs of ??0PremadeSchemas@bond@@QEAA@XZ @ 0x180055DD8
+ * Callers:
+ *     bond::_dynamic_initializer_for__g_premadeSchemas__ @ 0x180005820 (bond--_dynamic_initializer_for__g_premadeSchemas__.c)
+ * Callees:
+ *     ?resize@?$vector@UStructDef@bond@@V?$allocator@UStructDef@bond@@@std@@@std@@QEAAX_K@Z @ 0x18005605C (-resize@-$vector@UStructDef@bond@@V-$allocator@UStructDef@bond@@@std@@@std@@QEAAX_K@Z.c)
+ *     ??_L@YAXPEAX_K1P6AX0@Z2@Z @ 0x1800B1ECC (--_L@YAXPEAX_K1P6AX0@Z2@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+void *__fastcall bond::PremadeSchemas::PremadeSchemas(bond::PremadeSchemas *this)
+{
+  unsigned int v1; // ebx
+  unsigned int *v2; // rdi
+
+  `eh vector constructor iterator'(
+    &bond::g_premadeSchemas,
+    0x48uLL,
+    0x80uLL,
+    (void (*)(void *))bond::SchemaDef::SchemaDef,
+    (void (*)(void *))bond::SchemaDef::~SchemaDef);
+  v1 = 0;
+  v2 = (unsigned int *)&unk_1805D1A18;
+  do
+  {
+    *v2 = v1;
+    if ( v1 == 10 )
+      std::vector<bond::StructDef>::resize(&unk_1805D1CD0);
+    ++v1;
+    v2 += 18;
+  }
+  while ( v1 <= 0x7F );
+  return &bond::g_premadeSchemas;
+}

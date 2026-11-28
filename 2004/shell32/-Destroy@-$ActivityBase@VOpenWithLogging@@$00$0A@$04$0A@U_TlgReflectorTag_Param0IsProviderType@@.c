@@ -1,0 +1,60 @@
+/*
+ * XREFs of ?Destroy@?$ActivityBase@VOpenWithLogging@@$00$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@IEAAXXZ @ 0x1800A2B84
+ * Callers:
+ *     ??1DefaultAssociationsOnLoad@OpenWithTelemetry@@QEAA@XZ @ 0x1800A2888 (--1DefaultAssociationsOnLoad@OpenWithTelemetry@@QEAA@XZ.c)
+ *     ??1QueryCurrentDefaultActivity@OpenWithTelemetry@@QEAA@XZ @ 0x18028CAA4 (--1QueryCurrentDefaultActivity@OpenWithTelemetry@@QEAA@XZ.c)
+ *     ??1OpenWithMenuInitMenuPopup@OpenWithTelemetry@@QEAA@XZ @ 0x1803AF208 (--1OpenWithMenuInitMenuPopup@OpenWithTelemetry@@QEAA@XZ.c)
+ *     ??1DefaultAssociationsOnCreate@OpenWithTelemetry@@QEAA@XZ @ 0x1803EFA80 (--1DefaultAssociationsOnCreate@OpenWithTelemetry@@QEAA@XZ.c)
+ *     ?OnCreate@CDefaultAssociationsProfileHandler@@UEAAJPEBG0K@Z @ 0x1803F0D60 (-OnCreate@CDefaultAssociationsProfileHandler@@UEAAJPEBG0K@Z.c)
+ * Callees:
+ *     ?LockExclusive@?$ActivityBase@VDesktopIconLayoutLogging@@$00$0EAAAAAAAAAAA@$04$0BAAAAAA@U_TlgReflectorTag_Param0IsProviderType@@@wil@@AEAA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@2@XZ @ 0x18003D494 (-LockExclusive@-$ActivityBase@VDesktopIconLayoutLogging@@$00$0EAAAAAAAAAAA@$04$0BAAAAAA@U_TlgRef.c)
+ *     ?ReportStopActivity@?$ActivityBase@VOpenWithLogging@@$00$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@AEAAXJ@Z @ 0x18009BAD0 (-ReportStopActivity@-$ActivityBase@VOpenWithLogging@@$00$0A@$04$0A@U_TlgReflectorTag_Param0IsPro.c)
+ *     ?reset@?$shared_object@V?$ActivityData@VOpenWithLogging@@U_TlgReflectorTag_Param0IsProviderType@@@?$ActivityBase@VOpenWithLogging@@$00$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@@details@wil@@QEAAXXZ @ 0x1800BC9F0 (-reset@-$shared_object@V-$ActivityData@VOpenWithLogging@@U_TlgReflectorTag_Param0IsProviderType@.c)
+ *     ?SetStopResult@?$ActivityData@VCoCreateInstanceAsSystemTaskServerLogging@@U_TlgReflectorTag_Param0IsProviderType@@@?$ActivityBase@VCoCreateInstanceAsSystemTaskServerLogging@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA_NJPEAJ@Z @ 0x1801C5F8C (-SetStopResult@-$ActivityData@VCoCreateInstanceAsSystemTaskServerLogging@@U_TlgReflectorTag_Para.c)
+ */
+
+void __fastcall wil::ActivityBase<OpenWithLogging,1,0,5,0,_TlgReflectorTag_Param0IsProviderType>::Destroy(_QWORD *a1)
+{
+  _QWORD *v1; // rdi
+  _DWORD *v3; // rcx
+  char v4; // si
+  __int64 v5; // rdx
+  PSRWLOCK SRWLock[3]; // [rsp+20h] [rbp-18h] BYREF
+
+  v1 = a1 + 38;
+  if ( !a1[38] )
+    goto LABEL_2;
+  wil::ActivityBase<DesktopIconLayoutLogging,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::LockExclusive(
+    (__int64)a1,
+    SRWLock);
+  if ( *v1 && *(_DWORD *)*v1 == 1 )
+  {
+    v4 = 1;
+  }
+  else
+  {
+    v4 = 0;
+    wil::details::shared_object<wil::ActivityBase<OpenWithLogging,1,0,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityData<OpenWithLogging,_TlgReflectorTag_Param0IsProviderType>>::reset(v1);
+  }
+  if ( SRWLock[0] )
+    ReleaseSRWLockExclusive(SRWLock[0]);
+  if ( v4 )
+  {
+LABEL_2:
+    v3 = (_DWORD *)a1[6];
+    if ( *v3 == 1 )
+    {
+      LODWORD(SRWLock[0]) = v3[21];
+      v5 = 2147942974LL;
+      if ( SLODWORD(SRWLock[0]) < 0 )
+        v5 = LODWORD(SRWLock[0]);
+      wil::ActivityBase<CoCreateInstanceAsSystemTaskServerLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityData<CoCreateInstanceAsSystemTaskServerLogging,_TlgReflectorTag_Param0IsProviderType>::SetStopResult(
+        v3,
+        v5,
+        SRWLock);
+      wil::ActivityBase<OpenWithLogging,1,0,5,0,_TlgReflectorTag_Param0IsProviderType>::ReportStopActivity(
+        a1,
+        (int)SRWLock[0]);
+    }
+  }
+}

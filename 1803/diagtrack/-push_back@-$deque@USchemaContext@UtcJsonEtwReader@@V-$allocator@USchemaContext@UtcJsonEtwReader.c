@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?push_back@?$deque@USchemaContext@UtcJsonEtwReader@@V?$allocator@USchemaContext@UtcJsonEtwReader@@@std@@@std@@QEAAX$$QEAUSchemaContext@UtcJsonEtwReader@@@Z @ 0x18016E234
+ * Callers:
+ *     ?BeginArraySchema@UtcJsonEtwReader@@AEAAXAEBUFieldInfo@JsonEventReaderBase@@@Z @ 0x180167728 (-BeginArraySchema@UtcJsonEtwReader@@AEAAXAEBUFieldInfo@JsonEventReaderBase@@@Z.c)
+ *     ?BeginDictionarySchema@UtcJsonEtwReader@@AEAAXAEBUFieldInfo@JsonEventReaderBase@@0@Z @ 0x180167CE0 (-BeginDictionarySchema@UtcJsonEtwReader@@AEAAXAEBUFieldInfo@JsonEventReaderBase@@0@Z.c)
+ *     ?BeginStructSchema@UtcJsonEtwReader@@AEAAXAEBUFieldInfo@JsonEventReaderBase@@@Z @ 0x180168224 (-BeginStructSchema@UtcJsonEtwReader@@AEAAXAEBUFieldInfo@JsonEventReaderBase@@@Z.c)
+ *     ?OnBeginEvent@UtcJsonEtwReader@@MEAA?AVJsonConstIterator@@AEBU_EVENT_RECORD@@AEBV?$basic_string_view@GU?$char_traits@G@utl@@@utl@@1I@Z @ 0x180169B90 (-OnBeginEvent@UtcJsonEtwReader@@MEAA-AVJsonConstIterator@@AEBU_EVENT_RECORD@@AEBV-$basic_string_.c)
+ * Callees:
+ *     ??$_Allocate@U?$_Default_allocate_traits@$00@std@@@std@@YAPEAX_K0@Z @ 0x180005B00 (--$_Allocate@U-$_Default_allocate_traits@$00@std@@@std@@YAPEAX_K0@Z.c)
+ *     ?_Growmap@?$deque@USchemaContext@UtcJsonEtwReader@@V?$allocator@USchemaContext@UtcJsonEtwReader@@@std@@@std@@IEAAX_K@Z @ 0x18016DB34 (-_Growmap@-$deque@USchemaContext@UtcJsonEtwReader@@V-$allocator@USchemaContext@UtcJsonEtwReader@.c)
+ */
+
+__int64 __fastcall std::deque<UtcJsonEtwReader::SchemaContext>::push_back(_QWORD *a1, __int64 a2)
+{
+  unsigned __int64 v4; // rcx
+  __int64 v5; // rsi
+  __int64 v6; // rax
+  __int64 result; // rax
+
+  v4 = a1[2];
+  if ( v4 <= a1[4] + 1LL )
+  {
+    std::deque<UtcJsonEtwReader::SchemaContext>::_Growmap(a1);
+    v4 = a1[2];
+  }
+  a1[3] &= v4 - 1;
+  v5 = (a1[2] - 1LL) & (a1[4] + a1[3]);
+  v6 = a1[1];
+  if ( !*(_QWORD *)(v6 + 8 * v5) )
+  {
+    *(_QWORD *)(a1[1] + 8 * v5) = std::_Allocate<std::_Default_allocate_traits<1>>(1uLL, 0x28uLL);
+    v6 = a1[1];
+  }
+  result = *(_QWORD *)(v6 + 8 * v5);
+  *(_OWORD *)result = *(_OWORD *)a2;
+  *(_OWORD *)(result + 16) = *(_OWORD *)(a2 + 16);
+  *(_QWORD *)(result + 32) = *(_QWORD *)(a2 + 32);
+  ++a1[4];
+  return result;
+}

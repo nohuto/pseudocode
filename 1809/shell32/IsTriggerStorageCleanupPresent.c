@@ -1,0 +1,20 @@
+/*
+ * XREFs of IsTriggerStorageCleanupPresent @ 0x18011719C
+ * Callers:
+ *     _lambda_2d4e0fba6ede7e5b3a9bd832fb2a75ce_::operator() @ 0x18020C824 (_lambda_2d4e0fba6ede7e5b3a9bd832fb2a75ce_--operator().c)
+ * Callees:
+ *     ApiSetQueryApiSetPresence_0 @ 0x18010FE90 (ApiSetQueryApiSetPresence_0.c)
+ */
+
+char IsTriggerStorageCleanupPresent()
+{
+  char result; // al
+
+  if ( dword_180679490 == 1 )
+    return 1;
+  if ( dword_180679490 == 2 || (int)ApiSetQueryApiSetPresence_0() < 0 )
+    return 0;
+  result = 0;
+  dword_180679490 = 2;
+  return result;
+}

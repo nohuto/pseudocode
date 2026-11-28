@@ -1,0 +1,12 @@
+/*
+ * XREFs of _NotesManager::_ShowAsStandalone_::_1_::dtor$2 @ 0x1802D09BF
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall NotesManager::_ShowAsStandalone_::_1_::dtor_2(__int64 a1, __int64 a2)
+{
+  Microsoft::WRL::ComPtr<IComponentUIEventHandler>::~ComPtr<IComponentUIEventHandler>((__int64 *)(a2 + 64));
+}

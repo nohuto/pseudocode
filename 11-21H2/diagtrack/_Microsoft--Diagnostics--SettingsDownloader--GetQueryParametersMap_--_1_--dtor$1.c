@@ -1,0 +1,16 @@
+/*
+ * XREFs of _Microsoft::Diagnostics::SettingsDownloader::GetQueryParametersMap_::_1_::dtor$1 @ 0x18030BA07
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1ClientAttributes@Flighting@Internal@Windows@winrt@@QEAA@XZ @ 0x180170894 (--1ClientAttributes@Flighting@Internal@Windows@winrt@@QEAA@XZ.c)
+ */
+
+void __fastcall Microsoft::Diagnostics::SettingsDownloader::GetQueryParametersMap_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  if ( (*(_DWORD *)(a2 + 52) & 1) != 0 )
+  {
+    *(_DWORD *)(a2 + 52) &= ~1u;
+    winrt::Windows::Internal::Flighting::ClientAttributes::~ClientAttributes(*(winrt::Windows::Internal::Flighting::ClientAttributes **)(a2 + 224));
+  }
+}

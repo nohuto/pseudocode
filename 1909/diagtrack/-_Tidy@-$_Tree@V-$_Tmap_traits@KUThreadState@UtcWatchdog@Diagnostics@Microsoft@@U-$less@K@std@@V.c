@@ -1,0 +1,56 @@
+/*
+ * XREFs of ?_Tidy@?$_Tree@V?$_Tmap_traits@KUThreadState@UtcWatchdog@Diagnostics@Microsoft@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKUThreadState@UtcWatchdog@Diagnostics@Microsoft@@@std@@@6@$0A@@std@@@std@@IEAAXXZ @ 0x180036E5C
+ * Callers:
+ *     ??1?$_Tree@V?$_Tmap_traits@KUThreadState@UtcWatchdog@Diagnostics@Microsoft@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKUThreadState@UtcWatchdog@Diagnostics@Microsoft@@@std@@@6@$0A@@std@@@std@@QEAA@XZ @ 0x1800327C4 (--1-$_Tree@V-$_Tmap_traits@KUThreadState@UtcWatchdog@Diagnostics@Microsoft@@U-$less@K@std@@V-$al.c)
+ * Callees:
+ *     ?OnTraceRemoval@MiniSlot@Diagnostics@Microsoft@@UEAAXAEBU_GUID@@AEB_K_N@Z @ 0x180002B90 (-OnTraceRemoval@MiniSlot@Diagnostics@Microsoft@@UEAAXAEBU_GUID@@AEB_K_N@Z.c)
+ *     ?erase@?$_Tree@V?$_Tmap_traits@KUThreadState@UtcWatchdog@Diagnostics@Microsoft@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKUThreadState@UtcWatchdog@Diagnostics@Microsoft@@@std@@@6@$0A@@std@@@std@@QEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBKUThreadState@UtcWatchdog@Diagnostics@Microsoft@@@std@@@std@@@std@@@2@V?$_Tree_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBKUThreadState@UtcWatchdog@Diagnostics@Microsoft@@@std@@@std@@@std@@@2@0@Z @ 0x180037A8C (-erase@-$_Tree@V-$_Tmap_traits@KUThreadState@UtcWatchdog@Diagnostics@Microsoft@@U-$less@K@std@@V.c)
+ */
+
+__int64 __fastcall std::_Tree<std::_Tmap_traits<unsigned long,Microsoft::Diagnostics::UtcWatchdog::ThreadState,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Microsoft::Diagnostics::UtcWatchdog::ThreadState>>,0>>::_Tidy(
+        struct _GUID *a1,
+        __int64 a2,
+        const unsigned __int64 *a3)
+{
+  const unsigned __int64 *v3; // r8
+  _QWORD v6[2]; // [rsp+28h] [rbp-A0h] BYREF
+  _QWORD v7[4]; // [rsp+38h] [rbp-90h] BYREF
+  __int64 v8; // [rsp+58h] [rbp-70h]
+  struct _GUID *v9; // [rsp+60h] [rbp-68h]
+  _QWORD *v10; // [rsp+68h] [rbp-60h]
+  struct _GUID *v11; // [rsp+70h] [rbp-58h]
+  struct _GUID *v12; // [rsp+78h] [rbp-50h]
+  struct _GUID *v13; // [rsp+80h] [rbp-48h]
+  __int64 v14; // [rsp+88h] [rbp-40h]
+  struct _GUID *v15; // [rsp+90h] [rbp-38h]
+  _QWORD *v16; // [rsp+98h] [rbp-30h]
+  __int64 v17; // [rsp+A0h] [rbp-28h]
+  __int64 v18; // [rsp+A8h] [rbp-20h]
+  _BYTE v19[24]; // [rsp+B0h] [rbp-18h] BYREF
+
+  v7[1] = a1;
+  v7[2] = a1;
+  v7[3] = a1;
+  v9 = a1;
+  v8 = *(_QWORD *)&a1->Data1;
+  v6[0] = v8;
+  Microsoft::Diagnostics::MiniSlot::OnTraceRemoval((Microsoft::Diagnostics::MiniSlot *)v6, a1, a3);
+  v10 = v6;
+  v17 = v6[0];
+  v11 = a1;
+  v12 = a1;
+  v13 = a1;
+  v6[1] = a1;
+  v15 = a1;
+  v14 = **(_QWORD **)&a1->Data1;
+  v7[0] = v14;
+  Microsoft::Diagnostics::MiniSlot::OnTraceRemoval((Microsoft::Diagnostics::MiniSlot *)v7, a1, v3);
+  v16 = v7;
+  v18 = v7[0];
+  return std::_Tree<std::_Tmap_traits<unsigned long,Microsoft::Diagnostics::UtcWatchdog::ThreadState,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,Microsoft::Diagnostics::UtcWatchdog::ThreadState>>,0>>::erase(
+           a1,
+           v19,
+           v7[0],
+           v17,
+           a1);
+}

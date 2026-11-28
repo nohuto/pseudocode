@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?SetAccessibilityName@CMultiComplete@@UEAAJPEBG@Z @ 0x18045F520
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$_AllocStringWorker@VCTLocalAllocPolicy@@@@YAJPEAXKPEBG_K2PEAPEAG@Z @ 0x18004F208 (--$_AllocStringWorker@VCTLocalAllocPolicy@@@@YAJPEAXKPEBG_K2PEAPEAG@Z.c)
+ */
+
+__int64 __fastcall CMultiComplete::SetAccessibilityName(CMultiComplete *this, const unsigned __int16 *a2)
+{
+  char *v2; // rcx
+  unsigned __int64 v3; // r9
+
+  v2 = (char *)this + 80;
+  v3 = -1LL;
+  do
+    ++v3;
+  while ( a2[v3] );
+  return _AllocStringWorker<CTLocalAllocPolicy>(v2, (__int64)a2, a2, v3, 1LL, (void **)v2);
+}

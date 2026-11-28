@@ -1,0 +1,30 @@
+/*
+ * XREFs of NtfsLockUserBuffer @ 0x1C000F324
+ * Callers:
+ *     NtfsPrePostIrpInternal @ 0x1C0007B94 (NtfsPrePostIrpInternal.c)
+ *     NtfsPrepareBuffers @ 0x1C000F094 (NtfsPrepareBuffers.c)
+ *     NtfsVolumeDasdIo @ 0x1C001A4D4 (NtfsVolumeDasdIo.c)
+ *     NtfsNonCachedNonAlignedIo @ 0x1C003B8AC (NtfsNonCachedNonAlignedIo.c)
+ *     NtfsReadRawEncrypted @ 0x1C01BA798 (NtfsReadRawEncrypted.c)
+ * Callees:
+ *     NtfsRaiseStatusInternal @ 0x1C0020E08 (NtfsRaiseStatusInternal.c)
+ *     NtfsStatusTraceAndDebugInternal @ 0x1C0029E0C (NtfsStatusTraceAndDebugInternal.c)
+ */
+
+void __fastcall NtfsLockUserBuffer(__int64 a1, __int64 Irp, LOCK_OPERATION a3, ULONG a4)
+{
+  struct _MDL *Mdl; // rax
+
+  if ( !*(_QWORD *)(Irp + 8) )
+  {
+    Mdl = IoAllocateMdl(*(PVOID *)(Irp + 112), a4, 0, 0, (PIRP)Irp);
+    if ( !Mdl )
+    {
+      if ( NtfsStatusDebugFlags )
+        NtfsStatusTraceAndDebugInternal(a1, 3221225626LL, 787387LL);
+      NtfsRaiseStatusInternal(a1, -1073741670, 0, 0, 787387LL);
+      JUMPOUT(0x1C0030570LL);
+    }
+    MmProbeAndLockPages(Mdl, *(_BYTE *)(Irp + 64), a3);
+  }
+}

@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?TranslateAcceleratorW@CSharePointView@@UEAAJPEAUtagMSG@@@Z @ 0x18042C9C0
+ * Callers:
+ *     ?TranslateAcceleratorIO@CSharePointView@@UEAAJPEAUtagMSG@@@Z @ 0x18042C9B0 (-TranslateAcceleratorIO@CSharePointView@@UEAAJPEAUtagMSG@@@Z.c)
+ * Callees:
+ *     ?SetProgressForApp@CStateChangeRegistryPackageChangeListener@@MEAAXPEBGI@Z @ 0x18010AAD0 (-SetProgressForApp@CStateChangeRegistryPackageChangeListener@@MEAAXPEBGI@Z.c)
+ *     __security_check_cookie @ 0x180156EB0 (__security_check_cookie.c)
+ *     ?HasFocusIO@CSharePointView@@UEAAJXZ @ 0x18042C030 (-HasFocusIO@CSharePointView@@UEAAJXZ.c)
+ */
+
+__int64 __fastcall CSharePointView::TranslateAcceleratorW(CSharePointView *this, struct tagMSG *a2)
+{
+  unsigned int v4; // esi
+  HWND v5; // rcx
+  __int64 v7; // [rsp+20h] [rbp-38h] BYREF
+  LPARAM lParam[2]; // [rsp+28h] [rbp-30h] BYREF
+
+  v4 = 1;
+  if ( !(unsigned int)CSharePointView::HasFocusIO((CSharePointView *)((char *)this + 40)) )
+  {
+    v5 = (HWND)*((_QWORD *)this + 229);
+    lParam[0] = (LPARAM)&GUID_00000117_0000_0000_c000_000000000046;
+    lParam[1] = (LPARAM)&v7;
+    if ( (int)SendMessageW(v5, 0x400u, 0x10uLL, (LPARAM)lParam) >= 0 )
+    {
+      v4 = (*(__int64 (__fastcall **)(__int64, struct tagMSG *))(*(_QWORD *)v7 + 40LL))(v7, a2);
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 16LL))(v7);
+    }
+  }
+  return v4;
+}

@@ -1,0 +1,33 @@
+/*
+ * XREFs of Windows::Internal::ComTaskPool::QueueTaskWithDelay__lambda_23e32a2460c17fd3b67c72ba12d99d25___ @ 0x1803E0714
+ * Callers:
+ *     ?_OnFSNotify@CItemHandlerCache@@AEAAXJPEBU_ITEMIDLIST_ABSOLUTE@@0@Z @ 0x1803E1A28 (-_OnFSNotify@CItemHandlerCache@@AEAAXJPEBU_ITEMIDLIST_ABSOLUTE@@0@Z.c)
+ * Callees:
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x1801140F0 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x180151490 (_guard_dispatch_icall_nop.c)
+ *     Windows::Internal::ComTaskPool::CTaskWrapper__lambda_23e32a2460c17fd3b67c72ba12d99d25___::CTaskWrapper__lambda_23e32a2460c17fd3b67c72ba12d99d25_____lambda_23e32a2460c17fd3b67c72ba12d99d25___ @ 0x1803E0660 (Windows--Internal--ComTaskPool--CTaskWrapper__lambda_23e32a2460c17fd3b67c72ba12d99d25___--CTaskW.c)
+ */
+
+__int64 __fastcall Windows::Internal::ComTaskPool::QueueTaskWithDelay__lambda_23e32a2460c17fd3b67c72ba12d99d25___(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4)
+{
+  LPVOID v5; // rax
+  __int64 v6; // rbx
+  DWORD CurrentThreadId; // eax
+  unsigned int v8; // edi
+
+  v5 = operator new(0x28uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v6 = 0LL;
+  if ( v5 )
+    v6 = Windows::Internal::ComTaskPool::CTaskWrapper__lambda_23e32a2460c17fd3b67c72ba12d99d25___::CTaskWrapper__lambda_23e32a2460c17fd3b67c72ba12d99d25_____lambda_23e32a2460c17fd3b67c72ba12d99d25___(
+           (__int64)v5,
+           a4);
+  CurrentThreadId = GetCurrentThreadId();
+  v8 = SHTaskPoolQueueTask(3LL, 0LL, CurrentThreadId);
+  if ( v6 )
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 16LL))(v6);
+  return v8;
+}

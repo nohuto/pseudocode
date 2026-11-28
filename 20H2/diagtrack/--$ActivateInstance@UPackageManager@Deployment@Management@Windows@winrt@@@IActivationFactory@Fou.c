@@ -1,0 +1,45 @@
+/*
+ * XREFs of ??$ActivateInstance@UPackageManager@Deployment@Management@Windows@winrt@@@IActivationFactory@Foundation@Windows@winrt@@QEBA?AUPackageManager@Deployment@Management@23@XZ @ 0x18029AC68
+ * Callers:
+ *     ??$call@AEAV_lambda_6aff509e5d472f5d0ad2f00951d0eacf_@@@?$factory_cache_entry@UPackageManager@Deployment@Management@Windows@winrt@@UIActivationFactory@Foundation@45@@impl@winrt@@QEAA?AUPackageManager@Deployment@Management@Windows@2@AEAV_lambda_6aff509e5d472f5d0ad2f00951d0eacf_@@@Z @ 0x18029ADA4 (--$call@AEAV_lambda_6aff509e5d472f5d0ad2f00951d0eacf_@@@-$factory_cache_entry@UPackageManager@De.c)
+ * Callees:
+ *     ?put_abi@winrt@@YAPEAPEAXAEAUIUnknown@Foundation@Windows@1@@Z @ 0x180125D08 (-put_abi@winrt@@YAPEAPEAXAEAUIUnknown@Foundation@Windows@1@@Z.c)
+ *     ?unconditional_release_ref@?$com_ptr@Utype@?$abi@UIUnknown@Foundation@Windows@winrt@@X@impl@winrt@@@winrt@@AEAAXXZ @ 0x180125DB0 (-unconditional_release_ref@-$com_ptr@Utype@-$abi@UIUnknown@Foundation@Windows@winrt@@X@impl@winr.c)
+ *     ?check_hresult@winrt@@YAXUhresult@1@@Z @ 0x180125FAC (-check_hresult@winrt@@YAXUhresult@1@@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x1802A89D0 (_guard_dispatch_icall_nop.c)
+ */
+
+struct IUnknown *__fastcall winrt::Windows::Foundation::IActivationFactory::ActivateInstance<winrt::Windows::Management::Deployment::PackageManager>(
+        __int64 *a1,
+        struct IUnknown *a2)
+{
+  __int64 v3; // rdi
+  __int64 (__fastcall *v4)(__int64, void **); // rbx
+  void **v5; // rax
+  int v6; // eax
+  void (__fastcall ***v7)(_QWORD, _QWORD, _QWORD); // rax
+  IUnknown_vtbl *v9; // [rsp+30h] [rbp+8h] BYREF
+  void (__fastcall ***v10)(_QWORD, void *, IUnknown_vtbl **); // [rsp+38h] [rbp+10h] BYREF
+
+  v10 = 0LL;
+  v3 = *a1;
+  v4 = *(__int64 (__fastcall **)(__int64, void **))(*(_QWORD *)*a1 + 48LL);
+  v5 = winrt::put_abi((winrt *)&v10, a2);
+  v6 = v4(v3, v5);
+  winrt::check_hresult(v6);
+  v7 = (void (__fastcall ***)(_QWORD, _QWORD, _QWORD))v10;
+  if ( v10 )
+  {
+    v9 = 0LL;
+    (**v10)(v10, &winrt::impl::guid_storage<winrt::Windows::Management::Deployment::IPackageManager>::value, &v9);
+    a2->__vftable = v9;
+    v7 = (void (__fastcall ***)(_QWORD, _QWORD, _QWORD))v10;
+  }
+  else
+  {
+    a2->__vftable = 0LL;
+  }
+  if ( v7 )
+    winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref((__int64 *)&v10);
+  return a2;
+}

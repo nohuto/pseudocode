@@ -1,0 +1,90 @@
+/*
+ * XREFs of sub_1803A74E0 @ 0x1803A74E0
+ * Callers:
+ *     sub_1803A8C50 @ 0x1803A8C50 (sub_1803A8C50.c)
+ * Callees:
+ *     sub_1800E7798 @ 0x1800E7798 (sub_1800E7798.c)
+ *     sub_18039A824 @ 0x18039A824 (sub_18039A824.c)
+ *     sub_18039AA38 @ 0x18039AA38 (sub_18039AA38.c)
+ *     sub_1803A78D8 @ 0x1803A78D8 (sub_1803A78D8.c)
+ *     sub_1803A83A4 @ 0x1803A83A4 (sub_1803A83A4.c)
+ */
+
+__int64 __fastcall sub_1803A74E0(__int64 a1, __int64 a2, int a3, int a4, __int64 a5)
+{
+  __int16 v5; // edi^2
+  int v7; // r8d
+  int v8; // r8d
+  int v9; // r8d
+  int v10; // r8d
+  _QWORD *v11; // rax
+  HWND v13; // rcx
+  UINT v14; // eax
+  HWND v15; // rcx
+  int v16; // eax
+  HWND v17; // rcx
+  __int64 v18; // rdi
+
+  v5 = HIWORD(a4);
+  v7 = a3 - 2;
+  if ( !v7 )
+  {
+    sub_18039A824(a1);
+    return 1LL;
+  }
+  v8 = v7 - 76;
+  if ( v8 )
+  {
+    v9 = v8 - 194;
+    if ( !v9 )
+    {
+      v11 = *(_QWORD **)(a1 + 1288);
+      *(_QWORD *)(a1 + 16) = a2;
+      *v11 = a2;
+      *(_QWORD *)(a1 + 1368) = GetParent(*(HWND *)(a1 + 16));
+      sub_18039AA38(a1);
+      return 1LL;
+    }
+    v10 = v9 - 1;
+    if ( !v10 )
+    {
+      if ( (unsigned __int16)a4 >= 0x3313u
+        && ((unsigned __int16)a4 <= 0x3315u
+         || (_WORD)a4 == 13154
+         && sub_1800E7798(
+              hInstance,
+              (LPCWSTR)((*(_DWORD *)(a1 + 1300) != 0) + 1054LL),
+              *(HWND *)(a1 + 16),
+              sub_1803A8AB0,
+              a1))
+        && !v5 )
+      {
+        SendMessageW(*(HWND *)(a1 + 1368), 0x468u, *(_QWORD *)(a1 + 16), 0LL);
+      }
+      return 1LL;
+    }
+    if ( v10 == 2 )
+    {
+      sub_1803A83A4();
+      return 1LL;
+    }
+    return 0LL;
+  }
+  if ( *(_DWORD *)(a5 + 16) != -202 )
+    return 0LL;
+  v13 = *(HWND *)(a1 + 1368);
+  if ( v13 )
+    EnableWindow(v13, 0);
+  v14 = IsDlgButtonChecked(*(HWND *)(a1 + 16), 13075);
+  v15 = *(HWND *)(a1 + 16);
+  *(_DWORD *)(a1 + 1332) = v14;
+  *(_DWORD *)(a1 + 1336) = IsDlgButtonChecked(v15, 13076);
+  if ( !*(_BYTE *)(a1 + 42) )
+    *(_DWORD *)(a1 + 1340) = IsDlgButtonChecked(*(HWND *)(a1 + 16), 13077);
+  v16 = sub_1803A78D8((void *)a1, (LPTHREAD_START_ROUTINE)sub_1803A8B30);
+  v17 = *(HWND *)(a1 + 1368);
+  v18 = v16;
+  if ( v17 )
+    EnableWindow(v17, 1);
+  return v18;
+}

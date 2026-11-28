@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?GetAppCount@CCacheInstance@@QEBAHXZ @ 0x1800FA240
+ * Callers:
+ *     ?GetShortcutForAppID@CAppResolver@@UEAAJPEBGPEAPEAUIShellItem@@@Z @ 0x1800EFB30 (-GetShortcutForAppID@CAppResolver@@UEAAJPEBGPEAPEAUIShellItem@@@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CCacheInstance::GetAppCount(CCacheInstance *this)
+{
+  __int64 v1; // rdx
+  __int64 result; // rax
+
+  v1 = *((_QWORD *)this + 4);
+  result = 0LL;
+  if ( v1 )
+    return *(unsigned int *)(v1 + 40);
+  return result;
+}

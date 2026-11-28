@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?QueryInterface@CBarrierPage@@WPA@EAAJAEBU_GUID@@PEAPEAX@Z @ 0x180382F40
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+int __fastcall CBarrierPage::QueryInterface(__int64 a1, IID *a2, void **a3)
+{
+  return CBarrierPage::QueryInterface((CBarrierPage *)(a1 - 240), a2, a3);
+}

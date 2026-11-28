@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?QueryInterface@CMenuSFToolbar@@WBA@EAAJAEBU_GUID@@PEAPEAX@Z @ 0x18011EDB0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CMenuSFToolbar::QueryInterface(__int64 a1, const struct _GUID *a2, void **a3)
+{
+  return CMenuSFToolbar::QueryInterface((CMenuSFToolbar *)(a1 - 16), a2, a3);
+}

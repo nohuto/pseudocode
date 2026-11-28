@@ -1,0 +1,128 @@
+/*
+ * XREFs of ?Execute@CExecuteAppIDAndActivationContext@@UEAAJXZ @ 0x180345300
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180014EC8 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ @ 0x1801115C0 (-_Free@-$NativeString@V-$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ.c)
+ *     ?ClearPropertyStore@?$CPropertyStoreHelperBase@UINamedPropertyStore@@@@QEAAXXZ @ 0x180194E60 (-ClearPropertyStore@-$CPropertyStoreHelperBase@UINamedPropertyStore@@@@QEAAXXZ.c)
+ *     __security_check_cookie @ 0x180232D10 (__security_check_cookie.c)
+ *     ?InitFromMemory@?$CPropertyStoreHelperBase@UIPropertyStore@@@@QEAAJXZ @ 0x1802C115C (-InitFromMemory@-$CPropertyStoreHelperBase@UIPropertyStore@@@@QEAAJXZ.c)
+ *     ?_ExecuteAppIDAndActivationContext@CExecuteAppIDAndActivationContext@@AEAAJPEBG0PEAUIPropertyStore@@@Z @ 0x18034595C (-_ExecuteAppIDAndActivationContext@CExecuteAppIDAndActivationContext@@AEAAJPEBG0PEAUIPropertySto.c)
+ *     ?_ExecuteSettingActivationContext@CExecuteAppIDAndActivationContext@@AEAAJPEBGPEAUIShellItem2@@AEBU_GUID@@@Z @ 0x180345ABC (-_ExecuteSettingActivationContext@CExecuteAppIDAndActivationContext@@AEAAJPEBGPEAUIShellItem2@@A.c)
+ *     ?_GetGUIDProperty@CExecuteAppIDAndActivationContext@@AEAAJPEAUIShellItem2@@AEBU_tagpropertykey@@PEAU_GUID@@@Z @ 0x180345E7C (-_GetGUIDProperty@CExecuteAppIDAndActivationContext@@AEAAJPEAUIShellItem2@@AEBU_tagpropertykey@@.c)
+ *     ?_GetSelectedItem@CWRLExecuteCommandBase@@IEAAJKAEBU_GUID@@PEAPEAX@Z @ 0x180345F38 (-_GetSelectedItem@CWRLExecuteCommandBase@@IEAAJKAEBU_GUID@@PEAPEAX@Z.c)
+ *     ?_GetStringProperty@CExecuteAppIDAndActivationContext@@AEAAJPEAUIShellItem2@@AEBU_tagpropertykey@@PEAPEAG@Z @ 0x180345FE4 (-_GetStringProperty@CExecuteAppIDAndActivationContext@@AEAAJPEAUIShellItem2@@AEBU_tagpropertykey.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x18060E010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+// Hidden C++ exception states: #wind=6
+__int64 __fastcall CExecuteAppIDAndActivationContext::Execute(CExecuteAppIDAndActivationContext *this)
+{
+  const struct _GUID *v2; // r8
+  HRESULT SelectedItem; // ebx
+  CExecuteAppIDAndActivationContext *v4; // rcx
+  CExecuteAppIDAndActivationContext *v5; // rcx
+  const struct _tagpropertykey *v6; // r8
+  CExecuteAppIDAndActivationContext *v7; // rcx
+  int StringProperty; // eax
+  CExecuteAppIDAndActivationContext *v9; // rcx
+  struct IShellItem2 *v11; // [rsp+30h] [rbp-50h] BYREF
+  unsigned __int16 *v12; // [rsp+38h] [rbp-48h] BYREF
+  __int64 v13; // [rsp+40h] [rbp-40h]
+  __int64 v14; // [rsp+48h] [rbp-38h]
+  struct _GUID v15; // [rsp+50h] [rbp-30h] BYREF
+  LPCWCH lpString1; // [rsp+60h] [rbp-20h] BYREF
+  __int64 v17; // [rsp+68h] [rbp-18h]
+  __int64 v18; // [rsp+70h] [rbp-10h]
+
+  v11 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v11);
+  SelectedItem = CWRLExecuteCommandBase::_GetSelectedItem(this, 0, v2, (void **)&v11);
+  if ( SelectedItem >= 0 )
+  {
+    lpString1 = 0LL;
+    v17 = 0LL;
+    v18 = 0LL;
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)&lpString1);
+    v17 = -1LL;
+    v18 = -1LL;
+    SelectedItem = CExecuteAppIDAndActivationContext::_GetStringProperty(
+                     v4,
+                     v11,
+                     &PKEY_AppUserModel_ID,
+                     (unsigned __int16 **)&lpString1);
+    if ( SelectedItem >= 0 )
+    {
+      if ( CompareStringOrdinal(
+             lpString1,
+             -1,
+             L"windows.immersivecontrolpanel_cw5n1h2txyewy!microsoft.windows.immersivecontrolpanel",
+             -1,
+             1) == 2 )
+      {
+        v15 = 0LL;
+        SelectedItem = CExecuteAppIDAndActivationContext::_GetGUIDProperty(v5, v11, v6, &v15);
+        if ( SelectedItem == -2147023728 )
+        {
+          v15 = PCSetting::HostID::PCSettings;
+          SelectedItem = 0;
+        }
+        if ( SelectedItem >= 0 )
+        {
+          v12 = 0LL;
+          v13 = 0LL;
+          v14 = 0LL;
+          Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)&v12);
+          v13 = -1LL;
+          v14 = -1LL;
+          StringProperty = CExecuteAppIDAndActivationContext::_GetStringProperty(
+                             v7,
+                             v11,
+                             &PKEY_AppUserModel_ActivationContext,
+                             &v12);
+          SelectedItem = 0;
+          if ( StringProperty != -2147023728 )
+            SelectedItem = StringProperty;
+          if ( SelectedItem >= 0 )
+            SelectedItem = CExecuteAppIDAndActivationContext::_ExecuteSettingActivationContext(this, v12, v11, &v15);
+          Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)&v12);
+        }
+      }
+      else
+      {
+        *(_QWORD *)&v15.Data1 = 0LL;
+        SelectedItem = CPropertyStoreHelperBase<IPropertyStore>::InitFromMemory((void **)&v15);
+        if ( SelectedItem >= 0 )
+        {
+          LOWORD(v12) = 31;
+          v13 = (__int64)lpString1;
+          SelectedItem = (*(__int64 (__fastcall **)(_QWORD, const PROPERTYKEY *, unsigned __int16 **))(**(_QWORD **)&v15.Data1 + 48LL))(
+                           *(_QWORD *)&v15.Data1,
+                           &PKEY_AppUserModel_ID,
+                           &v12);
+          if ( SelectedItem >= 0 )
+          {
+            v12 = 0LL;
+            v13 = 0LL;
+            v14 = 0LL;
+            Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)&v12);
+            v13 = -1LL;
+            v14 = -1LL;
+            CExecuteAppIDAndActivationContext::_GetStringProperty(v9, v11, &PKEY_AppUserModel_ActivationContext, &v12);
+            SelectedItem = CExecuteAppIDAndActivationContext::_ExecuteAppIDAndActivationContext(
+                             this,
+                             lpString1,
+                             v12,
+                             *(struct IPropertyStore **)&v15.Data1);
+            Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)&v12);
+          }
+        }
+        CPropertyStoreHelperBase<INamedPropertyStore>::ClearPropertyStore((__int64 *)&v15);
+      }
+    }
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((void **)&lpString1);
+  }
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v11);
+  return (unsigned int)SelectedItem;
+}

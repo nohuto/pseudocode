@@ -1,31 +1,31 @@
 /*
- * XREFs of ?PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C00027E0
+ * XREFs of ?PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0002810
  * Callers:
  *     <none>
  * Callees:
- *     PartitionSendRequest @ 0x1C0002A90 (PartitionSendRequest.c)
- *     PartitionIoctlVolumePostOnline @ 0x1C000A4CC (PartitionIoctlVolumePostOnline.c)
- *     PartitionIoctlVerify @ 0x1C000C72E (PartitionIoctlVerify.c)
- *     PartitionIoctlBandmgmt @ 0x1C001C20C (PartitionIoctlBandmgmt.c)
- *     PartitionIoctlGetLengthInfo @ 0x1C001C594 (PartitionIoctlGetLengthInfo.c)
- *     PartitionIoctlQueryProperty @ 0x1C001C65C (PartitionIoctlQueryProperty.c)
- *     PartitionIoctlGetPartitionInfoEx @ 0x1C001C788 (PartitionIoctlGetPartitionInfoEx.c)
- *     PartitionIoctlDsm @ 0x1C001D0A8 (PartitionIoctlDsm.c)
- *     PartitionIoctlGetDeviceNumberEx @ 0x1C001DB38 (PartitionIoctlGetDeviceNumberEx.c)
- *     PartitionIoctlGetDeviceNumber @ 0x1C001DC0C (PartitionIoctlGetDeviceNumber.c)
- *     PartitionIoctlSetPartitionInfo @ 0x1C001E74C (PartitionIoctlSetPartitionInfo.c)
- *     PartitionIoctlGetPartitionAttributes @ 0x1C0022758 (PartitionIoctlGetPartitionAttributes.c)
- *     PartitionIoctlGetPartitionInfo @ 0x1C0025070 (PartitionIoctlGetPartitionInfo.c)
- *     PartitionIoctlManageBypassIo @ 0x1C0025198 (PartitionIoctlManageBypassIo.c)
- *     PartitionIoctlSetPartitionAttributes @ 0x1C00253E0 (PartitionIoctlSetPartitionAttributes.c)
- *     PartitionIoctlSetPartitionInfoEx @ 0x1C0025564 (PartitionIoctlSetPartitionInfoEx.c)
+ *     PartitionSendRequest @ 0x1C0002AC0 (PartitionSendRequest.c)
+ *     PartitionIoctlVolumePostOnline @ 0x1C000A53C (PartitionIoctlVolumePostOnline.c)
+ *     PartitionIoctlVerify @ 0x1C000D2AE (PartitionIoctlVerify.c)
+ *     PartitionIoctlBandmgmt @ 0x1C001D5FC (PartitionIoctlBandmgmt.c)
+ *     PartitionIoctlGetLengthInfo @ 0x1C001D984 (PartitionIoctlGetLengthInfo.c)
+ *     PartitionIoctlQueryProperty @ 0x1C001DA4C (PartitionIoctlQueryProperty.c)
+ *     PartitionIoctlGetPartitionInfoEx @ 0x1C001DB78 (PartitionIoctlGetPartitionInfoEx.c)
+ *     PartitionIoctlDsm @ 0x1C001E498 (PartitionIoctlDsm.c)
+ *     PartitionIoctlGetDeviceNumberEx @ 0x1C001EFB8 (PartitionIoctlGetDeviceNumberEx.c)
+ *     PartitionIoctlGetDeviceNumber @ 0x1C001F08C (PartitionIoctlGetDeviceNumber.c)
+ *     PartitionIoctlSetPartitionInfo @ 0x1C001FBCC (PartitionIoctlSetPartitionInfo.c)
+ *     PartitionIoctlGetPartitionAttributes @ 0x1C0023C08 (PartitionIoctlGetPartitionAttributes.c)
+ *     PartitionIoctlGetPartitionInfo @ 0x1C0026594 (PartitionIoctlGetPartitionInfo.c)
+ *     PartitionIoctlManageBypassIo @ 0x1C00266BC (PartitionIoctlManageBypassIo.c)
+ *     PartitionIoctlSetPartitionAttributes @ 0x1C0026904 (PartitionIoctlSetPartitionAttributes.c)
+ *     PartitionIoctlSetPartitionInfoEx @ 0x1C0026A88 (PartitionIoctlSetPartitionInfoEx.c)
  */
 
 __int64 __fastcall PartitionDeviceControl(struct _DEVICE_OBJECT *a1, struct _IRP *a2)
 {
   unsigned int v2; // ebx
-  struct _IO_STACK_LOCATION *CurrentStackLocation; // rdx
-  unsigned int LowPart; // eax
+  __int64 v4; // rdx
+  unsigned int v5; // eax
   unsigned int DeviceNumber; // eax
   unsigned int v7; // eax
   unsigned int v9; // eax
@@ -37,16 +37,16 @@ __int64 __fastcall PartitionDeviceControl(struct _DEVICE_OBJECT *a1, struct _IRP
   unsigned int v16; // eax
 
   v2 = 0;
-  a2->IoStatus.Information = 0LL;
-  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
-  LowPart = CurrentStackLocation->Parameters.Read.ByteOffset.LowPart;
-  if ( LowPart > 0x2D1084 )
+  *((_QWORD *)a2 + 7) = 0LL;
+  v4 = *((_QWORD *)a2 + 23);
+  v5 = *(_DWORD *)(v4 + 24);
+  if ( v5 > 0x2D1084 )
   {
-    if ( LowPart > 0x2DD498 )
+    if ( v5 > 0x2DD498 )
     {
-      if ( LowPart > 0x4DC014 )
+      if ( v5 > 0x4DC014 )
       {
-        v14 = LowPart - 5636144;
+        v14 = v5 - 5636144;
         if ( v14 )
         {
           v15 = v14 - 49112;
@@ -55,7 +55,7 @@ __int64 __fastcall PartitionDeviceControl(struct _DEVICE_OBJECT *a1, struct _IRP
             if ( v15 != 92 )
               goto LABEL_18;
           }
-          else if ( !a2->RequestorMode )
+          else if ( !*((_BYTE *)a2 + 64) )
           {
             goto LABEL_9;
           }
@@ -63,33 +63,33 @@ __int64 __fastcall PartitionDeviceControl(struct _DEVICE_OBJECT *a1, struct _IRP
           goto LABEL_8;
         }
 LABEL_18:
-        ++a2->CurrentLocation;
-        a2->Tail.Overlay.CurrentStackLocation = CurrentStackLocation + 1;
+        ++*((_BYTE *)a2 + 67);
+        *((_QWORD *)a2 + 23) = v4 + 72;
         return (unsigned int)PartitionSendRequest(a1, a2);
       }
-      if ( LowPart == 5095444 )
+      if ( v5 == 5095444 )
         goto LABEL_18;
-      v16 = LowPart - 3003552;
+      v16 = v5 - 3003552;
       if ( v16 )
       {
         if ( v16 != 8 )
           goto LABEL_18;
       }
     }
-    else if ( LowPart != 3003544 )
+    else if ( v5 != 3003544 )
     {
-      if ( LowPart > 0x2D4804 )
+      if ( v5 > 0x2D4804 )
       {
-        if ( LowPart == 2987012 )
+        if ( v5 == 2987012 )
           return (unsigned int)PartitionIoctlDsm(a1, a2);
-        if ( LowPart != 3003540 )
+        if ( v5 != 3003540 )
           goto LABEL_18;
       }
       else
       {
-        if ( LowPart == 2967556 )
+        if ( v5 == 2967556 )
           goto LABEL_18;
-        v7 = LowPart - 2954240;
+        v7 = v5 - 2954240;
         if ( !v7 )
           return (unsigned int)PartitionIoctlQueryProperty(a1, a2);
         v9 = v7 - 140;
@@ -102,29 +102,29 @@ LABEL_18:
     }
     return (unsigned int)PartitionIoctlBandmgmt(a1, a2);
   }
-  if ( LowPart == 2953348 )
+  if ( v5 == 2953348 )
   {
     DeviceNumber = PartitionIoctlGetDeviceNumberEx(a1, a2);
     goto LABEL_8;
   }
-  if ( LowPart > 0x7405C )
+  if ( v5 > 0x7405C )
   {
-    if ( LowPart <= 0x7C04C )
+    if ( v5 <= 0x7C04C )
     {
-      if ( LowPart == 507980 )
+      if ( v5 == 507980 )
       {
         DeviceNumber = PartitionIoctlSetPartitionInfoEx(a1, a2);
         goto LABEL_8;
       }
-      if ( LowPart == 507912 )
+      if ( v5 == 507912 )
       {
         DeviceNumber = PartitionIoctlSetPartitionInfo(a1, a2);
         goto LABEL_8;
       }
     }
-    else if ( LowPart != 2952212 )
+    else if ( v5 != 2952212 )
     {
-      switch ( LowPart )
+      switch ( v5 )
       {
         case 0x7C0ECu:
           DeviceNumber = PartitionIoctlSetPartitionAttributes(a1, a2);
@@ -138,14 +138,14 @@ LABEL_18:
     }
     goto LABEL_18;
   }
-  if ( LowPart == 475228 )
+  if ( v5 == 475228 )
   {
     DeviceNumber = PartitionIoctlGetLengthInfo(a1, a2);
     goto LABEL_8;
   }
-  if ( LowPart > 0x70048 )
+  if ( v5 > 0x70048 )
   {
-    v11 = LowPart - 458832;
+    v11 = v5 - 458832;
     if ( v11 )
     {
       v12 = v11 - 80;
@@ -166,9 +166,9 @@ LABEL_18:
     }
     goto LABEL_18;
   }
-  if ( LowPart != 458824 )
+  if ( v5 != 458824 )
   {
-    if ( LowPart == 458772 )
+    if ( v5 == 458772 )
       return (unsigned int)PartitionIoctlVerify(a1, a2);
     goto LABEL_18;
   }
@@ -176,7 +176,7 @@ LABEL_18:
 LABEL_8:
   v2 = DeviceNumber;
 LABEL_9:
-  a2->IoStatus.Status = v2;
+  *((_DWORD *)a2 + 12) = v2;
   IofCompleteRequest(a2, 0);
   return v2;
 }

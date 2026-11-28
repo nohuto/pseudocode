@@ -1,0 +1,18 @@
+/*
+ * XREFs of TrySubmitThreadpoolCallback @ 0x18006DC40
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+BOOL __stdcall TrySubmitThreadpoolCallback(PTP_SIMPLE_CALLBACK pfns, PVOID pv, PTP_CALLBACK_ENVIRON pcbe)
+{
+  int v3; // eax
+
+  v3 = TpSimpleTryPost(pfns, pv, pcbe);
+  if ( v3 >= 0 )
+    return 1;
+  RtlSetLastWin32ErrorAndNtStatusFromNtStatus(v3);
+  return 0;
+}

@@ -1,0 +1,66 @@
+/*
+ * XREFs of McTemplateU0ppww_EtwWriteTransfer @ 0x14003FABC
+ * Callers:
+ *     NtfsEncryptionKeyCtl @ 0x1400D4938 (NtfsEncryptionKeyCtl.c)
+ *     NtfsGlobalCorruptionHandling @ 0x1400D5294 (NtfsGlobalCorruptionHandling.c)
+ *     NtfsFsQuotaSetInfo @ 0x1400E6AB4 (NtfsFsQuotaSetInfo.c)
+ *     NtfsPerformDismountOnVcb @ 0x140178774 (NtfsPerformDismountOnVcb.c)
+ *     NtfsFindPrefixHashEntry @ 0x140198FD0 (NtfsFindPrefixHashEntry.c)
+ *     NtfsMountVolume @ 0x1401DAEC8 (NtfsMountVolume.c)
+ *     NtfsDismountVolume @ 0x140275780 (NtfsDismountVolume.c)
+ * Callees:
+ *     McGenEventWrite_EtwWriteTransfer @ 0x14002DA50 (McGenEventWrite_EtwWriteTransfer.c)
+ *     __security_check_cookie @ 0x14005A1B0 (__security_check_cookie.c)
+ */
+
+NTSTATUS McTemplateU0ppww_EtwWriteTransfer(__int64 a1, const EVENT_DESCRIPTOR *a2, ...)
+{
+  _BYTE v3[16]; // [rsp+30h] [rbp-49h] BYREF
+  va_list v4; // [rsp+40h] [rbp-39h]
+  __int64 v5; // [rsp+48h] [rbp-31h]
+  va_list v6; // [rsp+50h] [rbp-29h]
+  __int64 v7; // [rsp+58h] [rbp-21h]
+  _DWORD *v8; // [rsp+60h] [rbp-19h]
+  __int64 v9; // [rsp+68h] [rbp-11h]
+  __int64 v10; // [rsp+70h] [rbp-9h]
+  _DWORD v11[2]; // [rsp+78h] [rbp-1h] BYREF
+  _DWORD *v12; // [rsp+80h] [rbp+7h]
+  __int64 v13; // [rsp+88h] [rbp+Fh]
+  __int64 v14; // [rsp+90h] [rbp+17h]
+  _DWORD v15[2]; // [rsp+98h] [rbp+1Fh] BYREF
+  __int64 v16; // [rsp+D0h] [rbp+57h] BYREF
+  va_list va; // [rsp+D0h] [rbp+57h]
+  __int64 v18; // [rsp+D8h] [rbp+5Fh] BYREF
+  va_list va1; // [rsp+D8h] [rbp+5Fh]
+  __int64 v20; // [rsp+E0h] [rbp+67h]
+  __int64 v21; // [rsp+E8h] [rbp+6Fh]
+  __int64 v22; // [rsp+F0h] [rbp+77h]
+  __int64 v23; // [rsp+F8h] [rbp+7Fh]
+  va_list va2; // [rsp+100h] [rbp+87h] BYREF
+
+  va_start(va2, a2);
+  va_start(va1, a2);
+  va_start(va, a2);
+  v16 = va_arg(va1, _QWORD);
+  va_copy(va2, va1);
+  v18 = va_arg(va2, _QWORD);
+  v20 = va_arg(va2, _QWORD);
+  v21 = va_arg(va2, _QWORD);
+  v22 = va_arg(va2, _QWORD);
+  v23 = va_arg(va2, _QWORD);
+  v5 = 8LL;
+  v7 = 8LL;
+  va_copy(v4, va);
+  v9 = 2LL;
+  va_copy(v6, va1);
+  v11[1] = 0;
+  v8 = v11;
+  v10 = v21;
+  v13 = 2LL;
+  v11[0] = (unsigned __int16)(2 * v20);
+  v12 = v15;
+  v14 = v23;
+  v15[1] = 0;
+  v15[0] = (unsigned __int16)(2 * v22);
+  return McGenEventWrite_EtwWriteTransfer(&NtfsLog_Context, a2, 0LL, 7u, (PEVENT_DATA_DESCRIPTOR)v3);
+}

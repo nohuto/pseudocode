@@ -1,0 +1,23 @@
+/*
+ * XREFs of ??_G?$ProcessLocalStorageData@VFeatureStateData@details_abi@wil@@@details_abi@wil@@QEAAPEAXI@Z @ 0x1800B8FEC
+ * Callers:
+ *     ?Release@?$ProcessLocalStorageData@VFeatureStateData@details_abi@wil@@@details_abi@wil@@QEAAXXZ @ 0x1800C9528 (-Release@-$ProcessLocalStorageData@VFeatureStateData@details_abi@wil@@@details_abi@wil@@QEAAXXZ.c)
+ * Callees:
+ *     ??1SemaphoreValue@details_abi@wil@@QEAA@XZ @ 0x1800136B0 (--1SemaphoreValue@details_abi@wil@@QEAA@XZ.c)
+ *     ??1?$unique_any_t@V?$event_t@V?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@Z$1?CloseHandle@details@wil@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@Uerr_returncode_policy@3@@wil@@@wil@@QEAA@XZ @ 0x18001E460 (--1-$unique_any_t@V-$event_t@V-$unique_storage@U-$resource_policy@PEAXP6AXPEAX@Z$1-CloseHandle@d.c)
+ *     ??1SubscriptionList@details_abi@wil@@QEAA@XZ @ 0x1800B83D4 (--1SubscriptionList@details_abi@wil@@QEAA@XZ.c)
+ *     ??1UsageIndexes@details_abi@wil@@QEAA@XZ @ 0x1800B8404 (--1UsageIndexes@details_abi@wil@@QEAA@XZ.c)
+ *     ?ProcessShutdown@FeatureStateData@details_abi@wil@@QEAAXXZ @ 0x1800C7C0C (-ProcessShutdown@FeatureStateData@details_abi@wil@@QEAAXXZ.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall wil::details_abi::ProcessLocalStorageData<wil::details_abi::FeatureStateData>::`scalar deleting destructor'(
+        __int64 a1)
+{
+  wil::details_abi::FeatureStateData::ProcessShutdown((wil::details_abi::FeatureStateData *)(a1 + 32));
+  wil::details_abi::SubscriptionList::~SubscriptionList((_RTL_CRITICAL_SECTION *)(a1 + 232));
+  wil::details_abi::UsageIndexes::~UsageIndexes((wil::details_abi::UsageIndexes *)(a1 + 40));
+  wil::details_abi::SemaphoreValue::~SemaphoreValue((wil::details_abi::SemaphoreValue *)(a1 + 16));
+  wil::unique_any_t<wil::event_t<wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void wil::details::CloseHandle(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>,wil::err_returncode_policy>>::~unique_any_t<wil::event_t<wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void wil::details::CloseHandle(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>,wil::err_returncode_policy>>(a1 + 8);
+  return a1;
+}

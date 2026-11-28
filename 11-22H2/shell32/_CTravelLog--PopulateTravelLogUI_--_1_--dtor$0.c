@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CTravelLog::PopulateTravelLogUI_::_1_::dtor$0 @ 0x180481F8C
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CTravelLog::PopulateTravelLogUI_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>((__int64 *)(a2 + 64));
+}

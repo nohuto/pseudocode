@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?HandleNotification@CMouseKeyBooleanSetting@DataModel@SystemSettings@@UEAAXK@Z @ 0x1800698F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?OnValueChanged@CSettingBase@DataModel@SystemSettings@@QEAAXPEBG@Z @ 0x1800174DC (-OnValueChanged@CSettingBase@DataModel@SystemSettings@@QEAAXPEBG@Z.c)
+ */
+
+void __fastcall SystemSettings::DataModel::CMouseKeyBooleanSetting::HandleNotification(
+        SystemSettings::DataModel::CMouseKeyBooleanSetting *this)
+{
+  if ( *(_DWORD *)(*((_QWORD *)this - 23) + 44LL) != 1 )
+    SystemSettings::DataModel::CSettingBase::OnValueChanged(
+      (SystemSettings::DataModel::CMouseKeyBooleanSetting *)((char *)this - 272),
+      L"IsApplicable");
+}

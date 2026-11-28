@@ -1,11 +1,11 @@
 /*
- * XREFs of ?PmFindPartitionById@@YAPEAU_PARTITION_EXTENSION@@PEAU_DEVICE_EXTENSION@@PEAGK@Z @ 0x1C000F5EC
+ * XREFs of ?PmFindPartitionById@@YAPEAU_PARTITION_EXTENSION@@PEAU_DEVICE_EXTENSION@@PEAGK@Z @ 0x1C001017C
  * Callers:
- *     ?PmAssociatePartitions@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@@Z @ 0x1C0002ED0 (-PmAssociatePartitions@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@@Z.c)
+ *     ?PmAssociatePartitions@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@@Z @ 0x1C0002F00 (-PmAssociatePartitions@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@@Z.c)
  * Callees:
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
- *     memset @ 0x1C000BA40 (memset.c)
- *     PmNameFromGuid @ 0x1C000FAB4 (PmNameFromGuid.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
+ *     PmNameFromGuid @ 0x1C0010644 (PmNameFromGuid.c)
  */
 
 struct _PARTITION_EXTENSION *__fastcall PmFindPartitionById(struct _DEVICE_EXTENSION *a1, unsigned __int16 *a2)

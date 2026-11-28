@@ -1,0 +1,140 @@
+/*
+ * XREFs of ?_UpdateTimedStats@CProgressDialogUI@@AEAAJH@Z @ 0x18001B710
+ * Callers:
+ *     ?_DialogProc@CProgressDialogUI@@AEAAHPEAUHWND__@@I_K_J@Z @ 0x18001B2AC (-_DialogProc@CProgressDialogUI@@AEAAHPEAUHWND__@@I_K_J@Z.c)
+ *     ?_ProcessUpdate@CProgressDialogUI@@AEAAXPEAUPDSIZEUPDATE@@@Z @ 0x18044B134 (-_ProcessUpdate@CProgressDialogUI@@AEAAXPEAUPDSIZEUPDATE@@@Z.c)
+ *     ?_UserPaused@CProgressDialogUI@@AEAAXXZ @ 0x18044BE20 (-_UserPaused@CProgressDialogUI@@AEAAXXZ.c)
+ * Callees:
+ *     __security_check_cookie @ 0x180109700 (__security_check_cookie.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x180134750 (_guard_xfg_dispatch_icall_nop.c)
+ *     ?_FormatMessageFromId@@YAJHPEAGKZZ @ 0x18025C5D0 (-_FormatMessageFromId@@YAJHPEAGKZZ.c)
+ *     ?ShouldUpdateEstimates@@YAH_K000@Z @ 0x180449420 (-ShouldUpdateEstimates@@YAH_K000@Z.c)
+ *     ?_ChangeHeader@CProgressDialogUI@@AEAAXXZ @ 0x180449FF8 (-_ChangeHeader@CProgressDialogUI@@AEAAXXZ.c)
+ *     ?_UpdateCalcedStats@CProgressDialogUI@@AEAAJ_K@Z @ 0x18044B400 (-_UpdateCalcedStats@CProgressDialogUI@@AEAAJ_K@Z.c)
+ *     ?_UpdatePreflightAndIndeterminateStats@CProgressDialogUI@@AEAAJXZ @ 0x18044B808 (-_UpdatePreflightAndIndeterminateStats@CProgressDialogUI@@AEAAJXZ.c)
+ */
+
+__int64 __fastcall CProgressDialogUI::_UpdateTimedStats(CProgressDialogUI *this, int a2)
+{
+  __int64 v4; // rcx
+  unsigned int updated; // esi
+  unsigned __int64 v7; // r9
+  unsigned __int64 v8; // rax
+  UINT v9; // ebx
+  unsigned __int16 v10; // ax
+  DirectUI::Element *v11; // rax
+  unsigned __int16 v12; // ax
+  DirectUI::Element *v13; // rax
+  unsigned __int16 v14; // ax
+  DirectUI::Element *v15; // rax
+  unsigned __int16 v16; // ax
+  DirectUI::Element *v17; // rax
+  unsigned __int16 v18; // ax
+  DirectUI::Element *v19; // rax
+  unsigned __int16 v20; // ax
+  DirectUI::Element *v21; // rax
+  unsigned __int16 v22; // ax
+  DirectUI::Element *v23; // rax
+  unsigned __int16 v24; // ax
+  DirectUI::Element *v25; // rax
+  unsigned __int16 v26; // ax
+  DirectUI::Element *Descendent; // rax
+  unsigned __int64 v28; // [rsp+30h] [rbp-D0h] BYREF
+  unsigned __int64 v29; // [rsp+38h] [rbp-C8h] BYREF
+  _BYTE v30[352]; // [rsp+40h] [rbp-C0h] BYREF
+  WCHAR Buffer[176]; // [rsp+1A0h] [rbp+A0h] BYREF
+  WCHAR v32[176]; // [rsp+300h] [rbp+200h] BYREF
+  WCHAR v33[176]; // [rsp+460h] [rbp+360h] BYREF
+  WCHAR v34[176]; // [rsp+5C0h] [rbp+4C0h] BYREF
+  WCHAR v35[176]; // [rsp+720h] [rbp+620h] BYREF
+  WCHAR String[176]; // [rsp+880h] [rbp+780h] BYREF
+
+  v4 = *((_QWORD *)this + 59);
+  updated = -2147467259;
+  if ( v4 )
+  {
+    if ( *(_DWORD *)(*((_QWORD *)this + 32) + 176LL) | *(_DWORD *)(*((_QWORD *)this + 32) + 112LL) & 2 )
+    {
+      updated = (*(__int64 (__fastcall **)(__int64, unsigned __int64 *))(*(_QWORD *)v4 + 40LL))(v4, &v28);
+      if ( a2 || v28 - *((_QWORD *)this + 61) > 0x5DC )
+      {
+        if ( v28 < 0x2710 )
+        {
+          if ( v28 < 0xBB8 )
+          {
+            CProgressDialogUI::_UpdatePreflightAndIndeterminateStats(this);
+          }
+          else
+          {
+            v26 = StrToID(L"SProgressTime");
+            Descendent = DirectUI::Element::FindDescendent(this, v26);
+            DirectUI::Element::SetAlpha(Descendent, 0);
+          }
+        }
+        else
+        {
+          updated = (*(__int64 (__fastcall **)(_QWORD, _BYTE *, __int64, unsigned __int64 *))(**((_QWORD **)this + 59)
+                                                                                            + 64LL))(
+                      *((_QWORD *)this + 59),
+                      v30,
+                      170LL,
+                      &v29);
+          if ( updated || *((_DWORD *)this + 105) || *((_QWORD *)this + 69) || (v7 = v29, v29 >= 0x5265C00) )
+          {
+            *((_DWORD *)this + 104) = 0;
+            v20 = StrToID(L"SProgressTime");
+            v21 = DirectUI::Element::FindDescendent(this, v20);
+            DirectUI::Element::SetAlpha(v21, 0);
+            v22 = StrToID(L"XProgressTimeLabel");
+            v23 = DirectUI::Element::FindDescendent(this, v22);
+            DirectUI::Element::SetAlpha(v23, 0);
+            v24 = StrToID(L"XProgressTime");
+            v25 = DirectUI::Element::FindDescendent(this, v24);
+            DirectUI::Element::SetAlpha(v25, 0);
+            if ( !*((_QWORD *)this + 69) )
+              CProgressDialogUI::_ChangeHeader(this);
+          }
+          else if ( !*((_DWORD *)this + 104)
+                 || ShouldUpdateEstimates(*((_QWORD *)this + 62), v28, *((_QWORD *)this + 63), v29) )
+          {
+            v8 = v28;
+            *((_QWORD *)this + 63) = v7;
+            *((_QWORD *)this + 62) = v8;
+            _FormatMessageFromId(0x8083u, Buffer, 0xAAu, v30);
+            _FormatMessageFromId(0x809Au, v32, 0xAAu, v30);
+            _FormatMessageFromId(0x8084u, v33, 0xAAu, v30);
+            v9 = *(_DWORD *)(*((_QWORD *)this + 32) + 128LL) != 0 ? 32903 : 32906;
+            _FormatMessageFromId(v9, v34, 0xAAu, Buffer);
+            _FormatMessageFromId(v9, v35, 0xAAu, v32);
+            _FormatMessageFromId(v9, String, 0xAAu, v33);
+            v10 = StrToID(L"XProgressTime");
+            v11 = DirectUI::Element::FindDescendent(this, v10);
+            DirectUI::Element::SetContentString(v11, v34);
+            v12 = StrToID(L"SProgressTime");
+            v13 = DirectUI::Element::FindDescendent(this, v12);
+            DirectUI::Element::SetContentString(v13, v35);
+            v14 = StrToID(L"SProgressTime");
+            v15 = DirectUI::Element::FindDescendent(this, v14);
+            DirectUI::Element::SetAlpha(v15, 255);
+            if ( *(_DWORD *)(*((_QWORD *)this + 32) + 176LL) )
+              SetWindowTextW(*((HWND *)this + 35), String);
+            if ( !*((_DWORD *)this + 104) )
+            {
+              v16 = StrToID(L"XProgressTimeLabel");
+              v17 = DirectUI::Element::FindDescendent(this, v16);
+              DirectUI::Element::SetAlpha(v17, 255);
+              v18 = StrToID(L"XProgressTime");
+              v19 = DirectUI::Element::FindDescendent(this, v18);
+              DirectUI::Element::SetAlpha(v19, 255);
+            }
+            *((_DWORD *)this + 104) = 1;
+          }
+        }
+        if ( *(_DWORD *)(*((_QWORD *)this + 32) + 176LL) )
+          updated = CProgressDialogUI::_UpdateCalcedStats(this, v28);
+        *((_QWORD *)this + 61) = v28;
+      }
+    }
+  }
+  return updated;
+}

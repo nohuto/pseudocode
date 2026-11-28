@@ -1,0 +1,52 @@
+/*
+ * XREFs of ?GetEnrollmentsOfType@EEDBManager@@UEAAJW4EnrollmentEnrollType@@PEAPEAUIEnrollmentInfoEnumerator@@@Z @ 0x1802604F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??2@YAPEAX_K@Z @ 0x18000D6C0 (--2@YAPEAX_K@Z.c)
+ *     ?_Add_vtordisp2@?$basic_ios@GU?$char_traits@G@std@@@std@@UEAAXXZ @ 0x18000E4E0 (-_Add_vtordisp2@-$basic_ios@GU-$char_traits@G@std@@@std@@UEAAXXZ.c)
+ *     ?Initialize@EnrollmentInfoEnumerator@@QEAAJPEAUIDatabaseManager@@W4EnrollmentStateTag@@1_K@Z @ 0x18026208C (-Initialize@EnrollmentInfoEnumerator@@QEAAJPEAUIDatabaseManager@@W4EnrollmentStateTag@@1_K@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall EEDBManager::GetEnrollmentsOfType(__int64 a1, char a2, __int64 a3)
+{
+  _QWORD *v6; // rax
+  _QWORD *v7; // rdi
+  int v8; // esi
+
+  v6 = operator new(0x40uLL);
+  v7 = v6;
+  if ( v6 )
+  {
+    *v6 = &EnrollmentInfoEnumerator::`vftable'{for `IEnrollmentInfoEnumerator'};
+    v6[1] = &EnrollmentInfoEnumerator::`vftable'{for `IAttachEnrollEngine'};
+    *((_DWORD *)v6 + 4) = 0;
+    v6[4] = 0LL;
+    *((_DWORD *)v6 + 10) = 0;
+    v6[6] = 0LL;
+    *((_DWORD *)v6 + 14) = 0;
+  }
+  else
+  {
+    v7 = 0LL;
+  }
+  if ( v7 )
+    (*(void (__fastcall **)(_QWORD *))(*v7 + 8LL))(v7);
+  if ( a3 )
+  {
+    v8 = EnrollmentInfoEnumerator::Initialize(v7, a1, 5LL, 4LL, 1LL << a2);
+    if ( v8 >= 0 )
+      v8 = (*(__int64 (__fastcall **)(_QWORD *, GUID *, __int64))*v7)(
+             v7,
+             &GUID_7d8e0ca7_fc50_432d_b1e7_f9d1e129d3ad,
+             a3);
+  }
+  else
+  {
+    v8 = -2147467261;
+  }
+  if ( v7 )
+    (*(void (__fastcall **)(_QWORD *))(*v7 + 16LL))(v7);
+  return (unsigned int)v8;
+}

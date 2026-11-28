@@ -1,0 +1,99 @@
+/*
+ * XREFs of ??0COptionalFeaturesHistoryEmpty@DataModel@SystemSettings@@QEAA@XZ @ 0x1801A65A0
+ * Callers:
+ *     ?CreateInstance@COptionalFeaturesHistoryEmpty@DataModel@SystemSettings@@SAJPEBUSettingDBItem@23@PEAPEAUISettingItem@23@@Z @ 0x1801A9670 (-CreateInstance@COptionalFeaturesHistoryEmpty@DataModel@SystemSettings@@SAJPEBUSettingDBItem@23@.c)
+ * Callees:
+ *     ??1?$AutoTlsPtr@UTracingContext@TracingInternal@@@TracingInternal@@QEAA@XZ @ 0x180005570 (--1-$AutoTlsPtr@UTracingContext@TracingInternal@@@TracingInternal@@QEAA@XZ.c)
+ *     WPP_SF_sq @ 0x180026EEC (WPP_SF_sq.c)
+ *     ??0CDisplayStringSetting@DataModel@SystemSettings@@QEAA@XZ @ 0x180032748 (--0CDisplayStringSetting@DataModel@SystemSettings@@QEAA@XZ.c)
+ *     ?GetCurrent@COptionalFeaturesStateSingleton@DataModel@SystemSettings@@SAPEAV123@XZ @ 0x1801AB62C (-GetCurrent@COptionalFeaturesStateSingleton@DataModel@SystemSettings@@SAPEAV123@XZ.c)
+ *     ?Register@?$CSingletonHelper@PEAVTrayScaInfo@NotificationsDataModel@SystemSettings@@@DataModel@SystemSettings@@QEAAXPEAVCCallback@123@@Z @ 0x1801AD42C (-Register@-$CSingletonHelper@PEAVTrayScaInfo@NotificationsDataModel@SystemSettings@@@DataModel@S.c)
+ */
+
+SystemSettings::DataModel::COptionalFeaturesHistoryEmpty *__fastcall SystemSettings::DataModel::COptionalFeaturesHistoryEmpty::COptionalFeaturesHistoryEmpty(
+        SystemSettings::DataModel::COptionalFeaturesHistoryEmpty *this)
+{
+  DWORD v2; // ecx
+  int *Value; // rax
+  int *p_TlsValue; // rbx
+  unsigned int v5; // ecx
+  struct SystemSettings::DataModel::COptionalFeaturesStateSingleton *Current; // rax
+  unsigned int v7; // edx
+  DWORD v9; // [rsp+60h] [rbp+8h] BYREF
+  int TlsValue; // [rsp+68h] [rbp+10h] BYREF
+
+  SystemSettings::DataModel::CDisplayStringSetting::CDisplayStringSetting(this);
+  v2 = __g_tracingTlsSlot;
+  *((_QWORD *)this + 23) = &SystemSettings::DataModel::CSingletonHelper<_LanguageSettingNotificationItem &>::CCallback::`vftable';
+  *((_QWORD *)this + 26) = 0LL;
+  *((_QWORD *)this + 25) = (char *)this + 192;
+  *((_QWORD *)this + 24) = (char *)this + 192;
+  *(_QWORD *)this = &SystemSettings::DataModel::COptionalFeaturesHistoryEmpty::`vftable'{for `SystemSettings::DataModel::ISettingItem'};
+  *((_QWORD *)this + 1) = &SystemSettings::DataModel::CCHTQuickIME_CJKUIExtension::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,Microsoft::WRL::Details::InterfaceList<IWeakReferenceSource,Microsoft::WRL::Details::InterfaceList<SystemSettings::DataModel::ISettingItemTelemetry,Microsoft::WRL::Details::InterfaceList<Microsoft::WRL::FtmBase,Microsoft::WRL::Details::Nil>>>,1,0>'};
+  *((_QWORD *)this + 2) = &SystemSettings::DataModel::CInternetSharingStatus::`vftable'{for `SystemSettings::DataModel::ISettingItemTelemetry'};
+  *((_QWORD *)this + 3) = &SystemSettings::DataModel::CBatterySaverBackgroundPageLink::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,Microsoft::WRL::Details::InterfaceList<Microsoft::WRL::FtmBase,Microsoft::WRL::Details::Nil>,1,1>'};
+  *((_QWORD *)this + 23) = &SystemSettings::DataModel::COptionalFeaturesHistoryEmpty::`vftable';
+  Value = (int *)TlsGetValue(v2);
+  v9 = -1;
+  p_TlsValue = Value;
+  if ( !Value )
+  {
+    TlsValue = 0;
+    p_TlsValue = &TlsValue;
+    v9 = __g_tracingTlsSlot;
+    TlsSetValue(__g_tracingTlsSlot, &TlsValue);
+  }
+  ++*p_TlsValue;
+  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && *((char *)WPP_GLOBAL_Control + 28) < 0 )
+  {
+    v5 = 5 * *p_TlsValue;
+    if ( v5 > 0x1E1 )
+      WPP_SF_sq(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x6Du,
+        &WPP_5fc7ca5be29ef0d1e160ae7b5550feb8_Traceguids,
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                ",
+        this);
+    else
+      WPP_SF_sq(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x6Du,
+        &WPP_5fc7ca5be29ef0d1e160ae7b5550feb8_Traceguids,
+        &asc_1802FD560[479LL - v5],
+        this);
+  }
+  if ( SystemSettings::DataModel::COptionalFeaturesStateSingleton::GetCurrent() )
+  {
+    Current = SystemSettings::DataModel::COptionalFeaturesStateSingleton::GetCurrent();
+    SystemSettings::DataModel::CSingletonHelper<SystemSettings::NotificationsDataModel::TrayScaInfo *>::Register((char *)Current + 40);
+  }
+  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && *((char *)WPP_GLOBAL_Control + 28) < 0 )
+  {
+    v7 = 5 * *p_TlsValue;
+    if ( v7 > 0x1E1 )
+      WPP_SF_sq(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x6Eu,
+        &WPP_5fc7ca5be29ef0d1e160ae7b5550feb8_Traceguids,
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                ",
+        this);
+    else
+      WPP_SF_sq(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x6Eu,
+        &WPP_5fc7ca5be29ef0d1e160ae7b5550feb8_Traceguids,
+        &asc_1802FD560[479LL - v7],
+        this);
+  }
+  --*p_TlsValue;
+  TracingInternal::AutoTlsPtr<TracingInternal::TracingContext>::~AutoTlsPtr<TracingInternal::TracingContext>(&v9);
+  return this;
+}

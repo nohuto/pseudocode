@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?Initialize@CDrawProgressBase@@UEAAJPEAUIUnknown@@W4tagPROPDESC_CONTROL_TYPE@@@Z @ 0x1802933D0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie @ 0x180108740 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1801122D0 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CDrawProgressBase::Initialize(
+        __int64 a1,
+        __int64 (__fastcall ***a2)(_QWORD, GUID *, __int64 *),
+        int a3)
+{
+  void *v5; // rcx
+  signed int v7; // ebx
+  __int64 v9; // [rsp+20h] [rbp-28h] BYREF
+
+  v5 = *(void **)(a1 + 48);
+  if ( v5 )
+    CloseThemeData(v5);
+  *(_QWORD *)(a1 + 48) = OpenThemeData(0LL, L"PROGRESS");
+  v7 = a3 != 0 ? 0x80004001 : 0;
+  if ( !a3 )
+  {
+    v7 = (**a2)(a2, &GUID_6f79d558_3e96_4549_a1d1_7d75d2288814, &v9);
+    if ( v7 >= 0 )
+    {
+      v7 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v9 + 24LL))(v9, a1 + 12);
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 16LL))(v9);
+    }
+  }
+  return (unsigned int)v7;
+}

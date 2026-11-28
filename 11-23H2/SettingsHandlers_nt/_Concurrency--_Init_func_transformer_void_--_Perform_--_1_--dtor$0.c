@@ -1,0 +1,12 @@
+/*
+ * XREFs of _Concurrency::_Init_func_transformer_void_::_Perform_::_1_::dtor$0 @ 0x180269036
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 Concurrency::_Init_func_transformer_void_::_Perform_::_1_::dtor_0()
+{
+  return std::_Func_class<void,>::~_Func_class<void,>();
+}

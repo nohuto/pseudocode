@@ -1,0 +1,88 @@
+/*
+ * XREFs of sub_1C0023240 @ 0x1C0023240
+ * Callers:
+ *     sub_1C00017D0 @ 0x1C00017D0 (sub_1C00017D0.c)
+ *     sub_1C00029FC @ 0x1C00029FC (sub_1C00029FC.c)
+ *     sub_1C0002F20 @ 0x1C0002F20 (sub_1C0002F20.c)
+ *     sub_1C0005C88 @ 0x1C0005C88 (sub_1C0005C88.c)
+ *     sub_1C0005F8C @ 0x1C0005F8C (sub_1C0005F8C.c)
+ *     sub_1C000619C @ 0x1C000619C (sub_1C000619C.c)
+ *     sub_1C0006224 @ 0x1C0006224 (sub_1C0006224.c)
+ *     sub_1C0006528 @ 0x1C0006528 (sub_1C0006528.c)
+ *     sub_1C00081AC @ 0x1C00081AC (sub_1C00081AC.c)
+ *     sub_1C000864C @ 0x1C000864C (sub_1C000864C.c)
+ *     sub_1C00089F8 @ 0x1C00089F8 (sub_1C00089F8.c)
+ *     sub_1C0009220 @ 0x1C0009220 (sub_1C0009220.c)
+ *     sub_1C0009E2C @ 0x1C0009E2C (sub_1C0009E2C.c)
+ *     sub_1C000B3D0 @ 0x1C000B3D0 (sub_1C000B3D0.c)
+ *     sub_1C000C510 @ 0x1C000C510 (sub_1C000C510.c)
+ *     sub_1C000CBE0 @ 0x1C000CBE0 (sub_1C000CBE0.c)
+ *     sub_1C000CE40 @ 0x1C000CE40 (sub_1C000CE40.c)
+ *     sub_1C000D7C0 @ 0x1C000D7C0 (sub_1C000D7C0.c)
+ *     sub_1C000DD70 @ 0x1C000DD70 (sub_1C000DD70.c)
+ *     sub_1C000E530 @ 0x1C000E530 (sub_1C000E530.c)
+ *     sub_1C00102F0 @ 0x1C00102F0 (sub_1C00102F0.c)
+ *     sub_1C0011020 @ 0x1C0011020 (sub_1C0011020.c)
+ *     sub_1C00115A0 @ 0x1C00115A0 (sub_1C00115A0.c)
+ *     sub_1C00125A0 @ 0x1C00125A0 (sub_1C00125A0.c)
+ *     sub_1C0014DB0 @ 0x1C0014DB0 (sub_1C0014DB0.c)
+ *     sub_1C0015760 @ 0x1C0015760 (sub_1C0015760.c)
+ *     sub_1C0015B60 @ 0x1C0015B60 (sub_1C0015B60.c)
+ *     CsqInsertIrp @ 0x1C0015D90 (CsqInsertIrp.c)
+ *     sub_1C00178B0 @ 0x1C00178B0 (sub_1C00178B0.c)
+ *     sub_1C0017B90 @ 0x1C0017B90 (sub_1C0017B90.c)
+ *     sub_1C00189A0 @ 0x1C00189A0 (sub_1C00189A0.c)
+ *     sub_1C0018DDC @ 0x1C0018DDC (sub_1C0018DDC.c)
+ *     sub_1C001ACE0 @ 0x1C001ACE0 (sub_1C001ACE0.c)
+ *     sub_1C001B054 @ 0x1C001B054 (sub_1C001B054.c)
+ *     sub_1C001B8D4 @ 0x1C001B8D4 (sub_1C001B8D4.c)
+ *     sub_1C001BCE4 @ 0x1C001BCE4 (sub_1C001BCE4.c)
+ *     sub_1C001CBD4 @ 0x1C001CBD4 (sub_1C001CBD4.c)
+ *     sub_1C001D608 @ 0x1C001D608 (sub_1C001D608.c)
+ *     sub_1C001DB08 @ 0x1C001DB08 (sub_1C001DB08.c)
+ *     sub_1C001E870 @ 0x1C001E870 (sub_1C001E870.c)
+ *     sub_1C001ED00 @ 0x1C001ED00 (sub_1C001ED00.c)
+ *     sub_1C001FBC0 @ 0x1C001FBC0 (sub_1C001FBC0.c)
+ *     sub_1C0020B5C @ 0x1C0020B5C (sub_1C0020B5C.c)
+ *     sub_1C002328C @ 0x1C002328C (sub_1C002328C.c)
+ *     sub_1C003392C @ 0x1C003392C (sub_1C003392C.c)
+ *     sub_1C0033BC4 @ 0x1C0033BC4 (sub_1C0033BC4.c)
+ *     sub_1C00341D0 @ 0x1C00341D0 (sub_1C00341D0.c)
+ *     sub_1C0035438 @ 0x1C0035438 (sub_1C0035438.c)
+ *     sub_1C003556C @ 0x1C003556C (sub_1C003556C.c)
+ *     sub_1C00357CC @ 0x1C00357CC (sub_1C00357CC.c)
+ *     sub_1C0035BE0 @ 0x1C0035BE0 (sub_1C0035BE0.c)
+ *     sub_1C0039EB8 @ 0x1C0039EB8 (sub_1C0039EB8.c)
+ *     sub_1C003A01C @ 0x1C003A01C (sub_1C003A01C.c)
+ *     sub_1C003A140 @ 0x1C003A140 (sub_1C003A140.c)
+ *     sub_1C003D6F4 @ 0x1C003D6F4 (sub_1C003D6F4.c)
+ *     sub_1C003D7C0 @ 0x1C003D7C0 (sub_1C003D7C0.c)
+ *     sub_1C003D888 @ 0x1C003D888 (sub_1C003D888.c)
+ *     sub_1C003D964 @ 0x1C003D964 (sub_1C003D964.c)
+ *     sub_1C003DA1C @ 0x1C003DA1C (sub_1C003DA1C.c)
+ *     sub_1C003DB10 @ 0x1C003DB10 (sub_1C003DB10.c)
+ *     sub_1C003F028 @ 0x1C003F028 (sub_1C003F028.c)
+ *     sub_1C003F424 @ 0x1C003F424 (sub_1C003F424.c)
+ *     sub_1C003FEAC @ 0x1C003FEAC (sub_1C003FEAC.c)
+ *     sub_1C0040480 @ 0x1C0040480 (sub_1C0040480.c)
+ *     sub_1C00406D0 @ 0x1C00406D0 (sub_1C00406D0.c)
+ *     sub_1C0041828 @ 0x1C0041828 (sub_1C0041828.c)
+ *     sub_1C0051008 @ 0x1C0051008 (sub_1C0051008.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall sub_1C0023240(uintptr_t a1)
+{
+  __int64 v1; // rcx
+
+  if ( a1 != _security_cookie )
+LABEL_4:
+    _report_gsfailure(a1);
+  v1 = __ROL8__(a1, 16);
+  if ( (_WORD)v1 )
+  {
+    a1 = __ROR8__(v1, 16);
+    goto LABEL_4;
+  }
+}

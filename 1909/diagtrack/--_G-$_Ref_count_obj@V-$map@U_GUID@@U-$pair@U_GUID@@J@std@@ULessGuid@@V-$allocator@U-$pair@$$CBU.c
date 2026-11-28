@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??_G?$_Ref_count_obj@V?$map@U_GUID@@U?$pair@U_GUID@@J@std@@ULessGuid@@V?$allocator@U?$pair@$$CBU_GUID@@U?$pair@U_GUID@@J@std@@@std@@@3@@std@@@std@@UEAAPEAXI@Z @ 0x1800D43D0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAX_K@Z @ 0x18000BEDC (--3@YAXPEAX_K@Z.c)
+ */
+
+void *__fastcall std::_Ref_count_obj<std::map<_GUID,std::pair<_GUID,long>,LessGuid,std::allocator<std::pair<_GUID const,std::pair<_GUID,long>>>>>::`scalar deleting destructor'(
+        void *a1,
+        char a2)
+{
+  if ( (a2 & 1) != 0 )
+    operator delete(a1);
+  return a1;
+}

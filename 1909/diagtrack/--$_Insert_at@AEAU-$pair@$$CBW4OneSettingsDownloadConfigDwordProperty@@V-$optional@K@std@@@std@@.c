@@ -1,0 +1,122 @@
+/*
+ * XREFs of ??$_Insert_at@AEAU?$pair@$$CBW4OneSettingsDownloadConfigDwordProperty@@V?$optional@K@std@@@std@@PEAU?$_Tree_node@U?$pair@$$CBW4OneSettingsDownloadConfigDwordProperty@@V?$optional@K@std@@@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@W4OneSettingsDownloadConfigDwordProperty@@V?$optional@K@std@@U?$less@W4OneSettingsDownloadConfigDwordProperty@@@3@V?$allocator@U?$pair@$$CBW4OneSettingsDownloadConfigDwordProperty@@V?$optional@K@std@@@std@@@3@$0A@@std@@@std@@IEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBW4OneSettingsDownloadConfigDwordProperty@@V?$optional@K@std@@@std@@@std@@@std@@@1@_NPEAU?$_Tree_node@U?$pair@$$CBW4OneSettingsDownloadConfigDwordProperty@@V?$optional@K@std@@@std@@PEAX@1@AEAU?$pair@$$CBW4OneSettingsDownloadConfigDwordProperty@@V?$optional@K@std@@@1@1@Z @ 0x18001F0E8
+ * Callers:
+ *     ??$_Insert_hint@AEAU?$pair@$$CBW4OneSettingsDownloadConfigBoolProperty@@V?$optional@_N@std@@@std@@PEAU?$_Tree_node@U?$pair@$$CBW4OneSettingsDownloadConfigBoolProperty@@V?$optional@_N@std@@@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@W4OneSettingsDownloadConfigBoolProperty@@V?$optional@_N@std@@U?$less@W4OneSettingsDownloadConfigBoolProperty@@@3@V?$allocator@U?$pair@$$CBW4OneSettingsDownloadConfigBoolProperty@@V?$optional@_N@std@@@std@@@3@$0A@@std@@@std@@IEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBW4OneSettingsDownloadConfigBoolProperty@@V?$optional@_N@std@@@std@@@std@@@std@@@1@V?$_Tree_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBW4OneSettingsDownloadConfigBoolProperty@@V?$optional@_N@std@@@std@@@std@@@std@@@1@AEAU?$pair@$$CBW4OneSettingsDownloadConfigBoolProperty@@V?$optional@_N@std@@@1@PEAU?$_Tree_node@U?$pair@$$CBW4OneSettingsDownloadConfigBoolProperty@@V?$optional@_N@std@@@std@@PEAX@1@@Z @ 0x18001F3C0 (--$_Insert_hint@AEAU-$pair@$$CBW4OneSettingsDownloadConfigBoolProperty@@V-$optional@_N@std@@@std.c)
+ *     ??$_Insert_nohint@AEAU?$pair@$$CBW4OneSettingsDownloadConfigDwordProperty@@V?$optional@K@std@@@std@@PEAU?$_Tree_node@U?$pair@$$CBW4OneSettingsDownloadConfigDwordProperty@@V?$optional@K@std@@@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@W4OneSettingsDownloadConfigDwordProperty@@V?$optional@K@std@@U?$less@W4OneSettingsDownloadConfigDwordProperty@@@3@V?$allocator@U?$pair@$$CBW4OneSettingsDownloadConfigDwordProperty@@V?$optional@K@std@@@std@@@3@$0A@@std@@@std@@IEAA?AU?$pair@V?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBW4OneSettingsDownloadConfigDwordProperty@@V?$optional@K@std@@@std@@@std@@@std@@@std@@_N@1@_NAEAU?$pair@$$CBW4OneSettingsDownloadConfigDwordProperty@@V?$optional@K@std@@@1@PEAU?$_Tree_node@U?$pair@$$CBW4OneSettingsDownloadConfigDwordProperty@@V?$optional@K@std@@@std@@PEAX@1@@Z @ 0x18001F828 (--$_Insert_nohint@AEAU-$pair@$$CBW4OneSettingsDownloadConfigDwordProperty@@V-$optional@K@std@@@s.c)
+ * Callees:
+ *     ?_Freenode0@?$_Tree_comp_alloc@V?$_Tmap_traits@W4OneSettingsDownloadConfigBoolProperty@@V?$optional@_N@std@@U?$less@W4OneSettingsDownloadConfigBoolProperty@@@3@V?$allocator@U?$pair@$$CBW4OneSettingsDownloadConfigBoolProperty@@V?$optional@_N@std@@@std@@@3@$0A@@std@@@std@@QEAAXPEAU?$_Tree_node@U?$pair@$$CBW4OneSettingsDownloadConfigBoolProperty@@V?$optional@_N@std@@@std@@PEAX@2@@Z @ 0x1800211A8 (-_Freenode0@-$_Tree_comp_alloc@V-$_Tmap_traits@W4OneSettingsDownloadConfigBoolProperty@@V-$optio.c)
+ *     ?_Lrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBU?$pair@VDataModelType@Diagnostics@Microsoft@@_K@std@@J@std@@@std@@@std@@QEAAXPEAU?$_Tree_node@U?$pair@$$CBU?$pair@VDataModelType@Diagnostics@Microsoft@@_K@std@@J@std@@PEAX@2@@Z @ 0x180021534 (-_Lrotate@-$_Tree_val@U-$_Tree_simple_types@U-$pair@$$CBU-$pair@VDataModelType@Diagnostics@Micro.c)
+ *     ?_Rrotate@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CB_KV?$vector@UMatchedTrigger@Diagnostics@Microsoft@@V?$allocator@UMatchedTrigger@Diagnostics@Microsoft@@@std@@@std@@@std@@@std@@@std@@QEAAXPEAU?$_Tree_node@U?$pair@$$CB_KV?$vector@UMatchedTrigger@Diagnostics@Microsoft@@V?$allocator@UMatchedTrigger@Diagnostics@Microsoft@@@std@@@std@@@std@@PEAX@2@@Z @ 0x1800215A8 (-_Rrotate@-$_Tree_val@U-$_Tree_simple_types@U-$pair@$$CB_KV-$vector@UMatchedTrigger@Diagnostics@.c)
+ */
+
+__int64 *__fastcall std::_Tree<std::_Tmap_traits<enum OneSettingsDownloadConfigDwordProperty,std::optional<unsigned long>,std::less<enum OneSettingsDownloadConfigDwordProperty>,std::allocator<std::pair<enum OneSettingsDownloadConfigDwordProperty const,std::optional<unsigned long>>>,0>>::_Insert_at<std::pair<enum OneSettingsDownloadConfigDwordProperty const,std::optional<unsigned long>> &,std::_Tree_node<std::pair<enum OneSettingsDownloadConfigDwordProperty const,std::optional<unsigned long>>,void *> *>(
+        __int64 *a1,
+        __int64 *a2,
+        __int64 a3,
+        _QWORD *a4,
+        int a5,
+        __int64 a6)
+{
+  unsigned __int64 v6; // rax
+  __int64 *v7; // r11
+  __int64 v9; // r10
+  __int64 v10; // rax
+  __int64 v11; // rax
+  __int64 v12; // r9
+  __int64 v13; // rax
+  __int64 *v14; // rdx
+  __int64 v15; // rcx
+  __int64 v16; // rax
+  __int64 v17; // rcx
+  __int64 *result; // rax
+
+  v6 = a1[1];
+  v7 = a1;
+  if ( v6 >= 0x666666666666665LL )
+  {
+    std::_Tree_comp_alloc<std::_Tmap_traits<enum OneSettingsDownloadConfigBoolProperty,std::optional<bool>,std::less<enum OneSettingsDownloadConfigBoolProperty>,std::allocator<std::pair<enum OneSettingsDownloadConfigBoolProperty const,std::optional<bool>>>,0>>::_Freenode0(
+      0x666666666666665LL,
+      a6);
+    std::_Xlength_error("map/set<T> too long");
+  }
+  v9 = a6;
+  a1[1] = v6 + 1;
+  *(_QWORD *)(a6 + 8) = a4;
+  if ( a4 == (_QWORD *)*a1 )
+  {
+    *(_QWORD *)(*a1 + 8) = a6;
+    *(_QWORD *)*a1 = a6;
+    v10 = *a1;
+LABEL_9:
+    *(_QWORD *)(v10 + 16) = a6;
+    goto LABEL_10;
+  }
+  if ( (_BYTE)a3 )
+  {
+    *a4 = a6;
+    if ( a4 == *(_QWORD **)*a1 )
+      *(_QWORD *)*a1 = a6;
+    goto LABEL_10;
+  }
+  a4[2] = a6;
+  v10 = *a1;
+  if ( a4 == *(_QWORD **)(*a1 + 16) )
+    goto LABEL_9;
+LABEL_10:
+  v11 = *(_QWORD *)(a6 + 8);
+  v12 = a6;
+  while ( !*(_BYTE *)(v11 + 24) )
+  {
+    v13 = *(_QWORD *)(v12 + 8);
+    v14 = *(__int64 **)(v13 + 8);
+    v15 = *v14;
+    if ( v13 == *v14 )
+    {
+      v15 = v14[2];
+      if ( !*(_BYTE *)(v15 + 24) )
+        goto LABEL_17;
+      if ( v12 == *(_QWORD *)(v13 + 16) )
+        std::_Tree_val<std::_Tree_simple_types<std::pair<std::pair<Microsoft::Diagnostics::DataModelType,unsigned __int64> const,long>>>::_Lrotate(
+          v7,
+          *(_QWORD *)(v12 + 8));
+      *(_BYTE *)(*(_QWORD *)(v12 + 8) + 24LL) = 1;
+      *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(v12 + 8) + 8LL) + 24LL) = 0;
+      std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const,std::vector<Microsoft::Diagnostics::MatchedTrigger>>>>::_Rrotate(
+        v7,
+        *(_QWORD *)(*(_QWORD *)(v12 + 8) + 8LL),
+        a3,
+        v12);
+    }
+    else
+    {
+      if ( !*(_BYTE *)(v15 + 24) )
+      {
+LABEL_17:
+        *(_BYTE *)(v13 + 24) = 1;
+        *(_BYTE *)(v15 + 24) = 1;
+        *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(v12 + 8) + 8LL) + 24LL) = 0;
+        v12 = *(_QWORD *)(*(_QWORD *)(v12 + 8) + 8LL);
+        goto LABEL_21;
+      }
+      if ( v12 == *(_QWORD *)v13 )
+        std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const,std::vector<Microsoft::Diagnostics::MatchedTrigger>>>>::_Rrotate(
+          v7,
+          *(_QWORD *)(v12 + 8),
+          a3,
+          *(_QWORD *)(v12 + 8));
+      *(_BYTE *)(*(_QWORD *)(v12 + 8) + 24LL) = 1;
+      *(_BYTE *)(*(_QWORD *)(*(_QWORD *)(v12 + 8) + 8LL) + 24LL) = 0;
+      std::_Tree_val<std::_Tree_simple_types<std::pair<std::pair<Microsoft::Diagnostics::DataModelType,unsigned __int64> const,long>>>::_Lrotate(
+        v7,
+        *(_QWORD *)(*(_QWORD *)(v12 + 8) + 8LL));
+    }
+LABEL_21:
+    v11 = *(_QWORD *)(v12 + 8);
+  }
+  v16 = *v7;
+  *a2 = v9;
+  v17 = *(_QWORD *)(v16 + 8);
+  result = a2;
+  *(_BYTE *)(v17 + 24) = 1;
+  return result;
+}

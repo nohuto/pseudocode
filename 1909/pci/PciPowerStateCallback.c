@@ -1,0 +1,13 @@
+/*
+ * XREFs of PciPowerStateCallback @ 0x1C0050D80
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall PciPowerStateCallback(PVOID CallbackContext, PVOID Argument1, PVOID Argument2)
+{
+  if ( Argument1 == (PVOID)3 )
+    LOBYTE(WPP_MAIN_CB.Queue.Wcb.DeviceObject) = Argument2 == 0LL;
+}

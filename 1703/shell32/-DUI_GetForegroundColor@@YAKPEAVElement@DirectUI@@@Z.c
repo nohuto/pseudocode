@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?DUI_GetForegroundColor@@YAKPEAVElement@DirectUI@@@Z @ 0x18047280C
+ * Callers:
+ *     ?_InitFont@CDisplayElement@@IEAAXPEAUHDC__@@PEAPEAUHFONT__@@PEAPEAVFontCache@DirectUI@@@Z @ 0x18039D950 (-_InitFont@CDisplayElement@@IEAAXPEAUHDC__@@PEAPEAUHFONT__@@PEAPEAVFontCache@DirectUI@@@Z.c)
+ *     ?CreateHWND@CEditElement@@MEAAPEAUHWND__@@PEAU2@@Z @ 0x18039DCD0 (-CreateHWND@CEditElement@@MEAAPEAUHWND__@@PEAU2@@Z.c)
+ *     ?OnPropertyChanged@CEditElement@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x18039E190 (-OnPropertyChanged@CEditElement@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ * Callees:
+ *     ?Release@CValuePtr@@QEAAXXZ @ 0x1800C2A54 (-Release@CValuePtr@@QEAAXXZ.c)
+ *     ?GetColorFromValue@@YAKPEAVValue@DirectUI@@@Z @ 0x1800C594C (-GetColorFromValue@@YAKPEAVValue@DirectUI@@@Z.c)
+ */
+
+__int64 __fastcall DUI_GetForegroundColor(struct DirectUI::Element *a1)
+{
+  struct DirectUI::Value *Value; // rax
+  DirectUI::Value *v2; // rbx
+  DirectUI::Value *v4; // [rsp+38h] [rbp+10h] BYREF
+
+  Value = DirectUI::Element::GetValue(
+            a1,
+            (const struct DirectUI::PropertyInfo *(*)(void))DirectUI::Element::ForegroundProp,
+            2,
+            0LL);
+  v4 = 0LL;
+  v2 = Value;
+  CValuePtr::Release(&v4);
+  v4 = v2;
+  LODWORD(v2) = GetColorFromValue(v2);
+  CValuePtr::Release(&v4);
+  return (unsigned int)v2;
+}

@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?Clone@CConnectionPointEnum@@UEAAJPEAPEAUIEnumConnections@@@Z @ 0x180517070
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0CConnectionPointEnum@@QEAA@PEAVCConnectionPoint@@H@Z @ 0x180118624 (--0CConnectionPointEnum@@QEAA@PEAVCConnectionPoint@@H@Z.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x18016637C (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ */
+
+__int64 __fastcall CConnectionPointEnum::Clone(CConnectionPointEnum *this, struct IEnumConnections **a2)
+{
+  CConnectionPointEnum *v4; // rcx
+  CConnectionPointEnum *v5; // rax
+
+  v4 = (CConnectionPointEnum *)operator new((DirectUI *)0x20, (const struct std::nothrow_t *)&std::nothrow);
+  v5 = 0LL;
+  if ( v4 )
+    v5 = CConnectionPointEnum::CConnectionPointEnum(v4, *((struct CConnectionPoint **)this + 2), *((_DWORD *)this + 6));
+  *a2 = (struct IEnumConnections *)v5;
+  return v5 == 0LL ? 0x8007000E : 0;
+}

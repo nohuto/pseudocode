@@ -1,0 +1,12 @@
+/*
+ * XREFs of IPSecIsSaOnInboundTrafficHash @ 0x1C023D214
+ * Callers:
+ *     IPSecRemoveInboundSaFromTrafficIndex @ 0x1C0184C0C (IPSecRemoveInboundSaFromTrafficIndex.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall IPSecIsSaOnInboundTrafficHash(__int64 a1)
+{
+  return *(_DWORD *)(a1 + 112) & 2;
+}

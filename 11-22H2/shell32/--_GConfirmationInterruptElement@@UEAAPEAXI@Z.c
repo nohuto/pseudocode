@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??_GConfirmationInterruptElement@@UEAAPEAXI@Z @ 0x1803F5210
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$CComPtr@UIUICommandWithBackgroundColor@@@ATL@@QEAA@XZ @ 0x1800066A0 (--1-$CComPtr@UIUICommandWithBackgroundColor@@@ATL@@QEAA@XZ.c)
+ *     ??3@YAXPEAX_K@Z @ 0x1800EF184 (--3@YAXPEAX_K@Z.c)
+ */
+
+ConfirmationInterruptElement *__fastcall ConfirmationInterruptElement::`scalar deleting destructor'(
+        ConfirmationInterruptElement *this,
+        char a2)
+{
+  ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>((__int64 *)this + 25);
+  DirectUI::Element::~Element(this);
+  if ( (a2 & 1) != 0 )
+    operator delete(this);
+  return this;
+}

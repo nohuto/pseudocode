@@ -1,0 +1,14 @@
+/*
+ * XREFs of RpcStringFreeW @ 0x1801103D0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+RPC_STATUS __stdcall RpcStringFreeW(RPC_WSTR *String)
+{
+  if ( String )
+    MEMORY[0] = 0LL;
+  return 87;
+}

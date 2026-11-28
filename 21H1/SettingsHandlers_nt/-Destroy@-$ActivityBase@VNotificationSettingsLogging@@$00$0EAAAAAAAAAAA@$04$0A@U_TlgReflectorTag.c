@@ -1,0 +1,76 @@
+/*
+ * XREFs of ?Destroy@?$ActivityBase@VNotificationSettingsLogging@@$00$0EAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@IEAAXXZ @ 0x1800BBB74
+ * Callers:
+ *     ?SetTrayItemToggleValue@CTraySettingsSingleton@NotificationsDataModel@SystemSettings@@QEAAJPEAVCTrayAppInfo@23@_N@Z @ 0x1800B6E50 (-SetTrayItemToggleValue@CTraySettingsSingleton@NotificationsDataModel@SystemSettings@@QEAAJPEAVC.c)
+ *     ??1SysTrayIconToggle@NotificationSettingsDesktopTelemetry@NotificationsDataModel@SystemSettings@@QEAA@XZ @ 0x1800BBC88 (--1SysTrayIconToggle@NotificationSettingsDesktopTelemetry@NotificationsDataModel@SystemSettings@.c)
+ *     ?SetSystemItemToggleValue@SystemSettingsSingleton@NotificationsDataModel@SystemSettings@@QEAAJPEAVTrayScaInfo@23@_N@Z @ 0x1800BC264 (-SetSystemItemToggleValue@SystemSettingsSingleton@NotificationsDataModel@SystemSettings@@QEAAJPE.c)
+ *     ??1SystemIconToggle@NotificationSettingsDesktopTelemetry@NotificationsDataModel@SystemSettings@@QEAA@XZ @ 0x1800BF528 (--1SystemIconToggle@NotificationSettingsDesktopTelemetry@NotificationsDataModel@SystemSettings@@.c)
+ * Callees:
+ *     ?WilFailFast@details@wil@@YAXAEBUFailureInfo@2@@Z @ 0x18000DF28 (-WilFailFast@details@wil@@YAXAEBUFailureInfo@2@@Z.c)
+ *     ?LockExclusive@?$ActivityBase@VLanguageComponentsInstallerTelemetryProvider@@$0A@$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@AEAA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@2@XZ @ 0x1800BB998 (-LockExclusive@-$ActivityBase@VLanguageComponentsInstallerTelemetryProvider@@$0A@$0A@$04$0A@U_Tl.c)
+ *     ??1?$ActivityData@VNotificationSettingsLogging@@U_TlgReflectorTag_Param0IsProviderType@@@?$ActivityBase@VNotificationSettingsLogging@@$00$0EAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA@XZ @ 0x1800BBAB8 (--1-$ActivityData@VNotificationSettingsLogging@@U_TlgReflectorTag_Param0IsProviderType@@@-$Activ.c)
+ *     memset_0 @ 0x1802395FD (memset_0.c)
+ *     _guard_dispatch_icall_nop @ 0x18023A190 (_guard_dispatch_icall_nop.c)
+ */
+
+void __fastcall wil::ActivityBase<NotificationSettingsLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::Destroy(
+        _QWORD *a1)
+{
+  char v2; // si
+  volatile signed __int32 *v3; // rcx
+  void *v4; // rdi
+  _DWORD *v5; // rcx
+  int v6; // eax
+  int v7; // edx
+  const struct wil::FailureInfo *v8; // rdx
+  _BYTE v9[144]; // [rsp+20h] [rbp-98h] BYREF
+  PSRWLOCK SRWLock; // [rsp+C0h] [rbp+8h] BYREF
+
+  v2 = 1;
+  if ( !a1[38] )
+    goto LABEL_12;
+  wil::ActivityBase<LanguageComponentsInstallerTelemetryProvider,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::LockExclusive(
+    (__int64)a1,
+    &SRWLock);
+  v3 = (volatile signed __int32 *)a1[38];
+  if ( !v3 || *v3 != 1 )
+  {
+    v2 = 0;
+    if ( v3 )
+    {
+      if ( _InterlockedExchangeAdd(v3, 0xFFFFFFFF) == 1 )
+      {
+        v4 = (void *)a1[38];
+        if ( v4 )
+        {
+          wil::ActivityBase<NotificationSettingsLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityData<NotificationSettingsLogging,_TlgReflectorTag_Param0IsProviderType>::~ActivityData<NotificationSettingsLogging,_TlgReflectorTag_Param0IsProviderType>((__int64)v4 + 8);
+          operator delete(v4);
+        }
+      }
+      a1[38] = 0LL;
+    }
+  }
+  if ( SRWLock )
+    ReleaseSRWLockExclusive(SRWLock);
+  if ( v2 )
+  {
+LABEL_12:
+    v5 = (_DWORD *)a1[6];
+    if ( *v5 == 1 )
+    {
+      v6 = -2147024322;
+      v7 = v5[18];
+      if ( (int)v5[21] < 0 )
+        v6 = v5[21];
+      if ( v7 < 1 )
+      {
+        memset_0(v9, 0, sizeof(v9));
+        wil::details::WilFailFast((wil::details *)v9, v8);
+      }
+      if ( (int)v5[19] >= 0 )
+        v5[19] = v6;
+      v5[18] = v7 - 1;
+      (*(void (__fastcall **)(_QWORD *))(*a1 + 8LL))(a1);
+    }
+  }
+}

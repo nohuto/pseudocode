@@ -1,0 +1,78 @@
+/*
+ * XREFs of _Microsoft::Diagnostics::SqliteEventStore::SqliteEventStore_::_1_::catch$10 @ 0x1802AC97A
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?ResetDatabase@SqliteEventStore@Diagnostics@Microsoft@@UEAAXJ_N@Z @ 0x180013230 (-ResetDatabase@SqliteEventStore@Diagnostics@Microsoft@@UEAAXJ_N@Z.c)
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18002F43C (-_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ??$AddField@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@AsimovSyntheticEvent@Diagnostics@Microsoft@@QEAAXAEAUObjectIterator@012@V?$basic_string_view@_WU?$char_traits@_W@std@@@std@@AEBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@5@@Z @ 0x1800427F0 (--$AddField@V-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@@AsimovSyntheticEve.c)
+ *     ??$AddField@J@AsimovSyntheticEvent@Diagnostics@Microsoft@@QEAAXAEAUObjectIterator@012@V?$basic_string_view@_WU?$char_traits@_W@std@@@std@@AEBJ@Z @ 0x1800CA338 (--$AddField@J@AsimovSyntheticEvent@Diagnostics@Microsoft@@QEAAXAEAUObjectIterator@012@V-$basic_s.c)
+ *     ??0AsimovSyntheticEvent@Diagnostics@Microsoft@@QEAA@V?$basic_string_view@_WU?$char_traits@_W@std@@@std@@UPrivacyDataType@@_KVTriggerPersistence@12@VTriggerLatency@12@_N@Z @ 0x1800CB448 (--0AsimovSyntheticEvent@Diagnostics@Microsoft@@QEAA@V-$basic_string_view@_WU-$char_traits@_W@std.c)
+ *     ?PersistSyntheticEvent@AsimovEventSerializer@Diagnostics@Microsoft@@SAJAEAVAsimovSyntheticEvent@23@V?$bitset@$01@std@@@Z @ 0x1800CB8B8 (-PersistSyntheticEvent@AsimovEventSerializer@Diagnostics@Microsoft@@SAJAEAVAsimovSyntheticEvent@.c)
+ *     ??$MakeEnumSet@VPersistSyntheticOptions@Diagnostics@Microsoft@@@Enum@Utils@Diagnostics@Microsoft@@SA?AV?$bitset@$01@std@@V?$initializer_list@VPersistSyntheticOptions@Diagnostics@Microsoft@@@5@@Z @ 0x1801417A4 (--$MakeEnumSet@VPersistSyntheticOptions@Diagnostics@Microsoft@@@Enum@Utils@Diagnostics@Microsoft.c)
+ *     ??1AsimovSyntheticEvent@Diagnostics@Microsoft@@UEAA@XZ @ 0x1801424FC (--1AsimovSyntheticEvent@Diagnostics@Microsoft@@UEAA@XZ.c)
+ *     ?ResultFromCaughtException@wil@@YAJXZ @ 0x180175358 (-ResultFromCaughtException@wil@@YAJXZ.c)
+ */
+
+__int64 __fastcall Microsoft::Diagnostics::SqliteEventStore::SqliteEventStore_::_1_::catch_10(wil *a1, __int64 a2)
+{
+  int v3; // edx
+  Microsoft::Diagnostics::SqliteEventStore *v4; // rbx
+  int *v5; // rax
+  int v6; // eax
+
+  v3 = wil::ResultFromCaughtException(a1);
+  *(_DWORD *)(a2 + 80) = v3;
+  if ( (int)(v3 + 0x80000000) < 0 || v3 == -2017123582 )
+  {
+    v4 = *(Microsoft::Diagnostics::SqliteEventStore **)(a2 + 88);
+  }
+  else
+  {
+    *(_QWORD *)(a2 + 64) = L"SqliteEventStore_StorageCreationFailed";
+    *(_QWORD *)(a2 + 72) = 38LL;
+    *(_OWORD *)(a2 + 64) = *(_OWORD *)(a2 + 64);
+    Microsoft::Diagnostics::AsimovSyntheticEvent::AsimovSyntheticEvent(
+      a2 + 112,
+      a2 + 64,
+      0x1000000LL,
+      0x800000000000LL,
+      1,
+      0,
+      0);
+    *(_QWORD *)(a2 + 64) = L"Path";
+    *(_QWORD *)(a2 + 72) = 4LL;
+    *(_OWORD *)(a2 + 64) = *(_OWORD *)(a2 + 64);
+    v4 = *(Microsoft::Diagnostics::SqliteEventStore **)(a2 + 88);
+    Microsoft::Diagnostics::AsimovSyntheticEvent::AddField<std::wstring>(
+      a2 + 112,
+      (_OWORD *)(a2 + 1096),
+      (__m128i *)(a2 + 64),
+      (_QWORD *)v4 + 14);
+    *(_QWORD *)(a2 + 64) = L"ErrorCode";
+    *(_QWORD *)(a2 + 72) = 9LL;
+    *(_OWORD *)(a2 + 64) = *(_OWORD *)(a2 + 64);
+    Microsoft::Diagnostics::AsimovSyntheticEvent::AddField<long>(
+      a2 + 112,
+      (_OWORD *)(a2 + 1096),
+      (__m128i *)(a2 + 64),
+      (char *)(a2 + 80));
+    *(_OWORD *)(a2 + 64) = 0LL;
+    v5 = Microsoft::Diagnostics::Utils::Enum::MakeEnumSet<Microsoft::Diagnostics::PersistSyntheticOptions>(
+           (_DWORD *)(a2 + 96),
+           a2 + 64);
+    v6 = Microsoft::Diagnostics::AsimovEventSerializer::PersistSyntheticEvent(
+           (Microsoft::Diagnostics::IAsimovEvent *)(a2 + 112),
+           *v5);
+    if ( v6 < 0 )
+      wil::details::in1diag3::_Log_Hr(
+        *(wil::details::in1diag3 **)(a2 + 1208),
+        (void *)0x40,
+        (__int64)"onecore\\base\\telemetry\\utc\\service\\asimov\\sqliteeventstore.cpp",
+        (const char *)(unsigned int)v6);
+    Microsoft::Diagnostics::AsimovSyntheticEvent::~AsimovSyntheticEvent((Microsoft::Diagnostics::AsimovSyntheticEvent *)(a2 + 112));
+    v3 = *(_DWORD *)(a2 + 80);
+  }
+  Microsoft::Diagnostics::SqliteEventStore::ResetDatabase(v4, v3, 0);
+  return 0LL;
+}

@@ -1,0 +1,21 @@
+/*
+ * XREFs of ??1CMtPtRemote@@EEAA@XZ @ 0x1805CC0FC
+ * Callers:
+ *     ??_ECMtPtRemote@@EEAAPEAXI@Z @ 0x1805CC1E0 (--_ECMtPtRemote@@EEAAPEAXI@Z.c)
+ * Callees:
+ *     ?Release@CShare@@QEAAKXZ @ 0x1805CC620 (-Release@CShare@@QEAAKXZ.c)
+ */
+
+void __fastcall CMtPtRemote::~CMtPtRemote(CMtPtRemote *this)
+{
+  CShare *v2; // rcx
+  __int64 v3; // rax
+
+  *(_QWORD *)this = &CMtPtRemote::`vftable';
+  v2 = (CShare *)*((_QWORD *)this + 72);
+  if ( v2 )
+    CShare::Release(v2);
+  v3 = Global_WindowsStorage_Untyped_MountPoint(v2);
+  --*(_DWORD *)(v3 + 1476);
+  *(_QWORD *)this = &CMountPoint::`vftable';
+}

@@ -1,0 +1,79 @@
+/*
+ * XREFs of ?_EnsureSubMenuHandler@CRegistryVerbsContextMenu@@AEAAJH@Z @ 0x180191C20
+ * Callers:
+ *     ?_InvokeCommandFromSubMenu@CRegistryVerbsContextMenu@@AEAAJPEAU_CMINVOKECOMMANDINFOEX@@@Z @ 0x180191CA0 (-_InvokeCommandFromSubMenu@CRegistryVerbsContextMenu@@AEAAJPEAU_CMINVOKECOMMANDINFOEX@@@Z.c)
+ *     ?_InitMenuPopup@CRegistryVerbsContextMenu@@AEAAJPEAUHMENU__@@@Z @ 0x1803410D4 (-_InitMenuPopup@CRegistryVerbsContextMenu@@AEAAJPEAUHMENU__@@@Z.c)
+ * Callees:
+ *     DSA_GetItemPtr @ 0x18005AF50 (DSA_GetItemPtr.c)
+ *     __security_check_cookie @ 0x1801A33D0 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1801B2170 (_guard_dispatch_icall_nop.c)
+ *     ?IShellExtInit_Initialize@@YAJPEAUIUnknown@@PEBU_ITEMIDLIST_ABSOLUTE@@PEAUIDataObject@@PEAUHKEY__@@@Z @ 0x1802822D8 (-IShellExtInit_Initialize@@YAJPEAUIUnknown@@PEBU_ITEMIDLIST_ABSOLUTE@@PEAUIDataObject@@PEAUHKEY_.c)
+ */
+
+__int64 __fastcall CRegistryVerbsContextMenu::_EnsureSubMenuHandler(CRegistryVerbsContextMenu *this, int a2)
+{
+  HRESULT v4; // edi
+  PVOID ItemPtr; // rax
+  __int64 v6; // rbp
+  _QWORD *v8; // rax
+  IUnknown *v9; // rbp
+  IUnknown **v10; // rax
+  IUnknown **v11; // rbx
+  IUnknown *punk; // [rsp+40h] [rbp-38h] BYREF
+  void *ppv; // [rsp+48h] [rbp-30h] BYREF
+
+  v4 = -2147467259;
+  if ( *((_QWORD *)g_pfn_DSA_GetItemPtr(*((HDSA *)this + 15), a2) + 22) )
+  {
+    return 0;
+  }
+  else
+  {
+    ItemPtr = g_pfn_DSA_GetItemPtr(*((HDSA *)this + 15), a2);
+    v6 = *((_QWORD *)ItemPtr + 20);
+    if ( v6 )
+    {
+      DeleteMenu(*((HMENU *)ItemPtr + 20), 0, 0x400u);
+      v4 = SHCoCreateInstance(
+             0LL,
+             &CLSID_EnumExplorerCommandOnMenu,
+             0LL,
+             &GUID_974fc285_a627_490d_a293_0f5e8ab987fe,
+             &ppv);
+      if ( v4 >= 0 )
+      {
+        v8 = g_pfn_DSA_GetItemPtr(*((HDSA *)this + 15), a2);
+        v4 = (*(__int64 (__fastcall **)(void *, _QWORD))(*(_QWORD *)ppv + 24LL))(ppv, v8[23]);
+        if ( v4 >= 0 )
+        {
+          v4 = (**(__int64 (__fastcall ***)(void *, GUID *, IUnknown **))ppv)(
+                 ppv,
+                 &GUID_000214e4_0000_0000_c000_000000000046,
+                 &punk);
+          if ( v4 >= 0 )
+          {
+            IUnknown_SetSite(punk, (IUnknown *)this + 3);
+            IShellExtInit_Initialize(punk, 0LL, *((struct IDataObject **)this + 11), *((HKEY *)this + 14));
+            g_pfn_DSA_GetItemPtr(*((HDSA *)this + 15), a2);
+            v4 = ((__int64 (__fastcall *)(IUnknown *, __int64, _QWORD))punk->lpVtbl[1].QueryInterface)(punk, v6, 0LL);
+            if ( v4 >= 0 )
+            {
+              v9 = punk;
+              v4 = 0;
+              v10 = (IUnknown **)g_pfn_DSA_GetItemPtr(*((HDSA *)this + 15), a2);
+              if ( v10 )
+              {
+                v11 = v10 + 22;
+                IUnknown_SetSite(v10[22], 0LL);
+                IUnknown_Set(v11, v9);
+              }
+            }
+            ((void (__fastcall *)(IUnknown *))punk->lpVtbl->Release)(punk);
+          }
+        }
+        (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);
+      }
+    }
+  }
+  return (unsigned int)v4;
+}

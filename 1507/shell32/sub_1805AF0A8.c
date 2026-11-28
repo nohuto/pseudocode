@@ -1,0 +1,84 @@
+/*
+ * XREFs of sub_1805AF0A8 @ 0x1805AF0A8
+ * Callers:
+ *     ??$EnumerateAllTiles@V_lambda_e8fe75e801190f5466239715b8b8f690_@@@OneCoreDataHelpers@@YAJPEAUITileInfoEnumerator@@V_lambda_e8fe75e801190f5466239715b8b8f690_@@@Z @ 0x1805AAA6C (--$EnumerateAllTiles@V_lambda_e8fe75e801190f5466239715b8b8f690_@@@OneCoreDataHelpers@@YAJPEAUITi.c)
+ * Callees:
+ *     ??1TDLTileInfoHelper@TileDataLayerItemWrappers@@QEAA@XZ @ 0x180007ECC (--1TDLTileInfoHelper@TileDataLayerItemWrappers@@QEAA@XZ.c)
+ *     ??0TDLTileInfoHelper@TileDataLayerItemWrappers@@QEAA@PEAUITileInfo@@@Z @ 0x180007F04 (--0TDLTileInfoHelper@TileDataLayerItemWrappers@@QEAA@PEAUITileInfo@@@Z.c)
+ *     ?GetAppUserModelId@TDLTileInfoHelper@TileDataLayerItemWrappers@@QEAAJPEAPEAG@Z @ 0x18004D018 (-GetAppUserModelId@TDLTileInfoHelper@TileDataLayerItemWrappers@@QEAAJPEAPEAG@Z.c)
+ *     ?InternalRelease@?$ComPtr@UIStartMenuAppItems2@@@WRL@Microsoft@@IEAAKXZ @ 0x18004DB28 (-InternalRelease@-$ComPtr@UIStartMenuAppItems2@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ?Return_HrPreRelease@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18008A354 (-Return_HrPreRelease@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ @ 0x18009DB8C (-_Free@-$NativeString@V-$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ.c)
+ *     ?SetProgressForApp@CStateChangeRegistryPackageChangeListener@@MEAAXPEBGI@Z @ 0x18010AAD0 (-SetProgressForApp@CStateChangeRegistryPackageChangeListener@@MEAAXPEBGI@Z.c)
+ *     __security_check_cookie @ 0x180156EB0 (__security_check_cookie.c)
+ *     ?RemoveTile@TDLViewInfoHelper@TileDataLayerItemWrappers@@QEAAJAEBU_GUID@@@Z @ 0x1805DF1B0 (-RemoveTile@TDLViewInfoHelper@TileDataLayerItemWrappers@@QEAAJAEBU_GUID@@@Z.c)
+ */
+
+__int64 __fastcall sub_1805AF0A8(__int64 a1, struct ITileInfo *a2)
+{
+  int v4; // eax
+  unsigned int v5; // ebx
+  __int64 v6; // rdx
+  _BYTE *v7; // rax
+  _BYTE v9[80]; // [rsp+20h] [rbp-49h] BYREF
+  __int64 v10; // [rsp+70h] [rbp+7h] BYREF
+  unsigned __int16 *v11; // [rsp+78h] [rbp+Fh] BYREF
+  __int64 v12; // [rsp+80h] [rbp+17h]
+  __int64 v13; // [rsp+88h] [rbp+1Fh]
+  struct _GUID v14; // [rsp+90h] [rbp+27h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+5Fh]
+
+  TileDataLayerItemWrappers::TDLTileInfoHelper::TDLTileInfoHelper(
+    (TileDataLayerItemWrappers::TDLTileInfoHelper *)v9,
+    a2);
+  v11 = 0LL;
+  v12 = 0LL;
+  v13 = 0LL;
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v11);
+  v12 = -1LL;
+  v13 = -1LL;
+  TileDataLayerItemWrappers::TDLTileInfoHelper::GetAppUserModelId(
+    (TileDataLayerItemWrappers::TDLTileInfoHelper *)v9,
+    &v11);
+  v10 = 0LL;
+  Microsoft::WRL::ComPtr<IStartMenuAppItems2>::InternalRelease(&v10);
+  if ( (*(int (__fastcall **)(__int64, unsigned __int16 *, __int64 *))(*(_QWORD *)(*(_QWORD *)(a1 + 24) + 32LL) + 24LL))(
+         *(_QWORD *)(a1 + 24) + 32LL,
+         v11,
+         &v10) >= 0 )
+  {
+    v7 = *(_BYTE **)a1;
+    goto LABEL_9;
+  }
+  v4 = (*(__int64 (__fastcall **)(struct ITileInfo *, struct _GUID *))(*(_QWORD *)a2 + 32LL))(a2, &v14);
+  v5 = v4;
+  if ( v4 >= 0 )
+  {
+    v4 = TileDataLayerItemWrappers::TDLViewInfoHelper::RemoveTile(
+           *(TileDataLayerItemWrappers::TDLViewInfoHelper **)(a1 + 16),
+           &v14);
+    v5 = v4;
+    if ( v4 < 0 )
+    {
+      v6 = 1158LL;
+      goto LABEL_6;
+    }
+    v7 = *(_BYTE **)(a1 + 8);
+LABEL_9:
+    *v7 = 1;
+    v5 = 0;
+    goto LABEL_10;
+  }
+  v6 = 1157LL;
+LABEL_6:
+  wil::details::in1diag3::Return_HrPreRelease(
+    retaddr,
+    (void *)v6,
+    (__int64)"shell\\shell32\\tiledatalayerappresolverreconciler.cpp",
+    (const char *)(unsigned int)v4);
+LABEL_10:
+  Microsoft::WRL::ComPtr<IStartMenuAppItems2>::InternalRelease(&v10);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v11);
+  TileDataLayerItemWrappers::TDLTileInfoHelper::~TDLTileInfoHelper((TileDataLayerItemWrappers::TDLTileInfoHelper *)v9);
+  return v5;
+}

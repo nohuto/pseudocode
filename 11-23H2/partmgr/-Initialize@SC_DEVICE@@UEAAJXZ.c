@@ -1,10 +1,10 @@
 /*
- * XREFs of ?Initialize@SC_DEVICE@@UEAAJXZ @ 0x1C0009410
+ * XREFs of ?Initialize@SC_DEVICE@@UEAAJXZ @ 0x1C0009460
  * Callers:
- *     ?Initialize@SC_DISK@@UEAAJXZ @ 0x1C00094B0 (-Initialize@SC_DISK@@UEAAJXZ.c)
+ *     ?Initialize@SC_DISK@@UEAAJXZ @ 0x1C0009500 (-Initialize@SC_DISK@@UEAAJXZ.c)
  * Callees:
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
- *     _guard_dispatch_icall_nop @ 0x1C000B6C0 (_guard_dispatch_icall_nop.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1C000C220 (_guard_dispatch_icall_nop.c)
  */
 
 __int64 __fastcall SC_DEVICE::Initialize(SC_DEVICE *this)

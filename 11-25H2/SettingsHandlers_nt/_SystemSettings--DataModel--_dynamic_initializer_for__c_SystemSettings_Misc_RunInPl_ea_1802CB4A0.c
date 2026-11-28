@@ -1,0 +1,14 @@
+/*
+ * XREFs of _SystemSettings::DataModel::_dynamic_initializer_for__c_SystemSettings_Misc_RunInPlaceUpgradeDisabled___::_1_::dtor$3 @ 0x1802CB4A0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall SystemSettings::DataModel::_dynamic_initializer_for__c_SystemSettings_Misc_RunInPlaceUpgradeDisabled___::_1_::dtor_3(
+        __int64 a1,
+        __int64 a2)
+{
+  return std::_Func_class<void,>::~_Func_class<void,>(*(_QWORD *)(a2 + 120), a2);
+}

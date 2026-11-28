@@ -1,0 +1,49 @@
+/*
+ * XREFs of ?SetIconsFromView@WorkAreaChangeActivity@DesktopIconLayoutTelemetry@@QEBAXPEAUIconGridItem@@_K@Z @ 0x1800375B4
+ * Callers:
+ *     ?RefreshDataModel@IconLayoutEngine@@QEAAJ_N@Z @ 0x18005FA70 (-RefreshDataModel@IconLayoutEngine@@QEAAJ_N@Z.c)
+ * Callees:
+ *     ?get@?$static_lazy@VDesktopIconLayoutLogging@@@details@wil@@QEAAPEAVDesktopIconLayoutLogging@@P6AXXZ@Z @ 0x180037670 (-get@-$static_lazy@VDesktopIconLayoutLogging@@@details@wil@@QEAAPEAVDesktopIconLayoutLogging@@P6.c)
+ *     ??$Write@U?$_tlgWrapSz@G@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapSz@G@@@Z @ 0x180038FA8 (--$Write@U-$_tlgWrapSz@G@@@-$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_E.c)
+ *     ?IconGridItemArrayToString@@YAJPEAUIconGridItem@@_KAEAV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@wil@@@Z @ 0x1800550AC (-IconGridItemArrayToString@@YAJPEAUIconGridItem@@_KAEAV-$unique_any_t@V-$unique_storage@U-$resou.c)
+ *     __security_check_cookie @ 0x180113DD0 (__security_check_cookie.c)
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1801215C4 (-_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall DesktopIconLayoutTelemetry::WorkAreaChangeActivity::SetIconsFromView(
+        DesktopIconLayoutTelemetry::WorkAreaChangeActivity *this,
+        struct IconGridItem *a2,
+        __int64 a3)
+{
+  int v3; // eax
+  wil::details::in1diag3 *v4; // rcx
+  _DWORD *v5; // rcx
+  void *v6; // rbx
+  int v7; // [rsp+20h] [rbp-28h]
+  LPVOID pv; // [rsp+30h] [rbp-18h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+
+  pv = 0LL;
+  v3 = IconGridItemArrayToString(a2, a3, &pv);
+  v4 = retaddr;
+  if ( v3 < 0 )
+    wil::details::in1diag3::_Log_Hr(
+      retaddr,
+      (void *)0xC4,
+      (unsigned int)"Shell\\shell32\\DesktopIconLayoutTelemetry.h",
+      (const char *)(unsigned int)v3,
+      v7);
+  v5 = *(_DWORD **)(wil::details::static_lazy<DesktopIconLayoutLogging>::get(
+                      v4,
+                      _lambda_fe7576f68770405f7a410c84a9e96f6b_::_lambda_invoker_cdecl_)
+                  + 8);
+  v6 = pv;
+  if ( *v5 > 5u )
+    _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>>(
+      (int)v5,
+      (int)&dword_18064670A,
+      (__int64)&pv);
+  if ( v6 )
+    CoTaskMemFree(v6);
+}

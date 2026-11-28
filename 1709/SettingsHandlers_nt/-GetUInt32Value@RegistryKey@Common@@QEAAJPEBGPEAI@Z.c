@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?GetUInt32Value@RegistryKey@Common@@QEAAJPEBGPEAI@Z @ 0x180241158
+ * Callers:
+ *     ?RegisterForNotifications@ThemeAppModelWrapper@@AEAAJXZ @ 0x18023E748 (-RegisterForNotifications@ThemeAppModelWrapper@@AEAAJXZ.c)
+ *     ?RegistryKeyChangeCallback@ThemeAppModelWrapper@@CAXPEAXE@Z @ 0x18023E8D0 (-RegistryKeyChangeCallback@ThemeAppModelWrapper@@CAXPEAXE@Z.c)
+ * Callees:
+ *     RegQueryValueExW_0 @ 0x180016828 (RegQueryValueExW_0.c)
+ */
+
+LSTATUS __fastcall Common::RegistryKey::GetUInt32Value(HKEY *this, const unsigned __int16 *a2, BYTE *a3)
+{
+  HKEY v3; // rcx
+  LSTATUS result; // eax
+  const unsigned __int16 *v5; // [rsp+48h] [rbp+10h] BYREF
+
+  v5 = a2;
+  v3 = *this;
+  LODWORD(v5) = 4;
+  result = RegQueryValueExW_0(v3, L"Version", 0LL, 0LL, a3, (LPDWORD)&v5);
+  if ( result > 0 )
+    return (unsigned __int16)result | 0x80070000;
+  return result;
+}

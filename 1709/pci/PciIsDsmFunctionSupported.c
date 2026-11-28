@@ -1,0 +1,122 @@
+/*
+ * XREFs of PciIsDsmFunctionSupported @ 0x1C003D390
+ * Callers:
+ *     PciEvaluateDsmMethodForObff @ 0x1C003F7E4 (PciEvaluateDsmMethodForObff.c)
+ *     PciEvaluateDsmMethodForLtr @ 0x1C003F8DC (PciEvaluateDsmMethodForLtr.c)
+ *     PciEvaluateDsmMethodForDelayOnSxResume @ 0x1C0046D20 (PciEvaluateDsmMethodForDelayOnSxResume.c)
+ * Callees:
+ *     WPP_RECORDER_SF_DDLdd @ 0x1C0004A90 (WPP_RECORDER_SF_DDLdd.c)
+ *     WPP_RECORDER_SF_Ldd @ 0x1C000A238 (WPP_RECORDER_SF_Ldd.c)
+ *     __security_check_cookie @ 0x1C000A2E0 (__security_check_cookie.c)
+ *     memset @ 0x1C000C7C0 (memset.c)
+ */
+
+__int64 __fastcall PciIsDsmFunctionSupported(PDEVICE_OBJECT DeviceObject, unsigned int a2, int a3, _BYTE *a4)
+{
+  unsigned __int64 v5; // r15
+  _DWORD *PoolWithTag; // rax
+  _DWORD *v9; // rbx
+  __int64 v10; // rax
+  _DEVICE_OBJECT *AttachedDeviceReference; // rsi
+  _IRP *v12; // rax
+  NTSTATUS Status; // edi
+  __int64 v14; // rdx
+  __int64 v15; // r8
+  __int64 v16; // r9
+  _QWORD *DeviceExtension; // rcx
+  int OutputBuffer; // [rsp+20h] [rbp-B8h]
+  _IO_STATUS_BLOCK IoStatusBlock; // [rsp+50h] [rbp-88h] BYREF
+  struct _KEVENT Event; // [rsp+60h] [rbp-78h] BYREF
+  __int64 v22; // [rsp+78h] [rbp-60h] BYREF
+  __int64 v23; // [rsp+80h] [rbp-58h]
+  _DWORD v24[2]; // [rsp+88h] [rbp-50h]
+
+  v5 = a2;
+  *a4 = 0;
+  PoolWithTag = ExAllocatePoolWithTag(PagedPool, 0x40uLL, 0x42696350u);
+  v9 = PoolWithTag;
+  if ( PoolWithTag )
+  {
+    memset(PoolWithTag, 0, 0x40uLL);
+    *v9 = 1130980673;
+    v9[1] = 1297302623;
+    v9[2] = 64;
+    v9[3] = 4;
+    v9[4] = 1048578;
+    memcpy_s(v9 + 5, 0x10uLL, &PCI_DSM_UUID, 0x10uLL);
+    LOWORD(v10) = *((_WORD *)v9 + 9);
+    if ( (unsigned __int16)v10 < 4u )
+      v10 = 4LL;
+    else
+      v10 = (unsigned __int16)v10;
+    *(_DWORD *)((char *)v9 + v10 + 20) = 0x40000;
+    *(_DWORD *)((char *)v9 + v10 + 24) = a3;
+    *(_QWORD *)((char *)v9 + v10 + 28) = 0x40000LL;
+    *(_QWORD *)((char *)v9 + v10 + 36) = 262147LL;
+    v22 = 0LL;
+    v23 = 0LL;
+    v24[0] = 0;
+    AttachedDeviceReference = IoGetAttachedDeviceReference(DeviceObject);
+    KeInitializeEvent(&Event, NotificationEvent, 0);
+    v12 = IoBuildDeviceIoControlRequest(
+            0x32C004u,
+            AttachedDeviceReference,
+            v9,
+            0x40u,
+            &v22,
+            0x14u,
+            0,
+            &Event,
+            &IoStatusBlock);
+    if ( v12 )
+    {
+      Status = IofCallDriver(AttachedDeviceReference, v12);
+      if ( Status == 259 )
+      {
+        KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
+        Status = IoStatusBlock.Status;
+      }
+    }
+    else
+    {
+      Status = -1073741670;
+    }
+    ObfDereferenceObject(AttachedDeviceReference);
+    if ( Status >= 0 )
+    {
+      if ( WORD2(v23) == 2 )
+      {
+        if ( HIWORD(v23) >= ((unsigned int)v5 >> 3) + 1 )
+        {
+          Status = 0;
+          if ( ((unsigned __int8)(1 << (v5 & 7)) & *((_BYTE *)v24 + (v5 >> 3))) != 0 )
+            *a4 = 1;
+          goto LABEL_12;
+        }
+        Status = -1073741820;
+      }
+      else
+      {
+        Status = -1073741811;
+      }
+    }
+    else if ( Status == -1073741808 )
+    {
+LABEL_12:
+      ExFreePoolWithTag(v9, 0x42696350u);
+      return (unsigned int)Status;
+    }
+    DeviceExtension = DeviceObject->DeviceExtension;
+    if ( DeviceExtension && *(_DWORD *)DeviceExtension == 1114202960 )
+      WPP_RECORDER_SF_Ldd(DeviceExtension[95], v14, v15, v16, OutputBuffer);
+    else
+      WPP_RECORDER_SF_DDLdd(
+        *(_QWORD *)(DeviceExtension[10] + 760LL),
+        v14,
+        (unsigned __int8)*((_DWORD *)DeviceExtension + 7) >> 5,
+        *((_DWORD *)DeviceExtension + 7) & 0x1F,
+        OutputBuffer);
+    goto LABEL_12;
+  }
+  return 3221225626LL;
+}

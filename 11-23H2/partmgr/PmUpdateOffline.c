@@ -1,8 +1,8 @@
 /*
- * XREFs of PmUpdateOffline @ 0x1C0008C90
+ * XREFs of PmUpdateOffline @ 0x1C0008CE0
  * Callers:
  *     ?PmIoCompletion@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@PEAX@Z @ 0x1C0001010 (-PmIoCompletion@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@PEAX@Z.c)
- *     PmSetDiskAttributes @ 0x1C0009178 (PmSetDiskAttributes.c)
+ *     PmSetDiskAttributes @ 0x1C00091C8 (PmSetDiskAttributes.c)
  * Callees:
  *     <none>
  */

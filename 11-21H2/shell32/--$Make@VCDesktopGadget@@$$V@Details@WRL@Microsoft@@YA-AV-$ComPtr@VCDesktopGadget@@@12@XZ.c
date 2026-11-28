@@ -1,0 +1,34 @@
+/*
+ * XREFs of ??$Make@VCDesktopGadget@@$$V@Details@WRL@Microsoft@@YA?AV?$ComPtr@VCDesktopGadget@@@12@XZ @ 0x1803F7BB8
+ * Callers:
+ *     CDesktopGadget_CreateInstance @ 0x1803F7D70 (CDesktopGadget_CreateInstance.c)
+ * Callees:
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x180109A00 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x180134750 (_guard_xfg_dispatch_icall_nop.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+_QWORD *__fastcall Microsoft::WRL::Details::Make<CDesktopGadget,>(_QWORD *a1)
+{
+  _QWORD *v2; // rax
+  _QWORD *v3; // rbx
+
+  *a1 = 0LL;
+  v2 = operator new(0x20uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v3 = v2;
+  if ( v2 )
+  {
+    *(_OWORD *)v2 = 0LL;
+    *((_OWORD *)v2 + 1) = 0LL;
+    *((_DWORD *)v2 + 7) = 1;
+    *v2 = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IDesktopGadget>>::`vftable';
+    if ( Microsoft::WRL::Details::ModuleBase::module_ )
+      (*(void (__fastcall **)(struct Microsoft::WRL::Details::ModuleBase *))(*(_QWORD *)Microsoft::WRL::Details::ModuleBase::module_
+                                                                           + 8LL))(Microsoft::WRL::Details::ModuleBase::module_);
+    *v3 = &CDesktopGadget::`vftable';
+    if ( *a1 )
+      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a1 + 16LL))(*a1);
+    *a1 = v3;
+  }
+  return a1;
+}

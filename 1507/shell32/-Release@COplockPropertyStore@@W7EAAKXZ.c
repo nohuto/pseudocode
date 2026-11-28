@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?Release@COplockPropertyStore@@W7EAAKXZ @ 0x1801727A0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+unsigned int __fastcall COplockPropertyStore::Release(__int64 a1)
+{
+  return COplockPropertyStore::Release((COplockPropertyStore *)(a1 - 8));
+}

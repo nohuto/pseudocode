@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?RemoveAll@?$CSimpleHashTable@PEBGW4PERSISTED_APPLICATION_DATA_FLAGS@@VCStringHashPolicy@@VCStringCompare@@VCDefaultResizePolicy@@VCDefaultRehashPolicy@@@@QEAAXXZ @ 0x180437BFC
+ * Callers:
+ *     ??1CDataPersistence@DataPersistence@@UEAA@XZ @ 0x180228C40 (--1CDataPersistence@DataPersistence@@UEAA@XZ.c)
+ *     ??1AppResizeAcc@@EEAA@XZ @ 0x1804375D8 (--1AppResizeAcc@@EEAA@XZ.c)
+ *     ??1CDragVisualAcc@@EEAA@XZ @ 0x18045E64C (--1CDragVisualAcc@@EEAA@XZ.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CSimpleHashTable<unsigned short const *,enum PERSISTED_APPLICATION_DATA_FLAGS,CStringHashPolicy,CStringCompare,CDefaultResizePolicy,CDefaultRehashPolicy>::RemoveAll(
+        CSimpleHashTable<IApplicationView *,unsigned short const *,CDefaultHashPolicy<IApplicationView *>,CDefaultKeyCompare<IApplicationView *>,CDefaultResizePolicy,CDefaultRehashPolicy> *this)
+{
+  __int64 i; // rcx
+  CSimpleHashTable<IApplicationView *,unsigned short const *,CDefaultHashPolicy<IApplicationView *>,CDefaultKeyCompare<IApplicationView *>,CDefaultResizePolicy,CDefaultRehashPolicy>::HashBucket *rgBuckets; // rax
+
+  if ( this->_rgBuckets )
+  {
+    for ( i = 0LL; (unsigned int)i < this->_cBuckets; i = (unsigned int)(i + 1) )
+    {
+      rgBuckets = this->_rgBuckets;
+      if ( rgBuckets[i]._state == OCCUPIED )
+      {
+        rgBuckets[i]._state = FREED;
+        ++this->_cFreedBuckets;
+        --this->_cItems;
+      }
+    }
+    LocalFree(this->_rgBuckets);
+    this->_rgBuckets = 0LL;
+  }
+  this->_cItems = 0;
+}

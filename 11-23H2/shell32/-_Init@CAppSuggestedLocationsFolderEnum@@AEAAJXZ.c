@@ -1,0 +1,71 @@
+/*
+ * XREFs of ?_Init@CAppSuggestedLocationsFolderEnum@@AEAAJXZ @ 0x1804A9ABC
+ * Callers:
+ *     ?Next@CAppSuggestedLocationsFolderEnum@@UEAAJKPEAPEAU_ITEMID_CHILD@@PEAK@Z @ 0x1804A91B0 (-Next@CAppSuggestedLocationsFolderEnum@@UEAAJKPEAPEAU_ITEMID_CHILD@@PEAK@Z.c)
+ * Callees:
+ *     DSA_Create @ 0x18007602C (DSA_Create.c)
+ *     __security_check_cookie @ 0x1800EF190 (__security_check_cookie.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x180169100 (_guard_xfg_dispatch_icall_nop.c)
+ *     ?_ConvertAndAddItems@CAppSuggestedLocationsFolderEnum@@AEAAJPEAUIEnumUnknown@@PEAI@Z @ 0x1804A93B8 (-_ConvertAndAddItems@CAppSuggestedLocationsFolderEnum@@AEAAJPEAUIEnumUnknown@@PEAI@Z.c)
+ */
+
+__int64 __fastcall CAppSuggestedLocationsFolderEnum::_Init(CAppSuggestedLocationsFolderEnum *this)
+{
+  unsigned int v1; // edi
+  HDSA v3; // rax
+  int v4; // ebx
+  __int64 v6; // [rsp+30h] [rbp-30h] BYREF
+  struct IEnumUnknown *v7; // [rsp+38h] [rbp-28h] BYREF
+  struct IEnumUnknown *v8; // [rsp+40h] [rbp-20h] BYREF
+  void *ppvOut; // [rsp+48h] [rbp-18h] BYREF
+
+  v1 = 0;
+  if ( !*((_DWORD *)this + 10) )
+  {
+    *((_DWORD *)this + 10) = 1;
+    v3 = DSA_Create(16, 6);
+    *((_QWORD *)this + 4) = v3;
+    if ( v3 )
+    {
+      if ( IUnknown_QueryService(
+             *((IUnknown **)this + 2),
+             &GUID_9ea5491c_89c8_4bef_93d3_7f665fb82a33,
+             &GUID_42f85136_db7e_439c_85f1_e4075d135fc8,
+             &ppvOut) >= 0 )
+      {
+        if ( (**(int (__fastcall ***)(void *, GUID *, __int64 *))ppvOut)(
+               ppvOut,
+               &GUID_9ea5491c_89c8_4bef_93d3_7f665fb82a33,
+               &v6) >= 0 )
+        {
+          if ( (*(int (__fastcall **)(__int64, __int64, GUID *, struct IEnumUnknown **))(*(_QWORD *)v6 + 72LL))(
+                 v6,
+                 1LL,
+                 &GUID_00000100_0000_0000_c000_000000000046,
+                 &v7) >= 0 )
+          {
+            v4 = CAppSuggestedLocationsFolderEnum::_ConvertAndAddItems(this, v7, (unsigned int *)this + 12);
+            ((void (__fastcall *)(struct IEnumUnknown *))v7->lpVtbl->Release)(v7);
+            if ( v4 >= 0
+              && (*(int (__fastcall **)(__int64, __int64, GUID *, struct IEnumUnknown **))(*(_QWORD *)v6 + 72LL))(
+                   v6,
+                   2LL,
+                   &GUID_00000100_0000_0000_c000_000000000046,
+                   &v8) >= 0 )
+            {
+              CAppSuggestedLocationsFolderEnum::_ConvertAndAddItems(this, v8, (unsigned int *)this + 12);
+              ((void (__fastcall *)(struct IEnumUnknown *))v8->lpVtbl->Release)(v8);
+            }
+          }
+          (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 16LL))(v6);
+        }
+        (*(void (__fastcall **)(void *))(*(_QWORD *)ppvOut + 16LL))(ppvOut);
+      }
+    }
+    else
+    {
+      return (unsigned int)-2147024882;
+    }
+  }
+  return v1;
+}

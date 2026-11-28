@@ -1,0 +1,66 @@
+/*
+ * XREFs of IppDeleteBroadcastAddressForRoute @ 0x1C00B2A34
+ * Callers:
+ *     IppDereferenceRouteForUser @ 0x1C00B2520 (IppDereferenceRouteForUser.c)
+ * Callees:
+ *     IppDereferenceLocalAddress @ 0x1C006211C (IppDereferenceLocalAddress.c)
+ *     IppFindAddressOnInterfaceUnderLock @ 0x1C008DEC0 (IppFindAddressOnInterfaceUnderLock.c)
+ *     IppMorphNeighborAtDpc @ 0x1C00B2C98 (IppMorphNeighborAtDpc.c)
+ *     CreateBroadcastAddress @ 0x1C00B2D1C (CreateBroadcastAddress.c)
+ *     IppRemoveLocalAddressUnderLock @ 0x1C00B2DC4 (IppRemoveLocalAddressUnderLock.c)
+ *     _guard_dispatch_icall_nop @ 0x1C00E5800 (_guard_dispatch_icall_nop.c)
+ */
+
+char __fastcall IppDeleteBroadcastAddressForRoute(__int64 a1)
+{
+  _BYTE *v1; // rbx
+  __int64 AddressOnInterfaceUnderLock; // rax
+  __int64 v3; // rdi
+  int v4; // r9d
+  __int64 v5; // rdx
+  __int64 v6; // rdi
+  _QWORD v8[5]; // [rsp+40h] [rbp-28h] BYREF
+  unsigned __int8 v9; // [rsp+70h] [rbp+8h] BYREF
+  unsigned __int16 v10; // [rsp+78h] [rbp+10h] BYREF
+  char v11; // [rsp+80h] [rbp+18h] BYREF
+  __int64 v12; // [rsp+88h] [rbp+20h] BYREF
+
+  v1 = *(_BYTE **)(a1 + 48);
+  AddressOnInterfaceUnderLock = *(_QWORD *)v1;
+  v3 = *(_QWORD *)(*(_QWORD *)v1 + 40LL);
+  if ( !*(_QWORD *)(a1 + 144) )
+  {
+    AddressOnInterfaceUnderLock = *(_QWORD *)(v3 + 16);
+    if ( *(_WORD *)(AddressOnInterfaceUnderLock + 4) == 2 )
+    {
+      PtGetKey(a1, &v12, &v10);
+      (*(void (__fastcall **)(__int64, _QWORD, _QWORD *, unsigned __int8 *, _QWORD, _QWORD))(v3 + 184))(
+        v12,
+        v10,
+        v8,
+        &v9,
+        0LL,
+        0LL);
+      LOBYTE(AddressOnInterfaceUnderLock) = v9;
+      if ( v9 )
+      {
+        AddressOnInterfaceUnderLock = *(_QWORD *)(v3 + 16);
+        if ( v9 != 8 * *(unsigned __int16 *)(AddressOnInterfaceUnderLock + 6) )
+        {
+          LOBYTE(v4) = v1[401] >> 7;
+          CreateBroadcastAddress(v8[0], v9, 4, v4, (__int64)&v11);
+          AddressOnInterfaceUnderLock = IppFindAddressOnInterfaceUnderLock();
+          v6 = AddressOnInterfaceUnderLock;
+          if ( AddressOnInterfaceUnderLock )
+          {
+            LOBYTE(v5) = 1;
+            IppRemoveLocalAddressUnderLock(AddressOnInterfaceUnderLock, v5);
+            IppDereferenceLocalAddress(v6);
+            LOBYTE(AddressOnInterfaceUnderLock) = IppMorphNeighborAtDpc(v1, &v11, 1LL);
+          }
+        }
+      }
+    }
+  }
+  return AddressOnInterfaceUnderLock;
+}

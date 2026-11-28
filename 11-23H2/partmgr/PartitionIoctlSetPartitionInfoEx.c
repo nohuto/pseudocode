@@ -1,10 +1,10 @@
 /*
- * XREFs of PartitionIoctlSetPartitionInfoEx @ 0x1C0025564
+ * XREFs of PartitionIoctlSetPartitionInfoEx @ 0x1C0026A88
  * Callers:
- *     ?PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C00027E0 (-PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0002810 (-PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
- *     PmGetDriveLayoutEx @ 0x1C0002B60 (PmGetDriveLayoutEx.c)
- *     PmSetPartitionInformationEx @ 0x1C0026BE0 (PmSetPartitionInformationEx.c)
+ *     PmGetDriveLayoutEx @ 0x1C0002B90 (PmGetDriveLayoutEx.c)
+ *     PmSetPartitionInformationEx @ 0x1C0028118 (PmSetPartitionInformationEx.c)
  */
 
 __int64 __fastcall PartitionIoctlSetPartitionInfoEx(__int64 a1, __int64 a2)

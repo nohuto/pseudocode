@@ -1,0 +1,93 @@
+/*
+ * XREFs of ?GetProperty@CSModeSwitchButton@DataModel@SystemSettings@@UEAAJPEAUHSTRING__@@PEAPEAUIInspectable@@@Z @ 0x18008EB60
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?CreateString@PropValueHelper@DataModel@SystemSettings@@SAJPEBGPEAPEAUIInspectable@@@Z @ 0x180015318 (-CreateString@PropValueHelper@DataModel@SystemSettings@@SAJPEBGPEAPEAUIInspectable@@@Z.c)
+ *     ?_GetPVStatics@PropValueHelper@DataModel@SystemSettings@@CAJXZ @ 0x180017FC0 (-_GetPVStatics@PropValueHelper@DataModel@SystemSettings@@CAJXZ.c)
+ *     ?GetResourceStringById@DataModel@SystemSettings@@YAJPEBGPEAPEAUHSTRING__@@@Z @ 0x18005D0F4 (-GetResourceStringById@DataModel@SystemSettings@@YAJPEBGPEAPEAUHSTRING__@@@Z.c)
+ *     ?CheckToBreakOnFailure@?$CBreakOnFailureT@VCEmptyType@@@@SAXJ@Z @ 0x18008DC20 (-CheckToBreakOnFailure@-$CBreakOnFailureT@VCEmptyType@@@@SAXJ@Z.c)
+ *     ?LogHResultEvent@?$CChkMacroETWLoggerT@VCEmptyType@@@@SAXJ@Z @ 0x18008DC94 (-LogHResultEvent@-$CChkMacroETWLoggerT@VCEmptyType@@@@SAXJ@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x18023BA10 (_guard_dispatch_icall_nop.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall SystemSettings::DataModel::CSModeSwitchButton::GetProperty(
+        SystemSettings::DataModel::CSModeSwitchButton *this,
+        HSTRING a2,
+        struct IInspectable **a3)
+{
+  HSTRING v5; // rbx
+  int PVStatics; // edi
+  const WCHAR *StringRawBuffer; // rax
+  HSTRING *v8; // r8
+  int ResourceStringById; // eax
+  const WCHAR *v10; // rcx
+  int v11; // eax
+  int v12; // ecx
+  const WCHAR *v13; // rax
+  const WCHAR *v14; // rax
+  __int64 v15; // rdx
+  HSTRING string; // [rsp+78h] [rbp+20h] BYREF
+
+  v5 = 0LL;
+  string = 0LL;
+  PVStatics = 0;
+  StringRawBuffer = WindowsGetStringRawBuffer(a2, 0LL);
+  if ( CompareStringOrdinal(StringRawBuffer, -1, L"HyperlinkText", -1, 0) == 2 )
+  {
+    WindowsDeleteString(0LL);
+    ResourceStringById = SystemSettings::DataModel::GetResourceStringById(
+                           (SystemSettings::DataModel *)L"SystemSettings_Activation_BuyKeyDescription",
+                           &string,
+                           v8);
+    PVStatics = ResourceStringById;
+    if ( ResourceStringById < 0 )
+    {
+      CBreakOnFailureT<CEmptyType>::CheckToBreakOnFailure(ResourceStringById);
+      v5 = string;
+      goto LABEL_16;
+    }
+    v5 = string;
+    v10 = WindowsGetStringRawBuffer(string, 0LL);
+    goto LABEL_5;
+  }
+  v13 = WindowsGetStringRawBuffer(a2, 0LL);
+  if ( CompareStringOrdinal(v13, -1, L"GlyphIcon", -1, 0) == 2 )
+  {
+    v10 = (const WCHAR *)&word_1802BE670;
+LABEL_5:
+    v11 = SystemSettings::DataModel::PropValueHelper::CreateString(v10, a3);
+    PVStatics = v11;
+    if ( v11 >= 0 )
+      goto LABEL_16;
+    v12 = v11;
+LABEL_15:
+    CBreakOnFailureT<CEmptyType>::CheckToBreakOnFailure(v12);
+    goto LABEL_16;
+  }
+  v14 = WindowsGetStringRawBuffer(a2, 0LL);
+  if ( CompareStringOrdinal(v14, -1, L"UsePrivateFonts", -1, 0) == 2 )
+  {
+    PVStatics = SystemSettings::DataModel::PropValueHelper::_GetPVStatics();
+    if ( PVStatics < 0
+      || (LOBYTE(v15) = 1,
+          PVStatics = (*(__int64 (__fastcall **)(struct Windows::Foundation::IPropertyValueStatics *, __int64, struct IInspectable **))(*(_QWORD *)SystemSettings::DataModel::PropValueHelper::_pPVStatics + 136LL))(
+                        SystemSettings::DataModel::PropValueHelper::_pPVStatics,
+                        v15,
+                        a3),
+          PVStatics < 0) )
+    {
+      *a3 = 0LL;
+    }
+    if ( PVStatics < 0 )
+    {
+      v12 = PVStatics;
+      goto LABEL_15;
+    }
+  }
+LABEL_16:
+  CChkMacroETWLoggerT<CEmptyType>::LogHResultEvent(PVStatics);
+  WindowsDeleteString(v5);
+  return (unsigned int)PVStatics;
+}

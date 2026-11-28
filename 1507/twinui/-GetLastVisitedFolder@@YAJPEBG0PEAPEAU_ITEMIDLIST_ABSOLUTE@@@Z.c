@@ -1,0 +1,84 @@
+/*
+ * XREFs of ?GetLastVisitedFolder@@YAJPEBG0PEAPEAU_ITEMIDLIST_ABSOLUTE@@@Z @ 0x180523BC4
+ * Callers:
+ *     ?GetLastLocation@CPickerStatePersistence@@QEAAJPEAPEAUIShellItem@@@Z @ 0x18043F7C0 (-GetLastLocation@CPickerStatePersistence@@QEAAJPEAPEAUIShellItem@@@Z.c)
+ * Callees:
+ *     ?Alloc@CTLocalAllocPolicy@@SAJPEAXK_KPEAPEAX@Z @ 0x1800616F8 (-Alloc@CTLocalAllocPolicy@@SAJPEAXK_KPEAPEAX@Z.c)
+ *     ?SHILClone@@YAJPEFBU_ITEMIDLIST_RELATIVE@@PEAPEAU1@@Z @ 0x180138064 (-SHILClone@@YAJPEFBU_ITEMIDLIST_RELATIVE@@PEAPEAU1@@Z.c)
+ *     ?SetControlAccessible@CTileHost@@UEAAXH@Z @ 0x18013B200 (-SetControlAccessible@CTileHost@@UEAAXH@Z.c)
+ *     LocalFree_0 @ 0x18013BF5E (LocalFree_0.c)
+ *     IsValidPIDL @ 0x180523F50 (IsValidPIDL.c)
+ */
+
+__int64 __fastcall GetLastVisitedFolder(
+        const unsigned __int16 *a1,
+        const unsigned __int16 *a2,
+        struct _ITEMIDLIST_ABSOLUTE **a3)
+{
+  int v6; // esi
+  __int64 v7; // rax
+  unsigned int v8; // r15d
+  void *v9; // rcx
+  char *v10; // r14
+  const ITEMIDLIST *v11; // rcx
+  unsigned int v13; // [rsp+30h] [rbp-20h] BYREF
+  LPVOID v14; // [rsp+38h] [rbp-18h] BYREF
+  HLOCAL hMem; // [rsp+40h] [rbp-10h] BYREF
+  unsigned __int64 v16; // [rsp+98h] [rbp+48h] BYREF
+
+  v6 = CoCreateInstance(&CLSID_MruLongList, 0LL, 3u, &GUID_d2c22919_91f5_4284_8807_58a2d64e561c, &v14);
+  if ( v6 >= 0 )
+  {
+    v6 = (*(__int64 (__fastcall **)(LPVOID, __int64, __int64, __int64, const unsigned __int16 *, _QWORD))(*(_QWORD *)v14 + 24LL))(
+           v14,
+           25LL,
+           1LL,
+           -2147483647LL,
+           a1,
+           0LL);
+    if ( v6 >= 0 )
+    {
+      v7 = -1LL;
+      do
+        ++v7;
+      while ( a2[v7] );
+      v8 = 2 * v7 + 2;
+      v6 = (*(__int64 (__fastcall **)(LPVOID, const unsigned __int16 *, _QWORD, unsigned int *))(*(_QWORD *)v14 + 48LL))(
+             v14,
+             a2,
+             v8,
+             &v13);
+      if ( v6 >= 0 )
+      {
+        v6 = (*(__int64 (__fastcall **)(LPVOID, _QWORD, _QWORD, unsigned __int64 *))(*(_QWORD *)v14 + 64LL))(
+               v14,
+               v13,
+               0LL,
+               &v16);
+        if ( v6 >= 0 )
+        {
+          v6 = CTLocalAllocPolicy::Alloc(v9, 64, (unsigned int)v16, &hMem);
+          if ( v6 >= 0 )
+          {
+            v10 = (char *)hMem;
+            v6 = (*(__int64 (__fastcall **)(LPVOID, _QWORD, HLOCAL, _QWORD))(*(_QWORD *)v14 + 56LL))(
+                   v14,
+                   v13,
+                   hMem,
+                   (unsigned int)v16);
+            if ( v6 >= 0 )
+            {
+              if ( (unsigned int)IsValidPIDL(&v10[v8]) )
+                v6 = SHILClone(v11, a3);
+              else
+                v6 = -2147467259;
+            }
+            LocalFree_0(v10);
+          }
+        }
+      }
+    }
+    (*(void (__fastcall **)(LPVOID))(*(_QWORD *)v14 + 16LL))(v14);
+  }
+  return (unsigned int)v6;
+}

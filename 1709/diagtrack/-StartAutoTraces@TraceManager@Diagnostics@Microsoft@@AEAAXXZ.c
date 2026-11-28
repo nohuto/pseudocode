@@ -1,0 +1,67 @@
+/*
+ * XREFs of ?StartAutoTraces@TraceManager@Diagnostics@Microsoft@@AEAAXXZ @ 0x18010867C
+ * Callers:
+ *     ?OnEndScenarioParsing@TraceManager@Diagnostics@Microsoft@@QEAAX_N@Z @ 0x180107FE0 (-OnEndScenarioParsing@TraceManager@Diagnostics@Microsoft@@QEAAX_N@Z.c)
+ *     ?OnServiceStartup@TraceManager@Diagnostics@Microsoft@@QEAAXXZ @ 0x180108308 (-OnServiceStartup@TraceManager@Diagnostics@Microsoft@@QEAAXXZ.c)
+ *     ?OnTraceStopped@TraceManager@Diagnostics@Microsoft@@QEAAXW4TraceSlotType@23@W4ThrottleOptions@TraceStateOptions@23@W4AutoTraceOptions@623@@Z @ 0x180108524 (-OnTraceStopped@TraceManager@Diagnostics@Microsoft@@QEAAXW4TraceSlotType@23@W4ThrottleOptions@Tr.c)
+ * Callees:
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180007F88 (-_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x180019D90 (_guard_dispatch_icall_nop.c)
+ *     ??0?$unique_lock@Vrecursive_mutex@std@@@std@@QEAA@AEAVrecursive_mutex@1@@Z @ 0x18002A4F8 (--0-$unique_lock@Vrecursive_mutex@std@@@std@@QEAA@AEAVrecursive_mutex@1@@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+void __fastcall Microsoft::Diagnostics::TraceManager::StartAutoTraces(Microsoft::Diagnostics::TraceManager *this)
+{
+  char *v2; // rbx
+  __int64 v3; // rdi
+  __int64 v4; // rcx
+  int v5; // eax
+  int v6; // eax
+  int v7; // [rsp+38h] [rbp-30h] BYREF
+  __int64 v8; // [rsp+40h] [rbp-28h]
+  _Mtx_t v9; // [rsp+48h] [rbp-20h] BYREF
+  char v10; // [rsp+50h] [rbp-18h]
+  wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
+  __int64 v12; // [rsp+70h] [rbp+8h] BYREF
+
+  std::unique_lock<std::recursive_mutex>::unique_lock<std::recursive_mutex>(
+    (__int64)&v9,
+    (Microsoft::Diagnostics::TraceManager *)((char *)this + 184));
+  v2 = (char *)this + 8;
+  v3 = 4LL;
+  do
+  {
+    if ( *(_BYTE *)(*(_QWORD *)v2 + 546LL) )
+    {
+      if ( !*(_BYTE *)(*(_QWORD *)v2 + 544LL) )
+      {
+        v12 = 0LL;
+        v4 = *(_QWORD *)v2;
+        LOBYTE(v7) = 0;
+        v8 = 0LL;
+        v5 = (*(__int64 (__fastcall **)(__int64, GUID *, GUID *, __int64 *, int *))(*(_QWORD *)v4 + 16LL))(
+               v4,
+               &GUID_NULL,
+               &GUID_NULL,
+               &v12,
+               &v7);
+        if ( v5 < 0 )
+          wil::details::in1diag3::_Log_Hr(
+            retaddr,
+            521LL,
+            (__int64)"onecore\\base\\telemetry\\utc\\service\\scenarios\\tracing\\tracemanager.cpp",
+            (const char *)(unsigned int)v5);
+      }
+    }
+    v2 += 8;
+    --v3;
+  }
+  while ( v3 );
+  if ( v10 )
+  {
+    v6 = _Mtx_unlock(v9);
+    if ( v6 )
+      std::_Throw_C_error(v6);
+  }
+}

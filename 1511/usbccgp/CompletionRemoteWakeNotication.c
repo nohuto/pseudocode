@@ -1,0 +1,36 @@
+/*
+ * XREFs of CompletionRemoteWakeNotication @ 0x1C00115D0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     WPP_RECORDER_SF_q @ 0x1C00042C0 (WPP_RECORDER_SF_q.c)
+ *     WPP_RECORDER_SF_qq @ 0x1C0004470 (WPP_RECORDER_SF_qq.c)
+ *     WPP_RECORDER_SF_qqd @ 0x1C000F6A0 (WPP_RECORDER_SF_qqd.c)
+ */
+
+__int64 __fastcall CompletionRemoteWakeNotication(__int64 a1, __int64 a2, _QWORD *a3)
+{
+  __int64 v3; // rdi
+  int v5; // edx
+  int v7; // [rsp+38h] [rbp-10h]
+
+  v3 = a3[48];
+  v7 = *(_DWORD *)(a2 + 48);
+  WPP_RECORDER_SF_qqd(a3[49], 4u, 3u, 0x4Eu, (__int64)&WPP_23c54f35a2a09fffe61e5ec50eed9b86_Traceguids, a3[28], a2, v7);
+  if ( *(_BYTE *)(v3 + 58) )
+  {
+    WPP_RECORDER_SF_qq(
+      a3[49],
+      2u,
+      3u,
+      0x4Fu,
+      (__int64)&WPP_23c54f35a2a09fffe61e5ec50eed9b86_Traceguids,
+      a3[28],
+      *(_QWORD *)(v3 + 72));
+    IoCancelIrp(*(PIRP *)(v3 + 72));
+  }
+  LOBYTE(v5) = 4;
+  WPP_RECORDER_SF_q(a3[49], v5, 3, 80, (__int64)&WPP_23c54f35a2a09fffe61e5ec50eed9b86_Traceguids, a3[28]);
+  IoQueueWorkItem(*(PIO_WORKITEM *)(v3 + 80), ProcessWakeNotificationWorker, DelayedWorkQueue, a3);
+  return 3221225494LL;
+}

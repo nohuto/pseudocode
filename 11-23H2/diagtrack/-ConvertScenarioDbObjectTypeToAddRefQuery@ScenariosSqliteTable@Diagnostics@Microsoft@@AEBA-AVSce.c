@@ -1,0 +1,90 @@
+/*
+ * XREFs of ?ConvertScenarioDbObjectTypeToAddRefQuery@ScenariosSqliteTable@Diagnostics@Microsoft@@AEBA?AVScenarioDbObjectQuery@EnumDetails@23@VScenarioDbObjectType@23@@Z @ 0x180157AB4
+ * Callers:
+ *     ?AddRefObject@ScenariosSqliteTable@Diagnostics@Microsoft@@AEBAXVScenarioDbObjectType@23@_K@Z @ 0x1800C7098 (-AddRefObject@ScenariosSqliteTable@Diagnostics@Microsoft@@AEBAXVScenarioDbObjectType@23@_K@Z.c)
+ * Callees:
+ *     ?IsTrigger@ScenariosSqliteTable@Diagnostics@Microsoft@@AEBA_NVScenarioDbObjectType@23@@Z @ 0x18012196C (-IsTrigger@ScenariosSqliteTable@Diagnostics@Microsoft@@AEBA_NVScenarioDbObjectType@23@@Z.c)
+ *     ?IsAction@ScenariosSqliteTable@Diagnostics@Microsoft@@AEBA_NVScenarioDbObjectType@23@@Z @ 0x18012198C (-IsAction@ScenariosSqliteTable@Diagnostics@Microsoft@@AEBA_NVScenarioDbObjectType@23@@Z.c)
+ *     ?_FailFast_Unexpected@in1diag3@details@wil@@YAXPEAXIPEBD@Z @ 0x180133480 (-_FailFast_Unexpected@in1diag3@details@wil@@YAXPEAXIPEBD@Z.c)
+ *     ?Throw_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1801338B0 (-Throw_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?IsFilter@ScenariosSqliteTable@Diagnostics@Microsoft@@AEBA_NVScenarioDbObjectType@23@@Z @ 0x18015BD84 (-IsFilter@ScenariosSqliteTable@Diagnostics@Microsoft@@AEBA_NVScenarioDbObjectType@23@@Z.c)
+ *     ?IsTelemetryEvent@ScenariosSqliteTable@Diagnostics@Microsoft@@AEBA_NVScenarioDbObjectType@23@@Z @ 0x18023AE78 (-IsTelemetryEvent@ScenariosSqliteTable@Diagnostics@Microsoft@@AEBA_NVScenarioDbObjectType@23@@Z.c)
+ *     ?IsTraceProfile@ScenariosSqliteTable@Diagnostics@Microsoft@@AEBA_NVScenarioDbObjectType@23@@Z @ 0x18023AE88 (-IsTraceProfile@ScenariosSqliteTable@Diagnostics@Microsoft@@AEBA_NVScenarioDbObjectType@23@@Z.c)
+ *     ?PrepareForFailFastAt@ScenariosSqliteTable@Diagnostics@Microsoft@@AEBAXV?$basic_string_view@_WU?$char_traits@_W@std@@@std@@@Z @ 0x18023AEA8 (-PrepareForFailFastAt@ScenariosSqliteTable@Diagnostics@Microsoft@@AEBAXV-$basic_string_view@_WU-.c)
+ */
+
+__int16 *__fastcall Microsoft::Diagnostics::ScenariosSqliteTable::ConvertScenarioDbObjectTypeToAddRefQuery(
+        __int64 a1,
+        __int64 a2,
+        unsigned __int16 a3)
+{
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+  __int16 *v5; // r9
+  __int16 v6; // ax
+  unsigned __int16 v8; // dx
+  __int64 v9; // rcx
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  __int16 v12; // r8
+  __int64 v13; // rdx
+  __int64 v14; // rcx
+  __int16 v15; // r8
+  __int64 v16; // rcx
+  const char *v17; // r9
+  _QWORD v18[3]; // [rsp+20h] [rbp-18h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+
+  if ( a3 == 1 )
+    wil::details::in1diag3::Throw_Hr(
+      retaddr,
+      (void *)0x3BE,
+      (int)"onecore\\base\\telemetry\\utc\\service\\scenarios\\base\\scenariossqlitetable.cpp",
+      (const char *)0x80070057LL,
+      v18[0]);
+  if ( Microsoft::Diagnostics::ScenariosSqliteTable::IsTrigger(a1, a3) )
+  {
+    v6 = 9;
+  }
+  else if ( (unsigned __int8)Microsoft::Diagnostics::ScenariosSqliteTable::IsFilter(v4, v3) )
+  {
+    v6 = 16;
+  }
+  else if ( Microsoft::Diagnostics::ScenariosSqliteTable::IsAction(v9, v8) )
+  {
+    v6 = 23;
+  }
+  else if ( v12 == 41 )
+  {
+    v6 = 30;
+  }
+  else if ( v12 == 42 )
+  {
+    v6 = 37;
+  }
+  else if ( (unsigned __int8)Microsoft::Diagnostics::ScenariosSqliteTable::IsTraceProfile(v11, v10) )
+  {
+    v6 = 44;
+  }
+  else if ( v15 == 49 )
+  {
+    v6 = 51;
+  }
+  else
+  {
+    if ( !(unsigned __int8)Microsoft::Diagnostics::ScenariosSqliteTable::IsTelemetryEvent(v14, v13) )
+    {
+      v18[1] = 40LL;
+      v18[0] = L"ConvertScenarioDbObjectTypeToAddRefQuery";
+      Microsoft::Diagnostics::ScenariosSqliteTable::PrepareForFailFastAt(v16, v18);
+      wil::details::in1diag3::_FailFast_Unexpected(
+        retaddr,
+        (void *)0x3E3,
+        (int)"onecore\\base\\telemetry\\utc\\service\\scenarios\\base\\scenariossqlitetable.cpp",
+        v17);
+    }
+    v6 = 59;
+  }
+  *v5 = v6;
+  return v5;
+}

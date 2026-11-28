@@ -1,0 +1,12 @@
+/*
+ * XREFs of ??_ECProtocolActivatedEventArgs@@GEA@EAAPEAXI@Z @ 0x180015D00
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void *__fastcall CProtocolActivatedEventArgs::`vector deleting destructor'(__int64 a1, unsigned int a2)
+{
+  return CProtocolActivatedEventArgs::`vector deleting destructor'((CProtocolActivatedEventArgs *)(a1 - 64), a2);
+}

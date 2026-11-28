@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CompositionDevice::CompositionDevice_::_1_::dtor$4 @ 0x180602C0F
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CompositionDevice::CompositionDevice_::_1_::dtor_4(__int64 a1, __int64 a2)
+{
+  winrt::Windows::Storage::FileProperties::ImageProperties::~ImageProperties((winrt::Windows::Storage::FileProperties::ImageProperties *)(*(_QWORD *)(a2 + 48) + 80LL));
+}

@@ -1,0 +1,262 @@
+/*
+ * XREFs of ?XwpParseHotspot2Config@@YAKPEAUIXMLDOMNode@@PEAU_DOT11_AC_PROFILE@@@Z @ 0x180248288
+ * Callers:
+ *     ?XwParseWlanProfile@@YAKPEAUIXMLDOMNode@@PEAU_PM_PROFILE@@PEAK@Z @ 0x180247D04 (-XwParseWlanProfile@@YAKPEAUIXMLDOMNode@@PEAU_PM_PROFILE@@PEAK@Z.c)
+ * Callees:
+ *     ??0?$CComPtr@UIXMLDOMNodeList@@@ATL@@QEAA@XZ @ 0x180014030 (--0-$CComPtr@UIXMLDOMNodeList@@@ATL@@QEAA@XZ.c)
+ *     ??1?$CComPtr@UIConnectionInfo@@@ATL@@QEAA@XZ @ 0x1800A3C18 (--1-$CComPtr@UIConnectionInfo@@@ATL@@QEAA@XZ.c)
+ *     ?XcGetFirstNode@@YAKPEAUIXMLDOMNode@@PEBGPEAPEAU1@@Z @ 0x18024662C (-XcGetFirstNode@@YAKPEAUIXMLDOMNode@@PEBGPEAPEAU1@@Z.c)
+ *     ?XcGetItemNodeTypedValue@@YAKPEAUIXMLDOMNodeList@@JPEAUtagVARIANT@@@Z @ 0x180246740 (-XcGetItemNodeTypedValue@@YAKPEAUIXMLDOMNodeList@@JPEAUtagVARIANT@@@Z.c)
+ *     ?XcGetNodeTypedValue@@YAKPEAUIXMLDOMNode@@PEBGPEAUtagVARIANT@@@Z @ 0x180246CF4 (-XcGetNodeTypedValue@@YAKPEAUIXMLDOMNode@@PEBGPEAUtagVARIANT@@@Z.c)
+ *     ?XcGetNodes@@YAKPEAUIXMLDOMNode@@PEBGPEAPEAUIXMLDOMNodeList@@PEAJ@Z @ 0x180246FB0 (-XcGetNodes@@YAKPEAUIXMLDOMNode@@PEBGPEAPEAUIXMLDOMNodeList@@PEAJ@Z.c)
+ *     ?XcGetVarHexBinaryValue@@YAKUtagVARIANT@@PEAPEAEPEAK@Z @ 0x18024717C (-XcGetVarHexBinaryValue@@YAKUtagVARIANT@@PEAPEAEPEAK@Z.c)
+ *     ?Xc_Process_user_allocate@@YAPEAX_K@Z @ 0x1802473FC (-Xc_Process_user_allocate@@YAPEAX_K@Z.c)
+ *     ?Xc_Process_user_free@@YAXPEAX@Z @ 0x180247460 (-Xc_Process_user_free@@YAXPEAX@Z.c)
+ *     WcDuplicateString @ 0x180247ADC (WcDuplicateString.c)
+ */
+
+__int64 __fastcall XwpParseHotspot2Config(struct IXMLDOMNode *a1, struct _DOT11_AC_PROFILE *a2)
+{
+  __int64 v4; // r13
+  unsigned int FirstNode; // ebx
+  _QWORD *v6; // rax
+  int v7; // eax
+  int v8; // ebx
+  int *v9; // rcx
+  int v10; // esi
+  __int64 v11; // r14
+  __int64 v12; // r15
+  __int64 v13; // rdx
+  int v14; // ebx
+  int v15; // eax
+  int *v16; // rcx
+  int v17; // esi
+  __int64 v18; // r14
+  __int64 v19; // r15
+  __int64 v20; // r12
+  __int64 v21; // rdx
+  __int64 v22; // r13
+  __int64 v23; // rdx
+  int v24; // esi
+  int v25; // eax
+  int *v26; // rcx
+  int v27; // r14d
+  __int64 v28; // r12
+  unsigned int VarHexBinaryValue; // eax
+  void *v30; // r15
+  unsigned int v31; // ecx
+  void *v32; // r8
+  struct IXMLDOMNode *v34; // [rsp+20h] [rbp-79h] BYREF
+  VARIANTARG v35; // [rsp+28h] [rbp-71h] BYREF
+  __int64 v36; // [rsp+40h] [rbp-59h] BYREF
+  struct IXMLDOMNode *v37; // [rsp+48h] [rbp-51h] BYREF
+  struct IXMLDOMNode *v38; // [rsp+50h] [rbp-49h] BYREF
+  struct IXMLDOMNode *v39; // [rsp+58h] [rbp-41h] BYREF
+  struct IXMLDOMNodeList *v40; // [rsp+60h] [rbp-39h] BYREF
+  struct IXMLDOMNodeList *v41; // [rsp+68h] [rbp-31h] BYREF
+  struct IXMLDOMNodeList *v42; // [rsp+70h] [rbp-29h] BYREF
+  __int64 v43; // [rsp+78h] [rbp-21h] BYREF
+  VARIANTARG pvarg; // [rsp+80h] [rbp-19h] BYREF
+  struct tagVARIANT v45; // [rsp+A0h] [rbp+7h] BYREF
+  rsize_t SourceSize; // [rsp+110h] [rbp+77h] BYREF
+  void *Source; // [rsp+118h] [rbp+7Fh] BYREF
+
+  ATL::CComPtr<IXMLDOMNodeList>::CComPtr<IXMLDOMNodeList>(&v34);
+  ATL::CComPtr<IXMLDOMNodeList>::CComPtr<IXMLDOMNodeList>(&v43);
+  ATL::CComPtr<IXMLDOMNodeList>::CComPtr<IXMLDOMNodeList>(&v38);
+  ATL::CComPtr<IXMLDOMNodeList>::CComPtr<IXMLDOMNodeList>(&v39);
+  ATL::CComPtr<IXMLDOMNodeList>::CComPtr<IXMLDOMNodeList>(&v37);
+  ATL::CComPtr<IXMLDOMNodeList>::CComPtr<IXMLDOMNodeList>(&v40);
+  ATL::CComPtr<IXMLDOMNodeList>::CComPtr<IXMLDOMNodeList>(&v41);
+  ATL::CComPtr<IXMLDOMNodeList>::CComPtr<IXMLDOMNodeList>(&v42);
+  VariantInit(&pvarg);
+  v4 = 0LL;
+  LODWORD(SourceSize) = 0;
+  LODWORD(Source) = 0;
+  LODWORD(v36) = 0;
+  FirstNode = XcGetFirstNode(a1, (const OLECHAR *)L"WLANProfile:Hotspot2", &v34);
+  if ( !FirstNode )
+  {
+    FirstNode = XcGetNodeTypedValue(v34, L"WLANProfile:DomainName", &pvarg);
+    if ( !FirstNode )
+    {
+      v6 = Xc_Process_user_allocate(0x20uLL);
+      *((_QWORD *)a2 + 7) = v6;
+      if ( !v6 )
+      {
+LABEL_4:
+        FirstNode = GetLastError();
+        goto LABEL_46;
+      }
+      FirstNode = WcDuplicateString(pvarg.bstrVal, v6);
+      VariantClear(&pvarg);
+      if ( FirstNode )
+        goto LABEL_46;
+      if ( !(unsigned int)XcGetFirstNode(v34, (const OLECHAR *)L"WLANProfile:NAIRealm", &v38)
+        && !(unsigned int)XcGetNodes(v38, L"WLANProfile:name", &v40, (int *)&SourceSize) )
+      {
+        v7 = 1;
+        v8 = SourceSize;
+        if ( (int)SourceSize > 0 )
+          v7 = SourceSize;
+        *(_QWORD *)(*((_QWORD *)a2 + 7) + 24LL) = Xc_Process_user_allocate(((__int64)v7 << 9) + 8);
+        v9 = *(int **)(*((_QWORD *)a2 + 7) + 24LL);
+        if ( !v9 )
+          goto LABEL_4;
+        *v9 = v8;
+        v10 = 0;
+        if ( v8 > 0 )
+        {
+          v11 = 0LL;
+          v12 = 0LL;
+          do
+          {
+            VariantInit(&v35);
+            if ( !(unsigned int)XcGetItemNodeTypedValue(v40, (unsigned int)v10, &v35) )
+            {
+              v13 = -1LL;
+              do
+                ++v13;
+              while ( *(_WORD *)(v35.llVal + 2 * v13) );
+              *(_WORD *)(*(_QWORD *)(*((_QWORD *)a2 + 7) + 24LL) + v11 + 8) = v13;
+              memcpy_s(
+                (void *const)(v12 + *(_QWORD *)(*((_QWORD *)a2 + 7) + 24LL) + 10LL),
+                0x1FCuLL,
+                v35.bstrVal,
+                2LL * (unsigned __int16)v13);
+            }
+            VariantClear(&v35);
+            VariantClear(&v35);
+            ++v10;
+            v12 += 512LL;
+            v11 += 512LL;
+          }
+          while ( v10 < v8 );
+        }
+      }
+      if ( !(unsigned int)XcGetFirstNode(v34, (const OLECHAR *)L"WLANProfile:Network3GPP", &v39)
+        && !(unsigned int)XcGetNodes(v39, L"WLANProfile:PLMNID", &v41, (int *)&Source) )
+      {
+        v14 = (int)Source;
+        v15 = 1;
+        if ( (int)Source > 0 )
+          v15 = (int)Source;
+        *(_QWORD *)(*((_QWORD *)a2 + 7) + 16LL) = Xc_Process_user_allocate(14LL * v15 + 8);
+        v16 = *(int **)(*((_QWORD *)a2 + 7) + 16LL);
+        if ( !v16 )
+          goto LABEL_4;
+        *v16 = v14;
+        v17 = 0;
+        if ( v14 > 0 )
+        {
+          v18 = 0LL;
+          v19 = 0LL;
+          v20 = 0LL;
+          do
+          {
+            VariantInit(&v35);
+            if ( !(unsigned int)XcGetItemNodeTypedValue(v41, (unsigned int)v17, &v35) )
+            {
+              v21 = -1LL;
+              do
+                ++v21;
+              while ( *(_WORD *)(v35.llVal + 2 * v21) );
+              v22 = (unsigned __int16)v21;
+              *(_WORD *)(*(_QWORD *)(*((_QWORD *)a2 + 7) + 16LL) + v19 + 8) = v21;
+              if ( memcpy_s(
+                     (void *const)(v20 + *(_QWORD *)(*((_QWORD *)a2 + 7) + 16LL) + 10LL),
+                     0xAuLL,
+                     v35.bstrVal,
+                     2LL * (unsigned __int16)v21) )
+              {
+                v4 = 0LL;
+              }
+              else
+              {
+                v23 = v18 + v22;
+                v4 = 0LL;
+                *(_WORD *)(*(_QWORD *)(*((_QWORD *)a2 + 7) + 16LL) + 2 * v23 + 10) = 0;
+              }
+            }
+            VariantClear(&v35);
+            VariantClear(&v35);
+            ++v17;
+            v20 += 14LL;
+            v19 += 14LL;
+            v18 += 7LL;
+          }
+          while ( v17 < v14 );
+        }
+      }
+      FirstNode = XcGetFirstNode(v34, (const OLECHAR *)L"WLANProfile:RoamingConsortium", &v37);
+      if ( !FirstNode )
+      {
+        FirstNode = XcGetNodes(v37, L"WLANProfile:OUI", &v42, (int *)&v36);
+        if ( !FirstNode )
+        {
+          v24 = v36;
+          v25 = 1;
+          if ( (int)v36 > 0 )
+            v25 = v36;
+          *(_QWORD *)(*((_QWORD *)a2 + 7) + 8LL) = Xc_Process_user_allocate(8LL * v25 + 8);
+          v26 = *(int **)(*((_QWORD *)a2 + 7) + 8LL);
+          if ( !v26 )
+            goto LABEL_4;
+          *v26 = v24;
+          v27 = 0;
+          if ( v24 > 0 )
+          {
+            v28 = 0LL;
+            do
+            {
+              VariantInit(&v35);
+              ATL::CComPtr<IXMLDOMNodeList>::CComPtr<IXMLDOMNodeList>(&v36);
+              Source = 0LL;
+              LODWORD(SourceSize) = 0;
+              FirstNode = XcGetItemNodeTypedValue(v42, (unsigned int)v27, &v35);
+              if ( !FirstNode )
+              {
+                v45 = v35;
+                VarHexBinaryValue = XcGetVarHexBinaryValue(
+                                      &v45,
+                                      (unsigned __int8 **)&Source,
+                                      (unsigned int *)&SourceSize);
+                v30 = Source;
+                FirstNode = VarHexBinaryValue;
+                if ( !VarHexBinaryValue )
+                {
+                  v31 = SourceSize;
+                  if ( (unsigned int)SourceSize <= 5 )
+                  {
+                    v32 = Source;
+                    *(_WORD *)(*(_QWORD *)(*((_QWORD *)a2 + 7) + 8LL) + v28 + 8) = SourceSize;
+                    memcpy_s((void *const)(v4 + *(_QWORD *)(*((_QWORD *)a2 + 7) + 8LL) + 10LL), 5uLL, v32, v31);
+                  }
+                }
+                if ( v30 )
+                  Xc_Process_user_free(v30);
+              }
+              ATL::CComPtr<IConnectionInfo>::~CComPtr<IConnectionInfo>(&v36);
+              VariantClear(&v35);
+              ++v27;
+              v4 += 8LL;
+              v28 += 8LL;
+            }
+            while ( v27 < v24 );
+          }
+        }
+      }
+    }
+  }
+LABEL_46:
+  VariantClear(&pvarg);
+  ATL::CComPtr<IConnectionInfo>::~CComPtr<IConnectionInfo>(&v42);
+  ATL::CComPtr<IConnectionInfo>::~CComPtr<IConnectionInfo>(&v41);
+  ATL::CComPtr<IConnectionInfo>::~CComPtr<IConnectionInfo>(&v40);
+  ATL::CComPtr<IConnectionInfo>::~CComPtr<IConnectionInfo>(&v37);
+  ATL::CComPtr<IConnectionInfo>::~CComPtr<IConnectionInfo>(&v39);
+  ATL::CComPtr<IConnectionInfo>::~CComPtr<IConnectionInfo>(&v38);
+  ATL::CComPtr<IConnectionInfo>::~CComPtr<IConnectionInfo>(&v43);
+  ATL::CComPtr<IConnectionInfo>::~CComPtr<IConnectionInfo>(&v34);
+  return FirstNode;
+}

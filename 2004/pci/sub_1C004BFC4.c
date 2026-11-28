@@ -1,0 +1,30 @@
+/*
+ * XREFs of sub_1C004BFC4 @ 0x1C004BFC4
+ * Callers:
+ *     sub_1C004BEE4 @ 0x1C004BEE4 (sub_1C004BEE4.c)
+ * Callees:
+ *     <none>
+ */
+
+char __fastcall sub_1C004BFC4(int a1, char a2, __int16 a3)
+{
+  if ( a1 == 4 )
+  {
+    if ( (a2 & 1) == 0 || (a2 & 2) == 0 || (a2 & 4) != 0 && (a2 & 8) == 0 )
+      return 0;
+  }
+  else
+  {
+    if ( a1 == 6 )
+    {
+      if ( (a2 & 1) == 0 || (a2 & 2) == 0 || (a2 & 4) == 0 || (a2 & 8) == 0 || (a2 & 0x10) == 0 )
+        return 0;
+      return (a2 & 0x40) != 0;
+    }
+    if ( (a2 & 1) != 0 || (a2 & 2) != 0 || (a2 & 0x10) != 0 )
+      return 0;
+  }
+  if ( a3 )
+    return (a2 & 0x40) != 0;
+  return 1;
+}

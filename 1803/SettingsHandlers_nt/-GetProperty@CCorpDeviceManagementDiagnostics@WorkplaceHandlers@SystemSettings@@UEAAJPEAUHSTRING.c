@@ -1,0 +1,52 @@
+/*
+ * XREFs of ?GetProperty@CCorpDeviceManagementDiagnostics@WorkplaceHandlers@SystemSettings@@UEAAJPEAUHSTRING__@@PEAPEAUIInspectable@@@Z @ 0x1801B4910
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?IsHstringEqual@DataModel@SystemSettings@@YA_NPEAUHSTRING__@@PEBG@Z @ 0x180012450 (-IsHstringEqual@DataModel@SystemSettings@@YA_NPEAUHSTRING__@@PEBG@Z.c)
+ *     __security_check_cookie @ 0x180018C30 (__security_check_cookie.c)
+ *     memset_0 @ 0x180019238 (memset_0.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18008DE14 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?CreateString@PropValueHelper@DataModel@SystemSettings@@SAJPEBGPEAPEAUIInspectable@@@Z @ 0x180090114 (-CreateString@PropValueHelper@DataModel@SystemSettings@@SAJPEBGPEAPEAUIInspectable@@@Z.c)
+ */
+
+__int64 __fastcall SystemSettings::WorkplaceHandlers::CCorpDeviceManagementDiagnostics::GetProperty(
+        SystemSettings::WorkplaceHandlers::CCorpDeviceManagementDiagnostics *this,
+        SystemSettings::DataModel *a2,
+        struct IInspectable **a3)
+{
+  signed int LastError; // eax
+  int String; // ebx
+  __int64 v6; // rdx
+  WCHAR Dst[264]; // [rsp+20h] [rbp-228h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+248h] [rbp+0h]
+
+  if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1803CEC08, (const unsigned __int16 *)a3) )
+  {
+    memset_0(Dst, 0, 0x208uLL);
+    if ( !ExpandEnvironmentStringsW(L"%PUBLIC%\\Documents\\MDMDiagnostics\\MDMDiagReport.xml", Dst, 0x104u) )
+    {
+      LastError = GetLastError();
+      String = LastError;
+      if ( LastError > 0 )
+        String = (unsigned __int16)LastError | 0x80070000;
+      if ( String >= 0 )
+        return (unsigned int)String;
+      v6 = 300LL;
+LABEL_7:
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        v6,
+        (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\workplace\\src\\accountenthusiast.cpp",
+        (const char *)(unsigned int)String);
+      return (unsigned int)String;
+    }
+    String = SystemSettings::DataModel::PropValueHelper::CreateString(Dst, a3);
+    if ( String < 0 )
+    {
+      v6 = 301LL;
+      goto LABEL_7;
+    }
+  }
+  return 0LL;
+}

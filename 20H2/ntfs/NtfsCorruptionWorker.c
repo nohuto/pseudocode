@@ -1,0 +1,44 @@
+/*
+ * XREFs of NtfsCorruptionWorker @ 0x1C0201D90
+ * Callers:
+ *     <none>
+ * Callees:
+ *     NtfsReleaseVcb @ 0x1C00059A0 (NtfsReleaseVcb.c)
+ *     NtfsTelemetryGuard @ 0x1C000A9A4 (NtfsTelemetryGuard.c)
+ *     NtfsStatusTraceAndDebugInternal @ 0x1C000C760 (NtfsStatusTraceAndDebugInternal.c)
+ *     NtfsAcquireSharedVcb @ 0x1C0117410 (NtfsAcquireSharedVcb.c)
+ *     NtfsFillVcbVolumeName @ 0x1C01579C8 (NtfsFillVcbVolumeName.c)
+ *     NtfsFillVcbVolumeGuid @ 0x1C0188554 (NtfsFillVcbVolumeGuid.c)
+ *     NtfsEventLogCorruption @ 0x1C02023C8 (NtfsEventLogCorruption.c)
+ *     NtfsUninitializeCorruptionReference @ 0x1C02057D8 (NtfsUninitializeCorruptionReference.c)
+ *     NtfsTelemetryCorruption @ 0x1C0254DC8 (NtfsTelemetryCorruption.c)
+ */
+
+void __fastcall NtfsCorruptionWorker(__int64 a1, __int64 a2)
+{
+  __int64 v4; // rsi
+  char v5; // r14
+  int v6; // eax
+
+  v4 = *(_QWORD *)(a1 + 96);
+  v5 = 0;
+  NtfsFillVcbVolumeGuid(a1);
+  NtfsFillVcbVolumeName(a1, v4, 0);
+  if ( !ExIsResourceAcquiredSharedLite((PERESOURCE)(v4 + 2168)) )
+  {
+    NtfsAcquireSharedVcb(a1, v4, 1);
+    v5 = 1;
+  }
+  v6 = *(_DWORD *)(a2 + 16);
+  if ( (v6 & 1) != 0 )
+  {
+    NtfsEventLogCorruption(a1, v4, a2, *(_DWORD *)(a2 + 20), *(_DWORD *)(a2 + 24), *(_DWORD *)(a2 + 40));
+    v6 = *(_DWORD *)(a2 + 16);
+  }
+  if ( (v6 & 2) != 0 && NtfsTelemetryGuard(0x200u) )
+    NtfsTelemetryCorruption(a1, v4, a2, *(_DWORD *)(a2 + 20), *(_DWORD *)(a2 + 24), *(_QWORD *)(a2 + 32));
+  if ( v5 )
+    NtfsReleaseVcb(a1, v4);
+  NtfsUninitializeCorruptionReference(a2);
+  ExFreePoolWithTag((PVOID)a2, 0);
+}

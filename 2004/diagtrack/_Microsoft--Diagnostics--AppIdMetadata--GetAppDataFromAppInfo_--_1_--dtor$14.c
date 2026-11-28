@@ -1,0 +1,12 @@
+/*
+ * XREFs of _Microsoft::Diagnostics::AppIdMetadata::GetAppDataFromAppInfo_::_1_::dtor$14 @ 0x1802B070C
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall Microsoft::Diagnostics::AppIdMetadata::GetAppDataFromAppInfo_::_1_::dtor_14(__int64 a1, __int64 a2)
+{
+  return std::wstring::_Tidy_deallocate(a2 + 1216);
+}

@@ -1,0 +1,48 @@
+/*
+ * XREFs of ??$UserDragToRearrangeIcons@AEAI@DesktopIconLayoutTelemetry@@SAXAEAI@Z @ 0x18044B978
+ * Callers:
+ *     _lambda_9466ed078e3d93f77866b6c19bde2f95_::operator() @ 0x180132A9C (_lambda_9466ed078e3d93f77866b6c19bde2f95_--operator().c)
+ * Callees:
+ *     ?get@?$static_lazy@VDesktopIconLayoutLogging@@@details@wil@@QEAAPEAVDesktopIconLayoutLogging@@P6AXXZ@Z @ 0x180037670 (-get@-$static_lazy@VDesktopIconLayoutLogging@@@details@wil@@QEAAPEAVDesktopIconLayoutLogging@@P6.c)
+ *     _tlgWriteTransfer_EtwEventWriteTransfer @ 0x180039DC0 (_tlgWriteTransfer_EtwEventWriteTransfer.c)
+ *     _tlgKeywordOn @ 0x180074FC8 (_tlgKeywordOn.c)
+ *     __security_check_cookie @ 0x180113DD0 (__security_check_cookie.c)
+ */
+
+char __fastcall DesktopIconLayoutTelemetry::UserDragToRearrangeIcons<unsigned int &>(int *a1)
+{
+  _QWORD *v2; // rax
+  _DWORD *v3; // rcx
+  __int64 v4; // rcx
+  int v5; // eax
+  int v7; // [rsp+30h] [rbp-48h] BYREF
+  _BYTE v8[32]; // [rsp+38h] [rbp-40h] BYREF
+  int *v9; // [rsp+58h] [rbp-20h]
+  int v10; // [rsp+60h] [rbp-18h]
+  int v11; // [rsp+64h] [rbp-14h]
+
+  v2 = wil::details::static_lazy<DesktopIconLayoutLogging>::get(
+         (__int64)a1,
+         _lambda_fe7576f68770405f7a410c84a9e96f6b_::_lambda_invoker_cdecl_);
+  v3 = (_DWORD *)v2[1];
+  if ( *v3 > 5u )
+  {
+    LOBYTE(v2) = tlgKeywordOn((__int64)v3, 0x400000000000LL);
+    if ( (_BYTE)v2 )
+    {
+      v5 = *a1;
+      v11 = 0;
+      v7 = v5;
+      v10 = 4;
+      v9 = &v7;
+      LOBYTE(v2) = tlgWriteTransfer_EtwEventWriteTransfer(
+                     v4,
+                     (unsigned __int8 *)dword_18064142B,
+                     0LL,
+                     0LL,
+                     3u,
+                     (PEVENT_DATA_DESCRIPTOR)v8);
+    }
+  }
+  return (char)v2;
+}

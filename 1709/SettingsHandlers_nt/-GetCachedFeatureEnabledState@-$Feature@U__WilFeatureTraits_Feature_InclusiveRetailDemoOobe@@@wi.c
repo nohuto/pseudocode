@@ -1,0 +1,58 @@
+/*
+ * XREFs of ?GetCachedFeatureEnabledState@?$Feature@U__WilFeatureTraits_Feature_InclusiveRetailDemoOobe@@@wil@@CA?AW4wil_details_CachedFeatureEnabledState@@_N@Z @ 0x1801BAEA4
+ * Callers:
+ *     ?ReportUsageToService@?$Feature@U__WilFeatureTraits_Feature_InclusiveRetailDemoOobe@@@wil@@CAX_NW4ReportingKind@2@_K@Z @ 0x1801BB194 (-ReportUsageToService@-$Feature@U__WilFeatureTraits_Feature_InclusiveRetailDemoOobe@@@wil@@CAX_N.c)
+ * Callees:
+ *     ?SubscribeFeaturePropertyCacheToEnabledStateChanges@EnabledStateManager@details@wil@@QEAAXPEATwil_details_FeaturePropertyCache@@W4wil_FeatureChangeTime@@@Z @ 0x180070808 (-SubscribeFeaturePropertyCacheToEnabledStateChanges@EnabledStateManager@details@wil@@QEAAXPEATwi.c)
+ *     ?wil_details_HasTestState@@YAHIW4wil_details_FeatureTestStateKind@@PEAUwil_details_FeatureTestState@@@Z @ 0x180071C20 (-wil_details_HasTestState@@YAHIW4wil_details_FeatureTestStateKind@@PEAUwil_details_FeatureTestSt.c)
+ *     ?wil_details_ModifyFeatureData@@YAHPEATwil_details_FeaturePropertyCache@@P6AH0PEAX@Z1@Z @ 0x180071D34 (-wil_details_ModifyFeatureData@@YAHPEATwil_details_FeaturePropertyCache@@P6AH0PEAX@Z1@Z.c)
+ *     ?GetCurrentFeatureEnabledState@?$Feature@U__WilFeatureTraits_Feature_InclusiveRetailDemoOobe@@@wil@@CA?AW4wil_details_CachedFeatureEnabledState@@_NPEAW4wil_details_CachedHasNotificationState@@@Z @ 0x1801BAF50 (-GetCurrentFeatureEnabledState@-$Feature@U__WilFeatureTraits_Feature_InclusiveRetailDemoOobe@@@w.c)
+ */
+
+__int64 __fastcall wil::Feature<__WilFeatureTraits_Feature_InclusiveRetailDemoOobe>::GetCachedFeatureEnabledState(
+        __int64 a1)
+{
+  int v1; // ebx
+  unsigned int v2; // edi
+  unsigned int CurrentFeatureEnabledState; // eax
+  unsigned int (__fastcall *v4)(signed __int32 *, void *); // rdx
+  unsigned __int64 v5; // r8
+  __int128 v7; // [rsp+20h] [rbp-28h] BYREF
+  void *v8; // [rsp+50h] [rbp+8h] BYREF
+
+  LOBYTE(v8) = a1;
+  v1 = `wil::Feature<__WilFeatureTraits_Feature_InclusiveRetailDemoOobe>::GetFeaturePropertyCache'::`2'::data & 3;
+  v2 = v1;
+  if ( (`wil::Feature<__WilFeatureTraits_Feature_InclusiveRetailDemoOobe>::GetFeaturePropertyCache'::`2'::data & 3) == 0
+    || (`wil::Feature<__WilFeatureTraits_Feature_InclusiveRetailDemoOobe>::GetFeaturePropertyCache'::`2'::data & 0x30) == 0 )
+  {
+    LODWORD(v8) = 0;
+    CurrentFeatureEnabledState = wil::Feature<__WilFeatureTraits_Feature_InclusiveRetailDemoOobe>::GetCurrentFeatureEnabledState(
+                                   a1,
+                                   &v8);
+    if ( !v1 )
+      v2 = CurrentFeatureEnabledState;
+    wil::details::EnabledStateManager::SubscribeFeaturePropertyCacheToEnabledStateChanges(
+      (RTL_SRWLOCK *)&wil::details::g_enabledStateManager,
+      (__int64)&`wil::Feature<__WilFeatureTraits_Feature_InclusiveRetailDemoOobe>::GetFeaturePropertyCache'::`2'::data,
+      0);
+    if ( !g_wil_details_testStates || !(unsigned int)wil_details_HasTestState(8875878, 0, &v7) )
+    {
+      if ( v1 )
+      {
+        v5 = (unsigned int)v8;
+        v4 = (unsigned int (__fastcall *)(signed __int32 *, void *))wil_details_SetHasNotificationStateCallback;
+      }
+      else
+      {
+        v4 = (unsigned int (__fastcall *)(signed __int32 *, void *))wil_details_SetEnabledAndHasNotificationStateCallback;
+        v5 = v2 | (unsigned __int64)(unsigned int)((_DWORD)v8 << 8);
+      }
+      wil_details_ModifyFeatureData(
+        (union wil_details_FeaturePropertyCache *)&`wil::Feature<__WilFeatureTraits_Feature_InclusiveRetailDemoOobe>::GetFeaturePropertyCache'::`2'::data,
+        v4,
+        (void *)v5);
+    }
+  }
+  return v2;
+}

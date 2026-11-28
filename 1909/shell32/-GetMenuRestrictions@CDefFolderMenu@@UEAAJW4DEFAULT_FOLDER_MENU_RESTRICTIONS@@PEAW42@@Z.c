@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?GetMenuRestrictions@CDefFolderMenu@@UEAAJW4DEFAULT_FOLDER_MENU_RESTRICTIONS@@PEAW42@@Z @ 0x1800CE4A0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CDefFolderMenu::GetMenuRestrictions(
+        CDefFolderMenu *this,
+        enum DEFAULT_FOLDER_MENU_RESTRICTIONS a2,
+        enum DEFAULT_FOLDER_MENU_RESTRICTIONS *a3)
+{
+  *a3 = a2 & *((_DWORD *)this + 321);
+  return 0LL;
+}

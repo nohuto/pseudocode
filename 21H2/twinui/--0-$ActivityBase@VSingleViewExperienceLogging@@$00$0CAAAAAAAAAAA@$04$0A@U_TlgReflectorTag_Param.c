@@ -1,0 +1,42 @@
+/*
+ * XREFs of ??0?$ActivityBase@VSingleViewExperienceLogging@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA@PEBD_N@Z @ 0x18003C9FC
+ * Callers:
+ *     ??$?0PEBGPEBGIAEBQEAUHWND__@@@Hide@SingleViewExperienceTelemetry@@AEAA@U?$integral_constant@D$0A@@wistd@@$$QEAPEBG1$$QEAIAEBQEAUHWND__@@@Z @ 0x180012AEC (--$-0PEBGPEBGIAEBQEAUHWND__@@@Hide@SingleViewExperienceTelemetry@@AEAA@U-$integral_constant@D$0A.c)
+ *     ?CancelWaitForWindowReadyForPresentation@CSingleViewShellExperience@@AEAAXXZ @ 0x180012C98 (-CancelWaitForWindowReadyForPresentation@CSingleViewShellExperience@@AEAAXXZ.c)
+ *     ?OnViewStateChanged@CSingleViewShellExperience@@QEAAJPEAUIShellExperienceViewStateChangedEventArgs@Experience@Shell@Internal@Windows@@@Z @ 0x180040364 (-OnViewStateChanged@CSingleViewShellExperience@@QEAAJPEAUIShellExperienceViewStateChangedEventAr.c)
+ *     ?Launch@CSingleViewShellExperience@@QEAAJXZ @ 0x18022FBF0 (-Launch@CSingleViewShellExperience@@QEAAJXZ.c)
+ *     ?OnClientWindowReadyForPresentationChanged@CSingleViewShellExperience@@AEAAJPEAUIClientWindowState@ViewManagerInterop@Shell@Internal@Windows@@PEAUIClientWindowReadyForPresentationChangedEventArgs@3456@@Z @ 0x180230260 (-OnClientWindowReadyForPresentationChanged@CSingleViewShellExperience@@AEAAJPEAUIClientWindowSta.c)
+ *     ?Show@CSingleViewShellExperience@@QEAAJW4ShowOptions@1@@Z @ 0x18023080C (-Show@CSingleViewShellExperience@@QEAAJW4ShowOptions@1@@Z.c)
+ *     ?Uncloak@CSingleViewShellExperience@@QEAAJXZ @ 0x18023293C (-Uncloak@CSingleViewShellExperience@@QEAAJXZ.c)
+ *     ?WaitForWindowReadyForPresentation@CSingleViewShellExperience@@AEAAJW4ShowOptions@1@@Z @ 0x180232A90 (-WaitForWindowReadyForPresentation@CSingleViewShellExperience@@AEAAJW4ShowOptions@1@@Z.c)
+ * Callees:
+ *     ??0ThreadFailureCallbackHolder@details@wil@@QEAA@PEAUIFailureCallback@12@PEAUCallContextInfo@2@_N@Z @ 0x18003CB4C (--0ThreadFailureCallbackHolder@details@wil@@QEAA@PEAUIFailureCallback@12@PEAUCallContextInfo@2@_.c)
+ *     memset_0 @ 0x1800BA8F1 (memset_0.c)
+ */
+
+struct wil::details::IFailureCallback *__fastcall wil::ActivityBase<SingleViewExperienceLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<SingleViewExperienceLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>(
+        struct wil::details::IFailureCallback *a1,
+        __int64 a2)
+{
+  *(_QWORD *)a1 = &wil::ActivityBase<SingleViewExperienceLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::`vftable';
+  wil::details::ThreadFailureCallbackHolder::ThreadFailureCallbackHolder(
+    (struct wil::details::IFailureCallback *)((char *)a1 + 8),
+    a1,
+    (struct wil::details::IFailureCallback *)((char *)a1 + 96),
+    0);
+  *((_QWORD *)a1 + 6) = (char *)a1 + 56;
+  *((_DWORD *)a1 + 14) = 0;
+  *((_DWORD *)a1 + 24) = 0;
+  *((_QWORD *)a1 + 14) = 0LL;
+  *((_DWORD *)a1 + 33) = 0;
+  *((_BYTE *)a1 + 60) = 0;
+  *((_BYTE *)a1 + 120) = 0;
+  *((_QWORD *)a1 + 13) = a2;
+  *((_DWORD *)a1 + 32) = 1;
+  *((_QWORD *)a1 + 35) = 0LL;
+  *((_QWORD *)a1 + 36) = 0LL;
+  memset_0((char *)a1 + 136, 0, 0x90uLL);
+  *((_QWORD *)a1 + 37) = 0LL;
+  *((_QWORD *)a1 + 38) = 0LL;
+  return a1;
+}

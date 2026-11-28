@@ -1,46 +1,46 @@
 /*
- * XREFs of PmGetDriveLayoutEx @ 0x1C0002B60
+ * XREFs of PmGetDriveLayoutEx @ 0x1C0002B90
  * Callers:
- *     ?PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z @ 0x1C0008570 (-PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z.c)
- *     PmGrowPartition @ 0x1C000F6AC (PmGrowPartition.c)
- *     PmIoctlGetDriveLayoutEx @ 0x1C001C494 (PmIoctlGetDriveLayoutEx.c)
- *     PartitionIoctlGetLengthInfo @ 0x1C001C594 (PartitionIoctlGetLengthInfo.c)
- *     PartitionIoctlGetPartitionInfoEx @ 0x1C001C788 (PartitionIoctlGetPartitionInfoEx.c)
- *     PartitionIoctlSetPartitionInfo @ 0x1C001E74C (PartitionIoctlSetPartitionInfo.c)
- *     PmCreateDisk @ 0x1C001E9A4 (PmCreateDisk.c)
- *     PmIoctlUpdateProperties @ 0x1C001EA70 (PmIoctlUpdateProperties.c)
- *     PmIoctlSetDiskAttributes @ 0x1C001EAD4 (PmIoctlSetDiskAttributes.c)
- *     PmSetDriveLayoutEx @ 0x1C001ED08 (PmSetDriveLayoutEx.c)
- *     ?PmCollectTelemetry@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAU_DISK_TELEMETRY_INFO@@@Z @ 0x1C0021608 (-PmCollectTelemetry@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAU_DISK_TELEMETRY_INFO@@@Z.c)
- *     PmIoctlGetDriveGeometryEx @ 0x1C00225C4 (PmIoctlGetDriveGeometryEx.c)
- *     PartitionIoctlGetPartitionAttributes @ 0x1C0022758 (PartitionIoctlGetPartitionAttributes.c)
- *     PmSetSystemCriticalFlag @ 0x1C0022C2C (PmSetSystemCriticalFlag.c)
- *     PmGetSnapshotInfo @ 0x1C00233F4 (PmGetSnapshotInfo.c)
- *     PmIoctlGetPartitionInfoEx @ 0x1C00235A8 (PmIoctlGetPartitionInfoEx.c)
- *     PartitionIoctlGetPartitionInfo @ 0x1C0025070 (PartitionIoctlGetPartitionInfo.c)
- *     PartitionIoctlManageBypassIo @ 0x1C0025198 (PartitionIoctlManageBypassIo.c)
- *     PartitionIoctlSetPartitionAttributes @ 0x1C00253E0 (PartitionIoctlSetPartitionAttributes.c)
- *     PartitionIoctlSetPartitionInfoEx @ 0x1C0025564 (PartitionIoctlSetPartitionInfoEx.c)
- *     PmIoctlGetDriveLayout @ 0x1C00257CC (PmIoctlGetDriveLayout.c)
- *     PmIoctlGrowPartition @ 0x1C0025BC0 (PmIoctlGrowPartition.c)
- *     PmIoctlQueryDiskSignature @ 0x1C0025CD0 (PmIoctlQueryDiskSignature.c)
- *     PmIoctlUpdateDriveSize @ 0x1C002638C (PmIoctlUpdateDriveSize.c)
- *     PmSetPartitionInformationEx @ 0x1C0026BE0 (PmSetPartitionInformationEx.c)
- *     ?PmCreateSnapshotPartition@@YAJPEAU_DEVICE_EXTENSION@@@Z @ 0x1C0027564 (-PmCreateSnapshotPartition@@YAJPEAU_DEVICE_EXTENSION@@@Z.c)
- *     PmSetSnapshotInfo @ 0x1C0027BA4 (PmSetSnapshotInfo.c)
+ *     ?PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z @ 0x1C00085C0 (-PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z.c)
+ *     PmGrowPartition @ 0x1C001023C (PmGrowPartition.c)
+ *     PmIoctlGetDriveLayoutEx @ 0x1C001D884 (PmIoctlGetDriveLayoutEx.c)
+ *     PartitionIoctlGetLengthInfo @ 0x1C001D984 (PartitionIoctlGetLengthInfo.c)
+ *     PartitionIoctlGetPartitionInfoEx @ 0x1C001DB78 (PartitionIoctlGetPartitionInfoEx.c)
+ *     PartitionIoctlSetPartitionInfo @ 0x1C001FBCC (PartitionIoctlSetPartitionInfo.c)
+ *     PmCreateDisk @ 0x1C001FE24 (PmCreateDisk.c)
+ *     PmIoctlUpdateProperties @ 0x1C001FEF0 (PmIoctlUpdateProperties.c)
+ *     PmIoctlSetDiskAttributes @ 0x1C001FF54 (PmIoctlSetDiskAttributes.c)
+ *     PmSetDriveLayoutEx @ 0x1C0020188 (PmSetDriveLayoutEx.c)
+ *     ?PmCollectTelemetry@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAU_DISK_TELEMETRY_INFO@@@Z @ 0x1C0022AB8 (-PmCollectTelemetry@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAU_DISK_TELEMETRY_INFO@@@Z.c)
+ *     PmIoctlGetDriveGeometryEx @ 0x1C0023A74 (PmIoctlGetDriveGeometryEx.c)
+ *     PartitionIoctlGetPartitionAttributes @ 0x1C0023C08 (PartitionIoctlGetPartitionAttributes.c)
+ *     PmSetSystemCriticalFlag @ 0x1C00240DC (PmSetSystemCriticalFlag.c)
+ *     PmGetSnapshotInfo @ 0x1C00248A4 (PmGetSnapshotInfo.c)
+ *     PmIoctlGetPartitionInfoEx @ 0x1C0024A58 (PmIoctlGetPartitionInfoEx.c)
+ *     PartitionIoctlGetPartitionInfo @ 0x1C0026594 (PartitionIoctlGetPartitionInfo.c)
+ *     PartitionIoctlManageBypassIo @ 0x1C00266BC (PartitionIoctlManageBypassIo.c)
+ *     PartitionIoctlSetPartitionAttributes @ 0x1C0026904 (PartitionIoctlSetPartitionAttributes.c)
+ *     PartitionIoctlSetPartitionInfoEx @ 0x1C0026A88 (PartitionIoctlSetPartitionInfoEx.c)
+ *     PmIoctlGetDriveLayout @ 0x1C0026CF0 (PmIoctlGetDriveLayout.c)
+ *     PmIoctlGrowPartition @ 0x1C00270E4 (PmIoctlGrowPartition.c)
+ *     PmIoctlQueryDiskSignature @ 0x1C00271F4 (PmIoctlQueryDiskSignature.c)
+ *     PmIoctlUpdateDriveSize @ 0x1C00278B0 (PmIoctlUpdateDriveSize.c)
+ *     PmSetPartitionInformationEx @ 0x1C0028118 (PmSetPartitionInformationEx.c)
+ *     ?PmCreateSnapshotPartition@@YAJPEAU_DEVICE_EXTENSION@@@Z @ 0x1C0028A9C (-PmCreateSnapshotPartition@@YAJPEAU_DEVICE_EXTENSION@@@Z.c)
+ *     PmSetSnapshotInfo @ 0x1C0029104 (PmSetSnapshotInfo.c)
  * Callees:
- *     ?PmUpdateLayoutEx@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@E@Z @ 0x1C0002D88 (-PmUpdateLayoutEx@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@E@Z.c)
- *     ?IsUnused@SC_PART_ENTRY@@QEAAEXZ @ 0x1C0006DB0 (-IsUnused@SC_PART_ENTRY@@QEAAEXZ.c)
- *     memmove @ 0x1C000B740 (memmove.c)
- *     ?IsRecognized@SC_PART_ENTRY@@QEAAEXZ @ 0x1C0010C88 (-IsRecognized@SC_PART_ENTRY@@QEAAEXZ.c)
- *     PmReadPartitionTable @ 0x1C0021460 (PmReadPartitionTable.c)
- *     PmSetDeviceParameterBinary @ 0x1C00220DC (PmSetDeviceParameterBinary.c)
+ *     ?PmUpdateLayoutEx@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@E@Z @ 0x1C0002DB8 (-PmUpdateLayoutEx@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@E@Z.c)
+ *     ?IsUnused@SC_PART_ENTRY@@QEAAEXZ @ 0x1C0006E00 (-IsUnused@SC_PART_ENTRY@@QEAAEXZ.c)
+ *     memmove @ 0x1C000C2C0 (memmove.c)
+ *     ?IsRecognized@SC_PART_ENTRY@@QEAAEXZ @ 0x1C0011818 (-IsRecognized@SC_PART_ENTRY@@QEAAEXZ.c)
+ *     PmReadPartitionTable @ 0x1C0022910 (PmReadPartitionTable.c)
+ *     PmSetDeviceParameterBinary @ 0x1C002358C (PmSetDeviceParameterBinary.c)
  */
 
 __int64 __fastcall PmGetDriveLayoutEx(KSPIN_LOCK *a1, _QWORD *a2)
 {
   signed int updated; // edi
-  _BYTE *DeviceExtension; // r12
+  __int64 v5; // r12
   KSPIN_LOCK *v6; // r15
   KIRQL v7; // bl
   KIRQL v8; // al
@@ -72,7 +72,7 @@ __int64 __fastcall PmGetDriveLayoutEx(KSPIN_LOCK *a1, _QWORD *a2)
   LOBYTE(v31) = 0;
   v32 = 0;
   updated = 0;
-  DeviceExtension = PmControlObject->DeviceExtension;
+  v5 = *((_QWORD *)PmControlObject + 8);
   if ( a2 )
     *a2 = 0LL;
   v6 = a1 + 14;
@@ -122,7 +122,7 @@ __int64 __fastcall PmGetDriveLayoutEx(KSPIN_LOCK *a1, _QWORD *a2)
     v9 = (struct _DRIVE_LAYOUT_INFORMATION_EX *)QpcTimeStamp;
   }
   PmSetDeviceParameterBinary(a1, L"PartitionTableCache", v9, 144 * v9->PartitionCount + 48);
-  if ( !DeviceExtension[166] )
+  if ( !*(_BYTE *)(v5 + 166) )
     goto LABEL_6;
   if ( v9->PartitionStyle != 1 )
     goto LABEL_6;

@@ -1,0 +1,45 @@
+/*
+ * XREFs of ?ReportVariantUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_FI45262758@@@details@wil@@QEAAX_NW4Variant_FI45262758@@W4VariantReportingKind@3@_K@Z @ 0x1802EE9C4
+ * Callers:
+ *     ?__private_GetVariant@?$FeatureImpl@U__WilFeatureTraits_Feature_FI45262758@@@details@wil@@QEAA?AW4Variant_FI45262758@@W4VariantReportingKind@3@_N@Z @ 0x1802F9054 (-__private_GetVariant@-$FeatureImpl@U__WilFeatureTraits_Feature_FI45262758@@@details@wil@@QEAA-A.c)
+ * Callees:
+ *     __security_check_cookie @ 0x180232D10 (__security_check_cookie.c)
+ *     ?ReportVariantUsageToService@details@wil@@YAXPEAUwil_details_FeatureReportingCache@@IHHPEBUFEATURE_LOGGED_TRAITS@@HEIW4wil_VariantReportingKind@@_K@Z @ 0x1802BA0F4 (-ReportVariantUsageToService@details@wil@@YAXPEAUwil_details_FeatureReportingCache@@IHHPEBUFEATU.c)
+ *     ?GetCachedVariantState@?$FeatureImpl@U__WilFeatureTraits_Feature_FI45262758@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ @ 0x1802E3D94 (-GetCachedVariantState@-$FeatureImpl@U__WilFeatureTraits_Feature_FI45262758@@@details@wil@@AEAA-.c)
+ */
+
+_UNKNOWN **__fastcall wil::details::FeatureImpl<__WilFeatureTraits_Feature_FI45262758>::ReportVariantUsage(
+        volatile signed __int32 *a1,
+        unsigned __int8 a2,
+        unsigned __int8 a3,
+        int a4)
+{
+  unsigned int v6; // esi
+  unsigned int v8; // r8d
+  __int64 v10; // [rsp+38h] [rbp-40h]
+  __int64 v11; // [rsp+50h] [rbp-28h] BYREF
+  int v12; // [rsp+58h] [rbp-20h] BYREF
+  __int16 v13; // [rsp+5Ch] [rbp-1Ch]
+
+  v6 = a2;
+  v8 = *(_DWORD *)Feature_FI45262758__descriptor;
+  if ( (*(_DWORD *)Feature_FI45262758__descriptor & 4) == 0 )
+  {
+    v11 = *(_QWORD *)wil::details::FeatureImpl<__WilFeatureTraits_Feature_FI45262758>::GetCachedVariantState(
+                       (wil::details *)a1,
+                       (__int64)&v11);
+    v8 = v11;
+  }
+  v12 = 0;
+  v13 = 2;
+  return wil::details::ReportVariantUsageToService(
+           a1 + 2,
+           0x2B2A7A6u,
+           (v8 >> 10) & 1,
+           (v8 >> 11) & 1,
+           (__int64)&v12,
+           v6,
+           a3,
+           v10,
+           a4);
+}

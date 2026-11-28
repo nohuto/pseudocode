@@ -1,0 +1,48 @@
+/*
+ * XREFs of ?Invoke@CShellFolderView@@UEAAJJAEBU_GUID@@KGPEAUtagDISPPARAMS@@PEAUtagVARIANT@@PEAUtagEXCEPINFO@@PEAI@Z @ 0x1805AD700
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie @ 0x180109700 (__security_check_cookie.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x180134750 (_guard_xfg_dispatch_icall_nop.c)
+ *     ?Invoke@CImpIDispatch@@IEAAJJAEBU_GUID@@KGPEAUtagDISPPARAMS@@PEAUtagVARIANT@@PEAUtagEXCEPINFO@@PEAI@Z @ 0x180593D0C (-Invoke@CImpIDispatch@@IEAAJJAEBU_GUID@@KGPEAUtagDISPPARAMS@@PEAUtagVARIANT@@PEAUtagEXCEPINFO@@P.c)
+ *     ?get_Script@CShellFolderView@@UEAAJPEAPEAUIDispatch@@@Z @ 0x1805AE200 (-get_Script@CShellFolderView@@UEAAJPEAPEAUIDispatch@@@Z.c)
+ */
+
+__int64 __fastcall CShellFolderView::Invoke(
+        CShellFolderView *this,
+        unsigned int a2,
+        const struct _GUID *a3,
+        unsigned int a4,
+        unsigned __int16 a5,
+        struct tagDISPPARAMS *a6,
+        struct tagVARIANT *a7,
+        struct tagEXCEPINFO *a8,
+        unsigned int *a9)
+{
+  unsigned int v11; // ebx
+  struct IDispatch *v14; // [rsp+50h] [rbp-48h] BYREF
+
+  if ( a2 == -5500 )
+  {
+    if ( (int)CShellFolderView::get_Script(this, &v14) >= 0 && v14 )
+    {
+      v11 = ((__int64 (__fastcall *)(struct IDispatch *, __int64, const struct _GUID *, _QWORD, unsigned __int16, struct tagDISPPARAMS *, struct tagVARIANT *, struct tagEXCEPINFO *, unsigned int *))v14->lpVtbl[2].QueryInterface)(
+              v14,
+              4294961796LL,
+              a3,
+              a4,
+              a5,
+              a6,
+              a7,
+              a8,
+              a9);
+      ((void (__fastcall *)(struct IDispatch *))v14->lpVtbl->Release)(v14);
+      return v11;
+    }
+    return (unsigned int)-2147352573;
+  }
+  if ( a2 == -525 )
+    return (unsigned int)-2147352573;
+  return (unsigned int)CImpIDispatch::Invoke((CShellFolderView *)((char *)this + 64), a2, a3, a4, a5, a6, a7, a8, a9);
+}

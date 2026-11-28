@@ -1,26 +1,26 @@
 /*
- * XREFs of ?PmCollectTelemetry@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAU_DISK_TELEMETRY_INFO@@@Z @ 0x1C0021608
+ * XREFs of ?PmCollectTelemetry@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAU_DISK_TELEMETRY_INFO@@@Z @ 0x1C0022AB8
  * Callers:
- *     PmSendTelemetry @ 0x1C0020134 (PmSendTelemetry.c)
+ *     PmSendTelemetry @ 0x1C00215E8 (PmSendTelemetry.c)
  * Callees:
- *     PmGetDriveLayoutEx @ 0x1C0002B60 (PmGetDriveLayoutEx.c)
- *     ?ReadSectors@SC_DISK@@QEAAJK_KPEAX@Z @ 0x1C0008F10 (-ReadSectors@SC_DISK@@QEAAJK_KPEAX@Z.c)
- *     StRtlFindBestStorageDeviceId @ 0x1C000A878 (StRtlFindBestStorageDeviceId.c)
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
- *     PmSendDeviceControl @ 0x1C0021354 (PmSendDeviceControl.c)
- *     ?Initialize@PM_DISK@@QEAAJPEAU_DEVICE_OBJECT@@E@Z @ 0x1C002152C (-Initialize@PM_DISK@@QEAAJPEAU_DEVICE_OBJECT@@E@Z.c)
- *     ??0PM_DISK@@QEAA@XZ @ 0x1C0021594 (--0PM_DISK@@QEAA@XZ.c)
- *     ??1PM_DISK@@UEAA@XZ @ 0x1C00215C8 (--1PM_DISK@@UEAA@XZ.c)
+ *     PmGetDriveLayoutEx @ 0x1C0002B90 (PmGetDriveLayoutEx.c)
+ *     ?ReadSectors@SC_DISK@@QEAAJK_KPEAX@Z @ 0x1C0008F60 (-ReadSectors@SC_DISK@@QEAAJK_KPEAX@Z.c)
+ *     StRtlFindBestStorageDeviceId @ 0x1C000A8E8 (StRtlFindBestStorageDeviceId.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
+ *     PmSendDeviceControl @ 0x1C0022804 (PmSendDeviceControl.c)
+ *     ?Initialize@PM_DISK@@QEAAJPEAU_DEVICE_OBJECT@@E@Z @ 0x1C00229DC (-Initialize@PM_DISK@@QEAAJPEAU_DEVICE_OBJECT@@E@Z.c)
+ *     ??0PM_DISK@@QEAA@XZ @ 0x1C0022A44 (--0PM_DISK@@QEAA@XZ.c)
+ *     ??1PM_DISK@@UEAA@XZ @ 0x1C0022A78 (--1PM_DISK@@UEAA@XZ.c)
  */
 
 __int64 __fastcall PmCollectTelemetry(struct _DEVICE_EXTENSION *a1, struct _DISK_TELEMETRY_INFO **a2)
 {
-  _BYTE *DeviceExtension; // r14
+  __int64 v4; // r14
   const wchar_t *v5; // rcx
   __int64 Pool2; // rbx
   _DWORD **v7; // rsi
   _DWORD *v8; // rcx
-  struct _DEVICE_OBJECT *v9; // rdx
+  _DEVICE_OBJECT *v9; // rdx
   char v10; // zf
   char v11; // cl
   __int64 v12; // r8
@@ -69,7 +69,7 @@ __int64 __fastcall PmCollectTelemetry(struct _DEVICE_EXTENSION *a1, struct _DISK
   _OWORD *v56; // [rsp+158h] [rbp+58h]
 
   PM_DISK::PM_DISK((PM_DISK *)v52);
-  DeviceExtension = PmControlObject->DeviceExtension;
+  v4 = *((_QWORD *)PmControlObject + 8);
   *a2 = 0LL;
   v5 = (const wchar_t *)*((_QWORD *)a1 + 44);
   v51 = 0LL;
@@ -107,11 +107,11 @@ __int64 __fastcall PmCollectTelemetry(struct _DEVICE_EXTENSION *a1, struct _DISK
           *(_DWORD *)(Pool2 + 376) = (_DWORD)v8;
         }
       }
-      v9 = (struct _DEVICE_OBJECT *)*((_QWORD *)a1 + 1);
-      v10 = DeviceExtension[165] == 0;
+      v9 = (_DEVICE_OBJECT *)*((_QWORD *)a1 + 1);
+      v10 = *(_BYTE *)(v4 + 165) == 0;
       *(_DWORD *)Pool2 = *((_DWORD *)a1 + 42);
-      *(_DWORD *)(Pool2 + 4) = v9->Flags;
-      *(_DWORD *)(Pool2 + 8) = v9->Characteristics;
+      *(_DWORD *)(Pool2 + 4) = *((_DWORD *)v9 + 12);
+      *(_DWORD *)(Pool2 + 8) = *((_DWORD *)v9 + 13);
       *(_BYTE *)(Pool2 + 12) = *((_BYTE *)a1 + 604);
       *(_DWORD *)(Pool2 + 16) = *((_DWORD *)a1 + 148);
       *(_DWORD *)(Pool2 + 20) = *((_DWORD *)a1 + 149);

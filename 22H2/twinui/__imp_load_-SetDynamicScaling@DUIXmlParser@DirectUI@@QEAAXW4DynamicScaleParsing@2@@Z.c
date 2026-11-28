@@ -1,0 +1,16 @@
+/*
+ * XREFs of __imp_load_?SetDynamicScaling@DUIXmlParser@DirectUI@@QEAAXW4DynamicScaleParsing@2@@Z @ 0x1800BE6E6
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall load__SetDynamicScaling_DUIXmlParser_DirectUI__QEAAXW4DynamicScaleParsing_2__Z(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4)
+{
+  return _tailMerge_dui70_dll(a1, a2, a3, a4);
+}

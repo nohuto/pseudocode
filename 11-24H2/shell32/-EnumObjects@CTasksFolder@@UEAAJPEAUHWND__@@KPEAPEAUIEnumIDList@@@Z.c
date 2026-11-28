@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?EnumObjects@CTasksFolder@@UEAAJPEAUHWND__@@KPEAPEAUIEnumIDList@@@Z @ 0x1803C2F10
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?CreateInstance@CAppletAndTaskEnum@@SAJKPEBGPEAUICondition@@AEBU_GUID@@PEAPEAX@Z @ 0x1803C2C90 (-CreateInstance@CAppletAndTaskEnum@@SAJKPEBGPEAUICondition@@AEBU_GUID@@PEAPEAX@Z.c)
+ */
+
+__int64 __fastcall CTasksFolder::EnumObjects(CTasksFolder *this, HWND a2, char a3, struct IEnumIDList **a4)
+{
+  *a4 = 0LL;
+  if ( (a3 & 0x60) == 0x60 )
+    return CAppletAndTaskEnum::CreateInstance(
+             a3,
+             *((const unsigned __int16 **)this + 14),
+             *((struct ICondition **)this + 13),
+             (const struct _GUID *)a4,
+             (void **)a4);
+  else
+    return 1LL;
+}

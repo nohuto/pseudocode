@@ -1,0 +1,41 @@
+/*
+ * XREFs of ?CanCastTo@?$ImplementsHelper@U?$RuntimeClassFlags@$00@WRL@Microsoft@@U?$InterfaceList@U?$IVectorView@PEAUISettingItem@DataModel@SystemSettings@@@Collections@Foundation@Windows@@U?$InterfaceList@UIWeakReferenceSource@@U?$InterfaceList@U?$IIterable@PEAUISettingItem@DataModel@SystemSettings@@@Collections@Foundation@Windows@@U?$InterfaceList@VFtmBase@WRL@Microsoft@@VNil@Details@23@@Details@WRL@Microsoft@@@Details@WRL@Microsoft@@@Details@WRL@Microsoft@@@Details@23@$0A@$0A@@Details@WRL@Microsoft@@IEAAJAEBU_GUID@@PEAPEAXPEA_N@Z @ 0x18005E56C
+ * Callers:
+ *     ?QueryInterface@?$RuntimeClass@U?$InterfaceList@U?$IVectorView@PEAUISettingItem@DataModel@SystemSettings@@@Collections@Foundation@Windows@@U?$InterfaceList@U?$IIterable@PEAUISettingItem@DataModel@SystemSettings@@@Collections@Foundation@Windows@@U?$InterfaceList@VFtmBase@WRL@Microsoft@@VNil@Details@23@@Details@WRL@Microsoft@@@Details@WRL@Microsoft@@@Details@WRL@Microsoft@@U?$RuntimeClassFlags@$00@34@$00$00$0A@@Details@WRL@Microsoft@@UEAAJAEBU_GUID@@PEAPEAX@Z @ 0x180069EC0 (-QueryInterface@-$RuntimeClass@U-$InterfaceList@U-$IVectorView@PEAUISettingItem@DataModel@System.c)
+ * Callees:
+ *     ?CanCastTo@FtmBase@WRL@Microsoft@@IEAAJAEBU_GUID@@PEAPEAX@Z @ 0x18005E79C (-CanCastTo@FtmBase@WRL@Microsoft@@IEAAJAEBU_GUID@@PEAPEAX@Z.c)
+ *     InlineIsEqualGUID @ 0x1800681B0 (InlineIsEqualGUID.c)
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,Microsoft::WRL::Details::InterfaceList<Windows::Foundation::Collections::IVectorView<SystemSettings::DataModel::ISettingItem *>,Microsoft::WRL::Details::InterfaceList<IWeakReferenceSource,Microsoft::WRL::Details::InterfaceList<Windows::Foundation::Collections::IIterable<SystemSettings::DataModel::ISettingItem *>,Microsoft::WRL::Details::InterfaceList<Microsoft::WRL::FtmBase,Microsoft::WRL::Details::Nil>>>>,0,0>::CanCastTo(
+        __int64 a1,
+        const GUID *a2)
+{
+  const GUID *v2; // rcx
+  _QWORD *v3; // r8
+  __int64 v4; // r11
+  const GUID *v6; // rcx
+  void **v7; // r8
+  unsigned int v8; // r9d
+  __int64 v9; // r11
+  const struct _GUID *v10; // r10
+
+  if ( InlineIsEqualGUID(a2, &GUID_2748819e_b5b7_5f54_a337_c04593b19e74) )
+  {
+    *v3 = v4;
+    return 0LL;
+  }
+  else
+  {
+    if ( InlineIsEqualGUID(v2, &GUID_00000038_0000_0000_c000_000000000046)
+      || InlineIsEqualGUID(v6, &GUID_2aab4305_70a6_58fc_8050_199102b52440) )
+    {
+      *v7 = (void *)v9;
+    }
+    else
+    {
+      return (unsigned int)Microsoft::WRL::FtmBase::CanCastTo((Microsoft::WRL::FtmBase *)(v9 + 8), v10, v7);
+    }
+    return v8;
+  }
+}

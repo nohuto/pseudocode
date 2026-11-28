@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??_GCSearchHistorySuggestionsTask@@UEAAPEAXI@Z @ 0x18052A640
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z @ 0x180236768 (--3@YAXPEAXAEBUnothrow_t@std@@@Z.c)
+ *     ??1CSearchHistorySuggestionsTask@@UEAA@XZ @ 0x18052A59C (--1CSearchHistorySuggestionsTask@@UEAA@XZ.c)
+ */
+
+LPVOID *__fastcall CSearchHistorySuggestionsTask::`scalar deleting destructor'(LPVOID *this, char a2)
+{
+  CSearchHistorySuggestionsTask::~CSearchHistorySuggestionsTask(this);
+  if ( (a2 & 1) != 0 )
+    operator delete(this, (const struct std::nothrow_t *)0xA0);
+  return this;
+}

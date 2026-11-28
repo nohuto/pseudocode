@@ -1,0 +1,44 @@
+/*
+ * XREFs of TrayBatteryFlyoutExperienceManager_CreateInstance @ 0x18021E6E0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalAddRef@?$ComPtr@UIWindowingEnvironmentConfig@@@WRL@Microsoft@@IEBAXXZ @ 0x180008780 (-InternalAddRef@-$ComPtr@UIWindowingEnvironmentConfig@@@WRL@Microsoft@@IEBAXXZ.c)
+ *     ?InternalRelease@?$ComPtr@UIDCompositionSurface@@@WRL@Microsoft@@IEAAKXZ @ 0x180009100 (-InternalRelease@-$ComPtr@UIDCompositionSurface@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18003C1A0 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ??$MakeAndInitialize@VCTrayBatteryFlyoutExperienceManager@@UIInspectable@@AEAPEAUIServiceProvider@@@Details@WRL@Microsoft@@YAJPEAPEAUIInspectable@@AEAPEAUIServiceProvider@@@Z @ 0x18021E298 (--$MakeAndInitialize@VCTrayBatteryFlyoutExperienceManager@@UIInspectable@@AEAPEAUIServiceProvide.c)
+ */
+
+__int64 __fastcall TrayBatteryFlyoutExperienceManager_CreateInstance(struct IServiceProvider *a1, _QWORD *a2)
+{
+  int v3; // eax
+  unsigned int v4; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  struct IServiceProvider *v7; // [rsp+30h] [rbp+8h] BYREF
+  CTrayBatteryFlyoutExperienceManager *v8; // [rsp+38h] [rbp+10h] BYREF
+
+  v7 = a1;
+  *a2 = 0LL;
+  v8 = 0LL;
+  Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&v8);
+  v3 = Microsoft::WRL::Details::MakeAndInitialize<CTrayBatteryFlyoutExperienceManager,IInspectable,IServiceProvider * &>(
+         &v8,
+         &v7);
+  v4 = v3;
+  if ( v3 >= 0 )
+  {
+    Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v8);
+    v4 = 0;
+    *a2 = v8;
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)0x68,
+      (__int64)"shell\\twinui\\experiencemanagers\\lib\\traybatteryflyoutexperience.cpp",
+      (const char *)(unsigned int)v3);
+  }
+  Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)&v8);
+  return v4;
+}

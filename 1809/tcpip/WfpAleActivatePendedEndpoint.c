@@ -1,0 +1,53 @@
+/*
+ * XREFs of WfpAleActivatePendedEndpoint @ 0x1C01612FC
+ * Callers:
+ *     WfpAleHandleSendCompletion @ 0x1C0162694 (WfpAleHandleSendCompletion.c)
+ *     WfpAlepAuthorizeSendSecureCompletion @ 0x1C0164120 (WfpAlepAuthorizeSendSecureCompletion.c)
+ * Callees:
+ *     WfpReleaseFastWriteLock @ 0x1C00B9D90 (WfpReleaseFastWriteLock.c)
+ *     WfpAleGetAndWriteLockPartition @ 0x1C0161630 (WfpAleGetAndWriteLockPartition.c)
+ *     WfpAlepFindRemoteEndpoint @ 0x1C016195C (WfpAlepFindRemoteEndpoint.c)
+ *     WfpAlepInsertEntryIntoLruList @ 0x1C0161BE0 (WfpAlepInsertEntryIntoLruList.c)
+ */
+
+void __fastcall WfpAleActivatePendedEndpoint(PKSPIN_LOCK SpinLock, __int64 a2)
+{
+  unsigned int v4; // eax
+  __int64 v5; // rsi
+  KSPIN_LOCK *v6; // rcx
+  __int64 v7; // rbx
+  KSPIN_LOCK v8; // rax
+  KSPIN_LOCK **v9; // rdx
+  struct _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-38h] BYREF
+  struct _LOCK_STATE_EX v11; // [rsp+68h] [rbp+10h] BYREF
+  __int64 v12; // [rsp+70h] [rbp+18h] BYREF
+
+  v4 = WfpAleGetAndWriteLockPartition(*(_QWORD *)(a2 + 600), &v11);
+  v5 = v4;
+  if ( (*(_DWORD *)(a2 + 32) & 0x20800) != 0 )
+  {
+    v7 = v4;
+  }
+  else
+  {
+    v12 = *(_QWORD *)(a2 + 600);
+    WfpAlepFindRemoteEndpoint(a2, &v12, v4);
+    KeAcquireInStackQueuedSpinLock(SpinLock, &LockHandle);
+    while ( *((_DWORD *)SpinLock + 2) )
+      ;
+    v6 = (KSPIN_LOCK *)(a2 + 608);
+    v7 = v5;
+    v8 = SpinLock[70] + 16 * v5;
+    v9 = *(KSPIN_LOCK ***)(v8 + 8);
+    if ( *v9 != (KSPIN_LOCK *)v8 )
+      __fastfail(3u);
+    *v6 = v8;
+    *(_QWORD *)(a2 + 616) = v9;
+    *v9 = v6;
+    *(_QWORD *)(v8 + 8) = v6;
+    _InterlockedOr((volatile signed __int32 *)(a2 + 32), 0x20000u);
+    WfpAlepInsertEntryIntoLruList((unsigned int)v5, a2, *(unsigned int *)(a2 + 628));
+    KeReleaseInStackQueuedSpinLock(&LockHandle);
+  }
+  WfpReleaseFastWriteLock((PNDIS_RW_LOCK_EX *)pRemoteEndpointTable + 16 * v7 + 8, &v11);
+}

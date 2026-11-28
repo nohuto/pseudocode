@@ -1,0 +1,32 @@
+/*
+ * XREFs of WfpAleReleaseTokenInformationById @ 0x1C01631DC
+ * Callers:
+ *     WfpAleDispatchIo @ 0x1C00C2F8C (WfpAleDispatchIo.c)
+ *     IPsecOptionalDerefIPsecIdInternal @ 0x1C0254170 (IPsecOptionalDerefIPsecIdInternal.c)
+ *     IPsecDestroyFwdStateTokenInfo @ 0x1C025EA20 (IPsecDestroyFwdStateTokenInfo.c)
+ * Callees:
+ *     WfpReleaseFastWriteLock @ 0x1C00A08D0 (WfpReleaseFastWriteLock.c)
+ *     WfpAcquireFastWriteLock @ 0x1C00AF670 (WfpAcquireFastWriteLock.c)
+ *     WfpUpdateHash @ 0x1C00B52A0 (WfpUpdateHash.c)
+ *     WfpAleReleaseTokenInformation @ 0x1C00C8118 (WfpAleReleaseTokenInformation.c)
+ *     WfpAlepLookupUserTokenInformation @ 0x1C00C8134 (WfpAlepLookupUserTokenInformation.c)
+ */
+
+void __fastcall WfpAleReleaseTokenInformationById(unsigned __int8 *a1)
+{
+  struct _LOCK_STATE_EX v2; // [rsp+38h] [rbp+18h] BYREF
+  ULONG_PTR v3; // [rsp+40h] [rbp+20h] BYREF
+  __int64 v4; // [rsp+48h] [rbp+28h] BYREF
+
+  v3 = 0LL;
+  v4 = 0LL;
+  *(_WORD *)&v2.OldIrql = 0;
+  v2.Flags = 0;
+  WfpUpdateHash(a1, 8u, &v3);
+  v3 = (v3 << gAleNumHashEntryBits) | 7;
+  WfpAcquireFastWriteLock(&gAleHashtableLock, &v2);
+  WfpAlepLookupUserTokenInformation(a1, &v3, (PRTL_DYNAMIC_HASH_TABLE_ENTRY *)&v4);
+  WfpReleaseFastWriteLock(&gAleHashtableLock, &v2);
+  if ( v4 )
+    WfpAleReleaseTokenInformation(v4);
+}

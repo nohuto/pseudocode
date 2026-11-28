@@ -1,0 +1,126 @@
+/*
+ * XREFs of ?GetAvailableDrivers@BrailleDriverSettings@Accessibility@SystemSettings@@QEBAJPEAPEAUIInspectable@@@Z @ 0x180026DB4
+ * Callers:
+ *     ?GetPossibleValues@CBrailleDriverSetting@Accessibility@SystemSettings@@EEAAJPEAPEAUIInspectable@@@Z @ 0x1800279F0 (-GetPossibleValues@CBrailleDriverSetting@Accessibility@SystemSettings@@EEAAJPEAPEAUIInspectable@.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180013514 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x18001D894 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     ?Throw_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180020E9C (-Throw_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?CreateString@PropValueHelper@DataModel@SystemSettings@@SAJPEBGPEAPEAUIInspectable@@@Z @ 0x1800AFB18 (-CreateString@PropValueHelper@DataModel@SystemSettings@@SAJPEBGPEAPEAUIInspectable@@@Z.c)
+ *     ??0?$Vector@PEAUIInspectable@@U?$DefaultEqualityPredicate@PEAUIInspectable@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUIInspectable@@@3456@U?$VectorOptions@PEAUIInspectable@@$00$00$0A@@3456@@Internal@Collections@Foundation@Windows@@QEAA@AEBU?$DefaultEqualityPredicate@PEAUIInspectable@@@1234@Upermission@01234@@Z @ 0x1800B5EE0 (--0-$Vector@PEAUIInspectable@@U-$DefaultEqualityPredicate@PEAUIInspectable@@@Internal@Collection.c)
+ *     ?InsertAtInternal@?$Vector@PEAUIInspectable@@U?$DefaultEqualityPredicate@PEAUIInspectable@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUIInspectable@@@3456@U?$VectorOptions@PEAUIInspectable@@$00$00$0A@@3456@@Internal@Collections@Foundation@Windows@@AEAAJIPEAUIInspectable@@_N@Z @ 0x1800C5BA0 (-InsertAtInternal@-$Vector@PEAUIInspectable@@U-$DefaultEqualityPredicate@PEAUIInspectable@@@Inte.c)
+ *     ?InternalRelease@?$ComPtr@V?$AgileObservableVector@PEAUIInspectable@@U?$DefaultEqualityPredicate@PEAUIInspectable@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUIInspectable@@@3456@@Internal@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x1800C6140 (-InternalRelease@-$ComPtr@V-$AgileObservableVector@PEAUIInspectable@@U-$DefaultEqualityPredicate.c)
+ *     ?QueryInterface@?$Vector@PEAUIInspectable@@U?$DefaultEqualityPredicate@PEAUIInspectable@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUIInspectable@@@3456@U?$VectorOptions@PEAUIInspectable@@$00$00$0A@@3456@@Internal@Collections@Foundation@Windows@@UEAAJAEBU_GUID@@PEAPEAX@Z @ 0x1800C7EF0 (-QueryInterface@-$Vector@PEAUIInspectable@@U-$DefaultEqualityPredicate@PEAUIInspect_ea_1800C7EF0.c)
+ */
+
+// Hidden C++ exception states: #wind=2 #try_helpers=1
+__int64 __fastcall SystemSettings::Accessibility::BrailleDriverSettings::GetAvailableDrivers(
+        SystemSettings::Accessibility::BrailleDriverSettings *this,
+        struct IInspectable **a2)
+{
+  __int64 v4; // rdi
+  int v5; // ebx
+  void *v6; // rax
+  __int64 v7; // rax
+  _QWORD *v8; // r14
+  _QWORD *i; // rbx
+  const unsigned __int16 *v10; // rsi
+  int v11; // eax
+  __int64 v12; // r9
+  wil::details::in1diag3 *v13; // rcx
+  int v14; // eax
+  wil::details::in1diag3 *v15; // rcx
+  int Interface; // eax
+  wil::details::in1diag3 *v17; // rcx
+  __int64 v19; // rdx
+  __int64 v20; // rcx
+  __int64 v21; // r8
+  __int64 v22; // r9
+  __int64 v23; // [rsp+20h] [rbp-28h]
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+  struct IInspectable *v25; // [rsp+58h] [rbp+10h] BYREF
+  __int64 v26; // [rsp+60h] [rbp+18h] BYREF
+
+  v23 = -2LL;
+  *a2 = 0LL;
+  v26 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v26);
+  v4 = 0LL;
+  v26 = 0LL;
+  v5 = 0;
+  v6 = operator new(0xB0uLL, (const struct std::nothrow_t *)&std::nothrow);
+  if ( v6
+    && (v7 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>(v6)) != 0 )
+  {
+    v4 = v7;
+    v26 = v7;
+  }
+  else
+  {
+    v5 = -2147024882;
+  }
+  if ( v5 < 0 )
+  {
+    wil::details::in1diag3::Throw_Hr(
+      retaddr,
+      2810LL,
+      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
+      (const char *)(unsigned int)v5);
+LABEL_16:
+    wil::details::in1diag3::Throw_Hr(
+      v13,
+      2815LL,
+      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
+      (const char *)(unsigned int)v11);
+LABEL_17:
+    wil::details::in1diag3::Throw_Hr(
+      v15,
+      2816LL,
+      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
+      (const char *)(unsigned int)v14);
+  }
+  else
+  {
+    v8 = (_QWORD *)*((_QWORD *)this + 4);
+    for ( i = (_QWORD *)*v8; i != v8; i = (_QWORD *)*i )
+    {
+      v10 = (const unsigned __int16 *)(i + 2);
+      v25 = 0LL;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25);
+      if ( i[5] >= 8uLL )
+        v10 = *(const unsigned __int16 **)v10;
+      v11 = SystemSettings::DataModel::PropValueHelper::CreateString(v10, &v25);
+      v13 = retaddr;
+      if ( v11 < 0 )
+        goto LABEL_16;
+      LOBYTE(v12) = 1;
+      v14 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
+              v4,
+              0LL,
+              v25,
+              v12,
+              v23);
+      v15 = retaddr;
+      if ( v14 < 0 )
+        goto LABEL_17;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v25);
+    }
+    Interface = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::QueryInterface(
+                  v4,
+                  &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
+                  a2);
+    v17 = retaddr;
+    if ( Interface >= 0 )
+    {
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v26);
+      return 0LL;
+    }
+  }
+  wil::details::in1diag3::Throw_Hr(
+    v17,
+    2819LL,
+    (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
+    (const char *)(unsigned int)Interface);
+  __debugbreak();
+  return SystemSettings::Accessibility::BrailleDriverSettings::GetAvailableDrivers_::_1_::dtor_0(v20, v19, v21, v22);
+}

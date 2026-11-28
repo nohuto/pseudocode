@@ -1,0 +1,12 @@
+/*
+ * XREFs of ??_ENotesManager@@WEI@EAAPEAXI@Z @ 0x18006F860
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void *__fastcall NotesManager::`vector deleting destructor'(__int64 a1, unsigned int a2)
+{
+  return NotesManager::`vector deleting destructor'((NotesManager *)(a1 - 72), a2);
+}

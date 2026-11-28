@@ -1,0 +1,54 @@
+/*
+ * XREFs of FlGetAllGlobalParameters @ 0x1C00C54B0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall FlGetAllGlobalParameters(__int64 *a1)
+{
+  int v1; // eax
+  __int64 v2; // rdx
+  __int64 v3; // r10
+  __int64 v4; // r9
+  _WORD *v5; // r9
+
+  v1 = *((_DWORD *)a1 + 8);
+  v2 = 0LL;
+  v3 = *a1;
+  if ( v1 < 0 )
+    return 3221225485LL;
+  if ( v1 > 1 )
+  {
+    if ( v1 == 2 )
+      return 2147483674LL;
+    return 3221225485LL;
+  }
+  v4 = a1[7];
+  if ( v4 )
+  {
+    *(_DWORD *)v4 = *(_DWORD *)(*(_QWORD *)(v3 + 40) + 456LL);
+    *(_BYTE *)(v4 + 4) = *(_BYTE *)(*(_QWORD *)(v3 + 40) + 376LL);
+    *((_DWORD *)a1 + 16) = 8;
+  }
+  v5 = (_WORD *)a1[5];
+  if ( v5 )
+  {
+    if ( *(_QWORD *)(*(_QWORD *)(v3 + 40) + 624LL) )
+    {
+      do
+      {
+        *((_BYTE *)v5 + v2) = *(_BYTE *)(v2 + *(_QWORD *)(v3 + 40) + 640);
+        ++v2;
+      }
+      while ( v2 < 2 );
+    }
+    else
+    {
+      *v5 = 0;
+    }
+    *((_DWORD *)a1 + 12) = 2;
+  }
+  return 0LL;
+}

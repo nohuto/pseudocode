@@ -1,0 +1,15 @@
+/*
+ * XREFs of USBD_AssignUrbToIoStackLocation @ 0x1C0012E50
+ * Callers:
+ *     InitializeFunctionSuspendControlRequest @ 0x1C0011B50 (InitializeFunctionSuspendControlRequest.c)
+ *     IsFunctionRemoteWakeCapable @ 0x1C002421C (IsFunctionRemoteWakeCapable.c)
+ * Callees:
+ *     <none>
+ */
+
+void __stdcall USBD_AssignUrbToIoStackLocation(USBD_HANDLE USBDHandle, PIO_STACK_LOCATION IoStackLocation, PURB Urb)
+{
+  if ( *((_DWORD *)USBDHandle + 42) == 1538 )
+    IoStackLocation->FileObject = (_FILE_OBJECT *)Urb;
+  IoStackLocation->Parameters.WMI.ProviderId = (unsigned __int64)Urb;
+}

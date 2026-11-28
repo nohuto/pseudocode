@@ -1,7 +1,7 @@
 /*
- * XREFs of PartitionIoctlGetDeviceNumber @ 0x1C001DC0C
+ * XREFs of PartitionIoctlGetDeviceNumber @ 0x1C001F08C
  * Callers:
- *     ?PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C00027E0 (-PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0002810 (-PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
  *     <none>
  */

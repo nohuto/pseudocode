@@ -1,0 +1,15 @@
+/*
+ * XREFs of IPsecSerializeIPv4AddressEventParam @ 0x1C01ABABC
+ * Callers:
+ *     IPsecFwdStateLogClosed @ 0x1C0269EE0 (IPsecFwdStateLogClosed.c)
+ *     IPsecFwdStateLogNew @ 0x1C026A060 (IPsecFwdStateLogNew.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall IPsecSerializeIPv4AddressEventParam(__int64 a1, __int64 a2)
+{
+  *(_DWORD *)(a1 + 12) = 0;
+  *(_QWORD *)a1 = a2;
+  *(_DWORD *)(a1 + 8) = 4;
+}

@@ -1,0 +1,62 @@
+/*
+ * XREFs of ?WriteStateName@StateChangeNotification@@CAJPEAVStateSpace@@PEAU_WNF_STATE_NAME@@@Z @ 0x180149824
+ * Callers:
+ *     ?Register@StateChangeNotification@@SAJPEAVStateSpace@@PEAX@Z @ 0x18011965C (-Register@StateChangeNotification@@SAJPEAVStateSpace@@PEAX@Z.c)
+ * Callees:
+ *     ?Return_HrMsg@in1diag3@details@wil@@YAXPEAXIPEBDJ1ZZ @ 0x180056DCC (-Return_HrMsg@in1diag3@details@wil@@YAXPEAXIPEBDJ1ZZ.c)
+ *     RegSetValueExW @ 0x18006EB30 (RegSetValueExW.c)
+ *     ?Return_Win32Msg@in1diag3@details@wil@@YAJPEAXIPEBDK1ZZ @ 0x180073EB4 (-Return_Win32Msg@in1diag3@details@wil@@YAJPEAXIPEBDK1ZZ.c)
+ *     ?reset@?$unique_storage@U?$resource_policy@PEAUHKEY__@@P6AJPEAU1@@Z$1?RegCloseKey@@YAJ0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAAXPEAUHKEY__@@@Z @ 0x1800F3080 (-reset@-$unique_storage@U-$resource_policy@PEAUHKEY__@@P6AJPEAU1@@Z$1-RegCloseKey@@YAJ0@ZU-$inte.c)
+ *     ??1?$unique_storage@U?$resource_policy@PEAUHKEY__@@P6AJPEAU1@@Z$1?RegCloseKey@@YAJ0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAA@XZ @ 0x1800F678C (--1-$unique_storage@U-$resource_policy@PEAUHKEY__@@P6AJPEAU1@@Z$1-RegCloseKey@@YAJ0@ZU-$integral.c)
+ *     ?CreateSystemAppDataRoamingSubkey@StateSpace@@QEAAJPEAPEAUHKEY__@@@Z @ 0x18014ACD0 (-CreateSystemAppDataRoamingSubkey@StateSpace@@QEAAJPEAPEAUHKEY__@@@Z.c)
+ */
+
+__int64 __fastcall StateChangeNotification::WriteStateName(struct StateSpace *a1, const BYTE *a2)
+{
+  int v4; // ebx
+  unsigned int v5; // eax
+  const char *cbData; // [rsp+28h] [rbp-20h]
+  const char *cbDataa; // [rsp+28h] [rbp-20h]
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+  HKEY hKey; // [rsp+50h] [rbp+8h] BYREF
+
+  hKey = 0LL;
+  wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::reset(
+    &hKey,
+    0LL);
+  v4 = StateSpace::CreateSystemAppDataRoamingSubkey(a1, &hKey);
+  if ( v4 >= 0 )
+  {
+    v5 = RegSetValueExW(hKey, L"WnfStateName", 0, 3u, a2, 8u);
+    if ( v5 )
+    {
+      LODWORD(cbDataa) = *(_DWORD *)a2;
+      v4 = wil::details::in1diag3::Return_Win32Msg(
+             retaddr,
+             (void *)0x17B,
+             (int)"onecore\\base\\appmodel\\statemanager\\apiset\\lib\\statechangenotification.cpp",
+             (const char *)v5,
+             (__int64)"RegSetValueExW %lu:%lu",
+             cbDataa,
+             *((_DWORD *)a2 + 1));
+    }
+    else
+    {
+      v4 = 0;
+    }
+  }
+  else
+  {
+    LODWORD(cbData) = *(_DWORD *)a2;
+    wil::details::in1diag3::Return_HrMsg(
+      retaddr,
+      (void *)0x171,
+      (int)"onecore\\base\\appmodel\\statemanager\\apiset\\lib\\statechangenotification.cpp",
+      (const char *)(unsigned int)v4,
+      (__int64)"CreateSystemAppDataRoamingSubkey %lu:%lu",
+      cbData,
+      *((_DWORD *)a2 + 1));
+  }
+  wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&hKey);
+  return (unsigned int)v4;
+}

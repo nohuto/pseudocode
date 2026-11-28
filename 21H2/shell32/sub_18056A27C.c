@@ -1,0 +1,121 @@
+/*
+ * XREFs of sub_18056A27C @ 0x18056A27C
+ * Callers:
+ *     sub_18056A1F4 @ 0x18056A1F4 (sub_18056A1F4.c)
+ *     sub_180572E00 @ 0x180572E00 (sub_180572E00.c)
+ * Callees:
+ *     __security_check_cookie @ 0x180114150 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180153CB0 (_guard_dispatch_icall_nop.c)
+ *     sub_18055D29C @ 0x18055D29C (sub_18055D29C.c)
+ *     sub_180569CCC @ 0x180569CCC (sub_180569CCC.c)
+ *     sub_18056CC30 @ 0x18056CC30 (sub_18056CC30.c)
+ */
+
+__int64 __fastcall sub_18056A27C(__int64 a1, unsigned int a2, __int64 a3, __int64 a4)
+{
+  unsigned int v4; // r15d
+  __int64 v5; // rax
+  unsigned int v7; // r12d
+  unsigned int v8; // esi
+  int v9; // eax
+  unsigned int v10; // r14d
+  LONG right; // eax
+  int v12; // eax
+  LONG top; // eax
+  int v14; // ebx
+  int v15; // eax
+  __int64 v16; // rax
+  int SystemMetrics; // eax
+  __int64 v18; // rcx
+  __int64 (__fastcall ***v20)(_QWORD, const IID *, __int64); // [rsp+30h] [rbp-50h] BYREF
+  tagRECT lParam; // [rsp+38h] [rbp-48h] BYREF
+  _DWORD v22[2]; // [rsp+48h] [rbp-38h] BYREF
+  tagRECT Rect; // [rsp+50h] [rbp-30h] BYREF
+  tagRECT rcDst; // [rsp+60h] [rbp-20h] BYREF
+
+  v20 = 0LL;
+  v4 = a2;
+  v5 = *(_QWORD *)(a1 + 40);
+  v7 = *(_DWORD *)(v5 + 336);
+  if ( (v7 & 0x10) != 0 )
+  {
+    v4 = *(_DWORD *)(v5 + 160);
+    v20 = *(__int64 (__fastcall ****)(_QWORD, const IID *, __int64))(v5 + 312);
+    ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, const IID *, __int64)))(*v20)[1])(v20);
+    v8 = 36;
+LABEL_6:
+    sub_18056CC30(a1, v4, 1LL);
+    if ( SendMessageW(*(HWND *)(a1 + 16), 0x433u, (int)v4, (LPARAM)&lParam) )
+    {
+      GetClientRect(*(HWND *)(a1 + 16), &Rect);
+      right = lParam.right;
+      if ( lParam.right > Rect.right )
+        right = Rect.right;
+      lParam.right = right;
+      if ( !IntersectRect(&rcDst, &Rect, &lParam) && lParam.left > Rect.right )
+      {
+        v12 = Rect.right - lParam.right;
+        lParam.right = Rect.right;
+        lParam.left += v12;
+      }
+      MapWindowPoints(*(HWND *)(a1 + 16), 0LL, (LPPOINT)&lParam, 2u);
+      if ( (*(_BYTE *)(a1 + 120) & 2) != 0 )
+      {
+        v22[0] = lParam.right;
+        top = lParam.top;
+      }
+      else
+      {
+        v14 = GetSystemMetrics(40) != 0;
+        if ( (GetWindowLongW(*(HWND *)(a1 + 16), -20) & 0x400000) == v14 )
+        {
+          v22[0] = lParam.left;
+        }
+        else
+        {
+          v22[0] = lParam.right;
+          v15 = v8 | 0x4000000;
+          if ( !v14 )
+            v15 = v8;
+          v8 = v15;
+        }
+        top = lParam.bottom;
+      }
+      v22[1] = top;
+      v16 = *(_QWORD *)(a1 + 40);
+      if ( (*(_DWORD *)(v16 + 336) & 0x200000) != 0 )
+      {
+        SystemMetrics = GetSystemMetrics(45);
+        InflateRect(&lParam, -SystemMetrics, 0);
+        v16 = *(_QWORD *)(a1 + 40);
+      }
+      v18 = *(_QWORD *)(v16 + 272);
+      if ( v18 )
+      {
+        sub_18055D29C(v18, 1);
+        v16 = *(_QWORD *)(a1 + 40);
+      }
+      *(_DWORD *)(v16 + 336) &= ~0x800000u;
+      v10 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(_QWORD, const IID *, __int64), _DWORD *, tagRECT *, _QWORD))(*v20)[8])(
+              v20,
+              v22,
+              &lParam,
+              v8);
+    }
+    else
+    {
+      v10 = -2147467259;
+    }
+    ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, const IID *, __int64)))(*v20)[2])(v20);
+    return v10;
+  }
+  *(_DWORD *)(v5 + 160) = a2;
+  v9 = sub_180569CCC((__int64 *)a1, a2, a3, a4, &v20);
+  v10 = v9;
+  v8 = (v7 >> 2) & 2 | 4;
+  if ( (v7 & 0x800000) != 0 )
+    v8 = (v7 >> 2) & 2;
+  if ( v9 >= 0 )
+    goto LABEL_6;
+  return v10;
+}

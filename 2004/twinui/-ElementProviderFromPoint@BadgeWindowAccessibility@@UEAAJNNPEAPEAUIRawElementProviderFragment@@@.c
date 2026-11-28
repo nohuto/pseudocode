@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?ElementProviderFromPoint@BadgeWindowAccessibility@@UEAAJNNPEAPEAUIRawElementProviderFragment@@@Z @ 0x1801E52A0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180041E90 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x1800C8490 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall BadgeWindowAccessibility::ElementProviderFromPoint(
+        __int64 (__fastcall ***this)(char *, GUID *, struct IRawElementProviderFragment **),
+        double a2,
+        double a3,
+        struct IRawElementProviderFragment **a4)
+{
+  int v4; // eax
+  unsigned int v5; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  *a4 = 0LL;
+  v4 = (**(this - 2))((char *)this - 16, &GUID_f7063da8_8359_439c_9297_bbc5299a7d87, a4);
+  v5 = v4;
+  if ( v4 < 0 )
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)0x9E,
+      (__int64)"shell\\twinui\\enterprisechrome\\lib\\badgewindowacc.cpp",
+      (const char *)(unsigned int)v4);
+  return v5;
+}

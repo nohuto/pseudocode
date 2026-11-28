@@ -1,0 +1,54 @@
+/*
+ * XREFs of ?resize@?$vector@U_Loop_vals_t@std@@V?$allocator@U_Loop_vals_t@std@@@2@@std@@QEAAX_K@Z @ 0x18012A29C
+ * Callers:
+ *     ??0?$_Matcher@V?$_String_const_iterator@V?$_String_val@U?$_Simple_types@G@std@@@std@@@std@@GV?$regex_traits@G@2@V12@@std@@QEAA@V?$_String_const_iterator@V?$_String_val@U?$_Simple_types@G@std@@@std@@@1@0AEBV?$regex_traits@G@1@PEAV_Root_node@1@HW4syntax_option_type@regex_constants@1@W4match_flag_type@61@@Z @ 0x180120EAC (--0-$_Matcher@V-$_String_const_iterator@V-$_String_val@U-$_Simple_types@G@std@@@std@@@std@@GV-$r.c)
+ * Callees:
+ *     ??$_Uninit_def_fill_n@PEAU_Loop_vals_t@std@@_KV?$allocator@U_Loop_vals_t@std@@@2@U12@@std@@YAXPEAU_Loop_vals_t@0@_KAEAU?$_Wrap_alloc@V?$allocator@U_Loop_vals_t@std@@@std@@@0@0U_Nonscalar_ptr_iterator_tag@0@@Z @ 0x18012078C (--$_Uninit_def_fill_n@PEAU_Loop_vals_t@std@@_KV-$allocator@U_Loop_vals_t@std@@@2@U12@@std@@YAXPE.c)
+ *     ?_Reserve@?$vector@U_Grp_t@?$_Tgt_state_t@V?$_String_const_iterator@V?$_String_val@U?$_Simple_types@G@std@@@std@@@std@@@std@@V?$allocator@U_Grp_t@?$_Tgt_state_t@V?$_String_const_iterator@V?$_String_val@U?$_Simple_types@G@std@@@std@@@std@@@std@@@3@@std@@IEAAX_K@Z @ 0x180128C0C (-_Reserve@-$vector@U_Grp_t@-$_Tgt_state_t@V-$_String_const_iterator@V-$_String_val@U-$_Simple_ty.c)
+ */
+
+unsigned __int64 __fastcall std::vector<std::_Loop_vals_t>::resize(__int64 *a1, unsigned __int64 a2)
+{
+  __int64 v4; // rcx
+  __int64 v5; // rdx
+  unsigned __int64 result; // rax
+
+  v4 = a1[1];
+  v5 = *a1;
+  result = (v4 - *a1) >> 4;
+  if ( result <= a2 )
+  {
+    if ( result < a2 )
+    {
+      std::vector<std::_Tgt_state_t<std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>::_Grp_t,std::allocator<std::_Tgt_state_t<std::_String_const_iterator<std::_String_val<std::_Simple_types<unsigned short>>>>::_Grp_t>>::_Reserve(
+        a1,
+        a2 - result);
+      try
+      {
+        std::_Uninit_def_fill_n<std::_Loop_vals_t *,unsigned __int64,std::allocator<std::_Loop_vals_t>,std::_Loop_vals_t>(
+          (_QWORD *)a1[1],
+          a2 - ((a1[1] - *a1) >> 4));
+      }
+      catch ( ... )
+      {
+        std::vector<SystemSettings::RemoteDesktop::_rdpListener>::~vector<SystemSettings::RemoteDesktop::_rdpListener>((__int64)a1);
+        throw;
+      }
+      result = (a1[1] - *a1) >> 4;
+      a1[1] += 16 * (a2 - result);
+    }
+  }
+  else
+  {
+    result = v5 + 16 * a2;
+    if ( result == v5 )
+    {
+      a1[1] = v5;
+    }
+    else if ( result != v4 )
+    {
+      a1[1] = result;
+    }
+  }
+  return result;
+}

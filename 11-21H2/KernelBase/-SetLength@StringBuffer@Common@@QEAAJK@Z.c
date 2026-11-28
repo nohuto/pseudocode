@@ -1,0 +1,44 @@
+/*
+ * XREFs of ?SetLength@StringBuffer@Common@@QEAAJK@Z @ 0x18001DD60
+ * Callers:
+ *     ?GetPackageInformationForCreateProcess@AppXMiniRepository@@QEAAJPEBUCOMMON_STRING@Common@@PEAU23@PEAPEAXPEAHPEAPEAU_SID_AND_ATTRIBUTES@@PEAK@Z @ 0x180019C2C (-GetPackageInformationForCreateProcess@AppXMiniRepository@@QEAAJPEBUCOMMON_STRING@Common@@PEAU23.c)
+ *     ?GetUserProfileFolderPathFromSid@@YAJPEBG0AEAVStringBuffer@Common@@@Z @ 0x18001CE74 (-GetUserProfileFolderPathFromSid@@YAJPEBG0AEAVStringBuffer@Common@@@Z.c)
+ *     ?GetUserProfileFolderPath@UserProfile@Common@@YAJW4PROFILE_FOLDER_ID@12@PEBGAEAVStringBuffer@2@@Z @ 0x18001D0AC (-GetUserProfileFolderPath@UserProfile@Common@@YAJW4PROFILE_FOLDER_ID@12@PEBGAEAVStringBuffer@2@@.c)
+ *     ?SetLength@StringBufferBuilder@Common@@UEAAJK@Z @ 0x18001DA10 (-SetLength@StringBufferBuilder@Common@@UEAAJK@Z.c)
+ *     ?GetStringValue@RegistryKey@Common@@QEAAJPEBG_KAEAVStringBuffer@2@PEAK@Z @ 0x18001DAA0 (-GetStringValue@RegistryKey@Common@@QEAAJPEBG_KAEAVStringBuffer@2@PEAK@Z.c)
+ *     ?SetValue@StringBuffer@Common@@QEAAJPEBGK@Z @ 0x18001DC9C (-SetValue@StringBuffer@Common@@QEAAJPEBGK@Z.c)
+ *     AppContainerLookupDisplayNameMrtReference @ 0x1800B05B0 (AppContainerLookupDisplayNameMrtReference.c)
+ *     ?EnumKey@RegistryKey@Common@@QEAAJKAEAVStringBuffer@2@PEAU_FILETIME@@@Z @ 0x1800CDFFA (-EnumKey@RegistryKey@Common@@QEAAJKAEAVStringBuffer@2@PEAU_FILETIME@@@Z.c)
+ *     GetExtensionApplicationUserModelId @ 0x180127560 (GetExtensionApplicationUserModelId.c)
+ *     ?GetApplicationData@AppXMiniRepository@@QEAAJPEBUCOMMON_STRING@Common@@0PEAU23@111PEAPEAGPEAK@Z @ 0x18012F0FC (-GetApplicationData@AppXMiniRepository@@QEAAJPEBUCOMMON_STRING@Common@@0PEAU23@111PEAPEAGPEAK@Z.c)
+ * Callees:
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800133E4 (-_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?SetCapacity@StringBuffer@Common@@QEAAJK@Z @ 0x18001DDD0 (-SetCapacity@StringBuffer@Common@@QEAAJK@Z.c)
+ */
+
+__int64 __fastcall Common::StringBuffer::SetLength(Common::StringBuffer *this, unsigned int a2)
+{
+  __int64 v3; // rbx
+  int v5; // eax
+  unsigned int v6; // esi
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  v3 = a2;
+  if ( a2 <= ((*((_DWORD *)this + 4) - 1) & (unsigned int)-(*((_DWORD *)this + 4) != 0))
+    || (v5 = Common::StringBuffer::SetCapacity(this, a2), v6 = v5, v5 >= 0) )
+  {
+    *(_DWORD *)this = v3;
+    if ( (_DWORD)v3 )
+      *(_WORD *)(*((_QWORD *)this + 1) + 2 * v3) = 0;
+    return 0LL;
+  }
+  else
+  {
+    wil::details::in1diag3::_Log_Hr(
+      retaddr,
+      (void *)0x1D0,
+      (int)"onecore\\base\\appmodel\\common\\widestring.cpp",
+      (const char *)(unsigned int)v5);
+    return v6;
+  }
+}

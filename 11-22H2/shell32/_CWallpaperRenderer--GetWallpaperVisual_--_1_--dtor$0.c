@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CWallpaperRenderer::GetWallpaperVisual_::_1_::dtor$0 @ 0x180153EBF
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CWallpaperRenderer::GetWallpaperVisual_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  tip::tip_test<PreviewPaneTip::_tip_PreviewPaneTest>::~tip_test<PreviewPaneTip::_tip_PreviewPaneTest>(a2 + 160);
+}

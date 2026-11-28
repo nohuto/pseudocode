@@ -1,0 +1,40 @@
+/*
+ * XREFs of USBPORT_FindUSB2Controller @ 0x1C003F030
+ * Callers:
+ *     USBPORT_SynchronizeUsbControllersResume @ 0x1C0002744 (USBPORT_SynchronizeUsbControllersResume.c)
+ *     USBPORT_FlushRhCallbacks @ 0x1C0020C80 (USBPORT_FlushRhCallbacks.c)
+ *     ReadUsb2CfgFlag @ 0x1C0020DF0 (ReadUsb2CfgFlag.c)
+ * Callees:
+ *     USBPORT_AssertSig @ 0x1C000D7D0 (USBPORT_AssertSig.c)
+ */
+
+_LIST_ENTRY *__fastcall USBPORT_FindUSB2Controller(__int64 a1)
+{
+  int *v1; // rdi
+  _LIST_ENTRY *Blink; // rbx
+  KIRQL v3; // al
+  _LIST_ENTRY *Flink; // rcx
+  KIRQL v5; // si
+
+  v1 = *(int **)(a1 + 64);
+  Blink = 0LL;
+  USBPORT_AssertSig((ULONG_PTR)v1, *v1, 0x4F444648u);
+  v3 = KeAcquireSpinLockRaiseToDpc(&USBPORT_GlobalsSpinLock);
+  Flink = 0LL;
+  v5 = v3;
+  if ( USBPORT_USB2fdoList.Flink != &USBPORT_USB2fdoList )
+    Flink = USBPORT_USB2fdoList.Flink;
+  while ( Flink && Flink != &USBPORT_USB2fdoList )
+  {
+    if ( LODWORD(Flink[-246].Blink) == v1[336] && HIDWORD(Flink[-246].Blink) == v1[337] )
+    {
+      Blink = Flink[-329].Blink;
+      if ( Blink )
+        ObfReferenceObject(Flink[-329].Blink);
+      break;
+    }
+    Flink = Flink->Flink;
+  }
+  KeReleaseSpinLock(&USBPORT_GlobalsSpinLock, v5);
+  return Blink;
+}

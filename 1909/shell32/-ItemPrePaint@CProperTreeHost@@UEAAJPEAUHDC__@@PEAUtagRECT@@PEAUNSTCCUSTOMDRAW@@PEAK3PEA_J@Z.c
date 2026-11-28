@@ -1,0 +1,65 @@
+/*
+ * XREFs of ?ItemPrePaint@CProperTreeHost@@UEAAJPEAUHDC__@@PEAUtagRECT@@PEAUNSTCCUSTOMDRAW@@PEAK3PEA_J@Z @ 0x1803F6110
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800390E0 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     __security_check_cookie @ 0x180105D80 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1801183B0 (_guard_dispatch_icall_nop.c)
+ *     ?GetSpecialTextColor@CProperTreeHost@@AEAAKW4ColorIndex@@_N@Z @ 0x1803F5CDC (-GetSpecialTextColor@CProperTreeHost@@AEAAKW4ColorIndex@@_N@Z.c)
+ *     ?_GetRegColor@CProperTreeHost@@AEAAKKPEBG@Z @ 0x1803F80DC (-_GetRegColor@CProperTreeHost@@AEAAKKPEBG@Z.c)
+ */
+
+__int64 __fastcall CProperTreeHost::ItemPrePaint(
+        CProperTreeHost *this,
+        HDC a2,
+        struct tagRECT *a3,
+        struct NSTCCUSTOMDRAW *a4,
+        unsigned int *a5,
+        unsigned int *a6,
+        __int64 *a7)
+{
+  unsigned int v7; // edi
+  int v10; // eax
+  unsigned int v11; // ebx
+  unsigned int SpecialTextColor; // eax
+  CProperTreeHost *v14; // rcx
+  int v15; // [rsp+20h] [rbp-28h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+
+  v7 = 0;
+  *a7 = 0LL;
+  if ( (a4->uItemState & 0x41) == 0 )
+  {
+    v10 = ((__int64 (__fastcall *)(IShellItem *, __int64, int *))a4->psi->lpVtbl->GetAttributes)(
+            a4->psi,
+            67117056LL,
+            &v15);
+    v11 = v10;
+    if ( v10 < 0 )
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        (void *)0x83C,
+        (__int64)"shell\\shell32\\propertreehost.cpp",
+        (const char *)(unsigned int)v10);
+      return v11;
+    }
+    if ( (v15 & 0x4002000) != 0 )
+    {
+      if ( (v15 & 0x4000000) != 0 )
+      {
+LABEL_8:
+        SpecialTextColor = CProperTreeHost::GetSpecialTextColor((__int64)this - 344, v7, (a4->uItemState & 0x11) == 17);
+        *a5 = CProperTreeHost::_GetRegColor(v14, SpecialTextColor, (&off_1805AF268)[3 * v7]);
+        return 0LL;
+      }
+      if ( (v15 & 0x2000) != 0 )
+      {
+        v7 = 1;
+        goto LABEL_8;
+      }
+    }
+  }
+  return 0LL;
+}

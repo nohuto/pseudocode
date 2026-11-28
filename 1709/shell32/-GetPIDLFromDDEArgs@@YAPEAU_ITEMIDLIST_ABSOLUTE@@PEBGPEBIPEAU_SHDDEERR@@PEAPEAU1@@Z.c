@@ -1,0 +1,24 @@
+/*
+ * XREFs of ?GetPIDLFromDDEArgs@@YAPEAU_ITEMIDLIST_ABSOLUTE@@PEBGPEBIPEAU_SHDDEERR@@PEAPEAU1@@Z @ 0x18042CCEC
+ * Callers:
+ *     ?DDE_FindFolder@@YAHPEBGPEBIPEAU_DDECONV@@@Z @ 0x18042B5D0 (-DDE_FindFolder@@YAHPEBGPEBIPEAU_DDECONV@@@Z.c)
+ *     ?DDE_OpenFindFile@@YAHPEBGPEBIPEAU_DDECONV@@@Z @ 0x18042BA60 (-DDE_OpenFindFile@@YAHPEBGPEBIPEAU_DDECONV@@@Z.c)
+ *     ?DDE_ShellFile@@YAHPEBGPEBIPEAU_DDECONV@@@Z @ 0x18042BB00 (-DDE_ShellFile@@YAHPEBGPEBIPEAU_DDECONV@@@Z.c)
+ *     ?DoDDE_ViewFolder@@YAHPEAUHWND__@@PEBGPEBIHKPEAUHMONITOR__@@@Z @ 0x18042BC9C (-DoDDE_ViewFolder@@YAHPEAUHWND__@@PEBGPEBIHKPEAUHMONITOR__@@@Z.c)
+ * Callees:
+ *     ?_GetPIDLFromDDEArgs@@YAPEAU_ITEMIDLIST_ABSOLUTE@@IPEBGPEBIPEAU_SHDDEERR@@PEAPEAU1@@Z @ 0x18042DF1C (-_GetPIDLFromDDEArgs@@YAPEAU_ITEMIDLIST_ABSOLUTE@@IPEBGPEBIPEAU_SHDDEERR@@PEAPEAU1@@Z.c)
+ */
+
+struct _ITEMIDLIST_ABSOLUTE *__fastcall GetPIDLFromDDEArgs(
+        const unsigned __int16 *a1,
+        const unsigned int *a2,
+        struct _SHDDEERR *a3,
+        struct _ITEMIDLIST_ABSOLUTE **a4)
+{
+  struct _ITEMIDLIST_ABSOLUTE *result; // rax
+
+  result = _GetPIDLFromDDEArgs(1u, a1, a2, a3, a4);
+  if ( !result )
+    return _GetPIDLFromDDEArgs(0, a1, a2, a3, a4);
+  return result;
+}

@@ -1,10 +1,10 @@
 /*
- * XREFs of ?CreatePartitionTable@SC_RAW@@QEAAJXZ @ 0x1C00119A0
+ * XREFs of ?CreatePartitionTable@SC_RAW@@QEAAJXZ @ 0x1C0012530
  * Callers:
- *     ?CreatePartitionTable@SC_DISK@@QEAAJPEAU_CREATE_DISK@@@Z @ 0x1C0005D84 (-CreatePartitionTable@SC_DISK@@QEAAJPEAU_CREATE_DISK@@@Z.c)
+ *     ?CreatePartitionTable@SC_DISK@@QEAAJPEAU_CREATE_DISK@@@Z @ 0x1C0005DD4 (-CreatePartitionTable@SC_DISK@@QEAAJPEAU_CREATE_DISK@@@Z.c)
  * Callees:
- *     ?WriteSectors@SC_DISK@@QEAAJK_KPEAX@Z @ 0x1C0006D68 (-WriteSectors@SC_DISK@@QEAAJK_KPEAX@Z.c)
- *     memset @ 0x1C000BA40 (memset.c)
+ *     ?WriteSectors@SC_DISK@@QEAAJK_KPEAX@Z @ 0x1C0006DB8 (-WriteSectors@SC_DISK@@QEAAJK_KPEAX@Z.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
  */
 
 __int64 __fastcall SC_RAW::CreatePartitionTable(SC_DISK **this)

@@ -1,0 +1,60 @@
+/*
+ * XREFs of ??$DoublePassApply@V?$Serializer@V?$CompactBinaryWriter@V?$OutputMemoryStream@V?$allocator@D@std@@@bond@@@bond@@@bond@@URadialControllerActionsCache@Input@Data@Windows@@@detail@bond@@YA_NAEBV?$Serializer@V?$CompactBinaryWriter@V?$OutputMemoryStream@V?$allocator@D@std@@@bond@@@bond@@@1@AEBURadialControllerActionsCache@Input@Data@Windows@@@Z @ 0x1801A640C
+ * Callers:
+ *     ??$Apply@V?$Serializer@V?$CompactBinaryWriter@V?$OutputMemoryStream@V?$allocator@D@std@@@bond@@@bond@@@bond@@URadialControllerActionsCache@Input@Data@Windows@@@bond@@YA_NAEBV?$Serializer@V?$CompactBinaryWriter@V?$OutputMemoryStream@V?$allocator@D@std@@@bond@@@bond@@@0@AEBURadialControllerActionsCache@Input@Data@Windows@@@Z @ 0x1801A6274 (--$Apply@V-$Serializer@V-$CompactBinaryWriter@V-$OutputMemoryStream@V-$allocator@D@_ea_1801A6274.c)
+ * Callees:
+ *     ??$Apply@V?$Serializer@V?$CompactBinaryWriter@V?$OutputMemoryStream@V?$allocator@D@std@@@bond@@@bond@@@bond@@URadialControllerActionsCache@Input@Data@Windows@@@bond@@YA_NAEBV?$Serializer@V?$CompactBinaryWriter@V?$OutputMemoryStream@V?$allocator@D@std@@@bond@@@bond@@@0@AEBURadialControllerActionsCache@Input@Data@Windows@@@Z @ 0x1801A6274 (--$Apply@V-$Serializer@V-$CompactBinaryWriter@V-$OutputMemoryStream@V-$allocator@D@_ea_1801A6274.c)
+ *     ??$Apply@V?$Serializer@V?$CompactBinaryWriter@VOutputCounter@bond@@@bond@@@bond@@URadialControllerActionsCache@Input@Data@Windows@@@bond@@YA_NAEBV?$Serializer@V?$CompactBinaryWriter@VOutputCounter@bond@@@bond@@@0@AEBURadialControllerActionsCache@Input@Data@Windows@@@Z @ 0x1801A655C (--$Apply@V-$Serializer@V-$CompactBinaryWriter@VOutputCounter@bond@@@bond@@@bond@@UR_ea_1801A655C.c)
+ *     __security_check_cookie @ 0x180225C00 (__security_check_cookie.c)
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z @ 0x180225D10 (--3@YAXPEAXAEBUnothrow_t@std@@@Z.c)
+ */
+
+char __fastcall bond::detail::DoublePassApply<bond::Serializer<bond::CompactBinaryWriter<bond::OutputMemoryStream<std::allocator<char>>>>,Windows::Data::Input::RadialControllerActionsCache>(
+        __int64 *a1,
+        __int64 a2)
+{
+  __int64 v4; // rax
+  __int64 v5; // rbx
+  char v6; // di
+  int v8; // [rsp+20h] [rbp-E0h] BYREF
+  int **v9; // [rsp+28h] [rbp-D8h] BYREF
+  char v10; // [rsp+30h] [rbp-D0h]
+  int *v11; // [rsp+40h] [rbp-C0h] BYREF
+  __int16 v12; // [rsp+50h] [rbp-B0h]
+  int v13; // [rsp+58h] [rbp-A8h]
+  int v14; // [rsp+5Ch] [rbp-A4h]
+  _BYTE v15[256]; // [rsp+60h] [rbp-A0h] BYREF
+  void *v16; // [rsp+160h] [rbp+60h]
+  int v17; // [rsp+168h] [rbp+68h]
+  int v18; // [rsp+16Ch] [rbp+6Ch]
+  _BYTE v19[256]; // [rsp+170h] [rbp+70h] BYREF
+  void *Block; // [rsp+270h] [rbp+170h]
+
+  v8 = 0;
+  v4 = *a1;
+  v11 = &v8;
+  v12 = *(_WORD *)(v4 + 16);
+  v13 = 0;
+  v14 = 64;
+  v16 = v15;
+  v17 = 0;
+  v18 = 64;
+  Block = v19;
+  v9 = &v11;
+  v10 = 0;
+  bond::Apply<bond::Serializer<bond::CompactBinaryWriter<bond::OutputCounter>>,Windows::Data::Input::RadialControllerActionsCache>(
+    &v9,
+    a2);
+  v5 = *a1;
+  *(_QWORD *)(v5 + 8) = Block;
+  v9 = (int **)v5;
+  v6 = bond::Apply<bond::Serializer<bond::CompactBinaryWriter<bond::OutputMemoryStream<std::allocator<char>>>>,Windows::Data::Input::RadialControllerActionsCache>(
+         (__int64)a1,
+         a2);
+  *(_QWORD *)(v5 + 8) = 0LL;
+  if ( Block != v19 )
+    operator delete(Block);
+  if ( v16 != v15 )
+    operator delete(v16);
+  return v6;
+}

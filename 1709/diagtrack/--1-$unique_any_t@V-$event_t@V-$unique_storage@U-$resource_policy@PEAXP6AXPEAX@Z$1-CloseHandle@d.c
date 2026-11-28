@@ -1,0 +1,77 @@
+/*
+ * XREFs of ??1?$unique_any_t@V?$event_t@V?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@Z$1?CloseHandle@details@wil@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAX$0A@$$T@details@wil@@@details@wil@@Uerr_exception_policy@3@@wil@@@wil@@QEAA@XZ @ 0x180004E00
+ * Callers:
+ *     ?RunExecutable@RunExeHelperDef@Diagnostics@Microsoft@@IEBAJV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@PEBVScenarioInst@23@AEAVEscalationWorkItemState@23@PEAVWideStringStream@23@V45@_N@Z @ 0x180017650 (-RunExecutable@RunExeHelperDef@Diagnostics@Microsoft@@IEBAJV-$basic_string@GU-$char_traits@G@std.c)
+ *     _Microsoft::Diagnostics::RunExeHelperDef::RunExecutable_::_1_::dtor$2 @ 0x180019957 (_Microsoft--Diagnostics--RunExeHelperDef--RunExecutable_--_1_--dtor$2.c)
+ *     _dynamic_atexit_destructor_for__g_diagTrackActiveEvent__ @ 0x180027F00 (_dynamic_atexit_destructor_for__g_diagTrackActiveEvent__.c)
+ *     _Microsoft::Diagnostics::AsimovHttpClient::AsimovHttpClient_::_1_::dtor$4 @ 0x18004F439 (_Microsoft--Diagnostics--AsimovHttpClient--AsimovHttpClient_--_1_--dtor$4.c)
+ *     _Microsoft::Diagnostics::AsimovUploadWorkItem::AsimovUploadWorkItem_::_1_::dtor$2 @ 0x18004F961 (_Microsoft--Diagnostics--AsimovUploadWorkItem--AsimovUploadWorkItem_--_1_--dtor$2.c)
+ *     _Microsoft::Diagnostics::AsimovHttpClient::_AsimovHttpClient_::_1_::dtor$4 @ 0x18005018F (_Microsoft--Diagnostics--AsimovHttpClient--_AsimovHttpClient_--_1_--dtor$4.c)
+ *     _Microsoft::Diagnostics::AsimovUploadWorkItem::_scalar_deleting_destructor__::_1_::dtor$1 @ 0x180050A06 (_Microsoft--Diagnostics--AsimovUploadWorkItem--_scalar_deleting_destructor__--_1_--dtor$1.c)
+ *     _Microsoft::Diagnostics::AsimovHttpClient::AsimovHttpClient_::_1_::dtor$4_0 @ 0x180053202 (_Microsoft--Diagnostics--AsimovHttpClient--AsimovHttpClient_--_1_--dtor$4_0.c)
+ *     _Microsoft::Diagnostics::TriggerListener::_TriggerListener_::_1_::dtor$3 @ 0x1800636EE (_Microsoft--Diagnostics--TriggerListener--_TriggerListener_--_1_--dtor$3.c)
+ *     _Microsoft::Diagnostics::UtcApiManager::_UtcApiManager_::_1_::dtor$4 @ 0x180063B27 (_Microsoft--Diagnostics--UtcApiManager--_UtcApiManager_--_1_--dtor$4.c)
+ *     _wil::details::shared_storage_wil::unique_any_t_wil::event_t_wil::details::unique_storage_wil::details::resource_policy_void_____ptr64_void_(__cdecl_)(void_____ptr64)_&wil::details::CloseHandle_wistd::integral_constant_unsigned___int64_0__void_____ptr64_0_std::nullptr_t____wil::err_exception_policy_____::reset_::_1_::dtor$0 @ 0x1800734BD (_wil--details--shared_storage_wil--unique_any_t_wil--event_t_wil--details--unique_storage_wil--d.c)
+ *     _Microsoft::Diagnostics::SettingsManager::SettingsManager_::_1_::dtor$23 @ 0x18007C556 (_Microsoft--Diagnostics--SettingsManager--SettingsManager_--_1_--dtor$23.c)
+ *     _Microsoft::Diagnostics::MetadataEngine::MetadataEngine_::_1_::dtor$0 @ 0x180098972 (_Microsoft--Diagnostics--MetadataEngine--MetadataEngine_--_1_--dtor$0.c)
+ *     _Microsoft::Diagnostics::MetadataEngine::MetadataEngine_::_1_::dtor$2 @ 0x18009898E (_Microsoft--Diagnostics--MetadataEngine--MetadataEngine_--_1_--dtor$2.c)
+ *     _Microsoft::Diagnostics::AgentManager::AgentManager_::_1_::dtor$1 @ 0x18009F5A5 (_Microsoft--Diagnostics--AgentManager--AgentManager_--_1_--dtor$1.c)
+ *     _Microsoft::Diagnostics::AgentManager::AgentManager_::_1_::dtor$2 @ 0x18009F5B5 (_Microsoft--Diagnostics--AgentManager--AgentManager_--_1_--dtor$2.c)
+ *     _Microsoft::Diagnostics::AgentManager::_AgentManager_::_1_::dtor$1 @ 0x18009F873 (_Microsoft--Diagnostics--AgentManager--_AgentManager_--_1_--dtor$1.c)
+ *     _Microsoft::Diagnostics::AgentManager::_AgentManager_::_1_::dtor$2 @ 0x18009F883 (_Microsoft--Diagnostics--AgentManager--_AgentManager_--_1_--dtor$2.c)
+ *     _Microsoft::Diagnostics::UtcApiManager::UtcApiManager_::_1_::dtor$4 @ 0x1800A2033 (_Microsoft--Diagnostics--UtcApiManager--UtcApiManager_--_1_--dtor$4.c)
+ *     _Microsoft::Diagnostics::Agent::Agent_::_1_::dtor$2 @ 0x1800ABFC4 (_Microsoft--Diagnostics--Agent--Agent_--_1_--dtor$2.c)
+ *     _Microsoft::Diagnostics::Agent::Agent_::_1_::dtor$3 @ 0x1800ABFD4 (_Microsoft--Diagnostics--Agent--Agent_--_1_--dtor$3.c)
+ *     _Microsoft::Diagnostics::Agent::Agent_::_1_::dtor$4 @ 0x1800ABFE4 (_Microsoft--Diagnostics--Agent--Agent_--_1_--dtor$4.c)
+ *     _Microsoft::Diagnostics::IoRequest::IoRequest_::_1_::dtor$1 @ 0x1800AD895 (_Microsoft--Diagnostics--IoRequest--IoRequest_--_1_--dtor$1.c)
+ *     _Microsoft::Diagnostics::RegistryBasedMetadata::RegistryBasedMetadata_::_1_::dtor$1 @ 0x1800B75B3 (_Microsoft--Diagnostics--RegistryBasedMetadata--RegistryBasedMetadata_--_1_--dtor$1.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::ScenarioManager_::_1_::dtor$2 @ 0x1800C0E89 (_Microsoft--Diagnostics--ScenarioManager--ScenarioManager_--_1_--dtor$2.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::ScenarioManager_::_1_::dtor$3 @ 0x1800C0E99 (_Microsoft--Diagnostics--ScenarioManager--ScenarioManager_--_1_--dtor$3.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::ScenarioManager_::_1_::dtor$4 @ 0x1800C0EA9 (_Microsoft--Diagnostics--ScenarioManager--ScenarioManager_--_1_--dtor$4.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::ScenarioManager_::_1_::dtor$5 @ 0x1800C0EB9 (_Microsoft--Diagnostics--ScenarioManager--ScenarioManager_--_1_--dtor$5.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::ScenarioManager_::_1_::dtor$6 @ 0x1800C0EC9 (_Microsoft--Diagnostics--ScenarioManager--ScenarioManager_--_1_--dtor$6.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::ScenarioManager_::_1_::dtor$7 @ 0x1800C0ED9 (_Microsoft--Diagnostics--ScenarioManager--ScenarioManager_--_1_--dtor$7.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::ScenarioManager_::_1_::dtor$8 @ 0x1800C0EE9 (_Microsoft--Diagnostics--ScenarioManager--ScenarioManager_--_1_--dtor$8.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::ScenarioManager_::_1_::dtor$9 @ 0x1800C0EF9 (_Microsoft--Diagnostics--ScenarioManager--ScenarioManager_--_1_--dtor$9.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::ScenarioManager_::_1_::dtor$10 @ 0x1800C0F09 (_Microsoft--Diagnostics--ScenarioManager--ScenarioManager_--_1_--dtor$10.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::ScenarioManager_::_1_::dtor$11 @ 0x1800C0F19 (_Microsoft--Diagnostics--ScenarioManager--ScenarioManager_--_1_--dtor$11.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::ScenarioManager_::_1_::dtor$12 @ 0x1800C0F29 (_Microsoft--Diagnostics--ScenarioManager--ScenarioManager_--_1_--dtor$12.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::ScenarioManager_::_1_::dtor$13 @ 0x1800C0F39 (_Microsoft--Diagnostics--ScenarioManager--ScenarioManager_--_1_--dtor$13.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::ScenarioManager_::_1_::dtor$14 @ 0x1800C0F49 (_Microsoft--Diagnostics--ScenarioManager--ScenarioManager_--_1_--dtor$14.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::_ScenarioManager_::_1_::dtor$2 @ 0x1800C1C19 (_Microsoft--Diagnostics--ScenarioManager--_ScenarioManager_--_1_--dtor$2.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::_ScenarioManager_::_1_::dtor$3 @ 0x1800C1C29 (_Microsoft--Diagnostics--ScenarioManager--_ScenarioManager_--_1_--dtor$3.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::_ScenarioManager_::_1_::dtor$4 @ 0x1800C1C39 (_Microsoft--Diagnostics--ScenarioManager--_ScenarioManager_--_1_--dtor$4.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::_ScenarioManager_::_1_::dtor$5 @ 0x1800C1C49 (_Microsoft--Diagnostics--ScenarioManager--_ScenarioManager_--_1_--dtor$5.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::_ScenarioManager_::_1_::dtor$6 @ 0x1800C1C59 (_Microsoft--Diagnostics--ScenarioManager--_ScenarioManager_--_1_--dtor$6.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::_ScenarioManager_::_1_::dtor$7 @ 0x1800C1C69 (_Microsoft--Diagnostics--ScenarioManager--_ScenarioManager_--_1_--dtor$7.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::_ScenarioManager_::_1_::dtor$8 @ 0x1800C1C79 (_Microsoft--Diagnostics--ScenarioManager--_ScenarioManager_--_1_--dtor$8.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::_ScenarioManager_::_1_::dtor$9 @ 0x1800C1C89 (_Microsoft--Diagnostics--ScenarioManager--_ScenarioManager_--_1_--dtor$9.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::_ScenarioManager_::_1_::dtor$10 @ 0x1800C1C99 (_Microsoft--Diagnostics--ScenarioManager--_ScenarioManager_--_1_--dtor$10.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::_ScenarioManager_::_1_::dtor$11 @ 0x1800C1CA9 (_Microsoft--Diagnostics--ScenarioManager--_ScenarioManager_--_1_--dtor$11.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::_ScenarioManager_::_1_::dtor$12 @ 0x1800C1CB9 (_Microsoft--Diagnostics--ScenarioManager--_ScenarioManager_--_1_--dtor$12.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::_ScenarioManager_::_1_::dtor$13 @ 0x1800C1CC9 (_Microsoft--Diagnostics--ScenarioManager--_ScenarioManager_--_1_--dtor$13.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::_ScenarioManager_::_1_::dtor$14 @ 0x1800C1CD9 (_Microsoft--Diagnostics--ScenarioManager--_ScenarioManager_--_1_--dtor$14.c)
+ *     _Microsoft::Diagnostics::MatchEngine::MatchEngine_::_1_::dtor$1 @ 0x1800D855E (_Microsoft--Diagnostics--MatchEngine--MatchEngine_--_1_--dtor$1.c)
+ *     _Microsoft::Diagnostics::EscalationEngine::EscalationEngine_::_1_::dtor$0 @ 0x1800DD56C (_Microsoft--Diagnostics--EscalationEngine--EscalationEngine_--_1_--dtor$0.c)
+ *     _Microsoft::Diagnostics::ETWConsumer::ETWConsumer_::_1_::dtor$12 @ 0x18011FE58 (_Microsoft--Diagnostics--ETWConsumer--ETWConsumer_--_1_--dtor$12.c)
+ *     _Microsoft::Diagnostics::AgentETWConsumer::AgentETWConsumer_::_1_::dtor$9 @ 0x18012CC81 (_Microsoft--Diagnostics--AgentETWConsumer--AgentETWConsumer_--_1_--dtor$9.c)
+ *     _Microsoft::Diagnostics::AgentETWConsumer::_AgentETWConsumer_::_1_::dtor$6 @ 0x18012D13C (_Microsoft--Diagnostics--AgentETWConsumer--_AgentETWConsumer_--_1_--dtor$6.c)
+ *     _Microsoft::Diagnostics::TriggerListener::TriggerListener_::_1_::dtor$3 @ 0x180130625 (_Microsoft--Diagnostics--TriggerListener--TriggerListener_--_1_--dtor$3.c)
+ *     _Microsoft::Diagnostics::TriggerListener::TriggerListenerThread_::_1_::dtor$0 @ 0x180130CF4 (_Microsoft--Diagnostics--TriggerListener--TriggerListenerThread_--_1_--dtor$0.c)
+ *     _Microsoft::Diagnostics::TriggerBuffer::TriggerBuffer_::_1_::dtor$2 @ 0x18013102D (_Microsoft--Diagnostics--TriggerBuffer--TriggerBuffer_--_1_--dtor$2.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$3 @ 0x18016AE3D (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$3.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::_EventTranscriptManager_::_1_::dtor$3 @ 0x18016B125 (_Microsoft--Diagnostics--EventTranscriptManager--_EventTranscriptManager_--_1_--dtor$3.c)
+ * Callees:
+ *     ?CloseHandle@details@wil@@YAXPEAX@Z @ 0x18002B7C8 (-CloseHandle@details@wil@@YAXPEAX@Z.c)
+ */
+
+void __fastcall wil::unique_any_t<wil::event_t<wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void wil::details::CloseHandle(void *),wistd::integral_constant<unsigned __int64,0>,void *,0,std::nullptr_t>>,wil::err_exception_policy>>::~unique_any_t<wil::event_t<wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void wil::details::CloseHandle(void *),wistd::integral_constant<unsigned __int64,0>,void *,0,std::nullptr_t>>,wil::err_exception_policy>>(
+        wil::details **a1,
+        void *a2)
+{
+  wil::details *v2; // rcx
+
+  v2 = *a1;
+  if ( v2 )
+    wil::details::CloseHandle(v2, a2);
+}

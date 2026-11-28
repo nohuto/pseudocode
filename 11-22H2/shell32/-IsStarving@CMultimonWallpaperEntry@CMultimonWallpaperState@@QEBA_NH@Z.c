@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?IsStarving@CMultimonWallpaperEntry@CMultimonWallpaperState@@QEBA_NH@Z @ 0x180605894
+ * Callers:
+ *     ?ConsiderEntry@CMultimonWallpaperEntry@CMultimonWallpaperState@@QEBA_NW4GET_NEXT_MONITOR_MODE@2@PEBGH_N@Z @ 0x180604298 (-ConsiderEntry@CMultimonWallpaperEntry@CMultimonWallpaperState@@QEBA_NW4GET_NEXT_MONITOR_MODE@2@.c)
+ * Callees:
+ *     ?SHRegGetDWORD@@YAJPEAUHKEY__@@PEBG1PEAK@Z @ 0x1800AC0B8 (-SHRegGetDWORD@@YAJPEAUHKEY__@@PEBG1PEAK@Z.c)
+ *     __security_check_cookie @ 0x1800EEEA0 (__security_check_cookie.c)
+ */
+
+char __fastcall CMultimonWallpaperState::CMultimonWallpaperEntry::IsStarving(
+        CMultimonWallpaperState::CMultimonWallpaperEntry *this,
+        int a2)
+{
+  unsigned int v2; // eax
+  char v3; // bl
+  unsigned int v7; // [rsp+20h] [rbp-18h] BYREF
+
+  v2 = `CMultimonWallpaperState::CMultimonWallpaperEntry::IsStarving'::`2'::s_cStarvationMax;
+  v3 = 0;
+  if ( !`CMultimonWallpaperState::CMultimonWallpaperEntry::IsStarving'::`2'::s_cStarvationMax )
+  {
+    if ( SHRegGetDWORD(HKEY_CURRENT_USER, L"Control Panel\\Desktop", L"MonitorStarvationMax", &v7) < 0 || (v2 = v7) == 0 )
+      v2 = 4;
+    `CMultimonWallpaperState::CMultimonWallpaperEntry::IsStarving'::`2'::s_cStarvationMax = v2;
+  }
+  if ( *((_DWORD *)this + 374) >= (signed int)(a2 + v2 - 1) && *((_QWORD *)this + 186) )
+    return 1;
+  return v3;
+}

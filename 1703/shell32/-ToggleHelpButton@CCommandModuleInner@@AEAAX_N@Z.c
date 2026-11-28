@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?ToggleHelpButton@CCommandModuleInner@@AEAAX_N@Z @ 0x1800E7CB4
+ * Callers:
+ *     ?_UpdateButton@CCommandModuleInner@@AEAAJPEAUIShellFolder@@PEAU_ITEMID_CHILD@@PEAUIShellItemArray@@PEAH33@Z @ 0x1800E7AC0 (-_UpdateButton@CCommandModuleInner@@AEAAJPEAUIShellFolder@@PEAU_ITEMID_CHILD@@PEAUIShellItemArra.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CCommandModuleInner::ToggleHelpButton(CCommandModuleInner *this, char a2)
+{
+  char v3; // di
+  unsigned int v4; // esi
+  unsigned __int16 v5; // ax
+  DirectUI::Element *Descendent; // rax
+  DirectUI::Element *v7; // rbx
+
+  v3 = a2 ^ 1;
+  v4 = a2 != 0 ? 0xFFFFFFFB : 0;
+  v5 = StrToID(L"HelpButton");
+  Descendent = DirectUI::Element::FindDescendent(this, v5);
+  v7 = Descendent;
+  if ( Descendent )
+  {
+    DirectUI::Element::SetVisible(Descendent, v3);
+    DirectUI::Element::SetEnabled(v7, v3);
+    DirectUI::Element::SetLayoutPos(v7, v4 + 2);
+  }
+}

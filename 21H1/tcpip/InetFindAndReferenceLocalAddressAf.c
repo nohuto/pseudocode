@@ -1,0 +1,42 @@
+/*
+ * XREFs of InetFindAndReferenceLocalAddressAf @ 0x1C0023510
+ * Callers:
+ *     InetResolveSockAddrToLocalAddressAndAf @ 0x1C0023330 (InetResolveSockAddrToLocalAddressAndAf.c)
+ *     TcpBindEndpointRequestInspectComplete @ 0x1C0065310 (TcpBindEndpointRequestInspectComplete.c)
+ *     UdpBindEndpointRequestInspectComplete @ 0x1C00658E0 (UdpBindEndpointRequestInspectComplete.c)
+ *     TcpFindAndReferenceLocalDestinationAddress @ 0x1C010355C (TcpFindAndReferenceLocalDestinationAddress.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1C009C540 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall InetFindAndReferenceLocalAddressAf(__int64 a1, __int64 a2, int a3, __int64 a4, int a5)
+{
+  __int64 v5; // rax
+  __int64 v6; // rax
+  int v7; // eax
+  __int64 v8; // rcx
+  __int64 v10; // [rsp+20h] [rbp-38h] BYREF
+  __int128 v11; // [rsp+28h] [rbp-30h]
+  __int64 v12; // [rsp+38h] [rbp-20h]
+  int v13; // [rsp+40h] [rbp-18h]
+  int v14; // [rsp+44h] [rbp-14h]
+  __int64 v15; // [rsp+48h] [rbp-10h]
+
+  v5 = *(_QWORD *)(a1 + 40);
+  v12 = 0LL;
+  v14 = 0;
+  v10 = v5;
+  v11 = 0LL;
+  if ( a2 )
+    *(_QWORD *)&v11 = a2;
+  else
+    DWORD2(v11) = a3;
+  v13 = a5;
+  v6 = *(_QWORD *)(a1 + 48);
+  v15 = a4;
+  v7 = (*(__int64 (__fastcall **)(__int64 *))(v6 + 144))(&v10);
+  v8 = v12;
+  if ( v7 < 0 )
+    return 0LL;
+  return v8;
+}

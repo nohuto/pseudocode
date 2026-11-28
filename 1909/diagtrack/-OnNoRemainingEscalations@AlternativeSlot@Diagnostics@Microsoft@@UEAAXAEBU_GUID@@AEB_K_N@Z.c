@@ -1,0 +1,74 @@
+/*
+ * XREFs of ?OnNoRemainingEscalations@AlternativeSlot@Diagnostics@Microsoft@@UEAAXAEBU_GUID@@AEB_K_N@Z @ 0x18019DD80
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_Decref@_Ref_count_base@std@@QEAAXXZ @ 0x18000B554 (-_Decref@_Ref_count_base@std@@QEAAXXZ.c)
+ *     __security_check_cookie @ 0x18000B650 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x18002E1A0 (_guard_dispatch_icall_nop.c)
+ *     _TlgKeywordOn @ 0x180046C5C (_TlgKeywordOn.c)
+ *     _TlgWrite @ 0x180046C84 (_TlgWrite.c)
+ *     ?Throw_Win32@in1diag3@details@wil@@YAXPEAXIPEBDK@Z @ 0x180077348 (-Throw_Win32@in1diag3@details@wil@@YAXPEAXIPEBDK@Z.c)
+ *     ?FindTraceByScenarioIdAndHash@TraceSlot@Diagnostics@Microsoft@@QEBA_NAEBU_GUID@@AEB_KPEAV?$shared_ptr@UCacheTraceInfo@Diagnostics@Microsoft@@@std@@_N@Z @ 0x180190720 (-FindTraceByScenarioIdAndHash@TraceSlot@Diagnostics@Microsoft@@QEBA_NAEBU_GUID@@AEB_KPEAV-$share.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall Microsoft::Diagnostics::AlternativeSlot::OnNoRemainingEscalations(
+        Microsoft::Diagnostics::AlternativeSlot *this,
+        const struct _GUID *a2,
+        unsigned __int64 *a3,
+        char a4)
+{
+  const struct _TlgProvider_t *v8; // rcx
+  const GUID *v9; // r8
+  const GUID *v10; // r9
+  __int64 v11; // r9
+  UINT32 cData; // [rsp+20h] [rbp-A8h]
+  std::_Ref_count_base *v13[2]; // [rsp+30h] [rbp-98h] BYREF
+  __int64 v14; // [rsp+40h] [rbp-88h]
+  _BYTE pData[32]; // [rsp+50h] [rbp-78h] BYREF
+  const struct _GUID *v16; // [rsp+70h] [rbp-58h]
+  int v17; // [rsp+78h] [rbp-50h]
+  int v18; // [rsp+7Ch] [rbp-4Ch]
+  unsigned __int64 *v19; // [rsp+80h] [rbp-48h]
+  int v20; // [rsp+88h] [rbp-40h]
+  int v21; // [rsp+8Ch] [rbp-3Ch]
+  wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+0h]
+
+  v14 = -2LL;
+  if ( hProvider > 4u && TlgKeywordOn((TraceLoggingHProvider)&hProvider, 0x4CuLL) )
+  {
+    v16 = a2;
+    v17 = 16;
+    v18 = 0;
+    v19 = a3;
+    v20 = 8;
+    v21 = 0;
+    TlgWrite(v8, &unk_1802E5C81, v9, v10, 4u, (EVENT_DATA_DESCRIPTOR *)pData);
+  }
+  *(_OWORD *)v13 = 0LL;
+  if ( !Microsoft::Diagnostics::TraceSlot::FindTraceByScenarioIdAndHash(
+          (__int64)this,
+          (__int64)a2,
+          (__int64 *)a3,
+          v13,
+          0) )
+  {
+    wil::details::in1diag3::Throw_Win32(
+      retaddr,
+      642LL,
+      (__int64)"onecore\\base\\telemetry\\utc\\service\\scenarios\\tracing\\alternativeslot.cpp",
+      (const char *)0x139F);
+    __debugbreak();
+  }
+  LOBYTE(cData) = 0;
+  LOBYTE(v11) = a4;
+  (*(void (__fastcall **)(Microsoft::Diagnostics::AlternativeSlot *, const struct _GUID *, _QWORD, __int64, UINT32))(*(_QWORD *)this + 176LL))(
+    this,
+    a2,
+    *a3,
+    v11,
+    cData);
+  if ( v13[1] )
+    std::_Ref_count_base::_Decref(v13[1]);
+}

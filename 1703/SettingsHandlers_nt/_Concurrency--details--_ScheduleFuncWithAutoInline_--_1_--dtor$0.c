@@ -1,0 +1,12 @@
+/*
+ * XREFs of _Concurrency::details::_ScheduleFuncWithAutoInline_::_1_::dtor$0 @ 0x1800ED504
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Concurrency::details::_ScheduleFuncWithAutoInline_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  operator delete(*(void **)(a2 + 96));
+}

@@ -1,0 +1,110 @@
+/*
+ * XREFs of ?ValidateCallingAppAndGetItsCurrentWindowForFlow@ApiPolicyChecker@CallerIdentity@@YAJPEAUHWND__@@_NPEAPEAU3@@Z @ 0x1804C7510
+ * Callers:
+ *     ?_ValidateCallingAppAndGetItsCurrentWindowAsHost@CContactManagerBroker@@CAJPEAUHWND__@@PEAPEAU2@@Z @ 0x18022F1DC (-_ValidateCallingAppAndGetItsCurrentWindowAsHost@CContactManagerBroker@@CAJPEAUHWND__@@PEAPEAU2@.c)
+ *     ?_BaseInvokeFlowFromApplication@CFlowBase@@IEAAJPEAUHWND__@@AEBU_GUID@@@Z @ 0x180409F60 (-_BaseInvokeFlowFromApplication@CFlowBase@@IEAAJPEAUHWND__@@AEBU_GUID@@@Z.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIDCompositionSurface@@@WRL@Microsoft@@IEAAKXZ @ 0x18000C5E4 (-InternalRelease@-$ComPtr@UIDCompositionSurface@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180034148 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     ?GetCallingProcessAppId@CallerIdentity@@YAJPEAPEAG@Z @ 0x1800381E8 (-GetCallingProcessAppId@CallerIdentity@@YAJPEAPEAG@Z.c)
+ *     ?GetImmersiveAppIdFromWindow@CallerIdentity@@YAJPEAUHWND__@@PEAPEAG@Z @ 0x180038268 (-GetImmersiveAppIdFromWindow@CallerIdentity@@YAJPEAUHWND__@@PEAPEAG@Z.c)
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ @ 0x180081130 (-_Free@-$NativeString@V-$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ.c)
+ *     __security_check_cookie @ 0x1800FE760 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180128140 (_guard_dispatch_icall_nop.c)
+ *     ?CompareOrdinalIgnoreCase@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@QEBAHAEBV123@@Z @ 0x1801E8924 (-CompareOrdinalIgnoreCase@-$NativeString@V-$CoTaskMemPolicy@G@Internal@Windows@@@In_ea_1801E8924.c)
+ *     ?FindApplication@CallerIdentity@@YAJPEAUHWND__@@PEAPEAUIImmersiveApplication@@@Z @ 0x1804C5A3C (-FindApplication@CallerIdentity@@YAJPEAUHWND__@@PEAPEAUIImmersiveApplication@@@Z.c)
+ *     ?IsAppBeingDebugged@ApiPolicyChecker@CallerIdentity@@YAJPEBGPEAH@Z @ 0x1804C70F8 (-IsAppBeingDebugged@ApiPolicyChecker@CallerIdentity@@YAJPEBGPEAH@Z.c)
+ */
+
+__int64 __fastcall CallerIdentity::ApiPolicyChecker::ValidateCallingAppAndGetItsCurrentWindowForFlow(
+        HWND hwndApp,
+        bool fCallingAppWin8WindowingBehaviorKnownFalse,
+        HWND__ **phwndFlowHost)
+{
+  int CallingProcessAppId; // ebx
+  HWND Ancestor; // rax
+  HWND__ *v8; // rsi
+  IImmersiveApplication *ptr; // rbx
+  Microsoft::WRL::ComPtr<IImmersiveApplication> spApp; // [rsp+30h] [rbp-79h] BYREF
+  Microsoft::WRL::ComPtr<IImmersiveApplicationWindow> spApplicationWindow; // [rsp+38h] [rbp-71h] BYREF
+  int fInteractive; // [rsp+40h] [rbp-69h] BYREF
+  int fDebugged; // [rsp+44h] [rbp-65h] BYREF
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short> > spszAppId; // [rsp+48h] [rbp-61h] BYREF
+  HWND__ *hwndCallerApplication; // [rsp+60h] [rbp-49h] BYREF
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short> > spszRootWindowAppId; // [rsp+68h] [rbp-41h] BYREF
+  IMMAPP_APPLICATION_VIEW_DATA viewData; // [rsp+80h] [rbp-29h] BYREF
+
+  *phwndFlowHost = 0LL;
+  memset(&spszAppId, 0, sizeof(spszAppId));
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(&spszAppId);
+  spszAppId._cchStringData = -1LL;
+  spszAppId._cchStringDataCapacity = -1LL;
+  CallingProcessAppId = CallerIdentity::GetCallingProcessAppId(&spszAppId._pszStringData);
+  if ( CallingProcessAppId >= 0 )
+  {
+    Ancestor = GetAncestor(hwndApp, 2u);
+    memset(&spszRootWindowAppId, 0, sizeof(spszRootWindowAppId));
+    v8 = Ancestor;
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(&spszRootWindowAppId);
+    spszRootWindowAppId._cchStringData = -1LL;
+    spszRootWindowAppId._cchStringDataCapacity = -1LL;
+    CallingProcessAppId = CallerIdentity::GetImmersiveAppIdFromWindow(v8, &spszRootWindowAppId._pszStringData);
+    if ( CallingProcessAppId >= 0 )
+    {
+      if ( Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CompareOrdinalIgnoreCase(
+             &spszAppId,
+             &spszRootWindowAppId) != 2 )
+        CallingProcessAppId = -2147024891;
+      if ( CallingProcessAppId >= 0 )
+      {
+        spApp.ptr_ = 0LL;
+        Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((Microsoft::WRL::ComPtr<ICallingProcessInfo> *)&spApp);
+        CallingProcessAppId = CallerIdentity::FindApplication(v8, &spApp.ptr_);
+        if ( CallingProcessAppId >= 0 )
+        {
+          if ( !fCallingAppWin8WindowingBehaviorKnownFalse
+            && spApp.ptr_->IsQuirkEnabled(spApp.ptr_, IAQ_WIN8_WINDOWING_BEHAVIOR)
+            && (spApp.ptr_->GetViewData(spApp.ptr_, &viewData) < 0 || viewData.deferred.viewState == AVS_SNAPPED) )
+          {
+            CallingProcessAppId = -2147024891;
+          }
+          else
+          {
+            spApplicationWindow.ptr_ = 0LL;
+            ptr = spApp.ptr_;
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((Microsoft::WRL::ComPtr<ITaskService> *)&spApplicationWindow);
+            CallingProcessAppId = ptr->GetWindows(
+                                    ptr,
+                                    IAGWF_STRONGLY_NAMED,
+                                    &GUID_c6636ec2_eba1_4e6d_a995_8fa14b8b2891,
+                                    (void **)&spApplicationWindow.ptr_);
+            if ( CallingProcessAppId >= 0 )
+            {
+              CallingProcessAppId = spApplicationWindow.ptr_->GetNativeWindow(
+                                      spApplicationWindow.ptr_,
+                                      &hwndCallerApplication);
+              if ( CallingProcessAppId >= 0 )
+              {
+                if ( spApp.ptr_->IsInteractive(spApp.ptr_, &fInteractive) >= 0 && fInteractive
+                  || (CallerIdentity::ApiPolicyChecker::IsAppBeingDebugged(spszAppId._pszStringData, &fDebugged),
+                      fDebugged) )
+                {
+                  *phwndFlowHost = hwndCallerApplication;
+                }
+                else
+                {
+                  CallingProcessAppId = -2147024891;
+                }
+              }
+            }
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((Microsoft::WRL::ComPtr<ITaskService> *)&spApplicationWindow);
+          }
+        }
+        Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((Microsoft::WRL::ComPtr<ICallingProcessInfo> *)&spApp);
+      }
+    }
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(&spszRootWindowAppId);
+  }
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(&spszAppId);
+  return (unsigned int)CallingProcessAppId;
+}

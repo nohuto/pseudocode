@@ -1,55 +1,55 @@
 /*
- * XREFs of ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C00038D0
+ * XREFs of ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0003900
  * Callers:
  *     <none>
  * Callees:
- *     PmIoctlAreVolumesReady @ 0x1C000A538 (PmIoctlAreVolumesReady.c)
- *     PmIoctlIsClustered @ 0x1C000A91C (PmIoctlIsClustered.c)
- *     PmIoctlReauctionDisk @ 0x1C000E6E4 (PmIoctlReauctionDisk.c)
- *     PmIoctlGetDriveLayoutEx @ 0x1C001C494 (PmIoctlGetDriveLayoutEx.c)
- *     PmIoctlQueryProperty @ 0x1C001C8F4 (PmIoctlQueryProperty.c)
- *     PmIoctlGetClusterInfo @ 0x1C001CF50 (PmIoctlGetClusterInfo.c)
- *     PmIoctlGetDiskAttributes @ 0x1C001CFFC (PmIoctlGetDiskAttributes.c)
- *     PmIoctlIsWritable @ 0x1C001D460 (PmIoctlIsWritable.c)
- *     PmIoctlGetPerformanceInfo @ 0x1C001D4F8 (PmIoctlGetPerformanceInfo.c)
- *     PmIoctlDsm @ 0x1C001D9C0 (PmIoctlDsm.c)
- *     PmIoctlRedirect @ 0x1C001DAB0 (PmIoctlRedirect.c)
- *     PmIoctlPerformance @ 0x1C001DCC4 (PmIoctlPerformance.c)
- *     PmIoctlQueryDeviceState @ 0x1C001DE10 (PmIoctlQueryDeviceState.c)
- *     PmEtwControlComplete @ 0x1C001E574 (PmEtwControlComplete.c)
- *     PmEtwControlStart @ 0x1C001E5EC (PmEtwControlStart.c)
- *     PmIoctlCreateDisk @ 0x1C001E904 (PmIoctlCreateDisk.c)
- *     PmIoctlUpdateProperties @ 0x1C001EA70 (PmIoctlUpdateProperties.c)
- *     PmIoctlSetDiskAttributes @ 0x1C001EAD4 (PmIoctlSetDiskAttributes.c)
- *     PmIoctlSetDriveLayoutEx @ 0x1C001EC1C (PmIoctlSetDriveLayoutEx.c)
- *     PmIoctlCreateSpacesMetadata @ 0x1C001F0B8 (PmIoctlCreateSpacesMetadata.c)
- *     PmIoctlDeleteSpacesMetadata @ 0x1C001F1DC (PmIoctlDeleteSpacesMetadata.c)
- *     PmIoctlGetDriveGeometryEx @ 0x1C00225C4 (PmIoctlGetDriveGeometryEx.c)
- *     PmIoctlGetSnapshotInfo @ 0x1C00232E0 (PmIoctlGetSnapshotInfo.c)
- *     PmIoctlGetPartitionInfoEx @ 0x1C00235A8 (PmIoctlGetPartitionInfoEx.c)
- *     PmIoctlPerformanceOff @ 0x1C0023DC4 (PmIoctlPerformanceOff.c)
- *     PmIoctlDeleteDriveLayout @ 0x1C0025600 (PmIoctlDeleteDriveLayout.c)
- *     PmIoctlGetDriveLayout @ 0x1C00257CC (PmIoctlGetDriveLayout.c)
- *     PmIoctlGetPartitionInfo @ 0x1C0025960 (PmIoctlGetPartitionInfo.c)
- *     PmIoctlGetReliabilityInfo @ 0x1C0025A4C (PmIoctlGetReliabilityInfo.c)
- *     PmIoctlGrowPartition @ 0x1C0025BC0 (PmIoctlGrowPartition.c)
- *     PmIoctlQueryDiskSignature @ 0x1C0025CD0 (PmIoctlQueryDiskSignature.c)
- *     PmIoctlResetReliabilityInfo @ 0x1C0025D90 (PmIoctlResetReliabilityInfo.c)
- *     PmIoctlResetSnapshotInfo @ 0x1C0025E08 (PmIoctlResetSnapshotInfo.c)
- *     PmIoctlSetClusterInfo @ 0x1C0025E84 (PmIoctlSetClusterInfo.c)
- *     PmIoctlSetDriveLayout @ 0x1C0025F9C (PmIoctlSetDriveLayout.c)
- *     PmIoctlSetSnapshotInfo @ 0x1C00262E0 (PmIoctlSetSnapshotInfo.c)
- *     PmIoctlUpdateDriveSize @ 0x1C002638C (PmIoctlUpdateDriveSize.c)
+ *     PmIoctlAreVolumesReady @ 0x1C000A5A8 (PmIoctlAreVolumesReady.c)
+ *     PmIoctlIsClustered @ 0x1C000A98C (PmIoctlIsClustered.c)
+ *     PmIoctlReauctionDisk @ 0x1C000F254 (PmIoctlReauctionDisk.c)
+ *     PmIoctlGetDriveLayoutEx @ 0x1C001D884 (PmIoctlGetDriveLayoutEx.c)
+ *     PmIoctlQueryProperty @ 0x1C001DCE4 (PmIoctlQueryProperty.c)
+ *     PmIoctlGetClusterInfo @ 0x1C001E340 (PmIoctlGetClusterInfo.c)
+ *     PmIoctlGetDiskAttributes @ 0x1C001E3EC (PmIoctlGetDiskAttributes.c)
+ *     PmIoctlIsWritable @ 0x1C001E8E0 (PmIoctlIsWritable.c)
+ *     PmIoctlGetPerformanceInfo @ 0x1C001E978 (PmIoctlGetPerformanceInfo.c)
+ *     PmIoctlDsm @ 0x1C001EE40 (PmIoctlDsm.c)
+ *     PmIoctlRedirect @ 0x1C001EF30 (PmIoctlRedirect.c)
+ *     PmIoctlPerformance @ 0x1C001F144 (PmIoctlPerformance.c)
+ *     PmIoctlQueryDeviceState @ 0x1C001F290 (PmIoctlQueryDeviceState.c)
+ *     PmEtwControlComplete @ 0x1C001F9F4 (PmEtwControlComplete.c)
+ *     PmEtwControlStart @ 0x1C001FA6C (PmEtwControlStart.c)
+ *     PmIoctlCreateDisk @ 0x1C001FD84 (PmIoctlCreateDisk.c)
+ *     PmIoctlUpdateProperties @ 0x1C001FEF0 (PmIoctlUpdateProperties.c)
+ *     PmIoctlSetDiskAttributes @ 0x1C001FF54 (PmIoctlSetDiskAttributes.c)
+ *     PmIoctlSetDriveLayoutEx @ 0x1C002009C (PmIoctlSetDriveLayoutEx.c)
+ *     PmIoctlCreateSpacesMetadata @ 0x1C0020538 (PmIoctlCreateSpacesMetadata.c)
+ *     PmIoctlDeleteSpacesMetadata @ 0x1C002065C (PmIoctlDeleteSpacesMetadata.c)
+ *     PmIoctlGetDriveGeometryEx @ 0x1C0023A74 (PmIoctlGetDriveGeometryEx.c)
+ *     PmIoctlGetSnapshotInfo @ 0x1C0024790 (PmIoctlGetSnapshotInfo.c)
+ *     PmIoctlGetPartitionInfoEx @ 0x1C0024A58 (PmIoctlGetPartitionInfoEx.c)
+ *     PmIoctlPerformanceOff @ 0x1C00252F0 (PmIoctlPerformanceOff.c)
+ *     PmIoctlDeleteDriveLayout @ 0x1C0026B24 (PmIoctlDeleteDriveLayout.c)
+ *     PmIoctlGetDriveLayout @ 0x1C0026CF0 (PmIoctlGetDriveLayout.c)
+ *     PmIoctlGetPartitionInfo @ 0x1C0026E84 (PmIoctlGetPartitionInfo.c)
+ *     PmIoctlGetReliabilityInfo @ 0x1C0026F70 (PmIoctlGetReliabilityInfo.c)
+ *     PmIoctlGrowPartition @ 0x1C00270E4 (PmIoctlGrowPartition.c)
+ *     PmIoctlQueryDiskSignature @ 0x1C00271F4 (PmIoctlQueryDiskSignature.c)
+ *     PmIoctlResetReliabilityInfo @ 0x1C00272B4 (PmIoctlResetReliabilityInfo.c)
+ *     PmIoctlResetSnapshotInfo @ 0x1C002732C (PmIoctlResetSnapshotInfo.c)
+ *     PmIoctlSetClusterInfo @ 0x1C00273A8 (PmIoctlSetClusterInfo.c)
+ *     PmIoctlSetDriveLayout @ 0x1C00274C0 (PmIoctlSetDriveLayout.c)
+ *     PmIoctlSetSnapshotInfo @ 0x1C0027804 (PmIoctlSetSnapshotInfo.c)
+ *     PmIoctlUpdateDriveSize @ 0x1C00278B0 (PmIoctlUpdateDriveSize.c)
  */
 
 __int64 __fastcall PmFilterDeviceControl(struct _DEVICE_OBJECT *a1, struct _IRP *a2)
 {
-  char *DeviceExtension; // r15
-  struct _IO_STACK_LOCATION *CurrentStackLocation; // rdi
-  int v6; // eax
+  __int64 v2; // r15
+  __int64 v3; // rdi
+  NTSTATUS v6; // eax
   __int64 v7; // r8
-  unsigned int v8; // r14d
-  unsigned int LowPart; // eax
+  unsigned __int32 v8; // r14d
+  unsigned int v9; // eax
   NTSTATUS Property; // eax
   unsigned int v11; // edi
   unsigned int v13; // eax
@@ -82,49 +82,49 @@ __int64 __fastcall PmFilterDeviceControl(struct _DEVICE_OBJECT *a1, struct _IRP 
   unsigned int v40; // eax
   unsigned int v41; // eax
 
-  DeviceExtension = (char *)a1->DeviceExtension;
-  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
-  a2->IoStatus.Information = 0LL;
-  v6 = IoAcquireRemoveLockEx((PIO_REMOVE_LOCK)(DeviceExtension + 120), a2, File, 1u, 0x20u);
+  v2 = *((_QWORD *)a1 + 8);
+  v3 = *((_QWORD *)a2 + 23);
+  *((_QWORD *)a2 + 7) = 0LL;
+  v6 = IoAcquireRemoveLockEx((PIO_REMOVE_LOCK)(v2 + 120), a2, File, 1u, 0x20u);
   v8 = v6;
   if ( v6 >= 0 )
   {
-    LowPart = CurrentStackLocation->Parameters.Read.ByteOffset.LowPart;
-    if ( LowPart == 2954240 )
+    v9 = *(_DWORD *)(v3 + 24);
+    if ( v9 == 2954240 )
     {
       Property = PmIoctlQueryProperty(a1, a2);
       goto LABEL_7;
     }
-    if ( LowPart >= 0x7C219 && LowPart < 0x2D1400 )
+    if ( v9 >= 0x7C219 && v9 < 0x2D1400 )
     {
 LABEL_5:
-      ++a2->CurrentLocation;
-      ++a2->Tail.Overlay.CurrentStackLocation;
-      Property = IofCallDriver(*((PDEVICE_OBJECT *)DeviceExtension + 2), a2);
+      ++*((_BYTE *)a2 + 67);
+      *((_QWORD *)a2 + 23) += 72LL;
+      Property = IofCallDriver(*(PDEVICE_OBJECT *)(v2 + 16), a2);
 LABEL_7:
       v11 = Property;
 LABEL_8:
-      IoReleaseRemoveLockEx((PIO_REMOVE_LOCK)(DeviceExtension + 120), a2, 0x20u);
+      IoReleaseRemoveLockEx((PIO_REMOVE_LOCK)(v2 + 120), a2, 0x20u);
       return v11;
     }
-    if ( LowPart <= 0x7C010 )
+    if ( v9 <= 0x7C010 )
     {
-      if ( LowPart == 507920 )
+      if ( v9 == 507920 )
       {
         DriveLayout = PmIoctlSetDriveLayout(a1, a2);
       }
-      else if ( LowPart <= 0x70060 )
+      else if ( v9 <= 0x70060 )
       {
-        if ( LowPart == 458848 )
+        if ( v9 == 458848 )
         {
           DriveLayout = PmIoctlPerformanceOff(a1);
         }
         else
         {
-          if ( LowPart <= 0x4D048 )
+          if ( v9 <= 0x4D048 )
           {
-            if ( LowPart == 315464
-              || (v30 = LowPart - 315396) == 0
+            if ( v9 == 315464
+              || (v30 = v9 - 315396) == 0
               || (v31 = v30 - 16) == 0
               || (v32 = v31 - 24) == 0
               || (v33 = v32 - 4) == 0
@@ -135,7 +135,7 @@ LABEL_8:
             }
             goto LABEL_5;
           }
-          v18 = LowPart - 458784;
+          v18 = v9 - 458784;
           if ( v18 )
           {
             v19 = v18 - 4;
@@ -164,9 +164,9 @@ LABEL_8:
           }
         }
       }
-      else if ( LowPart > 0x70224 )
+      else if ( v9 > 0x70224 )
       {
-        v26 = LowPart - 475140;
+        v26 = v9 - 475140;
         if ( v26 )
         {
           v27 = v26 - 8;
@@ -194,13 +194,13 @@ LABEL_8:
           DriveLayout = PmIoctlGetPartitionInfo(a1, a2);
         }
       }
-      else if ( LowPart == 459300 )
+      else if ( v9 == 459300 )
       {
         DriveLayout = PmIoctlGetPerformanceInfo(a1, a2);
       }
       else
       {
-        v13 = LowPart - 458912;
+        v13 = v9 - 458912;
         if ( v13 )
         {
           v14 = v13 - 80;
@@ -238,11 +238,11 @@ LABEL_8:
       }
       goto LABEL_20;
     }
-    if ( LowPart > 0x2D9404 )
+    if ( v9 > 0x2D9404 )
     {
-      if ( LowPart > 0x70C018 )
+      if ( v9 > 0x70C018 )
       {
-        v35 = LowPart - 7389212;
+        v35 = v9 - 7389212;
         if ( v35 )
         {
           v36 = v35 - 4;
@@ -255,7 +255,7 @@ LABEL_8:
                 goto LABEL_5;
               v11 = -1073741637;
 LABEL_21:
-              a2->IoStatus.Status = v11;
+              *((_DWORD *)a2 + 12) = v11;
               IofCompleteRequest(a2, 0);
               goto LABEL_8;
             }
@@ -271,13 +271,13 @@ LABEL_21:
           DriveLayout = PmIoctlReauctionDisk(a1);
         }
       }
-      else if ( LowPart == 7389208 )
+      else if ( v9 == 7389208 )
       {
         DriveLayout = PmIoctlResetReliabilityInfo(a1);
       }
       else
       {
-        v24 = LowPart - 5636144;
+        v24 = v9 - 5636144;
         if ( v24 )
         {
           v25 = v24 - 1703904;
@@ -309,16 +309,16 @@ LABEL_21:
     }
     else
     {
-      if ( LowPart == 2987012 )
+      if ( v9 == 2987012 )
       {
         Property = PmIoctlDsm(a1, a2);
         goto LABEL_7;
       }
-      if ( LowPart <= 0x7C0F4 )
+      if ( v9 <= 0x7C0F4 )
       {
-        if ( LowPart != 508148 )
+        if ( v9 != 508148 )
         {
-          v34 = LowPart - 507988;
+          v34 = v9 - 507988;
           if ( v34 )
           {
             v37 = v34 - 4;
@@ -353,14 +353,14 @@ LABEL_21:
           }
           goto LABEL_20;
         }
-        PmEtwControlStart(DeviceExtension, a2);
+        PmEtwControlStart(v2, a2);
         v41 = PmIoctlSetDiskAttributes(a1, a2);
 LABEL_67:
         v11 = v41;
-        PmEtwControlComplete(DeviceExtension, a2, v41);
+        PmEtwControlComplete(v2, a2, v41);
         goto LABEL_21;
       }
-      v21 = LowPart - 508160;
+      v21 = v9 - 508160;
       if ( v21 )
       {
         v22 = v21 - 268;
@@ -371,7 +371,7 @@ LABEL_67:
           {
             if ( v23 != 8 )
               goto LABEL_5;
-            PmEtwControlStart(DeviceExtension, a2);
+            PmEtwControlStart(v2, a2);
             v41 = PmIoctlSetClusterInfo(a1, a2);
             goto LABEL_67;
           }
@@ -391,7 +391,7 @@ LABEL_20:
     v11 = DriveLayout;
     goto LABEL_21;
   }
-  a2->IoStatus.Status = v6;
+  *((_DWORD *)a2 + 12) = v6;
   IofCompleteRequest(a2, 0);
   return v8;
 }

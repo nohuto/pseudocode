@@ -1,0 +1,26 @@
+/*
+ * XREFs of ??0CAutoplayDeviceHandler@@QEAA@XZ @ 0x1802DBB28
+ * Callers:
+ *     ?EnumHandlersForDevice@CAutoplayDeviceEventHandlerInfo@@UEAAJU_GUID@@PEAPEBGK1KPEAPEAUIAutoplayHandlerList@@@Z @ 0x1802DC7C0 (-EnumHandlersForDevice@CAutoplayDeviceEventHandlerInfo@@UEAAJU_GUID@@PEAPEBGK1KPEAPEAUIAutoplayH.c)
+ *     ?GetContainerDefaultHandler@CAutoplayDeviceEventHandlerInfo@@UEAAJU_GUID@@PEAPEAUIAutoplayHandler@@@Z @ 0x1802DCCE0 (-GetContainerDefaultHandler@CAutoplayDeviceEventHandlerInfo@@UEAAJU_GUID@@PEAPEAUIAutoplayHandle.c)
+ *     ?SetContainerDefaultHandler@CAutoplayDeviceEventHandlerInfo@@UEAAJU_GUID@@PEAUIAutoplayHandler@@@Z @ 0x1802DFBF0 (-SetContainerDefaultHandler@CAutoplayDeviceEventHandlerInfo@@UEAAJU_GUID@@PEAUIAutoplayHandler@@.c)
+ *     CAutoplayDeviceHandler_CreateInstance @ 0x1802E2140 (CAutoplayDeviceHandler_CreateInstance.c)
+ * Callees:
+ *     <none>
+ */
+
+CAutoplayDeviceHandler *__fastcall CAutoplayDeviceHandler::CAutoplayDeviceHandler(CAutoplayDeviceHandler *this)
+{
+  *((_DWORD *)this + 2) = 1;
+  *(_QWORD *)this = &CAutoplayDeviceHandler::`vftable';
+  *((_QWORD *)this + 2) = 0LL;
+  *((_QWORD *)this + 3) = 0LL;
+  *((_QWORD *)this + 4) = 0LL;
+  *((_QWORD *)this + 5) = 0LL;
+  *((_QWORD *)this + 71) = 0LL;
+  *((_DWORD *)this + 144) = 0;
+  *((_QWORD *)this + 73) = 0LL;
+  *((_QWORD *)this + 74) = 0LL;
+  *((_QWORD *)this + 75) = 0LL;
+  return this;
+}

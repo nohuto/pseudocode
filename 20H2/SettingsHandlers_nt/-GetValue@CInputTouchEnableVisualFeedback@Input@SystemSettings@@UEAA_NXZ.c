@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?GetValue@CInputTouchEnableVisualFeedback@Input@SystemSettings@@UEAA_NXZ @ 0x180157C80
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GetContactVisualizationState@InputTouchSingleton@Input@SystemSettings@@QEAAKXZ @ 0x180157BD0 (-GetContactVisualizationState@InputTouchSingleton@Input@SystemSettings@@QEAAKXZ.c)
+ */
+
+bool __fastcall SystemSettings::Input::CInputTouchEnableVisualFeedback::GetValue(
+        SystemSettings::Input::CInputTouchEnableVisualFeedback *this)
+{
+  return (unsigned int)SystemSettings::Input::InputTouchSingleton::GetContactVisualizationState(this) != 0;
+}

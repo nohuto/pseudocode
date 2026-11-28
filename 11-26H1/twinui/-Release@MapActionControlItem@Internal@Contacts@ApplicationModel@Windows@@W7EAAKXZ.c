@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?Release@MapActionControlItem@Internal@Contacts@ApplicationModel@Windows@@W7EAAKXZ @ 0x1801B0E10
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall Windows::ApplicationModel::Contacts::Internal::MapActionControlItem::Release(__int64 a1)
+{
+  return Windows::ApplicationModel::Contacts::Internal::MapActionControlItem::Release(a1 - 8);
+}

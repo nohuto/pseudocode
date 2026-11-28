@@ -1,0 +1,36 @@
+/*
+ * XREFs of IppInitializeIprLockedSet @ 0x1C01693C8
+ * Callers:
+ *     IppCreateCompartment @ 0x1C0168DA0 (IppCreateCompartment.c)
+ * Callees:
+ *     RtlInitializeScalableMrswLock @ 0x1C0101D54 (RtlInitializeScalableMrswLock.c)
+ *     TtCreateTable @ 0x1C0155C4C (TtCreateTable.c)
+ */
+
+__int64 __fastcall IppInitializeIprLockedSet(__int64 a1, int a2)
+{
+  __int64 v2; // rsi
+  unsigned __int64 v4; // rbx
+  __int64 result; // rax
+  char *Table; // rax
+
+  v2 = a1 + 320;
+  v4 = MEMORY[0xFFFFF78000000008] / 0x2710uLL;
+  result = PtCreateTable((unsigned int)(8 * a2), a1 + 320);
+  if ( (int)result >= 0 )
+  {
+    Table = TtCreateTable(v4 / 0x1F4, 16, 0);
+    *(_QWORD *)(a1 + 328) = Table;
+    if ( Table )
+    {
+      RtlInitializeScalableMrswLock(a1);
+      return 0LL;
+    }
+    else
+    {
+      PtDestroyTable(v2);
+      return 3221225626LL;
+    }
+  }
+  return result;
+}

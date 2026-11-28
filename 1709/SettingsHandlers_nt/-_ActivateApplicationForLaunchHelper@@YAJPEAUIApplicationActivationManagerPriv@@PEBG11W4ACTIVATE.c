@@ -1,0 +1,46 @@
+/*
+ * XREFs of ?_ActivateApplicationForLaunchHelper@@YAJPEAUIApplicationActivationManagerPriv@@PEBG11W4ACTIVATEOPTIONSINTERNAL@@PEAUISplashScreen@@PEAUHMONITOR__@@PEAK@Z @ 0x180236D40
+ * Callers:
+ *     ?ActivateApplicationForLaunch@@YAJPEBG00W4ACTIVATEOPTIONSINTERNAL@@PEAUHMONITOR__@@PEAK@Z @ 0x180236BE0 (-ActivateApplicationForLaunch@@YAJPEBG00W4ACTIVATEOPTIONSINTERNAL@@PEAUHMONITOR__@@PEAK@Z.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x18003C9F0 (_guard_dispatch_icall_nop.c)
+ *     ??$Make@VCImmersiveWindowFactory@@$$V@Details@WRL@Microsoft@@YA?AV?$ComPtr@VCImmersiveWindowFactory@@@12@XZ @ 0x1801A4D84 (--$Make@VCImmersiveWindowFactory@@$$V@Details@WRL@Microsoft@@YA-AV-$ComPtr@VCImmersiveWindowFact.c)
+ *     ?_ActivateApplicationForLaunchHelperWithWindowFactory@@YAJPEAUIApplicationActivationManagerPriv@@PEBG11W4ACTIVATEOPTIONSINTERNAL@@PEAUHMONITOR__@@PEAUICoreWindowFactory@Core@UI@Windows@@PEAK@Z @ 0x180236DE8 (-_ActivateApplicationForLaunchHelperWithWindowFactory@@YAJPEAUIApplicationActivationManagerPriv@.c)
+ */
+
+__int64 _ActivateApplicationForLaunchHelper(__int64 a1, __int64 a2, __int64 a3, ...)
+{
+  CImmersiveWindowFactory **v5; // rax
+  __int64 v6; // rdx
+  CImmersiveWindowFactory *v7; // rbx
+  CImmersiveWindowFactory *v8; // rcx
+  unsigned int v9; // edi
+  char v11; // [rsp+68h] [rbp+10h] BYREF
+  CImmersiveWindowFactory *v12; // [rsp+78h] [rbp+20h] BYREF
+  va_list va; // [rsp+78h] [rbp+20h]
+  va_list va1; // [rsp+80h] [rbp+28h] BYREF
+
+  va_start(va1, a3);
+  va_start(va, a3);
+  v12 = va_arg(va1, CImmersiveWindowFactory *);
+  v5 = Microsoft::WRL::Details::Make<CImmersiveWindowFactory,>((CImmersiveWindowFactory **)va);
+  v7 = 0LL;
+  if ( &v11 != (char *)v5 )
+  {
+    v7 = *v5;
+    *v5 = 0LL;
+  }
+  v8 = v12;
+  if ( v12 )
+  {
+    v12 = 0LL;
+    (*(void (__fastcall **)(CImmersiveWindowFactory *))(*(_QWORD *)v8 + 16LL))(v8);
+  }
+  v9 = v7 == 0LL ? 0x8007000E : 0;
+  if ( v7 )
+  {
+    v9 = _ActivateApplicationForLaunchHelperWithWindowFactory(a1, v6, a3);
+    (*(void (__fastcall **)(CImmersiveWindowFactory *))(*(_QWORD *)v7 + 16LL))(v7);
+  }
+  return v9;
+}

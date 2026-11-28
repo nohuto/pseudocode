@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CRichTypeAheadResult::s_CreateInstance_::_1_::dtor$1 @ 0x18052A628
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CRichTypeAheadResult::s_CreateInstance_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  CMemString<CMemString_PolicyCoTaskMem>::~CMemString<CMemString_PolicyCoTaskMem>((LPVOID *)(a2 + 72));
+}

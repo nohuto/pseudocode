@@ -1,0 +1,13 @@
+/*
+ * XREFs of _CSoftLandingExperienceManager::SubscribeToPublishedContentWnf_::_2_::_dynamic_atexit_destructor_for__softlandingContentPublishedV2__ @ 0x1803CB600
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_Destroy@_RefCounter@details@Concurrency@@MEAAXXZ @ 0x1800739C0 (-_Destroy@_RefCounter@details@Concurrency@@MEAAXXZ.c)
+ */
+
+void __fastcall CSoftLandingExperienceManager::SubscribeToPublishedContentWnf_::_2_::_dynamic_atexit_destructor_for__softlandingContentPublishedV2__()
+{
+  if ( qword_1804E1018 )
+    Concurrency::details::_RefCounter::_Destroy(qword_1804E1018);
+}

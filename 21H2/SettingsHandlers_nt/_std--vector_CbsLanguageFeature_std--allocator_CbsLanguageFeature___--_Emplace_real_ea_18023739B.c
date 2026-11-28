@@ -1,0 +1,20 @@
+/*
+ * XREFs of _std::vector_CbsLanguageFeature_std::allocator_CbsLanguageFeature___::_Emplace_reallocate_CbsLanguageFeature__::_1_::catch$18 @ 0x18023739B
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_Destroy@?$vector@VCbsLanguageFeature@@V?$allocator@VCbsLanguageFeature@@@std@@@std@@AEAAXPEAVCbsLanguageFeature@@0@Z @ 0x1800C6B40 (-_Destroy@-$vector@VCbsLanguageFeature@@V-$allocator@VCbsLanguageFeature@@@std@@@std@@AEAAXPEAVC.c)
+ *     ?deallocate@?$allocator@VCbsLanguageFeature@@@std@@QEAAXQEAVCbsLanguageFeature@@_K@Z @ 0x1800C6B94 (-deallocate@-$allocator@VCbsLanguageFeature@@@std@@QEAAXQEAVCbsLanguageFeature@@_K@Z.c)
+ *     _CxxThrowException_0 @ 0x1802281A0 (_CxxThrowException_0.c)
+ */
+
+void __fastcall __noreturn std::vector_CbsLanguageFeature_std::allocator_CbsLanguageFeature___::_Emplace_reallocate_CbsLanguageFeature__::_1_::catch_18(
+        __int64 a1,
+        __int64 a2)
+{
+  __int64 v3; // rcx
+
+  std::vector<CbsLanguageFeature>::_Destroy(a1, *(__int64 **)(a2 + 120), *(__int64 **)(a2 + 32));
+  std::allocator<CbsLanguageFeature>::deallocate(v3, *(void **)(a2 + 112), *(_QWORD *)(a2 + 136));
+  throw;
+}

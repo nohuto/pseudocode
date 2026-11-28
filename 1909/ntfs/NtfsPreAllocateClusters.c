@@ -1,0 +1,138 @@
+/*
+ * XREFs of NtfsPreAllocateClusters @ 0x1C00BEE00
+ * Callers:
+ *     NtfsAddAllocation @ 0x1C00EFD2C (NtfsAddAllocation.c)
+ *     NtfsExtendAllocationForTrim @ 0x1C01CDA08 (NtfsExtendAllocationForTrim.c)
+ *     NtfsDefragFileInternal @ 0x1C01DEA98 (NtfsDefragFileInternal.c)
+ * Callees:
+ *     NtfsAreClustersUnprotected @ 0x1C0002F94 (NtfsAreClustersUnprotected.c)
+ *     NtfsCheckForAvailableSpace @ 0x1C000DFDC (NtfsCheckForAvailableSpace.c)
+ *     NtfsStatusTraceAndDebugInternal @ 0x1C002F320 (NtfsStatusTraceAndDebugInternal.c)
+ *     NtfsAllocateDiskFullContext @ 0x1C003FC14 (NtfsAllocateDiskFullContext.c)
+ *     NtfsAddDelayedAllocation @ 0x1C00AEB4C (NtfsAddDelayedAllocation.c)
+ *     NtfsRunIsClearOrSet @ 0x1C00BEF98 (NtfsRunIsClearOrSet.c)
+ *     NtfsAllocateBitmapRun @ 0x1C00EC6C4 (NtfsAllocateBitmapRun.c)
+ *     NtfsSetTPMap @ 0x1C01CEBD4 (NtfsSetTPMap.c)
+ */
+
+__int64 __fastcall NtfsPreAllocateClusters(
+        _QWORD *a1,
+        __int64 a2,
+        unsigned __int64 a3,
+        __int64 a4,
+        __int64 *a5,
+        char a6,
+        LONGLONG a7,
+        __int64 a8)
+{
+  __int64 result; // rax
+  __int64 v13; // rbx
+  bool v14; // zf
+  signed __int64 v15; // rbp
+  __int64 v16; // rdx
+  __int64 v17; // r8
+  __int64 v18; // rcx
+  __int64 v19; // r8
+
+  result = 0LL;
+  if ( a5 )
+    v13 = *a5;
+  else
+    v13 = a4;
+LABEL_3:
+  v14 = (_DWORD)result == 0;
+  while ( v14 )
+  {
+LABEL_8:
+    if ( v13 < 0 )
+    {
+      if ( NtfsStatusDebugFlags )
+      {
+        v19 = 265752LL;
+        v18 = (__int64)a1;
+LABEL_45:
+        NtfsStatusTraceAndDebugInternal(v18, 3221225859LL, v19);
+      }
+LABEL_46:
+      ExRaiseStatus(-1073741437);
+    }
+    v15 = v13 + a3;
+    if ( v13 + a3 < a3 )
+    {
+      if ( NtfsStatusDebugFlags )
+      {
+        v18 = 0LL;
+        v19 = 265757LL;
+        goto LABEL_45;
+      }
+      goto LABEL_46;
+    }
+    if ( v15 > *(_QWORD *)(a2 + 5344) )
+    {
+      NtfsAllocateDiskFullContext((__int64)a1, v13 << *(_BYTE *)(a2 + 488));
+      if ( NtfsStatusDebugFlags )
+        NtfsStatusTraceAndDebugInternal(0LL, 3221225599LL, 265763LL);
+      result = 3221225599LL;
+      goto LABEL_3;
+    }
+    v16 = (unsigned int)NtfsCheckForAvailableSpace((__int64)a1, a2, a8, v13, 0);
+    if ( NtfsStatusDebugFlags && (_DWORD)v16 )
+      NtfsStatusTraceAndDebugInternal(0LL, v16, 265767LL);
+    result = NtfsCheckForAvailableSpace((__int64)a1, a2, a8, v13, 0);
+    v14 = (_DWORD)result == 0;
+    if ( (int)result >= 0 )
+    {
+      if ( v15 >= *(_QWORD *)(a2 + 296) && v13 != a4 )
+      {
+        if ( NtfsStatusDebugFlags )
+        {
+          v17 = 265784LL;
+          goto LABEL_36;
+        }
+        goto LABEL_37;
+      }
+      if ( !NtfsAreClustersUnprotected(a2, a3, v13) )
+      {
+        if ( NtfsStatusDebugFlags )
+        {
+          v17 = 265793LL;
+LABEL_36:
+          NtfsStatusTraceAndDebugInternal(0LL, 3221225505LL, v17);
+        }
+LABEL_37:
+        result = 3221225505LL;
+        goto LABEL_3;
+      }
+      result = NtfsRunIsClearOrSet((_DWORD)a1, 0, 0LL);
+      v14 = (_DWORD)result == 0;
+      if ( (int)result >= 0 )
+      {
+        if ( *(_QWORD *)(a2 + 8064) )
+          result = NtfsSetTPMap(a1, a3, v13, 1LL);
+        v14 = (_DWORD)result == 0;
+        if ( (int)result >= 0 )
+          goto LABEL_19;
+      }
+    }
+  }
+  if ( v13 != a4 )
+  {
+    if ( v13 - a4 <= 16 )
+      v13 = a4;
+    else
+      v13 += (v13 - a4) / -2;
+    goto LABEL_8;
+  }
+  if ( (int)result >= 0 )
+  {
+LABEL_19:
+    if ( a6 )
+      NtfsAddDelayedAllocation(a1, a8, a7, v13, a3);
+    else
+      NtfsAllocateBitmapRun((_DWORD)a1, a2, a3, v13, 0);
+    if ( a5 )
+      *a5 = v13;
+    return 0LL;
+  }
+  return result;
+}

@@ -1,0 +1,53 @@
+/*
+ * XREFs of ?GetContactsProviderAppDataLocalFileUri@@YAJPEAPEAGPEAPEAUHSTRING__@@@Z @ 0x180596410
+ * Callers:
+ *     ?GetContactServiceDisplayNameForContractId@@YAJPEBGPEAPEAG@Z @ 0x180596018 (-GetContactServiceDisplayNameForContractId@@YAJPEBGPEAPEAG@Z.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIStartMenuAppItems2@@@WRL@Microsoft@@IEAAKXZ @ 0x18004DB28 (-InternalRelease@-$ComPtr@UIStartMenuAppItems2@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ?GetFileUriStringFromAppDataUri@@YAJPEBGPEAUIUri@@PEAPEAG@Z @ 0x1805964F4 (-GetFileUriStringFromAppDataUri@@YAJPEBGPEAUIUri@@PEAPEAG@Z.c)
+ *     ?InternalGetContactsProvider@@YAJPEAPEAUHSTRING__@@00@Z @ 0x180596738 (-InternalGetContactsProvider@@YAJPEAPEAUHSTRING__@@00@Z.c)
+ */
+
+__int64 __fastcall GetContactsProviderAppDataLocalFileUri(unsigned __int16 **a1, HSTRING *a2)
+{
+  HSTRING *v4; // r8
+  int ContactsProvider; // eax
+  IUri *v6; // rbx
+  HRESULT FileUriStringFromAppDataUri; // edi
+  struct IUri *v8; // rdi
+  const unsigned __int16 *StringRawBuffer; // rax
+  HSTRING v10; // rax
+  IUri *ppURI; // [rsp+48h] [rbp+28h] BYREF
+  HSTRING string; // [rsp+50h] [rbp+30h] BYREF
+
+  *a2 = 0LL;
+  WindowsDeleteString(0LL);
+  string = 0LL;
+  WindowsDeleteString(0LL);
+  ppURI = 0LL;
+  ContactsProvider = InternalGetContactsProvider((HSTRING *)&ppURI, &string, v4);
+  v6 = ppURI;
+  FileUriStringFromAppDataUri = ContactsProvider;
+  if ( ContactsProvider >= 0 && ppURI )
+  {
+    ppURI = 0LL;
+    Microsoft::WRL::ComPtr<IStartMenuAppItems2>::InternalRelease((__int64 *)&ppURI);
+    FileUriStringFromAppDataUri = CreateUri(L"ms-appdata:///local/indexed", 0x14B84u, 0LL, &ppURI);
+    if ( FileUriStringFromAppDataUri >= 0 )
+    {
+      v8 = ppURI;
+      StringRawBuffer = WindowsGetStringRawBuffer((HSTRING)v6, 0LL);
+      FileUriStringFromAppDataUri = GetFileUriStringFromAppDataUri(StringRawBuffer, v8, a1);
+      if ( FileUriStringFromAppDataUri >= 0 )
+      {
+        v10 = (HSTRING)v6;
+        v6 = 0LL;
+        *a2 = v10;
+      }
+    }
+    Microsoft::WRL::ComPtr<IStartMenuAppItems2>::InternalRelease((__int64 *)&ppURI);
+  }
+  WindowsDeleteString(string);
+  WindowsDeleteString((HSTRING)v6);
+  return (unsigned int)FileUriStringFromAppDataUri;
+}

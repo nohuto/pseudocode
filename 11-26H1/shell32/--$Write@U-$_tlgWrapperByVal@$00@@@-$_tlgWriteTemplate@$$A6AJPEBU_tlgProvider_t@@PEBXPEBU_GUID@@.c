@@ -1,0 +1,24 @@
+/*
+ * XREFs of ??$Write@U?$_tlgWrapperByVal@$00@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$00@@@Z @ 0x180008B48
+ * Callers:
+ *     ??$IndexerCacheHit@_N@StatusBarModuleTelemetry@@SAX$$QEA_N@Z @ 0x1803BA478 (--$IndexerCacheHit@_N@StatusBarModuleTelemetry@@SAX$$QEA_N@Z.c)
+ *     ??$FolderOptionsInvoked@_N@FolderOptionsTelemetry@@SAX$$QEA_N@Z @ 0x1804D9210 (--$FolderOptionsInvoked@_N@FolderOptionsTelemetry@@SAX$$QEA_N@Z.c)
+ *     ??$ShowBanners@AEA_N@FileExplorerTelemetry@@SAXAEA_N@Z @ 0x18059451C (--$ShowBanners@AEA_N@FileExplorerTelemetry@@SAXAEA_N@Z.c)
+ * Callees:
+ *     _tlgWriteTransfer_EtwEventWriteTransfer @ 0x18002F2CC (_tlgWriteTransfer_EtwEventWriteTransfer.c)
+ *     __security_check_cookie @ 0x1802AA930 (__security_check_cookie.c)
+ */
+
+__int64 __fastcall _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<1>>(
+        int a1,
+        int a2,
+        __int64 a3,
+        __int64 a4,
+        __int64 a5)
+{
+  _QWORD v6[6]; // [rsp+30h] [rbp-48h] BYREF
+
+  v6[4] = a5;
+  v6[5] = 1LL;
+  return tlgWriteTransfer_EtwEventWriteTransfer(a1, a2, 0, 0, 3u, (PEVENT_DATA_DESCRIPTOR)v6);
+}

@@ -1,0 +1,42 @@
+/*
+ * XREFs of ?GetCursorRepresentationSettings@CBrailleLogicSingleton@Accessibility@SystemSettings@@QEBA?AV?$shared_ptr@VCursorRepresentationSettings@Accessibility@SystemSettings@@@std@@XZ @ 0x180029B20
+ * Callers:
+ *     ?GetValue@CBrailleCursorRepresentationSetting@Accessibility@SystemSettings@@MEAAJPEAPEAUIInspectable@@@Z @ 0x180031660 (-GetValue@CBrailleCursorRepresentationSetting@Accessibility@SystemSettings@@MEAAJPEAPEAUIInspect.c)
+ *     ?GetPossibleValues@CBrailleCursorRepresentationSetting@Accessibility@SystemSettings@@MEAAJPEAPEAUIInspectable@@@Z @ 0x180031750 (-GetPossibleValues@CBrailleCursorRepresentationSetting@Accessibility@SystemSettings@@MEAAJPEAPEA.c)
+ *     ?SetValue@CBrailleCursorRepresentationSetting@Accessibility@SystemSettings@@MEAAJPEAUHSTRING__@@@Z @ 0x1800317D0 (-SetValue@CBrailleCursorRepresentationSetting@Accessibility@SystemSettings@@MEAAJPEAUHSTRING__@@.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x18023BA10 (_guard_dispatch_icall_nop.c)
+ */
+
+_QWORD *__fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::GetCursorRepresentationSettings(
+        __int64 a1,
+        _QWORD *a2)
+{
+  __int64 v3; // rsi
+  __int64 v4; // rbp
+  volatile signed __int32 *v5; // rdi
+  _QWORD *result; // rax
+
+  *a2 = 0LL;
+  a2[1] = 0LL;
+  v3 = *((_QWORD *)&xmmword_18039A550 + 1);
+  v4 = xmmword_18039A550;
+  if ( *((_QWORD *)&xmmword_18039A550 + 1) )
+  {
+    _InterlockedIncrement((volatile signed __int32 *)(*((_QWORD *)&xmmword_18039A550 + 1) + 8LL));
+    v5 = (volatile signed __int32 *)a2[1];
+    if ( v5 )
+    {
+      if ( _InterlockedExchangeAdd(v5 + 2, 0xFFFFFFFF) == 1 )
+      {
+        (**(void (__fastcall ***)(volatile signed __int32 *))v5)(v5);
+        if ( _InterlockedExchangeAdd(v5 + 3, 0xFFFFFFFF) == 1 )
+          (*(void (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)v5 + 8LL))(v5);
+      }
+    }
+  }
+  a2[1] = v3;
+  result = a2;
+  *a2 = v4;
+  return result;
+}

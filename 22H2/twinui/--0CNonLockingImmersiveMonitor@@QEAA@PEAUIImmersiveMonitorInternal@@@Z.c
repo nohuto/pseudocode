@@ -1,0 +1,22 @@
+/*
+ * XREFs of ??0CNonLockingImmersiveMonitor@@QEAA@PEAUIImmersiveMonitorInternal@@@Z @ 0x18006D3EC
+ * Callers:
+ *     ?SubscribeToServices@CImmersiveMonitor@@EEAAJXZ @ 0x18006C140 (-SubscribeToServices@CImmersiveMonitor@@EEAAJXZ.c)
+ *     ?_ConnectObjectNoLock@CImmersiveMonitor@@AEAAJPEAUIUnknown@@@Z @ 0x18006CD74 (-_ConnectObjectNoLock@CImmersiveMonitor@@AEAAJPEAUIUnknown@@@Z.c)
+ * Callees:
+ *     ?InternalAddRef@?$ComPtr@UIWindowingEnvironmentConfig@@@WRL@Microsoft@@IEBAXXZ @ 0x180013DC0 (-InternalAddRef@-$ComPtr@UIWindowingEnvironmentConfig@@@WRL@Microsoft@@IEBAXXZ.c)
+ */
+
+CNonLockingImmersiveMonitor *__fastcall CNonLockingImmersiveMonitor::CNonLockingImmersiveMonitor(
+        CNonLockingImmersiveMonitor *this,
+        struct IImmersiveMonitorInternal *a2)
+{
+  __int64 *v3; // rcx
+
+  *(_QWORD *)this = &CNonLockingImmersiveMonitor::`vftable'{for `IServiceProvider'};
+  *((_QWORD *)this + 1) = &CNonLockingImmersiveMonitor::`vftable'{for `IImmersiveMonitor'};
+  v3 = (__int64 *)((char *)this + 16);
+  *v3 = (__int64)a2;
+  Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(v3);
+  return this;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of _MsaWindowManagerImpl::SubscribeToServices_::_1_::dtor$1 @ 0x18016467B
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall MsaWindowManagerImpl::SubscribeToServices_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  Microsoft::WRL::ComPtr<IComponentUIEventHandler>::~ComPtr<IComponentUIEventHandler>((void *)(a2 + 56));
+}

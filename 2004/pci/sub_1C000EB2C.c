@@ -1,0 +1,60 @@
+/*
+ * XREFs of sub_1C000EB2C @ 0x1C000EB2C
+ * Callers:
+ *     sub_1C0043D10 @ 0x1C0043D10 (sub_1C0043D10.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall sub_1C000EB2C(__int64 a1, _QWORD *a2)
+{
+  _WORD *v2; // r8
+  __int64 v3; // r10
+  unsigned int v6; // ebx
+  __int16 v7; // ax
+  __int64 result; // rax
+  __int16 v9; // di
+  char v10; // dl
+  unsigned int v11; // ecx
+
+  v2 = qword_1C0034788;
+  v3 = 0LL;
+  v6 = 0;
+  v7 = *(_WORD *)qword_1C0034788;
+  if ( *(_WORD *)qword_1C0034788 != 0xFFFF )
+  {
+    v9 = *(_WORD *)(a1 + 38);
+    do
+    {
+      if ( v2[1] != v9 || v7 != *(_WORD *)(a1 + 36) )
+        goto LABEL_15;
+      v10 = *((_BYTE *)v2 + 17);
+      v11 = 1;
+      if ( (v10 & 2) != 0 )
+      {
+        if ( *((_BYTE *)v2 + 16) != *(_BYTE *)(a1 + 40) )
+          goto LABEL_15;
+        v11 = 3;
+      }
+      if ( (v10 & 1) == 0 )
+        goto LABEL_13;
+      if ( v2[2] == *(_WORD *)(a1 + 44) && v2[3] == *(_WORD *)(a1 + 46) )
+      {
+        v11 += 4;
+LABEL_13:
+        if ( v11 > v6 )
+        {
+          v3 = *((_QWORD *)v2 + 1);
+          v6 = v11;
+        }
+      }
+LABEL_15:
+      v2 += 12;
+      v7 = *v2;
+    }
+    while ( *v2 != 0xFFFF );
+  }
+  result = 0LL;
+  *a2 = v3;
+  return result;
+}

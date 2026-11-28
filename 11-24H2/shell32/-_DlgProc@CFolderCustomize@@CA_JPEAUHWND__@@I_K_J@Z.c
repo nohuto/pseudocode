@@ -1,0 +1,59 @@
+/*
+ * XREFs of ?_DlgProc@CFolderCustomize@@CA_JPEAUHWND__@@I_K_J@Z @ 0x1802C5200
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?ReplaceDlgIcon@@YAXPEAUHWND__@@IPEAUHICON__@@@Z @ 0x1802311F0 (-ReplaceDlgIcon@@YAXPEAUHWND__@@IPEAUHICON__@@@Z.c)
+ *     ?ClearAllHwndAccProperties@PropSheetAccAnnotation@@QEAAXXZ @ 0x1802B3E7C (-ClearAllHwndAccProperties@PropSheetAccAnnotation@@QEAAXXZ.c)
+ *     ?_ApplyChanges@CFolderCustomize@@AEAAJPEAUHWND__@@@Z @ 0x1802C4BE0 (-_ApplyChanges@CFolderCustomize@@AEAAJPEAUHWND__@@@Z.c)
+ *     ?_HandleWMCommand@CFolderCustomize@@AEAAHPEAUHWND__@@GG0@Z @ 0x1802C5720 (-_HandleWMCommand@CFolderCustomize@@AEAAHPEAUHWND__@@GG0@Z.c)
+ *     ?_InitDialog@CFolderCustomize@@AEAAXPEAUHWND__@@@Z @ 0x1802C5A80 (-_InitDialog@CFolderCustomize@@AEAAXPEAUHWND__@@@Z.c)
+ */
+
+__int64 __fastcall CFolderCustomize::_DlgProc(HWND a1, int a2, int a3, __int64 a4)
+{
+  int v5; // esi
+  CFolderCustomize *WindowLongPtrW; // rax
+  CFolderCustomize *v10; // rbp
+  int v11; // ebx
+  int v12; // ebx
+  int v13; // ebx
+  CFolderCustomize *v14; // rbx
+  HWND v16; // [rsp+20h] [rbp-28h]
+
+  v5 = 0;
+  WindowLongPtrW = (CFolderCustomize *)GetWindowLongPtrW(a1, 16);
+  v10 = WindowLongPtrW;
+  v11 = a2 - 2;
+  if ( v11 )
+  {
+    v12 = v11 - 76;
+    if ( v12 )
+    {
+      v13 = v12 - 194;
+      if ( v13 )
+      {
+        if ( v13 == 1 )
+          return CFolderCustomize::_HandleWMCommand(WindowLongPtrW, a1, HIWORD(a3), a3, v16);
+      }
+      else
+      {
+        v14 = *(CFolderCustomize **)(a4 + 48);
+        SetWindowLongPtrW(a1, 16, (LONG_PTR)v14);
+        CFolderCustomize::_InitDialog(v14, a1);
+      }
+    }
+    else
+    {
+      if ( *(_DWORD *)(a4 + 16) == -202 )
+        CFolderCustomize::_ApplyChanges(WindowLongPtrW, a1);
+      return 1;
+    }
+  }
+  else if ( WindowLongPtrW )
+  {
+    ReplaceDlgIcon(a1, 14184, 0LL);
+    PropSheetAccAnnotation::ClearAllHwndAccProperties((CFolderCustomize *)((char *)v10 + 1120));
+  }
+  return v5;
+}

@@ -1,0 +1,40 @@
+/*
+ * XREFs of USBC_ParentSystemControl @ 0x1C002A0C0
+ * Callers:
+ *     USBC_SystemControl @ 0x1C002A094 (USBC_SystemControl.c)
+ * Callees:
+ *     UsbcReleaseRemoveLock @ 0x1C0003DD0 (UsbcReleaseRemoveLock.c)
+ *     UsbcForwardIrp @ 0x1C00046C0 (UsbcForwardIrp.c)
+ */
+
+__int64 __fastcall USBC_ParentSystemControl(__int64 a1, _IRP *a2)
+{
+  __int64 v3; // rbx
+  unsigned __int32 v4; // esi
+  _DEVICE_OBJECT *v5; // rdx
+  int v7; // [rsp+30h] [rbp+8h] BYREF
+
+  v7 = 0;
+  v3 = a1;
+  if ( !*(_BYTE *)(a1 + 1160) || !LOBYTE(WPP_MAIN_CB.SectorSize) )
+  {
+    v5 = *(_DEVICE_OBJECT **)(a1 + 40);
+    return (unsigned int)UsbcForwardIrp(a1, v5, a2);
+  }
+  v4 = WmiSystemControl((PWMILIB_CONTEXT)(a1 + 1168), *(PDEVICE_OBJECT *)(a1 + 32), a2, (PSYSCTL_IRP_DISPOSITION)&v7);
+  if ( !v7 )
+  {
+LABEL_9:
+    UsbcReleaseRemoveLock(v3, (__int64)a2);
+    IoReleaseRemoveLockEx((PIO_REMOVE_LOCK)(v3 + 200), a2, 0x20u);
+    return v4;
+  }
+  if ( v7 == 1 )
+  {
+    IofCompleteRequest(a2, 0);
+    goto LABEL_9;
+  }
+  v5 = *(_DEVICE_OBJECT **)(v3 + 40);
+  a1 = v3;
+  return (unsigned int)UsbcForwardIrp(a1, v5, a2);
+}

@@ -1,0 +1,14 @@
+/*
+ * XREFs of _bond::To_Windows::Data::Input::RadialControllerActionTriggers_bond::RequiredFieldValiadator_Windows::Data::Input::RadialControllerActionTriggers___::AssignToField_boost::mpl::l_iter_boost::mpl::l_item_boost::mpl::long__2__bond::reflection::FieldTemplate_20_bond::reflection::optional_field_modifier_Windows::Data::Input::RadialControllerActionTriggers_std::vector_int_std::allocator_int____24_&Windows::Data::Input::RadialControllerActionTriggers::Schema::s_right_metadata__boost::mpl::l_item_boost::mpl::long__1__bond::reflection::FieldTemplate_10_bond::reflection::optional_field_modifier_Windows::Data::Input::RadialControllerActionTriggers_std::vector_int_std::allocator_int____0_&Windows::Data::Input::RadialControllerActionTriggers::Schema::s_left_metadata__boost::mpl::l_end______bond::value_void_bond::SimpleProtocolReader_bond::InputBuffer__&___ptr64_void____::_1_::dtor$1 @ 0x180246C03
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall bond::To_Windows::Data::Input::RadialControllerActionTriggers_bond::RequiredFieldValiadator_Windows::Data::Input::RadialControllerActionTriggers___::AssignToField_boost::mpl::l_iter_boost::mpl::l_item_boost::mpl::long__2__bond::reflection::FieldTemplate_20_bond::reflection::optional_field_modifier_Windows::Data::Input::RadialControllerActionTriggers_std::vector_int_std::allocator_int____24__Windows::Data::Input::RadialControllerActionTriggers::Schema::s_right_metadata__boost::mpl::l_item_boost::mpl::long__1__bond::reflection::FieldTemplate_10_bond::reflection::optional_field_modifier_Windows::Data::Input::RadialControllerActionTriggers_std::vector_int_std::allocator_int____0__Windows::Data::Input::RadialControllerActionTriggers::Schema::s_left_metadata__boost::mpl::l_end______bond::value_void_bond::SimpleProtocolReader_bond::InputBuffer______ptr64_void____::_1_::dtor_1(
+        __int64 a1,
+        __int64 a2)
+{
+  return bond::value<void,bond::SimpleProtocolReader<bond::InputBuffer> &,void>::~value<void,bond::SimpleProtocolReader<bond::InputBuffer> &,void>(a2 + 72);
+}

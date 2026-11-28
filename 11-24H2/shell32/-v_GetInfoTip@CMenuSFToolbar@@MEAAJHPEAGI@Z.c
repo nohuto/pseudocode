@@ -1,0 +1,64 @@
+/*
+ * XREFs of ?v_GetInfoTip@CMenuSFToolbar@@MEAAJHPEAGI@Z @ 0x18056E3D0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?SHGetAttributesWithBindCtx@@YAKPEAUIShellFolder@@PEFBU_ITEMIDLIST_RELATIVE@@PEAUIBindCtx@@K@Z @ 0x1800E7D6C (-SHGetAttributesWithBindCtx@@YAKPEAUIShellFolder@@PEFBU_ITEMIDLIST_RELATIVE@@PEAUIBindCtx@@K@Z.c)
+ *     ?Release@IBDATA@@QEAAKXZ @ 0x18035C524 (-Release@IBDATA@@QEAAKXZ.c)
+ *     ?GetInfoTipEx@@YAHPEAUIShellFolder@@KPEFBU_ITEMID_CHILD@@PEAGH@Z @ 0x18053610C (-GetInfoTipEx@@YAHPEAUIShellFolder@@KPEFBU_ITEMID_CHILD@@PEAGH@Z.c)
+ *     ?CallCB@CMenuSFToolbar@@IEAAJPEFBU_ITEMID_CHILD@@K_K_J@Z @ 0x1805688BC (-CallCB@CMenuSFToolbar@@IEAAJPEFBU_ITEMID_CHILD@@K_K_J@Z.c)
+ *     ?_IDToPibData@CSFToolbar@@IEAAPEAVIBDATA@@IPEAH@Z @ 0x1805740B0 (-_IDToPibData@CSFToolbar@@IEAAPEAVIBDATA@@IPEAH@Z.c)
+ */
+
+__int64 __fastcall CMenuSFToolbar::v_GetInfoTip(struct IShellFolder **this, unsigned int a2, char *a3, unsigned int a4)
+{
+  __int64 v5; // r14
+  unsigned int v7; // ebx
+  CMenuSFToolbar *v8; // rbp
+  struct IBDATA *v9; // rax
+  IBDATA *v10; // rdi
+  ITEMIDLIST **v11; // rax
+  ITEMIDLIST *v12; // rdx
+  struct IBindCtx *v13; // r8
+  _QWORD *v14; // rax
+  const ITEMIDLIST *v15; // rdx
+  __int64 v16; // rdx
+  const struct _ITEMID_CHILD **v17; // rax
+  const struct _ITEMID_CHILD *v18; // r8
+
+  v5 = a4;
+  v7 = -2147467259;
+  if ( ((_BYTE)this[15] & 8) == 0 )
+  {
+    v8 = (CMenuSFToolbar *)(this - 47);
+    v9 = CSFToolbar::_IDToPibData((CSFToolbar *)(this - 47), a2, 0LL);
+    v10 = v9;
+    if ( v9 )
+    {
+      v11 = (ITEMIDLIST **)*((_QWORD *)v9 + 3);
+      if ( v11 )
+        v12 = *v11;
+      else
+        v12 = 0LL;
+      v7 = CMenuSFToolbar::CallCB(v8, v12, 0xCu, (__int64)a3, v5);
+      if ( v7 == 1 )
+      {
+        v14 = (_QWORD *)*((_QWORD *)v10 + 3);
+        v7 = -2147467259;
+        v15 = v14 ? (const ITEMIDLIST *)*v14 : 0LL;
+        if ( !(unsigned int)SHGetAttributesWithBindCtx(*(this - 20), v15, v13, 0x20000000) )
+        {
+          v17 = (const struct _ITEMID_CHILD **)*((_QWORD *)v10 + 3);
+          if ( v17 )
+            v18 = *v17;
+          else
+            v18 = 0LL;
+          if ( (unsigned int)GetInfoTipEx(*(this - 20), v16, v18, a3, v5) )
+            v7 = 0;
+        }
+      }
+      IBDATA::Release(v10);
+    }
+  }
+  return v7;
+}

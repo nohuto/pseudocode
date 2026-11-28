@@ -1,0 +1,69 @@
+/*
+ * XREFs of HidpCreateRemoteWakeIrp @ 0x1C002D020
+ * Callers:
+ *     CollectionPowerRequestCompletion @ 0x1C00034C0 (CollectionPowerRequestCompletion.c)
+ *     HidpToggleRemoteWakeWorker @ 0x1C000ECF0 (HidpToggleRemoteWakeWorker.c)
+ *     HidpStartCollectionPDO @ 0x1C00290F0 (HidpStartCollectionPDO.c)
+ *     HidpCreateRemoteWakeIrpWorker @ 0x1C002D150 (HidpCreateRemoteWakeIrpWorker.c)
+ * Callees:
+ *     WPP_RECORDER_SF_qdqd @ 0x1C0006C60 (WPP_RECORDER_SF_qdqd.c)
+ *     WPP_RECORDER_SF_ @ 0x1C000EEF8 (WPP_RECORDER_SF_.c)
+ */
+
+char __fastcall HidpCreateRemoteWakeIrp(PVOID Context)
+{
+  char v2; // di
+  __int64 v3; // rbp
+  NTSTATUS v4; // eax
+  __int64 v5; // rdx
+  __int64 v6; // rax
+  char v8; // [rsp+40h] [rbp-28h]
+
+  v2 = 1;
+  if ( LOWORD(WPP_GLOBAL_Control->DeviceType) )
+    WPP_RECORDER_SF_(
+      WPP_GLOBAL_Control->DeviceExtension,
+      5,
+      7,
+      17,
+      (__int64)&WPP_bf521470b45d3a342ee25de89feccbde_Traceguids);
+  v3 = *((_QWORD *)Context + 8);
+  if ( !_InterlockedCompareExchange((volatile signed __int32 *)Context + 26, 1, 0) )
+  {
+    v4 = PoRequestPowerIrp(
+           *((PDEVICE_OBJECT *)Context + 6),
+           0,
+           *(POWER_STATE *)(*((_QWORD *)Context + 8) + 300LL),
+           (PREQUEST_POWER_COMPLETE)HidpRemoteWakeComplete,
+           Context,
+           (PIRP *)Context + 12);
+    if ( v4 < 0 )
+    {
+      v5 = *((_QWORD *)Context + 8);
+      v8 = v4;
+      v6 = *(_QWORD *)(v5 + 32);
+      LOBYTE(v5) = 2;
+      WPP_RECORDER_SF_qdqd(
+        *(_QWORD *)(v3 + 632),
+        v5,
+        7,
+        18,
+        (__int64)&WPP_bf521470b45d3a342ee25de89feccbde_Traceguids,
+        v6,
+        *((_DWORD *)Context + 2),
+        *((_QWORD *)Context + 6),
+        v8);
+      _InterlockedExchange64((volatile __int64 *)Context + 12, 0LL);
+      _InterlockedExchange((volatile __int32 *)Context + 26, 0);
+      v2 = 0;
+    }
+  }
+  if ( LOWORD(WPP_GLOBAL_Control->DeviceType) )
+    WPP_RECORDER_SF_(
+      WPP_GLOBAL_Control->DeviceExtension,
+      5,
+      7,
+      19,
+      (__int64)&WPP_bf521470b45d3a342ee25de89feccbde_Traceguids);
+  return v2;
+}

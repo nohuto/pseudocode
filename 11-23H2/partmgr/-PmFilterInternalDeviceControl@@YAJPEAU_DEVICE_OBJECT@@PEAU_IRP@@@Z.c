@@ -1,44 +1,44 @@
 /*
- * XREFs of ?PmFilterInternalDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C000E940
+ * XREFs of ?PmFilterInternalDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C000F4D0
  * Callers:
  *     <none>
  * Callees:
- *     PmInternalIoctlQueryPartitions @ 0x1C000E568 (PmInternalIoctlQueryPartitions.c)
+ *     PmInternalIoctlQueryPartitions @ 0x1C000F0D8 (PmInternalIoctlQueryPartitions.c)
  */
 
 __int64 __fastcall PmFilterInternalDeviceControl(struct _DEVICE_OBJECT *a1, struct _IRP *a2)
 {
-  char *DeviceExtension; // r14
-  struct _IO_STACK_LOCATION *CurrentStackLocation; // r15
-  int v6; // eax
-  unsigned int v7; // edi
-  NTSTATUS Partitions; // eax
+  __int64 v2; // r14
+  __int64 v3; // r15
+  NTSTATUS v6; // eax
+  unsigned __int32 v7; // edi
+  unsigned __int32 Partitions; // eax
 
-  DeviceExtension = (char *)a1->DeviceExtension;
-  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
-  a2->IoStatus.Information = 0LL;
-  v6 = IoAcquireRemoveLockEx((PIO_REMOVE_LOCK)(DeviceExtension + 120), a2, File, 1u, 0x20u);
+  v2 = *((_QWORD *)a1 + 8);
+  v3 = *((_QWORD *)a2 + 23);
+  *((_QWORD *)a2 + 7) = 0LL;
+  v6 = IoAcquireRemoveLockEx((PIO_REMOVE_LOCK)(v2 + 120), a2, File, 1u, 0x20u);
   v7 = v6;
   if ( v6 >= 0 )
   {
-    if ( CurrentStackLocation->Parameters.Read.ByteOffset.LowPart == 7356816 )
+    if ( *(_DWORD *)(v3 + 24) == 7356816 )
     {
       Partitions = PmInternalIoctlQueryPartitions((__int64)a1, a2);
-      a2->IoStatus.Status = Partitions;
+      *((_DWORD *)a2 + 12) = Partitions;
       v7 = Partitions;
       IofCompleteRequest(a2, 0);
     }
     else
     {
-      ++a2->CurrentLocation;
-      ++a2->Tail.Overlay.CurrentStackLocation;
-      v7 = IofCallDriver(*((PDEVICE_OBJECT *)DeviceExtension + 2), a2);
+      ++*((_BYTE *)a2 + 67);
+      *((_QWORD *)a2 + 23) += 72LL;
+      v7 = IofCallDriver(*(PDEVICE_OBJECT *)(v2 + 16), a2);
     }
-    IoReleaseRemoveLockEx((PIO_REMOVE_LOCK)(DeviceExtension + 120), a2, 0x20u);
+    IoReleaseRemoveLockEx((PIO_REMOVE_LOCK)(v2 + 120), a2, 0x20u);
   }
   else
   {
-    a2->IoStatus.Status = v6;
+    *((_DWORD *)a2 + 12) = v6;
     IofCompleteRequest(a2, 0);
   }
   return v7;

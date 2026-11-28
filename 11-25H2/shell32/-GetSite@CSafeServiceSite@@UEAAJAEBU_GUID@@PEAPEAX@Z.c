@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?GetSite@CSafeServiceSite@@UEAAJAEBU_GUID@@PEAPEAX@Z @ 0x1801DCC40
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __fastcall CSafeServiceSite::GetSite(IUnknown **this, const struct _GUID *a2, void **a3)
+{
+  return IUnknown_GetSite(this[3], a2, a3);
+}

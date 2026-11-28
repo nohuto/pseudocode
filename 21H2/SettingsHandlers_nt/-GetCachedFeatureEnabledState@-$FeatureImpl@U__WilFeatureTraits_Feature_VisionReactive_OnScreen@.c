@@ -1,0 +1,80 @@
+/*
+ * XREFs of ?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_VisionReactive_OnScreen@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ @ 0x1801569D8
+ * Callers:
+ *     ?InitializeCollections@ActionTypeOptionManager@PenSettings@SystemSettings@@CAJXZ @ 0x18015302C (-InitializeCollections@ActionTypeOptionManager@PenSettings@SystemSettings@@CAJXZ.c)
+ * Callees:
+ *     ?EnsureSubscribedToFeatureConfigurationChanges@details@wil@@YAIXZ @ 0x18001DCE0 (-EnsureSubscribedToFeatureConfigurationChanges@details@wil@@YAIXZ.c)
+ *     ?SubscribeFeatureStateCacheToConfigurationChanges@details@wil@@YAXPEATwil_details_FeatureStateCache@@W4wil_FeatureChangeTime@@I@Z @ 0x18001DDB0 (-SubscribeFeatureStateCacheToConfigurationChanges@details@wil@@YAXPEATwil_details_FeatureStateCa.c)
+ *     _guard_dispatch_icall_nop @ 0x18022BD70 (_guard_dispatch_icall_nop.c)
+ */
+
+signed __int32 *__fastcall wil::details::FeatureImpl<__WilFeatureTraits_Feature_VisionReactive_OnScreen>::GetCachedFeatureEnabledState(
+        wil::details *a1,
+        signed __int32 *a2)
+{
+  signed __int32 v2; // eax
+  int v5; // ebp
+  __int64 (__fastcall *v6)(__int64, __int64, int *); // rax
+  int v7; // edx
+  unsigned int v8; // edi
+  int v9; // eax
+  int v10; // edi
+  signed __int32 v11; // eax
+  bool v12; // zf
+  signed __int32 v13; // r9d
+  signed __int32 v14; // edx
+  int v15; // r8d
+  int v17; // [rsp+30h] [rbp+8h] BYREF
+
+  v2 = *(_DWORD *)a1;
+  *a2 = *(_DWORD *)a1;
+  if ( (v2 & 6) != 6 )
+  {
+    v5 = wil::details::EnsureSubscribedToFeatureConfigurationChanges(a1);
+    v6 = (__int64 (__fastcall *)(__int64, __int64, int *))g_wil_details_internalGetFeatureEnabledState;
+    if ( g_wil_details_internalGetFeatureEnabledState
+      || (v6 = (__int64 (__fastcall *)(__int64, __int64, int *))g_wil_details_apiGetFeatureEnabledState) != 0LL )
+    {
+      v7 = v6(10980073LL, 1LL, &v17);
+    }
+    else
+    {
+      v7 = 0;
+    }
+    v8 = 8 * (v7 & 0x80 | (4 * (v7 & 0x40 | (4 * (v7 & 3)))));
+    if ( (v7 & 0xFFFFFF3F) != 0 )
+    {
+      v9 = 0;
+      if ( (v7 & 0xFFFFFF3F) == 2 )
+        v9 = 64;
+      v8 |= v9;
+    }
+    v10 = (v8 >> 6) & 1 | v8;
+    v11 = *a2;
+    do
+    {
+      v12 = v17 == 0;
+      v13 = v11;
+      *a2 = v11;
+      v14 = v11;
+      if ( !v12 && (v11 & 2) == 0 )
+      {
+        v14 = v11 ^ ((unsigned __int16)v10 ^ (unsigned __int16)v11) & 0x9C1 | 2;
+        *a2 = v14;
+      }
+      v15 = v11 & 4;
+      if ( (v11 & 4) == 0 )
+      {
+        v14 = ((unsigned __int16)v10 ^ (unsigned __int16)v14) & 0x400 ^ v14 | 4;
+        *a2 = v14;
+      }
+      v11 = _InterlockedCompareExchange((volatile signed __int32 *)a1, v14, v11);
+    }
+    while ( v13 != v11 );
+    if ( !v15 )
+      wil::details::SubscribeFeatureStateCacheToConfigurationChanges((volatile signed __int32 *)a1, 1, v5);
+    if ( (*(_BYTE *)a2 & 2) == 0 )
+      *a2 ^= ((unsigned __int16)v10 ^ (unsigned __int16)*a2) & 0x9C1;
+  }
+  return a2;
+}

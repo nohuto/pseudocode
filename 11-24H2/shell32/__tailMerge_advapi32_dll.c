@@ -1,0 +1,28 @@
+/*
+ * XREFs of __tailMerge_advapi32_dll @ 0x18023C199
+ * Callers:
+ *     __imp_load_CreateProcessWithLogonW @ 0x18023C218 (__imp_load_CreateProcessWithLogonW.c)
+ *     __imp_load_DuplicateEncryptionInfoFile @ 0x18023C22A (__imp_load_DuplicateEncryptionInfoFile.c)
+ *     __imp_load_EncryptedFileKeyInfo @ 0x18023C23C (__imp_load_EncryptedFileKeyInfo.c)
+ *     __imp_load_FreeEncryptedFileKeyInfo @ 0x18023C24E (__imp_load_FreeEncryptedFileKeyInfo.c)
+ *     __imp_load_CommandLineFromMsiDescriptor @ 0x18023C260 (__imp_load_CommandLineFromMsiDescriptor.c)
+ *     __imp_load_OperationEnd @ 0x18023C272 (__imp_load_OperationEnd.c)
+ *     __imp_load_OperationStart @ 0x18023C284 (__imp_load_OperationStart.c)
+ *     __imp_load_EncryptFileW @ 0x18023C296 (__imp_load_EncryptFileW.c)
+ *     __imp_load_DecryptFileW @ 0x18023C2A8 (__imp_load_DecryptFileW.c)
+ *     __imp_load_GetUserNameW @ 0x18023C2BA (__imp_load_GetUserNameW.c)
+ *     __imp_load_TreeSetNamedSecurityInfoW @ 0x18023C2CC (__imp_load_TreeSetNamedSecurityInfoW.c)
+ * Callees:
+ *     __delayLoadHelper2 @ 0x18012E5B0 (__delayLoadHelper2.c)
+ */
+
+__int64 __fastcall _tailMerge_advapi32_dll(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+{
+  __int64 v4; // rax
+  __int64 (__fastcall *Helper2)(__int64, __int64, __int64, __int64); // rax
+
+  Helper2 = (__int64 (__fastcall *)(__int64, __int64, __int64, __int64))_delayLoadHelper2(
+                                                                          (__int64)&_DELAY_IMPORT_DESCRIPTOR_advapi32_dll,
+                                                                          v4);
+  return Helper2(a1, a2, a3, a4);
+}

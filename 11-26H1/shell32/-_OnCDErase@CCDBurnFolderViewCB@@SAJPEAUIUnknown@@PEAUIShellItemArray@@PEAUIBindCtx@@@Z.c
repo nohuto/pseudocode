@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?_OnCDErase@CCDBurnFolderViewCB@@SAJPEAUIUnknown@@PEAUIShellItemArray@@PEAUIBindCtx@@@Z @ 0x18041DD60
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?SHInvokeCommandOnPidl@@YAJPEAUHWND__@@PEAUIUnknown@@PEBU_ITEMIDLIST_ABSOLUTE@@IPEBD@Z @ 0x1802C56E4 (-SHInvokeCommandOnPidl@@YAJPEAUHWND__@@PEAUIUnknown@@PEBU_ITEMIDLIST_ABSOLUTE@@IPEBD@Z.c)
+ *     ?GetIDListRoot@CCDBurnFolder@@QEAAPEBU_ITEMIDLIST_ABSOLUTE@@XZ @ 0x18041CFF4 (-GetIDListRoot@CCDBurnFolder@@QEAAPEBU_ITEMIDLIST_ABSOLUTE@@XZ.c)
+ */
+
+__int64 __fastcall CCDBurnFolderViewCB::_OnCDErase(
+        struct IUnknown *a1,
+        struct IShellItemArray *a2,
+        struct IBindCtx *a3)
+{
+  const ITEMIDLIST *IDListRoot; // rax
+  __int64 v5; // r9
+
+  IDListRoot = (const ITEMIDLIST *)CCDBurnFolder::GetIDListRoot((CCDBurnFolder *)a1[12].lpVtbl);
+  return SHInvokeCommandOnPidl((HWND)a1[8].lpVtbl, (DWORD)a1[6].lpVtbl, IDListRoot, v5, "erase");
+}

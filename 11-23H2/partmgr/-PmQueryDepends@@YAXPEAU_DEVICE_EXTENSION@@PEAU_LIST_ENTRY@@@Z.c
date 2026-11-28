@@ -1,7 +1,7 @@
 /*
- * XREFs of ?PmQueryDepends@@YAXPEAU_DEVICE_EXTENSION@@PEAU_LIST_ENTRY@@@Z @ 0x1C0004470
+ * XREFs of ?PmQueryDepends@@YAXPEAU_DEVICE_EXTENSION@@PEAU_LIST_ENTRY@@@Z @ 0x1C00044C0
  * Callers:
- *     ?PmNotificationWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z @ 0x1C0001F80 (-PmNotificationWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z.c)
+ *     ?PmNotificationWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z @ 0x1C0001FB0 (-PmNotificationWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z.c)
  * Callees:
  *     <none>
  */
@@ -10,17 +10,17 @@ void __fastcall PmQueryDepends(struct _DEVICE_EXTENSION *a1, struct _LIST_ENTRY 
 {
   int v2; // r14d
   int v3; // r8d
-  int Status; // r12d
+  int v4; // r12d
   struct _LIST_ENTRY *v5; // rdi
   int v7; // ecx
   _DWORD *Pool2; // rsi
   struct _LIST_ENTRY *Flink; // r14
   __int64 v10; // r15
-  IRP *v11; // rcx
+  _IRP *v11; // rcx
   __int64 v12; // rax
-  IRP *v13; // rbx
-  struct _DEVICE_OBJECT *Blink; // rcx
-  struct _IO_STACK_LOCATION *CurrentStackLocation; // rax
+  __int64 v13; // rbx
+  _DEVICE_OBJECT *Blink; // rcx
+  __int64 v15; // rax
   _DWORD *v16; // rcx
   KIRQL v17; // al
   char *v18; // rdx
@@ -59,7 +59,7 @@ void __fastcall PmQueryDepends(struct _DEVICE_EXTENSION *a1, struct _LIST_ENTRY 
   v3 = 0;
   v43 = 0LL;
   v42 = 0LL;
-  Status = 0;
+  v4 = 0;
   v5 = a2;
   while ( 1 )
   {
@@ -80,24 +80,24 @@ void __fastcall PmQueryDepends(struct _DEVICE_EXTENSION *a1, struct _LIST_ENTRY 
     {
       if ( Flink[-1].Blink )
       {
-        v11 = (IRP *)*((_QWORD *)a1 + 107);
+        v11 = (_IRP *)*((_QWORD *)a1 + 107);
         *(_QWORD *)&v42 = Flink[-7].Flink;
         *((_QWORD *)&v42 + 1) = *((_QWORD *)a1 + 3);
         IoReuseIrp(v11, -1073741637);
         v12 = *((_QWORD *)a1 + 107);
         --*(_BYTE *)(v12 + 67);
         *(_QWORD *)(v12 + 184) -= 72LL;
-        v13 = (IRP *)*((_QWORD *)a1 + 107);
-        Blink = (struct _DEVICE_OBJECT *)Flink[-1].Blink[2].Blink;
-        CurrentStackLocation = v13->Tail.Overlay.CurrentStackLocation;
-        CurrentStackLocation->MajorFunction = 15;
-        v13->AssociatedIrp.MasterIrp = (struct _IRP *)&v42;
-        CurrentStackLocation->Parameters.Read.Length = 8;
-        CurrentStackLocation->Parameters.Create.Options = 24;
-        CurrentStackLocation->Parameters.Read.ByteOffset.LowPart = 7733260;
-        IoForwardIrpSynchronously(Blink, v13);
-        Status = v13->IoStatus.Status;
-        if ( Status < 0 )
+        v13 = *((_QWORD *)a1 + 107);
+        Blink = (_DEVICE_OBJECT *)Flink[-1].Blink[2].Blink;
+        v15 = *(_QWORD *)(v13 + 184);
+        *(_BYTE *)v15 = 15;
+        *(_QWORD *)(v13 + 24) = &v42;
+        *(_DWORD *)(v15 + 8) = 8;
+        *(_DWORD *)(v15 + 16) = 24;
+        *(_DWORD *)(v15 + 24) = 7733260;
+        IoForwardIrpSynchronously(Blink, (PIRP)v13);
+        v4 = *(_DWORD *)(v13 + 48);
+        if ( v4 < 0 )
           break;
         v16 = (_DWORD *)v42;
         *(_QWORD *)&Pool2[2 * v10 + 2] = v42;
@@ -111,7 +111,7 @@ void __fastcall PmQueryDepends(struct _DEVICE_EXTENSION *a1, struct _LIST_ENTRY 
   }
   else
   {
-    Status = -1073741670;
+    v4 = -1073741670;
   }
   v17 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)a1 + 14);
   v18 = (char *)a1 + 672;
@@ -152,13 +152,13 @@ LABEL_60:
     v25 = (_DWORD *)*(v22 - 14);
     if ( v25 )
       v24 = v2 + *v25;
-    if ( Status < 0 )
+    if ( v4 < 0 )
       goto LABEL_52;
     v26 = (_DWORD *)ExAllocatePool2(258LL, 8 * v24 + 8LL, 1381133648LL);
     v27 = v26;
     if ( !v26 )
     {
-      Status = -1073741670;
+      v4 = -1073741670;
 LABEL_52:
       if ( v25 )
       {
@@ -236,7 +236,7 @@ LABEL_31:
     *(v22 - 14) = (__int64)v27;
 LABEL_37:
     v2 = v44;
-    *((_DWORD *)v22 - 30) = Status;
+    *((_DWORD *)v22 - 30) = v4;
   }
   if ( Pool2 )
   {

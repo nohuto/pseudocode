@@ -1,0 +1,95 @@
+/*
+ * XREFs of ?GetAppContainerSid@SidHelper@Common@@SAJPEAXPEAW4_APPCONTAINER_SID_TYPE@@K0@Z @ 0x1800245B0
+ * Callers:
+ *     _lambda_3cba297c5577590c6e7ef85b41f5b6a9_::operator() @ 0x18008EFE8 (_lambda_3cba297c5577590c6e7ef85b41f5b6a9_--operator().c)
+ * Callees:
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18000AFBC (-_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?GetEffectiveToken@ImpersonationContext@Common@@SAJPEAPEAX@Z @ 0x1800246DC (-GetEffectiveToken@ImpersonationContext@Common@@SAJPEAPEAX@Z.c)
+ *     CloseHandle @ 0x18002DCC0 (CloseHandle.c)
+ *     __security_check_cookie @ 0x1800899E0 (__security_check_cookie.c)
+ *     ?Return_NtStatus@in1diag3@details@wil@@YAJPEAXIPEBDJ@Z @ 0x1800DACC4 (-Return_NtStatus@in1diag3@details@wil@@YAJPEAXIPEBDJ@Z.c)
+ */
+
+__int64 __fastcall Common::SidHelper::GetAppContainerSid(
+        void *a1,
+        enum _APPCONTAINER_SID_TYPE *a2,
+        __int64 a3,
+        void *a4)
+{
+  int EffectiveToken; // eax
+  unsigned int v7; // ebx
+  HANDLE v8; // rbx
+  NTSTATUS v9; // eax
+  __int64 v11; // rdx
+  int ReturnLength; // [rsp+20h] [rbp-49h]
+  int TokenInformation; // [rsp+30h] [rbp-39h] BYREF
+  ULONG v14; // [rsp+34h] [rbp-35h] BYREF
+  _APPCONTAINER_SID_TYPE AppContainerSidType; // [rsp+38h] [rbp-31h] BYREF
+  HANDLE TokenHandle; // [rsp+40h] [rbp-29h] BYREF
+  PSID AppContainerSid[10]; // [rsp+50h] [rbp-19h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+5Fh]
+
+  TokenHandle = 0LL;
+  EffectiveToken = Common::ImpersonationContext::GetEffectiveToken(&TokenHandle);
+  v7 = EffectiveToken;
+  if ( EffectiveToken < 0 )
+  {
+    wil::details::in1diag3::_Log_Hr(
+      retaddr,
+      (void *)0x74,
+      (__int64)"onecore\\base\\appmodel\\common\\sidhelper.cpp",
+      (const char *)(unsigned int)EffectiveToken);
+  }
+  else
+  {
+    v8 = TokenHandle;
+    v9 = NtQueryInformationToken(TokenHandle, TokenIsAppContainer, &TokenInformation, 4u, &v14);
+    if ( v9 < 0 )
+    {
+      v11 = 125LL;
+    }
+    else
+    {
+      if ( !TokenInformation )
+      {
+        *a2 = NotAppContainerSidType;
+        goto LABEL_8;
+      }
+      v9 = NtQueryInformationToken(v8, TokenAppContainerSid, AppContainerSid, 0x4Cu, &v14);
+      if ( v9 < 0 )
+      {
+        v11 = 134LL;
+      }
+      else
+      {
+        v9 = RtlGetAppContainerSidType(AppContainerSid[0], &AppContainerSidType);
+        if ( v9 < 0 )
+        {
+          v11 = 139LL;
+        }
+        else
+        {
+          v9 = RtlCopySid(0x44u, a4, AppContainerSid[0]);
+          if ( v9 >= 0 )
+          {
+            *a2 = AppContainerSidType;
+LABEL_8:
+            v7 = 0;
+            goto LABEL_9;
+          }
+          v11 = 147LL;
+        }
+      }
+    }
+    v7 = wil::details::in1diag3::Return_NtStatus(
+           retaddr,
+           (void *)v11,
+           (unsigned int)"onecore\\base\\appmodel\\common\\sidhelper.cpp",
+           (const char *)(unsigned int)v9,
+           ReturnLength);
+  }
+LABEL_9:
+  if ( (char *)TokenHandle - 1 <= (char *)0xFFFFFFFFFFFFFFFDLL )
+    CloseHandle(TokenHandle);
+  return v7;
+}

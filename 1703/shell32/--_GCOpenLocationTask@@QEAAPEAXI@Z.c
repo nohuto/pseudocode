@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??_GCOpenLocationTask@@QEAAPEAXI@Z @ 0x180459CCC
+ * Callers:
+ *     ?_OnInvokeCommand@COpenSearchContextMenu@@MEAAJIPEAU_CMINVOKECOMMANDINFO@@@Z @ 0x180459E90 (-_OnInvokeCommand@COpenSearchContextMenu@@MEAAJIPEAU_CMINVOKECOMMANDINFO@@@Z.c)
+ *     ?s_OpenLocation@COpenLocationTask@@SAKPEAX@Z @ 0x18045A1C0 (-s_OpenLocation@COpenLocationTask@@SAKPEAX@Z.c)
+ * Callees:
+ *     ??3CZeroInitNew@@SAXPEAX@Z @ 0x18007DE70 (--3CZeroInitNew@@SAXPEAX@Z.c)
+ */
+
+COpenLocationTask *__fastcall COpenLocationTask::`scalar deleting destructor'(COpenLocationTask *this)
+{
+  void *v2; // rcx
+
+  v2 = (void *)*((_QWORD *)this + 2);
+  *((_QWORD *)this + 2) = 0LL;
+  CoTaskMemFree(v2);
+  CZeroInitNew::operator delete(this);
+  return this;
+}

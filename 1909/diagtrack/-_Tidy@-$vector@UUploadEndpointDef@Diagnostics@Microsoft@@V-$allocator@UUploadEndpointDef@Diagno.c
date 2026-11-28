@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?_Tidy@?$vector@UUploadEndpointDef@Diagnostics@Microsoft@@V?$allocator@UUploadEndpointDef@Diagnostics@Microsoft@@@std@@@std@@AEAAXXZ @ 0x1800B0FB0
+ * Callers:
+ *     ??1ParseSettingsState@SettingsManager@Diagnostics@Microsoft@@QEAA@XZ @ 0x1800A0FF4 (--1ParseSettingsState@SettingsManager@Diagnostics@Microsoft@@QEAA@XZ.c)
+ * Callees:
+ *     ??$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z @ 0x180004FF8 (--$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z.c)
+ *     ?_Tidy_deallocate@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEAAXXZ @ 0x18003F4EC (-_Tidy_deallocate@-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@QEAAXXZ.c)
+ */
+
+void __fastcall std::vector<Microsoft::Diagnostics::UploadEndpointDef>::_Tidy(char **a1)
+{
+  char *v1; // rbx
+  char *v3; // rsi
+
+  v1 = *a1;
+  if ( *a1 )
+  {
+    v3 = a1[1];
+    if ( v1 != v3 )
+    {
+      do
+      {
+        std::wstring::_Tidy_deallocate((__int64)(v1 + 80));
+        std::wstring::_Tidy_deallocate((__int64)(v1 + 32));
+        std::wstring::_Tidy_deallocate((__int64)v1);
+        v1 += 112;
+      }
+      while ( v1 != v3 );
+      v1 = *a1;
+    }
+    std::_Deallocate<16,0>(v1, 112 * ((a1[2] - v1) / 112));
+    *a1 = 0LL;
+    a1[1] = 0LL;
+    a1[2] = 0LL;
+  }
+}

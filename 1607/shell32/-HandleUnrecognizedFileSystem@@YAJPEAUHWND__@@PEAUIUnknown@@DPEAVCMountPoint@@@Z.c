@@ -1,0 +1,122 @@
+/*
+ * XREFs of ?HandleUnrecognizedFileSystem@@YAJPEAUHWND__@@PEAUIUnknown@@DPEAVCMountPoint@@@Z @ 0x1802A6818
+ * Callers:
+ *     SHELL32_HandleUnrecognizedFileSystem @ 0x18030C960 (SHELL32_HandleUnrecognizedFileSystem.c)
+ *     ?OnMediaArrival@CMountPoint@@SAXPEBG@Z @ 0x180461940 (-OnMediaArrival@CMountPoint@@SAXPEBG@Z.c)
+ *     ?_MountPointAdded@CMountPoint@@CAJPEBG0@Z @ 0x180462298 (-_MountPointAdded@CMountPoint@@CAJPEBG0@Z.c)
+ * Callees:
+ *     ?Release@CMountPoint@@QEAAKXZ @ 0x1800AD268 (-Release@CMountPoint@@QEAAKXZ.c)
+ *     ?IsDriveLetter@CMountPoint@@SAHPEBG@Z @ 0x1800AD9CC (-IsDriveLetter@CMountPoint@@SAHPEBG@Z.c)
+ *     ?StringCchCopyW@@YAJPEAG_KPEBG@Z @ 0x1800D7800 (-StringCchCopyW@@YAJPEAG_KPEBG@Z.c)
+ *     ?StringCchPrintfW@@YAJPEAG_KPEBGZZ @ 0x1800F2B10 (-StringCchPrintfW@@YAJPEAG_KPEBGZZ.c)
+ *     ?GetLocalMountPoint@CMountPoint@@QEAAJPEAPEAVCMtPtLocal@@@Z @ 0x18012D91C (-GetLocalMountPoint@CMountPoint@@QEAAJPEAPEAVCMtPtLocal@@@Z.c)
+ *     __security_check_cookie @ 0x1801A33D0 (__security_check_cookie.c)
+ *     memset_0 @ 0x1801B2126 (memset_0.c)
+ *     WPP_SF_S @ 0x18027AEF0 (WPP_SF_S.c)
+ *     GoModal @ 0x1802A1DC8 (GoModal.c)
+ *     ?_GetIsLocalUnsupportedFileSystem@@YAJPEAVCMountPoint@@PEAHPEAGK@Z @ 0x1802A9420 (-_GetIsLocalUnsupportedFileSystem@@YAJPEAVCMountPoint@@PEAHPEAGK@Z.c)
+ *     SHFormatDrive @ 0x1802AA690 (SHFormatDrive.c)
+ *     ?IsBitLockerLocked@CMtPtLocal@@QEAAHXZ @ 0x18037AEDC (-IsBitLockerLocked@CMtPtLocal@@QEAAHXZ.c)
+ *     ?ShowPrepareDiscDialog@CUdfFormatter@@SA?AW4DialogResult@CPrepareDiscDialog@@PEAUHWND__@@HH@Z @ 0x180436AFC (-ShowPrepareDiscDialog@CUdfFormatter@@SA-AW4DialogResult@CPrepareDiscDialog@@PEAUHWND__@@HH@Z.c)
+ *     TaskDialogIndirect @ 0x180531178 (TaskDialogIndirect.c)
+ */
+
+__int64 __fastcall HandleUnrecognizedFileSystem(HWND hwnd, struct IUnknown *a2, char a3, struct CMountPoint *a4)
+{
+  int IsLocalUnsupportedFileSystem; // r14d
+  unsigned int v9; // r9d
+  int IsBitLockerLocked; // ebx
+  CMountPoint *v11; // rcx
+  unsigned int v12; // ebx
+  bool v13; // zf
+  BOOL v14; // ebx
+  TASKDIALOGCONFIG pTaskConfig; // [rsp+40h] [rbp-C0h] BYREF
+  int pnButton; // [rsp+E0h] [rbp-20h] BYREF
+  WCHAR pszRoot[4]; // [rsp+E8h] [rbp-18h] BYREF
+  unsigned __int16 v19[16]; // [rsp+F0h] [rbp-10h] BYREF
+  WCHAR Buffer[256]; // [rsp+110h] [rbp+10h] BYREF
+  unsigned __int16 v21[256]; // [rsp+310h] [rbp+210h] BYREF
+  WCHAR RootPathName[264]; // [rsp+510h] [rbp+410h] BYREF
+
+  IsLocalUnsupportedFileSystem = 1;
+  if ( (int)CMountPoint::GetLocalMountPoint(a4, (struct CMtPtLocal **)pszRoot) < 0
+    || (IsBitLockerLocked = CMtPtLocal::IsBitLockerLocked(*(CMtPtLocal **)pszRoot),
+        CMountPoint::Release(v11),
+        !IsBitLockerLocked) )
+  {
+    IsLocalUnsupportedFileSystem = _GetIsLocalUnsupportedFileSystem(a4, &pnButton, v19, v9);
+    if ( IsLocalUnsupportedFileSystem >= 0 )
+    {
+      if ( (unsigned int)(a3 - 65) > 0x19 )
+        a3 -= 32;
+      v12 = a3 - 65;
+      PathBuildRootW(pszRoot, v12);
+      pszRoot[1] = 0;
+      if ( pnButton )
+      {
+        if ( WPP_GLOBAL_Control != (CDefView *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+          WPP_SF_S(
+            *((_QWORD *)WPP_GLOBAL_Control + 2),
+            0xAu,
+            (__int64)&WPP_933e4a4c411d3a2c711583eff8069b4a_Traceguids,
+            v19);
+        ShellMessageBoxW(g_hinst, hwnd, (LPCWSTR)0x704C, (LPCWSTR)0x107B, 0x40u, v19, pszRoot);
+      }
+      else if ( (int)StringCchCopyW((char *)RootPathName, 260LL, (char *)a4 + 52) >= 0
+             && CMountPoint::IsDriveLetter(RootPathName)
+             && !GetVolumeInformationW(RootPathName, 0LL, 0, 0LL, 0LL, 0LL, 0LL, 0)
+             && GetLastError() == 1005 )
+      {
+        GoModal((__int64)hwnd, (__int64)a2, 1);
+        LoadStringW(g_hinst, 0x1001u, Buffer, 256);
+        StringCchPrintfW(v21, 256LL, Buffer, (unsigned int)a3);
+        memset_0(&pTaskConfig.hwndParent, 0, 0x9CuLL);
+        pTaskConfig.hInstance = g_hinst;
+        pTaskConfig.cbSize = 160;
+        pTaskConfig.pszMainInstruction = v21;
+        pTaskConfig.hwndParent = hwnd;
+        pTaskConfig.pButtons = (const TASKDIALOG_BUTTON *)&unk_18063E8B8;
+        pTaskConfig.pszWindowTitle = (PCWSTR)4125;
+        pTaskConfig.pszContent = (PCWSTR)4124;
+        pTaskConfig.cButtons = 1;
+        pTaskConfig.dwCommonButtons = 8;
+        pTaskConfig.nDefaultButton = 6;
+        TaskDialogIndirect(&pTaskConfig, &pnButton, 0LL, 0LL);
+        GoModal((__int64)hwnd, (__int64)a2, 0);
+        if ( pnButton == 6 )
+        {
+          GoModal((__int64)hwnd, (__int64)a2, 1);
+          if ( DriveType(v12) == 5 )
+            v13 = (unsigned int)CUdfFormatter::ShowPrepareDiscDialog(hwnd, v12, 0LL) == 0;
+          else
+            v13 = ((SHFormatDrive(hwnd, v12, 0xFFFFu, 0) + 3) & 0xFFFFFFFD) == 0;
+          v14 = v13;
+          GoModal((__int64)hwnd, (__int64)a2, 0);
+          if ( v14 )
+          {
+            GoModal((__int64)hwnd, (__int64)a2, 1);
+            LoadStringW(g_hinst, 0x100Au, Buffer, 256);
+            StringCchPrintfW(v21, 256LL, Buffer, pszRoot);
+            memset_0(&pTaskConfig, 0, sizeof(pTaskConfig));
+            pTaskConfig.hInstance = g_hinst;
+            pTaskConfig.cbSize = 160;
+            pTaskConfig.pszMainInstruction = v21;
+            pTaskConfig.hwndParent = hwnd;
+            pTaskConfig.pszWindowTitle = (PCWSTR)4219;
+            pTaskConfig.pszContent = (PCWSTR)4107;
+            pTaskConfig.dwCommonButtons = 32;
+            pTaskConfig.nDefaultButton = 8;
+            TaskDialogIndirect(&pTaskConfig, 0LL, 0LL, 0LL);
+            GoModal((__int64)hwnd, (__int64)a2, 0);
+            return (unsigned int)-2147467259;
+          }
+          else
+          {
+            return 0;
+          }
+        }
+      }
+    }
+  }
+  return (unsigned int)IsLocalUnsupportedFileSystem;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of ??_ECActionExecutionBroker@@WEA@EAAPEAXI@Z @ 0x1801D9110
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void *__fastcall CActionExecutionBroker::`vector deleting destructor'(__int64 a1, unsigned int a2)
+{
+  return CActionExecutionBroker::`vector deleting destructor'((CActionExecutionBroker *)(a1 - 64), a2);
+}

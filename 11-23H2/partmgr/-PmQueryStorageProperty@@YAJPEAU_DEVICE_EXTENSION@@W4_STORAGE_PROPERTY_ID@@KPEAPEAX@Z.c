@@ -1,10 +1,10 @@
 /*
- * XREFs of ?PmQueryStorageProperty@@YAJPEAU_DEVICE_EXTENSION@@W4_STORAGE_PROPERTY_ID@@KPEAPEAX@Z @ 0x1C00211F0
+ * XREFs of ?PmQueryStorageProperty@@YAJPEAU_DEVICE_EXTENSION@@W4_STORAGE_PROPERTY_ID@@KPEAPEAX@Z @ 0x1C00226A4
  * Callers:
- *     ?PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z @ 0x1C0008570 (-PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z.c)
+ *     ?PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z @ 0x1C00085C0 (-PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z.c)
  * Callees:
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
- *     PmSendDeviceControl @ 0x1C0021354 (PmSendDeviceControl.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
+ *     PmSendDeviceControl @ 0x1C0022804 (PmSendDeviceControl.c)
  */
 
 __int64 __fastcall PmQueryStorageProperty(PDEVICE_OBJECT *a1, enum _STORAGE_PROPERTY_ID a2, ULONG a3, void **a4)
@@ -12,7 +12,7 @@ __int64 __fastcall PmQueryStorageProperty(PDEVICE_OBJECT *a1, enum _STORAGE_PROP
   int v8; // esi
   _DWORD *Pool2; // rax
   _DWORD *v10; // rbx
-  struct _DEVICE_OBJECT *v11; // rcx
+  _DEVICE_OBJECT *v11; // rcx
   __int64 v13; // [rsp+40h] [rbp-58h] BYREF
   enum _STORAGE_PROPERTY_ID InputBuffer; // [rsp+48h] [rbp-50h] BYREF
   int v15; // [rsp+4Ch] [rbp-4Ch]

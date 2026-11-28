@@ -1,0 +1,36 @@
+/*
+ * XREFs of std::_Func_impl_no_alloc__lambda_286aa835ffd68e978bd7f3bd26bca508__std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t_____::_Do_call @ 0x1802A8850
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?unconditional_release_ref@?$com_ptr@Utype@?$abi@UIUnknown@Foundation@Windows@winrt@@X@impl@winrt@@@winrt@@AEAAXXZ @ 0x18011AC30 (-unconditional_release_ref@-$com_ptr@Utype@-$abi@UIUnknown@Foundation@Windows@winrt@@X@impl@winr.c)
+ *     ?check_hresult@winrt@@YAXUhresult@1@@Z @ 0x18011AE2C (-check_hresult@winrt@@YAXUhresult@1@@Z.c)
+ *     ?GetDisplayNameLocalized@?$consume_Windows_Internal_StateRepository_IApplicationResourceResolver@UIApplicationResourceResolver@StateRepository@Internal@Windows@winrt@@@impl@winrt@@QEBA?AUhstring@3@XZ @ 0x18011B444 (-GetDisplayNameLocalized@-$consume_Windows_Internal_StateRepository_IApplicationResourceResolver.c)
+ *     ?VersionToString@GetAppxPackageActionDef@Diagnostics@Microsoft@@AEBA?AV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@AEBUPackageVersion@ApplicationModel@Windows@winrt@@@Z @ 0x1802A81F4 (-VersionToString@GetAppxPackageActionDef@Diagnostics@Microsoft@@AEBA-AV-$basic_string@_WU-$char_.c)
+ *     _guard_dispatch_icall_nop @ 0x1802B4510 (_guard_dispatch_icall_nop.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall std::_Func_impl_no_alloc__lambda_286aa835ffd68e978bd7f3bd26bca508__std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t_____::_Do_call(
+        __int64 a1,
+        __int64 a2)
+{
+  _QWORD *DisplayNameLocalized; // rax
+  int v4; // eax
+  __int64 v5; // rcx
+  unsigned __int16 v7; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v8; // [rsp+38h] [rbp+10h] BYREF
+
+  v8 = a2;
+  DisplayNameLocalized = winrt::impl::consume_Windows_Internal_StateRepository_IApplicationResourceResolver<winrt::Windows::Internal::StateRepository::IApplicationResourceResolver>::GetDisplayNameLocalized(
+                           *(__int64 **)(a1 + 16),
+                           &v8);
+  v4 = (*(__int64 (__fastcall **)(_QWORD, unsigned __int16 *))(*(_QWORD *)*DisplayNameLocalized + 56LL))(
+         *DisplayNameLocalized,
+         &v7);
+  winrt::check_hresult(v4);
+  Microsoft::Diagnostics::GetAppxPackageActionDef::VersionToString(v5, a2, &v7);
+  if ( v8 )
+    winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref(&v8);
+  return a2;
+}

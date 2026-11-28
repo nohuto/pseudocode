@@ -1,0 +1,6 @@
+[EXCEPTION] ?AddEvent@CAsimovEventBuffer@Diagnostics@Microsoft@@QEAA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4TriggerPersistence@@@Z @ 0x18003ED94: Hex-Rays returned no pseudocode for 0x18003ED94
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x18003ED94'), <traceback object at 0x000002B341805B80>)
+
+[EXCEPTION] ?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@PEBD_K@Z @ 0x18003EE34: Hex-Rays returned no pseudocode for 0x18003EE34
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x18003EE34'), <traceback object at 0x000002B337BFDB80>)
+

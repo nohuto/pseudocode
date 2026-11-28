@@ -1,0 +1,71 @@
+/*
+ * XREFs of FlpEdgeTraversalCalloutNotify @ 0x1C0082020
+ * Callers:
+ *     <none>
+ * Callees:
+ *     FlpEtFindFilterRecordUnderLock @ 0x1C0078394 (FlpEtFindFilterRecordUnderLock.c)
+ *     FlpEtDeleteEtFilter @ 0x1C0082134 (FlpEtDeleteEtFilter.c)
+ *     FlpEtCreateFilterRecordUnderLock @ 0x1C00821B4 (FlpEtCreateFilterRecordUnderLock.c)
+ */
+
+__int64 __fastcall FlpEdgeTraversalCalloutNotify(int a1, __int64 a2, unsigned __int64 *a3)
+{
+  unsigned int v5; // ebx
+  __int64 v6; // rcx
+  KIRQL v7; // di
+  KSPIN_LOCK *v8; // rax
+  PKSPIN_LOCK v9; // rcx
+  KSPIN_LOCK *v10; // rsi
+  KSPIN_LOCK v11; // rax
+  KSPIN_LOCK *v12; // rdx
+  __int64 v13; // rcx
+  KIRQL v14; // dl
+  KSPIN_LOCK *FilterRecordUnderLock; // rax
+
+  v5 = 0;
+  v7 = KeAcquireSpinLockRaiseToDpc(TeredoFilterSet);
+  if ( !a1 )
+  {
+    if ( !FlpEtFindFilterRecordUnderLock(v6, *a3) && !FlpEtCreateFilterRecordUnderLock(v13, *a3) )
+      v5 = 8;
+LABEL_11:
+    v9 = TeredoFilterSet;
+    goto LABEL_12;
+  }
+  if ( a1 == 2 )
+  {
+    FilterRecordUnderLock = FlpEtFindFilterRecordUnderLock(v6, *a3);
+    v9 = TeredoFilterSet;
+    v14 = v7;
+    if ( FilterRecordUnderLock )
+    {
+      KeReleaseSpinLock(TeredoFilterSet, v7);
+      FwpsForceReclassifyLayer0(38LL);
+      FwpsForceReclassifyLayer0(42LL);
+      return v5;
+    }
+    goto LABEL_13;
+  }
+  if ( a1 != 1 )
+    goto LABEL_11;
+  v8 = FlpEtFindFilterRecordUnderLock(v6, *a3);
+  v9 = TeredoFilterSet;
+  v10 = v8;
+  if ( !v8 )
+  {
+LABEL_12:
+    v14 = v7;
+LABEL_13:
+    KeReleaseSpinLock(v9, v14);
+    return v5;
+  }
+  v11 = *v8;
+  if ( *(KSPIN_LOCK **)(v11 + 8) != v10 || (v12 = (KSPIN_LOCK *)v10[1], (KSPIN_LOCK *)*v12 != v10) )
+    __fastfail(3u);
+  *v12 = v11;
+  *(_QWORD *)(v11 + 8) = v12;
+  --*((_DWORD *)v9 + 2);
+  KeReleaseSpinLock(v9, v7);
+  FlpEtDeleteEtFilter(v10);
+  return v5;
+}

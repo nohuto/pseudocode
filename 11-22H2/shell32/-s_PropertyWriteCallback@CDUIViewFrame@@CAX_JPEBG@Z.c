@@ -1,0 +1,15 @@
+/*
+ * XREFs of ?s_PropertyWriteCallback@CDUIViewFrame@@CAX_JPEBG@Z @ 0x1800081B0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CDUIViewFrame::s_PropertyWriteCallback(__int64 a1, const unsigned __int16 *a2)
+{
+  DUI_WalkIUnknownElements(
+    *(struct DirectUI::Element **)(a1 + 128),
+    (void (*)(struct IUnknown *, __int64))DUI_SendNotificationToUnknown,
+    (__int64)a2);
+}

@@ -1,9 +1,9 @@
 /*
- * XREFs of ??_ESC_DRIVE@@UEAAPEAXI@Z @ 0x1C0010EC0
+ * XREFs of ??_ESC_DRIVE@@UEAAPEAXI@Z @ 0x1C0011A50
  * Callers:
  *     <none>
  * Callees:
- *     ??1SC_DRIVE@@UEAA@XZ @ 0x1C0006FDC (--1SC_DRIVE@@UEAA@XZ.c)
+ *     ??1SC_DRIVE@@UEAA@XZ @ 0x1C000702C (--1SC_DRIVE@@UEAA@XZ.c)
  */
 
 SC_DRIVE *__fastcall SC_DRIVE::`vector deleting destructor'(SC_DRIVE *P, char a2)

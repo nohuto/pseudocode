@@ -1,0 +1,93 @@
+/*
+ * XREFs of ??0WiFiRandomizationDescription@DataModel@SystemSettings@@QEAA@XZ @ 0x18008A298
+ * Callers:
+ *     ??$Make@VWiFiRandomizationDescription@DataModel@SystemSettings@@@Details@WRL@Microsoft@@YA?AV?$ComPtr@VWiFiRandomizationDescription@DataModel@SystemSettings@@@12@XZ @ 0x180088488 (--$Make@VWiFiRandomizationDescription@DataModel@SystemSettings@@@Details@WRL@Microsoft@@YA-AV-$C.c)
+ * Callees:
+ *     ??1?$AutoTlsPtr@UTracingContext@TracingInternal@@@TracingInternal@@QEAA@XZ @ 0x180005840 (--1-$AutoTlsPtr@UTracingContext@TracingInternal@@@TracingInternal@@QEAA@XZ.c)
+ *     WPP_SF_sq @ 0x1800281EC (WPP_SF_sq.c)
+ *     ??0CDisplayStringSetting@DataModel@SystemSettings@@QEAA@XZ @ 0x180033FA0 (--0CDisplayStringSetting@DataModel@SystemSettings@@QEAA@XZ.c)
+ *     ?IsUseWlanStrKeyOn@DataModel@SystemSettings@@YAJPEA_N@Z @ 0x18009507C (-IsUseWlanStrKeyOn@DataModel@SystemSettings@@YAJPEA_N@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=3
+SystemSettings::DataModel::WiFiRandomizationDescription *__fastcall SystemSettings::DataModel::WiFiRandomizationDescription::WiFiRandomizationDescription(
+        SystemSettings::DataModel::WiFiRandomizationDescription *this)
+{
+  bool *v2; // rdx
+  int *Value; // rbx
+  unsigned int v4; // ecx
+  unsigned int v5; // edx
+  DWORD v7; // [rsp+88h] [rbp+10h] BYREF
+  int TlsValue; // [rsp+90h] [rbp+18h] BYREF
+  int *v9; // [rsp+98h] [rbp+20h]
+
+  SystemSettings::DataModel::CDisplayStringSetting::CDisplayStringSetting(this);
+  *(_QWORD *)this = &SystemSettings::DataModel::WiFiRandomizationDescription::`vftable'{for `SystemSettings::DataModel::ISettingItem'};
+  *((_QWORD *)this + 1) = &SystemSettings::DataModel::CCHTQuickIME_CJKUIExtension::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,Microsoft::WRL::Details::InterfaceList<IWeakReferenceSource,Microsoft::WRL::Details::InterfaceList<SystemSettings::DataModel::ISettingItemTelemetry,Microsoft::WRL::Details::InterfaceList<Microsoft::WRL::FtmBase,Microsoft::WRL::Details::Nil>>>,1,0>'};
+  *((_QWORD *)this + 2) = &SystemSettings::DataModel::CInternetSharingStatus::`vftable'{for `SystemSettings::DataModel::ISettingItemTelemetry'};
+  *((_QWORD *)this + 3) = &SystemSettings::DataModel::CBatterySaverBackgroundPageLink::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,Microsoft::WRL::Details::InterfaceList<Microsoft::WRL::FtmBase,Microsoft::WRL::Details::Nil>,1,1>'};
+  *((_BYTE *)this + 184) = 0;
+  Value = (int *)TlsGetValue(__g_tracingTlsSlot);
+  v7 = -1;
+  if ( !Value )
+  {
+    Value = &TlsValue;
+    TlsValue = 0;
+    v7 = __g_tracingTlsSlot;
+    TlsSetValue(__g_tracingTlsSlot, &TlsValue);
+  }
+  v9 = Value;
+  if ( Value )
+    ++*Value;
+  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && *((char *)WPP_GLOBAL_Control + 28) < 0 )
+  {
+    v4 = 5 * *Value;
+    if ( v4 > 0x1E1 )
+      WPP_SF_sq(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x151u,
+        &WPP_013542478ffb6bb9b5950de9a7534481_Traceguids,
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                ",
+        this);
+    else
+      WPP_SF_sq(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x151u,
+        &WPP_013542478ffb6bb9b5950de9a7534481_Traceguids,
+        &asc_1802FF710[479LL - v4],
+        this);
+  }
+  SystemSettings::DataModel::IsUseWlanStrKeyOn(
+    (SystemSettings::DataModel::WiFiRandomizationDescription *)((char *)this + 184),
+    v2);
+  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && *((char *)WPP_GLOBAL_Control + 28) < 0 )
+  {
+    v5 = 5 * *Value;
+    if ( v5 > 0x1E1 )
+      WPP_SF_sq(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x152u,
+        &WPP_013542478ffb6bb9b5950de9a7534481_Traceguids,
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                ",
+        this);
+    else
+      WPP_SF_sq(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x152u,
+        &WPP_013542478ffb6bb9b5950de9a7534481_Traceguids,
+        &asc_1802FF710[479LL - v5],
+        this);
+  }
+  if ( Value )
+    --*Value;
+  TracingInternal::AutoTlsPtr<TracingInternal::TracingContext>::~AutoTlsPtr<TracingInternal::TracingContext>(&v7);
+  return this;
+}

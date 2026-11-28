@@ -1,0 +1,18 @@
+/*
+ * XREFs of wistd::__function::__func__lambda_4bc311bacd5bdae8189d0b01f03805cb__void___cdecl(unsigned_short_const___unsigned___int64)_::__move @ 0x18007B820
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 (__fastcall **__fastcall wistd::__function::__func__lambda_4bc311bacd5bdae8189d0b01f03805cb__void___cdecl_unsigned_short_const___unsigned___int64__::__move(
+        __int64 a1,
+        _QWORD *a2))()
+{
+  __int64 (__fastcall **result)(); // rax
+
+  result = off_18044CF88;
+  *a2 = off_18044CF88;
+  return result;
+}

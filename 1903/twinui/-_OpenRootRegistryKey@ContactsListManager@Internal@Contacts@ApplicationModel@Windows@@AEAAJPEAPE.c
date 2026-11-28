@@ -1,0 +1,60 @@
+/*
+ * XREFs of ?_OpenRootRegistryKey@ContactsListManager@Internal@Contacts@ApplicationModel@Windows@@AEAAJPEAPEAUHKEY__@@@Z @ 0x180452998
+ * Callers:
+ *     ?RuntimeClassInitialize@ContactsListManager@Internal@Contacts@ApplicationModel@Windows@@QEAAJPEAUHSTRING__@@@Z @ 0x1804524F8 (-RuntimeClassInitialize@ContactsListManager@Internal@Contacts@ApplicationModel@Windows@@QEAAJPEA.c)
+ * Callees:
+ *     ??0WeakRef@WRL@Microsoft@@QEAA@XZ @ 0x180015BB0 (--0WeakRef@WRL@Microsoft@@QEAA@XZ.c)
+ *     ??1?$CAutoHandle@PEAUHKEY__@@@@QEAA@XZ @ 0x180055CC0 (--1-$CAutoHandle@PEAUHKEY__@@@@QEAA@XZ.c)
+ *     ?_SetAclForRootKey@ContactsListManager@Internal@Contacts@ApplicationModel@Windows@@AEAAJPEAUHKEY__@@@Z @ 0x180452A70 (-_SetAclForRootKey@ContactsListManager@Internal@Contacts@ApplicationModel@Windows@@AEAAJPEAUHKEY.c)
+ */
+
+__int64 __fastcall Windows::ApplicationModel::Contacts::Internal::ContactsListManager::_OpenRootRegistryKey(
+        Windows::ApplicationModel::Contacts::Internal::ContactsListManager *this,
+        HKEY__ **phkeyRoot)
+{
+  LSTATUS Key; // eax
+  Windows::ApplicationModel::Contacts::Internal::ContactsListManager *v4; // rcx
+  signed int v5; // ebx
+  HKEY__ *obj; // rcx
+  Windows::ApplicationModel::Contacts::Internal::ContactsListManager *dwDisposition; // [rsp+60h] [rbp+8h] BYREF
+  CAutoHandle<HKEY__ *> shkeyLocalRoot; // [rsp+70h] [rbp+18h] BYREF
+
+  dwDisposition = this;
+  Microsoft::WRL::WeakRef::WeakRef((CAutoHandle<HBITMAP__ *> *)&shkeyLocalRoot);
+  Key = RegCreateKeyExW(
+          HKEY_CURRENT_USER,
+          L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ContactsMRU",
+          0,
+          0LL,
+          0,
+          0xF003Fu,
+          0LL,
+          &shkeyLocalRoot._obj,
+          (LPDWORD)&dwDisposition);
+  v5 = Key;
+  if ( Key > 0 )
+    v5 = (unsigned __int16)Key | 0x80070000;
+  if ( v5 >= 0 )
+  {
+    if ( (_DWORD)dwDisposition == 1 )
+    {
+      v5 = Windows::ApplicationModel::Contacts::Internal::ContactsListManager::_SetAclForRootKey(
+             v4,
+             shkeyLocalRoot._obj);
+      if ( v5 >= 0 )
+      {
+LABEL_8:
+        obj = shkeyLocalRoot._obj;
+        shkeyLocalRoot._obj = 0LL;
+        *phkeyRoot = obj;
+        goto LABEL_9;
+      }
+      RegDeleteKeyW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\ContactsMRU");
+    }
+    if ( v5 >= 0 )
+      goto LABEL_8;
+  }
+LABEL_9:
+  CAutoHandle<HKEY__ *>::~CAutoHandle<HKEY__ *>(&shkeyLocalRoot);
+  return (unsigned int)v5;
+}

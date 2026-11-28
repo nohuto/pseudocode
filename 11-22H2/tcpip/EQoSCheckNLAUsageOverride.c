@@ -1,0 +1,69 @@
+/*
+ * XREFs of EQoSCheckNLAUsageOverride @ 0x1C0248B84
+ * Callers:
+ *     EQoSInitializePolicyGlobals @ 0x1C027C2FC (EQoSInitializePolicyGlobals.c)
+ * Callees:
+ *     __security_check_cookie @ 0x1C00D2550 (__security_check_cookie.c)
+ *     McTemplateK0_EtwWriteTransfer @ 0x1C0177274 (McTemplateK0_EtwWriteTransfer.c)
+ */
+
+int EQoSCheckNLAUsageOverride()
+{
+  SIZE_T v0; // rax
+  __int64 v1; // rcx
+  ULONG ResultLength; // [rsp+30h] [rbp-29h] BYREF
+  HANDLE KeyHandle; // [rsp+38h] [rbp-21h] BYREF
+  _OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+40h] [rbp-19h] BYREF
+  _UNICODE_STRING DestinationString; // [rsp+70h] [rbp+17h] BYREF
+  _UNICODE_STRING ValueName; // [rsp+80h] [rbp+27h] BYREF
+  __int128 KeyValueInformation; // [rsp+90h] [rbp+37h] BYREF
+
+  KeyHandle = 0LL;
+  LODWORD(v0) = 0;
+  *(&ObjectAttributes.Attributes + 1) = 0;
+  ResultLength = 0;
+  *(&ObjectAttributes.Length + 1) = 0;
+  DestinationString = 0LL;
+  ValueName = 0LL;
+  if ( TcpipIsServerSKU )
+  {
+    EQoSPolicyUseNLA = 0;
+  }
+  else
+  {
+    EQoSPolicyUseNLA = 1;
+    RtlInitUnicodeString(&DestinationString, L"\\Registry\\Machine\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\QoS");
+    *(&ObjectAttributes.Length + 1) = 0;
+    memset(&ObjectAttributes.Attributes + 1, 0, 20);
+    ObjectAttributes.RootDirectory = 0LL;
+    ObjectAttributes.ObjectName = &DestinationString;
+    ObjectAttributes.Length = 48;
+    ObjectAttributes.Attributes = 576;
+    LODWORD(v0) = ZwOpenKey(&KeyHandle, 0x20019u, &ObjectAttributes);
+    if ( (v0 & 0x80000000) == 0LL )
+    {
+      RtlInitUnicodeString(&ValueName, L"Do not use NLA");
+      KeyValueInformation = 0LL;
+      LODWORD(v0) = ZwQueryValueKey(
+                      KeyHandle,
+                      &ValueName,
+                      KeyValuePartialInformation,
+                      &KeyValueInformation,
+                      0x10u,
+                      &ResultLength);
+      if ( (v0 & 0x80000000) == 0LL && DWORD1(KeyValueInformation) == 1 )
+      {
+        v0 = RtlCompareMemory((char *)&KeyValueInformation + 12, L"1", 4uLL);
+        if ( v0 == 4 )
+        {
+          EQoSPolicyUseNLA = 0;
+          if ( (Microsoft_Windows_EQoSEnableBits & 1) != 0 )
+            LODWORD(v0) = McTemplateK0_EtwWriteTransfer(v1, &LocalSettingDontUseNlaInfo);
+        }
+      }
+    }
+    if ( KeyHandle )
+      LODWORD(v0) = ZwClose(KeyHandle);
+  }
+  return v0;
+}

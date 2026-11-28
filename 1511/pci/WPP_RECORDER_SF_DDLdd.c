@@ -1,0 +1,67 @@
+/*
+ * XREFs of WPP_RECORDER_SF_DDLdd @ 0x1C0005820
+ * Callers:
+ *     PciIsDsmFunctionSupported @ 0x1C0035470 (PciIsDsmFunctionSupported.c)
+ *     PciEvaluateDsmMethodToIgnoreBootConfig @ 0x1C0036040 (PciEvaluateDsmMethodToIgnoreBootConfig.c)
+ *     PciEvaluateDsmMethodForDelayOptimization @ 0x1C0036260 (PciEvaluateDsmMethodForDelayOptimization.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1C0008EC0 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 WPP_RECORDER_SF_DDLdd(__int64 a1, __int64 a2, __int64 a3, __int64 a4, int a5, ...)
+{
+  int v7; // [rsp+20h] [rbp-68h]
+  __int64 v8; // [rsp+B8h] [rbp+30h] BYREF
+  va_list va; // [rsp+B8h] [rbp+30h]
+  __int64 v10; // [rsp+C0h] [rbp+38h] BYREF
+  va_list va1; // [rsp+C0h] [rbp+38h]
+  __int64 v12; // [rsp+C8h] [rbp+40h] BYREF
+  va_list va2; // [rsp+C8h] [rbp+40h]
+  __int64 v14; // [rsp+D0h] [rbp+48h] BYREF
+  va_list va3; // [rsp+D0h] [rbp+48h]
+  va_list va4; // [rsp+D8h] [rbp+50h] BYREF
+
+  va_start(va4, a5);
+  va_start(va3, a5);
+  va_start(va2, a5);
+  va_start(va1, a5);
+  va_start(va, a5);
+  v8 = va_arg(va1, _QWORD);
+  va_copy(va2, va1);
+  v10 = va_arg(va2, _QWORD);
+  va_copy(va3, va2);
+  v12 = va_arg(va3, _QWORD);
+  va_copy(va4, va3);
+  v14 = va_arg(va4, _QWORD);
+  if ( (HIDWORD(WPP_GLOBAL_Control->Timer) & 8) != 0 && BYTE1(WPP_GLOBAL_Control->Timer) >= 3u )
+    ((void (__fastcall *)(_DEVICE_OBJECT *, __int64, void *, __int64, __int64 *, __int64, __int64 *, __int64, __int64 *, __int64, __int64 *, __int64, char *, __int64, _QWORD))pfnWppTraceMessage)(
+      WPP_GLOBAL_Control->AttachedDevice,
+      43LL,
+      &WPP_4cf473bc300a4845662c16e43f810e79_Traceguids,
+      11LL,
+      (__int64 *)va,
+      4LL,
+      (__int64 *)va1,
+      4LL,
+      (__int64 *)va2,
+      4LL,
+      (__int64 *)va3,
+      4LL,
+      va4,
+      4LL,
+      0LL);
+  LOWORD(v7) = 11;
+  return WppAutoLogTrace(
+           a1,
+           3LL,
+           4LL,
+           &WPP_4cf473bc300a4845662c16e43f810e79_Traceguids,
+           v7,
+           (__int64 *)va,
+           4LL,
+           (__int64 *)va1,
+           4LL,
+           (__int64 *)va2,
+           4LL,
+           (__int64 *)va3);
+}

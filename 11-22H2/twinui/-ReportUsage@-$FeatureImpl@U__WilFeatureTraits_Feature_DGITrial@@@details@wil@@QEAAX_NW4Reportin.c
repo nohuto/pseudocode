@@ -1,0 +1,44 @@
+/*
+ * XREFs of ?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_DGITrial@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z @ 0x180218EB4
+ * Callers:
+ *     ?OnMessage@CImmersiveHotkeyNotification@@UEAAJI_K_J@Z @ 0x180012930 (-OnMessage@CImmersiveHotkeyNotification@@UEAAJI_K_J@Z.c)
+ *     ?_AcquireInvokerForComponent@CEdgeUiManager@@AEAAJW4EDGEUI_COMPONENT@@AEBU_GUID@@PEAPEAX@Z @ 0x180219410 (-_AcquireInvokerForComponent@CEdgeUiManager@@AEAAJW4EDGEUI_COMPONENT@@AEBU_GUID@@PEAPEAX@Z.c)
+ * Callees:
+ *     ?ReportUsageToService@details@wil@@YAXPEAUwil_details_FeatureReportingCache@@IHHPEBUFEATURE_LOGGED_TRAITS@@HW4wil_ReportingKind@@_K@Z @ 0x180036E8C (-ReportUsageToService@details@wil@@YAXPEAUwil_details_FeatureReportingCache@@IHHPEBUFEATURE_LOGG.c)
+ *     ?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_DGITrial@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ @ 0x180217A00 (-GetCachedFeatureEnabledState@-$FeatureImpl@U__WilFeatureTraits_Feature_DGITrial@@@details@wil@@.c)
+ */
+
+void __fastcall wil::details::FeatureImpl<__WilFeatureTraits_Feature_DGITrial>::ReportUsage(
+        volatile signed __int32 *a1,
+        unsigned __int8 a2,
+        __int64 a3,
+        __int64 a4)
+{
+  __int64 v4; // r8
+  unsigned int v6; // edi
+  _FILETIME v7; // [rsp+38h] [rbp-20h]
+  signed __int32 v8[6]; // [rsp+40h] [rbp-18h] BYREF
+  int v9; // [rsp+60h] [rbp+8h] BYREF
+  char v10; // [rsp+64h] [rbp+Ch]
+  __int64 v11; // [rsp+78h] [rbp+20h]
+
+  v11 = a4;
+  LODWORD(v4) = *a1;
+  v6 = a2;
+  if ( (*a1 & 4) == 0 )
+  {
+    v4 = *(_QWORD *)wil::details::FeatureImpl<__WilFeatureTraits_Feature_DGITrial>::GetCachedFeatureEnabledState(a1, v8);
+    v11 = v4;
+  }
+  v9 = 0;
+  v10 = 3;
+  wil::details::ReportUsageToService(
+    (__int64)(a1 + 2),
+    0x1CA0C09u,
+    ((unsigned int)v4 >> 10) & 1,
+    ((unsigned int)v4 >> 11) & 1,
+    (__int64)&v9,
+    v6,
+    3u,
+    v7);
+}

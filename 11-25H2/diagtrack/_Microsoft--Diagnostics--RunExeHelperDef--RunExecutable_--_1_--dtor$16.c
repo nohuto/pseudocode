@@ -1,0 +1,12 @@
+/*
+ * XREFs of _Microsoft::Diagnostics::RunExeHelperDef::RunExecutable_::_1_::dtor$16 @ 0x18036992C
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Microsoft::Diagnostics::RunExeHelperDef::RunExecutable_::_1_::dtor_16(__int64 a1, __int64 a2)
+{
+  Microsoft::Diagnostics::ScenarioDef::EscalationProperties::~EscalationProperties((Microsoft::Diagnostics::ScenarioDef::EscalationProperties *)(a2 + 864));
+}

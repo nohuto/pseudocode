@@ -1,0 +1,56 @@
+/*
+ * XREFs of EQoSCreatePolicyTable @ 0x1C0173F7C
+ * Callers:
+ *     EQoSpLookupOrCreatePolicyTable @ 0x1C01758C4 (EQoSpLookupOrCreatePolicyTable.c)
+ *     EQoSpBuildFinalTables @ 0x1C024D03C (EQoSpBuildFinalTables.c)
+ * Callees:
+ *     memmove @ 0x1C00D4100 (memmove.c)
+ *     memset @ 0x1C00D4400 (memset.c)
+ *     WPP_SF_D @ 0x1C013CE88 (WPP_SF_D.c)
+ */
+
+__int64 __fastcall EQoSCreatePolicyTable(void *Src, size_t Size, _QWORD *a3)
+{
+  size_t v4; // rsi
+  unsigned int v6; // eax
+  size_t v7; // rdi
+  _QWORD *Pool2; // rax
+  _QWORD *v9; // rbx
+  char *v11; // rcx
+
+  *a3 = 0LL;
+  v4 = (unsigned int)Size;
+  v6 = Size + 64;
+  if ( !Src )
+    v6 = 64;
+  v7 = v6;
+  Pool2 = (_QWORD *)ExAllocatePool2(64LL, v6, 1951420741LL);
+  v9 = Pool2;
+  if ( Pool2 )
+  {
+    memset(Pool2, 0, v7);
+    v9[1] = v9;
+    v9[6] = v9 + 5;
+    v9[5] = v9 + 5;
+    *v9 = v9;
+    if ( Src )
+    {
+      *((_DWORD *)v9 + 6) = v4;
+      v11 = (char *)v9 + (unsigned int)(v7 - v4);
+      v9[4] = v11;
+      memmove(v11, Src, v4);
+    }
+    *a3 = v9;
+    return 0LL;
+  }
+  else
+  {
+    if ( WPP_GLOBAL_Control != (PDEVICE_OBJECT)&WPP_GLOBAL_Control
+      && *((_BYTE *)WPP_GLOBAL_Control + 41) >= 2u
+      && (*((_DWORD *)WPP_GLOBAL_Control + 11) & 0x40000) != 0 )
+    {
+      WPP_SF_D(*((_QWORD *)WPP_GLOBAL_Control + 3), 0xAu, (__int64)&WPP_f9a7440cf7bb30215db0c5e2796986cd_Traceguids, v7);
+    }
+    return 3221225495LL;
+  }
+}

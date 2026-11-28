@@ -1,0 +1,12 @@
+/*
+ * XREFs of _OsInformation::PopulateOsInformation_::_1_::dtor$0 @ 0x1803160B9
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall OsInformation::PopulateOsInformation_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  CString::~CString((CString *)(a2 + 88));
+}

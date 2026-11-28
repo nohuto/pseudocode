@@ -1,0 +1,20 @@
+/*
+ * XREFs of _wil::details::RecognizeCaughtExceptionFromCallback_::_1_::catch$0 @ 0x18018BCBF
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?MaybeGetExceptionString@details@wil@@YAXAEBVexception@@PEAG_K@Z @ 0x18018BBF8 (-MaybeGetExceptionString@details@wil@@YAXAEBVexception@@PEAG_K@Z.c)
+ */
+
+// positive sp value has been detected, the output may be wrong!
+void *__fastcall wil::details::RecognizeCaughtExceptionFromCallback_::_1_::catch_0(__int64 a1, __int64 a2)
+{
+  int v3; // eax
+
+  wil::details::MaybeGetExceptionString(*(const exception **)(a2 + 40), *(wchar_t **)(a2 + 64), *(_QWORD *)(a2 + 72));
+  v3 = *(_DWORD *)(a2 + 80);
+  if ( v3 >= 0 )
+    v3 = -2147024322;
+  *(_DWORD *)(a2 + 80) = v3;
+  return &_LN11_2;
+}

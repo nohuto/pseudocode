@@ -1,0 +1,17 @@
+/*
+ * XREFs of ?OnAdd@Layout@DirectUI@@UEAAXPEAVElement@2@PEAPEAV32@I@Z @ 0x18011D500
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+// attributes: thunk
+void __fastcall DirectUI::Layout::OnAdd(
+        DirectUI::Layout *this,
+        struct DirectUI::Element *a2,
+        struct DirectUI::Element **a3,
+        unsigned int a4)
+{
+  __imp_?OnAdd@Layout@DirectUI@@UEAAXPEAVElement@2@PEAPEAV32@I@Z(this, a2, a3, a4);
+}

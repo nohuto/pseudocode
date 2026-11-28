@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?OptionallyTakeInitialFocus@CBarrierPage@@UEAAJPEAH@Z @ 0x1804A2E50
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?DUIFramework_SetFocusByFocusIndicator@@YAJPEAVElement@DirectUI@@@Z @ 0x1805E54A4 (-DUIFramework_SetFocusByFocusIndicator@@YAJPEAVElement@DirectUI@@@Z.c)
+ */
+
+__int64 __fastcall CBarrierPage::OptionallyTakeInitialFocus(CBarrierPage *this, int *a2)
+{
+  DirectUI::Element *v2; // rdi
+
+  *a2 = 0;
+  v2 = (CBarrierPage *)((char *)this - 232);
+  if ( (int)DUIFramework_SetFocusByFocusIndicator((CBarrierPage *)((char *)this - 232)) >= 0
+    && DirectUI::Element::GetKeyWithin(v2) )
+  {
+    *a2 = 1;
+  }
+  return 0LL;
+}

@@ -1,0 +1,119 @@
+/*
+ * XREFs of PciCompareOperator @ 0x1C002065C
+ * Callers:
+ *     PciDeviceMatchCallback @ 0x1C00514D0 (PciDeviceMatchCallback.c)
+ * Callees:
+ *     <none>
+ */
+
+char __fastcall PciCompareOperator(unsigned __int8 *a1, unsigned int a2, unsigned int a3)
+{
+  char v3; // r9
+  int v5; // r10d
+  int v6; // edx
+  int v7; // edx
+  int v8; // edx
+  int v9; // edx
+  int v10; // edx
+  int v11; // edx
+  int v12; // edx
+  int v13; // edx
+  int v14; // edx
+  int v15; // edx
+  int v16; // edx
+
+  v3 = 0;
+  v5 = *a1 - 61;
+  if ( *a1 == 61 )
+    v5 = a1[1];
+  if ( !v5 )
+    return a2 == a3;
+  v6 = *a1 - 61;
+  if ( *a1 == 61 )
+  {
+    v6 = a1[1] - 61;
+    if ( a1[1] == 61 )
+      v6 = a1[2];
+  }
+  if ( !v6 )
+    return a2 == a3;
+  v7 = *a1 - 33;
+  if ( *a1 == 33 )
+  {
+    v7 = a1[1] - 61;
+    if ( a1[1] == 61 )
+      v7 = a1[2];
+  }
+  if ( !v7 )
+    return a2 != a3;
+  v8 = *a1 - 60;
+  if ( *a1 == 60 )
+  {
+    v8 = a1[1] - 62;
+    if ( a1[1] == 62 )
+      v8 = a1[2];
+  }
+  if ( !v8 )
+    return a2 != a3;
+  v9 = *a1 - 61;
+  if ( *a1 == 61 )
+  {
+    v9 = a1[1] - 33;
+    if ( a1[1] == 33 )
+      v9 = a1[2];
+  }
+  if ( !v9 )
+    return a2 != a3;
+  v10 = *a1 - 60;
+  if ( *a1 == 60 )
+    v10 = a1[1];
+  if ( !v10 )
+    return a2 < a3;
+  v11 = *a1 - 60;
+  if ( *a1 == 60 )
+  {
+    v11 = a1[1] - 61;
+    if ( a1[1] == 61 )
+      v11 = a1[2];
+  }
+  if ( !v11 )
+    return a2 <= a3;
+  v12 = *a1 - 61;
+  if ( *a1 == 61 )
+  {
+    v12 = a1[1] - 60;
+    if ( a1[1] == 60 )
+      v12 = a1[2];
+  }
+  if ( !v12 )
+    return a2 <= a3;
+  v13 = *a1 - 62;
+  if ( *a1 == 62 )
+    v13 = a1[1];
+  if ( !v13 )
+    return a2 > a3;
+  v14 = *a1 - 62;
+  if ( *a1 == 62 )
+  {
+    v14 = a1[1] - 61;
+    if ( a1[1] == 61 )
+      v14 = a1[2];
+  }
+  if ( !v14 )
+    return a2 >= a3;
+  v15 = *a1 - 61;
+  if ( *a1 == 61 )
+  {
+    v15 = a1[1] - 62;
+    if ( a1[1] == 62 )
+      v15 = a1[2];
+  }
+  if ( !v15 )
+    return a2 >= a3;
+  v16 = *a1 - 42;
+  if ( *a1 == 42 )
+    v16 = a1[1];
+  if ( !v16 )
+    return 1;
+  return v3;
+}

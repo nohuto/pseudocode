@@ -1,0 +1,45 @@
+/*
+ * XREFs of AleCalculateRedirectRecordsBufferSize @ 0x1C0154B00
+ * Callers:
+ *     IppGetAncillaryDataLength @ 0x1C0056CB4 (IppGetAncillaryDataLength.c)
+ *     WfpAleProcessSocketOption @ 0x1C0088374 (WfpAleProcessSocketOption.c)
+ *     AleQueryConnectionSioFormatRedirectRecords @ 0x1C0155D80 (AleQueryConnectionSioFormatRedirectRecords.c)
+ * Callees:
+ *     WfpSizeTAdd @ 0x1C00B2FDC (WfpSizeTAdd.c)
+ */
+
+__int64 __fastcall AleCalculateRedirectRecordsBufferSize(_QWORD *a1, _QWORD *a2)
+{
+  unsigned __int64 v4; // rcx
+  __int64 v5; // rcx
+  __int64 v6; // rdx
+  unsigned __int64 i; // [rsp+30h] [rbp+8h] BYREF
+
+  v4 = 8LL;
+  for ( i = 8LL; ; v4 = i )
+  {
+    v5 = WfpSizeTAdd(v4, 552LL, &i);
+    if ( v5 )
+      break;
+    v6 = a1[61];
+    if ( v6 )
+    {
+      v5 = WfpSizeTAdd(i, (v6 + 7) & 0xFFFFFFFFFFFFFFF8uLL, &i);
+      if ( v5 )
+        break;
+    }
+    if ( !a1[6] )
+    {
+      v5 = WfpSizeTAdd(i, *(unsigned __int16 *)(a1[7] + 2LL) + 4LL, &i);
+      if ( v5 )
+        break;
+    }
+    a1 = (_QWORD *)a1[6];
+    if ( !a1 )
+    {
+      *a2 = i;
+      return v5;
+    }
+  }
+  return v5;
+}

@@ -1,0 +1,37 @@
+/*
+ * XREFs of NtfsUpdateFileTimestampsForAccess @ 0x1C011DB40
+ * Callers:
+ *     NtfsCommonRead @ 0x1C00142E0 (NtfsCommonRead.c)
+ *     NtfsMdlReadA @ 0x1C01125B0 (NtfsMdlReadA.c)
+ *     NtfsOffloadRead @ 0x1C015A1D8 (NtfsOffloadRead.c)
+ *     NtfsQueryViewIndex @ 0x1C019FC24 (NtfsQueryViewIndex.c)
+ * Callees:
+ *     NtfsUpdateFileTimestampsFromNonpagedFcb @ 0x1C012A270 (NtfsUpdateFileTimestampsFromNonpagedFcb.c)
+ */
+
+__int64 __fastcall NtfsUpdateFileTimestampsForAccess(__int64 a1, __int64 a2, __int64 a3)
+{
+  __int16 v4; // si
+  __int64 v5; // rdi
+  __int64 result; // rax
+  __int64 v7; // r11
+  __int64 v8; // [rsp+30h] [rbp+8h] BYREF
+
+  v4 = *(_WORD *)(*(_QWORD *)(a2 + 104) + 4LL);
+  if ( a3
+    && (*(_DWORD *)(a3 + 4) & 0x40) == 0
+    && ((dword_1C00A45DC & 1) == 0 || (v4 & 6) != 0 || (*(_DWORD *)(a2 + 4) & 0x10) != 0) )
+  {
+    v5 = MEMORY[0xFFFFF78000000014];
+    v8 = MEMORY[0xFFFFF78000000014];
+    result = NtfsUpdateFileTimestampsFromNonpagedFcb(a2, &v8);
+    if ( (v4 & 1) == 0 )
+      *(_QWORD *)(v7 + 192) = v5;
+  }
+  else
+  {
+    result = NtfsUpdateFileTimestampsFromNonpagedFcb(a2, 0LL);
+  }
+  *(_DWORD *)(a1 + 80) |= 0x80000u;
+  return result;
+}

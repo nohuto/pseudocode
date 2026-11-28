@@ -1,0 +1,91 @@
+/*
+ * XREFs of _lambda_cf2cf4549ab2ef2e7c6652c98e0338db_::operator() @ 0x1801470F0
+ * Callers:
+ *     GetHivePath @ 0x18011CD80 (GetHivePath.c)
+ * Callees:
+ *     ?Return_HrMsg@in1diag3@details@wil@@YAXPEAXIPEBDJ1ZZ @ 0x180056DCC (-Return_HrMsg@in1diag3@details@wil@@YAXPEAXIPEBDJ1ZZ.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800586DC (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?GetHivePath@StateSpace@@QEAAJW4tag_STATE_PERSIST_ATTRIB@@PEAGPEAI@Z @ 0x180071AD4 (-GetHivePath@StateSpace@@QEAAJW4tag_STATE_PERSIST_ATTRIB@@PEAGPEAI@Z.c)
+ */
+
+__int64 __fastcall lambda_cf2cf4549ab2ef2e7c6652c98e0338db_::operator()(__int64 a1)
+{
+  unsigned int v2; // ebx
+  __int64 v3; // rdx
+  __int64 result; // rax
+  int v5; // edx
+  unsigned int *v6; // r9
+  unsigned __int16 *v7; // r8
+  int HivePath; // edi
+  char *v9; // [rsp+28h] [rbp-10h]
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+
+  if ( !**(_QWORD **)a1 )
+  {
+    v2 = -2147024890;
+    v3 = 867LL;
+LABEL_3:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)v3,
+      (int)"onecore\\base\\appmodel\\statemanager\\apiset\\lib\\statemanager.cpp",
+      (const char *)v2);
+    return v2;
+  }
+  v5 = **(_DWORD **)(a1 + 8);
+  if ( (unsigned int)(v5 - 1) > 3 )
+  {
+    LODWORD(v9) = **(_DWORD **)(a1 + 8);
+    v2 = -2147024809;
+    wil::details::in1diag3::Return_HrMsg(
+      retaddr,
+      (void *)0x365,
+      (int)"onecore\\base\\appmodel\\statemanager\\apiset\\lib\\statemanager.cpp",
+      (const char *)0x80070057LL,
+      (__int64)"Persist %u",
+      v9);
+    return v2;
+  }
+  v6 = **(unsigned int ***)(a1 + 16);
+  if ( !v6 )
+  {
+    v2 = -2147024809;
+    v3 = 870LL;
+    goto LABEL_3;
+  }
+  if ( *v6 && !**(_QWORD **)(a1 + 24) )
+  {
+    v2 = -2147024809;
+    v3 = 873LL;
+    goto LABEL_3;
+  }
+  v7 = **(unsigned __int16 ***)(a1 + 24);
+  if ( v7 && !*v6 )
+  {
+    v2 = -2147024809;
+    v3 = 876LL;
+    goto LABEL_3;
+  }
+  HivePath = StateSpace::GetHivePath(**(StateSpace ***)a1, v5, v7, v6);
+  result = 2147942522LL;
+  if ( HivePath != -2147024774 )
+  {
+    if ( HivePath >= 0 )
+    {
+      return 0LL;
+    }
+    else
+    {
+      LODWORD(v9) = **(_DWORD **)(a1 + 8);
+      wil::details::in1diag3::Return_HrMsg(
+        retaddr,
+        (void *)0x372,
+        (int)"onecore\\base\\appmodel\\statemanager\\apiset\\lib\\statemanager.cpp",
+        (const char *)(unsigned int)HivePath,
+        (__int64)"GetHivePath %u",
+        v9);
+      return (unsigned int)HivePath;
+    }
+  }
+  return result;
+}

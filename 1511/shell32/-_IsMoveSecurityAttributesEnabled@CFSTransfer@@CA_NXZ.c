@@ -1,0 +1,37 @@
+/*
+ * XREFs of ?_IsMoveSecurityAttributesEnabled@CFSTransfer@@CA_NXZ @ 0x18043D558
+ * Callers:
+ *     ?_SameVolumeMoveOrRename@CFSTransfer@@AEAAJK_NPEAPEAUIShellItem@@@Z @ 0x18043ED14 (-_SameVolumeMoveOrRename@CFSTransfer@@AEAAJK_NPEAPEAUIShellItem@@@Z.c)
+ * Callees:
+ *     SHRegGetDWORDW @ 0x18008F630 (SHRegGetDWORDW.c)
+ *     __security_check_cookie @ 0x180165FE0 (__security_check_cookie.c)
+ */
+
+char CFSTransfer::_IsMoveSecurityAttributesEnabled(void)
+{
+  int v0; // eax
+  char v1; // bl
+  int v3; // [rsp+20h] [rbp-18h] BYREF
+
+  v0 = g_tbMoveSecurityAttributesEnabled;
+  v1 = 1;
+  if ( !g_tbMoveSecurityAttributesEnabled )
+  {
+    v3 = 0;
+    if ( SHRegGetDWORDW(
+           HKEY_LOCAL_MACHINE,
+           L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+           L"MoveSecurityAttributes",
+           &v3) >= 0
+      && !v3 )
+    {
+      g_tbMoveSecurityAttributesEnabled = 2;
+      return 0;
+    }
+    v0 = 1;
+    g_tbMoveSecurityAttributesEnabled = 1;
+  }
+  if ( v0 != 1 )
+    return 0;
+  return v1;
+}

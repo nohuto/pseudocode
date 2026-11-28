@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?OnError@COperationStatusTile@@UEAAXXZ @ 0x1803272B0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?ForceCompleteOrAbandonAnimation@CAnimationTerminator@COperationStatusTile@@QEAA_N_NW4ANIM_PROGRESS_STATUS@CopyTileAnimationUtils@@@Z @ 0x1803253DC (-ForceCompleteOrAbandonAnimation@CAnimationTerminator@COperationStatusTile@@QEAA_N_NW4ANIM_PROGR.c)
+ *     ?_GetProgressHWND@OperationTileElement@@AEAAPEAUHWND__@@XZ @ 0x1803305C8 (-_GetProgressHWND@OperationTileElement@@AEAAPEAUHWND__@@XZ.c)
+ *     ?_RefreshCore@COperationStatusTileRateChart@@AEAAXW4RefreshTypes@1@@Z @ 0x180335864 (-_RefreshCore@COperationStatusTileRateChart@@AEAAXW4RefreshTypes@1@@Z.c)
+ *     ?_SetToState@COperationStatusTileRateChartAccessibilityHelper@@AEAAJW4RateChartStates@1@@Z @ 0x180337D5C (-_SetToState@COperationStatusTileRateChartAccessibilityHelper@@AEAAJW4RateChartStates@1@@Z.c)
+ *     ?_TryStopRefreshing@COperationStatusTileRateChart@@AEAA_NXZ @ 0x1803385CC (-_TryStopRefreshing@COperationStatusTileRateChart@@AEAA_NXZ.c)
+ *     ?_UpdateColors@COperationStatusTileRateChart@@AEAAXHK@Z @ 0x18033890C (-_UpdateColors@COperationStatusTileRateChart@@AEAAXHK@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall COperationStatusTile::OnError(COperationStatusTile *this, __int64 a2)
+{
+  HWND ProgressHWND; // rax
+  __int64 v4; // rbx
+  COperationStatusTile *v5; // [rsp+30h] [rbp+8h] BYREF
+
+  v5 = (COperationStatusTile *)((char *)this - 56);
+  _InterlockedIncrement((volatile signed __int32 *)this + 2);
+  if ( !COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v5, a2, 6u) )
+  {
+    ProgressHWND = OperationTileElement::_GetProgressHWND(*((OperationTileElement **)this + 12));
+    SendMessageW(ProgressHWND, 0x410u, 2uLL, 0LL);
+    v4 = *((_QWORD *)this + 15);
+    *(_BYTE *)(v4 + 121) = 0;
+    *(_BYTE *)(v4 + 2020) = 1;
+    COperationStatusTileRateChart::_UpdateColors((COperationStatusTileRateChart *)v4, 3, *(_DWORD *)(v4 + 200));
+    COperationStatusTileRateChart::_TryStopRefreshing((COperationStatusTileRateChart *)v4);
+    COperationStatusTileRateChartAccessibilityHelper::_SetToState(v4 + 880, 2LL);
+    COperationStatusTileRateChart::_RefreshCore(v4, *(_BYTE *)(v4 + 2021) != 0 ? 2 : 0);
+  }
+  COperationStatusTile::Release(v5);
+}

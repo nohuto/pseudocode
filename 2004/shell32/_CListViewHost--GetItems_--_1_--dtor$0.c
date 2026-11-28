@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CListViewHost::GetItems_::_1_::dtor$0 @ 0x18013C061
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CListViewHost::GetItems_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  return CDPARelease<IItem,CTContainer_PolicyRelease<IItem>>::~CDPARelease<IItem,CTContainer_PolicyRelease<IItem>>(a2 + 48);
+}

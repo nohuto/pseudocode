@@ -1,0 +1,134 @@
+/*
+ * XREFs of _lambda_b94b39e76fab3f2955589b35e67aab54_::operator() @ 0x18056AC0C
+ * Callers:
+ *     ?Run@?$CTaskWrapper@V_lambda_b94b39e76fab3f2955589b35e67aab54_@@@ComTaskPool@Internal@Windows@@UEAAXXZ @ 0x18056B230 (-Run@-$CTaskWrapper@V_lambda_b94b39e76fab3f2955589b35e67aab54_@@@ComTaskPool@Internal@Windows@@U.c)
+ * Callees:
+ *     ?StringCchPrintfW@@YAJPEAG_KPEBGZZ @ 0x18005E66C (-StringCchPrintfW@@YAJPEAG_KPEBGZZ.c)
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x18009CB48 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     __security_check_cookie @ 0x18013ABF0 (__security_check_cookie.c)
+ *     ?SetControlAccessible@CTileHost@@UEAAXH@Z @ 0x18013B200 (-SetControlAccessible@CTileHost@@UEAAXH@Z.c)
+ *     ??1?$out_param_t@V?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAG$0A@$$T@details@wil@@@details@wil@@@wil@@@details@wil@@QEAA@XZ @ 0x18051396C (--1-$out_param_t@V-$unique_any_t@V-$unique_storage@U-$resource_policy@PEAGP6AXPEAX@Z$1-CoTaskMem.c)
+ *     ??$GetTokenInformationNoThrow@U_TOKEN_USER@@@wil@@YAJAEAV?$unique_ptr@U_TOKEN_USER@@U?$default_delete@U_TOKEN_USER@@@wistd@@@wistd@@PEAX@Z @ 0x18056A840 (--$GetTokenInformationNoThrow@U_TOKEN_USER@@@wil@@YAJAEAV-$unique_ptr@U_TOKEN_USER@@U-$default_d.c)
+ */
+
+void __fastcall lambda_b94b39e76fab3f2955589b35e67aab54_::operator()(int *a1, __int64 a2)
+{
+  int TokenInformationNo; // eax
+  PSID *v4; // rdi
+  BOOL v5; // ebx
+  LPVOID v6; // rsi
+  const WCHAR *v7; // rcx
+  bool v8; // zf
+  const WCHAR *v9; // rax
+  const WCHAR *v10; // rax
+  __int64 v11; // rax
+  LPVOID pv; // [rsp+48h] [rbp-C0h] BYREF
+  LPVOID ppv; // [rsp+50h] [rbp-B8h] BYREF
+  __int64 v14[3]; // [rsp+58h] [rbp-B0h] BYREF
+  LPVOID *p_pv; // [rsp+70h] [rbp-98h] BYREF
+  LPWSTR StringSid; // [rsp+78h] [rbp-90h] BYREF
+  char v17; // [rsp+80h] [rbp-88h]
+  __int16 v18; // [rsp+88h] [rbp-80h] BYREF
+  int v19; // [rsp+90h] [rbp-78h]
+  __int16 v20; // [rsp+A0h] [rbp-68h]
+  int v21; // [rsp+A8h] [rbp-60h]
+  __int16 v22; // [rsp+B8h] [rbp-50h]
+  int v23; // [rsp+C0h] [rbp-48h]
+  __int16 v24; // [rsp+D0h] [rbp-38h]
+  int v25; // [rsp+D8h] [rbp-30h]
+  __int16 v26; // [rsp+E8h] [rbp-20h]
+  int v27; // [rsp+F0h] [rbp-18h]
+  __int16 v28; // [rsp+100h] [rbp-8h]
+  const WCHAR *v29; // [rsp+108h] [rbp+0h]
+  __int16 v30; // [rsp+118h] [rbp+10h]
+  int v31; // [rsp+120h] [rbp+18h]
+  __int16 v32; // [rsp+130h] [rbp+28h]
+  int v33; // [rsp+138h] [rbp+30h]
+  __int16 v34; // [rsp+148h] [rbp+40h]
+  const WCHAR *v35; // [rsp+150h] [rbp+48h]
+  __int16 v36; // [rsp+160h] [rbp+58h]
+  const WCHAR *v37; // [rsp+168h] [rbp+60h]
+  wchar_t Buffer[264]; // [rsp+178h] [rbp+70h] BYREF
+
+  pv = 0LL;
+  TokenInformationNo = wil::GetTokenInformationNoThrow<_TOKEN_USER>(&pv, a2);
+  v4 = (PSID *)pv;
+  if ( TokenInformationNo >= 0 )
+  {
+    pv = 0LL;
+    p_pv = &pv;
+    StringSid = 0LL;
+    v17 = 1;
+    v5 = ConvertSidToStringSidW(*v4, &StringSid);
+    wil::details::out_param_t<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,0,std::nullptr_t>>>>::~out_param_t<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,0,std::nullptr_t>>>>((__int64)&p_pv);
+    if ( v5 )
+    {
+      StringCchPrintfW(Buffer, 260LL, L"OneDrive!%s!Personal", pv);
+      ppv = 0LL;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppv);
+      if ( CoCreateInstance(&CLSID_SyncRootManager, 0LL, 1u, &GUID_1263ae13_1a76_444f_9203_3bc9ba482e3f, &ppv) >= 0 )
+      {
+        v6 = ppv;
+        v14[0] = 0LL;
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v14);
+        if ( (*(int (__fastcall **)(LPVOID, wchar_t *, GUID *, __int64 *))(*(_QWORD *)v6 + 40LL))(
+               v6,
+               Buffer,
+               &GUID_92aa9ac8_ea08_4331_a3c4_0e46890f7cfd,
+               v14) >= 0 )
+        {
+          v19 = *a1;
+          v7 = &pszStr1;
+          v21 = a1[1];
+          v23 = a1[2];
+          v25 = a1[4];
+          v8 = *((_QWORD *)a1 + 3) == 0LL;
+          v27 = HIDWORD(*((_QWORD *)a1 + 2));
+          v9 = &pszStr1;
+          if ( !v8 )
+            v9 = (const WCHAR *)*((_QWORD *)a1 + 3);
+          v8 = *((_QWORD *)a1 + 8) == 0LL;
+          v29 = v9;
+          v31 = a1[14];
+          v33 = a1[15];
+          v10 = &pszStr1;
+          if ( !v8 )
+            v10 = (const WCHAR *)*((_QWORD *)a1 + 8);
+          v8 = *((_QWORD *)a1 + 12) == 0LL;
+          v18 = 19;
+          if ( !v8 )
+            v7 = (const WCHAR *)*((_QWORD *)a1 + 12);
+          v37 = v7;
+          v20 = 19;
+          v22 = 19;
+          v24 = 19;
+          v26 = 19;
+          v28 = 31;
+          v30 = 19;
+          v32 = 19;
+          v34 = 31;
+          v35 = v10;
+          v36 = 31;
+          v11 = *(_QWORD *)v14[0];
+          v14[2] = 51027LL;
+          v14[1] = 0LL;
+          (*(void (__fastcall **)(__int64, __int64, _QWORD, _QWORD, _QWORD, _QWORD, int, __int16 *))(v11 + 24))(
+            v14[0],
+            51027LL,
+            0LL,
+            0LL,
+            0LL,
+            0LL,
+            10,
+            &v18);
+        }
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v14);
+      }
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppv);
+    }
+    if ( pv )
+      CoTaskMemFree(pv);
+  }
+  if ( v4 )
+    operator delete(v4);
+}

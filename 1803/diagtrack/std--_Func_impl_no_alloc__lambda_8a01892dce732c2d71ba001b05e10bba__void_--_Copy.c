@@ -1,0 +1,25 @@
+/*
+ * XREFs of std::_Func_impl_no_alloc__lambda_8a01892dce732c2d71ba001b05e10bba__void_::_Copy @ 0x1800C24F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+_QWORD *__fastcall std::_Func_impl_no_alloc__lambda_8a01892dce732c2d71ba001b05e10bba__void_::_Copy(
+        _QWORD *a1,
+        _QWORD *a2)
+{
+  __int64 v2; // rax
+
+  *a2 = off_1801F8968;
+  a2[1] = a1[1];
+  a2[2] = 0LL;
+  a2[3] = 0LL;
+  v2 = a1[3];
+  if ( v2 )
+    _InterlockedIncrement((volatile signed __int32 *)(v2 + 8));
+  a2[2] = a1[2];
+  a2[3] = a1[3];
+  return a2;
+}

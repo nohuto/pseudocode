@@ -1,23 +1,23 @@
 /*
- * XREFs of PmInvalidatePartitionTableCache @ 0x1C0005B8C
+ * XREFs of PmInvalidatePartitionTableCache @ 0x1C0005BDC
  * Callers:
- *     ?PmOfflineDiskWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z @ 0x1C000EA40 (-PmOfflineDiskWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z.c)
- *     ?PmPropagateVerify@@YAXPEAU_DEVICE_EXTENSION@@@Z @ 0x1C000ED40 (-PmPropagateVerify@@YAXPEAU_DEVICE_EXTENSION@@@Z.c)
- *     PmGrowPartition @ 0x1C000F6AC (PmGrowPartition.c)
- *     PmSetSnapshotData @ 0x1C000FD58 (PmSetSnapshotData.c)
- *     PartitionIoctlGetLengthInfo @ 0x1C001C594 (PartitionIoctlGetLengthInfo.c)
- *     PartitionIoctlGetPartitionInfoEx @ 0x1C001C788 (PartitionIoctlGetPartitionInfoEx.c)
- *     PmCreateDisk @ 0x1C001E9A4 (PmCreateDisk.c)
- *     PmIoctlUpdateProperties @ 0x1C001EA70 (PmIoctlUpdateProperties.c)
- *     PmIoctlSetDiskAttributes @ 0x1C001EAD4 (PmIoctlSetDiskAttributes.c)
- *     PmSetDriveLayoutEx @ 0x1C001ED08 (PmSetDriveLayoutEx.c)
- *     PartitionIoctlGetPartitionAttributes @ 0x1C0022758 (PartitionIoctlGetPartitionAttributes.c)
- *     PartitionIoctlGetPartitionInfo @ 0x1C0025070 (PartitionIoctlGetPartitionInfo.c)
- *     PmIoctlUpdateDriveSize @ 0x1C002638C (PmIoctlUpdateDriveSize.c)
- *     PmSetPartitionInformationEx @ 0x1C0026BE0 (PmSetPartitionInformationEx.c)
- *     ?PmCreateSnapshotPartition@@YAJPEAU_DEVICE_EXTENSION@@@Z @ 0x1C0027564 (-PmCreateSnapshotPartition@@YAJPEAU_DEVICE_EXTENSION@@@Z.c)
+ *     ?PmOfflineDiskWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z @ 0x1C000F5D0 (-PmOfflineDiskWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z.c)
+ *     ?PmPropagateVerify@@YAXPEAU_DEVICE_EXTENSION@@@Z @ 0x1C000F8D0 (-PmPropagateVerify@@YAXPEAU_DEVICE_EXTENSION@@@Z.c)
+ *     PmGrowPartition @ 0x1C001023C (PmGrowPartition.c)
+ *     PmSetSnapshotData @ 0x1C00108E8 (PmSetSnapshotData.c)
+ *     PartitionIoctlGetLengthInfo @ 0x1C001D984 (PartitionIoctlGetLengthInfo.c)
+ *     PartitionIoctlGetPartitionInfoEx @ 0x1C001DB78 (PartitionIoctlGetPartitionInfoEx.c)
+ *     PmCreateDisk @ 0x1C001FE24 (PmCreateDisk.c)
+ *     PmIoctlUpdateProperties @ 0x1C001FEF0 (PmIoctlUpdateProperties.c)
+ *     PmIoctlSetDiskAttributes @ 0x1C001FF54 (PmIoctlSetDiskAttributes.c)
+ *     PmSetDriveLayoutEx @ 0x1C0020188 (PmSetDriveLayoutEx.c)
+ *     PartitionIoctlGetPartitionAttributes @ 0x1C0023C08 (PartitionIoctlGetPartitionAttributes.c)
+ *     PartitionIoctlGetPartitionInfo @ 0x1C0026594 (PartitionIoctlGetPartitionInfo.c)
+ *     PmIoctlUpdateDriveSize @ 0x1C00278B0 (PmIoctlUpdateDriveSize.c)
+ *     PmSetPartitionInformationEx @ 0x1C0028118 (PmSetPartitionInformationEx.c)
+ *     ?PmCreateSnapshotPartition@@YAJPEAU_DEVICE_EXTENSION@@@Z @ 0x1C0028A9C (-PmCreateSnapshotPartition@@YAJPEAU_DEVICE_EXTENSION@@@Z.c)
  * Callees:
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
  */
 
 NTSTATUS __fastcall PmInvalidatePartitionTableCache(__int64 a1)
@@ -27,7 +27,7 @@ NTSTATUS __fastcall PmInvalidatePartitionTableCache(__int64 a1)
   KIRQL v4; // si
   void *v5; // rcx
   void *v6; // rcx
-  struct _DEVICE_OBJECT *v7; // rcx
+  _DEVICE_OBJECT *v7; // rcx
   int NotificationStructure; // [rsp+20h] [rbp-38h] BYREF
   GUID v10; // [rsp+24h] [rbp-34h]
   int v11; // [rsp+34h] [rbp-24h]
@@ -62,7 +62,7 @@ NTSTATUS __fastcall PmInvalidatePartitionTableCache(__int64 a1)
   KeReleaseSpinLock((PKSPIN_LOCK)(a1 + 112), v4);
   v12 = 0LL;
   v13 = -1;
-  v7 = *(struct _DEVICE_OBJECT **)(a1 + 24);
+  v7 = *(_DEVICE_OBJECT **)(a1 + 24);
   v10 = GUID_IO_DISK_LAYOUT_CHANGE;
   NotificationStructure = 2359297;
   return IoReportTargetDeviceChangeAsynchronous(v7, &NotificationStructure, 0LL, 0LL);

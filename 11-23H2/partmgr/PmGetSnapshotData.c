@@ -1,17 +1,17 @@
 /*
- * XREFs of PmGetSnapshotData @ 0x1C0003EE0
+ * XREFs of PmGetSnapshotData @ 0x1C0003F10
  * Callers:
- *     PmUpdateAttributes @ 0x1C001CAC8 (PmUpdateAttributes.c)
- *     PmGetSnapshotInfo @ 0x1C00233F4 (PmGetSnapshotInfo.c)
- *     PmUpdateIds @ 0x1C002745C (PmUpdateIds.c)
- *     PmSetSnapshotInfo @ 0x1C0027BA4 (PmSetSnapshotInfo.c)
+ *     PmUpdateAttributes @ 0x1C001DEB8 (PmUpdateAttributes.c)
+ *     PmGetSnapshotInfo @ 0x1C00248A4 (PmGetSnapshotInfo.c)
+ *     PmUpdateIds @ 0x1C0028994 (PmUpdateIds.c)
+ *     PmSetSnapshotInfo @ 0x1C0029104 (PmSetSnapshotInfo.c)
  * Callees:
- *     memmove @ 0x1C000B740 (memmove.c)
- *     ?PmReadSnapshotData@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@PEAPEAU_DISK_SNAPSHOT_DATA@@PEAK@Z @ 0x1C001FF7C (-PmReadSnapshotData@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@PEAPEAU_DISK_SN.c)
- *     PmSetDeviceParameterBinary @ 0x1C00220DC (PmSetDeviceParameterBinary.c)
- *     ?PmInitializeSnapshotData@@YAXPEAU_DISK_SNAPSHOT_DATA@@K@Z @ 0x1C0022E30 (-PmInitializeSnapshotData@@YAXPEAU_DISK_SNAPSHOT_DATA@@K@Z.c)
- *     ?PmVerifySnapshotData@@YAEPEAU_DISK_SNAPSHOT_DATA@@KE@Z @ 0x1C0027830 (-PmVerifySnapshotData@@YAEPEAU_DISK_SNAPSHOT_DATA@@KE@Z.c)
- *     PmLookupId @ 0x1C0027B0C (PmLookupId.c)
+ *     memmove @ 0x1C000C2C0 (memmove.c)
+ *     ?PmReadSnapshotData@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@PEAPEAU_DISK_SNAPSHOT_DATA@@PEAK@Z @ 0x1C00213FC (-PmReadSnapshotData@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@PEAPEAU_DISK_SN.c)
+ *     PmSetDeviceParameterBinary @ 0x1C002358C (PmSetDeviceParameterBinary.c)
+ *     ?PmInitializeSnapshotData@@YAXPEAU_DISK_SNAPSHOT_DATA@@K@Z @ 0x1C00242E0 (-PmInitializeSnapshotData@@YAXPEAU_DISK_SNAPSHOT_DATA@@K@Z.c)
+ *     ?PmVerifySnapshotData@@YAEPEAU_DISK_SNAPSHOT_DATA@@KE@Z @ 0x1C0028D68 (-PmVerifySnapshotData@@YAEPEAU_DISK_SNAPSHOT_DATA@@KE@Z.c)
+ *     PmLookupId @ 0x1C002906C (PmLookupId.c)
  */
 
 __int64 __fastcall PmGetSnapshotData(

@@ -1,0 +1,63 @@
+/*
+ * XREFs of ExpressRootPortDisableInterrupts @ 0x1C0004D44
+ * Callers:
+ *     ExpressBridgeDisableInterrupts @ 0x1C001C9C4 (ExpressBridgeDisableInterrupts.c)
+ *     ExpressProcessNewRootPortBridge @ 0x1C003DAA0 (ExpressProcessNewRootPortBridge.c)
+ * Callees:
+ *     PciWriteSlotConfig @ 0x1C000D8B0 (PciWriteSlotConfig.c)
+ *     PciEnableDisableHotPlugInterrupts @ 0x1C001FDD8 (PciEnableDisableHotPlugInterrupts.c)
+ *     ExpressBridgeDisablePcInterrupt @ 0x1C0022728 (ExpressBridgeDisablePcInterrupt.c)
+ *     ExpressRootPortDisablePmeInterrupt @ 0x1C0023C9C (ExpressRootPortDisablePmeInterrupt.c)
+ */
+
+void __fastcall ExpressRootPortDisableInterrupts(__int64 a1)
+{
+  KSPIN_LOCK *v1; // rsi
+  KIRQL v3; // al
+  int v4; // r9d
+  KIRQL v5; // bp
+  unsigned int *v6; // r10
+  bool v7; // di
+  unsigned int v8; // ecx
+
+  v1 = (KSPIN_LOCK *)(a1 + 1760);
+  v3 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(a1 + 1760));
+  v4 = *(unsigned __int16 *)(a1 + 82);
+  v5 = v3;
+  if ( (_WORD)v4 )
+  {
+    v6 = *(unsigned int **)(a1 + 8);
+    if ( (*(_DWORD *)(*(_QWORD *)(*(_QWORD *)v6 + 136LL) + 72LL) & 8) != 0 || (PciSystemWideHackFlags & 0x80u) != 0 )
+    {
+      *(_DWORD *)(a1 + 1752) &= ~4u;
+      *(_DWORD *)(a1 + 2008) = 0;
+      PciWriteSlotConfig(*(_QWORD *)(*(_QWORD *)v6 + 104LL), v6[2], a1 + 2008, (unsigned int)(v4 + 44), 4);
+      if ( LODWORD(WPP_MAIN_CB.Dpc.SystemArgument2) )
+      {
+        if ( *(_WORD *)(a1 + 82)
+          && *(_WORD *)(a1 + 84)
+          && ((*(_DWORD *)(*(_QWORD *)(**(_QWORD **)(a1 + 8) + 136LL) + 72LL) & 8) != 0
+           || (PciSystemWideHackFlags & 0x80u) != 0) )
+        {
+          *(_DWORD *)(a1 + 1752) &= ~8u;
+          ExpressBridgeDisablePcInterrupt(a1);
+        }
+      }
+    }
+  }
+  v7 = 0;
+  v8 = *(_DWORD *)(a1 + 1752) & 0xFFFFFFFE;
+  *(_DWORD *)(a1 + 1752) = v8;
+  if ( *(_BYTE *)(a1 + 1736) )
+  {
+    *(_DWORD *)(a1 + 1752) = v8 & 0xFFFFFFFD;
+    v7 = (v8 & 2) != 0;
+  }
+  if ( *(_QWORD *)(**(_QWORD **)(a1 + 8) + 408LL) )
+  {
+    ExpressRootPortDisablePmeInterrupt(a1);
+    if ( v7 )
+      PciEnableDisableHotPlugInterrupts(*(_QWORD *)(a1 + 1744), 0LL);
+  }
+  KeReleaseSpinLock(v1, v5);
+}

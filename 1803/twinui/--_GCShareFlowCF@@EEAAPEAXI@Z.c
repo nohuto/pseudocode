@@ -1,0 +1,15 @@
+/*
+ * XREFs of ??_GCShareFlowCF@@EEAAPEAXI@Z @ 0x1803269B0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1CShareFlowCF@@EEAA@XZ @ 0x180326944 (--1CShareFlowCF@@EEAA@XZ.c)
+ */
+
+CShareFlowCF *__fastcall CShareFlowCF::`scalar deleting destructor'(CShareFlowCF *this, char a2)
+{
+  CShareFlowCF::~CShareFlowCF(this);
+  if ( (a2 & 1) != 0 )
+    operator delete(this);
+  return this;
+}

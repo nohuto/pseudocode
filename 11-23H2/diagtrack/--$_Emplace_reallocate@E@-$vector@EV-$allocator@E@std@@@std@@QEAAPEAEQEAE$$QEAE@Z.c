@@ -1,0 +1,52 @@
+/*
+ * XREFs of ??$_Emplace_reallocate@E@?$vector@EV?$allocator@E@std@@@std@@QEAAPEAEQEAE$$QEAE@Z @ 0x180214038
+ * Callers:
+ *     ?push_back@?$vector@EV?$allocator@E@std@@@std@@QEAAX$$QEAE@Z @ 0x18021576C (-push_back@-$vector@EV-$allocator@E@std@@@std@@QEAAX$$QEAE@Z.c)
+ * Callees:
+ *     ??$_Allocate@$0BA@U_Default_allocate_traits@std@@$0A@@std@@YAPEAX_K@Z @ 0x18006AD80 (--$_Allocate@$0BA@U_Default_allocate_traits@std@@$0A@@std@@YAPEAX_K@Z.c)
+ *     ?_Calculate_growth@?$vector@W4byte@gsl@@V?$allocator@W4byte@gsl@@@std@@@std@@AEBA_K_K@Z @ 0x1801000C4 (-_Calculate_growth@-$vector@W4byte@gsl@@V-$allocator@W4byte@gsl@@@std@@@std@@AEBA_K_K@Z.c)
+ *     ?_Xlength@?$vector@V?$span@$$CBW4byte@gsl@@$0?0@gsl@@V?$allocator@V?$span@$$CBW4byte@gsl@@$0?0@gsl@@@std@@@std@@CAXXZ @ 0x180137D30 (-_Xlength@-$vector@V-$span@$$CBW4byte@gsl@@$0-0@gsl@@V-$allocator@V-$span@$$CBW4byte@gsl@@$0-0@g.c)
+ *     ?_Change_array@?$vector@EV?$allocator@E@std@@@std@@AEAAXQEAE_K1@Z @ 0x18021542C (-_Change_array@-$vector@EV-$allocator@E@std@@@std@@AEAAXQEAE_K1@Z.c)
+ *     memmove_0 @ 0x180345794 (memmove_0.c)
+ */
+
+_BYTE *__fastcall std::vector<unsigned char>::_Emplace_reallocate<unsigned char>(const void **a1, _BYTE *a2, _BYTE *a3)
+{
+  signed __int64 v6; // r14
+  signed __int64 v7; // rax
+  signed __int64 v8; // r12
+  size_t v9; // r15
+  _QWORD *v10; // rdi
+  _BYTE *v11; // r14
+  _BYTE *v12; // r8
+  _BYTE *v13; // rdx
+  void *v14; // rcx
+  size_t v15; // r8
+
+  v6 = a2 - (_BYTE *)*a1;
+  v7 = (_BYTE *)a1[1] - (_BYTE *)*a1;
+  if ( v7 == 0x7FFFFFFFFFFFFFFFLL )
+    std::vector<gsl::span<enum gsl::byte const,-1>>::_Xlength();
+  v8 = v7 + 1;
+  v9 = std::vector<enum gsl::byte>::_Calculate_growth(a1, v7 + 1);
+  v10 = std::_Allocate<16,std::_Default_allocate_traits,0>(v9);
+  v11 = (char *)v10 + v6;
+  *v11 = *a3;
+  v12 = a1[1];
+  v13 = *a1;
+  v14 = v10;
+  if ( a2 == v12 )
+  {
+    v15 = v12 - v13;
+  }
+  else
+  {
+    memmove_0(v10, v13, a2 - (_BYTE *)*a1);
+    v14 = v11 + 1;
+    v15 = (_BYTE *)a1[1] - a2;
+    v13 = a2;
+  }
+  memmove_0(v14, v13, v15);
+  std::vector<unsigned char>::_Change_array(a1, v10, v8, v9);
+  return v11;
+}

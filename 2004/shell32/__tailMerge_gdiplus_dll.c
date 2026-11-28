@@ -1,0 +1,82 @@
+/*
+ * XREFs of __tailMerge_gdiplus_dll @ 0x18011BA70
+ * Callers:
+ *     __imp_load_GdipFree @ 0x18011BA64 (__imp_load_GdipFree.c)
+ *     __imp_load_GdipAlloc @ 0x18011BAEF (__imp_load_GdipAlloc.c)
+ *     __imp_load_GdipDeleteBrush @ 0x18011BB01 (__imp_load_GdipDeleteBrush.c)
+ *     __imp_load_GdipCloneBrush @ 0x18011BB13 (__imp_load_GdipCloneBrush.c)
+ *     __imp_load_GdipCreateSolidFill @ 0x18011BB25 (__imp_load_GdipCreateSolidFill.c)
+ *     __imp_load_GdipCreateFromHDC @ 0x18011BB37 (__imp_load_GdipCreateFromHDC.c)
+ *     __imp_load_GdipDeleteGraphics @ 0x18011BB49 (__imp_load_GdipDeleteGraphics.c)
+ *     __imp_load_GdipFillRectangleI @ 0x18011BB5B (__imp_load_GdipFillRectangleI.c)
+ *     __imp_load_GdipDisposeImage @ 0x18011BB6D (__imp_load_GdipDisposeImage.c)
+ *     __imp_load_GdipGetImageGraphicsContext @ 0x18011BB7F (__imp_load_GdipGetImageGraphicsContext.c)
+ *     __imp_load_GdipSetInterpolationMode @ 0x18011BB91 (__imp_load_GdipSetInterpolationMode.c)
+ *     __imp_load_GdipSetPageUnit @ 0x18011BBA3 (__imp_load_GdipSetPageUnit.c)
+ *     __imp_load_GdipDrawImageRectRectI @ 0x18011BBB5 (__imp_load_GdipDrawImageRectRectI.c)
+ *     __imp_load_GdipLoadImageFromStreamICM @ 0x18011BBC7 (__imp_load_GdipLoadImageFromStreamICM.c)
+ *     __imp_load_GdipCloneImage @ 0x18011BBD9 (__imp_load_GdipCloneImage.c)
+ *     __imp_load_GdipGetEncoderParameterListSize @ 0x18011BBEB (__imp_load_GdipGetEncoderParameterListSize.c)
+ *     __imp_load_GdipGetEncoderParameterList @ 0x18011BBFD (__imp_load_GdipGetEncoderParameterList.c)
+ *     __imp_load_GdipSaveImageToStream @ 0x18011BC0F (__imp_load_GdipSaveImageToStream.c)
+ *     __imp_load_GdipSaveAddImage @ 0x18011BC21 (__imp_load_GdipSaveAddImage.c)
+ *     __imp_load_GdipGetImageBounds @ 0x18011BC33 (__imp_load_GdipGetImageBounds.c)
+ *     __imp_load_GdipGetImageWidth @ 0x18011BC45 (__imp_load_GdipGetImageWidth.c)
+ *     __imp_load_GdipGetImageHeight @ 0x18011BC57 (__imp_load_GdipGetImageHeight.c)
+ *     __imp_load_GdipGetImageHorizontalResolution @ 0x18011BC69 (__imp_load_GdipGetImageHorizontalResolution.c)
+ *     __imp_load_GdipGetImageVerticalResolution @ 0x18011BC7B (__imp_load_GdipGetImageVerticalResolution.c)
+ *     __imp_load_GdipGetImageFlags @ 0x18011BC8D (__imp_load_GdipGetImageFlags.c)
+ *     __imp_load_GdipGetImageRawFormat @ 0x18011BC9F (__imp_load_GdipGetImageRawFormat.c)
+ *     __imp_load_GdipGetImagePixelFormat @ 0x18011BCB1 (__imp_load_GdipGetImagePixelFormat.c)
+ *     __imp_load_GdipGetImageThumbnail @ 0x18011BCC3 (__imp_load_GdipGetImageThumbnail.c)
+ *     __imp_load_GdipImageGetFrameCount @ 0x18011BCD5 (__imp_load_GdipImageGetFrameCount.c)
+ *     __imp_load_GdipImageSelectActiveFrame @ 0x18011BCE7 (__imp_load_GdipImageSelectActiveFrame.c)
+ *     __imp_load_GdipImageRotateFlip @ 0x18011BCF9 (__imp_load_GdipImageRotateFlip.c)
+ *     __imp_load_GdipGetPropertyCount @ 0x18011BD0B (__imp_load_GdipGetPropertyCount.c)
+ *     __imp_load_GdipGetPropertyIdList @ 0x18011BD1D (__imp_load_GdipGetPropertyIdList.c)
+ *     __imp_load_GdipGetPropertyItemSize @ 0x18011BD2F (__imp_load_GdipGetPropertyItemSize.c)
+ *     __imp_load_GdipGetPropertyItem @ 0x18011BD41 (__imp_load_GdipGetPropertyItem.c)
+ *     __imp_load_GdipRemovePropertyItem @ 0x18011BD53 (__imp_load_GdipRemovePropertyItem.c)
+ *     __imp_load_GdipSetPropertyItem @ 0x18011BD65 (__imp_load_GdipSetPropertyItem.c)
+ *     __imp_load_GdipCreateBitmapFromScan0 @ 0x18011BD77 (__imp_load_GdipCreateBitmapFromScan0.c)
+ *     __imp_load_GdipBitmapSetResolution @ 0x18011BD89 (__imp_load_GdipBitmapSetResolution.c)
+ *     __imp_load_GdipGetImageEncodersSize @ 0x18011BD9B (__imp_load_GdipGetImageEncodersSize.c)
+ *     __imp_load_GdipGetImageEncoders @ 0x18011BDAD (__imp_load_GdipGetImageEncoders.c)
+ *     __imp_load_GdipCreateLineBrushFromRectI @ 0x18011BDBF (__imp_load_GdipCreateLineBrushFromRectI.c)
+ *     __imp_load_GdipSetLineWrapMode @ 0x18011BDD1 (__imp_load_GdipSetLineWrapMode.c)
+ *     __imp_load_GdipSetSolidFillColor @ 0x18011BDE3 (__imp_load_GdipSetSolidFillColor.c)
+ *     __imp_load_GdipCreatePath @ 0x18011BDF5 (__imp_load_GdipCreatePath.c)
+ *     __imp_load_GdipDeletePath @ 0x18011BE07 (__imp_load_GdipDeletePath.c)
+ *     __imp_load_GdipGetPathLastPoint @ 0x18011BE19 (__imp_load_GdipGetPathLastPoint.c)
+ *     __imp_load_GdipAddPathArcI @ 0x18011BE2B (__imp_load_GdipAddPathArcI.c)
+ *     __imp_load_GdipSetCompositingMode @ 0x18011BE3D (__imp_load_GdipSetCompositingMode.c)
+ *     __imp_load_GdipFillEllipseI @ 0x18011BE4F (__imp_load_GdipFillEllipseI.c)
+ *     __imp_load_GdipFillPieI @ 0x18011BE61 (__imp_load_GdipFillPieI.c)
+ *     __imp_load_GdipSetClipRectI @ 0x18011BE73 (__imp_load_GdipSetClipRectI.c)
+ *     __imp_load_GdipCreateMatrix @ 0x18011BE85 (__imp_load_GdipCreateMatrix.c)
+ *     __imp_load_GdipDeleteMatrix @ 0x18011BE97 (__imp_load_GdipDeleteMatrix.c)
+ *     __imp_load_GdipTranslateMatrix @ 0x18011BEA9 (__imp_load_GdipTranslateMatrix.c)
+ *     __imp_load_GdipScaleMatrix @ 0x18011BEBB (__imp_load_GdipScaleMatrix.c)
+ *     __imp_load_GdipShearMatrix @ 0x18011BECD (__imp_load_GdipShearMatrix.c)
+ *     __imp_load_GdipCreatePen1 @ 0x18011BEDF (__imp_load_GdipCreatePen1.c)
+ *     __imp_load_GdipDeletePen @ 0x18011BEF1 (__imp_load_GdipDeletePen.c)
+ *     __imp_load_GdipSetSmoothingMode @ 0x18011BF03 (__imp_load_GdipSetSmoothingMode.c)
+ *     __imp_load_GdipSetWorldTransform @ 0x18011BF15 (__imp_load_GdipSetWorldTransform.c)
+ *     __imp_load_GdipDrawRectangleI @ 0x18011BF27 (__imp_load_GdipDrawRectangleI.c)
+ *     __imp_load_GdipDrawImagePointRectI @ 0x18011BF39 (__imp_load_GdipDrawImagePointRectI.c)
+ *     __imp_load_GdiplusStartup @ 0x18011BF4B (__imp_load_GdiplusStartup.c)
+ *     __imp_load_GdiplusShutdown @ 0x18011BF5D (__imp_load_GdiplusShutdown.c)
+ * Callees:
+ *     __delayLoadHelper2 @ 0x18009C2E0 (__delayLoadHelper2.c)
+ */
+
+__int64 __fastcall _tailMerge_gdiplus_dll(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+{
+  __int64 v4; // rax
+  __int64 (__fastcall *Helper2)(__int64, __int64, __int64, __int64); // rax
+
+  Helper2 = (__int64 (__fastcall *)(__int64, __int64, __int64, __int64))_delayLoadHelper2(
+                                                                          (__int64)&_DELAY_IMPORT_DESCRIPTOR_gdiplus_dll,
+                                                                          v4);
+  return Helper2(a1, a2, a3, a4);
+}

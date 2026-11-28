@@ -1,0 +1,12 @@
+/*
+ * XREFs of _Microsoft::Diagnostics::UtcApiManager::EscalateScenarioImpl_::_1_::dtor$40 @ 0x1802CA650
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Microsoft::Diagnostics::UtcApiManager::EscalateScenarioImpl_::_1_::dtor_40(__int64 a1, __int64 a2)
+{
+  Microsoft::Diagnostics::AsimovSyntheticEvent::~AsimovSyntheticEvent((char **)(a2 + 3136));
+}

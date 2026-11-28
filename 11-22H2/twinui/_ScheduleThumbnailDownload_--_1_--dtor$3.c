@@ -1,0 +1,12 @@
+/*
+ * XREFs of _ScheduleThumbnailDownload_::_1_::dtor$3 @ 0x1802F483B
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall ScheduleThumbnailDownload_::_1_::dtor_3(__int64 a1, __int64 a2)
+{
+  Microsoft::WRL::ComPtr<RemoteAppBrokerFactory>::~ComPtr<RemoteAppBrokerFactory>((__int64 *)(a2 + 120));
+}

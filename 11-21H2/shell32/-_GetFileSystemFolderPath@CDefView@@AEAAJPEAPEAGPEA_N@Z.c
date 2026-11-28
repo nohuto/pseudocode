@@ -1,0 +1,42 @@
+/*
+ * XREFs of ?_GetFileSystemFolderPath@CDefView@@AEAAJPEAPEAGPEA_N@Z @ 0x18023BC04
+ * Callers:
+ *     ?IsSafeToDrop@CDefView@@AEAAHPEAUIDataObject@@H@Z @ 0x18022B368 (-IsSafeToDrop@CDefView@@AEAAHPEAUIDataObject@@H@Z.c)
+ *     ?_GetNeededSecurityAction@CDefView@@AEAAKH@Z @ 0x18023C81C (-_GetNeededSecurityAction@CDefView@@AEAAKH@Z.c)
+ *     ?_ZoneCheck@CDefView@@AEAAJKK@Z @ 0x1802437E0 (-_ZoneCheck@CDefView@@AEAAJKK@Z.c)
+ * Callees:
+ *     ??1?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@wil@@QEAA@XZ @ 0x180097650 (--1-$unique_any_t@V-$unique_storage@U-$resource_policy@PEAGP6AXPEAX@Z$1-CoTaskMemFree@@YAX0@ZU-$.c)
+ *     __security_check_cookie @ 0x180109700 (__security_check_cookie.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x180134750 (_guard_xfg_dispatch_icall_nop.c)
+ */
+
+// Hidden C++ exception states: #wind=4
+__int64 __fastcall CDefView::_GetFileSystemFolderPath(CDefView *this, unsigned __int16 **a2, bool *a3)
+{
+  __int64 *v5; // rcx
+  __int64 v6; // rax
+  int v7; // ebx
+  unsigned __int16 *v8; // rax
+  unsigned __int16 *v10; // [rsp+20h] [rbp-28h] BYREF
+
+  *a2 = 0LL;
+  *a3 = 0;
+  v10 = 0LL;
+  v5 = (__int64 *)*((_QWORD *)this + 92);
+  v6 = *v5;
+  v10 = 0LL;
+  v7 = (*(__int64 (__fastcall **)(__int64 *, __int64, unsigned __int16 **))(v6 + 40))(v5, 2147844096LL, &v10);
+  if ( v7 >= 0 )
+  {
+    v8 = v10;
+    if ( v10 && *v10 )
+    {
+      *a3 = 1;
+      v10 = 0LL;
+      *a2 = v8;
+    }
+    v7 = 0;
+  }
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)&v10);
+  return (unsigned int)v7;
+}

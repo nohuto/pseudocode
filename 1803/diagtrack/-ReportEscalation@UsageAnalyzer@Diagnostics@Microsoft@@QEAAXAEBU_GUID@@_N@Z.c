@@ -1,0 +1,67 @@
+/*
+ * XREFs of ?ReportEscalation@UsageAnalyzer@Diagnostics@Microsoft@@QEAAXAEBU_GUID@@_N@Z @ 0x1801A6418
+ * Callers:
+ *     ?Execute@EscalationWorkItem@Diagnostics@Microsoft@@UEAAJXZ @ 0x18010AF00 (-Execute@EscalationWorkItem@Diagnostics@Microsoft@@UEAAJXZ.c)
+ * Callees:
+ *     ??$SafeAddInplace@G@Math@Utils@Diagnostics@Microsoft@@SAGAEAGG@Z @ 0x18019DC20 (--$SafeAddInplace@G@Math@Utils@Diagnostics@Microsoft@@SAGAEAGG@Z.c)
+ *     ??$_Try_emplace@AEBU_GUID@@$$V@?$map@U_GUID@@UReportStateModelCounters@UsageAnalyzer@Diagnostics@Microsoft@@ULessGuid@@V?$allocator@U?$pair@$$CBU_GUID@@UReportStateModelCounters@UsageAnalyzer@Diagnostics@Microsoft@@@std@@@std@@@std@@QEAA?AU?$pair@V?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBU_GUID@@UReportStateModelCounters@UsageAnalyzer@Diagnostics@Microsoft@@@std@@@std@@@std@@@std@@_N@1@AEBU_GUID@@@Z @ 0x1801A1E40 (--$_Try_emplace@AEBU_GUID@@$$V@-$map@U_GUID@@UReportStateModelCounters@UsageAnalyzer@Diagnostics.c)
+ *     ??$_Try_emplace@AEBU_GUID@@$$V@?$map@U_GUID@@UStateModelCounters@UsageAnalyzer@Diagnostics@Microsoft@@ULessGuid@@V?$allocator@U?$pair@$$CBU_GUID@@UStateModelCounters@UsageAnalyzer@Diagnostics@Microsoft@@@std@@@std@@@std@@QEAA?AU?$pair@V?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBU_GUID@@UStateModelCounters@UsageAnalyzer@Diagnostics@Microsoft@@@std@@@std@@@std@@@std@@_N@1@AEBU_GUID@@@Z @ 0x1801A1F14 (--$_Try_emplace@AEBU_GUID@@$$V@-$map@U_GUID@@UStateModelCounters@UsageAnalyzer@Diagnostics@Micro.c)
+ */
+
+// Hidden C++ exception states: #wind=3
+void __fastcall Microsoft::Diagnostics::UsageAnalyzer::ReportEscalation(
+        Microsoft::Diagnostics::UsageAnalyzer *this,
+        const struct _GUID *a2,
+        char a3)
+{
+  struct _Mtx_internal_imp_t *v6; // rbx
+  int v7; // eax
+  int v8; // eax
+  int v9; // eax
+  __int64 *v10; // rcx
+  unsigned __int16 *v11; // rcx
+  int v12; // eax
+  __int64 v13; // [rsp+28h] [rbp-50h] BYREF
+  __int64 v14; // [rsp+38h] [rbp-40h] BYREF
+  _QWORD v15[6]; // [rsp+48h] [rbp-30h] BYREF
+
+  v6 = (Microsoft::Diagnostics::UsageAnalyzer *)((char *)this + 200);
+  v7 = _Mtx_lock((Microsoft::Diagnostics::UsageAnalyzer *)((char *)this + 200));
+  if ( v7 )
+    std::_Throw_C_error(v7);
+  std::map<_GUID,Microsoft::Diagnostics::UsageAnalyzer::StateModelCounters,LessGuid,std::allocator<std::pair<_GUID const,Microsoft::Diagnostics::UsageAnalyzer::StateModelCounters>>>::_Try_emplace<_GUID const &,>(
+    (__int64 *)this + 39,
+    (__int64)&v13,
+    a2);
+  Microsoft::Diagnostics::Utils::Math::SafeAddInplace<unsigned short>((unsigned __int16 *)(v13 + 70), 1u);
+  v8 = _Mtx_unlock(v6);
+  if ( v8 )
+    std::_Throw_C_error(v8);
+  if ( *((_BYTE *)this + 336) )
+  {
+    v9 = _Mtx_lock((Microsoft::Diagnostics::UsageAnalyzer *)((char *)this + 608));
+    if ( v9 )
+      std::_Throw_C_error(v9);
+    v10 = (__int64 *)((char *)this + 712);
+    if ( a3 )
+    {
+      std::map<_GUID,Microsoft::Diagnostics::UsageAnalyzer::ReportStateModelCounters,LessGuid,std::allocator<std::pair<_GUID const,Microsoft::Diagnostics::UsageAnalyzer::ReportStateModelCounters>>>::_Try_emplace<_GUID const &,>(
+        v10,
+        (__int64)&v14,
+        a2);
+      v11 = (unsigned __int16 *)(v14 + 78);
+    }
+    else
+    {
+      std::map<_GUID,Microsoft::Diagnostics::UsageAnalyzer::ReportStateModelCounters,LessGuid,std::allocator<std::pair<_GUID const,Microsoft::Diagnostics::UsageAnalyzer::ReportStateModelCounters>>>::_Try_emplace<_GUID const &,>(
+        v10,
+        (__int64)v15,
+        a2);
+      v11 = (unsigned __int16 *)(v15[0] + 80LL);
+    }
+    Microsoft::Diagnostics::Utils::Math::SafeAddInplace<unsigned short>(v11, 1u);
+    v12 = _Mtx_unlock((Microsoft::Diagnostics::UsageAnalyzer *)((char *)this + 608));
+    if ( v12 )
+      std::_Throw_C_error(v12);
+  }
+}

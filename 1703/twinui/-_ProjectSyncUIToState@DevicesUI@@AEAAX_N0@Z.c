@@ -1,0 +1,57 @@
+/*
+ * XREFs of ?_ProjectSyncUIToState@DevicesUI@@AEAAX_N0@Z @ 0x1804F232C
+ * Callers:
+ *     ?_SyncUIToState@DevicesUI@@AEAAXXZ @ 0x1804F27E8 (-_SyncUIToState@DevicesUI@@AEAAXXZ.c)
+ * Callees:
+ *     ??$Destroy@UIOnlineIdServiceTicketRequest@OnlineId@Authentication@Security@Windows@@@InterfaceLifetimeTraits@XWinRT@@SAXPEAPEAUIOnlineIdServiceTicketRequest@OnlineId@Authentication@Security@Windows@@@Z @ 0x18004383C (--$Destroy@UIOnlineIdServiceTicketRequest@OnlineId@Authentication@Security@Windows@@@InterfaceLi.c)
+ *     _guard_dispatch_icall_nop @ 0x180128140 (_guard_dispatch_icall_nop.c)
+ *     WPP_SF_d @ 0x1801DEF90 (WPP_SF_d.c)
+ *     ?TriggerCollapse@DuiPVLTrigger@DirectUI@@QEAAJPEAVElement@2@0PEAK@Z @ 0x1804091E4 (-TriggerCollapse@DuiPVLTrigger@DirectUI@@QEAAJPEAVElement@2@0PEAK@Z.c)
+ *     ?SetDescendentLayoutPos@@YAXPEAVElement@DirectUI@@PEBGH_N@Z @ 0x1804EF87C (-SetDescendentLayoutPos@@YAXPEAVElement@DirectUI@@PEBGH_N@Z.c)
+ */
+
+void __fastcall DevicesUI::_ProjectSyncUIToState(DevicesUI *this, bool fFadeIn, bool fShowError)
+{
+  unsigned __int16 v6; // ax
+  DirectUI::Element *Descendent; // rax
+  DirectUI::DuiPVLTrigger trigger; // [rsp+30h] [rbp+8h] BYREF
+
+  if ( this->_pFlowContract->contractSupportInfo.fEvaluationComplete && !this->_fShowingProgress )
+  {
+    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
+      && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
+      && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+    {
+      WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x15u, WPP_c9757dd4c35e3fe78f72bd7210d73ea8_Traceguids, fFadeIn);
+    }
+    v6 = StrToID(L"eProgressArea");
+    Descendent = DirectUI::Element::FindDescendent(this, v6);
+    if ( !fFadeIn || fShowError )
+    {
+      DirectUI::Element::SetLayoutPos(Descendent, -3);
+    }
+    else
+    {
+      trigger.m_pde = 0LL;
+      DirectUI::DuiPVLTrigger::TriggerCollapse(&trigger, Descendent, Descendent, 0LL);
+      XWinRT::InterfaceLifetimeTraits::Destroy<Windows::Security::Authentication::OnlineId::IOnlineIdServiceTicketRequest>((BehaviorEngineHelper *)&trigger);
+    }
+  }
+  if ( this->_spProjectCharmSession.ptr_->ShouldShowDisplaySwitchEntryPoint(this->_spProjectCharmSession.ptr_) )
+  {
+    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
+      && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
+      && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+    {
+      WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x16u, WPP_c9757dd4c35e3fe78f72bd7210d73ea8_Traceguids, fFadeIn);
+    }
+    SetDescendentLayoutPos(this, L"eSecondScreenArea", 1, fFadeIn);
+  }
+  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
+    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
+    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  {
+    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x17u, WPP_c9757dd4c35e3fe78f72bd7210d73ea8_Traceguids, fFadeIn);
+  }
+  SetDescendentLayoutPos(this, L"eAddDevicePad", 1, fFadeIn);
+}

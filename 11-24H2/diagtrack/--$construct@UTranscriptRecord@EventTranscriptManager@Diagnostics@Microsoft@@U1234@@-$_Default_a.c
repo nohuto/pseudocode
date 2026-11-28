@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??$construct@UTranscriptRecord@EventTranscriptManager@Diagnostics@Microsoft@@U1234@@?$_Default_allocator_traits@V?$allocator@UTranscriptRecord@EventTranscriptManager@Diagnostics@Microsoft@@@std@@@std@@SAXAEAV?$allocator@UTranscriptRecord@EventTranscriptManager@Diagnostics@Microsoft@@@1@QEAUTranscriptRecord@EventTranscriptManager@Diagnostics@Microsoft@@$$QEAU3456@@Z @ 0x1802FF34C
+ * Callers:
+ *     ??$_Emplace_reallocate@UTranscriptRecord@EventTranscriptManager@Diagnostics@Microsoft@@@?$vector@UTranscriptRecord@EventTranscriptManager@Diagnostics@Microsoft@@V?$allocator@UTranscriptRecord@EventTranscriptManager@Diagnostics@Microsoft@@@std@@@std@@AEAAPEAUTranscriptRecord@EventTranscriptManager@Diagnostics@Microsoft@@QEAU2345@$$QEAU2345@@Z @ 0x1802FE09C (--$_Emplace_reallocate@UTranscriptRecord@EventTranscriptManager@Diagnostics@Microsoft@@@-$vector.c)
+ *     ??$_Uninitialized_move@PEAUTranscriptRecord@EventTranscriptManager@Diagnostics@Microsoft@@V?$allocator@UTranscriptRecord@EventTranscriptManager@Diagnostics@Microsoft@@@std@@@std@@YAPEAUTranscriptRecord@EventTranscriptManager@Diagnostics@Microsoft@@QEAU1234@0PEAU1234@AEAV?$allocator@UTranscriptRecord@EventTranscriptManager@Diagnostics@Microsoft@@@0@@Z @ 0x1802FEAF8 (--$_Uninitialized_move@PEAUTranscriptRecord@EventTranscriptManager@Diagnostics@Microsoft@@V-$all.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall std::_Default_allocator_traits<std::allocator<Microsoft::Diagnostics::EventTranscriptManager::TranscriptRecord>>::construct<Microsoft::Diagnostics::EventTranscriptManager::TranscriptRecord,Microsoft::Diagnostics::EventTranscriptManager::TranscriptRecord>(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3)
+{
+  return Microsoft::Diagnostics::EventTranscriptManager::TranscriptRecord::TranscriptRecord(a2, a3);
+}

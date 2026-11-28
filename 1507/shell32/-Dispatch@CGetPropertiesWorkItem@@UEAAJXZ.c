@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?Dispatch@CGetPropertiesWorkItem@@UEAAJXZ @ 0x1800214D0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?OnPropertiesFetched@CStatusBarModuleInner@@QEAAXAEBU_tagpropertykey@@PEAUIPropertyStoreCache@@@Z @ 0x180022F1C (-OnPropertiesFetched@CStatusBarModuleInner@@QEAAXAEBU_tagpropertykey@@PEAUIPropertyStoreCache@@@.c)
+ *     ?AtlComPtrAssign@ATL@@YAPEAUIUnknown@@PEAPEAU2@PEAU2@@Z @ 0x180094670 (-AtlComPtrAssign@ATL@@YAPEAUIUnknown@@PEAPEAU2@PEAU2@@Z.c)
+ *     TemplateEventDescriptor @ 0x18013D2CC (TemplateEventDescriptor.c)
+ */
+
+__int64 __fastcall CGetPropertiesWorkItem::Dispatch(CGetPropertiesWorkItem *this)
+{
+  struct IPropertyStoreCache **v1; // rdi
+
+  v1 = (struct IPropertyStoreCache **)((char *)this + 136);
+  if ( *((_QWORD *)this + 17) && *((_QWORD *)this + 8) )
+  {
+    if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
+      TemplateEventDescriptor(Microsoft_Windows_Shell_CoreHandle, &StatusBarModule_GetPropertiesWorkItemDispatch_Start);
+    CStatusBarModuleInner::OnPropertiesFetched(
+      *((CStatusBarModuleInner **)this + 8),
+      (const struct _tagpropertykey *)((char *)this + 108),
+      *v1);
+    if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
+      TemplateEventDescriptor(Microsoft_Windows_Shell_CoreHandle, &StatusBarModule_GetPropertiesWorkItemDispatch_Stop);
+  }
+  *((_QWORD *)this + 8) = 0LL;
+  ATL::AtlComPtrAssign((struct IUnknown **)v1, 0LL);
+  return 0LL;
+}

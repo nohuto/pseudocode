@@ -1,0 +1,24 @@
+/*
+ * XREFs of sub_18055D4D0 @ 0x18055D4D0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall sub_18055D4D0(__int64 a1)
+{
+  __int64 v1; // rdx
+  int v2; // eax
+  __int64 v3; // rcx
+
+  v1 = *(_QWORD *)(a1 + 80);
+  v2 = 1;
+  if ( !v1 || (v2 = (*(_DWORD *)(v1 + 120) >> 3) & 1) != 0 )
+  {
+    v3 = *(_QWORD *)(a1 + 72);
+    if ( v3 )
+      v2 = (*(_DWORD *)(v3 + 120) >> 3) & 1;
+  }
+  return v2 ^ 1u;
+}

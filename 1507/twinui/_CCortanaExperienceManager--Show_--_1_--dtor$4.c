@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CCortanaExperienceManager::Show_::_1_::dtor$4 @ 0x180165F0D
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CCortanaExperienceManager::Show_::_1_::dtor_4(__int64 a1, __int64 a2)
+{
+  return wil::details::shared_object<wil::ActivityBase<1,140737488355328,5>::ActivityData>::~shared_object<wil::ActivityBase<1,140737488355328,5>::ActivityData>(a2 + 376);
+}

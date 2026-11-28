@@ -1,0 +1,47 @@
+/*
+ * XREFs of sub_180068324 @ 0x180068324
+ * Callers:
+ *     sub_1800D833C @ 0x1800D833C (sub_1800D833C.c)
+ *     sub_1800D85B4 @ 0x1800D85B4 (sub_1800D85B4.c)
+ *     sub_1800D8A00 @ 0x1800D8A00 (sub_1800D8A00.c)
+ *     sub_1800D924C @ 0x1800D924C (sub_1800D924C.c)
+ *     sub_1800DF548 @ 0x1800DF548 (sub_1800DF548.c)
+ *     sub_1800E2CDC @ 0x1800E2CDC (sub_1800E2CDC.c)
+ *     sub_1800E2DEC @ 0x1800E2DEC (sub_1800E2DEC.c)
+ *     sub_1800E2E3C @ 0x1800E2E3C (sub_1800E2E3C.c)
+ *     sub_1800E2E8C @ 0x1800E2E8C (sub_1800E2E8C.c)
+ *     sub_1800E2F98 @ 0x1800E2F98 (sub_1800E2F98.c)
+ *     sub_1800E3050 @ 0x1800E3050 (sub_1800E3050.c)
+ *     sub_1800E3158 @ 0x1800E3158 (sub_1800E3158.c)
+ *     sub_1800E3224 @ 0x1800E3224 (sub_1800E3224.c)
+ *     sub_1800E34FC @ 0x1800E34FC (sub_1800E34FC.c)
+ *     sub_1800E3668 @ 0x1800E3668 (sub_1800E3668.c)
+ *     sub_1800E3834 @ 0x1800E3834 (sub_1800E3834.c)
+ *     sub_1800E3A58 @ 0x1800E3A58 (sub_1800E3A58.c)
+ *     sub_1800E3BDC @ 0x1800E3BDC (sub_1800E3BDC.c)
+ *     sub_1800E4294 @ 0x1800E4294 (sub_1800E4294.c)
+ *     sub_1800E60A4 @ 0x1800E60A4 (sub_1800E60A4.c)
+ *     sub_1800EB454 @ 0x1800EB454 (sub_1800EB454.c)
+ *     sub_1800EBE10 @ 0x1800EBE10 (sub_1800EBE10.c)
+ *     sub_1800EBEA0 @ 0x1800EBEA0 (sub_1800EBEA0.c)
+ *     sub_1800EC6D4 @ 0x1800EC6D4 (sub_1800EC6D4.c)
+ *     sub_1800EE760 @ 0x1800EE760 (sub_1800EE760.c)
+ *     sub_1800EF550 @ 0x1800EF550 (sub_1800EF550.c)
+ *     sub_1800F0E60 @ 0x1800F0E60 (sub_1800F0E60.c)
+ *     sub_1800F0EF4 @ 0x1800F0EF4 (sub_1800F0EF4.c)
+ *     sub_1800F0FD8 @ 0x1800F0FD8 (sub_1800F0FD8.c)
+ *     sub_1800F13D0 @ 0x1800F13D0 (sub_1800F13D0.c)
+ *     sub_1800F1494 @ 0x1800F1494 (sub_1800F1494.c)
+ *     sub_1800F1C64 @ 0x1800F1C64 (sub_1800F1C64.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall sub_180068324(_RTL_SRWLOCK **a1)
+{
+  _RTL_SRWLOCK *v1; // rcx
+
+  v1 = *a1;
+  if ( v1 )
+    RtlReleaseSRWLockExclusive(v1);
+}

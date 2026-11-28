@@ -1,0 +1,36 @@
+/*
+ * XREFs of ??$CreateAndInit@VInterruptButton@@@DirectUI@@YAJPEAVElement@0@PEAKPEAPEAV10@@Z @ 0x180270BC0
+ * Callers:
+ *     ?CreateInstance@?$ClassInfo@VInterruptButton@@VAccessibleButton@DirectUI@@V?$StandardCreator@VInterruptButton@@@3@@DirectUI@@UEAAJPEAVElement@2@PEAKPEAPEAV32@@Z @ 0x180273150 (-CreateInstance@-$ClassInfo@VInterruptButton@@VAccessibleButton@DirectUI@@V-$StandardCreator@VIn.c)
+ * Callees:
+ *     ?HAllocAndZero@DirectUI@@YAPEAX_K@Z @ 0x18005A840 (-HAllocAndZero@DirectUI@@YAPEAX_K@Z.c)
+ */
+
+__int64 __fastcall DirectUI::CreateAndInit<InterruptButton>(
+        struct DirectUI::Element *a1,
+        unsigned int *a2,
+        DirectUI::AccessibleButton **a3)
+{
+  DirectUI::AccessibleButton *v6; // rax
+  DirectUI::AccessibleButton *v7; // rbx
+  int v8; // edi
+
+  *a3 = 0LL;
+  v6 = (DirectUI::AccessibleButton *)DirectUI::HAllocAndZero((DirectUI *)0xD0);
+  v7 = v6;
+  if ( v6 )
+  {
+    DirectUI::AccessibleButton::AccessibleButton(v6);
+    *(_QWORD *)v7 = &InterruptButton::`vftable';
+    v8 = DirectUI::AccessibleButton::Initialize(v7, a1, a2);
+    if ( v8 < 0 )
+      DirectUI::Element::Destroy(v7, 0);
+    else
+      *a3 = v7;
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return (unsigned int)v8;
+}

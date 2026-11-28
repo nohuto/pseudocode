@@ -1,0 +1,46 @@
+/*
+ * XREFs of _lambda_136823b110a0fa4a67021ecd98d36d4a_::operator() @ 0x1801F09DC
+ * Callers:
+ *     Microsoft::WRL::Details::DelegateArgTraits_long_(__cdecl_Windows::Foundation::IAsyncOperationCompletedHandler_impl_IInspectable___::_)(Windows::Foundation::IAsyncOperation_IInspectable______enum_ABI::Windows::Foundation::AsyncStatus)_::DelegateInvokeHelper_Microsoft::WRL::Implements_Microsoft::WRL::RuntimeClassFlags_2__Windows::Foundation::IAsyncOperationCompletedHandler_IInspectable____IUnknown___lambda_136823b110a0fa4a67021ecd98d36d4a___1_Windows::Foundation::IAsyncOperation_IInspectable______enum_ABI::Windows::Foundation::AsyncStatus_::Invoke @ 0x1801F20D0 (Microsoft--WRL--Details--DelegateArgTraits_long_(__cdecl_Windows--Foundation--IAsyn_ea_1801F20D0.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIDCompositionSurface@@@WRL@Microsoft@@IEAAKXZ @ 0x180009100 (-InternalRelease@-$ComPtr@UIDCompositionSurface@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     _guard_dispatch_icall_nop @ 0x1800CC530 (_guard_dispatch_icall_nop.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall lambda_136823b110a0fa4a67021ecd98d36d4a_::operator()(__int64 a1, __int64 a2, int a3)
+{
+  int v5; // ecx
+  __int64 v6; // rcx
+  unsigned int v7; // ebx
+  _QWORD v9[2]; // [rsp+20h] [rbp-10h] BYREF
+  __int64 v10; // [rsp+50h] [rbp+20h] BYREF
+  int v11; // [rsp+60h] [rbp+30h] BYREF
+  __int64 v12; // [rsp+68h] [rbp+38h] BYREF
+
+  v9[1] = -2LL;
+  v12 = 0LL;
+  v11 = 0;
+  if ( a3 == 1 )
+  {
+    v5 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)a2 + 64LL))(a2, &v12);
+    v11 = v5;
+  }
+  else
+  {
+    v10 = 0LL;
+    Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease(&v10);
+    (**(void (__fastcall ***)(__int64, GUID *, __int64 *))a2)(a2, &GUID_00000036_0000_0000_c000_000000000046, &v10);
+    (*(void (__fastcall **)(__int64, int *))(*(_QWORD *)v10 + 64LL))(v10, &v11);
+    Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease(&v10);
+    v5 = v11;
+  }
+  v9[0] = v12;
+  LODWORD(v10) = v5;
+  v6 = *(_QWORD *)(a1 + 112);
+  if ( !v6 )
+    __fastfail(7u);
+  v7 = (*(__int64 (__fastcall **)(__int64, __int64 *, _QWORD *))(*(_QWORD *)v6 + 32LL))(v6, &v10, v9);
+  Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease(&v12);
+  return v7;
+}

@@ -1,0 +1,31 @@
+/*
+ * XREFs of CSafeElementProxy::InvokeHelper__lambda_af7342adeedcdb9d4f4b628eefbf37d4___::DoInvoke @ 0x18043B560
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$ElementCast@VElement@DirectUI@@@@YAJPEAVElement@DirectUI@@PEAPEAV01@@Z @ 0x18028BE84 (--$ElementCast@VElement@DirectUI@@@@YAJPEAVElement@DirectUI@@PEAPEAV01@@Z.c)
+ *     ??$ElementCast@VPermissionsUI@@@@YAJPEAVElement@DirectUI@@PEAPEAVPermissionsUI@@@Z @ 0x18043AF74 (--$ElementCast@VPermissionsUI@@@@YAJPEAVElement@DirectUI@@PEAPEAVPermissionsUI@@@Z.c)
+ *     ?s_LoadPermissionsProvider@PermissionsController@@CAXPEAVPermissionsUI@@PEAVPermissionsProvider@@@Z @ 0x18043BB40 (-s_LoadPermissionsProvider@PermissionsController@@CAXPEAVPermissionsUI@@PEAVPermissionsProvider@.c)
+ *     ??_GPermissionsProvider@@IEAAPEAXI@Z @ 0x18043BD48 (--_GPermissionsProvider@@IEAAPEAXI@Z.c)
+ */
+
+void __fastcall CSafeElementProxy::InvokeHelper__lambda_af7342adeedcdb9d4f4b628eefbf37d4___::DoInvoke(__int64 a1)
+{
+  unsigned int v2; // edx
+  PermissionsProvider *v3; // rcx
+  void *v4; // rcx
+  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
+  struct PermissionsUI *v6; // [rsp+38h] [rbp+10h] BYREF
+
+  if ( (int)ElementCast<DirectUI::Element>(*(_QWORD *)(*(_QWORD *)(a1 + 16) + 16LL), &v5) >= 0
+    && (int)ElementCast<PermissionsUI>(v5, &v6) >= 0 )
+  {
+    PermissionsController::s_LoadPermissionsProvider(v6, *(struct PermissionsProvider **)(a1 + 8));
+  }
+  v3 = *(PermissionsProvider **)(a1 + 8);
+  if ( v3 )
+    PermissionsProvider::`scalar deleting destructor'(v3, v2);
+  v4 = *(void **)(a1 + 24);
+  if ( v4 )
+    SetEvent(v4);
+}

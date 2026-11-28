@@ -1,0 +1,81 @@
+/*
+ * XREFs of ??1?$CCaptureByMoving@V?$CAutoHandle@PEAX@@@@QEAA@XZ @ 0x180084B90
+ * Callers:
+ *     ?GetImpersonationTokenFromProcess@CallerIdentity@@YAJPEAXKPEAPEAX@Z @ 0x180045EB8 (-GetImpersonationTokenFromProcess@CallerIdentity@@YAJPEAXKPEAPEAX@Z.c)
+ *     ?GetCallingProcessAppId@CallerIdentity@@YAJPEAPEAG@Z @ 0x180084B0C (-GetCallingProcessAppId@CallerIdentity@@YAJPEAPEAG@Z.c)
+ *     ?GetCallingProcessPackageFamilyName@CallerIdentity@@YAJPEAPEAG@Z @ 0x1800A4B34 (-GetCallingProcessPackageFamilyName@CallerIdentity@@YAJPEAPEAG@Z.c)
+ *     ?IsProcessRestrictedAppContainer@CallerIdentity@@YAJPEAXPEA_N@Z @ 0x1800A4D14 (-IsProcessRestrictedAppContainer@CallerIdentity@@YAJPEAXPEA_N@Z.c)
+ *     ??0CLauncherUIOptions@@QEAA@XZ @ 0x1800AAEE4 (--0CLauncherUIOptions@@QEAA@XZ.c)
+ *     ?GetCoreApplicationForCallingProcess@CallerIdentity@@YAJAEBU_GUID@@PEAPEAX@Z @ 0x1800AB094 (-GetCoreApplicationForCallingProcess@CallerIdentity@@YAJAEBU_GUID@@PEAPEAX@Z.c)
+ *     ?GetCallingProcessId@CallerIdentity@@YAJW4RUNTIMEBROKER_CALLERIDENTITY_CHECK@@PEAK@Z @ 0x1800AD748 (-GetCallingProcessId@CallerIdentity@@YAJW4RUNTIMEBROKER_CALLERIDENTITY_CHECK@@PEAK@Z.c)
+ *     _CBrokeredLauncher::_LaunchUriAsync_bool_Windows::Internal::CBasicResult_unsigned_char_0____::_1_::dtor$3 @ 0x1800DB732 (_CBrokeredLauncher--_LaunchUriAsync_bool_Windows--Internal--CBasicResult_unsigned_c_ea_1800DB732.c)
+ *     _CBrokeredLauncher::_LaunchUriAsync_bool_Windows::Internal::CBasicResult_unsigned_char_0____::_1_::dtor$9 @ 0x1800DB79E (_CBrokeredLauncher--_LaunchUriAsync_bool_Windows--Internal--CBasicResult_unsigned_c_ea_1800DB79E.c)
+ *     _CBrokeredLauncher::RetrieveCallerUIContextAppIdImpersonationTokenPFNAndWindowModel_::_1_::dtor$0 @ 0x1800DB81B (_CBrokeredLauncher--RetrieveCallerUIContextAppIdImpersonationTokenPFNAndWindowModel_--_1_--dtor$.c)
+ *     _CBrokeredLauncher::RetrieveCallerUIContextAppIdImpersonationTokenPFNAndWindowModel_::_1_::dtor$1 @ 0x1800DB82D (_CBrokeredLauncher--RetrieveCallerUIContextAppIdImpersonationTokenPFNAndWindowModel_ea_1800DB82D.c)
+ *     _EnterpriseChromeServiceProvider::EnterpriseChromeServiceProvider_::_1_::dtor$6 @ 0x1800DDF5F (_EnterpriseChromeServiceProvider--EnterpriseChromeServiceProvider_--_1_--dtor$6.c)
+ *     __lambda_29e748752007521b1953b2222a783f11_::operator()_::_1_::dtor$1 @ 0x18013401D (__lambda_29e748752007521b1953b2222a783f11_--operator()_--_1_--dtor$1.c)
+ *     _HostedApplicationExperienceManager::ActivateApplicationWithOptions_::_1_::dtor$0 @ 0x1801350AE (_HostedApplicationExperienceManager--ActivateApplicationWithOptions_--_1_--dtor$0.c)
+ *     _CCrashDetector::_TakeOwnershipOfHandleAndStartMonitoring_::_1_::dtor$0 @ 0x180139DD2 (_CCrashDetector--_TakeOwnershipOfHandleAndStartMonitoring_--_1_--dtor$0.c)
+ *     _CBrokeredLauncher::_LaunchFileAsync_enum_Windows::System::LaunchFileStatus_Windows::Internal::CBasicResult_enum_Windows::System::LaunchFileStatus_4____::_1_::dtor$3 @ 0x180152A3D (_CBrokeredLauncher--_LaunchFileAsync_enum_Windows--System--LaunchFileStatus_Windows_ea_180152A3D.c)
+ *     _CBrokeredLauncher::_LaunchFileAsync_enum_Windows::System::LaunchFileStatus_Windows::Internal::CBasicResult_enum_Windows::System::LaunchFileStatus_4____::_1_::dtor$9 @ 0x180152A85 (_CBrokeredLauncher--_LaunchFileAsync_enum_Windows--System--LaunchFileStatus_Windows_ea_180152A85.c)
+ *     _CBrokeredLauncher::_LaunchFileAsync_bool_Windows::Internal::CBasicResult_unsigned_char_0____::_1_::dtor$3 @ 0x180152EDD (_CBrokeredLauncher--_LaunchFileAsync_bool_Windows--Internal--CBasicResult_unsigned__ea_180152EDD.c)
+ *     _CBrokeredLauncher::_LaunchFileAsync_bool_Windows::Internal::CBasicResult_unsigned_char_0____::_1_::dtor$9 @ 0x180152F25 (_CBrokeredLauncher--_LaunchFileAsync_bool_Windows--Internal--CBasicResult_unsigned__ea_180152F25.c)
+ *     _CBrokeredLauncher::_LaunchUriAsync_enum_Windows::System::LaunchUriStatus_Windows::Internal::CBasicResult_enum_Windows::System::LaunchUriStatus_3____::_1_::dtor$3 @ 0x180153458 (_CBrokeredLauncher--_LaunchUriAsync_enum_Windows--System--LaunchUriStatus_Windows--_ea_180153458.c)
+ *     _CBrokeredLauncher::_LaunchUriAsync_enum_Windows::System::LaunchUriStatus_Windows::Internal::CBasicResult_enum_Windows::System::LaunchUriStatus_3____::_1_::dtor$9 @ 0x1801534A0 (_CBrokeredLauncher--_LaunchUriAsync_enum_Windows--System--LaunchUriStatus_Windows--_ea_1801534A0.c)
+ *     _CBrokeredLauncher::_LaunchFolderAsync_::_1_::dtor$2 @ 0x1801649DA (_CBrokeredLauncher--_LaunchFolderAsync_--_1_--dtor$2.c)
+ *     _CBrokeredLauncher::_LaunchFolderAsync_::_1_::dtor$6 @ 0x180164A0A (_CBrokeredLauncher--_LaunchFolderAsync_--_1_--dtor$6.c)
+ *     _CBrokeredLauncher::CLaunchHelper::_TriggerStreamedFileWriterIfNecessary_::_1_::dtor$0 @ 0x1801654B1 (_CBrokeredLauncher--CLaunchHelper--_TriggerStreamedFileWriterIfNecessary_--_1_--dtor$0.c)
+ *     _ComponentUIPlugin::_MonitorViewlessHostForCrashes_::_1_::dtor$0 @ 0x1801A375C (_ComponentUIPlugin--_MonitorViewlessHostForCrashes_--_1_--dtor$0.c)
+ *     ??_GCAuthenticationManager@@EEAAPEAXI@Z @ 0x1801B6860 (--_GCAuthenticationManager@@EEAAPEAXI@Z.c)
+ *     ??1CTemplateDownloadTask@@EEAA@XZ @ 0x1801B956C (--1CTemplateDownloadTask@@EEAA@XZ.c)
+ *     ?LoadXamlFromDll@TemplateDownloadHelpers@@YAJPEBG_N1PEAPEAG@Z @ 0x1801BBB38 (-LoadXamlFromDll@TemplateDownloadHelpers@@YAJPEBG_N1PEAPEAG@Z.c)
+ *     ??1CImageDownloadTaskGroup@@EEAA@XZ @ 0x1801BDC60 (--1CImageDownloadTaskGroup@@EEAA@XZ.c)
+ *     _CancelPendingComTaskPoolTasks_::_1_::dtor$0 @ 0x1802D7FB1 (_CancelPendingComTaskPoolTasks_--_1_--dtor$0.c)
+ *     ??1CSystemToastPrompt@@UEAA@XZ @ 0x180305204 (--1CSystemToastPrompt@@UEAA@XZ.c)
+ *     _CAppInstanceFolder::GetUIObjectOf_::_1_::dtor$3 @ 0x18030EFC3 (_CAppInstanceFolder--GetUIObjectOf_--_1_--dtor$3.c)
+ *     _CAppInstanceFolder::_BindToLocalCopy_::_1_::dtor$1 @ 0x18030FFA1 (_CAppInstanceFolder--_BindToLocalCopy_--_1_--dtor$1.c)
+ *     _CAppInstanceView::GetCachedCallbackForItem_::_1_::dtor$2 @ 0x18031654E (_CAppInstanceView--GetCachedCallbackForItem_--_1_--dtor$2.c)
+ *     _ComponentUIHostedActivationManager::DuplicateVisualHandles_::_1_::dtor$4 @ 0x180322D44 (_ComponentUIHostedActivationManager--DuplicateVisualHandles_--_1_--dtor$4.c)
+ *     _CFileOpenPickerUIBase::v_OnClosing_::_1_::dtor$0 @ 0x18032A59A (_CFileOpenPickerUIBase--v_OnClosing_--_1_--dtor$0.c)
+ *     _ComponentUIHostedAppFrame::ComponentUIHostedAppFrame_::_1_::dtor$3 @ 0x18033131A (_ComponentUIHostedAppFrame--ComponentUIHostedAppFrame_--_1_--dtor$3.c)
+ *     _CPickerController::_PerformPostPickerTasks_::_1_::dtor$8 @ 0x18033B8E4 (_CPickerController--_PerformPostPickerTasks_--_1_--dtor$8.c)
+ *     ?QueryService@CSearchSuggestionsService@@UEAAJAEBU_GUID@@0PEAPEAX@Z @ 0x1803743D0 (-QueryService@CSearchSuggestionsService@@UEAAJAEBU_GUID@@0PEAPEAX@Z.c)
+ *     ?InitializeProcessInformation@CSyncSettingsProvider@@AEAAJK@Z @ 0x1803782D0 (-InitializeProcessInformation@CSyncSettingsProvider@@AEAAJK@Z.c)
+ *     ?CacheAccountsMetaData@CSettingsWidgetFactory@@SAJPEAVAppInfo@@PEAPEAUHWND__@@@Z @ 0x1803849F8 (-CacheAccountsMetaData@CSettingsWidgetFactory@@SAJPEAVAppInfo@@PEAPEAUHWND__@@@Z.c)
+ *     ?GetCurrentContextParameters@@YAJPEAVAppInfo@@PEAPEAGPEAPEAUIMrtResourceManager@@11@Z @ 0x1803860C8 (-GetCurrentContextParameters@@YAJPEAVAppInfo@@PEAPEAGPEAPEAUIMrtResourceManager@@11@Z.c)
+ *     ??1CDevicesFlow@@UEAA@XZ @ 0x1803905A0 (--1CDevicesFlow@@UEAA@XZ.c)
+ *     ?IsProcessWWAHost@@YA_NK@Z @ 0x1803AAEC0 (-IsProcessWWAHost@@YA_NK@Z.c)
+ *     ??1FlowUIBase@@UEAA@XZ @ 0x1803AC4A8 (--1FlowUIBase@@UEAA@XZ.c)
+ *     _CSplashScreenTimer::_MaxLifetimeTimerFired_::_1_::dtor$0 @ 0x1803E4734 (_CSplashScreenTimer--_MaxLifetimeTimerFired_--_1_--dtor$0.c)
+ *     ?Mtc_ValidateFileSize@@YAJPEBGK@Z @ 0x180411FBC (-Mtc_ValidateFileSize@@YAJPEBGK@Z.c)
+ *     ?CheckAndGetCapability@@YAJW4WELL_KNOWN_SID_TYPE@@PEAXPEAHPEAPEAX@Z @ 0x18041741C (-CheckAndGetCapability@@YAJW4WELL_KNOWN_SID_TYPE@@PEAXPEAHPEAPEAX@Z.c)
+ *     ?get_NeighboringFilesQuery@CFileActivatedEventArgs@@UEAAJPEAPEAUIStorageFileQueryResult@Search@Storage@Windows@@@Z @ 0x1804234B0 (-get_NeighboringFilesQuery@CFileActivatedEventArgs@@UEAAJPEAPEAUIStorageFileQueryResult@Search@S.c)
+ *     ?GetAppIdFromProcessId@CallerIdentity@@YAJKPEAPEAG@Z @ 0x180430584 (-GetAppIdFromProcessId@CallerIdentity@@YAJKPEAPEAG@Z.c)
+ *     ?GetCallerProcessImageName@CallerIdentity@@YAJPEAGPEAK@Z @ 0x18043060C (-GetCallerProcessImageName@CallerIdentity@@YAJPEAGPEAK@Z.c)
+ *     ?IsProcessAppContainer@CallerIdentity@@YAJPEAXPEA_N@Z @ 0x180430768 (-IsProcessAppContainer@CallerIdentity@@YAJPEAXPEA_N@Z.c)
+ *     ?GetCallingProcessPackageFullName@CallerIdentity@@YAJPEAPEAG@Z @ 0x1804308AC (-GetCallingProcessPackageFullName@CallerIdentity@@YAJPEAPEAG@Z.c)
+ *     ?GetPackageSidFromProcess@CallerIdentity@@YAJKPEAPEAX@Z @ 0x180430D40 (-GetPackageSidFromProcess@CallerIdentity@@YAJKPEAPEAX@Z.c)
+ *     ?GetPackageSidFromProcessHandle@CallerIdentity@@YAJPEAXPEAPEAX@Z @ 0x180430DB4 (-GetPackageSidFromProcessHandle@CallerIdentity@@YAJPEAXPEAPEAX@Z.c)
+ *     ?IsWindowFromCallingProcessAndVisible@ApiPolicyChecker@CallerIdentity@@YAJPEAUHWND__@@PEAH@Z @ 0x180431E8C (-IsWindowFromCallingProcessAndVisible@ApiPolicyChecker@CallerIdentity@@YAJPEAUHWND__@@PEAH@Z.c)
+ *     ?GetCallingProcessPsmKey@CallerIdentity@@YAJPEAPEAG@Z @ 0x1804323C4 (-GetCallingProcessPsmKey@CallerIdentity@@YAJPEAPEAG@Z.c)
+ *     ?GetPsmKeyFromProcessHandle@CallerIdentity@@YAJPEAXPEAPEAG@Z @ 0x180432428 (-GetPsmKeyFromProcessHandle@CallerIdentity@@YAJPEAXPEAPEAG@Z.c)
+ *     ?GetPsmKeyFromProcessId@CallerIdentity@@YAJKPEAPEAG@Z @ 0x180432494 (-GetPsmKeyFromProcessId@CallerIdentity@@YAJKPEAPEAG@Z.c)
+ *     ?GetPackageFullNameFromWindow@CallerIdentity@@YAJPEAUHWND__@@PEAPEAG@Z @ 0x180432A24 (-GetPackageFullNameFromWindow@CallerIdentity@@YAJPEAUHWND__@@PEAPEAG@Z.c)
+ *     ?GetSystemAppDataKey@@YAJPEBGKPEAPEAUHKEY__@@@Z @ 0x180437604 (-GetSystemAppDataKey@@YAJPEBGKPEAPEAUHKEY__@@@Z.c)
+ *     ?GetFileUriStringFromAppDataUri@@YAJPEBGPEAUIUri@@PEAPEAG@Z @ 0x1804398AC (-GetFileUriStringFromAppDataUri@@YAJPEBGPEAUIUri@@PEAPEAG@Z.c)
+ *     _lambda_c23031b159ec11ec0297862f729f939d_::operator() @ 0x18044D140 (_lambda_c23031b159ec11ec0297862f729f939d_--operator().c)
+ *     ?_InitFromHWND@AppInfo@@AEAAJXZ @ 0x180453F94 (-_InitFromHWND@AppInfo@@AEAAJXZ.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CCaptureByMoving<CAutoHandle<void *>>::~CCaptureByMoving<CAutoHandle<void *>>(
+        CCaptureByMoving<CAutoHandle<void *> > *this)
+{
+  char *obj; // rdx
+
+  obj = (char *)this->_value._obj;
+  this->_value._obj = 0LL;
+  if ( (unsigned __int64)(obj - 1) <= 0xFFFFFFFFFFFFFFFDuLL )
+    CloseHandle(obj);
+}

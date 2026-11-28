@@ -1,0 +1,44 @@
+/*
+ * XREFs of ?SHCreateSingleKindList@@YAJPEBGAEBU_GUID@@PEAPEAX@Z @ 0x180165AA4
+ * Callers:
+ *     ?GetSearchPidlForPictureLibrary@Personalization@SystemSettings@@YAJPEAPEFAU_ITEMIDLIST@@PEBG@Z @ 0x180161C88 (-GetSearchPidlForPictureLibrary@Personalization@SystemSettings@@YAJPEAPEFAU_ITEMIDLIST@@PEBG@Z.c)
+ * Callees:
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x1802DC010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+__int64 __fastcall SHCreateSingleKindList(const unsigned __int16 *a1, const struct _GUID *a2, void **a3)
+{
+  HRESULT v4; // ebx
+  const unsigned __int16 *v6; // [rsp+40h] [rbp+8h] BYREF
+  LPVOID v7; // [rsp+48h] [rbp+10h] BYREF
+
+  v6 = a1;
+  *a3 = 0LL;
+  v7 = 0LL;
+  v4 = CoCreateInstance(
+         &GUID_1c1800c1_3258_44c2_be80_3deadb6c5e39,
+         0LL,
+         1u,
+         &GUID_fdada2fa_894d_47d8_ae78_adf1fd7f28df,
+         &v7);
+  if ( v4 >= 0 )
+  {
+    v6 = 0LL;
+    v4 = (*(__int64 (__fastcall **)(LPVOID, const wchar_t *, GUID *, const unsigned __int16 **))(*(_QWORD *)v7 + 24LL))(
+           v7,
+           L"item",
+           &GUID_1d17905d_aeb6_4ac9_8cd5_2c103f186212,
+           &v6);
+    if ( v4 >= 0 )
+    {
+      v4 = (*(__int64 (__fastcall **)(LPVOID, const unsigned __int16 *, GUID *, void **))(*(_QWORD *)v7 + 32LL))(
+             v7,
+             v6,
+             &GUID_d18f09e2_81c2_4217_a295_43b66fa4e495,
+             a3);
+      (*(void (__fastcall **)(const unsigned __int16 *))(*(_QWORD *)v6 + 16LL))(v6);
+    }
+    (*(void (__fastcall **)(LPVOID))(*(_QWORD *)v7 + 16LL))(v7);
+  }
+  return (unsigned int)v4;
+}

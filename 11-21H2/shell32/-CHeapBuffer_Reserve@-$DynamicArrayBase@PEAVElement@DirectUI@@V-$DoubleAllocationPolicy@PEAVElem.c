@@ -1,0 +1,50 @@
+/*
+ * XREFs of ?CHeapBuffer_Reserve@?$DynamicArrayBase@PEAVElement@DirectUI@@V?$DoubleAllocationPolicy@PEAVElement@DirectUI@@@2@$00$0A@@DirectUI@@CAJPEAV12@I@Z @ 0x180523DA4
+ * Callers:
+ *     ?InsertPtr@?$DynamicArrayBase@PEAVElement@DirectUI@@V?$DoubleAllocationPolicy@PEAVElement@DirectUI@@@2@$00$0A@@DirectUI@@QEAAJIPEAPEAPEAVElement@2@@Z @ 0x180524258 (-InsertPtr@-$DynamicArrayBase@PEAVElement@DirectUI@@V-$DoubleAllocationPolicy@PEAVElement@Direct.c)
+ * Callees:
+ *     ?HAlloc@DirectUI@@YAPEAX_K@Z @ 0x1800DF440 (-HAlloc@DirectUI@@YAPEAX_K@Z.c)
+ */
+
+__int64 __fastcall DirectUI::DynamicArrayBase<DirectUI::Element *,DirectUI::DoubleAllocationPolicy<DirectUI::Element *>,1,0>::CHeapBuffer_Reserve(
+        __int64 a1,
+        unsigned int a2)
+{
+  unsigned int v2; // esi
+  unsigned __int64 v4; // rbx
+  unsigned __int64 v5; // rax
+  void *v6; // r14
+  HANDLE ProcessHeap; // rax
+  LPVOID v8; // rax
+  LPVOID v9; // rax
+
+  v2 = 0;
+  if ( a2 <= *(_DWORD *)(a1 + 16) )
+    return v2;
+  v4 = 2LL * *(unsigned int *)(a1 + 16);
+  if ( v4 > 0xFFFFFFFF || (unsigned int)v4 < a2 )
+    LODWORD(v4) = a2;
+  v5 = 8LL * (unsigned int)v4;
+  if ( v5 > 0xFFFFFFFF )
+  {
+    v2 = -2147024362;
+    goto LABEL_12;
+  }
+  v6 = *(void **)(a1 + 8);
+  if ( !v6 )
+  {
+    v9 = DirectUI::HAlloc((DirectUI *)(unsigned int)v5);
+    *(_QWORD *)(a1 + 8) = v9;
+    if ( v9 )
+      goto LABEL_12;
+    return 2147942414LL;
+  }
+  ProcessHeap = GetProcessHeap();
+  v8 = HeapReAlloc(ProcessHeap, 0, v6, (unsigned int)(8 * v4));
+  if ( !v8 )
+    return 2147942414LL;
+  *(_QWORD *)(a1 + 8) = v8;
+LABEL_12:
+  *(_DWORD *)(a1 + 16) = v4;
+  return v2;
+}

@@ -1,0 +1,37 @@
+/*
+ * XREFs of ?Verify@_SECURITY_CONTEXT@DependencyMiniRepository@ARI@@QEBAJI@Z @ 0x1800243E0
+ * Callers:
+ *     ?Attach@ProcessPackageGraphEntry@ARI@@QEAAJPEBXPEBGH@Z @ 0x1800246F4 (-Attach@ProcessPackageGraphEntry@ARI@@QEAAJPEBXPEBGH@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall ARI::DependencyMiniRepository::_SECURITY_CONTEXT::Verify(
+        ARI::DependencyMiniRepository::_SECURITY_CONTEXT *this,
+        unsigned int a2)
+{
+  __int64 v2; // rdx
+  __int64 v3; // r9
+
+  if ( a2 < 0x14 )
+    return 2147958101LL;
+  if ( *(_DWORD *)this != 1430472019 )
+    return 2147958101LL;
+  if ( *((_DWORD *)this + 1) > a2 )
+    return 2147958101LL;
+  if ( (*((_BYTE *)this + 4) & 3) != 0 )
+    return 2147958101LL;
+  v2 = *((unsigned __int16 *)this + 8);
+  v3 = *((unsigned __int16 *)this + 6);
+  if ( *((unsigned int *)this + 1) < (unsigned __int64)(v3 + v2 + 20)
+    || (unsigned int)v3 > 0x44
+    || *((_WORD *)this + 7) > 0x80u
+    || (unsigned __int16)v2 > 0x2200u )
+  {
+    return 2147958101LL;
+  }
+  else
+  {
+    return 0LL;
+  }
+}

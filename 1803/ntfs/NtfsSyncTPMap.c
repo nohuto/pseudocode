@@ -1,0 +1,157 @@
+/*
+ * XREFs of NtfsSyncTPMap @ 0x1C01A2534
+ * Callers:
+ *     NtfsUpdateTPInfo @ 0x1C01A2768 (NtfsUpdateTPInfo.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall NtfsSyncTPMap(__int64 a1, unsigned __int64 a2, __int64 a3)
+{
+  __int64 v3; // rbp
+  int v4; // ebx
+  __int64 v5; // rsi
+  int v6; // r15d
+  unsigned __int64 v8; // r9
+  unsigned __int64 v9; // rax
+  unsigned int v10; // edi
+  _RTL_BITMAP *v11; // r14
+  BOOLEAN v12; // al
+  unsigned int v13; // edx
+  unsigned int v14; // r8d
+  unsigned int SizeOfBitMap; // r9d
+  _DWORD *v16; // rcx
+  ULONG v17; // edi
+  int v18; // r8d
+  _DWORD *v19; // rcx
+  int v20; // ecx
+  ULONG v21; // ebx
+  ULONG v22; // edi
+  unsigned int v23; // ebx
+  unsigned int v24; // r12d
+  unsigned int v25; // eax
+  unsigned int v26; // ecx
+  __int64 result; // rax
+  BOOLEAN v28; // [rsp+60h] [rbp+8h]
+
+  v3 = *(_QWORD *)(a1 + 64);
+  v4 = 0;
+  v5 = 0LL;
+  v6 = 0;
+  v8 = *(_QWORD *)(v3 + 7824);
+  v9 = v8;
+  if ( a2 > v8 )
+    v9 = a2;
+  if ( v9 < v8 )
+    v10 = 0;
+  else
+    v10 = (v8 != 0) + (unsigned int)((v9 - v8) / *(_QWORD *)(v3 + 7792));
+  v11 = (_RTL_BITMAP *)(v3 + 7776);
+  v12 = RtlTestBit((PRTL_BITMAP)(v3 + 7776), *(_DWORD *)(v3 + 7776) - 1);
+  v13 = *(_DWORD *)(a3 + 28);
+  v28 = v12;
+  if ( v13 )
+  {
+    v14 = *(_DWORD *)(a3 + 28);
+    do
+    {
+      SizeOfBitMap = v11->SizeOfBitMap;
+      if ( v10 >= v11->SizeOfBitMap )
+        break;
+      if ( (unsigned int)v5 < v14 )
+      {
+        v16 = (_DWORD *)(a3 + 32 + 4 * v5);
+        do
+        {
+          if ( *v16 )
+            break;
+          v5 = (unsigned int)(v5 + 1);
+          ++v16;
+        }
+        while ( (unsigned int)v5 < v14 );
+      }
+      if ( (unsigned int)v5 >= v13 )
+        break;
+      v17 = 32 * (v5 - v4) + v10;
+      if ( v17 >= SizeOfBitMap )
+        break;
+      v18 = v5;
+      v19 = (_DWORD *)(a3 + 32 + 4 * v5);
+      do
+      {
+        if ( *v19 != -1 )
+          break;
+        v5 = (unsigned int)(v5 + 1);
+        ++v19;
+      }
+      while ( (unsigned int)v5 < v13 );
+      v20 = 32 * (v5 - v18);
+      if ( (unsigned int)v5 >= v13 && (*(_DWORD *)(a3 + 24) & 0x1F) != 0 )
+        v20 = (*(_DWORD *)(a3 + 24) & 0x1F) + v20 - 32;
+      v21 = SizeOfBitMap - v17;
+      if ( v20 + v17 < SizeOfBitMap )
+        v21 = v20;
+      RtlSetBits(v11, v17, v21);
+      v13 = *(_DWORD *)(a3 + 28);
+      v6 += v21;
+      v22 = v21 + v17;
+      v14 = v13;
+      if ( (unsigned int)v5 >= v13 )
+        break;
+      v23 = *(_DWORD *)(a3 + 4 * v5 + 32);
+      v24 = v22 + 32;
+      v5 = (unsigned int)(v5 + 1);
+      if ( (unsigned int)v5 >= v13 )
+      {
+        v25 = *(_DWORD *)(a3 + 24) & 0x1F;
+        if ( !v25 )
+          v25 = 32;
+        v26 = v11->SizeOfBitMap - v22;
+        if ( v26 >= v25 )
+          v26 = v25;
+        if ( v26 < 0x20 )
+          v23 &= (1 << v26) - 1;
+      }
+      if ( v23 )
+      {
+        do
+        {
+          while ( !(_BYTE)v23 && v23 )
+          {
+            v22 += 8;
+            v23 >>= 8;
+          }
+          while ( (_BYTE)v23 == 0xFF )
+          {
+            RtlSetBits(v11, v22, 8u);
+            v6 += 8;
+            v22 += 8;
+            v23 >>= 8;
+          }
+          if ( (v23 & 1) != 0 )
+          {
+            RtlSetBit(v11, v22);
+            ++v6;
+          }
+          ++v22;
+          v23 >>= 1;
+        }
+        while ( v23 );
+        v13 = *(_DWORD *)(a3 + 28);
+        v14 = v13;
+      }
+      v10 = v24;
+      v4 = v5;
+    }
+    while ( (unsigned int)v5 < v14 );
+    v12 = v28;
+  }
+  if ( !v12 && RtlTestBit(v11, v11->SizeOfBitMap - 1) && v11->SizeOfBitMap > 1 )
+  {
+    --v6;
+    *(_QWORD *)(v3 + 280) += *(_QWORD *)(v3 + 7832) / (unsigned __int64)*(unsigned int *)(v3 + 348);
+  }
+  result = (unsigned int)(v6 * *(_DWORD *)(v3 + 7800));
+  *(_QWORD *)(v3 + 280) += result;
+  return result;
+}

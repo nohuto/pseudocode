@@ -1,10 +1,10 @@
 /*
- * XREFs of PartitionOffset @ 0x1C0002784
+ * XREFs of PartitionOffset @ 0x1C00027B4
  * Callers:
- *     PmGrowPartition @ 0x1C000F6AC (PmGrowPartition.c)
- *     ?PmPartitionRedirect@@YAJPEAU_DEVICE_EXTENSION@@PEAU_PARTITION_EXTENSION@@PEAU_IRP@@PEAX_JK@Z @ 0x1C0010230 (-PmPartitionRedirect@@YAJPEAU_DEVICE_EXTENSION@@PEAU_PARTITION_EXTENSION@@PEAU_IRP@@PEAX_JK@Z.c)
- *     PartitionIoctlBandmgmt @ 0x1C001C20C (PartitionIoctlBandmgmt.c)
- *     PartitionIoctlQueryProperty @ 0x1C001C65C (PartitionIoctlQueryProperty.c)
+ *     PmGrowPartition @ 0x1C001023C (PmGrowPartition.c)
+ *     ?PmPartitionRedirect@@YAJPEAU_DEVICE_EXTENSION@@PEAU_PARTITION_EXTENSION@@PEAU_IRP@@PEAX_JK@Z @ 0x1C0010DC0 (-PmPartitionRedirect@@YAJPEAU_DEVICE_EXTENSION@@PEAU_PARTITION_EXTENSION@@PEAU_IRP@@PEAX_JK@Z.c)
+ *     PartitionIoctlBandmgmt @ 0x1C001D5FC (PartitionIoctlBandmgmt.c)
+ *     PartitionIoctlQueryProperty @ 0x1C001DA4C (PartitionIoctlQueryProperty.c)
  * Callees:
  *     <none>
  */

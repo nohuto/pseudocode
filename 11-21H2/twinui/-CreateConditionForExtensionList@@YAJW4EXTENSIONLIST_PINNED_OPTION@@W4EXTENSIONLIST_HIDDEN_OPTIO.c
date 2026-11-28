@@ -1,0 +1,258 @@
+/*
+ * XREFs of ?CreateConditionForExtensionList@@YAJW4EXTENSIONLIST_PINNED_OPTION@@W4EXTENSIONLIST_HIDDEN_OPTION@@W4EXTENSIONLIST_USAGE_OPTION@@AEBU_tagpropertykey@@PEAPEBGIPEAPEAUICondition@@@Z @ 0x18040166C
+ * Callers:
+ *     ?_GetConditionForFileTypes@CPickerController@@AEAAJW4PICKER_TYPE@@PEAPEAUICondition@@@Z @ 0x18032E4D4 (-_GetConditionForFileTypes@CPickerController@@AEAAJW4PICKER_TYPE@@PEAPEAUICondition@@@Z.c)
+ *     ?v_GetAppExtensionListCondition@CFilePickerController@@EEAAJW4EXTENSIONLIST_PINNED_OPTION@@PEAPEAUICondition@@@Z @ 0x18034A7D0 (-v_GetAppExtensionListCondition@CFilePickerController@@EEAAJW4EXTENSIONLIST_PINNED_OPTION@@PEAPE.c)
+ *     ?_CreateConditionHelper@SharingUI@@AEAAJW4EXTENSIONLIST_PINNED_OPTION@@W4EXTENSIONLIST_HIDDEN_OPTION@@W4EXTENSIONLIST_USAGE_OPTION@@PEAPEAUICondition@@@Z @ 0x1803997C0 (-_CreateConditionHelper@SharingUI@@AEAAJW4EXTENSIONLIST_PINNED_OPTION@@W4EXTENSIONLIST_HIDDEN_OP.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x18000BFA0 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     ??I?$ComPtr@UIStreamReferencePrivate@@@WRL@Microsoft@@QEAA?AV?$ComPtrRef@V?$ComPtr@UIStreamReferencePrivate@@@WRL@Microsoft@@@Details@12@XZ @ 0x180032274 (--I-$ComPtr@UIStreamReferencePrivate@@@WRL@Microsoft@@QEAA-AV-$ComPtrRef@V-$ComPtr@UIStreamRefer.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x1800BAF90 (_guard_xfg_dispatch_icall_nop.c)
+ *     ??8@YAHAEBU_tagpropertykey@@0@Z @ 0x1800EC826 (--8@YAHAEBU_tagpropertykey@@0@Z.c)
+ *     ?SHCombineMultipleConditionsEx@@YAJW4tagCONDITION_TYPE@@PEAPEAUICondition@@IPEAUIConditionFactory2@@AEBU_GUID@@PEAPEAX@Z @ 0x18037B358 (-SHCombineMultipleConditionsEx@@YAJW4tagCONDITION_TYPE@@PEAPEAUICondition@@IPEAUIConditionFactor.c)
+ *     ?_AddConditionToArray@@YAJAEAV?$CCoSimpleArray@PEAUICondition@@$0PPPPPPPO@V?$CSimpleArrayStandardCompareHelper@PEAUICondition@@@@@@PEAUICondition@@@Z @ 0x180403DBC (-_AddConditionToArray@@YAJAEAV-$CCoSimpleArray@PEAUICondition@@$0PPPPPPPO@V-$CSimpleArrayStandar.c)
+ */
+
+__int64 CreateConditionForExtensionList(int a1, int a2, int a3, __int64 a4, __int64 a5, unsigned int a6, ...)
+{
+  struct IConditionFactory2 *v6; // r13
+  int Instance; // ebx
+  struct ICondition **v11; // rsi
+  unsigned __int64 v12; // rdi
+  __int64 *v13; // rbx
+  unsigned int v14; // r14d
+  int v15; // eax
+  __int64 *v16; // rbx
+  int v17; // eax
+  __int64 *v18; // rbx
+  int v19; // eax
+  __int64 v20; // rax
+  __int64 *v21; // rbx
+  unsigned __int64 v22; // r15
+  _QWORD **v23; // r14
+  unsigned int i; // r12d
+  struct ICondition *v25; // rcx
+  __int64 *v26; // rbx
+  int v27; // eax
+  __int64 v28; // rax
+  LPVOID *ppv; // [rsp+28h] [rbp-A1h]
+  __int64 v31; // [rsp+78h] [rbp-51h] BYREF
+  __int64 v32; // [rsp+80h] [rbp-49h] BYREF
+  __int16 v33; // [rsp+88h] [rbp-41h] BYREF
+  __int64 v34; // [rsp+90h] [rbp-39h]
+  struct ICondition **v35; // [rsp+A0h] [rbp-29h] BYREF
+  unsigned __int64 v36; // [rsp+A8h] [rbp-21h]
+  __int64 v37; // [rsp+B0h] [rbp-19h]
+  __int64 v38; // [rsp+B8h] [rbp-11h]
+  LPVOID pv; // [rsp+C0h] [rbp-9h] BYREF
+  unsigned int v40[2]; // [rsp+C8h] [rbp-1h]
+  __int64 v41; // [rsp+D0h] [rbp+7h]
+  __int64 v42; // [rsp+D8h] [rbp+Fh]
+  struct IConditionFactory2 *v44; // [rsp+148h] [rbp+7Fh] BYREF
+  va_list va; // [rsp+148h] [rbp+7Fh]
+  va_list va1; // [rsp+150h] [rbp+87h] BYREF
+
+  va_start(va1, a6);
+  va_start(va, a6);
+  v44 = va_arg(va1, struct IConditionFactory2 *);
+  v6 = v44;
+  v44 = 0LL;
+  v6->lpVtbl = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)va);
+  Instance = CoCreateInstance(
+               &GUID_934d4698_6a59_48f8_9f29_9fb30670320e,
+               0LL,
+               1u,
+               &GUID_71d222e1_432f_429e_8c13_b6dafde5077a,
+               (LPVOID *)va);
+  if ( Instance < 0 )
+    goto LABEL_47;
+  v35 = 0LL;
+  v11 = 0LL;
+  v36 = 0LL;
+  v12 = 0LL;
+  v37 = 0LL;
+  v38 = 0LL;
+  if ( a1 )
+  {
+    v31 = 0LL;
+    v13 = (__int64 *)*Microsoft::WRL::ComPtr<IStreamReferencePrivate>::operator&((__int64)&v31, &v32);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v13);
+    v33 = 11;
+    if ( a1 == 1 )
+    {
+      LOWORD(v34) = -1;
+      v14 = 0;
+    }
+    else
+    {
+      v14 = 0;
+      LOWORD(v34) = 0;
+    }
+    ppv = 0LL;
+    Instance = ((__int64 (__fastcall *)(struct IConditionFactory2 *, void *, __int64, __int16 *))v44->lpVtbl->CreateLeaf)(
+                 v44,
+                 &PKEY_AppContract_Pinned,
+                 1LL,
+                 &v33);
+    if ( Instance >= 0 )
+    {
+      v15 = _AddConditionToArray(&v35, v31);
+      v12 = v36;
+      Instance = v15;
+      v11 = v35;
+    }
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v31);
+    if ( Instance < 0 )
+      goto LABEL_42;
+  }
+  else
+  {
+    v14 = 0;
+  }
+  if ( a2 )
+  {
+    v31 = 0LL;
+    v16 = (__int64 *)*Microsoft::WRL::ComPtr<IStreamReferencePrivate>::operator&((__int64)&v31, &v32);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v16);
+    v33 = 11;
+    LOWORD(v34) = 0;
+    ppv = 0LL;
+    Instance = ((__int64 (__fastcall *)(struct IConditionFactory2 *, void *, __int64, __int16 *))v44->lpVtbl->CreateLeaf)(
+                 v44,
+                 &PKEY_AppContract_Hidden,
+                 1LL,
+                 &v33);
+    if ( Instance >= 0 )
+    {
+      v17 = _AddConditionToArray(&v35, v31);
+      v12 = v36;
+      Instance = v17;
+      v11 = v35;
+    }
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v31);
+    if ( Instance < 0 )
+      goto LABEL_42;
+  }
+  if ( a3 == 1 )
+  {
+    v31 = 0LL;
+    v18 = (__int64 *)*Microsoft::WRL::ComPtr<IStreamReferencePrivate>::operator&((__int64)&v31, &v32);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v18);
+    v33 = 5;
+    v34 = 0LL;
+    ppv = 0LL;
+    Instance = ((__int64 (__fastcall *)(struct IConditionFactory2 *, __int128 *, __int64, __int16 *))v44->lpVtbl->CreateLeaf)(
+                 v44,
+                 &PKEY_AppContract_Relevance,
+                 4LL,
+                 &v33);
+    if ( Instance >= 0 )
+    {
+      v19 = _AddConditionToArray(&v35, v31);
+      v12 = v36;
+      Instance = v19;
+      v11 = v35;
+    }
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v31);
+    if ( Instance < 0 )
+      goto LABEL_42;
+  }
+  if ( !(unsigned int)operator==(a4, (__int64)&PKEY_Null) && a5 && a6 )
+  {
+    pv = 0LL;
+    v20 = 0LL;
+    *(_QWORD *)v40 = 0LL;
+    v41 = 0LL;
+    v42 = 0LL;
+    while ( v14 < a6 )
+    {
+      v31 = 0LL;
+      v21 = (__int64 *)*Microsoft::WRL::ComPtr<IStreamReferencePrivate>::operator&((__int64)&v31, &v32);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v21);
+      v33 = 31;
+      v34 = *(_QWORD *)(a5 + 8LL * v14);
+      ppv = 0LL;
+      Instance = ((__int64 (__fastcall *)(struct IConditionFactory2 *, __int64, __int64, __int16 *))v44->lpVtbl->CreateLeaf)(
+                   v44,
+                   a4,
+                   1LL,
+                   &v33);
+      if ( Instance >= 0 )
+        Instance = _AddConditionToArray(&pv, v31);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v31);
+      v20 = 0LL;
+      ++v14;
+      if ( Instance < 0 )
+      {
+        v22 = *(_QWORD *)v40;
+LABEL_28:
+        v23 = (_QWORD **)pv;
+        goto LABEL_29;
+      }
+    }
+    v22 = *(_QWORD *)v40;
+    if ( !*(_QWORD *)v40 )
+      goto LABEL_28;
+    v31 = 0LL;
+    v26 = (__int64 *)*Microsoft::WRL::ComPtr<IStreamReferencePrivate>::operator&((__int64)&v31, &v32);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v26);
+    v23 = (_QWORD **)pv;
+    Instance = SHCombineMultipleConditionsEx(
+                 1LL,
+                 (struct ICondition **)pv,
+                 v22,
+                 v44,
+                 (const struct _GUID *)ppv,
+                 (void **)v26);
+    if ( Instance >= 0 )
+    {
+      v27 = _AddConditionToArray(&v35, v31);
+      v12 = v36;
+      Instance = v27;
+      v11 = v35;
+    }
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v31);
+    v20 = 0LL;
+LABEL_29:
+    for ( i = 0; i < v22; v20 = i )
+    {
+      (*(void (__fastcall **)(_QWORD *))(*v23[v20] + 16LL))(v23[v20]);
+      ++i;
+    }
+    if ( v23 )
+      CoTaskMemFree(v23);
+    v14 = 0;
+    if ( Instance < 0 )
+    {
+LABEL_42:
+      if ( !v12 )
+        goto LABEL_45;
+      goto LABEL_43;
+    }
+  }
+  if ( !v12 )
+    goto LABEL_45;
+  if ( v12 != 1 )
+  {
+    Instance = SHCombineMultipleConditionsEx(0LL, v11, v12, v44, (const struct _GUID *)ppv, (void **)&v6->lpVtbl);
+    goto LABEL_42;
+  }
+  v25 = *v11;
+  v6->lpVtbl = (struct IConditionFactory2Vtbl *)*v11;
+  ((void (__fastcall *)(struct ICondition *))v25->lpVtbl->AddRef)(v25);
+LABEL_43:
+  v28 = 0LL;
+  do
+  {
+    ((void (__fastcall *)(struct ICondition *))v11[v28]->lpVtbl->Release)(v11[v28]);
+    v28 = ++v14;
+  }
+  while ( v14 < v12 );
+LABEL_45:
+  if ( v11 )
+    CoTaskMemFree(v11);
+LABEL_47:
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)va);
+  return (unsigned int)Instance;
+}

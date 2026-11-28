@@ -1,0 +1,12 @@
+/*
+ * XREFs of sub_1802843CB @ 0x1802843CB
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall sub_1802843CB(__int64 a1, __int64 a2)
+{
+  sub_180200114((void **)(a2 + 40));
+}

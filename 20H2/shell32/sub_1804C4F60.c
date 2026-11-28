@@ -1,0 +1,12 @@
+/*
+ * XREFs of sub_1804C4F60 @ 0x1804C4F60
+ * Callers:
+ *     <none>
+ * Callees:
+ *     sub_1804C4F20 @ 0x1804C4F20 (sub_1804C4F20.c)
+ */
+
+__int64 __fastcall sub_1804C4F60(__int64 a1, int a2, __int64 a3, __int64 a4)
+{
+  return sub_1804C4F20(a1, a2, a3, a4, 0LL);
+}

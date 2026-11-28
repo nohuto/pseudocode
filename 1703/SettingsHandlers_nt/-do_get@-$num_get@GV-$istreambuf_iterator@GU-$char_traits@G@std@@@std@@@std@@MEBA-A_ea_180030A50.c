@@ -1,0 +1,58 @@
+/*
+ * XREFs of ?do_get@?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@GU?$char_traits@G@std@@@2@V32@0AEAVios_base@2@AEAHAEAK@Z @ 0x180030A50
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie @ 0x18001B5E0 (__security_check_cookie.c)
+ *     ?_Getifld@?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@AEBAHPEADAEAV?$istreambuf_iterator@GU?$char_traits@G@std@@@2@1HAEBVlocale@2@@Z @ 0x18002A3E0 (-_Getifld@-$num_get@GV-$istreambuf_iterator@GU-$char_traits@G@std@@@std@@@std@@AEBAHPEADAEAV-$is.c)
+ *     ?equal@?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@QEBA_NAEBV12@@Z @ 0x180035C68 (-equal@-$istreambuf_iterator@_WU-$char_traits@_W@std@@@std@@QEBA_NAEBV12@@Z.c)
+ *     _Stoulx @ 0x18003BCA4 (_Stoulx.c)
+ *     _guard_dispatch_icall_nop @ 0x1800404D0 (_guard_dispatch_icall_nop.c)
+ *     ?getloc@ios_base@std@@QEBA?AVlocale@2@XZ @ 0x1800EF794 (-getloc@ios_base@std@@QEBA-AVlocale@2@XZ.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+_OWORD *__fastcall std::num_get<unsigned short,std::istreambuf_iterator<unsigned short>>::do_get(
+        __int64 a1,
+        _OWORD *a2,
+        __int64 *a3,
+        __int64 a4,
+        __int64 a5,
+        _DWORD *a6,
+        _DWORD *a7)
+{
+  std::locale *v11; // rdx
+  unsigned int v12; // eax
+  int v13; // ebx
+  void (__fastcall ***v14)(_QWORD, __int64); // rax
+  int v16; // [rsp+30h] [rbp-88h] BYREF
+  __int64 v17; // [rsp+38h] [rbp-80h] BYREF
+  _QWORD v18[2]; // [rsp+40h] [rbp-78h] BYREF
+  char v19[32]; // [rsp+50h] [rbp-68h] BYREF
+
+  v18[1] = -2LL;
+  v16 = 0;
+  v11 = (std::locale *)std::ios_base::getloc(a5, &v17);
+  v12 = std::num_get<unsigned short,std::istreambuf_iterator<unsigned short>>::_Getifld(
+          a1,
+          v19,
+          a3,
+          a4,
+          *(_DWORD *)(a5 + 24),
+          v11);
+  v13 = Stoulx(v19, v18, v12, &v16);
+  if ( v17 )
+  {
+    v14 = (void (__fastcall ***)(_QWORD, __int64))(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v17 + 16LL))(v17);
+    if ( v14 )
+      (**v14)(v14, 1LL);
+  }
+  if ( (unsigned __int8)std::istreambuf_iterator<wchar_t>::equal(a3, a4) )
+    *a6 |= 1u;
+  if ( (char *)v18[0] == v19 || v16 )
+    *a6 |= 2u;
+  else
+    *a7 = v13;
+  *a2 = *(_OWORD *)a3;
+  return a2;
+}

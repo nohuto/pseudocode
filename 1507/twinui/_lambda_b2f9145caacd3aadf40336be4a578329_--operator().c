@@ -1,0 +1,34 @@
+/*
+ * XREFs of _lambda_b2f9145caacd3aadf40336be4a578329_::operator() @ 0x1803994D4
+ * Callers:
+ *     ??$LambdaEnumWindowsProc@V_lambda_b2f9145caacd3aadf40336be4a578329_@@@EnumWindowsHelpers@@YAHPEAUHWND__@@_J@Z @ 0x1803990D0 (--$LambdaEnumWindowsProc@V_lambda_b2f9145caacd3aadf40336be4a578329_@@@EnumWindowsHelpers@@YAHPEA.c)
+ * Callees:
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18002B294 (-_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?IsEmpty@CRect@Geometry@@QEBA_NXZ @ 0x180096674 (-IsEmpty@CRect@Geometry@@QEBA_NXZ.c)
+ *     __security_check_cookie @ 0x18013ABF0 (__security_check_cookie.c)
+ */
+
+__int64 __fastcall lambda_b2f9145caacd3aadf40336be4a578329_::operator()(__int64 a1, HWND a2)
+{
+  HRESULT WindowAttribute; // eax
+  __int128 pvAttribute; // [rsp+20h] [rbp-28h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+
+  pvAttribute = 0LL;
+  if ( IsIconic(a2) || GetWindow(a2, 4u) != **(HWND **)a1 )
+    return 1LL;
+  WindowAttribute = DwmGetWindowAttribute(a2, 9u, &pvAttribute, 0x10u);
+  if ( WindowAttribute < 0 )
+  {
+    wil::details::in1diag3::_Log_Hr(
+      retaddr,
+      (void *)0xC3,
+      (__int64)"shell\\twinui\\multitaskingview\\lib\\multitaskingviewanimationcoordinatorbase.cpp",
+      (const char *)(unsigned int)WindowAttribute);
+    return 1LL;
+  }
+  if ( Geometry::CRect::IsEmpty((Geometry::CRect *)&pvAttribute) )
+    return 1LL;
+  *(_OWORD *)*(_QWORD *)(a1 + 8) = pvAttribute;
+  return 0LL;
+}

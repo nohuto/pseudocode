@@ -1,13 +1,13 @@
 /*
- * XREFs of PmGrowPartition @ 0x1C000F6AC
+ * XREFs of PmGrowPartition @ 0x1C001023C
  * Callers:
- *     PmIoctlGrowPartition @ 0x1C0025BC0 (PmIoctlGrowPartition.c)
+ *     PmIoctlGrowPartition @ 0x1C00270E4 (PmIoctlGrowPartition.c)
  * Callees:
- *     PartitionOffset @ 0x1C0002784 (PartitionOffset.c)
- *     PmGetDriveLayoutEx @ 0x1C0002B60 (PmGetDriveLayoutEx.c)
- *     PmWakeupNotificationWorkItem @ 0x1C000353C (PmWakeupNotificationWorkItem.c)
- *     PmInvalidatePartitionTableCache @ 0x1C0005B8C (PmInvalidatePartitionTableCache.c)
- *     PmWritePartitionTable @ 0x1C001ED64 (PmWritePartitionTable.c)
+ *     PartitionOffset @ 0x1C00027B4 (PartitionOffset.c)
+ *     PmGetDriveLayoutEx @ 0x1C0002B90 (PmGetDriveLayoutEx.c)
+ *     PmWakeupNotificationWorkItem @ 0x1C000356C (PmWakeupNotificationWorkItem.c)
+ *     PmInvalidatePartitionTableCache @ 0x1C0005BDC (PmInvalidatePartitionTableCache.c)
+ *     PmWritePartitionTable @ 0x1C00201E4 (PmWritePartitionTable.c)
  */
 
 __int64 __fastcall PmGrowPartition(KSPIN_LOCK *a1, __int64 a2, int *a3, __int64 a4)

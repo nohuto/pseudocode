@@ -1,0 +1,29 @@
+/*
+ * XREFs of ??1CQuickLinks@@EEAA@XZ @ 0x1805359D8
+ * Callers:
+ *     ??_ECQuickLinks@@EEAAPEAXI@Z @ 0x180535AB0 (--_ECQuickLinks@@EEAAPEAXI@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CQuickLinks::~CQuickLinks(CQuickLinks *this)
+{
+  *(_QWORD *)this = &CQuickLinks::`vftable'{for `CObjectWithSite'};
+  *((_QWORD *)this + 2) = &CQuickLinks::`vftable'{for `IDeskBand2'};
+  *((_QWORD *)this + 3) = &CQuickLinks::`vftable'{for `IInputObject2'};
+  *((_QWORD *)this + 4) = &CQuickLinks::`vftable'{for `IPersistStream'};
+  *((_QWORD *)this + 5) = &CQuickLinks::`vftable'{for `IOleCommandTarget'};
+  *((_QWORD *)this + 6) = &CQuickLinks::`vftable'{for `IServiceProvider'};
+  *((_QWORD *)this + 7) = &CQuickLinks::`vftable'{for `IFolderBandToolbar'};
+  *((_QWORD *)this + 12) = &CQuickLinks::`vftable'{for `CToolbarBand'};
+  *((_QWORD *)this + 13) = &CQuickLinks::`vftable'{for `IWinEventHandler'};
+  *((_QWORD *)this + 14) = &CQuickLinks::`vftable'{for `IShellChangeNotify'};
+  *((_QWORD *)this + 15) = &CQuickLinks::`vftable'{for `CDelegateDropTarget'};
+  *((_QWORD *)this + 32) = &CQuickLinks::`vftable'{for `IContextMenu'};
+  *((_QWORD *)this + 33) = &CQuickLinks::`vftable'{for `IShellFolderBand'};
+  *((_QWORD *)this + 34) = &CQuickLinks::`vftable'{for `ISFToolbarTasksCallback'};
+  *((_QWORD *)this + 35) = &CQuickLinks::`vftable'{for `CNotifySubclassWndProc'};
+  *((_QWORD *)this + 59) = &CQuickLinks::`vftable'{for `IDeskBandInfo'};
+  *((_QWORD *)this + 60) = &CQuickLinks::`vftable'{for `IFolderBandPriv'};
+  CISFBand::~CISFBand(this);
+}

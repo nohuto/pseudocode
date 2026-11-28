@@ -1,0 +1,12 @@
+/*
+ * XREFs of _dynamic_atexit_destructor_for__g_emptyString___0 @ 0x1802C9D10
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 dynamic_atexit_destructor_for__g_emptyString___0()
+{
+  return std::wstring::_Tidy_deallocate((__int64)&unk_18037EA90);
+}

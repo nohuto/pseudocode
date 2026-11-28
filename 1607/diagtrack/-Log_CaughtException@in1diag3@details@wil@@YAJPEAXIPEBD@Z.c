@@ -1,0 +1,71 @@
+/*
+ * XREFs of ?Log_CaughtException@in1diag3@details@wil@@YAJPEAXIPEBD@Z @ 0x180084400
+ * Callers:
+ *     _Microsoft::Diagnostics::CTraceManager::ConfigureExpirationTimer_::_1_::catch$0 @ 0x180053E9E (_Microsoft--Diagnostics--CTraceManager--ConfigureExpirationTimer_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CTraceManager::OnUpdateTraceState_::_1_::catch$0 @ 0x180053ED8 (_Microsoft--Diagnostics--CTraceManager--OnUpdateTraceState_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CTraceManager::OnBeginScenarioParsing_::_1_::catch$0 @ 0x180053F5A (_Microsoft--Diagnostics--CTraceManager--OnBeginScenarioParsing_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CTraceManager::OnEndScenarioParsing_::_1_::catch$0 @ 0x180053F91 (_Microsoft--Diagnostics--CTraceManager--OnEndScenarioParsing_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CTraceManager::CancelAllTraces_::_1_::catch$0 @ 0x180053FC8 (_Microsoft--Diagnostics--CTraceManager--CancelAllTraces_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CRingBufferEventStore::FlushPreCompressBuffers_::_1_::catch$0 @ 0x18005538D (_Microsoft--Diagnostics--CRingBufferEventStore--FlushPreCompressBuffers_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::PdcNetworkActivation::LogPdcNetworkEvent_::_1_::catch$0 @ 0x1800560CC (_Microsoft--Diagnostics--PdcNetworkActivation--LogPdcNetworkEvent_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CSystemStateManager::EventTimerCallback_::_1_::catch$0 @ 0x180056106 (_Microsoft--Diagnostics--CSystemStateManager--EventTimerCallback_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CScenarioManager::RuleUpdateThreadProc_::_1_::catch$0 @ 0x1800582CE (_Microsoft--Diagnostics--CScenarioManager--RuleUpdateThreadProc_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CSettingsManager::UnregisterSettingsEndpoint_::_1_::catch$0 @ 0x180059181 (_Microsoft--Diagnostics--CSettingsManager--UnregisterSettingsEndpoint_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CSettingsEndpoint::CreateSettingsEndpointFromRegKey_::_1_::catch$0 @ 0x18005990B (_Microsoft--Diagnostics--CSettingsEndpoint--CreateSettingsEndpointFromRegKey_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CSettingsDownloader::GetQueryParameters_::_1_::catch$0 @ 0x18005A856 (_Microsoft--Diagnostics--CSettingsDownloader--GetQueryParameters_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CSystemStateManager::StaticPowerCallback_::_1_::catch$0 @ 0x18005B3C8 (_Microsoft--Diagnostics--CSystemStateManager--StaticPowerCallback_--_1_--catch$0.c)
+ *     __lambda_09cc488848bba4fc2d57f05402720c8a_::operator()_::_1_::catch$0 @ 0x18005B5D9 (__lambda_09cc488848bba4fc2d57f05402720c8a_--operator()_--_1_--catch$0.c)
+ *     __lambda_66d72d4b35db3247d0db74f15a613883_::operator()_::_1_::catch$0 @ 0x18005B613 (__lambda_66d72d4b35db3247d0db74f15a613883_--operator()_--_1_--catch$0.c)
+ *     __lambda_310048efcdab269897770cbb36e78d7c_::operator()_::_1_::catch$0 @ 0x18005B64D (__lambda_310048efcdab269897770cbb36e78d7c_--operator()_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CRingBuffer::RecoverDirtyHeaderData_::_1_::catch$0 @ 0x18008501E (_Microsoft--Diagnostics--CRingBuffer--RecoverDirtyHeaderData_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::Utils::MethodToTpCallbackAdapterInternal_Microsoft::Diagnostics::CUsageAnalyzer_const___Microsoft::Diagnostics::CUsageAnalyzer::_vcall__8___192___::_1_::catch$0 @ 0x18008CF55 (_Microsoft--Diagnostics--Utils--MethodToTpCallbackAdapterInternal_Microsoft--Diagnostics--CUsage.c)
+ *     _Microsoft::Diagnostics::Utils::MethodToTpCallbackAdapterInternal_Microsoft::Diagnostics::CUsageAnalyzer__Microsoft::Diagnostics::CUsageAnalyzer::ClearReportState_0___::_1_::catch$0 @ 0x18008CFA6 (_Microsoft--Diagnostics--Utils--MethodToTpCallbackAdapterInternal_Microsoft--Diagno_ea_18008CFA6.c)
+ *     _Microsoft::Diagnostics::Utils::MethodToTpCallbackAdapterInternal_Microsoft::Diagnostics::CUsageAnalyzer__Microsoft::Diagnostics::CUsageAnalyzer::LogStatsToSynthetic_0___::_1_::catch$0 @ 0x18008CFFA (_Microsoft--Diagnostics--Utils--MethodToTpCallbackAdapterInternal_Microsoft--Diagno_ea_18008CFFA.c)
+ *     _Microsoft::Diagnostics::CLifetimeManager::CaptureState_::_1_::catch$0 @ 0x180094B9E (_Microsoft--Diagnostics--CLifetimeManager--CaptureState_--_1_--catch$0.c)
+ *     __lambda_86340abf5c0da6ffe5308ab11cc51bb3_::operator()_::_1_::catch$0 @ 0x18009C35E (__lambda_86340abf5c0da6ffe5308ab11cc51bb3_--operator()_--_1_--catch$0.c)
+ *     __lambda_b3ad34f39449116b95c97d810dd44b72_::operator()_::_1_::catch$0 @ 0x18009C844 (__lambda_b3ad34f39449116b95c97d810dd44b72_--operator()_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CSystemStateManager::UnregisterConditionalTimer_::_1_::catch$0 @ 0x18009CE7D (_Microsoft--Diagnostics--CSystemStateManager--UnregisterConditionalTimer_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CSettingsManager::DoCaptureState_::_1_::catch$0 @ 0x1800A0E05 (_Microsoft--Diagnostics--CSettingsManager--DoCaptureState_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CSettingsManager::PushNotificationArrivedCallback_::_1_::catch$0 @ 0x1800A55B7 (_Microsoft--Diagnostics--CSettingsManager--PushNotificationArrivedCallback_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CSettingsManager::RegisterTelemetryFeature_::_1_::catch$0 @ 0x1800A70E2 (_Microsoft--Diagnostics--CSettingsManager--RegisterTelemetryFeature_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CSevilleManager::StaticOnForwardersChanged_::_1_::catch$0 @ 0x1800B0E8D (_Microsoft--Diagnostics--CSevilleManager--StaticOnForwardersChanged_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CScenarioManager::DoCaptureState_::_1_::catch$0 @ 0x1800B9E60 (_Microsoft--Diagnostics--CScenarioManager--DoCaptureState_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CScenarioManager::ExpireTraces_::_1_::catch$0 @ 0x1800B9FD4 (_Microsoft--Diagnostics--CScenarioManager--ExpireTraces_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CEscalationEngine::WorkerCallback_::_1_::catch$0 @ 0x1800CB762 (_Microsoft--Diagnostics--CEscalationEngine--WorkerCallback_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CTraceManager::AddTrace_::_1_::catch$0 @ 0x1800D2405 (_Microsoft--Diagnostics--CTraceManager--AddTrace_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CTraceManager::DoCaptureState_::_1_::catch$0 @ 0x1800EEF1C (_Microsoft--Diagnostics--CTraceManager--DoCaptureState_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CTraceManager::OnNoRemainingEscalations_::_1_::catch$0 @ 0x1800EF5EB (_Microsoft--Diagnostics--CTraceManager--OnNoRemainingEscalations_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CTraceManager::OnServiceShutdown_::_1_::catch$0 @ 0x1800EF665 (_Microsoft--Diagnostics--CTraceManager--OnServiceShutdown_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CTraceManager::OnServiceStartup_::_1_::catch$0 @ 0x1800EF6EE (_Microsoft--Diagnostics--CTraceManager--OnServiceStartup_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CTraceSlotSafeWrapper::CalculateTraceHash_::_1_::catch$0 @ 0x1800F0569 (_Microsoft--Diagnostics--CTraceSlotSafeWrapper--CalculateTraceHash_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CTraceSlotSafeWrapper::FindFirstTraceHashByScenarioId_::_1_::catch$0 @ 0x1800F061C (_Microsoft--Diagnostics--CTraceSlotSafeWrapper--FindFirstTraceHashByScenarioId_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CTraceSlotSafeWrapper::GetOwnerScenarioId_::_1_::catch$0 @ 0x1800F068E (_Microsoft--Diagnostics--CTraceSlotSafeWrapper--GetOwnerScenarioId_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CTraceSlotSafeWrapper::GetOwnerTraceProfileHash_::_1_::catch$0 @ 0x1800F06E6 (_Microsoft--Diagnostics--CTraceSlotSafeWrapper--GetOwnerTraceProfileHash_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CTraceSlotSafeWrapper::GetReadOnlyTraceInfo_::_1_::catch$0 @ 0x1800F0762 (_Microsoft--Diagnostics--CTraceSlotSafeWrapper--GetReadOnlyTraceInfo_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CTraceSlotSafeWrapper::GetTraceSessionRuntimeFiletime_::_1_::catch$0 @ 0x1800F07BB (_Microsoft--Diagnostics--CTraceSlotSafeWrapper--GetTraceSessionRuntimeFiletime_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CTraceSlotSafeWrapper::GetTraceUtcRuntimeFiletime_::_1_::catch$0 @ 0x1800F0813 (_Microsoft--Diagnostics--CTraceSlotSafeWrapper--GetTraceUtcRuntimeFiletime_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CTraceSlotSafeWrapper::IsSlotOwned_::_1_::catch$0 @ 0x1800F086B (_Microsoft--Diagnostics--CTraceSlotSafeWrapper--IsSlotOwned_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CTraceSlotSafeWrapper::IsSlotOwned_::_1_::catch$0_0 @ 0x1800F08C3 (_Microsoft--Diagnostics--CTraceSlotSafeWrapper--IsSlotOwned_--_1_--catch$0_0.c)
+ *     _Microsoft::Diagnostics::CTraceSlotSafeWrapper::IsSlotThrottled_::_1_::catch$0 @ 0x1800F091B (_Microsoft--Diagnostics--CTraceSlotSafeWrapper--IsSlotThrottled_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CTraceSlotSafeWrapper::IsTraceValid_::_1_::catch$0 @ 0x1800F0A09 (_Microsoft--Diagnostics--CTraceSlotSafeWrapper--IsTraceValid_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CTraceSlot::DoCaptureState_::_1_::catch$0 @ 0x1800F1EDC (_Microsoft--Diagnostics--CTraceSlot--DoCaptureState_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CAlternativeSlot::DoCaptureState_::_1_::catch$0 @ 0x1800F3E50 (_Microsoft--Diagnostics--CAlternativeSlot--DoCaptureState_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CAotSlot::DoCaptureState_::_1_::catch$0 @ 0x1800F50D9 (_Microsoft--Diagnostics--CAotSlot--DoCaptureState_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CMiniSlot::DoCaptureState_::_1_::catch$0 @ 0x1800F74CB (_Microsoft--Diagnostics--CMiniSlot--DoCaptureState_--_1_--catch$0.c)
+ *     __lambda_7181411d076547a7228259863e5a7180_::operator()_::_1_::catch$0 @ 0x180113F7C (__lambda_7181411d076547a7228259863e5a7180_--operator()_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CTriggerBufferMonitor::CreateWatsonUtcProviderThrottledReport_::_1_::catch$0 @ 0x180114D61 (_Microsoft--Diagnostics--CTriggerBufferMonitor--CreateWatsonUtcProviderThrottledReport_--_1_--ca.c)
+ *     _Microsoft::Diagnostics::CTraceManager::SnapSlotTrace_::_1_::catch$0 @ 0x18012B211 (_Microsoft--Diagnostics--CTraceManager--SnapSlotTrace_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CTraceManager::StartSlotTrace_::_1_::catch$0 @ 0x18012D1E4 (_Microsoft--Diagnostics--CTraceManager--StartSlotTrace_--_1_--catch$0.c)
+ *     _Microsoft::Diagnostics::CTraceManager::StopSlotTrace_::_1_::catch$0 @ 0x18012DA0C (_Microsoft--Diagnostics--CTraceManager--StopSlotTrace_--_1_--catch$0.c)
+ * Callees:
+ *     ?ReportFailure_CaughtException@details@wil@@YAJPEAXIPEBD110W4FailureType@2@W4SupportedExceptions@2@@Z @ 0x180080A4C (-ReportFailure_CaughtException@details@wil@@YAJPEAXIPEBD110W4FailureType@2@W4SupportedExceptions.c)
+ */
+
+__int64 __fastcall wil::details::in1diag3::Log_CaughtException(
+        wil::details::in1diag3 *this,
+        void *a2,
+        __int64 a3,
+        const char *a4)
+{
+  return wil::details::ReportFailure_CaughtException();
+}

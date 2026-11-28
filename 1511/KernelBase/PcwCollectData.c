@@ -1,0 +1,15 @@
+/*
+ * XREFs of PcwCollectData @ 0x180065360
+ * Callers:
+ *     <none>
+ * Callees:
+ *     PcwpSendIoctl @ 0x180065398 (PcwpSendIoctl.c)
+ */
+
+__int64 __fastcall PcwCollectData(__int64 a1, void *a2, ULONG a3, __int64 a4)
+{
+  __int64 v5; // [rsp+40h] [rbp+8h] BYREF
+
+  v5 = a1;
+  return PcwpSendIoctl(0x224013u, &v5, 8u, a2, a3, a4);
+}

@@ -1,0 +1,18 @@
+/*
+ * XREFs of ?RuntimeClassInitialize@RemoteAppImmersiveIconBroker@@QEAAJXZ @ 0x180354D64
+ * Callers:
+ *     ??$MakeAndInitialize@VRemoteAppImmersiveIconBroker@@V1@$$V@Details@WRL@Microsoft@@YAJPEAPEAVRemoteAppImmersiveIconBroker@@@Z @ 0x18035438C (--$MakeAndInitialize@VRemoteAppImmersiveIconBroker@@V1@$$V@Details@WRL@Microsoft@@YAJPEAPEAVRemo.c)
+ * Callees:
+ *     SHRegGetUSDWORDW @ 0x18040286C (SHRegGetUSDWORDW.c)
+ */
+
+__int64 __fastcall RemoteAppImmersiveIconBroker::RuntimeClassInitialize(RemoteAppImmersiveIconBroker *this)
+{
+  *((_DWORD *)this + 4) = SHRegGetUSDWORDW(
+                            L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+                            L"ImmersiveIconBackgroundSize");
+  *((_DWORD *)this + 5) = SHRegGetUSDWORDW(
+                            L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+                            L"ImmersiveIconSize");
+  return 0LL;
+}

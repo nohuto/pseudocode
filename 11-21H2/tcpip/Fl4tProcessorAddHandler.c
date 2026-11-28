@@ -1,0 +1,12 @@
+/*
+ * XREFs of Fl4tProcessorAddHandler @ 0x1C01B7E70
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall Fl4tProcessorAddHandler(unsigned int a1, unsigned int a2)
+{
+  return NetioStackBlockProcessorAddHandler(qword_1C0210EA8, a1, a2);
+}

@@ -1,0 +1,27 @@
+/*
+ * XREFs of ??$make_shared@$$CBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@$$V@std@@YA?AV?$shared_ptr@$$CBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@0@XZ @ 0x180119148
+ * Callers:
+ *     ?ResolveAppTelemetryMsaUserTicket@IAsimovEvent@Diagnostics@Microsoft@@IEAAXXZ @ 0x1801612B0 (-ResolveAppTelemetryMsaUserTicket@IAsimovEvent@Diagnostics@Microsoft@@IEAAXXZ.c)
+ * Callees:
+ *     ??2@YAPEAX_K@Z @ 0x1801682F4 (--2@YAPEAX_K@Z.c)
+ */
+
+_QWORD *__fastcall std::make_shared<std::wstring const,>(_QWORD *a1)
+{
+  _QWORD *result; // rax
+  _DWORD *v3; // [rsp+40h] [rbp+8h]
+
+  v3 = operator new(0x30uLL);
+  *(_OWORD *)v3 = 0LL;
+  v3[2] = 1;
+  v3[3] = 1;
+  *(_QWORD *)v3 = &std::_Ref_count_obj2<std::wstring const>::`vftable';
+  *((_QWORD *)v3 + 2) = 0LL;
+  *((_QWORD *)v3 + 4) = 0LL;
+  *((_QWORD *)v3 + 5) = 7LL;
+  *((_WORD *)v3 + 8) = 0;
+  a1[1] = v3;
+  result = a1;
+  *a1 = v3 + 4;
+  return result;
+}

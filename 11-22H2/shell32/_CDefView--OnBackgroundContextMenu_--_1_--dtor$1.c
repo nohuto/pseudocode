@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CDefView::OnBackgroundContextMenu_::_1_::dtor$1 @ 0x180372010
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CDefView::OnBackgroundContextMenu_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>((__int64 *)(a2 + 80));
+}

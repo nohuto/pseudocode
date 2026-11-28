@@ -1,0 +1,30 @@
+/*
+ * XREFs of ??_G?$CDeferral@UIFileUpdateRequestDeferral@Provider@Storage@Windows@@@@UEAAPEAXI@Z @ 0x1803258F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1800CC530 (_guard_dispatch_icall_nop.c)
+ *     ??1?$RuntimeClassImpl@U?$RuntimeClassFlags@$00@WRL@Microsoft@@$00$00$0A@U?$IIterator@PEAUIStorageFolder@Storage@Windows@@@Collections@Foundation@Windows@@@Details@WRL@Microsoft@@UEAA@XZ @ 0x18011A540 (--1-$RuntimeClassImpl@U-$RuntimeClassFlags@$00@WRL@Microsoft@@$00$00$0A@U-$IIterator@PEAUIStorag.c)
+ */
+
+_QWORD *__fastcall CDeferral<Windows::Storage::Provider::IFileUpdateRequestDeferral>::`scalar deleting destructor'(
+        _QWORD *a1,
+        volatile int *a2)
+{
+  char v2; // di
+  __int64 v4; // rcx
+
+  v2 = (char)a2;
+  v4 = a1[6];
+  if ( v4 )
+  {
+    a1[6] = 0LL;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 16LL))(v4);
+  }
+  Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Foundation::Collections::IIterator<Windows::Storage::IStorageFolder *>>::~RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Foundation::Collections::IIterator<Windows::Storage::IStorageFolder *>>(
+    (__int64)a1,
+    a2);
+  if ( (v2 & 1) != 0 )
+    operator delete(a1);
+  return a1;
+}

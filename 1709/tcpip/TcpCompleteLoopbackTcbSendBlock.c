@@ -1,0 +1,29 @@
+/*
+ * XREFs of TcpCompleteLoopbackTcbSendBlock @ 0x1C00A9D54
+ * Callers:
+ *     TcpLoopbackTcbSend @ 0x1C00A6B60 (TcpLoopbackTcbSend.c)
+ *     TcpShutdownLoopbackTcb @ 0x1C00A95F4 (TcpShutdownLoopbackTcb.c)
+ * Callees:
+ *     TcpDereferenceTcb @ 0x1C002F030 (TcpDereferenceTcb.c)
+ *     _guard_dispatch_icall_nop @ 0x1C00BBEF0 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall TcpCompleteLoopbackTcbSendBlock(_QWORD **a1, __int64 a2, unsigned int a3)
+{
+  _QWORD **v5; // rcx
+  _QWORD **v6; // rbx
+  __int64 v7; // rcx
+  __int64 result; // rax
+
+  for ( ; *a1; result = FsbFree(v6) )
+  {
+    v5 = (_QWORD **)*a1;
+    *((_DWORD *)v5 + 14) = a3;
+    ((void (__fastcall *)(_QWORD *, _QWORD, _QWORD *))v5[5])(v5[6], a3, v5[8]);
+    v6 = (_QWORD **)*a1;
+    v7 = (*a1)[10];
+    *a1 = (_QWORD *)**a1;
+    TcpDereferenceTcb(v7);
+  }
+  return result;
+}

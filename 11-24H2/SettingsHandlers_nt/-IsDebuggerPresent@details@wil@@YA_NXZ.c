@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?IsDebuggerPresent@details@wil@@YA_NXZ @ 0x1800457DC
+ * Callers:
+ *     ?LogFailure@details@wil@@YAXPEAXIPEBD110W4FailureType@2@AEBUResultStatus@12@PEB_W_NPEA_W_KPEAD7PEAUFailureInfo@2@@Z @ 0x180293358 (-LogFailure@details@wil@@YAXPEAXIPEBD110W4FailureType@2@AEBUResultStatus@12@PEB_W_NPEA_W_KPEAD7P.c)
+ * Callees:
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x1802DC010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+char __fastcall wil::details::IsDebuggerPresent(wil::details *this)
+{
+  char v1; // bl
+
+  v1 = 0;
+  if ( wil::g_fIsDebuggerPresent )
+    return 1;
+  if ( wil::g_pfnIsDebuggerPresent ? (unsigned __int8)wil::g_pfnIsDebuggerPresent(this) : IsDebuggerPresent() )
+    return 1;
+  return v1;
+}

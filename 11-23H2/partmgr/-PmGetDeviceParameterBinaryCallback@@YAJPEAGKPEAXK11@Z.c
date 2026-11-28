@@ -1,9 +1,9 @@
 /*
- * XREFs of ?PmGetDeviceParameterBinaryCallback@@YAJPEAGKPEAXK11@Z @ 0x1C0026850
+ * XREFs of ?PmGetDeviceParameterBinaryCallback@@YAJPEAGKPEAXK11@Z @ 0x1C0027D80
  * Callers:
  *     <none>
  * Callees:
- *     memmove @ 0x1C000B740 (memmove.c)
+ *     memmove @ 0x1C000C2C0 (memmove.c)
  */
 
 __int64 __fastcall PmGetDeviceParameterBinaryCallback(

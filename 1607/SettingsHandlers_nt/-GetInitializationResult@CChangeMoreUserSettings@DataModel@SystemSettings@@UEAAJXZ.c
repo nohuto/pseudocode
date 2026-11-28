@@ -1,0 +1,82 @@
+/*
+ * XREFs of ?GetInitializationResult@CChangeMoreUserSettings@DataModel@SystemSettings@@UEAAJXZ @ 0x180205CE0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$AutoTlsPtr@UTracingContext@TracingInternal@@@TracingInternal@@QEAA@XZ @ 0x18000FD4C (--1-$AutoTlsPtr@UTracingContext@TracingInternal@@@TracingInternal@@QEAA@XZ.c)
+ *     ?GetInitResult@?$CSingletonHelper@W4BackgroundCapability@DataModel@SystemSettings@@@DataModel@SystemSettings@@QEAAJXZ @ 0x18004EA0C (-GetInitResult@-$CSingletonHelper@W4BackgroundCapability@DataModel@SystemSettings@@@DataModel@Sy.c)
+ *     WPP_SF_sq @ 0x18005D5E0 (WPP_SF_sq.c)
+ *     WPP_SF_sqd @ 0x18005D650 (WPP_SF_sqd.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall SystemSettings::DataModel::CChangeMoreUserSettings::GetInitializationResult(
+        SystemSettings::DataModel::CChangeMoreUserSettings *this)
+{
+  int *Value; // rbx
+  unsigned int v3; // ecx
+  unsigned int InitResult; // esi
+  unsigned int v5; // edx
+  __int64 v6; // rdi
+  int v8; // [rsp+28h] [rbp-40h]
+  DWORD v9; // [rsp+78h] [rbp+10h] BYREF
+  int TlsValue; // [rsp+80h] [rbp+18h] BYREF
+  int *v11; // [rsp+88h] [rbp+20h]
+
+  Value = (int *)TlsGetValue(__g_tracingTlsSlot);
+  v9 = -1;
+  if ( !Value )
+  {
+    Value = &TlsValue;
+    TlsValue = 0;
+    v9 = __g_tracingTlsSlot;
+    TlsSetValue(__g_tracingTlsSlot, &TlsValue);
+  }
+  v11 = Value;
+  if ( Value )
+    ++*Value;
+  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && *((char *)WPP_GLOBAL_Control + 28) < 0 )
+  {
+    v3 = 5 * *Value;
+    if ( v3 > 0x1E1 )
+      WPP_SF_sq(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x24u,
+        &WPP_8fae75ca9dd438a4f36bc6809fca4eb7_Traceguids,
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                ",
+        this);
+    else
+      WPP_SF_sq(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x24u,
+        &WPP_8fae75ca9dd438a4f36bc6809fca4eb7_Traceguids,
+        &asc_1803BB160[479LL - v3],
+        this);
+  }
+  InitResult = SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::DataModel::BackgroundCapability>::GetInitResult((__int64)&SystemSettings::DataModel::g_UserManagerSingleton);
+  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && *((char *)WPP_GLOBAL_Control + 28) < 0 )
+  {
+    v5 = 5 * *Value;
+    if ( v5 > 0x1E1 )
+      v6 = 0LL;
+    else
+      v6 = 479LL - v5;
+    v8 = InitResult;
+    WPP_SF_sqd(
+      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      0x25u,
+      &WPP_8fae75ca9dd438a4f36bc6809fca4eb7_Traceguids,
+      &asc_1803BB160[v6],
+      this,
+      v8,
+      -2LL);
+  }
+  if ( Value )
+    --*Value;
+  TracingInternal::AutoTlsPtr<TracingInternal::TracingContext>::~AutoTlsPtr<TracingInternal::TracingContext>(&v9);
+  return InitResult;
+}

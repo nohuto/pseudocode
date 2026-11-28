@@ -1,0 +1,39 @@
+/*
+ * XREFs of ??$invoke@AEAV_lambda_d37e74677d620b695e4cc511192acbc7_@@V?$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@wil@@$$V@std@@YAEAEAV_lambda_d37e74677d620b695e4cc511192acbc7_@@$$QEAV?$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@wil@@@Z @ 0x18024B8A8
+ * Callers:
+ *     ?_Do_call@?$_Func_impl_no_alloc@V_lambda_d37e74677d620b695e4cc511192acbc7_@@EV?$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@wil@@@std@@EEAAE$$QEAV?$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@wil@@@Z @ 0x180252A90 (-_Do_call@-$_Func_impl_no_alloc@V_lambda_d37e74677d620b695e4cc511192acbc7_@@EV-$cloud_store_data.c)
+ * Callees:
+ *     ??1?$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@wil@@QEAA@XZ @ 0x18002E260 (--1-$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@wil@@QEAA@XZ.c)
+ *     ??0?$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@wil@@QEAA@$$QEAV01@@Z @ 0x18024CF38 (--0-$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@wil@@QEAA@$$QEAV01@@Z.c)
+ *     ??0?$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@wil@@QEAA@AEBV01@@Z @ 0x18024D020 (--0-$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@wil@@QEAA@AEBV01@@Z.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x1802DC010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+char __fastcall std::invoke<_lambda_d37e74677d620b695e4cc511192acbc7_ &,wil::cloud_store_data<Windows::Data::Input::RadialControllerSettings>,>(
+        __int64 a1,
+        __int64 a2)
+{
+  __int64 v3; // rsi
+  __int64 v4; // rdi
+  __int64 v5; // rcx
+  _BYTE v7[152]; // [rsp+20h] [rbp-138h] BYREF
+  _BYTE v8[152]; // [rsp+B8h] [rbp-A0h] BYREF
+
+  v3 = wil::cloud_store_data<Windows::Data::Input::RadialControllerSettings>::cloud_store_data<Windows::Data::Input::RadialControllerSettings>(
+         v7,
+         a2);
+  v4 = wil::cloud_store_data<Windows::Data::Input::RadialControllerSettings>::cloud_store_data<Windows::Data::Input::RadialControllerSettings>(
+         v8,
+         v3);
+  v5 = *(_QWORD *)(a1 + 56);
+  if ( !v5 )
+  {
+    std::_Xbad_function_call();
+    __debugbreak();
+  }
+  (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v5 + 16LL))(v5, v4);
+  wil::cloud_store_data<Windows::Data::Input::RadialControllerSettings>::~cloud_store_data<Windows::Data::Input::RadialControllerSettings>(v4);
+  wil::cloud_store_data<Windows::Data::Input::RadialControllerSettings>::~cloud_store_data<Windows::Data::Input::RadialControllerSettings>(v3);
+  return 0;
+}

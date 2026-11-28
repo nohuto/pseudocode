@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??_GCChangeNotify@@QEAAPEAXI@Z @ 0x18023D090
+ * Callers:
+ *     ?s_ThreadProc@CChangeNotify@@SAKPEAX@Z @ 0x180083E40 (-s_ThreadProc@CChangeNotify@@SAKPEAX@Z.c)
+ *     ?SCNInitialize@@YAXPEAPEAUHWND__@@@Z @ 0x18008B660 (-SCNInitialize@@YAXPEAPEAUHWND__@@@Z.c)
+ * Callees:
+ *     ??3CZeroInitNew@@SAXPEAX@Z @ 0x18008D6D8 (--3CZeroInitNew@@SAXPEAX@Z.c)
+ *     ??1CChangeNotify@@QEAA@XZ @ 0x18023CE64 (--1CChangeNotify@@QEAA@XZ.c)
+ */
+
+CChangeNotify *__fastcall CChangeNotify::`scalar deleting destructor'(CChangeNotify *this)
+{
+  CChangeNotify::~CChangeNotify(this);
+  CZeroInitNew::operator delete(this);
+  return this;
+}

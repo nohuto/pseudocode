@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?QueryInterface@CTryHarderItem@@UEAAJAEBU_GUID@@PEAPEAX@Z @ 0x18022BDB0
+ * Callers:
+ *     ?QueryInterface@CTryHarderItem@@W7EAAJAEBU_GUID@@PEAPEAX@Z @ 0x180166B60 (-QueryInterface@CTryHarderItem@@W7EAAJAEBU_GUID@@PEAPEAX@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __fastcall CTryHarderItem::QueryInterface(CTryHarderItem *this, const struct _GUID *a2, void **a3)
+{
+  return QISearch(this, (LPCQITAB)&`CTryHarderItem::QueryInterface'::`2'::qit, a2, a3);
+}

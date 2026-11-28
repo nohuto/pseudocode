@@ -1,0 +1,12 @@
+/*
+ * XREFs of _PropsToXmlEngine::Process_::_1_::dtor$0 @ 0x1805AB6E1
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall PropsToXmlEngine::Process_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  CXPContext::~CXPContext((CXPContext *)(a2 + 48));
+}

@@ -1,0 +1,56 @@
+/*
+ * XREFs of ?IsEvaluatingEdpPolicy@CDelegateDropTarget@@UEAAJPEAH@Z @ 0x180565C30
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ @ 0x18001CB9C (-InternalRelease@-$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800C6CBC (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x18012BF50 (_guard_dispatch_icall_nop.c)
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1801E04B8 (-_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ */
+
+__int64 __fastcall CDelegateDropTarget::IsEvaluatingEdpPolicy(CDelegateDropTarget *this, int *a2)
+{
+  int v4; // eax
+  unsigned int v5; // ebx
+  int v7; // eax
+  __int64 v8[3]; // [rsp+20h] [rbp-18h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+
+  *a2 = 0;
+  v8[0] = 0LL;
+  if ( *((_QWORD *)this + 2) )
+  {
+    Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(v8);
+    v4 = (***((__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))this + 2))(
+           *((_QWORD *)this + 2),
+           &GUID_390e3878_fd55_4e18_819d_4682081c0cfd,
+           v8);
+    if ( v4 >= 0 )
+    {
+      v7 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v8[0] + 32LL))(v8[0], a2);
+      v5 = v7;
+      if ( v7 < 0 )
+      {
+        wil::details::in1diag3::Return_Hr(
+          retaddr,
+          (void *)0x165,
+          (__int64)"shell\\lib\\droptgt.cpp",
+          (const char *)(unsigned int)v7);
+        goto LABEL_5;
+      }
+    }
+    else
+    {
+      wil::details::in1diag3::_Log_Hr(
+        retaddr,
+        355LL,
+        (__int64)"shell\\lib\\droptgt.cpp",
+        (const char *)(unsigned int)v4);
+    }
+  }
+  v5 = 0;
+LABEL_5:
+  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(v8);
+  return v5;
+}

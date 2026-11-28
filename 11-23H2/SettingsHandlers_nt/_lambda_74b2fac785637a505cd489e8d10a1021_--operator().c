@@ -1,0 +1,34 @@
+/*
+ * XREFs of _lambda_74b2fac785637a505cd489e8d10a1021_::operator() @ 0x180131120
+ * Callers:
+ *     Microsoft::WRL::Details::DelegateArgTraits_long_(__cdecl_Windows::Foundation::IAsyncOperationCompletedHandler_impl_Windows::Foundation::Internal::AggregateType_Windows::Storage::StorageFolder___Windows::Storage::IStorageFolder_____::_)(Windows::Foundation::IAsyncOperation_Windows::Storage::StorageFolder______enum_ABI::Windows::Foundation::AsyncStatus)_::DelegateInvokeHelper_Windows::Foundation::IAsyncOperationCompletedHandler_Windows::Storage::StorageFolder_____lambda_74b2fac785637a505cd489e8d10a1021___1_Windows::Foundation::IAsyncOperation_Windows::Storage::StorageFolder______enum_ABI::Windows::Foundation::AsyncStatus_::Invoke @ 0x180131F50 (Microsoft--WRL--Details--DelegateArgTraits_long_(__cdecl_Windows--Foundation--IAsyn_ea_180131F50.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180010960 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     ?InvokePickerCommon@Personalization@SystemSettings@@YAXPEAU?$IAsyncOperation@PEAVStorageFolder@Storage@Windows@@@Foundation@Windows@@PEAVISlideshowSingleton@12@_N@Z @ 0x180187260 (-InvokePickerCommon@Personalization@SystemSettings@@YAXPEAU-$IAsyncOperation@PEAVStorageFolder@S.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x18025BC90 (_guard_xfg_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall lambda_74b2fac785637a505cd489e8d10a1021_::operator()(
+        __int64 a1,
+        __int64 (__fastcall ***a2)(_QWORD, GUID *, __int64 *),
+        int a3)
+{
+  __int64 (__fastcall *v4)(_QWORD, GUID *, __int64 *); // rbx
+  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
+  int v7; // [rsp+40h] [rbp+18h] BYREF
+
+  v6 = a1;
+  v7 = 0;
+  if ( a3 != 1 )
+  {
+    v6 = 0LL;
+    v4 = **a2;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v6);
+    v7 = v4(a2, &GUID_00000036_0000_0000_c000_000000000046, &v6);
+    if ( v7 >= 0 )
+      (*(void (__fastcall **)(__int64, int *))(*(_QWORD *)v6 + 64LL))(v6, &v7);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v6);
+  }
+  SystemSettings::Personalization::InvokePickerCommon(a2, &qword_1803880F8, 0LL);
+  return 0LL;
+}

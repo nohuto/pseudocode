@@ -1,0 +1,12 @@
+/*
+ * XREFs of sub_18016F080 @ 0x18016F080
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall sub_18016F080(__int64 a1)
+{
+  return sub_180509C50(a1 - 16);
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CCallerInformation::PopulateFromCallingProcess_::_1_::dtor$4 @ 0x180421845
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CCallerInformation::PopulateFromCallingProcess_::_1_::dtor_4(__int64 a1, __int64 a2)
+{
+  CMemString<CMemString_PolicyCoTaskMem>::~CMemString<CMemString_PolicyCoTaskMem>((LPVOID *)(a2 + 64));
+}

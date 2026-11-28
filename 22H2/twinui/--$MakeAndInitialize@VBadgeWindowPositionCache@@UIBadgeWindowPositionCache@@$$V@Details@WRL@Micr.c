@@ -1,0 +1,55 @@
+/*
+ * XREFs of ??$MakeAndInitialize@VBadgeWindowPositionCache@@UIBadgeWindowPositionCache@@$$V@Details@WRL@Microsoft@@YAJPEAPEAUIBadgeWindowPositionCache@@@Z @ 0x1801FEB68
+ * Callers:
+ *     ?BadgeWindowPositionCache_CreateInstance@@YAJAEBU_GUID@@PEAPEAX@Z @ 0x1801FF950 (-BadgeWindowPositionCache_CreateInstance@@YAJAEBU_GUID@@PEAPEAX@Z.c)
+ * Callees:
+ *     InlineIsEqualGUID @ 0x18004AEF0 (InlineIsEqualGUID.c)
+ *     ?Release@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UIBrowserTrackEventsCallback@@@Details@WRL@Microsoft@@UEAAKXZ @ 0x18009D710 (-Release@-$RuntimeClassImpl@U-$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UIBrowserTrackEve.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x1800B8828 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x1800E5AB0 (_guard_dispatch_icall_nop.c)
+ *     ??0BadgeWindowPositionCache@@QEAA@XZ @ 0x1801FF5C0 (--0BadgeWindowPositionCache@@QEAA@XZ.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<BadgeWindowPositionCache,IBadgeWindowPositionCache,>(
+        BadgeWindowPositionCache **a1)
+{
+  BadgeWindowPositionCache *v2; // rax
+  unsigned int v3; // edi
+  BadgeWindowPositionCache *v4; // rbx
+  const GUID *v5; // rcx
+  volatile int *v6; // rdx
+
+  *a1 = 0LL;
+  v2 = (BadgeWindowPositionCache *)operator new(0x90uLL, (const struct std::nothrow_t *)&std::nothrow);
+  if ( v2 )
+  {
+    v4 = BadgeWindowPositionCache::BadgeWindowPositionCache(v2);
+    *a1 = 0LL;
+    if ( InlineIsEqualGUID(&GUID_6aabce8f_833f_45eb_9899_9319e844b69e, &GUID_00000000_0000_0000_c000_000000000046) )
+    {
+      *a1 = v4;
+      (*(void (__fastcall **)(BadgeWindowPositionCache *))(*(_QWORD *)v4 + 8LL))(v4);
+      v3 = 0;
+    }
+    else if ( InlineIsEqualGUID(v5, v5) )
+    {
+      *a1 = v4;
+      v3 = 0;
+      (*(void (__fastcall **)(BadgeWindowPositionCache *))(*(_QWORD *)v4 + 8LL))(v4);
+    }
+    else
+    {
+      v3 = -2147467262;
+    }
+    if ( v4 )
+      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IBrowserTrackEventsCallback>::Release(
+        (__int64)v4,
+        v6);
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return v3;
+}

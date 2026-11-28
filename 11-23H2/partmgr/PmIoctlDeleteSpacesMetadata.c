@@ -1,9 +1,9 @@
 /*
- * XREFs of PmIoctlDeleteSpacesMetadata @ 0x1C001F1DC
+ * XREFs of PmIoctlDeleteSpacesMetadata @ 0x1C002065C
  * Callers:
- *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C00038D0 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0003900 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
- *     PmDeleteSpacesMetadata @ 0x1C001F13C (PmDeleteSpacesMetadata.c)
+ *     PmDeleteSpacesMetadata @ 0x1C00205BC (PmDeleteSpacesMetadata.c)
  */
 
 __int64 __fastcall PmIoctlDeleteSpacesMetadata(__int64 a1)

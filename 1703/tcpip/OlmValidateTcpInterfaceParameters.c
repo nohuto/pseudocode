@@ -1,0 +1,19 @@
+/*
+ * XREFs of OlmValidateTcpInterfaceParameters @ 0x1C0087028
+ * Callers:
+ *     OlmQueryNsiForTcpInterfaceParameters @ 0x1C0086F2C (OlmQueryNsiForTcpInterfaceParameters.c)
+ *     OlmSetTcpInterfaceParametersByLuid @ 0x1C0125FE8 (OlmSetTcpInterfaceParametersByLuid.c)
+ * Callees:
+ *     <none>
+ */
+
+bool __fastcall OlmValidateTcpInterfaceParameters(_WORD *a1)
+{
+  __int16 v1; // ax
+
+  return *a1
+      && (unsigned __int16)(*a1 - 256) > 0xFEFEu
+      && (v1 = a1[1]) != 0
+      && (unsigned __int16)(v1 - 601) > 0xFDA5u
+      && (unsigned __int16)(a1[2] - 2) > 0xFFFCu;
+}

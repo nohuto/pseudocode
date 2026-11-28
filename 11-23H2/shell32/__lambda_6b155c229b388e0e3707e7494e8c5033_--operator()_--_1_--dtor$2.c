@@ -1,0 +1,12 @@
+/*
+ * XREFs of __lambda_6b155c229b388e0e3707e7494e8c5033_::operator()_::_1_::dtor$2 @ 0x180112F60
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall _lambda_6b155c229b388e0e3707e7494e8c5033_::operator()_::_1_::dtor_2(__int64 a1, __int64 a2)
+{
+  return ATL::CComPtr<IWICBitmap>::~CComPtr<IWICBitmap>((__int64 *)(a2 + 48));
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CDUIViewFrame::SetLayoutDefinition_::_1_::dtor$0 @ 0x1805E8B20
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CDUIViewFrame::SetLayoutDefinition_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  DirectUI::AutoDefer::~AutoDefer((DirectUI::AutoDefer *)(a2 + 96));
+}

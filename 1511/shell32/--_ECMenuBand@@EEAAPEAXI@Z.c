@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??_ECMenuBand@@EEAAPEAXI@Z @ 0x18011CD50
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3CZeroInitNew@@SAXPEAX@Z @ 0x1800A8E24 (--3CZeroInitNew@@SAXPEAX@Z.c)
+ *     ??1CMenuBand@@EEAA@XZ @ 0x18011E2B0 (--1CMenuBand@@EEAA@XZ.c)
+ */
+
+CMenuBand *__fastcall CMenuBand::`vector deleting destructor'(CMenuBand *this, char a2)
+{
+  CMenuBand::~CMenuBand(this);
+  if ( (a2 & 1) != 0 )
+    CZeroInitNew::operator delete(this);
+  return this;
+}

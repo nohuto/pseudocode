@@ -1,49 +1,46 @@
 /*
- * XREFs of ?PmIoctlDsmConversionQuery@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C001E800
+ * XREFs of ?PmIoctlDsmConversionQuery@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C001FC80
  * Callers:
- *     PmIoctlDsm @ 0x1C001D9C0 (PmIoctlDsm.c)
+ *     PmIoctlDsm @ 0x1C001EE40 (PmIoctlDsm.c)
  * Callees:
- *     memset @ 0x1C000BA40 (memset.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
  */
 
 __int64 __fastcall PmIoctlDsmConversionQuery(struct _DEVICE_OBJECT *a1, struct _IRP *a2)
 {
-  struct _IRP *MasterIrp; // rsi
+  _DWORD *v2; // rsi
   unsigned int v3; // ebx
-  struct _KMUTANT *DeviceExtension; // rbp
+  __int64 v4; // rbp
   __int128 v6; // xmm6
-  size_t Length; // r13
+  size_t v7; // r13
   __int64 v8; // rdi
   char v9; // al
-  struct _KMUTANT *v10; // rcx
-  unsigned __int64 p_MutantListEntry; // rdx
+  _QWORD *v10; // rcx
+  unsigned __int64 v11; // rdx
   __int64 v12; // rdi
   char v13; // al
 
-  MasterIrp = a2->AssociatedIrp.MasterIrp;
+  v2 = (_DWORD *)*((_QWORD *)a2 + 3);
   v3 = 0;
-  DeviceExtension = (struct _KMUTANT *)a1->DeviceExtension;
+  v4 = *((_QWORD *)a1 + 8);
   v6 = 0LL;
-  Length = a2->Tail.Overlay.CurrentStackLocation->Parameters.Read.Length;
-  if ( (MasterIrp->AssociatedIrp.IrpCount & 0xFFFFFFF0) == 0x10 )
+  v7 = *(unsigned int *)(*((_QWORD *)a2 + 23) + 8LL);
+  if ( (v2[6] & 0xFFFFFFF0) == 0x10 )
   {
-    v8 = *(&MasterIrp->Flags + 1);
-    KeWaitForSingleObject(&DeviceExtension[1], Executive, 0, 0, 0LL);
+    v8 = (unsigned int)v2[5];
+    KeWaitForSingleObject((PVOID)(v4 + 56), Executive, 0, 0, 0LL);
     v9 = 0;
-    v10 = *(struct _KMUTANT **)&DeviceExtension[16].Header.Lock;
-    p_MutantListEntry = 0LL;
-    if ( v10 != &DeviceExtension[16] )
+    v10 = *(_QWORD **)(v4 + 896);
+    v11 = 0LL;
+    if ( v10 != (_QWORD *)(v4 + 896) )
     {
       while ( 1 )
       {
-        p_MutantListEntry = (unsigned __int64)&v10[-3].MutantListEntry;
-        if ( v10->MutantListEntry.Blink == *(struct _LIST_ENTRY **)((char *)&MasterIrp->Type + v8)
-          && *(PMDL *)(p_MutantListEntry + 184) == *(PMDL *)((char *)&MasterIrp->MdlAddress + v8) )
-        {
+        v11 = (unsigned __int64)(v10 - 18);
+        if ( v10[4] == *(_QWORD *)((char *)v2 + v8) && *(_QWORD *)(v11 + 184) == *(_QWORD *)((char *)v2 + v8 + 8) )
           break;
-        }
-        v10 = *(struct _KMUTANT **)&v10->Header.Lock;
-        if ( v10 == &DeviceExtension[16] )
+        v10 = (_QWORD *)*v10;
+        if ( v10 == (_QWORD *)(v4 + 896) )
         {
           v12 = 0LL;
           goto LABEL_8;
@@ -52,22 +49,22 @@ __int64 __fastcall PmIoctlDsmConversionQuery(struct _DEVICE_OBJECT *a1, struct _
       v9 = 1;
     }
     v13 = -v9;
-    v12 = p_MutantListEntry & -(__int64)(v13 != 0);
+    v12 = v11 & -(__int64)(v13 != 0);
     if ( v12 )
-      v6 = *(_OWORD *)((p_MutantListEntry & -(__int64)(v13 != 0)) + 0x40);
+      v6 = *(_OWORD *)((v11 & -(__int64)(v13 != 0)) + 0x40);
 LABEL_8:
-    KeReleaseMutex(DeviceExtension + 1, 0);
+    KeReleaseMutex((PRKMUTEX)(v4 + 56), 0);
     if ( v12 )
     {
-      memset(MasterIrp, 0, Length);
-      *(_DWORD *)(&MasterIrp->Size + 1) = -2147483620;
-      *(_DWORD *)&MasterIrp->Type = 36;
-      HIDWORD(MasterIrp->AssociatedIrp.SystemBuffer) = 36;
-      LODWORD(MasterIrp->ThreadListEntry.Flink) = Length - 36;
-      LODWORD(MasterIrp->MdlAddress) = 0;
-      HIDWORD(MasterIrp->ThreadListEntry.Flink) = 20;
-      *(_OWORD *)&MasterIrp->ThreadListEntry.Blink = v6;
-      a2->IoStatus.Information = 56LL;
+      memset(v2, 0, v7);
+      v2[1] = -2147483620;
+      *v2 = 36;
+      v2[7] = 36;
+      v2[8] = v7 - 36;
+      v2[2] = 0;
+      v2[9] = 20;
+      *(_OWORD *)(v2 + 10) = v6;
+      *((_QWORD *)a2 + 7) = 56LL;
     }
     else
     {

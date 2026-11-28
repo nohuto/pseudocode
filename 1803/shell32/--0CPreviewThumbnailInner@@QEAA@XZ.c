@@ -1,0 +1,25 @@
+/*
+ * XREFs of ??0CPreviewThumbnailInner@@QEAA@XZ @ 0x18000E78C
+ * Callers:
+ *     ?Create@CPreviewThumbnailInner@@SAJPEAVElement@DirectUI@@PEAKPEAPEAV23@@Z @ 0x18001D6E0 (-Create@CPreviewThumbnailInner@@SAJPEAVElement@DirectUI@@PEAKPEAPEAV23@@Z.c)
+ * Callees:
+ *     ??0CElementWithSite@@QEAA@XZ @ 0x18006C984 (--0CElementWithSite@@QEAA@XZ.c)
+ */
+
+CPreviewThumbnailInner *__fastcall CPreviewThumbnailInner::CPreviewThumbnailInner(CPreviewThumbnailInner *this)
+{
+  CPreviewThumbnailInner *result; // rax
+
+  CElementWithSite::CElementWithSite(this);
+  *(_QWORD *)this = &CPreviewThumbnailInner::`vftable'{for `DirectUI::Element'};
+  *((_QWORD *)this + 24) = &CPreviewThumbnailInner::`vftable'{for `IUnknown'};
+  *((_QWORD *)this + 25) = &CPreviewThumbnailInner::`vftable'{for `CElementWithSite'};
+  *((_QWORD *)this + 27) = &CPreviewThumbnailInner::`vftable'{for `IDispatch'};
+  *((_QWORD *)this + 28) = &CPreviewThumbnailInner::`vftable'{for `IFrameNotificationClient'};
+  *((_QWORD *)this + 29) = &CPreviewThumbnailInner::`vftable'{for `IFrameShellViewClient'};
+  *((_QWORD *)this + 30) = &CPreviewThumbnailInner::`vftable'{for `IFileDialogEvents'};
+  result = this;
+  *((_QWORD *)this + 40) = 0LL;
+  *((_DWORD *)this + 75) = -2147467259;
+  return result;
+}

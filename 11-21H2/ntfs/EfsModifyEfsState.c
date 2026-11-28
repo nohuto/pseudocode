@@ -1,0 +1,196 @@
+/*
+ * XREFs of EfsModifyEfsState @ 0x1C029BB8C
+ * Callers:
+ *     EfsFileControl @ 0x1C0296690 (EfsFileControl.c)
+ * Callees:
+ *     NtfsDecrementCloseCounts @ 0x1C00169C0 (NtfsDecrementCloseCounts.c)
+ *     NtOfsSetLength @ 0x1C0132678 (NtOfsSetLength.c)
+ *     NtOfsPutData @ 0x1C013F120 (NtOfsPutData.c)
+ *     NtOfsFlushAttribute @ 0x1C018D3EC (NtOfsFlushAttribute.c)
+ *     NtOfsCreateAttributeEx @ 0x1C018D444 (NtOfsCreateAttributeEx.c)
+ *     NtOfsMarkFileModified @ 0x1C02934C8 (NtOfsMarkFileModified.c)
+ *     EfsGetEfsStreamInfo @ 0x1C02970E0 (EfsGetEfsStreamInfo.c)
+ *     EfsSetEfsStreamInfo @ 0x1C0297F70 (EfsSetEfsStreamInfo.c)
+ *     EfsCreateEmptyOrRemoveStreamTransitionMetadata @ 0x1C029AD6C (EfsCreateEmptyOrRemoveStreamTransitionMetadata.c)
+ *     EfsReadEfsData @ 0x1C029C074 (EfsReadEfsData.c)
+ *     EfspGetEfsStreamForWrite @ 0x1C029D338 (EfspGetEfsStreamForWrite.c)
+ *     EfspTraceLogAssert @ 0x1C029E1E4 (EfspTraceLogAssert.c)
+ */
+
+__int64 __fastcall EfsModifyEfsState(int a1, __int64 a2, _QWORD *a3, char a4)
+{
+  __int64 v8; // rcx
+  int EfsData; // ebx
+  __int64 v10; // r8
+  __int64 v11; // r9
+  char v12; // r9
+  char v13; // r8
+  size_t v14; // rdx
+  _OWORD *v15; // rcx
+  _WORD *v16; // rdi
+  __int64 v17; // r8
+  int v18; // eax
+  unsigned int v19; // edi
+  void *v20; // r15
+  unsigned int Size[3]; // [rsp+44h] [rbp-A4h] BYREF
+  __int64 v23; // [rsp+50h] [rbp-98h] BYREF
+  void *Src; // [rsp+58h] [rbp-90h] BYREF
+  PVOID v25; // [rsp+60h] [rbp-88h] BYREF
+  __int64 v26; // [rsp+68h] [rbp-80h] BYREF
+  int v27; // [rsp+70h] [rbp-78h] BYREF
+  unsigned int v28; // [rsp+74h] [rbp-74h] BYREF
+  __int64 v29; // [rsp+78h] [rbp-70h] BYREF
+  PVOID P; // [rsp+80h] [rbp-68h]
+  _QWORD v31[7]; // [rsp+88h] [rbp-60h] BYREF
+
+  v26 = 0LL;
+  P = 0LL;
+  v28 = 0;
+  v27 = 0;
+  Src = 0LL;
+  memset(Size, 0, sizeof(Size));
+  v25 = 0LL;
+  LODWORD(v23) = 0;
+  v29 = 0LL;
+  memset(v31, 0, 48);
+  EfsData = EfsReadEfsData(a2, (int)a3, (__int64)&v28, (__int64)&v27);
+  if ( EfsData < 0 )
+    goto LABEL_47;
+  if ( v27 != 0x10000 )
+  {
+    EfsData = -1073741595;
+    v10 = 2659LL;
+LABEL_4:
+    v11 = (unsigned int)EfsData;
+LABEL_5:
+    EfspTraceLogAssert(v8, 6LL, v10, v11);
+    goto LABEL_47;
+  }
+  EfsData = EfspGetEfsStreamForWrite(P, v28, &Src, Size);
+  if ( EfsData < 0 )
+    goto LABEL_47;
+  if ( a1 == 5 )
+    goto LABEL_28;
+  if ( a1 == 6 )
+  {
+    Size[1] = 1;
+    LOBYTE(Size[2]) = 0;
+    goto LABEL_20;
+  }
+  if ( a1 != 8 )
+  {
+    if ( a1 != 9 )
+    {
+      EfsData = -1073741811;
+      v10 = 2875LL;
+      goto LABEL_4;
+    }
+LABEL_28:
+    Size[1] = 0;
+    LOBYTE(Size[2]) = 0;
+    if ( a1 != 9 )
+      goto LABEL_20;
+    if ( !a4 )
+    {
+      v11 = 3221225488LL;
+      EfsData = -1073741808;
+      v10 = 2799LL;
+      goto LABEL_5;
+    }
+    v19 = Size[0];
+    v20 = Src;
+    EfsData = EfsGetEfsStreamInfo(Src, Size[0], 11, &v29, 8);
+    if ( EfsData < 0 || !(_DWORD)v29 && (v29 & 0x300000000LL) == 0 )
+      goto LABEL_47;
+    if ( (_DWORD)v29 != 1 || (v29 & 0x100000000LL) == 0 )
+    {
+      v11 = 3221225488LL;
+      EfsData = -1073741808;
+      v10 = 2830LL;
+      goto LABEL_5;
+    }
+    EfsData = EfsGetEfsStreamInfo(v20, v19, (int)v29 + 9, v31, 48);
+    if ( EfsData < 0 )
+      goto LABEL_47;
+    if ( (*(_BYTE *)(v31[1] + 12LL) & 1) != 0 )
+    {
+      v11 = 3221225488LL;
+      EfsData = -1073741808;
+      v10 = 2849LL;
+      goto LABEL_5;
+    }
+    v12 = 1;
+    v13 = 0;
+    v14 = v19;
+    v15 = v20;
+    goto LABEL_40;
+  }
+  if ( !a4 )
+  {
+    v11 = 3221225488LL;
+    EfsData = -1073741808;
+    v10 = 2700LL;
+    goto LABEL_5;
+  }
+  EfsData = EfsGetEfsStreamInfo(Src, Size[0], 11, &Size[1], 8);
+  if ( EfsData < 0 )
+    goto LABEL_47;
+  if ( Size[1] == 1 )
+  {
+    if ( (Size[2] & 2) == 0 )
+      EfsData = -1073741757;
+    goto LABEL_47;
+  }
+  Size[1] = 1;
+  LOBYTE(Size[2]) = 2;
+  v12 = 0;
+  v13 = 1;
+  v14 = Size[0];
+  v15 = Src;
+LABEL_40:
+  EfsData = EfsCreateEmptyOrRemoveStreamTransitionMetadata(v15, v14, v13, v12, &v25, &v23);
+  if ( EfsData < 0 )
+    goto LABEL_47;
+  Src = v25;
+  Size[0] = v23;
+LABEL_20:
+  EfsData = EfsSetEfsStreamInfo(Src, Size[0], 11, (__int64)&Size[1], 8);
+  if ( EfsData >= 0 )
+  {
+    EfsData = NtOfsCreateAttributeEx((__int64)a3, a2, &DestinationString, 0x100u, 2, 1, (__int16 **)&v26);
+    if ( EfsData >= 0 )
+    {
+      if ( v25 )
+        NtOfsSetLength((__int64)a3, v26, Size[0]);
+      v16 = (_WORD *)v26;
+      NtOfsPutData((__int64)a3, v26, 0LL, Size[0], (__int64 *)Src);
+      if ( !v16 || (unsigned __int8)XboxCryptoSupported() )
+      {
+        v18 = 1;
+      }
+      else
+      {
+        if ( (unsigned __int16)(*v16 - 1795) > 2u )
+          goto LABEL_45;
+        v18 = 0;
+      }
+      if ( !v18 )
+      {
+LABEL_46:
+        NtOfsMarkFileModified((__int64)a3, a2, v17, 0x40000);
+        goto LABEL_47;
+      }
+LABEL_45:
+      NtOfsFlushAttribute(a3, v26, 0);
+      goto LABEL_46;
+    }
+  }
+LABEL_47:
+  if ( v26 )
+    NtfsDecrementCloseCounts((int)a3, v26, 0LL, 1, 0, 1, 0LL);
+  if ( P )
+    ExFreePoolWithTag(P, 0);
+  if ( v25 )
+    ExFreePoolWithTag(v25, 0);
+  return (unsigned int)EfsData;
+}

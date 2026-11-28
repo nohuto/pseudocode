@@ -1,0 +1,80 @@
+/*
+ * XREFs of ?SHRegGetDWORD@@YAJPEAUHKEY__@@PEBG1PEAK@Z @ 0x180097DE8
+ * Callers:
+ *     ?Initialize@BannerSettings@Banners@FileExplorer@Windows@Microsoft@@QEAAJXZ @ 0x18004AEA4 (-Initialize@BannerSettings@Banners@FileExplorer@Windows@Microsoft@@QEAAJXZ.c)
+ *     TryToResetToRecommendedApp @ 0x18004B14C (TryToResetToRecommendedApp.c)
+ *     ?_LoadTopViews@CFolderTypeDescription@@AEAAJPEBGH@Z @ 0x180055120 (-_LoadTopViews@CFolderTypeDescription@@AEAAJPEBGH@Z.c)
+ *     GetGlobalAssocCounter @ 0x1800867C4 (GetGlobalAssocCounter.c)
+ *     ?s_IsCanPaintDesktopSet@CDesktopWatermark@@CA_NXZ @ 0x180094778 (-s_IsCanPaintDesktopSet@CDesktopWatermark@@CA_NXZ.c)
+ *     ?OnLoad@CDefaultAssociationsProfileHandler@@UEAAJPEBG0KH@Z @ 0x1800B5C50 (-OnLoad@CDefaultAssociationsProfileHandler@@UEAAJPEBG0KH@Z.c)
+ *     ?v_GetRemovedChangeCount@CTaskbandPin@@MEAAKXZ @ 0x1800D5340 (-v_GetRemovedChangeCount@CTaskbandPin@@MEAAKXZ.c)
+ *     ?_GetRemovedGlobalChangeCount@CPinnedList@@IEAAKXZ @ 0x1800D5398 (-_GetRemovedGlobalChangeCount@CPinnedList@@IEAAKXZ.c)
+ *     ??0CAutoColorization@@QEAA@XZ @ 0x1800DF504 (--0CAutoColorization@@QEAA@XZ.c)
+ *     ?PowerChanged@CSlideshow@@QEAAX_K_J@Z @ 0x1800EE574 (-PowerChanged@CSlideshow@@QEAAX_K_J@Z.c)
+ *     _anonymous_namespace_::TextScaleDialogTemplate @ 0x180114B88 (_anonymous_namespace_--TextScaleDialogTemplate.c)
+ *     ?GetTextScaleFactorFromRegistry@AccessibilityHelpers@@YAHXZ @ 0x180121BF0 (-GetTextScaleFactorFromRegistry@AccessibilityHelpers@@YAHXZ.c)
+ *     _anonymous_namespace_::TextScaleDialogTemplate_0 @ 0x18012228C (_anonymous_namespace_--TextScaleDialogTemplate_0.c)
+ *     _anonymous_namespace_::TextScaleDialogTemplate_1 @ 0x180126EF0 (_anonymous_namespace_--TextScaleDialogTemplate_1.c)
+ *     _anonymous_namespace_::TextScaleDialogTemplate_2 @ 0x1801273DC (_anonymous_namespace_--TextScaleDialogTemplate_2.c)
+ *     _anonymous_namespace_::TextScaleDialogTemplate_3 @ 0x1801287A4 (_anonymous_namespace_--TextScaleDialogTemplate_3.c)
+ *     _anonymous_namespace_::TextScaleDialogTemplate_4 @ 0x1801390B0 (_anonymous_namespace_--TextScaleDialogTemplate_4.c)
+ *     ?Init@CMultimonWallpaperState@@QEAAJPEAUHWND__@@PEA_N@Z @ 0x1801547C0 (-Init@CMultimonWallpaperState@@QEAAJPEAUHWND__@@PEA_N@Z.c)
+ *     ?TranscodeImage@@YAJPEAUIShellItem@@_NPEAUIStream@@PEAI31PEAM@Z @ 0x1801630B4 (-TranscodeImage@@YAJPEAUIShellItem@@_NPEAUIStream@@PEAI31PEAM@Z.c)
+ *     ?IsSpotlightIconPlacedAtLocation@IconLayoutEngine@@AEAA_NW4SpotlightIconPlacedLocation@@@Z @ 0x1801682A8 (-IsSpotlightIconPlacedAtLocation@IconLayoutEngine@@AEAA_NW4SpotlightIconPlacedLocation@@@Z.c)
+ *     ?_GetCurrentInstallationState@CPackageInstallStateStore@@AEAAKPEBG0@Z @ 0x1801CB88A (-_GetCurrentInstallationState@CPackageInstallStateStore@@AEAAKPEBG0@Z.c)
+ *     ?s_IsTSExcludeDesktopVersionSet@CDesktopWatermark@@CA_NXZ @ 0x1801D7EB8 (-s_IsTSExcludeDesktopVersionSet@CDesktopWatermark@@CA_NXZ.c)
+ *     ?Activate@LowDiskNotificationActivationCallback@@UEAAJPEBG0PEBUNOTIFICATION_USER_INPUT_DATA@@K@Z @ 0x1802C5870 (-Activate@LowDiskNotificationActivationCallback@@UEAAJPEBG0PEBUNOTIFICATION_USER_INPUT_DATA@@K@Z.c)
+ *     ?_CanShowStorageSenseToast@CLowDiskSpaceUI@@AEAAHW4LOWDISK_STATE@@@Z @ 0x1802CDD94 (-_CanShowStorageSenseToast@CLowDiskSpaceUI@@AEAAHW4LOWDISK_STATE@@@Z.c)
+ *     ?_DoNotificationUI@CLowDiskSpaceUI@@AEAAXXZ @ 0x1802CE840 (-_DoNotificationUI@CLowDiskSpaceUI@@AEAAXXZ.c)
+ *     ?_DoStorageSenseToast@CLowDiskSpaceUI@@AEAAJW4TOAST_TYPE@@@Z @ 0x1802CEDEC (-_DoStorageSenseToast@CLowDiskSpaceUI@@AEAAJW4TOAST_TYPE@@@Z.c)
+ *     ?_ExecuteOptinState@CLowDiskSpaceUI@@AEAAJ_K0@Z @ 0x1802D1D40 (-_ExecuteOptinState@CLowDiskSpaceUI@@AEAAJ_K0@Z.c)
+ *     ?_ExecuteStoragePolicies@CLowDiskSpaceUI@@AEAAJ_K0PEAH@Z @ 0x1802D1F40 (-_ExecuteStoragePolicies@CLowDiskSpaceUI@@AEAAJ_K0PEAH@Z.c)
+ *     ?_GetIsWin7BackupConfigured@CLowDiskSpaceUI@@AEAAJPEAH@Z @ 0x1802D2AB4 (-_GetIsWin7BackupConfigured@CLowDiskSpaceUI@@AEAAJPEAH@Z.c)
+ *     ?_StateFromFreeSpace@CLowDiskSpaceUI@@AEAA?AW4LOWDISK_STATE@@_K0@Z @ 0x1802D2FE0 (-_StateFromFreeSpace@CLowDiskSpaceUI@@AEAA-AW4LOWDISK_STATE@@_K0@Z.c)
+ *     DllInstall @ 0x1802F9A30 (DllInstall.c)
+ *     ?AreAllStorageLocationsAllowed@NamespaceRestrictionHelper@@AEAAJPEAUHKEY__@@PEA_N@Z @ 0x18032B498 (-AreAllStorageLocationsAllowed@NamespaceRestrictionHelper@@AEAAJPEAUHKEY__@@PEA_N@Z.c)
+ *     ?AreStorageProvidersAllowed@NamespaceRestrictionHelper@@AEAAJPEAUHKEY__@@PEA_N@Z @ 0x18032B528 (-AreStorageProvidersAllowed@NamespaceRestrictionHelper@@AEAAJPEAUHKEY__@@PEA_N@Z.c)
+ *     ?RestrictionAppliesToDrive@NamespaceRestrictionHelper@@AEAAJPEBGPEAUHKEY__@@PEA_N2@Z @ 0x180330638 (-RestrictionAppliesToDrive@NamespaceRestrictionHelper@@AEAAJPEBGPEAUHKEY__@@PEA_N2@Z.c)
+ *     ?RestrictionAppliesToKnownFolder@NamespaceRestrictionHelper@@AEAAJPEBU_GUID@@PEAUHKEY__@@PEA_N2@Z @ 0x1803306CC (-RestrictionAppliesToKnownFolder@NamespaceRestrictionHelper@@AEAAJPEBU_GUID@@PEAUHKEY__@@PEA_N2@.c)
+ *     ?RestrictionAppliesToStorageLocation@NamespaceRestrictionHelper@@AEAAJPEAUIShellItem@@PEAUHKEY__@@PEA_N@Z @ 0x180330930 (-RestrictionAppliesToStorageLocation@NamespaceRestrictionHelper@@AEAAJPEAUIShellItem@@PEAUHKEY__.c)
+ *     ?GetShouldToastUserAboutAppReset@@YAJPEBG00PEA_N@Z @ 0x18033B848 (-GetShouldToastUserAboutAppReset@@YAJPEBG00PEA_N@Z.c)
+ *     ?HasAppDefaultsRegVal@@YA_NXZ @ 0x18033BC58 (-HasAppDefaultsRegVal@@YA_NXZ.c)
+ *     ?IsRecentlyInstalled@CAssocHandler@@UEAAHXZ @ 0x18033D1F0 (-IsRecentlyInstalled@CAssocHandler@@UEAAHXZ.c)
+ *     ?s_GetPromptCountAndKey@CAssocHandler@@CAJPEBG0PEAKPEAPEAUHKEY__@@PEAGK@Z @ 0x180341740 (-s_GetPromptCountAndKey@CAssocHandler@@CAJPEBG0PEAKPEAPEAUHKEY__@@PEAGK@Z.c)
+ *     _IsKnownDXPDevice @ 0x18035F554 (_IsKnownDXPDevice.c)
+ *     ?_GetWindowHeightRegistrySetting@COperationStatusService@@AEAAIXZ @ 0x1803FF1E8 (-_GetWindowHeightRegistrySetting@COperationStatusService@@AEAAIXZ.c)
+ *     ?v_GetPinStreamVersion@CStartMenuPin@@UEAAKXZ @ 0x180408980 (-v_GetPinStreamVersion@CStartMenuPin@@UEAAKXZ.c)
+ *     ?v_GetRemovedChangeCount@CStartMenuPin@@MEAAKXZ @ 0x1804089E0 (-v_GetRemovedChangeCount@CStartMenuPin@@MEAAKXZ.c)
+ *     ?GetDWORD@CDefaultRegistry@@EEAAJPEAUHKEY__@@PEBG1PEAK@Z @ 0x1804191D0 (-GetDWORD@CDefaultRegistry@@EEAAJPEAUHKEY__@@PEBG1PEAK@Z.c)
+ *     ?ElevationRequired@@YA_NXZ @ 0x18048DAD0 (-ElevationRequired@@YA_NXZ.c)
+ *     ?GetPidlFromCanonicalName@@YAJPEBGPEAPEAU_ITEMID_CHILD@@@Z @ 0x1804AF440 (-GetPidlFromCanonicalName@@YAJPEBGPEAPEAU_ITEMID_CHILD@@@Z.c)
+ *     ?ApplyDefaultAssociationsXmlForPolicy@@YAJPEAUIStream@@W4ASSOC_MAKE_DEFAULT_FLAGS@@@Z @ 0x1804ECCD8 (-ApplyDefaultAssociationsXmlForPolicy@@YAJPEAUIStream@@W4ASSOC_MAKE_DEFAULT_FLAGS@@@Z.c)
+ *     ?_EnsureCompatible@CLinguisticAlternativeGenerator@@AEAAXXZ @ 0x1804FCDA4 (-_EnsureCompatible@CLinguisticAlternativeGenerator@@AEAAXXZ.c)
+ *     ?_WriteUninstallationState@CPackageInstallStateStore@@AEAAJPEBG_NPEA_N@Z @ 0x18050002C (-_WriteUninstallationState@CPackageInstallStateStore@@AEAAJPEBG_NPEA_N@Z.c)
+ *     ?IsCopySupported@CFSTransfer@@UEAAJPEAUIShellItem@@0PEAH@Z @ 0x18054B950 (-IsCopySupported@CFSTransfer@@UEAAJPEAUIShellItem@@0PEAH@Z.c)
+ *     ?_IsMoveSecurityAttributesEnabled@CFSTransfer@@CA_NXZ @ 0x180551AD8 (-_IsMoveSecurityAttributesEnabled@CFSTransfer@@CA_NXZ.c)
+ *     ?ExportDefaultAssociationsXml@@YAJPEBG@Z @ 0x180556AE8 (-ExportDefaultAssociationsXml@@YAJPEBG@Z.c)
+ *     ?IsScreenSizeRequirementMet@DeviceCapabilitiesW@Internal@Windows@@YA_NW4Capability@123@@Z @ 0x1805CBB7C (-IsScreenSizeRequirementMet@DeviceCapabilitiesW@Internal@Windows@@YA_NW4Capability@123@@Z.c)
+ *     ?IsStarving@CMultimonWallpaperEntry@CMultimonWallpaperState@@QEBA_NH@Z @ 0x180604E94 (-IsStarving@CMultimonWallpaperEntry@CMultimonWallpaperState@@QEBA_NH@Z.c)
+ *     ?_IsMenuHandlerRegisteredForNativeCpu@@YA_NPEBG@Z @ 0x180643BC8 (-_IsMenuHandlerRegisteredForNativeCpu@@YA_NPEBG@Z.c)
+ *     ?SHRegGetDWORDWithDefault@@YAXPEAUHKEY__@@PEBG1KPEAK@Z @ 0x18068A948 (-SHRegGetDWORDWithDefault@@YAXPEAUHKEY__@@PEBG1KPEAK@Z.c)
+ *     ?GetLastTickTime@CSlideshowSettings@@QEBAJPEA_K@Z @ 0x18069AF74 (-GetLastTickTime@CSlideshowSettings@@QEBAJPEA_K@Z.c)
+ *     ?RuntimeClassInitialize@CSyncIntegrationManager@@QEAAJXZ @ 0x18069CCD0 (-RuntimeClassInitialize@CSyncIntegrationManager@@QEAAJXZ.c)
+ *     ?CanShowBanner@BannerSettings@Banners@FileExplorer@Windows@Microsoft@@QEAA_NW4ScenarioType@2345@PEBG1@Z @ 0x1806B2BF8 (-CanShowBanner@BannerSettings@Banners@FileExplorer@Windows@Microsoft@@QEAA_NW4ScenarioType@2345@.c)
+ *     ?ResetPreviousBannerUpTime@BannerSettings@Banners@FileExplorer@Windows@Microsoft@@AEAAJW4ScenarioType@2345@PEBG1@Z @ 0x1806B4E40 (-ResetPreviousBannerUpTime@BannerSettings@Banners@FileExplorer@Windows@Microsoft@@AEAAJW4Scenari.c)
+ *     ?IsSpotlightIconInitialized@IconLayoutEngine@@AEAA_NXZ @ 0x1806B6B4C (-IsSpotlightIconInitialized@IconLayoutEngine@@AEAA_NXZ.c)
+ * Callees:
+ *     __security_check_cookie @ 0x1800EF190 (__security_check_cookie.c)
+ */
+
+LSTATUS __fastcall SHRegGetDWORD(HKEY a1, const unsigned __int16 *a2, const unsigned __int16 *a3, unsigned int *a4)
+{
+  LSTATUS result; // eax
+  DWORD v5; // [rsp+40h] [rbp-18h] BYREF
+
+  v5 = 4;
+  result = RegGetValueW(a1, a2, a3, 0x10u, 0LL, a4, &v5);
+  if ( result > 0 )
+    return (unsigned __int16)result | 0x80070000;
+  return result;
+}

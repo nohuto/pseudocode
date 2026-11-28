@@ -1,0 +1,12 @@
+/*
+ * XREFs of sub_180090E90 @ 0x180090E90
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 sub_180090E90()
+{
+  return 127LL;
+}

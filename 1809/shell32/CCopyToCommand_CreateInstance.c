@@ -1,0 +1,38 @@
+/*
+ * XREFs of CCopyToCommand_CreateInstance @ 0x18001CAF0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x18010E068 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x180122960 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CCopyToCommand_CreateInstance(__int64 a1, __int64 a2, _QWORD *a3)
+{
+  _QWORD *v5; // rax
+  _QWORD *v6; // rbx
+  unsigned int v7; // edi
+
+  *a3 = 0LL;
+  v5 = operator new(0x20uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v6 = v5;
+  if ( v5 )
+  {
+    v5[1] = 0LL;
+    *v5 = &CCopyMoveToMenuCommand::`vftable'{for `CObjectWithSite'};
+    v5[2] = &CCopyMoveToMenuCommand::`vftable'{for `IExplorerCommand'};
+    *((_DWORD *)v5 + 6) = 1;
+    *((_BYTE *)v5 + 28) = 1;
+  }
+  else
+  {
+    v6 = 0LL;
+  }
+  v7 = -2147024882;
+  if ( v6 )
+  {
+    v7 = (*(__int64 (__fastcall **)(_QWORD *, __int64, _QWORD *))*v6)(v6, a2, a3);
+    (*(void (__fastcall **)(_QWORD *))(*v6 + 16LL))(v6);
+  }
+  return v7;
+}

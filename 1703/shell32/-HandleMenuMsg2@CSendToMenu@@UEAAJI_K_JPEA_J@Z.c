@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?HandleMenuMsg2@CSendToMenu@@UEAAJI_K_JPEA_J@Z @ 0x18042C700
+ * Callers:
+ *     ?HandleMenuMsg@CSendToMenu@@UEAAJI_K_J@Z @ 0x18042C740 (-HandleMenuMsg@CSendToMenu@@UEAAJI_K_J@Z.c)
+ * Callees:
+ *     ?_InitMenuPopup@CSendToMenu@@AEAAJXZ @ 0x18042D998 (-_InitMenuPopup@CSendToMenu@@AEAAJXZ.c)
+ */
+
+__int64 __fastcall CSendToMenu::HandleMenuMsg2(CSendToMenu *this, int a2, __int64 a3, __int64 a4, __int64 *a5)
+{
+  __int64 result; // rax
+
+  if ( a2 == 279 )
+  {
+    if ( !*((_DWORD *)this + 13) )
+    {
+      *((_DWORD *)this + 13) = 1;
+      CSendToMenu::_InitMenuPopup((CSendToMenu *)((char *)this - 16));
+    }
+    result = 0LL;
+  }
+  else
+  {
+    result = 2147500033LL;
+  }
+  if ( a5 )
+    *a5 = 0LL;
+  return result;
+}

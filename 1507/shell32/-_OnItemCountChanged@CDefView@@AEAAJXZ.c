@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?_OnItemCountChanged@CDefView@@AEAAJXZ @ 0x18007FC24
+ * Callers:
+ *     ?_OnItemCountDone@CDefView@@AEAAXXZ @ 0x180083BC8 (-_OnItemCountDone@CDefView@@AEAAXXZ.c)
+ *     ?WndProc@CDefView@@AEAA_JPEAUHWND__@@I_K_J@Z @ 0x180083C80 (-WndProc@CDefView@@AEAA_JPEAUHWND__@@I_K_J@Z.c)
+ * Callees:
+ *     ?InvalidateTryHarder@CListViewHost@@UEAAJXZ @ 0x18003DC80 (-InvalidateTryHarder@CListViewHost@@UEAAJXZ.c)
+ *     ??$SafeRelease@UIShellFolder3@@@@YAXPEAPEAUIShellFolder3@@@Z @ 0x18005D11C (--$SafeRelease@UIShellFolder3@@@@YAXPEAPEAUIShellFolder3@@@Z.c)
+ *     ?_FireTrackEvent@CDefView@@AEAAXHH@Z @ 0x18007FDA8 (-_FireTrackEvent@CDefView@@AEAAXHH@Z.c)
+ *     ?_ApplySniffedFolderType@CDefView@@AEAAXXZ @ 0x180084DD8 (-_ApplySniffedFolderType@CDefView@@AEAAXXZ.c)
+ *     ?SetProgressForApp@CStateChangeRegistryPackageChangeListener@@MEAAXPEBGI@Z @ 0x18010AAD0 (-SetProgressForApp@CStateChangeRegistryPackageChangeListener@@MEAAXPEBGI@Z.c)
+ */
+
+__int64 __fastcall CDefView::_OnItemCountChanged(CDefView *this)
+{
+  __int64 v2; // rdi
+  __int64 (__fastcall *v3)(CListViewHost *); // rsi
+
+  *((PROPERTYKEY *)this + 58) = PKEY_Null;
+  SafeRelease<IShellFolder3>((__int64 *)this + 150);
+  if ( !*((_DWORD *)this + 224) )
+    CDefView::_ApplySniffedFolderType(this);
+  v2 = *((_QWORD *)this + 151);
+  if ( v2 && *((_DWORD *)this + 341) )
+  {
+    v3 = *(__int64 (__fastcall **)(CListViewHost *))(*(_QWORD *)v2 + 328LL);
+    if ( v3 == CListViewHost::InvalidateTryHarder )
+      CListViewHost::InvalidateTryHarder(*((CListViewHost **)this + 151));
+    else
+      v3(*((CListViewHost **)this + 151));
+  }
+  CDefView::_FireTrackEvent(this, 0, 0);
+  return 0LL;
+}

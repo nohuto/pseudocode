@@ -1,0 +1,37 @@
+/*
+ * XREFs of ??$Make@UComObject@?1???$Callback@U?$ITypedEventHandler@PEAVCortanaExperienceManager@Experience@Shell@Internal@Windows@@PEAUIInspectable@@@Foundation@Windows@@VXamlLauncherState@@PEAUICortanaExperienceManager@Experience@Shell@Internal@3@PEAUIInspectable@@@WRL@Microsoft@@YA?AV?$ComPtr@U?$ITypedEventHandler@PEAVCortanaExperienceManager@Experience@Shell@Internal@Windows@@PEAUIInspectable@@@Foundation@Windows@@@23@PEAVXamlLauncherState@@P85@EAAJPEAUICortanaExperienceManager@Experience@Shell@Internal@Windows@@PEAUIInspectable@@@Z@Z@AEAPEAV5@AEAP85@EAAJ12@Z@Details@WRL@Microsoft@@YA?AV?$ComPtr@UComObject@?1???$Callback@U?$ITypedEventHandler@PEAVCortanaExperienceManager@Experience@Shell@Internal@Windows@@PEAUIInspectable@@@Foundation@Windows@@VXamlLauncherState@@PEAUICortanaExperienceManager@Experience@Shell@Internal@3@PEAUIInspectable@@@WRL@Microsoft@@YA?AV?$ComPtr@U?$ITypedEventHandler@PEAVCortanaExperienceManager@Experience@Shell@Internal@Windows@@PEAUIInspectable@@@Foundation@Windows@@@23@PEAVXamlLauncherState@@P85@EAAJPEAUICortanaExperienceManager@Experience@Shell@Internal@Windows@@PEAUIInspectable@@@Z@Z@@12@AEAPEAVXamlLauncherState@@AEAP84@EAAJPEAUICortanaExperienceManager@Experience@Shell@Internal@Windows@@PEAUIInspectable@@@Z@Z @ 0x1800B73EC
+ * Callers:
+ *     ??$Callback@U?$ITypedEventHandler@PEAVCortanaExperienceManager@Experience@Shell@Internal@Windows@@PEAUIInspectable@@@Foundation@Windows@@VXamlLauncherState@@PEAUICortanaExperienceManager@Experience@Shell@Internal@3@PEAUIInspectable@@@WRL@Microsoft@@YA?AV?$ComPtr@U?$ITypedEventHandler@PEAVCortanaExperienceManager@Experience@Shell@Internal@Windows@@PEAUIInspectable@@@Foundation@Windows@@@01@PEAVXamlLauncherState@@P83@EAAJPEAUICortanaExperienceManager@Experience@Shell@Internal@Windows@@PEAUIInspectable@@@Z@Z @ 0x1800B73A8 (--$Callback@U-$ITypedEventHandler@PEAVCortanaExperienceManager@Experience@Shell@Int_ea_1800B73A8.c)
+ * Callees:
+ *     ??0?$RuntimeClass@U?$RuntimeClassFlags@$01@WRL@Microsoft@@U?$ITypedEventHandler@PEAVCortanaExperienceManager@Experience@Shell@Internal@Windows@@PEAUIInspectable@@@Foundation@Windows@@VNil@Details@23@V7823@V7823@V7823@V7823@V7823@V7823@V7823@@WRL@Microsoft@@QEAA@XZ @ 0x1800B7484 (--0-$RuntimeClass@U-$RuntimeClassFlags@$01@WRL@Microsoft@@U-$ITypedEventHandler@PEA_ea_1800B7484.c)
+ *     ?Release@?$RuntimeClass@U?$InterfaceList@UIImmersiveUpdateNotificationDialog@@VNil@Details@WRL@Microsoft@@@Details@WRL@Microsoft@@U?$RuntimeClassFlags@$01@34@$00$0A@$0A@@Details@WRL@Microsoft@@UEAAKXZ @ 0x180110570 (-Release@-$RuntimeClass@U-$InterfaceList@UIImmersiveUpdateNotificationDialog@@VNil@Details@WRL@M.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x18013B7C8 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ */
+
+_QWORD *__fastcall ___Make_UComObject__1____Callback_U__ITypedEventHandler_PEAVCortanaExperienceManager_Experience_Shell_Internal_Windows__PEAUIInspectable___Foundation_Windows__VXamlLauncherState__PEAUICortanaExperienceManager_Experience_Shell_Internal_3_PEAUIInspectable___WRL_Microsoft__YA_AV__ComPtr_U__ITypedEventHandler_PEAVCortanaExperienceManager_Experience_Shell_Internal_Windows__PEAUIInspectable___Foundation_Windows___23_PEAVXamlLauncherState__P85_EAAJPEAUICortanaExperienceManager_Experience_Shell_Internal_Windows__PEAUIInspectable___Z_Z_AEAPEAV5_AEAP85_EAAJ12_Z_Details_WRL_Microsoft__YA_AV__ComPtr_UComObject__1____Callback_U__ITypedEventHandler_PEAVCortanaExperienceManager_Experience_Shell_Internal_Windows__PEAUIInspectable___Foundation_Windows__VXamlLauncherState__PEAUICortanaExperienceManager_Experience_Shell_Internal_3_PEAUIInspectable___WRL_Microsoft__YA_AV__ComPtr_U__ITypedEventHandler_PEAVCortanaExperienceManager_Experience_Shell_Internal_Windows__PEAUIInspectable___Foundation_Windows___23_PEAVXamlLauncherState__P85_EAAJPEAUICortanaExperienceManager_Experience_Shell_Internal_Windows__PEAUIInspectable___Z_Z__12_AEAPEAVXamlLauncherState__AEAP84_EAAJPEAUICortanaExperienceManager_Experience_Shell_Internal_Windows__PEAUIInspectable___Z_Z(
+        _QWORD *a1,
+        __int64 *a2,
+        __int128 *a3)
+{
+  char *v6; // rax
+  char *v7; // rbx
+  __int128 v8; // xmm6
+  __int64 v9; // rdi
+
+  *a1 = 0LL;
+  v6 = (char *)operator new(0x28uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v7 = v6;
+  if ( v6 )
+  {
+    v8 = *a3;
+    v9 = *a2;
+    Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::Experience::CortanaExperienceManager *,IInspectable *>,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::Experience::CortanaExperienceManager *,IInspectable *>,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>(v6);
+    *((_QWORD *)v7 + 2) = v9;
+    *(_QWORD *)v7 = &`Microsoft::WRL::Callback<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::Experience::CortanaExperienceManager *,IInspectable *>,XamlLauncherState,Windows::Internal::Shell::Experience::ICortanaExperienceManager *,IInspectable *>'::`2'::ComObject::`vftable';
+    *(_OWORD *)(v7 + 24) = v8;
+    if ( *a1 )
+      Microsoft::WRL::Details::RuntimeClass<Microsoft::WRL::Details::InterfaceList<IImmersiveUpdateNotificationDialog,Microsoft::WRL::Details::Nil>,Microsoft::WRL::RuntimeClassFlags<2>,1,0,0>::Release(*a1);
+    *a1 = v7;
+  }
+  return a1;
+}

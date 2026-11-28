@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?QueryInterface@?$CComObject@VCConnectionInfoList@@@ATL@@UEAAJAEBU_GUID@@PEAPEAX@Z @ 0x1801F74A0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall ATL::CComObject<CConnectionInfoList>::QueryInterface(char *a1, const struct _GUID *a2, char **a3)
+{
+  return ATL::CComObjectRootBase::InternalQueryInterface(
+           a1,
+           (const struct ATL::_ATL_INTMAP_ENTRY *)&`CConnectionInfoList::_GetEntries'::`2'::_entries,
+           a2,
+           a3);
+}

@@ -1,0 +1,83 @@
+/*
+ * XREFs of ?_SetSeriesColors@COperationStatusTileRateChart@@AEAAXHK@Z @ 0x1802B0D2C
+ * Callers:
+ *     ?_ShowSeries@COperationStatusTileRateChart@@AEAAXXZ @ 0x1802B1680 (-_ShowSeries@COperationStatusTileRateChart@@AEAAXXZ.c)
+ *     ?_UpdateColors@COperationStatusTileRateChart@@AEAAXHK@Z @ 0x1802B1D0C (-_UpdateColors@COperationStatusTileRateChart@@AEAAXHK@Z.c)
+ * Callees:
+ *     __security_check_cookie @ 0x180103AE0 (__security_check_cookie.c)
+ *     memset_0 @ 0x1801044B8 (memset_0.c)
+ *     ?_GetAlphaCompositeColorFromTheme@COperationStatusTileRateChart@@AEAAJPEAXHHKPEAK@Z @ 0x1802AA798 (-_GetAlphaCompositeColorFromTheme@COperationStatusTileRateChart@@AEAAJPEAXHHKPEAK@Z.c)
+ *     ?_GetTransparencyValueFromTheme@COperationStatusTileRateChart@@AEAAJPEAXHHPEAE@Z @ 0x1802AADC4 (-_GetTransparencyValueFromTheme@COperationStatusTileRateChart@@AEAAJPEAXHHPEAE@Z.c)
+ */
+
+void __fastcall COperationStatusTileRateChart::_SetSeriesColors(
+        COperationStatusTileRateChart *this,
+        int a2,
+        unsigned int a3)
+{
+  void *v6; // rdx
+  COperationStatusTileRateChart *v7; // rcx
+  COperationStatusTileRateChart *v8; // rcx
+  void *v9; // rcx
+  void *v10; // rdx
+  WPARAM v11; // r8
+  HWND v12; // rcx
+  void *v13; // rcx
+  COperationStatusTileRateChart *v14; // rcx
+  void *v15; // rdx
+  WPARAM v16; // r8
+  HWND v17; // rcx
+  unsigned __int8 v18[4]; // [rsp+30h] [rbp-49h] BYREF
+  COLORREF pColor[3]; // [rsp+34h] [rbp-45h] BYREF
+  _DWORD lParam[22]; // [rsp+40h] [rbp-39h] BYREF
+  COLORREF v21; // [rsp+98h] [rbp+1Fh]
+  int v22; // [rsp+A0h] [rbp+27h]
+  COLORREF v23; // [rsp+A4h] [rbp+2Bh]
+
+  if ( !*((_BYTE *)this + 2022) )
+  {
+    memset_0(lParam, 0, 0x68uLL);
+    v6 = (void *)*((_QWORD *)this + 183);
+    lParam[0] = 3;
+    if ( (int)COperationStatusTileRateChart::_GetAlphaCompositeColorFromTheme(v7, v6, 31, a2, a3, pColor) >= 0 )
+    {
+      v9 = (void *)*((_QWORD *)this + 183);
+      v21 = pColor[0];
+      if ( GetThemeColor(v9, 32, a2, 3802, pColor) >= 0 )
+      {
+        v10 = (void *)*((_QWORD *)this + 183);
+        v23 = pColor[0];
+        if ( COperationStatusTileRateChart::_GetTransparencyValueFromTheme(v8, v10, 32, a2, v18) >= 0 )
+        {
+          v11 = *((_QWORD *)this + 23);
+          v12 = (HWND)*((_QWORD *)this + 3);
+          v22 = v18[0];
+          SendMessageW(v12, 0x405u, v11, (LPARAM)lParam);
+        }
+      }
+    }
+    if ( (int)COperationStatusTileRateChart::_GetAlphaCompositeColorFromTheme(
+                v8,
+                *((void **)this + 183),
+                33,
+                a2,
+                a3,
+                pColor) >= 0 )
+    {
+      v13 = (void *)*((_QWORD *)this + 183);
+      v21 = pColor[0];
+      if ( GetThemeColor(v13, 34, a2, 3802, pColor) >= 0 )
+      {
+        v15 = (void *)*((_QWORD *)this + 183);
+        v23 = pColor[0];
+        if ( COperationStatusTileRateChart::_GetTransparencyValueFromTheme(v14, v15, 34, a2, v18) >= 0 )
+        {
+          v16 = *((_QWORD *)this + 22);
+          v17 = (HWND)*((_QWORD *)this + 3);
+          v22 = v18[0];
+          SendMessageW(v17, 0x405u, v16, (LPARAM)lParam);
+        }
+      }
+    }
+  }
+}

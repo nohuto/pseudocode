@@ -1,0 +1,107 @@
+/*
+ * XREFs of ?StopSlotTrace@AotSlot@Diagnostics@Microsoft@@UEAAJAEBU_GUID@@0AEB_K@Z @ 0x1802626F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$AddField@_K@AsimovSyntheticEvent@Diagnostics@Microsoft@@QEAAXAEAUObjectIterator@012@V?$basic_string_view@_WU?$char_traits@_W@std@@@std@@AEB_K@Z @ 0x18007BF40 (--$AddField@_K@AsimovSyntheticEvent@Diagnostics@Microsoft@@QEAAXAEAUObjectIterator@012@V-$basic_.c)
+ *     ??$AddField@U_GUID@@@AsimovSyntheticEvent@Diagnostics@Microsoft@@QEAAXAEAUObjectIterator@012@V?$basic_string_view@_WU?$char_traits@_W@std@@@std@@AEBU_GUID@@@Z @ 0x18007CFDC (--$AddField@U_GUID@@@AsimovSyntheticEvent@Diagnostics@Microsoft@@QEAAXAEAUObjectIterator@012@V-$.c)
+ *     ??0AsimovSyntheticEvent@Diagnostics@Microsoft@@QEAA@V?$basic_string_view@_WU?$char_traits@_W@std@@@std@@UPrivacyDataType@@_KVTriggerPersistence@12@VTriggerLatency@12@_N@Z @ 0x18007EE14 (--0AsimovSyntheticEvent@Diagnostics@Microsoft@@QEAA@V-$basic_string_view@_WU-$char_traits@_W@std.c)
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180090D94 (-_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?PersistSyntheticEvent@AsimovEventSerializer@Diagnostics@Microsoft@@SAJAEAVAsimovSyntheticEvent@23@V?$bitset@$01@std@@@Z @ 0x180090DC4 (-PersistSyntheticEvent@AsimovEventSerializer@Diagnostics@Microsoft@@SAJAEAVAsimovSyntheticEvent@.c)
+ *     ??1AsimovSyntheticEvent@Diagnostics@Microsoft@@UEAA@XZ @ 0x1800C58B0 (--1AsimovSyntheticEvent@Diagnostics@Microsoft@@UEAA@XZ.c)
+ *     ??$MakeEnumSet@VPersistSyntheticOptions@Diagnostics@Microsoft@@@Enum@Utils@Diagnostics@Microsoft@@SA?AV?$bitset@$01@std@@V?$initializer_list@VPersistSyntheticOptions@Diagnostics@Microsoft@@@5@@Z @ 0x18013BDF4 (--$MakeEnumSet@VPersistSyntheticOptions@Diagnostics@Microsoft@@@Enum@Utils@Diagnostics@Microsoft.c)
+ *     __security_check_cookie @ 0x180178F30 (__security_check_cookie.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x18030A970 (_guard_xfg_dispatch_icall_nop.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall Microsoft::Diagnostics::AotSlot::StopSlotTrace(
+        Microsoft::Diagnostics::AotSlot *this,
+        struct _GUID *a2,
+        struct _GUID *a3,
+        char *a4)
+{
+  __int64 v7; // rax
+  int v8; // ebx
+  int *v9; // rax
+  int v10; // eax
+  __int64 result; // rax
+  __m128i v12; // [rsp+40h] [rbp-4B8h] BYREF
+  __m128i v13; // [rsp+50h] [rbp-4A8h] BYREF
+  _BYTE v14[1056]; // [rsp+60h] [rbp-498h] BYREF
+  _OWORD v15[4]; // [rsp+480h] [rbp-78h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+4F8h] [rbp+0h]
+
+  v7 = *((_QWORD *)this + 1) - *(_QWORD *)&GUID_NULL.Data1;
+  if ( !v7 )
+    v7 = *((_QWORD *)this + 2) - *(_QWORD *)GUID_NULL.Data4;
+  try
+  {
+    if ( v7 )
+    {
+      v13 = *(__m128i *)((char *)this + 8);
+      v12.m128i_i64[0] = 0x100010001LL;
+      v8 = (*(__int64 (__fastcall **)(Microsoft::Diagnostics::AotSlot *, __int64))(*(_QWORD *)this + 184LL))(
+             this,
+             0x100010001LL);
+      if ( v8 >= 0 )
+      {
+        v12.m128i_i64[0] = (__int64)L"AotSlot_AOTStopped_0";
+        v12.m128i_i64[1] = 20LL;
+        Microsoft::Diagnostics::AsimovSyntheticEvent::AsimovSyntheticEvent(
+          (__int64)v14,
+          (__int64)&v12,
+          0x1000000LL,
+          0x400000000000LL,
+          0,
+          0,
+          0);
+        v12.m128i_i64[0] = (__int64)L"ScenarioId";
+        v12.m128i_i64[1] = 10LL;
+        Microsoft::Diagnostics::AsimovSyntheticEvent::AddField<_GUID>((__int64)v14, v15, &v12, v13.m128i_i8);
+        v12.m128i_i64[0] = (__int64)L"ScenarioInstanceId";
+        v12.m128i_i64[1] = 18LL;
+        v13 = v12;
+        Microsoft::Diagnostics::AsimovSyntheticEvent::AddField<_GUID>((__int64)v14, v15, &v13, (char *)a3);
+        v12.m128i_i64[0] = (__int64)L"Hash";
+        v12.m128i_i64[1] = 4LL;
+        v13 = v12;
+        Microsoft::Diagnostics::AsimovSyntheticEvent::AddField<unsigned __int64>((__int64)v14, (__int64)v15, &v13, a4);
+        v12.m128i_i64[0] = (__int64)L"StopRequestScenarioId";
+        v12.m128i_i64[1] = 21LL;
+        v13 = v12;
+        Microsoft::Diagnostics::AsimovSyntheticEvent::AddField<_GUID>((__int64)v14, v15, &v13, (char *)a2);
+        v13 = 0LL;
+        v9 = Microsoft::Diagnostics::Utils::Enum::MakeEnumSet<Microsoft::Diagnostics::PersistSyntheticOptions>(
+               &v12,
+               (__int64)&v13);
+        v10 = Microsoft::Diagnostics::AsimovEventSerializer::PersistSyntheticEvent(
+                (Microsoft::Diagnostics::IAsimovEvent *)v14,
+                *v9);
+        if ( v10 < 0 )
+          wil::details::in1diag3::_Log_Hr(
+            retaddr,
+            (void *)0x17C,
+            (int)"onecore\\base\\telemetry\\utc\\service\\scenarios\\tracing\\aotslot.cpp",
+            (const char *)(unsigned int)v10);
+        Microsoft::Diagnostics::AsimovSyntheticEvent::~AsimovSyntheticEvent((Microsoft::Diagnostics::AsimovSyntheticEvent *)v14);
+      }
+      if ( v8 < 0 )
+        wil::details::in1diag3::_Log_Hr(
+          retaddr,
+          (void *)0x17E,
+          (int)"onecore\\base\\telemetry\\utc\\service\\scenarios\\tracing\\aotslot.cpp",
+          (const char *)(unsigned int)v8);
+    }
+    result = 0LL;
+  }
+  catch ( ... )
+  {
+    return (unsigned int)wil::details::in1diag3::Return_CaughtException(
+                           retaddr,
+                           (void *)0x183,
+                           (__int64)"onecore\\base\\telemetry\\utc\\service\\scenarios\\tracing\\aotslot.cpp",
+                           a4);
+  }
+  return result;
+}

@@ -1,0 +1,20 @@
+/*
+ * XREFs of ??0DeviceSpecificAppLink@PenSettings@SystemSettings@@QEAA@XZ @ 0x180197FDC
+ * Callers:
+ *     ?CreateInstance@DeviceSpecificAppLink@PenSettings@SystemSettings@@SAJPEBUSettingDBItem@DataModel@3@PEAPEAUISettingItem@53@@Z @ 0x180198B30 (-CreateInstance@DeviceSpecificAppLink@PenSettings@SystemSettings@@SAJPEBUSettingDBItem@DataModel.c)
+ * Callees:
+ *     ??0CActionSetting@DataModel@SystemSettings@@QEAA@XZ @ 0x1800B67BC (--0CActionSetting@DataModel@SystemSettings@@QEAA@XZ.c)
+ */
+
+SystemSettings::PenSettings::DeviceSpecificAppLink *__fastcall SystemSettings::PenSettings::DeviceSpecificAppLink::DeviceSpecificAppLink(
+        SystemSettings::PenSettings::DeviceSpecificAppLink *this)
+{
+  SystemSettings::DataModel::CActionSetting::CActionSetting(this);
+  *(_QWORD *)this = &SystemSettings::PenSettings::DeviceSpecificAppLink::`vftable'{for `SystemSettings::DataModel::ISettingItem'};
+  *((_QWORD *)this + 1) = &SystemSettings::Personalization::ThemePreviewItem::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,IWeakReferenceSource,SystemSettings::DataModel::ISettingItemTelemetry,SystemSettings::DataModel::ISettingsAppNotification,SystemSettings::DataModel::ISettingItem2,Microsoft::WRL::FtmBase>'};
+  *((_QWORD *)this + 2) = &SystemSettings::DataModel::CDefenderUseWindowsDefender::`vftable'{for `SystemSettings::DataModel::ISettingItemTelemetry'};
+  *((_QWORD *)this + 3) = &SystemSettings::Speech::CTextToSpeechPreviewButton::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,SystemSettings::DataModel::ISettingsAppNotification,SystemSettings::DataModel::ISettingItem2,Microsoft::WRL::FtmBase>'};
+  *((_QWORD *)this + 4) = &SystemSettings::DataModel::CActivationBuyKeyActivated::`vftable'{for `SystemSettings::DataModel::ISettingItem2'};
+  *((_QWORD *)this + 5) = &SystemSettings::DataModel::CDisplayStringSetting::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>>'};
+  return this;
+}

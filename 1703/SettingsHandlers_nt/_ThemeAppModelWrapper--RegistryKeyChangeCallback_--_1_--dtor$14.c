@@ -1,0 +1,12 @@
+/*
+ * XREFs of _ThemeAppModelWrapper::RegistryKeyChangeCallback_::_1_::dtor$14 @ 0x18028F62D
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall ThemeAppModelWrapper::RegistryKeyChangeCallback_::_1_::dtor_14(__int64 a1, __int64 a2)
+{
+  Microsoft::WRL::Wrappers::HStringReference::~HStringReference((Microsoft::WRL::Wrappers::HStringReference *)(a2 + 136));
+}

@@ -1,0 +1,18 @@
+/*
+ * XREFs of ?QueryInterface@MapActionControlItem@Internal@Contacts@ApplicationModel@Windows@@W7EAAJAEBU_GUID@@PEAPEAX@Z @ 0x1801B7990
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall Windows::ApplicationModel::Contacts::Internal::MapActionControlItem::QueryInterface(
+        __int64 a1,
+        const struct _GUID *a2,
+        void **a3)
+{
+  return Windows::ApplicationModel::Contacts::Internal::MapActionControlItem::QueryInterface(
+           (Windows::ApplicationModel::Contacts::Internal::MapActionControlItem *)(a1 - 8),
+           a2,
+           a3);
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?QueryInterface@CDeskHtmlProp@@WCI@EAAJAEBU_GUID@@PEAPEAX@Z @ 0x1804D45E0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __fastcall CDeskHtmlProp::QueryInterface(__int64 a1, const struct _GUID *a2, void **a3)
+{
+  return CDeskHtmlProp::QueryInterface((CDeskHtmlProp *)(a1 - 40), a2, a3);
+}

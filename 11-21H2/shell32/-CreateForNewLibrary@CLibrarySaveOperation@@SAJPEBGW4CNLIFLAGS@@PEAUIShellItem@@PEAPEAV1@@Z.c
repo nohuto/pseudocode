@@ -1,0 +1,107 @@
+/*
+ * XREFs of ?CreateForNewLibrary@CLibrarySaveOperation@@SAJPEBGW4CNLIFLAGS@@PEAUIShellItem@@PEAPEAV1@@Z @ 0x1805802D0
+ * Callers:
+ *     ?_LibraryAddLocation@CLibraryAddLocationTask@@QEAAXXZ @ 0x180583914 (-_LibraryAddLocation@CLibraryAddLocationTask@@QEAAXXZ.c)
+ * Callees:
+ *     ?StringCchPrintfW@@YAJPEAG_KPEBGZZ @ 0x18008A760 (-StringCchPrintfW@@YAJPEAG_KPEBGZZ.c)
+ *     __security_check_cookie @ 0x180109700 (__security_check_cookie.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x180134750 (_guard_xfg_dispatch_icall_nop.c)
+ *     SHCreateItemFromRelativeName @ 0x1802760C0 (SHCreateItemFromRelativeName.c)
+ *     StgMakeUniqueName @ 0x1803363B0 (StgMakeUniqueName.c)
+ *     ?CheckCharsAndReplaceIfNecessary@@YAJPEAUIItemNameLimits@@PEAG@Z @ 0x180574E24 (-CheckCharsAndReplaceIfNecessary@@YAJPEAUIItemNameLimits@@PEAG@Z.c)
+ *     BindCtx_SetMode_8 @ 0x180580148 (BindCtx_SetMode_8.c)
+ *     ?Create@?$CTRefBase@VCLibrarySaveOperation@@UIUnknown@@VCTRefBase_NoModuleLifetimePolicy@@@@SAJPEAPEAVCLibrarySaveOperation@@@Z @ 0x1805801E8 (-Create@-$CTRefBase@VCLibrarySaveOperation@@UIUnknown@@VCTRefBase_NoModuleLifetimePolicy@@@@SAJP.c)
+ */
+
+__int64 __fastcall CLibrarySaveOperation::CreateForNewLibrary(__int64 a1, __int64 a2, __int64 a3, IUnknown **a4)
+{
+  int UniqueName; // ebx
+  IBindCtx *v7; // rdi
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  WCHAR *v10; // rsi
+  WCHAR *v11; // rdx
+  IBindCtx *pbc; // [rsp+30h] [rbp-D0h] BYREF
+  IShellItem *psiParent; // [rsp+38h] [rbp-C8h] BYREF
+  PCWSTR pszName[10]; // [rsp+40h] [rbp-C0h] BYREF
+  WCHAR pszFileSpec[264]; // [rsp+90h] [rbp-70h] BYREF
+
+  *a4 = 0LL;
+  UniqueName = CTRefBase<CLibrarySaveOperation,IUnknown,CTRefBase_NoModuleLifetimePolicy>::Create(&pbc);
+  if ( UniqueName >= 0 )
+  {
+    v7 = pbc;
+    HIDWORD(pbc[2].lpVtbl) = 1;
+    UniqueName = SHGetKnownFolderItem(
+                   &FOLDERID_Libraries,
+                   KF_FLAG_DEFAULT,
+                   0LL,
+                   &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
+                   (void **)&psiParent);
+    if ( UniqueName >= 0 )
+    {
+      UniqueName = StringCchPrintfW(pszFileSpec, 260LL, L"%s%s", a1, L".library-ms");
+      if ( UniqueName >= 0 )
+      {
+        if ( ((int (__fastcall *)(IShellItem *, _QWORD, const GUID *, GUID *, IBindCtx **))psiParent->lpVtbl->BindToHandler)(
+               psiParent,
+               0LL,
+               &BHID_SFObject,
+               &GUID_1df0d7f1_b267_4d28_8b10_12e23202a5c4,
+               &pbc) < 0
+          || (UniqueName = CheckCharsAndReplaceIfNecessary((struct IItemNameLimits *)pbc, pszFileSpec),
+              ((void (__fastcall *)(IBindCtx *))pbc->lpVtbl->Release)(pbc),
+              UniqueName >= 0) )
+        {
+          UniqueName = ((__int64 (__fastcall *)(IShellItem *, _QWORD, const GUID *, GUID *, IBindCtx *))psiParent->lpVtbl->BindToHandler)(
+                         psiParent,
+                         0LL,
+                         &BHID_SFObject,
+                         &GUID_0000000b_0000_0000_c000_000000000046,
+                         &v7[6]);
+          if ( UniqueName >= 0 )
+          {
+            UniqueName = StgMakeUniqueName(
+                           (IStorage *)v7[6].lpVtbl,
+                           pszFileSpec,
+                           2u,
+                           &GUID_0000000c_0000_0000_c000_000000000046,
+                           (void **)&v7[7].lpVtbl);
+            if ( UniqueName >= 0 )
+            {
+              UniqueName = (*((__int64 (__fastcall **)(struct IBindCtxVtbl *, PCWSTR *, _QWORD))v7[7].lpVtbl->QueryInterface
+                            + 12))(
+                             v7[7].lpVtbl,
+                             pszName,
+                             0LL);
+              if ( UniqueName >= 0 )
+              {
+                v10 = (WCHAR *)pszName[0];
+                UniqueName = BindCtx_SetMode_8(v9, v8, &pbc);
+                if ( UniqueName >= 0 )
+                {
+                  v11 = pszFileSpec;
+                  if ( v10 )
+                    v11 = v10;
+                  UniqueName = SHCreateItemFromRelativeName(
+                                 psiParent,
+                                 v11,
+                                 pbc,
+                                 &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
+                                 (void **)&v7[3].lpVtbl);
+                  if ( UniqueName >= 0 )
+                    IUnknown_Set(a4, (IUnknown *)v7);
+                  ((void (__fastcall *)(IBindCtx *))pbc->lpVtbl->Release)(pbc);
+                }
+                CoTaskMemFree(v10);
+              }
+            }
+          }
+        }
+      }
+      ((void (__fastcall *)(IShellItem *))psiParent->lpVtbl->Release)(psiParent);
+    }
+    ((void (__fastcall *)(IBindCtx *))v7->lpVtbl->Release)(v7);
+  }
+  return (unsigned int)UniqueName;
+}

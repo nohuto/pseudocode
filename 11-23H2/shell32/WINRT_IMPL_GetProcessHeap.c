@@ -1,0 +1,15 @@
+/*
+ * XREFs of WINRT_IMPL_GetProcessHeap @ 0x1800F0BDB
+ * Callers:
+ *     ?precreate_hstring_on_heap@impl@winrt@@YAPEAUshared_hstring_header@12@I@Z @ 0x18006336C (-precreate_hstring_on_heap@impl@winrt@@YAPEAUshared_hstring_header@12@I@Z.c)
+ *     ?close@?$handle_type@Uhstring_traits@impl@winrt@@@winrt@@QEAAXXZ @ 0x18006B580 (-close@-$handle_type@Uhstring_traits@impl@winrt@@@winrt@@QEAAXXZ.c)
+ *     ?close@?$handle_type@Uheap_traits@impl@winrt@@@winrt@@QEAAXXZ @ 0x180251CE8 (-close@-$handle_type@Uheap_traits@impl@winrt@@@winrt@@QEAAXXZ.c)
+ * Callees:
+ *     <none>
+ */
+
+// attributes: thunk
+HANDLE __stdcall WINRT_IMPL_GetProcessHeap()
+{
+  return GetProcessHeap();
+}

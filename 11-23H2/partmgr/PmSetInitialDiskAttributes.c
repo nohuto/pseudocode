@@ -1,18 +1,18 @@
 /*
- * XREFs of PmSetInitialDiskAttributes @ 0x1C0021F84
+ * XREFs of PmSetInitialDiskAttributes @ 0x1C0023434
  * Callers:
- *     ?PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z @ 0x1C0008570 (-PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z.c)
- *     PmIoctlReauctionDisk @ 0x1C000E6E4 (PmIoctlReauctionDisk.c)
+ *     ?PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z @ 0x1C00085C0 (-PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z.c)
+ *     PmIoctlReauctionDisk @ 0x1C000F254 (PmIoctlReauctionDisk.c)
  * Callees:
- *     PmSetDiskAttributes @ 0x1C0009178 (PmSetDiskAttributes.c)
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
- *     PmGetDeviceParameter @ 0x1C0022274 (PmGetDeviceParameter.c)
+ *     PmSetDiskAttributes @ 0x1C00091C8 (PmSetDiskAttributes.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
+ *     PmGetDeviceParameter @ 0x1C0023724 (PmGetDeviceParameter.c)
  */
 
 __int64 __fastcall PmSetInitialDiskAttributes(__int64 a1)
 {
   int v1; // edi
-  char *DeviceExtension; // rsi
+  __int64 v3; // rsi
   __int64 result; // rax
   unsigned int v5; // ecx
   int v6; // eax
@@ -29,7 +29,7 @@ __int64 __fastcall PmSetInitialDiskAttributes(__int64 a1)
   v8 = (*(_DWORD *)(a1 + 512) & 0x2000) == 0;
   v11 = 0;
   v14 = 0LL;
-  DeviceExtension = (char *)PmControlObject->DeviceExtension;
+  v3 = *((_QWORD *)PmControlObject + 8);
   if ( !v8 )
   {
     v7 = 4;
@@ -51,8 +51,8 @@ __int64 __fastcall PmSetInitialDiskAttributes(__int64 a1)
   if ( (_DWORD)result != -1073741772 )
     return result;
   v9 = 0;
-  KeWaitForSingleObject(DeviceExtension + 16, Executive, 0, 0, 0LL);
-  if ( *((_DWORD *)DeviceExtension + 40) == 2 )
+  KeWaitForSingleObject((PVOID)(v3 + 16), Executive, 0, 0, 0LL);
+  if ( *(_DWORD *)(v3 + 160) == 2 )
   {
     if ( (*(_DWORD *)(*(_QWORD *)(a1 + 8) + 52LL) & 1) != 0 )
       goto LABEL_11;
@@ -64,15 +64,15 @@ __int64 __fastcall PmSetInitialDiskAttributes(__int64 a1)
       goto LABEL_11;
     if ( (*(_DWORD *)(a1 + 512) & 0x1000) == 0 )
       goto LABEL_10;
-    v8 = DeviceExtension[164] == 0;
+    v8 = *(_BYTE *)(v3 + 164) == 0;
 LABEL_22:
     if ( !v8 )
       goto LABEL_11;
     goto LABEL_10;
   }
-  if ( *((_DWORD *)DeviceExtension + 40) != 3 )
+  if ( *(_DWORD *)(v3 + 160) != 3 )
   {
-    if ( *((_DWORD *)DeviceExtension + 40) != 4 )
+    if ( *(_DWORD *)(v3 + 160) != 4 )
       goto LABEL_11;
     v8 = (*(_DWORD *)(*(_QWORD *)(a1 + 8) + 52LL) & 0x40000) == 0;
     goto LABEL_22;
@@ -80,7 +80,7 @@ LABEL_22:
 LABEL_10:
   v9 = 3;
 LABEL_11:
-  KeReleaseMutex((PRKMUTEX)(DeviceExtension + 16), 0);
+  KeReleaseMutex((PRKMUTEX)(v3 + 16), 0);
   v7 = v9;
   LOBYTE(v11) = 1;
 LABEL_12:

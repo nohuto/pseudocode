@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?_Add_vtordisp1@?$basic_istream@GU?$char_traits@G@std@@@std@@$4PPPPPPPM@7EAAXXZ @ 0x180041A60
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void std::basic_istream<unsigned short>::_Add_vtordisp1()
+{
+  SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::Personalization::ThemeOperation>::OnSingletonDeinit();
+}

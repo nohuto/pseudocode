@@ -1,0 +1,83 @@
+/*
+ * XREFs of ?Enter@CCritSecDelayInitBase@@QEAAXXZ @ 0x1800ADA80
+ * Callers:
+ *     ?_ArePasteEffectsAvailable@@YAJPEAUIUnknown@@HKPEAH@Z @ 0x180024F24 (-_ArePasteEffectsAvailable@@YAJPEAUIUnknown@@HKPEAH@Z.c)
+ *     ?EnsureSingleBrowserIsTheDefault@CBrowserRegistryCache@@QEAAJXZ @ 0x18003F5F8 (-EnsureSingleBrowserIsTheDefault@CBrowserRegistryCache@@QEAAJXZ.c)
+ *     ?EnsureCache@CBrowserRegistryCache@@QEAAJ_N@Z @ 0x18003F754 (-EnsureCache@CBrowserRegistryCache@@QEAAJ_N@Z.c)
+ *     CSyncIntegrationManager_CreateInstance @ 0x1800854C0 (CSyncIntegrationManager_CreateInstance.c)
+ *     UninitializeSyncStatusCache @ 0x180089FE0 (UninitializeSyncStatusCache.c)
+ *     ?GetMountPoint@CMountPoint@@SAJHPEAPEAV1@@Z @ 0x18008DA00 (-GetMountPoint@CMountPoint@@SAJHPEAPEAV1@@Z.c)
+ *     ?_GetMountPointForDriveLetter@CMountPoint@@CAJHPEAPEAV1@@Z @ 0x1800AD59C (-_GetMountPointForDriveLetter@CMountPoint@@CAJHPEAPEAV1@@Z.c)
+ *     ?_VolumeMountingEvent@CMountPoint@@CAJPEBGK@Z @ 0x18012D1C4 (-_VolumeMountingEvent@CMountPoint@@CAJPEBGK@Z.c)
+ *     ?OnMediaRemoval@CMountPoint@@SAXPEBG@Z @ 0x18012D408 (-OnMediaRemoval@CMountPoint@@SAXPEBG@Z.c)
+ *     ?_CloseAutoplayPrompt@@YAXPEBG@Z @ 0x18012D4FC (-_CloseAutoplayPrompt@@YAXPEBG@Z.c)
+ *     ?GetDeviceData@CAutoplayDeviceDataManager@@QEAAJPEBGPEAPEAVCAutoplayDeviceData@@@Z @ 0x18012D594 (-GetDeviceData@CAutoplayDeviceDataManager@@QEAAJPEBGPEAPEAVCAutoplayDeviceData@@@Z.c)
+ *     ?_GetMountPointsForVolume@CMountPoint@@CAJPEBGPEAU_DPA@@@Z @ 0x18012D800 (-_GetMountPointsForVolume@CMountPoint@@CAJPEBGPEAU_DPA@@@Z.c)
+ *     ?_VolumeAddedOrUpdated@CMountPoint@@CAJHPEAUtagVOLUMEINFO2@@@Z @ 0x18012DD5C (-_VolumeAddedOrUpdated@CMountPoint@@CAJHPEAUtagVOLUMEINFO2@@@Z.c)
+ *     ?_GetAndRemoveVolumeAndItsMtPts@CMtPtLocal@@CAJPEBGPEAPEAVCVolume@@PEAU_DPA@@@Z @ 0x18012E75C (-_GetAndRemoveVolumeAndItsMtPts@CMtPtLocal@@CAJPEBGPEAPEAVCVolume@@PEAU_DPA@@@Z.c)
+ *     ?_GetAndRemoveVolumeByID@CMtPtLocal@@CAPEAVCVolume@@PEBG@Z @ 0x18012E8B0 (-_GetAndRemoveVolumeByID@CMtPtLocal@@CAPEAVCVolume@@PEBG@Z.c)
+ *     ?CPL_ReleaseModuleReference@@YAXPEAUCPLMODULE@@@Z @ 0x18013AD9C (-CPL_ReleaseModuleReference@@YAXPEAUCPLMODULE@@@Z.c)
+ *     ?_InitializeCPLModule@@YAHPEAUCPLMODULE@@@Z @ 0x18013AF90 (-_InitializeCPLModule@@YAHPEAUCPLMODULE@@@Z.c)
+ *     ?_FindOrAddCPLModuleInList@@YAPEAUCPLMODULE@@PEBUMINST@@PEBGHPEAX2PEAH@Z @ 0x18013B0A0 (-_FindOrAddCPLModuleInList@@YAPEAUCPLMODULE@@PEBUMINST@@PEBGHPEAX2PEAH@Z.c)
+ *     ?_AddModule@@YAHPEAUCPLMODULE@@@Z @ 0x18013B1FC (-_AddModule@@YAHPEAUCPLMODULE@@@Z.c)
+ *     ?_InitLocalDrive@CMountPoint@@CAJH@Z @ 0x18013BD54 (-_InitLocalDrive@CMountPoint@@CAJH@Z.c)
+ *     ?_HandleSubstDrives@CMountPoint@@CAXPEAVCCritSecDelayInitBase@@@Z @ 0x18013BF00 (-_HandleSubstDrives@CMountPoint@@CAXPEAVCCritSecDelayInitBase@@@Z.c)
+ *     ?_EnumMountPointsNonPrimaryProcess@CMountPoint@@CAJPEAVCCritSecDelayInitBase@@@Z @ 0x18013BFB0 (-_EnumMountPointsNonPrimaryProcess@CMountPoint@@CAJPEAVCCritSecDelayInitBase@@@Z.c)
+ *     ?_EnumVolumesNonPrimaryProcess@CMountPoint@@CAJPEAVCCritSecDelayInitBase@@@Z @ 0x18013C24C (-_EnumVolumesNonPrimaryProcess@CMountPoint@@CAJPEAVCCritSecDelayInitBase@@@Z.c)
+ *     ?GetSimulatedMountPointFromVolumeGuid@CMountPoint@@SAJPEBGPEAPEAV1@@Z @ 0x180154D1C (-GetSimulatedMountPointFromVolumeGuid@CMountPoint@@SAJPEBGPEAPEAV1@@Z.c)
+ *     ?HandleEvent@CDeviceEventHandler@@UEAAJPEBG00@Z @ 0x1803036D0 (-HandleEvent@CDeviceEventHandler@@UEAAJPEBG00@Z.c)
+ *     ?Init@CAutoPlayParams@@QEAAJPEAVCMountPoint@@PEBGK@Z @ 0x1803038C0 (-Init@CAutoPlayParams@@QEAAJPEAVCMountPoint@@PEBGK@Z.c)
+ *     ?InitializeTrustedComponentForegroundControl@CInitializeAutoPlayForegroundControl@@UEAAJPEAUITrustedComponentForegroundControl@@@Z @ 0x180303FC0 (-InitializeTrustedComponentForegroundControl@CInitializeAutoPlayForegroundControl@@UEAAJPEAUITru.c)
+ *     ?PromptUser@CAutoPlayParams@@QEAAJKPEAUHWND__@@@Z @ 0x1803042F8 (-PromptUser@CAutoPlayParams@@QEAAJKPEAUHWND__@@@Z.c)
+ *     ?ShutdownTrustedComponentForegroundControl@CInitializeAutoPlayForegroundControl@@UEAAJXZ @ 0x1803050A0 (-ShutdownTrustedComponentForegroundControl@CInitializeAutoPlayForegroundControl@@UEAAJXZ.c)
+ *     ?_IsForegroundAppRequestCD@CAutoPlayParams@@AEAAHXZ @ 0x18030647C (-_IsForegroundAppRequestCD@CAutoPlayParams@@AEAAHXZ.c)
+ *     ?s_DeviceAlreadyHandledByDXP@CDeviceEventHandler@@CAHAEBU_GUID@@PEBG@Z @ 0x18030834C (-s_DeviceAlreadyHandledByDXP@CDeviceEventHandler@@CAHAEBU_GUID@@PEBG@Z.c)
+ *     ?s_HandlePossibleDXPDeviceInterfaceRemoval@CDeviceEventHandler@@CAJPEBG@Z @ 0x1803083E4 (-s_HandlePossibleDXPDeviceInterfaceRemoval@CDeviceEventHandler@@CAJPEBG@Z.c)
+ *     ?s_LaunchDXP@CDeviceEventHandler@@SAJAEBU_GUID@@PEBG1HPEAH@Z @ 0x180308590 (-s_LaunchDXP@CDeviceEventHandler@@SAJAEBU_GUID@@PEBG1HPEAH@Z.c)
+ *     ?s_ProcessDeviceEvents@CDeviceEventHandler@@CAKPEAX@Z @ 0x180308860 (-s_ProcessDeviceEvents@CDeviceEventHandler@@CAKPEAX@Z.c)
+ *     ?Invoke@CAutoplayHandler@@UEAAJPEAUHWND__@@@Z @ 0x180374270 (-Invoke@CAutoplayHandler@@UEAAJPEAUHWND__@@@Z.c)
+ *     ?InvokeVerb@CAutoplayHandler@@UEAAJPEBGKH@Z @ 0x180374720 (-InvokeVerb@CAutoplayHandler@@UEAAJPEBGKH@Z.c)
+ *     ?IsVolume@CMtPtLocal@@SAHPEBG@Z @ 0x18037B3B8 (-IsVolume@CMtPtLocal@@SAHPEBG@Z.c)
+ *     ?_AddMountPointForFolder@CMountPoint@@KAJPEAVCMtPtLocal@@@Z @ 0x1803BAD20 (-_AddMountPointForFolder@CMountPoint@@KAJPEAVCMtPtLocal@@@Z.c)
+ *     ?_GetMountPointForFolder@CMountPoint@@CAJPEBGPEAPEAVCMtPtLocal@@@Z @ 0x1803BB06C (-_GetMountPointForFolder@CMountPoint@@CAJPEBGPEAPEAVCMtPtLocal@@@Z.c)
+ *     ?_RemoveLocalMountPoint@CMountPoint@@KAJPEBG@Z @ 0x1803BB540 (-_RemoveLocalMountPoint@CMountPoint@@KAJPEBG@Z.c)
+ *     ?GetDefaultBrowserRegisteredAppName@CBrowserRegistryCache@@QEAAJPEAPEAG@Z @ 0x18041C0B0 (-GetDefaultBrowserRegisteredAppName@CBrowserRegistryCache@@QEAAJPEAPEAG@Z.c)
+ *     ?GetProgIds@CBrowserRegistryCache@@QEAAJPEBGAEAY11CH@G@Z @ 0x18041C260 (-GetProgIds@CBrowserRegistryCache@@QEAAJPEBGAEAY11CH@G@Z.c)
+ *     ?IsExtOrProtocolAndProgIdInCache@CBrowserRegistryCache@@QEAAJPEBG0PEA_NPEAY11CH@G@Z @ 0x18041C4A4 (-IsExtOrProtocolAndProgIdInCache@CBrowserRegistryCache@@QEAAJPEBG0PEA_NPEAY11CH@G@Z.c)
+ *     ?CPL_AddModuleReference@@YAXPEAUCPLMODULE@@@Z @ 0x18044E500 (-CPL_AddModuleReference@@YAXPEAUCPLMODULE@@@Z.c)
+ *     ?_IsModuleInitialized@@YAHPEBUCPLMODULE@@@Z @ 0x18044E860 (-_IsModuleInitialized@@YAHPEBUCPLMODULE@@@Z.c)
+ *     ?EnsureEncryptFileWillSucceed@CEfsUtil@@QEAAJPEAUHWND__@@@Z @ 0x18044EC64 (-EnsureEncryptFileWillSucceed@CEfsUtil@@QEAAJPEAUHWND__@@@Z.c)
+ *     ?SetPinOnFile@CEfsUtil@@QEAAJPEAUHWND__@@@Z @ 0x18044F024 (-SetPinOnFile@CEfsUtil@@QEAAJPEAUHWND__@@@Z.c)
+ *     ?AddDeviceData@CAutoplayDeviceDataManager@@QEAAJPEBGAEBU_GUID@@PEAPEAVCAutoplayDeviceData@@@Z @ 0x18044F288 (-AddDeviceData@CAutoplayDeviceDataManager@@QEAAJPEBGAEBU_GUID@@PEAPEAVCAutoplayDeviceData@@@Z.c)
+ *     ?GetOrAddDeviceData@CAutoplayDeviceDataManager@@QEAAJPEBGAEBU_GUID@@PEAPEAVCAutoplayDeviceData@@@Z @ 0x18044F488 (-GetOrAddDeviceData@CAutoplayDeviceDataManager@@QEAAJPEBGAEBU_GUID@@PEAPEAVCAutoplayDeviceData@@.c)
+ *     ?RemoveUI@CAutoplayDeviceDataManager@@UEAAJPEBG@Z @ 0x18044F630 (-RemoveUI@CAutoplayDeviceDataManager@@UEAAJPEBG@Z.c)
+ *     ?_RemoveDeviceData@CAutoplayDeviceDataManager@@AEAAJPEBG@Z @ 0x18044F708 (-_RemoveDeviceData@CAutoplayDeviceDataManager@@AEAAJPEBG@Z.c)
+ *     ?HandleMountPointLocalEvent@CMountPoint@@SAXPEBGHH@Z @ 0x180461464 (-HandleMountPointLocalEvent@CMountPoint@@SAXPEBGHH@Z.c)
+ *     ?HandleMountPointLocalEventThreadProc@CMountPoint@@SAKPEAX@Z @ 0x1804615F0 (-HandleMountPointLocalEventThreadProc@CMountPoint@@SAKPEAX@Z.c)
+ *     ?HandleWMDeviceChange@CMountPoint@@SAX_KPEBU_DEV_BROADCAST_HDR@@@Z @ 0x180461798 (-HandleWMDeviceChange@CMountPoint@@SAX_KPEBU_DEV_BROADCAST_HDR@@@Z.c)
+ *     ?OnMountPointArrival@CMountPoint@@SAXPEBG@Z @ 0x180461AD4 (-OnMountPointArrival@CMountPoint@@SAXPEBG@Z.c)
+ *     ?OnMountPointRemoval@CMountPoint@@SAXPEBG@Z @ 0x180461CBC (-OnMountPointRemoval@CMountPoint@@SAXPEBG@Z.c)
+ *     ?OnNetShareArrival@CMountPoint@@SAXPEBG@Z @ 0x180461D64 (-OnNetShareArrival@CMountPoint@@SAXPEBG@Z.c)
+ *     ?OnNetShareRemoval@CMountPoint@@SAXPEBG@Z @ 0x180461F34 (-OnNetShareRemoval@CMountPoint@@SAXPEBG@Z.c)
+ *     ?_CreateEventForVolumeArrival@CMountPoint@@CAXPEAUtagVOLUMEINFO2@@PEAGK@Z @ 0x1804620AC (-_CreateEventForVolumeArrival@CMountPoint@@CAXPEAUtagVOLUMEINFO2@@PEAGK@Z.c)
+ *     ?_MountPointAdded@CMountPoint@@CAJPEBG0@Z @ 0x180462298 (-_MountPointAdded@CMountPoint@@CAJPEBG0@Z.c)
+ *     ?_MountPointRemoved@CMountPoint@@CAJPEBG@Z @ 0x1804624A8 (-_MountPointRemoved@CMountPoint@@CAJPEBG@Z.c)
+ *     ?_VolumeRemoved@CMountPoint@@CAJPEBG@Z @ 0x1804628FC (-_VolumeRemoved@CMountPoint@@CAJPEBG@Z.c)
+ *     ?_CreateMtPtRemote@CMtPtRemote@@CAJPEBG0H@Z @ 0x180496E6C (-_CreateMtPtRemote@CMtPtRemote@@CAJPEBG0H@Z.c)
+ *     ?_CreateMtPtRemoteWithoutShareName@CMtPtRemote@@CAJPEBG@Z @ 0x180496F44 (-_CreateMtPtRemoteWithoutShareName@CMtPtRemote@@CAJPEBG@Z.c)
+ *     ?_DeleteAllMtPtsAndShares@CMtPtRemote@@CAJXZ @ 0x180497004 (-_DeleteAllMtPtsAndShares@CMtPtRemote@@CAJXZ.c)
+ *     ?_GetOrCreateShareFromID@CMtPtRemote@@CAPEAVCShare@@PEBG@Z @ 0x1804971FC (-_GetOrCreateShareFromID@CMtPtRemote@@CAPEAVCShare@@PEBG@Z.c)
+ *     ?_RemoveShareFromHDPA@CMtPtRemote@@CAJPEBVCShare@@@Z @ 0x180497794 (-_RemoveShareFromHDPA@CMtPtRemote@@CAJPEBVCShare@@@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CCritSecDelayInitBase::Enter(_RTL_RUN_ONCE *Parameter)
+{
+  InitOnceExecuteOnce(
+    Parameter + 5,
+    (PINIT_ONCE_FN)lambda_eca051fc367eba313953d1bb056b87c8_::_lambda_invoker_cdecl_,
+    Parameter,
+    0LL);
+  EnterCriticalSection((LPCRITICAL_SECTION)Parameter);
+}

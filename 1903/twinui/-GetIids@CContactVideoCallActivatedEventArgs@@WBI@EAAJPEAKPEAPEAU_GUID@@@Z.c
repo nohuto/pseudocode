@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?GetIids@CContactVideoCallActivatedEventArgs@@WBI@EAAJPEAKPEAPEAU_GUID@@@Z @ 0x1800CEDB0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __fastcall CContactVideoCallActivatedEventArgs::GetIids(__int64 a1, unsigned int *a2, _GUID **a3)
+{
+  return CContactVideoCallActivatedEventArgs::GetIids((CContactVideoCallActivatedEventArgs *)(a1 - 24), a2, a3);
+}

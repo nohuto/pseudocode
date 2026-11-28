@@ -1,0 +1,20 @@
+/*
+ * XREFs of __tailMerge_api_ms_win_core_rtlsupport_l1_1_0_dll @ 0x18015653E
+ * Callers:
+ *     __imp_load_RtlCaptureContext @ 0x180156532 (__imp_load_RtlCaptureContext.c)
+ *     __imp_load_RtlLookupFunctionEntry @ 0x1801565BD (__imp_load_RtlLookupFunctionEntry.c)
+ *     __imp_load_RtlVirtualUnwind @ 0x1801565CF (__imp_load_RtlVirtualUnwind.c)
+ * Callees:
+ *     __delayLoadHelper2 @ 0x180140D90 (__delayLoadHelper2.c)
+ */
+
+__int64 __fastcall _tailMerge_api_ms_win_core_rtlsupport_l1_1_0_dll(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+{
+  __int64 v4; // rax
+  __int64 (__fastcall *Helper2)(__int64, __int64, __int64, __int64); // rax
+
+  Helper2 = (__int64 (__fastcall *)(__int64, __int64, __int64, __int64))_delayLoadHelper2(
+                                                                          (__int64)&_DELAY_IMPORT_DESCRIPTOR_api_ms_win_core_rtlsupport_l1_1_0_dll,
+                                                                          v4);
+  return Helper2(a1, a2, a3, a4);
+}

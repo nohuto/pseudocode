@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?SHLoadLegacyRegUIStringW@@YAJPEAUHKEY__@@PEBGPEAGI@Z @ 0x18038DB84
+ * Callers:
+ *     ?_AddStatic@CFindExtensionsMenu@@AEAAIPEAUHMENU__@@IIPEAUHKEY__@@@Z @ 0x18038DCD0 (-_AddStatic@CFindExtensionsMenu@@AEAAIPEAUHMENU__@@IIPEAUHKEY__@@@Z.c)
+ *     ?_IconGetRegValueString@@YAHHPEBU_GUID@@PEBG1PEAGI@Z @ 0x1806153AC (-_IconGetRegValueString@@YAHHPEBU_GUID@@PEBG1PEAGI@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall SHLoadLegacyRegUIStringW(HKEY a1, const unsigned __int16 *a2, unsigned __int16 *a3)
+{
+  __int64 result; // rax
+
+  *a3 = 0;
+  result = SHLoadRegUIStringW(a1, L"LocalizedString", a3, 260LL);
+  if ( (int)result < 0 || !*a3 )
+    return SHLoadRegUIStringW(a1, &pszStart, a3, 260LL);
+  return result;
+}

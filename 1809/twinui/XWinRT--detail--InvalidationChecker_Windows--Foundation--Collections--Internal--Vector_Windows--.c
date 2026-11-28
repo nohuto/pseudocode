@@ -1,0 +1,62 @@
+/*
+ * XREFs of XWinRT::detail::InvalidationChecker_Windows::Foundation::Collections::Internal::Vector_Windows::UI::StartScreen::JumpListItem_____ptr64_Windows::Foundation::Collections::Internal::DefaultEqualityPredicate_Windows::UI::StartScreen::JumpListItem_____ptr64__Windows::Foundation::Collections::Internal::DefaultLifetimeTraits_Windows::UI::StartScreen::JumpListItem_____ptr64__Windows::Foundation::Collections::Internal::VectorOptions_Windows::UI::StartScreen::JumpListItem_____ptr64_0_1_0____XWinRT::IntVersionTag_::Do__lambda_93ca936718de5424e2363578205d3f8f___lambda_ab6e6cb28eb8d68103594b9f3fbd2147___ @ 0x180130328
+ * Callers:
+ *     ?GetMany@?$SimpleVectorIterator@PEAVJumpListItem@StartScreen@UI@Windows@@V?$Vector@PEAVJumpListItem@StartScreen@UI@Windows@@U?$DefaultEqualityPredicate@PEAVJumpListItem@StartScreen@UI@Windows@@@Internal@Collections@Foundation@4@U?$DefaultLifetimeTraits@PEAVJumpListItem@StartScreen@UI@Windows@@@6784@U?$VectorOptions@PEAVJumpListItem@StartScreen@UI@Windows@@$0A@$00$0A@@6784@@Internal@Collections@Foundation@4@U?$DefaultLifetimeTraits@PEAVJumpListItem@StartScreen@UI@Windows@@@6784@UIntVersionTag@XWinRT@@$00@Internal@Collections@Foundation@Windows@@UEAAJIPEAPEAUIJumpListItem@StartScreen@UI@5@PEAI@Z @ 0x18013C2B0 (-GetMany@-$SimpleVectorIterator@PEAVJumpListItem@StartScreen@UI@Windows@@V-$Vector@PEAVJumpListI.c)
+ * Callees:
+ *     XWinRT::detail::AtomicUpdates::AtomicUpdate__lambda_026a5617cafebf06d7ec9c65f44b49db___lambda_ab6e6cb28eb8d68103594b9f3fbd2147___ @ 0x18012F9E0 (XWinRT--detail--AtomicUpdates--AtomicUpdate__lambda_026a5617cafebf06d7ec9c65f44b49db___lambda_ab.c)
+ *     _lambda_c3f384a1b61aefd3247eaf73202c81e8_::operator() @ 0x18013719C (_lambda_c3f384a1b61aefd3247eaf73202c81e8_--operator().c)
+ */
+
+__int64 __fastcall XWinRT::detail::InvalidationChecker_Windows::Foundation::Collections::Internal::Vector_Windows::UI::StartScreen::JumpListItem_____ptr64_Windows::Foundation::Collections::Internal::DefaultEqualityPredicate_Windows::UI::StartScreen::JumpListItem_____ptr64__Windows::Foundation::Collections::Internal::DefaultLifetimeTraits_Windows::UI::StartScreen::JumpListItem_____ptr64__Windows::Foundation::Collections::Internal::VectorOptions_Windows::UI::StartScreen::JumpListItem_____ptr64_0_1_0____XWinRT::IntVersionTag_::Do__lambda_93ca936718de5424e2363578205d3f8f___lambda_ab6e6cb28eb8d68103594b9f3fbd2147___(
+        unsigned int *a1,
+        __int64 a2,
+        __int64 *a3,
+        __int64 a4)
+{
+  unsigned int v4; // ebx
+  __int64 v8; // rcx
+  __int64 v9; // rax
+  __int64 v10; // r8
+  int updated; // eax
+  __int64 v12; // rdx
+  __int64 v13; // r8
+  _QWORD v15[5]; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v16; // [rsp+50h] [rbp+8h] BYREF
+
+  v4 = *a1;
+  if ( (*a1 & 0x80000000) == 0 )
+  {
+    v8 = *a3;
+    v15[0] = &v16;
+    v15[1] = a3[1];
+    v15[2] = a3[2];
+    v9 = a3[3];
+    v10 = a3[4];
+    v16 = v8;
+    v15[3] = v9;
+    updated = XWinRT::detail::AtomicUpdates::AtomicUpdate__lambda_026a5617cafebf06d7ec9c65f44b49db___lambda_ab6e6cb28eb8d68103594b9f3fbd2147___(
+                (volatile signed __int32 *)(v8 + 72),
+                (__int64)v15,
+                v10);
+    v4 = updated;
+    if ( a1[1] != *(_DWORD *)(a2 + 120) )
+    {
+      *a1 = -2147483636;
+      if ( updated < 0 )
+      {
+        RoTransformError((unsigned int)updated, 2147483660LL, 0LL);
+      }
+      else
+      {
+        RoOriginateError(2147483660LL, 0LL);
+        lambda_c3f384a1b61aefd3247eaf73202c81e8_::operator()(a4, v12, v13);
+      }
+      return (unsigned int)-2147483636;
+    }
+  }
+  else
+  {
+    RoOriginateError(v4, 0LL);
+  }
+  return v4;
+}

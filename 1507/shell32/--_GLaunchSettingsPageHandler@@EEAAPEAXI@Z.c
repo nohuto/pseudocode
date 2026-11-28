@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??_GLaunchSettingsPageHandler@@EEAAPEAXI@Z @ 0x1803C91A0
+ * Callers:
+ *     ??_ELaunchSettingsPageHandler@@G7EAAPEAXI@Z @ 0x18016FCB0 (--_ELaunchSettingsPageHandler@@G7EAAPEAXI@Z.c)
+ * Callees:
+ *     ??3CZeroInitNew@@SAXPEAX@Z @ 0x18005D148 (--3CZeroInitNew@@SAXPEAX@Z.c)
+ *     ??1LaunchSettingsPageHandler@@EEAA@XZ @ 0x1803C9170 (--1LaunchSettingsPageHandler@@EEAA@XZ.c)
+ */
+
+LaunchSettingsPageHandler *__fastcall LaunchSettingsPageHandler::`scalar deleting destructor'(
+        LaunchSettingsPageHandler *this,
+        char a2)
+{
+  LaunchSettingsPageHandler::~LaunchSettingsPageHandler(this);
+  if ( (a2 & 1) != 0 )
+    CZeroInitNew::operator delete(this);
+  return this;
+}

@@ -1,0 +1,382 @@
+/*
+ * XREFs of ?MarshalObjectToPropertySet@CActivatedEventArgsBase@@QAEJPAUIPropertySet@Collections@Foundation@Windows@@@Z @ 0x69CEFBD5
+ * Callers:
+ *     ?MarshalObjectToPropertySet@CActivatedEventArgsWithViewIdBase@@QAEJPAUIPropertySet@Collections@Foundation@Windows@@@Z @ 0x69CF0342 (-MarshalObjectToPropertySet@CActivatedEventArgsWithViewIdBase@@QAEJPAUIPropertySet@Collections@F.c)
+ * Callees:
+ *     ?__empty_global_delete@@YAXPAXI@Z @ 0x698A8FD0 (-__empty_global_delete@@YAXPAXI@Z.c)
+ *     ?InternalRelease@?$ComPtr@UIPersistString2@@@WRL@Microsoft@@IAEKXZ @ 0x698E3400 (-InternalRelease@-$ComPtr@UIPersistString2@@@WRL@Microsoft@@IAEKXZ.c)
+ *     ?lock_shared@srwlock@wil@@QAE?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PAU_RTL_SRWLOCK@@P6GXPAU1@@Z$1?ReleaseSRWLockShared@@YGX0@ZU?$integral_constant@I$00@wistd@@PAU1@PAU1@$0A@$$T@details@wil@@@details@wil@@@2@XZ @ 0x69956B02 (-lock_shared@srwlock@wil@@QAE-AV-$unique_any_t@V-$unique_storage@U-$resource_policy@PAU_RTL_SRWL.c)
+ *     ??1?$unique_any_t@V?$unique_storage@U?$resource_policy@PAU_RTL_SRWLOCK@@P6GXPAU1@@Z$1?ReleaseSRWLockShared@@YGX0@ZU?$integral_constant@I$00@wistd@@PAU1@PAU1@$0A@$$T@details@wil@@@details@wil@@@wil@@QAE@XZ @ 0x69957726 (--1-$unique_any_t@V-$unique_storage@U-$resource_policy@PAU_RTL_SRWLOCK@@P6GXPAU1@@Z$_ea_69957726.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YGXPAXIPBDJ@Z @ 0x6996169D (-Return_Hr@in1diag3@details@wil@@YGXPAXIPBDJ@Z.c)
+ *     @__security_check_cookie@4 @ 0x6997BDB0 (@__security_check_cookie@4.c)
+ *     ??1?$ComPtr@UICollectionCountEvents@@@WRL@Microsoft@@QAE@XZ @ 0x69A0CDA0 (--1-$ComPtr@UICollectionCountEvents@@@WRL@Microsoft@@QAE@XZ.c)
+ *     ?CreateReference@HStringReference@Wrappers@WRL@Microsoft@@AAEXPBGII@Z @ 0x69A3778D (-CreateReference@HStringReference@Wrappers@WRL@Microsoft@@AAEXPBGII@Z.c)
+ */
+
+void *__thiscall CActivatedEventArgsBase::MarshalObjectToPropertySet(
+        RTL_SRWLOCK *this,
+        struct Windows::Foundation::Collections::IPropertySet *a2)
+{
+  void *v3; // eax
+  void *v4; // esi
+  int v5; // esi
+  void *ActivationFactory; // eax
+  PVOID Ptr; // edi
+  void *v8; // ebx
+  void *v9; // eax
+  void *v10; // ebx
+  int v11; // edi
+  void *v12; // ebx
+  PVOID v13; // edi
+  void *v14; // eax
+  void *v15; // ebx
+  int v16; // edi
+  void *v17; // edi
+  void *v18; // eax
+  void *v19; // ebx
+  int v20; // edi
+  RTL_SRWLOCK *v21; // ebx
+  void *v22; // edi
+  void *v23; // edi
+  void *v24; // edi
+  void *v25; // eax
+  void *v26; // ebx
+  int v27; // edi
+  void *v28; // edi
+  void *v29; // eax
+  void *v30; // ebx
+  int v31; // edi
+  void *v32; // edi
+  void *v33; // eax
+  void *v34; // ebx
+  int v35; // edi
+  unsigned int v37; // [esp+0h] [ebp-11Ch]
+  const char *v38; // [esp+4h] [ebp-118h]
+  int v39; // [esp+8h] [ebp-114h]
+  int v40; // [esp+Ch] [ebp-110h] BYREF
+  PVOID v41; // [esp+10h] [ebp-10Ch]
+  int v42; // [esp+14h] [ebp-108h] BYREF
+  int v43; // [esp+18h] [ebp-104h] BYREF
+  int v44; // [esp+1Ch] [ebp-100h] BYREF
+  int v45; // [esp+20h] [ebp-FCh] BYREF
+  int v46; // [esp+24h] [ebp-F8h] BYREF
+  int v47; // [esp+28h] [ebp-F4h] BYREF
+  RTL_SRWLOCK *v48; // [esp+2Ch] [ebp-F0h]
+  void *v49; // [esp+30h] [ebp-ECh] BYREF
+  void *v50; // [esp+34h] [ebp-E8h] BYREF
+  char v51; // [esp+3Bh] [ebp-E1h] BYREF
+  HSTRING_HEADER v52; // [esp+3Ch] [ebp-E0h] BYREF
+  unsigned int v53; // [esp+50h] [ebp-CCh]
+  HSTRING_HEADER v54; // [esp+54h] [ebp-C8h] BYREF
+  unsigned int v55; // [esp+68h] [ebp-B4h]
+  HSTRING_HEADER v56; // [esp+6Ch] [ebp-B0h] BYREF
+  unsigned int v57; // [esp+80h] [ebp-9Ch]
+  HSTRING_HEADER v58; // [esp+84h] [ebp-98h] BYREF
+  unsigned int v59; // [esp+98h] [ebp-84h]
+  HSTRING_HEADER v60; // [esp+9Ch] [ebp-80h] BYREF
+  unsigned int v61; // [esp+B0h] [ebp-6Ch]
+  HSTRING_HEADER v62; // [esp+B4h] [ebp-68h] BYREF
+  unsigned int v63; // [esp+C8h] [ebp-54h]
+  HSTRING_HEADER v64; // [esp+CCh] [ebp-50h] BYREF
+  unsigned int v65; // [esp+E0h] [ebp-3Ch]
+  HSTRING_HEADER v66; // [esp+E4h] [ebp-38h] BYREF
+  unsigned int v67; // [esp+F8h] [ebp-24h]
+  HSTRING_HEADER hstringHeader; // [esp+FCh] [ebp-20h] BYREF
+  int v69; // [esp+110h] [ebp-Ch]
+
+  v50 = 0;
+  v49 = 0;
+  v48 = this;
+  Microsoft::WRL::ComPtr<IPersistString2>::InternalRelease((int *)&v50);
+  v3 = (void *)(**(int (__thiscall ***)(_DWORD, struct Windows::Foundation::Collections::IPropertySet *, GUID *, void **))a2)(
+                 **(_DWORD **)a2,
+                 a2,
+                 &_GUID_1b0d3570_0877_5ec2_8a2c_3b9539506aca,
+                 &v50);
+  v4 = v3;
+  if ( (int)v3 >= 0 )
+  {
+    v69 = 0;
+    Microsoft::WRL::Wrappers::HStringReference::CreateReference(
+      &hstringHeader,
+      L"Windows.Foundation.PropertyValue",
+      0x21u,
+      0x20u);
+    v5 = v69;
+    Microsoft::WRL::ComPtr<IPersistString2>::InternalRelease((int *)&v49);
+    ActivationFactory = (void *)RoGetActivationFactory(v5, &_GUID_629bdbc8_d932_4ff4_96b9_8d96c5c1e858, &v49);
+    v4 = ActivationFactory;
+    if ( (int)ActivationFactory >= 0 )
+    {
+      wil::srwlock::lock_shared(this + 19, &v40);
+      Ptr = this[9].Ptr;
+      v42 = 0;
+      v8 = v49;
+      Microsoft::WRL::ComPtr<IPersistString2>::InternalRelease(&v42);
+      v9 = (void *)(*(int (__thiscall **)(_DWORD, void *, PVOID, int *))(*(_DWORD *)v8 + 44))(
+                     *(_DWORD *)(*(_DWORD *)v8 + 44),
+                     v8,
+                     Ptr,
+                     &v42);
+      v4 = v9;
+      if ( (int)v9 >= 0
+        && (v10 = v50,
+            v11 = v42,
+            v67 = 0,
+            v51 = 0,
+            Microsoft::WRL::Wrappers::HStringReference::CreateReference(&v66, L"ActivationKind", 0xFu, 0xEu),
+            v9 = (void *)(*(int (__thiscall **)(_DWORD, void *, unsigned int, int, char *))(*(_DWORD *)v10 + 40))(
+                           *(_DWORD *)(*(_DWORD *)v10 + 40),
+                           v10,
+                           v67,
+                           v11,
+                           &v51),
+            v4 = v9,
+            (int)v9 >= 0) )
+      {
+        v43 = 0;
+        v12 = v49;
+        v13 = v48[10].Ptr;
+        Microsoft::WRL::ComPtr<IPersistString2>::InternalRelease(&v43);
+        v14 = (void *)(*(int (__thiscall **)(_DWORD, void *, PVOID, int *))(*(_DWORD *)v12 + 44))(
+                        *(_DWORD *)(*(_DWORD *)v12 + 44),
+                        v12,
+                        v13,
+                        &v43);
+        v4 = v14;
+        if ( (int)v14 >= 0
+          && (v15 = v50,
+              v16 = v43,
+              v65 = 0,
+              Microsoft::WRL::Wrappers::HStringReference::CreateReference(&v64, L"PreviousExecutionState", 0x17u, 0x16u),
+              v14 = (void *)(*(int (__thiscall **)(_DWORD, void *, unsigned int, int, char *))(*(_DWORD *)v15 + 40))(
+                              *(_DWORD *)(*(_DWORD *)v15 + 40),
+                              v15,
+                              v65,
+                              v16,
+                              &v51),
+              v4 = v14,
+              (int)v14 >= 0) )
+        {
+          v44 = 0;
+          v17 = v49;
+          Microsoft::WRL::ComPtr<IPersistString2>::InternalRelease(&v44);
+          v18 = (void *)(*(int (__thiscall **)(_DWORD, void *, PVOID, PVOID, int *))(*(_DWORD *)v17 + 52))(
+                          *(_DWORD *)(*(_DWORD *)v17 + 52),
+                          v17,
+                          v48[16].Ptr,
+                          v48[17].Ptr,
+                          &v44);
+          v4 = v18;
+          if ( (int)v18 < 0 )
+            goto LABEL_18;
+          v19 = v50;
+          v20 = v44;
+          v63 = 0;
+          Microsoft::WRL::Wrappers::HStringReference::CreateReference(&v62, L"UserContext", 0xCu, 0xBu);
+          v18 = (void *)(*(int (__thiscall **)(_DWORD, void *, unsigned int, int, char *))(*(_DWORD *)v19 + 40))(
+                          *(_DWORD *)(*(_DWORD *)v19 + 40),
+                          v19,
+                          v63,
+                          v20,
+                          &v51);
+          v4 = v18;
+          if ( (int)v18 < 0 )
+            goto LABEL_18;
+          v21 = v48;
+          v41 = v48[12].Ptr;
+          if ( v41 )
+          {
+            v22 = v50;
+            v61 = 0;
+            Microsoft::WRL::Wrappers::HStringReference::CreateReference(&v60, L"SplashScreen", 0xDu, 0xCu);
+            v18 = (void *)(*(int (__thiscall **)(_DWORD, void *, unsigned int, PVOID, char *))(*(_DWORD *)v22 + 40))(
+                            *(_DWORD *)(*(_DWORD *)v22 + 40),
+                            v22,
+                            v61,
+                            v41,
+                            &v51);
+            v4 = v18;
+            if ( (int)v18 < 0 )
+              goto LABEL_18;
+          }
+          v41 = v21[11].Ptr;
+          if ( v41
+            && (v23 = v50,
+                v59 = 0,
+                Microsoft::WRL::Wrappers::HStringReference::CreateReference(
+                  &v58,
+                  L"ActivationValueSetReference",
+                  0x1Cu,
+                  0x1Bu),
+                v18 = (void *)(*(int (__thiscall **)(_DWORD, void *, unsigned int, PVOID, char *))(*(_DWORD *)v23 + 40))(
+                                *(_DWORD *)(*(_DWORD *)v23 + 40),
+                                v23,
+                                v59,
+                                v41,
+                                &v51),
+                v4 = v18,
+                (int)v18 < 0) )
+          {
+LABEL_18:
+            wil::details::in1diag3::Return_Hr(
+              (wil::details::in1diag3 *)"onecoreuap\\shell\\lib\\activationevents\\src\\activatedeventargsbase.cpp",
+              v18,
+              v37,
+              v38,
+              v39);
+          }
+          else
+          {
+            v45 = 0;
+            v24 = v49;
+            Microsoft::WRL::ComPtr<IPersistString2>::InternalRelease(&v45);
+            v25 = (void *)(*(int (__thiscall **)(_DWORD, void *, _DWORD, int *))(*(_DWORD *)v24 + 68))(
+                            *(_DWORD *)(*(_DWORD *)v24 + 68),
+                            v24,
+                            BYTE2(v21[14].Ptr),
+                            &v45);
+            v4 = v25;
+            if ( (int)v25 >= 0
+              && (v26 = v50,
+                  v27 = v45,
+                  v57 = 0,
+                  Microsoft::WRL::Wrappers::HStringReference::CreateReference(&v56, L"IsForeground", 0xDu, 0xCu),
+                  v25 = (void *)(*(int (__thiscall **)(_DWORD, void *, unsigned int, int, char *))(*(_DWORD *)v26 + 40))(
+                                  *(_DWORD *)(*(_DWORD *)v26 + 40),
+                                  v26,
+                                  v57,
+                                  v27,
+                                  &v51),
+                  v4 = v25,
+                  (int)v25 >= 0) )
+            {
+              v46 = 0;
+              v28 = v49;
+              Microsoft::WRL::ComPtr<IPersistString2>::InternalRelease(&v46);
+              v29 = (void *)(*(int (__thiscall **)(_DWORD, void *, _DWORD, int *))(*(_DWORD *)v28 + 68))(
+                              *(_DWORD *)(*(_DWORD *)v28 + 68),
+                              v28,
+                              LOBYTE(v48[18].Ptr),
+                              &v46);
+              v4 = v29;
+              if ( (int)v29 >= 0
+                && (v30 = v50,
+                    v31 = v46,
+                    v55 = 0,
+                    Microsoft::WRL::Wrappers::HStringReference::CreateReference(&v54, L"IsHolographic", 0xEu, 0xDu),
+                    v29 = (void *)(*(int (__thiscall **)(_DWORD, void *, unsigned int, int, char *))(*(_DWORD *)v30 + 40))(
+                                    *(_DWORD *)(*(_DWORD *)v30 + 40),
+                                    v30,
+                                    v55,
+                                    v31,
+                                    &v51),
+                    v4 = v29,
+                    (int)v29 >= 0) )
+              {
+                v47 = 0;
+                v32 = v49;
+                Microsoft::WRL::ComPtr<IPersistString2>::InternalRelease(&v47);
+                v33 = (void *)(*(int (__thiscall **)(_DWORD, void *, _DWORD, int *))(*(_DWORD *)v32 + 68))(
+                                *(_DWORD *)(*(_DWORD *)v32 + 68),
+                                v32,
+                                BYTE1(v48[14].Ptr),
+                                &v47);
+                v4 = v33;
+                if ( (int)v33 >= 0
+                  && (v34 = v50,
+                      v35 = v47,
+                      v53 = 0,
+                      Microsoft::WRL::Wrappers::HStringReference::CreateReference(&v52, L"IsInitialized", 0xEu, 0xDu),
+                      v33 = (void *)(*(int (__thiscall **)(_DWORD, void *, unsigned int, int, char *))(*(_DWORD *)v34 + 40))(
+                                      *(_DWORD *)(*(_DWORD *)v34 + 40),
+                                      v34,
+                                      v53,
+                                      v35,
+                                      &v51),
+                      v4 = v33,
+                      (int)v33 >= 0) )
+                {
+                  v4 = 0;
+                }
+                else
+                {
+                  wil::details::in1diag3::Return_Hr(
+                    (wil::details::in1diag3 *)"onecoreuap\\shell\\lib\\activationevents\\src\\activatedeventargsbase.cpp",
+                    v33,
+                    v37,
+                    v38,
+                    v39);
+                }
+                Microsoft::WRL::ComPtr<ICollectionCountEvents>::~ComPtr<ICollectionCountEvents>(&v47);
+              }
+              else
+              {
+                wil::details::in1diag3::Return_Hr(
+                  (wil::details::in1diag3 *)"onecoreuap\\shell\\lib\\activationevents\\src\\activatedeventargsbase.cpp",
+                  v29,
+                  v37,
+                  v38,
+                  v39);
+              }
+              Microsoft::WRL::ComPtr<ICollectionCountEvents>::~ComPtr<ICollectionCountEvents>(&v46);
+            }
+            else
+            {
+              wil::details::in1diag3::Return_Hr(
+                (wil::details::in1diag3 *)"onecoreuap\\shell\\lib\\activationevents\\src\\activatedeventargsbase.cpp",
+                v25,
+                v37,
+                v38,
+                v39);
+            }
+            Microsoft::WRL::ComPtr<ICollectionCountEvents>::~ComPtr<ICollectionCountEvents>(&v45);
+          }
+          Microsoft::WRL::ComPtr<ICollectionCountEvents>::~ComPtr<ICollectionCountEvents>(&v44);
+        }
+        else
+        {
+          wil::details::in1diag3::Return_Hr(
+            (wil::details::in1diag3 *)"onecoreuap\\shell\\lib\\activationevents\\src\\activatedeventargsbase.cpp",
+            v14,
+            v37,
+            v38,
+            v39);
+        }
+        Microsoft::WRL::ComPtr<ICollectionCountEvents>::~ComPtr<ICollectionCountEvents>(&v43);
+      }
+      else
+      {
+        wil::details::in1diag3::Return_Hr(
+          (wil::details::in1diag3 *)"onecoreuap\\shell\\lib\\activationevents\\src\\activatedeventargsbase.cpp",
+          v9,
+          v37,
+          v38,
+          v39);
+      }
+      Microsoft::WRL::ComPtr<ICollectionCountEvents>::~ComPtr<ICollectionCountEvents>(&v42);
+      wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (__stdcall *)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned int,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (__stdcall *)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned int,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v40);
+    }
+    else
+    {
+      wil::details::in1diag3::Return_Hr(
+        (wil::details::in1diag3 *)"onecoreuap\\shell\\lib\\activationevents\\src\\activatedeventargsbase.cpp",
+        ActivationFactory,
+        v37,
+        v38,
+        v39);
+    }
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      (wil::details::in1diag3 *)"onecoreuap\\shell\\lib\\activationevents\\src\\activatedeventargsbase.cpp",
+      v3,
+      v37,
+      v38,
+      v39);
+  }
+  Microsoft::WRL::ComPtr<ICollectionCountEvents>::~ComPtr<ICollectionCountEvents>((int *)&v49);
+  Microsoft::WRL::ComPtr<ICollectionCountEvents>::~ComPtr<ICollectionCountEvents>((int *)&v50);
+  return v4;
+}

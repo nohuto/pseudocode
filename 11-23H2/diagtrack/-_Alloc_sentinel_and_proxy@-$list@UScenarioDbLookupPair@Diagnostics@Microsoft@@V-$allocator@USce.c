@@ -1,0 +1,18 @@
+/*
+ * XREFs of ?_Alloc_sentinel_and_proxy@?$list@UScenarioDbLookupPair@Diagnostics@Microsoft@@V?$allocator@UScenarioDbLookupPair@Diagnostics@Microsoft@@@std@@@std@@AEAAXXZ @ 0x18006EB38
+ * Callers:
+ *     ??0?$unordered_set@UScenarioDbLookupPair@Diagnostics@Microsoft@@U?$hash@UScenarioDbLookupPair@Diagnostics@Microsoft@@@std@@UScenarioDbLookupPairEqualsPred@23@V?$allocator@UScenarioDbLookupPair@Diagnostics@Microsoft@@@5@@std@@QEAA@XZ @ 0x18006EA50 (--0-$unordered_set@UScenarioDbLookupPair@Diagnostics@Microsoft@@U-$hash@UScenarioDbLookupPair@Di.c)
+ * Callees:
+ *     ??$_Allocate@$0BA@U_Default_allocate_traits@std@@$0A@@std@@YAPEAX_K@Z @ 0x18006AD80 (--$_Allocate@$0BA@U_Default_allocate_traits@std@@$0A@@std@@YAPEAX_K@Z.c)
+ */
+
+_QWORD *__fastcall std::list<Microsoft::Diagnostics::ScenarioDbLookupPair>::_Alloc_sentinel_and_proxy(_QWORD *a1)
+{
+  _QWORD *result; // rax
+
+  result = std::_Allocate<16,std::_Default_allocate_traits,0>(0x20uLL);
+  *result = result;
+  result[1] = result;
+  *a1 = result;
+  return result;
+}

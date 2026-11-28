@@ -1,0 +1,20 @@
+/*
+ * XREFs of ??$?0$0CL@@StringReference@Internal@Windows@@QAE@AAY0CL@$$CBG@Z @ 0x69B1A088
+ * Callers:
+ *     ?_EnsureToastNotifierFactory@COperationStatusService@@AAEJXZ @ 0x69B24C66 (-_EnsureToastNotifierFactory@COperationStatusService@@AAEJXZ.c)
+ * Callees:
+ *     <none>
+ */
+
+HSTRING *__thiscall Windows::Internal::StringReference::StringReference(
+        HSTRING *string,
+        const unsigned __int16 (*a2)[43])
+{
+  if ( WindowsCreateStringReference(
+         L"Windows.UI.Notifications.ToastNotification",
+         0x2Au,
+         (HSTRING_HEADER *)(string + 1),
+         string) < 0 )
+    RaiseException(0xC000000D, 1u, 0, 0);
+  return string;
+}

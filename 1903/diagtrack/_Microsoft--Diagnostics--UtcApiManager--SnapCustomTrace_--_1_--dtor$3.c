@@ -1,0 +1,12 @@
+/*
+ * XREFs of _Microsoft::Diagnostics::UtcApiManager::SnapCustomTrace_::_1_::dtor$3 @ 0x1800DA86E
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Microsoft::Diagnostics::UtcApiManager::SnapCustomTrace_::_1_::dtor_3(__int64 a1, __int64 a2)
+{
+  Microsoft::Diagnostics::ScenarioDef::EscalationProperties::~EscalationProperties(a2 + 608);
+}

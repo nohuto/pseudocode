@@ -1,0 +1,44 @@
+/*
+ * XREFs of ?SetColor@CDefView@@UEAAJW4VPCOLORFLAGS@@K@Z @ 0x18003D890
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_SetViewColors@CDefView@@AEAAXXZ @ 0x18003D8EC (-_SetViewColors@CDefView@@AEAAXXZ.c)
+ */
+
+__int64 __fastcall CDefView::SetColor(CDefView *this, enum VPCOLORFLAGS a2, int a3)
+{
+  int v3; // edx
+  int v4; // edx
+  int v5; // edx
+
+  *((_DWORD *)this + 142) |= 0x1000u;
+  v3 = a2 - 1;
+  if ( v3 )
+  {
+    v4 = v3 - 1;
+    if ( v4 )
+    {
+      v5 = v4 - 1;
+      if ( v5 )
+      {
+        if ( v5 == 1 )
+          *((_DWORD *)this + 149) = a3;
+      }
+      else
+      {
+        *((_DWORD *)this + 148) = a3;
+      }
+    }
+    else
+    {
+      *((_DWORD *)this + 146) = a3;
+    }
+  }
+  else
+  {
+    *((_DWORD *)this + 147) = a3;
+  }
+  CDefView::_SetViewColors((CDefView *)((char *)this - 232));
+  return 0LL;
+}

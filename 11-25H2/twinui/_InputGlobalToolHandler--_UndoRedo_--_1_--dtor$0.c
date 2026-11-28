@@ -1,0 +1,12 @@
+/*
+ * XREFs of _InputGlobalToolHandler::_UndoRedo_::_1_::dtor$0 @ 0x1803BE1D1
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 InputGlobalToolHandler::_UndoRedo_::_1_::dtor_0()
+{
+  return std::vector<int>::~vector<int>();
+}

@@ -1,0 +1,61 @@
+/*
+ * XREFs of ?_AtomEscape@?$_Parser@PEB_W_WV?$regex_traits@_W@std@@@std@@AEAAXXZ @ 0x1800B0E74
+ * Callers:
+ *     ?_Alternative@?$_Parser@PEB_W_WV?$regex_traits@_W@std@@@std@@AEAA_NXZ @ 0x1800B0390 (-_Alternative@-$_Parser@PEB_W_WV-$regex_traits@_W@std@@@std@@AEAA_NXZ.c)
+ * Callees:
+ *     ?_CharacterClassEscape@?$_Parser@PEB_W_WV?$regex_traits@_W@std@@@std@@AEAA_N_N@Z @ 0x1800AF02C (-_CharacterClassEscape@-$_Parser@PEB_W_WV-$regex_traits@_W@std@@@std@@AEAA_N_N@Z.c)
+ *     ?_DecimalDigits@?$_Parser@PEB_W_WV?$regex_traits@_W@std@@@std@@AEAA_NXZ @ 0x1800B0310 (-_DecimalDigits@-$_Parser@PEB_W_WV-$regex_traits@_W@std@@@std@@AEAA_NXZ.c)
+ *     ?_CharacterEscape@?$_Parser@PEB_W_WV?$regex_traits@_W@std@@@std@@AEAA_NXZ @ 0x1800B0F54 (-_CharacterEscape@-$_Parser@PEB_W_WV-$regex_traits@_W@std@@@std@@AEAA_NXZ.c)
+ *     ?_Add_char@?$_Builder@PEB_W_WV?$regex_traits@_W@std@@@std@@QEAAX_W@Z @ 0x1800B1100 (-_Add_char@-$_Builder@PEB_W_WV-$regex_traits@_W@std@@@std@@QEAAX_W@Z.c)
+ *     ?_Error@?$_Parser@PEB_W_WV?$regex_traits@_W@std@@@std@@AEAAXW4error_type@regex_constants@2@@Z @ 0x180167294 (-_Error@-$_Parser@PEB_W_WV-$regex_traits@_W@std@@@std@@AEAAXW4error_type@regex_constants@2@@Z.c)
+ */
+
+char __fastcall std::_Parser<wchar_t const *,wchar_t,std::regex_traits<wchar_t>>::_AtomEscape(__int64 a1)
+{
+  __int64 v2; // rcx
+  char result; // al
+  unsigned __int64 v4; // rcx
+  unsigned __int64 v5; // rdx
+  int v6; // eax
+
+  if ( (*(_DWORD *)(a1 + 128) & 0x100) != 0
+    && std::_Parser<wchar_t const *,wchar_t,std::regex_traits<wchar_t>>::_DecimalDigits(a1) )
+  {
+    v5 = *(int *)(a1 + 116);
+    v6 = *(_DWORD *)(a1 + 128);
+    if ( !(_DWORD)v5 )
+    {
+      if ( (v6 & 0x100000) == 0 )
+      {
+        std::_Parser<wchar_t const *,wchar_t,std::regex_traits<wchar_t>>::_Error(v4, 2LL);
+        __debugbreak();
+      }
+      return std::_Builder<wchar_t const *,wchar_t,std::regex_traits<wchar_t>>::_Add_char(
+               a1 + 64,
+               *(unsigned __int16 *)(a1 + 116));
+    }
+    if ( (v6 & 0x200) != 0 && (unsigned int)v5 > 9
+      || (v4 = *(int *)(a1 + 116), *(unsigned int *)(a1 + 24) < v5)
+      || *(_QWORD *)(a1 + 56) <= v5
+      || (v4 = v5 & 0x1F, ((1 << (v5 & 0x1F)) & *(_DWORD *)(*(_QWORD *)(a1 + 32) + 4 * (v5 >> 5))) == 0) )
+    {
+      std::_Parser<wchar_t const *,wchar_t,std::regex_traits<wchar_t>>::_Error(v4, 3LL);
+      JUMPOUT(0x1800B0F4ALL);
+    }
+    return std::_Builder<wchar_t const *,wchar_t,std::regex_traits<wchar_t>>::_Add_backreference(a1 + 64);
+  }
+  else
+  {
+    if ( (unsigned __int8)std::_Parser<wchar_t const *,wchar_t,std::regex_traits<wchar_t>>::_CharacterEscape(a1) )
+      return std::_Builder<wchar_t const *,wchar_t,std::regex_traits<wchar_t>>::_Add_char(
+               a1 + 64,
+               *(unsigned __int16 *)(a1 + 116));
+    if ( (*(_DWORD *)(a1 + 128) & 0x20000) == 0
+      || (result = std::_Parser<wchar_t const *,wchar_t,std::regex_traits<wchar_t>>::_CharacterClassEscape(a1, 1)) == 0 )
+    {
+      std::_Parser<wchar_t const *,wchar_t,std::regex_traits<wchar_t>>::_Error(v2, 2LL);
+      __debugbreak();
+    }
+  }
+  return result;
+}

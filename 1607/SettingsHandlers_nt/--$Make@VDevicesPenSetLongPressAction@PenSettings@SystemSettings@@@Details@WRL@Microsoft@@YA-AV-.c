@@ -1,0 +1,29 @@
+/*
+ * XREFs of ??$Make@VDevicesPenSetLongPressAction@PenSettings@SystemSettings@@@Details@WRL@Microsoft@@YA?AV?$ComPtr@VDevicesPenSetLongPressAction@PenSettings@SystemSettings@@@12@XZ @ 0x1801BEFCC
+ * Callers:
+ *     ?CreateInstance@DevicesPenSetLongPressAction@PenSettings@SystemSettings@@SAJPEBUSettingDBItem@DataModel@3@PEAPEAUISettingItem@53@@Z @ 0x1801C1290 (-CreateInstance@DevicesPenSetLongPressAction@PenSettings@SystemSettings@@SAJPEBUSettingDBItem@Da.c)
+ * Callees:
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x18003E980 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x18003FAF0 (_guard_dispatch_icall_nop.c)
+ *     ??0DevicesPenSetLongPressAction@PenSettings@SystemSettings@@QEAA@XZ @ 0x1801C0578 (--0DevicesPenSetLongPressAction@PenSettings@SystemSettings@@QEAA@XZ.c)
+ */
+
+__int64 *__fastcall Microsoft::WRL::Details::Make<SystemSettings::PenSettings::DevicesPenSetLongPressAction>(
+        __int64 *a1)
+{
+  SystemSettings::PenSettings::DevicesPenSetLongPressAction *v2; // rax
+  __int64 v3; // rdi
+
+  *a1 = 0LL;
+  v2 = (SystemSettings::PenSettings::DevicesPenSetLongPressAction *)operator new(
+                                                                      0xD8uLL,
+                                                                      (const struct std::nothrow_t *)&std::nothrow);
+  if ( v2 )
+  {
+    v3 = SystemSettings::PenSettings::DevicesPenSetLongPressAction::DevicesPenSetLongPressAction(v2);
+    if ( *a1 )
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)*a1 + 16LL))(*a1);
+    *a1 = v3;
+  }
+  return a1;
+}

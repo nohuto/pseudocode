@@ -1,0 +1,61 @@
+/*
+ * XREFs of ?_FocusOnSomething@CListViewHost@@AEAAXXZ @ 0x18005DE9C
+ * Callers:
+ *     ?_OnLVNotify@CListViewHost@@AEAA_JPEAUtagNMLISTVIEW@@@Z @ 0x18005CE98 (-_OnLVNotify@CListViewHost@@AEAA_JPEAUtagNMLISTVIEW@@@Z.c)
+ *     ?Select@CListViewHost@@UEAAJW4tagLC_SELECTION_MODE@@@Z @ 0x1803B3A10 (-Select@CListViewHost@@UEAAJW4tagLC_SELECTION_MODE@@@Z.c)
+ * Callees:
+ *     IListView_GetItemCount @ 0x180082D3C (IListView_GetItemCount.c)
+ *     __security_check_cookie @ 0x180103AE0 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180112960 (_guard_dispatch_icall_nop.c)
+ */
+
+void __fastcall CListViewHost::_FocusOnSomething(CListViewHost *this)
+{
+  __int64 v2; // [rsp+30h] [rbp-30h] BYREF
+  __int64 v3; // [rsp+38h] [rbp-28h] BYREF
+  int v4; // [rsp+40h] [rbp-20h] BYREF
+  int v5; // [rsp+44h] [rbp-1Ch] BYREF
+  _BYTE v6[8]; // [rsp+48h] [rbp-18h] BYREF
+
+  if ( (***((int (__fastcall ****)(_QWORD, GUID *, __int64 *))this + 108))(
+         *((_QWORD *)this + 108),
+         &GUID_f0034da8_8a22_4151_8f16_2eba76565bcc,
+         &v2) >= 0 )
+  {
+    (*(void (__fastcall **)(__int64, int *))(*(_QWORD *)v2 + 32LL))(v2, &v4);
+    if ( v4 == -1 )
+    {
+      v3 = -1LL;
+      (*(void (__fastcall **)(_QWORD, __int64, __int64, __int64 *))(**((_QWORD **)this + 108) + 328LL))(
+        *((_QWORD *)this + 108),
+        -1LL,
+        1LL,
+        &v3);
+      if ( (_DWORD)v3 == -1
+        && ((*((_DWORD *)this + 210) & 0x200) == 0
+         || (*(int (__fastcall **)(_QWORD, _BYTE *))(**((_QWORD **)this + 108) + 880LL))(*((_QWORD *)this + 108), v6) < 0) )
+      {
+        if ( (int)IListView_GetItemCount(*((_QWORD *)this + 108)) <= 0 )
+        {
+          (*(void (__fastcall **)(__int64, int *))(*(_QWORD *)v2 + 24LL))(v2, &v5);
+          if ( v5 )
+            (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v2 + 40LL))(v2, 0LL);
+        }
+        else if ( (*(int (__fastcall **)(_QWORD, __int64, __int64, __int64 *))(**((_QWORD **)this + 108) + 328LL))(
+                    *((_QWORD *)this + 108),
+                    v3,
+                    80LL,
+                    &v3) >= 0 )
+        {
+          (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD, __int64, int))(**((_QWORD **)this + 108) + 160LL))(
+            *((_QWORD *)this + 108),
+            (unsigned int)v3,
+            HIDWORD(v3),
+            1LL,
+            1);
+        }
+      }
+    }
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
+  }
+}

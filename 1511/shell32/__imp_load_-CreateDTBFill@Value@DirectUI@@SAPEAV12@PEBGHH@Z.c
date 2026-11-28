@@ -1,0 +1,16 @@
+/*
+ * XREFs of __imp_load_?CreateDTBFill@Value@DirectUI@@SAPEAV12@PEBGHH@Z @ 0x18016FE50
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall load__CreateDTBFill_Value_DirectUI__SAPEAV12_PEBGHH_Z(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4)
+{
+  return _tailMerge_DUI70_dll(a1, a2, a3, a4);
+}

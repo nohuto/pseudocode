@@ -1,0 +1,80 @@
+/*
+ * XREFs of FsLibRangeTrackGrowArray @ 0x1C02649BC
+ * Callers:
+ *     FsLibRangeTrackInsertNewRange @ 0x1C0264BBC (FsLibRangeTrackInsertNewRange.c)
+ * Callees:
+ *     memmove @ 0x1C002FCC0 (memmove.c)
+ *     memset @ 0x1C0030000 (memset.c)
+ */
+
+char __fastcall FsLibRangeTrackGrowArray(__int64 a1)
+{
+  __int64 v1; // rsi
+  _QWORD *v3; // rdi
+  _OWORD *v4; // rax
+  __int64 v5; // rcx
+  int v6; // eax
+  SIZE_T v7; // rdx
+  __int64 v8; // rcx
+  unsigned __int64 v9; // rcx
+  _QWORD *PoolWithTag; // rax
+  const void *v12; // rdx
+  __int64 i; // rdx
+  char *v14; // rax
+  __int64 v15; // rcx
+
+  v1 = *(unsigned int *)(a1 + 4);
+  if ( (_DWORD)v1 != 1 )
+  {
+    v7 = 0xFFFFFFFFLL;
+    v8 = 0xFFFFFFFFLL;
+    if ( (int)v1 + 8 >= (unsigned int)v1 )
+      v8 = (unsigned int)(v1 + 8);
+    v9 = 24 * v8;
+    if ( v9 <= 0xFFFFFFFF )
+      v7 = (unsigned int)v9;
+    PoolWithTag = ExAllocatePoolWithTag(PagedPool, v7, 0x63727452u);
+    v3 = PoolWithTag;
+    if ( PoolWithTag )
+    {
+      v12 = *(const void **)(a1 + 48);
+      *(_DWORD *)(a1 + 4) += 8;
+      memmove(PoolWithTag, v12, 24 * v1);
+      for ( i = 0LL; (unsigned int)i < *(_DWORD *)a1; i = (unsigned int)(i + 1) )
+      {
+        v14 = (char *)&v3[3 * i];
+        v15 = *((_QWORD *)v14 + 2);
+        if ( v15 )
+          *(_QWORD *)(v15 + 8) = v14;
+      }
+      if ( (unsigned int)v1 > 3 )
+        ExFreePoolWithTag(*(PVOID *)(a1 + 48), 0);
+      v6 = *(_DWORD *)(a1 + 4);
+      *(_QWORD *)(a1 + 48) = v3;
+      goto LABEL_19;
+    }
+    return 0;
+  }
+  v3 = *(_QWORD **)(a1 + 48);
+  if ( v3[2] )
+  {
+    v4 = ExAllocatePoolWithTag(PagedPool, 0x28uLL, 0x63727452u);
+    if ( v4 )
+    {
+      v5 = *(_QWORD *)(*(_QWORD *)(a1 + 48) + 16LL);
+      *v4 = *(_OWORD *)v5;
+      v4[1] = *(_OWORD *)(v5 + 16);
+      *((_QWORD *)v4 + 4) = *(_QWORD *)(v5 + 32);
+      *(_QWORD *)(*(_QWORD *)(a1 + 48) + 16LL) = v4;
+      v3 = *(_QWORD **)(a1 + 48);
+      goto LABEL_5;
+    }
+    return 0;
+  }
+LABEL_5:
+  v6 = 3;
+  *(_DWORD *)(a1 + 4) = 3;
+LABEL_19:
+  memset(&v3[3 * v1], 0, 24LL * (unsigned int)(v6 - v1));
+  return 1;
+}

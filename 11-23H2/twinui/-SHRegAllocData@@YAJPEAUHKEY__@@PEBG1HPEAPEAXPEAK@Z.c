@@ -1,0 +1,80 @@
+/*
+ * XREFs of ?SHRegAllocData@@YAJPEAUHKEY__@@PEBG1HPEAPEAXPEAK@Z @ 0x1801635C0
+ * Callers:
+ *     ?GetSettingsAppAumid@@YAJPEAPEAG@Z @ 0x1801625D4 (-GetSettingsAppAumid@@YAJPEAPEAG@Z.c)
+ *     ?GetAllowedOverrideFolderParsingName@@YAJQEBGPEAPEAG@Z @ 0x180333200 (-GetAllowedOverrideFolderParsingName@@YAJQEBGPEAPEAG@Z.c)
+ *     ?GetLastLocation@CPickerStatePersistence@@QEAAJPEAPEAUIShellItem@@@Z @ 0x180344D58 (-GetLastLocation@CPickerStatePersistence@@QEAAJPEAPEAUIShellItem@@@Z.c)
+ *     ?GetAppProgIdForProtocol@ImmersiveAssociationHelpers@@YAJPEBG0PEAPEAG@Z @ 0x1803FC2CC (-GetAppProgIdForProtocol@ImmersiveAssociationHelpers@@YAJPEBG0PEAPEAG@Z.c)
+ *     ?_RemoveAppByAppId@CLockScreenApplicationManagerBase@@IEAAJPEAUHKEY__@@W4LOCK_SCREEN_APPLICATION_CAPABILITIES@@PEBGPEAPEAG@Z @ 0x180415390 (-_RemoveAppByAppId@CLockScreenApplicationManagerBase@@IEAAJPEAUHKEY__@@W4LOCK_SCREEN_APPLICATION.c)
+ *     ?GetRegisteredLockscreenApps@@YAJW4LOCK_SCREEN_APPLICATION_CAPABILITIES@@PEBG_NPEAPEAPEAG3PEAI@Z @ 0x180418A30 (-GetRegisteredLockscreenApps@@YAJW4LOCK_SCREEN_APPLICATION_CAPABILITIES@@PEBG_NPEAPEAPEAG3PEAI@Z.c)
+ * Callees:
+ *     __security_check_cookie @ 0x18009A530 (__security_check_cookie.c)
+ *     memcpy_0 @ 0x18009C76F (memcpy_0.c)
+ */
+
+__int64 __fastcall SHRegAllocData(HKEY a1, const WCHAR *a2, const WCHAR *a3, DWORD a4, void **a5)
+{
+  int v7; // esi
+  LSTATUS v8; // ebx
+  LSTATUS ValueW; // eax
+  void *pvData; // rax
+  DWORD pcbData; // [rsp+40h] [rbp-C0h] BYREF
+  HKEY hkey; // [rsp+48h] [rbp-B8h] BYREF
+  _BYTE Src[256]; // [rsp+50h] [rbp-B0h] BYREF
+
+  hkey = a1;
+  if ( a2 && *a2 )
+  {
+    v7 = 1;
+    v8 = RegOpenKeyExW(a1, a2, 0, 1u, &hkey);
+    if ( v8 )
+    {
+LABEL_18:
+      *a5 = 0LL;
+      if ( v8 > 0 )
+        return (unsigned __int16)v8 | 0x80070000;
+      return (unsigned int)v8;
+    }
+    a1 = hkey;
+  }
+  else
+  {
+    v7 = 0;
+  }
+  pcbData = 256;
+  ValueW = RegGetValueW(a1, 0LL, a3, a4, 0LL, Src, &pcbData);
+  v8 = ValueW;
+  if ( !ValueW || ValueW == 234 )
+  {
+    pvData = CoTaskMemAlloc(pcbData);
+    *a5 = pvData;
+    if ( pvData )
+    {
+      if ( v8 )
+      {
+        if ( RegGetValueW(hkey, 0LL, a3, a4, 0LL, pvData, &pcbData) )
+        {
+          v8 = 1003;
+          CoTaskMemFree(*a5);
+        }
+        else
+        {
+          v8 = 0;
+        }
+      }
+      else
+      {
+        memcpy_0(pvData, Src, pcbData);
+      }
+    }
+    else
+    {
+      v8 = 14;
+    }
+  }
+  if ( v7 )
+    RegCloseKey(hkey);
+  if ( v8 )
+    goto LABEL_18;
+  return (unsigned int)v8;
+}

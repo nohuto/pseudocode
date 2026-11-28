@@ -1,0 +1,17 @@
+/*
+ * XREFs of ?BindToObject@CMergedFolder@@WBA@EAAJPEFBU_ITEMIDLIST_RELATIVE@@PEAUIBindCtx@@AEBU_GUID@@PEAPEAX@Z @ 0x180414980
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CMergedFolder::BindToObject(
+        __int64 a1,
+        const ITEMIDLIST *a2,
+        const ITEMIDLIST *a3,
+        const struct _GUID *a4,
+        void **a5)
+{
+  return CMergedFolder::BindToObject((struct _DPA **)(a1 - 16), a2, a3, a4, a5);
+}

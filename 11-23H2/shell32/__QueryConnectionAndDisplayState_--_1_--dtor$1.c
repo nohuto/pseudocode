@@ -1,0 +1,12 @@
+/*
+ * XREFs of __QueryConnectionAndDisplayState_::_1_::dtor$1 @ 0x180313DDC
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall _QueryConnectionAndDisplayState_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  ATL::CComPtr<IFrameWorkItem>::~CComPtr<IFrameWorkItem>((__int64 *)(a2 + 40));
+}

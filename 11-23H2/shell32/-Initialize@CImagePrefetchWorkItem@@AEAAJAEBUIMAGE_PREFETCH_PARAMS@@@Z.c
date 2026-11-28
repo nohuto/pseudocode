@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?Initialize@CImagePrefetchWorkItem@@AEAAJAEBUIMAGE_PREFETCH_PARAMS@@@Z @ 0x1803E0570
+ * Callers:
+ *     ?CreateInstance@CImagePrefetchWorkItem@@SAJAEBUIMAGE_PREFETCH_PARAMS@@PEAPEAUIFrameWorkItem@@@Z @ 0x1803DF570 (-CreateInstance@CImagePrefetchWorkItem@@SAJAEBUIMAGE_PREFETCH_PARAMS@@PEAPEAUIFrameWorkItem@@@Z.c)
+ * Callees:
+ *     ?AtlComPtrAssign@ATL@@YAPEAUIUnknown@@PEAPEAU2@PEAU2@@Z @ 0x18005F974 (-AtlComPtrAssign@ATL@@YAPEAUIUnknown@@PEAPEAU2@PEAU2@@Z.c)
+ *     ?SHILClone@@YAJPEFBU_ITEMIDLIST_RELATIVE@@PEAPEAU1@@Z @ 0x1800D1C70 (-SHILClone@@YAJPEFBU_ITEMIDLIST_RELATIVE@@PEAPEAU1@@Z.c)
+ *     ?s_CloneFromItemEntryDSA@ITEM_IMAGE_RESULT@@SAJPEAV?$CDSA@UITEM_IMAGE_RESULT@@@@PEBV?$CDSA@UITEM_ENTRY@@@@PEAVCThumbnailLookupTable@@@Z @ 0x1803E242C (-s_CloneFromItemEntryDSA@ITEM_IMAGE_RESULT@@SAJPEAV-$CDSA@UITEM_IMAGE_RESULT@@@@PEBV-$CDSA@UITEM.c)
+ */
+
+__int64 __fastcall CImagePrefetchWorkItem::Initialize(
+        CImagePrefetchWorkItem *this,
+        const struct IMAGE_PREFETCH_PARAMS *a2)
+{
+  int v4; // esi
+  __int64 v5; // rax
+
+  v4 = ITEM_IMAGE_RESULT::s_CloneFromItemEntryDSA((char *)this + 72, *((_QWORD *)a2 + 10), *((_QWORD *)a2 + 8));
+  if ( v4 >= 0 )
+  {
+    v4 = SHILClone(*((const struct _ITEMIDLIST_RELATIVE **)a2 + 9), (struct _ITEMIDLIST_RELATIVE **)this + 8);
+    if ( v4 >= 0 )
+    {
+      *((_DWORD *)this + 20) = *(_DWORD *)a2;
+      *(_QWORD *)((char *)this + 124) = *(_QWORD *)((char *)a2 + 4);
+      *(_QWORD *)((char *)this + 132) = *((_QWORD *)a2 + 2);
+      *((_DWORD *)this + 21) = *((_DWORD *)a2 + 3);
+      *(_QWORD *)((char *)this + 100) = *((_QWORD *)a2 + 3);
+      *(_OWORD *)((char *)this + 108) = *((_OWORD *)a2 + 2);
+      ATL::AtlComPtrAssign((struct IUnknown **)this + 11, *((struct IUnknown **)a2 + 6));
+      *((_DWORD *)this + 24) = *((_DWORD *)a2 + 14);
+      v5 = *((_QWORD *)a2 + 11);
+      *((_QWORD *)this + 20) = v5;
+      _InterlockedIncrement((volatile signed __int32 *)(v5 + 8));
+      ATL::AtlComPtrAssign((struct IUnknown **)this + 21, *((struct IUnknown **)a2 + 12));
+    }
+  }
+  return (unsigned int)v4;
+}

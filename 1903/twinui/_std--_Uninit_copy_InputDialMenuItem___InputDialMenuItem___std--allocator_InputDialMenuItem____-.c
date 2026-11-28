@@ -1,0 +1,19 @@
+/*
+ * XREFs of _std::_Uninit_copy_InputDialMenuItem___InputDialMenuItem___std::allocator_InputDialMenuItem____::_1_::catch$0 @ 0x18027F5CE
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _CxxThrowException_0 @ 0x1800B026F (_CxxThrowException_0.c)
+ *     ??1InputDialMenuItem@@QEAA@XZ @ 0x18027FB9C (--1InputDialMenuItem@@QEAA@XZ.c)
+ */
+
+void __fastcall __noreturn std::_Uninit_copy_InputDialMenuItem___InputDialMenuItem___std::allocator_InputDialMenuItem____::_1_::catch_0(
+        __int64 a1,
+        __int64 a2)
+{
+  InputDialMenuItem *i; // rbx
+
+  for ( i = *(InputDialMenuItem **)(a2 + 88); i != *(InputDialMenuItem **)(a2 + 80); ++i )
+    InputDialMenuItem::~InputDialMenuItem(i);
+  throw;
+}

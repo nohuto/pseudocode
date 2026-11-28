@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?Unload@CPreviewHost@@UEAAJXZ @ 0x1805BCF10
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$SafeRelease@VCRichPreviewThreadData@@@@YAXPEAPEAVCRichPreviewThreadData@@@Z @ 0x18005B7E0 (--$SafeRelease@VCRichPreviewThreadData@@@@YAXPEAPEAVCRichPreviewThreadData@@@Z.c)
+ *     ?_PostMessageToBGThread@CRichPreviewThreadData@@AEBAJI_K_J@Z @ 0x1805CA7C0 (-_PostMessageToBGThread@CRichPreviewThreadData@@AEBAJI_K_J@Z.c)
+ */
+
+__int64 __fastcall CPreviewHost::Unload(CPreviewHost *this)
+{
+  CRichPreviewThreadData **v1; // rdi
+  unsigned int v2; // ebx
+  __int64 v3; // rcx
+  HWND v4; // rcx
+
+  v1 = (CRichPreviewThreadData **)((char *)this + 40);
+  *((_DWORD *)this + 9) = *((_DWORD *)this + 8);
+  v2 = 0;
+  v3 = *((_QWORD *)this + 5);
+  if ( v3 )
+  {
+    v4 = *(HWND *)(v3 + 32);
+    if ( v4 )
+      ShowWindow(v4, 0);
+    v2 = CRichPreviewThreadData::_PostMessageToBGThread(*v1, 0x404u, 0LL, 0LL);
+    SafeRelease<CRichPreviewThreadData>(v1);
+  }
+  return v2;
+}

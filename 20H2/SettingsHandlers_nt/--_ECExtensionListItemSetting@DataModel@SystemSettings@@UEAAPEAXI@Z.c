@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??_ECExtensionListItemSetting@DataModel@SystemSettings@@UEAAPEAXI@Z @ 0x1800B46C0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1CExtensionListItemSetting@DataModel@SystemSettings@@UEAA@XZ @ 0x1800B42B0 (--1CExtensionListItemSetting@DataModel@SystemSettings@@UEAA@XZ.c)
+ */
+
+SystemSettings::DataModel::CExtensionListItemSetting *__fastcall SystemSettings::DataModel::CExtensionListItemSetting::`vector deleting destructor'(
+        SystemSettings::DataModel::CExtensionListItemSetting *this,
+        char a2)
+{
+  SystemSettings::DataModel::CExtensionListItemSetting::~CExtensionListItemSetting(this);
+  if ( (a2 & 1) != 0 )
+    operator delete(this);
+  return this;
+}

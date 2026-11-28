@@ -1,0 +1,86 @@
+/*
+ * XREFs of ?_InitRefreshButtons@CCommandModuleInner@@AEAAXH@Z @ 0x1801170B8
+ * Callers:
+ *     ?_DeferRefreshButtons@CCommandModuleInner@@AEAAXH@Z @ 0x180116FD8 (-_DeferRefreshButtons@CCommandModuleInner@@AEAAXH@Z.c)
+ * Callees:
+ *     ?EndDefer@AutoDefer@DirectUI@@QEAAXXZ @ 0x18007FC04 (-EndDefer@AutoDefer@DirectUI@@QEAAXXZ.c)
+ *     ?_StartRefreshEvent@CCommandModuleInner@@AEAAXXZ @ 0x180116BA8 (-_StartRefreshEvent@CCommandModuleInner@@AEAAXXZ.c)
+ *     __security_check_cookie @ 0x1801A33D0 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1801B2170 (_guard_dispatch_icall_nop.c)
+ */
+
+void __fastcall CCommandModuleInner::_InitRefreshButtons(CCommandModuleInner *this, int a2)
+{
+  int v4; // esi
+  UINT v5; // r8d
+  __int64 v6; // [rsp+20h] [rbp-40h] BYREF
+  void *ppvOut; // [rsp+28h] [rbp-38h] BYREF
+  int v8; // [rsp+30h] [rbp-30h] BYREF
+  _BYTE v9[4]; // [rsp+34h] [rbp-2Ch] BYREF
+  int v10; // [rsp+38h] [rbp-28h] BYREF
+  CCommandModuleInner *v11; // [rsp+40h] [rbp-20h] BYREF
+  unsigned int v12; // [rsp+48h] [rbp-18h] BYREF
+
+  v12 = 0;
+  v11 = this;
+  DirectUI::Element::StartDefer(this, &v12);
+  DirectUI::Element::RemoveLocalValue(
+    this,
+    (const struct DirectUI::PropertyInfo *(*)(void))DirectUI::Element::HeightProp);
+  DirectUI::Element::RemoveLocalValue(
+    this,
+    (const struct DirectUI::PropertyInfo *(*)(void))DirectUI::Element::LayoutPosProp);
+  v4 = 1;
+  if ( IUnknown_QueryService(
+         *((IUnknown **)this + 26),
+         &IID_IFolderView,
+         &GUID_cde725b0_ccc9_4519_917e_325d72fab4ce,
+         &ppvOut) < 0 )
+    goto LABEL_29;
+  if ( (*(int (__fastcall **)(void *, __int64, int *))(*(_QWORD *)ppvOut + 56LL))(ppvOut, 1LL, &v8) >= 0
+    && !v8
+    && (**(int (__fastcall ***)(void *, GUID *, __int64 *))ppvOut)(
+         ppvOut,
+         &GUID_9365ff5e_c1f5_499e_b81f_586bfc067e48,
+         &v6) >= 0 )
+  {
+    if ( (*(int (__fastcall **)(__int64, _BYTE *))(*(_QWORD *)v6 + 24LL))(v6, v9) >= 0
+      && (v9[0] & 2) != 0
+      && (*(int (__fastcall **)(__int64, int *))(*(_QWORD *)v6 + 32LL))(v6, &v10) >= 0 )
+    {
+      if ( v10 == *((_DWORD *)this + 88) )
+        v4 = 0;
+      else
+        *((_DWORD *)this + 88) = v10;
+    }
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 16LL))(v6);
+  }
+  (*(void (__fastcall **)(void *))(*(_QWORD *)ppvOut + 16LL))(ppvOut);
+  if ( v4 )
+  {
+LABEL_29:
+    if ( !a2 )
+      goto LABEL_13;
+    if ( !*((_DWORD *)this + 89) )
+    {
+      PostMessageW(*((HWND *)this + 32), 0x113u, 1uLL, 0LL);
+LABEL_15:
+      if ( !*((_DWORD *)this + 89) )
+      {
+        *((_DWORD *)this + 89) = 1;
+        CCommandModuleInner::_StartRefreshEvent((IUnknown **)this);
+      }
+      goto LABEL_17;
+    }
+    v5 = 20;
+    if ( *((_DWORD *)this + 90) )
+LABEL_13:
+      v5 = 100;
+    SetTimer(*((HWND *)this + 32), 1uLL, v5, 0LL);
+    goto LABEL_15;
+  }
+  if ( *((_DWORD *)this + 89) && a2 && !*((_DWORD *)this + 90) )
+    SetTimer(*((HWND *)this + 32), 1uLL, 0, 0LL);
+LABEL_17:
+  DirectUI::AutoDefer::EndDefer((DirectUI::AutoDefer *)&v11);
+}

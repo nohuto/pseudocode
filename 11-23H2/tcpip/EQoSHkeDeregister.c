@@ -1,0 +1,40 @@
+/*
+ * XREFs of EQoSHkeDeregister @ 0x1C02499A0
+ * Callers:
+ *     EQoSHkeUpdateLayerRegistration @ 0x1C00D0010 (EQoSHkeUpdateLayerRegistration.c)
+ *     EQoSHkeClientNotifyDetachProvider @ 0x1C024CAD0 (EQoSHkeClientNotifyDetachProvider.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1C00D4DD0 (_guard_dispatch_icall_nop.c)
+ *     EQoSHkeDereferenceBindingContext @ 0x1C017B104 (EQoSHkeDereferenceBindingContext.c)
+ */
+
+__int64 EQoSHkeDeregister()
+{
+  __int64 v1; // rax
+
+  if ( !EQoSHkeBindingContext )
+    return 3221225635LL;
+  KeEnterCriticalRegion();
+  ExAcquirePushLockExclusiveEx(&EQoSHkePushLock, 0LL);
+  if ( !EQoSHkeBindingContext || *(_DWORD *)(EQoSHkeBindingContext + 64) != 2 )
+  {
+    ExReleasePushLockExclusiveEx(&EQoSHkePushLock, 0LL);
+    KeLeaveCriticalRegion();
+    return 3221225635LL;
+  }
+  *(_DWORD *)(EQoSHkeBindingContext + 64) = 1;
+  ExReleasePushLockExclusiveEx(&EQoSHkePushLock, 0LL);
+  KeLeaveCriticalRegion();
+  (*(void (__fastcall **)(_QWORD, _QWORD))(*(_QWORD *)(EQoSHkeBindingContext + 16) + 16LL))(
+    *(_QWORD *)(EQoSHkeBindingContext + 8),
+    *(_QWORD *)(EQoSHkeBindingContext + 56));
+  KeEnterCriticalRegion();
+  ExAcquirePushLockExclusiveEx(&EQoSHkePushLock, 0LL);
+  v1 = EQoSHkeBindingContext;
+  *(_DWORD *)(EQoSHkeBindingContext + 64) = 0;
+  *(_QWORD *)(v1 + 56) = 0LL;
+  ExReleasePushLockExclusiveEx(&EQoSHkePushLock, 0LL);
+  KeLeaveCriticalRegion();
+  EQoSHkeDereferenceBindingContext();
+  return 0LL;
+}

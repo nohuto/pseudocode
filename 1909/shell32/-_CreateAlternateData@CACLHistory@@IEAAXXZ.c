@@ -1,0 +1,113 @@
+/*
+ * XREFs of ?_CreateAlternateData@CACLHistory@@IEAAXXZ @ 0x1803806A0
+ * Callers:
+ *     ?_CreateAlternateItem@CACLHistory@@IEAAXPEBG@Z @ 0x180380950 (-_CreateAlternateItem@CACLHistory@@IEAAXPEBG@Z.c)
+ * Callees:
+ *     DSA_Create @ 0x180031520 (DSA_Create.c)
+ *     DSA_InsertItem @ 0x180031BB0 (DSA_InsertItem.c)
+ *     ??$_AllocStringWorker@VCTLocalAllocPolicy@@@@YAJPEAXKPEBG_K2PEAPEAG@Z @ 0x18008E2B8 (--$_AllocStringWorker@VCTLocalAllocPolicy@@@@YAJPEAXKPEBG_K2PEAPEAG@Z.c)
+ *     __security_check_cookie @ 0x180105D80 (__security_check_cookie.c)
+ *     memset_0 @ 0x180106E2E (memset_0.c)
+ *     ?_AddAlternateDataItem@CACLHistory@@IEAAXPEBG0H@Z @ 0x1803804D0 (-_AddAlternateDataItem@CACLHistory@@IEAAXPEBG0H@Z.c)
+ */
+
+void __fastcall CACLHistory::_CreateAlternateData(CACLHistory *this)
+{
+  HDSA v2; // rax
+  const WCHAR *v3; // rbx
+  __int64 v4; // rdx
+  __int64 v5; // rcx
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  __int64 v8; // rcx
+  _WORD *v9; // rdx
+  __int64 v10; // r8
+  _WORD *v11; // rax
+  DWORD v12; // ebx
+  DWORD i; // edx
+  HKEY phkResult; // [rsp+40h] [rbp-C0h] BYREF
+  STRSAFE_LPWSTR pitem; // [rsp+48h] [rbp-B8h] BYREF
+  int v16; // [rsp+50h] [rbp-B0h]
+  HLOCAL hMem; // [rsp+58h] [rbp-A8h] BYREF
+  int v18; // [rsp+60h] [rbp-A0h]
+  DWORD pcbData; // [rsp+68h] [rbp-98h] BYREF
+  DWORD pcchValueName; // [rsp+6Ch] [rbp-94h] BYREF
+  DWORD pdwType[4]; // [rsp+70h] [rbp-90h] BYREF
+  unsigned __int16 pvData[264]; // [rsp+80h] [rbp-80h] BYREF
+  WCHAR pszValueName[264]; // [rsp+290h] [rbp+190h] BYREF
+
+  v2 = g_pfn_DSA_Create(32, 10);
+  *((_QWORD *)this + 6) = v2;
+  if ( !v2 )
+    return;
+  pcbData = 520;
+  v3 = &word_18060F078;
+  if ( !SHGetValueW(
+          HKEY_LOCAL_MACHINE,
+          L"Software\\Microsoft\\Windows\\CurrentVersion\\URL\\DefaultPrefix",
+          0LL,
+          0LL,
+          pvData,
+          &pcbData) )
+    CACLHistory::_AddAlternateDataItem((HDSA *)this, pvData, (WCHAR *)&word_18060F078, 1);
+  memset_0(&pitem, 0, 0x20uLL);
+  v16 = lstrlenW(L"file://");
+  v18 = lstrlenW(&word_18060F078);
+  if ( (int)_AllocStringWorker<CTLocalAllocPolicy>(v5, v4, L"file://", v16, 1LL, &pitem) >= 0
+    && (int)_AllocStringWorker<CTLocalAllocPolicy>(v7, v6, 0LL, v18, 1LL, (STRSAFE_LPWSTR *)&hMem) >= 0 )
+  {
+    v8 = v18 + 1;
+    if ( (unsigned __int64)(v8 - 1) > 0x7FFFFFFE )
+    {
+      if ( v18 == -1 )
+      {
+LABEL_17:
+        DSA_InsertItem(*((HDSA *)this + 6), 0x7FFFFFFF, &pitem);
+        goto LABEL_19;
+      }
+      v11 = hMem;
+    }
+    else
+    {
+      v9 = hMem;
+      v10 = 2147483646 - v8;
+      do
+      {
+        if ( !(v10 + v8) )
+          break;
+        if ( !*v3 )
+          break;
+        *v9++ = *v3++;
+        --v8;
+      }
+      while ( v8 );
+      v11 = v9 - 1;
+      if ( v8 )
+        v11 = v9;
+    }
+    *v11 = 0;
+    goto LABEL_17;
+  }
+  LocalFree(pitem);
+  LocalFree(hMem);
+LABEL_19:
+  if ( !RegOpenKeyExA(
+          HKEY_LOCAL_MACHINE,
+          "Software\\Microsoft\\Windows\\CurrentVersion\\URL\\Prefixes",
+          0,
+          0x20019u,
+          &phkResult) )
+  {
+    v12 = 0;
+    for ( i = 0; ; i = v12 )
+    {
+      pcchValueName = 260;
+      pcbData = 520;
+      if ( SHEnumValueW(phkResult, i, pszValueName, &pcchValueName, pdwType, pvData, &pcbData) )
+        break;
+      CACLHistory::_AddAlternateDataItem((HDSA *)this, pvData, pszValueName, 1);
+      ++v12;
+    }
+    RegCloseKey(phkResult);
+  }
+}

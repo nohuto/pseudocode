@@ -1,9 +1,9 @@
 /*
- * XREFs of PmLookupId @ 0x1C0027B0C
+ * XREFs of PmLookupId @ 0x1C002906C
  * Callers:
- *     PmGetSnapshotData @ 0x1C0003EE0 (PmGetSnapshotData.c)
+ *     PmGetSnapshotData @ 0x1C0003F10 (PmGetSnapshotData.c)
  * Callees:
- *     memcmp @ 0x1C000B530 (memcmp.c)
+ *     memcmp @ 0x1C000C090 (memcmp.c)
  */
 
 char __fastcall PmLookupId(__int64 a1, const void *a2, unsigned __int16 a3)

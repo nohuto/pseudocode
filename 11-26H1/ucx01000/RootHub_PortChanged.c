@@ -1,0 +1,134 @@
+/*
+ * XREFs of RootHub_PortChanged @ 0x14000AC3C
+ * Callers:
+ *     _UcxRootHubPortChanged @ 0x14000AC00 (_UcxRootHubPortChanged.c)
+ *     ControllerResetStateEntryFunc_RhPdoInDx_SimulatePortChanged1 @ 0x1400201F0 (ControllerResetStateEntryFunc_RhPdoInDx_SimulatePortChanged1.c)
+ * Callees:
+ *     StateMachineEngine_EventAdd @ 0x140003520 (StateMachineEngine_EventAdd.c)
+ *     Etw_UcxRootHubInitiatingWake @ 0x14000AFE4 (Etw_UcxRootHubInitiatingWake.c)
+ *     WPP_RECORDER_SF_q @ 0x14000DBA8 (WPP_RECORDER_SF_q.c)
+ *     WPP_RECORDER_SF_ @ 0x140015C58 (WPP_RECORDER_SF_.c)
+ *     _guard_dispatch_icall @ 0x140024840 (_guard_dispatch_icall.c)
+ */
+
+void __fastcall RootHub_PortChanged(__int64 a1)
+{
+  __int64 v2; // rdi
+  KIRQL v3; // al
+  __int64 v4; // rdx
+  __int64 v5; // rbp
+  KIRQL v6; // r15
+  char v7; // bl
+  int v8; // edx
+  __int64 v9; // rcx
+  KIRQL v10; // bl
+  __int64 v11; // rbx
+  __int64 v12; // rbx
+  int v13; // esi
+  int v14; // esi
+  KIRQL v15; // al
+  KIRQL v16; // al
+
+  if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED && LOWORD(WPP_GLOBAL_Control->DeviceType) )
+    WPP_RECORDER_SF_q(
+      WPP_GLOBAL_Control->DeviceExtension,
+      5,
+      3,
+      44,
+      (__int64)&WPP_812bedb5e9393af908c6ce354f854ae9_Traceguids,
+      a1);
+  v2 = *(_QWORD *)(a1 + 200);
+  v3 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v2 + 24));
+  v4 = *(_QWORD *)(v2 + 72);
+  v5 = 0LL;
+  v6 = v3;
+  ++*(_WORD *)(v2 + 32);
+  if ( v4 && (*(int (__fastcall **)(PWDF_DRIVER_GLOBALS))(WdfFunctions_01015 + 2048))(WdfDriverGlobals) >= 0 )
+  {
+    v5 = *(_QWORD *)(v2 + 72);
+    *(_WORD *)(v2 + 34) = *(_WORD *)(v2 + 32);
+    *(_QWORD *)(v2 + 72) = 0LL;
+  }
+  v7 = *(_BYTE *)(v2 + 65);
+  if ( v7 )
+    KeClearEvent((PRKEVENT)(v2 + 40));
+  KeReleaseSpinLock((PKSPIN_LOCK)(v2 + 24), v6);
+  if ( v7 )
+  {
+    Etw_UcxRootHubInitiatingWake(v9, a1);
+    v10 = KfRaiseIrql(2u);
+    (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, _QWORD, _QWORD))(WdfFunctions_01015 + 688))(
+      WdfDriverGlobals,
+      *(_QWORD *)(a1 + 352),
+      0LL);
+    KeLowerIrql(v10);
+    KeSetEvent((PRKEVENT)(v2 + 40), 0, 0);
+  }
+  if ( v5 )
+  {
+    v11 = *(_QWORD *)(a1 + 176);
+    _InterlockedIncrement((volatile signed __int32 *)(v11 + 1004));
+    if ( *(_BYTE *)(v11 + 1008) )
+    {
+      v14 = *(_DWORD *)(v11 + 1000);
+      if ( _InterlockedExchangeAdd((volatile signed __int32 *)(v11 + 1004), 0xFFFFFFFF) == 1 )
+      {
+        v15 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v11 + 992));
+        if ( *(_BYTE *)(v11 + 1009) || v14 != *(_DWORD *)(v11 + 1000) )
+        {
+          KeReleaseSpinLock((PKSPIN_LOCK)(v11 + 992), v15);
+        }
+        else
+        {
+          *(_BYTE *)(v11 + 1009) = 1;
+          KeReleaseSpinLock((PKSPIN_LOCK)(v11 + 992), v15);
+          StateMachineEngine_EventAdd((_QWORD *)(v11 + 504), 0xEBE40031);
+        }
+      }
+      if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      {
+        LOBYTE(v8) = 4;
+        WPP_RECORDER_SF_(
+          WPP_GLOBAL_Control->DeviceExtension,
+          v8,
+          3,
+          45,
+          (__int64)&WPP_812bedb5e9393af908c6ce354f854ae9_Traceguids);
+      }
+      (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, __int64))(WdfFunctions_01015 + 2104))(
+        WdfDriverGlobals,
+        v5,
+        3221225486LL);
+    }
+    else if ( *(_DWORD *)(*(_QWORD *)(a1 + 176) + 1224LL) == 2 && KeGetCurrentIrql() )
+    {
+      *(_QWORD *)(*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, _QWORD, void *))(WdfFunctions_01015 + 1616))(
+                   WdfDriverGlobals,
+                   *(_QWORD *)(a1 + 408),
+                   off_14002C898) = v5;
+      (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, _QWORD))(WdfFunctions_01015 + 3040))(
+        WdfDriverGlobals,
+        *(_QWORD *)(a1 + 408));
+    }
+    else
+    {
+      (*(void (__fastcall **)(_QWORD, __int64))(a1 + 88))(*(_QWORD *)(a1 + 8), v5);
+      v12 = *(_QWORD *)(a1 + 176);
+      v13 = *(_DWORD *)(v12 + 1000);
+      if ( _InterlockedExchangeAdd((volatile signed __int32 *)(v12 + 1004), 0xFFFFFFFF) == 1 )
+      {
+        v16 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v12 + 992));
+        if ( *(_BYTE *)(v12 + 1009) || v13 != *(_DWORD *)(v12 + 1000) )
+        {
+          KeReleaseSpinLock((PKSPIN_LOCK)(v12 + 992), v16);
+        }
+        else
+        {
+          *(_BYTE *)(v12 + 1009) = 1;
+          KeReleaseSpinLock((PKSPIN_LOCK)(v12 + 992), v16);
+          StateMachineEngine_EventAdd((_QWORD *)(v12 + 504), 0xEBE40031);
+        }
+      }
+    }
+  }
+}

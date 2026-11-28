@@ -1,0 +1,42 @@
+/*
+ * XREFs of ??$MakeAndInitialize@VCByValueSingleConflictInterrupt@@UIUnknown@@$$V@Details@WRL@Microsoft@@YAJPEAPEAUIUnknown@@@Z @ 0x180279134
+ * Callers:
+ *     ?CreateInstance@?$SimpleClassFactory@VCByValueSingleConflictInterrupt@@$0A@@WRL@Microsoft@@UEAAJPEAUIUnknown@@AEBU_GUID@@PEAPEAX@Z @ 0x180382310 (-CreateInstance@-$SimpleClassFactory@VCByValueSingleConflictInterrupt@@$0A@@WRL@Microsoft@@UEAAJ.c)
+ * Callees:
+ *     ??1?$MakeAllocator@VCreateObjectTaskServer@@@Details@WRL@Microsoft@@QEAA@XZ @ 0x18004901C (--1-$MakeAllocator@VCreateObjectTaskServer@@@Details@WRL@Microsoft@@QEAA@XZ.c)
+ *     ?Attach@?$ComPtr@VCMarshalStream@CMarshaledInterface@@@WRL@Microsoft@@QEAAXPEAVCMarshalStream@CMarshaledInterface@@@Z @ 0x18005E6C8 (-Attach@-$ComPtr@VCMarshalStream@CMarshaledInterface@@@WRL@Microsoft@@QEAAXPEAVCMarshalStream@CM.c)
+ *     ??0CByValueSingleConflictInterrupt@@QEAA@XZ @ 0x1802791E4 (--0CByValueSingleConflictInterrupt@@QEAA@XZ.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x1802AAE3C (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x1805DB010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CByValueSingleConflictInterrupt,IUnknown,>(_QWORD *a1)
+{
+  void *v2; // rax
+  unsigned int v3; // edi
+  CByValueSingleConflictInterrupt *v4; // rax
+  __int64 v5; // rbx
+  __int64 (__fastcall ***v7)(_QWORD, GUID *, _QWORD *); // [rsp+30h] [rbp+8h] BYREF
+  void *v8; // [rsp+38h] [rbp+10h] BYREF
+
+  *a1 = 0LL;
+  v2 = operator new(0x90uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v8 = v2;
+  if ( v2 )
+  {
+    v7 = 0LL;
+    v4 = CByValueSingleConflictInterrupt::CByValueSingleConflictInterrupt((CByValueSingleConflictInterrupt *)v2);
+    Microsoft::WRL::ComPtr<CMarshaledInterface::CMarshalStream>::Attach((__int64 *)&v7, (__int64)v4);
+    v8 = 0LL;
+    v5 = (__int64)v7;
+    v3 = (**v7)(v7, &GUID_00000000_0000_0000_c000_000000000046, a1);
+    if ( v5 )
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
+  }
+  else
+  {
+    v3 = -2147024882;
+  }
+  Microsoft::WRL::Details::MakeAllocator<CreateObjectTaskServer>::~MakeAllocator<CreateObjectTaskServer>(&v8);
+  return v3;
+}

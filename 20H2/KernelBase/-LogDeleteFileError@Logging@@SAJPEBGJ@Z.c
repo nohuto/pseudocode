@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?LogDeleteFileError@Logging@@SAJPEBGJ@Z @ 0x180103CD4
+ * Callers:
+ *     ?LogResetError@@YAJPEBGW4ActionType@@JPEAX@Z @ 0x180106D40 (-LogResetError@@YAJPEBGW4ActionType@@JPEAX@Z.c)
+ * Callees:
+ *     ?LogEvent@Logging@@CAJPEBU_EVENT_DESCRIPTOR@@PEBGJ@Z @ 0x180005E58 (-LogEvent@Logging@@CAJPEBU_EVENT_DESCRIPTOR@@PEBGJ@Z.c)
+ *     ?Return_HrMsg@in1diag3@details@wil@@YAXPEAXIPEBDJ1ZZ @ 0x18000C4E0 (-Return_HrMsg@in1diag3@details@wil@@YAXPEAXIPEBDJ1ZZ.c)
+ */
+
+__int64 __fastcall Logging::LogDeleteFileError(char *a1, int a2)
+{
+  int v4; // ebx
+  int v6; // [rsp+30h] [rbp-18h]
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+
+  v4 = Logging::LogEvent(&APPMODELSTATE_DELETE_FILE_ERROR_EVENT, a1, a2);
+  if ( v4 >= 0 )
+    return 0LL;
+  v6 = a2;
+  wil::details::in1diag3::Return_HrMsg(
+    retaddr,
+    (void *)0x35,
+    (unsigned int)"onecore\\base\\appmodel\\statemanager\\apiset\\lib\\logging.cpp",
+    (const char *)(unsigned int)v4,
+    (int)"LogEvent %ws hr 0x%0x",
+    a1,
+    v6);
+  return (unsigned int)v4;
+}

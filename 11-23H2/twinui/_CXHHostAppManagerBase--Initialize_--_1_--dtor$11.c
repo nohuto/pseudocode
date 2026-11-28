@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CXHHostAppManagerBase::Initialize_::_1_::dtor$11 @ 0x18042BC5B
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CXHHostAppManagerBase::Initialize_::_1_::dtor_11(__int64 a1, __int64 a2)
+{
+  wil::ThreadErrorContext::~ThreadErrorContext((wil::ThreadErrorContext *)(a2 + 88));
+}

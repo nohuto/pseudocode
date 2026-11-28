@@ -1,0 +1,117 @@
+/*
+ * XREFs of ?GetPossibleValues@CInputTouchPadSetActivationTimeout@Input@SystemSettings@@UEAAJPEAPEAUIInspectable@@@Z @ 0x180191B30
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InlineIsEqualGUID@@YAHAEBU_GUID@@0@Z @ 0x180011744 (-InlineIsEqualGUID@@YAHAEBU_GUID@@0@Z.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x18001D894 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     ?CanCastTo@?$ImplementsHelper@U?$RuntimeClassFlags@$00@WRL@Microsoft@@$0A@U?$ImplementsMarker@U?$Implements@U?$IVector@PEAUIInspectable@@@Collections@Foundation@Windows@@U?$IIterable@PEAUIInspectable@@@234@U?$IObservableVector@PEAUIInspectable@@@234@@WRL@Microsoft@@@Details@23@UIWeakReferenceSource@@VFtmBase@23@@Details@WRL@Microsoft@@IEAAJAEBU_GUID@@PEAPEAXPEA_N@Z @ 0x180026764 (-CanCastTo@-$ImplementsHelper@U-$RuntimeClassFlags@$00@WRL@Microsoft@@$0A@U-$ImplementsMarker@U-.c)
+ *     _guard_dispatch_icall_nop @ 0x1800A1440 (_guard_dispatch_icall_nop.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800AD178 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ??0?$Vector@PEAUIInspectable@@U?$DefaultEqualityPredicate@PEAUIInspectable@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUIInspectable@@@3456@U?$VectorOptions@PEAUIInspectable@@$00$00$0A@@3456@@Internal@Collections@Foundation@Windows@@QEAA@AEBU?$DefaultEqualityPredicate@PEAUIInspectable@@@1234@Upermission@01234@@Z @ 0x1800B5EE0 (--0-$Vector@PEAUIInspectable@@U-$DefaultEqualityPredicate@PEAUIInspectable@@@Internal@Collection.c)
+ *     ?InternalRelease@?$ComPtr@V?$AgileObservableVector@PEAUIInspectable@@U?$DefaultEqualityPredicate@PEAUIInspectable@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUIInspectable@@@3456@@Internal@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x1800C6140 (-InternalRelease@-$ComPtr@V-$AgileObservableVector@PEAUIInspectable@@U-$DefaultEqualityPredicate.c)
+ *     ?AppendStringToVector@DataModel@SystemSettings@@YAJPEBGPEAV?$AgileObservableVector@PEAUIInspectable@@U?$DefaultEqualityPredicate@PEAUIInspectable@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUIInspectable@@@3456@@Internal@Collections@Foundation@Windows@@@Z @ 0x1800FB074 (-AppendStringToVector@DataModel@SystemSettings@@YAJPEBGPEAV-$AgileObservableVector@PEAUIInspecta.c)
+ *     ?_InitPossibleValues@CInputTouchPadSetActivationTimeout@Input@SystemSettings@@AEAAJXZ @ 0x180192FB4 (-_InitPossibleValues@CInputTouchPadSetActivationTimeout@Input@SystemSettings@@AEAAJXZ.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall SystemSettings::Input::CInputTouchPadSetActivationTimeout::GetPossibleValues(
+        SystemSettings::Input::CInputTouchPadSetActivationTimeout *this,
+        struct IInspectable **a2)
+{
+  unsigned int v4; // ebx
+  int inited; // eax
+  unsigned int v6; // edi
+  void *v8; // rax
+  __int64 v9; // rax
+  unsigned int v10; // r8d
+  struct IInspectable *v11; // rsi
+  unsigned int v12; // ebp
+  int appended; // eax
+  int CanCastTo; // edi
+  const struct _GUID *v15; // rcx
+  const struct _GUID *v16; // rdx
+  unsigned __int64 v17; // r9
+  __int64 v18; // rdx
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+  __int64 v20; // [rsp+58h] [rbp+10h] BYREF
+
+  v4 = 0;
+  *a2 = 0LL;
+  inited = SystemSettings::Input::CInputTouchPadSetActivationTimeout::_InitPossibleValues(this);
+  v6 = inited;
+  if ( inited < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      227LL,
+      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\input\\touchpaddevicehandlers.cpp",
+      (const char *)(unsigned int)inited);
+    return v6;
+  }
+  v20 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v20);
+  v20 = 0LL;
+  v8 = operator new(0xB0uLL, (const struct std::nothrow_t *)&std::nothrow);
+  if ( v8
+    && (v9 = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>((__int64)v8),
+        (v11 = (struct IInspectable *)v9) != 0LL) )
+  {
+    v20 = v9;
+    v12 = 0;
+    if ( *((_DWORD *)this + 84) )
+    {
+      while ( 1 )
+      {
+        appended = SystemSettings::DataModel::AppendStringToVector(
+                     *((const WCHAR **)this + 3 * v12 + 30),
+                     (__int64)v11,
+                     v10);
+        CanCastTo = appended;
+        if ( appended < 0 )
+          break;
+        if ( ++v12 >= *((_DWORD *)this + 84) )
+          goto LABEL_8;
+      }
+      v17 = (unsigned int)appended;
+      v18 = 233LL;
+      goto LABEL_18;
+    }
+LABEL_8:
+    *a2 = 0LL;
+    if ( InlineIsEqualGUID(&GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90, &GUID_00000000_0000_0000_c000_000000000046)
+      || InlineIsEqualGUID(v15, v15) )
+    {
+      *a2 = v11;
+      ((void (__fastcall *)(struct IInspectable *))v11->lpVtbl->AddRef)(v11);
+      CanCastTo = 0;
+    }
+    else
+    {
+      CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,0,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>>,IWeakReferenceSource,Microsoft::WRL::FtmBase>::CanCastTo(
+                    (__int64)v11,
+                    v16);
+      if ( CanCastTo >= 0 )
+        ((void (__fastcall *)(_QWORD))(*a2)->lpVtbl->AddRef)(*a2);
+    }
+    if ( CanCastTo >= 0 )
+      goto LABEL_19;
+    v18 = 235LL;
+  }
+  else
+  {
+    CanCastTo = -2147024882;
+    v18 = 230LL;
+  }
+  v17 = (unsigned int)CanCastTo;
+LABEL_18:
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    v18,
+    (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\input\\touchpaddevicehandlers.cpp",
+    (const char *)v17);
+  v4 = CanCastTo;
+LABEL_19:
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v20);
+  return v4;
+}

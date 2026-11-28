@@ -1,0 +1,63 @@
+/*
+ * XREFs of ??$MakeAndInitialize@VAvailableNetworksExperienceFlowCF@@UIUnknown@@$$V@Details@WRL@Microsoft@@YAJPEAPEAUIUnknown@@@Z @ 0x1803A3454
+ * Callers:
+ *     ?CreateInstance@?$SimpleClassFactory@VAvailableNetworksExperienceFlowCF@@$0A@@WRL@Microsoft@@UEAAJPEAUIUnknown@@AEBU_GUID@@PEAPEAX@Z @ 0x1803A36C0 (-CreateInstance@-$SimpleClassFactory@VAvailableNetworksExperienceFlowCF@@$0A@@WRL@Microsoft@@UEA.c)
+ * Callees:
+ *     InlineIsEqualGUID @ 0x180033EA0 (InlineIsEqualGUID.c)
+ *     ?Release@?$ClassFactory@VNil@Details@WRL@Microsoft@@V1234@V1234@$0A@@WRL@Microsoft@@UEAAKXZ @ 0x18008DFE0 (-Release@-$ClassFactory@VNil@Details@WRL@Microsoft@@V1234@V1234@$0A@@WRL@Microsoft@@UEAAKXZ.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x1800EE88C (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x1800FCA90 (_guard_dispatch_icall_nop.c)
+ *     ?Attach@?$ComPtr@VAvailableNetworksExperienceFlowCF@@@WRL@Microsoft@@QEAAXPEAVAvailableNetworksExperienceFlowCF@@@Z @ 0x1803A2A20 (-Attach@-$ComPtr@VAvailableNetworksExperienceFlowCF@@@WRL@Microsoft@@QEAAXPEAVAvailableNetworksE.c)
+ *     ??0AvailableNetworksExperienceFlowCF@@QEAA@XZ @ 0x1803A35A0 (--0AvailableNetworksExperienceFlowCF@@QEAA@XZ.c)
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<AvailableNetworksExperienceFlowCF,IUnknown,>(
+        AvailableNetworksExperienceFlowCF **result)
+{
+  AvailableNetworksExperienceFlowCF *v2; // rax
+  unsigned int v3; // edi
+  AvailableNetworksExperienceFlowCF *v4; // rax
+  const _GUID *v5; // rcx
+  BOOL IsEqualGUID; // eax
+  AvailableNetworksExperienceFlowCF *ptr; // rbx
+  Microsoft::WRL::ComPtr<AvailableNetworksExperienceFlowCF> object; // [rsp+30h] [rbp+8h] BYREF
+
+  *result = 0LL;
+  v2 = (AvailableNetworksExperienceFlowCF *)operator new(0x18uLL, &std::nothrow);
+  if ( v2 )
+  {
+    AvailableNetworksExperienceFlowCF::AvailableNetworksExperienceFlowCF(v2);
+    object.ptr_ = 0LL;
+    Microsoft::WRL::ComPtr<AvailableNetworksExperienceFlowCF>::Attach(&object, v4);
+    *result = 0LL;
+    if ( InlineIsEqualGUID(&GUID_00000000_0000_0000_c000_000000000046, &GUID_00000000_0000_0000_c000_000000000046) )
+    {
+      ptr = object.ptr_;
+      *result = object.ptr_;
+      ptr->AddRef(ptr);
+      v3 = 0;
+    }
+    else
+    {
+      IsEqualGUID = InlineIsEqualGUID(v5, &GUID_00000001_0000_0000_c000_000000000046);
+      ptr = object.ptr_;
+      if ( IsEqualGUID )
+      {
+        *result = object.ptr_;
+        v3 = 0;
+        ptr->AddRef(ptr);
+      }
+      else
+      {
+        v3 = -2147467262;
+      }
+    }
+    if ( ptr )
+      Microsoft::WRL::ClassFactory<Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>::Release(ptr);
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return v3;
+}

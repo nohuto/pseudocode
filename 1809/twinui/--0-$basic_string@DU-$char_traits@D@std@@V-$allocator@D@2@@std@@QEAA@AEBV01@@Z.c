@@ -1,0 +1,55 @@
+/*
+ * XREFs of ??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA@AEBV01@@Z @ 0x18003A3D8
+ * Callers:
+ *     ??$map_list_of@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@assign@boost@@YA?AV?$generic_list@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@assign_detail@1@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z @ 0x18003A7B0 (--$map_list_of@V-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@V12@@assign@boost@@.c)
+ *     ??0Exception@bond@@QEAA@AEBV01@@Z @ 0x180270B7C (--0Exception@bond@@QEAA@AEBV01@@Z.c)
+ *     ??0SerializableExceptionBase@bond@@QEAA@AEBU01@@Z @ 0x180270EE4 (--0SerializableExceptionBase@bond@@QEAA@AEBU01@@Z.c)
+ *     ??0Metadata@bond@@QEAA@AEBU01@@Z @ 0x18042BFB4 (--0Metadata@bond@@QEAA@AEBU01@@Z.c)
+ * Callees:
+ *     ?_Grow@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA_N_K_N@Z @ 0x1800393E4 (-_Grow@-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@QEAA_N_K_N@Z.c)
+ *     memcpy_0 @ 0x18009EA27 (memcpy_0.c)
+ *     ?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@_K0@Z @ 0x1801288F0 (-erase@-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@QEAAAEAV12@_K0@Z.c)
+ *     ?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@_K@Z @ 0x180128998 (-erase@-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@QEAAAEAV12@_K@Z.c)
+ */
+
+_QWORD *__fastcall std::string::string(_QWORD *a1, _QWORD *Src)
+{
+  _QWORD *v2; // rsi
+  size_t v4; // rdi
+  unsigned __int64 v5; // rax
+  void *v6; // rcx
+  _QWORD *v7; // rax
+
+  a1[2] = 0LL;
+  v2 = Src;
+  a1[3] = 15LL;
+  *(_BYTE *)a1 = 0;
+  v4 = Src[2];
+  if ( a1 == Src )
+  {
+    std::string::erase(a1, v4);
+    std::string::erase(a1, 0LL, 0LL);
+  }
+  else if ( std::string::_Grow(a1, v4, 0) )
+  {
+    if ( v2[3] >= 0x10uLL )
+      v2 = (_QWORD *)*v2;
+    v5 = a1[3];
+    if ( v5 >= 0x10 )
+      v6 = (void *)*a1;
+    else
+      v6 = a1;
+    if ( v4 )
+    {
+      memcpy_0(v6, v2, v4);
+      v5 = a1[3];
+    }
+    a1[2] = v4;
+    if ( v5 >= 0x10 )
+      v7 = (_QWORD *)*a1;
+    else
+      v7 = a1;
+    *((_BYTE *)v7 + v4) = 0;
+  }
+  return a1;
+}

@@ -1,13 +1,13 @@
 /*
- * XREFs of ??0PM_DISK@@QEAA@XZ @ 0x1C0021594
+ * XREFs of ??0PM_DISK@@QEAA@XZ @ 0x1C0022A44
  * Callers:
- *     PmCreateDisk @ 0x1C001E9A4 (PmCreateDisk.c)
- *     PmWritePartitionTable @ 0x1C001ED64 (PmWritePartitionTable.c)
- *     PmReadPartitionTable @ 0x1C0021460 (PmReadPartitionTable.c)
- *     ?PmCollectTelemetry@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAU_DISK_TELEMETRY_INFO@@@Z @ 0x1C0021608 (-PmCollectTelemetry@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAU_DISK_TELEMETRY_INFO@@@Z.c)
- *     PmSetPartition @ 0x1C0024FD8 (PmSetPartition.c)
+ *     PmCreateDisk @ 0x1C001FE24 (PmCreateDisk.c)
+ *     PmWritePartitionTable @ 0x1C00201E4 (PmWritePartitionTable.c)
+ *     PmReadPartitionTable @ 0x1C0022910 (PmReadPartitionTable.c)
+ *     ?PmCollectTelemetry@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAU_DISK_TELEMETRY_INFO@@@Z @ 0x1C0022AB8 (-PmCollectTelemetry@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAU_DISK_TELEMETRY_INFO@@@Z.c)
+ *     PmSetPartition @ 0x1C00264FC (PmSetPartition.c)
  * Callees:
- *     ??0SC_DISK@@QEAA@XZ @ 0x1C00097CC (--0SC_DISK@@QEAA@XZ.c)
+ *     ??0SC_DISK@@QEAA@XZ @ 0x1C0009838 (--0SC_DISK@@QEAA@XZ.c)
  */
 
 PM_DISK *__fastcall PM_DISK::PM_DISK(PM_DISK *this)

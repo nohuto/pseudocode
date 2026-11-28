@@ -1,0 +1,82 @@
+/*
+ * XREFs of ?_Growmap@?$deque@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@V?$allocator@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@std@@IEAAX_K@Z @ 0x180067FD4
+ * Callers:
+ *     ?push_back@?$deque@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@V?$allocator@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@std@@QEAAXAEBU?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@2@@Z @ 0x18006701C (-push_back@-$deque@U-$pair@V-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@V12@@st.c)
+ *     ??$insert@V?$_Deque_const_iterator@V?$_Deque_val@U?$_Deque_simple_types@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@std@@@std@@@std@@@?$deque@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@V?$allocator@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@std@@QEAA?AV?$_Deque_iterator@V?$_Deque_val@U?$_Deque_simple_types@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@std@@@std@@@1@V?$_Deque_const_iterator@V?$_Deque_val@U?$_Deque_simple_types@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@std@@@std@@@1@00@Z @ 0x1800674C0 (--$insert@V-$_Deque_const_iterator@V-$_Deque_val@U-$_Deque_simple_types@U-$pair@V-$basic_string@.c)
+ * Callees:
+ *     ??2@YAPEAX_K@Z @ 0x1800B7A64 (--2@YAPEAX_K@Z.c)
+ *     ?_Xbad_alloc@std@@YAXXZ @ 0x1800B7B98 (-_Xbad_alloc@std@@YAXXZ.c)
+ *     ?_Xlength_error@std@@YAXPEBD@Z @ 0x1800B7BE8 (-_Xlength_error@std@@YAXPEBD@Z.c)
+ *     memmove_0 @ 0x1800B8CEB (memmove_0.c)
+ *     memset_0 @ 0x1800B8E11 (memset_0.c)
+ */
+
+void __fastcall std::deque<std::pair<std::string,std::string>>::_Growmap(_QWORD *a1)
+{
+  unsigned __int64 v1; // rdx
+  unsigned __int64 v3; // rcx
+  unsigned __int64 v4; // rsi
+  unsigned __int64 v5; // rbp
+  char *v6; // rax
+  char *v7; // r14
+  __int64 v8; // r15
+  size_t v9; // rbx
+  char *v10; // rax
+  const void *v11; // rdx
+  char *v12; // rcx
+  char *v13; // rax
+  void *v14; // rcx
+  char *v15; // rcx
+  size_t v16; // r8
+  size_t v17; // rbx
+  char *v18; // rax
+
+  v1 = a1[2];
+  v3 = 1LL;
+  if ( v1 )
+    v3 = v1;
+  while ( 1 )
+  {
+    v4 = v3 - v1;
+    if ( v3 >= 8 )
+    {
+      if ( v4 )
+        break;
+    }
+    if ( 0x3FFFFFFFFFFFFFFLL - v3 < v3 )
+      std::_Xlength_error("deque<T> too long");
+    v3 *= 2LL;
+  }
+  v5 = a1[3];
+  if ( v3 > 0x1FFFFFFFFFFFFFFFLL || (v6 = (char *)operator new(8 * v3), (v7 = v6) == 0LL) )
+    std::_Xbad_alloc();
+  v8 = 8 * v5;
+  v9 = (8LL * a1[2] - 8 * v5) & 0xFFFFFFFFFFFFFFF8uLL;
+  v10 = (char *)memmove_0(&v6[8 * v5], (const void *)(a1[1] + 8 * v5), v9);
+  v11 = (const void *)a1[1];
+  v12 = &v10[v9];
+  if ( v5 > v4 )
+  {
+    memmove_0(v12, v11, 8 * v4);
+    v17 = (v8 - 8 * v4) & 0xFFFFFFFFFFFFFFF8uLL;
+    v18 = (char *)memmove_0(v7, (const void *)(8 * v4 + a1[1]), v17);
+    v16 = 8 * v4;
+    v15 = &v18[v17];
+    goto LABEL_19;
+  }
+  v13 = (char *)memmove_0(v12, v11, 8 * v5) + v8;
+  if ( v4 != v5 )
+    memset_0(v13, 0, 8 * (v4 - v5));
+  if ( v5 )
+  {
+    v15 = v7;
+    v16 = 8 * v5;
+LABEL_19:
+    memset_0(v15, 0, v16);
+  }
+  v14 = (void *)a1[1];
+  if ( v14 )
+    operator delete(v14);
+  a1[2] += v4;
+  a1[1] = v7;
+}

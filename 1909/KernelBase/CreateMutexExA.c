@@ -1,0 +1,35 @@
+/*
+ * XREFs of CreateMutexExA @ 0x1800564C0
+ * Callers:
+ *     CreateMutexA @ 0x1800564A0 (CreateMutexA.c)
+ * Callees:
+ *     CreateMutexExW @ 0x180056550 (CreateMutexExW.c)
+ *     Basep8BitStringToDynamicUnicodeString @ 0x180057E54 (Basep8BitStringToDynamicUnicodeString.c)
+ */
+
+HANDLE __stdcall CreateMutexExA(
+        LPSECURITY_ATTRIBUTES lpMutexAttributes,
+        LPCSTR lpName,
+        DWORD dwFlags,
+        DWORD dwDesiredAccess)
+{
+  LPCSTR v6; // rbx
+  HANDLE Mutex; // rdi
+  _UNICODE_STRING UnicodeString; // [rsp+20h] [rbp-18h] BYREF
+
+  v6 = lpName;
+  if ( lpName )
+  {
+    if ( !(unsigned int)Basep8BitStringToDynamicUnicodeString(&UnicodeString, lpName) )
+      return 0LL;
+    lpName = (LPCSTR)UnicodeString.Buffer;
+  }
+  else
+  {
+    UnicodeString.Buffer = 0LL;
+  }
+  Mutex = CreateMutexExW(lpMutexAttributes, (LPCWSTR)lpName, dwFlags, dwDesiredAccess);
+  if ( v6 )
+    RtlFreeUnicodeString(&UnicodeString);
+  return Mutex;
+}

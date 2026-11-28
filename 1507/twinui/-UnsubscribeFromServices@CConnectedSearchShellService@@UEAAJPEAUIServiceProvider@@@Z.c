@@ -1,0 +1,15 @@
+/*
+ * XREFs of ?UnsubscribeFromServices@CConnectedSearchShellService@@UEAAJPEAUIServiceProvider@@@Z @ 0x1801105F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIDCompositionSurface@@@WRL@Microsoft@@IEAAKXZ @ 0x1800BF104 (-InternalRelease@-$ComPtr@UIDCompositionSurface@@@WRL@Microsoft@@IEAAKXZ.c)
+ */
+
+__int64 __fastcall CConnectedSearchShellService::UnsubscribeFromServices(
+        CConnectedSearchShellService *this,
+        struct IServiceProvider *a2)
+{
+  Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((__int64 *)this + 63);
+  return 0LL;
+}

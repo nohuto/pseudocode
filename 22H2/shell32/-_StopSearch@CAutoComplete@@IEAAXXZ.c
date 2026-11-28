@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?_StopSearch@CAutoComplete@@IEAAXXZ @ 0x1800F1094
+ * Callers:
+ *     ?_EditWndProc@CAutoComplete@@IEAA_JI_K_J@Z @ 0x1800F2A5C (-_EditWndProc@CAutoComplete@@IEAA_JI_K_J@Z.c)
+ *     ?_OnKeyDown@CAutoComplete@@IEAAH_K@Z @ 0x1800F2D28 (-_OnKeyDown@CAutoComplete@@IEAAH_K@Z.c)
+ *     ?_OnChar@CAutoComplete@@IEAA_J_K_J@Z @ 0x1800F2E98 (-_OnChar@CAutoComplete@@IEAA_J_K_J@Z.c)
+ *     ?_StartCompletion@CAutoComplete@@IEAAXHH@Z @ 0x1800F2F90 (-_StartCompletion@CAutoComplete@@IEAAXHH@Z.c)
+ *     ?ResetEnumerator@CAutoComplete@@UEAAJXZ @ 0x1803CEE00 (-ResetEnumerator@CAutoComplete@@UEAAJXZ.c)
+ * Callees:
+ *     ?SetStr@@YAHPEAPEAGPEBG@Z @ 0x1800F3FE8 (-SetStr@@YAHPEAPEAGPEBG@Z.c)
+ */
+
+void __fastcall CAutoComplete::_StopSearch(unsigned __int16 **this)
+{
+  unsigned __int16 *v2; // rcx
+  void *v3; // rcx
+
+  SetStr(this + 154, 0LL);
+  v2 = this[9];
+  if ( v2 )
+  {
+    v3 = (void *)*((_QWORD *)v2 + 4);
+    if ( v3 )
+      SetEvent(v3);
+  }
+}

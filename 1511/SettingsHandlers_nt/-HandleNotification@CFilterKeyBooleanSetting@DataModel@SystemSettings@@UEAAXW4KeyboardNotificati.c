@@ -1,0 +1,17 @@
+/*
+ * XREFs of ?HandleNotification@CFilterKeyBooleanSetting@DataModel@SystemSettings@@UEAAXW4KeyboardNotificationType@23@@Z @ 0x180032A50
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?OnValueChanged@CSettingBase@DataModel@SystemSettings@@QEAAXPEBG@Z @ 0x1800058F0 (-OnValueChanged@CSettingBase@DataModel@SystemSettings@@QEAAXPEBG@Z.c)
+ */
+
+void __fastcall SystemSettings::DataModel::CFilterKeyBooleanSetting::HandleNotification(__int64 a1, int a2)
+{
+  if ( !a2 )
+  {
+    if ( *(_DWORD *)(*(_QWORD *)(a1 - 184) + 36LL) != 1 )
+      SystemSettings::DataModel::CSettingBase::OnValueChanged((RTL_SRWLOCK *)(a1 - 248), (const WCHAR *)L"IsApplicable");
+    SystemSettings::DataModel::CSettingBase::OnValueChanged((RTL_SRWLOCK *)(a1 - 248), L"Value");
+  }
+}

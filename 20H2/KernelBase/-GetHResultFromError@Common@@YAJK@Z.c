@@ -1,0 +1,14 @@
+/*
+ * XREFs of ?GetHResultFromError@Common@@YAJK@Z @ 0x18009D568
+ * Callers:
+ *     ?OpenMappingsRegistryKey@AppContainerRegistration@@CAJPEBU_GUID@@PEAXPEAVRegistryKey@Common@@PEAG@Z @ 0x18008F888 (-OpenMappingsRegistryKey@AppContainerRegistration@@CAJPEBU_GUID@@PEAXPEAVRegistryKey@Common@@PEA.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall Common::GetHResultFromError(Common *this)
+{
+  if ( (int)this > 0 )
+    LODWORD(this) = (unsigned __int16)this | 0x80070000;
+  return (unsigned int)this;
+}

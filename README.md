@@ -29,4 +29,4 @@ Created using [Winbindex](https://winbindex.m417z.com/), PDBs (and [PHNT types](
 
 ## Rights
 
-Windows and every binary listed here belong to Microsoft, this repo holds no binaries, symbol files or MS source code. If you hold rights to this content and want something removed, [open an issue](https://github.com/nohuto/decompiled-pseudocode/issues) and I'll remove it.
+Every binary listed here belong to Microsoft, this repo holds no binaries, symbol files or MS source code. If you hold rights to this content and want something removed, [open an issue](https://github.com/nohuto/decompiled-pseudocode/issues) and I'll remove it.

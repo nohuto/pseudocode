@@ -1,0 +1,188 @@
+/*
+ * XREFs of NtfsBuildAlignedMdl @ 0x1C003A8A0
+ * Callers:
+ *     NtfsNonCachedNonAlignedIo @ 0x1C003B8AC (NtfsNonCachedNonAlignedIo.c)
+ * Callees:
+ *     ExAllocateFromNPagedLookasideList @ 0x1C0003E10 (ExAllocateFromNPagedLookasideList.c)
+ *     ExFreeToNPagedLookasideList @ 0x1C00055E0 (ExFreeToNPagedLookasideList.c)
+ *     NtfsRaiseStatusInternal @ 0x1C0020E08 (NtfsRaiseStatusInternal.c)
+ *     NtfsStatusTraceAndDebugInternal @ 0x1C0029E0C (NtfsStatusTraceAndDebugInternal.c)
+ *     _local_unwind_0 @ 0x1C002A128 (_local_unwind_0.c)
+ *     memmove @ 0x1C002A300 (memmove.c)
+ *     memset @ 0x1C002A640 (memset.c)
+ */
+
+_QWORD *__fastcall NtfsBuildAlignedMdl(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4,
+        unsigned int a5,
+        int a6,
+        _QWORD *a7)
+{
+  struct _MDL *v9; // r14
+  _QWORD *v10; // r15
+  __int64 v11; // rdi
+  unsigned __int64 v12; // r8
+  __int64 v13; // rbx
+  unsigned __int64 MappedSystemVa; // r12
+  unsigned __int64 v15; // r14
+  unsigned __int64 v16; // rcx
+  unsigned __int64 v17; // r13
+  unsigned __int64 v18; // rdx
+  unsigned __int64 v19; // rdi
+  PMDL Mdl; // rbx
+  unsigned __int64 v21; // r13
+  unsigned __int64 v22; // rax
+  unsigned __int64 v23; // rdx
+  struct _MDL *v24; // r14
+  CSHORT v25; // ax
+  PVOID v26; // rax
+  __int64 v27; // rdx
+  _QWORD *result; // rax
+  __int64 v29; // [rsp+0h] [rbp-B8h] BYREF
+  unsigned __int64 v30; // [rsp+30h] [rbp-88h]
+  char *PoolWithTag; // [rsp+38h] [rbp-80h]
+  void *v32; // [rsp+40h] [rbp-78h]
+  unsigned __int64 v33; // [rsp+48h] [rbp-70h]
+  PMDL v34; // [rsp+50h] [rbp-68h]
+  _QWORD *v35; // [rsp+58h] [rbp-60h]
+  unsigned __int64 v36; // [rsp+60h] [rbp-58h]
+  SIZE_T v37; // [rsp+68h] [rbp-50h]
+  struct _MDL *v38; // [rsp+70h] [rbp-48h]
+  __int64 *v39; // [rsp+78h] [rbp-40h]
+
+  v39 = &v29;
+  v35 = 0LL;
+  PoolWithTag = 0LL;
+  v34 = 0LL;
+  v9 = *(struct _MDL **)(a2 + 8);
+  v38 = v9;
+  *a7 = 0LL;
+  v10 = ExAllocateFromNPagedLookasideList(&NtfsAlignedMdlContextLookasideList);
+  v35 = v10;
+  v11 = a4 & -a6;
+  v12 = a5;
+  v30 = a5;
+  v13 = -a6 & (a4 + a5 + (__int64)(a6 - 1));
+  if ( v11 == a4 && v13 == a5 + a4 )
+    local_unwind_0();
+  if ( (v9->MdlFlags & 5) != 0 )
+  {
+    MappedSystemVa = (unsigned __int64)v9->MappedSystemVa;
+  }
+  else
+  {
+    MappedSystemVa = (unsigned __int64)MmMapLockedPagesSpecifyCache(
+                                         v9,
+                                         0,
+                                         MmCached,
+                                         0LL,
+                                         0,
+                                         ((v9->MdlFlags & 0x40) != 0 ? 32 : 16) | 0x40000000u);
+    v12 = v30;
+  }
+  if ( !MappedSystemVa )
+  {
+    if ( NtfsStatusDebugFlags )
+      NtfsStatusTraceAndDebugInternal(a1, 0xC000009A, 796654LL);
+    NtfsRaiseStatusInternal(a1, -1073741670, 0, 0, 796654LL);
+  }
+  v15 = v11 + MappedSystemVa - a4;
+  v32 = (void *)v15;
+  v16 = v12 + MappedSystemVa;
+  v37 = v12 + MappedSystemVa;
+  v17 = v13 + MappedSystemVa - a4;
+  v30 = v17;
+  if ( v13 <= v11
+    || v13 > *(_QWORD *)(a3 + 24)
+    || v13 - v11 > 0xFFFFFFFFLL
+    || v15 > MappedSystemVa
+    || v16 <= MappedSystemVa
+    || v17 < v16 )
+  {
+    if ( NtfsStatusDebugFlags )
+      NtfsStatusTraceAndDebugInternal(a1, 0xC000000D, 796673LL);
+    NtfsRaiseStatusInternal(a1, -1073741811, 0, 0, 796673LL);
+  }
+  if ( v15 >= MappedSystemVa )
+    v18 = 0LL;
+  else
+    v18 = ((v15 & 0xFFF) - v15 + MappedSystemVa + 4095) >> 12;
+  v30 = v18;
+  if ( v17 <= v16 )
+  {
+    v19 = 0LL;
+    goto LABEL_25;
+  }
+  v19 = ((v16 & 0xFFF) - v16 + v17 + 4095) >> 12;
+  v36 = v19;
+  if ( v18 && (v16 & 0xFFFFFFFFFFFFF000uLL) < MappedSystemVa )
+  {
+    --v19;
+LABEL_25:
+    v36 = v19;
+  }
+  v32 = (void *)(v15 & 0xFFF);
+  v33 = ((unsigned __int64)v32 + v17 - v15 + 4095) >> 12;
+  v37 = (v19 + v18) << 12;
+  PoolWithTag = (char *)ExAllocatePoolWithTag((POOL_TYPE)528, v37, 0x4446744Eu);
+  Mdl = IoAllocateMdl(&PoolWithTag[v15 & 0xFFF], (int)v17 - (int)v15, 0, 0, 0LL);
+  v34 = Mdl;
+  if ( !Mdl )
+  {
+    if ( NtfsStatusDebugFlags )
+      NtfsStatusTraceAndDebugInternal(a1, 0xC000009A, 796759LL);
+    NtfsRaiseStatusInternal(a1, -1073741670, 0, 0, 796759LL);
+  }
+  Mdl->ByteCount = v37 - (_DWORD)v32;
+  MmBuildMdlForNonPagedPool(Mdl);
+  Mdl->ByteCount = v17 - v15;
+  v21 = v30;
+  v22 = v33 - v19 - v30;
+  v33 = v22;
+  if ( v22 )
+  {
+    v32 = &Mdl[1].Next + v30;
+    if ( v19 )
+    {
+      memmove(&Mdl[1].Next + v30 + v22, &Mdl[1].Next + v30, 8 * v19);
+      v22 = v33;
+    }
+    v23 = ((v15 & 0xFFFFFFFFFFFFF000uLL) + (v21 << 12) - (MappedSystemVa & 0xFFFFFFFFFFFFF000uLL)) >> 12;
+    v24 = v38;
+    memmove(v32, &v38[1].Next + v23, 8 * v22);
+    Mdl->MdlFlags &= ~4u;
+    v25 = Mdl->MdlFlags | 0x10;
+    Mdl->MdlFlags = v25;
+    if ( (v25 & 5) != 0 )
+      v26 = Mdl->MappedSystemVa;
+    else
+      v26 = MmMapLockedPagesSpecifyCache(Mdl, 0, MmCached, 0LL, 0, 0x40000010u);
+    if ( !v26 )
+    {
+      if ( NtfsStatusDebugFlags )
+        NtfsStatusTraceAndDebugInternal(a1, 0xC000009A, 796825LL);
+      NtfsRaiseStatusInternal(a1, -1073741670, 0, 0, 796825LL);
+    }
+    Mdl->StartVa = (PVOID)((unsigned __int64)Mdl->MappedSystemVa & 0xFFFFFFFFFFFFF000uLL);
+    v27 = (unsigned int)MmMdlPageContentsState(v24, 2LL);
+  }
+  else
+  {
+    v27 = 1LL;
+  }
+  MmMdlPageContentsState(Mdl, v27);
+  memset(v10, 0, 0x30uLL);
+  v10[1] = PoolWithTag;
+  *v10 = Mdl;
+  v10[2] = *(_QWORD *)(a2 + 8);
+  v10[3] = *(_QWORD *)(a2 + 112);
+  v10[4] = a4;
+  *((_DWORD *)v10 + 10) = a5;
+  *((_DWORD *)v10 + 11) = a6;
+  result = a7;
+  *a7 = v10;
+  return result;
+}

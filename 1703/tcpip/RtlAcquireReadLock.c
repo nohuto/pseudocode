@@ -1,0 +1,103 @@
+/*
+ * XREFs of RtlAcquireReadLock @ 0x1C000137C
+ * Callers:
+ *     TcpIoControlListener @ 0x1C00013DC (TcpIoControlListener.c)
+ *     QimInspectCreateEndpoint @ 0x1C0012024 (QimInspectCreateEndpoint.c)
+ *     IppInspectLocalDatagramsOut @ 0x1C001AC70 (IppInspectLocalDatagramsOut.c)
+ *     IppJoinPath @ 0x1C0030710 (IppJoinPath.c)
+ *     IppEvaluateSortInformation @ 0x1C003833C (IppEvaluateSortInformation.c)
+ *     TcpContinueCreateAndConnectEx @ 0x1C00413F8 (TcpContinueCreateAndConnectEx.c)
+ *     TcpipEvaluateTlFilter @ 0x1C0042A18 (TcpipEvaluateTlFilter.c)
+ *     IppFillSortingElement @ 0x1C0052414 (IppFillSortingElement.c)
+ *     IppQueryInterfaceProperty @ 0x1C0070F90 (IppQueryInterfaceProperty.c)
+ *     TlShimLookupLayerCache @ 0x1C007A0CC (TlShimLookupLayerCache.c)
+ *     TcpListenerReceive @ 0x1C007F1C0 (TcpListenerReceive.c)
+ *     IpNlpSetInterfaceProperty @ 0x1C0082000 (IpNlpSetInterfaceProperty.c)
+ *     IppNotifyCompartmentChangeToNlClients @ 0x1C0085470 (IppNotifyCompartmentChangeToNlClients.c)
+ *     IppNotifyInterfaceChangeToNlClients @ 0x1C00875A4 (IppNotifyInterfaceChangeToNlClients.c)
+ *     IppNotifyNeighborChangeAtPassive @ 0x1C008AD50 (IppNotifyNeighborChangeAtPassive.c)
+ *     IpFlcUpdateSubInterface @ 0x1C008C1E0 (IpFlcUpdateSubInterface.c)
+ *     TcpipEvaluateNlFilter @ 0x1C008E570 (TcpipEvaluateNlFilter.c)
+ *     IppInitializeIpsServiceChain @ 0x1C009064C (IppInitializeIpsServiceChain.c)
+ *     IppFindAddressInScopeEx @ 0x1C0092038 (IppFindAddressInScopeEx.c)
+ *     IppValidateSettingsOnReconnectWorker @ 0x1C0093FB0 (IppValidateSettingsOnReconnectWorker.c)
+ *     IppSendNeighborProbe @ 0x1C009430C (IppSendNeighborProbe.c)
+ *     IpGetAllResolveNeighborParameters @ 0x1C00948F0 (IpGetAllResolveNeighborParameters.c)
+ *     RawSendMessages @ 0x1C009684C (RawSendMessages.c)
+ *     FlpFindInterface @ 0x1C00A289C (FlpFindInterface.c)
+ *     RawIoControlEndpoint @ 0x1C00A389C (RawIoControlEndpoint.c)
+ *     IppInterfaceRundown @ 0x1C00A4C3C (IppInterfaceRundown.c)
+ *     IppNeighborSolicitationWorker @ 0x1C00A7EF0 (IppNeighborSolicitationWorker.c)
+ *     FlRdmaNsiEnumerateInterfaces @ 0x1C00AB2E0 (FlRdmaNsiEnumerateInterfaces.c)
+ *     EQoSHkeUpdateLayerRegistration @ 0x1C00AC834 (EQoSHkeUpdateLayerRegistration.c)
+ *     TcpPortPropertyEnumerateObjects @ 0x1C0118664 (TcpPortPropertyEnumerateObjects.c)
+ *     TcpGetSockOptListener @ 0x1C0123764 (TcpGetSockOptListener.c)
+ *     TcpIsnProcessorAddHandler @ 0x1C0126B6C (TcpIsnProcessorAddHandler.c)
+ *     RawGetSockOptEndpoint @ 0x1C0136928 (RawGetSockOptEndpoint.c)
+ *     NlShimGetFwPhysicalArrivalIfInfo @ 0x1C013FF9C (NlShimGetFwPhysicalArrivalIfInfo.c)
+ *     QimMatchPolicyForTCPConnection @ 0x1C0151094 (QimMatchPolicyForTCPConnection.c)
+ *     EQoSGetAppName @ 0x1C0152080 (EQoSGetAppName.c)
+ *     EQoSQueryActiveStoreNetPolicy @ 0x1C01528D8 (EQoSQueryActiveStoreNetPolicy.c)
+ *     EQoSQueryAllActiveStoreNetPolicies @ 0x1C0152A98 (EQoSQueryAllActiveStoreNetPolicies.c)
+ *     EQoSQueryPolicyQuotaHistory @ 0x1C0152CD8 (EQoSQueryPolicyQuotaHistory.c)
+ *     EQoSpProcessPolicyChange @ 0x1C0154358 (EQoSpProcessPolicyChange.c)
+ *     EQoSpTrimUserPolicyList @ 0x1C01550DC (EQoSpTrimUserPolicyList.c)
+ *     UQoSNotifyPolicyChanged @ 0x1C0155F68 (UQoSNotifyPolicyChanged.c)
+ *     EQoSpCounterSetCallback @ 0x1C0158400 (EQoSpCounterSetCallback.c)
+ *     EQoSPolicyFindUrlMatch @ 0x1C01596D8 (EQoSPolicyFindUrlMatch.c)
+ *     EQoSPolicyUDPPartialMatch @ 0x1C01597AC (EQoSPolicyUDPPartialMatch.c)
+ *     IpFlcIndicateWakeEvent @ 0x1C015B9B0 (IpFlcIndicateWakeEvent.c)
+ *     IpSetAllDisconnectInterfaceParameters @ 0x1C015BC20 (IpSetAllDisconnectInterfaceParameters.c)
+ *     IppProcessSessionState @ 0x1C015FD78 (IppProcessSessionState.c)
+ *     IppFindMulticastAddressOnNextInterface @ 0x1C0161614 (IppFindMulticastAddressOnNextInterface.c)
+ *     IppUpdatePathNotificationAtPassiveLevel @ 0x1C0163614 (IppUpdatePathNotificationAtPassiveLevel.c)
+ *     IppFindAnySubInterfaceOnInterface @ 0x1C0164F50 (IppFindAnySubInterfaceOnInterface.c)
+ *     IppInspectInjectReceive @ 0x1C01660D0 (IppInspectInjectReceive.c)
+ *     IppGetInterfaceList @ 0x1C0166610 (IppGetInterfaceList.c)
+ *     IpEnumerateAllNeighbors @ 0x1C0167100 (IpEnumerateAllNeighbors.c)
+ *     IppSetAllNeighborParametersHelper @ 0x1C0167EF4 (IppSetAllNeighborParametersHelper.c)
+ *     IppFindAddressInAddressSet @ 0x1C0169808 (IppFindAddressInAddressSet.c)
+ *     IppFindMulticastAddressOnInterface @ 0x1C0169900 (IppFindMulticastAddressOnInterface.c)
+ *     IppHandleWolContextEviction @ 0x1C0169D80 (IppHandleWolContextEviction.c)
+ *     IppGetRttEstimate @ 0x1C016EC08 (IppGetRttEstimate.c)
+ *     IppGetExactProxyNeighbor @ 0x1C0172CFC (IppGetExactProxyNeighbor.c)
+ *     IppGetNextProxyNeighborOnInterface @ 0x1C0172ED8 (IppGetNextProxyNeighborOnInterface.c)
+ *     IppCommitSetAllMfeParameters @ 0x1C0173954 (IppCommitSetAllMfeParameters.c)
+ *     IppFindMfe @ 0x1C01741D8 (IppFindMfe.c)
+ *     IpFlcTerminateNeighborOffloadComplete @ 0x1C0178690 (IpFlcTerminateNeighborOffloadComplete.c)
+ *     IppInitiateNeighborOffloadHelper @ 0x1C0178D28 (IppInitiateNeighborOffloadHelper.c)
+ *     IppUpdateNeighborOffloadHelper @ 0x1C0179360 (IppUpdateNeighborOffloadHelper.c)
+ *     IpGetAllPrefixPolicyParameters @ 0x1C017A920 (IpGetAllPrefixPolicyParameters.c)
+ *     Ipv6GetAllPotentialRouters @ 0x1C0185E70 (Ipv6GetAllPotentialRouters.c)
+ *     Ipv6pSendRedirectHelper @ 0x1C01877A4 (Ipv6pSendRedirectHelper.c)
+ *     FlSetAllGlobalParameters @ 0x1C018DC80 (FlSetAllGlobalParameters.c)
+ *     FlGetAllInterfaceParameters @ 0x1C018FD90 (FlGetAllInterfaceParameters.c)
+ *     FlGetAllInterfaceRemoteAddressParameters @ 0x1C018FE60 (FlGetAllInterfaceRemoteAddressParameters.c)
+ *     Fl8pPCFUpdateUDPMulticastTriggeredFilters @ 0x1C0191DF8 (Fl8pPCFUpdateUDPMulticastTriggeredFilters.c)
+ *     FlpFindClientInterface @ 0x1C0192E64 (FlpFindClientInterface.c)
+ *     FlRdmaNsiEnumerateNdkItemsCommon @ 0x1C0196A50 (FlRdmaNsiEnumerateNdkItemsCommon.c)
+ *     FlRdmaNsiGetAllInterfaceParameters @ 0x1C0196F40 (FlRdmaNsiGetAllInterfaceParameters.c)
+ *     FlRdmaNsiSetAllGlobalParameters @ 0x1C0197000 (FlRdmaNsiSetAllGlobalParameters.c)
+ *     FlRdmapFindInterfaceByIfIndex @ 0x1C0197310 (FlRdmapFindInterfaceByIfIndex.c)
+ *     FlRdmapGetInterfaceWithPacketProviderRef @ 0x1C0197384 (FlRdmapGetInterfaceWithPacketProviderRef.c)
+ *     FlpAcceptPacket @ 0x1C01A1C98 (FlpAcceptPacket.c)
+ *     FlpSplitNetBufferListChainByIsolationId @ 0x1C01A1E80 (FlpSplitNetBufferListChainByIsolationId.c)
+ *     FllpGetInterfaceLuidFromCompartmentId @ 0x1C01A250C (FllpGetInterfaceLuidFromCompartmentId.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall RtlAcquireReadLock(volatile signed __int32 *SpinLock, KIRQL *a2)
+{
+  struct _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
+
+  *a2 = KfRaiseIrql(2u);
+  _InterlockedIncrement(SpinLock + 2);
+  if ( !KeTestSpinLock((PKSPIN_LOCK)SpinLock) )
+  {
+    _InterlockedDecrement(SpinLock + 2);
+    KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)SpinLock, &LockHandle);
+    _InterlockedIncrement(SpinLock + 2);
+    KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
+  }
+}

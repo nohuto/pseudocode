@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?Clone@CEnumPropStg@@UEAAJPEAPEAUIEnumSTATPROPSTG@@@Z @ 0x1803407E0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Release@CEnumPropStg@@UEAAKXZ @ 0x1800EAC70 (-Release@CEnumPropStg@@UEAAKXZ.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x180108A0C (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     ??0CEnumPropStg@@QEAA@PEBV0@@Z @ 0x180340524 (--0CEnumPropStg@@QEAA@PEBV0@@Z.c)
+ */
+
+__int64 __fastcall CEnumPropStg::Clone(CEnumPropStg *this, struct IEnumSTATPROPSTG **ppv)
+{
+  unsigned int v4; // edi
+  CEnumPropStg *v5; // rax
+  CEnumPropStg *v6; // rbx
+
+  v4 = -2147024882;
+  v5 = (CEnumPropStg *)operator new((DirectUI *)0x30, (const struct std::nothrow_t *)&TLV::nothrow);
+  if ( v5 )
+    v6 = CEnumPropStg::CEnumPropStg(v5, this);
+  else
+    v6 = 0LL;
+  if ( v6 )
+  {
+    v4 = QISearch(
+           v6,
+           &`CEnumPropStg::QueryInterface'::`2'::qit,
+           &GUID_00000139_0000_0000_c000_000000000046,
+           (void **)ppv);
+    CEnumPropStg::Release(v6);
+  }
+  return v4;
+}

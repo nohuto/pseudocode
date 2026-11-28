@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?SetStackByProperty@CTopViewDescription@@UEAAJAEBU_tagpropertykey@@@Z @ 0x1802956F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??8@YAHAEBU_tagpropertykey@@0@Z @ 0x18000C5A0 (--8@YAHAEBU_tagpropertykey@@0@Z.c)
+ */
+
+__int64 __fastcall CTopViewDescription::SetStackByProperty(CTopViewDescription *this, const struct _tagpropertykey *a2)
+{
+  AcquireSRWLockExclusive((PSRWLOCK)this + 4);
+  *(struct _tagpropertykey *)((char *)this + 1224) = *a2;
+  if ( !(unsigned int)operator==(&a2->fmtid, &PKEY_Null.fmtid) )
+  {
+    *(GUID *)((char *)this + 1252) = a2->fmtid;
+    *((_DWORD *)this + 317) = a2->pid;
+    *(PROPERTYKEY *)((char *)this + 1164) = PKEY_Null;
+  }
+  ReleaseSRWLockExclusive((PSRWLOCK)this + 4);
+  return CTopViewDescription::_WriteBack(this, 1);
+}

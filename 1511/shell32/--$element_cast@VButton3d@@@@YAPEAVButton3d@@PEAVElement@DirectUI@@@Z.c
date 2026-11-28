@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??$element_cast@VButton3d@@@@YAPEAVButton3d@@PEAVElement@DirectUI@@@Z @ 0x180386998
+ * Callers:
+ *     ?SetEvaluatingAsyncState@CSplitButton@@QEAAX_N@Z @ 0x180387648 (-SetEvaluatingAsyncState@CSplitButton@@QEAAX_N@Z.c)
+ * Callees:
+ *     ??$IsSubclassOf@VButton3d@@@@YAHPEAVElement@DirectUI@@@Z @ 0x180386940 (--$IsSubclassOf@VButton3d@@@@YAHPEAVElement@DirectUI@@@Z.c)
+ */
+
+__int64 __fastcall element_cast<Button3d>(__int64 a1)
+{
+  __int64 v1; // rbx
+
+  v1 = 0LL;
+  if ( a1 && (unsigned int)IsSubclassOf<Button3d>(a1) )
+    return a1;
+  return v1;
+}

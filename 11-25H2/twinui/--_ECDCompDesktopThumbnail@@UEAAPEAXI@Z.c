@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??_ECDCompDesktopThumbnail@@UEAAPEAXI@Z @ 0x1801C4E00
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z @ 0x180111180 (--3@YAXPEAXAEBUnothrow_t@std@@@Z.c)
+ *     ??1CDCompDesktopThumbnail@@UEAA@XZ @ 0x1801C4AC0 (--1CDCompDesktopThumbnail@@UEAA@XZ.c)
+ */
+
+CDCompDesktopThumbnail *__fastcall CDCompDesktopThumbnail::`vector deleting destructor'(
+        CDCompDesktopThumbnail *this,
+        char a2)
+{
+  CDCompDesktopThumbnail::~CDCompDesktopThumbnail(this);
+  if ( (a2 & 1) != 0 )
+    operator delete(this, (const struct std::nothrow_t *)0x260);
+  return this;
+}

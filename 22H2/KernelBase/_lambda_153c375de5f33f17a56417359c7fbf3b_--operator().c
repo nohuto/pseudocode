@@ -1,0 +1,142 @@
+/*
+ * XREFs of _lambda_153c375de5f33f17a56417359c7fbf3b_::operator() @ 0x18007F488
+ * Callers:
+ *     ?GetPublisherRootPath@StateSpace@@AEAAJPEAPEAUBucketRootPath@1@@Z @ 0x18007F370 (-GetPublisherRootPath@StateSpace@@AEAAJPEAPEAUBucketRootPath@1@@Z.c)
+ * Callees:
+ *     ?RtlStringCchCatW@@YAJPEAG_KPEBG@Z @ 0x18000CDA0 (-RtlStringCchCatW@@YAJPEAG_KPEBG@Z.c)
+ *     ?RtlStringCchCopyW@@YAJPEAG_KPEBG@Z @ 0x180011030 (-RtlStringCchCopyW@@YAJPEAG_KPEBG@Z.c)
+ *     ?Return_HrMsg@in1diag3@details@wil@@YAXPEAXIPEBDJ1ZZ @ 0x18003C334 (-Return_HrMsg@in1diag3@details@wil@@YAXPEAXIPEBDJ1ZZ.c)
+ *     ?Return_NtStatusMsg@in1diag3@details@wil@@YAJPEAXIPEBDJ1ZZ @ 0x180102480 (-Return_NtStatusMsg@in1diag3@details@wil@@YAJPEAXIPEBDJ1ZZ.c)
+ */
+
+__int64 __fastcall lambda_153c375de5f33f17a56417359c7fbf3b_::operator()(char ***a1)
+{
+  char *v2; // rcx
+  int v3; // eax
+  __int64 v4; // r9
+  __int64 v5; // r10
+  __int64 v6; // rcx
+  char *v7; // rax
+  __int64 v8; // rdx
+  char *v9; // r8
+  __int64 v10; // rcx
+  __int64 v11; // r9
+  signed __int64 v12; // rdx
+  __int16 v13; // ax
+  char *v14; // rax
+  int v15; // eax
+  const char *v17; // [rsp+28h] [rbp-10h]
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+
+  v2 = **a1;
+  if ( v2 )
+  {
+    v3 = RtlStringCchCopyW(v2, (__int64)(*a1[1] + 1), a1[2][1]);
+    if ( v3 < 0 )
+    {
+      return wil::details::in1diag3::Return_NtStatusMsg(
+               retaddr,
+               (void *)0x6DF,
+               (unsigned int)"onecore\\base\\appmodel\\statemanager\\apiset\\lib\\statespace.cpp",
+               (const char *)(unsigned int)v3,
+               (int)"RtlStringCchCopyW",
+               v17);
+    }
+    else
+    {
+      v4 = 0LL;
+      v5 = (__int64)(*a1[1] + 1);
+      if ( (unsigned __int64)*a1[1] > 0x7FFFFFFE )
+        v4 = 3221225485LL;
+      if ( (int)v4 < 0 )
+        goto LABEL_24;
+      v6 = (__int64)(*a1[1] + 1);
+      v7 = **a1;
+      if ( *a1[1] != (char *)-1LL )
+      {
+        do
+        {
+          if ( !*(_WORD *)v7 )
+            break;
+          v7 += 2;
+          --v6;
+        }
+        while ( v6 );
+      }
+      v4 = v6 == 0 ? 0xC000000D : 0;
+      if ( v6 )
+        v8 = v5 - v6;
+      else
+LABEL_24:
+        v8 = 0LL;
+      if ( (int)v4 < 0 )
+        return wil::details::in1diag3::Return_NtStatusMsg(
+                 retaddr,
+                 (void *)0x6E3,
+                 (unsigned int)"onecore\\base\\appmodel\\statemanager\\apiset\\lib\\statespace.cpp",
+                 (const char *)v4,
+                 (int)"RtlStringCchCatW PUBLISHER_SUBDIR",
+                 v17);
+      v9 = &(**a1)[2 * v8];
+      v10 = v5 - v8;
+      if ( v5 != v8 )
+      {
+        v11 = 2147483646LL;
+        v12 = (char *)L"\\Publishers\\" - v9;
+        do
+        {
+          if ( !v11 )
+            break;
+          v13 = *(_WORD *)&v9[v12];
+          if ( !v13 )
+            break;
+          *(_WORD *)v9 = v13;
+          --v11;
+          v9 += 2;
+          --v10;
+        }
+        while ( v10 );
+      }
+      v14 = v9 - 2;
+      if ( v10 )
+        v14 = v9;
+      *(_WORD *)v14 = 0;
+      v4 = v10 == 0 ? 0x80000005 : 0;
+      if ( v10 )
+      {
+        v15 = RtlStringCchCatW((unsigned __int16 *)**a1, (__int64)(*a1[1] + 1), a1[3][5]);
+        if ( v15 < 0 )
+          return wil::details::in1diag3::Return_NtStatusMsg(
+                   retaddr,
+                   (void *)0x6E7,
+                   (unsigned int)"onecore\\base\\appmodel\\statemanager\\apiset\\lib\\statespace.cpp",
+                   (const char *)(unsigned int)v15,
+                   (int)"RtlStringCchCatW publisher",
+                   v17);
+        else
+          return 0LL;
+      }
+      else
+      {
+        return wil::details::in1diag3::Return_NtStatusMsg(
+                 retaddr,
+                 (void *)0x6E3,
+                 (unsigned int)"onecore\\base\\appmodel\\statemanager\\apiset\\lib\\statespace.cpp",
+                 (const char *)v4,
+                 (int)"RtlStringCchCatW PUBLISHER_SUBDIR",
+                 v17);
+      }
+    }
+  }
+  else
+  {
+    wil::details::in1diag3::Return_HrMsg(
+      retaddr,
+      (void *)0x6DB,
+      (__int64)"onecore\\base\\appmodel\\statemanager\\apiset\\lib\\statespace.cpp",
+      (const char *)0x8007000ELL,
+      (__int64)"Allocate",
+      v17);
+    return 2147942414LL;
+  }
+}

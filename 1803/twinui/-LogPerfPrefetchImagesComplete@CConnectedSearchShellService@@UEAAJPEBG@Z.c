@@ -1,0 +1,97 @@
+/*
+ * XREFs of ?LogPerfPrefetchImagesComplete@CConnectedSearchShellService@@UEAAJPEBG@Z @ 0x18013DAE0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     McTemplateU0q @ 0x180014264 (McTemplateU0q.c)
+ *     ?LockShared@SRWLock@Wrappers@WRL@Microsoft@@SA?AVSyncLockShared@Details@234@PEAU_RTL_SRWLOCK@@@Z @ 0x180023760 (-LockShared@SRWLock@Wrappers@WRL@Microsoft@@SA-AVSyncLockShared@Details@234@PEAU_RTL_SRWLOCK@@@Z.c)
+ *     ?LockExclusive@SRWLock@Wrappers@WRL@Microsoft@@SA?AVSyncLockExclusive@Details@234@PEAU_RTL_SRWLOCK@@@Z @ 0x180023C38 (-LockExclusive@SRWLock@Wrappers@WRL@Microsoft@@SA-AVSyncLockExclusive@Details@234@PEAU_RTL_SRWLO.c)
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ @ 0x18003ED6C (-_Free@-$NativeString@V-$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ.c)
+ *     McTemplateU0 @ 0x180041AB0 (McTemplateU0.c)
+ *     ?InternalUnlock@SyncLockExclusive@Details@Wrappers@WRL@Microsoft@@AEAAXXZ @ 0x1800431D4 (-InternalUnlock@SyncLockExclusive@Details@Wrappers@WRL@Microsoft@@AEAAXXZ.c)
+ *     ?InternalUnlock@SyncLockShared@Details@Wrappers@WRL@Microsoft@@AEAAXXZ @ 0x180043600 (-InternalUnlock@SyncLockShared@Details@Wrappers@WRL@Microsoft@@AEAAXXZ.c)
+ *     ?CompareOrdinal@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@QEBAHPEBG_K@Z @ 0x1800B7A30 (-CompareOrdinal@-$NativeString@V-$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@QEBAHPE.c)
+ *     ?GetImpressionGuid@CImpressionData@@QEAAJPEAPEAG@Z @ 0x180156DAC (-GetImpressionGuid@CImpressionData@@QEAAJPEAPEAG@Z.c)
+ *     ?SetPerfContentionComplete@CImpressionData@@QEAAX_K@Z @ 0x1801574CC (-SetPerfContentionComplete@CImpressionData@@QEAAX_K@Z.c)
+ *     ?SetPrefetchImagesPending@CImpressionData@@QEAAX_N@Z @ 0x1801575E4 (-SetPrefetchImagesPending@CImpressionData@@QEAAX_N@Z.c)
+ */
+
+__int64 __fastcall CConnectedSearchShellService::LogPerfPrefetchImagesComplete(
+        CConnectedSearchShellService *this,
+        const WCHAR *a2)
+{
+  int ImpressionGuid; // esi
+  CImpressionData *v5; // rcx
+  RTL_SRWLOCK *v6; // rbx
+  __int64 v7; // rbx
+  CImpressionData *v8; // rcx
+  RTL_SRWLOCK *v10; // [rsp+20h] [rbp-20h] BYREF
+  unsigned __int16 *v11; // [rsp+28h] [rbp-18h] BYREF
+  __int64 v12; // [rsp+30h] [rbp-10h]
+  __int64 v13; // [rsp+38h] [rbp-8h]
+  _FILETIME SystemTimeAsFileTime; // [rsp+70h] [rbp+30h] BYREF
+  _FILETIME v15; // [rsp+80h] [rbp+40h]
+  RTL_SRWLOCK *v16; // [rsp+88h] [rbp+48h] BYREF
+
+  ImpressionGuid = 0;
+  if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
+    McTemplateU0(
+      (__int64)MICROSOFT_TWINUI_PUBLISHER_Context,
+      (__int64)&ConnectedSearch_LogPerfPrefetchImagesCompleteEventEnter);
+  Microsoft::WRL::Wrappers::SRWLock::LockShared(&v10, (RTL_SRWLOCK *)this + 28);
+  if ( *((_QWORD *)this + 29) )
+  {
+    v11 = 0LL;
+    v12 = 0LL;
+    v13 = 0LL;
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v11);
+    v5 = (CImpressionData *)*((_QWORD *)this + 29);
+    v12 = -1LL;
+    v13 = -1LL;
+    ImpressionGuid = CImpressionData::GetImpressionGuid(v5, &v11);
+    if ( ImpressionGuid >= 0
+      && Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CompareOrdinal(
+           (const WCHAR **)&v11,
+           a2,
+           -1) == 2 )
+    {
+      CImpressionData::SetPrefetchImagesPending(*((CImpressionData **)this + 29), 0);
+      GetSystemTimeAsFileTime(&SystemTimeAsFileTime);
+      v6 = (RTL_SRWLOCK *)*((_QWORD *)this + 29);
+      v15 = SystemTimeAsFileTime;
+      Microsoft::WRL::Wrappers::SRWLock::LockExclusive(&v16, v6 + 2);
+      v6[18].Ptr = (PVOID)(*(unsigned __int64 *)&v15 / 0x2710 - 11644473600000LL);
+      Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v16);
+    }
+    else
+    {
+      v7 = *((_QWORD *)this + 29);
+      Microsoft::WRL::Wrappers::SRWLock::LockShared((RTL_SRWLOCK **)&SystemTimeAsFileTime, (RTL_SRWLOCK *)(v7 + 16));
+      LOBYTE(v7) = *(_BYTE *)(v7 + 164);
+      Microsoft::WRL::Wrappers::Details::SyncLockShared::InternalUnlock((RTL_SRWLOCK **)&SystemTimeAsFileTime);
+      if ( (_BYTE)v7 )
+      {
+        GetSystemTimeAsFileTime(&SystemTimeAsFileTime);
+        v8 = (CImpressionData *)*((_QWORD *)this + 29);
+        v15 = SystemTimeAsFileTime;
+        CImpressionData::SetPerfContentionComplete(
+          v8,
+          *(unsigned __int64 *)&SystemTimeAsFileTime / 0x2710 - 11644473600000LL);
+      }
+    }
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v11);
+  }
+  else if ( *((_BYTE *)this + 289) )
+  {
+    GetSystemTimeAsFileTime(&SystemTimeAsFileTime);
+    v15 = SystemTimeAsFileTime;
+    *((_QWORD *)this + 34) = *(unsigned __int64 *)&SystemTimeAsFileTime / 0x2710 - 11644473600000LL;
+  }
+  Microsoft::WRL::Wrappers::Details::SyncLockShared::InternalUnlock(&v10);
+  if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
+    McTemplateU0q(
+      (__int64)MICROSOFT_TWINUI_PUBLISHER_Context,
+      (__int64)&ConnectedSearch_LogPerfPrefetchImagesCompleteEventExit,
+      ImpressionGuid);
+  return (unsigned int)ImpressionGuid;
+}

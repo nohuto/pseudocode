@@ -1,0 +1,14 @@
+/*
+ * XREFs of __dynamic_initializer_for__Windows::Data::Input::RadialControllerActionTriggers::Schema::s_click_metadata___::_1_::dtor$3 @ 0x1800023DD
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall _dynamic_initializer_for__Windows::Data::Input::RadialControllerActionTriggers::Schema::s_click_metadata___::_1_::dtor_3(
+        __int64 a1,
+        __int64 a2)
+{
+  return std::map<std::string,std::string>::~map<std::string,std::string>(a2 + 32);
+}

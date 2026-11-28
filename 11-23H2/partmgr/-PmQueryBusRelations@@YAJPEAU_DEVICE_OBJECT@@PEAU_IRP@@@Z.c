@@ -1,58 +1,58 @@
 /*
- * XREFs of ?PmQueryBusRelations@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C000A390
+ * XREFs of ?PmQueryBusRelations@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C000A3FC
  * Callers:
- *     ?PmPnp@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C001C340 (-PmPnp@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PmPnp@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C001D730 (-PmPnp@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
- *     PmWakeupNotificationWorkItem @ 0x1C000353C (PmWakeupNotificationWorkItem.c)
+ *     PmWakeupNotificationWorkItem @ 0x1C000356C (PmWakeupNotificationWorkItem.c)
  */
 
 __int64 __fastcall PmQueryBusRelations(struct _DEVICE_OBJECT *a1, struct _IRP *a2)
 {
-  char *DeviceExtension; // rdi
+  __int64 v2; // rdi
   unsigned int v4; // ebx
   KIRQL v5; // al
   int v6; // edx
   KIRQL v7; // r14
-  int Status; // r14d
-  unsigned int *Information; // rdi
+  int v8; // r14d
+  unsigned int *v10; // rdi
   unsigned int i; // esi
   _DWORD *v12; // rcx
   __int64 v13; // rax
 
-  DeviceExtension = (char *)a1->DeviceExtension;
+  v2 = *((_QWORD *)a1 + 8);
   v4 = 0;
-  v5 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)DeviceExtension + 14);
-  v6 = *((_DWORD *)DeviceExtension + 128);
+  v5 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v2 + 112));
+  v6 = *(_DWORD *)(v2 + 512);
   v7 = v5;
   if ( (v6 & 2) == 0 )
-    *((_DWORD *)DeviceExtension + 128) = v6 | 0x402;
-  PmWakeupNotificationWorkItem((__int64)DeviceExtension);
-  KeReleaseSpinLock((PKSPIN_LOCK)DeviceExtension + 14, v7);
-  KeWaitForSingleObject(DeviceExtension + 824, Executive, 0, 0, 0LL);
-  IoForwardIrpSynchronously(*((PDEVICE_OBJECT *)DeviceExtension + 2), a2);
-  Status = a2->IoStatus.Status;
-  if ( Status >= 0 )
+    *(_DWORD *)(v2 + 512) = v6 | 0x402;
+  PmWakeupNotificationWorkItem(v2);
+  KeReleaseSpinLock((PKSPIN_LOCK)(v2 + 112), v7);
+  KeWaitForSingleObject((PVOID)(v2 + 824), Executive, 0, 0, 0LL);
+  IoForwardIrpSynchronously(*(PDEVICE_OBJECT *)(v2 + 16), a2);
+  v8 = *((_DWORD *)a2 + 12);
+  if ( v8 >= 0 )
   {
-    Information = (unsigned int *)a2->IoStatus.Information;
-    if ( Information )
+    v10 = (unsigned int *)*((_QWORD *)a2 + 7);
+    if ( v10 )
     {
-      for ( i = 0; i < *Information; ++i )
+      for ( i = 0; i < *v10; ++i )
       {
-        v12 = *(_DWORD **)&Information[2 * i + 2];
+        v12 = *(_DWORD **)&v10[2 * i + 2];
         if ( v12[18] == 70 )
         {
           v13 = v4++;
-          *(_QWORD *)&Information[2 * v13 + 2] = v12;
+          *(_QWORD *)&v10[2 * v13 + 2] = v12;
         }
         else
         {
           ObfDereferenceObject(v12);
         }
       }
-      *Information = v4;
+      *v10 = v4;
     }
   }
-  a2->IoStatus.Status = Status;
+  *((_DWORD *)a2 + 12) = v8;
   IofCompleteRequest(a2, 0);
-  return (unsigned int)Status;
+  return (unsigned int)v8;
 }

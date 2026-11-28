@@ -1,0 +1,55 @@
+/*
+ * XREFs of ?TryMoveForegroundToBadgeWindow@EnterpriseChromeServiceProvider@@UEAAJXZ @ 0x1801E30C0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180023E24 (-_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180025178 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?_ShouldCheckApartments@@YA_NW4ApartmentCheckEnum@@@Z @ 0x180060A78 (-_ShouldCheckApartments@@YA_NW4ApartmentCheckEnum@@@Z.c)
+ *     ?s_GetCurrentApartmentId@CAgileObjectContainer@@KAJPEAK@Z @ 0x180060B58 (-s_GetCurrentApartmentId@CAgileObjectContainer@@KAJPEAK@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x1800B1CC0 (_guard_dispatch_icall_nop.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall EnterpriseChromeServiceProvider::TryMoveForegroundToBadgeWindow(
+        EnterpriseChromeServiceProvider *this)
+{
+  unsigned __int64 v2; // rdi
+  signed int CurrentApartmentId; // ebx
+  int v4; // eax
+  unsigned int v5; // esi
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+  unsigned int v8; // [rsp+50h] [rbp+8h] BYREF
+
+  v2 = ((unsigned __int64)this + 16) & -(__int64)(this != (EnterpriseChromeServiceProvider *)88);
+  if ( !_ShouldCheckApartments(*(_DWORD *)(v2 + 0x2C)) || *(_DWORD *)(v2 + 40) == -3 )
+    goto LABEL_8;
+  CurrentApartmentId = CAgileObjectContainer::s_GetCurrentApartmentId(&v8);
+  if ( CurrentApartmentId >= 0 && v8 != *(_DWORD *)(v2 + 40) )
+    CurrentApartmentId = -2147417842;
+  if ( CurrentApartmentId >= 0 )
+LABEL_8:
+    CurrentApartmentId = !TryEnterCriticalSection((LPCRITICAL_SECTION)v2) ? 0x8001010E : 0;
+  else
+    wil::details::in1diag3::_Log_Hr(
+      retaddr,
+      (void *)0xC8,
+      (__int64)"internal\\onecoreuapshell\\private\\inc\\cowthreadusedetection.h",
+      (const char *)(unsigned int)CurrentApartmentId);
+  if ( *((_BYTE *)this + 98)
+    && (v4 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 9) + 24LL))(*((_QWORD *)this + 9)), v5 = v4, v4 < 0) )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)0x87,
+      (__int64)"shell\\twinui\\enterprisechrome\\lib\\enterprisechromeserviceprovider.cpp",
+      (const char *)(unsigned int)v4);
+  }
+  else
+  {
+    v5 = 0;
+  }
+  if ( CurrentApartmentId >= 0 )
+    LeaveCriticalSection((LPCRITICAL_SECTION)v2);
+  return v5;
+}

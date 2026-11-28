@@ -1,0 +1,152 @@
+/*
+ * XREFs of ?OpenPidlOrderStream@@YAPEAUIStream@@PEBU_ITEMIDLIST_ABSOLUTE@@0PEBDK@Z @ 0x18066C5C0
+ * Callers:
+ *     ?_LoadOrderStream@CQuickLinks@@EEAAJXZ @ 0x18066CD20 (-_LoadOrderStream@CQuickLinks@@EEAAJXZ.c)
+ *     ?_SaveOrderStream@CQuickLinks@@EEAAJXZ @ 0x18066CDC0 (-_SaveOrderStream@CQuickLinks@@EEAAJXZ.c)
+ * Callees:
+ *     SHBindToFolderIDListParentEx @ 0x180011EE0 (SHBindToFolderIDListParentEx.c)
+ *     _ILIsParent @ 0x1800574C0 (_ILIsParent.c)
+ *     ILGetNext @ 0x1800679D0 (ILGetNext.c)
+ *     ?StringCchCatW@@YAJPEAG_KPEBG@Z @ 0x18008D2E4 (-StringCchCatW@@YAJPEAG_KPEBG@Z.c)
+ *     ILClone @ 0x1800A4180 (ILClone.c)
+ *     __security_check_cookie @ 0x1800EEEA0 (__security_check_cookie.c)
+ *     _alloca_probe @ 0x180168B50 (_alloca_probe.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x180168C10 (_guard_xfg_dispatch_icall_nop.c)
+ *     ?DisplayNameOfAsString@@YAJPEAUIShellFolder@@PEFBU_ITEMIDLIST_RELATIVE@@KPEAPEAG@Z @ 0x18025DEBC (-DisplayNameOfAsString@@YAJPEAUIShellFolder@@PEFBU_ITEMIDLIST_RELATIVE@@KPEAPEAG@Z.c)
+ */
+
+struct IStream *__fastcall OpenPidlOrderStream(
+        const struct _ITEMIDLIST_ABSOLUTE *a1,
+        const ITEMIDLIST *a2,
+        const char *a3,
+        DWORD a4)
+{
+  __int64 v6; // rdx
+  WCHAR *v7; // rcx
+  WCHAR v8; // ax
+  WCHAR *v9; // rax
+  const ITEMIDLIST *v10; // rbx
+  LPITEMIDLIST v11; // rax
+  ITEMIDLIST *v12; // rdi
+  unsigned __int64 v13; // rax
+  const ITEMIDLIST *i; // rcx
+  USHORT cb; // si
+  __int64 v16; // rdx
+  WCHAR *v17; // rax
+  __int64 v18; // r8
+  WCHAR *v19; // rcx
+  __int64 v20; // rdx
+  __int64 v21; // rax
+  char *v22; // r8
+  WCHAR v23; // r9
+  WCHAR *v24; // rax
+  LPITEMIDLIST v25; // rax
+  ITEMIDLIST *v26; // rbx
+  LPCITEMIDLIST ppidlLast; // [rsp+30h] [rbp-D0h] BYREF
+  LPITEMIDLIST ppidl; // [rsp+38h] [rbp-C8h] BYREF
+  LPVOID pv; // [rsp+40h] [rbp-C0h] BYREF
+  struct IShellFolder *ppv; // [rsp+48h] [rbp-B8h] BYREF
+  WCHAR pwszDst[256]; // [rsp+50h] [rbp-B0h] BYREF
+  WCHAR pszSubkey[2088]; // [rsp+250h] [rbp+150h] BYREF
+
+  ppidl = 0LL;
+  SHAnsiToUnicode("\\MenuOrder\\Favorites", pwszDst, 256);
+  v6 = 2084LL;
+  v7 = pszSubkey;
+  do
+  {
+    if ( v6 == -2147481562 )
+      break;
+    v8 = *(WCHAR *)((char *)v7 + (char *)L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer" - (char *)pszSubkey);
+    if ( !v8 )
+      break;
+    *v7++ = v8;
+    --v6;
+  }
+  while ( v6 );
+  v9 = v7 - 1;
+  if ( v6 )
+    v9 = v7;
+  *v9 = 0;
+  StringCchCatW(pszSubkey, 2084LL, (char *)pwszDst);
+  if ( SHGetSpecialFolderLocation(0LL, 6, &ppidl) < 0 )
+    return 0LL;
+  v10 = ppidl;
+  if ( !ppidl )
+    return 0LL;
+  v11 = ILClone(a2);
+  v12 = v11;
+  if ( v11 )
+  {
+    v13 = ILIsParent(v10, v11, 0);
+    if ( v13 )
+    {
+      for ( i = (const ITEMIDLIST *)v13; ; i = v26 )
+      {
+        v25 = ILGetNext(i);
+        v26 = v25;
+        if ( !v25 )
+          break;
+        cb = v25->mkid.cb;
+        v25->mkid.cb = 0;
+        if ( SHBindToFolderIDListParentEx(
+               0LL,
+               v12,
+               0LL,
+               &GUID_000214e6_0000_0000_c000_000000000046,
+               (void **)&ppv,
+               &ppidlLast) >= 0 )
+        {
+          if ( (int)DisplayNameOfAsString(ppv, ppidlLast, 0, (unsigned __int16 **)&pv) >= 0 )
+          {
+            v16 = 2084LL;
+            v17 = pszSubkey;
+            do
+            {
+              if ( !*v17 )
+                break;
+              ++v17;
+              --v16;
+            }
+            while ( v16 );
+            v18 = (2084 - v16) & -(__int64)(v16 != 0);
+            if ( v16 )
+            {
+              v19 = &pszSubkey[v18];
+              v20 = 2084 - v18;
+              if ( v18 != 2084 )
+              {
+                v21 = 2147483646LL;
+                v22 = (char *)((char *)L"\\" - (char *)v19);
+                do
+                {
+                  if ( !v21 )
+                    break;
+                  v23 = *(WCHAR *)((char *)v19 + (_QWORD)v22);
+                  if ( !v23 )
+                    break;
+                  *v19 = v23;
+                  --v21;
+                  ++v19;
+                  --v20;
+                }
+                while ( v20 );
+              }
+              v24 = v19 - 1;
+              if ( v20 )
+                v24 = v19;
+              *v24 = 0;
+            }
+            StringCchCatW(pszSubkey, 2084LL, (char *)pv);
+            CoTaskMemFree(pv);
+          }
+          ((void (__fastcall *)(struct IShellFolder *))ppv->lpVtbl->Release)(ppv);
+        }
+        v26->mkid.cb = cb;
+      }
+    }
+    CoTaskMemFree(v12);
+  }
+  CoTaskMemFree(ppidl);
+  return SHOpenRegStream2W(HKEY_CURRENT_USER, pszSubkey, L"Order", a4);
+}

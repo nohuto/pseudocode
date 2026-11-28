@@ -1,0 +1,236 @@
+/*
+ * XREFs of ?_GetNthMostDominantColorFromBits@@YA_NPEAUtagRGBQUAD@@HHHI_N1PEAK@Z @ 0x180418AC0
+ * Callers:
+ *     ?TryGetDominantColorFromHBITMAP@@YA_NPEAUHBITMAP__@@_N1PEAKPEA_N@Z @ 0x180418A48 (-TryGetDominantColorFromHBITMAP@@YA_NPEAUHBITMAP__@@_N1PEAKPEA_N@Z.c)
+ * Callees:
+ *     ??_I@YAXPEAX_K1P6AX0@Z@Z @ 0x18000F94C (--_I@YAXPEAX_K1P6AX0@Z@Z.c)
+ *     DPA_Destroy @ 0x180015210 (DPA_Destroy.c)
+ *     ??_H@YAXPEAX_K1P6APEAX0@Z@Z @ 0x18003EBCC (--_H@YAXPEAX_K1P6APEAX0@Z@Z.c)
+ *     DPA_Grow @ 0x180066B1C (DPA_Grow.c)
+ *     DPA_InsertPtr @ 0x180068BE0 (DPA_InsertPtr.c)
+ *     DPA_CreateEx @ 0x18009A280 (DPA_CreateEx.c)
+ *     __security_check_cookie @ 0x1800A8B90 (__security_check_cookie.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x1800A8E78 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     memcpy_0 @ 0x1800AADBF (memcpy_0.c)
+ *     ?_EnsureCapacity@?$CTSimpleArray@PEAUIGestureClient@@$0PPPPPPPO@V?$CTPolicyCoTaskMem@PEAUIGestureClient@@@@V?$CSimpleArrayStandardCompareHelper@PEAUIGestureClient@@@@V?$CSimpleArrayStandardMergeHelper@PEAUIGestureClient@@@@@@QEAAJ_K0@Z @ 0x180127C9C (-_EnsureCapacity@-$CTSimpleArray@PEAUIGestureClient@@$0PPPPPPPO@V-$CTPolicyCoTaskMem@PEAUIGestur.c)
+ *     ??$SortEx@VCBucketComparator@@@?$CTSimpleArray@PEAUBUCKET@@$0PPPPPPPO@V?$CTPolicyCoTaskMem@PEAUBUCKET@@@@V?$CSimpleArrayStandardCompareHelper@PEAUBUCKET@@@@V?$CSimpleArrayStandardMergeHelper@PEAUBUCKET@@@@@@QEAAJAEBVCBucketComparator@@@Z @ 0x1804184F8 (--$SortEx@VCBucketComparator@@@-$CTSimpleArray@PEAUBUCKET@@$0PPPPPPPO@V-$CTPolicyCoTaskMem@PEAUB.c)
+ *     ??0BUCKET@@QEAA@XZ @ 0x180418740 (--0BUCKET@@QEAA@XZ.c)
+ *     ?Destroy@?$CDPA_Base@UtagRGBQUAD@@V?$CTContainer_PolicyUnOwned@UtagRGBQUAD@@@@@@QEAAHXZ @ 0x1804187F0 (-Destroy@-$CDPA_Base@UtagRGBQUAD@@V-$CTContainer_PolicyUnOwned@UtagRGBQUAD@@@@@@QEAAHXZ.c)
+ */
+
+char __fastcall _GetNthMostDominantColorFromBits(
+        struct tagRGBQUAD *p,
+        unsigned int a2,
+        int a3,
+        int a4,
+        unsigned int a5,
+        bool a6,
+        bool a7,
+        unsigned int *a8)
+{
+  __int64 v9; // rsi
+  char v12; // r12
+  void *v13; // r8
+  int v14; // r13d
+  __int64 v15; // r15
+  __int64 v16; // rdi
+  __int64 v17; // r14
+  HDPA *v18; // rsi
+  __int64 v19; // r12
+  BUCKET *v20; // rax
+  HDPA *v21; // rax
+  HDPA *v22; // r14
+  HDPA v23; // rbx
+  int v24; // r15d
+  int *v25; // rdi
+  void *v26; // r8
+  void *v27; // rcx
+  unsigned __int64 v28; // rcx
+  HDPA **v29; // rdx
+  unsigned __int64 v30; // rax
+  __int64 v31; // rdx
+  _DWORD *v32; // rcx
+  int v33; // r14d
+  int v34; // edi
+  int v35; // esi
+  int v36; // ebx
+  __int64 v37; // r8
+  unsigned __int8 **v38; // r9
+  unsigned __int8 *v39; // rdx
+  unsigned int v40; // esi
+  __int64 v41; // rdi
+  HDPA *v42; // rbx
+  __int64 v44; // [rsp+28h] [rbp-E0h] BYREF
+  LPVOID pv; // [rsp+30h] [rbp-D8h] BYREF
+  unsigned __int64 v46; // [rsp+38h] [rbp-D0h]
+  __int64 v47; // [rsp+40h] [rbp-C8h]
+  __int64 v48; // [rsp+48h] [rbp-C0h]
+  unsigned int *v49; // [rsp+50h] [rbp-B8h]
+  HDPA hdpa[28]; // [rsp+58h] [rbp-B0h] BYREF
+
+  v9 = a2;
+  v49 = a8;
+  v12 = 0;
+  `vector constructor iterator'((char *)hdpa, 8LL, 27LL, (void (__fastcall *)(char *))BUCKET::BUCKET);
+  v14 = 0;
+  if ( a3 > 0 )
+  {
+    v15 = (unsigned int)a3;
+    v16 = 4LL * (a4 - (int)v9);
+    do
+    {
+      if ( (int)v9 > 0 )
+      {
+        v17 = v9;
+        do
+        {
+          if ( p->rgbReserved )
+          {
+            DPA_InsertPtr(hdpa[p->rgbBlue / 0x56u + 3 * (p->rgbGreen / 0x56u + 3 * (p->rgbRed / 0x56u))], 0x7FFFFFFF, p);
+            ++v14;
+          }
+          ++p;
+          --v17;
+        }
+        while ( v17 );
+      }
+      p = (struct tagRGBQUAD *)((char *)p + v16);
+      --v15;
+    }
+    while ( v15 );
+  }
+  pv = 0LL;
+  v46 = 0LL;
+  v47 = 0LL;
+  v48 = 0LL;
+  if ( (int)CTSimpleArray<IGestureClient *,4294967294,CTPolicyCoTaskMem<IGestureClient *>,CSimpleArrayStandardCompareHelper<IGestureClient *>,CSimpleArrayStandardMergeHelper<IGestureClient *>>::_EnsureCapacity(
+              (__int64)&pv,
+              0x1BuLL,
+              v13) < 0 )
+    goto LABEL_45;
+  v18 = hdpa;
+  v19 = 27LL;
+  do
+  {
+    v20 = (BUCKET *)operator new(8uLL, (const struct std::nothrow_t *)&std::nothrow);
+    if ( !v20 )
+      goto LABEL_25;
+    v21 = (HDPA *)BUCKET::BUCKET(v20);
+    v22 = v21;
+    if ( !v21 )
+      goto LABEL_25;
+    v23 = *v21;
+    v24 = 0;
+    v25 = (int *)*v18;
+    if ( *v21 )
+      goto LABEL_16;
+    v23 = DPA_CreateEx(v25[7], *((HANDLE *)v25 + 2));
+    if ( v23 )
+    {
+      v24 = 1;
+LABEL_16:
+      if ( DPA_Grow(v23, v25[6]) )
+      {
+        v27 = (void *)*((_QWORD *)v23 + 1);
+        *(_DWORD *)v23 = *v25;
+        memcpy_0(v27, *((const void **)v25 + 1), 8LL * *v25);
+      }
+      else if ( v24 )
+      {
+        DPA_Destroy(v23);
+      }
+    }
+    v28 = v46;
+    if ( v46 == v48 )
+    {
+      if ( (int)CTSimpleArray<IGestureClient *,4294967294,CTPolicyCoTaskMem<IGestureClient *>,CSimpleArrayStandardCompareHelper<IGestureClient *>,CSimpleArrayStandardMergeHelper<IGestureClient *>>::_EnsureCapacity(
+                  (__int64)&pv,
+                  v46 + 1,
+                  v26) < 0 )
+        goto LABEL_25;
+      v28 = v46;
+    }
+    v46 = v28 + 1;
+    v29 = (HDPA **)((char *)pv + 8 * v28);
+    if ( v29 )
+      *v29 = v22;
+LABEL_25:
+    ++v18;
+    --v19;
+  }
+  while ( v19 );
+  if ( (int)CTSimpleArray<BUCKET *,4294967294,CTPolicyCoTaskMem<BUCKET *>,CSimpleArrayStandardCompareHelper<BUCKET *>,CSimpleArrayStandardMergeHelper<BUCKET *>>::SortEx<CBucketComparator>(
+              (__int64)&pv,
+              (__int64)&v44 + 1) < 0 )
+    goto LABEL_36;
+  v30 = v46;
+  v31 = *((_QWORD *)pv + v46 - 1);
+  if ( !v31 )
+  {
+LABEL_37:
+    v12 = 0;
+    goto LABEL_38;
+  }
+  v32 = *(_DWORD **)v31;
+  v33 = 0;
+  v34 = 0;
+  v35 = 0;
+  if ( *(_QWORD *)v31 )
+    LODWORD(v32) = *v32;
+  v36 = 0;
+  v37 = (int)v32;
+  if ( (int)v32 > 0 )
+  {
+    v33 = (int)v32;
+    v38 = *(unsigned __int8 ***)(*(_QWORD *)v31 + 8LL);
+    do
+    {
+      v39 = *v38++;
+      v35 += v39[2];
+      v36 += v39[1];
+      v34 += *v39;
+      --v37;
+    }
+    while ( v37 );
+  }
+  if ( MulDiv((int)v32, 100, v14) < 7 || v14 < 5 )
+  {
+LABEL_36:
+    v30 = v46;
+    goto LABEL_37;
+  }
+  v12 = 1;
+  *v49 = (unsigned __int8)(v35 / v33) | ((unsigned __int8)(v34 / v33) << 16) | ((unsigned __int8)(v36 / v33) << 8);
+  v30 = v46;
+LABEL_38:
+  v40 = 0;
+  if ( v30 )
+  {
+    v41 = 0LL;
+    do
+    {
+      v42 = (HDPA *)*((_QWORD *)pv + v41);
+      if ( v42 )
+      {
+        CDPA_Base<tagRGBQUAD,CTContainer_PolicyUnOwned<tagRGBQUAD>>::Destroy(*((HDPA **)pv + v41));
+        if ( *v42 )
+          CDPA_Base<tagRGBQUAD,CTContainer_PolicyUnOwned<tagRGBQUAD>>::Destroy(v42);
+        operator delete(v42);
+      }
+      ++v40;
+      *((_QWORD *)pv + v41) = 0LL;
+      v41 = v40;
+    }
+    while ( v40 < v46 );
+  }
+LABEL_45:
+  if ( pv )
+  {
+    CoTaskMemFree(pv);
+    pv = 0LL;
+  }
+  v46 = 0LL;
+  v48 = 0LL;
+  `vector destructor iterator'((char *)hdpa, 8LL, 27LL, (void (__fastcall *)(char *))BUCKET::~BUCKET);
+  return v12;
+}

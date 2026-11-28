@@ -1,18 +1,18 @@
 /*
- * XREFs of ?Read@PM_DRIVE@@UEAAJ_KKPEAE@Z @ 0x1C001DFF0
+ * XREFs of ?Read@PM_DRIVE@@UEAAJ_KKPEAE@Z @ 0x1C001F470
  * Callers:
  *     <none>
  * Callees:
  *     <none>
  */
 
-int __fastcall PM_DRIVE::Read(PM_DRIVE *this, union _LARGE_INTEGER a2, ULONG a3, unsigned __int8 *a4)
+int __fastcall PM_DRIVE::Read(PM_DRIVE *this, LARGE_INTEGER a2, ULONG a3, unsigned __int8 *a4)
 {
   PIRP v7; // rax
   int result; // eax
-  struct _IO_STATUS_BLOCK IoStatusBlock; // [rsp+40h] [rbp-38h] BYREF
+  _IO_STATUS_BLOCK IoStatusBlock; // [rsp+40h] [rbp-38h] BYREF
   struct _KEVENT Object; // [rsp+50h] [rbp-28h] BYREF
-  union _LARGE_INTEGER Timeout; // [rsp+80h] [rbp+8h] BYREF
+  LARGE_INTEGER Timeout; // [rsp+80h] [rbp+8h] BYREF
 
   Timeout = a2;
   memset(&Object, 0, sizeof(Object));
@@ -28,7 +28,7 @@ int __fastcall PM_DRIVE::Read(PM_DRIVE *this, union _LARGE_INTEGER a2, ULONG a3,
          &IoStatusBlock);
   if ( !v7 )
     return -1073741670;
-  v7->Tail.Overlay.CurrentStackLocation[-1].Flags |= 2u;
+  *(_BYTE *)(*((_QWORD *)v7 + 23) - 70LL) |= 2u;
   result = IofCallDriver(*(PDEVICE_OBJECT *)(*((_QWORD *)this + 73) + 8LL), v7);
   if ( result == 259 )
   {

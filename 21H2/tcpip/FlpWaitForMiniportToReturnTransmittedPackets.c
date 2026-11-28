@@ -1,0 +1,12 @@
+/*
+ * XREFs of FlpWaitForMiniportToReturnTransmittedPackets @ 0x1C0233F00
+ * Callers:
+ *     FlpUninitializePacketProviderInterface @ 0x1C01A2F08 (FlpUninitializePacketProviderInterface.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall FlpWaitForMiniportToReturnTransmittedPackets(__int64 a1)
+{
+  ExWaitForRundownProtectionReleaseCacheAware(*(PEX_RUNDOWN_REF_CACHE_AWARE *)(a1 + 80));
+}

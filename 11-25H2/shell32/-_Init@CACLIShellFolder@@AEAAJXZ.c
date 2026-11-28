@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?_Init@CACLIShellFolder@@AEAAJXZ @ 0x18044C260
+ * Callers:
+ *     ?Expand@CACLIShellFolder@@UEAAJPEBG@Z @ 0x18044BCA0 (-Expand@CACLIShellFolder@@UEAAJPEBG@Z.c)
+ *     ?Initialize@CACLIShellFolder@@UEAAJPEBU_ITEMIDLIST_ABSOLUTE@@@Z @ 0x18044BFB0 (-Initialize@CACLIShellFolder@@UEAAJPEBU_ITEMIDLIST_ABSOLUTE@@@Z.c)
+ *     ?Reset@CACLIShellFolder@@UEAAJXZ @ 0x18044C0E0 (-Reset@CACLIShellFolder@@UEAAJXZ.c)
+ * Callees:
+ *     ??2@YAPEAX_K@Z @ 0x18006D5D0 (--2@YAPEAX_K@Z.c)
+ */
+
+__int64 __fastcall CACLIShellFolder::_Init(CACLIShellFolder *this)
+{
+  unsigned int v1; // ebx
+  _DWORD *v3; // rax
+
+  v1 = 0;
+  if ( !*((_QWORD *)this + 78) )
+  {
+    v3 = operator new(0x78uLL);
+    if ( v3 )
+    {
+      v3[2] = 1;
+      *(_QWORD *)v3 = &CShellUrl::`vftable';
+      *((_QWORD *)v3 + 2) = 0LL;
+      *((_QWORD *)v3 + 3) = 0LL;
+      *((_QWORD *)v3 + 4) = 0LL;
+      *((_QWORD *)v3 + 5) = 0LL;
+      *((_QWORD *)v3 + 6) = 0LL;
+      *((_QWORD *)v3 + 9) = 0LL;
+      *((_QWORD *)v3 + 14) = 0LL;
+      *((_QWORD *)this + 78) = v3;
+    }
+    else
+    {
+      *((_QWORD *)this + 78) = 0LL;
+      return (unsigned int)-2147024882;
+    }
+  }
+  return v1;
+}

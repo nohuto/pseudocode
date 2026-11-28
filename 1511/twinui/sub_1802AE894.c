@@ -1,0 +1,38 @@
+/*
+ * XREFs of sub_1802AE894 @ 0x1802AE894
+ * Callers:
+ *     sub_1802AFD10 @ 0x1802AFD10 (sub_1802AFD10.c)
+ * Callees:
+ *     sub_18010D3A4 @ 0x18010D3A4 (sub_18010D3A4.c)
+ *     atexit @ 0x18014AC10 (atexit.c)
+ *     sub_1802AEB68 @ 0x1802AEB68 (sub_1802AEB68.c)
+ *     sub_1802AEEF0 @ 0x1802AEEF0 (sub_1802AEEF0.c)
+ */
+
+_QWORD *__fastcall sub_1802AE894(_QWORD *a1, char a2)
+{
+  _RTL_RUN_ONCE *v4; // [rsp+20h] [rbp-18h] BYREF
+  int v5; // [rsp+28h] [rbp-10h]
+  LPVOID Context; // [rsp+40h] [rbp+8h] BYREF
+  BOOL fPending; // [rsp+48h] [rbp+10h] BYREF
+
+  LOBYTE(fPending) = a2;
+  if ( (dword_1807629B4 & 1) == 0 )
+  {
+    dword_1807629B4 |= 1u;
+    atexit((void (*)(void))sub_180176E20);
+  }
+  InitOnceBeginInitialize(&stru_180760F60, 0, &fPending, &Context);
+  if ( fPending )
+  {
+    v5 = 0;
+    Context = &qword_180760F68;
+    v4 = &stru_180760F60;
+    qword_180760F68 = (__int64)off_1805F17E0;
+    sub_1802AEB68(&v4);
+  }
+  sub_18010D3A4((__int64)a1, *((_QWORD *)Context + 1), (__int64)"SettingsAppHotkey");
+  *a1 = off_18066C970;
+  sub_1802AEEF0(a1);
+  return a1;
+}

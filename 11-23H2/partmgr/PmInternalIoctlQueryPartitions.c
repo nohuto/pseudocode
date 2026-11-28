@@ -1,9 +1,9 @@
 /*
- * XREFs of PmInternalIoctlQueryPartitions @ 0x1C000E568
+ * XREFs of PmInternalIoctlQueryPartitions @ 0x1C000F0D8
  * Callers:
- *     ?PmFilterInternalDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C000E940 (-PmFilterInternalDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PmFilterInternalDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C000F4D0 (-PmFilterInternalDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
- *     PmWakeupNotificationWorkItem @ 0x1C000353C (PmWakeupNotificationWorkItem.c)
+ *     PmWakeupNotificationWorkItem @ 0x1C000356C (PmWakeupNotificationWorkItem.c)
  */
 
 __int64 __fastcall PmInternalIoctlQueryPartitions(__int64 a1, _QWORD *a2)

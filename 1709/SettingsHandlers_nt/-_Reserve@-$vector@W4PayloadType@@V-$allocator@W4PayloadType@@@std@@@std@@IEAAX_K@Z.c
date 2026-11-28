@@ -1,0 +1,37 @@
+/*
+ * XREFs of ?_Reserve@?$vector@W4PayloadType@@V?$allocator@W4PayloadType@@@std@@@std@@IEAAX_K@Z @ 0x1800DA120
+ * Callers:
+ *     ??$_Copy_impl@PEBW4PayloadType@@V?$back_insert_iterator@V?$vector@W4PayloadType@@V?$allocator@W4PayloadType@@@std@@@std@@@std@@@std@@YA?AV?$back_insert_iterator@V?$vector@W4PayloadType@@V?$allocator@W4PayloadType@@@std@@@std@@@0@PEBW4PayloadType@@0V10@U_Nonscalar_ptr_iterator_tag@0@@Z @ 0x1800D27BC (--$_Copy_impl@PEBW4PayloadType@@V-$back_insert_iterator@V-$vector@W4PayloadType@@V-$allocator@W4.c)
+ *     ?push_back@?$vector@HV?$allocator@H@std@@@std@@QEAAXAEBH@Z @ 0x1801DA984 (-push_back@-$vector@HV-$allocator@H@std@@@std@@QEAAXAEBH@Z.c)
+ * Callees:
+ *     ?_Xlength_error@std@@YAXPEBD@Z @ 0x1800153C4 (-_Xlength_error@std@@YAXPEBD@Z.c)
+ *     ?_Reallocate@?$vector@HV?$allocator@H@std@@@std@@IEAAX_K@Z @ 0x1800D9F88 (-_Reallocate@-$vector@HV-$allocator@H@std@@@std@@IEAAX_K@Z.c)
+ */
+
+__int64 __fastcall std::vector<enum PayloadType>::_Reserve(_QWORD *a1)
+{
+  __int64 v2; // rdx
+  __int64 result; // rax
+  __int64 v4; // rdx
+  unsigned __int64 v5; // rdx
+  unsigned __int64 v6; // r9
+  unsigned __int64 v7; // rcx
+
+  v2 = a1[1];
+  result = (a1[2] - v2) >> 2;
+  if ( !result )
+  {
+    v4 = (v2 - *a1) >> 2;
+    if ( v4 == 0x3FFFFFFFFFFFFFFFLL )
+      std::_Xlength_error("vector<T> too long");
+    v5 = v4 + 1;
+    v6 = (__int64)(a1[2] - *a1) >> 2;
+    v7 = 0LL;
+    if ( 0x3FFFFFFFFFFFFFFFLL - (v6 >> 1) >= v6 )
+      v7 = v6 + (v6 >> 1);
+    if ( v7 >= v5 )
+      v5 = v7;
+    return (__int64)std::vector<int>::_Reallocate((__int64)a1, v5);
+  }
+  return result;
+}

@@ -1,0 +1,13 @@
+/*
+ * XREFs of SHELL32_SHGetUserNameW @ 0x180303F00
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+// attributes: thunk
+int __fastcall SHELL32_SHGetUserNameW(unsigned __int16 *a1, unsigned int *a2)
+{
+  return SHGetUserNameW(a1, a2);
+}

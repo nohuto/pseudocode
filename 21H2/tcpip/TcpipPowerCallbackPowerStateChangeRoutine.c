@@ -1,0 +1,40 @@
+/*
+ * XREFs of TcpipPowerCallbackPowerStateChangeRoutine @ 0x1C0096E50
+ * Callers:
+ *     <none>
+ * Callees:
+ *     TcpPowerStateChangeHandler @ 0x1C0096E98 (TcpPowerStateChangeHandler.c)
+ *     IppTimerPowerStateChangeHandler @ 0x1C0096FC4 (IppTimerPowerStateChangeHandler.c)
+ *     McTemplateK0qqqqx_EtwWriteTransfer @ 0x1C00F6080 (McTemplateK0qqqqx_EtwWriteTransfer.c)
+ */
+
+void __fastcall TcpipPowerCallbackPowerStateChangeRoutine(PVOID CallbackContext, PVOID Argument1, PVOID Argument2)
+{
+  unsigned int v3; // ebx
+  int LockArray_high; // r8d
+
+  if ( (_DWORD)Argument1 == 3 )
+  {
+    v3 = (unsigned int)Argument2;
+    if ( (int)Argument2 < 2 && (_DWORD)Argument2 != TcpipPowerLastPowerStateTransition )
+    {
+      TcpipPowerLastPowerStateTransition = (int)Argument2;
+      if ( (byte_1C0207DE3 & 1) != 0 )
+      {
+        LockArray_high = HIDWORD(KeGetPcr()[1].LockArray);
+        if ( dword_1C01FFDA4 == 1 && (byte_1C0207DE3 & 1) != 0 )
+          McTemplateK0qqqqx_EtwWriteTransfer(
+            (unsigned int)&MICROSOFT_TCPIP_PROVIDER_Context,
+            (MEMORY[0xFFFFF78000000008] / 0x2710uLL * (unsigned __int128)0x624DD2F1A9FBE77uLL) >> 64,
+            LockArray_high,
+            0,
+            v3,
+            LockArray_high,
+            MEMORY[0xFFFFF78000000008] / 0x2710uLL / 0x1F4,
+            MEMORY[0xFFFFF78000000008]);
+      }
+      IppTimerPowerStateChangeHandler(v3);
+      TcpPowerStateChangeHandler(v3);
+    }
+  }
+}

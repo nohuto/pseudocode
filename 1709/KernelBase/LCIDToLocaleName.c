@@ -1,0 +1,41 @@
+/*
+ * XREFs of LCIDToLocaleName @ 0x180027A10
+ * Callers:
+ *     <none>
+ * Callees:
+ *     StringCchCopyNW @ 0x180027AA8 (StringCchCopyNW.c)
+ *     NlsValidateLocale @ 0x180038BD0 (NlsValidateLocale.c)
+ *     NlsStrLenW @ 0x18003A464 (NlsStrLenW.c)
+ *     SetLastError_0 @ 0x18003A500 (SetLastError_0.c)
+ */
+
+int __stdcall LCIDToLocaleName(LCID Locale, LPWSTR lpName, int cchName, DWORD dwFlags)
+{
+  size_t v4; // rbx
+  __int64 v6; // rax
+  int v7; // eax
+  const wchar_t *v8; // r10
+  int v9; // edi
+  DWORD v11; // ecx
+  LCID v12; // [rsp+48h] [rbp+20h] BYREF
+
+  v4 = cchName;
+  if ( (dwFlags & 0xF7FFFFFF) == 0
+    && cchName >= 0
+    && (lpName || !cchName)
+    && (v12 = Locale, (v6 = NlsValidateLocale(&v12, dwFlags & 0x8000000)) != 0)
+    && *(_QWORD *)(v6 + 24) )
+  {
+    v7 = NlsStrLenW(*(_QWORD *)(v6 + 24));
+    v9 = v7 + 1;
+    if ( !(_DWORD)v4 || StringCchCopyNW(lpName, v4, v8, v7) >= 0 )
+      return v9;
+    v11 = 122;
+  }
+  else
+  {
+    v11 = 87;
+  }
+  SetLastError_0(v11);
+  return 0;
+}

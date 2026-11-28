@@ -1,10 +1,10 @@
 /*
- * XREFs of ?FindPartition@SC_DISK_LAYOUT@@QEAAKU_GUID@@E@Z @ 0x1C0005E5C
+ * XREFs of ?FindPartition@SC_DISK_LAYOUT@@QEAAKU_GUID@@E@Z @ 0x1C0005EAC
  * Callers:
- *     ?DeleteMetadata@SC_DRIVE@@QEAAJXZ @ 0x1C0004FF0 (-DeleteMetadata@SC_DRIVE@@QEAAJXZ.c)
- *     ?CreateMetadata@SC_DRIVE@@QEAAJPEAGPEAVSC_DRIVE_HEADER@@_KE@Z @ 0x1C0005704 (-CreateMetadata@SC_DRIVE@@QEAAJPEAGPEAVSC_DRIVE_HEADER@@_KE@Z.c)
+ *     ?DeleteMetadata@SC_DRIVE@@QEAAJXZ @ 0x1C0005040 (-DeleteMetadata@SC_DRIVE@@QEAAJXZ.c)
+ *     ?CreateMetadata@SC_DRIVE@@QEAAJPEAGPEAVSC_DRIVE_HEADER@@_KE@Z @ 0x1C0005754 (-CreateMetadata@SC_DRIVE@@QEAAJPEAGPEAVSC_DRIVE_HEADER@@_KE@Z.c)
  * Callees:
- *     ?FindPartitionGpt@SC_DISK_LAYOUT@@QEAAKU_GUID@@@Z @ 0x1C0006768 (-FindPartitionGpt@SC_DISK_LAYOUT@@QEAAKU_GUID@@@Z.c)
+ *     ?FindPartitionGpt@SC_DISK_LAYOUT@@QEAAKU_GUID@@@Z @ 0x1C00067B8 (-FindPartitionGpt@SC_DISK_LAYOUT@@QEAAKU_GUID@@@Z.c)
  */
 
 __int64 __fastcall SC_DISK_LAYOUT::FindPartition(SC_DISK_LAYOUT *this, struct _GUID *a2, char a3)

@@ -1,0 +1,28 @@
+/*
+ * XREFs of sub_180039BE4 @ 0x180039BE4
+ * Callers:
+ *     sub_180039B08 @ 0x180039B08 (sub_180039B08.c)
+ * Callees:
+ *     __security_check_cookie @ 0x18014AB30 (__security_check_cookie.c)
+ */
+
+_DWORD *__fastcall sub_180039BE4(_DWORD *a1, HDC a2, unsigned __int16 a3, __int64 a4)
+{
+  float v8; // xmm1_4
+  float v9; // xmm3_4
+  _GLYPHMETRICS gm; // [rsp+40h] [rbp-148h] BYREF
+  _OUTLINETEXTMETRICW potm; // [rsp+60h] [rbp-128h] BYREF
+
+  *a1 = 0;
+  a1[1] = 0;
+  a1[2] = 0;
+  a1[3] = 0;
+  if ( GetOutlineTextMetricsW(a2, 0xE8u, &potm) && GetGlyphOutlineW(a2, a3, 0, &gm, 0, 0LL, &mat2) )
+  {
+    v8 = (float)(int)gm.gmBlackBoxY * 0.5;
+    v9 = (float)((float)(*(_DWORD *)(a4 + 12) - *(_DWORD *)(a4 + 4)) * 0.5) + (float)*(int *)(a4 + 4);
+    *(_OWORD *)a1 = *(_OWORD *)a4;
+    a1[1] = (int)(float)((float)((float)(v9 - v8) + (float)gm.gmptGlyphOrigin.y) - (float)potm.otmTextMetrics.tmAscent);
+  }
+  return a1;
+}

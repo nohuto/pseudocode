@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?get_IsEnabled@CInternetSharingEnabled@DataModel@SystemSettings@@UEAAJPEAE@Z @ 0x180076000
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?ErrorState@CInternetSharingSingleton@DataModel@SystemSettings@@QEAA?AW4ErrorType@123@XZ @ 0x18006F618 (-ErrorState@CInternetSharingSingleton@DataModel@SystemSettings@@QEAA-AW4ErrorType@123@XZ.c)
+ *     ?IsSharingDisabledByGp@CInternetSharingSingleton@DataModel@SystemSettings@@QEAA_NXZ @ 0x180072128 (-IsSharingDisabledByGp@CInternetSharingSingleton@DataModel@SystemSettings@@QEAA_NXZ.c)
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CInternetSharingEnabled::get_IsEnabled(
+        SystemSettings::DataModel::CInternetSharingEnabled *this,
+        bool *a2)
+{
+  bool v2; // bl
+
+  v2 = 0;
+  if ( !BYTE4(qword_18037104C) && !SystemSettings::DataModel::CInternetSharingSingleton::IsSharingDisabledByGp(this) )
+    v2 = (unsigned int)SystemSettings::DataModel::CInternetSharingSingleton::ErrorState((__int64)&SystemSettings::DataModel::g_InternetSharingSingleton) == 0;
+  *a2 = v2;
+  return 0LL;
+}

@@ -1,14 +1,14 @@
 /*
- * XREFs of ?ReadPartitionTable@SC_MBR@@QEAAJPEAPEAVSC_DISK_LAYOUT@@@Z @ 0x1C0010FCC
+ * XREFs of ?ReadPartitionTable@SC_MBR@@QEAAJPEAPEAVSC_DISK_LAYOUT@@@Z @ 0x1C0011B5C
  * Callers:
- *     ?ReadPartitionTable@SC_DISK@@QEAAJPEAPEAVSC_DISK_LAYOUT@@@Z @ 0x1C0008CC4 (-ReadPartitionTable@SC_DISK@@QEAAJPEAPEAVSC_DISK_LAYOUT@@@Z.c)
- *     ?SetPartition@SC_MBR@@QEAAJKPEAU_SET_PARTITION_INFORMATION_EX@@@Z @ 0x1C0011308 (-SetPartition@SC_MBR@@QEAAJKPEAU_SET_PARTITION_INFORMATION_EX@@@Z.c)
+ *     ?ReadPartitionTable@SC_DISK@@QEAAJPEAPEAVSC_DISK_LAYOUT@@@Z @ 0x1C0008D14 (-ReadPartitionTable@SC_DISK@@QEAAJPEAPEAVSC_DISK_LAYOUT@@@Z.c)
+ *     ?SetPartition@SC_MBR@@QEAAJKPEAU_SET_PARTITION_INFORMATION_EX@@@Z @ 0x1C0011E98 (-SetPartition@SC_MBR@@QEAAJKPEAU_SET_PARTITION_INFORMATION_EX@@@Z.c)
  * Callees:
- *     ?CheckSum@MBR_HEADER@@QEAAKXZ @ 0x1C0006EAC (-CheckSum@MBR_HEADER@@QEAAKXZ.c)
- *     ?ReadSectors@SC_DISK@@QEAAJK_KPEAX@Z @ 0x1C0008F10 (-ReadSectors@SC_DISK@@QEAAJK_KPEAX@Z.c)
- *     memmove @ 0x1C000B740 (memmove.c)
- *     memset @ 0x1C000BA40 (memset.c)
- *     ?Validate@MBR_ENTRY@@QEAAEK_K@Z @ 0x1C00113FC (-Validate@MBR_ENTRY@@QEAAEK_K@Z.c)
+ *     ?CheckSum@MBR_HEADER@@QEAAKXZ @ 0x1C0006EFC (-CheckSum@MBR_HEADER@@QEAAKXZ.c)
+ *     ?ReadSectors@SC_DISK@@QEAAJK_KPEAX@Z @ 0x1C0008F60 (-ReadSectors@SC_DISK@@QEAAJK_KPEAX@Z.c)
+ *     memmove @ 0x1C000C2C0 (memmove.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
+ *     ?Validate@MBR_ENTRY@@QEAAEK_K@Z @ 0x1C0011F8C (-Validate@MBR_ENTRY@@QEAAEK_K@Z.c)
  */
 
 __int64 __fastcall SC_MBR::ReadPartitionTable(SC_DISK **this, struct SC_DISK_LAYOUT **a2)

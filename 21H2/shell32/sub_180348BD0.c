@@ -1,0 +1,75 @@
+/*
+ * XREFs of sub_180348BD0 @ 0x180348BD0
+ * Callers:
+ *     sub_1803486E8 @ 0x1803486E8 (sub_1803486E8.c)
+ * Callees:
+ *     sub_180547514 @ 0x180547514 (sub_180547514.c)
+ */
+
+__int64 __fastcall sub_180348BD0(__int64 a1, __int64 a2)
+{
+  int v2; // eax
+  char v3; // di
+  char v6; // r15
+  char v7; // r14
+  int v8; // ebp
+  int v9; // esi
+  int v10; // ecx
+  int v11; // eax
+  __int64 result; // rax
+
+  v2 = *(_DWORD *)(a1 + 16);
+  v3 = 0;
+  v6 = 0;
+  v7 = 0;
+  v8 = 9750;
+  if ( (v2 & 0x20) != 0 )
+  {
+    v9 = 9754;
+    v6 = 1;
+    v8 = 9752;
+    if ( (v2 & 2) != 0 )
+    {
+      v10 = 4 * (*(_DWORD *)(a1 + 16) & 1) + 9753;
+    }
+    else
+    {
+      if ( (v2 & 0x40) == 0 )
+        sub_180547514(a1);
+      v10 = 9758;
+    }
+  }
+  else
+  {
+    if ( (v2 & 0x10) == 0 )
+    {
+      sub_180547514(a1);
+      v2 = *(_DWORD *)(a1 + 16);
+    }
+    if ( (v2 & 2) != 0 )
+    {
+      v11 = v2 & 1;
+      v3 = 1;
+      v10 = 2 * v11 + 9744;
+      v9 = 2 * v11 + 9745;
+    }
+    else
+    {
+      if ( (v2 & 0x40) == 0 )
+        sub_180547514(a1);
+      v10 = 9748;
+      v7 = 1;
+      v9 = 9749;
+      v8 = 9751;
+    }
+  }
+  *(_DWORD *)(a2 + 8) = v9;
+  result = a2;
+  *(_DWORD *)(a2 + 12) = v8;
+  *(_BYTE *)a2 = v3;
+  *(_BYTE *)(a2 + 1) = v7;
+  *(_BYTE *)(a2 + 2) = v6;
+  *(_DWORD *)(a2 + 4) = v10;
+  *(_DWORD *)(a2 + 16) = 9751;
+  return result;
+}

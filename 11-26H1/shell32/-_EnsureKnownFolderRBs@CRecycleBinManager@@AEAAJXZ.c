@@ -1,0 +1,61 @@
+/*
+ * XREFs of ?_EnsureKnownFolderRBs@CRecycleBinManager@@AEAAJXZ @ 0x1801508B8
+ * Callers:
+ *     ?_InitializeAllBins@CRecycleBinManager@@AEAAJXZ @ 0x18007D410 (-_InitializeAllBins@CRecycleBinManager@@AEAAJXZ.c)
+ * Callees:
+ *     ?_FindRecycleBinByLocation@CRecycleBinManager@@AEAAJPEBGPEAPEAUIRecycleBin@@PEA_J@Z @ 0x18007E820 (-_FindRecycleBinByLocation@CRecycleBinManager@@AEAAJPEBGPEAPEAUIRecycleBin@@PEA_J@Z.c)
+ *     ?_CreateRecycleBin@CRecycleBinManager@@AEAAJW4tagRECYCLEBIN_TYPE@@PEBGPEAPEAUIRecycleBin@@@Z @ 0x1800A0C10 (-_CreateRecycleBin@CRecycleBinManager@@AEAAJW4tagRECYCLEBIN_TYPE@@PEBGPEAPEAUIRecycleBin@@@Z.c)
+ *     __security_check_cookie @ 0x1802AA930 (__security_check_cookie.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x1805DB010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+__int64 __fastcall CRecycleBinManager::_EnsureKnownFolderRBs(CRecycleBinManager *this)
+{
+  HRESULT v2; // edi
+  unsigned int i; // ebx
+  __int64 v4; // r14
+  __int64 *v6; // r9
+  LPVOID pv; // [rsp+30h] [rbp-49h] BYREF
+  void *ppv; // [rsp+38h] [rbp-41h] BYREF
+  unsigned __int16 *v9; // [rsp+40h] [rbp-39h] BYREF
+  struct IKnownFolder *v10; // [rsp+48h] [rbp-31h] BYREF
+  _DWORD v11[4]; // [rsp+50h] [rbp-29h] BYREF
+  _BYTE v12[80]; // [rsp+60h] [rbp-19h] BYREF
+
+  ppv = 0LL;
+  v2 = SHCoCreateInstance(0LL, &CLSID_KnownFolderManager, 0LL, &GUID_8be2d872_86aa_4d47_b776_32cca40c7018, &ppv);
+  if ( v2 >= 0 )
+  {
+    pv = 0LL;
+    v11[0] = 0;
+    v2 = (*(__int64 (__fastcall **)(void *, LPVOID *, _DWORD *))(*(_QWORD *)ppv + 40LL))(ppv, &pv, v11);
+    if ( v2 >= 0 )
+    {
+      for ( i = 0; i < v11[0]; ++i )
+      {
+        v10 = 0LL;
+        v4 = 16LL * i;
+        if ( (*(int (__fastcall **)(void *, char *, struct IKnownFolder **))(*(_QWORD *)ppv + 48LL))(
+               ppv,
+               (char *)pv + v4,
+               &v10) >= 0 )
+        {
+          v9 = 0LL;
+          if ( IsRecycleBinKnownFolder(v10, &v9) )
+          {
+            if ( (int)SHStringFromGUIDW((char *)pv + v4, v12, 39LL) >= 0
+              && (int)CRecycleBinManager::_FindRecycleBinByLocation(this, v9, 0LL, v6) < 0 )
+            {
+              CRecycleBinManager::_CreateRecycleBin((__int64)this, (const struct _GUID *)1, (__int64)v12, 0LL);
+            }
+            CoTaskMemFree(v9);
+          }
+          ((void (__fastcall *)(struct IKnownFolder *))v10->lpVtbl->Release)(v10);
+        }
+      }
+      CoTaskMemFree(pv);
+    }
+    (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);
+  }
+  return (unsigned int)v2;
+}

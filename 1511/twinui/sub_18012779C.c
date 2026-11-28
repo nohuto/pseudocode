@@ -1,0 +1,34 @@
+/*
+ * XREFs of sub_18012779C @ 0x18012779C
+ * Callers:
+ *     sub_180002040 @ 0x180002040 (sub_180002040.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall sub_18012779C(__int64 a1, int a2)
+{
+  __int64 result; // rax
+
+  *(_DWORD *)a1 = a2;
+  *(_QWORD *)(a1 + 8) = 0LL;
+  InitializeSRWLock((PSRWLOCK)(a1 + 16));
+  *(_BYTE *)(a1 + 24) = 0;
+  InitializeSRWLock((PSRWLOCK)(a1 + 32));
+  *(_QWORD *)(a1 + 40) = 0LL;
+  result = a1;
+  *(_DWORD *)(a1 + 48) = 67109376;
+  *(_QWORD *)(a1 + 56) = 0LL;
+  *(_QWORD *)(a1 + 64) = 0LL;
+  *(_QWORD *)(a1 + 72) = 0LL;
+  *(_QWORD *)(a1 + 80) = 0LL;
+  *(_QWORD *)(a1 + 88) = 0LL;
+  *(_QWORD *)(a1 + 96) = 0LL;
+  *(_QWORD *)(a1 + 104) = 0LL;
+  *(_QWORD *)(a1 + 112) = 0LL;
+  *(_QWORD *)(a1 + 120) = 0LL;
+  *(_QWORD *)(a1 + 136) = 0LL;
+  *(_QWORD *)(a1 + 144) = 0LL;
+  *(_QWORD *)(a1 + 152) = 0LL;
+  return result;
+}

@@ -1,28 +1,28 @@
 /*
- * XREFs of ?Read@PM_DISK@@UEAAJ_KKPEAE@Z @ 0x1C0022840
+ * XREFs of ?Read@PM_DISK@@UEAAJ_KKPEAE@Z @ 0x1C0023CF0
  * Callers:
  *     <none>
  * Callees:
  *     <none>
  */
 
-__int64 __fastcall PM_DISK::Read(PDEVICE_OBJECT *this, union _LARGE_INTEGER a2, ULONG a3, unsigned __int8 *a4)
+__int64 __fastcall PM_DISK::Read(PDEVICE_OBJECT *this, LARGE_INTEGER a2, ULONG a3, unsigned __int8 *a4)
 {
   PIRP v5; // rax
-  IRP *v6; // rbx
+  PMDL *v6; // rbx
   unsigned int v7; // edi
-  union _LARGE_INTEGER v9; // [rsp+48h] [rbp+10h] BYREF
+  LARGE_INTEGER v9; // [rsp+48h] [rbp+10h] BYREF
 
   v9 = a2;
   v5 = IoBuildAsynchronousFsdRequest(3u, this[50], a4, a3, &v9, 0LL);
-  v6 = v5;
+  v6 = (PMDL *)v5;
   if ( v5 )
   {
-    v5->Tail.Overlay.CurrentStackLocation[-1].Flags |= 2u;
+    *(_BYTE *)(*((_QWORD *)v5 + 23) - 70LL) |= 2u;
     v7 = IoSynchronousCallDriver(this[50], v5);
-    MmUnlockPages(v6->MdlAddress);
-    IoFreeMdl(v6->MdlAddress);
-    IoFreeIrp(v6);
+    MmUnlockPages(v6[1]);
+    IoFreeMdl(v6[1]);
+    IoFreeIrp((PIRP)v6);
   }
   else
   {

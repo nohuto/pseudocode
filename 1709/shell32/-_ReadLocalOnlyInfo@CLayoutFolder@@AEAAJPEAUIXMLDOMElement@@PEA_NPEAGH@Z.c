@@ -1,0 +1,74 @@
+/*
+ * XREFs of ?_ReadLocalOnlyInfo@CLayoutFolder@@AEAAJPEAUIXMLDOMElement@@PEA_NPEAGH@Z @ 0x180299B74
+ * Callers:
+ *     ?_EnsureChildren@CLayoutFolder@@AEAAJXZ @ 0x180298BC4 (-_EnsureChildren@CLayoutFolder@@AEAAJXZ.c)
+ *     ?_EnsureOwnProperties@CLayoutFolder@@AEAAJXZ @ 0x180298F44 (-_EnsureOwnProperties@CLayoutFolder@@AEAAJXZ.c)
+ * Callees:
+ *     __security_check_cookie @ 0x180103AE0 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180112960 (_guard_dispatch_icall_nop.c)
+ *     ?StringToOS@@YAKPEBG@Z @ 0x1802984A4 (-StringToOS@@YAKPEBG@Z.c)
+ */
+
+__int64 __fastcall CLayoutFolder::_ReadLocalOnlyInfo(
+        CLayoutFolder *this,
+        struct IXMLDOMElement *a2,
+        bool *a3,
+        unsigned __int16 *a4,
+        UINT cchBuf)
+{
+  OLECHAR *v8; // rbx
+  int v9; // r14d
+  OLECHAR *v10; // rbx
+  bool v11; // di
+  OLECHAR *v12; // rbx
+  bool v13; // di
+  DWORD v14; // eax
+  __int64 v16; // [rsp+20h] [rbp-50h] BYREF
+  __int64 v17; // [rsp+28h] [rbp-48h] BYREF
+  VARIANTARG pvarg; // [rsp+30h] [rbp-40h] BYREF
+  VARIANT varIn; // [rsp+48h] [rbp-28h] BYREF
+
+  *a3 = 0;
+  if ( a4 )
+    *a4 = 0;
+  v8 = SysAllocString(L"localonly");
+  v9 = ((__int64 (__fastcall *)(struct IXMLDOMElement *, OLECHAR *, __int64 *))a2->lpVtbl[12].AddRef)(a2, v8, &v17);
+  SysFreeString(v8);
+  if ( !v9 )
+  {
+    v9 = (**(__int64 (__fastcall ***)(__int64, GUID *, __int64 *))v17)(
+           v17,
+           &GUID_2933bf86_7b36_11d2_b20e_00c04f983e60,
+           &v16);
+    if ( v9 >= 0 )
+    {
+      memset(&varIn, 0, sizeof(varIn));
+      v10 = SysAllocString(L"alternatetargetrelative");
+      v11 = (*(unsigned int (__fastcall **)(__int64, OLECHAR *, VARIANT *))(*(_QWORD *)v16 + 352LL))(v16, v10, &varIn) == 0;
+      SysFreeString(v10);
+      if ( v11 )
+      {
+        *a3 = 1;
+        memset(&pvarg, 0, sizeof(pvarg));
+        v12 = SysAllocString(L"LocalOnlyOS");
+        v13 = (*(unsigned int (__fastcall **)(__int64, OLECHAR *, VARIANTARG *))(*(_QWORD *)v16 + 352LL))(
+                v16,
+                v12,
+                &pvarg) == 0;
+        SysFreeString(v12);
+        if ( v13 )
+        {
+          v14 = StringToOS(pvarg.bstrVal);
+          *a3 = IsOS(v14);
+          VariantClear(&pvarg);
+        }
+        if ( a4 )
+          VariantToString(&varIn, a4, cchBuf);
+        VariantClear(&varIn);
+      }
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v16 + 16LL))(v16);
+    }
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v17 + 16LL))(v17);
+  }
+  return (unsigned int)v9;
+}

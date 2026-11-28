@@ -1,0 +1,21 @@
+/*
+ * XREFs of ??1?$vector@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@V?$allocator@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@2@@std@@QEAA@XZ @ 0x18033ABDC
+ * Callers:
+ *     _std::pair_std::vector_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____std::allocator_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short________const__std::vector_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____std::allocator_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short________const__::pair_std::vector_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____std::allocator_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short________const__std::vector_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____std::allocator_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short________const___std::vector_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____std::allocator_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short________const__std::vector_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____std::allocator_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short________const__0__::_1_::dtor$0 @ 0x180338A0B (_std--pair_std--vector_std--basic_string_unsigned_short_std--char_traits_unsigned_short__std--al.c)
+ *     _std::pair_std::vector_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____std::allocator_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short________const__std::vector_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____std::allocator_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short________const__::pair_std::vector_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____std::allocator_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short________const__std::vector_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____std::allocator_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short________const___::_1_::dtor$0 @ 0x18033A488 (_std--pair_std--vector_std--basic_string_unsigned_short_std--char_traits_unsigned_s_ea_18033A488.c)
+ *     ?get_publisherProtectionData@details@PublisherProtection@@YA@XZ @ 0x180341510 (-get_publisherProtectionData@details@PublisherProtection@@YA@XZ.c)
+ *     _PublisherProtection::details::get_publisherProtectionData_::_1_::dtor$4 @ 0x1803419ED (_PublisherProtection--details--get_publisherProtectionData_--_1_--dtor$4.c)
+ *     _PublisherProtection::details::get_publisherProtectionData_::_1_::dtor$7 @ 0x180341A24 (_PublisherProtection--details--get_publisherProtectionData_--_1_--dtor$7.c)
+ *     _PublisherProtection::details::get_publisherProtectionData_::_1_::dtor$14 @ 0x180341A8E (_PublisherProtection--details--get_publisherProtectionData_--_1_--dtor$14.c)
+ *     _PublisherProtection::details::get_publisherProtectionData_::_1_::dtor$18 @ 0x180341AD4 (_PublisherProtection--details--get_publisherProtectionData_--_1_--dtor$18.c)
+ *     _PublisherProtection::details::get_publisherProtectionData_::_1_::dtor$26 @ 0x180341B5D (_PublisherProtection--details--get_publisherProtectionData_--_1_--dtor$26.c)
+ *     _PublisherProtection::details::get_publisherProtectionData_::_1_::dtor$29 @ 0x180341B97 (_PublisherProtection--details--get_publisherProtectionData_--_1_--dtor$29.c)
+ * Callees:
+ *     <none>
+ */
+
+// attributes: thunk
+__int64 __fastcall std::vector<std::wstring>::~vector<std::wstring>(__int64 a1)
+{
+  return std::vector<std::wstring>::_Tidy(a1);
+}

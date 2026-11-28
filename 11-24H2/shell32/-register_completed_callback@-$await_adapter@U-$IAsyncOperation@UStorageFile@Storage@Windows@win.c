@@ -1,0 +1,47 @@
+/*
+ * XREFs of ?register_completed_callback@?$await_adapter@U?$IAsyncOperation@UStorageFile@Storage@Windows@winrt@@@Foundation@Windows@winrt@@$00@impl@winrt@@AEAA_NU?$coroutine_handle@X@experimental@std@@@Z @ 0x18050358C
+ * Callers:
+ *     ??$await_suspend@Upromise_type@?$coroutine_traits@Ufire_and_forget@winrt@@PEBG@experimental@std@@@?$await_adapter@U?$IAsyncOperation@UStorageFile@Storage@Windows@winrt@@@Foundation@Windows@winrt@@$00@impl@winrt@@QEAA_NU?$coroutine_handle@Upromise_type@?$coroutine_traits@Ufire_and_forget@winrt@@PEBG@experimental@std@@@experimental@std@@@Z @ 0x1804FB11C (--$await_suspend@Upromise_type@-$coroutine_traits@Ufire_and_forget@winrt@@PEBG@expe_ea_1804FB11C.c)
+ * Callees:
+ *     ?unconditional_release_ref@?$com_ptr@VCDesktopSpotlightNextContextMenuVerb@@@winrt@@AEAAXXZ @ 0x18003D424 (-unconditional_release_ref@-$com_ptr@VCDesktopSpotlightNextContextMenuVerb@@@winrt@@AEAAXXZ.c)
+ *     ?check_hresult@winrt@@YA?AUhresult@1@U21@AEBUslim_source_location@impl@1@@Z @ 0x180201B98 (-check_hresult@winrt@@YA-AUhresult@1@U21@AEBUslim_source_location@impl@1@@Z.c)
+ *     ??0resume_apartment_context@impl@winrt@@QEAA@XZ @ 0x1804724CC (--0resume_apartment_context@impl@winrt@@QEAA@XZ.c)
+ *     ??1?$disconnect_aware_handler@$00U?$await_adapter@U?$IAsyncOperation@_N@Foundation@Windows@winrt@@$00@impl@winrt@@@impl@winrt@@QEAA@XZ @ 0x18047254C (--1-$disconnect_aware_handler@$00U-$await_adapter@U-$IAsyncOperation@_N@Foundation@Windows@winrt.c)
+ *     ??$make_delegate@U?$AsyncOperationCompletedHandler@UStorageFile@Storage@Windows@winrt@@@Foundation@Windows@winrt@@U?$disconnect_aware_handler@$00U?$await_adapter@U?$IAsyncOperation@UStorageFile@Storage@Windows@winrt@@@Foundation@Windows@winrt@@$00@impl@winrt@@@impl@4@@impl@winrt@@YA?AU?$AsyncOperationCompletedHandler@UStorageFile@Storage@Windows@winrt@@@Foundation@Windows@1@$$QEAU?$disconnect_aware_handler@$00U?$await_adapter@U?$IAsyncOperation@UStorageFile@Storage@Windows@winrt@@@Foundation@Windows@winrt@@$00@impl@winrt@@@01@@Z @ 0x1804FB71C (--$make_delegate@U-$AsyncOperationCompletedHandler@UStorageFile@Storage@Windows@winrt@@@Foundati.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x1805F7010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+char __fastcall winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::StorageFile>,1>::register_completed_callback(
+        __int64 a1,
+        void *a2)
+{
+  __int64 *v4; // rdi
+  __int64 v5; // rcx
+  int v6; // eax
+  char v7; // bl
+  __int64 v9; // [rsp+20h] [rbp-50h] BYREF
+  LPVOID *v10; // [rsp+28h] [rbp-48h] BYREF
+  LPVOID v11[4]; // [rsp+30h] [rbp-40h] BYREF
+  int v12; // [rsp+50h] [rbp-20h] BYREF
+  __int128 v13; // [rsp+58h] [rbp-18h]
+
+  v4 = *(__int64 **)(a1 + 8);
+  winrt::impl::resume_apartment_context::resume_apartment_context(v11);
+  v11[2] = (LPVOID)a1;
+  v11[3] = a2;
+  v10 = v11;
+  winrt::impl::make_delegate<winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::Windows::Storage::StorageFile>,winrt::impl::disconnect_aware_handler<1,winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Storage::StorageFile>,1>>>(
+    &v9,
+    (__int64 *)v11);
+  winrt::impl::disconnect_aware_handler<1,winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<bool>,1>>::~disconnect_aware_handler<1,winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<bool>,1>>((__int64 *)v11);
+  v5 = *v4;
+  v12 = 0;
+  v13 = 0LL;
+  v6 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v5 + 48LL))(v5, v9);
+  winrt::check_hresult((int *)&v10, v6, (__int64)&v12);
+  if ( v9 )
+    winrt::com_ptr<CDesktopSpotlightNextContextMenuVerb>::unconditional_release_ref(&v9);
+  v7 = *(_BYTE *)(a1 + 24);
+  *(_BYTE *)(a1 + 24) = 0;
+  return v7;
+}

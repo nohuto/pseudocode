@@ -1,0 +1,19 @@
+/*
+ * XREFs of SHCreateMemoryStream @ 0x18014E334
+ * Callers:
+ *     ?_LoadResponseIntoStream@CConnectedSearchTransport@@AEAAJPEAXPEAPEAUIStream@@@Z @ 0x18014D848 (-_LoadResponseIntoStream@CConnectedSearchTransport@@AEAAJPEAXPEAPEAUIStream@@@Z.c)
+ *     ?GetStreamOfWICBitmapSourceWithOptions@@YAJPEAUIWICImagingFactory@@PEAUIWICBitmapSource@@AEBU_GUID@@U3@W4EncodingOptions@@PEAPEAUIStream@@@Z @ 0x1802179D0 (-GetStreamOfWICBitmapSourceWithOptions@@YAJPEAUIWICImagingFactory@@PEAUIWICBitmapSource@@AEBU_GU.c)
+ *     ?Mtc_GetAppLogoImageStream@@YAJPEBG0KPEAPEAUIStream@@@Z @ 0x1803AAC0C (-Mtc_GetAppLogoImageStream@@YAJPEBG0KPEAPEAUIStream@@@Z.c)
+ *     ?Invoke@CScreenshotStreamedFileDataRequestedHandler@@UEAAJPEAUIOutputStream@Streams@Storage@Windows@@@Z @ 0x1803E8FE0 (-Invoke@CScreenshotStreamedFileDataRequestedHandler@@UEAAJPEAUIOutputStream@Streams@Storage@Wind.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall SHCreateMemoryStream(const BYTE *a1, UINT a2, IStream **a3)
+{
+  IStream *v4; // rax
+
+  v4 = SHCreateMemStream(a1, a2);
+  *a3 = v4;
+  return v4 == 0LL ? 0x8007000E : 0;
+}

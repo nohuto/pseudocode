@@ -1,0 +1,34 @@
+/*
+ * XREFs of DSA_Destroy @ 0x180012020
+ * Callers:
+ *     DSA_Clone @ 0x180011E80 (DSA_Clone.c)
+ *     ?Destroy@?$CDSA_Base@W4ZBID@@@@QEAAHXZ @ 0x180030EF8 (-Destroy@-$CDSA_Base@W4ZBID@@@@QEAAHXZ.c)
+ *     ??1CBandIDArray@@EEAA@XZ @ 0x18009A988 (--1CBandIDArray@@EEAA@XZ.c)
+ *     ?ClearAdapterInfo@@YAXPEAV?$CDSA@U_AdapterInfo@@@@_N@Z @ 0x180381730 (-ClearAdapterInfo@@YAXPEAV-$CDSA@U_AdapterInfo@@@@_N@Z.c)
+ *     DSA_DestroyCallback @ 0x180382EE0 (DSA_DestroyCallback.c)
+ * Callees:
+ *     ?ResultFromKnownLastError@@YAJXZ @ 0x180012698 (-ResultFromKnownLastError@@YAJXZ.c)
+ */
+
+BOOL __stdcall DSA_Destroy(HDSA hdsa)
+{
+  int Error; // ebx
+  void *v3; // rsi
+  HANDLE ProcessHeap; // rax
+  HANDLE v5; // rax
+
+  Error = 0;
+  if ( !hdsa )
+    return 1;
+  v3 = (void *)*((_QWORD *)hdsa + 1);
+  if ( v3 )
+  {
+    ProcessHeap = GetProcessHeap();
+    if ( !HeapFree(ProcessHeap, 0, v3) && (int)ResultFromKnownLastError() < 0 )
+      return 0;
+  }
+  v5 = GetProcessHeap();
+  if ( !HeapFree(v5, 0, hdsa) )
+    Error = ResultFromKnownLastError();
+  return Error >= 0;
+}

@@ -1,0 +1,78 @@
+/*
+ * XREFs of ??$MakeAndInitialize@VCReplaceAppointmentOperation@@UIReplaceAppointmentOperation@AppointmentsProvider@Appointments@ApplicationModel@Windows@@AEAV?$CMemString@UCMemString_PolicyCoTaskMem@@@@PEAUIAppointment@456@AEAUDateTime@Foundation@6@AEAV7@PEAVCAppointmentHostedWindowActivationInfo@@@Details@WRL@Microsoft@@YAJPEAPEAUIReplaceAppointmentOperation@AppointmentsProvider@Appointments@ApplicationModel@Windows@@AEAV?$CMemString@UCMemString_PolicyCoTaskMem@@@@$$QEAPEAUIAppointment@567@AEAUDateTime@Foundation@7@1$$QEAPEAVCAppointmentHostedWindowActivationInfo@@@Z @ 0x1801402D4
+ * Callers:
+ *     ??R_lambda_a1e75da4ef2c3c065ffeb9f08cddd285_@@QEAAJAEAVCHSTRINGResult@Internal@Windows@@@Z @ 0x180142ABC (--R_lambda_a1e75da4ef2c3c065ffeb9f08cddd285_@@QEAAJAEAVCHSTRINGResult@Internal@Windows@@@Z.c)
+ * Callees:
+ *     InlineIsEqualGUID @ 0x18002F090 (InlineIsEqualGUID.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x1800B7028 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x1800CB930 (_guard_dispatch_icall_nop.c)
+ *     ??0CReplaceAppointmentOperation@@QEAA@XZ @ 0x1801420DC (--0CReplaceAppointmentOperation@@QEAA@XZ.c)
+ *     ?Attach@?$ComPtr@VCReplaceAppointmentOperation@@@WRL@Microsoft@@QEAAXPEAVCReplaceAppointmentOperation@@@Z @ 0x180143CC4 (-Attach@-$ComPtr@VCReplaceAppointmentOperation@@@WRL@Microsoft@@QEAAXPEAVCReplaceAppointmentOper.c)
+ *     ?CanCastTo@?$ImplementsHelper@U?$RuntimeClassFlags@$02@WRL@Microsoft@@$00UIWeakReferenceSource@@VFtmBase@23@@Details@WRL@Microsoft@@IEAAJAEBU_GUID@@PEAPEAXPEA_N@Z @ 0x180143D30 (-CanCastTo@-$ImplementsHelper@U-$RuntimeClassFlags@$02@WRL@Microsoft@@$00UIWeakRefe_ea_180143D30.c)
+ *     ?Release@?$RuntimeClassImpl@U?$RuntimeClassFlags@$00@WRL@Microsoft@@$00$00$0A@UIReplaceAppointmentOperation@AppointmentsProvider@Appointments@ApplicationModel@Windows@@VFtmBase@23@@Details@WRL@Microsoft@@UEAAKXZ @ 0x180147B50 (-Release@-$RuntimeClassImpl@U-$RuntimeClassFlags@$00@WRL@Microsoft@@$00$00$0A@UIRep_ea_180147B50.c)
+ *     ?RuntimeClassInitialize@CReplaceAppointmentOperation@@QEAAJPEBGPEAUIAppointment@Appointments@ApplicationModel@Windows@@UDateTime@Foundation@5@0PEAVCAppointmentHostedWindowActivationInfo@@@Z @ 0x1801486B4 (-RuntimeClassInitialize@CReplaceAppointmentOperation@@QEAAJPEBGPEAUIAppointment@App_ea_1801486B4.c)
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CReplaceAppointmentOperation,Windows::ApplicationModel::Appointments::AppointmentsProvider::IReplaceAppointmentOperation,CMemString<CMemString_PolicyCoTaskMem> &,Windows::ApplicationModel::Appointments::IAppointment *,Windows::Foundation::DateTime &,CMemString<CMemString_PolicyCoTaskMem> &,CAppointmentHostedWindowActivationInfo *>(
+        _QWORD *a1,
+        _QWORD *a2,
+        _QWORD *a3,
+        __int64 *a4,
+        _QWORD *a5,
+        _QWORD *a6)
+{
+  CReplaceAppointmentOperation *v10; // rax
+  int CanCastTo; // edi
+  CReplaceAppointmentOperation *v12; // rax
+  __int64 v13; // r9
+  __int64 v14; // rbx
+  const GUID *v15; // rcx
+  const GUID *v16; // rcx
+  const GUID *v17; // r9
+  __int64 v18; // rdx
+  __int64 v20; // [rsp+40h] [rbp+8h] BYREF
+
+  *a1 = 0LL;
+  v10 = (CReplaceAppointmentOperation *)operator new(0x70uLL, (const struct std::nothrow_t *)&std::nothrow);
+  if ( !v10 )
+    return (unsigned int)-2147024882;
+  v12 = CReplaceAppointmentOperation::CReplaceAppointmentOperation(v10);
+  v20 = 0LL;
+  Microsoft::WRL::ComPtr<CReplaceAppointmentOperation>::Attach(&v20, v12);
+  v13 = *a4;
+  v14 = v20;
+  CanCastTo = CReplaceAppointmentOperation::RuntimeClassInitialize(v20, *a2, *a3, v13, *a5, *a6);
+  if ( CanCastTo >= 0 )
+  {
+    *a1 = 0LL;
+    if ( InlineIsEqualGUID(&GUID_f4903d9b_9e61_4de2_a732_2687c07d1de8, &GUID_00000000_0000_0000_c000_000000000046)
+      || InlineIsEqualGUID(v15, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
+    {
+      *a1 = v14;
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 8LL))(v14);
+      CanCastTo = 0;
+    }
+    else
+    {
+      if ( InlineIsEqualGUID(v16, v17) )
+      {
+        *a1 = v14;
+        CanCastTo = 0;
+      }
+      else
+      {
+        CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IWeakReferenceSource,Microsoft::WRL::FtmBase>::CanCastTo(
+                      v14 + 8,
+                      v18,
+                      a1);
+        if ( CanCastTo < 0 )
+          goto LABEL_11;
+      }
+      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a1 + 8LL))(*a1);
+    }
+  }
+LABEL_11:
+  if ( v14 )
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::ApplicationModel::Appointments::AppointmentsProvider::IReplaceAppointmentOperation,Microsoft::WRL::FtmBase>::Release(v14);
+  return (unsigned int)CanCastTo;
+}

@@ -1,0 +1,89 @@
+/*
+ * XREFs of ?TryAddUIData@CAutoplayUIManager@@QEAAJPEBGPEAVCAutoplayDialog@@_NPEA_N@Z @ 0x1800A7C18
+ * Callers:
+ *     ?_TryShowUI@CAutoplayDialog@@EEAAJXZ @ 0x1800A7B00 (-_TryShowUI@CAutoplayDialog@@EEAAJXZ.c)
+ * Callees:
+ *     DPA_InsertPtr @ 0x1800B56B0 (DPA_InsertPtr.c)
+ *     ?_EnsureDPA@CAutoplayUIManager@@AEAAJXZ @ 0x1800F94B4 (-_EnsureDPA@CAutoplayUIManager@@AEAAJXZ.c)
+ *     ?Release@CAutoPlayHandlerChooser@@QEAAKXZ @ 0x180103CEC (-Release@CAutoPlayHandlerChooser@@QEAAKXZ.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x180105F74 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     ?Initialize@CAutoplayUIData@@QEAAJPEBG_N@Z @ 0x18016A4DC (-Initialize@CAutoplayUIData@@QEAAJPEBG_N@Z.c)
+ *     ?Release@CAutoplayUIData@@QEAAKXZ @ 0x18016A60C (-Release@CAutoplayUIData@@QEAAKXZ.c)
+ *     ?_GetUIData@CAutoplayUIManager@@AEAAJPEBGPEAPEAVCAutoplayUIData@@@Z @ 0x18016A78C (-_GetUIData@CAutoplayUIManager@@AEAAJPEBGPEAPEAVCAutoplayUIData@@@Z.c)
+ */
+
+__int64 __fastcall CAutoplayUIManager::TryAddUIData(
+        CAutoplayUIManager *this,
+        const unsigned __int16 *a2,
+        struct CAutoplayDialog *a3,
+        bool a4,
+        bool *a5)
+{
+  bool *v5; // r14
+  CAutoplayUIManager *v9; // rcx
+  CAutoplayUIManager *v10; // rcx
+  int v11; // ebx
+  CAutoplayUIData *v12; // rcx
+  void *v13; // rdi
+  CAutoPlayHandlerChooser *v14; // rcx
+  struct CAutoplayUIData *v16; // [rsp+50h] [rbp+8h] BYREF
+
+  v16 = this;
+  v5 = a5;
+  *a5 = 0;
+  EnterCriticalSection(&CriticalSection);
+  v11 = CAutoplayUIManager::_EnsureDPA(v9);
+  if ( v11 >= 0 )
+  {
+    v16 = 0LL;
+    if ( CAutoplayUIManager::_GetUIData(v10, a2, &v16) >= 0 )
+    {
+      v12 = v16;
+      if ( v16 )
+      {
+        v11 = -2147024713;
+LABEL_18:
+        CAutoplayUIData::Release(v12);
+        goto LABEL_19;
+      }
+    }
+    v11 = 0;
+    if ( (!hdpa || *(int *)hdpa < 3) && !g_AutoplayUIManager )
+    {
+      v11 = -2147024882;
+      v13 = operator new(0x260uLL, (const struct std::nothrow_t *)&std::nothrow);
+      if ( v13 )
+      {
+        *((_DWORD *)v13 + 140) = 1;
+        *(_QWORD *)v13 = &CAutoplayUIData::`vftable';
+        *((_BYTE *)v13 + 564) = 0;
+        *((_QWORD *)v13 + 71) = 0LL;
+        v11 = CAutoplayUIData::Initialize((CAutoplayUIData *)v13, a2, a4);
+        if ( v11 >= 0 )
+        {
+          if ( a3 )
+            _InterlockedIncrement((volatile signed __int32 *)a3 + 42);
+          v14 = (CAutoPlayHandlerChooser *)*((_QWORD *)v13 + 71);
+          if ( v14 )
+            CAutoPlayHandlerChooser::Release(v14);
+          *((_QWORD *)v13 + 71) = a3;
+          if ( DPA_InsertPtr(hdpa, 0x7FFFFFFF, v13) == -1 )
+          {
+            v11 = -2147024882;
+          }
+          else
+          {
+            v11 = 0;
+            _InterlockedIncrement((volatile signed __int32 *)v13 + 140);
+            *v5 = 1;
+          }
+        }
+        v12 = (CAutoplayUIData *)v13;
+        goto LABEL_18;
+      }
+    }
+  }
+LABEL_19:
+  LeaveCriticalSection(&CriticalSection);
+  return (unsigned int)v11;
+}

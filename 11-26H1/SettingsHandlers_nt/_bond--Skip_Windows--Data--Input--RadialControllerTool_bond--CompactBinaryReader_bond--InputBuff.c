@@ -1,0 +1,14 @@
+/*
+ * XREFs of _bond::Skip_Windows::Data::Input::RadialControllerTool_bond::CompactBinaryReader_bond::InputBuffer____::_1_::dtor$0 @ 0x180287D4B
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall bond::Skip_Windows::Data::Input::RadialControllerTool_bond::CompactBinaryReader_bond::InputBuffer____::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2)
+{
+  bond::bonded<Windows::Data::BlueLightReduction::ScheduleTime,bond::CompactBinaryReader<bond::InputBuffer> &>::~bonded<Windows::Data::BlueLightReduction::ScheduleTime,bond::CompactBinaryReader<bond::InputBuffer> &>(a2 + 32);
+}

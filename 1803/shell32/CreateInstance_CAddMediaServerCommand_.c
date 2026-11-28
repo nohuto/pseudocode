@@ -1,0 +1,49 @@
+/*
+ * XREFs of CreateInstance_CAddMediaServerCommand_ @ 0x1801E5094
+ * Callers:
+ *     CAddMediaServerCommand_CreateInstance @ 0x1801EFCD0 (CAddMediaServerCommand_CreateInstance.c)
+ * Callees:
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x1800DF5F0 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x1800ECC70 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CreateInstance_CAddMediaServerCommand_(__int64 a1, _QWORD *a2)
+{
+  char *v4; // rax
+  char *v5; // rbx
+  unsigned int v6; // edi
+
+  *a2 = 0LL;
+  v4 = (char *)operator new((DirectUI *)0x50, (const struct std::nothrow_t *)&std::nothrow);
+  v5 = v4;
+  if ( v4 )
+  {
+    *((_QWORD *)v4 + 1) = 0LL;
+    *((_DWORD *)v4 + 6) = 0;
+    *(_QWORD *)v4 = &CColumnListCommand<CAddColumnCommand>::`vftable'{for `CObjectWithSite'};
+    *((_QWORD *)v4 + 2) = &CComExplorerCommandBase::`vftable'{for `IExplorerCommand2'};
+    *((_DWORD *)v4 + 17) = 0;
+    *((_DWORD *)v4 + 18) = 0;
+    *((_DWORD *)v4 + 19) = 0;
+    *((_QWORD *)v4 + 7) = L"imageres.dll";
+    *(_QWORD *)v4 = &CColumnListCommand<CAddColumnCommand>::`vftable'{for `CObjectWithSite'};
+    *((_QWORD *)v4 + 2) = &CAddMediaServerCommand::`vftable'{for `IExplorerCommand2'};
+    *(GUID *)(v4 + 28) = CLSID_AddMediaServerCommand;
+    *((_DWORD *)v4 + 11) = 37600;
+    *((_DWORD *)v4 + 12) = 37601;
+    *((_DWORD *)v4 + 16) = 5377;
+  }
+  else
+  {
+    v5 = 0LL;
+  }
+  if ( v5 )
+    (*(void (__fastcall **)(char *))(*(_QWORD *)v5 + 8LL))(v5);
+  v6 = v5 == 0LL ? 0x8007000E : 0;
+  if ( v5 )
+  {
+    v6 = (**(__int64 (__fastcall ***)(char *, __int64, _QWORD *))v5)(v5, a1, a2);
+    (*(void (__fastcall **)(char *))(*(_QWORD *)v5 + 16LL))(v5);
+  }
+  return v6;
+}

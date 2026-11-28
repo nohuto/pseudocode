@@ -1,0 +1,45 @@
+/*
+ * XREFs of ?_CreateWindow@CScreenshotVisualization@@CAJPEBUCRect@Geometry@@PEAPEAUHWND__@@@Z @ 0x18056F458
+ * Callers:
+ *     ?Show@CScreenshotVisualization@@SAJPEBUCRect@Geometry@@@Z @ 0x18056F254 (-Show@CScreenshotVisualization@@SAJPEBUCRect@Geometry@@@Z.c)
+ * Callees:
+ *     ?ResultFromKnownLastError@@YAJXZ @ 0x180051058 (-ResultFromKnownLastError@@YAJXZ.c)
+ *     memset_0 @ 0x18014A246 (memset_0.c)
+ */
+
+__int64 __fastcall CScreenshotVisualization::_CreateWindow(const struct Geometry::CRect *a1, HWND *a2)
+{
+  HWND WindowInBand; // rdi
+  signed int Error; // ebx
+  WNDCLASSW WndClass; // [rsp+70h] [rbp-58h] BYREF
+
+  *a2 = 0LL;
+  memset_0(&WndClass, 0, sizeof(WndClass));
+  WndClass.style = 512;
+  WndClass.lpfnWndProc = (WNDPROC)CScreenshotVisualization::s_OverlayProc;
+  WndClass.hInstance = (HINSTANCE)&_ImageBase;
+  WndClass.hCursor = LoadCursorW(0LL, (LPCWSTR)0x7F00);
+  WndClass.lpszClassName = L"Shell_ScreenshotOverlay";
+  RegisterClassW(&WndClass);
+  WindowInBand = (HWND)CreateWindowInBand(
+                         134742016LL,
+                         L"Shell_ScreenshotOverlay",
+                         0LL,
+                         0x80000000LL,
+                         *(_DWORD *)a1,
+                         *((_DWORD *)a1 + 1));
+  if ( WindowInBand )
+  {
+    Error = 0;
+  }
+  else
+  {
+    Error = ResultFromKnownLastError();
+    if ( Error < 0 )
+      return (unsigned int)Error;
+  }
+  if ( !SetLayeredWindowAttributes(WindowInBand, 0, 0xB2u, 2u) )
+    ResultFromKnownLastError();
+  *a2 = WindowInBand;
+  return (unsigned int)Error;
+}

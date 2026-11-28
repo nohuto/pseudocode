@@ -1,0 +1,12 @@
+/*
+ * XREFs of _ModalExperienceDialog::RefreshModalState_::_1_::dtor$1 @ 0x1803B9FC6
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall ModalExperienceDialog::RefreshModalState_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  return lambda_93dca31ea19bab29293211be26f69c10_::__lambda_93dca31ea19bab29293211be26f69c10_(a2 + 48);
+}

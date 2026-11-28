@@ -1,18 +1,18 @@
 /*
- * XREFs of ?PmGivePartition@@YAXPEAU_DEVICE_EXTENSION@@PEAU_PARTITION_EXTENSION@@@Z @ 0x1C0009B70
+ * XREFs of ?PmGivePartition@@YAXPEAU_DEVICE_EXTENSION@@PEAU_PARTITION_EXTENSION@@@Z @ 0x1C0009BDC
  * Callers:
- *     ?PmNotificationWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z @ 0x1C0001F80 (-PmNotificationWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z.c)
+ *     ?PmNotificationWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z @ 0x1C0001FB0 (-PmNotificationWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z.c)
  * Callees:
- *     PmDecrementPendingPartitionsCount @ 0x1C000253C (PmDecrementPendingPartitionsCount.c)
- *     PartitionLength @ 0x1C0002B2C (PartitionLength.c)
- *     memset @ 0x1C000BA40 (memset.c)
+ *     PmDecrementPendingPartitionsCount @ 0x1C000256C (PmDecrementPendingPartitionsCount.c)
+ *     PartitionLength @ 0x1C0002B5C (PartitionLength.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
  */
 
 void __fastcall PmGivePartition(struct _DEVICE_EXTENSION *a1, struct _PARTITION_EXTENSION *a2)
 {
   unsigned int v4; // edi
   char v5; // r13
-  char *DeviceExtension; // r12
+  __int64 v6; // r12
   volatile signed __int32 **v7; // r12
   volatile signed __int32 *v8; // r15
   KSPIN_LOCK *v9; // rbx
@@ -27,15 +27,15 @@ void __fastcall PmGivePartition(struct _DEVICE_EXTENSION *a1, struct _PARTITION_
   KIRQL v18; // r9
   __int64 v19; // rax
   __int64 v20; // rbx
-  struct _DEVICE_OBJECT *v21; // rcx
+  _DEVICE_OBJECT *v21; // rcx
   __int64 v22; // rax
   int v23; // eax
   KIRQL v24; // al
-  IRP *v25; // rcx
+  _IRP *v25; // rcx
   __int64 v26; // rax
-  IRP *v27; // rbx
-  struct _DEVICE_OBJECT *v28; // rcx
-  struct _IO_STACK_LOCATION *CurrentStackLocation; // rax
+  __int64 v27; // rbx
+  _DEVICE_OBJECT *v28; // rcx
+  __int64 v29; // rax
   int v30; // ecx
   __int128 v31; // [rsp+28h] [rbp-79h] BYREF
   _OWORD *v32; // [rsp+38h] [rbp-69h]
@@ -43,13 +43,13 @@ void __fastcall PmGivePartition(struct _DEVICE_EXTENSION *a1, struct _PARTITION_
 
   v4 = 0;
   v5 = 0;
-  DeviceExtension = (char *)PmControlObject->DeviceExtension;
+  v6 = *((_QWORD *)PmControlObject + 8);
   memset(v33, 0, sizeof(v33));
   v31 = 0LL;
   v32 = 0LL;
-  if ( !*((_BYTE *)a1 + 604) || DeviceExtension[164] )
+  if ( !*((_BYTE *)a1 + 604) || *(_BYTE *)(v6 + 164) )
     *(_DWORD *)(*((_QWORD *)a2 + 1) + 52LL) |= *(_DWORD *)(*((_QWORD *)a1 + 1) + 52LL) & 0x40001;
-  v7 = (volatile signed __int32 **)(DeviceExtension + 72);
+  v7 = (volatile signed __int32 **)(v6 + 72);
   v8 = *v7;
   if ( *v7 != (volatile signed __int32 *)v7 )
   {
@@ -84,7 +84,7 @@ void __fastcall PmGivePartition(struct _DEVICE_EXTENSION *a1, struct _PARTITION_
       --*(_BYTE *)(v19 + 67);
       *(_QWORD *)(v19 + 184) -= 72LL;
       v20 = *((_QWORD *)a1 + 107);
-      v21 = (struct _DEVICE_OBJECT *)*((_QWORD *)v8 + 5);
+      v21 = (_DEVICE_OBJECT *)*((_QWORD *)v8 + 5);
       v22 = *(_QWORD *)(v20 + 184);
       *(_BYTE *)v22 = 15;
       *(_QWORD *)(v20 + 24) = &v31;
@@ -113,23 +113,23 @@ LABEL_12:
         PmDecrementPendingPartitionsCount((__int64)a1, 1),
         *((_QWORD *)a2 + 14)) )
   {
-    v25 = (IRP *)*((_QWORD *)a1 + 107);
+    v25 = (_IRP *)*((_QWORD *)a1 + 107);
     *(_QWORD *)&v31 = *((_QWORD *)a2 + 1);
     *((_QWORD *)&v31 + 1) = *((_QWORD *)a1 + 3);
     IoReuseIrp(v25, -1073741637);
     v26 = *((_QWORD *)a1 + 107);
     --*(_BYTE *)(v26 + 67);
     *(_QWORD *)(v26 + 184) -= 72LL;
-    v27 = (IRP *)*((_QWORD *)a1 + 107);
-    v28 = *(struct _DEVICE_OBJECT **)(*((_QWORD *)a2 + 14) + 40LL);
-    CurrentStackLocation = v27->Tail.Overlay.CurrentStackLocation;
-    CurrentStackLocation->MajorFunction = 15;
-    v27->AssociatedIrp.MasterIrp = (struct _IRP *)&v31;
-    CurrentStackLocation->Parameters.Read.Length = 0;
-    CurrentStackLocation->Parameters.Create.Options = 24;
-    CurrentStackLocation->Parameters.Read.ByteOffset.LowPart = 7733296;
-    IoForwardIrpSynchronously(v28, v27);
-    if ( v27->IoStatus.Status < 0 )
+    v27 = *((_QWORD *)a1 + 107);
+    v28 = *(_DEVICE_OBJECT **)(*((_QWORD *)a2 + 14) + 40LL);
+    v29 = *(_QWORD *)(v27 + 184);
+    *(_BYTE *)v29 = 15;
+    *(_QWORD *)(v27 + 24) = &v31;
+    *(_DWORD *)(v29 + 8) = 0;
+    *(_DWORD *)(v29 + 16) = 24;
+    *(_DWORD *)(v29 + 24) = 7733296;
+    IoForwardIrpSynchronously(v28, (PIRP)v27);
+    if ( *(int *)(v27 + 48) < 0 )
     {
       v4 = 2;
     }

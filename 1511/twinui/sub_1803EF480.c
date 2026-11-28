@@ -1,0 +1,24 @@
+/*
+ * XREFs of sub_1803EF480 @ 0x1803EF480
+ * Callers:
+ *     <none>
+ * Callees:
+ *     sub_180007414 @ 0x180007414 (sub_180007414.c)
+ *     sub_180088A04 @ 0x180088A04 (sub_180088A04.c)
+ *     sub_180088B08 @ 0x180088B08 (sub_180088B08.c)
+ *     sub_180127748 @ 0x180127748 (sub_180127748.c)
+ *     sub_1801E06F8 @ 0x1801E06F8 (sub_1801E06F8.c)
+ */
+
+void __fastcall sub_1803EF480(__int64 a1)
+{
+  __int64 *v2[3]; // [rsp+20h] [rbp-18h] BYREF
+  volatile signed __int32 *v3; // [rsp+40h] [rbp+8h] BYREF
+
+  v3 = *(volatile signed __int32 **)(a1 + 552);
+  sub_180007414(&v3);
+  sub_180088B08((__int64 *)v2, (__int64 *)&v3, (__int64 *)&xmmword_1805EE448, 0LL);
+  sub_180127748(&v3);
+  sub_1801E06F8(a1);
+  sub_180088A04(v2);
+}

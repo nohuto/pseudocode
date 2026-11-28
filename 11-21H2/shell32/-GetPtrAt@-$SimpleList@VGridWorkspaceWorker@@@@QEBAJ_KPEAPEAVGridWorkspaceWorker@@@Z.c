@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?GetPtrAt@?$SimpleList@VGridWorkspaceWorker@@@@QEBAJ_KPEAPEAVGridWorkspaceWorker@@@Z @ 0x18005D540
+ * Callers:
+ *     ?FindOrCreateDesktop@DesktopMatcher@@SAJPEAVDesktopDictionary@@PEBUGridWorkspace@@_KPEA_KPEA_N42@Z @ 0x18005C4E0 (-FindOrCreateDesktop@DesktopMatcher@@SAJPEAVDesktopDictionary@@PEBUGridWorkspace@@_KPEA_KPEA_N42.c)
+ *     ?GetDesktopKey@DesktopData@@SA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@wil@@PEBV?$SimpleList@VGridWorkspaceWorker@@@@@Z @ 0x18005D42C (-GetDesktopKey@DesktopData@@SA-AV-$unique_any_t@V-$unique_storage@U-$resource_policy@PEAGP6AXPEA.c)
+ *     ?Serialize@DesktopData@@UEAAJPEAUIStream@@PEAG@Z @ 0x180068AA0 (-Serialize@DesktopData@@UEAAJPEAUIStream@@PEAG@Z.c)
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800550D8 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ */
+
+__int64 __fastcall SimpleList<GridWorkspaceWorker>::GetPtrAt(_QWORD *a1, unsigned __int64 a2, _QWORD *a3)
+{
+  __int64 result; // rax
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  if ( a2 >= a1[1] )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)0x52,
+      (int)"shell\\shell32\\iconlayoutengine\\datamodel\\SimpleList.h",
+      (const char *)0x80070057LL);
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)0x17,
+      (int)"shell\\shell32\\iconlayoutengine\\datamodel\\SimpleList.h",
+      (const char *)0x80070057LL);
+    return 2147942487LL;
+  }
+  else
+  {
+    result = 0LL;
+    *a3 = *(_QWORD *)(*a1 + 8 * a2);
+  }
+  return result;
+}

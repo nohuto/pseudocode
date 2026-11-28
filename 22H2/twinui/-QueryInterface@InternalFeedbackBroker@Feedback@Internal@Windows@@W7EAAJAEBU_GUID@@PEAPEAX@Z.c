@@ -1,0 +1,18 @@
+/*
+ * XREFs of ?QueryInterface@InternalFeedbackBroker@Feedback@Internal@Windows@@W7EAAJAEBU_GUID@@PEAPEAX@Z @ 0x1800ED7B0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+int __fastcall Windows::Internal::Feedback::InternalFeedbackBroker::QueryInterface(
+        __int64 a1,
+        const struct _GUID *a2,
+        void **a3)
+{
+  return Windows::Internal::Feedback::InternalFeedbackBroker::QueryInterface(
+           (Windows::Internal::Feedback::InternalFeedbackBroker *)(a1 - 8),
+           a2,
+           a3);
+}

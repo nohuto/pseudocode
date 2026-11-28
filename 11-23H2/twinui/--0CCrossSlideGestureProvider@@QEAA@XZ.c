@@ -1,0 +1,62 @@
+/*
+ * XREFs of ??0CCrossSlideGestureProvider@@QEAA@XZ @ 0x1802BFFF8
+ * Callers:
+ *     ?_InitializeRearrange@CAppListTileElement@@AEAAJXZ @ 0x180110530 (-_InitializeRearrange@CAppListTileElement@@AEAAJXZ.c)
+ * Callees:
+ *     ??0?$RuntimeClass@U?$RuntimeClassFlags@$01@WRL@Microsoft@@VWrlIDuiBehaviorImpl@@UIDirectManipulationViewportEventHandler@@UIGestureProvider@@@WRL@Microsoft@@QEAA@XZ @ 0x1802BFF44 (--0-$RuntimeClass@U-$RuntimeClassFlags@$01@WRL@Microsoft@@VWrlIDuiBehaviorImpl@@UIDirectManipula.c)
+ */
+
+CCrossSlideGestureProvider *__fastcall CCrossSlideGestureProvider::CCrossSlideGestureProvider(
+        CCrossSlideGestureProvider *this)
+{
+  Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,WrlIDuiBehaviorImpl,IDirectManipulationViewportEventHandler,IGestureProvider>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,WrlIDuiBehaviorImpl,IDirectManipulationViewportEventHandler,IGestureProvider>((__int64)this);
+  *((_DWORD *)this + 30) = 2;
+  *((_QWORD *)this + 5) = 0LL;
+  *(_QWORD *)this = &CCrossSlideGestureProvider::`vftable';
+  *(_QWORD *)((char *)this + 76) = 0LL;
+  *((_QWORD *)this + 11) = 0LL;
+  *((_QWORD *)this + 14) = 0LL;
+  *((_QWORD *)this + 2) = &CCrossSlideGestureProvider::`vftable'{for `IDirectManipulationViewportEventHandler'};
+  *((_DWORD *)this + 12) = 0;
+  *((_QWORD *)this + 7) = 0LL;
+  *((_QWORD *)this + 8) = 0LL;
+  *((_BYTE *)this + 72) = 0;
+  *((_BYTE *)this + 96) = 0;
+  *((_QWORD *)this + 13) = 0LL;
+  *((_BYTE *)this + 124) = 0;
+  *((_DWORD *)this + 32) = 0;
+  *((_QWORD *)this + 3) = &CCrossSlideGestureProvider::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IGestureProvider>'};
+  *((_QWORD *)this + 17) = 0LL;
+  *((_QWORD *)this + 18) = 0LL;
+  *((_QWORD *)this + 19) = 0LL;
+  *((_QWORD *)this + 20) = 0LL;
+  *((_QWORD *)this + 21) = 0LL;
+  *((_QWORD *)this + 23) = 0LL;
+  *((_DWORD *)this + 48) = 0;
+  *((_DWORD *)this + 50) = 0;
+  *((_QWORD *)this + 27) = 0LL;
+  *(_QWORD *)((char *)this + 204) = 31LL;
+  *((_QWORD *)this + 29) = 0LL;
+  *((_BYTE *)this + 240) = 0;
+  *((_QWORD *)this + 31) = 0LL;
+  *((_QWORD *)this + 32) = 0LL;
+  *((_QWORD *)this + 33) = 0LL;
+  *((_QWORD *)this + 34) = 0LL;
+  *((_QWORD *)this + 35) = 0LL;
+  *((_BYTE *)this + 288) = 0;
+  *((_QWORD *)this + 37) = 0LL;
+  *((_QWORD *)this + 38) = 0LL;
+  *((_QWORD *)this + 39) = 0LL;
+  *((_QWORD *)this + 40) = 0LL;
+  *((_DWORD *)this + 83) = -1;
+  *((_BYTE *)this + 328) = 0;
+  *((_QWORD *)this + 42) = 0LL;
+  *((_QWORD *)this + 43) = 0LL;
+  *((_QWORD *)this + 44) = 0LL;
+  *((_QWORD *)this + 47) = 0LL;
+  *((_BYTE *)this + 404) = 0;
+  *(_OWORD *)((char *)this + 360) = 0LL;
+  *((_QWORD *)this + 48) = 0LL;
+  QueryPerformanceFrequency((LARGE_INTEGER *)this + 49);
+  return this;
+}

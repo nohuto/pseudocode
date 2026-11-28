@@ -1,7 +1,7 @@
 /*
- * XREFs of ?PmFreeTelemetry@@YAXPEAU_DISK_TELEMETRY_INFO@@@Z @ 0x1C00200A0
+ * XREFs of ?PmFreeTelemetry@@YAXPEAU_DISK_TELEMETRY_INFO@@@Z @ 0x1C0021554
  * Callers:
- *     PmSendTelemetry @ 0x1C0020134 (PmSendTelemetry.c)
+ *     PmSendTelemetry @ 0x1C00215E8 (PmSendTelemetry.c)
  * Callees:
  *     <none>
  */

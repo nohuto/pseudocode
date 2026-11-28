@@ -1,0 +1,56 @@
+/*
+ * XREFs of ?_Initialize@CNetShowEstimatedData@DataModel@SystemSettings@@AEAAJXZ @ 0x1800D8834
+ * Callers:
+ *     ?GetValue@CNetShowEstimatedData@DataModel@SystemSettings@@UEAA_NXZ @ 0x1800D84B0 (-GetValue@CNetShowEstimatedData@DataModel@SystemSettings@@UEAA_NXZ.c)
+ *     ?HandleNotification@CNetShowEstimatedData@DataModel@SystemSettings@@UEAAXUListenerCallbackEventData@23@@Z @ 0x1800D85C0 (-HandleNotification@CNetShowEstimatedData@DataModel@SystemSettings@@UEAAXUListenerCallbackEventD.c)
+ *     ?get_IsApplicable@CNetShowEstimatedData@DataModel@SystemSettings@@UEAAJPEAE@Z @ 0x1800D8C60 (-get_IsApplicable@CNetShowEstimatedData@DataModel@SystemSettings@@UEAAJPEAE@Z.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180006C80 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     _guard_dispatch_icall_nop @ 0x18007DA10 (_guard_dispatch_icall_nop.c)
+ *     ?OnValueChanged@CSettingBase@DataModel@SystemSettings@@QEAAXPEBG@Z @ 0x180089B58 (-OnValueChanged@CSettingBase@DataModel@SystemSettings@@QEAAXPEBG@Z.c)
+ *     ?GetWcmProperties@CConnectionWcmListener@DataModel@SystemSettings@@QEAAJW4_WCM_MEDIA_TYPE@@PEAUWCM_INTERFACE_PROPERTIES@@@Z @ 0x1800E3F10 (-GetWcmProperties@CConnectionWcmListener@DataModel@SystemSettings@@QEAAJW4_WCM_MEDIA_TYPE@@PEAUW.c)
+ *     ?GetDataUsageHelper@@YAJW4_WCM_MEDIA_TYPE@@AEBU_GUID@@PEAPEAUIDataUsage@@PEAPEAUHINSTANCE__@@@Z @ 0x1800E5D80 (-GetDataUsageHelper@@YAJW4_WCM_MEDIA_TYPE@@AEBU_GUID@@PEAPEAUIDataUsage@@PEAPEAUHINSTANCE__@@@Z.c)
+ *     ?Register@?$CSingletonHelper@UListenerCallbackEventData@DataModel@SystemSettings@@@DataModel@SystemSettings@@QEAAXPEAVCCallback@123@@Z @ 0x180113308 (-Register@-$CSingletonHelper@UListenerCallbackEventData@DataModel@SystemSettings@@@DataModel@Sys.c)
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CNetShowEstimatedData::_Initialize(
+        SystemSettings::DataModel::CNetShowEstimatedData *this)
+{
+  __int64 v2; // rax
+  int WcmProperties; // edi
+  __int64 v4; // rcx
+  int v6; // [rsp+30h] [rbp+8h] BYREF
+
+  if ( !*((_BYTE *)this + 240) )
+  {
+    *((_BYTE *)this + 240) = 1;
+    SystemSettings::DataModel::CSingletonHelper<SystemSettings::DataModel::ListenerCallbackEventData>::Register(*((void **)this + 31));
+  }
+  v2 = *((_QWORD *)this + 15);
+  *(_WORD *)((char *)this + 241) = 0;
+  WcmProperties = SystemSettings::DataModel::CConnectionWcmListener::GetWcmProperties(
+                    *((_QWORD *)this + 31),
+                    *(unsigned int *)(v2 + 32),
+                    (char *)this + 256);
+  if ( WcmProperties >= 0
+    && (*(_DWORD *)(*((_QWORD *)this + 15) + 32LL) == 3 || (unsigned int)(*((_DWORD *)this + 69) - 2) <= 1) )
+  {
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 105);
+    WcmProperties = GetDataUsageHelper(
+                      *(unsigned int *)(*((_QWORD *)this + 15) + 32LL),
+                      (char *)this + 256,
+                      (char *)this + 840,
+                      (char *)this + 848);
+    if ( WcmProperties >= 0 )
+    {
+      v4 = *((_QWORD *)this + 105);
+      *((_BYTE *)this + 241) = 1;
+      WcmProperties = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v4 + 24LL))(v4, &v6);
+      if ( WcmProperties >= 0 )
+        *((_BYTE *)this + 242) = v6 == 1;
+    }
+  }
+  SystemSettings::DataModel::CSettingBase::OnValueChanged((RTL_SRWLOCK *)this + 4, L"Value");
+  SystemSettings::DataModel::CSettingBase::OnValueChanged((RTL_SRWLOCK *)this + 4, (const WCHAR *)L"IsApplicable");
+  return (unsigned int)WcmProperties;
+}

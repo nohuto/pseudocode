@@ -1,0 +1,60 @@
+/*
+ * XREFs of ?Destroy@?$ActivityBase@VModernShareLogging@@$00$0CAAAAAAAAAAA@$04$0DAAAAAA@U_TlgReflectorTag_Param0IsProviderType@@@wil@@IEAAXXZ @ 0x18030E5AC
+ * Callers:
+ *     ??1ModernShareFlow@ModernShareTelemetry@@QEAA@XZ @ 0x18030DFFC (--1ModernShareFlow@ModernShareTelemetry@@QEAA@XZ.c)
+ * Callees:
+ *     ?WilFailFast@details@wil@@YAXAEBUFailureInfo@2@@Z @ 0x18002AC54 (-WilFailFast@details@wil@@YAXAEBUFailureInfo@2@@Z.c)
+ *     ??1CAutoSRWExclusiveLock@@QEAA@XZ @ 0x18004D410 (--1CAutoSRWExclusiveLock@@QEAA@XZ.c)
+ *     memset_0 @ 0x18010705C (memset_0.c)
+ *     ?LockExclusive@?$ActivityBase@VModernShareLogging@@$00$0CAAAAAAAAAAA@$04$0DAAAAAA@U_TlgReflectorTag_Param0IsProviderType@@@wil@@AEAA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@2@XZ @ 0x18030EF08 (-LockExclusive@-$ActivityBase@VModernShareLogging@@$00$0CAAAAAAAAAAA@$04$0DAAAAAA@U_TlgReflector.c)
+ *     ?reset@?$shared_object@V?$ActivityData@VModernShareLogging@@U_TlgReflectorTag_Param0IsProviderType@@@?$ActivityBase@VModernShareLogging@@$00$0CAAAAAAAAAAA@$04$0DAAAAAA@U_TlgReflectorTag_Param0IsProviderType@@@wil@@@details@wil@@QEAAXXZ @ 0x180312934 (-reset@-$shared_object@V-$ActivityData@VModernShareLogging@@U_TlgReflectorTag_Param0IsProviderTy.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x1803CC010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+void __fastcall wil::ActivityBase<ModernShareLogging,1,35184372088832,5,50331648,_TlgReflectorTag_Param0IsProviderType>::Destroy(
+        _QWORD *a1)
+{
+  char v2; // si
+  _QWORD *v3; // rdi
+  _DWORD *v4; // rcx
+  int v5; // eax
+  int v6; // edx
+  const struct wil::FailureInfo *v7; // rdx
+  _BYTE v8[160]; // [rsp+20h] [rbp-A8h] BYREF
+  RTL_SRWLOCK *v9; // [rsp+D0h] [rbp+8h] BYREF
+
+  v2 = 1;
+  v3 = a1 + 35;
+  if ( !a1[35] )
+    goto LABEL_6;
+  wil::ActivityBase<ModernShareLogging,1,35184372088832,5,50331648,_TlgReflectorTag_Param0IsProviderType>::LockExclusive(
+    a1,
+    &v9);
+  if ( !*v3 || *(_DWORD *)*v3 != 1 )
+  {
+    v2 = 0;
+    wil::details::shared_object<wil::ActivityBase<ModernShareLogging,1,35184372088832,5,50331648,_TlgReflectorTag_Param0IsProviderType>::ActivityData<ModernShareLogging,_TlgReflectorTag_Param0IsProviderType>>::reset(v3);
+  }
+  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v9);
+  if ( v2 )
+  {
+LABEL_6:
+    v4 = (_DWORD *)a1[34];
+    if ( *v4 == 1 )
+    {
+      v5 = -2147024322;
+      if ( (int)v4[22] < 0 )
+        v5 = v4[22];
+      v6 = v4[62];
+      if ( v6 < 1 )
+      {
+        memset_0(v8, 0, 0x98uLL);
+        wil::details::WilFailFast((wil::details *)v8, v7);
+      }
+      if ( (int)v4[18] >= 0 )
+        v4[18] = v5;
+      v4[62] = v6 - 1;
+      (*(void (__fastcall **)(_QWORD *))(*a1 + 8LL))(a1);
+    }
+  }
+}

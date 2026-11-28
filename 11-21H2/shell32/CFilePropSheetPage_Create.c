@@ -1,0 +1,48 @@
+/*
+ * XREFs of CFilePropSheetPage_Create @ 0x1803F6E6C
+ * Callers:
+ *     ?_DrvPrshtApply@@YAHPEAUDRIVEPROPSHEETPAGE@@@Z @ 0x180320568 (-_DrvPrshtApply@@YAHPEAUDRIVEPROPSHEETPAGE@@@Z.c)
+ *     ?Invoke@CHideSelectedCommand@@UEAAJPEAUIShellItemArray@@PEAUIBindCtx@@@Z @ 0x18033EC00 (-Invoke@CHideSelectedCommand@@UEAAJPEAUIShellItemArray@@PEAUIBindCtx@@@Z.c)
+ *     EncryptDirectory @ 0x1803F6F2C (EncryptDirectory.c)
+ *     FileSystem_AddPages @ 0x1803F7000 (FileSystem_AddPages.c)
+ * Callees:
+ *     ??2@YAPEAX_K@Z @ 0x18009BFD0 (--2@YAPEAX_K@Z.c)
+ *     ?Release@CFilePropSheetPage@@QEAAKXZ @ 0x1803E69B0 (-Release@CFilePropSheetPage@@QEAAKXZ.c)
+ */
+
+__int64 __fastcall CFilePropSheetPage_Create(_QWORD *a1)
+{
+  unsigned int v2; // edi
+  _QWORD *v3; // rbx
+  _QWORD *v4; // rax
+
+  *a1 = 0LL;
+  v2 = -2147024882;
+  v3 = operator new(0x5B0uLL);
+  if ( v3 )
+  {
+    *v3 = &CFilePropSheetPage::`vftable';
+    v3[3] = 0LL;
+    v3[4] = 0LL;
+    v3[161] = 0LL;
+    v3[173] = 0LL;
+    *((_DWORD *)v3 + 340) = 1;
+    v3[175] = 0LL;
+    v3[179] = 0LL;
+    v4 = operator new(0x2A0uLL);
+    if ( v4 )
+    {
+      v4[5] = 0LL;
+      *((_DWORD *)v4 + 162) = 1;
+      v2 = 0;
+      v3[161] = v4;
+      *a1 = v3;
+    }
+    else
+    {
+      v3[161] = 0LL;
+      CFilePropSheetPage::Release((CFilePropSheetPage *)v3);
+    }
+  }
+  return v2;
+}

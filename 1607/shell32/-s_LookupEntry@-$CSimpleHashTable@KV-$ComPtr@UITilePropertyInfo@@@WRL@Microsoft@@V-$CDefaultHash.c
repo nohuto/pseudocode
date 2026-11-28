@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?s_LookupEntry@?$CSimpleHashTable@KV?$ComPtr@UITilePropertyInfo@@@WRL@Microsoft@@V?$CDefaultHashPolicy@K@@V?$CDefaultKeyCompare@K@@VCDefaultResizePolicy@@VCDefaultRehashPolicy@@@@CAAEAVHashBucket@1@PEAV21@IAEBK@Z @ 0x18007FD50
+ * Callers:
+ *     ?_AddUpdateItem@?$CSimpleHashTable@KV?$ComPtr@UITilePropertyInfo@@@WRL@Microsoft@@V?$CDefaultHashPolicy@K@@V?$CDefaultKeyCompare@K@@VCDefaultResizePolicy@@VCDefaultRehashPolicy@@@@AEAAJHAEBKAEBV?$ComPtr@UITilePropertyInfo@@@WRL@Microsoft@@PEAV234@@Z @ 0x180039BA4 (-_AddUpdateItem@-$CSimpleHashTable@KV-$ComPtr@UITilePropertyInfo@@@WRL@Microsoft@@V-$CDefaultHas.c)
+ *     ?_RehashTable@?$CSimpleHashTable@KV?$ComPtr@UITilePropertyInfo@@@WRL@Microsoft@@V?$CDefaultHashPolicy@K@@V?$CDefaultKeyCompare@K@@VCDefaultResizePolicy@@VCDefaultRehashPolicy@@@@AEAAJI@Z @ 0x1805650EC (-_RehashTable@-$CSimpleHashTable@KV-$ComPtr@UITilePropertyInfo@@@WRL@Microsoft@@V-$CDefaultHashP.c)
+ * Callees:
+ *     ?CalculateZobelHash@@YAIPEBX_K@Z @ 0x180062138 (-CalculateZobelHash@@YAIPEBX_K@Z.c)
+ */
+
+__int64 __fastcall CSimpleHashTable<unsigned long,Microsoft::WRL::ComPtr<ITilePropertyInfo>,CDefaultHashPolicy<unsigned long>,CDefaultKeyCompare<unsigned long>,CDefaultResizePolicy,CDefaultRehashPolicy>::s_LookupEntry(
+        __int64 a1,
+        unsigned int a2,
+        unsigned __int8 *a3)
+{
+  unsigned int v5; // edx
+  __int64 v6; // r11
+  int v7; // r9d
+  _DWORD *v8; // rcx
+
+  v5 = CalculateZobelHash(a3, 4uLL) % a2;
+  v7 = -1;
+  while ( 1 )
+  {
+    v8 = (_DWORD *)(v6 + 16LL * v5);
+    if ( *v8 == 2 && v7 == -1 )
+    {
+      v7 = v5;
+      goto LABEL_7;
+    }
+    if ( !*v8 )
+      break;
+LABEL_7:
+    if ( *v8 == 1 && v8[1] == *(_DWORD *)a3 )
+      return v6 + 16LL * v5;
+    v5 = (v5 + 1) % a2;
+  }
+  if ( v7 != -1 )
+    v5 = v7;
+  return v6 + 16LL * v5;
+}

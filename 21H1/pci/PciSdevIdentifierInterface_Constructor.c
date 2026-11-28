@@ -1,0 +1,26 @@
+/*
+ * XREFs of PciSdevIdentifierInterface_Constructor @ 0x1C0064FD0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall PciSdevIdentifierInterface_Constructor(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        unsigned __int16 a4,
+        __int64 a5)
+{
+  if ( a4 < 0x28u )
+    return 3221225485LL;
+  if ( (*(_QWORD *)(a1 + 1400) & 0x2000000000LL) == 0 )
+    return 3221225659LL;
+  *(_QWORD *)(a5 + 8) = a1;
+  *(_QWORD *)(a5 + 16) = PciInterface_Noop;
+  *(_QWORD *)(a5 + 24) = PciInterface_Noop;
+  *(_QWORD *)(a5 + 32) = PciSdevIdentifierInterface_GetIdentifier;
+  *(_WORD *)a5 = 40;
+  return 0LL;
+}

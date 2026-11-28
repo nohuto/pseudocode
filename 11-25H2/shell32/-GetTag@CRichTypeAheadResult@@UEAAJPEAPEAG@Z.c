@@ -1,0 +1,18 @@
+/*
+ * XREFs of ?GetTag@CRichTypeAheadResult@@UEAAJPEAPEAG@Z @ 0x18053CA20
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CRichTypeAheadResult::GetTag(CRichTypeAheadResult *this, char **a2)
+{
+  const WCHAR *v2; // r8
+
+  v2 = (const WCHAR *)*((_QWORD *)this + 12);
+  if ( v2 )
+    return _AllocString<CTCoAllocPolicy>((__int64)this, (__int64)a2, v2, a2);
+  else
+    return 2147500037LL;
+}

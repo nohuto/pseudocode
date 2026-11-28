@@ -1,0 +1,20 @@
+/*
+ * XREFs of ??_G_Node_assert@std@@UEAAPEAXI@Z @ 0x18017D6B0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAX_K@Z @ 0x18000BCDC (--3@YAXPEAX_K@Z.c)
+ *     ?_Destroy_node@std@@YAXPEAV_Node_base@1@0@Z @ 0x180186BC4 (-_Destroy_node@std@@YAXPEAV_Node_base@1@0@Z.c)
+ */
+
+struct std::_Node_base **__fastcall std::_Node_assert::`scalar deleting destructor'(
+        struct std::_Node_base **this,
+        char a2)
+{
+  *this = (struct std::_Node_base *)&std::_Node_assert::`vftable';
+  std::_Destroy_node(this[4], 0LL);
+  *this = (struct std::_Node_base *)&std::_Node_base::`vftable';
+  if ( (a2 & 1) != 0 )
+    operator delete(this);
+  return this;
+}

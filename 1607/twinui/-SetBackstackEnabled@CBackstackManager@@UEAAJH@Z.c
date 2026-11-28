@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?SetBackstackEnabled@CBackstackManager@@UEAAJH@Z @ 0x1802EC6F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CBackstackManager::SetBackstackEnabled(CBackstackManager *this, int a2)
+{
+  unsigned int v4; // ebx
+  LSTATUS v5; // eax
+  int pvData; // [rsp+60h] [rbp+18h] BYREF
+
+  v4 = 0;
+  if ( (unsigned int)SHWindowsPolicy(&POLID_TurnOffBackstack) )
+  {
+    return (unsigned int)-2147024891;
+  }
+  else if ( a2 != *((_DWORD *)this + 18) )
+  {
+    *((_DWORD *)this + 18) = a2;
+    pvData = a2;
+    v5 = SHRegSetValue(
+           HKEY_CURRENT_USER,
+           L"Software\\Microsoft\\Windows\\CurrentVersion\\ImmersiveShell\\Switcher",
+           L"BackstackEnabled",
+           16,
+           4u,
+           &pvData,
+           4u);
+    if ( v5 > 0 )
+      return (unsigned __int16)v5 | 0x80070000;
+    else
+      return (unsigned int)v5;
+  }
+  return v4;
+}

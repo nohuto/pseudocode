@@ -1,0 +1,43 @@
+/*
+ * XREFs of ?_Unmarshal@CFSDropTargetHelper@@AEAAJXZ @ 0x180458A28
+ * Callers:
+ *     ?s_DoDropThreadProc@CFSDropTargetHelper@@CAKPEAX@Z @ 0x180458B90 (-s_DoDropThreadProc@CFSDropTargetHelper@@CAKPEAX@Z.c)
+ * Callees:
+ *     ?_Unmarshal@CMarshaledInterface@@AEAAJAEBU_GUID@@PEAPEAX_N@Z @ 0x180031308 (-_Unmarshal@CMarshaledInterface@@AEAAJAEBU_GUID@@PEAPEAX_N@Z.c)
+ */
+
+__int64 __fastcall CFSDropTargetHelper::_Unmarshal(CFSDropTargetHelper *this)
+{
+  CMarshaledInterface *v2; // rcx
+  __int64 result; // rax
+  CMarshaledInterface *v4; // rcx
+
+  v2 = (CFSDropTargetHelper *)((char *)this + 104);
+  *((_QWORD *)this + 8) = 0LL;
+  if ( !*(_QWORD *)v2 )
+    return 2147500037LL;
+  result = CMarshaledInterface::_Unmarshal(v2, &GUID_0000010e_0000_0000_c000_000000000046, (void **)this + 8, 1);
+  if ( (int)result >= 0 )
+  {
+    *((_QWORD *)this + 10) = 0LL;
+    if ( !*((_QWORD *)this + 15) )
+      return 2147500037LL;
+    result = CMarshaledInterface::_Unmarshal(
+               (CFSDropTargetHelper *)((char *)this + 120),
+               &GUID_93f2f68c_1d1b_11d3_a30e_00c04f79abd1,
+               (void **)this + 10,
+               1);
+    if ( (int)result >= 0 )
+    {
+      v4 = (CFSDropTargetHelper *)((char *)this + 112);
+      if ( *((_QWORD *)this + 14) )
+      {
+        result = 2147500037LL;
+        *((_QWORD *)this + 9) = 0LL;
+        if ( *(_QWORD *)v4 )
+          return CMarshaledInterface::_Unmarshal(v4, &GUID_1af3a467_214f_4298_908e_06b03e0b39f9, (void **)this + 9, 1);
+      }
+    }
+  }
+  return result;
+}

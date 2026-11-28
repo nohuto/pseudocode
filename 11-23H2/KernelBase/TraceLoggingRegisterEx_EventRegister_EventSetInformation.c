@@ -1,0 +1,46 @@
+/*
+ * XREFs of TraceLoggingRegisterEx_EventRegister_EventSetInformation @ 0x1800777C8
+ * Callers:
+ *     KernelBaseDllInitialize @ 0x180041F20 (KernelBaseDllInitialize.c)
+ *     AppContainerRegisterInit @ 0x1800427DC (AppContainerRegisterInit.c)
+ *     ?Register@TraceLoggingProvider@wil@@IEAAXQEBU_tlgProvider_t@@P6AXPEBU_GUID@@KE_K2PEAU_EVENT_FILTER_DESCRIPTOR@@PEAX@Z@Z @ 0x180077780 (-Register@TraceLoggingProvider@wil@@IEAAXQEBU_tlgProvider_t@@P6AXPEBU_GUID@@KE_K2PEAU_EVENT_FILT.c)
+ *     TraceLoggingRegister_EventRegister_EventSetInformation @ 0x180122500 (TraceLoggingRegister_EventRegister_EventSetInformation.c)
+ *     ?AssertTriggeredNoArgs@TelemetryAssert@di@@SAXXZ @ 0x180134358 (-AssertTriggeredNoArgs@TelemetryAssert@di@@SAXXZ.c)
+ * Callees:
+ *     __security_check_cookie @ 0x1800B1CD0 (__security_check_cookie.c)
+ */
+
+__int64 __fastcall TraceLoggingRegisterEx_EventRegister_EventSetInformation(ULONGLONG *CallbackContext)
+{
+  ULONGLONG *v1; // rsi
+  bool v2; // zf
+  signed int v4; // eax
+  unsigned int v5; // ebx
+  GUID ProviderId; // [rsp+20h] [rbp-28h] BYREF
+
+  v1 = CallbackContext + 4;
+  v2 = CallbackContext[4] == 0;
+  ProviderId = *(GUID *)(CallbackContext[1] - 16);
+  if ( !v2 )
+    __fastfail(5u);
+  CallbackContext[5] = 0LL;
+  CallbackContext[6] = 0LL;
+  v4 = EventRegister(&ProviderId, tlgEnableCallback, CallbackContext, v1);
+  v5 = v4;
+  if ( v4 )
+  {
+    if ( v4 > 0 )
+      return (unsigned __int16)v4 | 0x80070000;
+  }
+  else
+  {
+    EventSetInformation(
+      *v1,
+      2LL,
+      CallbackContext[1],
+      *(unsigned __int16 *)CallbackContext[1],
+      *(_QWORD *)&ProviderId.Data1,
+      *(_QWORD *)ProviderId.Data4);
+  }
+  return v5;
+}

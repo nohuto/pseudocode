@@ -1,0 +1,16 @@
+/*
+ * XREFs of _wil::ResultFromException__lambda_c23782c02d55fc153fabd7eee341a2cc____::_1_::catch$1 @ 0x180341C0C
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?ResultFromCaughtException@wil@@YAJXZ @ 0x18018D72C (-ResultFromCaughtException@wil@@YAJXZ.c)
+ */
+
+// positive sp value has been detected, the output may be wrong!
+void *__fastcall wil::ResultFromException__lambda_c23782c02d55fc153fabd7eee341a2cc____::_1_::catch_1(
+        __int64 a1,
+        __int64 a2)
+{
+  *(_DWORD *)(a2 + 88) = wil::ResultFromCaughtException();
+  return &_LN7_92;
+}

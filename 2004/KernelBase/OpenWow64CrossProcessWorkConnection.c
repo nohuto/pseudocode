@@ -1,0 +1,66 @@
+/*
+ * XREFs of OpenWow64CrossProcessWorkConnection @ 0x180070BE8
+ * Callers:
+ *     WriteProcessMemory @ 0x180070AC0 (WriteProcessMemory.c)
+ * Callees:
+ *     <none>
+ */
+
+char __fastcall OpenWow64CrossProcessWorkConnection(HANDLE SourceProcessHandle, HANDLE *a2, PVOID *a3)
+{
+  NTSTATUS SharedInfoProcess; // eax
+  ULONG_PTR ViewSize; // [rsp+50h] [rbp-30h] BYREF
+  _BYTE v9[16]; // [rsp+58h] [rbp-28h] BYREF
+  HANDLE SourceHandle; // [rsp+68h] [rbp-18h]
+  char v11; // [rsp+B8h] [rbp+38h] BYREF
+  HANDLE TargetHandle; // [rsp+C0h] [rbp+40h] BYREF
+  PVOID BaseAddress; // [rsp+C8h] [rbp+48h] BYREF
+
+  *a2 = 0LL;
+  *a3 = 0LL;
+  LOBYTE(SharedInfoProcess) = RtlIsCurrentProcess(SourceProcessHandle);
+  if ( !(_BYTE)SharedInfoProcess )
+  {
+    SharedInfoProcess = RtlWow64GetSharedInfoProcess(SourceProcessHandle, &v11, v9);
+    if ( SharedInfoProcess >= 0 && v11 && (v9[4] & 2) != 0 && SourceHandle )
+    {
+      TargetHandle = 0LL;
+      BaseAddress = 0LL;
+      ViewSize = 0LL;
+      SharedInfoProcess = NtDuplicateObject(
+                            SourceProcessHandle,
+                            SourceHandle,
+                            (HANDLE)0xFFFFFFFFFFFFFFFFLL,
+                            &TargetHandle,
+                            0,
+                            0,
+                            6u);
+      if ( SharedInfoProcess < 0
+        || (SharedInfoProcess = NtMapViewOfSection(
+                                  TargetHandle,
+                                  (HANDLE)0xFFFFFFFFFFFFFFFFLL,
+                                  &BaseAddress,
+                                  0LL,
+                                  0x4000uLL,
+                                  0LL,
+                                  &ViewSize,
+                                  ViewUnmap,
+                                  0x100000u,
+                                  4u),
+            SharedInfoProcess < 0) )
+      {
+        if ( BaseAddress )
+          LOBYTE(SharedInfoProcess) = NtUnmapViewOfSection((HANDLE)0xFFFFFFFFFFFFFFFFLL, BaseAddress);
+        if ( TargetHandle )
+          LOBYTE(SharedInfoProcess) = NtClose(TargetHandle);
+      }
+      else
+      {
+        *a2 = TargetHandle;
+        LOBYTE(SharedInfoProcess) = (_BYTE)BaseAddress;
+        *a3 = BaseAddress;
+      }
+    }
+  }
+  return SharedInfoProcess;
+}

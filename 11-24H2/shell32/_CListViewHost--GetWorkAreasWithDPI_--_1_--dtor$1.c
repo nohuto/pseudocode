@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CListViewHost::GetWorkAreasWithDPI_::_1_::dtor$1 @ 0x1805E9140
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CListViewHost::GetWorkAreasWithDPI_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  wistd::unique_ptr<_TOKEN_USER,wil::details::token_info_deleter>::~unique_ptr<_TOKEN_USER,wil::details::token_info_deleter>((void **)(a2 + 48));
+}

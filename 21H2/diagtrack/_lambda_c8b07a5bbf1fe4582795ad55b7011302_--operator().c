@@ -1,0 +1,40 @@
+/*
+ * XREFs of _lambda_c8b07a5bbf1fe4582795ad55b7011302_::operator() @ 0x1800722B4
+ * Callers:
+ *     ?Create@IFilterDef@Diagnostics@Microsoft@@SA?AV?$shared_ptr@VIFilterDef@Diagnostics@Microsoft@@@std@@V?$basic_string_view@_WU?$char_traits@_W@std@@@5@@Z @ 0x180071A94 (-Create@IFilterDef@Diagnostics@Microsoft@@SA-AV-$shared_ptr@VIFilterDef@Diagnostics@Microsoft@@@.c)
+ *     wil::details::lambda_call__lambda_c8b07a5bbf1fe4582795ad55b7011302___::_lambda_call__lambda_c8b07a5bbf1fe4582795ad55b7011302___ @ 0x180072294 (wil--details--lambda_call__lambda_c8b07a5bbf1fe4582795ad55b7011302___--_lambda_call__lambda_c8b0.c)
+ * Callees:
+ *     ??$Write@U_tlgWrapperBinary@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU_tlgWrapperBinary@@@Z @ 0x180001D44 (--$Write@U_tlgWrapperBinary@@@-$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEA.c)
+ */
+
+__int64 __fastcall lambda_c8b07a5bbf1fe4582795ad55b7011302_::operator()(
+        __int64 **a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4)
+{
+  __int64 result; // rax
+  __int64 *v5; // rax
+  __int64 v6; // rcx
+  __int64 v7; // [rsp+30h] [rbp-18h] BYREF
+  __int16 v8; // [rsp+38h] [rbp-10h]
+
+  if ( *(_DWORD *)&CallbackContext > 5u && (qword_18038C240 & 8) != 0 )
+  {
+    result = qword_18038C248 & 8;
+    if ( result == qword_18038C248 )
+    {
+      v5 = *a1;
+      v6 = (*a1)[1];
+      v7 = *v5;
+      v8 = 2 * v6;
+      return _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperBinary>(
+               (int)&CallbackContext,
+               (int)&unk_18033C8A3,
+               a3,
+               a4,
+               &v7);
+    }
+  }
+  return result;
+}

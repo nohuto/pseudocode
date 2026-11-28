@@ -1,0 +1,14 @@
+/*
+ * XREFs of _SystemSettings::DataModel::CPCSystemSystemTypeStatus::_PopulateOSInfo_::_1_::dtor$1 @ 0x18018CD8E
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall SystemSettings::DataModel::CPCSystemSystemTypeStatus::_PopulateOSInfo_::_1_::dtor_1(
+        __int64 a1,
+        __int64 a2)
+{
+  TracingInternal::AutoStackDepth::~AutoStackDepth((TracingInternal::AutoStackDepth *)(a2 + 56));
+}

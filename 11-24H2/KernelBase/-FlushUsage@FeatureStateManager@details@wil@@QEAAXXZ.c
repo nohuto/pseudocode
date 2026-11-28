@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?FlushUsage@FeatureStateManager@details@wil@@QEAAXXZ @ 0x180063668
+ * Callers:
+ *     ?_lambda_invoker_cdecl_@_lambda_2dc8c16b065ff3f125398c2fa221b2b5_@@CA@PEAU_TP_CALLBACK_INSTANCE@@PEAXPEAU_TP_TIMER@@@Z @ 0x180063610 (-_lambda_invoker_cdecl_@_lambda_2dc8c16b065ff3f125398c2fa221b2b5_@@CA@PEAU_TP_CALLBACK_INSTANCE@.c)
+ *     ?WilApiImpl_RecordFeatureUsage@details@wil@@YAXIIIPEBD@Z @ 0x1801011A0 (-WilApiImpl_RecordFeatureUsage@details@wil@@YAXIIIPEBD@Z.c)
+ * Callees:
+ *     ?OnSignaled@SubscriptionList@details_abi@wil@@QEAAXAEAVrtlsrwlock@3@@Z @ 0x1800634F8 (-OnSignaled@SubscriptionList@details_abi@wil@@QEAAXAEAVrtlsrwlock@3@@Z.c)
+ *     ?RecordUsage@FeatureStateData@details_abi@wil@@QEAAXXZ @ 0x1800636DC (-RecordUsage@FeatureStateData@details_abi@wil@@QEAAXXZ.c)
+ *     ?EnsureStateData@FeatureStateManager@details@wil@@AEAA_NXZ @ 0x180064B04 (-EnsureStateData@FeatureStateManager@details@wil@@AEAA_NXZ.c)
+ *     ?ProcessShutdownInProgress@wil@@YA_NXZ @ 0x180064FA4 (-ProcessShutdownInProgress@wil@@YA_NXZ.c)
+ */
+
+void __fastcall wil::details::FeatureStateManager::FlushUsage(wil::details::FeatureStateManager *this)
+{
+  if ( !wil::ProcessShutdownInProgress(this) && wil::details::FeatureStateManager::EnsureStateData(this) )
+  {
+    wil::details_abi::SubscriptionList::OnSignaled(
+      (PRTL_CRITICAL_SECTION)(*((_QWORD *)this + 3) + 200LL),
+      *((PRTL_SRWLOCK *)this + 3));
+    wil::details_abi::FeatureStateData::RecordUsage(*((wil::details_abi::FeatureStateData **)this + 3));
+  }
+}

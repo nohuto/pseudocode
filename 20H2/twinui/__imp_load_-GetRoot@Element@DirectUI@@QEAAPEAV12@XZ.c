@@ -1,0 +1,12 @@
+/*
+ * XREFs of __imp_load_?GetRoot@Element@DirectUI@@QEAAPEAV12@XZ @ 0x1800BAF2A
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall load__GetRoot_Element_DirectUI__QEAAPEAV12_XZ(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+{
+  return _tailMerge_dui70_dll(a1, a2, a3, a4);
+}

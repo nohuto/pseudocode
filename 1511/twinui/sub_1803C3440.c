@@ -1,0 +1,15 @@
+/*
+ * XREFs of sub_1803C3440 @ 0x1803C3440
+ * Callers:
+ *     <none>
+ * Callees:
+ *     sub_1803C3148 @ 0x1803C3148 (sub_1803C3148.c)
+ */
+
+void *__fastcall sub_1803C3440(void *a1, char a2)
+{
+  sub_1803C3148((__int64)a1);
+  if ( (a2 & 1) != 0 )
+    operator delete(a1);
+  return a1;
+}

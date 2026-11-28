@@ -1,0 +1,234 @@
+/*
+ * XREFs of ?_GetCurrentState@CLowDiskSpaceUI@@AEAA?AW4LOWDISK_STATE@@H@Z @ 0x18006E7B0
+ * Callers:
+ *     ?_DoStateMachine@CLowDiskSpaceUI@@AEAAXXZ @ 0x18006DDA0 (-_DoStateMachine@CLowDiskSpaceUI@@AEAAXXZ.c)
+ *     ?CheckDiskSpace@CLowDiskSpaceUI@@QEAAXXZ @ 0x18006E754 (-CheckDiskSpace@CLowDiskSpaceUI@@QEAAXXZ.c)
+ *     ?QueryContinue@CLowDiskSpaceUI@@UEAAJXZ @ 0x18020FD30 (-QueryContinue@CLowDiskSpaceUI@@UEAAJXZ.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ @ 0x18000D190 (-InternalRelease@-$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ?InternalRelease@?$ComPtr@UISyncRootManager@@@WRL@Microsoft@@IEAAKXZ @ 0x18000D3C0 (-InternalRelease@-$ComPtr@UISyncRootManager@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ @ 0x18003FC1C (-_Free@-$NativeString@V-$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ.c)
+ *     ?SHRegSetDWORD@@YAJPEAUHKEY__@@PEBG1K@Z @ 0x18004D2F0 (-SHRegSetDWORD@@YAJPEAUHKEY__@@PEBG1K@Z.c)
+ *     ?_StateFromFreeSpace@CLowDiskSpaceUI@@AEAA?AW4LOWDISK_STATE@@T_ULARGE_INTEGER@@0@Z @ 0x18006E8C4 (-_StateFromFreeSpace@CLowDiskSpaceUI@@AEAA-AW4LOWDISK_STATE@@T_ULARGE_INTEGER@@0@Z.c)
+ *     __security_check_cookie @ 0x180105D80 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1801183B0 (_guard_dispatch_icall_nop.c)
+ *     ??$As@UISyncRootManagerPriv@@@?$ComPtr@UISyncRootManager@@@WRL@Microsoft@@QEBAJV?$ComPtrRef@V?$ComPtr@UISyncRootManagerPriv@@@WRL@Microsoft@@@Details@12@@Z @ 0x18020DFF8 (--$As@UISyncRootManagerPriv@@@-$ComPtr@UISyncRootManager@@@WRL@Microsoft@@QEBAJV-$ComPtrRef@V-$C.c)
+ *     ?_DurationFromNow@CLowDiskSpaceUI@@AEAA_KAEBU_FILETIME@@@Z @ 0x18021239C (-_DurationFromNow@CLowDiskSpaceUI@@AEAA_KAEBU_FILETIME@@@Z.c)
+ *     ?_ExecuteOptinState@CLowDiskSpaceUI@@AEAAJT_ULARGE_INTEGER@@0@Z @ 0x180212418 (-_ExecuteOptinState@CLowDiskSpaceUI@@AEAAJT_ULARGE_INTEGER@@0@Z.c)
+ *     ?_ExecuteStoragePolicies@CLowDiskSpaceUI@@AEAAJT_ULARGE_INTEGER@@0PEAH@Z @ 0x1802125D8 (-_ExecuteStoragePolicies@CLowDiskSpaceUI@@AEAAJT_ULARGE_INTEGER@@0PEAH@Z.c)
+ *     ?_ShouldExecuteStoragePolicies@CLowDiskSpaceUI@@AEAAJT_ULARGE_INTEGER@@0PEAKPEAH@Z @ 0x180212B7C (-_ShouldExecuteStoragePolicies@CLowDiskSpaceUI@@AEAAJT_ULARGE_INTEGER@@0PEAKPEAH@Z.c)
+ */
+
+__int64 __fastcall CLowDiskSpaceUI::_GetCurrentState(__int64 a1, int a2)
+{
+  int v2; // edi
+  unsigned int v5; // r14d
+  CLowDiskSpaceUI *v6; // rcx
+  int ShouldExecuteStoragePolicies; // eax
+  __int64 v9; // rbx
+  unsigned int v10; // r12d
+  __int64 v11; // rcx
+  __int64 v12; // rbx
+  __int64 v13; // rbx
+  LPVOID v14; // rbx
+  __int64 v15; // rcx
+  CLowDiskSpaceUI *v16; // rcx
+  bool v17; // zf
+  int v18; // [rsp+30h] [rbp-59h] BYREF
+  int v19; // [rsp+34h] [rbp-55h] BYREF
+  __int64 v20; // [rsp+38h] [rbp-51h] BYREF
+  ULARGE_INTEGER TotalNumberOfFreeBytes; // [rsp+40h] [rbp-49h] BYREF
+  ULARGE_INTEGER TotalNumberOfBytes; // [rsp+48h] [rbp-41h] BYREF
+  __int64 v23; // [rsp+50h] [rbp-39h] BYREF
+  LPVOID ppv; // [rsp+58h] [rbp-31h] BYREF
+  int v25; // [rsp+60h] [rbp-29h] BYREF
+  __int64 v26; // [rsp+68h] [rbp-21h] BYREF
+  __int64 v27; // [rsp+70h] [rbp-19h] BYREF
+  __int64 v28; // [rsp+78h] [rbp-11h]
+  __int64 v29; // [rsp+80h] [rbp-9h]
+  __int64 v30; // [rsp+88h] [rbp-1h] BYREF
+  __int64 v31; // [rsp+90h] [rbp+7h]
+  __int64 v32; // [rsp+98h] [rbp+Fh]
+  __int64 v33; // [rsp+A0h] [rbp+17h] BYREF
+  ULARGE_INTEGER FreeBytesAvailableToCaller; // [rsp+A8h] [rbp+1Fh] BYREF
+
+  v2 = 0;
+  v19 = 0;
+  v18 = 0;
+  v5 = 9;
+  if ( GetDiskFreeSpaceExW(
+         (LPCWSTR)(a1 + 12),
+         &FreeBytesAvailableToCaller,
+         &TotalNumberOfBytes,
+         &TotalNumberOfFreeBytes) )
+  {
+    v5 = ((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD))CLowDiskSpaceUI::_StateFromFreeSpace)(
+           a1,
+           (ULARGE_INTEGER)TotalNumberOfBytes.QuadPart,
+           (ULARGE_INTEGER)TotalNumberOfFreeBytes.QuadPart);
+  }
+  if ( !*(_DWORD *)(a1 + 40) )
+  {
+LABEL_4:
+    if ( !a2 )
+      return v5;
+    goto LABEL_9;
+  }
+  if ( !a2 )
+  {
+    if ( v5 != 9 )
+      return v5;
+    ShouldExecuteStoragePolicies = CLowDiskSpaceUI::_ShouldExecuteStoragePolicies(
+                                     v6,
+                                     TotalNumberOfBytes,
+                                     TotalNumberOfFreeBytes,
+                                     0LL,
+                                     &v18);
+    if ( ShouldExecuteStoragePolicies < 0 && !v18 )
+      return v5;
+    v5 = 10;
+    goto LABEL_4;
+  }
+LABEL_9:
+  if ( *(_DWORD *)(a1 + 40) )
+  {
+    if ( v5 == 5 )
+    {
+      CLowDiskSpaceUI::_ExecuteOptinState((CLowDiskSpaceUI *)a1, TotalNumberOfBytes, TotalNumberOfFreeBytes);
+    }
+    else if ( v5 == 8 )
+    {
+      *(_DWORD *)(a1 + 36) = 0;
+      v19 = 0;
+      if ( (int)GetStoragePolicySettings(0LL, 0LL, &v19) >= 0 && v19 )
+      {
+        ppv = 0LL;
+        v26 = 0LL;
+        v23 = 0LL;
+        v20 = 0LL;
+        v30 = 0LL;
+        v31 = 0LL;
+        v32 = 0LL;
+        v27 = 0LL;
+        v28 = 0LL;
+        v29 = 0LL;
+        v18 = 0;
+        Microsoft::WRL::ComPtr<ISyncRootManager>::InternalRelease((__int64 *)&ppv);
+        if ( CoCreateInstance(&CLSID_SyncRootManager, 0LL, 1u, &GUID_387fdb83_dd33_4995_9d2d_1f647e846705, &ppv) >= 0
+          && (int)Microsoft::WRL::ComPtr<ISyncRootManager>::As<ISyncRootManagerPriv>(&ppv, &v26) >= 0 )
+        {
+          v9 = v26;
+          Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v23);
+          if ( (*(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v9 + 24LL))(v9, &v23) >= 0
+            && (*(int (__fastcall **)(__int64, int *))(*(_QWORD *)v23 + 24LL))(v23, &v18) >= 0 )
+          {
+            v10 = 0;
+            if ( v18 )
+            {
+              while ( 1 )
+              {
+                v11 = v20;
+                v12 = v23;
+                if ( v20 )
+                {
+                  v20 = 0LL;
+                  (*(void (__fastcall **)(__int64))(*(_QWORD *)v11 + 16LL))(v11);
+                }
+                if ( (*(int (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v12 + 32LL))(
+                       v12,
+                       v10,
+                       &GUID_978828a7_a119_403f_a326_59f828bf5c0f,
+                       &v20) >= 0 )
+                {
+                  v13 = v20;
+                  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v30);
+                  v31 = -1LL;
+                  v32 = -1LL;
+                  if ( (*(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v13 + 24LL))(v13, &v30) >= 0 )
+                  {
+                    v14 = ppv;
+                    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v27);
+                    v28 = -1LL;
+                    v29 = -1LL;
+                    if ( (*(int (__fastcall **)(LPVOID, __int64, _QWORD, __int64 *))(*(_QWORD *)v14 + 136LL))(
+                           v14,
+                           v30,
+                           0LL,
+                           &v27) >= 0 )
+                    {
+                      v25 = 0;
+                      v33 = 0LL;
+                      if ( (int)CfGetSyncRootInfoByPath(v27, 0LL, &v33, 8LL, &v25) >= 0 )
+                        break;
+                    }
+                  }
+                }
+                if ( ++v10 >= v18 )
+                  goto LABEL_34;
+              }
+              *(_DWORD *)(a1 + 36) = 1;
+            }
+          }
+        }
+LABEL_34:
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v27);
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v30);
+        v15 = v20;
+        if ( v20 )
+        {
+          v20 = 0LL;
+          (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 16LL))(v15);
+        }
+        Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v23);
+        Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v26);
+        Microsoft::WRL::ComPtr<ISyncRootManager>::InternalRelease((__int64 *)&ppv);
+      }
+      if ( !*(_DWORD *)(a1 + 36) )
+        v5 = 9;
+    }
+    else
+    {
+      if ( (int)CLowDiskSpaceUI::_ExecuteStoragePolicies(
+                  (CLowDiskSpaceUI *)a1,
+                  TotalNumberOfBytes,
+                  TotalNumberOfFreeBytes,
+                  &v19) >= 0
+        && v19
+        && GetDiskFreeSpaceExW(
+             (LPCWSTR)(a1 + 12),
+             &FreeBytesAvailableToCaller,
+             &TotalNumberOfBytes,
+             &TotalNumberOfFreeBytes) )
+      {
+        v5 = ((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD))CLowDiskSpaceUI::_StateFromFreeSpace)(
+               a1,
+               (ULARGE_INTEGER)TotalNumberOfBytes.QuadPart,
+               (ULARGE_INTEGER)TotalNumberOfFreeBytes.QuadPart);
+      }
+      if ( v5 != 9
+        && CLowDiskSpaceUI::_DurationFromNow(v16, (const struct _FILETIME *)(a1 + 52)) > 0xC92A69C000LL
+        && *(_DWORD *)(a1 + 80) < 3u )
+      {
+        v2 = 1;
+      }
+      v17 = *(_DWORD *)(a1 + 32) == 3;
+      *(_DWORD *)(a1 + 36) = v2;
+      if ( v17 && v5 == 9 )
+      {
+        SHRegSetDWORD(
+          HKEY_CURRENT_USER,
+          L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\DiskSpaceChecking",
+          L"DialogDisplayCount",
+          0);
+        WinSqmIncrementDWORD(0LL, 12777LL, 1LL);
+      }
+    }
+  }
+  else if ( *(_DWORD *)(a1 + 32) != v5 )
+  {
+    LOBYTE(v2) = *(_DWORD *)(a1 + 32) > (int)v5;
+    *(_DWORD *)(a1 + 36) = v2;
+  }
+  *(_DWORD *)(a1 + 32) = v5;
+  return v5;
+}

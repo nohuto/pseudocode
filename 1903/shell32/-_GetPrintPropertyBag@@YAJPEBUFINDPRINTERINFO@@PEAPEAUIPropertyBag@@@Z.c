@@ -1,0 +1,54 @@
+/*
+ * XREFs of ?_GetPrintPropertyBag@@YAJPEBUFINDPRINTERINFO@@PEAPEAUIPropertyBag@@@Z @ 0x18050311C
+ * Callers:
+ *     ?_FindPrinterThreadProc@@YAKPEAX@Z @ 0x180502F90 (-_FindPrinterThreadProc@@YAKPEAX@Z.c)
+ * Callees:
+ *     __security_check_cookie @ 0x180105910 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180118FC0 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall _GetPrintPropertyBag(const struct FINDPRINTERINFO *a1, struct IPropertyBag **a2)
+{
+  struct IPropertyBag *v3; // rcx
+  HRESULT v4; // ebx
+  const WCHAR *v6; // r8
+  const WCHAR *v7; // r8
+  void *ppv; // [rsp+20h] [rbp-18h] BYREF
+
+  *a2 = 0LL;
+  v3 = 0LL;
+  v4 = 0;
+  ppv = 0LL;
+  if ( *(_OWORD *)a1 == 0LL && !*((_QWORD *)a1 + 2) )
+    goto LABEL_14;
+  v4 = PSCreateMemoryPropertyStore(&GUID_55272a00_42cb_11ce_8135_00aa004bb851, &ppv);
+  if ( v4 < 0 )
+    goto LABEL_16;
+  if ( *(_QWORD *)a1 )
+    v4 = PSPropertyBag_WriteStr((IPropertyBag *)ppv, L"printName", *(LPCWSTR *)a1);
+  v6 = (const WCHAR *)*((_QWORD *)a1 + 1);
+  if ( v6 && v4 >= 0 )
+    v4 = PSPropertyBag_WriteStr((IPropertyBag *)ppv, L"printLocation", v6);
+  v7 = (const WCHAR *)*((_QWORD *)a1 + 2);
+  if ( v7 )
+  {
+    if ( v4 < 0 )
+      goto LABEL_16;
+    v4 = PSPropertyBag_WriteStr((IPropertyBag *)ppv, L"printModel", v7);
+  }
+  if ( v4 >= 0 )
+  {
+    v3 = (struct IPropertyBag *)ppv;
+    goto LABEL_14;
+  }
+LABEL_16:
+  v3 = (struct IPropertyBag *)ppv;
+  if ( ppv )
+  {
+    (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);
+    return (unsigned int)v4;
+  }
+LABEL_14:
+  *a2 = v3;
+  return (unsigned int)v4;
+}

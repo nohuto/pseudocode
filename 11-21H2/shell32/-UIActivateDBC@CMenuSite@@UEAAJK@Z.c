@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?UIActivateDBC@CMenuSite@@UEAAJK@Z @ 0x1805BA710
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop @ 0x180134750 (_guard_xfg_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CMenuSite::UIActivateDBC(CMenuSite *this, int a2)
+{
+  __int64 v2; // rcx
+  unsigned int v3; // r8d
+
+  v2 = *((_QWORD *)this + 10);
+  v3 = 0;
+  if ( v2 )
+  {
+    LOBYTE(v3) = a2 != 0;
+    return (*(unsigned int (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v2 + 40LL))(v2, v3);
+  }
+  return v3;
+}

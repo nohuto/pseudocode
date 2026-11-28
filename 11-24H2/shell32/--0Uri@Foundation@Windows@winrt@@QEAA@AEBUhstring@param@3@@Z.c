@@ -1,0 +1,38 @@
+/*
+ * XREFs of ??0Uri@Foundation@Windows@winrt@@QEAA@AEBUhstring@param@3@@Z @ 0x180373984
+ * Callers:
+ *     ?OnEvent@CStatusBarModuleInner@@UEAAXPEAUEvent@DirectUI@@@Z @ 0x180151A30 (-OnEvent@CStatusBarModuleInner@@UEAAXPEAUEvent@DirectUI@@@Z.c)
+ * Callees:
+ *     ??$call@AEAV_lambda_0a61d549bec6c444b35123f4c9509ca7_@@@?$factory_cache_entry@UUri@Foundation@Windows@winrt@@UIUriRuntimeClassFactory@234@@impl@winrt@@QEAA?A_PAEAV_lambda_0a61d549bec6c444b35123f4c9509ca7_@@@Z @ 0x180373404 (--$call@AEAV_lambda_0a61d549bec6c444b35123f4c9509ca7_@@@-$factory_cache_entry@UUri@Foundation@Wi.c)
+ *     ??R_lambda_816e5b17824c2b4f156ead7a588ba683_@@QEBA@AEBUIMicrosoftGraphRecentItemsManagerExtensionStatics@Internal@Windows@winrt@@@Z @ 0x180373A30 (--R_lambda_816e5b17824c2b4f156ead7a588ba683_@@QEBA@AEBUIMicrosoftGraphRecentItemsManagerExtensio.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+winrt::Windows::Foundation::Uri *__fastcall winrt::Windows::Foundation::Uri::Uri(
+        winrt::Windows::Foundation::Uri *this,
+        const struct winrt::param::hstring *a2)
+{
+  const struct winrt::param::hstring *v4; // [rsp+30h] [rbp+8h] BYREF
+  __int64 *v5; // [rsp+38h] [rbp+10h]
+
+  v4 = a2;
+  v5 = &qword_180744418;
+  _InterlockedIncrement64(&qword_180744418);
+  if ( winrt::impl::factory_cache_entry_v<winrt::Windows::Foundation::Uri,winrt::Windows::Foundation::IUriRuntimeClassFactory> )
+  {
+    _lambda_816e5b17824c2b4f156ead7a588ba683_::operator()(
+      &v4,
+      this,
+      &winrt::impl::factory_cache_entry_v<winrt::Windows::Foundation::Uri,winrt::Windows::Foundation::IUriRuntimeClassFactory>);
+    _InterlockedDecrement64(&qword_180744418);
+  }
+  else
+  {
+    _InterlockedDecrement64(&qword_180744418);
+    winrt::impl::factory_cache_entry<winrt::Windows::Foundation::Uri,winrt::Windows::Foundation::IUriRuntimeClassFactory>::call<_lambda_0a61d549bec6c444b35123f4c9509ca7_ &>(
+      (__int64)this,
+      (__int64)this,
+      (__int64)&v4);
+  }
+  return this;
+}

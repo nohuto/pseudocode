@@ -1,0 +1,16 @@
+/*
+ * XREFs of _std::vector_Microsoft::Diagnostics::EventMetadata::PROVIDER_STATS_std::allocator_Microsoft::Diagnostics::EventMetadata::PROVIDER_STATS___::_Emplace_reallocate__GUID_const_&_unsigned_int_unsigned___int64_const_&__::_1_::catch$0 @ 0x180369C9E
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z @ 0x18003B010 (--$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z.c)
+ *     _CxxThrowException_0 @ 0x180169AD8 (_CxxThrowException_0.c)
+ */
+
+void __fastcall __noreturn std::vector_Microsoft::Diagnostics::EventMetadata::PROVIDER_STATS_std::allocator_Microsoft::Diagnostics::EventMetadata::PROVIDER_STATS___::_Emplace_reallocate__GUID_const___unsigned_int_unsigned___int64_const____::_1_::catch_0(
+        __int64 a1,
+        __int64 a2)
+{
+  std::_Deallocate<16,0>(*(char **)(a2 + 88), 32LL * *(_QWORD *)(a2 + 80));
+  throw;
+}

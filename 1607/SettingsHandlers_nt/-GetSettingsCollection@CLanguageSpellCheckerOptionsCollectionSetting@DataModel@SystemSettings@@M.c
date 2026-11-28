@@ -1,0 +1,140 @@
+/*
+ * XREFs of ?GetSettingsCollection@CLanguageSpellCheckerOptionsCollectionSetting@DataModel@SystemSettings@@MEAAJXZ @ 0x180108080
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$AutoTlsPtr@UTracingContext@TracingInternal@@@TracingInternal@@QEAA@XZ @ 0x18000FD4C (--1-$AutoTlsPtr@UTracingContext@TracingInternal@@@TracingInternal@@QEAA@XZ.c)
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180010CD8 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     _guard_dispatch_icall_nop @ 0x18003FAF0 (_guard_dispatch_icall_nop.c)
+ *     ?InternalUnlock@SyncLockShared@Details@Wrappers@WRL@Microsoft@@AEAAXXZ @ 0x180050ED4 (-InternalUnlock@SyncLockShared@Details@Wrappers@WRL@Microsoft@@AEAAXXZ.c)
+ *     WPP_SF_sq @ 0x18005D5E0 (WPP_SF_sq.c)
+ *     WPP_SF_sqd @ 0x18005D650 (WPP_SF_sqd.c)
+ *     ?InsertAtInternal@?$Vector@PEAUISettingItem@DataModel@SystemSettings@@U?$DefaultEqualityPredicate@PEAUISettingItem@DataModel@SystemSettings@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUISettingItem@DataModel@SystemSettings@@@5678@U?$VectorOptions@PEAUISettingItem@DataModel@SystemSettings@@$00$00$0A@@5678@@Internal@Collections@Foundation@Windows@@AEAAJIPEAUISettingItem@DataModel@SystemSettings@@_N@Z @ 0x180061920 (-InsertAtInternal@-$Vector@PEAUISettingItem@DataModel@SystemSettings@@U-$DefaultEqualityPredicat.c)
+ *     ?LockShared@SRWLock@Wrappers@WRL@Microsoft@@QEAA?AVSyncLockShared@Details@234@XZ @ 0x180064B7C (-LockShared@SRWLock@Wrappers@WRL@Microsoft@@QEAA-AVSyncLockShared@Details@234@XZ.c)
+ *     ?CreateInstance@CLanguageSpellCheckerOptionSetting@DataModel@SystemSettings@@SAJPEAVCTextServicesData@@PEAUSpellCheckerOptionItem@@PEAPEAV123@@Z @ 0x180104BCC (-CreateInstance@CLanguageSpellCheckerOptionSetting@DataModel@SystemSettings@@SAJPEAVCTextService.c)
+ *     ??$GetMinimumPayloadStateForBestMatches@PEAW4PayloadType@@@CLanguageFeaturesOnDemandSingleton@@QEBA?AW4PayloadState@@AEBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@PEAW4PayloadType@@1@Z @ 0x180132CA4 (--$GetMinimumPayloadStateForBestMatches@PEAW4PayloadType@@@CLanguageFeaturesOnDemandSingleton@@Q.c)
+ */
+
+// Hidden C++ exception states: #wind=5
+__int64 __fastcall SystemSettings::DataModel::CLanguageSpellCheckerOptionsCollectionSetting::GetSettingsCollection(
+        SystemSettings::DataModel::CLanguageSpellCheckerOptionsCollectionSetting *this)
+{
+  RTL_SRWLOCK *Value; // rdi
+  unsigned int v3; // ecx
+  __int64 v4; // rcx
+  int v5; // ebx
+  unsigned __int64 v6; // r12
+  unsigned __int64 v7; // r15
+  struct SpellCheckerOptionItem *v8; // rbx
+  unsigned int v9; // edx
+  __int64 v10; // r14
+  int v12; // [rsp+28h] [rbp-28h]
+  RTL_SRWLOCK *v13[4]; // [rsp+30h] [rbp-20h] BYREF
+  __int64 v14; // [rsp+90h] [rbp+40h] BYREF
+  DWORD v15; // [rsp+98h] [rbp+48h] BYREF
+  struct SystemSettings::DataModel::CLanguageSpellCheckerOptionSetting *v16; // [rsp+A0h] [rbp+50h] BYREF
+  int TlsValue; // [rsp+A8h] [rbp+58h] BYREF
+
+  v13[1] = (RTL_SRWLOCK *)-2LL;
+  Value = (RTL_SRWLOCK *)TlsGetValue(__g_tracingTlsSlot);
+  v15 = -1;
+  if ( !Value )
+  {
+    Value = (RTL_SRWLOCK *)&TlsValue;
+    TlsValue = 0;
+    v15 = __g_tracingTlsSlot;
+    TlsSetValue(__g_tracingTlsSlot, &TlsValue);
+  }
+  v13[2] = Value;
+  if ( Value )
+    ++LODWORD(Value->Ptr);
+  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && *((char *)WPP_GLOBAL_Control + 28) < 0 )
+  {
+    v3 = 5 * LODWORD(Value->Ptr);
+    if ( v3 > 0x1E1 )
+      WPP_SF_sq(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x7Eu,
+        &WPP_4daa883a16a031269789f5f54bdf87b1_Traceguids,
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                ",
+        (char *)this - 64);
+    else
+      WPP_SF_sq(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x7Eu,
+        &WPP_4daa883a16a031269789f5f54bdf87b1_Traceguids,
+        &asc_1803997F0[479LL - v3],
+        (char *)this - 64);
+  }
+  Microsoft::WRL::Wrappers::SRWLock::LockShared((RTL_SRWLOCK *)this + 26, v13);
+  v5 = 0;
+  v6 = *(_QWORD *)(*((_QWORD *)this + 27) + 104LL);
+  if ( v6 )
+  {
+    LODWORD(v14) = 1;
+    if ( (int)CLanguageFeaturesOnDemandSingleton::GetMinimumPayloadStateForBestMatches<enum PayloadType *>(
+                v4,
+                (char *)this + 232,
+                &v14,
+                (char *)&v14 + 4) >= 5 )
+    {
+      v7 = 0LL;
+      do
+      {
+        if ( v7 >= v6 )
+          break;
+        v8 = *(struct SpellCheckerOptionItem **)(*(_QWORD *)(*((_QWORD *)this + 27) + 96LL) + 8 * v7);
+        v16 = 0LL;
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16);
+        v5 = SystemSettings::DataModel::CLanguageSpellCheckerOptionSetting::CreateInstance(
+               *((struct CTextServicesData **)this + 27),
+               v8,
+               &v16);
+        if ( v5 >= 0 )
+        {
+          v14 = 0LL;
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v14);
+          v5 = (**(__int64 (__fastcall ***)(struct SystemSettings::DataModel::CLanguageSpellCheckerOptionSetting *, GUID *, __int64 *))v16)(
+                 v16,
+                 &GUID_40c037cc_d8bf_489e_8697_d66baa3221bf,
+                 &v14);
+          if ( v5 >= 0 )
+            v5 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::ISettingItem *,1,1,0>>::InsertAtInternal(
+                   *((_QWORD *)this + 25),
+                   0,
+                   v14,
+                   1);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v14);
+        }
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16);
+        ++v7;
+      }
+      while ( v5 >= 0 );
+    }
+  }
+  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && *((char *)WPP_GLOBAL_Control + 28) < 0 )
+  {
+    v9 = 5 * LODWORD(Value->Ptr);
+    if ( v9 > 0x1E1 )
+      v10 = 0LL;
+    else
+      v10 = 479LL - v9;
+    v12 = v5;
+    WPP_SF_sqd(
+      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      0x7Fu,
+      &WPP_4daa883a16a031269789f5f54bdf87b1_Traceguids,
+      &asc_1803997F0[v10],
+      (char *)this - 64,
+      v12);
+  }
+  Microsoft::WRL::Wrappers::Details::SyncLockShared::InternalUnlock(v13);
+  if ( Value )
+    --LODWORD(Value->Ptr);
+  TracingInternal::AutoTlsPtr<TracingInternal::TracingContext>::~AutoTlsPtr<TracingInternal::TracingContext>(&v15);
+  return (unsigned int)v5;
+}

@@ -1,11 +1,11 @@
 /*
- * XREFs of PmDecrementPendingPartitionsCount @ 0x1C000253C
+ * XREFs of PmDecrementPendingPartitionsCount @ 0x1C000256C
  * Callers:
- *     ?PmNotificationWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z @ 0x1C0001F80 (-PmNotificationWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z.c)
- *     ?PmGivePartition@@YAXPEAU_DEVICE_EXTENSION@@PEAU_PARTITION_EXTENSION@@@Z @ 0x1C0009B70 (-PmGivePartition@@YAXPEAU_DEVICE_EXTENSION@@PEAU_PARTITION_EXTENSION@@@Z.c)
- *     PartitionIoctlVolumePostOnline @ 0x1C000A4CC (PartitionIoctlVolumePostOnline.c)
+ *     ?PmNotificationWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z @ 0x1C0001FB0 (-PmNotificationWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z.c)
+ *     ?PmGivePartition@@YAXPEAU_DEVICE_EXTENSION@@PEAU_PARTITION_EXTENSION@@@Z @ 0x1C0009BDC (-PmGivePartition@@YAXPEAU_DEVICE_EXTENSION@@PEAU_PARTITION_EXTENSION@@@Z.c)
+ *     PartitionIoctlVolumePostOnline @ 0x1C000A53C (PartitionIoctlVolumePostOnline.c)
  * Callees:
- *     PmSendDeviceControl @ 0x1C0021354 (PmSendDeviceControl.c)
+ *     PmSendDeviceControl @ 0x1C0022804 (PmSendDeviceControl.c)
  */
 
 int __fastcall PmDecrementPendingPartitionsCount(__int64 a1, int a2)
@@ -23,7 +23,7 @@ int __fastcall PmDecrementPendingPartitionsCount(__int64 a1, int a2)
   __int64 *v14; // rax
   _QWORD *v15; // rax
   __int64 *v16; // rax
-  IRP *v17; // rcx
+  __int64 *v17; // rcx
   __int64 *v19; // [rsp+40h] [rbp-10h] BYREF
   __int64 **v20; // [rsp+48h] [rbp-8h]
 
@@ -81,10 +81,10 @@ LABEL_19:
         goto LABEL_19;
       v19 = (__int64 *)*v19;
       v16[1] = (__int64)&v19;
-      v17 = (IRP *)(v8 - 21);
-      v17->IoStatus.Status = 0;
-      v17->IoStatus.Information = 0LL;
-      IofCompleteRequest(v17, 0);
+      v17 = v8 - 21;
+      *((_DWORD *)v17 + 12) = 0;
+      v17[7] = 0LL;
+      IofCompleteRequest((PIRP)v17, 0);
     }
     if ( a2 )
       LODWORD(v9) = PmSendDeviceControl(*(PDEVICE_OBJECT *)(a1 + 16), 0x7C220u, (PVOID)(a1 + 168), 4u, 0LL, 0, 0);

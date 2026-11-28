@@ -1,0 +1,60 @@
+/*
+ * XREFs of ?CreateInstance@?$CComObject@V?$CComEnum@UIEnumConnections@@$1?IID_IEnumConnections@@3U_GUID@@BUtagCONNECTDATA@@V?$_Copy@UtagCONNECTDATA@@@ATL@@VCComSingleThreadModel@6@@ATL@@@ATL@@SAJPEAPEAV12@@Z @ 0x1804CD86C
+ * Callers:
+ *     ?Clone@?$CComEnumImpl@UIEnumConnections@@$1?IID_IEnumConnections@@3U_GUID@@BUtagCONNECTDATA@@V?$_Copy@UtagCONNECTDATA@@@ATL@@V?$CComEnum@UIEnumConnections@@$1?IID_IEnumConnections@@3U_GUID@@BUtagCONNECTDATA@@V?$_Copy@UtagCONNECTDATA@@@ATL@@VCComSingleThreadModel@6@@6@@ATL@@UEAAJPEAPEAUIEnumConnections@@@Z @ 0x1804CD070 (-Clone@-$CComEnumImpl@UIEnumConnections@@$1-IID_IEnumConnections@@3U_GUID@@BUtagCONNECTDATA@@V-$.c)
+ * Callees:
+ *     ??2@YAPEAX_K@Z @ 0x180058170 (--2@YAPEAX_K@Z.c)
+ *     __security_check_cookie @ 0x1801117C0 (__security_check_cookie.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall ATL::CComObject<ATL::CComEnum<IEnumConnections,&_GUID const IID_IEnumConnections,tagCONNECTDATA,ATL::_Copy<tagCONNECTDATA>,ATL::CComSingleThreadModel>>::CreateInstance(
+        _QWORD *a1)
+{
+  __int64 result; // rax
+  char *v3; // rax
+  _QWORD *v4; // rbx
+  BYTE *v5; // rsi
+  LSTATUS v6; // eax
+  HKEY hKey; // [rsp+38h] [rbp-20h] BYREF
+  DWORD Type; // [rsp+40h] [rbp-18h] BYREF
+  DWORD cbData; // [rsp+44h] [rbp-14h] BYREF
+
+  if ( !a1 )
+    return 2147500035LL;
+  *a1 = 0LL;
+  v3 = (char *)operator new(0x40uLL);
+  v4 = v3;
+  if ( v3 )
+  {
+    *((_QWORD *)v3 + 1) = 0LL;
+    *((_QWORD *)v3 + 4) = 0LL;
+    *((_QWORD *)v3 + 3) = 0LL;
+    *((_QWORD *)v3 + 2) = 0LL;
+    *((_DWORD *)v3 + 10) = 0;
+    *((_DWORD *)v3 + 12) = 0;
+    v5 = (BYTE *)(v3 + 60);
+    *((_DWORD *)v3 + 15) = 1;
+    hKey = 0LL;
+    if ( !RegOpenKeyExW(HKEY_LOCAL_MACHINE, L"SOFTWARE\\Microsoft\\Ole", 0, 0x20019u, &hKey) )
+    {
+      Type = 0;
+      cbData = 4;
+      v6 = RegQueryValueExW(hKey, L"EnableATLEnumClassLock", 0LL, &Type, v5, &cbData);
+      if ( Type != 4 )
+        v6 = 13;
+      if ( v6 )
+        *(_DWORD *)v5 = 1;
+      RegCloseKey(hKey);
+    }
+    *v4 = &ATL::CComObject<ATL::CComEnum<IEnumConnections,&_GUID const IID_IEnumConnections,tagCONNECTDATA,ATL::_Copy<tagCONNECTDATA>,ATL::CComSingleThreadModel>>::`vftable';
+    _InterlockedIncrement(&dword_1806D7E08);
+  }
+  else
+  {
+    v4 = 0LL;
+  }
+  result = v4 == 0LL ? 0x8007000E : 0;
+  *a1 = v4;
+  return result;
+}

@@ -1,0 +1,47 @@
+/*
+ * XREFs of ?s_CreateInstance@CBitBucketPropertyStore@@SAJPEAVCBitBucket@@PEFBU_ITEMID_CHILD@@AEBU_GUID@@PEAPEAX@Z @ 0x1802EC39C
+ * Callers:
+ *     ?BindToObject@CBitBucket@@UEAAJPEFBU_ITEMIDLIST_RELATIVE@@PEAUIBindCtx@@AEBU_GUID@@PEAPEAX@Z @ 0x1802E7C60 (-BindToObject@CBitBucket@@UEAAJPEFBU_ITEMIDLIST_RELATIVE@@PEAUIBindCtx@@AEBU_GUID@@PEAPEAX@Z.c)
+ * Callees:
+ *     ?HAllocAndZero@DirectUI@@YAPEAX_K@Z @ 0x180050480 (-HAllocAndZero@DirectUI@@YAPEAX_K@Z.c)
+ *     ?SHILCloneFirst@@YAJPEFBU_ITEMIDLIST_RELATIVE@@PEAPEAU_ITEMID_CHILD@@@Z @ 0x1800B0B48 (-SHILCloneFirst@@YAJPEFBU_ITEMIDLIST_RELATIVE@@PEAPEAU_ITEMID_CHILD@@@Z.c)
+ *     ?Release@CBitBucketPropertyStore@@UEAAKXZ @ 0x1802E9E20 (-Release@CBitBucketPropertyStore@@UEAAKXZ.c)
+ */
+
+__int64 __fastcall CBitBucketPropertyStore::s_CreateInstance(
+        struct CBitBucket *a1,
+        const struct _ITEMID_CHILD *a2,
+        const struct _GUID *a3,
+        void **a4)
+{
+  struct _ITEMID_CHILD **v7; // rax
+  struct _ITEMID_CHILD **v8; // rbx
+  HRESULT v9; // edi
+
+  v7 = (struct _ITEMID_CHILD **)DirectUI::HAllocAndZero((DirectUI *)0x28);
+  v8 = v7;
+  if ( v7 )
+  {
+    *((_DWORD *)v7 + 4) = 1;
+    *v7 = (struct _ITEMID_CHILD *)&CBitBucketPropertyStore::`vftable'{for `IPropertyStore'};
+    v7[1] = (struct _ITEMID_CHILD *)&CBitBucketPropertyStore::`vftable'{for `IObjectWithClassIdentity'};
+    v7[3] = a1;
+    _InterlockedIncrement((volatile signed __int32 *)a1 + 20);
+  }
+  else
+  {
+    v8 = 0LL;
+  }
+  if ( v8 )
+  {
+    v9 = SHILCloneFirst(a2, v8 + 4);
+    if ( v9 >= 0 )
+      v9 = QISearch(v8, &stru_180580140, &GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99, a4);
+    CBitBucketPropertyStore::Release((CBitBucketPropertyStore *)v8);
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return (unsigned int)v9;
+}

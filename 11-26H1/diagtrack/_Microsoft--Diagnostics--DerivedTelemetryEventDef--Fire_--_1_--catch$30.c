@@ -1,0 +1,21 @@
+/*
+ * XREFs of _Microsoft::Diagnostics::DerivedTelemetryEventDef::Fire_::_1_::catch$30 @ 0x180385686
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Log_CaughtException@in1diag3@details@wil@@YAJPEAXIPEBD@Z @ 0x1801A3C8C (-Log_CaughtException@in1diag3@details@wil@@YAJPEAXIPEBD@Z.c)
+ */
+
+__int64 __fastcall Microsoft::Diagnostics::DerivedTelemetryEventDef::Fire_::_1_::catch_30(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        const char *a4)
+{
+  wil::details::in1diag3::Log_CaughtException(
+    *(wil::details::in1diag3 **)(a2 + 1672),
+    (void *)0x39,
+    (int)"onecore\\base\\telemetry\\utc\\service\\scenarios\\telemetryevents\\derivedtelemetryevent.cpp",
+    a4);
+  return 0LL;
+}

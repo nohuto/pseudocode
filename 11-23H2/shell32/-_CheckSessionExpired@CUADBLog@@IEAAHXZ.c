@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?_CheckSessionExpired@CUADBLog@@IEAAHXZ @ 0x1800E0244
+ * Callers:
+ *     ?GarbageCollect@CUADBLog@@QEAAXPEAH@Z @ 0x18008467C (-GarbageCollect@CUADBLog@@QEAAXPEAH@Z.c)
+ *     ?SetUserTime@CUADBLog@@QEAAJPEBGKPEAH@Z @ 0x18061D514 (-SetUserTime@CUADBLog@@QEAAJPEBGKPEAH@Z.c)
+ * Callees:
+ *     ?_LoadSession@CUADBLog@@IEAAJXZ @ 0x1800E0280 (-_LoadSession@CUADBLog@@IEAAJXZ.c)
+ *     ?_ScheduleSnapR@CUADBLog@@IEAAXXZ @ 0x18061DB0C (-_ScheduleSnapR@CUADBLog@@IEAAXXZ.c)
+ */
+
+__int64 __fastcall CUADBLog::_CheckSessionExpired(CUADBLog *this)
+{
+  unsigned int v2; // edi
+
+  v2 = 0;
+  CUADBLog::_LoadSession(this);
+  if ( *((_DWORD *)this + 311) >= g_dwSessTime )
+  {
+    CUADBLog::_ScheduleSnapR(this);
+    return 1;
+  }
+  return v2;
+}

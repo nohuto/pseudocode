@@ -1,0 +1,22 @@
+/*
+ * XREFs of _wil::details::RunFeatureDispatch__lambda_debcb0026eff91acc619fff51beac2d1__&__::_1_::dtor$0 @ 0x1800D7C45
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$cloud_store_data@UQuietMoment@DoNotDisturb@Data@Windows@@@wil@@QEAA@XZ @ 0x1800DDE40 (--1-$cloud_store_data@UQuietMoment@DoNotDisturb@Data@Windows@@@wil@@QEAA@XZ.c)
+ */
+
+__int64 __fastcall wil::details::RunFeatureDispatch__lambda_debcb0026eff91acc619fff51beac2d1_____::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2)
+{
+  __int64 result; // rax
+
+  result = *(_DWORD *)(a2 + 32) & 1;
+  if ( (_DWORD)result )
+  {
+    *(_DWORD *)(a2 + 32) &= ~1u;
+    return wil::cloud_store_data<Windows::Data::DoNotDisturb::QuietMoment>::~cloud_store_data<Windows::Data::DoNotDisturb::QuietMoment>(*(_QWORD *)(a2 + 128));
+  }
+  return result;
+}

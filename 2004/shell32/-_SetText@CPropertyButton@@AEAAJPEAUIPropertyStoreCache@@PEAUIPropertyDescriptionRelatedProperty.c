@@ -1,0 +1,62 @@
+/*
+ * XREFs of ?_SetText@CPropertyButton@@AEAAJPEAUIPropertyStoreCache@@PEAUIPropertyDescriptionRelatedPropertyInfo@@PEAUIPropertyDescription@@@Z @ 0x18041DCD0
+ * Callers:
+ *     ?Init@CPropertyButton@@QEAAJPEAUIPropertyStoreCache@@PEAUIPropertyDescription@@@Z @ 0x18041D040 (-Init@CPropertyButton@@QEAAJPEAUIPropertyStoreCache@@PEAUIPropertyDescription@@@Z.c)
+ * Callees:
+ *     GetPropertyValue @ 0x18000F5D0 (GetPropertyValue.c)
+ *     ??1?$CComPtr@UIShellItem@@@ATL@@QEAA@XZ @ 0x1800465C0 (--1-$CComPtr@UIShellItem@@@ATL@@QEAA@XZ.c)
+ *     ?AtlComPtrAssign@ATL@@YAPEAUIUnknown@@PEAPEAU2@PEAU2@@Z @ 0x1800AB168 (-AtlComPtrAssign@ATL@@YAPEAUIUnknown@@PEAPEAU2@PEAU2@@Z.c)
+ *     __security_check_cookie @ 0x1801117C0 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x18012BF50 (_guard_dispatch_icall_nop.c)
+ */
+
+// Hidden C++ exception states: #wind=4
+__int64 __fastcall CPropertyButton::_SetText(
+        CPropertyButton *this,
+        struct IPropertyStoreCache *a2,
+        struct IPropertyDescriptionRelatedPropertyInfo *a3,
+        struct IUnknown *a4)
+{
+  int PropertyValue; // ebx
+  struct IUnknown *v8; // rbx
+  ULONG (__stdcall *AddRef)(IUnknown *); // rdi
+  unsigned __int16 v10; // ax
+  DirectUI::Element *Descendent; // rax
+  struct IUnknown *v13; // [rsp+30h] [rbp-38h] BYREF
+  LPVOID pv; // [rsp+38h] [rbp-30h] BYREF
+  PROPVARIANT pvar; // [rsp+40h] [rbp-28h] BYREF
+
+  v13 = 0LL;
+  if ( ((int (__fastcall *)(struct IPropertyDescriptionRelatedPropertyInfo *, const unsigned __int16 *, GUID *, struct IUnknown **))a3->lpVtbl->GetRelatedProperty)(
+         a3,
+         L"System.RelatedProperty.Text",
+         &GUID_6f79d558_3e96_4549_a1d1_7d75d2288814,
+         &v13) < 0 )
+    ATL::AtlComPtrAssign(&v13, a4);
+  memset(&pvar, 0, sizeof(pvar));
+  PropertyValue = GetPropertyValue((__int64)a2, (__int64)v13, (__int64)&pvar);
+  if ( PropertyValue >= 0 )
+  {
+    pv = 0LL;
+    v8 = v13;
+    AddRef = v13->lpVtbl[7].AddRef;
+    CoTaskMemFree(0LL);
+    PropertyValue = ((__int64 (__fastcall *)(struct IUnknown *, PROPVARIANT *, _QWORD, LPVOID *))AddRef)(
+                      v8,
+                      &pvar,
+                      0LL,
+                      &pv);
+    if ( PropertyValue >= 0 )
+    {
+      v10 = StrToID(L"PropertyText");
+      Descendent = DirectUI::Element::FindDescendent(this, v10);
+      PropertyValue = DirectUI::Element::SetContentString(Descendent, (const unsigned __int16 *)pv);
+      if ( PropertyValue >= 0 )
+        PropertyValue = DirectUI::Element::SetAccName(this, (const unsigned __int16 *)pv);
+    }
+    CoTaskMemFree(pv);
+  }
+  PropVariantClear(&pvar);
+  ATL::CComPtr<IShellItem>::~CComPtr<IShellItem>((__int64 *)&v13);
+  return (unsigned int)PropertyValue;
+}

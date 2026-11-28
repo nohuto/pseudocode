@@ -1,0 +1,63 @@
+/*
+ * XREFs of IPSecNegotiateSa @ 0x1C0205798
+ * Callers:
+ *     IPSecResponderNegotiateSa @ 0x1C0174AA4 (IPSecResponderNegotiateSa.c)
+ *     IPSecInitiatorNegotiateSa @ 0x1C020562C (IPSecInitiatorNegotiateSa.c)
+ * Callees:
+ *     WfpReportAppErrorAsNtStatus @ 0x1C0154170 (WfpReportAppErrorAsNtStatus.c)
+ *     WfpReportErrorIPSec @ 0x1C0154178 (WfpReportErrorIPSec.c)
+ *     WfpTraceEnterFunction @ 0x1C018EBA8 (WfpTraceEnterFunction.c)
+ *     IPSecCreateLarvalInboundSa @ 0x1C01FD8D8 (IPSecCreateLarvalInboundSa.c)
+ *     IPSecLookupInboundSaBySPI @ 0x1C0202720 (IPSecLookupInboundSaBySPI.c)
+ *     IPSecGenerateUniqueRandomSPI @ 0x1C020BCF0 (IPSecGenerateUniqueRandomSPI.c)
+ */
+
+__int64 __fastcall IPSecNegotiateSa(__int64 a1, int *a2, __int64 *a3, __int64 a4, __int64 *a5)
+{
+  __int64 v9; // rdi
+  __int64 v10; // rcx
+  int v11; // r8d
+  __int64 UniqueRandomSPI; // rbx
+  __int64 v14; // [rsp+58h] [rbp+10h] BYREF
+
+  v14 = 0LL;
+  WfpTraceEnterFunction("IPSecNegotiateSa");
+  do
+    v9 = (unsigned int)_InterlockedIncrement(&dword_1C01C1A58);
+  while ( (unsigned int)v9 < 5 );
+  v10 = (unsigned int)*a2;
+  if ( (_DWORD)v10 )
+  {
+    if ( (unsigned int)v10 < 0x100 )
+    {
+      v11 = -1073741811;
+LABEL_6:
+      UniqueRandomSPI = WfpReportAppErrorAsNtStatus(v10, (int)"IPSecNegotiateSa", v11);
+      goto LABEL_12;
+    }
+    IPSecLookupInboundSaBySPI(v10, &v14);
+    if ( v14 )
+    {
+      v11 = -1073741270;
+      goto LABEL_6;
+    }
+  }
+  else
+  {
+    UniqueRandomSPI = IPSecGenerateUniqueRandomSPI(a2);
+    if ( UniqueRandomSPI )
+    {
+LABEL_13:
+      WfpReportErrorIPSec(UniqueRandomSPI, "IPSecNegotiateSa");
+      return UniqueRandomSPI;
+    }
+  }
+  UniqueRandomSPI = IPSecCreateLarvalInboundSa(a1, *a2, v9, a4, a5);
+  if ( UniqueRandomSPI )
+    goto LABEL_13;
+  *a3 = v9;
+LABEL_12:
+  if ( UniqueRandomSPI )
+    goto LABEL_13;
+  return UniqueRandomSPI;
+}

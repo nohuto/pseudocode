@@ -1,0 +1,12 @@
+/*
+ * XREFs of GetConsoleAliasExesLengthA @ 0x1800F1810
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+DWORD __stdcall GetConsoleAliasExesLengthA()
+{
+  return GetConsoleAliasExesLengthInternal(0LL);
+}

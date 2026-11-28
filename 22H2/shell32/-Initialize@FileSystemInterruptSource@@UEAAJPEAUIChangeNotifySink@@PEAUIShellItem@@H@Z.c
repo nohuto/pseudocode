@@ -1,0 +1,130 @@
+/*
+ * XREFs of ?Initialize@FileSystemInterruptSource@@UEAAJPEAUIChangeNotifySink@@PEAUIShellItem@@H@Z @ 0x1800B8120
+ * Callers:
+ *     ?Initialize@FileSystemInterruptSource@@WBA@EAAJPEAUIChangeNotifySink@@PEAUIShellItem@@H@Z @ 0x1801544D0 (-Initialize@FileSystemInterruptSource@@WBA@EAAJPEAUIChangeNotifySink@@PEAUIShellItem@@H@Z.c)
+ *     ?Initialize@FileSystemInterruptSource@@WBI@EAAJPEAUIChangeNotifySink@@PEAUIShellItem@@H@Z @ 0x1801544E0 (-Initialize@FileSystemInterruptSource@@WBI@EAAJPEAUIChangeNotifySink@@PEAUIShellItem@@H@Z.c)
+ * Callees:
+ *     ?_GetItemFromObjectWorker@@YAJPEAUIUnknown@@AEBU_GUID@@PEAPEAX@Z @ 0x180048578 (-_GetItemFromObjectWorker@@YAJPEAUIUnknown@@AEBU_GUID@@PEAPEAX@Z.c)
+ *     ?_GetIDListFromObjectWorker@@YAJPEAUIUnknown@@PEAPEAU_ITEMIDLIST_ABSOLUTE@@@Z @ 0x18007D414 (-_GetIDListFromObjectWorker@@YAJPEAUIUnknown@@PEAPEAU_ITEMIDLIST_ABSOLUTE@@@Z.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180096B30 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     DSA_Create @ 0x1800B1E10 (DSA_Create.c)
+ *     __security_check_cookie @ 0x180113DD0 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180151490 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall FileSystemInterruptSource::Initialize(
+        FileSystemInterruptSource *this,
+        __int64 (__fastcall ***a2)(struct IChangeNotifySink *, GUID *, char *),
+        struct IUnknown *a3,
+        int a4)
+{
+  _QWORD *v8; // rsi
+  __int64 v9; // rcx
+  HRESULT (__stdcall *QueryInterface)(IShellItem *, const IID *const, void **); // rbp
+  int ItemFromObjectWorker; // esi
+  __int64 v12; // rcx
+  __int64 (__fastcall *v13)(struct IChangeNotifySink *, GUID *, char *); // rbp
+  __int64 v14; // rcx
+  HRESULT (__stdcall *v15)(IShellItem *, IBindCtx *, const GUID *const, const IID *const, void **); // rbp
+  int v16; // ebx
+  HDSA v17; // rax
+  __int64 v19; // rdx
+  __int64 v20; // rdx
+  void *v21; // [rsp+30h] [rbp-38h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
+
+  if ( !a3 )
+  {
+    v16 = -2147024809;
+    v19 = 4139LL;
+    goto LABEL_16;
+  }
+  v8 = (_QWORD *)((char *)this + 80);
+  v9 = *((_QWORD *)this + 10);
+  QueryInterface = (HRESULT (__stdcall *)(IShellItem *, const IID *const, void **))a3->lpVtbl->QueryInterface;
+  if ( v9 )
+  {
+    *v8 = 0LL;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 16LL))(v9);
+  }
+  ItemFromObjectWorker = ((__int64 (__fastcall *)(struct IUnknown *, GUID *, _QWORD *))QueryInterface)(
+                           a3,
+                           &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
+                           v8);
+  if ( ItemFromObjectWorker >= 0 )
+  {
+    v12 = *((_QWORD *)this + 17);
+    v13 = **a2;
+    if ( v12 )
+    {
+      *((_QWORD *)this + 17) = 0LL;
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 16LL))(v12);
+    }
+    ItemFromObjectWorker = v13(
+                             (struct IChangeNotifySink *)a2,
+                             &GUID_320cf551_8e59_49bb_93d5_cf5ad5c29299,
+                             (char *)this + 136);
+    if ( ItemFromObjectWorker < 0 )
+    {
+      v20 = 4142LL;
+      goto LABEL_19;
+    }
+    *((_BYTE *)this + 100) = a4 != 0;
+    *((_QWORD *)this + 9) = 0LL;
+    if ( (int)_GetIDListFromObjectWorker(a3, (LPITEMIDLIST *)this + 9) < 0 )
+    {
+      ItemFromObjectWorker = _GetItemFromObjectWorker(a3, &GUID_1079acfc_29bd_11d3_8e0d_00c04f6837d5, &v21);
+      if ( ItemFromObjectWorker < 0
+        || (ItemFromObjectWorker = (*(__int64 (__fastcall **)(void *, char *))(*(_QWORD *)v21 + 40LL))(
+                                     v21,
+                                     (char *)this + 72),
+            (*(void (__fastcall **)(void *))(*(_QWORD *)v21 + 16LL))(v21),
+            ItemFromObjectWorker < 0) )
+      {
+        v20 = 4145LL;
+        goto LABEL_19;
+      }
+    }
+    v14 = *((_QWORD *)this + 286);
+    v15 = (HRESULT (__stdcall *)(IShellItem *, IBindCtx *, const GUID *const, const IID *const, void **))a3->lpVtbl[1].QueryInterface;
+    if ( v14 )
+    {
+      *((_QWORD *)this + 286) = 0LL;
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 16LL))(v14);
+    }
+    v16 = ((__int64 (__fastcall *)(struct IUnknown *, _QWORD, const GUID *, GUID *, char *))v15)(
+            a3,
+            0LL,
+            &BHID_SFObject,
+            &GUID_000214e6_0000_0000_c000_000000000046,
+            (char *)this + 2288);
+    if ( v16 < 0 )
+    {
+      v19 = 4147LL;
+    }
+    else
+    {
+      v17 = g_pfn_DSA_Create(24, 10);
+      *((_QWORD *)this + 280) = v17;
+      if ( v17 )
+        return 0LL;
+      v16 = -2147024882;
+      v19 = 4150LL;
+    }
+LABEL_16:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)v19,
+      (__int64)"onecoreuap\\internal\\shell\\inc\\private\\SharedStorageSources\\scnotify.cpp",
+      (const char *)(unsigned int)v16);
+    return (unsigned int)v16;
+  }
+  v20 = 4141LL;
+LABEL_19:
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    (void *)v20,
+    (__int64)"onecoreuap\\internal\\shell\\inc\\private\\SharedStorageSources\\scnotify.cpp",
+    (const char *)(unsigned int)ItemFromObjectWorker);
+  return (unsigned int)ItemFromObjectWorker;
+}

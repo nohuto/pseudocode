@@ -1,0 +1,68 @@
+/*
+ * XREFs of McTemplateU0zzq @ 0x1800EA700
+ * Callers:
+ *     ?UnregisterTelemetryTenant@UtcApiManager@Diagnostics@Microsoft@@QEAAJPEAXPEB_W@Z @ 0x1800E98FC (-UnregisterTelemetryTenant@UtcApiManager@Diagnostics@Microsoft@@QEAAJPEAXPEB_W@Z.c)
+ * Callees:
+ *     __security_check_cookie @ 0x18000B530 (__security_check_cookie.c)
+ *     McGenEventWrite @ 0x18004AD54 (McGenEventWrite.c)
+ */
+
+ULONG __fastcall McTemplateU0zzq(__int64 a1, __int64 a2, const wchar_t *a3, const wchar_t *a4, char a5)
+{
+  __int64 v5; // rax
+  int v6; // edx
+  __int64 v7; // rcx
+  int v8; // r10d
+  bool v9; // zf
+  _BYTE v11[16]; // [rsp+30h] [rbp-58h] BYREF
+  const wchar_t *v12; // [rsp+40h] [rbp-48h]
+  int v13; // [rsp+48h] [rbp-40h]
+  int v14; // [rsp+4Ch] [rbp-3Ch]
+  const wchar_t *v15; // [rsp+50h] [rbp-38h]
+  int v16; // [rsp+58h] [rbp-30h]
+  int v17; // [rsp+5Ch] [rbp-2Ch]
+  char *v18; // [rsp+60h] [rbp-28h]
+  __int64 v19; // [rsp+68h] [rbp-20h]
+
+  v5 = -1LL;
+  v6 = 10;
+  if ( a3 )
+  {
+    v7 = -1LL;
+    do
+      ++v7;
+    while ( a3[v7] );
+    v8 = 2 * v7 + 2;
+  }
+  else
+  {
+    v8 = 10;
+  }
+  v13 = v8;
+  v14 = 0;
+  if ( !a3 )
+    a3 = L"NULL";
+  v12 = a3;
+  v9 = a4 == 0LL;
+  if ( a4 )
+  {
+    do
+      ++v5;
+    while ( a4[v5] );
+    v6 = 2 * v5 + 2;
+    v9 = a4 == 0LL;
+  }
+  if ( v9 )
+    a4 = L"NULL";
+  v16 = v6;
+  v15 = a4;
+  v18 = &a5;
+  v17 = 0;
+  v19 = 4LL;
+  return McGenEventWrite(
+           Microsoft_Windows_UniversalTelemetryClient_Context,
+           &Tenant_Unregister,
+           (__int64)a3,
+           4u,
+           (PEVENT_DATA_DESCRIPTOR)v11);
+}

@@ -1,0 +1,53 @@
+/*
+ * XREFs of ?SetValue@TaskbarLocation@Taskbar@SystemSettings@@UEAAJPEAUIPropertyValue@Foundation@Windows@@@Z @ 0x180225320
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x18003FAF0 (_guard_dispatch_icall_nop.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180052584 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?EnsureInitialized@TaskbarLocation@Taskbar@SystemSettings@@AEAAJXZ @ 0x1802241E0 (-EnsureInitialized@TaskbarLocation@Taskbar@SystemSettings@@AEAAJXZ.c)
+ *     ?SetTaskbarSetting@TaskbarSettingsSingleton@Taskbar@SystemSettings@@QEAAJW4TaskbarSettingId@23@K@Z @ 0x180225E34 (-SetTaskbarSetting@TaskbarSettingsSingleton@Taskbar@SystemSettings@@QEAAJW4TaskbarSettingId@23@K.c)
+ */
+
+__int64 __fastcall SystemSettings::Taskbar::TaskbarLocation::SetValue(
+        SystemSettings::Taskbar::TaskbarLocation *this,
+        struct Windows::Foundation::IPropertyValue *a2)
+{
+  int v3; // eax
+  unsigned int v4; // ebx
+  __int64 v5; // rdx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  int v8; // [rsp+40h] [rbp+18h] BYREF
+
+  v3 = SystemSettings::Taskbar::TaskbarLocation::EnsureInitialized(this);
+  v4 = v3;
+  if ( v3 < 0 )
+  {
+    v5 = 597LL;
+LABEL_3:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)v5,
+      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\taskbar\\lib\\settings.cpp",
+      (const char *)(unsigned int)v3);
+    return v4;
+  }
+  v3 = (*(__int64 (__fastcall **)(struct Windows::Foundation::IPropertyValue *, int *))(*(_QWORD *)a2 + 88LL))(a2, &v8);
+  v4 = v3;
+  if ( v3 < 0 )
+  {
+    v5 = 600LL;
+    goto LABEL_3;
+  }
+  if ( v8 != -1 && v8 != 4 )
+  {
+    v3 = SystemSettings::Taskbar::TaskbarSettingsSingleton::SetTaskbarSetting();
+    v4 = v3;
+    if ( v3 < 0 )
+    {
+      v5 = 606LL;
+      goto LABEL_3;
+    }
+  }
+  return 0LL;
+}

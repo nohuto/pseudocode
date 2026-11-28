@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?SetWindow@CObservableItem@@UEAAJPEAUHWND__@@@Z @ 0x18017E860
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CObservableItem::SetWindow(CObservableItem *this, HWND a2)
+{
+  *((_QWORD *)this + 22) = a2;
+  return 0LL;
+}

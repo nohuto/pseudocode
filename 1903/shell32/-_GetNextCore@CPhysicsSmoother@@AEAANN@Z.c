@@ -1,0 +1,43 @@
+/*
+ * XREFs of ?_GetNextCore@CPhysicsSmoother@@AEAANN@Z @ 0x18044C948
+ * Callers:
+ *     ?GetNext@CPhysicsSmoother@@QEAANN@Z @ 0x18044C8B4 (-GetNext@CPhysicsSmoother@@QEAANN@Z.c)
+ * Callees:
+ *     sqrt @ 0x180106B28 (sqrt.c)
+ */
+
+double __fastcall CPhysicsSmoother::_GetNextCore(CPhysicsSmoother *this, double a2)
+{
+  double v3; // xmm8_8
+  double v4; // xmm11_8
+  double v5; // xmm9_8
+  double v6; // xmm0_8
+  int v7; // ecx
+  int v8; // eax
+  double v9; // xmm7_8
+  double v10; // xmm7_8
+  double v11; // xmm8_8
+  double v12; // xmm8_8
+  double v13; // xmm11_8
+
+  v3 = *((double *)this + 5);
+  v4 = *((double *)this + 10);
+  v5 = a2 - v4;
+  if ( *((double *)this + 11) * *((double *)this + 11) / v3 < a2 - v4 )
+    v3 = *((double *)this + 3);
+  v6 = sqrt(COERCE_DOUBLE(COERCE_UNSIGNED_INT64(v3 * v5) & _xmm));
+  v7 = 1;
+  v8 = 1;
+  v9 = fmin(COERCE_DOUBLE(*(_QWORD *)&v5 & _xmm), fmin(*((double *)this + 1), v6));
+  if ( v5 < 0.0 )
+    v8 = -1;
+  v10 = v9 * (double)v8 - *((double *)this + 11);
+  v11 = fmin(v3, COERCE_DOUBLE(*(_QWORD *)&v10 & _xmm));
+  if ( v10 < 0.0 )
+    v7 = -1;
+  v12 = v11 * (double)v7 + *((double *)this + 11);
+  v13 = v4 + v12;
+  *((double *)this + 11) = v12;
+  *((double *)this + 10) = v13;
+  return v13;
+}

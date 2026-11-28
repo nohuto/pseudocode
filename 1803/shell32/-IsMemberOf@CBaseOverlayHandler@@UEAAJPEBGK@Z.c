@@ -1,0 +1,58 @@
+/*
+ * XREFs of ?IsMemberOf@CBaseOverlayHandler@@UEAAJPEBGK@Z @ 0x18035E0C0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?SHSimpleItemFromAttributes@@YAJPEBGKAEBU_GUID@@PEAPEAX@Z @ 0x180014308 (-SHSimpleItemFromAttributes@@YAJPEBGKAEBU_GUID@@PEAPEAX@Z.c)
+ *     ?InternalRelease@?$ComPtr@UIAssociationElement@@@WRL@Microsoft@@IEAAKXZ @ 0x1800673A0 (-InternalRelease@-$ComPtr@UIAssociationElement@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     __security_check_cookie @ 0x1800DF240 (__security_check_cookie.c)
+ *     ?IsPathUnderStorageProviderAndShowsState@@YAJPEBGPEA_NPEAPEAUIStorageProviderInfo@@@Z @ 0x1801C0590 (-IsPathUnderStorageProviderAndShowsState@@YAJPEBGPEA_NPEAPEAUIStorageProviderInfo@@@Z.c)
+ *     ?IsItemUnderStorageProvider@@YA_NPEAUIShellItem@@PEBG@Z @ 0x18035DFE4 (-IsItemUnderStorageProvider@@YA_NPEAUIShellItem@@PEBG@Z.c)
+ *     ?_GetItemStatus@CBaseOverlayHandler@@AEAAJPEAUIShellItem@@PEAW4ItemSyncStatus@@@Z @ 0x18035E3AC (-_GetItemStatus@CBaseOverlayHandler@@AEAAJPEAUIShellItem@@PEAW4ItemSyncStatus@@@Z.c)
+ */
+
+__int64 __fastcall CBaseOverlayHandler::IsMemberOf(CBaseOverlayHandler *this, const unsigned __int16 *a2, DWORD a3)
+{
+  bool v4; // si
+  bool v7; // bp
+  unsigned int v8; // ebx
+  _DWORD *v9; // rcx
+  _DWORD *v10; // r8
+  bool v12; // [rsp+20h] [rbp-48h] BYREF
+  int v13; // [rsp+24h] [rbp-44h] BYREF
+  struct IShellItem *v14; // [rsp+28h] [rbp-40h] BYREF
+
+  v14 = 0LL;
+  v4 = 0;
+  v12 = 0;
+  v7 = 0;
+  Microsoft::WRL::ComPtr<IAssociationElement>::InternalRelease((__int64 *)&v14);
+  if ( (int)SHSimpleItemFromAttributes(a2, a3, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, (void **)&v14) >= 0 )
+  {
+    v7 = IsItemUnderStorageProvider(v14, 0LL);
+    IsPathUnderStorageProviderAndShowsState(a2, &v12, 0LL);
+    v4 = v12;
+  }
+  v8 = 1;
+  if ( v7 && !v4 && (int)CBaseOverlayHandler::_GetItemStatus(this, v14, (enum ItemSyncStatus *)&v13) >= 0 )
+  {
+    if ( *((_DWORD *)this + 4) == v13 )
+    {
+LABEL_12:
+      v8 = 0;
+    }
+    else
+    {
+      v9 = (_DWORD *)*((_QWORD *)this + 3);
+      v10 = &v9[*((_QWORD *)this + 4)];
+      while ( v9 != v10 )
+      {
+        if ( *v9 == v13 )
+          goto LABEL_12;
+        ++v9;
+      }
+    }
+  }
+  Microsoft::WRL::ComPtr<IAssociationElement>::InternalRelease((__int64 *)&v14);
+  return v8;
+}

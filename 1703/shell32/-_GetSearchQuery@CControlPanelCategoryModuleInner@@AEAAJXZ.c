@@ -1,0 +1,94 @@
+/*
+ * XREFs of ?_GetSearchQuery@CControlPanelCategoryModuleInner@@AEAAJXZ @ 0x1800E5B34
+ * Callers:
+ *     ?LayoutInitialized@CControlPanelCategoryModuleInner@@UEAAJXZ @ 0x1800E67B0 (-LayoutInitialized@CControlPanelCategoryModuleInner@@UEAAJXZ.c)
+ *     ?Notify@CControlPanelCategoryModuleInner@@UEAAJPEBG@Z @ 0x1800E6AC0 (-Notify@CControlPanelCategoryModuleInner@@UEAAJPEBG@Z.c)
+ * Callees:
+ *     ?AtlComPtrAssign@ATL@@YAPEAUIUnknown@@PEAPEAU2@PEAU2@@Z @ 0x1800248EC (-AtlComPtrAssign@ATL@@YAPEAUIUnknown@@PEAPEAU2@PEAU2@@Z.c)
+ *     Str_SetPtrW @ 0x180095480 (Str_SetPtrW.c)
+ *     __security_check_cookie @ 0x180108740 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1801122D0 (_guard_dispatch_icall_nop.c)
+ *     ?TextToCondition@@YAJPEBGPEAPEAUICondition@@@Z @ 0x1801E523C (-TextToCondition@@YAJPEBGPEAPEAUICondition@@@Z.c)
+ *     ?CPL_MakeSearchTextTokens@@YAJPEBGW4CPL_MAKE_SEARCH_TOKEN_MODE@@PEAPEAG@Z @ 0x18027463C (-CPL_MakeSearchTextTokens@@YAJPEBGW4CPL_MAKE_SEARCH_TOKEN_MODE@@PEAPEAG@Z.c)
+ *     ?CPL_TokenizeDisjunctiveNormalFormWordPrefixCondition@@YAJPEAUICondition@@PEAUIConditionFactory2@@PEAPEAU1@@Z @ 0x1802749D4 (-CPL_TokenizeDisjunctiveNormalFormWordPrefixCondition@@YAJPEAUICondition@@PEAUIConditionFactory2.c)
+ *     ?ExpandAndResolveCondition@@YAJPEAUICondition@@PEAUIPropertyKeyStore@@HHHPEBGAEBU_GUID@@PEAPEAX@Z @ 0x180399F18 (-ExpandAndResolveCondition@@YAJPEAUICondition@@PEAUIPropertyKeyStore@@HHHPEBGAEBU_GUID@@PEAPEAX@.c)
+ *     ?IsConjunctiveWordPrefixCondition@@YA_NPEAUICondition@@@Z @ 0x18048417C (-IsConjunctiveWordPrefixCondition@@YA_NPEAUICondition@@@Z.c)
+ *     ?IsDisjunctiveNormalFormWordPrefixCondition@@YA_NPEAUICondition@@@Z @ 0x1804842B0 (-IsDisjunctiveNormalFormWordPrefixCondition@@YA_NPEAUICondition@@@Z.c)
+ */
+
+__int64 __fastcall CControlPanelCategoryModuleInner::_GetSearchQuery(CControlPanelCategoryModuleInner *this)
+{
+  LPWSTR *v1; // r14
+  LPVOID *v3; // rdi
+  struct ICondition **v4; // rsi
+  HRESULT Str; // ebx
+  int v7; // r8d
+  int v8; // r9d
+  int v9; // [rsp+28h] [rbp-E0h]
+  const unsigned __int16 *v10; // [rsp+30h] [rbp-D8h]
+  const struct _GUID *v11; // [rsp+38h] [rbp-D0h]
+  struct ICondition *v12; // [rsp+48h] [rbp-C0h] BYREF
+  struct IPropertyKeyStore *v13; // [rsp+50h] [rbp-B8h] BYREF
+  IUnknown *punk; // [rsp+58h] [rbp-B0h] BYREF
+  void *ppvOut; // [rsp+60h] [rbp-A8h] BYREF
+  WCHAR value[264]; // [rsp+68h] [rbp-A0h] BYREF
+
+  v1 = (LPWSTR *)((char *)this + 352);
+  *((_BYTE *)this + 376) = *((_QWORD *)this + 44) != 0LL;
+  g_pfn_Str_SetPtrW((LPWSTR *)this + 44, 0LL);
+  v3 = (LPVOID *)((char *)this + 360);
+  CoTaskMemFree(*((LPVOID *)this + 45));
+  v4 = (struct ICondition **)((char *)this + 368);
+  *((_QWORD *)this + 45) = 0LL;
+  ATL::AtlComPtrAssign((struct IUnknown **)this + 46, 0LL);
+  Str = IUnknown_QueryService(
+          *((IUnknown **)this + 26),
+          &IID_IFrameManager,
+          &GUID_55272a00_42cb_11ce_8135_00aa004bb851,
+          &ppvOut);
+  if ( Str >= 0 )
+  {
+    Str = PSPropertyBag_ReadStr((IPropertyBag *)ppvOut, L"SearchText", value, 260);
+    if ( Str >= 0 && value[0] )
+    {
+      if ( g_pfn_Str_SetPtrW(v1, value) )
+      {
+        Str = TextToCondition(value, (struct ICondition **)&punk);
+        if ( Str >= 0 )
+        {
+          Str = PSCreatePropertyKeyStore(&PKEY_ItemNameDisplay, 1LL, &GUID_75bd59aa_f23b_4963_aba4_0b355752a91b, &v13);
+          if ( Str >= 0 )
+          {
+            Str = ExpandAndResolveCondition(punk, v13, v7, v8, v9, v10, v11, (void **)&v12);
+            if ( Str >= 0 )
+            {
+              if ( IsConjunctiveWordPrefixCondition(v12) || !IsDisjunctiveNormalFormWordPrefixCondition(v12) )
+              {
+                CoTaskMemFree(*v3);
+                CPL_MakeSearchTextTokens(value, 1LL, v3);
+              }
+              else
+              {
+                Str = CPL_TokenizeDisjunctiveNormalFormWordPrefixCondition(v12, 0LL, v4);
+                if ( Str < 0 )
+                  Str = ((__int64 (__fastcall *)(struct ICondition *, GUID *, struct ICondition **))v12->lpVtbl->QueryInterface)(
+                          v12,
+                          &GUID_0fc988d4_c935_4b97_a973_46282ea175c8,
+                          v4);
+              }
+              ((void (__fastcall *)(struct ICondition *))v12->lpVtbl->Release)(v12);
+            }
+            (*(void (__fastcall **)(struct IPropertyKeyStore *))(*(_QWORD *)v13 + 16LL))(v13);
+          }
+          ((void (__fastcall *)(IUnknown *))punk->lpVtbl->Release)(punk);
+        }
+      }
+      else
+      {
+        Str = -2147024882;
+      }
+    }
+    (*(void (__fastcall **)(void *))(*(_QWORD *)ppvOut + 16LL))(ppvOut);
+  }
+  return (unsigned int)Str;
+}

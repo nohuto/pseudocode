@@ -1,0 +1,12 @@
+/*
+ * XREFs of ??_ECImmersiveWindowMessageService@@WCI@EAAPEAXI@Z @ 0x1800F57A0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void *__fastcall CImmersiveWindowMessageService::`vector deleting destructor'(__int64 a1, unsigned int a2)
+{
+  return CImmersiveWindowMessageService::`scalar deleting destructor'((CImmersiveWindowMessageService *)(a1 - 40), a2);
+}

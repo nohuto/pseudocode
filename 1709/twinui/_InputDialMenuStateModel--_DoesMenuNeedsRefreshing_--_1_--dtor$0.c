@@ -1,0 +1,12 @@
+/*
+ * XREFs of _InputDialMenuStateModel::_DoesMenuNeedsRefreshing_::_1_::dtor$0 @ 0x18028FC4E
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall InputDialMenuStateModel::_DoesMenuNeedsRefreshing_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  std::vector<HWND__ *>::~vector<HWND__ *>((std::vector<tagRECT> *)(a2 + 40));
+}

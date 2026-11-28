@@ -1,0 +1,14 @@
+/*
+ * XREFs of _std::vector_Windows::Data::Input::RadialControllerTool_std::allocator_Windows::Data::Input::RadialControllerTool___::_Insert_n_::_1_::dtor$1 @ 0x1801D78EE
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall std::vector_Windows::Data::Input::RadialControllerTool_std::allocator_Windows::Data::Input::RadialControllerTool___::_Insert_n_::_1_::dtor_1(
+        __int64 a1,
+        __int64 a2)
+{
+  Windows::Data::Input::RadialControllerTool::~RadialControllerTool((void **)(a2 + 112));
+}

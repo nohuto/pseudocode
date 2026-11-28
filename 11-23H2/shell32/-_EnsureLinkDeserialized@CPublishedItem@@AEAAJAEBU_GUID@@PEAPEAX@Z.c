@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?_EnsureLinkDeserialized@CPublishedItem@@AEAAJAEBU_GUID@@PEAPEAX@Z @ 0x1805AD58C
+ * Callers:
+ *     ?GetItem@CPublishedItem@@UEAAJAEBU_GUID@@PEAPEAX@Z @ 0x1805A9A60 (-GetItem@CPublishedItem@@UEAAJAEBU_GUID@@PEAPEAX@Z.c)
+ *     ?Resolve@CPublishedItem@@UEAAJPEAUHWND__@@PEAH@Z @ 0x1805AC180 (-Resolve@CPublishedItem@@UEAAJPEAUHWND__@@PEAH@Z.c)
+ *     ?_ShouldUseShortcut@CPublishedItem@@AEAAHXZ @ 0x1805AEBF8 (-_ShouldUseShortcut@CPublishedItem@@AEAAHXZ.c)
+ * Callees:
+ *     __security_check_cookie @ 0x1800EF190 (__security_check_cookie.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x180169100 (_guard_xfg_dispatch_icall_nop.c)
+ *     DeserializeTextToLink @ 0x1802DF798 (DeserializeTextToLink.c)
+ *     INamedPropertyStore_GetString @ 0x1806466C8 (INamedPropertyStore_GetString.c)
+ */
+
+__int64 __fastcall CPublishedItem::_EnsureLinkDeserialized(CPublishedItem *this, const struct _GUID *a2, void **a3)
+{
+  _QWORD *v3; // rdi
+  __int64 v6; // rdx
+  int String; // ebx
+  LPVOID pv; // [rsp+20h] [rbp-28h] BYREF
+
+  v3 = (_QWORD *)((char *)this + 80);
+  if ( *((_QWORD *)this + 10) )
+    return (unsigned int)(**(__int64 (__fastcall ***)(_QWORD, const struct _GUID *, void **))*v3)(*v3, a2, a3);
+  String = INamedPropertyStore_GetString(*((_QWORD *)this + 5), L"serializedLink", &pv);
+  if ( String >= 0 )
+  {
+    String = DeserializeTextToLink((__int16 *)pv, v6, v3);
+    CoTaskMemFree(pv);
+    if ( String >= 0 )
+      return (unsigned int)(**(__int64 (__fastcall ***)(_QWORD, const struct _GUID *, void **))*v3)(*v3, a2, a3);
+  }
+  return (unsigned int)String;
+}

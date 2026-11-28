@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?GetValue@CBrailleInputTableTypeSetting@Accessibility@SystemSettings@@MEAAJPEAPEAUIInspectable@@@Z @ 0x1800BEC80
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_Decref@_Ref_count_base@std@@QEAAXXZ @ 0x1800149C0 (-_Decref@_Ref_count_base@std@@QEAAXXZ.c)
+ *     ??0?$shared_ptr@U?$_Task_impl@E@details@Concurrency@@@std@@QEAA@AEBV01@@Z @ 0x1800B6424 (--0-$shared_ptr@U-$_Task_impl@E@details@Concurrency@@@std@@QEAA@AEBV01@@Z.c)
+ */
+
+__int64 __fastcall SystemSettings::Accessibility::CBrailleInputTableTypeSetting::GetValue(
+        SystemSettings::Accessibility::CBrailleInputTableTypeSetting *this,
+        struct IInspectable **a2)
+{
+  unsigned int v3; // r8d
+  const WCHAR *v4; // rbx
+  __int64 v6; // [rsp+20h] [rbp-18h] BYREF
+  std::_Ref_count_base *v7; // [rsp+28h] [rbp-10h]
+
+  std::shared_ptr<Concurrency::details::_Task_impl<unsigned char>>::shared_ptr<Concurrency::details::_Task_impl<unsigned char>>(
+    &v6,
+    (__int64 *)&xmmword_180366860);
+  v4 = (const WCHAR *)(v6 + 32);
+  if ( v7 )
+    std::_Ref_count_base::_Decref(v7);
+  if ( *((_QWORD *)v4 + 3) >= 8uLL )
+    v4 = *(const WCHAR **)v4;
+  return SystemSettings::DataModel::PropValueHelper::CreateString(v4, a2, v3);
+}

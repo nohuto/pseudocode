@@ -1,0 +1,52 @@
+/*
+ * XREFs of _lambda_51f2e8509cc1ccf74c629932e64b2dd2_::operator() @ 0x18012A280
+ * Callers:
+ *     Microsoft::WRL::Details::DelegateArgTraits_long_(__cdecl_Windows::Foundation::IAsyncOperationCompletedHandler_impl_enum_Windows::Internal::Shell::ViewManagerInterop::AppRequestHandledResult_::_)(Windows::Foundation::IAsyncOperation_enum_Windows::Internal::Shell::ViewManagerInterop::AppRequestHandledResult____enum_ABI::Windows::Foundation::AsyncStatus)_::DelegateInvokeHelper_Microsoft::WRL::Implements_Microsoft::WRL::RuntimeClassFlags_2__Windows::Foundation::IAsyncOperationCompletedHandler_enum_Windows::Internal::Shell::ViewManagerInterop::AppRequestHandledResult__Microsoft::WRL::FtmBase___lambda_51f2e8509cc1ccf74c629932e64b2dd2___1_Windows::Foundation::IAsyncOperation_enum_Windows::Internal::Shell::ViewManagerInterop::AppRequestHandledResult____enum_ABI::Windows::Foundation::AsyncStatus_::Invoke @ 0x18012B590 (Microsoft--WRL--Details--DelegateArgTraits_long_(__cdecl_Windows--Foundation--IAsyn_ea_18012B590.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIDCompositionSurface@@@WRL@Microsoft@@IEAAKXZ @ 0x180009890 (-InternalRelease@-$ComPtr@UIDCompositionSurface@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     _guard_dispatch_icall_nop @ 0x1800C7AC0 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall lambda_51f2e8509cc1ccf74c629932e64b2dd2_::operator()(
+        Windows::Foundation::IAsyncOperation<enum Windows::Internal::Shell::ViewManagerInterop::AppRequestHandledResult> *operation,
+        __int64 status,
+        int a3)
+{
+  HRESULT v5; // ecx
+  Windows::Foundation::IAsyncOperation<enum Windows::Internal::Shell::ViewManagerInterop::AppRequestHandledResult>_vtbl *v6; // rcx
+  HRESULT v8[4]; // [rsp+20h] [rbp-10h] BYREF
+  wil::details::MapToSmartType<enum Windows::Internal::Shell::ViewManagerInterop::AppRequestHandledResult,void>::type result; // [rsp+50h] [rbp+20h] BYREF
+  HRESULT hr; // [rsp+60h] [rbp+30h] BYREF
+  Microsoft::WRL::ComPtr<IAsyncInfo> asyncInfo; // [rsp+68h] [rbp+38h] BYREF
+
+  hr = 0;
+  if ( a3 == 1 )
+  {
+    v5 = (*(__int64 (__fastcall **)(__int64, wil::details::MapToSmartType<enum Windows::Internal::Shell::ViewManagerInterop::AppRequestHandledResult,void>::type *))(*(_QWORD *)status + 64LL))(
+           status,
+           &result);
+    hr = v5;
+  }
+  else
+  {
+    asyncInfo.ptr_ = 0LL;
+    Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((Microsoft::WRL::ComPtr<ICallingProcessInfo> *)&asyncInfo);
+    (**(void (__fastcall ***)(__int64, GUID *, Microsoft::WRL::ComPtr<IAsyncInfo> *))status)(
+      status,
+      &GUID_00000036_0000_0000_c000_000000000046,
+      &asyncInfo);
+    asyncInfo.ptr_->get_ErrorCode(asyncInfo.ptr_, &hr);
+    Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease((Microsoft::WRL::ComPtr<ICallingProcessInfo> *)&asyncInfo);
+    v5 = hr;
+  }
+  v8[0] = v5;
+  v6 = operation[14].__vftable;
+  LODWORD(asyncInfo.ptr_) = result;
+  if ( !v6 )
+    __fastfail(7u);
+  return (*((__int64 (__fastcall **)(Windows::Foundation::IAsyncOperation<enum Windows::Internal::Shell::ViewManagerInterop::AppRequestHandledResult>_vtbl *, HRESULT *, Microsoft::WRL::ComPtr<IAsyncInfo> *))v6->QueryInterface
+          + 4))(
+           v6,
+           v8,
+           &asyncInfo);
+}

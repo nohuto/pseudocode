@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?get_Id@CBrailleInstalledDeviceSetting@Accessibility@SystemSettings@@UEAAJPEAPEAUHSTRING__@@@Z @ 0x180050710
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __fastcall SystemSettings::Accessibility::CBrailleInstalledDeviceSetting::get_Id(
+        SystemSettings::Accessibility::CBrailleInstalledDeviceSetting *this,
+        HSTRING *a2)
+{
+  UINT32 v2; // eax
+  char *v3; // rcx
+
+  v2 = *((_DWORD *)this + 58);
+  v3 = (char *)this + 216;
+  if ( *((_QWORD *)v3 + 3) >= 8uLL )
+    v3 = *(char **)v3;
+  return WindowsCreateString((PCNZWCH)v3, v2, a2);
+}

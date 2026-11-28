@@ -1,0 +1,54 @@
+/*
+ * XREFs of ?erase@?$vector@_NV?$allocator@_N@std@@@std@@QEAA?AV?$_Vb_iterator@U?$_Wrap_alloc@V?$allocator@I@std@@@std@@@2@V?$_Vb_const_iterator@U?$_Wrap_alloc@V?$allocator@I@std@@@std@@@2@0@Z @ 0x180215A88
+ * Callers:
+ *     ?resize@?$vector@_NV?$allocator@_N@std@@@std@@QEAAX_K_N@Z @ 0x180044D70 (-resize@-$vector@_NV-$allocator@_N@std@@@std@@QEAAX_K_N@Z.c)
+ * Callees:
+ *     ?_Trim@?$vector@_NV?$allocator@_N@std@@@std@@QEAAX_K@Z @ 0x1800486B4 (-_Trim@-$vector@_NV-$allocator@_N@std@@@std@@QEAAX_K@Z.c)
+ *     ?end@?$vector@_NV?$allocator@_N@std@@@std@@QEAA?AV?$_Vb_iterator@U?$_Wrap_alloc@V?$allocator@I@std@@@std@@@2@XZ @ 0x180137894 (-end@-$vector@_NV-$allocator@_N@std@@@std@@QEAA-AV-$_Vb_iterator@U-$_Wrap_alloc@V-$allocator@I@s.c)
+ *     ??$_Copy_unchecked@V?$_Vb_iterator@U?$_Wrap_alloc@V?$allocator@I@std@@@std@@@std@@V12@@std@@YA?AV?$_Vb_iterator@U?$_Wrap_alloc@V?$allocator@I@std@@@std@@@0@V10@00@Z @ 0x18020CE54 (--$_Copy_unchecked@V-$_Vb_iterator@U-$_Wrap_alloc@V-$allocator@I@std@@@std@@@std@@V12@@std@@YA-A.c)
+ *     ?_Make_iter@?$vector@_NV?$allocator@_N@std@@@std@@QEAA?AV?$_Vb_iterator@U?$_Wrap_alloc@V?$allocator@I@std@@@std@@@2@V?$_Vb_const_iterator@U?$_Wrap_alloc@V?$allocator@I@std@@@std@@@2@@Z @ 0x1802156C8 (-_Make_iter@-$vector@_NV-$allocator@_N@std@@@std@@QEAA-AV-$_Vb_iterator@U-$_Wrap_alloc@V-$alloca.c)
+ */
+
+unsigned __int64 *__fastcall std::vector<bool>::erase(__int64 *a1, unsigned __int64 *a2, __int128 *a3)
+{
+  __int128 *v5; // r10
+  __int64 v6; // rdx
+  __int64 v7; // rbx
+  _QWORD *v8; // rax
+  __m128i *v9; // rax
+  unsigned __int64 v10; // rdx
+  unsigned __int64 *result; // rax
+  __int128 v12; // [rsp+20h] [rbp-50h] BYREF
+  __int128 v13; // [rsp+30h] [rbp-40h] BYREF
+  __int128 v14; // [rsp+40h] [rbp-30h] BYREF
+  __int64 v15; // [rsp+50h] [rbp-20h] BYREF
+  __int128 v16; // [rsp+60h] [rbp-10h] BYREF
+
+  v13 = *a3;
+  std::vector<bool>::_Make_iter(a1, (__int64 *)&v12, &v13);
+  v14 = *v5;
+  std::vector<bool>::_Make_iter(a1, (__int64 *)&v13, &v14);
+  v6 = *a1;
+  v7 = *((_QWORD *)&v12 + 1) + 32 * (((__int64)v12 - *a1) >> 2);
+  if ( v12 != v13 )
+  {
+    v8 = std::vector<bool>::end(a1, &v15);
+    v14 = v12;
+    v12 = *(_OWORD *)v8;
+    v9 = (__m128i *)std::_Copy_unchecked<std::_Vb_iterator<std::_Wrap_alloc<std::allocator<unsigned int>>>,std::_Vb_iterator<std::_Wrap_alloc<std::allocator<unsigned int>>>>(
+                      &v16,
+                      (__int64)&v13,
+                      &v12,
+                      (int **)&v14);
+    std::vector<bool>::_Trim(a1, _mm_srli_si128(*v9, 8).m128i_u64[0] + 32 * ((v9->m128i_i64[0] - *a1) >> 2));
+    v6 = *a1;
+  }
+  if ( v7 >= 0 )
+    v10 = v6 + 4 * ((unsigned __int64)v7 >> 5);
+  else
+    v10 = v6 - (4 * ((unsigned __int64)~v7 >> 5) + 4);
+  *a2 = v10;
+  result = a2;
+  a2[1] = v7 & 0x1F;
+  return result;
+}

@@ -1,0 +1,30 @@
+/*
+ * XREFs of CancelMibChangeNotify2 @ 0x1C01C97B0
+ * Callers:
+ *     WfpUnregisterIfAddrChangeCallbacks @ 0x1C01DA998 (WfpUnregisterIfAddrChangeCallbacks.c)
+ * Callees:
+ *     <none>
+ */
+
+NTSTATUS __stdcall CancelMibChangeNotify2(HANDLE NotificationHandle)
+{
+  NTSTATUS v1; // esi
+  unsigned int *v4; // rdi
+
+  v1 = 0;
+  if ( !NotificationHandle )
+    return 6;
+  v4 = (unsigned int *)((char *)NotificationHandle + 8);
+  if ( *((_QWORD *)NotificationHandle + 2) )
+    v1 = NsiDeregisterChangeNotification(&NPI_MS_IPV4_MODULEID, *v4);
+  if ( *((_QWORD *)NotificationHandle + 3) )
+    v1 = NsiDeregisterChangeNotification(&NPI_MS_IPV6_MODULEID, *v4);
+  if ( *((_QWORD *)NotificationHandle + 4) )
+    v1 = NsiDeregisterChangeNotification(&NPI_MS_FL6T_MODULEID, *v4);
+  if ( *((_QWORD *)NotificationHandle + 5) )
+    v1 = NsiDeregisterChangeNotification(&NPI_MS_NDIS_MODULEID, *v4);
+  if ( *((_QWORD *)NotificationHandle + 6) )
+    v1 = -1073741822;
+  ExFreePoolWithTag(NotificationHandle, 0x70614C4Eu);
+  return v1;
+}

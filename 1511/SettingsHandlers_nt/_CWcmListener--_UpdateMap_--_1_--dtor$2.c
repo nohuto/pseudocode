@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CWcmListener::_UpdateMap_::_1_::dtor$2 @ 0x180237962
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CWcmListener::_UpdateMap_::_1_::dtor_2(__int64 a1, __int64 a2)
+{
+  wistd::unique_ptr<unsigned char,wil::cotaskmem_deleter>::~unique_ptr<unsigned char,wil::cotaskmem_deleter>((void **)(a2 + 72));
+}

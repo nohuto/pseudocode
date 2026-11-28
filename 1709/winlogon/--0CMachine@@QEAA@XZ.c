@@ -1,0 +1,23 @@
+/*
+ * XREFs of ??0CMachine@@QEAA@XZ @ 0x140031C84
+ * Callers:
+ *     ?InitializeData@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@@Z @ 0x1400278D4 (-InitializeData@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+CMachine *__fastcall CMachine::CMachine(CMachine *this)
+{
+  CMachine *result; // rax
+
+  *(_QWORD *)this = &CMachine::`vftable';
+  *((_DWORD *)this + 18) = -1;
+  *((_DWORD *)this + 22) = -1;
+  result = this;
+  *((_QWORD *)this + 1) = 0LL;
+  *((_DWORD *)this + 14) = 0;
+  *((_QWORD *)this + 8) = 0LL;
+  *((_QWORD *)this + 10) = 0LL;
+  *((_DWORD *)this + 23) = 0;
+  return result;
+}

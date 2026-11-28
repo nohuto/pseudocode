@@ -1,0 +1,48 @@
+/*
+ * XREFs of ?CreateInstance@CDirectAccessCurrentSiteSetting@DataModel@SystemSettings@@SAJPEBUSettingDBItem@23@PEAPEAUISettingItem@23@@Z @ 0x18009A050
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0?$CDataSettingBase@P6AJPEBUSettingDBItem@DataModel@SystemSettings@@PEAPEAUISettingItem@23@@Z@DataModel@SystemSettings@@QEAA@XZ @ 0x180015DD0 (--0-$CDataSettingBase@P6AJPEBUSettingDBItem@DataModel@SystemSettings@@PEAPEAUISettingItem@23@@Z@.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x18023ABC0 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     memset_0 @ 0x18023AE7D (memset_0.c)
+ *     _guard_dispatch_icall_nop @ 0x18023BA10 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CDirectAccessCurrentSiteSetting::CreateInstance(
+        const struct SystemSettings::DataModel::SettingDBItem *a1,
+        struct SystemSettings::DataModel::ISettingItem **a2)
+{
+  unsigned int v4; // esi
+  void *v5; // rax
+  __int64 v6; // rbx
+
+  v4 = -2147024882;
+  v5 = operator new(0xF8uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v6 = (__int64)v5;
+  if ( v5 )
+  {
+    memset_0(v5, 0, 0xF8uLL);
+    SystemSettings::DataModel::CDataSettingBase<long (*)(SystemSettings::DataModel::SettingDBItem const *,SystemSettings::DataModel::ISettingItem * *)>::CDataSettingBase<long (*)(SystemSettings::DataModel::SettingDBItem const *,SystemSettings::DataModel::ISettingItem * *)>(v6);
+    *(_QWORD *)(v6 + 232) = 0LL;
+    *(_QWORD *)(v6 + 224) = v6 + 216;
+    *(_QWORD *)(v6 + 216) = v6 + 216;
+    *(_BYTE *)(v6 + 240) = 0;
+    *(_QWORD *)v6 = &SystemSettings::DataModel::CDirectAccessCurrentSiteSetting::`vftable'{for `SystemSettings::DataModel::ISettingItem'};
+    *(_QWORD *)(v6 + 8) = &SystemSettings::Personalization::ThemePreviewItem::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,IWeakReferenceSource,SystemSettings::DataModel::ISettingItemTelemetry,SystemSettings::DataModel::ISettingsAppNotification,SystemSettings::DataModel::ISettingItem2,Microsoft::WRL::FtmBase>'};
+    *(_QWORD *)(v6 + 16) = &SystemSettings::DataModel::CPCSystemPenAndTouchStatus::`vftable'{for `SystemSettings::DataModel::ISettingItemTelemetry'};
+    *(_QWORD *)(v6 + 24) = &SystemSettings::ContinuumSetting::GetPCNameHandler::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,SystemSettings::DataModel::ISettingsAppNotification,SystemSettings::DataModel::ISettingItem2,Microsoft::WRL::FtmBase>'};
+    *(_QWORD *)(v6 + 32) = &SystemSettings::RemoteDesktopHandlers::RemoteDesktopPCDomainHandler::`vftable'{for `SystemSettings::DataModel::ISettingItem2'};
+    *(_QWORD *)(v6 + 40) = &SystemSettings::RadialControllerSettings::CDevicesRadialControllerGlobalToolSlot::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>>'};
+    *(_QWORD *)(v6 + 208) = &SystemSettings::DataModel::CDirectAccessSiteOverrideSetting::`vftable';
+    if ( a1 )
+      *(_QWORD *)(v6 + 88) = *((_QWORD *)a1 + 5);
+    *(_QWORD *)(v6 + 96) = a1;
+    v4 = (**(__int64 (__fastcall ***)(__int64, GUID *, struct SystemSettings::DataModel::ISettingItem **))v6)(
+           v6,
+           &GUID_40c037cc_d8bf_489e_8697_d66baa3221bf,
+           a2);
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 16LL))(v6);
+  }
+  return v4;
+}

@@ -1,0 +1,14 @@
+/*
+ * XREFs of _SystemSettings::Personalization::CSlideshowSourceManager::CSlideshowSourceManager_::_1_::dtor$1 @ 0x180160B5C
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+_QWORD *__fastcall SystemSettings::Personalization::CSlideshowSourceManager::CSlideshowSourceManager_::_1_::dtor_1(
+        __int64 a1,
+        __int64 a2)
+{
+  return Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Storage::StorageFile *>>::~ComPtr<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Storage::StorageFile *>>((_QWORD *)(*(_QWORD *)(a2 + 64) + 248LL));
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?Release@CContextMenuForwarder@@WBA@EAAKXZ @ 0x180449410
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CContextMenuForwarder::Release(__int64 a1)
+{
+  return CContextMenuForwarder::Release((CContextMenuForwarder *)(a1 - 16));
+}

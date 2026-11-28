@@ -1,0 +1,26 @@
+/*
+ * XREFs of ??0CContextMenuOnContextMenuArrayNoDuplicateVerbs@@IEAA@XZ @ 0x18064494C
+ * Callers:
+ *     Create_ContextMenuOnContextMenuArrayNoDuplicateVerbs @ 0x1806466B4 (Create_ContextMenuOnContextMenuArrayNoDuplicateVerbs.c)
+ * Callees:
+ *     ??0CContextMenuOnContextMenuArray@@IEAA@XZ @ 0x1801DB9AC (--0CContextMenuOnContextMenuArray@@IEAA@XZ.c)
+ *     ??_H@YAXPEAX_K1P6APEAX0@Z@Z @ 0x180259D6C (--_H@YAXPEAX_K1P6APEAX0@Z@Z.c)
+ */
+
+CContextMenuOnContextMenuArrayNoDuplicateVerbs *__fastcall CContextMenuOnContextMenuArrayNoDuplicateVerbs::CContextMenuOnContextMenuArrayNoDuplicateVerbs(
+        CContextMenuOnContextMenuArrayNoDuplicateVerbs *this)
+{
+  CContextMenuOnContextMenuArray::CContextMenuOnContextMenuArray(this);
+  *(_QWORD *)this = &CContextMenuOnContextMenuArrayNoDuplicateVerbs::`vftable'{for `IContextMenu3'};
+  *((_QWORD *)this + 1) = &CContextMenuOnContextMenuArray::`vftable'{for `IShellExtInit'};
+  *((_QWORD *)this + 2) = &CContextMenuOnContextMenuArrayNoDuplicateVerbs::`vftable'{for `CObjectWithSite'};
+  *((_QWORD *)this + 4) = &CContextMenuOnContextMenuArrayNoDuplicateVerbs::`vftable'{for `IDefaultFolderMenuInitialize'};
+  *((_QWORD *)this + 5) = &CContextMenuOnContextMenuArray::`vftable'{for `IContextMenuForProgInvoke'};
+  *((_QWORD *)this + 6) = &CContextMenuOnContextMenuArrayNoDuplicateVerbs::`vftable'{for `IServiceProvider'};
+  `vector constructor iterator'(
+    (char *)this + 216,
+    8LL,
+    5LL,
+    (void (__fastcall *)(char *))CDSA<MENUIDMAP>::`default constructor closure');
+  return this;
+}

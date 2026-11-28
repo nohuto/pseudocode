@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??_GMiniTraceProfileDef@Diagnostics@Microsoft@@UEAAPEAXI@Z @ 0x180150480
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@K@std@@QEAA@XZ @ 0x180018910 (--1-$pair@V-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@K@std@@QEAA@XZ.c)
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z @ 0x18019A6D0 (--3@YAXPEAXAEBUnothrow_t@std@@@Z.c)
+ */
+
+Microsoft::Diagnostics::MiniTraceProfileDef *__fastcall Microsoft::Diagnostics::MiniTraceProfileDef::`scalar deleting destructor'(
+        Microsoft::Diagnostics::MiniTraceProfileDef *this,
+        char a2)
+{
+  *(_QWORD *)this = &Microsoft::Diagnostics::ITraceProfileDef::`vftable';
+  std::pair<std::string,unsigned long>::~pair<std::string,unsigned long>((_QWORD *)this + 4);
+  if ( (a2 & 1) != 0 )
+    operator delete(this, (const struct std::nothrow_t *)0x48);
+  return this;
+}

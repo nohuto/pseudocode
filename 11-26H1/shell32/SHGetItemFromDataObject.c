@@ -1,0 +1,17 @@
+/*
+ * XREFs of SHGetItemFromDataObject @ 0x1802B7C10
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+// attributes: thunk
+HRESULT __stdcall SHGetItemFromDataObject(
+        IDataObject *pdtobj,
+        DATAOBJ_GET_ITEM_FLAGS dwFlags,
+        const IID *const riid,
+        void **ppv)
+{
+  return __imp_SHGetItemFromDataObject(pdtobj, dwFlags, riid, ppv);
+}

@@ -1,0 +1,14 @@
+/*
+ * XREFs of NtfsGetTunneledData @ 0x140232D58
+ * Callers:
+ *     NtfsCommonCleanup @ 0x1401C7D80 (NtfsCommonCleanup.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall NtfsGetTunneledData(__int64 a1, __int64 a2, char a3, __int64 a4)
+{
+  *(_QWORD *)a4 = *(_QWORD *)(a2 + 128);
+  *(_BYTE *)(a4 + 73) = (a3 & 2) != 0;
+  return 0LL;
+}

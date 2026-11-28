@@ -1,10 +1,10 @@
 /*
- * XREFs of ?ZeroMetadata@SC_DRIVE@@QEAAJXZ @ 0x1C0005388
+ * XREFs of ?ZeroMetadata@SC_DRIVE@@QEAAJXZ @ 0x1C00053D8
  * Callers:
- *     ?CreateMetadata@SC_DRIVE@@QEAAJPEAGPEAVSC_DRIVE_HEADER@@_KE@Z @ 0x1C0005704 (-CreateMetadata@SC_DRIVE@@QEAAJPEAGPEAVSC_DRIVE_HEADER@@_KE@Z.c)
+ *     ?CreateMetadata@SC_DRIVE@@QEAAJPEAGPEAVSC_DRIVE_HEADER@@_KE@Z @ 0x1C0005754 (-CreateMetadata@SC_DRIVE@@QEAAJPEAGPEAVSC_DRIVE_HEADER@@_KE@Z.c)
  * Callees:
- *     _guard_dispatch_icall_nop @ 0x1C000B6C0 (_guard_dispatch_icall_nop.c)
- *     memset @ 0x1C000BA40 (memset.c)
+ *     _guard_dispatch_icall_nop @ 0x1C000C220 (_guard_dispatch_icall_nop.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
  */
 
 __int64 __fastcall SC_DRIVE::ZeroMetadata(SC_DRIVE *this)

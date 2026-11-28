@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?_MarkItem@CMenuSFToolbar@@IEAAXH@Z @ 0x18054D3F0
+ * Callers:
+ *     ?_OnDropDown@CMenuSFToolbar@@MEAA_JPEAUtagNMTOOLBARW@@@Z @ 0x18054D990 (-_OnDropDown@CMenuSFToolbar@@MEAA_JPEAUtagNMTOOLBARW@@@Z.c)
+ *     ?_OnNotify@CMenuSFToolbar@@MEAA_JPEAUtagNMHDR@@@Z @ 0x18054DCF0 (-_OnNotify@CMenuSFToolbar@@MEAA_JPEAUtagNMHDR@@@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CMenuSFToolbar::_MarkItem(CMenuSFToolbar *this, int a2)
+{
+  __int64 v2; // rax
+
+  v2 = *((_QWORD *)this + 51);
+  if ( *(int *)(v2 + 156) >= 0 )
+  {
+    SendMessageW(*((HWND *)this + 29), 0x406u, *(int *)(v2 + 156), 0LL);
+    *(_DWORD *)(*((_QWORD *)this + 51) + 156LL) = -1;
+  }
+  if ( (*((_BYTE *)this + 488) & 0x20) != 0 )
+  {
+    *(_DWORD *)(*((_QWORD *)this + 51) + 156LL) = a2;
+    SendMessageW(*((HWND *)this + 29), 0x406u, *(int *)(*((_QWORD *)this + 51) + 156LL), 1LL);
+  }
+}

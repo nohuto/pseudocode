@@ -1,7 +1,7 @@
 /*
- * XREFs of PartitionReferenceParent @ 0x1C00043DC
+ * XREFs of PartitionReferenceParent @ 0x1C000442C
  * Callers:
- *     PartitionForwardIrpSynchronously @ 0x1C001DBB8 (PartitionForwardIrpSynchronously.c)
+ *     PartitionForwardIrpSynchronously @ 0x1C001F038 (PartitionForwardIrpSynchronously.c)
  * Callees:
  *     <none>
  */

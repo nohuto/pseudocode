@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CPickerController::SetCachedView_::_1_::dtor$1 @ 0x1803BF3E8
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CPickerController::SetCachedView_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  BadgeWindowController::ThreadSafeData::~ThreadSafeData((BadgeWindowController::ThreadSafeData *)(a2 + 48));
+}

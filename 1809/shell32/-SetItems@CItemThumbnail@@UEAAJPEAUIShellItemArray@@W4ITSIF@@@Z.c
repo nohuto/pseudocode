@@ -1,0 +1,108 @@
+/*
+ * XREFs of ?SetItems@CItemThumbnail@@UEAAJPEAUIShellItemArray@@W4ITSIF@@@Z @ 0x1802B5A50
+ * Callers:
+ *     <none>
+ * Callees:
+ *     DSA_Create @ 0x18002E700 (DSA_Create.c)
+ *     SHGetIDListFromObject @ 0x18003FE60 (SHGetIDListFromObject.c)
+ *     ??1?$CComPtr@UIShellTaskScheduler@@@ATL@@QEAA@XZ @ 0x18004D440 (--1-$CComPtr@UIShellTaskScheduler@@@ATL@@QEAA@XZ.c)
+ *     SHGetSetSettings @ 0x180088770 (SHGetSetSettings.c)
+ *     McTemplateU0 @ 0x1800969AC (McTemplateU0.c)
+ *     DSA_GetItemPtr @ 0x1800A8460 (DSA_GetItemPtr.c)
+ *     DSA_DestroyCallback @ 0x1800AF820 (DSA_DestroyCallback.c)
+ *     ?AtlComPtrAssign@ATL@@YAPEAUIUnknown@@PEAPEAU2@PEAU2@@Z @ 0x1800B7914 (-AtlComPtrAssign@ATL@@YAPEAUIUnknown@@PEAPEAU2@PEAU2@@Z.c)
+ *     __security_check_cookie @ 0x18010DC90 (__security_check_cookie.c)
+ *     ?_AddItemImage@CItemThumbnail@@AEAAJPEAUIShellFolder@@PEBUCHILDID_AND_ITEM@1@@Z @ 0x1802B5C8C (-_AddItemImage@CItemThumbnail@@AEAAJPEAUIShellFolder@@PEBUCHILDID_AND_ITEM@1@@Z.c)
+ *     ?_CreateChildIdArray@CItemThumbnail@@AEAAJPEAUIShellItemArray@@IPEAV?$CDSA@UCHILDID_AND_ITEM@CItemThumbnail@@@@PEAPEAUIShellFolder@@@Z @ 0x1802B5EE4 (-_CreateChildIdArray@CItemThumbnail@@AEAAJPEAUIShellItemArray@@IPEAV-$CDSA@UCHILDID_AND_ITEM@CIt.c)
+ *     ?_NewItemsEqualToCurrent@CItemThumbnail@@AEAAHPEAUIShellFolder@@PEAV?$CDSA@UCHILDID_AND_ITEM@CItemThumbnail@@@@@Z @ 0x1802B69D8 (-_NewItemsEqualToCurrent@CItemThumbnail@@AEAAHPEAUIShellFolder@@PEAV-$CDSA@UCHILDID_AND_ITEM@CIt.c)
+ *     ?_ReleaseItems@CItemThumbnail@@AEAAXXZ @ 0x1802B6F5C (-_ReleaseItems@CItemThumbnail@@AEAAXXZ.c)
+ *     ?_ResetTLT@CItemThumbnail@@AEAAJIH@Z @ 0x1802B6FC0 (-_ResetTLT@CItemThumbnail@@AEAAJIH@Z.c)
+ */
+
+__int64 __fastcall CItemThumbnail::SetItems(__int64 a1, __int64 a2, __int64 a3)
+{
+  unsigned int v3; // ebx
+  __int64 v6; // r8
+  __int64 v7; // rcx
+  signed int v8; // edi
+  __int64 v9; // r8
+  int v10; // eax
+  HDSA v11; // rbx
+  HRESULT v12; // eax
+  int v13; // r14d
+  HDSA v14; // rax
+  int v15; // r15d
+  const struct CItemThumbnail::CHILDID_AND_ITEM *ItemPtr; // rax
+  HDSA hdsa; // [rsp+30h] [rbp-40h] BYREF
+  struct $D321FDA48A4D82B6F6ABB6499405B63E v19; // [rsp+38h] [rbp-38h] BYREF
+  IUnknown *punk; // [rsp+58h] [rbp-18h] BYREF
+
+  v3 = a3;
+  *(_DWORD *)(a1 + 28) = a3 & 0x10;
+  if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
+    McTemplateU0(a1, (__int64)&Shell32_ItemThumbnail_SetItems_Start, a3);
+  v6 = *(unsigned int *)(a1 + 32);
+  punk = 0LL;
+  hdsa = 0LL;
+  v8 = CItemThumbnail::_CreateChildIdArray(a1, a2, v6, &hdsa, &punk);
+  if ( v8 >= 0 )
+  {
+    SHGetSetSettings(&v19, 0x1000000u, 0);
+    if ( (*((_BYTE *)&v19 + 28) & 0x10) != 0 )
+      v3 = v3 & 0xFFFFFFF6 | 1;
+    v10 = v3 ^ *(_DWORD *)(a1 + 56);
+    *(_DWORD *)(a1 + 56) = v3;
+    if ( (v10 & 1) != 0 || (v3 & 2) != 0 || !(unsigned int)CItemThumbnail::_NewItemsEqualToCurrent(a1, punk, &hdsa) )
+    {
+      CItemThumbnail::_ReleaseItems((CItemThumbnail *)a1);
+      v12 = SHGetIDListFromObject(punk, (LPITEMIDLIST *)(a1 + 64));
+      v11 = hdsa;
+      v8 = v12;
+      if ( v12 < 0 )
+        goto LABEL_20;
+      v8 = CItemThumbnail::_ResetTLT((CItemThumbnail *)a1, 0, 0);
+      if ( v8 < 0 )
+        goto LABEL_20;
+      if ( v11 )
+        v13 = *(_DWORD *)v11;
+      else
+        v13 = 0;
+      v14 = g_pfn_DSA_Create(32, v13);
+      *(_QWORD *)(a1 + 80) = v14;
+      v15 = 0;
+      v8 = v14 == 0LL ? 0x8007000E : 0;
+      if ( v14 )
+      {
+        do
+        {
+          if ( v15 >= v13 )
+            break;
+          ItemPtr = (const struct CItemThumbnail::CHILDID_AND_ITEM *)g_pfn_DSA_GetItemPtr(v11, v15++);
+          v8 = CItemThumbnail::_AddItemImage((CItemThumbnail *)a1, (struct IShellFolder *)punk, ItemPtr);
+        }
+        while ( v8 >= 0 );
+      }
+      if ( v8 < 0 )
+      {
+LABEL_20:
+        ++*(_DWORD *)(a1 + 36);
+        CItemThumbnail::_ReleaseItems((CItemThumbnail *)a1);
+      }
+      else
+      {
+        ATL::AtlComPtrAssign((struct IUnknown **)(a1 + 72), punk);
+      }
+    }
+    else
+    {
+      v11 = hdsa;
+      v8 = 1;
+    }
+    if ( v11 )
+      g_pfn_DSA_DestroyCallback(v11, CItemThumbnail::s_ChildIdAndItemDestroyCB, 0LL);
+  }
+  if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
+    McTemplateU0(v7, (__int64)&Shell32_ItemThumbnail_SetItems_Stop, v9);
+  ATL::CComPtr<IShellTaskScheduler>::~CComPtr<IShellTaskScheduler>((__int64 *)&punk);
+  return (unsigned int)v8;
+}

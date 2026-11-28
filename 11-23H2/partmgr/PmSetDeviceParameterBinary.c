@@ -1,12 +1,12 @@
 /*
- * XREFs of PmSetDeviceParameterBinary @ 0x1C00220DC
+ * XREFs of PmSetDeviceParameterBinary @ 0x1C002358C
  * Callers:
- *     PmGetDriveLayoutEx @ 0x1C0002B60 (PmGetDriveLayoutEx.c)
- *     PmGetSnapshotData @ 0x1C0003EE0 (PmGetSnapshotData.c)
- *     PmGetPartitionAttributesMbr @ 0x1C0004CCC (PmGetPartitionAttributesMbr.c)
- *     PmSetPartitionAttributesMbr @ 0x1C000E374 (PmSetPartitionAttributesMbr.c)
+ *     PmGetDriveLayoutEx @ 0x1C0002B90 (PmGetDriveLayoutEx.c)
+ *     PmGetSnapshotData @ 0x1C0003F10 (PmGetSnapshotData.c)
+ *     PmGetPartitionAttributesMbr @ 0x1C0004D1C (PmGetPartitionAttributesMbr.c)
+ *     PmSetPartitionAttributesMbr @ 0x1C000EED8 (PmSetPartitionAttributesMbr.c)
  * Callees:
- *     ?PmOpenDeviceParameter@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAX@Z @ 0x1C0022170 (-PmOpenDeviceParameter@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAX@Z.c)
+ *     ?PmOpenDeviceParameter@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAX@Z @ 0x1C0023620 (-PmOpenDeviceParameter@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAX@Z.c)
  */
 
 __int64 __fastcall PmSetDeviceParameterBinary(struct _DEVICE_EXTENSION *a1, const WCHAR *a2, void *a3, ULONG a4)

@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??1JumpListBrokered@StartScreen@UI@Internal@Windows@@UEAA@XZ @ 0x1800D0C5C
+ * Callers:
+ *     ??_EJumpListBrokered@StartScreen@UI@Internal@Windows@@UEAAPEAXI@Z @ 0x180249880 (--_EJumpListBrokered@StartScreen@UI@Internal@Windows@@UEAAPEAXI@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Windows::Internal::UI::StartScreen::JumpListBrokered::~JumpListBrokered(HSTRING *this)
+{
+  WindowsDeleteString(this[10]);
+  this[10] = 0LL;
+  WindowsDeleteString(this[9]);
+  this[9] = 0LL;
+  WindowsDeleteString(this[8]);
+  this[8] = 0LL;
+  Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Foundation::Collections::IIterator<Windows::ApplicationModel::Contacts::Internal::IContactActionControl *>,Microsoft::WRL::FtmBase>::~RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Foundation::Collections::IIterator<Windows::ApplicationModel::Contacts::Internal::IContactActionControl *>,Microsoft::WRL::FtmBase>((__int64)this);
+}

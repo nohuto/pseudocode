@@ -1,0 +1,24 @@
+/*
+ * XREFs of ??1CSearchPageText@@EEAA@XZ @ 0x180534B48
+ * Callers:
+ *     ??_ECSearchPageText@@EEAAPEAXI@Z @ 0x180534BC0 (--_ECSearchPageText@@EEAAPEAXI@Z.c)
+ * Callees:
+ *     DPA_DestroyCallback @ 0x1800833EC (DPA_DestroyCallback.c)
+ */
+
+void __fastcall CSearchPageText::~CSearchPageText(CSearchPageText *this)
+{
+  struct _DPA *v2; // rcx
+
+  *(_QWORD *)this = &CSearchPageText::`vftable'{for `DirectUI::Element'};
+  *((_QWORD *)this + 25) = &CSearchPageText::`vftable'{for `IUnknown'};
+  *((_QWORD *)this + 26) = &CSearchPageText::`vftable'{for `CElementWithSite'};
+  *((_QWORD *)this + 28) = &CSearchPageText::`vftable'{for `IFrameNotificationClient'};
+  v2 = (struct _DPA *)*((_QWORD *)this + 29);
+  if ( v2 )
+  {
+    DPA_DestroyCallback(v2, (PFNDAENUMCALLBACK)DPA_ReleaseCB<IShellItem>, 0LL);
+    *((_QWORD *)this + 29) = 0LL;
+  }
+  CElementWithSite::~CElementWithSite(this);
+}

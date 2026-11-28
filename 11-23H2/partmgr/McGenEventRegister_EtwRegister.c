@@ -1,7 +1,7 @@
 /*
- * XREFs of McGenEventRegister_EtwRegister @ 0x1C000B2BC
+ * XREFs of McGenEventRegister_EtwRegister @ 0x1C000B32C
  * Callers:
- *     DriverEntry @ 0x1C002A078 (DriverEntry.c)
+ *     DriverEntry @ 0x1C002B1F8 (DriverEntry.c)
  * Callees:
  *     <none>
  */

@@ -1,0 +1,29 @@
+/*
+ * XREFs of palette_formula::_anonymous_namespace_::xyzToRgb @ 0x1801A82F4
+ * Callers:
+ *     palette_formula::_anonymous_namespace_::labToRgb @ 0x1801A7D34 (palette_formula--_anonymous_namespace_--labToRgb.c)
+ * Callees:
+ *     _lambda_b84263678cdce2ac37202377367c9382_::operator() @ 0x1801A43C4 (_lambda_b84263678cdce2ac37202377367c9382_--operator().c)
+ */
+
+_BYTE *__fastcall palette_formula::_anonymous_namespace_::xyzToRgb(_BYTE *a1, double *a2)
+{
+  double v3; // xmm9_8
+  double v4; // xmm10_8
+  double v5; // xmm8_8
+  __int64 v6; // rcx
+  __int64 v7; // rcx
+
+  v3 = a2[2] / 100.0;
+  v4 = *a2 / 100.0;
+  v5 = a2[1] / 100.0;
+  *a1 = (int)(lambda_b84263678cdce2ac37202377367c9382_::operator()((__int64)a1, v4 * 3.2406 - v5 * 1.5372 - v3 * 0.4986)
+            * 255.0
+            + 0.5);
+  a1[1] = (int)(lambda_b84263678cdce2ac37202377367c9382_::operator()(v6, v5 * 1.8758 - v4 * 0.9689 + v3 * 0.0415)
+              * 255.0
+              + 0.5);
+  a1[2] = (int)(lambda_b84263678cdce2ac37202377367c9382_::operator()(v7, v4 * 0.0557 - v5 * 0.204 + v3 * 1.057) * 255.0
+              + 0.5);
+  return a1;
+}

@@ -1,0 +1,41 @@
+/*
+ * XREFs of TelpIsDeviceAzureADJoined @ 0x1802870B4
+ * Callers:
+ *     TelIsOsInProcessorMode @ 0x1802874CC (TelIsOsInProcessorMode.c)
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800D8E6C (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ??1?$unique_storage@U?$resource_policy@PEAU_DSREG_JOIN_INFO@@$$A6AXPEAU1@@Z$1?NetFreeAadJoinInformation@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@IEAA@XZ @ 0x180286E1C (--1-$unique_storage@U-$resource_policy@PEAU_DSREG_JOIN_INFO@@$$A6AXPEAU1@@Z$1-NetFreeAadJoinInfo.c)
+ */
+
+__int64 __fastcall TelpIsDeviceAzureADJoined(_BYTE *a1)
+{
+  int AadJoinInformation; // eax
+  unsigned int v3; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  _DWORD *v6; // [rsp+38h] [rbp+10h] BYREF
+
+  v6 = 0LL;
+  AadJoinInformation = NetGetAadJoinInformation(0LL, &v6);
+  v3 = AadJoinInformation;
+  if ( AadJoinInformation == 1 || AadJoinInformation == -2147024769 )
+  {
+    *a1 = 0;
+    v3 = 0;
+  }
+  else if ( AadJoinInformation >= 0 && v6 && *v6 == 1 )
+  {
+    *a1 = 1;
+  }
+  else
+  {
+    *a1 = 0;
+    if ( AadJoinInformation < 0 )
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        (void *)0xC0,
+        (int)"onecore\\base\\telemetry\\permission\\lib\\telemetrypermission.cpp",
+        (const char *)(unsigned int)AadJoinInformation);
+  }
+  wil::details::unique_storage<wil::details::resource_policy<_DSREG_JOIN_INFO *,void (_DSREG_JOIN_INFO *),&void NetFreeAadJoinInformation(_DSREG_JOIN_INFO *),wistd::integral_constant<unsigned __int64,0>,_DSREG_JOIN_INFO *,_DSREG_JOIN_INFO *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_DSREG_JOIN_INFO *,void (_DSREG_JOIN_INFO *),&void NetFreeAadJoinInformation(_DSREG_JOIN_INFO *),wistd::integral_constant<unsigned __int64,0>,_DSREG_JOIN_INFO *,_DSREG_JOIN_INFO *,0,std::nullptr_t>>((__int64 *)&v6);
+  return v3;
+}

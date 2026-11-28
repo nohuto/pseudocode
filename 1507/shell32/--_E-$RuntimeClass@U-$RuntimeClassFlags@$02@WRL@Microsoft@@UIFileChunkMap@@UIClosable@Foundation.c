@@ -1,0 +1,23 @@
+/*
+ * XREFs of ??_E?$RuntimeClass@U?$RuntimeClassFlags@$02@WRL@Microsoft@@UIFileChunkMap@@UIClosable@Foundation@Windows@@VFtmBase@23@VNil@Details@23@V9Details@23@V9Details@23@V9Details@23@V9Details@23@V9Details@23@@WRL@Microsoft@@UEAAPEAXI@Z @ 0x1804744C0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3CZeroInitNew@@SAXPEAX@Z @ 0x18005D148 (--3CZeroInitNew@@SAXPEAX@Z.c)
+ *     ??1?$RuntimeClass@U?$InterfaceList@UIFileChunkMap@@U?$InterfaceList@UIClosable@Foundation@Windows@@U?$InterfaceList@VFtmBase@WRL@Microsoft@@VNil@Details@23@@Details@WRL@Microsoft@@@Details@WRL@Microsoft@@@Details@WRL@Microsoft@@U?$RuntimeClassFlags@$02@34@$00$00$0A@@Details@WRL@Microsoft@@UEAA@XZ @ 0x180474204 (--1-$RuntimeClass@U-$InterfaceList@UIFileChunkMap@@U-$InterfaceList@UIClosable@Foundation@Window.c)
+ */
+
+void *__fastcall Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<3>,IFileChunkMap,Windows::Foundation::IClosable,Microsoft::WRL::FtmBase,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::`vector deleting destructor'(
+        void *lpMem,
+        volatile int *a2)
+{
+  char v2; // bl
+
+  v2 = (char)a2;
+  Microsoft::WRL::Details::RuntimeClass<Microsoft::WRL::Details::InterfaceList<IFileChunkMap,Microsoft::WRL::Details::InterfaceList<Windows::Foundation::IClosable,Microsoft::WRL::Details::InterfaceList<Microsoft::WRL::FtmBase,Microsoft::WRL::Details::Nil>>>,Microsoft::WRL::RuntimeClassFlags<3>,1,1,0>::~RuntimeClass<Microsoft::WRL::Details::InterfaceList<IFileChunkMap,Microsoft::WRL::Details::InterfaceList<Windows::Foundation::IClosable,Microsoft::WRL::Details::InterfaceList<Microsoft::WRL::FtmBase,Microsoft::WRL::Details::Nil>>>,Microsoft::WRL::RuntimeClassFlags<3>,1,1,0>(
+    (__int64)lpMem,
+    a2);
+  if ( (v2 & 1) != 0 )
+    CZeroInitNew::operator delete(lpMem);
+  return lpMem;
+}

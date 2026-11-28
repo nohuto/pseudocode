@@ -1,0 +1,79 @@
+/*
+ * XREFs of Fl8pPCFSetUDPFilter @ 0x1C0191AAC
+ * Callers:
+ *     Fl8pPCFUpdateIpv4AddressTriggeredFilters @ 0x1C0191C6C (Fl8pPCFUpdateIpv4AddressTriggeredFilters.c)
+ *     Fl8pPCFUpdateUDPMulticastTriggeredFilters @ 0x1C0191DF8 (Fl8pPCFUpdateUDPMulticastTriggeredFilters.c)
+ * Callees:
+ *     FlpNdisRequestUnderReference @ 0x1C0085BB8 (FlpNdisRequestUnderReference.c)
+ *     __security_check_cookie @ 0x1C00C09C0 (__security_check_cookie.c)
+ *     memset @ 0x1C00C1640 (memset.c)
+ *     FL_HTONS @ 0x1C019161C (FL_HTONS.c)
+ *     FlpPCFLogEvent @ 0x1C0193058 (FlpPCFLogEvent.c)
+ */
+
+__int64 __fastcall Fl8pPCFSetUDPFilter(__int64 a1, char a2, __int16 a3, unsigned __int16 a4, int a5, _DWORD *a6)
+{
+  unsigned int v10; // edx
+  __int64 v11; // rax
+  __int16 v12; // ax
+  int v13; // r8d
+  int v14; // edx
+  __int16 v15; // r9
+  __int64 result; // rax
+  unsigned __int16 v17; // ax
+  __int64 v18; // r8
+  _DWORD v19[84]; // [rsp+40h] [rbp-C0h] BYREF
+
+  memset((char *)v19 + 1, 0, 0x147uLL);
+  v19[3] = 0;
+  v10 = 0;
+  v19[0] = 2884224;
+  v19[2] = 2;
+  v19[5] = 48;
+  v19[7] = 56;
+  v19[6] = 4;
+  v19[9] = a5;
+  do
+  {
+    v11 = v10++;
+    v19[14 * v11 + 12] = 3670400;
+  }
+  while ( v10 < v19[6] );
+  v19[14] = 1;
+  v19[15] = 1;
+  v12 = -31011;
+  v19[16] = 6;
+  v19[28] = 1;
+  v19[29] = 1;
+  LOBYTE(v19[18]) = (a2 != 0) + 2;
+  v19[30] = 3;
+  if ( a3 == 2 )
+    v12 = 2048;
+  LOWORD(v19[32]) = FL_HTONS(v12);
+  v19[43] = v13;
+  v19[44] = v13;
+  LOBYTE(v19[46]) = 17;
+  v19[42] = v14;
+  if ( a3 != v15 )
+    v19[42] = 4;
+  v19[60] = a4;
+  v19[57] = v13;
+  v19[58] = v13;
+  v19[56] = 5;
+  result = FlpNdisRequestUnderReference(a1, 0, 0xCu, 66087, (__int64)v19, 328, 0LL);
+  if ( (int)result >= 0 )
+  {
+    result = v19[4];
+    *a6 = v19[4];
+  }
+  else
+  {
+    *a6 = 0;
+    if ( a2 || (*(_DWORD *)(a1 + 148) & 4) == 0 )
+    {
+      v17 = FL_HTONS(a4);
+      return FlpPCFLogEvent(a1, 2147487940LL, v18, v17);
+    }
+  }
+  return result;
+}

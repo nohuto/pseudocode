@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??1?$_Hash@V?$_Uset_traits@JV?$_Uhash_compare@JU?$hash@J@std@@U?$equal_to@J@2@@std@@V?$allocator@J@2@$0A@@std@@@std@@QEAA@XZ @ 0x180017E58
+ * Callers:
+ *     __lambda_4c4884fd4f3d594386a6997b9f988cb3_::operator()_::_1_::dtor$0 @ 0x180017AB7 (__lambda_4c4884fd4f3d594386a6997b9f988cb3_--operator()_--_1_--dtor$0.c)
+ *     _anonymous_namespace_::_dynamic_atexit_destructor_for__c_errorSuccessHresults__ @ 0x180087530 (_anonymous_namespace_--_dynamic_atexit_destructor_for__c_errorSuccessHresults__.c)
+ * Callees:
+ *     ?_Tidy@?$vector@V?$_List_unchecked_const_iterator@V?$_List_val@U?$_List_simple_types@J@std@@@std@@U_Iterator_base0@2@@std@@U?$_Wrap_alloc@V?$allocator@V?$_List_unchecked_const_iterator@V?$_List_val@U?$_List_simple_types@J@std@@@std@@U_Iterator_base0@2@@std@@@std@@@2@@std@@IEAAXXZ @ 0x180015A40 (-_Tidy@-$vector@V-$_List_unchecked_const_iterator@V-$_List_val@U-$_List_simple_types@J@std@@@std.c)
+ *     ?clear@?$list@JV?$allocator@J@std@@@std@@QEAAXXZ @ 0x1800267E0 (-clear@-$list@JV-$allocator@J@std@@@std@@QEAAXXZ.c)
+ */
+
+void std::_Hash<std::_Uset_traits<long,std::_Uhash_compare<long,std::hash<long>,std::equal_to<long>>,std::allocator<long>,0>>::~_Hash<std::_Uset_traits<long,std::_Uhash_compare<long,std::hash<long>,std::equal_to<long>>,std::allocator<long>,0>>()
+{
+  std::vector<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<long>>,std::_Iterator_base0>,std::_Wrap_alloc<std::allocator<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<long>>,std::_Iterator_base0>>>>::_Tidy((__int64)&xmmword_18046D880);
+  std::list<long>::clear(&qword_18046D870);
+  operator delete((void *)qword_18046D870);
+}

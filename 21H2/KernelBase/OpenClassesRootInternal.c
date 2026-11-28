@@ -1,0 +1,64 @@
+/*
+ * XREFs of OpenClassesRootInternal @ 0x18006BCD0
+ * Callers:
+ *     LocalOpenClassesRoot @ 0x18006BCC0 (LocalOpenClassesRoot.c)
+ *     ExtractClassKey @ 0x18012E4D4 (ExtractClassKey.c)
+ * Callees:
+ *     Wow64NtCreateKey @ 0x180028FC0 (Wow64NtCreateKey.c)
+ *     OpenCombinedClassesRoot @ 0x18006BE04 (OpenCombinedClassesRoot.c)
+ *     InitSecurityAcls @ 0x18006BF38 (InitSecurityAcls.c)
+ *     IsTermsrvDeleteKeyPresent @ 0x1800917DC (IsTermsrvDeleteKeyPresent.c)
+ */
+
+ULONG __fastcall OpenClassesRootInternal(__int64 a1, ACCESS_MASK a2, HANDLE *a3, void *a4)
+{
+  HANDLE v7; // rax
+  int inited; // eax
+  PVOID v9; // rsi
+  NTSTATUS v10; // ebx
+  int v11; // r9d
+  NTSTATUS v12; // eax
+  __int128 v14; // [rsp+40h] [rbp-30h] BYREF
+  const wchar_t *v15; // [rsp+50h] [rbp-20h]
+  int v16; // [rsp+58h] [rbp-18h]
+  PVOID v17; // [rsp+60h] [rbp-10h]
+  __int64 v18; // [rsp+68h] [rbp-8h]
+  PVOID P; // [rsp+A0h] [rbp+30h] BYREF
+
+  P = 0LL;
+  if ( (unsigned __int8)IsTermsrvDeleteKeyPresent() && (unsigned int)TermsrvOpenUserClasses(a2, a3) )
+  {
+    v7 = *a3;
+  }
+  else
+  {
+    v7 = 0LL;
+    *a3 = 0LL;
+  }
+  if ( v7 )
+    return RtlNtStatusToDosError((NTSTATUS)P);
+  inited = InitSecurityAcls(&P);
+  v9 = P;
+  v10 = inited;
+  if ( inited >= 0 )
+  {
+    v10 = OpenCombinedClassesRoot(a2, a3, a4);
+    if ( v10 < 0 )
+    {
+      LODWORD(v14) = 48;
+      v15 = L"DD";
+      *((_QWORD *)&v14 + 1) = 0LL;
+      v16 = 64;
+      v17 = v9;
+      v18 = 0LL;
+      if ( a4 )
+        v12 = Wow64NtCreateKey(a3, a2, &v14, v11, 0LL, 0, a4, 0LL);
+      else
+        v12 = Wow64NtCreateKey(a3, a2, &v14, v11, 0LL, 0, 0LL, 0LL);
+      v10 = v12;
+    }
+  }
+  if ( v9 )
+    RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, P);
+  return RtlNtStatusToDosError(v10);
+}

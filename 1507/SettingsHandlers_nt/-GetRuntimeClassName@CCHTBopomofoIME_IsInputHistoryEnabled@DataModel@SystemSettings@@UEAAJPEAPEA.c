@@ -1,0 +1,15 @@
+/*
+ * XREFs of ?GetRuntimeClassName@CCHTBopomofoIME_IsInputHistoryEnabled@DataModel@SystemSettings@@UEAAJPEAPEAUHSTRING__@@@Z @ 0x1801380B0
+ * Callers:
+ *     ?GetRuntimeClassName@CCHTBopomofoIME_IsInputHistoryEnabled@DataModel@SystemSettings@@WBA@EAAJPEAPEAUHSTRING__@@@Z @ 0x180014160 (-GetRuntimeClassName@CCHTBopomofoIME_IsInputHistoryEnabled@DataModel@SystemSettings@@WBA@EAAJPEA.c)
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __fastcall SystemSettings::DataModel::CCHTBopomofoIME_IsInputHistoryEnabled::GetRuntimeClassName(
+        SystemSettings::DataModel::CCHTBopomofoIME_IsInputHistoryEnabled *this,
+        HSTRING *a2)
+{
+  *a2 = 0LL;
+  return WindowsCreateString((PCNZWCH)L"SystemSettings.DataModel.CCHTBopomofoIME_IsInputHistoryEnabled", 0x3Eu, a2);
+}

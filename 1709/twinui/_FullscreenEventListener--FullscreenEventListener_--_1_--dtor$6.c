@@ -1,0 +1,12 @@
+/*
+ * XREFs of _FullscreenEventListener::FullscreenEventListener_::_1_::dtor$6 @ 0x18010F7EF
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall FullscreenEventListener::FullscreenEventListener_::_1_::dtor_6(__int64 a1, __int64 a2)
+{
+  std::_Hash<std::_Uset_traits<HWND__ *,std::_Uhash_compare<HWND__ *,std::hash<HWND__ *>,std::equal_to<HWND__ *>>,std::allocator<HWND__ *>,0>>::~_Hash<std::_Uset_traits<HWND__ *,std::_Uhash_compare<HWND__ *,std::hash<HWND__ *>,std::equal_to<HWND__ *>>,std::allocator<HWND__ *>,0>>(*(std::unordered_set<HWND__ *> **)(a2 + 88));
+}

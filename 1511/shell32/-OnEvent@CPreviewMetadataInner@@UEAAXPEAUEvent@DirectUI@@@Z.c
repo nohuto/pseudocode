@@ -1,0 +1,76 @@
+/*
+ * XREFs of ?OnEvent@CPreviewMetadataInner@@UEAAXPEAUEvent@DirectUI@@@Z @ 0x1804043C0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$CComPtr@UIShellTaskScheduler@@@ATL@@QEAA@XZ @ 0x180019E50 (--1-$CComPtr@UIShellTaskScheduler@@@ATL@@QEAA@XZ.c)
+ *     ??8@YA_NAEBVUID@@AEBQ6A?AV0@XZ@Z @ 0x18003AAB0 (--8@YA_NAEBVUID@@AEBQ6A-AV0@XZ@Z.c)
+ *     __security_check_cookie @ 0x180165FE0 (__security_check_cookie.c)
+ *     ?GetShellItemArray@@YAJPEAUIFolderView@@PEAPEAUIShellItemArray@@PEAK2@Z @ 0x180404254 (-GetShellItemArray@@YAJPEAUIFolderView@@PEAPEAUIShellItemArray@@PEAK2@Z.c)
+ *     ?_CancelEdits@CPreviewMetadataInner@@IEAAXXZ @ 0x1804054DC (-_CancelEdits@CPreviewMetadataInner@@IEAAXXZ.c)
+ *     ?_ClearPaneAndSetDefaults@CPreviewMetadataInner@@AEAAXXZ @ 0x180405540 (-_ClearPaneAndSetDefaults@CPreviewMetadataInner@@AEAAXXZ.c)
+ *     ?_OnMetadataInteractionEvent@CPreviewMetadataInner@@AEAAXPEAVCMetadataElement@@W4REASON@MetadataInteractionEvent@@PEBGH@Z @ 0x180406728 (-_OnMetadataInteractionEvent@CPreviewMetadataInner@@AEAAXPEAVCMetadataElement@@W4REASON@Metadata.c)
+ *     ?_Persist@CPreviewMetadataInner@@IEAAXXZ @ 0x1804069A4 (-_Persist@CPreviewMetadataInner@@IEAAXXZ.c)
+ *     ?_QueueUpExtractionWorkItem@CPreviewMetadataInner@@AEAAJPEAUIShellItemArray@@KK@Z @ 0x180406C7C (-_QueueUpExtractionWorkItem@CPreviewMetadataInner@@AEAAJPEAUIShellItemArray@@KK@Z.c)
+ *     ?_SetItemsShowingMode@CPreviewMetadataInner@@AEAAXW4PREVIEWMETADATA_MODE@1@@Z @ 0x1804070DC (-_SetItemsShowingMode@CPreviewMetadataInner@@AEAAXW4PREVIEWMETADATA_MODE@1@@Z.c)
+ */
+
+void __fastcall CPreviewMetadataInner::OnEvent(IUnknown **this, struct DirectUI::Event *a2)
+{
+  unsigned __int16 ID; // bx
+  CPreviewMetadataInner *v5; // rcx
+  unsigned __int16 v6; // bx
+  unsigned __int16 v7; // bx
+  IUnknown *v8; // rcx
+  unsigned int v9; // [rsp+30h] [rbp-30h] BYREF
+  struct IShellItemArray *v10; // [rsp+38h] [rbp-28h] BYREF
+  unsigned int v11; // [rsp+40h] [rbp-20h] BYREF
+  void *ppvOut; // [rsp+48h] [rbp-18h] BYREF
+
+  if ( *((_QWORD *)a2 + 1) == CMetadataElement::MetadataInteraction && *((_DWORD *)a2 + 5) == 2 )
+  {
+    CPreviewMetadataInner::_OnMetadataInteractionEvent(this, *(_QWORD *)a2, *((unsigned int *)a2 + 8));
+    goto LABEL_18;
+  }
+  ppvOut = DirectUI::Button::Click;
+  if ( operator==((_QWORD *)a2 + 1, (__int64 (__fastcall **)(char *))&ppvOut) && *((_DWORD *)a2 + 5) == 2 )
+  {
+    ID = DirectUI::Element::GetID(*(DirectUI::Element **)a2);
+    if ( ID == (unsigned __int16)StrToID(L"PreviewSaveMetadata") )
+    {
+      v5 = (CPreviewMetadataInner *)this;
+      if ( this[29] )
+      {
+        CPreviewMetadataInner::_Persist((CPreviewMetadataInner *)this);
+        goto LABEL_18;
+      }
+LABEL_11:
+      CPreviewMetadataInner::_CancelEdits(v5);
+      goto LABEL_18;
+    }
+    v6 = DirectUI::Element::GetID(*(DirectUI::Element **)a2);
+    if ( v6 == (unsigned __int16)StrToID(L"PreviewCancelMetadata") )
+    {
+      v5 = (CPreviewMetadataInner *)this;
+      goto LABEL_11;
+    }
+    v7 = DirectUI::Element::GetID(*(DirectUI::Element **)a2);
+    if ( v7 == (unsigned __int16)StrToID(L"PreviewForceLoadMetadata") )
+    {
+      CPreviewMetadataInner::_SetItemsShowingMode(this, 2LL);
+      CPreviewMetadataInner::_ClearPaneAndSetDefaults((CPreviewMetadataInner *)this);
+      v8 = this[26];
+      ppvOut = 0LL;
+      if ( IUnknown_QueryService(v8, &IID_IFolderView, &GUID_cde725b0_ccc9_4519_917e_325d72fab4ce, &ppvOut) >= 0 )
+      {
+        v10 = 0LL;
+        if ( (int)GetShellItemArray((struct IFolderView *)ppvOut, &v10, &v9, &v11) >= 0 )
+          CPreviewMetadataInner::_QueueUpExtractionWorkItem((CPreviewMetadataInner *)this, v10, v9, v11);
+        ATL::CComPtr<IShellTaskScheduler>::~CComPtr<IShellTaskScheduler>(&v10);
+      }
+      ATL::CComPtr<IShellTaskScheduler>::~CComPtr<IShellTaskScheduler>(&ppvOut);
+    }
+  }
+LABEL_18:
+  DirectUI::Element::OnEvent((DirectUI::Element *)this, a2);
+}

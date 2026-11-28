@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??_E?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UEAAPEAXI@Z @ 0x180063F80
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z @ 0x180007868 (--3@YAXPEAXAEBUnothrow_t@std@@@Z.c)
+ *     ??1?$basic_stringbuf@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UEAA@XZ @ 0x180062B08 (--1-$basic_stringbuf@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@UEAA@XZ.c)
+ */
+
+_QWORD *__fastcall std::stringbuf::`vector deleting destructor'(_QWORD *Block, char a2)
+{
+  std::stringbuf::~stringbuf(Block);
+  if ( (a2 & 1) != 0 )
+    operator delete(Block);
+  return Block;
+}

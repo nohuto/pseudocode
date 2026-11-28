@@ -1,0 +1,97 @@
+/*
+ * XREFs of EQoSpPolicyAddUrlPolicyToScratchTable @ 0x140259A84
+ * Callers:
+ *     EQoSpProcessOnePolicy @ 0x14025B62C (EQoSpProcessOnePolicy.c)
+ * Callees:
+ *     EQoSAllocatePoolWithTagPriority @ 0x140126BAC (EQoSAllocatePoolWithTagPriority.c)
+ *     EQoSCompareUrlPolicyPriority @ 0x14016CA08 (EQoSCompareUrlPolicyPriority.c)
+ *     EQoSCreateQoSProfile @ 0x140172F08 (EQoSCreateQoSProfile.c)
+ *     memset @ 0x1401B7600 (memset.c)
+ *     EQoSpCleanupUrlScratch @ 0x1402595DC (EQoSpCleanupUrlScratch.c)
+ *     EQoSpCopyPolicyName @ 0x140259638 (EQoSpCopyPolicyName.c)
+ */
+
+__int64 __fastcall EQoSpPolicyAddUrlPolicyToScratchTable(__int64 a1, __int64 a2)
+{
+  char *v4; // rax
+  char *v5; // rbx
+  int v6; // esi
+  __int64 v7; // rdx
+  __int64 v8; // rax
+  char v9; // al
+  __int64 v10; // xmm1_8
+  __int64 v11; // rcx
+  __int64 *v12; // r14
+  __int64 *i; // rdi
+  __int64 **v14; // rax
+  __int64 **v15; // rax
+  __int128 v17[3]; // [rsp+20h] [rbp-48h] BYREF
+
+  memset(v17, 0, sizeof(v17));
+  v4 = (char *)EQoSAllocatePoolWithTagPriority(256LL, 112LL, 1934643525LL);
+  v5 = v4;
+  if ( !v4 )
+    return (unsigned int)-1073741801;
+  memset(v4, 0, 0x70uLL);
+  *((_OWORD *)v5 + 2) = *(_OWORD *)(a1 + 96);
+  *((_OWORD *)v5 + 3) = *(_OWORD *)(a1 + 112);
+  *((_QWORD *)v5 + 8) = *(_QWORD *)(a1 + 128);
+  *(_OWORD *)(v5 + 72) = *(_OWORD *)(a1 + 64);
+  *((_QWORD *)v5 + 11) = *(_QWORD *)(a1 + 80);
+  *((_DWORD *)v5 + 24) = *(_DWORD *)(a1 + 88);
+  *((_WORD *)v5 + 8) = 0;
+  v7 = *(unsigned __int16 *)(a1 + 32);
+  *((_WORD *)v5 + 9) = *(_WORD *)(a1 + 32);
+  v8 = EQoSAllocatePoolWithTagPriority(256LL, v7, 1934643525LL);
+  *((_QWORD *)v5 + 3) = v8;
+  if ( !v8 )
+  {
+    v6 = -1073741801;
+LABEL_6:
+    EQoSpCleanupUrlScratch(v5);
+    return (unsigned int)v6;
+  }
+  EQoSpCopyPolicyName(*(WCHAR **)(a1 + 24), *(_WORD *)(a1 + 32), (_UNICODE_STRING *)v5 + 1);
+  DWORD2(v17[0]) = -1;
+  *(_QWORD *)&v17[1] = -1LL;
+  BYTE2(v17[0]) = -1;
+  *(_OWORD *)(a1 + 96) = 0LL;
+  *(_OWORD *)(a1 + 112) = 0LL;
+  *(_QWORD *)(a1 + 128) = 0LL;
+  v9 = *(_BYTE *)(a1 + 36);
+  v10 = *(_QWORD *)(a1 + 56);
+  *(__int128 *)((char *)&v17[1] + 8) = *(_OWORD *)(a1 + 40);
+  BYTE1(v17[0]) = v9;
+  *((_QWORD *)&v17[2] + 1) = v10;
+  v6 = EQoSCreateQoSProfile(v17, (_QWORD *)v5 + 13);
+  if ( v6 < 0 )
+    goto LABEL_6;
+  v12 = (__int64 *)(a2 + 24);
+  for ( i = *(__int64 **)(a2 + 24); i != v12; i = (__int64 *)*i )
+  {
+    if ( !(unsigned int)EQoSCompareUrlPolicyPriority(v11, (__int64)(v5 + 16), (_WORD *)i + 8) )
+    {
+      v14 = (__int64 **)i[1];
+      if ( *v14 == i )
+      {
+        *(_QWORD *)v5 = i;
+        *((_QWORD *)v5 + 1) = v14;
+        *v14 = (__int64 *)v5;
+        i[1] = (__int64)v5;
+        goto LABEL_16;
+      }
+LABEL_14:
+      __fastfail(3u);
+    }
+  }
+  v15 = *(__int64 ***)(a2 + 32);
+  if ( *v15 != v12 )
+    goto LABEL_14;
+  *(_QWORD *)v5 = v12;
+  *((_QWORD *)v5 + 1) = v15;
+  *v15 = (__int64 *)v5;
+  *(_QWORD *)(a2 + 32) = v5;
+LABEL_16:
+  ++*(_DWORD *)(a2 + 16);
+  return (unsigned int)v6;
+}

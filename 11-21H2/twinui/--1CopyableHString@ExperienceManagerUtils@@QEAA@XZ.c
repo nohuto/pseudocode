@@ -1,0 +1,61 @@
+/*
+ * XREFs of ??1CopyableHString@ExperienceManagerUtils@@QEAA@XZ @ 0x180012CC0
+ * Callers:
+ *     _Windows::Internal::UI::StartScreen::JumpListBrokered::Save_::_1_::dtor$10 @ 0x1800DC111 (_Windows--Internal--UI--StartScreen--JumpListBrokered--Save_--_1_--dtor$10.c)
+ *     _Windows::Internal::UI::StartScreen::JumpListBrokered::CreateShellLinkFromArgumentsJumpListItem_::_1_::dtor$3 @ 0x1800DC1AC (_Windows--Internal--UI--StartScreen--JumpListBrokered--CreateShellLinkFromArguments_ea_1800DC1AC.c)
+ *     _Windows::Internal::UI::StartScreen::JumpListBrokered::CreateShellLinkFromArgumentsJumpListItem_::_1_::dtor$5 @ 0x1800DC1D0 (_Windows--Internal--UI--StartScreen--JumpListBrokered--CreateShellLinkFromArguments_ea_1800DC1D0.c)
+ *     _Windows::Internal::UI::StartScreen::JumpListBrokered::CreateShellLinkFromArgumentsJumpListItem_::_1_::dtor$8 @ 0x1800DC1F4 (_Windows--Internal--UI--StartScreen--JumpListBrokered--CreateShellLinkFromArguments_ea_1800DC1F4.c)
+ *     _Windows::Internal::UI::StartScreen::JumpListBrokered::CreateShellLinkFromArgumentsJumpListItem_::_1_::dtor$10 @ 0x1800DC206 (_Windows--Internal--UI--StartScreen--JumpListBrokered--CreateShellLinkFromArguments_ea_1800DC206.c)
+ *     _CShellExperienceDispatcher::Invoke_::_1_::dtor$0 @ 0x1800DCD11 (_CShellExperienceDispatcher--Invoke_--_1_--dtor$0.c)
+ *     _CShellExperienceDispatcher::_NotifyListener_::_1_::dtor$0 @ 0x1800DD1A0 (_CShellExperienceDispatcher--_NotifyListener_--_1_--dtor$0.c)
+ *     _CShellExperienceDispatcher::_NotifyListener_::_1_::dtor$3 @ 0x1800DD1E0 (_CShellExperienceDispatcher--_NotifyListener_--_1_--dtor$3.c)
+ *     _CShellExperienceDispatcher::_OnNavigateToView_::_1_::dtor$2 @ 0x1800DD671 (_CShellExperienceDispatcher--_OnNavigateToView_--_1_--dtor$2.c)
+ *     _ExperienceManagerUtils::RaiseReactivatedEvent_::_1_::dtor$1 @ 0x1800E67A9 (_ExperienceManagerUtils--RaiseReactivatedEvent_--_1_--dtor$1.c)
+ *     _HostedApplicationExperienceManager::HandleViewCreated_::_1_::dtor$14 @ 0x18014E970 (_HostedApplicationExperienceManager--HandleViewCreated_--_1_--dtor$14.c)
+ *     _CPenWorkspaceExperienceManager::GetIsWhiteboardInstalling_::_1_::dtor$2 @ 0x18021F426 (_CPenWorkspaceExperienceManager--GetIsWhiteboardInstalling_--_1_--dtor$2.c)
+ *     _CPenWorkspaceExperienceManager::OnEventQueued_::_1_::dtor$2 @ 0x180221D50 (_CPenWorkspaceExperienceManager--OnEventQueued_--_1_--dtor$2.c)
+ *     _CPenWorkspaceExperienceManager::OnEventQueued_::_1_::dtor$25 @ 0x180221DBC (_CPenWorkspaceExperienceManager--OnEventQueued_--_1_--dtor$25.c)
+ *     _CPenWorkspaceExperienceManager::ReactivateApp_::_1_::dtor$3 @ 0x180222F6B (_CPenWorkspaceExperienceManager--ReactivateApp_--_1_--dtor$3.c)
+ *     _CSharePickerExperienceManager::OnEventQueued_::_1_::dtor$3 @ 0x18022C52C (_CSharePickerExperienceManager--OnEventQueued_--_1_--dtor$3.c)
+ *     _CBaseTrayFlyoutExperienceManager::OnEventQueued_::_1_::dtor$2 @ 0x1802360D6 (_CBaseTrayFlyoutExperienceManager--OnEventQueued_--_1_--dtor$2.c)
+ *     _CSingleViewShellExperience::Launch_::_1_::dtor$2 @ 0x18023B945 (_CSingleViewShellExperience--Launch_--_1_--dtor$2.c)
+ *     _CSingleViewShellExperience::OnEventQueued_::_1_::dtor$1 @ 0x18023C262 (_CSingleViewShellExperience--OnEventQueued_--_1_--dtor$1.c)
+ *     _Windows::Internal::Feedback::InternalFeedbackBroker::GetAumidFromAppListEntry_::_1_::dtor$2 @ 0x180241EE5 (_Windows--Internal--Feedback--InternalFeedbackBroker--GetAumidFromAppListEntry_--_1_--dtor$2.c)
+ *     _Windows::Internal::Feedback::InternalFeedbackBroker::GetFeedbackItemFromFilePath_::_1_::dtor$1 @ 0x180242138 (_Windows--Internal--Feedback--InternalFeedbackBroker--GetFeedbackItemFromFilePath_--_1_--dtor$1.c)
+ *     _PublicShellFeedbackBroker::FeedbackItemToFeedbackApp_::_1_::dtor$1 @ 0x1802489D5 (_PublicShellFeedbackBroker--FeedbackItemToFeedbackApp_--_1_--dtor$1.c)
+ *     _PublicShellFeedbackBroker::FeedbackItemToFeedbackApp_::_1_::dtor$2 @ 0x1802489E1 (_PublicShellFeedbackBroker--FeedbackItemToFeedbackApp_--_1_--dtor$2.c)
+ *     _PublicShellFeedbackBroker::FeedbackItemToFeedbackApp_::_1_::dtor$3 @ 0x1802489ED (_PublicShellFeedbackBroker--FeedbackItemToFeedbackApp_--_1_--dtor$3.c)
+ *     _PublicShellFeedbackBroker::FeedbackItemToFeedbackApp_::_1_::dtor$4 @ 0x1802489F9 (_PublicShellFeedbackBroker--FeedbackItemToFeedbackApp_--_1_--dtor$4.c)
+ *     _PublicShellFeedbackBroker::GetAumidFromAppListEntry_::_1_::dtor$3 @ 0x180248C36 (_PublicShellFeedbackBroker--GetAumidFromAppListEntry_--_1_--dtor$3.c)
+ *     _PublicShellFeedbackBroker::GetRunningApps_::_1_::dtor$7 @ 0x180249548 (_PublicShellFeedbackBroker--GetRunningApps_--_1_--dtor$7.c)
+ *     _PublicShellFeedbackBroker::StartRecording_::_1_::dtor$0 @ 0x180249AE8 (_PublicShellFeedbackBroker--StartRecording_--_1_--dtor$0.c)
+ *     _CInputDialExperienceManager::AddCustomMenuItemWithIcon_::_1_::dtor$0 @ 0x18027179E (_CInputDialExperienceManager--AddCustomMenuItemWithIcon_--_1_--dtor$0.c)
+ *     _CInputDialExperienceManager::AddCustomMenuItemWithKnownIcon_::_1_::dtor$0 @ 0x18027189C (_CInputDialExperienceManager--AddCustomMenuItemWithKnownIcon_--_1_--dtor$0.c)
+ *     _CInputDialExperienceManager::OnEventQueued_::_1_::dtor$0 @ 0x180273B98 (_CInputDialExperienceManager--OnEventQueued_--_1_--dtor$0.c)
+ *     _CInputDialExperienceManager::OnEventQueued_::_1_::dtor$15 @ 0x180273C10 (_CInputDialExperienceManager--OnEventQueued_--_1_--dtor$15.c)
+ *     _CJsonSerializerHelper::_StringifyJsonArray_::_1_::dtor$1 @ 0x180290A6B (_CJsonSerializerHelper--_StringifyJsonArray_--_1_--dtor$1.c)
+ *     _Windows::Internal::UI::StartScreen::JumpListBrokered::CreateJumpListItemForArguments_::_1_::dtor$1 @ 0x1802980E4 (_Windows--Internal--UI--StartScreen--JumpListBrokered--CreateJumpListItemForArgumen_ea_1802980E4.c)
+ *     _Windows::Internal::UI::StartScreen::JumpListBrokered::CreateJumpListItemForArguments_::_1_::dtor$3 @ 0x1802980FC (_Windows--Internal--UI--StartScreen--JumpListBrokered--CreateJumpListItemForArgumen_ea_1802980FC.c)
+ *     _Windows::Internal::UI::StartScreen::JumpListBrokered::CreateJumpListItemForArguments_::_1_::dtor$7 @ 0x18029812C (_Windows--Internal--UI--StartScreen--JumpListBrokered--CreateJumpListItemForArgumen_ea_18029812C.c)
+ *     _Windows::Internal::UI::StartScreen::JumpListBrokered::CreateJumpListItemForArguments_::_1_::dtor$9 @ 0x180298144 (_Windows--Internal--UI--StartScreen--JumpListBrokered--CreateJumpListItemForArgumen_ea_180298144.c)
+ *     _Windows::Internal::UI::StartScreen::JumpListBrokered::CreateJumpListItemForArguments_::_1_::dtor$11 @ 0x18029815C (_Windows--Internal--UI--StartScreen--JumpListBrokered--CreateJumpListItemForArgumen_ea_18029815C.c)
+ *     _Windows::Internal::UI::StartScreen::JumpListBrokered::CreateJumpListItemForSeparator_::_1_::dtor$3 @ 0x18029839A (_Windows--Internal--UI--StartScreen--JumpListBrokered--CreateJumpListItemForSeparat_ea_18029839A.c)
+ *     _Windows::Internal::UI::StartScreen::JumpListBrokered::CreateShellLinkSeparator_::_1_::dtor$2 @ 0x18029873B (_Windows--Internal--UI--StartScreen--JumpListBrokered--CreateShellLinkSeparator_--_1_--dtor$2.c)
+ *     _Windows::Foundation::Collections::Internal::SimpleKeyValuePair_HSTRING_____IInspectable___Windows::Foundation::Collections::Internal::DefaultLifetimeTraits_HSTRING______Windows::Foundation::Collections::Internal::DefaultLifetimeTraits_IInspectable____1_::Initialize_::_1_::dtor$0 @ 0x18029A9D5 (_Windows--Foundation--Collections--Internal--SimpleKeyValuePair_HSTRING_____IInspectable___Windo.c)
+ *     _ModalWindowExperienceManager::ShowDependentView_::_1_::dtor$1 @ 0x1802BB151 (_ModalWindowExperienceManager--ShowDependentView_--_1_--dtor$1.c)
+ *     _CAppInstanceView::InitializeContractEventArgs_::_1_::dtor$2 @ 0x1803091E4 (_CAppInstanceView--InitializeContractEventArgs_--_1_--dtor$2.c)
+ *     _Windows::Foundation::Collections::Internal::Vector_HSTRING_____Windows::Foundation::Collections::Internal::DefaultEqualityPredicate_HSTRING______Windows::Foundation::Collections::Internal::DefaultLifetimeTraits_HSTRING______Windows::Foundation::Collections::Internal::DefaultVectorOptions_HSTRING_______::InsertAtInternal_::_1_::dtor$0 @ 0x18033FC33 (_Windows--Foundation--Collections--Internal--Vector_HSTRING_____Windows--Foundation_ea_18033FC33.c)
+ *     _Windows::Foundation::Collections::Internal::Vector_HSTRING_____Windows::Foundation::Collections::Internal::DefaultEqualityPredicate_HSTRING______Windows::Foundation::Collections::Internal::DefaultLifetimeTraits_HSTRING______Windows::Foundation::Collections::Internal::DefaultVectorOptions_HSTRING_______::RemoveAtInternal_::_1_::dtor$0 @ 0x1803475F6 (_Windows--Foundation--Collections--Internal--Vector_HSTRING_____Windows--Foundation_ea_1803475F6.c)
+ *     _PenSignalManagerImpl::LaunchFirstRunExperience_::_1_::dtor$5 @ 0x18035DA5D (_PenSignalManagerImpl--LaunchFirstRunExperience_--_1_--dtor$5.c)
+ *     _SttExperienceManager::AddMessage_::_1_::dtor$11 @ 0x1803CC95B (_SttExperienceManager--AddMessage_--_1_--dtor$11.c)
+ *     _SttExperienceManager::AddMessage_::_1_::dtor$24 @ 0x1803CCA18 (_SttExperienceManager--AddMessage_--_1_--dtor$24.c)
+ *     _SttExperienceManager::AddMessage_::_1_::dtor$26 @ 0x1803CCA69 (_SttExperienceManager--AddMessage_--_1_--dtor$26.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall ExperienceManagerUtils::CopyableHString::~CopyableHString(HSTRING *this)
+{
+  WindowsDeleteString(*this);
+  *this = 0LL;
+}

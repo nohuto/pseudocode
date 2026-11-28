@@ -1,0 +1,14 @@
+/*
+ * XREFs of ??1SetDarkModeForWindows@@QEAA@XZ @ 0x1801E2B84
+ * Callers:
+ *     _CDefView::CDefView_::_1_::dtor$9 @ 0x18013C234 (_CDefView--CDefView_--_1_--dtor$9.c)
+ * Callees:
+ *     ?RemoveAll@?$CTSimpleArray@UAllowDarkModeHelper@SetDarkModeForWindows@@$0PPPPPPPO@V?$CTPolicyCoTaskMem@UAllowDarkModeHelper@SetDarkModeForWindows@@@@V?$CSimpleArrayStandardCompareHelper@UAllowDarkModeHelper@SetDarkModeForWindows@@@@V?$CSimpleArrayStandardMergeHelper@UAllowDarkModeHelper@SetDarkModeForWindows@@@@@@QEAAXXZ @ 0x1800B1230 (-RemoveAll@-$CTSimpleArray@UAllowDarkModeHelper@SetDarkModeForWindows@@$0PPPPPPPO@V-$CTPolicyCoT.c)
+ */
+
+void __fastcall SetDarkModeForWindows::~SetDarkModeForWindows(SetDarkModeForWindows *this, __int64 a2)
+{
+  CTSimpleArray<SetDarkModeForWindows::AllowDarkModeHelper,4294967294,CTPolicyCoTaskMem<SetDarkModeForWindows::AllowDarkModeHelper>,CSimpleArrayStandardCompareHelper<SetDarkModeForWindows::AllowDarkModeHelper>,CSimpleArrayStandardMergeHelper<SetDarkModeForWindows::AllowDarkModeHelper>>::RemoveAll(
+    (__int64)this,
+    a2);
+}

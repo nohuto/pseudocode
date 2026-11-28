@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?GetRuntimeClassName@CCustomAppToolCollectionEntry@RadialControllerSettings@SystemSettings@@WBI@EAAJPEAPEAUHSTRING__@@@Z @ 0x180046890
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall SystemSettings::RadialControllerSettings::CCustomAppToolCollectionEntry::GetRuntimeClassName(
+        __int64 a1,
+        HSTRING *a2)
+{
+  return SystemSettings::RadialControllerSettings::CCustomAppToolCollectionEntry::GetRuntimeClassName(
+           (SystemSettings::RadialControllerSettings::CCustomAppToolCollectionEntry *)(a1 - 24),
+           a2);
+}

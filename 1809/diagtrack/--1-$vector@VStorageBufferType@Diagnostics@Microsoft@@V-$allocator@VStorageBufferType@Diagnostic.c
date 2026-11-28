@@ -1,0 +1,66 @@
+/*
+ * XREFs of ??1?$vector@VStorageBufferType@Diagnostics@Microsoft@@V?$allocator@VStorageBufferType@Diagnostics@Microsoft@@@std@@@std@@QEAA@XZ @ 0x18004C7A0
+ * Callers:
+ *     _Microsoft::Diagnostics::HttpRequest::HttpRequest_::_1_::dtor$3 @ 0x180020D1A (_Microsoft--Diagnostics--HttpRequest--HttpRequest_--_1_--dtor$3.c)
+ *     _Microsoft::Diagnostics::HttpRequest::HttpRequest_::_1_::dtor$7 @ 0x180020D5D (_Microsoft--Diagnostics--HttpRequest--HttpRequest_--_1_--dtor$7.c)
+ *     _Microsoft::Diagnostics::SqliteEventStore::SqliteEventStore_::_1_::dtor$6 @ 0x18004C110 (_Microsoft--Diagnostics--SqliteEventStore--SqliteEventStore_--_1_--dtor$6.c)
+ *     _Microsoft::Diagnostics::SqliteTable::GetSerializedMonitoredEventCounts_::_1_::dtor$0 @ 0x18005AEA6 (_Microsoft--Diagnostics--SqliteTable--GetSerializedMonitoredEventCounts_--_1_--dtor$0.c)
+ *     ?TryInsert@SqliteTable@Diagnostics@Microsoft@@QEAAJAEBUAsimovConstantEventBuffer@23@VTriggerPersistence@23@VTriggerLatency@23@N@Z @ 0x18005B710 (-TryInsert@SqliteTable@Diagnostics@Microsoft@@QEAAJAEBUAsimovConstantEventBuffer@23@VTriggerPers.c)
+ *     _Microsoft::Diagnostics::SqliteTable::TryInsert_::_1_::dtor$2 @ 0x18005BCC1 (_Microsoft--Diagnostics--SqliteTable--TryInsert_--_1_--dtor$2.c)
+ *     _Microsoft::Diagnostics::Utils::General::Sha256Hasher::HashData_::_1_::dtor$1 @ 0x180061C1F (_Microsoft--Diagnostics--Utils--General--Sha256Hasher--HashData_--_1_--dtor$1.c)
+ *     _Microsoft::Diagnostics::AsimovSharedPartAState::HashStringToGuidString_::_1_::dtor$0 @ 0x180061D4E (_Microsoft--Diagnostics--AsimovSharedPartAState--HashStringToGuidString_--_1_--dtor$0.c)
+ *     _DeflateStream::DeflateStream_::_1_::dtor$0 @ 0x180070145 (_DeflateStream--DeflateStream_--_1_--dtor$0.c)
+ *     _Microsoft::Diagnostics::AsimovEventBuffer::Commit_::_1_::dtor$0 @ 0x180070A62 (_Microsoft--Diagnostics--AsimovEventBuffer--Commit_--_1_--dtor$0.c)
+ *     _Microsoft::Diagnostics::AsimovEventBuffer::Commit_::_1_::dtor$13 @ 0x180070AE6 (_Microsoft--Diagnostics--AsimovEventBuffer--Commit_--_1_--dtor$13.c)
+ *     _Microsoft::Diagnostics::AsimovEventBuffer::Commit_::_1_::dtor$99 @ 0x180070B1E (_Microsoft--Diagnostics--AsimovEventBuffer--Commit_--_1_--dtor$99.c)
+ *     _Microsoft::Diagnostics::LifetimeManager::InitializeHost_::_1_::dtor$25 @ 0x180090BBD (_Microsoft--Diagnostics--LifetimeManager--InitializeHost_--_1_--dtor$25.c)
+ *     _Microsoft::Diagnostics::LifetimeManager::InitializeInProc_::_1_::dtor$11 @ 0x180091783 (_Microsoft--Diagnostics--LifetimeManager--InitializeInProc_--_1_--dtor$11.c)
+ *     _InflateStream::InflateData_::_1_::dtor$1 @ 0x1800AEE15 (_InflateStream--InflateData_--_1_--dtor$1.c)
+ *     _Microsoft::Diagnostics::Utils::FileSystem::ReadCompressedFile_::_1_::dtor$1 @ 0x1800B8105 (_Microsoft--Diagnostics--Utils--FileSystem--ReadCompressedFile_--_1_--dtor$1.c)
+ *     _Microsoft::Diagnostics::Utils::FileSystem::ReadCompressedFile_::_1_::dtor$2 @ 0x1800B8111 (_Microsoft--Diagnostics--Utils--FileSystem--ReadCompressedFile_--_1_--dtor$2.c)
+ *     _Microsoft::Diagnostics::Utils::FileSystem::ReadCompressedFile_::_1_::dtor$4 @ 0x1800B8129 (_Microsoft--Diagnostics--Utils--FileSystem--ReadCompressedFile_--_1_--dtor$4.c)
+ *     _Microsoft::Diagnostics::FileWrapStream::Write_::_1_::dtor$2 @ 0x1800DA0D4 (_Microsoft--Diagnostics--FileWrapStream--Write_--_1_--dtor$2.c)
+ *     _Microsoft::Diagnostics::UtcApiManager::EscalateScenarioImpl_::_1_::dtor$19 @ 0x1800E03CA (_Microsoft--Diagnostics--UtcApiManager--EscalateScenarioImpl_--_1_--dtor$19.c)
+ *     _Microsoft::Diagnostics::UtcApiManager::EscalateScenarioImpl_::_1_::dtor$20 @ 0x1800E03D6 (_Microsoft--Diagnostics--UtcApiManager--EscalateScenarioImpl_--_1_--dtor$20.c)
+ *     _Microsoft::Diagnostics::SettingsDownloader::PerformDownload_::_1_::dtor$13 @ 0x1800EEE30 (_Microsoft--Diagnostics--SettingsDownloader--PerformDownload_--_1_--dtor$13.c)
+ *     _Microsoft::Diagnostics::IoRequest::IoRequest_::_1_::dtor$0 @ 0x1800F0259 (_Microsoft--Diagnostics--IoRequest--IoRequest_--_1_--dtor$0.c)
+ *     _Microsoft::Diagnostics::CertPinCache::IsCertAllowed_::_1_::dtor$0 @ 0x1800F7DB4 (_Microsoft--Diagnostics--CertPinCache--IsCertAllowed_--_1_--dtor$0.c)
+ *     _Microsoft::Diagnostics::CertPinCache::IsCertAllowed_::_1_::dtor$2 @ 0x1800F7DC0 (_Microsoft--Diagnostics--CertPinCache--IsCertAllowed_--_1_--dtor$2.c)
+ *     _Microsoft::Diagnostics::ITraceProfileDef::ParseFromBinary_::_1_::dtor$1 @ 0x180114493 (_Microsoft--Diagnostics--ITraceProfileDef--ParseFromBinary_--_1_--dtor$1.c)
+ *     _Microsoft::Diagnostics::ITraceProfileDef::ParseFromBinary_::_1_::dtor$2 @ 0x18011449F (_Microsoft--Diagnostics--ITraceProfileDef--ParseFromBinary_--_1_--dtor$2.c)
+ *     _Microsoft::Diagnostics::Utils::FileSystem::ReadBytesFromFile_::_1_::dtor$2 @ 0x180114D7E (_Microsoft--Diagnostics--Utils--FileSystem--ReadBytesFromFile_--_1_--dtor$2.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::ReadScenarioParseResults_::_1_::dtor$2 @ 0x180115067 (_Microsoft--Diagnostics--ScenarioManager--ReadScenarioParseResults_--_1_--dtor$2.c)
+ *     _Microsoft::Diagnostics::ITraceProfileDef::SerializeToBinary_::_1_::dtor$1 @ 0x180117B72 (_Microsoft--Diagnostics--ITraceProfileDef--SerializeToBinary_--_1_--dtor$1.c)
+ *     _Microsoft::Diagnostics::ScenarioInst::GenerateTraceSnapEvent_::_1_::dtor$0 @ 0x1801245B1 (_Microsoft--Diagnostics--ScenarioInst--GenerateTraceSnapEvent_--_1_--dtor$0.c)
+ *     _Microsoft::Diagnostics::Utils::Registry::GetAsString_::_1_::dtor$0 @ 0x180124769 (_Microsoft--Diagnostics--Utils--Registry--GetAsString_--_1_--dtor$0.c)
+ *     _Microsoft::Diagnostics::Utils::Registry::GetRaw_::_1_::dtor$1 @ 0x180124CA6 (_Microsoft--Diagnostics--Utils--Registry--GetRaw_--_1_--dtor$1.c)
+ *     _Microsoft::Diagnostics::ScenarioInst::SerializeTraceSnapEvent_::_1_::dtor$0 @ 0x180125F0B (_Microsoft--Diagnostics--ScenarioInst--SerializeTraceSnapEvent_--_1_--dtor$0.c)
+ *     _Microsoft::Diagnostics::MatchEngine::GenerateScenarioCompletionEvent_::_1_::dtor$0 @ 0x18012A335 (_Microsoft--Diagnostics--MatchEngine--GenerateScenarioCompletionEvent_--_1_--dtor$0.c)
+ *     _Microsoft::Diagnostics::MatchEngine::GenerateScenarioCompletionEvent_::_1_::dtor$1 @ 0x18012A341 (_Microsoft--Diagnostics--MatchEngine--GenerateScenarioCompletionEvent_--_1_--dtor$1.c)
+ *     _Microsoft::Diagnostics::EscalationWorkItem::SendEscalationDataToHost_::_1_::dtor$5 @ 0x1801494A0 (_Microsoft--Diagnostics--EscalationWorkItem--SendEscalationDataToHost_--_1_--dtor$5.c)
+ *     _std::make_unique_Microsoft::Diagnostics::EventSignatureBuilder_0__::_1_::dtor$2 @ 0x1801A53F6 (_std--make_unique_Microsoft--Diagnostics--EventSignatureBuilder_0__--_1_--dtor$2.c)
+ *     _Microsoft::Diagnostics::EtwSession::ImportAllEnabledGroupsFromEtwLogger_::_1_::dtor$1 @ 0x1801CC741 (_Microsoft--Diagnostics--EtwSession--ImportAllEnabledGroupsFromEtwLogger_--_1_--dtor$1.c)
+ *     _Microsoft::Diagnostics::EtwSession::ImportAllEnabledGroupsFromEtwLogger_::_1_::dtor$2 @ 0x1801CC74D (_Microsoft--Diagnostics--EtwSession--ImportAllEnabledGroupsFromEtwLogger_--_1_--dtor$2.c)
+ *     _Microsoft::Diagnostics::EtwSession::ImportAllEnabledProvidersFromEtwLogger_::_1_::dtor$1 @ 0x1801CCAF3 (_Microsoft--Diagnostics--EtwSession--ImportAllEnabledProvidersFromEtwLogger_--_1_--dtor$1.c)
+ *     _Microsoft::Diagnostics::EtwSession::ImportAllEnabledProvidersFromEtwLogger_::_1_::dtor$2 @ 0x1801CCAFF (_Microsoft--Diagnostics--EtwSession--ImportAllEnabledProvidersFromEtwLogger_--_1_--dtor$2.c)
+ *     _Microsoft::Diagnostics::DifferentialPrivacyManager::ProcessDomainDistributionField_::_1_::dtor$3 @ 0x1801D09DE (_Microsoft--Diagnostics--DifferentialPrivacyManager--ProcessDomainDistributionField_ea_1801D09DE.c)
+ *     _Microsoft::Diagnostics::SevilleTenant::BringUpSystems_::_1_::dtor$1 @ 0x1801D6914 (_Microsoft--Diagnostics--SevilleTenant--BringUpSystems_--_1_--dtor$1.c)
+ *     _Microsoft::Diagnostics::AriaTenant::BringUpSystems_::_1_::dtor$1 @ 0x1801D77C8 (_Microsoft--Diagnostics--AriaTenant--BringUpSystems_--_1_--dtor$1.c)
+ *     _Microsoft::Diagnostics::XmlFileSignatureVerifier::IsSignatureValid_::_1_::dtor$1 @ 0x18022056A (_Microsoft--Diagnostics--XmlFileSignatureVerifier--IsSignatureValid_--_1_--dtor$1.c)
+ *     _Microsoft::Diagnostics::TriggerBufferMonitor::TriggerBufferMonitor_::_1_::dtor$2 @ 0x180225401 (_Microsoft--Diagnostics--TriggerBufferMonitor--TriggerBufferMonitor_--_1_--dtor$2.c)
+ *     _Microsoft::Diagnostics::StartTimeTravelDebuggingActionDef::ParseFromBinary_::_1_::dtor$1 @ 0x180234998 (_Microsoft--Diagnostics--StartTimeTravelDebuggingActionDef--ParseFromBinary_--_1_--dtor$1.c)
+ *     _Microsoft::Diagnostics::StartTimeTravelDebuggingActionDef::ParseFromBinary_::_1_::dtor$2 @ 0x1802349A4 (_Microsoft--Diagnostics--StartTimeTravelDebuggingActionDef--ParseFromBinary_--_1_--dtor$2.c)
+ *     _Microsoft::Diagnostics::StartTimeTravelDebuggingActionDef::SerializeToBinary_::_1_::dtor$3 @ 0x18023524C (_Microsoft--Diagnostics--StartTimeTravelDebuggingActionDef--SerializeToBinary_--_1_--dtor$3.c)
+ *     _Microsoft::Diagnostics::CreateSifActionDef::ParseFromBinary_::_1_::dtor$1 @ 0x18024F9D2 (_Microsoft--Diagnostics--CreateSifActionDef--ParseFromBinary_--_1_--dtor$1.c)
+ *     _Microsoft::Diagnostics::CreateSifActionDef::ParseFromBinary_::_1_::dtor$2 @ 0x18024F9DE (_Microsoft--Diagnostics--CreateSifActionDef--ParseFromBinary_--_1_--dtor$2.c)
+ *     _Microsoft::Diagnostics::CreateSifActionDef::SerializeToBinary_::_1_::dtor$1 @ 0x18024FF0B (_Microsoft--Diagnostics--CreateSifActionDef--SerializeToBinary_--_1_--dtor$1.c)
+ * Callees:
+ *     <none>
+ */
+
+// attributes: thunk
+__int64 __fastcall std::vector<Microsoft::Diagnostics::StorageBufferType>::~vector<Microsoft::Diagnostics::StorageBufferType>(
+        __int64 a1)
+{
+  return std::vector<unsigned char>::_Tidy(a1);
+}

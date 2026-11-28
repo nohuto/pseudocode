@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?GetToolTip@CCopyAsPathMenu@@UEAAJPEAUIShellItemArray@@PEAPEAG@Z @ 0x1804B5F30
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$TResourceStringAllocCopyEx@PEAG@@YAJPEAUHINSTANCE__@@IGP6AJPEAX_KPEAPEAG@Z13@Z @ 0x1800CB670 (--$TResourceStringAllocCopyEx@PEAG@@YAJPEAUHINSTANCE__@@IGP6AJPEAX_KPEAPEAG@Z13@Z.c)
+ */
+
+__int64 __fastcall CCopyAsPathMenu::GetToolTip(
+        CCopyAsPathMenu *this,
+        struct IShellItemArray *a2,
+        unsigned __int16 **a3)
+{
+  void *v4; // [rsp+20h] [rbp-18h]
+
+  return TResourceStringAllocCopyEx<unsigned short *>(
+           g_hinst,
+           30336LL,
+           (unsigned __int16)a3,
+           (__int64 (__fastcall *)(__int64, SIZE_T, void **))sub_1800CB820,
+           v4,
+           a3);
+}

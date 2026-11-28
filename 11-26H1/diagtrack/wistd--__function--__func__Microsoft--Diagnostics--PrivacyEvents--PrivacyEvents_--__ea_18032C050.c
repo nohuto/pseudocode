@@ -1,0 +1,19 @@
+/*
+ * XREFs of wistd::__function::__func__Microsoft::Diagnostics::PrivacyEvents::PrivacyEvents_::_2_::_lambda_1__void___cdecl(enum_wil::RegistryChangeKind)_::__move @ 0x18032C050
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall wistd::__function::__func__Microsoft::Diagnostics::PrivacyEvents::PrivacyEvents_::_2_::_lambda_1__void___cdecl_enum_wil::RegistryChangeKind__::__move(
+        __int64 a1,
+        _QWORD *a2)
+{
+  __int64 result; // rax
+
+  *a2 = off_1803A6A60;
+  result = *(_QWORD *)(a1 + 8);
+  a2[1] = result;
+  return result;
+}

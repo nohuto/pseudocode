@@ -1,0 +1,169 @@
+/*
+ * XREFs of ?ReplaceAll@?$Vector@PEAUIContactActionControl@Internal@Contacts@ApplicationModel@Windows@@U?$DefaultEqualityPredicate@PEAUIContactActionControl@Internal@Contacts@ApplicationModel@Windows@@@2Collections@Foundation@5@U?$DefaultLifetimeTraits@PEAUIContactActionControl@Internal@Contacts@ApplicationModel@Windows@@@2785@U?$VectorOptions@PEAUIContactActionControl@Internal@Contacts@ApplicationModel@Windows@@$00$00$0A@@2785@@Internal@Collections@Foundation@Windows@@UEAAJIPEAPEAUIContactActionControl@2Contacts@ApplicationModel@5@@Z @ 0x1801EDCF0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Write@SerializingLockPolicy@XWinRT@@SA?AV?$LockHolder@VComLock@XWinRT@@UAcquireWrite@detail@2@@detail@2@AEAVComLock@2@PEAJ@Z @ 0x18000ACF4 (-Write@SerializingLockPolicy@XWinRT@@SA-AV-$LockHolder@VComLock@XWinRT@@UAcquireWrite@detail@2@@.c)
+ *     free_0 @ 0x18009AB81 (free_0.c)
+ *     malloc_0 @ 0x18009AB8D (malloc_0.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x1800D6F40 (_guard_xfg_dispatch_icall_nop.c)
+ *     ?Release@ReferencedGitCookie@?$GitStorageType@UIStorageItem@Storage@Windows@@@detail@XWinRT@@QEAAKXZ @ 0x18015E5AC (-Release@ReferencedGitCookie@-$GitStorageType@UIStorageItem@Storage@Windows@@@detail@XWinRT@@QEA.c)
+ *     ??0?$ReentrancyGuard@$00@detail@XWinRT@@QEAA@JPECJ@Z @ 0x1801E9DE0 (--0-$ReentrancyGuard@$00@detail@XWinRT@@QEAA@JPECJ@Z.c)
+ *     ??4?$ReentrancyGuard@$00@detail@XWinRT@@QEAAAEAU012@U012@@Z @ 0x1801EA908 (--4-$ReentrancyGuard@$00@detail@XWinRT@@QEAAAEAU012@U012@@Z.c)
+ *     ?Initialize@?$GitStorageType@UIContactActionControl@Internal@Contacts@ApplicationModel@Windows@@@detail@XWinRT@@QEAAJPEAUIContactActionControl@Internal@Contacts@ApplicationModel@Windows@@@Z @ 0x1801ECDD8 (-Initialize@-$GitStorageType@UIContactActionControl@Internal@Contacts@ApplicationModel@Windows@@.c)
+ *     ?RaiseEvent@?$VectorOptions@PEAUIContactActionControl@Internal@Contacts@ApplicationModel@Windows@@$00$00$0A@@Internal@Collections@Foundation@Windows@@SAJAEAU?$ReentrancyGuard@$00@detail@XWinRT@@AEAV?$GitEventSource@U?$VectorChangedEventHandler@PEAUIContactActionControl@Internal@Contacts@ApplicationModel@Windows@@@Collections@Foundation@Windows@@U?$InvokeModeOptions@$0?1@WRL@Microsoft@@@25@PEAU?$IObservableVector@PEAUIContactActionControl@Internal@Contacts@ApplicationModel@Windows@@@345@W4CollectionChange@345@I@Z @ 0x1801ED6A0 (-RaiseEvent@-$VectorOptions@PEAUIContactActionControl@Internal@Contacts@ApplicationModel@Windows.c)
+ *     ?hr@?$ReentrancyGuard@$00@detail@XWinRT@@QEAA?BJXZ @ 0x1801EF3C0 (-hr@-$ReentrancyGuard@$00@detail@XWinRT@@QEAA-BJXZ.c)
+ */
+
+__int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::ApplicationModel::Contacts::Internal::IContactActionControl *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::ApplicationModel::Contacts::Internal::IContactActionControl *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::ApplicationModel::Contacts::Internal::IContactActionControl *>,Windows::Foundation::Collections::Internal::VectorOptions<Windows::ApplicationModel::Contacts::Internal::IContactActionControl *,1,1,0>>::ReplaceAll(
+        __int64 a1,
+        unsigned int a2,
+        __int64 *a3)
+{
+  int v3; // ebx
+  _DWORD *v5; // r12
+  unsigned int v6; // r13d
+  __m128i *v8; // rax
+  __int64 v9; // rsi
+  __m128i *v10; // r14
+  __m128i *v11; // rdi
+  __int64 *v12; // rax
+  __int64 v13; // rdx
+  int *v14; // rax
+  int v15; // eax
+  unsigned int v16; // eax
+  __m128i *v17; // rax
+  RTL_SRWLOCK *v18; // rcx
+  volatile signed __int32 **v19; // rdi
+  volatile signed __int32 *v20; // rcx
+  int v22; // [rsp+30h] [rbp-30h]
+  RTL_SRWLOCK *v23; // [rsp+38h] [rbp-28h] BYREF
+  int v24; // [rsp+40h] [rbp-20h] BYREF
+  _DWORD *v25; // [rsp+48h] [rbp-18h]
+  char v26[16]; // [rsp+50h] [rbp-10h] BYREF
+  int v28; // [rsp+B8h] [rbp+58h] BYREF
+
+  v3 = 0;
+  v22 = 0;
+  v5 = 0LL;
+  v6 = 0;
+  v28 = 0;
+  v24 = -2147483627;
+  v25 = 0LL;
+  if ( !a2 )
+  {
+    v9 = 0LL;
+    v10 = 0LL;
+LABEL_11:
+    if ( v3 >= 0 )
+    {
+      XWinRT::SerializingLockPolicy::Write(&v23, (RTL_SRWLOCK *)(a1 + 120), &v28);
+      v3 = v28;
+      if ( v28 >= 0 )
+      {
+        v14 = (int *)XWinRT::detail::ReentrancyGuard<1>::ReentrancyGuard<1>(
+                       (__int64)v26,
+                       *(_DWORD *)(a1 + 168),
+                       (_DWORD *)(a1 + 172));
+        XWinRT::detail::ReentrancyGuard<1>::operator=((__int64)&v24, v14);
+        v15 = XWinRT::detail::ReentrancyGuard<1>::hr(&v24);
+        v5 = v25;
+        v3 = v15;
+        v28 = v15;
+        if ( v15 >= 0 )
+        {
+          v16 = *(_DWORD *)(a1 + 88);
+          ++*(_DWORD *)(a1 + 136);
+          *(_DWORD *)(a1 + 88) = v9;
+          v9 = v16;
+          *(_DWORD *)(a1 + 96) = v22;
+          v17 = *(__m128i **)(a1 + 104);
+          *(_QWORD *)(a1 + 104) = v10;
+          v10 = v17;
+          *(_DWORD *)(a1 + 92) = v6;
+        }
+      }
+      if ( v23 )
+      {
+        v18 = v23 + 1;
+        if ( LODWORD(v23->Ptr) == 1 )
+          LODWORD(v18->Ptr) += 0x10000000;
+        else
+          ReleaseSRWLockExclusive(v18);
+        v23 = 0LL;
+      }
+    }
+    goto LABEL_20;
+  }
+  v8 = (__m128i *)malloc_0(16LL * a2);
+  v9 = 0LL;
+  v10 = v8;
+  if ( !v8 )
+  {
+    v3 = -2147024882;
+    v28 = -2147024882;
+    goto LABEL_11;
+  }
+  v6 = a2;
+  v11 = v8;
+  v12 = a3;
+  while ( 1 )
+  {
+    v13 = *v12;
+    v11->m128i_i64[0] = 0LL;
+    v11->m128i_i8[8] = 0;
+    v28 = XWinRT::detail::GitStorageType<Windows::ApplicationModel::Contacts::Internal::IContactActionControl>::Initialize(
+            (__int64)v11,
+            v13);
+    v3 = v28;
+    if ( v28 < 0 )
+      break;
+    if ( (unsigned __int8)_mm_cvtsi128_si32(_mm_srli_si128(*v11, 8)) )
+      ++v22;
+    v9 = (unsigned int)(v9 + 1);
+    v12 = a3 + 1;
+    ++v11;
+    ++a3;
+    if ( (unsigned int)v9 >= v6 )
+      goto LABEL_11;
+  }
+LABEL_20:
+  if ( v10 )
+  {
+    if ( (_DWORD)v9 )
+    {
+      v19 = (volatile signed __int32 **)v10;
+      do
+      {
+        v20 = *v19;
+        if ( *((_BYTE *)v19 + 8) )
+        {
+          XWinRT::detail::GitStorageType<Windows::Storage::IStorageItem>::ReferencedGitCookie::Release(v20);
+        }
+        else if ( v20 )
+        {
+          (*(void (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)v20 + 16LL))(v20);
+        }
+        *v19 = 0LL;
+        *((_BYTE *)v19 + 8) = 0;
+        v19 += 2;
+        --v9;
+      }
+      while ( v9 );
+    }
+    free_0(v10);
+  }
+  if ( v3 >= 0 )
+  {
+    v3 = Windows::Foundation::Collections::Internal::VectorOptions<Windows::ApplicationModel::Contacts::Internal::IContactActionControl *,1,1,0>::RaiseEvent(
+           (__int64)&v24,
+           a1 + 144,
+           (a1 + 16) & -(__int64)(a1 != 0),
+           0,
+           0);
+    v28 = v3;
+  }
+  if ( v5 )
+    *v5 = 0;
+  return (unsigned int)v3;
+}

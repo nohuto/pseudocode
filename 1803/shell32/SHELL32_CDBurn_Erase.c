@@ -1,0 +1,30 @@
+/*
+ * XREFs of SHELL32_CDBurn_Erase @ 0x18022C480
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?HAllocAndZero@DirectUI@@YAPEAX_K@Z @ 0x18005A840 (-HAllocAndZero@DirectUI@@YAPEAX_K@Z.c)
+ *     ??0CCDBurn@@AEAA@XZ @ 0x180162FF0 (--0CCDBurn@@AEAA@XZ.c)
+ *     ?Release@CCDBurn@@UEAAKXZ @ 0x180166900 (-Release@CCDBurn@@UEAAKXZ.c)
+ *     ?_EraseSpecificDrive@CCDBurn@@AEAAJH@Z @ 0x18016B624 (-_EraseSpecificDrive@CCDBurn@@AEAAJH@Z.c)
+ */
+
+__int64 __fastcall SHELL32_CDBurn_Erase(int a1)
+{
+  CCDBurn *v2; // rax
+  CCDBurn *v3; // rdi
+  unsigned int v4; // ebx
+
+  v2 = (CCDBurn *)DirectUI::HAllocAndZero((DirectUI *)0x420);
+  if ( v2 )
+    v3 = CCDBurn::CCDBurn(v2);
+  else
+    v3 = 0LL;
+  v4 = v3 == 0LL ? 0x8007000E : 0;
+  if ( v3 )
+  {
+    v4 = CCDBurn::_EraseSpecificDrive(v3, a1);
+    CCDBurn::Release(v3);
+  }
+  return v4;
+}

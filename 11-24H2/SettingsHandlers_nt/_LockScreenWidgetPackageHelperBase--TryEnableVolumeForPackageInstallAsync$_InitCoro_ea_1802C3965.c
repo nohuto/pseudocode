@@ -1,0 +1,14 @@
+/*
+ * XREFs of _LockScreenWidgetPackageHelperBase::TryEnableVolumeForPackageInstallAsync$_InitCoro$2_::_1_::dtor$1 @ 0x1802C3965
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall LockScreenWidgetPackageHelperBase::TryEnableVolumeForPackageInstallAsync__InitCoro_2_::_1_::dtor_1(
+        __int64 a1,
+        __int64 a2)
+{
+  `LockScreenWidgetPackageHelperBase::TryEnableVolumeForPackageInstallAsync'::`3'::_parameters_::~_parameters_(*(_QWORD *)(a2 + 88) + 129LL);
+}

@@ -1,0 +1,80 @@
+/*
+ * XREFs of ?BuildConfigList@StartList@@SAXAEAV?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@AEAV?$CAtlList@V?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@V?$CElementTraits@V?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@@2@@3@@Z @ 0x18023B8D8
+ * Callers:
+ *     ?LoadSettings@StartList@@AEAAJXZ @ 0x18023CBC4 (-LoadSettings@StartList@@AEAAJXZ.c)
+ * Callees:
+ *     ?Close@CRegKey@ATL@@QEAAJXZ @ 0x1800545FC (-Close@CRegKey@ATL@@QEAAJXZ.c)
+ *     ?Open@CRegKey@ATL@@QEAAJPEAUHKEY__@@PEBGK@Z @ 0x180055074 (-Open@CRegKey@ATL@@QEAAJPEAUHKEY__@@PEBGK@Z.c)
+ *     ?CloneData@?$CSimpleStringT@G$0A@@ATL@@CAPEAUCStringData@2@PEAU32@@Z @ 0x1802395FC (-CloneData@-$CSimpleStringT@G$0A@@ATL@@CAPEAUCStringData@2@PEAU32@@Z.c)
+ *     ?Release@CStringData@ATL@@QEAAXXZ @ 0x180239EDC (-Release@CStringData@ATL@@QEAAXXZ.c)
+ *     ?Append@?$CSimpleStringT@G$0A@@ATL@@QEAAXPEBGH@Z @ 0x18023AA4C (-Append@-$CSimpleStringT@G$0A@@ATL@@QEAAXPEBGH@Z.c)
+ *     ?SetString@?$CSimpleStringT@G$0A@@ATL@@QEAAXPEBGH@Z @ 0x18023B398 (-SetString@-$CSimpleStringT@G$0A@@ATL@@QEAAXPEBGH@Z.c)
+ *     ??0?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@QEAA@PEBG@Z @ 0x18023B44C (--0-$CStringT@GV-$StrTraitATL@GV-$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@QEAA@PEBG@Z.c)
+ *     ??9ATL@@YA_NAEBV?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@0@PEBD@Z @ 0x18023B618 (--9ATL@@YA_NAEBV-$CStringT@GV-$StrTraitATL@GV-$ChTraitsCRT@G@ATL@@@ATL@@@0@PEBD@Z.c)
+ *     ?AddTail@?$CAtlList@V?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@V?$CElementTraits@V?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@@2@@ATL@@QEAAPEAU__POSITION@@PEBG@Z @ 0x18023B7C8 (-AddTail@-$CAtlList@V-$CStringT@GV-$StrTraitATL@GV-$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@V-$CElementTr.c)
+ *     ?Tokenize@?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@QEBA?AV12@PEBGAEAH@Z @ 0x18023E0F8 (-Tokenize@-$CStringT@GV-$StrTraitATL@GV-$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@QEBA-AV12@PEBGAEAH@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=4
+void __fastcall StartList::BuildConfigList(__int64 a1, __int64 *a2)
+{
+  WCHAR *v4; // rdx
+  _BYTE *v5; // rdx
+  volatile signed __int32 *v6; // rcx
+  int *v7; // rdi
+  volatile signed __int32 *v8; // rbx
+  unsigned __int16 *v9; // [rsp+20h] [rbp-40h] BYREF
+  LPCWSTR lpSubKey; // [rsp+28h] [rbp-38h] BYREF
+  _QWORD v11[2]; // [rsp+30h] [rbp-30h] BYREF
+  HKEY v12[4]; // [rsp+40h] [rbp-20h] BYREF
+  int v13; // [rsp+90h] [rbp+30h] BYREF
+  int v14; // [rsp+98h] [rbp+38h] BYREF
+
+  v11[1] = -2LL;
+  v13 = 0;
+  v14 = 44;
+  ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::Tokenize(
+    a1,
+    &v9,
+    &v14,
+    &v13);
+  while ( ATL::operator!=(&v9, v4) )
+  {
+    if ( *((_DWORD *)v9 - 4) )
+    {
+      ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>(
+        (const void **)&lpSubKey,
+        L"Software\\Microsoft\\Windows NT\\CurrentVersion\\Accessibility\\ATs\\");
+      ATL::CSimpleStringT<unsigned short,0>::Append((__int64 *)&lpSubKey, v9, *((_DWORD *)v9 - 4));
+      memset(v12, 0, 24);
+      if ( !(unsigned int)ATL::CRegKey::Open(v12, HKEY_LOCAL_MACHINE, lpSubKey, 0x20019u) )
+        ATL::CAtlList<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>,ATL::CElementTraits<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>>>::AddTail(
+          a2,
+          (__int64)v9);
+      ATL::CRegKey::Close(v12);
+      ATL::CStringData::Release((ATL::CStringData *)(lpSubKey - 12));
+    }
+    v5 = *(_BYTE **)ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::Tokenize(
+                      a1,
+                      v11,
+                      &v14,
+                      &v13);
+    v6 = (volatile signed __int32 *)(v5 - 24);
+    v7 = (int *)(v9 - 12);
+    if ( v5 - 24 != (_BYTE *)(v9 - 12) )
+    {
+      if ( v7[4] >= 0 && *(_QWORD *)v6 == *(_QWORD *)v7 )
+      {
+        v8 = ATL::CSimpleStringT<unsigned short,0>::CloneData(v6);
+        ATL::CStringData::Release((ATL::CStringData *)v7);
+        v9 = (unsigned __int16 *)(v8 + 6);
+      }
+      else
+      {
+        ATL::CSimpleStringT<unsigned short,0>::SetString((const void **)&v9, v5, *((_DWORD *)v5 - 4));
+      }
+    }
+    ATL::CStringData::Release((ATL::CStringData *)(v11[0] - 24LL));
+  }
+  ATL::CStringData::Release((ATL::CStringData *)(v9 - 12));
+}

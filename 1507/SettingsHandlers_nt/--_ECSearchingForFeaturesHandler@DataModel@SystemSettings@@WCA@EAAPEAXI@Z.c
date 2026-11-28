@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??_ECSearchingForFeaturesHandler@DataModel@SystemSettings@@WCA@EAAPEAXI@Z @ 0x180014540
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void *__fastcall SystemSettings::DataModel::CSearchingForFeaturesHandler::`vector deleting destructor'(
+        __int64 a1,
+        unsigned int a2)
+{
+  return SystemSettings::DataModel::CSearchingForFeaturesHandler::`vector deleting destructor'(
+           (SystemSettings::DataModel::CSearchingForFeaturesHandler *)(a1 - 32),
+           a2);
+}

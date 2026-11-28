@@ -1,0 +1,20 @@
+/*
+ * XREFs of FllDetachClient @ 0x1C018F2C0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     FllpDeleteLoopbackInterfaces @ 0x1C018F388 (FllpDeleteLoopbackInterfaces.c)
+ */
+
+__int64 __fastcall FllDetachClient(__int64 a1)
+{
+  __int64 v1; // rbx
+
+  v1 = *(_QWORD *)(a1 + 40);
+  *(_QWORD *)(*(_QWORD *)(v1 + 304) + 16LL) = *(_QWORD *)(a1 + 24);
+  NsiDeregisterChangeNotification(&NPI_MS_NDIS_MODULEID, 7LL);
+  if ( _InterlockedDecrement((volatile signed __int32 *)(*(_QWORD *)(v1 + 304) + 32LL)) == 1 )
+    return 0LL;
+  FllpDeleteLoopbackInterfaces(v1, 0LL);
+  return 259LL;
+}

@@ -1,0 +1,92 @@
+/*
+ * XREFs of CarAcquireCacheAwareReference @ 0x1C006F84C
+ * Callers:
+ *     Ipv6pHandleNeighborSolicitation @ 0x1C0002460 (Ipv6pHandleNeighborSolicitation.c)
+ *     IppFindNextHopForOnLinkDest @ 0x1C0003920 (IppFindNextHopForOnLinkDest.c)
+ *     IppHandleNeighborSolicitation @ 0x1C0003F9C (IppHandleNeighborSolicitation.c)
+ *     IppValidateSetAllRouteParameters @ 0x1C0006834 (IppValidateSetAllRouteParameters.c)
+ *     IppHandleNeighborAdvertisement @ 0x1C0008B9C (IppHandleNeighborAdvertisement.c)
+ *     TcpNotifyTcbDelay @ 0x1C001E1AC (TcpNotifyTcbDelay.c)
+ *     UdpSendMessages @ 0x1C002C6F0 (UdpSendMessages.c)
+ *     IppDispatchReceivePacketHelper @ 0x1C0035160 (IppDispatchReceivePacketHelper.c)
+ *     IppFindNextHopAtDpc @ 0x1C0037010 (IppFindNextHopAtDpc.c)
+ *     IppGetAllBestRouteParameters @ 0x1C003A280 (IppGetAllBestRouteParameters.c)
+ *     IppGetNeighborSolicitationSource @ 0x1C003D6E8 (IppGetNeighborSolicitationSource.c)
+ *     IppAddressSetTimeout @ 0x1C003DE88 (IppAddressSetTimeout.c)
+ *     IppPendPacket @ 0x1C003F6A0 (IppPendPacket.c)
+ *     IppGetAllUnicastAddressesOnHost @ 0x1C0040E78 (IppGetAllUnicastAddressesOnHost.c)
+ *     IppFindLinkLocalUnicastAddress @ 0x1C0041428 (IppFindLinkLocalUnicastAddress.c)
+ *     InetFindAndReferenceAf @ 0x1C00451A4 (InetFindAndReferenceAf.c)
+ *     IppGetNextHopFromPathUnderLock @ 0x1C0046C9C (IppGetNextHopFromPathUnderLock.c)
+ *     TcpCreateAndConnectTcb @ 0x1C004724C (TcpCreateAndConnectTcb.c)
+ *     TcpCreateAndConnectTcbInspectConnectRequestComplete @ 0x1C0049560 (TcpCreateAndConnectTcbInspectConnectRequestComplete.c)
+ *     WfpAleAuthorizeConnect @ 0x1C0049DAC (WfpAleAuthorizeConnect.c)
+ *     TcpCreateAndConnectTcbRateLimitComplete @ 0x1C004A9B8 (TcpCreateAndConnectTcbRateLimitComplete.c)
+ *     TcpCreateAndAcceptTcb @ 0x1C004CF20 (TcpCreateAndAcceptTcb.c)
+ *     TcpUpdatePathInfoTcb @ 0x1C004F0F0 (TcpUpdatePathInfoTcb.c)
+ *     IppFindOrCreatePath @ 0x1C0050910 (IppFindOrCreatePath.c)
+ *     TcpGetConnectionObject @ 0x1C0052C60 (TcpGetConnectionObject.c)
+ *     TcpGetTcbConnectionObject @ 0x1C0053880 (TcpGetTcbConnectionObject.c)
+ *     TcpPtoTimeout @ 0x1C0064A24 (TcpPtoTimeout.c)
+ *     IppFindLocalAddress @ 0x1C0067010 (IppFindLocalAddress.c)
+ *     IpNlpReferenceNextHop @ 0x1C0068470 (IpNlpReferenceNextHop.c)
+ *     IppGetNextHopFromPath @ 0x1C0068974 (IppGetNextHopFromPath.c)
+ *     IppResetMulticastTimer @ 0x1C0069384 (IppResetMulticastTimer.c)
+ *     IppFindAddressInAddressSetUnderLock @ 0x1C006F460 (IppFindAddressInAddressSetUnderLock.c)
+ *     Ipv6EnumerateAllPaths @ 0x1C0070A10 (Ipv6EnumerateAllPaths.c)
+ *     IppAllocatePathUnderLock @ 0x1C00850BC (IppAllocatePathUnderLock.c)
+ *     IppCopyPacket @ 0x1C0085ACC (IppCopyPacket.c)
+ *     IppFindOrCreateLocalMulticastAddressUnderLock @ 0x1C008D294 (IppFindOrCreateLocalMulticastAddressUnderLock.c)
+ *     IppParseAncillaryDataForSourceAndInterface @ 0x1C008D988 (IppParseAncillaryDataForSourceAndInterface.c)
+ *     IppJoinGroupAtFl @ 0x1C008E090 (IppJoinGroupAtFl.c)
+ *     IppCreateLocalAddress @ 0x1C008E1B8 (IppCreateLocalAddress.c)
+ *     IppDeleteAutoConfiguredRoutesForAddress @ 0x1C00915A4 (IppDeleteAutoConfiguredRoutesForAddress.c)
+ *     IppResetAllMulticastGroups @ 0x1C0091738 (IppResetAllMulticastGroups.c)
+ *     IppScheduleWolWorkItem @ 0x1C0093140 (IppScheduleWolWorkItem.c)
+ *     IppFindOrCreateLocalAddress @ 0x1C009A38C (IppFindOrCreateLocalAddress.c)
+ *     IppAddAutoConfiguredRoutesForAddress @ 0x1C009A5FC (IppAddAutoConfiguredRoutesForAddress.c)
+ *     IppNotifyAddressChange @ 0x1C009B85C (IppNotifyAddressChange.c)
+ *     IppScheduleActiveReferenceProcessing @ 0x1C009BB24 (IppScheduleActiveReferenceProcessing.c)
+ *     TcpCreateSynTcb @ 0x1C00A0938 (TcpCreateSynTcb.c)
+ *     IppGetNextAddress @ 0x1C00A35D8 (IppGetNextAddress.c)
+ *     OlmReferenceAfInfo @ 0x1C00A4F0C (OlmReferenceAfInfo.c)
+ *     IppCreateUnicastRoute @ 0x1C00A642C (IppCreateUnicastRoute.c)
+ *     RawSendMessages @ 0x1C00A7808 (RawSendMessages.c)
+ *     IppFindOrCreateLocalUnspecifiedAddress @ 0x1C00AA3A0 (IppFindOrCreateLocalUnspecifiedAddress.c)
+ *     IppFindMulticastAddressOnInterfaceUnderLock @ 0x1C00AAD44 (IppFindMulticastAddressOnInterfaceUnderLock.c)
+ *     TcpCreateListener @ 0x1C00AC3A8 (TcpCreateListener.c)
+ *     TcpCreateListenerWorkQueueRoutine @ 0x1C00AC5F0 (TcpCreateListenerWorkQueueRoutine.c)
+ *     InetInitializeSs @ 0x1C00ACF88 (InetInitializeSs.c)
+ *     IppCommitSetAllLocalAddressParameters @ 0x1C00AE090 (IppCommitSetAllLocalAddressParameters.c)
+ *     InetCreateAf @ 0x1C00BFDD8 (InetCreateAf.c)
+ *     IpNlpValidateLocalAddress @ 0x1C00C41C0 (IpNlpValidateLocalAddress.c)
+ *     IppInspectQueryRealNextHopInterface @ 0x1C00CFA16 (IppInspectQueryRealNextHopInterface.c)
+ *     TcpGetTcbConnectionParameters @ 0x1C0130B1C (TcpGetTcbConnectionParameters.c)
+ *     IppReferenceAddressPrimitive @ 0x1C0171574 (IppReferenceAddressPrimitive.c)
+ *     IppAddQualifiedRouteAndNextHop @ 0x1C0174BA0 (IppAddQualifiedRouteAndNextHop.c)
+ *     IppCreateForwardPath @ 0x1C0175158 (IppCreateForwardPath.c)
+ *     IppGetNextHopFromForwardPathUnderLock @ 0x1C017650C (IppGetNextHopFromForwardPathUnderLock.c)
+ *     IppReferenceAddressPrimitiveEx @ 0x1C0177D60 (IppReferenceAddressPrimitiveEx.c)
+ *     IpNlpGetLocalAddressFromNextHop @ 0x1C017D300 (IpNlpGetLocalAddressFromNextHop.c)
+ *     IppAddWolForAddress @ 0x1C017D554 (IppAddWolForAddress.c)
+ *     IppFindOrCreateLocalEphemeralAddressUnderLock @ 0x1C017E128 (IppFindOrCreateLocalEphemeralAddressUnderLock.c)
+ *     IpIpsProviderPendPackets @ 0x1C0186A70 (IpIpsProviderPendPackets.c)
+ *     IpIpsProviderReferenceNextHop @ 0x1C01870D0 (IpIpsProviderReferenceNextHop.c)
+ *     Ipv4pReceiveRoutingHeader @ 0x1C01A42C0 (Ipv4pReceiveRoutingHeader.c)
+ * Callees:
+ *     <none>
+ */
+
+signed __int64 __fastcall CarAcquireCacheAwareReference(__int64 a1, int a2)
+{
+  signed __int64 result; // rax
+
+  result = _InterlockedExchangeAdd64(
+             (volatile signed __int64 *)(*(_QWORD *)a1
+                                       + (unsigned int)(*(_DWORD *)(a1 + 16)
+                                                      * (HIDWORD(KeGetPcr()[1].LockArray) % *(_DWORD *)(a1 + 20)))),
+             (unsigned int)(2 * a2));
+  if ( (result & 1) != 0 )
+    _InterlockedExchangeAdd64((volatile signed __int64 *)(a1 + 24), (unsigned int)(2 * a2));
+  return result;
+}

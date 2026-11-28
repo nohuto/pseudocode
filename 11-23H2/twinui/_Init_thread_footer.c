@@ -1,0 +1,48 @@
+/*
+ * XREFs of _Init_thread_footer @ 0x18009C5A0
+ * Callers:
+ *     ?RuntimeClassInitialize@CImmersiveShellHookService@@QEAAJXZ @ 0x18001EBCC (-RuntimeClassInitialize@CImmersiveShellHookService@@QEAAJXZ.c)
+ *     ?TabletModeCSMEvent_@TabletModeControllerTelemetry@@QEAAXW4CSMState@@0W4TabletModeState@@1W4_TMCTRIGGER@@W4SHELLMODE_TRIGGER_CONFIG@@H@Z @ 0x18003C16C (-TabletModeCSMEvent_@TabletModeControllerTelemetry@@QEAAXW4CSMState@@0W4TabletModeState@@1W4_TMC.c)
+ *     ?SubscribeToNewNotificationWnf@CSoftLandingExperienceManager@@AEAAJXZ @ 0x18004A6D0 (-SubscribeToNewNotificationWnf@CSoftLandingExperienceManager@@AEAAJXZ.c)
+ *     ?IsGamingOverlayExperienceManagerEnabled@@YA_NXZ @ 0x18004E5B0 (-IsGamingOverlayExperienceManagerEnabled@@YA_NXZ.c)
+ *     ?RuntimeClassInitialize@CBackstackManager@@QEAAJXZ @ 0x180076458 (-RuntimeClassInitialize@CBackstackManager@@QEAAJXZ.c)
+ *     ?RuntimeClassInitialize@CDataPersistence@DataPersistence@@QEAAJXZ @ 0x18007830C (-RuntimeClassInitialize@CDataPersistence@DataPersistence@@QEAAJXZ.c)
+ *     ?RuntimeClassInitialize@CShellFeedbackService@@QEAAJXZ @ 0x18007D39C (-RuntimeClassInitialize@CShellFeedbackService@@QEAAJXZ.c)
+ *     _lambda_46098788e96607ba4d9a07a7aef247af_::operator() @ 0x18007E288 (_lambda_46098788e96607ba4d9a07a7aef247af_--operator().c)
+ *     ?RuntimeClassInitialize@CSearchServicesProvider@@QEAAJXZ @ 0x180080420 (-RuntimeClassInitialize@CSearchServicesProvider@@QEAAJXZ.c)
+ *     ?RuntimeClassInitialize@CSyncIAMEventHandler@@QEAAJXZ @ 0x1800903A0 (-RuntimeClassInitialize@CSyncIAMEventHandler@@QEAAJXZ.c)
+ *     GetGalleryPidl @ 0x1800C1438 (GetGalleryPidl.c)
+ *     ?OnViewEvent@HostedApplicationExperienceManager@@AEAAJPEAUIViewWrapper@ViewManagerInterop@Shell@Internal@Windows@@PEAUIViewEventArgs@3456@@Z @ 0x180180F10 (-OnViewEvent@HostedApplicationExperienceManager@@AEAAJPEAUIViewWrapper@ViewManagerInterop@Shell@.c)
+ *     ?CreateAndInitInProgress@AutoPlayTile@@SAJAEBVCDUIResourceManager@@PEAVCAutoPlayHandlerChooser@@PEAVElement@DirectUI@@PEBG333KPEAPEAV45@@Z @ 0x180197D98 (-CreateAndInitInProgress@AutoPlayTile@@SAJAEBVCDUIResourceManager@@PEAVCAutoPlayHandlerChooser@@.c)
+ *     ?TryAddDownloadingHandler@CAutoPlayHandlerChooser@@MEAAJXZ @ 0x180199CB0 (-TryAddDownloadingHandler@CAutoPlayHandlerChooser@@MEAAJXZ.c)
+ *     ?TryUpdateManufacturerHeader@CAutoPlayHandlerChooser@@IEAAXXZ @ 0x18019A458 (-TryUpdateManufacturerHeader@CAutoPlayHandlerChooser@@IEAAXXZ.c)
+ *     ?_ReportArrivalToResponseTime@CAutoplayDialog@@AEAAXXZ @ 0x1801A26CC (-_ReportArrivalToResponseTime@CAutoplayDialog@@AEAAXXZ.c)
+ *     ?_UpdateConsent@CAutoplayDialog@@AEAAJPEAUIAutoplayHandler@@@Z @ 0x1801A37E8 (-_UpdateConsent@CAutoplayDialog@@AEAAJPEAUIAutoplayHandler@@@Z.c)
+ *     ?_OnAppRemovedFromSwitchers@CSwitcherNotificationService@@AEAAXPEAUIImmersiveApplication@@W4SWITCHER_REMOVAL_REASON@@@Z @ 0x1801A5B64 (-_OnAppRemovedFromSwitchers@CSwitcherNotificationService@@AEAAXPEAUIImmersiveApplication@@W4SWIT.c)
+ *     ?Launch@CSingleViewShellExperience@@QEAAJXZ @ 0x1802524EC (-Launch@CSingleViewShellExperience@@QEAAJXZ.c)
+ *     ?IsStoreBlockedByRemoveStorePolicy@@YA_NXZ @ 0x18027EB6C (-IsStoreBlockedByRemoveStorePolicy@@YA_NXZ.c)
+ *     ?_CreatePackageElement@CSimpleAppList@@AEAAJPEBGPEAVCSimpleUserDefaultLocaleCaseInsensitiveStringArray@@PEAPEAVElement@DirectUI@@@Z @ 0x1802BCACC (-_CreatePackageElement@CSimpleAppList@@AEAAJPEBGPEAVCSimpleUserDefaultLocaleCaseInsensitiveStrin.c)
+ *     ?_PushLatestFullscreenRectToFrameAsync@ModalWindowExperienceManager@@AEAAJPEAUIApplicationFrameWrapper@@W4WaitOptions@1@@Z @ 0x1802D7580 (-_PushLatestFullscreenRectToFrameAsync@ModalWindowExperienceManager@@AEAAJPEAUIApplicationFrameW.c)
+ *     ?CheckForPackageInPrivilegedList@CapabilityUtils@@YAJPEBG0PEA_N@Z @ 0x18036EB6C (-CheckForPackageInPrivilegedList@CapabilityUtils@@YAJPEBG0PEA_N@Z.c)
+ *     ?GetCustomDeviceClassFriendlyName@CapabilityUtils@@YAJPEBG0KPEAPEAG@Z @ 0x18036F534 (-GetCustomDeviceClassFriendlyName@CapabilityUtils@@YAJPEBG0KPEAPEAG@Z.c)
+ *     ?GetDeviceObjectBooleanValue@CapabilityUtils@@YAJPEBGAEBU_DEVPROPKEY@@PEA_N@Z @ 0x18036FA94 (-GetDeviceObjectBooleanValue@CapabilityUtils@@YAJPEBGAEBU_DEVPROPKEY@@PEA_N@Z.c)
+ *     ?GetKnownDeviceClassFriendlyName@CapabilityUtils@@YAJPEBGPEAPEAG@Z @ 0x18036FCE8 (-GetKnownDeviceClassFriendlyName@CapabilityUtils@@YAJPEBGPEAPEAG@Z.c)
+ *     ?GetDeviceContainerIDFromInterfaceID@@YAJPEBGPEAPEAG@Z @ 0x18037EC30 (-GetDeviceContainerIDFromInterfaceID@@YAJPEBGPEAPEAG@Z.c)
+ *     ?ActivateCreative@CSoftLandingManager@SoftLanding@UI@Internal@Windows@@UEAAJUSOFTLANDING_CREATIVE@2345@@Z @ 0x1803A0AE0 (-ActivateCreative@CSoftLandingManager@SoftLanding@UI@Internal@Windows@@UEAAJUSOFTLANDING_CREATIV.c)
+ *     ?IsSoftLandingEnabled@@YA_N_N@Z @ 0x1803A805C (-IsSoftLandingEnabled@@YA_N_N@Z.c)
+ *     ?GetInstance@HostAppEnvironment@@SAAEAV1@XZ @ 0x18042B448 (-GetInstance@HostAppEnvironment@@SAAEAV1@XZ.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Init_thread_footer(_DWORD *a1)
+{
+  __int64 v2; // rdx
+
+  AcquireSRWLockExclusive(&stru_18054A720);
+  v2 = (unsigned int)tls_index;
+  *a1 = ++Init_global_epoch;
+  *(_DWORD *)(*((_QWORD *)NtCurrentTeb()->ThreadLocalStoragePointer + v2) + 4LL) = Init_global_epoch;
+  ReleaseSRWLockExclusive(&stru_18054A720);
+  WakeAllConditionVariable(&ConditionVariable);
+}

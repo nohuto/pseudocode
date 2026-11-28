@@ -1,0 +1,50 @@
+/*
+ * XREFs of ??$LockActivation@AEA_N@Launched@ClickNoteLogTelemetry@@QEAAXAEA_N@Z @ 0x180335B04
+ * Callers:
+ *     ?Launch@ClickNote@@UEAAJXZ @ 0x18033EBE0 (-Launch@ClickNote@@UEAAJXZ.c)
+ * Callees:
+ *     _tlgWriteTransfer_EventWriteTransfer @ 0x18004AEEC (_tlgWriteTransfer_EventWriteTransfer.c)
+ *     _tlgKeywordOn @ 0x18004F92C (_tlgKeywordOn.c)
+ *     __security_check_cookie @ 0x1800B65B0 (__security_check_cookie.c)
+ *     ?get@?$static_lazy@VClickNoteLogging@@@details@wil@@QEAAPEAVClickNoteLogging@@P6AXXZ@Z @ 0x1803405D4 (-get@-$static_lazy@VClickNoteLogging@@@details@wil@@QEAAPEAVClickNoteLogging@@P6AXXZ@Z.c)
+ */
+
+char __fastcall ClickNoteLogTelemetry::Launched::LockActivation<bool &>(__int64 a1, char *a2)
+{
+  __int64 v4; // rax
+  _DWORD *v5; // rcx
+  __int64 v6; // rcx
+  char v7; // al
+  __int64 v8; // r8
+  char v10; // [rsp+30h] [rbp-48h] BYREF
+  _BYTE v11[32]; // [rsp+38h] [rbp-40h] BYREF
+  char *v12; // [rsp+58h] [rbp-20h]
+  int v13; // [rsp+60h] [rbp-18h]
+  int v14; // [rsp+64h] [rbp-14h]
+
+  v4 = wil::details::static_lazy<ClickNoteLogging>::get(
+         a1,
+         _lambda_88beadff021f35af0d50422f1c3b8308_::_lambda_invoker_cdecl_);
+  v5 = *(_DWORD **)(v4 + 8);
+  if ( *v5 > 5u )
+  {
+    LOBYTE(v4) = tlgKeywordOn((__int64)v5, 0x400000000000LL);
+    if ( (_BYTE)v4 )
+    {
+      v7 = *a2;
+      v8 = *(_QWORD *)(a1 + 48);
+      v14 = 0;
+      v10 = v7;
+      v12 = &v10;
+      v13 = 1;
+      LOBYTE(v4) = tlgWriteTransfer_EventWriteTransfer(
+                     v6,
+                     (unsigned __int8 *)dword_1804DEAF4,
+                     (const GUID *)(v8 + 8),
+                     0LL,
+                     3u,
+                     (PEVENT_DATA_DESCRIPTOR)v11);
+    }
+  }
+  return v4;
+}

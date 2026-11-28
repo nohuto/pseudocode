@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?GetState@CTrackShellMenu@@W7EAAJPEAUtagSMDATA@@@Z @ 0x1801747F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+int __fastcall CTrackShellMenu::GetState(__int64 a1, struct tagSMDATA *a2)
+{
+  return CTrackShellMenu::GetState((CTrackShellMenu *)(a1 - 8), a2);
+}

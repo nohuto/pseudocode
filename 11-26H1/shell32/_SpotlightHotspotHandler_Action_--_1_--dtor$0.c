@@ -1,0 +1,12 @@
+/*
+ * XREFs of _SpotlightHotspotHandler_Action_::_1_::dtor$0 @ 0x1805CFD0D
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall SpotlightHotspotHandler_Action_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  winrt::Windows::Storage::FileProperties::ImageProperties::~ImageProperties((winrt::Windows::Storage::FileProperties::ImageProperties *)(a2 + 64));
+}

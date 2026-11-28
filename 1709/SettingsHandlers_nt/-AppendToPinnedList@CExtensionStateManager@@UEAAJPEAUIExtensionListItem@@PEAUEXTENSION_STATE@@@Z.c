@@ -1,0 +1,87 @@
+/*
+ * XREFs of ?AppendToPinnedList@CExtensionStateManager@@UEAAJPEAUIExtensionListItem@@PEAUEXTENSION_STATE@@@Z @ 0x1801E8120
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie @ 0x1800159B0 (__security_check_cookie.c)
+ *     memset_0 @ 0x1800161CF (memset_0.c)
+ *     ??1?$CCoSimpleArray@PEAVCCallback@?$CSingletonHelper@UMbnSimPinEventData@DataModel@SystemSettings@@@DataModel@SystemSettings@@$0PPPPPPPO@V?$CSimpleArrayStandardCompareHelper@PEAVCCallback@?$CSingletonHelper@UMbnSimPinEventData@DataModel@SystemSettings@@@DataModel@SystemSettings@@@@@@QEAA@XZ @ 0x180072FCC (--1-$CCoSimpleArray@PEAVCCallback@-$CSingletonHelper@UMbnSimPinEventData@DataModel@SystemSetting.c)
+ *     ?GetExtensionState@CExtensionStateManager@@UEAAJPEAUIExtensionListItem@@PEAUEXTENSION_STATE@@@Z @ 0x1801EA290 (-GetExtensionState@CExtensionStateManager@@UEAAJPEAUIExtensionListItem@@PEAUEXTENSION_STATE@@@Z.c)
+ *     ?_LoadSortedPinnedList@CExtensionStateManager@@AEAAJPEAV?$CCoSimpleArray@UEXTENSION_STATE@@$0PPPPPPPO@V?$CSimpleArrayStandardCompareHelper@UEXTENSION_STATE@@@@@@PEAUIExtensionListItem@@@Z @ 0x1801EFAD0 (-_LoadSortedPinnedList@CExtensionStateManager@@AEAAJPEAV-$CCoSimpleArray@UEXTENSION_STATE@@$0PPP.c)
+ *     ?_SaveExtensionState@CExtensionStateManager@@AEAAJPEBUEXTENSION_STATE@@@Z @ 0x1801F02A0 (-_SaveExtensionState@CExtensionStateManager@@AEAAJPEBUEXTENSION_STATE@@@Z.c)
+ */
+
+__int64 __fastcall CExtensionStateManager::AppendToPinnedList(
+        CExtensionStateManager *this,
+        struct IExtensionListItem *a2,
+        struct EXTENSION_STATE *a3)
+{
+  struct EXTENSION_STATE *v3; // rdi
+  signed int ExtensionState; // ebx
+  __int64 v7; // rcx
+  _OWORD *v8; // rax
+  __int128 v9; // xmm1
+  __int128 v10; // xmm0
+  __int128 v11; // xmm1
+  __int128 v12; // xmm0
+  __int128 v13; // xmm1
+  __int128 v14; // xmm0
+  __int128 v15; // xmm1
+  _QWORD v17[4]; // [rsp+20h] [rbp-E0h] BYREF
+  _BYTE v18[520]; // [rsp+40h] [rbp-C0h] BYREF
+  int v19; // [rsp+248h] [rbp+148h]
+  int v20; // [rsp+24Ch] [rbp+14Ch]
+
+  v3 = a3;
+  if ( a3 )
+  {
+    memset_0(a3, 0, 0x210uLL);
+    *((_DWORD *)v3 + 131) = -1;
+  }
+  ExtensionState = CExtensionStateManager::GetExtensionState(this, a2, (struct EXTENSION_STATE *)v18);
+  if ( ExtensionState >= 0 )
+  {
+    ExtensionState = (v19 & 2) != 0 ? 0x8000FFFF : 0;
+    if ( (v19 & 2) == 0 )
+    {
+      memset(v17, 0, sizeof(v17));
+      ExtensionState = CExtensionStateManager::_LoadSortedPinnedList(this);
+      if ( ExtensionState >= 0 )
+      {
+        v19 |= 1u;
+        v20 = 0;
+        ExtensionState = CExtensionStateManager::_SaveExtensionState(this, (const struct EXTENSION_STATE *)v18);
+      }
+      CCoSimpleArray<SystemSettings::DataModel::CSingletonHelper<SystemSettings::DataModel::MbnSimPinEventData>::CCallback *,4294967294,CSimpleArrayStandardCompareHelper<SystemSettings::DataModel::CSingletonHelper<SystemSettings::DataModel::MbnSimPinEventData>::CCallback *>>::~CCoSimpleArray<SystemSettings::DataModel::CSingletonHelper<SystemSettings::DataModel::MbnSimPinEventData>::CCallback *,4294967294,CSimpleArrayStandardCompareHelper<SystemSettings::DataModel::CSingletonHelper<SystemSettings::DataModel::MbnSimPinEventData>::CCallback *>>((__int64)v17);
+    }
+    if ( ExtensionState >= 0 && v3 )
+    {
+      v7 = 4LL;
+      v8 = v18;
+      do
+      {
+        v9 = v8[1];
+        *(_OWORD *)v3 = *v8;
+        v10 = v8[2];
+        *((_OWORD *)v3 + 1) = v9;
+        v11 = v8[3];
+        *((_OWORD *)v3 + 2) = v10;
+        v12 = v8[4];
+        *((_OWORD *)v3 + 3) = v11;
+        v13 = v8[5];
+        *((_OWORD *)v3 + 4) = v12;
+        v14 = v8[6];
+        *((_OWORD *)v3 + 5) = v13;
+        v15 = v8[7];
+        v8 += 8;
+        *((_OWORD *)v3 + 6) = v14;
+        v3 = (struct EXTENSION_STATE *)((char *)v3 + 128);
+        *((_OWORD *)v3 - 1) = v15;
+        --v7;
+      }
+      while ( v7 );
+      *(_OWORD *)v3 = *v8;
+    }
+  }
+  return (unsigned int)ExtensionState;
+}

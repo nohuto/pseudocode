@@ -1,0 +1,89 @@
+/*
+ * XREFs of WfpAleProcessTokenReference @ 0x1C016CDD0
+ * Callers:
+ *     WfpAleDispatchIo @ 0x1C00CFD5C (WfpAleDispatchIo.c)
+ * Callees:
+ *     WfpReportSysErrorAsNtStatus @ 0x1C000217C (WfpReportSysErrorAsNtStatus.c)
+ *     WfpReportError @ 0x1C00021B4 (WfpReportError.c)
+ *     WfpAleAcquireTokenInformationFromToken @ 0x1C0014A78 (WfpAleAcquireTokenInformationFromToken.c)
+ *     WfpAleCaptureTokenIdByHandle @ 0x1C00A44B8 (WfpAleCaptureTokenIdByHandle.c)
+ *     __security_check_cookie @ 0x1C00D3810 (__security_check_cookie.c)
+ *     memset @ 0x1C00D4AC0 (memset.c)
+ */
+
+__int64 __fastcall WfpAleProcessTokenReference(HANDLE *a1, _QWORD *a2)
+{
+  PVOID v2; // rdi
+  char v5; // si
+  void *v6; // rax
+  NTSTATUS v7; // eax
+  __int64 v8; // rcx
+  const char *v9; // rdx
+  __int64 v10; // rbx
+  __int64 v12; // [rsp+30h] [rbp-69h] BYREF
+  HANDLE Handle; // [rsp+38h] [rbp-61h] BYREF
+  __int64 v14; // [rsp+40h] [rbp-59h] BYREF
+  HANDLE ProcessHandle; // [rsp+48h] [rbp-51h] BYREF
+  PVOID Object; // [rsp+50h] [rbp-49h] BYREF
+  _CLIENT_ID ClientId; // [rsp+58h] [rbp-41h] BYREF
+  _OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+68h] [rbp-31h] BYREF
+  char *v19; // [rsp+98h] [rbp-1h] BYREF
+  _KAPC_STATE ApcState; // [rsp+A0h] [rbp+7h] BYREF
+
+  ProcessHandle = 0LL;
+  v2 = 0LL;
+  memset(&ObjectAttributes.Length + 1, 0, 20);
+  memset(&ObjectAttributes.Attributes + 1, 0, 20);
+  Handle = 0LL;
+  v14 = 0LL;
+  LOBYTE(v12) = 1;
+  v5 = 0;
+  memset(&ApcState, 0, sizeof(ApcState));
+  v6 = (void *)*(unsigned int *)a1;
+  ClientId.UniqueThread = 0LL;
+  ClientId.UniqueProcess = v6;
+  ObjectAttributes.Length = 48;
+  ObjectAttributes.Attributes = 512;
+  v7 = ZwOpenProcess(&ProcessHandle, 0x400u, &ObjectAttributes, &ClientId);
+  if ( v7 )
+  {
+    v9 = "ZwOpenProcess";
+LABEL_3:
+    v10 = WfpReportSysErrorAsNtStatus(v8, (int)v9, v7);
+    goto LABEL_11;
+  }
+  v7 = ObReferenceObjectByHandle(ProcessHandle, 0x400u, 0LL, 0, &Object, 0LL);
+  v2 = Object;
+  if ( v7 )
+  {
+    v9 = "_ObReferenceObjectByHandle";
+    goto LABEL_3;
+  }
+  KeStackAttachProcess((PRKPROCESS)Object, &ApcState);
+  v5 = 1;
+  v7 = ZwDuplicateToken(a1[1], 0xF01FFu, &ObjectAttributes, 0, TokenPrimary, &Handle);
+  if ( v7 )
+  {
+    v9 = "ZwDuplicateToken";
+    goto LABEL_3;
+  }
+  v10 = WfpAleCaptureTokenIdByHandle(Handle, &v14);
+  if ( !v10 )
+  {
+    v10 = WfpAleAcquireTokenInformationFromToken(0LL, Handle, (unsigned __int8 *)&v14, &v19, &v12);
+    if ( !v10 )
+      *a2 = v14;
+  }
+LABEL_11:
+  if ( Handle && (_BYTE)v12 )
+    ZwClose(Handle);
+  if ( v5 )
+    KeUnstackDetachProcess(&ApcState);
+  if ( v2 )
+    ObfDereferenceObject(v2);
+  if ( ProcessHandle )
+    ZwClose(ProcessHandle);
+  if ( v10 )
+    WfpReportError(v10, (int)"WfpAleProcessTokenReference");
+  return v10;
+}

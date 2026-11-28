@@ -1,0 +1,45 @@
+/*
+ * XREFs of ?GetThemeTextExtentPPI@DPIToPPIHelpers@@YAJPEAUHWND__@@W4ScaleType@1@PEAIPEAXPEAUHDC__@@HHPEBGHKPEAU_DTTOPTS@@PEAUtagRECT@@7@Z @ 0x1805D6534
+ * Callers:
+ *     sub_1805D5030 @ 0x1805D5030 (sub_1805D5030.c)
+ *     sub_1805D5E44 @ 0x1805D5E44 (sub_1805D5E44.c)
+ * Callees:
+ *     __security_check_cookie @ 0x180156EB0 (__security_check_cookie.c)
+ *     memset_0 @ 0x180165936 (memset_0.c)
+ *     ?DrawThemeTextExPPI@DPIToPPIHelpers@@YAJPEAUHWND__@@W4ScaleType@1@PEAIPEAXPEAUHDC__@@HHPEBGHKPEAUtagRECT@@PEAU_DTTOPTS@@@Z @ 0x1805D63E0 (-DrawThemeTextExPPI@DPIToPPIHelpers@@YAJPEAUHWND__@@W4ScaleType@1@PEAIPEAXPEAUHDC__@@HHPEBGHKPEA.c)
+ */
+
+HRESULT __fastcall DPIToPPIHelpers::GetThemeTextExtentPPI(
+        __int64 a1,
+        int a2,
+        __int64 a3,
+        void *a4,
+        HDC a5,
+        __int64 a6,
+        int a7,
+        const WCHAR *a8,
+        int a9,
+        int a10,
+        __int64 a11,
+        tagRECT *a12,
+        tagRECT *a13)
+{
+  int v14; // ebx
+  HRESULT result; // eax
+  __int64 v19; // [rsp+28h] [rbp-E0h]
+  DTTOPTS v20; // [rsp+70h] [rbp-98h] BYREF
+  unsigned __int128 v21; // [rsp+C0h] [rbp-48h] BYREF
+
+  v14 = 0;
+  v21 = 0uLL;
+  if ( a12 )
+    v21 = (unsigned __int128)*a12;
+  memset_0(&v20, 0, sizeof(v20));
+  v20.dwSize = 72;
+  if ( a11 )
+    v14 = *(_DWORD *)(a11 + 4);
+  v20.dwFlags = v14 | 0x200;
+  result = DPIToPPIHelpers::DrawThemeTextExPPI(a1, a2, a3, a4, a5, v19, a7, a8, a9, a10 | 0x400, (LPRECT)&v21, &v20);
+  *a13 = (tagRECT)v21;
+  return result;
+}

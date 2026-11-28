@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?v_GetRemovedChangeCount@CTaskbandPin@@MEAAKXZ @ 0x18002BD70
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?SHRegGetDWORD@@YAJPEAUHKEY__@@PEBG1PEAK@Z @ 0x1800AF824 (-SHRegGetDWORD@@YAJPEAUHKEY__@@PEBG1PEAK@Z.c)
+ *     __security_check_cookie @ 0x180103AE0 (__security_check_cookie.c)
+ */
+
+__int64 __fastcall CTaskbandPin::v_GetRemovedChangeCount(CTaskbandPin *this)
+{
+  int DWORD; // eax
+  unsigned int v2; // ecx
+  unsigned int v4; // [rsp+20h] [rbp-18h] BYREF
+
+  DWORD = SHRegGetDWORD(
+            HKEY_CURRENT_USER,
+            L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Taskband",
+            L"FavoritesRemovedChanges",
+            &v4);
+  v2 = v4;
+  if ( DWORD < 0 )
+    return 0;
+  return v2;
+}

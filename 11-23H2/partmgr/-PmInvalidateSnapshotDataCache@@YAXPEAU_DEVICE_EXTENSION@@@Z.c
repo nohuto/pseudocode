@@ -1,7 +1,7 @@
 /*
- * XREFs of ?PmInvalidateSnapshotDataCache@@YAXPEAU_DEVICE_EXTENSION@@@Z @ 0x1C000FC2C
+ * XREFs of ?PmInvalidateSnapshotDataCache@@YAXPEAU_DEVICE_EXTENSION@@@Z @ 0x1C00107BC
  * Callers:
- *     PmSetSnapshotData @ 0x1C000FD58 (PmSetSnapshotData.c)
+ *     PmSetSnapshotData @ 0x1C00108E8 (PmSetSnapshotData.c)
  * Callees:
  *     <none>
  */

@@ -1,0 +1,20 @@
+/*
+ * XREFs of sub_1802C9790 @ 0x1802C9790
+ * Callers:
+ *     sub_180398F00 @ 0x180398F00 (sub_180398F00.c)
+ * Callees:
+ *     __security_check_cookie @ 0x18014AB30 (__security_check_cookie.c)
+ */
+
+_DWORD *__fastcall sub_1802C9790(__int64 a1, _DWORD *a2, DirectUI::Element *a3)
+{
+  struct HGADGET__ *DisplayNode; // rax
+  __int128 v6; // [rsp+20h] [rbp-28h] BYREF
+
+  v6 = 0LL;
+  DisplayNode = DirectUI::Element::GetDisplayNode(a3);
+  GetGadgetRect(DisplayNode, &v6, 16LL);
+  *a2 = v6 + (DWORD2(v6) - (int)v6) / 2;
+  a2[1] = DWORD1(v6) + (HIDWORD(v6) - DWORD1(v6)) / 2;
+  return a2;
+}

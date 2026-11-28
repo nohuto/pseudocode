@@ -1,13 +1,13 @@
 /*
- * XREFs of ?PmConstructDeviceLocationDefault@@YAJPEAU_DEVICE_EXTENSION@@@Z @ 0x1C001FBE4
+ * XREFs of ?PmConstructDeviceLocationDefault@@YAJPEAU_DEVICE_EXTENSION@@@Z @ 0x1C0021064
  * Callers:
- *     ?PmConstructDeviceLocation@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z @ 0x1C001F3AC (-PmConstructDeviceLocation@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z.c)
+ *     ?PmConstructDeviceLocation@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z @ 0x1C002082C (-PmConstructDeviceLocation@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z.c)
  * Callees:
- *     RtlStringCbCopyW @ 0x1C00070A0 (RtlStringCbCopyW.c)
- *     RtlStringCbCatW @ 0x1C0007A98 (RtlStringCbCatW.c)
- *     RtlStringCbPrintfW @ 0x1C0007B40 (RtlStringCbPrintfW.c)
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
- *     memset @ 0x1C000BA40 (memset.c)
+ *     RtlStringCbCopyW @ 0x1C00070F0 (RtlStringCbCopyW.c)
+ *     RtlStringCbCatW @ 0x1C0007AE8 (RtlStringCbCatW.c)
+ *     RtlStringCbPrintfW @ 0x1C0007B90 (RtlStringCbPrintfW.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
  */
 
 __int64 __fastcall PmConstructDeviceLocationDefault(struct _DEVICE_EXTENSION *a1)

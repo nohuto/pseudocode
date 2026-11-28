@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?_ClearCachedItemsOnShellItems@@YAXPEAUIUnknown@@@Z @ 0x1803E5C4C
+ * Callers:
+ *     ?Dispatch@CPreviewThumbnailDevirtualizeSelectionWorkItem@@UEAAJXZ @ 0x1803E5790 (-Dispatch@CPreviewThumbnailDevirtualizeSelectionWorkItem@@UEAAJXZ.c)
+ *     ?_GetDevirtualizedSelection@CPreviewThumbnailDevirtualizeSelectionWorkItem@@AEAAJAEBU_GUID@@PEAPEAX@Z @ 0x1803E5E44 (-_GetDevirtualizedSelection@CPreviewThumbnailDevirtualizeSelectionWorkItem@@AEAAJAEBU_GUID@@PEAP.c)
+ * Callees:
+ *     ??1?$CComPtr@UIShellItem@@@ATL@@QEAA@XZ @ 0x18006BC10 (--1-$CComPtr@UIShellItem@@@ATL@@QEAA@XZ.c)
+ *     __security_check_cookie @ 0x180105D80 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1801183B0 (_guard_dispatch_icall_nop.c)
+ *     ?CacheItemOnShellItem@@YAJPEAUIUnknown@@PEAUIItem@@@Z @ 0x1802B9F1C (-CacheItemOnShellItem@@YAJPEAUIUnknown@@PEAUIItem@@@Z.c)
+ */
+
+void __fastcall _ClearCachedItemsOnShellItems(struct IUnknown *a1)
+{
+  struct IUnknownVtbl *lpVtbl; // rax
+  unsigned int i; // ebx
+  unsigned int v3; // [rsp+20h] [rbp-20h] BYREF
+  __int64 v4; // [rsp+28h] [rbp-18h] BYREF
+  struct IUnknown *v5; // [rsp+30h] [rbp-10h] BYREF
+
+  lpVtbl = a1->lpVtbl;
+  v4 = 0LL;
+  if ( ((int (__fastcall *)(struct IUnknown *, GUID *, __int64 *))lpVtbl->QueryInterface)(
+         a1,
+         &GUID_b63ea76d_1f85_456f_a19c_48159efa858b,
+         &v4) >= 0
+    && (*(int (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v4 + 56LL))(v4, &v3) >= 0 )
+  {
+    for ( i = 0; i < v3; ++i )
+    {
+      v5 = 0LL;
+      if ( (*(int (__fastcall **)(__int64, _QWORD, struct IUnknown **))(*(_QWORD *)v4 + 64LL))(v4, i, &v5) >= 0 )
+        CacheItemOnShellItem(v5, 0LL);
+      ATL::CComPtr<IShellItem>::~CComPtr<IShellItem>((__int64 *)&v5);
+    }
+  }
+  ATL::CComPtr<IShellItem>::~CComPtr<IShellItem>(&v4);
+}

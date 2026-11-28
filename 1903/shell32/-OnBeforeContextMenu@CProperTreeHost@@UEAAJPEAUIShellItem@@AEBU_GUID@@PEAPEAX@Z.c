@@ -1,0 +1,83 @@
+/*
+ * XREFs of ?OnBeforeContextMenu@CProperTreeHost@@UEAAJPEAUIShellItem@@AEBU_GUID@@PEAPEAX@Z @ 0x1803F6C80
+ * Callers:
+ *     <none>
+ * Callees:
+ *     InlineIsEqualGUID @ 0x180053AA0 (InlineIsEqualGUID.c)
+ *     ?_ShouldShowNavigationRoots@CProperTreeHost@@AEAA_NXZ @ 0x1800B0CBC (-_ShouldShowNavigationRoots@CProperTreeHost@@AEAA_NXZ.c)
+ *     _guard_dispatch_icall_nop @ 0x180118FC0 (_guard_dispatch_icall_nop.c)
+ *     ?Release@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UITypeAheadSearchHistorySettings@@@Details@WRL@Microsoft@@UEAAKXZ @ 0x180241360 (-Release@-$RuntimeClassImpl@U-$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UITypeAheadSearch.c)
+ *     ??$Make@VCNullSpaceContextMenu@@PEAVCProperTreeHost@@@Details@WRL@Microsoft@@YA?AV?$ComPtr@VCNullSpaceContextMenu@@@12@$$QEAPEAVCProperTreeHost@@@Z @ 0x1803F556C (--$Make@VCNullSpaceContextMenu@@PEAVCProperTreeHost@@@Details@WRL@Microsoft@@YA-AV-$ComPtr@VCNul.c)
+ */
+
+__int64 __fastcall CProperTreeHost::OnBeforeContextMenu(
+        CProperTreeHost *this,
+        struct IShellItem *a2,
+        const struct _GUID *a3,
+        void **a4)
+{
+  unsigned int v7; // ebx
+  char *v8; // rbp
+  __int64 *v9; // rax
+  __int64 v10; // rdx
+  volatile signed __int32 *v11; // rcx
+  volatile signed __int32 *v12; // rcx
+  const GUID *v13; // rcx
+  void *v14; // r8
+  void *v15; // r8
+  volatile signed __int32 *v17; // [rsp+48h] [rbp+10h] BYREF
+  char *v18; // [rsp+58h] [rbp+20h] BYREF
+
+  *a4 = 0LL;
+  v7 = -2147467259;
+  if ( !a2 )
+  {
+    v8 = (char *)this - 336;
+    if ( CProperTreeHost::_ShouldShowNavigationRoots((CProperTreeHost *)((char *)this - 336)) )
+    {
+      if ( *((_QWORD *)this + 19) )
+        goto LABEL_11;
+      v18 = v8;
+      v9 = (__int64 *)Microsoft::WRL::Details::Make<CNullSpaceContextMenu,CProperTreeHost *>(&v17, (__int64 *)&v18);
+      v10 = 0LL;
+      if ( &v18 != (char **)v9 )
+      {
+        v10 = *v9;
+        *v9 = 0LL;
+      }
+      v11 = (volatile signed __int32 *)*((_QWORD *)this + 19);
+      *((_QWORD *)this + 19) = v10;
+      if ( v11 )
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,ITypeAheadSearchHistorySettings>::Release(v11);
+      v12 = v17;
+      if ( v17 )
+      {
+        v17 = 0LL;
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,ITypeAheadSearchHistorySettings>::Release(v12);
+      }
+      v7 = *((_QWORD *)this + 19) == 0LL ? 0x8007000E : 0;
+      if ( *((_QWORD *)this + 19) )
+      {
+LABEL_11:
+        *a4 = 0LL;
+        if ( InlineIsEqualGUID(a3, &GUID_00000000_0000_0000_c000_000000000046) )
+        {
+          *a4 = v14;
+          (*(void (__fastcall **)(void *))(*(_QWORD *)v14 + 8LL))(v14);
+          return 0;
+        }
+        else if ( InlineIsEqualGUID(v13, &GUID_000214e4_0000_0000_c000_000000000046) )
+        {
+          *a4 = v15;
+          v7 = 0;
+          (*(void (__fastcall **)(void *))(*(_QWORD *)v15 + 8LL))(v15);
+        }
+        else
+        {
+          return (unsigned int)-2147467262;
+        }
+      }
+    }
+  }
+  return v7;
+}

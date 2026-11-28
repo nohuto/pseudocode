@@ -1,0 +1,103 @@
+/*
+ * XREFs of ?_ExecuteItemCommand@@YAXPEAUIUnknown@@PEAUIShellItem@@PEAUHWND__@@PEBG3KAEBUExecuteItemCommandLaunchProperties@@@Z @ 0x1804C0854
+ * Callers:
+ *     _lambda_d152124dac106211dc9ff3d7543c117b_::operator() @ 0x1804BE098 (_lambda_d152124dac106211dc9ff3d7543c117b_--operator().c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ @ 0x1800204EC (-InternalRelease@-$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ??$SafeRelease@UIShellView@@@@YAXPEAPEAUIShellView@@@Z @ 0x180032438 (--$SafeRelease@UIShellView@@@@YAXPEAPEAUIShellView@@@Z.c)
+ *     __security_check_cookie @ 0x180113DD0 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180151490 (_guard_dispatch_icall_nop.c)
+ *     ??4?$ComPtr@UIUnknown@@@WRL@Microsoft@@QEAAAEAV012@PEAUIUnknown@@@Z @ 0x1801FE318 (--4-$ComPtr@UIUnknown@@@WRL@Microsoft@@QEAAAEAV012@PEAUIUnknown@@@Z.c)
+ *     ??$MakeAndInitialize@VCLauncherUIMode@@V1@W4EC_HOST_UI_MODE@@@Details@WRL@Microsoft@@YAJPEAPEAVCLauncherUIMode@@$$QEAW4EC_HOST_UI_MODE@@@Z @ 0x18022FDB8 (--$MakeAndInitialize@VCLauncherUIMode@@V1@W4EC_HOST_UI_MODE@@@Details@WRL@Microsoft@@YAJPEAPEAVC.c)
+ *     ??0CExecuteItem@@QEAA@PEAUIShellItem@@@Z @ 0x180595BE4 (--0CExecuteItem@@QEAA@PEAUIShellItem@@@Z.c)
+ *     ??1CExecuteItem@@QEAA@XZ @ 0x180595C64 (--1CExecuteItem@@QEAA@XZ.c)
+ *     ?Execute@CExecuteItem@@QEAAJXZ @ 0x180595D14 (-Execute@CExecuteItem@@QEAAJXZ.c)
+ *     ?SetInvokePointFromMonitor@CExecuteItem@@QEAAXPEAUHMONITOR__@@@Z @ 0x180596530 (-SetInvokePointFromMonitor@CExecuteItem@@QEAAXPEAUHMONITOR__@@@Z.c)
+ *     ?GetConnectedSearchPaneLauncherMode@@YAJPEAUIUnknown@@PEAUHWND__@@1PEAPEAU1@@Z @ 0x180597260 (-GetConnectedSearchPaneLauncherMode@@YAJPEAUIUnknown@@PEAUHWND__@@1PEAPEAU1@@Z.c)
+ *     ?GetConnectedSearchResultsLauncherMode@@YAJPEAUIUnknown@@PEAUHWND__@@PEAUIShellItem@@PEAPEAU1@@Z @ 0x180597378 (-GetConnectedSearchResultsLauncherMode@@YAJPEAUIUnknown@@PEAUHWND__@@PEAUIShellItem@@PEAPEAU1@@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=3
+void __fastcall _ExecuteItemCommand(
+        IUnknown *punkSite,
+        struct IShellItem *a2,
+        HWND hwnd,
+        PCWSTR pwszSrc,
+        LPCWSTR psz,
+        unsigned int a6,
+        const struct ExecuteItemCommandLaunchProperties *a7)
+{
+  HMONITOR v11; // rax
+  IUnknown *v12; // rbx
+  int v13; // eax
+  int v14; // [rsp+20h] [rbp-E0h] BYREF
+  IUnknown *punk; // [rsp+28h] [rbp-D8h] BYREF
+  __int64 v16[2]; // [rsp+30h] [rbp-D0h] BYREF
+  _BYTE v17[4]; // [rsp+40h] [rbp-C0h] BYREF
+  unsigned int v18; // [rsp+44h] [rbp-BCh]
+  HWND v19; // [rsp+48h] [rbp-B8h]
+  CHAR *v20; // [rsp+50h] [rbp-B0h]
+  LPWSTR v21; // [rsp+88h] [rbp-78h]
+  CHAR pszDst[72]; // [rsp+A8h] [rbp-58h] BYREF
+  __int64 v23[3]; // [rsp+F0h] [rbp-10h] BYREF
+  LPWSTR ppwsz; // [rsp+108h] [rbp+8h] BYREF
+
+  CExecuteItem::CExecuteItem((CExecuteItem *)v17, a2);
+  v18 = a6 & 0x54908500 | v18 & ~(a6 & 0x54908500);
+  if ( hwnd )
+  {
+    v19 = hwnd;
+    v11 = MonitorFromWindow(hwnd, 1u);
+    CExecuteItem::SetInvokePointFromMonitor((CExecuteItem *)v17, v11);
+  }
+  if ( pwszSrc )
+  {
+    SHUnicodeToAnsi(pwszSrc, pszDst, 64);
+    v20 = pszDst;
+  }
+  if ( psz )
+  {
+    v18 |= 0x4000u;
+    SHStrDupW(psz, &ppwsz);
+    v21 = ppwsz;
+  }
+  v12 = 0LL;
+  punk = 0LL;
+  v13 = *((_DWORD *)a7 + 4);
+  if ( !v13 || v13 == 3 )
+  {
+    Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&punk);
+    GetConnectedSearchPaneLauncherMode(punkSite, *(HWND *)a7, *((HWND *)a7 + 1), &punk);
+    goto LABEL_15;
+  }
+  if ( v13 == 1 )
+  {
+    Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&punk);
+    GetConnectedSearchResultsLauncherMode(punkSite, *((HWND *)a7 + 1), a2, &punk);
+LABEL_15:
+    v12 = punk;
+    goto LABEL_16;
+  }
+  v16[0] = 0LL;
+  v14 = 2;
+  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(v16);
+  if ( (int)Microsoft::WRL::Details::MakeAndInitialize<CLauncherUIMode,CLauncherUIMode,enum EC_HOST_UI_MODE>(v16, &v14) >= 0 )
+  {
+    Microsoft::WRL::ComPtr<IUnknown>::operator=(
+      (__int64 *)&punk,
+      (v16[0] + 40) & ((unsigned __int128)-(__int128)(unsigned __int64)v16[0] >> 64));
+    v12 = punk;
+    IUnknown_SetSite(punk, punkSite);
+  }
+  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(v16);
+LABEL_16:
+  SafeRelease<IShellView>(v23);
+  if ( v12 )
+    ((void (__fastcall *)(IUnknown *, GUID *, __int64 *))v12->lpVtbl->QueryInterface)(
+      v12,
+      &GUID_00000000_0000_0000_c000_000000000046,
+      v23);
+  CExecuteItem::Execute((CExecuteItem *)v17);
+  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&punk);
+  CExecuteItem::~CExecuteItem((CExecuteItem *)v17);
+}

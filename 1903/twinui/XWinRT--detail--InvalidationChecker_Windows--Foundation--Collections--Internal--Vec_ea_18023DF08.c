@@ -1,0 +1,50 @@
+/*
+ * XREFs of XWinRT::detail::InvalidationChecker_Windows::Foundation::Collections::Internal::Vector_Windows::Internal::Feedback::ResourceMapperResult___Windows::Foundation::Collections::Internal::DefaultEqualityPredicate_Windows::Internal::Feedback::ResourceMapperResult____Windows::Foundation::Collections::Internal::DefaultLifetimeTraits_Windows::Internal::Feedback::ResourceMapperResult____Windows::Foundation::Collections::Internal::VectorOptions_Windows::Internal::Feedback::ResourceMapperResult___0_1_0____XWinRT::IntVersionTag_::Do__lambda_65eea24dc098aaec29240036565fec95___lambda_b8d8a31dc658c0977d7e96112ad750aa___ @ 0x18023DF08
+ * Callers:
+ *     ?First@?$SimpleVectorView@PEAVResourceMapperResult@Feedback@Internal@Windows@@V?$Vector@PEAVResourceMapperResult@Feedback@Internal@Windows@@U?$DefaultEqualityPredicate@PEAVResourceMapperResult@Feedback@Internal@Windows@@@3Collections@Foundation@4@U?$DefaultLifetimeTraits@PEAVResourceMapperResult@Feedback@Internal@Windows@@@3674@U?$VectorOptions@PEAVResourceMapperResult@Feedback@Internal@Windows@@$0A@$00$0A@@3674@@3Collections@Foundation@4@U?$DefaultLifetimeTraits@PEAVResourceMapperResult@Feedback@Internal@Windows@@@3674@UIntVersionTag@XWinRT@@$00@Internal@Collections@Foundation@Windows@@UEAAJPEAPEAU?$IIterator@PEAVResourceMapperResult@Feedback@Internal@Windows@@@345@@Z @ 0x18023FF60 (-First@-$SimpleVectorView@PEAVResourceMapperResult@Feedback@Internal@Windows@@V-$Vector@PEAVReso.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1800C7AC0 (_guard_dispatch_icall_nop.c)
+ *     _lambda_65eea24dc098aaec29240036565fec95_::operator() @ 0x18023F90C (_lambda_65eea24dc098aaec29240036565fec95_--operator().c)
+ */
+
+__int64 __fastcall XWinRT::detail::InvalidationChecker_Windows::Foundation::Collections::Internal::Vector_Windows::Internal::Feedback::ResourceMapperResult___Windows::Foundation::Collections::Internal::DefaultEqualityPredicate_Windows::Internal::Feedback::ResourceMapperResult____Windows::Foundation::Collections::Internal::DefaultLifetimeTraits_Windows::Internal::Feedback::ResourceMapperResult____Windows::Foundation::Collections::Internal::VectorOptions_Windows::Internal::Feedback::ResourceMapperResult___0_1_0____XWinRT::IntVersionTag_::Do__lambda_65eea24dc098aaec29240036565fec95___lambda_b8d8a31dc658c0977d7e96112ad750aa___(
+        Windows::Foundation::Collections::Internal::Vector<Windows::Internal::Feedback::ResourceMapperResult *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Internal::Feedback::ResourceMapperResult *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Internal::Feedback::ResourceMapperResult *>,Windows::Foundation::Collections::Internal::VectorOptions<Windows::Internal::Feedback::ResourceMapperResult *,0,1,0> > *pVector,
+        const Windows::Foundation::Collections::Internal::SimpleVectorView<Windows::Internal::Feedback::ResourceMapperResult *,Windows::Foundation::Collections::Internal::Vector<Windows::Internal::Feedback::ResourceMapperResult *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Internal::Feedback::ResourceMapperResult *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Internal::Feedback::ResourceMapperResult *>,Windows::Foundation::Collections::Internal::VectorOptions<Windows::Internal::Feedback::ResourceMapperResult *,0,1,0> >,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Internal::Feedback::ResourceMapperResult *>,XWinRT::IntVersionTag,1>::First::__l2::<lambda_65eea24dc098aaec29240036565fec95> *doFunctor,
+        const Windows::Foundation::Collections::Internal::SimpleVectorView<Windows::Internal::Feedback::ResourceMapperResult *,Windows::Foundation::Collections::Internal::Vector<Windows::Internal::Feedback::ResourceMapperResult *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Internal::Feedback::ResourceMapperResult *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Internal::Feedback::ResourceMapperResult *>,Windows::Foundation::Collections::Internal::VectorOptions<Windows::Internal::Feedback::ResourceMapperResult *,0,1,0> >,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Internal::Feedback::ResourceMapperResult *>,XWinRT::IntVersionTag,1>::First::__l2::<lambda_b8d8a31dc658c0977d7e96112ad750aa> *undoFunctor,
+        __int64 ***a4)
+{
+  unsigned int v4; // ebx
+  int v8; // eax
+  __int64 *v9; // rdx
+  __int64 v10; // rcx
+
+  v4 = (unsigned int)pVector->Microsoft::WRL::RuntimeClass<Windows::Foundation::Collections::IVector<Windows::Internal::Feedback::ResourceMapperResult *>,Windows::Foundation::Collections::IIterable<Windows::Internal::Feedback::ResourceMapperResult *>,Microsoft::WRL::FtmBase>::Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Foundation::Collections::IVector<Windows::Internal::Feedback::ResourceMapperResult *>,Windows::Foundation::Collections::IIterable<Windows::Internal::Feedback::ResourceMapperResult *>,Microsoft::WRL::FtmBase>::Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,0,Windows::Foundation::Collections::IVector<Windows::Internal::Feedback::ResourceMapperResult *>,IWeakReferenceSource,Windows::Foundation::Collections::IIterable<Windows::Internal::Feedback::ResourceMapperResult *>,Microsoft::WRL::FtmBase>::Windows::Foundation::Collections::IVector<Windows::Internal::Feedback::ResourceMapperResult *>::Windows::Foundation::Collections::IVector_impl<Windows::Foundation::Internal::AggregateType<Windows::Internal::Feedback::ResourceMapperResult *,Windows::Internal::Feedback::IResourceMapperResult *>,1>::IInspectable::IUnknown::__vftable;
+  if ( SLODWORD(pVector->Microsoft::WRL::RuntimeClass<Windows::Foundation::Collections::IVector<Windows::Internal::Feedback::ResourceMapperResult *>,Windows::Foundation::Collections::IIterable<Windows::Internal::Feedback::ResourceMapperResult *>,Microsoft::WRL::FtmBase>::Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Foundation::Collections::IVector<Windows::Internal::Feedback::ResourceMapperResult *>,Windows::Foundation::Collections::IIterable<Windows::Internal::Feedback::ResourceMapperResult *>,Microsoft::WRL::FtmBase>::Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,0,Windows::Foundation::Collections::IVector<Windows::Internal::Feedback::ResourceMapperResult *>,IWeakReferenceSource,Windows::Foundation::Collections::IIterable<Windows::Internal::Feedback::ResourceMapperResult *>,Microsoft::WRL::FtmBase>::Windows::Foundation::Collections::IVector<Windows::Internal::Feedback::ResourceMapperResult *>::Windows::Foundation::Collections::IVector_impl<Windows::Foundation::Internal::AggregateType<Windows::Internal::Feedback::ResourceMapperResult *,Windows::Internal::Feedback::IResourceMapperResult *>,1>::IInspectable::IUnknown::__vftable) >= 0 )
+  {
+    v8 = lambda_65eea24dc098aaec29240036565fec95_::operator()();
+    v4 = v8;
+    if ( HIDWORD(pVector->Microsoft::WRL::RuntimeClass<Windows::Foundation::Collections::IVector<Windows::Internal::Feedback::ResourceMapperResult *>,Windows::Foundation::Collections::IIterable<Windows::Internal::Feedback::ResourceMapperResult *>,Microsoft::WRL::FtmBase>::Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Foundation::Collections::IVector<Windows::Internal::Feedback::ResourceMapperResult *>,Windows::Foundation::Collections::IIterable<Windows::Internal::Feedback::ResourceMapperResult *>,Microsoft::WRL::FtmBase>::Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,0,Windows::Foundation::Collections::IVector<Windows::Internal::Feedback::ResourceMapperResult *>,IWeakReferenceSource,Windows::Foundation::Collections::IIterable<Windows::Internal::Feedback::ResourceMapperResult *>,Microsoft::WRL::FtmBase>::Windows::Foundation::Collections::IVector<Windows::Internal::Feedback::ResourceMapperResult *>::Windows::Foundation::Collections::IVector_impl<Windows::Foundation::Internal::AggregateType<Windows::Internal::Feedback::ResourceMapperResult *,Windows::Internal::Feedback::IResourceMapperResult *>,1>::IInspectable::IUnknown::__vftable) != LODWORD(doFunctor[7].first) )
+    {
+      LODWORD(pVector->Microsoft::WRL::RuntimeClass<Windows::Foundation::Collections::IVector<Windows::Internal::Feedback::ResourceMapperResult *>,Windows::Foundation::Collections::IIterable<Windows::Internal::Feedback::ResourceMapperResult *>,Microsoft::WRL::FtmBase>::Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Foundation::Collections::IVector<Windows::Internal::Feedback::ResourceMapperResult *>,Windows::Foundation::Collections::IIterable<Windows::Internal::Feedback::ResourceMapperResult *>,Microsoft::WRL::FtmBase>::Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,0,Windows::Foundation::Collections::IVector<Windows::Internal::Feedback::ResourceMapperResult *>,IWeakReferenceSource,Windows::Foundation::Collections::IIterable<Windows::Internal::Feedback::ResourceMapperResult *>,Microsoft::WRL::FtmBase>::Windows::Foundation::Collections::IVector<Windows::Internal::Feedback::ResourceMapperResult *>::Windows::Foundation::Collections::IVector_impl<Windows::Foundation::Internal::AggregateType<Windows::Internal::Feedback::ResourceMapperResult *,Windows::Internal::Feedback::IResourceMapperResult *>,1>::IInspectable::IUnknown::__vftable) = -2147483636;
+      if ( v8 < 0 )
+      {
+        RoTransformError((unsigned int)v8, 2147483660LL, 0LL);
+      }
+      else
+      {
+        RoOriginateError(2147483660LL, 0LL);
+        v9 = **a4;
+        v10 = *v9;
+        *v9 = 0LL;
+        if ( v10 )
+          (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);
+      }
+      return (unsigned int)-2147483636;
+    }
+  }
+  else
+  {
+    RoOriginateError(v4, 0LL);
+  }
+  return v4;
+}

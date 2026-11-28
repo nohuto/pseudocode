@@ -1,0 +1,165 @@
+/*
+ * XREFs of ??$DeserializeSimpleConvertTo@G@ScenarioObjectCache@Diagnostics@Microsoft@@SA_NAEBVJsonBuilder@@VJsonConstIterator@@V?$basic_string_view@_WU?$char_traits@_W@std@@@std@@VDeserializeType@EnumDetails@12@AEAG@Z @ 0x180101EF8
+ * Callers:
+ *     ?GenerateTraceSnapEvent@ScenarioInst@Diagnostics@Microsoft@@QEBAJXZ @ 0x1800C0880 (-GenerateTraceSnapEvent@ScenarioInst@Diagnostics@Microsoft@@QEBAJXZ.c)
+ *     ?ParseFromBinary@CacheTraceInfo@Diagnostics@Microsoft@@QEAAXAEBVJsonBuilder@@VJsonConstIterator@@@Z @ 0x180217194 (-ParseFromBinary@CacheTraceInfo@Diagnostics@Microsoft@@QEAAXAEBVJsonBuilder@@VJsonConstIterator@.c)
+ *     ?ParseFromBinary@GetWNFStateActionDef@Diagnostics@Microsoft@@UEAAXAEBVJsonBuilder@@VJsonConstIterator@@@Z @ 0x180290DE0 (-ParseFromBinary@GetWNFStateActionDef@Diagnostics@Microsoft@@UEAAXAEBVJsonBuilder@@VJsonConstIte.c)
+ * Callees:
+ *     ?Throw_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180015A7C (-Throw_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?GetUnchecked@?$JsonImplementType@_J@@SA_JAEBVJsonValue@@@Z @ 0x180028AE0 (-GetUnchecked@-$JsonImplementType@_J@@SA_JAEBVJsonValue@@@Z.c)
+ *     ?GetUnchecked@?$JsonImplementType@N@@SANAEBVJsonValue@@@Z @ 0x18011CD88 (-GetUnchecked@-$JsonImplementType@N@@SANAEBVJsonValue@@@Z.c)
+ */
+
+char __fastcall Microsoft::Diagnostics::ScenarioObjectCache::DeserializeSimpleConvertTo<unsigned short>(
+        __int64 *a1,
+        __int64 a2,
+        __int128 *a3,
+        char a4,
+        _WORD *a5)
+{
+  __int64 v5; // r8
+  __int64 v6; // rcx
+  int v7; // esi
+  __int64 v8; // rax
+  bool i; // zf
+  unsigned int v10; // edx
+  int v11; // edi
+  __int64 v12; // rbx
+  unsigned __int16 *v13; // r8
+  __int64 v14; // r10
+  __int64 v15; // r14
+  unsigned __int16 v16; // r11
+  __int64 v17; // rcx
+  unsigned __int64 v18; // rdx
+  unsigned __int64 Unchecked; // rcx
+  char v20; // dl
+  double v22; // xmm0_8
+  unsigned __int64 v23; // rax
+  __int128 v24; // [rsp+20h] [rbp-18h]
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+
+  v24 = *a3;
+  if ( *(__int64 **)a2 != a1 )
+    __int2c();
+  v5 = *(unsigned int *)(a2 + 8);
+  if ( *((_DWORD *)a1 + 2) )
+  {
+    v6 = *a1;
+    if ( *(_BYTE *)(v6 + 4 * v5 + 7) >= 0xFEu )
+    {
+      v7 = *(_DWORD *)(v6 + 4 * v5 + 8);
+      v8 = (unsigned int)v5 + ((2 * (*(_DWORD *)(v6 + 4 * v5 + 4) & 0xFFFFFFu) + 15) >> 2);
+      for ( i = (_DWORD)v8 == v7; !i; i = v10 == v7 )
+      {
+        v10 = *(_DWORD *)(v6 + 4 * v8);
+        v8 = v10;
+        v11 = *(unsigned __int8 *)(v6 + 4LL * v10 + 7);
+        if ( (_BYTE)v11 != 0xFD )
+        {
+          v12 = *(_DWORD *)(v6 + 4LL * v10 + 4) & 0xFFFFFF;
+          v13 = (unsigned __int16 *)(v6 + 12 + 4LL * v10);
+          if ( v12 == *((_QWORD *)&v24 + 1) )
+          {
+            v14 = *((_QWORD *)&v24 + 1);
+            if ( !*((_QWORD *)&v24 + 1) )
+            {
+LABEL_16:
+              if ( !v10 )
+                break;
+              v17 = v6 + 4LL * v10;
+              if ( v11 == 246 )
+              {
+                v18 = (unsigned __int64)(2 * v12 + 15) >> 2;
+                switch ( *(_DWORD *)(v17 + 8) )
+                {
+                  case 1:
+                    Unchecked = *(unsigned __int8 *)(v17 + 4 * v18);
+                    break;
+                  case 2:
+                    Unchecked = *(unsigned __int16 *)(v17 + 4 * v18);
+                    break;
+                  case 4:
+                    Unchecked = *(unsigned int *)(v17 + 4 * v18);
+                    break;
+                  case 8:
+                    Unchecked = *(_QWORD *)(v17 + 4 * v18);
+                    break;
+                  default:
+                    Unchecked = 0LL;
+                    break;
+                }
+                goto LABEL_22;
+              }
+              if ( v11 == 247 )
+              {
+                Unchecked = JsonImplementType<__int64>::GetUnchecked(v17);
+                if ( Unchecked < 0x8000000000000000uLL )
+                  goto LABEL_22;
+                goto LABEL_35;
+              }
+              if ( v11 != 248 )
+                goto LABEL_35;
+              v22 = JsonImplementType<double>::GetUnchecked(v17);
+              if ( v22 < *(double *)&`Microsoft::Diagnostics::FileWrapStream::SetSize'::`2'::zeroDisplacement.QuadPart
+                || v22 >= 1.844674407370955e19 )
+              {
+                goto LABEL_35;
+              }
+              v23 = 0LL;
+              if ( v22 >= 9.223372036854776e18 )
+              {
+                v22 = v22 - 9.223372036854776e18;
+                if ( v22 < 9.223372036854776e18 )
+                  v23 = 0x8000000000000000uLL;
+              }
+              Unchecked = v23 + (unsigned int)(int)v22;
+LABEL_22:
+              if ( Unchecked < 0x10000 )
+              {
+                v20 = 1;
+              }
+              else
+              {
+LABEL_35:
+                v20 = 0;
+                LOWORD(Unchecked) = 0;
+              }
+              *a5 = Unchecked;
+              if ( !v20 )
+              {
+                wil::details::in1diag3::Throw_Hr(
+                  retaddr,
+                  (void *)0x322,
+                  (__int64)"onecore\\base\\telemetry\\utc\\service\\include\\scenarios\\ScenarioObjectCache.h",
+                  (const char *)0x87C52502LL);
+                __debugbreak();
+              }
+              return 1;
+            }
+            v15 = v24 - (_QWORD)v13;
+            while ( 1 )
+            {
+              v16 = *(unsigned __int16 *)((char *)v13 + v15);
+              if ( *v13 < v16 || *v13 > v16 )
+                break;
+              if ( v14 == 1 )
+                goto LABEL_16;
+              --v14;
+              ++v13;
+            }
+          }
+        }
+      }
+    }
+  }
+  if ( !a4 )
+  {
+    wil::details::in1diag3::Throw_Hr(
+      retaddr,
+      (void *)0x31A,
+      (__int64)"onecore\\base\\telemetry\\utc\\service\\include\\scenarios\\ScenarioObjectCache.h",
+      (const char *)0x87C52501LL);
+    __debugbreak();
+  }
+  return 0;
+}

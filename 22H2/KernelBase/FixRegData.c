@@ -1,0 +1,52 @@
+/*
+ * XREFs of FixRegData @ 0x1800601D4
+ * Callers:
+ *     QueryValueInternalA @ 0x180060090 (QueryValueInternalA.c)
+ * Callees:
+ *     NullTerminateRegExpandSzString @ 0x1800602A4 (NullTerminateRegExpandSzString.c)
+ *     NullTerminateRegSzString @ 0x1800606B4 (NullTerminateRegSzString.c)
+ *     NullTerminateRegMultiSzString @ 0x180073FB8 (NullTerminateRegMultiSzString.c)
+ */
+
+__int64 __fastcall FixRegData(
+        __int64 a1,
+        __int64 a2,
+        int a3,
+        _DWORD *a4,
+        __int64 a5,
+        __int64 a6,
+        int a7,
+        unsigned int a8,
+        char a9)
+{
+  __int64 result; // rax
+  int v11; // ebx
+
+  if ( *a4 == 1 )
+  {
+    if ( a6 )
+      return NullTerminateRegSzString(a5, a6, a7, a8, a9);
+    return a8;
+  }
+  if ( *a4 != 2 )
+  {
+    if ( *a4 == 7 && a6 )
+      return NullTerminateRegMultiSzString(a5, a6, a7, a8, a9);
+    return a8;
+  }
+  v11 = a3 & 0x10000000;
+  if ( a6 )
+  {
+    if ( v11 )
+      result = NullTerminateRegSzString(a5, a6, a7, a8, a9);
+    else
+      result = NullTerminateRegExpandSzString(a1, a2, a4, a5, a6, a7, a8, a9);
+  }
+  else
+  {
+    result = a8;
+  }
+  if ( !v11 )
+    *a4 = 1;
+  return result;
+}

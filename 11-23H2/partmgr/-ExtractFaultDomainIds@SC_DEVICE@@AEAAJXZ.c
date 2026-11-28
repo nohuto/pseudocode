@@ -1,10 +1,10 @@
 /*
- * XREFs of ?ExtractFaultDomainIds@SC_DEVICE@@AEAAJXZ @ 0x1C00117F0
+ * XREFs of ?ExtractFaultDomainIds@SC_DEVICE@@AEAAJXZ @ 0x1C0012380
  * Callers:
- *     ?SaveStorageProperty@SC_DEVICE@@MEAAXW4_STORAGE_PROPERTY_ID@@PEAU_STORAGE_DESCRIPTOR_HEADER@@@Z @ 0x1C00118B0 (-SaveStorageProperty@SC_DEVICE@@MEAAXW4_STORAGE_PROPERTY_ID@@PEAU_STORAGE_DESCRIPTOR_HEADER@@@Z.c)
+ *     ?SaveStorageProperty@SC_DEVICE@@MEAAXW4_STORAGE_PROPERTY_ID@@PEAU_STORAGE_DESCRIPTOR_HEADER@@@Z @ 0x1C0012440 (-SaveStorageProperty@SC_DEVICE@@MEAAXW4_STORAGE_PROPERTY_ID@@PEAU_STORAGE_DESCRIPTOR_HEADER@@@Z.c)
  * Callees:
- *     memmove @ 0x1C000B740 (memmove.c)
- *     memset @ 0x1C000BA40 (memset.c)
+ *     memmove @ 0x1C000C2C0 (memmove.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
  */
 
 __int64 __fastcall SC_DEVICE::ExtractFaultDomainIds(SC_DEVICE *this)

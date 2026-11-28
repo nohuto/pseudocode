@@ -1,0 +1,81 @@
+/*
+ * XREFs of sub_180136544 @ 0x180136544
+ * Callers:
+ *     sub_18003D9D8 @ 0x18003D9D8 (sub_18003D9D8.c)
+ * Callees:
+ *     sub_18013620C @ 0x18013620C (sub_18013620C.c)
+ *     sub_1801364E8 @ 0x1801364E8 (sub_1801364E8.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 *__fastcall sub_180136544(__int64 *a1)
+{
+  __int64 *v1; // rbx
+  unsigned int v2; // edi
+  __int64 v3; // rsi
+  __int64 v4; // r8
+  __int64 v5; // rdi
+  unsigned __int16 v6; // ax
+  __int64 v7; // rax
+  __int64 v8; // rdi
+  unsigned __int16 v9; // ax
+  __int64 *v11; // [rsp+20h] [rbp-28h] BYREF
+  char v12; // [rsp+28h] [rbp-20h]
+  unsigned int v14; // [rsp+58h] [rbp+10h]
+
+  v1 = a1;
+  v2 = 0;
+  v14 = 0;
+  sub_18013620C((__int64)&v11, a1);
+  if ( v12 )
+  {
+    if ( std::ios_base::width((std::ios_base *)((char *)v1 + *(int *)(*v1 + 4))) > 1 )
+      v3 = std::ios_base::width((std::ios_base *)((char *)v1 + *(int *)(*v1 + 4))) - 1;
+    else
+      v3 = 0LL;
+    try
+    {
+      if ( (std::ios_base::flags((std::ios_base *)((char *)v1 + *(int *)(*v1 + 4))) & 0x1C0) == 0x40 )
+      {
+LABEL_9:
+        v7 = std::basic_ios<unsigned short>::rdbuf((char *)v1 + *(int *)(*v1 + 4));
+        if ( (unsigned __int16)std::basic_streambuf<unsigned short>::sputc(v7, 44LL) == 0xFFFF )
+          v2 = 4;
+        while ( 1 )
+        {
+          v14 = v2;
+          if ( v2 || v3 <= 0 )
+            break;
+          v8 = std::basic_ios<unsigned short>::rdbuf((char *)v1 + *(int *)(*v1 + 4));
+          v9 = std::basic_ios<unsigned short>::fill((char *)v1 + *(int *)(*v1 + 4));
+          --v3;
+          v2 = 4 * ((unsigned __int16)std::basic_streambuf<unsigned short>::sputc(v8, v9) == 0xFFFF);
+        }
+      }
+      else
+      {
+        while ( !v2 )
+        {
+          if ( v3 <= 0 )
+            goto LABEL_9;
+          v5 = std::basic_ios<unsigned short>::rdbuf((char *)v1 + *(int *)(*v1 + 4));
+          v6 = std::basic_ios<unsigned short>::fill((char *)v1 + *(int *)(*v1 + 4));
+          --v3;
+          v2 = 4 * ((unsigned __int16)std::basic_streambuf<unsigned short>::sputc(v5, v6) == 0xFFFF);
+          v14 = v2;
+        }
+      }
+    }
+    catch ( ... )
+    {
+      LOBYTE(v4) = 1;
+      std::basic_ios<unsigned short>::setstate((char *)a1 + *(int *)(*a1 + 4), 4LL, v4);
+      v1 = a1;
+      v2 = v14;
+    }
+  }
+  std::ios_base::width((std::ios_base *)((char *)v1 + *(int *)(*v1 + 4)), 0LL);
+  std::basic_ios<unsigned short>::setstate((char *)v1 + *(int *)(*v1 + 4), v2, 0LL);
+  sub_1801364E8(&v11);
+  return v1;
+}

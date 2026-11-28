@@ -1,0 +1,44 @@
+/*
+ * XREFs of ?OrderItem_Merge@@YAPEAXIPEAX0_J@Z @ 0x180499EA0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     memset_0 @ 0x180112296 (memset_0.c)
+ *     _guard_dispatch_icall_nop @ 0x1801122D0 (_guard_dispatch_icall_nop.c)
+ *     ?OrderItem_FreeIconInfo@@YAXPEAUORDERITEM@@@Z @ 0x1803FDBA8 (-OrderItem_FreeIconInfo@@YAXPEAUORDERITEM@@@Z.c)
+ */
+
+struct ORDERITEM *__fastcall OrderItem_Merge(UINT uMsg, struct ORDERITEM *pvDest, _DWORD *pvSrc, LPARAM lParam)
+{
+  struct ORDERITEM *v5; // rbx
+  __int64 v6; // rcx
+
+  v5 = pvDest;
+  if ( uMsg == 1 )
+  {
+    *((_DWORD *)pvDest + 2) = pvSrc[2];
+    if ( *((_QWORD *)pvSrc + 3) || *((_QWORD *)pvSrc + 5) )
+    {
+      v6 = *(_QWORD *)(lParam + 16);
+      if ( v6 )
+      {
+        if ( !(*(unsigned int (__fastcall **)(__int64, __int64, _QWORD, _QWORD))(*(_QWORD *)v6 + 56LL))(
+                v6,
+                0x80000000LL,
+                *(_QWORD *)pvDest,
+                *(_QWORD *)pvSrc) )
+        {
+          OrderItem_FreeIconInfo(v5);
+          *((_OWORD *)v5 + 1) = *((_OWORD *)pvSrc + 1);
+          *((_OWORD *)v5 + 2) = *((_OWORD *)pvSrc + 2);
+          memset_0(pvSrc + 4, 0, 0x20uLL);
+        }
+      }
+    }
+  }
+  else if ( uMsg - 2 <= 1 )
+  {
+    return 0LL;
+  }
+  return v5;
+}

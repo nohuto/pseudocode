@@ -1,0 +1,47 @@
+/*
+ * XREFs of NtfsUserDataAccessExceptionFilter @ 0x1C004DF4C
+ * Callers:
+ *     NtfsQueryFileLayout @ 0x1C00CC2F4 (NtfsQueryFileLayout.c)
+ *     NtfsGetVolumeBitmap @ 0x1C00CF55C (NtfsGetVolumeBitmap.c)
+ *     NtfsGetRetrievalPointers @ 0x1C00CFCE8 (NtfsGetRetrievalPointers.c)
+ *     NtfsReadFileUsnData @ 0x1C011A328 (NtfsReadFileUsnData.c)
+ *     NtfsQueryAllocatedRanges @ 0x1C015B674 (NtfsQueryAllocatedRanges.c)
+ *     NtfsWriteUsnCloseRecord @ 0x1C015C9B4 (NtfsWriteUsnCloseRecord.c)
+ *     NtfsQueryViewIndex @ 0x1C019B3E8 (NtfsQueryViewIndex.c)
+ *     NtfsEncryptionFsctl @ 0x1C02167C0 (NtfsEncryptionFsctl.c)
+ *     NtfsEnumerateUsnData @ 0x1C0217894 (NtfsEnumerateUsnData.c)
+ *     NtfsFindFilesOwnedBySid @ 0x1C0217F3C (NtfsFindFilesOwnedBySid.c)
+ *     NtfsGetMftRecord @ 0x1C0218898 (NtfsGetMftRecord.c)
+ *     NtfsQueryDirectAccessExtents @ 0x1C021D54C (NtfsQueryDirectAccessExtents.c)
+ *     NtfsReadRawEncrypted @ 0x1C021F5A8 (NtfsReadRawEncrypted.c)
+ *     NtfsSetEncryption @ 0x1C0226580 (NtfsSetEncryption.c)
+ * Callees:
+ *     NtfsStatusTraceAndDebugInternal @ 0x1C000C760 (NtfsStatusTraceAndDebugInternal.c)
+ */
+
+__int64 __fastcall NtfsUserDataAccessExceptionFilter(__int64 a1, NTSTATUS **a2, char a3, NTSTATUS *a4)
+{
+  __int64 v8; // rdx
+  NTSTATUS v9; // ecx
+
+  v8 = (unsigned int)**a2;
+  if ( NtfsStatusDebugFlags
+    && (_DWORD)v8 != 294
+    && (_DWORD)v8
+    && (unsigned int)(v8 - 298) > 1
+    && (unsigned int)v8 < 0xFFFFFFED
+    && (_DWORD)v8 != -1073741608
+    && (_DWORD)v8 != -1073741802
+    && (unsigned int)(v8 + 2147483643) > 1
+    && (_DWORD)v8 != 259 )
+  {
+    NtfsStatusTraceAndDebugInternal(0LL, v8, 1639550LL);
+  }
+  v9 = **a2;
+  *a4 = v9;
+  if ( FsRtlIsNtstatusExpected(v9) || !a3 )
+    return 0LL;
+  if ( a1 )
+    *(_DWORD *)(a1 + 4) &= ~0x100u;
+  return 1LL;
+}

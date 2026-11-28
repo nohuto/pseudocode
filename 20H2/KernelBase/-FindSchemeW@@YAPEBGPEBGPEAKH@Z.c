@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?FindSchemeW@@YAPEBGPEBGPEAKH@Z @ 0x180027C9C
+ * Callers:
+ *     UrlGetLocationW @ 0x180004120 (UrlGetLocationW.c)
+ *     ?_ShouldBreakBase@@YAHPEBU_UrlParts@@PEBG@Z @ 0x180026EBC (-_ShouldBreakBase@@YAHPEBU_UrlParts@@PEBG@Z.c)
+ *     ?FindDosPath@@YAPEBGPEBG@Z @ 0x18006CEAC (-FindDosPath@@YAPEBGPEBG@Z.c)
+ *     ?SHUrlApplyScheme@@YAJPEBGPEAVShStrW@@K@Z @ 0x180070BE8 (-SHUrlApplyScheme@@YAJPEBGPEAVShStrW@@K@Z.c)
+ *     UrlFixupW @ 0x1800EAA90 (UrlFixupW.c)
+ * Callees:
+ *     ?IsValidSchemeCharW@@YAHG@Z @ 0x180027C50 (-IsValidSchemeCharW@@YAHG@Z.c)
+ */
+
+unsigned __int16 *__fastcall FindSchemeW(unsigned __int16 *a1, unsigned int *a2, int a3)
+{
+  unsigned __int16 v3; // ax
+  unsigned int v4; // r9d
+  unsigned __int16 *v6; // r10
+  int v7; // r9d
+  __int64 v8; // r11
+
+  v3 = *a1;
+  *a2 = 0;
+  v4 = 0;
+  v6 = a1;
+  while ( 1 )
+  {
+    if ( !v3 )
+      return 0LL;
+    if ( v3 == 58 || a3 && v3 == 59 )
+      break;
+    if ( !IsValidSchemeCharW(v3) )
+      return 0LL;
+    v4 = v7 + 1;
+    v3 = *(_WORD *)(v8 + 2);
+  }
+  if ( v4 <= 1 )
+    return 0LL;
+  *a2 = v4;
+  return v6;
+}

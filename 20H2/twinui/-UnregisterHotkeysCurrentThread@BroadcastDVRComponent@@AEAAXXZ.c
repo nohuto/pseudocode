@@ -1,0 +1,24 @@
+/*
+ * XREFs of ?UnregisterHotkeysCurrentThread@BroadcastDVRComponent@@AEAAXXZ @ 0x18003FB54
+ * Callers:
+ *     ?RegisterHotkeysCurrentThread@BroadcastDVRComponent@@AEAAJ_N0@Z @ 0x18003FD38 (-RegisterHotkeysCurrentThread@BroadcastDVRComponent@@AEAAJ_N0@Z.c)
+ *     ?UnsubscribeFromServices@BroadcastDVRComponent@@UEAAJPEAUIServiceProvider@@@Z @ 0x180167ED0 (-UnsubscribeFromServices@BroadcastDVRComponent@@UEAAJPEAUIServiceProvider@@@Z.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1800CB930 (_guard_dispatch_icall_nop.c)
+ */
+
+void __fastcall BroadcastDVRComponent::UnregisterHotkeysCurrentThread(BroadcastDVRComponent *this)
+{
+  __int64 v2; // rcx
+
+  if ( *((_DWORD *)this + 64) )
+  {
+    v2 = *((_QWORD *)this + 35);
+    if ( v2 )
+    {
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 32LL))(v2);
+      *((_DWORD *)this + 64) = 0;
+      *((_DWORD *)this + 134) = 0;
+    }
+  }
+}

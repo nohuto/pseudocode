@@ -1,0 +1,44 @@
+/*
+ * XREFs of ?EjectAsync@CMtPtLocal@@UEAAJPEAUHWND__@@@Z @ 0x180350B20
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?HAllocAndZero@DirectUI@@YAPEAX_K@Z @ 0x180060F60 (-HAllocAndZero@DirectUI@@YAPEAX_K@Z.c)
+ *     ?ResultFromKnownLastError@@YAJXZ @ 0x18006C330 (-ResultFromKnownLastError@@YAJXZ.c)
+ *     ??_GEjectParams@@QEAAPEAXI@Z @ 0x18035063C (--_GEjectParams@@QEAAPEAXI@Z.c)
+ */
+
+__int64 __fastcall CMtPtLocal::EjectAsync(CMtPtLocal *this, CMountPoint *a2)
+{
+  signed int Error; // edi
+  CMountPoint **v5; // rax
+  CMountPoint **v6; // rbx
+
+  Error = -2147024882;
+  v5 = (CMountPoint **)DirectUI::HAllocAndZero((DirectUI *)0x10);
+  v6 = v5;
+  if ( v5 )
+  {
+    *v5 = this;
+    v5[1] = a2;
+    _InterlockedIncrement((volatile signed __int32 *)this + 12);
+  }
+  else
+  {
+    v6 = 0LL;
+  }
+  if ( v6 )
+  {
+    if ( SHCreateThread(CMtPtLocal::_EjectThreadProc, v6, 8u, 0LL) )
+    {
+      return 0;
+    }
+    else
+    {
+      Error = ResultFromKnownLastError();
+      if ( Error < 0 )
+        EjectParams::`scalar deleting destructor'(v6);
+    }
+  }
+  return (unsigned int)Error;
+}

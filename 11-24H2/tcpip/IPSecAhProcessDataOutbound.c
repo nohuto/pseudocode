@@ -1,0 +1,36 @@
+/*
+ * XREFs of IPSecAhProcessDataOutbound @ 0x140269874
+ * Callers:
+ *     IpSecAhProcessAuthenticationData @ 0x140269FFC (IpSecAhProcessAuthenticationData.c)
+ *     IpSecAhProcessData @ 0x14026A088 (IpSecAhProcessData.c)
+ * Callees:
+ *     IpSecGetSecurityContext @ 0x14005C080 (IpSecGetSecurityContext.c)
+ *     IPSecGetCurrentSecurityInfo @ 0x1401057F0 (IPSecGetCurrentSecurityInfo.c)
+ *     WfpErrorToNtStatus @ 0x1401112A0 (WfpErrorToNtStatus.c)
+ *     IPSecFireDiagEvent @ 0x1401172B8 (IPSecFireDiagEvent.c)
+ *     WfpReportErrorIPSec @ 0x14012031C (WfpReportErrorIPSec.c)
+ *     IPSecProcessAuth @ 0x14027A8F4 (IPSecProcessAuth.c)
+ */
+
+__int64 __fastcall IPSecAhProcessDataOutbound(__int64 a1, __int64 a2, unsigned int a3)
+{
+  __int64 SecurityContext; // rdi
+  __int64 v7; // rbx
+  int v8; // eax
+  int v9; // edx
+
+  SecurityContext = IpSecGetSecurityContext(a1);
+  v7 = IPSecProcessAuth(SecurityContext + 328, a2, a3, *(_DWORD *)SecurityContext & 0x200);
+  if ( v7 )
+  {
+    IPSecGetCurrentSecurityInfo(*(_QWORD *)(SecurityContext + 88), *(_DWORD *)(SecurityContext + 372));
+    v8 = WfpErrorToNtStatus(v7);
+    IPSecFireDiagEvent((int *)(SecurityContext + 8), 0LL, 0LL, 0, v9, v8, a1);
+    WfpReportErrorIPSec(v7, "IPSecAhProcessDataOutbound", 805LL);
+  }
+  else
+  {
+    *(_DWORD *)(SecurityContext + 380) += a3;
+  }
+  return v7;
+}

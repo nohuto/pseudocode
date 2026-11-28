@@ -1,0 +1,14 @@
+/*
+ * XREFs of _bond::DynamicParser_bond::CompactBinaryReader_bond::InputBuffer__&_::ReadFields_boost::mpl::l_iter_boost::mpl::l_item_boost::mpl::long__2__bond::reflection::FieldTemplate_70_bond::reflection::optional_field_modifier_Windows::Data::DoNotDisturb::QuietMoment_unsigned_int_56_&Windows::Data::DoNotDisturb::QuietMoment::Schema::s_repeatType_metadata__boost::mpl::l_item_boost::mpl::long__1__bond::reflection::FieldTemplate_80_bond::reflection::optional_field_modifier_Windows::Data::DoNotDisturb::QuietMoment_Windows::Data::DoNotDisturb::BoolWithMetadata_60_&Windows::Data::DoNotDisturb::QuietMoment::Schema::s_shouldShowActiveToast_metadata__boost::mpl::l_end______bond::To_wil::cloud_store_data_Windows::Data::DoNotDisturb::QuietMoment__bond::RequiredFieldValiadator_wil::cloud_store_data_Windows::Data::DoNotDisturb::QuietMoment________::_1_::dtor$0 @ 0x1800C7059
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall bond::DynamicParser_bond::CompactBinaryReader_bond::InputBuffer____::ReadFields_boost::mpl::l_iter_boost::mpl::l_item_boost::mpl::long__2__bond::reflection::FieldTemplate_70_bond::reflection::optional_field_modifier_Windows::Data::DoNotDisturb::QuietMoment_unsigned_int_56__Windows::Data::DoNotDisturb::QuietMoment::Schema::s_repeatType_metadata__boost::mpl::l_item_boost::mpl::long__1__bond::reflection::FieldTemplate_80_bond::reflection::optional_field_modifier_Windows::Data::DoNotDisturb::QuietMoment_Windows::Data::DoNotDisturb::BoolWithMetadata_60__Windows::Data::DoNotDisturb::QuietMoment::Schema::s_shouldShowActiveToast_metadata__boost::mpl::l_end______bond::To_wil::cloud_store_data_Windows::Data::DoNotDisturb::QuietMoment__bond::RequiredFieldValiadator_wil::cloud_store_data_Windows::Data::DoNotDisturb::QuietMoment________::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2)
+{
+  return bond::value<unsigned int,bond::CompactBinaryReader<bond::InputBuffer> &,void>::~value<unsigned int,bond::CompactBinaryReader<bond::InputBuffer> &,void>(a2 + 48);
+}

@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?GetSize@CTranscodedImage@@UEAAJPEAI0@Z @ 0x180500E70
+ * Callers:
+ *     ?SetWallpaperPosition@CWallpaperRenderer@@QEAA_NW4DESKTOP_WALLPAPER_POSITION@@_NPEA_N@Z @ 0x180501820 (-SetWallpaperPosition@CWallpaperRenderer@@QEAA_NW4DESKTOP_WALLPAPER_POSITION@@_NPEA_N@Z.c)
+ * Callees:
+ *     ?GetSize@CMemoryCachedImage@@UEAAJPEAI0@Z @ 0x180099320 (-GetSize@CMemoryCachedImage@@UEAAJPEAI0@Z.c)
+ *     ?_CheckForRetranscode@CTranscodedImage@@IEAAJII@Z @ 0x180501FC8 (-_CheckForRetranscode@CTranscodedImage@@IEAAJII@Z.c)
+ */
+
+__int64 __fastcall CTranscodedImage::GetSize(CTranscodedImage *this, unsigned int *a2, unsigned int *a3)
+{
+  __int64 result; // rax
+
+  *a2 = 0;
+  *a3 = 0;
+  result = CTranscodedImage::_CheckForRetranscode(this, 0, 0);
+  if ( (int)result >= 0 )
+    return CMemoryCachedImage::GetSize(this, a2, a3);
+  return result;
+}

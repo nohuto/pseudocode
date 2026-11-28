@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?AddRef@CContactManagerBroker@@WCA@EAAKXZ @ 0x1800EC6A0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+unsigned int __fastcall CContactManagerBroker::AddRef(__int64 a1)
+{
+  return CContactManagerBroker::AddRef((CContactManagerBroker *)(a1 - 32));
+}

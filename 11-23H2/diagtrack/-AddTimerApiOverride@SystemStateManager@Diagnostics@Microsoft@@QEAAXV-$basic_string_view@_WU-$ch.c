@@ -1,0 +1,54 @@
+/*
+ * XREFs of ?AddTimerApiOverride@SystemStateManager@Diagnostics@Microsoft@@QEAAXV?$basic_string_view@_WU?$char_traits@_W@std@@@std@@AEBUConfig@ConditionalTimer@23@@Z @ 0x1801B437C
+ * Callers:
+ *     ?AddTimerApiOverride@SystemStateManager@Diagnostics@Microsoft@@QEAAXW4TELLIB_TIMER_TYPE@@K@Z @ 0x1801B4448 (-AddTimerApiOverride@SystemStateManager@Diagnostics@Microsoft@@QEAAXW4TELLIB_TIMER_TYPE@@K@Z.c)
+ *     ?UpdateTimerConfiguration@UtcApiManager@Diagnostics@Microsoft@@UEAAJPEB_WUtagUTC_TIMER_CONFIGURATION@@@Z @ 0x180207DE0 (-UpdateTimerConfiguration@UtcApiManager@Diagnostics@Microsoft@@UEAAJPEB_WUtagUTC_TIMER_CONFIGURA.c)
+ * Callees:
+ *     ?OnConfigurationChange@ConditionalTimer@Diagnostics@Microsoft@@AEAAXXZ @ 0x180045A18 (-OnConfigurationChange@ConditionalTimer@Diagnostics@Microsoft@@AEAAXXZ.c)
+ *     ?GetTimer@SystemStateManager@Diagnostics@Microsoft@@AEAAAEAVConditionalTimer@23@V?$basic_string_view@_WU?$char_traits@_W@std@@@std@@@Z @ 0x180045C9C (-GetTimer@SystemStateManager@Diagnostics@Microsoft@@AEAAAEAVConditionalTimer@23@V-$basic_string_.c)
+ *     ?RecalculateNextWakeup@SystemStateManager@Diagnostics@Microsoft@@QEAAXXZ @ 0x18004AC58 (-RecalculateNextWakeup@SystemStateManager@Diagnostics@Microsoft@@QEAAXXZ.c)
+ *     ??1?$unique_lock@Vmutex@std@@@std@@QEAA@XZ @ 0x1800523F0 (--1-$unique_lock@Vmutex@std@@@std@@QEAA@XZ.c)
+ *     ??0?$unique_lock@Vrecursive_mutex@std@@@std@@QEAA@AEAVrecursive_mutex@1@@Z @ 0x1800BE910 (--0-$unique_lock@Vrecursive_mutex@std@@@std@@QEAA@AEAVrecursive_mutex@1@@Z.c)
+ *     ??2@YAPEAX_K@Z @ 0x1801682F4 (--2@YAPEAX_K@Z.c)
+ *     ??3@YAXPEAX_K@Z @ 0x180168810 (--3@YAXPEAX_K@Z.c)
+ *     ??1?$unique_ptr@UConfig@ConditionalTimer@Diagnostics@Microsoft@@U?$default_delete@UConfig@ConditionalTimer@Diagnostics@Microsoft@@@std@@@std@@QEAA@XZ @ 0x1801B340C (--1-$unique_ptr@UConfig@ConditionalTimer@Diagnostics@Microsoft@@U-$default_delete@UConfig@Condit.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+int __fastcall Microsoft::Diagnostics::SystemStateManager::AddTimerApiOverride(
+        Microsoft::Diagnostics::SystemStateManager *this,
+        __m128i *a2,
+        __int64 a3)
+{
+  void **Timer; // rbx
+  _QWORD *v7; // rax
+  void **v8; // r8
+  void *v9; // rcx
+  __m128i v11; // [rsp+20h] [rbp-28h] BYREF
+  _BYTE v12[24]; // [rsp+30h] [rbp-18h] BYREF
+  void *v13; // [rsp+50h] [rbp+8h] BYREF
+
+  std::unique_lock<std::recursive_mutex>::unique_lock<std::recursive_mutex>(
+    (__int64)v12,
+    (Microsoft::Diagnostics::SystemStateManager *)((char *)this + 8));
+  v11 = *a2;
+  Timer = (void **)Microsoft::Diagnostics::SystemStateManager::GetTimer((__int64)this, &v11);
+  v7 = operator new(0x1CuLL);
+  *(_OWORD *)v7 = *(_OWORD *)a3;
+  v7[2] = *(_QWORD *)(a3 + 16);
+  *((_DWORD *)v7 + 6) = *(_DWORD *)(a3 + 24);
+  v13 = v7;
+  v8 = Timer + 9;
+  if ( Timer + 9 != &v13 )
+  {
+    v13 = 0LL;
+    v9 = *v8;
+    *v8 = v7;
+    if ( v9 )
+      operator delete(v9);
+  }
+  std::unique_ptr<Microsoft::Diagnostics::ConditionalTimer::Config>::~unique_ptr<Microsoft::Diagnostics::ConditionalTimer::Config>(&v13);
+  Microsoft::Diagnostics::ConditionalTimer::OnConfigurationChange((Microsoft::Diagnostics::ConditionalTimer *)Timer);
+  Microsoft::Diagnostics::SystemStateManager::RecalculateNextWakeup(this);
+  return std::unique_lock<std::mutex>::~unique_lock<std::mutex>((__int64)v12);
+}

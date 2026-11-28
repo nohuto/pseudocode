@@ -1,0 +1,30 @@
+/*
+ * XREFs of ??0CFilePicker@@QEAA@XZ @ 0x1802B4C0C
+ * Callers:
+ *     ??0?$RuntimeClass@VCFilePicker@@UICachedFileUpdateManager@Pickers@Storage@Windows@@@WRL@Microsoft@@QEAA@XZ @ 0x1802B4A64 (--0-$RuntimeClass@VCFilePicker@@UICachedFileUpdateManager@Pickers@Storage@Windows@@@WRL@Microsof.c)
+ * Callees:
+ *     ??0CPickerParameters@@QEAA@XZ @ 0x1802B4D28 (--0CPickerParameters@@QEAA@XZ.c)
+ */
+
+CFilePicker *__fastcall CFilePicker::CFilePicker(CFilePicker *this)
+{
+  *(_QWORD *)this = &CThreadRefTaker::`vftable';
+  SHGetThreadRef((IUnknown **)this + 1);
+  *(_QWORD *)this = &CFilePicker::`vftable';
+  *((_QWORD *)this + 2) = &IPickerPrivate::`vftable';
+  *((_QWORD *)this + 3) = &CFilePicker::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Microsoft::WRL::CloakedIid<IPickerPrivateInitialization>,Microsoft::WRL::CloakedIid<IPickerInitializationInfo>,Microsoft::WRL::CloakedIid<IInitializeWithWindow>>'};
+  *((_QWORD *)this + 4) = &CFilePicker::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IPickerInitializationInfo>'};
+  *((_QWORD *)this + 5) = &CFilePicker::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,Microsoft::WRL::CloakedIid<IInitializeWithWindow>>'};
+  CPickerParameters::CPickerParameters((CFilePicker *)((char *)this + 56));
+  *((_BYTE *)this + 304) = 0;
+  *((_QWORD *)this + 31) = 0LL;
+  *((_QWORD *)this + 32) = 0LL;
+  *((_QWORD *)this + 33) = 0LL;
+  *((_QWORD *)this + 34) = 0LL;
+  *((_QWORD *)this + 35) = 0LL;
+  *((_QWORD *)this + 36) = 0LL;
+  *((_QWORD *)this + 37) = 0LL;
+  *((_BYTE *)this + 312) = 0;
+  *((_QWORD *)this + 40) = 0LL;
+  return this;
+}

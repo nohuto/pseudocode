@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?Release@CInstClassFactory@@WBA@EAAKXZ @ 0x180119040
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CInstClassFactory::Release(__int64 a1)
+{
+  return CInstClassFactory::Release((CInstClassFactory *)(a1 - 16));
+}

@@ -1,0 +1,41 @@
+/*
+ * XREFs of sub_180075CF8 @ 0x180075CF8
+ * Callers:
+ *     PerfStopProvider @ 0x180074D30 (PerfStopProvider.c)
+ * Callees:
+ *     sub_180074D60 @ 0x180074D60 (sub_180074D60.c)
+ */
+
+__int64 __fastcall sub_180075CF8(__int64 *a1)
+{
+  _RTL_AVL_TABLE *v2; // rdi
+  BOOLEAN i; // dl
+  PVOID v4; // rax
+  PVOID v5; // rax
+  __int64 *v6; // rdx
+  __int64 **v7; // rax
+
+  v2 = (_RTL_AVL_TABLE *)(a1 + 10);
+  for ( i = 1; ; i = 0 )
+  {
+    v4 = RtlEnumerateGenericTableAvl(v2, i);
+    if ( !v4 )
+      break;
+    sub_180074D60((__int64)v4);
+  }
+  while ( 1 )
+  {
+    v5 = RtlEnumerateGenericTableAvl(v2, 1u);
+    if ( !v5 )
+      break;
+    RtlDeleteElementGenericTableAvl(v2, v5);
+  }
+  RtlAcquireSRWLockExclusive(&stru_180383D20);
+  v6 = (__int64 *)*a1;
+  if ( *(__int64 **)(*a1 + 8) != a1 || (v7 = (__int64 **)a1[1], *v7 != a1) )
+    __fastfail(3u);
+  *v7 = v6;
+  v6[1] = (__int64)v7;
+  RtlReleaseSRWLockExclusive(&stru_180383D20);
+  return ((__int64 (__fastcall *)(__int64 *, __int64))a1[5])(a1, a1[6]);
+}

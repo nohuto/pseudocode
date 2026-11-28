@@ -1,0 +1,14 @@
+/*
+ * XREFs of _NotesManager::_SetFocusToAnotherView_::_1_::dtor$3 @ 0x1803365BE
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall NotesManager::_SetFocusToAnotherView_::_1_::dtor_3(
+        __int64 a1,
+        Microsoft::WRL::ComPtr<Windows::ApplicationModel::DataTransfer::ISharedStorageAccessManagerStatics> *a2)
+{
+  Microsoft::WRL::ComPtr<IComponentUIEventHandler>::~ComPtr<IComponentUIEventHandler>(a2 + 7);
+}

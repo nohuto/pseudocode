@@ -1,0 +1,96 @@
+/*
+ * XREFs of IppDereferenceNeighbor @ 0x1C004E4A8
+ * Callers:
+ *     IppFillPathRodUnderLock @ 0x1C0015E70 (IppFillPathRodUnderLock.c)
+ *     IppSendDirect @ 0x1C0018484 (IppSendDirect.c)
+ *     IppHandleNeighborSolicitation @ 0x1C0018BF0 (IppHandleNeighborSolicitation.c)
+ *     IppHandleNeighborAdvertisement @ 0x1C001CCD4 (IppHandleNeighborAdvertisement.c)
+ *     InetDereferenceNextHopAf @ 0x1C0028EE8 (InetDereferenceNextHopAf.c)
+ *     TcpCreateAndConnectTcbRateLimitComplete @ 0x1C002DEEC (TcpCreateAndConnectTcbRateLimitComplete.c)
+ *     TcpUpdatePathInfoTcb @ 0x1C0030CE0 (TcpUpdatePathInfoTcb.c)
+ *     IppDispatchSendPacketHelper @ 0x1C003F5A0 (IppDispatchSendPacketHelper.c)
+ *     IppSendError @ 0x1C0040A60 (IppSendError.c)
+ *     IppReceivePackets @ 0x1C0041710 (IppReceivePackets.c)
+ *     IppFindNextHopAtDpc @ 0x1C0043FC0 (IppFindNextHopAtDpc.c)
+ *     IpGetAllNeighborParameters @ 0x1C00499A0 (IpGetAllNeighborParameters.c)
+ *     WfpAleAuthorizeSend @ 0x1C0050F3C (WfpAleAuthorizeSend.c)
+ *     IpNlpQueryPathInformation @ 0x1C005C220 (IpNlpQueryPathInformation.c)
+ *     IppFindOrCreatePath @ 0x1C00732D0 (IppFindOrCreatePath.c)
+ *     IppGetAllBestRouteParameters @ 0x1C007450C (IppGetAllBestRouteParameters.c)
+ *     IppFindNextHopAtDpcHelper @ 0x1C0076A68 (IppFindNextHopAtDpcHelper.c)
+ *     IppFindNextHopAndSourceAtDpc @ 0x1C0076C54 (IppFindNextHopAndSourceAtDpc.c)
+ *     IppSetNextHopInPathUnderLock @ 0x1C0077840 (IppSetNextHopInPathUnderLock.c)
+ *     IppNeighborSetTimeout @ 0x1C0078BD8 (IppNeighborSetTimeout.c)
+ *     IppValidatePaths @ 0x1C0089BA8 (IppValidatePaths.c)
+ *     IppDeleteNeighborsUnderNSLock @ 0x1C0089CEC (IppDeleteNeighborsUnderNSLock.c)
+ *     IppGarbageCollectPaths @ 0x1C0089E64 (IppGarbageCollectPaths.c)
+ *     IppCleanupPathPrimitive @ 0x1C008A0AC (IppCleanupPathPrimitive.c)
+ *     IppUpdateRoutesWithLocalAddressAsNextHopUnderLock @ 0x1C0091AAC (IppUpdateRoutesWithLocalAddressAsNextHopUnderLock.c)
+ *     IpGetAllResolveNeighborParameters @ 0x1C0095CB0 (IpGetAllResolveNeighborParameters.c)
+ *     Ipv4SetAllRouteParameters @ 0x1C0096A10 (Ipv4SetAllRouteParameters.c)
+ *     IppFreeRoute @ 0x1C0099DCC (IppFreeRoute.c)
+ *     IppMorphNeighborAtDpc @ 0x1C009A090 (IppMorphNeighborAtDpc.c)
+ *     IppDetectGatewayReachability @ 0x1C00A2820 (IppDetectGatewayReachability.c)
+ *     TcpCreateAndAcceptTcb @ 0x1C00A6660 (TcpCreateAndAcceptTcb.c)
+ *     IppNeighborSolicitationWorker @ 0x1C00A9A00 (IppNeighborSolicitationWorker.c)
+ *     IpFlcReceivePreValidatedPackets @ 0x1C00ADCD0 (IpFlcReceivePreValidatedPackets.c)
+ *     TcpGetTcbConnectionObject @ 0x1C00B2424 (TcpGetTcbConnectionObject.c)
+ *     IppCleanupRouteListInLookupContext @ 0x1C00B4FE4 (IppCleanupRouteListInLookupContext.c)
+ *     Ipv4pHandleEchoRequest @ 0x1C00BEF24 (Ipv4pHandleEchoRequest.c)
+ *     IpNlpDereferenceNextHop @ 0x1C00D16F0 (IpNlpDereferenceNextHop.c)
+ *     IppInspectQueryRealNextHopInterfaceInternal @ 0x1C00DF6D0 (IppInspectQueryRealNextHopInterfaceInternal.c)
+ *     IpEnumerateAllNeighbors @ 0x1C00DFA30 (IpEnumerateAllNeighbors.c)
+ *     IppRateLimitIcmp @ 0x1C00E0954 (IppRateLimitIcmp.c)
+ *     IpIpsProviderDereferenceNextHop @ 0x1C00E0DC0 (IpIpsProviderDereferenceNextHop.c)
+ *     IppCompleteIpsReceiveContext @ 0x1C00E0F0E (IppCompleteIpsReceiveContext.c)
+ *     IppCommitSetAllSubInterfaceParameters @ 0x1C017EF30 (IppCommitSetAllSubInterfaceParameters.c)
+ *     IppInspectQueryRealNextHopInterfaceWorker @ 0x1C017F500 (IppInspectQueryRealNextHopInterfaceWorker.c)
+ *     IppSetInterfaceMtuAtDpc @ 0x1C0180020 (IppSetInterfaceMtuAtDpc.c)
+ *     IppDeleteNeighbor @ 0x1C01814E0 (IppDeleteNeighbor.c)
+ *     IppProtocolNeighborRundown @ 0x1C0182008 (IppProtocolNeighborRundown.c)
+ *     IppRemoveNeighborFromNSQueue @ 0x1C01821F0 (IppRemoveNeighborFromNSQueue.c)
+ *     IppSetAllNeighborParametersHelper @ 0x1C0182518 (IppSetAllNeighborParametersHelper.c)
+ *     IppCleanupForwardPathPrimitive @ 0x1C01838F8 (IppCleanupForwardPathPrimitive.c)
+ *     IppFindNextHopAtDpcForForwarding @ 0x1C01840AC (IppFindNextHopAtDpcForForwarding.c)
+ *     IppRefreshForwardPathUnderLock @ 0x1C01865C8 (IppRefreshForwardPathUnderLock.c)
+ *     IppUpdatePathNotificationAtPassiveLevel @ 0x1C0186DD4 (IppUpdatePathNotificationAtPassiveLevel.c)
+ *     IppReceivePacketForPromiscuousListener @ 0x1C018EFF8 (IppReceivePacketForPromiscuousListener.c)
+ *     IppClearForwardInjectionParametersAtDpc @ 0x1C018F17C (IppClearForwardInjectionParametersAtDpc.c)
+ *     IppInspectInjectForward @ 0x1C018FB00 (IppInspectInjectForward.c)
+ *     IppRedirectPath @ 0x1C01932A4 (IppRedirectPath.c)
+ *     IppSendRedirect @ 0x1C019381C (IppSendRedirect.c)
+ *     IpIpsProviderFindNextHop @ 0x1C0194B30 (IpIpsProviderFindNextHop.c)
+ *     IpIpsProviderSendIcmpError @ 0x1C01959D0 (IpIpsProviderSendIcmpError.c)
+ *     IppInjectIpsPackets @ 0x1C01965BC (IppInjectIpsPackets.c)
+ *     IppIpsFindNextHopWithRestrictions @ 0x1C0196ED8 (IppIpsFindNextHopWithRestrictions.c)
+ *     IppCleanupMfe @ 0x1C019A8F8 (IppCleanupMfe.c)
+ *     IppCommitSetAllMfeParameters @ 0x1C019A9BC (IppCommitSetAllMfeParameters.c)
+ *     IppCreateClonePacketForForwarding @ 0x1C019AE3C (IppCreateClonePacketForForwarding.c)
+ *     IppCreateCopyPacketForForwarding @ 0x1C019AEDC (IppCreateCopyPacketForForwarding.c)
+ *     Ipv4pHandleTimestampRequest @ 0x1C01AEEDC (Ipv4pHandleTimestampRequest.c)
+ *     Icmpv4HandleRouterAdvertisement @ 0x1C01AF98C (Icmpv4HandleRouterAdvertisement.c)
+ *     Icmpv4HandleRouterSolicitation @ 0x1C01AFD2C (Icmpv4HandleRouterSolicitation.c)
+ *     Ipv4pHandleRedirect @ 0x1C01B08B0 (Ipv4pHandleRedirect.c)
+ *     Ipv4pReceiveRoutingHeader @ 0x1C01B1830 (Ipv4pReceiveRoutingHeader.c)
+ *     Ipv6pHandleRedirect @ 0x1C01B4BF8 (Ipv6pHandleRedirect.c)
+ *     Ipv6pHandleRouterSolicitation @ 0x1C01B4F74 (Ipv6pHandleRouterSolicitation.c)
+ * Callees:
+ *     IppCleanupNeighbor @ 0x1C008BF08 (IppCleanupNeighbor.c)
+ */
+
+__int64 __fastcall IppDereferenceNeighbor(__int64 a1)
+{
+  __int64 result; // rax
+
+  if ( *(_DWORD *)(a1 + 4) == 2 && (*(_BYTE *)(a1 + 69) & 9) == 8 )
+  {
+    _InterlockedIncrement((volatile signed __int32 *)(*(_QWORD *)(a1 + 8) + 316LL));
+    _InterlockedIncrement((volatile signed __int32 *)(*(_QWORD *)(*(_QWORD *)(a1 + 8) + 344LL) + 56LL));
+  }
+  if ( *(int *)(a1 + 4) <= 0 )
+    KeBugCheck(0x1Cu);
+  result = (unsigned int)_InterlockedExchangeAdd((volatile signed __int32 *)(a1 + 4), 0xFFFFFFFF);
+  if ( (_DWORD)result == 1 )
+    return IppCleanupNeighbor(a1);
+  return result;
+}

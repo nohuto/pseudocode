@@ -1,0 +1,61 @@
+/*
+ * XREFs of ?IsConjunctiveWordPrefixCondition@@YA_NPEAUICondition@@@Z @ 0x1804F86AC
+ * Callers:
+ *     ?_GetSearchQuery@CControlPanelCategoryModuleInner@@AEAAJXZ @ 0x1800E0C04 (-_GetSearchQuery@CControlPanelCategoryModuleInner@@AEAAJXZ.c)
+ *     ?SetQueryText@CTasksFolder@@UEAAJPEBGPEAUICondition@@@Z @ 0x180350220 (-SetQueryText@CTasksFolder@@UEAAJPEBGPEAUICondition@@@Z.c)
+ *     ?IsDisjunctiveNormalFormWordPrefixCondition@@YA_NPEAUICondition@@@Z @ 0x1804F87E4 (-IsDisjunctiveNormalFormWordPrefixCondition@@YA_NPEAUICondition@@@Z.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ @ 0x1800162FC (-InternalRelease@-$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     __security_check_cookie @ 0x18010DC90 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180122960 (_guard_dispatch_icall_nop.c)
+ *     ?SHNextObjectFromEnumUnknown@@YAJPEAUIEnumUnknown@@AEBU_GUID@@PEAPEAX@Z @ 0x18019C930 (-SHNextObjectFromEnumUnknown@@YAJPEAUIEnumUnknown@@AEBU_GUID@@PEAPEAX@Z.c)
+ *     ?IsWordPrefixLeafCondition@@YA_NPEAUICondition@@@Z @ 0x1804F8CF4 (-IsWordPrefixLeafCondition@@YA_NPEAUICondition@@@Z.c)
+ */
+
+char __fastcall IsConjunctiveWordPrefixCondition(struct ICondition *a1)
+{
+  bool i; // bl
+  int v3; // esi
+  char v4; // di
+  struct ICondition *v6; // [rsp+20h] [rbp-20h] BYREF
+  struct IEnumUnknown *v7; // [rsp+28h] [rbp-18h] BYREF
+  int v8; // [rsp+30h] [rbp-10h] BYREF
+  int v9; // [rsp+34h] [rbp-Ch] BYREF
+
+  i = 0;
+  v3 = ((__int64 (__fastcall *)(struct ICondition *, int *))a1->lpVtbl->GetConditionType)(a1, &v8);
+  if ( v3 < 0 )
+    return 0;
+  v4 = 1;
+  if ( v8 == 3 )
+  {
+    i = IsWordPrefixLeafCondition(a1);
+  }
+  else if ( !v8 )
+  {
+    v7 = 0LL;
+    Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v7);
+    v3 = ((__int64 (__fastcall *)(struct ICondition *, GUID *, struct IEnumUnknown **))a1->lpVtbl->GetSubConditions)(
+           a1,
+           &GUID_00000100_0000_0000_c000_000000000046,
+           &v7);
+    if ( v3 >= 0 )
+    {
+      v6 = 0LL;
+      for ( i = 1; i; i = v9 == 3 && IsWordPrefixLeafCondition(v6) )
+      {
+        Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v6);
+        if ( (int)SHNextObjectFromEnumUnknown(v7, &GUID_0fc988d4_c935_4b97_a973_46282ea175c8, (void **)&v6) < 0 )
+          break;
+        v3 = ((__int64 (__fastcall *)(struct ICondition *, int *))v6->lpVtbl->GetConditionType)(v6, &v9);
+        if ( v3 < 0 )
+          break;
+      }
+      Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v6);
+    }
+    Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v7);
+  }
+  if ( v3 < 0 || !i )
+    return 0;
+  return v4;
+}

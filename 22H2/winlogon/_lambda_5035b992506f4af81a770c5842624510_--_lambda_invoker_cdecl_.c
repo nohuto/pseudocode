@@ -1,0 +1,29 @@
+/*
+ * XREFs of _lambda_5035b992506f4af81a770c5842624510_::_lambda_invoker_cdecl_ @ 0x1400637A0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?wil_details_WriteSRUMWnfUsageBuffer@@YAJPEAV?$heap_vector@Uwil_details_FeatureUsageSRUM@@@details_abi@wil@@@Z @ 0x140067620 (-wil_details_WriteSRUMWnfUsageBuffer@@YAJPEAV-$heap_vector@Uwil_details_FeatureUsageSRUM@@@detai.c)
+ */
+
+void __fastcall lambda_5035b992506f4af81a770c5842624510_::_lambda_invoker_cdecl_(
+        PTP_CALLBACK_INSTANCE a1,
+        RTL_SRWLOCK *a2,
+        PTP_TIMER a3)
+{
+  RTL_SRWLOCK *v4; // rdi
+
+  if ( LOBYTE(a2->Ptr) )
+  {
+    v4 = a2 + 5;
+    AcquireSRWLockExclusive(a2 + 5);
+    if ( (PVOID)((char *)a2[32].Ptr - (char *)a2[31].Ptr) >= (PVOID)0xC )
+    {
+      wil_details_WriteSRUMWnfUsageBuffer(&a2[31]);
+      a2[32].Ptr = a2[31].Ptr;
+    }
+    LOBYTE(a2[8].Ptr) = 0;
+    if ( v4 )
+      ReleaseSRWLockExclusive(v4);
+  }
+}

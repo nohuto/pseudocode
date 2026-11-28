@@ -1,0 +1,16 @@
+/*
+ * XREFs of __lambda_0cc237de0033270eed86e58b52897475_::operator()_::_1_::dtor$0 @ 0x1802B2102
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$unordered_map@JV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@U?$hash@J@2@U?$equal_to@J@2@V?$allocator@U?$pair@$$CBJV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@std@@@2@@std@@QEAA@XZ @ 0x180055340 (--1-$unordered_map@JV-$basic_string@GU-$char_traits@G@std@@V-$allocator@G@2@@std@@U-$hash@J@2@U-.c)
+ */
+
+void __fastcall _lambda_0cc237de0033270eed86e58b52897475_::operator()_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  if ( (*(_DWORD *)(a2 + 32) & 1) != 0 )
+  {
+    *(_DWORD *)(a2 + 32) &= ~1u;
+    std::unordered_map<long,std::wstring>::~unordered_map<long,std::wstring>(*(_QWORD *)(a2 + 64));
+  }
+}

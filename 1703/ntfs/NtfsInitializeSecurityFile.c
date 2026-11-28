@@ -1,0 +1,27 @@
+/*
+ * XREFs of NtfsInitializeSecurityFile @ 0x1C011F334
+ * Callers:
+ *     NtfsMountVolume @ 0x1C0124090 (NtfsMountVolume.c)
+ * Callees:
+ *     NtfsStatusTraceAndDebugInternal @ 0x1C0029E0C (NtfsStatusTraceAndDebugInternal.c)
+ *     NtfsDeleteFcb @ 0x1C00C2650 (NtfsDeleteFcb.c)
+ *     NtfsCreateFcb @ 0x1C00C3370 (NtfsCreateFcb.c)
+ *     NtfsInitializeSecurity @ 0x1C011FA54 (NtfsInitializeSecurity.c)
+ */
+
+void __fastcall NtfsInitializeSecurityFile(__int64 a1, __int64 a2)
+{
+  _QWORD *Fcb; // rsi
+  __int64 v5; // [rsp+60h] [rbp+18h] BYREF
+  PVOID v6; // [rsp+68h] [rbp+20h] BYREF
+
+  v5 = 0x9000000000009LL;
+  Fcb = (_QWORD *)NtfsCreateFcb(a1, a2, *(volatile signed __int32 **)(a2 + 6368), 0x9000000000009LL, 66, 0LL);
+  v6 = Fcb;
+  NtfsInitializeSecurity(a1);
+  if ( (_QWORD *)Fcb[7] == Fcb + 7 )
+  {
+    ExAcquireResourceExclusiveLite((PERESOURCE)(a2 + 624), 1u);
+    NtfsDeleteFcb(a1, &v6, (__int64)&v5);
+  }
+}

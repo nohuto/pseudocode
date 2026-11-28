@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?IsWizardUp@CCDBurn@@UEAAJXZ @ 0x1801AB390
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0CCDBurn@@AEAA@XZ @ 0x180047874 (--0CCDBurn@@AEAA@XZ.c)
+ *     ?Release@CCDBurn@@UEAAKXZ @ 0x180047940 (-Release@CCDBurn@@UEAAKXZ.c)
+ *     ?_EnterExclusiveBurning@CCDBurn@@AEAAHXZ @ 0x180047AC4 (-_EnterExclusiveBurning@CCDBurn@@AEAAHXZ.c)
+ *     ?HAllocAndZero@DirectUI@@YAPEAX_K@Z @ 0x180059270 (-HAllocAndZero@DirectUI@@YAPEAX_K@Z.c)
+ */
+
+__int64 __fastcall CCDBurn::IsWizardUp(CCDBurn *this)
+{
+  CCDBurn *v1; // rax
+  unsigned int v2; // ebx
+  HANDLE *v3; // rdi
+
+  v1 = (CCDBurn *)DirectUI::HAllocAndZero((DirectUI *)0x420);
+  v2 = 0;
+  if ( v1 )
+    v3 = (HANDLE *)CCDBurn::CCDBurn(v1);
+  else
+    v3 = 0LL;
+  if ( v3 )
+  {
+    if ( !CCDBurn::s_hwndWiz && (unsigned int)CCDBurn::_EnterExclusiveBurning((CCDBurn *)v3) )
+    {
+      ReleaseMutex(v3[130]);
+      v2 = 1;
+    }
+    CCDBurn::Release((CCDBurn *)v3);
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return v2;
+}

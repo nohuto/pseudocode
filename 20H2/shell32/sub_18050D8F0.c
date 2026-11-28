@@ -1,0 +1,26 @@
+/*
+ * XREFs of sub_18050D8F0 @ 0x18050D8F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x18012D900 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall sub_18050D8F0(__int64 a1, VARIANTARG *a2)
+{
+  unsigned int v4; // esi
+  HWND Focus; // rbp
+  HWND v6; // rbx
+
+  VariantInit(a2);
+  v4 = 1;
+  Focus = GetFocus();
+  v6 = (HWND)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a1 + 232LL))(a1);
+  if ( IsWindow(v6) && (Focus == v6 || IsChild(v6, Focus)) )
+  {
+    a2->lVal = 0;
+    a2->vt = 3;
+    return 0;
+  }
+  return v4;
+}

@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??0CMakeAvailableOnlineVerb@@QEAA@XZ @ 0x180359F64
+ * Callers:
+ *     ??$MakeAndInitialize@VCMakeAvailableOnlineVerb@@UIUnknown@@$$V@Details@WRL@Microsoft@@YAJPEAPEAUIUnknown@@@Z @ 0x180359770 (--$MakeAndInitialize@VCMakeAvailableOnlineVerb@@UIUnknown@@$$V@Details@WRL@Microsoft@@YAJPEAPEAU.c)
+ * Callees:
+ *     ??0?$RuntimeClass@U?$RuntimeClassFlags@$01@WRL@Microsoft@@VCAvailabilityVerbBase@@@WRL@Microsoft@@QEAA@XZ @ 0x180359C58 (--0-$RuntimeClass@U-$RuntimeClassFlags@$01@WRL@Microsoft@@VCAvailabilityVerbBase@@@WRL@Microsoft.c)
+ */
+
+CMakeAvailableOnlineVerb *__fastcall CMakeAvailableOnlineVerb::CMakeAvailableOnlineVerb(CMakeAvailableOnlineVerb *this)
+{
+  Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CAvailabilityVerbBase>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CAvailabilityVerbBase>((__int64)this);
+  *((_BYTE *)this + 152) = 0;
+  *(_QWORD *)this = &CMakeAvailableOnlineVerb::`vftable';
+  *((_QWORD *)this + 2) = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CAvailabilityVerbBase>::`vftable'{for `IExecuteCommand'};
+  *((_QWORD *)this + 3) = &CMakeAvailableOfflineVerb::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IObjectWithAssociationElement,IObjectWithSelection,CWRLObjectWithSite>'};
+  *((_QWORD *)this + 4) = &CMakeAvailableOnlineVerb::`vftable'{for `IObjectWithSelection'};
+  *((_QWORD *)this + 5) = &CMakeAvailableOfflineVerb::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CWRLObjectWithSite>>'};
+  return this;
+}

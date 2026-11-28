@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?ReportFailure_GetLastError@details@wil@@YAKPEAXIPEBD110W4FailureType@2@@Z @ 0x1800C2020
+ * Callers:
+ *     ?_FailFast_GetLastError@in1diag3@details@wil@@YAXPEAXIPEBD@Z @ 0x1800C2298 (-_FailFast_GetLastError@in1diag3@details@wil@@YAXPEAXIPEBD@Z.c)
+ * Callees:
+ *     ?ReportFailure@details@wil@@YAXPEAXIPEBD110W4FailureType@2@JPEBGW4ReportFailureOptions@12@@Z @ 0x18000BBEC (-ReportFailure@details@wil@@YAXPEAXIPEBD110W4FailureType@2@JPEBGW4ReportFailureOptions@12@@Z.c)
+ *     ?GetLastErrorFail@details@wil@@YAKPEAXIPEBD110@Z @ 0x1800C1D48 (-GetLastErrorFail@details@wil@@YAKPEAXIPEBD110@Z.c)
+ */
+
+__int64 __fastcall wil::details::ReportFailure_GetLastError(
+        wil::details *a1,
+        void *a2,
+        __int64 a3,
+        const char *a4,
+        __int64 a5,
+        __int64 a6)
+{
+  unsigned int v6; // edi
+  DWORD LastErrorFail; // ebx
+
+  v6 = (unsigned int)a2;
+  LastErrorFail = wil::details::GetLastErrorFail(
+                    a1,
+                    a2,
+                    (__int64)"internal\\sdk\\inc\\wil\\opensource\\wil\\resource.h",
+                    a4);
+  wil::details::ReportFailure(
+    (__int64)a1,
+    v6,
+    (__int64)"internal\\sdk\\inc\\wil\\opensource\\wil\\resource.h",
+    0LL,
+    0LL,
+    a6,
+    3);
+  return LastErrorFail;
+}

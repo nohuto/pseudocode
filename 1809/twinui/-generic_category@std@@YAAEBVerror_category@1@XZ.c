@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?generic_category@std@@YAAEBVerror_category@1@XZ @ 0x1801289D4
+ * Callers:
+ *     ?_Throw_Cpp_error@std@@YAXH@Z @ 0x18009E330 (-_Throw_Cpp_error@std@@YAXH@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+void ***std::generic_category(void)
+{
+  return &std::_Error_objects<int>::_Generic_object;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CPackageInstallStateStore::_WriteInstallationState_::_1_::dtor$2 @ 0x180600ACB
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+int __fastcall CPackageInstallStateStore::_WriteInstallationState_::_1_::dtor_2(__int64 a1, __int64 a2)
+{
+  return CAutoHandle<HKEY__ *>::~CAutoHandle<HKEY__ *>((HKEY *)(a2 + 128));
+}

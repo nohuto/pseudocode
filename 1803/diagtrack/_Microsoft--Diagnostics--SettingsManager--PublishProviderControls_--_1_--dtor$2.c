@@ -1,0 +1,12 @@
+/*
+ * XREFs of _Microsoft::Diagnostics::SettingsManager::PublishProviderControls_::_1_::dtor$2 @ 0x18009B072
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Microsoft::Diagnostics::SettingsManager::PublishProviderControls_::_1_::dtor_2(__int64 a1, __int64 a2)
+{
+  std::wstring::~wstring((unsigned __int64 *)(a2 + 176));
+}

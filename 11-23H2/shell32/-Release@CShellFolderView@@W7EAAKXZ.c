@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?Release@CShellFolderView@@W7EAAKXZ @ 0x1801818C0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CShellFolderView::Release(__int64 a1)
+{
+  return CShellFolderView::Release((CShellFolderView *)(a1 - 8));
+}

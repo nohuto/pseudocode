@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?ConvertSidToString@SidHelper@Common@@SAJQEAXPEAVStringBuffer@2@@Z @ 0x180258734
+ * Callers:
+ *     ?Initialize@ThemeAppModelWrapper@@QEAAJPEAUIThemeExtensionCallback@@@Z @ 0x180255B84 (-Initialize@ThemeAppModelWrapper@@QEAAJPEAUIThemeExtensionCallback@@@Z.c)
+ * Callees:
+ *     ?Return_NtStatus@in1diag3@details@wil@@YAJPEAXIPEBDJ@Z @ 0x1800F3CBC (-Return_NtStatus@in1diag3@details@wil@@YAJPEAXIPEBDJ@Z.c)
+ *     ?SetValue@StringBuffer@Common@@QEAAJPEBGK@Z @ 0x180259528 (-SetValue@StringBuffer@Common@@QEAAJPEBGK@Z.c)
+ */
+
+__int64 __fastcall Common::SidHelper::ConvertSidToString(PSID Sid, struct Common::StringBuffer *a2)
+{
+  NTSTATUS v3; // eax
+  unsigned int v5; // ebx
+  _UNICODE_STRING UnicodeString; // [rsp+20h] [rbp-18h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+
+  if ( !Sid || !a2 )
+    return 2147942487LL;
+  v3 = RtlConvertSidToUnicodeString(&UnicodeString, Sid, 1u);
+  if ( v3 < 0 )
+    return wil::details::in1diag3::Return_NtStatus(
+             retaddr,
+             (void *)0x1E,
+             (int)"onecore\\base\\appmodel\\common\\sidhelper.cpp",
+             (const char *)(unsigned int)v3);
+  v5 = Common::StringBuffer::SetValue(a2, (const unsigned __int16 *)UnicodeString.Buffer, UnicodeString.Length >> 1);
+  RtlFreeUnicodeString(&UnicodeString);
+  return v5;
+}

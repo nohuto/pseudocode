@@ -1,0 +1,140 @@
+/*
+ * XREFs of PciProcessNewRootBus @ 0x1C00371A4
+ * Callers:
+ *     PciAddDevice @ 0x1C0038CB0 (PciAddDevice.c)
+ * Callees:
+ *     PciHibernateInfoReset @ 0x1C0001920 (PciHibernateInfoReset.c)
+ *     __security_check_cookie @ 0x1C000D660 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1C000E4D0 (_guard_dispatch_icall_nop.c)
+ *     memset @ 0x1C000E840 (memset.c)
+ *     _TlgCreateSz @ 0x1C0013E98 (_TlgCreateSz.c)
+ *     _TlgKeywordOn @ 0x1C0013ED0 (_TlgKeywordOn.c)
+ *     _TlgWrite @ 0x1C0013F04 (_TlgWrite.c)
+ *     ExpressProcessNewRootComplex @ 0x1C0037450 (ExpressProcessNewRootComplex.c)
+ *     PciQueryRootBusInterface @ 0x1C00384A0 (PciQueryRootBusInterface.c)
+ */
+
+__int64 __fastcall PciProcessNewRootBus(__int64 a1)
+{
+  char *PoolWithTag; // rax
+  char *StartContext; // rdi
+  NTSTATUS RootBusInterface; // ebx
+  int v5; // ecx
+  int v6; // ecx
+  ULONGLONG v7; // rdx
+  const struct _TlgProvider_t *v8; // rcx
+  struct _KEVENT *v9; // rbx
+  __int64 v10; // r14
+  TraceLoggingHProvider v12; // rcx
+  LPCGUID v13; // r8
+  LPCGUID v14; // r9
+  TraceLoggingHProvider v15; // rcx
+  LPCGUID v16; // r8
+  LPCGUID v17; // r9
+  HANDLE ThreadHandle; // [rsp+40h] [rbp-69h] BYREF
+  PVOID Object; // [rsp+48h] [rbp-61h] BYREF
+  _OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+50h] [rbp-59h] BYREF
+  EVENT_DATA_DESCRIPTOR pData; // [rsp+80h] [rbp-29h] BYREF
+  _EVENT_DATA_DESCRIPTOR pDesc; // [rsp+A0h] [rbp-9h] BYREF
+  EVENT_DATA_DESCRIPTOR v23; // [rsp+B0h] [rbp+7h] BYREF
+  _EVENT_DATA_DESCRIPTOR v24; // [rsp+D0h] [rbp+27h] BYREF
+
+  memset(&ObjectAttributes, 0, sizeof(ObjectAttributes));
+  PoolWithTag = (char *)ExAllocatePoolWithTag(NonPagedPoolNx, 0x638uLL, 0x42696350u);
+  StartContext = PoolWithTag;
+  if ( !PoolWithTag )
+    return (unsigned int)-1073741670;
+  memset(PoolWithTag, 0, 0x638uLL);
+  *((_QWORD *)StartContext + 2) = a1;
+  *(_QWORD *)(a1 + 136) = StartContext;
+  *((_QWORD *)StartContext + 139) = StartContext + 1104;
+  *((_QWORD *)StartContext + 138) = StartContext + 1104;
+  *((_QWORD *)StartContext + 141) = StartContext + 1120;
+  *((_QWORD *)StartContext + 140) = StartContext + 1120;
+  *((_QWORD *)StartContext + 143) = StartContext + 1136;
+  *((_QWORD *)StartContext + 142) = StartContext + 1136;
+  *((_QWORD *)StartContext + 145) = StartContext + 1152;
+  *((_QWORD *)StartContext + 144) = StartContext + 1152;
+  *((_QWORD *)StartContext + 147) = StartContext + 1168;
+  *((_QWORD *)StartContext + 146) = StartContext + 1168;
+  *((_QWORD *)StartContext + 149) = StartContext + 1184;
+  *((_QWORD *)StartContext + 148) = StartContext + 1184;
+  *((_QWORD *)StartContext + 151) = StartContext + 1200;
+  *((_QWORD *)StartContext + 150) = StartContext + 1200;
+  *((_QWORD *)StartContext + 153) = StartContext + 1216;
+  *((_QWORD *)StartContext + 152) = StartContext + 1216;
+  *((_QWORD *)StartContext + 155) = StartContext + 1232;
+  *((_QWORD *)StartContext + 154) = StartContext + 1232;
+  KeInitializeSpinLock((PKSPIN_LOCK)StartContext + 188);
+  RtlInitializeBitMap((PRTL_BITMAP)(StartContext + 1512), (PULONG)StartContext + 382, 0x100u);
+  PciHibernateInfoReset((__int64)(StartContext + 1504));
+  RootBusInterface = PciQueryRootBusInterface(StartContext);
+  if ( RootBusInterface < 0 )
+    goto LABEL_21;
+  (*(void (__fastcall **)(_QWORD, char *))(*((_QWORD *)StartContext + 4) + 64LL))(
+    *(_QWORD *)(*((_QWORD *)StartContext + 4) + 8LL),
+    StartContext + 40);
+  v5 = *((_DWORD *)StartContext + 10);
+  *(_DWORD *)(a1 + 288) = v5;
+  v6 = v5 - 2;
+  if ( !v6 )
+  {
+LABEL_8:
+    _InterlockedOr64((volatile signed __int64 *)(a1 + 728), 0x10uLL);
+    goto LABEL_9;
+  }
+  if ( v6 == 1 )
+  {
+    RootBusInterface = ExpressProcessNewRootComplex(a1);
+    if ( RootBusInterface >= 0 )
+    {
+      if ( (*((_DWORD *)StartContext + 18) & 0x10) != 0 || (PciSystemWideHackFlags & 0x80u) != 0 )
+      {
+        if ( (unsigned int)dword_1C002D0D8 > 5 && TlgKeywordOn(v8, v7) )
+        {
+          TlgCreateSz(&v24, "Native");
+          TlgWrite(v15, &unk_1C002632B, v16, v17, 3u, &v23);
+        }
+      }
+      else if ( (unsigned int)dword_1C002D0D8 > 5 && TlgKeywordOn(v8, v7) )
+      {
+        TlgCreateSz(&pDesc, "BIOS Controlled");
+        TlgWrite(v12, &unk_1C00262F9, v13, v14, 3u, &pData);
+      }
+      goto LABEL_8;
+    }
+LABEL_21:
+    ExFreePoolWithTag(StartContext, 0x42696350u);
+    *(_QWORD *)(a1 + 136) = 0LL;
+    return (unsigned int)RootBusInterface;
+  }
+LABEL_9:
+  v9 = (struct _KEVENT *)(StartContext + 1264);
+  v10 = 10LL;
+  do
+  {
+    KeInitializeEvent(v9++, SynchronizationEvent, 0);
+    --v10;
+  }
+  while ( v10 );
+  KeInitializeSpinLock((PKSPIN_LOCK)StartContext + 157);
+  ObjectAttributes.RootDirectory = 0LL;
+  ObjectAttributes.ObjectName = 0LL;
+  ObjectAttributes.Length = 48;
+  ObjectAttributes.Attributes = 512;
+  *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+  RootBusInterface = PsCreateSystemThread(
+                       &ThreadHandle,
+                       0,
+                       &ObjectAttributes,
+                       0LL,
+                       0LL,
+                       (PKSTART_ROUTINE)RootPmeEventDispatcher,
+                       StartContext);
+  if ( RootBusInterface < 0 )
+    goto LABEL_21;
+  RootBusInterface = ObReferenceObjectByHandle(ThreadHandle, 0x1FFFFFu, 0LL, 0, &Object, 0LL);
+  *((_QWORD *)StartContext + 156) = Object;
+  ZwClose(ThreadHandle);
+  return (unsigned int)RootBusInterface;
+}

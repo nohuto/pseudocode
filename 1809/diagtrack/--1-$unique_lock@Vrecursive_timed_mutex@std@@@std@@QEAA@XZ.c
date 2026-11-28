@@ -1,0 +1,50 @@
+/*
+ * XREFs of ??1?$unique_lock@Vrecursive_timed_mutex@std@@@std@@QEAA@XZ @ 0x1800DC090
+ * Callers:
+ *     _lambda_47c6002160a28cddba64730bc649571f_::operator() @ 0x18001F65C (_lambda_47c6002160a28cddba64730bc649571f_--operator().c)
+ *     __lambda_47c6002160a28cddba64730bc649571f_::operator()_::_1_::dtor$0 @ 0x18001F981 (__lambda_47c6002160a28cddba64730bc649571f_--operator()_--_1_--dtor$0.c)
+ *     _lambda_8772d45d7143f0a543e377fb36855f74_::operator() @ 0x18001FB10 (_lambda_8772d45d7143f0a543e377fb36855f74_--operator().c)
+ *     __lambda_8772d45d7143f0a543e377fb36855f74_::operator()_::_1_::dtor$0 @ 0x18001FE8A (__lambda_8772d45d7143f0a543e377fb36855f74_--operator()_--_1_--dtor$0.c)
+ *     _lambda_d43405dbe35828c091c12eec6588d8e9_::operator() @ 0x18001FF6C (_lambda_d43405dbe35828c091c12eec6588d8e9_--operator().c)
+ *     __lambda_d43405dbe35828c091c12eec6588d8e9_::operator()_::_1_::dtor$0 @ 0x18002018E (__lambda_d43405dbe35828c091c12eec6588d8e9_--operator()_--_1_--dtor$0.c)
+ *     _Microsoft::Diagnostics::UtcApiManager::ChangeEtmPauseState_::_1_::dtor$0 @ 0x1800DCECC (_Microsoft--Diagnostics--UtcApiManager--ChangeEtmPauseState_--_1_--dtor$0.c)
+ *     ?ClearTimerConfiguration@UtcApiManager@Diagnostics@Microsoft@@QEAAJPEB_W@Z @ 0x1800DD1E0 (-ClearTimerConfiguration@UtcApiManager@Diagnostics@Microsoft@@QEAAJPEB_W@Z.c)
+ *     _Microsoft::Diagnostics::UtcApiManager::ClearTimerConfiguration_::_1_::dtor$0 @ 0x1800DD39E (_Microsoft--Diagnostics--UtcApiManager--ClearTimerConfiguration_--_1_--dtor$0.c)
+ *     _Microsoft::Diagnostics::UtcApiManager::DownloadLatestSettings_::_1_::dtor$0 @ 0x1800DD57C (_Microsoft--Diagnostics--UtcApiManager--DownloadLatestSettings_--_1_--dtor$0.c)
+ *     _Microsoft::Diagnostics::UtcApiManager::DownloadLatestSettingsForNamespace_::_1_::dtor$0 @ 0x1800DD662 (_Microsoft--Diagnostics--UtcApiManager--DownloadLatestSettingsForNamespace_--_1_--dtor$0.c)
+ *     _Microsoft::Diagnostics::UtcApiManager::DownloadLatestSettingsForNamespaceAsync_::_1_::dtor$0 @ 0x1800DD749 (_Microsoft--Diagnostics--UtcApiManager--DownloadLatestSettingsForNamespaceAsync_--_1_--dtor$0.c)
+ *     ?EscalateScenarioImpl@UtcApiManager@Diagnostics@Microsoft@@AEAAJUtagDIAGTRACK_SCENARIO_INFORMATION@@W4__MIDL_UtcApiStructures_0001@@PEB_WHHW4__MIDL_UtcApiStructures_0004@@KPEAPEB_W4AEBV?$function@$$A6AXJ@Z@std@@PEAK@Z @ 0x1800DE19C (-EscalateScenarioImpl@UtcApiManager@Diagnostics@Microsoft@@AEAAJUtagDIAGTRACK_SCENARIO_INFORMATI.c)
+ *     _Microsoft::Diagnostics::UtcApiManager::EscalateScenarioImpl_::_1_::dtor$4 @ 0x1800E033A (_Microsoft--Diagnostics--UtcApiManager--EscalateScenarioImpl_--_1_--dtor$4.c)
+ *     _Microsoft::Diagnostics::UtcApiManager::ForceUpload_::_1_::dtor$1 @ 0x1800E2749 (_Microsoft--Diagnostics--UtcApiManager--ForceUpload_--_1_--dtor$1.c)
+ *     ?GetActiveScenarioList@UtcApiManager@Diagnostics@Microsoft@@QEBAJPEAPEAUtagDIAGTRACK_SCENARIO_INFORMATION@@PEAK@Z @ 0x1800E27AC (-GetActiveScenarioList@UtcApiManager@Diagnostics@Microsoft@@QEBAJPEAPEAUtagDIAGTRACK_SCENARIO_IN.c)
+ *     _Microsoft::Diagnostics::UtcApiManager::GetActiveScenarioList_::_1_::dtor$1 @ 0x1800E2A76 (_Microsoft--Diagnostics--UtcApiManager--GetActiveScenarioList_--_1_--dtor$1.c)
+ *     _Microsoft::Diagnostics::UtcApiManager::GetActiveTraceInfo_::_1_::dtor$1 @ 0x1800E2DF9 (_Microsoft--Diagnostics--UtcApiManager--GetActiveTraceInfo_--_1_--dtor$1.c)
+ *     _Microsoft::Diagnostics::UtcApiManager::GetActiveTraceRuntime_::_1_::dtor$1 @ 0x1800E3132 (_Microsoft--Diagnostics--UtcApiManager--GetActiveTraceRuntime_--_1_--dtor$1.c)
+ *     ?GetCustomTraceList@UtcApiManager@Diagnostics@Microsoft@@QEAAJPEAPEAPEA_WPEAK@Z @ 0x1800E317C (-GetCustomTraceList@UtcApiManager@Diagnostics@Microsoft@@QEAAJPEAPEAPEA_WPEAK@Z.c)
+ *     _Microsoft::Diagnostics::UtcApiManager::GetCustomTraceList_::_1_::dtor$0 @ 0x1800E3699 (_Microsoft--Diagnostics--UtcApiManager--GetCustomTraceList_--_1_--dtor$0.c)
+ *     ?GetKnownTraceList@UtcApiManager@Diagnostics@Microsoft@@QEBAJW4__MIDL_UtcApiStructures_0002@@PEAPEAUtagDIAGTRACK_TRACE_INFORMATION@@PEAK@Z @ 0x1800E36E8 (-GetKnownTraceList@UtcApiManager@Diagnostics@Microsoft@@QEBAJW4__MIDL_UtcApiStructures_0002@@PEA.c)
+ *     _Microsoft::Diagnostics::UtcApiManager::GetKnownTraceList_::_1_::dtor$1 @ 0x1800E3A77 (_Microsoft--Diagnostics--UtcApiManager--GetKnownTraceList_--_1_--dtor$1.c)
+ *     ?GetNextScheduledFireTime@UtcApiManager@Diagnostics@Microsoft@@QEAAJPEB_WPEAHPEAU_FILETIME@@@Z @ 0x1800E3AC0 (-GetNextScheduledFireTime@UtcApiManager@Diagnostics@Microsoft@@QEAAJPEB_WPEAHPEAU_FILETIME@@@Z.c)
+ *     _Microsoft::Diagnostics::UtcApiManager::GetNextScheduledFireTime_::_1_::dtor$0 @ 0x1800E3C29 (_Microsoft--Diagnostics--UtcApiManager--GetNextScheduledFireTime_--_1_--dtor$0.c)
+ *     ?GetTimerConfiguration@UtcApiManager@Diagnostics@Microsoft@@QEAAJPEB_WPEAUtagUTC_TIMER_CONFIGURATION@@PEAH@Z @ 0x1800E3E9C (-GetTimerConfiguration@UtcApiManager@Diagnostics@Microsoft@@QEAAJPEB_WPEAUtagUTC_TIMER_CONFIGURA.c)
+ *     _Microsoft::Diagnostics::UtcApiManager::GetTimerConfiguration_::_1_::dtor$0 @ 0x1800E409A (_Microsoft--Diagnostics--UtcApiManager--GetTimerConfiguration_--_1_--dtor$0.c)
+ *     _Microsoft::Diagnostics::UtcApiManager::IsEscalationRunning_::_1_::dtor$1 @ 0x1800E46D4 (_Microsoft--Diagnostics--UtcApiManager--IsEscalationRunning_--_1_--dtor$1.c)
+ *     ?IsScenarioActive@UtcApiManager@Diagnostics@Microsoft@@QEAAJUtagDIAGTRACK_SCENARIO_INFORMATION@@PEAH@Z @ 0x1800E4E44 (-IsScenarioActive@UtcApiManager@Diagnostics@Microsoft@@QEAAJUtagDIAGTRACK_SCENARIO_INFORMATION@@.c)
+ *     _Microsoft::Diagnostics::UtcApiManager::IsScenarioActive_::_1_::dtor$1 @ 0x1800E50F7 (_Microsoft--Diagnostics--UtcApiManager--IsScenarioActive_--_1_--dtor$1.c)
+ *     _Microsoft::Diagnostics::UtcApiManager::IsTraceRunning_::_1_::dtor$1 @ 0x1800E53C2 (_Microsoft--Diagnostics--UtcApiManager--IsTraceRunning_--_1_--dtor$1.c)
+ *     ?StartCustomTrace@UtcApiManager@Diagnostics@Microsoft@@QEBAJPEB_W_K@Z @ 0x1800E806C (-StartCustomTrace@UtcApiManager@Diagnostics@Microsoft@@QEBAJPEB_W_K@Z.c)
+ *     _Microsoft::Diagnostics::UtcApiManager::StartCustomTrace_::_1_::dtor$0 @ 0x1800E8C0B (_Microsoft--Diagnostics--UtcApiManager--StartCustomTrace_--_1_--dtor$0.c)
+ *     ?TenantForceUpload@UtcApiManager@Diagnostics@Microsoft@@QEAAJPEB_WEHH@Z @ 0x1800E94A8 (-TenantForceUpload@UtcApiManager@Diagnostics@Microsoft@@QEAAJPEB_WEHH@Z.c)
+ *     _Microsoft::Diagnostics::UtcApiManager::TenantForceUpload_::_1_::dtor$1 @ 0x1800E98DE (_Microsoft--Diagnostics--UtcApiManager--TenantForceUpload_--_1_--dtor$1.c)
+ *     _Microsoft::Diagnostics::UtcApiManager::TenantForceUpload_::_1_::dtor$2 @ 0x1800E98EA (_Microsoft--Diagnostics--UtcApiManager--TenantForceUpload_--_1_--dtor$2.c)
+ *     ?UpdateTimerConfiguration@UtcApiManager@Diagnostics@Microsoft@@QEAAJPEB_WUtagUTC_TIMER_CONFIGURATION@@@Z @ 0x1800E9B0C (-UpdateTimerConfiguration@UtcApiManager@Diagnostics@Microsoft@@QEAAJPEB_WUtagUTC_TIMER_CONFIGURA.c)
+ *     _Microsoft::Diagnostics::UtcApiManager::UpdateTimerConfiguration_::_1_::dtor$0 @ 0x1800E9CFB (_Microsoft--Diagnostics--UtcApiManager--UpdateTimerConfiguration_--_1_--dtor$0.c)
+ * Callees:
+ *     ?unlock@recursive_timed_mutex@std@@QEAAXXZ @ 0x1800EA5F0 (-unlock@recursive_timed_mutex@std@@QEAAXXZ.c)
+ */
+
+void __fastcall std::unique_lock<std::recursive_timed_mutex>::~unique_lock<std::recursive_timed_mutex>(__int64 a1)
+{
+  if ( *(_BYTE *)(a1 + 8) )
+    std::recursive_timed_mutex::unlock(*(_Mtx_t *)a1);
+}

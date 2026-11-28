@@ -1,0 +1,30 @@
+/*
+ * XREFs of sub_18046CE80 @ 0x18046CE80
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall sub_18046CE80(__int64 a1, unsigned int a2, int a3)
+{
+  DirectUI::Element *v6; // rcx
+  _BYTE v8[8]; // [rsp+20h] [rbp-38h] BYREF
+  void *v9; // [rsp+28h] [rbp-30h]
+  int v10; // [rsp+40h] [rbp-18h]
+
+  if ( a2 != *(_DWORD *)(a1 + 184) || a3 != *(_DWORD *)(a1 + 188) )
+  {
+    v6 = *(DirectUI::Element **)(a1 + 56);
+    if ( v6 && a3 != *(_DWORD *)(a1 + 188) )
+    {
+      v9 = off_18075DEE0;
+      v10 = a3;
+      DirectUI::Element::BroadcastEvent(v6, (struct DirectUI::Event *)v8);
+    }
+    *(_DWORD *)(a1 + 184) = a2;
+    *(_DWORD *)(a1 + 188) = a3;
+    DirectUI::Element::SetBackgroundColor(*(DirectUI::Element **)(a1 + 56), a2);
+  }
+  return 0LL;
+}

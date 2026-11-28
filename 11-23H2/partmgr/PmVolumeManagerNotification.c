@@ -1,10 +1,10 @@
 /*
- * XREFs of PmVolumeManagerNotification @ 0x1C0023170
+ * XREFs of PmVolumeManagerNotification @ 0x1C0024620
  * Callers:
  *     <none>
  * Callees:
- *     ?PmVolumeManagerArrival@@YAJPEAU_CONTROL_EXTENSION@@PEAU_UNICODE_STRING@@@Z @ 0x1C000AEE4 (-PmVolumeManagerArrival@@YAJPEAU_CONTROL_EXTENSION@@PEAU_UNICODE_STRING@@@Z.c)
- *     PmVolumeManagerRemoval @ 0x1C0028050 (PmVolumeManagerRemoval.c)
+ *     ?PmVolumeManagerArrival@@YAJPEAU_CONTROL_EXTENSION@@PEAU_UNICODE_STRING@@@Z @ 0x1C000AF54 (-PmVolumeManagerArrival@@YAJPEAU_CONTROL_EXTENSION@@PEAU_UNICODE_STRING@@@Z.c)
+ *     PmVolumeManagerRemoval @ 0x1C00295B0 (PmVolumeManagerRemoval.c)
  */
 
 __int64 __fastcall PmVolumeManagerNotification(char *NotificationStructure, char *Context)

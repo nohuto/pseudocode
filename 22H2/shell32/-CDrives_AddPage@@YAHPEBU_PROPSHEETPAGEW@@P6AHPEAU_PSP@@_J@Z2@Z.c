@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?CDrives_AddPage@@YAHPEBU_PROPSHEETPAGEW@@P6AHPEAU_PSP@@_J@Z2@Z @ 0x1802D23AC
+ * Callers:
+ *     ?CDrives_AddPagesHelper@@YAJPEAUDRIVEPROPSHEETPAGE@@HP6AHPEAU_PSP@@_J@Z2@Z @ 0x1802D2618 (-CDrives_AddPagesHelper@@YAJPEAUDRIVEPROPSHEETPAGE@@HP6AHPEAU_PSP@@_J@Z2@Z.c)
+ *     CDrives_AddPages @ 0x1802D65D0 (CDrives_AddPages.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x180151490 (_guard_dispatch_icall_nop.c)
+ *     CreatePropertySheetPageW @ 0x18057C0E0 (CreatePropertySheetPageW.c)
+ *     DestroyPropertySheetPage @ 0x18057C25C (DestroyPropertySheetPage.c)
+ */
+
+__int64 __fastcall CDrives_AddPage(
+        const struct _PROPSHEETPAGEW *a1,
+        __int64 (__fastcall *a2)(HPROPSHEETPAGE, __int64),
+        __int64 a3)
+{
+  HPROPSHEETPAGE PropertySheetPageW; // rax
+  struct _PSP *v6; // rdi
+  unsigned int v7; // ebx
+
+  PropertySheetPageW = CreatePropertySheetPageW(a1);
+  v6 = PropertySheetPageW;
+  if ( PropertySheetPageW )
+  {
+    v7 = a2(PropertySheetPageW, a3);
+    if ( !v7 )
+      DestroyPropertySheetPage(v6);
+  }
+  else
+  {
+    return 0;
+  }
+  return v7;
+}

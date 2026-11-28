@@ -1,0 +1,60 @@
+/*
+ * XREFs of ?GetCurrentFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_55063786@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@PEAH@Z @ 0x1803006F8
+ * Callers:
+ *     ?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_55063786@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ @ 0x1802FF828 (-GetCachedFeatureEnabledState@-$FeatureImpl@U__WilFeatureTraits_Feature_55063786@@@details@wil@@.c)
+ * Callees:
+ *     ?WilApi_GetFeatureEnabledState@details@wil@@YA?AW4FEATURE_ENABLED_STATE@@IW4FEATURE_CHANGE_TIME@@PEAH@Z @ 0x18015B408 (-WilApi_GetFeatureEnabledState@details@wil@@YA-AW4FEATURE_ENABLED_STATE@@IW4FEATURE_CHANGE_TIME@.c)
+ */
+
+_QWORD *__fastcall wil::details::FeatureImpl<__WilFeatureTraits_Feature_55063786>::GetCurrentFeatureEnabledState(
+        __int64 a1,
+        _QWORD *a2,
+        __int64 a3,
+        int *a4)
+{
+  unsigned int FeatureEnabledState; // eax
+  unsigned int v6; // r8d
+  unsigned int v7; // r9d
+  int v8; // eax
+  int v9; // ecx
+  int v10; // eax
+  char v11; // dl
+  _QWORD *result; // rax
+
+  FeatureEnabledState = (unsigned int)wil::details::WilApi_GetFeatureEnabledState(
+                                        (wil::details *)0x34834EA,
+                                        3LL,
+                                        a3,
+                                        a4);
+  *a2 = 0LL;
+  v6 = ((FeatureEnabledState & 0x80u) != 0 ? 0x400 : 0) | ((FeatureEnabledState & 0x40) != 0 ? 0x800 : 0) | ((FeatureEnabledState & 3) << 7);
+  v7 = FeatureEnabledState & 0xFFFFFF3F;
+  if ( (FeatureEnabledState & 0xFFFFFF3F) != 0 )
+  {
+    v8 = 0;
+    if ( v7 == 2 )
+      v8 = 64;
+    v6 |= v8;
+  }
+  v9 = 1;
+  if ( (v6 & 0x400) != 0 && v6 >= 0x800 )
+  {
+    v10 = v6 & 0x40;
+  }
+  else
+  {
+    v10 = v6 & 0x40;
+    if ( (v6 & 0x40) == 0 )
+    {
+      v11 = 0;
+      goto LABEL_11;
+    }
+  }
+  v11 = 1;
+LABEL_11:
+  if ( !v10 || !v11 )
+    v9 = 0;
+  result = a2;
+  *(_DWORD *)a2 = v6 | v9;
+  return result;
+}

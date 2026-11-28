@@ -1,0 +1,30 @@
+/*
+ * XREFs of ??0ActivityThreadWatcher@wil@@QEAA@PEAUIFailureCallback@details@1@AEBVStoredCallContextInfo@31@@Z @ 0x180200E3C
+ * Callers:
+ *     _lambda_2d4e0fba6ede7e5b3a9bd832fb2a75ce_::operator() @ 0x180200FB4 (_lambda_2d4e0fba6ede7e5b3a9bd832fb2a75ce_--operator().c)
+ *     ?Execute@CAvailabilityVerbBase@@UEAAJXZ @ 0x1803772C0 (-Execute@CAvailabilityVerbBase@@UEAAJXZ.c)
+ *     ?_LibraryAddLocation@CLibraryAddLocationTask@@QEAAXXZ @ 0x180467A18 (-_LibraryAddLocation@CLibraryAddLocationTask@@QEAAXXZ.c)
+ * Callees:
+ *     ??0ThreadFailureCallbackHolder@details@wil@@QEAA@PEAUIFailureCallback@12@PEAUCallContextInfo@2@_N@Z @ 0x1800A1BB8 (--0ThreadFailureCallbackHolder@details@wil@@QEAA@PEAUIFailureCallback@12@PEAUCallContextInfo@2@_.c)
+ *     ?AssignMessage@StoredCallContextInfo@details@wil@@AEAAXPEBG@Z @ 0x1802014F0 (-AssignMessage@StoredCallContextInfo@details@wil@@AEAAXPEBG@Z.c)
+ */
+
+wil::ActivityThreadWatcher *__fastcall wil::ActivityThreadWatcher::ActivityThreadWatcher(
+        wil::ActivityThreadWatcher *this,
+        struct wil::details::IFailureCallback *a2,
+        const struct wil::details::StoredCallContextInfo *a3)
+{
+  *((_BYTE *)this + 24) = 0;
+  *(_DWORD *)this = *(_DWORD *)a3;
+  *((_QWORD *)this + 1) = *((_QWORD *)a3 + 1);
+  if ( *((_BYTE *)a3 + 24) )
+    wil::details::StoredCallContextInfo::AssignMessage(this, *((const unsigned __int16 **)a3 + 2));
+  else
+    *((_QWORD *)this + 2) = *((_QWORD *)a3 + 2);
+  wil::details::ThreadFailureCallbackHolder::ThreadFailureCallbackHolder(
+    (wil::ActivityThreadWatcher *)((char *)this + 32),
+    a2,
+    this,
+    1);
+  return this;
+}

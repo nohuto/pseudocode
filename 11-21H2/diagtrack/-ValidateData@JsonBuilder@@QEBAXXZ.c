@@ -1,0 +1,45 @@
+/*
+ * XREFs of ?ValidateData@JsonBuilder@@QEBAXXZ @ 0x180032ED0
+ * Callers:
+ *     ?DeserializeTopLevelScenarioDefFromSql@ScenariosSqliteTable@Diagnostics@Microsoft@@UEBAX_KAEAVIScenarioSerializable@23@AEA_K@Z @ 0x180095860 (-DeserializeTopLevelScenarioDefFromSql@ScenariosSqliteTable@Diagnostics@Microsoft@@UEBAX_KAEAVIS.c)
+ * Callees:
+ *     ?Validate@Validator@JsonBuilder@@QEAAXXZ @ 0x180032F70 (-Validate@Validator@JsonBuilder@@QEAAXXZ.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall JsonBuilder::ValidateData(JsonBuilder *this)
+{
+  unsigned int v1; // edx
+  unsigned int v2; // ebx
+  HANDLE ProcessHeap; // rax
+  void *v4; // rax
+  void *v5; // rbx
+  HANDLE v6; // rax
+  __int64 v7; // [rsp+20h] [rbp-28h] BYREF
+  unsigned int v8; // [rsp+28h] [rbp-20h]
+  LPVOID lpMem; // [rsp+30h] [rbp-18h]
+
+  v1 = *((_DWORD *)this + 2);
+  if ( v1 )
+  {
+    v7 = *(_QWORD *)this;
+    v8 = v1;
+    v2 = (v1 >> 2) + 1;
+    ProcessHeap = GetProcessHeap();
+    v4 = HeapAlloc(ProcessHeap, 0, v2);
+    if ( !v4 )
+    {
+      std::_Xbad_alloc();
+      __debugbreak();
+      JUMPOUT(0x180032F62LL);
+    }
+    lpMem = v4;
+    JsonBuilder::Validator::Validate((JsonBuilder::Validator *)&v7);
+    v5 = lpMem;
+    if ( lpMem )
+    {
+      v6 = GetProcessHeap();
+      HeapFree(v6, 0, v5);
+    }
+  }
+}

@@ -1,0 +1,106 @@
+/*
+ * XREFs of ?HandleDDEExecute@@YAPEAUHDDEDATA__@@PEAU1@PEAUHCONV__@@@Z @ 0x1804B61A8
+ * Callers:
+ *     ?DDECallback@@YAPEAUHDDEDATA__@@IIPEAUHCONV__@@PEAUHSZ__@@1PEAU1@_K3@Z @ 0x1800930F0 (-DDECallback@@YAPEAUHDDEDATA__@@IIPEAUHCONV__@@PEAUHSZ__@@1PEAU1@_K3@Z.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1801B2170 (_guard_dispatch_icall_nop.c)
+ *     ?DDEConv_Release@@YAJPEAU_DDECONV@@@Z @ 0x1804B4104 (-DDEConv_Release@@YAJPEAU_DDECONV@@@Z.c)
+ *     ?DDE_MapHConv@@YAPEAU_DDECONV@@PEAUHCONV__@@@Z @ 0x1804B4BCC (-DDE_MapHConv@@YAPEAU_DDECONV@@PEAUHCONV__@@@Z.c)
+ *     ?GetDDECommands@@YAPEAIPEAGPEBU_DDECOMMANDINFO@@H@Z @ 0x1804B58E0 (-GetDDECommands@@YAPEAIPEAGPEBU_DDECOMMANDINFO@@H@Z.c)
+ *     ?HConv_PartnerIsLFNAware@@YAHPEAUHCONV__@@@Z @ 0x1804B612C (-HConv_PartnerIsLFNAware@@YAHPEAUHCONV__@@@Z.c)
+ */
+
+__int64 __fastcall HandleDDEExecute(HDDEDATA hData, HCONV a2)
+{
+  __int64 v4; // rdi
+  struct _DDECONV *v5; // rax
+  struct _DDECONV *v6; // rbp
+  signed int Data; // eax
+  DWORD v8; // esi
+  BYTE *v9; // rax
+  BYTE *v10; // rbx
+  signed int v11; // eax
+  int cchWideChar; // esi
+  WCHAR *lpWideCharStr; // rax
+  WCHAR *v14; // r14
+  BOOL IsLFNAware; // eax
+  const struct _DDECOMMANDINFO *v16; // rdx
+  char *DDECommands; // rax
+  char *v18; // rsi
+  char *v19; // r14
+  __int64 i; // rax
+  const unsigned int *v21; // rsi
+
+  v4 = 0x8000LL;
+  v5 = DDE_MapHConv(a2);
+  v6 = v5;
+  if ( v5 )
+  {
+    if ( (*(_BYTE *)v5 & 4) != 0 && g_nTimer )
+    {
+      KillTimer(0LL, g_nTimer);
+      g_nTimer = 0LL;
+    }
+    Data = DdeGetData(hData, 0LL, 0, 0);
+    v8 = Data;
+    if ( !Data )
+      goto LABEL_7;
+    v9 = (BYTE *)LocalAlloc(0x40u, Data);
+    v10 = v9;
+    if ( !v9 )
+      goto LABEL_7;
+    v11 = DdeGetData(hData, v9, v8, 0);
+    cchWideChar = v11;
+    if ( v11 )
+    {
+      if ( v11 > 2 && (*v10 == 32 || *v10 == 91) && v10[1] )
+      {
+        lpWideCharStr = (WCHAR *)LocalAlloc(0x40u, 2LL * v11);
+        v14 = lpWideCharStr;
+        if ( !lpWideCharStr )
+          goto LABEL_11;
+        MultiByteToWideChar(0, 0, (LPCCH)v10, -1, lpWideCharStr, cchWideChar);
+        LocalFree(v10);
+        v10 = (BYTE *)v14;
+      }
+      if ( *(_WORD *)v10 )
+      {
+        IsLFNAware = HConv_PartnerIsLFNAware(a2);
+        DDECommands = GetDDECommands((unsigned __int16 *)v10, v16, IsLFNAware);
+        v18 = DDECommands;
+        if ( DDECommands )
+        {
+          v19 = DDECommands;
+          for ( i = *(unsigned int *)DDECommands; (_DWORD)i != -1; i = *(unsigned int *)v18 )
+          {
+            v21 = (const unsigned int *)(v18 + 4);
+            if ( (unsigned int)i < 0xE )
+              v4 &= -(__int64)((unsigned int)(*(&off_1805AEB28 + 2 * i))((const unsigned __int16 *)v10, v21, v6) != 0);
+            v18 = (char *)&v21[*v21 + 1];
+          }
+          GlobalFree(v19);
+          LocalFree(v10);
+          if ( (*(_BYTE *)v6 & 4) != 0 && !g_nTimer )
+            g_nTimer = SetTimer(0LL, 0xAuLL, 0x3E8u, TimerProc_RepeatAcks);
+          goto LABEL_31;
+        }
+        LocalFree(v10);
+        if ( (*(_BYTE *)v6 & 4) != 0 && !g_nTimer )
+          g_nTimer = SetTimer(0LL, 0xAuLL, 0x3E8u, TimerProc_RepeatAcks);
+LABEL_7:
+        v4 = 0LL;
+LABEL_31:
+        DDEConv_Release(v6);
+        return v4;
+      }
+    }
+    else
+    {
+      DdeGetLastError(g_dwDDEInst);
+    }
+LABEL_11:
+    LocalFree(v10);
+    goto LABEL_7;
+  }
+  return 0LL;
+}

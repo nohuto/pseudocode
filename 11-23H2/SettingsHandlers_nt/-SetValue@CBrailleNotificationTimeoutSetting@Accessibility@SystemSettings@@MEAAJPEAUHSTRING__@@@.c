@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?SetValue@CBrailleNotificationTimeoutSetting@Accessibility@SystemSettings@@MEAAJPEAUHSTRING__@@@Z @ 0x18004BF40
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie @ 0x18000C690 (__security_check_cookie.c)
+ *     ??0?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAA@QEBG@Z @ 0x1800244B4 (--0-$basic_string@GU-$char_traits@G@std@@V-$allocator@G@2@@std@@QEAA@QEBG@Z.c)
+ *     ?_Tidy_deallocate@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AEAAXXZ @ 0x180028DCC (-_Tidy_deallocate@-$basic_string@GU-$char_traits@G@std@@V-$allocator@G@2@@std@@AEAAXXZ.c)
+ *     ?SetNotificationTimeout@BrailleNotificationTimeoutSettings@Accessibility@SystemSettings@@QEAAJAEBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@Z @ 0x18004B374 (-SetNotificationTimeout@BrailleNotificationTimeoutSettings@Accessibility@SystemSettings@@QEAAJAE.c)
+ *     ?_Decref@_Ref_count_base@std@@QEAAXXZ @ 0x18004DB58 (-_Decref@_Ref_count_base@std@@QEAAXXZ.c)
+ */
+
+// Hidden C++ exception states: #wind=1 #try_helpers=1
+__int64 __fastcall SystemSettings::Accessibility::CBrailleNotificationTimeoutSetting::SetValue(
+        SystemSettings::Accessibility::CBrailleNotificationTimeoutSetting *this,
+        HSTRING a2)
+{
+  std::_Ref_count_base *v2; // rbx
+  __int64 v3; // rdi
+  PCWSTR StringRawBuffer; // rdx
+  unsigned int v5; // edi
+  _QWORD v7[4]; // [rsp+38h] [rbp-30h] BYREF
+
+  v2 = (std::_Ref_count_base *)*((_QWORD *)&xmmword_180383800 + 1);
+  if ( *((_QWORD *)&xmmword_180383800 + 1) )
+  {
+    _InterlockedIncrement((volatile signed __int32 *)(*((_QWORD *)&xmmword_180383800 + 1) + 8LL));
+    v2 = (std::_Ref_count_base *)*((_QWORD *)&xmmword_180383800 + 1);
+  }
+  v3 = xmmword_180383800;
+  StringRawBuffer = WindowsGetStringRawBuffer(a2, 0LL);
+  std::wstring::wstring(v7, (__int64)StringRawBuffer);
+  v5 = SystemSettings::Accessibility::BrailleNotificationTimeoutSettings::SetNotificationTimeout(v3, (__int64)v7);
+  std::wstring::_Tidy_deallocate((__int64)v7);
+  if ( v2 )
+    std::_Ref_count_base::_Decref(v2);
+  return v5;
+}

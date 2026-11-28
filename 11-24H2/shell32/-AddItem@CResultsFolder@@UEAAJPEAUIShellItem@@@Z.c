@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?AddItem@CResultsFolder@@UEAAJPEAUIShellItem@@@Z @ 0x18041F380
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie @ 0x180236460 (__security_check_cookie.c)
+ *     ?AddIDList@CResultsFolder@@UEAAJPEBU_ITEMIDLIST_ABSOLUTE@@PEAPEAU_ITEMID_CHILD@@@Z @ 0x18041F130 (-AddIDList@CResultsFolder@@UEAAJPEBU_ITEMIDLIST_ABSOLUTE@@PEAPEAU_ITEMID_CHILD@@@Z.c)
+ */
+
+__int64 __fastcall CResultsFolder::AddItem(CResultsFolder *this, IUnknown *punk)
+{
+  HRESULT v3; // ebx
+  LPITEMIDLIST ppidl; // [rsp+20h] [rbp-18h] BYREF
+
+  ppidl = 0LL;
+  v3 = SHGetIDListFromObject(punk, &ppidl);
+  if ( v3 >= 0 )
+  {
+    v3 = CResultsFolder::AddIDList(this, ppidl, 0LL);
+    ILFree(ppidl);
+  }
+  return (unsigned int)v3;
+}

@@ -1,0 +1,71 @@
+/*
+ * XREFs of ?_NextSearchResult@CAppletAndTaskEnum@@AEAAJPEAPEAU_ITEMID_CHILD@@@Z @ 0x180401B80
+ * Callers:
+ *     ?Next@CAppletAndTaskEnum@@UEAAJKPEAPEAU_ITEMID_CHILD@@PEAK@Z @ 0x180400920 (-Next@CAppletAndTaskEnum@@UEAAJKPEAPEAU_ITEMID_CHILD@@PEAK@Z.c)
+ * Callees:
+ *     DSA_GetItemPtr @ 0x180058650 (DSA_GetItemPtr.c)
+ *     ?CreateAppletOrTaskPidl@CTasksFolder@@SAJI_NPEBVCControlPanelItem@@PEBUCONTROLPANELTASK@@1PEAPEAU_ITEMID_CHILD@@@Z @ 0x1803FFE50 (-CreateAppletOrTaskPidl@CTasksFolder@@SAJI_NPEBVCControlPanelItem@@PEBUCONTROLPANELTASK@@1PEAPEA.c)
+ *     ?GetApplet@CAppletAndTaskEnum@@AEAAPEAVCControlPanelItem@@H@Z @ 0x180400330 (-GetApplet@CAppletAndTaskEnum@@AEAAPEAVCControlPanelItem@@H@Z.c)
+ *     ?GetShowableTask@CAppletAndTaskEnum@@AEAAPEAUCONTROLPANELTASK@@H@Z @ 0x180400530 (-GetShowableTask@CAppletAndTaskEnum@@AEAAPEAUCONTROLPANELTASK@@H@Z.c)
+ *     ?_GetAppletFromTask@CAppletAndTaskEnum@@AEAAPEBVCControlPanelItem@@PEBUCONTROLPANELTASK@@@Z @ 0x1804014F4 (-_GetAppletFromTask@CAppletAndTaskEnum@@AEAAPEBVCControlPanelItem@@PEBUCONTROLPANELTASK@@@Z.c)
+ */
+
+__int64 __fastcall CAppletAndTaskEnum::_NextSearchResult(CAppletAndTaskEnum *this, struct _ITEMID_CHILD **a2)
+{
+  int AppletOrTaskPidl; // edi
+  char v4; // r14
+  struct _DSA *v6; // rcx
+  int v7; // eax
+  int v8; // edx
+  _DWORD *ItemPtr; // rax
+  int v10; // edx
+  struct CONTROLPANELTASK *ShowableTask; // rsi
+  const struct CControlPanelItem *Applet; // rbp
+  const struct CControlPanelItem *AppletFromTask; // rax
+  unsigned int v14; // ecx
+
+  AppletOrTaskPidl = 0;
+  v4 = 0;
+  while ( !v4 )
+  {
+    v6 = (struct _DSA *)*((_QWORD *)this + 10);
+    if ( v6 )
+      v7 = *(_DWORD *)v6;
+    else
+      v7 = 0;
+    v8 = *((_DWORD *)this + 12);
+    if ( v8 >= v7 )
+      return 1;
+    ItemPtr = DSA_GetItemPtr(v6, v8);
+    if ( ItemPtr )
+    {
+      v10 = ItemPtr[1];
+      if ( *(_BYTE *)ItemPtr )
+      {
+        ShowableTask = 0LL;
+        Applet = CAppletAndTaskEnum::GetApplet(this, v10);
+        if ( Applet )
+          goto LABEL_13;
+      }
+      else
+      {
+        Applet = 0LL;
+        ShowableTask = CAppletAndTaskEnum::GetShowableTask(this, v10);
+      }
+      if ( ShowableTask )
+      {
+LABEL_13:
+        AppletFromTask = CAppletAndTaskEnum::_GetAppletFromTask(this, ShowableTask);
+        v14 = -*((_DWORD *)this + 12);
+        if ( *((int *)this + 12) > 0 )
+          v14 = *((_DWORD *)this + 12);
+        AppletOrTaskPidl = CTasksFolder::CreateAppletOrTaskPidl(v14, 1, Applet, ShowableTask, AppletFromTask, a2);
+        v4 = 1;
+      }
+    }
+    ++*((_DWORD *)this + 12);
+    if ( AppletOrTaskPidl < 0 )
+      return (unsigned int)AppletOrTaskPidl;
+  }
+  return (unsigned int)AppletOrTaskPidl;
+}

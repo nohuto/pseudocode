@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?IsMonitorRude@CRudeWindowManager@@UEAAJPEAH@Z @ 0x1800512C0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?LockShared@SRWLock@Wrappers@WRL@Microsoft@@QEAA?AVSyncLockShared@Details@234@XZ @ 0x18005913C (-LockShared@SRWLock@Wrappers@WRL@Microsoft@@QEAA-AVSyncLockShared@Details@234@XZ.c)
+ */
+
+__int64 __fastcall CRudeWindowManager::IsMonitorRude(CRudeWindowManager *this, int *isRude)
+{
+  _RTL_SRWLOCK *m_ptr; // rcx
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (__cdecl*)(_RTL_SRWLOCK *),&ReleaseSRWLockShared,wistd::integral_constant<unsigned __int64,2>,_RTL_SRWLOCK *,0,std::nullptr_t> > > sharedLock; // [rsp+30h] [rbp+8h] BYREF
+
+  Microsoft::WRL::Wrappers::SRWLock::LockShared(
+    (Microsoft::WRL::Wrappers::SRWLock *)this->m_eventListeners._spGIT.ptr_,
+    (Microsoft::WRL::Wrappers::Details::SyncLockShared *)&sharedLock);
+  m_ptr = sharedLock.m_ptr;
+  *isRude = LOBYTE(this->_rgPublish._parray);
+  if ( m_ptr )
+    ReleaseSRWLockShared(m_ptr);
+  return 0LL;
+}

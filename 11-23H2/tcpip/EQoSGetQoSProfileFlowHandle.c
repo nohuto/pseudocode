@@ -1,0 +1,181 @@
+/*
+ * XREFs of EQoSGetQoSProfileFlowHandle @ 0x1C00B81E4
+ * Callers:
+ *     EQoSPolicyUDPPartialMatch @ 0x1C00B7EE4 (EQoSPolicyUDPPartialMatch.c)
+ *     EQoSPolicyFindExactMatch @ 0x1C00B808C (EQoSPolicyFindExactMatch.c)
+ *     EQoSQueryPolicyQuotaHistory @ 0x1C0175984 (EQoSQueryPolicyQuotaHistory.c)
+ *     EQoSPolicyFindUrlMatch @ 0x1C017BFE8 (EQoSPolicyFindUrlMatch.c)
+ * Callees:
+ *     RtlAcquireReadLockAtDpcLevel @ 0x1C0047BA8 (RtlAcquireReadLockAtDpcLevel.c)
+ *     EQoSpGetQoSFlowHandle @ 0x1C00B8288 (EQoSpGetQoSFlowHandle.c)
+ *     EQoSpLookupQoSProfileFlow @ 0x1C00B82B4 (EQoSpLookupQoSProfileFlow.c)
+ *     EQoSReferenceQoSFlow @ 0x1C00B8350 (EQoSReferenceQoSFlow.c)
+ *     EQoSpDereferenceFlowUnit @ 0x1C00B83F0 (EQoSpDereferenceFlowUnit.c)
+ *     EQoSDeleteQoSFlow @ 0x1C017AD28 (EQoSDeleteQoSFlow.c)
+ *     EQoSpCreateQoSFlow @ 0x1C017BCA8 (EQoSpCreateQoSFlow.c)
+ *     WPP_SF_Iq @ 0x1C017BEC0 (WPP_SF_Iq.c)
+ *     WPP_SF_IqD @ 0x1C017BF18 (WPP_SF_IqD.c)
+ */
+
+__int64 __fastcall EQoSGetQoSProfileFlowHandle(__int64 a1, __int64 a2, char a3, char a4)
+{
+  __int64 v4; // r13
+  __int64 QoSFlow; // rsi
+  __int64 v8; // rdi
+  __int64 v9; // rax
+  _QWORD *v10; // rbx
+  __int64 QoSFlowHandle; // rax
+  __int64 v13; // rax
+  __int64 v14; // r8
+  __int64 v15; // r8
+  __int64 v16; // rax
+  _QWORD *v17; // rcx
+  int v18; // eax
+  PDEVICE_OBJECT v19; // rcx
+  int v20; // eax
+  __int64 v21; // rdx
+  __int64 v22; // r8
+  int v23; // eax
+  __int64 v24; // r8
+  struct _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-20h] BYREF
+  __int64 v26; // [rsp+90h] [rbp+40h] BYREF
+  unsigned int v27; // [rsp+A0h] [rbp+50h]
+  char v28; // [rsp+A8h] [rbp+58h]
+
+  v28 = a4;
+  LOBYTE(v27) = a3;
+  v4 = a1 + 16;
+  v26 = 0LL;
+  memset(&LockHandle, 0, sizeof(LockHandle));
+  QoSFlow = 0LL;
+  RtlAcquireReadLockAtDpcLevel((volatile signed __int32 *)(a1 + 16));
+  v8 = a2 & -(__int64)(*(_BYTE *)(a1 + 40) != 0);
+  v9 = EQoSpLookupQoSProfileFlow(a1, v8, 0LL);
+  v10 = (_QWORD *)v9;
+  if ( v9 && (*(_DWORD *)(v9 + 20) & 4) == 0 )
+  {
+    QoSFlowHandle = EQoSpGetQoSFlowHandle(v9);
+    _InterlockedDecrement((volatile signed __int32 *)(a1 + 24));
+    QoSFlow = QoSFlowHandle;
+LABEL_4:
+    EQoSpDereferenceFlowUnit(v10);
+    return QoSFlow;
+  }
+  _InterlockedDecrement((volatile signed __int32 *)(a1 + 24));
+  KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)v4, &LockHandle);
+  while ( *(_DWORD *)(v4 + 8) )
+    ;
+  v13 = EQoSpLookupQoSProfileFlow(a1, v8, &v26);
+  v10 = (_QWORD *)v13;
+  if ( v13 )
+  {
+    v18 = *(_DWORD *)(v13 + 20);
+    if ( (v18 & 4) == 0 )
+    {
+      QoSFlow = EQoSpGetQoSFlowHandle(v10);
+LABEL_45:
+      KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
+      goto LABEL_4;
+    }
+    *((_DWORD *)v10 + 5) = v18 & 0xFFFFFFFB;
+    if ( WPP_GLOBAL_Control != (PDEVICE_OBJECT)&WPP_GLOBAL_Control
+      && *((_BYTE *)WPP_GLOBAL_Control + 41) >= 5u
+      && (*((_DWORD *)WPP_GLOBAL_Control + 11) & 0x40000) != 0 )
+    {
+      WPP_SF_Iq(*((_QWORD *)WPP_GLOBAL_Control + 3), 13LL, v14, v8, a1);
+    }
+LABEL_25:
+    v10[4] = -1LL;
+    KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
+    v27 = 0;
+    do
+    {
+      QoSFlow = EQoSpCreateQoSFlow(v19, v8, a1, 0LL);
+      KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)v4, &LockHandle);
+      while ( *(_DWORD *)(v4 + 8) )
+        ;
+      v20 = *((_DWORD *)v10 + 5);
+      if ( (v20 & 2) == 0 )
+      {
+        if ( QoSFlow )
+        {
+          v10[4] = QoSFlow;
+          EQoSReferenceQoSFlow(QoSFlow);
+        }
+        else
+        {
+          v10[4] = 0LL;
+        }
+        goto LABEL_45;
+      }
+      *((_DWORD *)v10 + 5) = v20 & 0xFFFFFFFD;
+      KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
+      if ( QoSFlow )
+        EQoSDeleteQoSFlow(QoSFlow);
+      v19 = WPP_GLOBAL_Control;
+      if ( WPP_GLOBAL_Control != (PDEVICE_OBJECT)&WPP_GLOBAL_Control
+        && *((_BYTE *)WPP_GLOBAL_Control + 41) >= 5u
+        && (*((_DWORD *)WPP_GLOBAL_Control + 11) & 0x40000) != 0 )
+      {
+        WPP_SF_IqD(
+          *((_QWORD *)WPP_GLOBAL_Control + 3),
+          v21,
+          v22,
+          v8,
+          a1,
+          v27,
+          LockHandle.LockQueue.Next,
+          LockHandle.LockQueue.Lock,
+          *(_QWORD *)&LockHandle.OldIrql);
+      }
+      ++v27;
+    }
+    while ( v27 < 2 );
+    KeAcquireInStackQueuedSpinLockAtDpcLevel((PKSPIN_LOCK)v4, &LockHandle);
+    while ( *(_DWORD *)(v4 + 8) )
+      ;
+    v23 = *((_DWORD *)v10 + 5);
+    v10[4] = 0LL;
+    *((_DWORD *)v10 + 5) = v23 & 0xFFFFFFF9 | 4;
+    KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
+    QoSFlow = -1LL;
+    if ( WPP_GLOBAL_Control != (PDEVICE_OBJECT)&WPP_GLOBAL_Control
+      && *((_BYTE *)WPP_GLOBAL_Control + 41) >= 3u
+      && (*((_DWORD *)WPP_GLOBAL_Control + 11) & 0x40000) != 0 )
+    {
+      WPP_SF_Iq(*((_QWORD *)WPP_GLOBAL_Control + 3), 15LL, v24, v8, a1);
+    }
+    goto LABEL_4;
+  }
+  if ( v28 )
+  {
+    KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
+    return QoSFlow;
+  }
+  v10 = ExAllocateFromNPagedLookasideList(&EQoSpQoSFlowUnitLookaside);
+  if ( v10 )
+  {
+    *v10 = 0LL;
+    v10[1] = 0LL;
+    v10[2] = 2LL;
+    v10[4] = 0LL;
+    v16 = v26;
+    v10[3] = v8;
+    v17 = *(_QWORD **)(v16 + 8);
+    if ( *v17 != v16 )
+      __fastfail(3u);
+    *v10 = v16;
+    v10[1] = v17;
+    *v17 = v10;
+    *(_QWORD *)(v16 + 8) = v10;
+    goto LABEL_25;
+  }
+  KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
+  if ( WPP_GLOBAL_Control != (PDEVICE_OBJECT)&WPP_GLOBAL_Control
+    && *((_BYTE *)WPP_GLOBAL_Control + 41) >= 2u
+    && (*((_DWORD *)WPP_GLOBAL_Control + 11) & 0x40000) != 0 )
+  {
+    WPP_SF_Iq(*((_QWORD *)WPP_GLOBAL_Control + 3), 12LL, v15, v8, a1);
+  }
+  return QoSFlow;
+}

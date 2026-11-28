@@ -1,0 +1,21 @@
+/*
+ * XREFs of RedoFromSite @ 0x1802D0D38
+ * Callers:
+ *     ?_OnCommand@CDefView@@AEAA_J_K_J@Z @ 0x1801FCBD8 (-_OnCommand@CDefView@@AEAA_J_K_J@Z.c)
+ *     ?Invoke@CUndoRedoCommand@@UEAAJPEAUIShellItemArray@@PEAUIBindCtx@@@Z @ 0x1802D0AA0 (-Invoke@CUndoRedoCommand@@UEAAJPEAUIShellItemArray@@PEAUIBindCtx@@@Z.c)
+ * Callees:
+ *     ?GetWindowFromSite@@YAJPEAUIUnknown@@PEAPEAUHWND__@@@Z @ 0x1800B6000 (-GetWindowFromSite@@YAJPEAUIUnknown@@PEAPEAUHWND__@@@Z.c)
+ *     ?_Fire_CommandHandlerInvokeTelemetry@@YAXW4EXPLORER_COMMAND_SQM_ID@@W4EXPLORER_COMMAND_SQM_INVOCATION_LOCATION@@W4RIBBON_VISIBILITY@@W4EXPLORER_COMMAND_SQM_SELECTED_STATE@@PEAUIShellItem@@PEAUIUnknown@@K@Z @ 0x1800CF964 (-_Fire_CommandHandlerInvokeTelemetry@@YAXW4EXPLORER_COMMAND_SQM_ID@@W4EXPLORER_COMMAND_SQM_INVOC.c)
+ *     __security_check_cookie @ 0x1801117C0 (__security_check_cookie.c)
+ */
+
+BOOL __fastcall RedoFromSite(IUnknown *punk, __int64 a2, __int64 a3)
+{
+  int v5; // [rsp+30h] [rbp-28h]
+  HWND phwnd; // [rsp+40h] [rbp-18h] BYREF
+
+  v5 = 0;
+  _Fire_CommandHandlerInvokeTelemetry(16129, 0, a3, 2, 0LL, (__int64)punk, v5);
+  GetWindowFromSite(punk, &phwnd);
+  return SHCreateThread((LPTHREAD_START_ROUTINE)_UndoThread, 0LL, 8u, 0LL);
+}

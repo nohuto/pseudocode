@@ -1,0 +1,169 @@
+/*
+ * XREFs of TxfLogModifySecurityRecord @ 0x1C0124584
+ * Callers:
+ *     TxfModifySecurity @ 0x1C012231C (TxfModifySecurity.c)
+ *     TxfUndoModifySecurityFile @ 0x1C021C9DC (TxfUndoModifySecurityFile.c)
+ * Callees:
+ *     __security_check_cookie @ 0x1C002C610 (__security_check_cookie.c)
+ *     memset @ 0x1C002D340 (memset.c)
+ *     TxfTransWriteLogArray @ 0x1C01238E0 (TxfTransWriteLogArray.c)
+ *     TxfAddFileIdentityToLogRec @ 0x1C0124AB0 (TxfAddFileIdentityToLogRec.c)
+ *     TxfAddUnicodeStringToLogRec @ 0x1C0124BE0 (TxfAddUnicodeStringToLogRec.c)
+ *     TxfAddLogRecAlignment @ 0x1C0124C9C (TxfAddLogRecAlignment.c)
+ */
+
+CLFS_LSN __fastcall TxfLogModifySecurityRecord(
+        __int64 a1,
+        __int64 a2,
+        __int16 a3,
+        __int64 a4,
+        __int64 a5,
+        int a6,
+        int a7,
+        __int64 a8,
+        __int64 a9,
+        __int64 a10,
+        __int64 a11)
+{
+  ULONG v13; // esi
+  __int64 v15; // rbx
+  ULONG v16; // eax
+  __int64 v17; // rcx
+  int v18; // eax
+  int v19; // r8d
+  int v20; // r11d
+  __int16 v21; // r9
+  void *v22; // rcx
+  ULONG v23; // r10d
+  __int64 v24; // rdx
+  ULONG v25; // ecx
+  unsigned __int16 v26; // r9
+  unsigned int v27; // ecx
+  unsigned int v28; // eax
+  ULONG v30; // edx
+  int v31; // r8d
+  __int64 v32; // rcx
+  void *v33; // rax
+  _WORD v34[2]; // [rsp+50h] [rbp-B0h] BYREF
+  int v35; // [rsp+54h] [rbp-ACh] BYREF
+  __int16 v36; // [rsp+58h] [rbp-A8h] BYREF
+  __int16 v37; // [rsp+5Ah] [rbp-A6h]
+  __int64 v38; // [rsp+60h] [rbp-A0h]
+  int v39; // [rsp+68h] [rbp-98h]
+  __int64 v40; // [rsp+70h] [rbp-90h]
+  __int64 v41; // [rsp+78h] [rbp-88h]
+  _QWORD v42[20]; // [rsp+80h] [rbp-80h] BYREF
+  CLFS_WRITE_ENTRY v43[8]; // [rsp+120h] [rbp+20h] BYREF
+
+  v13 = 0;
+  v39 = 0;
+  v41 = a9;
+  v40 = a2;
+  v35 = 148;
+  memset(v42, 0, 0x94uLL);
+  LOWORD(v42[0]) = a3;
+  v43[0].Buffer = v42;
+  v34[0] = 1;
+  v42[1] = *(_QWORD *)(a4 + 296);
+  v42[2] = *(_QWORD *)(a4 + 8);
+  HIDWORD(v42[0]) = 10;
+  v43[0].ByteLength = 148;
+  if ( a11 )
+  {
+    v42[10] = *(_QWORD *)(a11 + 80);
+    v37 = 2 * *(_WORD *)(a11 + 88);
+    v36 = v37;
+    if ( v37 )
+      v38 = a11 + *(unsigned __int16 *)(a11 + 90);
+    else
+      v38 = 0LL;
+    TxfAddUnicodeStringToLogRec(
+      (unsigned int)v43,
+      (unsigned int)v34,
+      (unsigned int)&v35,
+      (unsigned int)&v42[11],
+      (__int64)&v36);
+    v15 = v40;
+    v13 = ~(unsigned __int8)(*(_DWORD *)(v40 + 16) >> 3) & 4;
+  }
+  else
+  {
+    TxfAddFileIdentityToLogRec(a1, (unsigned int)v43, (unsigned int)v34, (unsigned int)&v35, (__int64)&v42[10], a4);
+    v15 = v40;
+  }
+  if ( a5 )
+  {
+    TxfAddFileIdentityToLogRec(a1, (unsigned int)v43, (unsigned int)v34, (unsigned int)&v35, (__int64)&v42[12], a5);
+  }
+  else if ( !a11 || (*(_BYTE *)(a11 + 112) & 2) != 0 )
+  {
+    LOWORD(v42[14]) |= 2u;
+  }
+  else
+  {
+    v42[12] = *(_QWORD *)(a11 + 96);
+    v37 = 2 * *(_WORD *)(a11 + 104);
+    v36 = v37;
+    if ( v37 )
+      v38 = a11 + *(unsigned __int16 *)(a11 + 106);
+    else
+      v38 = 0LL;
+    TxfAddUnicodeStringToLogRec(
+      (unsigned int)v43,
+      (unsigned int)v34,
+      (unsigned int)&v35,
+      (unsigned int)&v42[13],
+      (__int64)&v36);
+  }
+  if ( a8 || v41 )
+  {
+    TxfAddLogRecAlignment(v43, v34, &v35, 8LL);
+    v16 = *(_DWORD *)(a8 + 24) - 20;
+    HIDWORD(v42[15]) = v35;
+    LODWORD(v42[16]) = v16;
+    v35 += v16;
+    v17 = v34[0]++;
+    v43[v17].ByteLength = v16;
+    v43[v17].Buffer = (PVOID)(a8 + 28);
+    v18 = TxfAddLogRecAlignment(v43, v34, &v35, 8LL);
+    v19 = v35;
+    v20 = v18;
+    v21 = v34[0];
+    HIDWORD(v42[16]) = v35;
+    v22 = (void *)(v41 + 28);
+    v23 = *(_DWORD *)(v41 + 24) - 20;
+    v24 = v34[0];
+    LODWORD(v42[17]) = v23;
+    v43[v24].ByteLength = v23;
+    v43[v24].Buffer = v22;
+    v25 = v23 + v19;
+  }
+  else
+  {
+    TxfAddLogRecAlignment(v43, v34, &v35, 8LL);
+    v30 = *(_DWORD *)(a11 + 128);
+    v31 = v35;
+    v21 = v34[0];
+    v23 = v42[17];
+    v20 = v39;
+    v32 = v34[0];
+    v33 = (void *)(a11 + *(unsigned int *)(a11 + 124));
+    HIDWORD(v42[15]) = v35;
+    LODWORD(v42[16]) = v30;
+    v43[v32].ByteLength = v30;
+    v43[v32].Buffer = v33;
+    v25 = v30 + v31;
+  }
+  v26 = v21 + 1;
+  HIDWORD(v42[17]) = a6;
+  LODWORD(v42[18]) = a7;
+  *(_QWORD *)((char *)&v42[14] + 4) = a10;
+  LOWORD(v42[14]) |= (*(_DWORD *)(a4 + 160) & 0x10000000) != 0;
+  if ( (v42[0] & 2) != 0 )
+    v27 = v25 - v23 - v20;
+  else
+    v27 = 0;
+  v28 = LOWORD(v42[0]);
+  LOWORD(v28) = ~LOWORD(v42[0]);
+  return TxfTransWriteLogArray(v15, v43, v26, v13, a1, (v28 >> 6) & 1, (v42[0] & 0x42) != 0, v27, 0LL);
+}

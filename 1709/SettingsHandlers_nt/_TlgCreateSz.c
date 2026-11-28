@@ -1,0 +1,125 @@
+/*
+ * XREFs of _TlgCreateSz @ 0x180072B1C
+ * Callers:
+ *     ?NotifyFailure@?$ActivityBase@VLanguagePackSettingsLogging@@$00$0EAAAAAAAAAAA@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@UEAA_NAEBUFailureInfo@2@@Z @ 0x180026620 (-NotifyFailure@-$ActivityBase@VLanguagePackSettingsLogging@@$00$0EAAAAAAAAAAA@$04U_TlgReflectorT.c)
+ *     ?StopActivity@PrimaryLanguageRequest@LanguagePackInstallSettingsTelemetryProvider@@MEAAXXZ @ 0x180026CF0 (-StopActivity@PrimaryLanguageRequest@LanguagePackInstallSettingsTelemetryProvider@@MEAAXXZ.c)
+ *     ?StopActivity@RemoveLanguageRequest@LanguagePackInstallSettingsTelemetryProvider@@MEAAXXZ @ 0x180026F40 (-StopActivity@RemoveLanguageRequest@LanguagePackInstallSettingsTelemetryProvider@@MEAAXXZ.c)
+ *     ?StopActivity@AddLanguageRequest@LanguagePackInstallSettingsTelemetryProvider@@MEAAXXZ @ 0x1800286D0 (-StopActivity@AddLanguageRequest@LanguagePackInstallSettingsTelemetryProvider@@MEAAXXZ.c)
+ *     ?StopActivity@LanguagePackInstallationRequest@LanguagePackInstallSettingsTelemetryProvider@@MEAAXXZ @ 0x180028A80 (-StopActivity@LanguagePackInstallationRequest@LanguagePackInstallSettingsTelemetryProvider@@MEAA.c)
+ *     ?NotifyFailure@?$ActivityBase@VRemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@SystemSettings@@$0A@$0A@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@UEAA_NAEBUFailureInfo@2@@Z @ 0x180033040 (-NotifyFailure@-$ActivityBase@VRemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@SystemSetti.c)
+ *     ?StopActivity@GetDiscoveryStatusActivity@RemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@SystemSettings@@MEAAXXZ @ 0x180033F30 (-StopActivity@GetDiscoveryStatusActivity@RemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@S.c)
+ *     ?StopActivity@GetNLAStatusActivity@RemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@SystemSettings@@MEAAXXZ @ 0x1800341A0 (-StopActivity@GetNLAStatusActivity@RemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@SystemS.c)
+ *     ?StopActivity@GetPCNameActivity@RemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@SystemSettings@@MEAAXXZ @ 0x180034410 (-StopActivity@GetPCNameActivity@RemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@SystemSett.c)
+ *     ?StopActivity@GetPortStatusActivity@RemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@SystemSettings@@MEAAXXZ @ 0x180034680 (-StopActivity@GetPortStatusActivity@RemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@System.c)
+ *     ?StopActivity@GetRDPStatusActivity@RemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@SystemSettings@@MEAAXXZ @ 0x1800348F0 (-StopActivity@GetRDPStatusActivity@RemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@SystemS.c)
+ *     ?StopActivity@GetSleepStatusActivity@RemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@SystemSettings@@MEAAXXZ @ 0x180034B60 (-StopActivity@GetSleepStatusActivity@RemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@Syste.c)
+ *     ?StopActivity@LaunchHomeUpgradeActivity@RemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@SystemSettings@@MEAAXXZ @ 0x180034DD0 (-StopActivity@LaunchHomeUpgradeActivity@RemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@Sy.c)
+ *     ?StopActivity@NLAEnabledActivity@RemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@SystemSettings@@MEAAXXZ @ 0x180035040 (-StopActivity@NLAEnabledActivity@RemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@SystemSet.c)
+ *     ?StopActivity@RDEnabledActivity@RemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@SystemSettings@@MEAAXXZ @ 0x1800352B0 (-StopActivity@RDEnabledActivity@RemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@SystemSett.c)
+ *     ?StopActivity@RegisterWatcherActivity@RemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@SystemSettings@@MEAAXXZ @ 0x180035520 (-StopActivity@RegisterWatcherActivity@RemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@Syst.c)
+ *     ?StopActivity@SetNLAStatusActivity@RemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@SystemSettings@@MEAAXXZ @ 0x180035790 (-StopActivity@SetNLAStatusActivity@RemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@SystemS.c)
+ *     ?StopActivity@SetRDPStatusActivity@RemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@SystemSettings@@MEAAXXZ @ 0x180035A00 (-StopActivity@SetRDPStatusActivity@RemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@SystemS.c)
+ *     ?StopActivity@ShowUsersActivity@RemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@SystemSettings@@MEAAXXZ @ 0x180035C70 (-StopActivity@ShowUsersActivity@RemoteDesktopTelemetryProvider@RemoteDesktopTelemetry@SystemSett.c)
+ *     ?FeatureLoggingHook@details@wil@@YAXIPEBUFEATURE_LOGGED_TRAITS@@PEBUFEATURE_ERROR@@HPEBW4wil_ReportingKind@@PEBW4wil_VariantReportingKind@@E_K@Z @ 0x18006C3C0 (-FeatureLoggingHook@details@wil@@YAXIPEBUFEATURE_LOGGED_TRAITS@@PEBUFEATURE_ERROR@@HPEBW4wil_Rep.c)
+ *     ?ReportTelemetryFailure@TraceLoggingProvider@wil@@IEAAXAEBUFailureInfo@2@@Z @ 0x18006F390 (-ReportTelemetryFailure@TraceLoggingProvider@wil@@IEAAXAEBUFailureInfo@2@@Z.c)
+ *     ?ReportTraceLoggingFailure@TraceLoggingProvider@wil@@IEAAXAEBUFailureInfo@2@@Z @ 0x18006F518 (-ReportTraceLoggingFailure@TraceLoggingProvider@wil@@IEAAXAEBUFailureInfo@2@@Z.c)
+ *     ?NotifyFailure@?$ActivityBase@VNotificationSettingsLogging@@$00$0EAAAAAAAAAAA@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@UEAA_NAEBUFailureInfo@2@@Z @ 0x1800B3600 (-NotifyFailure@-$ActivityBase@VNotificationSettingsLogging@@$00$0EAAAAAAAAAAA@$04U_TlgReflectorT.c)
+ *     ?StopActivity@SysTrayIconToggle@NotificationSettingsDesktopTelemetry@NotificationsDataModel@SystemSettings@@MEAAXXZ @ 0x1800B4970 (-StopActivity@SysTrayIconToggle@NotificationSettingsDesktopTelemetry@NotificationsDataModel@Syst.c)
+ *     ?StopActivity@SystemIconToggle@NotificationSettingsDesktopTelemetry@NotificationsDataModel@SystemSettings@@MEAAXXZ @ 0x1800B86D0 (-StopActivity@SystemIconToggle@NotificationSettingsDesktopTelemetry@NotificationsDataModel@Syste.c)
+ *     ??$HistoryDeleted@PEBD_N@ImeSettingsTraceLoggingTelemetry@@SAX$$QEAPEBD$$QEA_N@Z @ 0x18012B24C (--$HistoryDeleted@PEBD_N@ImeSettingsTraceLoggingTelemetry@@SAX$$QEAPEBD$$QEA_N@Z.c)
+ *     ??$UserWordRegistered@PEBDAEA_NAEAPEBD@ImeSettingsTraceLoggingTelemetry@@SAX$$QEAPEBDAEA_NAEAPEBD@Z @ 0x18012B300 (--$UserWordRegistered@PEBDAEA_NAEAPEBD@ImeSettingsTraceLoggingTelemetry@@SAX$$QEAPEBDAEA_NAEAPEB.c)
+ *     ?NotifyFailure@?$ActivityBase@VLanguageFeaturesOnDemandSettings@@$00$0CAAAAAAAAAAA@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@UEAA_NAEBUFailureInfo@2@@Z @ 0x180139050 (-NotifyFailure@-$ActivityBase@VLanguageFeaturesOnDemandSettings@@$00$0CAAAAAAAAAAA@$04U_TlgRefle.c)
+ *     ?StopActivity@SettingsQueryForFeatures@LanguageFeaturesOnDemandSettingsTelemetryProvider@@MEAAXXZ @ 0x180139A70 (-StopActivity@SettingsQueryForFeatures@LanguageFeaturesOnDemandSettingsTelemetryProvider@@MEAAXX.c)
+ *     ?StopActivity@SettingsInstallationRequest@LanguageFeaturesOnDemandSettingsTelemetryProvider@@MEAAXXZ @ 0x18013DFA0 (-StopActivity@SettingsInstallationRequest@LanguageFeaturesOnDemandSettingsTelemetryProvider@@MEA.c)
+ *     ?NotifyFailure@?$ActivityBase@VPersonalizeSettingsLogging@@$00$0CAAAAAAAAAAA@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@UEAA_NAEBUFailureInfo@2@@Z @ 0x1801443E0 (-NotifyFailure@-$ActivityBase@VPersonalizeSettingsLogging@@$00$0CAAAAAAAAAAA@$04U_TlgReflectorTa.c)
+ *     ?NotifyFailure@?$ActivityBase@VPersonalizeSettingsLogging@@$00$0EAAAAAAAAAAA@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@UEAA_NAEBUFailureInfo@2@@Z @ 0x180144760 (-NotifyFailure@-$ActivityBase@VPersonalizeSettingsLogging@@$00$0EAAAAAAAAAAA@$04U_TlgReflectorTa.c)
+ *     ?NotifyFailure@?$ActivityBase@VThemeSettingsLogging@@$00$0EAAAAAAAAAAA@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@UEAA_NAEBUFailureInfo@2@@Z @ 0x180144AE0 (-NotifyFailure@-$ActivityBase@VThemeSettingsLogging@@$00$0EAAAAAAAAAAA@$04U_TlgReflectorTag_Para.c)
+ *     ?StopActivity@BackgroundChooseBackgroundGetPossibleValues@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x180147B70 (-StopActivity@BackgroundChooseBackgroundGetPossibleValues@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@BackgroundChooseBackgroundGetValue@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x180147DD0 (-StopActivity@BackgroundChooseBackgroundGetValue@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@BackgroundChooseBackgroundSetSlideshowImages@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x180148030 (-StopActivity@BackgroundChooseBackgroundSetSlideshowImages@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@BackgroundChooseBackgroundSetValue@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x180148290 (-StopActivity@BackgroundChooseBackgroundSetValue@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@BackgroundChooseBackgroundUpdateWallpaper@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x1801484F0 (-StopActivity@BackgroundChooseBackgroundUpdateWallpaper@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@BackgroundChooseFitGetPossibleValues@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x180148750 (-StopActivity@BackgroundChooseFitGetPossibleValues@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@BackgroundChooseFitGetValue@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x1801489B0 (-StopActivity@BackgroundChooseFitGetValue@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@BackgroundChooseFitSetValue@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x180148C10 (-StopActivity@BackgroundChooseFitSetValue@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@BackgroundColorGetValue@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x180148E70 (-StopActivity@BackgroundColorGetValue@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@BackgroundColorSetValue@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x1801490D0 (-StopActivity@BackgroundColorSetValue@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@BackgroundCycleSlideshowGetPossibleValues@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x180149330 (-StopActivity@BackgroundCycleSlideshowGetPossibleValues@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@BackgroundCycleSlideshowGetValue@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x180149590 (-StopActivity@BackgroundCycleSlideshowGetValue@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@BackgroundCycleSlideshowSetValue@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x1801497F0 (-StopActivity@BackgroundCycleSlideshowSetValue@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@SlideshowShuffleChanged@ThemeSettingsTelemetry@@MEAAXXZ @ 0x180149A50 (-StopActivity@SlideshowShuffleChanged@ThemeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@BackgroundHistoryGetNamedValue@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x18014C250 (-StopActivity@BackgroundHistoryGetNamedValue@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@BackgroundHistorySetValue@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x18014C4B0 (-StopActivity@BackgroundHistorySetValue@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?NotifyFailure@?$ActivityBase@VHandlersBaseTraceLogging@@$00$0EAAAAAAAAAAA@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@UEAA_NAEBUFailureInfo@2@@Z @ 0x180152060 (-NotifyFailure@-$ActivityBase@VHandlersBaseTraceLogging@@$00$0EAAAAAAAAAAA@$04U_TlgReflectorTag_.c)
+ *     ?StopActivity@ColorGetValue@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x180153720 (-StopActivity@ColorGetValue@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@ColorSetValue@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x180153980 (-StopActivity@ColorSetValue@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@CustomColorPickerActivity@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x180153BE0 (-StopActivity@CustomColorPickerActivity@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@LaunchCplByExecutableActivity@HandlersBaseTelemetry@@MEAAXXZ @ 0x180153E40 (-StopActivity@LaunchCplByExecutableActivity@HandlersBaseTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@UwpAppsUseDarkThemeValue@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x1801540A0 (-StopActivity@UwpAppsUseDarkThemeValue@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?NotifyFailure@?$ActivityBase@VPersonalizeSettingsLogging@@$0A@$0A@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@UEAA_NAEBUFailureInfo@2@@Z @ 0x18015BF00 (-NotifyFailure@-$ActivityBase@VPersonalizeSettingsLogging@@$0A@$0A@$04U_TlgReflectorTag_Param0Is.c)
+ *     ?StopActivity@LockScreenChooseBackgroundTypeGetPossibleValues@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x18015CBA0 (-StopActivity@LockScreenChooseBackgroundTypeGetPossibleValues@PersonalizeSettingsTelemetry@@MEAA.c)
+ *     ?StopActivity@LockScreenChooseBackgroundTypeGetValue@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x18015CE00 (-StopActivity@LockScreenChooseBackgroundTypeGetValue@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@LockScreenChooseBackgroundTypeHandleNotification@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x18015D060 (-StopActivity@LockScreenChooseBackgroundTypeHandleNotification@PersonalizeSettingsTelemetry@@MEA.c)
+ *     ?StopActivity@LockScreenChooseBackgroundTypeSetValue@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x18015D2E0 (-StopActivity@LockScreenChooseBackgroundTypeSetValue@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@LockScreenOverlayEnabledGetValue@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x18015E6C0 (-StopActivity@LockScreenOverlayEnabledGetValue@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@LockScreenOverlayEnabledHandleNotification@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x18015E920 (-StopActivity@LockScreenOverlayEnabledHandleNotification@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@LockScreenOverlayEnabledSetValue@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x18015EBA0 (-StopActivity@LockScreenOverlayEnabledSetValue@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@SlideshowDurationGetValue@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x180163170 (-StopActivity@SlideshowDurationGetValue@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@SlideshowDurationSetValue@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x1801633D0 (-StopActivity@SlideshowDurationSetValue@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@SlideshowDuration_GetValue_PossibleValues@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x180163630 (-StopActivity@SlideshowDuration_GetValue_PossibleValues@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@SlideshowDuration_GetValue_Value@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x180163890 (-StopActivity@SlideshowDuration_GetValue_Value@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@SlideshowFolderPickerHandleNotification@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x180163AF0 (-StopActivity@SlideshowFolderPickerHandleNotification@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@SlideshowSourceManagerGetNamedValue@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x180163D70 (-StopActivity@SlideshowSourceManagerGetNamedValue@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@SlideshowSourceManagerHandleNotification@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x180163FD0 (-StopActivity@SlideshowSourceManagerHandleNotification@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@SlideshowSourceManagerSetValue@PersonalizeSettingsTelemetry@@MEAAXXZ @ 0x180164250 (-StopActivity@SlideshowSourceManagerSetValue@PersonalizeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@RevertToCustomThemeActivity@ThemeSettingsTelemetry@@MEAAXXZ @ 0x180169FD0 (-StopActivity@RevertToCustomThemeActivity@ThemeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@ThemeSaveActivity@ThemeSettingsTelemetry@@MEAAXXZ @ 0x18016A230 (-StopActivity@ThemeSaveActivity@ThemeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@DeleteThemeActivity@ThemeSettingsTelemetry@@MEAAXXZ @ 0x18016B990 (-StopActivity@DeleteThemeActivity@ThemeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@SetCurrentThemeActivity@ThemeSettingsTelemetry@@MEAAXXZ @ 0x18016BBF0 (-StopActivity@SetCurrentThemeActivity@ThemeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@ShareThemeActivity@ThemeSettingsTelemetry@@MEAAXXZ @ 0x18016BE50 (-StopActivity@ShareThemeActivity@ThemeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@ThemeCollectionLoadActivity@ThemeSettingsTelemetry@@MEAAXXZ @ 0x180176C20 (-StopActivity@ThemeCollectionLoadActivity@ThemeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@ThemeDownloadedFromStoreAndAppliedActivity@ThemeSettingsTelemetry@@MEAAXXZ @ 0x180176E80 (-StopActivity@ThemeDownloadedFromStoreAndAppliedActivity@ThemeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@ThemeUninstalledFromSettingsActivity@ThemeSettingsTelemetry@@MEAAXXZ @ 0x1801770E0 (-StopActivity@ThemeUninstalledFromSettingsActivity@ThemeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?NotifyFailure@?$ActivityBase@VCorpDeviceManagementSettingsLogging@@$00$0CAAAAAAAAAAA@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@UEAA_NAEBUFailureInfo@2@@Z @ 0x18017F5E0 (-NotifyFailure@-$ActivityBase@VCorpDeviceManagementSettingsLogging@@$00$0CAAAAAAAAAAA@$04U_TlgRe.c)
+ *     ?StopActivity@WebAuth@CorpDeviceManagementSettingsTelemetry@@MEAAXXZ @ 0x180180140 (-StopActivity@WebAuth@CorpDeviceManagementSettingsTelemetry@@MEAAXXZ.c)
+ *     ?NotifyFailure@?$ActivityBase@VSettingsHandlersLogging@@$00$0EAAAAAAAAAAA@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@UEAA_NAEBUFailureInfo@2@@Z @ 0x1801993F0 (-NotifyFailure@-$ActivityBase@VSettingsHandlersLogging@@$00$0EAAAAAAAAAAA@$04U_TlgReflectorTag_P.c)
+ *     ?StopActivity@RadioEnabledActivity@RadioSettingsTelemetry@@MEAAXXZ @ 0x18019A720 (-StopActivity@RadioEnabledActivity@RadioSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@SetStartImageFromPicker@ThemeSettingsTelemetry@@MEAAXXZ @ 0x1801A9610 (-StopActivity@SetStartImageFromPicker@ThemeSettingsTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@LaunchCplByNameActivity@HandlersBaseTelemetry@@MEAAXXZ @ 0x1801ACA30 (-StopActivity@LaunchCplByNameActivity@HandlersBaseTelemetry@@MEAAXXZ.c)
+ *     ?InfoV_@InputDialTraceProvider@InputDial@@QEAAXPEBD0I0PEAD@Z @ 0x1801C0840 (-InfoV_@InputDialTraceProvider@InputDial@@QEAAXPEBD0I0PEAD@Z.c)
+ *     ?OnErrorReported@InputDialTraceProvider@InputDial@@UEAAX_NAEBUFailureInfo@wil@@@Z @ 0x1801C0E90 (-OnErrorReported@InputDialTraceProvider@InputDial@@UEAAX_NAEBUFailureInfo@wil@@@Z.c)
+ *     ?NotifyFailure@?$ActivityBase@VInputDialTelemetry@InputDial@@$00$0A@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@UEAA_NAEBUFailureInfo@2@@Z @ 0x1801D5BC0 (-NotifyFailure@-$ActivityBase@VInputDialTelemetry@InputDial@@$00$0A@$04U_TlgReflectorTag_Param0I.c)
+ *     ?ReportStopActivity@?$ActivityBase@VInputDialTelemetry@InputDial@@$00$0A@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@AEAAXJ@Z @ 0x1801D6618 (-ReportStopActivity@-$ActivityBase@VInputDialTelemetry@InputDial@@$00$0A@$04U_TlgReflectorTag_Pa.c)
+ *     ?StopActivity@SettingsSingletonInitActivity@InputDialTelemetry@InputDial@@MEAAXXZ @ 0x1801D6EE0 (-StopActivity@SettingsSingletonInitActivity@InputDialTelemetry@InputDial@@MEAAXXZ.c)
+ *     ?StopActivity@SettingsRetrieveModernAppsActivity@InputDialTelemetry@InputDial@@MEAAXXZ @ 0x1801DE1B0 (-StopActivity@SettingsRetrieveModernAppsActivity@InputDialTelemetry@InputDial@@MEAAXXZ.c)
+ *     ?NotifyFailure@?$ActivityBase@VLanguageComponentsInstallerTelemetryProvider@@$0A@$0A@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@UEAA_NAEBUFailureInfo@2@@Z @ 0x1802028A0 (-NotifyFailure@-$ActivityBase@VLanguageComponentsInstallerTelemetryProvider@@$0A@$0A@$04U_TlgRef.c)
+ *     ?Stop@InstallationRequest@LanguageComponentsInstallerTelemetry@@QEAAXAEBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@Z @ 0x180203190 (-Stop@InstallationRequest@LanguageComponentsInstallerTelemetry@@QEAAXAEBV-$basic_string@GU-$char.c)
+ *     ?Stop@UninstallationRequest@LanguageComponentsInstallerTelemetry@@QEAAXAEBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@Z @ 0x18020343C (-Stop@UninstallationRequest@LanguageComponentsInstallerTelemetry@@QEAAXAEBV-$basic_string@GU-$ch.c)
+ *     ?StopActivity@InstallationRequest@LanguageComponentsInstallerTelemetry@@MEAAXXZ @ 0x1802036F0 (-StopActivity@InstallationRequest@LanguageComponentsInstallerTelemetry@@MEAAXXZ.c)
+ *     ?StopActivity@UninstallationRequest@LanguageComponentsInstallerTelemetry@@MEAAXXZ @ 0x180203970 (-StopActivity@UninstallationRequest@LanguageComponentsInstallerTelemetry@@MEAAXXZ.c)
+ *     ?NotifyFailure@?$ActivityBase@VShellPlacementLogging@Logging@CreativeFramework@@$0A@$0A@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@UEAA_NAEBUFailureInfo@2@@Z @ 0x1802390C0 (-NotifyFailure@-$ActivityBase@VShellPlacementLogging@Logging@CreativeFramework@@$0A@$0A@$04U_Tlg.c)
+ *     ?Stop@IsPolicyAllowedActivity@ShellPlacementTelemetry@Logging@CreativeFramework@@QEAAX_N@Z @ 0x180239468 (-Stop@IsPolicyAllowedActivity@ShellPlacementTelemetry@Logging@CreativeFramework@@QEAAX_N@Z.c)
+ *     ?StopActivity@IsPolicyAllowedActivity@ShellPlacementTelemetry@Logging@CreativeFramework@@MEAAXXZ @ 0x180239730 (-StopActivity@IsPolicyAllowedActivity@ShellPlacementTelemetry@Logging@CreativeFramework@@MEAAXXZ.c)
+ * Callees:
+ *     <none>
+ */
+
+void __stdcall TlgCreateSz(PEVENT_DATA_DESCRIPTOR pDesc, LPCSTR psz)
+{
+  __int64 v2; // rax
+  LPCSTR v3; // r8
+
+  LODWORD(v2) = 0;
+  v3 = MultiByteStr;
+  if ( psz )
+  {
+    v3 = psz;
+    v2 = -1LL;
+    do
+      ++v2;
+    while ( psz[v2] );
+  }
+  *((_DWORD *)pDesc + 3) = 0;
+  *((_DWORD *)pDesc + 2) = v2 + 1;
+  *(_QWORD *)pDesc = v3;
+}

@@ -1,0 +1,45 @@
+/*
+ * XREFs of ?GetAccessibleName@SwitchItemThumbnailElement@@UEAAJPEAPEAG@Z @ 0x180336D40
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_Hr_NoOriginate@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180049890 (-Return_Hr_NoOriginate@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ @ 0x180081130 (-_Free@-$NativeString@V-$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ.c)
+ *     _guard_dispatch_icall_nop @ 0x180128140 (_guard_dispatch_icall_nop.c)
+ *     ?Initialize@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@QEAAJAEBV123@@Z @ 0x1801B6678 (-Initialize@-$NativeString@V-$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@QEAAJAEBV12.c)
+ */
+
+__int64 __fastcall SwitchItemThumbnailElement::GetAccessibleName(SwitchItemThumbnailElement *this, wchar_t **ppszName)
+{
+  ObservableProperty<Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short> > > *v3; // rax
+  HRESULT v4; // eax
+  unsigned int v5; // ebx
+  wchar_t *pszStringData; // rax
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short> > text; // [rsp+20h] [rbp-28h] BYREF
+  void *retaddr; // [rsp+48h] [rbp+0h]
+
+  *ppszName = 0LL;
+  memset(&text, 0, sizeof(text));
+  v3 = this->m_switchItem.ptr_->GetTitle(this->m_switchItem.ptr_);
+  v4 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
+         &text,
+         &v3->_pProp);
+  v5 = v4;
+  if ( v4 >= 0 )
+  {
+    pszStringData = text._pszStringData;
+    memset(&text, 0, sizeof(text));
+    v5 = 0;
+    *ppszName = pszStringData;
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr_NoOriginate(
+      retaddr,
+      0x48u,
+      "shell\\twinui\\multitaskingview\\lib\\switchitemthumbnailelement.cpp",
+      v4);
+  }
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(&text);
+  return v5;
+}

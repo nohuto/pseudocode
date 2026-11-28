@@ -1,0 +1,42 @@
+/*
+ * XREFs of ?_Tidy@?$vector@V?$shared_ptr@U?$_Task_impl@E@details@Concurrency@@@std@@V?$allocator@V?$shared_ptr@U?$_Task_impl@E@details@Concurrency@@@std@@@2@@std@@IEAAXXZ @ 0x1801421F8
+ * Callers:
+ *     _DeleteUserDictionary_::_1_::dtor$0 @ 0x1800640DF (_DeleteUserDictionary_--_1_--dtor$0.c)
+ *     ??1?$vector@V?$shared_ptr@U?$_Task_impl@E@details@Concurrency@@@std@@V?$allocator@V?$shared_ptr@U?$_Task_impl@E@details@Concurrency@@@std@@@2@@std@@QEAA@XZ @ 0x1801421EC (--1-$vector@V-$shared_ptr@U-$_Task_impl@E@details@Concurrency@@@std@@V-$allocator@V-$shared_ptr@.c)
+ *     ?DeleteIMEHistory@@YAJ_N@Z @ 0x1801430B0 (-DeleteIMEHistory@@YAJ_N@Z.c)
+ *     _DeleteIMEHistory_::_1_::dtor$0 @ 0x180143260 (_DeleteIMEHistory_--_1_--dtor$0.c)
+ *     ?_CancelInternal@?$task_completion_event@E@Concurrency@@AEBA_NXZ @ 0x18014342C (-_CancelInternal@-$task_completion_event@E@Concurrency@@AEBA_NXZ.c)
+ *     ?_Destroy@?$_Ref_count_obj@U?$_Task_completion_event_impl@E@details@Concurrency@@@std@@EEAAXXZ @ 0x180143990 (-_Destroy@-$_Ref_count_obj@U-$_Task_completion_event_impl@E@details@Concurrency@@@std@@EEAAXXZ.c)
+ *     ?set@?$task_completion_event@E@Concurrency@@QEBA_NE@Z @ 0x180144E3C (-set@-$task_completion_event@E@Concurrency@@QEBA_NE@Z.c)
+ * Callees:
+ *     ?_Decref@_Ref_count_base@std@@QEAAXXZ @ 0x180014960 (-_Decref@_Ref_count_base@std@@QEAAXXZ.c)
+ */
+
+void __fastcall std::vector<std::shared_ptr<Concurrency::details::_Task_impl<unsigned char>>>::_Tidy(__int64 a1)
+{
+  _QWORD *v1; // rbx
+  _QWORD *v3; // rsi
+  std::_Ref_count_base *v4; // rcx
+
+  v1 = *(_QWORD **)a1;
+  if ( *(_QWORD *)a1 )
+  {
+    v3 = *(_QWORD **)(a1 + 8);
+    if ( v1 != v3 )
+    {
+      do
+      {
+        v4 = (std::_Ref_count_base *)v1[1];
+        if ( v4 )
+          std::_Ref_count_base::_Decref(v4);
+        v1 += 2;
+      }
+      while ( v1 != v3 );
+      v1 = *(_QWORD **)a1;
+    }
+    operator delete(v1);
+    *(_QWORD *)a1 = 0LL;
+    *(_QWORD *)(a1 + 8) = 0LL;
+    *(_QWORD *)(a1 + 16) = 0LL;
+  }
+}

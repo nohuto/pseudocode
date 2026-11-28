@@ -1,0 +1,98 @@
+/*
+ * XREFs of UsbDevice_Delete @ 0x1C00077C0
+ * Callers:
+ *     UsbDevice_Create @ 0x1C0007430 (UsbDevice_Create.c)
+ * Callees:
+ *     StateMachineEngine_EventAdd @ 0x1C00122C0 (StateMachineEngine_EventAdd.c)
+ *     Template_pppqqQ6 @ 0x1C0016EC8 (Template_pppqqQ6.c)
+ *     _guard_dispatch_icall_nop @ 0x1C0019FD0 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall UsbDevice_Delete(__int64 a1, __int64 a2)
+{
+  __int64 v3; // rbx
+  __int64 v4; // r14
+  _QWORD *v5; // rsi
+  KIRQL v6; // r12
+  _QWORD *i; // r8
+  ULONG_PTR v8; // r8
+  _QWORD *v9; // rdi
+  KIRQL v10; // r8
+  __int64 v11; // rdx
+  __int64 v12; // r8
+  _QWORD *j; // rax
+  __int64 v14; // rdx
+  _QWORD *v15; // rcx
+  __int64 v16; // rdi
+  _QWORD *v18; // [rsp+50h] [rbp-10h] BYREF
+  _QWORD *v19; // [rsp+58h] [rbp-8h]
+
+  v3 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, void *))(WdfFunctions_01015 + 1616))(
+         WdfDriverGlobals,
+         a2,
+         off_1C001E0B8);
+  v4 = *(_QWORD *)(v3 + 24);
+  v5 = (_QWORD *)(v3 + 416);
+  v6 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v3 + 408));
+  if ( (_QWORD *)*v5 != v5 )
+  {
+    for ( i = (_QWORD *)*v5; ; i = (_QWORD *)*v9 )
+    {
+      v8 = (ULONG_PTR)(i - 7);
+      v9 = (_QWORD *)(v8 + 56);
+      if ( v5 == (_QWORD *)(v8 + 56) )
+        break;
+      if ( *(_BYTE *)(v4 + 921) || *(_BYTE *)(v8 + 122) )
+        KeBugCheckEx(0x144u, 0x804uLL, v8, *(_QWORD *)(v8 + 8), 0LL);
+      ObfDereferenceObjectWithTag(*(PVOID *)(v8 + 8), (ULONG)RootHub_USBDInterfaceV1Unregister);
+    }
+  }
+  KeReleaseSpinLock((PKSPIN_LOCK)(v3 + 408), v6);
+  *(_BYTE *)(v3 + 378) = 1;
+  v10 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v4 + 400));
+  v11 = *(_QWORD *)(v3 + 96);
+  if ( v11 == v3 + 96 )
+  {
+    v19 = &v18;
+    v18 = &v18;
+  }
+  else
+  {
+    v18 = *(_QWORD **)(v3 + 96);
+    v19 = *(_QWORD **)(v3 + 104);
+    *(_QWORD *)(v11 + 8) = &v18;
+    *v19 = &v18;
+    *(_QWORD *)(v3 + 104) = v3 + 96;
+    *(_QWORD *)(v3 + 96) = v3 + 96;
+  }
+  KeReleaseSpinLock((PKSPIN_LOCK)(v4 + 400), v10);
+  v12 = (__int64)(v18 - 22);
+  for ( j = v18; ; j = (_QWORD *)(v16 + 176) )
+  {
+    v16 = *j - 176LL;
+    if ( &v18 == j )
+      break;
+    v14 = *j;
+    v15 = (_QWORD *)j[1];
+    if ( *(_QWORD **)(*j + 8LL) != j || (_QWORD *)*v15 != j )
+      __fastfail(3u);
+    *v15 = v14;
+    *(_QWORD *)(v14 + 8) = v15;
+    j[1] = 0LL;
+    *j = 0LL;
+    StateMachineEngine_EventAdd(v12 + 272, 3957522529LL);
+    v12 = v16;
+  }
+  if ( (Microsoft_Windows_USB_UCXEnableBits & 2) != 0 )
+    Template_pppqqQ6(
+      (unsigned int)&v18,
+      (unsigned int)&UCX_ETW_EVENT_UCX_DEVICE_DELETE,
+      0,
+      *(_QWORD *)(*(_QWORD *)(v3 + 24) + 40LL),
+      *(_QWORD *)(v3 + 32),
+      *(_QWORD *)(v3 + 16),
+      *(_DWORD *)(v3 + 236),
+      *(_DWORD *)(v3 + 252),
+      v3 + 260);
+  return (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64))(WdfFunctions_01015 + 1664))(WdfDriverGlobals, a2);
+}

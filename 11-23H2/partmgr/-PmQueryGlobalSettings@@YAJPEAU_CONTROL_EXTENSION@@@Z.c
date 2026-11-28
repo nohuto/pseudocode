@@ -1,9 +1,9 @@
 /*
- * XREFs of ?PmQueryGlobalSettings@@YAJPEAU_CONTROL_EXTENSION@@@Z @ 0x1C002A404
+ * XREFs of ?PmQueryGlobalSettings@@YAJPEAU_CONTROL_EXTENSION@@@Z @ 0x1C002B588
  * Callers:
- *     DriverEntry @ 0x1C002A078 (DriverEntry.c)
+ *     DriverEntry @ 0x1C002B1F8 (DriverEntry.c)
  * Callees:
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
  */
 
 __int64 __fastcall PmQueryGlobalSettings(struct _CONTROL_EXTENSION *a1)

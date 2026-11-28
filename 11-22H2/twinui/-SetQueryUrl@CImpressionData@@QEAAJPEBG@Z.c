@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?SetQueryUrl@CImpressionData@@QEAAJPEBG@Z @ 0x1801DAAAC
+ * Callers:
+ *     ?SetActiveUrl@CConnectedSearchShellService@@UEAAJPEBG@Z @ 0x1801BF6C0 (-SetActiveUrl@CConnectedSearchShellService@@UEAAJPEBG@Z.c)
+ * Callees:
+ *     ?_Initialize@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAJPEBG_K@Z @ 0x18003C860 (-_Initialize@-$NativeString@V-$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAJPEBG_.c)
+ *     ?InternalUnlock@SyncLockExclusive@Details@Wrappers@WRL@Microsoft@@AEAAXXZ @ 0x18005F92C (-InternalUnlock@SyncLockExclusive@Details@Wrappers@WRL@Microsoft@@AEAAXXZ.c)
+ */
+
+__int64 __fastcall CImpressionData::SetQueryUrl(RTL_SRWLOCK *this, const unsigned __int16 *a2)
+{
+  RTL_SRWLOCK *v2; // rbx
+  __int64 v5; // r9
+  RTL_SRWLOCK *v7; // [rsp+30h] [rbp+8h] BYREF
+
+  v2 = this + 2;
+  AcquireSRWLockExclusive(this + 2);
+  v7 = v2;
+  LODWORD(v2) = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
+                  (__int64)&this[27],
+                  (__int64)a2,
+                  0xFFFFFFFFFFFFFFFFuLL,
+                  v5);
+  Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v7);
+  return (unsigned int)v2;
+}

@@ -1,0 +1,43 @@
+/*
+ * XREFs of ??$FeaturedAppInfo@AEAPEBGAEAPEBG@OpenWithTelemetry@@SAXAEAPEBG0@Z @ 0x18026C5B0
+ * Callers:
+ *     ?GetFeaturedAppStringId@CImmersiveOpenWithUI@@CAJPEBG0PEAH@Z @ 0x18027D330 (-GetFeaturedAppStringId@CImmersiveOpenWithUI@@CAJPEBG0PEAH@Z.c)
+ * Callees:
+ *     _tlgKeywordOn @ 0x18003ED8C (_tlgKeywordOn.c)
+ *     ?get@?$static_lazy@VOpenWithLogging@@@details@wil@@QEAAPEAVOpenWithLogging@@P6AXXZ@Z @ 0x18010D022 (-get@-$static_lazy@VOpenWithLogging@@@details@wil@@QEAAPEAVOpenWithLogging@@P6AXXZ@Z.c)
+ *     ??$Write@U?$_tlgWrapSz@G@@U1@U?$_tlgWrapperByVal@$07@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapSz@G@@3AEBU?$_tlgWrapperByVal@$07@@@Z @ 0x18026CC18 (--$Write@U-$_tlgWrapSz@G@@U1@U-$_tlgWrapperByVal@$07@@@-$_tlgWriteTemplate@$$A6AJPEBU_tlgProvide.c)
+ */
+
+char __fastcall OpenWithTelemetry::FeaturedAppInfo<unsigned short const * &,unsigned short const * &>(
+        __int64 *a1,
+        __int64 *a2)
+{
+  _QWORD *v4; // rax
+  _DWORD *v5; // rcx
+  int v6; // ecx
+  __int64 v8[3]; // [rsp+40h] [rbp-18h] BYREF
+  __int64 v9; // [rsp+70h] [rbp+18h] BYREF
+  __int64 v10; // [rsp+78h] [rbp+20h] BYREF
+
+  v4 = wil::details::static_lazy<OpenWithLogging>::get(
+         (__int64)a1,
+         (void (__cdecl *)())_lambda_3985698d72c080382b38ab1d00b66293_::_lambda_invoker_cdecl_);
+  v5 = (_DWORD *)v4[1];
+  if ( *v5 > 5u )
+  {
+    LOBYTE(v4) = tlgKeywordOn((__int64)v5, 0x400000000000LL);
+    if ( (_BYTE)v4 )
+    {
+      v10 = *a2;
+      v8[0] = *a1;
+      v9 = 0x1000000LL;
+      LOBYTE(v4) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<8>>(
+                     v6,
+                     (int)&dword_1804B3C22,
+                     (__int64)v8,
+                     (__int64)&v10,
+                     (__int64)&v9);
+    }
+  }
+  return (char)v4;
+}

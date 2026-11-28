@@ -1,8 +1,8 @@
 /*
- * XREFs of ?Flush@PM_DRIVE@@QEAAJXZ @ 0x1C001EFE0
+ * XREFs of ?Flush@PM_DRIVE@@QEAAJXZ @ 0x1C0020460
  * Callers:
- *     PmCreateSpacesMetadata @ 0x1C001EEA8 (PmCreateSpacesMetadata.c)
- *     PmDeleteSpacesMetadata @ 0x1C001F13C (PmDeleteSpacesMetadata.c)
+ *     PmCreateSpacesMetadata @ 0x1C0020328 (PmCreateSpacesMetadata.c)
+ *     PmDeleteSpacesMetadata @ 0x1C00205BC (PmDeleteSpacesMetadata.c)
  * Callees:
  *     <none>
  */
@@ -11,7 +11,7 @@ NTSTATUS __fastcall PM_DRIVE::Flush(PM_DRIVE *this)
 {
   PIRP v2; // rax
   NTSTATUS result; // eax
-  struct _IO_STATUS_BLOCK IoStatusBlock; // [rsp+40h] [rbp-38h] BYREF
+  _IO_STATUS_BLOCK IoStatusBlock; // [rsp+40h] [rbp-38h] BYREF
   struct _KEVENT Event; // [rsp+50h] [rbp-28h] BYREF
 
   memset(&Event, 0, sizeof(Event));
@@ -27,7 +27,7 @@ NTSTATUS __fastcall PM_DRIVE::Flush(PM_DRIVE *this)
          &IoStatusBlock);
   if ( !v2 )
     return -1073741670;
-  v2->Tail.Overlay.CurrentStackLocation[-1].Flags |= 2u;
+  *(_BYTE *)(*((_QWORD *)v2 + 23) - 70LL) |= 2u;
   result = IofCallDriver(*(PDEVICE_OBJECT *)(*((_QWORD *)this + 73) + 8LL), v2);
   if ( result == 259 )
   {

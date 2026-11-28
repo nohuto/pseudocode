@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?StartSwipe@CEdgeInvoker@@UEAAJIUtagPOINT@@@Z @ 0x180401E60
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_UpdateMonitorState@CEdgeInvoker@@IEAAJXZ @ 0x180012574 (-_UpdateMonitorState@CEdgeInvoker@@IEAAJXZ.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800276B0 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x1800E7C20 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CEdgeInvoker::StartSwipe(IUnknown **this, __int64 a2, struct tagPOINT a3)
+{
+  IUnknown **v3; // rsi
+  int updated; // eax
+  __int64 v7; // rdx
+  unsigned int v8; // edi
+  IUnknown *v10; // rax
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+
+  v3 = this - 5;
+  updated = CEdgeInvoker::_UpdateMonitorState(this - 5);
+  v8 = updated;
+  if ( updated >= 0 )
+  {
+    v10 = *v3;
+    *((_BYTE *)this + 33) = 1;
+    LOBYTE(v7) = 1;
+    ((void (__fastcall *)(IUnknown **, __int64, struct tagPOINT, __int64))v10[7].__vftable)(v3, v7, a3, 4LL);
+    return 0LL;
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)0x95,
+      (__int64)"shell\\lib\\edgeinvoker\\edgeinvoker.cpp",
+      (const char *)(unsigned int)updated);
+    return v8;
+  }
+}

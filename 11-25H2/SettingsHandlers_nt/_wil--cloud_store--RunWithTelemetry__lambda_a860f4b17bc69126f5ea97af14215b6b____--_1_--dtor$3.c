@@ -1,0 +1,14 @@
+/*
+ * XREFs of _wil::cloud_store::RunWithTelemetry__lambda_a860f4b17bc69126f5ea97af14215b6b____::_1_::dtor$3 @ 0x1802D26EF
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall wil::cloud_store::RunWithTelemetry__lambda_a860f4b17bc69126f5ea97af14215b6b____::_1_::dtor_3(
+        __int64 a1,
+        __int64 a2)
+{
+  wil::cloud_store::~cloud_store(*(wil::cloud_store **)(a2 + 72));
+}

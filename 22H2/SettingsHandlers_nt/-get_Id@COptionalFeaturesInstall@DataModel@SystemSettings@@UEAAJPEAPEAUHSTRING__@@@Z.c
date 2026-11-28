@@ -1,0 +1,14 @@
+/*
+ * XREFs of ?get_Id@COptionalFeaturesInstall@DataModel@SystemSettings@@UEAAJPEAPEAUHSTRING__@@@Z @ 0x1801649E0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __fastcall SystemSettings::DataModel::COptionalFeaturesInstall::get_Id(
+        SystemSettings::DataModel::COptionalFeaturesInstall *this,
+        HSTRING *a2)
+{
+  return WindowsCreateString((PCNZWCH)L"SystemSettings_Optional_Features_Add", 0x24u, a2);
+}

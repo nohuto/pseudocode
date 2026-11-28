@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?CanRemove@CPerWindowNotificationQueue@@UEAA_NXZ @ 0x1800B2650
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+bool __fastcall CPerWindowNotificationQueue::CanRemove(RTL_SRWLOCK *this)
+{
+  bool v2; // bl
+
+  AcquireSRWLockExclusive(this + 6);
+  v2 = 0;
+  if ( !LOBYTE(this[8].Ptr) && !this[3].Ptr )
+    v2 = HIDWORD(this[8].Ptr) == 2;
+  ReleaseSRWLockExclusive(this + 6);
+  return v2;
+}

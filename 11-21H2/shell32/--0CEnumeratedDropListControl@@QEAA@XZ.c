@@ -1,0 +1,21 @@
+/*
+ * XREFs of ??0CEnumeratedDropListControl@@QEAA@XZ @ 0x18035C2D0
+ * Callers:
+ *     CDropListControl_CreateInstance @ 0x180361870 (CDropListControl_CreateInstance.c)
+ * Callees:
+ *     ??0CDropListControlBase@@QEAA@XZ @ 0x18035C244 (--0CDropListControlBase@@QEAA@XZ.c)
+ */
+
+CEnumeratedDropListControl *__fastcall CEnumeratedDropListControl::CEnumeratedDropListControl(
+        CEnumeratedDropListControl *this)
+{
+  CDropListControlBase::CDropListControlBase(this);
+  *(_QWORD *)this = &CEnumeratedDropListControl::`vftable'{for `CObjectWithSite'};
+  *((_QWORD *)this + 2) = &CEnumeratedDropListControl::`vftable'{for `IAccessible'};
+  *((_QWORD *)this + 3) = &CBooleanDropListControl::`vftable'{for `IOleWindow'};
+  *((_QWORD *)this + 4) = &CCalendarControl::`vftable'{for `IEnumVARIANT'};
+  *((_QWORD *)this + 7) = &CStaticPropertyControl::`vftable'{for `IInputObject'};
+  *((_QWORD *)this + 8) = &CEnumeratedDropListControl::`vftable'{for `IPropertyControl'};
+  *((_QWORD *)this + 9) = &CDropListControlBase::`vftable'{for `IDrawPropertyControl'};
+  return this;
+}

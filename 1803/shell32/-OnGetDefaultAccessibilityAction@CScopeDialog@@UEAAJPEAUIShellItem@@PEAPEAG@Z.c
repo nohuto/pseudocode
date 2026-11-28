@@ -1,0 +1,56 @@
+/*
+ * XREFs of ?OnGetDefaultAccessibilityAction@CScopeDialog@@UEAAJPEAUIShellItem@@PEAPEAG@Z @ 0x180199AF0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?SHSysAllocString@@YAJPEBGPEAPEAG@Z @ 0x1800C3834 (-SHSysAllocString@@YAJPEBGPEAPEAG@Z.c)
+ *     __security_check_cookie @ 0x1800DF240 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1800ECC70 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CScopeDialog::OnGetDefaultAccessibilityAction(
+        CScopeDialog *this,
+        struct IShellItem *a2,
+        unsigned __int16 **a3)
+{
+  __int64 result; // rax
+  const unsigned __int16 *v6; // rcx
+  int v7; // [rsp+20h] [rbp-18h] BYREF
+
+  result = 2147500037LL;
+  if ( *((_QWORD *)this + 21) )
+  {
+    if ( *((_QWORD *)this + 22) )
+    {
+      result = (*(__int64 (__fastcall **)(_QWORD, struct IShellItem *, int *))(**((_QWORD **)this + 4) + 112LL))(
+                 *((_QWORD *)this + 4),
+                 a2,
+                 &v7);
+      if ( (int)result >= 0 )
+      {
+        if ( v7 == 1 )
+        {
+LABEL_8:
+          v6 = (const unsigned __int16 *)*((_QWORD *)this + 20);
+          return SHSysAllocString(v6, a3);
+        }
+        if ( v7 != 2 )
+        {
+          if ( v7 != 3 )
+          {
+            if ( v7 == 4 )
+              goto LABEL_8;
+LABEL_12:
+            v6 = (const unsigned __int16 *)*((_QWORD *)this + 22);
+            return SHSysAllocString(v6, a3);
+          }
+          if ( (*((_BYTE *)this + 56) & 4) != 0 )
+            goto LABEL_12;
+        }
+        v6 = (const unsigned __int16 *)*((_QWORD *)this + 21);
+        return SHSysAllocString(v6, a3);
+      }
+    }
+  }
+  return result;
+}

@@ -1,65 +1,65 @@
 /*
- * XREFs of PmIoctlDsm @ 0x1C001D9C0
+ * XREFs of PmIoctlDsm @ 0x1C001EE40
  * Callers:
- *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C00038D0 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0003900 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
- *     PmIoctlRedirect @ 0x1C001DAB0 (PmIoctlRedirect.c)
- *     ?PmIoctlDsmConversionQuery@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C001E800 (-PmIoctlDsmConversionQuery@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     PmIoctlRedirect @ 0x1C001EF30 (PmIoctlRedirect.c)
+ *     ?PmIoctlDsmConversionQuery@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C001FC80 (-PmIoctlDsmConversionQuery@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  */
 
 __int64 __fastcall PmIoctlDsm(struct _DEVICE_OBJECT *a1, struct _IRP *a2)
 {
-  struct _IO_STACK_LOCATION *CurrentStackLocation; // r11
-  unsigned int Options; // r9d
-  struct _IRP *MasterIrp; // rcx
+  __int64 v2; // r11
+  unsigned int v5; // r9d
+  _DWORD *v6; // rcx
   unsigned int v7; // ebx
   unsigned int v9; // edx
-  unsigned int IrpCount; // r8d
+  unsigned int v10; // r8d
   bool v11; // zf
-  unsigned int MdlAddress_high; // r9d
+  unsigned int v12; // r9d
   bool v13; // cf
 
-  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
-  Options = CurrentStackLocation->Parameters.Create.Options;
-  if ( Options < 0x1C )
+  v2 = *((_QWORD *)a2 + 23);
+  v5 = *(_DWORD *)(v2 + 16);
+  if ( v5 < 0x1C )
   {
     v7 = -1073741820;
     goto LABEL_20;
   }
-  MasterIrp = a2->AssociatedIrp.MasterIrp;
-  if ( *(_DWORD *)(&MasterIrp->Size + 1) == -2147483620 )
+  v6 = (_DWORD *)*((_QWORD *)a2 + 3);
+  if ( v6[1] == -2147483620 )
   {
-    v9 = *(&MasterIrp->Flags + 1);
-    if ( ((__int64)MasterIrp->MdlAddress & 1) != 0 )
+    v9 = v6[5];
+    if ( (v6[2] & 1) != 0 )
     {
       if ( v9 )
         goto LABEL_22;
-      IrpCount = MasterIrp->AssociatedIrp.IrpCount;
-      v11 = IrpCount == 0;
+      v10 = v6[6];
+      v11 = v10 == 0;
     }
     else
     {
       if ( v9 < 0x1C )
         goto LABEL_22;
-      if ( v9 > Options )
+      if ( v9 > v5 )
         goto LABEL_22;
       if ( (v9 & 7) != 0 )
         goto LABEL_22;
-      IrpCount = MasterIrp->AssociatedIrp.IrpCount;
-      if ( IrpCount < 0x10 || IrpCount > Options - v9 || (IrpCount & 0xF) != 0 )
+      v10 = v6[6];
+      if ( v10 < 0x10 || v10 > v5 - v9 || (v10 & 0xF) != 0 )
         goto LABEL_22;
-      v11 = IrpCount == 16;
+      v11 = v10 == 16;
     }
     if ( v11 )
     {
-      MdlAddress_high = HIDWORD(MasterIrp->MdlAddress);
-      v13 = v9 < MdlAddress_high;
-      if ( v9 <= MdlAddress_high )
+      v12 = v6[3];
+      v13 = v9 < v12;
+      if ( v9 <= v12 )
       {
 LABEL_17:
-        if ( !v13 || IrpCount + v9 <= MdlAddress_high )
+        if ( !v13 || v10 + v9 <= v12 )
         {
-          if ( CurrentStackLocation->Parameters.Read.Length < 0x38 )
+          if ( *(_DWORD *)(v2 + 8) < 0x38u )
             v7 = -1073741789;
           else
             v7 = PmIoctlDsmConversionQuery(a1, a2);
@@ -67,16 +67,16 @@ LABEL_17:
         }
         goto LABEL_22;
       }
-      if ( MdlAddress_high + MasterIrp->Flags <= v9 )
+      if ( v12 + v6[4] <= v9 )
       {
-        v13 = v9 < MdlAddress_high;
+        v13 = v9 < v12;
         goto LABEL_17;
       }
     }
 LABEL_22:
     v7 = -1073741811;
 LABEL_20:
-    a2->IoStatus.Status = v7;
+    *((_DWORD *)a2 + 12) = v7;
     IofCompleteRequest(a2, 0);
     return v7;
   }

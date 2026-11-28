@@ -1,0 +1,12 @@
+/*
+ * XREFs of _re2::DFA::AddToQueue_::_1_::dtor$3 @ 0x180364D10
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall re2::DFA::AddToQueue_::_1_::dtor_3(__int64 a1, __int64 a2)
+{
+  return std::ostream::~ostream<char,std::char_traits<char>>(*(_QWORD *)(a2 + 352) + 16LL);
+}

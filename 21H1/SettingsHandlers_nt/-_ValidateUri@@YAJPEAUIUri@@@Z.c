@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?_ValidateUri@@YAJPEAUIUri@@@Z @ 0x18020EC58
+ * Callers:
+ *     ?_ValidateAndConvertMsAppxUri@@YAJPEBG0PEAPEAG@Z @ 0x18020EFB4 (-_ValidateAndConvertMsAppxUri@@YAJPEBG0PEAPEAG@Z.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x18023A190 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall _ValidateUri(struct IUri *a1)
+{
+  signed int v2; // ebx
+  int v4; // [rsp+40h] [rbp+8h] BYREF
+  LPCWCH lpString1; // [rsp+48h] [rbp+10h] BYREF
+
+  v2 = ((__int64 (__fastcall *)(struct IUri *, LPCWCH *))a1->GetSchemeName)(a1, &lpString1);
+  if ( v2 )
+  {
+    if ( v2 >= 0 )
+      return (unsigned int)-2147024809;
+  }
+  else
+  {
+    v2 = -2147024809;
+    if ( CompareStringOrdinal(lpString1, -1, L"ms-appx", -1, 1) == 2 )
+    {
+      v2 = ((__int64 (__fastcall *)(struct IUri *, int *))a1->GetProperties)(a1, &v4);
+      if ( v2 >= 0 )
+        v2 = (v4 & 0x141C1) != 321 ? 0x80070057 : 0;
+    }
+    SysFreeString((BSTR)lpString1);
+  }
+  return (unsigned int)v2;
+}

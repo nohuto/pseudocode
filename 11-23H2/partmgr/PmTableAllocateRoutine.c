@@ -1,12 +1,12 @@
 /*
- * XREFs of PmTableAllocateRoutine @ 0x1C001C0B0
+ * XREFs of PmTableAllocateRoutine @ 0x1C001D4A0
  * Callers:
  *     <none>
  * Callees:
  *     <none>
  */
 
-__int64 __fastcall PmTableAllocateRoutine(struct _RTL_AVL_TABLE *Table, CLONG ByteSize)
+__int64 __fastcall PmTableAllocateRoutine(_RTL_AVL_TABLE *a1, unsigned int a2)
 {
-  return ExAllocatePool2(258LL, ByteSize, 1163160912LL);
+  return ExAllocatePool2(258LL, a2, 1163160912LL);
 }

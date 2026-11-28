@@ -1,0 +1,12 @@
+/*
+ * XREFs of _dynamic_atexit_destructor_for__Windows::Data::BlueLightReduction::Settings::Schema::s_sunriseTime_metadata__ @ 0x18028CD00
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void dynamic_atexit_destructor_for__Windows::Data::BlueLightReduction::Settings::Schema::s_sunriseTime_metadata__()
+{
+  bond::Metadata::~Metadata((void **)&Windows::Data::BlueLightReduction::Settings::Schema::s_sunriseTime_metadata);
+}

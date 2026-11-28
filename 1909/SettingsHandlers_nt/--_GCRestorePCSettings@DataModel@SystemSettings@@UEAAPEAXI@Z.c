@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??_GCRestorePCSettings@DataModel@SystemSettings@@UEAAPEAXI@Z @ 0x180147A70
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1CRestorePCSettings@DataModel@SystemSettings@@UEAA@XZ @ 0x18014795C (--1CRestorePCSettings@DataModel@SystemSettings@@UEAA@XZ.c)
+ */
+
+SystemSettings::DataModel::CRestorePCSettings *__fastcall SystemSettings::DataModel::CRestorePCSettings::`scalar deleting destructor'(
+        SystemSettings::DataModel::CRestorePCSettings *this,
+        char a2)
+{
+  SystemSettings::DataModel::CRestorePCSettings::~CRestorePCSettings(this);
+  if ( (a2 & 1) != 0 )
+    operator delete(this);
+  return this;
+}

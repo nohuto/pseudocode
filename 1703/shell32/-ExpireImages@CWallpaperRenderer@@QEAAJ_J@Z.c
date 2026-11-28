@@ -1,0 +1,133 @@
+/*
+ * XREFs of ?ExpireImages@CWallpaperRenderer@@QEAAJ_J@Z @ 0x1804472CC
+ * Callers:
+ *     ?_OnWallpaperUpdate@CDesktopBrowser@@IEAAJ_K_J@Z @ 0x18041EED0 (-_OnWallpaperUpdate@CDesktopBrowser@@IEAAJ_K_J@Z.c)
+ * Callees:
+ *     ?GetPath@CTranscodedImage@@UEBAJPEAGI@Z @ 0x18001A6B0 (-GetPath@CTranscodedImage@@UEBAJPEAGI@Z.c)
+ *     ?DeleteFileW@CTranscodedImage@@QEAAJ_N@Z @ 0x180027F44 (-DeleteFileW@CTranscodedImage@@QEAAJ_N@Z.c)
+ *     ?IsSameFile@CMemoryCachedImage@@SA_NPEBG0@Z @ 0x18002AF30 (-IsSameFile@CMemoryCachedImage@@SA_NPEBG0@Z.c)
+ *     ?DoesAnyMonitorHaveAnImage@CMultimonWallpaperState@@QEBA_NXZ @ 0x180092E4C (-DoesAnyMonitorHaveAnImage@CMultimonWallpaperState@@QEBA_NXZ.c)
+ *     DPA_GetPtr @ 0x1800A97B0 (DPA_GetPtr.c)
+ *     __security_check_cookie @ 0x180108740 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1801122D0 (_guard_dispatch_icall_nop.c)
+ *     ?SetLastUpdatedIndex@CWallpaperRenderer@@QEAAXH@Z @ 0x1804485AC (-SetLastUpdatedIndex@CWallpaperRenderer@@QEAAXH@Z.c)
+ */
+
+__int64 __fastcall CWallpaperRenderer::ExpireImages(CWallpaperRenderer *this, __int64 a2)
+{
+  int **v2; // rax
+  int *v5; // rax
+  int v6; // esi
+  int v7; // esi
+  INT_PTR v8; // rbp
+  CTranscodedImage *Ptr; // rax
+  int v10; // r15d
+  __int64 v11; // r14
+  __int64 v12; // rax
+  struct _DPA *v13; // rcx
+  _BYTE *v14; // rax
+  WCHAR *v15; // rax
+  _BYTE *v16; // rcx
+  int v17; // esi
+  __int64 i; // rbp
+  unsigned __int16 v20[264]; // [rsp+20h] [rbp-248h] BYREF
+
+  v2 = (int **)*((_QWORD *)this + 2);
+  if ( v2 )
+  {
+    v5 = *v2;
+    if ( v5 )
+      v6 = *v5;
+    else
+      v6 = 0;
+    v7 = v6 - 1;
+    if ( v7 >= 0 )
+    {
+      v8 = v7;
+      do
+      {
+        Ptr = (CTranscodedImage *)g_pfn_DPA_GetPtr(**((HDPA **)this + 2), v8);
+        if ( Ptr && *((_WORD *)Ptr + 20) )
+        {
+          if ( a2 )
+          {
+            if ( CTranscodedImage::GetPath(Ptr, v20, 0x104u) >= 0 )
+            {
+              v10 = 0;
+              if ( *(int *)(a2 + 4) > 0 )
+              {
+                v11 = 0LL;
+                do
+                {
+                  if ( CMemoryCachedImage::IsSameFile(
+                         v20,
+                         (const unsigned __int16 *)(532LL * v10 + *(_QWORD *)(a2 + 16) + 10LL)) )
+                  {
+                    v12 = *(_QWORD *)(a2 + 16);
+                    if ( *(_BYTE *)(v11 + v12 + 8) )
+                    {
+                      v13 = (struct _DPA *)**((_QWORD **)this + 2);
+                      if ( *(_BYTE *)(v11 + v12 + 9) )
+                      {
+                        v14 = g_pfn_DPA_GetPtr(v13, v8);
+                        if ( v14 )
+                          v14[584] = 1;
+                      }
+                      else
+                      {
+                        v15 = (WCHAR *)g_pfn_DPA_GetPtr(v13, v8);
+                        CTranscodedImage::DeleteFileW(v15);
+                      }
+                    }
+                  }
+                  ++v10;
+                  v11 += 532LL;
+                }
+                while ( v10 < *(_DWORD *)(a2 + 4) );
+              }
+            }
+          }
+          else
+          {
+            *((_BYTE *)Ptr + 584) = 1;
+          }
+        }
+        --v8;
+        --v7;
+      }
+      while ( v7 >= 0 );
+    }
+    if ( !CMultimonWallpaperState::DoesAnyMonitorHaveAnImage(*((HDPA **)this + 2)) )
+      CWallpaperRenderer::SetLastUpdatedIndex(this, -1);
+  }
+  v16 = (_BYTE *)*((_QWORD *)this + 1);
+  if ( v16 )
+  {
+    if ( a2 )
+    {
+      if ( (*(int (__fastcall **)(_BYTE *, unsigned __int16 *, __int64))(*(_QWORD *)v16 + 32LL))(v16, v20, 260LL) >= 0 )
+      {
+        v17 = 0;
+        if ( *(int *)(a2 + 4) > 0 )
+        {
+          for ( i = 0LL;
+                !CMemoryCachedImage::IsSameFile(
+                   v20,
+                   (const unsigned __int16 *)(532LL * v17 + *(_QWORD *)(a2 + 16) + 10LL))
+             || !*(_BYTE *)(*(_QWORD *)(a2 + 16) + i + 8);
+                i += 532LL )
+          {
+            if ( ++v17 >= *(_DWORD *)(a2 + 4) )
+              return 0LL;
+          }
+          *(_BYTE *)(*((_QWORD *)this + 1) + 584LL) = 1;
+        }
+      }
+    }
+    else
+    {
+      v16[584] = 1;
+    }
+  }
+  return 0LL;
+}

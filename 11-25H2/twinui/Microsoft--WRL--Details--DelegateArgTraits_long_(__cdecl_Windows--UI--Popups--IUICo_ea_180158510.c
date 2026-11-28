@@ -1,0 +1,23 @@
+/*
+ * XREFs of Microsoft::WRL::Details::DelegateArgTraits_long_(__cdecl_Windows::UI::Popups::IUICommandInvokedHandler::_)(Windows::UI::Popups::IUICommand__)_::DelegateInvokeHelper_Windows::UI::Popups::IUICommandInvokedHandler__lambda_2dfee54058f8ea3ad17cc537c5a4a1c4___1_Windows::UI::Popups::IUICommand___::Invoke @ 0x180158510
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?EnsureStackSnapshot@?$DelegateTraits@$0?0@WRL@Microsoft@@SAXJ@Z @ 0x180126BB0 (-EnsureStackSnapshot@-$DelegateTraits@$0-0@WRL@Microsoft@@SAXJ@Z.c)
+ *     _lambda_2dfee54058f8ea3ad17cc537c5a4a1c4_::operator() @ 0x18015827C (_lambda_2dfee54058f8ea3ad17cc537c5a4a1c4_--operator().c)
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::DelegateArgTraits_long____cdecl_Windows::UI::Popups::IUICommandInvokedHandler::___Windows::UI::Popups::IUICommand____::DelegateInvokeHelper_Windows::UI::Popups::IUICommandInvokedHandler__lambda_2dfee54058f8ea3ad17cc537c5a4a1c4___1_Windows::UI::Popups::IUICommand___::Invoke(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3)
+{
+  signed int v3; // eax
+  unsigned int v4; // ebx
+
+  v3 = lambda_2dfee54058f8ea3ad17cc537c5a4a1c4_::operator()((_QWORD *)(a1 + 16), a2, a3);
+  v4 = v3;
+  if ( v3 < 0 )
+    Microsoft::WRL::DelegateTraits<-1>::EnsureStackSnapshot(v3);
+  return v4;
+}

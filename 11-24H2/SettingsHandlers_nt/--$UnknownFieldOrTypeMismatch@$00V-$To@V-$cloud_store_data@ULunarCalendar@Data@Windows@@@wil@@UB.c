@@ -1,0 +1,26 @@
+/*
+ * XREFs of ??$UnknownFieldOrTypeMismatch@$00V?$To@V?$cloud_store_data@ULunarCalendar@Data@Windows@@@wil@@UBuiltInProtocols@bond@@V?$RequiredFieldValiadator@V?$cloud_store_data@ULunarCalendar@Data@Windows@@@wil@@@4@@bond@@@?$DynamicParser@AEAV?$CompactBinaryReader@VInputBuffer@bond@@@bond@@@bond@@AEAA_NGAEBUMetadata@1@GW4BondDataType@3_bond_enumerators@1@AEBV?$To@V?$cloud_store_data@ULunarCalendar@Data@Windows@@@wil@@UBuiltInProtocols@bond@@V?$RequiredFieldValiadator@V?$cloud_store_data@ULunarCalendar@Data@Windows@@@wil@@@4@@1@@Z @ 0x180130F0C
+ * Callers:
+ *     ??$ReadFields@U?$l_iter@U?$l_item@U?$long_@$00@mpl@boost@@UlanguageType_type@var@Schema@LunarCalendar@Data@Windows@@Ul_end@23@@mpl@boost@@@mpl@boost@@V?$To@V?$cloud_store_data@ULunarCalendar@Data@Windows@@@wil@@UBuiltInProtocols@bond@@V?$RequiredFieldValiadator@V?$cloud_store_data@ULunarCalendar@Data@Windows@@@wil@@@4@@bond@@@?$DynamicParser@AEAV?$CompactBinaryReader@VInputBuffer@bond@@@bond@@@bond@@AEAAXAEBU?$l_iter@U?$l_item@U?$long_@$00@mpl@boost@@UlanguageType_type@var@Schema@LunarCalendar@Data@Windows@@Ul_end@23@@mpl@boost@@@mpl@boost@@AEAGAEAW4BondDataType@5_bond_enumerators@1@AEBV?$To@V?$cloud_store_data@ULunarCalendar@Data@Windows@@@wil@@UBuiltInProtocols@bond@@V?$RequiredFieldValiadator@V?$cloud_store_data@ULunarCalendar@Data@Windows@@@wil@@@4@@1@@Z @ 0x180130A78 (--$ReadFields@U-$l_iter@U-$l_item@U-$long_@$00@mpl@boost@@UlanguageType_type@var@Schema@LunarCal.c)
+ * Callees:
+ *     ??$SkipType@$$V@?$CompactBinaryReader@VInputBuffer@bond@@@bond@@IEAAXW4BondDataType@2_bond_enumerators@1@@Z @ 0x18009FAA4 (--$SkipType@$$V@-$CompactBinaryReader@VInputBuffer@bond@@@bond@@IEAAXW4BondDataType@2_bond_enume.c)
+ */
+
+char __fastcall bond::DynamicParser<bond::CompactBinaryReader<bond::InputBuffer> &>::UnknownFieldOrTypeMismatch<1,bond::To<wil::cloud_store_data<Windows::Data::LunarCalendar>,bond::BuiltInProtocols,bond::RequiredFieldValiadator<wil::cloud_store_data<Windows::Data::LunarCalendar>>>>(
+        bond::InputBuffer **a1,
+        __int64 a2,
+        __int64 a3,
+        __int16 a4,
+        bond::InputBuffer *a5,
+        __int64 a6)
+{
+  if ( !a4 && (unsigned int)((_DWORD)a5 - 10) > 3 )
+    return bond::detail::BasicTypeField<bond::To<wil::cloud_store_data<Windows::Data::LunarCalendar>,bond::BuiltInProtocols,bond::RequiredFieldValiadator<wil::cloud_store_data<Windows::Data::LunarCalendar>>>,bond::CompactBinaryReader<bond::InputBuffer>>(
+             (__int16)a1,
+             (unsigned int)a5,
+             (int)a5,
+             a6,
+             *a1);
+  bond::CompactBinaryReader<bond::InputBuffer>::SkipType<>(*a1, (int)a5);
+  return 0;
+}

@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?CheckAndReportError@@YAJJIZZ @ 0x1803D2840
+ * Callers:
+ *     ?SharedConvertHResultToWinRTFileAPIError@@YAJJPEAX@Z @ 0x1803D72F4 (-SharedConvertHResultToWinRTFileAPIError@@YAJJPEAX@Z.c)
+ * Callees:
+ *     ?OriginateErrorWithFormattedResourceStringArgsList@@YAXJPEAUHINSTANCE__@@IPEAPEAD@Z @ 0x1803D59F4 (-OriginateErrorWithFormattedResourceStringArgsList@@YAXJPEAUHINSTANCE__@@IPEAPEAD@Z.c)
+ */
+
+__int64 CheckAndReportError(int a1, HINSTANCE a2, ...)
+{
+  va_list v4; // [rsp+20h] [rbp-18h] BYREF
+  va_list va; // [rsp+50h] [rbp+18h] BYREF
+
+  va_start(va, a2);
+  va_copy(v4, va);
+  if ( a1 < 0 )
+    OriginateErrorWithFormattedResourceStringArgsList(a1, a2, (unsigned int)a2, &v4);
+  return (unsigned int)a1;
+}

@@ -1,0 +1,233 @@
+/*
+ * XREFs of SetCommState @ 0x180147890
+ * Callers:
+ *     SetCommConfig @ 0x180147680 (SetCommConfig.c)
+ *     SetCommState @ 0x180147890 (SetCommState.c)
+ * Callees:
+ *     CreateEventA @ 0x18001E110 (CreateEventA.c)
+ *     CloseHandle @ 0x180040CA0 (CloseHandle.c)
+ *     BaseSetLastNTError @ 0x180043BD0 (BaseSetLastNTError.c)
+ *     __security_check_cookie @ 0x1800B6F50 (__security_check_cookie.c)
+ *     EscapeCommFunction @ 0x180146660 (EscapeCommFunction.c)
+ *     GetCommState @ 0x180146FA0 (GetCommState.c)
+ *     SetCommState @ 0x180147890 (SetCommState.c)
+ */
+
+BOOL __stdcall SetCommState(HANDLE hFile, LPDCB lpDCB)
+{
+  HANDLE EventA; // rax
+  void *v5; // rbx
+  NTSTATUS Status; // esi
+  NTSTATUS v7; // ecx
+  unsigned int v9; // ecx
+  unsigned int v10; // eax
+  int v11; // edx
+  int v12; // edx
+  int v13; // edx
+  int v14; // edx
+  int v15; // ecx
+  DWORD v16; // edx
+  int v17; // eax
+  DWORD v18; // edx
+  void *v19; // rcx
+  _BYTE v20[4]; // [rsp+50h] [rbp-29h] BYREF
+  char EofChar; // [rsp+54h] [rbp-25h] BYREF
+  char ErrorChar; // [rsp+55h] [rbp-24h]
+  char v23; // [rsp+56h] [rbp-23h]
+  char EvtChar; // [rsp+57h] [rbp-22h]
+  char XonChar; // [rsp+58h] [rbp-21h]
+  char XoffChar; // [rsp+59h] [rbp-20h]
+  DWORD InputBuffer; // [rsp+5Ch] [rbp-1Dh] BYREF
+  _IO_STATUS_BLOCK IoStatusBlock; // [rsp+60h] [rbp-19h] BYREF
+  __int128 v29; // [rsp+70h] [rbp-9h] BYREF
+  _DCB DCB; // [rsp+80h] [rbp+7h] BYREF
+
+  v29 = 0LL;
+  if ( !GetCommState(hFile, &DCB) )
+    return 0;
+  EventA = CreateEventA(0LL, 1, 0, 0LL);
+  v5 = EventA;
+  if ( !EventA )
+    return 0;
+  InputBuffer = lpDCB->BaudRate;
+  Status = NtDeviceIoControlFile(hFile, EventA, 0LL, 0LL, &IoStatusBlock, 0x1B0004u, &InputBuffer, 4u, 0LL, 0);
+  if ( Status == 259 )
+  {
+    Status = NtWaitForSingleObject(v5, 0, 0LL);
+    if ( Status >= 0 )
+      Status = IoStatusBlock.Status;
+  }
+  if ( (Status & 0xC0000000) == 0xC0000000 )
+  {
+    CloseHandle(v5);
+LABEL_8:
+    v7 = Status;
+LABEL_9:
+    BaseSetLastNTError(v7);
+    return 0;
+  }
+  v9 = *((_DWORD *)lpDCB + 2);
+  v20[0] = lpDCB->StopBits;
+  v20[1] = lpDCB->Parity;
+  v20[2] = lpDCB->ByteSize;
+  InputBuffer = lpDCB->BaudRate;
+  XonChar = lpDCB->XonChar;
+  XoffChar = lpDCB->XoffChar;
+  ErrorChar = lpDCB->ErrorChar;
+  v23 = ErrorChar;
+  EofChar = lpDCB->EofChar;
+  EvtChar = lpDCB->EvtChar;
+  v10 = DWORD1(v29) & 0xFFFFFF3F;
+  DWORD1(v29) &= 0xFFFFFF3F;
+  v11 = (v9 >> 12) & 3;
+  if ( v11 )
+  {
+    v12 = v11 - 1;
+    if ( v12 )
+    {
+      v13 = v12 - 1;
+      if ( v13 )
+      {
+        if ( v13 != 1 )
+        {
+LABEL_22:
+          SetCommState(hFile, &DCB);
+          CloseHandle(v5);
+          v7 = -1073741811;
+          goto LABEL_9;
+        }
+        v10 |= 0xC0u;
+      }
+      else
+      {
+        v10 |= 0x80u;
+      }
+    }
+    else
+    {
+      v10 |= 0x40u;
+    }
+    DWORD1(v29) = v10;
+  }
+  v14 = v29 & 0xFFFFFFFC;
+  LODWORD(v29) = v29 & 0xFFFFFFFC;
+  if ( ((v9 >> 4) & 3) != 0 )
+  {
+    if ( ((v9 >> 4) & 3) == 1 )
+    {
+      v14 |= 1u;
+    }
+    else
+    {
+      if ( ((v9 >> 4) & 3) != 2 )
+        goto LABEL_22;
+      v14 |= 2u;
+    }
+    LODWORD(v29) = v14;
+  }
+  if ( (v9 & 0x40) != 0 )
+  {
+    v14 |= 0x40u;
+    LODWORD(v29) = v14;
+  }
+  if ( (v9 & 4) != 0 )
+  {
+    v14 |= 8u;
+    LODWORD(v29) = v14;
+  }
+  if ( (v9 & 8) != 0 )
+  {
+    v14 |= 0x10u;
+    LODWORD(v29) = v14;
+  }
+  if ( (v9 & 0x100) != 0 )
+  {
+    v10 |= 1u;
+    DWORD1(v29) = v10;
+  }
+  if ( (v9 & 0x200) != 0 )
+  {
+    v10 |= 2u;
+    DWORD1(v29) = v10;
+  }
+  if ( (v9 & 0x800) != 0 )
+  {
+    v10 |= 8u;
+    DWORD1(v29) = v10;
+  }
+  if ( (v9 & 0x400) != 0 )
+  {
+    v10 |= 4u;
+    DWORD1(v29) = v10;
+  }
+  if ( (v9 & 0x80u) != 0 )
+    DWORD1(v29) = v10 | 0x80000000;
+  if ( (v9 & 0x4000) != 0 )
+    LODWORD(v29) = v14 | 0x80000000;
+  v15 = v9 & 0x3000;
+  if ( v15 == 4096 )
+  {
+    v16 = 3;
+  }
+  else
+  {
+    if ( v15 )
+      goto LABEL_49;
+    v16 = 4;
+  }
+  EscapeCommFunction(hFile, v16);
+LABEL_49:
+  v17 = *((_DWORD *)lpDCB + 2) & 0x30;
+  if ( v17 == 16 )
+  {
+    v18 = 5;
+LABEL_53:
+    EscapeCommFunction(hFile, v18);
+    goto LABEL_54;
+  }
+  if ( !v17 )
+  {
+    v18 = 6;
+    goto LABEL_53;
+  }
+LABEL_54:
+  DWORD2(v29) = lpDCB->XonLim;
+  HIDWORD(v29) = lpDCB->XoffLim;
+  Status = NtDeviceIoControlFile(hFile, v5, 0LL, 0LL, &IoStatusBlock, 0x1B000Cu, v20, 3u, 0LL, 0);
+  if ( Status == 259 )
+  {
+    Status = NtWaitForSingleObject(v5, 0, 0LL);
+    if ( Status >= 0 )
+      Status = IoStatusBlock.Status;
+  }
+  if ( (Status & 0xC0000000) == 0xC0000000 )
+    goto LABEL_58;
+  Status = NtDeviceIoControlFile(hFile, v5, 0LL, 0LL, &IoStatusBlock, 0x1B005Cu, &EofChar, 6u, 0LL, 0);
+  if ( Status == 259 )
+  {
+    Status = NtWaitForSingleObject(v5, 0, 0LL);
+    if ( Status >= 0 )
+      Status = IoStatusBlock.Status;
+  }
+  if ( (Status & 0xC0000000) == 0xC0000000 )
+  {
+LABEL_58:
+    v19 = v5;
+LABEL_59:
+    CloseHandle(v19);
+    SetCommState(hFile, &DCB);
+    goto LABEL_8;
+  }
+  Status = NtDeviceIoControlFile(hFile, v5, 0LL, 0LL, &IoStatusBlock, 0x1B0064u, &v29, 0x10u, 0LL, 0);
+  if ( Status == 259 )
+  {
+    Status = NtWaitForSingleObject(v5, 0, 0LL);
+    if ( Status >= 0 )
+      Status = IoStatusBlock.Status;
+  }
+  v19 = v5;
+  if ( (Status & 0xC0000000) == 0xC0000000 )
+    goto LABEL_59;
+  CloseHandle(v5);
+  return 1;
+}

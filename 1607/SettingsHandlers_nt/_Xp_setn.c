@@ -1,0 +1,13 @@
+/*
+ * XREFs of _Xp_setn @ 0x18003D6B0
+ * Callers:
+ *     _Stodx @ 0x18003AE7C (_Stodx.c)
+ * Callees:
+ *     _Xp_setw @ 0x18003D6D8 (_Xp_setw.c)
+ */
+
+__int64 __fastcall Xp_setn(__int64 a1, __int64 a2)
+{
+  Xp_setw(a1, a2);
+  return a1;
+}

@@ -1,0 +1,42 @@
+/*
+ * XREFs of COpenSearchContextMenu_CreateInstance @ 0x180576A90
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??2@YAPEAX_K@Z @ 0x18009BFD0 (--2@YAPEAX_K@Z.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x180134750 (_guard_xfg_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall COpenSearchContextMenu_CreateInstance(__int64 a1, __int64 a2, _QWORD *a3)
+{
+  _QWORD *v5; // rax
+  _QWORD *v6; // rbx
+  unsigned int v7; // edi
+
+  *a3 = 0LL;
+  v5 = operator new(0x60uLL);
+  v6 = v5;
+  if ( v5 )
+  {
+    v5[3] = 0LL;
+    v5[5] = 0LL;
+    v5[6] = 0LL;
+    *((_DWORD *)v5 + 8) = 1;
+    *v5 = &COpenSearchContextMenu::`vftable'{for `IContextMenu3'};
+    v5[7] = 0LL;
+    v5[8] = 0LL;
+    v5[1] = &COpenSearchContextMenu::`vftable'{for `IShellExtInit'};
+    v5[2] = &COpenSearchContextMenu::`vftable'{for `CObjectWithSite'};
+    v5[9] = 0LL;
+    *((_DWORD *)v5 + 20) = 0;
+    *((_DWORD *)v5 + 21) = 0;
+    *((_DWORD *)v5 + 22) = 0;
+    v7 = (*(__int64 (__fastcall **)(_QWORD *, __int64, _QWORD *))*v5)(v5, a2, a3);
+    (*(void (__fastcall **)(_QWORD *))(*v6 + 16LL))(v6);
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return v7;
+}

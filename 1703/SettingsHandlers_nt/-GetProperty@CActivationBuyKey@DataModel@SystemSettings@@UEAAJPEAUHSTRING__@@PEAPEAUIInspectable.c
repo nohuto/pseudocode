@@ -1,0 +1,81 @@
+/*
+ * XREFs of ?GetProperty@CActivationBuyKey@DataModel@SystemSettings@@UEAAJPEAUHSTRING__@@PEAPEAUIInspectable@@@Z @ 0x180088BF0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?IsHstringEqual@DataModel@SystemSettings@@YA_NPEAUHSTRING__@@PEBG@Z @ 0x1800179A8 (-IsHstringEqual@DataModel@SystemSettings@@YA_NPEAUHSTRING__@@PEBG@Z.c)
+ *     ?CreateBoolean@PropValueHelper@DataModel@SystemSettings@@SAJEPEAPEAUIInspectable@@@Z @ 0x18005E834 (-CreateBoolean@PropValueHelper@DataModel@SystemSettings@@SAJEPEAPEAUIInspectable@@@Z.c)
+ *     ?CreateString@PropValueHelper@DataModel@SystemSettings@@SAJPEBGPEAPEAUIInspectable@@@Z @ 0x18005F02C (-CreateString@PropValueHelper@DataModel@SystemSettings@@SAJPEBGPEAPEAUIInspectable@@@Z.c)
+ *     ?GetResourceStringById@DataModel@SystemSettings@@YAJPEBGPEAPEAUHSTRING__@@@Z @ 0x18007290C (-GetResourceStringById@DataModel@SystemSettings@@YAJPEBGPEAPEAUHSTRING__@@@Z.c)
+ *     ?CheckToBreakOnFailure@?$CBreakOnFailureT@VCEmptyType@@@@SAXJ@Z @ 0x180086600 (-CheckToBreakOnFailure@-$CBreakOnFailureT@VCEmptyType@@@@SAXJ@Z.c)
+ *     ?LogHResultEvent@?$CChkMacroETWLoggerT@VCEmptyType@@@@SAXJ@Z @ 0x18008A900 (-LogHResultEvent@-$CChkMacroETWLoggerT@VCEmptyType@@@@SAXJ@Z.c)
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CActivationBuyKey::GetProperty(
+        SystemSettings::DataModel::CActivationBuyKey *this,
+        SystemSettings::DataModel *a2,
+        struct IInspectable **a3)
+{
+  HSTRING v3; // rbx
+  unsigned int v4; // edi
+  int v7; // ecx
+  const unsigned __int16 *v8; // r8
+  HSTRING *v9; // r8
+  int ResourceStringById; // eax
+  const WCHAR *StringRawBuffer; // rcx
+  int Boolean; // eax
+  const unsigned __int16 *v13; // r8
+  HSTRING string; // [rsp+40h] [rbp+18h] BYREF
+
+  v3 = 0LL;
+  v4 = 0;
+  if ( !a3 )
+  {
+    v4 = -2147024809;
+    v7 = -2147024809;
+LABEL_14:
+    CBreakOnFailureT<CEmptyType>::CheckToBreakOnFailure(v7);
+    goto LABEL_15;
+  }
+  if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_18033B6E8, (const unsigned __int16 *)a3) )
+  {
+    WindowsDeleteString(0LL);
+    string = 0LL;
+    ResourceStringById = SystemSettings::DataModel::GetResourceStringById(
+                           (SystemSettings::DataModel *)L"SystemSettings_Activation_BuyKeyDescription",
+                           &string,
+                           v9);
+    v4 = ResourceStringById;
+    if ( ResourceStringById < 0 )
+    {
+      CBreakOnFailureT<CEmptyType>::CheckToBreakOnFailure(ResourceStringById);
+      v3 = string;
+      goto LABEL_15;
+    }
+    v3 = string;
+    StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
+  }
+  else
+  {
+    if ( !SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_18033B708, v8) )
+    {
+      if ( !SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_18033B720, v13) )
+        goto LABEL_15;
+      Boolean = SystemSettings::DataModel::PropValueHelper::CreateBoolean(1, a3);
+      goto LABEL_12;
+    }
+    StringRawBuffer = (const WCHAR *)&unk_18033B71C;
+  }
+  Boolean = SystemSettings::DataModel::PropValueHelper::CreateString(StringRawBuffer, a3);
+LABEL_12:
+  v4 = Boolean;
+  if ( Boolean < 0 )
+  {
+    v7 = Boolean;
+    goto LABEL_14;
+  }
+LABEL_15:
+  CChkMacroETWLoggerT<CEmptyType>::LogHResultEvent(v4);
+  WindowsDeleteString(v3);
+  return v4;
+}

@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?_DrvPrshtSetFileSystem@@YAXPEAUHWND__@@PEAVCDriveProps@@@Z @ 0x180235214
+ * Callers:
+ *     ?_DrvPrshtInit@@YAXPEAUDRIVEPROPSHEETPAGE@@@Z @ 0x180234DB4 (-_DrvPrshtInit@@YAXPEAUDRIVEPROPSHEETPAGE@@@Z.c)
+ * Callees:
+ *     __security_check_cookie @ 0x1800DF240 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1800ECC70 (_guard_dispatch_icall_nop.c)
+ */
+
+void __fastcall _DrvPrshtSetFileSystem(HWND hDlg, struct CDriveProps *a2)
+{
+  __int64 v2; // rax
+  WCHAR Buffer[64]; // [rsp+20h] [rbp-98h] BYREF
+
+  v2 = *(_QWORD *)a2;
+  Buffer[0] = 0;
+  if ( (*(int (__fastcall **)(struct CDriveProps *, WCHAR *, __int64))(v2 + 8))(a2, Buffer, 64LL) < 0 )
+    LoadStringW(g_hinst, 0x7020u, Buffer, 64);
+  SetDlgItemTextW(hDlg, 14427, Buffer);
+}

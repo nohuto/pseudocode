@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?QueryInterface@CContactManagerBroker@@W7EAAJAEBU_GUID@@PEAPEAX@Z @ 0x1800EA5B0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CContactManagerBroker::QueryInterface(__int64 a1)
+{
+  return Microsoft::WRL::ActivationFactory<Microsoft::WRL::Implements<Windows::ApplicationModel::Contacts::Internal::IContactManagerBrokerStatic,Windows::ApplicationModel::Contacts::Internal::IContactManagerBrokerStatic2,Windows::ApplicationModel::Contacts::Internal::IContactManagerBrokerStatic3,Microsoft::WRL::FtmBase>,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>::QueryInterface(a1 - 8);
+}

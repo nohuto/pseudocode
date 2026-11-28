@@ -1,0 +1,12 @@
+/*
+ * XREFs of IsDWORDProperty @ 0x180196EA0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+_BOOL8 __fastcall IsDWORDProperty(int a1)
+{
+  return (unsigned int)(a1 - 15) <= 3;
+}

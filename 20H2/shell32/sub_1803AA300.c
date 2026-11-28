@@ -1,0 +1,40 @@
+/*
+ * XREFs of sub_1803AA300 @ 0x1803AA300
+ * Callers:
+ *     <none>
+ * Callees:
+ *     sub_180040F50 @ 0x180040F50 (sub_180040F50.c)
+ *     sub_1803AA160 @ 0x1803AA160 (sub_1803AA160.c)
+ */
+
+__int64 __fastcall sub_1803AA300(__int64 a1, const IID *a2, void **a3)
+{
+  _QWORD *v5; // rax
+  void *v6; // rbx
+  unsigned int v7; // edi
+
+  *a3 = 0LL;
+  v5 = sub_180040F50(0x20uLL);
+  v6 = v5;
+  if ( v5 )
+  {
+    v5[3] = 0LL;
+    *v5 = off_1805BFB10;
+    v5[1] = off_1805BFAE8;
+    *((_DWORD *)v5 + 4) = 1;
+  }
+  else
+  {
+    v6 = 0LL;
+  }
+  if ( v6 )
+  {
+    v7 = QISearch(v6, &stru_1805AE210, a2, a3);
+    sub_1803AA160((__int64)v6);
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return v7;
+}

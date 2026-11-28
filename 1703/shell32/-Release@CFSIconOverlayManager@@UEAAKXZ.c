@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?Release@CFSIconOverlayManager@@UEAAKXZ @ 0x18004FB40
+ * Callers:
+ *     RefreshOverlayImages @ 0x18009A0D0 (RefreshOverlayImages.c)
+ *     ?CreateInstance@CFSIconOverlayManager@@SAJPEAUIUnknown@@AEBU_GUID@@PEAPEAX@Z @ 0x18009A24C (-CreateInstance@CFSIconOverlayManager@@SAJPEAUIUnknown@@AEBU_GUID@@PEAPEAX@Z.c)
+ * Callees:
+ *     ??3CZeroInitNew@@SAXPEAX@Z @ 0x18007DE70 (--3CZeroInitNew@@SAXPEAX@Z.c)
+ *     DSA_DestroyCallback @ 0x1800C5E90 (DSA_DestroyCallback.c)
+ */
+
+__int64 __fastcall CFSIconOverlayManager::Release(CFSIconOverlayManager *this)
+{
+  unsigned __int32 v2; // edi
+  struct _DSA *v4; // rcx
+
+  v2 = _InterlockedDecrement((volatile signed __int32 *)this + 2);
+  if ( !v2 && this )
+  {
+    *(_QWORD *)this = &CFSIconOverlayManager::`vftable';
+    v4 = (struct _DSA *)*((_QWORD *)this + 2);
+    if ( v4 )
+    {
+      g_pfn_DSA_DestroyCallback(v4, CFSIconOverlayManager::_s_ReleaseOverlay, 0LL);
+      *((_QWORD *)this + 2) = 0LL;
+    }
+    CZeroInitNew::operator delete(this);
+  }
+  return v2;
+}

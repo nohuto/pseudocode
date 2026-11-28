@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?Invoke@CUICommandObject@@W7EAAJPEAUIShellItemArray@@PEAUIBindCtx@@@Z @ 0x180166EA0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+int __fastcall CUICommandObject::Invoke(__int64 a1, struct IShellItemArray *a2, struct IBindCtx *a3)
+{
+  return CUICommandObject::Invoke((CUICommandObject *)(a1 - 8), a2, a3);
+}

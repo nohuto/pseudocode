@@ -1,0 +1,56 @@
+/*
+ * XREFs of _lambda_cd8ee81dc81b0502eb8299c8155d79ea_::operator() @ 0x1800FF944
+ * Callers:
+ *     Windows::Internal::ComTaskPool::CTaskWrapper__lambda_cd8ee81dc81b0502eb8299c8155d79ea___::Run @ 0x180106910 (Windows--Internal--ComTaskPool--CTaskWrapper__lambda_cd8ee81dc81b0502eb8299c8155d79ea___--Run.c)
+ * Callees:
+ *     ??B?$ComPtrRef@VWeakRef@WRL@Microsoft@@@Details@WRL@Microsoft@@QEAAPEAVWeakRef@23@XZ @ 0x1800522EC (--B-$ComPtrRef@VWeakRef@WRL@Microsoft@@@Details@WRL@Microsoft@@QEAAPEAVWeakRef@23@XZ.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x18009C8D8 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     ??1?$MakeAllocator@VNotification@DebounceDetection@CBaseTrayFlyoutExperienceManager@@@Details@WRL@Microsoft@@QEAA@XZ @ 0x1800B1860 (--1-$MakeAllocator@VNotification@DebounceDetection@CBaseTrayFlyoutExperienceManager@@@Details@WR.c)
+ *     _guard_dispatch_icall_nop @ 0x1800B1CC0 (_guard_dispatch_icall_nop.c)
+ *     ?InternalRelease@?$ComPtr@VCHostedFlow@@@WRL@Microsoft@@IEAAKXZ @ 0x1800F9338 (-InternalRelease@-$ComPtr@VCHostedFlow@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ??$AsAgile@UIActivationErrorPopup@@@WRL@Microsoft@@YAJPEAUIActivationErrorPopup@@PEAVAgileRef@01@@Z @ 0x1800FEF3C (--$AsAgile@UIActivationErrorPopup@@@WRL@Microsoft@@YAJPEAUIActivationErrorPopup@@PEAVAgileRef@01.c)
+ *     ??0CActivationErrorPopupHost@@QEAA@XZ @ 0x1800FF6F8 (--0CActivationErrorPopupHost@@QEAA@XZ.c)
+ */
+
+__int64 __fastcall lambda_cd8ee81dc81b0502eb8299c8155d79ea_::operator()(__int64 a1)
+{
+  CActivationErrorPopupHost *v2; // rax
+  int v3; // ecx
+  CActivationErrorPopupHost *v4; // rax
+  __int64 v5; // rbx
+  IUnknown *v6; // rbx
+  __int64 *v7; // rax
+  __int64 v9; // [rsp+30h] [rbp+10h] BYREF
+  CActivationErrorPopupHost *v10; // [rsp+38h] [rbp+18h] BYREF
+
+  v9 = 0LL;
+  Microsoft::WRL::ComPtr<CHostedFlow>::InternalRelease(&v9);
+  v9 = 0LL;
+  v2 = (CActivationErrorPopupHost *)operator new(0x20uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v10 = v2;
+  if ( v2 )
+  {
+    v4 = CActivationErrorPopupHost::CActivationErrorPopupHost(v2);
+    v10 = v4;
+    v5 = (__int64)v4;
+    if ( v4 )
+      (*(void (__fastcall **)(__int64))(*((_QWORD *)v4 + 2) + 8LL))((__int64)v4 + 16);
+    v9 = v5;
+    Microsoft::WRL::ComPtr<CHostedFlow>::InternalRelease((__int64 *)&v10);
+    v3 = 0;
+  }
+  else
+  {
+    Microsoft::WRL::Details::MakeAllocator<CBaseTrayFlyoutExperienceManager::DebounceDetection::Notification>::~MakeAllocator<CBaseTrayFlyoutExperienceManager::DebounceDetection::Notification>((void **)&v10);
+    v3 = -2147024882;
+  }
+  **(_DWORD **)(a1 + 16) = v3;
+  if ( **(int **)(a1 + 16) >= 0 )
+  {
+    v10 = *(CActivationErrorPopupHost **)(a1 + 8);
+    v6 = (IUnknown *)((v9 + 16) & -(__int64)(v9 != 0));
+    v7 = Microsoft::WRL::Details::ComPtrRef<Microsoft::WRL::WeakRef>::operator Microsoft::WRL::WeakRef *((__int64 **)&v10);
+    **(_DWORD **)(a1 + 16) = Microsoft::WRL::AsAgile<IActivationErrorPopup>(v6, (IAgileReference **)v7);
+  }
+  return Microsoft::WRL::ComPtr<CHostedFlow>::InternalRelease(&v9);
+}

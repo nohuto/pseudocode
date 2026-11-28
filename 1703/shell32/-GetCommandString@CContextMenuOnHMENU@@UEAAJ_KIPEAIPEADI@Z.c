@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?GetCommandString@CContextMenuOnHMENU@@UEAAJ_KIPEAIPEADI@Z @ 0x180475E40
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1801122D0 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CContextMenuOnHMENU::GetCommandString(
+        CContextMenuOnHMENU *this,
+        __int64 a2,
+        __int64 a3,
+        unsigned int *a4,
+        char *a5,
+        unsigned int a6)
+{
+  if ( (a2 & 0xFFFFFFFFFFFF0000uLL) != 0 )
+    return (*(__int64 (__fastcall **)(CContextMenuOnHMENU *, __int64, __int64, char *, unsigned int))(*(_QWORD *)this + 72LL))(
+             this,
+             a2,
+             a3,
+             a5,
+             a6);
+  if ( (_DWORD)a2 && (unsigned int)a2 <= *((_DWORD *)this + 209) )
+  {
+    a2 = *((unsigned int *)this + a2 + 8);
+    return (*(__int64 (__fastcall **)(CContextMenuOnHMENU *, __int64, __int64, char *, unsigned int))(*(_QWORD *)this + 72LL))(
+             this,
+             a2,
+             a3,
+             a5,
+             a6);
+  }
+  return 2147500037LL;
+}

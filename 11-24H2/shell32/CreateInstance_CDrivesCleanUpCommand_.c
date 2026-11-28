@@ -1,0 +1,38 @@
+/*
+ * XREFs of CreateInstance_CDrivesCleanUpCommand_ @ 0x1801BD8D0
+ * Callers:
+ *     CDrivesCleanUpCommand_CreateInstance @ 0x18030CAD0 (CDrivesCleanUpCommand_CreateInstance.c)
+ * Callees:
+ *     ??0CDrivesCleanUpCommand@@QEAA@XZ @ 0x180228A9C (--0CDrivesCleanUpCommand@@QEAA@XZ.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x180236C4C (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x1805F7010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+__int64 __fastcall CreateInstance_CDrivesCleanUpCommand_(__int64 a1, _QWORD *a2)
+{
+  CDrivesCleanUpCommand *v4; // rax
+  CDrivesCleanUpCommand *v5; // rax
+  CDrivesCleanUpCommand *v6; // rbx
+  unsigned int v7; // edi
+
+  *a2 = 0LL;
+  v4 = (CDrivesCleanUpCommand *)operator new(0x50uLL, (const struct std::nothrow_t *)&std::nothrow);
+  if ( v4 )
+  {
+    v5 = CDrivesCleanUpCommand::CDrivesCleanUpCommand(v4);
+    v6 = v5;
+    if ( v5 )
+      (*(void (__fastcall **)(CDrivesCleanUpCommand *))(*(_QWORD *)v5 + 8LL))(v5);
+  }
+  else
+  {
+    v6 = 0LL;
+  }
+  if ( v6 )
+    v7 = (**(__int64 (__fastcall ***)(CDrivesCleanUpCommand *, __int64, _QWORD *))v6)(v6, a1, a2);
+  else
+    v7 = -2147024882;
+  if ( v6 )
+    (*(void (__fastcall **)(CDrivesCleanUpCommand *))(*(_QWORD *)v6 + 16LL))(v6);
+  return v7;
+}

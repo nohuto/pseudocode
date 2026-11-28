@@ -1,0 +1,49 @@
+/*
+ * XREFs of ??1?$DynamicConfig@U_GUID@@@Diagnostics@Microsoft@@UEAA@XZ @ 0x18025DD30
+ * Callers:
+ *     ??_G?$DynamicConfig@U_GUID@@@Diagnostics@Microsoft@@UEAAPEAXI@Z @ 0x18025DEB0 (--_G-$DynamicConfig@U_GUID@@@Diagnostics@Microsoft@@UEAAPEAXI@Z.c)
+ *     ??0Agent@Diagnostics@Microsoft@@QEAA@XZ @ 0x18026B9A8 (--0Agent@Diagnostics@Microsoft@@QEAA@XZ.c)
+ *     ??0AgentManager@Diagnostics@Microsoft@@QEAA@XZ @ 0x180276FFC (--0AgentManager@Diagnostics@Microsoft@@QEAA@XZ.c)
+ *     _Microsoft::Diagnostics::AgentManager::AgentManager_::_1_::dtor$9 @ 0x180380971 (_Microsoft--Diagnostics--AgentManager--AgentManager_--_1_--dtor$9.c)
+ * Callees:
+ *     ?GetSettingsManager@LifetimeManager@Diagnostics@Microsoft@@QEAAAEAVSettingsManager@23@XZ @ 0x180088BC0 (-GetSettingsManager@LifetimeManager@Diagnostics@Microsoft@@QEAAAEAVSettingsManager@23@XZ.c)
+ *     ?_Tidy_deallocate@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@AEAAXXZ @ 0x1800BC9F0 (-_Tidy_deallocate@-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@AEAAXXZ.c)
+ *     ??1?$unique_storage@U?$resource_policy@PEAUregistry_watcher_state@details@wil@@P6AXPEAU123@@Z$1?delete_registry_watcher_state@23@YAX0@ZU?$integral_constant@_K$01@wistd@@PEAU123@PEAU123@$0A@$$T@details@wil@@@details@wil@@QEAA@XZ @ 0x18013E034 (--1-$unique_storage@U-$resource_policy@PEAUregistry_watcher_state@details@wil@@P6AXPEAU123@@Z$1-.c)
+ *     ?UnregisterSettingsReceiver@SettingsManager@Diagnostics@Microsoft@@QEAAXAEAVISettingReceiver@23@@Z @ 0x18019E55C (-UnregisterSettingsReceiver@SettingsManager@Diagnostics@Microsoft@@QEAAXAEAVISettingReceiver@23@.c)
+ *     ?_FailFast_Unexpected@in1diag3@details@wil@@YAXPEAXIPEBD@Z @ 0x1801D636C (-_FailFast_Unexpected@in1diag3@details@wil@@YAXPEAXIPEBD@Z.c)
+ */
+
+void **__fastcall Microsoft::Diagnostics::DynamicConfig<_GUID>::~DynamicConfig<_GUID>(
+        struct Microsoft::Diagnostics::ISettingReceiver *a1,
+        __int64 a2,
+        __int64 a3,
+        const char *a4)
+{
+  Microsoft::Diagnostics::SettingsManager *SettingsManager; // rax
+  void **result; // rax
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  *(_QWORD *)a1 = &Microsoft::Diagnostics::DynamicConfig<_GUID>::`vftable';
+  if ( *((_BYTE *)a1 + 240) )
+  {
+    if ( !_InterlockedCompareExchange64(&qword_1804882F8, 0LL, 0LL) )
+      wil::details::in1diag3::_FailFast_Unexpected(
+        retaddr,
+        (void *)0x136,
+        (int)"onecore\\base\\telemetry\\utc\\service\\engine\\dynamicconfig.cpp",
+        a4);
+    SettingsManager = Microsoft::Diagnostics::LifetimeManager::GetSettingsManager(
+                        (Microsoft::Diagnostics::LifetimeManager *)&gs_lifetimeManager,
+                        a2,
+                        a3,
+                        a4);
+    Microsoft::Diagnostics::SettingsManager::UnregisterSettingsReceiver(SettingsManager, a1);
+  }
+  std::wstring::_Tidy_deallocate((__int64)a1 + 208);
+  wil::details::unique_storage<wil::details::resource_policy<wil::details::registry_watcher_state *,void (*)(wil::details::registry_watcher_state *),&void wil::details::delete_registry_watcher_state(wil::details::registry_watcher_state *),wistd::integral_constant<unsigned __int64,2>,wil::details::registry_watcher_state *,wil::details::registry_watcher_state *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<wil::details::registry_watcher_state *,void (*)(wil::details::registry_watcher_state *),&void wil::details::delete_registry_watcher_state(wil::details::registry_watcher_state *),wistd::integral_constant<unsigned __int64,2>,wil::details::registry_watcher_state *,wil::details::registry_watcher_state *,0,std::nullptr_t>>((__int64 *)a1 + 25);
+  std::wstring::_Tidy_deallocate((__int64)a1 + 144);
+  std::wstring::_Tidy_deallocate((__int64)a1 + 112);
+  result = &Microsoft::Diagnostics::ISettingReceiver::`vftable';
+  *(_QWORD *)a1 = &Microsoft::Diagnostics::ISettingReceiver::`vftable';
+  return result;
+}

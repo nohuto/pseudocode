@@ -1,0 +1,91 @@
+/*
+ * XREFs of ?InternalResumeRT@CVerbStateTask@@UEAAJXZ @ 0x180015770
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$CComPtr@UIShellItem@@@ATL@@QEAA@XZ @ 0x1800021DC (--1-$CComPtr@UIShellItem@@@ATL@@QEAA@XZ.c)
+ *     ??1?$CComPtr@UIShellTaskScheduler@@@ATL@@QEAA@XZ @ 0x18004D440 (--1-$CComPtr@UIShellTaskScheduler@@@ATL@@QEAA@XZ.c)
+ *     ?_Unmarshal@CMarshaledInterface@@AEAAJAEBU_GUID@@PEAPEAX_N@Z @ 0x1800B5DFC (-_Unmarshal@CMarshaledInterface@@AEAAJAEBU_GUID@@PEAPEAX_N@Z.c)
+ *     __security_check_cookie @ 0x18010DC90 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180122960 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CVerbStateTask::InternalResumeRT(CVerbStateTask *this)
+{
+  __int64 v1; // r8
+  __int64 v2; // rdx
+  int RegDataDrivenCommand; // ebx
+  IUnknown *v5; // rdx
+  int v6; // eax
+  unsigned int v8; // [rsp+30h] [rbp-30h] BYREF
+  IUnknown *punk; // [rsp+38h] [rbp-28h] BYREF
+  IUnknown *punkSite; // [rsp+40h] [rbp-20h] BYREF
+  void *v11; // [rsp+48h] [rbp-18h] BYREF
+  void *v12; // [rsp+50h] [rbp-10h] BYREF
+
+  v1 = *((_QWORD *)this + 12);
+  v2 = *((_QWORD *)this + 11);
+  punk = 0LL;
+  RegDataDrivenCommand = GetRegDataDrivenCommand(0LL, v2, v1, &GUID_a08ce4d0_fa25_44ab_b57c_c7b1c323e0b9, &punk);
+  if ( RegDataDrivenCommand >= 0 )
+  {
+    v12 = 0LL;
+    RegDataDrivenCommand = -2147467259;
+    if ( *((_QWORD *)this + 14) )
+      RegDataDrivenCommand = CMarshaledInterface::_Unmarshal(
+                               (CVerbStateTask *)((char *)this + 112),
+                               &GUID_f2153260_232e_4474_9d0a_9f2ab153441d,
+                               &v12,
+                               1);
+    if ( RegDataDrivenCommand >= 0 )
+    {
+      v11 = 0LL;
+      if ( *((_QWORD *)this + 15) )
+      {
+        v11 = 0LL;
+        RegDataDrivenCommand = CMarshaledInterface::_Unmarshal(
+                                 (CVerbStateTask *)((char *)this + 120),
+                                 &GUID_b63ea76d_1f85_456f_a19c_48159efa858b,
+                                 &v11,
+                                 1);
+      }
+      v5 = 0LL;
+      punkSite = 0LL;
+      if ( RegDataDrivenCommand >= 0 )
+      {
+        if ( *((_QWORD *)this + 13) )
+        {
+          punkSite = 0LL;
+          v6 = CMarshaledInterface::_Unmarshal(
+                 (CVerbStateTask *)((char *)this + 104),
+                 &GUID_00000000_0000_0000_c000_000000000046,
+                 (void **)&punkSite,
+                 1);
+          v5 = punkSite;
+          RegDataDrivenCommand = v6;
+        }
+        if ( RegDataDrivenCommand >= 0 )
+        {
+          IUnknown_SetSite(punk, v5);
+          v8 = 1;
+          ((void (__fastcall *)(IUnknown *, void *, __int64, unsigned int *))punk->lpVtbl[2].AddRef)(
+            punk,
+            v11,
+            1LL,
+            &v8);
+          if ( !*((_DWORD *)this + 16) )
+            RegDataDrivenCommand = (*(__int64 (__fastcall **)(void *, _QWORD, _QWORD))(*(_QWORD *)v12 + 32LL))(
+                                     v12,
+                                     *((unsigned int *)this + 20),
+                                     v8);
+          IUnknown_SetSite(punk, 0LL);
+        }
+      }
+      ATL::CComPtr<IShellTaskScheduler>::~CComPtr<IShellTaskScheduler>(&punkSite);
+      ATL::CComPtr<IShellItem>::~CComPtr<IShellItem>((__int64 *)&v11);
+    }
+    ATL::CComPtr<IShellTaskScheduler>::~CComPtr<IShellTaskScheduler>(&v12);
+  }
+  ATL::CComPtr<IShellTaskScheduler>::~CComPtr<IShellTaskScheduler>(&punk);
+  return (unsigned int)RegDataDrivenCommand;
+}

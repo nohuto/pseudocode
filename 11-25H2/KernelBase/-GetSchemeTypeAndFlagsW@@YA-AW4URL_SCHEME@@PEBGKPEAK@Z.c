@@ -1,0 +1,60 @@
+/*
+ * XREFs of ?GetSchemeTypeAndFlagsW@@YA?AW4URL_SCHEME@@PEBGKPEAK@Z @ 0x18002DB00
+ * Callers:
+ *     UrlGetLocationW @ 0x18002CF90 (UrlGetLocationW.c)
+ *     ?FindDosPath@@YAPEBGPEBG@Z @ 0x18002E7A8 (-FindDosPath@@YAPEBGPEBG@Z.c)
+ *     ?BreakUrls@@YAJPEAGPEAU_UrlParts@@PEBGPEAVShStrW@@1K@Z @ 0x18002F320 (-BreakUrls@@YAJPEAGPEAU_UrlParts@@PEBGPEAVShStrW@@1K@Z.c)
+ * Callees:
+ *     StrCmpNICW @ 0x18002DAA0 (StrCmpNICW.c)
+ */
+
+__int64 __fastcall GetSchemeTypeAndFlagsW(LPCWSTR pszStr1, int nChar, unsigned int *a3)
+{
+  __int64 i; // rbx
+  wchar_t *v7; // rdx
+  LPCWSTR v8; // rax
+  int v9; // r8d
+
+  i = (unsigned int)g_iScheme;
+  if ( nChar != *((_DWORD *)&off_1801AC9E0 + 6 * (unsigned int)g_iScheme + 3) )
+    goto LABEL_11;
+  v7 = (&off_1801AC9E0)[3 * (unsigned int)g_iScheme];
+  v8 = pszStr1;
+  if ( !nChar )
+    goto LABEL_8;
+  v9 = nChar - 1;
+  if ( nChar != 1 )
+  {
+    do
+    {
+      if ( !*v8 )
+        break;
+      if ( *v8 != *v7 )
+        break;
+      ++v8;
+      ++v7;
+      --v9;
+    }
+    while ( v9 );
+  }
+  if ( *v8 == *v7 )
+  {
+LABEL_8:
+    if ( a3 )
+      *a3 = (unsigned int)(&off_1801AC9E0)[3 * i + 1];
+    g_iScheme = i;
+    return *((unsigned int *)&off_1801AC9E0 + 6 * i + 2);
+  }
+  else
+  {
+LABEL_11:
+    for ( i = 0LL; (unsigned int)i < 0x18; i = (unsigned int)(i + 1) )
+    {
+      if ( nChar == *((_DWORD *)&off_1801AC9E0 + 6 * i + 3) && !StrCmpNICW(pszStr1, (&off_1801AC9E0)[3 * i], nChar) )
+        goto LABEL_8;
+    }
+    if ( a3 )
+      *a3 = 0;
+    return 0LL;
+  }
+}

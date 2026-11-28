@@ -1,0 +1,21 @@
+/*
+ * XREFs of ??1CKeyboardSettingHelper@DataModel@SystemSettings@@UEAA@XZ @ 0x180015110
+ * Callers:
+ *     SystemSettings::DataModel::_dynamic_atexit_destructor_for__s_StickyKeyHelper__ @ 0x18008D4F0 (SystemSettings--DataModel--_dynamic_atexit_destructor_for__s_StickyKeyHelper__.c)
+ *     SystemSettings::DataModel::_dynamic_atexit_destructor_for__s_ToggleKeyHelper__ @ 0x18008D500 (SystemSettings--DataModel--_dynamic_atexit_destructor_for__s_ToggleKeyHelper__.c)
+ * Callees:
+ *     ?Unregister@?$CSingletonHelper@H@DataModel@SystemSettings@@QEAAXPEAVCCallback@123@@Z @ 0x1800C2CC8 (-Unregister@-$CSingletonHelper@H@DataModel@SystemSettings@@QEAAXPEAVCCallback@123@@Z.c)
+ */
+
+void __fastcall SystemSettings::DataModel::CKeyboardSettingHelper::~CKeyboardSettingHelper(
+        SystemSettings::DataModel::CKeyboardSettingHelper *this)
+{
+  char *v1; // rbx
+
+  *(_QWORD *)this = &SystemSettings::DataModel::CKeyboardSettingHelper::`vftable'{for `SystemSettings::DataModel::CSingletonHelper<SystemSettings::DataModel::WINDOWPROC_PARAMS>::CCallback'};
+  v1 = (char *)this + 32;
+  *((_QWORD *)this + 4) = &SystemSettings::DataModel::CFilterKeyboardSettingHelper::`vftable'{for `SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::DataModel::KeyboardNotificationType>'};
+  if ( *((_BYTE *)this + 216) )
+    SystemSettings::DataModel::CSingletonHelper<int>::Unregister(*((_QWORD *)this + 26), this);
+  SystemSettings::DataModel::CSingletonHelper<SystemSettings::DataModel::MbnSimPinEventData>::~CSingletonHelper<SystemSettings::DataModel::MbnSimPinEventData>((__int64)v1);
+}

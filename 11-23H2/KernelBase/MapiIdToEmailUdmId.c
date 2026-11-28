@@ -1,0 +1,14 @@
+/*
+ * XREFs of MapiIdToEmailUdmId @ 0x1800A2190
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall MapiIdToEmailUdmId(__int64 a1)
+{
+  *(_QWORD *)a1 = 0LL;
+  *(_DWORD *)(a1 + 8) = 0;
+  return a1;
+}

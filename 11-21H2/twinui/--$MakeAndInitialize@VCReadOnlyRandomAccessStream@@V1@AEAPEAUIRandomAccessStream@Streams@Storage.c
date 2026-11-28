@@ -1,0 +1,68 @@
+/*
+ * XREFs of ??$MakeAndInitialize@VCReadOnlyRandomAccessStream@@V1@AEAPEAUIRandomAccessStream@Streams@Storage@Windows@@@Details@WRL@Microsoft@@YAJPEAPEAVCReadOnlyRandomAccessStream@@AEAPEAUIRandomAccessStream@Streams@Storage@Windows@@@Z @ 0x18012B588
+ * Callers:
+ *     ?CreateReadOnlyWrapperOnRandomAccessStream@@YAJPEAUIRandomAccessStream@Streams@Storage@Windows@@PEAPEAU1234@@Z @ 0x18012E02C (-CreateReadOnlyWrapperOnRandomAccessStream@@YAJPEAUIRandomAccessStream@Streams@Storage@Windows@@.c)
+ * Callees:
+ *     ?SafeUnknownIncrementReference@Details@WRL@Microsoft@@YAKAECJ@Z @ 0x18006C3E0 (-SafeUnknownIncrementReference@Details@WRL@Microsoft@@YAKAECJ@Z.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x1800A8E78 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     ??0CReadOnlyRandomAccessStream@@QEAA@XZ @ 0x18012C48C (--0CReadOnlyRandomAccessStream@@QEAA@XZ.c)
+ *     ?Attach@?$ComPtr@VCReadOnlyRandomAccessStream@@@WRL@Microsoft@@QEAAXPEAVCReadOnlyRandomAccessStream@@@Z @ 0x18012D754 (-Attach@-$ComPtr@VCReadOnlyRandomAccessStream@@@WRL@Microsoft@@QEAAXPEAVCReadOnlyRandomAccessStr.c)
+ *     ?InternalRelease@?$ComPtr@VCReadOnlyRandomAccessStream@@@WRL@Microsoft@@IEAAKXZ @ 0x18012FC20 (-InternalRelease@-$ComPtr@VCReadOnlyRandomAccessStream@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ?RuntimeClassInitialize@CReadOnlyRandomAccessStream@@QEAAJPEAUIRandomAccessStream@Streams@Storage@Windows@@@Z @ 0x180130E64 (-RuntimeClassInitialize@CReadOnlyRandomAccessStream@@QEAAJPEAUIRandomAccessStream@Streams@Storag.c)
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CReadOnlyRandomAccessStream,CReadOnlyRandomAccessStream,Windows::Storage::Streams::IRandomAccessStream * &>(
+        CReadOnlyRandomAccessStream **a1,
+        struct Windows::Storage::Streams::IRandomAccessStream **a2)
+{
+  CReadOnlyRandomAccessStream *v4; // rax
+  int v5; // edi
+  CReadOnlyRandomAccessStream *v6; // rax
+  struct Windows::Storage::Streams::IRandomAccessStream *v7; // rdx
+  CReadOnlyRandomAccessStream *v8; // rbx
+  volatile int *v9; // rdx
+  signed __int64 v10; // rax
+  signed __int64 v11; // rtt
+  CReadOnlyRandomAccessStream *v13; // [rsp+30h] [rbp+8h] BYREF
+
+  *a1 = 0LL;
+  v4 = (CReadOnlyRandomAccessStream *)operator new(0x60uLL, (const struct std::nothrow_t *)&std::nothrow);
+  if ( v4 )
+  {
+    v6 = CReadOnlyRandomAccessStream::CReadOnlyRandomAccessStream(v4);
+    v13 = 0LL;
+    Microsoft::WRL::ComPtr<CReadOnlyRandomAccessStream>::Attach(&v13, v6);
+    v7 = *a2;
+    v8 = v13;
+    v5 = CReadOnlyRandomAccessStream::RuntimeClassInitialize(v13, v7);
+    if ( v5 >= 0 )
+    {
+      if ( v8 )
+      {
+        v10 = *((_QWORD *)v8 + 10);
+        while ( v10 >= 0 )
+        {
+          if ( (_DWORD)v10 != 0x7FFFFFFF )
+          {
+            v11 = v10;
+            v10 = _InterlockedCompareExchange64((volatile signed __int64 *)v8 + 10, v10 + 1, v10);
+            if ( v11 != v10 )
+              continue;
+          }
+          goto LABEL_11;
+        }
+        Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(2 * v10 + 16), v9);
+LABEL_11:
+        v8 = v13;
+      }
+      *a1 = v8;
+      v5 = 0;
+    }
+    Microsoft::WRL::ComPtr<CReadOnlyRandomAccessStream>::InternalRelease(&v13);
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return (unsigned int)v5;
+}

@@ -1,0 +1,18 @@
+/*
+ * XREFs of std::function_bool___cdecl(AutoFindFile_const_&)_::function_bool___cdecl(AutoFindFile_const_&)___lambda_1f245b27d74a711e4be04860a6e9afb8__void_ @ 0x180022F8C
+ * Callers:
+ *     ?CleanEscalationDirectories@EscalationEngine@Diagnostics@Microsoft@@SAXV?$basic_string_view@_WU?$char_traits@_W@std@@@std@@@Z @ 0x18012CC64 (-CleanEscalationDirectories@EscalationEngine@Diagnostics@Microsoft@@SAXV-$basic_string_view@_WU-.c)
+ * Callees:
+ *     <none>
+ */
+
+_QWORD *__fastcall std::function_bool___cdecl_AutoFindFile_const____::function_bool___cdecl_AutoFindFile_const______lambda_1f245b27d74a711e4be04860a6e9afb8__void_(
+        _QWORD *a1)
+{
+  _QWORD *result; // rax
+
+  *a1 = off_180294768;
+  result = a1;
+  a1[7] = a1;
+  return result;
+}

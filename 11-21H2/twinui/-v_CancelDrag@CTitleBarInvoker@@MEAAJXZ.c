@@ -1,0 +1,44 @@
+/*
+ * XREFs of ?v_CancelDrag@CTitleBarInvoker@@MEAAJXZ @ 0x180202D40
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIDCompositionTarget@@@WRL@Microsoft@@IEAAKXZ @ 0x18000F010 (-InternalRelease@-$ComPtr@UIDCompositionTarget@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800205A0 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?InternalAddRef@?$ComPtr@UIInspectable@@@WRL@Microsoft@@IEBAXXZ @ 0x1800746E4 (-InternalAddRef@-$ComPtr@UIInspectable@@@WRL@Microsoft@@IEBAXXZ.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x1800BAF90 (_guard_xfg_dispatch_icall_nop.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CTitleBarInvoker::v_CancelDrag(CTitleBarInvoker *this)
+{
+  __int64 *v1; // rbx
+  __int64 v2; // rdi
+  int v3; // eax
+  unsigned int v4; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  __int64 v7; // [rsp+30h] [rbp+8h] BYREF
+
+  v1 = (__int64 *)((char *)this + 272);
+  v7 = *((_QWORD *)this + 34);
+  v2 = v7;
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v7);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v1);
+  if ( v2 )
+  {
+    v3 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v2 + 96LL))(v2);
+    v4 = v3;
+    if ( v3 < 0 )
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        (void *)0x1B0,
+        (int)"shell\\twinui\\edgeui\\lib\\desktopedgeinvoker.cpp",
+        (const char *)(unsigned int)v3);
+  }
+  else
+  {
+    v4 = 0;
+  }
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v7);
+  return v4;
+}

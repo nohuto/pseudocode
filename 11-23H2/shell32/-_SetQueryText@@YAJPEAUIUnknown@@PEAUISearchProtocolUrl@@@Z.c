@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?_SetQueryText@@YAJPEAUIUnknown@@PEAUISearchProtocolUrl@@@Z @ 0x1802A0998
+ * Callers:
+ *     ?_LaunchSearch@@YAJPEAUHWND__@@PEAUIUnknown@@PEBU_ITEMIDLIST_ABSOLUTE@@@Z @ 0x18029FD08 (-_LaunchSearch@@YAJPEAUHWND__@@PEAUIUnknown@@PEBU_ITEMIDLIST_ABSOLUTE@@@Z.c)
+ * Callees:
+ *     __security_check_cookie @ 0x1800EF190 (__security_check_cookie.c)
+ *     _alloca_probe @ 0x180169040 (_alloca_probe.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x180169100 (_guard_xfg_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall _SetQueryText(struct IUnknown *a1, struct ISearchProtocolUrl *a2)
+{
+  unsigned int v3; // ebx
+  __int64 v5; // [rsp+30h] [rbp-1078h] BYREF
+  void *ppvOut; // [rsp+38h] [rbp-1070h] BYREF
+  _BYTE v7[4176]; // [rsp+40h] [rbp-1068h] BYREF
+
+  v3 = 0;
+  if ( IUnknown_QueryService(a1, (const GUID *const)&SID_SNavBar, &GUID_a6087428_3be3_4d73_b308_7c04a540bf1a, &ppvOut) >= 0 )
+  {
+    if ( (*(int (__fastcall **)(void *, void *, GUID *, __int64 *))(*(_QWORD *)ppvOut + 24LL))(
+           ppvOut,
+           &OID_OSearchControl,
+           &GUID_111f7c32_0546_4227_8b7f_c53a0b114a0f,
+           &v5) >= 0 )
+    {
+      if ( (*(int (__fastcall **)(__int64, _BYTE *, __int64))(*(_QWORD *)v5 + 96LL))(v5, v7, 2084LL) >= 0 )
+        v3 = (*(__int64 (__fastcall **)(struct ISearchProtocolUrl *, _BYTE *))(*(_QWORD *)a2 + 40LL))(a2, v7);
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
+    }
+    (*(void (__fastcall **)(void *))(*(_QWORD *)ppvOut + 16LL))(ppvOut);
+  }
+  return v3;
+}

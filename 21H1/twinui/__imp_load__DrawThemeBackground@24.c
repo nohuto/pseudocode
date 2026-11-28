@@ -1,0 +1,12 @@
+/*
+ * XREFs of __imp_load__DrawThemeBackground@24 @ 0x1012831B
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+int __fastcall load__DrawThemeBackground(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
+{
+  return _tailMerge_uxtheme_dll((int)&DrawThemeBackground, a2, a1);
+}

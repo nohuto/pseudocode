@@ -1,0 +1,73 @@
+/*
+ * XREFs of Concurrency::task_bool_::_ThenImpl_bool__lambda_cdbbad76c92ec30428bf2620410bbeb6____0 @ 0x18020D714
+ * Callers:
+ *     Concurrency::task_bool_::_ThenImpl_bool__lambda_cdbbad76c92ec30428bf2620410bbeb6___ @ 0x18020D538 (Concurrency--task_bool_--_ThenImpl_bool__lambda_cdbbad76c92ec30428bf2620410bbeb6___.c)
+ * Callees:
+ *     ?_Decref@_Ref_count_base@std@@QEAAXXZ @ 0x18002CB68 (-_Decref@_Ref_count_base@std@@QEAAXXZ.c)
+ *     __security_check_cookie @ 0x1800B8820 (__security_check_cookie.c)
+ *     ??2@YAPEAX_K@Z @ 0x1800B9544 (--2@YAPEAX_K@Z.c)
+ *     _CxxThrowException_0 @ 0x1800BA7B3 (_CxxThrowException_0.c)
+ *     ??$_Resetp@U?$_Task_impl@J@details@Concurrency@@@?$shared_ptr@U?$_Task_impl@J@details@Concurrency@@@std@@AEAAXPEAU?$_Task_impl@J@details@Concurrency@@@Z @ 0x18020D0C8 (--$_Resetp@U-$_Task_impl@J@details@Concurrency@@@-$shared_ptr@U-$_Task_impl@J@details@Concurrenc.c)
+ *     Concurrency::task_bool_::_ContinuationTaskHandle_bool_long__lambda_cdbbad76c92ec30428bf2620410bbeb6__std::integral_constant_bool_0__Concurrency::details::_TypeSelectorNoAsync_::_ContinuationTaskHandle_bool_long__lambda_cdbbad76c92ec30428bf2620410bbeb6__std::integral_constant_bool_0__Concurrency::details::_TypeSelectorNoAsync_ @ 0x18020E0A4 (Concurrency--task_bool_--_ContinuationTaskHandle_bool_long__lambda_cdbbad76c92ec30428bf2620410bb.c)
+ *     ??0?$shared_ptr@Uscheduler_interface@Concurrency@@@std@@QEAA@AEBV01@@Z @ 0x18020E5D8 (--0-$shared_ptr@Uscheduler_interface@Concurrency@@@std@@QEAA@AEBV01@@Z.c)
+ *     ??0invalid_operation@pplx@@QEAA@PEBD@Z @ 0x18020EA3C (--0invalid_operation@pplx@@QEAA@PEBD@Z.c)
+ *     ?_CreateImpl@?$task@J@Concurrency@@QEAAXPEAV_CancellationTokenState@details@pplx@@Uscheduler_ptr@2@@Z @ 0x18021A280 (-_CreateImpl@-$task@J@Concurrency@@QEAAXPEAV_CancellationTokenState@details@pplx@@Uscheduler_ptr.c)
+ *     ?_ScheduleContinuation@_Task_impl_base@details@Concurrency@@QEAAXPEAU_ContinuationTaskHandleBase@23@@Z @ 0x18021C590 (-_ScheduleContinuation@_Task_impl_base@details@Concurrency@@QEAAXPEAU_ContinuationTaskHandleBase.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+_QWORD *__fastcall Concurrency::task_bool_::_ThenImpl_bool__lambda_cdbbad76c92ec30428bf2620410bbeb6____0(
+        Concurrency::details::_Task_impl_base **a1,
+        _QWORD *a2,
+        __int64 a3,
+        __int64 a4,
+        __int64 a5,
+        __int64 a6)
+{
+  __int64 v6; // rdi
+  Concurrency::details::_Task_impl_base *v10; // rdi
+  struct Concurrency::details::_ContinuationTaskHandleBase *v11; // rax
+  std::_Ref_count_base *v12; // rcx
+  _BYTE v14[16]; // [rsp+40h] [rbp-98h] BYREF
+  __int64 v15; // [rsp+50h] [rbp-88h]
+  __int64 v16; // [rsp+58h] [rbp-80h]
+  _QWORD *v17; // [rsp+60h] [rbp-78h]
+  __int64 v18; // [rsp+68h] [rbp-70h]
+  _BYTE pExceptionObject[56]; // [rsp+70h] [rbp-68h] BYREF
+
+  v16 = -2LL;
+  v6 = a4;
+  v17 = a2;
+  v18 = a6;
+  if ( !*a1 )
+  {
+    pplx::invalid_operation::invalid_operation(
+      (pplx::invalid_operation *)pExceptionObject,
+      "then() cannot be called on a default constructed task.");
+    throw (pplx::invalid_operation *)pExceptionObject;
+  }
+  if ( !a4 )
+    v6 = *((_QWORD *)*a1 + 14);
+  *a2 = 0LL;
+  a2[1] = 0LL;
+  std::shared_ptr<Concurrency::details::_Task_impl<long>>::_Resetp<Concurrency::details::_Task_impl<long>>(a2);
+  std::shared_ptr<Concurrency::scheduler_interface>::shared_ptr<Concurrency::scheduler_interface>(v14, a6);
+  v15 = *(_QWORD *)(a6 + 16);
+  Concurrency::task<long>::_CreateImpl(a2, v6, v14);
+  *(_BYTE *)(*a2 + 20LL) = *((_BYTE *)*a1 + 20) != 0;
+  *(_BYTE *)(*a2 + 21LL) = 0;
+  *(_BYTE *)(*a2 + 22LL) = 0;
+  v10 = *a1;
+  v11 = (struct Concurrency::details::_ContinuationTaskHandleBase *)operator new(0x58uLL);
+  if ( v11 )
+    v11 = (struct Concurrency::details::_ContinuationTaskHandleBase *)Concurrency::task_bool_::_ContinuationTaskHandle_bool_long__lambda_cdbbad76c92ec30428bf2620410bbeb6__std::integral_constant_bool_0__Concurrency::details::_TypeSelectorNoAsync_::_ContinuationTaskHandle_bool_long__lambda_cdbbad76c92ec30428bf2620410bbeb6__std::integral_constant_bool_0__Concurrency::details::_TypeSelectorNoAsync_(
+                                                                        v11,
+                                                                        a1,
+                                                                        a2,
+                                                                        a3);
+  Concurrency::details::_Task_impl_base::_ScheduleContinuation(v10, v11);
+  v12 = *(std::_Ref_count_base **)(a6 + 8);
+  if ( v12 )
+    std::_Ref_count_base::_Decref(v12);
+  return a2;
+}

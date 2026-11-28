@@ -1,0 +1,42 @@
+/*
+ * XREFs of ?Create@BannerV1@Banners@FileExplorer@Windows@Microsoft@@SAJPEAVElement@DirectUI@@PEAKPEAPEAV67@@Z @ 0x18015FEB4
+ * Callers:
+ *     ?CreateInstance@?$ClassInfo@VBannerV1@Banners@FileExplorer@Windows@Microsoft@@VButton@DirectUI@@V?$StandardCreator@VBannerV1@Banners@FileExplorer@Windows@Microsoft@@@7@@DirectUI@@UEAAJPEAVElement@2@PEAKPEAPEAV32@@Z @ 0x1805AD340 (-CreateInstance@-$ClassInfo@VBannerV1@Banners@FileExplorer@Windows@Microsoft@@VButton@DirectUI@@.c)
+ *     ?AddBanner@BannerContainer@Banners@FileExplorer@Windows@Microsoft@@AEAAJW4TemplateVersion@2345@@Z @ 0x1805AF3B8 (-AddBanner@BannerContainer@Banners@FileExplorer@Windows@Microsoft@@AEAAJW4TemplateVersion@2345@@.c)
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18003829C (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?DUI_CreateElementFromResource@@YAJPEAUHINSTANCE__@@IPEBGPEAVElement@DirectUI@@2PEAUHWND__@@PEAKPEAPEAV23@PEAUIUnknown@@W4DUI_PARSER_LOAD_FLAGS@@@Z @ 0x1800EEA58 (-DUI_CreateElementFromResource@@YAJPEAUHINSTANCE__@@IPEBGPEAVElement@DirectUI@@2PEAUHWND__@@PEAK.c)
+ *     ??$FrameModule_CreateImpl@VBannerV1@Banners@FileExplorer@Windows@Microsoft@@$0A@$00$00@@YAJPEAVElement@DirectUI@@PEAKPEAPEAV01@@Z @ 0x18015FF30 (--$FrameModule_CreateImpl@VBannerV1@Banners@FileExplorer@Windows@Microsoft@@$0A@$00$00@@YAJPEAVE.c)
+ */
+
+__int64 __fastcall Microsoft::Windows::FileExplorer::Banners::BannerV1::Create(
+        struct DirectUI::Element *a1,
+        unsigned int *a2,
+        struct DirectUI::Element **a3)
+{
+  int ElementFromResource; // ebx
+  __int64 v5; // rdx
+  __int64 v7; // [rsp+28h] [rbp-30h]
+  __int64 v8; // [rsp+30h] [rbp-28h]
+  wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
+
+  ElementFromResource = FrameModule_CreateImpl<Microsoft::Windows::FileExplorer::Banners::BannerV1,0,1,1>(a1, a2, a3);
+  if ( ElementFromResource < 0 )
+  {
+    v5 = 73LL;
+LABEL_3:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)v5,
+      (int)"shell\\shell32\\banners\\bannerv1.cpp",
+      (const char *)(unsigned int)ElementFromResource);
+    return (unsigned int)ElementFromResource;
+  }
+  ElementFromResource = DUI_CreateElementFromResource(g_hinst, 0x43u, L"BannerV1", *a3, 0LL, v7, v8, a3);
+  if ( ElementFromResource < 0 )
+  {
+    v5 = 75LL;
+    goto LABEL_3;
+  }
+  return 0LL;
+}

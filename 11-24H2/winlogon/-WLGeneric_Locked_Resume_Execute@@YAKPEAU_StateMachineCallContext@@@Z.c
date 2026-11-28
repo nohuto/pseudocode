@@ -1,0 +1,18 @@
+/*
+ * XREFs of ?WLGeneric_Locked_Resume_Execute@@YAKPEAU_StateMachineCallContext@@@Z @ 0x14008A710
+ * Callers:
+ *     <none>
+ * Callees:
+ *     WPP_SF_ @ 0x140042AC4 (WPP_SF_.c)
+ */
+
+__int64 __fastcall WLGeneric_Locked_Resume_Execute(struct _StateMachineCallContext *a1)
+{
+  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
+    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
+    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  {
+    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x14u, (__int64)&WPP_b6dffc3061183940e793a456085d8819_Traceguids);
+  }
+  return 0LL;
+}

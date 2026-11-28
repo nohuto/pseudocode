@@ -1,0 +1,14 @@
+/*
+ * XREFs of _std::function_unsigned_char___cdecl(unsigned_char)_::function_unsigned_char___cdecl(unsigned_char)___lambda_8558535bcfb0a01ad3a8b60ebd831bac__0__::_1_::dtor$2 @ 0x180268BD6
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall std::function_unsigned_char___cdecl_unsigned_char__::function_unsigned_char___cdecl_unsigned_char____lambda_8558535bcfb0a01ad3a8b60ebd831bac__0__::_1_::dtor_2(
+        __int64 a1,
+        __int64 a2)
+{
+  `std::_Global_new<std::_Func_impl_no_alloc<_lambda_d368c3a8c8f957d4202133a95485b28f_,unsigned char,wil::cloud_store_data<Windows::Data::Settings::MultiTasking::MultiTaskDesktop>>,_lambda_d368c3a8c8f957d4202133a95485b28f_ const &>'::`2'::_Guard_type::~_Guard_type((void **)(a2 + 32));
+}

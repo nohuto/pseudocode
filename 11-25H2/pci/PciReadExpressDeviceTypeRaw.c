@@ -1,0 +1,19 @@
+/*
+ * XREFs of PciReadExpressDeviceTypeRaw @ 0x14001C2D4
+ * Callers:
+ *     PciPreScanAllocateBridgeRaw @ 0x140085D04 (PciPreScanAllocateBridgeRaw.c)
+ * Callees:
+ *     PciReadConfigRaw @ 0x140007AB0 (PciReadConfigRaw.c)
+ */
+
+int *__fastcall PciReadExpressDeviceTypeRaw(__int64 a1, unsigned int a2, unsigned int a3, int a4, int *a5)
+{
+  int *result; // rax
+  unsigned __int16 v6; // [rsp+58h] [rbp+20h] BYREF
+
+  v6 = 0;
+  PciReadConfigRaw(a1, a2, a3, (__int64)&v6, a4 + 2, 2);
+  result = a5;
+  *a5 = (v6 >> 4) & 0xF;
+  return result;
+}

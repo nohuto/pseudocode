@@ -1,0 +1,12 @@
+/*
+ * XREFs of _SystemSettings::MultiTasking::AltTabFilter::AltTabFilter_::_1_::dtor$1 @ 0x180274F7D
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall SystemSettings::MultiTasking::AltTabFilter::AltTabFilter_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  Microsoft::WRL::ComPtr<SystemSettings::Speech::VoicePackageInstallEventListener>::~ComPtr<SystemSettings::Speech::VoicePackageInstallEventListener>((void *)(*(_QWORD *)(a2 + 80) + 208LL));
+}

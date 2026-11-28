@@ -1,0 +1,14 @@
+/*
+ * XREFs of _wil::cloud_store::call_load_Windows::Data::Notifications::QuietHoursSettings__::_1_::dtor$2 @ 0x1800CA6B4
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall wil::cloud_store::call_load_Windows::Data::Notifications::QuietHoursSettings__::_1_::dtor_2(
+        __int64 a1,
+        __int64 a2)
+{
+  Microsoft::WRL::Wrappers::HStringReference::~HStringReference((Microsoft::WRL::Wrappers::HStringReference *)(a2 + 240));
+}

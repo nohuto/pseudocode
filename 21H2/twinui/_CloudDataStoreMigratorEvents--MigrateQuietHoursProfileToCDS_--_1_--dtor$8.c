@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CloudDataStoreMigratorEvents::MigrateQuietHoursProfileToCDS_::_1_::dtor$8 @ 0x1800DF92D
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CloudDataStoreMigratorEvents::MigrateQuietHoursProfileToCDS_::_1_::dtor_8(__int64 a1, __int64 a2)
+{
+  std::string::~string(a2 + 384);
+}

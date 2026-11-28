@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?SettingNameContainsPrefix@SettingsManager@Diagnostics@Microsoft@@CA_NV?$basic_string_view@_WU?$char_traits@_W@std@@@std@@0AEAV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@5@@Z @ 0x1800B97CC
+ * Callers:
+ *     ?LoadSettingsFromHost@SettingsManager@Diagnostics@Microsoft@@QEAAJAEBVJsonBuilder@@@Z @ 0x1800B0D64 (-LoadSettingsFromHost@SettingsManager@Diagnostics@Microsoft@@QEAAJAEBVJsonBuilder@@@Z.c)
+ *     ?ParseSettingsPass@SettingsManager@Diagnostics@Microsoft@@AEAAXAEAUParseSettingsState@123@AEBV?$basic_json@Vmap@std@@Vvector@2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@_N_J_KNVallocator@2@@nlohmann@@_NV?$basic_string_view@_WU?$char_traits@_W@std@@@std@@2@Z @ 0x1800B23C0 (-ParseSettingsPass@SettingsManager@Diagnostics@Microsoft@@AEAAXAEAUParseSettingsState@123@AEBV-$.c)
+ * Callees:
+ *     ?assign@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEAAAEAV12@QEB_W_K@Z @ 0x18003DEC4 (-assign@-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@QEAAAEAV12@QEB_W_K@Z.c)
+ *     ?IStartsWith@String@Utils@Diagnostics@Microsoft@@SA_NV?$basic_string_view@_WU?$char_traits@_W@std@@@std@@0@Z @ 0x18004E090 (-IStartsWith@String@Utils@Diagnostics@Microsoft@@SA_NV-$basic_string_view@_WU-$char_traits@_W@st.c)
+ *     ?substr@?$basic_string_view@_WU?$char_traits@_W@std@@@std@@QEBA?AV12@_K_K@Z @ 0x18006935C (-substr@-$basic_string_view@_WU-$char_traits@_W@std@@@std@@QEBA-AV12@_K_K@Z.c)
+ */
+
+char __fastcall Microsoft::Diagnostics::SettingsManager::SettingNameContainsPrefix(__int64 a1, _QWORD *a2, char *a3)
+{
+  __int128 v4; // xmm1
+  __int64 *v7; // rax
+  bool v9; // cf
+  __int128 v10; // [rsp+20h] [rbp-28h] BYREF
+  __int128 v11; // [rsp+30h] [rbp-18h] BYREF
+
+  v4 = *(_OWORD *)a2;
+  v10 = *(_OWORD *)a1;
+  v11 = v4;
+  if ( Microsoft::Diagnostics::Utils::String::IStartsWith(&v11, &v10) )
+  {
+    v7 = std::wstring_view::substr(a2, (__int64 *)&v11, *(_QWORD *)(a1 + 8), 0xFFFFFFFFFFFFFFFFuLL);
+    std::wstring::assign(a3, (const void *)*v7, _mm_srli_si128(*(__m128i *)v7, 8).m128i_u64[0]);
+    return 1;
+  }
+  else
+  {
+    v9 = *((_QWORD *)a3 + 3) < 8uLL;
+    *((_QWORD *)a3 + 2) = 0LL;
+    if ( !v9 )
+      a3 = *(char **)a3;
+    *(_WORD *)a3 = 0;
+    return 0;
+  }
+}

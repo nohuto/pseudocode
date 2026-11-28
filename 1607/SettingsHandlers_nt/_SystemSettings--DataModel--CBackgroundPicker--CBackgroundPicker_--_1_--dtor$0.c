@@ -1,0 +1,12 @@
+/*
+ * XREFs of _SystemSettings::DataModel::CBackgroundPicker::CBackgroundPicker_::_1_::dtor$0 @ 0x1801F526F
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall SystemSettings::DataModel::CBackgroundPicker::CBackgroundPicker_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  SystemSettings::DataModel::CImagePicker::~CImagePicker(*(SystemSettings::DataModel::CImagePicker **)(a2 + 64));
+}

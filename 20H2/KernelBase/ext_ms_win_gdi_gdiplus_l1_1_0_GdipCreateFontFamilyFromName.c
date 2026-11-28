@@ -1,0 +1,13 @@
+/*
+ * XREFs of ext_ms_win_gdi_gdiplus_l1_1_0_GdipCreateFontFamilyFromName @ 0x180097C10
+ * Callers:
+ *     <none>
+ * Callees:
+ *     EfsDllUnloadUserProfile @ 0x18007F600 (EfsDllUnloadUserProfile.c)
+ */
+
+__int64 ext_ms_win_gdi_gdiplus_l1_1_0_GdipCreateFontFamilyFromName()
+{
+  EfsDllUnloadUserProfile();
+  return 6LL;
+}

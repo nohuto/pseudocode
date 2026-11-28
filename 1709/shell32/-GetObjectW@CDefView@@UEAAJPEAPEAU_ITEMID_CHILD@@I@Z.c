@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?GetObjectW@CDefView@@UEAAJPEAPEAU_ITEMID_CHILD@@I@Z @ 0x1801C2280
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+int __fastcall CDefView::GetObjectW(CDefView *this, struct _ITEMID_CHILD **a2, int a3)
+{
+  return CDefView::Item((CDefView *)((char *)this - 16), a3, a2);
+}

@@ -1,0 +1,15 @@
+/*
+ * XREFs of WPP_SF_lil @ 0x140081378
+ * Callers:
+ *     UserPresenceWNFCallback @ 0x140080B60 (UserPresenceWNFCallback.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall WPP_SF_lil(__int64 a1, __int64 a2, __int64 a3, int a4)
+{
+  int v5; // [rsp+88h] [rbp+20h] BYREF
+
+  v5 = a4;
+  return EtwTraceMessage(a1, 43LL, &WPP_52be443ba267307eb979b704b39cddbd_Traceguids, 212LL, &v5);
+}

@@ -1,0 +1,50 @@
+/*
+ * XREFs of ?Invoke@CSubsidyUnlockSetting@DataModel@SystemSettings@@UEAAJPEAUHWND__@@@Z @ 0x18009E650
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?OnValueChanged@CSettingBase@DataModel@SystemSettings@@QEAAXPEBG@Z @ 0x1800174EC (-OnValueChanged@CSettingBase@DataModel@SystemSettings@@QEAAXPEBG@Z.c)
+ *     ?GetResourceStringById@DataModel@SystemSettings@@YAJPEBGPEAPEAUHSTRING__@@@Z @ 0x18005C244 (-GetResourceStringById@DataModel@SystemSettings@@YAJPEBGPEAPEAUHSTRING__@@@Z.c)
+ *     ?_Initialize@CSubsidyUnlockSetting@DataModel@SystemSettings@@AEAAJXZ @ 0x18009EB00 (-_Initialize@CSubsidyUnlockSetting@DataModel@SystemSettings@@AEAAJXZ.c)
+ *     _guard_dispatch_icall_nop @ 0x18023E130 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CSubsidyUnlockSetting::Invoke(
+        SystemSettings::DataModel::CSubsidyUnlockSetting *this,
+        HWND a2,
+        HSTRING *a3)
+{
+  int v4; // eax
+  _WORD *v5; // rdx
+  __int64 v6; // rcx
+
+  v4 = 0;
+  if ( !*((_BYTE *)this + 218) )
+  {
+    v4 = SystemSettings::DataModel::CSubsidyUnlockSetting::_Initialize((SystemSettings::DataModel::CSubsidyUnlockSetting *)((char *)this - 96));
+    if ( v4 < 0 )
+      goto LABEL_8;
+  }
+  v5 = (_WORD *)*((_QWORD *)this + 104);
+  if ( v5 )
+  {
+    if ( *v5 )
+    {
+      v6 = *((_QWORD *)this + 102);
+      if ( v6 )
+        v4 = (*(__int64 (__fastcall **)(__int64, _WORD *, char *))(*(_QWORD *)v6 + 80LL))(v6, v5, (char *)this + 824);
+    }
+  }
+  if ( v4 < 0 )
+  {
+LABEL_8:
+    SystemSettings::DataModel::GetResourceStringById(
+      (SystemSettings::DataModel *)L"SystemSettings_Connections_MobileBroadband_SimPin_SubsidyUnlockError",
+      (HSTRING *)this + 107,
+      a3);
+    *((_BYTE *)this + 864) = 1;
+    SystemSettings::DataModel::CSettingBase::OnValueChanged(this, L"ShowStatusText");
+    SystemSettings::DataModel::CSettingBase::OnValueChanged(this, L"StatusText");
+  }
+  return 0LL;
+}

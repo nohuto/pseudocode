@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?_OnWinIniChangeDesktop@CDefView@@AEAAX_KPEBG@Z @ 0x1800B1954
+ * Callers:
+ *     ?_OnWinIniChange@CDefView@@AEAAX_KPEBG@Z @ 0x1800B1870 (-_OnWinIniChange@CDefView@@AEAAX_KPEBG@Z.c)
+ * Callees:
+ *     ?_SetViewColors@CDefView@@AEAAXXZ @ 0x18007DB5C (-_SetViewColors@CDefView@@AEAAXXZ.c)
+ *     ?_RefreshView@CDefView@@AEAAJW4UPDATE_FLAGS@@@Z @ 0x1801940DC (-_RefreshView@CDefView@@AEAAJW4UPDATE_FLAGS@@@Z.c)
+ */
+
+void __fastcall CDefView::_OnWinIniChangeDesktop(HWND *this, __int64 a2, const unsigned __int16 *a3)
+{
+  if ( !a3 )
+    goto LABEL_5;
+  if ( !StrCmpICW(a3, L"RefreshDesktop") )
+  {
+    CDefView::_RefreshView(this, 0LL);
+    return;
+  }
+  if ( !StrCmpICW(a3, L"BufferedRefresh") )
+  {
+    if ( ((_DWORD)this[100] & 0x8000) == 0 )
+    {
+      SetTimer(this[79], 1uLL, 0x1388u, 0LL);
+      *((_DWORD *)this + 200) |= 0x8000u;
+    }
+  }
+  else
+  {
+LABEL_5:
+    if ( (unsigned __int64)(a2 - 20) <= 1 || a2 == 4161 )
+      CDefView::_SetViewColors((struct IViewSettings **)this);
+  }
+}

@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?do_is@?$ctype@_W@std@@MEBAPEB_WPEB_W0PEAF@Z @ 0x180115730
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+const wchar_t *__fastcall std::ctype<wchar_t>::do_is(
+        std::ctype<unsigned short> *this,
+        const wchar_t *_First,
+        const wchar_t *_Last,
+        unsigned __int16 *_Dest)
+{
+  return Getwctypes(_First, _Last, _Dest, &this->_Ctype);
+}

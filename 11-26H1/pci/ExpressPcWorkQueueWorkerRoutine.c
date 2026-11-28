@@ -1,0 +1,27 @@
+/*
+ * XREFs of ExpressPcWorkQueueWorkerRoutine @ 0x140037470
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall @ 0x14003E1B0 (_guard_dispatch_icall.c)
+ */
+
+PLIST_ENTRY __fastcall ExpressPcWorkQueueWorkerRoutine(PLIST_ENTRY ListHead)
+{
+  PLIST_ENTRY v1; // rbx
+  KSPIN_LOCK *v2; // rdx
+  PLIST_ENTRY result; // rax
+
+  v1 = ListHead;
+  v2 = (KSPIN_LOCK *)&ListHead[1];
+  while ( 1 )
+  {
+    result = ExInterlockedRemoveHeadList(ListHead, v2);
+    if ( !result )
+      break;
+    ((void (__fastcall *)(PLIST_ENTRY, PLIST_ENTRY))v1[3].Blink)(v1, result);
+    v2 = (KSPIN_LOCK *)&v1[1];
+    ListHead = v1;
+  }
+  return result;
+}

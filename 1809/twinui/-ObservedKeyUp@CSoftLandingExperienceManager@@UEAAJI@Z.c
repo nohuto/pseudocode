@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?ObservedKeyUp@CSoftLandingExperienceManager@@UEAAJI@Z @ 0x1801F6750
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180025178 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?IsKeyStrokeConsideredForLightDismiss@CSoftLandingExperienceManager@@AEAA_NI@Z @ 0x1801F5F58 (-IsKeyStrokeConsideredForLightDismiss@CSoftLandingExperienceManager@@AEAA_NI@Z.c)
+ *     ?OnRawInput@CSoftLandingExperienceManager@@AEAAJXZ @ 0x1801F6A30 (-OnRawInput@CSoftLandingExperienceManager@@AEAAJXZ.c)
+ */
+
+__int64 __fastcall CSoftLandingExperienceManager::ObservedKeyUp(CSoftLandingExperienceManager *this, int a2)
+{
+  CSoftLandingExperienceManager *v4; // rcx
+  int v5; // eax
+  unsigned int v6; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  if ( CSoftLandingExperienceManager::IsKeyStrokeConsideredForLightDismiss(
+         (CSoftLandingExperienceManager *)((char *)this - 40),
+         a2)
+    && (v5 = CSoftLandingExperienceManager::OnRawInput(v4), v6 = v5, v5 < 0) )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)0x2CD,
+      (__int64)"shell\\twinui\\experiencemanagers\\lib\\softlandingexperiencemanager.cpp",
+      (const char *)(unsigned int)v5);
+    return v6;
+  }
+  else
+  {
+    *((_DWORD *)this + 91) = a2;
+    return 0LL;
+  }
+}

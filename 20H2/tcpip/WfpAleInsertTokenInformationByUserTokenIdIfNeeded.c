@@ -1,0 +1,46 @@
+/*
+ * XREFs of WfpAleInsertTokenInformationByUserTokenIdIfNeeded @ 0x1C00A7660
+ * Callers:
+ *     WfpAleGetMyUserLuid @ 0x1C013D7A0 (WfpAleGetMyUserLuid.c)
+ *     WfpAleProcessTokenReference @ 0x1C0141610 (WfpAleProcessTokenReference.c)
+ * Callees:
+ *     WfpAcquireFastWriteLock @ 0x1C0003060 (WfpAcquireFastWriteLock.c)
+ *     WfpReleaseFastWriteLock @ 0x1C0003A60 (WfpReleaseFastWriteLock.c)
+ *     WfpReportError @ 0x1C00197F4 (WfpReportError.c)
+ *     WfpHashtableInsert @ 0x1C009A1BC (WfpHashtableInsert.c)
+ *     WfpUpdateHash @ 0x1C009E4A0 (WfpUpdateHash.c)
+ *     WfpAlepLookupTokenInformationByUserTokenId @ 0x1C00A7738 (WfpAlepLookupTokenInformationByUserTokenId.c)
+ */
+
+__int64 __fastcall WfpAleInsertTokenInformationByUserTokenIdIfNeeded(__int64 a1)
+{
+  __int64 v1; // rbx
+  struct _LOCK_STATE_EX v4; // [rsp+40h] [rbp+20h] BYREF
+  __int64 v5; // [rsp+48h] [rbp+28h] BYREF
+  __int64 v6; // [rsp+50h] [rbp+30h] BYREF
+  char v7; // [rsp+58h] [rbp+38h] BYREF
+
+  v1 = 0LL;
+  v5 = 0LL;
+  *(_WORD *)&v4.OldIrql = 0;
+  v4.Flags = 0;
+  if ( (*(_DWORD *)(a1 + 28) & 8) == 0 )
+  {
+    v6 = *(_QWORD *)(a1 + 20);
+    WfpUpdateHash((unsigned __int8 *)&v6, 8u, &v5);
+    v5 = (v5 << gAleNumHashEntryBits) | 7;
+    *(_QWORD *)(a1 + 112) = v5;
+    WfpAcquireFastWriteLock(&gAleHashtableLock, &v4);
+    v1 = WfpAlepLookupTokenInformationByUserTokenId(a1 + 20, &v5, &v7);
+    if ( (_DWORD)v1 == -1073741275 )
+    {
+      v1 = WfpHashtableInsert(&gAleMasterHashTable, (_RTL_DYNAMIC_HASH_TABLE_ENTRY *)(a1 + 96));
+      if ( !v1 )
+        _InterlockedOr((volatile signed __int32 *)(a1 + 28), 8u);
+    }
+    WfpReleaseFastWriteLock(&gAleHashtableLock, &v4);
+    if ( v1 )
+      WfpReportError(v1, (int)"WfpAleInsertTokenInformationByUserTokenIdIfNeeded");
+  }
+  return v1;
+}

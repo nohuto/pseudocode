@@ -1,0 +1,60 @@
+/*
+ * XREFs of ?_ShowHideDefaultBurnerInfo@CCDBurn@@CAXH@Z @ 0x180024B28
+ * Callers:
+ *     ?Start@CCDBurn@@UEAAJIPEAPEAXPEAI@Z @ 0x180024F50 (-Start@CCDBurn@@UEAAJIPEAPEAXPEAI@Z.c)
+ * Callees:
+ *     __security_check_cookie @ 0x180108740 (__security_check_cookie.c)
+ */
+
+void __fastcall CCDBurn::_ShowHideDefaultBurnerInfo(int a1)
+{
+  const WCHAR *v2; // r14
+  const WCHAR *v3; // r15
+  const WCHAR *v4; // rsi
+  const WCHAR *v5; // rbx
+  __int64 v6; // rax
+  HKEY hkey; // [rsp+48h] [rbp-C0h] BYREF
+  DWORD pcbData; // [rsp+50h] [rbp-B8h] BYREF
+  BYTE pvData[4]; // [rsp+54h] [rbp-B4h] BYREF
+  BYTE Data[2]; // [rsp+58h] [rbp-B0h] BYREF
+
+  if ( !RegOpenKeyExW(
+          HKEY_CURRENT_USER,
+          L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\CD Burning",
+          0,
+          3u,
+          &hkey) )
+  {
+    v2 = L"CD Recorder Drive";
+    *(_WORD *)Data = 0;
+    pcbData = 520;
+    v3 = L"RemoteSessionDisable-CD Recorder Drive";
+    if ( !a1 )
+      v2 = L"RemoteSessionDisable-CD Recorder Drive";
+    v4 = L"RemoteSessionDisable-DriveIndex";
+    if ( !a1 )
+      v3 = L"CD Recorder Drive";
+    v5 = L"DriveIndex";
+    if ( !a1 )
+    {
+      v5 = L"RemoteSessionDisable-DriveIndex";
+      v4 = L"DriveIndex";
+    }
+    if ( !RegGetValueW(hkey, 0LL, v2, 2u, 0LL, Data, &pcbData) )
+    {
+      v6 = -1LL;
+      do
+        ++v6;
+      while ( *(_WORD *)&Data[2 * v6] );
+      RegSetValueExW(hkey, v3, 0, 1u, Data, 2 * v6 + 2);
+      RegDeleteValueW(hkey, v2);
+    }
+    pcbData = 4;
+    if ( !RegGetValueW(hkey, 0LL, v5, 0x10u, 0LL, pvData, &pcbData) )
+    {
+      RegSetValueExW(hkey, v4, 0, 4u, pvData, 4u);
+      RegDeleteValueW(hkey, v5);
+    }
+    RegCloseKey(hkey);
+  }
+}

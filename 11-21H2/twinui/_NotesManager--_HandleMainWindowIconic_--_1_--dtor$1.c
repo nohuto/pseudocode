@@ -1,0 +1,12 @@
+/*
+ * XREFs of _NotesManager::_HandleMainWindowIconic_::_1_::dtor$1 @ 0x1802E5AE1
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 NotesManager::_HandleMainWindowIconic_::_1_::dtor_1()
+{
+  return std::vector<std::shared_ptr<NotesManager::ViewInfo>>::~vector<std::shared_ptr<NotesManager::ViewInfo>>();
+}

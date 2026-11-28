@@ -1,0 +1,14 @@
+/*
+ * XREFs of _CTSimpleArray_CAutoMemPtr_SpellCheckerOptionItem__4294967294_CTPolicyCoTaskMem_CAutoMemPtr_SpellCheckerOptionItem____CSimpleArrayStandardCompareHelper_CAutoMemPtr_SpellCheckerOptionItem____CSimpleArrayStandardMergeHelper_CAutoMemPtr_SpellCheckerOptionItem_____::_CTSimpleArray_CAutoMemPtr_SpellCheckerOptionItem__4294967294_CTPolicyCoTaskMem_CAutoMemPtr_SpellCheckerOptionItem____CSimpleArrayStandardCompareHelper_CAutoMemPtr_SpellCheckerOptionItem____CSimpleArrayStandardMergeHelper_CAutoMemPtr_SpellCheckerOptionItem______::_1_::dtor$0 @ 0x18012B82D
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CTSimpleArray_CAutoMemPtr_SpellCheckerOptionItem__4294967294_CTPolicyCoTaskMem_CAutoMemPtr_SpellCheckerOptionItem____CSimpleArrayStandardCompareHelper_CAutoMemPtr_SpellCheckerOptionItem____CSimpleArrayStandardMergeHelper_CAutoMemPtr_SpellCheckerOptionItem_____::_CTSimpleArray_CAutoMemPtr_SpellCheckerOptionItem__4294967294_CTPolicyCoTaskMem_CAutoMemPtr_SpellCheckerOptionItem____CSimpleArrayStandardCompareHelper_CAutoMemPtr_SpellCheckerOptionItem____CSimpleArrayStandardMergeHelper_CAutoMemPtr_SpellCheckerOptionItem______::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2)
+{
+  return CTSmartObj<SpellCheckerOptionItem *,CTSmartPtr_PolicyComplete<CTContainer_PolicyNewMem>>::~CTSmartObj<SpellCheckerOptionItem *,CTSmartPtr_PolicyComplete<CTContainer_PolicyNewMem>>(*(_QWORD *)(a2 + 64));
+}

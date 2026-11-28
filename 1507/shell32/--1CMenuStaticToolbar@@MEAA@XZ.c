@@ -1,0 +1,28 @@
+/*
+ * XREFs of ??1CMenuStaticToolbar@@MEAA@XZ @ 0x18006025C
+ * Callers:
+ *     ??_GCMenuStaticToolbar@@MEAAPEAXI@Z @ 0x180060560 (--_GCMenuStaticToolbar@@MEAAPEAXI@Z.c)
+ * Callees:
+ *     ??1CDelegateDropTarget@@MEAA@XZ @ 0x18005D2E4 (--1CDelegateDropTarget@@MEAA@XZ.c)
+ *     ??1CNotifySubclassWndProc@@MEAA@XZ @ 0x180060D6C (--1CNotifySubclassWndProc@@MEAA@XZ.c)
+ */
+
+void __fastcall CMenuStaticToolbar::~CMenuStaticToolbar(CMenuStaticToolbar *this)
+{
+  bool v1; // zf
+  CDelegateDropTarget *v2; // rdi
+  CNotifySubclassWndProc *v4; // rsi
+
+  v1 = (*((_BYTE *)this + 48) & 1) == 0;
+  *(_QWORD *)this = &CMenuStaticToolbar::`vftable'{for `IWinEventHandler'};
+  v2 = (CMenuStaticToolbar *)((char *)this + 128);
+  *((_QWORD *)this + 1) = &CMenuStaticToolbar::`vftable'{for `IObjectWithSite'};
+  v4 = (CMenuStaticToolbar *)((char *)this + 264);
+  *((_QWORD *)this + 16) = &CMenuStaticToolbar::`vftable'{for `CDelegateDropTarget'};
+  *((_QWORD *)this + 33) = &CMenuStaticToolbar::`vftable'{for `CNotifySubclassWndProc'};
+  if ( v1 )
+    DestroyMenu(*((HMENU *)this + 39));
+  CNotifySubclassWndProc::~CNotifySubclassWndProc(v4);
+  CDelegateDropTarget::~CDelegateDropTarget(v2);
+  CMenuToolbarBase::~CMenuToolbarBase(this);
+}

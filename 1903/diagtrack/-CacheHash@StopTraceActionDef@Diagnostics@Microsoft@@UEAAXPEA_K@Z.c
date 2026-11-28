@@ -1,0 +1,43 @@
+/*
+ * XREFs of ?CacheHash@StopTraceActionDef@Diagnostics@Microsoft@@UEAAXPEA_K@Z @ 0x18026C660
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie @ 0x18000B450 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180023B60 (_guard_dispatch_icall_nop.c)
+ *     ?Update@SpookyHash@@QEAAXPEBX_K@Z @ 0x18006DCDC (-Update@SpookyHash@@QEAAXPEBX_K@Z.c)
+ *     ?CacheHash@IActionDef@Diagnostics@Microsoft@@UEAAXPEA_K@Z @ 0x180163A80 (-CacheHash@IActionDef@Diagnostics@Microsoft@@UEAAXPEA_K@Z.c)
+ */
+
+void __fastcall Microsoft::Diagnostics::StopTraceActionDef::CacheHash(
+        Microsoft::Diagnostics::StopTraceActionDef *this,
+        unsigned __int64 *a2)
+{
+  __int64 v3; // rax
+  __int128 v4; // xmm0
+  __int128 Src; // [rsp+20h] [rbp-E0h] BYREF
+  _BYTE v6[192]; // [rsp+30h] [rbp-D0h] BYREF
+  __int64 v7; // [rsp+F0h] [rbp-10h]
+  __int64 v8; // [rsp+F8h] [rbp-8h]
+  __int64 v9; // [rsp+150h] [rbp+50h]
+  char v10; // [rsp+158h] [rbp+58h]
+
+  if ( a2 )
+  {
+    _o_terminate(this);
+    JUMPOUT(0x18026C727LL);
+  }
+  *(_QWORD *)&Src = 0LL;
+  Microsoft::Diagnostics::IActionDef::CacheHash(this, (unsigned __int64 *)&Src);
+  v3 = Src;
+  v4 = *(_OWORD *)((char *)this + 104);
+  v9 = 0LL;
+  v8 = 0LL;
+  Src = v4;
+  v10 = 0;
+  v7 = v3;
+  SpookyHash::Update((SpookyHash *)v6, (char *)&Src, 0x10uLL);
+  *(_QWORD *)&Src = *((_QWORD *)this + 15);
+  SpookyHash::Update((SpookyHash *)v6, (char *)&Src, 8uLL);
+  (*(void (__fastcall **)(Microsoft::Diagnostics::StopTraceActionDef *, _BYTE *))(*(_QWORD *)this + 24LL))(this, v6);
+}

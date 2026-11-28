@@ -1,0 +1,42 @@
+/*
+ * XREFs of IppRegisterNlClientReceiver @ 0x1C01721C4
+ * Callers:
+ *     IpAttachNlClient @ 0x1C0171CE0 (IpAttachNlClient.c)
+ * Callees:
+ *     WPP_SF_sD @ 0x1C014ABE0 (WPP_SF_sD.c)
+ */
+
+char __fastcall IppRegisterNlClientReceiver(__int64 *a1, __int64 a2)
+{
+  __int64 v2; // r8
+  __int64 v3; // r10
+  char result; // al
+
+  v2 = *a1;
+  v3 = *(unsigned __int16 *)(a1[5] + 4);
+  if ( *(_DWORD *)(*a1 + 72 * v3 + 548) == 1 )
+  {
+    *(_QWORD *)(v2 + 72 * v3 + 552) = a1;
+    result = 1;
+    *(_BYTE *)(v2 + 72 * v3 + 544) = 0;
+    *(_QWORD *)(v2 + 72 * v3 + 560) = a2;
+    *(_DWORD *)(v2 + 72 * v3 + 496) = *(_DWORD *)(a1[5] + 8);
+    *(_DWORD *)(v2 + 72 * v3 + 548) = 2;
+  }
+  else
+  {
+    if ( WPP_GLOBAL_Control != (PDEVICE_OBJECT)&WPP_GLOBAL_Control
+      && *((_BYTE *)WPP_GLOBAL_Control + 41) >= 3u
+      && (*((_DWORD *)WPP_GLOBAL_Control + 11) & 0x40) != 0 )
+    {
+      WPP_SF_sD(
+        *((_QWORD *)WPP_GLOBAL_Control + 3),
+        0xAu,
+        (__int64)&WPP_c212241eb9553fdae924ad6fc905c5eb_Traceguids,
+        *(const char **)(v2 + 8),
+        *(unsigned __int16 *)(a1[5] + 4));
+    }
+    return 0;
+  }
+  return result;
+}

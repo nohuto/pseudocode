@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?DUI_ShellStyleSheet_UninitProcess@@YAXXZ @ 0x18008A9E4
+ * Callers:
+ *     ?InitializeDirectUI@@YAJXZ @ 0x180064398 (-InitializeDirectUI@@YAJXZ.c)
+ *     ?_DUI_ShellStyleSheet_UninitProcessIfPossible@@YAXXZ @ 0x18008A9C4 (-_DUI_ShellStyleSheet_UninitProcessIfPossible@@YAXXZ.c)
+ * Callees:
+ *     <none>
+ */
+
+void DUI_ShellStyleSheet_UninitProcess(void)
+{
+  if ( g_dwSlotShellStyleSheet != -1 )
+  {
+    TlsFree(g_dwSlotShellStyleSheet);
+    g_dwSlotShellStyleSheet = -1;
+  }
+  if ( g_dwSlotThreadInitCount != -1 )
+  {
+    TlsFree(g_dwSlotThreadInitCount);
+    g_dwSlotThreadInitCount = -1;
+  }
+  DeleteCriticalSection(&g_csStyle);
+  UnInitProcessPriv(&_ImageBase);
+  g_fDUI_ShellStyleSheet_ProcessInitialized = 0;
+}

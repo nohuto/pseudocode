@@ -1,0 +1,18 @@
+/*
+ * XREFs of ?get_Icon@CSimpleUICommand@@UEAAJPEAUIShellItemArray@@PEAPEAG@Z @ 0x1801C32F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CSimpleUICommand::get_Icon(CSimpleUICommand *this, struct IShellItemArray *a2, char **a3)
+{
+  const WCHAR *v4; // r8
+
+  v4 = *(const WCHAR **)(*((_QWORD *)this + 1) + 56LL);
+  if ( v4 )
+    return _AllocString<CTCoAllocPolicy>((__int64)this, (__int64)a2, v4, a3);
+  else
+    return 2147500037LL;
+}

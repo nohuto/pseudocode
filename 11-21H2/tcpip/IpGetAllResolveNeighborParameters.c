@@ -1,0 +1,151 @@
+/*
+ * XREFs of IpGetAllResolveNeighborParameters @ 0x1C009CF80
+ * Callers:
+ *     <none>
+ * Callees:
+ *     IppFindOrCreateNeighborAtDpc @ 0x1C0003B98 (IppFindOrCreateNeighborAtDpc.c)
+ *     IppFindAddressOnInterfaceUnderLock @ 0x1C0003E3C (IppFindAddressOnInterfaceUnderLock.c)
+ *     IppDereferenceNeighbor @ 0x1C00684CC (IppDereferenceNeighbor.c)
+ *     IppResolveNeighbor @ 0x1C0068F24 (IppResolveNeighbor.c)
+ *     IppDereferenceInterface @ 0x1C006D83C (IppDereferenceInterface.c)
+ *     IppDereferenceLocalAddress @ 0x1C006F378 (IppDereferenceLocalAddress.c)
+ *     RtlAcquireReadLock @ 0x1C006F6A8 (RtlAcquireReadLock.c)
+ *     IppFillNeighborParameters @ 0x1C009D1A8 (IppFillNeighborParameters.c)
+ *     IppResetNeighborUnderLock @ 0x1C009D32C (IppResetNeighborUnderLock.c)
+ *     IppFindInterfaceForThread @ 0x1C00AE964 (IppFindInterfaceForThread.c)
+ *     __security_check_cookie @ 0x1C00C66A0 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1C00C9210 (_guard_dispatch_icall_nop.c)
+ *     memmove @ 0x1C00C9240 (memmove.c)
+ *     IppDelayExecutionAlertable @ 0x1C023D6E0 (IppDelayExecutionAlertable.c)
+ */
+
+__int64 __fastcall IpGetAllResolveNeighborParameters(__int64 a1)
+{
+  __int64 v2; // rsi
+  __int64 v3; // r14
+  _DWORD *v4; // r13
+  __int64 v5; // r15
+  unsigned int v6; // eax
+  __int64 v7; // r8
+  unsigned int v8; // edi
+  unsigned int v9; // r12d
+  __int64 InterfaceForThread; // rax
+  __int64 v11; // rbx
+  __int64 AddressOnInterfaceUnderLock; // rsi
+  __int64 NeighborAtDpc; // rax
+  __int64 v14; // rsi
+  char v15; // r12
+  unsigned int v16; // r15d
+  unsigned int *v17; // r12
+  int v18; // eax
+  bool v20; // dl
+  KIRQL NewIrql[8]; // [rsp+20h] [rbp-60h] BYREF
+  void *v22; // [rsp+28h] [rbp-58h]
+  __int64 v23; // [rsp+30h] [rbp-50h]
+  struct _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+38h] [rbp-48h] BYREF
+  _DWORD v25[3]; // [rsp+50h] [rbp-30h] BYREF
+  __m128i si128; // [rsp+5Ch] [rbp-24h]
+
+  v2 = *(_QWORD *)(a1 + 16);
+  v3 = *(_QWORD *)(a1 + 56);
+  v4 = *(_DWORD **)(a1 + 72);
+  v22 = *(void **)(a1 + 40);
+  v5 = v2 + 16;
+  v23 = *(_QWORD *)(*(_QWORD *)a1 + 32LL);
+  v6 = (*(__int64 (__fastcall **)(__int64))(v23 + 176))(v2 + 16);
+  v8 = 0;
+  v9 = v6;
+  NewIrql[0] = 0;
+  si128 = _mm_load_si128((const __m128i *)&_xmm);
+  v25[0] = 1;
+  v25[1] = 10;
+  v25[2] = 100;
+  if ( *(_DWORD *)(a1 + 32) )
+    return 3221225659LL;
+  if ( v6 - 1 > 3 )
+    return 3221225485LL;
+  LOBYTE(v7) = 1;
+  InterfaceForThread = IppFindInterfaceForThread(v23, 0LL, v7);
+  v11 = InterfaceForThread;
+  if ( !InterfaceForThread )
+    return 3221226021LL;
+  RtlAcquireReadLock((volatile signed __int32 *)(InterfaceForThread + 392), NewIrql);
+  AddressOnInterfaceUnderLock = IppFindAddressOnInterfaceUnderLock();
+  if ( AddressOnInterfaceUnderLock )
+  {
+    if ( v3 )
+    {
+      *(_QWORD *)v3 = 6LL;
+      v20 = (*(_BYTE *)(v11 + 408) & 2) != 0;
+      *(_BYTE *)(v3 + 9) = 0;
+      *(_BYTE *)(v3 + 8) = v20;
+      *(_WORD *)(v3 + 10) = *(unsigned __int8 *)(*(_QWORD *)(v11 + 48) + 10LL);
+    }
+    if ( v22 )
+      memmove(v22, (const void *)(*(_QWORD *)(v11 + 48) + 324LL), *(unsigned __int8 *)(*(_QWORD *)(v11 + 48) + 10LL));
+    if ( v4 )
+      *v4 = *(_DWORD *)(v11 + 8);
+    _InterlockedDecrement((volatile signed __int32 *)(v11 + 400));
+    KeLowerIrql(NewIrql[0]);
+    IppDereferenceLocalAddress(AddressOnInterfaceUnderLock);
+  }
+  else
+  {
+    NeighborAtDpc = IppFindOrCreateNeighborAtDpc(v11, 0LL, v5, v9);
+    _InterlockedDecrement((volatile signed __int32 *)(v11 + 400));
+    v14 = NeighborAtDpc;
+    KeLowerIrql(NewIrql[0]);
+    if ( v14 )
+    {
+      memset(&LockHandle, 0, sizeof(LockHandle));
+      v15 = 0;
+      KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v11 + 296), &LockHandle);
+      while ( *(_DWORD *)(v11 + 304) )
+        ;
+      if ( *(_DWORD *)(v14 + 64) == 1 )
+      {
+        *(_BYTE *)(v14 + 71) = 3;
+      }
+      else
+      {
+        IppResetNeighborUnderLock(v14, 0LL, 0LL);
+        v15 = 1;
+      }
+      KeReleaseInStackQueuedSpinLock(&LockHandle);
+      if ( v15 )
+        IppResolveNeighbor(v14, 0LL, 0, 1);
+      v16 = 0;
+      v17 = v25;
+      while ( 1 )
+      {
+        v18 = *(_DWORD *)(v14 + 64);
+        if ( v18 >= 5 || !v18 )
+        {
+LABEL_18:
+          IppFillNeighborParameters(v14, v22, v3, v4);
+          IppDereferenceNeighbor(v14);
+          goto LABEL_19;
+        }
+        if ( KeGetCurrentIrql() )
+          break;
+        if ( (unsigned int)IppDelayExecutionAlertable(*v17) != -1073741749 )
+        {
+          ++v16;
+          ++v17;
+          if ( v16 < 7 )
+            continue;
+        }
+        goto LABEL_18;
+      }
+      IppDereferenceNeighbor(v14);
+      v8 = -1073741496;
+    }
+    else
+    {
+      v8 = -1073741823;
+    }
+  }
+LABEL_19:
+  IppDereferenceInterface((PVOID)v11);
+  return v8;
+}

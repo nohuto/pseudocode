@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?Initialize@CDesktopWallpaper@@QEAAXXZ @ 0x1800C65E0
+ * Callers:
+ *     ?_EnsureDesktopWallpaper@CDesktopBrowser@@IEAA_NXZ @ 0x1800B206C (-_EnsureDesktopWallpaper@CDesktopBrowser@@IEAA_NXZ.c)
+ *     ?CreateInstance@CDesktopWallpaper@@UEAAJPEAUIUnknown@@AEBU_GUID@@PEAPEAX@Z @ 0x1804B3600 (-CreateInstance@CDesktopWallpaper@@UEAAJPEAUIUnknown@@AEBU_GUID@@PEAPEAX@Z.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UISyncRootManager@@@WRL@Microsoft@@IEAAKXZ @ 0x18000D3C0 (-InternalRelease@-$ComPtr@UISyncRootManager@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ?Initialize@CWallpaperRenderer@@QEAAXPEAUHWND__@@@Z @ 0x1800C4530 (-Initialize@CWallpaperRenderer@@QEAAXPEAUHWND__@@@Z.c)
+ *     ?CRegistryChangeListener_CreateInstance@@YAJPEAUHKEY__@@PEBGW4REGISTRY_LISTENER_FLAGS@@P6AXPEAX@Z3PEAPEAUIRegistryChangeListener@@@Z @ 0x1800C6A98 (-CRegistryChangeListener_CreateInstance@@YAJPEAUHKEY__@@PEBGW4REGISTRY_LISTENER_FLAGS@@P6AXPEAX@.c)
+ */
+
+void __fastcall CDesktopWallpaper::Initialize(CDesktopWallpaper *this)
+{
+  HWND v2; // rax
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+
+  if ( !*((_BYTE *)this + 1085) )
+  {
+    *((_BYTE *)this + 1085) = 1;
+    v2 = (HWND)SHCreateWorkerWindowW(CImpWndProc::s_WndProc, 0LL, 134217856LL);
+    *((_QWORD *)this + 1) = v2;
+    CWallpaperRenderer::Initialize((CDesktopWallpaper *)((char *)this + 48), v2);
+    SetTimer(*((HWND *)this + 1), 1uLL, 0x2710u, 0LL);
+    Microsoft::WRL::ComPtr<ISyncRootManager>::InternalRelease((__int64 *)this + 5);
+    CRegistryChangeListener_CreateInstance(v4, v3);
+  }
+}

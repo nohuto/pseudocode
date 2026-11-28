@@ -1,0 +1,17 @@
+/*
+ * XREFs of ?Initialize@CFilePicker@@UEAAJPEAUHWND__@@@Z @ 0x18048F330
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_FailIfCallerInAppContainer@CFilePicker@@AEAAJXZ @ 0x180490CD4 (-_FailIfCallerInAppContainer@CFilePicker@@AEAAJXZ.c)
+ */
+
+__int64 __fastcall CFilePicker::Initialize(CFilePicker *this, HWND a2)
+{
+  __int64 result; // rax
+
+  result = CFilePicker::_FailIfCallerInAppContainer(this);
+  if ( (int)result >= 0 )
+    *((_QWORD *)this + 34) = a2;
+  return result;
+}

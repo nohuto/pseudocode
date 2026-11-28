@@ -1,0 +1,49 @@
+/*
+ * XREFs of sub_18008C0D4 @ 0x18008C0D4
+ * Callers:
+ *     sub_18001CA54 @ 0x18001CA54 (sub_18001CA54.c)
+ *     sub_1800523D0 @ 0x1800523D0 (sub_1800523D0.c)
+ *     sub_180053530 @ 0x180053530 (sub_180053530.c)
+ *     sub_18008C004 @ 0x18008C004 (sub_18008C004.c)
+ *     sub_18008C06C @ 0x18008C06C (sub_18008C06C.c)
+ *     sub_1800E4B84 @ 0x1800E4B84 (sub_1800E4B84.c)
+ *     sub_1800F6268 @ 0x1800F6268 (sub_1800F6268.c)
+ *     sub_1801EE150 @ 0x1801EE150 (sub_1801EE150.c)
+ *     sub_1801F4710 @ 0x1801F4710 (sub_1801F4710.c)
+ *     sub_1801FD898 @ 0x1801FD898 (sub_1801FD898.c)
+ *     sub_180207580 @ 0x180207580 (sub_180207580.c)
+ *     sub_18020F3F0 @ 0x18020F3F0 (sub_18020F3F0.c)
+ *     sub_18026051C @ 0x18026051C (sub_18026051C.c)
+ *     sub_180292A10 @ 0x180292A10 (sub_180292A10.c)
+ *     sub_1802935BC @ 0x1802935BC (sub_1802935BC.c)
+ *     sub_1802CC434 @ 0x1802CC434 (sub_1802CC434.c)
+ *     sub_1802F8880 @ 0x1802F8880 (sub_1802F8880.c)
+ *     sub_1802F9FBC @ 0x1802F9FBC (sub_1802F9FBC.c)
+ *     sub_18032A9E8 @ 0x18032A9E8 (sub_18032A9E8.c)
+ *     sub_1803460E0 @ 0x1803460E0 (sub_1803460E0.c)
+ *     sub_18035FA30 @ 0x18035FA30 (sub_18035FA30.c)
+ *     sub_180365F94 @ 0x180365F94 (sub_180365F94.c)
+ *     sub_180368970 @ 0x180368970 (sub_180368970.c)
+ *     sub_180368E10 @ 0x180368E10 (sub_180368E10.c)
+ *     sub_1803D0DEC @ 0x1803D0DEC (sub_1803D0DEC.c)
+ *     sub_18048B648 @ 0x18048B648 (sub_18048B648.c)
+ *     sub_1804AB120 @ 0x1804AB120 (sub_1804AB120.c)
+ *     sub_1804AB5F0 @ 0x1804AB5F0 (sub_1804AB5F0.c)
+ *     sub_1804C8CC0 @ 0x1804C8CC0 (sub_1804C8CC0.c)
+ *     sub_1804F73FC @ 0x1804F73FC (sub_1804F73FC.c)
+ *     sub_180511430 @ 0x180511430 (sub_180511430.c)
+ *     sub_1805191B0 @ 0x1805191B0 (sub_1805191B0.c)
+ *     sub_18052B6E0 @ 0x18052B6E0 (sub_18052B6E0.c)
+ *     sub_18052B960 @ 0x18052B960 (sub_18052B960.c)
+ * Callees:
+ *     ILCombine @ 0x18004FD10 (ILCombine.c)
+ */
+
+__int64 __fastcall sub_18008C0D4(const ITEMIDLIST *a1, const ITEMIDLIST *a2, LPITEMIDLIST *a3)
+{
+  LPITEMIDLIST v4; // rax
+
+  v4 = ILCombine(a1, a2);
+  *a3 = v4;
+  return v4 == 0LL ? 0x8007000E : 0;
+}

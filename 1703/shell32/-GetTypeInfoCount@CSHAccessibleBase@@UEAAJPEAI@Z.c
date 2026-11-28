@@ -1,0 +1,18 @@
+/*
+ * XREFs of ?GetTypeInfoCount@CSHAccessibleBase@@UEAAJPEAI@Z @ 0x180471AD0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?s_accLoadTypeInfo@CSHAccessibleBase@@CAJPEAPEAUITypeInfo@@@Z @ 0x1804724B8 (-s_accLoadTypeInfo@CSHAccessibleBase@@CAJPEAPEAUITypeInfo@@@Z.c)
+ */
+
+__int64 __fastcall CSHAccessibleBase::GetTypeInfoCount(CSHAccessibleBase *this, unsigned int *a2)
+{
+  struct ITypeInfo **v2; // rcx
+  __int64 result; // rax
+
+  v2 = (struct ITypeInfo **)((char *)this + 32);
+  result = 0LL;
+  *a2 = *v2 || (result = CSHAccessibleBase::s_accLoadTypeInfo(v2), (int)result >= 0);
+  return result;
+}

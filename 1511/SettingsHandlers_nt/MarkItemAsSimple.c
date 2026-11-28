@@ -1,0 +1,39 @@
+/*
+ * XREFs of MarkItemAsSimple @ 0x1802096E8
+ * Callers:
+ *     SHCreateOriginalItemBindCtx @ 0x1802097E8 (SHCreateOriginalItemBindCtx.c)
+ * Callees:
+ *     ?_Add_vtordisp2@?$basic_ios@GU?$char_traits@G@std@@@std@@UEAAXXZ @ 0x18000E4E0 (-_Add_vtordisp2@-$basic_ios@GU-$char_traits@G@std@@@std@@UEAAXXZ.c)
+ *     PropVariantClear_0 @ 0x18000EDD0 (PropVariantClear_0.c)
+ */
+
+__int64 __fastcall MarkItemAsSimple(__int64 (__fastcall ***a1)(_QWORD, GUID *, __int64 *))
+{
+  int v1; // esi
+  PROPVARIANT pvar; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v4; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v5; // [rsp+58h] [rbp+10h] BYREF
+
+  v1 = (**a1)(a1, &GUID_7e9fb0d3_919f_4307_ab2e_9b1860310c93, &v5);
+  if ( v1 >= 0 )
+  {
+    v1 = (*(__int64 (__fastcall **)(__int64, __int64, GUID *, __int64 *))(*(_QWORD *)v5 + 64LL))(
+           v5,
+           4LL,
+           &GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99,
+           &v4);
+    if ( v1 >= 0 )
+    {
+      pvar.vt = 11;
+      pvar.iVal = -1;
+      v1 = (*(__int64 (__fastcall **)(__int64, void *, PROPVARIANT *))(*(_QWORD *)v4 + 48LL))(
+             v4,
+             &PKEY_IsSimpleItem,
+             &pvar);
+      PropVariantClear_0(&pvar);
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 16LL))(v4);
+    }
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
+  }
+  return (unsigned int)v1;
+}

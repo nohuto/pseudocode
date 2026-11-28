@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?SetParameters@CExecuteCommandBase@@UEAAJPEBG@Z @ 0x18019B3F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     Str_SetPtrW @ 0x18004AEB0 (Str_SetPtrW.c)
+ */
+
+__int64 __fastcall CExecuteCommandBase::SetParameters(LPWSTR *this, const unsigned __int16 *a2)
+{
+  BOOL v3; // eax
+  unsigned int v4; // edx
+
+  v3 = g_pfn_Str_SetPtrW(this + 7, a2);
+  v4 = 0;
+  if ( v3 )
+    *((_DWORD *)this + 7) |= 4u;
+  else
+    return (unsigned int)-2147024882;
+  return v4;
+}

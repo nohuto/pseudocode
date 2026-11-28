@@ -1,0 +1,18 @@
+/*
+ * XREFs of ?OnAppRemovedFromSwitchers@CBackstackManager@@UEAAJPEAUIImmersiveApplication@@W4SWITCHER_REMOVAL_REASON@@@Z @ 0x18016B570
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?DeleteItem@?$CSimpleHashTable@PEAUIImmersiveApplication@@UCachedAppLocation@CBackstackManager@@V?$CDefaultHashPolicy@PEAUIImmersiveApplication@@@@V?$CDefaultKeyCompare@PEAUIImmersiveApplication@@@@VCDefaultResizePolicy@@VCDefaultRehashPolicy@@@@QEAAJAEBQEAUIImmersiveApplication@@@Z @ 0x1800F6E34 (-DeleteItem@-$CSimpleHashTable@PEAUIImmersiveApplication@@UCachedAppLocation@CBackstackManager@@.c)
+ */
+
+__int64 __fastcall CBackstackManager::OnAppRemovedFromSwitchers(__int64 a1, __int64 a2)
+{
+  __int64 v3; // [rsp+38h] [rbp+10h] BYREF
+
+  v3 = a2;
+  CSimpleHashTable<IImmersiveApplication *,CBackstackManager::CachedAppLocation,CDefaultHashPolicy<IImmersiveApplication *>,CDefaultKeyCompare<IImmersiveApplication *>,CDefaultResizePolicy,CDefaultRehashPolicy>::DeleteItem(
+    a1 + 40,
+    &v3);
+  return 0LL;
+}

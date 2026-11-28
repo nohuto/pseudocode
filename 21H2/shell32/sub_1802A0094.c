@@ -1,0 +1,33 @@
+/*
+ * XREFs of sub_1802A0094 @ 0x1802A0094
+ * Callers:
+ *     sub_18005A910 @ 0x18005A910 (sub_18005A910.c)
+ * Callees:
+ *     ILIsEqual @ 0x180094D20 (ILIsEqual.c)
+ */
+
+__int64 __fastcall sub_1802A0094(_QWORD *a1, __int64 a2, __int64 a3, _QWORD *a4)
+{
+  __int64 v4; // rbx
+  char v8; // r15
+  __int64 v9; // rbp
+
+  *a4 = 0LL;
+  v4 = 0LL;
+  if ( !a1[1] )
+    return 2147647531LL;
+  while ( 1 )
+  {
+    v8 = *(_BYTE *)(a2 + 8);
+    v9 = *(_QWORD *)(*a1 + 8 * v4);
+    if ( ILIsEqual(*(LPCITEMIDLIST *)a2, *(LPCITEMIDLIST *)(v9 + 24)) )
+    {
+      if ( (v8 != 0) == (*(_BYTE *)(v9 + 32) != 0) )
+        break;
+    }
+    if ( (unsigned __int64)++v4 >= a1[1] )
+      return 2147647531LL;
+  }
+  *a4 = v4;
+  return 0LL;
+}

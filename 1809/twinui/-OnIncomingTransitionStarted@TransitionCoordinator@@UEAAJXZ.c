@@ -1,0 +1,32 @@
+/*
+ * XREFs of ?OnIncomingTransitionStarted@TransitionCoordinator@@UEAAJXZ @ 0x1803D97E0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180025178 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?CancelFacadeTimeoutTimer@TransitionCoordinator@@AEAAJXZ @ 0x1803D978C (-CancelFacadeTimeoutTimer@TransitionCoordinator@@AEAAJXZ.c)
+ *     ?StopCoordination@TransitionCoordinator@@AEAAJW4StopCoordinationReason@TransitionCoordinatorTelemetry@@@Z @ 0x1803D9F88 (-StopCoordination@TransitionCoordinator@@AEAAJW4StopCoordinationReason@TransitionCoordinatorTele.c)
+ */
+
+__int64 __fastcall TransitionCoordinator::OnIncomingTransitionStarted(TransitionCoordinator *this)
+{
+  char *v1; // rbx
+  int v2; // eax
+  unsigned int v3; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  if ( !*((_BYTE *)this + 72) )
+    return 0LL;
+  v1 = (char *)this - 88;
+  TransitionCoordinator::CancelFacadeTimeoutTimer((TransitionCoordinator *)((char *)this - 88));
+  v2 = TransitionCoordinator::StopCoordination(v1, 0LL);
+  v3 = v2;
+  if ( v2 >= 0 )
+    return 0LL;
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    (void *)0x100,
+    (__int64)"shell\\twinui\\transitioncoordinator\\lib\\transitioncoordinator.cpp",
+    (const char *)(unsigned int)v2);
+  return v3;
+}

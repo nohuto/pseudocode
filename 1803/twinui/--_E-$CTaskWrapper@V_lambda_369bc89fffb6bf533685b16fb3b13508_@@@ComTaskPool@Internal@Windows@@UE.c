@@ -1,0 +1,35 @@
+/*
+ * XREFs of ??_E?$CTaskWrapper@V_lambda_369bc89fffb6bf533685b16fb3b13508_@@@ComTaskPool@Internal@Windows@@UEAAPEAXI@Z @ 0x180032F90
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?SafeUnknownDecrementReference@Details@WRL@Microsoft@@YAKAECJ@Z @ 0x18005F704 (-SafeUnknownDecrementReference@Details@WRL@Microsoft@@YAKAECJ@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x180065F90 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_369bc89fffb6bf533685b16fb3b13508_>::`vector deleting destructor'(
+        __int64 a1,
+        volatile int *a2)
+{
+  char v2; // di
+  __int64 v4; // r10
+  __int64 v5; // r10
+
+  v2 = (char)a2;
+  v4 = *(_QWORD *)(a1 + 32);
+  if ( v4 )
+  {
+    *(_QWORD *)(a1 + 32) = 0LL;
+    if ( !Microsoft::WRL::Details::SafeUnknownDecrementReference((Microsoft::WRL::Details *)(v4 + 44), a2) )
+    {
+      (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v5 + 24LL))(v5, 1LL);
+      if ( Microsoft::WRL::Details::ModuleBase::module_ )
+        (*(void (__fastcall **)(struct Microsoft::WRL::Details::ModuleBase *))(*(_QWORD *)Microsoft::WRL::Details::ModuleBase::module_
+                                                                             + 16LL))(Microsoft::WRL::Details::ModuleBase::module_);
+    }
+  }
+  *(_DWORD *)(a1 + 12) = -1073741823;
+  if ( (v2 & 1) != 0 )
+    operator delete((void *)a1);
+  return a1;
+}

@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??_ESyntheticOnFailure@Diagnostics@Microsoft@@UEAAPEAXI@Z @ 0x180286E00
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1SyntheticOnFailure@Diagnostics@Microsoft@@UEAA@XZ @ 0x1800CAD18 (--1SyntheticOnFailure@Diagnostics@Microsoft@@UEAA@XZ.c)
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z @ 0x18019A6D0 (--3@YAXPEAXAEBUnothrow_t@std@@@Z.c)
+ */
+
+Microsoft::Diagnostics::SyntheticOnFailure *__fastcall Microsoft::Diagnostics::SyntheticOnFailure::`vector deleting destructor'(
+        Microsoft::Diagnostics::SyntheticOnFailure *this,
+        char a2)
+{
+  Microsoft::Diagnostics::SyntheticOnFailure::~SyntheticOnFailure(this);
+  if ( (a2 & 1) != 0 )
+    operator delete(this, (const struct std::nothrow_t *)0x5A8);
+  return this;
+}

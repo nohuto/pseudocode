@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?AppendToPinnedList@CExtensionListItem@@UEAAJXZ @ 0x180586B60
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?TryLock@CExtensionStateLock@@QEAAJXZ @ 0x180032324 (-TryLock@CExtensionStateLock@@QEAAJXZ.c)
+ *     ??1CExtensionStateLock@@QEAA@XZ @ 0x180032354 (--1CExtensionStateLock@@QEAA@XZ.c)
+ *     _guard_dispatch_icall_nop @ 0x1801D8F40 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CExtensionListItem::AppendToPinnedList(CExtensionListItem *this)
+{
+  int v2; // ebx
+  __int64 v3; // rcx
+  HANDLE MutexW; // [rsp+38h] [rbp+10h] BYREF
+
+  MutexW = CreateMutexW(0LL, 0, L"__EXTENSION_POINTS_STATE_MUTEX__");
+  v2 = CExtensionStateLock::TryLock(&MutexW);
+  if ( v2 >= 0 )
+  {
+    v3 = *((_QWORD *)this + 5);
+    *((_BYTE *)this + 584) = 1;
+    v2 = (*(__int64 (__fastcall **)(__int64, CExtensionListItem *, char *))(*(_QWORD *)v3 + 40LL))(
+           v3,
+           this,
+           (char *)this + 56);
+  }
+  CExtensionStateLock::~CExtensionStateLock(&MutexW);
+  return (unsigned int)v2;
+}

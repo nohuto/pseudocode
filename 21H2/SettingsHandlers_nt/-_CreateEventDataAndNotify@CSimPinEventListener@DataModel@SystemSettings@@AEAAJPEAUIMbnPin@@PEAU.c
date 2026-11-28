@@ -1,0 +1,80 @@
+/*
+ * XREFs of ?_CreateEventDataAndNotify@CSimPinEventListener@DataModel@SystemSettings@@AEAAJPEAUIMbnPin@@PEAUMBN_PIN_INFO@@W4MbnSimPinEventType@23@JK@Z @ 0x1800A4344
+ * Callers:
+ *     ?OnChangeComplete@CSimPinEventListener@DataModel@SystemSettings@@UEAAJPEAUIMbnPin@@PEAUMBN_PIN_INFO@@KJ@Z @ 0x1800A3EE0 (-OnChangeComplete@CSimPinEventListener@DataModel@SystemSettings@@UEAAJPEAUIMbnPin@@PEAUMBN_PIN_I.c)
+ *     ?OnDisableComplete@CSimPinEventListener@DataModel@SystemSettings@@UEAAJPEAUIMbnPin@@PEAUMBN_PIN_INFO@@KJ@Z @ 0x1800A3F10 (-OnDisableComplete@CSimPinEventListener@DataModel@SystemSettings@@UEAAJPEAUIMbnPin@@PEAUMBN_PIN_.c)
+ *     ?OnEnableComplete@CSimPinEventListener@DataModel@SystemSettings@@UEAAJPEAUIMbnPin@@PEAUMBN_PIN_INFO@@KJ@Z @ 0x1800A3F40 (-OnEnableComplete@CSimPinEventListener@DataModel@SystemSettings@@UEAAJPEAUIMbnPin@@PEAUMBN_PIN_I.c)
+ *     ?OnEnterComplete@CSimPinEventListener@DataModel@SystemSettings@@UEAAJPEAUIMbnPin@@PEAUMBN_PIN_INFO@@KJ@Z @ 0x1800A3F70 (-OnEnterComplete@CSimPinEventListener@DataModel@SystemSettings@@UEAAJPEAUIMbnPin@@PEAUMBN_PIN_IN.c)
+ *     ?OnUnblockComplete@CSimPinEventListener@DataModel@SystemSettings@@UEAAJPEAUIMbnPin@@PEAUMBN_PIN_INFO@@KJ@Z @ 0x1800A3FA0 (-OnUnblockComplete@CSimPinEventListener@DataModel@SystemSettings@@UEAAJPEAUIMbnPin@@PEAUMBN_PIN_.c)
+ *     ?OnGetPinStateComplete@CSimPinEventListener@DataModel@SystemSettings@@UEAAJPEAUIMbnPinManager@@UMBN_PIN_INFO@@KJ@Z @ 0x1800A3FD0 (-OnGetPinStateComplete@CSimPinEventListener@DataModel@SystemSettings@@UEAAJPEAUIMbnPinManager@@U.c)
+ * Callees:
+ *     ?_GetInterfaceGuid@CSimPinEventListener@DataModel@SystemSettings@@AEAAJPEAUIMbnPinManager@@PEAU_GUID@@@Z @ 0x1800A4478 (-_GetInterfaceGuid@CSimPinEventListener@DataModel@SystemSettings@@AEAAJPEAUIMbnPinManager@@PEAU_.c)
+ *     ??$_Notify@V_lambda_ffd8948a9b74a48bdddea8800f0c2129_@@@?$CSingletonHelper@UMbnSimPinEventData@DataModel@SystemSettings@@@DataModel@SystemSettings@@AEAAXAEBV_lambda_ffd8948a9b74a48bdddea8800f0c2129_@@@Z @ 0x1800A4BF0 (--$_Notify@V_lambda_ffd8948a9b74a48bdddea8800f0c2129_@@@-$CSingletonHelper@UMbnSimPinEventData@D.c)
+ *     __security_check_cookie @ 0x1802271A0 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x18022BD70 (_guard_dispatch_icall_nop.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall SystemSettings::DataModel::CSimPinEventListener::_CreateEventDataAndNotify(
+        __int64 a1,
+        __int64 a2,
+        __int64 *a3,
+        int a4,
+        int a5,
+        int a6)
+{
+  int InterfaceGuid; // ebx
+  SystemSettings::DataModel::CSimPinEventListener *v8; // rcx
+  __int64 v9; // rcx
+  __int64 v10; // rcx
+  struct IMbnPinManager *v12; // [rsp+20h] [rbp-50h] BYREF
+  int v13; // [rsp+28h] [rbp-48h] BYREF
+  _BYTE v14[4]; // [rsp+2Ch] [rbp-44h] BYREF
+  struct _GUID v15; // [rsp+30h] [rbp-40h] BYREF
+  __int64 v16; // [rsp+40h] [rbp-30h]
+  int v17; // [rsp+48h] [rbp-28h]
+  __int64 v18; // [rsp+50h] [rbp-20h]
+  int v19; // [rsp+58h] [rbp-18h]
+  int v20; // [rsp+5Ch] [rbp-14h]
+
+  v18 = 0LL;
+  v13 = a4;
+  v20 = a5;
+  v16 = *a3;
+  v17 = *((_DWORD *)a3 + 2);
+  v19 = a6;
+  if ( a2 )
+  {
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)a2 + 8LL))(a2);
+    v18 = a2;
+  }
+  v15 = GUID_NULL;
+  InterfaceGuid = -2147024809;
+  if ( a2 )
+  {
+    v12 = 0LL;
+    InterfaceGuid = (*(__int64 (__fastcall **)(__int64, struct IMbnPinManager **))(*(_QWORD *)a2 + 104LL))(a2, &v12);
+    if ( InterfaceGuid >= 0 )
+      InterfaceGuid = SystemSettings::DataModel::CSimPinEventListener::_GetInterfaceGuid(v8, v12, &v15);
+    if ( v12 )
+      ((void (__fastcall *)(struct IMbnPinManager *))v12->lpVtbl->Release)(v12);
+  }
+  if ( InterfaceGuid >= 0 )
+  {
+    InterfaceGuid = (*(__int64 (__fastcall **)(__int64, _BYTE *))(*(_QWORD *)a2 + 56LL))(a2, v14);
+    if ( InterfaceGuid >= 0 )
+    {
+      v12 = (struct IMbnPinManager *)&v13;
+      SystemSettings::DataModel::CSingletonHelper<SystemSettings::DataModel::MbnSimPinEventData>::_Notify<_lambda_ffd8948a9b74a48bdddea8800f0c2129_>(
+        v9,
+        &v12);
+    }
+  }
+  v10 = v18;
+  if ( v18 )
+  {
+    v18 = 0LL;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);
+  }
+  return (unsigned int)InterfaceGuid;
+}

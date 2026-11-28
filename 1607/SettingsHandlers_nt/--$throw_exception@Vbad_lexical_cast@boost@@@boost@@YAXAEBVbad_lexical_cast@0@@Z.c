@@ -1,0 +1,23 @@
+/*
+ * XREFs of ??$throw_exception@Vbad_lexical_cast@boost@@@boost@@YAXAEBVbad_lexical_cast@0@@Z @ 0x180261BF4
+ * Callers:
+ *     ??$Read@F@?$JSONReader@VInputBuffer@bond@@@bond@@QEAAXAEAF@Z @ 0x18024FD0C (--$Read@F@-$JSONReader@VInputBuffer@bond@@@bond@@QEAAXAEAF@Z.c)
+ *     ?lexical_cast_impl@?$lexical_cast_do_cast@GV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@detail@boost@@SAGAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z @ 0x18027784C (-lexical_cast_impl@-$lexical_cast_do_cast@GV-$basic_string@DU-$char_traits@D@std@@V-$allocator@D.c)
+ *     ?lexical_cast_impl@?$lexical_cast_do_cast@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@detail@boost@@SAHAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z @ 0x1802778F0 (-lexical_cast_impl@-$lexical_cast_do_cast@HV-$basic_string@DU-$char_traits@D@std@@V-$allocator@D.c)
+ *     ?lexical_cast_impl@?$lexical_cast_do_cast@IV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@detail@boost@@SAIAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z @ 0x1802779C8 (-lexical_cast_impl@-$lexical_cast_do_cast@IV-$basic_string@DU-$char_traits@D@std@@V-$allocator@D.c)
+ * Callees:
+ *     _CxxThrowException_0 @ 0x18001982C (_CxxThrowException_0.c)
+ *     ??$enable_current_exception@U?$error_info_injector@Vbad_lexical_cast@boost@@@exception_detail@boost@@@boost@@YA?AV?$clone_impl@U?$error_info_injector@Vbad_lexical_cast@boost@@@exception_detail@boost@@@exception_detail@0@AEBU?$error_info_injector@Vbad_lexical_cast@boost@@@20@@Z @ 0x18025DE18 (--$enable_current_exception@U-$error_info_injector@Vbad_lexical_cast@boost@@@exception_detail@bo.c)
+ *     ??$enable_error_info@Vbad_lexical_cast@boost@@@boost@@YA?AU?$error_info_injector@Vbad_lexical_cast@boost@@@exception_detail@0@AEBVbad_lexical_cast@0@@Z @ 0x18025DEDC (--$enable_error_info@Vbad_lexical_cast@boost@@@boost@@YA-AU-$error_info_injector@Vbad_lexical_ca.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall __noreturn boost::throw_exception<boost::bad_lexical_cast>(const struct boost::bad_lexical_cast *a1)
+{
+  _BYTE pExceptionObject[104]; // [rsp+28h] [rbp-C0h] BYREF
+  __int64 v2; // [rsp+90h] [rbp-58h] BYREF
+
+  boost::enable_error_info<boost::bad_lexical_cast>((__int64)&v2, a1);
+  boost::enable_current_exception<boost::exception_detail::error_info_injector<boost::bad_lexical_cast>>((__int64)pExceptionObject);
+  throw (boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::bad_lexical_cast>> *)pExceptionObject;
+}

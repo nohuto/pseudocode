@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?_Inside@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA_NPEBD@Z @ 0x180008C34
+ * Callers:
+ *     ?GetMetadata@Schema@RadialControllerActions@Input@Data@Windows@@SA?AUMetadata@bond@@XZ @ 0x18000D320 (-GetMetadata@Schema@RadialControllerActions@Input@Data@Windows@@SA-AUMetadata@bond@@XZ.c)
+ *     ?GetMetadata@Schema@RadialControllerActionTriggers@Input@Data@Windows@@SA?AUMetadata@bond@@XZ @ 0x18000D510 (-GetMetadata@Schema@RadialControllerActionTriggers@Input@Data@Windows@@SA-AUMetadata@bond@@XZ.c)
+ *     ?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@PEBD_K@Z @ 0x1802740DC (-append@-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@QEAAAEAV12@PEBD_K@Z.c)
+ *     ?replace@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@_K0PEBD0@Z @ 0x1802790B4 (-replace@-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@QEAAAEAV12@_K0PEBD0@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+bool __fastcall std::string::_Inside(_QWORD *a1, unsigned __int64 a2)
+{
+  _QWORD *v3; // rax
+  _QWORD *v4; // rdx
+  bool result; // al
+
+  result = 0;
+  if ( a2 )
+  {
+    v3 = a1[3] >= 0x10uLL ? (_QWORD *)*a1 : a1;
+    if ( a2 >= (unsigned __int64)v3 )
+    {
+      v4 = a1[3] >= 0x10uLL ? (_QWORD *)*a1 : a1;
+      if ( (unsigned __int64)v4 + a1[2] > a2 )
+        return 1;
+    }
+  }
+  return result;
+}

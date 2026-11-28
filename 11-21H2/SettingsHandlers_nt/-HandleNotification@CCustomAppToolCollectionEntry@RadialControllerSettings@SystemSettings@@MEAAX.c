@@ -1,0 +1,50 @@
+/*
+ * XREFs of ?HandleNotification@CCustomAppToolCollectionEntry@RadialControllerSettings@SystemSettings@@MEAAXAEAURadialControllerNotificationItem@23@@Z @ 0x1801CBF90
+ * Callers:
+ *     ?HandleNotification@RadialControllerNewCustomAppToolEntry@RadialControllerSettings@SystemSettings@@EEAAXAEAURadialControllerNotificationItem@23@@Z @ 0x1801CA970 (-HandleNotification@RadialControllerNewCustomAppToolEntry@RadialControllerSettings@SystemSetting.c)
+ * Callees:
+ *     ?OnValueChanged@CSettingBase@DataModel@SystemSettings@@QEAAXPEBG@Z @ 0x18002283C (-OnValueChanged@CSettingBase@DataModel@SystemSettings@@QEAAXPEBG@Z.c)
+ *     ?assign@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEAAAEAV12@QEB_W_K@Z @ 0x180024694 (-assign@-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@QEAAAEAV12@QEB_W_K@Z.c)
+ *     ?Info@InputDialTraceProvider@InputDial@@SAXPEBD0I0ZZ @ 0x1801ADE50 (-Info@InputDialTraceProvider@InputDial@@SAXPEBD0I0ZZ.c)
+ */
+
+void __fastcall SystemSettings::RadialControllerSettings::CCustomAppToolCollectionEntry::HandleNotification(
+        SystemSettings::RadialControllerSettings::CCustomAppToolCollectionEntry *this,
+        struct SystemSettings::RadialControllerSettings::RadialControllerNotificationItem *a2)
+{
+  unsigned int v4; // r8d
+  _WORD *v5; // rdx
+  unsigned __int64 v6; // r8
+  const WCHAR *v7; // rdx
+  int v8; // eax
+
+  InputDial::InputDialTraceProvider::Info(
+    "shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\radialcontrollercustomapptoolcollectionentry.cpp",
+    "na",
+    0xBFu,
+    "CCustomAppToolCollection::HandleNotification");
+  if ( *(_DWORD *)a2 == 8 )
+  {
+    v8 = *((_DWORD *)this + 80);
+    if ( v8 <= *((_DWORD *)a2 + 13) )
+      return;
+    v7 = L"Icon";
+    *((_DWORD *)this + 80) = v8 - 1;
+    goto LABEL_9;
+  }
+  if ( *(_DWORD *)a2 == 9 && *((_DWORD *)this + 80) == *((_DWORD *)a2 + 13) )
+  {
+    v5 = (_WORD *)*((_QWORD *)a2 + 2);
+    v6 = -1LL;
+    do
+      ++v6;
+    while ( v5[v6] );
+    std::wstring::assign((char **)this + 32, v5, v6);
+    v7 = L"ToolName";
+LABEL_9:
+    SystemSettings::DataModel::CSettingBase::OnValueChanged(
+      (SystemSettings::RadialControllerSettings::CCustomAppToolCollectionEntry *)((char *)this + 32),
+      v7,
+      v4);
+  }
+}

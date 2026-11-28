@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?s_InitializationThread@?$CSingletonHelper@K@DataModel@SystemSettings@@CAKPEAX@Z @ 0x180061A30
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_Initialization@?$CSingletonHelper@K@DataModel@SystemSettings@@AEAAXXZ @ 0x180061874 (-_Initialization@-$CSingletonHelper@K@DataModel@SystemSettings@@AEAAXXZ.c)
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CSingletonHelper<unsigned long>::s_InitializationThread(__int64 a1)
+{
+  SystemSettings::DataModel::CSingletonHelper<unsigned long>::_Initialization(a1);
+  return 0LL;
+}

@@ -1,0 +1,14 @@
+/*
+ * XREFs of _Microsoft::Diagnostics::InspectorParser::ParseIndividualInspector_::_1_::dtor$10 @ 0x1802C7C8F
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Microsoft::Diagnostics::InspectorParser::ParseIndividualInspector_::_1_::dtor_10(
+        __int64 a1,
+        __int64 a2)
+{
+  std::string::_Tidy_deallocate((char **)(a2 + 128));
+}

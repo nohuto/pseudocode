@@ -1,0 +1,42 @@
+/*
+ * XREFs of Ipv4pAllocateAndPrepareRouterAdvertisementHeader @ 0x1C01A4670
+ * Callers:
+ *     Icmpv4SendRouterAdvertisementOnSubInterface @ 0x1C01A4124 (Icmpv4SendRouterAdvertisementOnSubInterface.c)
+ * Callees:
+ *     IppNetAllocate @ 0x1C0093988 (IppNetAllocate.c)
+ *     McTemplateK0z @ 0x1C0137210 (McTemplateK0z.c)
+ */
+
+_WORD *__fastcall Ipv4pAllocateAndPrepareRouterAdvertisementHeader(
+        _QWORD *a1,
+        __int64 *a2,
+        unsigned int a3,
+        ULONG a4,
+        __int16 a5)
+{
+  __int64 v6; // r8
+  _WORD *result; // rax
+  _QWORD *v8; // [rsp+20h] [rbp-18h] BYREF
+
+  if ( (int)IppNetAllocate(a2, (PVOID *)&v8, a3, a4) >= 0 )
+  {
+    result = v8;
+    *v8 = 0LL;
+    *(_BYTE *)result = 9;
+    result[3] = a5;
+    *a1 = result + 4;
+    *((_BYTE *)result + 5) = 2;
+  }
+  else
+  {
+    if ( *((_DWORD *)&MICROSOFT_TCPIP_PROVIDER_Context + 9) == 1 && (byte_1C020AC93 & 8) != 0 )
+      McTemplateK0z(
+        (PMCGEN_TRACE_CONTEXT)&MICROSOFT_TCPIP_PROVIDER_Context,
+        &TCPIP_MEMORY_FAILURES,
+        v6,
+        L"IPv4 router advertisement packet (IPNG)");
+    *a1 = 0LL;
+    return 0LL;
+  }
+  return result;
+}

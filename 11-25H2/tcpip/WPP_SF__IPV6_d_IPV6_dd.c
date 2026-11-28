@@ -1,0 +1,41 @@
+/*
+ * XREFs of WPP_SF__IPV6_d_IPV6_dd @ 0x14016418C
+ * Callers:
+ *     WfpAlepAuthorizeReceive @ 0x140071D74 (WfpAlepAuthorizeReceive.c)
+ * Callees:
+ *     _guard_dispatch_icall @ 0x1401B7120 (_guard_dispatch_icall.c)
+ */
+
+__int64 WPP_SF__IPV6_d_IPV6_dd(__int64 a1, __int64 a2, __int64 a3, __int64 a4, ...)
+{
+  __int64 v5; // [rsp+B0h] [rbp+28h] BYREF
+  va_list va; // [rsp+B0h] [rbp+28h]
+  __int64 v7; // [rsp+B8h] [rbp+30h]
+  __int64 v8; // [rsp+C0h] [rbp+38h] BYREF
+  va_list va1; // [rsp+C0h] [rbp+38h]
+  va_list va2; // [rsp+C8h] [rbp+40h] BYREF
+
+  va_start(va2, a4);
+  va_start(va1, a4);
+  va_start(va, a4);
+  v5 = va_arg(va1, _QWORD);
+  v7 = va_arg(va1, _QWORD);
+  va_copy(va2, va1);
+  v8 = va_arg(va2, _QWORD);
+  return ((__int64 (__fastcall *)(__int64, __int64, void *, __int64, __int64, __int64, __int64 *, __int64, __int64, __int64, __int64 *, __int64, char *, __int64, _QWORD))pfnWppTraceMessage)(
+           a1,
+           43LL,
+           &WPP_30d6827cf76f3fcf3adf95cf3ef508d3_Traceguids,
+           18LL,
+           a4,
+           16LL,
+           (__int64 *)va,
+           4LL,
+           v7,
+           16LL,
+           (__int64 *)va1,
+           4LL,
+           va2,
+           4LL,
+           0LL);
+}

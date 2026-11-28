@@ -1,0 +1,13 @@
+/*
+ * XREFs of _dynamic_initializer_for__Windows::Data::LunarCalendarPerDevice::Schema::metadata__ @ 0x1800122B0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GetMetadata@Schema@LunarCalendarPerDevice@Data@Windows@@SA?AUMetadata@bond@@XZ @ 0x1800476B8 (-GetMetadata@Schema@LunarCalendarPerDevice@Data@Windows@@SA-AUMetadata@bond@@XZ.c)
+ */
+
+int dynamic_initializer_for__Windows::Data::LunarCalendarPerDevice::Schema::metadata__()
+{
+  Windows::Data::LunarCalendarPerDevice::Schema::GetMetadata();
+  return atexit((void (__cdecl *)())dynamic_atexit_destructor_for__Windows::Data::LunarCalendarPerDevice::Schema::metadata__);
+}

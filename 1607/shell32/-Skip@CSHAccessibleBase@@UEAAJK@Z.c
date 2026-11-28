@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?Skip@CSHAccessibleBase@@UEAAJK@Z @ 0x1804F0980
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1801B2170 (_guard_dispatch_icall_nop.c)
+ */
+
+_BOOL8 __fastcall CSHAccessibleBase::Skip(CSHAccessibleBase *this, int a2)
+{
+  int v4; // eax
+  int v5; // edx
+
+  v4 = (*(__int64 (__fastcall **)(char *))(*((_QWORD *)this - 2) + 240LL))((char *)this - 16);
+  *((_DWORD *)this + 2) += a2;
+  v5 = *((_DWORD *)this + 2);
+  if ( v5 > v4 )
+    v5 = v4;
+  *((_DWORD *)this + 2) = v5;
+  return v5 >= v4;
+}

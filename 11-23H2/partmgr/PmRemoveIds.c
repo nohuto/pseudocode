@@ -1,15 +1,15 @@
 /*
- * XREFs of PmRemoveIds @ 0x1C0003DC0
+ * XREFs of PmRemoveIds @ 0x1C0003DF0
  * Callers:
- *     ?PmRemoveHelper@@YAXPEAU_DEVICE_EXTENSION@@@Z @ 0x1C00047F4 (-PmRemoveHelper@@YAXPEAU_DEVICE_EXTENSION@@@Z.c)
- *     PmValidateIds @ 0x1C001CA28 (PmValidateIds.c)
+ *     ?PmRemoveHelper@@YAXPEAU_DEVICE_EXTENSION@@@Z @ 0x1C0004844 (-PmRemoveHelper@@YAXPEAU_DEVICE_EXTENSION@@@Z.c)
+ *     PmValidateIds @ 0x1C001DE18 (PmValidateIds.c)
  * Callees:
  *     <none>
  */
 
 __int64 __fastcall PmRemoveIds(__int64 a1)
 {
-  char *DeviceExtension; // rbp
+  __int64 v2; // rbp
   KIRQL v3; // al
   _QWORD *v4; // rax
   _QWORD *v5; // rdx
@@ -18,8 +18,8 @@ __int64 __fastcall PmRemoveIds(__int64 a1)
   _QWORD *v8; // rax
   __int64 v10; // rcx
 
-  DeviceExtension = (char *)PmControlObject->DeviceExtension;
-  KeWaitForSingleObject(DeviceExtension + 104, Executive, 0, 0, 0LL);
+  v2 = *((_QWORD *)PmControlObject + 8);
+  KeWaitForSingleObject((PVOID)(v2 + 104), Executive, 0, 0, 0LL);
   v3 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(a1 + 112));
   *(_DWORD *)(a1 + 512) &= ~0x4000u;
   KeReleaseSpinLock((PKSPIN_LOCK)(a1 + 112), v3);
@@ -32,7 +32,7 @@ LABEL_11:
       __fastfail(3u);
     *v4 = v10;
     *(_QWORD *)(v10 + 8) = v4;
-    RtlDeleteElementGenericTableAvl((PRTL_AVL_TABLE)(DeviceExtension + 192), v5);
+    RtlDeleteElementGenericTableAvl((PRTL_AVL_TABLE)(v2 + 192), v5);
   }
   v6 = (_QWORD **)(a1 + 632);
   while ( 1 )
@@ -47,8 +47,8 @@ LABEL_11:
       goto LABEL_11;
     *v6 = v8;
     v8[1] = v6;
-    RtlDeleteElementGenericTableAvl((PRTL_AVL_TABLE)(DeviceExtension + 296), v7);
+    RtlDeleteElementGenericTableAvl((PRTL_AVL_TABLE)(v2 + 296), v7);
   }
-  KeReleaseMutex((PRKMUTEX)(DeviceExtension + 104), 0);
+  KeReleaseMutex((PRKMUTEX)(v2 + 104), 0);
   return 0LL;
 }

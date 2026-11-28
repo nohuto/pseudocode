@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?CreateProxyFormatString@ProxyConfig@Diagnostics@Microsoft@@SA?AV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$basic_string_view@_WU?$char_traits@_W@std@@@5@@Z @ 0x180059BF4
+ * Callers:
+ *     ?FetchNamedProxy@ProxySourceRegistry@Diagnostics@Microsoft@@UEAA?AV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@XZ @ 0x180059AC0 (-FetchNamedProxy@ProxySourceRegistry@Diagnostics@Microsoft@@UEAA-AV-$basic_string@_WU-$char_trai.c)
+ *     ?FetchNamedProxy@ProxySourceMutable@Diagnostics@Microsoft@@UEAA?AV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@XZ @ 0x18019BE50 (-FetchNamedProxy@ProxySourceMutable@Diagnostics@Microsoft@@UEAA-AV-$basic_string@_WU-$char_trait.c)
+ * Callees:
+ *     ??$append@V?$basic_string_view@_WU?$char_traits@_W@std@@@std@@$0A@@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEAAAEAV01@AEBV?$basic_string_view@_WU?$char_traits@_W@std@@@1@@Z @ 0x1800B2B00 (--$append@V-$basic_string_view@_WU-$char_traits@_W@std@@@std@@$0A@@-$basic_string@_WU-$char_trai.c)
+ *     ?append@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEAAAEAV12@QEB_W@Z @ 0x1800B2D20 (-append@-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@QEAAAEAV12@QEB_W@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+_QWORD *__fastcall Microsoft::Diagnostics::ProxyConfig::CreateProxyFormatString(_QWORD *Src)
+{
+  Src[2] = 0LL;
+  Src[3] = 7LL;
+  *(_WORD *)Src = 0;
+  std::wstring::append(Src, L"http=");
+  std::wstring::append<std::wstring_view,0>(Src);
+  std::wstring::append(Src, L" https=");
+  std::wstring::append<std::wstring_view,0>(Src);
+  return Src;
+}

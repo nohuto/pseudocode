@@ -1,0 +1,152 @@
+/*
+ * XREFs of TxfGetBackupFcb @ 0x1C025A7F8
+ * Callers:
+ *     TxfOverwriteAttribute @ 0x1C0055E74 (TxfOverwriteAttribute.c)
+ *     TxfChangeReparsePoint @ 0x1C0258684 (TxfChangeReparsePoint.c)
+ *     TxfDeleteReparsePoint @ 0x1C0259CE8 (TxfDeleteReparsePoint.c)
+ * Callees:
+ *     NtfsAcquireExclusiveFcb @ 0x1C0003C70 (NtfsAcquireExclusiveFcb.c)
+ *     NtfsReleaseFcbEx @ 0x1C0004790 (NtfsReleaseFcbEx.c)
+ *     memset @ 0x1C0033A80 (memset.c)
+ *     NtfsLookupInFileRecord @ 0x1C00DCFD0 (NtfsLookupInFileRecord.c)
+ *     NtfsCleanupAttributeContext @ 0x1C011FCCC (NtfsCleanupAttributeContext.c)
+ *     TxfCreateBackupFile @ 0x1C0259448 (TxfCreateBackupFile.c)
+ */
+
+__int64 __fastcall TxfGetBackupFcb(__int64 a1, __int64 a2, __int64 a3, int a4, unsigned int a5, UNICODE_STRING *a6)
+{
+  __int64 v10; // rcx
+  __int64 v11; // rbx
+  __int64 v12; // rbx
+  char v13; // r14
+  int v14; // esi
+  char v15; // r12
+  __int64 v16; // r14
+  __int64 v17; // r15
+  BOOLEAN v18; // r14
+  unsigned int i; // eax
+  __int64 v20; // rdx
+  char v22; // [rsp+50h] [rbp-A8h]
+  __int64 v23; // [rsp+60h] [rbp-98h]
+  UNICODE_STRING v24; // [rsp+68h] [rbp-90h] BYREF
+  _QWORD v25[12]; // [rsp+80h] [rbp-78h] BYREF
+
+  v24 = 0LL;
+  memset(v25, 0, 0x58uLL);
+  v22 = 0;
+  v11 = *(_QWORD *)(*(_QWORD *)(a3 + 320) + 48LL);
+  if ( v11 && (v12 = *(_QWORD *)(v11 + 8)) != 0 )
+  {
+    v13 = 0;
+    v23 = v12;
+    if ( a6 )
+      v24 = *a6;
+    else
+      *(_DWORD *)&v24.Length = 0;
+    while ( 1 )
+    {
+      if ( *(_QWORD *)(v12 + 120) == *(_QWORD *)(a3 + 120) )
+      {
+        if ( v22 )
+          NtfsCleanupAttributeContext(v10, v25);
+        memset(v25, 0, 0x58uLL);
+        v22 = 1;
+        if ( !NtfsLookupInFileRecord(a1, v12, (_DWORD *)(v12 + 8), a5, &v24, 0LL, 0, 0LL, 0, (__int64)v25)
+          || !v24.Length && *(_DWORD *)v25[0] == 128 && !*(_BYTE *)(v25[0] + 8LL) && !*(_DWORD *)(v25[0] + 16LL) )
+        {
+          break;
+        }
+      }
+      v10 = *(_QWORD *)(*(_QWORD *)(v12 + 320) + 48LL);
+      v12 = *(_QWORD *)(v10 + 8);
+      v23 = v12;
+      if ( !v12 )
+        goto LABEL_16;
+    }
+    v13 = 1;
+LABEL_16:
+    if ( v22 )
+      NtfsCleanupAttributeContext(v10, v25);
+    if ( v13 )
+      goto LABEL_22;
+    TxfCreateBackupFile(a1, a2, a3);
+    v12 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a3 + 320) + 48LL) + 8LL) + 320LL)
+                                + 48LL)
+                    + 8LL);
+  }
+  else
+  {
+    TxfCreateBackupFile(a1, a2, a3);
+    v12 = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a3 + 320) + 48LL) + 8LL);
+  }
+  v23 = v12;
+LABEL_22:
+  if ( !a4 )
+    goto LABEL_52;
+  v14 = 0;
+  v15 = 0;
+  v16 = v12 + 104;
+  if ( ExIsResourceAcquiredSharedLite((PERESOURCE)(*(_QWORD *)(v12 + 104) + 64LL)) )
+  {
+    _InterlockedIncrement((volatile signed __int32 *)(v12 + 24));
+    v15 = 1;
+    v12 = v23;
+    while ( ExIsResourceAcquiredSharedLite((PERESOURCE)(*(_QWORD *)v16 + 64LL)) )
+    {
+      NtfsReleaseFcbEx(a1, v23, 0);
+      ++v14;
+    }
+  }
+  v17 = 0LL;
+  v18 = 0;
+  if ( *(_WORD *)v12 == 1794 )
+  {
+    v17 = v12;
+  }
+  else if ( *(_QWORD *)(v12 + 16) )
+  {
+    v17 = *(_QWORD *)(v12 + 168);
+  }
+  while ( 1 )
+  {
+    if ( (*(_DWORD *)(v17 + 16) & 0x200) != 0
+      && (!a1
+       || (*(_DWORD *)(a1 + 16) & 0x40000000) == 0 && (*(_DWORD *)(*(_QWORD *)(a1 + 136) + 16LL) & 0x40000000) == 0)
+      && !ExIsResourceAcquiredExclusiveLite((PERESOURCE)(*(_QWORD *)(v17 + 96) + 2168LL)) )
+    {
+      if ( v18 )
+        ExReleaseResourceLite(*(PERESOURCE *)(v17 + 112));
+      KeWaitForSingleObject(*(PVOID *)(*(_QWORD *)(v17 + 96) + 9712LL), Executive, 0, 0, 0LL);
+      goto LABEL_40;
+    }
+    if ( v18 )
+      break;
+LABEL_40:
+    v18 = ExAcquireResourceExclusiveLite(*(PERESOURCE *)(v17 + 112), 1u);
+    if ( !v18 )
+      goto LABEL_48;
+  }
+  for ( i = 0; i < 2; ++i )
+  {
+    v20 = *(_QWORD *)(a1 + 8LL * i + 40);
+    if ( !v20 || v20 == v12 )
+    {
+      *(_QWORD *)(a1 + 8LL * i + 40) = v12;
+      break;
+    }
+  }
+LABEL_48:
+  while ( v14 )
+  {
+    NtfsAcquireExclusiveFcb(a1, v12, 0LL, 0);
+    --v14;
+  }
+  if ( v15 )
+  {
+    _InterlockedDecrement((volatile signed __int32 *)(v12 + 24));
+    v12 = v23;
+  }
+LABEL_52:
+  NtfsAcquireExclusiveFcb(a1, v12, 0LL, 0);
+  return v12;
+}

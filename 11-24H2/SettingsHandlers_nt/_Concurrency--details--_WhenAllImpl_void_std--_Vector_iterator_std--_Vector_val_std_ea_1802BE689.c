@@ -1,0 +1,14 @@
+/*
+ * XREFs of _Concurrency::details::_WhenAllImpl_void_std::_Vector_iterator_std::_Vector_val_std::_Simple_types_Concurrency::task_void_________::_Perform_::_1_::dtor$2 @ 0x1802BE689
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Concurrency::details::_WhenAllImpl_void_std::_Vector_iterator_std::_Vector_val_std::_Simple_types_Concurrency::task_void_________::_Perform_::_1_::dtor_2(
+        __int64 a1,
+        __int64 a2)
+{
+  Concurrency::cancellation_token_source::~cancellation_token_source((Concurrency::details::_RefCounter **)(a2 + 320));
+}

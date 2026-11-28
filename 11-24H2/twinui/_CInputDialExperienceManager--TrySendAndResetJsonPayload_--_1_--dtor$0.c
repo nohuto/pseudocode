@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CInputDialExperienceManager::TrySendAndResetJsonPayload_::_1_::dtor$0 @ 0x1803BD711
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CInputDialExperienceManager::TrySendAndResetJsonPayload_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  InputDial::InputDialTelemetry::SendAndResetJsonPayloadActivity::~SendAndResetJsonPayloadActivity((InputDial::InputDialTelemetry::SendAndResetJsonPayloadActivity *)(a2 + 208));
+}

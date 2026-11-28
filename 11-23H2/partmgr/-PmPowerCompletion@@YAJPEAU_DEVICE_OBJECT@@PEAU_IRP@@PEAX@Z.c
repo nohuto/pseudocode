@@ -1,35 +1,35 @@
 /*
- * XREFs of ?PmPowerCompletion@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@PEAX@Z @ 0x1C000EC60
+ * XREFs of ?PmPowerCompletion@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@PEAX@Z @ 0x1C000F7F0
  * Callers:
  *     <none>
  * Callees:
- *     PmWakeupNotificationWorkItem @ 0x1C000353C (PmWakeupNotificationWorkItem.c)
+ *     PmWakeupNotificationWorkItem @ 0x1C000356C (PmWakeupNotificationWorkItem.c)
  */
 
-__int64 __fastcall PmPowerCompletion(PDEVICE_OBJECT DeviceObject, PIRP Irp, void *a3)
+__int64 __fastcall PmPowerCompletion(_DEVICE_OBJECT *DeviceObject, _QWORD *Irp, void *a3)
 {
-  char *DeviceExtension; // rbx
-  struct _IO_STACK_LOCATION *CurrentStackLocation; // rsi
+  __int64 v4; // rbx
+  __int64 v6; // rsi
   KIRQL v7; // al
   KIRQL v8; // r15
 
-  DeviceExtension = (char *)DeviceObject->DeviceExtension;
-  CurrentStackLocation = Irp->Tail.Overlay.CurrentStackLocation;
-  if ( Irp->PendingReturned )
-    CurrentStackLocation->Control |= 1u;
-  if ( Irp->IoStatus.Status >= 0 )
+  v4 = *((_QWORD *)DeviceObject + 8);
+  v6 = Irp[23];
+  if ( *((_BYTE *)Irp + 65) )
+    *(_BYTE *)(v6 + 3) |= 1u;
+  if ( *((int *)Irp + 12) >= 0 )
   {
-    v7 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)DeviceExtension + 14);
-    *((_DWORD *)DeviceExtension + 152) = CurrentStackLocation->Parameters.Read.ByteOffset.LowPart;
+    v7 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v4 + 112));
+    *(_DWORD *)(v4 + 608) = *(_DWORD *)(v6 + 24);
     v8 = v7;
-    if ( PoSetPowerState(DeviceObject, DevicePowerState, CurrentStackLocation->Parameters.Power.State).SystemState != *((_DWORD *)DeviceExtension + 152) )
+    if ( PoSetPowerState(DeviceObject, DevicePowerState, *(POWER_STATE *)(v6 + 24)).SystemState != *(_DWORD *)(v4 + 608) )
     {
-      *((_DWORD *)DeviceExtension + 128) |= 0x80u;
-      PmWakeupNotificationWorkItem((__int64)DeviceExtension);
+      *(_DWORD *)(v4 + 512) |= 0x80u;
+      PmWakeupNotificationWorkItem(v4);
     }
-    KeReleaseSpinLock((PKSPIN_LOCK)DeviceExtension + 14, v8);
+    KeReleaseSpinLock((PKSPIN_LOCK)(v4 + 112), v8);
   }
-  PoStartNextPowerIrp(Irp);
-  IoReleaseRemoveLockEx((PIO_REMOVE_LOCK)(DeviceExtension + 120), 0LL, 0x20u);
+  PoStartNextPowerIrp((PIRP)Irp);
+  IoReleaseRemoveLockEx((PIO_REMOVE_LOCK)(v4 + 120), 0LL, 0x20u);
   return 0LL;
 }

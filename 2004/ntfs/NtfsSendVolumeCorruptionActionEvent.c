@@ -1,0 +1,91 @@
+/*
+ * XREFs of NtfsSendVolumeCorruptionActionEvent @ 0x1C01A14B0
+ * Callers:
+ *     NtfsMountVolume @ 0x1C0194D70 (NtfsMountVolume.c)
+ *     NtfsUpdateProjectedCorruptionState @ 0x1C019EFA0 (NtfsUpdateProjectedCorruptionState.c)
+ * Callees:
+ *     __security_check_cookie @ 0x1C00322D0 (__security_check_cookie.c)
+ *     NtfsRepairGetVolumeId @ 0x1C010C4A4 (NtfsRepairGetVolumeId.c)
+ */
+
+__int64 __fastcall NtfsSendVolumeCorruptionActionEvent(__int64 a1, __int64 a2)
+{
+  char v4; // bl
+  struct _ERESOURCE *v5; // rsi
+  USHORT Length; // ax
+  int v7; // edx
+  int v8; // ecx
+  int v9; // ecx
+  unsigned __int32 v10; // edi
+  char v12; // [rsp+30h] [rbp-B8h] BYREF
+  char v13; // [rsp+31h] [rbp-B7h]
+  _WORD v14[2]; // [rsp+34h] [rbp-B4h] BYREF
+  _DWORD v15[2]; // [rsp+38h] [rbp-B0h] BYREF
+  _UNICODE_STRING DestinationString; // [rsp+40h] [rbp-A8h] BYREF
+  __int64 v17; // [rsp+50h] [rbp-98h]
+  EVENT_DESCRIPTOR EventDescriptor; // [rsp+58h] [rbp-90h] BYREF
+  PWCH UserData; // [rsp+70h] [rbp-78h] BYREF
+  int v20; // [rsp+78h] [rbp-70h]
+  int v21; // [rsp+7Ch] [rbp-6Ch]
+  _WORD *v22; // [rsp+80h] [rbp-68h]
+  __int64 v23; // [rsp+88h] [rbp-60h]
+  __int64 v24; // [rsp+90h] [rbp-58h]
+  int v25; // [rsp+98h] [rbp-50h]
+  int v26; // [rsp+9Ch] [rbp-4Ch]
+  _WORD *v27; // [rsp+A0h] [rbp-48h]
+  __int64 v28; // [rsp+A8h] [rbp-40h]
+  _DWORD *v29; // [rsp+B0h] [rbp-38h]
+  __int64 v30; // [rsp+B8h] [rbp-30h]
+
+  v17 = a2;
+  EventDescriptor = 0LL;
+  DestinationString = 0LL;
+  v15[0] = 0;
+  v14[0] = 0;
+  v4 = 0;
+  v13 = 0;
+  v12 = 0;
+  if ( (Microsoft_Windows_NtfsEnableBits & 1) == 0 )
+    return 3221225480LL;
+  v5 = (struct _ERESOURCE *)(a2 + 6848);
+  if ( !ExIsResourceAcquiredSharedLite((PERESOURCE)(a2 + 6848)) )
+  {
+    ExAcquireResourceExclusiveLite(v5, 1u);
+    v4 = 1;
+    v13 = 1;
+  }
+  NtfsRepairGetVolumeId(a1, a2, 0, (__int64)&DestinationString, &v12);
+  Length = DestinationString.Length;
+  if ( !DestinationString.Length )
+  {
+    RtlInitUnicodeString(&DestinationString, L"??");
+    Length = DestinationString.Length;
+  }
+  UserData = DestinationString.Buffer;
+  v20 = Length;
+  v21 = 0;
+  v22 = v14;
+  v7 = 2;
+  v23 = 2LL;
+  v8 = *(unsigned __int16 *)(a2 + 7896);
+  v24 = *(_QWORD *)(a2 + 7904);
+  v25 = v8;
+  v26 = 0;
+  v27 = v14;
+  v28 = 2LL;
+  v9 = *(_DWORD *)(a2 + 6964);
+  v15[0] = v9;
+  v29 = v15;
+  v30 = 4LL;
+  EventDescriptor = (EVENT_DESCRIPTOR)NTFS_VOLUME_CORRUPTION_ACTION_STATE;
+  if ( ((v9 - 3) & 0xFFFFFFFB) != 0 && ((v9 - 2) & 0xFFFFFFFB) != 0 )
+    v7 = (v9 != 1) + 3;
+  v15[1] = v7;
+  EventDescriptor.Level = v7;
+  v10 = EtwWrite(NtfsGeneralEventProvider_Context, &EventDescriptor, 0LL, 5u, (PEVENT_DATA_DESCRIPTOR)&UserData);
+  if ( v12 )
+    RtlFreeUnicodeString(&DestinationString);
+  if ( v4 )
+    ExReleaseResourceLite(v5);
+  return v10;
+}

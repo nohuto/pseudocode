@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??_GDummyUnknown@details@wil@@UEAAPEAXI@Z @ 0x180283EB0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+wil::details::DummyUnknown *__fastcall wil::details::DummyUnknown::`scalar deleting destructor'(
+        wil::details::DummyUnknown *this,
+        char a2)
+{
+  *((_DWORD *)this + 5) = -1073741823;
+  if ( (a2 & 1) != 0 )
+    operator delete(this);
+  return this;
+}

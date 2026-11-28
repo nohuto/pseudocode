@@ -1,0 +1,26 @@
+/*
+ * XREFs of ??0CTileActivateBehavior@@QEAA@W4ACTIVATION_TRIGGER_FLAGS@@@Z @ 0x18000A45C
+ * Callers:
+ *     ??$Make@VCTileActivateBehavior@@AEAW4ACTIVATION_TRIGGER_FLAGS@@@Details@WRL@Microsoft@@YA?AV?$ComPtr@VCTileActivateBehavior@@@12@AEAW4ACTIVATION_TRIGGER_FLAGS@@@Z @ 0x18000A10C (--$Make@VCTileActivateBehavior@@AEAW4ACTIVATION_TRIGGER_FLAGS@@@Details@WRL@Microsoft@@YA-AV-$Co.c)
+ * Callees:
+ *     ??0?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UIExtensionStateManager@@@Details@WRL@Microsoft@@IEAA@XZ @ 0x18005ECF4 (--0-$RuntimeClassImpl@U-$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UIExtensionStateManager.c)
+ *     _guard_dispatch_icall_nop @ 0x1800C8490 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CTileActivateBehavior::CTileActivateBehavior(__int64 a1, int a2)
+{
+  struct Microsoft::WRL::Details::ModuleBase *v4; // rcx
+  __int64 result; // rax
+
+  Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IExtensionStateManager>::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IExtensionStateManager>();
+  v4 = Microsoft::WRL::Details::ModuleBase::module_;
+  *(_QWORD *)a1 = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IDuiBehavior>::`vftable';
+  if ( v4 )
+    (*(void (__fastcall **)(struct Microsoft::WRL::Details::ModuleBase *))(*(_QWORD *)v4 + 8LL))(v4);
+  *(_QWORD *)(a1 + 16) = 0LL;
+  *(_QWORD *)a1 = &CTileActivateBehavior::`vftable';
+  result = a1;
+  *(_DWORD *)(a1 + 24) = a2;
+  *(_BYTE *)(a1 + 28) = 0;
+  return result;
+}

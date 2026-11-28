@@ -1,0 +1,36 @@
+/*
+ * XREFs of ??0cloud_store@wil@@QEAA@AEBV01@@Z @ 0x180059A74
+ * Callers:
+ *     ??0_lambda_abcfa8050b798a20973d67904e75218d_@@QEAA@AEBVcloud_store@wil@@AEAW4cloud_store_load_options@2@AEAPEBU?$ItemReference@UMultiTaskDesktop@MultiTasking@Settings@Data@Windows@@@Platform@Data@Windows@@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z @ 0x180057EF8 (--0_lambda_abcfa8050b798a20973d67904e75218d_@@QEAA@AEBVcloud_store@wil@@AEAW4cloud_store_load_op.c)
+ *     ??0_lambda_c86cb25bdc39214cf78eec981cdcbdc4_@@QEAA@AEBV0@@Z @ 0x180057FC0 (--0_lambda_c86cb25bdc39214cf78eec981cdcbdc4_@@QEAA@AEBV0@@Z.c)
+ *     ??0_lambda_150ca735fd0a2eeb7efb7eb78e795532_@@QEAA@AEBVcloud_store@wil@@AEBV?$cloud_store_data@URadialControllerSettingsCache@Input@Data@Windows@@@2@AEAPEBU?$ItemReference@URadialControllerSettingsCache@Input@Data@Windows@@@Platform@Data@Windows@@AEAW4cloud_store_save_options@2@AEA_KAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z @ 0x1800EA088 (--0_lambda_150ca735fd0a2eeb7efb7eb78e795532_@@QEAA@AEBVcloud_store@wil@@AEBV-$cloud_store_data@U.c)
+ *     ??0_lambda_a43da51a4db1976b8cf7c7bbb62121fb_@@QEAA@AEBV0@@Z @ 0x1800EA280 (--0_lambda_a43da51a4db1976b8cf7c7bbb62121fb_@@QEAA@AEBV0@@Z.c)
+ *     ??0_lambda_2740560c2731d8388857367f6c05775b_@@QEAA@AEBV0@@Z @ 0x1801E1574 (--0_lambda_2740560c2731d8388857367f6c05775b_@@QEAA@AEBV0@@Z.c)
+ *     ??0_lambda_ac6c38fc0ab8fdcd0c980fed687b0db9_@@QEAA@AEBV0@@Z @ 0x18020F1EC (--0_lambda_ac6c38fc0ab8fdcd0c980fed687b0db9_@@QEAA@AEBV0@@Z.c)
+ *     ??0_lambda_f84fb04c7c7dffe12c28f87308c7b26e_@@QEAA@AEBV0@@Z @ 0x18020F3E8 (--0_lambda_f84fb04c7c7dffe12c28f87308c7b26e_@@QEAA@AEBV0@@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+wil::cloud_store *__fastcall wil::cloud_store::cloud_store(wil::cloud_store *this, const struct wil::cloud_store *a2)
+{
+  __int64 v2; // rax
+  __int64 v3; // rax
+
+  *(_QWORD *)this = 0LL;
+  *((_QWORD *)this + 1) = 0LL;
+  v2 = *((_QWORD *)a2 + 1);
+  if ( v2 )
+    _InterlockedIncrement((volatile signed __int32 *)(v2 + 8));
+  *(_QWORD *)this = *(_QWORD *)a2;
+  *((_QWORD *)this + 1) = *((_QWORD *)a2 + 1);
+  *((_DWORD *)this + 4) = *((_DWORD *)a2 + 4);
+  *((_QWORD *)this + 3) = 0LL;
+  *((_QWORD *)this + 4) = 0LL;
+  v3 = *((_QWORD *)a2 + 4);
+  if ( v3 )
+    _InterlockedIncrement((volatile signed __int32 *)(v3 + 8));
+  *((_QWORD *)this + 3) = *((_QWORD *)a2 + 3);
+  *((_QWORD *)this + 4) = *((_QWORD *)a2 + 4);
+  return this;
+}

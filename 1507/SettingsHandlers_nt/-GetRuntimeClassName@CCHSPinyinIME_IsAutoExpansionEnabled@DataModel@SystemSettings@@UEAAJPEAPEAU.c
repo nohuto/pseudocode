@@ -1,0 +1,15 @@
+/*
+ * XREFs of ?GetRuntimeClassName@CCHSPinyinIME_IsAutoExpansionEnabled@DataModel@SystemSettings@@UEAAJPEAPEAUHSTRING__@@@Z @ 0x180137EB0
+ * Callers:
+ *     ?GetRuntimeClassName@CCHSPinyinIME_IsAutoExpansionEnabled@DataModel@SystemSettings@@WBA@EAAJPEAPEAUHSTRING__@@@Z @ 0x180014060 (-GetRuntimeClassName@CCHSPinyinIME_IsAutoExpansionEnabled@DataModel@SystemSettings@@WBA@EAAJPEAP.c)
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __fastcall SystemSettings::DataModel::CCHSPinyinIME_IsAutoExpansionEnabled::GetRuntimeClassName(
+        SystemSettings::DataModel::CCHSPinyinIME_IsAutoExpansionEnabled *this,
+        HSTRING *a2)
+{
+  *a2 = 0LL;
+  return WindowsCreateString((PCNZWCH)L"SystemSettings.DataModel.CCHSPinyinIME_IsAutoExpansionEnabled", 0x3Du, a2);
+}

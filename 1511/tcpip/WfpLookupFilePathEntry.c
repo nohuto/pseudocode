@@ -1,0 +1,32 @@
+/*
+ * XREFs of WfpLookupFilePathEntry @ 0x1C014216C
+ * Callers:
+ *     WfpLookupFilePathTableAndUpdateCount @ 0x1C0002FD0 (WfpLookupFilePathTableAndUpdateCount.c)
+ *     WfpCreateProcessNotifyRoutine @ 0x1C00031D4 (WfpCreateProcessNotifyRoutine.c)
+ *     WfpSetVpnTriggerFilePaths @ 0x1C01428F8 (WfpSetVpnTriggerFilePaths.c)
+ * Callees:
+ *     WfpHashtableFind @ 0x1C0057F5C (WfpHashtableFind.c)
+ *     memcmp @ 0x1C00BCD40 (memcmp.c)
+ *     WfpHashFilePath @ 0x1C0141F5C (WfpHashFilePath.c)
+ */
+
+PRTL_DYNAMIC_HASH_TABLE_ENTRY __fastcall WfpLookupFilePathEntry(const void **a1, ULONG_PTR *a2)
+{
+  PRTL_DYNAMIC_HASH_TABLE_ENTRY v4; // rbx
+  ULONG_PTR v5; // rbp
+  PRTL_DYNAMIC_HASH_TABLE_ENTRY i; // rax
+  _RTL_DYNAMIC_HASH_TABLE_CONTEXT Context; // [rsp+20h] [rbp-28h] BYREF
+
+  v4 = 0LL;
+  v5 = WfpHashFilePath((__int64)a1);
+  for ( i = WfpHashtableFind(filePathTable, v5, &Context); i; i = RtlGetNextEntryHashTable(filePathTable, &Context) )
+  {
+    v4 = i;
+    if ( *(_DWORD *)a1 == LODWORD(i[1].Signature) && !memcmp(a1[1], i[2].Linkage.Flink, *(unsigned int *)a1) )
+      break;
+    v4 = 0LL;
+  }
+  if ( a2 )
+    *a2 = v5;
+  return v4;
+}

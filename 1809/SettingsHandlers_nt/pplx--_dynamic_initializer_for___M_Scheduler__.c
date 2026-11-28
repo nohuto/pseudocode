@@ -1,0 +1,12 @@
+/*
+ * XREFs of pplx::_dynamic_initializer_for___M_Scheduler__ @ 0x1800027C0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+int pplx::_dynamic_initializer_for___M_Scheduler__()
+{
+  return atexit((void (__cdecl *)())pplx::_dynamic_atexit_destructor_for___M_Scheduler__);
+}

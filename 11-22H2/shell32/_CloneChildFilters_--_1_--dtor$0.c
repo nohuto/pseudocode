@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CloneChildFilters_::_1_::dtor$0 @ 0x180298B7D
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+BOOL __fastcall CloneChildFilters_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  return CDPA<_ITEMID_CHILD,CTContainer_PolicyUnOwned<_ITEMID_CHILD>>::~CDPA<_ITEMID_CHILD,CTContainer_PolicyUnOwned<_ITEMID_CHILD>>((struct _DPA **)(a2 + 56));
+}

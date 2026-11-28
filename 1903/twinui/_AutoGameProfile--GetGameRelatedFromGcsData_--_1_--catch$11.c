@@ -1,0 +1,18 @@
+/*
+ * XREFs of _AutoGameProfile::GetGameRelatedFromGcsData_::_1_::catch$11 @ 0x18018BE79
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800564AC (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ */
+
+// positive sp value has been detected, the output may be wrong!
+void *__fastcall AutoGameProfile::GetGameRelatedFromGcsData_::_1_::catch_11(__int64 a1, __int64 a2)
+{
+  wil::details::in1diag3::Return_Hr(
+    *(void **)(a2 + 264),
+    0x1C0u,
+    "onecoreuap\\shell\\twinui\\broadcastdvrcomponent\\kgl\\lib\\autogameprofile.cpp",
+    -2147024882);
+  return &_LN74_0;
+}

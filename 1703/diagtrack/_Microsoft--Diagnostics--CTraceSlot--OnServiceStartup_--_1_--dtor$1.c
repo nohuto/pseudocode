@@ -1,0 +1,12 @@
+/*
+ * XREFs of _Microsoft::Diagnostics::CTraceSlot::OnServiceStartup_::_1_::dtor$1 @ 0x180146FDA
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Microsoft::Diagnostics::CTraceSlot::OnServiceStartup_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  std::shared_ptr<Microsoft::Diagnostics::CAgentTransport>::~shared_ptr<Microsoft::Diagnostics::CAgentTransport>((_QWORD *)(a2 + 104));
+}

@@ -1,0 +1,89 @@
+/*
+ * XREFs of ?StartGenericAsyncWork@?$CGenericAsyncHelper@VCSettingBase@DataModel@SystemSettings@@@DataModel@SystemSettings@@UEAAXPEAVCSettingBase@23@@Z @ 0x180025800
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_Add_vtordisp2@?$basic_ios@GU?$char_traits@G@std@@@std@@UEAAXXZ @ 0x18000D550 (-_Add_vtordisp2@-$basic_ios@GU-$char_traits@G@std@@@std@@UEAAXXZ.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x180011DF8 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     ?Attach@?$HandleT@UHANDLENullTraits@HandleTraits@Wrappers@WRL@Microsoft@@@Wrappers@WRL@Microsoft@@QEAAXPEAX@Z @ 0x18001F004 (-Attach@-$HandleT@UHANDLENullTraits@HandleTraits@Wrappers@WRL@Microsoft@@@Wrappers@WRL@Microsoft.c)
+ *     ?Close@?$HandleT@UHANDLENullTraits@HandleTraits@Wrappers@WRL@Microsoft@@@Wrappers@WRL@Microsoft@@QEAAXXZ @ 0x18001F388 (-Close@-$HandleT@UHANDLENullTraits@HandleTraits@Wrappers@WRL@Microsoft@@@Wrappers@WRL@Microsoft@.c)
+ *     ?DoAsyncWorkInternal@?$CGenericAsyncHelper@VCSettingBase@DataModel@SystemSettings@@@DataModel@SystemSettings@@AEAAXPEAVCSettingBase@23@@Z @ 0x18001FA80 (-DoAsyncWorkInternal@-$CGenericAsyncHelper@VCSettingBase@DataModel@SystemSettings@@@DataModel@Sy.c)
+ *     ??4?$ComPtr@V?$CGenericAsyncHelper@VCActionSetting@DataModel@SystemSettings@@@DataModel@SystemSettings@@@WRL@Microsoft@@QEAAAEAV012@PEAV?$CGenericAsyncHelper@VCActionSetting@DataModel@SystemSettings@@@DataModel@SystemSettings@@@Z @ 0x18004BF90 (--4-$ComPtr@V-$CGenericAsyncHelper@VCActionSetting@DataModel@SystemSettings@@@DataModel@SystemSe.c)
+ *     ??_GASYNC_PARAMS@?$CGenericAsyncHelper@VCNetworkPropertyCollectionSetting@DataModel@SystemSettings@@@DataModel@SystemSettings@@QEAAPEAXI@Z @ 0x180078DB8 (--_GASYNC_PARAMS@-$CGenericAsyncHelper@VCNetworkPropertyCollectionSetting@DataModel@SystemSettin.c)
+ */
+
+int __fastcall SystemSettings::DataModel::CGenericAsyncHelper<SystemSettings::DataModel::CSettingBase>::StartGenericAsyncWork(
+        __int64 a1,
+        __int64 a2)
+{
+  int result; // eax
+  _QWORD *v5; // rax
+  _QWORD *v6; // rdi
+  __int64 v7; // rdx
+  void *v8; // rcx
+  HANDLE Thread; // rax
+  bool v10; // sf
+
+  result = _InterlockedExchange((volatile __int32 *)(a1 + 136), 2);
+  if ( !result )
+  {
+    v5 = operator new(0x18uLL, (const struct std::nothrow_t *)&std::nothrow);
+    v6 = v5;
+    if ( v5 )
+    {
+      *v5 = 0LL;
+      v5[1] = 0LL;
+    }
+    else
+    {
+      v6 = 0LL;
+    }
+    if ( !v6 )
+      return SystemSettings::DataModel::CGenericAsyncHelper<SystemSettings::DataModel::CSettingBase>::DoAsyncWorkInternal(
+               a1,
+               a2);
+    Microsoft::WRL::ComPtr<SystemSettings::DataModel::CGenericAsyncHelper<SystemSettings::DataModel::CActionSetting>>::operator=(
+      v6 + 1,
+      a2);
+    Microsoft::WRL::ComPtr<SystemSettings::DataModel::CGenericAsyncHelper<SystemSettings::DataModel::CActionSetting>>::operator=(
+      v6,
+      a1);
+    v6[2] = 0LL;
+    v8 = *(void **)(a1 + 152);
+    if ( v8 )
+    {
+      WaitForSingleObject(v8, 0xFFFFFFFF);
+      Microsoft::WRL::Wrappers::HandleT<Microsoft::WRL::Wrappers::HandleTraits::HANDLENullTraits>::Close(a1 + 144);
+    }
+    LOBYTE(v7) = 1;
+    (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)a2 + 168LL))(a2, v7);
+    Thread = CreateThread(
+               0LL,
+               0LL,
+               SystemSettings::DataModel::CGenericAsyncHelper<SystemSettings::DataModel::CSettingBase>::s_GenericAsyncThread,
+               v6,
+               0,
+               0LL);
+    result = Microsoft::WRL::Wrappers::HandleT<Microsoft::WRL::Wrappers::HandleTraits::HANDLENullTraits>::Attach(
+               a1 + 144,
+               (__int64)Thread);
+    if ( !*(_QWORD *)(a1 + 152) )
+    {
+      result = GetLastError();
+      v10 = result < 0;
+      if ( result > 0 )
+      {
+        result = (unsigned __int16)result | 0x80070000;
+        v10 = result < 0;
+      }
+      if ( v10 )
+      {
+        SystemSettings::DataModel::CGenericAsyncHelper<SystemSettings::DataModel::CNetworkPropertyCollectionSetting>::ASYNC_PARAMS::`scalar deleting destructor'(v6);
+        return SystemSettings::DataModel::CGenericAsyncHelper<SystemSettings::DataModel::CSettingBase>::DoAsyncWorkInternal(
+                 a1,
+                 a2);
+      }
+    }
+  }
+  return result;
+}

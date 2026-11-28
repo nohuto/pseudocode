@@ -1,0 +1,14 @@
+/*
+ * XREFs of _SystemSettings::DataModel::CAsyncListSetting_SystemSettings::DataModel::CInputMethod_::GetPossibleValues_::_1_::dtor$3 @ 0x18003BB42
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall SystemSettings::DataModel::CAsyncListSetting_SystemSettings::DataModel::CInputMethod_::GetPossibleValues_::_1_::dtor_3(
+        __int64 a1,
+        __int64 a2)
+{
+  Windows::Internal::String::~String((Windows::Internal::String *)(a2 + 120));
+}

@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?ComputeMinAppHeight@CPickerController@@AEAAHPEAUHWND__@@@Z @ 0x18031C694
+ * Callers:
+ *     ?GetDefaultAppSize@CPickerController@@IEAAXPEAUtagSIZE@@@Z @ 0x18031D12C (-GetDefaultAppSize@CPickerController@@IEAAXPEAUtagSIZE@@@Z.c)
+ *     ?GetMinAppSize@CPickerController@@IEAAXPEAUtagSIZE@@@Z @ 0x18031DA00 (-GetMinAppSize@CPickerController@@IEAAXPEAUtagSIZE@@@Z.c)
+ * Callees:
+ *     __security_check_cookie @ 0x1800B8540 (__security_check_cookie.c)
+ *     ?SHPhysicalToLogicalDPI@@YAXPEAUHWND__@@PEAH1@Z @ 0x18031FFB4 (-SHPhysicalToLogicalDPI@@YAXPEAUHWND__@@PEAH1@Z.c)
+ */
+
+__int64 __fastcall CPickerController::ComputeMinAppHeight(CPickerController *this, HWND a2)
+{
+  HMONITOR v3; // rax
+  int *v4; // r8
+  __int64 result; // rax
+  int v6; // [rsp+20h] [rbp-48h] BYREF
+  tagMONITORINFO mi; // [rsp+28h] [rbp-40h] BYREF
+
+  mi.cbSize = 40;
+  memset(&mi.rcMonitor, 0, 36);
+  v3 = MonitorFromWindow(a2, 1u);
+  GetMonitorInfoW(v3, &mi);
+  v6 = mi.rcMonitor.bottom - mi.rcMonitor.top;
+  SHPhysicalToLogicalDPI(a2, &v6, v4);
+  result = 388LL;
+  if ( v6 >= 768 )
+    return 528LL;
+  return result;
+}

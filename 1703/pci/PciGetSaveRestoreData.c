@@ -1,0 +1,69 @@
+/*
+ * XREFs of PciGetSaveRestoreData @ 0x1C0003E00
+ * Callers:
+ *     PciUpdateSaveRestoreData @ 0x1C0012DF8 (PciUpdateSaveRestoreData.c)
+ *     PciProcessNewDevice @ 0x1C0033490 (PciProcessNewDevice.c)
+ * Callees:
+ *     PciReadDeviceConfig @ 0x1C0005050 (PciReadDeviceConfig.c)
+ *     _guard_dispatch_icall_nop @ 0x1C000A8B0 (_guard_dispatch_icall_nop.c)
+ */
+
+char __fastcall PciGetSaveRestoreData(__int64 a1, __int64 a2)
+{
+  char v4; // al
+  char result; // al
+  bool v6; // cf
+
+  *(_QWORD *)a2 = 0LL;
+  *(_WORD *)(a2 + 8) = 0;
+  if ( (*(unsigned int (__fastcall **)(_QWORD, _QWORD, _QWORD, __int64, int, int))(*(_QWORD *)(*(_QWORD *)(a1 + 72)
+                                                                                             + 32LL)
+                                                                                 + 32LL))(
+         *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 72) + 32LL) + 8LL),
+         *(unsigned int *)(a1 + 24),
+         *(unsigned int *)(a1 + 28),
+         a2,
+         4,
+         2) != 2 )
+    KeBugCheckEx(0xC0u, *(unsigned int *)(a1 + 24), *(unsigned int *)(a1 + 28), 4uLL, 1uLL);
+  if ( (*(unsigned int (__fastcall **)(_QWORD, _QWORD, _QWORD, __int64, int, int))(*(_QWORD *)(*(_QWORD *)(a1 + 72)
+                                                                                             + 32LL)
+                                                                                 + 32LL))(
+         *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 72) + 32LL) + 8LL),
+         *(unsigned int *)(a1 + 24),
+         *(unsigned int *)(a1 + 28),
+         a2 + 2,
+         12,
+         1) != 1 )
+    KeBugCheckEx(0xC0u, *(unsigned int *)(a1 + 24), *(unsigned int *)(a1 + 28), 0xCuLL, 1uLL);
+  if ( (*(unsigned int (__fastcall **)(_QWORD, _QWORD, _QWORD, __int64, int, int))(*(_QWORD *)(*(_QWORD *)(a1 + 72)
+                                                                                             + 32LL)
+                                                                                 + 32LL))(
+         *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 72) + 32LL) + 8LL),
+         *(unsigned int *)(a1 + 24),
+         *(unsigned int *)(a1 + 28),
+         a2 + 3,
+         13,
+         1) != 1 )
+    KeBugCheckEx(0xC0u, *(unsigned int *)(a1 + 24), *(unsigned int *)(a1 + 28), 0xDuLL, 1uLL);
+  if ( (*(unsigned int (__fastcall **)(_QWORD, _QWORD, _QWORD, __int64, int, int))(*(_QWORD *)(*(_QWORD *)(a1 + 72)
+                                                                                             + 32LL)
+                                                                                 + 32LL))(
+         *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 72) + 32LL) + 8LL),
+         *(unsigned int *)(a1 + 24),
+         *(unsigned int *)(a1 + 28),
+         a2 + 4,
+         60,
+         1) != 1 )
+    KeBugCheckEx(0xC0u, *(unsigned int *)(a1 + 24), *(unsigned int *)(a1 + 28), 0x3CuLL, 1uLL);
+  v4 = *(_BYTE *)(a1 + 44);
+  v6 = v4 == 1;
+  result = v4 - 1;
+  if ( v6 || result == 1 )
+  {
+    PciReadDeviceConfig(a1, a2 + 8, 25LL, 1LL);
+    PciReadDeviceConfig(a1, a2 + 9, 26LL, 1LL);
+    return PciReadDeviceConfig(a1, a2 + 6, 62LL, 2LL);
+  }
+  return result;
+}

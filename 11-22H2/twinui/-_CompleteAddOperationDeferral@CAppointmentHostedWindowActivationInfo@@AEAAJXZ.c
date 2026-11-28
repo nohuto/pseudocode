@@ -1,0 +1,37 @@
+/*
+ * XREFs of ?_CompleteAddOperationDeferral@CAppointmentHostedWindowActivationInfo@@AEAAJXZ @ 0x180191F78
+ * Callers:
+ *     ?OnWindowDestroyed@CAppointmentHostedWindowActivationInfo@@UEAAJXZ @ 0x18018F2D0 (-OnWindowDestroyed@CAppointmentHostedWindowActivationInfo@@UEAAJXZ.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ @ 0x18000F954 (-InternalRelease@-$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x1800D75C0 (_guard_xfg_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CAppointmentHostedWindowActivationInfo::_CompleteAddOperationDeferral(
+        CAppointmentHostedWindowActivationInfo *this)
+{
+  __int64 v2; // rbx
+  unsigned int v3; // edi
+  __int64 *v4; // rbx
+
+  if ( *((_DWORD *)this + 50) == 1 )
+  {
+    v2 = *((_QWORD *)this + 26);
+    v3 = 0;
+    (*(void (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(v2 + 8) + 24LL))(*(_QWORD *)(v2 + 8), 0LL);
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)(v2 + 8));
+    v4 = (__int64 *)*((_QWORD *)this + 26);
+    if ( v4 )
+    {
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(v4 + 1);
+      operator delete(v4);
+    }
+    *((_QWORD *)this + 26) = 0LL;
+    *((_DWORD *)this + 50) = 0;
+  }
+  else
+  {
+    return (unsigned int)-2147418113;
+  }
+  return v3;
+}

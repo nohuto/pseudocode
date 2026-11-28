@@ -1,0 +1,64 @@
+/*
+ * XREFs of McTemplateK0qbr0br0xxqh_EtwWriteTransfer @ 0x140122938
+ * Callers:
+ *     LruCleanupDpcRoutine @ 0x1400418A0 (LruCleanupDpcRoutine.c)
+ * Callees:
+ *     McGenEventWrite_EtwWriteTransfer @ 0x14007C1C0 (McGenEventWrite_EtwWriteTransfer.c)
+ *     __security_check_cookie @ 0x1401B7270 (__security_check_cookie.c)
+ */
+
+NTSTATUS __fastcall McTemplateK0qbr0br0xxqh_EtwWriteTransfer(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        int a4,
+        __int64 a5,
+        __int64 a6,
+        char a7,
+        char a8,
+        char a9,
+        char a10)
+{
+  _BYTE v11[16]; // [rsp+30h] [rbp-69h] BYREF
+  int *v12; // [rsp+40h] [rbp-59h]
+  __int64 v13; // [rsp+48h] [rbp-51h]
+  __int64 v14; // [rsp+50h] [rbp-49h]
+  int v15; // [rsp+58h] [rbp-41h]
+  int v16; // [rsp+5Ch] [rbp-3Dh]
+  __int64 v17; // [rsp+60h] [rbp-39h]
+  int v18; // [rsp+68h] [rbp-31h]
+  int v19; // [rsp+6Ch] [rbp-2Dh]
+  char *v20; // [rsp+70h] [rbp-29h]
+  __int64 v21; // [rsp+78h] [rbp-21h]
+  char *v22; // [rsp+80h] [rbp-19h]
+  __int64 v23; // [rsp+88h] [rbp-11h]
+  char *v24; // [rsp+90h] [rbp-9h]
+  __int64 v25; // [rsp+98h] [rbp-1h]
+  char *v26; // [rsp+A0h] [rbp+7h]
+  __int64 v27; // [rsp+A8h] [rbp+Fh]
+  int v28; // [rsp+E8h] [rbp+4Fh] BYREF
+
+  v28 = a4;
+  v15 = a4;
+  v18 = a4;
+  v12 = &v28;
+  v14 = a5;
+  v17 = a6;
+  v20 = &a7;
+  v22 = &a8;
+  v24 = &a9;
+  v26 = &a10;
+  v16 = 0;
+  v19 = 0;
+  v13 = 4LL;
+  v21 = 8LL;
+  v23 = 8LL;
+  v25 = 4LL;
+  v27 = 2LL;
+  return McGenEventWrite_EtwWriteTransfer(
+           MICROSOFT_TCPIP_PROVIDER_Context,
+           &REMOTEENDPOINT_CLEANUP_V0,
+           &MICROSOFT_TCPIP_PROVIDER,
+           8u,
+           (PEVENT_DATA_DESCRIPTOR)v11);
+}

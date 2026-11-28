@@ -1,10 +1,10 @@
 /*
- * XREFs of PmWmiCounterEnable @ 0x1C00223F0
+ * XREFs of PmWmiCounterEnable @ 0x1C00238A0
  * Callers:
- *     ?PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z @ 0x1C0008570 (-PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z.c)
- *     PmIoctlGetPerformanceInfo @ 0x1C001D4F8 (PmIoctlGetPerformanceInfo.c)
- *     PmIoctlPerformance @ 0x1C001DCC4 (PmIoctlPerformance.c)
- *     ?PmWmiFunctionControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@KW4_WMIENABLEDISABLECONTROL@@E@Z @ 0x1C0022340 (-PmWmiFunctionControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@KW4_WMIENABLEDISABLECONTROL@@E@Z.c)
+ *     ?PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z @ 0x1C00085C0 (-PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z.c)
+ *     PmIoctlGetPerformanceInfo @ 0x1C001E978 (PmIoctlGetPerformanceInfo.c)
+ *     PmIoctlPerformance @ 0x1C001F144 (PmIoctlPerformance.c)
+ *     ?PmWmiFunctionControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@KW4_WMIENABLEDISABLECONTROL@@E@Z @ 0x1C00237F0 (-PmWmiFunctionControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@KW4_WMIENABLEDISABLECONTROL@@E@Z.c)
  * Callees:
  *     <none>
  */
@@ -32,7 +32,7 @@ __int64 __fastcall PmWmiCounterEnable(struct _KMUTANT **a1)
       if ( !v3[1].Header.LockNV && !HIDWORD(v3[1].Header.WaitListHead.Flink) )
       {
         QpcTimeStamp = 0LL;
-        (*a1)[1].MutantListEntry.Blink = (struct _LIST_ENTRY *)KeQueryUnbiasedInterruptTimePrecise(&QpcTimeStamp);
+        (*a1)[1].MutantListEntry.Blink = (_LIST_ENTRY *)KeQueryUnbiasedInterruptTimePrecise(&QpcTimeStamp);
         if ( !LODWORD((*a1)[1].Header.WaitListHead.Flink) )
           (*a1)[1].MutantListEntry.Flink = (*a1)[1].MutantListEntry.Blink;
       }
@@ -68,8 +68,8 @@ __int64 __fastcall PmWmiCounterEnable(struct _KMUTANT **a1)
         *(_DWORD *)(Pool2 + 60) = ActiveProcessorCount;
         QpcTimeStamp = 0LL;
         v12 = KeQueryUnbiasedInterruptTimePrecise(&QpcTimeStamp);
-        v8[1].MutantListEntry.Flink = (struct _LIST_ENTRY *)v12;
-        v8[1].MutantListEntry.Blink = (struct _LIST_ENTRY *)v12;
+        v8[1].MutantListEntry.Flink = (_LIST_ENTRY *)v12;
+        v8[1].MutantListEntry.Blink = (_LIST_ENTRY *)v12;
         KeInitializeMutex(v8, 0);
         *a1 = v8;
       }

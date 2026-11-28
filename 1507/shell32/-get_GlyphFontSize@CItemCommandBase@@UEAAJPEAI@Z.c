@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?get_GlyphFontSize@CItemCommandBase@@UEAAJPEAI@Z @ 0x1801724A0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CItemCommandBase::get_GlyphFontSize(CItemCommandBase *this, unsigned int *a2)
+{
+  *a2 = *((_DWORD *)this + 49);
+  return 0LL;
+}

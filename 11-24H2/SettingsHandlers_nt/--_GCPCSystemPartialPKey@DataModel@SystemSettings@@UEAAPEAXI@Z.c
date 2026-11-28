@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??_GCPCSystemPartialPKey@DataModel@SystemSettings@@UEAAPEAXI@Z @ 0x1800E8DD0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z @ 0x18005DD38 (--3@YAXPEAXAEBUnothrow_t@std@@@Z.c)
+ *     ??1CPCSystemPartialPKey@DataModel@SystemSettings@@UEAA@XZ @ 0x1800E82BC (--1CPCSystemPartialPKey@DataModel@SystemSettings@@UEAA@XZ.c)
+ */
+
+SystemSettings::DataModel::CPCSystemPartialPKey *__fastcall SystemSettings::DataModel::CPCSystemPartialPKey::`scalar deleting destructor'(
+        SystemSettings::DataModel::CPCSystemPartialPKey *this,
+        char a2)
+{
+  SystemSettings::DataModel::CPCSystemPartialPKey::~CPCSystemPartialPKey(this);
+  if ( (a2 & 1) != 0 )
+    operator delete(this);
+  return this;
+}

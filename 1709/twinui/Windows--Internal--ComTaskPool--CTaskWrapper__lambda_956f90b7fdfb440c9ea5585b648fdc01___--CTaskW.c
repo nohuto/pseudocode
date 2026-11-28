@@ -1,0 +1,35 @@
+/*
+ * XREFs of Windows::Internal::ComTaskPool::CTaskWrapper__lambda_956f90b7fdfb440c9ea5585b648fdc01___::CTaskWrapper__lambda_956f90b7fdfb440c9ea5585b648fdc01_____lambda_956f90b7fdfb440c9ea5585b648fdc01___ @ 0x1801EA2C8
+ * Callers:
+ *     Windows::Internal::ComTaskPool::QueueTask__lambda_956f90b7fdfb440c9ea5585b648fdc01___ @ 0x1801EBBD0 (Windows--Internal--ComTaskPool--QueueTask__lambda_956f90b7fdfb440c9ea5585b648fdc01___.c)
+ * Callees:
+ *     ??0?$RuntimeClass@U?$RuntimeClassFlags@$01@WRL@Microsoft@@UIComPoolTask@Internal@Windows@@@WRL@Microsoft@@QEAA@XZ @ 0x180036740 (--0-$RuntimeClass@U-$RuntimeClassFlags@$01@WRL@Microsoft@@UIComPoolTask@Internal@Windows@@@WRL@M.c)
+ */
+
+void __fastcall Windows::Internal::ComTaskPool::CTaskWrapper__lambda_956f90b7fdfb440c9ea5585b648fdc01___::CTaskWrapper__lambda_956f90b7fdfb440c9ea5585b648fdc01_____lambda_956f90b7fdfb440c9ea5585b648fdc01___(
+        Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask> *lambda,
+        __int64 a2)
+{
+  unsigned __int64 v4; // rax
+
+  Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>(lambda);
+  lambda->__vftable = (Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>_vtbl *)Windows::Internal::ComTaskPool::CTaskWrapper__lambda_956f90b7fdfb440c9ea5585b648fdc01___::_vftable_;
+  lambda[1].__vftable = 0LL;
+  if ( &lambda[1] != (Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask> *)a2 )
+  {
+    lambda[1].__vftable = *(Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>_vtbl **)a2;
+    *(_QWORD *)a2 = 0LL;
+  }
+  lambda[2].__vftable = *(Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>_vtbl **)(a2 + 16);
+  *(_QWORD *)&lambda[2].gap8 = *(_QWORD *)(a2 + 24);
+  v4 = *(_QWORD *)(a2 + 8);
+  *(_QWORD *)(a2 + 8) = 0LL;
+  *(_QWORD *)(a2 + 24) = 0LL;
+  *(_QWORD *)(a2 + 16) = 0LL;
+  *(_QWORD *)&lambda[1].gap8 = v4;
+  LOBYTE(lambda[3].__vftable) = 0;
+  *(_BYTE *)(a2 + 32) = 1;
+  *(_QWORD *)&lambda[3].gap8 = *(_QWORD *)(a2 + 40);
+  LODWORD(lambda[4].__vftable) = *(_DWORD *)(a2 + 48);
+  HIDWORD(lambda[4].__vftable) = *(_DWORD *)(a2 + 52);
+}

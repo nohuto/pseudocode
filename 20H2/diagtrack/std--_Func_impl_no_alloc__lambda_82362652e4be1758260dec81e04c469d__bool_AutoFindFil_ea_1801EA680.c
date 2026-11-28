@@ -1,0 +1,16 @@
+/*
+ * XREFs of std::_Func_impl_no_alloc__lambda_82362652e4be1758260dec81e04c469d__bool_AutoFindFile_const_&_::_Do_call @ 0x1801EA680
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+char __fastcall std::_Func_impl_no_alloc__lambda_82362652e4be1758260dec81e04c469d__bool_AutoFindFile_const___::_Do_call(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4)
+{
+  return lambda_82362652e4be1758260dec81e04c469d_::operator()(a1 + 8, a2, a3, a4);
+}

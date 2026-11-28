@@ -3,8 +3,8 @@
  * Callers:
  *     ?PmIoCompletion@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@PEAX@Z @ 0x1C0001010 (-PmIoCompletion@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@PEAX@Z.c)
  * Callees:
- *     McTemplateK0pxxxquu_EtwWriteTransfer @ 0x1C000CB2E (McTemplateK0pxxxquu_EtwWriteTransfer.c)
- *     McTemplateK0xxx_EtwWriteTransfer @ 0x1C000FBA4 (McTemplateK0xxx_EtwWriteTransfer.c)
+ *     McTemplateK0pxxxquu_EtwWriteTransfer @ 0x1C000D6AE (McTemplateK0pxxxquu_EtwWriteTransfer.c)
+ *     McTemplateK0xxx_EtwWriteTransfer @ 0x1C0010734 (McTemplateK0xxx_EtwWriteTransfer.c)
  */
 
 void __fastcall PmUpdateIoPower(
@@ -13,11 +13,11 @@ void __fastcall PmUpdateIoPower(
         unsigned __int64 a3,
         unsigned __int64 a4)
 {
-  struct _IO_STACK_LOCATION *CurrentStackLocation; // r9
+  __int64 v6; // r9
   __int64 v7; // rbx
-  LARGE_INTEGER ByteOffset; // rbp
-  __int64 Information_low; // r14
-  LONGLONG v10; // rdi
+  __int64 v8; // rbp
+  __int64 v9; // r14
+  __int64 v10; // rdi
   unsigned __int64 v11; // r11
   signed __int32 v12; // edx
   __int64 v13; // r15
@@ -36,21 +36,21 @@ void __fastcall PmUpdateIoPower(
   int v26; // r8d
   PEPROCESS v27; // rbp
 
-  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  v6 = *((_QWORD *)a2 + 23);
   v7 = 0LL;
-  if ( (unsigned __int8)(CurrentStackLocation->MajorFunction - 3) > 1u )
+  if ( (unsigned __int8)(*(_BYTE *)v6 - 3) > 1u )
   {
-    if ( CurrentStackLocation->MajorFunction != 9 )
+    if ( *(_BYTE *)v6 != 9 )
       return;
-    ByteOffset.QuadPart = 0LL;
-    LODWORD(Information_low) = 0;
+    v8 = 0LL;
+    LODWORD(v9) = 0;
     v10 = 0LL;
   }
   else
   {
-    ByteOffset = CurrentStackLocation->Parameters.Read.ByteOffset;
-    Information_low = LODWORD(a2->IoStatus.Information);
-    v10 = Information_low + ByteOffset.QuadPart;
+    v8 = *(_QWORD *)(v6 + 24);
+    v9 = *((unsigned int *)a2 + 14);
+    v10 = v9 + v8;
   }
   v11 = *((_QWORD *)a1 + 27);
   v12 = *((_DWORD *)a1 + 58);
@@ -76,16 +76,16 @@ void __fastcall PmUpdateIoPower(
     }
     else
     {
-      if ( CurrentStackLocation->MajorFunction == 9 )
+      if ( *(_BYTE *)v6 == 9 )
       {
         v18 = 1;
         goto LABEL_30;
       }
-      v18 = ByteOffset.QuadPart != v13;
+      v18 = v8 != v13;
     }
-    if ( CurrentStackLocation->MajorFunction == 3 )
+    if ( *(_BYTE *)v6 == 3 )
     {
-      if ( (unsigned int)Information_low >= 0x10000 )
+      if ( (unsigned int)v9 >= 0x10000 )
       {
         if ( v18 )
           v21 = *((unsigned int *)a1 + 46);
@@ -105,23 +105,13 @@ LABEL_16:
       RequestorProcess = IoGetRequestorProcess(a2);
       v27 = RequestorProcess;
       if ( (Microsoft_Windows_PartitionEnableBits & 2) != 0 )
-        McTemplateK0pxxxquu_EtwWriteTransfer(
-          v25,
-          v24,
-          v26,
-          (_DWORD)RequestorProcess,
-          v22,
-          a4,
-          v10,
-          Information_low,
-          v17,
-          v18);
+        McTemplateK0pxxxquu_EtwWriteTransfer(v25, v24, v26, (_DWORD)RequestorProcess, v22, a4, v10, v9, v17, v18);
       PsUpdateComponentPower(v27, 1LL, v22 / 0x2710);
       return;
     }
-    if ( CurrentStackLocation->MajorFunction == 4 )
+    if ( *(_BYTE *)v6 == 4 )
     {
-      if ( (unsigned int)Information_low >= 0x10000 )
+      if ( (unsigned int)v9 >= 0x10000 )
       {
         if ( v18 )
           v21 = *((unsigned int *)a1 + 47);

@@ -1,0 +1,12 @@
+/*
+ * XREFs of _Microsoft::Diagnostics::AggregateField::AggregateField_::_1_::dtor$1 @ 0x18035FDA2
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall Microsoft::Diagnostics::AggregateField::AggregateField_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  return nlohmann::json_abi_v3_11_2::json_pointer<std::string>::~json_pointer<std::string>((char **)(*(_QWORD *)(a2 + 48) + 56LL));
+}

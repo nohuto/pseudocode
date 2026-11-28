@@ -1,9 +1,9 @@
 /*
- * XREFs of ??_GSC_DISK@@UEAAPEAXI@Z @ 0x1C00109F0
+ * XREFs of ??_GSC_DISK@@UEAAPEAXI@Z @ 0x1C0011580
  * Callers:
  *     <none>
  * Callees:
- *     ??1SC_DISK@@UEAA@XZ @ 0x1C0009618 (--1SC_DISK@@UEAA@XZ.c)
+ *     ??1SC_DISK@@UEAA@XZ @ 0x1C0009684 (--1SC_DISK@@UEAA@XZ.c)
  */
 
 SC_DISK *__fastcall SC_DISK::`scalar deleting destructor'(SC_DISK *P, char a2)

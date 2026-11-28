@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_AppDefaultsOptimizeStoreDetection@@@details@wil@@QEAA_NXZ @ 0x1802B01E0
+ * Callers:
+ *     ?CreateOpenWithStoreCommand@@YAJPEAPEAUIUICommand@@@Z @ 0x1802A39C0 (-CreateOpenWithStoreCommand@@YAJPEAPEAUIUICommand@@@Z.c)
+ *     ?InitMenuPopup@COpenWithMenu@@IEAAHPEAUHMENU__@@@Z @ 0x1803B7BC0 (-InitMenuPopup@COpenWithMenu@@IEAAHPEAUHMENU__@@@Z.c)
+ * Callees:
+ *     ?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_AppDefaultsOptimizeStoreDetection@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ @ 0x1802A4B98 (-GetCachedFeatureEnabledState@-$FeatureImpl@U__WilFeatureTraits_Feature_AppDefaultsOptimizeStore.c)
+ *     ?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_AppDefaultsOptimizeStoreDetection@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z @ 0x1802AA094 (-ReportUsage@-$FeatureImpl@U__WilFeatureTraits_Feature_AppDefaultsOptimizeStoreDetection@@@detai.c)
+ */
+
+char __fastcall wil::details::FeatureImpl<__WilFeatureTraits_Feature_AppDefaultsOptimizeStoreDetection>::__private_IsEnabled(
+        wil::details *a1)
+{
+  char v2; // di
+  unsigned __int64 v3; // rdx
+  unsigned __int64 v4; // rax
+  unsigned __int64 v5; // rtt
+  _QWORD v7[3]; // [rsp+20h] [rbp-18h] BYREF
+
+  wil::details::FeatureImpl<__WilFeatureTraits_Feature_AppDefaultsOptimizeStoreDetection>::GetCachedFeatureEnabledState(
+    a1,
+    v7);
+  v2 = v7[0] & 1;
+  wil::details::FeatureImpl<__WilFeatureTraits_Feature_AppDefaultsOptimizeStoreDetection>::ReportUsage(
+    (volatile signed __int32 *)a1,
+    v7[0] & 1,
+    3u);
+  v3 = __rdtsc();
+  v4 = 0LL;
+  do
+  {
+    if ( v3 <= v4 )
+      break;
+    v5 = v4;
+    v4 = _InterlockedCompareExchange64(&Feature_AppDefaultsOptimizeStoreDetection__private_lastUsedTickCount, v3, v4);
+  }
+  while ( v5 != v4 );
+  return v2;
+}

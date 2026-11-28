@@ -1,0 +1,94 @@
+/*
+ * XREFs of ?_RebuildSessionSlow@CUADBLog@@IEAAJXZ @ 0x18061D914
+ * Callers:
+ *     ?InternalResumeRT@CRebuildSessionTask@@UEAAJXZ @ 0x18061CFA0 (-InternalResumeRT@CRebuildSessionTask@@UEAAJXZ.c)
+ * Callees:
+ *     ?_SaveSession@CUADBLog@@IEAAJXZ @ 0x180011978 (-_SaveSession@CUADBLog@@IEAAJXZ.c)
+ *     ?SetNMaxCandidate@CUASession@@UEAAJW4_tagNMAXCOLS@@PEBUSNMaxEntry@@@Z @ 0x18005DB10 (-SetNMaxCandidate@CUASession@@UEAAJW4_tagNMAXCOLS@@PEBUSNMaxEntry@@@Z.c)
+ *     ?_CheckUpdateNMax@CUADBLog@@IEAAJPEBGPEAVCUACount@@@Z @ 0x180081DC0 (-_CheckUpdateNMax@CUADBLog@@IEAAJPEBGPEAVCUACount@@@Z.c)
+ *     ?Initialize@CUACount@@QEAAJPEAVIUASession@@@Z @ 0x180082740 (-Initialize@CUACount@@QEAAJPEAVIUASession@@@Z.c)
+ *     ?_EnumCountObjects@CUADBLog@@IEAAJPEAV?$CDPALocalMem@G@@@Z @ 0x180082994 (-_EnumCountObjects@CUADBLog@@IEAAJPEAV-$CDPALocalMem@G@@@Z.c)
+ *     ?_LoadSession@CUADBLog@@IEAAJXZ @ 0x1800E0280 (-_LoadSession@CUADBLog@@IEAAJXZ.c)
+ *     __security_check_cookie @ 0x1800EF190 (__security_check_cookie.c)
+ *     memset_0 @ 0x1800F05D8 (memset_0.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x180169100 (_guard_xfg_dispatch_icall_nop.c)
+ *     ?Destroy@?$CDPA_Base@GVCTContainer_PolicyLocalMem@@@@QEAAHXZ @ 0x18061CC9C (-Destroy@-$CDPA_Base@GVCTContainer_PolicyLocalMem@@@@QEAAHXZ.c)
+ *     ?_LockLong@CUADBLog@@IEAAXXZ @ 0x18061D73C (-_LockLong@CUADBLog@@IEAAXXZ.c)
+ *     ?_UnlockLong@CUADBLog@@IEAAJXZ @ 0x18061DDF0 (-_UnlockLong@CUADBLog@@IEAAJXZ.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CUADBLog::_RebuildSessionSlow(CUADBLog *this)
+{
+  unsigned int v2; // ebx
+  int v3; // edi
+  int v4; // r14d
+  __int64 v5; // r15
+  struct _DPA *v6; // rbx
+  int v7; // eax
+  struct _DPA *v9[2]; // [rsp+28h] [rbp-E0h] BYREF
+  _OWORD v10[34]; // [rsp+38h] [rbp-D0h] BYREF
+  CUADBLog *v11; // [rsp+258h] [rbp+150h] BYREF
+  unsigned __int16 *v12; // [rsp+260h] [rbp+158h]
+  _BYTE v13[16]; // [rsp+268h] [rbp+160h] BYREF
+  __m128i si128; // [rsp+278h] [rbp+170h]
+  __m128i v15; // [rsp+288h] [rbp+180h]
+  __int64 v16; // [rsp+298h] [rbp+190h]
+  int v17; // [rsp+2A0h] [rbp+198h]
+  int v18; // [rsp+2B8h] [rbp+1B0h]
+
+  CUADBLog::_LockLong(this);
+  CUADBLog::_LoadSession(this);
+  memset_0(v10, 0, 0x214uLL);
+  v2 = 0;
+  while ( v2 < 3 )
+  {
+    v3 = CUASession::SetNMaxCandidate((__int64)this + 1224, v2++, v10);
+    if ( v3 < 0 )
+      goto LABEL_19;
+  }
+  v9[0] = 0LL;
+  v3 = CUADBLog::_EnumCountObjects((__int64)this, v9);
+  v4 = 0;
+  if ( v3 >= 0 )
+  {
+    v5 = 0LL;
+    v6 = v9[0];
+    do
+    {
+      if ( v6 )
+        v7 = *(_DWORD *)v6;
+      else
+        v7 = 0;
+      if ( v4 >= v7 )
+        break;
+      v11 = this;
+      v12 = *(unsigned __int16 **)(v5 + *((_QWORD *)v6 + 1));
+      memset_0(v13, 0, 0x48uLL);
+      v17 = -1;
+      si128 = _mm_load_si128((const __m128i *)&_xmm_bf800000bf800000bf800000bf800000);
+      v15 = si128;
+      v16 = si128.m128i_i64[0];
+      v18 &= 0xFFFFFFF8;
+      v3 = CUADBLog::s_Nrw3Info(v13, 72LL, &v11);
+      if ( v3 >= 0 )
+      {
+        v18 |= 1u;
+        v3 = CUACount::Initialize((CUACount *)v13, (CUADBLog *)((char *)this + 1224));
+        if ( v3 >= 0 )
+          v3 = CUADBLog::_CheckUpdateNMax(this, (char *)v12, (struct CUACount *)v13);
+      }
+      ++v4;
+      v5 += 8LL;
+    }
+    while ( v3 >= 0 );
+    if ( v3 >= 0 )
+      CUADBLog::_SaveSession(this);
+  }
+  CDPA_Base<unsigned short,CTContainer_PolicyLocalMem>::Destroy(v9);
+  if ( v9[0] )
+    CDPA_Base<unsigned short,CTContainer_PolicyLocalMem>::Destroy(v9);
+LABEL_19:
+  CUADBLog::_UnlockLong(this);
+  return (unsigned int)v3;
+}

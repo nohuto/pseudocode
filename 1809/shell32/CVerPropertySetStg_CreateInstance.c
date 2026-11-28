@@ -1,0 +1,42 @@
+/*
+ * XREFs of CVerPropertySetStg_CreateInstance @ 0x1800B1870
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??_GCVersionPropertyStore@@AEAAPEAXI@Z @ 0x1803A5BB4 (--_GCVersionPropertyStore@@AEAAPEAXI@Z.c)
+ */
+
+__int64 __fastcall CVerPropertySetStg_CreateInstance(__int64 a1, const IID *a2, void **a3)
+{
+  unsigned int v5; // edi
+  HANDLE ProcessHeap; // rax
+  volatile signed __int32 *v7; // rax
+  volatile signed __int32 *v8; // rbx
+
+  *a3 = 0LL;
+  v5 = -2147024882;
+  ProcessHeap = GetProcessHeap();
+  v7 = (volatile signed __int32 *)HeapAlloc(ProcessHeap, 8u, 0x240uLL);
+  v8 = v7;
+  if ( v7 )
+  {
+    *((_QWORD *)v7 + 5) = 0LL;
+    *((_QWORD *)v7 + 6) = 0LL;
+    *(_QWORD *)v7 = &CVersionPropertyStore::`vftable'{for `IInitializeWithFile'};
+    *((_QWORD *)v7 + 1) = &CVersionPropertyStore::`vftable'{for `IPropertyStore'};
+    *((_QWORD *)v7 + 2) = &CVersionPropertyStore::`vftable'{for `IObjectWithClassIdentity'};
+    *((_QWORD *)v7 + 3) = &CVersionPropertyStore::`vftable'{for `IPropertyStoreCapabilities'};
+    *((_DWORD *)v7 + 8) = 1;
+  }
+  else
+  {
+    v8 = 0LL;
+  }
+  if ( v8 )
+  {
+    v5 = QISearch((void *)v8, &stru_18056DDE0, a2, a3);
+    if ( _InterlockedExchangeAdd(v8 + 8, 0xFFFFFFFF) == 1 )
+      CVersionPropertyStore::`scalar deleting destructor'((CVersionPropertyStore *)v8, 1u);
+  }
+  return v5;
+}

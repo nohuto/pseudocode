@@ -1,0 +1,37 @@
+/*
+ * XREFs of ??0ParseSettingsState@SettingsManager@Diagnostics@Microsoft@@QEAA@XZ @ 0x18013CDD8
+ * Callers:
+ *     ?LoadAllSettingsFiles@SettingsManager@Diagnostics@Microsoft@@AEAAJPEAV?$vector@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$allocator@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@2@@std@@@Z @ 0x18018CF20 (-LoadAllSettingsFiles@SettingsManager@Diagnostics@Microsoft@@AEAAJPEAV-$vector@V-$basic_string@_.c)
+ *     ?LoadSettingsFromHost@SettingsManager@Diagnostics@Microsoft@@QEAAJAEBVJsonBuilder@@@Z @ 0x18018EF94 (-LoadSettingsFromHost@SettingsManager@Diagnostics@Microsoft@@QEAAJAEBVJsonBuilder@@@Z.c)
+ * Callees:
+ *     ??$_Allocate@$0BA@U_Default_allocate_traits@std@@$0A@@std@@YAPEAX_K@Z @ 0x18008C170 (--$_Allocate@$0BA@U_Default_allocate_traits@std@@$0A@@std@@YAPEAX_K@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+Microsoft::Diagnostics::SettingsManager::ParseSettingsState *__fastcall Microsoft::Diagnostics::SettingsManager::ParseSettingsState::ParseSettingsState(
+        Microsoft::Diagnostics::SettingsManager::ParseSettingsState *this)
+{
+  _QWORD *v2; // rax
+  _QWORD *v3; // rax
+
+  *(_QWORD *)this = 0LL;
+  *((_QWORD *)this + 1) = 0LL;
+  v2 = std::_Allocate<16,std::_Default_allocate_traits,0>(0xA0uLL);
+  *v2 = v2;
+  v2[1] = v2;
+  v2[2] = v2;
+  *((_WORD *)v2 + 12) = 257;
+  *(_QWORD *)this = v2;
+  *((_QWORD *)this + 2) = 0LL;
+  *((_QWORD *)this + 3) = 0LL;
+  v3 = std::_Allocate<16,std::_Default_allocate_traits,0>(0x50uLL);
+  *v3 = v3;
+  v3[1] = v3;
+  v3[2] = v3;
+  *((_WORD *)v3 + 12) = 257;
+  *((_QWORD *)this + 2) = v3;
+  *((_QWORD *)this + 4) = 0LL;
+  *((_QWORD *)this + 5) = 0LL;
+  *((_QWORD *)this + 6) = 0LL;
+  return this;
+}

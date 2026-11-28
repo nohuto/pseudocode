@@ -1,0 +1,3 @@
+[EXCEPTION] CloseHandle @ 0x18002DCC0: Hex-Rays returned no pseudocode for 0x18002DCC0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x18002DCC0'), <traceback object at 0x0000023987F9E440>)
+

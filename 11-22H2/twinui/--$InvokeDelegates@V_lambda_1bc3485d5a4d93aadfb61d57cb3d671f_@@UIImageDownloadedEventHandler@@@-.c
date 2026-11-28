@@ -1,0 +1,73 @@
+/*
+ * XREFs of ??$InvokeDelegates@V_lambda_1bc3485d5a4d93aadfb61d57cb3d671f_@@UIImageDownloadedEventHandler@@@?$InvokeTraits@$0?1@WRL@Microsoft@@SAJV_lambda_1bc3485d5a4d93aadfb61d57cb3d671f_@@PEAVEventTargetArray@Details@12@PEAV?$EventSource@UIImageDownloadedEventHandler@@U?$InvokeModeOptions@$0?1@WRL@Microsoft@@@12@@Z @ 0x1801B1730
+ * Callers:
+ *     ?Invoke@CConnectedSearchShellService@@UEAAJPEBG@Z @ 0x1801BA1D0 (-Invoke@CConnectedSearchShellService@@UEAAJPEBG@Z.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ @ 0x18000F954 (-InternalRelease@-$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ??4?$ComPtr@VEventTargetArray@Details@WRL@Microsoft@@@WRL@Microsoft@@QEAAAEAV012@PEAVEventTargetArray@Details@12@@Z @ 0x18000FB08 (--4-$ComPtr@VEventTargetArray@Details@WRL@Microsoft@@@WRL@Microsoft@@QEAAAEAV012@PEAVEventTarget.c)
+ *     ?InternalRelease@?$ComPtr@VEventTargetArray@Details@WRL@Microsoft@@@WRL@Microsoft@@IEAAKXZ @ 0x18006C7F8 (-InternalRelease@-$ComPtr@VEventTargetArray@Details@WRL@Microsoft@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x1800D75C0 (_guard_xfg_dispatch_icall_nop.c)
+ *     ?Remove@?$EventSource@UIDevicesCharmProjectionManagerEventHandlerAdapter@@U?$InvokeModeOptions@$0?1@WRL@Microsoft@@@WRL@Microsoft@@QEAAJUEventRegistrationToken@@@Z @ 0x1801BECB0 (-Remove@-$EventSource@UIDevicesCharmProjectionManagerEventHandlerAdapter@@U-$InvokeModeOptions@$.c)
+ */
+
+__int64 __fastcall Microsoft::WRL::InvokeTraits<-2>::InvokeDelegates<_lambda_1bc3485d5a4d93aadfb61d57cb3d671f_,IImageDownloadedEventHandler>(
+        _QWORD *a1,
+        __int64 a2,
+        __int64 a3)
+{
+  unsigned int v3; // esi
+  volatile signed __int32 *v6; // rbx
+  volatile signed __int32 **v7; // r15
+  _QWORD *i; // r14
+  int v9; // eax
+  volatile signed __int32 *v10; // rax
+  unsigned int v11; // edi
+  int MatchingRestrictedErrorInfo; // ebx
+  volatile signed __int32 *v14[5]; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v15; // [rsp+68h] [rbp+20h] BYREF
+
+  v3 = 0;
+  v14[0] = 0LL;
+  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=((__int64 *)v14, a2);
+  v6 = v14[0];
+  v7 = (volatile signed __int32 **)*((_QWORD *)v14[0] + 4);
+  for ( i = (_QWORD *)*((_QWORD *)v14[0] + 2); i != *((_QWORD **)v6 + 3); ++i )
+  {
+    v9 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(*(_QWORD *)*i + 24LL))(*i, *a1);
+    v3 = v9;
+    if ( v9 == -2147417848 || v9 == -2147023174 || v9 == -1996357631 || v9 == -2147418105 || v9 == -2147418094 )
+    {
+      RoTransformError((unsigned int)v9, 0LL, 0LL);
+      Microsoft::WRL::EventSource<IDevicesCharmProjectionManagerEventHandlerAdapter,Microsoft::WRL::InvokeModeOptions<-2>>::Remove(
+        a3,
+        *i);
+    }
+    else
+    {
+      if ( v9 >= 0 )
+        goto LABEL_12;
+      if ( (unsigned int)IsErrorPropagationEnabled() )
+      {
+        v10 = *v7;
+        v15 = 0LL;
+        v11 = v3;
+        v14[1] = v10;
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v15);
+        MatchingRestrictedErrorInfo = RoGetMatchingRestrictedErrorInfo(v3, &v15);
+        if ( MatchingRestrictedErrorInfo >= 0 )
+          MatchingRestrictedErrorInfo = RoReportFailedDelegate(*i, v15);
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v15);
+        v3 = 0;
+        if ( MatchingRestrictedErrorInfo < 0 )
+          v3 = v11;
+        break;
+      }
+      RoTransformError(v3, 0LL, 0LL);
+    }
+    v3 = 0;
+LABEL_12:
+    ++v7;
+  }
+  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease(v14);
+  return v3;
+}

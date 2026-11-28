@@ -1,0 +1,50 @@
+/*
+ * XREFs of ?Instance@ModalExperienceManagerTelemetry@@KGPAV1@XZ @ 0x10143A7D
+ * Callers:
+ *     ?Destroy@?$ActivityBase@VModalExperienceManagerTelemetry@@$00$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@IAEXXZ @ 0x101076E5 (-Destroy@-$ActivityBase@VModalExperienceManagerTelemetry@@$00$0A@$04$0A@U_TlgReflectorTag_Param0.c)
+ *     ?SubscribeToServices@ModalWindowExperienceManager@@UAGJPAUIServiceProvider@@@Z @ 0x101077C0 (-SubscribeToServices@ModalWindowExperienceManager@@UAGJPAUIServiceProvider@@@Z.c)
+ *     ?StartActivity@SubscribeToServicesActivity@ModalExperienceManagerTelemetry@@QAEXXZ @ 0x10109DF4 (-StartActivity@SubscribeToServicesActivity@ModalExperienceManagerTelemetry@@QAEXXZ.c)
+ *     ?zInternalStart@?$ActivityBase@VModalExperienceManagerTelemetry@@$00$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QAEXXZ @ 0x1010A515 (-zInternalStart@-$ActivityBase@VModalExperienceManagerTelemetry@@$00$0A@$04$0A@U_TlgReflectorTag.c)
+ *     ?Stop@?$ActivityBase@VModalExperienceManagerTelemetry@@$00$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QAEXJ@Z @ 0x1010A574 (-Stop@-$ActivityBase@VModalExperienceManagerTelemetry@@$00$0A@$04$0A@U_TlgReflectorTag_Param0IsP.c)
+ *     ?ReportStopActivity@?$ActivityBase@VModalExperienceManagerTelemetry@@$00$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@AAEXJ@Z @ 0x1010A63F (-ReportStopActivity@-$ActivityBase@VModalExperienceManagerTelemetry@@$00$0A@$04$0A@U_TlgReflecto.c)
+ *     ?StopActivity@SubscribeToServicesActivity@ModalExperienceManagerTelemetry@@MAEXXZ @ 0x1010A680 (-StopActivity@SubscribeToServicesActivity@ModalExperienceManagerTelemetry@@MAEXXZ.c)
+ *     ??1?$_TlgActivityBase@V?$ActivityData@VModalExperienceManagerTelemetry@@U_TlgReflectorTag_Param0IsProviderType@@@?$ActivityBase@VModalExperienceManagerTelemetry@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@$0CAAAAAAAAAAA@$04@@IAE@XZ @ 0x102CAB5F (--1-$_TlgActivityBase@V-$ActivityData@VModalExperienceManagerTelemetry@@U_TlgReflectorTag_Param0.c)
+ *     ??1ActivateExperienceActivity@ModalExperienceManagerTelemetry@@QAE@XZ @ 0x102CABD9 (--1ActivateExperienceActivity@ModalExperienceManagerTelemetry@@QAE@XZ.c)
+ *     ??1PresentationChangeActivity@ModalExperienceManagerTelemetry@@QAE@XZ @ 0x102CAF75 (--1PresentationChangeActivity@ModalExperienceManagerTelemetry@@QAE@XZ.c)
+ *     ??1ShowModalActivity@ModalExperienceManagerTelemetry@@QAE@XZ @ 0x102CB01D (--1ShowModalActivity@ModalExperienceManagerTelemetry@@QAE@XZ.c)
+ *     ??1SubscribeToServicesActivity@ModalExperienceManagerTelemetry@@QAE@XZ @ 0x102CB07E (--1SubscribeToServicesActivity@ModalExperienceManagerTelemetry@@QAE@XZ.c)
+ *     ??1TransitionToHolographicActivity@ModalExperienceManagerTelemetry@@QAE@XZ @ 0x102CB136 (--1TransitionToHolographicActivity@ModalExperienceManagerTelemetry@@QAE@XZ.c)
+ *     ??1ViewChangeActivity@ModalExperienceManagerTelemetry@@QAE@XZ @ 0x102CB197 (--1ViewChangeActivity@ModalExperienceManagerTelemetry@@QAE@XZ.c)
+ *     ??_GRefAndObject@?$shared_object@V?$ActivityData@VModalExperienceManagerTelemetry@@U_TlgReflectorTag_Param0IsProviderType@@@?$ActivityBase@VModalExperienceManagerTelemetry@@$00$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@@details@wil@@QAEPAXI@Z @ 0x102CB972 (--_GRefAndObject@-$shared_object@V-$ActivityData@VModalExperienceManagerTelemetry@@U_TlgReflecto.c)
+ *     ?NotifyFailure@?$ActivityBase@VModalExperienceManagerTelemetry@@$00$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@UAE_NABUFailureInfo@2@@Z @ 0x102CDAC0 (-NotifyFailure@-$ActivityBase@VModalExperienceManagerTelemetry@@$00$0A@$04$0A@U_TlgReflectorTag_.c)
+ *     ?NotifyFailure@?$ActivityBase@VModalExperienceManagerTelemetry@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@UAE_NABUFailureInfo@2@@Z @ 0x102CDD00 (-NotifyFailure@-$ActivityBase@VModalExperienceManagerTelemetry@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgRe.c)
+ *     ?ReadyForPresentation@PresentationChangeActivity@ModalExperienceManagerTelemetry@@QAEXE@Z @ 0x102CEB4D (-ReadyForPresentation@PresentationChangeActivity@ModalExperienceManagerTelemetry@@QAEXE@Z.c)
+ *     ?StartActivity@ActivateExperienceActivity@ModalExperienceManagerTelemetry@@QAEXPBG@Z @ 0x102CFED2 (-StartActivity@ActivateExperienceActivity@ModalExperienceManagerTelemetry@@QAEXPBG@Z.c)
+ *     ?StartActivity@PresentationChangeActivity@ModalExperienceManagerTelemetry@@QAEXXZ @ 0x102CFF5E (-StartActivity@PresentationChangeActivity@ModalExperienceManagerTelemetry@@QAEXXZ.c)
+ *     ?StartActivity@ShowModalActivity@ModalExperienceManagerTelemetry@@QAEXPBG@Z @ 0x102CFFDB (-StartActivity@ShowModalActivity@ModalExperienceManagerTelemetry@@QAEXPBG@Z.c)
+ *     ?StartActivity@TransitionToHolographicActivity@ModalExperienceManagerTelemetry@@QAEXPBG@Z @ 0x102D0067 (-StartActivity@TransitionToHolographicActivity@ModalExperienceManagerTelemetry@@QAEXPBG@Z.c)
+ *     ?StartActivity@ViewChangeActivity@ModalExperienceManagerTelemetry@@QAEXXZ @ 0x102D00F3 (-StartActivity@ViewChangeActivity@ModalExperienceManagerTelemetry@@QAEXXZ.c)
+ *     ?Stop@?$ActivityBase@VModalExperienceManagerTelemetry@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QAEXJ@Z @ 0x102D04B1 (-Stop@-$ActivityBase@VModalExperienceManagerTelemetry@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflectorTa.c)
+ *     ?StopActivity@ActivateExperienceActivity@ModalExperienceManagerTelemetry@@MAEXXZ @ 0x102D05A0 (-StopActivity@ActivateExperienceActivity@ModalExperienceManagerTelemetry@@MAEXXZ.c)
+ *     ?StopActivity@PresentationChangeActivity@ModalExperienceManagerTelemetry@@MAEXXZ @ 0x102D0720 (-StopActivity@PresentationChangeActivity@ModalExperienceManagerTelemetry@@MAEXXZ.c)
+ *     ?StopActivity@ShowModalActivity@ModalExperienceManagerTelemetry@@MAEXXZ @ 0x102D08A0 (-StopActivity@ShowModalActivity@ModalExperienceManagerTelemetry@@MAEXXZ.c)
+ *     ?StopActivity@TransitionToHolographicActivity@ModalExperienceManagerTelemetry@@MAEXXZ @ 0x102D0A20 (-StopActivity@TransitionToHolographicActivity@ModalExperienceManagerTelemetry@@MAEXXZ.c)
+ *     ?StopActivity@ViewChangeActivity@ModalExperienceManagerTelemetry@@MAEXXZ @ 0x102D0BA0 (-StopActivity@ViewChangeActivity@ModalExperienceManagerTelemetry@@MAEXXZ.c)
+ *     ?TraceDebugExperiencMsg_@ModalExperienceManagerTelemetry@@QAEXPBG_K@Z @ 0x102D0DB8 (-TraceDebugExperiencMsg_@ModalExperienceManagerTelemetry@@QAEXPBG_K@Z.c)
+ *     ?TraceDebugMsg_@ModalExperienceManagerTelemetry@@QAEXPBG@Z @ 0x102D0DF1 (-TraceDebugMsg_@ModalExperienceManagerTelemetry@@QAEXPBG@Z.c)
+ *     ?ViewEvent@ViewChangeActivity@ModalExperienceManagerTelemetry@@QAEXK@Z @ 0x102D129B (-ViewEvent@ViewChangeActivity@ModalExperienceManagerTelemetry@@QAEXK@Z.c)
+ *     ?ViewTransitionedToHolographic@ModalWindowExperienceManager@@UAGJPAUIApplicationView@@@Z @ 0x102D12F0 (-ViewTransitionedToHolographic@ModalWindowExperienceManager@@UAGJPAUIApplicationView@@@Z.c)
+ *     ?_OnClientWindowReadyForPresentationChanged@ModalWindowExperienceManager@@AAEJPAUIClientWindowState@ViewManagerInterop@Shell@Internal@Windows@@PAUIClientWindowReadyForPresentationChangedEventArgs@3456@@Z @ 0x102D2800 (-_OnClientWindowReadyForPresentationChanged@ModalWindowExperienceManager@@AAEJPAUIClientWindowSt.c)
+ *     ?_OnViewEvent@ModalWindowExperienceManager@@AAEJPAUIViewWrapper@ViewManagerInterop@Shell@Internal@Windows@@PAUIViewEventArgs@3456@@Z @ 0x102D2EA0 (-_OnViewEvent@ModalWindowExperienceManager@@AAEJPAUIViewWrapper@ViewManagerInterop@Shell@Interna.c)
+ *     ?_ShowModalExperienceAsync@ModalWindowExperienceManager@@AAEJPAUIModalExperienceDefaultOptions@ModalExperience@Shell@Internal@Windows@@IPBGABV?$function@$$A6GJPAUIPropertySet@Collections@Foundation@Windows@@@Z@std@@PAU?$ITypedEventHandler@PAUIModalWindowExperienceManager@ModalExperience@Shell@Internal@Windows@@PAUIModalExperienceEventArgs@2345@@Foundation@6@PAUEventRegistrationToken@@@Z @ 0x102D3661 (-_ShowModalExperienceAsync@ModalWindowExperienceManager@@AAEJPAUIModalExperienceDefaultOptions@M.c)
+ *     ?_ShowView@ModalWindowExperienceManager@@AAEJPBUViewInfo@@@Z @ 0x102D5C70 (-_ShowView@ModalWindowExperienceManager@@AAEJPBUViewInfo@@@Z.c)
+ *     ?reset@?$shared_object@V?$ActivityData@VModalExperienceManagerTelemetry@@U_TlgReflectorTag_Param0IsProviderType@@@?$ActivityBase@VModalExperienceManagerTelemetry@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@@details@wil@@QAEXXZ @ 0x102D649A (-reset@-$shared_object@V-$ActivityData@VModalExperienceManagerTelemetry@@U_TlgReflectorTag_Param.c)
+ *     ?zInternalStart@?$_TlgActivityBase@V?$ActivityData@VModalExperienceManagerTelemetry@@U_TlgReflectorTag_Param0IsProviderType@@@?$ActivityBase@VModalExperienceManagerTelemetry@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@$0CAAAAAAAAAAA@$04@@QAEXXZ @ 0x102D68D7 (-zInternalStart@-$_TlgActivityBase@V-$ActivityData@VModalExperienceManagerTelemetry@@U_TlgReflec.c)
+ * Callees:
+ *     ?get@?$static_lazy@VModalExperienceManagerTelemetry@@@details@wil@@QAEPAVModalExperienceManagerTelemetry@@P6AXXZ@Z @ 0x1010A6FF (-get@-$static_lazy@VModalExperienceManagerTelemetry@@@details@wil@@QAEPAVModalExperienceManagerT.c)
+ */
+
+struct ModalExperienceManagerTelemetry *__stdcall ModalExperienceManagerTelemetry::Instance()
+{
+  return (struct ModalExperienceManagerTelemetry *)wil::details::static_lazy<ModalExperienceManagerTelemetry>::get(_lambda_24bc903385169e834c05d5a4d5ad3d4f_::_lambda_invoker_cdecl_);
+}

@@ -1,0 +1,104 @@
+/*
+ * XREFs of ?BindUpToInterface@@YAJPEAUIShellItem@@PEAPEAU_ITEMIDLIST_RELATIVE@@AEBU_GUID@@PEAPEAX@Z @ 0x1800B9930
+ * Callers:
+ *     ?_ConvertToViewResultItem@@YAJPEAUIShellItem@@HAEBU_GUID@@PEAPEAX@Z @ 0x1800B9BEC (-_ConvertToViewResultItem@@YAJPEAUIShellItem@@HAEBU_GUID@@PEAPEAX@Z.c)
+ * Callees:
+ *     ?SHILClone@@YAJPEFBU_ITEMIDLIST_RELATIVE@@PEAPEAU1@@Z @ 0x180092E0C (-SHILClone@@YAJPEFBU_ITEMIDLIST_RELATIVE@@PEAPEAU1@@Z.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x1800BAF90 (_guard_xfg_dispatch_icall_nop.c)
+ *     ?SHILCombine@@YAJPEBU_ITEMIDLIST_ABSOLUTE@@PEFBU_ITEMIDLIST_RELATIVE@@PEAPEAU1@@Z @ 0x1802FDF70 (-SHILCombine@@YAJPEBU_ITEMIDLIST_ABSOLUTE@@PEFBU_ITEMIDLIST_RELATIVE@@PEAPEAU1@@Z.c)
+ *     ??$SafeRelease@UIShellItem@@@@YAXPEAPEAUIShellItem@@@Z @ 0x180300F68 (--$SafeRelease@UIShellItem@@@@YAXPEAPEAUIShellItem@@@Z.c)
+ */
+
+__int64 __fastcall BindUpToInterface(
+        IUnknown *punk,
+        struct _ITEMIDLIST_RELATIVE **a2,
+        const struct _GUID *a3,
+        void **a4)
+{
+  int v7; // ebx
+  int v8; // r15d
+  struct _ITEMIDLIST_RELATIVE *v9; // r14
+  ITEMIDLIST *v10; // rsi
+  __int64 v12; // [rsp+30h] [rbp-10h] BYREF
+  LPITEMIDLIST pidl; // [rsp+38h] [rbp-8h] BYREF
+  IUnknown *ppunk; // [rsp+88h] [rbp+48h] BYREF
+  IUnknown *punka; // [rsp+98h] [rbp+58h] BYREF
+
+  *a4 = 0LL;
+  *a2 = 0LL;
+  ppunk = 0LL;
+  IUnknown_Set(&ppunk, punk);
+  v7 = SHILClone((const ITEMIDLIST *)&c_idlDesktop, a2);
+  v8 = 0;
+  while ( v7 >= 0 )
+  {
+    if ( !ppunk || v8 )
+      break;
+    if ( ((int (__fastcall *)(IUnknown *, _QWORD, const GUID *, const struct _GUID *, void **))ppunk->__vftable[1].QueryInterface)(
+           ppunk,
+           0LL,
+           &BHID_SFObject,
+           a3,
+           a4) < 0 )
+    {
+      v7 = ((__int64 (__fastcall *)(IUnknown *, GUID *, __int64 *))ppunk->QueryInterface)(
+             ppunk,
+             &GUID_b3a4b685_b685_4805_99d9_5dead2873236,
+             &v12);
+      if ( v7 >= 0 )
+      {
+        v7 = (*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, LPITEMIDLIST *))(*(_QWORD *)v12 + 32LL))(
+               v12,
+               0LL,
+               0LL,
+               &pidl);
+        if ( v7 >= 0 )
+        {
+          v9 = *a2;
+          v10 = pidl;
+          if ( *a2 && pidl )
+          {
+            v7 = SHILCombine((const struct _ITEMIDLIST_ABSOLUTE *)pidl, *a2, a2);
+            ILFree(v10);
+            ILFree((LPITEMIDLIST)v9);
+          }
+          else
+          {
+            v7 = 0;
+            if ( pidl )
+            {
+              *a2 = (struct _ITEMIDLIST_RELATIVE *)pidl;
+            }
+            else if ( !v9 )
+            {
+              v7 = -2147024809;
+            }
+          }
+        }
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 16LL))(v12);
+      }
+    }
+    else
+    {
+      v8 = 1;
+    }
+    punka = 0LL;
+    ((void (__fastcall *)(IUnknown *, IUnknown **))ppunk->__vftable[1].AddRef)(ppunk, &punka);
+    IUnknown_Set(&ppunk, punka);
+    SafeRelease<IShellItem>(&punka);
+  }
+  SafeRelease<IShellItem>(&ppunk);
+  if ( !v8 )
+  {
+    if ( v7 >= 0 )
+      v7 = -2147467262;
+    goto LABEL_21;
+  }
+  if ( v7 < 0 )
+  {
+LABEL_21:
+    ILFree((LPITEMIDLIST)*a2);
+    *a2 = 0LL;
+  }
+  return (unsigned int)v7;
+}

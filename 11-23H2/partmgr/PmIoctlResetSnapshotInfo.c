@@ -1,10 +1,10 @@
 /*
- * XREFs of PmIoctlResetSnapshotInfo @ 0x1C0025E08
+ * XREFs of PmIoctlResetSnapshotInfo @ 0x1C002732C
  * Callers:
- *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C00038D0 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0003900 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
- *     memset @ 0x1C000BA40 (memset.c)
- *     PmSetSnapshotInfo @ 0x1C0027BA4 (PmSetSnapshotInfo.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
+ *     PmSetSnapshotInfo @ 0x1C0029104 (PmSetSnapshotInfo.c)
  */
 
 __int64 __fastcall PmIoctlResetSnapshotInfo(__int64 a1)

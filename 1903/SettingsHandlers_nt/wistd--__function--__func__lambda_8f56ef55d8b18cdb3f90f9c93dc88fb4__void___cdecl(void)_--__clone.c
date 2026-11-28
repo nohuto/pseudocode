@@ -1,0 +1,23 @@
+/*
+ * XREFs of wistd::__function::__func__lambda_8f56ef55d8b18cdb3f90f9c93dc88fb4__void___cdecl(void)_::__clone @ 0x180067EE0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalAddRef@?$ComPtr@UIInspectable@@@WRL@Microsoft@@IEBAXXZ @ 0x1800425B4 (-InternalAddRef@-$ComPtr@UIInspectable@@@WRL@Microsoft@@IEBAXXZ.c)
+ */
+
+__int64 __fastcall wistd::__function::__func__lambda_8f56ef55d8b18cdb3f90f9c93dc88fb4__void___cdecl_void__::__clone(
+        __int64 a1,
+        _QWORD *a2)
+{
+  _QWORD *v2; // rbx
+  __int64 result; // rax
+
+  v2 = a2 + 1;
+  *a2 = off_180242070;
+  a2[1] = *(_QWORD *)(a1 + 8);
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(a2 + 1);
+  result = *(_QWORD *)(a1 + 16);
+  v2[1] = result;
+  return result;
+}

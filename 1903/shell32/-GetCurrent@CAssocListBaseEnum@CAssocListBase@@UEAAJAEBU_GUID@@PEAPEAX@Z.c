@@ -1,0 +1,24 @@
+/*
+ * XREFs of ?GetCurrent@CAssocListBaseEnum@CAssocListBase@@UEAAJAEBU_GUID@@PEAPEAX@Z @ 0x1801A3290
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CAssocListBase::CAssocListBaseEnum::GetCurrent(
+        CAssocListBase::CAssocListBaseEnum *this,
+        const struct _GUID *a2,
+        void **a3)
+{
+  CAssocListBase *v4; // rax
+  unsigned __int64 v5; // rdx
+
+  *a3 = 0LL;
+  v4 = (CAssocListBase *)*((_QWORD *)this + 2);
+  v5 = *((unsigned int *)this + 6);
+  if ( v5 < *((_QWORD *)v4 + 5) )
+    return CAssocListBase::_GetOrCreate(v4, v5, a2, a3);
+  else
+    return 2147650721LL;
+}

@@ -1,0 +1,68 @@
+/*
+ * XREFs of ?RuntimeClassInitialize@CCommonApplicationViewOcclusionPosition@@QEAAJUtagWINDOWPLACEMENT@@@Z @ 0x1801E793C
+ * Callers:
+ *     ??$MakeAndInitialize@VCCommonApplicationViewOcclusionPosition@@UIOcclusionBasedApplicationViewPosition@@AEAUtagWINDOWPLACEMENT@@@Details@WRL@Microsoft@@YAJPEAPEAUIOcclusionBasedApplicationViewPosition@@AEAUtagWINDOWPLACEMENT@@@Z @ 0x1801E660C (--$MakeAndInitialize@VCCommonApplicationViewOcclusionPosition@@UIOcclusionBasedApplicationViewPo.c)
+ * Callees:
+ *     <none>
+ */
+
+// local variable allocation has failed, the output may be wrong!
+__int64 __fastcall CCommonApplicationViewOcclusionPosition::RuntimeClassInitialize(
+        CCommonApplicationViewOcclusionPosition *this,
+        struct tagWINDOWPLACEMENT *a2)
+{
+  __int128 v3; // xmm0
+  int v4; // ecx
+  int v5; // ecx
+  int v6; // ecx
+  int v7; // ecx
+  int v8; // eax
+  __int128 v10; // [rsp+0h] [rbp-60h]
+  __int128 v11; // [rsp+10h] [rbp-50h]
+  struct tagWINDOWPLACEMENT v12; // [rsp+30h] [rbp-30h]
+
+  v12 = *a2;
+  DWORD1(v10) = _mm_cvtsi128_si32(_mm_srli_si128(*(__m128i *)&a2->length, 8));
+  LODWORD(v10) = HIDWORD(*(_QWORD *)&a2->length);
+  *((_QWORD *)&v10 + 1) = a2->ptMinPosition;
+  *((_QWORD *)&v11 + 1) = *(_QWORD *)&a2->rcNormalPosition.left;
+  *(_QWORD *)&v11 = *(_OWORD *)&a2->ptMinPosition.y >> 32;
+  *(_OWORD *)((char *)this + 60) = v10;
+  *(_OWORD *)((char *)this + 76) = v11;
+  *(_QWORD *)((char *)this + 92) = *(_OWORD *)&_mm_unpackhi_pd(
+                                                 (__m128d)v12.rcNormalPosition,
+                                                 (__m128d)v12.rcNormalPosition);
+  v3 = *(_OWORD *)((char *)this + 84);
+  *((_OWORD *)this + 1) = 0LL;
+  *((_OWORD *)this + 2) = v3;
+  v4 = *((_DWORD *)this + 16) - 1;
+  if ( !v4 )
+    goto LABEL_9;
+  v5 = v4 - 1;
+  if ( !v5 )
+  {
+LABEL_8:
+    v8 = 1;
+    goto LABEL_10;
+  }
+  v6 = v5 - 1;
+  if ( !v6 )
+  {
+    v8 = 3;
+    goto LABEL_10;
+  }
+  v7 = v6 - 1;
+  if ( !v7 )
+  {
+LABEL_9:
+    v8 = 2;
+    goto LABEL_10;
+  }
+  if ( v7 == 2 )
+    goto LABEL_8;
+  v8 = 0;
+LABEL_10:
+  *((_DWORD *)this + 12) = v8;
+  *((_DWORD *)this + 14) = (*((_DWORD *)this + 15) >> 1) & 1;
+  return 0LL;
+}

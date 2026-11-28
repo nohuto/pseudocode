@@ -1,0 +1,64 @@
+/*
+ * XREFs of ?GetDevelopmentMode@AppXMiniRepository@@QEAAJPEBUCOMMON_STRING@Common@@PEAH@Z @ 0x1800222C4
+ * Callers:
+ *     ?PreCreationExtension@CreateProcessExtensions@@SAJPEAXPEAUCOMMON_STRING@Common@@PEAU_SECURITY_CAPABILITIES@@PEAVErrorContext@1@PEAPEAU_APPX_PROCESS_CONTEXT@@@Z @ 0x18000BBA4 (-PreCreationExtension@CreateProcessExtensions@@SAJPEAXPEAUCOMMON_STRING@Common@@PEAU_SECURITY_CA.c)
+ *     AppXGetDevelopmentMode @ 0x1800BACC0 (AppXGetDevelopmentMode.c)
+ * Callees:
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180002B08 (-_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?GetUInt32Value@RegistryKey@Common@@QEAAJPEBGPEAI@Z @ 0x180021024 (-GetUInt32Value@RegistryKey@Common@@QEAAJPEBGPEAI@Z.c)
+ *     ?OpenPackageKey@AppXMiniRepository@@AEAAJPEBUCOMMON_STRING@Common@@PEAVRegistryKey@3@PEAH@Z @ 0x180021B24 (-OpenPackageKey@AppXMiniRepository@@AEAAJPEBUCOMMON_STRING@Common@@PEAVRegistryKey@3@PEAH@Z.c)
+ *     RegCloseKey @ 0x18002E190 (RegCloseKey.c)
+ */
+
+__int64 __fastcall AppXMiniRepository::GetDevelopmentMode(HKEY *this, const unsigned __int16 **a2, int *a3)
+{
+  unsigned int v3; // ebx
+  int v5; // eax
+  int v6; // edi
+  LSTATUS UInt32Value; // eax
+  HKEY hKey[3]; // [rsp+20h] [rbp-18h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+  int v11; // [rsp+48h] [rbp+10h] BYREF
+  unsigned int v12; // [rsp+58h] [rbp+20h] BYREF
+
+  v3 = 0;
+  hKey[0] = 0LL;
+  if ( a2 && a3 )
+  {
+    v5 = AppXMiniRepository::OpenPackageKey(this, a2, hKey, &v11);
+    v6 = v5;
+    if ( v5 < 0 )
+    {
+      wil::details::in1diag3::_Log_Hr(
+        retaddr,
+        (void *)0x60E,
+        (__int64)"base\\appmodel\\appxminirepository\\lib\\appxminirepository.cpp",
+        (const char *)(unsigned int)v5);
+    }
+    else
+    {
+      if ( v11
+        || (UInt32Value = Common::RegistryKey::GetUInt32Value(hKey, L"DevelopmentMode", (BYTE *)&v12),
+            v6 = UInt32Value,
+            UInt32Value == -2147024894) )
+      {
+        *a3 = 0;
+        goto LABEL_7;
+      }
+      if ( UInt32Value >= 0 )
+      {
+        *a3 = v12 == 1;
+        goto LABEL_7;
+      }
+    }
+  }
+  else
+  {
+    v6 = -2147024809;
+  }
+  v3 = v6;
+LABEL_7:
+  if ( (unsigned __int64)hKey[0] - 1 <= 0xFFFFFFFFFFFFFFFDuLL )
+    RegCloseKey(hKey[0]);
+  return v3;
+}

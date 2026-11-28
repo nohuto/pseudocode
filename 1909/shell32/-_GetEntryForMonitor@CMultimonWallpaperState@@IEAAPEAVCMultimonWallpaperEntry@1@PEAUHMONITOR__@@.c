@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?_GetEntryForMonitor@CMultimonWallpaperState@@IEAAPEAVCMultimonWallpaperEntry@1@PEAUHMONITOR__@@@Z @ 0x18006040C
+ * Callers:
+ *     ?RefreshDisplayConfig@CMultimonWallpaperState@@QEAAJPEA_N@Z @ 0x180063554 (-RefreshDisplayConfig@CMultimonWallpaperState@@QEAAJPEA_N@Z.c)
+ * Callees:
+ *     DPA_GetPtr @ 0x180036BD0 (DPA_GetPtr.c)
+ *     ?GetItemCount@?$CDSA_Base@H@@QEBAHXZ @ 0x1801157D0 (-GetItemCount@-$CDSA_Base@H@@QEBAHXZ.c)
+ */
+
+struct CMultimonWallpaperState::CMultimonWallpaperEntry *__fastcall CMultimonWallpaperState::_GetEntryForMonitor(
+        HDPA *this,
+        HMONITOR a2)
+{
+  __int64 v2; // rbx
+  int i; // edi
+  PVOID Ptr; // rax
+  HMONITOR v8; // rcx
+
+  v2 = 0LL;
+  for ( i = 0; i < (int)CDSA_Base<int>::GetItemCount(this); ++i )
+  {
+    Ptr = g_pfn_DPA_GetPtr(*this, i);
+    v8 = (HMONITOR)*((_QWORD *)Ptr + 185);
+    if ( v8 && v8 == a2 )
+      return (struct CMultimonWallpaperState::CMultimonWallpaperEntry *)Ptr;
+  }
+  return (struct CMultimonWallpaperState::CMultimonWallpaperEntry *)v2;
+}

@@ -1,0 +1,47 @@
+/*
+ * XREFs of CreateInstanceWithParam_CAddColumnCommand__tagpropertykey_ @ 0x18034191C
+ * Callers:
+ *     ?_AppendCommandForColumn@?$CColumnListCommand@VCAddColumnCommand@@@@AEAAJAEBU_tagpropertykey@@PEAV?$CDPARelease@UIExplorerCommand@@V?$CTContainer_PolicyRelease@UIExplorerCommand@@@@@@@Z @ 0x180343888 (-_AppendCommandForColumn@-$CColumnListCommand@VCAddColumnCommand@@@@AEAAJAEBU_tagpropertykey@@PE.c)
+ * Callees:
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x1801A36B4 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x1801B2170 (_guard_dispatch_icall_nop.c)
+ *     ??0CSelectColumnCommandBase@@QEAA@AEBU_tagpropertykey@@@Z @ 0x180341FF4 (--0CSelectColumnCommandBase@@QEAA@AEBU_tagpropertykey@@@Z.c)
+ */
+
+__int64 __fastcall CreateInstanceWithParam_CAddColumnCommand__tagpropertykey_(
+        struct _tagpropertykey *a1,
+        __int64 a2,
+        _QWORD *a3)
+{
+  CSelectColumnCommandBase *v5; // rax
+  CSelectColumnCommandBase *v6; // rbx
+  unsigned int v7; // edi
+
+  *a3 = 0LL;
+  v5 = (CSelectColumnCommandBase *)operator new((DirectUI *)0x68, (const struct std::nothrow_t *)&TLV::nothrow);
+  v6 = v5;
+  if ( v5 )
+  {
+    CSelectColumnCommandBase::CSelectColumnCommandBase(v5, a1);
+    *((_QWORD *)v6 + 2) = &CAddColumnCommand::`vftable'{for `IExplorerCommand2'};
+    *(_QWORD *)v6 = &CAddColumnCommand::`vftable'{for `CObjectWithSite'};
+  }
+  else
+  {
+    v6 = 0LL;
+  }
+  if ( v6 )
+  {
+    (*(void (__fastcall **)(CSelectColumnCommandBase *))(*(_QWORD *)v6 + 8LL))(v6);
+    v7 = (**(__int64 (__fastcall ***)(CSelectColumnCommandBase *, GUID *, _QWORD *))v6)(
+           v6,
+           &GUID_a08ce4d0_fa25_44ab_b57c_c7b1c323e0b9,
+           a3);
+    (*(void (__fastcall **)(CSelectColumnCommandBase *))(*(_QWORD *)v6 + 16LL))(v6);
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return v7;
+}

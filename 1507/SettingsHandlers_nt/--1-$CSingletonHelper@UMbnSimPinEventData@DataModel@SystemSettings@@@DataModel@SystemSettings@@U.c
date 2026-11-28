@@ -1,0 +1,87 @@
+/*
+ * XREFs of ??1?$CSingletonHelper@UMbnSimPinEventData@DataModel@SystemSettings@@@DataModel@SystemSettings@@UEAA@XZ @ 0x1801E30C4
+ * Callers:
+ *     ??1CInputMethodsData@@UEAA@XZ @ 0x180008EF8 (--1CInputMethodsData@@UEAA@XZ.c)
+ *     _CInputMethodsData::_CInputMethodsData_::_1_::dtor$0 @ 0x180008F61 (_CInputMethodsData--_CInputMethodsData_--_1_--dtor$0.c)
+ *     ??1CSimPinEventListener@DataModel@SystemSettings@@UEAA@XZ @ 0x1800094C8 (--1CSimPinEventListener@DataModel@SystemSettings@@UEAA@XZ.c)
+ *     ??1CLanguageFeaturesOnDemandSingleton@@UEAA@XZ @ 0x180009580 (--1CLanguageFeaturesOnDemandSingleton@@UEAA@XZ.c)
+ *     _CLanguageFeaturesOnDemandSingleton::_CLanguageFeaturesOnDemandSingleton_::_1_::dtor$0 @ 0x1800095BA (_CLanguageFeaturesOnDemandSingleton--_CLanguageFeaturesOnDemandSingleton_--_1_--dtor$0.c)
+ *     ??1CLanguageLogicSingleton@@UEAA@XZ @ 0x1800095E0 (--1CLanguageLogicSingleton@@UEAA@XZ.c)
+ *     _CLanguageLogicSingleton::_CLanguageLogicSingleton_::_1_::dtor$0 @ 0x1800096A1 (_CLanguageLogicSingleton--_CLanguageLogicSingleton_--_1_--dtor$0.c)
+ *     ??1CSlideshowSingleton@Personalization@SystemSettings@@UEAA@XZ @ 0x1800097BC (--1CSlideshowSingleton@Personalization@SystemSettings@@UEAA@XZ.c)
+ *     _SystemSettings::Personalization::CSlideshowSingleton::_CSlideshowSingleton_::_1_::dtor$0 @ 0x180009860 (_SystemSettings--Personalization--CSlideshowSingleton--_CSlideshowSingleton_--_1_--dtor$0.c)
+ *     ??1CBackgroundSingleton@Personalization@SystemSettings@@UEAA@XZ @ 0x18000990C (--1CBackgroundSingleton@Personalization@SystemSettings@@UEAA@XZ.c)
+ *     _SystemSettings::Personalization::CBackgroundSingleton::_CBackgroundSingleton_::_1_::dtor$0 @ 0x180009989 (_SystemSettings--Personalization--CBackgroundSingleton--_CBackgroundSingleton_--_1_--dtor$0.c)
+ *     ??1CConnectionWcmListener@DataModel@SystemSettings@@UEAA@XZ @ 0x1800099FC (--1CConnectionWcmListener@DataModel@SystemSettings@@UEAA@XZ.c)
+ *     _SystemSettings::DataModel::CConnectionWcmListener::_CConnectionWcmListener_::_1_::dtor$0 @ 0x180009A6F (_SystemSettings--DataModel--CConnectionWcmListener--_CConnectionWcmListener_--_1_--dtor$0.c)
+ *     ??1CUserManagerSingleton@DataModel@SystemSettings@@UEAA@XZ @ 0x180009ABC (--1CUserManagerSingleton@DataModel@SystemSettings@@UEAA@XZ.c)
+ *     _SystemSettings::DataModel::CUserManagerSingleton::_CUserManagerSingleton_::_1_::dtor$0 @ 0x180009BB7 (_SystemSettings--DataModel--CUserManagerSingleton--_CUserManagerSingleton_--_1_--dtor$0.c)
+ *     ??1LockScreenSingleton@Personalization@SystemSettings@@UEAA@XZ @ 0x180009CFC (--1LockScreenSingleton@Personalization@SystemSettings@@UEAA@XZ.c)
+ *     ??1CBatterySaverUsageDataSingleton@DataModel@SystemSettings@@UEAA@XZ @ 0x180009E2C (--1CBatterySaverUsageDataSingleton@DataModel@SystemSettings@@UEAA@XZ.c)
+ *     ??1CBatterySaverBGCapabilitySingleton@DataModel@SystemSettings@@UEAA@XZ @ 0x180009EF8 (--1CBatterySaverBGCapabilitySingleton@DataModel@SystemSettings@@UEAA@XZ.c)
+ *     _SystemSettings::DataModel::CBatterySaverBGCapabilitySingleton::_CBatterySaverBGCapabilitySingleton_::_1_::dtor$0 @ 0x180009F8B (_SystemSettings--DataModel--CBatterySaverBGCapabilitySingleton--_CBatterySaverBGCapabilitySingle.c)
+ *     ??1CBackgroundAppsCapabilitySingleton@DataModel@SystemSettings@@UEAA@XZ @ 0x180009FD8 (--1CBackgroundAppsCapabilitySingleton@DataModel@SystemSettings@@UEAA@XZ.c)
+ *     _SystemSettings::DataModel::CBackgroundAppsCapabilitySingleton::_CBackgroundAppsCapabilitySingleton_::_1_::dtor$0 @ 0x18000A06B (_SystemSettings--DataModel--CBackgroundAppsCapabilitySingleton--_CBackgroundAppsCapabilitySingle.c)
+ *     ??1CDataLayer@DataModel@SystemSettings@@UEAA@XZ @ 0x18000A1E0 (--1CDataLayer@DataModel@SystemSettings@@UEAA@XZ.c)
+ *     ??1?$CLanguageIMELogicSingleton@VCCHTBopomofoIMEData@@$E?CLSID_TCIMECOMPONENTMGR@@3U_GUID@@B@@UEAA@XZ @ 0x18000A224 (--1-$CLanguageIMELogicSingleton@VCCHTBopomofoIMEData@@$E-CLSID_TCIMECOMPONENTMGR@@3U_GUID@@B@@UE.c)
+ *     _CLanguageIMELogicSingleton_CCHTBopomofoIMEData_CLSID_TCIMECOMPONENTMGR_::_CLanguageIMELogicSingleton_CCHTBopomofoIMEData_CLSID_TCIMECOMPONENTMGR__::_1_::dtor$0 @ 0x18000A26F (_CLanguageIMELogicSingleton_CCHTBopomofoIMEData_CLSID_TCIMECOMPONENTMGR_--_CLanguageIMELogicSing.c)
+ *     ??1?$CLanguageIMELogicSingleton@VCJapaneseIMEData@@$E?CLSID_CImeSettingsJpn@@3U_GUID@@B@@UEAA@XZ @ 0x18000A284 (--1-$CLanguageIMELogicSingleton@VCJapaneseIMEData@@$E-CLSID_CImeSettingsJpn@@3U_GUID@@B@@UEAA@XZ.c)
+ *     _CLanguageIMELogicSingleton_CJapaneseIMEData_CLSID_CImeSettingsJpn_::_CLanguageIMELogicSingleton_CJapaneseIMEData_CLSID_CImeSettingsJpn__::_1_::dtor$0 @ 0x18000A2CF (_CLanguageIMELogicSingleton_CJapaneseIMEData_CLSID_CImeSettingsJpn_--_CLanguageIMELogicSingleton.c)
+ *     ??1?$CLanguageIMELogicSingleton@VCCHSPinyinIMEData@@$E?GUID_NULL@@3U_GUID@@B@@UEAA@XZ @ 0x18000A2E4 (--1-$CLanguageIMELogicSingleton@VCCHSPinyinIMEData@@$E-GUID_NULL@@3U_GUID@@B@@UEAA@XZ.c)
+ *     _CLanguageIMELogicSingleton_CCHSPinyinIMEData_GUID_NULL_::_CLanguageIMELogicSingleton_CCHSPinyinIMEData_GUID_NULL__::_1_::dtor$0 @ 0x18000A32F (_CLanguageIMELogicSingleton_CCHSPinyinIMEData_GUID_NULL_--_CLanguageIMELogicSingleton_CCHSPinyin.c)
+ *     ??1?$CLanguageIMELogicSingleton@VCCHSWubiIMEData@@$E?GUID_NULL@@3U_GUID@@B@@UEAA@XZ @ 0x18000A344 (--1-$CLanguageIMELogicSingleton@VCCHSWubiIMEData@@$E-GUID_NULL@@3U_GUID@@B@@UEAA@XZ.c)
+ *     _CLanguageIMELogicSingleton_CCHSWubiIMEData_GUID_NULL_::_CLanguageIMELogicSingleton_CCHSWubiIMEData_GUID_NULL__::_1_::dtor$0 @ 0x18000A38F (_CLanguageIMELogicSingleton_CCHSWubiIMEData_GUID_NULL_--_CLanguageIMELogicSingleton_CCHSWubiIMED.c)
+ *     ??1?$CLanguageIMELogicSingleton@VCCHTChangjieIMEData@@$E?GUID_NULL@@3U_GUID@@B@@UEAA@XZ @ 0x18000A3A4 (--1-$CLanguageIMELogicSingleton@VCCHTChangjieIMEData@@$E-GUID_NULL@@3U_GUID@@B@@UEAA@XZ.c)
+ *     _CLanguageIMELogicSingleton_CCHTChangjieIMEData_GUID_NULL_::_CLanguageIMELogicSingleton_CCHTChangjieIMEData_GUID_NULL__::_1_::dtor$0 @ 0x18000A3EF (_CLanguageIMELogicSingleton_CCHTChangjieIMEData_GUID_NULL_--_CLanguageIMELogicSingleton_CCHTChan.c)
+ *     ??1?$CLanguageIMELogicSingleton@VCCHTQuickIMEData@@$E?GUID_NULL@@3U_GUID@@B@@UEAA@XZ @ 0x18000A404 (--1-$CLanguageIMELogicSingleton@VCCHTQuickIMEData@@$E-GUID_NULL@@3U_GUID@@B@@UEAA@XZ.c)
+ *     _CLanguageIMELogicSingleton_CCHTQuickIMEData_GUID_NULL_::_CLanguageIMELogicSingleton_CCHTQuickIMEData_GUID_NULL__::_1_::dtor$0 @ 0x18000A44F (_CLanguageIMELogicSingleton_CCHTQuickIMEData_GUID_NULL_--_CLanguageIMELogicSingleton_CCHTQuickIM.c)
+ *     ??1?$CLanguageIMELogicSingleton@VCKoreanIMEData@@$E?CLSID_CImeSettingsKor@@3U_GUID@@B@@UEAA@XZ @ 0x18000A464 (--1-$CLanguageIMELogicSingleton@VCKoreanIMEData@@$E-CLSID_CImeSettingsKor@@3U_GUID@@B@@UEAA@XZ.c)
+ *     _CLanguageIMELogicSingleton_CKoreanIMEData_CLSID_CImeSettingsKor_::_CLanguageIMELogicSingleton_CKoreanIMEData_CLSID_CImeSettingsKor__::_1_::dtor$0 @ 0x18000A4AF (_CLanguageIMELogicSingleton_CKoreanIMEData_CLSID_CImeSettingsKor_--_CLanguageIMELogicSingleton_C.c)
+ *     ??1CDisplayDataSingleton@@UEAA@XZ @ 0x18000A660 (--1CDisplayDataSingleton@@UEAA@XZ.c)
+ *     _CDisplayDataSingleton::_CDisplayDataSingleton_::_1_::dtor$0 @ 0x18000A735 (_CDisplayDataSingleton--_CDisplayDataSingleton_--_1_--dtor$0.c)
+ *     ??1CInternetSharingSingleton@DataModel@SystemSettings@@UEAA@XZ @ 0x18000A7B4 (--1CInternetSharingSingleton@DataModel@SystemSettings@@UEAA@XZ.c)
+ *     _SystemSettings::DataModel::CInternetSharingSingleton::_CInternetSharingSingleton_::_1_::dtor$0 @ 0x18000A80F (_SystemSettings--DataModel--CInternetSharingSingleton--_CInternetSharingSingleton_--_1_--dtor$0.c)
+ *     ??1CRadioDataManagerSingleton@DataModel@SystemSettings@@UEAA@XZ @ 0x18000A85C (--1CRadioDataManagerSingleton@DataModel@SystemSettings@@UEAA@XZ.c)
+ *     ??1CCorpDeviceNotificationSingletonInstance@DataModel@SystemSettings@@UEAA@XZ @ 0x18000A8B4 (--1CCorpDeviceNotificationSingletonInstance@DataModel@SystemSettings@@UEAA@XZ.c)
+ *     _SystemSettings::DataModel::CCorpDeviceNotificationSingletonInstance::_CCorpDeviceNotificationSingletonInstance_::_1_::dtor$0 @ 0x18000A90C (_SystemSettings--DataModel--CCorpDeviceNotificationSingletonInstance--_CCorpDeviceNotificationSi.c)
+ *     ??1WiFiSenseSingleton@DataModel@SystemSettings@@UEAA@XZ @ 0x18000A96C (--1WiFiSenseSingleton@DataModel@SystemSettings@@UEAA@XZ.c)
+ *     ??1CMbnEventListener@DataModel@SystemSettings@@UEAA@XZ @ 0x18000AA58 (--1CMbnEventListener@DataModel@SystemSettings@@UEAA@XZ.c)
+ *     ??1CVPNSettingSingleton@@UEAA@XZ @ 0x18000ABC0 (--1CVPNSettingSingleton@@UEAA@XZ.c)
+ *     ??1CNetworkProfileHelperSingleton@DataModel@SystemSettings@@UEAA@XZ @ 0x18000C58C (--1CNetworkProfileHelperSingleton@DataModel@SystemSettings@@UEAA@XZ.c)
+ *     _SystemSettings::DataModel::CNetworkProfileHelperSingleton::_CNetworkProfileHelperSingleton_::_1_::dtor$0 @ 0x18000C5C1 (_SystemSettings--DataModel--CNetworkProfileHelperSingleton--_CNetworkProfileHelperSingleton_--_1.c)
+ *     _CLanguageFeaturesOnDemandSingleton::CLanguageFeaturesOnDemandSingleton_::_1_::dtor$0 @ 0x180016210 (_CLanguageFeaturesOnDemandSingleton--CLanguageFeaturesOnDemandSingleton_--_1_--dtor$0.c)
+ *     _SystemSettings::DataModel::CBatterySaverUsageDataSingleton::CBatterySaverUsageDataSingleton_::_1_::dtor$0 @ 0x180016310 (_SystemSettings--DataModel--CBatterySaverUsageDataSingleton--CBatterySaverUsageDataSingleton_--_.c)
+ *     _SystemSettings::DataModel::CBatterySaverBGCapabilitySingleton::CBatterySaverBGCapabilitySingleton_::_1_::dtor$0 @ 0x180016480 (_SystemSettings--DataModel--CBatterySaverBGCapabilitySingleton--CBatterySaverBGCapabilitySinglet.c)
+ *     _SystemSettings::DataModel::CDataLayer::CDataLayer_::_1_::dtor$1 @ 0x18001658C (_SystemSettings--DataModel--CDataLayer--CDataLayer_--_1_--dtor$1.c)
+ *     ??_ECInternetSharingSingleton@DataModel@SystemSettings@@UEAAPEAXI@Z @ 0x18006E090 (--_ECInternetSharingSingleton@DataModel@SystemSettings@@UEAAPEAXI@Z.c)
+ *     _SystemSettings::DataModel::CInternetSharingSingleton::_scalar_deleting_destructor__::_1_::dtor$0 @ 0x18006E109 (_SystemSettings--DataModel--CInternetSharingSingleton--_scalar_deleting_destructor__--_1_--dtor$.c)
+ *     ??_GWiFiSenseSingleton@DataModel@SystemSettings@@UEAAPEAXI@Z @ 0x1800896A0 (--_GWiFiSenseSingleton@DataModel@SystemSettings@@UEAAPEAXI@Z.c)
+ *     _SystemSettings::DataModel::WiFiSenseSingleton::_scalar_deleting_destructor__::_1_::dtor$0 @ 0x180089716 (_SystemSettings--DataModel--WiFiSenseSingleton--_scalar_deleting_destructor__--_1_--dtor$0.c)
+ *     ??_GCVPNSettingSingleton@@UEAAPEAXI@Z @ 0x18009CC20 (--_GCVPNSettingSingleton@@UEAAPEAXI@Z.c)
+ *     ??_GCConnectionWcmListener@DataModel@SystemSettings@@UEAAPEAXI@Z @ 0x1800AC970 (--_GCConnectionWcmListener@DataModel@SystemSettings@@UEAAPEAXI@Z.c)
+ *     _SystemSettings::DataModel::CConnectionWcmListener::_scalar_deleting_destructor__::_1_::dtor$0 @ 0x1800ACA01 (_SystemSettings--DataModel--CConnectionWcmListener--_scalar_deleting_destructor__--_1_--dtor$0.c)
+ *     ??_ECMbnEventListener@DataModel@SystemSettings@@UEAAPEAXI@Z @ 0x1800AF460 (--_ECMbnEventListener@DataModel@SystemSettings@@UEAAPEAXI@Z.c)
+ *     ??_ECSimPinEventListener@DataModel@SystemSettings@@UEAAPEAXI@Z @ 0x1800AF4C0 (--_ECSimPinEventListener@DataModel@SystemSettings@@UEAAPEAXI@Z.c)
+ *     ??_GCInputMethodsData@@UEAAPEAXI@Z @ 0x180123700 (--_GCInputMethodsData@@UEAAPEAXI@Z.c)
+ *     _CInputMethodsData::_scalar_deleting_destructor__::_1_::dtor$0 @ 0x180123787 (_CInputMethodsData--_scalar_deleting_destructor__--_1_--dtor$0.c)
+ *     ??_ELockScreenSingleton@Personalization@SystemSettings@@UEAAPEAXI@Z @ 0x180169A20 (--_ELockScreenSingleton@Personalization@SystemSettings@@UEAAPEAXI@Z.c)
+ *     ??_ECCorpDeviceNotificationSingletonInstance@DataModel@SystemSettings@@UEAAPEAXI@Z @ 0x180174480 (--_ECCorpDeviceNotificationSingletonInstance@DataModel@SystemSettings@@UEAAPEAXI@Z.c)
+ *     _SystemSettings::DataModel::CCorpDeviceNotificationSingletonInstance::_scalar_deleting_destructor__::_1_::dtor$0 @ 0x1801744F6 (_SystemSettings--DataModel--CCorpDeviceNotificationSingletonInstance--_scalar_deleting_destructo.c)
+ *     ??_E?$CSingletonHelper@UIMENotification@@@DataModel@SystemSettings@@UEAAPEAXI@Z @ 0x1801E31C0 (--_E-$CSingletonHelper@UIMENotification@@@DataModel@SystemSettings@@UEAAPEAXI@Z.c)
+ *     ??_ECDataLayer@DataModel@SystemSettings@@UEAAPEAXI@Z @ 0x1801E3200 (--_ECDataLayer@DataModel@SystemSettings@@UEAAPEAXI@Z.c)
+ * Callees:
+ *     ?Release@?$CTSmartObj@PEAXV?$CAutoHandle_Policy@PEAX@@@@QEAAXXZ @ 0x18002C5C4 (-Release@-$CTSmartObj@PEAXV-$CAutoHandle_Policy@PEAX@@@@QEAAXXZ.c)
+ *     ?Release@AutoMTAUsageCookie@DataModel@SystemSettings@@QEAAXXZ @ 0x18002C5F0 (-Release@AutoMTAUsageCookie@DataModel@SystemSettings@@QEAAXXZ.c)
+ */
+
+// Hidden C++ exception states: #wind=5
+int __fastcall SystemSettings::DataModel::CSingletonHelper<SystemSettings::DataModel::MbnSimPinEventData>::~CSingletonHelper<SystemSettings::DataModel::MbnSimPinEventData>(
+        __int64 a1)
+{
+  *(_QWORD *)a1 = &SystemSettings::DataModel::CSingletonHelper<enum NotifyType>::`vftable';
+  SystemSettings::DataModel::AutoMTAUsageCookie::Release((CO_MTA_USAGE_COOKIE *)(a1 + 152));
+  CTSmartObj<void *,CAutoHandle_Policy<void *>>::Release((void **)(a1 + 136));
+  DeleteCriticalSection((LPCRITICAL_SECTION)(a1 + 96));
+  DeleteCriticalSection((LPCRITICAL_SECTION)(a1 + 48));
+  return CTSmartObj<void *,CAutoHandle_Policy<void *>>::Release((void **)(a1 + 16));
+}

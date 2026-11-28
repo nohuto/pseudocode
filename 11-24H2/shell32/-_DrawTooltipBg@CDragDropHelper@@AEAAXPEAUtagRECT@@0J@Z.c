@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?_DrawTooltipBg@CDragDropHelper@@AEAAXPEAUtagRECT@@0J@Z @ 0x180099FDC
+ * Callers:
+ *     ?_DrawDefaultImageAndDescription@CDragDropHelper@@AEAAXXZ @ 0x180099704 (-_DrawDefaultImageAndDescription@CDragDropHelper@@AEAAXXZ.c)
+ *     ?_DrawCustomImageAndDescription@CDragDropHelper@@AEAAXXZ @ 0x180099978 (-_DrawCustomImageAndDescription@CDragDropHelper@@AEAAXXZ.c)
+ * Callees:
+ *     ?_GetTTipRect@CDragDropHelper@@AEAAXPEAUtagRECT@@00@Z @ 0x18009AB5C (-_GetTTipRect@CDragDropHelper@@AEAAXPEAUtagRECT@@00@Z.c)
+ *     __security_check_cookie @ 0x180236460 (__security_check_cookie.c)
+ */
+
+void __fastcall CDragDropHelper::_DrawTooltipBg(CDragDropHelper *this, struct tagRECT *a2, struct tagRECT *a3, int a4)
+{
+  HTHEME v5; // rbx
+  RECT pRect; // [rsp+30h] [rbp-28h] BYREF
+
+  if ( a4 <= a3->right - a3->left )
+    a3->right = a3->left + a4;
+  pRect = 0LL;
+  CDragDropHelper::_GetTTipRect(this, a2, a3, &pRect);
+  v5 = OpenThemeData(*((HWND *)this + 6), L"ToolTip");
+  if ( v5 )
+  {
+    DrawThemeBackground(v5, *((HDC *)this + 15), 1, 0, &pRect, 0LL);
+    CloseThemeData(v5);
+  }
+}

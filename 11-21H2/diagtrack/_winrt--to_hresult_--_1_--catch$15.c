@@ -1,0 +1,25 @@
+/*
+ * XREFs of _winrt::to_hresult_::_1_::catch$15 @ 0x18031CF13
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?close@?$handle_type@Uhstring_traits@impl@winrt@@@winrt@@QEAAXXZ @ 0x1800F7F44 (-close@-$handle_type@Uhstring_traits@impl@winrt@@@winrt@@QEAAXXZ.c)
+ *     ?to_abi@hresult_error@winrt@@QEBA?AUhresult@2@XZ @ 0x180187704 (-to_abi@hresult_error@winrt@@QEBA-AUhresult@2@XZ.c)
+ *     ??1hresult_error@winrt@@QEAA@XZ @ 0x180188714 (--1hresult_error@winrt@@QEAA@XZ.c)
+ *     ??$to_hstring@PEBD$0A@@winrt@@YA?AUhstring@0@AEBQEBD@Z @ 0x1801ACE98 (--$to_hstring@PEBD$0A@@winrt@@YA-AUhstring@0@AEBQEBD@Z.c)
+ *     ??0hresult_error@winrt@@QEAA@Uhresult@1@AEBUhstring@param@1@@Z @ 0x1801AD494 (--0hresult_error@winrt@@QEAA@Uhresult@1@AEBUhstring@param@1@@Z.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x18030A970 (_guard_xfg_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall winrt::to_hresult_::_1_::catch_15(__int64 a1, __int64 a2)
+{
+  *(_QWORD *)(a2 + 152) = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(a2 + 40) + 8LL))(*(_QWORD *)(a2 + 40));
+  *(_QWORD *)(a2 + 88) = *winrt::to_hstring<char const *,0>(
+                            (struct winrt::impl::shared_hstring_header **)(a2 + 160),
+                            (const CHAR **)(a2 + 152));
+  winrt::hresult_error::hresult_error(a2 + 64, 0x8000000B, (__int64 *)(a2 + 88));
+  winrt::hresult_error::to_abi(a2 + 64, *(_DWORD **)(a2 + 144));
+  winrt::hresult_error::~hresult_error((BSTR *)(a2 + 64));
+  winrt::handle_type<winrt::impl::hstring_traits>::close((void **)(a2 + 160));
+  return 0LL;
+}

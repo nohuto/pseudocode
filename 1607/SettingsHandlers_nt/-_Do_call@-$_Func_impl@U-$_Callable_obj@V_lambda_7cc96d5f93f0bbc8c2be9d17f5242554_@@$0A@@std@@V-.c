@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?_Do_call@?$_Func_impl@U?$_Callable_obj@V_lambda_7cc96d5f93f0bbc8c2be9d17f5242554_@@$0A@@std@@V?$allocator@V?$_Func_class@EV?$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@wil@@U_Nil@std@@U34@U34@U34@U34@U34@@std@@@2@EV?$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@wil@@U_Nil@2@U62@U62@U62@U62@U62@@std@@UEAAE$$QEAV?$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@wil@@@Z @ 0x180270E00
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+char __fastcall std::_Func_impl<std::_Callable_obj<_lambda_7cc96d5f93f0bbc8c2be9d17f5242554_,0>,std::allocator<std::_Func_class<unsigned char,wil::cloud_store_data<Windows::Data::Input::RadialControllerSettings>,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>>,unsigned char,wil::cloud_store_data<Windows::Data::Input::RadialControllerSettings>,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Do_call(
+        __int64 a1)
+{
+  return std::_Callable_obj<_lambda_7cc96d5f93f0bbc8c2be9d17f5242554_,0>::_ApplyX<unsigned char,wil::cloud_store_data<Windows::Data::Input::RadialControllerSettings>>(a1 + 8);
+}

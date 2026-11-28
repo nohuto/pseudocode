@@ -1,7 +1,7 @@
 /*
- * XREFs of PmIoctlSetSanSettings @ 0x1C002619C
+ * XREFs of PmIoctlSetSanSettings @ 0x1C00276C0
  * Callers:
- *     ?PmControlDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C000E8A0 (-PmControlDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PmControlDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C000F430 (-PmControlDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
  *     <none>
  */

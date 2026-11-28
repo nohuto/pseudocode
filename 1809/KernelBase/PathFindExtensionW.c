@@ -1,0 +1,51 @@
+/*
+ * XREFs of PathFindExtensionW @ 0x18005A8E0
+ * Callers:
+ *     PathAddExtensionW @ 0x1800D35F0 (PathAddExtensionW.c)
+ *     PathRenameExtensionW @ 0x1800D3720 (PathRenameExtensionW.c)
+ * Callees:
+ *     lstrlenW @ 0x180035300 (lstrlenW.c)
+ */
+
+LPWSTR __stdcall PathFindExtensionW(LPCWSTR pszPath)
+{
+  WCHAR *v2; // r8
+  LPCWSTR v3; // rdx
+  LPCWSTR v4; // rax
+  WCHAR v5; // cx
+
+  if ( !pszPath )
+    return 0LL;
+  v2 = 0LL;
+  v3 = pszPath + 0x8000;
+  v4 = pszPath;
+  if ( pszPath >= pszPath + 0x8000 )
+    return (LPWSTR)&pszPath[lstrlenW(pszPath)];
+  while ( 1 )
+  {
+    v5 = *v4;
+    if ( !*v4 )
+      break;
+    if ( v5 <= 0x5Cu )
+    {
+      if ( v5 == 46 )
+      {
+        v2 = (WCHAR *)v4;
+      }
+      else if ( v5 == 92 || v5 == 32 )
+      {
+        v2 = 0LL;
+      }
+    }
+    if ( ++v4 >= v3 )
+      return (LPWSTR)&pszPath[lstrlenW(pszPath)];
+  }
+  if ( v4 >= v3 )
+    return (LPWSTR)&pszPath[lstrlenW(pszPath)];
+  if ( !v2 )
+    v2 = (WCHAR *)v4;
+  if ( v2 )
+    return v2;
+  else
+    return (LPWSTR)&pszPath[lstrlenW(pszPath)];
+}

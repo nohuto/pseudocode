@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?GetValue@CCHTChangjieIME_IsHKSCSEnabled@DataModel@SystemSettings@@MEAA_NXZ @ 0x1800124C0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+bool __fastcall SystemSettings::DataModel::CCHTChangjieIME_IsHKSCSEnabled::GetValue(
+        SystemSettings::DataModel::CCHTChangjieIME_IsHKSCSEnabled *this)
+{
+  return *(_BYTE *)(*((_QWORD *)this + 31) + 12LL);
+}

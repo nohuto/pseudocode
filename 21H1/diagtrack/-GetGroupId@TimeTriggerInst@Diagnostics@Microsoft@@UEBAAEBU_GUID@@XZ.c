@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?GetGroupId@TimeTriggerInst@Diagnostics@Microsoft@@UEBAAEBU_GUID@@XZ @ 0x180230BD0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+const struct _GUID *__fastcall Microsoft::Diagnostics::TimeTriggerInst::GetGroupId(
+        Microsoft::Diagnostics::TimeTriggerInst *this)
+{
+  return &s_microsoftTelemetryGroupId;
+}

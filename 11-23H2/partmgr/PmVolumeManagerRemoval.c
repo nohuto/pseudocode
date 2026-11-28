@@ -1,9 +1,9 @@
 /*
- * XREFs of PmVolumeManagerRemoval @ 0x1C0028050
+ * XREFs of PmVolumeManagerRemoval @ 0x1C00295B0
  * Callers:
- *     ?PmVolumeManagerArrival@@YAJPEAU_CONTROL_EXTENSION@@PEAU_UNICODE_STRING@@@Z @ 0x1C000AEE4 (-PmVolumeManagerArrival@@YAJPEAU_CONTROL_EXTENSION@@PEAU_UNICODE_STRING@@@Z.c)
- *     PmVolumeManagerNotification @ 0x1C0023170 (PmVolumeManagerNotification.c)
- *     ?PmUnload@@YAXPEAU_DRIVER_OBJECT@@@Z @ 0x1C00268E0 (-PmUnload@@YAXPEAU_DRIVER_OBJECT@@@Z.c)
+ *     ?PmVolumeManagerArrival@@YAJPEAU_CONTROL_EXTENSION@@PEAU_UNICODE_STRING@@@Z @ 0x1C000AF54 (-PmVolumeManagerArrival@@YAJPEAU_CONTROL_EXTENSION@@PEAU_UNICODE_STRING@@@Z.c)
+ *     PmVolumeManagerNotification @ 0x1C0024620 (PmVolumeManagerNotification.c)
+ *     ?PmUnload@@YAXPEAU_DRIVER_OBJECT@@@Z @ 0x1C0027E10 (-PmUnload@@YAXPEAU_DRIVER_OBJECT@@@Z.c)
  * Callees:
  *     <none>
  */

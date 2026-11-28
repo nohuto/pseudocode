@@ -1,0 +1,54 @@
+/*
+ * XREFs of PciQueryDeviceUsageInTree @ 0x1C0047D44
+ * Callers:
+ *     PciQueryDeviceUsage @ 0x1C0049460 (PciQueryDeviceUsage.c)
+ * Callees:
+ *     PciNextBusInSegment @ 0x1C00025C4 (PciNextBusInSegment.c)
+ */
+
+__int64 __fastcall PciQueryDeviceUsageInTree(int a1, int a2, int a3, int *a4)
+{
+  unsigned int v8; // esi
+  _QWORD *i; // rdi
+  __int64 j; // rbx
+  __int64 k; // r8
+  int v12; // ecx
+  int v13; // ecx
+  int v14; // edx
+
+  *a4 = 0;
+  v8 = -1073741275;
+  KeEnterCriticalRegion();
+  KeWaitForSingleObject(&WPP_MAIN_CB.DeviceQueue.32, Executive, 0, 0, 0LL);
+  for ( i = PciSegmentList; i; i = (_QWORD *)*i )
+  {
+    for ( j = i[2]; j; j = PciNextBusInSegment((_QWORD *)j) )
+    {
+      KeWaitForSingleObject((PVOID)(j + 120), Executive, 0, 0, 0LL);
+      for ( k = *(_QWORD *)(j + 104); k; k = *(_QWORD *)(k + 88) )
+      {
+        if ( *(_DWORD *)(k + 24) == a1 )
+        {
+          v12 = *(_DWORD *)(k + 28);
+          if ( (v12 & 0x1F) == a2 && (unsigned __int8)v12 >> 5 == a3 )
+          {
+            *a4 ^= (*a4 ^ *(_DWORD *)(k + 12)) & 1;
+            v13 = *a4 ^ (*a4 ^ (2 * *(_DWORD *)(k + 16))) & 2;
+            *a4 = v13;
+            v14 = v13 ^ ((unsigned __int8)v13 ^ (unsigned __int8)(4 * *(_DWORD *)(k + 20))) & 4;
+            *a4 = v14;
+            *a4 = v14 ^ ((unsigned __int8)v14 ^ (unsigned __int8)(8 * ((*(_BYTE *)(k + 1432) & 4) != 0))) & 8;
+            v8 = 0;
+            break;
+          }
+        }
+      }
+      KeSetEvent((PRKEVENT)(j + 120), 0, 0);
+      if ( !v8 )
+        break;
+    }
+  }
+  KeSetEvent((PRKEVENT)&WPP_MAIN_CB.DeviceQueue.32, 0, 0);
+  KeLeaveCriticalRegion();
+  return v8;
+}

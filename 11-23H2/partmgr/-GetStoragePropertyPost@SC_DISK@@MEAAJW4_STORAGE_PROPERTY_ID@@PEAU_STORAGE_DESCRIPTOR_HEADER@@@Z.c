@@ -1,20 +1,20 @@
 /*
- * XREFs of ?GetStoragePropertyPost@SC_DISK@@MEAAJW4_STORAGE_PROPERTY_ID@@PEAU_STORAGE_DESCRIPTOR_HEADER@@@Z @ 0x1C000A750
+ * XREFs of ?GetStoragePropertyPost@SC_DISK@@MEAAJW4_STORAGE_PROPERTY_ID@@PEAU_STORAGE_DESCRIPTOR_HEADER@@@Z @ 0x1C000A7C0
  * Callers:
  *     <none>
  * Callees:
- *     ?GetFruIdDescPost@SC_DISK@@AEAAJPEAU_STORAGE_FRU_ID_DESCRIPTOR@@@Z @ 0x1C0010BFC (-GetFruIdDescPost@SC_DISK@@AEAAJPEAU_STORAGE_FRU_ID_DESCRIPTOR@@@Z.c)
+ *     ?GetFruIdDescPost@SC_DISK@@AEAAJPEAU_STORAGE_FRU_ID_DESCRIPTOR@@@Z @ 0x1C001178C (-GetFruIdDescPost@SC_DISK@@AEAAJPEAU_STORAGE_FRU_ID_DESCRIPTOR@@@Z.c)
  */
 
-__int64 __fastcall SC_DISK::GetStoragePropertyPost(ULONG *this, int a2, struct _STORAGE_DESCRIPTOR_HEADER *a3)
+__int64 __fastcall SC_DISK::GetStoragePropertyPost(DWORD *this, int a2, struct _STORAGE_FRU_ID_DESCRIPTOR *a3)
 {
   unsigned int v3; // r9d
-  ULONG v4; // ecx
-  ULONG Size; // eax
+  DWORD v4; // ecx
+  DWORD Size; // eax
   int v7; // edx
   int v8; // edx
   int v9; // edx
-  ULONG Version; // ecx
+  DWORD Version; // ecx
 
   v3 = 0;
   if ( a2 > 14 )
@@ -29,13 +29,13 @@ __int64 __fastcall SC_DISK::GetStoragePropertyPost(ULONG *this, int a2, struct _
         if ( v9 )
         {
           if ( v9 == 7 )
-            return (unsigned int)SC_DISK::GetFruIdDescPost((SC_DISK *)this, (struct _STORAGE_FRU_ID_DESCRIPTOR *)a3);
+            return (unsigned int)SC_DISK::GetFruIdDescPost((SC_DISK *)this, a3);
         }
         else
         {
-          Version = a3[4].Version;
+          Version = a3[2].Version;
           if ( Version < a3->Version || Version > a3->Size - 1 )
-            a3[4].Version = 0;
+            a3[2].Version = 0;
         }
       }
     }
@@ -43,9 +43,9 @@ __int64 __fastcall SC_DISK::GetStoragePropertyPost(ULONG *this, int a2, struct _
   else if ( a2 == 6 )
   {
     v4 = this[59];
-    if ( a3[2].Version != v4 )
+    if ( a3[1].Version != v4 )
       return (unsigned int)-1073739509;
-    Size = a3[2].Size;
+    Size = a3[1].Size;
     if ( Size < v4 || Size % v4 )
       return (unsigned int)-1073739509;
   }

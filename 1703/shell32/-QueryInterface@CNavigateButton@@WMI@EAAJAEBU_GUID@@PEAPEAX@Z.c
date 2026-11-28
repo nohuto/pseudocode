@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?QueryInterface@CNavigateButton@@WMI@EAAJAEBU_GUID@@PEAPEAX@Z @ 0x18011F920
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __fastcall CNavigateButton::QueryInterface(__int64 a1, const struct _GUID *a2, void **a3)
+{
+  return CElementWithSite::QueryInterface((CElementWithSite *)(a1 - 200), a2, a3);
+}

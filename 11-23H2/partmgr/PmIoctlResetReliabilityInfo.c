@@ -1,7 +1,7 @@
 /*
- * XREFs of PmIoctlResetReliabilityInfo @ 0x1C0025D90
+ * XREFs of PmIoctlResetReliabilityInfo @ 0x1C00272B4
  * Callers:
- *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C00038D0 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0003900 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
  *     <none>
  */

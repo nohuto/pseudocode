@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?SetItemPos@CDefView@@UEAAJPEFBU_ITEMID_CHILD@@PEAUtagPOINT@@@Z @ 0x180285E40
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$SafeRelease@UIShellItemArray@@@@YAXPEAPEAUIShellItemArray@@@Z @ 0x18002DCF0 (--$SafeRelease@UIShellItemArray@@@@YAXPEAPEAUIShellItemArray@@@Z.c)
+ *     ?_FindItem@CDefView@@AEAAJPEFBU_ITEMID_CHILD@@PEAUtagLCITEM@@@Z @ 0x1801598C4 (-_FindItem@CDefView@@AEAAJPEFBU_ITEMID_CHILD@@PEAUtagLCITEM@@@Z.c)
+ *     __security_check_cookie @ 0x1801A33D0 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1801B2170 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CDefView::SetItemPos(CDefView *this, const struct _ITEMID_CHILD *a2, struct tagPOINT *a3)
+{
+  int Item; // ebx
+  __int64 v7[2]; // [rsp+20h] [rbp-38h] BYREF
+
+  Item = CDefView::_FindItem((CDefView *)((char *)this - 24), a2, (struct tagLCITEM *)v7);
+  if ( Item >= 0 )
+  {
+    Item = (*(__int64 (__fastcall **)(_QWORD, __int64 *, struct tagPOINT *))(**((_QWORD **)this + 149) + 208LL))(
+             *((_QWORD *)this + 149),
+             v7,
+             a3);
+    SafeRelease<IShellItemArray>(v7);
+  }
+  return (unsigned int)Item;
+}

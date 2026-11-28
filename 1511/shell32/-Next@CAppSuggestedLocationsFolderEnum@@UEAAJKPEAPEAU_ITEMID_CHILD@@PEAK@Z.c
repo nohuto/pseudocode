@@ -1,0 +1,54 @@
+/*
+ * XREFs of ?Next@CAppSuggestedLocationsFolderEnum@@UEAAJKPEAPEAU_ITEMID_CHILD@@PEAK@Z @ 0x1802E2560
+ * Callers:
+ *     <none>
+ * Callees:
+ *     DSA_GetItemPtr @ 0x1800C0350 (DSA_GetItemPtr.c)
+ *     SHILCloneFirst @ 0x1800C510C (SHILCloneFirst.c)
+ *     ?_Init@CAppSuggestedLocationsFolderEnum@@AEAAJXZ @ 0x1802E2E48 (-_Init@CAppSuggestedLocationsFolderEnum@@AEAAJXZ.c)
+ */
+
+__int64 __fastcall CAppSuggestedLocationsFolderEnum::Next(
+        CAppSuggestedLocationsFolderEnum *this,
+        __int64 a2,
+        LPITEMIDLIST *a3,
+        unsigned int *a4)
+{
+  __int64 result; // rax
+  int *v8; // rcx
+  int v9; // edx
+  int v10; // ecx
+  int v11; // eax
+  int v12; // edx
+  struct _DSA *v13; // rcx
+  const ITEMIDLIST **ItemPtr; // rax
+
+  if ( a4 )
+    *a4 = 0;
+  result = CAppSuggestedLocationsFolderEnum::_Init(this);
+  if ( (int)result >= 0 )
+  {
+    v8 = (int *)*((_QWORD *)this + 4);
+    result = 1LL;
+    if ( v8 )
+      v9 = *v8;
+    else
+      v9 = 0;
+    v10 = *((_DWORD *)this + 11);
+    if ( v10 < v9 )
+    {
+      v11 = v10 + 1;
+      v12 = *((_DWORD *)this + 11);
+      v13 = (struct _DSA *)*((_QWORD *)this + 4);
+      *((_DWORD *)this + 11) = v11;
+      ItemPtr = (const ITEMIDLIST **)g_pfn_DSA_GetItemPtr(v13, v12);
+      result = SHILCloneFirst(*ItemPtr, a3);
+      if ( (int)result >= 0 )
+      {
+        if ( a4 )
+          *a4 = 1;
+      }
+    }
+  }
+  return result;
+}

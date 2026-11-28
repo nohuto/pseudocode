@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?FindThemeInCollection@ThemeAction@Personalization@SystemSettings@@UEAAJHPEAH@Z @ 0x180195710
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18001A390 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?FindThemeInCollection@ThemeHelper@Personalization@SystemSettings@@AEAAJHPEAV?$AgileObservableVector@PEAUISettingItem@DataModel@SystemSettings@@U?$DefaultEqualityPredicate@PEAUISettingItem@DataModel@SystemSettings@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUISettingItem@DataModel@SystemSettings@@@5678@@Internal@Collections@Foundation@Windows@@PEAH@Z @ 0x18010E618 (-FindThemeInCollection@ThemeHelper@Personalization@SystemSettings@@AEAAJHPEAV-$AgileObservableVe.c)
+ */
+
+__int64 __fastcall SystemSettings::Personalization::ThemeAction::FindThemeInCollection(
+        SystemSettings::Personalization::ThemeAction *this,
+        int a2,
+        unsigned int *a3)
+{
+  int ThemeInCollection; // eax
+  unsigned int v4; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  ThemeInCollection = SystemSettings::Personalization::ThemeHelper::FindThemeInCollection(
+                        (__int64)this,
+                        a2,
+                        qword_1803A7D18,
+                        a3);
+  v4 = ThemeInCollection;
+  if ( ThemeInCollection >= 0 )
+    return 0LL;
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    (void *)0x127,
+    (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\themeaction.cpp",
+    (const char *)(unsigned int)ThemeInCollection);
+  return v4;
+}

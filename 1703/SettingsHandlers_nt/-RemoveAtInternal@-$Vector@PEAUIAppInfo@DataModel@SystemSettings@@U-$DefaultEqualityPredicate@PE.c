@@ -1,0 +1,86 @@
+/*
+ * XREFs of ?RemoveAtInternal@?$Vector@PEAUIAppInfo@DataModel@SystemSettings@@U?$DefaultEqualityPredicate@PEAUIAppInfo@DataModel@SystemSettings@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUIAppInfo@DataModel@SystemSettings@@@5678@U?$DefaultVectorOptions@PEAUIAppInfo@DataModel@SystemSettings@@@5678@@Internal@Collections@Foundation@Windows@@AEAAJI_N@Z @ 0x1802660FC
+ * Callers:
+ *     ?RemoveAt@?$Vector@PEAUIAppFilterCallback@DataModel@SystemSettings@@U?$DefaultEqualityPredicate@PEAUIAppFilterCallback@DataModel@SystemSettings@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUIAppFilterCallback@DataModel@SystemSettings@@@5678@U?$DefaultVectorOptions@PEAUIAppFilterCallback@DataModel@SystemSettings@@@5678@@Internal@Collections@Foundation@Windows@@UEAAJI@Z @ 0x1802660E0 (-RemoveAt@-$Vector@PEAUIAppFilterCallback@DataModel@SystemSettings@@U-$DefaultEqualityPredicate@.c)
+ *     ?RemoveAtEnd@?$Vector@PEAUIPackageInfo@DataModel@SystemSettings@@U?$DefaultEqualityPredicate@PEAUIPackageInfo@DataModel@SystemSettings@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUIPackageInfo@DataModel@SystemSettings@@@5678@U?$DefaultVectorOptions@PEAUIPackageInfo@DataModel@SystemSettings@@@5678@@Internal@Collections@Foundation@Windows@@UEAAJXZ @ 0x1802660F0 (-RemoveAtEnd@-$Vector@PEAUIPackageInfo@DataModel@SystemSettings@@U-$DefaultEqualityPredicate@PEA.c)
+ * Callees:
+ *     ?Write@SerializingLockPolicy@XWinRT@@SA?AV?$LockHolder@VComLock@XWinRT@@UAcquireWrite@detail@2@@detail@2@AEAVComLock@2@PEAJ@Z @ 0x18006D5A8 (-Write@SerializingLockPolicy@XWinRT@@SA-AV-$LockHolder@VComLock@XWinRT@@UAcquireWrite@detail@2@@.c)
+ *     ??0?$ReentrancyGuard@$0A@@detail@XWinRT@@QEAA@ZZ @ 0x1800BF624 (--0-$ReentrancyGuard@$0A@@detail@XWinRT@@QEAA@ZZ.c)
+ *     ??$Destroy@UIInspectable@@@InterfaceLifetimeTraits@XWinRT@@SAXPEAPEAUIInspectable@@@Z @ 0x1800C02F0 (--$Destroy@UIInspectable@@@InterfaceLifetimeTraits@XWinRT@@SAXPEAPEAUIInspectable@@@Z.c)
+ *     ?RaiseEvent@?$VectorOptions@PEAUIAppInfo@DataModel@SystemSettings@@$0A@$0A@$0A@@Internal@Collections@Foundation@Windows@@SAJZZ @ 0x180265E1C (-RaiseEvent@-$VectorOptions@PEAUIAppInfo@DataModel@SystemSettings@@$0A@$0A@$0A@@Internal@Collect.c)
+ *     ?ResizeStorage@?$Vector@PEAUIAppInfo@DataModel@SystemSettings@@U?$DefaultEqualityPredicate@PEAUIAppInfo@DataModel@SystemSettings@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUIAppInfo@DataModel@SystemSettings@@@5678@U?$DefaultVectorOptions@PEAUIAppInfo@DataModel@SystemSettings@@@5678@@Internal@Collections@Foundation@Windows@@AEAAJI@Z @ 0x1802663CC (-ResizeStorage@-$Vector@PEAUIAppInfo@DataModel@SystemSettings@@U-$DefaultEqualityPredicate@PEAUI.c)
+ */
+
+__int64 __fastcall Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::IAppInfo *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::IAppInfo *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::IAppInfo *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<SystemSettings::DataModel::IAppInfo *>>::RemoveAtInternal(
+        __int64 a1,
+        unsigned int a2,
+        char a3)
+{
+  int v6; // esi
+  __int64 v7; // rbx
+  int v8; // ecx
+  unsigned int v9; // r8d
+  __int64 v10; // rdx
+  _QWORD v12[5]; // [rsp+30h] [rbp-28h] BYREF
+  int v13; // [rsp+60h] [rbp+8h] BYREF
+  __int64 v14; // [rsp+78h] [rbp+20h] BYREF
+
+  v13 = 0;
+  v14 = 0LL;
+  XWinRT::SerializingLockPolicy::Write((__int64)v12, a1 + 72, &v13);
+  v6 = v13;
+  if ( v13 >= 0 )
+  {
+    if ( a3 )
+      a2 = *(_DWORD *)(a1 + 40) - 1;
+    if ( a2 >= *(_DWORD *)(a1 + 40) )
+    {
+      v6 = -2147483637;
+      RoOriginateError(2147483659LL, 0LL);
+    }
+    if ( v6 >= 0 )
+    {
+      XWinRT::detail::ReentrancyGuard<0>::ReentrancyGuard<0>((__int64)&v13);
+      v6 = 0;
+      v7 = *(_QWORD *)(*(_QWORD *)(a1 + 56) + 8LL * a2);
+      XWinRT::InterfaceLifetimeTraits::Destroy<IInspectable>(&v14);
+      v8 = *(_DWORD *)(a1 + 40);
+      v14 = v7;
+      if ( a2 < v8 - 1
+        && memmove_s(
+             (void *const)(*(_QWORD *)(a1 + 56) + 8LL * a2),
+             8LL * (v8 - a2 - 1),
+             (const void *const)(*(_QWORD *)(a1 + 56) + 8LL * (a2 + 1)),
+             8LL * (v8 - a2 - 1)) )
+      {
+        v6 = -2147418113;
+        RoOriginateError(2147549183LL, 0LL);
+      }
+      else
+      {
+        v9 = *(_DWORD *)(a1 + 44);
+        ++*(_DWORD *)(a1 + 88);
+        if ( --*(_DWORD *)(a1 + 40) < v9 / 3 )
+        {
+          v10 = v9 - v9 / 3;
+          if ( v9 - 1 < (unsigned int)v10 )
+            v10 = v9 - 1;
+          v6 = Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::IAppInfo *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::IAppInfo *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::IAppInfo *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<SystemSettings::DataModel::IAppInfo *>>::ResizeStorage(
+                 a1,
+                 v10);
+        }
+      }
+    }
+  }
+  if ( v12[0] )
+  {
+    if ( *(_DWORD *)v12[0] == 1 )
+      *(_DWORD *)(v12[0] + 8LL) += 0x10000000;
+    else
+      ReleaseSRWLockExclusive((PSRWLOCK)(v12[0] + 8LL));
+  }
+  XWinRT::InterfaceLifetimeTraits::Destroy<IInspectable>(&v14);
+  if ( v6 >= 0 )
+    return (unsigned int)Windows::Foundation::Collections::Internal::VectorOptions<SystemSettings::DataModel::IAppInfo *,0,0,0>::RaiseEvent();
+  return (unsigned int)v6;
+}

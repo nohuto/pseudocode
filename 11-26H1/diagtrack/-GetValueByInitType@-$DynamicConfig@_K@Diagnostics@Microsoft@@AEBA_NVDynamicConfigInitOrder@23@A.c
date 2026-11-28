@@ -1,0 +1,49 @@
+/*
+ * XREFs of ?GetValueByInitType@?$DynamicConfig@_K@Diagnostics@Microsoft@@AEBA_NVDynamicConfigInitOrder@23@AEA_K@Z @ 0x180177414
+ * Callers:
+ *     ?Get@?$DynamicConfig@_K@Diagnostics@Microsoft@@QEBA_KXZ @ 0x180177378 (-Get@-$DynamicConfig@_K@Diagnostics@Microsoft@@QEBA_KXZ.c)
+ * Callees:
+ *     ?UpdateOneSettingsValue@?$DynamicConfig@_K@Diagnostics@Microsoft@@AEBA_NXZ @ 0x1801AC7E0 (-UpdateOneSettingsValue@-$DynamicConfig@_K@Diagnostics@Microsoft@@AEBA_NXZ.c)
+ *     ?_FailFast_Unexpected@in1diag3@details@wil@@YAXPEAXIPEBD@Z @ 0x1801D636C (-_FailFast_Unexpected@in1diag3@details@wil@@YAXPEAXIPEBD@Z.c)
+ *     ?UpdateRegistryValue@?$DynamicConfig@_K@Diagnostics@Microsoft@@AEBA_NXZ @ 0x18025ED1C (-UpdateRegistryValue@-$DynamicConfig@_K@Diagnostics@Microsoft@@AEBA_NXZ.c)
+ */
+
+char __fastcall Microsoft::Diagnostics::DynamicConfig<unsigned __int64>::GetValueByInitType(
+        __int64 a1,
+        __int16 a2,
+        _QWORD *a3,
+        const char *a4)
+{
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  if ( a2 )
+  {
+    if ( a2 == 1 )
+    {
+      if ( _InterlockedCompareExchange8((volatile signed __int8 *)(a1 + 168), 0, 1) == 1 )
+        *(_BYTE *)(a1 + 169) = Microsoft::Diagnostics::DynamicConfig<unsigned __int64>::UpdateRegistryValue(a1);
+      if ( *(_BYTE *)(a1 + 169) )
+        *a3 = *(_QWORD *)(a1 + 176);
+      return *(_BYTE *)(a1 + 169);
+    }
+    else
+    {
+      if ( a2 != 2 )
+        wil::details::in1diag3::_FailFast_Unexpected(
+          retaddr,
+          (void *)0x185,
+          (unsigned int)"onecore\\base\\telemetry\\utc\\service\\engine\\dynamicconfig.cpp",
+          a4);
+      if ( _InterlockedCompareExchange8((volatile signed __int8 *)(a1 + 225), 0, 1) == 1 )
+        *(_BYTE *)(a1 + 226) = Microsoft::Diagnostics::DynamicConfig<unsigned __int64>::UpdateOneSettingsValue(a1);
+      if ( *(_BYTE *)(a1 + 226) )
+        *a3 = *(_QWORD *)(a1 + 232);
+      return *(_BYTE *)(a1 + 226);
+    }
+  }
+  else
+  {
+    *a3 = *(_QWORD *)(a1 + 96);
+    return 1;
+  }
+}

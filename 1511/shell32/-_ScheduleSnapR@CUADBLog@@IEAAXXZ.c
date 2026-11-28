@@ -1,0 +1,51 @@
+/*
+ * XREFs of ?_ScheduleSnapR@CUADBLog@@IEAAXXZ @ 0x1804CFBF0
+ * Callers:
+ *     ?FireEvent@CUserAssist@@UEAAJPEBU_GUID@@W4tagUAEVENT@@PEBGK@Z @ 0x18008C1C0 (-FireEvent@CUserAssist@@UEAAJPEBU_GUID@@W4tagUAEVENT@@PEBGK@Z.c)
+ *     ?_CheckSessionExpired@CUADBLog@@IEAAHXZ @ 0x18008CEE4 (-_CheckSessionExpired@CUADBLog@@IEAAHXZ.c)
+ *     ?_AdvanceAssociatedLogSession@@YAXH@Z @ 0x1804CEBA0 (-_AdvanceAssociatedLogSession@@YAXH@Z.c)
+ * Callees:
+ *     ?HAllocAndZero@DirectUI@@YAPEAX_K@Z @ 0x180066A60 (-HAllocAndZero@DirectUI@@YAPEAX_K@Z.c)
+ *     TemplateEventDescriptor @ 0x18006D3A0 (TemplateEventDescriptor.c)
+ *     ?SetProgressForApp@CStateChangeRegistryPackageChangeListener@@MEAAXPEBGI@Z @ 0x1800DD4C0 (-SetProgressForApp@CStateChangeRegistryPackageChangeListener@@MEAAXPEBGI@Z.c)
+ *     __security_check_cookie @ 0x180165FE0 (__security_check_cookie.c)
+ *     ??0CSnapRTask@@IEAA@XZ @ 0x1804CECA4 (--0CSnapRTask@@IEAA@XZ.c)
+ */
+
+void __fastcall CUADBLog::_ScheduleSnapR(CUADBLog *this)
+{
+  CSnapRTask *v2; // rax
+  CSnapRTask *v3; // rsi
+  BOOL SecuritySet[2]; // [rsp+30h] [rbp-18h] BYREF
+
+  v2 = (CSnapRTask *)DirectUI::HAllocAndZero((DirectUI *)0x50);
+  if ( v2 )
+    v3 = CSnapRTask::CSnapRTask(v2);
+  else
+    v3 = 0LL;
+  if ( v3 )
+  {
+    _InterlockedIncrement((volatile signed __int32 *)this + 300);
+    *((_QWORD *)v3 + 9) = this;
+    if ( CoCreateInstance(
+           &CLSID_SharedTaskScheduler,
+           0LL,
+           1u,
+           &GUID_6ccb7be0_6807_11d0_b810_00c04fd706ec,
+           (LPVOID *)SecuritySet) >= 0 )
+    {
+      if ( (*(int (__fastcall **)(_QWORD, CSnapRTask *, GUID *, _QWORD, int))(**(_QWORD **)SecuritySet + 24LL))(
+             *(_QWORD *)SecuritySet,
+             v3,
+             &CLSID_SnapRTaskTOID,
+             0LL,
+             0x10000000) >= 0
+        && (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
+      {
+        TemplateEventDescriptor(Microsoft_Windows_Shell_CoreHandle, &Shell32_UA_SnapRValuesScheduled_Info);
+      }
+      (*(void (__fastcall **)(_QWORD))(**(_QWORD **)SecuritySet + 16LL))(*(_QWORD *)SecuritySet);
+    }
+    (*(void (__fastcall **)(CSnapRTask *))(*(_QWORD *)v3 + 16LL))(v3);
+  }
+}

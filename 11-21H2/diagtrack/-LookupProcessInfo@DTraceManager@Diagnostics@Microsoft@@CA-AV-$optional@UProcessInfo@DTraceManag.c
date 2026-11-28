@@ -1,0 +1,129 @@
+/*
+ * XREFs of ?LookupProcessInfo@DTraceManager@Diagnostics@Microsoft@@CA?AV?$optional@UProcessInfo@DTraceManager@Diagnostics@Microsoft@@@std@@K@Z @ 0x18022A16C
+ * Callers:
+ *     ?InitializeProcessMap@DTraceManager@Diagnostics@Microsoft@@AEAAXXZ @ 0x180229CA8 (-InitializeProcessMap@DTraceManager@Diagnostics@Microsoft@@AEAAXXZ.c)
+ *     ?OnProcessCreated@DTraceManager@Diagnostics@Microsoft@@UEAAXUProcessKey@@@Z @ 0x18022A4C0 (-OnProcessCreated@DTraceManager@Diagnostics@Microsoft@@UEAAXUProcessKey@@@Z.c)
+ * Callees:
+ *     _tlgKeywordOn @ 0x180001480 (_tlgKeywordOn.c)
+ *     ??$Write@U?$_tlgWrapperByVal@$03@@U?$_tlgWrapSz@_W@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$03@@AEBU?$_tlgWrapSz@_W@@@Z @ 0x180001A4C (--$Write@U-$_tlgWrapperByVal@$03@@U-$_tlgWrapSz@_W@@@-$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_.c)
+ *     ??$Write@U?$_tlgWrapperByVal@$03@@U1@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$03@@3@Z @ 0x180004AE4 (--$Write@U-$_tlgWrapperByVal@$03@@U1@@-$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUI.c)
+ *     ??1EscalationProperties@ScenarioDef@Diagnostics@Microsoft@@QEAA@XZ @ 0x1800406E0 (--1EscalationProperties@ScenarioDef@Diagnostics@Microsoft@@QEAA@XZ.c)
+ *     ?assign@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEAAAEAV12@QEB_W@Z @ 0x18005F610 (-assign@-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@QEAAAEAV12@QEB_W@Z.c)
+ *     ??1?$unique_storage@U?$handle_invalid_resource_policy@P6AHPEAX@Z$1?CloseHandle@@YAH0@Z@details@wil@@@details@wil@@IEAA@XZ @ 0x18006E5A8 (--1-$unique_storage@U-$handle_invalid_resource_policy@P6AHPEAX@Z$1-CloseHandle@@YAH0@Z@details@w.c)
+ *     __security_check_cookie @ 0x180178F30 (__security_check_cookie.c)
+ *     ?Log_GetLastError@in1diag3@details@wil@@YAKPEAXIPEBD@Z @ 0x1801949FC (-Log_GetLastError@in1diag3@details@wil@@YAKPEAXIPEBD@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=2 #try_helpers=1
+_OWORD *__fastcall Microsoft::Diagnostics::DTraceManager::LookupProcessInfo(_OWORD *a1, DWORD a2)
+{
+  HANDLE v4; // rax
+  signed int LastError; // eax
+  __int64 v6; // r8
+  __int64 v7; // r9
+  const char *v9; // r9
+  signed int v10; // eax
+  __int64 v11; // r8
+  __int64 v12; // r9
+  LPWSTR FileNameW; // rdx
+  unsigned __int64 v14; // rdx
+  __int64 v15; // rcx
+  __int64 v16; // r8
+  __int64 v17; // r9
+  const WCHAR *v18; // rax
+  DWORD v19; // [rsp+30h] [rbp-478h] BYREF
+  const WCHAR *v20; // [rsp+38h] [rbp-470h] BYREF
+  void *v21[2]; // [rsp+40h] [rbp-468h] BYREF
+  __int128 v22; // [rsp+50h] [rbp-458h] BYREF
+  __m128i si128; // [rsp+60h] [rbp-448h]
+  DWORD v24; // [rsp+70h] [rbp-438h]
+  WCHAR ImageFileName[520]; // [rsp+80h] [rbp-428h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+4A8h] [rbp+0h]
+
+  v21[1] = a1;
+  if ( (a2 & 0xFFFFFFFB) != 0 )
+  {
+    v4 = OpenProcess(0x1000u, 0, a2);
+    v21[0] = v4;
+    if ( (((unsigned __int64)v4 + 1) & 0xFFFFFFFFFFFFFFFEuLL) == 0 )
+    {
+      if ( (unsigned int)dword_1803FB270 > 5 && tlgKeywordOn((__int64)&dword_1803FB270, 8LL) )
+      {
+        LastError = GetLastError();
+        if ( LastError > 0 )
+          LastError = (unsigned __int16)LastError | 0x80070000;
+        LODWORD(v20) = LastError;
+        v19 = a2;
+        _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
+          (__int64)&dword_1803FB270,
+          byte_1803A636B,
+          v6,
+          v7,
+          (__int64)&v19,
+          (__int64)&v20);
+      }
+LABEL_8:
+      *((_BYTE *)a1 + 40) = 0;
+      wil::details::unique_storage<wil::details::handle_invalid_resource_policy<int (*)(void *),&int CloseHandle(void *)>>::~unique_storage<wil::details::handle_invalid_resource_policy<int (*)(void *),&int CloseHandle(void *)>>(v21);
+      return a1;
+    }
+    if ( !K32GetProcessImageFileNameW(v4, ImageFileName, 0x208u) )
+    {
+      wil::details::in1diag3::Log_GetLastError(
+        retaddr,
+        (void *)0x1AF,
+        (int)"onecore\\base\\telemetry\\utc\\service\\scenarios\\base\\dtracemanager.cpp",
+        v9);
+      if ( (unsigned int)dword_1803FB270 > 5 && tlgKeywordOn((__int64)&dword_1803FB270, 8LL) )
+      {
+        v10 = GetLastError();
+        if ( v10 > 0 )
+          v10 = (unsigned __int16)v10 | 0x80070000;
+        v19 = v10;
+        LODWORD(v20) = a2;
+        _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
+          (__int64)&dword_1803FB270,
+          byte_1803A6403,
+          v11,
+          v12,
+          (__int64)&v20,
+          (__int64)&v19);
+      }
+      goto LABEL_8;
+    }
+    si128 = _mm_load_si128((const __m128i *)&_xmm);
+    LOWORD(v22) = 0;
+    v24 = a2;
+    FileNameW = PathFindFileNameW(ImageFileName);
+    std::wstring::assign((void **)&v22, FileNameW);
+    if ( (unsigned int)dword_1803FB270 > 5 && tlgKeywordOn((__int64)&dword_1803FB270, 8LL) )
+    {
+      v18 = (const WCHAR *)&v22;
+      if ( si128.m128i_i64[1] >= v14 )
+        v18 = (const WCHAR *)v22;
+      v20 = v18;
+      v19 = a2;
+      _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapSz<wchar_t>>(
+        v15,
+        (int)&unk_1803A631A,
+        v16,
+        v17,
+        (__int64)&v19,
+        &v20);
+    }
+    *a1 = v22;
+    a1[1] = si128;
+    si128 = _mm_load_si128((const __m128i *)&_xmm);
+    LOWORD(v22) = 0;
+    *((_DWORD *)a1 + 8) = v24;
+    *((_BYTE *)a1 + 40) = 1;
+    Microsoft::Diagnostics::ScenarioDef::EscalationProperties::~EscalationProperties((Microsoft::Diagnostics::ScenarioDef::EscalationProperties *)&v22);
+    wil::details::unique_storage<wil::details::handle_invalid_resource_policy<int (*)(void *),&int CloseHandle(void *)>>::~unique_storage<wil::details::handle_invalid_resource_policy<int (*)(void *),&int CloseHandle(void *)>>(v21);
+    return a1;
+  }
+  else
+  {
+    *((_BYTE *)a1 + 40) = 0;
+    return a1;
+  }
+}

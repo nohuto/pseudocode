@@ -1,0 +1,14 @@
+/*
+ * XREFs of _StateRepoNewMenuCache::GetInfoForShellNewEntry_::_1_::dtor$0 @ 0x1805CC91A
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+NewMenuEntry *__fastcall StateRepoNewMenuCache::GetInfoForShellNewEntry_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  return wistd::unique_ptr<NewMenuEntry,wistd::default_delete<NewMenuEntry>>::~unique_ptr<NewMenuEntry,wistd::default_delete<NewMenuEntry>>(
+           (NewMenuEntry **)(a2 + 72),
+           a2);
+}

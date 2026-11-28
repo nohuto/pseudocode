@@ -1,0 +1,53 @@
+/*
+ * XREFs of sub_1800E8CF4 @ 0x1800E8CF4
+ * Callers:
+ *     sub_1800E8C50 @ 0x1800E8C50 (sub_1800E8C50.c)
+ *     sub_1800E8CC0 @ 0x1800E8CC0 (sub_1800E8CC0.c)
+ *     sub_1800F3A10 @ 0x1800F3A10 (sub_1800F3A10.c)
+ *     sub_1800F3F60 @ 0x1800F3F60 (sub_1800F3F60.c)
+ *     sub_1800F400C @ 0x1800F400C (sub_1800F400C.c)
+ *     sub_180100274 @ 0x180100274 (sub_180100274.c)
+ *     sub_180107150 @ 0x180107150 (sub_180107150.c)
+ *     sub_1801071C0 @ 0x1801071C0 (sub_1801071C0.c)
+ *     sub_180107230 @ 0x180107230 (sub_180107230.c)
+ *     sub_180109A10 @ 0x180109A10 (sub_180109A10.c)
+ *     sub_18010D3A0 @ 0x18010D3A0 (sub_18010D3A0.c)
+ *     sub_18010DA40 @ 0x18010DA40 (sub_18010DA40.c)
+ *     sub_18010DF60 @ 0x18010DF60 (sub_18010DF60.c)
+ *     sub_18010DFA0 @ 0x18010DFA0 (sub_18010DFA0.c)
+ *     sub_18013E108 @ 0x18013E108 (sub_18013E108.c)
+ *     sub_1801C3480 @ 0x1801C3480 (sub_1801C3480.c)
+ *     sub_1801C34F0 @ 0x1801C34F0 (sub_1801C34F0.c)
+ *     sub_1801C3560 @ 0x1801C3560 (sub_1801C3560.c)
+ *     sub_1801C35A0 @ 0x1801C35A0 (sub_1801C35A0.c)
+ *     sub_1801C35E0 @ 0x1801C35E0 (sub_1801C35E0.c)
+ *     sub_180328CD0 @ 0x180328CD0 (sub_180328CD0.c)
+ *     sub_180328D5C @ 0x180328D5C (sub_180328D5C.c)
+ *     sub_180328E70 @ 0x180328E70 (sub_180328E70.c)
+ *     sub_1804094A4 @ 0x1804094A4 (sub_1804094A4.c)
+ *     sub_1804095C0 @ 0x1804095C0 (sub_1804095C0.c)
+ *     sub_18040B1F0 @ 0x18040B1F0 (sub_18040B1F0.c)
+ *     sub_18040ED44 @ 0x18040ED44 (sub_18040ED44.c)
+ *     sub_18040EF50 @ 0x18040EF50 (sub_18040EF50.c)
+ *     sub_180410DC0 @ 0x180410DC0 (sub_180410DC0.c)
+ *     sub_180413A58 @ 0x180413A58 (sub_180413A58.c)
+ *     sub_180415C40 @ 0x180415C40 (sub_180415C40.c)
+ *     sub_180416054 @ 0x180416054 (sub_180416054.c)
+ *     sub_18041D78C @ 0x18041D78C (sub_18041D78C.c)
+ *     sub_18041E984 @ 0x18041E984 (sub_18041E984.c)
+ *     sub_180421F74 @ 0x180421F74 (sub_180421F74.c)
+ *     sub_180422AE4 @ 0x180422AE4 (sub_180422AE4.c)
+ *     sub_180423F90 @ 0x180423F90 (sub_180423F90.c)
+ *     sub_18055E9A0 @ 0x18055E9A0 (sub_18055E9A0.c)
+ *     sub_18057C9A4 @ 0x18057C9A4 (sub_18057C9A4.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall sub_1800E8CF4(DirectUI::Element *a1)
+{
+  *(_QWORD *)a1 = &off_180593350;
+  *((_QWORD *)a1 + 25) = off_180593338;
+  *((_QWORD *)a1 + 26) = off_180593310;
+  DirectUI::Element::~Element(a1);
+}

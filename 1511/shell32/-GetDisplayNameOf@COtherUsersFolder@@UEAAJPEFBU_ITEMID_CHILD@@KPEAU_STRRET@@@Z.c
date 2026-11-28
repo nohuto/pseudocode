@@ -1,0 +1,41 @@
+/*
+ * XREFs of ?GetDisplayNameOf@COtherUsersFolder@@UEAAJPEFBU_ITEMID_CHILD@@KPEAU_STRRET@@@Z @ 0x1802D60F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?SetProgressForApp@CStateChangeRegistryPackageChangeListener@@MEAAXPEBGI@Z @ 0x1800DD4C0 (-SetProgressForApp@CStateChangeRegistryPackageChangeListener@@MEAAXPEBGI@Z.c)
+ *     ?_IsValid@?$CItemIDFactory@UITEMID@@$0BJHHABCG@@@CAPEFBUCHILDITEMID@1@PEFBU_ITEMIDLIST_RELATIVE@@@Z @ 0x1802D8438 (-_IsValid@-$CItemIDFactory@UITEMID@@$0BJHHABCG@@@CAPEFBUCHILDITEMID@1@PEFBU_ITEMIDLIST_RELATIVE@.c)
+ *     ?s_GetAbsoluteFriendlyName@COtherUsersFolder@@CAJPEAV1@PEFBU_ITEMID_CHILD@@PEAPEAG@Z @ 0x1802D87B0 (-s_GetAbsoluteFriendlyName@COtherUsersFolder@@CAJPEAV1@PEFBU_ITEMID_CHILD@@PEAPEAG@Z.c)
+ *     ?s_GetAbsoluteParsingName@COtherUsersFolder@@CAJPEAV1@PEFBU_ITEMID_CHILD@@PEAPEAG@Z @ 0x1802D87D0 (-s_GetAbsoluteParsingName@COtherUsersFolder@@CAJPEAV1@PEFBU_ITEMID_CHILD@@PEAPEAG@Z.c)
+ *     ?s_GetDisplayName@COtherUsersFolder@@CAJPEAV1@PEFBU_ITEMID_CHILD@@PEAPEAG@Z @ 0x1802D87F0 (-s_GetDisplayName@COtherUsersFolder@@CAJPEAV1@PEFBU_ITEMID_CHILD@@PEAPEAG@Z.c)
+ *     ?s_GetParsingName@COtherUsersFolder@@CAJPEAV1@PEFBU_ITEMID_CHILD@@PEAPEAG@Z @ 0x1802D8810 (-s_GetParsingName@COtherUsersFolder@@CAJPEAV1@PEFBU_ITEMID_CHILD@@PEAPEAG@Z.c)
+ */
+
+int __fastcall COtherUsersFolder::GetDisplayNameOf(
+        COtherUsersFolder *this,
+        const struct _ITEMID_CHILD *a2,
+        __int64 a3,
+        struct _STRRET *a4)
+{
+  __int64 IsValid; // rax
+  __int16 v8; // r8
+  int result; // eax
+  __int64 v10; // rcx
+
+  IsValid = CItemIDFactory<ITEMID,427229478>::_IsValid(a2);
+  if ( IsValid )
+    IsValid += 14LL;
+  if ( !IsValid )
+    return -2147024809;
+  v10 = (v8 & 1) != 0;
+  if ( v8 < 0 )
+    v10 = (unsigned int)v10 | 4;
+  if ( (v8 & 0x4000) != 0 )
+    v10 = (unsigned int)v10 | 2;
+  if ( (v8 & 0x1000) != 0 )
+    v10 = (unsigned int)v10 | 8;
+  result = funcs_1802D6187[byte_180685330[v10]]((COtherUsersFolder *)((char *)this - 24), a2, &a4->pOleStr);
+  if ( result >= 0 )
+    a4->uType = 0;
+  return result;
+}

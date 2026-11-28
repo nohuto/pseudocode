@@ -1,9 +1,9 @@
 /*
- * XREFs of McGenControlCallbackV2 @ 0x1C000B300
+ * XREFs of McGenControlCallbackV2 @ 0x1C000B370
  * Callers:
  *     <none>
  * Callees:
- *     memset @ 0x1C000BA40 (memset.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
  */
 
 void __stdcall McGenControlCallbackV2(

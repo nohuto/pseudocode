@@ -1,0 +1,14 @@
+/*
+ * XREFs of _Windows::Data::Input::RadialControllerSettings::Schema::GetMetadata_::_1_::dtor$14 @ 0x180044164
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Windows::Data::Input::RadialControllerSettings::Schema::GetMetadata_::_1_::dtor_14(
+        __int64 a1,
+        __int64 a2)
+{
+  std::string::~string(*(_QWORD *)(a2 + 32));
+}

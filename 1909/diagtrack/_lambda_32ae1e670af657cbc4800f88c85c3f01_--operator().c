@@ -1,0 +1,33 @@
+/*
+ * XREFs of _lambda_32ae1e670af657cbc4800f88c85c3f01_::operator() @ 0x1801502D0
+ * Callers:
+ *     ?GetRequiredEscalationPermissions@ScenarioDef@Diagnostics@Microsoft@@UEBAKXZ @ 0x1801515D0 (-GetRequiredEscalationPermissions@ScenarioDef@Diagnostics@Microsoft@@UEBAKXZ.c)
+ * Callees:
+ *     <none>
+ */
+
+unsigned __int64 __fastcall lambda_32ae1e670af657cbc4800f88c85c3f01_::operator()(_BYTE **a1, __int64 a2)
+{
+  _BYTE *v2; // r9
+  _WORD *v3; // rcx
+  _WORD *v4; // r8
+  unsigned __int64 result; // rax
+  __int64 v6; // rdx
+
+  v2 = *a1;
+  if ( **a1 )
+  {
+    v3 = *(_WORD **)a2;
+    v4 = *(_WORD **)(a2 + 8);
+    while ( v3 != v4 )
+    {
+      if ( *v3 > 0x24u || (result = (unsigned __int16)*v3, v6 = 0x1100001000LL, !_bittest64(&v6, result)) )
+      {
+        *v2 = 0;
+        return result;
+      }
+      v3 += 8;
+    }
+  }
+  return result;
+}

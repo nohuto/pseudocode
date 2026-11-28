@@ -1,0 +1,15 @@
+[EXCEPTION] DllMain @ 0x1800A509C: Hex-Rays returned no pseudocode for 0x1800A509C
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x1800A509C'), <traceback object at 0x000001F71566E240>)
+
+[EXCEPTION] ?OnViewCloaking@CBaseTrayFlyoutExperienceManager@@UEAAJPEAVCSingleViewShellExperience@@@Z @ 0x18024D6B0: Hex-Rays returned no pseudocode for 0x18024D6B0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x18024D6B0'), <traceback object at 0x000001F715655B40>)
+
+[EXCEPTION] ?OnViewCloaking@CharmsBarStyleFlyoutExperienceManager@@UEAAJPEAVCSingleViewShellExperience@@@Z @ 0x18024D770: Hex-Rays returned no pseudocode for 0x18024D770
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x18024D770'), <traceback object at 0x000001F7155F6440>)
+
+[EXCEPTION] ?OnViewUncloaking@CBaseTrayFlyoutExperienceManager@@UEAAJPEAVCSingleViewShellExperience@@@Z @ 0x18024DCD0: Hex-Rays returned no pseudocode for 0x18024DCD0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x18024DCD0'), <traceback object at 0x000001F715645B00>)
+
+[EXCEPTION] ?OnViewUncloaking@CharmsBarStyleFlyoutExperienceManager@@UEAAJPEAVCSingleViewShellExperience@@@Z @ 0x18024DD90: Hex-Rays returned no pseudocode for 0x18024DD90
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x18024DD90'), <traceback object at 0x000001F7155F6440>)
+

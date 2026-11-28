@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CTranscodedImage::CreateHDRSourceImage_::_1_::dtor$1 @ 0x180151D52
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CTranscodedImage::CreateHDRSourceImage_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  return ATL::CComPtr<IWICBitmap>::~CComPtr<IWICBitmap>((__int64 *)(a2 + 72));
+}

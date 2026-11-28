@@ -1,0 +1,113 @@
+/*
+ * XREFs of ?_GetPropertyStoreForItem@CLayoutFolder@@AEAAJHPEBGPEAPEAUIPropertyStore@@@Z @ 0x18033F854
+ * Callers:
+ *     ?_CreateItem@CLayoutFolder@@AEAAJHPEBGPEAPEAU_ITEMID_CHILD@@@Z @ 0x18033EC74 (-_CreateItem@CLayoutFolder@@AEAAJHPEBGPEAPEAU_ITEMID_CHILD@@@Z.c)
+ * Callees:
+ *     ?HAllocAndZero@DirectUI@@YAPEAX_K@Z @ 0x180051CB0 (-HAllocAndZero@DirectUI@@YAPEAX_K@Z.c)
+ *     DPA_GetPtr @ 0x180073010 (DPA_GetPtr.c)
+ *     ??0CLayoutFolder@@QEAA@XZ @ 0x1800926AC (--0CLayoutFolder@@QEAA@XZ.c)
+ *     __security_check_cookie @ 0x1801A33D0 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1801B2170 (_guard_dispatch_icall_nop.c)
+ *     ?Release@CLayoutFolder@@UEAAKXZ @ 0x18033E230 (-Release@CLayoutFolder@@UEAAKXZ.c)
+ *     ?SHGetPropertyStoreFromPropertyParsingName@@YAJPEBGAEBU_GUID@@PEAPEAX@Z @ 0x18033E2A8 (-SHGetPropertyStoreFromPropertyParsingName@@YAJPEBGAEBU_GUID@@PEAPEAX@Z.c)
+ *     ?_EnsureOwnProperties@CLayoutFolder@@AEAAJXZ @ 0x18033F074 (-_EnsureOwnProperties@CLayoutFolder@@AEAAJXZ.c)
+ *     ?_InitializeFromFolderAndDOM@CLayoutFolder@@AEAAJPEAV1@PEAUIXMLDOMElement@@@Z @ 0x18033FB50 (-_InitializeFromFolderAndDOM@CLayoutFolder@@AEAAJPEAV1@PEAUIXMLDOMElement@@@Z.c)
+ */
+
+__int64 __fastcall CLayoutFolder::_GetPropertyStoreForItem(
+        HDPA *this,
+        int a2,
+        unsigned __int16 *a3,
+        struct IPropertyStore **a4)
+{
+  INT_PTR v4; // r14
+  int v7; // eax
+  int v8; // ebx
+  CLayoutFolder *v9; // rax
+  CLayoutFolder *v10; // rdi
+  struct IXMLDOMElement **Ptr; // rax
+  __int16 v13; // [rsp+20h] [rbp-38h] BYREF
+  char *v14; // [rsp+28h] [rbp-30h]
+  void *ppv; // [rsp+38h] [rbp-20h] BYREF
+
+  v4 = a2;
+  if ( a3 )
+    v7 = SHGetPropertyStoreFromPropertyParsingName(a3, &GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99, &ppv);
+  else
+    v7 = PSCreateMemoryPropertyStore(&GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99, &ppv);
+  v8 = v7;
+  if ( v7 >= 0 )
+  {
+    if ( (int)v4 < 0 )
+    {
+      v14 = (char *)this + 1250;
+      v13 = 31;
+      (*(void (__fastcall **)(void *, const PROPERTYKEY *, __int16 *))(*(_QWORD *)ppv + 48LL))(
+        ppv,
+        &PKEY_ItemNameDisplay,
+        &v13);
+      v14 = (char *)this + 1770;
+      v13 = 31;
+      (*(void (__fastcall **)(void *, const PROPERTYKEY *, __int16 *))(*(_QWORD *)ppv + 48LL))(
+        ppv,
+        &PKEY_InternalName,
+        &v13);
+      v14 = (char *)this + 2290;
+      v13 = 31;
+      (*(void (__fastcall **)(void *, const struct _tagpropertykey *, __int16 *))(*(_QWORD *)ppv + 48LL))(
+        ppv,
+        &PKEY_IconPath,
+        &v13);
+    }
+    else
+    {
+      v9 = (CLayoutFolder *)DirectUI::HAllocAndZero((DirectUI *)0xB38);
+      if ( v9 )
+        v10 = CLayoutFolder::CLayoutFolder(v9);
+      else
+        v10 = 0LL;
+      if ( !v10 )
+      {
+        v8 = -2147024882;
+LABEL_18:
+        (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);
+        return (unsigned int)v8;
+      }
+      Ptr = (struct IXMLDOMElement **)g_pfn_DPA_GetPtr(this[12], v4);
+      v8 = CLayoutFolder::_InitializeFromFolderAndDOM(v10, (struct CLayoutFolder *)this, *Ptr);
+      if ( v8 >= 0 )
+      {
+        v8 = CLayoutFolder::_EnsureOwnProperties(v10);
+        if ( v8 >= 0 )
+        {
+          v14 = (char *)v10 + 1250;
+          v13 = 31;
+          (*(void (__fastcall **)(void *, const PROPERTYKEY *, __int16 *))(*(_QWORD *)ppv + 48LL))(
+            ppv,
+            &PKEY_ItemNameDisplay,
+            &v13);
+          v14 = (char *)v10 + 1770;
+          v13 = 31;
+          (*(void (__fastcall **)(void *, const PROPERTYKEY *, __int16 *))(*(_QWORD *)ppv + 48LL))(
+            ppv,
+            &PKEY_InternalName,
+            &v13);
+          v14 = (char *)v10 + 2290;
+          v13 = 31;
+          (*(void (__fastcall **)(void *, const struct _tagpropertykey *, __int16 *))(*(_QWORD *)ppv + 48LL))(
+            ppv,
+            &PKEY_IconPath,
+            &v13);
+        }
+      }
+      CLayoutFolder::Release(v10);
+    }
+    if ( v8 >= 0 )
+      v8 = (**(__int64 (__fastcall ***)(void *, GUID *, struct IPropertyStore **))ppv)(
+             ppv,
+             &GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99,
+             a4);
+    goto LABEL_18;
+  }
+  return (unsigned int)v8;
+}

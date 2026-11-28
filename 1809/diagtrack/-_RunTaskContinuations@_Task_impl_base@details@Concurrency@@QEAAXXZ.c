@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?_RunTaskContinuations@_Task_impl_base@details@Concurrency@@QEAAXXZ @ 0x1800F6C20
+ * Callers:
+ *     std::_Func_impl_no_alloc__lambda_937d380654d1efba8ca057f4b37016c7__void_::_Do_call @ 0x1800F6600 (std--_Func_impl_no_alloc__lambda_937d380654d1efba8ca057f4b37016c7__void_--_Do_call.c)
+ *     ?_FinalizeAndRunContinuations@?$_Task_impl@V?$shared_ptr@UHttpResponse@Diagnostics@Microsoft@@@std@@@details@Concurrency@@QEAAXV?$shared_ptr@UHttpResponse@Diagnostics@Microsoft@@@std@@@Z @ 0x1800F66B8 (-_FinalizeAndRunContinuations@-$_Task_impl@V-$shared_ptr@UHttpResponse@Diagnostics@Microsoft@@@s.c)
+ * Callees:
+ *     ?_RunContinuation@_Task_impl_base@details@Concurrency@@QEAAXPEAU_ContinuationTaskHandleBase@23@@Z @ 0x1800F6A94 (-_RunContinuation@_Task_impl_base@details@Concurrency@@QEAAXPEAU_ContinuationTaskHandleBase@23@@.c)
+ */
+
+void __fastcall Concurrency::details::_Task_impl_base::_RunTaskContinuations(
+        Concurrency::details::_Task_impl_base *this)
+{
+  __int64 v1; // rdx
+  __int64 v3; // rbx
+
+  v1 = *((_QWORD *)this + 14);
+  *((_QWORD *)this + 14) = 0LL;
+  if ( v1 )
+  {
+    do
+    {
+      v3 = *(_QWORD *)(v1 + 8);
+      Concurrency::details::_Task_impl_base::_RunContinuation(
+        this,
+        (struct Concurrency::details::_ContinuationTaskHandleBase *)v1);
+      v1 = v3;
+    }
+    while ( v3 );
+  }
+}

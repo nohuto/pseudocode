@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?OnItemsAdded@CObservableItemCollectionSink@@UEAAJIIIW4tagCHANGE_INDEX_TYPE@@@Z @ 0x1803D0FA0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     TemplateEventDescriptor @ 0x18006D3A0 (TemplateEventDescriptor.c)
+ *     ??1CollectionChangeArgs@@QEAA@XZ @ 0x180165774 (--1CollectionChangeArgs@@QEAA@XZ.c)
+ *     ?_AppendChange@CObservableItemCollectionSink@@AEAAXAEBUCollectionChangeArgs@@@Z @ 0x1803D2D58 (-_AppendChange@CObservableItemCollectionSink@@AEAAXAEBUCollectionChangeArgs@@@Z.c)
+ *     ?_OnLiveItemCountChanged@CObservableItemCollectionSink@@AEAAXXZ @ 0x1803D50B4 (-_OnLiveItemCountChanged@CObservableItemCollectionSink@@AEAAXXZ.c)
+ *     WPP_SF_qdddd @ 0x1803D6A34 (WPP_SF_qdddd.c)
+ */
+
+__int64 __fastcall CObservableItemCollectionSink::OnItemsAdded(unsigned __int8 *a1, int a2, __int64 a3, int a4)
+{
+  int v5; // esi
+  _DWORD v9[4]; // [rsp+40h] [rbp-28h] BYREF
+  __int128 v10; // [rsp+50h] [rbp-18h]
+
+  v5 = a3;
+  if ( (_UNKNOWN *)WPP_GLOBAL_Control != &WPP_GLOBAL_Control && (*(_BYTE *)(WPP_GLOBAL_Control + 28LL) & 0x40) != 0 )
+    WPP_SF_qdddd(*(_QWORD *)(WPP_GLOBAL_Control + 16LL), 14LL, a3, a1, a2, a3, a4, a1[101]);
+  CObservableItemCollectionSink::_OnLiveItemCountChanged((CObservableItemCollectionSink *)a1);
+  if ( a1[101] )
+  {
+    if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
+      TemplateEventDescriptor(Microsoft_Windows_Shell_CoreHandle, &Shell32_ObservableCollection_OnItemsAdded);
+    v9[0] = a2;
+    v9[1] = 2;
+    v9[2] = v5;
+    v10 = 0LL;
+    v9[3] = a4;
+    CObservableItemCollectionSink::_AppendChange(
+      (CObservableItemCollectionSink *)a1,
+      (const struct CollectionChangeArgs *)v9);
+    CollectionChangeArgs::~CollectionChangeArgs((CollectionChangeArgs *)v9);
+  }
+  return 0LL;
+}

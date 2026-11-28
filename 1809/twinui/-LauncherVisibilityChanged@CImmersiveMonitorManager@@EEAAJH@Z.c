@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?LauncherVisibilityChanged@CImmersiveMonitorManager@@EEAAJH@Z @ 0x18000DC80
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_HandleDeferredDesktopRotation@CImmersiveMonitorManager@@AEAAX_N@Z @ 0x18004C380 (-_HandleDeferredDesktopRotation@CImmersiveMonitorManager@@AEAAX_N@Z.c)
+ */
+
+__int64 __fastcall CImmersiveMonitorManager::LauncherVisibilityChanged(CImmersiveMonitorManager *this, int a2)
+{
+  AcquireSRWLockExclusive(&SRWLock);
+  *((_BYTE *)this + 268) = a2 != 0;
+  CImmersiveMonitorManager::_HandleDeferredDesktopRotation((CImmersiveMonitorManager *)((char *)this - 136), 0);
+  ReleaseSRWLockExclusive(&SRWLock);
+  return 0LL;
+}

@@ -1,0 +1,51 @@
+/*
+ * XREFs of ??$SafeRelease@UIShellItemArray@@@@YAXPEAPEAUIShellItemArray@@@Z @ 0x18013E0C0
+ * Callers:
+ *     _anonymous_namespace_::s_ExecuteUriScheme @ 0x18013C0F4 (_anonymous_namespace_--s_ExecuteUriScheme.c)
+ *     ?_SetPopupCommandsHelper@CActivationErrorPopup@@AEAAJPEAUIPopupWindow@@@Z @ 0x180145FD8 (-_SetPopupCommandsHelper@CActivationErrorPopup@@AEAAJPEAUIPopupWindow@@@Z.c)
+ *     ?_SetPopupCommands@CAppCrusherPopup@@AEAAJPEAUIPopupWindow@@@Z @ 0x18014BBE0 (-_SetPopupCommands@CAppCrusherPopup@@AEAAJPEAUIPopupWindow@@@Z.c)
+ *     ??1CWRLExecuteCommandBase@@MEAA@XZ @ 0x18018D86C (--1CWRLExecuteCommandBase@@MEAA@XZ.c)
+ *     ?SetAssocElement@CWRLExecuteCommandBase@@UEAAJPEAUIAssociationElement@@@Z @ 0x18018E1B0 (-SetAssocElement@CWRLExecuteCommandBase@@UEAAJPEAUIAssociationElement@@@Z.c)
+ *     ??R_lambda_61f6224c0980ca8388a5a985b192704f_@@QEAAJXZ @ 0x18018EBF0 (--R_lambda_61f6224c0980ca8388a5a985b192704f_@@QEAAJXZ.c)
+ *     _lambda_ef3ca70a7f45bda76a047eafcb9e0181_::operator() @ 0x1801DA794 (_lambda_ef3ca70a7f45bda76a047eafcb9e0181_--operator().c)
+ *     ?SetSiteAndInvokePointForImmersive@CExecuteItemFromImmersiveApp@@QEAAJW4LAUNCHER_SERVICES_OPTIONS@@W4APPLICATION_VIEW_SIZE_PREFERENCE@@PEBGPEAUHWND__@@PEAUIUnknown@@@Z @ 0x1801DDC20 (-SetSiteAndInvokePointForImmersive@CExecuteItemFromImmersiveApp@@QEAAJW4LAUNCHER_SERVICES_OPTION.c)
+ *     ?SetSiteForImmersive@CExecuteItemFromImmersiveApp@@QEAAJW4LAUNCHER_SERVICES_OPTIONS@@PEAUIUnknown@@@Z @ 0x1801DDD28 (-SetSiteForImmersive@CExecuteItemFromImmersiveApp@@QEAAJW4LAUNCHER_SERVICES_OPTIONS@@PEAUIUnknow.c)
+ *     ?OnCurveChanged@?$CVariableCurveChangeHandler@V_lambda_466f052378d1758faf07b0052541d127_@@@CDCompAbstractThumbnail@@UEAAJPEAUIUIAnimationVariable2@@@Z @ 0x1801EAFE0 (-OnCurveChanged@-$CVariableCurveChangeHandler@V_lambda_466f052378d1758faf07b0052541d127_@@@CDCom.c)
+ *     ?OnCurveChanged@?$CVariableCurveChangeHandler@V_lambda_838fd1621ad6edf2cd1d223fa5046c55_@@@CDCompAbstractThumbnail@@UEAAJPEAUIUIAnimationVariable2@@@Z @ 0x1801EB3D0 (-OnCurveChanged@-$CVariableCurveChangeHandler@V_lambda_838fd1621ad6edf2cd1d223fa5046c55_@@@CDCom.c)
+ *     ?OnCurveChanged@?$CVariableCurveChangeHandler@V_lambda_e5575181439bb1ee68c2355887a77cb6_@@@CDCompAbstractThumbnail@@UEAAJPEAUIUIAnimationVariable2@@@Z @ 0x1801EB7F0 (-OnCurveChanged@-$CVariableCurveChangeHandler@V_lambda_e5575181439bb1ee68c2355887a77cb6_@@@CDCom.c)
+ *     ??$_SetValueFromAnimationWithTransform@UIDCompositionScaleTransform@@@DCompThumbnailFrame@@AEAAJPEAUIDCompositionScaleTransform@@P81@EAAJPEAUIDCompositionAnimation@@@ZPEAUIUIAnimationVariable2@@HMM@Z @ 0x1801EED58 (--$_SetValueFromAnimationWithTransform@UIDCompositionScaleTransform@@@DCompThumbnailFrame@@AEAAJ.c)
+ *     wil::details::ScopeExitFn__lambda_e1b6b570f3688fe001edf0d5836a41fb___::_ScopeExitFn__lambda_e1b6b570f3688fe001edf0d5836a41fb___ @ 0x1801EEF18 (wil--details--ScopeExitFn__lambda_e1b6b570f3688fe001edf0d5836a41fb___--_ScopeExitFn__lambda_e1b6.c)
+ *     ?_PrepareToInvokeApp@CImmersiveHotkeyNotification@@AEAAJAEAVCExecuteItem@@PEBG@Z @ 0x18025D4E8 (-_PrepareToInvokeApp@CImmersiveHotkeyNotification@@AEAAJAEAVCExecuteItem@@PEBG@Z.c)
+ *     BindCtx_SetMode @ 0x18025FD50 (BindCtx_SetMode.c)
+ *     _std::shared_ptr_char_const__::_Resetp_char_const__wil::cloud_store::BufferDeleter__::_1_::catch$5 @ 0x180272116 (_std--shared_ptr_char_const__--_Resetp_char_const__wil--cloud_store--BufferDeleter__--_1_--catch.c)
+ *     ?_AddFolderLinksToCommands@CLauncherTipContextMenu@@AEAAJPEAUIShellItem2@@@Z @ 0x18029F5CC (-_AddFolderLinksToCommands@CLauncherTipContextMenu@@AEAAJPEAUIShellItem2@@@Z.c)
+ *     ?_EnumerateAndBuildMenu@CLauncherTipContextMenu@@AEAAJXZ @ 0x1802A6248 (-_EnumerateAndBuildMenu@CLauncherTipContextMenu@@AEAAJXZ.c)
+ *     ??1CConditionEvaluator@@UEAA@XZ @ 0x1802FBDA4 (--1CConditionEvaluator@@UEAA@XZ.c)
+ *     ??1CGrep@@QEAA@XZ @ 0x1802FBFCC (--1CGrep@@QEAA@XZ.c)
+ *     ??1CGrepConditionEvaluator@@UEAA@XZ @ 0x1802FC030 (--1CGrepConditionEvaluator@@UEAA@XZ.c)
+ *     ?DoesContentMatchCondition@CGrepConditionEvaluator@@QEAAJPEAW4TRIBIT@@@Z @ 0x1802FDFC0 (-DoesContentMatchCondition@CGrepConditionEvaluator@@QEAAJPEAW4TRIBIT@@@Z.c)
+ *     ??1CFilterCondition@@AEAA@XZ @ 0x18031DDBC (--1CFilterCondition@@AEAA@XZ.c)
+ *     BindCtx_SetMode_0 @ 0x18031E70C (BindCtx_SetMode_0.c)
+ *     ??$IUnknown_SetT@UIUnknown@@U1@@CPickerParameters@@SAXPEAPEAUIUnknown@@PEAU1@@Z @ 0x180326670 (--$IUnknown_SetT@UIUnknown@@U1@@CPickerParameters@@SAXPEAPEAUIUnknown@@PEAU1@@Z.c)
+ *     ?Clear@CPickerParameters@@QEAAXXZ @ 0x1803290D0 (-Clear@CPickerParameters@@QEAAXXZ.c)
+ *     ?CopyTo@CPickerParameters@@SAJAEBUPICKER_PARAMETERS@@PEAU2@@Z @ 0x180329388 (-CopyTo@CPickerParameters@@SAJAEBUPICKER_PARAMETERS@@PEAU2@@Z.c)
+ *     BindCtx_SetMode_1 @ 0x18032EAA4 (BindCtx_SetMode_1.c)
+ *     ??1CExecuteItem@@QEAA@XZ @ 0x1803FD098 (--1CExecuteItem@@QEAA@XZ.c)
+ *     ?SetAssociationOverride@CExecuteItem@@QEAAJKPEBG@Z @ 0x1803FD6A0 (-SetAssociationOverride@CExecuteItem@@QEAAJKPEBG@Z.c)
+ *     ?GetItemHistoryIdentity@@YAJPEBGPEAUIShellItem@@W4GETPROPERTYSTOREFLAGS@@PEAPEAGPEAW4ConnectedSearchHistoryType@@@Z @ 0x180410BB8 (-GetItemHistoryIdentity@@YAJPEBGPEAUIShellItem@@W4GETPROPERTYSTOREFLAGS@@PEAPEAGPEAW4ConnectedSe.c)
+ *     ?_LaunchMoSet@DevicesUI@@AEAAXXZ @ 0x180440A24 (-_LaunchMoSet@DevicesUI@@AEAAXXZ.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1800E7C20 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall SafeRelease<IShellItemArray>(__int64 *a1)
+{
+  __int64 v1; // rdx
+  __int64 result; // rax
+
+  v1 = *a1;
+  *a1 = 0LL;
+  if ( v1 )
+    return (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v1 + 16LL))(v1);
+  return result;
+}

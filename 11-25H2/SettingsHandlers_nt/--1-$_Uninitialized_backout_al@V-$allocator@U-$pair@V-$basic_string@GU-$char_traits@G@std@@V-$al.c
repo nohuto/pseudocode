@@ -1,0 +1,13 @@
+/*
+ * XREFs of ??1?$_Uninitialized_backout_al@V?$allocator@U?$pair@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@V12@@std@@@std@@@std@@QEAA@XZ @ 0x180077AC8
+ * Callers:
+ *     _std::_Uninitialized_copy_n_std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short______const___std::allocator_std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short__________::_1_::dtor$0 @ 0x1802D07E4 (_std--_Uninitialized_copy_n_std--pair_std--basic_string_unsigned_short_std--char_traits_unsigned.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall std::_Uninitialized_backout_al<std::allocator<std::pair<std::wstring,std::wstring>>>::~_Uninitialized_backout_al<std::allocator<std::pair<std::wstring,std::wstring>>>(
+        char **a1)
+{
+  std::_Destroy_range<std::allocator<std::pair<std::wstring,std::wstring>>>(*a1, a1[1]);
+}

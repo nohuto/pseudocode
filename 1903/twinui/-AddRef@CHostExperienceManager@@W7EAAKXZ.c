@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?AddRef@CHostExperienceManager@@W7EAAKXZ @ 0x1800D0640
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CHostExperienceManager::AddRef(__int64 a1)
+{
+  return CHostExperienceManager::AddRef((Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Internal::Shell::Experience::IInputDialExperienceManager,Windows::Foundation::IClosable,InputDial::IInputDialDeviceCallback,IInputHostLayoutChanges,IImmersiveSessionIdleNotification,IImmersiveShellHookNotification,IImmersiveWindowMessageNotification,IMultitaskingViewVisibilityNotification> *)(a1 - 8));
+}

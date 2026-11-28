@@ -1,0 +1,40 @@
+/*
+ * XREFs of sub_1803B02C0 @ 0x1803B02C0
+ * Callers:
+ *     sub_1803AFCD4 @ 0x1803AFCD4 (sub_1803AFCD4.c)
+ * Callees:
+ *     __security_check_cookie @ 0x180111690 (__security_check_cookie.c)
+ */
+
+int __fastcall sub_1803B02C0(HDC hdc, const RECT *a2, __int64 a3, int a4)
+{
+  _BYTE Bits[8]; // [rsp+70h] [rbp-11h] BYREF
+  tagRECT rcDst; // [rsp+78h] [rbp-9h] BYREF
+  BITMAPINFO bmi; // [rsp+88h] [rbp+7h] BYREF
+
+  bmi.bmiHeader.biSize = 40;
+  bmi.bmiHeader.biWidth = 1;
+  bmi.bmiHeader.biHeight = 1;
+  *(_DWORD *)&bmi.bmiHeader.biPlanes = 2097153;
+  memset(&bmi.bmiHeader.biCompression, 0, 28);
+  rcDst = 0LL;
+  CopyRect(&rcDst, a2);
+  Bits[3] = -1;
+  Bits[1] = BYTE1(a4);
+  Bits[2] = a4;
+  Bits[0] = BYTE2(a4);
+  return StretchDIBits(
+           hdc,
+           rcDst.left,
+           rcDst.top,
+           rcDst.right - rcDst.left,
+           rcDst.bottom - rcDst.top,
+           0,
+           0,
+           1,
+           1,
+           Bits,
+           &bmi,
+           0,
+           0xCC0020u);
+}

@@ -1,0 +1,18 @@
+/*
+ * XREFs of ?SetHandlerClsid@CContextMenuForwarder@@UEAAJAEBU_GUID@@@Z @ 0x180385090
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?SetProgressForApp@CStateChangeRegistryPackageChangeListener@@MEAAXPEBGI@Z @ 0x1800DD4C0 (-SetProgressForApp@CStateChangeRegistryPackageChangeListener@@MEAAXPEBGI@Z.c)
+ */
+
+__int64 __fastcall CContextMenuForwarder::SetHandlerClsid(CContextMenuForwarder *this, const struct _GUID *a2)
+{
+  __int64 v2; // rdi
+
+  v2 = *((_QWORD *)this + 10);
+  if ( v2 )
+    return (*(__int64 (__fastcall **)(_QWORD, const struct _GUID *))(*(_QWORD *)v2 + 48LL))(*((_QWORD *)this + 10), a2);
+  else
+    return 2147500037LL;
+}

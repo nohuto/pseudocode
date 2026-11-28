@@ -1,0 +1,120 @@
+/*
+ * XREFs of ??$_PickAsync@U?$IAsyncOperationCompletedHandler@PEAVContactInformation@Contacts@ApplicationModel@Windows@@@Foundation@Windows@@UIContactInformation@Contacts@ApplicationModel@3@PEAUHSTRING__@@U?$IAsyncOperation@PEAVContactInformation@Contacts@ApplicationModel@Windows@@@23@@CContactPicker@@AEAAJW4PICKER_SELECTION_MODE_FLAGS@@0PEAPEAU?$IAsyncOperation@PEAVContactInformation@Contacts@ApplicationModel@Windows@@@Foundation@Windows@@@Z @ 0x1803B4CC4
+ * Callers:
+ *     ?PickSingleContactAsync@CContactPicker@@UEAAJPEAPEAU?$IAsyncOperation@PEAVContactInformation@Contacts@ApplicationModel@Windows@@@Foundation@Windows@@@Z @ 0x1803C5980 (-PickSingleContactAsync@CContactPicker@@UEAAJPEAPEAU-$IAsyncOperation@PEAVContactInformation@Con.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIAsyncInfo@@@WRL@Microsoft@@IEAAKXZ @ 0x180020344 (-InternalRelease@-$ComPtr@UIAsyncInfo@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ??1AsyncWindowOperation@Internal@Windows@@QEAA@XZ @ 0x180020EB0 (--1AsyncWindowOperation@Internal@Windows@@QEAA@XZ.c)
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x18009CB48 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     ?SetControlAccessible@CTileHost@@UEAAXH@Z @ 0x18013B200 (-SetControlAccessible@CTileHost@@UEAAXH@Z.c)
+ *     ?InternalRelease@?$ComPtr@V?$AgileVector@PEAUHSTRING__@@U?$DefaultEqualityPredicate@PEAUHSTRING__@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUHSTRING__@@@3456@$0A@@Internal@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x1801E5B70 (-InternalRelease@-$ComPtr@V-$AgileVector@PEAUHSTRING__@@U-$DefaultEqualityPredicate@PEAUHSTRING_.c)
+ *     ??$Make@V?$CAsyncForwarder@VCFilePickerInvoker@@@@@Details@WRL@Microsoft@@YA?AV?$ComPtr@V?$CAsyncForwarder@VCFilePickerInvoker@@@@@12@XZ @ 0x1803B0D98 (--$Make@V-$CAsyncForwarder@VCFilePickerInvoker@@@@@Details@WRL@Microsoft@@YA-AV-$ComPtr@V-$CAsyn.c)
+ *     ??$Make@V?$Vector@PEAUHSTRING__@@U?$DefaultEqualityPredicate@PEAUHSTRING__@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUHSTRING__@@@3456@U?$VectorOptions@PEAUHSTRING__@@$0A@$00$0A@@3456@@Internal@Collections@Foundation@Windows@@AEBU?$DefaultEqualityPredicate@PEAUHSTRING__@@@2345@Upermission@12345@@Details@WRL@Microsoft@@YA?AV?$ComPtr@V?$Vector@PEAUHSTRING__@@U?$DefaultEqualityPredicate@PEAUHSTRING__@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUHSTRING__@@@3456@U?$VectorOptions@PEAUHSTRING__@@$0A@$00$0A@@3456@@Internal@Collections@Foundation@Windows@@@12@AEBU?$DefaultEqualityPredicate@PEAUHSTRING__@@@Internal@Collections@Foundation@Windows@@$$QEAUpermission@?$Vector@PEAUHSTRING__@@U?$DefaultEqualityPredicate@PEAUHSTRING__@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUHSTRING__@@@3456@U?$VectorOptions@PEAUHSTRING__@@$0A@$00$0A@@3456@@5678@@Z @ 0x1803B1C70 (--$Make@V-$Vector@PEAUHSTRING__@@U-$DefaultEqualityPredicate@PEAUHSTRING__@@@Intern_ea_1803B1C70.c)
+ *     ??$MakeStagedAsyncOperation@V?$CSelectedContactsResult@UIContactInformation@Contacts@ApplicationModel@Windows@@@@PEAVContactInformation@Contacts@ApplicationModel@Windows@@VComTaskPoolHandler@Internal@5@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@5@UIPickerInitializationInfo@@V_lambda_5d109cce35ca8c8c6d00a07c2c6c9f2c_@@@Internal@Windows@@YAJ$$QEAVComTaskPoolHandler@01@PEAPEAU?$IAsyncOperation@PEAVContactInformation@Contacts@ApplicationModel@Windows@@@Foundation@1@W4TrustLevel@@PEAU?$IVector@PEAUHSTRING__@@@Collections@41@PEAUIPickerInitializationInfo@@AEBV_lambda_5d109cce35ca8c8c6d00a07c2c6c9f2c_@@@Z @ 0x1803B362C (--$MakeStagedAsyncOperation@V-$CSelectedContactsResult@UIContactInformation@Contacts@Application.c)
+ *     ??$_PrepareForAsyncOperation@PEAUHSTRING__@@@CContactPicker@@AEAAJW4PICKER_SELECTION_MODE_FLAGS@@0PEAU?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@Z @ 0x1803B4F08 (--$_PrepareForAsyncOperation@PEAUHSTRING__@@@CContactPicker@@AEAAJW4PICKER_SELECTION_MODE_FLAGS@.c)
+ *     _lambda_db110ca000ba29e8bf3005023ac313a4_::__lambda_db110ca000ba29e8bf3005023ac313a4_ @ 0x1803B883C (_lambda_db110ca000ba29e8bf3005023ac313a4_--__lambda_db110ca000ba29e8bf3005023ac313a4_.c)
+ *     _lambda_db110ca000ba29e8bf3005023ac313a4_::_lambda_db110ca000ba29e8bf3005023ac313a4_ @ 0x1803FD0F0 (_lambda_db110ca000ba29e8bf3005023ac313a4_--_lambda_db110ca000ba29e8bf3005023ac313a4_.c)
+ */
+
+// Hidden C++ exception states: #wind=6
+__int64 __fastcall CContactPicker::_PickAsync<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::ApplicationModel::Contacts::ContactInformation *>,Windows::ApplicationModel::Contacts::IContactInformation,HSTRING__ *,Windows::Foundation::IAsyncOperation<Windows::ApplicationModel::Contacts::ContactInformation *>>(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        _QWORD *a4)
+{
+  __int64 v6; // rbx
+  int v7; // r14d
+  __int64 v8; // rax
+  __int64 v9; // rsi
+  __int64 v10; // r15
+  __int64 v11; // rax
+  __int64 v12; // r8
+  void (__fastcall ***v13)(_QWORD, GUID *, __int64); // rbx
+  __int64 v15; // [rsp+38h] [rbp-49h] BYREF
+  void (__fastcall ***v16)(_QWORD, GUID *, __int64); // [rsp+40h] [rbp-41h] BYREF
+  _DWORD v17[4]; // [rsp+48h] [rbp-39h] BYREF
+  __int64 v18; // [rsp+58h] [rbp-29h] BYREF
+  int v19; // [rsp+60h] [rbp-21h]
+  __int128 v20; // [rsp+68h] [rbp-19h]
+  __int64 v21; // [rsp+78h] [rbp-9h]
+  _BYTE v22[88]; // [rsp+80h] [rbp-1h] BYREF
+  __int64 v23; // [rsp+100h] [rbp+7Fh] BYREF
+
+  v21 = -2LL;
+  *a4 = 0LL;
+  v15 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileVector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,0>>::InternalRelease(&v15);
+  v6 = 0LL;
+  v15 = 0LL;
+  v7 = 0;
+  Microsoft::WRL::Details::Make<Windows::Foundation::Collections::Internal::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,0,1,0>>,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *> const &,Windows::Foundation::Collections::Internal::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,0,1,0>>::permission>(&v23);
+  v8 = v23;
+  if ( v23 )
+  {
+    v6 = v23;
+    v23 = 0LL;
+    v15 = v8;
+  }
+  else
+  {
+    v7 = -2147024882;
+  }
+  v9 = v23;
+  if ( v23 )
+  {
+    v23 = 0LL;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 16LL))(v9);
+  }
+  if ( v7 >= 0 )
+  {
+    v7 = CContactPicker::_PrepareForAsyncOperation<HSTRING__ *>(a1, 1LL, 2LL, v6);
+    if ( v7 >= 0 )
+    {
+      v18 = *(_QWORD *)(a1 + 344);
+      v19 = 1;
+      v20 = 0LL;
+      v16 = 0LL;
+      Microsoft::WRL::Details::Make<CAsyncForwarder<CFilePickerInvoker>>(&v23);
+      v10 = v23;
+      if ( v23 )
+      {
+        v11 = lambda_db110ca000ba29e8bf3005023ac313a4_::_lambda_db110ca000ba29e8bf3005023ac313a4_(v22, &v23, &v18);
+        v17[0] = 1;
+        v17[1] = 128;
+        v17[2] = 0;
+        v7 = Windows::Internal::MakeStagedAsyncOperation<CSelectedContactsResult<Windows::ApplicationModel::Contacts::IContactInformation>,Windows::ApplicationModel::Contacts::ContactInformation *,Windows::Internal::ComTaskPoolHandler,Windows::Foundation::Collections::IVector<HSTRING__ *>,IPickerInitializationInfo,_lambda_5d109cce35ca8c8c6d00a07c2c6c9f2c_>(
+               (__int64)v17,
+               (__int64 *)&v16,
+               v12,
+               v6,
+               a1 + 40,
+               v11);
+        lambda_db110ca000ba29e8bf3005023ac313a4_::__lambda_db110ca000ba29e8bf3005023ac313a4_(v22);
+        if ( v7 >= 0 )
+        {
+          v13 = v16;
+          if ( v16 )
+            ((void (__fastcall *)(void (__fastcall ***)(_QWORD, GUID *, __int64)))(*v16)[1])(v16);
+          *a4 = v13;
+          v7 = 0;
+          Microsoft::WRL::ComPtr<IAsyncInfo>::InternalRelease((__int64 *)(a1 + 80));
+          (**v13)(v13, &GUID_00000036_0000_0000_c000_000000000046, a1 + 80);
+        }
+      }
+      else
+      {
+        v7 = -2147024882;
+      }
+      if ( v10 )
+      {
+        v23 = 0LL;
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);
+      }
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16);
+      Windows::Internal::AsyncWindowOperation::~AsyncWindowOperation((Windows::Internal::AsyncWindowOperation *)&v18);
+    }
+  }
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileVector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,0>>::InternalRelease(&v15);
+  return (unsigned int)v7;
+}

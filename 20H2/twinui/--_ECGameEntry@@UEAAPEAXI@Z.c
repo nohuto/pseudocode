@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??_ECGameEntry@@UEAAPEAXI@Z @ 0x180068670
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void **__fastcall CGameEntry::`vector deleting destructor'(void **this, char a2)
+{
+  *this = &CGameEntry::`vftable';
+  operator delete[](this[9]);
+  operator delete[](this[8]);
+  operator delete[](this[7]);
+  *((_DWORD *)this + 3) = -1073741823;
+  if ( (a2 & 1) != 0 )
+    operator delete(this);
+  return this;
+}

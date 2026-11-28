@@ -1,0 +1,302 @@
+/*
+ * XREFs of ?CreateNotification@@YAJAEBUSOFTLANDING_NOTIFICATION@SoftLanding@UI@Internal@Windows@@PEAUHSTRING__@@PEAUIToastNotificationManagerStatics@Notifications@35@PEAUHWND__@@PEAUtagRECT@@411PEAUSOFTLANDING_BUTTON@2345@5111PEAPEAUIToastNotification@835@@Z @ 0x1803A5F04
+ * Callers:
+ *     CreateAndShowNotification__lambda_6395332b6c472c6e9f50e98b388bb355___ @ 0x1803A4438 (CreateAndShowNotification__lambda_6395332b6c472c6e9f50e98b388bb355___.c)
+ *     CreateAndShowNotification__lambda_b576bf00696f8b90c3274e3810bf4e84___ @ 0x1803A4628 (CreateAndShowNotification__lambda_b576bf00696f8b90c3274e3810bf4e84___.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180011814 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180042920 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180086B08 (-_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     __security_check_cookie @ 0x1800B6D40 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1800CB930 (_guard_dispatch_icall_nop.c)
+ *     ??$?0$0CL@@StringReference@Internal@Windows@@QEAA@AEAY0CL@$$CBG@Z @ 0x18013EC7C (--$-0$0CL@@StringReference@Internal@Windows@@QEAA@AEAY0CL@$$CBG@Z.c)
+ *     ??$GetActivationFactory@V?$ComPtr@UIToastNotificationFactory@Notifications@UI@Windows@@@WRL@Microsoft@@@Foundation@Windows@@YAJPEAUHSTRING__@@V?$ComPtrRef@V?$ComPtr@UIToastNotificationFactory@Notifications@UI@Windows@@@WRL@Microsoft@@@Details@WRL@Microsoft@@@Z @ 0x1802D3A58 (--$GetActivationFactory@V-$ComPtr@UIToastNotificationFactory@Notifications@UI@Windows@@@WRL@Micr.c)
+ *     ??$SetBubblePosition@PEBGAEAJAEAJAEAJAEAJ@SoftLandingTelemetry@@SAX$$QEAPEBGAEAJ111@Z @ 0x18039926C (--$SetBubblePosition@PEBGAEAJAEAJAEAJAEAJ@SoftLandingTelemetry@@SAX$$QEAPEBGAEAJ111@Z.c)
+ *     ?UriEscapeString@@YAJPEAUHSTRING__@@PEAPEAU1@@Z @ 0x1803A4194 (-UriEscapeString@@YAJPEAUHSTRING__@@PEAPEAU1@@Z.c)
+ *     ?SetNotificationIdentity@@YAJPEAUIToastNotification@Notifications@UI@Windows@@_NPEAUHSTRING__@@@Z @ 0x1803A7054 (-SetNotificationIdentity@@YAJPEAUIToastNotification@Notifications@UI@Windows@@_NPEAUHSTRING__@@@.c)
+ *     ?UpdateSoftLandingMetadata@@YAJPEAUIXmlDocument@Dom@Xml@Data@Windows@@PEBG11W4SoftLandingTemplateType@SoftLanding@UI@Internal@5@PEAUHWND__@@PEBUtagRECT@@41111111@Z @ 0x1803A80AC (-UpdateSoftLandingMetadata@@YAJPEAUIXmlDocument@Dom@Xml@Data@Windows@@PEBG11W4SoftLandingTemplat.c)
+ *     ?UpdateToastTemplateWithData@@YAJPEAUIXmlDocument@Dom@Xml@Data@Windows@@AEBUSOFTLANDING_NOTIFICATION@SoftLanding@UI@Internal@5@PEAUHSTRING__@@_N@Z @ 0x1803A83A8 (-UpdateToastTemplateWithData@@YAJPEAUIXmlDocument@Dom@Xml@Data@Windows@@AEBUSOFTLANDING_NOTIFICA.c)
+ */
+
+__int64 __fastcall CreateNotification(
+        const struct Windows::Internal::UI::SoftLanding::SOFTLANDING_NOTIFICATION *a1,
+        HSTRING a2,
+        struct Windows::UI::Notifications::IToastNotificationManagerStatics *a3,
+        HWND a4,
+        struct tagRECT *a5,
+        struct tagRECT *a6,
+        HSTRING a7,
+        HSTRING a8,
+        struct Windows::Internal::UI::SoftLanding::SOFTLANDING_BUTTON *a9,
+        struct Windows::Internal::UI::SoftLanding::SOFTLANDING_BUTTON *a10,
+        HSTRING a11,
+        HSTRING a12,
+        HSTRING a13,
+        struct Windows::UI::Notifications::IToastNotification **a14)
+{
+  BOOL v14; // r14d
+  HSTRING v16; // rcx
+  unsigned int v17; // ebx
+  int v18; // edi
+  HSTRING v19; // rcx
+  int updated; // eax
+  unsigned int v21; // ebx
+  __int64 v22; // rdx
+  int *p_left; // rsi
+  HSTRING *v24; // r14
+  HSTRING v25; // rcx
+  int v26; // eax
+  HSTRING *v27; // rbx
+  HSTRING v28; // rcx
+  int v29; // eax
+  int v30; // eax
+  PCWSTR v31; // rax
+  PCWSTR v32; // rsi
+  PCWSTR v33; // r13
+  PCWSTR v34; // r12
+  PCWSTR v35; // r15
+  PCWSTR v36; // r14
+  struct Windows::Data::Xml::Dom::IXmlDocument *v37; // rbx
+  PCWSTR v38; // rax
+  int v39; // eax
+  __int64 v40; // rbx
+  int v41; // eax
+  __int64 v42; // rdx
+  struct Windows::UI::Notifications::IToastNotification *v43; // rax
+  struct Windows::UI::Notifications::IToastNotification *v45; // [rsp+80h] [rbp-80h] BYREF
+  struct Windows::Data::Xml::Dom::IXmlDocument *v46; // [rsp+88h] [rbp-78h] BYREF
+  PCWSTR StringRawBuffer; // [rsp+90h] [rbp-70h] BYREF
+  int v48; // [rsp+98h] [rbp-68h]
+  HSTRING string; // [rsp+A0h] [rbp-60h]
+  PCWSTR v50; // [rsp+A8h] [rbp-58h]
+  struct tagRECT *v51; // [rsp+B0h] [rbp-50h]
+  struct Windows::Internal::UI::SoftLanding::SOFTLANDING_NOTIFICATION *v52; // [rsp+B8h] [rbp-48h]
+  __int64 v53; // [rsp+C0h] [rbp-40h] BYREF
+  HSTRING v54; // [rsp+C8h] [rbp-38h] BYREF
+  HSTRING v55; // [rsp+D0h] [rbp-30h] BYREF
+  PCWSTR v56; // [rsp+D8h] [rbp-28h]
+  PCWSTR v57; // [rsp+E0h] [rbp-20h]
+  struct tagRECT *v58; // [rsp+E8h] [rbp-18h]
+  HWND v59; // [rsp+F0h] [rbp-10h]
+  HSTRING v60; // [rsp+F8h] [rbp-8h]
+  HSTRING v61; // [rsp+100h] [rbp+0h]
+  HSTRING v62; // [rsp+108h] [rbp+8h] BYREF
+  struct Windows::UI::Notifications::IToastNotification **v63; // [rsp+110h] [rbp+10h]
+  HSTRING v64; // [rsp+118h] [rbp+18h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+188h] [rbp+88h]
+
+  v14 = 1;
+  v51 = a5;
+  v58 = a6;
+  v61 = a8;
+  StringRawBuffer = (PCWSTR)a9;
+  v50 = (PCWSTR)a10;
+  v52 = a1;
+  v16 = (HSTRING)*((_QWORD *)a1 + 1);
+  v60 = a11;
+  v63 = a14;
+  v59 = a4;
+  string = a2;
+  v48 = 1;
+  if ( v16 && WindowsGetStringLen(v16) )
+  {
+    v17 = 1;
+    v18 = 5;
+  }
+  else
+  {
+    v17 = 0;
+    v18 = 4;
+  }
+  v19 = (HSTRING)*((_QWORD *)v52 + 2);
+  if ( !v19 || !WindowsGetStringLen(v19) )
+    v17 = v18;
+  v46 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v46);
+  updated = (*(__int64 (__fastcall **)(struct Windows::UI::Notifications::IToastNotificationManagerStatics *, _QWORD, struct Windows::Data::Xml::Dom::IXmlDocument **))(*(_QWORD *)a3 + 64LL))(
+              a3,
+              v17,
+              &v46);
+  v21 = updated;
+  if ( updated >= 0 )
+  {
+    p_left = &v51->left;
+    if ( !v59 || !v51 || !v58 )
+    {
+      LOBYTE(v14) = 0;
+      v48 = v14;
+    }
+    updated = UpdateToastTemplateWithData(v46, v52, string, v14);
+    v21 = updated;
+    if ( updated < 0 )
+    {
+      v22 = 844LL;
+      goto LABEL_53;
+    }
+    if ( v14 )
+    {
+      v24 = (HSTRING *)StringRawBuffer;
+      v55 = 0LL;
+      v25 = (HSTRING)*((_QWORD *)StringRawBuffer + 1);
+      if ( v25 )
+      {
+        v26 = UriEscapeString(v25, &v55);
+        if ( v26 < 0 )
+          wil::details::in1diag3::_Log_Hr(
+            retaddr,
+            (void *)0x353,
+            (__int64)"shell\\twinui\\softlanding\\lib\\softlandingpresenter.cpp",
+            (const char *)(unsigned int)v26);
+      }
+      v27 = (HSTRING *)v50;
+      v54 = 0LL;
+      v28 = (HSTRING)*((_QWORD *)v50 + 1);
+      if ( v28 )
+      {
+        v29 = UriEscapeString(v28, &v54);
+        if ( v29 < 0 )
+          wil::details::in1diag3::_Log_Hr(
+            retaddr,
+            (void *)0x359,
+            (__int64)"shell\\twinui\\softlanding\\lib\\softlandingpresenter.cpp",
+            (const char *)(unsigned int)v29);
+      }
+      v30 = UriEscapeString(a7, &v62);
+      if ( v30 < 0 )
+        wil::details::in1diag3::_Log_Hr(
+          retaddr,
+          (void *)0x35D,
+          (__int64)"shell\\twinui\\softlanding\\lib\\softlandingpresenter.cpp",
+          (const char *)(unsigned int)v30);
+      StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
+      SoftLandingTelemetry::SetBubblePosition<unsigned short const *,long &,long &,long &,long &>(
+        (__int64 *)&StringRawBuffer,
+        p_left,
+        p_left + 1,
+        p_left + 2,
+        p_left + 3);
+      if ( a13 )
+        v31 = WindowsGetStringRawBuffer(a13, 0LL);
+      else
+        v31 = (PCWSTR)L"transparent";
+      v56 = v31;
+      v32 = &pszDefault;
+      if ( a12 )
+        v57 = WindowsGetStringRawBuffer(a12, 0LL);
+      else
+        v57 = &pszDefault;
+      if ( v60 )
+        v50 = WindowsGetStringRawBuffer(v60, 0LL);
+      else
+        v50 = &pszDefault;
+      if ( *v27 )
+        StringRawBuffer = WindowsGetStringRawBuffer(*v27, 0LL);
+      else
+        StringRawBuffer = &pszDefault;
+      if ( *v24 )
+        v33 = WindowsGetStringRawBuffer(*v24, 0LL);
+      else
+        v33 = &pszDefault;
+      if ( v61 )
+        v34 = WindowsGetStringRawBuffer(v61, 0LL);
+      else
+        v34 = &pszDefault;
+      if ( v62 )
+        v35 = WindowsGetStringRawBuffer(v62, 0LL);
+      else
+        v35 = &pszDefault;
+      if ( v54 )
+        v36 = WindowsGetStringRawBuffer(v54, 0LL);
+      else
+        v36 = &pszDefault;
+      if ( v55 )
+        v32 = WindowsGetStringRawBuffer(v55, 0LL);
+      v37 = v46;
+      v38 = WindowsGetStringRawBuffer(string, 0LL);
+      updated = UpdateSoftLandingMetadata(
+                  v37,
+                  v38,
+                  v32,
+                  v36,
+                  *((_DWORD *)v52 + 10),
+                  v59,
+                  v51,
+                  v58,
+                  v35,
+                  v34,
+                  v33,
+                  StringRawBuffer,
+                  v50,
+                  v57,
+                  v56);
+      v21 = updated;
+      if ( updated < 0 )
+      {
+        v22 = 877LL;
+        goto LABEL_53;
+      }
+      LOBYTE(v14) = v48;
+    }
+    v53 = 0LL;
+    Windows::Internal::StringReference::StringReference(&v64, L"Windows.UI.Notifications.ToastNotification");
+    v39 = Windows::Foundation::GetActivationFactory<Microsoft::WRL::ComPtr<Windows::UI::Notifications::IToastNotificationFactory>>(
+            (__int64)v64,
+            &v53);
+    v21 = v39;
+    if ( v39 < 0 )
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        (void *)0x372,
+        (__int64)"shell\\twinui\\softlanding\\lib\\softlandingpresenter.cpp",
+        (const char *)(unsigned int)v39);
+LABEL_64:
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v53);
+      goto LABEL_65;
+    }
+    v45 = 0LL;
+    v40 = v53;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v45);
+    v41 = (*(__int64 (__fastcall **)(__int64, struct Windows::Data::Xml::Dom::IXmlDocument *, struct Windows::UI::Notifications::IToastNotification **))(*(_QWORD *)v40 + 48LL))(
+            v40,
+            v46,
+            &v45);
+    v21 = v41;
+    if ( v41 >= 0 )
+    {
+      v41 = SetNotificationIdentity(v45, v14, string);
+      v21 = v41;
+      if ( v41 >= 0 )
+      {
+        v43 = v45;
+        v45 = 0LL;
+        v21 = 0;
+        *v63 = v43;
+        goto LABEL_63;
+      }
+      v42 = 887LL;
+    }
+    else
+    {
+      v42 = 885LL;
+    }
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)v42,
+      (__int64)"shell\\twinui\\softlanding\\lib\\softlandingpresenter.cpp",
+      (const char *)(unsigned int)v41);
+LABEL_63:
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v45);
+    goto LABEL_64;
+  }
+  v22 = 840LL;
+LABEL_53:
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    (void *)v22,
+    (__int64)"shell\\twinui\\softlanding\\lib\\softlandingpresenter.cpp",
+    (const char *)(unsigned int)updated);
+LABEL_65:
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v46);
+  return v21;
+}

@@ -1,0 +1,17 @@
+/*
+ * XREFs of RawStartConfigModule @ 0x1C00C1AD0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     InetStartNsiProvider @ 0x1C00C1B00 (InetStartNsiProvider.c)
+ */
+
+__int64 RawStartConfigModule()
+{
+  __int64 result; // rax
+
+  result = InetStartNsiProvider(RawInetTransport, &RawNsiInterfaceDispatch);
+  if ( (int)result >= 0 )
+    RawStartedModules |= 0x20uLL;
+  return result;
+}

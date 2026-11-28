@@ -1,0 +1,36 @@
+/*
+ * XREFs of IsSearchHome @ 0x1805166B0
+ * Callers:
+ *     ?_IsScopeSearchHome@@YAHPEAUIScope@@@Z @ 0x180516260 (-_IsScopeSearchHome@@YAHPEAUIScope@@@Z.c)
+ * Callees:
+ *     __security_check_cookie @ 0x18013ABF0 (__security_check_cookie.c)
+ *     ?SetControlAccessible@CTileHost@@UEAAXH@Z @ 0x18013B200 (-SetControlAccessible@CTileHost@@UEAAXH@Z.c)
+ */
+
+__int64 __fastcall IsSearchHome(__int64 a1)
+{
+  unsigned int v1; // esi
+  __int64 v2; // rax
+  __int64 v4; // [rsp+30h] [rbp-28h] BYREF
+  _QWORD v5[2]; // [rsp+38h] [rbp-20h] BYREF
+
+  v1 = 0;
+  if ( (*(int (__fastcall **)(__int64, _QWORD, const GUID *, GUID *, __int64 *))(*(_QWORD *)a1 + 24LL))(
+         a1,
+         0LL,
+         &BHID_SFObject,
+         &GUID_000214e6_0000_0000_c000_000000000046,
+         &v4) >= 0 )
+  {
+    if ( (int)IUnknown_GetClassID(v4, v5) >= 0 )
+    {
+      v2 = *(_QWORD *)&CLSID_SearchHome.Data1 - v5[0];
+      if ( *(_QWORD *)&CLSID_SearchHome.Data1 == v5[0] )
+        v2 = *(_QWORD *)CLSID_SearchHome.Data4 - v5[1];
+      if ( !v2 )
+        v1 = 1;
+    }
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 16LL))(v4);
+  }
+  return v1;
+}

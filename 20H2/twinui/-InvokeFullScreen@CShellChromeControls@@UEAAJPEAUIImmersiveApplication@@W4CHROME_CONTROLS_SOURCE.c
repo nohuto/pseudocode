@@ -1,0 +1,57 @@
+/*
+ * XREFs of ?InvokeFullScreen@CShellChromeControls@@UEAAJPEAUIImmersiveApplication@@W4CHROME_CONTROLS_SOURCE@@@Z @ 0x180176FD0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180011814 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     ?SiteUnk@CWRLObjectWithGITSite@@IEAA?AV?$ComPtr@UIUnknown@@@WRL@Microsoft@@XZ @ 0x1800403AC (-SiteUnk@CWRLObjectWithGITSite@@IEAA-AV-$ComPtr@UIUnknown@@@WRL@Microsoft@@XZ.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180042920 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x1800CB930 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CShellChromeControls::InvokeFullScreen(__int64 a1, __int64 a2)
+{
+  IUnknown **v4; // rax
+  HRESULT v5; // ebx
+  unsigned __int64 v6; // r9
+  __int64 v7; // rdx
+  int v8; // eax
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+  void *ppvOut; // [rsp+40h] [rbp+8h] BYREF
+  __int64 v12; // [rsp+58h] [rbp+20h] BYREF
+
+  ppvOut = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
+  v4 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk(a1 - 136, &v12);
+  v5 = IUnknown_QueryService(
+         *v4,
+         (const GUID *const)&SID_FullScreenManager,
+         &GUID_f0093591_bfa3_471f_b9f0_f17f8a979c6d,
+         &ppvOut);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v12);
+  if ( v5 >= 0 )
+  {
+    v8 = (*(__int64 (__fastcall **)(void *, __int64, __int64, __int64))(*(_QWORD *)ppvOut + 48LL))(ppvOut, a2, 1LL, 1LL);
+    v5 = v8;
+    if ( v8 >= 0 )
+    {
+      v5 = 0;
+      goto LABEL_7;
+    }
+    v6 = (unsigned int)v8;
+    v7 = 194LL;
+  }
+  else
+  {
+    v6 = (unsigned int)v5;
+    v7 = 186LL;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    (void *)v7,
+    (__int64)"shell\\twinui\\chromecontrols\\lib\\chromecontrols.cpp",
+    (const char *)v6);
+LABEL_7:
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
+  return (unsigned int)v5;
+}

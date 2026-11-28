@@ -1,0 +1,144 @@
+/*
+ * XREFs of PciMarkHiberPhase @ 0x1C0010360
+ * Callers:
+ *     <none>
+ * Callees:
+ *     PciNextBusInSegment @ 0x1C00076DC (PciNextBusInSegment.c)
+ *     _guard_dispatch_icall_nop @ 0x1C000A8B0 (_guard_dispatch_icall_nop.c)
+ */
+
+void PciMarkHiberPhase()
+{
+  PVOID *i; // rbx
+  _QWORD *v1; // rsi
+  _QWORD *v2; // r15
+  void *v3; // r14
+  void *v4; // rbp
+  _QWORD *BusInSegment; // rdi
+  void *v6; // r8
+  void *v7; // r8
+  ULONG_PTR v8; // r9
+  _QWORD *v9; // rbx
+  _QWORD *j; // rbx
+  _QWORD *v11; // rax
+  void *v12; // r8
+  void *v13; // r8
+  void *v14; // r8
+  void *v15; // r8
+  __int64 v16; // rax
+  void *v17; // r8
+  __int64 v18; // rax
+  void *v19; // r8
+  ULONG_PTR v20; // r9
+  __int64 v21; // rcx
+  void (__fastcall *v22)(_QWORD); // rax
+
+  if ( WPP_MAIN_CB.AlignmentRequirement )
+    PoSetHiberRange(
+      0LL,
+      0x10000u,
+      *(PVOID *)&WPP_MAIN_CB.DeviceQueue.Type,
+      12LL * WPP_MAIN_CB.AlignmentRequirement,
+      0x70696350u);
+  for ( i = (PVOID *)PciEarlyRestoreList; i != &PciEarlyRestoreList; i = (PVOID *)*i )
+    PoSetHiberRange(0LL, 0x10000u, i, 0x20uLL, 0x70696350u);
+  v1 = PciSegmentList;
+  v2 = 0LL;
+  v3 = 0LL;
+  v4 = 0LL;
+  if ( PciSegmentList )
+  {
+    do
+    {
+      PoSetHiberRange(0LL, 0x10000u, v1, 0x858uLL, 0x73696350u);
+      BusInSegment = (_QWORD *)v1[2];
+      if ( !BusInSegment )
+        goto LABEL_37;
+      do
+      {
+        PoSetHiberRange(0LL, 0x10000u, BusInSegment, 0x338uLL, 0x62696350u);
+        v6 = (void *)BusInSegment[12];
+        if ( v6 )
+        {
+          PoSetHiberRange(0LL, 0x10000u, v6, 0x2C0uLL, 0x62696350u);
+          v9 = *(_QWORD **)(BusInSegment[12] + 672LL);
+          if ( !v9 )
+            goto LABEL_14;
+          PoSetHiberRange(0LL, 0x10000u, v9, 0x590uLL, 0x62696350u);
+          if ( **(_DWORD **)(BusInSegment[12] + 672LL) != 5 )
+            goto LABEL_14;
+          v7 = (void *)v9[157];
+          v8 = 32LL;
+        }
+        else
+        {
+          v7 = (void *)BusInSegment[11];
+          v8 = 1432LL;
+        }
+        PoSetHiberRange(0LL, 0x10000u, v7, v8, 0x62696350u);
+LABEL_14:
+        for ( j = (_QWORD *)BusInSegment[13]; j; j = (_QWORD *)j[11] )
+        {
+          PoSetHiberRange(0LL, 0x10000u, j, 0x608uLL, 0x64696350u);
+          v11 = (_QWORD *)j[9];
+          if ( v2 != v11 )
+          {
+            PoSetHiberRange(0LL, 0x10000u, v11, 0x598uLL, 0x64696350u);
+            v11 = (_QWORD *)j[9];
+            v2 = v11;
+          }
+          v12 = (void *)v11[4];
+          if ( v3 != v12 )
+          {
+            PoSetHiberRange(0LL, 0x10000u, v12, 0x58uLL, 0x64696350u);
+            v3 = *(void **)(j[9] + 32LL);
+          }
+          v13 = (void *)j[182];
+          if ( v4 != v13 )
+          {
+            PoSetHiberRange(0LL, 0x10000u, v13, 0x18uLL, 0x64696350u);
+            v4 = (void *)j[182];
+          }
+          v14 = (void *)j[17];
+          if ( !v14 )
+          {
+            v19 = (void *)j[16];
+            if ( !v19 )
+              continue;
+            v20 = 80LL;
+            goto LABEL_30;
+          }
+          PoSetHiberRange(0LL, 0x10000u, v14, 0x670uLL, 0x64696350u);
+          v15 = *(void **)(j[17] + 72LL);
+          if ( v15 )
+            PoSetHiberRange(0LL, 0x10000u, v15, 0x28uLL, 0x64696350u);
+          v16 = j[17];
+          v17 = *(void **)(v16 + 1544);
+          if ( v17 )
+            PoSetHiberRange(0LL, 0x10000u, v17, 2LL * ((*(_WORD *)(v16 + 1534) & 0x7FFu) + 1), 0x64696350u);
+          v18 = j[17];
+          v19 = *(void **)(v18 + 1632);
+          if ( v19 )
+          {
+            v20 = *(unsigned int *)(v18 + 1628);
+LABEL_30:
+            PoSetHiberRange(0LL, 0x10000u, v19, v20, 0x64696350u);
+            continue;
+          }
+        }
+        if ( !BusInSegment[12] )
+        {
+          v21 = *(_QWORD *)(BusInSegment[11] + 32LL);
+          v22 = *(void (__fastcall **)(_QWORD))(v21 + 80);
+          if ( v22 )
+            v22(*(_QWORD *)(v21 + 8));
+        }
+        BusInSegment = (_QWORD *)PciNextBusInSegment(BusInSegment);
+      }
+      while ( BusInSegment );
+LABEL_37:
+      v1 = (_QWORD *)*v1;
+    }
+    while ( v1 );
+  }
+}

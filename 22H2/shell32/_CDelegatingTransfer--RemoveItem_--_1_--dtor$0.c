@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CDelegatingTransfer::RemoveItem_::_1_::dtor$0 @ 0x1802B6728
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CDelegatingTransfer::RemoveItem_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  CDelegatingTransfer::CTransferAdviseWrapper::~CTransferAdviseWrapper((CDelegatingTransfer::CTransferAdviseWrapper *)(a2 + 48));
+}

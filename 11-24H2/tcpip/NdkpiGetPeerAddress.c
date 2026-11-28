@@ -1,0 +1,61 @@
+/*
+ * XREFs of NdkpiGetPeerAddress @ 0x1401A91F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     McTemplateK0pqqq_EtwWriteTransfer @ 0x1400B545C (McTemplateK0pqqq_EtwWriteTransfer.c)
+ *     McTemplateK0pqqqbr3_EtwWriteTransfer @ 0x140101B30 (McTemplateK0pqqqbr3_EtwWriteTransfer.c)
+ *     __security_check_cookie @ 0x1401B7270 (__security_check_cookie.c)
+ *     _guard_dispatch_icall @ 0x1401B7400 (_guard_dispatch_icall.c)
+ */
+
+__int64 __fastcall NdkpiGetPeerAddress(unsigned __int64 a1, __int64 a2, int *a3)
+{
+  int v6; // eax
+  unsigned int v7; // edi
+  int v9; // [rsp+20h] [rbp-58h]
+  int v10; // [rsp+20h] [rbp-58h]
+  int v11; // [rsp+28h] [rbp-50h]
+  int v12; // [rsp+28h] [rbp-50h]
+  int v13; // [rsp+30h] [rbp-48h]
+  int v14; // [rsp+30h] [rbp-48h]
+  unsigned __int128 v15; // [rsp+40h] [rbp-38h] BYREF
+
+  v6 = (*(__int64 (**)(void))(*(_QWORD *)(a1 + 16) + 72LL))();
+  v7 = v6;
+  if ( v6 < 0 )
+  {
+    if ( dword_140229424 && (byte_1402339C7 & 0x40) != 0 )
+    {
+      v14 = v6;
+      v12 = 1;
+      v10 = 8;
+      v15 = a1;
+      McTemplateK0pqqq_EtwWriteTransfer(
+        MICROSOFT_TCPIP_PROVIDER_Context,
+        &NDKPI_GET_SOCKADDR_FAILURE,
+        (const GUID *)&v15,
+        a1,
+        v10,
+        v12,
+        v14);
+    }
+  }
+  else if ( dword_140229424 && (byte_1402339C7 & 0x20) != 0 )
+  {
+    v13 = *a3;
+    v11 = 1;
+    v9 = 8;
+    v15 = a1;
+    McTemplateK0pqqqbr3_EtwWriteTransfer(
+      MICROSOFT_TCPIP_PROVIDER_Context,
+      &NDKPI_GET_SOCKADDR,
+      (const GUID *)&v15,
+      a1,
+      v9,
+      v11,
+      v13,
+      a2);
+  }
+  return v7;
+}

@@ -1,0 +1,71 @@
+/*
+ * XREFs of ?Release@CDefView@@UEAAKXZ @ 0x18004B340
+ * Callers:
+ *     ?_FillDone@CDefView@@AEAAXXZ @ 0x18003D180 (-_FillDone@CDefView@@AEAAXXZ.c)
+ *     SHCreateShellFolderView @ 0x1800488A0 (SHCreateShellFolderView.c)
+ *     ?Exec@CDefView@@UEAAJPEBU_GUID@@KKPEAUtagVARIANT@@1@Z @ 0x18004B2F0 (-Exec@CDefView@@UEAAJPEBU_GUID@@KKPEAUtagVARIANT@@1@Z.c)
+ *     ?WndProc@CDefView@@AEAA_JPEAUHWND__@@I_K_J@Z @ 0x18004C2F0 (-WndProc@CDefView@@AEAA_JPEAUHWND__@@I_K_J@Z.c)
+ *     ?Release@CDefView@@W7EAAKXZ @ 0x180152830 (-Release@CDefView@@W7EAAKXZ.c)
+ *     ?Release@CDefView@@WBA@EAAKXZ @ 0x180152840 (-Release@CDefView@@WBA@EAAKXZ.c)
+ *     ?Release@CDefView@@WBAA@EAAKXZ @ 0x180152850 (-Release@CDefView@@WBAA@EAAKXZ.c)
+ *     ?Release@CDefView@@WBAI@EAAKXZ @ 0x180152860 (-Release@CDefView@@WBAI@EAAKXZ.c)
+ *     ?Release@CDefView@@WBBA@EAAKXZ @ 0x180152870 (-Release@CDefView@@WBBA@EAAKXZ.c)
+ *     ?Release@CDefView@@WBBI@EAAKXZ @ 0x180152880 (-Release@CDefView@@WBBI@EAAKXZ.c)
+ *     ?Release@CDefView@@WBCA@EAAKXZ @ 0x180152890 (-Release@CDefView@@WBCA@EAAKXZ.c)
+ *     ?Release@CDefView@@WBCI@EAAKXZ @ 0x1801528A0 (-Release@CDefView@@WBCI@EAAKXZ.c)
+ *     ?Release@CDefView@@WBDA@EAAKXZ @ 0x1801528B0 (-Release@CDefView@@WBDA@EAAKXZ.c)
+ *     ?Release@CDefView@@WBDI@EAAKXZ @ 0x1801528C0 (-Release@CDefView@@WBDI@EAAKXZ.c)
+ *     ?Release@CDefView@@WBEA@EAAKXZ @ 0x1801528D0 (-Release@CDefView@@WBEA@EAAKXZ.c)
+ *     ?Release@CDefView@@WBEI@EAAKXZ @ 0x1801528E0 (-Release@CDefView@@WBEI@EAAKXZ.c)
+ *     ?Release@CDefView@@WBFA@EAAKXZ @ 0x1801528F0 (-Release@CDefView@@WBFA@EAAKXZ.c)
+ *     ?Release@CDefView@@WBFI@EAAKXZ @ 0x180152900 (-Release@CDefView@@WBFI@EAAKXZ.c)
+ *     ?Release@CDefView@@WBGA@EAAKXZ @ 0x180152910 (-Release@CDefView@@WBGA@EAAKXZ.c)
+ *     ?Release@CDefView@@WBGI@EAAKXZ @ 0x180152920 (-Release@CDefView@@WBGI@EAAKXZ.c)
+ *     ?Release@CDefView@@WBHA@EAAKXZ @ 0x180152930 (-Release@CDefView@@WBHA@EAAKXZ.c)
+ *     ?Release@CDefView@@WBHI@EAAKXZ @ 0x180152940 (-Release@CDefView@@WBHI@EAAKXZ.c)
+ *     ?Release@CDefView@@WBI@EAAKXZ @ 0x180152950 (-Release@CDefView@@WBI@EAAKXZ.c)
+ *     ?Release@CDefView@@WBIA@EAAKXZ @ 0x180152960 (-Release@CDefView@@WBIA@EAAKXZ.c)
+ *     ?Release@CDefView@@WBII@EAAKXZ @ 0x180152970 (-Release@CDefView@@WBII@EAAKXZ.c)
+ *     ?Release@CDefView@@WBJA@EAAKXZ @ 0x180152980 (-Release@CDefView@@WBJA@EAAKXZ.c)
+ *     ?Release@CDefView@@WBJI@EAAKXZ @ 0x180152990 (-Release@CDefView@@WBJI@EAAKXZ.c)
+ *     ?Release@CDefView@@WCA@EAAKXZ @ 0x1801529A0 (-Release@CDefView@@WCA@EAAKXZ.c)
+ *     ?Release@CDefView@@WCI@EAAKXZ @ 0x1801529B0 (-Release@CDefView@@WCI@EAAKXZ.c)
+ *     ?Release@CDefView@@WDA@EAAKXZ @ 0x1801529C0 (-Release@CDefView@@WDA@EAAKXZ.c)
+ *     ?Release@CDefView@@WDI@EAAKXZ @ 0x1801529D0 (-Release@CDefView@@WDI@EAAKXZ.c)
+ *     ?Release@CDefView@@WEA@EAAKXZ @ 0x1801529E0 (-Release@CDefView@@WEA@EAAKXZ.c)
+ *     ?Release@CDefView@@WEI@EAAKXZ @ 0x1801529F0 (-Release@CDefView@@WEI@EAAKXZ.c)
+ *     ?Release@CDefView@@WFA@EAAKXZ @ 0x180152A00 (-Release@CDefView@@WFA@EAAKXZ.c)
+ *     ?Release@CDefView@@WFI@EAAKXZ @ 0x180152A10 (-Release@CDefView@@WFI@EAAKXZ.c)
+ *     ?Release@CDefView@@WGA@EAAKXZ @ 0x180152A20 (-Release@CDefView@@WGA@EAAKXZ.c)
+ *     ?Release@CDefView@@WGI@EAAKXZ @ 0x180152A30 (-Release@CDefView@@WGI@EAAKXZ.c)
+ *     ?Release@CDefView@@WHA@EAAKXZ @ 0x180152A40 (-Release@CDefView@@WHA@EAAKXZ.c)
+ *     ?Release@CDefView@@WHI@EAAKXZ @ 0x180152A50 (-Release@CDefView@@WHI@EAAKXZ.c)
+ *     ?Release@CDefView@@WIA@EAAKXZ @ 0x180152A60 (-Release@CDefView@@WIA@EAAKXZ.c)
+ *     ?Release@CDefView@@WII@EAAKXZ @ 0x180152A70 (-Release@CDefView@@WII@EAAKXZ.c)
+ *     ?Release@CDefView@@WJI@EAAKXZ @ 0x180152A80 (-Release@CDefView@@WJI@EAAKXZ.c)
+ *     ?Release@CDefView@@WKA@EAAKXZ @ 0x180152A90 (-Release@CDefView@@WKA@EAAKXZ.c)
+ *     ?Release@CDefView@@WKI@EAAKXZ @ 0x180152AA0 (-Release@CDefView@@WKI@EAAKXZ.c)
+ *     ?Release@CDefView@@WLA@EAAKXZ @ 0x180152AB0 (-Release@CDefView@@WLA@EAAKXZ.c)
+ *     ?Release@CDefView@@WLI@EAAKXZ @ 0x180152AC0 (-Release@CDefView@@WLI@EAAKXZ.c)
+ *     ?Release@CDefView@@WMA@EAAKXZ @ 0x180152AD0 (-Release@CDefView@@WMA@EAAKXZ.c)
+ *     ?Release@CDefView@@WMI@EAAKXZ @ 0x180152AE0 (-Release@CDefView@@WMI@EAAKXZ.c)
+ *     ?Release@CDefView@@WOI@EAAKXZ @ 0x180152AF0 (-Release@CDefView@@WOI@EAAKXZ.c)
+ *     ?Release@CDefView@@WPA@EAAKXZ @ 0x180152B00 (-Release@CDefView@@WPA@EAAKXZ.c)
+ *     ?Release@CDefView@@WPI@EAAKXZ @ 0x180152B10 (-Release@CDefView@@WPI@EAAKXZ.c)
+ *     ??$SafeRelease@VCDefView@@@@YAXPEAPEAVCDefView@@@Z @ 0x1802038C0 (--$SafeRelease@VCDefView@@@@YAXPEAPEAVCDefView@@@Z.c)
+ *     ?Drop@CDVDropTarget@@QEAAJPEAUIDataObject@@KU_POINTL@@PEAK@Z @ 0x180208244 (-Drop@CDVDropTarget@@QEAAJPEAUIDataObject@@KU_POINTL@@PEAK@Z.c)
+ *     ?_OnContextMenu@CDefView@@AEAAX_J@Z @ 0x18021FE80 (-_OnContextMenu@CDefView@@AEAAX_J@Z.c)
+ *     ??_GCDVBackgrndHMENU@@MEAAPEAXI@Z @ 0x180453F80 (--_GCDVBackgrndHMENU@@MEAAPEAXI@Z.c)
+ * Callees:
+ *     ??_ECDefView@@EEAAPEAXI@Z @ 0x1800D6E0C (--_ECDefView@@EEAAPEAXI@Z.c)
+ */
+
+__int64 __fastcall CDefView::Release(CDefView *this)
+{
+  unsigned __int32 v1; // ebx
+
+  v1 = _InterlockedDecrement((volatile signed __int32 *)this + 113);
+  if ( !v1 && this )
+    CDefView::`vector deleting destructor'(this, 1u);
+  return v1;
+}

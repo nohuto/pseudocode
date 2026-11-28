@@ -1,0 +1,43 @@
+/*
+ * XREFs of ?StartActivity@SetIconBitmap@NotesManagerTraceLogging@@QEAAXXZ @ 0x18031ED38
+ * Callers:
+ *     ?_SetIconBitmap@NotesManager@@AEAAJHH@Z @ 0x1803365CC (-_SetIconBitmap@NotesManager@@AEAAJHH@Z.c)
+ * Callees:
+ *     _TlgWrite @ 0x18004FD34 (_TlgWrite.c)
+ *     ?StartWatching@ThreadFailureCallbackHolder@details@wil@@QEAAXXZ @ 0x18007B7D4 (-StartWatching@ThreadFailureCallbackHolder@details@wil@@QEAAXXZ.c)
+ *     ?zInternalStart@?$ActivityBase@VNotesManagerLogging@@$0A@$0A@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAAXXZ @ 0x1800A6CC4 (-zInternalStart@-$ActivityBase@VNotesManagerLogging@@$0A@$0A@$04U_TlgReflectorTag_Param0IsProvid.c)
+ *     ?get@?$static_lazy@VNotesManagerLogging@@@details@wil@@QEAAPEAVNotesManagerLogging@@P6AXXZ@Z @ 0x1800A6DA8 (-get@-$static_lazy@VNotesManagerLogging@@@details@wil@@QEAAPEAVNotesManagerLogging@@P6AXXZ@Z.c)
+ *     ?zInternalRelatedId@?$ActivityBase@VPWSExperienceManagerLogging@@$00$0EAAAAAAAAAAA@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEBAPEBU_GUID@@XZ @ 0x1800EDCC8 (-zInternalRelatedId@-$ActivityBase@VPWSExperienceManagerLogging@@$00$0EAAAAAAAAAAA@$04U_TlgRefle.c)
+ *     __security_check_cookie @ 0x1800EE280 (__security_check_cookie.c)
+ */
+
+void __fastcall NotesManagerTraceLogging::SetIconBitmap::StartActivity(NotesManagerTraceLogging::SetIconBitmap *this)
+{
+  wil::details::static_lazy<NotesManagerLogging> *v2; // rcx
+  const _TlgProvider_t *m_providerHandle; // rdi
+  const _GUID *v4; // rax
+  DWORD CurrentThreadId; // [rsp+30h] [rbp-48h] BYREF
+  _EVENT_DATA_DESCRIPTOR _TlgData[3]; // [rsp+38h] [rbp-40h] BYREF
+
+  wil::ActivityBase<NotesManagerLogging,0,0,5,_TlgReflectorTag_Param0IsProviderType>::zInternalStart(this);
+  m_providerHandle = wil::details::static_lazy<NotesManagerLogging>::get(
+                       v2,
+                       lambda_9f0b54745c9d4d1fdf6b76e6ef479bb0_::_lambda_invoker_cdecl_)->m_providerHandle;
+  if ( m_providerHandle->LevelPlus1 > 5 )
+  {
+    _TlgData[2].Reserved = 0;
+    CurrentThreadId = GetCurrentThreadId();
+    _TlgData[2].Ptr = (unsigned __int64)&CurrentThreadId;
+    _TlgData[2].Size = 4;
+    v4 = wil::ActivityBase<PWSExperienceManagerLogging,1,70368744177664,5,_TlgReflectorTag_Param0IsProviderType>::zInternalRelatedId((wil::ActivityBase<DisplayLogging,1,70368744177664,5,_TlgReflectorTag_Param0IsProviderType> *)this);
+    TlgWrite(
+      m_providerHandle,
+      (char *)&`NotesManagerTraceLogging::SetIconBitmap::StartActivity'::`6'::_TlgEvent._TlgChannel,
+      &this->m_pActivityData->m_Id,
+      v4,
+      3u,
+      _TlgData);
+  }
+  if ( !this->m_callbackHolder.m_threadId )
+    wil::details::ThreadFailureCallbackHolder::StartWatching(&this->m_callbackHolder);
+}

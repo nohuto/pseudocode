@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?Release@?$merged_data@U_tip_DesktopStickerEditorLaunchTest_attributes@@Vtest_data_basic@tip2@@@details@tip2@@AEAAKXZ @ 0x180122508
+ * Callers:
+ *     ??1?$com_ptr_t@V?$merged_data@U_tip_DesktopStickerEditorLaunchTest_attributes@@Vtest_data_basic@tip2@@@details@tip2@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ @ 0x18011A118 (--1-$com_ptr_t@V-$merged_data@U_tip_DesktopStickerEditorLaunchTest_attributes@@Vtest_data_basic@.c)
+ *     ?start@?$tip_test@V?$merged_data@U_tip_DesktopStickerEditorLaunchTest_attributes@@Vtest_data_basic@tip2@@@details@tip2@@@tip2@@QEAA?AU_GUID@@XZ @ 0x18012AA28 (-start@-$tip_test@V-$merged_data@U_tip_DesktopStickerEditorLaunchTest_attributes@@Vtest_data_bas.c)
+ * Callees:
+ *     ??1?$merged_data@U_tip_DesktopStickerEditorLaunchTest_attributes@@Vtest_data_basic@tip2@@@details@tip2@@QEAA@XZ @ 0x18011A170 (--1-$merged_data@U_tip_DesktopStickerEditorLaunchTest_attributes@@Vtest_data_basic@tip2@@@detail.c)
+ */
+
+__int64 __fastcall tip2::details::merged_data<_tip_DesktopStickerEditorLaunchTest_attributes,tip2::test_data_basic>::Release(
+        volatile signed __int32 *pv)
+{
+  unsigned __int32 v2; // ebx
+
+  v2 = _InterlockedDecrement(pv + 84);
+  if ( !v2 )
+  {
+    tip2::details::merged_data<_tip_DesktopStickerEditorLaunchTest_attributes,tip2::test_data_basic>::~merged_data<_tip_DesktopStickerEditorLaunchTest_attributes,tip2::test_data_basic>((__int64)pv);
+    CoTaskMemFree((LPVOID)pv);
+  }
+  return v2;
+}

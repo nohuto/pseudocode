@@ -1,0 +1,36 @@
+/*
+ * XREFs of ??$make_shared@VSnapTraceActionDef@Diagnostics@Microsoft@@$$V@std@@YA?AV?$shared_ptr@VSnapTraceActionDef@Diagnostics@Microsoft@@@0@XZ @ 0x180162D20
+ * Callers:
+ *     ?Create@IActionDef@Diagnostics@Microsoft@@SA?AV?$shared_ptr@VIActionDef@Diagnostics@Microsoft@@@std@@V?$basic_string_view@_WU?$char_traits@_W@std@@@5@@Z @ 0x1801637B4 (-Create@IActionDef@Diagnostics@Microsoft@@SA-AV-$shared_ptr@VIActionDef@Diagnostics@Microsoft@@@.c)
+ * Callees:
+ *     ??2@YAPEAX_K@Z @ 0x18000B974 (--2@YAPEAX_K@Z.c)
+ */
+
+_QWORD *__fastcall std::make_shared<Microsoft::Diagnostics::SnapTraceActionDef,>(_QWORD *a1)
+{
+  _QWORD *result; // rax
+  _DWORD *v3; // [rsp+30h] [rbp+8h]
+
+  v3 = operator new(0x90uLL);
+  v3[2] = 1;
+  v3[3] = 1;
+  *(_QWORD *)v3 = &std::_Ref_count_obj<Microsoft::Diagnostics::SnapTraceActionDef>::`vftable';
+  *((_QWORD *)v3 + 3) = 0LL;
+  *((_BYTE *)v3 + 32) = 0;
+  *((_QWORD *)v3 + 8) = 7LL;
+  *((_QWORD *)v3 + 7) = 0LL;
+  *((_WORD *)v3 + 20) = 0;
+  *((_BYTE *)v3 + 72) = 0;
+  *((_QWORD *)v3 + 13) = 7LL;
+  *((_QWORD *)v3 + 12) = 0LL;
+  *((_WORD *)v3 + 40) = 0;
+  *((_WORD *)v3 + 56) = 19;
+  *((_QWORD *)v3 + 2) = &Microsoft::Diagnostics::SnapTraceActionDef::`vftable';
+  v3[30] = 0;
+  *((_QWORD *)v3 + 16) = 0LL;
+  *((_QWORD *)v3 + 17) = 0LL;
+  a1[1] = v3;
+  result = a1;
+  *a1 = v3 + 4;
+  return result;
+}

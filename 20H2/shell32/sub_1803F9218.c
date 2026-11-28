@@ -1,0 +1,103 @@
+/*
+ * XREFs of sub_1803F9218 @ 0x1803F9218
+ * Callers:
+ *     sub_1803F7E00 @ 0x1803F7E00 (sub_1803F7E00.c)
+ * Callees:
+ *     sub_18001D3AC @ 0x18001D3AC (sub_18001D3AC.c)
+ *     __security_check_cookie @ 0x180111690 (__security_check_cookie.c)
+ *     __report_rangecheckfailure @ 0x1801117F8 (__report_rangecheckfailure.c)
+ *     _guard_dispatch_icall_nop @ 0x18012D900 (_guard_dispatch_icall_nop.c)
+ *     sub_1803F90CC @ 0x1803F90CC (sub_1803F90CC.c)
+ *     sub_1803F9460 @ 0x1803F9460 (sub_1803F9460.c)
+ */
+
+// Hidden C++ exception states: #wind=3
+__int64 __fastcall sub_1803F9218(__int64 a1, _QWORD *a2, int *a3, int *a4, _QWORD *a5)
+{
+  __int64 v9; // rcx
+  int v10; // ebx
+  __int64 (__fastcall ***v11)(_QWORD, _QWORD, _QWORD); // rbx
+  __int64 (__fastcall *v12)(_QWORD, void *, __int64 *); // rdi
+  unsigned int v13; // eax
+  unsigned __int64 v14; // rcx
+  __int64 (__fastcall ***v15)(_QWORD, _QWORD, _QWORD); // rax
+  __int64 v16; // rdi
+  __int64 (__fastcall *v17)(__int64, _QWORD, __int64 *); // rbx
+  __int64 v18; // rcx
+  __int64 v20; // [rsp+40h] [rbp-C0h] BYREF
+  __int64 (__fastcall ***v21)(_QWORD, void *, __int64 *); // [rsp+48h] [rbp-B8h] BYREF
+  unsigned int v22; // [rsp+50h] [rbp-B0h] BYREF
+  int v23; // [rsp+54h] [rbp-ACh] BYREF
+  int v24; // [rsp+58h] [rbp-A8h] BYREF
+  _WORD v25[304]; // [rsp+60h] [rbp-A0h] BYREF
+
+  *a2 = 0LL;
+  *a3 = 0;
+  *a4 = 0;
+  *a5 = 0LL;
+  v21 = 0LL;
+  sub_18001D3AC((__int64 *)&v21);
+  v10 = sub_1803F90CC(v9, *(__int64 (__fastcall ****)(_QWORD, void *, __int64 *))(a1 + 72), &v21);
+  if ( v10 >= 0 )
+  {
+    v11 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))v21;
+    v20 = 0LL;
+    if ( v21 )
+    {
+      v12 = **v21;
+      sub_18001D3AC(&v20);
+      v10 = v12(v11, &unk_180641998, &v20);
+      if ( v10 >= 0 )
+      {
+        v10 = (*(__int64 (__fastcall **)(__int64, int *, int *))(*(_QWORD *)v20 + 200LL))(v20, &v23, &v24);
+        if ( v10 >= 0 )
+        {
+          if ( v23 < 0 || v24 < 0 )
+            v10 = -2147467259;
+          if ( v10 >= 0 )
+          {
+            v10 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(_QWORD, void *, __int64 *), _QWORD, _QWORD, _WORD *, int, unsigned int *))(*v21)[3])(
+                    v21,
+                    *(unsigned int *)(a1 + 88),
+                    0LL,
+                    v25,
+                    300,
+                    &v22);
+            if ( v10 >= 0 )
+            {
+              v13 = v22;
+              if ( v22 >= 0x12B )
+                v13 = 299;
+              v22 = v13;
+              v14 = 2LL * v13;
+              if ( v14 >= 0x258 )
+                _report_rangecheckfailure();
+              v25[v13] = 0;
+              v10 = sub_1803F9460(v14, v21, *(unsigned int *)(a1 + 88), a2);
+              if ( v10 >= 0 )
+              {
+                *a3 = v23;
+                *a4 = v24;
+                v15 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))v21;
+                v21 = 0LL;
+                *a5 = v15;
+              }
+            }
+          }
+        }
+      }
+    }
+    else
+    {
+      v16 = *(_QWORD *)(a1 + 72);
+      v17 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64 *))(*(_QWORD *)v16 + 56LL);
+      sub_18001D3AC(&v20);
+      v10 = v17(v16, *(unsigned int *)(a1 + 88), &v20);
+      if ( v10 >= 0 )
+        v10 = sub_1803F9460(v18, v20, *(unsigned int *)(a1 + 88), a2);
+    }
+    sub_18001D3AC(&v20);
+  }
+  sub_18001D3AC((__int64 *)&v21);
+  return (unsigned int)v10;
+}

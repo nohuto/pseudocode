@@ -1,0 +1,12 @@
+/*
+ * XREFs of sub_18025AD07 @ 0x18025AD07
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall sub_18025AD07(__int64 a1, __int64 a2)
+{
+  sub_1800E2310((__int64 *)(a2 + 48));
+}

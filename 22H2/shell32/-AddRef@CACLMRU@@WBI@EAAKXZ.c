@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?AddRef@CACLMRU@@WBI@EAAKXZ @ 0x180158840
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CACLMRU::AddRef(__int64 a1)
+{
+  return CACLMRU::AddRef((CACLMRU *)(a1 - 24));
+}

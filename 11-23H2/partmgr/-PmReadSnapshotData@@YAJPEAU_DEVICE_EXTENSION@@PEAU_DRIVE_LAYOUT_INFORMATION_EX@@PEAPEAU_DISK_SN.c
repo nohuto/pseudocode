@@ -1,10 +1,10 @@
 /*
- * XREFs of ?PmReadSnapshotData@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@PEAPEAU_DISK_SNAPSHOT_DATA@@PEAK@Z @ 0x1C001FF7C
+ * XREFs of ?PmReadSnapshotData@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@PEAPEAU_DISK_SNAPSHOT_DATA@@PEAK@Z @ 0x1C00213FC
  * Callers:
- *     PmGetSnapshotData @ 0x1C0003EE0 (PmGetSnapshotData.c)
+ *     PmGetSnapshotData @ 0x1C0003F10 (PmGetSnapshotData.c)
  * Callees:
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
- *     PmGetDriveGeometry @ 0x1C002006C (PmGetDriveGeometry.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
+ *     PmGetDriveGeometry @ 0x1C00214EC (PmGetDriveGeometry.c)
  */
 
 __int64 __fastcall PmReadSnapshotData(
@@ -21,13 +21,13 @@ __int64 __fastcall PmReadSnapshotData(
   DWORD LowPart; // esi
   DWORD v15; // r8d
   DWORD PartitionCount; // r9d
-  union _LARGE_INTEGER v17; // rax
+  LARGE_INTEGER v17; // rax
   LARGE_INTEGER *p_StartingOffset; // rdi
   void *Pool2; // rdi
   PIRP v20; // rax
-  union _LARGE_INTEGER Timeout; // [rsp+40h] [rbp-29h] BYREF
+  LARGE_INTEGER Timeout; // [rsp+40h] [rbp-29h] BYREF
   struct _KEVENT Event; // [rsp+48h] [rbp-21h] BYREF
-  struct _IO_STATUS_BLOCK IoStatusBlock; // [rsp+60h] [rbp-9h] BYREF
+  _IO_STATUS_BLOCK IoStatusBlock; // [rsp+60h] [rbp-9h] BYREF
   __int128 v24; // [rsp+70h] [rbp+7h] BYREF
   __int64 v25; // [rsp+80h] [rbp+17h]
 
@@ -70,7 +70,7 @@ __int64 __fastcall PmReadSnapshotData(
     return (unsigned int)-1073741275;
   while ( 1 )
   {
-    v12 = *(_QWORD *)&a2->PartitionEntry[v11].Mbr - *(_QWORD *)&PARTITION_MSFT_SNAPSHOT_GUID.Data1;
+    v12 = *(_QWORD *)&a2->PartitionEntry[v11].Mbr.PartitionType - *(_QWORD *)&PARTITION_MSFT_SNAPSHOT_GUID.Data1;
     if ( !v12 )
       v12 = *(_QWORD *)a2->PartitionEntry[v11].Gpt.PartitionType.Data4 - *(_QWORD *)PARTITION_MSFT_SNAPSHOT_GUID.Data4;
     if ( !v12 )
@@ -96,7 +96,7 @@ LABEL_18:
             &IoStatusBlock);
     if ( v20 )
     {
-      v20->Tail.Overlay.CurrentStackLocation[-1].Flags |= 2u;
+      *(_BYTE *)(*((_QWORD *)v20 + 23) - 70LL) |= 2u;
       DriveGeometry = IofCallDriver(*((PDEVICE_OBJECT *)a1 + 1), v20);
       if ( DriveGeometry == 259 )
       {

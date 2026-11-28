@@ -1,0 +1,52 @@
+/*
+ * XREFs of ?GetSlideshow@CDesktopWallpaper@@UEAAJPEAPEAUIShellItemArray@@@Z @ 0x1804D9FE0
+ * Callers:
+ *     ?_WriteSlideshow@CDesktopWallpaper@@AEAAJPEAUIStream@@@Z @ 0x1804DC784 (-_WriteSlideshow@CDesktopWallpaper@@AEAAJPEAUIStream@@@Z.c)
+ *     ?s_RegistryChangeCallback_Wallpaper@CDesktopWallpaper@@CAXPEAX@Z @ 0x1804DCAB0 (-s_RegistryChangeCallback_Wallpaper@CDesktopWallpaper@@CAXPEAX@Z.c)
+ * Callees:
+ *     ?_EnsureSlideshow@CDesktopWallpaper@@AEAA_NXZ @ 0x1800B9BBC (-_EnsureSlideshow@CDesktopWallpaper@@AEAA_NXZ.c)
+ *     ?IsSameFile@CMemoryCachedImage@@SA_NPEBG0@Z @ 0x1800C72AC (-IsSameFile@CMemoryCachedImage@@SA_NPEBG0@Z.c)
+ *     ?s_GetTranscodedImagePath@CTranscodedImage@@SAPEAGXZ @ 0x1800C852C (-s_GetTranscodedImagePath@CTranscodedImage@@SAPEAGXZ.c)
+ *     ?s_GetWallpaperHelper@CWallpaperRenderer@@SAJPEAGI@Z @ 0x1800C889C (-s_GetWallpaperHelper@CWallpaperRenderer@@SAJPEAGI@Z.c)
+ *     __security_check_cookie @ 0x1801117C0 (__security_check_cookie.c)
+ *     ?GetSlideshow@CSlideshow@@QEAAJPEAPEAUIShellItemArray@@@Z @ 0x1805660F8 (-GetSlideshow@CSlideshow@@QEAAJPEAPEAUIShellItemArray@@@Z.c)
+ *     ?s_ConvertToShellItemArray@CFileSource@@SAJPEAV1@PEAPEAUIShellItemArray@@@Z @ 0x180569448 (-s_ConvertToShellItemArray@CFileSource@@SAJPEAV1@PEAPEAUIShellItemArray@@@Z.c)
+ */
+
+int __fastcall CDesktopWallpaper::GetSlideshow(CDesktopWallpaper *this, struct IShellItemArray **a2)
+{
+  int result; // eax
+  __int64 v5; // rcx
+  const unsigned __int16 *TranscodedImagePath; // rax
+  unsigned __int16 v7[264]; // [rsp+20h] [rbp-228h] BYREF
+
+  result = -2147467261;
+  if ( a2 )
+  {
+    v5 = *((_QWORD *)this + 127);
+    if ( v5 && (*(_BYTE *)v5 & 8) != 0 )
+    {
+      result = CFileSource::s_ConvertToShellItemArray(*(struct CFileSource **)(v5 + 40), a2);
+    }
+    else
+    {
+      if ( (int)CWallpaperRenderer::s_GetWallpaperHelper(v7) < 0
+        || v7[0]
+        && (TranscodedImagePath = CTranscodedImage::s_GetTranscodedImagePath(),
+            !CMemoryCachedImage::IsSameFile(v7, TranscodedImagePath))
+        || !CDesktopWallpaper::_EnsureSlideshow((CDesktopWallpaper *)((char *)this - 32)) )
+      {
+LABEL_11:
+        result = CShellItemArrayAsCollection_CreateInstance(0LL, &GUID_b63ea76d_1f85_456f_a19c_48159efa858b, a2);
+        if ( result >= 0 )
+          return 1;
+        return result;
+      }
+      result = CSlideshow::GetSlideshow(*((CSlideshow **)this + 126), a2);
+    }
+    if ( result >= 0 )
+      return result;
+    goto LABEL_11;
+  }
+  return result;
+}

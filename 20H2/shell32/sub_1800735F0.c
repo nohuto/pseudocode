@@ -1,0 +1,47 @@
+/*
+ * XREFs of sub_1800735F0 @ 0x1800735F0
+ * Callers:
+ *     sub_180073594 @ 0x180073594 (sub_180073594.c)
+ *     sub_18050FD10 @ 0x18050FD10 (sub_18050FD10.c)
+ * Callees:
+ *     sub_180073B74 @ 0x180073B74 (sub_180073B74.c)
+ *     __security_check_cookie @ 0x180111690 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x18012D900 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall sub_1800735F0(LPCWSTR propName, _QWORD *a2, __int128 *a3, __int64 a4, IUnknown *punk, int *a6)
+{
+  __int128 v6; // xmm0
+  __int64 v9; // rax
+  bool v11; // zf
+  int v12; // eax
+  void *ppvOut[2]; // [rsp+20h] [rbp-38h] BYREF
+  BOOL value; // [rsp+30h] [rbp-28h] BYREF
+
+  v6 = *a3;
+  value = 0;
+  *(_OWORD *)ppvOut = v6;
+  *a6 = 2;
+  sub_180073B74(punk);
+  if ( (value & 0x20000) == 0 )
+  {
+    v9 = -*a2;
+    if ( !*a2 )
+      v9 = -a2[1];
+    if ( (!v9 || !(unsigned int)SHCORE_190(a2))
+      && IUnknown_QueryService(punk, &stru_1805F5140, &stru_1805F4118, ppvOut) >= 0 )
+    {
+      if ( PSPropertyBag_ReadBOOL((IPropertyBag *)ppvOut[0], propName, &value) >= 0 )
+      {
+        v11 = !value;
+        *a6 = 4;
+        v12 = *a6;
+        if ( !v11 )
+          v12 = 12;
+        *a6 = v12;
+      }
+      (*(void (__fastcall **)(void *))(*(_QWORD *)ppvOut[0] + 16LL))(ppvOut[0]);
+    }
+  }
+  return 0LL;
+}

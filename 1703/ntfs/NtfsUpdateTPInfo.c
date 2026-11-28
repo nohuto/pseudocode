@@ -1,0 +1,243 @@
+/*
+ * XREFs of NtfsUpdateTPInfo @ 0x1C019D400
+ * Callers:
+ *     NtfsInitializeClusterAllocation @ 0x1C01282AC (NtfsInitializeClusterAllocation.c)
+ *     NtfsSetTPMap @ 0x1C019CBA8 (NtfsSetTPMap.c)
+ * Callees:
+ *     NtfsRaiseStatusInternal @ 0x1C0020E08 (NtfsRaiseStatusInternal.c)
+ *     NtfsStatusTraceAndDebugInternal @ 0x1C0029E0C (NtfsStatusTraceAndDebugInternal.c)
+ *     memset @ 0x1C002A640 (memset.c)
+ *     NtfsDeviceIoControlAsync3 @ 0x1C00A8958 (NtfsDeviceIoControlAsync3.c)
+ *     NtfsSyncTPMap @ 0x1C019D1D0 (NtfsSyncTPMap.c)
+ */
+
+void __fastcall NtfsUpdateTPInfo(__int64 a1, char a2)
+{
+  __int64 v3; // r14
+  unsigned __int64 v4; // r12
+  __int64 v5; // rax
+  unsigned __int64 v6; // rsi
+  unsigned int v7; // ebx
+  char v8; // di
+  size_t v9; // rax
+  _DWORD *PoolWithTag; // r15
+  __int64 v11; // rax
+  __int64 v12; // rax
+  __int64 v13; // r8
+  int v14; // ebx
+  __int64 v15; // rcx
+  unsigned int v16; // eax
+  __int64 v17; // rdi
+  __int64 v18; // rax
+  __int64 v19; // rax
+  char v20; // cl
+  unsigned __int64 v21; // r8
+  unsigned int v22; // eax
+  ULONG v23; // esi
+  unsigned int v24; // ebx
+  PVOID v25; // rdi
+  unsigned __int64 v26; // rax
+  PVOID v27; // [rsp+38h] [rbp-D0h]
+  unsigned __int64 v28; // [rsp+68h] [rbp-A0h]
+  PIRP Irp; // [rsp+80h] [rbp-88h] BYREF
+  __int64 v30; // [rsp+88h] [rbp-80h]
+  size_t Size; // [rsp+90h] [rbp-78h]
+  unsigned __int64 v32; // [rsp+98h] [rbp-70h]
+  unsigned __int64 v33; // [rsp+A0h] [rbp-68h]
+  unsigned __int64 v34; // [rsp+A8h] [rbp-60h]
+  __int64 v35; // [rsp+B0h] [rbp-58h]
+  struct _KEVENT Event; // [rsp+B8h] [rbp-50h] BYREF
+  char v37; // [rsp+110h] [rbp+8h]
+  unsigned __int64 v38; // [rsp+110h] [rbp+8h]
+  unsigned __int32 v40; // [rsp+120h] [rbp+18h]
+  char *v41; // [rsp+120h] [rbp+18h]
+  unsigned int v42; // [rsp+128h] [rbp+20h]
+
+  v3 = *(_QWORD *)(a1 + 64);
+  v4 = 0LL;
+  v5 = *(_QWORD *)(v3 + 288) << *(_BYTE *)(v3 + 480);
+  v6 = v5 + 1;
+  v33 = v5 + 1;
+  v28 = v5 + 1;
+  v30 = 0x10000000LL;
+  v7 = ((((unsigned int)(((v5 + 0xFFFFFFF) & 0xFFFFFFFFF0000000uLL) >> 28) + 7) >> 3) + 3) & 0xFFFFFFFC;
+  v8 = 0;
+  v37 = 0;
+  while ( 1 )
+  {
+LABEL_2:
+    v42 = v7 + 80;
+    v9 = v7 + 80;
+    if ( v7 + 80 < 0x40 )
+      v9 = 64LL;
+    Size = v9;
+    PoolWithTag = ExAllocatePoolWithTag((POOL_TYPE)512, (unsigned int)v9, 0x4246744Eu);
+    if ( PoolWithTag )
+      break;
+    v7 >>= 1;
+    if ( !v7 )
+    {
+      if ( NtfsStatusDebugFlags )
+        NtfsStatusTraceAndDebugInternal(a1, 0xC000009A, 279574LL);
+      NtfsRaiseStatusInternal(a1, -1073741670, 0, 0, 279574LL);
+    }
+  }
+  while ( 1 )
+  {
+    memset(PoolWithTag, 0, Size);
+    *PoolWithTag = 28;
+    PoolWithTag[1] = -2147483643;
+    PoolWithTag[3] = 32;
+    PoolWithTag[4] = 16;
+    v11 = (unsigned int)PoolWithTag[3];
+    *(_DWORD *)((char *)PoolWithTag + v11) = 1;
+    *(_DWORD *)((char *)PoolWithTag + v11 + 4) = 16;
+    *(_DWORD *)((char *)PoolWithTag + v11 + 12) = 40;
+    if ( v8 )
+    {
+      PoolWithTag[5] = 48;
+      PoolWithTag[6] = 16;
+      v12 = (unsigned int)PoolWithTag[5];
+      *(_QWORD *)((char *)PoolWithTag + v12) = v4;
+      *(_QWORD *)((char *)PoolWithTag + v12 + 8) = v6;
+    }
+    else
+    {
+      PoolWithTag[2] |= 1u;
+    }
+    KeInitializeEvent(&Event, NotificationEvent, 0);
+    LODWORD(v27) = v42;
+    v14 = NtfsDeviceIoControlAsync3(
+            *(_QWORD *)(v3 + 216),
+            v3,
+            v13,
+            (__int64)NtfsDsmMapOrAllocationCompletionRoutine,
+            (__int64)&Event,
+            (__int64)PoolWithTag,
+            0x40u,
+            v27,
+            1,
+            0LL,
+            &Irp);
+    v40 = v14;
+    if ( v14 >= 0 )
+    {
+      KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
+      v14 = *((_DWORD *)Irp + 12);
+      v40 = v14;
+      IoFreeIrp(Irp);
+      Irp = 0LL;
+    }
+    if ( v14 == -1073741789 )
+    {
+      v6 >>= 1;
+      v28 = v6;
+      v34 = v6;
+      if ( !v6 )
+      {
+        if ( NtfsStatusDebugFlags )
+          NtfsStatusTraceAndDebugInternal(a1, 0xC000009A, 279650LL);
+        NtfsRaiseStatusInternal(a1, -1073741670, 0, 0, 279650LL);
+      }
+      goto LABEL_20;
+    }
+    if ( v14 < 0 )
+    {
+      if ( NtfsStatusDebugFlags )
+        NtfsStatusTraceAndDebugInternal(a1, v40, 279659LL);
+      NtfsRaiseStatusInternal(a1, v40, 0, 0, 279659LL);
+    }
+    v15 = (unsigned int)PoolWithTag[7];
+    if ( (unsigned int)v15 < 0x24 || (v16 = PoolWithTag[8], v16 < 0x28) || (unsigned int)v15 + v16 > v42 )
+    {
+      if ( NtfsStatusDebugFlags )
+        NtfsStatusTraceAndDebugInternal(a1, 0xC0000183, 279670LL);
+      NtfsRaiseStatusInternal(a1, -1073741437, 0, 0, 279670LL);
+    }
+    v17 = (__int64)PoolWithTag + v15;
+    v41 = (char *)PoolWithTag + v15;
+    if ( v37 )
+    {
+      v18 = *(_QWORD *)(v17 + 8);
+      if ( v18 != v30 )
+      {
+        v30 = *(_QWORD *)(v17 + 8);
+        v35 = v18;
+        v7 = ((((unsigned int)((-v18 & (unsigned __int64)(v18 + (*(_QWORD *)(v3 + 288) << *(_BYTE *)(v3 + 480)) - 1LL))
+                             / v18)
+              + 7) >> 3)
+            + 3) & 0xFFFFFFFC;
+        ExFreePoolWithTag(PoolWithTag, 0);
+        v8 = v37;
+        goto LABEL_2;
+      }
+    }
+    if ( a2 )
+    {
+      *(_DWORD *)(v3 + 8228) |= 1u;
+      RtlClearAllBits((PRTL_BITMAP)(v3 + 8200));
+      RtlSetBit((PRTL_BITMAP)(v3 + 8200), 0);
+      *(_QWORD *)(v3 + 280) = *(_QWORD *)(v3 + 8248) / (unsigned __int64)*(unsigned int *)(v3 + 348);
+    }
+    else if ( !v4 )
+    {
+      if ( *(_QWORD *)(v17 + 16) % (unsigned __int64)*(unsigned int *)(v3 + 348) )
+        break;
+      v19 = *(_QWORD *)(v17 + 8);
+      *(_QWORD *)(v3 + 8216) = v19;
+      v20 = *(_BYTE *)(v3 + 480);
+      *(_DWORD *)(v3 + 8224) = (v19 + *(unsigned int *)(v3 + 472)) >> v20;
+      v38 = *(_QWORD *)(v3 + 288) << v20;
+      v21 = *(_QWORD *)(v17 + 16);
+      *(_QWORD *)(v3 + 8248) = v21;
+      *(_QWORD *)(v3 + 8240) = v21;
+      if ( v38 < v21 )
+        v22 = 0;
+      else
+        v22 = (v21 != 0) + (unsigned int)((v38 - v21) / *(_QWORD *)(v3 + 8216));
+      v23 = v22 + 1;
+      v24 = (((v22 + 8) >> 3) + 3) & 0xFFFFFFFC;
+      v25 = ExAllocatePoolWithTag((POOL_TYPE)17, v24, 0x4246744Eu);
+      memset(v25, 0, v24);
+      RtlInitializeBitMap((PRTL_BITMAP)(v3 + 8200), (PULONG)v25, v23);
+      if ( v23 <= 1 )
+      {
+        v26 = *(_QWORD *)(v3 + 8248);
+        if ( v38 < v26 )
+          v26 = v38;
+        *(_QWORD *)(v3 + 8248) = v26;
+      }
+      else
+      {
+        *(_QWORD *)(v3 + 8256) = (*(_QWORD *)(v3 + 288) * (unsigned __int64)*(unsigned int *)(v3 + 348)
+                                - *(_QWORD *)(v3 + 8248))
+                               % *(_QWORD *)(v3 + 8216);
+      }
+      RtlSetBit((PRTL_BITMAP)(v3 + 8200), 0);
+      *(_QWORD *)(v3 + 280) = *(_QWORD *)(v3 + 8248) / (unsigned __int64)*(unsigned int *)(v3 + 348);
+      v17 = (__int64)v41;
+      v6 = v28;
+    }
+    NtfsSyncTPMap(a1, v4, v17);
+    *(_DWORD *)(v3 + 8228) &= ~1u;
+    if ( !v4 )
+    {
+      v4 = *(_QWORD *)(v3 + 8248);
+      v32 = v4;
+    }
+    v4 += *(_QWORD *)(v17 + 8) * *(unsigned int *)(v17 + 24);
+    v32 = v4;
+    if ( v4 >= v33 )
+      break;
+    if ( v6 + v4 > v33 )
+    {
+      v6 = v33 - v4;
+      v28 = v33 - v4;
+      v34 = v33 - v4;
+    }
+LABEL_20:
+    v8 = 1;
+    v37 = 1;
+  }
+  ExFreePoolWithTag(PoolWithTag, 0);
+}

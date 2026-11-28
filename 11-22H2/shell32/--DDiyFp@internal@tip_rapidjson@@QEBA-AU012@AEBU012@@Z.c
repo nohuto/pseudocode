@@ -1,0 +1,20 @@
+/*
+ * XREFs of ??DDiyFp@internal@tip_rapidjson@@QEBA?AU012@AEBU012@@Z @ 0x18027F2A0
+ * Callers:
+ *     ?StrtodDiyFp@internal@tip_rapidjson@@YA_NPEBD_K1HPEAN@Z @ 0x180285EE0 (-StrtodDiyFp@internal@tip_rapidjson@@YA_NPEBD_K1HPEAN@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall tip_rapidjson::internal::DiyFp::operator*(unsigned __int64 *a1, __int64 a2, unsigned __int64 *a3)
+{
+  unsigned __int128 v4; // rax
+
+  v4 = *a1 * (unsigned __int128)*a3;
+  if ( (v4 & 0x8000000000000000uLL) != 0LL )
+    ++*((_QWORD *)&v4 + 1);
+  *(_QWORD *)&v4 = a2;
+  *(_DWORD *)(a2 + 8) = *((_DWORD *)a3 + 2) + *((_DWORD *)a1 + 2) + 64;
+  *(_QWORD *)a2 = *((_QWORD *)&v4 + 1);
+  return v4;
+}

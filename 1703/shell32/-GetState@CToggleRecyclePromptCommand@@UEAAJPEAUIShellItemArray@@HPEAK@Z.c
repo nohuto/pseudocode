@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?GetState@CToggleRecyclePromptCommand@@UEAAJPEAUIShellItemArray@@HPEAK@Z @ 0x18001B280
+ * Callers:
+ *     <none>
+ * Callees:
+ *     SHGetSetSettings @ 0x1800CE880 (SHGetSetSettings.c)
+ *     SHRestricted @ 0x1800CF300 (SHRestricted.c)
+ */
+
+__int64 __fastcall CToggleRecyclePromptCommand::GetState(
+        CToggleRecyclePromptCommand *this,
+        struct IShellItemArray *a2,
+        __int64 a3,
+        unsigned int *a4)
+{
+  int v6; // eax
+  bool v7; // zf
+  $D321FDA48A4D82B6F6ABB6499405B63E v9; // [rsp+20h] [rbp-28h] BYREF
+
+  *a4 = 4;
+  if ( SHRestricted(REST_BITBUCKCONFIRMDELETE) )
+  {
+    *a4 |= 1u;
+  }
+  else
+  {
+    SHGetSetSettings(&v9, 0x8000u, 0);
+    v6 = -__CFSHR__(*(_DWORD *)&v9, 3);
+    v7 = !__CFSHR__(*(_DWORD *)&v9, 3);
+    if ( !__CFSHR__(*(_DWORD *)&v9, 3) )
+    {
+      *a4 |= 8u;
+      v7 = v6 == 0;
+    }
+    *((_BYTE *)this + 12) = v7;
+  }
+  return 0LL;
+}

@@ -1,0 +1,32 @@
+/*
+ * XREFs of ?SetDomainName@CUser@@QEAAKPEBG@Z @ 0x14003FD2C
+ * Callers:
+ *     ?UpdateUserNames@CUser@@AEAAKXZ @ 0x140037704 (-UpdateUserNames@CUser@@AEAAKXZ.c)
+ * Callees:
+ *     memcpy_0 @ 0x1400AC3E4 (memcpy_0.c)
+ */
+
+__int64 __fastcall CUser::SetDomainName(HANDLE *this, const unsigned __int16 *a2)
+{
+  unsigned int v4; // ebx
+  __int64 v5; // rdi
+  void *v6; // rax
+
+  v4 = 0;
+  v5 = -1LL;
+  do
+    ++v5;
+  while ( a2[v5] );
+  v6 = HeapAlloc(this[1], 8u, 2LL * (unsigned int)(v5 + 1));
+  this[13] = v6;
+  if ( v6 )
+  {
+    memcpy_0(v6, a2, 2LL * (unsigned int)(v5 + 1));
+    *((_WORD *)this[13] + (unsigned int)v5) = 0;
+  }
+  else
+  {
+    return 14;
+  }
+  return v4;
+}

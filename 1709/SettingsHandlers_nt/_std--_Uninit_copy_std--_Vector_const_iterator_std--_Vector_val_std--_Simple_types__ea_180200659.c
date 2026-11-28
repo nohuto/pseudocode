@@ -1,0 +1,19 @@
+/*
+ * XREFs of _std::_Uninit_copy_std::_Vector_const_iterator_std::_Vector_val_std::_Simple_types_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short__________std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short________ptr64_std::allocator_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short________::_1_::catch$1 @ 0x180200659
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _CxxThrowException_0 @ 0x180016206 (_CxxThrowException_0.c)
+ *     ??_G?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAAPEAXI@Z @ 0x180056520 (--_G-$basic_string@GU-$char_traits@G@std@@V-$allocator@G@2@@std@@QEAAPEAXI@Z.c)
+ */
+
+void __fastcall __noreturn std::_Uninit_copy_std::_Vector_const_iterator_std::_Vector_val_std::_Simple_types_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short__________std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short________ptr64_std::allocator_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short________::_1_::catch_1(
+        __int64 a1,
+        __int64 a2)
+{
+  void **i; // rbx
+
+  for ( i = *(void ***)(a2 + 104); i != *(void ***)(a2 + 96); i += 4 )
+    std::wstring::`scalar deleting destructor'(i);
+  throw;
+}

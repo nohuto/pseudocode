@@ -1,0 +1,14 @@
+/*
+ * XREFs of ??1COpenMetadataProp@@QEAA@XZ @ 0x18048E8C8
+ * Callers:
+ *     _XmlToPropsEngine::_ProcessElement_::_1_::dtor$1 @ 0x18049380A (_XmlToPropsEngine--_ProcessElement_--_1_--dtor$1.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall COpenMetadataProp::~COpenMetadataProp(LPVOID *this)
+{
+  CoTaskMemFree(*this);
+  *this = 0LL;
+  *((_WORD *)this + 4) = 31;
+}

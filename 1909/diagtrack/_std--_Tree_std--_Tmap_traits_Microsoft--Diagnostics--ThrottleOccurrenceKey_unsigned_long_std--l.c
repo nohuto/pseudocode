@@ -1,0 +1,18 @@
+/*
+ * XREFs of _std::_Tree_std::_Tmap_traits_Microsoft::Diagnostics::ThrottleOccurrenceKey_unsigned_long_std::less_Microsoft::Diagnostics::ThrottleOccurrenceKey__std::allocator_std::pair_Microsoft::Diagnostics::ThrottleOccurrenceKey_const__unsigned_long____0___::_Insert_hint_std::pair_Microsoft::Diagnostics::ThrottleOccurrenceKey_const__unsigned_long__&_std::_Tree_node_std::pair_Microsoft::Diagnostics::ThrottleOccurrenceKey_const__unsigned_long__void_______::_1_::catch$53 @ 0x180235649
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _CxxThrowException_0 @ 0x18000CA70 (_CxxThrowException_0.c)
+ *     ?_Destroy_if_node@?$_Tree@V?$_Tmap_traits@UThrottleOccurrenceKey@Diagnostics@Microsoft@@KU?$less@UThrottleOccurrenceKey@Diagnostics@Microsoft@@@std@@V?$allocator@U?$pair@$$CBUThrottleOccurrenceKey@Diagnostics@Microsoft@@K@std@@@5@$0A@@std@@@std@@IEAAXPEAU?$_Tree_node@U?$pair@$$CBUThrottleOccurrenceKey@Diagnostics@Microsoft@@K@std@@PEAX@2@@Z @ 0x180239630 (-_Destroy_if_node@-$_Tree@V-$_Tmap_traits@UThrottleOccurrenceKey@Diagnostics@Microsoft@@KU-$less.c)
+ */
+
+void __fastcall __noreturn std::_Tree_std::_Tmap_traits_Microsoft::Diagnostics::ThrottleOccurrenceKey_unsigned_long_std::less_Microsoft::Diagnostics::ThrottleOccurrenceKey__std::allocator_std::pair_Microsoft::Diagnostics::ThrottleOccurrenceKey_const__unsigned_long____0___::_Insert_hint_std::pair_Microsoft::Diagnostics::ThrottleOccurrenceKey_const__unsigned_long____std::_Tree_node_std::pair_Microsoft::Diagnostics::ThrottleOccurrenceKey_const__unsigned_long__void_______::_1_::catch_53(
+        __int64 a1,
+        __int64 a2)
+{
+  std::_Tree<std::_Tmap_traits<Microsoft::Diagnostics::ThrottleOccurrenceKey,unsigned long,std::less<Microsoft::Diagnostics::ThrottleOccurrenceKey>,std::allocator<std::pair<Microsoft::Diagnostics::ThrottleOccurrenceKey const,unsigned long>>,0>>::_Destroy_if_node(
+    a1,
+    *(_QWORD *)(a2 + 160));
+  throw;
+}

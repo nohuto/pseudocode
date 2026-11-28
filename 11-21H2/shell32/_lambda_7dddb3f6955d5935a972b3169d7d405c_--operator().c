@@ -1,0 +1,15 @@
+/*
+ * XREFs of _lambda_7dddb3f6955d5935a972b3169d7d405c_::operator() @ 0x1802511C0
+ * Callers:
+ *     CSRWLockResourceGuardBase::ExecuteReader__lambda_7dddb3f6955d5935a972b3169d7d405c___ @ 0x18025091C (CSRWLockResourceGuardBase--ExecuteReader__lambda_7dddb3f6955d5935a972b3169d7d405c___.c)
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __fastcall lambda_7dddb3f6955d5935a972b3169d7d405c_::operator()(LPWSTR ***a1)
+{
+  if ( (*a1)[144] )
+    return SHStrDupW((LPCWSTR)(*a1)[144], *a1[1]);
+  else
+    return -2147467263;
+}

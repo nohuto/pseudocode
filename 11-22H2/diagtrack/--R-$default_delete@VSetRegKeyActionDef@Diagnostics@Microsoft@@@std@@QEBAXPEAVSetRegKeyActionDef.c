@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??R?$default_delete@VSetRegKeyActionDef@Diagnostics@Microsoft@@@std@@QEBAXPEAVSetRegKeyActionDef@Diagnostics@Microsoft@@@Z @ 0x180167074
+ * Callers:
+ *     ??1?$unique_ptr@VSetRegKeyActionDef@Diagnostics@Microsoft@@U?$default_delete@VSetRegKeyActionDef@Diagnostics@Microsoft@@@std@@@std@@QEAA@XZ @ 0x180246E48 (--1-$unique_ptr@VSetRegKeyActionDef@Diagnostics@Microsoft@@U-$default_delete@VSetRegKeyActionDef.c)
+ *     ?_Destroy@?$_Ref_count_resource@PEAVSetRegKeyActionDef@Diagnostics@Microsoft@@U?$default_delete@VSetRegKeyActionDef@Diagnostics@Microsoft@@@std@@@std@@EEAAXXZ @ 0x180247FA0 (-_Destroy@-$_Ref_count_resource@PEAVSetRegKeyActionDef@Diagnostics@Microsoft@@U-$default_delete@.c)
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop @ 0x1803474B0 (_guard_xfg_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall std::default_delete<Microsoft::Diagnostics::SetRegKeyActionDef>::operator()(__int64 a1, __int64 a2)
+{
+  __int64 result; // rax
+
+  if ( a2 )
+    return (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)a2 + 64LL))(a2, 1LL);
+  return result;
+}

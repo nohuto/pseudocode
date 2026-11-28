@@ -1,8 +1,8 @@
 /*
- * XREFs of PmIsOverlap @ 0x1C0004E2C
+ * XREFs of PmIsOverlap @ 0x1C0004E7C
  * Callers:
  *     ?PmWrite@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C00017A0 (-PmWrite@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
- *     PmIoctlRedirect @ 0x1C001DAB0 (PmIoctlRedirect.c)
+ *     PmIoctlRedirect @ 0x1C001EF30 (PmIoctlRedirect.c)
  * Callees:
  *     <none>
  */

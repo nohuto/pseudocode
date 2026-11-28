@@ -1,0 +1,24 @@
+/*
+ * XREFs of ??$GetConditionOperationResult@N@DeviceCapabilitiesW@Internal@Windows@@YA_NNNW4tagCONDITION_OPERATION@@@Z @ 0x180411360
+ * Callers:
+ *     ?IsScreenPresentMatchingSizeCondition@DeviceCapabilitiesW@Internal@Windows@@YA_NMW4tagCONDITION_OPERATION@@@Z @ 0x18041251C (-IsScreenPresentMatchingSizeCondition@DeviceCapabilitiesW@Internal@Windows@@YA_NMW4tagCONDITION_.c)
+ * Callees:
+ *     <none>
+ */
+
+bool __fastcall Windows::Internal::DeviceCapabilitiesW::GetConditionOperationResult<double>(
+        double a1,
+        double a2,
+        int a3)
+{
+  char v3; // cl
+  int v4; // r8d
+
+  v3 = 0;
+  v4 = a3 - 4;
+  if ( !v4 )
+    return a1 > a2;
+  if ( v4 == 1 )
+    return a2 >= a1;
+  return v3;
+}

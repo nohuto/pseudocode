@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?OnCompleted@COperationStatusTile@@UEAAXXZ @ 0x1802A2880
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?ForceCompleteOrAbandonAnimation@CAnimationTerminator@COperationStatusTile@@QEAA_N_NW4ANIM_PROGRESS_STATUS@CopyTileAnimationUtils@@@Z @ 0x1802A1194 (-ForceCompleteOrAbandonAnimation@CAnimationTerminator@COperationStatusTile@@QEAA_N_NW4ANIM_PROGR.c)
+ *     ?_SetCancelButtonEnabled@COperationStatusTile@@AEAAX_N@Z @ 0x1802AFEA4 (-_SetCancelButtonEnabled@COperationStatusTile@@AEAAX_N@Z.c)
+ *     ?_SetIndeterminateMode@COperationStatusTile@@AEAAX_N@Z @ 0x1802B07F0 (-_SetIndeterminateMode@COperationStatusTile@@AEAAX_N@Z.c)
+ *     ?_SetPauseButtonEnabled@COperationStatusTile@@AEAAX_N@Z @ 0x1802B0C04 (-_SetPauseButtonEnabled@COperationStatusTile@@AEAAX_N@Z.c)
+ */
+
+void __fastcall COperationStatusTile::OnCompleted(COperationStatusTile *this, __int64 a2)
+{
+  COperationStatusTile *v2; // rbx
+  COperationStatusTile *v3; // [rsp+30h] [rbp+8h] BYREF
+
+  v2 = (COperationStatusTile *)((char *)this - 56);
+  v3 = (COperationStatusTile *)((char *)this - 56);
+  _InterlockedIncrement((volatile signed __int32 *)this + 2);
+  if ( !COperationStatusTile::CAnimationTerminator::ForceCompleteOrAbandonAnimation((__int64)&v3, a2, 6u) )
+  {
+    COperationStatusTile::_SetIndeterminateMode(v2, 0);
+    COperationStatusTile::_SetCancelButtonEnabled(v2, 0);
+    COperationStatusTile::_SetPauseButtonEnabled(v2, 0);
+  }
+  COperationStatusTile::Release(v3);
+}

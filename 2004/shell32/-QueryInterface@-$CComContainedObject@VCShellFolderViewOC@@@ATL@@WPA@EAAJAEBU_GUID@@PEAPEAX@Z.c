@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?QueryInterface@?$CComContainedObject@VCShellFolderViewOC@@@ATL@@WPA@EAAJAEBU_GUID@@PEAPEAX@Z @ 0x180137310
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall ATL::CComContainedObject<CShellFolderViewOC>::QueryInterface(__int64 a1)
+{
+  return ATL::CComContainedObject<CShellFolderViewOC>::QueryInterface(a1 - 240);
+}

@@ -1,0 +1,68 @@
+/*
+ * XREFs of WPP_SF_dZZ @ 0x140171FD4
+ * Callers:
+ *     UQoSDeletePolicyByNameInternal @ 0x14017071C (UQoSDeletePolicyByNameInternal.c)
+ * Callees:
+ *     _guard_dispatch_icall @ 0x1401B7120 (_guard_dispatch_icall.c)
+ */
+
+__int64 __fastcall WPP_SF_dZZ(__int64 a1, __int64 a2, __int64 a3, int a4, unsigned __int16 *a5, unsigned __int16 *a6)
+{
+  const wchar_t *v6; // rdx
+  const wchar_t *v7; // r11
+  const wchar_t *v8; // r9
+  __int64 v10; // r10
+  __int64 v11; // r8
+  const wchar_t *v12; // rcx
+  bool v13; // zf
+  int v15; // [rsp+A8h] [rbp+20h] BYREF
+
+  v15 = a4;
+  v6 = a6;
+  v7 = L"NULL";
+  v8 = a5;
+  v10 = 8LL;
+  if ( a6 )
+  {
+    v11 = *a6;
+    if ( *a6 )
+    {
+      v12 = (const wchar_t *)*((_QWORD *)a6 + 1);
+      goto LABEL_6;
+    }
+  }
+  else
+  {
+    v11 = 8LL;
+  }
+  v12 = L"NULL";
+LABEL_6:
+  if ( !a6 )
+    v6 = L"\b";
+  v13 = a5 == 0LL;
+  if ( a5 )
+  {
+    v10 = *a5;
+    if ( *a5 )
+      v7 = (const wchar_t *)*((_QWORD *)a5 + 1);
+    v13 = a5 == 0LL;
+  }
+  if ( v13 )
+    v8 = L"\b";
+  return pfnWppTraceMessage(
+           a1,
+           43LL,
+           &WPP_b9f8974f54e43408642cf28c1ad9ee77_Traceguids,
+           47LL,
+           &v15,
+           4LL,
+           v8,
+           2LL,
+           v7,
+           v10,
+           v6,
+           2LL,
+           v12,
+           v11,
+           0LL);
+}

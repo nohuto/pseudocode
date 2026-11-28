@@ -1,0 +1,17 @@
+/*
+ * XREFs of wil::details::lambda_call__lambda_9ddba5a541bf7beb39655203dfda86cf___::_lambda_call__lambda_9ddba5a541bf7beb39655203dfda86cf___ @ 0x1805E2FF8
+ * Callers:
+ *     _CNewMenu::_InitMenuPopup_::_1_::dtor$3 @ 0x1805E9F57 (_CNewMenu--_InitMenuPopup_--_1_--dtor$3.c)
+ * Callees:
+ *     ?FreeNewMenuEntries@@YAXAEAV?$CCoSimpleArray@PEAUNewMenuEntry@@$0PPPPPPPO@V?$CSimpleArrayStandardCompareHelper@PEAUNewMenuEntry@@@@@@@Z @ 0x18006D334 (-FreeNewMenuEntries@@YAXAEAV-$CCoSimpleArray@PEAUNewMenuEntry@@$0PPPPPPPO@V-$CSimpleArrayStandar.c)
+ */
+
+void __fastcall wil::details::lambda_call__lambda_9ddba5a541bf7beb39655203dfda86cf___::_lambda_call__lambda_9ddba5a541bf7beb39655203dfda86cf___(
+        __int64 a1)
+{
+  if ( *(_BYTE *)(a1 + 8) )
+  {
+    *(_BYTE *)(a1 + 8) = 0;
+    FreeNewMenuEntries(*(_QWORD **)a1);
+  }
+}

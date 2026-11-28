@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?GetChangeCount@CObservableItem@@UEAAJPEAI@Z @ 0x18016E6E0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CObservableItem::GetChangeCount(CObservableItem *this, unsigned int *a2)
+{
+  *a2 = *((_DWORD *)this + 37);
+  return 0LL;
+}

@@ -3,20 +3,20 @@
  * Callers:
  *     <none>
  * Callees:
- *     PmIsOverlap @ 0x1C0004E2C (PmIsOverlap.c)
- *     _guard_dispatch_icall_nop @ 0x1C000B6C0 (_guard_dispatch_icall_nop.c)
- *     McTemplateK0pxxu_EtwWriteTransfer @ 0x1C000CA94 (McTemplateK0pxxu_EtwWriteTransfer.c)
- *     PmRedirectRequest @ 0x1C000F320 (PmRedirectRequest.c)
+ *     PmIsOverlap @ 0x1C0004E7C (PmIsOverlap.c)
+ *     _guard_dispatch_icall_nop @ 0x1C000C220 (_guard_dispatch_icall_nop.c)
+ *     McTemplateK0pxxu_EtwWriteTransfer @ 0x1C000D614 (McTemplateK0pxxu_EtwWriteTransfer.c)
+ *     PmRedirectRequest @ 0x1C000FEB0 (PmRedirectRequest.c)
  */
 
 NTSTATUS __fastcall PmWrite(struct _DEVICE_OBJECT *a1, struct _IRP *a2)
 {
-  _DWORD *DeviceExtension; // rbx
-  struct _IO_STACK_LOCATION *CurrentStackLocation; // rdx
-  PVOID v6; // r14
-  struct _IO_STACK_LOCATION *v7; // rsi
-  struct _IO_STACK_LOCATION *v8; // rcx
-  void *Options; // rax
+  __int64 v2; // rbx
+  __int64 v4; // rdx
+  __int64 v6; // r14
+  __int64 v7; // rsi
+  __int64 v8; // rcx
+  __int64 v9; // rax
   char v10; // di
   __int64 v11; // r15
   ULONG64 v12; // rax
@@ -46,43 +46,40 @@ NTSTATUS __fastcall PmWrite(struct _DEVICE_OBJECT *a1, struct _IRP *a2)
   char v37; // [rsp+80h] [rbp+8h]
   unsigned __int64 QpcTimeStamp; // [rsp+88h] [rbp+10h] BYREF
 
-  DeviceExtension = a1->DeviceExtension;
-  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
-  if ( DeviceExtension[130] )
+  v2 = *((_QWORD *)a1 + 8);
+  v4 = *((_QWORD *)a2 + 23);
+  if ( *(_DWORD *)(v2 + 520) )
   {
-    if ( (CurrentStackLocation->Flags & 0x10) == 0
-      && DeviceExtension[162] == 1
-      && (unsigned __int8)((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD))PmIsOverlap)(
-                            a1->DeviceExtension,
-                            (LARGE_INTEGER)CurrentStackLocation->Parameters.Read.ByteOffset.QuadPart,
-                            CurrentStackLocation->Parameters.Read.Length) )
+    if ( (*(_BYTE *)(v4 + 2) & 0x10) == 0
+      && *(_DWORD *)(v2 + 648) == 1
+      && (unsigned __int8)PmIsOverlap(*((_QWORD *)a1 + 8), *(_QWORD *)(v4 + 24), *(unsigned int *)(v4 + 8)) )
     {
-      PmRedirectRequest(DeviceExtension, a2);
+      PmRedirectRequest(v2, a2);
       return 259;
     }
     else
     {
-      v6 = a1->DeviceExtension;
-      v7 = a2->Tail.Overlay.CurrentStackLocation;
+      v6 = *((_QWORD *)a1 + 8);
+      v7 = *((_QWORD *)a2 + 23);
       QpcTimeStamp = 0LL;
-      *(_OWORD *)&v7[-1].MajorFunction = *(_OWORD *)&v7->MajorFunction;
-      *(_OWORD *)&v7[-1].Parameters.NotifyDirectoryEx.CompletionFilter = *(_OWORD *)&v7->Parameters.NotifyDirectoryEx.CompletionFilter;
-      *(_OWORD *)(&v7[-1].Parameters.SetQuota + 6) = *(_OWORD *)(&v7->Parameters.SetQuota + 6);
-      v7[-1].FileObject = v7->FileObject;
-      v7[-1].Control = 0;
-      v8 = a2->Tail.Overlay.CurrentStackLocation;
-      Options = (void *)v7->Parameters.Create.Options;
-      v8[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)PmIoCompletion;
-      v8[-1].Context = Options;
-      v8[-1].Control = -32;
-      v10 = *((_BYTE *)v6 + 704);
-      v11 = *((_QWORD *)v6 + 90);
+      *(_OWORD *)(v7 - 72) = *(_OWORD *)v7;
+      *(_OWORD *)(v7 - 56) = *(_OWORD *)(v7 + 16);
+      *(_OWORD *)(v7 - 40) = *(_OWORD *)(v7 + 32);
+      *(_QWORD *)(v7 - 24) = *(_QWORD *)(v7 + 48);
+      *(_BYTE *)(v7 - 69) = 0;
+      v8 = *((_QWORD *)a2 + 23);
+      v9 = *(unsigned int *)(v7 + 16);
+      *(_QWORD *)(v8 - 16) = PmIoCompletion;
+      *(_QWORD *)(v8 - 8) = v9;
+      *(_BYTE *)(v8 - 69) = -32;
+      v10 = *(_BYTE *)(v6 + 704);
+      v11 = *(_QWORD *)(v6 + 720);
       v12 = KeQueryUnbiasedInterruptTimePrecise(&QpcTimeStamp);
-      v7->Parameters.WMI.ProviderId = v12;
+      *(_QWORD *)(v7 + 8) = v12;
       v13 = v12;
       if ( v10 )
       {
-        v7->MinorFunction = 1;
+        *(_BYTE *)(v7 + 1) = 1;
         if ( IoGetIoPriorityHint(a2) <= IoPriorityLow )
         {
           LOBYTE(v16) = 0;
@@ -90,7 +87,7 @@ NTSTATUS __fastcall PmWrite(struct _DEVICE_OBJECT *a1, struct _IRP *a2)
         }
         else
         {
-          v7->MinorFunction |= 2u;
+          *(_BYTE *)(v7 + 1) |= 2u;
           LOBYTE(v16) = 1;
           v36 = 0x100000001LL;
         }
@@ -127,7 +124,7 @@ NTSTATUS __fastcall PmWrite(struct _DEVICE_OBJECT *a1, struct _IRP *a2)
         }
         if ( v18 )
         {
-          v23 = *((_QWORD *)v6 + 143);
+          v23 = *(_QWORD *)(v6 + 1144);
           if ( (unsigned __int8)PoEnergyEstimationEnabled(v17, LockArray_high, v15, v16) )
           {
             if ( v23 )
@@ -177,22 +174,22 @@ LABEL_32:
       }
       else
       {
-        v7->MinorFunction = 0;
+        *(_BYTE *)(v7 + 1) = 0;
       }
-      v20 = *((_QWORD *)v6 + 89);
+      v20 = *(_QWORD *)(v6 + 712);
       if ( v20 )
       {
         v21 = *(void (__fastcall **)(struct _IRP *))(v20 + 8);
         if ( v21 )
           v21(a2);
       }
-      return IofCallDriver(*((PDEVICE_OBJECT *)v6 + 2), a2);
+      return IofCallDriver(*(PDEVICE_OBJECT *)(v6 + 16), a2);
     }
   }
   else
   {
-    a2->IoStatus.Status = -1073741662;
-    a2->IoStatus.Information = 0LL;
+    *((_DWORD *)a2 + 12) = -1073741662;
+    *((_QWORD *)a2 + 7) = 0LL;
     IofCompleteRequest(a2, 0);
     return -1073741662;
   }

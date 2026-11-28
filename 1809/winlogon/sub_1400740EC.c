@@ -1,0 +1,26 @@
+/*
+ * XREFs of sub_1400740EC @ 0x1400740EC
+ * Callers:
+ *     sub_14005ECB8 @ 0x14005ECB8 (sub_14005ECB8.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall sub_1400740EC(__int64 a1, __int64 a2, __int64 a3)
+{
+  unsigned int v4; // ebx
+
+  v4 = 0;
+  *(_DWORD *)a3 = 0;
+  if ( !RegOpenKeyExW(
+          HKEY_LOCAL_MACHINE,
+          L"Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon\\AlternateShells\\AvailableShells",
+          0,
+          0x20019u,
+          (PHKEY)(a3 + 8)) )
+  {
+    v4 = 1;
+    *(_DWORD *)a3 = 1;
+  }
+  return v4;
+}

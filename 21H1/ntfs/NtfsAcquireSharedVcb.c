@@ -1,0 +1,126 @@
+/*
+ * XREFs of NtfsAcquireSharedVcb @ 0x1C01006E0
+ * Callers:
+ *     NtfsPreRequestProcessingExtend @ 0x1C0004280 (NtfsPreRequestProcessingExtend.c)
+ *     NtfsCheckUsnTimeOutWorker @ 0x1C00288A0 (NtfsCheckUsnTimeOutWorker.c)
+ *     NtfsAcquireSharedVcbMounted @ 0x1C002CA20 (NtfsAcquireSharedVcbMounted.c)
+ *     NtfsFlushLsnStreamsWorker @ 0x1C002CC70 (NtfsFlushLsnStreamsWorker.c)
+ *     NtfsRepairObjectId @ 0x1C004E920 (NtfsRepairObjectId.c)
+ *     NtfsCleanQuotaFileMetadata @ 0x1C004F094 (NtfsCleanQuotaFileMetadata.c)
+ *     NtfsGetRepairState @ 0x1C00507F0 (NtfsGetRepairState.c)
+ *     NtfsInitiateRepair @ 0x1C0050AAC (NtfsInitiateRepair.c)
+ *     NtfsSetRepairState @ 0x1C00525FC (NtfsSetRepairState.c)
+ *     NtfsUpdateRepairConfigurationFlags @ 0x1C005349C (NtfsUpdateRepairConfigurationFlags.c)
+ *     NtfsWaitForRepair @ 0x1C00537F0 (NtfsWaitForRepair.c)
+ *     NtfsQueryFileLayout @ 0x1C00CBDA4 (NtfsQueryFileLayout.c)
+ *     NtfsDefragFileInternal @ 0x1C00CD064 (NtfsDefragFileInternal.c)
+ *     NtfsGetVolumeBitmap @ 0x1C00CF00C (NtfsGetVolumeBitmap.c)
+ *     NtfsGetRetrievalPointers @ 0x1C00CF798 (NtfsGetRetrievalPointers.c)
+ *     NtfsQueryDirectory @ 0x1C00DE960 (NtfsQueryDirectory.c)
+ *     NtfsCommonQueryInformation @ 0x1C00E7C70 (NtfsCommonQueryInformation.c)
+ *     NtfsCommonCleanup @ 0x1C00EF2F0 (NtfsCommonCleanup.c)
+ *     NtfsForEachVcb @ 0x1C00FEDDC (NtfsForEachVcb.c)
+ *     NtfsCommonFlushBuffers @ 0x1C00FF9EC (NtfsCommonFlushBuffers.c)
+ *     NtfsReadUsnJournal @ 0x1C01009D0 (NtfsReadUsnJournal.c)
+ *     NtfsGetReparsePoint @ 0x1C0103CCC (NtfsGetReparsePoint.c)
+ *     NtfsPrefetchFile @ 0x1C01043A0 (NtfsPrefetchFile.c)
+ *     NtfsCheckpointVolume @ 0x1C010A290 (NtfsCheckpointVolume.c)
+ *     NtfsCommonSetInformation @ 0x1C010DC70 (NtfsCommonSetInformation.c)
+ *     NtfsTelemetryVolumeInfo @ 0x1C012EC1C (NtfsTelemetryVolumeInfo.c)
+ *     NtfsGetAllocatedClustersCount @ 0x1C012FDC0 (NtfsGetAllocatedClustersCount.c)
+ *     NtfsCommonSetSecurityInfo @ 0x1C0142CB0 (NtfsCommonSetSecurityInfo.c)
+ *     NtfsCommonVolumeOpen @ 0x1C0154034 (NtfsCommonVolumeOpen.c)
+ *     NtfsPingVolume @ 0x1C0154C18 (NtfsPingVolume.c)
+ *     NtfsQueryUsnJournal @ 0x1C0159124 (NtfsQueryUsnJournal.c)
+ *     NtfsNotifyChangeDirectory @ 0x1C01597D4 (NtfsNotifyChangeDirectory.c)
+ *     NtfsTrimUsnJournal @ 0x1C0159CF8 (NtfsTrimUsnJournal.c)
+ *     NtfsGetVolumeData @ 0x1C015E1D8 (NtfsGetVolumeData.c)
+ *     NtfsCorruptionHandling @ 0x1C01618F0 (NtfsCorruptionHandling.c)
+ *     NtfsQueryVolumeCorruptionState @ 0x1C0161AA4 (NtfsQueryVolumeCorruptionState.c)
+ *     NtfsUpdateCorruptionHandlingVolumeSetting @ 0x1C016AD80 (NtfsUpdateCorruptionHandlingVolumeSetting.c)
+ *     TxfShutdownRm @ 0x1C016B530 (TxfShutdownRm.c)
+ *     TxfTransCleanupTxfWriterInformation @ 0x1C016F34C (TxfTransCleanupTxfWriterInformation.c)
+ *     TxfWriteUsnRecordsAtCommitHelper @ 0x1C016FDD0 (TxfWriteUsnRecordsAtCommitHelper.c)
+ *     TxfUsnProcessingForFilesOnModifiedListAtEOT @ 0x1C017036C (TxfUsnProcessingForFilesOnModifiedListAtEOT.c)
+ *     TxfInitializeVolume @ 0x1C017CDF4 (TxfInitializeVolume.c)
+ *     TxfMakeRmLive @ 0x1C01842FC (TxfMakeRmLive.c)
+ *     TxfStartRm @ 0x1C0185FAC (TxfStartRm.c)
+ *     TxfScavengeTxfIds @ 0x1C019D558 (TxfScavengeTxfIds.c)
+ *     NtfsMarkHandle @ 0x1C019E038 (NtfsMarkHandle.c)
+ *     NtfsConsolidateAllFileRecords @ 0x1C01EF210 (NtfsConsolidateAllFileRecords.c)
+ *     NtfsSendTPMapBitNotSetEvent @ 0x1C01F891C (NtfsSendTPMapBitNotSetEvent.c)
+ *     NtfsBuildNormalizedName2 @ 0x1C0201DAC (NtfsBuildNormalizedName2.c)
+ *     NtfsCorruptionWorker @ 0x1C0202690 (NtfsCorruptionWorker.c)
+ *     NtfsEventLogCorruption @ 0x1C0202CC8 (NtfsEventLogCorruption.c)
+ *     NtfsEncryptDecryptOnline @ 0x1C0208878 (NtfsEncryptDecryptOnline.c)
+ *     NtfsChangeVolumeSize @ 0x1C0212DC8 (NtfsChangeVolumeSize.c)
+ *     NtfsEncryptionKeyCtlWalker @ 0x1C0217FB0 (NtfsEncryptionKeyCtlWalker.c)
+ *     NtfsFindFilesOwnedBySid @ 0x1C021883C (NtfsFindFilesOwnedBySid.c)
+ *     NtfsGetBootAreaInfo @ 0x1C0218F08 (NtfsGetBootAreaInfo.c)
+ *     NtfsGetMftRecord @ 0x1C0219198 (NtfsGetMftRecord.c)
+ *     NtfsGetRetrievalPointerBase @ 0x1C02198C4 (NtfsGetRetrievalPointerBase.c)
+ *     NtfsLookupStreamFromCluster @ 0x1C021AB80 (NtfsLookupStreamFromCluster.c)
+ *     NtfsMarkVolumeDirty @ 0x1C021B198 (NtfsMarkVolumeDirty.c)
+ *     NtfsQueryPersistentVolumeState @ 0x1C021F198 (NtfsQueryPersistentVolumeState.c)
+ *     NtfsQueryVolumeNumaInfo @ 0x1C021FAA0 (NtfsQueryVolumeNumaInfo.c)
+ *     NtfsRearrangeFile @ 0x1C0221328 (NtfsRearrangeFile.c)
+ *     NtfsScrubData @ 0x1C0223DA4 (NtfsScrubData.c)
+ *     NtfsSetEncryption @ 0x1C0226E30 (NtfsSetEncryption.c)
+ *     NtfsShuffleFile @ 0x1C022AE9C (NtfsShuffleFile.c)
+ *     NtfsUsnTrackModifiedRanges @ 0x1C022CE98 (NtfsUsnTrackModifiedRanges.c)
+ *     NtfsCommonQueryQuota @ 0x1C0237100 (NtfsCommonQueryQuota.c)
+ *     NtfsCommonSetQuota @ 0x1C0237630 (NtfsCommonSetQuota.c)
+ *     NtfsClearAndVerifyQuotaIndex @ 0x1C0237E18 (NtfsClearAndVerifyQuotaIndex.c)
+ *     NtfsDeleteQuotaIndices @ 0x1C0238604 (NtfsDeleteQuotaIndices.c)
+ *     NtfsDeleteUnusedIds @ 0x1C0238BDC (NtfsDeleteUnusedIds.c)
+ *     NtfsMarkUserLimit @ 0x1C0239CA0 (NtfsMarkUserLimit.c)
+ *     NtfsSaveQuotaFlagsSafe @ 0x1C023B8A8 (NtfsSaveQuotaFlagsSafe.c)
+ *     NtfsVerifyOwnerIndex @ 0x1C023C36C (NtfsVerifyOwnerIndex.c)
+ *     NtfsDeleteReparsePoint @ 0x1C023C8D4 (NtfsDeleteReparsePoint.c)
+ *     NtfsSetReparsePoint @ 0x1C023DAD0 (NtfsSetReparsePoint.c)
+ *     NtfsSetReparsePointEx @ 0x1C023DEC0 (NtfsSetReparsePointEx.c)
+ *     NtfsSendSdsCompactionEvent @ 0x1C02420F4 (NtfsSendSdsCompactionEvent.c)
+ *     NtfsRepairItem @ 0x1C024B3F4 (NtfsRepairItem.c)
+ *     TxfFsctlCreateSecondaryRm @ 0x1C025FB40 (TxfFsctlCreateSecondaryRm.c)
+ *     TxfFsctlListTransLockedFiles @ 0x1C0260340 (TxfFsctlListTransLockedFiles.c)
+ *     TxfOpenNamedAttribute @ 0x1C0263200 (TxfOpenNamedAttribute.c)
+ *     TxfRedoAddTxfFileId @ 0x1C02634BC (TxfRedoAddTxfFileId.c)
+ *     TxfUndoAddTxfFileId @ 0x1C026382C (TxfUndoAddTxfFileId.c)
+ *     TxfDoAddRemoveNameOnAbortRecoveryCheck @ 0x1C026B244 (TxfDoAddRemoveNameOnAbortRecoveryCheck.c)
+ *     TxfDoModifySecurityWork @ 0x1C026CDD8 (TxfDoModifySecurityWork.c)
+ *     TxfDoSetShortNameWork @ 0x1C026D1E8 (TxfDoSetShortNameWork.c)
+ *     TxfDoStdInfoLoggingForExpiredHandles @ 0x1C026E390 (TxfDoStdInfoLoggingForExpiredHandles.c)
+ *     TxfRebuildNamespaceIsolationDuringRecovery @ 0x1C026F7B8 (TxfRebuildNamespaceIsolationDuringRecovery.c)
+ *     TxfRedoCreateNewFile @ 0x1C0271A58 (TxfRedoCreateNewFile.c)
+ *     TxfRedoMoveAttr @ 0x1C0272398 (TxfRedoMoveAttr.c)
+ *     TxfRedoUndoFcbInfoUpdateFile @ 0x1C0274B80 (TxfRedoUndoFcbInfoUpdateFile.c)
+ *     TxfRedoUndoFileRename @ 0x1C02755E4 (TxfRedoUndoFileRename.c)
+ *     TxfUndoMoveAttr @ 0x1C027E154 (TxfUndoMoveAttr.c)
+ *     NtfsCleanUsnJournalMetadata @ 0x1C0280BFC (NtfsCleanUsnJournalMetadata.c)
+ * Callees:
+ *     NtfsRaiseStatusInternal @ 0x1C001C4B4 (NtfsRaiseStatusInternal.c)
+ */
+
+char __fastcall NtfsAcquireSharedVcb(__int64 a1, __int64 a2, char a3)
+{
+  unsigned int v5; // edx
+  void *v8; // rcx
+
+  v5 = *(_DWORD *)(a1 + 288);
+  while ( v5 )
+  {
+    *(_DWORD *)(a1 + 288) = --v5;
+    v8 = *(void **)(a1 + 16 * (v5 + 19LL));
+    if ( v8 )
+    {
+      CcUnpinData(v8);
+      *(_QWORD *)(a1 + 16 * (*(unsigned int *)(a1 + 288) + 19LL)) = 0LL;
+      v5 = *(_DWORD *)(a1 + 288);
+    }
+  }
+  if ( ExAcquireResourceSharedLite((PERESOURCE)(a2 + 2168), *(_BYTE *)(a1 + 8) & 1) )
+    return 1;
+  if ( a3 )
+    NtfsRaiseStatusInternal(a1, -1073741608, 0, 0, 1901681LL);
+  return 0;
+}

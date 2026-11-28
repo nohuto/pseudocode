@@ -1,0 +1,92 @@
+/*
+ * XREFs of NtfsAttachCorruption_BadClusters @ 0x1C01C2760
+ * Callers:
+ *     NtfsFixDataError @ 0x1C0025A44 (NtfsFixDataError.c)
+ * Callees:
+ *     NtfsStatusTraceAndDebugInternal @ 0x1C0031010 (NtfsStatusTraceAndDebugInternal.c)
+ *     NtfsBuildCorruptionCtx_CallStack @ 0x1C01C461C (NtfsBuildCorruptionCtx_CallStack.c)
+ *     NtfsBuildCorruptionDesc_BadClusters @ 0x1C01C4CA0 (NtfsBuildCorruptionDesc_BadClusters.c)
+ *     NtfsInitializeCorruptionRecordHeader @ 0x1C01C7D24 (NtfsInitializeCorruptionRecordHeader.c)
+ *     NtfsInitializeCorruptionReference @ 0x1C01C7DBC (NtfsInitializeCorruptionReference.c)
+ *     NtfsTestCorruptionLru @ 0x1C01C9CDC (NtfsTestCorruptionLru.c)
+ *     NtfsUninitializeCorruptionReference @ 0x1C01CA5A4 (NtfsUninitializeCorruptionReference.c)
+ */
+
+__int64 __fastcall NtfsAttachCorruption_BadClusters(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4,
+        __int64 a5,
+        __int64 a6,
+        __int64 a7,
+        int a8)
+{
+  unsigned __int16 v9; // bx
+  __int64 v10; // r13
+  char v11; // r11
+  __int64 v13; // r14
+  __int64 v14; // r12
+  int v15; // esi
+  int v16; // r9d
+  char v17; // [rsp+20h] [rbp-78h]
+  char v18; // [rsp+50h] [rbp-48h]
+
+  v9 = 2;
+  v10 = *(_QWORD *)(a1 + 64);
+  v11 = 0;
+  v18 = 0;
+  if ( (*(_DWORD *)(*(_QWORD *)(a1 + 104) + 12LL) & 0x400000) != 0 )
+    return 0LL;
+  v13 = a1 + 328;
+  v14 = *(_QWORD *)(a5 + 168);
+  if ( (*(_DWORD *)(v14 + 4) & 0x20100) != 0 || *(_DWORD *)(v14 + 8) < 0x10u )
+    v9 = 2050;
+  if ( (*(_DWORD *)(v10 + 4) & 0x10000000) == 0 )
+  {
+    v9 |= 0x800u;
+    if ( (*(_DWORD *)(a1 + 12) & 0x10000) == 0 )
+      v9 |= 0x100u;
+  }
+  if ( (*(_DWORD *)(a1 + 336) & 1) == 0 )
+  {
+    v17 = 1;
+    v15 = NtfsInitializeCorruptionReference(v13, 0LL, 0LL, 0LL, v17);
+    if ( v15 >= 0 )
+    {
+      v18 = 1;
+      v15 = NtfsInitializeCorruptionRecordHeader(v13, v9);
+      if ( v15 < 0 )
+        goto LABEL_16;
+      v15 = NtfsBuildCorruptionDesc_BadClusters(
+              v13,
+              a5,
+              *(_QWORD *)(v14 + 8),
+              *(_DWORD *)(a5 + 240),
+              *(_WORD *)(a5 + 248) >> 1,
+              *(void **)(a5 + 256),
+              a6,
+              a7,
+              a8);
+      if ( v15 >= 0 )
+      {
+        NtfsBuildCorruptionCtx_CallStack(v13, 803273, 1, v16);
+        NtfsTestCorruptionLru(v10, v13);
+      }
+    }
+    v11 = v18;
+    goto LABEL_16;
+  }
+  v15 = -1073741823;
+LABEL_16:
+  if ( v15 < 0 )
+  {
+    if ( v11 )
+      NtfsUninitializeCorruptionReference(v13);
+    if ( (v9 & 0x100) != 0 || (v9 & 0x800) != 0 && (*(_DWORD *)(v10 + 6832) & 0x400) != 0 )
+      *(_DWORD *)(a1 + 12) |= 0x1000u;
+    else
+      *(_DWORD *)(a1 + 12) |= 0x2000u;
+  }
+  return (unsigned int)v15;
+}

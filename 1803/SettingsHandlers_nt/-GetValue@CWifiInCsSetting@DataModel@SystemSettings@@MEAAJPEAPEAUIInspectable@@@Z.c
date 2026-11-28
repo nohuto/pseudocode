@@ -1,0 +1,54 @@
+/*
+ * XREFs of ?GetValue@CWifiInCsSetting@DataModel@SystemSettings@@MEAAJPEAPEAUIInspectable@@@Z @ 0x1801AC420
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GetResourceStringValue@DataModel@SystemSettings@@YAJPEBGPEAPEAUIInspectable@@@Z @ 0x1800B0B78 (-GetResourceStringValue@DataModel@SystemSettings@@YAJPEBGPEAPEAUIInspectable@@@Z.c)
+ *     ?g_GetPowerSetting@DataModel@SystemSettings@@YAJPEAU_GUID@@PEBU3@1_NPEAK@Z @ 0x1801AD3A8 (-g_GetPowerSetting@DataModel@SystemSettings@@YAJPEAU_GUID@@PEBU3@1_NPEAK@Z.c)
+ */
+
+int __fastcall SystemSettings::DataModel::CWifiInCsSetting::GetValue(
+        SystemSettings::DataModel::CWifiInCsSetting *this,
+        struct IInspectable **a2,
+        __int64 a3,
+        const struct _GUID *a4)
+{
+  unsigned int v4; // ebx
+  int result; // eax
+  struct IInspectable **v8; // r8
+  _DWORD *v9; // rcx
+  unsigned int *v10; // [rsp+28h] [rbp-10h]
+  int v11; // [rsp+48h] [rbp+10h] BYREF
+
+  v4 = 0;
+  v11 = 0;
+  *a2 = 0LL;
+  LOBYTE(a4) = 1;
+  result = SystemSettings::DataModel::g_GetPowerSetting(
+             0LL,
+             (struct _GUID *)&NO_SUBGROUP_GUID,
+             &GUID_CONNECTIVITY_IN_STANDBY,
+             a4,
+             (bool)&v11,
+             v10);
+  if ( result >= 0 )
+  {
+    v9 = &unk_1802BCA88;
+    while ( *v9 != v11 )
+    {
+      ++v4;
+      v9 += 4;
+      if ( v4 >= 3 )
+        goto LABEL_7;
+    }
+    *((_DWORD *)this + 52) = v4;
+    result = SystemSettings::DataModel::GetResourceStringValue(
+               *(&SystemSettings::DataModel::CWifiInCsSetting::_sc_rgOPTIONS + 2 * v4),
+               a2,
+               v8);
+LABEL_7:
+    if ( v4 == 3 )
+      return -2147418113;
+  }
+  return result;
+}

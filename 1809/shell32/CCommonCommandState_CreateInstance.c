@@ -1,0 +1,42 @@
+/*
+ * XREFs of CCommonCommandState_CreateInstance @ 0x18000F9C0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Release@CCommandStateBase@@UEAAKXZ @ 0x18000FB50 (-Release@CCommandStateBase@@UEAAKXZ.c)
+ *     ?HAllocAndZero@DirectUI@@YAPEAX_K@Z @ 0x180050480 (-HAllocAndZero@DirectUI@@YAPEAX_K@Z.c)
+ *     memset_0 @ 0x18012290E (memset_0.c)
+ */
+
+__int64 __fastcall CCommonCommandState_CreateInstance(__int64 a1, const IID *a2, void **a3)
+{
+  unsigned int v5; // edi
+  _QWORD *v6; // rax
+  _QWORD *v7; // rbx
+
+  *a3 = 0LL;
+  v5 = -2147024882;
+  v6 = DirectUI::HAllocAndZero((DirectUI *)0x38, (unsigned __int64)a2);
+  v7 = v6;
+  if ( v6 )
+  {
+    memset_0(v6, 0, 0x38uLL);
+    v7[1] = 0LL;
+    *((_DWORD *)v7 + 8) = 1;
+    v7[5] = 0LL;
+    v7[6] = 0LL;
+    *v7 = &CCommonCommandState::`vftable'{for `CObjectWithSite'};
+    v7[2] = &CCommonCommandState::`vftable'{for `IExplorerCommandState'};
+    v7[3] = &CCommonCommandState::`vftable'{for `IInitializeCommand'};
+  }
+  else
+  {
+    v7 = 0LL;
+  }
+  if ( v7 )
+  {
+    v5 = QISearch(v7, &`CHomeGroupCommandState::QueryInterface'::`2'::qit, a2, a3);
+    CCommandStateBase::Release((CCommandStateBase *)v7);
+  }
+  return v5;
+}

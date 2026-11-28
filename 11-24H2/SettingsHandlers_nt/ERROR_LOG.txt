@@ -1,0 +1,3 @@
+[EXCEPTION] ?MakeMemStreamCopyOfStream@@YAJPEAUIStream@@PEAPEAU1@@Z @ 0x180211434: Hex-Rays returned no pseudocode for 0x180211434
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x180211434'), <traceback object at 0x00000223D1095880>)
+

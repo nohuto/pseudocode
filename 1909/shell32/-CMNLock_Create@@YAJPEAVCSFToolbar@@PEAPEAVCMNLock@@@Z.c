@@ -1,0 +1,49 @@
+/*
+ * XREFs of ?CMNLock_Create@@YAJPEAVCSFToolbar@@PEAPEAVCMNLock@@@Z @ 0x180528CFC
+ * Callers:
+ *     ?_FillDPA@CSFToolbar@@MEAAXK@Z @ 0x180515240 (-_FillDPA@CSFToolbar@@MEAAXK@Z.c)
+ * Callees:
+ *     ?HAllocAndZero@DirectUI@@YAPEAX_K@Z @ 0x180059270 (-HAllocAndZero@DirectUI@@YAPEAX_K@Z.c)
+ *     memset_0 @ 0x180106E2E (memset_0.c)
+ *     ?Release@CTaskLock@@QEAAJXZ @ 0x180415858 (-Release@CTaskLock@@QEAAJXZ.c)
+ *     ?Init@CMNLock@@QEAAJPEAVCSFToolbar@@@Z @ 0x180528ED8 (-Init@CMNLock@@QEAAJPEAVCSFToolbar@@@Z.c)
+ */
+
+__int64 __fastcall CMNLock_Create(struct CSFToolbar *a1, struct CMNLock **a2)
+{
+  char *v4; // rax
+  char *v5; // rbx
+  int v6; // edi
+
+  *a2 = 0LL;
+  v4 = (char *)DirectUI::HAllocAndZero((DirectUI *)0x78);
+  v5 = v4;
+  if ( v4 )
+  {
+    memset_0(v4, 0, 0x78uLL);
+    *((_DWORD *)v5 + 26) = 1;
+    *(_QWORD *)v5 = &CTaskLock::`vftable';
+    InitializeCriticalSection((LPCRITICAL_SECTION)(v5 + 8));
+    InitializeCriticalSection((LPCRITICAL_SECTION)(v5 + 48));
+    *(_QWORD *)v5 = &CMNLock::`vftable';
+  }
+  else
+  {
+    v5 = 0LL;
+  }
+  if ( v5 )
+  {
+    v6 = CMNLock::Init((CMNLock *)v5, a1);
+    if ( v6 >= 0 )
+    {
+      *a2 = (struct CMNLock *)v5;
+      _InterlockedIncrement((volatile signed __int32 *)v5 + 26);
+    }
+    CTaskLock::Release((CTaskLock *)v5);
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return (unsigned int)v6;
+}

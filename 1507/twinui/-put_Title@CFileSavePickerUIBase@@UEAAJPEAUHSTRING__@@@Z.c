@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?put_Title@CFileSavePickerUIBase@@UEAAJPEAUHSTRING__@@@Z @ 0x1803EFC00
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0WeakRef@WRL@Microsoft@@QEAA@AEBV?$ComPtr@UIWeakReference@@@12@@Z @ 0x18002331C (--0WeakRef@WRL@Microsoft@@QEAA@AEBV-$ComPtr@UIWeakReference@@@12@@Z.c)
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x18009CB48 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     ?SetControlAccessible@CTileHost@@UEAAXH@Z @ 0x18013B200 (-SetControlAccessible@CTileHost@@UEAAXH@Z.c)
+ *     ??$WeakRefAs@V?$ComPtrRef@V?$ComPtr@UIAppInstanceViewPriv@@@WRL@Microsoft@@@Details@WRL@Microsoft@@@@YAJVWeakRef@WRL@Microsoft@@V?$ComPtrRef@V?$ComPtr@UIAppInstanceViewPriv@@@WRL@Microsoft@@@Details@12@@Z @ 0x1803E7344 (--$WeakRefAs@V-$ComPtrRef@V-$ComPtr@UIAppInstanceViewPriv@@@WRL@Microsoft@@@Details@WRL@Microsof.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CFileSavePickerUIBase::put_Title(CFileSavePickerUIBase *this, HSTRING a2)
+{
+  Microsoft::WRL::Details::WeakReferenceImpl **v3; // rax
+  int v4; // ebx
+  __int64 v6; // [rsp+40h] [rbp+8h] BYREF
+  __int64 v7; // [rsp+50h] [rbp+18h] BYREF
+
+  v6 = 0LL;
+  v3 = (Microsoft::WRL::Details::WeakReferenceImpl **)Microsoft::WRL::WeakRef::WeakRef(&v7, (_QWORD *)this + 3);
+  v4 = WeakRefAs<Microsoft::WRL::Details::ComPtrRef<Microsoft::WRL::ComPtr<IAppInstanceViewPriv>>>(v3, &v6);
+  if ( v4 >= 0 )
+    v4 = (*(__int64 (__fastcall **)(__int64, HSTRING))(*(_QWORD *)v6 + 96LL))(v6, a2);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v6);
+  return (unsigned int)v4;
+}

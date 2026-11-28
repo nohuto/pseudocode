@@ -1,0 +1,30 @@
+/*
+ * XREFs of Usbd_BusGetUSBDIVersion @ 0x140020400
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall @ 0x140024520 (_guard_dispatch_icall.c)
+ */
+
+__int64 __fastcall Usbd_BusGetUSBDIVersion(__int64 a1, _DWORD *a2, _DWORD *a3)
+{
+  __int64 result; // rax
+  unsigned int v6; // ecx
+
+  result = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, void *))(WdfFunctions_01015 + 1616))(
+             WdfDriverGlobals,
+             a1,
+             off_14002B8C0);
+  v6 = *(_DWORD *)(result + 268);
+  if ( a3 )
+    *a3 = 0;
+  if ( a2 )
+  {
+    *a2 = 1536;
+    result = 272LL;
+    if ( v6 > 1 )
+      result = 512LL;
+    a2[1] = result;
+  }
+  return result;
+}

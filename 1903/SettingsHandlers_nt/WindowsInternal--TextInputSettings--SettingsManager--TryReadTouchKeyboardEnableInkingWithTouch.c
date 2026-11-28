@@ -1,0 +1,31 @@
+/*
+ * XREFs of WindowsInternal::TextInputSettings::SettingsManager::TryReadTouchKeyboardEnableInkingWithTouch @ 0x180098630
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180013414 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     WindowsInternal::TextInputSettings::SettingsManager::GetPenAndInkSettings @ 0x1800965C8 (WindowsInternal--TextInputSettings--SettingsManager--GetPenAndInkSettings.c)
+ *     ?SetValue@SettingValue@SettingsManager@TextInputSettings@WindowsInternal@@QEAAXK@Z @ 0x180097C74 (-SetValue@SettingValue@SettingsManager@TextInputSettings@WindowsInternal@@QEAAXK@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x1800A0DF0 (_guard_dispatch_icall_nop.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+char __fastcall WindowsInternal::TextInputSettings::SettingsManager::TryReadTouchKeyboardEnableInkingWithTouch(
+        __int64 a1,
+        WindowsInternal::TextInputSettings::SettingsManager::SettingValue *a2)
+{
+  __int64 *PenAndInkSettings; // rax
+  bool v4; // bl
+  unsigned __int8 v6; // [rsp+50h] [rbp+18h] BYREF
+  __int64 v7; // [rsp+58h] [rbp+20h] BYREF
+
+  PenAndInkSettings = WindowsInternal::TextInputSettings::SettingsManager::GetPenAndInkSettings(&v7);
+  v4 = (*(int (__fastcall **)(__int64, unsigned __int8 *))(*(_QWORD *)*PenAndInkSettings + 88LL))(
+         *PenAndInkSettings,
+         &v6) < 0;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v7);
+  if ( v4 )
+    return 0;
+  WindowsInternal::TextInputSettings::SettingsManager::SettingValue::SetValue(a2, v6);
+  return 1;
+}

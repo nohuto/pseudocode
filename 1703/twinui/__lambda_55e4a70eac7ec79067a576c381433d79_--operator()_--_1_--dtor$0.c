@@ -1,0 +1,14 @@
+/*
+ * XREFs of __lambda_55e4a70eac7ec79067a576c381433d79_::operator()_::_1_::dtor$0 @ 0x1804470A2
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall _lambda_55e4a70eac7ec79067a576c381433d79_::operator()_::_1_::dtor_0(
+        __int64 a1,
+        Microsoft::WRL::ComPtr<OneCoreDataHelpers::TileDataLayerProvider> *a2)
+{
+  Microsoft::WRL::ComPtr<IShellRotationManager>::~ComPtr<IShellRotationManager>(a2 + 10);
+}

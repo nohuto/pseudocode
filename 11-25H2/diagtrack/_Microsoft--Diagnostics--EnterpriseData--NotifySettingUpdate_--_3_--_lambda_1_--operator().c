@@ -1,0 +1,62 @@
+/*
+ * XREFs of _Microsoft::Diagnostics::EnterpriseData::NotifySettingUpdate_::_3_::_lambda_1_::operator() @ 0x180226E74
+ * Callers:
+ *     wil::details::lambda_call__Microsoft::Diagnostics::EnterpriseData::NotifySettingUpdate_::_3_::_lambda_1___::_lambda_call__Microsoft::Diagnostics::EnterpriseData::NotifySettingUpdate_::_3_::_lambda_1___ @ 0x180226BF8 (wil--details--lambda_call__Microsoft--Diagnostics--EnterpriseData--NotifySettingUpdate_--_3_--_l.c)
+ *     ?NotifySettingUpdate@EnterpriseData@Diagnostics@Microsoft@@UEAAXXZ @ 0x180227550 (-NotifySettingUpdate@EnterpriseData@Diagnostics@Microsoft@@UEAAXXZ.c)
+ * Callees:
+ *     _tlgWriteTransfer_EventWriteTransfer @ 0x180027AB0 (_tlgWriteTransfer_EventWriteTransfer.c)
+ *     _tlgKeywordOn @ 0x1800E9400 (_tlgKeywordOn.c)
+ *     __security_check_cookie @ 0x18019A060 (__security_check_cookie.c)
+ */
+
+void Microsoft::Diagnostics::EnterpriseData::NotifySettingUpdate_::_3_::_lambda_1_::operator()()
+{
+  unsigned __int8 **v0; // r9
+  __int64 v1; // r10
+  unsigned __int8 *v2; // rax
+  __int64 v3; // rcx
+  unsigned __int8 *v4; // rax
+  int v5; // [rsp+30h] [rbp-39h] BYREF
+  int v6; // [rsp+34h] [rbp-35h] BYREF
+  __int64 v7; // [rsp+38h] [rbp-31h] BYREF
+  __int64 v8; // [rsp+40h] [rbp-29h] BYREF
+  char v9[32]; // [rsp+50h] [rbp-19h] BYREF
+  int *v10; // [rsp+70h] [rbp+7h]
+  __int64 v11; // [rsp+78h] [rbp+Fh]
+  __int64 *v12; // [rsp+80h] [rbp+17h]
+  __int64 v13; // [rsp+88h] [rbp+1Fh]
+  int *v14; // [rsp+90h] [rbp+27h]
+  __int64 v15; // [rsp+98h] [rbp+2Fh]
+  __int64 *v16; // [rsp+A0h] [rbp+37h]
+  __int64 v17; // [rsp+A8h] [rbp+3Fh]
+
+  if ( (unsigned int)dword_1804643B0 > 4 )
+  {
+    if ( tlgKeywordOn((__int64)&dword_1804643B0, 0x2000000LL) )
+    {
+      v7 = *((_QWORD *)v0[2] + 87);
+      v5 = v0[2][673];
+      v2 = v0[1];
+      v17 = 8LL;
+      v15 = v1;
+      v13 = 8LL;
+      v3 = *v2;
+      v4 = *v0;
+      v8 = v3;
+      v11 = v1;
+      LODWORD(v3) = *v4;
+      v16 = &v7;
+      v14 = &v5;
+      v12 = &v8;
+      v10 = &v6;
+      v6 = v3;
+      tlgWriteTransfer_EventWriteTransfer(
+        (__int64)&dword_1804643B0,
+        byte_1803FBDC8,
+        0LL,
+        0LL,
+        6u,
+        (PEVENT_DATA_DESCRIPTOR)v9);
+    }
+  }
+}

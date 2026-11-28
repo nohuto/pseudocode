@@ -1,0 +1,72 @@
+/*
+ * XREFs of ??1?$unique_ptr@VSqliteStatement@Diagnostics@Microsoft@@U?$default_delete@VSqliteStatement@Diagnostics@Microsoft@@@std@@@std@@QEAA@XZ @ 0x1801F5A74
+ * Callers:
+ *     ??$_Freenode@V?$allocator@U?$_Tree_node@U?$pair@$$CBVScenarioDbObjectQuery@EnumDetails@Diagnostics@Microsoft@@V?$unique_ptr@VSqliteStatement@Diagnostics@Microsoft@@U?$default_delete@VSqliteStatement@Diagnostics@Microsoft@@@std@@@std@@@std@@PEAX@std@@@std@@@?$_Tree_node@U?$pair@$$CBVScenarioDbObjectQuery@EnumDetails@Diagnostics@Microsoft@@V?$unique_ptr@VSqliteStatement@Diagnostics@Microsoft@@U?$default_delete@VSqliteStatement@Diagnostics@Microsoft@@@std@@@std@@@std@@PEAX@std@@SAXAEAV?$allocator@U?$_Tree_node@U?$pair@$$CBVScenarioDbObjectQuery@EnumDetails@Diagnostics@Microsoft@@V?$unique_ptr@VSqliteStatement@Diagnostics@Microsoft@@U?$default_delete@VSqliteStatement@Diagnostics@Microsoft@@@std@@@std@@@std@@PEAX@std@@@1@PEAU01@@Z @ 0x1801F52FC (--$_Freenode@V-$allocator@U-$_Tree_node@U-$pair@$$CBVScenarioDbObjectQuery@EnumDetails@Diagnosti.c)
+ *     ?PrepareStatements@ScenariosSqliteTable@Diagnostics@Microsoft@@AEAAXXZ @ 0x1801F6F28 (-PrepareStatements@ScenariosSqliteTable@Diagnostics@Microsoft@@AEAAXXZ.c)
+ *     ??1EventTranscriptManager@Diagnostics@Microsoft@@UEAA@XZ @ 0x1802648B8 (--1EventTranscriptManager@Diagnostics@Microsoft@@UEAA@XZ.c)
+ *     ?PrepareDynamicReadAnalyticsStatements@EventTranscriptManager@Diagnostics@Microsoft@@AEAAJ$$QEAV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@AEAV?$set@JU?$less@J@std@@V?$allocator@J@2@@5@@Z @ 0x18026D4C0 (-PrepareDynamicReadAnalyticsStatements@EventTranscriptManager@Diagnostics@Microsoft@@AEAAJ$$QEAV.c)
+ *     ?PrepareDynamicReadStatements@EventTranscriptManager@Diagnostics@Microsoft@@AEAAJ$$QEAV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$basic_string_view@_WU?$char_traits@_W@std@@@5@AEAV?$set@JU?$less@J@std@@V?$allocator@J@2@@5@V?$span@$$CBJ$0?0@gsl@@3_N@Z @ 0x18026E0E8 (-PrepareDynamicReadStatements@EventTranscriptManager@Diagnostics@Microsoft@@AEAAJ$$QEAV-$basic_s.c)
+ *     ?PrepareStatements@EventTranscriptManager@Diagnostics@Microsoft@@AEAAJXZ @ 0x18026EF44 (-PrepareStatements@EventTranscriptManager@Diagnostics@Microsoft@@AEAAJXZ.c)
+ *     ?PrepareStaticReadStatements@EventTranscriptManager@Diagnostics@Microsoft@@AEAAJXZ @ 0x18026F5D0 (-PrepareStaticReadStatements@EventTranscriptManager@Diagnostics@Microsoft@@AEAAJXZ.c)
+ *     ??_GSqliteTable@Diagnostics@Microsoft@@QEAAPEAXI@Z @ 0x1802764CC (--_GSqliteTable@Diagnostics@Microsoft@@QEAAPEAXI@Z.c)
+ *     ?PrepareStatements@SqliteTable@Diagnostics@Microsoft@@AEAAXXZ @ 0x180278AD0 (-PrepareStatements@SqliteTable@Diagnostics@Microsoft@@AEAAXXZ.c)
+ *     _Microsoft::Diagnostics::SqliteTable::SqliteTable_::_1_::dtor$1 @ 0x1802C1708 (_Microsoft--Diagnostics--SqliteTable--SqliteTable_--_1_--dtor$1.c)
+ *     _Microsoft::Diagnostics::SqliteTable::SqliteTable_::_1_::dtor$2 @ 0x1802C171E (_Microsoft--Diagnostics--SqliteTable--SqliteTable_--_1_--dtor$2.c)
+ *     _Microsoft::Diagnostics::SqliteTable::SqliteTable_::_1_::dtor$3 @ 0x1802C1734 (_Microsoft--Diagnostics--SqliteTable--SqliteTable_--_1_--dtor$3.c)
+ *     _Microsoft::Diagnostics::SqliteTable::SqliteTable_::_1_::dtor$4 @ 0x1802C174A (_Microsoft--Diagnostics--SqliteTable--SqliteTable_--_1_--dtor$4.c)
+ *     _Microsoft::Diagnostics::SqliteTable::SqliteTable_::_1_::dtor$5 @ 0x1802C1760 (_Microsoft--Diagnostics--SqliteTable--SqliteTable_--_1_--dtor$5.c)
+ *     _Microsoft::Diagnostics::SqliteTable::SqliteTable_::_1_::dtor$6 @ 0x1802C1776 (_Microsoft--Diagnostics--SqliteTable--SqliteTable_--_1_--dtor$6.c)
+ *     _Microsoft::Diagnostics::SqliteTable::SqliteTable_::_1_::dtor$7 @ 0x1802C178C (_Microsoft--Diagnostics--SqliteTable--SqliteTable_--_1_--dtor$7.c)
+ *     _Microsoft::Diagnostics::SqliteTable::SqliteTable_::_1_::dtor$8 @ 0x1802C17A2 (_Microsoft--Diagnostics--SqliteTable--SqliteTable_--_1_--dtor$8.c)
+ *     _Microsoft::Diagnostics::SqliteTable::SqliteTable_::_1_::dtor$9 @ 0x1802C17B8 (_Microsoft--Diagnostics--SqliteTable--SqliteTable_--_1_--dtor$9.c)
+ *     _Microsoft::Diagnostics::SqliteTable::SqliteTable_::_1_::dtor$10 @ 0x1802C17CE (_Microsoft--Diagnostics--SqliteTable--SqliteTable_--_1_--dtor$10.c)
+ *     _Microsoft::Diagnostics::SqliteTable::SqliteTable_::_1_::dtor$11 @ 0x1802C17E4 (_Microsoft--Diagnostics--SqliteTable--SqliteTable_--_1_--dtor$11.c)
+ *     _Microsoft::Diagnostics::ScenariosSqliteTable::PrepareStatements_::_1_::dtor$47 @ 0x1802CD7A6 (_Microsoft--Diagnostics--ScenariosSqliteTable--PrepareStatements_--_1_--dtor$47.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$22 @ 0x1802D4590 (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$22.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$23 @ 0x1802D45A9 (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$23.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$24 @ 0x1802D45C2 (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$24.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$25 @ 0x1802D45DB (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$25.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$26 @ 0x1802D45F4 (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$26.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$27 @ 0x1802D460D (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$27.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$28 @ 0x1802D4626 (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$28.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$29 @ 0x1802D463F (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$29.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$30 @ 0x1802D4658 (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$30.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$31 @ 0x1802D4671 (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$31.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$32 @ 0x1802D468A (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$32.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$33 @ 0x1802D46A3 (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$33.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$34 @ 0x1802D46BC (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$34.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$35 @ 0x1802D46D5 (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$35.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$36 @ 0x1802D46EE (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$36.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$37 @ 0x1802D4707 (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$37.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$38 @ 0x1802D4720 (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$38.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$49 @ 0x1802D4833 (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$49.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$50 @ 0x1802D484C (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$50.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$51 @ 0x1802D4865 (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$51.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$52 @ 0x1802D487E (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$52.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$53 @ 0x1802D4897 (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$53.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$54 @ 0x1802D48B0 (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$54.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$55 @ 0x1802D48C9 (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$55.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$56 @ 0x1802D48E2 (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$56.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$57 @ 0x1802D48FB (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$57.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$58 @ 0x1802D4914 (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$58.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$59 @ 0x1802D492D (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$59.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$60 @ 0x1802D4946 (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$60.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$61 @ 0x1802D495F (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$61.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$62 @ 0x1802D4978 (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$62.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$63 @ 0x1802D4991 (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$63.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$64 @ 0x1802D49AA (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$64.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$65 @ 0x1802D49C3 (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$65.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$66 @ 0x1802D49DC (_Microsoft--Diagnostics--EventTranscriptManager--EventTranscriptManager_--_1_--dtor$66.c)
+ * Callees:
+ *     ??R?$default_delete@VSqliteStatement@Diagnostics@Microsoft@@@std@@QEBAXPEAVSqliteStatement@Diagnostics@Microsoft@@@Z @ 0x1801F6038 (--R-$default_delete@VSqliteStatement@Diagnostics@Microsoft@@@std@@QEBAXPEAVSqliteStatement@Diagn.c)
+ */
+
+__int64 __fastcall std::unique_ptr<Microsoft::Diagnostics::SqliteStatement>::~unique_ptr<Microsoft::Diagnostics::SqliteStatement>(
+        _QWORD *a1)
+{
+  __int64 result; // rax
+
+  if ( *a1 )
+    return std::default_delete<Microsoft::Diagnostics::SqliteStatement>::operator()(a1, *a1);
+  return result;
+}

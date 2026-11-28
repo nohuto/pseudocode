@@ -1,0 +1,12 @@
+/*
+ * XREFs of Windows::Internal::SyncRootHelpers::_dynamic_initializer_for__s_syncRootManagerRegistryPath___65 @ 0x180002880
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+int Windows::Internal::SyncRootHelpers::_dynamic_initializer_for__s_syncRootManagerRegistryPath___65()
+{
+  return atexit((void (__cdecl *)())Windows::Internal::SyncRootHelpers::_dynamic_atexit_destructor_for__s_syncRootManagerRegistryPath___65);
+}

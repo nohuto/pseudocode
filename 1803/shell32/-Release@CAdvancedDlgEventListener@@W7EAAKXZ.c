@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?Release@CAdvancedDlgEventListener@@W7EAAKXZ @ 0x1800F0220
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CAdvancedDlgEventListener::Release(__int64 a1)
+{
+  return CAdvancedDlgEventListener::Release((CAdvancedDlgEventListener *)(a1 - 8));
+}

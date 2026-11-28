@@ -1,0 +1,63 @@
+/*
+ * XREFs of ?InternalAddRef@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@VCImmersiveShellComponentWithGITSite@@U?$Implements@U?$RuntimeClassFlags@$01@WRL@Microsoft@@UIConnectedSearchLogger@@UIConnectedSearchLogger2@@UIConnectedSearchContextManager@@UIConnectedSearchAuthManager@@UIConnectedSearchSettingsManager@@UIConnectedSearchTemplateDownloader@@UIConnectedSearchImageDownloader@@UIConnectedSearchZeroInputCache@@@23@U?$Implements@U?$RuntimeClassFlags@$01@WRL@Microsoft@@UIIdentityAdvise@@UINetworkStatusChangedEventHandler@Connectivity@Networking@Windows@@UIImageDownloadedEventHandler@@@23@VFtmBase@23@@Details@WRL@Microsoft@@IAEKXZ @ 0x101DAE3D
+ * Callers:
+ *     ?AddRef@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@VCImmersiveShellComponentWithGITSite@@U?$Implements@U?$RuntimeClassFlags@$01@WRL@Microsoft@@UIConnectedSearchLogger@@UIConnectedSearchLogger2@@UIConnectedSearchContextManager@@UIConnectedSearchAuthManager@@UIConnectedSearchSettingsManager@@UIConnectedSearchTemplateDownloader@@UIConnectedSearchImageDownloader@@UIConnectedSearchZeroInputCache@@@23@U?$Implements@U?$RuntimeClassFlags@$01@WRL@Microsoft@@UIIdentityAdvise@@UINetworkStatusChangedEventHandler@Connectivity@Networking@Windows@@UIImageDownloadedEventHandler@@@23@VFtmBase@23@@Details@WRL@Microsoft@@UAGKXZ @ 0x101D8D60 (-AddRef@-$RuntimeClassImpl@U-$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@VCImme_ea_101D8D60.c)
+ *     _lambda_021b2ca5f63fb74bc4a14e22f38bfe20_::_lambda_021b2ca5f63fb74bc4a14e22f38bfe20__0 @ 0x101F4077 (_lambda_021b2ca5f63fb74bc4a14e22f38bfe20_--_lambda_021b2ca5f63fb74bc4a14e22f38bfe20__0.c)
+ *     _lambda_b12c310262cee12a868fabcbe9a1c0d1_::_lambda_b12c310262cee12a868fabcbe9a1c0d1__0 @ 0x101F4122 (_lambda_b12c310262cee12a868fabcbe9a1c0d1_--_lambda_b12c310262cee12a868fabcbe9a1c0d1__0.c)
+ *     _lambda_0fa5c6533db4df2229a12c4cd5d5dda3_::_lambda_0fa5c6533db4df2229a12c4cd5d5dda3__0 @ 0x101F41F0 (_lambda_0fa5c6533db4df2229a12c4cd5d5dda3_--_lambda_0fa5c6533db4df2229a12c4cd5d5dda3__0.c)
+ *     _lambda_12defbf266a79c170a0014c5616a0180_::_lambda_12defbf266a79c170a0014c5616a0180__0 @ 0x101F42C7 (_lambda_12defbf266a79c170a0014c5616a0180_--_lambda_12defbf266a79c170a0014c5616a0180__0.c)
+ *     _lambda_20ede56c8ca434fd883d08d51ce4d8f5_::_lambda_20ede56c8ca434fd883d08d51ce4d8f5__0 @ 0x101F438A (_lambda_20ede56c8ca434fd883d08d51ce4d8f5_--_lambda_20ede56c8ca434fd883d08d51ce4d8f5__0.c)
+ *     _lambda_2d4406fb6b065839b3af750f14e33e38_::_lambda_2d4406fb6b065839b3af750f14e33e38__0 @ 0x101F444E (_lambda_2d4406fb6b065839b3af750f14e33e38_--_lambda_2d4406fb6b065839b3af750f14e33e38__0.c)
+ *     _lambda_2e45f9bb8f94159739e58b41d142eedb_::_lambda_2e45f9bb8f94159739e58b41d142eedb__0 @ 0x101F450C (_lambda_2e45f9bb8f94159739e58b41d142eedb_--_lambda_2e45f9bb8f94159739e58b41d142eedb__0.c)
+ *     _lambda_30d8260eb96b211d683296becd4f59ad_::_lambda_30d8260eb96b211d683296becd4f59ad__0 @ 0x101F45EE (_lambda_30d8260eb96b211d683296becd4f59ad_--_lambda_30d8260eb96b211d683296becd4f59ad__0.c)
+ *     _lambda_bab11c2ea1936b1c922e7fdf4b0226a0_::_lambda_bab11c2ea1936b1c922e7fdf4b0226a0__0 @ 0x101F46A8 (_lambda_bab11c2ea1936b1c922e7fdf4b0226a0_--_lambda_bab11c2ea1936b1c922e7fdf4b0226a0__0.c)
+ *     _lambda_43557c7327198bb24daba5fe9604142e_::_lambda_43557c7327198bb24daba5fe9604142e__0 @ 0x101F473F (_lambda_43557c7327198bb24daba5fe9604142e_--_lambda_43557c7327198bb24daba5fe9604142e__0.c)
+ *     _lambda_c6d9e332e5709cfe5d8ae8af4ca3098a_::_lambda_c6d9e332e5709cfe5d8ae8af4ca3098a__0 @ 0x101F47D4 (_lambda_c6d9e332e5709cfe5d8ae8af4ca3098a_--_lambda_c6d9e332e5709cfe5d8ae8af4ca3098a__0.c)
+ *     _lambda_eaea6a3f83f27a4ae7fece5a94ce7dfe_::_lambda_eaea6a3f83f27a4ae7fece5a94ce7dfe__0 @ 0x101F4882 (_lambda_eaea6a3f83f27a4ae7fece5a94ce7dfe_--_lambda_eaea6a3f83f27a4ae7fece5a94ce7dfe__0.c)
+ *     _lambda_645b53d8f48a8ba74b7080bcaff983d8_::_lambda_645b53d8f48a8ba74b7080bcaff983d8__0 @ 0x101F4944 (_lambda_645b53d8f48a8ba74b7080bcaff983d8_--_lambda_645b53d8f48a8ba74b7080bcaff983d8__0.c)
+ *     _lambda_839601f7a0551d9f6c6f5e11bf11cb0c_::_lambda_839601f7a0551d9f6c6f5e11bf11cb0c__0 @ 0x101F4A0F (_lambda_839601f7a0551d9f6c6f5e11bf11cb0c_--_lambda_839601f7a0551d9f6c6f5e11bf11cb0c__0.c)
+ *     _lambda_9cd84152b7868f3f06620ccd45beadf8_::_lambda_9cd84152b7868f3f06620ccd45beadf8__0 @ 0x101F4AC6 (_lambda_9cd84152b7868f3f06620ccd45beadf8_--_lambda_9cd84152b7868f3f06620ccd45beadf8__0.c)
+ *     _lambda_df497273fb7d591ec80ead6f631618d5_::_lambda_df497273fb7d591ec80ead6f631618d5__0 @ 0x101F4BA8 (_lambda_df497273fb7d591ec80ead6f631618d5_--_lambda_df497273fb7d591ec80ead6f631618d5__0.c)
+ *     _lambda_e1b0eaa9d80d7beb336dbd0c954d6d74_::_lambda_e1b0eaa9d80d7beb336dbd0c954d6d74__0 @ 0x101F4C45 (_lambda_e1b0eaa9d80d7beb336dbd0c954d6d74_--_lambda_e1b0eaa9d80d7beb336dbd0c954d6d74__0.c)
+ *     _lambda_f974c585d52d21bc9cea42a3a22c6b14_::_lambda_f974c585d52d21bc9cea42a3a22c6b14__0 @ 0x101F4CFA (_lambda_f974c585d52d21bc9cea42a3a22c6b14_--_lambda_f974c585d52d21bc9cea42a3a22c6b14__0.c)
+ *     _lambda_fe3bc93819beaee06460d10a2504a6db_::_lambda_fe3bc93819beaee06460d10a2504a6db__0 @ 0x101F4DBF (_lambda_fe3bc93819beaee06460d10a2504a6db_--_lambda_fe3bc93819beaee06460d10a2504a6db__0.c)
+ *     ?LogAppBarClick@CConnectedSearchShellService@@UAGJPAUIItem@@PBG@Z @ 0x101F8EC0 (-LogAppBarClick@CConnectedSearchShellService@@UAGJPAUIItem@@PBG@Z.c)
+ *     ?LogAppInstallState@CConnectedSearchShellService@@UAGJPBG0K@Z @ 0x101F90C0 (-LogAppInstallState@CConnectedSearchShellService@@UAGJPBG0K@Z.c)
+ *     ?LogAppResize@CConnectedSearchShellService@@UAGJPBGW4VIEWMODE@@PAUIViewportData@@@Z @ 0x101F9210 (-LogAppResize@CConnectedSearchShellService@@UAGJPBGW4VIEWMODE@@PAUIViewportData@@@Z.c)
+ *     ?LogAppVisibilityChange@CConnectedSearchShellService@@UAGJW4SEARCH_RESULTS_APP_TRANSITION@@@Z @ 0x101F9450 (-LogAppVisibilityChange@CConnectedSearchShellService@@UAGJW4SEARCH_RESULTS_APP_TRANSITION@@@Z.c)
+ *     ?LogAttributionClick@CConnectedSearchShellService@@UAGJPAUIItem@@W4UI_INPUT_METHOD@@@Z @ 0x101F9620 (-LogAttributionClick@CConnectedSearchShellService@@UAGJPAUIItem@@W4UI_INPUT_METHOD@@@Z.c)
+ *     ?LogAttributionVisibilityChange@CConnectedSearchShellService@@UAGJPBGW4SEARCH_RESULTS_APP_TRANSITION@@@Z @ 0x101F97F0 (-LogAttributionVisibilityChange@CConnectedSearchShellService@@UAGJPBGW4SEARCH_RESULTS_APP_TRANSI.c)
+ *     ?LogDetailArrowClick@CConnectedSearchShellService@@UAGJPAUIItem@@W4UI_SCROLL_DIRECTION@@W4UI_INPUT_METHOD@@_K@Z @ 0x101F9940 (-LogDetailArrowClick@CConnectedSearchShellService@@UAGJPAUIItem@@W4UI_SCROLL_DIRECTION@@W4UI_INP.c)
+ *     ?LogDetailViewVisibilityChange@CConnectedSearchShellService@@UAGJPBGW4SEARCH_RESULTS_APP_TRANSITION@@_K@Z @ 0x101F9B30 (-LogDetailViewVisibilityChange@CConnectedSearchShellService@@UAGJPBGW4SEARCH_RESULTS_APP_TRANSIT.c)
+ *     ?LogHttpError@CConnectedSearchShellService@@UAGJPBG0JPAUIStream@@@Z @ 0x101F9CA0 (-LogHttpError@CConnectedSearchShellService@@UAGJPBG0JPAUIStream@@@Z.c)
+ *     ?LogLocalLayoutChange@CConnectedSearchShellService@@UAGJPBGW4UI_LOCAL_RESULT_TYPE@@W4UI_LAYOUT_ACTION@@@Z @ 0x101FA090 (-LogLocalLayoutChange@CConnectedSearchShellService@@UAGJPBGW4UI_LOCAL_RESULT_TYPE@@W4UI_LAYOUT_A.c)
+ *     ?LogLocalRankerData@CConnectedSearchShellService@@UAGJPBGPAUIObjectArray@@N1@Z @ 0x101FA1D0 (-LogLocalRankerData@CConnectedSearchShellService@@UAGJPBGPAUIObjectArray@@N1@Z.c)
+ *     ?LogLocalResultClick@CConnectedSearchShellService@@UAGJPBG0W4UI_INPUT_METHOD@@PAUIViewportData@@@Z @ 0x101FA300 (-LogLocalResultClick@CConnectedSearchShellService@@UAGJPBG0W4UI_INPUT_METHOD@@PAUIViewportData@@.c)
+ *     ?LogPerfResponseParsed@CConnectedSearchShellService@@UAGJPBG0@Z @ 0x101FAC10 (-LogPerfResponseParsed@CConnectedSearchShellService@@UAGJPBG0@Z.c)
+ *     ?LogScroll@CConnectedSearchShellService@@UAGJPBGW4UI_SCROLL_DIRECTION@@W4UI_INPUT_METHOD@@PAUIViewportData@@@Z @ 0x101FB120 (-LogScroll@CConnectedSearchShellService@@UAGJPBGW4UI_SCROLL_DIRECTION@@W4UI_INPUT_METHOD@@PAUIVi.c)
+ *     ?LogSearchPaneDismiss@CConnectedSearchShellService@@UAGJPBG0@Z @ 0x101FB2E0 (-LogSearchPaneDismiss@CConnectedSearchShellService@@UAGJPBG0@Z.c)
+ *     ?LogSuggestionClick@CConnectedSearchShellService@@UAGJW4QUERY_SOURCE@@PBGPAUIObjectArray@@II1PAPAG@Z @ 0x101FB540 (-LogSuggestionClick@CConnectedSearchShellService@@UAGJW4QUERY_SOURCE@@PBGPAUIObjectArray@@II1PAP.c)
+ *     ?LogSuggestionClickWithViewport@CConnectedSearchShellService@@UAGJPBGPAUIItem@@W4UI_INPUT_METHOD@@PAUIViewportData@@@Z @ 0x101FB810 (-LogSuggestionClickWithViewport@CConnectedSearchShellService@@UAGJPBGPAUIItem@@W4UI_INPUT_METHOD.c)
+ *     ?LogSuggestionContextMenuClick@CConnectedSearchShellService@@UAGJPBGPAUIItem@@0@Z @ 0x101FB9B0 (-LogSuggestionContextMenuClick@CConnectedSearchShellService@@UAGJPBGPAUIItem@@0@Z.c)
+ *     ?LogSuggestionItemLayout@CConnectedSearchShellService@@UAGJPBG0PAUIObjectArray@@@Z @ 0x101FBB80 (-LogSuggestionItemLayout@CConnectedSearchShellService@@UAGJPBG0PAUIObjectArray@@@Z.c)
+ *     ?LogTemplateError@CConnectedSearchShellService@@UAGJPAUIItem@@PBGJ@Z @ 0x101FBD10 (-LogTemplateError@CConnectedSearchShellService@@UAGJPAUIItem@@PBGJ@Z.c)
+ *     ?LogTemplateFallback@CConnectedSearchShellService@@UAGJPAUIItem@@@Z @ 0x101FBF80 (-LogTemplateFallback@CConnectedSearchShellService@@UAGJPAUIItem@@@Z.c)
+ *     ?LogTemplateRequestInfo@CConnectedSearchShellService@@UAGJPBG0@Z @ 0x101FC130 (-LogTemplateRequestInfo@CConnectedSearchShellService@@UAGJPBG0@Z.c)
+ *     ?LogWebLayoutChange@CConnectedSearchShellService@@UAGJPAUIItem@@W4UI_LAYOUT_ACTION@@@Z @ 0x101FC420 (-LogWebLayoutChange@CConnectedSearchShellService@@UAGJPAUIItem@@W4UI_LAYOUT_ACTION@@@Z.c)
+ *     ?LogWebResultClick@CConnectedSearchShellService@@UAGJPAUIItem@@W4UI_INPUT_METHOD@@PAUIViewportData@@@Z @ 0x101FC5D0 (-LogWebResultClick@CConnectedSearchShellService@@UAGJPAUIItem@@W4UI_INPUT_METHOD@@PAUIViewportDa.c)
+ *     ?RequestUpdateGeoLocation@CConnectedSearchShellService@@UAGJXZ @ 0x101FCB40 (-RequestUpdateGeoLocation@CConnectedSearchShellService@@UAGJXZ.c)
+ *     ?RequestUpdateSettingsConfiguration@CConnectedSearchShellService@@UAGJXZ @ 0x101FCBD0 (-RequestUpdateSettingsConfiguration@CConnectedSearchShellService@@UAGJXZ.c)
+ *     ?SetLastWebQueryResponse@CConnectedSearchShellService@@UAGJPAUIStream@@PBGPAUINamedPropertyStore@@I@Z @ 0x101FD310 (-SetLastWebQueryResponse@CConnectedSearchShellService@@UAGJPAUIStream@@PBGPAUINamedPropertyStore.c)
+ *     ?UploadParsingErrorsForQuery@CConnectedSearchShellService@@UAGJPBG0JPAUIStream@@@Z @ 0x101FD900 (-UploadParsingErrorsForQuery@CConnectedSearchShellService@@UAGJPBG0JPAUIStream@@@Z.c)
+ *     ?_LogPerfPing@CConnectedSearchShellService@@AAEJ_NPA_N@Z @ 0x101FE7D6 (-_LogPerfPing@CConnectedSearchShellService@@AAEJ_NPA_N@Z.c)
+ *     ?_NotifyChangeEventHandlers@CConnectedSearchShellService@@AAEXW4SETTING_CHANGE_EVENT_TYPE@@K@Z @ 0x101FECD0 (-_NotifyChangeEventHandlers@CConnectedSearchShellService@@AAEXW4SETTING_CHANGE_EVENT_TYPE@@K@Z.c)
+ *     ?_UpdateNetworkCostType@CConnectedSearchShellService@@AAEJXZ @ 0x101FED74 (-_UpdateNetworkCostType@CConnectedSearchShellService@@AAEJXZ.c)
+ * Callees:
+ *     <none>
+ */
+
+signed __int32 __thiscall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithGITSite,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IConnectedSearchLogger,IConnectedSearchLogger2,IConnectedSearchContextManager,IConnectedSearchAuthManager,IConnectedSearchSettingsManager,IConnectedSearchTemplateDownloader,IConnectedSearchImageDownloader,IConnectedSearchZeroInputCache>,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IIdentityAdvise,Windows::Networking::Connectivity::INetworkStatusChangedEventHandler,IImageDownloadedEventHandler>,Microsoft::WRL::FtmBase>::InternalAddRef(
+        volatile signed __int32 *this)
+{
+  return Microsoft::WRL::Details::SafeUnknownIncrementReference(this + 31);
+}

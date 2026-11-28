@@ -1,0 +1,53 @@
+/*
+ * XREFs of ?SetValue@CInputTouchPadPanEnabled@Input@SystemSettings@@UEAAJ_N@Z @ 0x180201A20
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18004E120 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?Notify@?$CSingletonHelper@W4TouchpadSettingUpdate@Input@SystemSettings@@@DataModel@SystemSettings@@QEAAXAEBW4TouchpadSettingUpdate@Input@3@@Z @ 0x180200F48 (-Notify@-$CSingletonHelper@W4TouchpadSettingUpdate@Input@SystemSettings@@@DataModel@SystemSettin.c)
+ *     ?OnSettingChanged@CInputTouchPadSingleton@Input@SystemSettings@@QEAAJXZ @ 0x18020616C (-OnSettingChanged@CInputTouchPadSingleton@Input@SystemSettings@@QEAAJXZ.c)
+ *     ?SetTouchpadParameters@CInputTouchPadSingleton@Input@SystemSettings@@AEBAJAEBUtagTOUCHPAD_PARAMETERS_INTERNAL@@@Z @ 0x1802066D8 (-SetTouchpadParameters@CInputTouchPadSingleton@Input@SystemSettings@@AEBAJAEBUtagTOUCHPAD_PARAME.c)
+ */
+
+__int64 __fastcall SystemSettings::Input::CInputTouchPadPanEnabled::SetValue(
+        SystemSettings::Input::CInputTouchPadPanEnabled *this,
+        unsigned __int8 a2)
+{
+  int v2; // eax
+  SystemSettings::Input::CInputTouchPadSingleton *v3; // rcx
+  unsigned int v4; // ebx
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  unsigned int v9; // [rsp+38h] [rbp+10h] BYREF
+
+  dword_1803FC304 = dword_1803FC304 & 0xFFFFFF7F | (a2 << 7);
+  v2 = SystemSettings::Input::CInputTouchPadSingleton::SetTouchpadParameters(
+         (SystemSettings::Input::CInputTouchPadSingleton *)(unsigned int)dword_1803FC304,
+         (const struct tagTOUCHPAD_PARAMETERS_INTERNAL *)dword_1803FC2F4);
+  v4 = v2;
+  if ( v2 >= 0 )
+  {
+    v2 = SystemSettings::Input::CInputTouchPadSingleton::OnSettingChanged(v3);
+    v4 = v2;
+    if ( v2 >= 0 )
+    {
+      v4 = 0;
+      goto LABEL_7;
+    }
+    v5 = 298LL;
+  }
+  else
+  {
+    v5 = 297LL;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    (void *)v5,
+    (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\input\\touchpadsingleton.cpp",
+    (const char *)(unsigned int)v2);
+LABEL_7:
+  v9 = 11;
+  SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::Input::TouchpadSettingUpdate>::Notify(v6, &v9);
+  return v4;
+}

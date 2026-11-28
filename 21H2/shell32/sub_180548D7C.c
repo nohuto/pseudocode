@@ -1,0 +1,115 @@
+/*
+ * XREFs of sub_180548D7C @ 0x180548D7C
+ * Callers:
+ *     sub_180549018 @ 0x180549018 (sub_180549018.c)
+ * Callees:
+ *     __security_check_cookie @ 0x180114150 (__security_check_cookie.c)
+ *     sub_18053D960 @ 0x18053D960 (sub_18053D960.c)
+ */
+
+ULONG __fastcall sub_180548D7C(
+        __int64 a1,
+        unsigned __int8 *a2,
+        const GUID *a3,
+        __int64 a4,
+        const WCHAR **a5,
+        const WCHAR **a6,
+        const WCHAR **a7,
+        const WCHAR **a8)
+{
+  __int64 v10; // rcx
+  int v12; // r8d
+  const WCHAR *v13; // rdx
+  __int64 v14; // rax
+  int v15; // r9d
+  const WCHAR *v16; // rdx
+  __int64 v17; // rax
+  int v18; // r9d
+  const WCHAR *v19; // rdx
+  __int64 v20; // rax
+  int v21; // r9d
+  const WCHAR *v22; // rdx
+  _BYTE v24[32]; // [rsp+30h] [rbp-49h] BYREF
+  const WCHAR *v25; // [rsp+50h] [rbp-29h]
+  int v26; // [rsp+58h] [rbp-21h]
+  int v27; // [rsp+5Ch] [rbp-1Dh]
+  const WCHAR *v28; // [rsp+60h] [rbp-19h]
+  int v29; // [rsp+68h] [rbp-11h]
+  int v30; // [rsp+6Ch] [rbp-Dh]
+  const WCHAR *v31; // [rsp+70h] [rbp-9h]
+  int v32; // [rsp+78h] [rbp-1h]
+  int v33; // [rsp+7Ch] [rbp+3h]
+  const WCHAR *v34; // [rsp+80h] [rbp+7h]
+  int v35; // [rsp+88h] [rbp+Fh]
+  int v36; // [rsp+8Ch] [rbp+13h]
+
+  v10 = -1LL;
+  v12 = 2;
+  v13 = *a8;
+  if ( *a8 )
+  {
+    v14 = -1LL;
+    do
+      ++v14;
+    while ( v13[v14] );
+    v15 = 2 * v14 + 2;
+  }
+  else
+  {
+    v13 = &pszStart;
+    v15 = 2;
+  }
+  v34 = v13;
+  v35 = v15;
+  v36 = 0;
+  v16 = *a7;
+  if ( *a7 )
+  {
+    v17 = -1LL;
+    do
+      ++v17;
+    while ( v16[v17] );
+    v18 = 2 * v17 + 2;
+  }
+  else
+  {
+    v16 = &pszStart;
+    v18 = 2;
+  }
+  v31 = v16;
+  v32 = v18;
+  v33 = 0;
+  v19 = *a6;
+  if ( *a6 )
+  {
+    v20 = -1LL;
+    do
+      ++v20;
+    while ( v19[v20] );
+    v21 = 2 * v20 + 2;
+  }
+  else
+  {
+    v19 = &pszStart;
+    v21 = 2;
+  }
+  v28 = v19;
+  v29 = v21;
+  v30 = 0;
+  v22 = *a5;
+  if ( *a5 )
+  {
+    do
+      ++v10;
+    while ( v22[v10] );
+    v12 = 2 * v10 + 2;
+  }
+  else
+  {
+    v22 = &pszStart;
+  }
+  v25 = v22;
+  v26 = v12;
+  v27 = 0;
+  return sub_18053D960(a1, a2, a3, 0LL, 6u, (PEVENT_DATA_DESCRIPTOR)v24);
+}

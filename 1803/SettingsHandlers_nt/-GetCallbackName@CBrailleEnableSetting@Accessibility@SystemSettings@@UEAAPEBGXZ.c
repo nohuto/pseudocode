@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?GetCallbackName@CBrailleEnableSetting@Accessibility@SystemSettings@@UEAAPEBGXZ @ 0x1800134E0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+const unsigned __int16 *__fastcall SystemSettings::Accessibility::CBrailleEnableSetting::GetCallbackName(
+        SystemSettings::Accessibility::CBrailleEnableSetting *this)
+{
+  return L"BrailleEnableHandler";
+}

@@ -1,0 +1,25 @@
+/*
+ * XREFs of TcpCreateAndConnectTcbRateLimitWorkQueueRoutine @ 0x1C0101410
+ * Callers:
+ *     <none>
+ * Callees:
+ *     TcpCreateAndConnectTcbRateLimitComplete @ 0x1C00041AC (TcpCreateAndConnectTcbRateLimitComplete.c)
+ */
+
+__int64 __fastcall TcpCreateAndConnectTcbRateLimitWorkQueueRoutine(_QWORD *a1)
+{
+  _QWORD *v2; // rax
+  KSPIN_LOCK *v3; // rcx
+  __int64 result; // rax
+
+  do
+  {
+    v2 = a1;
+    v3 = a1 - 73;
+    a1 = (_QWORD *)*a1;
+    *v2 = 0LL;
+    result = TcpCreateAndConnectTcbRateLimitComplete(v3);
+  }
+  while ( a1 );
+  return result;
+}

@@ -1,0 +1,51 @@
+/*
+ * XREFs of ?GetOptionalImagePathProperty@WindowsTip@UI@Internal@Windows@@YAJAEBQEAU?$IMapView@PEAUHSTRING__@@PEAVTargetedContentValue@TargetedContent@Services@Windows@@@Collections@Foundation@4@PEBGPEAPEAUHSTRING__@@@Z @ 0x18039CB9C
+ * Callers:
+ *     ?RuntimeClassInitialize@CWindowsTipPresenter@WindowsTip@UI@Internal@Windows@@QEAAJPEBG0@Z @ 0x18039F5E4 (-RuntimeClassInitialize@CWindowsTipPresenter@WindowsTip@UI@Internal@Windows@@QEAAJPEBG0@Z.c)
+ * Callees:
+ *     ??$?0PEBG@HStringReference@Wrappers@WRL@Microsoft@@QEAA@AEBQEBGUDummy@Details@23@@Z @ 0x1800408F0 (--$-0PEBG@HStringReference@Wrappers@WRL@Microsoft@@QEAA@AEBQEBGUDummy@Details@23@@Z.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180042920 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     __security_check_cookie @ 0x1800B6D40 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1800CB930 (_guard_dispatch_icall_nop.c)
+ *     ?GetImagePathProperty@WindowsTip@UI@Internal@Windows@@YAJAEBQEAU?$IMapView@PEAUHSTRING__@@PEAVTargetedContentValue@TargetedContent@Services@Windows@@@Collections@Foundation@4@PEBGPEAPEAUHSTRING__@@@Z @ 0x18039C6F0 (-GetImagePathProperty@WindowsTip@UI@Internal@Windows@@YAJAEBQEAU-$IMapView@PEAUHSTRING__@@PEAVTa.c)
+ */
+
+__int64 __fastcall Windows::Internal::UI::WindowsTip::GetOptionalImagePathProperty(_QWORD *a1, __int64 a2, HSTRING *a3)
+{
+  HSTRING_HEADER *v5; // rax
+  int ImagePathProperty; // ebx
+  __int64 v7; // rdx
+  _BYTE v9[8]; // [rsp+20h] [rbp-58h] BYREF
+  const wchar_t *v10; // [rsp+28h] [rbp-50h] BYREF
+  HSTRING_HEADER v11; // [rsp+30h] [rbp-48h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
+
+  v10 = L"tile";
+  *a3 = 0LL;
+  v5 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v11, (const WCHAR **)&v10, (unsigned int)a3);
+  ImagePathProperty = (*(__int64 (__fastcall **)(_QWORD, PVOID, _BYTE *))(*(_QWORD *)*a1 + 64LL))(
+                        *a1,
+                        v5[1].Reserved.Reserved1,
+                        v9);
+  if ( ImagePathProperty < 0 )
+  {
+    v7 = 644LL;
+LABEL_3:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)v7,
+      (__int64)"shell\\twinui\\softlanding\\lib\\windowstippresenter.cpp",
+      (const char *)(unsigned int)ImagePathProperty);
+    return (unsigned int)ImagePathProperty;
+  }
+  if ( v9[0] )
+  {
+    ImagePathProperty = Windows::Internal::UI::WindowsTip::GetImagePathProperty(a1, (const WCHAR *)L"tile", a3);
+    if ( ImagePathProperty < 0 )
+    {
+      v7 = 647LL;
+      goto LABEL_3;
+    }
+  }
+  return 0LL;
+}

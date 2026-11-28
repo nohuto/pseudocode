@@ -1,0 +1,50 @@
+/*
+ * XREFs of ?HasWordWheel@@YAHPEAUIShellItem@@@Z @ 0x180281CA8
+ * Callers:
+ *     ?OnGetTryHarderArray@CDefView@@UEAAJAEBU_GUID@@PEAPEAX@Z @ 0x1800B3F60 (-OnGetTryHarderArray@CDefView@@UEAAJAEBU_GUID@@PEAPEAX@Z.c)
+ *     ?_MakeScopeIncludeSubfolders@CSuggestFilterWorker@@AEAAJXZ @ 0x180368C68 (-_MakeScopeIncludeSubfolders@CSuggestFilterWorker@@AEAAJXZ.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ @ 0x180001FD8 (-InternalRelease@-$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     GetParentAndChildIDListFromItem @ 0x180079DA8 (GetParentAndChildIDListFromItem.c)
+ *     __security_check_cookie @ 0x1801A33D0 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1801B2170 (_guard_dispatch_icall_nop.c)
+ *     ?GetMatchedFilterFromIDList@@YAJPEAUIShellFolder3@@PEFBU_ITEMID_CHILD@@W4FC_FLAGS@@PEAPEAUIFilterCondition@@@Z @ 0x180280C74 (-GetMatchedFilterFromIDList@@YAJPEAUIShellFolder3@@PEFBU_ITEMID_CHILD@@W4FC_FLAGS@@PEAPEAUIFilte.c)
+ */
+
+_BOOL8 __fastcall HasWordWheel(struct IShellItem *a1)
+{
+  BOOL v1; // ebx
+  struct IShellItem *v2; // rsi
+  LPVOID v3; // rbx
+  __int64 v4; // rdi
+  __int64 v6; // [rsp+20h] [rbp-30h] BYREF
+  LPVOID pv; // [rsp+28h] [rbp-28h] BYREF
+  struct IShellItem *v8; // [rsp+30h] [rbp-20h] BYREF
+  __int64 v9; // [rsp+38h] [rbp-18h] BYREF
+
+  v1 = 0;
+  v2 = a1;
+  ((void (__fastcall *)(struct IShellItem *))a1->lpVtbl->AddRef)(a1);
+  while ( 1 )
+  {
+    if ( (int)GetParentAndChildIDListFromItem(v2, (__int64)&GUID_711b2cfd_93d1_422b_bdf4_69be923f2449, &v6, &pv) >= 0 )
+    {
+      v3 = pv;
+      v4 = v6;
+      v9 = 0LL;
+      Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v9);
+      v1 = (int)GetMatchedFilterFromIDList(v4, (__int64)v3, 1, &v9) >= 0;
+      Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v9);
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 16LL))(v6);
+      CoTaskMemFree(pv);
+      if ( v1 )
+        break;
+    }
+    if ( ((int (__fastcall *)(struct IShellItem *, struct IShellItem **))v2->lpVtbl->GetParent)(v2, &v8) < 0 )
+      break;
+    ((void (__fastcall *)(struct IShellItem *))v2->lpVtbl->Release)(v2);
+    v2 = v8;
+  }
+  ((void (__fastcall *)(struct IShellItem *))v2->lpVtbl->Release)(v2);
+  return v1;
+}

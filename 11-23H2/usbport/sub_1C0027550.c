@@ -1,0 +1,96 @@
+/*
+ * XREFs of sub_1C0027550 @ 0x1C0027550
+ * Callers:
+ *     sub_1C00292B8 @ 0x1C00292B8 (sub_1C00292B8.c)
+ * Callees:
+ *     sub_1C00117B0 @ 0x1C00117B0 (sub_1C00117B0.c)
+ *     sub_1C0016AAC @ 0x1C0016AAC (sub_1C0016AAC.c)
+ *     sub_1C0027CF4 @ 0x1C0027CF4 (sub_1C0027CF4.c)
+ */
+
+__int64 __fastcall sub_1C0027550(__int64 a1, __int64 a2)
+{
+  ULONG_PTR v2; // rdi
+  ULONG_PTR v5; // rsi
+  unsigned int v6; // ebx
+  unsigned int v7; // edx
+  _QWORD *v8; // rax
+  _QWORD *v9; // rax
+  unsigned int v10; // esi
+  unsigned int v11; // r12d
+  __int64 v12; // r14
+  _QWORD *v13; // r15
+  ULONG_PTR v14; // rdi
+  unsigned int v15; // edx
+  _QWORD *v16; // rax
+  _QWORD *v18; // [rsp+50h] [rbp+8h]
+
+  v2 = *(_QWORD *)(a1 + 64);
+  sub_1C00117B0(v2, *(_DWORD *)v2, 0x4F444648u);
+  v5 = v2 + 1096;
+  v6 = 0;
+  v18 = (_QWORD *)(v2 + 1096);
+  *(_QWORD *)(v2 + 2160) = 0LL;
+  *(_QWORD *)(v2 + 2168) = 0LL;
+  *(_OWORD *)(v2 + 2176) = 0LL;
+  *(_OWORD *)(v2 + 2192) = 0LL;
+  *(_OWORD *)(v2 + 2208) = 0LL;
+  *(_OWORD *)(v2 + 2224) = 0LL;
+  v7 = *(_DWORD *)(*(_QWORD *)(v2 + 1096) + 92LL);
+  if ( v7 )
+  {
+    v8 = sub_1C0016AAC(a1, v7);
+    if ( !v8 )
+    {
+LABEL_3:
+      v6 = -1073741670;
+LABEL_18:
+      sub_1C0027CF4(a1);
+      return v6;
+    }
+    *(_QWORD *)(v2 + 2168) = v8;
+    *(_QWORD *)(a2 + 56) = v8[6];
+    *(_DWORD *)(a2 + 64) = *((_DWORD *)v8 + 14);
+  }
+  v9 = sub_1C0016AAC(a1, 0xFC0u);
+  if ( !v9 )
+    goto LABEL_3;
+  *(_QWORD *)(v2 + 2160) = v9;
+  if ( *(_DWORD *)(*(_QWORD *)v5 + 32LL) >= 0x12Cu )
+  {
+    v10 = *(_DWORD *)(*(_QWORD *)v5 + 648LL);
+    v11 = 0;
+    if ( v10 > 8 )
+      v10 = 8;
+    *(_DWORD *)(a2 + 76) = v10;
+    if ( v10 )
+    {
+      v12 = 652LL;
+      v13 = (_QWORD *)(a2 + 80);
+      v14 = v2 - a2;
+      do
+      {
+        v15 = *(_DWORD *)(v12 + *v18);
+        if ( v15 )
+        {
+          v16 = sub_1C0016AAC(a1, v15);
+          if ( !v16 )
+          {
+            v6 = -1073741670;
+            break;
+          }
+          *(_QWORD *)((char *)v13 + v14 + 2096) = v16;
+          *v13 = v16[6];
+          *(_DWORD *)(v12 + a2 - 508) = *((_DWORD *)v16 + 14);
+        }
+        ++v11;
+        ++v13;
+        v12 += 4LL;
+      }
+      while ( v11 < v10 );
+    }
+  }
+  if ( (v6 & 0xC0000000) == 0xC0000000 )
+    goto LABEL_18;
+  return v6;
+}

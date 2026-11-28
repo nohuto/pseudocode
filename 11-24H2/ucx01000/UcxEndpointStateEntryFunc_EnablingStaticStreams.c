@@ -1,0 +1,19 @@
+/*
+ * XREFs of UcxEndpointStateEntryFunc_EnablingStaticStreams @ 0x140013340
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall @ 0x140024510 (_guard_dispatch_icall.c)
+ */
+
+__int64 __fastcall UcxEndpointStateEntryFunc_EnablingStaticStreams(__int64 a1)
+{
+  __int64 v1; // rdx
+  __int64 v2; // r8
+
+  v1 = *(_QWORD *)(a1 + 80);
+  v2 = *(_QWORD *)(a1 + 712);
+  *(_QWORD *)(a1 + 712) = 0LL;
+  (*(void (__fastcall **)(_QWORD, _QWORD, __int64))(a1 + 152))(*(_QWORD *)(a1 + 8), *(_QWORD *)(v1 + 8), v2);
+  return 0LL;
+}

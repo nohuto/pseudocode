@@ -1,0 +1,26 @@
+/*
+ * XREFs of sub_18044E518 @ 0x18044E518
+ * Callers:
+ *     sub_18044D8E8 @ 0x18044D8E8 (sub_18044D8E8.c)
+ *     sub_18044E850 @ 0x18044E850 (sub_18044E850.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall sub_18044E518(__int64 a1)
+{
+  signed __int64 v1; // rax
+  unsigned int v2; // edx
+  signed __int64 v3; // rtt
+
+  v1 = *(_QWORD *)(a1 + 96);
+  while ( v1 >= 0 )
+  {
+    v2 = v1 - 1;
+    v3 = v1;
+    v1 = _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 96), v1 - 1, v1);
+    if ( v3 == v1 )
+      return v2;
+  }
+  return (unsigned int)_InterlockedDecrement((volatile signed __int32 *)(2 * v1 + 16));
+}

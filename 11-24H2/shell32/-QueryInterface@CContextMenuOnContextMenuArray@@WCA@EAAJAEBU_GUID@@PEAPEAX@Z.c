@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?QueryInterface@CContextMenuOnContextMenuArray@@WCA@EAAJAEBU_GUID@@PEAPEAX@Z @ 0x180534460
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __fastcall CContextMenuOnContextMenuArray::QueryInterface(__int64 a1, const struct _GUID *a2, void **a3)
+{
+  return CContextMenuOnContextMenuArray::QueryInterface((CContextMenuOnContextMenuArray *)(a1 - 32), a2, a3);
+}

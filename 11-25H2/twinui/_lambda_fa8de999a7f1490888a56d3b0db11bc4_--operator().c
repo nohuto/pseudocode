@@ -1,0 +1,53 @@
+/*
+ * XREFs of _lambda_fa8de999a7f1490888a56d3b0db11bc4_::operator() @ 0x1801BB5AC
+ * Callers:
+ *     IterateOverIterator_XWinRT::InterfaceLifetimeTraits_Windows::ApplicationModel::Contacts::ContactAddress____lambda_fa8de999a7f1490888a56d3b0db11bc4__&_ @ 0x1801B8F50 (IterateOverIterator_XWinRT--InterfaceLifetimeTraits_Windows--ApplicationModel--Cont_ea_1801B8F50.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ @ 0x1800130B8 (-InternalRelease@-$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ??$?0PEBG@HStringReference@Wrappers@WRL@Microsoft@@QEAA@AEBQEBGUDummy@Details@23@@Z @ 0x18002F9A0 (--$-0PEBG@HStringReference@Wrappers@WRL@Microsoft@@QEAA@AEBQEBGUDummy@Details@23@@Z.c)
+ *     __security_check_cookie @ 0x180110C90 (__security_check_cookie.c)
+ *     ??$MakeAndInitialize@VMapActionControlItem@Internal@Contacts@ApplicationModel@Windows@@UIContactActionControlItem@2345@AEAPEAUIContact2@345@AEAPEAUHSTRING__@@AEAPEAU8@AEAPEAUIContactAddress@345@AEAPEAUIShellItem@@AEAPEAUIContactPreferenceManager@2345@@Details@WRL@Microsoft@@YAJPEAPEAUIContactActionControlItem@Internal@Contacts@ApplicationModel@Windows@@AEAPEAUIContact2@567@AEAPEAUHSTRING__@@2AEAPEAUIContactAddress@567@AEAPEAUIShellItem@@AEAPEAUIContactPreferenceManager@4567@@Z @ 0x1801B1C44 (--$MakeAndInitialize@VMapActionControlItem@Internal@Contacts@ApplicationModel@Windows@@UIContact.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x1803C5010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+__int64 __fastcall lambda_fa8de999a7f1490888a56d3b0db11bc4_::operator()(__int64 *a1, __int64 a2)
+{
+  __int64 v4; // rsi
+  unsigned int v5; // r8d
+  HSTRING_HEADER *v6; // rax
+  HSTRING Reserved1; // rcx
+  int v8; // ebx
+  void *v10; // [rsp+40h] [rbp-19h] BYREF
+  __int64 v11; // [rsp+48h] [rbp-11h] BYREF
+  __int64 v12; // [rsp+50h] [rbp-9h] BYREF
+  __int64 v13; // [rsp+58h] [rbp-1h] BYREF
+  HSTRING v14; // [rsp+60h] [rbp+7h] BYREF
+  HSTRING v15; // [rsp+68h] [rbp+Fh] BYREF
+  struct Windows::ApplicationModel::Contacts::IContact2 *v16; // [rsp+70h] [rbp+17h] BYREF
+  HSTRING_HEADER v17; // [rsp+78h] [rbp+1Fh] BYREF
+
+  v10 = 0LL;
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v10);
+  v4 = *a1;
+  v12 = a1[1];
+  v13 = *(_QWORD *)(v4 + 120);
+  v11 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v4 + 120LL))(v4);
+  v6 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v17, (const WCHAR **)&v11, v5);
+  v11 = a2;
+  Reserved1 = (HSTRING)v6[1].Reserved.Reserved1;
+  v15 = *(HSTRING *)(v4 + 72);
+  v16 = *(struct Windows::ApplicationModel::Contacts::IContact2 **)(v4 + 112);
+  v14 = Reserved1;
+  v8 = Microsoft::WRL::Details::MakeAndInitialize<Windows::ApplicationModel::Contacts::Internal::MapActionControlItem,Windows::ApplicationModel::Contacts::Internal::IContactActionControlItem,Windows::ApplicationModel::Contacts::IContact2 * &,HSTRING__ * &,HSTRING__ * &,Windows::ApplicationModel::Contacts::IContactAddress * &,IShellItem * &,Windows::ApplicationModel::Contacts::Internal::IContactPreferenceManager * &>(
+         &v10,
+         &v16,
+         &v15,
+         &v14,
+         (struct Windows::ApplicationModel::Contacts::IContactAddress **)&v11,
+         (struct IShellItem **)&v13,
+         (struct IUnknown **)&v12);
+  if ( v8 >= 0 && v10 )
+    v8 = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(v4 + 96) + 104LL))(*(_QWORD *)(v4 + 96));
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v10);
+  return (unsigned int)v8;
+}

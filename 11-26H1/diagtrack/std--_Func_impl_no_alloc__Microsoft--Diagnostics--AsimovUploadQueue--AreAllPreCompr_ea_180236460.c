@@ -1,0 +1,12 @@
+/*
+ * XREFs of std::_Func_impl_no_alloc__Microsoft::Diagnostics::AsimovUploadQueue::AreAllPreCompressBuffersEmpty_::_2_::_lambda_1__long_Microsoft::Diagnostics::Tenant_&_::_Target_type @ 0x180236460
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void ***std::_Func_impl_no_alloc__Microsoft::Diagnostics::AsimovUploadQueue::AreAllPreCompressBuffersEmpty_::_2_::_lambda_1__long_Microsoft::Diagnostics::Tenant___::_Target_type()
+{
+  return &___R0_AV_lambda_1___1__AreAllPreCompressBuffersEmpty_AsimovUploadQueue_Diagnostics_Microsoft__AEAA_NVTriggerLatency_34__Z__8;
+}

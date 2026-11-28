@@ -1,0 +1,18 @@
+/*
+ * XREFs of _std::_Ref_count_obj_Microsoft::Diagnostics::ETWForwarder_::_Ref_count_obj_Microsoft::Diagnostics::ETWForwarder___GUID_const_&_int_unsigned_char_wchar_t_const_(&)[31]__::_1_::dtor$0 @ 0x1801030BF
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall std::_Ref_count_obj_Microsoft::Diagnostics::ETWForwarder_::_Ref_count_obj_Microsoft::Diagnostics::ETWForwarder___GUID_const___int_unsigned_char_wchar_t_const_____31___::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2,
+        const unsigned __int64 *a3)
+{
+  Microsoft::Diagnostics::MiniSlot::OnTraceRemoval(
+    *(Microsoft::Diagnostics::MiniSlot **)(a2 + 96),
+    (const struct _GUID *)a2,
+    a3);
+}

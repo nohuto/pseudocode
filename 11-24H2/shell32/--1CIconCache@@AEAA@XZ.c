@@ -1,0 +1,20 @@
+/*
+ * XREFs of ??1CIconCache@@AEAA@XZ @ 0x1802BC814
+ * Callers:
+ *     ?Release@CIconCache@@UEAAKXZ @ 0x180075210 (-Release@CIconCache@@UEAAKXZ.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180017FE4 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     ??1?$CLookupTable@VCNonFileTable@@ULOOKUP_ENTRY@@@@QEAA@XZ @ 0x1802BC7A8 (--1-$CLookupTable@VCNonFileTable@@ULOOKUP_ENTRY@@@@QEAA@XZ.c)
+ *     ??1CRecoveryTable@@QEAA@XZ @ 0x1802BC86C (--1CRecoveryTable@@QEAA@XZ.c)
+ */
+
+void __fastcall CIconCache::~CIconCache(CIconCache *this)
+{
+  *(_QWORD *)this = &CIconCache::`vftable';
+  if ( *((_QWORD *)this + 7) )
+    DestroyHashItemTable();
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 10);
+  CRecoveryTable::~CRecoveryTable((CIconCache *)((char *)this + 40));
+  CLookupTable<CNonFileTable,LOOKUP_ENTRY>::~CLookupTable<CNonFileTable,LOOKUP_ENTRY>((struct _DSA **)this + 3);
+  CLookupTable<CNonFileTable,LOOKUP_ENTRY>::~CLookupTable<CNonFileTable,LOOKUP_ENTRY>((struct _DSA **)this + 1);
+}

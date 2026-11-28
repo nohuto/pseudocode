@@ -1,0 +1,40 @@
+/*
+ * XREFs of ??_GCCategoryArray@@AEAAPEAXI@Z @ 0x1804FD7B8
+ * Callers:
+ *     ?Release@CCategoryArray@@UEAAKXZ @ 0x1804FDB90 (-Release@CCategoryArray@@UEAAKXZ.c)
+ * Callees:
+ *     DPA_Destroy @ 0x18004EE00 (DPA_Destroy.c)
+ *     ??3CZeroInitNew@@SAXPEAX@Z @ 0x18005D148 (--3CZeroInitNew@@SAXPEAX@Z.c)
+ *     ?IsProcessShutdownInProgress@@YA_NXZ @ 0x180078554 (-IsProcessShutdownInProgress@@YA_NXZ.c)
+ *     DPA_DestroyCallback @ 0x1800C9680 (DPA_DestroyCallback.c)
+ */
+
+CCategoryArray *__fastcall CCategoryArray::`scalar deleting destructor'(CCategoryArray *this)
+{
+  struct _DPA *v2; // rcx
+  struct _DPA *v3; // rcx
+
+  *(_QWORD *)this = &CCategoryArray::`vftable';
+  v2 = (struct _DPA *)*((_QWORD *)this + 1);
+  if ( v2 )
+  {
+    g_pfn_DPA_DestroyCallback(v2, (PFNDAENUMCALLBACK)DPA_ReleaseCB<IChildId>, 0LL);
+    *((_QWORD *)this + 1) = 0LL;
+  }
+  if ( *((_QWORD *)this + 1) )
+  {
+    if ( !IsProcessShutdownInProgress() )
+    {
+      v3 = (struct _DPA *)*((_QWORD *)this + 1);
+      if ( v3 )
+      {
+        g_pfn_DPA_DestroyCallback(v3, (PFNDAENUMCALLBACK)CQueueItem::AppliesTo, 0LL);
+        *((_QWORD *)this + 1) = 0LL;
+        DPA_Destroy(0LL);
+        *((_QWORD *)this + 1) = 0LL;
+      }
+    }
+  }
+  CZeroInitNew::operator delete(this);
+  return this;
+}

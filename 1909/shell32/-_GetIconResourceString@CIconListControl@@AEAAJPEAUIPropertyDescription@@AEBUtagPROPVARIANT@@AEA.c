@@ -1,0 +1,54 @@
+/*
+ * XREFs of ?_GetIconResourceString@CIconListControl@@AEAAJPEAUIPropertyDescription@@AEBUtagPROPVARIANT@@AEAV?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@PEAPEAG@Z @ 0x1800269CC
+ * Callers:
+ *     ?LoadImagelists@CIconListControl@@AEAAJXZ @ 0x180024DE0 (-LoadImagelists@CIconListControl@@AEAAJXZ.c)
+ * Callees:
+ *     ImageList_GetImageCount @ 0x18000AA38 (ImageList_GetImageCount.c)
+ *     ??1?$CComPtr@UIShellTaskScheduler@@@ATL@@QEAA@XZ @ 0x1800D2540 (--1-$CComPtr@UIShellTaskScheduler@@@ATL@@QEAA@XZ.c)
+ *     ?Concat@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@QEAAJPEBG@Z @ 0x1800FAB64 (-Concat@-$NativeString@V-$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@QEAAJPEBG@Z.c)
+ *     ?_Concat@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAJPEBG_K@Z @ 0x180100558 (-_Concat@-$NativeString@V-$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAJPEBG_K@Z.c)
+ *     __security_check_cookie @ 0x180105D80 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1801183B0 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CIconListControl::_GetIconResourceString(__int64 a1, __int64 a2, __int64 a3, __int64 a4, LPVOID *a5)
+{
+  int v9; // ebx
+  __int64 v11; // r8
+  LPVOID pv; // [rsp+30h] [rbp-68h] BYREF
+  __int64 v13; // [rsp+38h] [rbp-60h] BYREF
+  WCHAR Buffer[12]; // [rsp+40h] [rbp-58h] BYREF
+
+  v13 = 0LL;
+  *a5 = 0LL;
+  v9 = (**(__int64 (__fastcall ***)(__int64, GUID *, __int64 *))a2)(
+         a2,
+         &GUID_57d2eded_5062_400e_b107_5dae79fe57a6,
+         &v13);
+  if ( v9 >= 0 && (*(int (__fastcall **)(__int64, __int64, LPVOID *))(*(_QWORD *)v13 + 192LL))(v13, a3, a5) >= 0 )
+  {
+    v9 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD, LPVOID *))(*(_QWORD *)a2 + 176LL))(a2, a3, 0LL, &pv);
+    if ( v9 < 0 )
+      goto LABEL_12;
+    if ( ImageList_GetImageCount(*(HIMAGELIST *)(a1 + 344)) > 0 )
+    {
+      LoadStringW(g_hinst, 0x1076u, Buffer, 10);
+      v11 = -1LL;
+      do
+        ++v11;
+      while ( Buffer[v11] );
+      v9 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Concat(a4, Buffer);
+    }
+    if ( v9 >= 0 )
+      v9 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Concat(a4, pv);
+    CoTaskMemFree(pv);
+    if ( v9 < 0 )
+    {
+LABEL_12:
+      CoTaskMemFree(*a5);
+      *a5 = 0LL;
+    }
+  }
+  ATL::CComPtr<IShellTaskScheduler>::~CComPtr<IShellTaskScheduler>(&v13);
+  return (unsigned int)v9;
+}

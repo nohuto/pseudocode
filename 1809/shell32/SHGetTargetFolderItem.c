@@ -1,0 +1,66 @@
+/*
+ * XREFs of SHGetTargetFolderItem @ 0x1804E63CC
+ * Callers:
+ *     ?_NavigateTo@CProperTreeHost@@AEAAJPEAUIShellItem@@@Z @ 0x1803F8B30 (-_NavigateTo@CProperTreeHost@@AEAAJPEAUIShellItem@@@Z.c)
+ * Callees:
+ *     SHGetTargetFolderIDList @ 0x180017AA8 (SHGetTargetFolderIDList.c)
+ *     SHCreateItemFromIDList @ 0x18003F9D0 (SHCreateItemFromIDList.c)
+ *     SHGetIDListFromObject @ 0x18003FE60 (SHGetIDListFromObject.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18007F9D4 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ */
+
+__int64 __fastcall SHGetTargetFolderItem(IUnknown *a1, __int64 a2, __int64 a3, void **a4)
+{
+  HRESULT v5; // eax
+  unsigned int v6; // ebx
+  int v7; // eax
+  __int64 v8; // rdx
+  void *v9; // rcx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  LPVOID pv; // [rsp+40h] [rbp+18h] BYREF
+  LPCITEMIDLIST pidl; // [rsp+48h] [rbp+20h] BYREF
+
+  *a4 = 0LL;
+  pv = 0LL;
+  v5 = SHGetIDListFromObject(a1, (LPITEMIDLIST *)&pv);
+  v6 = v5;
+  if ( v5 >= 0 )
+  {
+    pidl = 0LL;
+    v7 = SHGetTargetFolderIDList((const struct _ITEMIDLIST_RELATIVE *)pv, &pidl, 1);
+    v6 = v7;
+    if ( v7 >= 0 )
+    {
+      v7 = SHCreateItemFromIDList(pidl, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, a4);
+      v6 = v7;
+      if ( v7 >= 0 )
+      {
+        v6 = 0;
+        goto LABEL_9;
+      }
+      v8 = 265LL;
+    }
+    else
+    {
+      v8 = 263LL;
+    }
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      v8,
+      (__int64)"onecoreuap\\shell\\lib\\idllib.cpp",
+      (const char *)(unsigned int)v7);
+LABEL_9:
+    CoTaskMemFree((LPVOID)pidl);
+    goto LABEL_10;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    261LL,
+    (__int64)"onecoreuap\\shell\\lib\\idllib.cpp",
+    (const char *)(unsigned int)v5);
+LABEL_10:
+  v9 = pv;
+  pv = 0LL;
+  CoTaskMemFree(v9);
+  return v6;
+}

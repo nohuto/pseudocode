@@ -1,0 +1,47 @@
+/*
+ * XREFs of sub_180144CCC @ 0x180144CCC
+ * Callers:
+ *     sub_1800861E4 @ 0x1800861E4 (sub_1800861E4.c)
+ * Callees:
+ *     RtlSetLastWin32Error @ 0x180032D80 (RtlSetLastWin32Error.c)
+ */
+
+__int64 __fastcall sub_180144CCC(_BYTE *a1, int a2, __int64 a3, int a4, __int64 a5)
+{
+  unsigned int v5; // r10d
+  _BYTE *v6; // r11
+  __int64 v8; // rsi
+
+  v5 = 0;
+  v6 = a1;
+  if ( !a4 )
+    return (unsigned int)a2;
+  if ( a2 <= a4 )
+  {
+    if ( a2 > 0 )
+    {
+      v8 = (unsigned int)a2;
+      v5 = a2;
+      do
+      {
+        *(_WORD *)&v6[a3 - (_QWORD)a1] = *(_WORD *)(a5
+                                                  + 2LL
+                                                  * ((*v6 & 0xF)
+                                                   + (unsigned int)*(unsigned __int16 *)(a5
+                                                                                       + 2LL
+                                                                                       * (((unsigned __int8)*v6 >> 4)
+                                                                                        + (unsigned int)*(unsigned __int16 *)(a5 + 2 * ((unsigned __int64)*(unsigned __int16 *)v6 >> 8))))))
+                                       + *(_WORD *)v6;
+        v6 += 2;
+        --v8;
+      }
+      while ( v8 );
+    }
+    return v5;
+  }
+  else
+  {
+    RtlSetLastWin32Error(0x7Au);
+    return 0LL;
+  }
+}

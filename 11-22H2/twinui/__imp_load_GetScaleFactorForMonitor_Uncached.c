@@ -1,0 +1,12 @@
+/*
+ * XREFs of __imp_load_GetScaleFactorForMonitor_Uncached @ 0x1800A4CC5
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall load_GetScaleFactorForMonitor_Uncached(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+{
+  return _tailMerge_shcore_dll(a1, a2, a3, a4);
+}

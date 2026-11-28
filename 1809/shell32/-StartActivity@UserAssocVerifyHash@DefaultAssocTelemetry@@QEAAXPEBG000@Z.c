@@ -1,0 +1,57 @@
+/*
+ * XREFs of ?StartActivity@UserAssocVerifyHash@DefaultAssocTelemetry@@QEAAXPEBG000@Z @ 0x180256250
+ * Callers:
+ *     QueryUserAssocAndVerifyHash @ 0x18003358C (QueryUserAssocAndVerifyHash.c)
+ * Callees:
+ *     ?StartWatching@ThreadFailureCallbackHolder@details@wil@@QEAAXXZ @ 0x180046880 (-StartWatching@ThreadFailureCallbackHolder@details@wil@@QEAAXXZ.c)
+ *     _TlgKeywordOn @ 0x180046EB0 (_TlgKeywordOn.c)
+ *     ?get@?$static_lazy@VDefaultAssocLogging@@@details@wil@@QEAAPEAVDefaultAssocLogging@@P6AXXZ@Z @ 0x180060D34 (-get@-$static_lazy@VDefaultAssocLogging@@@details@wil@@QEAAPEAVDefaultAssocLogging@@P6AXXZ@Z.c)
+ *     _TlgWrite @ 0x180061904 (_TlgWrite.c)
+ *     _TlgCreateWsz @ 0x18006B6E8 (_TlgCreateWsz.c)
+ *     ?zInternalStart@?$ActivityBase@VDefaultAssocLogging@@$00$0EAAAAAAAAAAA@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAAXXZ @ 0x1800D6404 (-zInternalStart@-$ActivityBase@VDefaultAssocLogging@@$00$0EAAAAAAAAAAA@$04U_TlgReflectorTag_Para.c)
+ *     __security_check_cookie @ 0x18010DC90 (__security_check_cookie.c)
+ *     ?zInternalRelatedId@?$ActivityBase@VPostBootReminderLogger@@$00$0EAAAAAAAAAAA@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEBAPEBU_GUID@@XZ @ 0x180119E3C (-zInternalRelatedId@-$ActivityBase@VPostBootReminderLogger@@$00$0EAAAAAAAAAAA@$04U_TlgReflectorT.c)
+ */
+
+void __fastcall DefaultAssocTelemetry::UserAssocVerifyHash::StartActivity(
+        DefaultAssocTelemetry::UserAssocVerifyHash *this,
+        const unsigned __int16 *a2,
+        const unsigned __int16 *a3,
+        const unsigned __int16 *a4,
+        const unsigned __int16 *pwsz)
+{
+  __int64 v9; // rcx
+  _QWORD *v10; // rax
+  const struct _TlgProvider_t *v11; // rdi
+  const GUID *v12; // rax
+  DWORD CurrentThreadId; // [rsp+30h] [rbp-C8h] BYREF
+  _BYTE pData[32]; // [rsp+40h] [rbp-B8h] BYREF
+  DWORD *p_CurrentThreadId; // [rsp+60h] [rbp-98h]
+  int v16; // [rsp+68h] [rbp-90h]
+  int v17; // [rsp+6Ch] [rbp-8Ch]
+  _BYTE v18[16]; // [rsp+70h] [rbp-88h] BYREF
+  _BYTE v19[16]; // [rsp+80h] [rbp-78h] BYREF
+  _BYTE v20[16]; // [rsp+90h] [rbp-68h] BYREF
+  _BYTE v21[16]; // [rsp+A0h] [rbp-58h] BYREF
+
+  wil::ActivityBase<DefaultAssocLogging,1,70368744177664,5,_TlgReflectorTag_Param0IsProviderType>::zInternalStart((__int64)this);
+  v10 = wil::details::static_lazy<DefaultAssocLogging>::get(
+          v9,
+          (void (__cdecl *)())lambda_02cd3f08fb01f043a1e444c90e659e79_::_lambda_invoker_cdecl_);
+  v11 = (const struct _TlgProvider_t *)v10[1];
+  if ( *(_DWORD *)v11 > 5u && TlgKeywordOn((TraceLoggingHProvider)v10[1], 0x400000000000uLL) )
+  {
+    v17 = 0;
+    CurrentThreadId = GetCurrentThreadId();
+    v16 = 4;
+    p_CurrentThreadId = &CurrentThreadId;
+    TlgCreateWsz((PEVENT_DATA_DESCRIPTOR)v18, a2);
+    TlgCreateWsz((PEVENT_DATA_DESCRIPTOR)v19, a3);
+    TlgCreateWsz((PEVENT_DATA_DESCRIPTOR)v20, a4);
+    TlgCreateWsz((PEVENT_DATA_DESCRIPTOR)v21, pwsz);
+    v12 = (const GUID *)wil::ActivityBase<PostBootReminderLogger,1,70368744177664,5,_TlgReflectorTag_Param0IsProviderType>::zInternalRelatedId((__int64)this);
+    TlgWrite(v11, &unk_1805EA52A, (LPCGUID)(*((_QWORD *)this + 6) + 8LL), v12, 7u, (EVENT_DATA_DESCRIPTOR *)pData);
+  }
+  if ( !*((_DWORD *)this + 8) )
+    wil::details::ThreadFailureCallbackHolder::StartWatching((DefaultAssocTelemetry::UserAssocVerifyHash *)((char *)this + 8));
+}

@@ -1,0 +1,14 @@
+/*
+ * XREFs of MsiLocateComponentA @ 0x1801972E0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+INSTALLSTATE __stdcall MsiLocateComponentA(LPCSTR szComponent, LPSTR lpPathBuf, LPDWORD pcchBuf)
+{
+  if ( lpPathBuf )
+    *lpPathBuf = 0;
+  return -2;
+}

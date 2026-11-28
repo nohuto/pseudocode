@@ -1,0 +1,12 @@
+/*
+ * XREFs of sub_18009D150 @ 0x18009D150
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 sub_18009D150()
+{
+  return 14LL;
+}

@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?_Add_class@?$_Builder@PEB_W_WV?$regex_traits@_W@std@@@std@@QEAAXXZ @ 0x1800AEE70
+ * Callers:
+ *     ?_CharacterClassEscape@?$_Parser@PEB_W_WV?$regex_traits@_W@std@@@std@@AEAA_N_N@Z @ 0x1800AF02C (-_CharacterClassEscape@-$_Parser@PEB_W_WV-$regex_traits@_W@std@@@std@@AEAA_N_N@Z.c)
+ *     ?_CharacterClass@?$_Parser@PEB_W_WV?$regex_traits@_W@std@@@std@@AEAAXXZ @ 0x1800B1444 (-_CharacterClass@-$_Parser@PEB_W_WV-$regex_traits@_W@std@@@std@@AEAAXXZ.c)
+ * Callees:
+ *     ??2@YAPEAX_K@Z @ 0x1801682F4 (--2@YAPEAX_K@Z.c)
+ */
+
+__int64 __fastcall std::_Builder<wchar_t const *,wchar_t,std::regex_traits<wchar_t>>::_Add_class(__int64 a1)
+{
+  _QWORD *v2; // rax
+
+  v2 = operator new(0x50uLL);
+  v2[2] = 0LL;
+  v2[3] = 0LL;
+  *v2 = &std::_Node_class<wchar_t,std::regex_traits<wchar_t>>::`vftable';
+  v2[4] = 0LL;
+  v2[5] = 0LL;
+  v2[6] = 0LL;
+  v2[7] = 0LL;
+  *((_WORD *)v2 + 32) = 0;
+  v2[9] = 0LL;
+  v2[1] = 7LL;
+  return std::_Builder<wchar_t const *,wchar_t,std::regex_traits<wchar_t>>::_Link_node(a1, v2);
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CbsLanguageFeature::CbsLanguageFeature_::_1_::dtor$2 @ 0x180161E07
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CbsLanguageFeature::CbsLanguageFeature_::_1_::dtor_2(__int64 a1, __int64 a2)
+{
+  SystemSettings::PenSettings::PenLaunchableAppInfo::~PenLaunchableAppInfo((void **)(a2 + 256));
+}

@@ -1,0 +1,22 @@
+/*
+ * XREFs of EQoSDetachQoSProvider @ 0x1C0155A80
+ * Callers:
+ *     <none>
+ * Callees:
+ *     RtlAcquireWriteLock @ 0x1C000345C (RtlAcquireWriteLock.c)
+ */
+
+__int64 __fastcall EQoSDetachQoSProvider(_QWORD *a1)
+{
+  __int64 v1; // rbx
+  struct _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
+
+  v1 = a1[5];
+  a1[3] = a1[4];
+  if ( _InterlockedDecrement((volatile signed __int32 *)(v1 + 96)) != 1 )
+    return 259LL;
+  RtlAcquireWriteLock(v1 + 104, &LockHandle);
+  *(_QWORD *)(v1 + 88) = 0LL;
+  KeReleaseInStackQueuedSpinLock(&LockHandle);
+  return 0LL;
+}

@@ -1,0 +1,14 @@
+/*
+ * XREFs of _ATL::CSimpleArray_ATL::CComBSTR_ATL::CSimpleArrayEqualHelper_ATL::CComBSTR___::InternalSetAtIndex_::_1_::dtor$1 @ 0x1802AC924
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall ATL::CSimpleArray_ATL::CComBSTR_ATL::CSimpleArrayEqualHelper_ATL::CComBSTR___::InternalSetAtIndex_::_1_::dtor_1(
+        __int64 a1,
+        __int64 a2)
+{
+  ATL::CComBSTR::~CComBSTR(*(BSTR **)(a2 + 88));
+}

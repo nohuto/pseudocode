@@ -1,0 +1,39 @@
+/*
+ * XREFs of ??0CUploadQueueManager@@QEAA@XZ @ 0x1801C7E44
+ * Callers:
+ *     ??$MakeAndInitialize@VCUploadQueueManager@@V1@PEAVCJsonSerializer@@PEAVCConnectedSearchTransport@@AEAK@Details@WRL@Microsoft@@YAJPEAPEAVCUploadQueueManager@@$$QEAPEAVCJsonSerializer@@$$QEAPEAVCConnectedSearchTransport@@AEAK@Z @ 0x1801A5C34 (--$MakeAndInitialize@VCUploadQueueManager@@V1@PEAVCJsonSerializer@@PEAVCConnectedSearchTransport.c)
+ * Callees:
+ *     ??0?$RuntimeClass@U?$RuntimeClassFlags@$01@WRL@Microsoft@@VFtmBase@23@@WRL@Microsoft@@QEAA@XZ @ 0x1801BF45C (--0-$RuntimeClass@U-$RuntimeClassFlags@$01@WRL@Microsoft@@VFtmBase@23@@WRL@Microsoft@@QEAA@XZ.c)
+ */
+
+void __fastcall CUploadQueueManager::CUploadQueueManager(CUploadQueueManager *this)
+{
+  Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Microsoft::WRL::FtmBase>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Microsoft::WRL::FtmBase>(this);
+  this->__vftable = (CUploadQueueManager_vtbl *)CUploadQueueManager::`vftable';
+  InitializeSRWLock(&this->_srwErrorQueue.SRWLock_);
+  this->_rgErrorQueue._parray = 0LL;
+  this->_rgErrorQueue._celem = 0LL;
+  this->_rgErrorQueue._parrayT = 0LL;
+  this->_rgErrorQueue._celemCapacity = 0LL;
+  InitializeSRWLock(&this->_srwLayoutQueue.SRWLock_);
+  this->_rgLayoutQueue._parray = 0LL;
+  this->_rgLayoutQueue._celem = 0LL;
+  this->_rgLayoutQueue._parrayT = 0LL;
+  this->_rgLayoutQueue._celemCapacity = 0LL;
+  InitializeSRWLock(&this->_srwDefaultXLSQueue.SRWLock_);
+  this->_rgDefaultUserQueue._parray = 0LL;
+  this->_rgDefaultUserQueue._celem = 0LL;
+  this->_rgDefaultUserQueue._parrayT = 0LL;
+  this->_rgDefaultUserQueue._celemCapacity = 0LL;
+  InitializeSRWLock(&this->_srwBatchingMode.SRWLock_);
+  this->_fIsBatchingEnabled = 0;
+  this->_uNumBatchedRequests = 0;
+  this->_spJsonSerializer.ptr_ = 0LL;
+  this->_spTransport.ptr_ = 0LL;
+  InitializeSRWLock(&this->_srwTimerRegistration.SRWLock_);
+  this->_fTimerScheduled = 0;
+  this->_spTimerRegistration._obj = 0LL;
+  this->_ullRetryInterval = 3000000000LL;
+  this->_uRetryCount = 0;
+  this->_dwBackgroundThreadId = 0;
+}

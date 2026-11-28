@@ -1,0 +1,91 @@
+/*
+ * XREFs of ?_TransformVolumeRootAndTargetForOperation@@YAJPEAUIShellItem@@0PEAPEAUIUnknown@@PEAPEAU1@@Z @ 0x1804587FC
+ * Callers:
+ *     ?_MoveCopyHIDA@CFSDropTargetHelper@@AEAAXXZ @ 0x180457D34 (-_MoveCopyHIDA@CFSDropTargetHelper@@AEAAXXZ.c)
+ * Callees:
+ *     ?_CreateFileSysBindCtx@@YAJPEAUIBindCtx@@PEBU_WIN32_FIND_DATAW@@PEAPEAU1@@Z @ 0x1800BB018 (-_CreateFileSysBindCtx@@YAJPEAUIBindCtx@@PEBU_WIN32_FIND_DATAW@@PEAPEAU1@@Z.c)
+ *     __security_check_cookie @ 0x180113DD0 (__security_check_cookie.c)
+ *     memset_0 @ 0x1801151AC (memset_0.c)
+ *     _guard_dispatch_icall_nop @ 0x180151490 (_guard_dispatch_icall_nop.c)
+ *     SHCreateItemFromRelativeName @ 0x18024EB60 (SHCreateItemFromRelativeName.c)
+ *     PathCleanupSpec @ 0x18025BA08 (PathCleanupSpec.c)
+ *     ?_IsVolumeRootButNotSymLink@@YA_NPEAUIShellItem2@@@Z @ 0x1804578C4 (-_IsVolumeRootButNotSymLink@@YA_NPEAUIShellItem2@@@Z.c)
+ */
+
+__int64 __fastcall _TransformVolumeRootAndTargetForOperation(
+        IUnknown *punk,
+        IShellItem *a2,
+        IUnknown **ppunk,
+        IUnknown **a4)
+{
+  struct IUnknownVtbl *lpVtbl; // rax
+  IUnknown *v9; // rax
+  IUnknown *v10; // rdx
+  PWSTR pszSpec; // [rsp+30h] [rbp-D0h] BYREF
+  struct IShellItem2 *v13; // [rsp+38h] [rbp-C8h] BYREF
+  PCWSTR pszDir; // [rsp+40h] [rbp-C0h] BYREF
+  IUnknown *v15; // [rsp+48h] [rbp-B8h] BYREF
+  IUnknown *punka; // [rsp+50h] [rbp-B0h] BYREF
+  IBindCtx *pbc; // [rsp+58h] [rbp-A8h] BYREF
+  struct _WIN32_FIND_DATAW v18; // [rsp+60h] [rbp-A0h] BYREF
+
+  *ppunk = 0LL;
+  *a4 = 0LL;
+  if ( ((__int64 (__fastcall *)(IUnknown *, GUID *, struct IShellItem2 **))punk->lpVtbl->QueryInterface)(
+         punk,
+         &GUID_7e9fb0d3_919f_4307_ab2e_9b1860310c93,
+         &v13) >= 0 )
+  {
+    if ( _IsVolumeRootButNotSymLink(v13) )
+    {
+      lpVtbl = (struct IUnknownVtbl *)a2->lpVtbl;
+      pszDir = 0LL;
+      pszSpec = 0LL;
+      if ( ((int (__fastcall *)(IShellItem *, __int64, PCWSTR *))lpVtbl[1].Release)(a2, 2147844096LL, &pszDir) >= 0
+        && ((int (__fastcall *)(struct IShellItem2 *, __int64, PWSTR *))v13->lpVtbl->GetDisplayName)(
+             v13,
+             2147684353LL,
+             &pszSpec) >= 0
+        && PathCleanupSpec(pszDir, pszSpec) >= 0 )
+      {
+        memset_0(&v18.ftCreationTime, 0, 0x24CuLL);
+        v18.dwFileAttributes = 16;
+        if ( (int)_CreateFileSysBindCtx(0LL, &v18, &pbc) >= 0 )
+        {
+          if ( SHCreateItemFromRelativeName(
+                 a2,
+                 pszSpec,
+                 pbc,
+                 &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
+                 (void **)&punka) >= 0 )
+          {
+            if ( ((int (__fastcall *)(struct IShellItem2 *, _QWORD, const GUID *, GUID *, IUnknown **))v13->lpVtbl->BindToHandler)(
+                   v13,
+                   0LL,
+                   &BHID_StorageEnum,
+                   &GUID_70629033_e363_4a28_a567_0db78006e6d7,
+                   &v15) >= 0 )
+            {
+              v9 = v15;
+              v15 = 0LL;
+              v10 = punka;
+              *ppunk = v9;
+              IUnknown_Set(a4, v10);
+            }
+            ((void (__fastcall *)(IUnknown *))punka->lpVtbl->Release)(punka);
+          }
+          ((void (__fastcall *)(IBindCtx *))pbc->lpVtbl->Release)(pbc);
+        }
+      }
+      CoTaskMemFree(pszSpec);
+      CoTaskMemFree((LPVOID)pszDir);
+    }
+    ((void (__fastcall *)(struct IShellItem2 *))v13->lpVtbl->Release)(v13);
+  }
+  if ( !*ppunk )
+  {
+    IUnknown_Set(ppunk, punk);
+    IUnknown_Set(a4, (IUnknown *)a2);
+  }
+  return 0LL;
+}

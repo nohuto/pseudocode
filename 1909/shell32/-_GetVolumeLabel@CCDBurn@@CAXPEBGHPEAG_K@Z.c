@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?_GetVolumeLabel@CCDBurn@@CAXPEBGHPEAG_K@Z @ 0x1801B3960
+ * Callers:
+ *     ?_CreateDefaultPropBag@CCDBurn@@AEAAJAEBU_GUID@@PEAPEAX@Z @ 0x1801AF074 (-_CreateDefaultPropBag@CCDBurn@@AEAAJAEBU_GUID@@PEAPEAX@Z.c)
+ *     ?_WaitForMediaDlgProc@CCDBurn@@AEAA_JPEAUHWND__@@I_K_J@Z @ 0x1801B8E48 (-_WaitForMediaDlgProc@CCDBurn@@AEAA_JPEAUHWND__@@I_K_J@Z.c)
+ *     ?_OnDialogCreated@CPrepareDiscDialog@@AEAAXPEAUHWND__@@@Z @ 0x18047A948 (-_OnDialogCreated@CPrepareDiscDialog@@AEAAXPEAUHWND__@@@Z.c)
+ * Callees:
+ *     __security_check_cookie @ 0x180105D80 (__security_check_cookie.c)
+ *     ?_GetCachedMediaInfo@CCDBurn@@CAJPEBG0PEAXK@Z @ 0x1801B1EE0 (-_GetCachedMediaInfo@CCDBurn@@CAJPEBG0PEAXK@Z.c)
+ *     ?_GetDriveIndexForVolumeName@CCDBurn@@CAJPEBGPEAH@Z @ 0x1801B2AE4 (-_GetDriveIndexForVolumeName@CCDBurn@@CAJPEBGPEAH@Z.c)
+ */
+
+void __fastcall CCDBurn::_GetVolumeLabel(unsigned __int16 *a1, int iDrive, LPWSTR lpDateStr)
+{
+  int v6; // [rsp+40h] [rbp-58h] BYREF
+  WCHAR pszRoot[2]; // [rsp+48h] [rbp-50h] BYREF
+  WCHAR Buffer[20]; // [rsp+50h] [rbp-48h] BYREF
+
+  *lpDateStr = 0;
+  if ( (int)CCDBurn::_GetCachedMediaInfo(a1, L"Disc Label", lpDateStr, 0x22u) < 0 )
+  {
+    if ( (int)CCDBurn::_GetCachedMediaInfo(a1, L"Blank Disc", &v6, 4u) < 0 || v6 )
+      goto LABEL_13;
+    *(_DWORD *)pszRoot = iDrive;
+    if ( iDrive == -1 )
+    {
+      CCDBurn::_GetDriveIndexForVolumeName((char *)a1, (int *)pszRoot);
+      iDrive = *(_DWORD *)pszRoot;
+    }
+    if ( iDrive < 0
+      || (PathBuildRootW(pszRoot, iDrive), !pszRoot[0])
+      || !GetVolumeInformationW(pszRoot, lpDateStr, 0x11u, 0LL, 0LL, 0LL, 0LL, 0) )
+    {
+LABEL_13:
+      if ( LoadStringW(g_hinst, 0x3117u, Buffer, 17) )
+        GetDateFormatW(0x400u, 0, 0LL, Buffer, lpDateStr, 17);
+    }
+  }
+}

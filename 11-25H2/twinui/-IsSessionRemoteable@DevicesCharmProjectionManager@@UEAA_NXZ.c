@@ -1,0 +1,18 @@
+/*
+ * XREFs of ?IsSessionRemoteable@DevicesCharmProjectionManager@@UEAA_NXZ @ 0x1802F9C20
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1SyncLockCriticalSection@Details@Wrappers@WRL@Microsoft@@QEAA@XZ @ 0x1800B0740 (--1SyncLockCriticalSection@Details@Wrappers@WRL@Microsoft@@QEAA@XZ.c)
+ */
+
+bool __fastcall DevicesCharmProjectionManager::IsSessionRemoteable(DevicesCharmProjectionManager *this)
+{
+  _RTL_CRITICAL_SECTION *v3; // [rsp+30h] [rbp+8h] BYREF
+
+  EnterCriticalSection(&DevicesCharmProjectionManager::s_csDevicesCharmProjectionManagerLock);
+  LOBYTE(this) = *((_BYTE *)this + 80);
+  v3 = &DevicesCharmProjectionManager::s_csDevicesCharmProjectionManagerLock;
+  Microsoft::WRL::Wrappers::Details::SyncLockCriticalSection::~SyncLockCriticalSection(&v3);
+  return (char)this;
+}

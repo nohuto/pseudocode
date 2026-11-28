@@ -1,0 +1,42 @@
+/*
+ * XREFs of ?_SetStubWindowInformation@@YAPEAXPEAUHWND__@@HPEBU_ITEMIDLIST_ABSOLUTE@@@Z @ 0x1802D2620
+ * Callers:
+ *     ?Stub_EnsureUniqueStubWithParent@@YAHPEAUHWND__@@PEBU_ITEMIDLIST_ABSOLUTE@@HUtagPOINT@@PEAPEAU1@@Z @ 0x1802D2298 (-Stub_EnsureUniqueStubWithParent@@YAHPEAUHWND__@@PEBU_ITEMIDLIST_ABSOLUTE@@HUtagPOINT@@PEAPEAU1@.c)
+ * Callees:
+ *     memcpy_0 @ 0x1802ABB44 (memcpy_0.c)
+ */
+
+void *__fastcall _SetStubWindowInformation(HWND hWnd, int a2, const ITEMIDLIST *a3)
+{
+  void *v6; // rbx
+  UINT v7; // esi
+  HANDLE v8; // rax
+  _DWORD *v9; // rax
+  void *v10; // rdi
+
+  v6 = 0LL;
+  v7 = ILGetSize(a3);
+  if ( v7 + 4 >= v7 )
+  {
+    v8 = SHAllocShared(0LL, v7 + 4, 0);
+    v6 = v8;
+    if ( v8 )
+    {
+      v9 = SHLockShared(v8, 0);
+      v10 = v9;
+      if ( v9 )
+      {
+        *v9 = a2;
+        memcpy_0(v9 + 1, a3, v7);
+        SHUnlockShared(v10);
+        SetWindowLongPtrW(hWnd, 0, (LONG_PTR)v6);
+      }
+      else
+      {
+        SHFreeShared(v6, 0);
+        return 0LL;
+      }
+    }
+  }
+  return v6;
+}

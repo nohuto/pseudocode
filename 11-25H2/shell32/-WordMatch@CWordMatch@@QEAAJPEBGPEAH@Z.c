@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?WordMatch@CWordMatch@@QEAAJPEBGPEAH@Z @ 0x1805A05F4
+ * Callers:
+ *     ?_LikeOpCompareValuesWorker@@YAHAEBUtagPROPVARIANT@@0W4tagCONDITION_OPERATION@@KK@Z @ 0x1801DA460 (-_LikeOpCompareValuesWorker@@YAHAEBUtagPROPVARIANT@@0W4tagCONDITION_OPERATION@@KK@Z.c)
+ * Callees:
+ *     ?SHBreakText@@YAJKPEAUtagTEXT_SOURCE@@PEAUIWordSink@@@Z @ 0x18032D420 (-SHBreakText@@YAJKPEAUtagTEXT_SOURCE@@PEAUIWordSink@@@Z.c)
+ */
+
+__int64 __fastcall CWordMatch::WordMatch(struct IWordSink *this, const unsigned __int16 *a2, int *a3, __int64 a4)
+{
+  __int64 v6; // rax
+  const struct _GUID *lpVtbl_low; // rcx
+  __int64 result; // rax
+  struct tagTEXT_SOURCE v9; // [rsp+20h] [rbp-28h] BYREF
+
+  v9.awcBuffer = a2;
+  v9.pfnFillTextBuffer = (PFNFILLTEXTBUFFER)CWordMatch::s_FillTextBuffer;
+  v9.iCur = 0;
+  v6 = -1LL;
+  LODWORD(this[68].lpVtbl) = 0;
+  do
+    ++v6;
+  while ( a2[v6] );
+  lpVtbl_low = (const struct _GUID *)LODWORD(this[69].lpVtbl);
+  v9.iEnd = v6;
+  result = SHBreakText(lpVtbl_low, &v9, this, a4);
+  *a3 = (int)this[68].lpVtbl;
+  return result;
+}

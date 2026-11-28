@@ -1,0 +1,72 @@
+/*
+ * XREFs of sub_1800F6B34 @ 0x1800F6B34
+ * Callers:
+ *     sub_1800F6788 @ 0x1800F6788 (sub_1800F6788.c)
+ * Callees:
+ *     sub_18006321C @ 0x18006321C (sub_18006321C.c)
+ *     sub_18006CA9C @ 0x18006CA9C (sub_18006CA9C.c)
+ *     sub_1800F6C70 @ 0x1800F6C70 (sub_1800F6C70.c)
+ *     __security_check_cookie @ 0x180111690 (__security_check_cookie.c)
+ */
+
+// Hidden C++ exception states: #wind=3
+__int64 __fastcall sub_1800F6B34(int a1, __int64 a2, __int64 a3, const WCHAR *lpValueName, HKEY *a5)
+{
+  int v7; // ebx
+  HKEY v8; // rcx
+  int v10; // edx
+  HKEY v11; // rax
+  __int64 v12; // [rsp+38h] [rbp-28h] BYREF
+  char v13; // [rsp+40h] [rbp-20h]
+  HKEY hKey; // [rsp+48h] [rbp-18h] BYREF
+  _UNKNOWN *retaddr; // [rsp+88h] [rbp+28h]
+
+  *a5 = 0LL;
+  hKey = 0LL;
+  v12 = 0LL;
+  v13 = 1;
+  v7 = sub_1800F6C70(HKEY_LOCAL_MACHINE, lpValueName, (__int64)&v12);
+  if ( v13 )
+    sub_18006321C(&hKey, (HKEY)v12);
+  if ( v7 < 0 )
+  {
+    v10 = 181;
+  }
+  else
+  {
+    v8 = hKey;
+    if ( hKey )
+      goto LABEL_17;
+    if ( (unsigned int)(a1 + 1) > 1 )
+    {
+LABEL_10:
+      v7 = 0;
+      goto LABEL_11;
+    }
+    sub_18006321C(&hKey, 0LL);
+    v12 = 0LL;
+    v13 = 1;
+    v7 = sub_1800F6C70(HKEY_CURRENT_USER, lpValueName, (__int64)&v12);
+    if ( v13 )
+      sub_18006321C(&hKey, (HKEY)v12);
+    if ( v7 >= 0 )
+    {
+      v8 = hKey;
+      if ( !hKey )
+        goto LABEL_10;
+LABEL_17:
+      v11 = v8;
+      v8 = 0LL;
+      hKey = 0LL;
+      *a5 = v11;
+      goto LABEL_10;
+    }
+    v10 = 195;
+  }
+  sub_18006CA9C((int)retaddr, v10, (int)"onecoreuap\\internal\\shell\\inc\\private\\NamespaceRestrictionHelper.h", v7);
+  v8 = hKey;
+LABEL_11:
+  if ( v8 )
+    RegCloseKey(v8);
+  return (unsigned int)v7;
+}

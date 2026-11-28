@@ -1,0 +1,46 @@
+/*
+ * XREFs of ??$load_internal@UQuietMoment@Notifications@Data@Windows@@@cloud_store@wil@@AEAA?AV?$cloud_store_data@UQuietMoment@Notifications@Data@Windows@@@1@W4cloud_store_load_options@1@PEBU?$ItemReference@UQuietMoment@Notifications@Data@Windows@@@Platform@Data@Windows@@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z @ 0x1800D9C28
+ * Callers:
+ *     ??$load@UQuietMoment@Notifications@Data@Windows@@@cloud_store@wil@@QEAA?AV?$cloud_store_data@UQuietMoment@Notifications@Data@Windows@@@1@AEBU?$ItemReference@UQuietMoment@Notifications@Data@Windows@@@Platform@Data@Windows@@W4cloud_store_load_options@1@PEBD@Z @ 0x1800D977C (--$load@UQuietMoment@Notifications@Data@Windows@@@cloud_store@wil@@QEAA-AV-$cloud_store_data@UQu.c)
+ * Callees:
+ *     ??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA@XZ @ 0x1800654D8 (--1-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@QEAA@XZ.c)
+ *     ??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA@AEBV01@@Z @ 0x180065B14 (--0-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@QEAA@AEBV01@@Z.c)
+ *     __security_check_cookie @ 0x1800B8540 (__security_check_cookie.c)
+ *     ??$RunWithTelemetry@V_lambda_67ac3771958cb4f0bf72e25b39f66531_@@@cloud_store@wil@@CA?AV?$cloud_store_data@UQuietMoment@Notifications@Data@Windows@@@1@AEBUDiagnosticsInfo@1@W4ReportingKind@1@$$QEAV_lambda_67ac3771958cb4f0bf72e25b39f66531_@@@Z @ 0x1800D5E68 (--$RunWithTelemetry@V_lambda_67ac3771958cb4f0bf72e25b39f66531_@@@cloud_store@wil@@CA-AV-$cloud_s.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall wil::cloud_store::load_internal<Windows::Data::Notifications::QuietMoment>(
+        __int64 a1,
+        __int64 a2,
+        int a3,
+        __int64 a4,
+        _QWORD *Src)
+{
+  __int64 v6; // r8
+  struct DiagnosticsInfo v8[3]; // [rsp+28h] [rbp-31h] BYREF
+  __int16 v9; // [rsp+40h] [rbp-19h]
+  __int64 v10; // [rsp+48h] [rbp-11h]
+  __int64 v11; // [rsp+58h] [rbp-1h]
+  _QWORD v12[3]; // [rsp+68h] [rbp+Fh] BYREF
+  _QWORD v13[4]; // [rsp+80h] [rbp+27h] BYREF
+  struct DiagnosticsInfo retaddr; // [rsp+B0h] [rbp+57h]
+  int v15; // [rsp+C8h] [rbp+6Fh] BYREF
+  __int64 v16; // [rsp+D0h] [rbp+77h] BYREF
+
+  v16 = a4;
+  v15 = a3;
+  v10 = -2LL;
+  v11 = a2;
+  v12[0] = a1;
+  v12[1] = &v15;
+  v12[2] = &v16;
+  std::string::string(v13, Src);
+  v8[0] = retaddr;
+  v8[1] = (struct DiagnosticsInfo)"onecoreuap\\internal\\sdk\\inc\\wil\\clouddata.h";
+  v8[2] = (struct DiagnosticsInfo)"Load";
+  v9 = 1263;
+  wil::cloud_store::RunWithTelemetry<_lambda_67ac3771958cb4f0bf72e25b39f66531_>(a2, v8, v6, v12);
+  std::string::~string((__int64)v13);
+  return a2;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?GetScenarioFlags@ScenarioDef@Diagnostics@Microsoft@@UEBAAEBV?$bitset@$00@std@@XZ @ 0x1801341E0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall Microsoft::Diagnostics::ScenarioDef::GetScenarioFlags(__int64 a1)
+{
+  return a1 + 360;
+}

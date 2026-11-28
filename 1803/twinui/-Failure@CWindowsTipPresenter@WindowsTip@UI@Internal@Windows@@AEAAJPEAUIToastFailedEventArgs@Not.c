@@ -1,0 +1,66 @@
+/*
+ * XREFs of ?Failure@CWindowsTipPresenter@WindowsTip@UI@Internal@Windows@@AEAAJPEAUIToastFailedEventArgs@Notifications@35@@Z @ 0x18034B4B8
+ * Callers:
+ *     ?Invoke@CWindowsTipPresenter@WindowsTip@UI@Internal@Windows@@UEAAJPEAUIToastNotification@Notifications@35@PEAUIToastFailedEventArgs@735@@Z @ 0x18034CAE0 (-Invoke@CWindowsTipPresenter@WindowsTip@UI@Internal@Windows@@UEAAJPEAUIToastNotific_ea_18034CAE0.c)
+ * Callees:
+ *     __security_check_cookie @ 0x180057920 (__security_check_cookie.c)
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18005F938 (-_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x180065F90 (_guard_dispatch_icall_nop.c)
+ *     ??0?$ActivityBase@VSoftLandingLogging@@$00$0EAAAAAAAAAAA@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA@PEBD_N@Z @ 0x18033FE44 (--0-$ActivityBase@VSoftLandingLogging@@$00$0EAAAAAAAAAAA@$04U_TlgReflectorTag_Param0IsProviderTy.c)
+ *     ?Stop@?$ActivityBase@VSoftLandingLogging@@$00$0EAAAAAAAAAAA@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAAXJ@Z @ 0x180340E84 (-Stop@-$ActivityBase@VSoftLandingLogging@@$00$0EAAAAAAAAAAA@$04U_TlgReflectorTag_Param0IsProvide.c)
+ *     ??1BubbleError@SoftLandingTelemetry@@QEAA@XZ @ 0x18034A52C (--1BubbleError@SoftLandingTelemetry@@QEAA@XZ.c)
+ *     ?SetState@CWindowsTipPresenter@WindowsTip@UI@Internal@Windows@@AEAAJW4ItemState@SoftLanding@345@@Z @ 0x18034F1A8 (-SetState@CWindowsTipPresenter@WindowsTip@UI@Internal@Windows@@AEAAJW4ItemState@SoftLanding@345@.c)
+ *     ?StartActivity@BubbleError@SoftLandingTelemetry@@QEAAXPEBG@Z @ 0x18034FF34 (-StartActivity@BubbleError@SoftLandingTelemetry@@QEAAXPEBG@Z.c)
+ */
+
+__int64 __fastcall Windows::Internal::UI::WindowsTip::CWindowsTipPresenter::Failure(
+        HSTRING *this,
+        struct Windows::UI::Notifications::IToastFailedEventArgs *a2)
+{
+  const unsigned __int16 *StringRawBuffer; // rbx
+  int v5; // eax
+  unsigned __int64 v6; // r9
+  __int64 v7; // rdx
+  int v8; // eax
+  char *v10; // [rsp+20h] [rbp-168h] BYREF
+  _QWORD v11[40]; // [rsp+30h] [rbp-158h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+188h] [rbp+0h]
+
+  StringRawBuffer = (const unsigned __int16 *)WindowsGetStringRawBuffer(this[8], 0LL);
+  wil::ActivityBase<SoftLandingLogging,1,70368744177664,5,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<SoftLandingLogging,1,70368744177664,5,_TlgReflectorTag_Param0IsProviderType>(
+    (struct wil::details::IFailureCallback *)v11,
+    (__int64)"BubbleError");
+  v11[0] = &SoftLandingTelemetry::BubbleError::`vftable';
+  SoftLandingTelemetry::BubbleError::StartActivity((SoftLandingTelemetry::BubbleError *)v11, StringRawBuffer);
+  v5 = (*(__int64 (__fastcall **)(struct Windows::UI::Notifications::IToastFailedEventArgs *, char **))(*(_QWORD *)a2 + 48LL))(
+         a2,
+         &v10);
+  if ( v5 >= 0 )
+  {
+    v6 = (unsigned int)v10;
+    if ( (int)v10 >= 0 )
+      goto LABEL_6;
+    v7 = 1545LL;
+  }
+  else
+  {
+    v6 = (unsigned int)v5;
+    v7 = 1543LL;
+  }
+  wil::details::in1diag3::_Log_Hr(
+    retaddr,
+    v7,
+    (__int64)"shell\\twinui\\softlanding\\lib\\windowstippresenter.cpp",
+    (const char *)v6);
+LABEL_6:
+  v8 = Windows::Internal::UI::WindowsTip::CWindowsTipPresenter::SetState(this, 3LL);
+  if ( v8 < 0 )
+    wil::details::in1diag3::_Log_Hr(
+      retaddr,
+      1548LL,
+      (__int64)"shell\\twinui\\softlanding\\lib\\windowstippresenter.cpp",
+      (const char *)(unsigned int)v8);
+  wil::ActivityBase<SoftLandingLogging,1,70368744177664,5,_TlgReflectorTag_Param0IsProviderType>::Stop((__int64)v11);
+  SoftLandingTelemetry::BubbleError::~BubbleError((SoftLandingTelemetry::BubbleError *)v11);
+  return 0LL;
+}

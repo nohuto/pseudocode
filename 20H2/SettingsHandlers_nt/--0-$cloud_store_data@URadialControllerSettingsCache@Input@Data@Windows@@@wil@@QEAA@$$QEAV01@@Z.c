@@ -1,0 +1,37 @@
+/*
+ * XREFs of ??0?$cloud_store_data@URadialControllerSettingsCache@Input@Data@Windows@@@wil@@QEAA@$$QEAV01@@Z @ 0x1801AFBFC
+ * Callers:
+ *     ??0_lambda_ac6c38fc0ab8fdcd0c980fed687b0db9_@@QEAA@$$QEAV0@@Z @ 0x1801AFD8C (--0_lambda_ac6c38fc0ab8fdcd0c980fed687b0db9_@@QEAA@$$QEAV0@@Z.c)
+ *     std::_Func_impl_std::_Callable_obj__lambda_9a0018e704348d6da9a44b47a0b1ff47__0__std::allocator_std::_Func_class_unsigned_char_wil::cloud_store_data_Windows::Data::Input::RadialControllerSettingsCache__std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil____unsigned_char_wil::cloud_store_data_Windows::Data::Input::RadialControllerSettingsCache__std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_::_Do_call @ 0x1801B2E60 (std--_Func_impl_std--_Callable_obj__lambda_9a0018e704348d6da9a44b47a0b1ff47__0__std_ea_1801B2E60.c)
+ * Callees:
+ *     ?_Buyheadnode@?$_Tree_alloc@$0A@U?$_Tree_base_types@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@URadialControllerActionsCache@Input@Data@Windows@@@std@@V?$allocator@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@URadialControllerActionsCache@Input@Data@Windows@@@std@@@2@@std@@@std@@QEAAPEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@URadialControllerActionsCache@Input@Data@Windows@@@std@@PEAX@2@XZ @ 0x1801A6FF8 (-_Buyheadnode@-$_Tree_alloc@$0A@U-$_Tree_base_types@U-$pair@$$CBV-$basic_string@GU-_ea_1801A6FF8.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall wil::cloud_store_data<Windows::Data::Input::RadialControllerSettingsCache>::cloud_store_data<Windows::Data::Input::RadialControllerSettingsCache>(
+        __int64 a1,
+        __int64 a2)
+{
+  _QWORD *v4; // rax
+  __int64 v5; // rcx
+  __int64 v6; // rax
+
+  *(_QWORD *)a1 = 0LL;
+  *(_QWORD *)(a1 + 8) = 0LL;
+  v4 = std::_Tree_alloc<0,std::_Tree_base_types<std::pair<std::wstring const,Windows::Data::Input::RadialControllerActionsCache>>>::_Buyheadnode();
+  *(_QWORD *)a1 = v4;
+  *(_QWORD *)a1 = *(_QWORD *)a2;
+  *(_QWORD *)a2 = v4;
+  v5 = *(_QWORD *)(a1 + 8);
+  *(_QWORD *)(a1 + 8) = *(_QWORD *)(a2 + 8);
+  *(_QWORD *)(a2 + 8) = v5;
+  *(_QWORD *)(a1 + 16) = *(_QWORD *)(a2 + 16);
+  v6 = *(_QWORD *)(a2 + 24);
+  *(_QWORD *)(a2 + 24) = 0LL;
+  *(_QWORD *)(a1 + 24) = v6;
+  *(_BYTE *)(a1 + 32) = *(_BYTE *)(a2 + 32);
+  *(_BYTE *)(a1 + 33) = *(_BYTE *)(a2 + 33);
+  *(_DWORD *)(a1 + 36) = *(_DWORD *)(a2 + 36);
+  *(_BYTE *)(a1 + 40) = *(_BYTE *)(a2 + 40);
+  return a1;
+}

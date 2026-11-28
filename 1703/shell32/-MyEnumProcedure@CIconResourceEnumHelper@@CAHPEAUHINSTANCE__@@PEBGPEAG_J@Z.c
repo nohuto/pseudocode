@@ -1,0 +1,32 @@
+/*
+ * XREFs of ?MyEnumProcedure@CIconResourceEnumHelper@@CAHPEAUHINSTANCE__@@PEBGPEAG_J@Z @ 0x1804BCE00
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?StringCchCopyW@@YAJPEAG_KPEBG@Z @ 0x1800567C0 (-StringCchCopyW@@YAJPEAG_KPEBG@Z.c)
+ */
+
+__int64 __fastcall CIconResourceEnumHelper::MyEnumProcedure(HMODULE a1, LPCWSTR a2, char *a3, __int64 a4)
+{
+  unsigned int v4; // ebx
+  int v5; // ecx
+
+  v4 = 0;
+  if ( a4 )
+  {
+    v5 = *(_DWORD *)(a4 + 20);
+    if ( *(_DWORD *)(a4 + 16) == v5 )
+    {
+      if ( (unsigned __int64)a3 >= 0x10000 )
+        StringCchCopyW(**(char ***)a4, *(_QWORD *)(a4 + 8), a3);
+      else
+        **(_QWORD **)a4 = a3;
+    }
+    else
+    {
+      v4 = 1;
+      *(_DWORD *)(a4 + 20) = v5 + 1;
+    }
+  }
+  return v4;
+}

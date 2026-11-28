@@ -1,0 +1,41 @@
+/*
+ * XREFs of ?UpdateOneSettingsValue@?$DynamicConfig@_K@Diagnostics@Microsoft@@AEBA_NXZ @ 0x1801AC7E0
+ * Callers:
+ *     ?GetValueByInitType@?$DynamicConfig@_K@Diagnostics@Microsoft@@AEBA_NVDynamicConfigInitOrder@23@AEA_K@Z @ 0x180177414 (-GetValueByInitType@-$DynamicConfig@_K@Diagnostics@Microsoft@@AEBA_NVDynamicConfigInitOrder@23@A.c)
+ *     ??0?$DynamicConfig@_K@Diagnostics@Microsoft@@QEAA@_KV?$array@VDynamicConfigInitOrder@Diagnostics@Microsoft@@$02@std@@V?$basic_string_view@_WU?$char_traits@_W@std@@@4@2_N23@Z @ 0x18025D9E0 (--0-$DynamicConfig@_K@Diagnostics@Microsoft@@QEAA@_KV-$array@VDynamicConfigInitOrder@Diagnostics.c)
+ * Callees:
+ *     ?GetSetting@SettingsManager@Diagnostics@Microsoft@@QEAA_NV?$basic_string_view@_WU?$char_traits@_W@std@@@std@@AEAK@Z @ 0x180057FE0 (-GetSetting@SettingsManager@Diagnostics@Microsoft@@QEAA_NV-$basic_string_view@_WU-$char_traits@_.c)
+ *     ?GetSettingsManager@LifetimeManager@Diagnostics@Microsoft@@QEAAAEAVSettingsManager@23@XZ @ 0x180088BC0 (-GetSettingsManager@LifetimeManager@Diagnostics@Microsoft@@QEAAAEAVSettingsManager@23@XZ.c)
+ */
+
+char __fastcall Microsoft::Diagnostics::DynamicConfig<unsigned __int64>::UpdateOneSettingsValue(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        const char *a4)
+{
+  struct Microsoft::Diagnostics::SettingsManager *SettingsManager; // rax
+  __int64 v6; // rdx
+  char result; // al
+  __int128 v8; // [rsp+20h] [rbp-18h] BYREF
+  unsigned int v9; // [rsp+40h] [rbp+8h] BYREF
+
+  v9 = *(_DWORD *)(a1 + 232);
+  SettingsManager = Microsoft::Diagnostics::LifetimeManager::GetSettingsManager(
+                      (Microsoft::Diagnostics::LifetimeManager *)&gs_lifetimeManager,
+                      a2,
+                      a3,
+                      a4);
+  v6 = a1 + 192;
+  if ( *(_QWORD *)(a1 + 216) > 7uLL )
+    v6 = *(_QWORD *)(a1 + 192);
+  *((_QWORD *)&v8 + 1) = *(_QWORD *)(a1 + 208);
+  *(_QWORD *)&v8 = v6;
+  result = Microsoft::Diagnostics::SettingsManager::GetSetting((__int64)SettingsManager, &v8, &v9);
+  if ( result )
+  {
+    *(_QWORD *)(a1 + 232) = v9;
+    return 1;
+  }
+  return result;
+}

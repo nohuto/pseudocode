@@ -1,0 +1,62 @@
+/*
+ * XREFs of Concurrency::details::_PPLTaskHandle_unsigned_char_Concurrency::task_unsigned_char_::_ContinuationTaskHandle_void_void__lambda_c388ceb6e21ed47becc1ba6cbfc11075__std::integral_constant_bool_1__Concurrency::details::_TypeSelectorNoAsync__Concurrency::details::_ContinuationTaskHandleBase_::operator() @ 0x180163374
+ * Callers:
+ *     ??$_InvokeBridge@U?$_PPLTaskHandle@EU?$_ContinuationTaskHandle@XXV_lambda_c388ceb6e21ed47becc1ba6cbfc11075_@@U?$integral_constant@_N$00@std@@U_TypeSelectorNoAsync@details@Concurrency@@@?$task@E@Concurrency@@U_ContinuationTaskHandleBase@details@3@@details@Concurrency@@@_UnrealizedChore@details@pplx@@KAXPEAX@Z @ 0x180161740 (--$_InvokeBridge@U-$_PPLTaskHandle@EU-$_ContinuationTaskHandle@XXV_lambda_c388ceb6e21ed47becc1ba.c)
+ * Callees:
+ *     ?_TransitionedToStarted@?$_Task_impl@E@details@Concurrency@@QEAA_NXZ @ 0x180119EC8 (-_TransitionedToStarted@-$_Task_impl@E@details@Concurrency@@QEAA_NXZ.c)
+ *     Concurrency::task_unsigned_char_::_ContinuationTaskHandle_void_void__lambda_c388ceb6e21ed47becc1ba6cbfc11075__std::integral_constant_bool_1__Concurrency::details::_TypeSelectorNoAsync_::_Continue @ 0x180169004 (Concurrency--task_unsigned_char_--_ContinuationTaskHandle_void_void__lambda_c388ceb_ea_180169004.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+void __fastcall Concurrency::details::_PPLTaskHandle_unsigned_char_Concurrency::task_unsigned_char_::_ContinuationTaskHandle_void_void__lambda_c388ceb6e21ed47becc1ba6cbfc11075__std::integral_constant_bool_1__Concurrency::details::_TypeSelectorNoAsync__Concurrency::details::_ContinuationTaskHandleBase_::operator()(
+        __int64 a1)
+{
+  __int64 v1; // rcx
+  __int64 v2; // rdx
+  __int64 v3; // rcx
+  __int64 v4; // rdx
+  _BYTE v5[32]; // [rsp+38h] [rbp-20h] BYREF
+
+  if ( Concurrency::details::_Task_impl<unsigned char>::_TransitionedToStarted(*(_QWORD *)(a1 + 40)) )
+  {
+    try
+    {
+      Concurrency::task_unsigned_char_::_ContinuationTaskHandle_void_void__lambda_c388ceb6e21ed47becc1ba6cbfc11075__std::integral_constant_bool_1__Concurrency::details::_TypeSelectorNoAsync_::_Continue();
+    }
+    catch ( pplx::task_canceled )
+    {
+      v1 = *(_QWORD *)(a1 + 40);
+      v2 = v1 + 24;
+      LOBYTE(v2) = 1;
+      (*(void (__fastcall **)(__int64, __int64, _QWORD, _QWORD, __int64))(*(_QWORD *)v1 + 8LL))(
+        v1,
+        v2,
+        0LL,
+        0LL,
+        v1 + 24);
+      return;
+    }
+    catch ( pplx::details::_Interruption_exception )
+    {
+      v3 = *(_QWORD *)(a1 + 40);
+      v4 = v3 + 24;
+      LOBYTE(v4) = 1;
+      (*(void (__fastcall **)(__int64, __int64, _QWORD, _QWORD, __int64))(*(_QWORD *)v3 + 8LL))(
+        v3,
+        v4,
+        0LL,
+        0LL,
+        v3 + 24);
+      return;
+    }
+    catch ( ... )
+    {
+      __ExceptionPtrCreate(v5);
+      __ExceptionPtrCurrentException(v5);
+      Concurrency::details::_Task_impl_base::_CancelWithException(
+        *(Concurrency::details::_Task_impl_base **)(a1 + 40),
+        (const struct std::exception_ptr *)v5);
+      __ExceptionPtrDestroy(v5);
+    }
+  }
+}

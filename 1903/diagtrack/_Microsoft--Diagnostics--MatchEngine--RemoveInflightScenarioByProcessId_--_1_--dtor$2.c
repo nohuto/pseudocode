@@ -1,0 +1,14 @@
+/*
+ * XREFs of _Microsoft::Diagnostics::MatchEngine::RemoveInflightScenarioByProcessId_::_1_::dtor$2 @ 0x18012BA3D
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Microsoft::Diagnostics::MatchEngine::RemoveInflightScenarioByProcessId_::_1_::dtor_2(
+        __int64 a1,
+        __int64 a2)
+{
+  std::vector<std::shared_ptr<Microsoft::Diagnostics::ITriggerDef const>>::~vector<std::shared_ptr<Microsoft::Diagnostics::ITriggerDef const>>(a2 + 80);
+}

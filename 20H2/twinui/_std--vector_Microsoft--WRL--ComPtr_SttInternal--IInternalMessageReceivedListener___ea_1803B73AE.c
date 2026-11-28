@@ -1,0 +1,15 @@
+/*
+ * XREFs of _std::vector_Microsoft::WRL::ComPtr_SttInternal::IInternalMessageReceivedListener__std::allocator_Microsoft::WRL::ComPtr_SttInternal::IInternalMessageReceivedListener_____::_Reallocate_::_1_::catch$0 @ 0x1803B73AE
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _CxxThrowException_0 @ 0x1800B8CD3 (_CxxThrowException_0.c)
+ */
+
+void __fastcall __noreturn std::vector_Microsoft::WRL::ComPtr_SttInternal::IInternalMessageReceivedListener__std::allocator_Microsoft::WRL::ComPtr_SttInternal::IInternalMessageReceivedListener_____::_Reallocate_::_1_::catch_0(
+        __int64 a1,
+        __int64 a2)
+{
+  operator delete(*(void **)(a2 + 104));
+  throw;
+}

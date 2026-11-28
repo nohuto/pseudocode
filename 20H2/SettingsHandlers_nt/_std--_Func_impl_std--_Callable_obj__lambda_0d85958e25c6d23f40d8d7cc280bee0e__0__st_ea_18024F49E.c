@@ -1,0 +1,14 @@
+/*
+ * XREFs of _std::_Func_impl_std::_Callable_obj__lambda_0d85958e25c6d23f40d8d7cc280bee0e__0__std::allocator_std::_Func_class_unsigned_char_unsigned_char_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil____unsigned_char_unsigned_char_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_::_Move_::_1_::dtor$5 @ 0x18024F49E
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall std::_Func_impl_std::_Callable_obj__lambda_0d85958e25c6d23f40d8d7cc280bee0e__0__std::allocator_std::_Func_class_unsigned_char_unsigned_char_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil____unsigned_char_unsigned_char_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_::_Move_::_1_::dtor_5(
+        __int64 a1,
+        __int64 a2)
+{
+  std::_Func_class<unsigned char,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class<unsigned char,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>(*(_QWORD **)(a2 + 80));
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of _bond::_dynamic_initializer_for__g_premadeSchemas___::_1_::dtor$0 @ 0x180242AFF
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??_M@YAXPEAX_K1P6AX0@Z@Z @ 0x1802271D4 (--_M@YAXPEAX_K1P6AX0@Z@Z.c)
+ */
+
+void bond::_dynamic_initializer_for__g_premadeSchemas___::_1_::dtor_0()
+{
+  `eh vector destructor iterator'(bond::g_premadeSchemas, 72LL, 128LL, (void (*)(void *))bond::SchemaDef::~SchemaDef);
+}

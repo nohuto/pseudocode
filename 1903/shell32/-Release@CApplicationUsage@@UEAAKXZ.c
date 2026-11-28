@@ -1,0 +1,14 @@
+/*
+ * XREFs of ?Release@CApplicationUsage@@UEAAKXZ @ 0x1803B19C0
+ * Callers:
+ *     ?Release@CApplicationUsage@@W7EAAKXZ @ 0x180121780 (-Release@CApplicationUsage@@W7EAAKXZ.c)
+ *     ?Release@CApplicationUsage@@WBA@EAAKXZ @ 0x180121790 (-Release@CApplicationUsage@@WBA@EAAKXZ.c)
+ * Callees:
+ *     <none>
+ */
+
+// attributes: thunk
+__int64 __fastcall CApplicationUsage::Release(volatile signed __int64 *this)
+{
+  return Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Internal::ApplicationDefaults::IApplicationUsage,Microsoft::WRL::FtmBase>::Release(this);
+}

@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?_Buynode0@?$_List_alloc@$0A@U?$_List_base_types@UWCM_LISTENER_EVENT@@V?$allocator@UWCM_LISTENER_EVENT@@@std@@@std@@@std@@QEAAPEAU?$_List_node@UWCM_LISTENER_EVENT@@PEAX@2@PEAU32@0@Z @ 0x1801FF79C
+ * Callers:
+ *     ??$_Buynode@AEBUWCM_LISTENER_EVENT@@@?$_List_buy@UWCM_LISTENER_EVENT@@V?$allocator@UWCM_LISTENER_EVENT@@@std@@@std@@QEAAPEAU?$_List_node@UWCM_LISTENER_EVENT@@PEAX@1@PEAU21@0AEBUWCM_LISTENER_EVENT@@@Z @ 0x1801FDEA4 (--$_Buynode@AEBUWCM_LISTENER_EVENT@@@-$_List_buy@UWCM_LISTENER_EVENT@@V-$allocator@UWCM_LISTENER.c)
+ *     ??0CWcmListener@@QEAA@XZ @ 0x1801FE334 (--0CWcmListener@@QEAA@XZ.c)
+ * Callees:
+ *     ??2@YAPEAX_K@Z @ 0x180018D54 (--2@YAPEAX_K@Z.c)
+ *     ?_Xbad_alloc@std@@YAXXZ @ 0x180018FEC (-_Xbad_alloc@std@@YAXXZ.c)
+ */
+
+_QWORD *__fastcall std::_List_alloc<0,std::_List_base_types<WCM_LISTENER_EVENT>>::_Buynode0(
+        __int64 a1,
+        _QWORD *a2,
+        _QWORD *a3)
+{
+  _QWORD *result; // rax
+
+  result = operator new(0x28uLL);
+  if ( !result )
+    std::_Xbad_alloc();
+  if ( !a2 )
+  {
+    a2 = result;
+    a3 = result;
+  }
+  *result = a2;
+  result[1] = a3;
+  return result;
+}

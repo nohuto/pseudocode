@@ -1,0 +1,45 @@
+/*
+ * XREFs of OpenMutexW @ 0x180077000
+ * Callers:
+ *     <none>
+ * Callees:
+ *     BaseSetLastNTError @ 0x18002B300 (BaseSetLastNTError.c)
+ *     BaseGetNamedObjectDirectory @ 0x1800318F0 (BaseGetNamedObjectDirectory.c)
+ *     _guard_dispatch_icall_nop @ 0x180092760 (_guard_dispatch_icall_nop.c)
+ */
+
+HANDLE __stdcall OpenMutexW(DWORD dwDesiredAccess, BOOL bInheritHandle, LPCWSTR lpName)
+{
+  int NamedObjectDirectory; // eax
+  NTSTATUS v7; // ecx
+  _UNICODE_STRING DestinationString; // [rsp+20h] [rbp-40h] BYREF
+  _OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+30h] [rbp-30h] BYREF
+  void *v10; // [rsp+80h] [rbp+20h] BYREF
+  HANDLE MutantHandle; // [rsp+88h] [rbp+28h] BYREF
+
+  if ( lpName )
+  {
+    RtlInitUnicodeString(&DestinationString, lpName);
+    NamedObjectDirectory = BaseGetNamedObjectDirectory(&v10);
+    if ( NamedObjectDirectory >= 0 )
+    {
+      ObjectAttributes.RootDirectory = v10;
+      ObjectAttributes.Length = 48;
+      ObjectAttributes.Attributes = bInheritHandle ? 2 : 0;
+      ObjectAttributes.ObjectName = &DestinationString;
+      *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+      if ( pfnAdjustObjectAttributesForPrivateNamespace )
+        pfnAdjustObjectAttributesForPrivateNamespace(&ObjectAttributes);
+      NamedObjectDirectory = NtOpenMutant(&MutantHandle, dwDesiredAccess, &ObjectAttributes);
+      if ( NamedObjectDirectory >= 0 )
+        return MutantHandle;
+    }
+    v7 = NamedObjectDirectory;
+  }
+  else
+  {
+    v7 = -1073741811;
+  }
+  BaseSetLastNTError(v7);
+  return 0LL;
+}

@@ -1,0 +1,26 @@
+/*
+ * XREFs of ??1?$unique_ptr@UInstallNewThemesData@Personalization@SystemSettings@@U?$default_delete@UInstallNewThemesData@Personalization@SystemSettings@@@std@@@std@@QEAA@XZ @ 0x1801415A4
+ * Callers:
+ *     _SystemSettings::Personalization::STAThreadProc_::_1_::dtor$0 @ 0x18024F877 (_SystemSettings--Personalization--STAThreadProc_--_1_--dtor$0.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x18023BA10 (_guard_dispatch_icall_nop.c)
+ */
+
+void __fastcall std::unique_ptr<SystemSettings::Personalization::InstallNewThemesData>::~unique_ptr<SystemSettings::Personalization::InstallNewThemesData>(
+        __int64 **a1)
+{
+  __int64 *v1; // rbx
+  __int64 v2; // rcx
+
+  v1 = *a1;
+  if ( *a1 )
+  {
+    v2 = *v1;
+    if ( *v1 )
+    {
+      *v1 = 0LL;
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
+    }
+    operator delete(v1);
+  }
+}

@@ -1,0 +1,77 @@
+/*
+ * XREFs of ??$CreateExternalObjectVector@UIPackageInfo@DataModel@SystemSettings@@V?$Vector@PEAUIPackageInfo@DataModel@SystemSettings@@U?$DefaultEqualityPredicate@PEAUIPackageInfo@DataModel@SystemSettings@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUIPackageInfo@DataModel@SystemSettings@@@5678@U?$DefaultVectorOptions@PEAUIPackageInfo@DataModel@SystemSettings@@@5678@@Internal@Collections@Foundation@Windows@@@detail@Internal@Collections@Foundation@Windows@@YAJP8IVectorStatics@Detail@234@EAAJPEBUObjectVectorInfo@6234@PEAPEAUIInspectable@@@ZPEAPEAV?$Vector@PEAUIPackageInfo@DataModel@SystemSettings@@U?$DefaultEqualityPredicate@PEAUIPackageInfo@DataModel@SystemSettings@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUIPackageInfo@DataModel@SystemSettings@@@5678@U?$DefaultVectorOptions@PEAUIPackageInfo@DataModel@SystemSettings@@@5678@@1234@@Z @ 0x18024841C
+ * Callers:
+ *     ?GeneratePackageList@CAppPackageList@StorageSenseHandlers@SystemSettings@@UEAAJW4AppFilterFlags@DataModel@3@PEAPEAU?$IVectorView@PEAUIPackageInfo@DataModel@SystemSettings@@@Collections@Foundation@Windows@@@Z @ 0x1802498A0 (-GeneratePackageList@CAppPackageList@StorageSenseHandlers@SystemSettings@@UEAAJW4AppFilterFlags@.c)
+ * Callees:
+ *     __security_check_cookie @ 0x18000CA10 (__security_check_cookie.c)
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x1800123D0 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     ??$?0PEBG@HStringReference@Wrappers@WRL@Microsoft@@QEAA@AEBQEBGUDummy@Details@23@@Z @ 0x18001E0E4 (--$-0PEBG@HStringReference@Wrappers@WRL@Microsoft@@QEAA@AEBQEBGUDummy@Details@23@@Z.c)
+ *     ?CreateReference@HStringReference@Wrappers@WRL@Microsoft@@AEAAXPEBGII@Z @ 0x180020C1C (-CreateReference@HStringReference@Wrappers@WRL@Microsoft@@AEAAXPEBGII@Z.c)
+ *     ??_9IVectorStatics@Detail@Collections@Foundation@Windows@@$BPA@AA @ 0x180247DE0 (--_9IVectorStatics@Detail@Collections@Foundation@Windows@@$BPA@AA.c)
+ */
+
+__int64 __fastcall Windows::Foundation::Collections::Internal::detail::CreateExternalObjectVector<SystemSettings::DataModel::IPackageInfo,Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::IPackageInfo *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::IPackageInfo *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::IPackageInfo *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<SystemSettings::DataModel::IPackageInfo *>>>(
+        __int64 a1,
+        __int64 *a2)
+{
+  int ActivationFactory; // ebx
+  __int64 v4; // rbx
+  __int64 v5; // rax
+  __int64 v7; // [rsp+20h] [rbp-E0h] BYREF
+  __int64 v8; // [rsp+28h] [rbp-D8h] BYREF
+  const WCHAR *v9[5]; // [rsp+30h] [rbp-D0h] BYREF
+  GUID v10; // [rsp+58h] [rbp-A8h]
+  GUID v11; // [rsp+68h] [rbp-98h]
+  GUID v12; // [rsp+78h] [rbp-88h]
+  GUID v13; // [rsp+88h] [rbp-78h]
+  GUID v14; // [rsp+98h] [rbp-68h]
+  HSTRING_HEADER hstringHeader; // [rsp+B0h] [rbp-50h] BYREF
+  __int64 v16; // [rsp+C8h] [rbp-38h]
+  HSTRING_HEADER v17; // [rsp+D0h] [rbp-30h] BYREF
+  const WCHAR *v18; // [rsp+E8h] [rbp-18h]
+  HSTRING_HEADER v19; // [rsp+F0h] [rbp-10h] BYREF
+  const WCHAR *v20; // [rsp+108h] [rbp+8h]
+  HSTRING_HEADER v21; // [rsp+110h] [rbp+10h] BYREF
+  const WCHAR *v22; // [rsp+128h] [rbp+28h]
+
+  v9[0] = (const WCHAR *)L"Windows.Foundation.Collections.IVector`1<SystemSettings.DataModel.IPackageInfo>";
+  Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v17, v9);
+  v9[0] = (const WCHAR *)L"Windows.Foundation.Collections.IVectorView`1<SystemSettings.DataModel.IPackageInfo>";
+  Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v19, v9);
+  v9[0] = (const WCHAR *)L"Windows.Foundation.Collections.IIterator`1<SystemSettings.DataModel.IPackageInfo>";
+  Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v21, v9);
+  v9[2] = v18;
+  v9[3] = v20;
+  v9[4] = v22;
+  v10 = GUID_4c2e66c9_5aa2_4510_9616_1513dae7edab;
+  v11 = GUID_82b258bf_e888_5ca1_b1e8_b1398fab0221;
+  v12 = GUID_0a881804_19a4_5143_a6dd_1ab0fd3f89cf;
+  v13 = GUID_f9545d35_d1a6_5af4_8d66_0b3390a7cf58;
+  v14 = GUID_d0844991_2a41_5ec0_a4ee_bc7ffab62458;
+  v8 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v8);
+  v16 = 0LL;
+  Microsoft::WRL::Wrappers::HStringReference::CreateReference(
+    &hstringHeader,
+    L"Windows.Foundation.Collections.Detail.Vector",
+    0x2Du,
+    0x2Cu);
+  ActivationFactory = RoGetActivationFactory(v16, &GUID_08c77958_89bf_5cf8_a9cd_c72147b9b3a9, &v8);
+  if ( ActivationFactory >= 0 )
+  {
+    v7 = 0LL;
+    v4 = v8;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v7);
+    ActivationFactory =  Windows::Foundation::Collections::Detail::IVectorStatics::`vcall'{240,{flat}}(v4);
+    if ( ActivationFactory >= 0 )
+    {
+      v5 = v7;
+      v7 = 0LL;
+      *a2 = v5;
+      ActivationFactory = 0;
+    }
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v7);
+  }
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v8);
+  return (unsigned int)ActivationFactory;
+}

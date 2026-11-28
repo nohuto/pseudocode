@@ -1,0 +1,32 @@
+/*
+ * XREFs of USBPORT_Core_IoCompleteIrp @ 0x1C0008EA4
+ * Callers:
+ *     USBPORT_Dispatch @ 0x1C0002FE0 (USBPORT_Dispatch.c)
+ *     USBPORT_ProcessURB @ 0x1C0003450 (USBPORT_ProcessURB.c)
+ *     USBPORT_PdoPowerIrp @ 0x1C0003E00 (USBPORT_PdoPowerIrp.c)
+ *     USBPORT_PdoPnP @ 0x1C0005228 (USBPORT_PdoPnP.c)
+ *     USBPORT_PdoSystemPowerIrp @ 0x1C0005334 (USBPORT_PdoSystemPowerIrp.c)
+ *     USBPORT_PdoDevicePowerIrp @ 0x1C00054AC (USBPORT_PdoDevicePowerIrp.c)
+ *     USBPORT_FdoPnP @ 0x1C0008FF0 (USBPORT_FdoPnP.c)
+ *     USBPORT_DispatchSystemControl @ 0x1C002CD90 (USBPORT_DispatchSystemControl.c)
+ *     USBPORT_IoctlGetHubName @ 0x1C003052C (USBPORT_IoctlGetHubName.c)
+ *     USBPORT_CompleteHubPdoWaitWake @ 0x1C0035F98 (USBPORT_CompleteHubPdoWaitWake.c)
+ *     USBPORT_FdoDeviceControlIrp @ 0x1C003D384 (USBPORT_FdoDeviceControlIrp.c)
+ *     USBPORT_FdoInternalDeviceControlIrp @ 0x1C003D510 (USBPORT_FdoInternalDeviceControlIrp.c)
+ *     USBPORT_PdoDeviceControlIrp @ 0x1C003E134 (USBPORT_PdoDeviceControlIrp.c)
+ * Callees:
+ *     USBPORT_Core_GetIoRequestFromObject @ 0x1C0008F10 (USBPORT_Core_GetIoRequestFromObject.c)
+ *     USBPORT_Core_DecIoRequestCount @ 0x1C00094E0 (USBPORT_Core_DecIoRequestCount.c)
+ */
+
+void __fastcall USBPORT_Core_IoCompleteIrp(__int64 a1, _IRP *a2, __int64 a3, int a4, unsigned __int64 a5)
+{
+  a2->IoStatus.Information = a5;
+  a2->IoStatus.Status = a4;
+  if ( a3 )
+  {
+    USBPORT_Core_GetIoRequestFromObject(*(_QWORD *)(a3 + 16), a2);
+    USBPORT_Core_DecIoRequestCount(*(_QWORD *)(a3 + 16), a3, 0LL);
+  }
+  IofCompleteRequest(a2, 0);
+}

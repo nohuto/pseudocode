@@ -1,0 +1,69 @@
+/*
+ * XREFs of ??1?$generic_list@U?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@assign_detail@boost@@QEAA@XZ @ 0x1800325A8
+ * Callers:
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerActionTriggers::Schema::s_click_metadata__ @ 0x1800022F0 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerActionTriggers--Schema--s_click_.c)
+ *     __dynamic_initializer_for__Windows::Data::Input::RadialControllerActionTriggers::Schema::s_click_metadata___::_1_::dtor$2 @ 0x1800023D1 (__dynamic_initializer_for__Windows--Data--Input--RadialControllerActionTriggers--Sc_ea_1800023D1.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerActionTriggers::Schema::s_left_metadata__ @ 0x180002700 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerActionTriggers--Schema--s_left_m.c)
+ *     __dynamic_initializer_for__Windows::Data::Input::RadialControllerActionTriggers::Schema::s_left_metadata___::_1_::dtor$2 @ 0x1800027E1 (__dynamic_initializer_for__Windows--Data--Input--RadialControllerActionTriggers--Sc_ea_1800027E1.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerActionTriggers::Schema::s_right_metadata__ @ 0x180002810 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerActionTriggers--Schema--s_right_.c)
+ *     __dynamic_initializer_for__Windows::Data::Input::RadialControllerActionTriggers::Schema::s_right_metadata___::_1_::dtor$2 @ 0x1800028F1 (__dynamic_initializer_for__Windows--Data--Input--RadialControllerActionTriggers--Sc_ea_1800028F1.c)
+ *     ?GetMetadata@Schema@QuietMoment@DoNotDisturb@Data@Windows@@SA?AUMetadata@bond@@XZ @ 0x180098BEC (-GetMetadata@Schema@QuietMoment@DoNotDisturb@Data@Windows@@SA-AUMetadata@bond@@XZ.c)
+ *     _Windows::Data::DoNotDisturb::QuietMoment::Schema::GetMetadata_::_1_::dtor$2 @ 0x180098D32 (_Windows--Data--DoNotDisturb--QuietMoment--Schema--GetMetadata_--_1_--dtor$2.c)
+ *     ?GetMetadata@Schema@QuietHoursSettings@DoNotDisturb@Data@Windows@@SA?AUMetadata@bond@@XZ @ 0x180098D5C (-GetMetadata@Schema@QuietHoursSettings@DoNotDisturb@Data@Windows@@SA-AUMetadata@bond@@XZ.c)
+ *     _Windows::Data::DoNotDisturb::QuietHoursSettings::Schema::GetMetadata_::_1_::dtor$2 @ 0x180098EA2 (_Windows--Data--DoNotDisturb--QuietHoursSettings--Schema--GetMetadata_--_1_--dtor$2.c)
+ *     ?GetMetadata@Schema@QuietHoursProfile@DoNotDisturb@Data@Windows@@SA?AUMetadata@bond@@XZ @ 0x180098ECC (-GetMetadata@Schema@QuietHoursProfile@DoNotDisturb@Data@Windows@@SA-AUMetadata@bond@@XZ.c)
+ *     _Windows::Data::DoNotDisturb::QuietHoursProfile::Schema::GetMetadata_::_1_::dtor$2 @ 0x180099012 (_Windows--Data--DoNotDisturb--QuietHoursProfile--Schema--GetMetadata_--_1_--dtor$2.c)
+ *     ?GetMetadata@Schema@QuietMoment@Notifications@Data@Windows@@SA?AUMetadata@bond@@XZ @ 0x18009903C (-GetMetadata@Schema@QuietMoment@Notifications@Data@Windows@@SA-AUMetadata@bond@@XZ.c)
+ *     _Windows::Data::Notifications::QuietMoment::Schema::GetMetadata_::_1_::dtor$2 @ 0x18009913F (_Windows--Data--Notifications--QuietMoment--Schema--GetMetadata_--_1_--dtor$2.c)
+ *     ?GetMetadata@Schema@QuietHoursSettings@Notifications@Data@Windows@@SA?AUMetadata@bond@@XZ @ 0x180099160 (-GetMetadata@Schema@QuietHoursSettings@Notifications@Data@Windows@@SA-AUMetadata@bond@@XZ.c)
+ *     _Windows::Data::Notifications::QuietHoursSettings::Schema::GetMetadata_::_1_::dtor$2 @ 0x180099263 (_Windows--Data--Notifications--QuietHoursSettings--Schema--GetMetadata_--_1_--dtor$2.c)
+ *     ?GetMetadata@Schema@QuietHoursProfile@Notifications@Data@Windows@@SA?AUMetadata@bond@@XZ @ 0x180099284 (-GetMetadata@Schema@QuietHoursProfile@Notifications@Data@Windows@@SA-AUMetadata@bond@@XZ.c)
+ *     _Windows::Data::Notifications::QuietHoursProfile::Schema::GetMetadata_::_1_::dtor$2 @ 0x180099387 (_Windows--Data--Notifications--QuietHoursProfile--Schema--GetMetadata_--_1_--dtor$2.c)
+ *     ?GetMetadata@Schema@BoolWithMetadata@Notifications@Data@Windows@@SA?AUMetadata@bond@@XZ @ 0x1800993A8 (-GetMetadata@Schema@BoolWithMetadata@Notifications@Data@Windows@@SA-AUMetadata@bond@@XZ.c)
+ *     _Windows::Data::Notifications::BoolWithMetadata::Schema::GetMetadata_::_1_::dtor$2 @ 0x1800994AB (_Windows--Data--Notifications--BoolWithMetadata--Schema--GetMetadata_--_1_--dtor$2.c)
+ *     ?GetMetadata@Schema@BoolWithMetadata@DoNotDisturb@Data@Windows@@SA?AUMetadata@bond@@XZ @ 0x1800994CC (-GetMetadata@Schema@BoolWithMetadata@DoNotDisturb@Data@Windows@@SA-AUMetadata@bond@@XZ.c)
+ *     _Windows::Data::DoNotDisturb::BoolWithMetadata::Schema::GetMetadata_::_1_::dtor$2 @ 0x1800995AF (_Windows--Data--DoNotDisturb--BoolWithMetadata--Schema--GetMetadata_--_1_--dtor$2.c)
+ *     _boost::assign::map_list_of_std::basic_string_char_std::char_traits_char__std::allocator_char____std::basic_string_char_std::char_traits_char__std::allocator_char______::_1_::dtor$0 @ 0x1800F6D20 (_boost--assign--map_list_of_std--basic_string_char_std--char_traits_char__std--allo_ea_1800F6D20.c)
+ *     _Windows::Data::Input::InkAndPen::ShellHandwriting::Schema::GetMetadata_::_1_::dtor$2 @ 0x1800F6E58 (_Windows--Data--Input--InkAndPen--ShellHandwriting--Schema--GetMetadata_--_1_--dtor$2.c)
+ * Callees:
+ *     ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAX_N_K@Z @ 0x18002E8A0 (-_Tidy@-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@QEAAX_N_K@Z.c)
+ */
+
+void __fastcall boost::assign_detail::generic_list<std::pair<std::string,std::string>>::~generic_list<std::pair<std::string,std::string>>(
+        __int64 a1)
+{
+  __int64 v2; // rcx
+  void **v3; // rbx
+  __int64 v5; // rbx
+  void *v6; // rcx
+  void *v7; // rcx
+  void *v8; // rcx
+
+  while ( 1 )
+  {
+    v2 = *(_QWORD *)(a1 + 32);
+    if ( !v2 )
+      break;
+    v3 = *(void ***)(*(_QWORD *)(a1 + 8) + 8 * ((*(_QWORD *)(a1 + 16) - 1LL) & (*(_QWORD *)(a1 + 24) - 1LL + v2)));
+    std::string::_Tidy(v3 + 4, 1, 0LL);
+    std::string::_Tidy(v3, 1, 0LL);
+    if ( (*(_QWORD *)(a1 + 32))-- == 1LL )
+      *(_QWORD *)(a1 + 24) = 0LL;
+  }
+  v5 = *(_QWORD *)(a1 + 16);
+  while ( v5 )
+  {
+    --v5;
+    v6 = *(void **)(*(_QWORD *)(a1 + 8) + 8 * v5);
+    if ( v6 )
+      operator delete(v6);
+  }
+  v7 = *(void **)(a1 + 8);
+  if ( v7 )
+    operator delete(v7);
+  v8 = *(void **)a1;
+  *(_QWORD *)(a1 + 16) = 0LL;
+  *(_QWORD *)(a1 + 8) = 0LL;
+  operator delete(v8);
+  *(_QWORD *)a1 = 0LL;
+}

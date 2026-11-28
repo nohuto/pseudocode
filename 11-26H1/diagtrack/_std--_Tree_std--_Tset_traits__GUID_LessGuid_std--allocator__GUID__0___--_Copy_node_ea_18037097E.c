@@ -1,0 +1,14 @@
+/*
+ * XREFs of _std::_Tree_std::_Tset_traits__GUID_LessGuid_std::allocator__GUID__0___::_Copy_nodes_0__::_1_::dtor$0 @ 0x18037097E
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall std::_Tree_std::_Tset_traits__GUID_LessGuid_std::allocator__GUID__0___::_Copy_nodes_0__::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2)
+{
+  return std::_Tree_val<std::_Tree_simple_types<_GUID>>::_Erase_tree_and_orphan_guard<std::allocator<std::_Tree_node<_GUID,void *>>>::~_Erase_tree_and_orphan_guard<std::allocator<std::_Tree_node<_GUID,void *>>>(a2 + 32);
+}

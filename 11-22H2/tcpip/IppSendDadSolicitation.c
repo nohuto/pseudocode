@@ -1,0 +1,42 @@
+/*
+ * XREFs of IppSendDadSolicitation @ 0x1C009D028
+ * Callers:
+ *     IppAddressSetTimeout @ 0x1C0077D70 (IppAddressSetTimeout.c)
+ * Callees:
+ *     IppGetNextSubInterfaceOnInterface @ 0x1C009D0D0 (IppGetNextSubInterfaceOnInterface.c)
+ *     _guard_dispatch_icall_nop @ 0x1C00D4070 (_guard_dispatch_icall_nop.c)
+ *     IppTraceNeighborDiscovery @ 0x1C0181A78 (IppTraceNeighborDiscovery.c)
+ */
+
+__int64 __fastcall IppSendDadSolicitation(__int64 a1)
+{
+  __int64 v1; // rdi
+  __int64 v3; // rbx
+  __int64 i; // rbp
+  __int64 result; // rax
+  __int64 v6; // [rsp+50h] [rbp+8h] BYREF
+
+  v1 = *(_QWORD *)(a1 + 8);
+  v6 = 0LL;
+  v3 = 0LL;
+  for ( i = *(_QWORD *)(*(_QWORD *)v1 + 40LL);
+        ;
+        (*(void (__fastcall **)(_QWORD, __int64, __int64, _QWORD, _QWORD, _QWORD, _QWORD))(i + 312))(
+          0LL,
+          v1,
+          v3,
+          0LL,
+          0LL,
+          0LL,
+          **(_QWORD **)(a1 + 16)) )
+  {
+    result = IppGetNextSubInterfaceOnInterface(v1, &v6, v3);
+    v3 = result;
+    if ( !result )
+      break;
+    v6 = *(_QWORD *)(result + 16);
+    if ( (byte_1C0221745 & 0x20) != 0 )
+      IppTraceNeighborDiscovery(v1, &in6addr_any, **(_QWORD **)(a1 + 16), 11LL);
+  }
+  return result;
+}

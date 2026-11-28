@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?Reset@CDynamicStorageEnum@@W7EAAJXZ @ 0x1801771A0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CDynamicStorageEnum::Reset(__int64 a1)
+{
+  return CDynamicStorageEnum::Reset((CDynamicStorageEnum *)(a1 - 8));
+}

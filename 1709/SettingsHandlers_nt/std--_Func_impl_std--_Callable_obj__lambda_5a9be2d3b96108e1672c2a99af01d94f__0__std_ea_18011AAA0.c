@@ -1,0 +1,22 @@
+/*
+ * XREFs of std::_Func_impl_std::_Callable_obj__lambda_5a9be2d3b96108e1672c2a99af01d94f__0__std::allocator_std::_Func_class_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short_____SYSTEMTIME_____ptr64_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil____std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short_____SYSTEMTIME_____ptr64_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_::_Move @ 0x18011AAA0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??2@YAPEAX_K@Z @ 0x180015100 (--2@YAPEAX_K@Z.c)
+ *     ?_Xbad_alloc@std@@YAXXZ @ 0x18001535C (-_Xbad_alloc@std@@YAXXZ.c)
+ */
+
+_QWORD *__fastcall std::_Func_impl_std::_Callable_obj__lambda_5a9be2d3b96108e1672c2a99af01d94f__0__std::allocator_std::_Func_class_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short_____SYSTEMTIME_____ptr64_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil____std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short_____SYSTEMTIME_____ptr64_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_::_Move(
+        __int64 a1,
+        _QWORD *a2)
+{
+  if ( !a2 )
+  {
+    a2 = operator new(0x10uLL);
+    if ( !a2 )
+      std::_Xbad_alloc();
+  }
+  *a2 = off_180249268;
+  return a2;
+}

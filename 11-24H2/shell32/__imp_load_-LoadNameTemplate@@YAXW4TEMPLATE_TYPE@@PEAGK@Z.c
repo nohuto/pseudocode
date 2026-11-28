@@ -1,0 +1,12 @@
+/*
+ * XREFs of __imp_load_?LoadNameTemplate@@YAXW4TEMPLATE_TYPE@@PEAGK@Z @ 0x180244ADA
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall load__LoadNameTemplate__YAXW4TEMPLATE_TYPE__PEAGK_Z(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+{
+  return _tailMerge_windows_storage_dll(a1, a2, a3, a4);
+}

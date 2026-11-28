@@ -1,0 +1,61 @@
+/*
+ * XREFs of ??$Skip@AEBIAEBJAEBJJJAEBMAEB_N@DesktopWallpaperTelemetry@@SAXAEBIAEBJ1$$QEAJ2AEBMAEB_N@Z @ 0x180108CF4
+ * Callers:
+ *     ?ApplyMonitorBrush@PaintBatch@@AEAAXAEBUMonitorData@1@@Z @ 0x18006AF10 (-ApplyMonitorBrush@PaintBatch@@AEAAXAEBUMonitorData@1@@Z.c)
+ * Callees:
+ *     ?get@?$static_lazy@VDesktopWallpaperProvider@@@details@wil@@QEAAPEAVDesktopWallpaperProvider@@P6AXXZ@Z @ 0x1800A60E8 (-get@-$static_lazy@VDesktopWallpaperProvider@@@details@wil@@QEAAPEAVDesktopWallpaperProvider@@P6.c)
+ *     ??$Write@U?$_tlgWrapperByVal@$03@@U1@U1@U1@U1@U1@U?$_tlgWrapperByVal@$00@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$03@@33333AEBU?$_tlgWrapperByVal@$00@@@Z @ 0x1800DA1B4 (--$Write@U-$_tlgWrapperByVal@$03@@U1@U1@U1@U1@U1@U-$_tlgWrapperByVal@$00@@@-$_tlgWriteTemplate@$.c)
+ */
+
+int __fastcall DesktopWallpaperTelemetry::Skip<unsigned int const &,long const &,long const &,long,long,float const &,bool const &>(
+        int *a1,
+        int *a2,
+        int *a3,
+        int *a4,
+        int *a5,
+        int *a6,
+        _BYTE *a7)
+{
+  __int64 *v11; // rax
+  __int64 v12; // r8
+  __int64 v13; // r9
+  _DWORD *v14; // r10
+  int v15; // ecx
+  _BYTE v17[4]; // [rsp+60h] [rbp-20h] BYREF
+  int v18; // [rsp+64h] [rbp-1Ch] BYREF
+  int v19; // [rsp+68h] [rbp-18h] BYREF
+  int v20; // [rsp+6Ch] [rbp-14h] BYREF
+  int v21; // [rsp+70h] [rbp-10h] BYREF
+  int v22; // [rsp+74h] [rbp-Ch] BYREF
+  int v23; // [rsp+78h] [rbp-8h] BYREF
+
+  v11 = wil::details::static_lazy<DesktopWallpaperProvider>::get(
+          (__int64)a1,
+          _lambda_b9eb59246fa2785086de8a74ea200aa9_::_lambda_invoker_cdecl_);
+  v14 = (_DWORD *)v11[1];
+  if ( *v14 > 5u )
+  {
+    v17[0] = *a7;
+    LOBYTE(v13) = v17[0];
+    v18 = *a6;
+    v15 = *a5;
+    v20 = *a4;
+    v21 = *a3;
+    v22 = *a2;
+    v23 = *a1;
+    v19 = v15;
+    LODWORD(v11) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<1>>(
+                     (__int64)v14,
+                     byte_18069EF95,
+                     v12,
+                     v13,
+                     (__int64)&v23,
+                     (__int64)&v22,
+                     (__int64)&v21,
+                     (__int64)&v20,
+                     (__int64)&v19,
+                     (__int64)&v18,
+                     (__int64)v17);
+  }
+  return (int)v11;
+}

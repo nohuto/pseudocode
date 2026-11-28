@@ -1,0 +1,78 @@
+/*
+ * XREFs of ?_PurgeIcons@CIconCache@@AEAAHHH@Z @ 0x1802DD0CC
+ * Callers:
+ *     ?AgeAndPrune@CIconCache@@QEAAHXZ @ 0x1800C0888 (-AgeAndPrune@CIconCache@@QEAAHXZ.c)
+ * Callees:
+ *     DSA_GetItemPtr @ 0x18005AF50 (DSA_GetItemPtr.c)
+ *     ?Destruct@RECOVERY_ENTRY@@QEAAXPEAPEAU_HashTable@@@Z @ 0x1800C22F8 (-Destruct@RECOVERY_ENTRY@@QEAAXPEAPEAU_HashTable@@@Z.c)
+ *     ?Shell_GetStockImageIndex@@YAHW4SHSTOCKICONID@@@Z @ 0x1800C31FC (-Shell_GetStockImageIndex@@YAHW4SHSTOCKICONID@@@Z.c)
+ *     PurgeSystemIcon @ 0x18013D720 (PurgeSystemIcon.c)
+ *     _guard_dispatch_icall_nop @ 0x1801B2170 (_guard_dispatch_icall_nop.c)
+ *     ResetFileClassIcon @ 0x18044DEDC (ResetFileClassIcon.c)
+ */
+
+__int64 __fastcall CIconCache::_PurgeIcons(CIconCache *this, int a2, int a3)
+{
+  __int64 v6; // rdi
+  int StockImageIndex; // r13d
+  unsigned int v8; // esi
+  unsigned int v9; // ebx
+  _DWORD *v10; // rax
+  signed int v11; // eax
+  RECOVERY_ENTRY *ItemPtr; // rax
+  __int64 v13; // rdx
+  __int64 v14; // rcx
+  RECOVERY_ENTRY *v15; // r14
+  __int64 v16; // rax
+  int v17; // eax
+  _DWORD *v18; // rax
+
+  v6 = 0LL;
+  StockImageIndex = Shell_GetStockImageIndex(0x73u);
+  v8 = 0;
+  v9 = *(_DWORD *)Global_WindowsStorage_iLastSysIcon();
+LABEL_2:
+  while ( 1 )
+  {
+    v10 = (_DWORD *)*((_QWORD *)this + 5);
+    ++v9;
+    v11 = v10 ? *v10 : 0;
+    if ( (int)v9 >= v11 || (int)v8 >= a3 )
+      return v8;
+    ItemPtr = (RECOVERY_ENTRY *)g_pfn_DSA_GetItemPtr(*((HDSA *)this + 5), v9);
+    v15 = ItemPtr;
+    if ( (!*((_WORD *)ItemPtr + 1) || a2) && (*(_BYTE *)ItemPtr & 3) != 0 )
+    {
+      while ( 1 )
+      {
+        v16 = Global_WindowsStorage_Untyped_rgshil(v14, v13);
+        v17 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, __int64))(**(_QWORD **)(v6 + v16) + 304LL))(
+                *(_QWORD *)(v6 + v16),
+                v9,
+                v9,
+                8LL);
+        if ( v17 >= 0 && (__int16)v17 > 0 )
+          break;
+        v6 += 8LL;
+        if ( v6 >= 40 )
+        {
+          if ( StockImageIndex != v9 )
+          {
+            ResetFileClassIcon(v9);
+            PurgeSystemIcon(v9);
+            RECOVERY_ENTRY::Destruct(v15, *((struct _HashTable ***)this + 7));
+            v18 = g_pfn_DSA_GetItemPtr(*((HDSA *)this + 5), v9);
+            v6 = 0LL;
+            ++v8;
+            *(_WORD *)v18 = 0;
+            v18[4] = *((_DWORD *)this + 12);
+            *((_DWORD *)this + 12) = v9;
+            goto LABEL_2;
+          }
+          break;
+        }
+      }
+      v6 = 0LL;
+    }
+  }
+}

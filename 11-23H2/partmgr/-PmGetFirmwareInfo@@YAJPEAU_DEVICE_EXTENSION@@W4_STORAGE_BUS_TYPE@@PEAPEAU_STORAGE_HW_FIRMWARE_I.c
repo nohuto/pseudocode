@@ -1,15 +1,15 @@
 /*
- * XREFs of ?PmGetFirmwareInfo@@YAJPEAU_DEVICE_EXTENSION@@W4_STORAGE_BUS_TYPE@@PEAPEAU_STORAGE_HW_FIRMWARE_INFO@@@Z @ 0x1C001F668
+ * XREFs of ?PmGetFirmwareInfo@@YAJPEAU_DEVICE_EXTENSION@@W4_STORAGE_BUS_TYPE@@PEAPEAU_STORAGE_HW_FIRMWARE_INFO@@@Z @ 0x1C0020AE8
  * Callers:
- *     ?PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z @ 0x1C0008570 (-PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z.c)
+ *     ?PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z @ 0x1C00085C0 (-PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z.c)
  * Callees:
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
- *     PmSendDeviceControl @ 0x1C0021354 (PmSendDeviceControl.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
+ *     PmSendDeviceControl @ 0x1C0022804 (PmSendDeviceControl.c)
  */
 
 __int64 __fastcall PmGetFirmwareInfo(struct _DEVICE_EXTENSION *a1, enum _STORAGE_BUS_TYPE a2, PVOID *a3)
 {
-  struct _DEVICE_OBJECT *v5; // rcx
+  _DEVICE_OBJECT *v5; // rcx
   unsigned int v6; // ebx
   ULONG v7; // esi
   struct _STORAGE_HW_FIRMWARE_INFO *Pool2; // rax
@@ -25,7 +25,7 @@ __int64 __fastcall PmGetFirmwareInfo(struct _DEVICE_EXTENSION *a1, enum _STORAGE
   v13 = 0LL;
   v17 = 0LL;
   InputBuffer = 16;
-  v5 = (struct _DEVICE_OBJECT *)*((_QWORD *)a1 + 2);
+  v5 = (_DEVICE_OBJECT *)*((_QWORD *)a1 + 2);
   v13 = a2 == BusTypeNvme;
   InputBufferLength = 16;
   *(_OWORD *)v14 = 0LL;

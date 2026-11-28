@@ -1,0 +1,24 @@
+/*
+ * XREFs of ??$Set_isAudioFlyout@_N@MTCUITelemetry@@SAX$$QEA_N@Z @ 0x1804074FC
+ * Callers:
+ *     ?ShowFlyout@CHardwareButtonFlyout@@QEAAJHK@Z @ 0x180409F48 (-ShowFlyout@CHardwareButtonFlyout@@QEAAJHK@Z.c)
+ * Callees:
+ *     ?IsEnabled@MTCUITelemetry@@SA_NE_K@Z @ 0x180408BDC (-IsEnabled@MTCUITelemetry@@SA_NE_K@Z.c)
+ *     ?get@?$static_lazy@VMTCUITelemetry@@@details@wil@@QEAAPEAVMTCUITelemetry@@P6AXXZ@Z @ 0x18040B558 (-get@-$static_lazy@VMTCUITelemetry@@@details@wil@@QEAAPEAVMTCUITelemetry@@P6AXXZ@Z.c)
+ */
+
+char __fastcall MTCUITelemetry::Set_isAudioFlyout<bool>(_BYTE *a1, unsigned __int64 a2)
+{
+  __int64 v3; // rax
+  __int64 v4; // rcx
+
+  LOBYTE(v3) = MTCUITelemetry::IsEnabled((unsigned __int8)a1, a2);
+  if ( (_BYTE)v3 )
+  {
+    v3 = wil::details::static_lazy<MTCUITelemetry>::get(
+           v4,
+           lambda_dcf3e66f54dec85b91ad139d3613292a_::_lambda_invoker_cdecl_);
+    *(_BYTE *)(v3 + 104) = *a1;
+  }
+  return v3;
+}

@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?AddRef@?$RuntimeClassImpl@U?$RuntimeClassFlags@$02@WRL@Microsoft@@$00$00$0A@VCImmersiveWindowFactoryBase@@@Details@WRL@Microsoft@@UEAAKXZ @ 0x180210470
+ * Callers:
+ *     ?AddRef@?$RuntimeClassImpl@U?$RuntimeClassFlags@$02@WRL@Microsoft@@$00$00$0A@VCImmersiveWindowFactoryBase@@@Details@WRL@Microsoft@@W7EAAKXZ @ 0x1802104D0 (-AddRef@-$RuntimeClassImpl@U-$RuntimeClassFlags@$02@WRL@Microsoft@@$00$00$0A@VCImme_ea_1802104D0.c)
+ *     ?AddRef@CImmersiveWindowFactory@@WDA@EAAKXZ @ 0x1802104F0 (-AddRef@CImmersiveWindowFactory@@WDA@EAAKXZ.c)
+ *     ?AddRef@CImmersiveWindowFactory@@WEI@EAAKXZ @ 0x180210510 (-AddRef@CImmersiveWindowFactory@@WEI@EAAKXZ.c)
+ *     ?AddRef@CImmersiveWindowFactory@@WFA@EAAKXZ @ 0x180210530 (-AddRef@CImmersiveWindowFactory@@WFA@EAAKXZ.c)
+ *     ?AddRef@CImmersiveWindowFactory@@WLA@EAAKXZ @ 0x180210550 (-AddRef@CImmersiveWindowFactory@@WLA@EAAKXZ.c)
+ * Callees:
+ *     ?SafeUnknownIncrementReference@Details@WRL@Microsoft@@YAKAECJ@Z @ 0x180027CD8 (-SafeUnknownIncrementReference@Details@WRL@Microsoft@@YAKAECJ@Z.c)
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CImmersiveWindowFactoryBase>::AddRef(
+        __int64 a1)
+{
+  signed __int64 v1; // rax
+  unsigned int v3; // ecx
+  signed __int64 v4; // rtt
+
+  v1 = *(_QWORD *)(a1 + 192);
+  while ( v1 >= 0 )
+  {
+    if ( (_DWORD)v1 == 0x7FFFFFFF )
+      return 0x7FFFFFFF;
+    v3 = v1 + 1;
+    v4 = v1;
+    v1 = _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 192), v1 + 1, v1);
+    if ( v4 == v1 )
+      return v3;
+  }
+  return (unsigned int)Microsoft::WRL::Details::SafeUnknownIncrementReference(
+                         (Microsoft::WRL::Details *)(2 * v1 + 16),
+                         (volatile int *)((unsigned __int64)v1 >> 63));
+}

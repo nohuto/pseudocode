@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?CreateInstance@?$ClassInfo@VCXElementModule@@VCFrameModule@@V?$StandardCreator@VCXElementModule@@@DirectUI@@@DirectUI@@UEAAJPEAVElement@2@PEAKPEAPEAV32@@Z @ 0x18039B850
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall DirectUI::ClassInfo<CXElementModule,CFrameModule,DirectUI::StandardCreator<CXElementModule>>::CreateInstance(
+        __int64 a1,
+        struct DirectUI::Element *a2,
+        unsigned int *a3,
+        CFrameModule **a4)
+{
+  return FrameModule_CreateImpl<CXElementModule,0,1,1>(a2, a3, a4);
+}

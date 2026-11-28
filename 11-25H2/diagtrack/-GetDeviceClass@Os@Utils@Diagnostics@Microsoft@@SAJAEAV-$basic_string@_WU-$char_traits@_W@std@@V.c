@@ -1,0 +1,99 @@
+/*
+ * XREFs of ?GetDeviceClass@Os@Utils@Diagnostics@Microsoft@@SAJAEAV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@Z @ 0x180065974
+ * Callers:
+ *     ?IsSupportedOnCurrentDeviceClass@IActionDef@Diagnostics@Microsoft@@UEBA_NXZ @ 0x180065700 (-IsSupportedOnCurrentDeviceClass@IActionDef@Diagnostics@Microsoft@@UEBA_NXZ.c)
+ *     ?IsWindowsServer@Os@Utils@Diagnostics@Microsoft@@SA_NXZ @ 0x180065894 (-IsWindowsServer@Os@Utils@Diagnostics@Microsoft@@SA_NXZ.c)
+ *     ?FireSkipTelemetryEvent@EscalationWorkItem@Diagnostics@Microsoft@@AEAAXAEBVIActionDef@23@AEAVEscalationWorkItemState@23@@Z @ 0x180066518 (-FireSkipTelemetryEvent@EscalationWorkItem@Diagnostics@Microsoft@@AEAAXAEBVIActionDef@23@AEAVEsc.c)
+ *     ?ParseEscalationActions@ScenarioDef@Diagnostics@Microsoft@@AEAAJAEAVXMLFacade@23@AEAUScenarioParsingState@23@VActionExecutionType@23@@Z @ 0x18015D318 (-ParseEscalationActions@ScenarioDef@Diagnostics@Microsoft@@AEAAJAEAVXMLFacade@23@AEAUScenarioPar.c)
+ *     ??0AsimovSharedPartAState@Diagnostics@Microsoft@@QEAA@XZ @ 0x1801D79E8 (--0AsimovSharedPartAState@Diagnostics@Microsoft@@QEAA@XZ.c)
+ *     ?GetQueryParametersFallback@SettingsDownloader@Diagnostics@Microsoft@@SAJAEAV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$basic_string_view@_WU?$char_traits@_W@std@@@5@@Z @ 0x180257064 (-GetQueryParametersFallback@SettingsDownloader@Diagnostics@Microsoft@@SAJAEAV-$basic_string@_WU-.c)
+ *     ?ParseFromXml@GetKernelDumpActionDef@Diagnostics@Microsoft@@UEAAJAEAVXMLFacade@23@AEAUScenarioParsingState@23@@Z @ 0x18033A3A0 (-ParseFromXml@GetKernelDumpActionDef@Diagnostics@Microsoft@@UEAAJAEAVXMLFacade@23@AEAUScenarioPa.c)
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18004214C (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ??$make_unique@$$BY0A@_W$0A@@std@@YA?AV?$unique_ptr@$$BY0A@_WU?$default_delete@$$BY0A@_W@std@@@0@_K@Z @ 0x180065AD8 (--$make_unique@$$BY0A@_W$0A@@std@@YA-AV-$unique_ptr@$$BY0A@_WU-$default_delete@$$BY0A@_W@std@@@0.c)
+ *     ??1?$unique_ptr@$$BY0A@PEAXU?$default_delete@$$BY0A@PEAX@std@@@std@@QEAA@XZ @ 0x180065B38 (--1-$unique_ptr@$$BY0A@PEAXU-$default_delete@$$BY0A@PEAX@std@@@std@@QEAA@XZ.c)
+ *     ?assign@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEAAAEAV12@QEB_W@Z @ 0x18008C694 (-assign@-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@QEAAAEAV12@QEB_W@Z.c)
+ *     ?Return_NtStatus@in1diag3@details@wil@@YAJPEAXIPEBDJ@Z @ 0x18018F8E8 (-Return_NtStatus@in1diag3@details@wil@@YAJPEAXIPEBDJ@Z.c)
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z @ 0x18019A570 (--3@YAXPEAXAEBUnothrow_t@std@@@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall Microsoft::Diagnostics::Utils::Os::GetDeviceClass(void *a1)
+{
+  signed int v2; // eax
+  __int64 result; // rax
+  signed int v4; // eax
+  const struct std::nothrow_t *v5; // rdx
+  const char *v6; // r9
+  const struct std::nothrow_t *v7; // rdx
+  unsigned int v8; // ebx
+  PWSTR DeviceFamily[3]; // [rsp+20h] [rbp-18h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+  DWORD pulDeviceFormBufferSize; // [rsp+48h] [rbp+10h] BYREF
+  DWORD pulDeviceFamilyBufferSize; // [rsp+50h] [rbp+18h] BYREF
+  PWSTR DeviceForm; // [rsp+58h] [rbp+20h] BYREF
+
+  pulDeviceFamilyBufferSize = 0;
+  pulDeviceFormBufferSize = 0;
+  v2 = RtlConvertDeviceFamilyInfoToString(&pulDeviceFamilyBufferSize, &pulDeviceFormBufferSize, 0LL, 0LL);
+  if ( v2 != -1073741789 && v2 < 0 )
+    return wil::details::in1diag3::Return_NtStatus(
+             retaddr,
+             (void *)0x2DF,
+             (unsigned int)"onecore\\base\\telemetry\\utc\\include\\OsUtils.h",
+             (const char *)(unsigned int)v2,
+             (int)DeviceFamily[0]);
+  try
+  {
+    ((void (*)(void))std::make_unique<wchar_t [0],0>)();
+    std::make_unique<wchar_t [0],0>(&DeviceForm, pulDeviceFormBufferSize);
+    v4 = RtlConvertDeviceFamilyInfoToString(
+           &pulDeviceFamilyBufferSize,
+           &pulDeviceFormBufferSize,
+           DeviceFamily[0],
+           DeviceForm);
+    if ( v4 < 0 )
+    {
+      v8 = wil::details::in1diag3::Return_NtStatus(
+             retaddr,
+             (void *)0x2E5,
+             (unsigned int)"onecore\\base\\telemetry\\utc\\include\\OsUtils.h",
+             (const char *)(unsigned int)v4,
+             (int)DeviceFamily[0]);
+      if ( DeviceForm )
+        operator delete(DeviceForm, v7);
+      if ( DeviceFamily[0] )
+        operator delete(DeviceFamily[0], v7);
+      result = v8;
+    }
+    else if ( !DeviceFamily[0] || DeviceForm )
+    {
+      std::wstring::assign(a1);
+      if ( DeviceForm )
+        operator delete(DeviceForm, v5);
+      if ( DeviceFamily[0] )
+        operator delete(DeviceFamily[0], v5);
+      result = 0LL;
+    }
+    else
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        (void *)0x2E7,
+        (int)"onecore\\base\\telemetry\\utc\\include\\OsUtils.h",
+        (const char *)0x80004005LL);
+      std::unique_ptr<void * [0]>::~unique_ptr<void * [0]>(&DeviceForm);
+      std::unique_ptr<void * [0]>::~unique_ptr<void * [0]>(DeviceFamily);
+      result = 2147500037LL;
+    }
+  }
+  catch ( ... )
+  {
+    return (unsigned int)wil::details::in1diag3::Return_CaughtException(
+                           retaddr,
+                           (void *)0x2ED,
+                           (unsigned int)"onecore\\base\\telemetry\\utc\\include\\OsUtils.h",
+                           v6);
+  }
+  return result;
+}

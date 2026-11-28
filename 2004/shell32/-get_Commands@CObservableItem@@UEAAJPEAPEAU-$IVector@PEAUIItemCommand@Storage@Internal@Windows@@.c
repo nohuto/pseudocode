@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?get_Commands@CObservableItem@@UEAAJPEAPEAU?$IVector@PEAUIItemCommand@Storage@Internal@Windows@@@Collections@Foundation@Windows@@@Z @ 0x1803E5780
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIAssociationElement@@@WRL@Microsoft@@IEAAKXZ @ 0x18001D720 (-InternalRelease@-$ComPtr@UIAssociationElement@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     __security_check_cookie @ 0x1801117C0 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x18012BF50 (_guard_dispatch_icall_nop.c)
+ *     GetCommandsForItem @ 0x18049F3F8 (GetCommandsForItem.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CObservableItem::get_Commands(__int64 a1, _QWORD *a2)
+{
+  __int64 v3; // rdi
+  __int64 (__fastcall *v4)(__int64, void *, GUID *, struct IShellItem **); // rbx
+  int CommandsForItem; // ebx
+  struct IShellItem *v7; // [rsp+30h] [rbp-28h] BYREF
+
+  *a2 = 0LL;
+  v7 = 0LL;
+  v3 = *(_QWORD *)(a1 + 88);
+  v4 = *(__int64 (__fastcall **)(__int64, void *, GUID *, struct IShellItem **))(*(_QWORD *)v3 + 72LL);
+  Microsoft::WRL::ComPtr<IAssociationElement>::InternalRelease((__int64 *)&v7);
+  CommandsForItem = v4(v3, &unk_18063AB78, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, &v7);
+  if ( CommandsForItem >= 0 )
+    CommandsForItem = GetCommandsForItem(*(IUnknown **)(a1 + 64), v7);
+  Microsoft::WRL::ComPtr<IAssociationElement>::InternalRelease((__int64 *)&v7);
+  return (unsigned int)CommandsForItem;
+}

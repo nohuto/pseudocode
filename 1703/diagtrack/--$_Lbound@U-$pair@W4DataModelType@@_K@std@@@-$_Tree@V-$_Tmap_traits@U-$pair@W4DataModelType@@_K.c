@@ -1,0 +1,38 @@
+/*
+ * XREFs of ??$_Lbound@U?$pair@W4DataModelType@@_K@std@@@?$_Tree@V?$_Tmap_traits@U?$pair@W4DataModelType@@_K@std@@JU?$less@U?$pair@W4DataModelType@@_K@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@W4DataModelType@@_K@std@@J@std@@@2@$0A@@std@@@std@@IEBAPEAU?$_Tree_node@U?$pair@$$CBU?$pair@W4DataModelType@@_K@std@@J@std@@PEAX@1@AEBU?$pair@W4DataModelType@@_K@1@@Z @ 0x1801113F0
+ * Callers:
+ *     ?ApplyTrigger@CScenarioStateModelInst@Diagnostics@Microsoft@@QEAAPEBVCTransitionDef@23@AEBV?$shared_ptr@VITriggerInst@Diagnostics@Microsoft@@@std@@@Z @ 0x180111F9C (-ApplyTrigger@CScenarioStateModelInst@Diagnostics@Microsoft@@QEAAPEBVCTransitionDef@23@AEBV-$sha.c)
+ *     ?find@?$_Tree@V?$_Tmap_traits@U?$pair@W4DataModelType@@_K@std@@JU?$less@U?$pair@W4DataModelType@@_K@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@W4DataModelType@@_K@std@@J@std@@@2@$0A@@std@@@std@@QEBA?AV?$_Tree_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBU?$pair@W4DataModelType@@_K@std@@J@std@@@std@@@std@@@2@AEBU?$pair@W4DataModelType@@_K@2@@Z @ 0x180139A70 (-find@-$_Tree@V-$_Tmap_traits@U-$pair@W4DataModelType@@_K@std@@JU-$less@U-$pair@W4DataModelType@.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 *__fastcall std::_Tree<std::_Tmap_traits<std::pair<enum DataModelType,unsigned __int64>,long,std::less<std::pair<enum DataModelType,unsigned __int64>>,std::allocator<std::pair<std::pair<enum DataModelType,unsigned __int64> const,long>>,0>>::_Lbound<std::pair<enum DataModelType,unsigned __int64>>(
+        __int64 *a1,
+        unsigned __int8 *a2)
+{
+  __int64 *v2; // r8
+  __int64 *v3; // rcx
+  unsigned __int8 v4; // r9
+
+  v2 = (__int64 *)*a1;
+  v3 = *(__int64 **)(*a1 + 8);
+  if ( !*((_BYTE *)v3 + 25) )
+  {
+    v4 = *a2;
+    do
+    {
+      if ( *((_BYTE *)v3 + 32) < v4 || v4 >= *((_BYTE *)v3 + 32) && (unsigned __int64)v3[5] < *((_QWORD *)a2 + 1) )
+      {
+        v3 = (__int64 *)v3[2];
+      }
+      else
+      {
+        v2 = v3;
+        v3 = (__int64 *)*v3;
+      }
+    }
+    while ( !*((_BYTE *)v3 + 25) );
+  }
+  return v2;
+}

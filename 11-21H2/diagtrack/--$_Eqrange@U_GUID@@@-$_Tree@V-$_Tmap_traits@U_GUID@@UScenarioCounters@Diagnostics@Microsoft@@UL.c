@@ -1,0 +1,61 @@
+/*
+ * XREFs of ??$_Eqrange@U_GUID@@@?$_Tree@V?$_Tmap_traits@U_GUID@@UScenarioCounters@Diagnostics@Microsoft@@ULessGuid@@V?$allocator@U?$pair@$$CBU_GUID@@UScenarioCounters@Diagnostics@Microsoft@@@std@@@std@@$0A@@std@@@std@@IEBA?AU?$pair@PEAU?$_Tree_node@U?$pair@$$CBU_GUID@@UScenarioCounters@Diagnostics@Microsoft@@@std@@PEAX@std@@PEAU12@@1@AEBU_GUID@@@Z @ 0x18015E254
+ * Callers:
+ *     ?erase@?$_Tree@V?$_Tmap_traits@U_GUID@@UScenarioCounters@Diagnostics@Microsoft@@ULessGuid@@V?$allocator@U?$pair@$$CBU_GUID@@UScenarioCounters@Diagnostics@Microsoft@@@std@@@std@@$0A@@std@@@std@@QEAA_KAEBU_GUID@@@Z @ 0x18022C558 (-erase@-$_Tree@V-$_Tmap_traits@U_GUID@@UScenarioCounters@Diagnostics@Microsoft@@ULessGuid@@V-$al.c)
+ * Callees:
+ *     memcmp_0 @ 0x18030A91F (memcmp_0.c)
+ */
+
+_QWORD *__fastcall std::_Tree<std::_Tmap_traits<_GUID,Microsoft::Diagnostics::ScenarioCounters,LessGuid,std::allocator<std::pair<_GUID const,Microsoft::Diagnostics::ScenarioCounters>>,0>>::_Eqrange<_GUID>(
+        _QWORD *a1,
+        _QWORD *a2,
+        const void *a3)
+{
+  __int64 *v3; // rbp
+  __int64 *v6; // rdi
+  __int64 **v7; // r14
+  __int64 *v8; // rbx
+  __int64 *v9; // rbx
+  _QWORD *result; // rax
+
+  v3 = (__int64 *)*a1;
+  v6 = (__int64 *)*a1;
+  v7 = (__int64 **)(*a1 + 8LL);
+  v8 = *v7;
+  while ( !*((_BYTE *)v8 + 25) )
+  {
+    if ( memcmp_0(v8 + 4, a3, 0x10uLL) < 0 )
+    {
+      v8 = (__int64 *)v8[2];
+    }
+    else
+    {
+      if ( *((_BYTE *)v6 + 25) )
+      {
+        if ( memcmp_0(a3, v8 + 4, 0x10uLL) < 0 )
+          v6 = v8;
+      }
+      v3 = v8;
+      v8 = (__int64 *)*v8;
+    }
+  }
+  if ( !*((_BYTE *)v6 + 25) )
+    v7 = (__int64 **)v6;
+  v9 = *v7;
+  while ( !*((_BYTE *)v9 + 25) )
+  {
+    if ( memcmp_0(a3, v9 + 4, 0x10uLL) >= 0 )
+    {
+      v9 = (__int64 *)v9[2];
+    }
+    else
+    {
+      v6 = v9;
+      v9 = (__int64 *)*v9;
+    }
+  }
+  result = a2;
+  *a2 = v3;
+  a2[1] = v6;
+  return result;
+}

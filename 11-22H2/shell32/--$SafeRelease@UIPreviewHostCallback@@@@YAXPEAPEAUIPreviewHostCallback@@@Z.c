@@ -1,0 +1,20 @@
+/*
+ * XREFs of ??$SafeRelease@UIPreviewHostCallback@@@@YAXPEAPEAUIPreviewHostCallback@@@Z @ 0x18005B7F8
+ * Callers:
+ *     ??1CReadingPaneModuleHost@@EEAA@XZ @ 0x18005B064 (--1CReadingPaneModuleHost@@EEAA@XZ.c)
+ *     ??1CPreviewHost@@AEAA@XZ @ 0x18005B5C4 (--1CPreviewHost@@AEAA@XZ.c)
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop @ 0x180168C10 (_guard_xfg_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall SafeRelease<IPreviewHostCallback>(__int64 *a1)
+{
+  __int64 v1; // rdx
+  __int64 result; // rax
+
+  v1 = *a1;
+  *a1 = 0LL;
+  if ( v1 )
+    return (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v1 + 16LL))(v1);
+  return result;
+}

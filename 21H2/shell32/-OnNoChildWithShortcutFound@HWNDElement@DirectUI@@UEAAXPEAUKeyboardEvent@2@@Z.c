@@ -1,0 +1,15 @@
+/*
+ * XREFs of ?OnNoChildWithShortcutFound@HWNDElement@DirectUI@@UEAAXPEAUKeyboardEvent@2@@Z @ 0x18011C120
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+// attributes: thunk
+void __fastcall DirectUI::HWNDElement::OnNoChildWithShortcutFound(
+        DirectUI::HWNDElement *this,
+        struct DirectUI::KeyboardEvent *a2)
+{
+  __imp_?OnNoChildWithShortcutFound@HWNDElement@DirectUI@@UEAAXPEAUKeyboardEvent@2@@Z(this, a2);
+}

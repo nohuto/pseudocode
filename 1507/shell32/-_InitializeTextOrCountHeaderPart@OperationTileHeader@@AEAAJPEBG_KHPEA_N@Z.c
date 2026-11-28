@@ -1,0 +1,78 @@
+/*
+ * XREFs of ?_InitializeTextOrCountHeaderPart@OperationTileHeader@@AEAAJPEBG_KHPEA_N@Z @ 0x18044CD04
+ * Callers:
+ *     ?_InitializeHeaderStructure@OperationTileHeader@@AEAAJI@Z @ 0x18044CB0C (-_InitializeHeaderStructure@OperationTileHeader@@AEAAJI@Z.c)
+ * Callees:
+ *     ?StringCchCopyNW@@YAJPEAG_KPEBG1@Z @ 0x18003029C (-StringCchCopyNW@@YAJPEAG_KPEBG1@Z.c)
+ *     ??3CZeroInitNew@@SAXPEAX@Z @ 0x18005D148 (--3CZeroInitNew@@SAXPEAX@Z.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x18015724C (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ */
+
+__int64 __fastcall OperationTileHeader::_InitializeTextOrCountHeaderPart(
+        OperationTileHeader *this,
+        char *a2,
+        unsigned __int64 a3,
+        int a4,
+        bool *a5)
+{
+  __int64 v6; // r15
+  unsigned __int64 v8; // rax
+  __int64 v11; // r14
+  __int64 v12; // rax
+  char *v13; // rax
+  char *v14; // rbp
+  int v15; // edi
+  int v16; // r14d
+
+  v6 = a4;
+  v8 = -1LL;
+  do
+    ++v8;
+  while ( *(_WORD *)&a2[2 * v8] );
+  if ( v8 < a3 )
+    return 2147942487LL;
+  if ( a3 )
+  {
+    v11 = a3 + 1;
+    v12 = 2 * (a3 + 1);
+    if ( !is_mul_ok(a3 + 1, 2uLL) )
+      v12 = -1LL;
+    v13 = (char *)operator new((DirectUI *)v12, (const struct std::nothrow_t *)&std::nothrow);
+    v14 = v13;
+    if ( v13 )
+    {
+      v15 = StringCchCopyNW(v13, v11, a2, a3);
+      if ( v15 < 0 )
+      {
+        CZeroInitNew::operator delete(v14);
+      }
+      else
+      {
+        v16 = 1;
+        if ( !*a5 )
+        {
+          if ( wcsstr((const wchar_t *)v14, L"%1!s!") )
+          {
+            v16 = 2;
+            *a5 = 1;
+          }
+        }
+        *((_DWORD *)this + 4 * v6 + 60) = v16;
+        CZeroInitNew::operator delete(*((void **)this + 2 * v6 + 31));
+        *((_QWORD *)this + 2 * v6 + 31) = v14;
+      }
+    }
+    else
+    {
+      return (unsigned int)-2147024882;
+    }
+  }
+  else
+  {
+    *((_DWORD *)this + 4 * a4 + 60) = 0;
+    CZeroInitNew::operator delete(*((void **)this + 2 * a4 + 31));
+    *((_QWORD *)this + 2 * v6 + 31) = 0LL;
+    return 1;
+  }
+  return (unsigned int)v15;
+}

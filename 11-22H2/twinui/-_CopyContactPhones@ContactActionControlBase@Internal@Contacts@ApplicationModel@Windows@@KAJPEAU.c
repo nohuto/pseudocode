@@ -1,0 +1,50 @@
+/*
+ * XREFs of ?_CopyContactPhones@ContactActionControlBase@Internal@Contacts@ApplicationModel@Windows@@KAJPEAUIContact2@345@0@Z @ 0x1801FFB7C
+ * Callers:
+ *     ?_InitializeContactForAction@MessageContactActionControl@Internal@Contacts@ApplicationModel@Windows@@MEAAJPEAUIContact2@345@@Z @ 0x180200E70 (-_InitializeContactForAction@MessageContactActionControl@Internal@Contacts@ApplicationModel@Wind.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ @ 0x18000F954 (-InternalRelease@-$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ?InternalAddRef@?$ComPtr@UIWindowingEnvironmentConfig@@@WRL@Microsoft@@IEBAXXZ @ 0x1800127E4 (-InternalAddRef@-$ComPtr@UIWindowingEnvironmentConfig@@@WRL@Microsoft@@IEBAXXZ.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x1800D75C0 (_guard_xfg_dispatch_icall_nop.c)
+ *     IterateOverVector_Windows::ApplicationModel::Contacts::ContactPhone__lambda_1e0ce85681e7cc42511015c3d6ca6ddc___ @ 0x1801FA06C (IterateOverVector_Windows--ApplicationModel--Contacts--ContactPhone__lambda_1e0ce85681e7cc425110.c)
+ */
+
+__int64 __fastcall Windows::ApplicationModel::Contacts::Internal::ContactActionControlBase::_CopyContactPhones(
+        struct Windows::ApplicationModel::Contacts::IContact2 *a1,
+        struct Windows::ApplicationModel::Contacts::IContact2 *a2)
+{
+  __int64 v2; // rax
+  __int64 (__fastcall *v5)(struct Windows::ApplicationModel::Contacts::IContact2 *, __int64 (__fastcall ****)(_QWORD, GUID *, __int64 *)); // rbx
+  int v6; // ebx
+  __int64 v7; // rax
+  __int64 (__fastcall *v8)(struct Windows::ApplicationModel::Contacts::IContact2 *, __int64 *); // rbx
+  __int64 v10; // [rsp+40h] [rbp+20h] BYREF
+  __int64 (__fastcall ***v11)(_QWORD, GUID *, __int64 *); // [rsp+50h] [rbp+30h] BYREF
+  __int64 v12; // [rsp+58h] [rbp+38h] BYREF
+
+  v2 = *(_QWORD *)a1;
+  v11 = 0LL;
+  v5 = *(__int64 (__fastcall **)(struct Windows::ApplicationModel::Contacts::IContact2 *, __int64 (__fastcall ****)(_QWORD, GUID *, __int64 *)))(v2 + 80);
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v11);
+  v6 = v5(a1, &v11);
+  if ( v6 >= 0 )
+  {
+    v7 = *(_QWORD *)a2;
+    v10 = 0LL;
+    v8 = *(__int64 (__fastcall **)(struct Windows::ApplicationModel::Contacts::IContact2 *, __int64 *))(v7 + 80);
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v10);
+    v6 = v8(a2, &v10);
+    if ( v6 >= 0 )
+    {
+      v12 = v10;
+      Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v12);
+      v6 = IterateOverVector_Windows::ApplicationModel::Contacts::ContactPhone__lambda_1e0ce85681e7cc42511015c3d6ca6ddc___(
+             v11,
+             (__int64)&v12);
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v12);
+    }
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v10);
+  }
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v11);
+  return (unsigned int)v6;
+}

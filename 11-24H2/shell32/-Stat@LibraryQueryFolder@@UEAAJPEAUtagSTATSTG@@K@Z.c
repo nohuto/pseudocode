@@ -1,0 +1,32 @@
+/*
+ * XREFs of ?Stat@LibraryQueryFolder@@UEAAJPEAUtagSTATSTG@@K@Z @ 0x18045C080
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180057E3C (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_58933348@@@details@wil@@QEAA_NW4ReportingKind@3@@Z @ 0x1801EFB48 (-__private_IsEnabled@-$FeatureImpl@U__WilFeatureTraits_Feature_58933348@@@details@wil@@QEAA_NW4R.c)
+ *     ?EnsureScopeStorage@LibraryQueryFolder@@AEAAJXZ @ 0x18045869C (-EnsureScopeStorage@LibraryQueryFolder@@AEAAJXZ.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x1805F7010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+__int64 __fastcall LibraryQueryFolder::Stat(LibraryQueryFolder *this, struct tagSTATSTG *a2, unsigned int a3)
+{
+  int v6; // eax
+  unsigned int v7; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  wil::details::FeatureImpl<__WilFeatureTraits_Feature_58933348>::__private_IsEnabled((__int64)&`wil::Feature<__WilFeatureTraits_Feature_58933348>::GetImpl'::`2'::impl);
+  v6 = LibraryQueryFolder::EnsureScopeStorage((LibraryQueryFolder *)((char *)this - 192));
+  v7 = v6;
+  if ( v6 >= 0 )
+    return (*(__int64 (__fastcall **)(_QWORD, struct tagSTATSTG *, _QWORD))(**((_QWORD **)this + 6) + 136LL))(
+             *((_QWORD *)this + 6),
+             a2,
+             a3);
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    (void *)0x498,
+    (int)"shell\\shell32\\libraryqueryfolder.cpp",
+    (const char *)(unsigned int)v6);
+  return v7;
+}

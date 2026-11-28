@@ -1,0 +1,41 @@
+/*
+ * XREFs of ?Show@CSimpleDialog@@QEAAJPEAI@Z @ 0x1804DA824
+ * Callers:
+ *     ?ShowSetDefaultMessage@@YAJPEAUHWND__@@@Z @ 0x1801A80FC (-ShowSetDefaultMessage@@YAJPEAUHWND__@@@Z.c)
+ * Callees:
+ *     ResultFromKnownLastError @ 0x18007DE98 (ResultFromKnownLastError.c)
+ *     ?SHProcessMessagesUntilEventsEx@@YAKPEAUHWND__@@PEAPEAXKKKK@Z @ 0x1800B4264 (-SHProcessMessagesUntilEventsEx@@YAKPEAUHWND__@@PEAPEAXKKKK@Z.c)
+ */
+
+__int64 __fastcall CSimpleDialog::Show(CSimpleDialog *this, unsigned int *a2)
+{
+  unsigned int v3; // r8d
+  HWND v4; // rcx
+  CSimpleDialog *v6; // [rsp+30h] [rbp-18h] BYREF
+  int v7; // [rsp+38h] [rbp-10h]
+  unsigned int v8; // [rsp+3Ch] [rbp-Ch]
+  HANDLE hObject; // [rsp+50h] [rbp+8h] BYREF
+
+  *a2 = 0;
+  if ( *((_DWORD *)this + 10) )
+  {
+    v6 = this;
+    if ( SHCreateThreadWithHandle(_ExecSimpleDialogThreadProc, &v6, 8u, 0LL, &hObject) )
+    {
+      SHProcessMessagesUntilEventsEx(v4, &hObject, 1u, 0xFFFFFFFF, 0x1CFFu, 0);
+      CloseHandle(hObject);
+      v3 = v7;
+      if ( v7 >= 0 )
+        *a2 = v8;
+    }
+    else
+    {
+      return (unsigned int)ResultFromKnownLastError();
+    }
+  }
+  else
+  {
+    return (unsigned int)-2147024809;
+  }
+  return v3;
+}

@@ -1,9 +1,9 @@
 /*
- * XREFs of ?PmConstructDeviceLocationVhd@@YAJPEAU_DEVICE_EXTENSION@@@Z @ 0x1C0026718
+ * XREFs of ?PmConstructDeviceLocationVhd@@YAJPEAU_DEVICE_EXTENSION@@@Z @ 0x1C0027C48
  * Callers:
- *     ?PmConstructDeviceLocation@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z @ 0x1C001F3AC (-PmConstructDeviceLocation@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z.c)
+ *     ?PmConstructDeviceLocation@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z @ 0x1C002082C (-PmConstructDeviceLocation@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z.c)
  * Callees:
- *     PmSendDeviceControl @ 0x1C0021354 (PmSendDeviceControl.c)
+ *     PmSendDeviceControl @ 0x1C0022804 (PmSendDeviceControl.c)
  */
 
 __int64 __fastcall PmConstructDeviceLocationVhd(struct _DEVICE_EXTENSION *a1)
@@ -11,7 +11,7 @@ __int64 __fastcall PmConstructDeviceLocationVhd(struct _DEVICE_EXTENSION *a1)
   ULONG v1; // ebp
   __int64 i; // rdx
   NTSTATUS v4; // eax
-  unsigned int v5; // ebx
+  unsigned __int32 v5; // ebx
   WCHAR *Pool2; // rax
   WCHAR *v7; // rdi
 
@@ -21,7 +21,7 @@ __int64 __fastcall PmConstructDeviceLocationVhd(struct _DEVICE_EXTENSION *a1)
     Pool2 = (WCHAR *)ExAllocatePool2(66LL, i, 1112108368LL);
     v7 = Pool2;
     if ( !Pool2 )
-      return (unsigned int)-1073741670;
+      return (unsigned __int32)-1073741670;
     v4 = PmSendDeviceControl(*((PDEVICE_OBJECT *)a1 + 2), 0x2D5928u, 0LL, 0, Pool2, v1, 0);
     v5 = v4;
     if ( v4 >= 0 )

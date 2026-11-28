@@ -1,0 +1,64 @@
+/*
+ * XREFs of ??$TextToSpeechSpeed@AEAKAEBJ@SpeechPlatformSettingsTelemetry@@SAXAEAKAEBJ@Z @ 0x1800ED73C
+ * Callers:
+ *     ?SetValue@CTextToSpeechSpeedSetting@Speech@SystemSettings@@MEAAJK@Z @ 0x1800EF5E0 (-SetValue@CTextToSpeechSpeedSetting@Speech@SystemSettings@@MEAAJK@Z.c)
+ * Callees:
+ *     __security_check_cookie @ 0x18000DFF0 (__security_check_cookie.c)
+ *     atexit @ 0x18000E36C (atexit.c)
+ *     ?_Add_vtordisp2@?$basic_ios@GU?$char_traits@G@std@@@std@@UEAAXXZ @ 0x18000E4E0 (-_Add_vtordisp2@-$basic_ios@GU-$char_traits@G@std@@@std@@UEAAXXZ.c)
+ *     _TlgKeywordOn @ 0x180063BB4 (_TlgKeywordOn.c)
+ *     _TlgWrite @ 0x180063BDC (_TlgWrite.c)
+ *     ?Instance@SpeechPlatformSettingsTraceLogging@@KAPEAV1@XZ @ 0x1800EEC6C (-Instance@SpeechPlatformSettingsTraceLogging@@KAPEAV1@XZ.c)
+ */
+
+BOOLEAN __fastcall SpeechPlatformSettingsTelemetry::TextToSpeechSpeed<unsigned long &,long const &>(
+        __int64 a1,
+        __int64 a2)
+{
+  BOOLEAN result; // al
+  const struct _TlgProvider_t *v5; // rcx
+  const struct _TlgProvider_t *v6; // rcx
+  BOOL fPending; // [rsp+38h] [rbp-9h] BYREF
+  LPVOID Context; // [rsp+40h] [rbp-1h] BYREF
+  _BYTE pData[32]; // [rsp+48h] [rbp+7h] BYREF
+  __int64 v10; // [rsp+68h] [rbp+27h]
+  int v11; // [rsp+70h] [rbp+2Fh]
+  int v12; // [rsp+74h] [rbp+33h]
+  __int64 v13; // [rsp+78h] [rbp+37h]
+  int v14; // [rsp+80h] [rbp+3Fh]
+  int v15; // [rsp+84h] [rbp+43h]
+
+  if ( (`SpeechPlatformSettingsTelemetry::Instance'::`2'::`local static guard' & 1) == 0 )
+  {
+    `SpeechPlatformSettingsTelemetry::Instance'::`2'::`local static guard' |= 1u;
+    atexit((void (__cdecl *)())`SpeechPlatformSettingsTelemetry::Instance'::`2'::`dynamic atexit destructor for 'wrapper'');
+  }
+  InitOnceBeginInitialize(&`SpeechPlatformSettingsTelemetry::Instance'::`2'::wrapper, 0, &fPending, &Context);
+  if ( fPending )
+  {
+    qword_1803A63C0 = (__int64)&ImeSettingsTraceLoggingTelemetry::`vftable';
+    Context = &qword_1803A63C0;
+    qword_1803A63C8 = *((_QWORD *)SpeechPlatformSettingsTraceLogging::Instance() + 1);
+    byte_1803A63D0 = 0;
+    dword_1803A63D4 = 1;
+    (*(void (__fastcall **)(__int64 *))(qword_1803A63C0 + 8))(&qword_1803A63C0);
+    InitOnceComplete(&`SpeechPlatformSettingsTelemetry::Instance'::`2'::wrapper, 0, &qword_1803A63C0);
+  }
+  result = (unsigned __int8)Context;
+  v5 = (const struct _TlgProvider_t *)*((_QWORD *)Context + 1);
+  if ( *(_DWORD *)v5 > 5u )
+  {
+    result = TlgKeywordOn(v5, 0x200000000000uLL);
+    if ( result )
+    {
+      v12 = 0;
+      v15 = 0;
+      v11 = 4;
+      v14 = 4;
+      v10 = a1;
+      v13 = a2;
+      return TlgWrite(v6, &unk_1802B9B16, 0LL, 0LL, 4u, (EVENT_DATA_DESCRIPTOR *)pData);
+    }
+  }
+  return result;
+}

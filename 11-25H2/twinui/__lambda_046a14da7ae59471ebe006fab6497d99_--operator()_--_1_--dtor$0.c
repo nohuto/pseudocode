@@ -1,0 +1,12 @@
+/*
+ * XREFs of __lambda_046a14da7ae59471ebe006fab6497d99_::operator()_::_1_::dtor$0 @ 0x1803BB9EB
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 _lambda_046a14da7ae59471ebe006fab6497d99_::operator()_::_1_::dtor_0()
+{
+  return Microsoft::WRL::ComPtr<ShellExperienceHelpers::Internal::ProxyModalWindow>::~ComPtr<ShellExperienceHelpers::Internal::ProxyModalWindow>();
+}

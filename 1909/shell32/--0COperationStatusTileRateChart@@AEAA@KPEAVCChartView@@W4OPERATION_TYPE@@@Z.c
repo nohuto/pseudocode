@@ -1,0 +1,84 @@
+/*
+ * XREFs of ??0COperationStatusTileRateChart@@AEAA@KPEAVCChartView@@W4OPERATION_TYPE@@@Z @ 0x1802D06A8
+ * Callers:
+ *     ?s_CreateInstance@COperationStatusTileRateChart@@SAJKPEAVCChartView@@W4OPERATION_TYPE@@PEAUHWND__@@PEAPEAV1@@Z @ 0x1802E769C (-s_CreateInstance@COperationStatusTileRateChart@@SAJKPEAVCChartView@@W4OPERATION_TYPE@@PEAUHWND_.c)
+ * Callees:
+ *     ?SHLogicalToPhysicalDPI@@YAXPEAUHWND__@@PEAH1@Z @ 0x180070674 (-SHLogicalToPhysicalDPI@@YAXPEAUHWND__@@PEAH1@Z.c)
+ *     __security_check_cookie @ 0x180105D80 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1801183B0 (_guard_dispatch_icall_nop.c)
+ *     ??0COperationStatusTileRateCalculator@@QEAA@XZ @ 0x1802D0634 (--0COperationStatusTileRateCalculator@@QEAA@XZ.c)
+ *     ??0COperationStatusTileRateChartAccessibilityHelper@@QEAA@XZ @ 0x1802D08B4 (--0COperationStatusTileRateChartAccessibilityHelper@@QEAA@XZ.c)
+ *     ?IsCurrentThreadRTL@@YA_NXZ @ 0x1802D3BAC (-IsCurrentThreadRTL@@YA_NXZ.c)
+ */
+
+__int64 __fastcall COperationStatusTileRateChart::COperationStatusTileRateChart(
+        __int64 a1,
+        int a2,
+        DirectUI::Element *a3,
+        int a4)
+{
+  DirectUI::Element *Parent; // rax
+  bool IsRTL; // al
+  int Width; // eax
+  HWND v9; // rcx
+  int v11; // [rsp+20h] [rbp-18h] BYREF
+
+  *(_DWORD *)a1 = a2;
+  *(_QWORD *)(a1 + 8) = a3;
+  *(_DWORD *)(a1 + 16) = a4;
+  *(_QWORD *)(a1 + 24) = (*(__int64 (__fastcall **)(DirectUI::Element *))(*(_QWORD *)a3 + 360LL))(a3);
+  Parent = DirectUI::Element::GetParent(a3);
+  IsRTL = DirectUI::Element::IsRTL(Parent);
+  *(_WORD *)(a1 + 120) = 256;
+  *(_BYTE *)(a1 + 32) = IsRTL;
+  *(_QWORD *)(a1 + 40) = 0LL;
+  *(_QWORD *)(a1 + 56) = 0x3FF0000000000000LL;
+  *(_DWORD *)(a1 + 72) = -1;
+  *(_DWORD *)(a1 + 76) = -1;
+  *(_QWORD *)(a1 + 48) = 0LL;
+  *(_WORD *)(a1 + 64) = 0;
+  *(_DWORD *)(a1 + 68) = 0;
+  *(_QWORD *)(a1 + 80) = 0LL;
+  *(_QWORD *)(a1 + 88) = 0LL;
+  *(_QWORD *)(a1 + 96) = 0LL;
+  *(_QWORD *)(a1 + 104) = 0LL;
+  *(_QWORD *)(a1 + 112) = 0LL;
+  *(_BYTE *)(a1 + 122) = 0;
+  *(_QWORD *)(a1 + 128) = 0LL;
+  *(_QWORD *)(a1 + 136) = 0LL;
+  *(_QWORD *)(a1 + 144) = 0LL;
+  *(_DWORD *)(a1 + 152) = 0;
+  *(_QWORD *)(a1 + 160) = 0LL;
+  *(_BYTE *)(a1 + 168) = 0;
+  Width = DirectUI::Element::GetWidth(a3);
+  *(_QWORD *)(a1 + 176) = 0LL;
+  *(_QWORD *)(a1 + 184) = 0LL;
+  *(_QWORD *)(a1 + 192) = 0LL;
+  *(_DWORD *)(a1 + 172) = 100 * ((Width + 99) / 100) + 1;
+  COperationStatusTileRateCalculator::COperationStatusTileRateCalculator((COperationStatusTileRateCalculator *)(a1 + 208));
+  COperationStatusTileRateChartAccessibilityHelper::COperationStatusTileRateChartAccessibilityHelper((COperationStatusTileRateChartAccessibilityHelper *)(a1 + 880));
+  v9 = *(HWND *)(a1 + 24);
+  *(_QWORD *)(a1 + 1456) = 0LL;
+  *(_QWORD *)(a1 + 1464) = 0LL;
+  *(_QWORD *)(a1 + 1472) = 0LL;
+  *(_BYTE *)(a1 + 1480) = 0;
+  *(_QWORD *)(a1 + 1488) = 0LL;
+  *(_DWORD *)(a1 + 2016) = 0;
+  *(_WORD *)(a1 + 2020) = 0;
+  *(_BYTE *)(a1 + 2022) = 0;
+  *(_QWORD *)(a1 + 2024) = 0LL;
+  *(_QWORD *)(a1 + 2032) = 0LL;
+  *(_QWORD *)(a1 + 2040) = 0LL;
+  *(_DWORD *)(a1 + 2052) = 1;
+  *(_QWORD *)(a1 + 2056) = 0LL;
+  *(_DWORD *)(a1 + 2064) = 0;
+  *(_QWORD *)(a1 + 2072) = 0LL;
+  *(_WORD *)(a1 + 2081) = 0;
+  *(_BYTE *)(a1 + 2083) = 1;
+  v11 = 100;
+  SHLogicalToPhysicalDPI(v9, 0LL, &v11);
+  *(double *)(a1 + 2104) = (double)v11;
+  *(_WORD *)(a1 + 1496) = 0;
+  *(_BYTE *)(a1 + 2080) = IsCurrentThreadRTL();
+  return a1;
+}

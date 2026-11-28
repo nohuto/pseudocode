@@ -1,0 +1,188 @@
+/*
+ * XREFs of ??$_AllocStringWorker@VCTCoAllocPolicy@@@@YAJPEAXKPEBG_K2PEAPEAG@Z @ 0x1800514C8
+ * Callers:
+ *     ?GetAppIdForExtensionListItem@@YAJPEAUIExtensionListItem@@PEAPEAG@Z @ 0x180025B58 (-GetAppIdForExtensionListItem@@YAJPEAUIExtensionListItem@@PEAPEAG@Z.c)
+ *     ?GetRegisteredLockscreenApps@@YAJW4LOCK_SCREEN_APPLICATION_CAPABILITIES@@PEBG_NPEAPEAPEAG3PEAI@Z @ 0x180025CFC (-GetRegisteredLockscreenApps@@YAJW4LOCK_SCREEN_APPLICATION_CAPABILITIES@@PEBG_NPEAPEAPEAG3PEAI@Z.c)
+ *     ?GetStateRegKey@CallerIdentity@@YAJPEAXPEBGKPEAPEAUHKEY__@@@Z @ 0x180050EBC (-GetStateRegKey@CallerIdentity@@YAJPEAXPEBGKPEAPEAUHKEY__@@@Z.c)
+ *     ?ParseAppUserModelId@@YAJPEBGPEAPEAG1@Z @ 0x180051148 (-ParseAppUserModelId@@YAJPEBGPEAPEAG1@Z.c)
+ *     ?GetImmersiveAppIdFromWindow@CallerIdentity@@YAJPEAUHWND__@@PEAPEAG@Z @ 0x180053E2C (-GetImmersiveAppIdFromWindow@CallerIdentity@@YAJPEAUHWND__@@PEAPEAG@Z.c)
+ *     ?InitializeWithPosition@CImmersiveWindowFactoryBase@@UEAAJPEAUIImmersiveMonitor@@PEBGPEBUtagRECT@@@Z @ 0x1800768E0 (-InitializeWithPosition@CImmersiveWindowFactoryBase@@UEAAJPEAUIImmersiveMonitor@@PEBGPEBUtagRECT.c)
+ *     ?SyncActionProtocolSettings@@YAXPEBG@Z @ 0x180104F34 (-SyncActionProtocolSettings@@YAXPEBG@Z.c)
+ *     ?ProtocolToActionMapping@Actions@ApplicationModel@Windows@@YAJPEBGPEAPEAG@Z @ 0x180137624 (-ProtocolToActionMapping@Actions@ApplicationModel@Windows@@YAJPEBGPEAPEAG@Z.c)
+ *     ?ActionToProtocolMapping@Actions@ApplicationModel@Windows@@YAJPEBGPEAPEAG@Z @ 0x1801376B0 (-ActionToProtocolMapping@Actions@ApplicationModel@Windows@@YAJPEBGPEAPEAG@Z.c)
+ *     ?GetDefaultAppId@?A0x2253f00a@@YAJPEAUIApplicationAssociationRegistrationInternal@@PEBGPEAPEAG@Z @ 0x1801C6844 (-GetDefaultAppId@-A0x2253f00a@@YAJPEAUIApplicationAssociationRegistrationInternal@@PEBGPEAPEAG@Z.c)
+ *     ?get_Label@CSecondaryTilePopupCommand@@UEAAJPEAPEAG@Z @ 0x1801CC3D0 (-get_Label@CSecondaryTilePopupCommand@@UEAAJPEAPEAG@Z.c)
+ *     ?_RemoveAppointmentAsyncInternal@CBrokeredAppointmentsManager@@CAJPEAUHSTRING__@@URect@Foundation@Windows@@W4Placement@Popups@UI@5@PEAUDateTime@45@PEAPEAU?$IAsyncOperation@_N@45@@Z @ 0x1801D8494 (-_RemoveAppointmentAsyncInternal@CBrokeredAppointmentsManager@@CAJPEAUHSTRING__@@URect@Foundatio.c)
+ *     ?_ReplaceAppointmentAsyncInternal@CBrokeredAppointmentsManager@@CAJPEAUHSTRING__@@PEAUIAppointment@Appointments@ApplicationModel@Windows@@AEBURect@Foundation@6@W4Placement@Popups@UI@6@PEAUDateTime@86@PEAPEAU?$IAsyncOperation@PEAUHSTRING__@@@86@@Z @ 0x1801D8638 (-_ReplaceAppointmentAsyncInternal@CBrokeredAppointmentsManager@@CAJPEAUHSTRING__@@PEAUIAppointme.c)
+ *     ?AppendID@CAutoPlayHandlerChooser@@MEAAJPEBGK@Z @ 0x1801ED2E0 (-AppendID@CAutoPlayHandlerChooser@@MEAAJPEBGK@Z.c)
+ *     ?CreateAndInitInProgress@AutoPlayTile@@SAJAEBVCDUIResourceManager@@PEAVCAutoPlayHandlerChooser@@PEAVElement@DirectUI@@PEBG333KPEAPEAV45@@Z @ 0x1801ED72C (-CreateAndInitInProgress@AutoPlayTile@@SAJAEBVCDUIResourceManager@@PEAVCAutoPlayHandlerChooser@@.c)
+ *     ?GetID@AutoPlayTile@@QEAAJPEAPEAG@Z @ 0x1801EE018 (-GetID@AutoPlayTile@@QEAAJPEAPEAG@Z.c)
+ *     ?Init@CAutoPlayHandlerChooser@@UEAAJPEBG00@Z @ 0x1801EE230 (-Init@CAutoPlayHandlerChooser@@UEAAJPEBG00@Z.c)
+ *     ?SetToastText@CAutoPlayHandlerChooser@@IEAAJPEBG@Z @ 0x1801EEFF0 (-SetToastText@CAutoPlayHandlerChooser@@IEAAJPEBG@Z.c)
+ *     ?TryAddDownloadingHandler@CAutoPlayHandlerChooser@@MEAAJXZ @ 0x1801EF6C0 (-TryAddDownloadingHandler@CAutoPlayHandlerChooser@@MEAAJXZ.c)
+ *     ?_Init@AutoPlayTile@@AEAAJPEAUIAutoplayHandler@@PEBG@Z @ 0x1801F0968 (-_Init@AutoPlayTile@@AEAAJPEAUIAutoplayHandler@@PEBG@Z.c)
+ *     ?InitDirectAutoPlay@CAutoplayDialog@@UEAAJPEAUIAutoPlayDeviceDataManager@@PEBGPEAUHWND__@@@Z @ 0x1801F1DA0 (-InitDirectAutoPlay@CAutoplayDialog@@UEAAJPEAUIAutoPlayDeviceDataManager@@PEBGPEAUHWND__@@@Z.c)
+ *     ?InitNoContentAutoplay@CAutoplayDialog@@UEAAJPEAUIAutoPlayDeviceDataManager@@AEBU_GUID@@PEBGKH222@Z @ 0x1801F1F90 (-InitNoContentAutoplay@CAutoplayDialog@@UEAAJPEAUIAutoPlayDeviceDataManager@@AEBU_GUID@@PEBGKH22.c)
+ *     ?InitVolumeAutoplay@CAutoplayDialog@@UEAAJPEAUIAutoPlayDeviceDataManager@@PEBG1KKK11H11PEAUHWND__@@@Z @ 0x1801F22C0 (-InitVolumeAutoplay@CAutoplayDialog@@UEAAJPEAUIAutoPlayDeviceDataManager@@PEBG1KKK11H11PEAUHWND_.c)
+ *     ?MoreInterfaceArrived@CAutoplayDialog@@QEAAXPEBG@Z @ 0x1801F2708 (-MoreInterfaceArrived@CAutoplayDialog@@QEAAXPEBG@Z.c)
+ *     ?GetHighContrast@CConnectedSearchShellService@@UEAAJPEAPEAG@Z @ 0x18020CD10 (-GetHighContrast@CConnectedSearchShellService@@UEAAJPEAPEAG@Z.c)
+ *     ?GetHomeRegion@CConnectedSearchShellService@@UEAAJPEAPEAG@Z @ 0x18020CDA0 (-GetHomeRegion@CConnectedSearchShellService@@UEAAJPEAPEAG@Z.c)
+ *     ?GetSafeSearch@CConnectedSearchShellService@@UEAAJPEAPEAG@Z @ 0x18020D2A0 (-GetSafeSearch@CConnectedSearchShellService@@UEAAJPEAPEAG@Z.c)
+ *     ?GetUILanguage@CConnectedSearchShellService@@UEAAJPEAPEAG@Z @ 0x18020D7D0 (-GetUILanguage@CConnectedSearchShellService@@UEAAJPEAPEAG@Z.c)
+ *     ?_GetTicketFromUserId@CAuthenticationManager@@AEAAJV?$ComPtr@UIUserIdentity@OnlineId@Authentication@Security@Windows@@@WRL@Microsoft@@PEAPEAG@Z @ 0x180217370 (-_GetTicketFromUserId@CAuthenticationManager@@AEAAJV-$ComPtr@UIUserIdentity@OnlineId@Authenticat.c)
+ *     ?GetFilePathForDownloadedLocalTemplate@TemplateDownloadHelpers@@YAJPEBGPEAPEAG@Z @ 0x180219AE8 (-GetFilePathForDownloadedLocalTemplate@TemplateDownloadHelpers@@YAJPEBGPEAPEAG@Z.c)
+ *     ?GetFilePathForDownloadedTemplate@TemplateDownloadHelpers@@YAJPEBGPEAPEAG@Z @ 0x180219BF0 (-GetFilePathForDownloadedTemplate@TemplateDownloadHelpers@@YAJPEBGPEAPEAG@Z.c)
+ *     ?GetLocalDirectoryPath@TemplateDownloadHelpers@@YAJPEAPEAG@Z @ 0x180219CF8 (-GetLocalDirectoryPath@TemplateDownloadHelpers@@YAJPEAPEAG@Z.c)
+ *     ?GetSystemDirectoryPath@TemplateDownloadHelpers@@YAJPEAPEAG@Z @ 0x180219E3C (-GetSystemDirectoryPath@TemplateDownloadHelpers@@YAJPEAPEAG@Z.c)
+ *     ?GetCookieValue@CConnectedSearchTransport@@QEAAJW4HttpEndpoint@1@PEBGPEAPEAG@Z @ 0x18021DE08 (-GetCookieValue@CConnectedSearchTransport@@QEAAJW4HttpEndpoint@1@PEBGPEAPEAG@Z.c)
+ *     ?_GetHeaderValue@CConnectedSearchTransport@@AEAAJPEAXPEBGPEAPEAG@Z @ 0x18021E770 (-_GetHeaderValue@CConnectedSearchTransport@@AEAAJPEAXPEBGPEAPEAG@Z.c)
+ *     ?StringifyJsonArray@CJsonSerializer@@QEAAJPEAUIJsonArray@Json@Data@Windows@@PEAPEAG@Z @ 0x180223404 (-StringifyJsonArray@CJsonSerializer@@QEAAJPEAUIJsonArray@Json@Data@Windows@@PEAPEAG@Z.c)
+ *     ?_StringifyObject@CJsonSerializer@@AEAAJPEAUIJsonObject@Json@Data@Windows@@PEAPEAG@Z @ 0x1802249E4 (-_StringifyObject@CJsonSerializer@@AEAAJPEAUIJsonObject@Json@Data@Windows@@PEAPEAG@Z.c)
+ *     ?StringifyDocument@XMLSerializer@@YAJPEAUIXmlDocument@Dom@Xml@Data@Windows@@PEAPEAG@Z @ 0x180228B04 (-StringifyDocument@XMLSerializer@@YAJPEAUIXmlDocument@Dom@Xml@Data@Windows@@PEAPEAG@Z.c)
+ *     ?GetName@CStoreHandler@@UEAAJPEAPEAG@Z @ 0x1802722B0 (-GetName@CStoreHandler@@UEAAJPEAPEAG@Z.c)
+ *     ?GetCommandVerb@CJumpViewContextMenuWrapper@@UEAAJIPEAPEAG@Z @ 0x180279C40 (-GetCommandVerb@CJumpViewContextMenuWrapper@@UEAAJIPEAPEAG@Z.c)
+ *     ?_GenerateAppSearchQuery@CImmersiveLauncherSearchManager@@MEAAJPEBGPEAUITextWithLinguisticAlternatives@@PEAPEAG@Z @ 0x18027D7B0 (-_GenerateAppSearchQuery@CImmersiveLauncherSearchManager@@MEAAJPEBGPEAUITextWithLinguisticAltern.c)
+ *     ?Initialize@CImmersiveLauncherSearchTaskBase@@UEAAJPEBGPEAUIImmersiveLauncherSearchTaskEvent@@IK_N@Z @ 0x18027F710 (-Initialize@CImmersiveLauncherSearchTaskBase@@UEAAJPEBGPEAUIImmersiveLauncherSearchTaskEvent@@IK.c)
+ *     ?IsEmpty@@YA_NPEBG@Z @ 0x18027F94C (-IsEmpty@@YA_NPEBG@Z.c)
+ *     ?_ParseQuery@CImmersiveLauncherPathCompleteTask@@EEAAJXZ @ 0x1802800B0 (-_ParseQuery@CImmersiveLauncherPathCompleteTask@@EEAAJXZ.c)
+ *     ??0CItemStateOperation@@AEAA@W4OPERATION@0@PEAUIShellItem@@1W4APP_ITEM_STATE_MODIFY_FLAGS@@PEBG3@Z @ 0x18028324C (--0CItemStateOperation@@AEAA@W4OPERATION@0@PEAUIShellItem@@1W4APP_ITEM_STATE_MODIFY_FLAGS@@PEBG3.c)
+ *     ??0CItemStateOperation@@AEAA@W4OPERATION@0@PEAUIShellItem@@IPEBG@Z @ 0x1802833B4 (--0CItemStateOperation@@AEAA@W4OPERATION@0@PEAUIShellItem@@IPEBG@Z.c)
+ *     ??0CItemStateOperation@@AEAA@W4OPERATION@0@PEAUIShellItem@@I_NPEBG@Z @ 0x180283450 (--0CItemStateOperation@@AEAA@W4OPERATION@0@PEAUIShellItem@@I_NPEBG@Z.c)
+ *     ??0CItemStateOperation@@AEAA@W4OPERATION@0@PEAUIShellItem@@PEBG@Z @ 0x1802834FC (--0CItemStateOperation@@AEAA@W4OPERATION@0@PEAUIShellItem@@PEBG@Z.c)
+ *     ?_OnSearchQuerySubmitted@CImmersiveLauncherApps@@AEAAXXZ @ 0x180294568 (-_OnSearchQuerySubmitted@CImmersiveLauncherApps@@AEAAXXZ.c)
+ *     ?GetSearchText@CAppsSearchBox@@QEAAJPEAPEAG@Z @ 0x18029CF28 (-GetSearchText@CAppsSearchBox@@QEAAJPEAPEAG@Z.c)
+ *     ?GetGroupName@CGridGroup@@QEAAJPEAPEAG@Z @ 0x1802E69D8 (-GetGroupName@CGridGroup@@QEAAJPEAPEAG@Z.c)
+ *     ?GetDisplayName@CCommandButton@@UEAAJPEAPEAG@Z @ 0x1802EF430 (-GetDisplayName@CCommandButton@@UEAAJPEAPEAG@Z.c)
+ *     ?GetVerb@CCommandButton@@UEAAJPEAPEAG@Z @ 0x1802EF4B0 (-GetVerb@CCommandButton@@UEAAJPEAPEAG@Z.c)
+ *     ??$GetSIDString@U_tagpropertykey@@@?$CPropertyStoreHelperBase@UIPropertyStore@@@@QEBAJU_tagpropertykey@@PEAPEAG@Z @ 0x1803070C8 (--$GetSIDString@U_tagpropertykey@@@-$CPropertyStoreHelperBase@UIPropertyStore@@@@QEBAJU_tagprope.c)
+ *     ?Compare@CCompareUserNames@@QEBAHAEBV?$ComPtr@VCSwitchUserTile@@@WRL@Microsoft@@0@Z @ 0x18030737C (-Compare@CCompareUserNames@@QEBAHAEBV-$ComPtr@VCSwitchUserTile@@@WRL@Microsoft@@0@Z.c)
+ *     ?GetProperty@CSwitchUserDataEntry@@UEAAJPEBGPEAPEAGPEA_N@Z @ 0x180307480 (-GetProperty@CSwitchUserDataEntry@@UEAAJPEBGPEAPEAGPEA_N@Z.c)
+ *     ?_EnsureAppSpecificLanguage@CAppSpaceXMLParser@@AEAAJXZ @ 0x1803119D0 (-_EnsureAppSpecificLanguage@CAppSpaceXMLParser@@AEAAJXZ.c)
+ *     ?CreateCloudImageUriWithAttributes@@YAJPEBGW4DEVICE_SCALE_FACTOR@@W4TILE_DUI_TEMPLATE@@W4TILE_THEME_SELECTOR@@0PEAPEAG@Z @ 0x180325A58 (-CreateCloudImageUriWithAttributes@@YAJPEBGW4DEVICE_SCALE_FACTOR@@W4TILE_DUI_TEMPLATE@@W4TILE_TH.c)
+ *     _CreateQueryStringWithAttributes @ 0x180325DC8 (_CreateQueryStringWithAttributes.c)
+ *     ?ConvertFileUriToFilePath@TileUtils@@YAJPEBGPEAPEAG@Z @ 0x18032607C (-ConvertFileUriToFilePath@TileUtils@@YAJPEBGPEAPEAG@Z.c)
+ *     ?OnListenedEvent@CLockScreenApplicationFlyout@@UEAAXPEAVElement@DirectUI@@PEAUEvent@3@@Z @ 0x18033A3E0 (-OnListenedEvent@CLockScreenApplicationFlyout@@UEAAXPEAVElement@DirectUI@@PEAUEvent@3@@Z.c)
+ *     ?_s_ShowFlyout@CLockScreenApplicationFlyout@@CAJPEAUHWND__@@AEBW4LSAF_FLYOUT_TYPE@@AEBUtagRECT@@AEBW4LSAM_DOCK_LOCATION@@AEBW4LOCK_SCREEN_APPLICATION_CAPABILITIES@@PEBG_NPEAW4LSAF_SELECTION_TYPE@@PEAPEAG@Z @ 0x18033B254 (-_s_ShowFlyout@CLockScreenApplicationFlyout@@CAJPEAUHWND__@@AEBW4LSAF_FLYOUT_TYPE@@AEBUtagRECT@@.c)
+ *     ?s_InitializeListWithEntries@CSimpleAppList@@CAKPEAX@Z @ 0x18033CAD0 (-s_InitializeListWithEntries@CSimpleAppList@@CAKPEAX@Z.c)
+ *     ?InitializeTileRequestResourceControl@@YAJPEAU__MIDL___MIDL_itf_wpnplatform_0000_0008_0004@@PEBGKW4ResourceDownloadPriority@@IPEBIPEBQEBGW4REQUEST_RESOURCE_FLAGS@@@Z @ 0x18033DF34 (-InitializeTileRequestResourceControl@@YAJPEAU__MIDL___MIDL_itf_wpnplatform_0000_0008_0004@@PEBG.c)
+ *     ?_CheckLinkHash@CLauncherTipContextMenu@@AEAAJAEBVCPropertyStoreHelper@@PEAK@Z @ 0x1803739D4 (-_CheckLinkHash@CLauncherTipContextMenu@@AEAAJAEBVCPropertyStoreHelper@@PEAK@Z.c)
+ *     _lambda_edaefec6b0f01a60b04d490faab7e6c5_::operator() @ 0x1803764E0 (_lambda_edaefec6b0f01a60b04d490faab7e6c5_--operator().c)
+ *     _lambda_d3f2c959185f8856de2817924ca7dce4_::operator() @ 0x180379574 (_lambda_d3f2c959185f8856de2817924ca7dce4_--operator().c)
+ *     ?_SanitizeStringForXml@CSystemToastPrompt@@AEAAJPEAUHSTRING__@@PEAPEAU2@@Z @ 0x1803ACFBC (-_SanitizeStringForXml@CSystemToastPrompt@@AEAAJPEAUHSTRING__@@PEAPEAU2@@Z.c)
+ *     ?RuntimeClassInitialize@CContactInformation@@QEAAJPEBG0PEAU?$IVector@PEAUIContactField@Contacts@ApplicationModel@Windows@@@Collections@Foundation@Windows@@@Z @ 0x1803C804C (-RuntimeClassInitialize@CContactInformation@@QEAAJPEBG0PEAU-$IVector@PEAUIContactField@Contacts@.c)
+ *     ?RuntimeClassInitialize@CPersistContact@@QEAAJPEBG@Z @ 0x1803D3D20 (-RuntimeClassInitialize@CPersistContact@@QEAAJPEBG@Z.c)
+ *     ?ActivateHostedApplication@ComponentUIHostedActivationManager@@UEAAJW4ACTIVATEOPTIONSINTERNAL@@PEBUtagRECT@@PEBG2PEAUIUnknown@@@Z @ 0x1803E2C90 (-ActivateHostedApplication@ComponentUIHostedActivationManager@@UEAAJW4ACTIVATEOPTIONSINTERNAL@@P.c)
+ *     ?EnterModalLoopAndGetResults@CPickerController@@UEAAJPEAUHWND__@@PEBUPICKER_PARAMETERS@@PEBUPICKER_CALLER_INFORMATION@@PEAUPICKER_RESULTS@@@Z @ 0x180414460 (-EnterModalLoopAndGetResults@CPickerController@@UEAAJPEAUHWND__@@PEBUPICKER_PARAMETERS@@PEBUPICK.c)
+ *     ?GetEmptyViewText@CPickerController@@UEAAJPEAPEAG@Z @ 0x180414D40 (-GetEmptyViewText@CPickerController@@UEAAJPEAPEAG@Z.c)
+ *     ?_AppendExtension@CPickerController@@IEAAJPEBG0PEAPEAG@Z @ 0x180418C04 (-_AppendExtension@CPickerController@@IEAAJPEBG0PEAPEAG@Z.c)
+ *     ?_Initialize@CPickerController@@AEAAJPEBUPICKER_CALLER_INFORMATION@@@Z @ 0x18041C088 (-_Initialize@CPickerController@@AEAAJPEBUPICKER_CALLER_INFORMATION@@@Z.c)
+ *     ?_InitializeBars@CPickerController@@AEAAJXZ @ 0x18041C240 (-_InitializeBars@CPickerController@@AEAAJXZ.c)
+ *     ?_SetContractID@CPickerController@@AEAAJXZ @ 0x18041E1A0 (-_SetContractID@CPickerController@@AEAAJXZ.c)
+ *     ?PopulateFromCallingProcess@CCallerInformation@@QEAAJPEBG0@Z @ 0x1804215BC (-PopulateFromCallingProcess@CCallerInformation@@QEAAJPEBG0@Z.c)
+ *     ?s_CopyCoTaskMemString@@YAJPEBGPEAPEAG@Z @ 0x180421858 (-s_CopyCoTaskMemString@@YAJPEBGPEAPEAG@Z.c)
+ *     ?GetApplicationId@CFilePickerController@@UEAAJPEAPEAG@Z @ 0x180424E10 (-GetApplicationId@CFilePickerController@@UEAAJPEAPEAG@Z.c)
+ *     ?SetSaveFileName@CFilePickerController@@UEAAJPEBG@Z @ 0x18042C0D0 (-SetSaveFileName@CFilePickerController@@UEAAJPEBG@Z.c)
+ *     ?_AddFileTypeToArray@@YAJPEBGPEAV?$CDPACoTaskMem@G@@@Z @ 0x18042CBF0 (-_AddFileTypeToArray@@YAJPEBGPEAV-$CDPACoTaskMem@G@@@Z.c)
+ *     ?v_InitializePicker@CFilePickerController@@EEAAJXZ @ 0x18042E840 (-v_InitializePicker@CFilePickerController@@EEAAJXZ.c)
+ *     ?GetUNCPathEditBoxText@CUNCBar@@UEAAJPEAPEAG@Z @ 0x180431090 (-GetUNCPathEditBoxText@CUNCBar@@UEAAJPEAPEAG@Z.c)
+ *     ?_GetEditBoxText@CSaveActionBar@@AEAAJPEAVTouchEdit2@DirectUI@@PEAPEAG@Z @ 0x180435890 (-_GetEditBoxText@CSaveActionBar@@AEAAJPEAVTouchEdit2@DirectUI@@PEAPEAG@Z.c)
+ *     ?Initialize@CPickerSQM@@QEAAXPEBUPICKER_CALLER_INFORMATION@@PEBUPICKER_PARAMETERS@@@Z @ 0x18043FA44 (-Initialize@CPickerSQM@@QEAAXPEBUPICKER_CALLER_INFORMATION@@PEBUPICKER_PARAMETERS@@@Z.c)
+ *     ?Initialize@CPickerStatePersistence@@QEAAJPEBUPICKER_CALLER_INFORMATION@@PEBG1@Z @ 0x18043FAEC (-Initialize@CPickerStatePersistence@@QEAAJPEBUPICKER_CALLER_INFORMATION@@PEBG1@Z.c)
+ *     ?SetDesiredField@CPickerSQM@@QEAAXIPEBG@Z @ 0x1804400DC (-SetDesiredField@CPickerSQM@@QEAAXIPEBG@Z.c)
+ *     ?get_Label@EDPPopupCommand@@UEAAJPEAPEAG@Z @ 0x18044E600 (-get_Label@EDPPopupCommand@@UEAAJPEAPEAG@Z.c)
+ *     ?s_GetCallingAppIdAndPackageFamilyName@CSearchSuggestionsProvider@@CAJPEAPEAG0@Z @ 0x180450F88 (-s_GetCallingAppIdAndPackageFamilyName@CSearchSuggestionsProvider@@CAJPEAPEAG0@Z.c)
+ *     ?GetAlternative@CTextWithLinguisticAlternatives@@UEAAJIPEAPEAG@Z @ 0x180451E50 (-GetAlternative@CTextWithLinguisticAlternatives@@UEAAJIPEAPEAG@Z.c)
+ *     ?RuntimeClassInitialize@CSimpleQueryWithLinguisticAlternatives@@QEAAJPEBGIIPEBQEBGI@Z @ 0x180451E9C (-RuntimeClassInitialize@CSimpleQueryWithLinguisticAlternatives@@QEAAJPEBGIIPEBQEBGI@Z.c)
+ *     ?GenerateSourceDisplayString@CSharePlatformHost@@UEAAJW4SourceDisplayString@@W4SOURCE_TYPE@@PEBGPEAUHWND__@@PEAPEAG@Z @ 0x180469850 (-GenerateSourceDisplayString@CSharePlatformHost@@UEAAJW4SourceDisplayString@@W4SOURCE_TYPE@@PEBG.c)
+ *     ?GetScreenshotDataPackage@CDataTransferBrokerCallbacks@@UEAAJPEAUIDataTransferBroker@@PEAPEAUIDataPackage@DataTransfer@ApplicationModel@Windows@@@Z @ 0x18046C2D0 (-GetScreenshotDataPackage@CDataTransferBrokerCallbacks@@UEAAJPEAUIDataTransferBroker@@PEAPEAUIDa.c)
+ *     ?CloneRunningShareInfo@@YAJAEBURUNNING_SHARE_INFO@@PEAU1@@Z @ 0x18046E654 (-CloneRunningShareInfo@@YAJAEBURUNNING_SHARE_INFO@@PEAU1@@Z.c)
+ *     ?CloneSharableItemDescriptor@@YAJPEBUSHARABLE_ITEM_DESCRIPTOR@@PEAU1@@Z @ 0x18046E77C (-CloneSharableItemDescriptor@@YAJPEBUSHARABLE_ITEM_DESCRIPTOR@@PEAU1@@Z.c)
+ *     ?CoAllocStringFromHSTRING@@YAJPEAUHSTRING__@@PEAPEAG@Z @ 0x18046E848 (-CoAllocStringFromHSTRING@@YAJPEAUHSTRING__@@PEAPEAG@Z.c)
+ *     ?CopyStringArray@@YAJKPEAPEAGPEAPEAPEAGPEAK@Z @ 0x18046E8A0 (-CopyStringArray@@YAJKPEAPEAGPEAPEAPEAGPEAK@Z.c)
+ *     ?CreateRunningShareInfo@@YAJAEBU_GUID@@PEAUSHARING_ACTIVATION_INFO@@KKPEAURUNNING_SHARE_INFO@@@Z @ 0x18046E96C (-CreateRunningShareInfo@@YAJAEBU_GUID@@PEAUSHARING_ACTIVATION_INFO@@KKPEAURUNNING_SHARE_INFO@@@Z.c)
+ *     ?CreateSharingActivationInfo@@YAJPEBGW4__MIDL___MIDL_itf_sharinganddevicesprivate_0000_0000_0001@@000GPEBUSHARABLE_ITEM_DESCRIPTOR@@PEAUSHARING_ACTIVATION_INFO@@@Z @ 0x18046EA68 (-CreateSharingActivationInfo@@YAJPEBGW4__MIDL___MIDL_itf_sharinganddevicesprivate_0000_0000_0001.c)
+ *     ?ReplaceString@@YAJPEBGIPEAPEAG@Z @ 0x18046F19C (-ReplaceString@@YAJPEBGIPEAPEAG@Z.c)
+ *     ?InitializeFromQuickLink@CQuickLinkInfoPriv@@QEAAJPEAUIQuickLink@ShareTarget@DataTransfer@ApplicationModel@Windows@@@Z @ 0x18046FA48 (-InitializeFromQuickLink@CQuickLinkInfoPriv@@QEAAJPEAUIQuickLink@ShareTarget@DataTransfer@Applic.c)
+ *     ?_HStringVectorToStringArray@@YAJ_NPEAU?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@PEAKPEAPEAPEAG@Z @ 0x180470B0C (-_HStringVectorToStringArray@@YAJ_NPEAU-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@.c)
+ *     ?UpdateStatus@ProgressTile@@QEAAJHPEBG@Z @ 0x18048B69C (-UpdateStatus@ProgressTile@@QEAAJHPEBG@Z.c)
+ *     ?BuildQueryList@CSoftLandingXmlParser@@UEAAJPEAUIStream@@PEAUIObjectCollection@@@Z @ 0x1804B5400 (-BuildQueryList@CSoftLandingXmlParser@@UEAAJPEAUIStream@@PEAUIObjectCollection@@@Z.c)
+ *     ?SetSynchronizationName@CSplashScreenTimer@@UEAAJPEBG@Z @ 0x1804B95E0 (-SetSynchronizationName@CSplashScreenTimer@@UEAAJPEBG@Z.c)
+ *     ?GetDisplayName@CSecondaryTilePopup@@UEAAJPEAPEAG@Z @ 0x1804E6B20 (-GetDisplayName@CSecondaryTilePopup@@UEAAJPEAPEAG@Z.c)
+ *     ?_ExtractData@CSecondaryTilePopup@@AEAAJXZ @ 0x1804E7CDC (-_ExtractData@CSecondaryTilePopup@@AEAAJXZ.c)
+ *     ?GetPathForSecondaryTile@@YAJPEBGPEAPEAG@Z @ 0x1804E89A0 (-GetPathForSecondaryTile@@YAJPEBGPEAPEAG@Z.c)
+ *     ?GetShortcutPathForAppId@@YAJPEBGPEAPEAG@Z @ 0x1804E8AEC (-GetShortcutPathForAppId@@YAJPEBGPEAPEAG@Z.c)
+ *     GetSearchFolderName @ 0x180516504 (GetSearchFolderName.c)
+ *     ?_GetFlagsAndPackageFamilyName@@YAJPEAUIShellFolder@@PEBU_ITEMID_CHILD@@PEAW4STORAGEITEM_CREATION_FLAGS@@PEAPEAG@Z @ 0x180518238 (-_GetFlagsAndPackageFamilyName@@YAJPEAUIShellFolder@@PEBU_ITEMID_CHILD@@PEAW4STORAGEITEM_CREATIO.c)
+ *     ?GenerateOrQueryFromLinguisticAlternatives@@YAJPEBGIPEAUITextWithLinguisticAlternatives@@PEAPEAG@Z @ 0x18051BAC4 (-GenerateOrQueryFromLinguisticAlternatives@@YAJPEBGIPEAUITextWithLinguisticAlternatives@@PEAPEAG.c)
+ *     ?_AttachFilterLeafConditions@CViewFilterFactory@@AEAAJW4CONDITION_OPTIONS@1@PEAUIObjectCollection@@@Z @ 0x180521914 (-_AttachFilterLeafConditions@CViewFilterFactory@@AEAAJW4CONDITION_OPTIONS@1@PEAUIObjectCollectio.c)
+ *     ?CreateSyncEventName@@YAJPEBG0PEAPEAG@Z @ 0x18053510C (-CreateSyncEventName@@YAJPEBG0PEAPEAG@Z.c)
+ *     ?RuntimeClassInitialize@CLowResourceVideoPlayer@@QEAAJPEBGPEAVCSafeElementProxy@@_N@Z @ 0x1805362D4 (-RuntimeClassInitialize@CLowResourceVideoPlayer@@QEAAJPEBGPEAVCSafeElementProxy@@_N@Z.c)
+ *     ?Initialize@CImmersiveWindowFactoryBase@@UEAAJPEAUIImmersiveMonitor@@PEBG@Z @ 0x18053A790 (-Initialize@CImmersiveWindowFactoryBase@@UEAAJPEAUIImmersiveMonitor@@PEBG@Z.c)
+ *     ?GenerateAppUserModelId@@YAJPEBG0PEAPEAG@Z @ 0x18053B594 (-GenerateAppUserModelId@@YAJPEBG0PEAPEAG@Z.c)
+ *     ?_GetCustomStringProperty@CExtensionListItem@@AEAAJPEBGPEAPEAG@Z @ 0x18053F094 (-_GetCustomStringProperty@CExtensionListItem@@AEAAJPEBGPEAPEAG@Z.c)
+ *     ?_InitializeWithFilterAndSortOptions@CExtensionList@@AEAAJAEAV?$CCoSimpleArray@V?$ComPtr@UIExtensionListItem@@@WRL@Microsoft@@$0PPPPPPPO@V?$CSimpleArrayStandardCompareHelper@V?$ComPtr@UIExtensionListItem@@@WRL@Microsoft@@@@@@PEAUICondition@@PEAUSORTCOLUMN@@IIPEAUIObjectArray@@@Z @ 0x18053F30C (-_InitializeWithFilterAndSortOptions@CExtensionList@@AEAAJAEAV-$CCoSimpleArray@V-$ComPtr@UIExten.c)
+ *     ?_GetFilePath@@YAJPEBGPEAPEAG@Z @ 0x180542ABC (-_GetFilePath@@YAJPEBGPEAPEAG@Z.c)
+ *     SHGetInputLanguageTag @ 0x180544A7C (SHGetInputLanguageTag.c)
+ *     ?DecomposeKoreanForPrefixMatch@CKoreanDecomposition@@QEAAJPEBGKPEAPEAG@Z @ 0x180544BC4 (-DecomposeKoreanForPrefixMatch@CKoreanDecomposition@@QEAAJPEBGKPEAPEAG@Z.c)
+ *     ?DecomposeKoreanForPrefixMatch@CKoreanDecomposition@@QEAAJPEBGPEAPEAG@Z @ 0x180544C2C (-DecomposeKoreanForPrefixMatch@CKoreanDecomposition@@QEAAJPEBGPEAPEAG@Z.c)
+ *     ?GetPackageFamilyNameFromProcess@CallerIdentity@@YAJPEAXPEAPEAG@Z @ 0x180548B20 (-GetPackageFamilyNameFromProcess@CallerIdentity@@YAJPEAXPEAPEAG@Z.c)
+ *     ?GetPackageFullNameFromProcess@CallerIdentity@@YAJPEAXPEAPEAG@Z @ 0x180548BE4 (-GetPackageFullNameFromProcess@CallerIdentity@@YAJPEAXPEAPEAG@Z.c)
+ *     ?GetSinglePackageFullNameFromPackageFamilyName@CallerIdentity@@YAJPEBGPEAPEAG@Z @ 0x180549240 (-GetSinglePackageFullNameFromPackageFamilyName@CallerIdentity@@YAJPEBGPEAPEAG@Z.c)
+ *     ?_GetFullyQualifiedFilePath@CLockScreenApplicationManagerBase@@IEAAJPEBG0PEAUIPropertyStore@@PEAPEAGPEAW4LS_IMAGE_QUALIFIERS@@PEAK@Z @ 0x1805515A8 (-_GetFullyQualifiedFilePath@CLockScreenApplicationManagerBase@@IEAAJPEBG0PEAUIPropertyStore@@PEA.c)
+ *     ?_RemoveAppByOrder@CLockScreenApplicationManagerBase@@IEAAJPEAUHKEY__@@W4LOCK_SCREEN_APPLICATION_CAPABILITIES@@IPEAPEAG2@Z @ 0x180551DD4 (-_RemoveAppByOrder@CLockScreenApplicationManagerBase@@IEAAJPEAUHKEY__@@W4LOCK_SCREEN_APPLICATION.c)
+ *     ?_UpdateDeltaList@CLockScreenApplicationManagerBase@@IEAAJPEAPEAG0PEAEPEBGPEAUIPropertyStore@@2E@Z @ 0x18055257C (-_UpdateDeltaList@CLockScreenApplicationManagerBase@@IEAAJPEAPEAG0PEAEPEBGPEAUIPropertyStore@@2E.c)
+ *     ?CombinePaths@@YAJPEBG0PEAPEAG@Z @ 0x1805531A0 (-CombinePaths@@YAJPEBG0PEAPEAG@Z.c)
+ *     ?_ValidateAndConvertMsAppxUri@@YAJPEBG0PEAPEAG@Z @ 0x1805550F0 (-_ValidateAndConvertMsAppxUri@@YAJPEBG0PEAPEAG@Z.c)
+ *     GetImmersiveApplicationAppDataPath @ 0x1805561A0 (GetImmersiveApplicationAppDataPath.c)
+ *     ?FormatDisplayName@CUserNameFormat@@QEAAJPEBG0PEAPEAGPEA_N@Z @ 0x180556380 (-FormatDisplayName@CUserNameFormat@@QEAAJPEBG0PEAPEAGPEA_N@Z.c)
+ *     ?GetCandidateStringUILess@CImeEventHelper@@UEAAJHPEAPEAG00@Z @ 0x180566310 (-GetCandidateStringUILess@CImeEventHelper@@UEAAJHPEAPEAG00@Z.c)
+ *     ?GetLanguage@CImeEventHelper@@UEAAJPEAPEAG@Z @ 0x180566420 (-GetLanguage@CImeEventHelper@@UEAAJPEAPEAG@Z.c)
+ *     ?GetText@CTextWithLinguisticAlternatives@@UEAAJPEAPEAG@Z @ 0x1805666B0 (-GetText@CTextWithLinguisticAlternatives@@UEAAJPEAPEAG@Z.c)
+ *     ?IEHGetFullTextFromRange@@YAJPEAUITfRange@@KPEAPEAG@Z @ 0x18056699C (-IEHGetFullTextFromRange@@YAJPEAUITfRange@@KPEAPEAG@Z.c)
+ *     ?RuntimeClassInitialize@CTextWithLinguisticAlternatives@@QEAAJPEBGIIPEAUITfCandidateList@@_N@Z @ 0x18056768C (-RuntimeClassInitialize@CTextWithLinguisticAlternatives@@QEAAJPEBGIIPEAUITfCandidateList@@_N@Z.c)
+ *     ?GetStartGlyphHelper@@YAJPEBUGlyph@@IKPEAPEAG@Z @ 0x180577EFC (-GetStartGlyphHelper@@YAJPEBUGlyph@@IKPEAPEAG@Z.c)
+ *     GetStartHeaderInfo @ 0x18057802C (GetStartHeaderInfo.c)
+ *     ?_TraceLauncherAppsHideStop@CScenarioAndEventTracker@@AEAAXXZ @ 0x180579D8C (-_TraceLauncherAppsHideStop@CScenarioAndEventTracker@@AEAAXXZ.c)
+ *     ?GetCommandingItemRunCommandAndParam@@YAJPEAUIShellItem@@PEAPEAG1@Z @ 0x18057B9D4 (-GetCommandingItemRunCommandAndParam@@YAJPEAUIShellItem@@PEAPEAG1@Z.c)
+ *     ?SQMSecondaryCommand@CGridSQMRecorder@@UEAAXPEBGPEAUIShellItem@@IW4ListTileLifeCycleState@@PEAUITileViewSink@@0@Z @ 0x180584AE0 (-SQMSecondaryCommand@CGridSQMRecorder@@UEAAXPEBGPEAUIShellItem@@IW4ListTileLifeCycleState@@PEAUI.c)
+ *     GetVersionDataFromVersionResource @ 0x18059DD08 (GetVersionDataFromVersionResource.c)
+ *     GetVersionStringFromAppContainerProcess @ 0x18059DE28 (GetVersionStringFromAppContainerProcess.c)
+ *     ?LoadStringAlloc@@YAJIPEAPEAG@Z @ 0x1805A6490 (-LoadStringAlloc@@YAJIPEAPEAG@Z.c)
+ *     ?_LaunchTapSend@DeviceHierarchy@@AEAAXXZ @ 0x1805A6D18 (-_LaunchTapSend@DeviceHierarchy@@AEAAXXZ.c)
+ * Callees:
+ *     ?StringCchCopyNExW@@YAJPEAG_KPEBG1PEAPEAGPEA_KK@Z @ 0x1800517A0 (-StringCchCopyNExW@@YAJPEAG_KPEBG1PEAPEAGPEA_KK@Z.c)
+ */
+
+__int64 __fastcall _AllocStringWorker<CTCoAllocPolicy>(
+        __int64 a1,
+        __int64 a2,
+        const unsigned __int16 *a3,
+        unsigned __int64 a4,
+        __int64 a5,
+        unsigned __int16 **a6)
+{
+  unsigned __int64 v6; // rbp
+  unsigned int v7; // ebx
+  unsigned __int16 *v10; // rax
+  unsigned __int16 **v12; // [rsp+20h] [rbp-28h]
+  unsigned __int64 *v13; // [rsp+28h] [rbp-20h]
+  unsigned int v14; // [rsp+30h] [rbp-18h]
+
+  v6 = a4 + 1;
+  v7 = 0;
+  *a6 = 0LL;
+  if ( a4 + 1 >= a4 && (*a6 = 0LL, is_mul_ok(v6, 2uLL)) )
+  {
+    v10 = (unsigned __int16 *)CoTaskMemAlloc(2 * v6);
+    *a6 = v10;
+    if ( v10 )
+      StringCchCopyNExW(v10, v6, a3, a4, v12, v13, v14);
+    else
+      return (unsigned int)-2147024882;
+  }
+  else
+  {
+    return (unsigned int)-2147024362;
+  }
+  return v7;
+}

@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??0?$SimpleClassFactory@VCShareFlowCF@@$0A@@WRL@Microsoft@@QEAA@XZ @ 0x18030C590
+ * Callers:
+ *     ??$MakeAndInitialize@V?$SimpleClassFactory@VCShareFlowCF@@$0A@@WRL@Microsoft@@V123@$$V@Details@WRL@Microsoft@@YAJPEAPEAV?$SimpleClassFactory@VCShareFlowCF@@$0A@@12@@Z @ 0x18030C25C (--$MakeAndInitialize@V-$SimpleClassFactory@VCShareFlowCF@@$0A@@WRL@Microsoft@@V123@$$V@Details@W.c)
+ * Callees:
+ *     ??0?$ClassFactory@VNil@Details@WRL@Microsoft@@V1234@V1234@$0A@@WRL@Microsoft@@QEAA@XZ @ 0x180072698 (--0-$ClassFactory@VNil@Details@WRL@Microsoft@@V1234@V1234@$0A@@WRL@Microsoft@@QEAA@XZ.c)
+ */
+
+_QWORD *Microsoft::WRL::SimpleClassFactory<CShareFlowCF,0>::SimpleClassFactory<CShareFlowCF,0>()
+{
+  _QWORD *v0; // rcx
+  _QWORD *result; // rax
+
+  Microsoft::WRL::ClassFactory<Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>::ClassFactory<Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>();
+  result = v0;
+  *v0 = &Microsoft::WRL::SimpleClassFactory<CShareFlowCF,0>::`vftable';
+  return result;
+}

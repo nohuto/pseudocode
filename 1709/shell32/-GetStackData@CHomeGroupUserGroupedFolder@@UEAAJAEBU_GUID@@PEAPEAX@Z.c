@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?GetStackData@CHomeGroupUserGroupedFolder@@UEAAJAEBU_GUID@@PEAPEAX@Z @ 0x1803FFCE0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$CComPtr@UIShellTaskScheduler@@@ATL@@QEAA@XZ @ 0x180002468 (--1-$CComPtr@UIShellTaskScheduler@@@ATL@@QEAA@XZ.c)
+ *     __security_check_cookie @ 0x180103AE0 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180112960 (_guard_dispatch_icall_nop.c)
+ *     ?_QueryDelegate@CHomeGroupUserGroupedFolder@@AEAAJAEBU_GUID@@PEAPEAX@Z @ 0x180401B3C (-_QueryDelegate@CHomeGroupUserGroupedFolder@@AEAAJAEBU_GUID@@PEAPEAX@Z.c)
+ */
+
+__int64 __fastcall CHomeGroupUserGroupedFolder::GetStackData(
+        CHomeGroupUserGroupedFolder *this,
+        const struct _GUID *a2,
+        void **a3)
+{
+  int v5; // ebx
+  void *v7; // [rsp+20h] [rbp-28h] BYREF
+
+  *a3 = 0LL;
+  v7 = 0LL;
+  v5 = CHomeGroupUserGroupedFolder::_QueryDelegate(
+         (CHomeGroupUserGroupedFolder *)((char *)this - 24),
+         &GUID_711b2cfd_93d1_422b_bdf4_69be923f2449,
+         &v7);
+  if ( v5 >= 0 )
+    v5 = (*(__int64 (__fastcall **)(void *, const struct _GUID *, void **))(*(_QWORD *)v7 + 208LL))(v7, a2, a3);
+  ATL::CComPtr<IShellTaskScheduler>::~CComPtr<IShellTaskScheduler>((__int64 *)&v7);
+  return (unsigned int)v5;
+}

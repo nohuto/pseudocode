@@ -1,0 +1,64 @@
+/*
+ * XREFs of ?_BindSubscriptions@CTransportControlsManager@@AEAAJW4MediaPlaybackCapabilities@@@Z @ 0x18040FBE8
+ * Callers:
+ *     ?OnMessage@CTransportControlsManager@@QEAAXI_K_J@Z @ 0x18040D740 (-OnMessage@CTransportControlsManager@@QEAAXI_K_J@Z.c)
+ *     ?_QueryInitialState@CTransportControlsManager@@AEAAJ_N@Z @ 0x1804107E4 (-_QueryInitialState@CTransportControlsManager@@AEAAJ_N@Z.c)
+ * Callees:
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ @ 0x18002D668 (-_Free@-$NativeString@V-$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ.c)
+ *     WPP_SF_d @ 0x180172710 (WPP_SF_d.c)
+ *     ?SetEnabledNextButton@CTransportControlsElement@@QEAAJ_N@Z @ 0x180408810 (-SetEnabledNextButton@CTransportControlsElement@@QEAAJ_N@Z.c)
+ *     ?SetEnabledPreviousButton@CTransportControlsElement@@QEAAJ_N@Z @ 0x180408880 (-SetEnabledPreviousButton@CTransportControlsElement@@QEAAJ_N@Z.c)
+ *     ?_AdviseVisibility@CTransportControlsManager@@AEAAJPEBGW4MediaPlaybackCapabilities@@@Z @ 0x18040F324 (-_AdviseVisibility@CTransportControlsManager@@AEAAJPEBGW4MediaPlaybackCapabilities@@@Z.c)
+ *     ?_GetAppUserModelId@CTransportControlsManager@@AEAAJPEAPEAG@Z @ 0x18040FE04 (-_GetAppUserModelId@CTransportControlsManager@@AEAAJPEAPEAG@Z.c)
+ */
+
+__int64 __fastcall CTransportControlsManager::_BindSubscriptions(
+        CTransportControlsManager *this,
+        MediaPlaybackCapabilities mpc)
+{
+  char v2; // di
+  int Button; // ebx
+  MediaPlaybackCapabilities v5; // r8d
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short> > spszAppId; // [rsp+20h] [rbp-28h] BYREF
+
+  v2 = mpc;
+  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
+    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
+    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  {
+    WPP_SF_d(
+      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      0x22u,
+      WPP_18a639b0fb44337eae323b4f68039bb3_Traceguids,
+      (unsigned __int8)mpc);
+  }
+  Button = CTransportControlsElement::SetEnabledNextButton(this->_pTCElement, (v2 & 0x40) != 0);
+  if ( Button < 0 )
+    goto LABEL_14;
+  Button = CTransportControlsElement::SetEnabledPreviousButton(this->_pTCElement, v2 < 0);
+  if ( Button < 0 )
+    goto LABEL_14;
+  memset(&spszAppId, 0, sizeof(spszAppId));
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(&spszAppId);
+  spszAppId._cchStringData = -1LL;
+  spszAppId._cchStringDataCapacity = -1LL;
+  Button = CTransportControlsManager::_GetAppUserModelId(this, &spszAppId._pszStringData);
+  if ( Button >= 0 && spszAppId._pszStringData && *spszAppId._pszStringData )
+    Button = CTransportControlsManager::_AdviseVisibility(this, spszAppId._pszStringData, v5);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(&spszAppId);
+  if ( Button < 0 )
+  {
+LABEL_14:
+    if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
+      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
+      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    {
+      WPP_SF_d(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x23u,
+        WPP_18a639b0fb44337eae323b4f68039bb3_Traceguids,
+        (unsigned __int8)Button);
+    }
+  }
+  return (unsigned int)Button;
+}

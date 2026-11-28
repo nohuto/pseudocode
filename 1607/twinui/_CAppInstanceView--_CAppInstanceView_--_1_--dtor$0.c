@@ -1,0 +1,14 @@
+/*
+ * XREFs of _CAppInstanceView::_CAppInstanceView_::_1_::dtor$0 @ 0x18046186E
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+unsigned int __fastcall CAppInstanceView::_CAppInstanceView_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  return __1__RuntimeClass_U__RuntimeClassFlags__02_WRL_Microsoft__UIInspectable__VCWRLObjectWithSite__U__Implements_U__RuntimeClassFlags__01_WRL_Microsoft__U__ChainInterfaces_UIShellView__UIOleWindow__VNil_Details_WRL_Microsoft__V3456_V3456_V3456_V3456_V3456_V3456_V3456__23_UINavigatingView__UIFilterView__UIPickerView__UIWaitHandle__UIAppInstanceViewPriv__UIFileDialogResultHandler__VNil_Details_23_VNil_Details_23__23_U__Implements_U__RuntimeClassFlags__01_WRL_Microsoft__UIInputObject__UIServiceProvider__U__ChainInterfaces_UIHostedApplicationEventSink2__UIHostedApplicationEventSink__VNil_Details_WRL_Microsoft__V3456_V3456_V3456_V3456_V3456_V3456_V3456__23_UIHostedApplicationView__UIAppViewWithOwnedWindows__UICachedFileUpdateView__U__ChainInterfaces_UIFolderView2__UIFolderView__VNil_Details_WRL_Microsoft__V3456_V3456_V3456_V3456_V3456_V3456_V3456__23_VNil_Details_23_VNil_Details_23__23_VNil_Details_23_V8923_V8923_V8923_V8923__WRL_Microsoft__UEAA_XZ(
+           *(_QWORD *)(a2 + 96),
+           (volatile int *)a2);
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of WNetRestoreSingleConnectionW @ 0x1800983F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+DWORD __stdcall WNetRestoreSingleConnectionW(HWND hwndParent, LPCWSTR lpDevice, BOOL fUseUI)
+{
+  return 127;
+}

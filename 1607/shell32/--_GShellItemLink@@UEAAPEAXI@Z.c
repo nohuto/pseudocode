@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??_GShellItemLink@@UEAAPEAXI@Z @ 0x180163DB0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$CComPtr@UIShellTaskScheduler@@@ATL@@QEAA@XZ @ 0x180003100 (--1-$CComPtr@UIShellTaskScheduler@@@ATL@@QEAA@XZ.c)
+ *     ??3CZeroInitNew@@SAXPEAX@Z @ 0x180053B00 (--3CZeroInitNew@@SAXPEAX@Z.c)
+ */
+
+ShellItemLink *__fastcall ShellItemLink::`scalar deleting destructor'(ShellItemLink *this, char a2)
+{
+  ATL::CComPtr<IShellTaskScheduler>::~CComPtr<IShellTaskScheduler>((__int64 *)this + 26);
+  DirectUI::AccessibleButton::~AccessibleButton(this);
+  if ( (a2 & 1) != 0 )
+    CZeroInitNew::operator delete(this);
+  return this;
+}

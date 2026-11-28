@@ -1,0 +1,102 @@
+/*
+ * XREFs of sub_1800C2DC0 @ 0x1800C2DC0
+ * Callers:
+ *     sub_180026740 @ 0x180026740 (sub_180026740.c)
+ *     sub_1800C2D20 @ 0x1800C2D20 (sub_1800C2D20.c)
+ * Callees:
+ *     __security_check_cookie @ 0x180111690 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x18012D900 (_guard_dispatch_icall_nop.c)
+ *     sub_180415CC0 @ 0x180415CC0 (sub_180415CC0.c)
+ */
+
+__int64 __fastcall sub_1800C2DC0(IUnknown **a1)
+{
+  int v2; // esi
+  unsigned __int16 v4; // ax
+  DirectUI::Element *Descendent; // rax
+  DirectUI::Element *v6; // rdi
+  unsigned __int16 v7; // ax
+  DirectUI::Element *v8; // rdi
+  unsigned __int16 v9; // ax
+  DirectUI::Element *v10; // rax
+  DirectUI::Element *v11; // r14
+  LPVOID pv; // [rsp+20h] [rbp-30h] BYREF
+  LPVOID v13; // [rsp+28h] [rbp-28h] BYREF
+  __int64 v14; // [rsp+30h] [rbp-20h] BYREF
+  void *ppvOut; // [rsp+38h] [rbp-18h] BYREF
+
+  pv = 0LL;
+  v13 = 0LL;
+  if ( IUnknown_QueryService(a1[27], &guidService, &riid, &ppvOut) >= 0 )
+  {
+    if ( (*(int (__fastcall **)(void *, void *, __int64 *))(*(_QWORD *)ppvOut + 40LL))(ppvOut, &unk_1805FC678, &v14) >= 0 )
+    {
+      (*(void (__fastcall **)(__int64, LPVOID *))(*(_QWORD *)v14 + 24LL))(v14, &pv);
+      (*(void (__fastcall **)(__int64, LPVOID *))(*(_QWORD *)v14 + 32LL))(v14, &v13);
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 16LL))(v14);
+    }
+    (*(void (__fastcall **)(void *))(*(_QWORD *)ppvOut + 16LL))(ppvOut);
+  }
+  v2 = 0;
+  if ( (pv || v13) && (int)sub_180415CC0(a1) >= 0 )
+  {
+    v4 = StrToID(L"InfoPaneTitle");
+    Descendent = DirectUI::Element::FindDescendent((DirectUI::Element *)a1, v4);
+    v6 = Descendent;
+    if ( Descendent )
+    {
+      if ( pv )
+      {
+        DirectUI::Element::SetContentString(Descendent, (const unsigned __int16 *)pv);
+        DirectUI::Element::SetAccessible(v6, 1);
+        DirectUI::Element::SetAccRole(v6, 41);
+        DirectUI::Element::RemoveLocalValue(
+          v6,
+          (const struct DirectUI::PropertyInfo *(*)(void))DirectUI::Element::HeightProp);
+        v2 = 1;
+      }
+      else
+      {
+        DirectUI::Element::SetHeight(Descendent, 0);
+      }
+    }
+    v7 = StrToID(L"InfoPaneDescription");
+    v8 = DirectUI::Element::FindDescendent((DirectUI::Element *)a1, v7);
+    v9 = StrToID(L"InfoPaneDescriptionContainer");
+    v10 = DirectUI::Element::FindDescendent((DirectUI::Element *)a1, v9);
+    v11 = v10;
+    if ( v8 )
+    {
+      if ( v13 )
+      {
+        DirectUI::Element::SetContentString(v8, (const unsigned __int16 *)v13);
+        DirectUI::Element::SetAccessible(v8, 1);
+        DirectUI::Element::SetAccRole(v8, 41);
+        DirectUI::Element::RemoveLocalValue(
+          v11,
+          (const struct DirectUI::PropertyInfo *(*)(void))DirectUI::Element::HeightProp);
+        DirectUI::CCBase::SetNotifyHandler(
+          v8,
+          (int (*)(unsigned int, unsigned __int64, __int64, __int64 *, void *))sub_180415D90,
+          a1);
+LABEL_19:
+        DirectUI::Element::RemoveLocalValue(
+          (DirectUI::Element *)a1,
+          (const struct DirectUI::PropertyInfo *(*)(void))DirectUI::Element::HeightProp);
+        DirectUI::Element::RemoveLocalValue(
+          (DirectUI::Element *)a1,
+          (const struct DirectUI::PropertyInfo *(*)(void))DirectUI::Element::LayoutPosProp);
+        goto LABEL_8;
+      }
+      DirectUI::Element::SetHeight(v10, 0);
+    }
+    if ( v2 )
+      goto LABEL_19;
+  }
+  DirectUI::Element::SetHeight((DirectUI::Element *)a1, 0);
+  DirectUI::Element::SetLayoutPos((DirectUI::Element *)a1, -3);
+LABEL_8:
+  CoTaskMemFree(pv);
+  CoTaskMemFree(v13);
+  return 0LL;
+}

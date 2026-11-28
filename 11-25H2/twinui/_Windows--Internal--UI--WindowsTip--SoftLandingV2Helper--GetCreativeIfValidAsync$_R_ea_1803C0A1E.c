@@ -1,0 +1,15 @@
+/*
+ * XREFs of _Windows::Internal::UI::WindowsTip::SoftLandingV2Helper::GetCreativeIfValidAsync$_ResumeCoro$1_::_1_::dtor$6 @ 0x1803C0A1E
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$com_array@UIrisCreative@Iris@Services@WindowsUdk@winrt@@@winrt@@QEAA@XZ @ 0x18031FD90 (--1-$com_array@UIrisCreative@Iris@Services@WindowsUdk@winrt@@@winrt@@QEAA@XZ.c)
+ */
+
+void __fastcall Windows::Internal::UI::WindowsTip::SoftLandingV2Helper::GetCreativeIfValidAsync__ResumeCoro_1_::_1_::dtor_6(
+        __int64 a1,
+        __int64 a2)
+{
+  *(_QWORD *)(a2 + 152) = *(_QWORD *)(a2 + 336) + 136LL;
+  winrt::com_array<winrt::WindowsUdk::Services::Iris::IrisCreative>::~com_array<winrt::WindowsUdk::Services::Iris::IrisCreative>(*(_QWORD *)(a2 + 152));
+}

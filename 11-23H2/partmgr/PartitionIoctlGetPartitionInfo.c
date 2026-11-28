@@ -1,11 +1,11 @@
 /*
- * XREFs of PartitionIoctlGetPartitionInfo @ 0x1C0025070
+ * XREFs of PartitionIoctlGetPartitionInfo @ 0x1C0026594
  * Callers:
- *     ?PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C00027E0 (-PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0002810 (-PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
- *     PartitionLength @ 0x1C0002B2C (PartitionLength.c)
- *     PmGetDriveLayoutEx @ 0x1C0002B60 (PmGetDriveLayoutEx.c)
- *     PmInvalidatePartitionTableCache @ 0x1C0005B8C (PmInvalidatePartitionTableCache.c)
+ *     PartitionLength @ 0x1C0002B5C (PartitionLength.c)
+ *     PmGetDriveLayoutEx @ 0x1C0002B90 (PmGetDriveLayoutEx.c)
+ *     PmInvalidatePartitionTableCache @ 0x1C0005BDC (PmInvalidatePartitionTableCache.c)
  */
 
 __int64 __fastcall PartitionIoctlGetPartitionInfo(__int64 a1, _QWORD *a2)

@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?AddRef@CMenuDeskBar@@WJI@EAAKXZ @ 0x18011F740
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CMenuDeskBar::AddRef(__int64 a1)
+{
+  return ATL::CComObject<CTaskbandPin>::AddRef(a1 - 152);
+}

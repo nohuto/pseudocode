@@ -1,0 +1,12 @@
+/*
+ * XREFs of __imp_load_OfflineFilesQueryStatus @ 0x18010C026
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 load_OfflineFilesQueryStatus()
+{
+  return _tailMerge_CSCAPI_dll();
+}

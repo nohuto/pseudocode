@@ -1,0 +1,97 @@
+/*
+ * XREFs of ?_GetInterfaceGuid@CSimPinEventListener@DataModel@SystemSettings@@AEAAJPEAUIMbnPin@@PEAU_GUID@@@Z @ 0x1800B7070
+ * Callers:
+ *     ?_CreateEventDataAndNotify@CSimPinEventListener@DataModel@SystemSettings@@AEAAJPEAUIMbnPin@@PEAUMBN_PIN_INFO@@W4MbnSimPinEventType@23@JK@Z @ 0x1800B6CE0 (-_CreateEventDataAndNotify@CSimPinEventListener@DataModel@SystemSettings@@AEAAJPEAUIMbnPin@@PEAU.c)
+ * Callees:
+ *     ??1?$AutoTlsPtr@UTracingContext@TracingInternal@@@TracingInternal@@QEAA@XZ @ 0x18000FD4C (--1-$AutoTlsPtr@UTracingContext@TracingInternal@@@TracingInternal@@QEAA@XZ.c)
+ *     _guard_dispatch_icall_nop @ 0x18003FAF0 (_guard_dispatch_icall_nop.c)
+ *     WPP_SF_sq @ 0x18005D5E0 (WPP_SF_sq.c)
+ *     WPP_SF_sqd @ 0x18005D650 (WPP_SF_sqd.c)
+ *     ?_GetInterfaceGuid@CSimPinEventListener@DataModel@SystemSettings@@AEAAJPEAUIMbnPinManager@@PEAU_GUID@@@Z @ 0x1800B724C (-_GetInterfaceGuid@CSimPinEventListener@DataModel@SystemSettings@@AEAAJPEAUIMbnPinManager@@PEAU_.c)
+ */
+
+// Hidden C++ exception states: #wind=3
+__int64 __fastcall SystemSettings::DataModel::CSimPinEventListener::_GetInterfaceGuid(
+        SystemSettings::DataModel::CSimPinEventListener *this,
+        struct IMbnPin *a2,
+        struct _GUID *a3)
+{
+  int *Value; // rbx
+  unsigned int v7; // ecx
+  int InterfaceGuid; // edi
+  unsigned int v9; // edx
+  __int64 v10; // rsi
+  int v12; // [rsp+28h] [rbp-50h]
+  DWORD v13; // [rsp+88h] [rbp+10h] BYREF
+  struct IMbnPinManager *v14; // [rsp+90h] [rbp+18h] BYREF
+  int TlsValue; // [rsp+98h] [rbp+20h] BYREF
+
+  Value = (int *)TlsGetValue(__g_tracingTlsSlot);
+  v13 = -1;
+  if ( !Value )
+  {
+    Value = &TlsValue;
+    TlsValue = 0;
+    v13 = __g_tracingTlsSlot;
+    TlsSetValue(__g_tracingTlsSlot, &TlsValue);
+  }
+  if ( Value )
+    ++*Value;
+  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && *((char *)WPP_GLOBAL_Control + 28) < 0 )
+  {
+    v7 = 5 * *Value;
+    if ( v7 > 0x1E1 )
+      WPP_SF_sq(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x22u,
+        &WPP_9e6ebb52b72e3862977b77e1bda55da4_Traceguids,
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                ",
+        this);
+    else
+      WPP_SF_sq(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x22u,
+        &WPP_9e6ebb52b72e3862977b77e1bda55da4_Traceguids,
+        &asc_180391DD0[479LL - v7],
+        this);
+  }
+  *a3 = GUID_NULL;
+  InterfaceGuid = -2147024809;
+  if ( a2 )
+  {
+    v14 = 0LL;
+    InterfaceGuid = ((__int64 (__fastcall *)(struct IMbnPin *, struct IMbnPinManager **))a2->lpVtbl->GetPinManager)(
+                      a2,
+                      &v14);
+    if ( InterfaceGuid >= 0 )
+      InterfaceGuid = SystemSettings::DataModel::CSimPinEventListener::_GetInterfaceGuid(this, v14, a3);
+    if ( v14 )
+      ((void (__fastcall *)(struct IMbnPinManager *))v14->lpVtbl->Release)(v14);
+  }
+  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && *((char *)WPP_GLOBAL_Control + 28) < 0 )
+  {
+    v9 = 5 * *Value;
+    if ( v9 > 0x1E1 )
+      v10 = 0LL;
+    else
+      v10 = 479LL - v9;
+    v12 = InterfaceGuid;
+    WPP_SF_sqd(
+      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      0x23u,
+      &WPP_9e6ebb52b72e3862977b77e1bda55da4_Traceguids,
+      &asc_180391DD0[v10],
+      this,
+      v12,
+      -2LL,
+      Value);
+  }
+  if ( Value )
+    --*Value;
+  TracingInternal::AutoTlsPtr<TracingInternal::TracingContext>::~AutoTlsPtr<TracingInternal::TracingContext>(&v13);
+  return (unsigned int)InterfaceGuid;
+}

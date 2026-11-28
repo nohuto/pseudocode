@@ -1,0 +1,49 @@
+/*
+ * XREFs of ?ResetPayload@CJsonSerializerHelper@@QEAAJXZ @ 0x180290758
+ * Callers:
+ *     ?PopulateMenu@CInputDialExperienceManager@@UEAAJAEBV?$vector@UInputDialMenuItem@@V?$allocator@UInputDialMenuItem@@@std@@@std@@@Z @ 0x180274B50 (-PopulateMenu@CInputDialExperienceManager@@UEAAJAEBV-$vector@UInputDialMenuItem@@V-$allocator@UI.c)
+ *     ?TrySendAndResetJsonPayload@CInputDialExperienceManager@@AEAAJXZ @ 0x180277BF4 (-TrySendAndResetJsonPayload@CInputDialExperienceManager@@AEAAJXZ.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ @ 0x18000B7D0 (-InternalRelease@-$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800205A0 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x1800BAF90 (_guard_xfg_dispatch_icall_nop.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall CJsonSerializerHelper::ResetPayload(CJsonSerializerHelper *this)
+{
+  int v2; // eax
+  unsigned int v3; // ebx
+  __int64 v4; // rdx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  __int64 v7; // [rsp+30h] [rbp+8h] BYREF
+
+  v7 = 0LL;
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v7);
+  v2 = (***(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))this)(
+         *(_QWORD *)this,
+         &GUID_d44662bc_dce3_59a8_9272_4b210f33908b,
+         &v7);
+  v3 = v2;
+  if ( v2 < 0 )
+  {
+    v4 = 38LL;
+LABEL_5:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)v4,
+      (int)"shell\\twinui\\inputdial\\experiencemanager\\jsonserializerhelper.cpp",
+      (const char *)(unsigned int)v2);
+    goto LABEL_6;
+  }
+  v2 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v7 + 120LL))(v7);
+  v3 = v2;
+  if ( v2 < 0 )
+  {
+    v4 = 39LL;
+    goto LABEL_5;
+  }
+LABEL_6:
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v7);
+  return v3;
+}

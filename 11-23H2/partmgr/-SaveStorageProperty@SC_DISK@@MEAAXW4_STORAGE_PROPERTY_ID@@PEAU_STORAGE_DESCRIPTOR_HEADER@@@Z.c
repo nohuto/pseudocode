@@ -1,9 +1,9 @@
 /*
- * XREFs of ?SaveStorageProperty@SC_DISK@@MEAAXW4_STORAGE_PROPERTY_ID@@PEAU_STORAGE_DESCRIPTOR_HEADER@@@Z @ 0x1C000A810
+ * XREFs of ?SaveStorageProperty@SC_DISK@@MEAAXW4_STORAGE_PROPERTY_ID@@PEAU_STORAGE_DESCRIPTOR_HEADER@@@Z @ 0x1C000A880
  * Callers:
  *     <none>
  * Callees:
- *     ?SaveStorageProperty@SC_DEVICE@@MEAAXW4_STORAGE_PROPERTY_ID@@PEAU_STORAGE_DESCRIPTOR_HEADER@@@Z @ 0x1C00118B0 (-SaveStorageProperty@SC_DEVICE@@MEAAXW4_STORAGE_PROPERTY_ID@@PEAU_STORAGE_DESCRIPTOR_HEADER@@@Z.c)
+ *     ?SaveStorageProperty@SC_DEVICE@@MEAAXW4_STORAGE_PROPERTY_ID@@PEAU_STORAGE_DESCRIPTOR_HEADER@@@Z @ 0x1C0012440 (-SaveStorageProperty@SC_DEVICE@@MEAAXW4_STORAGE_PROPERTY_ID@@PEAU_STORAGE_DESCRIPTOR_HEADER@@@Z.c)
  */
 
 void __fastcall SC_DISK::SaveStorageProperty(
@@ -18,16 +18,16 @@ void __fastcall SC_DISK::SaveStorageProperty(
   {
     switch ( a2 )
     {
-      case '9':
+      case StorageAdapterSerialNumberProperty:
         v4 = 320LL;
         break;
-      case ':':
+      case StorageDeviceLocationProperty:
         v4 = 344LL;
         break;
-      case '<':
+      case StorageDeviceZonedDeviceProperty:
         v4 = 384LL;
         break;
-      case 'A':
+      case StorageFruIdProperty:
         return;
       default:
         goto LABEL_23;

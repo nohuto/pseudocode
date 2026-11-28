@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?_ResetPreviewPane@CPreviewMetadataInner@@AEAAXXZ @ 0x1800ECD80
+ * Callers:
+ *     ?_ClearPreviewPane@CPreviewMetadataInner@@IEAAJXZ @ 0x1800ECD58 (-_ClearPreviewPane@CPreviewMetadataInner@@IEAAJXZ.c)
+ * Callees:
+ *     ??$SafeRelease@UIShellItemArray@@@@YAXPEAPEAUIShellItemArray@@@Z @ 0x1800D6C54 (--$SafeRelease@UIShellItemArray@@@@YAXPEAPEAUIShellItemArray@@@Z.c)
+ *     ?_HideSaveCancelButtons@CPreviewMetadataInner@@AEAAXXZ @ 0x1800ECDD4 (-_HideSaveCancelButtons@CPreviewMetadataInner@@AEAAXXZ.c)
+ *     ?_StopTimedClearPane@CPreviewMetadataInner@@AEAAXXZ @ 0x1800ECE18 (-_StopTimedClearPane@CPreviewMetadataInner@@AEAAXXZ.c)
+ */
+
+void __fastcall CPreviewMetadataInner::_ResetPreviewPane(CPreviewMetadataInner *this)
+{
+  SafeRelease<IShellItemArray>((__int64 *)this + 30);
+  *((_QWORD *)this + 31) = 0LL;
+  *((_QWORD *)this + 32) = 0LL;
+  CPreviewMetadataInner::_StopTimedClearPane(this);
+  CPreviewMetadataInner::_HideSaveCancelButtons(this);
+  DirectUI::Element::DestroyAll(this, 1);
+}

@@ -1,0 +1,20 @@
+/*
+ * XREFs of ??1Completer@?$static_lazy@VCoCreateInstanceAsSystemLogging@@@details@wil@@QEAA@XZ @ 0x18043C504
+ * Callers:
+ *     ?get@?$static_lazy@VCoCreateInstanceAsSystemLogging@@@details@wil@@QEAAPEAVCoCreateInstanceAsSystemLogging@@P6AXXZ@Z @ 0x18043D20C (-get@-$static_lazy@VCoCreateInstanceAsSystemLogging@@@details@wil@@QEAAPEAVCoCreateInstanceAsSys.c)
+ * Callees:
+ *     ?Register@TraceLoggingProvider@wil@@IEAAXQEBU_tlgProvider_t@@P6AXPEBU_GUID@@KE_K2PEAU_EVENT_FILTER_DESCRIPTOR@@PEAX@Z@Z @ 0x18006BFC4 (-Register@TraceLoggingProvider@wil@@IEAAXQEBU_tlgProvider_t@@P6AXPEBU_GUID@@KE_K2PEAU_EVENT_FILT.c)
+ */
+
+BOOL __fastcall wil::details::static_lazy<CoCreateInstanceAsSystemLogging>::Completer::~Completer(
+        _DWORD *a1,
+        __int64 a2,
+        void (*a3)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *))
+{
+  if ( !a1[2] )
+    wil::TraceLoggingProvider::Register(
+      (wil::TraceLoggingProvider *)(*(_QWORD *)a1 + 8LL),
+      *(const struct _tlgProvider_t *const *)(*(_QWORD *)a1 + 32LL),
+      a3);
+  return InitOnceComplete_0(*(LPINIT_ONCE *)a1, a1[2], (LPVOID)(*(_QWORD *)a1 + 8LL));
+}

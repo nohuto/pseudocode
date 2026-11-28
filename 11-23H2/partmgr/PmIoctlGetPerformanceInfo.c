@@ -1,10 +1,10 @@
 /*
- * XREFs of PmIoctlGetPerformanceInfo @ 0x1C001D4F8
+ * XREFs of PmIoctlGetPerformanceInfo @ 0x1C001E978
  * Callers:
- *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C00038D0 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0003900 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
- *     PmPerfCounterQuery @ 0x1C001D5B0 (PmPerfCounterQuery.c)
- *     PmWmiCounterEnable @ 0x1C00223F0 (PmWmiCounterEnable.c)
+ *     PmPerfCounterQuery @ 0x1C001EA30 (PmPerfCounterQuery.c)
+ *     PmWmiCounterEnable @ 0x1C00238A0 (PmWmiCounterEnable.c)
  */
 
 __int64 __fastcall PmIoctlGetPerformanceInfo(__int64 a1, _QWORD *a2)

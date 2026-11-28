@@ -1,0 +1,14 @@
+/*
+ * XREFs of _SystemSettings::DataModel::CNetworkSelectionSetting::_BuildNetworkList_::_1_::dtor$4 @ 0x1800A2AA8
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall SystemSettings::DataModel::CNetworkSelectionSetting::_BuildNetworkList_::_1_::dtor_4(
+        __int64 a1,
+        __int64 a2)
+{
+  CTSmartPtr<SystemSettings::DataModel::VISIBLE_MBN_PROVIDER,CTContainer_PolicyNewMem>::~CTSmartPtr<SystemSettings::DataModel::VISIBLE_MBN_PROVIDER,CTContainer_PolicyNewMem>((void **)(a2 + 48));
+}

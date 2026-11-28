@@ -1,0 +1,51 @@
+/*
+ * XREFs of ?Invoke@CBackgroundFolderPicker@Personalization@SystemSettings@@UEAAJPEAUHWND__@@@Z @ 0x18010EB00
+ * Callers:
+ *     <none>
+ * Callees:
+ *     StartOperationAndThen_Windows::Storage::StorageFolder____lambda_2bf0f85cf2123ff867a1a1b8e416cad3___ @ 0x18010F6D0 (StartOperationAndThen_Windows--Storage--StorageFolder____lambda_2bf0f85cf2123ff867a1a1b8e416cad3.c)
+ *     ?CreateFolderPicker@Personalization@SystemSettings@@YAPEAUIFolderPicker@Pickers@Storage@Windows@@QEBG0QEBQEBGI@Z @ 0x1801355E0 (-CreateFolderPicker@Personalization@SystemSettings@@YAPEAUIFolderPicker@Pickers@Storage@Windows@.c)
+ *     _guard_dispatch_icall_nop @ 0x18023BA10 (_guard_dispatch_icall_nop.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall SystemSettings::Personalization::CBackgroundFolderPicker::Invoke(
+        SystemSettings::Personalization::CBackgroundFolderPicker *this,
+        HWND a2)
+{
+  struct Windows::Storage::Pickers::IFolderPicker *FolderPicker; // rax
+  struct Windows::Storage::Pickers::IFolderPicker *v4; // rbx
+  __int64 v5; // rcx
+  __int64 v7; // [rsp+50h] [rbp+18h] BYREF
+  SystemSettings::Personalization::CBackgroundFolderPicker *v8; // [rsp+58h] [rbp+20h] BYREF
+
+  FolderPicker = SystemSettings::Personalization::CreateFolderPicker(
+                   (SystemSettings::Personalization *)L"SystemSettings_Personalize_BackgroundSlideshowPicker_ChooseFolder",
+                   L"BackgroundSlideshow",
+                   &off_18028BDE0,
+                   (const unsigned __int16 *const *const)0x13,
+                   0xFFFFFFFE);
+  v4 = FolderPicker;
+  if ( FolderPicker )
+    (*(void (__fastcall **)(struct Windows::Storage::Pickers::IFolderPicker *))(*(_QWORD *)FolderPicker + 8LL))(FolderPicker);
+  if ( v4 )
+  {
+    v7 = 0LL;
+    if ( (*(int (__fastcall **)(struct Windows::Storage::Pickers::IFolderPicker *, __int64 *))(*(_QWORD *)v4 + 120LL))(
+           v4,
+           &v7) >= 0 )
+    {
+      v8 = this;
+      StartOperationAndThen_Windows::Storage::StorageFolder____lambda_2bf0f85cf2123ff867a1a1b8e416cad3___(v7, &v8);
+    }
+    v5 = v7;
+    if ( v7 )
+    {
+      v7 = 0LL;
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
+    }
+  }
+  if ( v4 )
+    (*(void (__fastcall **)(struct Windows::Storage::Pickers::IFolderPicker *))(*(_QWORD *)v4 + 16LL))(v4);
+  return 0LL;
+}

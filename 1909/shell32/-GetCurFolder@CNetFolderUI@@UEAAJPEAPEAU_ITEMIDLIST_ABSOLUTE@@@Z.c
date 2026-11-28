@@ -1,0 +1,50 @@
+/*
+ * XREFs of ?GetCurFolder@CNetFolderUI@@UEAAJPEAPEAU_ITEMIDLIST_ABSOLUTE@@@Z @ 0x180434880
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ @ 0x18000D190 (-InternalRelease@-$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800390E0 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     __security_check_cookie @ 0x180105D80 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1801183B0 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CNetFolderUI::GetCurFolder(CNetFolderUI *this, struct _ITEMIDLIST_ABSOLUTE **a2)
+{
+  int v4; // eax
+  unsigned int v5; // ebx
+  __int64 v6; // rdx
+  __int64 v8; // [rsp+20h] [rbp-18h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+
+  v8 = 0LL;
+  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v8);
+  v4 = (***((__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))this + 3))(
+         *((_QWORD *)this + 3),
+         &GUID_1ac3d9f0_175c_11d1_95be_00609797ea4f,
+         &v8);
+  v5 = v4;
+  if ( v4 >= 0 )
+  {
+    v4 = (*(__int64 (__fastcall **)(__int64, struct _ITEMIDLIST_ABSOLUTE **))(*(_QWORD *)v8 + 40LL))(v8, a2);
+    v5 = v4;
+    if ( v4 >= 0 )
+    {
+      v5 = 0;
+      goto LABEL_7;
+    }
+    v6 = 154LL;
+  }
+  else
+  {
+    v6 = 153LL;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    (void *)v6,
+    (__int64)"shell\\shell32\\netfldrp_ui.h",
+    (const char *)(unsigned int)v4);
+LABEL_7:
+  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v8);
+  return v5;
+}

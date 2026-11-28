@@ -1,0 +1,96 @@
+/*
+ * XREFs of ??$handle_value@W4value_t@detail@nlohmann@@@?$json_sax_dom_callback_parser@V?$basic_json@Vmap@std@@Vvector@2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@_N_J_KNVallocator@2@Uadl_serializer@nlohmann@@V?$vector@EV?$allocator@E@std@@@2@@nlohmann@@@detail@nlohmann@@AEAA?AU?$pair@_NPEAV?$basic_json@Vmap@std@@Vvector@2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@_N_J_KNVallocator@2@Uadl_serializer@nlohmann@@V?$vector@EV?$allocator@E@std@@@2@@nlohmann@@@std@@$$QEAW4value_t@12@_N@Z @ 0x18013674C
+ * Callers:
+ *     ?start_array@?$json_sax_dom_callback_parser@V?$basic_json@Vmap@std@@Vvector@2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@_N_J_KNVallocator@2@Uadl_serializer@nlohmann@@V?$vector@EV?$allocator@E@std@@@2@@nlohmann@@@detail@nlohmann@@QEAA_N_K@Z @ 0x18013656C (-start_array@-$json_sax_dom_callback_parser@V-$basic_json@Vmap@std@@Vvector@2@V-$basic_string@DU.c)
+ *     ?start_object@?$json_sax_dom_callback_parser@V?$basic_json@Vmap@std@@Vvector@2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@_N_J_KNVallocator@2@Uadl_serializer@nlohmann@@V?$vector@EV?$allocator@E@std@@@2@@nlohmann@@@detail@nlohmann@@QEAA_N_K@Z @ 0x180136634 (-start_object@-$json_sax_dom_callback_parser@V-$basic_json@Vmap@std@@Vvector@2@V-$basic_string@D.c)
+ * Callees:
+ *     ??0?$basic_json@Vmap@std@@Vvector@2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@_N_J_KNVallocator@2@Uadl_serializer@nlohmann@@V?$vector@EV?$allocator@E@std@@@2@@nlohmann@@QEAA@W4value_t@detail@1@@Z @ 0x18012F6FC (--0-$basic_json@Vmap@std@@Vvector@2@V-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@2@_.c)
+ *     ??4?$basic_json@Vmap@std@@Vvector@2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@_N_J_KNVallocator@2@Uadl_serializer@nlohmann@@V?$vector@EV?$allocator@E@std@@@2@@nlohmann@@QEAAAEAV01@V01@@Z @ 0x180130150 (--4-$basic_json@Vmap@std@@Vvector@2@V-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@2@_.c)
+ *     ?destroy@json_value@?$basic_json@Vmap@std@@Vvector@2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@_N_J_KNVallocator@2@Uadl_serializer@nlohmann@@V?$vector@EV?$allocator@E@std@@@2@@nlohmann@@QEAAXW4value_t@detail@3@@Z @ 0x18013018C (-destroy@json_value@-$basic_json@Vmap@std@@Vvector@2@V-$basic_string@DU-$char_traits@D@std@@V-$a.c)
+ *     ?back@?$vector@_NV?$allocator@_N@std@@@std@@QEAA?AV?$_Vb_reference@U?$_Wrap_alloc@V?$allocator@I@std@@@std@@@2@XZ @ 0x180137080 (-back@-$vector@_NV-$allocator@_N@std@@@std@@QEAA-AV-$_Vb_reference@U-$_Wrap_alloc@V-$allocator@I.c)
+ *     ?pop_back@?$vector@_NV?$allocator@_N@std@@@std@@QEAAXXZ @ 0x180137AE4 (-pop_back@-$vector@_NV-$allocator@_N@std@@@std@@QEAAXXZ.c)
+ *     ?push_back@?$vector@V?$basic_json@Vmap@std@@Vvector@2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@_N_J_KNVallocator@2@Uadl_serializer@nlohmann@@V?$vector@EV?$allocator@E@std@@@2@@nlohmann@@V?$allocator@V?$basic_json@Vmap@std@@Vvector@2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@_N_J_KNVallocator@2@Uadl_serializer@nlohmann@@V?$vector@EV?$allocator@E@std@@@2@@nlohmann@@@std@@@std@@QEAAX$$QEAV?$basic_json@Vmap@std@@Vvector@2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@_N_J_KNVallocator@2@Uadl_serializer@nlohmann@@V?$vector@EV?$allocator@E@std@@@2@@nlohmann@@@Z @ 0x180146200 (-push_back@-$vector@V-$basic_json@Vmap@std@@Vvector@2@V-$basic_string@DU-$char_traits@D@std@@V-$.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall nlohmann::detail::json_sax_dom_callback_parser<nlohmann::basic_json<std::map,std::vector,std::string,bool,__int64,unsigned __int64,double,std::allocator,nlohmann::adl_serializer,std::vector<unsigned char>>>::handle_value<enum nlohmann::detail::value_t>(
+        __int64 a1,
+        __int64 a2,
+        _BYTE *a3)
+{
+  __int64 v6; // rax
+  __int64 v7; // rdx
+  __int64 v8; // rcx
+  char *v9; // rax
+  __int64 v10; // rcx
+  __int64 v11; // rax
+  int v12; // edi
+  int v13; // ebx
+  unsigned __int8 v15[8]; // [rsp+20h] [rbp-20h] BYREF
+  void *v16; // [rsp+28h] [rbp-18h] BYREF
+  char v17[8]; // [rsp+30h] [rbp-10h] BYREF
+  void *v18; // [rsp+38h] [rbp-8h]
+
+  v6 = std::vector<bool>::back(a1 + 32, v17);
+  if ( ((1 << *(_QWORD *)(v6 + 8)) & **(_DWORD **)v6) != 0 )
+  {
+    LOBYTE(v7) = *a3;
+    nlohmann::basic_json<std::map,std::vector,std::string,bool,__int64,unsigned __int64,double,std::allocator,nlohmann::adl_serializer,std::vector<unsigned char>>::basic_json<std::map,std::vector,std::string,bool,__int64,unsigned __int64,double,std::allocator,nlohmann::adl_serializer,std::vector<unsigned char>>(
+      v15,
+      v7);
+    v8 = *(_QWORD *)(a1 + 16);
+    if ( *(_QWORD *)(a1 + 8) == v8 )
+    {
+      v17[0] = v15[0];
+      v18 = v16;
+      v15[0] = 0;
+      v16 = 0LL;
+      nlohmann::basic_json<std::map,std::vector,std::string,bool,__int64,unsigned __int64,double,std::allocator,nlohmann::adl_serializer,std::vector<unsigned char>>::operator=(
+        *(char **)a1,
+        v17);
+      v9 = *(char **)a1;
+LABEL_11:
+      *(_BYTE *)a2 = 1;
+      *(_QWORD *)(a2 + 8) = v9;
+      goto LABEL_12;
+    }
+    v10 = *(_QWORD *)(v8 - 8);
+    if ( v10 )
+    {
+      if ( *(_BYTE *)v10 == 2 )
+      {
+        std::vector<nlohmann::basic_json<std::map,std::vector,std::string,bool,__int64,unsigned __int64,double,std::allocator,nlohmann::adl_serializer,std::vector<unsigned char>>>::push_back(
+          *(_QWORD *)(v10 + 8),
+          v15);
+        v9 = (char *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 16) - 8LL) + 8LL) + 8LL) - 16LL);
+        goto LABEL_11;
+      }
+      v11 = std::vector<bool>::back(a1 + 64, v17);
+      v12 = 1 << *(_QWORD *)(v11 + 8);
+      v13 = **(_DWORD **)v11;
+      std::vector<bool>::pop_back(a1 + 64);
+      if ( (v13 & v12) != 0 )
+      {
+        v17[0] = v15[0];
+        v18 = v16;
+        v15[0] = 0;
+        v16 = 0LL;
+        nlohmann::basic_json<std::map,std::vector,std::string,bool,__int64,unsigned __int64,double,std::allocator,nlohmann::adl_serializer,std::vector<unsigned char>>::operator=(
+          *(char **)(a1 + 96),
+          v17);
+        v9 = *(char **)(a1 + 96);
+        goto LABEL_11;
+      }
+    }
+    *(_BYTE *)a2 = 0;
+    *(_QWORD *)(a2 + 8) = 0LL;
+LABEL_12:
+    nlohmann::basic_json<std::map,std::vector,std::string,bool,__int64,unsigned __int64,double,std::allocator,nlohmann::adl_serializer,std::vector<unsigned char>>::json_value::destroy(
+      &v16,
+      v15[0]);
+    return a2;
+  }
+  *(_BYTE *)a2 = 0;
+  *(_QWORD *)(a2 + 8) = 0LL;
+  return a2;
+}

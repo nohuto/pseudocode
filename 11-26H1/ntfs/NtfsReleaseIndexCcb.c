@@ -1,0 +1,37 @@
+/*
+ * XREFs of NtfsReleaseIndexCcb @ 0x1402333E0
+ * Callers:
+ *     NtfsQueryViewIndex @ 0x14019EAEC (NtfsQueryViewIndex.c)
+ *     NtfsQueryDirectory @ 0x14019FCB0 (NtfsQueryDirectory.c)
+ *     NtfsQueryFileLayout @ 0x14027E3A0 (NtfsQueryFileLayout.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall NtfsReleaseIndexCcb(__int64 a1, __int64 a2)
+{
+  __int64 v2; // rdi
+  __int64 v4; // rsi
+  _QWORD *v5; // rbx
+  _QWORD *v6; // rcx
+  __int64 v8; // rax
+
+  v2 = a1 + 160;
+  v4 = a1 + 120;
+  FsRtlAcquireHeaderMutex(a1 + 120, a1 + 160);
+  v5 = (_QWORD *)(a2 + 192);
+  v6 = (_QWORD *)*v5;
+  if ( (_QWORD *)*v5 == v5 )
+  {
+    *v5 = 0LL;
+  }
+  else
+  {
+    if ( (_QWORD *)v6[1] != v5 || (v8 = *v6, *(_QWORD **)(*v6 + 8LL) != v6) )
+      __fastfail(3u);
+    *v5 = v8;
+    *(_QWORD *)(v8 + 8) = v5;
+    KeSetEvent((PRKEVENT)(v6 + 2), 0, 0);
+  }
+  return FsRtlReleaseHeaderMutex(v4, v2);
+}

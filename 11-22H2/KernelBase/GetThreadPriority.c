@@ -1,0 +1,35 @@
+/*
+ * XREFs of GetThreadPriority @ 0x18006B910
+ * Callers:
+ *     <none>
+ * Callees:
+ *     sub_18002BF60 @ 0x18002BF60 (sub_18002BF60.c)
+ */
+
+int __stdcall GetThreadPriority(HANDLE hThread)
+{
+  int InformationThread; // eax
+  int result; // eax
+  _BYTE ThreadInformation[44]; // [rsp+30h] [rbp-38h] BYREF
+  int v4; // [rsp+5Ch] [rbp-Ch]
+
+  InformationThread = NtQueryInformationThread(hThread, ThreadBasicInformation, ThreadInformation, 0x30u, 0LL);
+  if ( InformationThread < 0 )
+  {
+    sub_18002BF60(InformationThread);
+    return 0x7FFFFFFF;
+  }
+  else
+  {
+    result = v4;
+    if ( v4 == 16 )
+    {
+      return 15;
+    }
+    else if ( v4 == -16 )
+    {
+      return -15;
+    }
+  }
+  return result;
+}

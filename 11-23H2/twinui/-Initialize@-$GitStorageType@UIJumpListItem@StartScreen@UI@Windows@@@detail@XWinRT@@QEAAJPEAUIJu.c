@@ -1,0 +1,73 @@
+/*
+ * XREFs of ?Initialize@?$GitStorageType@UIJumpListItem@StartScreen@UI@Windows@@@detail@XWinRT@@QEAAJPEAUIJumpListItem@StartScreen@UI@Windows@@@Z @ 0x18000DD04
+ * Callers:
+ *     ?InsertAtInternal@?$Vector@PEAVJumpListItem@StartScreen@UI@Windows@@U?$DefaultEqualityPredicate@PEAVJumpListItem@StartScreen@UI@Windows@@@Internal@Collections@Foundation@4@U?$DefaultLifetimeTraits@PEAVJumpListItem@StartScreen@UI@Windows@@@6784@U?$VectorOptions@PEAVJumpListItem@StartScreen@UI@Windows@@$0A@$00$0A@@6784@@Internal@Collections@Foundation@Windows@@AEAAJIPEAUIJumpListItem@StartScreen@UI@5@_N@Z @ 0x18000DAE4 (-InsertAtInternal@-$Vector@PEAVJumpListItem@StartScreen@UI@Windows@@U-$DefaultEqualityPredicate@.c)
+ *     ??$?0PEAUIJumpListItem@StartScreen@UI@Windows@@@?$AutoValue@V?$GitStorageType@UIJumpListItem@StartScreen@UI@Windows@@@detail@XWinRT@@U?$DefaultLifetimeTraits@PEAVJumpListItem@StartScreen@UI@Windows@@@Internal@Collections@Foundation@Windows@@@XWinRT@@QEAA@AEBQEAUIJumpListItem@StartScreen@UI@Windows@@PEAJ@Z @ 0x1802AD9D4 (--$-0PEAUIJumpListItem@StartScreen@UI@Windows@@@-$AutoValue@V-$GitStorageType@UIJumpListItem@Sta.c)
+ *     ?ReplaceAll@?$Vector@PEAVJumpListItem@StartScreen@UI@Windows@@U?$DefaultEqualityPredicate@PEAVJumpListItem@StartScreen@UI@Windows@@@Internal@Collections@Foundation@4@U?$DefaultLifetimeTraits@PEAVJumpListItem@StartScreen@UI@Windows@@@6784@U?$VectorOptions@PEAVJumpListItem@StartScreen@UI@Windows@@$0A@$00$0A@@6784@@Internal@Collections@Foundation@Windows@@UEAAJIPEAPEAUIJumpListItem@StartScreen@UI@5@@Z @ 0x1802B42F0 (-ReplaceAll@-$Vector@PEAVJumpListItem@StartScreen@UI@Windows@@U-$DefaultEqualityPredicate@PEAVJu.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIViewEventDispatcher@ViewManagerInterop@Shell@Internal@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x18000F98C (-InternalRelease@-$ComPtr@UIViewEventDispatcher@ViewManagerInterop@Shell@Internal@Windows@@@WRL@.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x18009A818 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x1800D6F40 (_guard_xfg_dispatch_icall_nop.c)
+ *     ?Acquire@Git@Details@Internal@Windows@@QEAAJXZ @ 0x1800FFF54 (-Acquire@Git@Details@Internal@Windows@@QEAAJXZ.c)
+ *     ?Release@ReferencedGitCookie@?$GitStorageType@UIInspectable@@@detail@XWinRT@@QEAAKXZ @ 0x180109DDC (-Release@ReferencedGitCookie@-$GitStorageType@UIInspectable@@@detail@XWinRT@@QEAAKXZ.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall XWinRT::detail::GitStorageType<Windows::UI::StartScreen::IJumpListItem>::Initialize(
+        __int64 a1,
+        __int64 a2)
+{
+  unsigned int v4; // ebx
+  _DWORD *v6; // rax
+  Windows::Internal::Details::Git *v7; // rcx
+  _DWORD *v8; // rdi
+  int v9; // esi
+  __int64 v10; // [rsp+58h] [rbp+10h] BYREF
+  _DWORD *v11; // [rsp+60h] [rbp+18h]
+
+  v4 = 0;
+  if ( !a2 )
+    return 0LL;
+  v10 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(&v10);
+  if ( (**(int (__fastcall ***)(__int64, GUID *, __int64 *))a2)(a2, &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90, &v10) < 0 )
+  {
+    v6 = operator new(8uLL, (const struct std::nothrow_t *)&std::nothrow);
+    v8 = v6;
+    v11 = v6;
+    if ( v6 )
+    {
+      *v6 = 1;
+      v6[1] = 0;
+      v9 = Windows::Internal::Details::Git::Acquire(v7);
+      if ( v9 >= 0 )
+        v9 = (*(__int64 (__fastcall **)(__int64, __int64, GUID *, _DWORD *))(*(_QWORD *)qword_180553390 + 24LL))(
+               qword_180553390,
+               a2,
+               &GUID_7adb6717_8b5d_4820_995b_9b418dbe48b0,
+               v8 + 1);
+      if ( v9 < 0 )
+      {
+        XWinRT::detail::GitStorageType<IInspectable>::ReferencedGitCookie::Release(v8);
+      }
+      else
+      {
+        *(_QWORD *)a1 = v8;
+        *(_BYTE *)(a1 + 8) = 1;
+      }
+    }
+    else
+    {
+      v9 = -2147024882;
+    }
+    v4 = v9;
+  }
+  else
+  {
+    *(_BYTE *)(a1 + 8) = 0;
+    *(_QWORD *)a1 = a2;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)a2 + 8LL))(a2);
+  }
+  Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(&v10);
+  return v4;
+}

@@ -1,0 +1,63 @@
+/*
+ * XREFs of ?_InitializeActionControls@ContactDisplayInformation@Internal@Contacts@ApplicationModel@Windows@@AEAAJPEAUIContact2@345@PEAU?$IMapView@PEAUHSTRING__@@PEAUIInspectable@@@Collections@Foundation@5@@Z @ 0x1801A93DC
+ * Callers:
+ *     ?RuntimeClassInitialize@ContactDisplayInformation@Internal@Contacts@ApplicationModel@Windows@@QEAAJPEAUIContact@345@PEAUIContactsListManager@2345@PEAU?$IMapView@PEAUHSTRING__@@PEAUIInspectable@@@Collections@Foundation@5@@Z @ 0x1801A8B30 (-RuntimeClassInitialize@ContactDisplayInformation@Internal@Contacts@ApplicationModel@Windows@@QE.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ @ 0x18000E52C (-InternalRelease@-$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     McGenEventWrite_EventWriteTransfer @ 0x180047758 (McGenEventWrite_EventWriteTransfer.c)
+ *     __security_check_cookie @ 0x180105F50 (__security_check_cookie.c)
+ *     ??$MakeAndInitialize@V?$CTypedBindableObservableVector@UIContactActionControl@Internal@Contacts@ApplicationModel@Windows@@U12345@$00$0A@@@U?$IObservableVector@PEAUIContactActionControl@Internal@Contacts@ApplicationModel@Windows@@@Collections@Foundation@Windows@@$$V@Details@WRL@Microsoft@@YAJPEAPEAU?$IObservableVector@PEAUIContactActionControl@Internal@Contacts@ApplicationModel@Windows@@@Collections@Foundation@Windows@@@Z @ 0x1801A42CC (--$MakeAndInitialize@V-$CTypedBindableObservableVector@UIContactActionControl@Internal@Contacts@.c)
+ *     ?_InitializeActionControl@ContactDisplayInformation@Internal@Contacts@ApplicationModel@Windows@@AEAAJW4ControlType@2345@PEAUIContact2@345@PEAU?$IMapView@PEAUHSTRING__@@PEAUIInspectable@@@Collections@Foundation@5@@Z @ 0x1801A91F0 (-_InitializeActionControl@ContactDisplayInformation@Internal@Contacts@ApplicationModel@Windows@@.c)
+ */
+
+__int64 __fastcall Windows::ApplicationModel::Contacts::Internal::ContactDisplayInformation::_InitializeActionControls(
+        __int64 a1,
+        int a2,
+        __int64 a3)
+{
+  int v3; // r15d
+  unsigned int v6; // edi
+  int v7; // ebx
+  __int64 v8; // r8
+  int *v9; // rsi
+  int v10; // eax
+  _BYTE v12[16]; // [rsp+30h] [rbp-48h] BYREF
+
+  v3 = a3;
+  if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
+    McGenEventWrite_EventWriteTransfer(
+      &MICROSOFT_TWINUI_PUBLISHER_Context,
+      &ContactManager_InitializeActionControls_Start,
+      a3,
+      1u,
+      (PEVENT_DATA_DESCRIPTOR)v12);
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)(a1 + 56));
+  v6 = 0;
+  v7 = Microsoft::WRL::Details::MakeAndInitialize<CTypedBindableObservableVector<Windows::ApplicationModel::Contacts::Internal::IContactActionControl,Windows::ApplicationModel::Contacts::Internal::IContactActionControl,1,0>,Windows::Foundation::Collections::IObservableVector<Windows::ApplicationModel::Contacts::Internal::IContactActionControl *>,>((_QWORD *)(a1 + 56));
+  if ( v7 >= 0 )
+  {
+    v9 = (int *)&unk_180436730;
+    do
+    {
+      if ( v6 >= 8 )
+        break;
+      v10 = Windows::ApplicationModel::Contacts::Internal::ContactDisplayInformation::_InitializeActionControl(
+              a1,
+              *v9,
+              a2,
+              v3);
+      ++v6;
+      ++v9;
+      v7 = v10;
+    }
+    while ( v10 >= 0 );
+  }
+  if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
+    McGenEventWrite_EventWriteTransfer(
+      &MICROSOFT_TWINUI_PUBLISHER_Context,
+      &ContactManager_InitializeActionControls_Stop,
+      v8,
+      1u,
+      (PEVENT_DATA_DESCRIPTOR)v12);
+  return (unsigned int)v7;
+}

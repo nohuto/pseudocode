@@ -1,0 +1,12 @@
+/*
+ * XREFs of _std::rotate_std::_Deque_iterator_std::_Deque_val_std::_Deque_simple_types_std::pair_std::basic_string_char_std::char_traits_char__std::allocator_char____std::basic_string_char_std::char_traits_char__std::allocator_char______________::_1_::dtor$3 @ 0x18026082E
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void std::rotate_std::_Deque_iterator_std::_Deque_val_std::_Deque_simple_types_std::pair_std::basic_string_char_std::char_traits_char__std::allocator_char____std::basic_string_char_std::char_traits_char__std::allocator_char______________::_1_::dtor_3()
+{
+  SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::Personalization::ThemeOperation>::OnSingletonDeinit();
+}

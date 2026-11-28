@@ -1,0 +1,32 @@
+/*
+ * XREFs of LUAIsElevatedToken @ 0x14002E634
+ * Callers:
+ *     LUAGetUserType @ 0x14002E558 (LUAGetUserType.c)
+ *     IsUserAdminFromLUAToken @ 0x14008FFFC (IsUserAdminFromLUAToken.c)
+ * Callees:
+ *     <none>
+ */
+
+NTSTATUS __fastcall LUAIsElevatedToken(HANDLE TokenHandle, _DWORD *a2, _DWORD *a3)
+{
+  NTSTATUS result; // eax
+  int TokenInformation; // [rsp+58h] [rbp+10h] BYREF
+  ULONG ReturnLength; // [rsp+60h] [rbp+18h] BYREF
+  int v9; // [rsp+68h] [rbp+20h] BYREF
+
+  *a2 = 0;
+  *a3 = 1;
+  TokenInformation = 1;
+  result = NtQueryInformationToken(TokenHandle, TokenElevationType, &TokenInformation, 4u, &ReturnLength);
+  if ( result >= 0 )
+  {
+    if ( TokenInformation == 2
+      || TokenInformation == 1
+      && (*a3 = 0, result = NtQueryInformationToken(TokenHandle, TokenElevation, &v9, 4u, &ReturnLength), result >= 0)
+      && v9 )
+    {
+      *a2 = 1;
+    }
+  }
+  return result;
+}

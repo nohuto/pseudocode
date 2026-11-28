@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?dtor$2@?0??_Fput@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@AEBA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AEAVios_base@2@DPEBD_K@Z@4HA @ 0x18047B34E
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall `std::num_put<char,std::ostreambuf_iterator<char>>::_Fput'::`1'::dtor$2(__int64 a1, __int64 a2)
+{
+  sub_1802001D0(a2 + 80);
+}

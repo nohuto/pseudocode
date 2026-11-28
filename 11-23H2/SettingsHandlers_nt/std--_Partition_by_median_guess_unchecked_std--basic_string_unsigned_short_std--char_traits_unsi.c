@@ -1,0 +1,226 @@
+/*
+ * XREFs of std::_Partition_by_median_guess_unchecked_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short_______lambda_4cc455746347ff45eaae3436abde72a8___ @ 0x1800C9F60
+ * Callers:
+ *     std::_Sort_unchecked_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short_______lambda_4cc455746347ff45eaae3436abde72a8___ @ 0x1800CAB90 (std--_Sort_unchecked_std--basic_string_unsigned_short_std--char_traits_unsigned_short__std--allo.c)
+ * Callees:
+ *     ??0?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAA@AEBV01@@Z @ 0x1800324AC (--0-$basic_string@GU-$char_traits@G@std@@V-$allocator@G@2@@std@@QEAA@AEBV01@@Z.c)
+ *     std::_Guess_median_unchecked_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short_______lambda_4cc455746347ff45eaae3436abde72a8___ @ 0x1800C9624 (std--_Guess_median_unchecked_std--basic_string_unsigned_short_std--char_traits_unsigned_short__s.c)
+ *     _lambda_4cc455746347ff45eaae3436abde72a8_::operator() @ 0x1800CCDF0 (_lambda_4cc455746347ff45eaae3436abde72a8_--operator().c)
+ */
+
+// Hidden C++ exception states: #wind=2
+_QWORD *__fastcall std::_Partition_by_median_guess_unchecked_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short_______lambda_4cc455746347ff45eaae3436abde72a8___(
+        _QWORD *a1,
+        unsigned __int64 a2,
+        _OWORD *a3)
+{
+  _OWORD *v3; // r13
+  _OWORD *v4; // r12
+  _OWORD *v5; // rdi
+  _OWORD *v6; // rsi
+  _QWORD *v7; // rbx
+  _OWORD *v8; // r14
+  _QWORD *v9; // rax
+  __int64 v10; // rcx
+  _QWORD *v11; // rbx
+  _QWORD *v12; // rax
+  __int64 v13; // rcx
+  _QWORD *v14; // rbx
+  _QWORD *v15; // rax
+  __int64 v16; // rcx
+  _QWORD *v17; // rbx
+  _QWORD *v18; // rax
+  __int64 v19; // rcx
+  _OWORD *v20; // r14
+  _OWORD *v21; // r15
+  _QWORD *v22; // rbx
+  _QWORD *v23; // rax
+  __int64 v24; // rcx
+  _QWORD *v25; // rbx
+  _QWORD *v26; // rax
+  __int64 v27; // rcx
+  __int128 v28; // xmm2
+  __int128 v29; // xmm3
+  bool v30; // zf
+  _OWORD *v31; // r12
+  _QWORD *v32; // rbx
+  _QWORD *v33; // rax
+  __int64 v34; // rcx
+  _QWORD *v35; // rbx
+  _QWORD *v36; // rax
+  __int64 v37; // rcx
+  __int128 v38; // xmm2
+  __int128 v39; // xmm3
+  __int128 v40; // xmm2
+  __int128 v41; // xmm3
+  __int128 v42; // xmm2
+  __int128 v43; // xmm3
+  __int128 v44; // xmm2
+  __int128 v45; // xmm3
+  __int128 v46; // xmm2
+  __int128 v47; // xmm3
+  __int128 v48; // xmm2
+  __int128 v49; // xmm3
+  _QWORD *result; // rax
+  _QWORD v51[4]; // [rsp+38h] [rbp-59h] BYREF
+  _QWORD v52[4]; // [rsp+58h] [rbp-39h] BYREF
+  _QWORD v53[4]; // [rsp+78h] [rbp-19h] BYREF
+  _QWORD v54[10]; // [rsp+98h] [rbp+7h] BYREF
+
+  v3 = a3;
+  v4 = (_OWORD *)a2;
+  v5 = (_OWORD *)(a2 + 32 * ((__int64)((__int64)a3 - a2) >> 6));
+  std::_Guess_median_unchecked_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short_______lambda_4cc455746347ff45eaae3436abde72a8___(
+    a2,
+    (__int64)v5,
+    (__int64)(a3 - 2));
+  v6 = v5 + 2;
+  if ( v4 < v5 )
+  {
+    do
+    {
+      v7 = std::wstring::wstring(v53);
+      v8 = v5 - 2;
+      v9 = std::wstring::wstring(v54);
+      if ( (unsigned __int8)lambda_4cc455746347ff45eaae3436abde72a8_::operator()(v10, v9, v7) )
+        break;
+      v11 = std::wstring::wstring(v51);
+      v12 = std::wstring::wstring(v52);
+      if ( (unsigned __int8)lambda_4cc455746347ff45eaae3436abde72a8_::operator()(v13, v12, v11) )
+        break;
+      v5 -= 2;
+    }
+    while ( v4 < v8 );
+  }
+  while ( v6 < v3 )
+  {
+    v14 = std::wstring::wstring(v52);
+    v15 = std::wstring::wstring(v51);
+    if ( (unsigned __int8)lambda_4cc455746347ff45eaae3436abde72a8_::operator()(v16, v15, v14) )
+      break;
+    v17 = std::wstring::wstring(v54);
+    v18 = std::wstring::wstring(v53);
+    if ( (unsigned __int8)lambda_4cc455746347ff45eaae3436abde72a8_::operator()(v19, v18, v17) )
+      break;
+    v6 += 2;
+  }
+  v20 = v6;
+  v21 = v5;
+  while ( 1 )
+  {
+    while ( 1 )
+    {
+      if ( v20 < v3 )
+      {
+        v22 = std::wstring::wstring(v52);
+        v23 = std::wstring::wstring(v51);
+        if ( (unsigned __int8)lambda_4cc455746347ff45eaae3436abde72a8_::operator()(v24, v23, v22) )
+          goto LABEL_35;
+        v25 = std::wstring::wstring(v52);
+        v26 = std::wstring::wstring(v51);
+        if ( !(unsigned __int8)lambda_4cc455746347ff45eaae3436abde72a8_::operator()(v27, v26, v25) )
+        {
+          if ( v6 != v20 )
+          {
+            v28 = *v6;
+            v29 = v6[1];
+            *v6 = *v20;
+            v6[1] = v20[1];
+            *v20 = v28;
+            v20[1] = v29;
+          }
+          v6 += 2;
+          goto LABEL_35;
+        }
+      }
+      v30 = v21 == v4;
+      if ( v21 > v4 )
+      {
+        v31 = v21 - 2;
+        do
+        {
+          v32 = std::wstring::wstring(v52);
+          v33 = std::wstring::wstring(v51);
+          if ( !(unsigned __int8)lambda_4cc455746347ff45eaae3436abde72a8_::operator()(v34, v33, v32) )
+          {
+            v35 = std::wstring::wstring(v52);
+            v36 = std::wstring::wstring(v51);
+            if ( (unsigned __int8)lambda_4cc455746347ff45eaae3436abde72a8_::operator()(v37, v36, v35) )
+              break;
+            v5 -= 2;
+            if ( v5 != v31 )
+            {
+              v38 = *v5;
+              v39 = v5[1];
+              *v5 = *v31;
+              v5[1] = v31[1];
+              *v31 = v38;
+              v31[1] = v39;
+            }
+          }
+          v21 -= 2;
+          v31 -= 2;
+        }
+        while ( a2 < (unsigned __int64)v21 );
+        v3 = a3;
+        v4 = (_OWORD *)a2;
+        v30 = v21 == (_OWORD *)a2;
+      }
+      if ( v30 )
+        break;
+      v21 -= 2;
+      if ( v20 != v3 )
+      {
+        v48 = *v20;
+        v49 = v20[1];
+        *v20 = *v21;
+        v20[1] = v21[1];
+        *v21 = v48;
+        v21[1] = v49;
+        goto LABEL_35;
+      }
+      v5 -= 2;
+      if ( v21 != v5 )
+      {
+        v44 = *v21;
+        v45 = v21[1];
+        *v21 = *v5;
+        v21[1] = v5[1];
+        *v5 = v44;
+        v5[1] = v45;
+      }
+      v6 -= 2;
+      v46 = *v5;
+      v47 = v5[1];
+      *v5 = *v6;
+      v5[1] = v6[1];
+      *v6 = v46;
+      v6[1] = v47;
+    }
+    if ( v20 == v3 )
+      break;
+    if ( v6 != v20 )
+    {
+      v40 = *v5;
+      v41 = v5[1];
+      *v5 = *v6;
+      v5[1] = v6[1];
+      *v6 = v40;
+      v6[1] = v41;
+    }
+    v6 += 2;
+    v42 = *v5;
+    v43 = v5[1];
+    *v5 = *v20;
+    v5[1] = v20[1];
+    *v20 = v42;
+    v20[1] = v43;
+    v5 += 2;
+LABEL_35:
+    v20 += 2;
+  }
+  result = a1;
+  *a1 = v5;
+  a1[1] = v6;
+  return result;
+}

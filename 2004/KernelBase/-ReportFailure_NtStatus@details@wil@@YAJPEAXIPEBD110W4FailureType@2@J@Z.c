@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?ReportFailure_NtStatus@details@wil@@YAJPEAXIPEBD110W4FailureType@2@J@Z @ 0x1800DFC14
+ * Callers:
+ *     ?_Log_NtStatus@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800DFE14 (-_Log_NtStatus@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?Log_NtStatus@in1diag3@details@wil@@YAJPEAXIPEBDJ@Z @ 0x1800E2680 (-Log_NtStatus@in1diag3@details@wil@@YAJPEAXIPEBDJ@Z.c)
+ *     ?Return_NtStatus@in1diag3@details@wil@@YAJPEAXIPEBDJ@Z @ 0x1800E6380 (-Return_NtStatus@in1diag3@details@wil@@YAJPEAXIPEBDJ@Z.c)
+ * Callees:
+ *     ?ReportFailure@details@wil@@YAXPEAXIPEBD110W4FailureType@2@JPEBGW4ReportFailureOptions@12@@Z @ 0x180041FC4 (-ReportFailure@details@wil@@YAXPEAXIPEBD110W4FailureType@2@JPEBGW4ReportFailureOptions@12@@Z.c)
+ *     ?NtStatusToHr@details@wil@@YAJJ@Z @ 0x1800DFA5C (-NtStatusToHr@details@wil@@YAJJ@Z.c)
+ */
+
+__int64 __fastcall wil::details::ReportFailure_NtStatus(
+        __int64 a1,
+        unsigned int a2,
+        __int64 a3,
+        __int64 a4,
+        __int64 a5,
+        __int64 a6,
+        int a7,
+        unsigned int a8)
+{
+  unsigned int v11; // ebx
+
+  v11 = wil::details::NtStatusToHr((wil::details *)a8);
+  wil::details::ReportFailure(a1, a2, a3, 0LL, 0LL, a6, a7);
+  return v11;
+}

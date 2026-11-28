@@ -1,33 +1,33 @@
 /*
- * XREFs of PmSetDriveLayoutEx @ 0x1C001ED08
+ * XREFs of PmSetDriveLayoutEx @ 0x1C0020188
  * Callers:
- *     PmIoctlSetDriveLayoutEx @ 0x1C001EC1C (PmIoctlSetDriveLayoutEx.c)
- *     PmIoctlSetDriveLayout @ 0x1C0025F9C (PmIoctlSetDriveLayout.c)
+ *     PmIoctlSetDriveLayoutEx @ 0x1C002009C (PmIoctlSetDriveLayoutEx.c)
+ *     PmIoctlSetDriveLayout @ 0x1C00274C0 (PmIoctlSetDriveLayout.c)
  * Callees:
- *     PmGetDriveLayoutEx @ 0x1C0002B60 (PmGetDriveLayoutEx.c)
- *     PmInvalidatePartitionTableCache @ 0x1C0005B8C (PmInvalidatePartitionTableCache.c)
- *     PmCreateDisk @ 0x1C001E9A4 (PmCreateDisk.c)
- *     PmWritePartitionTable @ 0x1C001ED64 (PmWritePartitionTable.c)
- *     ?PmCheckServicePartitions@@YAJPEAU_DEVICE_EXTENSION@@PEAVSC_DISK_LAYOUT@@@Z @ 0x1C0026AF8 (-PmCheckServicePartitions@@YAJPEAU_DEVICE_EXTENSION@@PEAVSC_DISK_LAYOUT@@@Z.c)
+ *     PmGetDriveLayoutEx @ 0x1C0002B90 (PmGetDriveLayoutEx.c)
+ *     PmInvalidatePartitionTableCache @ 0x1C0005BDC (PmInvalidatePartitionTableCache.c)
+ *     PmCreateDisk @ 0x1C001FE24 (PmCreateDisk.c)
+ *     PmWritePartitionTable @ 0x1C00201E4 (PmWritePartitionTable.c)
+ *     ?PmCheckServicePartitions@@YAJPEAU_DEVICE_EXTENSION@@PEAVSC_DISK_LAYOUT@@@Z @ 0x1C0028030 (-PmCheckServicePartitions@@YAJPEAU_DEVICE_EXTENSION@@PEAVSC_DISK_LAYOUT@@@Z.c)
  */
 
-int __fastcall PmSetDriveLayoutEx(struct _DEVICE_EXTENSION *a1, _DWORD *a2)
+int __fastcall PmSetDriveLayoutEx(__int64 a1, _DWORD *a2)
 {
   int result; // eax
   PARTITION_STYLE v5; // ecx
   __int128 v6; // xmm0
   struct _CREATE_DISK v7; // [rsp+20h] [rbp-28h] BYREF
 
-  if ( !*((_BYTE *)a1 + 604)
-    || !*((_BYTE *)PmControlObject->DeviceExtension + 166)
-    || (result = PmCheckServicePartitions(a1, (struct SC_DISK_LAYOUT *)a2), result >= 0) )
+  if ( !*(_BYTE *)(a1 + 604)
+    || !*(_BYTE *)(*((_QWORD *)PmControlObject + 8) + 166LL)
+    || (result = PmCheckServicePartitions((struct _DEVICE_EXTENSION *)a1, (struct SC_DISK_LAYOUT *)a2), result >= 0) )
   {
     if ( a2[1] )
     {
-      result = PmWritePartitionTable(*((_QWORD *)a1 + 1), a2);
+      result = PmWritePartitionTable(*(_QWORD *)(a1 + 8), a2);
       if ( result >= 0 )
       {
-        PmInvalidatePartitionTableCache((__int64)a1);
+        PmInvalidatePartitionTableCache(a1);
         return PmGetDriveLayoutEx((KSPIN_LOCK *)a1, 0LL);
       }
     }

@@ -1,0 +1,17 @@
+/*
+ * XREFs of ?SetExtent@?$IOleObjectImpl@VCShellFolderViewOC@@@ATL@@UEAAJKPEAUtagSIZE@@@Z @ 0x1804A9420
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall ATL::IOleObjectImpl<CShellFolderViewOC>::SetExtent(__int64 a1, int a2, struct tagSIZE *a3)
+{
+  __int64 v3; // rax
+
+  v3 = a1 - 200;
+  if ( !a1 )
+    v3 = 64LL;
+  return ATL::CComControlBase::IOleObject_SetExtent((ATL::CComControlBase *)v3, a2, a3);
+}

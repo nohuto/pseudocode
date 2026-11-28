@@ -1,0 +1,15 @@
+/*
+ * XREFs of WPP_SF_qqL @ 0x1C004A114
+ * Callers:
+ *     NtfsMountVolume @ 0x1C015F4BC (NtfsMountVolume.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1C002FC90 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall WPP_SF_qqL(__int64 a1)
+{
+  return ((__int64 (__fastcall *)(__int64, __int64, void *))pfnWppTraceMessage)(
+           a1,
+           43LL,
+           &WPP_bac61efddaa237a11050f769afc6e5af_Traceguids);
+}

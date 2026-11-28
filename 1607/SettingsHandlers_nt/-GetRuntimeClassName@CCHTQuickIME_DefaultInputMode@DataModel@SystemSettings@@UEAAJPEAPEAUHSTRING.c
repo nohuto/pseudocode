@@ -1,0 +1,17 @@
+/*
+ * XREFs of ?GetRuntimeClassName@CCHTQuickIME_DefaultInputMode@DataModel@SystemSettings@@UEAAJPEAPEAUHSTRING__@@@Z @ 0x1801602C0
+ * Callers:
+ *     ?GetRuntimeClassName@CCHTQuickIME_DefaultInputMode@DataModel@SystemSettings@@WBA@EAAJPEAPEAUHSTRING__@@@Z @ 0x180041E00 (-GetRuntimeClassName@CCHTQuickIME_DefaultInputMode@DataModel@SystemSettings@@WBA@EAAJPEAPEAUHSTR.c)
+ *     ?GetRuntimeClassName@CCHTQuickIME_DefaultInputMode@DataModel@SystemSettings@@WBI@EAAJPEAPEAUHSTRING__@@@Z @ 0x180041E10 (-GetRuntimeClassName@CCHTQuickIME_DefaultInputMode@DataModel@SystemSettings@@WBI@EAAJPEAPEAUHSTR.c)
+ *     ?GetRuntimeClassName@CCHTQuickIME_DefaultInputMode@DataModel@SystemSettings@@WCA@EAAJPEAPEAUHSTRING__@@@Z @ 0x180041E20 (-GetRuntimeClassName@CCHTQuickIME_DefaultInputMode@DataModel@SystemSettings@@WCA@EAAJPEAPEAUHSTR.c)
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __fastcall SystemSettings::DataModel::CCHTQuickIME_DefaultInputMode::GetRuntimeClassName(
+        SystemSettings::DataModel::CCHTQuickIME_DefaultInputMode *this,
+        HSTRING *a2)
+{
+  *a2 = 0LL;
+  return WindowsCreateString((PCNZWCH)L"SystemSettings.DataModel.CCHTQuickIME_DefaultInputMode", 0x36u, a2);
+}

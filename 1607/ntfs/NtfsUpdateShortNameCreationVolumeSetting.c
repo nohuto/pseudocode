@@ -1,0 +1,26 @@
+/*
+ * XREFs of NtfsUpdateShortNameCreationVolumeSetting @ 0x1C01A9B10
+ * Callers:
+ *     <none>
+ * Callees:
+ *     NtfsGetVolumeInformation @ 0x1C0147CF8 (NtfsGetVolumeInformation.c)
+ *     NtfsSetVcbShortNameCreationFlag @ 0x1C014A2D8 (NtfsSetVcbShortNameCreationFlag.c)
+ */
+
+__int64 __fastcall NtfsUpdateShortNameCreationVolumeSetting(__int64 a1, __int64 a2)
+{
+  int v2; // eax
+  __int16 v5; // r10
+  __int16 v7; // [rsp+38h] [rbp+10h] BYREF
+
+  v2 = *(_DWORD *)(a2 + 4) & 0x8000821;
+  v7 = 0;
+  if ( v2 == 1 )
+  {
+    NtfsGetVolumeInformation(a1, a2, 0LL, &v7);
+    NtfsSetVcbShortNameCreationFlag(a2, (v7 & 0x80) != 0);
+    if ( v5 )
+      FsRtlDeleteTunnelCache((TUNNEL *)(a2 + 4672));
+  }
+  return NtfsPurgeFileRecordCache(a1);
+}

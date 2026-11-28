@@ -1,0 +1,37 @@
+/*
+ * XREFs of ?CreateInstance@?$CComCreator@V?$CComAggObject@VCTaskbandPin@@@ATL@@@ATL@@SAJPEAXAEBU_GUID@@PEAPEAX@Z @ 0x180334DDC
+ * Callers:
+ *     CTaskbandPin_CreateInstance @ 0x180030870 (CTaskbandPin_CreateInstance.c)
+ * Callees:
+ *     ?HAllocAndZero@DirectUI@@YAPEAX_K@Z @ 0x180032D10 (-HAllocAndZero@DirectUI@@YAPEAX_K@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x1801122D0 (_guard_dispatch_icall_nop.c)
+ *     ??0?$CComAggObject@VCTaskbandPin@@@ATL@@QEAA@PEAX@Z @ 0x180334ABC (--0-$CComAggObject@VCTaskbandPin@@@ATL@@QEAA@PEAX@Z.c)
+ *     ??_G?$CComAggObject@VCTaskbandPin@@@ATL@@QEAAPEAXI@Z @ 0x180334CB0 (--_G-$CComAggObject@VCTaskbandPin@@@ATL@@QEAAPEAXI@Z.c)
+ */
+
+__int64 __fastcall ATL::CComCreator<ATL::CComAggObject<CTaskbandPin>>::CreateInstance(
+        __int64 a1,
+        __int64 a2,
+        _QWORD *a3)
+{
+  unsigned int v7; // esi
+  LPVOID v8; // rax
+  _DWORD *v9; // rbx
+
+  if ( !a3 )
+    return 2147500035LL;
+  *a3 = 0LL;
+  v7 = -2147024882;
+  v8 = DirectUI::HAllocAndZero((DirectUI *)0x78);
+  if ( v8 )
+    v9 = (_DWORD *)ATL::CComAggObject<CTaskbandPin>::CComAggObject<CTaskbandPin>((__int64)v8, a1);
+  else
+    v9 = 0LL;
+  if ( v9 )
+  {
+    v7 = (**(__int64 (__fastcall ***)(_DWORD *, __int64, _QWORD *))v9)(v9, a2, a3);
+    if ( v7 )
+      ATL::CComAggObject<CTaskbandPin>::`scalar deleting destructor'(v9);
+  }
+  return v7;
+}

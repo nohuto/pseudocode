@@ -1,0 +1,46 @@
+/*
+ * XREFs of ?UpdateHeader@OperationTileHeader@@QEAAJW4OPERATION_TYPE@@W4OPERATION_MODE@@_KPEAUIShellItem@@3W4OperationTileUpdateHeaderFlags@@PEA_N@Z @ 0x1804403A4
+ * Callers:
+ *     ?UpdateHeader@OperationTileElement@@QEAAJW4OPERATION_TYPE@@W4OPERATION_MODE@@_KPEAUIShellItem@@3W4OperationTileUpdateHeaderFlags@@@Z @ 0x1802D3298 (-UpdateHeader@OperationTileElement@@QEAAJW4OPERATION_TYPE@@W4OPERATION_MODE@@_KPEAUIShellItem@@3.c)
+ * Callees:
+ *     ?_ReInitializeHeaderStructureIfNeeded@OperationTileHeader@@AEAAJ_KW4OPERATION_TYPE@@_N22PEA_N@Z @ 0x180440A44 (-_ReInitializeHeaderStructureIfNeeded@OperationTileHeader@@AEAAJ_KW4OPERATION_TYPE@@_N22PEA_N@Z.c)
+ *     ?_UpdateHeaderElementValues@OperationTileHeader@@AEAAJ_KPEAUIShellItem@@1QEBUOperationTileHeaderPart@@@Z @ 0x180441194 (-_UpdateHeaderElementValues@OperationTileHeader@@AEAAJ_KPEAUIShellItem@@1QEBUOperationTileHeader.c)
+ */
+
+int __fastcall OperationTileHeader::UpdateHeader(
+        __int64 a1,
+        unsigned int a2,
+        int a3,
+        unsigned __int64 a4,
+        struct IShellItem *a5,
+        struct IShellItem *a6,
+        char a7,
+        _BYTE *a8)
+{
+  _BYTE *v8; // rbx
+  unsigned __int64 v9; // r14
+  bool v11; // zf
+  bool v12; // cl
+  int result; // eax
+  char v14; // [rsp+60h] [rbp+18h] BYREF
+
+  v8 = a8;
+  v9 = a4;
+  v11 = a5 == 0LL;
+  *a8 = 0;
+  v12 = !v11 || a6;
+  LOBYTE(a4) = a3 == 1;
+  result = OperationTileHeader::_ReInitializeHeaderStructureIfNeeded(a1, v9, a2, a4, v12, (a7 & 2) != 0, &v14);
+  if ( result >= 0 && (v14 || (a7 & 1) != 0) )
+  {
+    result = OperationTileHeader::_UpdateHeaderElementValues(
+               (OperationTileHeader *)a1,
+               v9,
+               a5,
+               a6,
+               (const struct OperationTileHeaderPart *const)(a1 + 248));
+    if ( result >= 0 )
+      *v8 = 1;
+  }
+  return result;
+}

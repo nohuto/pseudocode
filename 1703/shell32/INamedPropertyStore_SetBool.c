@@ -1,0 +1,24 @@
+/*
+ * XREFs of INamedPropertyStore_SetBool @ 0x18047A650
+ * Callers:
+ *     ?_GetSearchIDListPropStore@CScopeDialog@@AEAAJAEBU_GUID@@PEAPEAX@Z @ 0x1801DAB40 (-_GetSearchIDListPropStore@CScopeDialog@@AEAAJAEBU_GUID@@PEAPEAX@Z.c)
+ *     ?_FinalizeLocation@COpenSearchLocationCreator@@AEAAJXZ @ 0x18045B124 (-_FinalizeLocation@COpenSearchLocationCreator@@AEAAJXZ.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1801122D0 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall INamedPropertyStore_SetBool(__int64 a1, __int64 a2)
+{
+  __int16 v3; // [rsp+20h] [rbp-28h] BYREF
+  unsigned __int64 v4; // [rsp+22h] [rbp-26h]
+  __int64 v5; // [rsp+2Ah] [rbp-1Eh]
+  int v6; // [rsp+32h] [rbp-16h]
+  __int16 v7; // [rsp+36h] [rbp-12h]
+
+  v4 = 0xFFFF000000000000uLL;
+  v5 = 0LL;
+  v6 = 0;
+  v7 = 0;
+  v3 = 11;
+  return (*(__int64 (__fastcall **)(__int64, __int64, __int16 *))(*(_QWORD *)a1 + 32LL))(a1, a2, &v3);
+}

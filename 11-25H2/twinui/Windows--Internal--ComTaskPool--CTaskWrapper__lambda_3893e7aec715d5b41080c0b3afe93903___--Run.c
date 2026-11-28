@@ -1,0 +1,19 @@
+/*
+ * XREFs of Windows::Internal::ComTaskPool::CTaskWrapper__lambda_3893e7aec715d5b41080c0b3afe93903___::Run @ 0x1802D5350
+ * Callers:
+ *     <none>
+ * Callees:
+ *     memset_0 @ 0x180111CBC (memset_0.c)
+ */
+
+BOOL Windows::Internal::ComTaskPool::CTaskWrapper__lambda_3893e7aec715d5b41080c0b3afe93903___::Run()
+{
+  SHELLEXECUTEINFOW pExecInfo; // [rsp+20h] [rbp-78h] BYREF
+
+  pExecInfo.cbSize = 112;
+  memset_0(&pExecInfo.fMask, 0, 0x6CuLL);
+  pExecInfo.fMask = 67109632;
+  pExecInfo.lpFile = (LPCWSTR)L"https://go.microsoft.com/fwlink/?LinkId=624559";
+  pExecInfo.nShow = 1;
+  return ShellExecuteExW(&pExecInfo);
+}

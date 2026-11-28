@@ -1,0 +1,13 @@
+/*
+ * XREFs of HIDSM_AckingPowerRequired @ 0x18000B6A0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     HidpFdoCompletePoFxPowerRequired @ 0x18000B6C4 (HidpFdoCompletePoFxPowerRequired.c)
+ */
+
+__int64 __fastcall HIDSM_AckingPowerRequired(__int64 a1)
+{
+  HidpFdoCompletePoFxPowerRequired(*(_QWORD *)(a1 + 960));
+  return 2013LL;
+}

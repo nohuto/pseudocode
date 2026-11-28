@@ -1,0 +1,44 @@
+/*
+ * XREFs of ?LookupAndRemoveFromCache@CCopyItemCachedData@@QEAAJPEAUIShellItem@@PEAPEAUIFileOperation@@@Z @ 0x180370D64
+ * Callers:
+ *     ?LookupAndRemoveFromCache@CDefView@@UEAAJPEAUIShellItem@@PEAPEAUIFileOperation@@@Z @ 0x180370E30 (-LookupAndRemoveFromCache@CDefView@@UEAAJPEAUIShellItem@@PEAPEAUIFileOperation@@@Z.c)
+ * Callees:
+ *     DSA_GetItemPtr @ 0x180097AB0 (DSA_GetItemPtr.c)
+ *     DSA_DeleteItem @ 0x1800B65D0 (DSA_DeleteItem.c)
+ *     __security_check_cookie @ 0x1800EEEA0 (__security_check_cookie.c)
+ *     ?Search@?$CDSA_Base@UCOPY_CACHE_ITEM@@@@QEBAHPEBUCOPY_CACHE_ITEM@@HP6AH00_J@Z1I@Z @ 0x18037448C (-Search@-$CDSA_Base@UCOPY_CACHE_ITEM@@@@QEBAHPEBUCOPY_CACHE_ITEM@@HP6AH00_J@Z1I@Z.c)
+ *     ?s_DataDestroy@CCopyItemCachedData@@CAHPEAUCOPY_CACHE_ITEM@@PEAX@Z @ 0x180385FC0 (-s_DataDestroy@CCopyItemCachedData@@CAHPEAUCOPY_CACHE_ITEM@@PEAX@Z.c)
+ */
+
+__int64 __fastcall CCopyItemCachedData::LookupAndRemoveFromCache(
+        CCopyItemCachedData *this,
+        struct IShellItem *a2,
+        struct IFileOperation **a3)
+{
+  unsigned int v6; // esi
+  int v7; // eax
+  int v8; // ebx
+  _QWORD *ItemPtr; // rax
+  _QWORD v11[2]; // [rsp+30h] [rbp-48h] BYREF
+
+  *a3 = 0LL;
+  EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 16));
+  v11[1] = 0LL;
+  v11[0] = a2;
+  v6 = -2147467259;
+  v7 = CDSA_Base<COPY_CACHE_ITEM>::Search((char *)this + 8, v11);
+  v8 = v7;
+  if ( v7 != -1 )
+  {
+    ItemPtr = DSA_GetItemPtr(*((HDSA *)this + 1), v7);
+    if ( ItemPtr )
+    {
+      *a3 = (struct IFileOperation *)ItemPtr[1];
+      CCopyItemCachedData::s_DataDestroy(ItemPtr, 0LL);
+      DSA_DeleteItem(*((HDSA *)this + 1), v8);
+      v6 = 0;
+    }
+  }
+  LeaveCriticalSection((LPCRITICAL_SECTION)((char *)this + 16));
+  return v6;
+}

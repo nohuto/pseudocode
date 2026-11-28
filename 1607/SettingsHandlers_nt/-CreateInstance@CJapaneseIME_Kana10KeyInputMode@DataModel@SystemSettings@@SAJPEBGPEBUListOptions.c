@@ -1,0 +1,108 @@
+/*
+ * XREFs of ?CreateInstance@CJapaneseIME_Kana10KeyInputMode@DataModel@SystemSettings@@SAJPEBGPEBUListOptions@23@PEAPEAUISettingItem@23@@Z @ 0x180158060
+ * Callers:
+ *     ?GetSetting@CLanguageIMESettingsJapaneseDB@DataModel@SystemSettings@@UEAAJPEAUHSTRING__@@PEAPEAUISettingItem@23@@Z @ 0x180161940 (-GetSetting@CLanguageIMESettingsJapaneseDB@DataModel@SystemSettings@@UEAAJPEAUHSTRING__@@PEAPEAU.c)
+ * Callees:
+ *     ??1?$AutoTlsPtr@UTracingContext@TracingInternal@@@TracingInternal@@QEAA@XZ @ 0x18000FD4C (--1-$AutoTlsPtr@UTracingContext@TracingInternal@@@TracingInternal@@QEAA@XZ.c)
+ *     _guard_dispatch_icall_nop @ 0x18003FAF0 (_guard_dispatch_icall_nop.c)
+ *     WPP_SF_sS @ 0x18005D350 (WPP_SF_sS.c)
+ *     WPP_SF_sD @ 0x1800B4A04 (WPP_SF_sD_ea_1800B4A04.c)
+ *     ??$Make@VCJapaneseIME_Kana10KeyInputMode@DataModel@SystemSettings@@@Details@WRL@Microsoft@@YA?AV?$ComPtr@VCJapaneseIME_Kana10KeyInputMode@DataModel@SystemSettings@@@12@XZ @ 0x18013FD10 (--$Make@VCJapaneseIME_Kana10KeyInputMode@DataModel@SystemSettings@@@Details@WRL@Microsoft@@YA-AV.c)
+ *     ?GetDataInstance@?$CLanguageIMELogicSingleton@VCJapaneseIMEData@@$1?CLSID_CImeSettingsJpn@@3U_GUID@@B@@QEAAJPEAPEAVCJapaneseIMEData@@@Z @ 0x18015C70C (-GetDataInstance@-$CLanguageIMELogicSingleton@VCJapaneseIMEData@@$1-CLSID_CImeSettingsJpn@@3U_GU.c)
+ */
+
+// Hidden C++ exception states: #wind=3
+__int64 __fastcall SystemSettings::DataModel::CJapaneseIME_Kana10KeyInputMode::CreateInstance(
+        const unsigned __int16 *a1,
+        const struct SystemSettings::DataModel::ListOptions *a2,
+        struct SystemSettings::DataModel::ISettingItem **a3)
+{
+  const unsigned __int16 **Value; // rbx
+  unsigned int v5; // ecx
+  __int64 v6; // rcx
+  __int64 v7; // rcx
+  int DataInstance; // edi
+  struct SystemSettings::DataModel::ISettingItem *v9; // rcx
+  unsigned int v10; // edx
+  __int64 v11; // rsi
+  __int64 v12; // rcx
+  __int64 v14; // [rsp+20h] [rbp-28h]
+  const unsigned __int16 *TlsValue; // [rsp+80h] [rbp+38h] BYREF
+  const struct SystemSettings::DataModel::ListOptions *v16; // [rsp+88h] [rbp+40h] BYREF
+  DWORD v17; // [rsp+90h] [rbp+48h] BYREF
+  const unsigned __int16 **v18; // [rsp+98h] [rbp+50h]
+
+  v16 = a2;
+  TlsValue = a1;
+  Value = (const unsigned __int16 **)TlsGetValue(__g_tracingTlsSlot);
+  v17 = -1;
+  if ( !Value )
+  {
+    Value = &TlsValue;
+    LODWORD(TlsValue) = 0;
+    v17 = __g_tracingTlsSlot;
+    TlsSetValue(__g_tracingTlsSlot, &TlsValue);
+  }
+  v18 = Value;
+  if ( Value )
+    ++*(_DWORD *)Value;
+  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && *((char *)WPP_GLOBAL_Control + 28) < 0 )
+  {
+    v5 = 5 * *(_DWORD *)Value;
+    if ( v5 > 0x1E1 )
+      v6 = 0LL;
+    else
+      v6 = 479LL - v5;
+    WPP_SF_sS(
+      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      0x65u,
+      &WPP_1dcc9d2aaa3631c0f5d5e72547d76d10_Traceguids,
+      &asc_1803A4780[v6],
+      &stru_18039CFC0);
+  }
+  *a3 = 0LL;
+  Microsoft::WRL::Details::Make<SystemSettings::DataModel::CJapaneseIME_Kana10KeyInputMode>((__int64 *)&v16);
+  if ( v16 )
+  {
+    DataInstance = CLanguageIMELogicSingleton<CJapaneseIMEData,&_GUID const CLSID_CImeSettingsJpn>::GetDataInstance(
+                     v7,
+                     (char *)v16 + 288);
+    if ( DataInstance >= 0 )
+    {
+      *((_QWORD *)v16 + 25) = &stru_18039CFC0;
+      *((_QWORD *)v16 + 26) = &unk_1803277C0;
+      v9 = v16;
+      v16 = 0LL;
+      *a3 = v9;
+    }
+  }
+  else
+  {
+    DataInstance = -2147024882;
+  }
+  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && *((char *)WPP_GLOBAL_Control + 28) < 0 )
+  {
+    v10 = 5 * *(_DWORD *)Value;
+    if ( v10 > 0x1E1 )
+      v11 = 0LL;
+    else
+      v11 = 479LL - v10;
+    LODWORD(v14) = DataInstance;
+    WPP_SF_sD(
+      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      0x66u,
+      &WPP_1dcc9d2aaa3631c0f5d5e72547d76d10_Traceguids,
+      &asc_1803A4780[v11],
+      v14);
+  }
+  v12 = (__int64)v16;
+  if ( v16 )
+  {
+    v16 = 0LL;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 16LL))(v12);
+  }
+  if ( Value )
+    --*(_DWORD *)Value;
+  TracingInternal::AutoTlsPtr<TracingInternal::TracingContext>::~AutoTlsPtr<TracingInternal::TracingContext>(&v17);
+  return (unsigned int)DataInstance;
+}

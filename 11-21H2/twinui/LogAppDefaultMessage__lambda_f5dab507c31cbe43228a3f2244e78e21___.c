@@ -1,0 +1,41 @@
+/*
+ * XREFs of LogAppDefaultMessage__lambda_f5dab507c31cbe43228a3f2244e78e21___ @ 0x1803E5A54
+ * Callers:
+ *     SetUserChoiceAndHash__lambda_f5dab507c31cbe43228a3f2244e78e21___ @ 0x1803E5C74 (SetUserChoiceAndHash__lambda_f5dab507c31cbe43228a3f2244e78e21___.c)
+ * Callees:
+ *     McTemplateU0z_EventWriteTransfer @ 0x180019188 (McTemplateU0z_EventWriteTransfer.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800205A0 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?StringCchVPrintfW@@YAJPEAG_KPEBGPEAD@Z @ 0x18005EDA4 (-StringCchVPrintfW@@YAJPEAG_KPEBGPEAD@Z.c)
+ *     __security_check_cookie @ 0x1800A8B90 (__security_check_cookie.c)
+ */
+
+__int64 LogAppDefaultMessage__lambda_f5dab507c31cbe43228a3f2244e78e21_(__int64 a1, const unsigned __int16 *a2, ...)
+{
+  int v2; // eax
+  unsigned int v3; // ebx
+  unsigned __int16 v5[264]; // [rsp+20h] [rbp-228h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+248h] [rbp+0h]
+  va_list va; // [rsp+260h] [rbp+18h] BYREF
+
+  va_start(va, a2);
+  v2 = StringCchVPrintfW(v5, 260LL, a2, va);
+  v3 = v2;
+  if ( v2 >= 0 )
+  {
+    if ( byte_180555F84 < 0 )
+      McTemplateU0z_EventWriteTransfer(
+        (__int64)Microsoft_Windows_Shell_Core_Provider_Context,
+        (__int64)&AppDefaults_Info,
+        v5);
+    return 0LL;
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)0x3E,
+      (int)"onecore\\internal\\Shell\\inc\\userchoicecore.h",
+      (const char *)(unsigned int)v2);
+    return v3;
+  }
+}

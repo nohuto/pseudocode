@@ -1,10 +1,10 @@
 /*
- * XREFs of PmIoctlGetDriveLayoutEx @ 0x1C001C494
+ * XREFs of PmIoctlGetDriveLayoutEx @ 0x1C001D884
  * Callers:
- *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C00038D0 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0003900 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
- *     PmGetDriveLayoutEx @ 0x1C0002B60 (PmGetDriveLayoutEx.c)
- *     memmove @ 0x1C000B740 (memmove.c)
+ *     PmGetDriveLayoutEx @ 0x1C0002B90 (PmGetDriveLayoutEx.c)
+ *     memmove @ 0x1C000C2C0 (memmove.c)
  */
 
 __int64 __fastcall PmIoctlGetDriveLayoutEx(__int64 a1, __int64 a2)

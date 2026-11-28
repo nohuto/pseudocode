@@ -1,0 +1,22 @@
+/*
+ * XREFs of IppGetCompartment @ 0x1C00A70B0
+ * Callers:
+ *     Ipv6SetEchoRequestCreate @ 0x1C0076C18 (Ipv6SetEchoRequestCreate.c)
+ *     IppFindInterfaceByRequest @ 0x1C007FA94 (IppFindInterfaceByRequest.c)
+ *     Ipv4SetEchoRequestCreate @ 0x1C00B1E18 (Ipv4SetEchoRequestCreate.c)
+ *     IppProcessHeaderIncludeHeader @ 0x1C015894C (IppProcessHeaderIncludeHeader.c)
+ *     IpSetAllLocalityPrivateParameters @ 0x1C01641F0 (IpSetAllLocalityPrivateParameters.c)
+ * Callees:
+ *     <none>
+ */
+
+volatile signed __int32 *__fastcall IppGetCompartment(__int64 a1, __int64 a2)
+{
+  volatile signed __int32 *result; // rax
+
+  result = *(volatile signed __int32 **)a2;
+  if ( !*(_QWORD *)a2 )
+    return IppFindCompartmentById(a1, *(_DWORD *)(a2 + 8));
+  _InterlockedIncrement(result + 4);
+  return result;
+}

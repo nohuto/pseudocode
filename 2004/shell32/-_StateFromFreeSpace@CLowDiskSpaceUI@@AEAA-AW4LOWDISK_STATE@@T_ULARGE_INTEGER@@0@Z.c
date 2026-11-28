@@ -1,0 +1,93 @@
+/*
+ * XREFs of ?_StateFromFreeSpace@CLowDiskSpaceUI@@AEAA?AW4LOWDISK_STATE@@T_ULARGE_INTEGER@@0@Z @ 0x1800C62E8
+ * Callers:
+ *     ?_GetCurrentState@CLowDiskSpaceUI@@AEAA?AW4LOWDISK_STATE@@H@Z @ 0x1800C6208 (-_GetCurrentState@CLowDiskSpaceUI@@AEAA-AW4LOWDISK_STATE@@H@Z.c)
+ * Callees:
+ *     ?SHRegGetDWORD@@YAJPEAUHKEY__@@PEBG1PEAK@Z @ 0x18007D0BC (-SHRegGetDWORD@@YAJPEAUHKEY__@@PEBG1PEAK@Z.c)
+ *     ?_CanShowStorageSenseToast@CLowDiskSpaceUI@@AEAAHW4LOWDISK_STATE@@@Z @ 0x1800C6450 (-_CanShowStorageSenseToast@CLowDiskSpaceUI@@AEAAHW4LOWDISK_STATE@@@Z.c)
+ *     ?_GetStorageHardReserveSize@CLowDiskSpaceUI@@AEAAJPEA_K@Z @ 0x1800C70E8 (-_GetStorageHardReserveSize@CLowDiskSpaceUI@@AEAAJPEA_K@Z.c)
+ *     __security_check_cookie @ 0x1801117C0 (__security_check_cookie.c)
+ *     sqrt @ 0x180112B6C (sqrt.c)
+ */
+
+__int64 __fastcall CLowDiskSpaceUI::_StateFromFreeSpace(_DWORD *a1, unsigned __int64 a2, unsigned __int64 a3)
+{
+  _BYTE *v3; // rdi
+  unsigned __int64 v4; // r15
+  unsigned __int64 v5; // r14
+  unsigned int v8; // r12d
+  double v9; // xmm6_8
+  unsigned __int64 v10; // rsi
+  __int64 v12; // rcx
+  unsigned __int64 v13; // rax
+  bool v14; // cc
+  unsigned int v15; // [rsp+20h] [rbp-68h] BYREF
+  unsigned __int64 v16; // [rsp+28h] [rbp-60h] BYREF
+
+  v3 = &unk_1805FCC30;
+  v4 = a3 >> 20;
+  v5 = a2 >> 20;
+  a1[12] = a3 >> 20;
+  v8 = 10;
+  v9 = (double)(int)(a2 >> 20);
+  while ( 1 )
+  {
+    v10 = *((unsigned int *)v3 + 2);
+    if ( a1[10] )
+      break;
+    if ( (v3[12] & 2) == 0 || v5 >> 3 <= v10 )
+      goto LABEL_6;
+    v13 = *((unsigned int *)v3 + 1);
+    if ( *(_DWORD *)v3 == a1[8] )
+    {
+      if ( v4 < v13 )
+        goto LABEL_6;
+      v14 = v4 <= (unsigned int)(v10 + 3);
+    }
+    else
+    {
+      if ( v4 < v13 )
+        goto LABEL_6;
+      v14 = v4 <= v10;
+    }
+    if ( v14 && (*(_DWORD *)v3 != 4 || a2 >= 0x8CA00000) )
+      goto LABEL_12;
+LABEL_6:
+    v3 += 36;
+    if ( v3 == (_BYTE *)&unk_1805FCD98 )
+      goto LABEL_7;
+  }
+  if ( (v3[12] & 1) == 0 )
+    goto LABEL_6;
+  if ( *(_DWORD *)v3 == 5 )
+  {
+    v12 = (unsigned int)(20 * (int)sqrt(v9));
+    if ( (unsigned int)v12 < 0x258 )
+      v12 = 600LL;
+    v16 = 0LL;
+    v10 = (unsigned int)v12;
+    if ( ((int)CLowDiskSpaceUI::_GetStorageHardReserveSize((CLowDiskSpaceUI *)v12, &v16) < 0 || !v16) && v10 < 0x2AF8 )
+      v10 = 11000LL;
+  }
+  if ( v4 > v10
+    || (unsigned int)(*(_DWORD *)v3 - 5) <= 4 && !(unsigned int)CLowDiskSpaceUI::_CanShowStorageSenseToast(a1) )
+  {
+    goto LABEL_6;
+  }
+LABEL_12:
+  a1[11] = 0;
+  v8 = *(_DWORD *)v3;
+LABEL_7:
+  if ( a1[10]
+    && SHRegGetDWORD(
+         HKEY_LOCAL_MACHINE,
+         L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\DiskSpaceChecking",
+         L"TestLowStorageStateOnSystemVolume",
+         &v15) >= 0
+    && !v15 )
+  {
+    a1[11] = 1;
+    return 3;
+  }
+  return v8;
+}

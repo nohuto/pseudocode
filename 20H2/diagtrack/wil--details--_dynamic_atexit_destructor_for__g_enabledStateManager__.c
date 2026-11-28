@@ -1,0 +1,28 @@
+/*
+ * XREFs of wil::details::_dynamic_atexit_destructor_for__g_enabledStateManager__ @ 0x1802CC930
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??_GEnabledStateManager@details@wil@@QEAAPEAXI@Z @ 0x1800F5E64 (--_GEnabledStateManager@details@wil@@QEAAPEAXI@Z.c)
+ *     ?RecordCachedUsageUnderLock@EnabledStateManager@details@wil@@AEAAXXZ @ 0x1800F6750 (-RecordCachedUsageUnderLock@EnabledStateManager@details@wil@@AEAAXXZ.c)
+ *     ?ProcessShutdownInProgress@wil@@YA_NXZ @ 0x18014C8FC (-ProcessShutdownInProgress@wil@@YA_NXZ.c)
+ */
+
+void __fastcall wil::details::_dynamic_atexit_destructor_for__g_enabledStateManager__(wil *a1)
+{
+  __int64 v1; // rdx
+  void (*v2)(unsigned int, unsigned int, unsigned int, const char *); // r8
+
+  if ( wil::ProcessShutdownInProgress(a1) )
+  {
+    wil::details::g_enabledStateManager = 0;
+    wil::details::EnabledStateManager::RecordCachedUsageUnderLock(
+      (wil::details::EnabledStateManager *)&wil::details::g_enabledStateManager,
+      v1,
+      v2);
+  }
+  else
+  {
+    wil::details::EnabledStateManager::`scalar deleting destructor'((_TP_TIMER **)&wil::details::g_enabledStateManager);
+  }
+}

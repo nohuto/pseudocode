@@ -1,0 +1,50 @@
+/*
+ * XREFs of ?_CountOfAudioFilesForHandler@CBurnAudioCDExtension@@AEAAKPEAUIDataObject@@AEBU_GUID@@@Z @ 0x1801CD868
+ * Callers:
+ *     ?_PickHandler@CBurnAudioCDExtension@@AEAAJPEAUIDataObject@@PEAU_GUID@@@Z @ 0x1801D43A8 (-_PickHandler@CBurnAudioCDExtension@@AEAAJPEAUIDataObject@@PEAU_GUID@@@Z.c)
+ * Callees:
+ *     DSA_Destroy @ 0x1800970B0 (DSA_Destroy.c)
+ *     DSA_Create @ 0x180097150 (DSA_Create.c)
+ *     __security_check_cookie @ 0x1801117C0 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x18012BF50 (_guard_dispatch_icall_nop.c)
+ *     ?_AddFileExtsForCLSID@CBurnAudioCDExtension@@AEAAXAEBU_GUID@@@Z @ 0x1801CBC24 (-_AddFileExtsForCLSID@CBurnAudioCDExtension@@AEAAXAEBU_GUID@@@Z.c)
+ */
+
+__int64 __fastcall CBurnAudioCDExtension::_CountOfAudioFilesForHandler(
+        CBurnAudioCDExtension *this,
+        struct IDataObject *a2,
+        const struct _GUID *a3)
+{
+  unsigned int *v3; // rdi
+  struct _DSA *v7; // rcx
+  HDSA v8; // rax
+  LPVOID ppv; // [rsp+30h] [rbp-28h] BYREF
+
+  *((_DWORD *)this + 15) = 0;
+  v3 = (unsigned int *)((char *)this + 56);
+  *((_DWORD *)this + 14) = 0;
+  *((_DWORD *)this + 13) = 0;
+  if ( a2 )
+  {
+    *((_DWORD *)this + 16) = 0;
+    v7 = (struct _DSA *)*((_QWORD *)this + 11);
+    if ( v7 )
+      DSA_Destroy(v7);
+    v8 = g_pfn_DSA_Create(520, 4);
+    *((_QWORD *)this + 11) = v8;
+    if ( v8 )
+    {
+      CBurnAudioCDExtension::_AddFileExtsForCLSID(this, a3);
+      if ( CoCreateInstance(&CLSID_NamespaceWalker, 0LL, 3u, &GUID_57ced8a7_3f4a_432c_9350_30f24483f74f, &ppv) >= 0 )
+      {
+        (*(void (__fastcall **)(LPVOID, struct IDataObject *, __int64))(*(_QWORD *)ppv + 24LL))(ppv, a2, 8LL);
+        (*(void (__fastcall **)(LPVOID))(*(_QWORD *)ppv + 16LL))(ppv);
+      }
+    }
+  }
+  else
+  {
+    *v3 = 1;
+  }
+  return *v3;
+}

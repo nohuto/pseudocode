@@ -1,0 +1,43 @@
+/*
+ * XREFs of ?_CreateAssocHandler@@YAJW4AHTYPE@@PEBG1PEAPEAVCAssocHandler@@@Z @ 0x180210A18
+ * Callers:
+ *     ?Next@CEnumHandlers@@UEAAJKPEAPEAUIAssocHandler@@PEAK@Z @ 0x18020EC80 (-Next@CEnumHandlers@@UEAAJKPEAPEAUIAssocHandler@@PEAK@Z.c)
+ *     ?SHCreateCAssocHandler@@YAJW4AHTYPE@@PEBG1PEAPEAVCAssocHandler@@@Z @ 0x18020F890 (-SHCreateCAssocHandler@@YAJW4AHTYPE@@PEBG1PEAPEAVCAssocHandler@@@Z.c)
+ *     ?_NextDefault@CEnumHandlers@@AEAAHPEAPEAVCAssocHandler@@@Z @ 0x180211230 (-_NextDefault@CEnumHandlers@@AEAAHPEAPEAVCAssocHandler@@@Z.c)
+ *     ?_NextOpenWithList@CEnumHandlers@@AEAAHPEAUOWL@@PEAPEAVCAssocHandler@@@Z @ 0x1802112EC (-_NextOpenWithList@CEnumHandlers@@AEAAHPEAUOWL@@PEAPEAVCAssocHandler@@@Z.c)
+ *     ?_NextStateRepo@CEnumHandlers@@AEAAHPEAPEAVCAssocHandler@@@Z @ 0x1802113D8 (-_NextStateRepo@CEnumHandlers@@AEAAHPEAPEAVCAssocHandler@@@Z.c)
+ * Callees:
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x1800DF5F0 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x1800ECC70 (_guard_dispatch_icall_nop.c)
+ *     ??0CAssocHandler@@QEAA@XZ @ 0x18020C408 (--0CAssocHandler@@QEAA@XZ.c)
+ *     ?Init@CAssocHandler@@QEAAHW4AHTYPE@@PEBG1@Z @ 0x18020D624 (-Init@CAssocHandler@@QEAAHW4AHTYPE@@PEBG1@Z.c)
+ */
+
+__int64 __fastcall _CreateAssocHandler(int a1, const unsigned __int16 *a2, WCHAR *a3, CAssocHandler **a4)
+{
+  unsigned int v8; // edi
+  CAssocHandler *v9; // rax
+  CAssocHandler *v10; // rbx
+
+  *a4 = 0LL;
+  v8 = -2147024882;
+  v9 = (CAssocHandler *)operator new((DirectUI *)0x1A8, (const struct std::nothrow_t *)&std::nothrow);
+  if ( v9 )
+    v10 = CAssocHandler::CAssocHandler(v9);
+  else
+    v10 = 0LL;
+  if ( v10 )
+  {
+    if ( (unsigned int)CAssocHandler::Init((__int64)v10, a1, a2, a3) )
+    {
+      *a4 = v10;
+      return 0;
+    }
+    else
+    {
+      (*(void (__fastcall **)(CAssocHandler *))(*(_QWORD *)v10 + 16LL))(v10);
+      return (unsigned int)-2147467259;
+    }
+  }
+  return v8;
+}

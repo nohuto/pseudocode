@@ -1,0 +1,54 @@
+/*
+ * XREFs of ?_SetSlideshowOptions@CDesktopWallpaper@@AEAAJW4DESKTOP_SLIDESHOW_OPTIONS@@I@Z @ 0x180612F00
+ * Callers:
+ *     ?_CommitModifiedState@CDesktopWallpaper@@AEAAJXZ @ 0x180611420 (-_CommitModifiedState@CDesktopWallpaper@@AEAAJXZ.c)
+ * Callees:
+ *     ?Load@CSlideshowSettings@@QEAAJ_N@Z @ 0x1800C3E1C (-Load@CSlideshowSettings@@QEAAJ_N@Z.c)
+ *     ?_Refresh@CSlideshow@@AEAAJPEAVCSetSlideshowState@@PEAH@Z @ 0x1800C441C (-_Refresh@CSlideshow@@AEAAJPEAVCSetSlideshowState@@PEAH@Z.c)
+ *     ?_EnsureSlideshow@CDesktopWallpaper@@AEAA_NXZ @ 0x1800E0A5C (-_EnsureSlideshow@CDesktopWallpaper@@AEAA_NXZ.c)
+ *     ?Release@CFileSource@@QEAAKXZ @ 0x1801E1656 (-Release@CFileSource@@QEAAKXZ.c)
+ *     ?SetShuffle@CSlideshowSettings@@QEAAJH@Z @ 0x1801E1C54 (-SetShuffle@CSlideshowSettings@@QEAAJH@Z.c)
+ *     ?Save@CSlideshowSettings@@QEAAJXZ @ 0x18069BA70 (-Save@CSlideshowSettings@@QEAAJXZ.c)
+ *     ?SetInterval@CSlideshowSettings@@QEAAJK@Z @ 0x18069BBEC (-SetInterval@CSlideshowSettings@@QEAAJK@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CDesktopWallpaper::_SetSlideshowOptions(__int64 a1, char a2, unsigned int a3)
+{
+  int v6; // ebx
+  int *v7; // r8
+  CSlideshow *v8; // rcx
+  _DWORD v10[4]; // [rsp+20h] [rbp-30h] BYREF
+  CFileSource *v11; // [rsp+30h] [rbp-20h]
+  int v12; // [rsp+38h] [rbp-18h]
+  int v13; // [rsp+3Ch] [rbp-14h]
+  int v14; // [rsp+40h] [rbp-10h]
+
+  v10[0] = 1800000;
+  v10[1] = 0;
+  v10[2] = 1000;
+  v11 = 0LL;
+  v12 = 0;
+  v13 = 0;
+  v14 = 0;
+  v6 = CSlideshowSettings::Load((CSlideshowSettings *)v10, 0);
+  if ( v6 >= 0 )
+  {
+    v6 = CSlideshowSettings::SetShuffle((CSlideshowSettings *)v10, a2 & 1);
+    if ( v6 >= 0 )
+    {
+      v6 = CSlideshowSettings::SetInterval((CSlideshowSettings *)v10, a3);
+      if ( v6 >= 0 )
+        v6 = CSlideshowSettings::Save((CSlideshowSettings *)v10);
+    }
+  }
+  if ( CDesktopWallpaper::_EnsureSlideshow((CDesktopWallpaper *)a1) && (**(_DWORD **)(a1 + 1064) & 0x8000) == 0 )
+  {
+    v8 = *(CSlideshow **)(a1 + 1056);
+    *((_BYTE *)v8 + 56) &= 0xCFu;
+    CSlideshow::_Refresh(v8, 0LL, v7);
+  }
+  if ( v11 )
+    CFileSource::Release(v11);
+  return (unsigned int)v6;
+}

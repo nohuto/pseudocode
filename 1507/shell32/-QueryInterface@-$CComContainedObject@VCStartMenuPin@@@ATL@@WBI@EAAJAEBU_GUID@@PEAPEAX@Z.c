@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?QueryInterface@?$CComContainedObject@VCStartMenuPin@@@ATL@@WBI@EAAJAEBU_GUID@@PEAPEAX@Z @ 0x18016DFC0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall ATL::CComContainedObject<CStartMenuPin>::QueryInterface(__int64 a1, struct _GUID *a2, void **a3)
+{
+  return ATL::CComContainedObject<CStartMenuPin>::QueryInterface((void *)(a1 - 24), a2, a3);
+}

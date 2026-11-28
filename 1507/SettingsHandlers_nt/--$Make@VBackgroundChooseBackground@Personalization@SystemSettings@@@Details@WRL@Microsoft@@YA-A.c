@@ -1,0 +1,30 @@
+/*
+ * XREFs of ??$Make@VBackgroundChooseBackground@Personalization@SystemSettings@@@Details@WRL@Microsoft@@YA?AV?$ComPtr@VBackgroundChooseBackground@Personalization@SystemSettings@@@12@XZ @ 0x1801417E4
+ * Callers:
+ *     ?CreateInstance@BackgroundChooseBackground@Personalization@SystemSettings@@SAJPEBUSettingDBItem@DataModel@3@PEAPEAUISettingItem@53@@Z @ 0x180142A10 (-CreateInstance@BackgroundChooseBackground@Personalization@SystemSettings@@SAJPEBUSettingDBItem@.c)
+ * Callees:
+ *     ?_Add_vtordisp2@?$basic_ios@GU?$char_traits@G@std@@@std@@UEAAXXZ @ 0x18000D550 (-_Add_vtordisp2@-$basic_ios@GU-$char_traits@G@std@@@std@@UEAAXXZ.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x180011DF8 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     ??0BackgroundChooseBackground@Personalization@SystemSettings@@QEAA@XZ @ 0x18014200C (--0BackgroundChooseBackground@Personalization@SystemSettings@@QEAA@XZ.c)
+ */
+
+// Hidden C++ exception states: #wind=3
+__int64 *__fastcall Microsoft::WRL::Details::Make<SystemSettings::Personalization::BackgroundChooseBackground>(
+        __int64 *a1)
+{
+  SystemSettings::Personalization::BackgroundChooseBackground *v2; // rax
+  __int64 v3; // rbp
+
+  *a1 = 0LL;
+  v2 = (SystemSettings::Personalization::BackgroundChooseBackground *)operator new(
+                                                                        0xD8uLL,
+                                                                        (const struct std::nothrow_t *)&std::nothrow);
+  if ( v2 )
+  {
+    v3 = SystemSettings::Personalization::BackgroundChooseBackground::BackgroundChooseBackground(v2);
+    if ( *a1 )
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)*a1 + 16LL))(*a1);
+    *a1 = v3;
+  }
+  return a1;
+}

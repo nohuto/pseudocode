@@ -1,0 +1,70 @@
+/*
+ * XREFs of ?WLAlloc@@YAPEAX_K@Z @ 0x14005ED18
+ * Callers:
+ *     ?GetUMgrCredentials@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@PEAU_CRED_PROV_CREDENTIAL@@@Z @ 0x140004EE0 (-GetUMgrCredentials@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@PEAU_CRED_PROV_CREDENTIAL@@@Z.c)
+ *     ?WlAccessibilityOnBoot@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@@Z @ 0x14000C8EC (-WlAccessibilityOnBoot@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@@Z.c)
+ *     ?WlAccessibilityOnLogon@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@H@Z @ 0x14000D2AC (-WlAccessibilityOnLogon@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@H@Z.c)
+ *     ?WlAccessibilitypCompareConfiguration@@YAKPEAUHKEY__@@0@Z @ 0x14000F7B8 (-WlAccessibilitypCompareConfiguration@@YAKPEAUHKEY__@@0@Z.c)
+ *     ?WlAccessibilitypConstructSATKeyName@@YAKKPEAPEAG@Z @ 0x14000FA60 (-WlAccessibilitypConstructSATKeyName@@YAKKPEAPEAG@Z.c)
+ *     ?WlAccessibilitypCopyConfiguration@@YAKPEAUHKEY__@@0H@Z @ 0x14000FC50 (-WlAccessibilitypCopyConfiguration@@YAKPEAUHKEY__@@0H@Z.c)
+ *     ?WlAccessibilitypCopyRegTreeWithoutACLs@@YAKPEAUHKEY__@@0_N@Z @ 0x14000FF6C (-WlAccessibilitypCopyRegTreeWithoutACLs@@YAKPEAUHKEY__@@0_N@Z.c)
+ *     ?WlAccessibilitypDuplicateKeyValues@@YAKPEAUHKEY__@@0@Z @ 0x140010424 (-WlAccessibilitypDuplicateKeyValues@@YAKPEAUHKEY__@@0@Z.c)
+ *     ?RegAllocAndQueryWinlogonSZ@CGlobalStore@@QEAAKPEBGPEAPEAG@Z @ 0x140013284 (-RegAllocAndQueryWinlogonSZ@CGlobalStore@@QEAAKPEBGPEAPEAG@Z.c)
+ *     ?WLGeneric_TimeoutHandler_Logged_On_Execute@@YAKPEAU_StateMachineCallContext@@@Z @ 0x140014370 (-WLGeneric_TimeoutHandler_Logged_On_Execute@@YAKPEAU_StateMachineCallContext@@@Z.c)
+ *     ?GetNextProcessFromJob@@YAPEAXPEAX@Z @ 0x14001624C (-GetNextProcessFromJob@@YAPEAXPEAX@Z.c)
+ *     ?StartProcessInJob@@YAKPEAU_PROCESS_INFORMATION@@KPEAPEAU_WINLOGON_JOB@@@Z @ 0x140016998 (-StartProcessInJob@@YAKPEAU_PROCESS_INFORMATION@@KPEAPEAU_WINLOGON_JOB@@@Z.c)
+ *     ?WLGeneric_LockScreen_Execute@@YAKPEAU_StateMachineCallContext@@@Z @ 0x140018BD0 (-WLGeneric_LockScreen_Execute@@YAKPEAU_StateMachineCallContext@@@Z.c)
+ *     ?WLGeneric_Unlocking_Execute@@YAKPEAU_StateMachineCallContext@@@Z @ 0x14001AA60 (-WLGeneric_Unlocking_Execute@@YAKPEAU_StateMachineCallContext@@@Z.c)
+ *     ?LockoutHandleFailedLogon@@YAHPEAT_LARGE_INTEGER@@HH@Z @ 0x14001C0F8 (-LockoutHandleFailedLogon@@YAHPEAT_LARGE_INTEGER@@HH@Z.c)
+ *     ?AllocAndGetAlternateShell@@YAHPEAPEAG@Z @ 0x14001ED80 (-AllocAndGetAlternateShell@@YAHPEAPEAG@Z.c)
+ *     ?AuthenticateUser@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@W4_SECURITY_LOGON_TYPE@@PEAXPEAU_CRED_PROV_CREDENTIAL@@PEAU_LUID@@PEAPEAXPEAU_QUOTA_LIMITS@@5PEAKPEAJ8PEAH@Z @ 0x14001EFF0 (-AuthenticateUser@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@W4_SECURITY_LOGON_TYPE@@PEAXPEAU_CRED_PROV_CREDE.c)
+ *     ?DisplayDisconnectRefusedMessage@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@K@Z @ 0x140020860 (-DisplayDisconnectRefusedMessage@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@K@Z.c)
+ *     ?DisplayWaitDisconnectStatusMessage@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@K@Z @ 0x140020AEC (-DisplayWaitDisconnectStatusMessage@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@K@Z.c)
+ *     ?GetProcessBaseName@@YAHPEAXPEAGK@Z @ 0x1400211A0 (-GetProcessBaseName@@YAHPEAXPEAGK@Z.c)
+ *     ?GetUserDisplayName@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@PEAG1PEAPEAGPEA_K23@Z @ 0x1400212E0 (-GetUserDisplayName@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@PEAG1PEAPEAGPEA_K23@Z.c)
+ *     ?ReadSysProcsFromRegistry@@YAXXZ @ 0x140021B4C (-ReadSysProcsFromRegistry@@YAXXZ.c)
+ *     ?TSJobCallback@@YAXPEAXE@Z @ 0x140022620 (-TSJobCallback@@YAXPEAXE@Z.c)
+ *     ?WLGeneric_NotifyLogon_Execute@@YAKPEAU_StateMachineCallContext@@@Z @ 0x140027150 (-WLGeneric_NotifyLogon_Execute@@YAKPEAU_StateMachineCallContext@@@Z.c)
+ *     ?WLGeneric_ShellStartup_Execute@@YAKPEAU_StateMachineCallContext@@@Z @ 0x140028B80 (-WLGeneric_ShellStartup_Execute@@YAKPEAU_StateMachineCallContext@@@Z.c)
+ *     ?MprChangeNotifyHelper@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@H@Z @ 0x14002A400 (-MprChangeNotifyHelper@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@H@Z.c)
+ *     ?SuspendComputer@@YAKHHHH@Z @ 0x14002B588 (-SuspendComputer@@YAKHHHH@Z.c)
+ *     ?WlRemindersDisplay@@YAKW4WlReminderType@@PEAX1H@Z @ 0x14002BCCC (-WlRemindersDisplay@@YAKW4WlReminderType@@PEAX1H@Z.c)
+ *     ?CreateLowPrivilegedTokenForScreenSaver@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@PEAPEAX@Z @ 0x14002D590 (-CreateLowPrivilegedTokenForScreenSaver@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@PEAPEAX@Z.c)
+ *     ?ValidateScreenSaver@@YAHPEAU_WLSM_GLOBAL_CONTEXT@@PEAUSCREEN_SAVER_DATA@@@Z @ 0x14002DC28 (-ValidateScreenSaver@@YAHPEAU_WLSM_GLOBAL_CONTEXT@@PEAUSCREEN_SAVER_DATA@@@Z.c)
+ *     ?CreateBackupRestoreWizard@@YAKPEBGPEAXGPEAPEAU_WIZARD_CONTEXT@@@Z @ 0x14002E168 (-CreateBackupRestoreWizard@@YAKPEBGPEAXGPEAPEAU_WIZARD_CONTEXT@@@Z.c)
+ *     ?GetDesktopName@CSession@@SAHPEAUHDESK__@@PEAPEAG@Z @ 0x140030630 (-GetDesktopName@CSession@@SAHPEAUHDESK__@@PEAPEAG@Z.c)
+ *     ?Initialize@CSession@@QEAAKPEAVCGlobalStore@@@Z @ 0x140030A38 (-Initialize@CSession@@QEAAKPEAVCGlobalStore@@@Z.c)
+ *     ?SetInactivitySettings@CSession@@QEAAKU_INACTIVITY_SETTINGS@@@Z @ 0x14003C938 (-SetInactivitySettings@CSession@@QEAAKU_INACTIVITY_SETTINGS@@@Z.c)
+ *     ?AllocServerName@@YAPEAGPEAU_UNICODE_STRING@@@Z @ 0x140040484 (-AllocServerName@@YAPEAGPEAU_UNICODE_STRING@@@Z.c)
+ *     ?BuildEnvironmentPath@@YAHPEAPEAXPEBG1@Z @ 0x140040A68 (-BuildEnvironmentPath@@YAHPEAPEAXPEBG1@Z.c)
+ *     ?CreatePreNotifyEnvironment@CUser@@QEAAKPEAPEAG@Z @ 0x140040DC0 (-CreatePreNotifyEnvironment@CUser@@QEAAKPEAPEAG@Z.c)
+ *     ?GetLastLogonInfoMessage@CUser@@QEAAPEAGXZ @ 0x14004228C (-GetLastLogonInfoMessage@CUser@@QEAAPEAGXZ.c)
+ *     ?GetPwdResetInfo@CUser@@QEAAJPEAU_FILETIME@@PEAPEAG@Z @ 0x140042FD4 (-GetPwdResetInfo@CUser@@QEAAJPEAU_FILETIME@@PEAPEAG@Z.c)
+ *     ?RetrieveLastLogonInfo@CUser@@QEAAKXZ @ 0x1400459F8 (-RetrieveLastLogonInfo@CUser@@QEAAKXZ.c)
+ *     ?AllocAndExpandEnvironmentStrings@@YAPEAGPEBG@Z @ 0x140048E88 (-AllocAndExpandEnvironmentStrings@@YAPEAGPEBG@Z.c)
+ *     ?NotifySetEnvironmentVariableUnicode@@YAKPEAPEAGPEBGPEAU_UNICODE_STRING@@@Z @ 0x1400490A8 (-NotifySetEnvironmentVariableUnicode@@YAKPEAPEAGPEBGPEAU_UNICODE_STRING@@@Z.c)
+ *     ?UpdateEnvironment@@YAKPEAPEAX@Z @ 0x14004986C (-UpdateEnvironment@@YAKPEAPEAX@Z.c)
+ *     ?GetLegalNotices@@YAKPEBGPEAU_LEGALINFO@@@Z @ 0x140049F78 (-GetLegalNotices@@YAKPEBGPEAU_LEGALINFO@@@Z.c)
+ *     ?WLGeneric_Start_Execute@@YAKPEAU_StateMachineCallContext@@@Z @ 0x14004B4B0 (-WLGeneric_Start_Execute@@YAKPEAU_StateMachineCallContext@@@Z.c)
+ *     ?AllocAndLoadStringHelper@@YAPEAGI@Z @ 0x14004EBCC (-AllocAndLoadStringHelper@@YAPEAGI@Z.c)
+ *     ?GetFriendlyName@@YAPEAGXZ @ 0x14004F3F8 (-GetFriendlyName@@YAPEAGXZ.c)
+ *     ?GetInputDesktopNameEx@@YAKPEAUHDESK__@@PEAPEAG@Z @ 0x14004F4BC (-GetInputDesktopNameEx@@YAKPEAUHDESK__@@PEAPEAG@Z.c)
+ *     ?RequestCredentials@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@W4_WLUI_REQUEST_REASON@@W4_WLUI_REQUEST_FLAGS@@PEAU_CRED_PROV_CREDENTIAL@@3PEAI@Z @ 0x1400518F8 (-RequestCredentials@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@W4_WLUI_REQUEST_REASON@@W4_WLUI_REQUEST_FLAGS@.c)
+ *     ?TestTokenPrivilege@@YAHPEAXK@Z @ 0x140052050 (-TestTokenPrivilege@@YAHPEAXK@Z.c)
+ *     ?CreateAccessAllowedAce@@YAPEAXPEAXKEE@Z @ 0x14005E350 (-CreateAccessAllowedAce@@YAPEAXPEAXKEE@Z.c)
+ *     CreateSecurityDescriptor @ 0x14005E4E0 (CreateSecurityDescriptor.c)
+ *     DuplicateSID @ 0x14005E954 (DuplicateSID.c)
+ *     UHReportBootGood @ 0x140060348 (UHReportBootGood.c)
+ *     ?SetDefaultWinstaSecurity@@YAKPEAUHWINSTA__@@PEAPEAX@Z @ 0x140060BC0 (-SetDefaultWinstaSecurity@@YAKPEAUHWINSTA__@@PEAPEAX@Z.c)
+ *     AddUserToWinsta @ 0x140061110 (AddUserToWinsta.c)
+ * Callees:
+ *     <none>
+ */
+
+LPVOID __fastcall WLAlloc(SIZE_T a1)
+{
+  HANDLE ProcessHeap; // rax
+
+  ProcessHeap = GetProcessHeap();
+  return HeapAlloc(ProcessHeap, 8u, a1);
+}

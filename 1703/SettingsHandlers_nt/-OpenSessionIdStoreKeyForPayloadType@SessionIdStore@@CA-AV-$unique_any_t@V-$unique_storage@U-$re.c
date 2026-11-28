@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?OpenSessionIdStoreKeyForPayloadType@SessionIdStore@@CA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAUHKEY__@@P6AJPEAU1@@Z$1?RegCloseKey@@YAJ0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@$0A@$$T@details@wil@@@details@wil@@@wil@@W4PayloadType@@K@Z @ 0x180245704
+ * Callers:
+ *     ?StoreSessionId@SessionIdStore@@QEBAXW4PayloadType@@AEBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@1@Z @ 0x1802468E4 (-StoreSessionId@SessionIdStore@@QEBAXW4PayloadType@@AEBV-$basic_string@GU-$char_traits@G@std@@V-.c)
+ * Callees:
+ *     ?_Tidy@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAAX_N_K@Z @ 0x1800104E4 (-_Tidy@-$basic_string@GU-$char_traits@G@std@@V-$allocator@G@2@@std@@QEAAX_N_K@Z.c)
+ *     __security_check_cookie @ 0x18001B5E0 (__security_check_cookie.c)
+ *     ?_Throw_Win32@in1diag3@details@wil@@YAXPEAXIPEBDK@Z @ 0x18006E62C (-_Throw_Win32@in1diag3@details@wil@@YAXPEAXIPEBDK@Z.c)
+ *     ?reset@?$unique_storage@U?$resource_policy@PEAUHKEY__@@P6AJPEAU1@@Z$1?RegCloseKey@@YAJ0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAAXPEAUHKEY__@@@Z @ 0x18010B65C (-reset@-$unique_storage@U-$resource_policy@PEAUHKEY__@@P6AJPEAU1@@Z$1-RegCloseKey@@YAJ0@ZU-$inte.c)
+ *     ?GetSubkeyForPayloadType@SessionIdStore@@CA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@W4PayloadType@@@Z @ 0x18011A028 (-GetSubkeyForPayloadType@SessionIdStore@@CA-AV-$basic_string@GU-$char_traits@G@std@@V-$allocator.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+PHKEY __fastcall SessionIdStore::OpenSessionIdStoreKeyForPayloadType(PHKEY phkResult)
+{
+  const WCHAR *v2; // rdx
+  unsigned __int32 Key; // eax
+  LPCWSTR lpSubKey[4]; // [rsp+68h] [rbp-30h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+0h]
+
+  SessionIdStore::GetSubkeyForPayloadType(lpSubKey);
+  *phkResult = 0LL;
+  wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,0,std::nullptr_t>>::reset(
+    phkResult,
+    0LL);
+  v2 = (const WCHAR *)lpSubKey;
+  if ( lpSubKey[3] >= (LPCWSTR)8 )
+    v2 = lpSubKey[0];
+  Key = RegCreateKeyExW(HKEY_CURRENT_USER, v2, 0, 0LL, 1u, 0x106u, 0LL, phkResult, 0LL);
+  if ( Key )
+    wil::details::in1diag3::_Throw_Win32(
+      retaddr,
+      (void *)0x30,
+      (__int64)"internal\\shell\\inc\\sessionidstore.h",
+      (const char *)Key);
+  std::wstring::_Tidy((void **)lpSubKey, 1, 0LL);
+  return phkResult;
+}

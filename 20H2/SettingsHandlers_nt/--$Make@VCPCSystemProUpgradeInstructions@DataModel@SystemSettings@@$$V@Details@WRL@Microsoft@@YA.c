@@ -1,0 +1,43 @@
+/*
+ * XREFs of ??$Make@VCPCSystemProUpgradeInstructions@DataModel@SystemSettings@@$$V@Details@WRL@Microsoft@@YA?AV?$ComPtr@VCPCSystemProUpgradeInstructions@DataModel@SystemSettings@@@12@XZ @ 0x18008BB1C
+ * Callers:
+ *     ?CreateInstance@CPCSystemProUpgradeInstructions@DataModel@SystemSettings@@SAJPEBUSettingDBItem@23@PEAPEAUISettingItem@23@@Z @ 0x180080210 (-CreateInstance@CPCSystemProUpgradeInstructions@DataModel@SystemSettings@@SAJPEBUSettingDBItem@2.c)
+ * Callees:
+ *     ??0CPCSystemProUpgradeMessage@DataModel@SystemSettings@@QEAA@XZ @ 0x18008631C (--0CPCSystemProUpgradeMessage@DataModel@SystemSettings@@QEAA@XZ.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x18023D2E0 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     memset_0 @ 0x18023D59D (memset_0.c)
+ *     _guard_dispatch_icall_nop @ 0x18023E130 (_guard_dispatch_icall_nop.c)
+ */
+
+// Hidden C++ exception states: #wind=3
+SystemSettings::DataModel::CPCSystemProUpgradeMessage **__fastcall Microsoft::WRL::Details::Make<SystemSettings::DataModel::CPCSystemProUpgradeInstructions,>(
+        SystemSettings::DataModel::CPCSystemProUpgradeMessage **a1)
+{
+  SystemSettings::DataModel::CPCSystemProUpgradeMessage *v2; // rax
+  SystemSettings::DataModel::CPCSystemProUpgradeMessage *v3; // rbx
+
+  *a1 = 0LL;
+  v2 = (SystemSettings::DataModel::CPCSystemProUpgradeMessage *)operator new(
+                                                                  0xF0uLL,
+                                                                  (const struct std::nothrow_t *)&std::nothrow);
+  v3 = v2;
+  if ( v2 )
+  {
+    memset_0(v2, 0, 0xF0uLL);
+    SystemSettings::DataModel::CPCSystemProUpgradeMessage::CPCSystemProUpgradeMessage(v3);
+    *(_QWORD *)v3 = &SystemSettings::DataModel::CPCSystemProUpgradeInstructions::`vftable'{for `SystemSettings::DataModel::ISettingItem'};
+    *((_QWORD *)v3 + 1) = &SystemSettings::Personalization::ThemePreviewItem::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,IWeakReferenceSource,SystemSettings::DataModel::ISettingItemTelemetry,SystemSettings::DataModel::ISettingsAppNotification,SystemSettings::DataModel::ISettingItem2,Microsoft::WRL::FtmBase>'};
+    *((_QWORD *)v3 + 2) = &SystemSettings::Input::CInputPrecisionTouchPadThreeFingerGestureText::`vftable'{for `SystemSettings::DataModel::ISettingItemTelemetry'};
+    *((_QWORD *)v3 + 3) = &SystemSettings::Input::CInputPrecisionTouchPadText::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,SystemSettings::DataModel::ISettingsAppNotification,SystemSettings::DataModel::ISettingItem2,Microsoft::WRL::FtmBase>'};
+    *((_QWORD *)v3 + 4) = &SystemSettings::DataModel::CLocationOffString::`vftable'{for `SystemSettings::DataModel::ISettingItem2'};
+    *((_QWORD *)v3 + 5) = &SystemSettings::RadialControllerSettings::CDevicesRadialControllerGlobalToolSlot::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>>'};
+    *((_QWORD *)v3 + 26) = &SystemSettings::DataModel::CPCSystemActivationLink::`vftable';
+    if ( *a1 )
+      (*(void (__fastcall **)(SystemSettings::DataModel::CPCSystemProUpgradeMessage *))(*(_QWORD *)*a1 + 16LL))(*a1);
+    *a1 = v3;
+    v3 = 0LL;
+  }
+  if ( v3 )
+    operator delete(v3);
+  return a1;
+}

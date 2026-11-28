@@ -1,0 +1,14 @@
+/*
+ * XREFs of _nlohmann::basic_json_std::map_std::vector_std::basic_string_char_std::char_traits_char__std::allocator_char____bool___int64_unsigned___int64_double_std::allocator_::json_pointer::unescape_::_1_::dtor$2 @ 0x1802B7D07
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall nlohmann::basic_json_std::map_std::vector_std::basic_string_char_std::char_traits_char__std::allocator_char____bool___int64_unsigned___int64_double_std::allocator_::json_pointer::unescape_::_1_::dtor_2(
+        __int64 a1,
+        __int64 a2)
+{
+  std::string::_Tidy_deallocate((char **)(a2 + 32));
+}

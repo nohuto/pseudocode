@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?HandleNotification@CUserTile@DataModel@SystemSettings@@UEAAXW4UserManagerUpdate@23@@Z @ 0x1801C4020
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?OnValueChanged@CSettingBase@DataModel@SystemSettings@@QEAAXPEBG@Z @ 0x180005B00 (-OnValueChanged@CSettingBase@DataModel@SystemSettings@@QEAAXPEBG@Z.c)
+ *     ?_Add_vtordisp2@?$basic_ios@GU?$char_traits@G@std@@@std@@UEAAXXZ @ 0x18000D550 (-_Add_vtordisp2@-$basic_ios@GU-$char_traits@G@std@@@std@@UEAAXXZ.c)
+ */
+
+void __fastcall SystemSettings::DataModel::CUserTile::HandleNotification(__int64 a1, int a2)
+{
+  if ( a2 )
+  {
+    if ( a2 != 1 )
+      return;
+    (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)(a1 - 184) + 168LL))(a1 - 184, 0LL);
+  }
+  SystemSettings::DataModel::CSettingBase::OnValueChanged((RTL_SRWLOCK *)(a1 - 184), L"Description");
+  SystemSettings::DataModel::CSettingBase::OnValueChanged((RTL_SRWLOCK *)(a1 - 184), (const WCHAR *)&stru_1802FE670);
+  SystemSettings::DataModel::CSettingBase::OnValueChanged((RTL_SRWLOCK *)(a1 - 184), (const WCHAR *)&stru_1802FEA10);
+  SystemSettings::DataModel::CSettingBase::OnValueChanged((RTL_SRWLOCK *)(a1 - 184), (const WCHAR *)&stru_1802FEA28);
+}

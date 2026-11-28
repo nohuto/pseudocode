@@ -1,0 +1,12 @@
+/*
+ * XREFs of _BadgeWindowPositionCache::ViewDestroyed_::_1_::dtor$0 @ 0x1801E6BE9
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall BadgeWindowPositionCache::ViewDestroyed_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  Microsoft::WRL::ComPtr<IComponentUIEventHandler>::~ComPtr<IComponentUIEventHandler>((__int64 *)(a2 + 80));
+}

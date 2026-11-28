@@ -1,0 +1,12 @@
+/*
+ * XREFs of ??_9IPropertyValueStatics@Foundation@Windows@@$BJA@AA @ 0x1800DA570
+ * Callers:
+ *     ??$SetValue@PEAUHSTRING__@@@PropertySetHelper@ShellHelpers@Internal@Windows@@AEAAJPEAUHSTRING__@@P8IPropertyValueStatics@Foundation@3@EAAJ0PEAPEAUIInspectable@@@Z0@Z @ 0x180165004 (--$SetValue@PEAUHSTRING__@@@PropertySetHelper@ShellHelpers@Internal@Windows@@AEAAJPEAUHSTRING__@.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall  Windows::Foundation::IPropertyValueStatics::`vcall'{144,{flat}}(__int64 a1)
+{
+  return (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a1 + 144LL))(a1);
+}

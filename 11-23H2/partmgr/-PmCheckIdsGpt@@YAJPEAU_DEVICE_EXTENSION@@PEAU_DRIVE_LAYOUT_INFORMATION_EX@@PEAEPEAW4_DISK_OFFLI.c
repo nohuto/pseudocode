@@ -1,9 +1,9 @@
 /*
- * XREFs of ?PmCheckIdsGpt@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@PEAEPEAW4_DISK_OFFLINE_REASON@@@Z @ 0x1C001CBF0
+ * XREFs of ?PmCheckIdsGpt@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@PEAEPEAW4_DISK_OFFLINE_REASON@@@Z @ 0x1C001DFE0
  * Callers:
- *     ?PmCheckIds@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@PEAEPEAW4_DISK_OFFLINE_REASON@@@Z @ 0x1C0003CEC (-PmCheckIds@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@PEAEPEAW4_DISK_OFFLINE_.c)
+ *     ?PmCheckIds@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@PEAEPEAW4_DISK_OFFLINE_REASON@@@Z @ 0x1C0003D1C (-PmCheckIds@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@PEAEPEAW4_DISK_OFFLINE_.c)
  * Callees:
- *     ?PmIsRedundantPath@@YAJPEAU_DEVICE_EXTENSION@@0PEAE@Z @ 0x1C0026C38 (-PmIsRedundantPath@@YAJPEAU_DEVICE_EXTENSION@@0PEAE@Z.c)
+ *     ?PmIsRedundantPath@@YAJPEAU_DEVICE_EXTENSION@@0PEAE@Z @ 0x1C0028170 (-PmIsRedundantPath@@YAJPEAU_DEVICE_EXTENSION@@0PEAE@Z.c)
  */
 
 __int64 __fastcall PmCheckIdsGpt(
@@ -13,7 +13,7 @@ __int64 __fastcall PmCheckIdsGpt(
         enum _DISK_OFFLINE_REASON *a4)
 {
   unsigned int IsRedundantPath; // ebp
-  char *DeviceExtension; // r13
+  __int64 v6; // r13
   __int64 v10; // rax
   struct _DEVICE_EXTENSION **v11; // rax
   DWORD PartitionCount; // r10d
@@ -31,14 +31,14 @@ __int64 __fastcall PmCheckIdsGpt(
   char **v24; // rcx
   _OWORD Buffer[3]; // [rsp+20h] [rbp-68h] BYREF
   unsigned __int8 v27; // [rsp+98h] [rbp+10h] BYREF
-  unsigned __int8 NewElement; // [rsp+A0h] [rbp+18h] BYREF
+  BOOLEAN NewElement; // [rsp+A0h] [rbp+18h] BYREF
 
   memset(Buffer, 0, 40);
   IsRedundantPath = 0;
-  DeviceExtension = (char *)PmControlObject->DeviceExtension;
+  v6 = *((_QWORD *)PmControlObject + 8);
   v27 = 0;
   *a3 = 0;
-  v10 = *(_QWORD *)&a2->Mbr.Signature - *(_QWORD *)&GUID_NULL.Data1;
+  v10 = *(_QWORD *)&a2->Mbr - *(_QWORD *)&GUID_NULL.Data1;
   NewElement = 0;
   *(_DWORD *)a4 = 4;
   if ( !v10 )
@@ -46,7 +46,7 @@ __int64 __fastcall PmCheckIdsGpt(
   if ( v10 )
   {
     *(_OWORD *)((char *)&Buffer[1] + 8) = *(_OWORD *)&a2->Mbr.Signature;
-    v11 = (struct _DEVICE_EXTENSION **)RtlLookupElementGenericTableAvl((PRTL_AVL_TABLE)(DeviceExtension + 296), Buffer);
+    v11 = (struct _DEVICE_EXTENSION **)RtlLookupElementGenericTableAvl((PRTL_AVL_TABLE)(v6 + 296), Buffer);
     if ( v11 )
     {
       IsRedundantPath = PmIsRedundantPath(a1, v11[2], &v27);
@@ -69,7 +69,7 @@ LABEL_19:
       return IsRedundantPath;
     *(_OWORD *)((char *)&Buffer[1] + 8) = *(_OWORD *)&a2->Mbr.Signature;
     inserted = (struct _DEVICE_EXTENSION *)RtlInsertElementGenericTableAvl(
-                                             (PRTL_AVL_TABLE)(DeviceExtension + 296),
+                                             (PRTL_AVL_TABLE)(v6 + 296),
                                              Buffer,
                                              0x28u,
                                              &NewElement);
@@ -91,11 +91,7 @@ LABEL_33:
       while ( 1 )
       {
         *(GUID *)((char *)&Buffer[1] + 8) = a2->PartitionEntry[v22].Gpt.PartitionId;
-        v23 = (char *)RtlInsertElementGenericTableAvl(
-                        (PRTL_AVL_TABLE)(DeviceExtension + 296),
-                        Buffer,
-                        0x28u,
-                        &NewElement);
+        v23 = (char *)RtlInsertElementGenericTableAvl((PRTL_AVL_TABLE)(v6 + 296), Buffer, 0x28u, &NewElement);
         if ( !v23 )
           break;
         v24 = (char **)*((_QWORD *)a1 + 80);
@@ -128,7 +124,7 @@ LABEL_18:
     if ( v13 >= PartitionCount )
       goto LABEL_19;
   }
-  v16 = *((_QWORD *)v14 + 12) - *(_QWORD *)&a2->Mbr.Signature;
+  v16 = *((_QWORD *)v14 + 12) - *(_QWORD *)&a2->Mbr;
   if ( !v16 )
     v16 = *((_QWORD *)v14 + 13) - *(_QWORD *)a2->Gpt.DiskId.Data4;
   if ( !v16 )
@@ -139,7 +135,7 @@ LABEL_18:
   {
 LABEL_17:
     *(_OWORD *)((char *)&Buffer[1] + 8) = *((_OWORD *)v14 + 6);
-    if ( RtlLookupElementGenericTableAvl((PRTL_AVL_TABLE)(DeviceExtension + 296), Buffer) )
+    if ( RtlLookupElementGenericTableAvl((PRTL_AVL_TABLE)(v6 + 296), Buffer) )
       return IsRedundantPath;
     goto LABEL_18;
   }

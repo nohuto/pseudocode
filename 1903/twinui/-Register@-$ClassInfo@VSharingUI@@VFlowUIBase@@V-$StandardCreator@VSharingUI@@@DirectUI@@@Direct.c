@@ -1,0 +1,78 @@
+/*
+ * XREFs of ?Register@?$ClassInfo@VSharingUI@@VFlowUIBase@@V?$StandardCreator@VSharingUI@@@DirectUI@@@DirectUI@@CAJPEAUHINSTANCE__@@PEBGPEBQEBUPropertyInfo@2@I_N@Z @ 0x1803ADF48
+ * Callers:
+ *     ?SharingUI_Register@@YAJXZ @ 0x1803AE0A0 (-SharingUI_Register@@YAJXZ.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1800C7AC0 (_guard_dispatch_icall_nop.c)
+ *     ?Create@?$ClassInfo@VSharingUI@@VFlowUIBase@@V?$StandardCreator@VSharingUI@@@DirectUI@@@DirectUI@@CAJPEAUHINSTANCE__@@PEBG_NPEBQEBUPropertyInfo@2@IPEAPEAV12@@Z @ 0x1803ACA7C (-Create@-$ClassInfo@VSharingUI@@VFlowUIBase@@V-$StandardCreator@VSharingUI@@@DirectUI@@@DirectUI.c)
+ */
+
+__int64 __fastcall DirectUI::ClassInfo<SharingUI,FlowUIBase,DirectUI::StandardCreator<SharingUI>>::Register(
+        _RTL_CRITICAL_SECTION *hModule,
+        DirectUI::IClassInfo *pszName,
+        const DirectUI::PropertyInfo **ppPI,
+        unsigned int cPI)
+{
+  int v4; // ebx
+  DirectUI::ClassInfo<PermissionsUI,DirectUI::Element,DirectUI::EmptyCreator<PermissionsUI> > *v5; // rcx
+  DirectUI::IClassInfo *ClassInfoPtr; // rax
+  struct _RTL_CRITICAL_SECTION *FactoryLock; // rax
+  DirectUI::ClassInfo<PermissionsUI,DirectUI::Element,DirectUI::EmptyCreator<PermissionsUI> > *v8; // rcx
+  struct DirectUI::IClassInfo *v9; // rax
+  const wchar_t *v10; // rdx
+  HINSTANCE__ *v11; // rcx
+  bool v12; // r8
+  const DirectUI::PropertyInfo *const *v13; // r9
+  DirectUI::ClassInfo<SharingUI,FlowUIBase,DirectUI::StandardCreator<SharingUI> > *v14; // rdi
+  unsigned int ppPIa; // [rsp+20h] [rbp-28h]
+  DirectUI::CritSecLock lock; // [rsp+50h] [rbp+8h] BYREF
+  DirectUI::IClassInfo *pCI; // [rsp+58h] [rbp+10h] BYREF
+  DirectUI::ClassInfo<SharingUI,FlowUIBase,DirectUI::StandardCreator<SharingUI> > *v19; // [rsp+60h] [rbp+18h] BYREF
+
+  v19 = (DirectUI::ClassInfo<SharingUI,FlowUIBase,DirectUI::StandardCreator<SharingUI> > *)ppPI;
+  pCI = pszName;
+  lock._pacs = hModule;
+  v4 = 0;
+  if ( DirectUI::Element::GetClassInfoPtr((DirectUI::ClassInfo<PermissionsUI,DirectUI::Element,DirectUI::EmptyCreator<PermissionsUI> > *)hModule) )
+  {
+    ClassInfoPtr = DirectUI::Element::GetClassInfoPtr(v5);
+    ClassInfoPtr->AddRef(ClassInfoPtr);
+  }
+  else
+  {
+    v4 = DirectUI::Element::Register();
+  }
+  if ( v4 >= 0 )
+  {
+    FactoryLock = (struct _RTL_CRITICAL_SECTION *)DirectUI::Element::GetFactoryLock();
+    DirectUI::CritSecLock::CritSecLock(&lock, FactoryLock);
+    v9 = DirectUI::Element::GetClassInfoPtr(v8);
+    if ( DirectUI::ClassInfoBase::ClassExist(&pCI, 0LL, 0, v9, (HINSTANCE)&CLSID_OpenControlPanel, L"SharingUI", 0) )
+    {
+      v4 = 0;
+      SharingUI::s_pClassInfo = pCI;
+    }
+    else
+    {
+      SharingUI::s_pClassInfo = 0LL;
+      v4 = DirectUI::ClassInfo<SharingUI,FlowUIBase,DirectUI::StandardCreator<SharingUI>>::Create(
+             v11,
+             v10,
+             v12,
+             v13,
+             ppPIa,
+             (DirectUI::ClassInfo<PermissionsUI,DirectUI::Element,DirectUI::EmptyCreator<PermissionsUI> > **)&v19);
+      if ( v4 >= 0 )
+      {
+        v14 = v19;
+        v4 = DirectUI::ClassInfoBase::Register(v19);
+        if ( v4 < 0 )
+          v14->Destroy(v14);
+        else
+          SharingUI::s_pClassInfo = v14;
+      }
+    }
+    DirectUI::CritSecLock::~CritSecLock(&lock);
+  }
+  return (unsigned int)v4;
+}

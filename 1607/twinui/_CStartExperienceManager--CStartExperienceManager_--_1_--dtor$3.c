@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CStartExperienceManager::CStartExperienceManager_::_1_::dtor$3 @ 0x1801F70B6
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CStartExperienceManager::CStartExperienceManager_::_1_::dtor_3(__int64 a1, __int64 a2)
+{
+  return Windows::Internal::GitEventSource<Windows::Foundation::ITypedEventHandler<Windows::ApplicationModel::Activation::SplashScreen *,IInspectable *>,Microsoft::WRL::InvokeModeOptions<-2>>::~GitEventSource<Windows::Foundation::ITypedEventHandler<Windows::ApplicationModel::Activation::SplashScreen *,IInspectable *>,Microsoft::WRL::InvokeModeOptions<-2>>(*(_QWORD *)(a2 + 64) + 152LL);
+}

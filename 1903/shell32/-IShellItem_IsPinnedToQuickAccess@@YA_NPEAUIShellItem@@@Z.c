@@ -1,0 +1,37 @@
+/*
+ * XREFs of ?IShellItem_IsPinnedToQuickAccess@@YA_NPEAUIShellItem@@@Z @ 0x18007EE3C
+ * Callers:
+ *     ?OnItemAdded@CProperTreeHost@@UEAAJPEAUIShellItem@@H@Z @ 0x18007EAF0 (-OnItemAdded@CProperTreeHost@@UEAAJPEAUIShellItem@@H@Z.c)
+ *     ?ActionSourceWithShellItemAndDetails_@FileExplorerTelemetry@@QEBAXW4NavigationSource@FileExplorerTelemetryBase@@PEAUIUnknown@@PEAUIShellItem@@AEAVActionDetails@1@@Z @ 0x1801C142C (-ActionSourceWithShellItemAndDetails_@FileExplorerTelemetry@@QEBAXW4NavigationSource@FileExplore.c)
+ *     ?FindFirstUnpinnedPosition@CProperTreeHost@@AEAAJPEAH@Z @ 0x1803F5EBC (-FindFirstUnpinnedPosition@CProperTreeHost@@AEAAJPEAH@Z.c)
+ *     ?GetAccessibleName@CProperTreeHost@@UEAAJPEAUIShellItem@@PEAPEAG@Z @ 0x1803F6000 (-GetAccessibleName@CProperTreeHost@@UEAAJPEAUIShellItem@@PEAPEAG@Z.c)
+ *     ?OnGetItemCustomState@CProperTreeHost@@UEAAJPEAUIShellItem@@@Z @ 0x1803F7390 (-OnGetItemCustomState@CProperTreeHost@@UEAAJPEAUIShellItem@@@Z.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ @ 0x180019250 (-InternalRelease@-$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ??$GetAsBoolWithDefault@U_tagpropertykey@@@?$PropertyStoreHelperBase@UIPropertyStore@@@wil@@QEBAJU_tagpropertykey@@_NPEA_N@Z @ 0x18007EECC (--$GetAsBoolWithDefault@U_tagpropertykey@@@-$PropertyStoreHelperBase@UIPropertyStore@@@wil@@QEBA.c)
+ *     ?InitFromItem@?$PropertyStoreHelperBase@UIPropertyStore@@@wil@@QEAAJPEAUIUnknown@@W4GETPROPERTYSTOREFLAGS@@@Z @ 0x18007EF60 (-InitFromItem@-$PropertyStoreHelperBase@UIPropertyStore@@@wil@@QEAAJPEAUIUnknown@@W4GETPROPERTYS.c)
+ *     __security_check_cookie @ 0x180105910 (__security_check_cookie.c)
+ */
+
+char __fastcall IShellItem_IsPinnedToQuickAccess(struct IShellItem *a1)
+{
+  char v1; // bl
+  __int64 v2; // r8
+  _BYTE v4[16]; // [rsp+20h] [rbp-48h] BYREF
+  __int128 v5; // [rsp+30h] [rbp-38h] BYREF
+  int v6; // [rsp+40h] [rbp-28h]
+  __int64 v7; // [rsp+50h] [rbp-18h] BYREF
+
+  v1 = 0;
+  v7 = 0LL;
+  if ( (int)wil::PropertyStoreHelperBase<IPropertyStore>::InitFromItem(&v7, a1, 8LL) >= 0 )
+  {
+    v6 = 4;
+    v5 = PKEY_Home_IsPinned;
+    v1 = 0;
+    if ( (int)wil::PropertyStoreHelperBase<IPropertyStore>::GetAsBoolWithDefault<_tagpropertykey>(&v7, &v5, v2, v4) >= 0 )
+      v1 = v4[0];
+  }
+  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v7);
+  return v1;
+}

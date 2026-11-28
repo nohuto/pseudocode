@@ -1,0 +1,127 @@
+/*
+ * XREFs of ?ActivateHelper@WindowsTipNotificationActivationCallback@WindowsTip@UI@Internal@Windows@@AEAAJPEBG0PEBUNOTIFICATION_USER_INPUT_DATA@@K@Z @ 0x18039F924
+ * Callers:
+ *     ?Activate@WindowsTipNotificationActivationCallback@WindowsTip@UI@Internal@Windows@@UEAAJPEBG0PEBUNOTIFICATION_USER_INPUT_DATA@@K@Z @ 0x18039F8F0 (-Activate@WindowsTipNotificationActivationCallback@WindowsTip@UI@Internal@Windows@@UEAAJPEBG0PEB.c)
+ * Callees:
+ *     ?SafeUnknownIncrementReference@Details@WRL@Microsoft@@YAKAECJ@Z @ 0x1800506B0 (-SafeUnknownIncrementReference@Details@WRL@Microsoft@@YAKAECJ@Z.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180059440 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     __security_check_cookie @ 0x18009A530 (__security_check_cookie.c)
+ *     ?Release@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UIDuiBehaviorFactory@@@Details@WRL@Microsoft@@UEAAKXZ @ 0x1801552E0 (-Release@-$RuntimeClassImpl@U-$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UIDuiBehaviorFact.c)
+ *     ??0?$ActivityBase@VSoftLandingLogging@@$00$0EAAAAAAAAAAA@$04$0CAAAAAA@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA@PEBD_N@Z @ 0x18039D6E4 (--0-$ActivityBase@VSoftLandingLogging@@$00$0EAAAAAAAAAAA@$04$0CAAAAAA@U_TlgReflectorTag_Param0Is.c)
+ *     ??1NotificationInvoke@SoftLandingTelemetry@@QEAA@XZ @ 0x18039D890 (--1NotificationInvoke@SoftLandingTelemetry@@QEAA@XZ.c)
+ *     ?StartActivity@NotificationInvoke@SoftLandingTelemetry@@QEAAXPEBG_N@Z @ 0x18039E888 (-StartActivity@NotificationInvoke@SoftLandingTelemetry@@QEAAXPEBG_N@Z.c)
+ *     ??$QueueTask@V_lambda_529174b9c06bd6285a83d3323f85d804_@@@ComTaskPool@Internal@Windows@@SAJW4TaskApartment@12@$$QEAV_lambda_529174b9c06bd6285a83d3323f85d804_@@@Z @ 0x18039F1D4 (--$QueueTask@V_lambda_529174b9c06bd6285a83d3323f85d804_@@@ComTaskPool@Internal@Windows@@SAJW4Tas.c)
+ *     ??0_lambda_529174b9c06bd6285a83d3323f85d804_@@QEAA@AEBV?$MoveOnCopy@VHString@Wrappers@WRL@Microsoft@@@Internal@Windows@@0AEBV?$ComPtr@VWindowsTipNotificationActivationCallback@WindowsTip@UI@Internal@Windows@@@WRL@Microsoft@@AEBVNotificationInvoke@SoftLandingTelemetry@@@Z @ 0x18039F434 (--0_lambda_529174b9c06bd6285a83d3323f85d804_@@QEAA@AEBV-$MoveOnCopy@VHString@Wrappers@WRL@Micros.c)
+ *     ??1_lambda_529174b9c06bd6285a83d3323f85d804_@@QEAA@XZ @ 0x18039F610 (--1_lambda_529174b9c06bd6285a83d3323f85d804_@@QEAA@XZ.c)
+ *     ?GetContentIdAndPath@WindowsTipNotificationActivationCallback@WindowsTip@UI@Internal@Windows@@AEAAJPEBGPEAPEAUHSTRING__@@1@Z @ 0x18039FF48 (-GetContentIdAndPath@WindowsTipNotificationActivationCallback@WindowsTip@UI@Internal@Windows@@AE.c)
+ *     ?GetCreativeId@WindowsTipNotificationActivationCallback@WindowsTip@UI@Internal@Windows@@AEAAJPEAUHSTRING__@@PEAPEAU6@@Z @ 0x1803A0108 (-GetCreativeId@WindowsTipNotificationActivationCallback@WindowsTip@UI@Internal@Windows@@AEAAJPEA.c)
+ */
+
+__int64 __fastcall Windows::Internal::UI::WindowsTip::WindowsTipNotificationActivationCallback::ActivateHelper(
+        Windows::Internal::UI::WindowsTip::WindowsTipNotificationActivationCallback *this,
+        const WCHAR *a2,
+        const unsigned __int16 *a3,
+        const struct NOTIFICATION_USER_INPUT_DATA *a4)
+{
+  Windows::Internal::UI::WindowsTip::WindowsTipNotificationActivationCallback *v6; // rcx
+  int ContentIdAndPath; // eax
+  int v8; // ebx
+  Windows::Internal::UI::WindowsTip::WindowsTipNotificationActivationCallback *v9; // rcx
+  int CreativeId; // eax
+  const unsigned __int16 *StringRawBuffer; // rbx
+  volatile int *v12; // rdx
+  __int64 v13; // rax
+  __int64 v14; // rcx
+  volatile int *v15; // rdx
+  HSTRING v17; // [rsp+30h] [rbp-D0h] BYREF
+  HSTRING string; // [rsp+38h] [rbp-C8h] BYREF
+  char v19; // [rsp+40h] [rbp-C0h]
+  HSTRING v20; // [rsp+48h] [rbp-B8h] BYREF
+  char v21; // [rsp+50h] [rbp-B0h]
+  Windows::Internal::UI::WindowsTip::WindowsTipNotificationActivationCallback *v22; // [rsp+58h] [rbp-A8h] BYREF
+  int v23[2]; // [rsp+60h] [rbp-A0h] BYREF
+  _BYTE v24[368]; // [rsp+1A0h] [rbp+A0h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+338h] [rbp+238h]
+
+  if ( StrCmpIW(a2, L"Windows.SystemToast.WindowsTip") || !a3 || !*a3 )
+    return 2147942487LL;
+  string = 0LL;
+  v19 = 0;
+  v21 = 0;
+  WindowsDeleteString(0LL);
+  v20 = 0LL;
+  WindowsDeleteString(0LL);
+  ContentIdAndPath = Windows::Internal::UI::WindowsTip::WindowsTipNotificationActivationCallback::GetContentIdAndPath(
+                       v6,
+                       a3,
+                       &string,
+                       &v20);
+  v8 = ContentIdAndPath;
+  if ( ContentIdAndPath >= 0 )
+  {
+    WindowsDeleteString(0LL);
+    v17 = 0LL;
+    CreativeId = Windows::Internal::UI::WindowsTip::WindowsTipNotificationActivationCallback::GetCreativeId(
+                   v9,
+                   string,
+                   &v17);
+    v8 = CreativeId;
+    if ( CreativeId >= 0 )
+    {
+      StringRawBuffer = (const unsigned __int16 *)WindowsGetStringRawBuffer(v17, 0LL);
+      wil::ActivityBase<SoftLandingLogging,1,70368744177664,5,33554432,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<SoftLandingLogging,1,70368744177664,5,33554432,_TlgReflectorTag_Param0IsProviderType>(
+        (struct wil::details::IFailureCallback *)v23,
+        (__int64)"NotificationInvoke");
+      *(_QWORD *)v23 = &SoftLandingTelemetry::NotificationInvoke::`vftable';
+      SoftLandingTelemetry::NotificationInvoke::StartActivity(
+        (SoftLandingTelemetry::NotificationInvoke *)v23,
+        StringRawBuffer,
+        1u);
+      v22 = this;
+      if ( this )
+        Microsoft::WRL::Details::SafeUnknownIncrementReference(
+          (Windows::Internal::UI::WindowsTip::WindowsTipNotificationActivationCallback *)((char *)this + 12),
+          v12);
+      v13 = _lambda_529174b9c06bd6285a83d3323f85d804_::_lambda_529174b9c06bd6285a83d3323f85d804_(
+              (__int64)v24,
+              (__int64)&string,
+              (__int64 *)&v20,
+              (__int64 *)&v22);
+      v8 = Windows::Internal::ComTaskPool::QueueTask<_lambda_529174b9c06bd6285a83d3323f85d804_>(v14, v13);
+      _lambda_529174b9c06bd6285a83d3323f85d804_::~_lambda_529174b9c06bd6285a83d3323f85d804_((_lambda_529174b9c06bd6285a83d3323f85d804_ *)v24);
+      if ( v8 < 0 )
+        wil::details::in1diag3::Return_Hr(
+          retaddr,
+          (void *)0x72,
+          (int)"shell\\twinui\\softlanding\\lib\\windowstipnotificationactivationcallback.cpp",
+          (const char *)(unsigned int)v8);
+      if ( this )
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IDuiBehaviorFactory>::Release(
+          (__int64)this,
+          v15);
+      SoftLandingTelemetry::NotificationInvoke::~NotificationInvoke((SoftLandingTelemetry::NotificationInvoke *)v23);
+    }
+    else
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        (void *)0x66,
+        (int)"shell\\twinui\\softlanding\\lib\\windowstipnotificationactivationcallback.cpp",
+        (const char *)(unsigned int)CreativeId);
+    }
+    WindowsDeleteString(v17);
+    v17 = 0LL;
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)0x63,
+      (int)"shell\\twinui\\softlanding\\lib\\windowstipnotificationactivationcallback.cpp",
+      (const char *)(unsigned int)ContentIdAndPath);
+  }
+  WindowsDeleteString(v20);
+  v20 = 0LL;
+  WindowsDeleteString(string);
+  return (unsigned int)v8;
+}

@@ -1,0 +1,28 @@
+/*
+ * XREFs of TcpBwAbortAllOutboundEstimation @ 0x1C010F9D8
+ * Callers:
+ *     TcpBwStopOutboundEstimation @ 0x1C010FA68 (TcpBwStopOutboundEstimation.c)
+ * Callees:
+ *     TcpUpdateTcbEstats @ 0x1C0014C98 (TcpUpdateTcbEstats.c)
+ *     WPP_SF_q @ 0x1C00F5F68 (WPP_SF_q.c)
+ */
+
+__int64 __fastcall TcpBwAbortAllOutboundEstimation(__int64 a1)
+{
+  __int64 result; // rax
+
+  *(_WORD *)(a1 + 664) &= ~0x40u;
+  TcpUpdateTcbEstats(a1);
+  result = (__int64)&WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (PDEVICE_OBJECT)&WPP_GLOBAL_Control && *((_BYTE *)WPP_GLOBAL_Control + 41) >= 4u )
+  {
+    result = *((unsigned int *)WPP_GLOBAL_Control + 11);
+    if ( (result & 0x80u) != 0LL )
+      return WPP_SF_q(
+               *((_QWORD *)WPP_GLOBAL_Control + 3),
+               0x12u,
+               (__int64)&WPP_cb769c99dfbc39b18c1d99d5507a0f9b_Traceguids,
+               a1);
+  }
+  return result;
+}

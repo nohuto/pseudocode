@@ -1,0 +1,26 @@
+/*
+ * XREFs of IppUninitializePathSet @ 0x14017A164
+ * Callers:
+ *     IppCleanupCompartmentWorkerRoutine @ 0x14017E510 (IppCleanupCompartmentWorkerRoutine.c)
+ *     IppCreateCompartment @ 0x14017E5F0 (IppCreateCompartment.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall IppUninitializePathSet(__int64 a1)
+{
+  __int64 v1; // rax
+  __int64 v3; // rdx
+  _QWORD *v4; // rcx
+
+  v1 = a1 + 400;
+  v3 = *(_QWORD *)(a1 + 400);
+  if ( v3 != a1 + 400 )
+  {
+    if ( *(_QWORD *)(v3 + 8) != v1 || (v4 = *(_QWORD **)(a1 + 408), *v4 != v1) )
+      __fastfail(3u);
+    *v4 = v3;
+    *(_QWORD *)(v3 + 8) = v4;
+  }
+  RtlDeleteHashTable((PRTL_DYNAMIC_HASH_TABLE)(a1 + 344));
+}

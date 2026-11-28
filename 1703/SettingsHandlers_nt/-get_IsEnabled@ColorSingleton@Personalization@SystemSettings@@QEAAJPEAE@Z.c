@@ -1,0 +1,42 @@
+/*
+ * XREFs of ?get_IsEnabled@ColorSingleton@Personalization@SystemSettings@@QEAAJPEAE@Z @ 0x18019B04C
+ * Callers:
+ *     ?get_IsEnabled@ColorSetting_ColorPrevalenceTitleBar@Personalization@SystemSettings@@UEAAJPEAE@Z @ 0x18017E350 (-get_IsEnabled@ColorSetting_ColorPrevalenceTitleBar@Personalization@SystemSettings@@UEAAJPEAE@Z.c)
+ *     ?get_IsApplicable@ColorSetting_RecentColors@Personalization@SystemSettings@@UEAAJPEAE@Z @ 0x18017F340 (-get_IsApplicable@ColorSetting_RecentColors@Personalization@SystemSettings@@UEAAJPEAE@Z.c)
+ *     ?get_IsEnabled@CLockScreenBackground@Personalization@SystemSettings@@UEAAJPEAE@Z @ 0x180182E20 (-get_IsEnabled@CLockScreenBackground@Personalization@SystemSettings@@UEAAJPEAE@Z.c)
+ *     ?get_IsApplicable@LogonScreenBackgroundUseColor@Personalization@SystemSettings@@UEAAJPEAE@Z @ 0x1801860B0 (-get_IsApplicable@LogonScreenBackgroundUseColor@Personalization@SystemSettings@@UEAAJPEAE@Z.c)
+ *     ?get_IsEnabled@LockScreenOverlayEnabled@Personalization@SystemSettings@@UEAAJPEAE@Z @ 0x180187FE0 (-get_IsEnabled@LockScreenOverlayEnabled@Personalization@SystemSettings@@UEAAJPEAE@Z.c)
+ *     ?get_IsEnabled@CLockScreenBackgroundPicker@DataModel@SystemSettings@@UEAAJPEAE@Z @ 0x1801DA3C0 (-get_IsEnabled@CLockScreenBackgroundPicker@DataModel@SystemSettings@@UEAAJPEAE@Z.c)
+ * Callees:
+ *     ?get_IsDisableColorPolicyEnabled@ColorSingleton@Personalization@SystemSettings@@QEAAJPEAE@Z @ 0x18019B028 (-get_IsDisableColorPolicyEnabled@ColorSingleton@Personalization@SystemSettings@@QEAAJPEAE@Z.c)
+ */
+
+__int64 __fastcall SystemSettings::Personalization::ColorSingleton::get_IsEnabled(
+        SystemSettings::Personalization::ColorSingleton *this,
+        unsigned __int8 *a2)
+{
+  char v3; // bl
+  SystemSettings::Personalization::ColorSingleton *v4; // rcx
+  unsigned __int8 v5; // di
+  __int64 result; // rax
+  int pvParam; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v8; // [rsp+24h] [rbp-14h]
+  int v9; // [rsp+2Ch] [rbp-Ch]
+  SystemSettings::Personalization::ColorSingleton *v10; // [rsp+40h] [rbp+8h] BYREF
+
+  v10 = this;
+  LOBYTE(v10) = 0;
+  pvParam = 16;
+  v3 = 0;
+  v8 = 0LL;
+  v9 = 0;
+  v5 = 1;
+  if ( SystemParametersInfoW(0x42u, 0x10u, &pvParam, 0) )
+    v3 = v8 & 1;
+  SystemSettings::Personalization::ColorSingleton::get_IsDisableColorPolicyEnabled(v4, (bool *)&v10);
+  if ( v3 || (_BYTE)v10 )
+    v5 = 0;
+  result = 0LL;
+  *a2 = v5;
+  return result;
+}

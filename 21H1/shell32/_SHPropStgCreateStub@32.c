@@ -1,0 +1,20 @@
+/*
+ * XREFs of _SHPropStgCreateStub@32 @ 0x69A96170
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __stdcall SHPropStgCreateStub(
+        IPropertySetStorage *psstg,
+        const IID *const fmtid,
+        const CLSID *pclsid,
+        DWORD grfFlags,
+        DWORD grfMode,
+        DWORD dwDisposition,
+        IPropertyStorage **ppstg,
+        UINT *puCodePage)
+{
+  return SHPropStgCreate(psstg, fmtid, pclsid, grfFlags, grfMode, dwDisposition, ppstg, puCodePage);
+}

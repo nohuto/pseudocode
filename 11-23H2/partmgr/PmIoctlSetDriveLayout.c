@@ -1,9 +1,9 @@
 /*
- * XREFs of PmIoctlSetDriveLayout @ 0x1C0025F9C
+ * XREFs of PmIoctlSetDriveLayout @ 0x1C00274C0
  * Callers:
- *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C00038D0 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0003900 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
- *     PmSetDriveLayoutEx @ 0x1C001ED08 (PmSetDriveLayoutEx.c)
+ *     PmSetDriveLayoutEx @ 0x1C0020188 (PmSetDriveLayoutEx.c)
  */
 
 __int64 __fastcall PmIoctlSetDriveLayout(__int64 a1, _QWORD *a2)
@@ -30,10 +30,10 @@ __int64 __fastcall PmIoctlSetDriveLayout(__int64 a1, _QWORD *a2)
   __int64 v22; // rdx
   int v23; // eax
   __int64 v24; // rax
-  struct _DEVICE_EXTENSION *v26; // [rsp+60h] [rbp+8h]
+  struct _KMUTANT *v26; // [rsp+60h] [rbp+8h]
 
   v2 = a2[23];
-  v26 = *(struct _DEVICE_EXTENSION **)(a1 + 64);
+  v26 = *(struct _KMUTANT **)(a1 + 64);
   v4 = *(_DWORD *)(v2 + 16);
   if ( v4 < 8 )
     return (unsigned int)-1073741820;
@@ -96,9 +96,9 @@ __int64 __fastcall PmIoctlSetDriveLayout(__int64 a1, _QWORD *a2)
             while ( v16 );
           }
           v19 = v6 + 7;
-          KeWaitForSingleObject((char *)v26 + 56, Executive, 0, 0, 0LL);
-          v5 = PmSetDriveLayoutEx(v26, v13);
-          KeReleaseMutex((PRKMUTEX)v26 + 1, 0);
+          KeWaitForSingleObject(&v26[1], Executive, 0, 0, 0LL);
+          v5 = PmSetDriveLayoutEx((__int64)v26, v13);
+          KeReleaseMutex(v26 + 1, 0);
           if ( v5 >= 0 )
           {
             v20 = v13[1];

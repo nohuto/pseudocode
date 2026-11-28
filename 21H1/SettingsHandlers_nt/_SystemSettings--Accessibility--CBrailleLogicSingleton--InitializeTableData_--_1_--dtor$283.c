@@ -1,0 +1,14 @@
+/*
+ * XREFs of _SystemSettings::Accessibility::CBrailleLogicSingleton::InitializeTableData_::_1_::dtor$283 @ 0x18023CDB6
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::InitializeTableData_::_1_::dtor_283(
+        __int64 a1,
+        __int64 a2)
+{
+  std::pair<std::wstring,unsigned long>::~pair<std::wstring,unsigned long>((void **)(a2 + 3360));
+}

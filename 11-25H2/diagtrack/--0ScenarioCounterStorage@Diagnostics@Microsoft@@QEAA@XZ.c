@@ -1,0 +1,42 @@
+/*
+ * XREFs of ??0ScenarioCounterStorage@Diagnostics@Microsoft@@QEAA@XZ @ 0x18027DA20
+ * Callers:
+ *     ??$make_unique@VScenarioCounterStorage@Diagnostics@Microsoft@@$$V$0A@@std@@YA?AV?$unique_ptr@VScenarioCounterStorage@Diagnostics@Microsoft@@U?$default_delete@VScenarioCounterStorage@Diagnostics@Microsoft@@@std@@@0@XZ @ 0x1801E99C4 (--$make_unique@VScenarioCounterStorage@Diagnostics@Microsoft@@$$V$0A@@std@@YA-AV-$unique_ptr@VSc.c)
+ * Callees:
+ *     ?CreateKey@Registry@Utils@Diagnostics@Microsoft@@SAJPEAUHKEY__@@V?$basic_string_view@_WU?$char_traits@_W@std@@@std@@AEAV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAUHKEY__@@P6AJPEAU1@@Z$1?RegCloseKey@@YAJ0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@wil@@PEAU_SECURITY_ATTRIBUTES@@KK@Z @ 0x180022D44 (-CreateKey@Registry@Utils@Diagnostics@Microsoft@@SAJPEAUHKEY__@@V-$basic_string_view@_WU-$char_t.c)
+ *     ??0_Mutex_base@std@@QEAA@H@Z @ 0x18002A68C (--0_Mutex_base@std@@QEAA@H@Z.c)
+ *     ?Throw_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1801773FC (-Throw_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ??2@YAPEAX_K@Z @ 0x18019A084 (--2@YAPEAX_K@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=3
+Microsoft::Diagnostics::ScenarioCounterStorage *__fastcall Microsoft::Diagnostics::ScenarioCounterStorage::ScenarioCounterStorage(
+        Microsoft::Diagnostics::ScenarioCounterStorage *this)
+{
+  _QWORD *v2; // rax
+  int v3; // eax
+  REGSAM v5; // [rsp+20h] [rbp-28h]
+  __int128 v6; // [rsp+30h] [rbp-18h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+
+  *(_QWORD *)this = 0LL;
+  std::_Mutex_base::_Mutex_base((Microsoft::Diagnostics::ScenarioCounterStorage *)((char *)this + 8), 256);
+  *((_QWORD *)this + 5) = 0LL;
+  *((_QWORD *)this + 6) = 0LL;
+  v2 = operator new(0x60uLL);
+  *v2 = v2;
+  v2[1] = v2;
+  v2[2] = v2;
+  *((_WORD *)v2 + 12) = 257;
+  *((_QWORD *)this + 5) = v2;
+  v6 = *(_OWORD *)&off_18039B690;
+  v3 = Microsoft::Diagnostics::Utils::Registry::CreateKey(HKEY_LOCAL_MACHINE, &v6, (HKEY *)this, 0LL, 0xF003Fu, 0);
+  if ( v3 < 0 )
+    wil::details::in1diag3::Throw_Hr(
+      retaddr,
+      12LL,
+      (__int64)"onecore\\base\\telemetry\\utc\\service\\scenarios\\base\\scenariocounterstorage.cpp",
+      (const char *)(unsigned int)v3,
+      v5);
+  return this;
+}

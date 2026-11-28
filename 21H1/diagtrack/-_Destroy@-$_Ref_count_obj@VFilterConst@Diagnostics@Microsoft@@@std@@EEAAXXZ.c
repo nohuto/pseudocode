@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?_Destroy@?$_Ref_count_obj@VFilterConst@Diagnostics@Microsoft@@@std@@EEAAXXZ @ 0x180209310
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_Destroy@?$vector@V?$shared_ptr@V?$unique_any_t@V?$event_t@V?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@Z$1?CloseHandle@details@wil@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@Uerr_exception_policy@3@@wil@@@wil@@@std@@V?$allocator@V?$shared_ptr@V?$unique_any_t@V?$event_t@V?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@Z$1?CloseHandle@details@wil@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@Uerr_exception_policy@3@@wil@@@wil@@@std@@@2@@std@@AEAAXPEAV?$shared_ptr@V?$unique_any_t@V?$event_t@V?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@Z$1?CloseHandle@details@wil@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@Uerr_exception_policy@3@@wil@@@wil@@@2@0@Z @ 0x18004FE5C (-_Destroy@-$vector@V-$shared_ptr@V-$unique_any_t@V-$event_t@V-$unique_storage@U-$resource_policy.c)
+ *     ??$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z @ 0x18009F3E0 (--$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z.c)
+ *     ?_Destroy@?$_Variant_base@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@_J_KN@std@@QEAAXXZ @ 0x1802094C0 (-_Destroy@-$_Variant_base@V-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@_J_KN.c)
+ */
+
+void __fastcall std::_Ref_count_obj<Microsoft::Diagnostics::FilterConst>::_Destroy(__int64 *a1)
+{
+  __int64 v2; // rcx
+  char *v3; // rdi
+
+  std::_Variant_base<std::wstring,__int64,unsigned __int64,double>::_Destroy(a1 + 9);
+  v3 = (char *)a1[4];
+  if ( v3 )
+  {
+    std::vector<std::shared_ptr<wil::unique_any_t<wil::event_t<wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void wil::details::CloseHandle(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>,wil::err_exception_policy>>>>::_Destroy(
+      v2,
+      a1[4],
+      a1[5]);
+    std::_Deallocate<16,0>(v3, (const struct std::nothrow_t *)((a1[6] - (_QWORD)v3) & 0xFFFFFFFFFFFFFFF0uLL));
+    a1[4] = 0LL;
+    a1[5] = 0LL;
+    a1[6] = 0LL;
+  }
+}

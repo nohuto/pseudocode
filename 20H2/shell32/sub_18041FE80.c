@@ -1,0 +1,60 @@
+/*
+ * XREFs of sub_18041FE80 @ 0x18041FE80
+ * Callers:
+ *     sub_180421E40 @ 0x180421E40 (sub_180421E40.c)
+ * Callees:
+ *     __security_check_cookie @ 0x180111690 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x18012D900 (_guard_dispatch_icall_nop.c)
+ *     sub_18041F150 @ 0x18041F150 (sub_18041F150.c)
+ *     sub_1804206C4 @ 0x1804206C4 (sub_1804206C4.c)
+ *     sub_18051ED14 @ 0x18051ED14 (sub_18051ED14.c)
+ *     sub_18051ED9C @ 0x18051ED9C (sub_18051ED9C.c)
+ *     sub_18051EF98 @ 0x18051EF98 (sub_18051EF98.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall sub_18041FE80(__int64 a1)
+{
+  int v2; // edi
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+  __int64 v5; // r8
+  int v6; // eax
+  int v7; // eax
+  int v9; // [rsp+40h] [rbp-40h] BYREF
+  __int64 v10; // [rsp+48h] [rbp-38h] BYREF
+  __int128 v11; // [rsp+50h] [rbp-30h] BYREF
+  _BYTE v12[16]; // [rsp+60h] [rbp-20h] BYREF
+
+  if ( !*(_BYTE *)(a1 + 348) && (int)sub_1804206C4(a1, &v9, &v11) >= 0 )
+  {
+    v2 = v9;
+    if ( (int)sub_18051ED9C(v11, (unsigned int)v9, v12) >= 0 )
+    {
+      v10 = 0LL;
+      if ( (int)sub_18051ED14(v4, v3, v5, &v10) >= 0 )
+      {
+        v6 = sub_18051EF98((unsigned int)v12, v10, v11, v2);
+        if ( !v6 || v6 == 266242 )
+        {
+          v11 = 0LL;
+          if ( v9 >= 0 )
+          {
+            v7 = DWORD2(v11);
+            if ( v9 < *(_DWORD *)(a1 + 344) )
+              v7 = v9;
+            DWORD2(v11) = v7;
+          }
+          if ( (int)sub_18041F150(1u, (__int64)&v11, *(_QWORD **)(a1 + 392)) >= 0 )
+          {
+            **(_DWORD **)(a1 + 384) = 0;
+            EndDialog(*(HWND *)(a1 + 256), 1LL);
+          }
+        }
+      }
+      if ( v10 )
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);
+    }
+  }
+  return 1LL;
+}

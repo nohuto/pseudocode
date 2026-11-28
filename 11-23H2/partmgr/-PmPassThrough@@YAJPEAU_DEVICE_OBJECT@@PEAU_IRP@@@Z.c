@@ -1,5 +1,5 @@
 /*
- * XREFs of ?PmPassThrough@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0003830
+ * XREFs of ?PmPassThrough@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0003860
  * Callers:
  *     <none>
  * Callees:
@@ -8,24 +8,24 @@
 
 __int64 __fastcall PmPassThrough(struct _DEVICE_OBJECT *a1, struct _IRP *a2)
 {
-  char *DeviceExtension; // rsi
-  int v4; // eax
-  unsigned int v5; // ebx
+  __int64 v2; // rsi
+  NTSTATUS v4; // eax
+  unsigned __int32 v5; // ebx
 
-  DeviceExtension = (char *)a1->DeviceExtension;
-  v4 = IoAcquireRemoveLockEx((PIO_REMOVE_LOCK)(DeviceExtension + 120), a2, File, 1u, 0x20u);
+  v2 = *((_QWORD *)a1 + 8);
+  v4 = IoAcquireRemoveLockEx((PIO_REMOVE_LOCK)(v2 + 120), a2, File, 1u, 0x20u);
   v5 = v4;
   if ( v4 < 0 )
   {
-    a2->IoStatus.Status = v4;
+    *((_DWORD *)a2 + 12) = v4;
     IofCompleteRequest(a2, 0);
   }
   else
   {
-    ++a2->CurrentLocation;
-    ++a2->Tail.Overlay.CurrentStackLocation;
-    v5 = IofCallDriver(*((PDEVICE_OBJECT *)DeviceExtension + 2), a2);
-    IoReleaseRemoveLockEx((PIO_REMOVE_LOCK)(DeviceExtension + 120), a2, 0x20u);
+    ++*((_BYTE *)a2 + 67);
+    *((_QWORD *)a2 + 23) += 72LL;
+    v5 = IofCallDriver(*(PDEVICE_OBJECT *)(v2 + 16), a2);
+    IoReleaseRemoveLockEx((PIO_REMOVE_LOCK)(v2 + 120), a2, 0x20u);
   }
   return v5;
 }

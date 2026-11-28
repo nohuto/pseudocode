@@ -1,0 +1,74 @@
+/*
+ * XREFs of sub_18033A9A0 @ 0x18033A9A0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie @ 0x180111690 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x18012D900 (_guard_dispatch_icall_nop.c)
+ *     sub_18033A7D0 @ 0x18033A7D0 (sub_18033A7D0.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall sub_18033A9A0(__int64 a1, int a2)
+{
+  HRESULT v4; // edi
+  int v5; // eax
+  const OLECHAR *v6; // rcx
+  OLECHAR *v7; // rbx
+  LPVOID ppv; // [rsp+38h] [rbp-28h] BYREF
+  __int64 v10; // [rsp+40h] [rbp-20h] BYREF
+  __int64 v11; // [rsp+48h] [rbp-18h] BYREF
+  __int64 v12; // [rsp+50h] [rbp-10h] BYREF
+
+  v4 = 0;
+  v5 = *(_DWORD *)(a1 + 16);
+  if ( v5 == 2 )
+  {
+    sub_18033A7D0(a1, (int *)(a1 + 16));
+    v5 = *(_DWORD *)(a1 + 16);
+  }
+  if ( a2 != v5 )
+  {
+    v4 = CoCreateInstance(&stru_18064F680, 0LL, 1u, &stru_1806353A0, &ppv);
+    if ( v4 >= 0 )
+    {
+      v6 = L"DefaultVisualStyleOn";
+      if ( !a2 )
+        v6 = L"DefaultVisualStyleOff";
+      v7 = SysAllocString(v6);
+      if ( v7 )
+      {
+        v4 = (*(__int64 (__fastcall **)(LPVOID, OLECHAR *, __int64 *, __int64 *, __int64 *))(*(_QWORD *)ppv + 64LL))(
+               ppv,
+               v7,
+               &v10,
+               &v11,
+               &v12);
+        if ( v4 >= 0 )
+        {
+          v4 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v11 + 80LL))(v11, v12);
+          if ( v4 >= 0 )
+          {
+            v4 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v10 + 80LL))(v10, v11);
+            if ( v4 >= 0 )
+            {
+              v4 = (*(__int64 (__fastcall **)(LPVOID, __int64))(*(_QWORD *)ppv + 56LL))(ppv, v10);
+              if ( v4 >= 0 )
+                v4 = (*(__int64 (__fastcall **)(LPVOID))(*(_QWORD *)ppv + 88LL))(ppv);
+            }
+          }
+          (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 16LL))(v10);
+          (*(void (__fastcall **)(__int64))(*(_QWORD *)v11 + 16LL))(v11);
+          (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 16LL))(v12);
+        }
+      }
+      else
+      {
+        v4 = -2147024882;
+      }
+      (*(void (__fastcall **)(LPVOID))(*(_QWORD *)ppv + 16LL))(ppv);
+      SysFreeString(v7);
+    }
+  }
+  return (unsigned int)v4;
+}

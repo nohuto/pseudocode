@@ -1,0 +1,12 @@
+/*
+ * XREFs of ext_ms_win_bluetooth_apis_private_l1_1_0_BthpCleanupDeviceLocalServices @ 0x180129750
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void ext_ms_win_bluetooth_apis_private_l1_1_0_BthpCleanupDeviceLocalServices()
+{
+  SetLastError_0(0x78u);
+}

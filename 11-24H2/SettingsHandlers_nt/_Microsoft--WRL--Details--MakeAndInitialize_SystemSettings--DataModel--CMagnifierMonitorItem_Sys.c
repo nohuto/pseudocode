@@ -1,0 +1,14 @@
+/*
+ * XREFs of _Microsoft::WRL::Details::MakeAndInitialize_SystemSettings::DataModel::CMagnifierMonitorItem_SystemSettings::DataModel::CMagnifierMonitorItem_unsigned_int_&_unsigned_short_const___unsigned_short_const___unsigned_long_&_unsigned_short_const___bool_&_enum_SystemSettings::DataModel::MagnifierMonitorHint_&_bool_const_&_bool_const_&_unsigned_int_const_&__::_1_::dtor$2 @ 0x1802BA861
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize_SystemSettings::DataModel::CMagnifierMonitorItem_SystemSettings::DataModel::CMagnifierMonitorItem_unsigned_int___unsigned_short_const___unsigned_short_const___unsigned_long___unsigned_short_const___bool___enum_SystemSettings::DataModel::MagnifierMonitorHint___bool_const___bool_const___unsigned_int_const____::_1_::dtor_2(
+        __int64 a1,
+        __int64 a2)
+{
+  return Microsoft::WRL::ComPtr<SystemSettings::DataModel::CMagnifierMonitorItem>::~ComPtr<SystemSettings::DataModel::CMagnifierMonitorItem>(a2 + 144);
+}

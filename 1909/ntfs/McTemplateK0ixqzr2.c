@@ -1,0 +1,45 @@
+/*
+ * XREFs of McTemplateK0ixqzr2 @ 0x1C0042A64
+ * Callers:
+ *     NtfsSetupSubrequest @ 0x1C000B7A0 (NtfsSetupSubrequest.c)
+ *     NtfsSingleAsync @ 0x1C00238F8 (NtfsSingleAsync.c)
+ *     NtfsPagingFileIo @ 0x1C002E7B0 (NtfsPagingFileIo.c)
+ *     NtfsDecryptBuffers @ 0x1C0043C9C (NtfsDecryptBuffers.c)
+ *     NtfsEncryptBuffers @ 0x1C00441A4 (NtfsEncryptBuffers.c)
+ *     NtfsPagingFileIoWithNoAllocation @ 0x1C0044658 (NtfsPagingFileIoWithNoAllocation.c)
+ *     NtfsQueryIdInfo @ 0x1C0145FC0 (NtfsQueryIdInfo.c)
+ * Callees:
+ *     McGenEventWrite @ 0x1C002B174 (McGenEventWrite.c)
+ *     __security_check_cookie @ 0x1C002F1B0 (__security_check_cookie.c)
+ */
+
+ULONG McTemplateK0ixqzr2(struct _MCGEN_TRACE_CONTEXT *a1, const EVENT_DESCRIPTOR *a2, __int64 a3, ...)
+{
+  int v4; // [rsp+30h] [rbp-31h] BYREF
+  _BYTE EventData[16]; // [rsp+40h] [rbp-21h] BYREF
+  va_list v6; // [rsp+50h] [rbp-11h]
+  __int64 v7; // [rsp+58h] [rbp-9h]
+  va_list v8; // [rsp+60h] [rbp-1h]
+  __int64 v9; // [rsp+68h] [rbp+7h]
+  int *v10; // [rsp+70h] [rbp+Fh]
+  __int64 v11; // [rsp+78h] [rbp+17h]
+  __int64 v12; // [rsp+80h] [rbp+1Fh]
+  __int64 v13; // [rsp+88h] [rbp+27h]
+  __int64 v14; // [rsp+C8h] [rbp+67h] BYREF
+  va_list va; // [rsp+C8h] [rbp+67h]
+  va_list va1; // [rsp+D0h] [rbp+6Fh] BYREF
+
+  va_start(va1, a3);
+  va_start(va, a3);
+  v14 = va_arg(va1, _QWORD);
+  v7 = 8LL;
+  v4 = 0;
+  va_copy(v6, va);
+  va_copy(v8, va1);
+  v10 = &v4;
+  v9 = 8LL;
+  v11 = 4LL;
+  v12 = 0LL;
+  v13 = 0LL;
+  return McGenEventWrite(a1, a2, 0LL, 5u, (EVENT_DATA_DESCRIPTOR *)EventData);
+}

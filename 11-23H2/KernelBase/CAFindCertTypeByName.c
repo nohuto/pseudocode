@@ -1,0 +1,12 @@
+/*
+ * XREFs of CAFindCertTypeByName @ 0x1801832C0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 CAFindCertTypeByName()
+{
+  return 2147942527LL;
+}

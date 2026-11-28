@@ -1,0 +1,16 @@
+/*
+ * XREFs of TcpStopSecurityModule @ 0x1C0109A10
+ * Callers:
+ *     <none>
+ * Callees:
+ *     TcpMppTerminate @ 0x1C0109888 (TcpMppTerminate.c)
+ */
+
+__int64 TcpStopSecurityModule()
+{
+  __int64 result; // rax
+
+  result = TcpMppTerminate();
+  TcpStartedModules &= ~0x10000000uLL;
+  return result;
+}

@@ -1,0 +1,14 @@
+/*
+ * XREFs of PciWalkDevicePathCheckAtomicOpCallback @ 0x1C0012BE0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall PciWalkDevicePathCheckAtomicOpCallback(__int64 a1, _BYTE *a2)
+{
+  if ( (*(_DWORD *)(*(_QWORD *)(a1 + 96) + 664LL) & 0x40000) == 0 )
+    *a2 = 0;
+  return 0LL;
+}

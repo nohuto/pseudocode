@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??1?$unique_ptr@VUsageAnalyzer@Diagnostics@Microsoft@@U?$default_delete@VUsageAnalyzer@Diagnostics@Microsoft@@@std@@@std@@QEAA@XZ @ 0x18019ECE8
+ * Callers:
+ *     ?InitializeHost@LifetimeManager@Diagnostics@Microsoft@@QEAAXXZ @ 0x1801A3ECC (-InitializeHost@LifetimeManager@Diagnostics@Microsoft@@QEAAXXZ.c)
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop @ 0x18030A970 (_guard_xfg_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall std::unique_ptr<Microsoft::Diagnostics::UsageAnalyzer>::~unique_ptr<Microsoft::Diagnostics::UsageAnalyzer>(
+        __int64 (__fastcall ****a1)(_QWORD, __int64))
+{
+  __int64 (__fastcall ***v1)(_QWORD, __int64); // rcx
+  __int64 result; // rax
+
+  v1 = *a1;
+  if ( v1 )
+    return (**v1)(v1, 1LL);
+  return result;
+}

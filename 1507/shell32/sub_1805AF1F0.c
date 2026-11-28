@@ -1,0 +1,27 @@
+/*
+ * XREFs of sub_1805AF1F0 @ 0x1805AF1F0
+ * Callers:
+ *     ??$EnumerateAllAppsListTiles@V_lambda_a97ea46a51a8e9680d306112bf37f054_@@@OneCoreDataHelpers@@YAJPEAUIVisualElementEnumerator@@V_lambda_a97ea46a51a8e9680d306112bf37f054_@@@Z @ 0x1805A8E30 (--$EnumerateAllAppsListTiles@V_lambda_a97ea46a51a8e9680d306112bf37f054_@@@OneCoreDataHelpers@@YA.c)
+ *     ??$EnumerateViews@V_lambda_1339479239a24bbd860a0c5a263691ed_@@@OneCoreDataHelpers@@YAJPEAUITileViewInformation@@V_lambda_1339479239a24bbd860a0c5a263691ed_@@@Z @ 0x1805AB568 (--$EnumerateViews@V_lambda_1339479239a24bbd860a0c5a263691ed_@@@OneCoreDataHelpers@@YAJPEAUITileV.c)
+ * Callees:
+ *     ?Return_HrPreRelease@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18008A354 (-Return_HrPreRelease@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ??$EnumerateAllTiles@V_lambda_ca2814fc42ceadd29f3e9b8d1930c9bd_@@@OneCoreDataHelpers@@YAJPEAUITileViewInformation@@V_lambda_ca2814fc42ceadd29f3e9b8d1930c9bd_@@@Z @ 0x1805AA830 (--$EnumerateAllTiles@V_lambda_ca2814fc42ceadd29f3e9b8d1930c9bd_@@@OneCoreDataHelper_ea_1805AA830.c)
+ */
+
+__int64 __fastcall sub_1805AF1F0(__int64 *a1, __int64 a2)
+{
+  int v2; // eax
+  unsigned int v3; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  v2 = OneCoreDataHelpers::EnumerateAllTiles<_lambda_ca2814fc42ceadd29f3e9b8d1930c9bd_>(a2, *a1);
+  v3 = v2;
+  if ( v2 >= 0 )
+    return 0LL;
+  wil::details::in1diag3::Return_HrPreRelease(
+    retaddr,
+    (void *)0x7A,
+    (__int64)"shell\\inc\\onecoredatahelpers.h",
+    (const char *)(unsigned int)v2);
+  return v3;
+}

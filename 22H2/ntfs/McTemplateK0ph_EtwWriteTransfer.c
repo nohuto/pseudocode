@@ -1,0 +1,21 @@
+/*
+ * XREFs of McTemplateK0ph_EtwWriteTransfer @ 0x1C004CFC0
+ * Callers:
+ *     NtfsExceptionFilter @ 0x1C0018488 (NtfsExceptionFilter.c)
+ * Callees:
+ *     McGenEventWrite_EtwWriteTransfer @ 0x1C0027364 (McGenEventWrite_EtwWriteTransfer.c)
+ *     __security_check_cookie @ 0x1C0032E20 (__security_check_cookie.c)
+ */
+
+NTSTATUS __fastcall McTemplateK0ph_EtwWriteTransfer(__int64 a1, __int64 a2, const GUID *a3, __int64 a4, __int64 a5)
+{
+  __int64 v6; // [rsp+30h] [rbp-48h] BYREF
+  _QWORD v7[6]; // [rsp+38h] [rbp-40h] BYREF
+
+  v7[3] = 8LL;
+  v7[2] = &v6;
+  v7[5] = 2LL;
+  v6 = 0LL;
+  v7[4] = &a5;
+  return McGenEventWrite_EtwWriteTransfer(0LL, &NTFS_LOG_FILE_FULL, a3, 3u, (PEVENT_DATA_DESCRIPTOR)v7);
+}

@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??$?0$03@StringReference@Internal@Windows@@QEAA@AEAY03$$CBG@Z @ 0x18033A4F8
+ * Callers:
+ *     ?AddAudioElement@CSystemToastPrompt@@UEAAJPEAUIXmlDocument@Dom@Xml@Data@Windows@@PEAUHSTRING__@@@Z @ 0x18033A990 (-AddAudioElement@CSystemToastPrompt@@UEAAJPEAUIXmlDocument@Dom@Xml@Data@Windows@@PEAUHSTRING__@@.c)
+ *     ?SetToastImageSrc@@YAJPEAUIXmlDocument@Dom@Xml@Data@Windows@@PEBG1@Z @ 0x180403768 (-SetToastImageSrc@@YAJPEAUIXmlDocument@Dom@Xml@Data@Windows@@PEBG1@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Windows::Internal::StringReference::StringReference(
+        Windows::Internal::StringReference *this,
+        const wchar_t (*a2)[4])
+{
+  if ( WindowsCreateStringReference(L"src", 3u, &this->_header, &this->_hstring) < 0 )
+    RaiseException(0xC000000D, 1u, 0, 0LL);
+}

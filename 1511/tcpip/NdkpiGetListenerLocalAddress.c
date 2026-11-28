@@ -1,0 +1,41 @@
+/*
+ * XREFs of NdkpiGetListenerLocalAddress @ 0x1C0181BF0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie @ 0x1C00BCA90 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1C00BCF80 (_guard_dispatch_icall_nop.c)
+ *     Template_pqqq @ 0x1C0117618 (Template_pqqq.c)
+ *     Template_pqqqb @ 0x1C01840F8 (Template_pqqqb.c)
+ */
+
+__int64 __fastcall NdkpiGetListenerLocalAddress(__int64 a1, __int64 a2, int *a3)
+{
+  int v6; // edx
+  __int64 v7; // rcx
+  int v8; // edi
+  int v10; // [rsp+30h] [rbp-48h]
+  GUID v11; // [rsp+40h] [rbp-38h] BYREF
+
+  v8 = (*(__int64 (**)(void))(*(_QWORD *)(a1 + 16) + 24LL))();
+  if ( dword_1C01B8064 )
+  {
+    if ( v8 < 0 )
+    {
+      if ( dword_1C01B8064 == 1 && (dword_1C01BECB4 & 0x800000) != 0 )
+      {
+        *(_QWORD *)v11.Data4 = 0LL;
+        *(_QWORD *)&v11.Data1 = a1;
+        Template_pqqq(v7, &NDKPI_GET_SOCKADDR_FAILURE, &v11, a1, 9, 0, v8);
+      }
+    }
+    else if ( dword_1C01B8064 == 1 && (dword_1C01BECB4 & 0x400000) != 0 )
+    {
+      *(_QWORD *)v11.Data4 = 0LL;
+      v10 = *a3;
+      *(_QWORD *)&v11.Data1 = a1;
+      Template_pqqqb(v7, v6, (unsigned int)&v11, a1, 9, 0, v10, a2);
+    }
+  }
+  return (unsigned int)v8;
+}

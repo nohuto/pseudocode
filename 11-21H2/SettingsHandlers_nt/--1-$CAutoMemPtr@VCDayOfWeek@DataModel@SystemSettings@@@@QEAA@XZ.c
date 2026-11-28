@@ -1,0 +1,25 @@
+/*
+ * XREFs of ??1?$CAutoMemPtr@VCDayOfWeek@DataModel@SystemSettings@@@@QEAA@XZ @ 0x1800D7E58
+ * Callers:
+ *     _SystemSettings::DataModel::CFirstDayOfWeekSetting::DoGetValueAsyncWork_::_1_::dtor$1 @ 0x180240621 (_SystemSettings--DataModel--CFirstDayOfWeekSetting--DoGetValueAsyncWork_--_1_--dtor$1.c)
+ *     _SystemSettings::DataModel::CRegionCountrySetting::s_EnumRegionsProc_::_1_::dtor$1 @ 0x1802406A5 (_SystemSettings--DataModel--CRegionCountrySetting--s_EnumRegionsProc_--_1_--dtor$1.c)
+ * Callees:
+ *     ??3@YAXPEAX_K@Z @ 0x18000F124 (--3@YAXPEAX_K@Z.c)
+ */
+
+void __fastcall CAutoMemPtr<SystemSettings::DataModel::CDayOfWeek>::~CAutoMemPtr<SystemSettings::DataModel::CDayOfWeek>(
+        _QWORD **a1)
+{
+  _QWORD *v1; // rbx
+  HSTRING v2; // rcx
+
+  v1 = *a1;
+  *a1 = 0LL;
+  if ( v1 )
+  {
+    v2 = (HSTRING)v1[1];
+    if ( v2 )
+      WindowsDeleteString(v2);
+    operator delete(v1);
+  }
+}

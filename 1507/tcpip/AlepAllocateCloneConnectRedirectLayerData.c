@@ -1,0 +1,84 @@
+/*
+ * XREFs of AlepAllocateCloneConnectRedirectLayerData @ 0x1C0142F50
+ * Callers:
+ *     <none>
+ * Callees:
+ *     WfpPoolAllocNonPaged @ 0x1C00057E0 (WfpPoolAllocNonPaged.c)
+ *     AlepDuplicateConnectRedirectLayerData @ 0x1C0143540 (AlepDuplicateConnectRedirectLayerData.c)
+ *     AlepReleseConnectRedirectLayerData @ 0x1C01439E0 (AlepReleseConnectRedirectLayerData.c)
+ */
+
+__int64 __fastcall AlepAllocateCloneConnectRedirectLayerData(__int64 a1, __int64 a2, _QWORD *a3)
+{
+  __int64 v3; // rdi
+  _BYTE *v4; // rsi
+  __int64 v6; // rbx
+  int v8; // eax
+  _OWORD *v9; // rcx
+  __int64 v10; // r8
+  _OWORD *v11; // rdx
+  _OWORD *v12; // rax
+  __int128 v13; // xmm1
+  __int64 v15; // [rsp+48h] [rbp+10h] BYREF
+  _OWORD *v16; // [rsp+58h] [rbp+20h] BYREF
+
+  LODWORD(v3) = 0;
+  v4 = (_BYTE *)(a2 + 312);
+  v16 = 0LL;
+  v15 = 0LL;
+  v6 = a2;
+  if ( *(_BYTE *)(a2 + 312) )
+  {
+    v15 = a2;
+  }
+  else
+  {
+    v8 = AlepDuplicateConnectRedirectLayerData(a2, &v15);
+    v6 = v15;
+    if ( v8 < 0 )
+      goto LABEL_11;
+  }
+  v3 = WfpPoolAllocNonPaged(0x140uLL, 0x6C726341u, &v16);
+  if ( !v3 )
+  {
+    v9 = v16;
+    v10 = 2LL;
+    v11 = v16;
+    v12 = (_OWORD *)v6;
+    do
+    {
+      *v11 = *v12;
+      v11[1] = v12[1];
+      v11[2] = v12[2];
+      v11[3] = v12[3];
+      v11[4] = v12[4];
+      v11[5] = v12[5];
+      v11[6] = v12[6];
+      v11 += 8;
+      v13 = v12[7];
+      v12 += 8;
+      *(v11 - 1) = v13;
+      --v10;
+    }
+    while ( v10 );
+    *v11 = *v12;
+    v11[1] = v12[1];
+    v11[2] = v12[2];
+    *((_QWORD *)v11 + 6) = *((_QWORD *)v12 + 6);
+    *((_QWORD *)v9 + 34) = v6;
+    if ( *v4 )
+    {
+      _InterlockedIncrement((volatile signed __int32 *)(v6 + 316));
+      v9 = v16;
+    }
+    *((_QWORD *)v9 + 35) = a1;
+    v6 = 0LL;
+    *((_DWORD *)v9 + 79) = 1;
+    *((_BYTE *)v9 + 312) = 1;
+    *a3 = v9;
+  }
+LABEL_11:
+  if ( !*v4 && v6 )
+    AlepReleseConnectRedirectLayerData(v6);
+  return (unsigned int)v3;
+}

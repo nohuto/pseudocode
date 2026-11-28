@@ -1,0 +1,134 @@
+/*
+ * XREFs of PerfpValidateCounter @ 0x1800763D8
+ * Callers:
+ *     PerfpAddOrRemoveCounter @ 0x1800762FC (PerfpAddOrRemoveCounter.c)
+ * Callees:
+ *     PerfpFindCounter @ 0x180075C4C (PerfpFindCounter.c)
+ *     PerfpDereferenceInstance @ 0x180075E10 (PerfpDereferenceInstance.c)
+ *     StringCbLengthW @ 0x180077280 (StringCbLengthW.c)
+ *     memcpy_0 @ 0x18007D664 (memcpy_0.c)
+ *     _guard_dispatch_icall_nop @ 0x18007D9E0 (_guard_dispatch_icall_nop.c)
+ *     PerfpLookupInstance @ 0x1800BF1C8 (PerfpLookupInstance.c)
+ *     PerfpIsWildcardInstance @ 0x1800BF42C (PerfpIsWildcardInstance.c)
+ *     Template_jqzq @ 0x1800BF648 (Template_jqzq.c)
+ *     Template_q @ 0x1800BF778 (Template_q.c)
+ */
+
+__int64 __fastcall PerfpValidateCounter(PRTL_SRWLOCK SRWLock, char a2, __int64 a3, unsigned int a4, __int64 a5)
+{
+  _QWORD *Ptr; // r10
+  unsigned int v8; // eax
+  const wchar_t *v9; // rsi
+  unsigned int v10; // r12d
+  int v11; // edx
+  unsigned int v12; // r14d
+  _DWORD *Heap; // rax
+  _DWORD *v14; // rbp
+  void *v15; // rcx
+  int v16; // eax
+  int v17; // ecx
+  unsigned int v18; // eax
+  __int64 v19; // rcx
+  __int64 v21; // rcx
+  __int64 *v22; // rax
+  _QWORD *v23; // [rsp+60h] [rbp+8h]
+  unsigned int v24; // [rsp+68h] [rbp+10h]
+
+  Ptr = SRWLock[22].Ptr;
+  v23 = Ptr;
+  v24 = 2 - (a2 != 0);
+  if ( a4 < 0x28 )
+    return 13LL;
+  if ( (a3 & 7) != 0 )
+    return 13LL;
+  v8 = *(_DWORD *)(a3 + 20);
+  if ( a4 < v8 || v8 < 0x28 )
+    return 13LL;
+  if ( v8 == 40 )
+  {
+    v9 = 0LL;
+    v10 = 0;
+    goto LABEL_7;
+  }
+  v9 = (const wchar_t *)(a3 + 40);
+  v10 = v8 - 40;
+  if ( StringCbLengthW((STRSAFE_PCNZWCH)(a3 + 40), v8 - 40, 0LL) < 0 )
+    return 13LL;
+  Ptr = v23;
+LABEL_7:
+  v11 = *(_DWORD *)(a3 + 24);
+  if ( v11 != -1 && !PerfpFindCounter((__int64)SRWLock, v11) )
+  {
+    *(_DWORD *)(a3 + 16) = 4202;
+    return 0LL;
+  }
+  if ( (v9 != 0LL) != ((BYTE4(SRWLock[28].Ptr) >> 1) & 1) )
+  {
+    *(_DWORD *)(a3 + 16) = 87;
+    return 0LL;
+  }
+  if ( !Ptr[7] )
+  {
+LABEL_21:
+    if ( v9
+      && !(unsigned __int8)PerfpIsWildcardInstance(v9)
+      && (_wcsicmp(v9, L"_Total") || HIDWORD(SRWLock[28].Ptr) != 6) )
+    {
+      v22 = (__int64 *)PerfpLookupInstance(SRWLock);
+      if ( !v22 )
+      {
+        *(_DWORD *)(a3 + 16) = 3;
+        return 0LL;
+      }
+      PerfpDereferenceInstance(v22);
+    }
+    *(_DWORD *)(a3 + 16) = 0;
+    return 0LL;
+  }
+  if ( v10 >= 0xFFFFFFD8 )
+    return 534LL;
+  v12 = *(_DWORD *)(a5 + 12) + v10 + 40;
+  if ( v12 < *(_DWORD *)(a5 + 12) )
+    return 534LL;
+  Heap = RtlAllocateHeap(NtCurrentPeb()->ProcessHeap, 0, v12);
+  v14 = Heap;
+  if ( Heap )
+  {
+    v15 = Heap + 10;
+    *(_OWORD *)Heap = *(_OWORD *)a3;
+    Heap[5] = *(_DWORD *)(a3 + 24);
+    Heap[4] = v12;
+    v16 = *(_DWORD *)(a3 + 28);
+    v14[9] = 0;
+    v14[6] = v16;
+    v14[7] = 40;
+    memcpy_0(v15, (const void *)(a5 + *(unsigned int *)(a5 + 8)), *(unsigned int *)(a5 + 12));
+    if ( v9 )
+    {
+      v21 = (unsigned int)(v14[7] + *(_DWORD *)(a5 + 12));
+      v14[8] = v21;
+      memcpy_0((char *)v14 + v21, v9, v10);
+    }
+    else
+    {
+      v14[8] = 0;
+    }
+    if ( (Microsoft_Windows_Diagnosis_PCWEnableBits & 2) != 0 )
+      Template_jqzq(
+        v17,
+        a5 + *(_DWORD *)(a5 + 8),
+        (_DWORD)v23 + 16,
+        v24,
+        a5 + *(unsigned int *)(a5 + 8),
+        *(_DWORD *)(a5 + 12));
+    v18 = ((__int64 (__fastcall *)(_QWORD, _DWORD *, _QWORD))v23[7])(v24, v14, v12);
+    *(_DWORD *)(a3 + 16) = v18;
+    if ( (Microsoft_Windows_Diagnosis_PCWEnableBits & 2) != 0 )
+      Template_q(v19, &PostCallback, v18);
+    RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, v14);
+    if ( *(_DWORD *)(a3 + 16) )
+      return 0LL;
+    goto LABEL_21;
+  }
+  return 14LL;
+}

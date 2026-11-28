@@ -1,0 +1,20 @@
+/*
+ * XREFs of USBPORTBUSIF_AcquireBusLock @ 0x1C0006A30
+ * Callers:
+ *     <none>
+ * Callees:
+ *     USBPORT_AssertSig @ 0x1C0008B30 (USBPORT_AssertSig.c)
+ */
+
+NTSTATUS __fastcall USBPORTBUSIF_AcquireBusLock(ULONG_PTR a1)
+{
+  ULONG_PTR v2; // rbx
+  ULONG_PTR v3; // rbx
+
+  USBPORT_AssertSig(a1);
+  v2 = *(_QWORD *)(*(_QWORD *)(a1 + 48) + 64LL);
+  USBPORT_AssertSig(v2);
+  v3 = *(_QWORD *)(*(_QWORD *)(v2 + 16) + 64LL);
+  USBPORT_AssertSig(v3);
+  return KeWaitForSingleObject((PVOID)(v3 + 1544), Executive, 0, 0, 0LL);
+}

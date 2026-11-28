@@ -1,0 +1,86 @@
+/*
+ * XREFs of sub_1805742B8 @ 0x1805742B8
+ * Callers:
+ *     sub_1802716F4 @ 0x1802716F4 (sub_1802716F4.c)
+ * Callees:
+ *     sub_18001D3AC @ 0x18001D3AC (sub_18001D3AC.c)
+ *     _guard_dispatch_icall_nop @ 0x18012D900 (_guard_dispatch_icall_nop.c)
+ *     sub_1802F3CF0 @ 0x1802F3CF0 (sub_1802F3CF0.c)
+ */
+
+__int64 __fastcall sub_1805742B8(_QWORD *a1)
+{
+  int v2; // ebx
+  __int64 v3; // rcx
+  LPVOID v5; // [rsp+40h] [rbp-30h] BYREF
+  LPVOID ppv; // [rsp+48h] [rbp-28h] BYREF
+  __int64 v7; // [rsp+50h] [rbp-20h] BYREF
+  __int64 v8; // [rsp+58h] [rbp-18h] BYREF
+  __int64 v9[2]; // [rsp+60h] [rbp-10h] BYREF
+
+  *a1 = 0LL;
+  ppv = 0LL;
+  sub_18001D3AC((__int64 *)&ppv);
+  v2 = CoCreateInstance(&stru_18064FE08, 0LL, 1u, &stru_180632EF0, &ppv);
+  if ( v2 >= 0 )
+  {
+    v2 = (*(__int64 (__fastcall **)(LPVOID, _QWORD, void *, __int64))(*(_QWORD *)ppv + 24LL))(
+           ppv,
+           0LL,
+           &unk_180652FB0,
+           3LL);
+    if ( v2 >= 0 )
+    {
+      v9[0] = 0LL;
+      sub_18001D3AC(v9);
+      v2 = (**(__int64 (__fastcall ***)(LPVOID, const IID *, __int64 *))ppv)(ppv, &stru_1805F6188, v9);
+      if ( v2 >= 0 )
+      {
+        v5 = 0LL;
+        sub_18001D3AC((__int64 *)&v5);
+        v2 = CoCreateInstance(&stru_18064FE18, 0LL, 1u, &stru_180632F00, &v5);
+        if ( v2 >= 0 )
+        {
+          v8 = 0LL;
+          sub_18001D3AC(&v8);
+          v2 = PROPSYS_408(&unk_1806D5550, 27LL, &stru_1805F8CA8, &v8);
+          if ( v2 >= 0 )
+          {
+            v2 = (*(__int64 (__fastcall **)(LPVOID, __int64, _QWORD, __int64, const int *, _QWORD, _QWORD))(*(_QWORD *)v5 + 24LL))(
+                   v5,
+                   v8,
+                   0LL,
+                   v9[0],
+                   &xmmword_1805F61D8,
+                   0LL,
+                   0LL);
+            if ( v2 >= 0 )
+            {
+              v7 = 0LL;
+              v2 = sub_1802F3CF0((__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v5, &v7);
+              if ( v2 < 0 )
+              {
+                v3 = v7;
+              }
+              else
+              {
+                v3 = 0LL;
+                *a1 = v7;
+              }
+              if ( v3 )
+              {
+                v7 = 0LL;
+                (*(void (__fastcall **)(__int64))(*(_QWORD *)v3 + 16LL))(v3);
+              }
+            }
+          }
+          sub_18001D3AC(&v8);
+        }
+        sub_18001D3AC((__int64 *)&v5);
+      }
+      sub_18001D3AC(v9);
+    }
+  }
+  sub_18001D3AC((__int64 *)&ppv);
+  return (unsigned int)v2;
+}

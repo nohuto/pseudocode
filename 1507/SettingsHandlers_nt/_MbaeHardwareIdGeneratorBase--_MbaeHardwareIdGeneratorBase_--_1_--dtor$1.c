@@ -1,0 +1,12 @@
+/*
+ * XREFs of _MbaeHardwareIdGeneratorBase::_MbaeHardwareIdGeneratorBase_::_1_::dtor$1 @ 0x18022247B
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall MbaeHardwareIdGeneratorBase::_MbaeHardwareIdGeneratorBase_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  return ATL::CSimpleArray<ATL::CComBSTR,ATL::CSimpleArrayEqualHelper<ATL::CComBSTR>>::~CSimpleArray<ATL::CComBSTR,ATL::CSimpleArrayEqualHelper<ATL::CComBSTR>>(*(_QWORD *)(a2 + 64) + 24LL);
+}

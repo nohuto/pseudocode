@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?SetValue@CMeteredSetting@DataModel@SystemSettings@@UEAAJ_N@Z @ 0x180187FD0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?SetIsMeteredNetworkEnabled@CMeteredSettingSingleton@DataModel@SystemSettings@@QEAAX_N@Z @ 0x180187F94 (-SetIsMeteredNetworkEnabled@CMeteredSettingSingleton@DataModel@SystemSettings@@QEAAX_N@Z.c)
+ *     ?_PersistSettings@CMeteredSettingSingleton@DataModel@SystemSettings@@QEAAXXZ @ 0x180188534 (-_PersistSettings@CMeteredSettingSingleton@DataModel@SystemSettings@@QEAAXXZ.c)
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CMeteredSetting::SetValue(
+        SystemSettings::DataModel::CMeteredSetting *this,
+        char a2)
+{
+  __int64 v2; // rax
+  int v3; // ecx
+  __int64 v4; // rdx
+
+  v2 = *((_QWORD *)this + 8);
+  *((_BYTE *)this + 216) = a2;
+  v3 = *(_DWORD *)(v2 + 24);
+  if ( !v3 )
+  {
+    SystemSettings::DataModel::CMeteredSettingSingleton::SetIsMeteredNetworkEnabled(
+      (SystemSettings::DataModel::CMeteredSettingSingleton *)&SystemSettings::DataModel::g_CMeteredSettingSingleton,
+      a2);
+    v4 = 11004LL;
+LABEL_5:
+    WinSqmIncrementDWORD(0LL, v4, 1LL);
+    return 0LL;
+  }
+  if ( v3 == 1 )
+  {
+    BYTE2(dword_1803A4590) = a2;
+    SystemSettings::DataModel::CMeteredSettingSingleton::_PersistSettings((SystemSettings::DataModel::CMeteredSettingSingleton *)&SystemSettings::DataModel::g_CMeteredSettingSingleton);
+    v4 = 11123LL;
+    goto LABEL_5;
+  }
+  return 0LL;
+}

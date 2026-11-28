@@ -1,0 +1,46 @@
+/*
+ * XREFs of ??$MakeAndInitialize@VCLauncherUIMode@@V1@W4EC_HOST_UI_MODE@@@Details@WRL@Microsoft@@YAJPEAPEAVCLauncherUIMode@@$$QEAW4EC_HOST_UI_MODE@@@Z @ 0x1801E7C0C
+ * Callers:
+ *     ?_LaunchSearch@@YAJPEAUHWND__@@PEAUIUnknown@@PEBU_ITEMIDLIST_ABSOLUTE@@@Z @ 0x1801EFB78 (-_LaunchSearch@@YAJPEAUHWND__@@PEAUIUnknown@@PEBU_ITEMIDLIST_ABSOLUTE@@@Z.c)
+ *     ?_ExecuteItemCommand@@YAXPEAUIUnknown@@PEAUIShellItem@@PEAUHWND__@@PEBG3KAEBUExecuteItemCommandLaunchProperties@@@Z @ 0x1804759C4 (-_ExecuteItemCommand@@YAXPEAUIUnknown@@PEAUIShellItem@@PEAUHWND__@@PEBG3KAEBUExecuteItemCommandL.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ @ 0x1800162FC (-InternalRelease@-$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x18010E068 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x180122960 (_guard_dispatch_icall_nop.c)
+ *     ??0CLauncherUIMode@@QEAA@XZ @ 0x1801BDE04 (--0CLauncherUIMode@@QEAA@XZ.c)
+ *     ?Attach@?$ComPtr@VCStorageProviderInfo@@@WRL@Microsoft@@QEAAXPEAVCStorageProviderInfo@@@Z @ 0x1801BF284 (-Attach@-$ComPtr@VCStorageProviderInfo@@@WRL@Microsoft@@QEAAXPEAVCStorageProviderInfo@@@Z.c)
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CLauncherUIMode,CLauncherUIMode,enum EC_HOST_UI_MODE>(
+        _QWORD *a1,
+        int *a2)
+{
+  unsigned int v4; // edi
+  CLauncherUIMode *v5; // rax
+  CLauncherUIMode *v6; // rax
+  int v7; // ecx
+  _DWORD *v8; // rbx
+  _DWORD *v10; // [rsp+30h] [rbp+8h] BYREF
+
+  v4 = 0;
+  *a1 = 0LL;
+  v5 = (CLauncherUIMode *)operator new((DirectUI *)0xF0, (const struct std::nothrow_t *)&std::nothrow);
+  if ( v5 )
+  {
+    v6 = CLauncherUIMode::CLauncherUIMode(v5);
+    v10 = 0LL;
+    Microsoft::WRL::ComPtr<CStorageProviderInfo>::Attach((__int64 *)&v10, (__int64)v6);
+    v7 = *a2;
+    v8 = v10;
+    v10[39] = v7;
+    v8[38] = 0;
+    (*(void (__fastcall **)(_DWORD *))(*(_QWORD *)v8 + 8LL))(v8);
+    *a1 = v8;
+    Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v10);
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return v4;
+}

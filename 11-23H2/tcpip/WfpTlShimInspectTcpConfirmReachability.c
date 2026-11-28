@@ -1,0 +1,17 @@
+/*
+ * XREFs of WfpTlShimInspectTcpConfirmReachability @ 0x1C00BDD38
+ * Callers:
+ *     WfpAleAuthorizeConnectComplete @ 0x1C0026658 (WfpAleAuthorizeConnectComplete.c)
+ *     WfpAleAuthorizeAcceptComplete @ 0x1C00A5AC8 (WfpAleAuthorizeAcceptComplete.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall WfpTlShimInspectTcpConfirmReachability(__int64 a1)
+{
+  if ( (*(_DWORD *)(a1 + 52) & 0x20000) != 0 )
+  {
+    _InterlockedAnd((volatile signed __int32 *)(a1 + 52), 0xFFFDFFFF);
+    *(_DWORD *)(a1 + 464) = 0;
+  }
+}

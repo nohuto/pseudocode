@@ -1,0 +1,12 @@
+/*
+ * XREFs of ??_EBackTracker@@WBA@EAAPEAXI@Z @ 0x18015E270
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+BackTracker *__fastcall BackTracker::`vector deleting destructor'(__int64 a1, char a2)
+{
+  return BackTracker::`vector deleting destructor'((BackTracker *)(a1 - 16), a2);
+}

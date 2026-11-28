@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?remove_UIRequested@CCachedFileUpdaterUI@@UEAAJUEventRegistrationToken@@@Z @ 0x180310A50
+ * Callers:
+ *     <none>
+ * Callees:
+ *     McTemplateU0 @ 0x18002FB4C (McTemplateU0.c)
+ */
+
+__int64 __fastcall CCachedFileUpdaterUI::remove_UIRequested(
+        RTL_SRWLOCK *this,
+        struct EventRegistrationToken a2,
+        __int64 a3)
+{
+  if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
+    McTemplateU0((__int64)MICROSOFT_TWINUI_PUBLISHER_Context, (__int64)&Picker_CachedFileUpdater_UIRequested_Detach, a3);
+  return Microsoft::WRL::EventSource<IDevicesCharmProjectionManagerEventHandlerAdapter,Microsoft::WRL::InvokeModeOptions<-2>>::Remove(
+           this + 9,
+           (struct IUnknown *)a2.value);
+}

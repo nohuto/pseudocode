@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CItemThumbnail::_GetMaxImageDimensions_::_1_::dtor$1 @ 0x1802EC268
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CItemThumbnail::_GetMaxImageDimensions_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  ATL::CComPtr<IShellItem>::~CComPtr<IShellItem>((__int64 *)(a2 + 64));
+}

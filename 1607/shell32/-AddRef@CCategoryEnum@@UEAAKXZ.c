@@ -1,0 +1,15 @@
+/*
+ * XREFs of ?AddRef@CCategoryEnum@@UEAAKXZ @ 0x1801B57A0
+ * Callers:
+ *     ?AddRef@CCategoryEnum@@W7EAAKXZ @ 0x1801B57B0 (-AddRef@CCategoryEnum@@W7EAAKXZ.c)
+ *     ?AddRef@CCategoryEnum@@WBA@EAAKXZ @ 0x1801B57C0 (-AddRef@CCategoryEnum@@WBA@EAAKXZ.c)
+ *     ?AddRef@CCategoryEnum@@WBI@EAAKXZ @ 0x1801B57D0 (-AddRef@CCategoryEnum@@WBI@EAAKXZ.c)
+ *     ?AddRef@CCategoryEnum@@WCA@EAAKXZ @ 0x1801B57E0 (-AddRef@CCategoryEnum@@WCA@EAAKXZ.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CCategoryEnum::AddRef(CCategoryEnum *this)
+{
+  return (unsigned int)_InterlockedIncrement((volatile signed __int32 *)this + 56);
+}

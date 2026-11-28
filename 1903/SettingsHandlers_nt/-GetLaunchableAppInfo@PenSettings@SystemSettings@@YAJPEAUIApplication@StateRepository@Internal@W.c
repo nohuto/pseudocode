@@ -1,0 +1,150 @@
+/*
+ * XREFs of ?GetLaunchableAppInfo@PenSettings@SystemSettings@@YAJPEAUIApplication@StateRepository@Internal@Windows@@PEAUIApplicationResourceResolverStatics@456@PEAUAppInfo@12@@Z @ 0x18019C038
+ * Callers:
+ *     ?GetAppInfo@PenSettings@SystemSettings@@YAJPEAUIApplication@StateRepository@Internal@Windows@@PEAUIApplicationResourceResolverStatics@456@PEAUPenLaunchableAppInfo@12@@Z @ 0x18019B4E0 (-GetAppInfo@PenSettings@SystemSettings@@YAJPEAUIApplication@StateRepository@Internal@Windows@@PE.c)
+ *     ?GetModernAppInfo@RadialControllerSettings@SystemSettings@@YAJPEAUIApplication@StateRepository@Internal@Windows@@PEAUIApplicationResourceResolverStatics@456@PEAURadialControllerAppListInfo@12@@Z @ 0x1801DB1B8 (-GetModernAppInfo@RadialControllerSettings@SystemSettings@@YAJPEAUIApplication@StateRepository@I.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180013414 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     ?IsDisplayNameValid@PenSettings@SystemSettings@@YA_NPEBG@Z @ 0x18006D880 (-IsDisplayNameValid@PenSettings@SystemSettings@@YA_NPEBG@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x1800A0DF0 (_guard_dispatch_icall_nop.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800ACD68 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?GetRawBuffer@HString@Wrappers@WRL@Microsoft@@QEBAPEBGPEAI@Z @ 0x1800AF9E8 (-GetRawBuffer@HString@Wrappers@WRL@Microsoft@@QEBAPEBGPEAI@Z.c)
+ *     ?assign@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAAAEAV12@PEBG@Z @ 0x1800B13E4 (-assign@-$basic_string@GU-$char_traits@G@std@@V-$allocator@G@2@@std@@QEAAAEAV12@PEBG@Z.c)
+ *     ?IsBlockedAumid@PenSettings@SystemSettings@@YA_NPEBG@Z @ 0x18019C3A0 (-IsBlockedAumid@PenSettings@SystemSettings@@YA_NPEBG@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=3
+__int64 __fastcall SystemSettings::PenSettings::GetLaunchableAppInfo(
+        SystemSettings::PenSettings *this,
+        struct Windows::Internal::StateRepository::IApplication *a2,
+        struct Windows::Internal::StateRepository::IApplicationResourceResolverStatics *a3,
+        struct SystemSettings::PenSettings::AppInfo *a4)
+{
+  int v7; // eax
+  unsigned int v8; // ebx
+  char v10; // si
+  bool v11; // al
+  int v12; // eax
+  int v13; // eax
+  __int64 v14; // rbx
+  int v15; // eax
+  SystemSettings::PenSettings *RawBuffer; // rax
+  const unsigned __int16 *v17; // rdx
+  SystemSettings::PenSettings *v18; // rax
+  const unsigned __int16 *v19; // rdx
+  unsigned __int16 *v20; // rax
+  unsigned __int16 *v21; // rax
+  const char *v22; // r9
+  HSTRING string; // [rsp+20h] [rbp-38h] BYREF
+  __int64 v24; // [rsp+28h] [rbp-30h] BYREF
+  HSTRING v25[5]; // [rsp+30h] [rbp-28h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
+  int v27; // [rsp+60h] [rbp+8h] BYREF
+  __int64 v28; // [rsp+78h] [rbp+20h]
+
+  v25[1] = (HSTRING)-2LL;
+  v27 = 0;
+  v7 = (*(__int64 (__fastcall **)(SystemSettings::PenSettings *, int *, struct Windows::Internal::StateRepository::IApplicationResourceResolverStatics *, struct SystemSettings::PenSettings::AppInfo *))(*(_QWORD *)this + 800LL))(
+         this,
+         &v27,
+         a3,
+         a4);
+  v8 = v7;
+  if ( v7 < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      39LL,
+      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\pen\\lib\\penblocklist.cpp",
+      (const char *)(unsigned int)v7);
+    return v8;
+  }
+  v10 = 1;
+  v11 = v27 != 1;
+  *((_BYTE *)a3 + 64) = v27 != 1;
+  if ( v11 )
+  {
+    WindowsDeleteString(0LL);
+    v25[0] = 0LL;
+    v12 = (*(__int64 (__fastcall **)(SystemSettings::PenSettings *, HSTRING *))(*(_QWORD *)this + 272LL))(this, v25);
+    v8 = v12;
+    if ( v12 < 0 )
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        45LL,
+        (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\pen\\lib\\penblocklist.cpp",
+        (const char *)(unsigned int)v12);
+LABEL_18:
+      WindowsDeleteString(v25[0]);
+      return v8;
+    }
+    v24 = 0LL;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v24);
+    v13 = (*(__int64 (__fastcall **)(struct Windows::Internal::StateRepository::IApplication *, SystemSettings::PenSettings *, __int64 *))(*(_QWORD *)a2 + 48LL))(
+            a2,
+            this,
+            &v24);
+    v8 = v13;
+    if ( v13 < 0 )
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        49LL,
+        (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\pen\\lib\\penblocklist.cpp",
+        (const char *)(unsigned int)v13);
+LABEL_9:
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v24);
+      goto LABEL_18;
+    }
+    v14 = v24;
+    WindowsDeleteString(0LL);
+    string = 0LL;
+    v15 = (*(__int64 (__fastcall **)(__int64, HSTRING *))(*(_QWORD *)v14 + 48LL))(v14, &string);
+    v8 = v15;
+    if ( v15 < 0 )
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        51LL,
+        (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\pen\\lib\\penblocklist.cpp",
+        (const char *)(unsigned int)v15);
+      WindowsDeleteString(string);
+      string = 0LL;
+      goto LABEL_9;
+    }
+    RawBuffer = (SystemSettings::PenSettings *)Microsoft::WRL::Wrappers::HString::GetRawBuffer(v25, 0LL);
+    if ( SystemSettings::PenSettings::IsBlockedAumid(RawBuffer, v17)
+      || (v18 = (SystemSettings::PenSettings *)Microsoft::WRL::Wrappers::HString::GetRawBuffer(&string, 0LL),
+          !SystemSettings::PenSettings::IsDisplayNameValid(v18, v19)) )
+    {
+      v10 = 0;
+    }
+    *((_BYTE *)a3 + 64) = v10;
+    try
+    {
+      v20 = (unsigned __int16 *)Microsoft::WRL::Wrappers::HString::GetRawBuffer(v25, 0LL);
+      std::wstring::assign(a3, v20);
+      v21 = (unsigned __int16 *)Microsoft::WRL::Wrappers::HString::GetRawBuffer(&string, 0LL);
+      std::wstring::assign((char *)a3 + 32, v21);
+    }
+    catch ( ... )
+    {
+      LODWORD(v28) = wil::details::in1diag3::Return_CaughtException(
+                       retaddr,
+                       (void *)0x3D,
+                       (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\pen\\lib\\penblocklist.cpp",
+                       v22);
+      WindowsDeleteString(string);
+      string = 0LL;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v24);
+      v8 = v28;
+      goto LABEL_18;
+    }
+    WindowsDeleteString(string);
+    string = 0LL;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v24);
+    WindowsDeleteString(v25[0]);
+  }
+  return 0LL;
+}

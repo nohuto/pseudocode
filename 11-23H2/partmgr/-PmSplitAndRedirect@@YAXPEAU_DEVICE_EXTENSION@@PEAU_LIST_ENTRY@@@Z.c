@@ -1,10 +1,10 @@
 /*
- * XREFs of ?PmSplitAndRedirect@@YAXPEAU_DEVICE_EXTENSION@@PEAU_LIST_ENTRY@@@Z @ 0x1C0010550
+ * XREFs of ?PmSplitAndRedirect@@YAXPEAU_DEVICE_EXTENSION@@PEAU_LIST_ENTRY@@@Z @ 0x1C00110E0
  * Callers:
- *     ?PmNotificationWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z @ 0x1C0001F80 (-PmNotificationWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z.c)
+ *     ?PmNotificationWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z @ 0x1C0001FB0 (-PmNotificationWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z.c)
  * Callees:
- *     ?PmSplitAndRedirectDeviceIoControl@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@PEAU_LIST_ENTRY@@@Z @ 0x1C001069C (-PmSplitAndRedirectDeviceIoControl@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@PEAU_LIST_ENTRY@@@Z.c)
- *     ?PmSplitAndRedirectWrite@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@PEAU_LIST_ENTRY@@@Z @ 0x1C001081C (-PmSplitAndRedirectWrite@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@PEAU_LIST_ENTRY@@@Z.c)
+ *     ?PmSplitAndRedirectDeviceIoControl@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@PEAU_LIST_ENTRY@@@Z @ 0x1C001122C (-PmSplitAndRedirectDeviceIoControl@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@PEAU_LIST_ENTRY@@@Z.c)
+ *     ?PmSplitAndRedirectWrite@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@PEAU_LIST_ENTRY@@@Z @ 0x1C00113AC (-PmSplitAndRedirectWrite@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@PEAU_LIST_ENTRY@@@Z.c)
  */
 
 void __fastcall PmSplitAndRedirect(struct _DEVICE_EXTENSION *a1, struct _LIST_ENTRY *a2)
@@ -16,7 +16,7 @@ void __fastcall PmSplitAndRedirect(struct _DEVICE_EXTENSION *a1, struct _LIST_EN
   char *v8; // rax
   __int64 *v9; // rax
   __int64 *v10; // rcx
-  IRP *v11; // rbx
+  struct _IRP *v11; // rbx
   char v12; // cl
   int v13; // eax
   __int64 *v14; // [rsp+20h] [rbp-10h] BYREF
@@ -54,7 +54,7 @@ LABEL_14:
     if ( *(__int64 **)(*v14 + 8) != v14 )
       goto LABEL_14;
     v14 = (__int64 *)*v14;
-    v11 = (IRP *)(v9 - 21);
+    v11 = (struct _IRP *)(v9 - 21);
     v10[1] = (__int64)&v14;
     *(v9 - 14) = 0LL;
     v9[1] = (__int64)v9;
@@ -72,7 +72,7 @@ LABEL_14:
     {
       v13 = -1073741808;
     }
-    v11->IoStatus.Status = v13;
+    *((_DWORD *)v11 + 12) = v13;
     IofCompleteRequest(v11, 1);
   }
 }

@@ -1,0 +1,43 @@
+/*
+ * XREFs of ??0TimedCancellationTokenSource@Diagnostics@Microsoft@@QEAA@Vcancellation_token@Concurrency@@@Z @ 0x18016E8A4
+ * Callers:
+ *     ?UploadEventBuffer@AsimovHttpClient@Diagnostics@Microsoft@@QEAAJAEBUUploadEventBufferHeaders@123@VNetworkCost@23@AEBV?$vector@W4byte@gsl@@V?$allocator@W4byte@gsl@@@std@@@std@@KVcancellation_token@Concurrency@@AEAV?$shared_ptr@UHttpResponse@Diagnostics@Microsoft@@@7@@Z @ 0x18016F350 (-UploadEventBuffer@AsimovHttpClient@Diagnostics@Microsoft@@QEAAJAEBUUploadEventBufferHeaders@123.c)
+ * Callees:
+ *     ??4cancellation_token_registration@Concurrency@@QEAAAEAV01@$$QEAV01@@Z @ 0x18010BC88 (--4cancellation_token_registration@Concurrency@@QEAAAEAV01@$$QEAV01@@Z.c)
+ *     ?_Clear@cancellation_token@Concurrency@@AEAAXXZ @ 0x18010CC9C (-_Clear@cancellation_token@Concurrency@@AEAAXXZ.c)
+ *     ??$register_callback@V_lambda_587216548e3b8d1418eb1bcf5a55c590_@@@cancellation_token@Concurrency@@QEBA?AVcancellation_token_registration@1@AEBV_lambda_587216548e3b8d1418eb1bcf5a55c590_@@@Z @ 0x18012834C (--$register_callback@V_lambda_587216548e3b8d1418eb1bcf5a55c590_@@@cancellation_token@Concurrency.c)
+ *     ?is_canceled@cancellation_token@Concurrency@@QEBA_NXZ @ 0x180136590 (-is_canceled@cancellation_token@Concurrency@@QEBA_NXZ.c)
+ *     ??0cancellation_token_source@Concurrency@@QEAA@XZ @ 0x180136F60 (--0cancellation_token_source@Concurrency@@QEAA@XZ.c)
+ *     ?_Cancel@_CancellationTokenState@details@Concurrency@@QEAAXXZ @ 0x180162398 (-_Cancel@_CancellationTokenState@details@Concurrency@@QEAAXXZ.c)
+ */
+
+// Hidden C++ exception states: #wind=7
+Concurrency::details::_CancellationTokenState **__fastcall Microsoft::Diagnostics::TimedCancellationTokenSource::TimedCancellationTokenSource(
+        Concurrency::details::_CancellationTokenState **a1,
+        Concurrency::details::_CancellationTokenState **a2)
+{
+  Concurrency::details::_CancellationTokenState *v4; // rax
+  Concurrency::details::_CancellationTokenRegistration **v5; // rax
+  Concurrency::details::_CancellationTokenState **v7; // [rsp+60h] [rbp+18h] BYREF
+  Concurrency::details::_CancellationTokenRegistration *v8; // [rsp+68h] [rbp+20h] BYREF
+
+  v4 = *a2;
+  if ( *a2 )
+    _InterlockedIncrement((volatile signed __int32 *)v4 + 2);
+  *a1 = v4;
+  Concurrency::cancellation_token_source::cancellation_token_source((Concurrency::cancellation_token_source *)(a1 + 1));
+  a1[2] = 0LL;
+  if ( *a2 )
+  {
+    v7 = a1;
+    v5 = Concurrency::cancellation_token::register_callback<_lambda_587216548e3b8d1418eb1bcf5a55c590_>(a2, &v8, &v7);
+    Concurrency::cancellation_token_registration::operator=(
+      (Concurrency::cancellation_token *)(a1 + 2),
+      (Concurrency::cancellation_token *)v5);
+    Concurrency::cancellation_token::_Clear(&v8);
+  }
+  if ( Concurrency::cancellation_token::is_canceled((Concurrency::cancellation_token *)a2) )
+    Concurrency::details::_CancellationTokenState::_Cancel(a1[1]);
+  Concurrency::cancellation_token::_Clear(a2);
+  return a1;
+}

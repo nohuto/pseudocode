@@ -1,0 +1,52 @@
+/*
+ * XREFs of ?SHWaitOp_Create@@YAPEAXKPEBU_ITEMIDLIST_ABSOLUTE@@K@Z @ 0x1800C9790
+ * Callers:
+ *     SignalFileOpen @ 0x1800C96A0 (SignalFileOpen.c)
+ * Callees:
+ *     ILGetSizeAndDepth @ 0x18010A2A0 (ILGetSizeAndDepth.c)
+ *     memcpy_0 @ 0x180173ED8 (memcpy_0.c)
+ */
+
+void *__fastcall SHWaitOp_Create(__int64 a1, const struct _ITEMIDLIST_ABSOLUTE *a2, DWORD a3)
+{
+  unsigned int v5; // esi
+  void *v6; // rdi
+  DWORD v7; // r14d
+  HANDLE v8; // rax
+  _DWORD *v9; // rax
+  void *v10; // rbx
+
+  if ( a2 )
+    v5 = ILGetSizeAndDepth(a2, 0LL);
+  else
+    v5 = 0;
+  v6 = 0LL;
+  v7 = v5 + 24;
+  if ( v5 + 24 >= v5 )
+  {
+    v8 = SHAllocShared(0LL, v7, a3);
+    v6 = v8;
+    if ( v8 )
+    {
+      v9 = SHLockShared(v8, a3);
+      v10 = v9;
+      if ( v9 )
+      {
+        v9[2] = 0;
+        v9[3] = 0;
+        v9[4] = 0;
+        *v9 = v7;
+        v9[1] = 8;
+        if ( a2 )
+          memcpy_0(v9 + 5, a2, v5);
+        SHUnlockShared(v10);
+      }
+      else
+      {
+        SHFreeShared(v6, a3);
+        return 0LL;
+      }
+    }
+  }
+  return v6;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of sub_180306373 @ 0x180306373
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall sub_180306373(__int64 a1, __int64 a2)
+{
+  return unknown_libname_861((_QWORD *)(a2 + 48));
+}

@@ -1,0 +1,158 @@
+/*
+ * XREFs of NtfsCorruptionBreakPointTest @ 0x1C0020D14
+ * Callers:
+ *     NtfsPrepareComplexBuffers @ 0x1C001B260 (NtfsPrepareComplexBuffers.c)
+ *     NtfsExceptionFilter @ 0x1C0020B4C (NtfsExceptionFilter.c)
+ *     NtfsFileInfoExceptionFilter @ 0x1C003CC20 (NtfsFileInfoExceptionFilter.c)
+ *     TxfUpdateTopsExceptionFilter @ 0x1C004FCD4 (TxfUpdateTopsExceptionFilter.c)
+ *     NtfsPostVcbIsCorrupt @ 0x1C0050638 (NtfsPostVcbIsCorrupt.c)
+ *     NtfsCleanupExceptionFilter @ 0x1C00A0310 (NtfsCleanupExceptionFilter.c)
+ * Callees:
+ *     __security_check_cookie @ 0x1C0029D80 (__security_check_cookie.c)
+ */
+
+char __fastcall NtfsCorruptionBreakPointTest(__int64 a1, int a2)
+{
+  int v2; // eax
+  __int64 v5; // rcx
+  __int64 v6; // rax
+  __int64 v7; // rax
+  LARGE_INTEGER v8; // rcx
+  __int64 v9; // rax
+  ULONG v10; // ebx
+  unsigned int v11; // r14d
+  __int64 i; // rsi
+  __int64 v13; // r12
+  signed __int64 v14; // r15
+  char *v15; // rbx
+  unsigned int j; // edx
+  __int64 v17; // rcx
+  LARGE_INTEGER FileOffset; // [rsp+40h] [rbp-19h] BYREF
+  char v20; // [rsp+48h] [rbp-11h]
+  LARGE_INTEGER v21; // [rsp+50h] [rbp-9h]
+  PVOID Buffer; // [rsp+58h] [rbp-1h] BYREF
+  PVOID Bcb; // [rsp+60h] [rbp+7h] BYREF
+  PFILE_OBJECT FileObject; // [rsp+68h] [rbp+Fh]
+  char v25[24]; // [rsp+70h] [rbp+17h] BYREF
+
+  LOBYTE(v2) = NtfsBreakOnCorrupt;
+  if ( NtfsBreakOnCorrupt )
+  {
+    if ( a2 == -1073741566 && *(_QWORD *)(a1 + 72) && a1 == *(_QWORD *)(a1 + 104) )
+    {
+      if ( *(_BYTE *)IoGetTopLevelIrp() )
+      {
+        v5 = *(_QWORD *)(*(_QWORD *)(a1 + 72) + 184LL);
+        if ( *(_BYTE *)v5 == 13 && !*(_BYTE *)(v5 + 1) && *(_DWORD *)(v5 + 24) == 590248 )
+        {
+          v6 = *(_QWORD *)(a1 + 344);
+          if ( v6 )
+          {
+            if ( (v6 & 3) == 0 )
+            {
+              v2 = *(_DWORD *)(v6 + 16);
+              if ( (v2 & 0x800) != 0 )
+                return v2;
+            }
+          }
+        }
+      }
+      LOBYTE(v2) = NtfsBreakOnCorrupt;
+    }
+    if ( (_BYTE)v2
+      && (a2 == -1073741566 || a2 == -1073741774 || a2 == -1073741741)
+      && (*(_DWORD *)(a1 + 4) & 0x8000000) == 0 )
+    {
+      LOBYTE(v2) = NtfsDumpLogFile;
+      if ( (NtfsDumpLogFile & 1) == 0 )
+      {
+        LOBYTE(v2) = (_BYTE)KdDebuggerEnabled;
+        if ( (_BYTE)KdDebuggerEnabled )
+        {
+          while ( 1 )
+          {
+            __int2c();
+            if ( !NtfsPageInAddress )
+            {
+              LOBYTE(v2) = NtfsDumpLogFile;
+              if ( (NtfsDumpLogFile & 1) == 0 )
+                break;
+            }
+            if ( (NtfsDumpLogFile & 1) != 0 )
+            {
+              Bcb = 0LL;
+              v7 = *(_QWORD *)(a1 + 64);
+              FileOffset.QuadPart = 0LL;
+              v8 = *(LARGE_INTEGER *)(*(_QWORD *)(*(_QWORD *)(v7 + 208) + 24LL) + 32LL);
+              v9 = *(_QWORD *)(a1 + 64);
+              v21 = v8;
+              FileObject = *(PFILE_OBJECT *)(v9 + 208);
+              while ( FileOffset.QuadPart < v21.QuadPart )
+              {
+                if ( v21.QuadPart - FileOffset.QuadPart <= 4096 )
+                  v10 = v21.LowPart - FileOffset.LowPart;
+                else
+                  v10 = 4096;
+                CcMapData(FileObject, &FileOffset, v10, 1u, &Bcb, &Buffer);
+                if ( (((unsigned int)NtfsDumpLogFile >> 3) & 1) != 0 )
+                  __int2c();
+                v11 = 0;
+                if ( (((unsigned int)NtfsDumpLogFile >> 3) & 1) == 0 )
+                  v11 = v10;
+                for ( i = 0LL; (unsigned int)i < v11; i = (unsigned int)(i + 16) )
+                {
+                  if ( (NtfsDumpLogFile & 2) != 0 )
+                    DbgPrintEx(
+                      3u,
+                      0,
+                      "%08I64x %08x %08x %08x %08x",
+                      (unsigned int)i + FileOffset.QuadPart,
+                      *(_DWORD *)((char *)Buffer + i),
+                      *(_DWORD *)((char *)Buffer + i + 4),
+                      *(_DWORD *)((char *)Buffer + i + 8),
+                      *(_DWORD *)((char *)Buffer + i + 12));
+                  else
+                    DbgPrintEx(
+                      3u,
+                      0,
+                      "%08x %08x %08x %08x",
+                      *(_DWORD *)((char *)Buffer + i),
+                      *(_DWORD *)((char *)Buffer + i + 4),
+                      *(_DWORD *)((char *)Buffer + i + 8),
+                      *(_DWORD *)((char *)Buffer + i + 12));
+                  if ( (NtfsDumpLogFile & 4) != 0 )
+                  {
+                    v13 = 16LL;
+                    v14 = (_BYTE *)Buffer + (unsigned int)i - v25;
+                    v15 = v25;
+                    do
+                    {
+                      if ( isprint((unsigned __int8)v15[v14]) )
+                        *v15 = v15[v14];
+                      else
+                        *v15 = 46;
+                      ++v15;
+                      --v13;
+                    }
+                    while ( v13 );
+                    v25[16] = 0;
+                    DbgPrintEx(3u, 0, " %s", v25);
+                  }
+                  DbgPrintEx(3u, 0, "\n");
+                }
+                CcUnpinData(Bcb);
+                FileOffset.QuadPart += 4096LL;
+              }
+            }
+            if ( NtfsPageInAddress )
+            {
+              for ( j = 0; j < NtfsPageInPages; v20 = *(_BYTE *)(v17 + NtfsPageInAddress) )
+                v17 = j++ << 12;
+            }
+          }
+        }
+      }
+    }
+  }
+  return v2;
+}

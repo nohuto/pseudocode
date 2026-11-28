@@ -1,0 +1,57 @@
+/*
+ * XREFs of ?_CreateMtPtLocalFromVolumeGuid@CMtPtLocal@@CAJPEBGPEAPEAVCMountPoint@@@Z @ 0x1805C40B0
+ * Callers:
+ *     ?GetSimulatedMountPointFromVolumeGuid@CMountPoint@@SAJPEBGPEAPEAV1@@Z @ 0x1801E22CC (-GetSimulatedMountPointFromVolumeGuid@CMountPoint@@SAJPEBGPEAPEAV1@@Z.c)
+ * Callees:
+ *     ?StringCchCopyW@@YAJPEAG_KPEBG@Z @ 0x18001DAA0 (-StringCchCopyW@@YAJPEAG_KPEBG@Z.c)
+ *     ?IsLowMICProcess@@YAHXZ @ 0x1800B30A8 (-IsLowMICProcess@@YAHXZ.c)
+ *     ??0CMtPtLocal@@QEAA@XZ @ 0x1800B4A8C (--0CMtPtLocal@@QEAA@XZ.c)
+ *     ?RSInitRoot@CRegSupport@@QEAAXPEAUHKEY__@@PEBG1KKK@Z @ 0x1801BD21C (-RSInitRoot@CRegSupport@@QEAAXPEAUHKEY__@@PEBG1KKK@Z.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x1802334FC (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ */
+
+__int64 __fastcall CMtPtLocal::_CreateMtPtLocalFromVolumeGuid(char *a1, struct CMountPoint **a2)
+{
+  int v4; // edi
+  CMtPtLocal *v5; // rax
+  char *v6; // rax
+  char *v7; // rbx
+  unsigned __int16 *v8; // rsi
+  BOOL v9; // eax
+  unsigned int v11; // [rsp+28h] [rbp-20h]
+  unsigned int v12; // [rsp+30h] [rbp-18h]
+
+  v4 = -2147024882;
+  v5 = (CMtPtLocal *)operator new(0x258uLL, (const struct std::nothrow_t *)&std::nothrow);
+  if ( v5 )
+  {
+    v6 = (char *)CMtPtLocal::CMtPtLocal(v5);
+    *a2 = (struct CMountPoint *)v6;
+    v7 = v6;
+    if ( v6 )
+    {
+      v8 = (unsigned __int16 *)(v6 + 52);
+      v4 = StringCchCopyW(v6 + 52, 260LL, a1);
+      if ( v4 >= 0 )
+      {
+        v9 = IsLowMICProcess();
+        CRegSupport::RSInitRoot(
+          (CRegSupport *)v7,
+          HKEY_CURRENT_USER,
+          L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\MountPoints2",
+          v8,
+          v9 ? 131097 : 131103,
+          v11,
+          v12);
+        PathCchAddBackslash(v8, 0x104uLL);
+        *((_DWORD *)v7 + 146) = 0;
+        *((_DWORD *)v7 + 147) = 1;
+      }
+    }
+  }
+  else
+  {
+    *a2 = 0LL;
+  }
+  return (unsigned int)v4;
+}

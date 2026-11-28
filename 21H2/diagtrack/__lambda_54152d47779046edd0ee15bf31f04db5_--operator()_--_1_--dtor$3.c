@@ -1,0 +1,12 @@
+/*
+ * XREFs of __lambda_54152d47779046edd0ee15bf31f04db5_::operator()_::_1_::dtor$3 @ 0x1802C95F7
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall _lambda_54152d47779046edd0ee15bf31f04db5_::operator()_::_1_::dtor_3(__int64 a1, __int64 a2)
+{
+  std::map<enum Microsoft::Diagnostics::AggregatorPerEventAction,Microsoft::Diagnostics::ForwarderMap>::~map<enum Microsoft::Diagnostics::AggregatorPerEventAction,Microsoft::Diagnostics::ForwarderMap>((char **)(a2 + 96));
+}

@@ -1,0 +1,14 @@
+/*
+ * XREFs of ??1CItemAncestorIterator@@QEAA@XZ @ 0x18032B53C
+ * Callers:
+ *     ??R_lambda_e955e288030a3ffc947ee5c021b65380_@@QEBA@XZ @ 0x18032B6A8 (--R_lambda_e955e288030a3ffc947ee5c021b65380_@@QEBA@XZ.c)
+ *     __lambda_e955e288030a3ffc947ee5c021b65380_::operator()_::_1_::dtor$0 @ 0x18032B80B (__lambda_e955e288030a3ffc947ee5c021b65380_--operator()_--_1_--dtor$0.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CItemAncestorIterator::~CItemAncestorIterator(CItemAncestorIterator *this)
+{
+  CoTaskMemFree(*((LPVOID *)this + 1));
+  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)this + 3);
+}

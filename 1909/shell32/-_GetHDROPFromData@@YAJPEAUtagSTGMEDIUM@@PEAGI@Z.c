@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?_GetHDROPFromData@@YAJPEAUtagSTGMEDIUM@@PEAGI@Z @ 0x180245790
+ * Callers:
+ *     <none>
+ * Callees:
+ *     DragQueryFileAorW @ 0x180195E90 (DragQueryFileAorW.c)
+ */
+
+__int64 __fastcall _GetHDROPFromData(struct tagSTGMEDIUM *a1, char *a2, unsigned int a3)
+{
+  return (unsigned int)DragQueryFileAorW(a1->hBitmap, 0, a2, a3, 0, 0) == 0 ? 0x80004005 : 0;
+}

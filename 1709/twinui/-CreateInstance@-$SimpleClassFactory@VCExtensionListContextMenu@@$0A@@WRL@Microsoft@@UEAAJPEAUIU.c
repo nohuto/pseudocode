@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?CreateInstance@?$SimpleClassFactory@VCExtensionListContextMenu@@$0A@@WRL@Microsoft@@UEAAJPEAUIUnknown@@AEBU_GUID@@PEAPEAX@Z @ 0x180183EC0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIUnknown@@@WRL@Microsoft@@IEAAKXZ @ 0x180072790 (-InternalRelease@-$ComPtr@UIUnknown@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     _guard_dispatch_icall_nop @ 0x1800FCA90 (_guard_dispatch_icall_nop.c)
+ *     ??$MakeAndInitialize@VCExtensionListContextMenu@@UIUnknown@@$$V@Details@WRL@Microsoft@@YAJPEAPEAUIUnknown@@@Z @ 0x18018394C (--$MakeAndInitialize@VCExtensionListContextMenu@@UIUnknown@@$$V@Details@WRL@Microsoft@@YAJPEAPEA.c)
+ */
+
+__int64 __fastcall Microsoft::WRL::SimpleClassFactory<CExtensionListContextMenu,0>::CreateInstance(
+        Microsoft::WRL::SimpleClassFactory<CExtensionListContextMenu,0> *this,
+        IUnknown *pUnkOuter,
+        const _GUID *riid,
+        void **ppvObject)
+{
+  int v6; // ebx
+  Microsoft::WRL::ComPtr<IUnknown> unk; // [rsp+38h] [rbp+10h] BYREF
+
+  *ppvObject = 0LL;
+  if ( pUnkOuter )
+  {
+    v6 = -2147221232;
+    RoOriginateError(2147746064LL, 0LL);
+  }
+  else
+  {
+    unk.ptr_ = 0LL;
+    v6 = Microsoft::WRL::Details::MakeAndInitialize<CExtensionListContextMenu,IUnknown,>((CExtensionListContextMenu **)&unk);
+    if ( v6 >= 0 )
+      v6 = unk.ptr_->QueryInterface(unk.ptr_, riid, ppvObject);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&unk);
+  }
+  return (unsigned int)v6;
+}

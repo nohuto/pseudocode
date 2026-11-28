@@ -1,0 +1,52 @@
+/*
+ * XREFs of WfpAlepFreePeerInformation @ 0x1C00BF8F4
+ * Callers:
+ *     WfpProcessInTransportStackIndication @ 0x1C001FFA0 (WfpProcessInTransportStackIndication.c)
+ *     WfpAlepAuthorizeSend @ 0x1C00517C8 (WfpAlepAuthorizeSend.c)
+ *     WfpAlepAuthorizeConnect @ 0x1C005388C (WfpAlepAuthorizeConnect.c)
+ *     WfpAlepAuthorizeReceive @ 0x1C00647D8 (WfpAlepAuthorizeReceive.c)
+ *     WfpAlepEndpointCleanup @ 0x1C007D750 (WfpAlepEndpointCleanup.c)
+ *     WfpAleFreeRemoteEndpoint @ 0x1C0083480 (WfpAleFreeRemoteEndpoint.c)
+ *     WfpAlepSetPeerTarget @ 0x1C00BB380 (WfpAlepSetPeerTarget.c)
+ *     WfpAleDerefPeerInformationFromEndpoint @ 0x1C00C0260 (WfpAleDerefPeerInformationFromEndpoint.c)
+ *     WfpAleFreeAleIpsecContext @ 0x1C00DE6C0 (WfpAleFreeAleIpsecContext.c)
+ *     WfpAleDuplicateAleIpsecContext @ 0x1C0163DF4 (WfpAleDuplicateAleIpsecContext.c)
+ *     WfpAleTransferAleIpsecContext @ 0x1C01640F0 (WfpAleTransferAleIpsecContext.c)
+ *     WfpAleCopyPeerTargetNameToEndpoint @ 0x1C0168400 (WfpAleCopyPeerTargetNameToEndpoint.c)
+ *     WfpAlepReleasePeerInformation @ 0x1C0171734 (WfpAlepReleasePeerInformation.c)
+ * Callees:
+ *     PplpRetrieveListIndex @ 0x1C002B504 (PplpRetrieveListIndex.c)
+ *     WfpAleFreePeerTargetName @ 0x1C00BF964 (WfpAleFreePeerTargetName.c)
+ */
+
+void __fastcall WfpAlepFreePeerInformation(_QWORD *Entry)
+{
+  void *v1; // rdi
+  __int64 v3; // rcx
+  int v4; // edx
+  PVOID v5; // rcx
+  struct _LOOKASIDE_LIST_EX *v6; // rax
+  PVOID v7; // rcx
+  int LockArray_high; // edx
+  struct _LOOKASIDE_LIST_EX *ListIndex; // rax
+
+  v1 = (void *)Entry[6];
+  if ( v1 )
+  {
+    v7 = peerAddrV4PPLookasideList;
+    LockArray_high = HIDWORD(KeGetPcr()[1].LockArray);
+    if ( *((_WORD *)Entry + 20) == 23 )
+      v7 = peerAddrV6PPLookasideList;
+    ListIndex = (struct _LOOKASIDE_LIST_EX *)PplpRetrieveListIndex((__int64)v7, LockArray_high);
+    ExFreeToLookasideListEx(ListIndex, v1);
+  }
+  v3 = Entry[8];
+  if ( v3 )
+    WfpAleFreePeerTargetName(v3);
+  v4 = HIDWORD(KeGetPcr()[1].LockArray);
+  v5 = peerInfoPPLookasideListNoQuota;
+  if ( !*((_BYTE *)Entry + 74) )
+    v5 = peerInfoPPLookasideList;
+  v6 = (struct _LOOKASIDE_LIST_EX *)PplpRetrieveListIndex((__int64)v5, v4);
+  ExFreeToLookasideListEx(v6, Entry);
+}

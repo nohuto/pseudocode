@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?GetClassInfoW@InterruptResponseButton3d@@UEAAPEAUIClassInfo@DirectUI@@XZ @ 0x18017B0D0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+struct DirectUI::IClassInfo *__fastcall InterruptResponseButton3d::GetClassInfoW(InterruptResponseButton3d *this)
+{
+  return InterruptResponseButton3d::s_pClassInfo;
+}

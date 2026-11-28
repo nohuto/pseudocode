@@ -1,0 +1,14 @@
+/*
+ * XREFs of _SystemSettings::Accessibility::CBrailleLogicSingleton::InitializeTableData_::_1_::dtor$212 @ 0x18025F4C3
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::InitializeTableData_::_1_::dtor_212(
+        __int64 a1,
+        __int64 a2)
+{
+  std::pair<std::wstring,_SP_DEVINFO_DATA>::~pair<std::wstring,_SP_DEVINFO_DATA>((void *)(a2 + 2080));
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of _Concurrency::_Init_func_transformer_void_::_Perform_::_1_::dtor$7 @ 0x180238AF2
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Concurrency::_Init_func_transformer_void_::_Perform_::_1_::dtor_7(__int64 a1, __int64 a2)
+{
+  std::_Func_class<unsigned char,>::~_Func_class<unsigned char,>(*(_QWORD **)(a2 + 160), a2);
+}

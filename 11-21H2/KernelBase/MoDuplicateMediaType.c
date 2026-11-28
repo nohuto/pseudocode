@@ -1,0 +1,12 @@
+/*
+ * XREFs of MoDuplicateMediaType @ 0x18009FE70
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __stdcall MoDuplicateMediaType(DMO_MEDIA_TYPE **ppmtDest, const DMO_MEDIA_TYPE *pmtSrc)
+{
+  return -2147467263;
+}

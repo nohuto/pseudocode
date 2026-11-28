@@ -1,0 +1,49 @@
+/*
+ * XREFs of ?_InsertValue@CMVPEditControl@@AEAAJPEBGKG@Z @ 0x180373DBC
+ * Callers:
+ *     ?OnItemSelected@CMVPEditControl@@UEAAJPEBG@Z @ 0x180370F40 (-OnItemSelected@CMVPEditControl@@UEAAJPEBG@Z.c)
+ *     ?_TokenizeSelection@CMVPEditControl@@AEAAJPEAJPEAU_charrange@@@Z @ 0x180376774 (-_TokenizeSelection@CMVPEditControl@@AEAAJPEAJPEAU_charrange@@@Z.c)
+ * Callees:
+ *     ??$_AllocStringWorker@VCTCoAllocPolicy@@@@YAJPEAXKPEBG_K2PEAPEAG@Z @ 0x18004AC50 (--$_AllocStringWorker@VCTCoAllocPolicy@@@@YAJPEAXKPEBG_K2PEAPEAG@Z.c)
+ *     ?_GetDisplayValueForValue@CMVPEditControl@@AEAAJPEBGGPEAPEAG@Z @ 0x1803732B0 (-_GetDisplayValueForValue@CMVPEditControl@@AEAAJPEBGGPEAPEAG@Z.c)
+ *     ?_InsertToken@CMVPEditControl@@AEAAJPEBUMVPTOKENDATA@@@Z @ 0x180373C70 (-_InsertToken@CMVPEditControl@@AEAAJPEBUMVPTOKENDATA@@@Z.c)
+ */
+
+__int64 __fastcall CMVPEditControl::_InsertValue(
+        CMVPEditControl *this,
+        const unsigned __int16 *a2,
+        unsigned int a3,
+        unsigned __int16 a4)
+{
+  int DisplayValueForValue; // edi
+  unsigned __int16 *v7; // rsi
+  const struct _GUID *v8; // r8
+  PWSTR v9; // rbx
+  __int64 v11; // [rsp+20h] [rbp-40h]
+  PWSTR psz; // [rsp+30h] [rbp-30h] BYREF
+  _QWORD v13[2]; // [rsp+38h] [rbp-28h] BYREF
+  int v14; // [rsp+48h] [rbp-18h]
+  int v15; // [rsp+4Ch] [rbp-14h]
+  __int64 v16; // [rsp+50h] [rbp-10h]
+
+  DisplayValueForValue = _AllocStringWorker<CTCoAllocPolicy>((__int64)this, (__int64)a2, a2, a3, v11, (char **)&psz);
+  if ( DisplayValueForValue >= 0 )
+  {
+    v7 = psz;
+    StrTrimW(psz, L" ");
+    DisplayValueForValue = CMVPEditControl::_GetDisplayValueForValue(this, v7, a4, &psz);
+    if ( !DisplayValueForValue )
+    {
+      v9 = psz;
+      v13[0] = v7;
+      v16 = 1LL;
+      v15 = 1;
+      v13[1] = psz;
+      v14 = a4;
+      DisplayValueForValue = CMVPEditControl::_InsertToken((HWND *)this, (const struct MVPTOKENDATA *)v13, v8);
+      CoTaskMemFree(v9);
+    }
+    CoTaskMemFree(v7);
+  }
+  return (unsigned int)DisplayValueForValue;
+}

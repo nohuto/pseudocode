@@ -1,0 +1,37 @@
+/*
+ * XREFs of ??$CreateAndInit@VCDisplayElement@@H@DirectUI@@YAJHPEAVElement@0@PEAKPEAPEAV10@@Z @ 0x18001CC30
+ * Callers:
+ *     ?Create@CDisplayElement@@SAJPEAVElement@DirectUI@@PEAKPEAPEAV23@@Z @ 0x18001CBE4 (-Create@CDisplayElement@@SAJPEAVElement@DirectUI@@PEAKPEAPEAV23@@Z.c)
+ * Callees:
+ *     ?HAllocAndZero@DirectUI@@YAPEAX_K@Z @ 0x1800C89D8 (-HAllocAndZero@DirectUI@@YAPEAX_K@Z.c)
+ */
+
+__int64 __fastcall DirectUI::CreateAndInit<CDisplayElement,int>(
+        __int64 a1,
+        struct DirectUI::Element *a2,
+        unsigned int *a3,
+        DirectUI::Button **a4)
+{
+  DirectUI::Button *v7; // rax
+  DirectUI::Button *v8; // rbx
+  int v9; // edi
+
+  *a4 = 0LL;
+  v7 = (DirectUI::Button *)DirectUI::HAllocAndZero((DirectUI *)0xE8, (unsigned __int64)a2);
+  v8 = v7;
+  if ( v7 )
+  {
+    DirectUI::Button::Button(v7);
+    *(_QWORD *)v8 = &CDisplayElement::`vftable';
+    v9 = DirectUI::Button::Initialize(v8, 0, a2, a3);
+    if ( v9 < 0 )
+      DirectUI::Element::Destroy(v8, 0);
+    else
+      *a4 = v8;
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return (unsigned int)v9;
+}

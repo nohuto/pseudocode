@@ -1,0 +1,108 @@
+/*
+ * XREFs of ?InsertAtInternal@?$Vector@PEAUHSTRING__@@U?$DefaultEqualityPredicate@PEAUHSTRING__@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUHSTRING__@@@3456@U?$DefaultVectorOptions@PEAUHSTRING__@@@3456@@Internal@Collections@Foundation@Windows@@AEAAJIPEAUHSTRING__@@_N@Z @ 0x18037C3E8
+ * Callers:
+ *     ?Append@?$Vector@PEAUHSTRING__@@U?$DefaultEqualityPredicate@PEAUHSTRING__@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUHSTRING__@@@3456@U?$DefaultVectorOptions@PEAUHSTRING__@@@3456@@Internal@Collections@Foundation@Windows@@UEAAJPEAUHSTRING__@@@Z @ 0x180377980 (-Append@-$Vector@PEAUHSTRING__@@U-$DefaultEqualityPredicate@PEAUHSTRING__@@@Internal@Collections.c)
+ *     ?InsertAt@?$Vector@PEAUHSTRING__@@U?$DefaultEqualityPredicate@PEAUHSTRING__@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUHSTRING__@@@3456@U?$DefaultVectorOptions@PEAUHSTRING__@@@3456@@Internal@Collections@Foundation@Windows@@UEAAJIPEAUHSTRING__@@@Z @ 0x18037C3D0 (-InsertAt@-$Vector@PEAUHSTRING__@@U-$DefaultEqualityPredicate@PEAUHSTRING__@@@Internal@Collectio.c)
+ * Callees:
+ *     ?Write@SerializingLockPolicy@XWinRT@@SA?AV?$LockHolder@VComLock@XWinRT@@UAcquireWrite@detail@2@@detail@2@AEAVComLock@2@PEAJ@Z @ 0x18001D768 (-Write@SerializingLockPolicy@XWinRT@@SA-AV-$LockHolder@VComLock@XWinRT@@UAcquireWrite@detail@2@@.c)
+ *     ??0?$ReentrancyGuard@$0A@@detail@XWinRT@@QEAA@ZZ @ 0x1800B767C (--0-$ReentrancyGuard@$0A@@detail@XWinRT@@QEAA@ZZ.c)
+ *     ?RaiseEvent@?$VectorOptions@PEAVFeedbackItem@Feedback@Internal@Windows@@$0A@$00$0A@@Internal@Collections@Foundation@Windows@@SAJZZ @ 0x1800B7738 (-RaiseEvent@-$VectorOptions@PEAVFeedbackItem@Feedback@Internal@Windows@@$0A@$00$0A@@Internal@Col.c)
+ *     ??$?0PEAUHSTRING__@@@?$AutoValue@PEAUHSTRING__@@U?$DefaultLifetimeTraits@PEAUHSTRING__@@@Internal@Collections@Foundation@Windows@@@XWinRT@@QEAA@AEBQEAUHSTRING__@@PEAJ@Z @ 0x1802AC88C (--$-0PEAUHSTRING__@@@-$AutoValue@PEAUHSTRING__@@U-$DefaultLifetimeTraits@PEAUHSTRING__@@@Interna.c)
+ *     ?ResizeStorage@?$Vector@PEAUIStorageFolder@Storage@Windows@@U?$DefaultEqualityPredicate@PEAUIStorageFolder@Storage@Windows@@@Internal@Collections@Foundation@3@UInterfaceLifetimeTraits@XWinRT@@U?$DefaultVectorOptions@PEAUIStorageFolder@Storage@Windows@@@5673@@Internal@Collections@Foundation@Windows@@AEAAJI@Z @ 0x180383164 (-ResizeStorage@-$Vector@PEAUIStorageFolder@Storage@Windows@@U-$DefaultEqualityPredicate@PEAUISto.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall Windows::Foundation::Collections::Internal::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<HSTRING__ *>>::InsertAtInternal(
+        Windows::Foundation::Collections::Internal::Vector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<HSTRING__ *> > *this,
+        unsigned int index,
+        HSTRING__ *value,
+        bool fLast)
+{
+  int v7; // ebx
+  unsigned int uCapacity; // r9d
+  int v9; // edx
+  unsigned int uSize; // eax
+  XWinRT::detail::ReentrancyGuard<0> guard; // [rsp+30h] [rbp-30h] BYREF
+  HRESULT hr; // [rsp+34h] [rbp-2Ch] BYREF
+  XWinRT::AutoValue<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *> > sNewValue; // [rsp+38h] [rbp-28h] BYREF
+  __int64 v15; // [rsp+40h] [rbp-20h]
+  XWinRT::detail::LockHolder<XWinRT::ComLock,XWinRT::detail::AcquireWrite> acquired; // [rsp+48h] [rbp-18h] BYREF
+  HSTRING__ *v17; // [rsp+90h] [rbp+30h] BYREF
+
+  v17 = value;
+  v15 = -2LL;
+  hr = 0;
+  XWinRT::AutoValue<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>>::AutoValue<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>>(
+    &sNewValue,
+    &v17,
+    &hr);
+  v7 = hr;
+  if ( hr >= 0 )
+  {
+    XWinRT::SerializingLockPolicy::Write(&acquired, &this->_comLock, &hr);
+    v7 = hr;
+    if ( hr >= 0 )
+    {
+      if ( fLast )
+        index = this->_uSize;
+      if ( index <= this->_uSize )
+      {
+        if ( this->_uSize >= 0x7FFFFFFF )
+          v7 = -2147024882;
+        if ( v7 >= 0 )
+        {
+          XWinRT::detail::ReentrancyGuard<0>::ReentrancyGuard<0>(&guard);
+          v7 = 0;
+          uCapacity = this->_uCapacity;
+          if ( this->_uSize + 1 <= uCapacity )
+            goto LABEL_14;
+          v9 = 1;
+          if ( uCapacity + 1 <= (uCapacity >> 1) + uCapacity )
+            v9 = uCapacity >> 1;
+          v7 = Windows::Foundation::Collections::Internal::Vector<Windows::Storage::IStorageFolder *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Storage::IStorageFolder *>,XWinRT::InterfaceLifetimeTraits,Windows::Foundation::Collections::Internal::DefaultVectorOptions<Windows::Storage::IStorageFolder *>>::ResizeStorage(
+                 (Windows::Foundation::Collections::Internal::Vector<Windows::Storage::IStorageFolder *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Storage::IStorageFolder *>,XWinRT::InterfaceLifetimeTraits,Windows::Foundation::Collections::Internal::DefaultVectorOptions<Windows::Storage::IStorageFolder *> > *)this,
+                 uCapacity + v9);
+          if ( v7 >= 0 )
+          {
+LABEL_14:
+            uSize = this->_uSize;
+            if ( index < uSize
+              && memmove_s(
+                   &this->_paT[index + 1],
+                   8LL * (this->_uCapacity - index - 1),
+                   &this->_paT[index],
+                   8LL * (uSize - index)) )
+            {
+              v7 = -2147418113;
+              RoOriginateError(2147549183LL, 0LL);
+            }
+            if ( v7 >= 0 )
+            {
+              this->_paT[index] = sNewValue._value;
+              sNewValue._value = 0LL;
+              ++this->_uSize;
+              ++this->_iVersion;
+            }
+          }
+        }
+      }
+      else
+      {
+        v7 = -2147483637;
+        RoOriginateError(2147483659LL, 0LL);
+      }
+    }
+    if ( acquired._pLock )
+    {
+      if ( acquired._pLock->kind == Kind_StaReentrancy )
+        acquired._pLock->asSrl._val += 0x10000000;
+      else
+        ReleaseSRWLockExclusive((PSRWLOCK)&acquired._pLock->8);
+      acquired._pLock = 0LL;
+    }
+    if ( v7 >= 0 )
+      v7 = Windows::Foundation::Collections::Internal::VectorOptions<Windows::Internal::Feedback::FeedbackItem *,0,1,0>::RaiseEvent();
+  }
+  WindowsDeleteString(sNewValue._value);
+  return (unsigned int)v7;
+}

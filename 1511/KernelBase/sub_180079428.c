@@ -1,0 +1,36 @@
+/*
+ * XREFs of sub_180079428 @ 0x180079428
+ * Callers:
+ *     PssWalkMarkerRewind @ 0x1800793F0 (PssWalkMarkerRewind.c)
+ *     PssWalkMarkerFree @ 0x1800B5CD0 (PssWalkMarkerFree.c)
+ *     PssWalkMarkerSeek @ 0x1800B5D40 (PssWalkMarkerSeek.c)
+ *     PssWalkMarkerTell @ 0x1800B5D80 (PssWalkMarkerTell.c)
+ * Callees:
+ *     __security_check_cookie @ 0x1800799E0 (__security_check_cookie.c)
+ *     memset_0 @ 0x18007D160 (memset_0.c)
+ */
+
+__int64 __fastcall sub_180079428(unsigned int *a1, void *a2)
+{
+  unsigned int v4; // ebx
+  EXCEPTION_RECORD ExceptionRecord; // [rsp+70h] [rbp-C8h] BYREF
+
+  if ( a1 )
+  {
+    v4 = *a1;
+    if ( v4 == 1297568592 )
+      return 0LL;
+    memset_0(&ExceptionRecord, 0, sizeof(ExceptionRecord));
+    ExceptionRecord.ExceptionCode = -1073741816;
+    ExceptionRecord.ExceptionFlags = 0;
+    ExceptionRecord.ExceptionRecord = 0LL;
+    ExceptionRecord.ExceptionAddress = a2;
+    ExceptionRecord.NumberParameters = 4;
+    ExceptionRecord.ExceptionInformation[0] = (ULONG_PTR)a1;
+    ExceptionRecord.ExceptionInformation[1] = 0LL;
+    ExceptionRecord.ExceptionInformation[2] = v4;
+    ExceptionRecord.ExceptionInformation[3] = 1297568592LL;
+    RtlRaiseException(&ExceptionRecord);
+  }
+  return 3221225480LL;
+}

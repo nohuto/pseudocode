@@ -1,0 +1,76 @@
+/*
+ * XREFs of ??$ReadFields@U?$l_iter@U?$l_item@U?$long_@$01@mpl@boost@@UtimestampUTC_type@var@Schema@BlueLightReductionState@BlueLightReduction@Data@Windows@@U?$l_item@U?$long_@$00@mpl@boost@@UisSupported_type@var@Schema@BlueLightReductionState@BlueLightReduction@Data@Windows@@Ul_end@23@@23@@mpl@boost@@@mpl@boost@@V?$To@V?$cloud_store_data@UBlueLightReductionState@BlueLightReduction@Data@Windows@@@wil@@UBuiltInProtocols@bond@@V?$RequiredFieldValiadator@V?$cloud_store_data@UBlueLightReductionState@BlueLightReduction@Data@Windows@@@wil@@@4@@bond@@@?$DynamicParser@AEAV?$CompactBinaryReader@VInputBuffer@bond@@@bond@@@bond@@AEAAXAEBU?$l_iter@U?$l_item@U?$long_@$01@mpl@boost@@UtimestampUTC_type@var@Schema@BlueLightReductionState@BlueLightReduction@Data@Windows@@U?$l_item@U?$long_@$00@mpl@boost@@UisSupported_type@var@Schema@BlueLightReductionState@BlueLightReduction@Data@Windows@@Ul_end@23@@23@@mpl@boost@@@mpl@boost@@AEAGAEAW4BondDataType@5_bond_enumerators@1@AEBV?$To@V?$cloud_store_data@UBlueLightReductionState@BlueLightReduction@Data@Windows@@@wil@@UBuiltInProtocols@bond@@V?$RequiredFieldValiadator@V?$cloud_store_data@UBlueLightReductionState@BlueLightReduction@Data@Windows@@@wil@@@4@@1@@Z @ 0x180053C48
+ * Callers:
+ *     ??$ReadFields@U?$l_iter@U?$l_item@U?$long_@$02@mpl@boost@@Usource_type@var@Schema@BlueLightReductionState@BlueLightReduction@Data@Windows@@U?$l_item@U?$long_@$01@mpl@boost@@UtimestampUTC_type@var@Schema@BlueLightReductionState@BlueLightReduction@Data@Windows@@U?$l_item@U?$long_@$00@mpl@boost@@UisSupported_type@var@Schema@BlueLightReductionState@BlueLightReduction@Data@Windows@@Ul_end@23@@23@@23@@mpl@boost@@@mpl@boost@@V?$To@V?$cloud_store_data@UBlueLightReductionState@BlueLightReduction@Data@Windows@@@wil@@UBuiltInProtocols@bond@@V?$RequiredFieldValiadator@V?$cloud_store_data@UBlueLightReductionState@BlueLightReduction@Data@Windows@@@wil@@@4@@bond@@@?$DynamicParser@AEAV?$CompactBinaryReader@VInputBuffer@bond@@@bond@@@bond@@AEAAXAEBU?$l_iter@U?$l_item@U?$long_@$02@mpl@boost@@Usource_type@var@Schema@BlueLightReductionState@BlueLightReduction@Data@Windows@@U?$l_item@U?$long_@$01@mpl@boost@@UtimestampUTC_type@var@Schema@BlueLightReductionState@BlueLightReduction@Data@Windows@@U?$l_item@U?$long_@$00@mpl@boost@@UisSupported_type@var@Schema@BlueLightReductionState@BlueLightReduction@Data@Windows@@Ul_end@23@@23@@23@@mpl@boost@@@mpl@boost@@AEAGAEAW4BondDataType@5_bond_enumerators@1@AEBV?$To@V?$cloud_store_data@UBlueLightReductionState@BlueLightReduction@Data@Windows@@@wil@@UBuiltInProtocols@bond@@V?$RequiredFieldValiadator@V?$cloud_store_data@UBlueLightReductionState@BlueLightReduction@Data@Windows@@@wil@@@4@@1@@Z @ 0x180053D1C (--$ReadFields@U-$l_iter@U-$l_item@U-$long_@$02@mpl@boost@@Usource_type@var@Schema@BlueLightReduc.c)
+ * Callees:
+ *     ??$Field@UtimestampUTC_type@var@Schema@BlueLightReductionState@BlueLightReduction@Data@Windows@@V?$value@_KAEAV?$CompactBinaryReader@VInputBuffer@bond@@@bond@@X@bond@@@?$To@V?$cloud_store_data@UBlueLightReductionState@BlueLightReduction@Data@Windows@@@wil@@UBuiltInProtocols@bond@@V?$RequiredFieldValiadator@V?$cloud_store_data@UBlueLightReductionState@BlueLightReduction@Data@Windows@@@wil@@@4@@bond@@QEBA_NAEBUtimestampUTC_type@var@Schema@BlueLightReductionState@BlueLightReduction@Data@Windows@@AEBV?$value@_KAEAV?$CompactBinaryReader@VInputBuffer@bond@@@bond@@X@1@@Z @ 0x180052BE0 (--$Field@UtimestampUTC_type@var@Schema@BlueLightReductionState@BlueLightReduction@D_ea_180052BE0.c)
+ *     ??$UnknownFieldOrTypeMismatch@$00V?$To@V?$cloud_store_data@UBlueLightReductionState@BlueLightReduction@Data@Windows@@@wil@@UBuiltInProtocols@bond@@V?$RequiredFieldValiadator@V?$cloud_store_data@UBlueLightReductionState@BlueLightReduction@Data@Windows@@@wil@@@4@@bond@@@?$DynamicParser@AEAV?$CompactBinaryReader@VInputBuffer@bond@@@bond@@@bond@@AEAA_NGAEBUMetadata@1@GW4BondDataType@3_bond_enumerators@1@AEBV?$To@V?$cloud_store_data@UBlueLightReductionState@BlueLightReduction@Data@Windows@@@wil@@UBuiltInProtocols@bond@@V?$RequiredFieldValiadator@V?$cloud_store_data@UBlueLightReductionState@BlueLightReduction@Data@Windows@@@wil@@@4@@1@@Z @ 0x180055280 (--$UnknownFieldOrTypeMismatch@$00V-$To@V-$cloud_store_data@UBlueLightReductionState@BlueLightRed.c)
+ *     ??1?$value_common@_KAEAV?$CompactBinaryReader@VInputBuffer@bond@@@bond@@@bond@@QEAA@XZ @ 0x18005A5B0 (--1-$value_common@_KAEAV-$CompactBinaryReader@VInputBuffer@bond@@@bond@@@bond@@QEAA@XZ.c)
+ *     ?ReadFieldBegin@?$CompactBinaryReader@VInputBuffer@bond@@@bond@@QEAAXAEAW4BondDataType@3_bond_enumerators@2@AEAG@Z @ 0x18005E1DC (-ReadFieldBegin@-$CompactBinaryReader@VInputBuffer@bond@@@bond@@QEAAXAEAW4BondDataType@3_bond_en.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall bond::DynamicParser<bond::CompactBinaryReader<bond::InputBuffer> &>::ReadFields<boost::mpl::l_iter<boost::mpl::l_item<boost::mpl::long_<2>,Windows::Data::BlueLightReduction::BlueLightReductionState::Schema::var::timestampUTC_type,boost::mpl::l_item<boost::mpl::long_<1>,Windows::Data::BlueLightReduction::BlueLightReductionState::Schema::var::isSupported_type,boost::mpl::l_end>>>,bond::To<wil::cloud_store_data<Windows::Data::BlueLightReduction::BlueLightReductionState>,bond::BuiltInProtocols,bond::RequiredFieldValiadator<wil::cloud_store_data<Windows::Data::BlueLightReduction::BlueLightReductionState>>>>(
+        bond::InputBuffer **a1,
+        __int64 a2,
+        unsigned __int16 *a3,
+        _DWORD *a4,
+        __int64 a5)
+{
+  unsigned __int16 v8; // di
+  bond::InputBuffer *v10; // [rsp+20h] [rbp-38h]
+  bond::InputBuffer *v11; // [rsp+30h] [rbp-28h] BYREF
+  char v12; // [rsp+38h] [rbp-20h]
+
+  do
+  {
+    v8 = *a3;
+    if ( *a3 == 20 )
+    {
+      if ( *a4 == 6 )
+      {
+        v11 = *a1;
+        v12 = 1;
+        bond::To<wil::cloud_store_data<Windows::Data::BlueLightReduction::BlueLightReductionState>,bond::BuiltInProtocols,bond::RequiredFieldValiadator<wil::cloud_store_data<Windows::Data::BlueLightReduction::BlueLightReductionState>>>::Field<Windows::Data::BlueLightReduction::BlueLightReductionState::Schema::var::timestampUTC_type,bond::value<unsigned __int64,bond::CompactBinaryReader<bond::InputBuffer> &,void>>(
+          a5,
+          a2,
+          (__int64)&v11);
+        bond::value_common<unsigned __int64,bond::CompactBinaryReader<bond::InputBuffer> &>::~value_common<unsigned __int64,bond::CompactBinaryReader<bond::InputBuffer> &>(&v11);
+        goto LABEL_7;
+      }
+    }
+    else if ( v8 > 0x14u )
+    {
+      return bond::DynamicParser<bond::CompactBinaryReader<bond::InputBuffer> &>::ReadFields<boost::mpl::l_iter<boost::mpl::l_item<boost::mpl::long_<1>,Windows::Data::BlueLightReduction::BlueLightReductionState::Schema::var::isSupported_type,boost::mpl::l_end>>,bond::To<wil::cloud_store_data<Windows::Data::BlueLightReduction::BlueLightReductionState>,bond::BuiltInProtocols,bond::RequiredFieldValiadator<wil::cloud_store_data<Windows::Data::BlueLightReduction::BlueLightReductionState>>>>(
+               a1,
+               a2,
+               a3,
+               a4,
+               a5);
+    }
+    if ( *a4 < 2u )
+      return bond::DynamicParser<bond::CompactBinaryReader<bond::InputBuffer> &>::ReadFields<boost::mpl::l_iter<boost::mpl::l_item<boost::mpl::long_<1>,Windows::Data::BlueLightReduction::BlueLightReductionState::Schema::var::isSupported_type,boost::mpl::l_end>>,bond::To<wil::cloud_store_data<Windows::Data::BlueLightReduction::BlueLightReductionState>,bond::BuiltInProtocols,bond::RequiredFieldValiadator<wil::cloud_store_data<Windows::Data::BlueLightReduction::BlueLightReductionState>>>>(
+               a1,
+               a2,
+               a3,
+               a4,
+               a5);
+    LODWORD(v10) = *a4;
+    bond::DynamicParser<bond::CompactBinaryReader<bond::InputBuffer> &>::UnknownFieldOrTypeMismatch<1,bond::To<wil::cloud_store_data<Windows::Data::BlueLightReduction::BlueLightReductionState>,bond::BuiltInProtocols,bond::RequiredFieldValiadator<wil::cloud_store_data<Windows::Data::BlueLightReduction::BlueLightReductionState>>>>(
+      (int)a1,
+      20,
+      (int)a3,
+      v8,
+      v10,
+      a5);
+LABEL_7:
+    bond::CompactBinaryReader<bond::InputBuffer>::ReadFieldBegin(*a1);
+  }
+  while ( v8 < 0x14u );
+  return bond::DynamicParser<bond::CompactBinaryReader<bond::InputBuffer> &>::ReadFields<boost::mpl::l_iter<boost::mpl::l_item<boost::mpl::long_<1>,Windows::Data::BlueLightReduction::BlueLightReductionState::Schema::var::isSupported_type,boost::mpl::l_end>>,bond::To<wil::cloud_store_data<Windows::Data::BlueLightReduction::BlueLightReductionState>,bond::BuiltInProtocols,bond::RequiredFieldValiadator<wil::cloud_store_data<Windows::Data::BlueLightReduction::BlueLightReductionState>>>>(
+           a1,
+           a2,
+           a3,
+           a4,
+           a5);
+}

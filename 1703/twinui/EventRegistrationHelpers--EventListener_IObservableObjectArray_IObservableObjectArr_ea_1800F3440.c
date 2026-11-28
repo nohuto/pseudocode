@@ -1,0 +1,70 @@
+/*
+ * XREFs of EventRegistrationHelpers::EventListener_IObservableObjectArray_IObservableObjectArrayChanged__anonymous_namespace_::ObservableObjectArrayEventRegistration_::Register_0 @ 0x1800F3440
+ * Callers:
+ *     ?SetItems@CSwitchItemGrid@@UEAAJPEAUIObservableObjectArray@@@Z @ 0x1800DAD20 (-SetItems@CSwitchItemGrid@@UEAAJPEAUIObservableObjectArray@@@Z.c)
+ * Callees:
+ *     ?Return_Hr_NoOriginate@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180049890 (-Return_Hr_NoOriginate@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     EventRegistrationHelpers::EventListener_IObservableObjectArray_IObservableObjectArrayChangedBeginEnd__anonymous_namespace_::ObservableObjectArrayBeginEndEventRegistration_::Unregister @ 0x1800F333C (EventRegistrationHelpers--EventListener_IObservableObjectArray_IObservableObjectArrayChangedBegi.c)
+ *     _anonymous_namespace_::ObservableObjectArrayEventRegistration::Register @ 0x1800F35D0 (_anonymous_namespace_--ObservableObjectArrayEventRegistration--Register.c)
+ *     Microsoft::WRL::Details::MakeAndInitialize__anonymous_namespace_::ObservableObjectArrayEventRegistration_A0x9945bd01::ObservableObjectArrayEventRegistration_IObservableObjectArrayChanged_____ptr64_&___ptr64_ @ 0x1800F3B18 (Microsoft--WRL--Details--MakeAndInitialize__anonymous_namespace_--ObservableObjectArrayEventRegi.c)
+ *     Microsoft::WRL::ComPtr__WaitForCompletion_Windows::Foundation::IAsyncOperationCompletedHandler_Windows::Storage::StorageFile_____ptr64__Windows::Foundation::IAsyncOperation_Windows::Storage::StorageFile_____ptr64____::_2_::FTMEventDelegate_::_ComPtr__WaitForCompletion_Windows::Foundation::IAsyncOperationCompletedHandler_Windows::Storage::StorageFile_____ptr64__Windows::Foundation::IAsyncOperation_Windows::Storage::StorageFile_____ptr64____::_2_::FTMEventDelegate_ @ 0x180127830 (Microsoft--WRL--ComPtr__WaitForCompletion_Windows--Foundation--IAsyncOperationCompl_ea_180127830.c)
+ *     Microsoft::WRL::ComPtr__WaitForCompletion_Windows::Foundation::IAsyncOperationCompletedHandler_Windows::Storage::StorageFile_____ptr64__Windows::Foundation::IAsyncOperation_Windows::Storage::StorageFile_____ptr64____::_2_::FTMEventDelegate_::InternalRelease @ 0x180127838 (Microsoft--WRL--ComPtr__WaitForCompletion_Windows--Foundation--IAsyncOperationCompl_ea_180127838.c)
+ *     _guard_dispatch_icall_nop @ 0x180128140 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall EventRegistrationHelpers::EventListener_IObservableObjectArray_IObservableObjectArrayChanged__anonymous_namespace_::ObservableObjectArrayEventRegistration_::Register_0(
+        IObservableObjectArrayChanged **pSource,
+        IObservableObjectArray *a2)
+{
+  int v4; // eax
+  unsigned int v5; // ebx
+  HRESULT v6; // r9d
+  unsigned int v7; // edx
+  HRESULT (__fastcall *Register)(EventRegistrationHelpers::EventRegistration<IObservableObjectArray,IObservableObjectArrayChanged> *, IObservableObjectArray *); // rax
+  int v9; // eax
+  IObservableObjectArray_vtbl *ptr; // rbx
+  void *retaddr; // [rsp+28h] [rbp+0h]
+  Microsoft::WRL::ComPtr<ObservableObjectArrayEventRegistration> spRegistration; // [rsp+30h] [rbp+8h] BYREF
+  IObservableObjectArray_vtbl *v14; // [rsp+40h] [rbp+18h]
+
+  EventRegistrationHelpers::EventListener_IObservableObjectArray_IObservableObjectArrayChangedBeginEnd__anonymous_namespace_::ObservableObjectArrayBeginEndEventRegistration_::Unregister((__int64)pSource);
+  spRegistration.ptr_ = 0LL;
+  Microsoft::WRL::ComPtr__WaitForCompletion_Windows::Foundation::IAsyncOperationCompletedHandler_Windows::Storage::StorageFile_____ptr64__Windows::Foundation::IAsyncOperation_Windows::Storage::StorageFile_____ptr64____::_2_::FTMEventDelegate_::InternalRelease();
+  v4 = Microsoft::WRL::Details::MakeAndInitialize__anonymous_namespace_::ObservableObjectArrayEventRegistration_A0x9945bd01::ObservableObjectArrayEventRegistration_IObservableObjectArrayChanged_____ptr64_____ptr64_(
+         &spRegistration.ptr_,
+         pSource);
+  v5 = v4;
+  if ( v4 < 0 )
+  {
+    v6 = v4;
+    v7 = 60;
+LABEL_8:
+    wil::details::in1diag3::Return_Hr_NoOriginate(retaddr, v7, "Shell\\inc\\EventRegistrationHelpers.h", v6);
+    goto LABEL_14;
+  }
+  Register = spRegistration.ptr_->Register;
+  if ( (char *)Register == (char *)anonymous_namespace_::ObservableObjectArrayEventRegistration::Register )
+    v9 = anonymous_namespace_::ObservableObjectArrayEventRegistration::Register((IObservableObjectArray *)spRegistration.ptr_);
+  else
+    v9 = Register(spRegistration.ptr_, a2);
+  v5 = v9;
+  if ( v9 < 0 )
+  {
+    v6 = v9;
+    v7 = 61;
+    goto LABEL_8;
+  }
+  ptr = (IObservableObjectArray_vtbl *)spRegistration.ptr_;
+  if ( pSource[1] != spRegistration.ptr_ )
+  {
+    if ( spRegistration.ptr_ )
+      spRegistration.ptr_->AddRef(spRegistration.ptr_);
+    v14 = (IObservableObjectArray_vtbl *)pSource[1];
+    pSource[1] = (IObservableObjectArrayChanged *)ptr;
+    Microsoft::WRL::ComPtr__WaitForCompletion_Windows::Foundation::IAsyncOperationCompletedHandler_Windows::Storage::StorageFile_____ptr64__Windows::Foundation::IAsyncOperation_Windows::Storage::StorageFile_____ptr64____::_2_::FTMEventDelegate_::_ComPtr__WaitForCompletion_Windows::Foundation::IAsyncOperationCompletedHandler_Windows::Storage::StorageFile_____ptr64__Windows::Foundation::IAsyncOperation_Windows::Storage::StorageFile_____ptr64____::_2_::FTMEventDelegate_();
+  }
+  v5 = 0;
+LABEL_14:
+  Microsoft::WRL::ComPtr__WaitForCompletion_Windows::Foundation::IAsyncOperationCompletedHandler_Windows::Storage::StorageFile_____ptr64__Windows::Foundation::IAsyncOperation_Windows::Storage::StorageFile_____ptr64____::_2_::FTMEventDelegate_::InternalRelease();
+  return v5;
+}

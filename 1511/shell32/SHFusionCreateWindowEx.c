@@ -1,0 +1,87 @@
+/*
+ * XREFs of SHFusionCreateWindowEx @ 0x1800BC03C
+ * Callers:
+ *     ?_CreateMsgWindow@CPreviewHost@@AEAAJXZ @ 0x18001F694 (-_CreateMsgWindow@CPreviewHost@@AEAAJXZ.c)
+ *     SHCreateDesktop @ 0x180061ED0 (SHCreateDesktop.c)
+ *     ?CreateViewWindow3@CDefView@@UEAAJPEAUIShellBrowser@@PEAUIShellView@@KW4FOLDERFLAGS@@2W4FOLDERVIEWMODE@@PEBU_GUID@@PEBUtagRECT@@PEAPEAUHWND__@@@Z @ 0x180086320 (-CreateViewWindow3@CDefView@@UEAAJPEAUIShellBrowser@@PEAUIShellView@@KW4FOLDERFLAGS@@2W4FOLDERVI.c)
+ *     ?_CreateHostWindow@CDUIViewFrame@@AEAAJPEAUHWND__@@@Z @ 0x18009AABC (-_CreateHostWindow@CDUIViewFrame@@AEAAJPEAUHWND__@@@Z.c)
+ *     ?CreateControl@CListViewHost@@UEAAJPEAUHWND__@@PEAUIListControlHost@@PEAUIViewSettings@@@Z @ 0x1800E9CE0 (-CreateControl@CListViewHost@@UEAAJPEAUHWND__@@PEAUIListControlHost@@PEAUIViewSettings@@@Z.c)
+ *     ?CreateToolbar@CMenuStaticToolbar@@UEAAJPEAUHWND__@@@Z @ 0x18011F920 (-CreateToolbar@CMenuStaticToolbar@@UEAAJPEAUHWND__@@@Z.c)
+ *     ?Initialize@CExplorerBrowser@@UEAAJPEAUHWND__@@PEBUtagRECT@@PEBUFOLDERSETTINGS@@@Z @ 0x18012DCB0 (-Initialize@CExplorerBrowser@@UEAAJPEAUHWND__@@PEBUtagRECT@@PEBUFOLDERSETTINGS@@@Z.c)
+ *     ?_OnListViewCreate@CAutoComplete@@IEAAXXZ @ 0x18013704C (-_OnListViewCreate@CAutoComplete@@IEAAXXZ.c)
+ *     ?_SeeWhatsEnabled@CAutoComplete@@IEAAXXZ @ 0x1801394BC (-_SeeWhatsEnabled@CAutoComplete@@IEAAXXZ.c)
+ *     ?SHCreateInfotipControl@@YAJPEAUHWND__@@PEAPEAU1@@Z @ 0x1802424EC (-SHCreateInfotipControl@@YAJPEAUHWND__@@PEAPEAU1@@Z.c)
+ *     SHTrackPopupMenu @ 0x180247D9C (SHTrackPopupMenu.c)
+ *     ?_CreateDragWindow@CDragDropHelper@@AEAAHXZ @ 0x180268C54 (-_CreateDragWindow@CDragDropHelper@@AEAAHXZ.c)
+ *     ?_CreatePreviewerWindow@CRTFPreviewHandler@@AEAAJXZ @ 0x1802E0AFC (-_CreatePreviewerWindow@CRTFPreviewHandler@@AEAAJXZ.c)
+ *     ?_AddToolTips@CIconListControl@@AEAAJXZ @ 0x18032A0E4 (-_AddToolTips@CIconListControl@@AEAAJXZ.c)
+ *     ?v_CreateActiveWindow@CDropListControlBase@@MEAAPEAUHWND__@@PEAU2@PEBUtagRECT@@@Z @ 0x18032C040 (-v_CreateActiveWindow@CDropListControlBase@@MEAAPEAUHWND__@@PEAU2@PEBUtagRECT@@@Z.c)
+ *     ?v_CreateActiveWindow@CHyperlinkPropertyControl@@EEAAPEAUHWND__@@PEAU2@PEBUtagRECT@@@Z @ 0x18032C1A0 (-v_CreateActiveWindow@CHyperlinkPropertyControl@@EEAAPEAUHWND__@@PEAU2@PEBUtagRECT@@@Z.c)
+ *     ?v_CreateActiveWindow@CTextPropertyControl@@EEAAPEAUHWND__@@PEAU2@PEBUtagRECT@@@Z @ 0x18032C2C0 (-v_CreateActiveWindow@CTextPropertyControl@@EEAAPEAUHWND__@@PEAU2@PEBUtagRECT@@@Z.c)
+ *     ?_CreateWindowForContextMenu@@YAPEAUHWND__@@PEAUIContextMenu@@@Z @ 0x1803754E4 (-_CreateWindowForContextMenu@@YAPEAUHWND__@@PEAUIContextMenu@@@Z.c)
+ *     ?_CreateEditWindow@CRatingsControl@@AEAAJPEAUHWND__@@PEBUtagRECT@@@Z @ 0x180393778 (-_CreateEditWindow@CRatingsControl@@AEAAJPEAUHWND__@@PEBUtagRECT@@@Z.c)
+ *     ?_CreateEditWindow@CMVPEditControl@@AEAAJPEAUHWND__@@PEAUtagRECT@@@Z @ 0x18039A760 (-_CreateEditWindow@CMVPEditControl@@AEAAJPEAUHWND__@@PEAUtagRECT@@@Z.c)
+ *     ?v_CreateActiveWindow@CMVPEditControl@@EEAAPEAUHWND__@@PEAU2@PEBUtagRECT@@@Z @ 0x18039FCF0 (-v_CreateActiveWindow@CMVPEditControl@@EEAAPEAUHWND__@@PEAU2@PEBUtagRECT@@@Z.c)
+ *     ?v_CreateActiveWindow@CCalendarControl@@EEAAPEAUHWND__@@PEAU2@PEBUtagRECT@@@Z @ 0x1803A1B90 (-v_CreateActiveWindow@CCalendarControl@@EEAAPEAUHWND__@@PEAU2@PEBUtagRECT@@@Z.c)
+ *     ?_CreateWindow@CUserEventTimer@@AEAAHXZ @ 0x1803B727C (-_CreateWindow@CUserEventTimer@@AEAAHXZ.c)
+ *     ?_EnsureNavigationWindow@CExplorerBrowser@@AEAAJXZ @ 0x1803C0AB0 (-_EnsureNavigationWindow@CExplorerBrowser@@AEAAJXZ.c)
+ *     ?Show@CViewSlider@@QEAAXPEAUIFolderView2@@PEBUtagRECT@@PEAUHWND__@@@Z @ 0x1803C751C (-Show@CViewSlider@@QEAAXPEAUIFolderView2@@PEBUtagRECT@@PEAUHWND__@@@Z.c)
+ *     ?_OnCreate@CViewSlider@@AEAA_JPEAUHWND__@@@Z @ 0x1803C89C4 (-_OnCreate@CViewSlider@@AEAA_JPEAUHWND__@@@Z.c)
+ *     ?_DisplayItemVertical@CTransferConfirmation@@AEAAJIPEAUHWND__@@PEAUtagPOINT@@PEAUtagSIZE@@@Z @ 0x1803DB870 (-_DisplayItemVertical@CTransferConfirmation@@AEAAJIPEAUHWND__@@PEAUtagPOINT@@PEAUtagSIZE@@@Z.c)
+ *     ?_CreateWebControl@CSharePointView@@AEAAJPEAUHWND__@@PEBUtagRECT@@@Z @ 0x180450FE4 (-_CreateWebControl@CSharePointView@@AEAAJPEAUHWND__@@PEBUtagRECT@@@Z.c)
+ *     ?_ShowProgress@CSharePointView@@AEAAXH@Z @ 0x180452930 (-_ShowProgress@CSharePointView@@AEAAXH@Z.c)
+ *     ?_CreateBaseWindow@CPropertyControlBase@@AEAAJPEAUHWND__@@PEBUtagRECT@@@Z @ 0x1804695BC (-_CreateBaseWindow@CPropertyControlBase@@AEAAJPEAUHWND__@@PEBUtagRECT@@@Z.c)
+ *     ?_EnableTooltip@CPropertyControlBase@@AEAAXXZ @ 0x18046977C (-_EnableTooltip@CPropertyControlBase@@AEAAXXZ.c)
+ *     ?CreateHWND@CChartView@@UEAAPEAUHWND__@@PEAU2@@Z @ 0x18046DC80 (-CreateHWND@CChartView@@UEAAPEAUHWND__@@PEAU2@@Z.c)
+ *     ?CreateGlobalFolderOptionsStubWindow@@YAPEAUHWND__@@XZ @ 0x1804A9D84 (-CreateGlobalFolderOptionsStubWindow@@YAPEAUHWND__@@XZ.c)
+ *     ?Create@?$CWindowImplBaseT@VCWindow@ATL@@V?$CWinTraits@$0FGAAAAAA@$0A@@2@@ATL@@QEAAPEAUHWND__@@PEAU3@AEAUtagRECT@@PEBGKKIGPEAX@Z @ 0x1804BA7E8 (-Create@-$CWindowImplBaseT@VCWindow@ATL@@V-$CWinTraits@$0FGAAAAAA@$0A@@2@@ATL@@QEAAPEAUHWND__@@P.c)
+ *     ?_DoPreFade@CFadeTask@@AEAAXXZ @ 0x18053F294 (-_DoPreFade@CFadeTask@@AEAAXXZ.c)
+ *     ?_CreatePager@CSFToolbar@@MEAAPEAUHWND__@@PEAU2@@Z @ 0x180547C30 (-_CreatePager@CSFToolbar@@MEAAPEAUHWND__@@PEAU2@@Z.c)
+ *     ?_CreateToolbar@CSFToolbar@@MEAAJPEAUHWND__@@@Z @ 0x180547CC0 (-_CreateToolbar@CSFToolbar@@MEAAJPEAUHWND__@@@Z.c)
+ *     ?_CreateDeskBarWindow@CBaseBar@@AEAAXXZ @ 0x18054C1CC (-_CreateDeskBarWindow@CBaseBar@@AEAAXXZ.c)
+ *     ?_CreatePager@CMenuStaticToolbar@@IEAAPEAUHWND__@@PEAU2@@Z @ 0x18055A214 (-_CreatePager@CMenuStaticToolbar@@IEAAPEAUHWND__@@PEAU2@@Z.c)
+ *     ?CreateToolbar@CToolbarMenu@@MEAAJPEAUHWND__@@@Z @ 0x18055B230 (-CreateToolbar@CToolbarMenu@@MEAAJPEAUHWND__@@@Z.c)
+ * Callees:
+ *     DelayLoadCC @ 0x1800BC124 (DelayLoadCC.c)
+ *     SHDeactivateContext @ 0x1800BC180 (SHDeactivateContext.c)
+ *     SHActivateContext @ 0x1800BC1A0 (SHActivateContext.c)
+ */
+
+HWND __fastcall SHFusionCreateWindowEx(
+        DWORD dwExStyle,
+        LPCWSTR lpClassName,
+        LPCWSTR lpWindowName,
+        DWORD dwStyle,
+        int X,
+        int Y,
+        int nWidth,
+        int nHeight,
+        HWND hWndParent,
+        HMENU hMenu,
+        HINSTANCE hInstance,
+        LPVOID lpParam)
+{
+  HWND Window; // rbx
+  ULONG_PTR ulCookie[2]; // [rsp+60h] [rbp-18h] BYREF
+
+  ulCookie[0] = 0LL;
+  if ( !(unsigned int)SHActivateContext(ulCookie) )
+    return 0LL;
+  if ( g_hActCtx != (HANDLE)-3LL )
+    DelayLoadCC();
+  Window = CreateWindowExW(
+             dwExStyle,
+             lpClassName,
+             lpWindowName,
+             dwStyle,
+             X,
+             Y,
+             nWidth,
+             nHeight,
+             hWndParent,
+             hMenu,
+             hInstance,
+             lpParam);
+  SHDeactivateContext(ulCookie[0]);
+  return Window;
+}

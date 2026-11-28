@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?_SetupPickerOptions@CBackgroundPicker@DataModel@SystemSettings@@EEAAXPEAUIFileOpenPicker@Pickers@Storage@Windows@@@Z @ 0x180213930
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie @ 0x18005DC30 (__security_check_cookie.c)
+ *     ??$?0$0P@@StringReference@Internal@Windows@@QEAA@AEAY0P@$$CBG@Z @ 0x18020D0D8 (--$-0$0P@@StringReference@Internal@Windows@@QEAA@AEAY0P@$$CBG@Z.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x1802DC010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+void __fastcall SystemSettings::DataModel::CBackgroundPicker::_SetupPickerOptions(
+        SystemSettings::DataModel::CBackgroundPicker *this,
+        struct Windows::Storage::Pickers::IFileOpenPicker *a2)
+{
+  void (__fastcall *v3)(struct Windows::Storage::Pickers::IFileOpenPicker *, HSTRING); // rbx
+  HSTRING *v4; // rax
+  HSTRING string; // [rsp+20h] [rbp-38h] BYREF
+
+  v3 = *(void (__fastcall **)(struct Windows::Storage::Pickers::IFileOpenPicker *, HSTRING))(*(_QWORD *)a2 + 72LL);
+  v4 = Windows::Internal::StringReference::StringReference(&string, L"BackgroundPage");
+  v3(a2, *v4);
+}

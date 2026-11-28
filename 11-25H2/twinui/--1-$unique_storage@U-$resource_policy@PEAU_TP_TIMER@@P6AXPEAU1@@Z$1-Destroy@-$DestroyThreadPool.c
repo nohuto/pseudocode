@@ -1,0 +1,23 @@
+/*
+ * XREFs of ??1?$unique_storage@U?$resource_policy@PEAU_TP_TIMER@@P6AXPEAU1@@Z$1?Destroy@?$DestroyThreadPoolTimer@USystemThreadPoolMethods@details@wil@@$0A@@details@wil@@SAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAA@XZ @ 0x1800FDA1C
+ * Callers:
+ *     ??1CSoftLandingManager@SoftLanding@UI@Internal@Windows@@UEAA@XZ @ 0x18009E5E4 (--1CSoftLandingManager@SoftLanding@UI@Internal@Windows@@UEAA@XZ.c)
+ *     ??1FeatureStateManager@details@wil@@QEAA@XZ @ 0x1800AEE18 (--1FeatureStateManager@details@wil@@QEAA@XZ.c)
+ *     ??1EnabledStateManager@details@wil@@QEAA@XZ @ 0x1800F7988 (--1EnabledStateManager@details@wil@@QEAA@XZ.c)
+ *     ??1CSingleViewShellExperience@@QEAA@XZ @ 0x1800FD8E8 (--1CSingleViewShellExperience@@QEAA@XZ.c)
+ *     ??1HostedApplicationActivationContext@HostedApplicationExperienceManager@@QEAA@XZ @ 0x1801508FC (--1HostedApplicationActivationContext@HostedApplicationExperienceManager@@QEAA@XZ.c)
+ *     ??1CHostExperienceManager@@UEAA@XZ @ 0x1801E8B68 (--1CHostExperienceManager@@UEAA@XZ.c)
+ *     ??1SttExperienceManager@@UEAA@XZ @ 0x18034C8E0 (--1SttExperienceManager@@UEAA@XZ.c)
+ * Callees:
+ *     ?Destroy@?$DestroyThreadPoolTimer@USystemThreadPoolMethods@details@wil@@$0A@@details@wil@@SAXPEAU_TP_TIMER@@@Z @ 0x1800AF0E4 (-Destroy@-$DestroyThreadPoolTimer@USystemThreadPoolMethods@details@wil@@$0A@@details@wil@@SAXPEA.c)
+ */
+
+void __fastcall wil::details::unique_storage<wil::details::resource_policy<_TP_TIMER *,void (*)(_TP_TIMER *),&public: static void wil::details::DestroyThreadPoolTimer<wil::details::SystemThreadPoolMethods,0>::Destroy(_TP_TIMER *),wistd::integral_constant<unsigned __int64,0>,_TP_TIMER *,_TP_TIMER *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_TP_TIMER *,void (*)(_TP_TIMER *),&public: static void wil::details::DestroyThreadPoolTimer<wil::details::SystemThreadPoolMethods,0>::Destroy(_TP_TIMER *),wistd::integral_constant<unsigned __int64,0>,_TP_TIMER *,_TP_TIMER *,0,std::nullptr_t>>(
+        _TP_TIMER **a1)
+{
+  _TP_TIMER *v1; // rcx
+
+  v1 = *a1;
+  if ( v1 )
+    wil::details::DestroyThreadPoolTimer<wil::details::SystemThreadPoolMethods,0>::Destroy(v1);
+}

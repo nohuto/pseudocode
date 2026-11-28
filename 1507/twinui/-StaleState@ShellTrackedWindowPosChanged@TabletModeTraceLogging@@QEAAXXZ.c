@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?StaleState@ShellTrackedWindowPosChanged@TabletModeTraceLogging@@QEAAXXZ @ 0x1804C117C
+ * Callers:
+ *     ?ShellTrackedWindowPosChanged@TabletModePositioner@@UEAAXPEAUIApplicationView@@HUtagRECT@@K@Z @ 0x1804C0B70 (-ShellTrackedWindowPosChanged@TabletModePositioner@@UEAAXPEAUIApplicationView@@HUtagRECT@@K@Z.c)
+ * Callees:
+ *     _TlgWrite @ 0x1800661E0 (_TlgWrite.c)
+ *     __security_check_cookie @ 0x18013ABF0 (__security_check_cookie.c)
+ */
+
+void __fastcall TabletModeTraceLogging::ShellTrackedWindowPosChanged::StaleState(
+        TabletModeTraceLogging::ShellTrackedWindowPosChanged *this)
+{
+  __int64 v1; // r8
+  const struct _TlgProvider_t *v2; // rcx
+  _BYTE pData[32]; // [rsp+30h] [rbp-38h] BYREF
+
+  v1 = *((_QWORD *)this + 6);
+  v2 = *(const struct _TlgProvider_t **)(v1 + 40);
+  if ( *(_DWORD *)v2 > 5u )
+    TlgWrite(v2, &unk_18062BB8D, (LPCGUID)(v1 + 8), 0LL, 2u, (EVENT_DATA_DESCRIPTOR *)pData);
+}

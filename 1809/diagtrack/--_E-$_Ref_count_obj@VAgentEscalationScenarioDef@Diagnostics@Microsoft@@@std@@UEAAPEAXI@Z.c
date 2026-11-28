@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??_E?$_Ref_count_obj@VAgentEscalationScenarioDef@Diagnostics@Microsoft@@@std@@UEAAPEAXI@Z @ 0x1801422B0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z @ 0x18000BDBC (--3@YAXPEAXAEBUnothrow_t@std@@@Z.c)
+ */
+
+void *__fastcall std::_Ref_count_obj<Microsoft::Diagnostics::AgentEscalationScenarioDef>::`vector deleting destructor'(
+        void *a1,
+        char a2)
+{
+  if ( (a2 & 1) != 0 )
+    operator delete(a1, (const struct std::nothrow_t *)0x290);
+  return a1;
+}

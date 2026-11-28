@@ -1,7 +1,7 @@
 /*
- * XREFs of RtlStringCbCatW @ 0x1C0007A98
+ * XREFs of RtlStringCbCatW @ 0x1C0007AE8
  * Callers:
- *     ?PmConstructDeviceLocationDefault@@YAJPEAU_DEVICE_EXTENSION@@@Z @ 0x1C001FBE4 (-PmConstructDeviceLocationDefault@@YAJPEAU_DEVICE_EXTENSION@@@Z.c)
+ *     ?PmConstructDeviceLocationDefault@@YAJPEAU_DEVICE_EXTENSION@@@Z @ 0x1C0021064 (-PmConstructDeviceLocationDefault@@YAJPEAU_DEVICE_EXTENSION@@@Z.c)
  * Callees:
  *     <none>
  */

@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?IShellItem_Execute@@YAJPEAUIShellItem@@PEBG@Z @ 0x1804EE4AC
+ * Callers:
+ *     ?v_InvokeCmd@CCscUiCmdObject_Sync@@MEAAJPEAUIUnknown@@PEAUIShellItemArray@@PEAUIBindCtx@@@Z @ 0x180238E30 (-v_InvokeCmd@CCscUiCmdObject_Sync@@MEAAJPEAUIUnknown@@PEAUIShellItemArray@@PEAUIBindCtx@@@Z.c)
+ * Callees:
+ *     SHGetIDListFromObject @ 0x18003FE60 (SHGetIDListFromObject.c)
+ *     ShellExecuteExW @ 0x180045B90 (ShellExecuteExW.c)
+ *     ResultFromKnownLastError @ 0x1800556C8 (ResultFromKnownLastError.c)
+ *     memset_0 @ 0x18012290E (memset_0.c)
+ */
+
+__int64 __fastcall IShellItem_Execute(IUnknown *a1, unsigned __int16 *a2)
+{
+  HRESULT Error; // ebx
+  SHELLEXECUTEINFOW pExecInfo; // [rsp+20h] [rbp-78h] BYREF
+  LPVOID pv; // [rsp+A8h] [rbp+10h] BYREF
+
+  pv = a2;
+  Error = SHGetIDListFromObject(a1, (LPITEMIDLIST *)&pv);
+  if ( Error >= 0 )
+  {
+    pExecInfo.cbSize = 112;
+    memset_0(&pExecInfo.fMask, 0, 0x6CuLL);
+    pExecInfo.lpIDList = pv;
+    pExecInfo.lpVerb = L"synchronize";
+    pExecInfo.fMask = 16396;
+    pExecInfo.nShow = 1;
+    if ( ShellExecuteExW(&pExecInfo) )
+      Error = 0;
+    else
+      Error = ResultFromKnownLastError();
+    CoTaskMemFree(pv);
+  }
+  return (unsigned int)Error;
+}

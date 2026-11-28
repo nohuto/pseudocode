@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?_GetFQCIDString@CSettingBase@DataModel@SystemSettings@@AEAAJPEBUSettingDBItem@23@PEAPEAUHSTRING__@@@Z @ 0x18006DA80
+ * Callers:
+ *     ?_NotifySyncService@CSettingBase@DataModel@SystemSettings@@AEAAXXZ @ 0x18006DD80 (-_NotifySyncService@CSettingBase@DataModel@SystemSettings@@AEAAXXZ.c)
+ * Callees:
+ *     ?CreateReference@HStringReference@Wrappers@WRL@Microsoft@@AEAAXPEBGII@Z @ 0x18001ACCC (-CreateReference@HStringReference@Wrappers@WRL@Microsoft@@AEAAXPEBGII@Z.c)
+ *     __security_check_cookie @ 0x18001B5E0 (__security_check_cookie.c)
+ *     ??$Set@V?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@@HString@Wrappers@WRL@Microsoft@@QEAAJAEBV?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@UDummy@Details@23@@Z @ 0x1801E985C (--$Set@V-$NativeString@V-$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@@HString@Wrappe.c)
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CSettingBase::_GetFQCIDString(
+        SystemSettings::DataModel::CSettingBase *this,
+        const struct SystemSettings::DataModel::SettingDBItem *a2,
+        HSTRING *a3)
+{
+  HRESULT v4; // ebx
+  HSTRING v5; // rbx
+  HSTRING string2; // [rsp+20h] [rbp-38h] BYREF
+  HSTRING_HEADER hstringHeader; // [rsp+28h] [rbp-30h] BYREF
+  HSTRING string1; // [rsp+40h] [rbp-18h]
+
+  string2 = 0LL;
+  v4 = Microsoft::WRL::Wrappers::HString::Set<Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>>(
+         &string2,
+         (char *)a2 + 16);
+  if ( v4 >= 0 )
+  {
+    v5 = string2;
+    string1 = 0LL;
+    Microsoft::WRL::Wrappers::HStringReference::CreateReference(&hstringHeader, L"Windows-", 9u, 8u);
+    v4 = WindowsConcatString(string1, v5, a3);
+  }
+  WindowsDeleteString(string2);
+  return (unsigned int)v4;
+}

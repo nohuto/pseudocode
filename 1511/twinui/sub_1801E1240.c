@@ -1,0 +1,62 @@
+/*
+ * XREFs of sub_1801E1240 @ 0x1801E1240
+ * Callers:
+ *     sub_180172876 @ 0x180172876 (sub_180172876.c)
+ *     sub_180172886 @ 0x180172886 (sub_180172886.c)
+ *     sub_180172899 @ 0x180172899 (sub_180172899.c)
+ *     sub_1801728AC @ 0x1801728AC (sub_1801728AC.c)
+ *     sub_1801728BF @ 0x1801728BF (sub_1801728BF.c)
+ *     sub_1801728D2 @ 0x1801728D2 (sub_1801728D2.c)
+ *     sub_1801728E5 @ 0x1801728E5 (sub_1801728E5.c)
+ *     sub_1801728F8 @ 0x1801728F8 (sub_1801728F8.c)
+ *     sub_180172CFE @ 0x180172CFE (sub_180172CFE.c)
+ *     ?dtor$0@?0??do_put@?$time_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AEAVios_base@2@DPEBUtm@@DD@Z@4HA_3 @ 0x1801739A5 (-dtor$0@-0--do_put@-$time_put@DV-$ostreambuf_iterator@DU-$char_traits@D@std@@@std@@_ea_1801739A5.c)
+ *     sub_18028C9C3 @ 0x18028C9C3 (sub_18028C9C3.c)
+ *     unknown_libname_249 @ 0x18028CCE9 (unknown_libname_249.c)
+ *     sub_18028CCF9 @ 0x18028CCF9 (sub_18028CCF9.c)
+ *     sub_18028CD09 @ 0x18028CD09 (sub_18028CD09.c)
+ *     sub_18028CD1C @ 0x18028CD1C (sub_18028CD1C.c)
+ *     ?dtor$0@?0???0ContextBase@details@Concurrency@@QEAA@PEAVSchedulerBase@12@_N@Z@4HA_2 @ 0x18028CD2F (-dtor$0@-0---0ContextBase@details@Concurrency@@QEAA@PEAVSchedulerBase@12@_N@Z@4HA_2.c)
+ *     sub_18028CD42 @ 0x18028CD42 (sub_18028CD42.c)
+ *     sub_18028CD55 @ 0x18028CD55 (sub_18028CD55.c)
+ *     sub_18028CD68 @ 0x18028CD68 (sub_18028CD68.c)
+ *     sub_18028CD7B @ 0x18028CD7B (sub_18028CD7B.c)
+ *     sub_18028CD8E @ 0x18028CD8E (sub_18028CD8E.c)
+ *     sub_18028CDA1 @ 0x18028CDA1 (sub_18028CDA1.c)
+ *     sub_18028CDB4 @ 0x18028CDB4 (sub_18028CDB4.c)
+ *     sub_18029081A @ 0x18029081A (sub_18029081A.c)
+ *     sub_18029082A @ 0x18029082A (sub_18029082A.c)
+ *     sub_18029083D @ 0x18029083D (sub_18029083D.c)
+ *     sub_180290850 @ 0x180290850 (sub_180290850.c)
+ *     sub_180290863 @ 0x180290863 (sub_180290863.c)
+ *     sub_180290876 @ 0x180290876 (sub_180290876.c)
+ *     sub_180290889 @ 0x180290889 (sub_180290889.c)
+ *     sub_18029089C @ 0x18029089C (sub_18029089C.c)
+ *     ?dtor$0@?0??set@?$task_completion_event@E@Concurrency@@QEBA_NE@Z@4HA_5 @ 0x1802938A6 (-dtor$0@-0--set@-$task_completion_event@E@Concurrency@@QEBA_NE@Z@4HA_5.c)
+ *     sub_180294128 @ 0x180294128 (sub_180294128.c)
+ *     sub_180295DCA @ 0x180295DCA (sub_180295DCA.c)
+ *     sub_180295DDD @ 0x180295DDD (sub_180295DDD.c)
+ *     sub_180297A7C @ 0x180297A7C (sub_180297A7C.c)
+ *     unknown_libname_265 @ 0x180297A8C (unknown_libname_265.c)
+ *     sub_1803D3A42 @ 0x1803D3A42 (sub_1803D3A42.c)
+ *     sub_18042E395 @ 0x18042E395 (sub_18042E395.c)
+ *     sub_18042E4F1 @ 0x18042E4F1 (sub_18042E4F1.c)
+ *     sub_18042F0FB @ 0x18042F0FB (sub_18042F0FB.c)
+ *     sub_18042F2C1 @ 0x18042F2C1 (sub_18042F2C1.c)
+ *     sub_18042F2D4 @ 0x18042F2D4 (sub_18042F2D4.c)
+ *     ?dtor$0@?0???1ScheduleGroupSegmentBase@details@Concurrency@@UEAA@XZ@4HA_24 @ 0x18042F817 (-dtor$0@-0---1ScheduleGroupSegmentBase@details@Concurrency@@UEAA@XZ@4HA_24.c)
+ *     ?dtor$0@?0???1ScheduleGroupSegmentBase@details@Concurrency@@UEAA@XZ@4HA_25 @ 0x18042F917 (-dtor$0@-0---1ScheduleGroupSegmentBase@details@Concurrency@@UEAA@XZ@4HA_25.c)
+ *     sub_18043009B @ 0x18043009B (sub_18043009B.c)
+ *     sub_180430841 @ 0x180430841 (sub_180430841.c)
+ *     sub_180430854 @ 0x180430854 (sub_180430854.c)
+ *     ?dtor$0@?0???1SchedulerProxy@details@Concurrency@@IEAA@XZ@4HA_34 @ 0x1804FC69D (-dtor$0@-0---1SchedulerProxy@details@Concurrency@@IEAA@XZ@4HA_34.c)
+ *     ?dtor$0@?0???1SchedulerProxy@details@Concurrency@@IEAA@XZ@4HA_35 @ 0x1804FC8B6 (-dtor$0@-0---1SchedulerProxy@details@Concurrency@@IEAA@XZ@4HA_35.c)
+ * Callees:
+ *     <none>
+ */
+
+// attributes: thunk
+__int64 __fastcall sub_1801E1240(volatile signed __int32 **a1)
+{
+  return sub_1800D44E8(a1);
+}

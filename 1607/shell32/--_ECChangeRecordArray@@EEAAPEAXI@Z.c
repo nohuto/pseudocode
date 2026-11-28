@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??_ECChangeRecordArray@@EEAAPEAXI@Z @ 0x1804672B0
+ * Callers:
+ *     ?Release@CChangeRecordArray@@UEAAKXZ @ 0x180469410 (-Release@CChangeRecordArray@@UEAAKXZ.c)
+ * Callees:
+ *     ??3CZeroInitNew@@SAXPEAX@Z @ 0x180053B00 (--3CZeroInitNew@@SAXPEAX@Z.c)
+ *     ??1CChangeRecordArray@@EEAA@XZ @ 0x180467080 (--1CChangeRecordArray@@EEAA@XZ.c)
+ */
+
+CChangeRecordArray *__fastcall CChangeRecordArray::`vector deleting destructor'(CChangeRecordArray *this, char a2)
+{
+  CChangeRecordArray::~CChangeRecordArray(this);
+  if ( (a2 & 1) != 0 )
+    CZeroInitNew::operator delete(this);
+  return this;
+}

@@ -1,9 +1,9 @@
 /*
- * XREFs of PmPerfCounterIdleUpdate @ 0x1C00042C0
+ * XREFs of PmPerfCounterIdleUpdate @ 0x1C0004310
  * Callers:
- *     PmWmiCounterIoComplete @ 0x1C00041F0 (PmWmiCounterIoComplete.c)
- *     PmPerfCounterQuery @ 0x1C001D5B0 (PmPerfCounterQuery.c)
- *     PmWmiCounterQuery @ 0x1C001D860 (PmWmiCounterQuery.c)
+ *     PmWmiCounterIoComplete @ 0x1C0004240 (PmWmiCounterIoComplete.c)
+ *     PmPerfCounterQuery @ 0x1C001EA30 (PmPerfCounterQuery.c)
+ *     PmWmiCounterQuery @ 0x1C001ECE0 (PmWmiCounterQuery.c)
  * Callees:
  *     <none>
  */

@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??1?$RuntimeClass@U?$RuntimeClassFlags@$01@WRL@Microsoft@@U?$IAsyncOperationCompletedHandler@PEAVLaunchUriResult@System@Windows@@@Foundation@Windows@@VFtmBase@23@VNil@Details@23@V8923@V8923@V8923@V8923@V8923@V8923@@WRL@Microsoft@@UEAA@XZ @ 0x1801B0CFC
+ * Callers:
+ *     __WaitForCompletion_Windows::Foundation::IAsyncOperationCompletedHandler_Windows::UI::Popups::IUICommand_____ptr64__Windows::Foundation::IAsyncOperation_Windows::UI::Popups::IUICommand_____ptr64____::_2_::FTMEventDelegate::_scalar_deleting_destructor__::_1_::dtor$0 @ 0x1800B9999 (__WaitForCompletion_Windows--Foundation--IAsyncOperationCompletedHandler_Windows--UI--Popups--IU.c)
+ *     __WaitForCompletion_Windows::Foundation::IAsyncOperationCompletedHandler_Windows::Security::Authentication::Web::WebAuthenticationResult_____ptr64__Windows::Foundation::IAsyncOperation_Windows::Security::Authentication::Web::WebAuthenticationResult_____ptr64____::_2_::FTMEventDelegate::_scalar_deleting_destructor__::_1_::dtor$0 @ 0x1801749B9 (__WaitForCompletion_Windows--Foundation--IAsyncOperationCompletedHandler_Windows--Security--Auth.c)
+ *     __WaitForCompletion_Windows::Foundation::IAsyncOperationCompletedHandler_Windows::System::LaunchUriResult_____ptr64__Windows::Foundation::IAsyncOperation_Windows::System::LaunchUriResult_____ptr64____::_2_::FTMEventDelegate::_scalar_deleting_destructor__::_1_::dtor$0 @ 0x180186749 (__WaitForCompletion_Windows--Foundation--IAsyncOperationCompletedHandler_Windows--System--Launch.c)
+ *     ??_GFTMEventDelegate@?1???$WaitForCompletion@U?$IAsyncOperationCompletedHandler@PEAVUserIdentity@OnlineId@Authentication@Security@Windows@@@Foundation@Windows@@U?$IAsyncOperation@PEAVUserIdentity@OnlineId@Authentication@Security@Windows@@@23@@@YAJPEAU?$IAsyncOperation@PEAVUserIdentity@OnlineId@Authentication@Security@Windows@@@Foundation@Windows@@W4tagCOWAIT_FLAGS@@PEAX@Z@EEAAPEAXI@Z @ 0x1801A4900 (--_GFTMEventDelegate@-1---$WaitForCompletion@U-$IAsyncOperationCompletedHandler@PEAVUserIdentity.c)
+ *     __WaitForCompletion_Windows::Foundation::IAsyncOperationCompletedHandler_Windows::Storage::Streams::IRandomAccessStream_____ptr64__Windows::Foundation::IAsyncOperation_Windows::Storage::Streams::IRandomAccessStream_____ptr64____::_2_::FTMEventDelegate::_scalar_deleting_destructor__::_1_::dtor$0 @ 0x1801B1B29 (__WaitForCompletion_Windows--Foundation--IAsyncOperationCompletedHandler_Windows--Storage--Strea.c)
+ *     __WaitForCompletion_Windows::Foundation::IAsyncOperationCompletedHandler_Windows::Security::Credentials::WebAccountProvider_____ptr64__Windows::Foundation::IAsyncOperation_Windows::Security::Credentials::WebAccountProvider_____ptr64____::_2_::FTMEventDelegate::_scalar_deleting_destructor__::_1_::dtor$0 @ 0x1801EA759 (__WaitForCompletion_Windows--Foundation--IAsyncOperationCompletedHandler_Windows--Security--Cred.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Foundation::IAsyncOperationCompletedHandler<Windows::System::LaunchUriResult *>,Microsoft::WRL::FtmBase,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::~RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Foundation::IAsyncOperationCompletedHandler<Windows::System::LaunchUriResult *>,Microsoft::WRL::FtmBase,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>(
+        __int64 a1)
+{
+  *(_DWORD *)(a1 + 36) = -1073741823;
+  return Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)(a1 + 24));
+}

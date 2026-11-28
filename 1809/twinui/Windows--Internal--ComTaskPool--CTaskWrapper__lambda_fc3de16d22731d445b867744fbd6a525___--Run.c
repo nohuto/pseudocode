@@ -1,0 +1,15 @@
+/*
+ * XREFs of Windows::Internal::ComTaskPool::CTaskWrapper__lambda_fc3de16d22731d445b867744fbd6a525___::Run @ 0x1801932B0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall Windows::Internal::ComTaskPool::CTaskWrapper__lambda_fc3de16d22731d445b867744fbd6a525___::Run(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3)
+{
+  return lambda_fc3de16d22731d445b867744fbd6a525_::operator()(a1 + 16, a2, a3);
+}

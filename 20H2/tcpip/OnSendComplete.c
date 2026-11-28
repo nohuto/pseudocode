@@ -1,0 +1,67 @@
+/*
+ * XREFs of OnSendComplete @ 0x1C01B9C70
+ * Callers:
+ *     FseWskSendIrpCompletionRoutine @ 0x1C01B8780 (FseWskSendIrpCompletionRoutine.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1C00A83F0 (_guard_dispatch_icall_nop.c)
+ *     WPP_SF__guid_d @ 0x1C0146F5C (WPP_SF__guid_d.c)
+ *     FseAllocateSocketOpContext @ 0x1C01B7918 (FseAllocateSocketOpContext.c)
+ *     FseWskEnqueueOp @ 0x1C01B7EE0 (FseWskEnqueueOp.c)
+ *     HandleMessageSendFailure @ 0x1C01B9814 (HandleMessageSendFailure.c)
+ */
+
+__int64 __fastcall OnSendComplete(__int64 a1, __int64 a2)
+{
+  __int64 v2; // rbp
+  __int64 v4; // r14
+  __int64 v5; // rsi
+  int v6; // eax
+  KIRQL v7; // di
+  __int64 v8; // rdx
+  __int64 v9; // r8
+  __int64 result; // rax
+  __int64 v11; // [rsp+20h] [rbp-28h]
+  PSLIST_ENTRY ListEntry; // [rsp+50h] [rbp+8h] BYREF
+
+  v2 = a1 - 112;
+  if ( *(int *)(a2 + 48) < 0 )
+  {
+    v4 = *(_QWORD *)(v2 + 144);
+    ListEntry = 0LL;
+    v5 = *(_QWORD *)(v4 + 168);
+    v6 = FseAllocateSocketOpContext(v4, a2, 0, 0, &ListEntry);
+    if ( v6 >= 0 )
+    {
+      if ( WPP_GLOBAL_Control != (PDEVICE_OBJECT)&WPP_GLOBAL_Control && *((_BYTE *)WPP_GLOBAL_Control + 41) >= 4u )
+      {
+        LODWORD(v11) = *(_DWORD *)(a2 + 48);
+        WPP_SF__guid_d(
+          *((_QWORD *)WPP_GLOBAL_Control + 3),
+          0x14u,
+          (__int64)&WPP_ac8b62d4254a334b4d08bba9079ab535_Traceguids,
+          v5 + 24,
+          v11);
+      }
+      FseWskEnqueueOp(ListEntry, (__int64)FseWskOpCloseConnectionSocket);
+    }
+    else if ( WPP_GLOBAL_Control != (PDEVICE_OBJECT)&WPP_GLOBAL_Control && *((_BYTE *)WPP_GLOBAL_Control + 41) >= 3u )
+    {
+      LODWORD(v11) = v6;
+      WPP_SF__guid_d(
+        *((_QWORD *)WPP_GLOBAL_Control + 3),
+        0x13u,
+        (__int64)&WPP_ac8b62d4254a334b4d08bba9079ab535_Traceguids,
+        v5 + 24,
+        v11);
+    }
+    v7 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(v5 + 80));
+    ExAcquireSpinLockSharedAtDpcLevel((PEX_SPIN_LOCK)(v4 + 80));
+    HandleMessageSendFailure(v2, v8, v9);
+    ExReleaseSpinLockSharedFromDpcLevel((PEX_SPIN_LOCK)(v4 + 80));
+    ExReleaseSpinLockExclusive((PEX_SPIN_LOCK)(v5 + 80), v7);
+  }
+  result = (unsigned int)_InterlockedExchangeAdd((volatile signed __int32 *)(v2 + 64), 0xFFFFFFFF);
+  if ( (_DWORD)result == 1 )
+    return (*(__int64 (**)(void))(v2 + 72))();
+  return result;
+}

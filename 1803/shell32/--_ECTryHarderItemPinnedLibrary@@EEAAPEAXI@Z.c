@@ -1,0 +1,22 @@
+/*
+ * XREFs of ??_ECTryHarderItemPinnedLibrary@@EEAAPEAXI@Z @ 0x1801D2284
+ * Callers:
+ *     ??_ECTryHarderItemPinnedLibrary@@G7EAAPEAXI@Z @ 0x1800EE910 (--_ECTryHarderItemPinnedLibrary@@G7EAAPEAXI@Z.c)
+ * Callees:
+ *     ??3CZeroInitNew@@SAXPEAX@Z @ 0x180029944 (--3CZeroInitNew@@SAXPEAX@Z.c)
+ *     ??$SafeRelease@UIShellItemArray@@@@YAXPEAPEAUIShellItemArray@@@Z @ 0x1800AC904 (--$SafeRelease@UIShellItemArray@@@@YAXPEAPEAUIShellItemArray@@@Z.c)
+ *     ??1CTryHarderItem@@MEAA@XZ @ 0x1801D21A0 (--1CTryHarderItem@@MEAA@XZ.c)
+ */
+
+CTryHarderItemPinnedLibrary *__fastcall CTryHarderItemPinnedLibrary::`vector deleting destructor'(
+        CTryHarderItemPinnedLibrary *this,
+        char a2)
+{
+  *(_QWORD *)this = &CTryHarderItemPinnedLibrary::`vftable'{for `ITryHarderItem'};
+  *((_QWORD *)this + 1) = &CTryHarderItemPinnedLibrary::`vftable'{for `CObjectWithSite'};
+  SafeRelease<IShellItemArray>((__int64 *)this + 9);
+  CTryHarderItem::~CTryHarderItem(this);
+  if ( (a2 & 1) != 0 )
+    CZeroInitNew::operator delete(this);
+  return this;
+}

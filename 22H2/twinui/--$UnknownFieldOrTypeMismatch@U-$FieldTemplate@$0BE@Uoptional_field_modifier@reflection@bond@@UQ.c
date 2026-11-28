@@ -1,0 +1,26 @@
+/*
+ * XREFs of ??$UnknownFieldOrTypeMismatch@U?$FieldTemplate@$0BE@Uoptional_field_modifier@reflection@bond@@UQuietHoursSettings@DoNotDisturb@Data@Windows@@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@$07$1?s_selectedProfile_metadata@Schema@QuietHoursSettings@DoNotDisturb@Data@Windows@@0UMetadata@bond@@B@reflection@bond@@V?$To@V?$cloud_store_data@UQuietHoursSettings@DoNotDisturb@Data@Windows@@@wil@@V?$RequiredFieldValiadator@V?$cloud_store_data@UQuietHoursSettings@DoNotDisturb@Data@Windows@@@wil@@@bond@@@3@@?$DynamicParser@AEAV?$CompactBinaryReader@VInputBuffer@bond@@@bond@@@bond@@AEAA_NAEBU?$FieldTemplate@$0BE@Uoptional_field_modifier@reflection@bond@@UQuietHoursSettings@DoNotDisturb@Data@Windows@@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@$07$1?s_selectedProfile_metadata@Schema@QuietHoursSettings@DoNotDisturb@Data@Windows@@0UMetadata@bond@@B@reflection@1@GW4BondDataType@4_bond_enumerators@1@AEBV?$To@V?$cloud_store_data@UQuietHoursSettings@DoNotDisturb@Data@Windows@@@wil@@V?$RequiredFieldValiadator@V?$cloud_store_data@UQuietHoursSettings@DoNotDisturb@Data@Windows@@@wil@@@bond@@@1@@Z @ 0x1800D6694
+ * Callers:
+ *     ??$ReadFields@U?$l_iter@U?$l_item@U?$long_@$01@mpl@boost@@U?$FieldTemplate@$0BE@Uoptional_field_modifier@reflection@bond@@UQuietHoursSettings@Notifications@Data@Windows@@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@$07$1?s_selectedProfile_metadata@Schema@QuietHoursSettings@Notifications@Data@Windows@@0UMetadata@bond@@B@reflection@bond@@U?$l_item@U?$long_@$00@mpl@boost@@U?$FieldTemplate@$0CI@Uoptional_field_modifier@reflection@bond@@UQuietHoursSettings@Notifications@Data@Windows@@UBoolWithMetadata@567@$0CI@$1?s_shouldShowSummaryToast_metadata@Schema@QuietHoursSettings@Notifications@Data@Windows@@0UMetadata@bond@@B@reflection@bond@@Ul_end@23@@23@@mpl@boost@@@mpl@boost@@V?$To@V?$cloud_store_data@UQuietHoursSettings@Notifications@Data@Windows@@@wil@@V?$RequiredFieldValiadator@V?$cloud_store_data@UQuietHoursSettings@Notifications@Data@Windows@@@wil@@@bond@@@bond@@@?$DynamicParser@AEAV?$CompactBinaryReader@VInputBuffer@bond@@@bond@@@bond@@AEAAXAEBU?$l_iter@U?$l_item@U?$long_@$01@mpl@boost@@U?$FieldTemplate@$0BE@Uoptional_field_modifier@reflection@bond@@UQuietHoursSettings@Notifications@Data@Windows@@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@$07$1?s_selectedProfile_metadata@Schema@QuietHoursSettings@Notifications@Data@Windows@@0UMetadata@bond@@B@reflection@bond@@U?$l_item@U?$long_@$00@mpl@boost@@U?$FieldTemplate@$0CI@Uoptional_field_modifier@reflection@bond@@UQuietHoursSettings@Notifications@Data@Windows@@UBoolWithMetadata@567@$0CI@$1?s_shouldShowSummaryToast_metadata@Schema@QuietHoursSettings@Notifications@Data@Windows@@0UMetadata@bond@@B@reflection@bond@@Ul_end@23@@23@@mpl@boost@@@mpl@boost@@AEAGAEAW4BondDataType@5_bond_enumerators@1@AEBV?$To@V?$cloud_store_data@UQuietHoursSettings@Notifications@Data@Windows@@@wil@@V?$RequiredFieldValiadator@V?$cloud_store_data@UQuietHoursSettings@Notifications@Data@Windows@@@wil@@@bond@@@1@@Z @ 0x1800D4AD8 (--$ReadFields@U-$l_iter@U-$l_item@U-$long_@$01@mpl@boost@@U-$FieldTemplate@$0BE@Uoptional_field_.c)
+ * Callees:
+ *     ??$BasicTypeField@V?$To@V?$cloud_store_data@UQuietHoursSettings@DoNotDisturb@Data@Windows@@@wil@@V?$RequiredFieldValiadator@V?$cloud_store_data@UQuietHoursSettings@DoNotDisturb@Data@Windows@@@wil@@@bond@@@bond@@V?$CompactBinaryReader@VInputBuffer@bond@@@2@@detail@bond@@YA_NGAEBUMetadata@1@W4BondDataType@3_bond_enumerators@1@AEBV?$To@V?$cloud_store_data@UQuietHoursSettings@DoNotDisturb@Data@Windows@@@wil@@V?$RequiredFieldValiadator@V?$cloud_store_data@UQuietHoursSettings@DoNotDisturb@Data@Windows@@@wil@@@bond@@@1@AEAV?$CompactBinaryReader@VInputBuffer@bond@@@1@@Z @ 0x1800D2248 (--$BasicTypeField@V-$To@V-$cloud_store_data@UQuietHoursSettings@DoNotDisturb@Data@Windows@@@wil@.c)
+ *     ?Skip@?$CompactBinaryReader@VInputBuffer@bond@@@bond@@QEAAXW4BondDataType@3_bond_enumerators@2@@Z @ 0x180277E0C (-Skip@-$CompactBinaryReader@VInputBuffer@bond@@@bond@@QEAAXW4BondDataType@3_bond_enumerators@2@@.c)
+ */
+
+char __fastcall bond::DynamicParser<bond::CompactBinaryReader<bond::InputBuffer> &>::UnknownFieldOrTypeMismatch<bond::reflection::FieldTemplate<20,bond::reflection::optional_field_modifier,Windows::Data::DoNotDisturb::QuietHoursSettings,std::wstring,8,&private: static bond::Metadata const Windows::Data::DoNotDisturb::QuietHoursSettings::Schema::s_selectedProfile_metadata>,bond::To<wil::cloud_store_data<Windows::Data::DoNotDisturb::QuietHoursSettings>,bond::RequiredFieldValiadator<wil::cloud_store_data<Windows::Data::DoNotDisturb::QuietHoursSettings>>>>(
+        bond::InputBuffer **a1,
+        __int64 a2,
+        __int16 a3,
+        int a4,
+        __int64 a5)
+{
+  if ( a3 == 20 && (unsigned int)(a4 - 10) > 3 )
+    return bond::detail::BasicTypeField<bond::To<wil::cloud_store_data<Windows::Data::DoNotDisturb::QuietHoursSettings>,bond::RequiredFieldValiadator<wil::cloud_store_data<Windows::Data::DoNotDisturb::QuietHoursSettings>>>,bond::CompactBinaryReader<bond::InputBuffer>>(
+             20,
+             a2,
+             a4,
+             a5,
+             *a1);
+  bond::CompactBinaryReader<bond::InputBuffer>::Skip(*a1);
+  return 0;
+}

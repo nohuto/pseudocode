@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?IsNetworkError@CLicensingMappings@@SAJJPEAH@Z @ 0x1800D029C
+ * Callers:
+ *     ?GetLicensingInformation@CLicensingMappings@@SAJPEAUSLicensingData@1@@Z @ 0x1800CFF98 (-GetLicensingInformation@CLicensingMappings@@SAJPEAUSLicensingData@1@@Z.c)
+ * Callees:
+ *     ?CheckToBreakOnFailure@?$CBreakOnFailureT@VCEmptyType@@@@SAXJ@Z @ 0x1800C72E8 (-CheckToBreakOnFailure@-$CBreakOnFailureT@VCEmptyType@@@@SAXJ@Z.c)
+ *     ?LogHResultEvent@?$CChkMacroETWLoggerT@VCEmptyType@@@@SAXJ@Z @ 0x1800CB078 (-LogHResultEvent@-$CChkMacroETWLoggerT@VCEmptyType@@@@SAXJ@Z.c)
+ */
+
+__int64 __fastcall CLicensingMappings::IsNetworkError(int a1, int *a2)
+{
+  unsigned int v2; // ebx
+  __int16 v3; // ax
+
+  v2 = 0;
+  v3 = HIWORD(a1) & 0x1FFF;
+  if ( a2 )
+  {
+    *a2 = 0;
+    if ( v3 == 12 || v3 == 25 || v3 == 885 || a1 == -2147024883 || (unsigned int)(a1 + 2147012896) <= 0xBD )
+      *a2 = 1;
+  }
+  else
+  {
+    v2 = -2147024809;
+    CBreakOnFailureT<CEmptyType>::CheckToBreakOnFailure(-2147024809);
+  }
+  CChkMacroETWLoggerT<CEmptyType>::LogHResultEvent(v2);
+  return v2;
+}

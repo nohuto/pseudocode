@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?OnHandleSignaled@CPostBootReminder@@UEAAJPEAXIIPEAPEAXPEAI@Z @ 0x1800F3A90
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CPostBootReminder::OnHandleSignaled(CPostBootReminder *this, void *a2)
+{
+  return 2147500033LL;
+}

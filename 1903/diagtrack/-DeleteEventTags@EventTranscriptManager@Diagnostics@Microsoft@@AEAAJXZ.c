@@ -1,0 +1,123 @@
+/*
+ * XREFs of ?DeleteEventTags@EventTranscriptManager@Diagnostics@Microsoft@@AEAAJXZ @ 0x180213100
+ * Callers:
+ *     ?DoAddEventTags@EventTranscriptManager@Diagnostics@Microsoft@@AEAAJAEBV?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@@Z @ 0x18021364C (-DoAddEventTags@EventTranscriptManager@Diagnostics@Microsoft@@AEAAJAEBV-$vector@U-$pair@KK@std@@.c)
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180003EBC (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     __security_check_cookie @ 0x18000B450 (__security_check_cookie.c)
+ *     wil::details::lambda_call__lambda_23b202be033af3f6a4a434bdd6e9c620___::_lambda_call__lambda_23b202be033af3f6a4a434bdd6e9c620___ @ 0x18001EE04 (wil--details--lambda_call__lambda_23b202be033af3f6a4a434bdd6e9c620___--_lambda_call__lambda_23b2.c)
+ *     _guard_dispatch_icall_nop @ 0x180023B60 (_guard_dispatch_icall_nop.c)
+ *     ?Return_Win32@in1diag3@details@wil@@YAJPEAXIPEBDK@Z @ 0x180039F88 (-Return_Win32@in1diag3@details@wil@@YAJPEAXIPEBDK@Z.c)
+ *     _TlgKeywordOn @ 0x18003C88C (_TlgKeywordOn.c)
+ *     _TlgWrite @ 0x18003C8B4 (_TlgWrite.c)
+ *     ??1AutoCommitTransaction@EventTranscriptManager@Diagnostics@Microsoft@@QEAA@XZ @ 0x180211B60 (--1AutoCommitTransaction@EventTranscriptManager@Diagnostics@Microsoft@@QEAA@XZ.c)
+ *     ?Begin@AutoCommitTransaction@EventTranscriptManager@Diagnostics@Microsoft@@QEAAJXZ @ 0x1802120D8 (-Begin@AutoCommitTransaction@EventTranscriptManager@Diagnostics@Microsoft@@QEAAJXZ.c)
+ *     ?VerifySqlCallHelper@EventTranscriptManager@Diagnostics@Microsoft@@AEBAJHPEAUsqlite3@@@Z @ 0x180221734 (-VerifySqlCallHelper@EventTranscriptManager@Diagnostics@Microsoft@@AEBAJHPEAUsqlite3@@@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall Microsoft::Diagnostics::EventTranscriptManager::DeleteEventTags(struct sqlite3 **this)
+{
+  __int64 result; // rax
+  int v3; // eax
+  unsigned int v4; // edi
+  const char *v5; // r9
+  int v6; // eax
+  const struct _TlgProvider_t *v7; // rcx
+  const GUID *v8; // r8
+  const GUID *v9; // r9
+  unsigned int v10; // ebx
+  int v11; // eax
+  unsigned int v12; // ebx
+  struct sqlite3 **v13; // [rsp+38h] [rbp-60h] BYREF
+  __int16 v14; // [rsp+40h] [rbp-58h]
+  struct sqlite3 **v15; // [rsp+48h] [rbp-50h] BYREF
+  char v16; // [rsp+50h] [rbp-48h]
+  __int64 v17; // [rsp+58h] [rbp-40h]
+  _BYTE pData[32]; // [rsp+60h] [rbp-38h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+0h]
+
+  v17 = -2LL;
+  if ( *((_BYTE *)this + 1716) )
+  {
+    v13 = this;
+    v14 = 0;
+    try
+    {
+      v3 = Microsoft::Diagnostics::EventTranscriptManager::AutoCommitTransaction::Begin((Microsoft::Diagnostics::EventTranscriptManager **)&v13);
+      v4 = v3;
+      if ( v3 >= 0 )
+      {
+        v15 = this;
+        v16 = 1;
+        v6 = (*((__int64 (__fastcall **)(struct sqlite3 *))this[7] + 94))(this[223]);
+        if ( v6 == 13 )
+        {
+          if ( hProvider > 2u && TlgKeywordOn((TraceLoggingHProvider)&hProvider, 0x100000uLL) )
+            TlgWrite(v7, &unk_1802E35E2, v8, v9, 2u, (EVENT_DATA_DESCRIPTOR *)pData);
+          v10 = wil::details::in1diag3::Return_Win32(
+                  retaddr,
+                  2010LL,
+                  (__int64)"onecore\\base\\telemetry\\utc\\service\\analysis\\eventtranscriptmanager.cpp",
+                  (const char *)0x10DA);
+          wil::details::lambda_call__lambda_23b202be033af3f6a4a434bdd6e9c620___::_lambda_call__lambda_23b202be033af3f6a4a434bdd6e9c620___((__int64)&v15);
+          Microsoft::Diagnostics::EventTranscriptManager::AutoCommitTransaction::~AutoCommitTransaction((Microsoft::Diagnostics::EventTranscriptManager::AutoCommitTransaction *)&v13);
+          result = v10;
+        }
+        else
+        {
+          v11 = Microsoft::Diagnostics::EventTranscriptManager::VerifySqlCallHelper(
+                  (Microsoft::Diagnostics::EventTranscriptManager *)this,
+                  v6,
+                  this[215]);
+          v12 = v11;
+          if ( v11 >= 0 )
+          {
+            wil::details::lambda_call__lambda_23b202be033af3f6a4a434bdd6e9c620___::_lambda_call__lambda_23b202be033af3f6a4a434bdd6e9c620___((__int64)&v15);
+            Microsoft::Diagnostics::EventTranscriptManager::AutoCommitTransaction::~AutoCommitTransaction((Microsoft::Diagnostics::EventTranscriptManager::AutoCommitTransaction *)&v13);
+            result = 0LL;
+          }
+          else
+          {
+            wil::details::in1diag3::Return_Hr(
+              retaddr,
+              (void *)0x7DD,
+              (__int64)"onecore\\base\\telemetry\\utc\\service\\analysis\\eventtranscriptmanager.cpp",
+              (const char *)(unsigned int)v11);
+            wil::details::lambda_call__lambda_23b202be033af3f6a4a434bdd6e9c620___::_lambda_call__lambda_23b202be033af3f6a4a434bdd6e9c620___((__int64)&v15);
+            Microsoft::Diagnostics::EventTranscriptManager::AutoCommitTransaction::~AutoCommitTransaction((Microsoft::Diagnostics::EventTranscriptManager::AutoCommitTransaction *)&v13);
+            result = v12;
+          }
+        }
+      }
+      else
+      {
+        wil::details::in1diag3::Return_Hr(
+          retaddr,
+          (void *)0x7CB,
+          (__int64)"onecore\\base\\telemetry\\utc\\service\\analysis\\eventtranscriptmanager.cpp",
+          (const char *)(unsigned int)v3);
+        Microsoft::Diagnostics::EventTranscriptManager::AutoCommitTransaction::~AutoCommitTransaction((Microsoft::Diagnostics::EventTranscriptManager::AutoCommitTransaction *)&v13);
+        result = v4;
+      }
+    }
+    catch ( ... )
+    {
+      return (unsigned int)wil::details::in1diag3::Return_CaughtException(
+                             retaddr,
+                             (void *)0x7DF,
+                             (__int64)"onecore\\base\\telemetry\\utc\\service\\analysis\\eventtranscriptmanager.cpp",
+                             v5);
+    }
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)0x7C8,
+      (__int64)"onecore\\base\\telemetry\\utc\\service\\analysis\\eventtranscriptmanager.cpp",
+      (const char *)0x8000FFFFLL);
+    return 2147549183LL;
+  }
+  return result;
+}

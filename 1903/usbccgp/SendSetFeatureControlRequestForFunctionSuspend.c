@@ -1,0 +1,82 @@
+/*
+ * XREFs of SendSetFeatureControlRequestForFunctionSuspend @ 0x1C0014FA0
+ * Callers:
+ *     LockSendSetFeatureControlRequestForFunctionSuspend @ 0x1C000EBA4 (LockSendSetFeatureControlRequestForFunctionSuspend.c)
+ * Callees:
+ *     WPP_RECORDER_SF_qq @ 0x1C00063F0 (WPP_RECORDER_SF_qq.c)
+ *     WPP_RECORDER_SF_ @ 0x1C00064D0 (WPP_RECORDER_SF_.c)
+ *     UsbcAcquireRemoveLock @ 0x1C0006890 (UsbcAcquireRemoveLock.c)
+ *     SetCompletionRoutine @ 0x1C00069B0 (SetCompletionRoutine.c)
+ *     InitializeFunctionSuspendControlRequest @ 0x1C0014B0C (InitializeFunctionSuspendControlRequest.c)
+ */
+
+int __fastcall SendSetFeatureControlRequestForFunctionSuspend(__int64 a1, _QWORD *a2, __int64 a3, int a4)
+{
+  int v8; // edx
+  char v9; // di
+  _UNKNOWN **v10; // rax
+  __int64 v11; // r15
+  _IRP *v12; // r14
+  unsigned __int16 v13; // r9
+
+  v9 = 0;
+  if ( (int)UsbcAcquireRemoveLock(a1, 1380341586, SendSetFeatureControlRequestForFunctionSuspend) >= 0 )
+  {
+    v11 = a2[48];
+    v12 = *(_IRP **)(v11 + 72);
+    InitializeFunctionSuspendControlRequest(a1, (__int64)a2, a4);
+    SetCompletionRoutine(
+      a2[49],
+      *(_DEVICE_OBJECT **)(a1 + 32),
+      v12,
+      (IO_COMPLETION_ROUTINE *)CompletionForSuspendControlRequest,
+      a2);
+    if ( a4 )
+    {
+      if ( a4 != 1 )
+      {
+        if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+          WPP_RECORDER_SF_qq(
+            a2[49],
+            4u,
+            3u,
+            0x5Du,
+            (__int64)&WPP_29fee48ae8803ea77f324cc21214203f_Traceguids,
+            a2[28],
+            v12);
+        goto LABEL_14;
+      }
+      if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      {
+        v13 = 92;
+        goto LABEL_10;
+      }
+    }
+    else if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      v13 = 91;
+LABEL_10:
+      WPP_RECORDER_SF_qq(a2[49], 4u, 3u, v13, (__int64)&WPP_29fee48ae8803ea77f324cc21214203f_Traceguids, a2[28], v12);
+    }
+    v9 = 1;
+LABEL_14:
+    *(_BYTE *)(v11 + 59) = v9;
+    *(_BYTE *)(v11 + 58) = 1;
+    *(_QWORD *)(v11 + 96) = a3;
+    *(_BYTE *)(*(_QWORD *)(a3 + 184) + 3LL) |= 1u;
+    LODWORD(v10) = IofCallDriver(*(PDEVICE_OBJECT *)(a1 + 40), v12);
+    return (int)v10;
+  }
+  v10 = &WPP_RECORDER_INITIALIZED;
+  if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  {
+    LOBYTE(v8) = 2;
+    LODWORD(v10) = WPP_RECORDER_SF_(
+                     *(_QWORD *)(a1 + 1368),
+                     v8,
+                     8,
+                     90,
+                     (__int64)&WPP_29fee48ae8803ea77f324cc21214203f_Traceguids);
+  }
+  return (int)v10;
+}

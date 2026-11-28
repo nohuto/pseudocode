@@ -1,11 +1,11 @@
 /*
- * XREFs of ?Format@SC_DRIVE_HEADER@@QEAAXPEAPEAEK@Z @ 0x1C00050EC
+ * XREFs of ?Format@SC_DRIVE_HEADER@@QEAAXPEAPEAEK@Z @ 0x1C000513C
  * Callers:
- *     ?WriteHeader@SC_DRIVE@@QEAAJPEAVSC_DRIVE_HEADER@@@Z @ 0x1C0005474 (-WriteHeader@SC_DRIVE@@QEAAJPEAVSC_DRIVE_HEADER@@@Z.c)
+ *     ?WriteHeader@SC_DRIVE@@QEAAJPEAVSC_DRIVE_HEADER@@@Z @ 0x1C00054C4 (-WriteHeader@SC_DRIVE@@QEAAJPEAVSC_DRIVE_HEADER@@@Z.c)
  * Callees:
- *     ?Format@SC_FORMAT@@SAPEAEPEBVSC_FIELD@@KPEAXPEAE@Z @ 0x1C00051E8 (-Format@SC_FORMAT@@SAPEAEPEBVSC_FIELD@@KPEAXPEAE@Z.c)
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
- *     RtlComputeCrc32_0 @ 0x1C000B40D (RtlComputeCrc32_0.c)
+ *     ?Format@SC_FORMAT@@SAPEAEPEBVSC_FIELD@@KPEAXPEAE@Z @ 0x1C0005238 (-Format@SC_FORMAT@@SAPEAEPEBVSC_FIELD@@KPEAXPEAE@Z.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
+ *     RtlComputeCrc32_0 @ 0x1C000B47D (RtlComputeCrc32_0.c)
  */
 
 void __fastcall SC_DRIVE_HEADER::Format(SC_DRIVE_HEADER *this, unsigned __int8 **a2)
@@ -31,15 +31,15 @@ void __fastcall SC_DRIVE_HEADER::Format(SC_DRIVE_HEADER *this, unsigned __int8 *
   v16 = 0;
   v14 = v5;
   v15 = 512;
-  v7 = SC_FORMAT::Format((const struct SC_FIELD *)&unk_1C00123E8, 4u, &v13, v3);
+  v7 = SC_FORMAT::Format((const struct SC_FIELD *)&unk_1C00133F8, 4u, &v13, v3);
   v8 = *(unsigned __int16 *)this;
-  *((_WORD *)this + 18) &= word_1C0012CB8[2 * v8];
-  v9 = SC_FORMAT::Format((const struct SC_FIELD *)qword_1C00122F8[2 * v8], dword_1C00122F0[4 * v8], this, v7);
+  *((_WORD *)this + 18) &= word_1C0013CB8[2 * v8];
+  v9 = SC_FORMAT::Format((const struct SC_FIELD *)qword_1C00132F8[2 * v8], dword_1C00132F0[4 * v8], this, v7);
   *((_WORD *)this + 18) = v2;
   v10 = v9;
   v11 = RtlComputeCrc32_0(0, *a2, 0x200u);
   v12 = *a2;
   v16 = v11;
-  SC_FORMAT::Format((const struct SC_FIELD *)&unk_1C00123E8, 4u, &v13, v12);
+  SC_FORMAT::Format((const struct SC_FIELD *)&unk_1C00133F8, 4u, &v13, v12);
   *a2 = v10;
 }

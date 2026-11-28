@@ -1,0 +1,12 @@
+/*
+ * XREFs of _InputDialMenuStateModel::InputDialMenuStateModel_::_1_::dtor$0 @ 0x1803B8D7C
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall InputDialMenuStateModel::InputDialMenuStateModel_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  std::weak_ptr<Concurrency::details::_Task_impl_base>::~weak_ptr<Concurrency::details::_Task_impl_base>(*(_QWORD *)(a2 + 48));
+}

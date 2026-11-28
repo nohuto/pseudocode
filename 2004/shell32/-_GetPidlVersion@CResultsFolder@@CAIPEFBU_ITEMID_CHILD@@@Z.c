@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?_GetPidlVersion@CResultsFolder@@CAIPEFBU_ITEMID_CHILD@@@Z @ 0x1803C4AF0
+ * Callers:
+ *     ?CompareIDs@CResultsFolder@@UEAAJ_JPEFBU_ITEMIDLIST_RELATIVE@@1@Z @ 0x1803C20B0 (-CompareIDs@CResultsFolder@@UEAAJ_JPEFBU_ITEMIDLIST_RELATIVE@@1@Z.c)
+ * Callees:
+ *     ?ILFindHiddenIDOn@@YAPEFBU_HIDDENITEMID@@PEFBU_ITEMIDLIST_RELATIVE@@W4IDLHID@@H@Z @ 0x18009A3A0 (-ILFindHiddenIDOn@@YAPEFBU_HIDDENITEMID@@PEFBU_ITEMIDLIST_RELATIVE@@W4IDLHID@@H@Z.c)
+ */
+
+__int64 __fastcall CResultsFolder::_GetPidlVersion(const struct _ITEMID_CHILD *a1)
+{
+  unsigned __int16 *v1; // rcx
+  __int64 result; // rax
+
+  v1 = ILFindHiddenIDOn((unsigned __int16 *)a1, -1091633138);
+  result = 0LL;
+  if ( v1 )
+    return v1[1];
+  return result;
+}

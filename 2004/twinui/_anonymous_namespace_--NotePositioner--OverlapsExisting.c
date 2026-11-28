@@ -1,0 +1,29 @@
+/*
+ * XREFs of _anonymous_namespace_::NotePositioner::OverlapsExisting @ 0x1802B5CE4
+ * Callers:
+ *     _anonymous_namespace_::NotePositioner::FinalizeAndCheckPosition @ 0x1802B21F0 (_anonymous_namespace_--NotePositioner--FinalizeAndCheckPosition.c)
+ * Callees:
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800867C8 (-_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     _anonymous_namespace_::ScaleByDefaultMonitorDPIX @ 0x1802B6930 (_anonymous_namespace_--ScaleByDefaultMonitorDPIX.c)
+ */
+
+char __fastcall anonymous_namespace_::NotePositioner::OverlapsExisting(__int64 a1, _DWORD *a2)
+{
+  int v4; // eax
+  _DWORD *i; // rcx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  v4 = anonymous_namespace_::ScaleByDefaultMonitorDPIX(10);
+  if ( v4 < 0 )
+    wil::details::in1diag3::_Log_Hr(
+      retaddr,
+      (void *)0x312,
+      (__int64)"shell\\twinui\\notes\\notesmanager\\lib\\notesmanager.cpp",
+      (const char *)(unsigned int)v4);
+  for ( i = *(_DWORD **)(a1 + 64); i != *(_DWORD **)(a1 + 72); i += 4 )
+  {
+    if ( (int)abs32(*i - *a2) < 10 && (int)abs32(i[1] - a2[1]) < 10 )
+      return 1;
+  }
+  return 0;
+}

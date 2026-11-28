@@ -1,0 +1,17 @@
+/*
+ * XREFs of _Concurrency::details::_PPLTaskHandle_unsigned_char_Concurrency::task_unsigned_char_::_InitialTaskHandle_void__lambda_91a0b82df6779c4125b92fdfa74fdac6__Concurrency::details::_TypeSelectorNoAsync__pplx::details::_UnrealizedChore_::operator()_::_1_::catch$9 @ 0x18004BB35
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_Cancel@_Task_impl_base@details@Concurrency@@QEAA_N_N@Z @ 0x180108A10 (-_Cancel@_Task_impl_base@details@Concurrency@@QEAA_N_N@Z.c)
+ */
+
+void *__fastcall Concurrency::details::_PPLTaskHandle_unsigned_char_Concurrency::task_unsigned_char_::_InitialTaskHandle_void__lambda_91a0b82df6779c4125b92fdfa74fdac6__Concurrency::details::_TypeSelectorNoAsync__pplx::details::_UnrealizedChore_::operator()_::_1_::catch_9(
+        __int64 a1,
+        __int64 a2)
+{
+  Concurrency::details::_Task_impl_base::_Cancel(
+    *(Concurrency::details::_Task_impl_base **)(*(_QWORD *)(a2 + 32) + 24LL),
+    1);
+  return &loc_18004BAF0;
+}

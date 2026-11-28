@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?v_SendPinRearrangeSQM@CTaskbandPin@@MEAAXXZ @ 0x180336D80
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CTaskbandPin::v_SendPinRearrangeSQM(CTaskbandPin *this)
+{
+  SHTraceSQMCount(&New_Taskbar_Pinned_Items_Rearranged, 3150);
+}

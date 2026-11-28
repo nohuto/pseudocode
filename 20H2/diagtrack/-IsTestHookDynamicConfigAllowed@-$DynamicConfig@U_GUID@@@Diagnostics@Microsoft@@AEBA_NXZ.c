@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?IsTestHookDynamicConfigAllowed@?$DynamicConfig@U_GUID@@@Diagnostics@Microsoft@@AEBA_NXZ @ 0x1801A0BA8
+ * Callers:
+ *     ?UpdateRegistryValue@?$DynamicConfig@U_GUID@@@Diagnostics@Microsoft@@AEBA_NXZ @ 0x1801A0F7C (-UpdateRegistryValue@-$DynamicConfig@U_GUID@@@Diagnostics@Microsoft@@AEBA_NXZ.c)
+ * Callees:
+ *     _tlgKeywordOn @ 0x180001010 (_tlgKeywordOn.c)
+ *     ??$Write@$$V@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2@Z @ 0x180003888 (--$Write@$$V@-$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESC.c)
+ *     ?IsProcessPpl@Os@Utils@Diagnostics@Microsoft@@SA_NXZ @ 0x180028068 (-IsProcessPpl@Os@Utils@Diagnostics@Microsoft@@SA_NXZ.c)
+ *     ?ICompare@String@Utils@Diagnostics@Microsoft@@SAJV?$basic_string_view@_WU?$char_traits@_W@std@@@std@@0@Z @ 0x1800EB500 (-ICompare@String@Utils@Diagnostics@Microsoft@@SAJV-$basic_string_view@_WU-$char_traits@_W@std@@@.c)
+ */
+
+char __fastcall Microsoft::Diagnostics::DynamicConfig<_GUID>::IsTestHookDynamicConfigAllowed(__int64 a1)
+{
+  _QWORD *v1; // rcx
+  __int64 v2; // rax
+  __int64 v4[2]; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v5[3]; // [rsp+30h] [rbp-18h] BYREF
+
+  v1 = (_QWORD *)(a1 + 112);
+  *(_OWORD *)v5 = *(_OWORD *)&off_1802D37F8;
+  v2 = v1[2];
+  if ( v1[3] >= 8uLL )
+    v1 = (_QWORD *)*v1;
+  v4[0] = (__int64)v1;
+  v4[1] = v2;
+  if ( (unsigned int)Microsoft::Diagnostics::Utils::String::ICompare(v4, v5)
+    || !Microsoft::Diagnostics::Utils::Os::IsProcessPpl() )
+  {
+    return 1;
+  }
+  if ( *(_DWORD *)&CallbackContext > 3u && tlgKeywordOn((__int64)&CallbackContext, 0x20000LL) )
+    _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<>(
+      (int)&CallbackContext,
+      (int)&unk_180326834);
+  return 0;
+}

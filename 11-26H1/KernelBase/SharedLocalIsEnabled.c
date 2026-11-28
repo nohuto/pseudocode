@@ -1,0 +1,45 @@
+/*
+ * XREFs of SharedLocalIsEnabled @ 0x180072860
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?LogApiSetError@Logging@@SAJPEBGJ@Z @ 0x180072B74 (-LogApiSetError@Logging@@SAJPEBGJ@Z.c)
+ *     ?SharedLocalIsEnabled@Policy@@SAJPEAH@Z @ 0x1800741B8 (-SharedLocalIsEnabled@Policy@@SAJPEAH@Z.c)
+ */
+
+__int64 __fastcall SharedLocalIsEnabled(_DWORD *a1)
+{
+  unsigned int v1; // esi
+  int IsEnabled; // eax
+  ULONG v4; // ebx
+  unsigned int v5; // edx
+  int v7; // [rsp+30h] [rbp+8h] BYREF
+
+  v1 = 0;
+  v7 = 0;
+  if ( !a1 )
+  {
+    v4 = 87;
+    goto LABEL_5;
+  }
+  IsEnabled = Policy::SharedLocalIsEnabled(&v7);
+  v4 = IsEnabled;
+  if ( IsEnabled )
+  {
+    if ( IsEnabled <= 0 )
+    {
+      v5 = IsEnabled;
+      goto LABEL_6;
+    }
+LABEL_5:
+    v5 = (unsigned __int16)v4 | 0x80070000;
+LABEL_6:
+    Logging::LogApiSetError((char *)L"SharedLocalIsEnabled", v5);
+    goto LABEL_7;
+  }
+  v1 = 1;
+  *a1 = v7;
+LABEL_7:
+  RtlSetLastWin32Error(v4);
+  return v1;
+}

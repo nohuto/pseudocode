@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?_IsValid@?$CItemIDFactory@UITEM_ID@@$0BJIHADBE@@@CAPEFBUCHILDITEMID@1@PEFBU_ITEMIDLIST_RELATIVE@@@Z @ 0x180484A58
+ * Callers:
+ *     ?GetDisplayNameOf@CHomeGroupUserFolder@@UEAAJPEFBU_ITEMID_CHILD@@KPEAU_STRRET@@@Z @ 0x180483070 (-GetDisplayNameOf@CHomeGroupUserFolder@@UEAAJPEFBU_ITEMID_CHILD@@KPEAU_STRRET@@@Z.c)
+ *     ?GetPropertyStorage@?$CItemIDFactory@UITEM_ID@@$0BJIHADBE@@@SAPEFBUtagSERIALIZEDPROPSTORAGE@@PEFBU_ITEMIDLIST_RELATIVE@@PEAK@Z @ 0x180483178 (-GetPropertyStorage@-$CItemIDFactory@UITEM_ID@@$0BJIHADBE@@@SAPEFBUtagSERIALIZEDPROPSTORAGE@@PEF.c)
+ * Callees:
+ *     <none>
+ */
+
+unsigned __int16 *__fastcall CItemIDFactory<ITEM_ID,428278548>::_IsValid(unsigned __int16 *a1)
+{
+  if ( a1 && *a1 >= 0x12u && *(_DWORD *)(a1 + 3) == 428278548 && *a1 >= (unsigned __int64)a1[5] + 18 )
+    return a1;
+  else
+    return 0LL;
+}

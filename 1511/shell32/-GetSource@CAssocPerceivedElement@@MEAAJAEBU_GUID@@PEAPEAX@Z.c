@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?GetSource@CAssocPerceivedElement@@MEAAJAEBU_GUID@@PEAPEAX@Z @ 0x18024E9F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CAssocPerceivedElement::GetSource(CAssocElement *this, const struct _GUID *a2, void **a3)
+{
+  *a3 = 0LL;
+  if ( *((_BYTE *)this + 184) )
+    return 2147500037LL;
+  else
+    return CAssocElement::GetSource(this, a2, a3);
+}

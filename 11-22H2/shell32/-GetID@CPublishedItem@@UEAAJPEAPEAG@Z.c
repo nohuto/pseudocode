@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?GetID@CPublishedItem@@UEAAJPEAPEAG@Z @ 0x1805AA320
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CPublishedItem::GetID(CPublishedItem *this, unsigned __int16 **a2)
+{
+  return INamedPropertyStore_GetString(*((_QWORD *)this + 5), L"id", a2);
+}

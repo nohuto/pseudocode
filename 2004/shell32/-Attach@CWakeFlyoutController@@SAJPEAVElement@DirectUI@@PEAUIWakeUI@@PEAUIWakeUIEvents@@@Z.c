@@ -1,0 +1,43 @@
+/*
+ * XREFs of ?Attach@CWakeFlyoutController@@SAJPEAVElement@DirectUI@@PEAUIWakeUI@@PEAUIWakeUIEvents@@@Z @ 0x1804825AC
+ * Callers:
+ *     ?_CreateAndSetFlyoutContent@CWakeUI@@AEAAJXZ @ 0x180482EFC (-_CreateAndSetFlyoutContent@CWakeUI@@AEAAJXZ.c)
+ * Callees:
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x180111AE0 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x18012BF50 (_guard_dispatch_icall_nop.c)
+ *     ??_GCWakeFlyoutController@@IEAAPEAXI@Z @ 0x18048243C (--_GCWakeFlyoutController@@IEAAPEAXI@Z.c)
+ */
+
+__int64 __fastcall CWakeFlyoutController::Attach(
+        struct DirectUI::Element *a1,
+        struct IWakeUI *a2,
+        struct IWakeUIEvents *a3)
+{
+  struct DirectUI::IElementListener *v6; // rbx
+  int v7; // edi
+
+  v6 = (struct DirectUI::IElementListener *)operator new(0x20uLL, (const struct std::nothrow_t *)&std::nothrow);
+  if ( v6 )
+  {
+    *(_QWORD *)v6 = &CWakeFlyoutController::`vftable';
+    *((_QWORD *)v6 + 1) = a2;
+    if ( a2 )
+      (*(void (__fastcall **)(struct IWakeUI *))(*(_QWORD *)a2 + 8LL))(a2);
+    *((_QWORD *)v6 + 2) = a3;
+  }
+  else
+  {
+    v6 = 0LL;
+  }
+  if ( v6 )
+  {
+    v7 = DirectUI::Element::AddListener(a1, v6);
+    if ( v7 < 0 )
+      CWakeFlyoutController::`scalar deleting destructor'(v6);
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return (unsigned int)v7;
+}

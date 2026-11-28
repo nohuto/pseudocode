@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?QueryInterface@CPersonalProgramsMenuCallback@@WFI@EAAJAEBU_GUID@@PEAPEAX@Z @ 0x180182670
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CPersonalProgramsMenuCallback::QueryInterface(__int64 a1, const struct _GUID *a2, void **a3)
+{
+  return CPersonalProgramsMenuCallback::QueryInterface((CPersonalProgramsMenuCallback *)(a1 - 88), a2, a3);
+}

@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?s_PageCallback@CLicensePage@@CAIPEAUHWND__@@IPEAU_PROPSHEETPAGEW@@@Z @ 0x1802A4F20
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Release@CLicensePage@@UEAAKXZ @ 0x1802A30A0 (-Release@CLicensePage@@UEAAKXZ.c)
+ */
+
+__int64 __fastcall CLicensePage::s_PageCallback(HWND a1, int a2, struct _PROPSHEETPAGEW *a3)
+{
+  LPARAM lParam; // rax
+  unsigned int v4; // ebx
+  int v5; // edx
+
+  lParam = a3->lParam;
+  v4 = 0;
+  if ( lParam )
+  {
+    if ( a2 )
+    {
+      v5 = a2 - 1;
+      if ( v5 )
+        return v5 == 1;
+      else
+        CLicensePage::Release((CLicensePage *)a3->lParam);
+    }
+    else
+    {
+      _InterlockedIncrement((volatile signed __int32 *)(lParam + 8));
+    }
+  }
+  return v4;
+}

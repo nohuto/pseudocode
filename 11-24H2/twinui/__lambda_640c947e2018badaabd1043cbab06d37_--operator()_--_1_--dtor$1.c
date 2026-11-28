@@ -1,0 +1,12 @@
+/*
+ * XREFs of __lambda_640c947e2018badaabd1043cbab06d37_::operator()_::_1_::dtor$1 @ 0x1803BB223
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall _lambda_640c947e2018badaabd1043cbab06d37_::operator()_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock((RTL_SRWLOCK **)(a2 + 88));
+}

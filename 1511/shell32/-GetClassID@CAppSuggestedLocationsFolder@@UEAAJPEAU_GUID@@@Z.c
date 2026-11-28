@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?GetClassID@CAppSuggestedLocationsFolder@@UEAAJPEAU_GUID@@@Z @ 0x180178D40
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CAppSuggestedLocationsFolder::GetClassID(CAppSuggestedLocationsFolder *this, struct _GUID *a2)
+{
+  __int64 result; // rax
+
+  result = 0LL;
+  *a2 = CLSID_AppSuggestedLocationsFolder;
+  return result;
+}

@@ -1,0 +1,66 @@
+/*
+ * XREFs of ?GetImageAt@CWallpaperRenderer@@QEAAJHPEAGI@Z @ 0x1806043DC
+ * Callers:
+ *     ?_WriteImages@CDesktopWallpaper@@AEAAJPEAUIStream@@@Z @ 0x180613108 (-_WriteImages@CDesktopWallpaper@@AEAAJPEAUIStream@@@Z.c)
+ * Callees:
+ *     ?WatchCurrentThread@DesktopWallpaperTelemetry@@SA?AVActivityThreadWatcher@wil@@PEBD@Z @ 0x18007B8E0 (-WatchCurrentThread@DesktopWallpaperTelemetry@@SA-AVActivityThreadWatcher@wil@@PEBD@Z.c)
+ *     ?StopWatching@ThreadFailureCallbackHolder@details@wil@@QEAAXXZ @ 0x18007C014 (-StopWatching@ThreadFailureCallbackHolder@details@wil@@QEAAXXZ.c)
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800D1E70 (-_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     DPA_GetPtr @ 0x1800D377C (DPA_GetPtr.c)
+ *     ?ClearMessage@StoredCallContextInfo@details@wil@@QEAAXXZ @ 0x1800D4130 (-ClearMessage@StoredCallContextInfo@details@wil@@QEAAXXZ.c)
+ *     __security_check_cookie @ 0x1800EF190 (__security_check_cookie.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x180169100 (_guard_xfg_dispatch_icall_nop.c)
+ *     ?GetPath@CTranscodedImage@@UEBAJPEAGI@Z @ 0x1801D9E50 (-GetPath@CTranscodedImage@@UEBAJPEAGI@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CWallpaperRenderer::GetImageAt(CWallpaperRenderer *this, int a2, char *a3)
+{
+  __int64 v4; // rbx
+  HDPA *v6; // rcx
+  const WCHAR *Ptr; // rax
+  int Path; // eax
+  unsigned int v9; // ebx
+  wil::details::in1diag3 *v10; // rcx
+  __int64 v11; // rdx
+  _BYTE v13[32]; // [rsp+20h] [rbp-78h] BYREF
+  _BYTE v14[24]; // [rsp+40h] [rbp-58h] BYREF
+  int v15; // [rsp+58h] [rbp-40h]
+  wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+0h]
+
+  v4 = a2;
+  DesktopWallpaperTelemetry::WatchCurrentThread((__int64)v13, (__int64)"CWallpaperRenderer::GetImageAt");
+  v6 = (HDPA *)*((_QWORD *)this + 2);
+  if ( v6 && (int)v4 > 0 )
+  {
+    Ptr = (const WCHAR *)DPA_GetPtr(*v6, v4 - 1);
+    Path = CTranscodedImage::GetPath(Ptr, a3, 0x104u);
+    v9 = Path;
+    v10 = retaddr;
+    if ( Path >= 0 )
+      goto LABEL_8;
+    v11 = 5587LL;
+  }
+  else
+  {
+    Path = (*(__int64 (__fastcall **)(_QWORD, char *, __int64))(**((_QWORD **)this + 1) + 48LL))(
+             *((_QWORD *)this + 1),
+             a3,
+             260LL);
+    v9 = Path;
+    v10 = retaddr;
+    if ( Path >= 0 )
+      goto LABEL_8;
+    v11 = 5591LL;
+  }
+  wil::details::in1diag3::_Log_Hr(
+    v10,
+    (void *)v11,
+    (int)"shell\\shell32\\unicpp\\wallpaperrenderer.cpp",
+    (const char *)(unsigned int)Path);
+LABEL_8:
+  if ( v15 )
+    wil::details::ThreadFailureCallbackHolder::StopWatching((wil::details::ThreadFailureCallbackHolder *)v14);
+  wil::details::StoredCallContextInfo::ClearMessage((wil::details::StoredCallContextInfo *)v13);
+  return v9;
+}

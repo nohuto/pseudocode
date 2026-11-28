@@ -1,0 +1,12 @@
+/*
+ * XREFs of sub_1804C565B @ 0x1804C565B
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall sub_1804C565B(__int64 a1, __int64 a2)
+{
+  return sub_1801EB1EC((__int64 *)(*(_QWORD *)(a2 + 40) + 40LL));
+}

@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?SetEnterKey@CCHSWubiIMEData@@QEAAJW4CHSWubiIME_EnterKey@@@Z @ 0x180104854
+ * Callers:
+ *     ?RestoreDefault@CCHSWubiIMEData@@UEAAJXZ @ 0x180103C00 (-RestoreDefault@CCHSWubiIMEData@@UEAAJXZ.c)
+ *     ?SetSelectedIndex@CCHSWubiIME_EnterKey@DataModel@SystemSettings@@MEAAJ_K@Z @ 0x18015BEE0 (-SetSelectedIndex@CCHSWubiIME_EnterKey@DataModel@SystemSettings@@MEAAJ_K@Z.c)
+ * Callees:
+ *     ?_SetDWORDValueInSubKey@@YAJPEBG0K@Z @ 0x18010B0F0 (-_SetDWORDValueInSubKey@@YAJPEBG0K@Z.c)
+ */
+
+int __fastcall CCHSWubiIMEData::SetEnterKey(__int64 a1, unsigned int a2)
+{
+  int result; // eax
+
+  result = 0;
+  if ( a2 != *(_DWORD *)(a1 + 88) )
+  {
+    if ( a2 <= 1 )
+    {
+      result = _SetDWORDValueInSubKey(L"Software\\Microsoft\\InputMethod\\Settings\\CHS", L"WubiEnterKeyAction", a2);
+      if ( result >= 0 )
+        *(_DWORD *)(a1 + 88) = a2;
+    }
+    else
+    {
+      return -2147418113;
+    }
+  }
+  return result;
+}

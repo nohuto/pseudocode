@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?Create@CConflictResolutionDlg@@SAJPEAPEAVElement@DirectUI@@PEAUHINSTANCE__@@@Z @ 0x1803F9F98
+ * Callers:
+ *     ?ShowDialog@CConflictResolutionDlg@@SAJPEBUCONFIRM_CONFLICT_PARAMS@@PEAUISyncMgrConflictItems@@PEAUCONFIRM_CONFLICT_RESULT@@PEAPEAUISyncMgrConflictResolutionItems@@@Z @ 0x1803FAF10 (-ShowDialog@CConflictResolutionDlg@@SAJPEBUCONFIRM_CONFLICT_PARAMS@@PEAUISyncMgrConflictItems@@P.c)
+ * Callees:
+ *     ?HAllocAndZero@DirectUI@@YAPEAX_K@Z @ 0x180059270 (-HAllocAndZero@DirectUI@@YAPEAX_K@Z.c)
+ */
+
+__int64 __fastcall CConflictResolutionDlg::Create(struct DirectUI::Element **a1, HINSTANCE a2)
+{
+  unsigned int v3; // edi
+  DirectUI::HWNDElement *v4; // rax
+  struct DirectUI::Element *v5; // rbx
+
+  *a1 = 0LL;
+  v3 = -2147024882;
+  v4 = (DirectUI::HWNDElement *)DirectUI::HAllocAndZero((DirectUI *)0x198);
+  v5 = v4;
+  if ( v4 )
+  {
+    DirectUI::HWNDElement::HWNDElement(v4);
+    *a1 = v5;
+    *(_QWORD *)v5 = &CConflictResolutionDlg::`vftable';
+    *((_QWORD *)v5 + 47) = 0LL;
+    *((_QWORD *)v5 + 50) = 0LL;
+    return 0;
+  }
+  return v3;
+}

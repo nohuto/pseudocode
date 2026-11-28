@@ -1,0 +1,88 @@
+/*
+ * XREFs of InetCreatePortPool @ 0x1C00F1D60
+ * Callers:
+ *     TcpCreateCompartment @ 0x1C00FCEC0 (TcpCreateCompartment.c)
+ *     UdpCreateCompartment @ 0x1C011AF40 (UdpCreateCompartment.c)
+ * Callees:
+ *     InetPortPoolInitializeInformationObjects @ 0x1C00F27EC (InetPortPoolInitializeInformationObjects.c)
+ */
+
+char *__fastcall InetCreatePortPool(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4,
+        __int64 a5,
+        int a6,
+        PEPROCESS a7,
+        int a8,
+        __int64 a9,
+        __int64 a10,
+        int a11,
+        __int64 a12,
+        int a13,
+        int a14,
+        __int64 a15)
+{
+  char *PoolWithTag; // rdi
+  PKSPIN_LOCK *v20; // r14
+  unsigned int v21; // esi
+  KSPIN_LOCK *v22; // rax
+  PKSPIN_LOCK v23; // rbx
+  PVOID *v25; // rbx
+
+  PoolWithTag = (char *)ExAllocatePoolWithTag((POOL_TYPE)512, 0x28E8uLL, 0x50506E49u);
+  if ( PoolWithTag )
+  {
+    *((_DWORD *)PoolWithTag + 50) = a14;
+    *((_QWORD *)PoolWithTag + 24) = 0LL;
+    if ( ExInitializeResourceLite((PERESOURCE)PoolWithTag) >= 0 )
+    {
+      *((_QWORD *)PoolWithTag + 16) = a4;
+      *((_QWORD *)PoolWithTag + 17) = 0LL;
+      *((_DWORD *)PoolWithTag + 52) = 0x10000;
+      *((_QWORD *)PoolWithTag + 14) = a2;
+      *((_QWORD *)PoolWithTag + 15) = a3;
+      *((_DWORD *)PoolWithTag + 51) = 0;
+      *((_QWORD *)PoolWithTag + 27) = PoolWithTag + 2272;
+      *((_DWORD *)PoolWithTag + 26) = *(_DWORD *)(a1 + 16);
+      RtlClearAllBits((PRTL_BITMAP)PoolWithTag + 13);
+      RtlSetBit((PRTL_BITMAP)PoolWithTag + 13, 0);
+      *((_QWORD *)PoolWithTag + 18) = 1073742016LL;
+      v20 = (PKSPIN_LOCK *)(PoolWithTag + 224);
+      v21 = 0;
+      while ( 1 )
+      {
+        v22 = (KSPIN_LOCK *)ExAllocatePoolWithTag((POOL_TYPE)512, 0x20uLL, 0x41506E49u);
+        *v20 = v22;
+        if ( !v22 )
+          break;
+        *(_OWORD *)v22 = 0LL;
+        *((_OWORD *)v22 + 1) = 0LL;
+        v23 = *v20;
+        KeInitializeSpinLock(*v20);
+        ++v21;
+        *((_DWORD *)v23 + 2) = 0;
+        ++v20;
+        if ( v21 >= 0x100 )
+        {
+          InetPortPoolInitializeInformationObjects((PERESOURCE)PoolWithTag, a7, a8, a9, a10, a11, a12, a13, a15);
+          return PoolWithTag;
+        }
+      }
+      if ( v21 )
+      {
+        v25 = (PVOID *)&PoolWithTag[8 * v21 + 224];
+        do
+        {
+          ExFreePoolWithTag(*--v25, 0);
+          --v21;
+        }
+        while ( v21 );
+      }
+      ExDeleteResourceLite((PERESOURCE)PoolWithTag);
+    }
+    ExFreePoolWithTag(PoolWithTag, 0);
+  }
+  return 0LL;
+}

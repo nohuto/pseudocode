@@ -1,0 +1,43 @@
+/*
+ * XREFs of ??$_Make_heap_unchecked@PEAV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@U?$less@X@2@@std@@YAXPEAV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@0@0U?$less@X@0@@Z @ 0x18015D764
+ * Callers:
+ *     ??$_Sort_unchecked@PEAV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@U?$less@X@2@@std@@YAXPEAV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@0@0_JU?$less@X@0@@Z @ 0x180126794 (--$_Sort_unchecked@PEAV-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@U-$less@X.c)
+ * Callees:
+ *     ??1EscalationProperties@ScenarioDef@Diagnostics@Microsoft@@QEAA@XZ @ 0x180078010 (--1EscalationProperties@ScenarioDef@Diagnostics@Microsoft@@QEAA@XZ.c)
+ *     __security_check_cookie @ 0x18019A1C0 (__security_check_cookie.c)
+ *     ??$_Pop_heap_hole_by_index@PEAV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V12@U?$less@X@2@@std@@YAXPEAV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@0@_J1$$QEAV10@U?$less@X@0@@Z @ 0x18025977C (--$_Pop_heap_hole_by_index@PEAV-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@V.c)
+ */
+
+void __fastcall std::_Make_heap_unchecked<std::wstring *,std::less<void>>(__int64 a1, __int64 a2, char a3)
+{
+  __int64 v4; // rsi
+  __int64 v6; // rdi
+  __int128 *v7; // r14
+  __int128 v8; // xmm0
+  __int128 v9; // xmm1
+  int v10; // [rsp+20h] [rbp-68h]
+  _OWORD v11[2]; // [rsp+30h] [rbp-58h] BYREF
+
+  v4 = (a2 - a1) >> 5;
+  v6 = (a2 - a1) >> 6;
+  if ( v6 > 0 )
+  {
+    v7 = (__int128 *)(a1 + 32 * v6 - 32);
+    do
+    {
+      v8 = *v7;
+      --v6;
+      v9 = v7[1];
+      *((_QWORD *)v7 + 2) = 0LL;
+      *((_QWORD *)v7 + 3) = 7LL;
+      *(_WORD *)v7 = 0;
+      v11[0] = v8;
+      LOBYTE(v10) = a3;
+      v11[1] = v9;
+      std::_Pop_heap_hole_by_index<std::wstring *,std::wstring,std::less<void>>(a1, v6, v4, v11, v10);
+      Microsoft::Diagnostics::ScenarioDef::EscalationProperties::~EscalationProperties((Microsoft::Diagnostics::ScenarioDef::EscalationProperties *)v11);
+      v7 -= 2;
+    }
+    while ( v6 > 0 );
+  }
+}

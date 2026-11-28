@@ -1,0 +1,75 @@
+/*
+ * XREFs of ?_InvokeItem@CCommandFolder@@AEAAJPEAUIDataObject@@@Z @ 0x1803D0A64
+ * Callers:
+ *     ?CallBack@CCommandFolder@@UEAAJPEAUIShellFolder@@PEAUHWND__@@PEAUIDataObject@@I_K_J@Z @ 0x1803CF200 (-CallBack@CCommandFolder@@UEAAJPEAUIShellFolder@@PEAUHWND__@@PEAUIDataObject@@I_K_J@Z.c)
+ * Callees:
+ *     ?ReleaseStgMediumHGLOBAL@@YAXPEBXPEAUtagSTGMEDIUM@@@Z @ 0x180009908 (-ReleaseStgMediumHGLOBAL@@YAXPEBXPEAUtagSTGMEDIUM@@@Z.c)
+ *     ?SHGetItemArrayFromDataObj@@YAJPEAUIDataObject@@PEAUtagSTGMEDIUM@@PEAPEAU_IDA@@@Z @ 0x18000996C (-SHGetItemArrayFromDataObj@@YAJPEAUIDataObject@@PEAUtagSTGMEDIUM@@PEAPEAU_IDA@@@Z.c)
+ *     ??$SafeRelease@UIShellItemArray@@@@YAXPEAPEAUIShellItemArray@@@Z @ 0x18004ACC4 (--$SafeRelease@UIShellItemArray@@@@YAXPEAPEAUIShellItemArray@@@Z.c)
+ *     ?SHILCloneFirst@@YAJPEFBU_ITEMIDLIST_RELATIVE@@PEAPEAU_ITEMID_CHILD@@@Z @ 0x18009D8CC (-SHILCloneFirst@@YAJPEFBU_ITEMIDLIST_RELATIVE@@PEAPEAU_ITEMID_CHILD@@@Z.c)
+ *     ?_GetCommandFromItemID@CCommandFolder@@AEAAJPEFBU_ITEMID_CHILD@@AEBU_GUID@@PEAPEAX@Z @ 0x180100690 (-_GetCommandFromItemID@CCommandFolder@@AEAAJPEFBU_ITEMID_CHILD@@AEBU_GUID@@PEAPEAX@Z.c)
+ *     GetSelectionFromSite @ 0x18010D0B4 (GetSelectionFromSite.c)
+ *     __security_check_cookie @ 0x1801117C0 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x18012BF50 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CCommandFolder::_InvokeItem(IUnknown **this, struct IDataObject *a2)
+{
+  struct _ITEMID_CHILD *v2; // rdi
+  int CommandFromItemID; // ebx
+  const void *v5; // rcx
+  int v6; // eax
+  IUnknown *v7; // rcx
+  IUnknown *punk; // [rsp+20h] [rbp-30h] BYREF
+  struct _ITEMID_CHILD *v10; // [rsp+28h] [rbp-28h] BYREF
+  struct tagSTGMEDIUM v11; // [rsp+30h] [rbp-20h] BYREF
+
+  v2 = 0LL;
+  v10 = 0LL;
+  CommandFromItemID = -2147024809;
+  if ( a2 )
+  {
+    CommandFromItemID = SHGetItemArrayFromDataObj(a2, &v11, (struct _IDA **)&punk);
+    if ( CommandFromItemID >= 0 )
+    {
+      if ( LODWORD(punk->lpVtbl) == 1 )
+      {
+        v6 = SHILCloneFirst((const struct _ITEMIDLIST_RELATIVE *)((char *)punk + LODWORD(punk[1].lpVtbl)), &v10);
+        v2 = v10;
+        CommandFromItemID = v6;
+      }
+      else
+      {
+        CommandFromItemID = -2147024809;
+      }
+      ReleaseStgMediumHGLOBAL(v5, &v11);
+    }
+  }
+  if ( CommandFromItemID >= 0 )
+  {
+    CommandFromItemID = CCommandFolder::_GetCommandFromItemID(
+                          this,
+                          v2,
+                          &GUID_a08ce4d0_fa25_44ab_b57c_c7b1c323e0b9,
+                          (void **)&punk);
+    if ( CommandFromItemID >= 0 )
+    {
+      v7 = this[4];
+      v10 = 0LL;
+      CommandFromItemID = GetSelectionFromSite(v7, &v10);
+      if ( (int)(CommandFromItemID + 0x80000000) < 0 || CommandFromItemID == -2147023728 )
+      {
+        IUnknown_SetSite(punk, this[4]);
+        CommandFromItemID = ((__int64 (__fastcall *)(IUnknown *, struct _ITEMID_CHILD *, _QWORD))punk->lpVtbl[2].Release)(
+                              punk,
+                              v10,
+                              0LL);
+        IUnknown_SetSite(punk, 0LL);
+      }
+      SafeRelease<IShellItemArray>((__int64 *)&v10);
+      ((void (__fastcall *)(IUnknown *))punk->lpVtbl->Release)(punk);
+    }
+    CoTaskMemFree(v2);
+  }
+  return (unsigned int)CommandFromItemID;
+}

@@ -1,0 +1,70 @@
+/*
+ * XREFs of Fl48pSendArpPacket @ 0x1C004D1D0
+ * Callers:
+ *     Fl48SendNeighborSolicitation @ 0x1C004D1A0 (Fl48SendNeighborSolicitation.c)
+ *     Fl48SendNeighborAdvertisement @ 0x1C0195540 (Fl48SendNeighborAdvertisement.c)
+ * Callees:
+ *     FlpSendPacketsHelper @ 0x1C004D390 (FlpSendPacketsHelper.c)
+ *     Fl48pAllocateArpPacket @ 0x1C004D9C4 (Fl48pAllocateArpPacket.c)
+ *     memmove @ 0x1C00C1300 (memmove.c)
+ *     memset @ 0x1C00C1640 (memset.c)
+ */
+
+__int64 __fastcall Fl48pSendArpPacket(__int64 a1, _DWORD *a2, _DWORD *a3, const DL_EUI48 *a4, __int16 a5)
+{
+  __int64 v5; // rbp
+  int v10; // r14d
+  unsigned int v11; // edi
+  __int64 result; // rax
+  __int64 v13; // r8
+  __int64 v14; // rbx
+  __int16 v15; // ax
+  char *v16; // rbx
+  char *v17; // rbx
+  void *v18; // rcx
+  const DL_EUI48 *v19; // rax
+  _QWORD v20[4]; // [rsp+20h] [rbp-48h] BYREF
+  __int64 v21; // [rsp+70h] [rbp+8h] BYREF
+
+  v5 = *(_QWORD *)(a1 + 40);
+  v10 = *(unsigned __int8 *)(v5 + 986);
+  v11 = *(unsigned __int8 *)(v5 + 984);
+  memset(v20, 0, sizeof(v20));
+  result = Fl48pAllocateArpPacket(&v21, v11 + 2 * (v10 + 8), v11);
+  v14 = result;
+  if ( result )
+  {
+    if ( *(_DWORD *)(v5 + 216) )
+    {
+      return NetioDereferenceNetBufferList(v21, 0LL, v13);
+    }
+    else
+    {
+      v15 = 256;
+      if ( (_WORD)v11 != 14 )
+        v15 = 1536;
+      *(_WORD *)v14 = v15;
+      *(_BYTE *)(v14 + 4) = v10;
+      *(_WORD *)(v14 + 2) = 8;
+      *(_WORD *)(v14 + 6) = __ROR2__(a5, 8);
+      *(_BYTE *)(v14 + 5) = 4;
+      v16 = (char *)(v14 + 8);
+      memmove(v16, (const void *)(v5 + 1264), (unsigned __int16)v10);
+      v17 = &v16[(unsigned __int16)v10];
+      *(_DWORD *)v17 = *a2;
+      v18 = v17 + 4;
+      if ( a4 )
+        memmove(v18, a4, (unsigned __int16)v10);
+      else
+        memset(v18, 0, (unsigned __int16)v10);
+      *(_DWORD *)&v17[(unsigned __int16)v10 + 4] = *a3;
+      v20[1] = v21;
+      v19 = &eui48_broadcast;
+      if ( a4 )
+        v19 = a4;
+      v20[2] = v19;
+      return FlpSendPacketsHelper(a1, 0LL, 2054LL, v20);
+    }
+  }
+  return result;
+}

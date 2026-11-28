@@ -1,0 +1,17 @@
+/*
+ * XREFs of ?GetState@CCopyMoveToItem@@UEAAJPEAUIShellItemArray@@HPEAK@Z @ 0x1800DBC90
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CCopyMoveToItem::GetState(
+        CCopyMoveToItem *this,
+        struct IShellItemArray *a2,
+        __int64 a3,
+        unsigned int *a4)
+{
+  *a4 = 0;
+  return 0LL;
+}

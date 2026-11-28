@@ -1,0 +1,39 @@
+/*
+ * XREFs of DragViewEventSource::_CallHandler__lambda_d0e8b672685936aa3397352930adad0b___ @ 0x1801F8764
+ * Callers:
+ *     _lambda_01dd83c14a1e8a5e161fa235326baf2e_::operator() @ 0x1801F8C7C (_lambda_01dd83c14a1e8a5e161fa235326baf2e_--operator().c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIViewEventDispatcher@ViewManagerInterop@Shell@Internal@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180014640 (-InternalRelease@-$ComPtr@UIViewEventDispatcher@ViewManagerInterop@Shell@Internal@Windows@@@WRL@.c)
+ *     ?InternalAddRef@?$ComPtr@UIInspectable@@@WRL@Microsoft@@IEBAXXZ @ 0x1800746E4 (-InternalAddRef@-$ComPtr@UIInspectable@@@WRL@Microsoft@@IEBAXXZ.c)
+ *     ?InternalUnlock@SyncLockExclusive@Details@Wrappers@WRL@Microsoft@@AEAAXXZ @ 0x18007679C (-InternalUnlock@SyncLockExclusive@Details@Wrappers@WRL@Microsoft@@AEAAXXZ.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x1800BAF90 (_guard_xfg_dispatch_icall_nop.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall DragViewEventSource::_CallHandler__lambda_d0e8b672685936aa3397352930adad0b___(
+        RTL_SRWLOCK *a1,
+        __int64 a2)
+{
+  RTL_SRWLOCK *v4; // rbx
+  __int64 v5; // rbx
+  unsigned int v6; // edi
+  PVOID Ptr; // [rsp+40h] [rbp+8h] BYREF
+  RTL_SRWLOCK *v9; // [rsp+50h] [rbp+18h] BYREF
+
+  v4 = a1 + 11;
+  AcquireSRWLockExclusive(a1 + 11);
+  v9 = v4;
+  Ptr = a1[7].Ptr;
+  v5 = (__int64)Ptr;
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&Ptr);
+  v6 = -2147023728;
+  if ( v5 )
+    v6 = (*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, _QWORD))(*(_QWORD *)v5 + 72LL))(
+           v5,
+           *(_QWORD *)a2,
+           **(_QWORD **)(a2 + 8),
+           **(unsigned __int8 **)(a2 + 16));
+  Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease((__int64 *)&Ptr);
+  Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v9);
+  return v6;
+}

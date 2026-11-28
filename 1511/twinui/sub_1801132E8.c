@@ -1,0 +1,57 @@
+/*
+ * XREFs of sub_1801132E8 @ 0x1801132E8
+ * Callers:
+ *     sub_180005ED0 @ 0x180005ED0 (sub_180005ED0.c)
+ *     sub_180007580 @ 0x180007580 (sub_180007580.c)
+ *     sub_1800075D0 @ 0x1800075D0 (sub_1800075D0.c)
+ *     sub_18001D3B0 @ 0x18001D3B0 (sub_18001D3B0.c)
+ *     sub_18001E120 @ 0x18001E120 (sub_18001E120.c)
+ *     sub_18001FA90 @ 0x18001FA90 (sub_18001FA90.c)
+ *     sub_180028460 @ 0x180028460 (sub_180028460.c)
+ *     sub_180028C70 @ 0x180028C70 (sub_180028C70.c)
+ *     sub_180040780 @ 0x180040780 (sub_180040780.c)
+ *     sub_1800409D0 @ 0x1800409D0 (sub_1800409D0.c)
+ *     sub_180040C40 @ 0x180040C40 (sub_180040C40.c)
+ *     sub_180046670 @ 0x180046670 (sub_180046670.c)
+ *     sub_18004A910 @ 0x18004A910 (sub_18004A910.c)
+ *     sub_1800B5610 @ 0x1800B5610 (sub_1800B5610.c)
+ *     sub_180110AB0 @ 0x180110AB0 (sub_180110AB0.c)
+ *     sub_180110FA0 @ 0x180110FA0 (sub_180110FA0.c)
+ *     sub_180114A10 @ 0x180114A10 (sub_180114A10.c)
+ *     unknown_libname_98 @ 0x18017493D (unknown_libname_98.c)
+ *     sub_180201E20 @ 0x180201E20 (sub_180201E20.c)
+ *     sub_1802022A0 @ 0x1802022A0 (sub_1802022A0.c)
+ *     sub_180283830 @ 0x180283830 (sub_180283830.c)
+ *     sub_1802838C2 @ 0x1802838C2 (sub_1802838C2.c)
+ *     sub_180283B60 @ 0x180283B60 (sub_180283B60.c)
+ *     sub_180283BEF @ 0x180283BEF (sub_180283BEF.c)
+ *     sub_180284570 @ 0x180284570 (sub_180284570.c)
+ *     sub_18028461D @ 0x18028461D (sub_18028461D.c)
+ *     sub_1802848C0 @ 0x1802848C0 (sub_1802848C0.c)
+ *     sub_18028497F @ 0x18028497F (sub_18028497F.c)
+ *     sub_180284D10 @ 0x180284D10 (sub_180284D10.c)
+ *     ?dtor$0@?0??set@event@Concurrency@@QEAAXXZ@4HA_1 @ 0x180284E28 (-dtor$0@-0--set@event@Concurrency@@QEAAXXZ@4HA_1.c)
+ *     sub_1803E67C0 @ 0x1803E67C0 (sub_1803E67C0.c)
+ *     sub_1803E6830 @ 0x1803E6830 (sub_1803E6830.c)
+ *     sub_1803E9300 @ 0x1803E9300 (sub_1803E9300.c)
+ *     sub_1803E9AA0 @ 0x1803E9AA0 (sub_1803E9AA0.c)
+ *     sub_1805087A0 @ 0x1805087A0 (sub_1805087A0.c)
+ *     sub_1805088A0 @ 0x1805088A0 (sub_1805088A0.c)
+ *     sub_1805090A0 @ 0x1805090A0 (sub_1805090A0.c)
+ *     sub_18050A440 @ 0x18050A440 (sub_18050A440.c)
+ *     sub_18050A8D0 @ 0x18050A8D0 (sub_18050A8D0.c)
+ *     sub_18050AB00 @ 0x18050AB00 (sub_18050AB00.c)
+ *     sub_18050AE70 @ 0x18050AE70 (sub_18050AE70.c)
+ *     sub_18050B160 @ 0x18050B160 (sub_18050B160.c)
+ *     sub_18050B3F0 @ 0x18050B3F0 (sub_18050B3F0.c)
+ *     sub_18050B790 @ 0x18050B790 (sub_18050B790.c)
+ *     sub_18050B9F0 @ 0x18050B9F0 (sub_18050B9F0.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall sub_1801132E8(__int64 a1)
+{
+  if ( *(int *)(a1 + 8) >= 0 )
+    LeaveCriticalSection(*(LPCRITICAL_SECTION *)a1);
+}

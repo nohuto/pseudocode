@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?s_GetMinimumScrollViewerSize@CMultitaskingViewFrame@@CA?AUCSize@Geometry@@W4MultitaskingViewControlFlags@@AEBUMultitaskingViewConfig@@AEBU23@@Z @ 0x1800FC500
+ * Callers:
+ *     ?CreateFrame@CMultitaskingViewFrame@@UEAAJAEBUCRect@Geometry@@W4MultitaskingViewZOrder@@@Z @ 0x1800D7A00 (-CreateFrame@CMultitaskingViewFrame@@UEAAJAEBUCRect@Geometry@@W4MultitaskingViewZOrder@@@Z.c)
+ * Callees:
+ *     ?GetForScreenHeight@ThumbnailHeight@@QEBAHH@Z @ 0x1800DD124 (-GetForScreenHeight@ThumbnailHeight@@QEBAHH@Z.c)
+ */
+
+Geometry::CSize *__fastcall CMultitaskingViewFrame::s_GetMinimumScrollViewerSize(
+        Geometry::CSize *result,
+        MultitaskingViewControlFlags controlFlags,
+        const MultitaskingViewConfig *config,
+        const Geometry::CSize *monitorSize)
+{
+  int v4; // eax
+  __int64 v5; // r8
+  _DWORD *v6; // r11
+  int v7; // ecx
+  char v8; // r10
+
+  v4 = ThumbnailHeight::GetForScreenHeight(&config->gridMetrics.thumbnailMetrics.minHeight, monitorSize->cy);
+  v7 = v4
+     + *(_DWORD *)(v5 + 124)
+     + *(_DWORD *)(v5 + 160)
+     + *(_DWORD *)(v5 + 164)
+     + *(_DWORD *)(v5 + 176)
+     + *(_DWORD *)(v5 + 180);
+  v6[1] = v7;
+  *v6 = (int)((double)v4 * *(double *)(v5 + 112));
+  if ( (v8 & 8) != 0 )
+    v6[1] = v7 + *(_DWORD *)(v5 + 380) + *(_DWORD *)(v5 + 384) + *(_DWORD *)(v5 + 396);
+  return (Geometry::CSize *)v6;
+}

@@ -1,0 +1,57 @@
+/*
+ * XREFs of ??0ViewInfo@@QEAA@XZ @ 0x1800D71D0
+ * Callers:
+ *     ?_ShowModalExperienceAsync@ModalWindowExperienceManager@@AEAAJPEAUIModalExperienceDefaultOptions@ModalExperience@Shell@Internal@Windows@@IPEBGAEBV?$function@$$A6AJPEAUIPropertySet@Collections@Foundation@Windows@@@Z@std@@PEAU?$ITypedEventHandler@PEAUIModalWindowExperienceManager@ModalExperience@Shell@Internal@Windows@@PEAUIModalExperienceEventArgs@2345@@Foundation@6@PEAUEventRegistrationToken@@@Z @ 0x18026E840 (-_ShowModalExperienceAsync@ModalWindowExperienceManager@@AEAAJPEAUIModalExperienceDefaultOptions.c)
+ * Callees:
+ *     ??0?$AsyncEventSourceT@U?$ITypedEventHandler@PEAUIModalWindowExperienceManager@ModalExperience@Shell@Internal@Windows@@PEAUIModalExperienceEventArgs@2345@@Foundation@Windows@@VGitEventSourceSupportsAgile@Internal@3@U?$InvokeModeOptions@$01@WRL@Microsoft@@$00Uerr_returncode_policy@wil@@@wil@@QEAA@XZ @ 0x18010B210 (--0-$AsyncEventSourceT@U-$ITypedEventHandler@PEAUIModalWindowExperienceManager@ModalExperience@S.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x180110CB4 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     ??2@YAPEAX_K@Z @ 0x1801117C8 (--2@YAPEAX_K@Z.c)
+ *     memset_0 @ 0x180111CBC (memset_0.c)
+ */
+
+// Hidden C++ exception states: #wind=5
+ViewInfo *__fastcall ViewInfo::ViewInfo(ViewInfo *this)
+{
+  void *v2; // rax
+  void *v3; // rdi
+  __int64 v4; // rdi
+  _DWORD *v6; // [rsp+30h] [rbp+8h]
+
+  *(_QWORD *)this = 0LL;
+  *((_QWORD *)this + 1) = 0LL;
+  *((_DWORD *)this + 4) = 0;
+  *((_QWORD *)this + 5) = 0LL;
+  *((_QWORD *)this + 6) = 0LL;
+  *((_QWORD *)this + 7) = 0LL;
+  v2 = operator new(0x48uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v3 = v2;
+  if ( v2 )
+  {
+    memset_0(v2, 0, 0x48uLL);
+    v4 = wil::AsyncEventSourceT<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::ModalExperience::IModalWindowExperienceManager *,Windows::Internal::Shell::ModalExperience::IModalExperienceEventArgs *>,Windows::Internal::GitEventSourceSupportsAgile,Microsoft::WRL::InvokeModeOptions<2>,1,wil::err_returncode_policy>::AsyncEventSourceT<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::ModalExperience::IModalWindowExperienceManager *,Windows::Internal::Shell::ModalExperience::IModalExperienceEventArgs *>,Windows::Internal::GitEventSourceSupportsAgile,Microsoft::WRL::InvokeModeOptions<2>,1,wil::err_returncode_policy>(v3);
+  }
+  else
+  {
+    v4 = 0LL;
+  }
+  *((_QWORD *)this + 8) = 0LL;
+  *((_QWORD *)this + 9) = 0LL;
+  v6 = operator new(0x18uLL);
+  *(_OWORD *)v6 = 0LL;
+  v6[2] = 1;
+  v6[3] = 1;
+  *(_QWORD *)v6 = &std::_Ref_count<wil::AsyncEventSourceT<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::ModalExperience::IModalWindowExperienceManager *,Windows::Internal::Shell::ModalExperience::IModalExperienceEventArgs *>,Windows::Internal::GitEventSourceSupportsAgile,Microsoft::WRL::InvokeModeOptions<2>,1,wil::err_returncode_policy>>::`vftable';
+  *((_QWORD *)v6 + 2) = v4;
+  *((_QWORD *)this + 8) = v4;
+  *((_QWORD *)this + 9) = v6;
+  *((_WORD *)this + 40) = 0;
+  *(_QWORD *)((char *)this + 84) = 0LL;
+  *((_WORD *)this + 46) = 0;
+  *((_DWORD *)this + 24) = 2;
+  *((_BYTE *)this + 100) = 1;
+  *((_DWORD *)this + 26) = 100;
+  *((_BYTE *)this + 108) = 0;
+  *((_QWORD *)this + 3) = 0LL;
+  *((_QWORD *)this + 4) = 0LL;
+  return this;
+}

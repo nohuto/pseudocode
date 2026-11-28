@@ -1,0 +1,57 @@
+/*
+ * XREFs of ClearRecommendedBlockListAsync$_ResumeCoro$1 @ 0x1804D1350
+ * Callers:
+ *     ClearRecommendedBlockListAsync$_InitCoro$2 @ 0x1804D12F4 (ClearRecommendedBlockListAsync$_InitCoro$2.c)
+ * Callees:
+ *     ??1ICompositionEffectFactory@Composition@UI@Windows@winrt@@QEAA@XZ @ 0x18006BBE4 (--1ICompositionEffectFactory@Composition@UI@Windows@winrt@@QEAA@XZ.c)
+ *     ?await_suspend@awaitable@?1??resume_background@winrt@@YA@XZ@QEBAXU?$coroutine_handle@X@experimental@std@@@Z @ 0x18021485C (-await_suspend@awaitable@-1--resume_background@winrt@@YA@XZ@QEBAXU-$coroutine_handle@X@experimen.c)
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z @ 0x180233018 (--3@YAXPEAXAEBUnothrow_t@std@@@Z.c)
+ *     ?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_51721485@@@details@wil@@QEAA_NW4ReportingKind@3@@Z @ 0x18026E4CC (-__private_IsEnabled@-$FeatureImpl@U__WilFeatureTraits_Feature_51721485@@@details@wil@@QEAA_NW4R.c)
+ *     ?ClearRecommendedBlockList@?$consume_Windows_Internal_IMicrosoftGraphRecentItemsManagerExtension7@UMicrosoftGraphRecentItemsManagerExtension@Internal@Windows@winrt@@@impl@winrt@@QEBA@XZ @ 0x1804D1234 (-ClearRecommendedBlockList@-$consume_Windows_Internal_IMicrosoftGraphRecentItemsManagerExtension.c)
+ */
+
+// Hidden C++ exception states: #try_helpers=1
+void __fastcall ClearRecommendedBlockListAsync__ResumeCoro_1(__int64 a1)
+{
+  _WORD *v1; // rbx
+  __int64 v2; // rcx
+  const char *v3; // r9
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+
+  v1 = (_WORD *)a1;
+  switch ( *(_WORD *)(a1 + 8) )
+  {
+    case 0xFFFF:
+    case 3:
+    case 5:
+      goto LABEL_4;
+    case 2:
+      wil::details::FeatureImpl<__WilFeatureTraits_Feature_51721485>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_51721485>::GetImpl'::`2'::impl);
+      try
+      {
+        v1[4] = 4;
+        `winrt::resume_background'::`2'::awaitable::await_suspend(v2, v1);
+      }
+      catch ( ... )
+      {
+        wil::details::in1diag3::Log_CaughtException(
+          retaddr,
+          (void *)0x74,
+          (int)"shell\\shell32\\unicpp\\options.cpp",
+          v3);
+        v1 = (_WORD *)a1;
+        goto LABEL_4;
+      }
+      break;
+    case 4:
+      winrt::impl::consume_Windows_Internal_IMicrosoftGraphRecentItemsManagerExtension7<winrt::Windows::Internal::MicrosoftGraphRecentItemsManagerExtension>::ClearRecommendedBlockList((__int64 (__fastcall ****)(_QWORD, void *, __int64 *))(a1 + 17));
+LABEL_4:
+      winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)((char *)v1 + 17));
+      if ( v1[5] )
+        operator delete(v1, (const struct std::nothrow_t *)0x20);
+      break;
+    default:
+      __debugbreak();
+      break;
+  }
+}

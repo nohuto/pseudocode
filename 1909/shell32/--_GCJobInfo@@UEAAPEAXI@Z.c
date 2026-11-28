@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??_GCJobInfo@@UEAAPEAXI@Z @ 0x180454E60
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAX_K@Z @ 0x180106094 (--3@YAXPEAX_K@Z.c)
+ *     ?Destroy@CJobInfo@@QEAAXXZ @ 0x180455320 (-Destroy@CJobInfo@@QEAAXXZ.c)
+ */
+
+CJobInfo *__fastcall CJobInfo::`scalar deleting destructor'(CJobInfo *this, char a2)
+{
+  --g_cMCObjects;
+  *(_QWORD *)this = &CJobInfo::`vftable';
+  CJobInfo::Destroy(this);
+  if ( (a2 & 1) != 0 )
+    operator delete(this);
+  return this;
+}

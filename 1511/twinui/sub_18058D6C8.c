@@ -1,0 +1,38 @@
+/*
+ * XREFs of sub_18058D6C8 @ 0x18058D6C8
+ * Callers:
+ *     sub_18058DF98 @ 0x18058DF98 (sub_18058DF98.c)
+ * Callees:
+ *     sub_1800C7244 @ 0x1800C7244 (sub_1800C7244.c)
+ *     atexit @ 0x18014AC10 (atexit.c)
+ *     sub_18058DE54 @ 0x18058DE54 (sub_18058DE54.c)
+ *     sub_18058EAB4 @ 0x18058EAB4 (sub_18058EAB4.c)
+ */
+
+_QWORD *__fastcall sub_18058D6C8(_QWORD *a1, char a2)
+{
+  _RTL_RUN_ONCE *v4; // [rsp+20h] [rbp-18h] BYREF
+  int v5; // [rsp+28h] [rbp-10h]
+  LPVOID Context; // [rsp+40h] [rbp+8h] BYREF
+  BOOL fPending; // [rsp+48h] [rbp+10h] BYREF
+
+  LOBYTE(fPending) = a2;
+  if ( (dword_180762A5C & 1) == 0 )
+  {
+    dword_180762A5C |= 1u;
+    atexit((void (*)(void))sub_1801771D0);
+  }
+  InitOnceBeginInitialize(&stru_1807610B0, 0, &fPending, &Context);
+  if ( fPending )
+  {
+    v5 = 0;
+    Context = &qword_1807610B8;
+    v4 = &stru_1807610B0;
+    qword_1807610B8 = (__int64)off_1805F17E0;
+    sub_18058DE54(&v4);
+  }
+  sub_1800C7244((__int64)a1, *((_QWORD *)Context + 1), (__int64)"ViewCommit");
+  *a1 = off_1806A09D8;
+  sub_18058EAB4(a1);
+  return a1;
+}

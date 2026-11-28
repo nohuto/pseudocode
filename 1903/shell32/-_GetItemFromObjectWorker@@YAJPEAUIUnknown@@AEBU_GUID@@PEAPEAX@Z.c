@@ -1,0 +1,58 @@
+/*
+ * XREFs of ?_GetItemFromObjectWorker@@YAJPEAUIUnknown@@AEBU_GUID@@PEAPEAX@Z @ 0x18002B4B8
+ * Callers:
+ *     SHGetItemFromObject @ 0x18002B420 (SHGetItemFromObject.c)
+ *     ?_InsertInterruptSource@CChangeNotify@@AEAAJPEAUIChangeNotifySource@@PEAUIShellItem@@HK@Z @ 0x180038D40 (-_InsertInterruptSource@CChangeNotify@@AEAAJPEAUIChangeNotifySource@@PEAUIShellItem@@HK@Z.c)
+ *     ?_RefreshAliasesForLocation@CChangeNotify@@QEAAXPEAUIShellItem@@H@Z @ 0x180054530 (-_RefreshAliasesForLocation@CChangeNotify@@QEAAXPEAUIShellItem@@H@Z.c)
+ *     ?_ILCloneInterruptID@@YAPEAU_ITEMIDLIST_ABSOLUTE@@PEBU1@PEAHPEAUIShellItem@@@Z @ 0x180058FC0 (-_ILCloneInterruptID@@YAPEAU_ITEMIDLIST_ABSOLUTE@@PEBU1@PEAHPEAUIShellItem@@@Z.c)
+ *     SHGetIDListFromObject @ 0x18005A2D0 (SHGetIDListFromObject.c)
+ *     ?CompareItems@@YAJPEAUIShellItem@@0PEAW4COMPARE_ITEMS_RESULT@@@Z @ 0x18005BD1C (-CompareItems@@YAJPEAUIShellItem@@0PEAW4COMPARE_ITEMS_RESULT@@@Z.c)
+ *     ?Initialize@FileSystemInterruptSource@@UEAAJPEAUIChangeNotifySink@@PEAUIShellItem@@H@Z @ 0x180093FA0 (-Initialize@FileSystemInterruptSource@@UEAAJPEAUIChangeNotifySink@@PEAUIShellItem@@H@Z.c)
+ * Callees:
+ *     SHCreateItemWithParent @ 0x18005A8B0 (SHCreateItemWithParent.c)
+ *     __security_check_cookie @ 0x180105910 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180118FC0 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall _GetItemFromObjectWorker(struct IUnknown *a1, const struct _GUID *a2, void **a3)
+{
+  HRESULT v6; // ebx
+  LPCITEMIDLIST pidl; // [rsp+30h] [rbp-20h] BYREF
+  __int64 v9; // [rsp+38h] [rbp-18h] BYREF
+  IShellFolder *psfParent; // [rsp+40h] [rbp-10h] BYREF
+
+  v6 = ((__int64 (__fastcall *)(struct IUnknown *))a1->lpVtbl->QueryInterface)(a1);
+  if ( v6 < 0 )
+  {
+    if ( ((__int64 (__fastcall *)(struct IUnknown *, GUID *, __int64 *))a1->lpVtbl->QueryInterface)(
+           a1,
+           &GUID_b3a4b685_b685_4805_99d9_5dead2873236,
+           &v9) >= 0
+      || (v6 = ((__int64 (__fastcall *)(struct IUnknown *, GUID *, LPCITEMIDLIST *))a1->lpVtbl->QueryInterface)(
+                 a1,
+                 &GUID_cde725b0_ccc9_4519_917e_325d72fab4ce,
+                 &pidl),
+          v6 >= 0)
+      && (v6 = (*(__int64 (__fastcall **)(LPCITEMIDLIST, GUID *, __int64 *))(*(_QWORD *)&pidl->mkid.cb + 40LL))(
+                 pidl,
+                 &GUID_b3a4b685_b685_4805_99d9_5dead2873236,
+                 &v9),
+          (*(void (__fastcall **)(LPCITEMIDLIST))(*(_QWORD *)&pidl->mkid.cb + 16LL))(pidl),
+          v6 >= 0) )
+    {
+      v6 = (*(__int64 (__fastcall **)(__int64, _QWORD, IShellFolder **, LPCITEMIDLIST *))(*(_QWORD *)v9 + 32LL))(
+             v9,
+             0LL,
+             &psfParent,
+             &pidl);
+      if ( v6 >= 0 )
+      {
+        v6 = SHCreateItemWithParent(0LL, psfParent, pidl, a2, a3);
+        CoTaskMemFree((LPVOID)pidl);
+        ((void (__fastcall *)(IShellFolder *))psfParent->lpVtbl->Release)(psfParent);
+      }
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 16LL))(v9);
+    }
+  }
+  return (unsigned int)v6;
+}

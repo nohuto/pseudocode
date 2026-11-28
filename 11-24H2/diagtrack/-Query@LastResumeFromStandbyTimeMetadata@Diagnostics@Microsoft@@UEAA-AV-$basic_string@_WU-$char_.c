@@ -1,0 +1,48 @@
+/*
+ * XREFs of ?Query@LastResumeFromStandbyTimeMetadata@Diagnostics@Microsoft@@UEAA?AV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@XZ @ 0x18011DE70
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?to_wstring@std@@YA?AV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@1@_K@Z @ 0x1800BE1BC (-to_wstring@std@@YA-AV-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@1@_K@Z.c)
+ *     __security_check_cookie @ 0x18019A1C0 (__security_check_cookie.c)
+ */
+
+__int64 __fastcall Microsoft::Diagnostics::LastResumeFromStandbyTimeMetadata::Query(__int64 a1, __int64 a2)
+{
+  __int64 v4; // rax
+  __int64 v6; // [rsp+40h] [rbp-1h] BYREF
+  EVENT_DESCRIPTOR EventDescriptor; // [rsp+50h] [rbp+Fh] BYREF
+  void *v8; // [rsp+60h] [rbp+1Fh] BYREF
+  int v9; // [rsp+68h] [rbp+27h]
+  int v10; // [rsp+6Ch] [rbp+2Bh]
+  void *v11; // [rsp+70h] [rbp+2Fh]
+  int v12; // [rsp+78h] [rbp+37h]
+  int v13; // [rsp+7Ch] [rbp+3Bh]
+  __int64 *v14; // [rsp+80h] [rbp+3Fh]
+  int v15; // [rsp+88h] [rbp+47h]
+  int v16; // [rsp+8Ch] [rbp+4Bh]
+
+  v6 = a2;
+  if ( (unsigned int)dword_180466348 > 5
+    && (qword_180466358 & 0x402) != 0
+    && (qword_180466360 & 0x402) == qword_180466360 )
+  {
+    v4 = *(_QWORD *)(a1 + 64);
+    v16 = 0;
+    v6 = v4;
+    EventDescriptor.Keyword = 1026LL;
+    v14 = &v6;
+    *(_DWORD *)&EventDescriptor.Level = 5;
+    v8 = off_180466350;
+    v15 = 8;
+    *(_DWORD *)&EventDescriptor.Id = 184549376;
+    v9 = *(unsigned __int16 *)off_180466350;
+    v11 = &unk_1804027E5;
+    v10 = 2;
+    v12 = 70;
+    v13 = 1;
+    EventWriteTransfer(RegHandle, &EventDescriptor, 0LL, 0LL, 3u, (PEVENT_DATA_DESCRIPTOR)&v8);
+  }
+  std::to_wstring(a2, *(_QWORD *)(a1 + 64));
+  return a2;
+}

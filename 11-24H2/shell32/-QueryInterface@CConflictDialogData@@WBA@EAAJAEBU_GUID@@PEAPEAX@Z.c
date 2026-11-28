@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?QueryInterface@CConflictDialogData@@WBA@EAAJAEBU_GUID@@PEAPEAX@Z @ 0x18049CC00
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __fastcall CConflictDialogData::QueryInterface(__int64 a1, const struct _GUID *a2, void **a3)
+{
+  return CConflictDialogData::QueryInterface((CConflictDialogData *)(a1 - 16), a2, a3);
+}

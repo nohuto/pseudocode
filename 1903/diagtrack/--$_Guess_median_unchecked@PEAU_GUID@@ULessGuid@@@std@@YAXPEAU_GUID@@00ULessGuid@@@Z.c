@@ -1,0 +1,35 @@
+/*
+ * XREFs of ??$_Guess_median_unchecked@PEAU_GUID@@ULessGuid@@@std@@YAXPEAU_GUID@@00ULessGuid@@@Z @ 0x1801BD2A4
+ * Callers:
+ *     ??$_Partition_by_median_guess_unchecked@PEAU_GUID@@ULessGuid@@@std@@YA?AU?$pair@PEAU_GUID@@PEAU1@@0@PEAU_GUID@@0ULessGuid@@@Z @ 0x1801BD958 (--$_Partition_by_median_guess_unchecked@PEAU_GUID@@ULessGuid@@@std@@YA-AU-$pair@PEAU_GUID@@PEAU1.c)
+ * Callees:
+ *     ??$_Med3_unchecked@PEAU_GUID@@ULessGuid@@@std@@YAXPEAU_GUID@@00ULessGuid@@@Z @ 0x1801BD8C4 (--$_Med3_unchecked@PEAU_GUID@@ULessGuid@@@std@@YAXPEAU_GUID@@00ULessGuid@@@Z.c)
+ */
+
+__int64 __fastcall std::_Guess_median_unchecked<_GUID *,LessGuid>(_BYTE *a1, char *a2, char *a3)
+{
+  char *v3; // r14
+  char *v4; // r15
+  __int64 v5; // rdi
+  __int64 v6; // rsi
+  __int64 v7; // rdi
+  char *v8; // rbp
+
+  v3 = a3;
+  v4 = a2;
+  v5 = (a3 - a1) >> 4;
+  if ( v5 > 40 )
+  {
+    v6 = (v5 + 1) >> 3;
+    v7 = 16 * v6;
+    v6 *= 32LL;
+    v8 = &a1[v7];
+    std::_Med3_unchecked<_GUID *,LessGuid>(a1, &a1[v7], &a1[v6]);
+    std::_Med3_unchecked<_GUID *,LessGuid>(&v4[-v7], v4, &v4[v7]);
+    std::_Med3_unchecked<_GUID *,LessGuid>(&v3[-v6], &v3[-v7], v3);
+    a3 = &v3[-v7];
+    a2 = v4;
+    a1 = v8;
+  }
+  return std::_Med3_unchecked<_GUID *,LessGuid>(a1, a2, a3);
+}

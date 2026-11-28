@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?_IsPointerForEdgeInputRegisteredDevice@CEdgeUiInput@@AEAAHI@Z @ 0x180184EC8
+ * Callers:
+ *     ?_WndProc@CEdgeUiInput@@AEAA_JI_K_J_N@Z @ 0x180027FF0 (-_WndProc@CEdgeUiInput@@AEAA_JI_K_J_N@Z.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x18001BC58 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     _guard_dispatch_icall_nop @ 0x180065F90 (_guard_dispatch_icall_nop.c)
+ *     ??$As@UIEdgeUiInputCallback@@@?$ComPtr@UIUnknown@@@WRL@Microsoft@@QEBAJV?$ComPtrRef@V?$ComPtr@UIEdgeUiInputCallback@@@WRL@Microsoft@@@Details@12@@Z @ 0x180095948 (--$As@UIEdgeUiInputCallback@@@-$ComPtr@UIUnknown@@@WRL@Microsoft@@QEBAJV-$ComPtrRef@V-$ComPtr@UI.c)
+ */
+
+__int64 __fastcall CEdgeUiInput::_IsPointerForEdgeInputRegisteredDevice(CEdgeUiInput *this, UINT32 a2)
+{
+  unsigned int v3; // ebx
+  POINTER_INFO pointerInfo; // [rsp+20h] [rbp-68h] BYREF
+  __int64 v6; // [rsp+A0h] [rbp+18h] BYREF
+
+  v3 = 0;
+  if ( GetPointerInfo(a2, &pointerInfo) )
+  {
+    v6 = 0LL;
+    if ( (int)Microsoft::WRL::ComPtr<IUnknown>::As<IEdgeUiInputCallback>((_QWORD *)this + 2, &v6) >= 0 )
+      LOBYTE(v3) = (*(unsigned int (__fastcall **)(__int64, HANDLE))(*(_QWORD *)v6 + 104LL))(
+                     v6,
+                     pointerInfo.sourceDevice) == 0;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v6);
+  }
+  return v3;
+}

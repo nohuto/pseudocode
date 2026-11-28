@@ -1,0 +1,15 @@
+/*
+ * XREFs of WPP_SF_qDD_IPV4_ @ 0x1401AB338
+ * Callers:
+ *     NetioAddressChangeCallBack @ 0x14006BFE0 (NetioAddressChangeCallBack.c)
+ * Callees:
+ *     _guard_dispatch_icall @ 0x1401B7120 (_guard_dispatch_icall.c)
+ */
+
+__int64 __fastcall WPP_SF_qDD_IPV4_(__int64 a1)
+{
+  return ((__int64 (__fastcall *)(__int64, __int64, void *))pfnWppTraceMessage)(
+           a1,
+           43LL,
+           &WPP_1c06ae2185e53d7f5663fa4265712b54_Traceguids);
+}

@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??_ECGrepConditionEvaluator@@UEAAPEAXI@Z @ 0x180255C80
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAX_K@Z @ 0x1801099F4 (--3@YAXPEAX_K@Z.c)
+ *     ??1CGrepConditionEvaluator@@UEAA@XZ @ 0x180164154 (--1CGrepConditionEvaluator@@UEAA@XZ.c)
+ */
+
+CGrepConditionEvaluator *__fastcall CGrepConditionEvaluator::`vector deleting destructor'(
+        CGrepConditionEvaluator *this,
+        char a2)
+{
+  CGrepConditionEvaluator::~CGrepConditionEvaluator(this);
+  if ( (a2 & 1) != 0 )
+    operator delete(this);
+  return this;
+}

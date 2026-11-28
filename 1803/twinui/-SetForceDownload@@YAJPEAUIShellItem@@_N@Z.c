@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?SetForceDownload@@YAJPEAUIShellItem@@_N@Z @ 0x1800E9940
+ * Callers:
+ *     ?SetForceDownloadIfNeeded@@YAJPEAUIShellItem@@_N@Z @ 0x1800E99DC (-SetForceDownloadIfNeeded@@YAJPEAUIShellItem@@_N@Z.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x180065F90 (_guard_dispatch_icall_nop.c)
+ *     ?InitFromItem@?$CPropertyStoreHelperBase@UIPropertyStore@@@@QEAAJPEAUIUnknown@@W4GETPROPERTYSTOREFLAGS@@@Z @ 0x1800E52C8 (-InitFromItem@-$CPropertyStoreHelperBase@UIPropertyStore@@@@QEAAJPEAUIUnknown@@W4GETPROPERTYSTOR.c)
+ *     ??$Destroy@UIOnlineIdServiceTicketRequest@OnlineId@Authentication@Security@Windows@@@InterfaceLifetimeTraits@XWinRT@@SAXPEAPEAUIOnlineIdServiceTicketRequest@OnlineId@Authentication@Security@Windows@@@Z @ 0x180143C78 (--$Destroy@UIOnlineIdServiceTicketRequest@OnlineId@Authentication@Security@Windows@@@InterfaceLi.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall SetForceDownload(struct IShellItem *a1, char a2)
+{
+  int v3; // ebx
+  __int16 v5; // [rsp+28h] [rbp-20h] BYREF
+  __int16 v6; // [rsp+30h] [rbp-18h]
+  __int64 v7; // [rsp+60h] [rbp+18h] BYREF
+
+  v7 = 0LL;
+  v3 = CPropertyStoreHelperBase<IPropertyStore>::InitFromItem((__int64)&v7, a1, 4u);
+  if ( v3 >= 0 )
+  {
+    v5 = 11;
+    if ( a2 )
+      v6 = -1;
+    else
+      v6 = 0;
+    v3 = (*(__int64 (__fastcall **)(__int64, __int128 *, __int16 *))(*(_QWORD *)v7 + 48LL))(
+           v7,
+           &PKEY_ExecuteAssociations_ForceDownload,
+           &v5);
+  }
+  XWinRT::InterfaceLifetimeTraits::Destroy<Windows::Security::Authentication::OnlineId::IOnlineIdServiceTicketRequest>(&v7);
+  return (unsigned int)v3;
+}

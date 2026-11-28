@@ -1,0 +1,14 @@
+/*
+ * XREFs of _SystemSettings::Accessibility::CBrailleOutputTableTypeSetting::CBrailleOutputTableTypeSetting_::_1_::dtor$0 @ 0x1802D0A5A
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall SystemSettings::Accessibility::CBrailleOutputTableTypeSetting::CBrailleOutputTableTypeSetting_::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2)
+{
+  SystemSettings::Accessibility::CBrailleTableLanguageSetting::~CBrailleTableLanguageSetting(*(SystemSettings::Accessibility::CBrailleTableLanguageSetting **)(a2 + 48));
+}

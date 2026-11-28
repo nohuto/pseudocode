@@ -1,0 +1,14 @@
+/*
+ * XREFs of _winrt::impl::factory_cache_entry_winrt::Windows::Internal::Flighting::ClientAttributes_winrt::Windows::Internal::Flighting::ICommonTargetingAttributesFactory_::call__lambda_8b10c42967f52c5da704cb464dcdfe9d__&__::_1_::dtor$4 @ 0x18017C068
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+volatile signed __int64 *__fastcall winrt::impl::factory_cache_entry_winrt::Windows::Internal::Flighting::ClientAttributes_winrt::Windows::Internal::Flighting::ICommonTargetingAttributesFactory_::call__lambda_8b10c42967f52c5da704cb464dcdfe9d_____::_1_::dtor_4(
+        __int64 a1,
+        __int64 a2)
+{
+  return winrt::impl::factory_cache_entry<winrt::Windows::Security::Authentication::OnlineId::OnlineIdSystemAuthenticator,winrt::Windows::Security::Authentication::OnlineId::IOnlineIdSystemAuthenticatorStatics>::count_guard::~count_guard((volatile signed __int64 **)(a2 + 80));
+}

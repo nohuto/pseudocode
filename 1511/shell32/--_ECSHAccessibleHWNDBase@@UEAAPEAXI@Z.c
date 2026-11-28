@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??_ECSHAccessibleHWNDBase@@UEAAPEAXI@Z @ 0x1803928F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1CSHAccessibleHWNDBase@@UEAA@XZ @ 0x18003E8D8 (--1CSHAccessibleHWNDBase@@UEAA@XZ.c)
+ *     ??3CZeroInitNew@@SAXPEAX@Z @ 0x1800A8E24 (--3CZeroInitNew@@SAXPEAX@Z.c)
+ */
+
+CSHAccessibleHWNDBase *__fastcall CSHAccessibleHWNDBase::`vector deleting destructor'(
+        CSHAccessibleHWNDBase *this,
+        char a2)
+{
+  CSHAccessibleHWNDBase::~CSHAccessibleHWNDBase(this);
+  if ( (a2 & 1) != 0 )
+    CZeroInitNew::operator delete(this);
+  return this;
+}

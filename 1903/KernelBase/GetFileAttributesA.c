@@ -1,0 +1,20 @@
+/*
+ * XREFs of GetFileAttributesA @ 0x180057190
+ * Callers:
+ *     PathFileExistsA @ 0x1800894B0 (PathFileExistsA.c)
+ * Callees:
+ *     GetFileAttributesW @ 0x18002F5B0 (GetFileAttributesW.c)
+ *     Basep8BitStringToDynamicUnicodeString @ 0x180057694 (Basep8BitStringToDynamicUnicodeString.c)
+ */
+
+DWORD __stdcall GetFileAttributesA(LPCSTR lpFileName)
+{
+  DWORD FileAttributesW; // ebx
+  _UNICODE_STRING UnicodeString; // [rsp+20h] [rbp-18h] BYREF
+
+  if ( !(unsigned int)Basep8BitStringToDynamicUnicodeString(&UnicodeString, lpFileName) )
+    return -1;
+  FileAttributesW = GetFileAttributesW(UnicodeString.Buffer);
+  RtlFreeUnicodeString(&UnicodeString);
+  return FileAttributesW;
+}

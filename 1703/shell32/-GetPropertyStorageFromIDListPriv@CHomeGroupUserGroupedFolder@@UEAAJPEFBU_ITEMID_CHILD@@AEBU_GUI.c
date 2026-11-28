@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?GetPropertyStorageFromIDListPriv@CHomeGroupUserGroupedFolder@@UEAAJPEFBU_ITEMID_CHILD@@AEBU_GUID@@PEAPEAX@Z @ 0x1803FC8C0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$CComPtr@UIShellTaskScheduler@@@ATL@@QEAA@XZ @ 0x180001C98 (--1-$CComPtr@UIShellTaskScheduler@@@ATL@@QEAA@XZ.c)
+ *     __security_check_cookie @ 0x180108740 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1801122D0 (_guard_dispatch_icall_nop.c)
+ *     ?_QueryDelegate@CHomeGroupUserGroupedFolder@@AEAAJAEBU_GUID@@PEAPEAX@Z @ 0x1803FEFE4 (-_QueryDelegate@CHomeGroupUserGroupedFolder@@AEAAJAEBU_GUID@@PEAPEAX@Z.c)
+ */
+
+__int64 __fastcall CHomeGroupUserGroupedFolder::GetPropertyStorageFromIDListPriv(
+        CHomeGroupUserGroupedFolder *this,
+        const struct _ITEMID_CHILD *a2,
+        const struct _GUID *a3,
+        void **a4)
+{
+  int v7; // ebx
+  void *v9; // [rsp+30h] [rbp-38h] BYREF
+
+  *a4 = 0LL;
+  v9 = 0LL;
+  v7 = CHomeGroupUserGroupedFolder::_QueryDelegate(
+         (CHomeGroupUserGroupedFolder *)((char *)this - 88),
+         &GUID_1af4b01d_4a4a_489c_8f9f_243612300d24,
+         &v9);
+  if ( v7 >= 0 )
+    v7 = (*(__int64 (__fastcall **)(void *, const struct _ITEMID_CHILD *, const struct _GUID *, void **))(*(_QWORD *)v9 + 80LL))(
+           v9,
+           a2,
+           a3,
+           a4);
+  ATL::CComPtr<IShellTaskScheduler>::~CComPtr<IShellTaskScheduler>((__int64 *)&v9);
+  return (unsigned int)v7;
+}

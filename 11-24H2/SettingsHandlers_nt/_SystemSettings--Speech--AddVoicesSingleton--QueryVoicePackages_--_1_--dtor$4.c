@@ -1,0 +1,12 @@
+/*
+ * XREFs of _SystemSettings::Speech::AddVoicesSingleton::QueryVoicePackages_::_1_::dtor$4 @ 0x1802BD3A7
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall SystemSettings::Speech::AddVoicesSingleton::QueryVoicePackages_::_1_::dtor_4(__int64 a1, __int64 a2)
+{
+  std::unordered_map<std::wstring,std::wstring>::~unordered_map<std::wstring,std::wstring>(a2 + 368);
+}

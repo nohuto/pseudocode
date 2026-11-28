@@ -1,0 +1,49 @@
+/*
+ * XREFs of ??0CListViewHost@@QEAA@XZ @ 0x1800BF838
+ * Callers:
+ *     CListViewHost_CreateInstance @ 0x180090A7C (CListViewHost_CreateInstance.c)
+ * Callees:
+ *     <none>
+ */
+
+CListViewHost *__fastcall CListViewHost::CListViewHost(CListViewHost *this)
+{
+  CListViewHost *result; // rax
+
+  *((_DWORD *)this + 36) = 1;
+  *((_QWORD *)this + 1) = 0LL;
+  *(_QWORD *)this = &CListViewHost::`vftable'{for `CObjectWithSite'};
+  *((_QWORD *)this + 2) = &CListViewHost::`vftable'{for `IOwnerDataCallback'};
+  *((_QWORD *)this + 3) = &CListViewHost::`vftable'{for `ISubItemCallback'};
+  *((_QWORD *)this + 4) = &CListViewHost::`vftable'{for `IVisualProperties'};
+  *((_QWORD *)this + 5) = &CListViewHost::`vftable'{for `ITileViewInfo'};
+  *((_QWORD *)this + 6) = &CListViewHost::`vftable'{for `IListViewFooterCallback'};
+  *((_QWORD *)this + 7) = &CListViewHost::`vftable'{for `IHitTestView'};
+  *((_QWORD *)this + 8) = &CListViewHost::`vftable'{for `IOleWindow'};
+  *((_QWORD *)this + 9) = &CListViewHost::`vftable'{for `IListControl'};
+  *((_QWORD *)this + 10) = &CListViewHost::`vftable'{for `IViewSettingsEventSink'};
+  *((_QWORD *)this + 11) = &CListViewHost::`vftable'{for `ICollectionEventSink'};
+  *((_QWORD *)this + 12) = &CListViewHost::`vftable'{for `IItemEventSink'};
+  *((_QWORD *)this + 13) = &CListViewHost::`vftable'{for `IPersistIDList'};
+  *((_QWORD *)this + 14) = &CListViewHost::`vftable'{for `IObjectProvider'};
+  *((_QWORD *)this + 15) = &CListViewHost::`vftable'{for `IInputObject'};
+  *((_QWORD *)this + 16) = &CListViewHost::`vftable'{for `IImageServicesSink'};
+  *((_QWORD *)this + 17) = &CListViewHost::`vftable'{for `IViewProperties'};
+  *((_QWORD *)this + 20) = 0LL;
+  *((_QWORD *)this + 22) = 0LL;
+  *((_QWORD *)this + 25) = 0LL;
+  *((_QWORD *)this + 26) = 0LL;
+  *((_QWORD *)this + 27) = 0LL;
+  *((_DWORD *)this + 70) |= 4u;
+  *((_DWORD *)this + 46) = -1;
+  *((_DWORD *)this + 47) = -1;
+  result = this;
+  *((_QWORD *)this + 24) = 0LL;
+  *((_QWORD *)this + 38) = 0LL;
+  *((_QWORD *)this + 46) = 0LL;
+  *((_QWORD *)this + 49) = 0LL;
+  *((_QWORD *)this + 50) = 0LL;
+  *((_DWORD *)this + 94) = 0;
+  *((_DWORD *)this + 84) = 0;
+  return result;
+}

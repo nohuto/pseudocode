@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?OptionallyTakeInitialFocus@CControlPanelCategoryModuleInner@@UEAAJPEAH@Z @ 0x18051B4D0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_SetFocusToFirstItem@CControlPanelCategoryModuleInner@@AEAAJXZ @ 0x18051DE20 (-_SetFocusToFirstItem@CControlPanelCategoryModuleInner@@AEAAJXZ.c)
+ */
+
+__int64 __fastcall CControlPanelCategoryModuleInner::OptionallyTakeInitialFocus(
+        CControlPanelCategoryModuleInner *this,
+        int *a2)
+{
+  bool v3; // zf
+  DirectUI::Element *v5; // rsi
+
+  *a2 = 0;
+  v3 = *((_BYTE *)this + 96) == 0;
+  *((_BYTE *)this + 168) = 1;
+  if ( v3 )
+  {
+    v5 = (CControlPanelCategoryModuleInner *)((char *)this - 256);
+    if ( (int)CControlPanelCategoryModuleInner::_SetFocusToFirstItem((CControlPanelCategoryModuleInner *)((char *)this - 256)) >= 0
+      && DirectUI::Element::GetKeyWithin(v5) )
+    {
+      *((_BYTE *)this + 168) = 0;
+      *a2 = 1;
+    }
+  }
+  return 0LL;
+}

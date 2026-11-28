@@ -1,0 +1,58 @@
+/*
+ * XREFs of free @ 0x18014AB54
+ * Callers:
+ *     sub_18000ABD0 @ 0x18000ABD0 (sub_18000ABD0.c)
+ *     sub_18000B184 @ 0x18000B184 (sub_18000B184.c)
+ *     sub_18000BB04 @ 0x18000BB04 (sub_18000BB04.c)
+ *     sub_18000D3C0 @ 0x18000D3C0 (sub_18000D3C0.c)
+ *     sub_18000D9A0 @ 0x18000D9A0 (sub_18000D9A0.c)
+ *     sub_18000F318 @ 0x18000F318 (sub_18000F318.c)
+ *     sub_180019BD4 @ 0x180019BD4 (sub_180019BD4.c)
+ *     sub_18003D9F0 @ 0x18003D9F0 (sub_18003D9F0.c)
+ *     sub_18004F35C @ 0x18004F35C (sub_18004F35C.c)
+ *     sub_18005B08C @ 0x18005B08C (sub_18005B08C.c)
+ *     sub_18005B5E4 @ 0x18005B5E4 (sub_18005B5E4.c)
+ *     sub_18009F960 @ 0x18009F960 (sub_18009F960.c)
+ *     sub_18009FEE4 @ 0x18009FEE4 (sub_18009FEE4.c)
+ *     sub_1800A0280 @ 0x1800A0280 (sub_1800A0280.c)
+ *     sub_1800A1300 @ 0x1800A1300 (sub_1800A1300.c)
+ *     sub_1800A2074 @ 0x1800A2074 (sub_1800A2074.c)
+ *     sub_1800A2394 @ 0x1800A2394 (sub_1800A2394.c)
+ *     sub_1800A29F4 @ 0x1800A29F4 (sub_1800A29F4.c)
+ *     sub_1800A3A40 @ 0x1800A3A40 (sub_1800A3A40.c)
+ *     sub_1800A4130 @ 0x1800A4130 (sub_1800A4130.c)
+ *     sub_1800A4C7C @ 0x1800A4C7C (sub_1800A4C7C.c)
+ *     sub_1800A7B90 @ 0x1800A7B90 (sub_1800A7B90.c)
+ *     sub_1800ABDC8 @ 0x1800ABDC8 (sub_1800ABDC8.c)
+ *     sub_1800AE6D0 @ 0x1800AE6D0 (sub_1800AE6D0.c)
+ *     sub_1800C72E8 @ 0x1800C72E8 (sub_1800C72E8.c)
+ *     sub_1800E85E0 @ 0x1800E85E0 (sub_1800E85E0.c)
+ *     sub_18010CCFC @ 0x18010CCFC (sub_18010CCFC.c)
+ *     sub_18010D448 @ 0x18010D448 (sub_18010D448.c)
+ *     sub_18010DFA0 @ 0x18010DFA0 (sub_18010DFA0.c)
+ *     sub_18010E080 @ 0x18010E080 (sub_18010E080.c)
+ *     sub_180119DF0 @ 0x180119DF0 (sub_180119DF0.c)
+ *     sub_18011A17C @ 0x18011A17C (sub_18011A17C.c)
+ *     sub_18011A43C @ 0x18011A43C (sub_18011A43C.c)
+ *     sub_18011A6D0 @ 0x18011A6D0 (sub_18011A6D0.c)
+ *     sub_18011A848 @ 0x18011A848 (sub_18011A848.c)
+ *     sub_18013AA20 @ 0x18013AA20 (sub_18013AA20.c)
+ *     sub_1801E09A0 @ 0x1801E09A0 (sub_1801E09A0.c)
+ *     sub_1801E105C @ 0x1801E105C (sub_1801E105C.c)
+ *     sub_180249930 @ 0x180249930 (sub_180249930.c)
+ *     sub_180249C58 @ 0x180249C58 (sub_180249C58.c)
+ *     sub_180264730 @ 0x180264730 (sub_180264730.c)
+ *     sub_180270D50 @ 0x180270D50 (sub_180270D50.c)
+ *     sub_1802AC3F0 @ 0x1802AC3F0 (sub_1802AC3F0.c)
+ *     sub_1802C1988 @ 0x1802C1988 (sub_1802C1988.c)
+ *     sub_1802C5490 @ 0x1802C5490 (sub_1802C5490.c)
+ *     sub_1802C6DCC @ 0x1802C6DCC (sub_1802C6DCC.c)
+ * Callees:
+ *     <none>
+ */
+
+// attributes: thunk
+void __cdecl free(void *Block)
+{
+  __imp_free(Block);
+}

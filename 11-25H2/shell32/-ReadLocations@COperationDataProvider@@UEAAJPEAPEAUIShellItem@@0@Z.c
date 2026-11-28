@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?ReadLocations@COperationDataProvider@@UEAAJPEAPEAUIShellItem@@0@Z @ 0x1803C04C0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?ReadDestination@COperationDataProvider@@UEAAJPEAPEAUIShellItem@@@Z @ 0x1803C0480 (-ReadDestination@COperationDataProvider@@UEAAJPEAPEAUIShellItem@@@Z.c)
+ */
+
+__int64 __fastcall COperationDataProvider::ReadLocations(
+        COperationDataProvider *this,
+        struct IShellItem **ppv,
+        struct IShellItem **a3)
+{
+  const ITEMIDLIST *v6; // rcx
+  HRESULT Destination; // esi
+
+  EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 24));
+  *ppv = 0LL;
+  *a3 = 0LL;
+  v6 = (const ITEMIDLIST *)*((_QWORD *)this + 10);
+  if ( !v6
+    || (Destination = SHCreateItemFromIDList(v6, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, (void **)ppv),
+        Destination >= 0) )
+  {
+    Destination = COperationDataProvider::ReadDestination(this, a3);
+    if ( Destination >= 0 )
+      *((_DWORD *)this + 18) &= ~1u;
+  }
+  LeaveCriticalSection((LPCRITICAL_SECTION)((char *)this + 24));
+  return (unsigned int)Destination;
+}

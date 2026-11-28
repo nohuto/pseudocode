@@ -1,0 +1,76 @@
+/*
+ * XREFs of ?_GetThumbnailPathFromFolderJPG@CFolderThumbnail@@AEAAJPEBGPEAPEAG@Z @ 0x18045F0B0
+ * Callers:
+ *     ?_AddItemToExtractionArray@CFolderThumbnail@@AEAAJPEAUIShellFolder2@@PEFBU_ITEMID_CHILD@@KPEAV?$CDPA@VCEnumExtract@@V?$CTContainer_PolicyUnOwned@VCEnumExtract@@@@@@@Z @ 0x18045E790 (-_AddItemToExtractionArray@CFolderThumbnail@@AEAAJPEAUIShellFolder2@@PEFBU_ITEMID_CHILD@@KPEAV-$.c)
+ *     ?_GetThumbnails@CFolderThumbnail@@AEAAJEAEAV?$CDPA@UIShellItem@@V?$CTContainer_PolicyUnOwned@UIShellItem@@@@@@@Z @ 0x18045F280 (-_GetThumbnails@CFolderThumbnail@@AEAAJEAEAV-$CDPA@UIShellItem@@V-$CTContainer_PolicyUnOwned@UIS.c)
+ * Callees:
+ *     ?reset@?$unique_storage@U?$resource_policy@PEAGP6APEAXPEAX@Z$1?LocalFree@@YAPEAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@QEAAXPEAG@Z @ 0x1800699B0 (-reset@-$unique_storage@U-$resource_policy@PEAGP6APEAXPEAX@Z$1-LocalFree@@YAPEAX0@ZU-$integral_c.c)
+ *     ??$_AllocStringWorker@VCTCoAllocPolicy@@@@YAJPEAXKPEBG_K2PEAPEAG@Z @ 0x1800854E0 (--$_AllocStringWorker@VCTCoAllocPolicy@@@@YAJPEAXKPEBG_K2PEAPEAG@Z.c)
+ *     ?reset@?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@QEAAXPEAG@Z @ 0x18008E0E0 (-reset@-$unique_storage@U-$resource_policy@PEAGP6AXPEAX@Z$1-CoTaskMemFree@@YAX0@ZU-$integral_con.c)
+ *     __security_check_cookie @ 0x180105D80 (__security_check_cookie.c)
+ */
+
+__int64 __fastcall CFolderThumbnail::_GetThumbnailPathFromFolderJPG(
+        CFolderThumbnail *this,
+        const unsigned __int16 *a2,
+        LPVOID *a3)
+{
+  PCWSTR *v3; // rsi
+  unsigned int v4; // edi
+  int v8; // ebx
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  unsigned __int64 v11; // r9
+  void *v12; // rcx
+  __int64 v14; // [rsp+20h] [rbp-30h]
+  LPVOID pv; // [rsp+30h] [rbp-20h] BYREF
+  PWSTR ppszPathOut; // [rsp+38h] [rbp-18h] BYREF
+  _BYTE v17[8]; // [rsp+40h] [rbp-10h] BYREF
+
+  v3 = (PCWSTR *)off_18067B178;
+  *a3 = 0LL;
+  v4 = 0;
+  pv = 0LL;
+  v8 = -2147467259;
+  do
+  {
+    if ( *((_DWORD *)this + 16) )
+      break;
+    if ( v8 >= 0 )
+      goto LABEL_14;
+    ppszPathOut = 0LL;
+    wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void * (*)(void *),&void * LocalFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::reset(
+      (void **)&ppszPathOut,
+      0LL);
+    if ( PathAllocCombine(a2, *v3, 1u, &ppszPathOut) >= 0
+      && (unsigned int)PathFileExistsAndAttributesW(ppszPathOut, v17)
+      && (v17[0] & 0x10) == 0 )
+    {
+      wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::reset(
+        &pv,
+        0LL);
+      v11 = -1LL;
+      do
+        ++v11;
+      while ( ppszPathOut[v11] );
+      v8 = _AllocStringWorker<CTCoAllocPolicy>(v10, v9, ppszPathOut, v11, v14, (char **)&pv);
+    }
+    if ( ppszPathOut )
+      LocalFree(ppszPathOut);
+    ++v4;
+    ++v3;
+  }
+  while ( v4 < 2 );
+  if ( v8 >= 0 )
+  {
+LABEL_14:
+    v12 = 0LL;
+    *a3 = pv;
+    goto LABEL_16;
+  }
+  v12 = pv;
+LABEL_16:
+  if ( v12 )
+    CoTaskMemFree(v12);
+  return (unsigned int)v8;
+}

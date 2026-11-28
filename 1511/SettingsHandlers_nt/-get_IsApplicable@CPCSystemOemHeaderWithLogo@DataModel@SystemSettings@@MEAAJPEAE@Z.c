@@ -1,0 +1,87 @@
+/*
+ * XREFs of ?get_IsApplicable@CPCSystemOemHeaderWithLogo@DataModel@SystemSettings@@MEAAJPEAE@Z @ 0x18019F520
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$AutoTlsPtr@UTracingContext@TracingInternal@@@TracingInternal@@QEAA@XZ @ 0x180005840 (--1-$AutoTlsPtr@UTracingContext@TracingInternal@@@TracingInternal@@QEAA@XZ.c)
+ *     WPP_SF_sq @ 0x1800281EC (WPP_SF_sq.c)
+ *     WPP_SF_sqdl @ 0x1800300C8 (WPP_SF_sqdl.c)
+ *     ?GetInfo@COemInfo@DataModel@SystemSettings@@QEAAPEBGW4Type@123@@Z @ 0x18019D3D8 (-GetInfo@COemInfo@DataModel@SystemSettings@@QEAAPEBGW4Type@123@@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall SystemSettings::DataModel::CPCSystemOemHeaderWithLogo::get_IsApplicable(
+        SystemSettings::DataModel::CPCSystemOemHeaderWithLogo *this,
+        bool *a2)
+{
+  SystemSettings::DataModel::COemInfo *v4; // rcx
+  int *Value; // rbx
+  unsigned int v6; // ecx
+  bool v7; // dl
+  unsigned int v8; // ecx
+  __int64 v9; // rdi
+  int v11; // [rsp+28h] [rbp-50h]
+  BOOL v12; // [rsp+30h] [rbp-48h]
+  DWORD v13; // [rsp+88h] [rbp+10h] BYREF
+  int TlsValue; // [rsp+90h] [rbp+18h] BYREF
+  int *v15; // [rsp+98h] [rbp+20h]
+
+  Value = (int *)TlsGetValue(__g_tracingTlsSlot);
+  v13 = -1;
+  if ( !Value )
+  {
+    Value = &TlsValue;
+    TlsValue = 0;
+    v13 = __g_tracingTlsSlot;
+    TlsSetValue(__g_tracingTlsSlot, &TlsValue);
+  }
+  v15 = Value;
+  if ( Value )
+    ++*Value;
+  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && *((char *)WPP_GLOBAL_Control + 28) < 0 )
+  {
+    v6 = 5 * *Value;
+    if ( v6 > 0x1E1 )
+      WPP_SF_sq(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x1Du,
+        &WPP_9379eca4db471006520442444fc0ea92_Traceguids,
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                                                                                                "
+        "                                ",
+        this);
+    else
+      WPP_SF_sq(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x1Du,
+        &WPP_9379eca4db471006520442444fc0ea92_Traceguids,
+        &asc_180322130[479LL - v6],
+        this);
+  }
+  v7 = SystemSettings::DataModel::COemInfo::GetInfo(v4, 5) != 0LL;
+  *a2 = v7;
+  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control && *((char *)WPP_GLOBAL_Control + 28) < 0 )
+  {
+    v8 = 5 * *Value;
+    if ( v8 > 0x1E1 )
+      v9 = 0LL;
+    else
+      v9 = 479LL - v8;
+    v12 = v7;
+    v11 = 0;
+    WPP_SF_sqdl(
+      *((_QWORD *)WPP_GLOBAL_Control + 2),
+      0x1Eu,
+      &WPP_9379eca4db471006520442444fc0ea92_Traceguids,
+      &asc_180322130[v9],
+      this,
+      v11,
+      v12);
+  }
+  if ( Value )
+    --*Value;
+  TracingInternal::AutoTlsPtr<TracingInternal::TracingContext>::~AutoTlsPtr<TracingInternal::TracingContext>(&v13);
+  return 0LL;
+}

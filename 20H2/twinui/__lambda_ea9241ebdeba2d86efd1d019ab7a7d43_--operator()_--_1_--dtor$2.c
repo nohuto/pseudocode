@@ -1,0 +1,12 @@
+/*
+ * XREFs of __lambda_ea9241ebdeba2d86efd1d019ab7a7d43_::operator()_::_1_::dtor$2 @ 0x180160C5B
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall _lambda_ea9241ebdeba2d86efd1d019ab7a7d43_::operator()_::_1_::dtor_2(__int64 a1, __int64 a2)
+{
+  return std::pair<unsigned long,Microsoft::WRL::ComPtr<IHostedApplication>>::~pair<unsigned long,Microsoft::WRL::ComPtr<IHostedApplication>>(a2 + 80);
+}

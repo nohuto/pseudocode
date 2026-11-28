@@ -1,0 +1,18 @@
+/*
+ * XREFs of ?Search@CDefView@@UEAAJPEBGK@Z @ 0x1802EEC70
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?OnMenuCommand@CDefView@@UEAAJK@Z @ 0x1802EB300 (-OnMenuCommand@CDefView@@UEAAJK@Z.c)
+ *     ?Search@CWordWheel@@UEAAJPEBGK@Z @ 0x18054D6D0 (-Search@CWordWheel@@UEAAJPEBGK@Z.c)
+ */
+
+__int64 __fastcall CDefView::Search(CDefView *this, const unsigned __int16 *a2, unsigned int a3)
+{
+  int v6; // eax
+
+  if ( a3 != 1 || GetKeyState(16) >= 0 && GetKeyState(18) >= 0 )
+    return CWordWheel::Search(this, a2, a3);
+  LOWORD(v6) = GetKeyState(16);
+  return CDefView::OnMenuCommand((HWND *)this, ((v6 >> 15) & 1u) + 1);
+}

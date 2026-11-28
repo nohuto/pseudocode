@@ -1,9 +1,9 @@
 /*
- * XREFs of ?PmCheckServicePartitions@@YAJPEAU_DEVICE_EXTENSION@@PEAVSC_DISK_LAYOUT@@@Z @ 0x1C0026AF8
+ * XREFs of ?PmCheckServicePartitions@@YAJPEAU_DEVICE_EXTENSION@@PEAVSC_DISK_LAYOUT@@@Z @ 0x1C0028030
  * Callers:
- *     PmSetDriveLayoutEx @ 0x1C001ED08 (PmSetDriveLayoutEx.c)
+ *     PmSetDriveLayoutEx @ 0x1C0020188 (PmSetDriveLayoutEx.c)
  * Callees:
- *     ?GetEntry@SC_DISK_LAYOUT@@QEAAPEAVSC_PART_ENTRY@@K@Z @ 0x1C0010BE0 (-GetEntry@SC_DISK_LAYOUT@@QEAAPEAVSC_PART_ENTRY@@K@Z.c)
+ *     ?GetEntry@SC_DISK_LAYOUT@@QEAAPEAVSC_PART_ENTRY@@K@Z @ 0x1C0011770 (-GetEntry@SC_DISK_LAYOUT@@QEAAPEAVSC_PART_ENTRY@@K@Z.c)
  */
 
 __int64 __fastcall PmCheckServicePartitions(struct _DEVICE_EXTENSION *a1, struct SC_DISK_LAYOUT *a2)

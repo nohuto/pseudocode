@@ -1,0 +1,15 @@
+/*
+ * XREFs of ?GetFileTimeAsULL@Time@Utils@Diagnostics@Microsoft@@SA_KXZ @ 0x180039D9C
+ * Callers:
+ *     ?SnapCustomTrace@UtcApiManager@Diagnostics@Microsoft@@QEBAJPEBG@Z @ 0x1800BFFE0 (-SnapCustomTrace@UtcApiManager@Diagnostics@Microsoft@@QEBAJPEBG@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+_FILETIME Microsoft::Diagnostics::Utils::Time::GetFileTimeAsULL(void)
+{
+  _FILETIME SystemTimeAsFileTime; // [rsp+30h] [rbp+8h] BYREF
+
+  GetSystemTimeAsFileTime(&SystemTimeAsFileTime);
+  return SystemTimeAsFileTime;
+}

@@ -1,0 +1,20 @@
+/*
+ * XREFs of _bond::merge_std::allocator_char____::_1_::dtor$0 @ 0x180113951
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$shared_ptr@D@boost@@QEAA@XZ @ 0x18011463C (--1-$shared_ptr@D@boost@@QEAA@XZ.c)
+ */
+
+__int64 __fastcall bond::merge_std::allocator_char____::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  __int64 result; // rax
+
+  result = *(_DWORD *)(a2 + 32) & 1;
+  if ( (_DWORD)result )
+  {
+    *(_DWORD *)(a2 + 32) &= ~1u;
+    return boost::shared_ptr<char>::~shared_ptr<char>(*(_QWORD *)(a2 + 80));
+  }
+  return result;
+}

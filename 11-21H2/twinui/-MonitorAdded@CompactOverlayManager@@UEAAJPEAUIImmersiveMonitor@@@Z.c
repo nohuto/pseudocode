@@ -1,0 +1,64 @@
+/*
+ * XREFs of ?MonitorAdded@CompactOverlayManager@@UEAAJPEAUIImmersiveMonitor@@@Z @ 0x180189880
+ * Callers:
+ *     ?DisplaySettingsChange@CompactOverlayManager@@UEAAJPEAUIImmersiveMonitor@@W4IMMERSIVE_MONITOR_DISPLAY_CHANGE_FLAGS@@@Z @ 0x180014E30 (-DisplaySettingsChange@CompactOverlayManager@@UEAAJPEAUIImmersiveMonitor@@W4IMMERSIVE_MONITOR_DI.c)
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800205A0 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?RegisterFullscreenListenersForMonitor@CompactOverlayManager@@AEAAJPEAUIImmersiveMonitor@@@Z @ 0x1800359C4 (-RegisterFullscreenListenersForMonitor@CompactOverlayManager@@AEAAJPEAUIImmersiveMonitor@@@Z.c)
+ *     ?SHIsSameObject@@YAHPEAUIUnknown@@0@Z @ 0x18005B7D4 (-SHIsSameObject@@YAHPEAUIUnknown@@0@Z.c)
+ *     ?EnsurePositioner@CompactOverlayManager@@AEAAJXZ @ 0x18005D554 (-EnsurePositioner@CompactOverlayManager@@AEAAJXZ.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x1800BAF90 (_guard_xfg_dispatch_icall_nop.c)
+ *     ?ClearFullscreenListenerForMonitor@CompactOverlayManager@@AEAAJPEAUIImmersiveMonitor@@@Z @ 0x180189714 (-ClearFullscreenListenerForMonitor@CompactOverlayManager@@AEAAJPEAUIImmersiveMonitor@@@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall CompactOverlayManager::MonitorAdded(CompactOverlayManager *this, struct IUnknown *a2)
+{
+  _QWORD *v4; // r14
+  _QWORD *i; // rbx
+  int v6; // eax
+  unsigned int v7; // ebx
+  __int64 v8; // rdx
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+
+  if ( *((_DWORD *)this + 52) )
+  {
+    v4 = (_QWORD *)*((_QWORD *)this + 85);
+    for ( i = (_QWORD *)*v4;
+          i != v4 && !(unsigned int)SHIsSameObject(*(struct IUnknown **)(i[2] + 32LL), a2);
+          i = (_QWORD *)*i )
+    {
+      ;
+    }
+    if ( i == *((_QWORD **)this + 85)
+      && (int)CompactOverlayManager::RegisterFullscreenListenersForMonitor(
+                (CompactOverlayManager *)((char *)this - 112),
+                a2) >= 0 )
+    {
+      v6 = CompactOverlayManager::EnsurePositioner((CompactOverlayManager *)((char *)this - 112));
+      v7 = v6;
+      if ( v6 < 0 )
+      {
+        v8 = 381LL;
+LABEL_12:
+        wil::details::in1diag3::Return_Hr(
+          retaddr,
+          (void *)v8,
+          (int)"shell\\twinui\\compactoverlay\\lib\\manager\\compactoverlaymanager.cpp",
+          (const char *)(unsigned int)v6);
+        CompactOverlayManager::ClearFullscreenListenerForMonitor((CompactOverlayManager *)((char *)this - 112), a2);
+        return v7;
+      }
+      v6 = (*(__int64 (__fastcall **)(_QWORD, struct IUnknown *))(**((_QWORD **)this + 8) + 128LL))(
+             *((_QWORD *)this + 8),
+             a2);
+      v7 = v6;
+      if ( v6 < 0 )
+      {
+        v8 = 382LL;
+        goto LABEL_12;
+      }
+    }
+  }
+  return 0LL;
+}

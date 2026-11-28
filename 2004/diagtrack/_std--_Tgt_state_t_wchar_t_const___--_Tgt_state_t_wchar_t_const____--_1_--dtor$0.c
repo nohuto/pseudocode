@@ -1,0 +1,12 @@
+/*
+ * XREFs of _std::_Tgt_state_t_wchar_t_const___::_Tgt_state_t_wchar_t_const____::_1_::dtor$0 @ 0x1802B37A2
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall std::_Tgt_state_t_wchar_t_const___::_Tgt_state_t_wchar_t_const____::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  std::_Bt_state_t<wchar_t const *>::~_Bt_state_t<wchar_t const *>(*(_QWORD *)(a2 + 48));
+}

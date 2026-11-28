@@ -1,0 +1,12 @@
+/*
+ * XREFs of _SystemSettings::DataModel::CImagePicker::Invoke_::_1_::dtor$4 @ 0x1801D8AEC
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+_QWORD *__fastcall SystemSettings::DataModel::CImagePicker::Invoke_::_1_::dtor_4(__int64 a1, __int64 a2)
+{
+  return lambda_8175ed2618ac79f79af600b47fe8fd56_::__lambda_8175ed2618ac79f79af600b47fe8fd56_((_QWORD *)(a2 + 64));
+}

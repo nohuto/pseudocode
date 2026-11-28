@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??$SafeRelease@VCFormatEngine@@@@YAXPEAPEAVCFormatEngine@@@Z @ 0x180403A14
+ * Callers:
+ *     ?ShowPrepareDiscDialog@CUdfFormatter@@SA?AW4DialogResult@CPrepareDiscDialog@@PEAUHWND__@@HH@Z @ 0x1804041E4 (-ShowPrepareDiscDialog@CUdfFormatter@@SA-AW4DialogResult@CPrepareDiscDialog@@PEAUHWND__@@HH@Z.c)
+ *     ?_InitializeInternal@CUdfFormatter@@AEAAJH@Z @ 0x1804048C0 (-_InitializeInternal@CUdfFormatter@@AEAAJH@Z.c)
+ * Callees:
+ *     ?Release@CFormatEngine@@UEAAKXZ @ 0x1801FC7E0 (-Release@CFormatEngine@@UEAAKXZ.c)
+ */
+
+CFormatEngine *__fastcall SafeRelease<CFormatEngine>(CFormatEngine **a1)
+{
+  CFormatEngine *result; // rax
+
+  result = *a1;
+  *a1 = 0LL;
+  if ( result )
+    return (CFormatEngine *)CFormatEngine::Release(result);
+  return result;
+}

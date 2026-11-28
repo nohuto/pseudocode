@@ -1,0 +1,31 @@
+/*
+ * XREFs of ??_E?$CTaskWrapper@V_lambda_55e4a70eac7ec79067a576c381433d79_@@@ComTaskPool@Internal@Windows@@UEAAPEAXI@Z @ 0x1803C2050
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_Decref@_Ref_count_base@std@@QEAAXXZ @ 0x180041CF0 (-_Decref@_Ref_count_base@std@@QEAAXXZ.c)
+ *     ?Release@CAgileObjectContainer@@QEAAKXZ @ 0x1800847C8 (-Release@CAgileObjectContainer@@QEAAKXZ.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_55e4a70eac7ec79067a576c381433d79_>::`vector deleting destructor'(
+        __int64 a1,
+        char a2)
+{
+  CAgileObjectContainer *v4; // rcx
+  std::_Ref_count_base *v5; // rcx
+
+  v4 = *(CAgileObjectContainer **)(a1 + 40);
+  if ( v4 )
+  {
+    *(_QWORD *)(a1 + 40) = 0LL;
+    CAgileObjectContainer::Release(v4);
+  }
+  v5 = *(std::_Ref_count_base **)(a1 + 24);
+  if ( v5 )
+    std::_Ref_count_base::_Decref(v5);
+  *(_DWORD *)(a1 + 12) = -1073741823;
+  if ( (a2 & 1) != 0 )
+    operator delete((void *)a1);
+  return a1;
+}

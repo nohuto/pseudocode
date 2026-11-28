@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?_InitAccName@CItemTile@@AAEJXZ @ 0x69BF93C1
+ * Callers:
+ *     ?Initialize@CItemTile@@QAEJPAVElement@DirectUI@@PAKPAVDUIXmlParser@3@W4CONFLICTDLG_ITEMTILE_TYPE@@HPAUISyncMgrConflictItems@@@Z @ 0x69BF8319 (-Initialize@CItemTile@@QAEJPAVElement@DirectUI@@PAKPAVDUIXmlParser@3@W4CONFLICTDLG_ITEMTILE_TYPE.c)
+ * Callees:
+ *     @__security_check_cookie@4 @ 0x6997BDB0 (@__security_check_cookie@4.c)
+ */
+
+int __thiscall CItemTile::_InitAccName(CItemTile *this)
+{
+  int v2; // esi
+  unsigned __int16 v3; // ax
+  DirectUI::Element *Descendent; // eax
+  const unsigned __int16 *ContentString; // edi
+  unsigned __int16 v6; // ax
+  DirectUI::Element *v7; // eax
+  struct DirectUI::Value *v9; // [esp+8h] [ebp-8h] BYREF
+
+  v2 = -2147023728;
+  v3 = StrToID(L"tileAction");
+  Descendent = DirectUI::Element::FindDescendent(this, v3);
+  if ( Descendent )
+  {
+    ContentString = DirectUI::Element::GetContentString(Descendent, &v9);
+    if ( ContentString )
+    {
+      v6 = StrToID(L"tileMain");
+      v7 = DirectUI::Element::FindDescendent(this, v6);
+      if ( v7 )
+        v2 = DirectUI::Element::SetAccName(v7, ContentString);
+      DirectUI::Value::Release(v9);
+    }
+  }
+  return v2;
+}

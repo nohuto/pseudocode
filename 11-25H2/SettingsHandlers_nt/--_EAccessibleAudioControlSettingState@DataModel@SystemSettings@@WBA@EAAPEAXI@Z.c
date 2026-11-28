@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??_EAccessibleAudioControlSettingState@DataModel@SystemSettings@@WBA@EAAPEAXI@Z @ 0x18006B490
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void *__fastcall SystemSettings::DataModel::AccessibleAudioControlSettingState::`vector deleting destructor'(
+        __int64 a1,
+        unsigned int a2)
+{
+  return SystemSettings::DataModel::AccessibleAudioControlSettingState::`vector deleting destructor'(
+           (SystemSettings::DataModel::AccessibleAudioControlSettingState *)(a1 - 16),
+           a2);
+}

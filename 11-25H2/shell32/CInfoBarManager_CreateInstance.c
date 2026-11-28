@@ -1,0 +1,32 @@
+/*
+ * XREFs of CInfoBarManager_CreateInstance @ 0x18042D170
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??2@YAPEAX_K@Z @ 0x18006D5D0 (--2@YAPEAX_K@Z.c)
+ *     ??0CInfoBarManager@@QEAA@XZ @ 0x18042D040 (--0CInfoBarManager@@QEAA@XZ.c)
+ *     ?Release@CInfoBarManager@@UEAAKXZ @ 0x18042D130 (-Release@CInfoBarManager@@UEAAKXZ.c)
+ */
+
+__int64 __fastcall CInfoBarManager_CreateInstance(__int64 a1, const IID *a2, void **a3)
+{
+  unsigned int v5; // ebx
+  CInfoBarManager *v6; // rax
+  CInfoBarManager *v7; // rax
+  CInfoBarManager *v8; // rdi
+
+  *a3 = 0LL;
+  v5 = -2147024882;
+  v6 = (CInfoBarManager *)operator new(0x10uLL);
+  if ( v6 )
+  {
+    v7 = CInfoBarManager::CInfoBarManager(v6);
+    v8 = v7;
+    if ( v7 )
+    {
+      v5 = QISearch(v7, &`CInfoBarManager::QueryInterface'::`2'::qit, a2, a3);
+      CInfoBarManager::Release(v8);
+    }
+  }
+  return v5;
+}

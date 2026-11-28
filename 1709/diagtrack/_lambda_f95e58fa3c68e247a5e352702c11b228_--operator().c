@@ -1,0 +1,53 @@
+/*
+ * XREFs of _lambda_f95e58fa3c68e247a5e352702c11b228_::operator() @ 0x1800ED948
+ * Callers:
+ *     ?ParseEscalationActions@ScenarioDef@Diagnostics@Microsoft@@AEAAJAEAVXMLFacade@23@AEAUScenarioParsingState@23@W4ActionExecutionType@@PEAVParsingErrorInfo@23@@Z @ 0x1800F0664 (-ParseEscalationActions@ScenarioDef@Diagnostics@Microsoft@@AEAAJAEAVXMLFacade@23@AEAUScenarioPar.c)
+ * Callees:
+ *     ?Return_Win32@in1diag3@details@wil@@YAJPEAXIPEBDK@Z @ 0x1800326CC (-Return_Win32@in1diag3@details@wil@@YAJPEAXIPEBDK@Z.c)
+ *     ?GetCurrentFilePosition@XMLFacade@Diagnostics@Microsoft@@QEBA?AU?$pair@KK@std@@XZ @ 0x1800BBEAC (-GetCurrentFilePosition@XMLFacade@Diagnostics@Microsoft@@QEBA-AU-$pair@KK@std@@XZ.c)
+ *     ??$_Try_emplace@AEBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@$$V@?$map@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@EU?$less@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@E@std@@@2@@std@@QEAA?AU?$pair@V?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@E@std@@@std@@@std@@@std@@_N@1@AEBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@1@@Z @ 0x1800EC7E4 (--$_Try_emplace@AEBV-$basic_string@GU-$char_traits@G@std@@V-$allocator@G@2@@std@@$$_ea_1800EC7E4.c)
+ *     ?find@?$_Tree@V?$_Tmap_traits@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@UMiniSlotTrace@MiniSlot@Diagnostics@Microsoft@@U?$less@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@UMiniSlotTrace@MiniSlot@Diagnostics@Microsoft@@@std@@@2@$0A@@std@@@std@@QEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@UMiniSlotTrace@MiniSlot@Diagnostics@Microsoft@@@std@@@std@@@std@@@2@AEBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@@Z @ 0x180140190 (-find@-$_Tree@V-$_Tmap_traits@V-$basic_string@GU-$char_traits@G@std@@V-$allocator@G@2@@std@@UMin.c)
+ *     ?LogError@ParsingErrorInfo@Diagnostics@Microsoft@@QEAAJW4SITE_CODE@@U?$pair@KK@std@@KZZ @ 0x180177F28 (-LogError@ParsingErrorInfo@Diagnostics@Microsoft@@QEAAJW4SITE_CODE@@U-$pair@KK@std@@KZZ.c)
+ */
+
+__int64 __fastcall lambda_f95e58fa3c68e247a5e352702c11b228_::operator()(__int64 ***a1, __int64 **a2)
+{
+  __int64 *v2; // rdi
+  __int64 *v4; // rbp
+  __int64 **v5; // r14
+  __int64 v6; // r15
+  __int64 *v7; // rbx
+  _DWORD *CurrentFilePosition; // rax
+  __int64 v10[5]; // [rsp+30h] [rbp-28h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
+  int v12; // [rsp+68h] [rbp+10h] BYREF
+
+  v2 = *a2;
+  v4 = a2[1];
+  while ( 1 )
+  {
+    if ( v2 == v4 )
+      return 0LL;
+    v5 = *a1;
+    v6 = *v2;
+    v7 = **a1;
+    if ( *(__int64 **)std::_Tree<std::_Tmap_traits<std::wstring,Microsoft::Diagnostics::MiniSlot::MiniSlotTrace,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,Microsoft::Diagnostics::MiniSlot::MiniSlotTrace>>,0>>::find(
+                        *a1,
+                        &v12,
+                        *v2 + 32) != v7 )
+      break;
+    std::map<std::wstring,unsigned char>::_Try_emplace<std::wstring const &,>(v5, (__int64)v10, (__int64 *)(v6 + 32));
+    ++v2;
+    *(_BYTE *)(v10[0] + 64) = 1;
+  }
+  if ( *a1[1] )
+  {
+    CurrentFilePosition = Microsoft::Diagnostics::XMLFacade::GetCurrentFilePosition(a1[2], &v12);
+    Microsoft::Diagnostics::ParsingErrorInfo::LogError(*a1[1], 1000LL, *(_QWORD *)CurrentFilePosition, 4057LL);
+  }
+  return wil::details::in1diag3::Return_Win32(
+           retaddr,
+           (void *)0x3C6,
+           (__int64)"onecore\\base\\telemetry\\utc\\service\\scenarios\\base\\scenariodef.cpp",
+           (const char *)0x64A);
+}

@@ -1,30 +1,30 @@
 /*
- * XREFs of ?PmWritePartitionAttributesMbr@@YAJPEAU_DEVICE_EXTENSION@@PEAU_PARTITION_ATTRIBUTES_TABLE@@K@Z @ 0x1C0024E3C
+ * XREFs of ?PmWritePartitionAttributesMbr@@YAJPEAU_DEVICE_EXTENSION@@PEAU_PARTITION_ATTRIBUTES_TABLE@@K@Z @ 0x1C0026360
  * Callers:
- *     PmSetPartitionAttributesMbr @ 0x1C000E374 (PmSetPartitionAttributesMbr.c)
+ *     PmSetPartitionAttributesMbr @ 0x1C000EED8 (PmSetPartitionAttributesMbr.c)
  * Callees:
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
- *     memset @ 0x1C000BA40 (memset.c)
- *     PmGetDriveGeometry @ 0x1C002006C (PmGetDriveGeometry.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
+ *     PmGetDriveGeometry @ 0x1C00214EC (PmGetDriveGeometry.c)
  */
 
 __int64 __fastcall PmWritePartitionAttributesMbr(struct _DEVICE_EXTENSION *a1, struct _PARTITION_ATTRIBUTES_TABLE *a2)
 {
-  struct _DEVICE_OBJECT *v4; // rcx
+  _DEVICE_OBJECT *v4; // rcx
   int DriveGeometry; // ebx
   ULONG v6; // ebx
   __int64 Pool2; // rax
   void *v8; // rdi
   __int64 v9; // xmm1_8
   PIRP v10; // rax
-  union _LARGE_INTEGER Timeout; // [rsp+40h] [rbp-9h] BYREF
+  LARGE_INTEGER Timeout; // [rsp+40h] [rbp-9h] BYREF
   struct _KEVENT Event; // [rsp+48h] [rbp-1h] BYREF
-  struct _IO_STATUS_BLOCK IoStatusBlock; // [rsp+60h] [rbp+17h] BYREF
+  _IO_STATUS_BLOCK IoStatusBlock; // [rsp+60h] [rbp+17h] BYREF
   __int128 v15; // [rsp+70h] [rbp+27h] BYREF
   ULONG Length[2]; // [rsp+80h] [rbp+37h]
 
   *(_QWORD *)Length = 0LL;
-  v4 = (struct _DEVICE_OBJECT *)*((_QWORD *)a1 + 1);
+  v4 = (_DEVICE_OBJECT *)*((_QWORD *)a1 + 1);
   memset(&Event, 0, sizeof(Event));
   v15 = 0LL;
   IoStatusBlock = 0LL;
@@ -43,7 +43,7 @@ __int64 __fastcall PmWritePartitionAttributesMbr(struct _DEVICE_EXTENSION *a1, s
       v10 = IoBuildSynchronousFsdRequest(4u, *((PDEVICE_OBJECT *)a1 + 1), v8, v6, &Timeout, &Event, &IoStatusBlock);
       if ( v10 )
       {
-        v10->Tail.Overlay.CurrentStackLocation[-1].Flags |= 0x12u;
+        *(_BYTE *)(*((_QWORD *)v10 + 23) - 70LL) |= 0x12u;
         DriveGeometry = IofCallDriver(*((PDEVICE_OBJECT *)a1 + 1), v10);
         if ( DriveGeometry == 259 )
         {

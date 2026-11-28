@@ -1,0 +1,66 @@
+/*
+ * XREFs of ??1?$ComPtr@UIObjectCollection@@@WRL@Microsoft@@QEAA@XZ @ 0x180273B6C
+ * Callers:
+ *     ?_EnumSnappedWindows@CSnappedWindowModel@@AEAAJW4SnappedWindowOcclusionModel@@@Z @ 0x1800E9600 (-_EnumSnappedWindows@CSnappedWindowModel@@AEAAJW4SnappedWindowOcclusionModel@@@Z.c)
+ *     _CImmersiveMonitorManager::GetMonitorArray_::_1_::dtor$0 @ 0x1801EEB60 (_CImmersiveMonitorManager--GetMonitorArray_--_1_--dtor$0.c)
+ *     _CApplicationManager::_ForgetApplicationNoLock_::_1_::dtor$1 @ 0x1801EEE98 (_CApplicationManager--_ForgetApplicationNoLock_--_1_--dtor$1.c)
+ *     _CApplicationManager::_HandleActivation2_::_1_::dtor$15 @ 0x1801EF0C0 (_CApplicationManager--_HandleActivation2_--_1_--dtor$15.c)
+ *     _CApplicationManager::CApplicationManager_::_1_::dtor$11 @ 0x1801EFA53 (_CApplicationManager--CApplicationManager_--_1_--dtor$11.c)
+ *     _CApplicationViewManager::GetViewsByZOrder_::_1_::dtor$0 @ 0x1801F0786 (_CApplicationViewManager--GetViewsByZOrder_--_1_--dtor$0.c)
+ *     _CApplicationViewManager::GetViews_::_1_::dtor$0 @ 0x1801F07A4 (_CApplicationViewManager--GetViews_--_1_--dtor$0.c)
+ *     _CImmersiveApp::GetWindowsInternal_::_1_::dtor$0 @ 0x1801F1680 (_CImmersiveApp--GetWindowsInternal_--_1_--dtor$0.c)
+ *     _CApplicationManager::_GetSingleMonitorObjectArray_::_1_::dtor$0 @ 0x1801F288B (_CApplicationManager--_GetSingleMonitorObjectArray_--_1_--dtor$0.c)
+ *     _CApplicationManager::_GetMonitorObjectArray_::_1_::dtor$0 @ 0x1801F28A9 (_CApplicationManager--_GetMonitorObjectArray_--_1_--dtor$0.c)
+ *     _CImmersiveAppArray::GetAllApplicationsByAppID_::_1_::dtor$0 @ 0x1801F2B06 (_CImmersiveAppArray--GetAllApplicationsByAppID_--_1_--dtor$0.c)
+ *     _Windows::Internal::Shell::JumpView::JumpListBrokered::LoadJumpList_::_1_::dtor$7 @ 0x1801F3F0B (_Windows--Internal--Shell--JumpView--JumpListBrokered--LoadJumpList_--_1_--dtor$7.c)
+ *     _Windows::Internal::Shell::JumpView::JumpListBrokered::Save_::_1_::dtor$16 @ 0x1801F4049 (_Windows--Internal--Shell--JumpView--JumpListBrokered--Save_--_1_--dtor$16.c)
+ *     _ShellPositionerManager::DoWorkForEachMonitor__lambda_5d6c75c4fc6dd390f64f3eb064d11cf6____::_1_::dtor$3 @ 0x1801F4145 (_ShellPositionerManager--DoWorkForEachMonitor__lambda_5d6c75c4fc6dd390f64f3eb064d11_ea_1801F4145.c)
+ *     _ShellPositionerManager::SwapPositionersForViews_::_1_::dtor$1 @ 0x1801F417B (_ShellPositionerManager--SwapPositionersForViews_--_1_--dtor$1.c)
+ *     _ShellPositionerManager::GetViewsForPositioner_::_1_::dtor$1 @ 0x1801F41BD (_ShellPositionerManager--GetViewsForPositioner_--_1_--dtor$1.c)
+ *     _std::map_unsigned_long_Microsoft::WRL::ComPtr_IObjectCollection__std::less_unsigned_long__std::allocator_std::pair_unsigned_long_const__Microsoft::WRL::ComPtr_IObjectCollection_______::operator[]_::_1_::dtor$0 @ 0x1801F4210 (_std--map_unsigned_long_Microsoft--WRL--ComPtr_IObjectCollection__std--less_unsigned_long__std--.c)
+ *     _CGlobalRudeWindowManager::RecalculateRudeWindowState_::_1_::dtor$4 @ 0x1801F7BB4 (_CGlobalRudeWindowManager--RecalculateRudeWindowState_--_1_--dtor$4.c)
+ *     _ViewEventDispatcher::RecoverViews_::_1_::dtor$2 @ 0x1801F9004 (_ViewEventDispatcher--RecoverViews_--_1_--dtor$2.c)
+ *     _CVirtualDesktopCollection::GetAsArray_::_1_::dtor$0 @ 0x1801FA956 (_CVirtualDesktopCollection--GetAsArray_--_1_--dtor$0.c)
+ *     _CApplicationManager::_CApplicationManager_::_1_::dtor$11 @ 0x18028D12C (_CApplicationManager--_CApplicationManager_--_1_--dtor$11.c)
+ *     _CApplicationManager::TransferAllWindowsBetweenGloms_::_1_::dtor$1 @ 0x1802925F5 (_CApplicationManager--TransferAllWindowsBetweenGloms_--_1_--dtor$1.c)
+ *     _CApplicationViewManager::GetViewsByAppUserModelId_::_1_::dtor$0 @ 0x1802BCA42 (_CApplicationViewManager--GetViewsByAppUserModelId_--_1_--dtor$0.c)
+ *     _CWin32ApplicationView::EnumerateOwnershipTree_::_1_::dtor$3 @ 0x1802BE5FF (_CWin32ApplicationView--EnumerateOwnershipTree_--_1_--dtor$3.c)
+ *     _CBrokeredLauncher::CLaunchHelper::_CreateRoundTrippableShellItemArrayFromShellItem_::_1_::dtor$0 @ 0x1802D652E (_CBrokeredLauncher--CLaunchHelper--_CreateRoundTrippableShellItemArrayFromShellItem_--_1_--dtor$.c)
+ *     _CAppInstanceView::GetItemObject_::_1_::dtor$1 @ 0x1804656D1 (_CAppInstanceView--GetItemObject_--_1_--dtor$1.c)
+ *     _CAppInstanceView::GetSelectedItems_::_1_::dtor$1 @ 0x180465D5C (_CAppInstanceView--GetSelectedItems_--_1_--dtor$1.c)
+ *     _CAppInstanceView::Items_::_1_::dtor$1 @ 0x180467BF4 (_CAppInstanceView--Items_--_1_--dtor$1.c)
+ *     _CPickerController::_CPickerController_::_1_::dtor$7 @ 0x180483CBD (_CPickerController--_CPickerController_--_1_--dtor$7.c)
+ *     _CViewFilterFactory::GetViewFilterCondition_::_1_::dtor$0 @ 0x18048624D (_CViewFilterFactory--GetViewFilterCondition_--_1_--dtor$0.c)
+ *     _CViewFilterFactory::GetViewFilterCondition_::_1_::dtor$1 @ 0x180486259 (_CViewFilterFactory--GetViewFilterCondition_--_1_--dtor$1.c)
+ *     _CViewFilterFactory::_AddFolderConditions_::_1_::dtor$0 @ 0x180487CC3 (_CViewFilterFactory--_AddFolderConditions_--_1_--dtor$0.c)
+ *     _CViewFilterFactory::_AddFolderConditions_::_1_::dtor$1 @ 0x180487CCF (_CViewFilterFactory--_AddFolderConditions_--_1_--dtor$1.c)
+ *     _CViewFilterFactory::_AddFolderConditions_::_1_::dtor$3 @ 0x180487CE7 (_CViewFilterFactory--_AddFolderConditions_--_1_--dtor$3.c)
+ *     _CViewFilterFactory::_AddFolderConditions_::_1_::dtor$4 @ 0x180487D13 (_CViewFilterFactory--_AddFolderConditions_--_1_--dtor$4.c)
+ *     _CViewFilterFactory::_AddFolderConditions_::_1_::dtor$5 @ 0x180487D3F (_CViewFilterFactory--_AddFolderConditions_--_1_--dtor$5.c)
+ *     _CViewFilterFactory::_AddFolderConditions_::_1_::dtor$6 @ 0x180487D4B (_CViewFilterFactory--_AddFolderConditions_--_1_--dtor$6.c)
+ *     _CViewFilterFactory::_AddFolderConditions_::_1_::dtor$7 @ 0x180487D57 (_CViewFilterFactory--_AddFolderConditions_--_1_--dtor$7.c)
+ *     _CViewFilterFactory::_AddFolderReparsePointCondition_::_1_::dtor$0 @ 0x18048831A (_CViewFilterFactory--_AddFolderReparsePointCondition_--_1_--dtor$0.c)
+ *     _CViewFilterFactory::_AddFolderReparsePointCondition_::_1_::dtor$4 @ 0x18048834A (_CViewFilterFactory--_AddFolderReparsePointCondition_--_1_--dtor$4.c)
+ *     _CViewFilterFactory::_AddFolderReparsePointCondition_::_1_::dtor$12 @ 0x1804883AA (_CViewFilterFactory--_AddFolderReparsePointCondition_--_1_--dtor$12.c)
+ *     _CViewFilterFactory::_AddItemConditions_::_1_::dtor$0 @ 0x180488712 (_CViewFilterFactory--_AddItemConditions_--_1_--dtor$0.c)
+ *     _CViewFilterFactory::_AddItemConditions_::_1_::dtor$4 @ 0x180488742 (_CViewFilterFactory--_AddItemConditions_--_1_--dtor$4.c)
+ *     _CViewFilterFactory::_AttachFilterLeafConditions_::_1_::dtor$0 @ 0x180488CCF (_CViewFilterFactory--_AttachFilterLeafConditions_--_1_--dtor$0.c)
+ *     _CViewFilterFactory::_AttachFilterLeafConditions_::_1_::dtor$4 @ 0x180488CFF (_CViewFilterFactory--_AttachFilterLeafConditions_--_1_--dtor$4.c)
+ *     _CCachedFileUpdateManager::_CreateUpdateItemArray_::_1_::dtor$1 @ 0x180490CB5 (_CCachedFileUpdateManager--_CreateUpdateItemArray_--_1_--dtor$1.c)
+ *     _CPickerController::CPickerController_::_1_::dtor$7 @ 0x1804931D8 (_CPickerController--CPickerController_--_1_--dtor$7.c)
+ *     _CFilePickerController::GetAppExtensionListAsShellItemArray_::_1_::dtor$0 @ 0x1804954D3 (_CFilePickerController--GetAppExtensionListAsShellItemArray_--_1_--dtor$0.c)
+ *     _CFilePickerController::v_GetCFDResults_::_1_::dtor$0 @ 0x1804A1FD9 (_CFilePickerController--v_GetCFDResults_--_1_--dtor$0.c)
+ *     _CFilePickerController::v_ProtectFileToIdentity_::_1_::dtor$0 @ 0x1804A2F40 (_CFilePickerController--v_ProtectFileToIdentity_--_1_--dtor$0.c)
+ *     _ShellPositionerManager::CreateViewArrayForView_::_1_::dtor$0 @ 0x1804FE2A7 (_ShellPositionerManager--CreateViewArrayForView_--_1_--dtor$0.c)
+ *     _CVirtualDesktopManager::GetDesktopSwitchIncludeExcludeViews_::_1_::dtor$1 @ 0x18054E044 (_CVirtualDesktopManager--GetDesktopSwitchIncludeExcludeViews_--_1_--dtor$1.c)
+ *     _CVirtualDesktopManager::GetDesktopSwitchIncludeExcludeViews_::_1_::dtor$2 @ 0x18054E050 (_CVirtualDesktopManager--GetDesktopSwitchIncludeExcludeViews_--_1_--dtor$2.c)
+ * Callees:
+ *     <none>
+ */
+
+// attributes: thunk
+__int64 __fastcall Microsoft::WRL::ComPtr<IObjectCollection>::~ComPtr<IObjectCollection>(
+        CEnumerableObjectCollection **a1)
+{
+  return Microsoft::WRL::ComPtr<IObjectCollection>::InternalRelease(a1);
+}

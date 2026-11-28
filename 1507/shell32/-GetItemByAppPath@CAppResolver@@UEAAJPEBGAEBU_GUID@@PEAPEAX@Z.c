@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?GetItemByAppPath@CAppResolver@@UEAAJPEBGAEBU_GUID@@PEAPEAX@Z @ 0x180597A40
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_GetItemByAppPath@CAppResolver@@AEAAJPEBG_NAEBU_GUID@@PEAPEAX@Z @ 0x180598BD4 (-_GetItemByAppPath@CAppResolver@@AEAAJPEBG_NAEBU_GUID@@PEAPEAX@Z.c)
+ */
+
+__int64 __fastcall CAppResolver::GetItemByAppPath(
+        CAppResolver *this,
+        const unsigned __int16 *a2,
+        const struct _GUID *a3,
+        void **a4)
+{
+  return CAppResolver::_GetItemByAppPath((CAppResolver *)((char *)this - 24), a2, 0, a3, a4);
+}

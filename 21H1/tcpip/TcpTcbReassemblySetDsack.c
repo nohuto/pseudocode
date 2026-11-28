@@ -1,0 +1,64 @@
+/*
+ * XREFs of TcpTcbReassemblySetDsack @ 0x1C000CDD0
+ * Callers:
+ *     TcpTcbReassemblyRetrieveSegments @ 0x1C000D3A8 (TcpTcbReassemblyRetrieveSegments.c)
+ *     TcpTcbReassemblyInsertSegment @ 0x1C000D798 (TcpTcbReassemblyInsertSegment.c)
+ *     TcpTcbCarefulDatagram @ 0x1C001AB90 (TcpTcbCarefulDatagram.c)
+ * Callees:
+ *     TcpTcbSetReassembly @ 0x1C000EC2C (TcpTcbSetReassembly.c)
+ *     TcpTcbReassemblyAllocateState @ 0x1C007EF90 (TcpTcbReassemblyAllocateState.c)
+ */
+
+__int64 __fastcall TcpTcbReassemblySetDsack(__int64 a1, int a2, int a3)
+{
+  __int64 v6; // r8
+  int v7; // ecx
+  int v8; // eax
+  int v9; // r9d
+  __int64 v10; // rdx
+  __int64 v11; // rax
+  __int64 result; // rax
+
+  if ( (*(_BYTE *)(a1 + 681) & 1) == 0 )
+    return 3221225659LL;
+  if ( *(_QWORD *)(a1 + 792) || (result = TcpTcbReassemblyAllocateState(), !(_DWORD)result) )
+  {
+    v6 = *(_QWORD *)(a1 + 792);
+    v7 = a2 + a3;
+    v8 = *(_DWORD *)(v6 + 48);
+    v9 = *(_DWORD *)(v6 + 44);
+    v10 = (unsigned int)(v8 + v9);
+    if ( v8 )
+    {
+      if ( a2 - v9 >= 0 )
+      {
+        if ( a2 - (int)v10 <= 0 && v7 - (int)v10 > 0 )
+          *(_DWORD *)(v6 + 48) = v7 - v9;
+        goto LABEL_6;
+      }
+      if ( v7 - v9 < 0 )
+      {
+LABEL_6:
+        LOBYTE(v10) = 1;
+        TcpTcbSetReassembly(a1, v10);
+        return 0LL;
+      }
+      *(_DWORD *)(v6 + 44) = a2;
+      v11 = *(_QWORD *)(a1 + 792);
+      if ( v7 - (int)v10 <= 0 )
+      {
+        v10 = (unsigned int)(v10 - a2);
+        *(_DWORD *)(v11 + 48) = v10;
+        goto LABEL_6;
+      }
+    }
+    else
+    {
+      *(_DWORD *)(v6 + 44) = a2;
+      v11 = *(_QWORD *)(a1 + 792);
+    }
+    *(_DWORD *)(v11 + 48) = a3;
+    goto LABEL_6;
+  }
+  return result;
+}

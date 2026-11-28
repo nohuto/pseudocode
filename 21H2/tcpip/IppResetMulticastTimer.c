@@ -1,0 +1,55 @@
+/*
+ * XREFs of IppResetMulticastTimer @ 0x1C0099140
+ * Callers:
+ *     IppReconnectMulticastAddress @ 0x1C008F090 (IppReconnectMulticastAddress.c)
+ *     IppModifyMulticastGroupUnderLock @ 0x1C0098704 (IppModifyMulticastGroupUnderLock.c)
+ *     IppProcessMulticastDiscoveryTimeoutEvents @ 0x1C00989CC (IppProcessMulticastDiscoveryTimeoutEvents.c)
+ *     IppProcessMulticastDiscoveryQueryForSingleGroup @ 0x1C0174914 (IppProcessMulticastDiscoveryQueryForSingleGroup.c)
+ * Callees:
+ *     TtStartTimerEx @ 0x1C0042E78 (TtStartTimerEx.c)
+ *     CarAcquireCacheAwareReference @ 0x1C00860E8 (CarAcquireCacheAwareReference.c)
+ *     IppTimerUpdateNextExpirationTick @ 0x1C0087298 (IppTimerUpdateNextExpirationTick.c)
+ *     TtStopTimer @ 0x1C0099448 (TtStopTimer.c)
+ */
+
+void __fastcall IppResetMulticastTimer(__int64 a1, __int64 a2, __int64 a3, unsigned int a4, int a5, char a6)
+{
+  __int64 v6; // rbx
+  __int64 v9; // rdx
+  unsigned __int64 v10; // rdi
+  unsigned int v11; // eax
+  unsigned int started; // eax
+
+  v6 = *(_QWORD *)(a3 + 8);
+  v9 = *(_QWORD *)a2;
+  v10 = MEMORY[0xFFFFF78000000008] / 0x2710uLL / 0x1F4;
+  if ( *(_QWORD *)a2 == a2 )
+    goto LABEL_13;
+  v11 = 0;
+  if ( (unsigned int)(*(_DWORD *)(a2 + 20) - v10) <= 0x7FFFFFFF )
+    v11 = *(_DWORD *)(a2 + 20) - v10;
+  if ( v11 > a4 && !a6 )
+  {
+    if ( v9 != a2 )
+    {
+      TtStopTimer(a1, a2);
+      goto LABEL_8;
+    }
+LABEL_13:
+    CarAcquireCacheAwareReference(*(_QWORD *)(a3 + 32), 1);
+LABEL_8:
+    if ( !a5 && (*(_BYTE *)(v6 + 410) & 4) == 0 )
+    {
+      _InterlockedIncrement((volatile signed __int32 *)(v6 + 152));
+      IoQueueWorkItem(
+        *(PIO_WORKITEM *)(v6 + 752),
+        (PIO_WORKITEM_ROUTINE)IppMulticastWorkerRoutine,
+        DelayedWorkQueue,
+        (PVOID)v6);
+      *(_BYTE *)(v6 + 410) |= 4u;
+    }
+    started = TtStartTimerEx(a1, a2, v10, a5);
+    if ( started )
+      IppTimerUpdateNextExpirationTick(v10, started);
+  }
+}

@@ -1,0 +1,24 @@
+/*
+ * XREFs of IppFindOrCreateNeighbor @ 0x1C01849CC
+ * Callers:
+ *     IppRedirectPath @ 0x1C018B530 (IppRedirectPath.c)
+ *     IppCommitSetAllMfeParameters @ 0x1C0191E40 (IppCommitSetAllMfeParameters.c)
+ * Callees:
+ *     IppFindOrCreateNeighborUnderLock @ 0x1C0096EC4 (IppFindOrCreateNeighborUnderLock.c)
+ */
+
+_LIST_ENTRY **__fastcall IppFindOrCreateNeighbor(__int64 a1, _LIST_ENTRY *a2, const void *a3, unsigned int a4)
+{
+  __int64 v4; // rbx
+  _LIST_ENTRY **NeighborUnderLock; // rbx
+  struct _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
+
+  v4 = a1 + 288;
+  memset(&LockHandle, 0, sizeof(LockHandle));
+  KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 288), &LockHandle);
+  while ( *(_DWORD *)(v4 + 8) )
+    ;
+  NeighborUnderLock = IppFindOrCreateNeighborUnderLock(a1, a2, a3, a4);
+  KeReleaseInStackQueuedSpinLock(&LockHandle);
+  return NeighborUnderLock;
+}

@@ -1,0 +1,30 @@
+/*
+ * XREFs of ??$FrameModule_CreateInnerObjectImpl@VCCommandModuleInner@@$1?g_szFolderBandModuleInner@@3QBGB@@YAJPEAPEAUIUnknown@@@Z @ 0x1800F0110
+ * Callers:
+ *     ?CreateInnerObject@CCommandModule@@UEAAJPEAPEAUIUnknown@@@Z @ 0x1800992C0 (-CreateInnerObject@CCommandModule@@UEAAJPEAPEAUIUnknown@@@Z.c)
+ * Callees:
+ *     ?CreateWrapperForElement@@YAJPEAVElement@DirectUI@@AEBU_GUID@@PEAPEAX@Z @ 0x1800F02E4 (-CreateWrapperForElement@@YAJPEAVElement@DirectUI@@AEBU_GUID@@PEAPEAX@Z.c)
+ *     ?Create@CCommandModuleInner@@SAJPEAVElement@DirectUI@@PEAKPEAPEAV23@@Z @ 0x1800F0550 (-Create@CCommandModuleInner@@SAJPEAVElement@DirectUI@@PEAKPEAPEAV23@@Z.c)
+ *     __security_check_cookie @ 0x180156EB0 (__security_check_cookie.c)
+ */
+
+__int64 __fastcall FrameModule_CreateInnerObjectImpl<CCommandModuleInner,&unsigned short const near * const g_szFolderBandModuleInner>(
+        void **a1)
+{
+  int WrapperForElement; // ebx
+  const struct _GUID *v3; // rdx
+  struct DirectUI::Element *v5; // [rsp+20h] [rbp-28h] BYREF
+  unsigned int v6; // [rsp+28h] [rbp-20h] BYREF
+
+  WrapperForElement = CCommandModuleInner::Create(0LL, &v6, &v5);
+  if ( WrapperForElement >= 0 )
+  {
+    DirectUI::Element::SetID(v5, L"FolderBandModuleInner");
+    DirectUI::Element::SetLayoutPos(v5, 4);
+    DirectUI::Element::EndDefer(v5, v6);
+    WrapperForElement = CreateWrapperForElement(v5, v3, a1);
+    if ( WrapperForElement < 0 )
+      DirectUI::Element::Destroy(v5, 1);
+  }
+  return (unsigned int)WrapperForElement;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of _AppCustomizedMenuMap::GetActiveTool_::_1_::dtor$0 @ 0x1803C5A3B
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall AppCustomizedMenuMap::GetActiveTool_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  SRWSharedLock::~SRWSharedLock((RTL_SRWLOCK **)(a2 + 72));
+}

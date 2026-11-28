@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?GetQuery@CQueryWithLinguisticAlternatives@@UEAAJPEAPEAG@Z @ 0x1803486B0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CQueryWithLinguisticAlternatives::GetQuery(CQueryWithLinguisticAlternatives *this, char **a2)
+{
+  const WCHAR *v3; // r8
+
+  if ( !a2 )
+    return 2147942487LL;
+  v3 = &pszStart;
+  if ( *((_QWORD *)this + 4) )
+    v3 = (const WCHAR *)*((_QWORD *)this + 4);
+  return _AllocString<CTCoAllocPolicy>((__int64)this, (__int64)a2, v3, a2);
+}

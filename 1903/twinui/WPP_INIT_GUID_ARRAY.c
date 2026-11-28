@@ -1,0 +1,17 @@
+/*
+ * XREFs of WPP_INIT_GUID_ARRAY @ 0x1801118FC
+ * Callers:
+ *     DllMain @ 0x1800B7C7C (DllMain.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall WPP_INIT_GUID_ARRAY(const _GUID **Arr)
+{
+  WPP_REGISTRATION_GUIDS[0] = &WPP_ThisDir_CTLGUID_APPPOS;
+  qword_1805D2198 = (__int64)&WPP_ThisDir_CTLGUID_AUTOPLAYLIB;
+  qword_1805D21A0 = (__int64)&WPP_ThisDir_CTLGUID_SHAREANDDEVICESLIB;
+  qword_1805D21A8 = (__int64)&WPP_ThisDir_CTLGUID_MTCUILIB;
+  qword_1805D21B0 = (__int64)&WPP_ThisDir_CTLGUID_BACKSTACKMUSICPLAYLIB;
+  qword_1805D21B8 = (__int64)&WPP_ThisDir_CTLGUID_NOWPLAYINGSESSIONMANAGER;
+}

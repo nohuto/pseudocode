@@ -1,0 +1,69 @@
+/*
+ * XREFs of StrTrimA @ 0x180132BB0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     StrChrA @ 0x180058360 (StrChrA.c)
+ *     lstrlenA @ 0x180058740 (lstrlenA.c)
+ *     CharNextA @ 0x180059010 (CharNextA.c)
+ *     memmove @ 0x1800F32E3 (memmove.c)
+ */
+
+BOOL __stdcall StrTrimA(PSTR psz, PCSTR pszTrimChars)
+{
+  BOOL v2; // ebx
+  WORD *v5; // r14
+  WORD *v6; // rdi
+  const CHAR *v7; // rbp
+  WORD *v8; // rax
+  int v9; // eax
+
+  v2 = 0;
+  if ( psz && pszTrimChars )
+  {
+    v5 = 0LL;
+    v6 = (WORD *)psz;
+    if ( *psz )
+    {
+      do
+      {
+        if ( !StrChrA(pszTrimChars, *v6) )
+          break;
+        v6 = (WORD *)CharNextA((LPCSTR)v6);
+      }
+      while ( *(_BYTE *)v6 );
+    }
+    v7 = (const CHAR *)v6;
+    if ( *(_BYTE *)v6 )
+    {
+      do
+      {
+        if ( StrChrA(pszTrimChars, *v6) )
+        {
+          v8 = v6;
+          if ( v5 )
+            v8 = v5;
+          v5 = v8;
+        }
+        else
+        {
+          v5 = 0LL;
+        }
+        v6 = (WORD *)CharNextA((LPCSTR)v6);
+      }
+      while ( *(_BYTE *)v6 );
+      if ( v5 )
+      {
+        *(_BYTE *)v5 = 0;
+        v2 = 1;
+      }
+    }
+    if ( v7 > psz )
+    {
+      v9 = lstrlenA(v7);
+      memmove(psz, v7, v9 + 1);
+      return 1;
+    }
+  }
+  return v2;
+}

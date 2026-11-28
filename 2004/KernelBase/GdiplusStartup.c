@@ -1,0 +1,14 @@
+/*
+ * XREFs of GdiplusStartup @ 0x18010F750
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall GdiplusStartup(__int64 a1, __int64 a2, _OWORD *a3)
+{
+  if ( a3 )
+    *a3 = 0LL;
+  return 6LL;
+}

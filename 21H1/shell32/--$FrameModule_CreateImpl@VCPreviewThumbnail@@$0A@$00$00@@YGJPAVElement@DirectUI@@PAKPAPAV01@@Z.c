@@ -1,0 +1,54 @@
+/*
+ * XREFs of ??$FrameModule_CreateImpl@VCPreviewThumbnail@@$0A@$00$00@@YGJPAVElement@DirectUI@@PAKPAPAV01@@Z @ 0x698EC87D
+ * Callers:
+ *     ?CreateInstance@?$ClassInfo@VCPreviewThumbnail@@VCFrameModule@@V?$StandardCreator@VCPreviewThumbnail@@@DirectUI@@@DirectUI@@UAEJPAVElement@2@PAKPAPAV32@@Z @ 0x698F97B0 (-CreateInstance@-$ClassInfo@VCPreviewThumbnail@@VCFrameModule@@V-$StandardCreator@VCPreviewThumb.c)
+ * Callees:
+ *     ??0CPreviewThumbnail@@QAE@XZ @ 0x698EC92E (--0CPreviewThumbnail@@QAE@XZ.c)
+ *     @__security_check_cookie@4 @ 0x6997BDB0 (@__security_check_cookie@4.c)
+ */
+
+int __fastcall FrameModule_CreateImpl<CPreviewThumbnail,0,1,1>(
+        struct DirectUI::Layout *a1,
+        unsigned int *a2,
+        DirectUI::Element **a3)
+{
+  int v3; // edi
+  HANDLE ProcessHeap; // eax
+  CPreviewThumbnail *v5; // eax
+  DirectUI::Element *v6; // esi
+  SIZE_T v8; // [esp-4h] [ebp-1Ch]
+  struct DirectUI::Layout *v10; // [esp+10h] [ebp-8h] BYREF
+
+  LODWORD(v8) = 152;
+  *a3 = 0;
+  v3 = -2147024882;
+  v10 = a1;
+  ProcessHeap = GetProcessHeap();
+  v5 = (CPreviewThumbnail *)HeapAlloc(ProcessHeap, 8u, v8);
+  v6 = v5;
+  if ( v5 )
+  {
+    CPreviewThumbnail::CPreviewThumbnail(v5);
+    v3 = DirectUI::Element::Initialize(v6, 0, v10, a2);
+    if ( v3 >= 0 )
+    {
+      v3 = DirectUI::Element::SetActive(v6, 1);
+      if ( v3 >= 0 )
+      {
+        v3 = DirectUI::ShellBorderLayout::Create(&v10);
+        if ( v3 >= 0 )
+        {
+          v3 = DirectUI::Element::SetLayout(v6);
+          if ( v3 >= 0 )
+          {
+            *a3 = v6;
+            v6 = 0;
+          }
+        }
+      }
+    }
+    if ( v6 )
+      DirectUI::Element::Destroy(v6, 0);
+  }
+  return v3;
+}

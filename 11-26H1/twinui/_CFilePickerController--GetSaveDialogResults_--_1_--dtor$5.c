@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CFilePickerController::GetSaveDialogResults_::_1_::dtor$5 @ 0x1803C1077
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CFilePickerController::GetSaveDialogResults_::_1_::dtor_5(__int64 a1, __int64 a2)
+{
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(a2 + 120);
+}

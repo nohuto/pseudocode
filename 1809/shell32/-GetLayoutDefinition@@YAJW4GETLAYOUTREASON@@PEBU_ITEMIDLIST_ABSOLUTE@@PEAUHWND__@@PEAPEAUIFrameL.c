@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?GetLayoutDefinition@@YAJW4GETLAYOUTREASON@@PEBU_ITEMIDLIST_ABSOLUTE@@PEAUHWND__@@PEAPEAUIFrameLayoutDefinition@@@Z @ 0x18008C1B4
+ * Callers:
+ *     ?GetLayoutDefinitionAllowRedirect@@YAJW4GETLAYOUTREASON@@PEBU_ITEMIDLIST_ABSOLUTE@@PEAUHWND__@@AEBU_GUID@@PEAPEAUIFrameLayoutDefinition@@@Z @ 0x18008C128 (-GetLayoutDefinitionAllowRedirect@@YAJW4GETLAYOUTREASON@@PEBU_ITEMIDLIST_ABSOLUTE@@PEAUHWND__@@A.c)
+ *     ?_SwitchView@CExplorerBrowser@@AEAAJPEAUIShellFolder@@PEBU_ITEMIDLIST_ABSOLUTE@@HPEAVTelemetryCorrelationVectorServiceProvider@@@Z @ 0x1800E1F90 (-_SwitchView@CExplorerBrowser@@AEAAJPEAUIShellFolder@@PEBU_ITEMIDLIST_ABSOLUTE@@HPEAVTelemetryCo.c)
+ *     ?RefreshViewFrame@CExplorerBrowser@@UEAAJXZ @ 0x180108DE0 (-RefreshViewFrame@CExplorerBrowser@@UEAAJXZ.c)
+ * Callees:
+ *     SHCreateItemFromIDList @ 0x18003F9D0 (SHCreateItemFromIDList.c)
+ *     ?GetLayoutDefinitionFromItem@@YAJW4GETLAYOUTREASON@@PEAUIShellItem@@PEAUHWND__@@PEAPEAUIFrameLayoutDefinition@@@Z @ 0x18008C3F4 (-GetLayoutDefinitionFromItem@@YAJW4GETLAYOUTREASON@@PEAUIShellItem@@PEAUHWND__@@PEAPEAUIFrameLay.c)
+ *     __security_check_cookie @ 0x18010DC90 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180122960 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall GetLayoutDefinition(unsigned int a1, const ITEMIDLIST *a2, __int64 a3, _QWORD *a4)
+{
+  HRESULT LayoutDefinitionFromItem; // ebx
+  void *ppv; // [rsp+20h] [rbp-38h] BYREF
+
+  *a4 = 0LL;
+  LayoutDefinitionFromItem = SHCreateItemFromIDList(a2, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, &ppv);
+  if ( LayoutDefinitionFromItem >= 0 )
+  {
+    LayoutDefinitionFromItem = GetLayoutDefinitionFromItem(a1, ppv, a3, a4);
+    (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);
+  }
+  return (unsigned int)LayoutDefinitionFromItem;
+}

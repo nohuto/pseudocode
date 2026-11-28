@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?get_accRole@CSHAccessibleBase@@UEAAJUtagVARIANT@@PEAU2@@Z @ 0x1804E58D0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x180118FC0 (_guard_dispatch_icall_nop.c)
+ *     ?_ValidateAccChild@CSHAccessibleBase@@IEAAJPEAUtagVARIANT@@@Z @ 0x1804E51FC (-_ValidateAccChild@CSHAccessibleBase@@IEAAJPEAUtagVARIANT@@@Z.c)
+ */
+
+HRESULT __fastcall CSHAccessibleBase::get_accRole(CSHAccessibleBase *this, struct tagVARIANT *a2, VARIANTARG *pvarg)
+{
+  HRESULT result; // eax
+
+  VariantInit(pvarg);
+  result = CSHAccessibleBase::_ValidateAccChild(this, a2);
+  if ( result >= 0 )
+  {
+    if ( a2->lVal )
+    {
+      return -2147352573;
+    }
+    else
+    {
+      pvarg->vt = 3;
+      pvarg->lVal = (*(__int64 (__fastcall **)(CSHAccessibleBase *))(*(_QWORD *)this + 272LL))(this);
+      return 0;
+    }
+  }
+  return result;
+}

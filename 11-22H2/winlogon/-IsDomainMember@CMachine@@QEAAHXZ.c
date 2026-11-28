@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?IsDomainMember@CMachine@@QEAAHXZ @ 0x1400901E8
+ * Callers:
+ *     ?WlLockGetDelayLockInterval@@YAXPEAU_WLSM_GLOBAL_CONTEXT@@PEAK@Z @ 0x140087008 (-WlLockGetDelayLockInterval@@YAXPEAU_WLSM_GLOBAL_CONTEXT@@PEAK@Z.c)
+ * Callees:
+ *     WPP_SF_l @ 0x14001603C (WPP_SF_l.c)
+ */
+
+__int64 __fastcall CMachine::IsDomainMember(CMachine *this)
+{
+  unsigned int v2; // ebx
+  _NETSETUP_JOIN_STATUS BufferType; // [rsp+30h] [rbp+8h] BYREF
+  LPWSTR NameBuffer; // [rsp+38h] [rbp+10h] BYREF
+
+  RtlEnterCriticalSection((PRTL_CRITICAL_SECTION)((char *)this + 16));
+  v2 = 0;
+  if ( *((_DWORD *)this + 18) == -1 )
+  {
+    if ( NetGetJoinInformation(0LL, &NameBuffer, &BufferType) )
+    {
+      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
+        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0
+        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      {
+        WPP_SF_l(*((_QWORD *)WPP_GLOBAL_Control + 2), 13LL, (__int64)&WPP_db68c19c78123ea0a6fc533c58860fdd_Traceguids);
+      }
+      *((_DWORD *)this + 18) = 0;
+    }
+    else
+    {
+      NetApiBufferFree(NameBuffer);
+      *((_DWORD *)this + 18) = BufferType == NetSetupDomainName;
+    }
+  }
+  RtlLeaveCriticalSection((PRTL_CRITICAL_SECTION)((char *)this + 16));
+  LOBYTE(v2) = *((_DWORD *)this + 18) != 0;
+  return v2;
+}

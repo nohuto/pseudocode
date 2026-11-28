@@ -1,0 +1,32 @@
+/*
+ * XREFs of ??$WrapWithTask@V_lambda_816eddb30843e3f215284a68aa765259_@@@ComTaskPool@Internal@Windows@@SA?AV?$ComPtr@UIComPoolTask@Internal@Windows@@@WRL@Microsoft@@$$QEAV_lambda_816eddb30843e3f215284a68aa765259_@@@Z @ 0x1803A2C84
+ * Callers:
+ *     ?_ProcessFocusChangedEventAsync@InputDialMenuStateModel@@AEAAJPEAUHWND__@@@Z @ 0x1803A7CD0 (-_ProcessFocusChangedEventAsync@InputDialMenuStateModel@@AEAAJPEAUHWND__@@@Z.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1801D8F40 (_guard_dispatch_icall_nop.c)
+ *     ??$Make@V?$CTaskWrapper@V_lambda_816eddb30843e3f215284a68aa765259_@@@ComTaskPool@Internal@Windows@@V_lambda_816eddb30843e3f215284a68aa765259_@@@Details@WRL@Microsoft@@YA?AV?$ComPtr@V?$CTaskWrapper@V_lambda_816eddb30843e3f215284a68aa765259_@@@ComTaskPool@Internal@Windows@@@12@$$QEAV_lambda_816eddb30843e3f215284a68aa765259_@@@Z @ 0x1803A28B4 (--$Make@V-$CTaskWrapper@V_lambda_816eddb30843e3f215284a68aa765259_@@@ComTaskPool@Internal@Window.c)
+ */
+
+_QWORD *__fastcall Windows::Internal::ComTaskPool::WrapWithTask<_lambda_816eddb30843e3f215284a68aa765259_>(
+        _QWORD *a1,
+        _OWORD *a2)
+{
+  __int64 *v3; // rax
+  __int64 v4; // rdx
+  __int64 v5; // rcx
+  __int64 v7; // [rsp+30h] [rbp+8h] BYREF
+
+  v3 = Microsoft::WRL::Details::Make<Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_816eddb30843e3f215284a68aa765259_>,_lambda_816eddb30843e3f215284a68aa765259_>(
+         &v7,
+         a2);
+  v4 = *v3;
+  *v3 = 0LL;
+  v5 = v7;
+  *a1 = v4;
+  if ( v5 )
+  {
+    v7 = 0LL;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
+  }
+  return a1;
+}

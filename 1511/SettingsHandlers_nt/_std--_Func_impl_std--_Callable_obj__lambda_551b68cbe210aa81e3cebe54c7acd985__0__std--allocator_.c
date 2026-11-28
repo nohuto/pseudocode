@@ -1,0 +1,12 @@
+/*
+ * XREFs of _std::_Func_impl_std::_Callable_obj__lambda_551b68cbe210aa81e3cebe54c7acd985__0__std::allocator_std::_Func_class_void_unsigned_char_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil____void_unsigned_char_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_::_Move_::_1_::dtor$0 @ 0x180111250
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_Add_vtordisp2@?$basic_ios@GU?$char_traits@G@std@@@std@@UEAAXXZ @ 0x18000E4E0 (-_Add_vtordisp2@-$basic_ios@GU-$char_traits@G@std@@@std@@UEAAXXZ.c)
+ */
+
+void std::_Func_impl_std::_Callable_obj__lambda_551b68cbe210aa81e3cebe54c7acd985__0__std::allocator_std::_Func_class_void_unsigned_char_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil____void_unsigned_char_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_::_Move_::_1_::dtor_0()
+{
+  std::basic_ios<unsigned short>::_Add_vtordisp2();
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of _Concurrency::details::_Task_impl_base::_CancelWithException_::_1_::dtor$3 @ 0x18023AADF
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAX_K@Z @ 0x18000F124 (--3@YAXPEAX_K@Z.c)
+ */
+
+void __fastcall Concurrency::details::_Task_impl_base::_CancelWithException_::_1_::dtor_3(__int64 a1, __int64 a2)
+{
+  operator delete(*(void **)(a2 + 128));
+}

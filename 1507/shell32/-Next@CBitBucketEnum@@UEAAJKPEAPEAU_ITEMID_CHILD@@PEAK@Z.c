@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?Next@CBitBucketEnum@@UEAAJKPEAPEAU_ITEMID_CHILD@@PEAK@Z @ 0x1802B8C00
+ * Callers:
+ *     <none>
+ * Callees:
+ *     SHILCloneFirst @ 0x1800AD25C (SHILCloneFirst.c)
+ *     DPA_GetPtr @ 0x1800AD390 (DPA_GetPtr.c)
+ *     ?_BuildEnumDPA@CBitBucketEnum@@AEAAJXZ @ 0x1802B9540 (-_BuildEnumDPA@CBitBucketEnum@@AEAAJXZ.c)
+ */
+
+__int64 __fastcall CBitBucketEnum::Next(HDPA *this, __int64 a2, LPITEMIDLIST *a3, unsigned int *a4)
+{
+  unsigned int v4; // ebx
+  __int64 result; // rax
+  const ITEMIDLIST *Ptr; // rax
+
+  v4 = 0;
+  *a3 = 0LL;
+  result = CBitBucketEnum::_BuildEnumDPA((CBitBucketEnum *)this);
+  if ( (int)result >= 0 )
+  {
+    Ptr = (const ITEMIDLIST *)g_pfn_DPA_GetPtr(this[3], *((int *)this + 8));
+    if ( Ptr )
+    {
+      result = SHILCloneFirst(Ptr, a3);
+      ++*((_DWORD *)this + 8);
+    }
+    else
+    {
+      result = 1LL;
+    }
+  }
+  if ( a4 )
+  {
+    LOBYTE(v4) = (_DWORD)result == 0;
+    *a4 = v4;
+  }
+  return result;
+}

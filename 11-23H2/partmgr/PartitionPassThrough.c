@@ -1,10 +1,10 @@
 /*
- * XREFs of PartitionPassThrough @ 0x1C00027B4
+ * XREFs of PartitionPassThrough @ 0x1C00027E4
  * Callers:
- *     PartitionIoctlBandmgmt @ 0x1C001C20C (PartitionIoctlBandmgmt.c)
- *     PartitionIoctlQueryProperty @ 0x1C001C65C (PartitionIoctlQueryProperty.c)
+ *     PartitionIoctlBandmgmt @ 0x1C001D5FC (PartitionIoctlBandmgmt.c)
+ *     PartitionIoctlQueryProperty @ 0x1C001DA4C (PartitionIoctlQueryProperty.c)
  * Callees:
- *     PartitionSendRequest @ 0x1C0002A90 (PartitionSendRequest.c)
+ *     PartitionSendRequest @ 0x1C0002AC0 (PartitionSendRequest.c)
  */
 
 __int64 __fastcall PartitionPassThrough(__int64 a1, __int64 a2)

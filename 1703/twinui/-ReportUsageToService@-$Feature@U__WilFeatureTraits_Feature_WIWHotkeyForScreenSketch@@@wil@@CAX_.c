@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?ReportUsageToService@?$Feature@U__WilFeatureTraits_Feature_WIWHotkeyForScreenSketch@@@wil@@CAX_NW4ReportingKind@2@_K@Z @ 0x18028A470
+ * Callers:
+ *     ?OnMessage@CImmersiveHotkeyNotification@@UEAAJI_K_J@Z @ 0x1800FC160 (-OnMessage@CImmersiveHotkeyNotification@@UEAAJI_K_J@Z.c)
+ * Callees:
+ *     ?wil_details_FeaturePropertyCache_ReportUsageToService@@YAXPEATwil_details_FeaturePropertyCache@@IPEBUFEATURE_LOGGED_TRAITS@@HW4wil_ReportingKind@@_K@Z @ 0x18004B990 (-wil_details_FeaturePropertyCache_ReportUsageToService@@YAXPEATwil_details_FeaturePropertyCache@.c)
+ *     ?GetCachedFeatureEnabledState@?$Feature@U__WilFeatureTraits_Feature_WIWHotkeyForScreenSketch@@@wil@@CA?AW4wil_details_CachedFeatureEnabledState@@_N@Z @ 0x180289F54 (-GetCachedFeatureEnabledState@-$Feature@U__WilFeatureTraits_Feature_WIWHotkeyForScreenSketch@@@w.c)
+ */
+
+// local variable allocation has failed, the output may be wrong!
+void __fastcall wil::Feature<__WilFeatureTraits_Feature_WIWHotkeyForScreenSketch>::ReportUsageToService(
+        bool enabled,
+        wil::ReportingKind kind,
+        unsigned __int64 addend)
+{
+  __int16 v3; // [rsp+34h] [rbp-14h]
+  unsigned __int64 loggedTraits; // [rsp+60h] [rbp+18h] OVERLAPPED BYREF
+
+  loggedTraits = addend;
+  if ( (*(_BYTE *)&`wil::Feature<__WilFeatureTraits_Feature_WIWHotkeyForScreenSketch>::GetFeaturePropertyCache'::`2'::data.cache & 0x30) == 0 )
+    wil::Feature<__WilFeatureTraits_Feature_WIWHotkeyForScreenSketch>::GetCachedFeatureEnabledState(enabled);
+  LOBYTE(v3) = 0;
+  LODWORD(loggedTraits) = 0;
+  WORD2(loggedTraits) = v3;
+  wil_details_FeaturePropertyCache_ReportUsageToService(
+    &`wil::Feature<__WilFeatureTraits_Feature_WIWHotkeyForScreenSketch>::GetFeaturePropertyCache'::`2'::data,
+    0x93B2C5u,
+    (const FEATURE_LOGGED_TRAITS *)&loggedTraits,
+    0,
+    wil_ReportingKind_DeviceUsage);
+}

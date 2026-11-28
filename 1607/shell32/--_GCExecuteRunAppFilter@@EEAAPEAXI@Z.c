@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??_GCExecuteRunAppFilter@@EEAAPEAXI@Z @ 0x1805530B4
+ * Callers:
+ *     ??_ECExecuteRunAppFilter@@GBA@EAAPEAXI@Z @ 0x1801C2E00 (--_ECExecuteRunAppFilter@@GBA@EAAPEAXI@Z.c)
+ *     ?Release@CExecuteRunAppFilter@@UEAAKXZ @ 0x1805531B0 (-Release@CExecuteRunAppFilter@@UEAAKXZ.c)
+ * Callees:
+ *     ??3CZeroInitNew@@SAXPEAX@Z @ 0x180053B00 (--3CZeroInitNew@@SAXPEAX@Z.c)
+ *     ??1CExecuteRunAppFilter@@EEAA@XZ @ 0x180553084 (--1CExecuteRunAppFilter@@EEAA@XZ.c)
+ */
+
+CExecuteRunAppFilter *__fastcall CExecuteRunAppFilter::`scalar deleting destructor'(
+        CExecuteRunAppFilter *this,
+        char a2)
+{
+  CExecuteRunAppFilter::~CExecuteRunAppFilter(this);
+  if ( (a2 & 1) != 0 )
+    CZeroInitNew::operator delete(this);
+  return this;
+}

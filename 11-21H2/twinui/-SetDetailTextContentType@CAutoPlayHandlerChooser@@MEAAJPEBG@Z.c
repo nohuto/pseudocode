@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?SetDetailTextContentType@CAutoPlayHandlerChooser@@MEAAJPEBG@Z @ 0x180168250
+ * Callers:
+ *     ?_ShowDialog@CAutoplayDialog@@AEAAJXZ @ 0x180171E24 (-_ShowDialog@CAutoplayDialog@@AEAAJXZ.c)
+ * Callees:
+ *     SHFormatResMessageArgAlloc @ 0x1803FBD0C (SHFormatResMessageArgAlloc.c)
+ */
+
+__int64 __fastcall CAutoPlayHandlerChooser::SetDetailTextContentType(LPVOID *this, const unsigned __int16 *a2)
+{
+  char *v2; // rbx
+  __int64 result; // rax
+
+  v2 = (char *)(this + 32);
+  CoTaskMemFree(this[32]);
+  result = SHFormatResMessageArgAlloc(&_ImageBase, 9992LL, v2);
+  if ( (int)result >= 0 )
+  {
+    CoTaskMemFree(this[39]);
+    return SHFormatResMessageArgAlloc(&_ImageBase, 9978LL, this + 39);
+  }
+  return result;
+}

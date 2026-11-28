@@ -1,0 +1,12 @@
+/*
+ * XREFs of IsUserAnAdmin @ 0x1802752A0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+BOOL __stdcall IsUserAnAdmin()
+{
+  return SHTestTokenMembership(0LL, 0x220u);
+}

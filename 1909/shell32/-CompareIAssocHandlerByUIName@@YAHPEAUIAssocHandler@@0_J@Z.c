@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?CompareIAssocHandlerByUIName@@YAHPEAUIAssocHandler@@0_J@Z @ 0x18037BDE0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie @ 0x180105D80 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1801183B0 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CompareIAssocHandlerByUIName(void *p1, void *p2, LPARAM lParam)
+{
+  unsigned int v4; // ebx
+  LPCWCH lpString2; // [rsp+50h] [rbp-28h] BYREF
+  LPCWCH lpString1; // [rsp+58h] [rbp-20h] BYREF
+
+  v4 = 0;
+  if ( (*(int (__fastcall **)(void *, LPCWCH *, LPARAM))(*(_QWORD *)p1 + 32LL))(p1, &lpString1, lParam) >= 0 )
+  {
+    if ( (*(int (__fastcall **)(void *, LPCWCH *))(*(_QWORD *)p2 + 32LL))(p2, &lpString2) >= 0 )
+    {
+      v4 = CompareStringEx(0LL, 1u, lpString1, -1, lpString2, -1, 0LL, 0LL, 0LL) - 2;
+      CoTaskMemFree((LPVOID)lpString2);
+    }
+    CoTaskMemFree((LPVOID)lpString1);
+  }
+  return v4;
+}

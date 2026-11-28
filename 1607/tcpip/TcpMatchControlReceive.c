@@ -1,0 +1,92 @@
+/*
+ * XREFs of TcpMatchControlReceive @ 0x1C00B76EC
+ * Callers:
+ *     TcpControlReceive @ 0x1C00B760C (TcpControlReceive.c)
+ * Callees:
+ *     TcpDereferenceTcb @ 0x1C000AC98 (TcpDereferenceTcb.c)
+ *     TcpGetAndWriteLockPartitionAtDpcLevel @ 0x1C001C07C (TcpGetAndWriteLockPartitionAtDpcLevel.c)
+ *     InetInspectReceiveControlMessage @ 0x1C0028AD8 (InetInspectReceiveControlMessage.c)
+ *     INET_UNALIGNED_ADDR_EQUAL @ 0x1C0038DF8 (INET_UNALIGNED_ADDR_EQUAL.c)
+ *     TcpComputeHashKey @ 0x1C00B7A44 (TcpComputeHashKey.c)
+ *     TcpRefreshMssAndRetransmitTcbSend @ 0x1C011B948 (TcpRefreshMssAndRetransmitTcbSend.c)
+ */
+
+void __fastcall TcpMatchControlReceive(__int64 a1, __int64 a2, __int16 a3, int a4)
+{
+  unsigned __int16 v6; // r14
+  unsigned int v8; // ebx
+  PKSPIN_LOCK *v9; // r15
+  PRTL_DYNAMIC_HASH_TABLE_ENTRY i; // rax
+  __int64 p_Blink; // rbx
+  __int64 *v12; // rdx
+  __int16 v13; // ax
+  bool v14; // zf
+  KSPIN_LOCK *v15; // rcx
+  __int16 v16; // ax
+  _RTL_DYNAMIC_HASH_TABLE_CONTEXT Context; // [rsp+30h] [rbp-48h] BYREF
+  struct _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+48h] [rbp-30h] BYREF
+
+  v6 = a4;
+  v8 = TcpComputeHashKey(a1, *(_QWORD *)(a2 + 32), *(_QWORD *)(a2 + 24), a4, a3, 1);
+  *(_OWORD *)&Context.ChainHead = 0LL;
+  v9 = TcpGetAndWriteLockPartitionAtDpcLevel(v8, &LockHandle);
+  for ( i = RtlLookupEntryHashTable((PRTL_DYNAMIC_HASH_TABLE)v9[1], v8, &Context);
+        ;
+        i = RtlGetNextEntryHashTable((PRTL_DYNAMIC_HASH_TABLE)v9[1], &Context) )
+  {
+    if ( !i )
+    {
+      *(_DWORD *)(*(_QWORD *)(a2 + 8) + 140LL) = -1073741249;
+      KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
+      return;
+    }
+    p_Blink = (__int64)&i[-2].Linkage.Blink;
+    if ( WORD1(i[3].Linkage.Flink) == v6 && *(_WORD *)(p_Blink + 112) == a3 && *(_QWORD *)(p_Blink + 16) == a1 )
+    {
+      v12 = *(__int64 **)(p_Blink + 24);
+      if ( *(_QWORD *)(*v12 + 16) == *(_QWORD *)(*(_QWORD *)(a2 + 32) + 16LL)
+        && INET_UNALIGNED_ADDR_EQUAL(*(_WORD *)(a1 + 24), v12[2], *(_QWORD *)(a2 + 24)) )
+      {
+        break;
+      }
+    }
+  }
+  _InterlockedIncrement((volatile signed __int32 *)(p_Blink + 104));
+  KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
+  KeAcquireSpinLockAtDpcLevel((PKSPIN_LOCK)p_Blink);
+  if ( (*(_DWORD *)(p_Blink + 116) & 4) == 0
+    || !(unsigned int)InetInspectReceiveControlMessage(*(_QWORD *)(p_Blink + 640), *(_WORD *)(a1 + 24), 6, a3, v6, a2) )
+  {
+    goto LABEL_19;
+  }
+  v13 = *(_WORD *)(a1 + 24);
+  if ( v13 == 23 )
+  {
+    v14 = *(_BYTE *)(a2 + 152) == 2;
+    goto LABEL_12;
+  }
+  if ( v13 != 2 || *(_BYTE *)(a2 + 152) != 3 )
+  {
+LABEL_19:
+    v15 = (KSPIN_LOCK *)p_Blink;
+    goto LABEL_13;
+  }
+  v14 = *(_BYTE *)(a2 + 153) == 4;
+LABEL_12:
+  v15 = (KSPIN_LOCK *)p_Blink;
+  if ( !v14 )
+  {
+LABEL_13:
+    KeReleaseSpinLockFromDpcLevel(v15);
+    goto LABEL_14;
+  }
+  TcpRefreshMssAndRetransmitTcbSend(p_Blink, *(_QWORD *)(a2 + 72));
+LABEL_14:
+  TcpDereferenceTcb(p_Blink);
+  v16 = *(_WORD *)(p_Blink + 560);
+  if ( v16 )
+  {
+    if ( (v16 & 1) != 0 )
+      ++*(_QWORD *)(**(_QWORD **)(p_Blink + 664) + 40LL);
+  }
+}

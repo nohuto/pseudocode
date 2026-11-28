@@ -1,9 +1,9 @@
 /*
- * XREFs of ?PmLogError@@YAXPEAU_DEVICE_EXTENSION@@0J@Z @ 0x1C0027074
+ * XREFs of ?PmLogError@@YAXPEAU_DEVICE_EXTENSION@@0J@Z @ 0x1C00285AC
  * Callers:
- *     ?PmIsRedundantPath@@YAJPEAU_DEVICE_EXTENSION@@0PEAE@Z @ 0x1C0026C38 (-PmIsRedundantPath@@YAJPEAU_DEVICE_EXTENSION@@0PEAE@Z.c)
+ *     ?PmIsRedundantPath@@YAJPEAU_DEVICE_EXTENSION@@0PEAE@Z @ 0x1C0028170 (-PmIsRedundantPath@@YAJPEAU_DEVICE_EXTENSION@@0PEAE@Z.c)
  * Callees:
- *     RtlStringCbPrintfW @ 0x1C0007B40 (RtlStringCbPrintfW.c)
+ *     RtlStringCbPrintfW @ 0x1C0007B90 (RtlStringCbPrintfW.c)
  */
 
 void __fastcall PmLogError(PVOID *a1, struct _DEVICE_EXTENSION *a2, int a3)
@@ -16,7 +16,7 @@ void __fastcall PmLogError(PVOID *a1, struct _DEVICE_EXTENSION *a2, int a3)
   char *Pool2; // rax
   void *v12; // rbx
   int v13; // ecx
-  struct _DEVICE_OBJECT *v14; // rcx
+  _DEVICE_OBJECT *v14; // rcx
 
   ErrorLogEntry = (wchar_t *)IoAllocateErrorLogEntry(a1[1], 0xB0u);
   v7 = ErrorLogEntry;
@@ -48,7 +48,7 @@ void __fastcall PmLogError(PVOID *a1, struct _DEVICE_EXTENSION *a2, int a3)
         *(_DWORD *)Pool2 = 2621441;
         *(GUID *)(Pool2 + 4) = GUID_IO_DISK_CLONE_ARRIVAL;
         *((_DWORD *)Pool2 + 9) = v13;
-        v14 = (struct _DEVICE_OBJECT *)*((_QWORD *)a2 + 3);
+        v14 = (_DEVICE_OBJECT *)*((_QWORD *)a2 + 3);
         *((_QWORD *)Pool2 + 3) = 0LL;
         IoReportTargetDeviceChangeAsynchronous(v14, Pool2, 0LL, 0LL);
         ExFreePoolWithTag(v12, 0);

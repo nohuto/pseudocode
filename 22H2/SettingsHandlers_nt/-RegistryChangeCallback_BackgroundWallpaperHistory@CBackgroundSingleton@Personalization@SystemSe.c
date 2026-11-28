@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?RegistryChangeCallback_BackgroundWallpaperHistory@CBackgroundSingleton@Personalization@SystemSettings@@CAXPEAX@Z @ 0x180128150
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$_Notify@V_lambda_40f301f94954b4fa16933ba3c1bd82e1_@@@?$CSingletonHelper@W4BackgroundNotification@Personalization@SystemSettings@@@DataModel@SystemSettings@@AEAAXAEBV_lambda_40f301f94954b4fa16933ba3c1bd82e1_@@@Z @ 0x180128C1C (--$_Notify@V_lambda_40f301f94954b4fa16933ba3c1bd82e1_@@@-$CSingletonHelper@W4BackgroundNotificat.c)
+ */
+
+void __fastcall SystemSettings::Personalization::CBackgroundSingleton::RegistryChangeCallback_BackgroundWallpaperHistory(
+        void *a1)
+{
+  int v1; // [rsp+30h] [rbp+8h] BYREF
+  int *v2; // [rsp+38h] [rbp+10h] BYREF
+
+  v1 = 7;
+  v2 = &v1;
+  SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::Personalization::BackgroundNotification>::_Notify<_lambda_40f301f94954b4fa16933ba3c1bd82e1_>(
+    a1,
+    &v2);
+}

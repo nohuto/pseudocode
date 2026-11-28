@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?SetUnsupportedFolderName@CSlideshowSingleton@Personalization@SystemSettings@@UEAAJPEBG@Z @ 0x180173B30
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall SystemSettings::Personalization::CSlideshowSingleton::SetUnsupportedFolderName(
+        SystemSettings::Personalization::CSlideshowSingleton *this,
+        size_t *a2)
+{
+  if ( !a2 )
+    a2 = (size_t *)&pszDefault;
+  return StringCchCopyW((unsigned __int16 *)this + 4, 0x104uLL, a2);
+}

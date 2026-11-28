@@ -1,0 +1,63 @@
+/*
+ * XREFs of ?GetIssuerName@CTrustedCertificate@@UEAAJPEAPEAG@Z @ 0x180210390
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$_AllocStringWorker@VCTCoAllocPolicy@@@@YAJPEAXKPEBG_K2PEAPEAG@Z @ 0x18006A8FC (--$_AllocStringWorker@VCTCoAllocPolicy@@@@YAJPEAXKPEBG_K2PEAPEAG@Z.c)
+ *     WPP_SF_ @ 0x1801E6538 (WPP_SF_.c)
+ *     WPP_SF_D @ 0x1801E6558 (WPP_SF_D.c)
+ */
+
+__int64 __fastcall CTrustedCertificate::GetIssuerName(CTrustedCertificate *this, unsigned __int16 **a2)
+{
+  unsigned __int64 v4; // rcx
+  unsigned int v5; // ebx
+  const wchar_t *v6; // r8
+  __int64 v7; // rcx
+  unsigned __int64 v8; // r9
+  int v9; // eax
+  __int64 v11; // [rsp+20h] [rbp-28h]
+
+  v4 = WPP_GLOBAL_Control;
+  if ( (_UNKNOWN *)WPP_GLOBAL_Control != &WPP_GLOBAL_Control
+    && *(_BYTE *)(WPP_GLOBAL_Control + 25LL) >= 5u
+    && (*(_DWORD *)(WPP_GLOBAL_Control + 28LL) & 0x20000) != 0 )
+  {
+    WPP_SF_(*(_QWORD *)(WPP_GLOBAL_Control + 16LL), 0x13u, &WPP_5b2ce69c61c93bded1cfa7bcdc70b703_Traceguids);
+  }
+  *a2 = 0LL;
+  v5 = 0;
+  v6 = (const wchar_t *)*((_QWORD *)this + 8);
+  if ( v6 )
+  {
+    v8 = -1LL;
+    do
+      ++v8;
+    while ( v6[v8] );
+    v9 = _AllocStringWorker<CTCoAllocPolicy>(v4, (__int64)a2, v6, v8, v11, a2);
+    v5 = v9;
+    if ( v9 < 0 )
+    {
+      v7 = WPP_GLOBAL_Control;
+      if ( (_UNKNOWN *)WPP_GLOBAL_Control == &WPP_GLOBAL_Control )
+        return v5;
+      if ( *(_BYTE *)(WPP_GLOBAL_Control + 25LL) < 2u || (*(_DWORD *)(WPP_GLOBAL_Control + 28LL) & 0x20000) == 0 )
+        goto LABEL_18;
+      WPP_SF_D(*(_QWORD *)(WPP_GLOBAL_Control + 16LL), 0x15u, &WPP_5b2ce69c61c93bded1cfa7bcdc70b703_Traceguids, v9);
+    }
+    goto LABEL_17;
+  }
+  v7 = WPP_GLOBAL_Control;
+  if ( (_UNKNOWN *)WPP_GLOBAL_Control == &WPP_GLOBAL_Control )
+    return v5;
+  if ( *(_BYTE *)(WPP_GLOBAL_Control + 25LL) >= 2u && (*(_DWORD *)(WPP_GLOBAL_Control + 28LL) & 0x20000) != 0 )
+  {
+    WPP_SF_(*(_QWORD *)(WPP_GLOBAL_Control + 16LL), 0x14u, &WPP_5b2ce69c61c93bded1cfa7bcdc70b703_Traceguids);
+LABEL_17:
+    v7 = WPP_GLOBAL_Control;
+  }
+LABEL_18:
+  if ( (_UNKNOWN *)v7 != &WPP_GLOBAL_Control && *(_BYTE *)(v7 + 25) >= 5u && (*(_DWORD *)(v7 + 28) & 0x20000) != 0 )
+    WPP_SF_(*(_QWORD *)(v7 + 16), 0x16u, &WPP_5b2ce69c61c93bded1cfa7bcdc70b703_Traceguids);
+  return v5;
+}

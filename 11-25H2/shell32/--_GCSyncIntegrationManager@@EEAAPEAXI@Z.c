@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??_GCSyncIntegrationManager@@EEAAPEAXI@Z @ 0x18059DB80
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3CZeroInitNew@@SAXPEAX@Z @ 0x18003ABE0 (--3CZeroInitNew@@SAXPEAX@Z.c)
+ *     ??1CSyncIntegrationManager@@EEAA@XZ @ 0x18059DA74 (--1CSyncIntegrationManager@@EEAA@XZ.c)
+ */
+
+CSyncIntegrationManager *__fastcall CSyncIntegrationManager::`scalar deleting destructor'(
+        CSyncIntegrationManager *this,
+        char a2)
+{
+  CSyncIntegrationManager::~CSyncIntegrationManager(this);
+  if ( (a2 & 1) != 0 )
+    CZeroInitNew::operator delete(this);
+  return this;
+}

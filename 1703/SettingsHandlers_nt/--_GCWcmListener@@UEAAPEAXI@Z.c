@@ -1,0 +1,15 @@
+/*
+ * XREFs of ??_GCWcmListener@@UEAAPEAXI@Z @ 0x180249230
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1CWcmListener@@UEAA@XZ @ 0x180248F3C (--1CWcmListener@@UEAA@XZ.c)
+ */
+
+CWcmListener *__fastcall CWcmListener::`scalar deleting destructor'(CWcmListener *this, char a2)
+{
+  CWcmListener::~CWcmListener(this);
+  if ( (a2 & 1) != 0 )
+    operator delete(this);
+  return this;
+}

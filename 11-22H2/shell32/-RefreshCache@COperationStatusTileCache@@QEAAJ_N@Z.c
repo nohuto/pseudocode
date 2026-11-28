@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?RefreshCache@COperationStatusTileCache@@QEAAJ_N@Z @ 0x1801B8720
+ * Callers:
+ *     ?_UpdateStatusElements@COperationStatusTile@@AEAAJ_N@Z @ 0x1801BCF08 (-_UpdateStatusElements@COperationStatusTile@@AEAAJ_N@Z.c)
+ * Callees:
+ *     __security_check_cookie @ 0x1800EEEA0 (__security_check_cookie.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x180168C10 (_guard_xfg_dispatch_icall_nop.c)
+ *     ?_RefreshCachedValues@COperationStatusTileCache@@AEAAJW4OPERATION_STATUS_DATA_DIRTY_FLAGS@@@Z @ 0x1801BB786 (-_RefreshCachedValues@COperationStatusTileCache@@AEAAJW4OPERATION_STATUS_DATA_DIRTY_FLAGS@@@Z.c)
+ */
+
+__int64 __fastcall COperationStatusTileCache::RefreshCache(COperationStatusTileCache *this, char a2)
+{
+  int refreshed; // ecx
+  int v5; // [rsp+20h] [rbp-18h] BYREF
+
+  v5 = 0;
+  if ( a2 )
+  {
+    v5 = 7;
+  }
+  else
+  {
+    refreshed = (*(__int64 (__fastcall **)(_QWORD, int *))(**(_QWORD **)this + 24LL))(*(_QWORD *)this, &v5);
+    if ( refreshed < 0 || !v5 )
+      return (unsigned int)refreshed;
+  }
+  refreshed = COperationStatusTileCache::_RefreshCachedValues(this);
+  if ( refreshed >= 0 )
+    *((_DWORD *)this + 20) |= v5;
+  return (unsigned int)refreshed;
+}

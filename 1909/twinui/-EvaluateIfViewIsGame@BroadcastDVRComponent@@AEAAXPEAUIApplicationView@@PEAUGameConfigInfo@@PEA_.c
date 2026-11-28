@@ -1,0 +1,201 @@
+/*
+ * XREFs of ?EvaluateIfViewIsGame@BroadcastDVRComponent@@AEAAXPEAUIApplicationView@@PEAUGameConfigInfo@@PEA_NPEAPEAUHWND__@@3@Z @ 0x1800312AC
+ * Callers:
+ *     ?OnApplicationViewChangedTask@BroadcastDVRComponent@@AEAAXPEAUIApplicationView@@W4APPLICATION_VIEW_CHANGE@@@Z @ 0x180030100 (-OnApplicationViewChangedTask@BroadcastDVRComponent@@AEAAXPEAUIApplicationView@@W4APPLICATION_VI.c)
+ *     ?OnGameModeEnableChangeTask@BroadcastDVRComponent@@AEAAXPEAUHWND__@@_N@Z @ 0x180182468 (-OnGameModeEnableChangeTask@BroadcastDVRComponent@@AEAAXPEAUHWND__@@_N@Z.c)
+ *     ?OnMessageTask@BroadcastDVRComponent@@AEAAXW4IMMERSIVE_HOT_KEY_ID@@@Z @ 0x180182754 (-OnMessageTask@BroadcastDVRComponent@@AEAAXW4IMMERSIVE_HOT_KEY_ID@@@Z.c)
+ *     ?OnShellHookMessageTask@BroadcastDVRComponent@@AEAAXF@Z @ 0x180182ABC (-OnShellHookMessageTask@BroadcastDVRComponent@@AEAAXF@Z.c)
+ *     ?ProcessCommandTask@BroadcastDVRComponent@@AEAAXW4_BCASTDVR_COMMAND@@@Z @ 0x180182E2C (-ProcessCommandTask@BroadcastDVRComponent@@AEAAXW4_BCASTDVR_COMMAND@@@Z.c)
+ *     ?RefreshGameListsTask@BroadcastDVRComponent@@AEAAX_N@Z @ 0x1801832FC (-RefreshGameListsTask@BroadcastDVRComponent@@AEAAX_N@Z.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180007A34 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     ?InternalRelease@?$ComPtr@UIDCompositionSurface@@@WRL@Microsoft@@IEAAKXZ @ 0x180009100 (-InternalRelease@-$ComPtr@UIDCompositionSurface@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ?BroadcastDVRComponent_EvaluateIfViewIsGame@GameDVRTraceProvider@@SAXPEAX0_N11PEBG11@Z @ 0x180031BC4 (-BroadcastDVRComponent_EvaluateIfViewIsGame@GameDVRTraceProvider@@SAXPEAX0_N11PEBG11@Z.c)
+ *     ?GetImmersiveAppIdFromWindow@CallerIdentity@@YAJPEAUHWND__@@PEAPEAG@Z @ 0x180032564 (-GetImmersiveAppIdFromWindow@CallerIdentity@@YAJPEAUHWND__@@PEAPEAG@Z.c)
+ *     ?IsExpandedResources@BroadcastDVRComponent@@AEAAJPEAUIApplicationView@@PEA_N@Z @ 0x18003856C (-IsExpandedResources@BroadcastDVRComponent@@AEAAJPEAUIApplicationView@@PEA_N@Z.c)
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ @ 0x1800730D8 (-_Free@-$NativeString@V-$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ.c)
+ *     _guard_dispatch_icall_nop @ 0x1800CC530 (_guard_dispatch_icall_nop.c)
+ */
+
+// Hidden C++ exception states: #wind=9
+void __fastcall BroadcastDVRComponent::EvaluateIfViewIsGame(
+        BroadcastDVRComponent *this,
+        struct IApplicationView *a2,
+        struct GameConfigInfo *a3,
+        bool *a4,
+        HWND *a5,
+        HWND *a6)
+{
+  bool v10; // r13
+  __int64 v11; // rcx
+  unsigned __int16 **v12; // r8
+  HWND v13; // rbx
+  HWND Ancestor; // rax
+  int ImmersiveAppIdFromWindow; // eax
+  __int64 *v16; // rcx
+  bool v17; // sf
+  __int64 v18; // rax
+  int v19; // eax
+  void *v20; // rcx
+  const WCHAR *pwsz; // rax
+  __int64 v22; // rcx
+  __int64 v23; // rbx
+  bool v24; // r14
+  BroadcastDVRComponent *v25; // rcx
+  __int64 v26; // rbx
+  __int64 v27; // rbx
+  const wchar_t *v28; // rbx
+  const wchar_t *StringRawBuffer; // rax
+  const wchar_t *v30; // rax
+  __int64 v31; // [rsp+48h] [rbp-39h] BYREF
+  __int64 v32; // [rsp+50h] [rbp-31h] BYREF
+  __int64 v33; // [rsp+58h] [rbp-29h] BYREF
+  void *v34; // [rsp+60h] [rbp-21h] BYREF
+  struct IApplicationView *v35; // [rsp+68h] [rbp-19h]
+  __int64 v36; // [rsp+70h] [rbp-11h]
+  wchar_t *String2[10]; // [rsp+78h] [rbp-9h] BYREF
+  LPVOID pv; // [rsp+E0h] [rbp+5Fh] BYREF
+  __int64 v39; // [rsp+E8h] [rbp+67h] BYREF
+  HWND hwnd; // [rsp+F0h] [rbp+6Fh] BYREF
+
+  v36 = -2LL;
+  v35 = a2;
+  if ( a2 )
+    (*(void (__fastcall **)(struct IApplicationView *))(*(_QWORD *)a2 + 8LL))(a2);
+  v32 = 0LL;
+  hwnd = 0LL;
+  v34 = 0LL;
+  v10 = 0;
+  *(_WORD *)a3 = 0;
+  *((_BYTE *)a3 + 2) = 0;
+  *a4 = 0;
+  v11 = v32;
+  if ( v32 )
+  {
+    v32 = 0LL;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v11 + 16LL))(v11);
+  }
+  if ( (**(int (__fastcall ***)(struct IApplicationView *, GUID *, __int64 *))a2)(
+         a2,
+         &GUID_f3527610_c76d_4316_ac8e_28651acf3df3,
+         &v32) < 0 )
+  {
+    v33 = 0LL;
+    v31 = 0LL;
+    v39 = 0LL;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v33);
+    if ( (**(int (__fastcall ***)(struct IApplicationView *, GUID *, __int64 *))a2)(
+           a2,
+           &GUID_3e46ed27_6707_4c99_aff4_ad6824b65aa2,
+           &v33) < 0 )
+      goto LABEL_37;
+    v23 = v33;
+    Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease(&v31);
+    if ( (*(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v23 + 24LL))(v23, &v31) < 0 )
+      goto LABEL_37;
+    String2[0] = 0LL;
+    String2[1] = (wchar_t *)-1LL;
+    String2[2] = (wchar_t *)-1LL;
+    if ( (*(int (__fastcall **)(__int64, wchar_t **))(*(_QWORD *)v31 + 32LL))(v31, String2) < 0 )
+    {
+LABEL_36:
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(String2);
+LABEL_37:
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v39);
+      Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease(&v31);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v33);
+      goto LABEL_15;
+    }
+    v24 = 1;
+    *((_BYTE *)a3 + 3) = 1;
+    v25 = (BroadcastDVRComponent *)*((_QWORD *)this + 37);
+    if ( !v25
+      || (*(int (__fastcall **)(BroadcastDVRComponent *, wchar_t *, struct GameConfigInfo *))(*(_QWORD *)v25 + 40LL))(
+           v25,
+           String2[0],
+           a3) < 0 )
+    {
+      *(_BYTE *)a3 = 0;
+    }
+    LOBYTE(pv) = 0;
+    if ( (int)BroadcastDVRComponent::IsExpandedResources(v25, a2, (bool *)&pv) >= 0 && (_BYTE)pv )
+      *(_BYTE *)a3 = 1;
+    v26 = v31;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v39);
+    if ( (*(int (__fastcall **)(__int64, __int64, GUID *, __int64 *))(*(_QWORD *)v26 + 24LL))(
+           v26,
+           1LL,
+           &GUID_c6636ec2_eba1_4e6d_a995_8fa14b8b2891,
+           &v39) >= 0 )
+      (*(void (__fastcall **)(__int64, HWND *))(*(_QWORD *)v39 + 32LL))(v39, &hwnd);
+    v27 = v31;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v39);
+    if ( (*(int (__fastcall **)(__int64, __int64, GUID *, __int64 *))(*(_QWORD *)v27 + 24LL))(
+           v27,
+           5LL,
+           &GUID_c6636ec2_eba1_4e6d_a995_8fa14b8b2891,
+           &v39) >= 0 )
+      (*(void (__fastcall **)(__int64, void **))(*(_QWORD *)v39 + 32LL))(v39, &v34);
+    v28 = String2[0];
+    if ( String2[0] )
+    {
+      StringRawBuffer = (const wchar_t *)WindowsGetStringRawBuffer(string, 0LL);
+      if ( !_wcsicmp(StringRawBuffer, v28) )
+      {
+LABEL_35:
+        *a4 = v24;
+        goto LABEL_36;
+      }
+      v28 = String2[0];
+    }
+    v30 = (const wchar_t *)WindowsGetStringRawBuffer(qword_1805D0708, 0LL);
+    if ( _wcsicmp(v30, v28) )
+      v24 = 0;
+    goto LABEL_35;
+  }
+  pv = 0LL;
+  if ( (*(int (__fastcall **)(__int64, HWND *))(*(_QWORD *)v32 + 24LL))(v32, &hwnd) >= 0 )
+  {
+    v13 = hwnd;
+    Ancestor = GetAncestor(hwnd, 2u);
+    if ( Ancestor )
+      v13 = Ancestor;
+    v34 = v13;
+  }
+  if ( !*((_QWORD *)this + 37)
+    || ((ImmersiveAppIdFromWindow = CallerIdentity::GetImmersiveAppIdFromWindow((CallerIdentity *)hwnd, (HWND)&pv, v12),
+         v16 = (__int64 *)*((_QWORD *)this + 37),
+         v17 = ImmersiveAppIdFromWindow < 0,
+         v18 = *v16,
+         !v17)
+      ? (v10 = 1, v19 = (*(__int64 (__fastcall **)(__int64 *, LPVOID, struct GameConfigInfo *))(v18 + 40))(v16, pv, a3))
+      : (v19 = (*(__int64 (__fastcall **)(__int64 *, HWND, struct GameConfigInfo *))(v18 + 32))(v16, hwnd, a3)),
+        v19 < 0) )
+  {
+    *(_BYTE *)a3 = 0;
+  }
+  v20 = pv;
+  pv = 0LL;
+  CoTaskMemFree(v20);
+LABEL_15:
+  *a6 = (HWND)v34;
+  *a5 = hwnd;
+  pwsz = WindowsGetStringRawBuffer(*((HSTRING *)a3 + 4), 0LL);
+  GameDVRTraceProvider::BroadcastDVRComponent_EvaluateIfViewIsGame(
+    hwnd,
+    v34,
+    *(_BYTE *)a3,
+    *((_BYTE *)a3 + 1),
+    *((_BYTE *)a3 + 3),
+    pwsz,
+    *a4,
+    v10);
+  v22 = v32;
+  if ( v32 )
+  {
+    v32 = 0LL;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v22 + 16LL))(v22);
+  }
+  v35 = 0LL;
+  (*(void (__fastcall **)(struct IApplicationView *))(*(_QWORD *)a2 + 16LL))(a2);
+}

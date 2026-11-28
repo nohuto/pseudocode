@@ -1,0 +1,60 @@
+/*
+ * XREFs of sub_180160D8C @ 0x180160D8C
+ * Callers:
+ *     PackageFullNameFromIdA_0 @ 0x18016158C (PackageFullNameFromIdA_0.c)
+ * Callees:
+ *     sub_180160FD4 @ 0x180160FD4 (sub_180160FD4.c)
+ *     sub_180161088 @ 0x180161088 (sub_180161088.c)
+ */
+
+char __fastcall sub_180160D8C(char *a1, unsigned int a2, unsigned int *a3, _BYTE *a4, _BYTE *a5)
+{
+  _BYTE *v7; // rcx
+  unsigned int v8; // r8d
+  char *v9; // r11
+  unsigned int v10; // ebx
+  char v11; // si
+  _BYTE *v12; // r9
+  __int64 v13; // r10
+  __int64 v14; // r11
+
+  v7 = a5;
+  v8 = a2;
+  *a5 = 0;
+  if ( !a1 || !*a1 )
+  {
+    *a3 = 0;
+    return 1;
+  }
+  if ( *a1 != 126 || a1[1] )
+  {
+    v9 = a1;
+    if ( a2 >= 0x1E )
+      v8 = 30;
+    v10 = 0;
+    while ( v10 < v8 )
+    {
+      v11 = *v9;
+      LOBYTE(v7) = *v9;
+      if ( !(unsigned __int8)sub_180160FD4(v7) )
+        break;
+      *v12 = v11;
+      v9 = (char *)(v14 + 1);
+      ++v10;
+      if ( !*v9 )
+      {
+        if ( (unsigned __int8)sub_180161088(v10, v13) )
+          return 0;
+        *a3 = v10;
+        return 1;
+      }
+    }
+    return 0;
+  }
+  if ( !a2 )
+    return 0;
+  *a4 = 126;
+  *a3 = 1;
+  *a5 = 1;
+  return 1;
+}

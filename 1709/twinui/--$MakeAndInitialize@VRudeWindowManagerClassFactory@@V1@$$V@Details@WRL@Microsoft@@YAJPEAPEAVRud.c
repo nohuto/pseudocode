@@ -1,0 +1,50 @@
+/*
+ * XREFs of ??$MakeAndInitialize@VRudeWindowManagerClassFactory@@V1@$$V@Details@WRL@Microsoft@@YAJPEAPEAVRudeWindowManagerClassFactory@@@Z @ 0x18008C66C
+ * Callers:
+ *     ??$CreateClassFactory@VRudeWindowManagerClassFactory@@@Details@WRL@Microsoft@@YAJPEAIPEBUCreatorMap@012@AEBU_GUID@@PEAPEAUIUnknown@@@Z @ 0x18008C5A0 (--$CreateClassFactory@VRudeWindowManagerClassFactory@@@Details@WRL@Microsoft@@YAJPEAIPEBUCreator.c)
+ * Callees:
+ *     ?AddRef@?$ClassFactory@VNil@Details@WRL@Microsoft@@V1234@V1234@$0A@@WRL@Microsoft@@UEAAKXZ @ 0x18008DF80 (-AddRef@-$ClassFactory@VNil@Details@WRL@Microsoft@@V1234@V1234@$0A@@WRL@Microsoft@@UEAAKXZ.c)
+ *     ?Release@?$ClassFactory@VNil@Details@WRL@Microsoft@@V1234@V1234@$0A@@WRL@Microsoft@@UEAAKXZ @ 0x18008DFE0 (-Release@-$ClassFactory@VNil@Details@WRL@Microsoft@@V1234@V1234@$0A@@WRL@Microsoft@@UEAAKXZ.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x1800EE88C (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x1800FCA90 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<RudeWindowManagerClassFactory,RudeWindowManagerClassFactory,>(
+        RudeWindowManagerClassFactory **result)
+{
+  unsigned int v1; // edi
+  RudeWindowManagerClassFactory *v3; // rax
+  RudeWindowManagerClassFactory *v4; // rbx
+  void (__fastcall *v5)(); // rax
+  unsigned int (__fastcall *Release)(IUnknown *); // rax
+
+  v1 = 0;
+  *result = 0LL;
+  v3 = (RudeWindowManagerClassFactory *)operator new(0x18uLL, &std::nothrow);
+  v4 = v3;
+  if ( v3 )
+  {
+    v3->refcount_ = 1;
+    v3->flags_ = 4;
+    v3->__vftable = (RudeWindowManagerClassFactory_vtbl *)RudeWindowManagerClassFactory::`vftable';
+    v5 = RudeWindowManagerClassFactory::`vftable'[1];
+    if ( (char *)v5 == (char *)Microsoft::WRL::ClassFactory<Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>::AddRef )
+      Microsoft::WRL::ClassFactory<Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>::AddRef(v4);
+    else
+      ((void (__fastcall *)(RudeWindowManagerClassFactory *))v5)(v4);
+    *result = v4;
+    if ( v4 )
+    {
+      Release = v4->Release;
+      if ( (char *)Release == (char *)Microsoft::WRL::ClassFactory<Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>::Release )
+        Microsoft::WRL::ClassFactory<Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,0>::Release(v4);
+      else
+        Release(v4);
+    }
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return v1;
+}

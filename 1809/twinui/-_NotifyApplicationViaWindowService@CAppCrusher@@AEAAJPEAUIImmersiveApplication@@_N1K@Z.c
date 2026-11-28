@@ -1,0 +1,71 @@
+/*
+ * XREFs of ?_NotifyApplicationViaWindowService@CAppCrusher@@AEAAJPEAUIImmersiveApplication@@_N1K@Z @ 0x18010BB20
+ * Callers:
+ *     ?_HandleConfirmAppClose@CAppCrusher@@AEAAJPEAUIImmersiveApplication@@W4APPCRUSHER_CLOSE_OPTIONS@@K@Z @ 0x1800156C8 (-_HandleConfirmAppClose@CAppCrusher@@AEAAJPEAUIImmersiveApplication@@W4APPCRUSHER_CLOSE_OPTIONS@.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180008AE8 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     ?InternalAddRef@?$ComPtr@UIWindowingEnvironmentConfig@@@WRL@Microsoft@@IEBAXXZ @ 0x18000C42C (-InternalAddRef@-$ComPtr@UIWindowingEnvironmentConfig@@@WRL@Microsoft@@IEBAXXZ.c)
+ *     ?GetViewForApplication@ApplicationViewHelpers@@YAJPEAUIUnknown@@PEAUIImmersiveApplication@@PEAPEAUIApplicationView@@@Z @ 0x180015630 (-GetViewForApplication@ApplicationViewHelpers@@YAJPEAUIUnknown@@PEAUIImmersiveApplication@@PEAPE.c)
+ *     ??0WeakRef@WRL@Microsoft@@QEAA@XZ @ 0x180024FF0 (--0WeakRef@WRL@Microsoft@@QEAA@XZ.c)
+ *     ??1AgileGitPtr@@QEAA@XZ @ 0x18004F760 (--1AgileGitPtr@@QEAA@XZ.c)
+ *     ?Initialize@AgileGitPtr@@QEAAJW4AgileReferenceOptions@@AEBU_GUID@@PEAUIUnknown@@@Z @ 0x180078234 (-Initialize@AgileGitPtr@@QEAAJW4AgileReferenceOptions@@AEBU_GUID@@PEAUIUnknown@@@Z.c)
+ *     Windows::Internal::ComTaskPool::QueueTask__lambda_15500d8de98fdd4fac2699c80c3322b6___ @ 0x1801082A0 (Windows--Internal--ComTaskPool--QueueTask__lambda_15500d8de98fdd4fac2699c80c3322b6___.c)
+ *     _lambda_15500d8de98fdd4fac2699c80c3322b6_::_lambda_15500d8de98fdd4fac2699c80c3322b6__0 @ 0x180108604 (_lambda_15500d8de98fdd4fac2699c80c3322b6_--_lambda_15500d8de98fdd4fac2699c80c3322b6__0.c)
+ *     _lambda_15500d8de98fdd4fac2699c80c3322b6_::__lambda_15500d8de98fdd4fac2699c80c3322b6_ @ 0x180108BE4 (_lambda_15500d8de98fdd4fac2699c80c3322b6_--__lambda_15500d8de98fdd4fac2699c80c3322b6_.c)
+ */
+
+__int64 __fastcall CAppCrusher::_NotifyApplicationViaWindowService(
+        struct IUnknown *this,
+        struct IUnknown *a2,
+        char a3,
+        char a4,
+        unsigned int a5)
+{
+  struct IApplicationView **v7; // r9
+  int ViewForApplication; // ebx
+  __int64 v9; // rdx
+  __int64 v10; // rax
+  __int64 v11; // rcx
+  struct IUnknown *v13; // [rsp+40h] [rbp-30h] BYREF
+  IAgileReference *v14; // [rsp+48h] [rbp-28h] BYREF
+  _BYTE v15[32]; // [rsp+50h] [rbp-20h] BYREF
+  __int64 v16; // [rsp+90h] [rbp+20h] BYREF
+  char v17; // [rsp+A0h] [rbp+30h] BYREF
+  char v18; // [rsp+A8h] [rbp+38h] BYREF
+
+  v18 = a4;
+  v17 = a3;
+  v16 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
+  ViewForApplication = ApplicationViewHelpers::GetViewForApplication(
+                         (IUnknown *)this[4].__vftable,
+                         a2,
+                         (struct IImmersiveApplication *)&v16,
+                         v7);
+  if ( ViewForApplication >= 0 )
+  {
+    Microsoft::WRL::WeakRef::WeakRef((Microsoft::WRL::WeakRef *)&v14);
+    ViewForApplication = AgileGitPtr::Initialize(&v14, v9, &GUID_00000000_0000_0000_c000_000000000046, this);
+    if ( ViewForApplication >= 0 )
+    {
+      v13 = a2;
+      Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v13);
+      v10 = lambda_15500d8de98fdd4fac2699c80c3322b6_::_lambda_15500d8de98fdd4fac2699c80c3322b6__0(
+              (__int64)v15,
+              (__int64 *)&v14,
+              &v16,
+              &v13,
+              &v17,
+              &v18,
+              &a5);
+      ViewForApplication = Windows::Internal::ComTaskPool::QueueTask__lambda_15500d8de98fdd4fac2699c80c3322b6___(
+                             v11,
+                             v10);
+      lambda_15500d8de98fdd4fac2699c80c3322b6_::__lambda_15500d8de98fdd4fac2699c80c3322b6_((AgileGitPtr *)v15);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v13);
+    }
+    AgileGitPtr::~AgileGitPtr((AgileGitPtr *)&v14);
+  }
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
+  return (unsigned int)ViewForApplication;
+}

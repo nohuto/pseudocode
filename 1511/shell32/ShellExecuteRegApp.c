@@ -1,0 +1,22 @@
+/*
+ * XREFs of ShellExecuteRegApp @ 0x180576C80
+ * Callers:
+ *     ?RunOneInstallStub@@YAHPEAUHKEY__@@0PEBG1H_N2@Z @ 0x18008EDAC (-RunOneInstallStub@@YAHPEAUHKEY__@@0PEBG1H_N2@Z.c)
+ * Callees:
+ *     ?_ShellExecuteRegAppWithJobObject@@YAJPEBGW4RRA_FLAGS@@PEAUIUnknown@@@Z @ 0x1805767C8 (-_ShellExecuteRegAppWithJobObject@@YAJPEBGW4RRA_FLAGS@@PEAUIUnknown@@@Z.c)
+ *     ?_ShellExecuteRegAppWorker@@YAJPEBGW4RRA_FLAGS@@PEAUIUnknown@@@Z @ 0x180576AB4 (-_ShellExecuteRegAppWorker@@YAJPEBGW4RRA_FLAGS@@PEAUIUnknown@@@Z.c)
+ */
+
+__int64 __fastcall ShellExecuteRegApp(const WCHAR *a1, char a2, void *a3)
+{
+  __int64 result; // rax
+
+  if ( !a1 || !*a1 )
+    return 2147500037LL;
+  if ( (a2 & 0x20) == 0 )
+    return _ShellExecuteRegAppWorker(a1, a2, a3);
+  result = _ShellExecuteRegAppWithJobObject(a1, a2);
+  if ( (int)result < 0 )
+    return _ShellExecuteRegAppWorker(a1, a2, a3);
+  return result;
+}

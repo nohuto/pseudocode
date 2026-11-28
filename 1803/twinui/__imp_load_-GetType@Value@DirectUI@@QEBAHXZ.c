@@ -1,0 +1,12 @@
+/*
+ * XREFs of __imp_load_?GetType@Value@DirectUI@@QEBAHXZ @ 0x18005C618
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall load__GetType_Value_DirectUI__QEBAHXZ(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+{
+  return _tailMerge_dui70_dll(a1, a2, a3, a4);
+}

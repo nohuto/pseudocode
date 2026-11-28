@@ -1,0 +1,72 @@
+/*
+ * XREFs of ?OnGroupZoom@CDefView@@UEAAJPEAUIItem@@@Z @ 0x180372850
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?StringCchCopyW@@YAJPEAG_KPEBG@Z @ 0x18008BA10 (-StringCchCopyW@@YAJPEAG_KPEBG@Z.c)
+ *     __security_check_cookie @ 0x1800EF190 (__security_check_cookie.c)
+ *     memset_0 @ 0x1800F05D8 (memset_0.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x180169100 (_guard_xfg_dispatch_icall_nop.c)
+ *     ?SHTraceSQMCreateStringStreamEntry@@YAXPEAU_SHSQM_STREAM_ENTRY@@PEBG@Z @ 0x1802605FC (-SHTraceSQMCreateStringStreamEntry@@YAXPEAU_SHSQM_STREAM_ENTRY@@PEBG@Z.c)
+ *     ?SHTraceSQMStream@@YAXPEBU_EVENT_DESCRIPTOR@@KPEAU_SHSQM_STREAM_ENTRY@@K@Z @ 0x180260650 (-SHTraceSQMStream@@YAXPEBU_EVENT_DESCRIPTOR@@KPEAU_SHSQM_STREAM_ENTRY@@K@Z.c)
+ *     ?_CreateGroupFolderSearchItem@CDefView@@AEAAJPEAUIItem@@PEAPEAU_ITEMIDLIST_ABSOLUTE@@@Z @ 0x18037A32C (-_CreateGroupFolderSearchItem@CDefView@@AEAAJPEAUIItem@@PEAPEAU_ITEMIDLIST_ABSOLUTE@@@Z.c)
+ *     ?_NavigateTextFilterWorker@CDefView@@AEAAJPEAU_ITEMIDLIST_ABSOLUTE@@K@Z @ 0x1803806F8 (-_NavigateTextFilterWorker@CDefView@@AEAAJPEAU_ITEMIDLIST_ABSOLUTE@@K@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=3
+__int64 __fastcall CDefView::OnGroupZoom(CDefView *this, struct IItem *a2)
+{
+  CDefView *v3; // rsi
+  int GroupFolderSearchItem; // edi
+  char *v5; // rax
+  LPVOID pv; // [rsp+30h] [rbp-D0h] BYREF
+  _BYTE v8[8]; // [rsp+38h] [rbp-C8h] BYREF
+  PROPVARIANT propvarIn; // [rsp+40h] [rbp-C0h] BYREF
+  _BYTE v10[132]; // [rsp+60h] [rbp-A0h] BYREF
+  int v11; // [rsp+E4h] [rbp-1Ch]
+  int v12; // [rsp+E8h] [rbp-18h]
+  int v13; // [rsp+168h] [rbp+68h]
+  int v14; // [rsp+16Ch] [rbp+6Ch]
+  int v15; // [rsp+1ECh] [rbp+ECh]
+  int v16; // [rsp+1F0h] [rbp+F0h]
+  char v17[528]; // [rsp+270h] [rbp+170h] BYREF
+
+  pv = 0LL;
+  v3 = (CDefView *)((char *)this - 328);
+  GroupFolderSearchItem = CDefView::_CreateGroupFolderSearchItem(
+                            (CDefView *)((char *)this - 328),
+                            a2,
+                            (struct _ITEMIDLIST_ABSOLUTE **)&pv);
+  if ( GroupFolderSearchItem >= 0 && pv )
+  {
+    if ( EtwEventEnabled(Microsoft_Windows_Shell_Core_Provider_Context, &StartMenu_Search_Group_Usage) )
+    {
+      memset(&propvarIn, 0, sizeof(propvarIn));
+      if ( (*(int (__fastcall **)(struct IItem *, __int64, void *, PROPVARIANT *, _BYTE *))(*(_QWORD *)a2 + 24LL))(
+             a2,
+             1LL,
+             &PKEY_StartMenu_Group,
+             &propvarIn,
+             v8) >= 0 )
+      {
+        v5 = (char *)PropVariantToStringWithDefault(&propvarIn, &pszStart);
+        if ( (int)StringCchCopyW(v17, 260LL, v5) >= 0 )
+        {
+          memset_0(v10, 0, 0x210uLL);
+          SHTraceSQMCreateStringStreamEntry((struct _SHSQM_STREAM_ENTRY *)v10, v17);
+          v12 = 0;
+          v11 = 1;
+          v14 = 0;
+          v13 = 1;
+          v16 = 1;
+          v15 = 1;
+          SHTraceSQMStream(&StartMenu_Search_Group_Usage, 1784, (struct _SHSQM_STREAM_ENTRY *)v10, 4u);
+        }
+      }
+      PropVariantClear(&propvarIn);
+    }
+    GroupFolderSearchItem = CDefView::_NavigateTextFilterWorker(v3, (struct _ITEMIDLIST_ABSOLUTE *)pv, 2u);
+  }
+  CoTaskMemFree(pv);
+  return (unsigned int)GroupFolderSearchItem;
+}

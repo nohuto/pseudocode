@@ -1,0 +1,29 @@
+/*
+ * XREFs of ??1XMLPROP_ITEM@@QEAA@XZ @ 0x18048E094
+ * Callers:
+ *     ??_GXMLPROP_ITEM@@QEAAPEAXI@Z @ 0x18048E36C (--_GXMLPROP_ITEM@@QEAAPEAXI@Z.c)
+ *     ?GetXP_Map_i@@YAJPEAPEBUXMLPROP_ITEM@@@Z @ 0x18048F31C (-GetXP_Map_i@@YAJPEAPEBUXMLPROP_ITEM@@@Z.c)
+ *     ?GetXP_Map_pi@@YAJPEAPEBUXMLPROP_ITEM@@@Z @ 0x18048F5FC (-GetXP_Map_pi@@YAJPEAPEBUXMLPROP_ITEM@@@Z.c)
+ *     ?GetXP_Map_u@@YAJPEAPEBUXMLPROP_ITEM@@@Z @ 0x18048F764 (-GetXP_Map_u@@YAJPEAPEBUXMLPROP_ITEM@@@Z.c)
+ *     ?GetXP_Map_usersFilesDescription@@YAJPEAPEBUXMLPROP_ITEM@@@Z @ 0x18048F8BC (-GetXP_Map_usersFilesDescription@@YAJPEAPEBUXMLPROP_ITEM@@@Z.c)
+ *     ?GetXP_Map_PropertyDefaultValues@@YAJPEAPEBUXMLPROP_ITEM@@@Z @ 0x18051288C (-GetXP_Map_PropertyDefaultValues@@YAJPEAPEBUXMLPROP_ITEM@@@Z.c)
+ *     ?GetXP_Map_PropertyMapList@@YAJPEAPEBUXMLPROP_ITEM@@@Z @ 0x1805129DC (-GetXP_Map_PropertyMapList@@YAJPEAPEBUXMLPROP_ITEM@@@Z.c)
+ *     _GetXP_Map_PropertyMapList_::_1_::dtor$1 @ 0x1805F2C0F (_GetXP_Map_PropertyMapList_--_1_--dtor$1.c)
+ *     _GetXP_Map_usersFilesDescription_::_1_::dtor$1 @ 0x1805F2C21 (_GetXP_Map_usersFilesDescription_--_1_--dtor$1.c)
+ * Callees:
+ *     ??_GXMLPROP_ITEM@@QEAAPEAXI@Z @ 0x18048E36C (--_GXMLPROP_ITEM@@QEAAPEAXI@Z.c)
+ */
+
+void __fastcall XMLPROP_ITEM::~XMLPROP_ITEM(XMLPROP_ITEM *this, unsigned int a2)
+{
+  XMLPROP_ITEM *v3; // rcx
+
+  if ( *((_DWORD *)this + 2) == 6 )
+  {
+    v3 = (XMLPROP_ITEM *)*((_QWORD *)this + 4);
+    if ( v3 )
+      XMLPROP_ITEM::`scalar deleting destructor'(v3, a2);
+  }
+  if ( *(_QWORD *)this )
+    XMLPROP_ITEM::`scalar deleting destructor'(*(XMLPROP_ITEM **)this, a2);
+}

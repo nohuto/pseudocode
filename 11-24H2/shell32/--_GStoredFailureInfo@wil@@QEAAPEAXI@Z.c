@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??_GStoredFailureInfo@wil@@QEAAPEAXI@Z @ 0x18028F620
+ * Callers:
+ *     ?clear@?$vector_nothrow@VStoredFailureInfo@wil@@@tip2@@QEAAXXZ @ 0x180083654 (-clear@-$vector_nothrow@VStoredFailureInfo@wil@@@tip2@@QEAAXXZ.c)
+ *     ?reserve@?$vector_nothrow@VStoredFailureInfo@wil@@@tip2@@QEAA_N_K@Z @ 0x180235914 (-reserve@-$vector_nothrow@VStoredFailureInfo@wil@@@tip2@@QEAA_N_K@Z.c)
+ *     ?erase@?$vector_nothrow@VStoredFailureInfo@wil@@@tip2@@QEAAXPEAVStoredFailureInfo@wil@@@Z @ 0x1802BAEA0 (-erase@-$vector_nothrow@VStoredFailureInfo@wil@@@tip2@@QEAAXPEAVStoredFailureInfo@wil@@@Z.c)
+ * Callees:
+ *     ?reset@shared_buffer@details@wil@@QEAAXXZ @ 0x1800A9C18 (-reset@shared_buffer@details@wil@@QEAAXXZ.c)
+ */
+
+volatile signed __int32 **__fastcall wil::StoredFailureInfo::`scalar deleting destructor'(
+        volatile signed __int32 **this)
+{
+  wil::details::shared_buffer::reset(this + 19);
+  return this;
+}

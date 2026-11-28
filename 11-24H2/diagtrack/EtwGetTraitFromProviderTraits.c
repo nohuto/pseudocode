@@ -1,0 +1,46 @@
+/*
+ * XREFs of EtwGetTraitFromProviderTraits @ 0x1800F42E8
+ * Callers:
+ *     ?RecordIdentifyingEventHeaderProperties@ETWTriggerInst@Diagnostics@Microsoft@@QEAAXAEBU_EVENT_RECORD@@AEBUCEventInformation@TdhTools@Performance@@_N@Z @ 0x18016FEF0 (-RecordIdentifyingEventHeaderProperties@ETWTriggerInst@Diagnostics@Microsoft@@QEAAXAEBU_EVENT_RE.c)
+ * Callees:
+ *     <none>
+ */
+
+void __stdcall EtwGetTraitFromProviderTraits(PVOID ProviderTraits, UCHAR TraitType, PVOID *Trait, PUSHORT Size)
+{
+  __int64 v4; // rax
+  unsigned __int16 *v8; // rdi
+  unsigned __int16 *v9; // rax
+  unsigned __int16 v10; // cx
+
+  v4 = *(unsigned __int16 *)ProviderTraits;
+  *Trait = 0LL;
+  *Size = 0;
+  v8 = (unsigned __int16 *)((char *)ProviderTraits + v4);
+  if ( (unsigned __int16)v4 >= 3u )
+  {
+    v9 = (unsigned __int16 *)((char *)ProviderTraits
+                            + strnlen((const char *)ProviderTraits + 2, (unsigned int)(v4 - 3))
+                            + 3);
+    while ( v9 < v8 )
+    {
+      v10 = *v9;
+      if ( *v9 < 3u )
+        break;
+      if ( *((_BYTE *)v9 + 2) == TraitType )
+      {
+        if ( (unsigned __int16 *)((char *)v9 + *v9) <= v8 )
+        {
+          *Trait = (char *)v9 + 3;
+          *Size = v10 - 3;
+          return;
+        }
+        v9 = (unsigned __int16 *)((char *)v9 + *v9);
+      }
+      else
+      {
+        v9 = (unsigned __int16 *)((char *)v9 + *v9);
+      }
+    }
+  }
+}

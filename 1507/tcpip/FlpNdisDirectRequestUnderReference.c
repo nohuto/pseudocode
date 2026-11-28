@@ -1,0 +1,59 @@
+/*
+ * XREFs of FlpNdisDirectRequestUnderReference @ 0x1C0181988
+ * Callers:
+ *     FlpNdisDirectRequest @ 0x1C01818F4 (FlpNdisDirectRequest.c)
+ * Callees:
+ *     __security_check_cookie @ 0x1C00B3BB0 (__security_check_cookie.c)
+ *     memset @ 0x1C00B4400 (memset.c)
+ */
+
+__int64 __fastcall FlpNdisDirectRequestUnderReference(
+        __int64 a1,
+        int a2,
+        __int64 a3,
+        int a4,
+        char a5,
+        __int64 a6,
+        int a7,
+        _DWORD *a8)
+{
+  void *v11; // rcx
+  unsigned int v12; // ecx
+  _BYTE OidRequest[280]; // [rsp+30h] [rbp-D0h] BYREF
+
+  memset(OidRequest, 0, sizeof(OidRequest));
+  KeInitializeEvent((PRKEVENT)&OidRequest[248], SynchronizationEvent, 0);
+  v11 = *(void **)(a1 + 1024);
+  *(_QWORD *)&OidRequest[40] = a6;
+  *(_DWORD *)&OidRequest[48] = a7;
+  *(_DWORD *)OidRequest = 16253334;
+  *(_DWORD *)&OidRequest[8] = a2;
+  *(_DWORD *)&OidRequest[4] = 1;
+  *(_DWORD *)&OidRequest[32] = a4;
+  v12 = NdisDirectOidRequest(v11, (PNDIS_OID_REQUEST)OidRequest);
+  if ( v12 == 259 )
+  {
+    if ( a5 )
+    {
+      KeWaitForSingleObject(&OidRequest[248], UserRequest, 0, 0, 0LL);
+      v12 = *(_DWORD *)&OidRequest[272];
+    }
+    else
+    {
+      NdisCancelDirectOidRequest(*(NDIS_HANDLE *)(a1 + 1024), OidRequest);
+      v12 = -1073741267;
+    }
+  }
+  if ( ((v12 + 1073676268) & 0xFFFFFFFD) != 0 )
+  {
+    if ( v12 == -1073676265 )
+      return (unsigned int)-1073741637;
+  }
+  else
+  {
+    if ( a8 )
+      *a8 = *(_DWORD *)&OidRequest[56];
+    return (unsigned int)-1073676266;
+  }
+  return v12;
+}

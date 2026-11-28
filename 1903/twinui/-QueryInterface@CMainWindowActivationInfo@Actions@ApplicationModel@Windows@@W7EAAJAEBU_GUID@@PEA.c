@@ -1,0 +1,18 @@
+/*
+ * XREFs of ?QueryInterface@CMainWindowActivationInfo@Actions@ApplicationModel@Windows@@W7EAAJAEBU_GUID@@PEAPEAX@Z @ 0x1800CA4B0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __fastcall Windows::ApplicationModel::Actions::CMainWindowActivationInfo::QueryInterface(
+        __int64 a1,
+        const _GUID *a2,
+        void **a3)
+{
+  return Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::ApplicationModel::Actions::CMainWindowActivationInfoImpl>::QueryInterface(
+           (Windows::ApplicationModel::Actions::CMainWindowActivationInfo *)(a1 - 8),
+           a2,
+           a3);
+}

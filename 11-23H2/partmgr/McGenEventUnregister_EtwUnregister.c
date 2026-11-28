@@ -1,7 +1,7 @@
 /*
- * XREFs of McGenEventUnregister_EtwUnregister @ 0x1C000EF90
+ * XREFs of McGenEventUnregister_EtwUnregister @ 0x1C000FB20
  * Callers:
- *     ?PmUnload@@YAXPEAU_DRIVER_OBJECT@@@Z @ 0x1C00268E0 (-PmUnload@@YAXPEAU_DRIVER_OBJECT@@@Z.c)
+ *     ?PmUnload@@YAXPEAU_DRIVER_OBJECT@@@Z @ 0x1C0027E10 (-PmUnload@@YAXPEAU_DRIVER_OBJECT@@@Z.c)
  * Callees:
  *     <none>
  */

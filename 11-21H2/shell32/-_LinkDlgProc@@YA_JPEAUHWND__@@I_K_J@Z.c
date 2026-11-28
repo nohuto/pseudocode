@@ -1,0 +1,158 @@
+/*
+ * XREFs of ?_LinkDlgProc@@YA_JPEAUHWND__@@I_K_J@Z @ 0x18050EB50
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?ReplaceDlgIcon@@YAXPEAUHWND__@@IPEAUHICON__@@@Z @ 0x1801FED30 (-ReplaceDlgIcon@@YAXPEAUHWND__@@IPEAUHICON__@@@Z.c)
+ *     ?SHFindLinkTarget@@YAJPEAUHWND__@@PEAUIShellLinkW@@K@Z @ 0x18050E088 (-SHFindLinkTarget@@YAJPEAUHWND__@@PEAUIShellLinkW@@K@Z.c)
+ *     ?_DoPickIcon@@YAHPEAULINKPROP_DATA@@@Z @ 0x18050E2F0 (-_DoPickIcon@@YAHPEAULINKPROP_DATA@@@Z.c)
+ *     ?_UpdateLinkDlg@@YAXPEAULINKPROP_DATA@@@Z @ 0x18050F104 (-_UpdateLinkDlg@@YAXPEAULINKPROP_DATA@@@Z.c)
+ *     ?_ValidateLink@@YAHPEAULINKPROP_DATA@@@Z @ 0x18050FBC8 (-_ValidateLink@@YAHPEAULINKPROP_DATA@@@Z.c)
+ *     _SaveLinkWithElevation @ 0x1805102B4 (_SaveLinkWithElevation.c)
+ *     SetPathWordBreakProc @ 0x1805DF1A8 (SetPathWordBreakProc.c)
+ *     SHFusionDialogBoxParam @ 0x1805DF328 (SHFusionDialogBoxParam.c)
+ */
+
+__int64 __fastcall _LinkDlgProc(HWND hWnd, int a2, int a3, __int64 a4)
+{
+  LONG_PTR WindowLongPtrW; // rdi
+  UINT v9; // eax
+  HWND WindowW; // rdi
+  HWND LastActivePopup; // rax
+  HWND v13; // rax
+  HWND Parent; // rax
+  HWND v15; // rax
+  LONG_PTR v16; // rdi
+  HWND DlgItem; // rax
+  HWND v18; // rax
+  HWND v19; // rax
+  HWND v20; // rax
+  LONG_PTR v21; // r8
+  void *v22; // rcx
+
+  WindowLongPtrW = GetWindowLongPtrW(hWnd, 16);
+  switch ( a2 )
+  {
+    case 2:
+      if ( !WindowLongPtrW )
+        return 1LL;
+      ReplaceDlgIcon(*(HWND *)(WindowLongPtrW + 16), 13057, 0LL);
+LABEL_49:
+      if ( !*(_DWORD *)(WindowLongPtrW + 44) )
+        return 1LL;
+      *(_DWORD *)(WindowLongPtrW + 48) = 0;
+LABEL_51:
+      SetEvent(*(HANDLE *)(WindowLongPtrW + 56));
+      return 1LL;
+    case 78:
+      if ( *(_DWORD *)(a4 + 16) != -203 )
+      {
+        if ( *(_DWORD *)(a4 + 16) == -202 )
+        {
+          if ( *(_QWORD *)(a4 + 24) && *(_DWORD *)(WindowLongPtrW + 44) )
+          {
+            v22 = *(void **)(WindowLongPtrW + 56);
+            *(_DWORD *)(WindowLongPtrW + 48) = 0;
+            SetEvent(v22);
+          }
+          if ( (int)SaveLinkWithElevation(WindowLongPtrW, 0LL) >= 0 )
+            return 1LL;
+          v21 = 2LL;
+        }
+        else
+        {
+          if ( *(_DWORD *)(a4 + 16) != -201 )
+            return 1LL;
+          v21 = (unsigned int)_ValidateLink((struct LINKPROP_DATA *)WindowLongPtrW) == 0;
+        }
+        SetWindowLongPtrW(hWnd, 0, v21);
+        return 1LL;
+      }
+      goto LABEL_49;
+    case 272:
+      v16 = *(_QWORD *)(a4 + 48);
+      SetWindowLongPtrW(hWnd, 16, v16);
+      *(_QWORD *)(v16 + 16) = hWnd;
+      SendDlgItemMessageW(hWnd, 13058, 0xC5u, 0x103uLL, 0LL);
+      DlgItem = GetDlgItem(hWnd, 13058);
+      SetPathWordBreakProc(DlgItem);
+      SendDlgItemMessageW(hWnd, 12290, 0xC5u, 0x103uLL, 0LL);
+      v18 = GetDlgItem(hWnd, 12290);
+      SetPathWordBreakProc(v18);
+      SendDlgItemMessageW(hWnd, 13313, 0xC5u, 0x103uLL, 0LL);
+      SendDlgItemMessageW(hWnd, 13316, 0x403u, 0xFuLL, 6LL);
+      v19 = GetDlgItem(hWnd, 13058);
+      SHAutoComplete(v19, 0);
+      v20 = GetDlgItem(hWnd, 12290);
+      SHAutoComplete(v20, 0);
+      _UpdateLinkDlg((struct LINKPROP_DATA *)v16);
+      *(_DWORD *)(v16 + 48) = 1;
+      if ( *(_QWORD *)(v16 + 56) )
+        SHCreateThread(LinkCheckThreadProc, (void *)v16, 0, (LPTHREAD_START_ROUTINE)_LinkAddRefSyncCallBack);
+      *(_DWORD *)(v16 + 36) = 0;
+      return 1LL;
+  }
+  if ( a2 != 273 )
+  {
+    v9 = g_msgActivateDesktop;
+    if ( !g_msgActivateDesktop )
+    {
+      v9 = RegisterWindowMessageW(L"ActivateDesktop");
+      g_msgActivateDesktop = v9;
+    }
+    if ( a2 == v9 )
+    {
+      WindowW = FindWindowW(L"Progman", 0LL);
+      LastActivePopup = GetLastActivePopup(WindowW);
+      if ( LastActivePopup )
+        SwitchToThisWindow(LastActivePopup, 1);
+      SetForegroundWindow(WindowW);
+    }
+    return 0LL;
+  }
+  switch ( (unsigned __int16)a3 )
+  {
+    case 0x3002u:
+    case 0x3302u:
+      goto LABEL_55;
+    case 0x3362u:
+      if ( SHFusionDialogBoxParam(g_hinst, (LPCWSTR)0x419, hWnd, (DLGPROC)_LinkAdvancedDlgProc, WindowLongPtrW) == 1
+        && *(_DWORD *)(WindowLongPtrW + 36) == 1 )
+      {
+        Parent = GetParent(hWnd);
+        SendMessageW(Parent, 0x468u, (WPARAM)hWnd, 0LL);
+      }
+      return 1LL;
+    case 0x3401u:
+    case 0x3404u:
+LABEL_55:
+      if ( HIWORD(a3) != 768 )
+        return 1LL;
+      v15 = GetParent(hWnd);
+      SendMessageW(v15, 0x468u, (WPARAM)hWnd, 0LL);
+      *(_DWORD *)(WindowLongPtrW + 36) = 1;
+      if ( !*(_DWORD *)(WindowLongPtrW + 44) || !*(_DWORD *)(WindowLongPtrW + 48) )
+        return 1LL;
+      goto LABEL_51;
+    case 0x3406u:
+      if ( !(unsigned int)SHFindLinkTarget(*(HWND *)(WindowLongPtrW + 16), *(struct IShellLinkW **)(WindowLongPtrW + 8)) )
+        _UpdateLinkDlg((struct LINKPROP_DATA *)WindowLongPtrW);
+      return 1LL;
+    case 0x3407u:
+      if ( (unsigned int)_DoPickIcon((struct LINKPROP_DATA *)WindowLongPtrW) )
+        goto LABEL_23;
+      break;
+    case 0x3408u:
+      if ( HIWORD(a3) == 1 )
+      {
+        v13 = GetParent(hWnd);
+        SendMessageW(v13, 0x468u, (WPARAM)hWnd, 0LL);
+LABEL_23:
+        *(_DWORD *)(WindowLongPtrW + 36) = 1;
+      }
+      break;
+    default:
+      return 0LL;
+  }
+  return 1LL;
+}

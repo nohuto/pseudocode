@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?GetNameSpaceID@CMergedFolder@@UEAAJPEFBU_ITEMID_CHILD@@PEAU_GUID@@@Z @ 0x1803F3EF0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_GetSubPidl@CMergedFolder@@IEAAJPEFBU_ITEMID_CHILD@@IPEAIPEAGPEAPEAU2@PEAPEAVCMergedFldrNamespace@@@Z @ 0x18006F000 (-_GetSubPidl@CMergedFolder@@IEAAJPEFBU_ITEMID_CHILD@@IPEAIPEAGPEAPEAU2@PEAPEAVCMergedFldrNamespa.c)
+ */
+
+__int64 __fastcall CMergedFolder::GetNameSpaceID(CMergedFolder *this, const struct _ITEMID_CHILD *a2, struct _GUID *a3)
+{
+  __int64 result; // rax
+  struct CMergedFldrNamespace *v5; // [rsp+58h] [rbp+10h] BYREF
+
+  result = 2147942487LL;
+  if ( a2 )
+  {
+    v5 = 0LL;
+    result = CMergedFolder::_GetSubPidl((CMergedFolder *)((char *)this - 16), a2, 0, 0LL, 0LL, 0LL, &v5);
+    if ( (int)result >= 0 )
+      *a3 = *(struct _GUID *)((char *)v5 + 8);
+  }
+  return result;
+}

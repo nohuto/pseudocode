@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??_GDeviceInfo@CRawTouchProcessor@@QEAAPEAXI@Z @ 0x180061BF8
+ * Callers:
+ *     CSimpleHashTable_void_____ptr64_CRawTouchProcessor::DeviceInfo_____ptr64_CDefaultHashPolicy_void_____ptr64__CDefaultKeyCompare_void_____ptr64__CDefaultResizePolicy_CDefaultRehashPolicy_::s_EnumAdaptor__lambda_ccacb85ef3a0b5df781a871d558acd95___ @ 0x1802DDA24 (CSimpleHashTable_void_____ptr64_CRawTouchProcessor--DeviceInfo_____ptr64_CDefaultHashPolicy_void.c)
+ *     ?_GetDeviceInfo@CRawTouchProcessor@@AEAAJPEAXPEAPEAUDeviceInfo@1@@Z @ 0x1802DDF9C (-_GetDeviceInfo@CRawTouchProcessor@@AEAAJPEAXPEAPEAUDeviceInfo@1@@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+void **__fastcall CRawTouchProcessor::DeviceInfo::`scalar deleting destructor'(void **this)
+{
+  void *v2; // rcx
+
+  v2 = *this;
+  *this = 0LL;
+  operator delete(v2);
+  operator delete(this);
+  return this;
+}

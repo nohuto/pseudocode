@@ -1,0 +1,107 @@
+/*
+ * XREFs of TxfCreateKtmResourceManagerObject @ 0x1C0197F3C
+ * Callers:
+ *     TxfStartRm @ 0x1C0198210 (TxfStartRm.c)
+ *     TxfRollforwardUndo @ 0x1C01BE430 (TxfRollforwardUndo.c)
+ * Callees:
+ *     NtfsPurgeFileRecordCache @ 0x1C000C500 (NtfsPurgeFileRecordCache.c)
+ *     __security_check_cookie @ 0x1C0037290 (__security_check_cookie.c)
+ *     McTemplateU0spjj_EtwWriteTransfer @ 0x1C0062104 (McTemplateU0spjj_EtwWriteTransfer.c)
+ *     TxfCreateNewRMGuid @ 0x1C027E0E8 (TxfCreateNewRMGuid.c)
+ */
+
+__int64 __fastcall TxfCreateKtmResourceManagerObject(__int64 a1, char *RMKey)
+{
+  NTSTATUS NewRMGuid; // ebx
+  char v5; // r15
+  PKRESOURCEMANAGER *v6; // r12
+  __int64 v7; // rcx
+  unsigned __int64 v8; // rax
+  __int64 v9; // rcx
+  _OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+48h] [rbp-70h] BYREF
+  __int128 v12; // [rsp+78h] [rbp-40h] BYREF
+
+  memset(&ObjectAttributes, 0, 44);
+  KeResetEvent((PRKEVENT)(*((_QWORD *)RMKey + 3) + 448LL));
+  if ( (*((_DWORD *)RMKey + 32) & 0x8000) != 0 )
+  {
+    v12 = *((_OWORD *)RMKey + 42);
+    NewRMGuid = TxfCreateNewRMGuid(a1);
+    if ( NewRMGuid < 0 )
+      return (unsigned int)NewRMGuid;
+    if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
+      && (Microsoft_Windows_NtfsLog_55c50fdf5927367bb2cdb9215eb219daEnableBits & 0x8000000) != 0 )
+    {
+      McTemplateU0spjj_EtwWriteTransfer(
+        v7,
+        &txfctrl_c4113,
+        "TxfCreateKtmResourceManagerObject",
+        RMKey,
+        &v12,
+        RMKey + 672);
+    }
+  }
+  ObjectAttributes.Length = 48;
+  ObjectAttributes.RootDirectory = 0LL;
+  ObjectAttributes.Attributes = 576;
+  ObjectAttributes.ObjectName = 0LL;
+  *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+  NtfsPurgeFileRecordCache(a1);
+  *(_DWORD *)(a1 + 4) |= 0x200u;
+  NewRMGuid = ZwOpenResourceManager(
+                (PHANDLE)RMKey + 82,
+                0xC0000000,
+                *((HANDLE *)RMKey + 83),
+                (LPGUID)RMKey + 42,
+                &ObjectAttributes);
+  if ( NewRMGuid >= 0 )
+  {
+    v5 = 1;
+  }
+  else
+  {
+    v5 = 0;
+    NewRMGuid = ZwCreateResourceManager(
+                  (PHANDLE)RMKey + 82,
+                  0xC0000000,
+                  *((HANDLE *)RMKey + 83),
+                  (LPGUID)RMKey + 42,
+                  &ObjectAttributes,
+                  0,
+                  0LL);
+  }
+  *(_DWORD *)(a1 + 4) &= ~0x200u;
+  if ( NewRMGuid < 0 )
+  {
+    if ( NewRMGuid == -1073741801
+      || (v8 = (unsigned int)(NewRMGuid + 1073741697), (unsigned int)v8 <= 0x22)
+      && (v9 = 0x408000001LL, _bittest64(&v9, v8)) )
+    {
+      ++*((_DWORD *)TxfData + 3);
+    }
+  }
+  else
+  {
+    v6 = (PKRESOURCEMANAGER *)(RMKey + 648);
+    NewRMGuid = ObReferenceObjectByHandle(
+                  *((HANDLE *)RMKey + 82),
+                  0,
+                  (POBJECT_TYPE)TmResourceManagerObjectType,
+                  0,
+                  (PVOID *)RMKey + 81,
+                  0LL);
+    if ( NewRMGuid >= 0 )
+    {
+      NtfsPurgeFileRecordCache(a1);
+      *(_DWORD *)(a1 + 4) |= 0x200u;
+      NewRMGuid = TmEnableCallbacks(*v6, (PTM_RM_NOTIFICATION)TxfKtmNotification, RMKey);
+      *(_DWORD *)(a1 + 4) &= ~0x200u;
+      if ( v5 )
+      {
+        NewRMGuid = TmRecoverResourceManager(*v6);
+        KeWaitForSingleObject((PVOID)(*((_QWORD *)RMKey + 3) + 448LL), Executive, 0, 0, 0LL);
+      }
+    }
+  }
+  return (unsigned int)NewRMGuid;
+}

@@ -1,0 +1,15 @@
+/*
+ * XREFs of ??1VolumeAutoplaySniffComplete@AutoplayUITelemetry@@QEAA@XZ @ 0x18016BD08
+ * Callers:
+ *     ?_OnSniffComplete@CAutoplayDialog@@AEAA_JK@Z @ 0x180170558 (-_OnSniffComplete@CAutoplayDialog@@AEAA_JK@Z.c)
+ * Callees:
+ *     ?Destroy@?$ActivityBase@VAutoplayUILogging@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@IEAAXXZ @ 0x18016BE5C (-Destroy@-$ActivityBase@VAutoplayUILogging@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsP.c)
+ */
+
+void __fastcall AutoplayUITelemetry::VolumeAutoplaySniffComplete::~VolumeAutoplaySniffComplete(
+        AutoplayUITelemetry::VolumeAutoplaySniffComplete *this)
+{
+  *(_QWORD *)this = &AutoplayUITelemetry::VolumeAutoplaySniffComplete::`vftable';
+  wil::ActivityBase<AutoplayUILogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::Destroy();
+  wil::ActivityBase<AutoplayUILogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::~ActivityBase<AutoplayUILogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>((__int64)this);
+}

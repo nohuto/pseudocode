@@ -1,0 +1,43 @@
+/*
+ * XREFs of ?GetAggregatedImageTypes@@YAJPEAUIShellItemArray@@PEAW4DISC_IMAGE_TYPE_FLAGS@@_N@Z @ 0x1802CE0B8
+ * Callers:
+ *     ?MountThreadProc@@YAKPEAX@Z @ 0x1802CF260 (-MountThreadProc@@YAKPEAX@Z.c)
+ * Callees:
+ *     ??1?$CComPtr@UIShellItem@@@ATL@@QEAA@XZ @ 0x180031E40 (--1-$CComPtr@UIShellItem@@@ATL@@QEAA@XZ.c)
+ *     ?SetProgressForApp@CStateChangeRegistryPackageChangeListener@@MEAAXPEBGI@Z @ 0x18010AAD0 (-SetProgressForApp@CStateChangeRegistryPackageChangeListener@@MEAAXPEBGI@Z.c)
+ *     __security_check_cookie @ 0x180156EB0 (__security_check_cookie.c)
+ *     ?GetTypeFromItem@@YAJPEAUIShellItem@@PEAW4DISC_IMAGE_TYPE_FLAGS@@@Z @ 0x1802CE78C (-GetTypeFromItem@@YAJPEAUIShellItem@@PEAW4DISC_IMAGE_TYPE_FLAGS@@@Z.c)
+ */
+
+__int64 __fastcall GetAggregatedImageTypes(struct IShellItemArray *a1, enum DISC_IMAGE_TYPE_FLAGS *a2)
+{
+  int v4; // ebx
+  unsigned int v5; // edi
+  struct IShellItemArrayVtbl *lpVtbl; // rax
+  unsigned int v8; // [rsp+20h] [rbp-38h] BYREF
+  struct IShellItem *v9; // [rsp+28h] [rbp-30h] BYREF
+
+  *(_DWORD *)a2 = 0;
+  v4 = ((__int64 (__fastcall *)(struct IShellItemArray *, unsigned int *))a1->lpVtbl->GetCount)(a1, &v8);
+  if ( v4 >= 0 )
+  {
+    v5 = 0;
+    do
+    {
+      if ( v5 >= v8 )
+        break;
+      lpVtbl = a1->lpVtbl;
+      v9 = 0LL;
+      v4 = ((__int64 (__fastcall *)(struct IShellItemArray *, _QWORD, struct IShellItem **))lpVtbl->GetItemAt)(
+             a1,
+             v5,
+             &v9);
+      if ( v4 >= 0 )
+        GetTypeFromItem(v9, a2);
+      ATL::CComPtr<IShellItem>::~CComPtr<IShellItem>(&v9);
+      ++v5;
+    }
+    while ( v4 >= 0 );
+  }
+  return (unsigned int)v4;
+}

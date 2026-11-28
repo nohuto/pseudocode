@@ -1,0 +1,33 @@
+/*
+ * XREFs of ??$CreateRefCountedObj@VCSoftLandingNotification@SoftLanding@UI@Internal@Windows@@@@YA?AV?$ComPtr@V?$CRefCountedObject@VCSoftLandingNotification@SoftLanding@UI@Internal@Windows@@@@@WRL@Microsoft@@XZ @ 0x180510930
+ * Callers:
+ *     ?_ShowNotificationCenterMessage@CSoftLandingPresenter@SoftLanding@UI@Internal@Windows@@AEAAJXZ @ 0x1805173DC (-_ShowNotificationCenterMessage@CSoftLandingPresenter@SoftLanding@UI@Internal@Windows@@AEAAJXZ.c)
+ * Callees:
+ *     ?InternalAddRef@?$ComPtr@UIExtensionListItem@@@WRL@Microsoft@@IEBAXXZ @ 0x180006FAC (-InternalAddRef@-$ComPtr@UIExtensionListItem@@@WRL@Microsoft@@IEBAXXZ.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x1801AAFD4 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ */
+
+__int64 *__fastcall CreateRefCountedObj<Windows::Internal::UI::SoftLanding::CSoftLandingNotification>(__int64 *a1)
+{
+  _QWORD *v2; // rax
+
+  v2 = operator new(0x48uLL, (const struct std::nothrow_t *)&std::nothrow);
+  if ( v2 )
+  {
+    v2[1] = 0LL;
+    v2[2] = 0LL;
+    v2[3] = 0LL;
+    v2[4] = 0LL;
+    v2[5] = 0LL;
+    v2[7] = 0LL;
+    *v2 = &CRefCountedObject<Windows::Internal::UI::SoftLanding::CSoftLandingNotification>::`vftable';
+    *((_DWORD *)v2 + 16) = 0;
+  }
+  else
+  {
+    v2 = 0LL;
+  }
+  *a1 = (__int64)v2;
+  Microsoft::WRL::ComPtr<IExtensionListItem>::InternalAddRef(a1);
+  return a1;
+}

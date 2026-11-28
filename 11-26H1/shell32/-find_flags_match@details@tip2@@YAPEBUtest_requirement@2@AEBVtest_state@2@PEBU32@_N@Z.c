@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?find_flags_match@details@tip2@@YAPEBUtest_requirement@2@AEBVtest_state@2@PEBU32@_N@Z @ 0x1800DBD64
+ * Callers:
+ *     ?evaluate_flags@details@tip2@@YA_NAEBVtest_state@2@PEBUtest_requirement@2@11@Z @ 0x1800DBCC0 (-evaluate_flags@details@tip2@@YA_NAEBVtest_state@2@PEBUtest_requirement@2@11@Z.c)
+ * Callees:
+ *     ??$is_flag_set@G@test_state@tip2@@QEBA_NG@Z @ 0x1802305D0 (--$is_flag_set@G@test_state@tip2@@QEBA_NG@Z.c)
+ */
+
+const struct tip2::test_requirement *__fastcall tip2::details::find_flags_match(
+        tip2::details *this,
+        const struct tip2::test_state *a2,
+        const struct tip2::test_requirement *a3)
+{
+  char is_flag; // al
+  __int64 v5; // r9
+  char v6; // r10
+
+  while ( 1 )
+  {
+    is_flag = tip2::test_state::is_flag_set<unsigned short>(this, *(unsigned __int16 *)a2);
+    if ( is_flag == v6 )
+      break;
+    if ( !*(_QWORD *)(v5 + 24) )
+      return 0LL;
+    a2 = (const struct tip2::test_state *)(v5 + 16);
+  }
+  return (const struct tip2::test_requirement *)v5;
+}

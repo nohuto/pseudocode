@@ -1,0 +1,64 @@
+/*
+ * XREFs of ?erase@?$_Tree@V?$_Tmap_traits@W4ChangeReason@1_bond_enumerators@Notifications@Data@Windows@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@W4ChangeReason@1_bond_enumerators@Notifications@Data@Windows@@@7@V?$allocator@U?$pair@$$CBW4ChangeReason@1_bond_enumerators@Notifications@Data@Windows@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@7@$0A@@std@@@std@@QEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBW4ChangeReason@1_bond_enumerators@Notifications@Data@Windows@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@std@@@std@@@2@V?$_Tree_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBW4ChangeReason@1_bond_enumerators@Notifications@Data@Windows@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@std@@@std@@@2@0@Z @ 0x1800E5160
+ * Callers:
+ *     ??1?$_Tree@V?$_Tmap_traits@W4ChangeReason@1_bond_enumerators@Notifications@Data@Windows@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@W4ChangeReason@1_bond_enumerators@Notifications@Data@Windows@@@7@V?$allocator@U?$pair@$$CBW4ChangeReason@1_bond_enumerators@Notifications@Data@Windows@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@7@$0A@@std@@@std@@QEAA@XZ @ 0x1800B7B54 (--1-$_Tree@V-$_Tmap_traits@W4ChangeReason@1_bond_enumerators@Notifications@Data@Windows@@V-$basi.c)
+ *     ??1?$map@W4ChangeReason@1_bond_enumerators@Notifications@Data@Windows@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@W4ChangeReason@1_bond_enumerators@Notifications@Data@Windows@@@7@V?$allocator@U?$pair@$$CBW4ChangeReason@1_bond_enumerators@Notifications@Data@Windows@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@7@@std@@QEAA@XZ @ 0x1800E4A10 (--1-$map@W4ChangeReason@1_bond_enumerators@Notifications@Data@Windows@@V-$basic_string@DU-$char_.c)
+ * Callees:
+ *     ?_Min@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@V?$vector@URadialControllerTool@Input@Data@Windows@@V?$allocator@URadialControllerTool@Input@Data@Windows@@@std@@@2@@std@@@std@@@std@@SAPEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@V?$vector@URadialControllerTool@Input@Data@Windows@@V?$allocator@URadialControllerTool@Input@Data@Windows@@@std@@@2@@std@@PEAX@2@PEAU32@@Z @ 0x1800DF5CC (-_Min@-$_Tree_val@U-$_Tree_simple_types@U-$pair@$$CBV-$basic_string@GU-$char_traits@G@std@@V-$al.c)
+ *     ?_Erase@?$_Tree@V?$_Tmap_traits@W4ChangeReason@1_bond_enumerators@DoNotDisturb@Data@Windows@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@W4ChangeReason@1_bond_enumerators@DoNotDisturb@Data@Windows@@@7@V?$allocator@U?$pair@$$CBW4ChangeReason@1_bond_enumerators@DoNotDisturb@Data@Windows@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@7@$0A@@std@@@std@@IEAAXPEAU?$_Tree_node@U?$pair@$$CBW4ChangeReason@1_bond_enumerators@DoNotDisturb@Data@Windows@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@PEAX@2@@Z @ 0x1800E2D90 (-_Erase@-$_Tree@V-$_Tmap_traits@W4ChangeReason@1_bond_enumerators@DoNotDisturb@Data@Windows@@V-$.c)
+ *     ?erase@?$_Tree@V?$_Tmap_traits@W4ChangeReason@1_bond_enumerators@Notifications@Data@Windows@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@W4ChangeReason@1_bond_enumerators@Notifications@Data@Windows@@@7@V?$allocator@U?$pair@$$CBW4ChangeReason@1_bond_enumerators@Notifications@Data@Windows@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@7@$0A@@std@@@std@@QEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBW4ChangeReason@1_bond_enumerators@Notifications@Data@Windows@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@std@@@std@@@2@V?$_Tree_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBW4ChangeReason@1_bond_enumerators@Notifications@Data@Windows@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@std@@@std@@@2@@Z @ 0x1800E523C (-erase@-$_Tree@V-$_Tmap_traits@W4ChangeReason@1_bond_enumerators@Notifications@Data_ea_1800E523C.c)
+ */
+
+_QWORD *__fastcall std::_Tree<std::_Tmap_traits<enum Windows::Data::Notifications::_bond_enumerators::ChangeReason::ChangeReason,std::string,std::less<enum Windows::Data::Notifications::_bond_enumerators::ChangeReason::ChangeReason>,std::allocator<std::pair<enum Windows::Data::Notifications::_bond_enumerators::ChangeReason::ChangeReason const,std::string>>,0>>::erase(
+        __int64 a1,
+        _QWORD *a2,
+        _QWORD *a3,
+        _QWORD *a4)
+{
+  _QWORD *v6; // rbx
+  _QWORD *v7; // r8
+  _QWORD *i; // rax
+  __int64 v10; // [rsp+30h] [rbp+8h] BYREF
+
+  v10 = a1;
+  v6 = a3;
+  if ( a3 == *(_QWORD **)Windows::Data::Notifications::_bond_enumerators::ChangeReason::_value_to_name_ChangeReason
+    && a4 == (_QWORD *)Windows::Data::Notifications::_bond_enumerators::ChangeReason::_value_to_name_ChangeReason )
+  {
+    std::_Tree<std::_Tmap_traits<enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason,std::string,std::less<enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason>,std::allocator<std::pair<enum Windows::Data::DoNotDisturb::_bond_enumerators::ChangeReason::ChangeReason const,std::string>>,0>>::_Erase(
+      (__int64)&Windows::Data::Notifications::_bond_enumerators::ChangeReason::_value_to_name_ChangeReason,
+      *(void **)(Windows::Data::Notifications::_bond_enumerators::ChangeReason::_value_to_name_ChangeReason + 8));
+    *(_QWORD *)(Windows::Data::Notifications::_bond_enumerators::ChangeReason::_value_to_name_ChangeReason + 8) = Windows::Data::Notifications::_bond_enumerators::ChangeReason::_value_to_name_ChangeReason;
+    *(_QWORD *)Windows::Data::Notifications::_bond_enumerators::ChangeReason::_value_to_name_ChangeReason = Windows::Data::Notifications::_bond_enumerators::ChangeReason::_value_to_name_ChangeReason;
+    *(_QWORD *)(Windows::Data::Notifications::_bond_enumerators::ChangeReason::_value_to_name_ChangeReason + 16) = Windows::Data::Notifications::_bond_enumerators::ChangeReason::_value_to_name_ChangeReason;
+    qword_1805BC5C0 = 0LL;
+    *a2 = *(_QWORD *)Windows::Data::Notifications::_bond_enumerators::ChangeReason::_value_to_name_ChangeReason;
+  }
+  else
+  {
+    while ( v6 != a4 )
+    {
+      v7 = v6;
+      if ( !*((_BYTE *)v6 + 25) )
+      {
+        a1 = v6[2];
+        if ( *(_BYTE *)(a1 + 25) )
+        {
+          for ( i = (_QWORD *)v6[1]; !*((_BYTE *)i + 25) && v6 == (_QWORD *)i[2]; i = (_QWORD *)i[1] )
+            v6 = i;
+        }
+        else
+        {
+          i = std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const,std::vector<Windows::Data::Input::RadialControllerTool>>>>::_Min((_QWORD *)a1);
+        }
+        v6 = i;
+      }
+      std::_Tree<std::_Tmap_traits<enum Windows::Data::Notifications::_bond_enumerators::ChangeReason::ChangeReason,std::string,std::less<enum Windows::Data::Notifications::_bond_enumerators::ChangeReason::ChangeReason>,std::allocator<std::pair<enum Windows::Data::Notifications::_bond_enumerators::ChangeReason::ChangeReason const,std::string>>,0>>::erase(
+        a1,
+        &v10,
+        v7);
+    }
+    *a2 = v6;
+  }
+  return a2;
+}

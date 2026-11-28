@@ -1,0 +1,75 @@
+/*
+ * XREFs of ?_HandleMainWindowIconic@NotesManager@@AEAAJXZ @ 0x1802E5F2C
+ * Callers:
+ *     ?_HandleMainWindowPositionChanged@NotesManager@@AEAAJXZ @ 0x1802E6094 (-_HandleMainWindowPositionChanged@NotesManager@@AEAAJXZ.c)
+ * Callees:
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180026194 (-_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800276B0 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ??0?$ActivityBase@VNotesManagerLogging@@$0A@$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA@PEBD_N@Z @ 0x18003E79C (--0-$ActivityBase@VNotesManagerLogging@@$0A@$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@.c)
+ *     ?Stop@?$ActivityBase@VNotesManagerLogging@@$0A@$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAAXJ@Z @ 0x18009CC3C (-Stop@-$ActivityBase@VNotesManagerLogging@@$0A@$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType.c)
+ *     __security_check_cookie @ 0x1800B8820 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1800E7C20 (_guard_dispatch_icall_nop.c)
+ *     ??1?$vector@V?$shared_ptr@UViewInfoAuto@@@std@@V?$allocator@V?$shared_ptr@UViewInfoAuto@@@std@@@2@@std@@QEAA@XZ @ 0x1801509B4 (--1-$vector@V-$shared_ptr@UViewInfoAuto@@@std@@V-$allocator@V-$shared_ptr@UViewInfoAuto@@@std@@@.c)
+ *     wil::ResultFromException__lambda_f886ebb2803557f8455e9e91aa14db7a___ @ 0x1802C6FC4 (wil--ResultFromException__lambda_f886ebb2803557f8455e9e91aa14db7a___.c)
+ *     ??1HandleMainWindowIconic@NotesManagerTraceLogging@@QEAA@XZ @ 0x1802CB5AC (--1HandleMainWindowIconic@NotesManagerTraceLogging@@QEAA@XZ.c)
+ *     ?StartActivity@HandleMainWindowIconic@NotesManagerTraceLogging@@QEAAXXZ @ 0x1802D2828 (-StartActivity@HandleMainWindowIconic@NotesManagerTraceLogging@@QEAAXXZ.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall NotesManager::_HandleMainWindowIconic(NotesManager *this)
+{
+  int v2; // eax
+  int v3; // edx
+  unsigned int v4; // ebx
+  __int64 i; // rbx
+  __int64 v6; // rdi
+  int v7; // eax
+  int v9[4]; // [rsp+28h] [rbp-E0h] BYREF
+  __int64 v10; // [rsp+38h] [rbp-D0h]
+  RTL_SRWLOCK *v11[3]; // [rsp+40h] [rbp-C8h] BYREF
+  _QWORD v12[40]; // [rsp+58h] [rbp-B0h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+1B0h] [rbp+A8h]
+
+  v11[2] = (RTL_SRWLOCK *)-2LL;
+  wil::ActivityBase<NotesManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<NotesManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>(
+    (struct wil::details::IFailureCallback *)v12,
+    (__int64)"HandleMainWindowIconic");
+  v12[0] = &NotesManagerTraceLogging::HandleMainWindowIconic::`vftable';
+  NotesManagerTraceLogging::HandleMainWindowIconic::StartActivity((NotesManagerTraceLogging::HandleMainWindowIconic *)v12);
+  *(_OWORD *)v9 = 0LL;
+  v10 = 0LL;
+  v11[0] = (RTL_SRWLOCK *)this;
+  v11[1] = (RTL_SRWLOCK *)v9;
+  v2 = wil::ResultFromException__lambda_f886ebb2803557f8455e9e91aa14db7a___(v11);
+  v4 = v2;
+  if ( v2 >= 0 )
+  {
+    _InterlockedExchange((volatile __int32 *)this + 60, 0);
+    v6 = *(_QWORD *)&v9[2];
+    for ( i = *(_QWORD *)v9; i != v6; i += 16LL )
+    {
+      v7 = (*(__int64 (__fastcall **)(_QWORD, __int64))(**(_QWORD **)(*(_QWORD *)i + 32LL) + 128LL))(
+             *(_QWORD *)(*(_QWORD *)i + 32LL),
+             2LL);
+      if ( v7 < 0 )
+        wil::details::in1diag3::_Log_Hr(
+          retaddr,
+          (void *)0x181B,
+          (__int64)"shell\\twinui\\notes\\notesmanager\\lib\\notesmanager.cpp",
+          (const char *)(unsigned int)v7);
+    }
+    wil::ActivityBase<NotesManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop((__int64)v12, v3);
+    v4 = 0;
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)0x1815,
+      (__int64)"shell\\twinui\\notes\\notesmanager\\lib\\notesmanager.cpp",
+      (const char *)(unsigned int)v2);
+  }
+  std::vector<std::shared_ptr<ViewInfoAuto>>::~vector<std::shared_ptr<ViewInfoAuto>>((__int64)v9);
+  NotesManagerTraceLogging::HandleMainWindowIconic::~HandleMainWindowIconic((NotesManagerTraceLogging::HandleMainWindowIconic *)v12);
+  return v4;
+}

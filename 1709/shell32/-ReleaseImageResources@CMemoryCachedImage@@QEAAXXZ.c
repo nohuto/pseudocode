@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?ReleaseImageResources@CMemoryCachedImage@@QEAAXXZ @ 0x1800C9BD4
+ * Callers:
+ *     ?_CreateImageResources@CMemoryCachedImage@@IEAAJPEAX@Z @ 0x1800C9C60 (-_CreateImageResources@CMemoryCachedImage@@IEAAJPEAX@Z.c)
+ *     ?Reset@CMemoryCachedImage@@QEAAXXZ @ 0x1800CA2D0 (-Reset@CMemoryCachedImage@@QEAAXXZ.c)
+ *     ?ReleaseResolutionIndependentImageResources@CWallpaperRenderer@@QEAAXXZ @ 0x1800CBEBC (-ReleaseResolutionIndependentImageResources@CWallpaperRenderer@@QEAAXXZ.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x180112960 (_guard_dispatch_icall_nop.c)
+ */
+
+void __fastcall CMemoryCachedImage::ReleaseImageResources(CMemoryCachedImage *this)
+{
+  __int64 v2; // rcx
+  __int64 v3; // rcx
+  __int64 v4; // rcx
+  __int64 v5; // rcx
+
+  v2 = *((_QWORD *)this + 3);
+  *((_QWORD *)this + 3) = 0LL;
+  if ( v2 )
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
+  v3 = *((_QWORD *)this + 2);
+  *((_QWORD *)this + 2) = 0LL;
+  if ( v3 )
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v3 + 16LL))(v3);
+  v4 = *((_QWORD *)this + 4);
+  *((_QWORD *)this + 4) = 0LL;
+  if ( v4 )
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 16LL))(v4);
+  v5 = *((_QWORD *)this + 1);
+  *((_QWORD *)this + 1) = 0LL;
+  if ( v5 )
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
+  *((_QWORD *)this + 74) = 0LL;
+}

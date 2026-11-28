@@ -1,0 +1,196 @@
+/*
+ * XREFs of sub_18010C694 @ 0x18010C694
+ * Callers:
+ *     sub_18000C340 @ 0x18000C340 (sub_18000C340.c)
+ *     sub_18000C4CC @ 0x18000C4CC (sub_18000C4CC.c)
+ *     sub_18000E150 @ 0x18000E150 (sub_18000E150.c)
+ *     sub_180034190 @ 0x180034190 (sub_180034190.c)
+ *     sub_180034854 @ 0x180034854 (sub_180034854.c)
+ *     sub_18003492C @ 0x18003492C (sub_18003492C.c)
+ *     sub_180034A18 @ 0x180034A18 (sub_180034A18.c)
+ *     sub_180034BDC @ 0x180034BDC (sub_180034BDC.c)
+ *     sub_180034E20 @ 0x180034E20 (sub_180034E20.c)
+ *     sub_180046550 @ 0x180046550 (sub_180046550.c)
+ *     sub_1800481D4 @ 0x1800481D4 (sub_1800481D4.c)
+ *     sub_1800523F0 @ 0x1800523F0 (sub_1800523F0.c)
+ *     sub_1800530F4 @ 0x1800530F4 (sub_1800530F4.c)
+ *     sub_180053E24 @ 0x180053E24 (sub_180053E24.c)
+ *     sub_180054284 @ 0x180054284 (sub_180054284.c)
+ *     sub_1800547C0 @ 0x1800547C0 (sub_1800547C0.c)
+ *     sub_18005793C @ 0x18005793C (sub_18005793C.c)
+ *     sub_18009B7B0 @ 0x18009B7B0 (sub_18009B7B0.c)
+ *     sub_18009B8B0 @ 0x18009B8B0 (sub_18009B8B0.c)
+ *     sub_18009F860 @ 0x18009F860 (sub_18009F860.c)
+ *     sub_1800A51D4 @ 0x1800A51D4 (sub_1800A51D4.c)
+ *     sub_1800A6540 @ 0x1800A6540 (sub_1800A6540.c)
+ *     sub_1800A76B0 @ 0x1800A76B0 (sub_1800A76B0.c)
+ *     sub_1800A7B90 @ 0x1800A7B90 (sub_1800A7B90.c)
+ *     sub_1800A8130 @ 0x1800A8130 (sub_1800A8130.c)
+ *     sub_1800A9AA0 @ 0x1800A9AA0 (sub_1800A9AA0.c)
+ *     sub_1800A9CC0 @ 0x1800A9CC0 (sub_1800A9CC0.c)
+ *     sub_1800A9E74 @ 0x1800A9E74 (sub_1800A9E74.c)
+ *     sub_1800AC430 @ 0x1800AC430 (sub_1800AC430.c)
+ *     sub_1800AD5EC @ 0x1800AD5EC (sub_1800AD5EC.c)
+ *     sub_1800ADA9C @ 0x1800ADA9C (sub_1800ADA9C.c)
+ *     sub_1800AE01C @ 0x1800AE01C (sub_1800AE01C.c)
+ *     sub_1800AFBBC @ 0x1800AFBBC (sub_1800AFBBC.c)
+ *     sub_1800AFFD4 @ 0x1800AFFD4 (sub_1800AFFD4.c)
+ *     sub_1800B0454 @ 0x1800B0454 (sub_1800B0454.c)
+ *     sub_1800F3AA0 @ 0x1800F3AA0 (sub_1800F3AA0.c)
+ *     sub_18010AB50 @ 0x18010AB50 (sub_18010AB50.c)
+ *     sub_18010BA34 @ 0x18010BA34 (sub_18010BA34.c)
+ *     sub_180119EAC @ 0x180119EAC (sub_180119EAC.c)
+ *     sub_180134920 @ 0x180134920 (sub_180134920.c)
+ *     sub_180136B48 @ 0x180136B48 (sub_180136B48.c)
+ *     sub_180140DC0 @ 0x180140DC0 (sub_180140DC0.c)
+ *     sub_180141F80 @ 0x180141F80 (sub_180141F80.c)
+ *     sub_180142120 @ 0x180142120 (sub_180142120.c)
+ *     sub_180142250 @ 0x180142250 (sub_180142250.c)
+ *     sub_1801423F0 @ 0x1801423F0 (sub_1801423F0.c)
+ *     sub_180142590 @ 0x180142590 (sub_180142590.c)
+ *     sub_180142740 @ 0x180142740 (sub_180142740.c)
+ *     sub_180142870 @ 0x180142870 (sub_180142870.c)
+ *     sub_1801E08FC @ 0x1801E08FC (sub_1801E08FC.c)
+ *     sub_1801EA6C8 @ 0x1801EA6C8 (sub_1801EA6C8.c)
+ *     sub_1801FF3F0 @ 0x1801FF3F0 (sub_1801FF3F0.c)
+ *     sub_1801FF4F0 @ 0x1801FF4F0 (sub_1801FF4F0.c)
+ *     sub_18020E8B0 @ 0x18020E8B0 (sub_18020E8B0.c)
+ *     sub_180215BD0 @ 0x180215BD0 (sub_180215BD0.c)
+ *     sub_180235290 @ 0x180235290 (sub_180235290.c)
+ *     sub_18025DDC0 @ 0x18025DDC0 (sub_18025DDC0.c)
+ *     sub_18025DFB0 @ 0x18025DFB0 (sub_18025DFB0.c)
+ *     sub_1802696A0 @ 0x1802696A0 (sub_1802696A0.c)
+ *     sub_18027271C @ 0x18027271C (sub_18027271C.c)
+ *     sub_18027526C @ 0x18027526C (sub_18027526C.c)
+ *     sub_18027BEF8 @ 0x18027BEF8 (sub_18027BEF8.c)
+ *     sub_18027F544 @ 0x18027F544 (sub_18027F544.c)
+ *     sub_18028E5D4 @ 0x18028E5D4 (sub_18028E5D4.c)
+ *     sub_180290D00 @ 0x180290D00 (sub_180290D00.c)
+ *     sub_180291A50 @ 0x180291A50 (sub_180291A50.c)
+ *     sub_180292040 @ 0x180292040 (sub_180292040.c)
+ *     sub_180292470 @ 0x180292470 (sub_180292470.c)
+ *     sub_1802926B4 @ 0x1802926B4 (sub_1802926B4.c)
+ *     sub_1802935B0 @ 0x1802935B0 (sub_1802935B0.c)
+ *     sub_180293640 @ 0x180293640 (sub_180293640.c)
+ *     sub_180295690 @ 0x180295690 (sub_180295690.c)
+ *     sub_180296948 @ 0x180296948 (sub_180296948.c)
+ *     sub_1802993E0 @ 0x1802993E0 (sub_1802993E0.c)
+ *     sub_18029A1C0 @ 0x18029A1C0 (sub_18029A1C0.c)
+ *     sub_1802A0EC0 @ 0x1802A0EC0 (sub_1802A0EC0.c)
+ *     sub_1802A1340 @ 0x1802A1340 (sub_1802A1340.c)
+ *     sub_1802A4364 @ 0x1802A4364 (sub_1802A4364.c)
+ *     sub_1802A6260 @ 0x1802A6260 (sub_1802A6260.c)
+ *     sub_1802A789C @ 0x1802A789C (sub_1802A789C.c)
+ *     sub_1802A792C @ 0x1802A792C (sub_1802A792C.c)
+ *     sub_1802AF4E4 @ 0x1802AF4E4 (sub_1802AF4E4.c)
+ *     sub_1802AFEBC @ 0x1802AFEBC (sub_1802AFEBC.c)
+ *     sub_1802C5960 @ 0x1802C5960 (sub_1802C5960.c)
+ *     sub_1803D4834 @ 0x1803D4834 (sub_1803D4834.c)
+ *     sub_1803D5668 @ 0x1803D5668 (sub_1803D5668.c)
+ *     sub_1803D92A0 @ 0x1803D92A0 (sub_1803D92A0.c)
+ *     sub_1803D96B0 @ 0x1803D96B0 (sub_1803D96B0.c)
+ *     sub_1803DAE7C @ 0x1803DAE7C (sub_1803DAE7C.c)
+ *     sub_1803DAFF4 @ 0x1803DAFF4 (sub_1803DAFF4.c)
+ *     sub_1803DCE90 @ 0x1803DCE90 (sub_1803DCE90.c)
+ *     sub_1803DD4B4 @ 0x1803DD4B4 (sub_1803DD4B4.c)
+ *     sub_1803DEA34 @ 0x1803DEA34 (sub_1803DEA34.c)
+ *     sub_1803DF610 @ 0x1803DF610 (sub_1803DF610.c)
+ *     sub_1803DF6C0 @ 0x1803DF6C0 (sub_1803DF6C0.c)
+ *     sub_1803DF770 @ 0x1803DF770 (sub_1803DF770.c)
+ *     sub_1803DF8B0 @ 0x1803DF8B0 (sub_1803DF8B0.c)
+ *     sub_1803DF9F0 @ 0x1803DF9F0 (sub_1803DF9F0.c)
+ *     sub_1803DFB30 @ 0x1803DFB30 (sub_1803DFB30.c)
+ *     sub_1803DFC50 @ 0x1803DFC50 (sub_1803DFC50.c)
+ *     sub_1803DFD70 @ 0x1803DFD70 (sub_1803DFD70.c)
+ *     sub_1803DFE20 @ 0x1803DFE20 (sub_1803DFE20.c)
+ *     sub_1803DFED0 @ 0x1803DFED0 (sub_1803DFED0.c)
+ *     sub_1803DFF80 @ 0x1803DFF80 (sub_1803DFF80.c)
+ *     sub_1803E0030 @ 0x1803E0030 (sub_1803E0030.c)
+ *     sub_1803E00F0 @ 0x1803E00F0 (sub_1803E00F0.c)
+ *     sub_1803E01B0 @ 0x1803E01B0 (sub_1803E01B0.c)
+ *     sub_1803E0270 @ 0x1803E0270 (sub_1803E0270.c)
+ *     sub_1803E0320 @ 0x1803E0320 (sub_1803E0320.c)
+ *     sub_1803E03E0 @ 0x1803E03E0 (sub_1803E03E0.c)
+ *     sub_1803E0490 @ 0x1803E0490 (sub_1803E0490.c)
+ *     sub_18042D6BC @ 0x18042D6BC (sub_18042D6BC.c)
+ *     sub_18042DB80 @ 0x18042DB80 (sub_18042DB80.c)
+ *     sub_18042DC44 @ 0x18042DC44 (sub_18042DC44.c)
+ *     sub_18042DD08 @ 0x18042DD08 (sub_18042DD08.c)
+ *     sub_18042DDCC @ 0x18042DDCC (sub_18042DDCC.c)
+ *     sub_18042DE90 @ 0x18042DE90 (sub_18042DE90.c)
+ *     sub_180431780 @ 0x180431780 (sub_180431780.c)
+ *     sub_18043423C @ 0x18043423C (sub_18043423C.c)
+ *     ??1?$_Greedy_node@W4agent_status@Concurrency@@@Concurrency@@UEAA@XZ_3 @ 0x180439C6C (--1-$_Greedy_node@W4agent_status@Concurrency@@@Concurrency@@UEAA@XZ_3.c)
+ *     sub_18043A1E0 @ 0x18043A1E0 (sub_18043A1E0.c)
+ *     sub_18043A438 @ 0x18043A438 (sub_18043A438.c)
+ *     sub_18043A600 @ 0x18043A600 (sub_18043A600.c)
+ *     sub_18043A90C @ 0x18043A90C (sub_18043A90C.c)
+ *     sub_18043AF40 @ 0x18043AF40 (sub_18043AF40.c)
+ *     sub_18043B630 @ 0x18043B630 (sub_18043B630.c)
+ *     sub_18043C214 @ 0x18043C214 (sub_18043C214.c)
+ *     sub_18043ECE4 @ 0x18043ECE4 (sub_18043ECE4.c)
+ *     sub_18043EDA8 @ 0x18043EDA8 (sub_18043EDA8.c)
+ *     sub_18043EE6C @ 0x18043EE6C (sub_18043EE6C.c)
+ *     sub_180441D00 @ 0x180441D00 (sub_180441D00.c)
+ *     sub_180444C24 @ 0x180444C24 (sub_180444C24.c)
+ *     sub_180446AC0 @ 0x180446AC0 (sub_180446AC0.c)
+ *     sub_180446BC0 @ 0x180446BC0 (sub_180446BC0.c)
+ *     sub_180448A64 @ 0x180448A64 (sub_180448A64.c)
+ *     sub_18044A0F0 @ 0x18044A0F0 (sub_18044A0F0.c)
+ *     sub_18044B3B4 @ 0x18044B3B4 (sub_18044B3B4.c)
+ *     sub_18044D4E8 @ 0x18044D4E8 (sub_18044D4E8.c)
+ *     sub_1804B9DA0 @ 0x1804B9DA0 (sub_1804B9DA0.c)
+ *     sub_1804CBD80 @ 0x1804CBD80 (sub_1804CBD80.c)
+ *     sub_1804CD0A0 @ 0x1804CD0A0 (sub_1804CD0A0.c)
+ *     sub_1804E2D28 @ 0x1804E2D28 (sub_1804E2D28.c)
+ *     sub_18057122C @ 0x18057122C (sub_18057122C.c)
+ *     sub_180597D40 @ 0x180597D40 (sub_180597D40.c)
+ *     sub_180598040 @ 0x180598040 (sub_180598040.c)
+ * Callees:
+ *     sub_1800A95B0 @ 0x1800A95B0 (sub_1800A95B0.c)
+ *     sub_1800AD220 @ 0x1800AD220 (sub_1800AD220.c)
+ *     sub_18010A330 @ 0x18010A330 (sub_18010A330.c)
+ *     sub_18010B440 @ 0x18010B440 (sub_18010B440.c)
+ *     sub_18010BF90 @ 0x18010BF90 (sub_18010BF90.c)
+ *     _guard_check_icall_nop @ 0x18014B140 (_guard_check_icall_nop.c)
+ */
+
+__int64 __fastcall sub_18010C694(volatile signed __int64 **a1)
+{
+  volatile signed __int64 *v1; // rbx
+  __int64 result; // rax
+  __int64 (__fastcall *v3)(volatile signed __int64 *); // rdi
+
+  v1 = *a1;
+  result = 0LL;
+  if ( *a1 )
+  {
+    *a1 = 0LL;
+    v3 = *(__int64 (__fastcall **)(volatile signed __int64 *))(*v1 + 16);
+    if ( v3 == sub_1800AD220 )
+    {
+      return sub_1800AD220(v1);
+    }
+    else if ( v3 == sub_18010B440 )
+    {
+      return sub_18010B440(v1);
+    }
+    else if ( v3 == sub_1800A95B0 )
+    {
+      return sub_1800A95B0(v1);
+    }
+    else if ( v3 == sub_18010A330 )
+    {
+      return sub_18010A330(v1);
+    }
+    else if ( v3 == sub_18010BF90 )
+    {
+      return sub_18010BF90(v1);
+    }
+    else
+    {
+      return v3(v1);
+    }
+  }
+  return result;
+}

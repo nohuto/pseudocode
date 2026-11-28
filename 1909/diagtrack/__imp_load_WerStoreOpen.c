@@ -1,0 +1,12 @@
+/*
+ * XREFs of __imp_load_WerStoreOpen @ 0x18000D0FE
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 load_WerStoreOpen()
+{
+  return _tailMerge_ext_ms_win_wer_reporting_l1_1_1_dll();
+}

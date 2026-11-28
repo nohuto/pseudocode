@@ -1,0 +1,14 @@
+/*
+ * XREFs of _Microsoft::WRL::Details::MakeAndInitialize_CObservableItemCollectionSink_CObservableItemCollectionSink_CObservableItemCollection___enum_ITEM_COLLECTION_FLAGS_&__::_1_::dtor$0 @ 0x1803FB69B
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Microsoft::WRL::Details::MakeAndInitialize_CObservableItemCollectionSink_CObservableItemCollectionSink_CObservableItemCollection___enum_ITEM_COLLECTION_FLAGS____::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2)
+{
+  Microsoft::WRL::Details::MakeAllocator<CCopyThread>::~MakeAllocator<CCopyThread>((void **)(a2 + 88));
+}

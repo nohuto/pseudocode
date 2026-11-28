@@ -1,0 +1,296 @@
+/*
+ * XREFs of EQoSpPolicyParseUrl @ 0x1C020DB5C
+ * Callers:
+ *     EQoSpRegistryQueryRoutine @ 0x1C020E910 (EQoSpRegistryQueryRoutine.c)
+ * Callees:
+ *     __security_check_cookie @ 0x1C0094880 (__security_check_cookie.c)
+ *     memmove @ 0x1C0095100 (memmove.c)
+ *     memset @ 0x1C0095440 (memset.c)
+ *     WPP_SF_lS @ 0x1C0142C20 (WPP_SF_lS.c)
+ *     WPP_SF_lSl @ 0x1C0142E7C (WPP_SF_lSl.c)
+ *     RtlFreeCookedUrlComponents @ 0x1C01430E8 (RtlFreeCookedUrlComponents.c)
+ *     RtlFreeUrlString @ 0x1C0143164 (RtlFreeUrlString.c)
+ *     RtlCanonicalizeUrl @ 0x1C020F1D0 (RtlCanonicalizeUrl.c)
+ *     RtlCookUrl @ 0x1C020F2A8 (RtlCookUrl.c)
+ */
+
+__int64 __fastcall EQoSpPolicyParseUrl(__int64 a1, __int64 a2, unsigned int a3)
+{
+  __int64 v6; // rdx
+  __int64 v7; // r8
+  PDEVICE_OBJECT v8; // rcx
+  unsigned __int16 v9; // dx
+  __int64 v10; // rdx
+  NTSTATUS v11; // esi
+  PDEVICE_OBJECT v12; // rcx
+  unsigned __int16 v13; // dx
+  unsigned __int16 Buffer; // cx
+  _WORD *v15; // rdx
+  __int64 v16; // rcx
+  char v17; // al
+  PWCH v18; // rax
+  bool v19; // zf
+  unsigned int v20; // ecx
+  __int64 v21; // rdx
+  PWCH v22; // r15
+  USHORT Length; // bx
+  __int16 v24; // cx
+  PWSTR v25; // rax
+  char *PoolWithTag; // rax
+  __int64 v27; // r8
+  char *v28; // r14
+  __int16 v29; // ax
+  const void *v30; // rdx
+  size_t Buffer_low; // r8
+  _WORD v33[4]; // [rsp+30h] [rbp-D0h] BYREF
+  __int64 v34; // [rsp+38h] [rbp-C8h]
+  _UNICODE_STRING DestinationString; // [rsp+40h] [rbp-C0h] BYREF
+  _UNICODE_STRING v36[8]; // [rsp+50h] [rbp-B0h] BYREF
+  WCHAR v37; // [rsp+D0h] [rbp-30h] BYREF
+  WCHAR S[71]; // [rsp+D2h] [rbp-2Eh] BYREF
+
+  RtlInitUnicodeString(&DestinationString, 0LL);
+  memset(v36, 0, 0x78uLL);
+  if ( (a3 & 1) != 0 || a3 < 2 )
+  {
+    v8 = WPP_GLOBAL_Control;
+    if ( WPP_GLOBAL_Control == (PDEVICE_OBJECT)&WPP_GLOBAL_Control
+      || *((_BYTE *)WPP_GLOBAL_Control + 41) < 2u
+      || (*((_DWORD *)WPP_GLOBAL_Control + 11) & 0x40000) == 0 )
+    {
+      goto LABEL_83;
+    }
+    v9 = 52;
+    goto LABEL_82;
+  }
+  if ( *(_WORD *)(a2 + 2 * ((unsigned __int64)a3 >> 1) - 2) )
+  {
+    v8 = WPP_GLOBAL_Control;
+    if ( WPP_GLOBAL_Control == (PDEVICE_OBJECT)&WPP_GLOBAL_Control
+      || *((_BYTE *)WPP_GLOBAL_Control + 41) < 2u
+      || (*((_DWORD *)WPP_GLOBAL_Control + 11) & 0x40000) == 0 )
+    {
+      goto LABEL_83;
+    }
+    v9 = 53;
+LABEL_82:
+    WPP_SF_lS(*((_QWORD *)v8 + 3), v9, v7, *(_DWORD *)(a1 + 16), *(const wchar_t **)(a1 + 24));
+LABEL_83:
+    v11 = -1073741811;
+    goto LABEL_84;
+  }
+  v34 = a2;
+  v33[1] = a3;
+  v33[0] = a3 - 2;
+  v11 = RtlCanonicalizeUrl(v33, v6, v7, &DestinationString);
+  if ( v11 >= 0 )
+  {
+    *(_DWORD *)&v36[0].Length = 120;
+    *(_DWORD *)(&v36[0].MaximumLength + 1) = 60;
+    v11 = RtlCookUrl(&DestinationString, v10, v7, v36);
+    if ( v11 >= 0 )
+    {
+      if ( LODWORD(v36[0].Buffer) != 1 )
+      {
+        if ( LODWORD(v36[0].Buffer) != 2 )
+        {
+          v8 = WPP_GLOBAL_Control;
+          if ( WPP_GLOBAL_Control == (PDEVICE_OBJECT)&WPP_GLOBAL_Control
+            || *((_BYTE *)WPP_GLOBAL_Control + 41) < 2u
+            || (*((_DWORD *)WPP_GLOBAL_Control + 11) & 0x40000) == 0 )
+          {
+            goto LABEL_83;
+          }
+          v9 = 56;
+          goto LABEL_82;
+        }
+        *(_WORD *)(a1 + 96) |= 1u;
+      }
+      if ( *(_DWORD *)&v36[4].Length > 0xFFFFu )
+        *(_WORD *)(a1 + 96) |= 0x10u;
+      else
+        *(_WORD *)(a1 + 98) = v36[4].Length;
+      if ( (*(_BYTE *)(&v36[0].MaximumLength + 1) & 0x20) == 0 )
+      {
+        v8 = WPP_GLOBAL_Control;
+        if ( WPP_GLOBAL_Control == (PDEVICE_OBJECT)&WPP_GLOBAL_Control
+          || *((_BYTE *)WPP_GLOBAL_Control + 41) < 2u
+          || (*((_DWORD *)WPP_GLOBAL_Control + 11) & 0x40000) == 0 )
+        {
+          goto LABEL_83;
+        }
+        v9 = 57;
+        goto LABEL_82;
+      }
+      v11 = RtlDowncaseUnicodeString((PUNICODE_STRING)&v36[4].Buffer, (PCUNICODE_STRING)&v36[4].Buffer, 0);
+      if ( v11 >= 0 )
+      {
+        Buffer = (unsigned __int16)v36[4].Buffer;
+        v15 = *(_WORD **)&v36[5].Length;
+        if ( LOWORD(v36[4].Buffer) > 2u
+          && *(_WORD *)(*(_QWORD *)&v36[5].Length + 2 * ((unsigned __int64)LOWORD(v36[4].Buffer) >> 1) - 2) == 47 )
+        {
+          Buffer = LOWORD(v36[4].Buffer) - 2;
+          LOWORD(v36[4].Buffer) -= 2;
+        }
+        *(_WORD *)(a1 + 102) = 0;
+        if ( Buffer != 2 && Buffer >> 1 )
+        {
+          v16 = Buffer >> 1;
+          do
+          {
+            if ( *v15 == 47 )
+              ++*(_WORD *)(a1 + 102);
+            ++v15;
+            --v16;
+          }
+          while ( v16 );
+        }
+        v17 = *((_BYTE *)&v36[0].MaximumLength + 2);
+        if ( (*(_BYTE *)(&v36[0].MaximumLength + 1) & 0x1C) == 0 )
+        {
+          v8 = WPP_GLOBAL_Control;
+          if ( WPP_GLOBAL_Control == (PDEVICE_OBJECT)&WPP_GLOBAL_Control
+            || *((_BYTE *)WPP_GLOBAL_Control + 41) < 2u
+            || (*((_DWORD *)WPP_GLOBAL_Control + 11) & 0x40000) == 0 )
+          {
+            goto LABEL_83;
+          }
+          v9 = 59;
+          goto LABEL_82;
+        }
+        *(_WORD *)(a1 + 100) = 0;
+        if ( (v17 & 4) != 0 )
+        {
+          v18 = v36[3].Buffer;
+          if ( v36[3].Length == 2 && *v36[3].Buffer == 42 )
+          {
+            *(_WORD *)(a1 + 96) |= 8u;
+          }
+          else
+          {
+            v19 = v36[3].Length >> 1 == 0;
+            v20 = v36[3].Length >> 1;
+            *(_WORD *)(a1 + 100) = 1;
+            if ( !v19 )
+            {
+              v21 = v20;
+              do
+              {
+                if ( *v18 == 46 )
+                  ++*(_WORD *)(a1 + 100);
+                ++v18;
+                --v21;
+              }
+              while ( v21 );
+            }
+          }
+          v11 = RtlDowncaseUnicodeString(&v36[3], &v36[3], 0);
+          if ( v11 < 0 )
+          {
+            v12 = WPP_GLOBAL_Control;
+            if ( WPP_GLOBAL_Control != (PDEVICE_OBJECT)&WPP_GLOBAL_Control
+              && *((_BYTE *)WPP_GLOBAL_Control + 41) >= 2u
+              && (*((_DWORD *)WPP_GLOBAL_Control + 11) & 0x40000) != 0 )
+            {
+              v13 = 60;
+              goto LABEL_13;
+            }
+            goto LABEL_84;
+          }
+          v22 = v36[3].Buffer;
+          Length = v36[3].Length;
+        }
+        else
+        {
+          v24 = *(_WORD *)(a1 + 96);
+          if ( (v17 & 8) != 0 )
+          {
+            *(_WORD *)(a1 + 96) = v24 | 4;
+            v37 = 91;
+            v25 = RtlIpv6AddressToStringW((const struct in6_addr *)&v36[3], S);
+            *v25 = 93;
+            v25[1] = 0;
+            Length = 2 * (v25 + 1 - &v37);
+          }
+          else
+          {
+            *(_WORD *)(a1 + 96) = v24 | 2;
+            Length = 2 * (RtlIpv4AddressToStringW((const struct in_addr *)&v36[3], &v37) - &v37);
+          }
+          v22 = &v37;
+        }
+        PoolWithTag = (char *)ExAllocatePoolWithTag(
+                                (POOL_TYPE)512,
+                                LOWORD(v36[4].Buffer) + (unsigned int)Length,
+                                0x72555145u);
+        v28 = PoolWithTag;
+        if ( PoolWithTag )
+        {
+          *(_WORD *)(a1 + 104) = Length;
+          *(_WORD *)(a1 + 106) = Length;
+          *(_QWORD *)(a1 + 112) = PoolWithTag;
+          memmove(PoolWithTag, v22, Length);
+          v29 = (__int16)v36[4].Buffer;
+          v30 = *(const void **)&v36[5].Length;
+          Buffer_low = LOWORD(v36[4].Buffer);
+          *(_QWORD *)(a1 + 128) = &v28[Length];
+          *(_WORD *)(a1 + 120) = v29;
+          *(_WORD *)(a1 + 122) = v29;
+          memmove(&v28[Length], v30, Buffer_low);
+        }
+        else
+        {
+          v11 = -1073741670;
+          if ( WPP_GLOBAL_Control != (PDEVICE_OBJECT)&WPP_GLOBAL_Control
+            && *((_BYTE *)WPP_GLOBAL_Control + 41) >= 2u
+            && (*((_DWORD *)WPP_GLOBAL_Control + 11) & 0x40000) != 0 )
+          {
+            WPP_SF_lS(
+              *((_QWORD *)WPP_GLOBAL_Control + 3),
+              0x3Du,
+              v27,
+              *(_DWORD *)(a1 + 16),
+              *(const wchar_t **)(a1 + 24));
+          }
+        }
+        goto LABEL_84;
+      }
+      v12 = WPP_GLOBAL_Control;
+      if ( WPP_GLOBAL_Control != (PDEVICE_OBJECT)&WPP_GLOBAL_Control
+        && *((_BYTE *)WPP_GLOBAL_Control + 41) >= 2u
+        && (*((_DWORD *)WPP_GLOBAL_Control + 11) & 0x40000) != 0 )
+      {
+        v13 = 58;
+        goto LABEL_13;
+      }
+    }
+    else
+    {
+      v12 = WPP_GLOBAL_Control;
+      if ( WPP_GLOBAL_Control != (PDEVICE_OBJECT)&WPP_GLOBAL_Control
+        && *((_BYTE *)WPP_GLOBAL_Control + 41) >= 2u
+        && (*((_DWORD *)WPP_GLOBAL_Control + 11) & 0x40000) != 0 )
+      {
+        v13 = 55;
+        goto LABEL_13;
+      }
+    }
+  }
+  else
+  {
+    v12 = WPP_GLOBAL_Control;
+    if ( WPP_GLOBAL_Control != (PDEVICE_OBJECT)&WPP_GLOBAL_Control
+      && *((_BYTE *)WPP_GLOBAL_Control + 41) >= 2u
+      && (*((_DWORD *)WPP_GLOBAL_Control + 11) & 0x40000) != 0 )
+    {
+      v13 = 54;
+LABEL_13:
+      WPP_SF_lSl(*((_QWORD *)v12 + 3), v13, v7, *(_DWORD *)(a1 + 16), *(const wchar_t **)(a1 + 24), v11);
+    }
+  }
+LABEL_84:
+  RtlFreeUrlString(&DestinationString);
+  RtlFreeCookedUrlComponents((__int64)v36);
+  return (unsigned int)v11;
+}

@@ -1,0 +1,15 @@
+/*
+ * XREFs of _std::_List_buy_std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____const__Microsoft::WRL::ComPtr_IWICBitmap____std::allocator_std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____const__Microsoft::WRL::ComPtr_IWICBitmap_______::_Buynode_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____&_Microsoft::WRL::ComPtr_IWICBitmap__&__::_1_::catch$2 @ 0x1802F97AD
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _CxxThrowException_0 @ 0x1800AADB3 (_CxxThrowException_0.c)
+ */
+
+void __fastcall __noreturn std::_List_buy_std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____const__Microsoft::WRL::ComPtr_IWICBitmap____std::allocator_std::pair_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____const__Microsoft::WRL::ComPtr_IWICBitmap_______::_Buynode_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short______Microsoft::WRL::ComPtr_IWICBitmap_____::_1_::catch_2(
+        __int64 a1,
+        __int64 a2)
+{
+  operator delete(*(void **)(a2 + 48));
+  throw;
+}

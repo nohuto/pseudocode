@@ -1,16 +1,16 @@
 /*
- * XREFs of PmWmiCounterQuery @ 0x1C001D860
+ * XREFs of PmWmiCounterQuery @ 0x1C001ECE0
  * Callers:
- *     ?PmQueryWmiDataBlock@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@KKKPEAKKPEAE@Z @ 0x1C001D710 (-PmQueryWmiDataBlock@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@KKKPEAKKPEAE@Z.c)
- *     PmIoctlPerformance @ 0x1C001DCC4 (PmIoctlPerformance.c)
+ *     ?PmQueryWmiDataBlock@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@KKKPEAKKPEAE@Z @ 0x1C001EB90 (-PmQueryWmiDataBlock@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@KKKPEAKKPEAE@Z.c)
+ *     PmIoctlPerformance @ 0x1C001F144 (PmIoctlPerformance.c)
  * Callees:
- *     PmPerfCounterIdleUpdate @ 0x1C00042C0 (PmPerfCounterIdleUpdate.c)
- *     memset @ 0x1C000BA40 (memset.c)
+ *     PmPerfCounterIdleUpdate @ 0x1C0004310 (PmPerfCounterIdleUpdate.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
  */
 
 LONG __fastcall PmWmiCounterQuery(PRKMUTEX Mutex, char *a2, _OWORD *a3, int a4)
 {
-  unsigned int v8; // esi
+  unsigned __int32 v8; // esi
   ULONG64 v9; // rbx
   __int64 v10; // r8
   int v11; // r9d

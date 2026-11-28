@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?_Change_array@?$vector@EU?$allocator@E@details_abi@tip2@@@std@@AEAAXQEAE_K1@Z @ 0x180112D94
+ * Callers:
+ *     ??$_Reallocate@$0A@@?$vector@EU?$allocator@E@details_abi@tip2@@@std@@AEAAXAEA_K@Z @ 0x18011FFCC (--$_Reallocate@$0A@@-$vector@EU-$allocator@E@details_abi@tip2@@@std@@AEAAXAEA_K@Z.c)
+ *     ??$_Emplace_reallocate@AEBE@?$vector@EU?$allocator@E@details_abi@tip2@@@std@@AEAAPEAEQEAEAEBE@Z @ 0x180174CF4 (--$_Emplace_reallocate@AEBE@-$vector@EU-$allocator@E@details_abi@tip2@@@std@@AEAAPEAEQEAEAEBE@Z.c)
+ * Callees:
+ *     ?RtlFreeFastFailOnErr@details_abi@tip2@@YAXPEAX@Z @ 0x18003F664 (-RtlFreeFastFailOnErr@details_abi@tip2@@YAXPEAX@Z.c)
+ */
+
+char *__fastcall std::vector<unsigned char,tip2::details_abi::allocator<unsigned char>>::_Change_array(
+        __int64 a1,
+        char *a2,
+        __int64 a3,
+        __int64 a4)
+{
+  void *v6; // rcx
+  char *result; // rax
+
+  v6 = *(void **)a1;
+  if ( v6 )
+    tip2::details_abi::RtlFreeFastFailOnErr(v6, a2);
+  *(_QWORD *)a1 = a2;
+  *(_QWORD *)(a1 + 8) = &a2[a3];
+  result = &a2[a4];
+  *(_QWORD *)(a1 + 16) = &a2[a4];
+  return result;
+}

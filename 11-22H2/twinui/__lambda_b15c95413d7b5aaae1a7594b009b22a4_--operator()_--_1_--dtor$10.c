@@ -1,0 +1,12 @@
+/*
+ * XREFs of __lambda_b15c95413d7b5aaae1a7594b009b22a4_::operator()_::_1_::dtor$10 @ 0x18017DC5D
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall _lambda_b15c95413d7b5aaae1a7594b009b22a4_::operator()_::_1_::dtor_10(__int64 a1, __int64 a2)
+{
+  Microsoft::WRL::ComPtr<IWindowManagementShowMoveSizeEvents>::~ComPtr<IWindowManagementShowMoveSizeEvents>((__int64 *)(a2 + 48));
+}

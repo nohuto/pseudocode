@@ -1,0 +1,40 @@
+/*
+ * XREFs of Endpoint_ResetNotificationTimer @ 0x14001B7F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     WPP_RECORDER_SF_q @ 0x14000D988 (WPP_RECORDER_SF_q.c)
+ *     Controller_PendingPrepareForResetOperationComplete @ 0x1400141E8 (Controller_PendingPrepareForResetOperationComplete.c)
+ *     _guard_dispatch_icall @ 0x140024520 (_guard_dispatch_icall.c)
+ */
+
+__int64 __fastcall Endpoint_ResetNotificationTimer(__int64 a1)
+{
+  __int64 v2; // rax
+  int v3; // edx
+  __int64 v4; // rdi
+  KIRQL v5; // al
+
+  v2 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64))(WdfFunctions_01015 + 2568))(WdfDriverGlobals, a1);
+  v4 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, void *))(WdfFunctions_01015 + 1616))(
+         WdfDriverGlobals,
+         v2,
+         off_14002BA88);
+  if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  {
+    LOBYTE(v3) = 2;
+    WPP_RECORDER_SF_q(
+      WPP_GLOBAL_Control->DeviceExtension,
+      v3,
+      2,
+      33,
+      (__int64)&WPP_51bd4b7b99263a583c30ac5da0fc6017_Traceguids,
+      v4);
+  }
+  Controller_PendingPrepareForResetOperationComplete(*(_QWORD *)(v4 + 64));
+  v5 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v4 + 768));
+  *(_QWORD *)(v4 + 784) = 0LL;
+  *(_BYTE *)(v4 + 776) = v5;
+  KeReleaseSpinLock((PKSPIN_LOCK)(v4 + 768), v5);
+  return (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64))(WdfFunctions_01015 + 1664))(WdfDriverGlobals, a1);
+}

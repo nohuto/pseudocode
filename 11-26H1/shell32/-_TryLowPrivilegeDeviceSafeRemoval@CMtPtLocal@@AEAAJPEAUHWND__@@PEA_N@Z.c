@@ -1,0 +1,230 @@
+/*
+ * XREFs of ?_TryLowPrivilegeDeviceSafeRemoval@CMtPtLocal@@AEAAJPEAUHWND__@@PEA_N@Z @ 0x1802A2FFC
+ * Callers:
+ *     ?Eject@CMtPtLocal@@UEAAJPEAUHWND__@@@Z @ 0x1805A3500 (-Eject@CMtPtLocal@@UEAAJPEAUHWND__@@@Z.c)
+ * Callees:
+ *     ??1?$com_ptr_t@UIDataObject@@Uerr_exception_policy@wil@@@wil@@QEAA@XZ @ 0x180060750 (--1-$com_ptr_t@UIDataObject@@Uerr_exception_policy@wil@@@wil@@QEAA@XZ.c)
+ *     ResultFromKnownLastError @ 0x180076718 (ResultFromKnownLastError.c)
+ *     ?StringCchCopyW@@YAJPEAG_KPEBG@Z @ 0x180083B20 (-StringCchCopyW@@YAJPEAG_KPEBG@Z.c)
+ *     __security_check_cookie @ 0x1802AA930 (__security_check_cookie.c)
+ *     memset_0 @ 0x1802ABB5C (memset_0.c)
+ *     ?GetCapabilities@@YAJKPEAK@Z @ 0x1805A3D40 (-GetCapabilities@@YAJKPEAK@Z.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x1805DB010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CMtPtLocal::_TryLowPrivilegeDeviceSafeRemoval(CMtPtLocal *this, HWND a2, bool *a3)
+{
+  __int64 v4; // r10
+  HANDLE FileW; // r15
+  signed int Error; // ebx
+  __int64 DeviceInfoList; // rsi
+  unsigned int i; // r12d
+  WCHAR *v9; // r14
+  __int64 v10; // rdi
+  CONFIGRET Device_IDW; // eax
+  LSTATUS v12; // eax
+  LSTATUS ValueW; // eax
+  SIZE_T uBytes; // [rsp+48h] [rbp-B8h] BYREF
+  HKEY phkResult; // [rsp+50h] [rbp-B0h] BYREF
+  DWORD BytesReturned; // [rsp+58h] [rbp-A8h] BYREF
+  DEVNODE pdnDevInst; // [rsp+5Ch] [rbp-A4h] BYREF
+  unsigned int v20; // [rsp+60h] [rbp-A0h] BYREF
+  __int64 v21; // [rsp+68h] [rbp-98h] BYREF
+  __int64 OutBuffer; // [rsp+70h] [rbp-90h] BYREF
+  int v23; // [rsp+78h] [rbp-88h]
+  __int64 v24; // [rsp+80h] [rbp-80h] BYREF
+  int v25; // [rsp+88h] [rbp-78h]
+  CLSID pclsid; // [rsp+90h] [rbp-70h] BYREF
+  _DWORD v27[8]; // [rsp+A0h] [rbp-60h] BYREF
+  __int128 v28; // [rsp+C0h] [rbp-40h] BYREF
+  DEVINST dnDevInst[4]; // [rsp+D0h] [rbp-30h]
+  __int128 v30; // [rsp+E0h] [rbp-20h]
+  WCHAR FileName[8]; // [rsp+F0h] [rbp-10h] BYREF
+  OLECHAR pvData[40]; // [rsp+100h] [rbp+0h] BYREF
+  WCHAR Buffer[200]; // [rsp+150h] [rbp+50h] BYREF
+
+  *a3 = 0;
+  StringCchCopyW(FileName, 7uLL, L"\\\\.\\A:");
+  FileName[4] = (unsigned __int16)CharUpperW((LPWSTR)*(unsigned __int16 *)(v4 + 52));
+  FileW = CreateFileW(FileName, 0x80u, 7u, 0LL, 3u, 0x80u, 0LL);
+  if ( FileW == (HANDLE)-1LL )
+    Error = ResultFromKnownLastError();
+  else
+    Error = 0;
+  OutBuffer = 0LL;
+  v23 = 0;
+  if ( Error >= 0 )
+  {
+    BytesReturned = 0;
+    if ( DeviceIoControl(FileW, 0x2D1080u, 0LL, 0, &OutBuffer, 0xCu, &BytesReturned, 0LL)
+      || (Error = ResultFromKnownLastError(), Error >= 0) )
+    {
+      if ( (_DWORD)OutBuffer == 7 )
+      {
+        DeviceInfoList = DevObjCreateDeviceInfoList(0LL, 0LL, 0LL, 0LL, 0LL);
+        if ( DeviceInfoList != -1 || (Error = ResultFromKnownLastError(), Error >= 0) )
+        {
+          if ( (unsigned int)DevObjGetClassDevs(DeviceInfoList, &GUID_DEVINTERFACE_DISK, 0LL, 18LL, 0LL, 0LL) )
+            Error = 0;
+          else
+            Error = ResultFromKnownLastError();
+        }
+        goto LABEL_15;
+      }
+      Error = -2147467259;
+    }
+  }
+  DeviceInfoList = 0LL;
+LABEL_15:
+  for ( i = 0; ; ++i )
+  {
+    if ( Error < 0 )
+    {
+      if ( FileW != (HANDLE)-1LL )
+        CloseHandle(FileW);
+      return (unsigned int)Error;
+    }
+    v27[0] = 32;
+    memset(&v27[1], 0, 28);
+    if ( (unsigned int)DevObjEnumDeviceInterfaces(DeviceInfoList, 0LL, &GUID_DEVINTERFACE_DISK, i, v27) )
+      Error = 0;
+    else
+      Error = ResultFromKnownLastError();
+    v9 = 0LL;
+    LODWORD(uBytes) = 0;
+    if ( Error >= 0 )
+    {
+      if ( (unsigned int)DevObjGetDeviceInterfaceDetail(DeviceInfoList, v27, 0LL, 0LL, &uBytes, 0LL)
+        || ResultFromKnownLastError() != -2147024774 )
+      {
+        Error = -2147418113;
+      }
+      else
+      {
+        v9 = (WCHAR *)LocalAlloc(0x40u, (unsigned int)uBytes);
+        Error = v9 == 0LL ? 0x8007000E : 0;
+      }
+    }
+    v28 = 0LL;
+    *(_OWORD *)dnDevInst = 0LL;
+    v30 = 0LL;
+    if ( Error >= 0 )
+    {
+      *(_DWORD *)v9 = 8;
+      LODWORD(v28) = 48;
+      if ( (unsigned int)DevObjGetDeviceInterfaceDetail(DeviceInfoList, v27, v9, (unsigned int)uBytes, 0LL, &v28) )
+        Error = 0;
+      else
+        Error = ResultFromKnownLastError();
+    }
+    v10 = -1LL;
+    if ( Error >= 0 )
+    {
+      v10 = (__int64)CreateFileW(v9 + 2, 0x100080u, 3u, 0LL, 3u, 0x80u, 0LL);
+      if ( v10 == -1 )
+        Error = ResultFromKnownLastError();
+      else
+        Error = 0;
+    }
+    v24 = 0LL;
+    v25 = 0;
+    if ( Error >= 0 )
+    {
+      BytesReturned = 0;
+      if ( DeviceIoControl((HANDLE)v10, 0x2D1080u, 0LL, 0, &v24, 0xCu, &BytesReturned, 0LL) )
+      {
+        Error = 0;
+      }
+      else
+      {
+        Error = ResultFromKnownLastError();
+        if ( Error < 0 )
+          goto LABEL_38;
+      }
+      if ( HIDWORD(v24) == HIDWORD(OutBuffer) )
+        break;
+    }
+LABEL_38:
+    CloseHandle((HANDLE)v10);
+    LocalFree(v9);
+  }
+  CloseHandle(FileW);
+  CloseHandle((HANDLE)v10);
+  memset_0(Buffer, 0, sizeof(Buffer));
+  Device_IDW = CM_Get_Device_IDW(dnDevInst[1], Buffer, 0xC8u, 0);
+  pdnDevInst = 0;
+  if ( Device_IDW )
+    goto LABEL_41;
+  Error = CM_Locate_DevNodeW(&pdnDevInst, Buffer, 0) != 0 ? 0x80004005 : 0;
+  while ( Error >= 0 )
+  {
+    v20 = 0;
+    Error = GetCapabilities(pdnDevInst, &v20);
+    if ( Error >= 0 )
+    {
+      if ( (v20 & 4) != 0 )
+      {
+        Error = CM_Get_Device_IDW(pdnDevInst, Buffer, 0xC8u, 0) != 0 ? 0x80004005 : 0;
+        break;
+      }
+      BytesReturned = 0;
+      if ( CM_Get_Parent_Ex(&BytesReturned, pdnDevInst, 0, 0LL) || !BytesReturned )
+      {
+LABEL_41:
+        Error = -2147467259;
+      }
+      else
+      {
+        Error = 0;
+        pdnDevInst = BytesReturned;
+      }
+    }
+  }
+  phkResult = 0LL;
+  if ( Error >= 0 )
+  {
+    v12 = RegOpenKeyExW(
+            HKEY_LOCAL_MACHINE,
+            L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HotPlugProvider",
+            0,
+            0x20019u,
+            &phkResult);
+    if ( v12 )
+    {
+      if ( v12 > 0 )
+        Error = (unsigned __int16)v12 | 0x80070000;
+      else
+        Error = v12;
+    }
+    else
+    {
+      BytesReturned = 78;
+      ValueW = RegGetValueW(phkResult, 0LL, 0LL, 2u, 0LL, pvData, &BytesReturned);
+      if ( ValueW )
+      {
+        if ( ValueW > 0 )
+          Error = (unsigned __int16)ValueW | 0x80070000;
+        else
+          Error = ValueW;
+      }
+      RegCloseKey(phkResult);
+    }
+  }
+  pclsid = 0LL;
+  if ( Error >= 0 )
+    Error = CLSIDFromString(pvData, &pclsid);
+  v21 = 0LL;
+  if ( Error >= 0 )
+  {
+    Error = SHExtCoCreateInstance(&pclsid, 0LL, 1LL, 2LL, &GUID_4d16bc13_22e4_4126_8cae_705a7a9dd787, &v21);
+    if ( Error >= 0 )
+    {
+      *a3 = 1;
+      Error = (*(__int64 (__fastcall **)(__int64, HWND, WCHAR *, __int64))(*(_QWORD *)v21 + 24LL))(v21, a2, Buffer, 5LL);
+    }
+  }
+  LocalFree(v9);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v21);
+  return (unsigned int)Error;
+}

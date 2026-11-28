@@ -1,0 +1,269 @@
+/*
+ * XREFs of ?_InitializeWithFilterAndSortOptions@CExtensionList@@AEAAJAEAV?$CCoSimpleArray@V?$ComPtr@UIExtensionListItem@@@WRL@Microsoft@@$0PPPPPPPO@V?$CSimpleArrayStandardCompareHelper@V?$ComPtr@UIExtensionListItem@@@WRL@Microsoft@@@@@@PEAUICondition@@PEAUSORTCOLUMN@@IIPEAUIObjectArray@@@Z @ 0x18040E210
+ * Callers:
+ *     ?GetFilteredAndSortedExtensionList@CExtensionList@@UEAAJPEAUICondition@@PEAUSORTCOLUMN@@IIPEAUIObjectArray@@PEAPEAUIExtensionList@@@Z @ 0x18040BB30 (-GetFilteredAndSortedExtensionList@CExtensionList@@UEAAJPEAUICondition@@PEAUSORTCOLUMN@@IIPEAUIO.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180008AE8 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     ?InternalAddRef@?$ComPtr@UIWindowingEnvironmentConfig@@@WRL@Microsoft@@IEBAXXZ @ 0x18000C42C (-InternalAddRef@-$ComPtr@UIWindowingEnvironmentConfig@@@WRL@Microsoft@@IEBAXXZ.c)
+ *     ??0WeakRef@WRL@Microsoft@@QEAA@XZ @ 0x180024FF0 (--0WeakRef@WRL@Microsoft@@QEAA@XZ.c)
+ *     ??$_AllocStringWorker@VCTCoAllocPolicy@@@@YAJPEAXKPEBG_K2PEAPEAG@Z @ 0x180043BDC (--$_AllocStringWorker@VCTCoAllocPolicy@@@@YAJPEAXKPEBG_K2PEAPEAG@Z.c)
+ *     ?RemoveAll@?$CTSimpleArray@I$0PPPPPPPO@V?$CTPolicyCoTaskMem@I@@V?$CSimpleArrayStandardCompareHelper@I@@V?$CSimpleArrayStandardMergeHelper@I@@@@QEAAXXZ @ 0x180092798 (-RemoveAll@-$CTSimpleArray@I$0PPPPPPPO@V-$CTPolicyCoTaskMem@I@@V-$CSimpleArrayStandardCompareHel.c)
+ *     memmove_0 @ 0x18009EA33 (memmove_0.c)
+ *     _guard_dispatch_icall_nop @ 0x1800B1CC0 (_guard_dispatch_icall_nop.c)
+ *     ?_EnsureCapacity@?$CTSimpleArray@PEAUIGestureClient@@$0PPPPPPPO@V?$CTPolicyCoTaskMem@PEAUIGestureClient@@@@V?$CSimpleArrayStandardCompareHelper@PEAUIGestureClient@@@@V?$CSimpleArrayStandardMergeHelper@PEAUIGestureClient@@@@@@QEAAJ_K0@Z @ 0x1800F9D58 (-_EnsureCapacity@-$CTSimpleArray@PEAUIGestureClient@@$0PPPPPPPO@V-$CTPolicyCoTaskMem@PEAUIGestur.c)
+ *     ??1?$CCoTaskMemPtr@E@@QEAA@XZ @ 0x18012AC18 (--1-$CCoTaskMemPtr@E@@QEAA@XZ.c)
+ *     ??$As@UIObjectWithPropertyStore@@@?$ComPtr@UIExtensionListItem@@@WRL@Microsoft@@QEBAJV?$ComPtrRef@V?$ComPtr@UIObjectWithPropertyStore@@@WRL@Microsoft@@@Details@12@@Z @ 0x180314674 (--$As@UIObjectWithPropertyStore@@@-$ComPtr@UIExtensionListItem@@@WRL@Microsoft@@QEBAJV-$ComPtrRe.c)
+ *     ?DoesPropertyStoreMatchCondition@@YAHPEAUIPropertyStore@@PEAUICondition@@HPEAUIQueryContinue@@@Z @ 0x180315BA4 (-DoesPropertyStoreMatchCondition@@YAHPEAUIPropertyStore@@PEAUICondition@@HPEAUIQueryContinue@@@Z.c)
+ *     ??$BinarySearchEx@VPWSTRCompare@CExtensionList@@@?$CTSimpleFixedArray@PEAGV?$CSimpleArrayStandardCompareHelper@PEAG@@@@QEBAJAEBVPWSTRCompare@CExtensionList@@AEBQEAGPEA_K@Z @ 0x1804092C8 (--$BinarySearchEx@VPWSTRCompare@CExtensionList@@@-$CTSimpleFixedArray@PEAGV-$CSimpleArrayStandar.c)
+ *     ??$SortEx@VExtensionCompare@CExtensionList@@@?$CTSimpleArray@V?$ComPtr@UIExtensionListItem@@@WRL@Microsoft@@$0PPPPPPPO@V?$CTPolicyCoTaskMem@V?$ComPtr@UIExtensionListItem@@@WRL@Microsoft@@@@V?$CSimpleArrayStandardCompareHelper@V?$ComPtr@UIExtensionListItem@@@WRL@Microsoft@@@@V?$CSimpleArrayStandardMergeHelper@V?$ComPtr@UIExtensionListItem@@@WRL@Microsoft@@@@@@QEAAJAEBVExtensionCompare@CExtensionList@@@Z @ 0x1804095F0 (--$SortEx@VExtensionCompare@CExtensionList@@@-$CTSimpleArray@V-$ComPtr@UIExtensionListItem@@@WRL.c)
+ *     ??$SortEx@VPWSTRCompare@CExtensionList@@@?$CTSimpleArray@PEAG$0PPPPPPPO@V?$CTPolicyCoTaskMem@PEAG@@V?$CSimpleArrayStandardCompareHelper@PEAG@@V?$CSimpleArrayStandardMergeHelper@PEAG@@@@QEAAJAEBVPWSTRCompare@CExtensionList@@@Z @ 0x18040968C (--$SortEx@VPWSTRCompare@CExtensionList@@@-$CTSimpleArray@PEAG$0PPPPPPPO@V-$CTPolicyCoTaskMem@PEA.c)
+ *     ?_GetExtensionIdFromExtensionItem@@YAJPEAUIExtensionListItem@@PEAVString@Internal@Windows@@@Z @ 0x18040D6B8 (-_GetExtensionIdFromExtensionItem@@YAJPEAUIExtensionListItem@@PEAVString@Internal@Windows@@@Z.c)
+ */
+
+__int64 CExtensionList::_InitializeWithFilterAndSortOptions(
+        _QWORD *a1,
+        __int64 *a2,
+        struct ICondition *a3,
+        unsigned __int64 a4,
+        int a5,
+        unsigned int a6,
+        ...)
+{
+  struct IPropertyStore *v6; // r15
+  unsigned __int64 v7; // rbx
+  int ExtensionIdFromExtensionItem; // edi
+  struct IPropertyStoreVtbl *lpVtbl; // rax
+  unsigned int v13; // esi
+  const char *StringRawBuffer; // rax
+  __int64 v15; // rdx
+  unsigned __int64 v16; // r9
+  void *v17; // r8
+  unsigned __int64 v18; // rcx
+  struct IPropertyStore *v19; // rbx
+  struct IPropertyStore **v20; // rdx
+  unsigned __int64 i; // rsi
+  __int64 v22; // rax
+  struct IExtensionListItem *v23; // rbx
+  int v24; // eax
+  __int64 v25; // r8
+  struct IQueryContinue *v26; // r9
+  __int64 v27; // rax
+  __int64 v28; // rdx
+  void *v29; // r8
+  __int64 v30; // rdx
+  __int64 v31; // r15
+  __int64 *v32; // rcx
+  unsigned __int64 v33; // rbx
+  unsigned __int64 v34; // rbx
+  __int64 v35; // rdx
+  __int64 v37; // [rsp+20h] [rbp-60h]
+  PCWSTR v38; // [rsp+30h] [rbp-50h] BYREF
+  struct IExtensionListItem *v39; // [rsp+38h] [rbp-48h] BYREF
+  HSTRING string; // [rsp+40h] [rbp-40h] BYREF
+  unsigned __int64 v41; // [rsp+48h] [rbp-38h] BYREF
+  int v42; // [rsp+50h] [rbp-30h]
+  __int64 v43; // [rsp+58h] [rbp-28h] BYREF
+  unsigned __int64 v44; // [rsp+60h] [rbp-20h]
+  __int64 v45; // [rsp+68h] [rbp-18h]
+  __int64 v46; // [rsp+70h] [rbp-10h]
+  struct IPropertyStore *v48; // [rsp+E0h] [rbp+60h] BYREF
+  va_list va; // [rsp+E0h] [rbp+60h]
+  va_list va1; // [rsp+E8h] [rbp+68h] BYREF
+
+  va_start(va1, a6);
+  va_start(va, a6);
+  v48 = va_arg(va1, struct IPropertyStore *);
+  v6 = v48;
+  v7 = 0LL;
+  v43 = 0LL;
+  v44 = 0LL;
+  v45 = 0LL;
+  v46 = 0LL;
+  ExtensionIdFromExtensionItem = 0;
+  if ( !v48 )
+    goto LABEL_24;
+  lpVtbl = v48->lpVtbl;
+  LODWORD(v38) = 0;
+  ExtensionIdFromExtensionItem = ((__int64 (__fastcall *)(struct IPropertyStore *, PCWSTR *))lpVtbl->GetCount)(
+                                   v48,
+                                   &v38);
+  if ( ExtensionIdFromExtensionItem < 0 )
+    goto LABEL_24;
+  v13 = 0;
+  while ( v13 < (unsigned int)v38 )
+  {
+    v39 = 0LL;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v39);
+    ExtensionIdFromExtensionItem = ((__int64 (__fastcall *)(struct IPropertyStore *, _QWORD, GUID *, struct IExtensionListItem **))v6->lpVtbl->GetAt)(
+                                     v6,
+                                     v13,
+                                     &GUID_51c82e0a_1438_4979_8d15_cc7ce56e52e4,
+                                     &v39);
+    if ( ExtensionIdFromExtensionItem >= 0 )
+    {
+      string = 0LL;
+      ExtensionIdFromExtensionItem = _GetExtensionIdFromExtensionItem(v39, (struct Windows::Internal::String *)&string);
+      if ( ExtensionIdFromExtensionItem >= 0 )
+      {
+        Microsoft::WRL::WeakRef::WeakRef((Microsoft::WRL::WeakRef *)va);
+        StringRawBuffer = (const char *)WindowsGetStringRawBuffer(string, 0LL);
+        v16 = -1LL;
+        do
+          ++v16;
+        while ( *(_WORD *)&StringRawBuffer[2 * v16] );
+        ExtensionIdFromExtensionItem = _AllocStringWorker<CTCoAllocPolicy>(
+                                         (__int64)va,
+                                         v15,
+                                         StringRawBuffer,
+                                         v16,
+                                         v37,
+                                         (char **)va);
+        if ( ExtensionIdFromExtensionItem >= 0 )
+        {
+          v18 = v44;
+          ExtensionIdFromExtensionItem = 0;
+          v19 = v48;
+          if ( v44 == v46 )
+          {
+            ExtensionIdFromExtensionItem = CTSimpleArray<IGestureClient *,4294967294,CTPolicyCoTaskMem<IGestureClient *>,CSimpleArrayStandardCompareHelper<IGestureClient *>,CSimpleArrayStandardMergeHelper<IGestureClient *>>::_EnsureCapacity(
+                                             (__int64)&v43,
+                                             v44 + 1,
+                                             v17);
+            if ( ExtensionIdFromExtensionItem >= 0 )
+            {
+              v18 = v44;
+              goto LABEL_13;
+            }
+          }
+          else
+          {
+LABEL_13:
+            v44 = v18 + 1;
+            v20 = (struct IPropertyStore **)(v43 - 8 + 8 * (v18 + 1));
+            if ( v20 )
+              *v20 = v19;
+          }
+          if ( ExtensionIdFromExtensionItem >= 0 )
+            v19 = 0LL;
+          v48 = v19;
+          v7 = 0LL;
+        }
+        CCoTaskMemPtr<unsigned char>::~CCoTaskMemPtr<unsigned char>((void **)va);
+      }
+      if ( string )
+        WindowsDeleteString(string);
+    }
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v39);
+    ++v13;
+    if ( ExtensionIdFromExtensionItem < 0 )
+      break;
+  }
+  if ( ExtensionIdFromExtensionItem >= 0 )
+    ExtensionIdFromExtensionItem = CTSimpleArray<unsigned short *,4294967294,CTPolicyCoTaskMem<unsigned short *>,CSimpleArrayStandardCompareHelper<unsigned short *>,CSimpleArrayStandardMergeHelper<unsigned short *>>::SortEx<CExtensionList::PWSTRCompare>(
+                                     (__int64)&v43,
+                                     (__int64)va);
+LABEL_24:
+  for ( i = 0LL; ExtensionIdFromExtensionItem >= 0 && i < a2[1]; ++i )
+  {
+    v22 = *a2;
+    v39 = 0LL;
+    ExtensionIdFromExtensionItem = Microsoft::WRL::ComPtr<IExtensionListItem>::As<IObjectWithPropertyStore>(
+                                     (_QWORD *)(v22 + 8 * i),
+                                     (__int64 *)&v39);
+    if ( ExtensionIdFromExtensionItem >= 0 )
+    {
+      v48 = 0LL;
+      v23 = v39;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)va);
+      v24 = (*(__int64 (__fastcall **)(struct IExtensionListItem *, GUID *, struct IPropertyStore **))(*(_QWORD *)v23 + 24LL))(
+              v23,
+              &GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99,
+              (struct IPropertyStore **)va);
+      v7 = 0LL;
+      ExtensionIdFromExtensionItem = v24;
+      if ( v24 >= 0 && (!a3 || (unsigned int)DoesPropertyStoreMatchCondition(v48, a3, v25, v26)) )
+      {
+        v27 = *a2;
+        string = 0LL;
+        ExtensionIdFromExtensionItem = _GetExtensionIdFromExtensionItem(
+                                         *(struct IExtensionListItem **)(v27 + 8 * i),
+                                         (struct Windows::Internal::String *)&string);
+        if ( ExtensionIdFromExtensionItem >= 0 )
+        {
+          v38 = WindowsGetStringRawBuffer(string, 0LL);
+          if ( (int)CTSimpleFixedArray<unsigned short *,CSimpleArrayStandardCompareHelper<unsigned short *>>::BinarySearchEx<CExtensionList::PWSTRCompare>(
+                      &v43,
+                      v28,
+                      (__int64 *)&v38,
+                      &v41) < 0 )
+          {
+            v30 = a1[5];
+            ExtensionIdFromExtensionItem = 0;
+            v31 = *a2;
+            if ( v30 != a1[7]
+              || (ExtensionIdFromExtensionItem = CTSimpleArray<IGestureClient *,4294967294,CTPolicyCoTaskMem<IGestureClient *>,CSimpleArrayStandardCompareHelper<IGestureClient *>,CSimpleArrayStandardMergeHelper<IGestureClient *>>::_EnsureCapacity(
+                                                   (__int64)(a1 + 4),
+                                                   v30 + 1,
+                                                   v29),
+                  ExtensionIdFromExtensionItem >= 0) )
+            {
+              v32 = (__int64 *)(a1[4] + 8 * a1[5]++);
+              if ( v32 )
+              {
+                *v32 = *(_QWORD *)(v31 + 8 * i);
+                Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(v32);
+              }
+            }
+          }
+        }
+        if ( string )
+          WindowsDeleteString(string);
+      }
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)va);
+    }
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v39);
+  }
+  if ( v44 )
+  {
+    do
+      CoTaskMemFree(*(LPVOID *)(v43 + 8 * v7++));
+    while ( v7 < v44 );
+  }
+  if ( ExtensionIdFromExtensionItem >= 0 )
+  {
+    if ( a5 )
+    {
+      v41 = a4;
+      v42 = a5;
+      ExtensionIdFromExtensionItem = CTSimpleArray<Microsoft::WRL::ComPtr<IExtensionListItem>,4294967294,CTPolicyCoTaskMem<Microsoft::WRL::ComPtr<IExtensionListItem>>,CSimpleArrayStandardCompareHelper<Microsoft::WRL::ComPtr<IExtensionListItem>>,CSimpleArrayStandardMergeHelper<Microsoft::WRL::ComPtr<IExtensionListItem>>>::SortEx<CExtensionList::ExtensionCompare>(
+                                       (__int64)(a1 + 4),
+                                       (__int64)&v41);
+    }
+    if ( ExtensionIdFromExtensionItem >= 0 )
+    {
+      while ( 1 )
+      {
+        v33 = a1[5];
+        if ( v33 <= a6 )
+          break;
+        v34 = v33 - 1;
+        if ( v34 >= a1[5] )
+        {
+          ExtensionIdFromExtensionItem = -2147316575;
+          break;
+        }
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)(a1[4] + 8 * v34));
+        v35 = a1[5];
+        if ( v34 != v35 - 1 )
+        {
+          memmove_0((void *)(a1[4] + 8 * v34), (const void *)(a1[4] + 8 * v34 + 8), 8 * (v35 - v34) - 8);
+          v35 = a1[5];
+        }
+        ExtensionIdFromExtensionItem = 0;
+        a1[5] = v35 - 1;
+      }
+    }
+  }
+  CTSimpleArray<unsigned int,4294967294,CTPolicyCoTaskMem<unsigned int>,CSimpleArrayStandardCompareHelper<unsigned int>,CSimpleArrayStandardMergeHelper<unsigned int>>::RemoveAll((__int64)&v43);
+  return (unsigned int)ExtensionIdFromExtensionItem;
+}

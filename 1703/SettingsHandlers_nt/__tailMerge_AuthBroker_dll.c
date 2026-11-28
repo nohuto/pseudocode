@@ -1,0 +1,21 @@
+/*
+ * XREFs of __tailMerge_AuthBroker_dll @ 0x18001CC04
+ * Callers:
+ *     __imp_load_AuthBrokerFreeClientContext @ 0x18001CBF8 (__imp_load_AuthBrokerFreeClientContext.c)
+ *     __imp_load_AuthBrokerSetThreadClientContext @ 0x18001CC7D (__imp_load_AuthBrokerSetThreadClientContext.c)
+ *     __imp_load_AuthBrokerCreateClientContext @ 0x18001CC89 (__imp_load_AuthBrokerCreateClientContext.c)
+ *     __imp_load_AuthBrokerClearThreadClientContext @ 0x18001CC95 (__imp_load_AuthBrokerClearThreadClientContext.c)
+ * Callees:
+ *     __delayLoadHelper2 @ 0x180017920 (__delayLoadHelper2.c)
+ */
+
+__int64 __fastcall _tailMerge_AuthBroker_dll(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+{
+  __int64 v4; // rax
+  __int64 (__fastcall *Helper2)(__int64, __int64, __int64, __int64); // rax
+
+  Helper2 = (__int64 (__fastcall *)(__int64, __int64, __int64, __int64))_delayLoadHelper2(
+                                                                          (__int64)&_DELAY_IMPORT_DESCRIPTOR_AuthBroker_dll,
+                                                                          v4);
+  return Helper2(a1, a2, a3, a4);
+}

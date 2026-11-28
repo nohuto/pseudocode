@@ -1,0 +1,60 @@
+/*
+ * XREFs of ??0CEnumHandlers@@QEAA@W4ASSOC_FILTER@@@Z @ 0x1800104C0
+ * Callers:
+ *     SHAssocEnumHandlers @ 0x18000FD30 (SHAssocEnumHandlers.c)
+ * Callees:
+ *     memset_0 @ 0x18012290E (memset_0.c)
+ */
+
+CEnumHandlers *__fastcall CEnumHandlers::CEnumHandlers(CEnumHandlers *this, enum ASSOC_FILTER a2)
+{
+  CEnumHandlers *result; // rax
+
+  *((_DWORD *)this + 2) = 1;
+  *(_QWORD *)this = &CEnumHandlers::`vftable';
+  *((_QWORD *)this + 2) = 0LL;
+  *((_QWORD *)this + 3) = 0LL;
+  *((_QWORD *)this + 4) = 0LL;
+  *((_QWORD *)this + 5) = 0LL;
+  *((_QWORD *)this + 6) = 0LL;
+  *((_QWORD *)this + 7) = 0LL;
+  *((_QWORD *)this + 8) = 0LL;
+  *((_DWORD *)this + 18) = 0;
+  *((_QWORD *)this + 10) = 0LL;
+  *((_QWORD *)this + 11) = 0LL;
+  *((_QWORD *)this + 12) = 0LL;
+  *((_QWORD *)this + 13) = 0LL;
+  *((_QWORD *)this + 14) = 0LL;
+  *((_QWORD *)this + 15) = 0LL;
+  *((_QWORD *)this + 16) = 0LL;
+  *((_DWORD *)this + 34) = 0;
+  *((_QWORD *)this + 18) = 0LL;
+  *((_QWORD *)this + 19) = 0LL;
+  *((_QWORD *)this + 20) = 0LL;
+  *((_QWORD *)this + 21) = 0LL;
+  *((_QWORD *)this + 22) = 0LL;
+  *((_QWORD *)this + 23) = 0LL;
+  *((_DWORD *)this + 48) = 0;
+  memset_0((char *)this + 196, 0, 0x208uLL);
+  *((_DWORD *)this + 180) = 0;
+  result = this;
+  *((_QWORD *)this + 91) = 0LL;
+  *((_QWORD *)this + 92) = 0LL;
+  *((_QWORD *)this + 93) = 0LL;
+  *((_QWORD *)this + 94) = 0LL;
+  *((_QWORD *)this + 95) = 0LL;
+  *((_QWORD *)this + 96) = 0LL;
+  *((_QWORD *)this + 97) = 0LL;
+  *((_QWORD *)this + 98) = 0LL;
+  *((_DWORD *)this + 198) = 0;
+  *((_DWORD *)this + 199) = a2;
+  *((_QWORD *)this + 100) = 0LL;
+  *((_QWORD *)this + 101) = 0LL;
+  *((_DWORD *)this + 204) = 0;
+  *((_QWORD *)this + 103) = 0LL;
+  *((_QWORD *)this + 104) = 0LL;
+  *((_QWORD *)this + 105) = 0LL;
+  *((_QWORD *)this + 106) = 0LL;
+  *((_BYTE *)this + 856) = 0;
+  return result;
+}

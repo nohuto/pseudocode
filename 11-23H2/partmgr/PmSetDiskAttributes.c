@@ -1,15 +1,15 @@
 /*
- * XREFs of PmSetDiskAttributes @ 0x1C0009178
+ * XREFs of PmSetDiskAttributes @ 0x1C00091C8
  * Callers:
- *     ?PmOfflineDiskWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z @ 0x1C000EA40 (-PmOfflineDiskWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z.c)
- *     PmValidateIds @ 0x1C001CA28 (PmValidateIds.c)
- *     PmUpdateAttributes @ 0x1C001CAC8 (PmUpdateAttributes.c)
- *     PmIoctlSetDiskAttributes @ 0x1C001EAD4 (PmIoctlSetDiskAttributes.c)
- *     PmSetInitialDiskAttributes @ 0x1C0021F84 (PmSetInitialDiskAttributes.c)
+ *     ?PmOfflineDiskWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z @ 0x1C000F5D0 (-PmOfflineDiskWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z.c)
+ *     PmValidateIds @ 0x1C001DE18 (PmValidateIds.c)
+ *     PmUpdateAttributes @ 0x1C001DEB8 (PmUpdateAttributes.c)
+ *     PmIoctlSetDiskAttributes @ 0x1C001FF54 (PmIoctlSetDiskAttributes.c)
+ *     PmSetInitialDiskAttributes @ 0x1C0023434 (PmSetInitialDiskAttributes.c)
  * Callees:
- *     PmWakeupNotificationWorkItem @ 0x1C000353C (PmWakeupNotificationWorkItem.c)
- *     PmUpdateOffline @ 0x1C0008C90 (PmUpdateOffline.c)
- *     PmSetDeviceParameter @ 0x1C001EDF8 (PmSetDeviceParameter.c)
+ *     PmWakeupNotificationWorkItem @ 0x1C000356C (PmWakeupNotificationWorkItem.c)
+ *     PmUpdateOffline @ 0x1C0008CE0 (PmUpdateOffline.c)
+ *     PmSetDeviceParameter @ 0x1C0020278 (PmSetDeviceParameter.c)
  */
 
 __int64 __fastcall PmSetDiskAttributes(__int64 a1, __int64 a2, int a3)

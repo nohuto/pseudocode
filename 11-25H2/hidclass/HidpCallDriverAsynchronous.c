@@ -1,0 +1,20 @@
+/*
+ * XREFs of HidpCallDriverAsynchronous @ 0x18000A8F8
+ * Callers:
+ *     HidpIrpMajorDeviceControl @ 0x180007A30 (HidpIrpMajorDeviceControl.c)
+ * Callees:
+ *     HidpCallDriver @ 0x18000A930 (HidpCallDriver.c)
+ */
+
+__int64 __fastcall HidpCallDriverAsynchronous(__int64 a1, __int64 a2)
+{
+  __int64 v2; // r8
+  __int64 v3; // rax
+
+  v2 = *(_QWORD *)(a2 + 184);
+  v3 = *(_QWORD *)(a1 + 64) + 32LL;
+  *(_QWORD *)(v2 - 16) = HidpAsynchronousCallCompletion;
+  *(_QWORD *)(v2 - 8) = v3;
+  *(_BYTE *)(v2 - 69) = -32;
+  return HidpCallDriver(a1, a2);
+}

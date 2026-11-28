@@ -1,0 +1,12 @@
+/*
+ * XREFs of DnsSetSettings @ 0x180098230
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 DnsSetSettings()
+{
+  return 127LL;
+}

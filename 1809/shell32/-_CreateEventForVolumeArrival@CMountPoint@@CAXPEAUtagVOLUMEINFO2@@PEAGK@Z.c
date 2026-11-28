@@ -1,0 +1,76 @@
+/*
+ * XREFs of ?_CreateEventForVolumeArrival@CMountPoint@@CAXPEAUtagVOLUMEINFO2@@PEAGK@Z @ 0x180430C88
+ * Callers:
+ *     ?_VolumeAddedOrUpdated@CMountPoint@@CAJHPEAUtagVOLUMEINFO2@@@Z @ 0x1800F45AC (-_VolumeAddedOrUpdated@CMountPoint@@CAJHPEAUtagVOLUMEINFO2@@@Z.c)
+ * Callees:
+ *     ?StringCchCopyW@@YAJPEAG_KPEBG@Z @ 0x180039C40 (-StringCchCopyW@@YAJPEAG_KPEBG@Z.c)
+ *     ??3CZeroInitNew@@SAXPEAX@Z @ 0x18004FCE0 (--3CZeroInitNew@@SAXPEAX@Z.c)
+ *     McTemplateU0 @ 0x1800969AC (McTemplateU0.c)
+ *     DPA_InsertPtr @ 0x180097900 (DPA_InsertPtr.c)
+ *     DPA_Create @ 0x1800AE530 (DPA_Create.c)
+ *     ?Enter@CCritSecDelayInitBase@@QEAAXXZ @ 0x1800B7074 (-Enter@CCritSecDelayInitBase@@QEAAXXZ.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x18010E068 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     memset_0 @ 0x18012290E (memset_0.c)
+ *     ?_SlashToPound@CMountPoint@@CAIPEBGPEAGK@Z @ 0x1804316E8 (-_SlashToPound@CMountPoint@@CAIPEBGPEAGK@Z.c)
+ */
+
+void __fastcall CMountPoint::_CreateEventForVolumeArrival(struct tagVOLUMEINFO2 *a1, unsigned __int16 *a2, __int64 a3)
+{
+  char *v5; // rax
+  __int64 v6; // rcx
+  __int64 v7; // r8
+  char *v8; // rdi
+  HANDLE EventW; // rax
+  __int64 v10; // rcx
+  _RTL_RUN_ONCE *v11; // rax
+  __int64 v12; // rcx
+  __int64 v13; // rcx
+  __int64 v14; // rbx
+  __int64 v15; // rcx
+  __int64 v16; // rax
+  __int64 v17; // rax
+
+  if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
+    McTemplateU0((__int64)a1, (__int64)&Shell32_MountPoint_CreateEventForVolumeArrival_Start, a3);
+  CMountPoint::_SlashToPound((const unsigned __int16 *)a1 + 41, a2, a3);
+  v5 = (char *)operator new((DirectUI *)0x210, (const struct std::nothrow_t *)&std::nothrow);
+  v8 = v5;
+  if ( v5 )
+  {
+    memset_0(v5, 0, 0x208uLL);
+    *((_QWORD *)v8 + 65) = 0LL;
+  }
+  else
+  {
+    v8 = 0LL;
+  }
+  if ( v8 )
+  {
+    EventW = CreateEventW(0LL, 1, 0, a2);
+    *((_QWORD *)v8 + 65) = EventW;
+    if ( EventW )
+    {
+      StringCchCopyW(v8, 260LL, (char *)a2);
+      v11 = (_RTL_RUN_ONCE *)Global_WindowsStorage_Untyped_MountPoint(v10);
+      CCritSecDelayInitBase::Enter(v11 + 21);
+      if ( !*(_QWORD *)(Global_WindowsStorage_Untyped_MountPoint(v12) + 248) )
+      {
+        v14 = Global_WindowsStorage_Untyped_MountPoint(v13);
+        *(_QWORD *)(v14 + 248) = g_pfn_DPA_Create(4);
+      }
+      if ( *(_QWORD *)(Global_WindowsStorage_Untyped_MountPoint(v13) + 248) )
+      {
+        v16 = Global_WindowsStorage_Untyped_MountPoint(v15);
+        DPA_InsertPtr(*(HDPA *)(v16 + 248), 0x7FFFFFFF, v8);
+      }
+      v17 = Global_WindowsStorage_Untyped_MountPoint(v15);
+      LeaveCriticalSection((LPCRITICAL_SECTION)(v17 + 168));
+    }
+    else
+    {
+      CZeroInitNew::operator delete(v8);
+    }
+  }
+  if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
+    McTemplateU0(v6, (__int64)&Shell32_MountPoint_CreateEventForVolumeArrival_Stop, v7);
+}

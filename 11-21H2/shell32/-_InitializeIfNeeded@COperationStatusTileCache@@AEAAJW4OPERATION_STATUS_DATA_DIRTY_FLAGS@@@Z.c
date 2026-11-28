@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?_InitializeIfNeeded@COperationStatusTileCache@@AEAAJW4OPERATION_STATUS_DATA_DIRTY_FLAGS@@@Z @ 0x18037C7B8
+ * Callers:
+ *     ?GetCurrentItem@COperationStatusTileCache@@QEAAJPEAPEAUIShellItem@@@Z @ 0x1803700F4 (-GetCurrentItem@COperationStatusTileCache@@QEAAJPEAPEAUIShellItem@@@Z.c)
+ *     ?GetLocations@COperationStatusTileCache@@QEAAJPEAPEAUIShellItem@@0@Z @ 0x1803702F0 (-GetLocations@COperationStatusTileCache@@QEAAJPEAPEAUIShellItem@@0@Z.c)
+ *     ?GetProgressValues@COperationStatusTileCache@@QEAAJPEA_K00000@Z @ 0x1803703A0 (-GetProgressValues@COperationStatusTileCache@@QEAAJPEA_K00000@Z.c)
+ * Callees:
+ *     ?_RefreshCachedValues@COperationStatusTileCache@@AEAAJW4OPERATION_STATUS_DATA_DIRTY_FLAGS@@@Z @ 0x18037FC28 (-_RefreshCachedValues@COperationStatusTileCache@@AEAAJW4OPERATION_STATUS_DATA_DIRTY_FLAGS@@@Z.c)
+ */
+
+__int64 __fastcall COperationStatusTileCache::_InitializeIfNeeded(__int64 a1, int a2)
+{
+  unsigned int v2; // r8d
+
+  v2 = 0;
+  if ( (a2 & *(_DWORD *)(a1 + 84)) != a2 )
+    return (unsigned int)COperationStatusTileCache::_RefreshCachedValues(a1);
+  return v2;
+}

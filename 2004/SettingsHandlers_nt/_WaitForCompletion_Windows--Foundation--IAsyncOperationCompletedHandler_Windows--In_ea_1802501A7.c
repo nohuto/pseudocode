@@ -1,0 +1,14 @@
+/*
+ * XREFs of _WaitForCompletion_Windows::Foundation::IAsyncOperationCompletedHandler_Windows::Internal::Management::Provision::SessionResult____Windows::Foundation::IAsyncOperation_Windows::Internal::Management::Provision::SessionResult______::_1_::dtor$0 @ 0x1802501A7
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall WaitForCompletion_Windows::Foundation::IAsyncOperationCompletedHandler_Windows::Internal::Management::Provision::SessionResult____Windows::Foundation::IAsyncOperation_Windows::Internal::Management::Provision::SessionResult______::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2)
+{
+  Microsoft::WRL::ComPtr<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Storage::StorageFile *>>::~ComPtr<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Storage::StorageFile *>>((__int64 *)(a2 + 152));
+}

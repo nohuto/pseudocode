@@ -1,0 +1,41 @@
+/*
+ * XREFs of ??$EnumeratingEdgeFileAssociation@AEBQEBG@DefaultAssocTelemetry@@SAXAEBQEBG@Z @ 0x180282C50
+ * Callers:
+ *     ?Init@CEnumHandlers@@QEAAHPEBG@Z @ 0x180026E74 (-Init@CEnumHandlers@@QEAAHPEBG@Z.c)
+ * Callees:
+ *     _tlgKeywordOn @ 0x18005F4E8 (_tlgKeywordOn.c)
+ *     ?get@?$static_lazy@VDefaultAssocLogging@@@details@wil@@QEAAPEAVDefaultAssocLogging@@P6AXXZ@Z @ 0x1800BEA1C (-get@-$static_lazy@VDefaultAssocLogging@@@details@wil@@QEAAPEAVDefaultAssocLogging@@P6AXXZ@Z.c)
+ *     ??$Write@U?$_tlgWrapSz@G@@U?$_tlgWrapperByVal@$07@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapSz@G@@AEBU?$_tlgWrapperByVal@$07@@@Z @ 0x1801E1F3C (--$Write@U-$_tlgWrapSz@G@@U-$_tlgWrapperByVal@$07@@@-$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t.c)
+ */
+
+char __fastcall DefaultAssocTelemetry::EnumeratingEdgeFileAssociation<unsigned short const * const &>(__int64 *a1)
+{
+  _QWORD *v2; // rax
+  _DWORD *v3; // rcx
+  __int64 v4; // rcx
+  __int64 v5; // r9
+  __int64 v7; // [rsp+48h] [rbp+10h] BYREF
+  __int64 v8; // [rsp+50h] [rbp+18h] BYREF
+
+  v2 = wil::details::static_lazy<DefaultAssocLogging>::get(
+         (__int64)a1,
+         _lambda_02cd3f08fb01f043a1e444c90e659e79_::_lambda_invoker_cdecl_);
+  v3 = (_DWORD *)v2[1];
+  if ( *v3 > 5u )
+  {
+    LOBYTE(v2) = tlgKeywordOn((__int64)v3, 0x400000000000LL);
+    if ( (_BYTE)v2 )
+    {
+      v8 = *a1;
+      v7 = 0x1000000LL;
+      LOBYTE(v2) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<8>>(
+                     v4,
+                     (unsigned __int8 *)dword_180616D89,
+                     0LL,
+                     v5,
+                     (const WCHAR **)&v8,
+                     (__int64)&v7);
+    }
+  }
+  return (char)v2;
+}

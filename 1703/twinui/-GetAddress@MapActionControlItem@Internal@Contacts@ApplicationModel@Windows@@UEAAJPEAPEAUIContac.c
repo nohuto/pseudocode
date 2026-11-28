@@ -1,0 +1,17 @@
+/*
+ * XREFs of ?GetAddress@MapActionControlItem@Internal@Contacts@ApplicationModel@Windows@@UEAAJPEAPEAUIContactAddress@345@@Z @ 0x18023AF10
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall Windows::ApplicationModel::Contacts::Internal::MapActionControlItem::GetAddress(
+        Windows::ApplicationModel::Contacts::Internal::MapActionControlItem *this,
+        Windows::ApplicationModel::Contacts::IContactAddress **ppContactAddress)
+{
+  return (*(__int64 (__fastcall **)(Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,Microsoft::WRL::Details::InterfaceList<Windows::ApplicationModel::Contacts::Internal::IContactActionControlItem,Microsoft::WRL::Details::InterfaceList<Microsoft::WRL::CloakedIid<IObjectWithShellItem>,Microsoft::WRL::Details::Nil> >,1,0>_vtbl *, GUID *, Windows::ApplicationModel::Contacts::IContactAddress **))this->QueryInterface)(
+           this->Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<3>,Windows::ApplicationModel::Contacts::Internal::ContactActionControlItemBase,Windows::ApplicationModel::Contacts::Internal::IControlMapActionControlItem,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::Microsoft::WRL::Details::RuntimeClass<Microsoft::WRL::Details::InterfaceList<Windows::ApplicationModel::Contacts::Internal::ContactActionControlItemBase,Microsoft::WRL::Details::InterfaceList<Windows::ApplicationModel::Contacts::Internal::IControlMapActionControlItem,Microsoft::WRL::Details::Nil> >,Microsoft::WRL::RuntimeClassFlags<3>,1,1,0>::Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,Microsoft::WRL::Details::InterfaceList<Windows::ApplicationModel::Contacts::Internal::ContactActionControlItemBase,Microsoft::WRL::Details::InterfaceList<IWeakReferenceSource,Microsoft::WRL::Details::InterfaceList<Windows::ApplicationModel::Contacts::Internal::IControlMapActionControlItem,Microsoft::WRL::Details::Nil> > >,0,1>::Windows::ApplicationModel::Contacts::Internal::ContactActionControlItemBase::Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<3>,CCustomPropertyProviderWithMapImpl,Windows::ApplicationModel::Contacts::Internal::IContactActionControlItem,Microsoft::WRL::CloakedIid<IObjectWithShellItem>,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,Microsoft::WRL::Details::InterfaceList<CCustomPropertyProviderWithMapImpl,Microsoft::WRL::Details::InterfaceList<Windows::ApplicationModel::Contacts::Internal::IContactActionControlItem,Microsoft::WRL::Details::InterfaceList<Microsoft::WRL::CloakedIid<IObjectWithShellItem>,Microsoft::WRL::Details::Nil> > >,1,1>::Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,Microsoft::WRL::Details::InterfaceList<Windows::ApplicationModel::Contacts::Internal::IContactActionControlItem,Microsoft::WRL::Details::InterfaceList<Microsoft::WRL::CloakedIid<IObjectWithShellItem>,Microsoft::WRL::Details::Nil> >,1,0>::Windows::ApplicationModel::Contacts::Internal::IContactActionControlItem::IInspectable::IUnknown::__vftable,
+           &GUID_9739d39a_42ce_4872_8d70_3063aa584b70,
+           ppContactAddress);
+}

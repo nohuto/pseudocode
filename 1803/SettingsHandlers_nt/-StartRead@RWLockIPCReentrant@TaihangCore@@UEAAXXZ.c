@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?StartRead@RWLockIPCReentrant@TaihangCore@@UEAAXXZ @ 0x180078080
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??2@YAPEAX_K@Z @ 0x180018384 (--2@YAPEAX_K@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x18007DA10 (_guard_dispatch_icall_nop.c)
+ */
+
+void __fastcall TaihangCore::RWLockIPCReentrant::StartRead(TaihangCore::RWLockIPCReentrant *this)
+{
+  _SLIST_ENTRY *Value; // rbx
+  _SLIST_ENTRY *v3; // rax
+
+  Value = (_SLIST_ENTRY *)TlsGetValue(*((_DWORD *)this + 10));
+  if ( !Value )
+  {
+    Value = (_SLIST_ENTRY *)operator new(4uLL);
+    LODWORD(Value->Next) = 0;
+    TlsSetValue(*((_DWORD *)this + 10), Value);
+    v3 = (_SLIST_ENTRY *)_aligned_malloc(0x20uLL, 0x10uLL);
+    v3[1].Next = Value;
+    InterlockedPushEntrySList(*((PSLIST_HEADER *)this + 6), v3);
+  }
+  if ( _InterlockedIncrement((volatile signed __int32 *)Value) == 1 )
+    (**((void (__fastcall ***)(char *))this + 1))((char *)this + 8);
+}

@@ -1,0 +1,103 @@
+/*
+ * XREFs of sub_18043C7E8 @ 0x18043C7E8
+ * Callers:
+ *     sub_18005DCC0 @ 0x18005DCC0 (sub_18005DCC0.c)
+ * Callees:
+ *     __security_check_cookie @ 0x180114150 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180153CB0 (_guard_dispatch_icall_nop.c)
+ *     sub_18043C730 @ 0x18043C730 (sub_18043C730.c)
+ */
+
+void __fastcall sub_18043C7E8(_QWORD *a1, const WCHAR *a2)
+{
+  unsigned __int64 v4; // rbp
+  __int64 v5; // rdi
+  __int64 v6; // rcx
+  char v7; // r15
+  unsigned __int64 v8; // r14
+  __int64 v9; // rsi
+  __int64 v10; // rdx
+  __int64 v11; // rax
+  __int64 v12; // rcx
+  const WCHAR *v13; // rcx
+  int v14; // eax
+  __int64 v15; // rdx
+  __int64 *v16; // rcx
+  __int64 v17; // r10
+  _BYTE v18[8]; // [rsp+30h] [rbp-48h] BYREF
+
+  if ( *a2 )
+  {
+    v4 = 0LL;
+    if ( a1[74] )
+    {
+      v5 = 0LL;
+      do
+      {
+        v6 = a1[73];
+        v7 = 0;
+        v8 = 0LL;
+        if ( *(_QWORD *)(v5 + v6 + 16) )
+        {
+          v9 = 0LL;
+          while ( 1 )
+          {
+            v10 = *(_QWORD *)(v5 + v6 + 8);
+            v11 = *(_QWORD *)(v9 + v10 + 8);
+            if ( v11 == -1 )
+            {
+              v12 = *(_QWORD *)(v9 + v10);
+              if ( v12 )
+              {
+                do
+                  ++v11;
+                while ( *(_WORD *)(v12 + 2 * v11) );
+              }
+              else
+              {
+                LODWORD(v11) = 0;
+              }
+            }
+            v13 = &pszStart;
+            if ( *(_QWORD *)(v9 + v10) )
+              v13 = *(const WCHAR **)(v9 + v10);
+            v14 = CompareStringOrdinal(v13, v11, a2, -1, 0);
+            v6 = a1[73];
+            if ( v14 == 2 )
+              break;
+            ++v8;
+            v9 += 24LL;
+            if ( v8 >= *(_QWORD *)(v5 + v6 + 16) )
+              goto LABEL_18;
+          }
+          v7 = 1;
+        }
+LABEL_18:
+        v15 = *(_QWORD *)(v5 + v6);
+        v16 = (__int64 *)a1[52];
+        v17 = *v16;
+        if ( v7 )
+        {
+          if ( (*(int (__fastcall **)(__int64 *, __int64, _QWORD, _BYTE *))(v17 + 96))(v16, v15, 0LL, v18) < 0 )
+            (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD))(*(_QWORD *)a1[52] + 48LL))(
+              a1[52],
+              *(_QWORD *)(a1[73] + v5),
+              0LL,
+              0LL,
+              0LL);
+        }
+        else
+        {
+          (*(void (__fastcall **)(__int64 *, __int64))(v17 + 64))(v16, v15);
+        }
+        ++v4;
+        v5 += 40LL;
+      }
+      while ( v4 < a1[74] );
+    }
+  }
+  else
+  {
+    sub_18043C730((__int64)a1);
+  }
+}

@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??_ECLanguageSpellCheckerOptionSetting@DataModel@SystemSettings@@UEAAPEAXI@Z @ 0x1800F71C0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1CLanguageSpellCheckerOptionSetting@DataModel@SystemSettings@@UEAA@XZ @ 0x1800F6A98 (--1CLanguageSpellCheckerOptionSetting@DataModel@SystemSettings@@UEAA@XZ.c)
+ */
+
+SystemSettings::DataModel::CLanguageSpellCheckerOptionSetting *__fastcall SystemSettings::DataModel::CLanguageSpellCheckerOptionSetting::`vector deleting destructor'(
+        SystemSettings::DataModel::CLanguageSpellCheckerOptionSetting *this,
+        char a2)
+{
+  SystemSettings::DataModel::CLanguageSpellCheckerOptionSetting::~CLanguageSpellCheckerOptionSetting(this);
+  if ( (a2 & 1) != 0 )
+    operator delete(this);
+  return this;
+}

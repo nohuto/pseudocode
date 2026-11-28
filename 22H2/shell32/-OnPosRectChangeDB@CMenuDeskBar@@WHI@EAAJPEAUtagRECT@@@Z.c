@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?OnPosRectChangeDB@CMenuDeskBar@@WHI@EAAJPEAUtagRECT@@@Z @ 0x18015DC90
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CMenuDeskBar::OnPosRectChangeDB(__int64 a1, struct tagRECT *a2)
+{
+  return CMenuDeskBar::OnPosRectChangeDB((CMenuDeskBar *)(a1 - 120), a2);
+}

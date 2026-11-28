@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?CreateHWND@HWNDFloat@@MEAAPEAUHWND__@@PEAU2@@Z @ 0x1800F5C00
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+HWND __fastcall HWNDFloat::CreateHWND(HWNDFloat *this, HWND a2)
+{
+  return 0LL;
+}

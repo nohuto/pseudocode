@@ -1,7 +1,7 @@
 /*
- * XREFs of __cpu_features_init @ 0x1C000B610
+ * XREFs of __cpu_features_init @ 0x1C000C170
  * Callers:
- *     __memset_query @ 0x1C000BC00 (__memset_query.c)
+ *     __memset_query @ 0x1C000C780 (__memset_query.c)
  * Callees:
  *     <none>
  */

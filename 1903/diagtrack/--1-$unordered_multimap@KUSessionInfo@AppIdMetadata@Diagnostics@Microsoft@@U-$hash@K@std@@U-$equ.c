@@ -1,0 +1,45 @@
+/*
+ * XREFs of ??1?$unordered_multimap@KUSessionInfo@AppIdMetadata@Diagnostics@Microsoft@@U?$hash@K@std@@U?$equal_to@K@6@V?$allocator@U?$pair@$$CBKUSessionInfo@AppIdMetadata@Diagnostics@Microsoft@@@std@@@6@@std@@QEAA@XZ @ 0x1800FAD98
+ * Callers:
+ *     _Microsoft::Diagnostics::AppIdMetadata::AppIdMetadata_::_1_::dtor$2 @ 0x1800FA818 (_Microsoft--Diagnostics--AppIdMetadata--AppIdMetadata_--_1_--dtor$2.c)
+ *     _Microsoft::Diagnostics::ScenarioManager::ScenarioManager_::_1_::dtor$39 @ 0x18010A9AC (_Microsoft--Diagnostics--ScenarioManager--ScenarioManager_--_1_--dtor$39.c)
+ * Callees:
+ *     ??$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z @ 0x180004DF0 (--$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z.c)
+ */
+
+void __fastcall std::unordered_multimap<unsigned long,Microsoft::Diagnostics::AppIdMetadata::SessionInfo>::~unordered_multimap<unsigned long,Microsoft::Diagnostics::AppIdMetadata::SessionInfo>(
+        _QWORD *a1)
+{
+  void *v2; // rcx
+  _QWORD **v3; // rax
+  _QWORD *v4; // r8
+  _QWORD *v5; // rcx
+  _QWORD *v6; // rbx
+
+  v2 = (void *)a1[3];
+  if ( v2 )
+  {
+    std::_Deallocate<16,0>(v2, (a1[5] - (_QWORD)v2) & 0xFFFFFFFFFFFFFFF8uLL);
+    a1[3] = 0LL;
+    a1[4] = 0LL;
+    a1[5] = 0LL;
+  }
+  v3 = (_QWORD **)a1[1];
+  v4 = *v3;
+  *v3 = v3;
+  *(_QWORD *)(a1[1] + 8LL) = a1[1];
+  a1[2] = 0LL;
+  v5 = (_QWORD *)a1[1];
+  if ( v4 != v5 )
+  {
+    do
+    {
+      v6 = (_QWORD *)*v4;
+      std::_Deallocate<16,0>(v4, 0x28uLL);
+      v5 = (_QWORD *)a1[1];
+      v4 = v6;
+    }
+    while ( v6 != v5 );
+  }
+  std::_Deallocate<16,0>(v5, 0x28uLL);
+}

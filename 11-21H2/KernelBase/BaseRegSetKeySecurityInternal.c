@@ -1,0 +1,33 @@
+/*
+ * XREFs of BaseRegSetKeySecurityInternal @ 0x1800C5184
+ * Callers:
+ *     RegSetKeySecurity @ 0x180061580 (RegSetKeySecurity.c)
+ * Callees:
+ *     IsTermsrvDeleteKeyPresent @ 0x1800B9F2C (IsTermsrvDeleteKeyPresent.c)
+ */
+
+ULONG __fastcall BaseRegSetKeySecurityInternal(HANDLE Handle, SECURITY_INFORMATION SecurityInformation, _QWORD *a3)
+{
+  int v6; // ebx
+
+  if ( !a3 || !*a3 )
+    return 87;
+  if ( Handle == (HANDLE)-2147483644LL || Handle == (HANDLE)-2147483568LL || Handle == (HANDLE)-2147483552LL )
+  {
+    v6 = -1073741816;
+  }
+  else if ( RtlValidRelativeSecurityDescriptor((PSECURITY_DESCRIPTOR)*a3, *((_DWORD *)a3 + 2), SecurityInformation) )
+  {
+    v6 = NtSetSecurityObject(Handle, SecurityInformation, (PSECURITY_DESCRIPTOR)*a3);
+    if ( v6 >= 0 )
+    {
+      if ( IsTermsrvDeleteKeyPresent() )
+        TermsrvSetKeySecurity(Handle, SecurityInformation, *a3);
+    }
+  }
+  else
+  {
+    v6 = -1073741811;
+  }
+  return RtlNtStatusToDosError(v6);
+}

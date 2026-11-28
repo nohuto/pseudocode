@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?QueryInterface@CTravelLog@@W7EAAJAEBU_GUID@@PEAPEAX@Z @ 0x1800F2540
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __fastcall CTravelLog::QueryInterface(__int64 a1, const struct _GUID *a2, void **a3)
+{
+  return CTravelLog::QueryInterface((CTravelLog *)(a1 - 8), a2, a3);
+}

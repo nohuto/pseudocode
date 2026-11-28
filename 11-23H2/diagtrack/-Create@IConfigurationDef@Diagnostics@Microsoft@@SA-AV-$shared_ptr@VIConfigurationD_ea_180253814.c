@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?Create@IConfigurationDef@Diagnostics@Microsoft@@SA?AV?$shared_ptr@VIConfigurationDef@Diagnostics@Microsoft@@@std@@VConfigurationType@23@@Z @ 0x180253814
+ * Callers:
+ *     ??$GetScenarioObjectByHash@VIConfigurationDef@Diagnostics@Microsoft@@@ScenarioObjectCache@Diagnostics@Microsoft@@QEAA?AV?$shared_ptr@$$CBVIConfigurationDef@Diagnostics@Microsoft@@@std@@UScenarioDbLookupPair@12@@Z @ 0x180143FC0 (--$GetScenarioObjectByHash@VIConfigurationDef@Diagnostics@Microsoft@@@ScenarioObjectCache@Diagno.c)
+ *     ??$GetScenarioObjectByHash@VDScriptConfigurationDef@Diagnostics@Microsoft@@@ScenarioObjectCache@Diagnostics@Microsoft@@QEAA?AV?$shared_ptr@$$CBVDScriptConfigurationDef@Diagnostics@Microsoft@@@std@@UScenarioDbLookupPair@12@@Z @ 0x1802335CC (--$GetScenarioObjectByHash@VDScriptConfigurationDef@Diagnostics@Microsoft@@@ScenarioObjectCache@.c)
+ * Callees:
+ *     ?_Decref@_Ref_count_base@std@@QEAAXXZ @ 0x18003AA00 (-_Decref@_Ref_count_base@std@@QEAAXXZ.c)
+ *     ?_FailFast_Unexpected@in1diag3@details@wil@@YAXPEAXIPEBD@Z @ 0x180133480 (-_FailFast_Unexpected@in1diag3@details@wil@@YAXPEAXIPEBD@Z.c)
+ *     ??$make_shared@VDScriptConfigurationDef@Diagnostics@Microsoft@@$$V@std@@YA?AV?$shared_ptr@VDScriptConfigurationDef@Diagnostics@Microsoft@@@0@XZ @ 0x18025339C (--$make_shared@VDScriptConfigurationDef@Diagnostics@Microsoft@@$$V@std@@YA-AV-$shared_ptr@VDScri.c)
+ *     _lambda_c812702fafc2775d0dad0b2a3f393cc5_::operator() @ 0x180253538 (_lambda_c812702fafc2775d0dad0b2a3f393cc5_--operator().c)
+ */
+
+// Hidden C++ exception states: #wind=1
+_QWORD *__fastcall Microsoft::Diagnostics::IConfigurationDef::Create(_QWORD *a1, char a2, __int64 a3, const char *a4)
+{
+  _QWORD *v5; // rax
+  __int64 v7; // [rsp+28h] [rbp-20h] BYREF
+  std::_Ref_count_base *v8; // [rsp+30h] [rbp-18h]
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+
+  if ( a2 )
+    wil::details::in1diag3::_FailFast_Unexpected(
+      retaddr,
+      (void *)0x21,
+      (int)"onecore\\base\\telemetry\\utc\\service\\scenarios\\base\\configurationdef.cpp",
+      a4);
+  v5 = std::make_shared<Microsoft::Diagnostics::DScriptConfigurationDef,>(&v7);
+  *a1 = *v5;
+  a1[1] = v5[1];
+  *v5 = 0LL;
+  v5[1] = 0LL;
+  if ( v8 )
+    std::_Ref_count_base::_Decref((__int64 (__fastcall ***)())v8);
+  lambda_c812702fafc2775d0dad0b2a3f393cc5_::operator()();
+  return a1;
+}

@@ -1,0 +1,21 @@
+/*
+ * XREFs of ??1?$AutoValue@PEAUHSTRING__@@U?$DefaultLifetimeTraits@PEAUHSTRING__@@@Internal@Collections@Foundation@Windows@@@XWinRT@@QEAA@XZ @ 0x1803B950C
+ * Callers:
+ *     _Windows::Foundation::Collections::Internal::Vector_HSTRING_______ptr64_Windows::Foundation::Collections::Internal::DefaultEqualityPredicate_HSTRING_______ptr64__Windows::Foundation::Collections::Internal::DefaultLifetimeTraits_HSTRING_______ptr64__Windows::Foundation::Collections::Internal::DefaultVectorOptions_HSTRING_______ptr64___::InsertAtInternal_::_1_::dtor$0 @ 0x1803C46F3 (_Windows--Foundation--Collections--Internal--Vector_HSTRING_______ptr64_Windows--Fo_ea_1803C46F3.c)
+ *     _Windows::Foundation::Collections::Internal::Vector_HSTRING_______ptr64_Windows::Foundation::Collections::Internal::DefaultEqualityPredicate_HSTRING_______ptr64__Windows::Foundation::Collections::Internal::DefaultLifetimeTraits_HSTRING_______ptr64__Windows::Foundation::Collections::Internal::DefaultVectorOptions_HSTRING_______ptr64___::RemoveAtInternal_::_1_::dtor$0 @ 0x1803C6B0F (_Windows--Foundation--Collections--Internal--Vector_HSTRING_______ptr64_Windows--Fo_ea_1803C6B0F.c)
+ *     _Windows::Foundation::Collections::Internal::Vector_HSTRING_______ptr64_CCaseInsensitiveStringEqualityPredicate_Windows::Foundation::Collections::Internal::DefaultLifetimeTraits_HSTRING_______ptr64__Windows::Foundation::Collections::Internal::VectorOptions_HSTRING_______ptr64_0_1_0___::RemoveAtInternal_::_1_::dtor$0 @ 0x1803C6CAF (_Windows--Foundation--Collections--Internal--Vector_HSTRING_______ptr64_CCaseInsens_ea_1803C6CAF.c)
+ *     _Windows::Foundation::Collections::Internal::Vector_HSTRING_______ptr64_Windows::Foundation::Collections::Internal::DefaultEqualityPredicate_HSTRING_______ptr64__Windows::Foundation::Collections::Internal::DefaultLifetimeTraits_HSTRING_______ptr64__Windows::Foundation::Collections::Internal::DefaultVectorOptions_HSTRING_______ptr64___::SetAt_::_1_::dtor$0 @ 0x1803C86CD (_Windows--Foundation--Collections--Internal--Vector_HSTRING_______ptr64_Windows--Fo_ea_1803C86CD.c)
+ *     _Windows::Foundation::Collections::Internal::Vector_HSTRING_______ptr64_Windows::Foundation::Collections::Internal::DefaultEqualityPredicate_HSTRING_______ptr64__Windows::Foundation::Collections::Internal::DefaultLifetimeTraits_HSTRING_______ptr64__Windows::Foundation::Collections::Internal::DefaultVectorOptions_HSTRING_______ptr64___::SetAt_::_1_::dtor$1 @ 0x1803C86D9 (_Windows--Foundation--Collections--Internal--Vector_HSTRING_______ptr64_Windows--Fo_ea_1803C86D9.c)
+ *     _Windows::Foundation::Collections::Internal::Vector_HSTRING_______ptr64_CCaseInsensitiveStringEqualityPredicate_Windows::Foundation::Collections::Internal::DefaultLifetimeTraits_HSTRING_______ptr64__Windows::Foundation::Collections::Internal::VectorOptions_HSTRING_______ptr64_0_1_0___::SetAt_::_1_::dtor$0 @ 0x1803C885D (_Windows--Foundation--Collections--Internal--Vector_HSTRING_______ptr64_CCaseInsens_ea_1803C885D.c)
+ *     _Windows::Foundation::Collections::Internal::Vector_HSTRING_______ptr64_CCaseInsensitiveStringEqualityPredicate_Windows::Foundation::Collections::Internal::DefaultLifetimeTraits_HSTRING_______ptr64__Windows::Foundation::Collections::Internal::VectorOptions_HSTRING_______ptr64_0_1_0___::SetAt_::_1_::dtor$1 @ 0x1803C8869 (_Windows--Foundation--Collections--Internal--Vector_HSTRING_______ptr64_CCaseInsens_ea_1803C8869.c)
+ *     _Windows::Foundation::Collections::Internal::Vector_HSTRING_______ptr64_CCaseInsensitiveStringEqualityPredicate_Windows::Foundation::Collections::Internal::DefaultLifetimeTraits_HSTRING_______ptr64__Windows::Foundation::Collections::Internal::VectorOptions_HSTRING_______ptr64_0_1_0___::InsertAtInternal_::_1_::dtor$0 @ 0x180409063 (_Windows--Foundation--Collections--Internal--Vector_HSTRING_______ptr64_CCaseInsens_ea_180409063.c)
+ * Callees:
+ *     <none>
+ */
+
+// attributes: thunk
+void __fastcall XWinRT::AutoValue<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>>::~AutoValue<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>>(
+        HSTRING *this)
+{
+  ExperienceManagerUtils::CopyableHString::~CopyableHString(this);
+}

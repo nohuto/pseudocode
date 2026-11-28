@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?_GetNameForParsing@CNetFolder@@AEAAPEBGPEBGPEAGH@Z @ 0x180258834
+ * Callers:
+ *     ?_GetNetResourceInfoAndRestOfPath@CNetFolder@@AEAAJPEAU_NETRESOURCEW@@PEAPEAU2@PEAKPEAPEAGHPEAUHWND__@@@Z @ 0x1803D5058 (-_GetNetResourceInfoAndRestOfPath@CNetFolder@@AEAAJPEAU_NETRESOURCEW@@PEAPEAU2@PEAKPEAPEAGHPEAUH.c)
+ * Callees:
+ *     ?StringCchCopyW@@YAJPEAG_KPEBG@Z @ 0x1800D7800 (-StringCchCopyW@@YAJPEAG_KPEBG@Z.c)
+ *     __security_check_cookie @ 0x1801A33D0 (__security_check_cookie.c)
+ */
+
+const unsigned __int16 *__fastcall CNetFolder::_GetNameForParsing(CNetFolder *this, char *a2, char *a3)
+{
+  const unsigned __int16 *result; // rax
+  int i; // ebx
+  PCWSTR ppszServer; // [rsp+20h] [rbp-18h] BYREF
+
+  StringCchCopyW(a3, 260LL, a2);
+  PathRemoveBackslashW((LPWSTR)a3);
+  ppszServer = 0LL;
+  PathIsUNCEx((PCWSTR)a3, &ppszServer);
+  result = ppszServer;
+  for ( i = 0; result && *result && i < 2; ++i )
+  {
+    result = StrChrW(result + 1, 0x5Cu);
+    ppszServer = result;
+  }
+  return result;
+}

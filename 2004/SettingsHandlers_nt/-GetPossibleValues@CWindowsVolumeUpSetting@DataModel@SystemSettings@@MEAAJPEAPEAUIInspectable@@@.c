@@ -1,0 +1,94 @@
+/*
+ * XREFs of ?GetPossibleValues@CWindowsVolumeUpSetting@DataModel@SystemSettings@@MEAAJPEAPEAUIInspectable@@@Z @ 0x18005D740
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_GetPVStatics@PropValueHelper@DataModel@SystemSettings@@CAJXZ @ 0x180017FC0 (-_GetPVStatics@PropValueHelper@DataModel@SystemSettings@@CAJXZ.c)
+ *     ?Release@?$RuntimeClassImpl@U?$RuntimeClassFlags@$00@WRL@Microsoft@@$00$00$0A@U?$Implements@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@U?$IIterable@PEAUHSTRING__@@@234@U?$IObservableVector@PEAUHSTRING__@@@234@@23@VFtmBase@23@@Details@WRL@Microsoft@@UEAAKXZ @ 0x1800327B0 (-Release@-$RuntimeClassImpl@U-$RuntimeClassFlags@$00@WRL@Microsoft@@$00$00$0A@U-$Implements@U-$I.c)
+ *     ?QueryInterface@?$RuntimeClassImpl@U?$RuntimeClassFlags@$00@WRL@Microsoft@@$00$00$0A@U?$Implements@U?$IVector@PEAUIInspectable@@@Collections@Foundation@Windows@@U?$IIterable@PEAUIInspectable@@@234@U?$IObservableVector@PEAUIInspectable@@@234@@23@VFtmBase@23@@Details@WRL@Microsoft@@UEAAJAEBU_GUID@@PEAPEAX@Z @ 0x180032860 (-QueryInterface@-$RuntimeClassImpl@U-$RuntimeClassFlags@$00@WRL@Microsoft@@$00$00$0A@U-$Implemen.c)
+ *     ?Make@?$AgileObservableVector@PEAUIInspectable@@U?$DefaultEqualityPredicate@PEAUIInspectable@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUIInspectable@@@3456@@Internal@Collections@Foundation@Windows@@SAJPEAPEAV12345@@Z @ 0x180034CF0 (-Make@-$AgileObservableVector@PEAUIInspectable@@U-$DefaultEqualityPredicate@PEAUIInspectable@@@I.c)
+ *     ?InsertAtInternal@?$Vector@PEAUIInspectable@@U?$DefaultEqualityPredicate@PEAUIInspectable@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUIInspectable@@@3456@U?$VectorOptions@PEAUIInspectable@@$00$00$0A@@3456@@Internal@Collections@Foundation@Windows@@AEAAJIPEAUIInspectable@@_N@Z @ 0x18003F844 (-InsertAtInternal@-$Vector@PEAUIInspectable@@U-$DefaultEqualityPredicate@PEAUIInspectable@@@Inte.c)
+ *     ?_InitPossibleValues@CWindowsVolumeUpSetting@DataModel@SystemSettings@@AEAAJXZ @ 0x18005D998 (-_InitPossibleValues@CWindowsVolumeUpSetting@DataModel@SystemSettings@@AEAAJXZ.c)
+ *     ?_ConstructorHelper@StringReference@Internal@Windows@@AEAAXPEBG@Z @ 0x180062900 (-_ConstructorHelper@StringReference@Internal@Windows@@AEAAXPEBG@Z.c)
+ *     __security_check_cookie @ 0x180236BA0 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x18023BA10 (_guard_dispatch_icall_nop.c)
+ */
+
+// Hidden C++ exception states: #wind=3
+__int64 __fastcall SystemSettings::DataModel::CWindowsVolumeUpSetting::GetPossibleValues(
+        SystemSettings::DataModel::CWindowsVolumeUpSetting *this,
+        struct IInspectable **a2)
+{
+  int inited; // edi
+  unsigned __int64 v5; // r14
+  const unsigned __int16 **v6; // r15
+  __int64 v7; // r13
+  __int64 v8; // rcx
+  __int64 v10; // [rsp+20h] [rbp-40h] BYREF
+  volatile signed __int64 *v11[2]; // [rsp+28h] [rbp-38h] BYREF
+  _QWORD v12[4]; // [rsp+38h] [rbp-28h] BYREF
+
+  v11[1] = (volatile signed __int64 *)-2LL;
+  inited = 0;
+  if ( !*((_BYTE *)this + 464) )
+    inited = SystemSettings::DataModel::CWindowsVolumeUpSetting::_InitPossibleValues(this);
+  *a2 = 0LL;
+  if ( inited >= 0 )
+  {
+    v11[0] = 0LL;
+    inited = Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>::Make((__int64 *)v11);
+    if ( inited >= 0 )
+    {
+      v5 = 0LL;
+      v6 = (const unsigned __int16 **)((char *)this + 208);
+      do
+      {
+        if ( v5 >= *((_QWORD *)this + 60) )
+          break;
+        v10 = 0LL;
+        Windows::Internal::StringReference::_ConstructorHelper((Windows::Internal::StringReference *)v12, *v6);
+        v7 = v12[0];
+        inited = SystemSettings::DataModel::PropValueHelper::_GetPVStatics();
+        if ( inited < 0
+          || (inited = (*(__int64 (__fastcall **)(struct Windows::Foundation::IPropertyValueStatics *, __int64, __int64 *))(*(_QWORD *)SystemSettings::DataModel::PropValueHelper::_pPVStatics + 144LL))(
+                         SystemSettings::DataModel::PropValueHelper::_pPVStatics,
+                         v7,
+                         &v10),
+              inited < 0) )
+        {
+          v8 = 0LL;
+          v10 = 0LL;
+        }
+        else
+        {
+          v8 = v10;
+        }
+        if ( inited >= 0 )
+        {
+          inited = Windows::Foundation::Collections::Internal::Vector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>,Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,1,1,0>>::InsertAtInternal(
+                     (__int64)v11[0],
+                     0,
+                     v8,
+                     1);
+          v8 = v10;
+        }
+        if ( v8 )
+        {
+          v10 = 0LL;
+          (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 16LL))(v8);
+        }
+        ++v5;
+        ++v6;
+      }
+      while ( inited >= 0 );
+      if ( inited >= 0 )
+        inited = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<IInspectable *>,Windows::Foundation::Collections::IIterable<IInspectable *>,Windows::Foundation::Collections::IObservableVector<IInspectable *>>,Microsoft::WRL::FtmBase>::QueryInterface(
+                   (__int64)v11[0],
+                   &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
+                   a2);
+    }
+    if ( v11[0] )
+      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Microsoft::WRL::Implements<Windows::Foundation::Collections::IVector<HSTRING__ *>,Windows::Foundation::Collections::IIterable<HSTRING__ *>,Windows::Foundation::Collections::IObservableVector<HSTRING__ *>>,Microsoft::WRL::FtmBase>::Release(v11[0]);
+  }
+  return (unsigned int)inited;
+}

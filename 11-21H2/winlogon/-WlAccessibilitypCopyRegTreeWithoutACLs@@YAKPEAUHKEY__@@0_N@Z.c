@@ -1,0 +1,146 @@
+/*
+ * XREFs of ?WlAccessibilitypCopyRegTreeWithoutACLs@@YAKPEAUHKEY__@@0_N@Z @ 0x140064C68
+ * Callers:
+ *     ?WlAccessibilitypCopyConfigurationSettings@@YAKPEAUHKEY__@@0_N@Z @ 0x140064AD8 (-WlAccessibilitypCopyConfigurationSettings@@YAKPEAUHKEY__@@0_N@Z.c)
+ * Callees:
+ *     ?WLAlloc@@YAPEAX_K@Z @ 0x14000AA78 (-WLAlloc@@YAPEAX_K@Z.c)
+ *     UHHeapFree @ 0x14000ABEC (UHHeapFree.c)
+ *     WPP_SF_l @ 0x14001317C (WPP_SF_l.c)
+ *     ?WlAccessibilitypDuplicateKeyValues@@YAKPEAUHKEY__@@0@Z @ 0x140065048 (-WlAccessibilitypDuplicateKeyValues@@YAKPEAUHKEY__@@0@Z.c)
+ */
+
+__int64 __fastcall WlAccessibilitypCopyRegTreeWithoutACLs(HKEY hKey, HKEY a2)
+{
+  DWORD v4; // esi
+  void *v5; // rdi
+  unsigned __int32 v6; // ebx
+  CUser *v7; // rcx
+  __int64 v8; // rdx
+  LSTATUS v9; // eax
+  HKEY hKeya; // [rsp+68h] [rbp-40h] BYREF
+  HKEY phkResult; // [rsp+70h] [rbp-38h] BYREF
+  void *v13; // [rsp+78h] [rbp-30h] BYREF
+  DWORD cbMaxSubKeyLen; // [rsp+C0h] [rbp+18h] BYREF
+  DWORD cchName; // [rsp+C8h] [rbp+20h] BYREF
+
+  cbMaxSubKeyLen = 0;
+  cchName = 0;
+  v4 = 0;
+  v5 = 0LL;
+  v13 = 0LL;
+  phkResult = 0LL;
+  hKeya = 0LL;
+  v6 = WlAccessibilitypDuplicateKeyValues(hKey, a2);
+  if ( v6 )
+  {
+    v7 = WPP_GLOBAL_Control;
+    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
+      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
+      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    {
+      v8 = 23LL;
+LABEL_6:
+      WPP_SF_l(*((_QWORD *)v7 + 2), v8, &WPP_0893f9204a5533b94ef4bd931563fc7e_Traceguids, v6);
+    }
+  }
+  else
+  {
+    v6 = RegQueryInfoKeyW(hKey, 0LL, 0LL, 0LL, 0LL, &cbMaxSubKeyLen, 0LL, 0LL, 0LL, 0LL, 0LL, 0LL);
+    if ( v6 )
+    {
+      v7 = WPP_GLOBAL_Control;
+      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
+        && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
+        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      {
+        v8 = 24LL;
+        goto LABEL_6;
+      }
+    }
+    else
+    {
+      v5 = WLAlloc(2LL * ++cbMaxSubKeyLen);
+      v13 = v5;
+      if ( v5 )
+      {
+        while ( 1 )
+        {
+          cchName = cbMaxSubKeyLen;
+          v9 = RegEnumKeyExW(hKey, v4, (LPWSTR)v5, &cchName, 0LL, 0LL, 0LL, 0LL);
+          v6 = v9;
+          if ( v9 == 259 )
+          {
+            v6 = 0;
+            goto LABEL_37;
+          }
+          if ( v9 )
+            break;
+          v6 = RegCreateKeyExW(a2, (LPCWSTR)v5, 0, 0LL, 1u, 0xF003Fu, 0LL, &phkResult, 0LL);
+          if ( v6 )
+          {
+            v7 = WPP_GLOBAL_Control;
+            if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
+              && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
+              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+            {
+              v8 = 26LL;
+              goto LABEL_6;
+            }
+            goto LABEL_37;
+          }
+          v6 = RegOpenKeyExW(hKey, (LPCWSTR)v5, 0, 0x20019u, &hKeya);
+          if ( v6 )
+          {
+            v7 = WPP_GLOBAL_Control;
+            if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
+              && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
+              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+            {
+              v8 = 27LL;
+              goto LABEL_6;
+            }
+            goto LABEL_37;
+          }
+          v6 = WlAccessibilitypDuplicateKeyValues(hKeya, phkResult);
+          if ( v6 )
+          {
+            v7 = WPP_GLOBAL_Control;
+            if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
+              && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
+              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+            {
+              v8 = 28LL;
+              goto LABEL_6;
+            }
+            goto LABEL_37;
+          }
+          RegCloseKey(hKeya);
+          hKeya = 0LL;
+          RegCloseKey(phkResult);
+          phkResult = 0LL;
+          ++v4;
+        }
+        v7 = WPP_GLOBAL_Control;
+        if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
+          && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x40000) != 0
+          && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+        {
+          v8 = 25LL;
+          goto LABEL_6;
+        }
+      }
+      else
+      {
+        v6 = 14;
+      }
+    }
+  }
+LABEL_37:
+  if ( hKeya )
+    RegCloseKey(hKeya);
+  if ( phkResult )
+    RegCloseKey(phkResult);
+  if ( v5 )
+    UHHeapFree(&v13);
+  return v6;
+}

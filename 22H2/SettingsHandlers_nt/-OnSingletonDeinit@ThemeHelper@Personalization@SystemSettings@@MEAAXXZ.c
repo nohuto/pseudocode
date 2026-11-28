@@ -1,0 +1,85 @@
+/*
+ * XREFs of ?OnSingletonDeinit@ThemeHelper@Personalization@SystemSettings@@MEAAXXZ @ 0x180133B20
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_FailFast_GetLastError@in1diag3@details@wil@@YAXPEAXIPEBD@Z @ 0x18000F014 (-_FailFast_GetLastError@in1diag3@details@wil@@YAXPEAXIPEBD@Z.c)
+ *     ?GetThreadLocalDataCache@details_abi@wil@@YAPEAUThreadLocalData@12@_N@Z @ 0x18000F998 (-GetThreadLocalDataCache@details_abi@wil@@YAPEAUThreadLocalData@12@_N@Z.c)
+ *     ?ReportUsageToService@details@wil@@YAXPEAUwil_details_FeatureReportingCache@@IHHPEBUFEATURE_LOGGED_TRAITS@@HW4wil_ReportingKind@@_K@Z @ 0x180046410 (-ReportUsageToService@details@wil@@YAXPEAUwil_details_FeatureReportingCache@@IHHPEBUFEATURE_LOGG.c)
+ *     ?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_ThemesInStore@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ @ 0x18013A45C (-GetCachedFeatureEnabledState@-$FeatureImpl@U__WilFeatureTraits_Feature_ThemesInStore@@@details@.c)
+ *     ?UnRegisterForNotifications@ThemeAppModelWrapper@@AEAAXXZ @ 0x18021E660 (-UnRegisterForNotifications@ThemeAppModelWrapper@@AEAAXXZ.c)
+ *     ?SetLength@StringBuffer@Common@@QEAAJK@Z @ 0x1802200D4 (-SetLength@StringBuffer@Common@@QEAAJK@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x18022A7D0 (_guard_dispatch_icall_nop.c)
+ */
+
+void __fastcall SystemSettings::Personalization::ThemeHelper::OnSingletonDeinit(
+        SystemSettings::Personalization::ThemeHelper *this)
+{
+  HANDLE *v1; // rbx
+  __int64 v3; // r8
+  const char *v4; // r9
+  __int64 v5; // rcx
+  unsigned int v6; // r8d
+  wil::details_abi *v7; // rcx
+  __int64 v8; // rdx
+  struct wil::details_abi::ThreadLocalData *ThreadLocalDataCache; // rax
+  struct wil::details_abi::ThreadLocalData *v10; // rsi
+  int v11; // r14d
+  wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+28h]
+  __int64 dwindex; // [rsp+80h] [rbp+30h] BYREF
+  int v14; // [rsp+88h] [rbp+38h] BYREF
+  char v15; // [rsp+8Ch] [rbp+3Ch]
+  char v16; // [rsp+90h] [rbp+40h] BYREF
+
+  v1 = (HANDLE *)((char *)this + 728);
+  if ( !ResetEvent(*((HANDLE *)this + 91)) )
+  {
+    wil::details::in1diag3::_FailFast_GetLastError(retaddr, (void *)0x921, v3, v4);
+    JUMPOUT(0x180133CB5LL);
+  }
+  SendMessageW(*((HWND *)this + 25), 0x10u, 0LL, 0LL);
+  CoWaitForMultipleHandles(8u, 0xFFFFFFFF, 1u, v1, (LPDWORD)&dwindex);
+  v5 = *((_QWORD *)this + 23);
+  if ( v5 )
+  {
+    *((_QWORD *)this + 23) = 0LL;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
+  }
+  *((_QWORD *)this + 25) = 0LL;
+  v6 = `wil::Feature<__WilFeatureTraits_Feature_ThemesInStore>::GetImpl'::`2'::impl;
+  if ( (`wil::Feature<__WilFeatureTraits_Feature_ThemesInStore>::GetImpl'::`2'::impl & 4) == 0 )
+  {
+    dwindex = *(_QWORD *)wil::details::FeatureImpl<__WilFeatureTraits_Feature_ThemesInStore>::GetCachedFeatureEnabledState(
+                           &`wil::Feature<__WilFeatureTraits_Feature_ThemesInStore>::GetImpl'::`2'::impl,
+                           &v16);
+    v6 = dwindex;
+  }
+  v14 = 0;
+  v15 = 3;
+  wil::details::ReportUsageToService(
+    (__int64)&unk_180351368,
+    0x5273B3u,
+    (v6 >> 10) & 1,
+    (v6 >> 11) & 1,
+    (__int64)&v14,
+    1u,
+    3);
+  LOBYTE(v7) = 1;
+  ThreadLocalDataCache = wil::details_abi::GetThreadLocalDataCache(v7, v8);
+  v10 = ThreadLocalDataCache;
+  v11 = 0;
+  if ( ThreadLocalDataCache )
+  {
+    v11 = *((_DWORD *)ThreadLocalDataCache + 4);
+    v10 = ThreadLocalDataCache;
+    *((_DWORD *)ThreadLocalDataCache + 4) = **((_DWORD **)ThreadLocalDataCache + 1);
+  }
+  Common::StringBuffer::SetLength((SystemSettings::Personalization::ThemeHelper *)((char *)this + 816), 0);
+  ThemeAppModelWrapper::UnRegisterForNotifications((SystemSettings::Personalization::ThemeHelper *)((char *)this + 752));
+  if ( v10 )
+    *((_DWORD *)v10 + 4) = v11;
+  *((_BYTE *)this + 856) = 0;
+  *(_DWORD *)((char *)this + 745) = 0;
+  *((_DWORD *)this + 185) = 0;
+  *((_BYTE *)this + 744) = 0;
+}

@@ -1,0 +1,54 @@
+/*
+ * XREFs of ?CreateDriveProps@@YAJPEAUIShellItemArray@@PEAPEAVCDriveProps@@@Z @ 0x18027AEFC
+ * Callers:
+ *     ?GetState@CDrivesCleanUpCommand@@UEAAJPEAUIShellItemArray@@HPEAK@Z @ 0x18027BFB0 (-GetState@CDrivesCleanUpCommand@@UEAAJPEAUIShellItemArray@@HPEAK@Z.c)
+ *     ?Invoke@CDrivesCleanUpCommand@@UEAAJPEAUIShellItemArray@@PEAUIBindCtx@@@Z @ 0x18027C600 (-Invoke@CDrivesCleanUpCommand@@UEAAJPEAUIShellItemArray@@PEAUIBindCtx@@@Z.c)
+ * Callees:
+ *     ??1?$CComPtr@UIShellItem@@@ATL@@QEAA@XZ @ 0x1800021DC (--1-$CComPtr@UIShellItem@@@ATL@@QEAA@XZ.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18007F9D4 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     __security_check_cookie @ 0x18010DC90 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180122960 (_guard_dispatch_icall_nop.c)
+ *     ?CreateDriveProps@@YAJPEAUIShellItem@@PEAPEAVCDriveProps@@@Z @ 0x18027ACEC (-CreateDriveProps@@YAJPEAUIShellItem@@PEAPEAVCDriveProps@@@Z.c)
+ */
+
+__int64 __fastcall CreateDriveProps(struct IShellItemArray *a1, struct CDriveProps **a2)
+{
+  struct IShellItemArrayVtbl *lpVtbl; // rax
+  int DriveProps; // eax
+  unsigned int v5; // ebx
+  __int64 v6; // rdx
+  struct IShellItem *v8; // [rsp+20h] [rbp-18h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+
+  *a2 = 0LL;
+  lpVtbl = a1->lpVtbl;
+  v8 = 0LL;
+  DriveProps = ((__int64 (__fastcall *)(struct IShellItemArray *, _QWORD, struct IShellItem **))lpVtbl->GetItemAt)(
+                 a1,
+                 0LL,
+                 &v8);
+  v5 = DriveProps;
+  if ( DriveProps >= 0 )
+  {
+    DriveProps = CreateDriveProps(v8, a2);
+    v5 = DriveProps;
+    if ( DriveProps >= 0 )
+    {
+      v5 = 0;
+      goto LABEL_7;
+    }
+    v6 = 1803LL;
+  }
+  else
+  {
+    v6 = 1802LL;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    v6,
+    (__int64)"shell\\shell32\\drvx.cpp",
+    (const char *)(unsigned int)DriveProps);
+LABEL_7:
+  ATL::CComPtr<IShellItem>::~CComPtr<IShellItem>((__int64 *)&v8);
+  return v5;
+}

@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?save_value@json_writer@details@fc_tson@@UEAAJPEBDID@Z @ 0x18017FC50
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Int@?$PrettyWriter@Vjson_write_buffer@fc_tson@@U?$UTF8@D@rapidjson@@U34@Vjson_allocator@details@2@$0A@@rapidjson@@QEAA_NH@Z @ 0x18017C378 (-Int@-$PrettyWriter@Vjson_write_buffer@fc_tson@@U-$UTF8@D@rapidjson@@U34@Vjson_allocator@details.c)
+ *     ?write_id@json_writer@details@fc_tson@@AEAAXPEBDI@Z @ 0x180180660 (-write_id@json_writer@details@fc_tson@@AEAAXPEBDI@Z.c)
+ *     ?write_name@json_writer@details@fc_tson@@AEAAXPEBD@Z @ 0x180180890 (-write_name@json_writer@details@fc_tson@@AEAAXPEBD@Z.c)
+ */
+
+__int64 __fastcall fc_tson::details::json_writer::save_value(
+        fc_tson::details::json_writer *this,
+        const char *a2,
+        unsigned int a3,
+        char a4)
+{
+  unsigned int v4; // esi
+
+  v4 = a4;
+  fc_tson::details::json_writer::write_id(this, a2, a3);
+  fc_tson::details::json_writer::write_name(this, a2);
+  rapidjson::PrettyWriter<fc_tson::json_write_buffer,rapidjson::UTF8<char>,rapidjson::UTF8<char>,fc_tson::details::json_allocator,0>::Int(
+    (__int64)this + 8,
+    v4);
+  return 0LL;
+}

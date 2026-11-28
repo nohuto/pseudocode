@@ -1,0 +1,18 @@
+/*
+ * XREFs of ?SetShellItem@CShellItemThumbnailElement@@QEAAJPEAUIShellItem@@@Z @ 0x18058F884
+ * Callers:
+ *     ?InitializeElement@CAppListTileElement@@QEAAJPEAUIShellItem@@PEAUIPropertyStore@@@Z @ 0x1803F640C (-InitializeElement@CAppListTileElement@@QEAAJPEAUIShellItem@@PEAUIPropertyStore@@@Z.c)
+ *     ?SetTileIconAsync@@YAJPEAVElement@DirectUI@@PEAUIShellItem2@@PEAUIShellTaskScheduler@@@Z @ 0x1804D4918 (-SetTileIconAsync@@YAJPEAVElement@DirectUI@@PEAUIShellItem2@@PEAUIShellTaskScheduler@@@Z.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1801D8F40 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CShellItemThumbnailElement::SetShellItem(CShellItemThumbnailElement *this, struct IShellItem *a2)
+{
+  (*(void (__fastcall **)(_QWORD, GUID *, _QWORD, _QWORD))(**(_QWORD **)(*((_QWORD *)this + 26) + 16LL) + 32LL))(
+    *(_QWORD *)(*((_QWORD *)this + 26) + 16LL),
+    &GUID_NULL,
+    *((_QWORD *)this + 26),
+    0LL);
+  return CShellItemThumbnailElement::_AsyncPopulateListIcon(this, a2);
+}

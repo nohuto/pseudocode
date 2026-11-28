@@ -1,0 +1,46 @@
+/*
+ * XREFs of ?_LaunchRateAndReview@SettingsController@@AEAAXXZ @ 0x1803E2A10
+ * Callers:
+ *     ?_HandleSpecialButtons@SettingsController@@AEAAXPEAVElement@DirectUI@@@Z @ 0x1803E2744 (-_HandleSpecialButtons@SettingsController@@AEAAXPEAVElement@DirectUI@@@Z.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180034148 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     memset_0 @ 0x180120EB4 (memset_0.c)
+ *     ??$MakeAndInitialize@VCSourceViewSizePreference@@V1@W4APPLICATION_VIEW_SIZE_PREFERENCE@@PEBGPEAUHWND__@@@Details@WRL@Microsoft@@YAJV?$ComPtrRef@V?$ComPtr@VCSourceViewSizePreference@@@WRL@Microsoft@@@012@$$QEAW4APPLICATION_VIEW_SIZE_PREFERENCE@@$$QEAPEBG$$QEAPEAUHWND__@@@Z @ 0x1803E14FC (--$MakeAndInitialize@VCSourceViewSizePreference@@V1@W4APPLICATION_VIEW_SIZE_PREFERE_ea_1803E14FC.c)
+ *     ?_Close@SettingsController@@AEAAXXZ @ 0x1803E2618 (-_Close@SettingsController@@AEAAXXZ.c)
+ */
+
+void __fastcall SettingsController::_LaunchRateAndReview(SettingsController *this)
+{
+  AppInfo *ptr; // rdx
+  wchar_t *pszStringData; // rax
+  _SHELLEXECUTEINFOW sei; // [rsp+20h] [rbp-29h] BYREF
+  APPLICATION_VIEW_SIZE_PREFERENCE arg1; // [rsp+B0h] [rbp+67h] BYREF
+  Microsoft::WRL::ComPtr<CSourceViewSizePreference> spSiteForExec; // [rsp+B8h] [rbp+6Fh] BYREF
+  HWND__ *arg3; // [rsp+C0h] [rbp+77h] BYREF
+  wchar_t *arg2; // [rsp+C8h] [rbp+7Fh] BYREF
+
+  ptr = this->_spAppInfo.ptr_;
+  spSiteForExec.ptr_ = 0LL;
+  arg1 = AVSP_USE_MORE;
+  arg3 = ptr->_hWndSource;
+  arg2 = ptr->_spszAppId._pszStringData;
+  if ( (int)Microsoft::WRL::Details::MakeAndInitialize<CSourceViewSizePreference,CSourceViewSizePreference,enum APPLICATION_VIEW_SIZE_PREFERENCE,unsigned short const *,HWND__ *>(
+              (Microsoft::WRL::Details::ComPtrRef<Microsoft::WRL::ComPtr<CSourceViewSizePreference> >)&spSiteForExec,
+              &arg1,
+              (const wchar_t **)&arg2,
+              &arg3) >= 0 )
+  {
+    sei.cbSize = 112;
+    memset_0(&sei.fMask, 0, 0x6CuLL);
+    pszStringData = this->_spszPDPRatingUri._pszStringData;
+    sei.lpDirectory = 0LL;
+    sei.lpParameters = 0LL;
+    sei.lpFile = pszStringData;
+    sei.hInstApp = (HINSTANCE__ *)spSiteForExec.ptr_;
+    sei.fMask = 134218752;
+    sei.nShow = 1;
+    ShellExecuteExW(&sei);
+  }
+  SettingsController::_Close(this);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((Microsoft::WRL::ComPtr<ITaskService> *)&spSiteForExec);
+}

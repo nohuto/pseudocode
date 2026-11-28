@@ -1,0 +1,26 @@
+/*
+ * XREFs of PciProcessCompletionInPassive @ 0x140028680
+ * Callers:
+ *     <none>
+ * Callees:
+ *     PciAsyncDispatcherPassive @ 0x140083DC0 (PciAsyncDispatcherPassive.c)
+ */
+
+__int64 __fastcall PciProcessCompletionInPassive(PDEVICE_OBJECT DeviceObject, __int64 a2, _BYTE *a3)
+{
+  if ( KeGetCurrentIrql() )
+  {
+    IoQueueWorkItem(
+      *((PIO_WORKITEM *)DeviceObject->DeviceExtension + 8),
+      PciAsyncDispatcherPassive,
+      CriticalWorkQueue,
+      a3);
+    return 3221225494LL;
+  }
+  else
+  {
+    a3[24] = 0;
+    PciAsyncDispatcherPassive(DeviceObject, a3);
+    return *(unsigned int *)(a2 + 48);
+  }
+}

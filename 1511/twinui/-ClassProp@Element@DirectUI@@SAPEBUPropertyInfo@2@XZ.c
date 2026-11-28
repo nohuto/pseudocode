@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?ClassProp@Element@DirectUI@@SAPEBUPropertyInfo@2@XZ @ 0x180151380
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+// attributes: thunk
+const struct DirectUI::PropertyInfo *DirectUI::Element::ClassProp(void)
+{
+  return __imp_?ClassProp@Element@DirectUI@@SAPEBUPropertyInfo@2@XZ();
+}

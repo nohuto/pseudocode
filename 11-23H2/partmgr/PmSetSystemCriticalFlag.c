@@ -1,14 +1,14 @@
 /*
- * XREFs of PmSetSystemCriticalFlag @ 0x1C0022C2C
+ * XREFs of PmSetSystemCriticalFlag @ 0x1C00240DC
  * Callers:
- *     ?PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z @ 0x1C0008570 (-PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z.c)
+ *     ?PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z @ 0x1C00085C0 (-PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z.c)
  * Callees:
- *     PmGetDriveLayoutEx @ 0x1C0002B60 (PmGetDriveLayoutEx.c)
+ *     PmGetDriveLayoutEx @ 0x1C0002B90 (PmGetDriveLayoutEx.c)
  */
 
 __int64 __fastcall PmSetSystemCriticalFlag(__int64 a1)
 {
-  _QWORD *DeviceExtension; // rdi
+  __int64 v2; // rdi
   int DriveLayout; // r10d
   int v4; // ecx
   unsigned int *v5; // rdx
@@ -21,7 +21,7 @@ __int64 __fastcall PmSetSystemCriticalFlag(__int64 a1)
   __int64 v13; // rcx
   __int64 v14; // rcx
 
-  DeviceExtension = PmControlObject->DeviceExtension;
+  v2 = *((_QWORD *)PmControlObject + 8);
   DriveLayout = PmGetDriveLayoutEx((KSPIN_LOCK *)a1, 0LL);
   if ( DriveLayout >= 0 )
   {
@@ -30,7 +30,7 @@ __int64 __fastcall PmSetSystemCriticalFlag(__int64 a1)
     {
       if ( v4 == 1 )
       {
-        v9 = (unsigned int *)DeviceExtension[23];
+        v9 = *(unsigned int **)(v2 + 184);
         for ( i = 0; i < *v9; ++i )
         {
           v11 = 7LL * i;
@@ -47,13 +47,13 @@ __int64 __fastcall PmSetSystemCriticalFlag(__int64 a1)
               v9[v11 + 7] |= 0x40u;
             }
           }
-          v9 = (unsigned int *)DeviceExtension[23];
+          v9 = *(unsigned int **)(v2 + 184);
         }
       }
     }
     else
     {
-      v5 = (unsigned int *)DeviceExtension[23];
+      v5 = *(unsigned int **)(v2 + 184);
       for ( j = 0; j < *v5; ++j )
       {
         v7 = 7LL * j;
@@ -64,7 +64,7 @@ __int64 __fastcall PmSetSystemCriticalFlag(__int64 a1)
           *(_DWORD *)(v14 + 48) |= v5[v7 + 7];
           v5[v7 + 7] |= 0x40u;
         }
-        v5 = (unsigned int *)DeviceExtension[23];
+        v5 = *(unsigned int **)(v2 + 184);
       }
     }
   }

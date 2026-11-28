@@ -1,10 +1,10 @@
 /*
- * XREFs of PmRedirectRequest @ 0x1C000F320
+ * XREFs of PmRedirectRequest @ 0x1C000FEB0
  * Callers:
  *     ?PmWrite@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C00017A0 (-PmWrite@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
- *     PmIoctlRedirect @ 0x1C001DAB0 (PmIoctlRedirect.c)
+ *     PmIoctlRedirect @ 0x1C001EF30 (PmIoctlRedirect.c)
  * Callees:
- *     PmWakeupNotificationWorkItem @ 0x1C000353C (PmWakeupNotificationWorkItem.c)
+ *     PmWakeupNotificationWorkItem @ 0x1C000356C (PmWakeupNotificationWorkItem.c)
  */
 
 void __fastcall PmRedirectRequest(__int64 a1, _QWORD *a2)

@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?Release@CFSTransfer@@UEAAKXZ @ 0x180438D20
+ * Callers:
+ *     ?Release@CFSTransfer@@W7EAAKXZ @ 0x180180730 (-Release@CFSTransfer@@W7EAAKXZ.c)
+ *     ?Release@CFSTransfer@@WBA@EAAKXZ @ 0x180180740 (-Release@CFSTransfer@@WBA@EAAKXZ.c)
+ *     ?Release@CFSTransfer@@WBI@EAAKXZ @ 0x180180750 (-Release@CFSTransfer@@WBI@EAAKXZ.c)
+ *     ?Release@CFSTransfer@@WCA@EAAKXZ @ 0x180180760 (-Release@CFSTransfer@@WCA@EAAKXZ.c)
+ *     ?Release@CFSTransfer@@WCI@EAAKXZ @ 0x180180770 (-Release@CFSTransfer@@WCI@EAAKXZ.c)
+ *     ?Release@CFSTransfer@@WDA@EAAKXZ @ 0x180180780 (-Release@CFSTransfer@@WDA@EAAKXZ.c)
+ *     ?Release@CFSTransfer@@WDI@EAAKXZ @ 0x180180790 (-Release@CFSTransfer@@WDI@EAAKXZ.c)
+ *     ?s_CreateInstance@CFSTransfer@@SAJPEAUIShellItem@@PEAUHWND__@@PEBGAEBU_GUID@@PEAPEAX@Z @ 0x18043F784 (-s_CreateInstance@CFSTransfer@@SAJPEAUIShellItem@@PEAUHWND__@@PEBGAEBU_GUID@@PEAPEAX@Z.c)
+ * Callees:
+ *     ??_ECFSTransfer@@EEAAPEAXI@Z @ 0x180436190 (--_ECFSTransfer@@EEAAPEAXI@Z.c)
+ */
+
+__int64 __fastcall CFSTransfer::Release(CFSTransfer *this)
+{
+  bool v1; // zf
+  unsigned int v2; // ebx
+
+  v1 = (*((_DWORD *)this + 16))-- == 1;
+  v2 = *((_DWORD *)this + 16);
+  if ( v1 )
+    CFSTransfer::`vector deleting destructor'(this, 1);
+  return v2;
+}

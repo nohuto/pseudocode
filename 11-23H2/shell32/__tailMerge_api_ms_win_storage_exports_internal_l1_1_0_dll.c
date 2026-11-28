@@ -1,0 +1,102 @@
+/*
+ * XREFs of __tailMerge_api_ms_win_storage_exports_internal_l1_1_0_dll @ 0x1800F3508
+ * Callers:
+ *     __imp_load_SHGetKnownFolderIDList @ 0x1800F34FC (__imp_load_SHGetKnownFolderIDList.c)
+ *     __imp_load_SHGetSpecialFolderLocation @ 0x1800F3587 (__imp_load_SHGetSpecialFolderLocation.c)
+ *     __imp_load_CFSFolder_CreateFolder @ 0x1800F3599 (__imp_load_CFSFolder_CreateFolder.c)
+ *     __imp_load_SHGetFolderPathEx @ 0x1800F35AB (__imp_load_SHGetFolderPathEx.c)
+ *     __imp_load_CreateLocalizationDesktopIni @ 0x1800F35BD (__imp_load_CreateLocalizationDesktopIni.c)
+ *     __imp_load_GetFindDataForPath @ 0x1800F35CF (__imp_load_GetFindDataForPath.c)
+ *     __imp_load_CShellItemArrayAsCollection_CreateInstance @ 0x1800F35E1 (__imp_load_CShellItemArrayAsCollection_CreateInstance.c)
+ *     __imp_load_SHGetKnownFolderItem @ 0x1800F35F3 (__imp_load_SHGetKnownFolderItem.c)
+ *     __imp_load_GetCommandProviderForFolderType @ 0x1800F3605 (__imp_load_GetCommandProviderForFolderType.c)
+ *     __imp_load_Global_WindowsStorage_esServerMode @ 0x1800F3617 (__imp_load_Global_WindowsStorage_esServerMode.c)
+ *     __imp_load_SHFileOperationWithAdditionalFlags @ 0x1800F3629 (__imp_load_SHFileOperationWithAdditionalFlags.c)
+ *     __imp_load_EnumShellItemsFromEnumFullIdList @ 0x1800F363B (__imp_load_EnumShellItemsFromEnumFullIdList.c)
+ *     __imp_load_Global_WindowsStorage_tlsIconCache @ 0x1800F364D (__imp_load_Global_WindowsStorage_tlsIconCache.c)
+ *     __imp_load_GetThreadFlags @ 0x1800F365F (__imp_load_GetThreadFlags.c)
+ *     __imp_load_Global_WindowsStorage_Untyped_rgshil @ 0x1800F3671 (__imp_load_Global_WindowsStorage_Untyped_rgshil.c)
+ *     __imp_load_Global_WindowsStorage_iUseLinkPrefix @ 0x1800F3683 (__imp_load_Global_WindowsStorage_iUseLinkPrefix.c)
+ *     __imp_load_CFileOperationRecorder_CreateInstance @ 0x1800F3695 (__imp_load_CFileOperationRecorder_CreateInstance.c)
+ *     __imp_load_CShellItem_CreateInstance @ 0x1800F36A7 (__imp_load_CShellItem_CreateInstance.c)
+ *     __imp_load_Global_WindowsStorage_dwThreadBindCtx @ 0x1800F36B9 (__imp_load_Global_WindowsStorage_dwThreadBindCtx.c)
+ *     __imp_load_CDesktopFolder_CreateInstanceWithBindContext @ 0x1800F36CB (__imp_load_CDesktopFolder_CreateInstanceWithBindContext.c)
+ *     __imp_load_CustomStatePropertyDescription_CreateWithItemPropertyStore @ 0x1800F36DD (__imp_load_CustomStatePropertyDescription_CreateWithItemPropertyStore.c)
+ *     __imp_load_SHPrepareKnownFoldersUser @ 0x1800F36EF (__imp_load_SHPrepareKnownFoldersUser.c)
+ *     __imp_load_SHPrepareKnownFoldersCommon @ 0x1800F3701 (__imp_load_SHPrepareKnownFoldersCommon.c)
+ *     __imp_load_SHKnownFolderFromCSIDL @ 0x1800F3713 (__imp_load_SHKnownFolderFromCSIDL.c)
+ *     __imp_load_SHGetFolderPathAndSubDirA @ 0x1800F3725 (__imp_load_SHGetFolderPathAndSubDirA.c)
+ *     __imp_load_SHSetFolderPathA @ 0x1800F3737 (__imp_load_SHSetFolderPathA.c)
+ *     __imp_load_SHSetFolderPathW @ 0x1800F3749 (__imp_load_SHSetFolderPathW.c)
+ *     __imp_load_SHResolveLibrary @ 0x1800F375B (__imp_load_SHResolveLibrary.c)
+ *     __imp_load_SetThreadFlags @ 0x1800F376D (__imp_load_SetThreadFlags.c)
+ *     __imp_load_GetSelectionStateFromItemArray @ 0x1800F377F (__imp_load_GetSelectionStateFromItemArray.c)
+ *     __imp_load_GetRegDataDrivenCommand @ 0x1800F3791 (__imp_load_GetRegDataDrivenCommand.c)
+ *     __imp_load_Global_WindowsStorage_dwThreadInitializing @ 0x1800F37A3 (__imp_load_Global_WindowsStorage_dwThreadInitializing.c)
+ *     __imp_load_Global_WindowsStorage_fEndInitialized @ 0x1800F37B5 (__imp_load_Global_WindowsStorage_fEndInitialized.c)
+ *     __imp_load_Global_WindowsStorage_ccIcon @ 0x1800F37C7 (__imp_load_Global_WindowsStorage_ccIcon.c)
+ *     __imp_load_Global_WindowsStorage_fIconCacheIsValid @ 0x1800F37D9 (__imp_load_Global_WindowsStorage_fIconCacheIsValid.c)
+ *     __imp_load_Global_WindowsStorage_afNotRedirected @ 0x1800F37EB (__imp_load_Global_WindowsStorage_afNotRedirected.c)
+ *     __imp_load_Global_WindowsStorage_MaxIcons @ 0x1800F37FD (__imp_load_Global_WindowsStorage_MaxIcons.c)
+ *     __imp_load_Global_WindowsStorage_iLastSystemColorDepth @ 0x1800F380F (__imp_load_Global_WindowsStorage_iLastSystemColorDepth.c)
+ *     __imp_load_Global_WindowsStorage_csIconCache @ 0x1800F3821 (__imp_load_Global_WindowsStorage_csIconCache.c)
+ *     __imp_load_Global_WindowsStorage_lrFlags @ 0x1800F3833 (__imp_load_Global_WindowsStorage_lrFlags.c)
+ *     __imp_load_Global_WindowsStorage_iLastSysIcon @ 0x1800F3845 (__imp_load_Global_WindowsStorage_iLastSysIcon.c)
+ *     __imp_load_Global_WindowsStorage_fNeedsInitBroadcast @ 0x1800F3857 (__imp_load_Global_WindowsStorage_fNeedsInitBroadcast.c)
+ *     __imp_load_Global_WindowsStorage_fIconCacheHasBeenSuccessfullyCreated @ 0x1800F3869 (__imp_load_Global_WindowsStorage_fIconCacheHasBeenSuccessfullyCreated.c)
+ *     __imp_load_Global_WindowsStorage_Untyped_MountPoint @ 0x1800F387B (__imp_load_Global_WindowsStorage_Untyped_MountPoint.c)
+ *     __imp_load_GetFileUndoText @ 0x1800F388D (__imp_load_GetFileUndoText.c)
+ *     __imp_load_CreateItemArrayFromItemStore @ 0x1800F389F (__imp_load_CreateItemArrayFromItemStore.c)
+ *     __imp_load_CViewSettings_CreateInstance @ 0x1800F38B1 (__imp_load_CViewSettings_CreateInstance.c)
+ *     __imp_load_CreateSortColumnArray @ 0x1800F38C3 (__imp_load_CreateSortColumnArray.c)
+ *     __imp_load_CreateItemArrayFromObjectArray @ 0x1800F38D5 (__imp_load_CreateItemArrayFromObjectArray.c)
+ *     __imp_load_CCollectionFactory_CreateInstance @ 0x1800F38E7 (__imp_load_CCollectionFactory_CreateInstance.c)
+ *     __imp_load_SHGetKnownFolderIDList_Internal @ 0x1800F38F9 (__imp_load_SHGetKnownFolderIDList_Internal.c)
+ *     __imp_load_CopyDefaultLibrariesFromGroupPolicy @ 0x1800F390B (__imp_load_CopyDefaultLibrariesFromGroupPolicy.c)
+ *     __imp_load_IsNameListedUnderKey @ 0x1800F391D (__imp_load_IsNameListedUnderKey.c)
+ *     __imp_load_RegistryVerbs_GetHandlerMultiSelectModel @ 0x1800F392F (__imp_load_RegistryVerbs_GetHandlerMultiSelectModel.c)
+ *     __imp_load__PredictReasonableImpact @ 0x1800F3941 (__imp_load__PredictReasonableImpact.c)
+ *     __imp_load_SHCreateItemWithParentAndChildId @ 0x1800F3953 (__imp_load_SHCreateItemWithParentAndChildId.c)
+ *     __imp_load_HideExtension @ 0x1800F3965 (__imp_load_HideExtension.c)
+ *     __imp_load_CFSFolder_AdjustForSlowColumn @ 0x1800F3977 (__imp_load_CFSFolder_AdjustForSlowColumn.c)
+ *     __imp_load_CheckSmartScreenWithAltFile @ 0x1800F3989 (__imp_load_CheckSmartScreenWithAltFile.c)
+ *     __imp_load_CCachedShellItem_CreateInstance @ 0x1800F399B (__imp_load_CCachedShellItem_CreateInstance.c)
+ *     __imp_load_DetermineFolderDestinationParentAppID @ 0x1800F39AD (__imp_load_DetermineFolderDestinationParentAppID.c)
+ *     __imp_load__CleanRecentDocs @ 0x1800F39BF (__imp_load__CleanRecentDocs.c)
+ *     __imp_load_CRegFolder_CreateAndInit @ 0x1800F39D1 (__imp_load_CRegFolder_CreateAndInit.c)
+ *     __imp_load_DataAccessCaches_InvalidateForLibrary @ 0x1800F39E3 (__imp_load_DataAccessCaches_InvalidateForLibrary.c)
+ *     __imp_load_GetInfoForFileInUse @ 0x1800F39F5 (__imp_load_GetInfoForFileInUse.c)
+ *     __imp_load_Global_WindowsStorage_Untyped_pFileClassCacheTable @ 0x1800F3A07 (__imp_load_Global_WindowsStorage_Untyped_pFileClassCacheTable.c)
+ *     __imp_load_Global_WindowsStorage_Untyped_pFileHanderMap @ 0x1800F3A19 (__imp_load_Global_WindowsStorage_Untyped_pFileHanderMap.c)
+ *     __imp_load_Global_WindowsStorage_Untyped_FileClassSRWLock @ 0x1800F3A2B (__imp_load_Global_WindowsStorage_Untyped_FileClassSRWLock.c)
+ *     __imp_load_Global_WindowsStorage_lProcessClassCount @ 0x1800F3A3D (__imp_load_Global_WindowsStorage_lProcessClassCount.c)
+ *     __imp_load_GetRegDataDrivenCommandWithAssociation @ 0x1800F3A4F (__imp_load_GetRegDataDrivenCommandWithAssociation.c)
+ *     __imp_load_StateRepoVerbsCache_GetContextMenuVerbs @ 0x1800F3A61 (__imp_load_StateRepoVerbsCache_GetContextMenuVerbs.c)
+ *     __imp_load_CTaskAddDoc_Create @ 0x1800F3A73 (__imp_load_CTaskAddDoc_Create.c)
+ *     __imp_load_CPrivateProfileCache_Save @ 0x1800F3A85 (__imp_load_CPrivateProfileCache_Save.c)
+ *     __imp_load_CShellItemArray_CreateInstance @ 0x1800F3A97 (__imp_load_CShellItemArray_CreateInstance.c)
+ *     __imp_load_CShellItemArrayAsVirtualizedObjectArray_CreateInstance @ 0x1800F3AA9 (__imp_load_CShellItemArrayAsVirtualizedObjectArray_CreateInstance.c)
+ *     __imp_load_CShellItemArrayWithCommonParent_CreateInstance @ 0x1800F3ABB (__imp_load_CShellItemArrayWithCommonParent_CreateInstance.c)
+ *     __imp_load_SendNotificationsForLibraryItem @ 0x1800F3ACD (__imp_load_SendNotificationsForLibraryItem.c)
+ *     __imp_load_IsLibraryPolicyEnabled @ 0x1800F3ADF (__imp_load_IsLibraryPolicyEnabled.c)
+ *     __imp_load_IsLibraryCreatedByPolicy @ 0x1800F3AF1 (__imp_load_IsLibraryCreatedByPolicy.c)
+ *     __imp_load_CMruLongList_CreateInstance @ 0x1800F3B03 (__imp_load_CMruLongList_CreateInstance.c)
+ *     __imp_load_CFSFolder_IsCommonItem @ 0x1800FB960 (__imp_load_CFSFolder_IsCommonItem.c)
+ * Callees:
+ *     __delayLoadHelper2 @ 0x1800CD7D0 (__delayLoadHelper2.c)
+ */
+
+__int64 __fastcall _tailMerge_api_ms_win_storage_exports_internal_l1_1_0_dll(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4)
+{
+  __int64 v4; // rax
+  __int64 (__fastcall *Helper2)(__int64, __int64, __int64, __int64); // rax
+
+  Helper2 = (__int64 (__fastcall *)(__int64, __int64, __int64, __int64))_delayLoadHelper2(
+                                                                          (__int64)&_DELAY_IMPORT_DESCRIPTOR_api_ms_win_storage_exports_internal_l1_1_0_dll,
+                                                                          v4);
+  return Helper2(a1, a2, a3, a4);
+}

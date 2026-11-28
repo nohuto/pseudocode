@@ -1,0 +1,55 @@
+/*
+ * XREFs of FlpTryToEnqueuePmRemoveOid @ 0x1C018BCB4
+ * Callers:
+ *     FlpSetDirectTcpPattern @ 0x1C018B4EC (FlpSetDirectTcpPattern.c)
+ *     FlpSetLocalPortWakePattern @ 0x1C018BAB0 (FlpSetLocalPortWakePattern.c)
+ *     FlpSetIpAddress @ 0x1C018C8F4 (FlpSetIpAddress.c)
+ * Callees:
+ *     RtlAcquireWriteLock @ 0x1C000345C (RtlAcquireWriteLock.c)
+ *     WPP_SF_d @ 0x1C0118264 (WPP_SF_d.c)
+ */
+
+__int64 __fastcall FlpTryToEnqueuePmRemoveOid(__int64 a1, int a2, int a3, int a4)
+{
+  _DWORD *PoolWithTagPriority; // rax
+  _QWORD *v9; // rbx
+  __int64 v11; // rax
+  struct _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
+
+  PoolWithTagPriority = ExAllocatePoolWithTagPriority((POOL_TYPE)512, 0x18uLL, 0x676E6C46u, LowPoolPriority);
+  v9 = PoolWithTagPriority;
+  if ( PoolWithTagPriority )
+  {
+    PoolWithTagPriority[3] = a3;
+    PoolWithTagPriority[2] = a2;
+    PoolWithTagPriority[4] = a4;
+    RtlAcquireWriteLock(a1 + 40, &LockHandle);
+    v11 = *(_QWORD *)(a1 + 848);
+    if ( v11 )
+    {
+      *v9 = v11;
+      *(_QWORD *)(a1 + 848) = v9;
+    }
+    else
+    {
+      *(_QWORD *)(a1 + 848) = v9;
+      *v9 = 0LL;
+    }
+    KeReleaseInStackQueuedSpinLock(&LockHandle);
+    return 0LL;
+  }
+  else
+  {
+    if ( WPP_GLOBAL_Control != (TraceLoggingHProvider)&WPP_GLOBAL_Control
+      && *((_BYTE *)WPP_GLOBAL_Control + 41) >= 2u
+      && (*((_DWORD *)WPP_GLOBAL_Control + 11) & 4) != 0 )
+    {
+      WPP_SF_d(
+        *((_QWORD *)WPP_GLOBAL_Control + 3),
+        0xBu,
+        (__int64)&WPP_dc405b31da6537bf0ce0545028074e35_Traceguids,
+        *(_DWORD *)(a1 + 936));
+    }
+    return 3221225626LL;
+  }
+}

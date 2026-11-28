@@ -1,0 +1,14 @@
+/*
+ * XREFs of _SystemSettings::DataModel::CCHSPinyinIME_FileOpenPicker::Invoke_::_1_::dtor$3 @ 0x1801500BC
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CCHSPinyinIME_FileOpenPicker::Invoke_::_1_::dtor_3(
+        __int64 a1,
+        __int64 a2)
+{
+  return Microsoft::WRL::ComPtr__StartOperationAndThenAgileCallback_Windows::Foundation::IAsyncOperationCompletedHandler_Windows::Storage::StorageFile_____ptr64__Windows::Foundation::IAsyncOperation_Windows::Storage::StorageFile_____ptr64___lambda_8175ed2618ac79f79af600b47fe8fd56____::_2_::FTMEventDelegate_::_ComPtr__StartOperationAndThenAgileCallback_Windows::Foundation::IAsyncOperationCompletedHandler_Windows::Storage::StorageFile_____ptr64__Windows::Foundation::IAsyncOperation_Windows::Storage::StorageFile_____ptr64___lambda_8175ed2618ac79f79af600b47fe8fd56____::_2_::FTMEventDelegate_(a2 + 64);
+}

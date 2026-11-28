@@ -1,9 +1,9 @@
 /*
- * XREFs of ??_GSC_DEVICE@@UEAAPEAXI@Z @ 0x1C00117B0
+ * XREFs of ??_GSC_DEVICE@@UEAAPEAXI@Z @ 0x1C0012340
  * Callers:
  *     <none>
  * Callees:
- *     ??1SC_DEVICE@@UEAA@XZ @ 0x1C0009718 (--1SC_DEVICE@@UEAA@XZ.c)
+ *     ??1SC_DEVICE@@UEAA@XZ @ 0x1C0009784 (--1SC_DEVICE@@UEAA@XZ.c)
  */
 
 SC_DEVICE *__fastcall SC_DEVICE::`scalar deleting destructor'(SC_DEVICE *P, char a2)

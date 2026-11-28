@@ -1,9 +1,9 @@
 /*
- * XREFs of ?ScTrimString@@YAXPEAD@Z @ 0x1C000A084
+ * XREFs of ?ScTrimString@@YAXPEAD@Z @ 0x1C000A0F0
  * Callers:
- *     ?ScAnsiToUnicodeString@@YAJPEADPEAU_UNICODE_STRING@@@Z @ 0x1C0009F9C (-ScAnsiToUnicodeString@@YAJPEADPEAU_UNICODE_STRING@@@Z.c)
+ *     ?ScAnsiToUnicodeString@@YAJPEADPEAU_UNICODE_STRING@@@Z @ 0x1C000A008 (-ScAnsiToUnicodeString@@YAJPEADPEAU_UNICODE_STRING@@@Z.c)
  * Callees:
- *     memmove @ 0x1C000B740 (memmove.c)
+ *     memmove @ 0x1C000C2C0 (memmove.c)
  */
 
 void __fastcall ScTrimString(char *a1)

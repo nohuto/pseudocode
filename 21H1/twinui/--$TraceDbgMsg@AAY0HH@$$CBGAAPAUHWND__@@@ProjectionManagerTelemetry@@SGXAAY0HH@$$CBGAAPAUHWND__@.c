@@ -1,0 +1,29 @@
+/*
+ * XREFs of ??$TraceDbgMsg@AAY0HH@$$CBGAAPAUHWND__@@@ProjectionManagerTelemetry@@SGXAAY0HH@$$CBGAAPAUHWND__@@@Z @ 0x1033F925
+ * Callers:
+ *     ?_DoProjectionTask@CProjectionManager@@AAEJW4PROJECTION_TASK_TYPE@@PAUHWND__@@1PBG2@Z @ 0x10342559 (-_DoProjectionTask@CProjectionManager@@AAEJW4PROJECTION_TASK_TYPE@@PAUHWND__@@1PBG2@Z.c)
+ * Callees:
+ *     ?get@?$static_lazy@VProjectionManagerTelemetry@@@details@wil@@QAEPAVProjectionManagerTelemetry@@P6AXXZ@Z @ 0x100CB4CD (-get@-$static_lazy@VProjectionManagerTelemetry@@@details@wil@@QAEPAVProjectionManagerTelemetry@@.c)
+ *     ?TraceDbgMsg_@ProjectionManagerTelemetry@@QAAXPBGZZ @ 0x100CBF52 (-TraceDbgMsg_@ProjectionManagerTelemetry@@QAAXPBGZZ.c)
+ *     ?IsEnabled_@TraceLoggingProvider@wil@@IBE_NE_K@Z @ 0x100CD631 (-IsEnabled_@TraceLoggingProvider@wil@@IBE_NE_K@Z.c)
+ */
+
+void __fastcall ProjectionManagerTelemetry::TraceDbgMsg<unsigned short const (&)[119],HWND__ * &>(int a1, _DWORD *a2)
+{
+  wil::TraceLoggingProvider *v3; // eax
+  int v4; // ecx
+  ProjectionManagerTelemetry *v5; // eax
+  unsigned __int64 v6; // [esp-8h] [ebp-10h]
+
+  v3 = (wil::TraceLoggingProvider *)wil::details::static_lazy<ProjectionManagerTelemetry>::get(_lambda_754638793b23808b5178d8cbe01508a6_::_lambda_invoker_cdecl_);
+  HIDWORD(v6) = v4;
+  LODWORD(v6) = v4;
+  if ( wil::TraceLoggingProvider::IsEnabled_(v3, 0, v6) )
+  {
+    v5 = (ProjectionManagerTelemetry *)wil::details::static_lazy<ProjectionManagerTelemetry>::get(_lambda_754638793b23808b5178d8cbe01508a6_::_lambda_invoker_cdecl_);
+    ProjectionManagerTelemetry::TraceDbgMsg_(
+      v5,
+      L"CProjectionManager::_DoProjectionTask - created unghost callback trigger to delay notify the caller. target hwnd: 0x%p",
+      *a2);
+  }
+}

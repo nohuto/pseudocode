@@ -1,0 +1,105 @@
+/*
+ * XREFs of ?UncollideFileName@FileSystem@Utils@Diagnostics@Microsoft@@SA?AV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$basic_string_view@_WU?$char_traits@_W@std@@@6@K@Z @ 0x18022E2E8
+ * Callers:
+ *     ?UpdateTracePropertiesForFileBacked@ETWConsumer@Diagnostics@Microsoft@@SAXAEAULoggerEventTraceProperties@Utils@23@@Z @ 0x18022E5E0 (-UpdateTracePropertiesForFileBacked@ETWConsumer@Diagnostics@Microsoft@@SAXAEAULoggerEventTracePr.c)
+ * Callees:
+ *     ?_Tidy_deallocate@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@AEAAXXZ @ 0x18001DA40 (-_Tidy_deallocate@-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@AEAAXXZ.c)
+ *     ??4?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEAAAEAV01@$$QEAV01@@Z @ 0x18001DAC0 (--4-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@QEAAAEAV01@$$QEAV01@@Z.c)
+ *     ??$?0Vsz_wstring_view@@X@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEAA@AEBVsz_wstring_view@@AEBV?$allocator@_W@1@@Z @ 0x18004D440 (--$-0Vsz_wstring_view@@X@-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@QEAA@AE.c)
+ *     ?_FailFast_Unexpected@in1diag3@details@wil@@YAXPEAXIPEBD@Z @ 0x18005CD08 (-_FailFast_Unexpected@in1diag3@details@wil@@YAXPEAXIPEBD@Z.c)
+ *     ??0?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEAA@QEB_W@Z @ 0x18005D3C0 (--0-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@QEAA@QEB_W@Z.c)
+ *     ??HDiagnostics@Microsoft@@YA?AV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@$$QEAV23@V?$basic_string_view@_WU?$char_traits@_W@std@@@3@@Z @ 0x180063110 (--HDiagnostics@Microsoft@@YA-AV-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@$.c)
+ *     ??HDiagnostics@Microsoft@@YA?AV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$basic_string_view@_WU?$char_traits@_W@std@@@3@$$QEAV23@@Z @ 0x1800638F0 (--HDiagnostics@Microsoft@@YA-AV-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@V.c)
+ *     ??$?H_WU?$char_traits@_W@std@@V?$allocator@_W@1@@std@@YA?AV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@0@$$QEAV10@0@Z @ 0x18008642C (--$-H_WU-$char_traits@_W@std@@V-$allocator@_W@1@@std@@YA-AV-$basic_string@_WU-$char_ea_18008642C.c)
+ *     ?to_wstring@std@@YA?AV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@1@I@Z @ 0x180087BD4 (-to_wstring@std@@YA-AV-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@1@I@Z.c)
+ *     ??$_Traits_rfind_ch@U?$char_traits@_W@std@@@std@@YA_KQEB_W_K1_W@Z @ 0x1800EF820 (--$_Traits_rfind_ch@U-$char_traits@_W@std@@@std@@YA_KQEB_W_K1_W@Z.c)
+ *     __security_check_cookie @ 0x1801490F0 (__security_check_cookie.c)
+ */
+
+// Hidden C++ exception states: #wind=5
+_OWORD *__fastcall Microsoft::Diagnostics::Utils::FileSystem::UncollideFileName(
+        _OWORD *a1,
+        __m128i *a2,
+        __int64 a3,
+        const char *a4)
+{
+  __int64 v6; // rdx
+  __int64 v7; // rdx
+  __int64 v8; // rcx
+  __int64 v9; // r10
+  unsigned int v10; // r14d
+  __m128i v11; // xmm6
+  __m128i v12; // xmm7
+  const WCHAR *p_lpFileName_8; // rcx
+  unsigned __int64 *v14; // rbx
+  char **v15; // rax
+  __int64 v16; // rax
+  _QWORD *v17; // rax
+  __m128i v19; // [rsp+28h] [rbp-E0h] BYREF
+  __m128i v20; // [rsp+38h] [rbp-D0h] BYREF
+  __int128 lpFileName_8; // [rsp+48h] [rbp-C0h] BYREF
+  __int128 v22; // [rsp+58h] [rbp-B0h]
+  char *v23[4]; // [rsp+68h] [rbp-A0h] BYREF
+  char *Src[4]; // [rsp+88h] [rbp-80h] BYREF
+  char *v25[4]; // [rsp+A8h] [rbp-60h] BYREF
+  char *v26[4]; // [rsp+C8h] [rbp-40h] BYREF
+  char *v27[4]; // [rsp+E8h] [rbp-20h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+160h] [rbp+58h]
+
+  v19.m128i_i64[0] = (__int64)a1;
+  v6 = a2->m128i_i64[1];
+  if ( !v6 )
+  {
+    wil::details::in1diag3::_FailFast_Unexpected(
+      retaddr,
+      (void *)0x7FB,
+      (__int64)"onecore\\base\\telemetry\\utc\\service\\include\\common\\FileSystemUtils.h",
+      a4);
+    JUMPOUT(0x18022E4E2LL);
+  }
+  v8 = std::_Traits_rfind_ch<std::char_traits<wchar_t>>(a2->m128i_i64[0], v6, 0xFFFFFFFFFFFFFFFFuLL, 46);
+  if ( ((v8 + 1) & 0xFFFFFFFFFFFFFFFEuLL) == 0 )
+    v8 = v7;
+  v19.m128i_i64[0] = v9;
+  v19.m128i_i64[1] = v8;
+  v20.m128i_i64[0] = v9 + 2 * v8;
+  v20.m128i_i64[1] = v7 - v8;
+  std::wstring::wstring(&lpFileName_8, a2);
+  v10 = 1;
+  v11 = v19;
+  v12 = v20;
+  while ( 1 )
+  {
+    p_lpFileName_8 = (const WCHAR *)&lpFileName_8;
+    if ( *((_QWORD *)&v22 + 1) >= 8uLL )
+      p_lpFileName_8 = (const WCHAR *)lpFileName_8;
+    if ( GetFileAttributesW(p_lpFileName_8) == -1 )
+      break;
+    v19 = v12;
+    v14 = (unsigned __int64 *)std::to_wstring(v27, v10);
+    std::wstring::wstring(v23, L"-");
+    v20 = v11;
+    v15 = Microsoft::Diagnostics::operator+(v26, &v20, v23);
+    v16 = std::operator+<wchar_t>((__int64)v25, v15, v14);
+    v17 = Microsoft::Diagnostics::operator+(Src, v16, &v19);
+    std::wstring::operator=((__int64)&lpFileName_8, (__int64)v17);
+    std::wstring::_Tidy_deallocate(Src);
+    std::wstring::_Tidy_deallocate(v25);
+    std::wstring::_Tidy_deallocate(v26);
+    std::wstring::_Tidy_deallocate(v23);
+    std::wstring::_Tidy_deallocate(v27);
+    if ( ++v10 >= 0xA )
+    {
+      std::wstring::wstring(a1, a2);
+      goto LABEL_11;
+    }
+  }
+  *a1 = lpFileName_8;
+  a1[1] = v22;
+  *(_QWORD *)&v22 = 0LL;
+  *((_QWORD *)&v22 + 1) = 7LL;
+  LOWORD(lpFileName_8) = 0;
+LABEL_11:
+  std::wstring::_Tidy_deallocate((char **)&lpFileName_8);
+  return a1;
+}

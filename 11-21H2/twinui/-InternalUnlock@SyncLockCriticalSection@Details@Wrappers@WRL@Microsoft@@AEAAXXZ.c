@@ -1,0 +1,90 @@
+/*
+ * XREFs of ?InternalUnlock@SyncLockCriticalSection@Details@Wrappers@WRL@Microsoft@@AEAAXXZ @ 0x180090D0C
+ * Callers:
+ *     ?UnsubscribeFromServices@CPlaybackManager@@UEAAJPEAUIServiceProvider@@@Z @ 0x18000DE80 (-UnsubscribeFromServices@CPlaybackManager@@UEAAJPEAUIServiceProvider@@@Z.c)
+ *     ?AppClosing@MsaWindowManagerImpl@@UEAAJPEAUIImmersiveApplication@@@Z @ 0x180010C50 (-AppClosing@MsaWindowManagerImpl@@UEAAJPEAUIImmersiveApplication@@@Z.c)
+ *     ?OnIdleStateChanged@CPlaybackManager@@UEAAJH@Z @ 0x1800114B0 (-OnIdleStateChanged@CPlaybackManager@@UEAAJH@Z.c)
+ *     ?AppClosing@CPlaybackManager@@UEAAJPEAUIImmersiveApplication@@@Z @ 0x180017040 (-AppClosing@CPlaybackManager@@UEAAJPEAUIImmersiveApplication@@@Z.c)
+ *     ?ApplicationChanged@CPlaybackManager@@UEAAJPEAUIImmersiveApplication@@W4IMM_APP_CHANGED@@PEAUHWND__@@@Z @ 0x1800632D0 (-ApplicationChanged@CPlaybackManager@@UEAAJPEAUIImmersiveApplication@@W4IMM_APP_CHANGED@@PEAUHWN.c)
+ *     ?ApplicationChanged@CPlaybackManager@@UEAAJPEBG_KW4IMM_APP_CHANGED@@@Z @ 0x1800ED010 (-ApplicationChanged@CPlaybackManager@@UEAAJPEBG_KW4IMM_APP_CHANGED@@@Z.c)
+ *     ??1SyncLockCriticalSection@Details@Wrappers@WRL@Microsoft@@QEAA@XZ @ 0x180136674 (--1SyncLockCriticalSection@Details@Wrappers@WRL@Microsoft@@QEAA@XZ.c)
+ *     ?ShowMessageDialogAndWait@CMessageDialogHelper@@QEAAJW4tagCOWAIT_FLAGS@@@Z @ 0x18013E820 (-ShowMessageDialogAndWait@CMessageDialogHelper@@QEAAJW4tagCOWAIT_FLAGS@@@Z.c)
+ *     _lambda_46aea7b21916af027f147dce8e87138b_::_lambda_invoker_cdecl_ @ 0x18018FA70 (_lambda_46aea7b21916af027f147dce8e87138b_--_lambda_invoker_cdecl_.c)
+ *     ?HideComponent@ComponentUIPlugin@@UEAAJKI@Z @ 0x180191940 (-HideComponent@ComponentUIPlugin@@UEAAJKI@Z.c)
+ *     ?ShowComponent@ComponentUIPlugin@@UEAAJKI@Z @ 0x180192840 (-ShowComponent@ComponentUIPlugin@@UEAAJKI@Z.c)
+ *     ?UnregisterViewlessHost@ComponentUIPlugin@@QEAAJK@Z @ 0x180192DD8 (-UnregisterViewlessHost@ComponentUIPlugin@@QEAAJK@Z.c)
+ *     ?UnsubscribeFromServices@ComponentUIPlugin@@UEAAJPEAUIServiceProvider@@@Z @ 0x1801930D0 (-UnsubscribeFromServices@ComponentUIPlugin@@UEAAJPEAUIServiceProvider@@@Z.c)
+ *     ?_MonitorViewlessHostForCrashes@ComponentUIPlugin@@AEAAJK@Z @ 0x1801938CC (-_MonitorViewlessHostForCrashes@ComponentUIPlugin@@AEAAJK@Z.c)
+ *     ?_OnClientWindowReadyForPresentationChanged@ComponentUIPlugin@@AEAAJPEAUIClientWindowState@ViewManagerInterop@Shell@Internal@Windows@@PEAUIClientWindowReadyForPresentationChangedEventArgs@3456@@Z @ 0x180193AC0 (-_OnClientWindowReadyForPresentationChanged@ComponentUIPlugin@@AEAAJPEAUIClientWindowState@ViewM.c)
+ *     ?_OnViewEvent@ComponentUIPlugin@@AEAAJPEAUIViewWrapper@ViewManagerInterop@Shell@Internal@Windows@@PEAUIViewEventArgs@3456@@Z @ 0x180193D00 (-_OnViewEvent@ComponentUIPlugin@@AEAAJPEAUIViewWrapper@ViewManagerInterop@Shell@Internal@Windows.c)
+ *     ?_RegisterForWindowReadiness@ComponentUIPlugin@@AEAAJPEAUIViewWrapper@ViewManagerInterop@Shell@Internal@Windows@@@Z @ 0x1801947A0 (-_RegisterForWindowReadiness@ComponentUIPlugin@@AEAAJPEAUIViewWrapper@ViewManagerInterop@Shell@I.c)
+ *     _lambda_f23464dc34e1e476ac4053c35c420903_::operator() @ 0x1802C4DB8 (_lambda_f23464dc34e1e476ac4053c35c420903_--operator().c)
+ *     ?RegisterForAppClose@MsaWindowManagerImpl@@UEAAJPEAUIMsaWindowManagerAppCloseNotification@@PEAK@Z @ 0x1802C5530 (-RegisterForAppClose@MsaWindowManagerImpl@@UEAAJPEAUIMsaWindowManagerAppCloseNotification@@PEAK@.c)
+ *     ?UnregisterAppClose@MsaWindowManagerImpl@@UEAAJK@Z @ 0x1802C56D0 (-UnregisterAppClose@MsaWindowManagerImpl@@UEAAJK@Z.c)
+ *     ?Hide@CSystemToastPrompt@@UEAAJXZ @ 0x1802EDE80 (-Hide@CSystemToastPrompt@@UEAAJXZ.c)
+ *     ?ShowToastPrompt@CSystemToastPrompt@@UEAAJPEAUIXmlDocument@Dom@Xml@Data@Windows@@PEAUHSTRING__@@PEAW4SystemToastPromptResult@@@Z @ 0x1802EE810 (-ShowToastPrompt@CSystemToastPrompt@@UEAAJPEAUIXmlDocument@Dom@Xml@Data@Windows@@PEAUHSTRING__@@.c)
+ *     ?_RevokeToastFromGitWithLock@CSystemToastPrompt@@AEAAXXZ @ 0x1802EEEC4 (-_RevokeToastFromGitWithLock@CSystemToastPrompt@@AEAAXXZ.c)
+ *     ??1DevicesCharmProjectionManager@@UEAA@XZ @ 0x180385A00 (--1DevicesCharmProjectionManager@@UEAA@XZ.c)
+ *     ?ConnectUI@DevicesCharmProjectionManager@@UEAAJXZ @ 0x180386380 (-ConnectUI@DevicesCharmProjectionManager@@UEAAJXZ.c)
+ *     ?DisconnectUI@DevicesCharmProjectionManager@@UEAAJXZ @ 0x1803864D0 (-DisconnectUI@DevicesCharmProjectionManager@@UEAAJXZ.c)
+ *     ?ForgetTerminatedCurrentMiracastConnection@DevicesCharmProjectionManager@@UEAAJXZ @ 0x1803865A0 (-ForgetTerminatedCurrentMiracastConnection@DevicesCharmProjectionManager@@UEAAJXZ.c)
+ *     ?GetAvailableDisplayState@DevicesCharmProjectionManager@@UEAAJPEA_N00PEAPEAUIMiracastConnection@@@Z @ 0x1803866C0 (-GetAvailableDisplayState@DevicesCharmProjectionManager@@UEAAJPEA_N00PEAPEAUIMiracastConnection@.c)
+ *     ?GetConnectionErrorDetails@MiracastConnection@@UEAAJPEAW4MiracastConnectionError@@PEAW4MiracastConnectionState@@@Z @ 0x1803867B0 (-GetConnectionErrorDetails@MiracastConnection@@UEAAJPEAW4MiracastConnectionError@@PEAW4MiracastC.c)
+ *     ?GetCurrentConnectionState@MiracastConnection@@UEAA?AW4MiracastConnectionState@@XZ @ 0x1803868A0 (-GetCurrentConnectionState@MiracastConnection@@UEAA-AW4MiracastConnectionState@@XZ.c)
+ *     ?GetCurrentMiracastConnection@DevicesCharmProjectionManager@@UEAAJPEAPEAUIMiracastConnection@@@Z @ 0x1803868F0 (-GetCurrentMiracastConnection@DevicesCharmProjectionManager@@UEAAJPEAPEAUIMiracastConnection@@@Z.c)
+ *     ?GetDevicesCharmProjectionManagerInstance@@YAJPEAPEAUIDevicesCharmProjectionManager@@@Z @ 0x180386988 (-GetDevicesCharmProjectionManagerInstance@@YAJPEAPEAUIDevicesCharmProjectionManager@@@Z.c)
+ *     ?IsConnectionForDisplayDevice@MiracastConnection@@QEAA_NPEBG@Z @ 0x180386ED8 (-IsConnectionForDisplayDevice@MiracastConnection@@QEAA_NPEBG@Z.c)
+ *     ?IsInTerminalState@MiracastConnection@@UEAA_NXZ @ 0x180386F60 (-IsInTerminalState@MiracastConnection@@UEAA_NXZ.c)
+ *     ?IsSessionRemoteable@DevicesCharmProjectionManager@@UEAA_NXZ @ 0x180386FC0 (-IsSessionRemoteable@DevicesCharmProjectionManager@@UEAA_NXZ.c)
+ *     ?OnMiracastDeviceStateChange@DevicesCharmProjectionManager@@AEAAXU_WNF_STATE_NAME@@KPEAU_WNF_TYPE_ID@@PEBU_NETWORK_DISPLAY_STATE_CHANGE_NOTIFICATION@@@Z @ 0x180387034 (-OnMiracastDeviceStateChange@DevicesCharmProjectionManager@@AEAAXU_WNF_STATE_NAME@@KPEAU_WNF_TYP.c)
+ *     ?RegisterForConnectionEvents@MiracastConnection@@UEAAJPEAUIMiracastConnectionEventHandler@@PEAUEventRegistrationToken@@PEAW4MiracastConnectionState@@@Z @ 0x1803872A0 (-RegisterForConnectionEvents@MiracastConnection@@UEAAJPEAUIMiracastConnectionEventHandler@@PEAUE.c)
+ *     ?Shutdown@DevicesCharmProjectionManager@@UEAAXXZ @ 0x180387690 (-Shutdown@DevicesCharmProjectionManager@@UEAAXXZ.c)
+ *     ?Shutdown@MiracastConnection@@QEAAXXZ @ 0x18038774C (-Shutdown@MiracastConnection@@QEAAXXZ.c)
+ *     ?StartConnection@MiracastConnection@@QEAAX_N@Z @ 0x180387840 (-StartConnection@MiracastConnection@@QEAAX_N@Z.c)
+ *     ?StartNewMiracastConnection@DevicesCharmProjectionManager@@UEAAJPEBG_NPEAPEAUIMiracastConnection@@@Z @ 0x1803879A0 (-StartNewMiracastConnection@DevicesCharmProjectionManager@@UEAAJPEBG_NPEAPEAUIMiracastConnection.c)
+ *     ?Startup@DevicesCharmProjectionManager@@UEAAJXZ @ 0x180387B50 (-Startup@DevicesCharmProjectionManager@@UEAAJXZ.c)
+ *     ?TryAttachConnection@MiracastConnection@@QEAA_NW4MIRACAST_DISPLAY_DEVICE_STATE@@W4MIRACAST_DEVICE_STATUS@@@Z @ 0x180387EF4 (-TryAttachConnection@MiracastConnection@@QEAA_NW4MIRACAST_DISPLAY_DEVICE_STATE@@W4MIRACAST_DEVIC.c)
+ *     ?TryUpdateState@MiracastConnection@@QEAA_NW4MIRACAST_DISPLAY_DEVICE_STATE@@W4MIRACAST_DEVICE_STATUS@@@Z @ 0x1803884C8 (-TryUpdateState@MiracastConnection@@QEAA_NW4MIRACAST_DISPLAY_DEVICE_STATE@@W4MIRACAST_DEVICE_STA.c)
+ *     ?ConnectUI@ProjectCharmSession@@UEAAJPEAUHWND__@@@Z @ 0x180389630 (-ConnectUI@ProjectCharmSession@@UEAAJPEAUHWND__@@@Z.c)
+ *     ?DisconnectUI@ProjectCharmSession@@UEAAJPEAUHWND__@@@Z @ 0x180389970 (-DisconnectUI@ProjectCharmSession@@UEAAJPEAUHWND__@@@Z.c)
+ *     ?GetAvailableMiracastDevices@ProjectCharmSession@@UEAAJPEAV?$CCoSimpleArray@V?$ComPtr@UDeviceDisplayItem@@@WRL@Microsoft@@$0PPPPPPPO@V?$CSimpleArrayStandardCompareHelper@V?$ComPtr@UDeviceDisplayItem@@@WRL@Microsoft@@@@@@@Z @ 0x180389B50 (-GetAvailableMiracastDevices@ProjectCharmSession@@UEAAJPEAV-$CCoSimpleArray@V-$ComPtr@UDeviceDis.c)
+ *     ?IsInitialMiracastDeviceEnumerationComplete@ProjectCharmSession@@UEAA_NXZ @ 0x180389C70 (-IsInitialMiracastDeviceEnumerationComplete@ProjectCharmSession@@UEAA_NXZ.c)
+ *     ?OnAvailableMiracastDeviceAdded@ProjectCharmSession@@UEAAXPEAUDeviceDisplayItem@@@Z @ 0x180389CC0 (-OnAvailableMiracastDeviceAdded@ProjectCharmSession@@UEAAXPEAUDeviceDisplayItem@@@Z.c)
+ *     ?OnAvailableMiracastDeviceInitialEnumerationComplete@ProjectCharmSession@@UEAAXXZ @ 0x180389D60 (-OnAvailableMiracastDeviceInitialEnumerationComplete@ProjectCharmSession@@UEAAXXZ.c)
+ *     ?OnAvailableMiracastDeviceRemoved@ProjectCharmSession@@UEAAXPEBG@Z @ 0x180389E40 (-OnAvailableMiracastDeviceRemoved@ProjectCharmSession@@UEAAXPEBG@Z.c)
+ *     ?OnAvailableMiracastDeviceUpdated@ProjectCharmSession@@UEAAXPEAUDeviceDisplayItem@@@Z @ 0x180389EE0 (-OnAvailableMiracastDeviceUpdated@ProjectCharmSession@@UEAAXPEAUDeviceDisplayItem@@@Z.c)
+ *     ?OnCurrentMiracastConnectionChanged@ProjectCharmSession@@UEAAXXZ @ 0x180389F60 (-OnCurrentMiracastConnectionChanged@ProjectCharmSession@@UEAAXXZ.c)
+ *     ?OnDeviceUninstallAttemptDone@ProjectCharmSession@@UEAAXJ@Z @ 0x18038A040 (-OnDeviceUninstallAttemptDone@ProjectCharmSession@@UEAAXJ@Z.c)
+ *     ?OnMiracastConnectionStateChanged@MiracastConnectionEventHwndForwarder@@UEAAJXZ @ 0x18038A130 (-OnMiracastConnectionStateChanged@MiracastConnectionEventHwndForwarder@@UEAAJXZ.c)
+ *     ?Shutdown@MiracastConnectionEventHwndForwarder@@UEAAXXZ @ 0x18038A730 (-Shutdown@MiracastConnectionEventHwndForwarder@@UEAAXXZ.c)
+ *     ?HandlePairedMiracastDeviceAdded@AvailableMiracastDeviceEnumerator@@AEAAXPEAUDeviceDisplayItem@@@Z @ 0x18038B3D0 (-HandlePairedMiracastDeviceAdded@AvailableMiracastDeviceEnumerator@@AEAAXPEAUDeviceDisplayItem@@.c)
+ *     ?HandlePairedMiracastDeviceChallengeComplete@AvailableMiracastDeviceEnumerator@@AEAAXPEBGW4MiracastDeviceChallengeState@@@Z @ 0x18038B648 (-HandlePairedMiracastDeviceChallengeComplete@AvailableMiracastDeviceEnumerator@@AEAAXPEBGW4Mirac.c)
+ *     ?HandlePairedMiracastDeviceRemoved@AvailableMiracastDeviceEnumerator@@AEAAXPEBG@Z @ 0x18038B7C8 (-HandlePairedMiracastDeviceRemoved@AvailableMiracastDeviceEnumerator@@AEAAXPEBG@Z.c)
+ *     ?HandlePairedMiracastDeviceUpdated@AvailableMiracastDeviceEnumerator@@AEAAXPEAUDeviceDisplayItem@@@Z @ 0x18038B96C (-HandlePairedMiracastDeviceUpdated@AvailableMiracastDeviceEnumerator@@AEAAXPEAUDeviceDisplayItem.c)
+ *     ?HandlePairedMiracastDevicesEnumerationComplete@AvailableMiracastDeviceEnumerator@@AEAAXXZ @ 0x18038BBA8 (-HandlePairedMiracastDevicesEnumerationComplete@AvailableMiracastDeviceEnumerator@@AEAAXXZ.c)
+ *     ?CompleteOperationAndNotify@DeviceUninstaller@@AEAAXJ@Z @ 0x18038C7EC (-CompleteOperationAndNotify@DeviceUninstaller@@AEAAXJ@Z.c)
+ *     ?Shutdown@DeviceUninstaller@@UEAAXXZ @ 0x18038C9F0 (-Shutdown@DeviceUninstaller@@UEAAXXZ.c)
+ *     ?StartUninstall@DeviceUninstaller@@UEAAJXZ @ 0x18038CAA0 (-StartUninstall@DeviceUninstaller@@UEAAJXZ.c)
+ *     ?UninstallDevQueryCallback@DeviceUninstaller@@AEAAXPEBU_DEV_QUERY_RESULT_ACTION_DATA@@@Z @ 0x18038CDD8 (-UninstallDevQueryCallback@DeviceUninstaller@@AEAAXPEBU_DEV_QUERY_RESULT_ACTION_DATA@@@Z.c)
+ *     ?GetChallengeState@MiracastDeviceChallenge@@UEAA?AW4MiracastDeviceChallengeState@@XZ @ 0x18038D060 (-GetChallengeState@MiracastDeviceChallenge@@UEAA-AW4MiracastDeviceChallengeState@@XZ.c)
+ *     ?OnDafChallengeComplete@MiracastDeviceChallenge@@AEAAXJ@Z @ 0x18038D0A8 (-OnDafChallengeComplete@MiracastDeviceChallenge@@AEAAXJ@Z.c)
+ *     ?StartChallenge@MiracastDeviceChallenge@@UEAAJXZ @ 0x18038D300 (-StartChallenge@MiracastDeviceChallenge@@UEAAJXZ.c)
+ *     _lambda_4af098f92d5666742543a53418d89411_::operator() @ 0x1803D1CB0 (_lambda_4af098f92d5666742543a53418d89411_--operator().c)
+ *     ?CancelMessageDialog@CMessageDialogHelper@@QEAAJXZ @ 0x1803D2774 (-CancelMessageDialog@CMessageDialogHelper@@QEAAJXZ.c)
+ *     ?_ShowDialog@CStorageLibraryUI@@AEAAJPEAUHWND__@@PEAUIShellItem@@1PEA_N@Z @ 0x1803D803C (-_ShowDialog@CStorageLibraryUI@@AEAAJPEAUHWND__@@PEAUIShellItem@@1PEA_N@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Microsoft::WRL::Wrappers::Details::SyncLockCriticalSection::InternalUnlock(
+        _RTL_CRITICAL_SECTION **this)
+{
+  _RTL_CRITICAL_SECTION *v2; // rcx
+
+  v2 = *this;
+  if ( v2 )
+  {
+    LeaveCriticalSection(v2);
+    *this = 0LL;
+  }
+}

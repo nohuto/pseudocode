@@ -1,0 +1,21 @@
+[EXCEPTION] WPP_RECORDER_SF_d @ 0x140003C34: Hex-Rays returned no pseudocode for 0x140003C34
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x140003C34'), <traceback object at 0x0000021EEA6AE440>)
+
+[EXCEPTION] WPP_RECORDER_SF_q @ 0x14000528C: Hex-Rays returned no pseudocode for 0x14000528C
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x14000528C'), <traceback object at 0x0000021EEA6AE440>)
+
+[EXCEPTION] PciFpbPdopProgramBusNumber @ 0x140010D68: Hex-Rays returned no pseudocode for 0x140010D68
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x140010D68'), <traceback object at 0x0000021EEA082AC0>)
+
+[EXCEPTION] WPP_RECORDER_SF_i @ 0x1400134A4: Hex-Rays returned no pseudocode for 0x1400134A4
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x1400134A4'), <traceback object at 0x0000021EEA6C93C0>)
+
+[EXCEPTION] WPP_RECORDER_SF_ @ 0x1400145DC: Hex-Rays returned no pseudocode for 0x1400145DC
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x1400145DC'), <traceback object at 0x0000021EEA68BAC0>)
+
+[EXCEPTION] WPP_RECORDER_SF_L @ 0x140014A84: Hex-Rays returned no pseudocode for 0x140014A84
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x140014A84'), <traceback object at 0x0000021EE8FFBA40>)
+
+[EXCEPTION] WPP_RECORDER_SF_I @ 0x140018FD8: Hex-Rays returned no pseudocode for 0x140018FD8
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x140018FD8'), <traceback object at 0x0000021EEA6CA540>)
+

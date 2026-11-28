@@ -1,0 +1,189 @@
+/*
+ * XREFs of SHDisplayNameFromScopeAndSubQueries @ 0x180500DF8
+ * Callers:
+ *     ?OnInvoke@CTryHarderItemCustom@@UEAAJPEAUIUnknown@@@Z @ 0x1802636A0 (-OnInvoke@CTryHarderItemCustom@@UEAAJPEAUIUnknown@@@Z.c)
+ *     GetSearchFolderName @ 0x1805007D4 (GetSearchFolderName.c)
+ * Callees:
+ *     ?DestroyCallback@?$CDPA@GV?$CTContainer_PolicyUnOwned@G@@@@QEAAXP6AHPEAGPEAX@Z1@Z @ 0x18003E8AC (-DestroyCallback@-$CDPA@GV-$CTContainer_PolicyUnOwned@G@@@@QEAAXP6AHPEAGPEAX@Z1@Z.c)
+ *     ?Create@?$CDPA_Base@UIExplorerCommand@@V?$CTContainer_PolicyRelease@UIExplorerCommand@@@@@@QEAAHH@Z @ 0x18006A8B8 (-Create@-$CDPA_Base@UIExplorerCommand@@V-$CTContainer_PolicyRelease@UIExplorerCommand@@@@@@QEAAH.c)
+ *     DPA_GetPtr @ 0x1800C5480 (DPA_GetPtr.c)
+ *     ??$_AllocArray@GVCTLocalAllocPolicy@@@@YAJPEAXK_KPEAPEAG@Z @ 0x1800C8AA4 (--$_AllocArray@GVCTLocalAllocPolicy@@@@YAJPEAXK_KPEAPEAG@Z.c)
+ *     ?SetProgressForApp@CStateChangeRegistryPackageChangeListener@@MEAAXPEBGI@Z @ 0x1800DD4C0 (-SetProgressForApp@CStateChangeRegistryPackageChangeListener@@MEAAXPEBGI@Z.c)
+ *     DPA_Destroy @ 0x1800E0B90 (DPA_Destroy.c)
+ *     ?IsProcessShutdownInProgress@@YA_NXZ @ 0x1800F0C10 (-IsProcessShutdownInProgress@@YA_NXZ.c)
+ *     DPA_DestroyCallback @ 0x180111460 (DPA_DestroyCallback.c)
+ *     ?AppendPtr@?$CDPA_Base@GV?$CTContainer_PolicyUnOwned@G@@@@QEAAJPEAGPEAH@Z @ 0x180258CEC (-AppendPtr@-$CDPA_Base@GV-$CTContainer_PolicyUnOwned@G@@@@QEAAJPEAGPEAH@Z.c)
+ *     ?_AppendNext@@YAJPEBG0PEAG_KHKPEAPEAGPEA_K@Z @ 0x1804FF920 (-_AppendNext@@YAJPEBG0PEAG_KHKPEAPEAGPEA_K@Z.c)
+ *     ?_GetScopeItemName@@YAJPEAUIScopeItem@@W4_SIGDN@@U_tagpropertykey@@PEAPEAG@Z @ 0x1804FFA44 (-_GetScopeItemName@@YAJPEAUIScopeItem@@W4_SIGDN@@U_tagpropertykey@@PEAPEAG@Z.c)
+ */
+
+__int64 __fastcall SHDisplayNameFromScopeAndSubQueries(
+        __int64 a1,
+        __int64 a2,
+        int a3,
+        unsigned int a4,
+        int a5,
+        LPWSTR *ppwsz)
+{
+  __int64 v8; // rcx
+  int appended; // esi
+  WCHAR *v10; // r13
+  unsigned int v11; // r14d
+  unsigned int v12; // r14d
+  enum _SIGDN v13; // edx
+  HDPA v14; // rbx
+  int v15; // edi
+  int v16; // r15d
+  unsigned __int64 v17; // r14
+  int v18; // eax
+  const WCHAR *Ptr; // rax
+  const unsigned __int16 *v20; // rdx
+  int v21; // eax
+  HRESULT v22; // eax
+  struct _DPA *v23; // rbx
+  unsigned int v25; // [rsp+30h] [rbp-51h]
+  HDPA hdpa; // [rsp+48h] [rbp-39h] BYREF
+  struct IScopeItem *v27; // [rsp+50h] [rbp-31h] BYREF
+  LPVOID pv; // [rsp+58h] [rbp-29h] BYREF
+  unsigned __int16 *v29; // [rsp+60h] [rbp-21h] BYREF
+  unsigned __int16 *v30; // [rsp+68h] [rbp-19h] BYREF
+  LPCWSTR psz; // [rsp+70h] [rbp-11h] BYREF
+  struct _tagpropertykey v32; // [rsp+78h] [rbp-9h] BYREF
+  int v33; // [rsp+E8h] [rbp+67h] BYREF
+  unsigned int v34; // [rsp+F0h] [rbp+6Fh] BYREF
+
+  v34 = a4;
+  v33 = a3;
+  hdpa = 0LL;
+  if ( CDPA_Base<IExplorerCommand,CTContainer_PolicyRelease<IExplorerCommand>>::Create(&hdpa, 5) )
+  {
+    appended = _AllocArray<unsigned short,CTLocalAllocPolicy>(v8, 64, 0x104uLL, &psz);
+    if ( appended >= 0 )
+    {
+      v10 = (WCHAR *)psz;
+      a5 = 0;
+      v30 = (unsigned __int16 *)psz;
+      psz = (LPCWSTR)260;
+      if ( a2
+        && (v11 = 0,
+            appended = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)a2 + 56LL))(a2, &v34),
+            v34) )
+      {
+        while ( appended >= 0 )
+        {
+          appended = (*(__int64 (__fastcall **)(__int64, _QWORD, struct IScopeItem **))(*(_QWORD *)a2 + 64LL))(
+                       a2,
+                       v11,
+                       &v27);
+          if ( appended >= 0 )
+          {
+            appended = (*(__int64 (__fastcall **)(struct IScopeItem *, _QWORD, LPVOID *))(*(_QWORD *)v27 + 40LL))(
+                         v27,
+                         0LL,
+                         &pv);
+            if ( appended >= 0 )
+            {
+              appended = CDPA_Base<unsigned short,CTContainer_PolicyUnOwned<unsigned short>>::AppendPtr(&hdpa, pv, 0LL);
+              if ( appended < 0 )
+                CoTaskMemFree(pv);
+            }
+            (*(void (__fastcall **)(struct IScopeItem *))(*(_QWORD *)v27 + 16LL))(v27);
+          }
+          if ( ++v11 >= v34 )
+            goto LABEL_13;
+        }
+      }
+      else
+      {
+LABEL_13:
+        if ( appended >= 0 )
+        {
+          if ( a1 )
+          {
+            appended = (*(__int64 (__fastcall **)(__int64, _QWORD, GUID *, LPVOID *))(*(_QWORD *)a1 + 64LL))(
+                         a1,
+                         0LL,
+                         &GUID_5632b1a4_e38a_400a_928a_d4cd63230295,
+                         &pv);
+            if ( appended >= 0 )
+            {
+              v12 = 0;
+              for ( appended = (*(__int64 (__fastcall **)(LPVOID, unsigned int *))(*(_QWORD *)pv + 24LL))(pv, &v34);
+                    appended >= 0;
+                    ++v12 )
+              {
+                if ( v12 >= v34 )
+                  break;
+                appended = (*(__int64 (__fastcall **)(LPVOID, _QWORD, GUID *, struct IScopeItem **))(*(_QWORD *)pv + 32LL))(
+                             pv,
+                             v12,
+                             &GUID_dd400ff4_a119_405f_970e_a9a5e7e828c0,
+                             &v27);
+                if ( appended >= 0 )
+                {
+                  appended = (*(__int64 (__fastcall **)(struct IScopeItem *, int *))(*(_QWORD *)v27 + 32LL))(v27, &v33);
+                  if ( appended >= 0 && v33 == 1 )
+                  {
+                    memset(&v32, 0, sizeof(v32));
+                    appended = _GetScopeItemName(v27, v13, &v32, &v29);
+                    if ( appended >= 0 )
+                    {
+                      appended = CDPA_Base<unsigned short,CTContainer_PolicyUnOwned<unsigned short>>::AppendPtr(
+                                   &hdpa,
+                                   v29,
+                                   0LL);
+                      if ( appended < 0 )
+                        CoTaskMemFree(v29);
+                    }
+                  }
+                  (*(void (__fastcall **)(struct IScopeItem *))(*(_QWORD *)v27 + 16LL))(v27);
+                }
+              }
+              (*(void (__fastcall **)(LPVOID))(*(_QWORD *)pv + 16LL))(pv);
+            }
+          }
+        }
+      }
+      v14 = hdpa;
+      v15 = 0;
+      v16 = a5;
+      v17 = 260LL;
+      while ( 1 )
+      {
+        v18 = v14 ? *(_DWORD *)v14 : 0;
+        if ( v15 >= v18 )
+          break;
+        Ptr = (const WCHAR *)g_pfn_DPA_GetPtr(v14, v15);
+        v21 = _AppendNext(Ptr, v20, v30, v17, v16, v25, &v30, (unsigned __int64 *)&psz);
+        v17 = (unsigned __int64)psz;
+        appended = v21;
+        if ( v21 >= 0 )
+          v16 = 1;
+        ++v15;
+      }
+      if ( appended == -2147024774 )
+        appended = 1;
+      if ( appended >= 0 )
+      {
+        v22 = SHStrDupW(v10, ppwsz);
+        if ( v22 < 0 )
+          appended = v22;
+      }
+      LocalFree(v10);
+    }
+    CDPA<unsigned short,CTContainer_PolicyUnOwned<unsigned short>>::DestroyCallback(
+      &hdpa,
+      (int (__stdcall *)(void *, void *))DPA_ILFreeCB<_ITEMIDLIST_ABSOLUTE>);
+  }
+  else
+  {
+    appended = -2147024882;
+  }
+  v23 = hdpa;
+  if ( hdpa && !IsProcessShutdownInProgress() )
+  {
+    g_pfn_DPA_DestroyCallback(v23, (PFNDAENUMCALLBACK)CQueueItem::AppliesTo, 0LL);
+    DPA_Destroy(0LL);
+  }
+  return (unsigned int)appended;
+}

@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?OnStateChange@CExplorerBrowser@@UEAAJPEAUIShellView@@K@Z @ 0x1800DAA70
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie @ 0x180103AE0 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180112960 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CExplorerBrowser::OnStateChange(IUnknown **this, struct IShellView *a2, unsigned int a3)
+{
+  unsigned int v5; // ebx
+  void *ppvOut; // [rsp+20h] [rbp-28h] BYREF
+
+  v5 = 0;
+  if ( IUnknown_QueryService(this[10], &IID_ICommDlgBrowser, &GUID_000214f1_0000_0000_c000_000000000046, &ppvOut) >= 0 )
+  {
+    v5 = (*(__int64 (__fastcall **)(void *, struct IShellView *, _QWORD))(*(_QWORD *)ppvOut + 32LL))(ppvOut, a2, a3);
+    (*(void (__fastcall **)(void *))(*(_QWORD *)ppvOut + 16LL))(ppvOut);
+  }
+  return v5;
+}

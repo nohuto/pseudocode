@@ -1,0 +1,19 @@
+/*
+ * XREFs of sub_18050CD20 @ 0x18050CD20
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall sub_18050CD20(_DWORD *a1, _DWORD *a2)
+{
+  __int64 result; // rax
+
+  if ( a1[2] || a2[2] )
+    return a2[2] != 0 ? -1 : 1;
+  result = (unsigned int)(a1[4] - a2[4]);
+  if ( !(_DWORD)result )
+    return (unsigned int)(a1[3] - a2[3]);
+  return result;
+}

@@ -1,26 +1,26 @@
 /*
- * XREFs of ?PmOpenDeviceParameter@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAX@Z @ 0x1C0022170
+ * XREFs of ?PmOpenDeviceParameter@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAX@Z @ 0x1C0023620
  * Callers:
- *     PmSetDeviceParameter @ 0x1C001EDF8 (PmSetDeviceParameter.c)
- *     ?PmGetRegistryId@@YAJPEAU_DEVICE_EXTENSION@@PEAU_GUID@@@Z @ 0x1C0021DEC (-PmGetRegistryId@@YAJPEAU_DEVICE_EXTENSION@@PEAU_GUID@@@Z.c)
- *     PmSetDeviceParameterBinary @ 0x1C00220DC (PmSetDeviceParameterBinary.c)
- *     PmGetDeviceParameter @ 0x1C0022274 (PmGetDeviceParameter.c)
- *     PmGetDeviceParameterBinary @ 0x1C0026A1C (PmGetDeviceParameterBinary.c)
+ *     PmSetDeviceParameter @ 0x1C0020278 (PmSetDeviceParameter.c)
+ *     ?PmGetRegistryId@@YAJPEAU_DEVICE_EXTENSION@@PEAU_GUID@@@Z @ 0x1C002329C (-PmGetRegistryId@@YAJPEAU_DEVICE_EXTENSION@@PEAU_GUID@@@Z.c)
+ *     PmSetDeviceParameterBinary @ 0x1C002358C (PmSetDeviceParameterBinary.c)
+ *     PmGetDeviceParameter @ 0x1C0023724 (PmGetDeviceParameter.c)
+ *     PmGetDeviceParameterBinary @ 0x1C0027F54 (PmGetDeviceParameterBinary.c)
  * Callees:
  *     <none>
  */
 
 __int64 __fastcall PmOpenDeviceParameter(struct _DEVICE_EXTENSION *a1, void **a2)
 {
-  struct _DEVICE_OBJECT *v2; // rcx
+  _DEVICE_OBJECT *v2; // rcx
   NTSTATUS v4; // ebx
-  void *v5; // rcx
-  struct _OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+40h] [rbp-30h] BYREF
-  void *KeyHandle; // [rsp+80h] [rbp+10h] BYREF
-  void *DeviceRegKey; // [rsp+88h] [rbp+18h] BYREF
+  HANDLE v5; // rcx
+  _OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+40h] [rbp-30h] BYREF
+  HANDLE KeyHandle; // [rsp+80h] [rbp+10h] BYREF
+  HANDLE DeviceRegKey; // [rsp+88h] [rbp+18h] BYREF
 
   *a2 = 0LL;
-  v2 = (struct _DEVICE_OBJECT *)*((_QWORD *)a1 + 3);
+  v2 = (_DEVICE_OBJECT *)*((_QWORD *)a1 + 3);
   DeviceRegKey = 0LL;
   KeyHandle = 0LL;
   memset(&ObjectAttributes, 0, sizeof(ObjectAttributes));

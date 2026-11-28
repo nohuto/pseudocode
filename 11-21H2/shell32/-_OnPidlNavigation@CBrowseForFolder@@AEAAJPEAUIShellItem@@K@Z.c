@@ -1,0 +1,92 @@
+/*
+ * XREFs of ?_OnPidlNavigation@CBrowseForFolder@@AEAAJPEAUIShellItem@@K@Z @ 0x1802F3074
+ * Callers:
+ *     ?_OnSetSelectPathW@CBrowseForFolder@@AEAAJPEBG@Z @ 0x1802F3598 (-_OnSetSelectPathW@CBrowseForFolder@@AEAAJPEBG@Z.c)
+ *     ?_OnSetSelectPidl@CBrowseForFolder@@AEAAJPEBU_ITEMIDLIST_ABSOLUTE@@@Z @ 0x1802F3628 (-_OnSetSelectPidl@CBrowseForFolder@@AEAAJPEBU_ITEMIDLIST_ABSOLUTE@@@Z.c)
+ *     ?_OnTreeSelectChange@CBrowseForFolder@@AEAAJK@Z @ 0x1802F387C (-_OnTreeSelectChange@CBrowseForFolder@@AEAAJK@Z.c)
+ *     ?_ProcessEditChangeOnOK@CBrowseForFolder@@AEAAJH@Z @ 0x1802F396C (-_ProcessEditChangeOnOK@CBrowseForFolder@@AEAAJH@Z.c)
+ * Callees:
+ *     SHGetIDListFromObject @ 0x18008C5A0 (SHGetIDListFromObject.c)
+ *     __security_check_cookie @ 0x180109700 (__security_check_cookie.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x180134750 (_guard_xfg_dispatch_icall_nop.c)
+ *     ?BFSFCallback@@YAHPEAUBFSF@@I_J@Z @ 0x1802EF658 (-BFSFCallback@@YAHPEAUBFSF@@I_J@Z.c)
+ *     ?_DoesFilterAllow@CBrowseForFolder@@AEAAHPEBU_ITEMIDLIST_ABSOLUTE@@H@Z @ 0x1802F1D88 (-_DoesFilterAllow@CBrowseForFolder@@AEAAHPEBU_ITEMIDLIST_ABSOLUTE@@H@Z.c)
+ *     CanDoNewFolderInFolderIDList @ 0x18059DEFC (CanDoNewFolderInFolderIDList.c)
+ */
+
+__int64 __fastcall CBrowseForFolder::_OnPidlNavigation(CBrowseForFolder *this, IUnknown *punk, char a3)
+{
+  HRESULT v6; // esi
+  __int64 v7; // rcx
+  const WCHAR *v8; // rbx
+  HWND DlgItem; // rax
+  WCHAR *v10; // rcx
+  __int64 v11; // rcx
+  int v12; // ebx
+  HWND v13; // rax
+  BOOL v14; // ebx
+  HWND v15; // rax
+  LPITEMIDLIST ppidl; // [rsp+30h] [rbp-20h] BYREF
+  LPCWSTR lpString; // [rsp+38h] [rbp-18h] BYREF
+
+  v6 = SHGetIDListFromObject(punk, &ppidl);
+  if ( v6 >= 0 )
+  {
+    if ( (unsigned int)CBrowseForFolder::_DoesFilterAllow(this, ppidl, a3 & 4) )
+    {
+      IUnknown_Set((IUnknown **)this + 6, punk);
+      if ( (a3 & 2) != 0 )
+      {
+        v7 = *((_QWORD *)this + 4);
+        if ( v7 )
+          (*(void (__fastcall **)(__int64, IUnknown *, __int64, __int64))(*(_QWORD *)v7 + 88LL))(v7, punk, 1LL, 1LL);
+      }
+      v6 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, LPCWSTR *))(**((_QWORD **)this + 6) + 40LL))(
+             *((_QWORD *)this + 6),
+             0LL,
+             &lpString);
+      if ( v6 >= 0 )
+      {
+        v8 = lpString;
+        DlgItem = GetDlgItem(*((HWND *)this + 9), 14148);
+        SetWindowTextW(DlgItem, v8);
+        v10 = (WCHAR *)lpString;
+        *((_DWORD *)this + 14) = 0;
+        CoTaskMemFree(v10);
+      }
+      v11 = *((_QWORD *)this + 5);
+      if ( v11 )
+        (*(void (__fastcall **)(__int64, LPITEMIDLIST))(*(_QWORD *)v11 + 32LL))(v11, ppidl);
+      if ( (a3 & 1) != 0 )
+      {
+        v12 = CanDoNewFolderInFolderIDList(ppidl);
+        v13 = GetDlgItem(*((HWND *)this + 9), 14150);
+        EnableWindow(v13, v12);
+        v14 = v6 >= 0 && ((a3 & 4) != 0 || (unsigned int)CBrowseForFolder::_DoesFilterAllow(this, ppidl, 1));
+        v15 = GetDlgItem(*((HWND *)this + 9), 1);
+        EnableWindow(v15, v14);
+        if ( v6 >= 0 )
+          BFSFCallback(*((struct BFSF **)this + 10), 2LL, (__int64)ppidl);
+      }
+    }
+    else if ( (a3 & 8) != 0 )
+    {
+      v6 = ((__int64 (__fastcall *)(IUnknown *, __int64, LPCWSTR *))punk->lpVtbl[1].Release)(
+             punk,
+             2147794944LL,
+             &lpString);
+      if ( v6 >= 0 )
+      {
+        ShellMessageBoxW(g_hinst, *((HWND *)this + 9), (LPCWSTR)0x193F, (LPCWSTR)0x193E, 0x10u, lpString);
+        v6 = -2147023673;
+        CoTaskMemFree((LPVOID)lpString);
+      }
+    }
+    else
+    {
+      v6 = -2147024773;
+    }
+    CoTaskMemFree(ppidl);
+  }
+  return (unsigned int)v6;
+}

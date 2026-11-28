@@ -1,0 +1,41 @@
+/*
+ * XREFs of ?RemoveAll@?$CSimpleArray@VCComBSTR@ATL@@V?$CSimpleArrayEqualHelper@VCComBSTR@ATL@@@2@@ATL@@QEAAXXZ @ 0x1801E9EAC
+ * Callers:
+ *     ??1COperator@@QEAA@XZ @ 0x1801E6EDC (--1COperator@@QEAA@XZ.c)
+ *     ?_GetHardwareIDs@COperator@@AEAAJW4ACCOUNT_PROVIDER_TYPE@1@PEBG111@Z @ 0x1801E83F8 (-_GetHardwareIDs@COperator@@AEAAJW4ACCOUNT_PROVIDER_TYPE@1@PEBG111@Z.c)
+ *     ??1?$CSimpleArray@VCComBSTR@ATL@@V?$CSimpleArrayEqualHelper@VCComBSTR@ATL@@@2@@ATL@@QEAA@XZ @ 0x1801EA1F4 (--1-$CSimpleArray@VCComBSTR@ATL@@V-$CSimpleArrayEqualHelper@VCComBSTR@ATL@@@2@@ATL@@QEAA@XZ.c)
+ *     ??1MbaeHardwareIdGeneratorBase@@UEAA@XZ @ 0x1801ED094 (--1MbaeHardwareIdGeneratorBase@@UEAA@XZ.c)
+ *     ?GenerateInternal@SimpleMbaeHardwareIdGenerator@@UEAAJPEAG0@Z @ 0x1801ED3BC (-GenerateInternal@SimpleMbaeHardwareIdGenerator@@UEAAJPEAG0@Z.c)
+ *     ?GenerateInternal@DecadeDecompositionMbaeHardwareIdGenerator@@UEAAJPEAG0@Z @ 0x1801ED568 (-GenerateInternal@DecadeDecompositionMbaeHardwareIdGenerator@@UEAAJPEAG0@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall ATL::CSimpleArray<ATL::CComBSTR,ATL::CSimpleArrayEqualHelper<ATL::CComBSTR>>::RemoveAll(__int64 a1)
+{
+  void *v2; // rcx
+  int v3; // esi
+  __int64 v4; // rdi
+
+  v2 = *(void **)a1;
+  if ( v2 )
+  {
+    v3 = 0;
+    if ( *(int *)(a1 + 8) > 0 )
+    {
+      v4 = 0LL;
+      do
+      {
+        SysFreeString(*(BSTR *)(v4 + *(_QWORD *)a1));
+        ++v3;
+        v4 += 8LL;
+      }
+      while ( v3 < *(_DWORD *)(a1 + 8) );
+      v2 = *(void **)a1;
+    }
+    free(v2);
+    *(_QWORD *)a1 = 0LL;
+  }
+  *(_DWORD *)(a1 + 8) = 0;
+  *(_DWORD *)(a1 + 12) = 0;
+}

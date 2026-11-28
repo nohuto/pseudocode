@@ -1,0 +1,12 @@
+/*
+ * XREFs of __imp_load_?OnHosted@Element@DirectUI@@MEAAXPEAV12@@Z @ 0x1801AA820
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall load__OnHosted_Element_DirectUI__MEAAXPEAV12__Z(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+{
+  return _tailMerge_DUI70_dll(a1, a2, a3, a4);
+}

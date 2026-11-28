@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?_Invoke@CDefViewSink@@AEAAJI_K_J@Z @ 0x1800C5010
+ * Callers:
+ *     ?OnItemsAdded@CDefViewSink@@UEAAJIIIW4tagCHANGE_INDEX_TYPE@@@Z @ 0x18001E570 (-OnItemsAdded@CDefViewSink@@UEAAJIIIW4tagCHANGE_INDEX_TYPE@@@Z.c)
+ *     ?OnGetCountDone@CDefViewSink@@UEAAJIW4tagCOUNT_TYPE@@J@Z @ 0x1800C4FF0 (-OnGetCountDone@CDefViewSink@@UEAAJIW4tagCOUNT_TYPE@@J@Z.c)
+ *     ?OnUniqueLeafCountChanged@CDefViewSink@@UEAAJXZ @ 0x1801C8840 (-OnUniqueLeafCountChanged@CDefViewSink@@UEAAJXZ.c)
+ * Callees:
+ *     McTemplateU0qpxxxq @ 0x1801DB1B4 (McTemplateU0qpxxxq.c)
+ */
+
+__int64 __fastcall CDefViewSink::_Invoke(CDefViewSink *this, UINT a2, WPARAM a3, LPARAM a4)
+{
+  __int64 v4; // rbx
+  char v5; // di
+  char v6; // si
+  BOOL v8; // r14d
+  char LastError; // al
+  int v11; // edx
+  int v12; // ecx
+
+  v4 = *((_QWORD *)this + 3);
+  v5 = a4;
+  v6 = a3;
+  if ( v4 )
+  {
+    v8 = PostMessageW(*((HWND *)this + 3), a2, a3, a4);
+    if ( a2 == 1200 && (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
+    {
+      LastError = GetLastError();
+      McTemplateU0qpxxxq(v12, v11, v8, v4, 176, v6, v5, LastError);
+    }
+  }
+  return 0LL;
+}

@@ -1,0 +1,34 @@
+/*
+ * XREFs of Windows::Internal::ComTaskPool::CTaskWrapper__lambda_2eb1a44dd607e45e44b9daa357571e6e___::CTaskWrapper__lambda_2eb1a44dd607e45e44b9daa357571e6e_____lambda_2eb1a44dd607e45e44b9daa357571e6e___ @ 0x1801B04AC
+ * Callers:
+ *     Windows::Internal::ComTaskPool::QueueTask__lambda_2eb1a44dd607e45e44b9daa357571e6e___ @ 0x1801B1E7C (Windows--Internal--ComTaskPool--QueueTask__lambda_2eb1a44dd607e45e44b9daa357571e6e___.c)
+ * Callees:
+ *     ??0?$RuntimeClass@U?$RuntimeClassFlags@$01@WRL@Microsoft@@UIComPoolTask@Internal@Windows@@@WRL@Microsoft@@QEAA@XZ @ 0x18002FB40 (--0-$RuntimeClass@U-$RuntimeClassFlags@$01@WRL@Microsoft@@UIComPoolTask@Internal@Windows@@@WRL@M.c)
+ */
+
+__int64 __fastcall Windows::Internal::ComTaskPool::CTaskWrapper__lambda_2eb1a44dd607e45e44b9daa357571e6e___::CTaskWrapper__lambda_2eb1a44dd607e45e44b9daa357571e6e_____lambda_2eb1a44dd607e45e44b9daa357571e6e___(
+        __int64 a1,
+        __int64 a2)
+{
+  __int64 v4; // rax
+
+  Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>(a1);
+  *(_QWORD *)(a1 + 16) = 0LL;
+  if ( a1 + 16 != a2 )
+  {
+    *(_QWORD *)(a1 + 16) = *(_QWORD *)a2;
+    *(_QWORD *)a2 = 0LL;
+  }
+  *(_QWORD *)(a1 + 32) = *(_QWORD *)(a2 + 16);
+  *(_QWORD *)(a1 + 40) = *(_QWORD *)(a2 + 24);
+  v4 = *(_QWORD *)(a2 + 8);
+  *(_QWORD *)(a2 + 8) = 0LL;
+  *(_QWORD *)(a2 + 24) = 0LL;
+  *(_QWORD *)(a2 + 16) = 0LL;
+  *(_QWORD *)(a1 + 24) = v4;
+  *(_BYTE *)(a1 + 48) = 0;
+  *(_BYTE *)(a2 + 32) = 1;
+  *(_QWORD *)(a1 + 56) = *(_QWORD *)(a2 + 40);
+  *(_QWORD *)a1 = &off_18045EE70;
+  return a1;
+}

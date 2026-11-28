@@ -1,0 +1,85 @@
+/*
+ * XREFs of ?FillFileTypesArray@@YAJPEAU?$IVectorView@PEAUHSTRING__@@@Collections@Foundation@Windows@@PEAV?$CDPACoTaskMem@G@@@Z @ 0x1803442AC
+ * Callers:
+ *     ?_GetConditionForFileTypes@CPickerController@@AEAAJW4PICKER_TYPE@@PEAPEAUICondition@@@Z @ 0x1803398C4 (-_GetConditionForFileTypes@CPickerController@@AEAAJW4PICKER_TYPE@@PEAPEAUICondition@@@Z.c)
+ *     ?v_GetAppExtensionListCondition@CFilePickerController@@EEAAJW4EXTENSIONLIST_PINNED_OPTION@@PEAPEAUICondition@@@Z @ 0x180352F90 (-v_GetAppExtensionListCondition@CFilePickerController@@EEAAJW4EXTENSIONLIST_PINNED_OPTION@@PEAPE.c)
+ * Callees:
+ *     DPA_Create @ 0x18008C600 (DPA_Create.c)
+ *     __security_check_cookie @ 0x1800B0020 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1800CC530 (_guard_dispatch_icall_nop.c)
+ *     ??8Internal@Windows@@YA_NAEBVString@01@0@Z @ 0x18017DDC0 (--8Internal@Windows@@YA_NAEBVString@01@0@Z.c)
+ *     ??$?0$01@StringReference@Internal@Windows@@QEAA@AEAY01$$CBG@Z @ 0x1803338F4 (--$-0$01@StringReference@Internal@Windows@@QEAA@AEAY01$$CBG@Z.c)
+ *     ?Destroy@?$CDPA_Base@GVCTContainer_PolicyCoTaskMem@@@@QEAAHXZ @ 0x180334D78 (-Destroy@-$CDPA_Base@GVCTContainer_PolicyCoTaskMem@@@@QEAAHXZ.c)
+ *     ?_AddFileTypeToArray@@YAJPEBGPEAV?$CDPACoTaskMem@G@@@Z @ 0x1803519A0 (-_AddFileTypeToArray@@YAJPEBGPEAV-$CDPACoTaskMem@G@@@Z.c)
+ *     DPA_DeleteAllPtrs @ 0x180425990 (DPA_DeleteAllPtrs.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall FillFileTypesArray(__int64 a1, struct _DPA **a2)
+{
+  unsigned int v4; // ecx
+  int v5; // ebx
+  HDPA v6; // rax
+  unsigned int v7; // edi
+  const unsigned __int16 *v8; // rdx
+  HSTRING *v9; // rax
+  PCWSTR StringRawBuffer; // rax
+  unsigned int v12; // [rsp+20h] [rbp-40h] BYREF
+  HSTRING string[2]; // [rsp+28h] [rbp-38h] BYREF
+  HSTRING v14; // [rsp+38h] [rbp-28h] BYREF
+
+  string[1] = (HSTRING)-2LL;
+  CDPA_Base<unsigned short,CTContainer_PolicyCoTaskMem>::Destroy(a2);
+  v4 = 0;
+  v12 = 0;
+  if ( a1 )
+  {
+    v5 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)a1 + 56LL))(a1, &v12);
+    v4 = v12;
+  }
+  else
+  {
+    v5 = 0;
+  }
+  if ( v5 >= 0 && v4 )
+  {
+    v6 = g_pfn_DPA_Create(v4 + 1);
+    *a2 = v6;
+    if ( v6 )
+    {
+      v5 = _AddFileTypeToArray(L"*", a2);
+      v7 = 0;
+      if ( v12 )
+      {
+        while ( v5 >= 0 )
+        {
+          string[0] = 0LL;
+          v5 = (*(__int64 (__fastcall **)(__int64, _QWORD, HSTRING *))(*(_QWORD *)a1 + 48LL))(a1, v7, string);
+          if ( v5 >= 0 )
+          {
+            v9 = Windows::Internal::StringReference::StringReference(&v14, (const unsigned __int16 (*)[2])v8);
+            if ( Windows::Internal::operator==(string, v9) )
+            {
+              if ( *a2 )
+                g_pfn_DPA_DeleteAllPtrs(*a2);
+              if ( string[0] )
+                WindowsDeleteString(string[0]);
+              return (unsigned int)v5;
+            }
+            StringRawBuffer = WindowsGetStringRawBuffer(string[0], 0LL);
+            v5 = _AddFileTypeToArray(StringRawBuffer, a2);
+          }
+          if ( string[0] )
+            WindowsDeleteString(string[0]);
+          if ( ++v7 >= v12 )
+            return (unsigned int)v5;
+        }
+      }
+    }
+    else
+    {
+      return (unsigned int)-2147024882;
+    }
+  }
+  return (unsigned int)v5;
+}

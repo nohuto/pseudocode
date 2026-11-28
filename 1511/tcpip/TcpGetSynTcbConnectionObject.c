@@ -1,0 +1,68 @@
+/*
+ * XREFs of TcpGetSynTcbConnectionObject @ 0x1C01150A8
+ * Callers:
+ *     TcpGetConnectionObject @ 0x1C006FA90 (TcpGetConnectionObject.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall TcpGetSynTcbConnectionObject(__int64 a1, int a2, __int64 a3)
+{
+  __int64 v5; // rcx
+  __int64 v6; // rbx
+  unsigned int ProcessId; // eax
+  __int64 v8; // rcx
+  __int64 v9; // rax
+  __int64 result; // rax
+
+  if ( a2 >= 3 )
+  {
+    if ( a2 <= 4 )
+    {
+      if ( *(_DWORD *)(a3 + 40) >= 0x20u )
+      {
+        v6 = *(_QWORD *)(a3 + 32);
+        *(_DWORD *)(a3 + 40) = 32;
+        *(_BYTE *)v6 = (*(_BYTE *)(a1 + 130) & 0x10) != 0;
+        *(_BYTE *)(v6 + 1) = (*(_BYTE *)(a1 + 130) & 0x20) != 0;
+        *(_BYTE *)(v6 + 2) = *(_BYTE *)(a1 + 130) >> 7;
+        *(_DWORD *)(v6 + 4) = *(unsigned __int8 *)(a1 + 159);
+        *(_DWORD *)(v6 + 8) = *(unsigned __int8 *)(a1 + 158);
+        ProcessId = (unsigned int)PsGetProcessId(*(PEPROCESS *)(*(_QWORD *)(a1 + 88) + 48LL));
+        *(_QWORD *)(v6 + 24) = 0LL;
+        *(_QWORD *)(v6 + 16) = 0LL;
+        *(_DWORD *)(v6 + 12) = ProcessId;
+      }
+      if ( *(_DWORD *)(a3 + 24) >= 0x10u )
+      {
+        v8 = *(_QWORD *)(a3 + 16);
+        *(_DWORD *)(a3 + 24) = 16;
+        *(_DWORD *)v8 = 4;
+        v9 = *(_QWORD *)(a1 + 88);
+        if ( v9 )
+          *(_BYTE *)(v8 + 4) = (*(_BYTE *)(v9 + 248) & 0x40) != 0;
+        else
+          *(_BYTE *)(v8 + 4) = 1;
+        *(_DWORD *)(v8 + 8) = 0;
+        *(_DWORD *)(v8 + 12) = (int)(*(_DWORD *)(a1 + 164) << 8) >> 8;
+      }
+      return 0LL;
+    }
+    if ( a2 == 6 )
+    {
+      if ( *(_DWORD *)(a3 + 40) >= 0xCu )
+      {
+        v5 = *(_QWORD *)(a3 + 32);
+        *(_DWORD *)(a3 + 40) = 12;
+        *(_BYTE *)v5 = 0;
+        *(_DWORD *)(v5 + 4) = *(unsigned __int16 *)(a1 + 156);
+      }
+      return 0LL;
+    }
+  }
+  *(_DWORD *)(a3 + 24) = 0;
+  result = 3221225659LL;
+  *(_DWORD *)(a3 + 40) = 0;
+  *(_DWORD *)(a3 + 8) = 0;
+  return result;
+}

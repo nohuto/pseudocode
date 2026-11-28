@@ -1,0 +1,13 @@
+/*
+ * XREFs of _dynamic_atexit_destructor_for__gs_lifetimeManager__ @ 0x1802CA350
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+// attributes: thunk
+void __fastcall dynamic_atexit_destructor_for__gs_lifetimeManager__(Microsoft::Diagnostics::LifetimeManager *a1)
+{
+  Microsoft::Diagnostics::LifetimeManager::~LifetimeManager(a1);
+}

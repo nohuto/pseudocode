@@ -1,0 +1,69 @@
+/*
+ * XREFs of BasepCopyGetChunkInfo @ 0x180078D00
+ * Callers:
+ *     BaseCopyStream @ 0x180049A18 (BaseCopyStream.c)
+ * Callees:
+ *     __security_check_cookie @ 0x1800899E0 (__security_check_cookie.c)
+ */
+
+__int64 __fastcall BasepCopyGetChunkInfo(_DWORD *a1, _DWORD *a2)
+{
+  __int64 result; // rax
+  int v5; // eax
+  int v6; // eax
+  ULONG ResultLength; // [rsp+30h] [rbp-30h] BYREF
+  HANDLE KeyHandle; // [rsp+38h] [rbp-28h] BYREF
+  _BYTE KeyValueInformation[4]; // [rsp+40h] [rbp-20h] BYREF
+  int v10; // [rsp+44h] [rbp-1Ch]
+  int v11; // [rsp+48h] [rbp-18h]
+  int v12; // [rsp+4Ch] [rbp-14h]
+
+  if ( dword_18026D2CC )
+  {
+    *a1 = dword_18026DD8C;
+    result = (unsigned int)dword_18026DD88;
+    *a2 = dword_18026DD88;
+  }
+  else
+  {
+    *a1 = 0;
+    *a2 = 0;
+    if ( NtOpenKey(&KeyHandle, 1u, (POBJECT_ATTRIBUTES)&stru_180107400) >= 0 )
+    {
+      if ( NtQueryValueKey(
+             KeyHandle,
+             (PUNICODE_STRING)&stru_1801073F0,
+             KeyValuePartialInformation,
+             KeyValueInformation,
+             0x14u,
+             &ResultLength) >= 0
+        && v10 == 4 )
+      {
+        v5 = dword_18026DD8C;
+        if ( v11 == 4 )
+          v5 = v12;
+        dword_18026DD8C = v5;
+      }
+      if ( NtQueryValueKey(
+             KeyHandle,
+             (PUNICODE_STRING)&stru_1801073E0,
+             KeyValuePartialInformation,
+             KeyValueInformation,
+             0x14u,
+             &ResultLength) >= 0
+        && v10 == 4 )
+      {
+        v6 = dword_18026DD88;
+        if ( v11 == 4 )
+          v6 = v12;
+        dword_18026DD88 = v6;
+      }
+      NtClose(KeyHandle);
+    }
+    *a1 = dword_18026DD8C;
+    result = (unsigned int)dword_18026DD88;
+    *a2 = dword_18026DD88;
+    dword_18026D2CC = 1;
+  }
+  return result;
+}

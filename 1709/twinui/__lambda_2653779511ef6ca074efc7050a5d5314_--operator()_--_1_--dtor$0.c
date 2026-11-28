@@ -1,0 +1,14 @@
+/*
+ * XREFs of __lambda_2653779511ef6ca074efc7050a5d5314_::operator()_::_1_::dtor$0 @ 0x1801126F9
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall _lambda_2653779511ef6ca074efc7050a5d5314_::operator()_::_1_::dtor_0(
+        __int64 a1,
+        wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (__cdecl*)(void *),&CoTaskMemFree> > *a2)
+{
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,0,std::nullptr_t>>>(a2 + 20);
+}

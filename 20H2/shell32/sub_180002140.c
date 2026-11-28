@@ -1,0 +1,12 @@
+/*
+ * XREFs of sub_180002140 @ 0x180002140
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+int sub_180002140()
+{
+  return atexit(sub_18013EE80);
+}

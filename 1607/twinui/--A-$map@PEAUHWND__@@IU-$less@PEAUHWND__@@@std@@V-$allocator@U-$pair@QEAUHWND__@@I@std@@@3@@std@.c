@@ -1,0 +1,50 @@
+/*
+ * XREFs of ??A?$map@PEAUHWND__@@IU?$less@PEAUHWND__@@@std@@V?$allocator@U?$pair@QEAUHWND__@@I@std@@@3@@std@@QEAAAEAIAEBQEAUHWND__@@@Z @ 0x1803C2F28
+ * Callers:
+ *     ?AddMenuSection@AppCustomizedMenuMap@@QEAAJPEAUHWND__@@0PEAU?$IEventHandler@PEAUIInspectable@@@Foundation@Windows@@PEAUEventRegistrationToken@@PEAI@Z @ 0x1803C48E8 (-AddMenuSection@AppCustomizedMenuMap@@QEAAJPEAUHWND__@@0PEAU-$IEventHandler@PEAUIInspectable@@@F.c)
+ *     ?_CreateAndSetGlobalToolSection@AppCustomizedMenuMap@@AEAAJPEAUHWND__@@AEBV?$vector@UInputDialMenuItem@@V?$allocator@UInputDialMenuItem@@@std@@@std@@@Z @ 0x1803CCF64 (-_CreateAndSetGlobalToolSection@AppCustomizedMenuMap@@AEAAJPEAUHWND__@@AEBV-$vector@UInputDialMe.c)
+ * Callees:
+ *     ??$_Buynode@U?$pair@PEAUHWND__@@I@std@@@?$_Tree_buy@U?$pair@QEAUHWND__@@I@std@@V?$allocator@U?$pair@QEAUHWND__@@I@std@@@2@@std@@QEAAPEAU?$_Tree_node@U?$pair@QEAUHWND__@@I@std@@PEAX@1@$$QEAU?$pair@PEAUHWND__@@I@1@@Z @ 0x1803B7560 (--$_Buynode@U-$pair@PEAUHWND__@@I@std@@@-$_Tree_buy@U-$pair@QEAUHWND__@@I@std@@V-$allocator@U-$p.c)
+ *     ??$_Insert_hint@AEAU?$pair@QEAUHWND__@@I@std@@PEAU?$_Tree_node@U?$pair@QEAUHWND__@@I@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@PEAUHWND__@@IU?$less@PEAUHWND__@@@std@@V?$allocator@U?$pair@QEAUHWND__@@I@std@@@3@$0A@@std@@@std@@IEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@QEAUHWND__@@I@std@@@std@@@std@@@1@V?$_Tree_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@QEAUHWND__@@I@std@@@std@@@std@@@1@AEAU?$pair@QEAUHWND__@@I@1@PEAU?$_Tree_node@U?$pair@QEAUHWND__@@I@std@@PEAX@1@@Z @ 0x1803B8770 (--$_Insert_hint@AEAU-$pair@QEAUHWND__@@I@std@@PEAU-$_Tree_node@U-$pair@QEAUHWND__@@I@std@@PEAX@2.c)
+ */
+
+_QWORD *__fastcall std::map<HWND__ *,unsigned int>::operator[](__int64 *a1, __int64 *a2)
+{
+  _QWORD *v3; // rbx
+  __int64 *v4; // rax
+  _QWORD *v5; // rax
+  __int64 v7; // [rsp+30h] [rbp-18h] BYREF
+  int v8; // [rsp+38h] [rbp-10h]
+  _QWORD *v9; // [rsp+50h] [rbp+8h] BYREF
+
+  v3 = (_QWORD *)*a1;
+  v4 = *(__int64 **)(*a1 + 8);
+  while ( !*((_BYTE *)v4 + 25) )
+  {
+    if ( v4[4] >= (unsigned __int64)*a2 )
+    {
+      v3 = v4;
+      v4 = (__int64 *)*v4;
+    }
+    else
+    {
+      v4 = (__int64 *)v4[2];
+    }
+  }
+  if ( v3 == (_QWORD *)*a1 || (unsigned __int64)*a2 < v3[4] )
+  {
+    v7 = *a2;
+    v8 = 0;
+    v5 = (_QWORD *)std::_Tree_buy<std::pair<HWND__ * const,unsigned int>>::_Buynode<std::pair<HWND__ *,unsigned int>>(
+                     (__int64)a1,
+                     (__int64)&v7);
+    std::_Tree<std::_Tmap_traits<HWND__ *,unsigned int,std::less<HWND__ *>,std::allocator<std::pair<HWND__ * const,unsigned int>>,0>>::_Insert_hint<std::pair<HWND__ * const,unsigned int> &,std::_Tree_node<std::pair<HWND__ * const,unsigned int>,void *> *>(
+      a1,
+      &v9,
+      v3,
+      v5 + 4,
+      v5);
+    v3 = v9;
+  }
+  return v3 + 5;
+}

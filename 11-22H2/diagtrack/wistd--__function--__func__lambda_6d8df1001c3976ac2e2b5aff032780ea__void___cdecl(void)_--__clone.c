@@ -1,0 +1,19 @@
+/*
+ * XREFs of wistd::__function::__func__lambda_6d8df1001c3976ac2e2b5aff032780ea__void___cdecl(void)_::__clone @ 0x1801B7990
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall wistd::__function::__func__lambda_6d8df1001c3976ac2e2b5aff032780ea__void___cdecl_void__::__clone(
+        __int64 a1,
+        _QWORD *a2)
+{
+  __int64 result; // rax
+
+  *a2 = off_1803774B8;
+  result = *(_QWORD *)(a1 + 8);
+  a2[1] = result;
+  return result;
+}

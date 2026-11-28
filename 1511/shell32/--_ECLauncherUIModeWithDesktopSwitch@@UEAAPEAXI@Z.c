@@ -1,0 +1,21 @@
+/*
+ * XREFs of ??_ECLauncherUIModeWithDesktopSwitch@@UEAAPEAXI@Z @ 0x1800807C0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIStartMenuAppItems2@@@WRL@Microsoft@@IEAAKXZ @ 0x1800093C0 (-InternalRelease@-$ComPtr@UIStartMenuAppItems2@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ??3CZeroInitNew@@SAXPEAX@Z @ 0x1800A8E24 (--3CZeroInitNew@@SAXPEAX@Z.c)
+ *     ??1CWRLObjectWithGITSite@@IEAA@XZ @ 0x180126A9C (--1CWRLObjectWithGITSite@@IEAA@XZ.c)
+ */
+
+CLauncherUIModeWithDesktopSwitch *__fastcall CLauncherUIModeWithDesktopSwitch::`vector deleting destructor'(
+        CLauncherUIModeWithDesktopSwitch *this,
+        char a2)
+{
+  *((_DWORD *)this + 29) = -1073741823;
+  Microsoft::WRL::ComPtr<IStartMenuAppItems2>::InternalRelease((__int64 *)this + 13);
+  CWRLObjectWithGITSite::~CWRLObjectWithGITSite(this);
+  if ( (a2 & 1) != 0 )
+    CZeroInitNew::operator delete(this);
+  return this;
+}

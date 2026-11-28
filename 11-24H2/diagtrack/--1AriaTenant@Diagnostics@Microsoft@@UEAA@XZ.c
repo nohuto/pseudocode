@@ -1,0 +1,15 @@
+/*
+ * XREFs of ??1AriaTenant@Diagnostics@Microsoft@@UEAA@XZ @ 0x1802E7258
+ * Callers:
+ *     ??_EAriaTenant@Diagnostics@Microsoft@@UEAAPEAXI@Z @ 0x1802E7290 (--_EAriaTenant@Diagnostics@Microsoft@@UEAAPEAXI@Z.c)
+ * Callees:
+ *     ??1?$_Tree@V?$_Tset_traits@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@U?$less@X@2@V?$allocator@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@2@$0A@@std@@@std@@QEAA@XZ @ 0x1800C3644 (--1-$_Tree@V-$_Tset_traits@V-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@U-$l.c)
+ *     ??1HeartBeat@Diagnostics@Microsoft@@QEAA@XZ @ 0x1802F583C (--1HeartBeat@Diagnostics@Microsoft@@QEAA@XZ.c)
+ */
+
+void __fastcall Microsoft::Diagnostics::AriaTenant::~AriaTenant(void **this)
+{
+  std::_Tree<std::_Tset_traits<std::wstring,std::less<void>,std::allocator<std::wstring>,0>>::~_Tree<std::_Tset_traits<std::wstring,std::less<void>,std::allocator<std::wstring>,0>>(this + 64);
+  Microsoft::Diagnostics::HeartBeat::~HeartBeat((Microsoft::Diagnostics::HeartBeat *)(this + 10));
+  Microsoft::Diagnostics::Tenant::~Tenant((Microsoft::Diagnostics::Tenant *)this);
+}

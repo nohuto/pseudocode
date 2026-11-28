@@ -1,0 +1,50 @@
+/*
+ * XREFs of IdpQosCreateOrRefFlow @ 0x1C0230CBC
+ * Callers:
+ *     IdpCreateQosFlowsForPolicyV4 @ 0x1C0231CC4 (IdpCreateQosFlowsForPolicyV4.c)
+ *     IdpCreateQosFlowsForPolicyV6 @ 0x1C0231D44 (IdpCreateQosFlowsForPolicyV6.c)
+ *     IdpProcessOutboundUdpPacket @ 0x1C0232990 (IdpProcessOutboundUdpPacket.c)
+ * Callees:
+ *     WfpReportError @ 0x1C000659C (WfpReportError.c)
+ *     WfpReleaseFastWriteLock @ 0x1C0079240 (WfpReleaseFastWriteLock.c)
+ *     WfpAcquireFastWriteLock @ 0x1C00792A0 (WfpAcquireFastWriteLock.c)
+ *     __security_check_cookie @ 0x1C0094880 (__security_check_cookie.c)
+ *     IdpIsQosDisabled @ 0x1C0230A44 (IdpIsQosDisabled.c)
+ *     IdpQosCreateFlow @ 0x1C0230A98 (IdpQosCreateFlow.c)
+ *     IdpQosLookupFlow @ 0x1C0231200 (IdpQosLookupFlow.c)
+ */
+
+__int64 __fastcall IdpQosCreateOrRefFlow(char *Buf1, __int64 a2)
+{
+  __int64 Flow; // rbx
+  __int64 v5; // r8
+  __int64 v6; // rdx
+  struct _LOCK_STATE_EX v8; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v9; // [rsp+28h] [rbp-20h]
+  __int64 v10; // [rsp+30h] [rbp-18h]
+
+  Flow = 0LL;
+  if ( !IdpIsQosDisabled((__int64)Buf1) )
+  {
+    WfpAcquireFastWriteLock((PNDIS_RW_LOCK_EX *)&gIdpQosFlowTableLock, &v8);
+    v5 = IdpQosLookupFlow(Buf1);
+    if ( v5 )
+    {
+      v9 = 0LL;
+      v10 = 0LL;
+      v6 = -*(_QWORD *)(Buf1 + 12);
+      if ( !*(_QWORD *)(Buf1 + 12) )
+        v6 = -*(_QWORD *)(Buf1 + 20);
+      if ( !v6 )
+        _InterlockedIncrement((volatile signed __int32 *)(v5 + 204));
+    }
+    else
+    {
+      Flow = IdpQosCreateFlow((__int64)Buf1, a2);
+    }
+    WfpReleaseFastWriteLock((PNDIS_RW_LOCK_EX *)&gIdpQosFlowTableLock, &v8);
+    if ( Flow )
+      WfpReportError(Flow, (int)"IdpQosCreateOrRefFlow");
+  }
+  return Flow;
+}

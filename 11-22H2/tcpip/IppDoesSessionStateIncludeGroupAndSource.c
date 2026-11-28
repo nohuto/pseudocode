@@ -1,0 +1,37 @@
+/*
+ * XREFs of IppDoesSessionStateIncludeGroupAndSource @ 0x1C0198F2C
+ * Callers:
+ *     IpNlpFilterDatagramBySessionInformation @ 0x1C009D580 (IpNlpFilterDatagramBySessionInformation.c)
+ *     TcpInspectListenerReceive @ 0x1C00A4A20 (TcpInspectListenerReceive.c)
+ * Callees:
+ *     RtlAcquireReadLockAtDpcLevel @ 0x1C00476D8 (RtlAcquireReadLockAtDpcLevel.c)
+ *     IppFindSessionMulticastSource @ 0x1C0199038 (IppFindSessionMulticastSource.c)
+ */
+
+char __fastcall IppDoesSessionStateIncludeGroupAndSource(__int64 a1, __int64 a2, __int64 a3)
+{
+  _QWORD *v3; // rsi
+  unsigned int v7; // r15d
+  _QWORD *i; // rbx
+  char v10; // cl
+
+  v3 = (_QWORD *)(a1 + 88);
+  v7 = *(unsigned __int16 *)(*(_QWORD *)(*(_QWORD *)(**(_QWORD **)(a2 + 8) + 40LL) + 16LL) + 6LL);
+  if ( (_QWORD *)*v3 == v3 )
+    return 0;
+  RtlAcquireReadLockAtDpcLevel((volatile signed __int32 *)(a1 + 112));
+  for ( i = (_QWORD *)*v3; ; i = (_QWORD *)*i )
+  {
+    if ( i == v3 )
+    {
+      v10 = 0;
+      goto LABEL_8;
+    }
+    if ( a2 == i[7] )
+      break;
+  }
+  v10 = (*((_DWORD *)i + 6) == 1) ^ (IppFindSessionMulticastSource(i + 4, a3, v7) != 0);
+LABEL_8:
+  _InterlockedDecrement((volatile signed __int32 *)(a1 + 120));
+  return v10;
+}

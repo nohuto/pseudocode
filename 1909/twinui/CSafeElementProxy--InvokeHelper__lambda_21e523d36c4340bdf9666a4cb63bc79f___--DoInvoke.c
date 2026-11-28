@@ -1,0 +1,26 @@
+/*
+ * XREFs of CSafeElementProxy::InvokeHelper__lambda_21e523d36c4340bdf9666a4cb63bc79f___::DoInvoke @ 0x1803A39F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$element_cast@VFlowUIBase@@@@YAPEAVFlowUIBase@@PEAVElement@DirectUI@@@Z @ 0x1802A7468 (--$element_cast@VFlowUIBase@@@@YAPEAVFlowUIBase@@PEAVElement@DirectUI@@@Z.c)
+ *     ?OnEntryStatusUpdated@FlowUIBase@@QEAAJAEBU_GUID@@HPEBG@Z @ 0x1803A47E0 (-OnEntryStatusUpdated@FlowUIBase@@QEAAJAEBU_GUID@@HPEBG@Z.c)
+ */
+
+int __fastcall CSafeElementProxy::InvokeHelper__lambda_21e523d36c4340bdf9666a4cb63bc79f___::DoInvoke(__int64 a1)
+{
+  FlowUIBase *v2; // rax
+  void *v3; // rcx
+
+  v2 = (FlowUIBase *)element_cast<FlowUIBase>(*(_QWORD *)(*(_QWORD *)(a1 + 40) + 16LL));
+  if ( v2 )
+    LODWORD(v2) = FlowUIBase::OnEntryStatusUpdated(
+                    v2,
+                    (const struct _GUID *)(a1 + 8),
+                    *(_DWORD *)(a1 + 24),
+                    *(const unsigned __int16 **)(a1 + 32));
+  v3 = *(void **)(a1 + 48);
+  if ( v3 )
+    LODWORD(v2) = SetEvent(v3);
+  return (int)v2;
+}

@@ -1,0 +1,115 @@
+/*
+ * XREFs of ?MRTResolveText@TDLTileInfoHelper@TileDataLayerItemWrappers@@AEAAJPEBGW4VISUAL_ELEMENT_THEME@@PEAPEAG@Z @ 0x18025CA5C
+ * Callers:
+ *     ?GetDisplayName@TDLTileInfoHelper@TileDataLayerItemWrappers@@QEAAJPEAUITileManager@@PEAUIVisualElementEnumerator@@PEAPEAG@Z @ 0x180181514 (-GetDisplayName@TDLTileInfoHelper@TileDataLayerItemWrappers@@QEAAJPEAUITileManager@@PEAUIVisualE.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ @ 0x180001FD8 (-InternalRelease@-$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18003C70C (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ @ 0x180105354 (-_Free@-$NativeString@V-$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ.c)
+ *     ?_Initialize@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAJPEBG_K@Z @ 0x180105768 (-_Initialize@-$NativeString@V-$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAJPEBG_.c)
+ *     __security_check_cookie @ 0x1801A33D0 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1801B2170 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall TileDataLayerItemWrappers::TDLTileInfoHelper::MRTResolveText(
+        __int64 a1,
+        const WCHAR *a2,
+        __int64 a3,
+        LPWSTR *a4)
+{
+  HRESULT v6; // eax
+  unsigned int v7; // ebx
+  HRESULT v9; // eax
+  __int64 v10; // rdx
+  int v11; // eax
+  WCHAR *v12; // rax
+  LPVOID ppv; // [rsp+30h] [rbp-D0h] BYREF
+  WCHAR *v14; // [rsp+38h] [rbp-C8h] BYREF
+  __int64 v15; // [rsp+40h] [rbp-C0h]
+  __int64 v16; // [rsp+48h] [rbp-B8h]
+  WCHAR pszOutBuf[264]; // [rsp+50h] [rbp-B0h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+288h] [rbp+188h]
+
+  *a4 = 0LL;
+  if ( *a2 == 64 )
+  {
+    if ( SHLoadIndirectString(a2, pszOutBuf, 0x104u, 0LL) < 0 )
+    {
+      ppv = 0LL;
+      Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&ppv);
+      v9 = CoCreateInstance(
+             &GUID_cbc04af1_25c7_4a4d_bb78_28284403510f,
+             0LL,
+             0x17u,
+             &GUID_d5dd8176_dfb2_4569_b4a0_eb3e65ed7ef8,
+             &ppv);
+      v7 = v9;
+      if ( v9 >= 0 )
+      {
+        v9 = (*(__int64 (__fastcall **)(LPVOID, const WCHAR *, _QWORD, _QWORD, LPWSTR *))(*(_QWORD *)ppv + 56LL))(
+               ppv,
+               a2,
+               0LL,
+               0LL,
+               a4);
+        v7 = v9;
+        if ( v9 >= 0 )
+        {
+          Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&ppv);
+          return 0LL;
+        }
+        v10 = 671LL;
+      }
+      else
+      {
+        v10 = 669LL;
+      }
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        (void *)v10,
+        (__int64)"onecoreuap\\shell\\onecoretdlhelpers\\tiledatalayeritemwrappers.cpp",
+        (const char *)(unsigned int)v9);
+      Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&ppv);
+      return v7;
+    }
+    v6 = SHStrDupW(pszOutBuf, a4);
+    v7 = v6;
+    if ( v6 < 0 )
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        (void *)0x290,
+        (__int64)"onecoreuap\\shell\\onecoretdlhelpers\\tiledatalayeritemwrappers.cpp",
+        (const char *)(unsigned int)v6);
+      return v7;
+    }
+  }
+  else
+  {
+    v14 = 0LL;
+    v15 = 0LL;
+    v16 = 0LL;
+    v11 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
+            (LPVOID *)&v14,
+            (__int64)a2,
+            0xFFFFFFFFFFFFFFFFuLL);
+    v7 = v11;
+    if ( v11 < 0 )
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        (void *)0x2C2,
+        (__int64)"onecoreuap\\shell\\onecoretdlhelpers\\tiledatalayeritemwrappers.cpp",
+        (const char *)(unsigned int)v11);
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v14);
+      return v7;
+    }
+    v12 = v14;
+    v14 = 0LL;
+    v16 = 0LL;
+    v15 = 0LL;
+    *a4 = v12;
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v14);
+  }
+  return 0LL;
+}

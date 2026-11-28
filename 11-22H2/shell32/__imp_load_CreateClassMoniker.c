@@ -1,0 +1,12 @@
+/*
+ * XREFs of __imp_load_CreateClassMoniker @ 0x1800F4B0E
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 load_CreateClassMoniker()
+{
+  return _tailMerge_ext_ms_win_com_ole32_l1_1_5_dll();
+}

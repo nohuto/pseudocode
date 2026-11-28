@@ -1,0 +1,35 @@
+/*
+ * XREFs of IPSecCreateHashTable @ 0x1C0223870
+ * Callers:
+ *     IPSecInitializeNsConnectionModule @ 0x1C02236D4 (IPSecInitializeNsConnectionModule.c)
+ *     IPSecInitializeSaStoreModule @ 0x1C0223788 (IPSecInitializeSaStoreModule.c)
+ * Callees:
+ *     WfpPoolAllocNonPaged @ 0x1C001338C (WfpPoolAllocNonPaged.c)
+ *     WfpReportErrorIPSec @ 0x1C0164A24 (WfpReportErrorIPSec.c)
+ *     IPSecDestroyHashTable @ 0x1C023289C (IPSecDestroyHashTable.c)
+ */
+
+__int64 __fastcall IPSecCreateHashTable(int a1, __int64 a2, __int64 a3, _QWORD *a4)
+{
+  __int64 v8; // rbx
+  __int64 v9; // r8
+  _QWORD v11[3]; // [rsp+20h] [rbp-18h] BYREF
+
+  v11[0] = 0LL;
+  v8 = WfpPoolAllocNonPaged(0x18uLL, 0x74687449u, v11);
+  if ( v8 )
+  {
+    IPSecDestroyHashTable(v11);
+    WfpReportErrorIPSec(v8, "IPSecCreateHashTable");
+  }
+  else
+  {
+    v9 = v11[0];
+    *(_QWORD *)v11[0] = 0LL;
+    *(_DWORD *)v9 = a1;
+    *(_QWORD *)(v9 + 8) = a2;
+    *(_QWORD *)(v9 + 16) = a3;
+    *a4 = v9;
+  }
+  return v8;
+}

@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?_OnLButtonDown@CDragVisual@@AEAAXUtagPOINT@@@Z @ 0x18045A518
+ * Callers:
+ *     ?_WndProc@CDragVisual@@AEAA_JPEAUHWND__@@I_K_J@Z @ 0x18045B670 (-_WndProc@CDragVisual@@AEAA_JPEAUHWND__@@I_K_J@Z.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x18000CBC8 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     _guard_dispatch_icall_nop @ 0x1800FCA90 (_guard_dispatch_icall_nop.c)
+ *     ?_OnPressDown@CDragVisual@@AEAAJUtagPOINT@@@Z @ 0x18045ABB8 (-_OnPressDown@CDragVisual@@AEAAJUtagPOINT@@@Z.c)
+ */
+
+void __fastcall CDragVisual::_OnLButtonDown(CDragVisual *this, tagPOINT ptCur)
+{
+  Microsoft::WRL::ComPtr<ILightDismissProvider> spLightDismissProvider; // [rsp+30h] [rbp+8h] BYREF
+
+  if ( this->_mode != 6 || this->_pointerIdDown )
+  {
+    if ( this->_hwndIconic )
+    {
+      spLightDismissProvider.ptr_ = 0LL;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((Microsoft::WRL::ComPtr<ITaskService> *)&spLightDismissProvider);
+      if ( IUnknown_QueryService(
+             this->_spunkSite.ptr_,
+             &GUID_b849acb5_8ac5_4fb8_88b6_55c749d25a44,
+             &GUID_b849acb5_8ac5_4fb8_88b6_55c749d25a44,
+             (void **)&spLightDismissProvider.ptr_) >= 0 )
+        spLightDismissProvider.ptr_->DismissAll(spLightDismissProvider.ptr_);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((Microsoft::WRL::ComPtr<ITaskService> *)&spLightDismissProvider);
+    }
+  }
+  else
+  {
+    SetCapture(this->_hwnd);
+    this->_ptcDown = (Geometry::CPoint)ptCur;
+    CDragVisual::_OnPressDown(this, ptCur);
+  }
+}

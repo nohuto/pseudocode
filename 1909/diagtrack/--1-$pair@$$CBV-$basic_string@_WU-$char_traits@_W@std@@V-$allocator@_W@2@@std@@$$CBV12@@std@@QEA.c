@@ -1,0 +1,60 @@
+/*
+ * XREFs of ??1?$pair@$$CBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@$$CBV12@@std@@QEAA@XZ @ 0x180053D60
+ * Callers:
+ *     ?ReportBlockedEvent@EventBlockCache@Diagnostics@Microsoft@@CAXAEBVITriggerInst@23@_KV?$bitset@$04@std@@@Z @ 0x18001BAC4 (-ReportBlockedEvent@EventBlockCache@Diagnostics@Microsoft@@CAXAEBVITriggerInst@23@_KV-$bitset@$0.c)
+ *     _Microsoft::Diagnostics::EventBlockCache::ReportBlockedEvent_::_1_::dtor$3 @ 0x18001BF67 (_Microsoft--Diagnostics--EventBlockCache--ReportBlockedEvent_--_1_--dtor$3.c)
+ *     _Microsoft::Diagnostics::IAsimovEvent::AddSomeExtFields_::_1_::dtor$18 @ 0x18006261D (_Microsoft--Diagnostics--IAsimovEvent--AddSomeExtFields_--_1_--dtor$18.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$10 @ 0x18007C27E (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$10.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$13 @ 0x18007C296 (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$13.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$22 @ 0x18007C2CD (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$22.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$25 @ 0x18007C2E5 (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$25.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$36 @ 0x18007C33B (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$36.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$39 @ 0x18007C353 (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$39.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$48 @ 0x18007C38F (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$48.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$51 @ 0x18007C3A7 (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$51.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$60 @ 0x18007C3E3 (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$60.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$63 @ 0x18007C3FB (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$63.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$72 @ 0x18007C437 (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$72.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$75 @ 0x18007C44F (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$75.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$84 @ 0x18007C48B (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$84.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$87 @ 0x18007C4A3 (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$87.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$96 @ 0x18007C4DF (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$96.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$99 @ 0x18007C4F7 (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$99.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$108 @ 0x18007C533 (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$108.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$111 @ 0x18007C54B (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$111.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$120 @ 0x18007C587 (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$120.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$123 @ 0x18007C59F (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$123.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$132 @ 0x18007C5DB (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$132.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$135 @ 0x18007C5F3 (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$135.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$144 @ 0x18007C62F (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$144.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$147 @ 0x18007C647 (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$147.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$156 @ 0x18007C683 (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$156.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$159 @ 0x18007C69B (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$159.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$168 @ 0x18007C6D7 (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$168.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$171 @ 0x18007C6EF (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$171.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$180 @ 0x18007C72B (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$180.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$183 @ 0x18007C743 (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$183.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$192 @ 0x18007C77F (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$192.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$195 @ 0x18007C797 (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$195.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$204 @ 0x18007C7D3 (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$204.c)
+ *     _Microsoft::Diagnostics::AsimovEndpointConfig::AsimovEndpointConfig_::_1_::dtor$207 @ 0x18007C7EB (_Microsoft--Diagnostics--AsimovEndpointConfig--AsimovEndpointConfig_--_1_--dtor$207.c)
+ *     _Microsoft::Diagnostics::SettingsManager::SettingsManager_::_1_::dtor$12 @ 0x1800A0A44 (_Microsoft--Diagnostics--SettingsManager--SettingsManager_--_1_--dtor$12.c)
+ *     _Microsoft::Diagnostics::SettingsManager::SerializeSettings_::_1_::dtor$1 @ 0x1800AE8C2 (_Microsoft--Diagnostics--SettingsManager--SerializeSettings_--_1_--dtor$1.c)
+ *     _Microsoft::Diagnostics::UtcApiManager::DownloadLatestSettingsForNamespaceImpl_::_1_::dtor$3 @ 0x1800D4F7F (_Microsoft--Diagnostics--UtcApiManager--DownloadLatestSettingsForNamespaceImpl_--_1_--dtor$3.c)
+ *     _Microsoft::Diagnostics::WmiBinaryPathHandler::AddProviderBinaryPath_::_1_::dtor$2 @ 0x1801B511B (_Microsoft--Diagnostics--WmiBinaryPathHandler--AddProviderBinaryPath_--_1_--dtor$2.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::FetchEventPerBinaryDistribution_::_1_::dtor$5 @ 0x18021B751 (_Microsoft--Diagnostics--EventTranscriptManager--FetchEventPerBinaryDistribution_--_1_--dtor$5.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::GetResolvedBinaryInfo_::_1_::dtor$4 @ 0x18021F006 (_Microsoft--Diagnostics--EventTranscriptManager--GetResolvedBinaryInfo_--_1_--dtor$4.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::GetResolvedBinaryInfo_::_1_::dtor$5 @ 0x18021F012 (_Microsoft--Diagnostics--EventTranscriptManager--GetResolvedBinaryInfo_--_1_--dtor$5.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::GetResolvedBinaryInfo_::_1_::dtor$11 @ 0x18021F07C (_Microsoft--Diagnostics--EventTranscriptManager--GetResolvedBinaryInfo_--_1_--dtor$11.c)
+ *     _Microsoft::Diagnostics::EventTranscriptManager::GetResolvedBinaryInfo_::_1_::dtor$12 @ 0x18021F088 (_Microsoft--Diagnostics--EventTranscriptManager--GetResolvedBinaryInfo_--_1_--dtor$12.c)
+ *     _Microsoft::Diagnostics::MsaUserSpecificDeviceTicketUserIdentity::GetIdentity_::_1_::dtor$1 @ 0x18024A478 (_Microsoft--Diagnostics--MsaUserSpecificDeviceTicketUserIdentity--GetIdentity_--_1_--dtor$1.c)
+ * Callees:
+ *     ?_Tidy_deallocate@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEAAXXZ @ 0x18003F4EC (-_Tidy_deallocate@-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@QEAAXXZ.c)
+ */
+
+void __fastcall std::pair<std::wstring const,std::wstring const>::~pair<std::wstring const,std::wstring const>(
+        __int64 a1)
+{
+  std::wstring::_Tidy_deallocate(a1 + 32);
+  std::wstring::_Tidy_deallocate(a1);
+}

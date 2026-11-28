@@ -1,0 +1,67 @@
+/*
+ * XREFs of ?IsEqual@PropNotify@DirectUI@@SA_NPEBUPropertyInfo@2@HP6APEBU32@XZ@Z @ 0x1801EE414
+ * Callers:
+ *     ?OnListenedPropertyChanged@CTileView@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2@Z @ 0x18011B590 (-OnListenedPropertyChanged@CTileView@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3.c)
+ *     ?OnPropertyChanged@AutoPlayTile@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x1801EE900 (-OnPropertyChanged@AutoPlayTile@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ *     ?OnListenedPropertyChanged@CFeedbackUIElement@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2@Z @ 0x18026BDB0 (-OnListenedPropertyChanged@CFeedbackUIElement@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPE.c)
+ *     ?OnListenedPropertyChanged@CImmersiveOpenWithUI@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2@Z @ 0x180273320 (-OnListenedPropertyChanged@CImmersiveOpenWithUI@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@H.c)
+ *     ?OnPropertyChanged@AppItemListContainer@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x1802786E0 (-OnPropertyChanged@AppItemListContainer@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ *     ?OnListenedPropertyChanged@CImmersiveLauncherApps@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2@Z @ 0x18028FDE0 (-OnListenedPropertyChanged@CImmersiveLauncherApps@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3.c)
+ *     ?OnPropertyChanged@CHostElement@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x18029BB90 (-OnPropertyChanged@CHostElement@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ *     ?OnPropertyChanged@CAppsSearchBox@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x18029D320 (-OnPropertyChanged@CAppsSearchBox@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ *     ?OnListenedPropertyChanged@CLauncherPager@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2@Z @ 0x18029E490 (-OnListenedPropertyChanged@CLauncherPager@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVVa.c)
+ *     ?OnPropertyChanged@CGlyphButton@@MEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x1802A04F0 (-OnPropertyChanged@CGlyphButton@@MEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ *     ?OnPropertyChanged@CSummaryGridTileElement@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x1802DD970 (-OnPropertyChanged@CSummaryGridTileElement@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ *     ?OnListenedPropertyChanged@CGridGroup@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2@Z @ 0x1802E7630 (-OnListenedPropertyChanged@CGridGroup@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@.c)
+ *     ?OnPropertyChanged@CGridGroup@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x1802E77B0 (-OnPropertyChanged@CGridGroup@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ *     ?OnPropertyChanged@CGridTower@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x1802EB210 (-OnPropertyChanged@CGridTower@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ *     ?OnPropertyChanged@CViewSwitchButton@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x1802EFAA0 (-OnPropertyChanged@CViewSwitchButton@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ *     ?OnListenedPropertyChanged@CViewSwitchButtonManager@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2@Z @ 0x1802F20C0 (-OnListenedPropertyChanged@CViewSwitchButtonManager@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo.c)
+ *     ?OnPropertyChanged@SwitchUserButton@@MEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x18030ED30 (-OnPropertyChanged@SwitchUserButton@@MEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ *     ?OnPropertyChanged@CAppListTileElement@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x180343120 (-OnPropertyChanged@CAppListTileElement@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ *     ?OnPropertyChanged@CGridTileElement@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x180347270 (-OnPropertyChanged@CGridTileElement@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ *     ?OnPropertyChanged@CCrossSlideSelectionBehavior@@UEAAJPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2@Z @ 0x180349490 (-OnPropertyChanged@CCrossSlideSelectionBehavior@@UEAAJPEAVElement@DirectUI@@PEBUPropertyInfo@3@H.c)
+ *     ?OnPropertyChanged@CTileElement@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x18034C1B0 (-OnPropertyChanged@CTileElement@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ *     ?OnPropertyChanged@CAppSpaceElement@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x18034EFD0 (-OnPropertyChanged@CAppSpaceElement@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ *     ?OnPropertyChanged@CTileSelectionBehavior@@UEAAJPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2@Z @ 0x180355140 (-OnPropertyChanged@CTileSelectionBehavior@@UEAAJPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVVa.c)
+ *     ?OnPropertyChanged@CGridListTileElement@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x1803596A0 (-OnPropertyChanged@CGridListTileElement@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ *     ?OnPropertyChanged@CDesktopAppSpaceElement@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x18035BB90 (-OnPropertyChanged@CDesktopAppSpaceElement@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ *     ?OnPropertyChanged@CTileDisplayNameElement@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x180363510 (-OnPropertyChanged@CTileDisplayNameElement@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ *     ?OnPropertyChanged@CFileSystemElement@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x180366230 (-OnPropertyChanged@CFileSystemElement@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ *     ?OnListenedPropertyChanged@CBarricadePage@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2@Z @ 0x1803E1560 (-OnListenedPropertyChanged@CBarricadePage@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVVa.c)
+ *     ?OnListenedPropertyChanged@CBasketActionBar@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2@Z @ 0x180432440 (-OnListenedPropertyChanged@CBasketActionBar@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAV.c)
+ *     ?OnListenedPropertyChanged@CFloatingBar@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2@Z @ 0x1804324D0 (-OnListenedPropertyChanged@CFloatingBar@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValu.c)
+ *     ?OnListenedPropertyChanged@CSaveActionBar@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2@Z @ 0x180432590 (-OnListenedPropertyChanged@CSaveActionBar@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVVa.c)
+ *     ?OnListenedPropertyChanged@CUNCBar@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2@Z @ 0x1804326B0 (-OnListenedPropertyChanged@CUNCBar@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2.c)
+ *     ?OnListenedPropertyChanging@CFloatingBar@@UEAA_NPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2@Z @ 0x1804327E0 (-OnListenedPropertyChanging@CFloatingBar@@UEAA_NPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVVa.c)
+ *     ?OnPropertyChanged@ActionButtonPropertyChangedETWFirer@@UEAAJPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2@Z @ 0x180432A80 (-OnPropertyChanged@ActionButtonPropertyChangedETWFirer@@UEAAJPEAVElement@DirectUI@@PEBUPropertyI.c)
+ *     ?OnPropertyChanged@UIPicker@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x18043A510 (-OnPropertyChanged@UIPicker@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ *     ?OnListenedPropertyChanged@UIInputLimitedEditBoxHost@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2@Z @ 0x18043BC80 (-OnListenedPropertyChanged@UIInputLimitedEditBoxHost@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInf.c)
+ *     ?OnListenedPropertyChanged@UIUNCAutoCompleteList@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2@Z @ 0x18043DA90 (-OnListenedPropertyChanged@UIUNCAutoCompleteList@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@.c)
+ *     ?OnListenedPropertyChanged@RestrictAutoCompleteBounds@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2@Z @ 0x180442F20 (-OnListenedPropertyChanged@RestrictAutoCompleteBounds@@UEAAXPEAVElement@DirectUI@@PEBUPropertyIn.c)
+ *     ?OnPropertyChanged@SettingsButton@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x18045DA80 (-OnPropertyChanged@SettingsButton@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ *     ?OnPropertyChanged@AccountsSettingsButton@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x180461080 (-OnPropertyChanged@AccountsSettingsButton@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ *     ?OnPropertyChanged@AnimatedTouchButton@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x18048A6D0 (-OnPropertyChanged@AnimatedTouchButton@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ *     ?OnPropertyChanged@QuickLinkTile@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x18048B0E0 (-OnPropertyChanged@QuickLinkTile@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ *     ?OnPropertyChanged@SharableItemTile@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x18048B150 (-OnPropertyChanged@SharableItemTile@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ *     ?OnPropertyChanged@SharableItemSelectorButton@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x18048D410 (-OnPropertyChanged@SharableItemSelectorButton@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ *     ?OnListenedPropertyChanged@CSecondaryTilePopup@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2@Z @ 0x1804E6E70 (-OnListenedPropertyChanged@CSecondaryTilePopup@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HP.c)
+ *     ?OnListenedPropertyChanged@CHardwareButtonFlyout@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2@Z @ 0x180505990 (-OnListenedPropertyChanged@CHardwareButtonFlyout@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@.c)
+ *     ?OnPropertyChanged@CDUIHost@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z @ 0x180505BB0 (-OnPropertyChanged@CDUIHost@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z.c)
+ *     ?OnListenedPropertyChanged@CTransportControlsElement@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2@Z @ 0x1805091E0 (-OnListenedPropertyChanged@CTransportControlsElement@@UEAAXPEAVElement@DirectUI@@PEBUPropertyInf.c)
+ *     ?OnPropertyChanged@CTapAnimationPressedBehavior@@UEAAJPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2@Z @ 0x180529280 (-OnPropertyChanged@CTapAnimationPressedBehavior@@UEAAJPEAVElement@DirectUI@@PEBUPropertyInfo@3@H.c)
+ *     ?OnPropertyChanged@CTileTapBehavior@@UEAAJPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2@Z @ 0x18057E650 (-OnPropertyChanged@CTileTapBehavior@@UEAAJPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@.c)
+ *     ?OnPropertyChanged@CCrossSlideGestureProvider@@UEAAJPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2@Z @ 0x180580DE0 (-OnPropertyChanged@CCrossSlideGestureProvider@@UEAAJPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPE.c)
+ *     ?_OnPropertyChanged@CBaseTouchGestureProvider@@MEAAJPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPEAVValue@3@2@Z @ 0x180583A40 (-_OnPropertyChanged@CBaseTouchGestureProvider@@MEAAJPEAVElement@DirectUI@@PEBUPropertyInfo@3@HPE.c)
+ * Callees:
+ *     ?SetControlAccessible@CTileHost@@UEAAXH@Z @ 0x18013B200 (-SetControlAccessible@CTileHost@@UEAAXH@Z.c)
+ */
+
+_BOOL8 __fastcall DirectUI::PropNotify::IsEqual(
+        const struct DirectUI::PropertyInfo *a1,
+        int a2,
+        __int64 (__fastcall *a3)(const struct DirectUI::PropertyInfo *(*)(void)))
+{
+  return a1 == (const struct DirectUI::PropertyInfo *)a3((const struct DirectUI::PropertyInfo *(*)(void))a3)
+      && (*((_DWORD *)a1 + 2) & 3) == a2;
+}

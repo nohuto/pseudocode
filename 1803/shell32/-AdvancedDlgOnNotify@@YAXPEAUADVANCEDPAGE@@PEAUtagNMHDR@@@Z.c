@@ -1,0 +1,49 @@
+/*
+ * XREFs of ?AdvancedDlgOnNotify@@YAXPEAUADVANCEDPAGE@@PEAUtagNMHDR@@@Z @ 0x18044F1C4
+ * Callers:
+ *     ?AdvancedOptionsDlgProc@@YA_JPEAUHWND__@@I_K_J@Z @ 0x18044F2C0 (-AdvancedOptionsDlgProc@@YA_JPEAUHWND__@@I_K_J@Z.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1800ECC70 (_guard_dispatch_icall_nop.c)
+ *     ?Tree_OnNotify@@YAXPEAUADVANCEDPAGE@@@Z @ 0x18044F6E4 (-Tree_OnNotify@@YAXPEAUADVANCEDPAGE@@@Z.c)
+ *     BroadcastAdvancedSettingChangeAsync @ 0x180479F48 (BroadcastAdvancedSettingChangeAsync.c)
+ */
+
+void __fastcall AdvancedDlgOnNotify(HWND *a1, struct tagNMHDR *a2)
+{
+  UINT code; // eax
+  __int64 v5; // rbx
+  LRESULT v6; // rax
+  HWND v7; // rbx
+  HWND Parent; // rax
+  HWND v9; // rcx
+
+  SetWindowLongPtrW(*a1, 0, 0LL);
+  code = a2->code;
+  if ( code == -412 )
+  {
+    if ( LOWORD(a2[1].hwndFrom) == 32 )
+    {
+      v5 = *(_QWORD *)a1[2];
+      v6 = SendMessageW(a1[1], 0x110Au, 9uLL, 0LL);
+      (*(void (__fastcall **)(HWND, LRESULT))(v5 + 40))(a1[2], v6);
+      v7 = *a1;
+      Parent = GetParent(*a1);
+      SendMessageW(Parent, 0x468u, (WPARAM)v7, 0LL);
+      v9 = *a1;
+      *((_DWORD *)a1 + 8) = 1;
+      SetWindowLongPtrW(v9, 0, 1LL);
+    }
+  }
+  else if ( code == -202 )
+  {
+    if ( *((_DWORD *)a1 + 8) )
+    {
+      (*(void (__fastcall **)(HWND, _QWORD))(*(_QWORD *)a1[2] + 32LL))(a1[2], 0LL);
+      BroadcastAdvancedSettingChangeAsync();
+    }
+  }
+  else if ( code + 3 <= 1 && a2->idFrom == 30120 )
+  {
+    Tree_OnNotify((struct ADVANCEDPAGE *)a1);
+  }
+}

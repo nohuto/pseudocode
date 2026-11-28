@@ -1,0 +1,24 @@
+/*
+ * XREFs of ?_GetListSeparator@CMobileBroadbandProperties@DataModel@SystemSettings@@AEAAXXZ @ 0x18007FC70
+ * Callers:
+ *     ?_GetMobileBroadbandProperties@CMobileBroadbandProperties@DataModel@SystemSettings@@AEAAJXZ @ 0x18007FCEC (-_GetMobileBroadbandProperties@CMobileBroadbandProperties@DataModel@SystemSettings@@AEAAJXZ.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall SystemSettings::DataModel::CMobileBroadbandProperties::_GetListSeparator(WCHAR *this)
+{
+  _WORD *v1; // rdi
+  int LocaleInfo; // eax
+
+  v1 = this + 425;
+  LocaleInfo = GetLocaleInfoEx(0LL, 0xCu, this + 425, 4);
+  *((_DWORD *)this + 215) = LocaleInfo;
+  if ( !LocaleInfo )
+  {
+    *v1 = 44;
+    *((_DWORD *)this + 215) = 2;
+  }
+  this[*((int *)this + 215) + 424] = 32;
+  this[*((int *)this + 215) + 425] = 0;
+}

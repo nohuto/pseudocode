@@ -1,0 +1,35 @@
+/*
+ * XREFs of ??$?0AEA_N@?$_Ref_count_obj@VCStartTraceAction@Diagnostics@Microsoft@@@std@@QEAA@AEA_N@Z @ 0x1800DBD14
+ * Callers:
+ *     ??$make_shared@VCStartTraceAction@Diagnostics@Microsoft@@AEA_N@std@@YA?AV?$shared_ptr@VCStartTraceAction@Diagnostics@Microsoft@@@0@AEA_N@Z @ 0x1800DC798 (--$make_shared@VCStartTraceAction@Diagnostics@Microsoft@@AEA_N@std@@YA-AV-$shared_ptr@VCStartTra.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall std::_Ref_count_obj<Microsoft::Diagnostics::CStartTraceAction>::_Ref_count_obj<Microsoft::Diagnostics::CStartTraceAction>(
+        __int64 a1,
+        _BYTE *a2)
+{
+  *(_DWORD *)(a1 + 8) = 1;
+  *(_DWORD *)(a1 + 12) = 1;
+  *(_QWORD *)a1 = &std::_Ref_count_obj<Microsoft::Diagnostics::CEscalationWorkItem>::`vftable';
+  if ( a1 != -16 )
+  {
+    *(_BYTE *)(a1 + 24) = *a2;
+    *(_DWORD *)(a1 + 28) = 64;
+    *(_QWORD *)(a1 + 56) = 7LL;
+    *(_QWORD *)(a1 + 48) = 0LL;
+    *(_WORD *)(a1 + 32) = 0;
+    *(_QWORD *)(a1 + 64) = 0LL;
+    *(_QWORD *)(a1 + 72) = 0LL;
+    *(_QWORD *)(a1 + 120) = 7LL;
+    *(_QWORD *)(a1 + 112) = 0LL;
+    *(_WORD *)(a1 + 96) = 0;
+    *(_QWORD *)(a1 + 16) = &Microsoft::Diagnostics::CStartTraceAction::`vftable';
+    *(_BYTE *)(a1 + 128) = 0;
+    *(_QWORD *)(a1 + 136) = 0LL;
+    *(_QWORD *)(a1 + 144) = 0LL;
+    *(_BYTE *)(a1 + 152) = 0;
+  }
+  return a1;
+}

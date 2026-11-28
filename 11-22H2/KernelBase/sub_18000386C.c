@@ -1,0 +1,80 @@
+/*
+ * XREFs of sub_18000386C @ 0x18000386C
+ * Callers:
+ *     sub_1800036D4 @ 0x1800036D4 (sub_1800036D4.c)
+ * Callees:
+ *     __security_check_cookie @ 0x1800B1DE0 (__security_check_cookie.c)
+ *     __chkstk_0 @ 0x1800F32B3 (__chkstk_0.c)
+ *     memset @ 0x1800F32EF (memset.c)
+ */
+
+__int64 __fastcall sub_18000386C(char *a1, __int64 a2, int a3, unsigned int *a4)
+{
+  unsigned int v4; // ebp
+  unsigned __int64 v5; // rdi
+  char *v8; // rbx
+  __int64 v9; // rdx
+  void **v10; // r14
+  char *v11; // rax
+  int v12; // esp
+  NTSTATUS VirtualMemory; // esi
+  void **i; // rsi
+  unsigned __int64 v15; // rdx
+  unsigned __int64 v17; // rdx
+  SIZE_T Length; // [rsp+20h] [rbp-1058h]
+  void *VirtualMemoryInformation[512]; // [rsp+30h] [rbp-1048h] BYREF
+
+  v4 = 0;
+  v5 = (unsigned __int64)&a1[a2];
+  v8 = a1;
+  if ( a1 >= &a1[a2] )
+  {
+LABEL_13:
+    *a4 = v4;
+    return 0;
+  }
+  else
+  {
+    while ( 1 )
+    {
+      v9 = (unsigned int)PageSize;
+      v10 = VirtualMemoryInformation;
+      v11 = (char *)v5;
+      if ( v5 >= (unsigned __int64)&v8[(_DWORD)PageSize << 8] )
+        v11 = &v8[(_DWORD)PageSize << 8];
+      while ( v8 < v11 )
+      {
+        *v10 = v8;
+        v8 += v9;
+        v10 += 2;
+      }
+      Length = ((_DWORD)v10 - (v12 + 48)) & 0xFFFFFFF0;
+      VirtualMemory = NtQueryVirtualMemory(
+                        (HANDLE)0xFFFFFFFFFFFFFFFFLL,
+                        0LL,
+                        MemoryWorkingSetExInformation,
+                        VirtualMemoryInformation,
+                        Length,
+                        0LL);
+      if ( VirtualMemory < 0 )
+        break;
+      for ( i = VirtualMemoryInformation; i < v10; i += 2 )
+      {
+        v15 = (unsigned __int64)i[1];
+        if ( (v15 & 1) != 0 || ((unsigned __int64)i[1] & 0xC00000) == 0x400000 )
+        {
+          v17 = v15 >> 24;
+          if ( (v17 & 7) > v4 )
+            v4 = v17 & 7;
+          if ( a3 )
+            memset(*i, 0, (unsigned int)PageSize);
+        }
+      }
+      if ( (unsigned __int64)v8 >= v5 )
+        goto LABEL_13;
+    }
+    if ( a3 )
+      memset(VirtualMemoryInformation[0], 0, v5 - (unsigned __int64)VirtualMemoryInformation[0]);
+  }
+  return (unsigned int)VirtualMemory;
+}

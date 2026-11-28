@@ -1,0 +1,22 @@
+/*
+ * XREFs of ??0CDropListControlBase@@QEAA@XZ @ 0x1803E3224
+ * Callers:
+ *     ??0CBooleanDropListControl@@QEAA@XZ @ 0x1803E31B8 (--0CBooleanDropListControl@@QEAA@XZ.c)
+ *     ??0CEnumeratedDropListControl@@QEAA@XZ @ 0x1803E32B0 (--0CEnumeratedDropListControl@@QEAA@XZ.c)
+ * Callees:
+ *     ??0CPropertyControlBase@@IEAA@HH@Z @ 0x18004E218 (--0CPropertyControlBase@@IEAA@HH@Z.c)
+ */
+
+CDropListControlBase *__fastcall CDropListControlBase::CDropListControlBase(CDropListControlBase *this)
+{
+  CPropertyControlBase::CPropertyControlBase(this, 0, 12);
+  *(_QWORD *)this = &CDropListControlBase::`vftable'{for `CObjectWithSite'};
+  *((_QWORD *)this + 2) = &CBooleanDropListControl::`vftable'{for `IAccessible'};
+  *((_QWORD *)this + 3) = &CBooleanDropListControl::`vftable'{for `IOleWindow'};
+  *((_QWORD *)this + 4) = &CCalendarControl::`vftable'{for `IEnumVARIANT'};
+  *((_QWORD *)this + 7) = &CStaticPropertyControl::`vftable'{for `IInputObject'};
+  *((_QWORD *)this + 8) = &CEnumeratedDropListControl::`vftable'{for `IPropertyControl'};
+  *((_QWORD *)this + 9) = &CDropListControlBase::`vftable'{for `IDrawPropertyControl'};
+  *((_QWORD *)this + 43) = OpenThemeData(0LL, L"DropListControl");
+  return this;
+}

@@ -1,0 +1,130 @@
+/*
+ * XREFs of ?ValidateCallingAppAndGetItsCurrentWindowForFlow@ApiPolicyChecker@CallerIdentity@@YAJPEAUHWND__@@_NPEAPEAU3@@Z @ 0x180591D24
+ * Callers:
+ *     ?_ValidateCallingAppAndGetItsCurrentWindowAsHost@CContactManagerBroker@@CAJPEAUHWND__@@PEAPEAU2@@Z @ 0x18032CE6C (-_ValidateCallingAppAndGetItsCurrentWindowAsHost@CContactManagerBroker@@CAJPEAUHWND__@@PEAPEAU2@.c)
+ *     ?_BaseInvokeFlowFromApplication@CFlowBase@@IEAAJPEAUHWND__@@AEBU_GUID@@@Z @ 0x1804F3154 (-_BaseInvokeFlowFromApplication@CFlowBase@@IEAAJPEAUHWND__@@AEBU_GUID@@@Z.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180007B14 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     ?IsAppBeingDebugged@ApiPolicyChecker@CallerIdentity@@YAJPEBGPEAH@Z @ 0x1800264C4 (-IsAppBeingDebugged@ApiPolicyChecker@CallerIdentity@@YAJPEBGPEAH@Z.c)
+ *     ?GetCallingProcessAppId@CallerIdentity@@YAJPEAPEAG@Z @ 0x1800CDE80 (-GetCallingProcessAppId@CallerIdentity@@YAJPEAPEAG@Z.c)
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ @ 0x1800F255C (-_Free@-$NativeString@V-$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ.c)
+ *     ?GetImmersiveAppIdFromWindow@CallerIdentity@@YAJPEAUHWND__@@PEAPEAG@Z @ 0x1800FE3F4 (-GetImmersiveAppIdFromWindow@CallerIdentity@@YAJPEAUHWND__@@PEAPEAG@Z.c)
+ *     __security_check_cookie @ 0x1801AACE0 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1801D8F40 (_guard_dispatch_icall_nop.c)
+ *     ?CompareOrdinalIgnoreCase@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@QEBAHAEBV123@@Z @ 0x1802EEDF8 (-CompareOrdinalIgnoreCase@-$NativeString@V-$CoTaskMemPolicy@G@Internal@Windows@@@In_ea_1802EEDF8.c)
+ *     ?FindApplication@CallerIdentity@@YAJPEAUHWND__@@PEAPEAUIImmersiveApplication@@@Z @ 0x18059020C (-FindApplication@CallerIdentity@@YAJPEAUHWND__@@PEAPEAUIImmersiveApplication@@@Z.c)
+ */
+
+__int64 __fastcall CallerIdentity::ApiPolicyChecker::ValidateCallingAppAndGetItsCurrentWindowForFlow(
+        HWND hwnd,
+        HWND a2,
+        _QWORD *a3,
+        HWND *a4)
+{
+  char v6; // r14
+  unsigned __int16 **v7; // rdx
+  int CallingProcessAppId; // ebx
+  HWND Ancestor; // rax
+  struct IUnknown *v10; // rsi
+  unsigned __int16 **v11; // r8
+  struct IImmersiveApplication **v12; // r8
+  __int64 v13; // rbx
+  int *v14; // r8
+  HWND__ v16[2]; // [rsp+30h] [rbp-59h] BYREF
+  __int64 v17; // [rsp+38h] [rbp-51h] BYREF
+  int v18; // [rsp+40h] [rbp-49h] BYREF
+  unsigned __int16 v19[2]; // [rsp+44h] [rbp-45h] BYREF
+  CallerIdentity::ApiPolicyChecker *v20; // [rsp+48h] [rbp-41h] BYREF
+  __int64 v21; // [rsp+50h] [rbp-39h]
+  __int64 v22; // [rsp+58h] [rbp-31h]
+  __int64 v23; // [rsp+60h] [rbp-29h] BYREF
+  HWND__ v24[2]; // [rsp+68h] [rbp-21h] BYREF
+  __int64 v25; // [rsp+70h] [rbp-19h]
+  __int64 v26; // [rsp+78h] [rbp-11h]
+  _BYTE v27[24]; // [rsp+80h] [rbp-9h] BYREF
+  int v28; // [rsp+98h] [rbp+Fh]
+
+  *a3 = 0LL;
+  v20 = 0LL;
+  v21 = 0LL;
+  v22 = 0LL;
+  v6 = (char)a2;
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v20);
+  v21 = -1LL;
+  v22 = -1LL;
+  CallingProcessAppId = CallerIdentity::GetCallingProcessAppId((CallerIdentity *)&v20, v7);
+  if ( CallingProcessAppId >= 0 )
+  {
+    Ancestor = GetAncestor(hwnd, 2u);
+    *(_QWORD *)&v24[0].unused = 0LL;
+    v25 = 0LL;
+    v10 = (struct IUnknown *)Ancestor;
+    v26 = 0LL;
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v24);
+    v25 = -1LL;
+    v26 = -1LL;
+    CallingProcessAppId = CallerIdentity::GetImmersiveAppIdFromWindow((HWND)v10, (LPWSTR *)v24, v11);
+    if ( CallingProcessAppId >= 0 )
+    {
+      if ( Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CompareOrdinalIgnoreCase(
+             (const WCHAR **)&v20,
+             (const WCHAR **)v24) != 2 )
+        CallingProcessAppId = -2147024891;
+      if ( CallingProcessAppId >= 0 )
+      {
+        *(_QWORD *)&v16[0].unused = 0LL;
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16[0].unused);
+        CallingProcessAppId = CallerIdentity::FindApplication(v10, v16, v12);
+        if ( CallingProcessAppId >= 0 )
+        {
+          if ( !v6
+            && (*(unsigned int (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)&v16[0].unused + 328LL))(
+                 *(_QWORD *)&v16[0].unused,
+                 0LL)
+            && ((*(int (__fastcall **)(_QWORD, _BYTE *))(**(_QWORD **)&v16[0].unused + 216LL))(
+                  *(_QWORD *)&v16[0].unused,
+                  v27) < 0
+             || v28 == 2) )
+          {
+            CallingProcessAppId = -2147024891;
+          }
+          else
+          {
+            v17 = 0LL;
+            v13 = *(_QWORD *)&v16[0].unused;
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v17);
+            CallingProcessAppId = (*(__int64 (__fastcall **)(__int64, __int64, GUID *, __int64 *))(*(_QWORD *)v13 + 24LL))(
+                                    v13,
+                                    1LL,
+                                    &GUID_c6636ec2_eba1_4e6d_a995_8fa14b8b2891,
+                                    &v17);
+            if ( CallingProcessAppId >= 0 )
+            {
+              CallingProcessAppId = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v17 + 32LL))(v17, &v23);
+              if ( CallingProcessAppId >= 0 )
+              {
+                if ( (*(int (__fastcall **)(_QWORD, int *))(**(_QWORD **)&v16[0].unused + 168LL))(
+                       *(_QWORD *)&v16[0].unused,
+                       &v18) >= 0
+                  && v18
+                  || (CallerIdentity::ApiPolicyChecker::IsAppBeingDebugged(v20, v19, v14), *(_DWORD *)v19) )
+                {
+                  *a3 = v23;
+                }
+                else
+                {
+                  CallingProcessAppId = -2147024891;
+                }
+              }
+            }
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v17);
+          }
+        }
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16[0].unused);
+      }
+    }
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v24);
+  }
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v20);
+  return (unsigned int)CallingProcessAppId;
+}

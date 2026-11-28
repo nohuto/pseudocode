@@ -1,0 +1,56 @@
+/*
+ * XREFs of _anonymous_namespace_::EnsureQuickNoteTakingAppPackageRegistered @ 0x10350849
+ * Callers:
+ *     _lambda_eb6fbe25f6c0162198e1f5bcc03e4e83_::operator() @ 0x101488AF (_lambda_eb6fbe25f6c0162198e1f5bcc03e4e83_--operator().c)
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YGXPAXIPBDJ@Z @ 0x100E4757 (-Return_Hr@in1diag3@details@wil@@YGXPAXIPBDJ@Z.c)
+ *     @__security_check_cookie@4 @ 0x10126360 (@__security_check_cookie@4.c)
+ *     __EH_epilog3 @ 0x10126A35 (__EH_epilog3.c)
+ *     __EH_prolog3 @ 0x10126A67 (__EH_prolog3.c)
+ *     __Init_thread_footer @ 0x10127A4C (__Init_thread_footer.c)
+ *     __Init_thread_header @ 0x10127A9F (__Init_thread_header.c)
+ *     _anonymous_namespace_::EnsurePackageRegistered @ 0x10350666 (_anonymous_namespace_--EnsurePackageRegistered.c)
+ */
+
+void *__thiscall anonymous_namespace_::EnsureQuickNoteTakingAppPackageRegistered(const WCHAR *this)
+{
+  void *v2; // eax
+  void *v3; // esi
+  unsigned int v5; // [esp+0h] [ebp-20h]
+  const char *v6; // [esp+4h] [ebp-1Ch]
+  int v7; // [esp+8h] [ebp-18h]
+  int retaddr; // [esp+24h] [ebp+4h]
+
+  EnterCriticalSection(&CriticalSection);
+  if ( dword_10441A14 > *(_DWORD *)(*((_DWORD *)NtCurrentTeb()->ThreadLocalStoragePointer + _tls_index) + 4) )
+  {
+    _Init_thread_header(&dword_10441A14);
+    if ( dword_10441A14 == -1 )
+    {
+      byte_10441A18[0] = 0;
+      _Init_thread_footer(&dword_10441A14);
+    }
+  }
+  if ( _InterlockedOr8(byte_10441A18, 0) )
+    goto LABEL_8;
+  v2 = anonymous_namespace_::EnsurePackageRegistered(this);
+  v3 = v2;
+  if ( (int)v2 >= 0 )
+  {
+    byte_10441A18[0] = 1;
+LABEL_8:
+    v3 = 0;
+    goto LABEL_9;
+  }
+  wil::details::in1diag3::Return_Hr(
+    168,
+    retaddr,
+    (wil::details::in1diag3 *)"shell\\twinui\\clicknote\\lib\\clicknote.cpp",
+    v2,
+    v5,
+    v6,
+    v7);
+LABEL_9:
+  LeaveCriticalSection(&CriticalSection);
+  return v3;
+}

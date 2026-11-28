@@ -1,12 +1,12 @@
 /*
- * XREFs of PmGetPartitionAttributesMbr @ 0x1C0004CCC
+ * XREFs of PmGetPartitionAttributesMbr @ 0x1C0004D1C
  * Callers:
- *     PmSetSnapshotData @ 0x1C000FD58 (PmSetSnapshotData.c)
- *     PartitionIoctlGetPartitionAttributes @ 0x1C0022758 (PartitionIoctlGetPartitionAttributes.c)
+ *     PmSetSnapshotData @ 0x1C00108E8 (PmSetSnapshotData.c)
+ *     PartitionIoctlGetPartitionAttributes @ 0x1C0023C08 (PartitionIoctlGetPartitionAttributes.c)
  * Callees:
- *     memset @ 0x1C000BA40 (memset.c)
- *     PmSetDeviceParameterBinary @ 0x1C00220DC (PmSetDeviceParameterBinary.c)
- *     ?PmReadPartitionAttributesMbr@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAU_PARTITION_ATTRIBUTES_TABLE@@PEAK@Z @ 0x1C0024CC0 (-PmReadPartitionAttributesMbr@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAU_PARTITION_ATTRIBUTES_TABLE@@PEA.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
+ *     PmSetDeviceParameterBinary @ 0x1C002358C (PmSetDeviceParameterBinary.c)
+ *     ?PmReadPartitionAttributesMbr@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAU_PARTITION_ATTRIBUTES_TABLE@@PEAK@Z @ 0x1C00261E4 (-PmReadPartitionAttributesMbr@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAU_PARTITION_ATTRIBUTES_TABLE@@PEA.c)
  */
 
 __int64 __fastcall PmGetPartitionAttributesMbr(KSPIN_LOCK *a1, _QWORD *a2)

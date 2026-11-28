@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?_OnToggleView@@YAJPEAUIUnknown@@PEAUIShellItemArray@@PEAUIBindCtx@@@Z @ 0x180237F20
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie @ 0x18010DC90 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180122960 (_guard_dispatch_icall_nop.c)
+ *     ?ViewControlClick@@YAXPEAUIFolderView2@@@Z @ 0x18038AB5C (-ViewControlClick@@YAXPEAUIFolderView2@@@Z.c)
+ */
+
+__int64 __fastcall _OnToggleView(struct IUnknown *a1, struct IShellItemArray *a2, struct IBindCtx *a3)
+{
+  HRESULT v3; // ebx
+  void *ppvOut; // [rsp+20h] [rbp-18h] BYREF
+
+  v3 = IUnknown_QueryService(a1, &IID_IFolderView, &GUID_1af3a467_214f_4298_908e_06b03e0b39f9, &ppvOut);
+  if ( v3 >= 0 )
+  {
+    ViewControlClick((struct IFolderView2 *)ppvOut);
+    (*(void (__fastcall **)(void *))(*(_QWORD *)ppvOut + 16LL))(ppvOut);
+  }
+  return (unsigned int)v3;
+}

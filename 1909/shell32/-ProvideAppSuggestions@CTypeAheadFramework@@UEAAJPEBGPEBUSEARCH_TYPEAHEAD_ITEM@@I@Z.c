@@ -1,0 +1,85 @@
+/*
+ * XREFs of ?ProvideAppSuggestions@CTypeAheadFramework@@UEAAJPEBGPEBUSEARCH_TYPEAHEAD_ITEM@@I@Z @ 0x1804DAE10
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$CComPtr@UIShellTaskScheduler@@@ATL@@QEAA@XZ @ 0x1800D2540 (--1-$CComPtr@UIShellTaskScheduler@@@ATL@@QEAA@XZ.c)
+ *     _guard_dispatch_icall_nop @ 0x1801183B0 (_guard_dispatch_icall_nop.c)
+ *     ?_EnsureCapacity@?$CTSimpleArray@PEAU_ITEMIDLIST_ABSOLUTE@@$0PPPPPPPO@V?$CTPolicyCoTaskMem@PEAU_ITEMIDLIST_ABSOLUTE@@@@V?$CSimpleArrayStandardCompareHelper@PEAU_ITEMIDLIST_ABSOLUTE@@@@V?$CSimpleArrayStandardMergeHelper@PEAU_ITEMIDLIST_ABSOLUTE@@@@@@QEAAJ_K0@Z @ 0x18019E008 (-_EnsureCapacity@-$CTSimpleArray@PEAU_ITEMIDLIST_ABSOLUTE@@$0PPPPPPPO@V-$CTPolicyCoTaskMem@PEAU_.c)
+ *     ?_IsQueryCurrent@CTypeAheadFramework@@AEAA_NPEBG0@Z @ 0x1804DB6A0 (-_IsQueryCurrent@CTypeAheadFramework@@AEAA_NPEBG0@Z.c)
+ *     ?_ProcessNewResults@CTypeAheadFramework@@AEAAJXZ @ 0x1804DC170 (-_ProcessNewResults@CTypeAheadFramework@@AEAAJXZ.c)
+ *     ?s_CreateInstance@CRichTypeAheadResult@@SAJPEBUSEARCH_TYPEAHEAD_ITEM@@W4SEARCH_TYPEAHEAD_SUGGESTION_SOURCE@@AEBU_GUID@@PEAPEAX@Z @ 0x1804E0750 (-s_CreateInstance@CRichTypeAheadResult@@SAJPEBUSEARCH_TYPEAHEAD_ITEM@@W4SEARCH_TYPEAHEAD_SUGGEST.c)
+ */
+
+__int64 __fastcall CTypeAheadFramework::ProvideAppSuggestions(
+        CTypeAheadFramework *this,
+        const unsigned __int16 *a2,
+        const struct SEARCH_TYPEAHEAD_ITEM *a3,
+        unsigned int a4)
+{
+  int v7; // ebx
+  __int64 v8; // rdx
+  __int64 v9; // r8
+  _WORD *v10; // r11
+  unsigned int v11; // ebp
+  __int64 v12; // rdx
+  _QWORD *v13; // rdx
+  __int64 v15; // [rsp+50h] [rbp+8h] BYREF
+
+  if ( *((_BYTE *)this + 44) && (*((_BYTE *)this + 60) & 4) != 0 )
+  {
+    v7 = 0;
+    if ( CTypeAheadFramework::_IsQueryCurrent(this, a2, 0LL)
+      && (*v10 || (*((_BYTE *)this + 60) & 8) != 0)
+      && !*((_DWORD *)this + 117) )
+    {
+      *((_DWORD *)this + 117) = 1;
+      v11 = 0;
+      if ( a4 >= 0x19 )
+        a4 = 25;
+      if ( a4 )
+      {
+        while ( v7 >= 0 )
+        {
+          v15 = 0LL;
+          v7 = CRichTypeAheadResult::s_CreateInstance((char *)a3 + 64 * (unsigned __int64)v11, v8, v9, &v15);
+          if ( v7 >= 0 )
+          {
+            v7 = 0;
+            v12 = *((_QWORD *)this + 55);
+            if ( v12 != *((_QWORD *)this + 57)
+              || (v7 = CTSimpleArray<_ITEMIDLIST_ABSOLUTE *,4294967294,CTPolicyCoTaskMem<_ITEMIDLIST_ABSOLUTE *>,CSimpleArrayStandardCompareHelper<_ITEMIDLIST_ABSOLUTE *>,CSimpleArrayStandardMergeHelper<_ITEMIDLIST_ABSOLUTE *>>::_EnsureCapacity(
+                         (__int64)this + 432,
+                         v12 + 1),
+                  v7 >= 0) )
+            {
+              v13 = (_QWORD *)(*((_QWORD *)this + 54) + 8 * (*((_QWORD *)this + 55))++);
+              if ( v13 )
+              {
+                *v13 = v15;
+                if ( v15 )
+                  (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 8LL))(v15);
+              }
+            }
+          }
+          ATL::CComPtr<IShellTaskScheduler>::~CComPtr<IShellTaskScheduler>(&v15);
+          if ( ++v11 >= a4 )
+          {
+            if ( v7 < 0 )
+              return (unsigned int)v7;
+            return (unsigned int)CTypeAheadFramework::_ProcessNewResults(this);
+          }
+        }
+      }
+      else
+      {
+        return (unsigned int)CTypeAheadFramework::_ProcessNewResults(this);
+      }
+    }
+  }
+  else
+  {
+    return (unsigned int)-2147467259;
+  }
+  return (unsigned int)v7;
+}

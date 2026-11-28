@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??R?$default_delete@VGetWNFStateActionDef@Diagnostics@Microsoft@@@std@@QEBAXPEAVGetWNFStateActionDef@Diagnostics@Microsoft@@@Z @ 0x1801777CC
+ * Callers:
+ *     ??1?$unique_ptr@VGetWNFStateActionDef@Diagnostics@Microsoft@@U?$default_delete@VGetWNFStateActionDef@Diagnostics@Microsoft@@@std@@@std@@QEAA@XZ @ 0x18023CFC0 (--1-$unique_ptr@VGetWNFStateActionDef@Diagnostics@Microsoft@@U-$default_delete@VGetWNFStateActio.c)
+ *     ?_Destroy@?$_Ref_count_resource@PEAVGetWNFStateActionDef@Diagnostics@Microsoft@@U?$default_delete@VGetWNFStateActionDef@Diagnostics@Microsoft@@@std@@@std@@EEAAXXZ @ 0x18023E040 (-_Destroy@-$_Ref_count_resource@PEAVGetWNFStateActionDef@Diagnostics@Microsoft@@U-$default_delet.c)
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop @ 0x18030A970 (_guard_xfg_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall std::default_delete<Microsoft::Diagnostics::GetWNFStateActionDef>::operator()(
+        __int64 a1,
+        __int64 a2)
+{
+  __int64 result; // rax
+
+  if ( a2 )
+    return (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)a2 + 64LL))(a2, 1LL);
+  return result;
+}

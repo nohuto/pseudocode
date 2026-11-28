@@ -1,0 +1,43 @@
+/*
+ * XREFs of ?PostMoveItem@CRecycleBinBase@@UEAAJKPEAUIShellItem@@0PEBGJ0@Z @ 0x180400010
+ * Callers:
+ *     <none>
+ * Callees:
+ *     PathComparePaths @ 0x180091520 (PathComparePaths.c)
+ *     __security_check_cookie @ 0x1800DF240 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1800ECC70 (_guard_dispatch_icall_nop.c)
+ *     ?_RemoveRecycleData@CRecycleBinBase@@IEAAJPEBG@Z @ 0x1804015D8 (-_RemoveRecycleData@CRecycleBinBase@@IEAAJPEBG@Z.c)
+ */
+
+__int64 __fastcall CRecycleBinBase::PostMoveItem(
+        CRecycleBinBase *this,
+        __int64 a2,
+        struct IShellItem *a3,
+        struct IShellItem *a4,
+        const unsigned __int16 *a5,
+        int a6,
+        struct IShellItem *a7)
+{
+  CRecycleBinBase *v8; // rcx
+  LPCWCH lpString1; // [rsp+20h] [rbp-28h] BYREF
+  LPVOID pv; // [rsp+28h] [rbp-20h] BYREF
+
+  if ( a6 >= 0
+    && a7
+    && ((int (__fastcall *)(struct IShellItem *, __int64, LPCWCH *))a3->lpVtbl->GetDisplayName)(
+         a3,
+         2147844096LL,
+         &lpString1) >= 0 )
+  {
+    if ( (PathComparePaths(*((WCHAR **)this + 5), lpString1) & 4) != 0
+      && ((int (__fastcall *)(struct IShellItem *, __int64, LPVOID *))a7->lpVtbl->GetDisplayName)(a7, 2147844096LL, &pv) >= 0 )
+    {
+      if ( *((_DWORD *)this + 13) )
+        *((_DWORD *)this + 14) = 1;
+      CRecycleBinBase::_RemoveRecycleData(v8, lpString1);
+      CoTaskMemFree(pv);
+    }
+    CoTaskMemFree((LPVOID)lpString1);
+  }
+  return 0LL;
+}

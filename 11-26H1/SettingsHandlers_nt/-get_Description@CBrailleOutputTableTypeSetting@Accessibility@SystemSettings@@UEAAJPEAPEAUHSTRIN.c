@@ -1,0 +1,43 @@
+/*
+ * XREFs of ?get_Description@CBrailleOutputTableTypeSetting@Accessibility@SystemSettings@@UEAAJPEAPEAUHSTRING__@@@Z @ 0x180048A10
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18001A390 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?Set@HString@Wrappers@WRL@Microsoft@@QEAAJPEBGI@Z @ 0x1800432A8 (-Set@HString@Wrappers@WRL@Microsoft@@QEAAJPEBGI@Z.c)
+ */
+
+__int64 __fastcall SystemSettings::Accessibility::CBrailleOutputTableTypeSetting::get_Description(
+        SystemSettings::Accessibility::CBrailleOutputTableTypeSetting *this,
+        HSTRING *a2)
+{
+  HRESULT v3; // eax
+  unsigned __int32 v4; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  HSTRING string; // [rsp+38h] [rbp+10h] BYREF
+
+  *a2 = 0LL;
+  string = 0LL;
+  v3 = Microsoft::WRL::Wrappers::HString::Set(
+         &string,
+         (const WCHAR *)L"SystemSettings_Accessibility_Braille_Output_Table_TableTypeDescription",
+         0x46u);
+  v4 = v3;
+  if ( v3 >= 0 )
+  {
+    *a2 = string;
+    string = 0LL;
+    WindowsDeleteString(0LL);
+    return 0LL;
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)0xC69,
+      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
+      (const char *)(unsigned int)v3);
+    WindowsDeleteString(string);
+    return v4;
+  }
+}

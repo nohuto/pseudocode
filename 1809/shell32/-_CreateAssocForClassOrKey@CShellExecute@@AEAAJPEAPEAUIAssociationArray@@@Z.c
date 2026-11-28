@@ -1,0 +1,53 @@
+/*
+ * XREFs of ?_CreateAssocForClassOrKey@CShellExecute@@AEAAJPEAPEAUIAssociationArray@@@Z @ 0x1801BCC1C
+ * Callers:
+ *     ?_DoExecute@CShellExecute@@AEAAXXZ @ 0x1800478D0 (-_DoExecute@CShellExecute@@AEAAXXZ.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ @ 0x1800162FC (-InternalRelease@-$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     __security_check_cookie @ 0x18010DC90 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180122960 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CShellExecute::_CreateAssocForClassOrKey(CShellExecute *this, struct IAssociationArray **a2)
+{
+  HRESULT v4; // ebx
+  __int64 v5; // r9
+  __int64 v6; // r8
+  CLSID clsid; // [rsp+30h] [rbp-28h] BYREF
+  void *ppv; // [rsp+40h] [rbp-18h] BYREF
+
+  *a2 = 0LL;
+  ppv = 0LL;
+  clsid = CLSID_QueryAssociations;
+  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&ppv);
+  v4 = AssocCreate(&clsid, &GUID_c46ca590_3c3f_11d2_bee6_0000f805ca57, &ppv);
+  if ( v4 < 0 )
+    goto LABEL_9;
+  if ( (*((_BYTE *)this + 176) & 3) == 3 )
+  {
+    v5 = *((_QWORD *)this + 14);
+    v6 = 0LL;
+  }
+  else
+  {
+    if ( (*((_DWORD *)this + 44) & 0x10003) != 1 )
+      goto LABEL_7;
+    v6 = *((_QWORD *)this + 13);
+    v5 = 0LL;
+  }
+  v4 = (*(__int64 (__fastcall **)(void *, _QWORD, __int64, __int64, _QWORD))(*(_QWORD *)ppv + 24LL))(
+         ppv,
+         0LL,
+         v6,
+         v5,
+         0LL);
+LABEL_7:
+  if ( v4 >= 0 )
+    v4 = (**(__int64 (__fastcall ***)(void *, GUID *, struct IAssociationArray **))ppv)(
+           ppv,
+           &GUID_61caee39_2e2f_4f70_886d_01b8935d3894,
+           a2);
+LABEL_9:
+  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&ppv);
+  return (unsigned int)v4;
+}

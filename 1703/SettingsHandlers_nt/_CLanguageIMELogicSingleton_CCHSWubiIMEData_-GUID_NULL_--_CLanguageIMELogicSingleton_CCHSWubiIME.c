@@ -1,0 +1,14 @@
+/*
+ * XREFs of _CLanguageIMELogicSingleton_CCHSWubiIMEData_&GUID_NULL_::_CLanguageIMELogicSingleton_CCHSWubiIMEData_&GUID_NULL__::_1_::dtor$0 @ 0x180019A58
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+int __fastcall CLanguageIMELogicSingleton_CCHSWubiIMEData__GUID_NULL_::_CLanguageIMELogicSingleton_CCHSWubiIMEData__GUID_NULL__::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2)
+{
+  return SystemSettings::DataModel::CSingletonHelper<SystemSettings::DataModel::MbnSimPinEventData>::~CSingletonHelper<SystemSettings::DataModel::MbnSimPinEventData>(*(_QWORD *)(a2 + 64));
+}

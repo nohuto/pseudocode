@@ -1,0 +1,129 @@
+/*
+ * XREFs of TxfCheckName @ 0x1C002C7B4
+ * Callers:
+ *     NtfsAddNameToParent @ 0x1C011E878 (NtfsAddNameToParent.c)
+ * Callees:
+ *     memmove @ 0x1C0033DC0 (memmove.c)
+ *     TxfLookupIsoName @ 0x1C0171B40 (TxfLookupIsoName.c)
+ *     TxfLookupNextIsoName @ 0x1C0171BD8 (TxfLookupNextIsoName.c)
+ */
+
+__int64 __fastcall TxfCheckName(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+{
+  const void *v7; // rdi
+  __int64 v8; // rax
+  __int64 v9; // r8
+  __int64 v10; // rsi
+  unsigned int v11; // ebx
+  __int16 v12; // ax
+  __int64 v13; // rax
+  __int64 v14; // rcx
+  __int64 v15; // rax
+  __int16 v16; // dx
+  unsigned __int16 v17; // cx
+  __int16 v18; // ax
+  bool v19; // zf
+  __int64 v21; // [rsp+30h] [rbp-48h] BYREF
+  _OWORD v22[4]; // [rsp+38h] [rbp-40h] BYREF
+  __int64 v23; // [rsp+80h] [rbp+8h] BYREF
+  __int64 v24; // [rsp+88h] [rbp+10h]
+
+  v24 = a2;
+  v22[0] = 0LL;
+  v7 = 0LL;
+  v23 = 0LL;
+  v21 = 0LL;
+  if ( (*(_DWORD *)(a1 + 428) & 0x80000) != 0 )
+    return 2LL;
+  ExAcquireResourceSharedLite(*(PERESOURCE *)(*(_QWORD *)(*(_QWORD *)(a2 + 512) + 64LL) + 136LL), 1u);
+  LOWORD(v22[0]) = 0;
+  WORD1(v22[0]) = (unsigned __int8)(*(_WORD *)a3 >> 1);
+  *((_QWORD *)&v22[0] + 1) = *(_QWORD *)(a3 + 8);
+  v8 = TxfLookupIsoName(*(_QWORD *)(a2 + 512), v22, 0LL, 0LL, &v23);
+  if ( v8 )
+  {
+    if ( (unsigned __int16)((*(_WORD *)v8 & 3) - 1) > 1u )
+      v10 = 0LL;
+    else
+      v10 = *(_QWORD *)(v8 + 8);
+    v11 = 2;
+    if ( (*(_WORD *)v8 & 2) != 0 )
+    {
+      if ( v10 )
+      {
+        if ( (*(_BYTE *)v10 & 0x10) != 0 )
+        {
+LABEL_29:
+          v11 = 0;
+        }
+        else
+        {
+          LOWORD(v22[0]) = 4;
+          WORD1(v22[0]) = *(unsigned __int8 *)(v10 + 2);
+          v12 = *(_WORD *)v10 & 3;
+          if ( v12 )
+          {
+            if ( v12 == 1 )
+            {
+              v13 = v10 + 16;
+            }
+            else
+            {
+              v19 = v12 == 2;
+              v13 = v10 + 102;
+              if ( !v19 )
+                v13 = 0LL;
+            }
+          }
+          else
+          {
+            v13 = *(_QWORD *)(v10 + 8);
+          }
+          *((_QWORD *)&v22[0] + 1) = v13;
+          while ( 1 )
+          {
+            v14 = *(_QWORD *)(a2 + 512);
+            v15 = v21 ? TxfLookupNextIsoName(v14, v22, v9, &v21, &v23) : TxfLookupIsoName(v14, v22, 0LL, &v21, &v23);
+            if ( !v15 )
+              break;
+            v16 = *(_WORD *)v15;
+            if ( (*(_WORD *)v15 & 1) != 0 && v23 != *(_QWORD *)(v15 + 8)
+              || (v16 & 2) != 0 && (v23 != v15 || (v16 & 0x10) != 0) )
+            {
+              goto LABEL_29;
+            }
+          }
+          v17 = 2 * *(unsigned __int8 *)(v10 + 2);
+          *(_WORD *)a4 = v17;
+          v18 = *(_WORD *)v10 & 3;
+          if ( v18 )
+          {
+            if ( v18 == 1 )
+            {
+              v7 = (const void *)(v10 + 16);
+            }
+            else if ( v18 == 2 )
+            {
+              v7 = (const void *)(v10 + 102);
+            }
+          }
+          else
+          {
+            v7 = *(const void **)(v10 + 8);
+          }
+          memmove(*(void **)(a4 + 8), v7, v17);
+        }
+      }
+    }
+    else
+    {
+      v11 = 1;
+    }
+  }
+  else
+  {
+    v11 = 2;
+  }
+  ExReleaseResourceLite(*(PERESOURCE *)(*(_QWORD *)(*(_QWORD *)(a2 + 512) + 64LL) + 136LL));
+  return v11;
+}

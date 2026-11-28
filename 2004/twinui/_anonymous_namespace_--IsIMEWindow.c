@@ -1,0 +1,29 @@
+/*
+ * XREFs of _anonymous_namespace_::IsIMEWindow @ 0x1802B4360
+ * Callers:
+ *     _lambda_b8ac599f0af7193382f00718b58ebadf_::operator() @ 0x1802B17DC (_lambda_b8ac599f0af7193382f00718b58ebadf_--operator().c)
+ * Callees:
+ *     __security_check_cookie @ 0x1800B65B0 (__security_check_cookie.c)
+ *     ?Return_GetLastError@in1diag3@details@wil@@YAJPEAXIPEBD@Z @ 0x18010F398 (-Return_GetLastError@in1diag3@details@wil@@YAJPEAXIPEBD@Z.c)
+ */
+
+__int64 __fastcall anonymous_namespace_::IsIMEWindow(HWND a1, _BYTE *a2)
+{
+  const char *v3; // r9
+  WCHAR ClassName[8]; // [rsp+20h] [rbp-28h] BYREF
+  int v6; // [rsp+30h] [rbp-18h]
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+
+  *a2 = 0;
+  v6 = 0;
+  *(_OWORD *)ClassName = 0LL;
+  if ( !GetClassNameW(a1, ClassName, 10) )
+    return wil::details::in1diag3::Return_GetLastError(
+             retaddr,
+             (void *)0x648,
+             (__int64)"shell\\twinui\\notes\\notesmanager\\lib\\notesmanager.cpp",
+             v3);
+  if ( !wcsncmp((const wchar_t *)ClassName, L"IME", 3uLL) )
+    *a2 = 1;
+  return 0LL;
+}

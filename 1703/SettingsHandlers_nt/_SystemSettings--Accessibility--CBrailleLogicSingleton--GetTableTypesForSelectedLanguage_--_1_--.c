@@ -1,0 +1,14 @@
+/*
+ * XREFs of _SystemSettings::Accessibility::CBrailleLogicSingleton::GetTableTypesForSelectedLanguage_::_1_::dtor$0 @ 0x1800613FF
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall SystemSettings::Accessibility::CBrailleLogicSingleton::GetTableTypesForSelectedLanguage_::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2)
+{
+  return std::vector<std::wstring const>::~vector<std::wstring const,std::allocator<std::wstring const>>(a2 + 48);
+}

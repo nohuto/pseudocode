@@ -1,0 +1,57 @@
+/*
+ * XREFs of ?UpdateCloudControllablePropertiesFromSettings@AsimovSyntheticEvent@Diagnostics@Microsoft@@QEAAX_N@Z @ 0x1801AEC98
+ * Callers:
+ *     ?PersistSyntheticEvent@AsimovEventSerializer@Diagnostics@Microsoft@@SAJAEAVAsimovSyntheticEvent@23@V?$bitset@$01@std@@@Z @ 0x18004EAB0 (-PersistSyntheticEvent@AsimovEventSerializer@Diagnostics@Microsoft@@SAJAEAVAsimovSyntheticEvent@.c)
+ * Callees:
+ *     ?_Decref@_Ref_count_base@std@@QEAAXXZ @ 0x18000B554 (-_Decref@_Ref_count_base@std@@QEAAXXZ.c)
+ *     _guard_dispatch_icall_nop @ 0x18002E1A0 (_guard_dispatch_icall_nop.c)
+ *     ?GetTriggerSettings@LifetimeManager@Diagnostics@Microsoft@@QEAA?AUTriggerSettings@23@AEBVITriggerInst@23@VGetTriggerSettingsMode@23@_N@Z @ 0x1800829EC (-GetTriggerSettings@LifetimeManager@Diagnostics@Microsoft@@QEAA-AUTriggerSettings@23@AEBVITrigge.c)
+ *     ?GetCachedGroupInfo@SettingsManager@Diagnostics@Microsoft@@QEAA?AV?$shared_ptr@$$CBUProviderGroupInfo@Diagnostics@Microsoft@@@std@@AEBU_GUID@@@Z @ 0x1800A4544 (-GetCachedGroupInfo@SettingsManager@Diagnostics@Microsoft@@QEAA-AV-$shared_ptr@$$CBUProviderGrou.c)
+ *     ?StampGroupInfoAndToken@AsimovSyntheticEvent@Diagnostics@Microsoft@@QEAAXAEBV?$shared_ptr@$$CBUProviderGroupInfo@Diagnostics@Microsoft@@@std@@@Z @ 0x1801AEC30 (-StampGroupInfoAndToken@AsimovSyntheticEvent@Diagnostics@Microsoft@@QEAAXAEBV-$shared_ptr@$$CBUP.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall Microsoft::Diagnostics::AsimovSyntheticEvent::UpdateCloudControllablePropertiesFromSettings(
+        Microsoft::Diagnostics::AsimovSyntheticEvent *this,
+        char a2)
+{
+  Microsoft::Diagnostics::SettingsManager *v4; // rbx
+  __int128 *v5; // rax
+  __int64 *CachedGroupInfo; // rdx
+  const char *v7; // r9
+  char v8; // al
+  char v9; // cl
+  __int64 v10; // [rsp+38h] [rbp-30h] BYREF
+  std::_Ref_count_base *v11; // [rsp+40h] [rbp-28h]
+  __int64 v12; // [rsp+48h] [rbp-20h]
+  char v13; // [rsp+50h] [rbp-18h]
+
+  v4 = xmmword_180386340;
+  v5 = (__int128 *)(*(__int64 (__fastcall **)(Microsoft::Diagnostics::AsimovSyntheticEvent *))(*(_QWORD *)this + 56LL))(this);
+  CachedGroupInfo = Microsoft::Diagnostics::SettingsManager::GetCachedGroupInfo((__int64)v4, &v10, v5);
+  Microsoft::Diagnostics::AsimovSyntheticEvent::StampGroupInfoAndToken((__int64)this, CachedGroupInfo);
+  if ( v11 )
+    std::_Ref_count_base::_Decref(v11);
+  if ( a2 )
+  {
+    *((_QWORD *)this + 35) = 0x4059000000000000LL;
+  }
+  else
+  {
+    LOBYTE(v7) = 2;
+    Microsoft::Diagnostics::LifetimeManager::GetTriggerSettings(
+      (__int64)&gs_lifetimeManager,
+      (__int64)&v10,
+      (__int64)this,
+      v7);
+    *((_QWORD *)this + 35) = v10;
+    *((_WORD *)this + 135) = (_WORD)v11;
+    *((_WORD *)this + 134) = WORD1(v11);
+    *((_QWORD *)this + 114) = v12;
+    v8 = *((_BYTE *)this + 572);
+    v9 = 64;
+    if ( (v8 & 0x40) == 0 || v13 )
+      v9 = 0;
+    *((_BYTE *)this + 572) = v9 | v8 & 0xBF;
+  }
+}

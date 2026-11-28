@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CConflictDialogData::_ProcessRequestItem_::_1_::dtor$0 @ 0x18046E9EC
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CConflictDialogData::_ProcessRequestItem_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  ATL::CComPtr<IShellItem>::~CComPtr<IShellItem>((__int64 *)(a2 + 72));
+}

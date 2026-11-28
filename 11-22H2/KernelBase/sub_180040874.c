@@ -1,0 +1,32 @@
+/*
+ * XREFs of sub_180040874 @ 0x180040874
+ * Callers:
+ *     sub_180040294 @ 0x180040294 (sub_180040294.c)
+ *     sub_18006AE9C @ 0x18006AE9C (sub_18006AE9C.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall sub_180040874(unsigned __int16 *a1)
+{
+  __int64 v1; // r8
+  int v2; // edx
+  __int64 v3; // r9
+
+  v1 = 0LL;
+  while ( 1 )
+  {
+    v2 = *a1;
+    if ( !(_WORD)v2 )
+      break;
+    if ( (unsigned __int16)(v2 - 45) <= 0x32u && (v3 = 0x43FFFFFF01FF9LL, _bittest64(&v3, (unsigned int)(v2 - 45)))
+      || (unsigned __int16)(v2 - 97) <= 0x19u )
+    {
+      ++a1;
+      if ( (unsigned __int64)++v1 < 0x55 )
+        continue;
+    }
+    return 0LL;
+  }
+  return 1LL;
+}

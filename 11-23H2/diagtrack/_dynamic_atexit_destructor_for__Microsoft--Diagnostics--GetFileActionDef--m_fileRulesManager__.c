@@ -1,0 +1,12 @@
+/*
+ * XREFs of _dynamic_atexit_destructor_for__Microsoft::Diagnostics::GetFileActionDef::m_fileRulesManager__ @ 0x18036D750
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall dynamic_atexit_destructor_for__Microsoft::Diagnostics::GetFileActionDef::m_fileRulesManager__()
+{
+  Microsoft::Diagnostics::FileRulesManager::~FileRulesManager((void **)&Microsoft::Diagnostics::GetFileActionDef::m_fileRulesManager);
+}

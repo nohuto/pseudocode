@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?get_Description@CSlideshowIncludeCameraRoll@Personalization@SystemSettings@@UEAAJPEAPEAUHSTRING__@@@Z @ 0x18016C2A0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?IsOS_OS_ANYSERVER@@YAHXZ @ 0x180168638 (-IsOS_OS_ANYSERVER@@YAHXZ.c)
+ */
+
+__int64 __fastcall SystemSettings::Personalization::CSlideshowIncludeCameraRoll::get_Description(
+        SystemSettings::Personalization::CSlideshowIncludeCameraRoll *this,
+        HSTRING *a2)
+{
+  int v3; // eax
+  HSTRING *v4; // r8
+  wchar_t *v5; // rcx
+
+  v3 = IsOS_OS_ANYSERVER();
+  v5 = L"SystemSettings_Personalize_LockScreenSlideshowIncludeCameraRoll1";
+  if ( !v3 )
+    v5 = L"SystemSettings_Personalize_LockScreenSlideshowIncludeCameraRoll2";
+  return SystemSettings::DataModel::GetResourceStringById((SystemSettings::DataModel *)v5, a2, v4);
+}

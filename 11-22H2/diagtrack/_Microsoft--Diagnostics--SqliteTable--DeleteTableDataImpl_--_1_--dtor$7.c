@@ -1,0 +1,12 @@
+/*
+ * XREFs of _Microsoft::Diagnostics::SqliteTable::DeleteTableDataImpl_::_1_::dtor$7 @ 0x18034ABA7
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Microsoft::Diagnostics::SqliteTable::DeleteTableDataImpl_::_1_::dtor_7(__int64 a1, __int64 a2)
+{
+  std::pair<std::string,unsigned long>::~pair<std::string,unsigned long>((char **)(a2 + 960));
+}

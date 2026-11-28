@@ -1,0 +1,41 @@
+/*
+ * XREFs of ?_OnViewModeAndImageSizeChanged@CListViewHost@@AEAAXW4FOLDERVIEWMODE@@I@Z @ 0x1800CA738
+ * Callers:
+ *     ?OnSettingsChanged@CListViewHost@@UEAAJK@Z @ 0x1800C9ED0 (-OnSettingsChanged@CListViewHost@@UEAAJK@Z.c)
+ * Callees:
+ *     ?_StartListViewDoneEvent@CListViewHost@@AEAAXXZ @ 0x180080730 (-_StartListViewDoneEvent@CListViewHost@@AEAAXXZ.c)
+ *     ?LogicalViewModeFromViewMode@@YA?AW4FOLDERLOGICALVIEWMODE@@W4FOLDERVIEWMODE@@@Z @ 0x1800CCC98 (-LogicalViewModeFromViewMode@@YA-AW4FOLDERLOGICALVIEWMODE@@W4FOLDERVIEWMODE@@@Z.c)
+ *     ?_SwitchToViewModeAndIconSizeWorker@CListViewHost@@AEAAXW4FOLDERVIEWMODE@@0I@Z @ 0x1800CE214 (-_SwitchToViewModeAndIconSizeWorker@CListViewHost@@AEAAXW4FOLDERVIEWMODE@@0I@Z.c)
+ *     McTemplateU0qq_EtwEventWriteTransfer @ 0x180110A44 (McTemplateU0qq_EtwEventWriteTransfer.c)
+ */
+
+void __fastcall CListViewHost::_OnViewModeAndImageSizeChanged(CListViewHost *this, unsigned int a2, unsigned int a3)
+{
+  enum FOLDERVIEWMODE v4; // ebx
+  enum FOLDERVIEWMODE v6; // r10d
+  int v7; // edx
+
+  v4 = a2;
+  if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
+    McTemplateU0qq_EtwEventWriteTransfer(this, &Shell32_DefView_ViewModeChange_Start, a2, a3);
+  v6 = *((_DWORD *)this + 251);
+  if ( v6 != v4 || *((_DWORD *)this + 218) != a3 )
+  {
+    if ( (*((_DWORD *)this + 250) & 0x20) == 0 && v4 != FVM_LIST && LogicalViewModeFromViewMode(v4) == FLVM_ICONS )
+    {
+      if ( v4 == FVM_SMALLICON )
+      {
+        if ( a3 > 0x20 || (v7 & 0x20000) != 0 )
+          v4 = FVM_THUMBNAIL;
+      }
+      else if ( a3 <= 0x20 && (v7 & 0x20000) == 0 )
+      {
+        v4 = FVM_SMALLICON;
+      }
+    }
+    CListViewHost::_SwitchToViewModeAndIconSizeWorker(this, v6, v4, a3);
+    CListViewHost::_StartListViewDoneEvent((HWND *)this);
+  }
+  if ( (Microsoft_Windows_Shell_CoreEnableBits & 4) != 0 )
+    McTemplateU0qq_EtwEventWriteTransfer(this, &Shell32_DefView_ViewModeChange_Stop, (unsigned int)v4, a3);
+}

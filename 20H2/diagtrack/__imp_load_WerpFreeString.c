@@ -1,0 +1,12 @@
+/*
+ * XREFs of __imp_load_WerpFreeString @ 0x1801580E2
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 load_WerpFreeString()
+{
+  return _tailMerge_ext_ms_win_wer_reporting_l1_1_0_dll();
+}

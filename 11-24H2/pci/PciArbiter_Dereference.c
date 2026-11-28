@@ -1,0 +1,12 @@
+/*
+ * XREFs of PciArbiter_Dereference @ 0x140083BA0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall PciArbiter_Dereference(__int64 a1)
+{
+  _InterlockedDecrement((volatile signed __int32 *)(a1 + 88));
+}

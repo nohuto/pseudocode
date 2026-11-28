@@ -1,0 +1,78 @@
+/*
+ * XREFs of ?_TrySimpleInvoke@CISFBand@@IEAA_JPEFBU_ITEMID_CHILD@@@Z @ 0x1805B9DC8
+ * Callers:
+ *     ?_DefWindowProc@CISFBand@@MEAA_JPEAUHWND__@@I_K_J@Z @ 0x180179CF0 (-_DefWindowProc@CISFBand@@MEAA_JPEAUHWND__@@I_K_J@Z.c)
+ *     ?_OnCommand@CISFBand@@MEAA_J_K_J@Z @ 0x1805B9650 (-_OnCommand@CISFBand@@MEAA_J_K_J@Z.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ @ 0x18002F1E8 (-InternalRelease@-$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ?InternalAddRef@?$ComPtr@UIInspectable@@@WRL@Microsoft@@IEBAXXZ @ 0x18003BBF0 (-InternalAddRef@-$ComPtr@UIInspectable@@@WRL@Microsoft@@IEBAXXZ.c)
+ *     ??4?$ComPtr@UIUnknown@@@WRL@Microsoft@@QEAAAEAV012@PEAUIUnknown@@@Z @ 0x1800EB8F0 (--4-$ComPtr@UIUnknown@@@WRL@Microsoft@@QEAAAEAV012@PEAUIUnknown@@@Z.c)
+ *     __security_check_cookie @ 0x180109700 (__security_check_cookie.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x180134750 (_guard_xfg_dispatch_icall_nop.c)
+ *     ?SHTraceSQMCount@@YAXPEBU_EVENT_DESCRIPTOR@@K@Z @ 0x1801FF25C (-SHTraceSQMCount@@YAXPEBU_EVENT_DESCRIPTOR@@K@Z.c)
+ *     ??$MakeAndInitialize@VCLauncherUIMode@@V1@W4EC_HOST_UI_MODE@@W4LAUNCHER_SERVICES_OPTIONS@@PEAUIUnknown@@@Details@WRL@Microsoft@@YAJPEAPEAVCLauncherUIMode@@$$QEAW4EC_HOST_UI_MODE@@$$QEAW4LAUNCHER_SERVICES_OPTIONS@@$$QEAPEAUIUnknown@@@Z @ 0x1805B6950 (--$MakeAndInitialize@VCLauncherUIMode@@V1@W4EC_HOST_UI_MODE@@W4LAUNCHER_SERVICES_OPTIONS@@PEAUIU.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall CISFBand::_TrySimpleInvoke(__int64 dwAttrb, const struct _ITEMID_CHILD *a2)
+{
+  __int64 v2; // rbx
+  __int64 v3; // rsi
+  int (__fastcall *v4)(__int64, __int64, __int64, const struct _ITEMID_CHILD **, GUID *, _QWORD, __int64 *); // rdi
+  __int64 v5; // r12
+  __int64 v6; // rax
+  const WCHAR *v7; // rsi
+  HWND WindowW; // rdi
+  __int64 v9; // rdx
+  __int64 v11; // [rsp+40h] [rbp-40h] BYREF
+  int v12; // [rsp+48h] [rbp-38h] BYREF
+  int v13; // [rsp+4Ch] [rbp-34h] BYREF
+  __int64 v14; // [rsp+50h] [rbp-30h] BYREF
+  __int64 v15; // [rsp+58h] [rbp-28h] BYREF
+  const struct _ITEMID_CHILD *v16; // [rsp+60h] [rbp-20h] BYREF
+  __int64 v17; // [rsp+68h] [rbp-18h] BYREF
+
+  v2 = dwAttrb;
+  v16 = a2;
+  v3 = *(_QWORD *)(dwAttrb + 320);
+  v4 = *(int (__fastcall **)(__int64, __int64, __int64, const struct _ITEMID_CHILD **, GUID *, _QWORD, __int64 *))(*(_QWORD *)v3 + 80LL);
+  v5 = dwAttrb + 104;
+  v6 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)(dwAttrb + 104) + 120LL))(dwAttrb + 104);
+  if ( v4(v3, v6, 1LL, &v16, &GUID_000214e4_0000_0000_c000_000000000046, 0LL, &v15) >= 0 )
+  {
+    GetKeyState(18);
+    GetKeyState(16);
+    if ( (*(unsigned int (__fastcall **)(__int64))(*(_QWORD *)v5 + 288LL))(v5) )
+      SHTraceSQMCount(&ShellTraceId_Taskbar_Quicklaunch_Item_Launch, 603);
+    v11 = v2;
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v11);
+    v7 = *(const WCHAR **)(v2 + 344);
+    WindowW = FindWindowW(L"Shell_TrayWnd", 0LL);
+    if ( WindowW && WindowW == GetAncestor(*(HWND *)(v2 + 344), 3u) )
+    {
+      v7 = 0LL;
+      v17 = 0LL;
+      v14 = v2;
+      v12 = 64;
+      v13 = 0;
+      Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v17);
+      if ( (int)Microsoft::WRL::Details::MakeAndInitialize<CLauncherUIMode,CLauncherUIMode,enum EC_HOST_UI_MODE,enum LAUNCHER_SERVICES_OPTIONS,IUnknown *>(
+                  &v17,
+                  &v13,
+                  &v12,
+                  &v14) >= 0 )
+      {
+        v9 = v17 + 40;
+        if ( !v17 )
+          v9 = 0LL;
+        Microsoft::WRL::ComPtr<IUnknown>::operator=(&v11, v9);
+        LODWORD(v2) = v11;
+      }
+      Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v17);
+    }
+    SHInvokeCommandOnContextMenuEx(v7, v2);
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 16LL))(v15);
+    Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v11);
+  }
+  return 0LL;
+}

@@ -1,0 +1,215 @@
+/*
+ * XREFs of TcpLoopbackTcbSend @ 0x1C00A9BE0
+ * Callers:
+ *     TcpTlConnectionSendCalloutRoutine @ 0x1C001A3F0 (TcpTlConnectionSendCalloutRoutine.c)
+ *     TcpResumeLoopbackTcbSend @ 0x1C00A9A70 (TcpResumeLoopbackTcbSend.c)
+ *     TcpEnqueueLoopbackTcbSend @ 0x1C011A9B4 (TcpEnqueueLoopbackTcbSend.c)
+ *     TcpDisconnectLoopbackTcb @ 0x1C011D930 (TcpDisconnectLoopbackTcb.c)
+ * Callees:
+ *     WfpIsOffloadPossibleEx @ 0x1C001D7B0 (WfpIsOffloadPossibleEx.c)
+ *     TcpUpdatePathInfoTcb @ 0x1C001E080 (TcpUpdatePathInfoTcb.c)
+ *     TcpCleanupTcbWorkQueueRoutine @ 0x1C003EA30 (TcpCleanupTcbWorkQueueRoutine.c)
+ *     TcpAcceptFin @ 0x1C0040FD0 (TcpAcceptFin.c)
+ *     TcpAbortTcbDelivery @ 0x1C006C108 (TcpAbortTcbDelivery.c)
+ *     TcpDereferenceTcb @ 0x1C006C530 (TcpDereferenceTcb.c)
+ *     TcpComputeRtoTcbSend @ 0x1C00A14D8 (TcpComputeRtoTcbSend.c)
+ *     TcpDeliverLoopbackDataToClient @ 0x1C00A9EC0 (TcpDeliverLoopbackDataToClient.c)
+ *     TcpCompleteLoopbackTcbSendBlock @ 0x1C00B1B8C (TcpCompleteLoopbackTcbSendBlock.c)
+ *     __security_check_cookie @ 0x1C00B3BB0 (__security_check_cookie.c)
+ *     Template_pqqqqqqqq @ 0x1C011BEC8 (Template_pqqqqqqqq.c)
+ *     TcpDeliverLoopbackFinToClient @ 0x1C0121794 (TcpDeliverLoopbackFinToClient.c)
+ *     TcpFinAcknowledged @ 0x1C012FC74 (TcpFinAcknowledged.c)
+ */
+
+void __fastcall TcpLoopbackTcbSend(int *SpinLock, KIRQL a2)
+{
+  KIRQL v2; // bp
+  int v4; // eax
+  __int64 v5; // rax
+  KSPIN_LOCK v6; // r15
+  char v7; // r14
+  KSPIN_LOCK v8; // r12
+  bool v9; // al
+  char v10; // r14
+  char v11; // al
+  __int64 v12; // rdi
+  KIRQL v13; // r13
+  _DWORD *v14; // r8
+  __int64 v15; // rbp
+  unsigned __int16 v16; // dx
+  __int64 v17; // r9
+  __int64 v18; // rdx
+  char v19; // al
+  KSPIN_LOCK v20; // rcx
+  __int64 v21; // rdx
+  __int64 v22; // r8
+  char v23; // al
+  unsigned int v24; // ebx
+  __int16 v25; // [rsp+20h] [rbp-A8h]
+  __int64 *v26; // [rsp+28h] [rbp-A0h]
+  __int64 v27; // [rsp+30h] [rbp-98h]
+  __int16 v28; // [rsp+60h] [rbp-68h] BYREF
+  char v29; // [rsp+62h] [rbp-66h]
+  char v30; // [rsp+63h] [rbp-65h]
+  _BYTE v31[4]; // [rsp+64h] [rbp-64h] BYREF
+  KSPIN_LOCK v32; // [rsp+68h] [rbp-60h] BYREF
+  _QWORD v33[2]; // [rsp+70h] [rbp-58h] BYREF
+
+  v2 = a2;
+  if ( *((char *)SpinLock + 578) >= 0 )
+    goto LABEL_33;
+  v4 = SpinLock[29];
+  if ( (v4 & 0x400000) != 0 )
+  {
+    SpinLock[29] = v4 | 0x10000;
+LABEL_33:
+    KeReleaseSpinLock((PKSPIN_LOCK)SpinLock, a2);
+    return;
+  }
+  while ( 1 )
+  {
+    v5 = SpinLock[27];
+    SpinLock[29] &= ~0x10000u;
+    v6 = *((_QWORD *)SpinLock + 33);
+    v7 = TcpThFlags[v5];
+    if ( v6 )
+    {
+      v8 = *((_QWORD *)SpinLock + 35);
+      v32 = *((_QWORD *)SpinLock + 34);
+      *((_QWORD *)SpinLock + 34) = 0LL;
+      *((_QWORD *)SpinLock + 35) = 0LL;
+      *((_QWORD *)SpinLock + 33) = 0LL;
+    }
+    else
+    {
+      v32 = 0LL;
+      v8 = 0LL;
+      v6 = 0LL;
+    }
+    v9 = (v7 & 2) != 0;
+    v10 = v7 & 1;
+    v11 = (v10 != 0) + v9;
+    if ( !v6 && !v11 )
+    {
+LABEL_28:
+      KeReleaseSpinLock((PKSPIN_LOCK)SpinLock, v2);
+      return;
+    }
+    v12 = *((_QWORD *)SpinLock + 4);
+    _InterlockedIncrement((volatile signed __int32 *)(v12 + 104));
+    SpinLock[29] |= 0x400000u;
+    KeReleaseSpinLock((PKSPIN_LOCK)SpinLock, v2);
+    v13 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)v12);
+    if ( (*(_BYTE *)(v12 + 120) & 2) != 0 )
+      break;
+    v14 = *(_DWORD **)(v12 + 24);
+    if ( v14[7] != *(_DWORD *)(v12 + 652) || v14[6] != *(_DWORD *)(**(_QWORD **)(*(_QWORD *)v14 + 8LL) + 4LL) )
+      TcpUpdatePathInfoTcb(v12);
+    v15 = *(_QWORD *)(v12 + 632);
+    v16 = *(_WORD *)(*(_QWORD *)(v12 + 16) + 24LL);
+    v17 = *(unsigned __int16 *)(v12 + 112);
+    v27 = *(_QWORD *)(v12 + 656);
+    v26 = *(__int64 **)(v12 + 24);
+    v25 = *(_WORD *)(v12 + 114);
+    v28 = 256;
+    v29 = 0;
+    if ( (int)WfpIsOffloadPossibleEx(v15, v16, (__int64)v26, v17, v25, v26, v27, 0, &v28) < 0
+      || (int)KfdCheckOffloadFastLayers((unsigned __int8)v28, v31) < 0 )
+    {
+      goto LABEL_36;
+    }
+    v19 = v30;
+    if ( !v31[0] )
+    {
+      v19 = v30 & 0xF0;
+      v30 &= 0xF0u;
+    }
+    if ( (v19 & 1) == 0 || !HIBYTE(v28) && *(_QWORD *)(v15 + 616) )
+    {
+LABEL_36:
+      TcpAbortTcbDelivery(v12, 0xC0000241);
+      KeReleaseSpinLock((PKSPIN_LOCK)v12, v13);
+      v22 = 3221226049LL;
+      goto LABEL_53;
+    }
+    v20 = v32;
+    *(_QWORD *)(v12 + 368) += v6;
+    if ( v20 )
+    {
+      if ( *(_QWORD *)(v12 + 392) )
+        **(_QWORD **)(v12 + 400) = v20;
+      else
+        *(_QWORD *)(v12 + 392) = v20;
+      *(_QWORD *)(v12 + 400) = v8;
+    }
+    if ( v10 )
+    {
+      *(_WORD *)(v12 + 120) |= 8u;
+      LOBYTE(v18) = 1;
+      TcpAcceptFin(v12, v18, 0LL);
+    }
+    if ( (Microsoft_Windows_TCPIPEnableBits & 0x80000) != 0
+      && dword_1C01C00E4 == 1
+      && (!TcpipTraceFiltersExist || (*((_WORD *)SpinLock + 289) & 0x1000) != 0) )
+    {
+      v33[0] = SpinLock;
+      v33[1] = 0LL;
+      v23 = TcpComputeRtoTcbSend((__int64)SpinLock);
+      Template_pqqqqqqqq(
+        SpinLock[83],
+        (unsigned int)&TCP_DATA_TRANSFER_SEND,
+        (unsigned int)v33,
+        (_DWORD)SpinLock,
+        SpinLock[48],
+        SpinLock[38],
+        v6,
+        SpinLock[32],
+        SpinLock[124],
+        SpinLock[125],
+        v23,
+        SpinLock[83]);
+    }
+    if ( *(_QWORD *)(v12 + 368) )
+    {
+      TcpDeliverLoopbackDataToClient((PKSPIN_LOCK)v12);
+    }
+    else if ( (*(_DWORD *)(v12 + 116) & 0x80u) != 0 )
+    {
+      TcpDeliverLoopbackFinToClient((PKSPIN_LOCK)v12);
+    }
+    KeReleaseSpinLock((PKSPIN_LOCK)v12, v13);
+    v2 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)SpinLock);
+    if ( _InterlockedExchangeAdd((volatile signed __int32 *)(v12 + 104), 0xFFFFFFFF) == 1 )
+    {
+      if ( (*(_DWORD *)(v12 + 116) & 1) != 0 && KeGetCurrentIrql() )
+      {
+        NetioInsertWorkQueue(&TcpCleanupTcbWorkQueue, v12 + 480);
+      }
+      else
+      {
+        *(_QWORD *)(v12 + 480) = 0LL;
+        TcpCleanupTcbWorkQueueRoutine((_QWORD *)(v12 + 480));
+      }
+    }
+    if ( v10 )
+      TcpFinAcknowledged((PKSPIN_LOCK)SpinLock);
+    SpinLock[29] &= ~0x400000u;
+    if ( (_bittest(SpinLock + 29, 0x10u) & ((SpinLock[30] & 2) == 0)) == 0 )
+      goto LABEL_28;
+  }
+  if ( (*(_DWORD *)(v12 + 580) & 0x10) != 0 )
+  {
+    v24 = -1073741299;
+  }
+  else
+  {
+    v24 = -1073741436;
+    if ( (*(_DWORD *)(v12 + 116) & 0x400) != 0 )
+      v24 = -1073741247;
+  }
+  KeReleaseSpinLock((PKSPIN_LOCK)v12, v13);
+  v22 = v24;
+LABEL_53:
+  TcpCompleteLoopbackTcbSendBlock(&v32, v21, v22);
+  TcpDereferenceTcb(v12);
+}

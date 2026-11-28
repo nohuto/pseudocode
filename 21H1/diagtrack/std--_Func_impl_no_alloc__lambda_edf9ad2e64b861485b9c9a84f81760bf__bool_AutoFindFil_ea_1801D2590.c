@@ -1,0 +1,26 @@
+/*
+ * XREFs of std::_Func_impl_no_alloc__lambda_edf9ad2e64b861485b9c9a84f81760bf__bool_AutoFindFile_const_&_::_Do_call @ 0x1801D2590
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?push_back@?$vector@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$allocator@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@2@@std@@QEAAX$$QEAV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@2@@Z @ 0x180051D98 (-push_back@-$vector@V-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@V-$allocato.c)
+ *     ?_Tidy_deallocate@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@AEAAXXZ @ 0x180079740 (-_Tidy_deallocate@-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@AEAAXXZ.c)
+ *     ?getFullFilePath@AutoFindFile@@QEBA?AV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@XZ @ 0x180137D24 (-getFullFilePath@AutoFindFile@@QEBA-AV-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@.c)
+ *     __security_check_cookie @ 0x180163610 (__security_check_cookie.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+char __fastcall std::_Func_impl_no_alloc__lambda_edf9ad2e64b861485b9c9a84f81760bf__bool_AutoFindFile_const___::_Do_call(
+        __int64 a1,
+        __int64 a2)
+{
+  __int64 v2; // rbx
+  _OWORD *FullFilePath; // rax
+  _OWORD v5[2]; // [rsp+20h] [rbp-38h] BYREF
+
+  v2 = *(_QWORD *)(a1 + 8);
+  FullFilePath = AutoFindFile::getFullFilePath(a2, v5);
+  std::vector<std::wstring>::push_back(v2, (__int64)FullFilePath);
+  std::wstring::_Tidy_deallocate((__int64)v5);
+  return 1;
+}

@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?Initialize@CBluetoothRadioInstanceList@DataModel@SystemSettings@@MEAAJXZ @ 0x1801AAA00
+ * Callers:
+ *     ??0CBluetoothRadioInstanceList@DataModel@SystemSettings@@QEAA@XZ @ 0x1801A9AEC (--0CBluetoothRadioInstanceList@DataModel@SystemSettings@@QEAA@XZ.c)
+ * Callees:
+ *     ?InternalUnlock@SyncLockCriticalSection@Details@Wrappers@WRL@Microsoft@@AEAAXXZ @ 0x180026C78 (-InternalUnlock@SyncLockCriticalSection@Details@Wrappers@WRL@Microsoft@@AEAAXXZ.c)
+ *     ?InternalRelease@?$ComPtr@V?$AgileObservableVector@PEAUIInspectable@@U?$DefaultEqualityPredicate@PEAUIInspectable@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUIInspectable@@@3456@@Internal@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180046380 (-InternalRelease@-$ComPtr@V-$AgileObservableVector@PEAUIInspectable@@U-$DefaultEqualityPredicate.c)
+ *     ?BuildRadioInstanceCollection@CRadioDataManagerSingleton@DataModel@SystemSettings@@QEAAJW4RadioListDeviceType@23@PEAPEAV?$AgileObservableVector@PEAUISettingItem@DataModel@SystemSettings@@U?$DefaultEqualityPredicate@PEAUISettingItem@DataModel@SystemSettings@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUISettingItem@DataModel@SystemSettings@@@5678@@Internal@Collections@Foundation@Windows@@@Z @ 0x1801AA1BC (-BuildRadioInstanceCollection@CRadioDataManagerSingleton@DataModel@SystemSettings@@QEAAJW4RadioL.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall SystemSettings::DataModel::CBluetoothRadioInstanceList::Initialize(
+        SystemSettings::DataModel::CBluetoothRadioInstanceList *this)
+{
+  unsigned int v2; // ebx
+  _RTL_CRITICAL_SECTION *v3; // rbx
+  void *v4; // rcx
+  _RTL_CRITICAL_SECTION *v6; // [rsp+30h] [rbp+8h] BYREF
+
+  v2 = 0;
+  if ( !*((_BYTE *)this + 288) )
+  {
+    v3 = (_RTL_CRITICAL_SECTION *)((char *)this + 240);
+    EnterCriticalSection((LPCRITICAL_SECTION)this + 6);
+    v6 = v3;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease((__int64 *)this + 35);
+    v2 = SystemSettings::DataModel::CRadioDataManagerSingleton::BuildRadioInstanceCollection(
+           v4,
+           1u,
+           (__int64 *)this + 35);
+    *((_BYTE *)this + 288) = (v2 & 0x80000000) == 0;
+    Microsoft::WRL::Wrappers::Details::SyncLockCriticalSection::InternalUnlock(&v6);
+  }
+  return v2;
+}

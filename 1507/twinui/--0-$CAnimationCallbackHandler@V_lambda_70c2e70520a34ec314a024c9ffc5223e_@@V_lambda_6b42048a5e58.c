@@ -1,0 +1,25 @@
+/*
+ * XREFs of ??0?$CAnimationCallbackHandler@V_lambda_70c2e70520a34ec314a024c9ffc5223e_@@V_lambda_6b42048a5e589f2c373d4480f0af7436_@@@DCompThumbnailHelpers@@QEAA@AEBV_lambda_70c2e70520a34ec314a024c9ffc5223e_@@AEBV_lambda_6b42048a5e589f2c373d4480f0af7436_@@PEAUIDCompBatchAnimationCallback@@@Z @ 0x1804DA7D4
+ * Callers:
+ *     ??$DCompThumbnail_MakeAnimationHandler@V_lambda_70c2e70520a34ec314a024c9ffc5223e_@@V_lambda_6b42048a5e589f2c373d4480f0af7436_@@@DCompThumbnailHelpers@@YAJV_lambda_70c2e70520a34ec314a024c9ffc5223e_@@V_lambda_6b42048a5e589f2c373d4480f0af7436_@@PEAUIDCompBatchAnimationCallback@@PEAPEAUIUIAnimationStoryboardEventHandler2@@@Z @ 0x1804D9F64 (--$DCompThumbnail_MakeAnimationHandler@V_lambda_70c2e70520a34ec314a024c9ffc5223e_@@V_lambda_6b42.c)
+ * Callees:
+ *     ?InternalAddRef@?$ComPtr@UIItemSorter@GridGrouping@@@WRL@Microsoft@@IEBAXXZ @ 0x1800C3CC0 (-InternalAddRef@-$ComPtr@UIItemSorter@GridGrouping@@@WRL@Microsoft@@IEBAXXZ.c)
+ *     ?SetControlAccessible@CTileHost@@UEAAXH@Z @ 0x18013B200 (-SetControlAccessible@CTileHost@@UEAAXH@Z.c)
+ *     ??0?$RuntimeClass@U?$RuntimeClassFlags@$01@WRL@Microsoft@@UIUIAnimationStoryboardEventHandler2@@VNil@Details@23@V5623@V5623@V5623@V5623@V5623@V5623@V5623@@WRL@Microsoft@@QEAA@XZ @ 0x1803992AC (--0-$RuntimeClass@U-$RuntimeClassFlags@$01@WRL@Microsoft@@UIUIAnimationStoryboardEventHandler2@@.c)
+ */
+
+_QWORD *__fastcall DCompThumbnailHelpers::CAnimationCallbackHandler<_lambda_70c2e70520a34ec314a024c9ffc5223e_,_lambda_6b42048a5e589f2c373d4480f0af7436_>::CAnimationCallbackHandler<_lambda_70c2e70520a34ec314a024c9ffc5223e_,_lambda_6b42048a5e589f2c373d4480f0af7436_>(
+        _QWORD *a1,
+        __int64 a2,
+        _QWORD *a3,
+        __int64 a4)
+{
+  Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IUIAnimationStoryboardEventHandler2,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IUIAnimationStoryboardEventHandler2,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>((__int64)a1);
+  *a1 = &DCompThumbnailHelpers::CAnimationCallbackHandler<_lambda_70c2e70520a34ec314a024c9ffc5223e_,_lambda_6b42048a5e589f2c373d4480f0af7436_>::`vftable';
+  a1[3] = *a3;
+  Microsoft::WRL::ComPtr<GridGrouping::IItemSorter>::InternalAddRef(a1 + 3);
+  a1[4] = a4;
+  if ( a4 )
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)a4 + 8LL))(a4);
+  return a1;
+}

@@ -1,9 +1,9 @@
 /*
- * XREFs of memcmp @ 0x1C000B530
+ * XREFs of memcmp @ 0x1C000C090
  * Callers:
- *     ?FindLargestFreeRun@SC_DISK@@QEAA_KPEAVSC_DISK_LAYOUT@@PEA_K@Z @ 0x1C0005604 (-FindLargestFreeRun@SC_DISK@@QEAA_KPEAVSC_DISK_LAYOUT@@PEA_K@Z.c)
- *     PmTableGuidCompareRoutine @ 0x1C001C010 (PmTableGuidCompareRoutine.c)
- *     PmLookupId @ 0x1C0027B0C (PmLookupId.c)
+ *     ?FindLargestFreeRun@SC_DISK@@QEAA_KPEAVSC_DISK_LAYOUT@@PEA_K@Z @ 0x1C0005654 (-FindLargestFreeRun@SC_DISK@@QEAA_KPEAVSC_DISK_LAYOUT@@PEA_K@Z.c)
+ *     PmTableGuidCompareRoutine @ 0x1C001D400 (PmTableGuidCompareRoutine.c)
+ *     PmLookupId @ 0x1C002906C (PmLookupId.c)
  * Callees:
  *     <none>
  */

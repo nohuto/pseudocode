@@ -1,0 +1,14 @@
+/*
+ * XREFs of ??_ECContactMessageActivatedEventArgs@@WBA@EAAPEAXI@Z @ 0x180102B40
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void *__fastcall CContactMessageActivatedEventArgs::`vector deleting destructor'(__int64 a1, unsigned int a2)
+{
+  return CContactMessageActivatedEventArgs::`scalar deleting destructor'(
+           (CContactVideoCallActivatedEventArgs *)(a1 - 16),
+           a2);
+}

@@ -1,0 +1,52 @@
+/*
+ * XREFs of IPSecRegisterDeviceAndSymbolicLinkNames @ 0x1C02392E0
+ * Callers:
+ *     NlStartup @ 0x1C0238D00 (NlStartup.c)
+ * Callees:
+ *     WfpReportSysErrorAsNtStatus @ 0x1C0079B14 (WfpReportSysErrorAsNtStatus.c)
+ *     WfpReportErrorIPSec @ 0x1C01433A8 (WfpReportErrorIPSec.c)
+ *     WfpAllowBfeGenericAll @ 0x1C01442AC (WfpAllowBfeGenericAll.c)
+ *     IPSecDriverDeInitialize @ 0x1C0210C34 (IPSecDriverDeInitialize.c)
+ */
+
+__int64 __fastcall IPSecRegisterDeviceAndSymbolicLinkNames(PDEVICE_OBJECT *DeviceObject, PDRIVER_OBJECT DriverObject)
+{
+  _UNICODE_STRING *v2; // r14
+  NTSTATUS Device; // eax
+  __int64 v6; // rcx
+  const char *v7; // rdx
+  __int64 v8; // rdi
+
+  v2 = (_UNICODE_STRING *)(DeviceObject + 2);
+  RtlInitUnicodeString((PUNICODE_STRING)DeviceObject + 1, L"\\Device\\NXTIPSEC");
+  Device = IoCreateDevice(DriverObject, 0, v2, 0x12u, 0x100u, 0, DeviceObject);
+  if ( Device )
+  {
+    v7 = "IoCeateDevice";
+    goto LABEL_3;
+  }
+  v8 = WfpAllowBfeGenericAll((__int64)*DeviceObject);
+  if ( !v8 )
+  {
+    RtlInitUnicodeString((PUNICODE_STRING)DeviceObject + 2, L"\\DosDevices\\NXTIPSECDevice");
+    Device = IoCreateSymbolicLink((PUNICODE_STRING)DeviceObject + 2, v2);
+    if ( !Device )
+    {
+      *((_DWORD *)DeviceObject + 12) = 1;
+      DeviceObject[1] = (PDEVICE_OBJECT)DriverObject;
+LABEL_8:
+      if ( !v8 )
+        return v8;
+      goto LABEL_9;
+    }
+    v7 = "IoCreateSymbolicLink";
+LABEL_3:
+    v8 = WfpReportSysErrorAsNtStatus(v6, (int)v7, Device);
+    goto LABEL_8;
+  }
+LABEL_9:
+  IPSecDriverDeInitialize((__int64)DeviceObject);
+  if ( v8 )
+    WfpReportErrorIPSec(v8, "IPSecRegisterDeviceAndSymbolicLinkNames");
+  return v8;
+}

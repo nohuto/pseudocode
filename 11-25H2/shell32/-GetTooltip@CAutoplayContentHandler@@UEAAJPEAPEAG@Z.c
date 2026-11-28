@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?GetTooltip@CAutoplayContentHandler@@UEAAJPEAPEAG@Z @ 0x1804013E0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$_AllocString@VCTCoAllocPolicy@@@@YAJPEAXKPEBGPEAPEAG@Z @ 0x1800A2D10 (--$_AllocString@VCTCoAllocPolicy@@@@YAJPEAXKPEBGPEAPEAG@Z.c)
+ *     SHFormatResMessageArgAlloc @ 0x1800B2030 (SHFormatResMessageArgAlloc.c)
+ *     __security_check_cookie @ 0x180232D10 (__security_check_cookie.c)
+ */
+
+__int64 __fastcall CAutoplayContentHandler::GetTooltip(CAutoplayContentHandler *this, char **a2)
+{
+  __int64 v2; // rax
+  __int64 v4; // rdx
+  __int64 v5; // rcx
+  int v6; // ebx
+  HLOCAL hMem; // [rsp+20h] [rbp-18h] BYREF
+
+  *a2 = 0LL;
+  v2 = *((int *)this + 3);
+  hMem = 0LL;
+  v6 = SHFormatResMessageArgAlloc(g_hinst, *((_DWORD *)&unk_1806220E0 + 10 * v2) + 64, (WCHAR *)&hMem);
+  if ( v6 >= 0 )
+  {
+    v6 = _AllocString<CTCoAllocPolicy>(v5, v4, (const WCHAR *)hMem, a2);
+    LocalFree(hMem);
+  }
+  return (unsigned int)v6;
+}

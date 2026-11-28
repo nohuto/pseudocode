@@ -1,0 +1,58 @@
+/*
+ * XREFs of ?CheckExecutionEnvironment@?$AsyncBaseFTM@U?$IAsyncOperationCompletedHandler@_N@Foundation@Windows@@$00U?$AsyncOptions@$0?0$0A@$E?GUID_CAUSALITY_WINDOWS_PLATFORM_ID@@3U_GUID@@B$01@WRL@Microsoft@@@Internal@Windows@@CAHPEAT_RTL_RUN_ONCE@@PEAXPEAPEAX@Z @ 0x180012300
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?SetControlAccessible@CTileHost@@UEAAXH@Z @ 0x18013B200 (-SetControlAccessible@CTileHost@@UEAAXH@Z.c)
+ */
+
+__int64 __fastcall Windows::Internal::AsyncBaseFTM<Windows::Foundation::IAsyncOperationCompletedHandler<bool>,1,Microsoft::WRL::AsyncOptions<-1,0,_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::CheckExecutionEnvironment(
+        PINIT_ONCE a1,
+        PVOID a2,
+        PVOID *a3)
+{
+  DWORD CurrentProcessId; // eax
+  HANDLE v4; // rax
+  void *v5; // rbx
+  char v6; // al
+  LPVOID v7; // rdi
+  DWORD ReturnLength; // [rsp+30h] [rbp-20h] BYREF
+  LPVOID v10; // [rsp+38h] [rbp-18h] BYREF
+  HANDLE TokenHandle; // [rsp+40h] [rbp-10h] BYREF
+  _BYTE v12[8]; // [rsp+48h] [rbp-8h] BYREF
+  int TokenInformation; // [rsp+78h] [rbp+28h] BYREF
+
+  v10 = 0LL;
+  if ( CoCreateInstance(&CLSID_GlobalOptions, 0LL, 1u, &GUID_0000015b_0000_0000_c000_000000000046, &v10) >= 0 )
+    Windows::Internal::s_bIsWakeOnRpcSuppressionEnabled = (*(int (__fastcall **)(LPVOID, __int64, _BYTE *))(*(_QWORD *)v10 + 32LL))(
+                                                            v10,
+                                                            4LL,
+                                                            v12) >= 0
+                                                       && (v12[0] & 0x20) != 0;
+  CurrentProcessId = GetCurrentProcessId();
+  v4 = OpenProcess(0x1000u, 0, CurrentProcessId);
+  v5 = v4;
+  if ( v4 )
+  {
+    if ( OpenProcessToken(v4, 8u, &TokenHandle) )
+    {
+      TokenInformation = 0;
+      if ( GetTokenInformation(TokenHandle, TokenIsAppContainer, &TokenInformation, 4u, &ReturnLength) )
+      {
+        v6 = Windows::Internal::s_bIsAppContainer;
+        if ( TokenInformation )
+          v6 = 1;
+        Windows::Internal::s_bIsAppContainer = v6;
+      }
+      CloseHandle(TokenHandle);
+    }
+    CloseHandle(v5);
+  }
+  v7 = v10;
+  if ( v10 )
+  {
+    v10 = 0LL;
+    (*(void (__fastcall **)(LPVOID))(*(_QWORD *)v7 + 16LL))(v7);
+  }
+  return 1LL;
+}

@@ -1,16 +1,16 @@
 /*
- * XREFs of PmSetSnapshotInfo @ 0x1C0027BA4
+ * XREFs of PmSetSnapshotInfo @ 0x1C0029104
  * Callers:
- *     PmIoctlResetSnapshotInfo @ 0x1C0025E08 (PmIoctlResetSnapshotInfo.c)
- *     PmIoctlSetSnapshotInfo @ 0x1C00262E0 (PmIoctlSetSnapshotInfo.c)
+ *     PmIoctlResetSnapshotInfo @ 0x1C002732C (PmIoctlResetSnapshotInfo.c)
+ *     PmIoctlSetSnapshotInfo @ 0x1C0027804 (PmIoctlSetSnapshotInfo.c)
  * Callees:
- *     PmGetDriveLayoutEx @ 0x1C0002B60 (PmGetDriveLayoutEx.c)
- *     PmGetSnapshotData @ 0x1C0003EE0 (PmGetSnapshotData.c)
- *     StRtlFindBestStorageDeviceId @ 0x1C000A878 (StRtlFindBestStorageDeviceId.c)
- *     memmove @ 0x1C000B740 (memmove.c)
- *     PmSetSnapshotData @ 0x1C000FD58 (PmSetSnapshotData.c)
- *     ?PmInitializeSnapshotData@@YAXPEAU_DISK_SNAPSHOT_DATA@@K@Z @ 0x1C0022E30 (-PmInitializeSnapshotData@@YAXPEAU_DISK_SNAPSHOT_DATA@@K@Z.c)
- *     ?PmCreateSnapshotPartition@@YAJPEAU_DEVICE_EXTENSION@@@Z @ 0x1C0027564 (-PmCreateSnapshotPartition@@YAJPEAU_DEVICE_EXTENSION@@@Z.c)
+ *     PmGetDriveLayoutEx @ 0x1C0002B90 (PmGetDriveLayoutEx.c)
+ *     PmGetSnapshotData @ 0x1C0003F10 (PmGetSnapshotData.c)
+ *     StRtlFindBestStorageDeviceId @ 0x1C000A8E8 (StRtlFindBestStorageDeviceId.c)
+ *     memmove @ 0x1C000C2C0 (memmove.c)
+ *     PmSetSnapshotData @ 0x1C00108E8 (PmSetSnapshotData.c)
+ *     ?PmInitializeSnapshotData@@YAXPEAU_DISK_SNAPSHOT_DATA@@K@Z @ 0x1C00242E0 (-PmInitializeSnapshotData@@YAXPEAU_DISK_SNAPSHOT_DATA@@K@Z.c)
+ *     ?PmCreateSnapshotPartition@@YAJPEAU_DEVICE_EXTENSION@@@Z @ 0x1C0028A9C (-PmCreateSnapshotPartition@@YAJPEAU_DEVICE_EXTENSION@@@Z.c)
  */
 
 __int64 __fastcall PmSetSnapshotInfo(struct _DEVICE_EXTENSION *a1, __int64 a2)
@@ -28,14 +28,14 @@ __int64 __fastcall PmSetSnapshotInfo(struct _DEVICE_EXTENSION *a1, __int64 a2)
   unsigned int v14; // r8d
   unsigned int v15; // ecx
   _QWORD *Pool2; // rax
-  _QWORD *v17; // r13
+  __int64 v17; // r13
   unsigned int v18; // ebx
   __int128 v19; // xmm0
   __int128 v20; // xmm1
   int v21; // eax
   int v22; // eax
   size_t v23; // r8
-  char *v24; // rcx
+  void *v24; // rcx
   PVOID P[7]; // [rsp+20h] [rbp-38h] BYREF
   size_t Size; // [rsp+70h] [rbp+18h] BYREF
   PVOID v28; // [rsp+78h] [rbp+20h] BYREF
@@ -103,33 +103,33 @@ LABEL_20:
     if ( v15 >= v13 )
     {
       Pool2 = (_QWORD *)ExAllocatePool2(66LL, v14, 1146318160LL);
-      v17 = Pool2;
+      v17 = (__int64)Pool2;
       if ( Pool2 )
       {
         v18 = Size;
         PmInitializeSnapshotData(Pool2, (unsigned int)Size);
         v19 = *(_OWORD *)(a2 + 8);
         v20 = *(_OWORD *)(a2 + 24);
-        *((_DWORD *)v17 + 5) = *(_DWORD *)(a2 + 4);
-        v17[10] = *(_QWORD *)(a2 + 56);
+        *(_DWORD *)(v17 + 20) = *(_DWORD *)(a2 + 4);
+        *(_QWORD *)(v17 + 80) = *(_QWORD *)(a2 + 56);
         v21 = *(_DWORD *)(a2 + 64);
-        *((_OWORD *)v17 + 2) = v19;
-        *((_DWORD *)v17 + 22) = v21;
+        *(_OWORD *)(v17 + 32) = v19;
+        *(_DWORD *)(v17 + 88) = v21;
         v22 = *(_DWORD *)(a2 + 68);
-        *((_OWORD *)v17 + 4) = *(_OWORD *)(a2 + 40);
-        *((_DWORD *)v17 + 3) = v18;
-        *((_OWORD *)v17 + 3) = v20;
-        *((_DWORD *)v17 + 23) = v22;
-        *((_DWORD *)v17 + 24) = 112;
-        *((_DWORD *)v17 + 25) = v8;
-        memmove(v17 + 14, v9, v8);
+        *(_OWORD *)(v17 + 64) = *(_OWORD *)(a2 + 40);
+        *(_DWORD *)(v17 + 12) = v18;
+        *(_OWORD *)(v17 + 48) = v20;
+        *(_DWORD *)(v17 + 92) = v22;
+        *(_DWORD *)(v17 + 96) = 112;
+        *(_DWORD *)(v17 + 100) = v8;
+        memmove((void *)(v17 + 112), v9, v8);
         v23 = *(unsigned int *)(a2 + 72);
-        v24 = (char *)v17 + (unsigned int)(*((_DWORD *)v17 + 25) + 112);
-        *((_DWORD *)v17 + 26) = *((_DWORD *)v17 + 25) + 112;
-        *((_DWORD *)v17 + 27) = v23;
+        v24 = (void *)(v17 + (unsigned int)(*(_DWORD *)(v17 + 100) + 112));
+        *(_DWORD *)(v17 + 104) = *(_DWORD *)(v17 + 100) + 112;
+        *(_DWORD *)(v17 + 108) = v23;
         memmove(v24, (const void *)(a2 + 76), v23);
-        SnapshotPartition = PmSetSnapshotData(a1, (struct _DRIVE_LAYOUT_INFORMATION_EX *)v28, (UCHAR *)v17, v18);
-        ExFreePoolWithTag(v17, 0);
+        SnapshotPartition = PmSetSnapshotData(a1, (struct _DRIVE_LAYOUT_INFORMATION_EX *)v28, v17, v18);
+        ExFreePoolWithTag((PVOID)v17, 0);
       }
       else
       {

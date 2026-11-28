@@ -1,0 +1,12 @@
+/*
+ * XREFs of __lambda_924e74f3d67438fcb07d31e916e44610_::operator()_::_1_::dtor$1 @ 0x18036A22E
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall _lambda_924e74f3d67438fcb07d31e916e44610_::operator()_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  return std::basic_stringstream<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>>::`vbase destructor'(a2 + 96);
+}

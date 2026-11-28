@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?GetTitle@CTopViewSubCommand@@UEAAJPEAUIShellItemArray@@PEAPEAG@Z @ 0x1803187F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie @ 0x180232D10 (__security_check_cookie.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x18060E010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+__int64 __fastcall CTopViewSubCommand::GetTitle(
+        CTopViewSubCommand *this,
+        struct IShellItemArray *a2,
+        unsigned __int16 **a3)
+{
+  HRESULT v4; // ebx
+  LPCWSTR psz; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v7; // [rsp+28h] [rbp-20h] BYREF
+
+  *a3 = 0LL;
+  v7 = 0LL;
+  v4 = SHGetTopViewDescription((char *)this + 12, &GUID_fe812157_522c_46cb_8d53_6efe3dce2c46, &v7);
+  if ( v4 >= 0 )
+  {
+    psz = 0LL;
+    v4 = (*(__int64 (__fastcall **)(__int64, LPCWSTR *))(*(_QWORD *)v7 + 80LL))(v7, &psz);
+    if ( v4 >= 0 )
+    {
+      v4 = SHStrDupW(psz, a3);
+      CoTaskMemFree((LPVOID)psz);
+    }
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 16LL))(v7);
+  }
+  return (unsigned int)v4;
+}

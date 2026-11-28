@@ -1,0 +1,45 @@
+/*
+ * XREFs of ?_ApplyFolderSettings@CExplorerBrowser@@AEAAJPEAUIShellView@@@Z @ 0x180331BB0
+ * Callers:
+ *     ?SetFolderSettings@CExplorerBrowser@@UEAAJPEBUFOLDERSETTINGS@@@Z @ 0x1803315B0 (-SetFolderSettings@CExplorerBrowser@@UEAAJPEBUFOLDERSETTINGS@@@Z.c)
+ * Callees:
+ *     __security_check_cookie @ 0x1800EF190 (__security_check_cookie.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x180169100 (_guard_xfg_dispatch_icall_nop.c)
+ *     ?_DetermineViewMode@CExplorerBrowser@@AEAAJPEBU_ITEMIDLIST_ABSOLUTE@@PEAUFOLDERSETTINGS@@@Z @ 0x180332F7C (-_DetermineViewMode@CExplorerBrowser@@AEAAJPEBU_ITEMIDLIST_ABSOLUTE@@PEAUFOLDERSETTINGS@@@Z.c)
+ */
+
+__int64 __fastcall CExplorerBrowser::_ApplyFolderSettings(CExplorerBrowser *this, struct IShellView *a2)
+{
+  int v4; // edi
+  __int64 v6; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v7; // [rsp+28h] [rbp-20h] BYREF
+  struct FOLDERSETTINGS v8; // [rsp+30h] [rbp-18h] BYREF
+
+  v4 = -2147024809;
+  if ( a2 )
+  {
+    if ( ((__int64 (__fastcall *)(struct IShellView *, GUID *, __int64 *))a2->lpVtbl->QueryInterface)(
+           a2,
+           &GUID_cde725b0_ccc9_4519_917e_325d72fab4ce,
+           &v6) >= 0 )
+    {
+      v8 = 0LL;
+      if ( !CExplorerBrowser::_DetermineViewMode(this, 0LL, &v8) )
+        (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v6 + 32LL))(v6, *((unsigned int *)this + 148));
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 16LL))(v6);
+    }
+    v4 = ((__int64 (__fastcall *)(struct IShellView *, GUID *, __int64 *))a2->lpVtbl->QueryInterface)(
+           a2,
+           &GUID_1af3a467_214f_4298_908e_06b03e0b39f9,
+           &v7);
+    if ( v4 >= 0 )
+    {
+      (*(void (__fastcall **)(__int64, __int64, _QWORD))(*(_QWORD *)v7 + 192LL))(
+        v7,
+        0xFFFFFFFFLL,
+        *((unsigned int *)this + 149));
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 16LL))(v7);
+    }
+  }
+  return (unsigned int)v4;
+}

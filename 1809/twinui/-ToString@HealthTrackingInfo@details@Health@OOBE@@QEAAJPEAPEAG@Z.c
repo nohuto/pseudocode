@@ -1,0 +1,55 @@
+/*
+ * XREFs of ?ToString@HealthTrackingInfo@details@Health@OOBE@@QEAAJPEAPEAG@Z @ 0x18042FF38
+ * Callers:
+ *     ?Evaluate@OOBEScenarioEvents@details@Health@OOBE@@AEAAJXZ @ 0x18042E1B4 (-Evaluate@OOBEScenarioEvents@details@Health@OOBE@@AEAAJXZ.c)
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180025178 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?StringCchPrintfW@@YAJPEAG_KPEBGZZ @ 0x1800256F4 (-StringCchPrintfW@@YAJPEAG_KPEBGZZ.c)
+ *     ??$_AllocStringWorker@VCTCoAllocPolicy@@@@YAJPEAXKPEBG_K2PEAPEAG@Z @ 0x180043BDC (--$_AllocStringWorker@VCTCoAllocPolicy@@@@YAJPEAXKPEBG_K2PEAPEAG@Z.c)
+ *     __security_check_cookie @ 0x18009C4C0 (__security_check_cookie.c)
+ */
+
+__int64 __fastcall OOBE::Health::details::HealthTrackingInfo::ToString(
+        OOBE::Health::details::HealthTrackingInfo *this,
+        char **a2)
+{
+  __int64 v2; // rdx
+  __int64 v3; // rcx
+  int v4; // ebx
+  __int64 v5; // rdx
+  unsigned __int64 v7; // r9
+  __int64 v8; // [rsp+20h] [rbp-648h]
+  unsigned __int16 v10[512]; // [rsp+220h] [rbp-448h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+668h] [rbp+0h]
+
+  LODWORD(v8) = *((_DWORD *)this + 12);
+  v4 = StringCchPrintfW(
+         v10,
+         0x200uLL,
+         (size_t *)L"{ %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d;"
+                    " %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d;"
+                    " %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d; %d;}",
+         *(unsigned __int8 *)this);
+  if ( v4 < 0 )
+  {
+    v5 = 294LL;
+LABEL_3:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)v5,
+      (__int64)"internal\\onecoreuapshell\\inc\\oobehealthtracker.h",
+      (const char *)(unsigned int)v4);
+    return (unsigned int)v4;
+  }
+  v7 = -1LL;
+  do
+    ++v7;
+  while ( v10[v7] );
+  v4 = _AllocStringWorker<CTCoAllocPolicy>(v3, v2, (const char *)v10, v7, v8, a2);
+  if ( v4 < 0 )
+  {
+    v5 = 295LL;
+    goto LABEL_3;
+  }
+  return 0LL;
+}

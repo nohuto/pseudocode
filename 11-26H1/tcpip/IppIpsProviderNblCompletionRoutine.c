@@ -1,0 +1,48 @@
+/*
+ * XREFs of IppIpsProviderNblCompletionRoutine @ 0x140006C40
+ * Callers:
+ *     <none>
+ * Callees:
+ *     NetioRestoreNetBufferList @ 0x140006DF0 (NetioRestoreNetBufferList.c)
+ *     _guard_dispatch_icall @ 0x1401C5C10 (_guard_dispatch_icall.c)
+ */
+
+void __fastcall IppIpsProviderNblCompletionRoutine(PNET_BUFFER_LIST CloneNetBufferList, ULONG Count, char a3)
+{
+  void (__fastcall *v3)(PNET_BUFFER_LIST, _QWORD, __int64); // rbp
+  PEX_RUNDOWN_REF_CACHE_AWARE *v4; // rsi
+  PNET_BUFFER_LIST v7; // rbx
+  PNET_BUFFER_LIST Alignment; // rdi
+  __int64 v9; // r8
+  struct _NET_BUFFER_LIST *v10; // rdi
+  PNET_BUFFER FirstNetBuffer; // rcx
+
+  v3 = (void (__fastcall *)(PNET_BUFFER_LIST, _QWORD, __int64))CloneNetBufferList->ProtocolReserved[3];
+  v4 = 0LL;
+  v7 = CloneNetBufferList;
+  if ( v3 )
+  {
+    Alignment = CloneNetBufferList;
+    do
+    {
+      NetioRestoreNetBufferList(Alignment);
+      Alignment = (PNET_BUFFER_LIST)Alignment->Link.Alignment;
+    }
+    while ( Alignment );
+    LOBYTE(v9) = a3;
+    v3(v7, Count, v9);
+  }
+  do
+  {
+    v10 = (struct _NET_BUFFER_LIST *)v7->Link.Alignment;
+    FirstNetBuffer = v7->FirstNetBuffer;
+    if ( !v4 )
+      v4 = (PEX_RUNDOWN_REF_CACHE_AWARE *)FirstNetBuffer->ProtocolReserved[2];
+    if ( (HIDWORD(FirstNetBuffer->ProtocolReserved[1]) & 0x20) != 0 )
+      NetioFreeMdl(FirstNetBuffer->MdlChain);
+    NdisFreeCloneNetBufferList(v7, 2u);
+    v7 = v10;
+  }
+  while ( v10 );
+  ExReleaseRundownProtectionCacheAwareEx(v4[9], Count);
+}

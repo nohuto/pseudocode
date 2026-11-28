@@ -1,0 +1,30 @@
+/*
+ * XREFs of ??$query@UISettingsDatabase@DataModel@SystemSettings@@@?$com_ptr_t@UIInspectable@@Uerr_exception_policy@wil@@@wil@@QEBA?AV?$com_ptr_t@UISettingsDatabase@DataModel@SystemSettings@@Uerr_exception_policy@wil@@@1@XZ @ 0x180159C74
+ * Callers:
+ *     ?CreateInstance@LanguageIMESettingDBHolder@DataModel@SystemSettings@@SAJPEBGPEAPEAUIInspectable@@@Z @ 0x18015A8B8 (-CreateInstance@LanguageIMESettingDBHolder@DataModel@SystemSettings@@SAJPEBGPEAPEAUIInspectable@.c)
+ * Callees:
+ *     ?Throw_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18006DC2C (-Throw_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x1802F6010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+_QWORD *__fastcall wil::com_ptr_t<IInspectable,wil::err_exception_policy>::query<SystemSettings::DataModel::ISettingsDatabase>(
+        __int64 (__fastcall ****a1)(_QWORD, GUID *, _QWORD *),
+        _QWORD *a2)
+{
+  __int64 (__fastcall ***v2)(_QWORD, GUID *, _QWORD *); // rcx
+  int v4; // eax
+  int v6; // [rsp+20h] [rbp-18h]
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+
+  v2 = *a1;
+  *a2 = 0LL;
+  v4 = (**v2)(v2, &GUID_d68a97b7_4f47_4cb6_9e1f_a01c1232f755, a2);
+  if ( v4 < 0 )
+    wil::details::in1diag3::Throw_Hr(
+      retaddr,
+      7294LL,
+      (__int64)"onecore\\internal\\sdk\\inc\\wil\\opensource\\wil\\result_macros.h",
+      (const char *)(unsigned int)v4,
+      v6);
+  return a2;
+}

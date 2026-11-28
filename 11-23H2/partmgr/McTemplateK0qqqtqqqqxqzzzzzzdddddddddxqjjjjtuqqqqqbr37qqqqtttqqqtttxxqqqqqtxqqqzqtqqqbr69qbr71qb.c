@@ -1,10 +1,10 @@
 /*
- * XREFs of McTemplateK0qqqtqqqqxqzzzzzzdddddddddxqjjjjtuqqqqqbr37qqqqtttqqqtttxxqqqqqtxqqqzqtqqqbr69qbr71qbr73qbr75qbr77qbr79_EtwWriteTransfer @ 0x1C0007BB4
+ * XREFs of McTemplateK0qqqtqqqqxqzzzzzzdddddddddxqjjjjtuqqqqqbr37qqqqtttqqqtttxxqqqqqtxqqqzqtqqqbr69qbr71qbr73qbr75qbr77qbr79_EtwWriteTransfer @ 0x1C0007C04
  * Callers:
- *     PmSendTelemetry @ 0x1C0020134 (PmSendTelemetry.c)
+ *     PmSendTelemetry @ 0x1C00215E8 (PmSendTelemetry.c)
  * Callees:
- *     McGenEventWrite_EtwWriteTransfer @ 0x1C0008518 (McGenEventWrite_EtwWriteTransfer.c)
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
+ *     McGenEventWrite_EtwWriteTransfer @ 0x1C0008568 (McGenEventWrite_EtwWriteTransfer.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
  */
 
 __int64 __fastcall McTemplateK0qqqtqqqqxqzzzzzzdddddddddxqjjjjtuqqqqqbr37qqqqtttqqqtttxxqqqqqtxqqqzqtqqqbr69qbr71qbr73qbr75qbr77qbr79_EtwWriteTransfer(

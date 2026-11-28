@@ -1,14 +1,14 @@
 /*
- * XREFs of ?PmCreateSnapshotPartition@@YAJPEAU_DEVICE_EXTENSION@@@Z @ 0x1C0027564
+ * XREFs of ?PmCreateSnapshotPartition@@YAJPEAU_DEVICE_EXTENSION@@@Z @ 0x1C0028A9C
  * Callers:
- *     PmSetSnapshotInfo @ 0x1C0027BA4 (PmSetSnapshotInfo.c)
+ *     PmSetSnapshotInfo @ 0x1C0029104 (PmSetSnapshotInfo.c)
  * Callees:
- *     PmGetDriveLayoutEx @ 0x1C0002B60 (PmGetDriveLayoutEx.c)
- *     PmInvalidatePartitionTableCache @ 0x1C0005B8C (PmInvalidatePartitionTableCache.c)
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
- *     memmove @ 0x1C000B740 (memmove.c)
- *     PmWritePartitionTable @ 0x1C001ED64 (PmWritePartitionTable.c)
- *     PmGetDriveGeometry @ 0x1C002006C (PmGetDriveGeometry.c)
+ *     PmGetDriveLayoutEx @ 0x1C0002B90 (PmGetDriveLayoutEx.c)
+ *     PmInvalidatePartitionTableCache @ 0x1C0005BDC (PmInvalidatePartitionTableCache.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
+ *     memmove @ 0x1C000C2C0 (memmove.c)
+ *     PmWritePartitionTable @ 0x1C00201E4 (PmWritePartitionTable.c)
+ *     PmGetDriveGeometry @ 0x1C00214EC (PmGetDriveGeometry.c)
  */
 
 __int64 __fastcall PmCreateSnapshotPartition(struct _DEVICE_EXTENSION *a1)
@@ -69,7 +69,7 @@ __int64 __fastcall PmCreateSnapshotPartition(struct _DEVICE_EXTENSION *a1)
     else
     {
 LABEL_8:
-      DriveGeometry = PmGetDriveGeometry(*((struct _DEVICE_OBJECT **)a1 + 1), &v30);
+      DriveGeometry = PmGetDriveGeometry(*((_DEVICE_OBJECT **)a1 + 1), &v30);
       if ( DriveGeometry >= 0 )
       {
         v8 = 0xFFFFFFFFLL;

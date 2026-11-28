@@ -1,9 +1,9 @@
 /*
- * XREFs of RtlStringCchPrintfW @ 0x1C000414C
+ * XREFs of RtlStringCchPrintfW @ 0x1C000419C
  * Callers:
- *     ?PmQueryWmiDataBlock@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@KKKPEAKKPEAE@Z @ 0x1C001D710 (-PmQueryWmiDataBlock@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@KKKPEAKKPEAE@Z.c)
+ *     ?PmQueryWmiDataBlock@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@KKKPEAKKPEAE@Z @ 0x1C001EB90 (-PmQueryWmiDataBlock@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@KKKPEAKKPEAE@Z.c)
  * Callees:
- *     RtlStringVPrintfWorkerW @ 0x1C0004188 (RtlStringVPrintfWorkerW.c)
+ *     RtlStringVPrintfWorkerW @ 0x1C00041D8 (RtlStringVPrintfWorkerW.c)
  */
 
 NTSTATUS RtlStringCchPrintfW(NTSTRSAFE_PWSTR pszDest, size_t cchDest, NTSTRSAFE_PCWSTR pszFormat, ...)

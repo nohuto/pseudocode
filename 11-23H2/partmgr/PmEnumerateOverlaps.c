@@ -1,11 +1,11 @@
 /*
- * XREFs of PmEnumerateOverlaps @ 0x1C0004060
+ * XREFs of PmEnumerateOverlaps @ 0x1C0004090
  * Callers:
  *     ?PartitionIo@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0001590 (-PartitionIo@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
- *     PartitionIoctlVerify @ 0x1C000C72E (PartitionIoctlVerify.c)
- *     PartitionIoctlDsm @ 0x1C001D0A8 (PartitionIoctlDsm.c)
+ *     PartitionIoctlVerify @ 0x1C000D2AE (PartitionIoctlVerify.c)
+ *     PartitionIoctlDsm @ 0x1C001E498 (PartitionIoctlDsm.c)
  * Callees:
- *     _guard_dispatch_icall_nop @ 0x1C000B6C0 (_guard_dispatch_icall_nop.c)
+ *     _guard_dispatch_icall_nop @ 0x1C000C220 (_guard_dispatch_icall_nop.c)
  */
 
 __int64 __fastcall PmEnumerateOverlaps(

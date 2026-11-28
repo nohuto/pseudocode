@@ -1,0 +1,66 @@
+/*
+ * XREFs of ?Invoke@COpenCommand@@UEAAJPEAUIShellItemArray@@PEAUIBindCtx@@@Z @ 0x1803028F0
+ * Callers:
+ *     ?Invoke@COpenWithExplorerCommand@@UEAAJPEAUIShellItemArray@@PEAUIBindCtx@@@Z @ 0x180302A40 (-Invoke@COpenWithExplorerCommand@@UEAAJPEAUIShellItemArray@@PEAUIBindCtx@@@Z.c)
+ * Callees:
+ *     ??1?$com_ptr_t@UIDataObject@@Uerr_exception_policy@wil@@@wil@@QEAA@XZ @ 0x180060750 (--1-$com_ptr_t@UIDataObject@@Uerr_exception_policy@wil@@@wil@@QEAA@XZ.c)
+ *     __security_check_cookie @ 0x1802AA930 (__security_check_cookie.c)
+ *     ?IsContextMenuPresenterAvailable@FileExplorerContextMenu@@YA_NPEAUIUnknown@@@Z @ 0x1802E0500 (-IsContextMenuPresenterAvailable@FileExplorerContextMenu@@YA_NPEAUIUnknown@@@Z.c)
+ *     ?Create_MultiItemsDefaultCommand@@YAJP6AJPEAUIUnknown@@PEAUIShellItemArray@@PEAUIBindCtx@@@Z01PEBGAEBU_GUID@@PEAPEAX@Z @ 0x1802FEF6C (-Create_MultiItemsDefaultCommand@@YAJP6AJPEAUIUnknown@@PEAUIShellItemArray@@PEAUIBindCtx@@@Z01PE.c)
+ *     ?OnVerb@@YAJPEAUIUnknown@@PEAUIShellItemArray@@PEAUIBindCtx@@PEBD@Z @ 0x180303FD4 (-OnVerb@@YAJPEAUIUnknown@@PEAUIShellItemArray@@PEAUIBindCtx@@PEBD@Z.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x1805DB010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall COpenCommand::Invoke(IUnknown **this, struct IShellItemArray *a2, struct IBindCtx *a3)
+{
+  int MultiItemsDefaultCommand; // ebx
+  struct IUnknown *v7; // rdx
+  bool IsContextMenuPresenterAvailable; // al
+  int (*v9)(struct IUnknown *, struct IShellItemArray *, struct IBindCtx *); // rcx
+  const struct _GUID *v11; // [rsp+20h] [rbp-48h]
+  unsigned int v12; // [rsp+30h] [rbp-38h] BYREF
+  IUnknown *punk; // [rsp+38h] [rbp-30h] BYREF
+
+  MultiItemsDefaultCommand = -2147024809;
+  if ( a2 )
+  {
+    v12 = 0;
+    MultiItemsDefaultCommand = ((__int64 (__fastcall *)(struct IShellItemArray *, unsigned int *))a2->lpVtbl->GetCount)(
+                                 a2,
+                                 &v12);
+    if ( MultiItemsDefaultCommand >= 0 )
+    {
+      IsContextMenuPresenterAvailable = FileExplorerContextMenu::IsContextMenuPresenterAvailable(*(this - 1), v7);
+      if ( v12 <= 1 )
+      {
+        MultiItemsDefaultCommand = -2147418113;
+        if ( v12 == 1 )
+          return (unsigned int)OnVerb(
+                                 *(this - 1),
+                                 a2,
+                                 a3,
+                                 (const char *)((unsigned __int64)"open" & -(__int64)IsContextMenuPresenterAvailable));
+      }
+      else
+      {
+        punk = 0LL;
+        v9 = (int (*)(struct IUnknown *, struct IShellItemArray *, struct IBindCtx *))OnOpenVerb;
+        if ( !IsContextMenuPresenterAvailable )
+          v9 = (int (*)(struct IUnknown *, struct IShellItemArray *, struct IBindCtx *))OnDefaultVerb;
+        MultiItemsDefaultCommand = Create_MultiItemsDefaultCommand(v9, *(this - 1), a2, 0LL, v11, (void **)&punk);
+        if ( MultiItemsDefaultCommand >= 0 )
+        {
+          IUnknown_SetSite(punk, *(this - 1));
+          MultiItemsDefaultCommand = ((__int64 (__fastcall *)(IUnknown *, struct IShellItemArray *, struct IBindCtx *))punk->lpVtbl[2].Release)(
+                                       punk,
+                                       a2,
+                                       a3);
+          IUnknown_SetSite(punk, 0LL);
+        }
+        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&punk);
+      }
+    }
+  }
+  return (unsigned int)MultiItemsDefaultCommand;
+}

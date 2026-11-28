@@ -1,0 +1,33 @@
+/*
+ * XREFs of GetConsoleProcessList @ 0x1800C5270
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ConsoleCallServerWithBuffers @ 0x18002D850 (ConsoleCallServerWithBuffers.c)
+ */
+
+DWORD __stdcall GetConsoleProcessList(LPDWORD lpdwProcessList, DWORD dwProcessCount)
+{
+  int v2; // eax
+  NTSTATUS v3; // ecx
+  DWORD v5; // [rsp+40h] [rbp-78h] BYREF
+  LPDWORD v6; // [rsp+48h] [rbp-70h]
+  _BYTE v7[8]; // [rsp+50h] [rbp-68h] BYREF
+  DWORD v8; // [rsp+58h] [rbp-60h]
+
+  if ( dwProcessCount && lpdwProcessList )
+  {
+    v5 = 4 * dwProcessCount;
+    v6 = lpdwProcessList;
+    v2 = ConsoleCallServerWithBuffers(0LL, (__int64)v7, 50331689LL, 4, 0LL, 0, (__int64)&v5, 1);
+    if ( v2 >= 0 )
+      return v8;
+    v3 = v2;
+  }
+  else
+  {
+    v3 = -1073741811;
+  }
+  RtlSetLastWin32ErrorAndNtStatusFromNtStatus(v3);
+  return 0;
+}

@@ -1,0 +1,38 @@
+/*
+ * XREFs of GetApplicationRecoveryCallback @ 0x18012C6A0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     WerpGetRecoveryRoutine @ 0x1801252E8 (WerpGetRecoveryRoutine.c)
+ *     memset_0 @ 0x180126E91 (memset_0.c)
+ */
+
+HRESULT __stdcall GetApplicationRecoveryCallback(
+        HANDLE hProcess,
+        APPLICATION_RECOVERY_CALLBACK *pRecoveryCallback,
+        PVOID *ppvParameter,
+        PDWORD pdwPingInterval,
+        PDWORD pdwFlags)
+{
+  HRESULT RecoveryRoutine; // ebp
+  __int128 v11; // [rsp+20h] [rbp-48h] BYREF
+  void *v12; // [rsp+30h] [rbp-38h]
+  DWORD v13; // [rsp+58h] [rbp-10h]
+  DWORD v14; // [rsp+5Ch] [rbp-Ch]
+
+  if ( !hProcess || !pRecoveryCallback )
+    return -2147024809;
+  memset_0(&v11, 0, 0x40uLL);
+  RecoveryRoutine = WerpGetRecoveryRoutine(hProcess, &v11);
+  if ( RecoveryRoutine >= 0 )
+  {
+    *pRecoveryCallback = (APPLICATION_RECOVERY_CALLBACK)RtlDecodeSystemPointer(*((PVOID *)&v11 + 1));
+    if ( ppvParameter )
+      *ppvParameter = v12;
+    if ( pdwPingInterval )
+      *pdwPingInterval = v13;
+    if ( pdwFlags )
+      *pdwFlags = v14;
+  }
+  return RecoveryRoutine;
+}

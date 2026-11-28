@@ -1,0 +1,16 @@
+/*
+ * XREFs of IPSecReleaseLockItomIf @ 0x1C0175F34
+ * Callers:
+ *     IPSecAttemptOffload @ 0x1C022A6F8 (IPSecAttemptOffload.c)
+ *     IPSecRebalanceOffloadedSas @ 0x1C022B570 (IPSecRebalanceOffloadedSas.c)
+ *     IPsecInsertInSaList @ 0x1C022BDC0 (IPsecInsertInSaList.c)
+ *     IPsecOffloadIfCapacity @ 0x1C022BEEC (IPsecOffloadIfCapacity.c)
+ *     IPsecRemoveFromSaList @ 0x1C022BF58 (IPsecRemoveFromSaList.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall IPSecReleaseLockItomIf(__int64 a1, struct _KLOCK_QUEUE_HANDLE *a2)
+{
+  KeReleaseInStackQueuedSpinLock(a2);
+}

@@ -1,0 +1,25 @@
+/*
+ * XREFs of VirtualProtectFromApp @ 0x180177DF0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     CheckTokenCapability @ 0x180076DD0 (CheckTokenCapability.c)
+ *     VirtualProtectEx @ 0x18007D650 (VirtualProtectEx.c)
+ */
+
+BOOL __cdecl VirtualProtectFromApp(PVOID Address, SIZE_T Size, ULONG NewProtection, PULONG OldProtection)
+{
+  BOOL v9; // [rsp+50h] [rbp+18h] BYREF
+
+  if ( (NewProtection & 0xF0) != 0 )
+  {
+    if ( !CheckTokenCapability(0LL, &unk_180354F68, &v9) )
+      return 0;
+    if ( !v9 )
+    {
+      RtlSetLastWin32Error(5u);
+      return 0;
+    }
+  }
+  return VirtualProtectEx((HANDLE)0xFFFFFFFFFFFFFFFFLL, Address, Size, NewProtection, OldProtection);
+}

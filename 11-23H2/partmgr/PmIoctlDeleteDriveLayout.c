@@ -1,9 +1,9 @@
 /*
- * XREFs of PmIoctlDeleteDriveLayout @ 0x1C0025600
+ * XREFs of PmIoctlDeleteDriveLayout @ 0x1C0026B24
  * Callers:
- *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C00038D0 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0003900 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
- *     PmCreateDisk @ 0x1C001E9A4 (PmCreateDisk.c)
+ *     PmCreateDisk @ 0x1C001FE24 (PmCreateDisk.c)
  */
 
 __int64 __fastcall PmIoctlDeleteDriveLayout(__int64 a1)

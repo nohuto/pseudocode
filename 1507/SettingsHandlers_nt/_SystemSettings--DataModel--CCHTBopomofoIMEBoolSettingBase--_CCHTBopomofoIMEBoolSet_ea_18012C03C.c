@@ -1,0 +1,14 @@
+/*
+ * XREFs of _SystemSettings::DataModel::CCHTBopomofoIMEBoolSettingBase::_CCHTBopomofoIMEBoolSettingBase_::_1_::dtor$2 @ 0x18012C03C
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall SystemSettings::DataModel::CCHTBopomofoIMEBoolSettingBase::_CCHTBopomofoIMEBoolSettingBase_::_1_::dtor_2(
+        __int64 a1,
+        __int64 a2)
+{
+  TracingInternal::AutoStackDepth::~AutoStackDepth((TracingInternal::AutoStackDepth *)(a2 + 152));
+}

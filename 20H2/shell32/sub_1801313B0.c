@@ -1,0 +1,12 @@
+/*
+ * XREFs of sub_1801313B0 @ 0x1801313B0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall sub_1801313B0(__int64 a1)
+{
+  return sub_18029FD30(a1 - 32);
+}

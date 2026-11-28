@@ -1,0 +1,14 @@
+/*
+ * XREFs of _Concurrency::task_unsigned_char_::_ContinuationTaskHandle_void_void_std::function_void___cdecl(Concurrency::task_void_)__std::integral_constant_bool_1__Concurrency::details::_TypeSelectorNoAsync_::_Continue_::_1_::dtor$2 @ 0x180241760
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall Concurrency::task_unsigned_char_::_ContinuationTaskHandle_void_void_std::function_void___cdecl_Concurrency::task_void____std::integral_constant_bool_1__Concurrency::details::_TypeSelectorNoAsync_::_Continue_::_1_::dtor_2(
+        __int64 a1,
+        __int64 a2)
+{
+  return std::_Func_class<void,>::~_Func_class<void,>(a2 + 240, a2);
+}

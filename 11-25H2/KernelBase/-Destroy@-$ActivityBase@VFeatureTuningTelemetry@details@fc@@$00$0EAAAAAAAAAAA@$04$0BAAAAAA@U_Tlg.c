@@ -1,0 +1,60 @@
+/*
+ * XREFs of ?Destroy@?$ActivityBase@VFeatureTuningTelemetry@details@fc@@$00$0EAAAAAAAAAAA@$04$0BAAAAAA@U_TlgReflectorTag_Param0IsProviderType@@@wil@@IEAAXXZ @ 0x18017AE84
+ * Callers:
+ *     ??1OnLastProcessPromotion@FeatureTuningDockedTelemetry@details@fc@@QEAA@XZ @ 0x18017A848 (--1OnLastProcessPromotion@FeatureTuningDockedTelemetry@details@fc@@QEAA@XZ.c)
+ * Callees:
+ *     ?WilFailFast@details@wil@@YAXAEBUFailureInfo@2@@Z @ 0x1800B1254 (-WilFailFast@details@wil@@YAXAEBUFailureInfo@2@@Z.c)
+ *     ??1?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?RtlReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$01@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAA@XZ @ 0x1800E33C4 (--1-$unique_storage@U-$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1-RtlReleaseSRWLockExclusi.c)
+ *     memset_0 @ 0x180126E91 (memset_0.c)
+ *     ?LockExclusive@?$ActivityBase@VFeatureTuningTelemetry@details@fc@@$00$0EAAAAAAAAAAA@$04$0BAAAAAA@U_TlgReflectorTag_Param0IsProviderType@@@wil@@AEAA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@2@XZ @ 0x18017B498 (-LockExclusive@-$ActivityBase@VFeatureTuningTelemetry@details@fc@@$00$0EAAAAAAAAAAA@$04$0BAAAAAA.c)
+ *     ?reset@?$shared_object@V?$ActivityData@VFeatureTuningTelemetry@details@fc@@U_TlgReflectorTag_Param0IsProviderType@@@?$ActivityBase@VFeatureTuningTelemetry@details@fc@@$00$0EAAAAAAAAAAA@$04$0BAAAAAA@U_TlgReflectorTag_Param0IsProviderType@@@wil@@@details@wil@@QEAAXXZ @ 0x18017F4FC (-reset@-$shared_object@V-$ActivityData@VFeatureTuningTelemetry@details@fc@@U_TlgReflectorTag_Par.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x1801AB010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+void __fastcall wil::ActivityBase<fc::details::FeatureTuningTelemetry,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::Destroy(
+        _QWORD *a1)
+{
+  _QWORD *v1; // rdi
+  char v3; // si
+  _DWORD *v4; // rcx
+  int v5; // eax
+  int v6; // edx
+  const struct wil::FailureInfo *v7; // rdx
+  _BYTE v8[160]; // [rsp+20h] [rbp-A8h] BYREF
+  _RTL_SRWLOCK *v9; // [rsp+D0h] [rbp+8h] BYREF
+
+  v1 = a1 + 35;
+  v3 = 1;
+  if ( !a1[35] )
+    goto LABEL_6;
+  wil::ActivityBase<fc::details::FeatureTuningTelemetry,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::LockExclusive(
+    a1,
+    &v9);
+  if ( !*v1 || *(_DWORD *)*v1 != 1 )
+  {
+    v3 = 0;
+    wil::details::shared_object<wil::ActivityBase<fc::details::FeatureTuningTelemetry,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::ActivityData<fc::details::FeatureTuningTelemetry,_TlgReflectorTag_Param0IsProviderType>>::reset(v1);
+  }
+  wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void RtlReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,2>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void RtlReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,2>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v9);
+  if ( v3 )
+  {
+LABEL_6:
+    v4 = (_DWORD *)a1[34];
+    if ( *v4 == 1 )
+    {
+      v5 = -2147024322;
+      v6 = v4[62];
+      if ( (int)v4[22] < 0 )
+        v5 = v4[22];
+      if ( v6 < 1 )
+      {
+        memset_0(v8, 0, 0x98uLL);
+        wil::details::WilFailFast((wil::details *)v8, v7);
+      }
+      if ( (int)v4[18] >= 0 )
+        v4[18] = v5;
+      v4[62] = v6 - 1;
+      (*(void (__fastcall **)(_QWORD *))(*a1 + 8LL))(a1);
+    }
+  }
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?Release@CACLIShellFolder@@WM@AGKXZ @ 0x699ADEC0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+unsigned int __stdcall CACLIShellFolder::Release(int a1)
+{
+  return CACLIShellFolder::Release((CACLIShellFolder *)(a1 - 12));
+}

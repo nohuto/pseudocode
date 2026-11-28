@@ -1,0 +1,25 @@
+/*
+ * XREFs of ??1?$out_param_t@V?$com_ptr_t@UIBuffer@Streams@Storage@Windows@@Uerr_exception_policy@wil@@@wil@@@details@wil@@QEAA@XZ @ 0x18005086C
+ * Callers:
+ *     _wil::details::CreateCloudStoreDefaultWithWaitTime_::_1_::dtor$4 @ 0x180243964 (_wil--details--CreateCloudStoreDefaultWithWaitTime_--_1_--dtor$4.c)
+ *     _wil::cloud_store::unmarshal_Windows::Data::Input::RadialControllerSettingsCache__::_1_::dtor$2 @ 0x18024444C (_wil--cloud_store--unmarshal_Windows--Data--Input--RadialControllerSettingsCache__--_1_--dtor$2.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x18023E130 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall wil::details::out_param_t<wil::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>>::~out_param_t<wil::com_ptr_t<Windows::Storage::Streams::IBuffer,wil::err_exception_policy>>(
+        __int64 **a1)
+{
+  __int64 v1; // r8
+  __int64 result; // rax
+
+  if ( *((_BYTE *)a1 + 16) )
+  {
+    v1 = **a1;
+    result = (__int64)a1[1];
+    **a1 = result;
+    if ( v1 )
+      return (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v1 + 16LL))(v1);
+  }
+  return result;
+}

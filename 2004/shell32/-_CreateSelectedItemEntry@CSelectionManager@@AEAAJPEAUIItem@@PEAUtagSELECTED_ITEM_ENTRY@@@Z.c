@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?_CreateSelectedItemEntry@CSelectionManager@@AEAAJPEAUIItem@@PEAUtagSELECTED_ITEM_ENTRY@@@Z @ 0x18042F074
+ * Callers:
+ *     ?SelectItem@CSelectionManager@@QEAAXPEAUIItem@@@Z @ 0x18042D900 (-SelectItem@CSelectionManager@@QEAAXPEAUIItem@@@Z.c)
+ *     ?_SyncWorker@CSelectionManager@@AEAAXPEAVCListViewHost@@PEAUIListView@@PEAUtagSELECTED_ITEM_ENTRY@@I@Z @ 0x180431D70 (-_SyncWorker@CSelectionManager@@AEAAXPEAVCListViewHost@@PEAUIListView@@PEAUtagSELECTED_ITEM_ENTR.c)
+ * Callees:
+ *     WrapSinkAndAdviseItem @ 0x18007ED4C (WrapSinkAndAdviseItem.c)
+ *     _guard_dispatch_icall_nop @ 0x18012BF50 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CSelectionManager::_CreateSelectedItemEntry(
+        CSelectionManager *this,
+        struct IItem *a2,
+        struct tagSELECTED_ITEM_ENTRY *a3)
+{
+  int v5; // esi
+
+  *(_OWORD *)a3 = 0LL;
+  v5 = WrapSinkAndAdviseItem((__int64)a2, (__int64)this, *((_QWORD *)this + 8), (_DWORD *)a3 + 2);
+  if ( v5 >= 0 )
+  {
+    *((_DWORD *)a3 + 3) = 1;
+    *(_QWORD *)a3 = a2;
+    (*(void (__fastcall **)(struct IItem *))(*(_QWORD *)a2 + 8LL))(a2);
+  }
+  return (unsigned int)v5;
+}

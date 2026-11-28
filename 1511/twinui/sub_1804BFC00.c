@@ -1,0 +1,46 @@
+/*
+ * XREFs of sub_1804BFC00 @ 0x1804BFC00
+ * Callers:
+ *     sub_1804BF520 @ 0x1804BF520 (sub_1804BF520.c)
+ * Callees:
+ *     _guard_check_icall_nop @ 0x18014B140 (_guard_check_icall_nop.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x18014B708 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     ??1InitialThreadParam@UMSFreeVirtualProcessorRoot@details@Concurrency@@QEAA@XZ_4 @ 0x1801E11C0 (--1InitialThreadParam@UMSFreeVirtualProcessorRoot@details@Concurrency@@QEAA@XZ_4.c)
+ *     sub_1801E1330 @ 0x1801E1330 (sub_1801E1330.c)
+ *     sub_1804C07FC @ 0x1804C07FC (sub_1804C07FC.c)
+ */
+
+__int64 __fastcall sub_1804BFC00(_QWORD *a1)
+{
+  __int64 v1; // rbx
+  void *v3; // rax
+  __int64 v4; // rax
+  unsigned int v5; // esi
+  __int64 v7; // [rsp+30h] [rbp+8h] BYREF
+  void *v8; // [rsp+38h] [rbp+10h] BYREF
+
+  *a1 = 0LL;
+  v1 = 0LL;
+  v7 = 0LL;
+  v3 = operator new(0x18uLL, (const struct std::nothrow_t *)&unk_1805F6980);
+  v8 = v3;
+  if ( v3 )
+  {
+    v4 = sub_1804C07FC(v3);
+    sub_1801E1330(&v7, v4);
+    v8 = 0LL;
+    v1 = v7;
+    if ( v7 )
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 8LL))(v7);
+    *a1 = v1;
+    v5 = 0;
+  }
+  else
+  {
+    v5 = -2147024882;
+  }
+  Concurrency::details::UMSFreeVirtualProcessorRoot::InitialThreadParam::~InitialThreadParam(&v8);
+  if ( v1 )
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v1 + 16LL))(v1);
+  return v5;
+}

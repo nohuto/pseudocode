@@ -1,0 +1,63 @@
+/*
+ * XREFs of ?s_CreateInstance@CHomeGroupUserShareEnumerator@@SAJPEAUHWND__@@KPEAVCHomeGroupUserFolder@@PEBGAEBU_GUID@@PEAPEAX@Z @ 0x1804CD964
+ * Callers:
+ *     ?EnumObjects@CHomeGroupUserFolder@@UEAAJPEAUHWND__@@KPEAPEAUIEnumIDList@@@Z @ 0x1804CB970 (-EnumObjects@CHomeGroupUserFolder@@UEAAJPEAUHWND__@@KPEAPEAUIEnumIDList@@@Z.c)
+ * Callees:
+ *     ??$_AllocStringWorker@VCTLocalAllocPolicy@@@@YAJPEAXKPEBG_K2PEAPEAG@Z @ 0x18006D120 (--$_AllocStringWorker@VCTLocalAllocPolicy@@@@YAJPEAXKPEBG_K2PEAPEAG@Z.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x1801140F0 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x180151490 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CHomeGroupUserShareEnumerator::s_CreateInstance(
+        wchar_t *a1,
+        int a2,
+        wchar_t *a3,
+        char *a4,
+        const struct _GUID *a5,
+        void **a6)
+{
+  wchar_t **v10; // rax
+  __int64 v11; // rdx
+  wchar_t **v12; // rbx
+  int v13; // edi
+  unsigned __int64 v14; // r9
+
+  *a6 = 0LL;
+  v10 = (wchar_t **)operator new(0x40uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v12 = v10;
+  if ( v10 )
+  {
+    *((_DWORD *)v10 + 2) = 1;
+    v10[2] = a1;
+    *((_DWORD *)v10 + 6) = a2;
+    v10[4] = 0LL;
+    *v10 = (wchar_t *)&CHomeGroupUserShareEnumerator::`vftable';
+    v10[5] = a3;
+    v10[6] = 0LL;
+    v10[7] = 0LL;
+    _InterlockedAdd((volatile signed __int32 *)v10[5] + 22, 1u);
+  }
+  else
+  {
+    v12 = 0LL;
+  }
+  if ( v12 )
+  {
+    v14 = -1LL;
+    do
+      ++v14;
+    while ( *(_WORD *)&a4[2 * v14] );
+    v13 = _AllocStringWorker<CTLocalAllocPolicy>(1LL, v11, a4, v14, 1LL, v12 + 6);
+    if ( v13 >= 0 )
+      v13 = (*(__int64 (__fastcall **)(wchar_t **, GUID *, void **))*v12)(
+              v12,
+              &GUID_000214f2_0000_0000_c000_000000000046,
+              a6);
+    (*((void (__fastcall **)(wchar_t **))*v12 + 2))(v12);
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return (unsigned int)v13;
+}

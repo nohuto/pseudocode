@@ -1,0 +1,41 @@
+/*
+ * XREFs of sub_1800578B4 @ 0x1800578B4
+ * Callers:
+ *     RegGetValueA @ 0x180057740 (RegGetValueA.c)
+ * Callees:
+ *     RegQueryValueExA @ 0x18002D9E0 (RegQueryValueExA.c)
+ *     sub_180057998 @ 0x180057998 (sub_180057998.c)
+ */
+
+__int64 __fastcall sub_1800578B4(HKEY a1, const CHAR *a2, unsigned int a3, DWORD *a4, BYTE *lpData, LPDWORD a6)
+{
+  __int64 v6; // rsi
+  int v8; // r12d
+  int v9; // r13d
+  DWORD v10; // ebp
+  DWORD *v11; // rdi
+  DWORD *lpcbData; // rbx
+  unsigned int v13; // eax
+  LSTATUS Value; // [rsp+38h] [rbp-50h]
+  _DWORD v16[4]; // [rsp+50h] [rbp-38h] BYREF
+
+  v6 = 0LL;
+  v16[0] = 0;
+  v8 = (int)a2;
+  v9 = (int)a1;
+  if ( lpData )
+    v10 = *a6;
+  else
+    v10 = 0;
+  v11 = (DWORD *)&a6;
+  lpcbData = v16;
+  if ( a4 )
+    v11 = a4;
+  if ( a6 )
+    lpcbData = a6;
+  Value = RegQueryValueExA(a1, a2, 0LL, v11, lpData, lpcbData);
+  if ( lpcbData != v16 )
+    v6 = (__int64)lpcbData;
+  v13 = sub_180057998(v9, v8, a3, (_DWORD)v11, (__int64)lpData, v6, v10, Value, 1);
+  return sub_180057A08(a3, *v11, *lpcbData, v13);
+}

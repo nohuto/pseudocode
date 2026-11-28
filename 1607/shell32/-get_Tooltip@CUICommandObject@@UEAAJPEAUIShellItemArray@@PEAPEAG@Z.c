@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?get_Tooltip@CUICommandObject@@UEAAJPEAUIShellItemArray@@PEAPEAG@Z @ 0x1802D63B0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie @ 0x1801A33D0 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1801B2170 (_guard_dispatch_icall_nop.c)
+ *     ?_GetString@CUICommandObject@@AEAAJPEBGKPEAPEAGKHW4SHSTOCKICONID@@@Z @ 0x1802D411C (-_GetString@CUICommandObject@@AEAAJPEBGKPEAPEAGKHW4SHSTOCKICONID@@@Z.c)
+ */
+
+__int64 __fastcall CUICommandObject::get_Tooltip(
+        CUICommandObject *this,
+        struct IShellItemArray *a2,
+        unsigned __int16 **a3)
+{
+  char *v3; // rbx
+  __int64 result; // rax
+  const unsigned __int16 *v6; // rax
+  CUICommandObject *v7; // rcx
+  unsigned int v8; // [rsp+40h] [rbp-18h] BYREF
+
+  *a3 = 0LL;
+  v3 = (char *)this - 16;
+  result = (*(__int64 (__fastcall **)(char *, struct IShellItemArray *, unsigned int *))(*((_QWORD *)this - 2) + 72LL))(
+             (char *)this - 16,
+             a2,
+             &v8);
+  if ( (int)result >= 0 )
+  {
+    v6 = (const unsigned __int16 *)(*(__int64 (__fastcall **)(char *, __int64))(*(_QWORD *)v3 + 48LL))(v3, 2LL);
+    return CUICommandObject::_GetString(v7, v6, v8, a3, 0x400u, 0, SIID_DOCNOASSOC);
+  }
+  return result;
+}

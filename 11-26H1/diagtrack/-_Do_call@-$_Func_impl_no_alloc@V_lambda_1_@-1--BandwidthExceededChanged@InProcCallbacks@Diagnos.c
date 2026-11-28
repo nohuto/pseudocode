@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?_Do_call@?$_Func_impl_no_alloc@V_lambda_1_@?1??BandwidthExceededChanged@InProcCallbacks@Diagnostics@Microsoft@@QEAAXH@Z@X$$V@std@@EEAAXXZ @ 0x18023F660
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?lock@_Mutex_base@std@@QEAAXXZ @ 0x180037150 (-lock@_Mutex_base@std@@QEAAXXZ.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x18038F010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+int __fastcall __Do_call____Func_impl_no_alloc_V_lambda_1___1__BandwidthExceededChanged_InProcCallbacks_Diagnostics_Microsoft__QEAAXH_Z_X__V_std__EEAAXXZ(
+        __int64 a1)
+{
+  std::_Mutex_base *v2; // rbx
+  __int64 v3; // rcx
+  void (__fastcall *v4)(_QWORD, _QWORD); // rax
+
+  v2 = (std::_Mutex_base *)(*(_QWORD *)(a1 + 8) + 120LL);
+  std::_Mutex_base::lock(v2);
+  v3 = *(_QWORD *)(a1 + 8);
+  v4 = *(void (__fastcall **)(_QWORD, _QWORD))(v3 + 200);
+  if ( v4 )
+    v4(*(_QWORD *)(v3 + 208), *(unsigned int *)(a1 + 16));
+  return _Mtx_unlock(v2);
+}

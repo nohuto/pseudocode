@@ -1,0 +1,19 @@
+/*
+ * XREFs of _std::vector_std::_List_unchecked_const_iterator_std::_List_val_std::_List_simple_types_long____std::_Iterator_base0__std::allocator_std::_List_unchecked_const_iterator_std::_List_val_std::_List_simple_types_long____std::_Iterator_base0_____::_Reallocate_exactly_::_1_::catch$0 @ 0x18022DFE8
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?deallocate@?$allocator@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@VCbsLanguageFeature@@@std@@@std@@@std@@@std@@@std@@QEAAXQEAV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@VCbsLanguageFeature@@@std@@@std@@@std@@@2@_K@Z @ 0x180034644 (-deallocate@-$allocator@V-$_List_unchecked_iterator@V-$_List_val@U-$_List_simple_types@U-$pair@$.c)
+ *     _CxxThrowException_0 @ 0x180226C00 (_CxxThrowException_0.c)
+ */
+
+void __fastcall __noreturn std::vector_std::_List_unchecked_const_iterator_std::_List_val_std::_List_simple_types_long____std::_Iterator_base0__std::allocator_std::_List_unchecked_const_iterator_std::_List_val_std::_List_simple_types_long____std::_Iterator_base0_____::_Reallocate_exactly_::_1_::catch_0(
+        __int64 a1,
+        __int64 a2)
+{
+  std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<std::wstring const,CbsLanguageFeature>>>>>::deallocate(
+    a1,
+    *(void **)(a2 + 64),
+    *(_QWORD *)(a2 + 72));
+  throw;
+}

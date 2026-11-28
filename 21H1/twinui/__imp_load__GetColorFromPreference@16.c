@@ -1,0 +1,12 @@
+/*
+ * XREFs of __imp_load__GetColorFromPreference@16 @ 0x101282F3
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+int __fastcall load__GetColorFromPreference(int a1, int a2, int a3, int a4, int a5, int a6)
+{
+  return _tailMerge_uxtheme_dll((int)&GetColorFromPreference, a2, a1);
+}

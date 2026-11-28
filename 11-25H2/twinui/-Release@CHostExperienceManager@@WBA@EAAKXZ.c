@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?Release@CHostExperienceManager@@WBA@EAAKXZ @ 0x1801E8F60
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CHostExperienceManager::Release(__int64 a1)
+{
+  return CHostExperienceManager::Release((volatile signed __int64 *)(a1 - 16));
+}

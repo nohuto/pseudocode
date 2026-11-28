@@ -1,0 +1,46 @@
+/*
+ * XREFs of EfpsPerformAccessCheck @ 0x140129A74
+ * Callers:
+ *     EfsFileControl @ 0x140129C10 (EfsFileControl.c)
+ *     EfspOnlineEncryptionAccessCheck @ 0x14012B008 (EfspOnlineEncryptionAccessCheck.c)
+ * Callees:
+ *     EfspHasPrivilege @ 0x140057A40 (EfspHasPrivilege.c)
+ */
+
+char __fastcall EfpsPerformAccessCheck(PSECURITY_DESCRIPTOR SecurityDescriptor, ACCESS_MASK DesiredAccess, char a3)
+{
+  char HasPrivilege; // bl
+  GENERIC_MAPPING *GenericMapping; // rax
+  PACCESS_TOKEN ClientToken; // rcx
+  struct _SECURITY_SUBJECT_CONTEXT SubjectContext; // [rsp+50h] [rbp-28h] BYREF
+  NTSTATUS AccessStatus; // [rsp+80h] [rbp+8h] BYREF
+  ACCESS_MASK GrantedAccess; // [rsp+98h] [rbp+20h] BYREF
+
+  GrantedAccess = 0;
+  AccessStatus = 0;
+  memset(&SubjectContext, 0, sizeof(SubjectContext));
+  if ( !SecurityDescriptor )
+    return 1;
+  SeCaptureSubjectContext(&SubjectContext);
+  GenericMapping = IoGetFileObjectGenericMapping();
+  HasPrivilege = SeAccessCheck(
+                   SecurityDescriptor,
+                   &SubjectContext,
+                   0,
+                   DesiredAccess,
+                   0,
+                   0LL,
+                   GenericMapping,
+                   1,
+                   &GrantedAccess,
+                   &AccessStatus);
+  if ( !HasPrivilege && a3 == 1 )
+  {
+    ClientToken = SubjectContext.ClientToken;
+    if ( !SubjectContext.ClientToken )
+      ClientToken = SubjectContext.PrimaryToken;
+    HasPrivilege = EfspHasPrivilege(ClientToken);
+  }
+  SeReleaseSubjectContext(&SubjectContext);
+  return HasPrivilege;
+}

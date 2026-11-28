@@ -1,0 +1,24 @@
+/*
+ * XREFs of ?GetIconSize@CTopViewDescription@@UEAAJPEAI@Z @ 0x180296B10
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CTopViewDescription::GetIconSize(RTL_SRWLOCK *this, unsigned int *a2)
+{
+  RTL_SRWLOCK *v2; // rsi
+  unsigned int Ptr; // r8d
+  unsigned int v6; // ebx
+
+  v2 = this + 4;
+  AcquireSRWLockShared(this + 4);
+  Ptr = (unsigned int)this[145].Ptr;
+  *a2 = Ptr;
+  v6 = -2147467259;
+  if ( Ptr != -1 )
+    v6 = 0;
+  ReleaseSRWLockShared(v2);
+  return v6;
+}

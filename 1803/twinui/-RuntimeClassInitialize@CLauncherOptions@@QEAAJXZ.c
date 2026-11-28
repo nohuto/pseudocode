@@ -1,0 +1,37 @@
+/*
+ * XREFs of ?RuntimeClassInitialize@CLauncherOptions@@QEAAJXZ @ 0x1800E939C
+ * Callers:
+ *     ??$MakeAndInitialize@VCLauncherOptions@@UIInspectable@@$$V@Details@WRL@Microsoft@@YAJPEAPEAUIInspectable@@@Z @ 0x1800D9948 (--$MakeAndInitialize@VCLauncherOptions@@UIInspectable@@$$V@Details@WRL@Microsoft@@YAJPEAPEAUIIns.c)
+ * Callees:
+ *     ??$Make@VCLauncherUIOptions@@$$V@Details@WRL@Microsoft@@YA?AV?$ComPtr@VCLauncherUIOptions@@@12@XZ @ 0x1800D9430 (--$Make@VCLauncherUIOptions@@$$V@Details@WRL@Microsoft@@YA-AV-$ComPtr@VCLauncherUIOptions@@@12@X.c)
+ *     ?Release@?$RuntimeClassImpl@U?$RuntimeClassFlags@$02@WRL@Microsoft@@$00$00$0A@UILauncherUIOptions@System@Windows@@U?$CloakedIid@UILauncherUIOptionsInternal@Private@System@Windows@@@23@U?$CloakedIid@UIObjectWithWindowRect@@@23@VFtmBase@23@@Details@WRL@Microsoft@@UEAAKXZ @ 0x1800E8320 (-Release@-$RuntimeClassImpl@U-$RuntimeClassFlags@$02@WRL@Microsoft@@$00$00$0A@UILau_ea_1800E8320.c)
+ */
+
+__int64 __fastcall CLauncherOptions::RuntimeClassInitialize(CLauncherOptions *this)
+{
+  CLauncherUIOptions **v2; // rax
+  CLauncherUIOptions *v3; // rdx
+  __int64 v4; // rcx
+  CLauncherUIOptions *v5; // rcx
+  CLauncherUIOptions *v7; // [rsp+30h] [rbp+8h] BYREF
+  char v8; // [rsp+38h] [rbp+10h] BYREF
+
+  v2 = Microsoft::WRL::Details::Make<CLauncherUIOptions,>(&v7);
+  v3 = 0LL;
+  if ( &v8 != (char *)v2 )
+  {
+    v3 = *v2;
+    *v2 = 0LL;
+  }
+  v4 = *((_QWORD *)this + 24);
+  *((_QWORD *)this + 24) = v3;
+  if ( v4 )
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::System::ILauncherUIOptions,Microsoft::WRL::CloakedIid<Windows::System::Private::ILauncherUIOptionsInternal>,Microsoft::WRL::CloakedIid<IObjectWithWindowRect>,Microsoft::WRL::FtmBase>::Release(v4);
+  v5 = v7;
+  if ( v7 )
+  {
+    v7 = 0LL;
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::System::ILauncherUIOptions,Microsoft::WRL::CloakedIid<Windows::System::Private::ILauncherUIOptionsInternal>,Microsoft::WRL::CloakedIid<IObjectWithWindowRect>,Microsoft::WRL::FtmBase>::Release((__int64)v5);
+  }
+  return *((_QWORD *)this + 24) == 0LL ? 0x8007000E : 0;
+}

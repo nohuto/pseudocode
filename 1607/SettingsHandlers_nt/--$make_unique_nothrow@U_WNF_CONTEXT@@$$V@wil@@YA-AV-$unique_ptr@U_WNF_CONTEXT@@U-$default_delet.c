@@ -1,0 +1,24 @@
+/*
+ * XREFs of ??$make_unique_nothrow@U_WNF_CONTEXT@@$$V@wil@@YA?AV?$unique_ptr@U_WNF_CONTEXT@@U?$default_delete@U_WNF_CONTEXT@@@wistd@@@wistd@@XZ @ 0x1802A64E0
+ * Callers:
+ *     ?_AddNetworkInterfaceMapEntry@CWcmListener@@IEAAJAEBU_GUID@@U_WNF_STATE_NAME@@@Z @ 0x1802A7544 (-_AddNetworkInterfaceMapEntry@CWcmListener@@IEAAJAEBU_GUID@@U_WNF_STATE_NAME@@@Z.c)
+ *     ?_NetworkInterfaceMapEntryMonitorSignalStrength@CWcmListener@@IEAAJAEBU_GUID@@PEAU_INTERFACE_PROPERTIES@@U_WNF_STATE_NAME@@@Z @ 0x1802A83B8 (-_NetworkInterfaceMapEntryMonitorSignalStrength@CWcmListener@@IEAAJAEBU_GUID@@PEAU_INTERFACE_PRO.c)
+ * Callees:
+ *     memset_0 @ 0x1800197A4 (memset_0.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x18003E980 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ */
+
+_QWORD *__fastcall wil::make_unique_nothrow<_WNF_CONTEXT,>(_QWORD *a1)
+{
+  void *v2; // rax
+  void *v3; // rbx
+
+  v2 = operator new(0x38uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v3 = v2;
+  if ( v2 )
+    memset_0(v2, 0, 0x38uLL);
+  else
+    v3 = 0LL;
+  *a1 = v3;
+  return a1;
+}

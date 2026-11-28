@@ -1,0 +1,64 @@
+/*
+ * XREFs of ??$MakeAndInitialize@V?$EventInvocationContext@$00@details@wil@@UIEventInvocationContext@23@$$V@Details@WRL@Microsoft@@YAJPEAPEAUIEventInvocationContext@details@wil@@@Z @ 0x1802B050C
+ * Callers:
+ *     ?Initialize@?$AsyncEventSourceT@U?$ITypedEventHandler@PEAUIModalWindowExperienceManager@ModalExperience@Shell@Internal@Windows@@PEAUIModalExperienceEventArgs@2345@@Foundation@Windows@@VGitEventSourceSupportsAgile@Internal@3@U?$InvokeModeOptions@$01@WRL@Microsoft@@$00Uerr_returncode_policy@wil@@@wil@@AEAAJXZ @ 0x1802B72D0 (-Initialize@-$AsyncEventSourceT@U-$ITypedEventHandler@PEAUIModalWindowExperienceManager@ModalExp.c)
+ * Callees:
+ *     InlineIsEqualGUID @ 0x18004B290 (InlineIsEqualGUID.c)
+ *     ?Release@?$RuntimeClassImpl@U?$RuntimeClassFlags@$00@WRL@Microsoft@@$00$00$0A@UIEventInvocationContext@details@wil@@VFtmBase@23@@Details@WRL@Microsoft@@UEAAKXZ @ 0x18007F1E0 (-Release@-$RuntimeClassImpl@U-$RuntimeClassFlags@$00@WRL@Microsoft@@$00$00$0A@UIEventInvocationC.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x1800B8B08 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x1800E7C20 (_guard_dispatch_icall_nop.c)
+ *     ?CanCastTo@?$ImplementsHelper@U?$RuntimeClassFlags@$02@WRL@Microsoft@@$00UIWeakReferenceSource@@VFtmBase@23@@Details@WRL@Microsoft@@IEAAJAEBU_GUID@@PEAPEAXPEA_N@Z @ 0x18015F220 (-CanCastTo@-$ImplementsHelper@U-$RuntimeClassFlags@$02@WRL@Microsoft@@$00UIWeakRefe_ea_18015F220.c)
+ *     ??0?$EventInvocationContext@$00@details@wil@@QEAA@XZ @ 0x1802B2008 (--0-$EventInvocationContext@$00@details@wil@@QEAA@XZ.c)
+ *     ?RuntimeClassInitialize@?$EventInvocationContext@$00@details@wil@@QEAAJXZ @ 0x1802B9750 (-RuntimeClassInitialize@-$EventInvocationContext@$00@details@wil@@QEAAJXZ.c)
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<wil::details::EventInvocationContext<1>,wil::details::IEventInvocationContext,>(
+        _QWORD *a1)
+{
+  void *v2; // rax
+  int CanCastTo; // ebx
+  void *v4; // rdi
+  const GUID *v5; // rcx
+  const GUID *v6; // rcx
+  const GUID *v7; // r9
+  const GUID *v8; // rdx
+
+  *a1 = 0LL;
+  v2 = operator new(0x70uLL, (const struct std::nothrow_t *)&std::nothrow);
+  if ( !v2 )
+    return (unsigned int)-2147024882;
+  v4 = (void *)wil::details::EventInvocationContext<1>::EventInvocationContext<1>(v2);
+  CanCastTo = wil::details::EventInvocationContext<1>::RuntimeClassInitialize(v4);
+  if ( CanCastTo >= 0 )
+  {
+    *a1 = 0LL;
+    if ( InlineIsEqualGUID(&GUID_da6f771e_d39d_405e_aa6c_1a3cccb72a39, &GUID_00000000_0000_0000_c000_000000000046)
+      || InlineIsEqualGUID(v5, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
+    {
+      *a1 = v4;
+      (*(void (__fastcall **)(void *))(*(_QWORD *)v4 + 8LL))(v4);
+      CanCastTo = 0;
+    }
+    else
+    {
+      if ( InlineIsEqualGUID(v6, v7) )
+      {
+        *a1 = v4;
+        CanCastTo = 0;
+      }
+      else
+      {
+        CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<3>,1,IWeakReferenceSource,Microsoft::WRL::FtmBase>::CanCastTo(
+                      (__int64)v4 + 8,
+                      v8);
+        if ( CanCastTo < 0 )
+          goto LABEL_11;
+      }
+      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a1 + 8LL))(*a1);
+    }
+  }
+LABEL_11:
+  if ( v4 )
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,wil::details::IEventInvocationContext,Microsoft::WRL::FtmBase>::Release((__int64)v4);
+  return (unsigned int)CanCastTo;
+}

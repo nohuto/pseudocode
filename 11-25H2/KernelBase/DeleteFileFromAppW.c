@@ -1,0 +1,33 @@
+/*
+ * XREFs of DeleteFileFromAppW @ 0x18012DEE0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     DeleteFileW @ 0x1800D4BC0 (DeleteFileW.c)
+ *     ??0ScopedDisableBrokering@FileAPIs@Win32@@QEAA@XZ @ 0x1801057B0 (--0ScopedDisableBrokering@FileAPIs@Win32@@QEAA@XZ.c)
+ *     ??1ScopedDisableBrokering@FileAPIs@Win32@@QEAA@XZ @ 0x180105804 (--1ScopedDisableBrokering@FileAPIs@Win32@@QEAA@XZ.c)
+ *     _anonymous_namespace_::ShouldBrokerFromAppApi @ 0x18012DCA4 (_anonymous_namespace_--ShouldBrokerFromAppApi.c)
+ */
+
+BOOL __stdcall DeleteFileFromAppW(LPCWSTR lpFileName)
+{
+  BOOL v2; // edi
+  ULONG LastErrorValue; // esi
+  BOOL v4; // ebx
+  _BYTE v6[24]; // [rsp+20h] [rbp-18h] BYREF
+
+  v2 = 0;
+  LastErrorValue = 0;
+  Win32::FileAPIs::ScopedDisableBrokering::ScopedDisableBrokering((Win32::FileAPIs::ScopedDisableBrokering *)v6);
+  v4 = DeleteFileW(lpFileName);
+  Win32::FileAPIs::ScopedDisableBrokering::~ScopedDisableBrokering((Win32::FileAPIs::ScopedDisableBrokering *)v6);
+  if ( !v4 )
+  {
+    LastErrorValue = NtCurrentTeb()->LastErrorValue;
+    if ( anonymous_namespace_::ShouldBrokerFromAppApi(LastErrorValue) )
+      LastErrorValue = BrokeredDeleteFileW(1LL, lpFileName);
+  }
+  RtlSetLastWin32Error(LastErrorValue);
+  LOBYTE(v2) = LastErrorValue == 0;
+  return v2;
+}

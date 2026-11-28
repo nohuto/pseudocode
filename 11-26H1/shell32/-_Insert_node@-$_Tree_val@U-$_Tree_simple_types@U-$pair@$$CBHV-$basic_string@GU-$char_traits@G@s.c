@@ -1,0 +1,181 @@
+/*
+ * XREFs of ?_Insert_node@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBHV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@std@@@std@@@std@@QEAAPEAU?$_Tree_node@U?$pair@$$CBHV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@std@@PEAX@2@U?$_Tree_id@PEAU?$_Tree_node@U?$pair@$$CBHV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@std@@PEAX@std@@@2@QEAU32@@Z @ 0x18013E3F4
+ * Callers:
+ *     ??$_Try_emplace@AEBH$$V@?$map@HV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@std@@@2@@std@@AEAA?AU?$pair@PEAU?$_Tree_node@U?$pair@$$CBHV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@std@@PEAX@std@@_N@1@AEBH@Z @ 0x1802195B0 (--$_Try_emplace@AEBH$$V@-$map@HV-$basic_string@GU-$char_traits@G@std@@V-$allocator@G@2@@std@@U-$.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall std::_Tree_val<std::_Tree_simple_types<std::pair<int const,std::wstring>>>::_Insert_node(
+        _QWORD *a1,
+        __int64 a2,
+        __int64 a3)
+{
+  _QWORD *v4; // r10
+  _QWORD *v5; // rax
+  __int64 v6; // rax
+  _QWORD *v7; // r9
+  _QWORD *v8; // rcx
+  _QWORD *v9; // rdx
+  _QWORD *v10; // rax
+  __int64 v11; // rdx
+  __int64 v12; // rax
+  _QWORD *v13; // rax
+  _QWORD *v14; // rcx
+  _QWORD *v15; // rdx
+  _QWORD *v16; // rax
+  _QWORD *v18; // rdx
+  _QWORD *v19; // rax
+  __int64 v20; // rax
+  _QWORD *v21; // rax
+
+  ++a1[1];
+  v4 = (_QWORD *)*a1;
+  v5 = *(_QWORD **)a2;
+  *(_QWORD *)(a3 + 8) = *(_QWORD *)a2;
+  if ( v5 == v4 )
+  {
+    *v4 = a3;
+    v4[1] = a3;
+    v4[2] = a3;
+    *(_BYTE *)(a3 + 24) = 1;
+    return a3;
+  }
+  if ( *(_DWORD *)(a2 + 8) )
+  {
+    *v5 = a3;
+    if ( v5 == (_QWORD *)*v4 )
+      *v4 = a3;
+  }
+  else
+  {
+    v5[2] = a3;
+    if ( v5 == (_QWORD *)v4[2] )
+      v4[2] = a3;
+  }
+  v6 = *(_QWORD *)(a3 + 8);
+  v7 = (_QWORD *)a3;
+  while ( !*(_BYTE *)(v6 + 24) )
+  {
+    v8 = (_QWORD *)v7[1];
+    v9 = (_QWORD *)v8[1];
+    v10 = (_QWORD *)*v9;
+    if ( v8 == (_QWORD *)*v9 )
+    {
+      v10 = (_QWORD *)v9[2];
+      if ( *((_BYTE *)v10 + 24) )
+      {
+        v18 = (_QWORD *)v8[2];
+        if ( v7 == v18 )
+        {
+          v7 = (_QWORD *)v7[1];
+          v8[2] = *v18;
+          if ( !*(_BYTE *)(*v18 + 25LL) )
+            *(_QWORD *)(*v18 + 8LL) = v8;
+          v18[1] = v8[1];
+          if ( v8 == *(_QWORD **)(*a1 + 8LL) )
+          {
+            *(_QWORD *)(*a1 + 8LL) = v18;
+          }
+          else
+          {
+            v19 = (_QWORD *)v8[1];
+            if ( v8 == (_QWORD *)*v19 )
+              *v19 = v18;
+            else
+              v19[2] = v18;
+          }
+          *v18 = v8;
+          v8[1] = v18;
+          v8 = v18;
+        }
+        *((_BYTE *)v8 + 24) = 1;
+        *(_BYTE *)(*(_QWORD *)(v7[1] + 8LL) + 24LL) = 0;
+        v14 = *(_QWORD **)(v7[1] + 8LL);
+        v15 = (_QWORD *)*v14;
+        *v14 = *(_QWORD *)(*v14 + 16LL);
+        v20 = v15[2];
+        if ( !*(_BYTE *)(v20 + 25) )
+          *(_QWORD *)(v20 + 8) = v14;
+        v15[1] = v14[1];
+        if ( v14 == *(_QWORD **)(*a1 + 8LL) )
+        {
+          *(_QWORD *)(*a1 + 8LL) = v15;
+        }
+        else
+        {
+          v21 = (_QWORD *)v14[1];
+          if ( v14 == (_QWORD *)v21[2] )
+            v21[2] = v15;
+          else
+            *v21 = v15;
+        }
+        v15[2] = v14;
+        goto LABEL_36;
+      }
+    }
+    else if ( *((_BYTE *)v10 + 24) )
+    {
+      v11 = *v8;
+      if ( v7 == (_QWORD *)*v8 )
+      {
+        v7 = (_QWORD *)v7[1];
+        *v8 = *(_QWORD *)(v11 + 16);
+        v12 = *(_QWORD *)(v11 + 16);
+        if ( !*(_BYTE *)(v12 + 25) )
+          *(_QWORD *)(v12 + 8) = v8;
+        *(_QWORD *)(v11 + 8) = v8[1];
+        if ( v8 == *(_QWORD **)(*a1 + 8LL) )
+        {
+          *(_QWORD *)(*a1 + 8LL) = v11;
+        }
+        else
+        {
+          v13 = (_QWORD *)v8[1];
+          if ( v8 == (_QWORD *)v13[2] )
+            v13[2] = v11;
+          else
+            *v13 = v11;
+        }
+        *(_QWORD *)(v11 + 16) = v8;
+        v8[1] = v11;
+      }
+      else
+      {
+        v11 = v7[1];
+      }
+      *(_BYTE *)(v11 + 24) = 1;
+      *(_BYTE *)(*(_QWORD *)(v7[1] + 8LL) + 24LL) = 0;
+      v14 = *(_QWORD **)(v7[1] + 8LL);
+      v15 = (_QWORD *)v14[2];
+      v14[2] = *v15;
+      if ( !*(_BYTE *)(*v15 + 25LL) )
+        *(_QWORD *)(*v15 + 8LL) = v14;
+      v15[1] = v14[1];
+      if ( v14 == *(_QWORD **)(*a1 + 8LL) )
+      {
+        *(_QWORD *)(*a1 + 8LL) = v15;
+      }
+      else
+      {
+        v16 = (_QWORD *)v14[1];
+        if ( v14 == (_QWORD *)*v16 )
+          *v16 = v15;
+        else
+          v16[2] = v15;
+      }
+      *v15 = v14;
+LABEL_36:
+      v14[1] = v15;
+      goto LABEL_37;
+    }
+    *((_BYTE *)v8 + 24) = 1;
+    *((_BYTE *)v10 + 24) = 1;
+    *(_BYTE *)(*(_QWORD *)(v7[1] + 8LL) + 24LL) = 0;
+    v7 = *(_QWORD **)(v7[1] + 8LL);
+LABEL_37:
+    v6 = v7[1];
+  }
+  *(_BYTE *)(v4[1] + 24LL) = 1;
+  return a3;
+}

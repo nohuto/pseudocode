@@ -1,0 +1,12 @@
+/*
+ * XREFs of SHSimpleIDListFromPath @ 0x1800A70F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+LPITEMIDLIST __stdcall SHSimpleIDListFromPath(PCWSTR pszPath)
+{
+  return 0LL;
+}

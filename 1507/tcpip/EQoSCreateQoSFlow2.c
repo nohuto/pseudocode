@@ -1,0 +1,42 @@
+/*
+ * XREFs of EQoSCreateQoSFlow2 @ 0x1C00AB470
+ * Callers:
+ *     EQoSpCreateQoSFlow @ 0x1C00AB2C4 (EQoSpCreateQoSFlow.c)
+ * Callees:
+ *     RoReferenceEx @ 0x1C005C258 (RoReferenceEx.c)
+ *     EQoSDeReferenceQoSpContext @ 0x1C00AB54C (EQoSDeReferenceQoSpContext.c)
+ *     _guard_dispatch_icall_nop @ 0x1C00B40B0 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall EQoSCreateQoSFlow2(_QWORD *a1)
+{
+  __int64 v1; // r8
+  __int64 v2; // r9
+  __int64 v3; // r10
+  __int64 v4; // r11
+  __int64 v5; // rax
+  unsigned int v6; // ebx
+  __int64 v8; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v9; // [rsp+28h] [rbp-20h]
+  __int128 v10; // [rsp+30h] [rbp-18h]
+
+  *a1 = 0LL;
+  if ( RoReferenceEx(&dword_1C01C3280) )
+  {
+    v8 = v4;
+    v10 = 0LL;
+    v9 = v4;
+    v5 = *(_QWORD *)(qword_1C01C3278 + 8);
+    *((_QWORD *)&v10 + 1) = v2;
+    v8 = v3;
+    v9 = v1;
+    *(_QWORD *)&v10 = v4;
+    v6 = (*(__int64 (__fastcall **)(__int64 *))(v5 + 104))(&v8);
+    EQoSDeReferenceQoSpContext(&EQoSPacerContext);
+  }
+  else
+  {
+    return (unsigned int)-1073741738;
+  }
+  return v6;
+}

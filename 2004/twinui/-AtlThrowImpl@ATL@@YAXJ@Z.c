@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?AtlThrowImpl@ATL@@YAXJ@Z @ 0x1800C3F98
+ * Callers:
+ *     ??A?$CAtlArray@UINSTRUCTION@?$CAtlRegExp@VCAtlRECharTraitsW@ATL@@@ATL@@V?$CElementTraits@UINSTRUCTION@?$CAtlRegExp@VCAtlRECharTraitsW@ATL@@@ATL@@@3@@ATL@@QEAAAEAUINSTRUCTION@?$CAtlRegExp@VCAtlRECharTraitsW@ATL@@@1@_K@Z @ 0x1800C3E78 (--A-$CAtlArray@UINSTRUCTION@-$CAtlRegExp@VCAtlRECharTraitsW@ATL@@@ATL@@V-$CElementTraits@UINSTRU.c)
+ *     ?AtlCrtErrorCheck@ATL@@YAHH@Z @ 0x1800C3F4C (-AtlCrtErrorCheck@ATL@@YAHH@Z.c)
+ *     ?FixupMatchContext@?$CAtlRegExp@VCAtlRECharTraitsW@ATL@@@ATL@@IEAAXPEAV?$CAtlREMatchContext@VCAtlRECharTraitsW@ATL@@@2@PEBG1@Z @ 0x1800C3FC0 (-FixupMatchContext@-$CAtlRegExp@VCAtlRECharTraitsW@ATL@@@ATL@@IEAAXPEAV-$CAtlREMatchContext@VCAt.c)
+ *     ?Pop@?$CAtlREMatchContext@VCAtlRECharTraitsW@ATL@@@ATL@@IEAAPEAXXZ @ 0x1800C5E2C (-Pop@-$CAtlREMatchContext@VCAtlRECharTraitsW@ATL@@@ATL@@IEAAPEAXXZ.c)
+ *     ?Push@?$CAtlREMatchContext@VCAtlRECharTraitsW@ATL@@@ATL@@IEAAHPEAX@Z @ 0x1800C5E6C (-Push@-$CAtlREMatchContext@VCAtlRECharTraitsW@ATL@@@ATL@@IEAAHPEAX@Z.c)
+ * Callees:
+ *     ?RaiseException@Details@WRL@Microsoft@@YAXJK@Z @ 0x1800C603C (-RaiseException@Details@WRL@Microsoft@@YAXJK@Z.c)
+ */
+
+void __fastcall __noreturn ATL::AtlThrowImpl(int a1, __int64 a2, unsigned int a3)
+{
+  unsigned int v3; // eax
+
+  v3 = -1073741795;
+  if ( a1 == -2147024882 )
+    v3 = -1073741801;
+  Microsoft::WRL::Details::RaiseException((Microsoft::WRL::Details *)v3, -1073741801, a3);
+  JUMPOUT(0x1800C3FB6LL);
+}

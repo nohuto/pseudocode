@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?make_cotaskmem_string_nothrow@wil@@YA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAG$0A@$$T@details@wil@@@details@wil@@@1@PEBG_K@Z @ 0x180052BA4
+ * Callers:
+ *     ?make_cotaskmem_string_nothrow@wil@@YA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAG$0A@$$T@details@wil@@@details@wil@@@1@PEBG@Z @ 0x180052B78 (-make_cotaskmem_string_nothrow@wil@@YA-AV-$unique_any_t@V-$unique_storage@U-$resource_policy@PEA.c)
+ *     ?DataObj_GetString@@YAJPEAUIDataObject@@GPEAPEAG@Z @ 0x18027F678 (-DataObj_GetString@@YAJPEAUIDataObject@@GPEAPEAG@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+_QWORD *__fastcall wil::make_cotaskmem_string_nothrow(_QWORD *a1, const void *a2, __int64 a3)
+{
+  __int64 v3; // rbp
+  _WORD *v7; // rax
+  _WORD *v8; // rbx
+  _QWORD *result; // rax
+
+  v3 = 2 * a3 + 2;
+  v7 = CoTaskMemAlloc(v3);
+  v8 = v7;
+  if ( v7 )
+  {
+    if ( a2 )
+      memcpy_s(v7, v3, a2, v3 - 2);
+    else
+      *v7 = 0;
+    v8[a3] = 0;
+  }
+  result = a1;
+  *a1 = v8;
+  return result;
+}

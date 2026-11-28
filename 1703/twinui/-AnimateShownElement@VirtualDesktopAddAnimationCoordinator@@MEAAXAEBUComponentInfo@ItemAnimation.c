@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?AnimateShownElement@VirtualDesktopAddAnimationCoordinator@@MEAAXAEBUComponentInfo@ItemAnimationCoordinatorBase@@@Z @ 0x1803406A0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie @ 0x1800FE760 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180128140 (_guard_dispatch_icall_nop.c)
+ */
+
+void __fastcall VirtualDesktopAddAnimationCoordinator::AnimateShownElement(
+        VirtualDesktopAddAnimationCoordinator *this,
+        const ItemAnimationCoordinatorBase::ComponentInfo *info)
+{
+  int m_desktopBarHeight; // r8d
+  IAnimatableMultitaskingViewElement *ptr; // rcx
+  Geometry::CRect offscreenPosition; // [rsp+30h] [rbp-28h] BYREF
+
+  m_desktopBarHeight = this->m_desktopBarHeight;
+  ptr = info->element.ptr_;
+  offscreenPosition = info->position;
+  offscreenPosition.bottom = m_desktopBarHeight + _mm_srli_si128(*(__m128i *)&offscreenPosition, 8).m128i_i32[1];
+  offscreenPosition.top += m_desktopBarHeight;
+  ptr->SetPosition(ptr, &offscreenPosition, None, 0LL);
+  ((void (__fastcall *)(IAnimatableMultitaskingViewElement *, Geometry::CRect *, __int64))info->element.ptr_->SetPosition)(
+    info->element.ptr_,
+    &info->position,
+    23LL);
+}

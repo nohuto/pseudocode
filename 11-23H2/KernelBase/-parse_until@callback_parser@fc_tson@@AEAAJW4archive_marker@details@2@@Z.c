@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?parse_until@callback_parser@fc_tson@@AEAAJW4archive_marker@details@2@@Z @ 0x1800E7BD4
+ * Callers:
+ *     ?parse@callback_parser@fc_tson@@AEAAJAEAW4archive_marker@details@2@PEBD@Z @ 0x1800E7450 (-parse@callback_parser@fc_tson@@AEAAJAEAW4archive_marker@details@2@PEBD@Z.c)
+ * Callees:
+ *     ?parse@callback_parser@fc_tson@@AEAAJAEAW4archive_marker@details@2@PEBD@Z @ 0x1800E7450 (-parse@callback_parser@fc_tson@@AEAAJAEAW4archive_marker@details@2@PEBD@Z.c)
+ */
+
+int __fastcall fc_tson::callback_parser::parse_until(fc_tson::callback_parser *a1, char a2)
+{
+  int result; // eax
+  char v5; // [rsp+40h] [rbp+18h] BYREF
+
+  while ( 1 )
+  {
+    result = fc_tson::callback_parser::parse(a1, (enum fc_tson::details::archive_marker *)&v5, 0LL);
+    if ( result < 0 )
+      break;
+    if ( v5 == a2 )
+      return 0;
+  }
+  return result;
+}

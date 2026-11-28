@@ -1,10 +1,10 @@
 /*
- * XREFs of ?PmPartitionChanged@@YAXPEAU_DEVICE_EXTENSION@@PEAU_PARTITION_EXTENSION@@@Z @ 0x1C00100C0
+ * XREFs of ?PmPartitionChanged@@YAXPEAU_DEVICE_EXTENSION@@PEAU_PARTITION_EXTENSION@@@Z @ 0x1C0010C50
  * Callers:
- *     ?PmNotificationWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z @ 0x1C0001F80 (-PmNotificationWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z.c)
+ *     ?PmNotificationWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z @ 0x1C0001FB0 (-PmNotificationWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z.c)
  * Callees:
- *     PartitionLength @ 0x1C0002B2C (PartitionLength.c)
- *     memset @ 0x1C000BA40 (memset.c)
+ *     PartitionLength @ 0x1C0002B5C (PartitionLength.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
  */
 
 void __fastcall PmPartitionChanged(struct _DEVICE_EXTENSION *a1, struct _PARTITION_EXTENSION *a2)
@@ -18,9 +18,9 @@ void __fastcall PmPartitionChanged(struct _DEVICE_EXTENSION *a1, struct _PARTITI
   __int128 v10; // xmm1
   KIRQL v11; // r9
   __int64 v12; // rax
-  IRP *v13; // rdx
-  struct _DEVICE_OBJECT *v14; // rcx
-  struct _IO_STACK_LOCATION *CurrentStackLocation; // rax
+  _IRP *v13; // rdx
+  _DEVICE_OBJECT *v14; // rcx
+  __int64 v15; // rax
   _QWORD v16[4]; // [rsp+20h] [rbp-B8h] BYREF
   _OWORD v17[9]; // [rsp+40h] [rbp-98h] BYREF
 
@@ -53,14 +53,14 @@ void __fastcall PmPartitionChanged(struct _DEVICE_EXTENSION *a1, struct _PARTITI
     v12 = *((_QWORD *)a1 + 107);
     --*(_BYTE *)(v12 + 67);
     *(_QWORD *)(v12 + 184) -= 72LL;
-    v13 = (IRP *)*((_QWORD *)a1 + 107);
-    v14 = *(struct _DEVICE_OBJECT **)(*((_QWORD *)a2 + 14) + 40LL);
-    CurrentStackLocation = v13->Tail.Overlay.CurrentStackLocation;
-    CurrentStackLocation->MajorFunction = 15;
-    v13->AssociatedIrp.MasterIrp = (struct _IRP *)v16;
-    CurrentStackLocation->Parameters.Read.Length = 0;
-    CurrentStackLocation->Parameters.Create.Options = 24;
-    CurrentStackLocation->Parameters.Read.ByteOffset.LowPart = 7733280;
+    v13 = (_IRP *)*((_QWORD *)a1 + 107);
+    v14 = *(_DEVICE_OBJECT **)(*((_QWORD *)a2 + 14) + 40LL);
+    v15 = *((_QWORD *)v13 + 23);
+    *(_BYTE *)v15 = 15;
+    *((_QWORD *)v13 + 3) = v16;
+    *(_DWORD *)(v15 + 8) = 0;
+    *(_DWORD *)(v15 + 16) = 24;
+    *(_DWORD *)(v15 + 24) = 7733280;
     IoForwardIrpSynchronously(v14, v13);
   }
 }

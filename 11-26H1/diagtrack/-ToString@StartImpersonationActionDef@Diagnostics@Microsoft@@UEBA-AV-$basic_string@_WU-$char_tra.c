@@ -1,0 +1,43 @@
+/*
+ * XREFs of ?ToString@StartImpersonationActionDef@Diagnostics@Microsoft@@UEBA?AV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@XZ @ 0x180346DC0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?AppendString@WideStringStream@Diagnostics@Microsoft@@AEAAAEAV123@V?$basic_string_view@_WU?$char_traits@_W@std@@@std@@@Z @ 0x1800B5B60 (-AppendString@WideStringStream@Diagnostics@Microsoft@@AEAAAEAV123@V-$basic_string_view@_WU-$char.c)
+ *     ??6WideStringStream@Diagnostics@Microsoft@@QEAAAEAV012@PEB_W@Z @ 0x1800B724C (--6WideStringStream@Diagnostics@Microsoft@@QEAAAEAV012@PEB_W@Z.c)
+ *     ??0WideStringStream@Diagnostics@Microsoft@@QEAA@XZ @ 0x1800B7FE8 (--0WideStringStream@Diagnostics@Microsoft@@QEAA@XZ.c)
+ *     ?_Tidy_deallocate@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@AEAAXXZ @ 0x1800BC9F0 (-_Tidy_deallocate@-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@AEAAXXZ.c)
+ *     ??0?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEAA@$$QEAV01@@Z @ 0x1800BE244 (--0-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@QEAA@$$QEAV01@@Z.c)
+ *     ??B?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEBA?AV?$basic_string_view@_WU?$char_traits@_W@std@@@1@XZ @ 0x1800EAF80 (--B-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@QEBA-AV-$basic_string_view@_W.c)
+ *     __security_check_cookie @ 0x1801FE4B0 (__security_check_cookie.c)
+ *     ?ToString@IActionDef@Diagnostics@Microsoft@@UEBA?AV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@XZ @ 0x1802C6010 (-ToString@IActionDef@Diagnostics@Microsoft@@UEBA-AV-$basic_string@_WU-$char_traits@_W@std@@V-$al.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall Microsoft::Diagnostics::StartImpersonationActionDef::ToString(__int64 a1, __int64 a2)
+{
+  _QWORD *v4; // rax
+  __int64 v5; // r8
+  const char *v6; // r9
+  __int16 *appended; // rax
+  __int64 v8; // r8
+  const char *v9; // r9
+  __int64 v10; // r8
+  const char *v11; // r9
+  __int128 v13; // [rsp+30h] [rbp-88h] BYREF
+  __int64 v14; // [rsp+40h] [rbp-78h] BYREF
+  __int16 Src[24]; // [rsp+50h] [rbp-68h] BYREF
+  _BYTE v16[32]; // [rsp+80h] [rbp-38h] BYREF
+
+  *(_QWORD *)&v13 = a2;
+  Microsoft::Diagnostics::WideStringStream::WideStringStream((Microsoft::Diagnostics::WideStringStream *)Src);
+  v4 = (_QWORD *)Microsoft::Diagnostics::IActionDef::ToString(a1, (__int64)v16);
+  v13 = *(_OWORD *)std::wstring::operator std::wstring_view(v4, &v14);
+  appended = Microsoft::Diagnostics::WideStringStream::AppendString(Src, &v13, v5, v6);
+  Microsoft::Diagnostics::WideStringStream::operator<<(appended, L"; ", v8, v9);
+  std::wstring::_Tidy_deallocate((__int64)v16);
+  Microsoft::Diagnostics::WideStringStream::operator<<(Src, L"StartImpersonationAction: ", v10, v11);
+  std::wstring::wstring(a2, (__int64)Src);
+  std::wstring::_Tidy_deallocate((__int64)Src);
+  return a2;
+}

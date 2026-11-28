@@ -1,0 +1,14 @@
+/*
+ * XREFs of _LockScreenWidgetPackageHelperBase::IsNetworkAvailableAndNotConstrained_::_1_::dtor$1 @ 0x18028174C
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall LockScreenWidgetPackageHelperBase::IsNetworkAvailableAndNotConstrained_::_1_::dtor_1(
+        __int64 a1,
+        __int64 a2)
+{
+  winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)(a2 + 80));
+}

@@ -1,40 +1,40 @@
 /*
- * XREFs of PartitionIoctlManageBypassIo @ 0x1C0025198
+ * XREFs of PartitionIoctlManageBypassIo @ 0x1C00266BC
  * Callers:
- *     ?PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C00027E0 (-PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0002810 (-PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
- *     PmGetDriveLayoutEx @ 0x1C0002B60 (PmGetDriveLayoutEx.c)
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
- *     memset @ 0x1C000BA40 (memset.c)
- *     PartitionForwardIrpSynchronously @ 0x1C001DBB8 (PartitionForwardIrpSynchronously.c)
+ *     PmGetDriveLayoutEx @ 0x1C0002B90 (PmGetDriveLayoutEx.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
+ *     PartitionForwardIrpSynchronously @ 0x1C001F038 (PartitionForwardIrpSynchronously.c)
  */
 
-__int64 __fastcall PartitionIoctlManageBypassIo(__int64 a1, IRP *a2)
+__int64 __fastcall PartitionIoctlManageBypassIo(__int64 a1, __int64 a2)
 {
-  struct _IO_STACK_LOCATION *CurrentStackLocation; // r14
+  __int64 v2; // r14
   __int64 v5; // rbp
   char v6; // di
   int DriveLayout; // ebx
-  struct _IRP *MasterIrp; // r13
+  __int64 v8; // r13
   __int64 v9; // rax
-  struct _IRP *v10; // rdi
-  int MdlAddress; // ebx
+  wchar_t *v10; // rdi
+  int v11; // ebx
   __int64 v12; // rax
   __int64 v13; // rcx
   wchar_t Src[16]; // [rsp+30h] [rbp-B8h] BYREF
   wchar_t v16[40]; // [rsp+50h] [rbp-98h] BYREF
 
-  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  v2 = *(_QWORD *)(a2 + 184);
   v5 = *(_QWORD *)(a1 + 64);
   v6 = 0;
   wcscpy(Src, L"partmgr.sys");
   wcscpy(v16, L"Stitched partition not supported");
-  if ( CurrentStackLocation->Parameters.Create.Options >= 0x18 )
+  if ( *(_DWORD *)(v2 + 16) >= 0x18u )
   {
-    MasterIrp = a2->AssociatedIrp.MasterIrp;
-    if ( ((LODWORD(MasterIrp->MdlAddress) - 1) & 0xFFFFFFFD) == 0 )
+    v8 = *(_QWORD *)(a2 + 24);
+    if ( ((*(_DWORD *)(v8 + 8) - 1) & 0xFFFFFFFD) == 0 )
     {
-      if ( CurrentStackLocation->Parameters.Read.Length < 0x160 )
+      if ( *(_DWORD *)(v2 + 8) < 0x160u )
       {
         DriveLayout = -1073741789;
         goto LABEL_18;
@@ -55,39 +55,39 @@ LABEL_17:
           v9 = *(_QWORD *)(v5 + 208) - *(_QWORD *)PARTITION_PATCH_GUID.Data4;
         if ( !v9 )
         {
-          v10 = a2->AssociatedIrp.MasterIrp;
-          MdlAddress = (int)MasterIrp->MdlAddress;
-          memset(v10, 0, CurrentStackLocation->Parameters.Read.Length);
-          LODWORD(v10->MdlAddress) = MdlAddress;
+          v10 = *(wchar_t **)(a2 + 24);
+          v11 = *(_DWORD *)(v8 + 8);
+          memset(v10, 0, *(unsigned int *)(v2 + 8));
+          *((_DWORD *)v10 + 2) = v11;
           v12 = -1LL;
-          *(_DWORD *)&v10->Type = 352;
+          *(_DWORD *)v10 = 352;
           v13 = -1LL;
-          *(_DWORD *)(&v10->Size + 1) = 352;
-          v10->AssociatedIrp.IrpCount = -1073740602;
+          *((_DWORD *)v10 + 1) = 352;
+          *((_DWORD *)v10 + 6) = -1073740602;
           do
             ++v13;
           while ( Src[v13] );
-          WORD2(v10->AssociatedIrp.SystemBuffer) = v13;
+          v10[14] = v13;
           do
             ++v12;
           while ( v16[v12] );
-          HIWORD(v10->Overlay.AllocationSize.QuadPart) = v12;
-          wcscpy_s((wchar_t *)&v10->AssociatedIrp.SystemBuffer + 3, 0x40uLL, Src);
-          wcscpy_s((wchar_t *)&v10->Overlay.AllocationSize + 4, 0x100uLL, v16);
+          v10[47] = v12;
+          wcscpy_s(v10 + 15, 0x40uLL, Src);
+          wcscpy_s(v10 + 48, 0x100uLL, v16);
           DriveLayout = 0;
-          a2->IoStatus.Information = 352LL;
+          *(_QWORD *)(a2 + 56) = 352LL;
           goto LABEL_17;
         }
       }
     }
-    DriveLayout = PartitionForwardIrpSynchronously(a1, a2);
+    DriveLayout = PartitionForwardIrpSynchronously(a1, (_IRP *)a2);
     if ( !v6 )
       goto LABEL_18;
     goto LABEL_17;
   }
   DriveLayout = -1073741820;
 LABEL_18:
-  a2->IoStatus.Status = DriveLayout;
-  IofCompleteRequest(a2, 0);
+  *(_DWORD *)(a2 + 48) = DriveLayout;
+  IofCompleteRequest((PIRP)a2, 0);
   return (unsigned int)DriveLayout;
 }

@@ -1,0 +1,33 @@
+/*
+ * XREFs of sub_1803F2E38 @ 0x1803F2E38
+ * Callers:
+ *     sub_1803F3698 @ 0x1803F3698 (sub_1803F3698.c)
+ * Callees:
+ *     sub_1800653A8 @ 0x1800653A8 (sub_1800653A8.c)
+ *     __security_check_cookie @ 0x180111690 (__security_check_cookie.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall sub_1803F2E38(_QWORD *a1, __int128 *a2, ULONGLONG *a3)
+{
+  int v4; // ebx
+  __int128 v6; // [rsp+20h] [rbp-58h] BYREF
+  int v7; // [rsp+30h] [rbp-48h]
+  PROPVARIANT propvarIn; // [rsp+40h] [rbp-38h] BYREF
+
+  *a3 = 0LL;
+  propvarIn.vt = 0;
+  v6 = *a2;
+  v7 = *((_DWORD *)a2 + 4);
+  v4 = sub_1800653A8(a1, (__int64)&v6, &propvarIn);
+  if ( v4 >= 0 )
+  {
+    *a3 = 0LL;
+    if ( propvarIn.vt )
+      v4 = PropVariantToUInt64(&propvarIn, a3);
+    else
+      v4 = -2147023728;
+  }
+  PropVariantClear(&propvarIn);
+  return (unsigned int)v4;
+}

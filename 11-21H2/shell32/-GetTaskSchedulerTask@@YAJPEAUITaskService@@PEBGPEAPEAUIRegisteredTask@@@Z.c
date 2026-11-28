@@ -1,0 +1,74 @@
+/*
+ * XREFs of ?GetTaskSchedulerTask@@YAJPEAUITaskService@@PEBGPEAPEAUIRegisteredTask@@@Z @ 0x1802802B8
+ * Callers:
+ *     ?_RunCleanupMaintenanceTaskAndWait@CLowDiskSpaceUI@@AEAAXXZ @ 0x180283F2C (-_RunCleanupMaintenanceTaskAndWait@CLowDiskSpaceUI@@AEAAXXZ.c)
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800550D8 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ??1?$CComPtr@UIUICommandWithBackgroundColor@@@ATL@@QEAA@XZ @ 0x180056340 (--1-$CComPtr@UIUICommandWithBackgroundColor@@@ATL@@QEAA@XZ.c)
+ *     __security_check_cookie @ 0x180109700 (__security_check_cookie.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x180134750 (_guard_xfg_dispatch_icall_nop.c)
+ *     ??1?$unique_storage@U?$resource_policy@PEAGP6AXPEAG@Z$1?SysFreeString@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@IEAA@XZ @ 0x18026C244 (--1-$unique_storage@U-$resource_policy@PEAGP6AXPEAG@Z$1-SysFreeString@@YAX0@ZU-$integral_constan.c)
+ *     ?make_bstr_nothrow@wil@@YA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAG@Z$1?SysFreeString@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@1@PEBG@Z @ 0x180284158 (-make_bstr_nothrow@wil@@YA-AV-$unique_any_t@V-$unique_storage@U-$resource_policy@PEAGP6AXPEAG@Z$.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall GetTaskSchedulerTask(
+        struct ITaskService *a1,
+        const unsigned __int16 *a2,
+        struct IRegisteredTask **a3)
+{
+  unsigned int v5; // edi
+  struct ITaskServiceVtbl *lpVtbl; // rax
+  int v7; // eax
+  __int64 v8; // rdx
+  __int64 v10; // [rsp+20h] [rbp-28h] BYREF
+  OLECHAR *v11; // [rsp+28h] [rbp-20h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+
+  *a3 = 0LL;
+  wil::make_bstr_nothrow(&v11, L"\\Microsoft\\Windows\\DiskCleanup\\SilentCleanup");
+  if ( v11 )
+  {
+    lpVtbl = a1->lpVtbl;
+    v10 = 0LL;
+    v7 = ((__int64 (__fastcall *)(struct ITaskService *, _QWORD, __int64 *))lpVtbl->GetFolder)(a1, 0LL, &v10);
+    v5 = v7;
+    if ( v7 >= 0 )
+    {
+      v7 = (*(__int64 (__fastcall **)(__int64, OLECHAR *, struct IRegisteredTask **))(*(_QWORD *)v10 + 104LL))(
+             v10,
+             v11,
+             a3);
+      v5 = v7;
+      if ( v7 >= 0 )
+      {
+        ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>(&v10);
+        v5 = 0;
+        goto LABEL_9;
+      }
+      v8 = 1252LL;
+    }
+    else
+    {
+      v8 = 1251LL;
+    }
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)v8,
+      (int)"shell\\shell32\\lowdisk.cpp",
+      (const char *)(unsigned int)v7);
+    ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>(&v10);
+  }
+  else
+  {
+    v5 = -2147024882;
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)0x4E0,
+      (int)"shell\\shell32\\lowdisk.cpp",
+      (const char *)0x8007000ELL);
+  }
+LABEL_9:
+  wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(unsigned short *),&void SysFreeString(unsigned short *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<unsigned short *,void (*)(unsigned short *),&void SysFreeString(unsigned short *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>(&v11);
+  return v5;
+}

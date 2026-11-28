@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?_GetIsLFNDrive@CNewMenu@@AEAAXXZ @ 0x1804A0C00
+ * Callers:
+ *     ?_IsLFNDrive@CNewMenu@@AEAAHXZ @ 0x1804A2180 (-_IsLFNDrive@CNewMenu@@AEAAHXZ.c)
+ * Callees:
+ *     SHGetTargetFolderIDList @ 0x180017AA8 (SHGetTargetFolderIDList.c)
+ *     SHGetPathFromIDListEx @ 0x1800E16F0 (SHGetPathFromIDListEx.c)
+ *     __security_check_cookie @ 0x18010DC90 (__security_check_cookie.c)
+ */
+
+void __fastcall CNewMenu::_GetIsLFNDrive(CNewMenu *this)
+{
+  const struct _ITEMIDLIST_RELATIVE *v2; // rcx
+  LPCITEMIDLIST pidl[2]; // [rsp+20h] [rbp-238h] BYREF
+  WCHAR pszPath[264]; // [rsp+30h] [rbp-228h] BYREF
+
+  v2 = (const struct _ITEMIDLIST_RELATIVE *)*((_QWORD *)this + 9);
+  pszPath[0] = 0;
+  if ( (int)SHGetTargetFolderIDList(v2, pidl, 0) >= 0 )
+  {
+    SHGetPathFromIDListEx(pidl[0], pszPath, 0x104u, 0);
+    CoTaskMemFree((LPVOID)pidl[0]);
+  }
+  *((_DWORD *)this + 31) = 1;
+}

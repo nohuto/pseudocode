@@ -1,8 +1,8 @@
 /*
- * XREFs of ??0SC_DISK@@QEAA@XZ @ 0x1C00097CC
+ * XREFs of ??0SC_DISK@@QEAA@XZ @ 0x1C0009838
  * Callers:
- *     ??0SC_DRIVE@@QEAA@XZ @ 0x1C0006EF0 (--0SC_DRIVE@@QEAA@XZ.c)
- *     ??0PM_DISK@@QEAA@XZ @ 0x1C0021594 (--0PM_DISK@@QEAA@XZ.c)
+ *     ??0SC_DRIVE@@QEAA@XZ @ 0x1C0006F40 (--0SC_DRIVE@@QEAA@XZ.c)
+ *     ??0PM_DISK@@QEAA@XZ @ 0x1C0022A44 (--0PM_DISK@@QEAA@XZ.c)
  * Callees:
  *     <none>
  */

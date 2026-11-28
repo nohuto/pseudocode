@@ -1,0 +1,53 @@
+/*
+ * XREFs of sub_1801E0048 @ 0x1801E0048
+ * Callers:
+ *     sub_1801DFBCC @ 0x1801DFBCC (sub_1801DFBCC.c)
+ *     sub_1802763D8 @ 0x1802763D8 (sub_1802763D8.c)
+ *     sub_18027650C @ 0x18027650C (sub_18027650C.c)
+ * Callees:
+ *     j_??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x18014B814 (j_--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ */
+
+__int64 __fastcall sub_1801E0048(__int64 a1)
+{
+  unsigned __int64 v1; // rdx
+  size_t v3; // rax
+  char *v4; // rax
+  void *v5; // rcx
+  unsigned int v6; // edi
+  char *v7; // rbx
+  int v8; // ecx
+  __int64 v9; // rdx
+
+  v1 = *(int *)(a1 + 32);
+  v3 = 4 * v1;
+  if ( !is_mul_ok(v1, 4uLL) )
+    v3 = -1LL;
+  v4 = (char *)operator new(v3, (const struct std::nothrow_t *)&unk_1805F6980);
+  v5 = *(void **)(a1 + 24);
+  v6 = 0;
+  *(_QWORD *)(a1 + 24) = 0LL;
+  v7 = v4;
+  operator delete(v5);
+  *(_QWORD *)(a1 + 24) = v7;
+  if ( v7 )
+  {
+    v8 = 0;
+    if ( *(int *)(a1 + 32) > 0 )
+    {
+      v9 = 0LL;
+      do
+      {
+        *(_DWORD *)&v7[v9] = 0;
+        ++v8;
+        v9 += 4LL;
+      }
+      while ( v8 < *(_DWORD *)(a1 + 32) );
+    }
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return v6;
+}

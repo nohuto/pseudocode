@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?StopAcceptingApiCalls@ApiServer@Diagnostics@Microsoft@@UEAAXXZ @ 0x1803084E0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180034750 (-_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?StopAcceptingApiCallsForEndpoint@ApiServer@Diagnostics@Microsoft@@IEAAJPEAX@Z @ 0x180308534 (-StopAcceptingApiCallsForEndpoint@ApiServer@Diagnostics@Microsoft@@IEAAJPEAX@Z.c)
+ */
+
+void __fastcall Microsoft::Diagnostics::ApiServer::StopAcceptingApiCalls(Microsoft::Diagnostics::ApiServer *this)
+{
+  void **v1; // rdi
+  void **i; // rbx
+  int v3; // eax
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  v1 = (void **)*((_QWORD *)this + 4);
+  for ( i = (void **)*((_QWORD *)this + 3); i != v1; ++i )
+  {
+    v3 = Microsoft::Diagnostics::ApiServer::StopAcceptingApiCallsForEndpoint(this, *i);
+    if ( v3 < 0 )
+      wil::details::in1diag3::_Log_Hr(
+        retaddr,
+        (void *)0x65,
+        (int)"onecore\\base\\telemetry\\utc\\common\\apiserver.cpp",
+        (const char *)(unsigned int)v3);
+  }
+}

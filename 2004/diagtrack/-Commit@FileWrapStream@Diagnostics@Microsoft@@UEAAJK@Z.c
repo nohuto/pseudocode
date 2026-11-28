@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?Commit@FileWrapStream@Diagnostics@Microsoft@@UEAAJK@Z @ 0x1801B72B0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800EE050 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ */
+
+__int64 __fastcall Microsoft::Diagnostics::FileWrapStream::Commit(Microsoft::Diagnostics::FileWrapStream *this)
+{
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    365LL,
+    (__int64)"onecore\\base\\telemetry\\utc\\service\\include\\common\\FileWrapStream.h",
+    (const char *)0x80004001LL);
+  return 2147500033LL;
+}

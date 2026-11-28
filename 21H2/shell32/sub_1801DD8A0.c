@@ -1,0 +1,75 @@
+/*
+ * XREFs of sub_1801DD8A0 @ 0x1801DD8A0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     SHCLSIDFromString @ 0x18006C5F0 (SHCLSIDFromString.c)
+ *     sub_180098EA4 @ 0x180098EA4 (sub_180098EA4.c)
+ *     __security_check_cookie @ 0x180114150 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180153CB0 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall sub_1801DD8A0(__int64 a1, __int64 a2, IID *a3, _QWORD *a4)
+{
+  HKEY *v4; // rsi
+  LSTATUS v8; // eax
+  int v9; // ebx
+  IStream *v10; // rdi
+  LPVOID v12; // [rsp+40h] [rbp-69h] BYREF
+  __int64 v13; // [rsp+48h] [rbp-61h] BYREF
+  __int64 v14; // [rsp+50h] [rbp-59h] BYREF
+  DWORD pcbData; // [rsp+58h] [rbp-51h] BYREF
+  CLSID pclsid; // [rsp+60h] [rbp-49h] BYREF
+  WCHAR psz[40]; // [rsp+70h] [rbp-39h] BYREF
+
+  pcbData = 80;
+  v4 = (HKEY *)(a1 + 32);
+  *a4 = 0LL;
+  v8 = SHGetValueW(*(HKEY *)(a1 + 32), 0LL, L"CLSID", 0LL, psz, &pcbData);
+  v9 = v8;
+  if ( v8 > 0 )
+    v9 = (unsigned __int16)v8 | 0x80070000;
+  if ( v9 >= 0 )
+  {
+    psz[38] = 0;
+    v9 = SHCLSIDFromString(psz, &pclsid);
+    if ( v9 >= 0 )
+    {
+      v9 = sub_180098EA4(&pclsid, 0LL, 1u, 1, 1u, a3, &v12);
+      if ( v9 >= 0 )
+      {
+        if ( (**(int (__fastcall ***)(LPVOID, void *, __int64 *))v12)(v12, &unk_1806347E0, &v13) >= 0 )
+        {
+          (*(void (__fastcall **)(__int64))(*(_QWORD *)v13 + 24LL))(v13);
+          (*(void (__fastcall **)(__int64))(*(_QWORD *)v13 + 16LL))(v13);
+        }
+        v9 = SHCreatePropertyBagOnRegKey(*v4, L"InitPropertyBag", 0LL, &stru_180620988, a1 + 56);
+        if ( v9 >= 0 )
+        {
+          v9 = SHLoadFromPropertyBag(v12, (a1 + 8) & -(__int64)(a1 != 0));
+          if ( v9 >= 0 )
+            goto LABEL_16;
+        }
+        if ( (**(int (__fastcall ***)(LPVOID, const IID *, __int64 *))v12)(v12, &stru_180623778, &v14) >= 0 )
+        {
+          v10 = SHOpenRegStream2W(*v4, L"InitStream", 0LL, 0);
+          if ( v10 )
+          {
+            v9 = (*(__int64 (__fastcall **)(__int64, IStream *))(*(_QWORD *)v14 + 40LL))(v14, v10);
+            ((void (__fastcall *)(IStream *))v10->lpVtbl->Release)(v10);
+          }
+          else
+          {
+            v9 = -2147467259;
+          }
+          (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 16LL))(v14);
+        }
+        if ( v9 >= 0 )
+LABEL_16:
+          v9 = (**(__int64 (__fastcall ***)(LPVOID, IID *, _QWORD *))v12)(v12, a3, a4);
+        (*(void (__fastcall **)(LPVOID))(*(_QWORD *)v12 + 16LL))(v12);
+      }
+    }
+  }
+  return (unsigned int)v9;
+}

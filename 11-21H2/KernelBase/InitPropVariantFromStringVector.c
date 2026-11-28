@@ -1,0 +1,14 @@
+/*
+ * XREFs of InitPropVariantFromStringVector @ 0x18016B3B0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __stdcall InitPropVariantFromStringVector(PCWSTR *prgsz, ULONG cElems, PROPVARIANT *ppropvar)
+{
+  *(_OWORD *)&ppropvar->vt = 0LL;
+  ppropvar->bstrblobVal.pData = 0LL;
+  return -2147024769;
+}

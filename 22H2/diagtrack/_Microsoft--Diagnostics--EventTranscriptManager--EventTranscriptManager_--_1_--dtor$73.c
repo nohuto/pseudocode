@@ -1,0 +1,14 @@
+/*
+ * XREFs of _Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor$73 @ 0x1802D2A4A
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Microsoft::Diagnostics::EventTranscriptManager::EventTranscriptManager_::_1_::dtor_73(
+        __int64 a1,
+        __int64 a2)
+{
+  std::set<long>::~set<long>((char **)(*(_QWORD *)(a2 + 96) + 2672LL));
+}

@@ -1,0 +1,16 @@
+/*
+ * XREFs of __imp_load_?SetRootWindowForTheming@DUIXmlParser@DirectUI@@QEAAXPEAUHWND__@@@Z @ 0x1800A0B84
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall load__SetRootWindowForTheming_DUIXmlParser_DirectUI__QEAAXPEAUHWND_____Z(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4)
+{
+  return _tailMerge_dui70_dll(a1, a2, a3, a4);
+}

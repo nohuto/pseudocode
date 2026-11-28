@@ -1,0 +1,44 @@
+/*
+ * XREFs of WfpVpnAppTriggerBfeStateChangeCallback @ 0x1C00AD3D0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     WfpReleaseFastWriteLock @ 0x1C0057DE0 (WfpReleaseFastWriteLock.c)
+ *     WfpAcquireFastWriteLock @ 0x1C0057F70 (WfpAcquireFastWriteLock.c)
+ */
+
+void __fastcall WfpVpnAppTriggerBfeStateChangeCallback(__int64 a1, int a2)
+{
+  bool v2; // bl
+  struct _LOCK_STATE_EX v3; // [rsp+48h] [rbp+10h] BYREF
+  HANDLE engineHandle; // [rsp+50h] [rbp+18h] BYREF
+  LARGE_INTEGER Interval; // [rsp+58h] [rbp+20h] BYREF
+
+  if ( a2 == 3 )
+  {
+    FwpmEngineOpen0(0LL, 0xFFFFFFFF, 0LL, 0LL, &engineHandle);
+    WfpAcquireFastWriteLock(&vpnTriggerLock, &v3);
+    bfeSessionHandle = engineHandle;
+    bfeCallEnabled = 1;
+    WfpReleaseFastWriteLock(&vpnTriggerLock, &v3);
+  }
+  else if ( a2 == 2 )
+  {
+    Interval.QuadPart = -1000000LL;
+    v2 = 0;
+    WfpAcquireFastWriteLock(&vpnTriggerLock, &v3);
+    if ( bfeCallEnabled )
+      v2 = bfeCallCount > 0;
+    WfpReleaseFastWriteLock(&vpnTriggerLock, &v3);
+    if ( v2 )
+    {
+      while ( bfeCallCount > 0 )
+        KeDelayExecutionThread(0, 0, &Interval);
+    }
+    if ( bfeSessionHandle )
+    {
+      FwpmEngineClose0(bfeSessionHandle);
+      bfeSessionHandle = 0LL;
+    }
+  }
+}

@@ -1,10 +1,10 @@
 /*
- * XREFs of PmIoctlDsmQuerySectorWrite @ 0x1C0025660
+ * XREFs of PmIoctlDsmQuerySectorWrite @ 0x1C0026B84
  * Callers:
- *     ?PmSplitAndRedirectDeviceIoControl@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@PEAU_LIST_ENTRY@@@Z @ 0x1C001069C (-PmSplitAndRedirectDeviceIoControl@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@PEAU_LIST_ENTRY@@@Z.c)
- *     PmIoctlRedirect @ 0x1C001DAB0 (PmIoctlRedirect.c)
+ *     ?PmSplitAndRedirectDeviceIoControl@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@PEAU_LIST_ENTRY@@@Z @ 0x1C001122C (-PmSplitAndRedirectDeviceIoControl@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@PEAU_LIST_ENTRY@@@Z.c)
+ *     PmIoctlRedirect @ 0x1C001EF30 (PmIoctlRedirect.c)
  * Callees:
- *     PmSendDeviceControl @ 0x1C0021354 (PmSendDeviceControl.c)
+ *     PmSendDeviceControl @ 0x1C0022804 (PmSendDeviceControl.c)
  */
 
 __int64 __fastcall PmIoctlDsmQuerySectorWrite(__int64 a1, _BYTE *a2, __int64 *a3, __int64 *a4)

@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?SubscribeToFeaturesOnDemandChanges@@YAJW4SerializationOption@@P6AJU_WNF_STATE_NAME@@KPEAU_WNF_TYPE_ID@@PEAXPEBXK@Z3PEAUFeaturesOnDemandWNFSubscription@@@Z @ 0x1801468D0
+ * Callers:
+ *     ?OnSingletonInit@?$CLanguageSpecificOptionSingleton@VCKeyboardLayoutData@@@@MEAAJXZ @ 0x1800631A0 (-OnSingletonInit@-$CLanguageSpecificOptionSingleton@VCKeyboardLayoutData@@@@MEAAJXZ.c)
+ * Callees:
+ *     ?SubscribeToSingleWNFEvent@@YAJAEBU_WNF_STATE_NAME@@KP6AJU1@KPEAU_WNF_TYPE_ID@@PEAXPEBXK@Z3PEAPEAU_WNF_USER_SUBSCRIPTION@@@Z @ 0x180146994 (-SubscribeToSingleWNFEvent@@YAJAEBU_WNF_STATE_NAME@@KP6AJU1@KPEAU_WNF_TYPE_ID@@PEAXPEBXK@Z3PEAPE.c)
+ *     ?UnsubscribeFromSingleWNFEvent_WaitForCompletion@@YAXAEAPEAU_WNF_USER_SUBSCRIPTION@@@Z @ 0x180146A58 (-UnsubscribeFromSingleWNFEvent_WaitForCompletion@@YAXAEAPEAU_WNF_USER_SUBSCRIPTION@@@Z.c)
+ */
+
+__int64 __fastcall SubscribeToFeaturesOnDemandChanges(
+        __int64 a1,
+        int (*a2)(struct _WNF_STATE_NAME, unsigned int, struct _WNF_TYPE_ID *, void *, const void *, unsigned int),
+        void *a3,
+        _OWORD *a4)
+{
+  unsigned int WnfSerializationGroup; // r14d
+  int v8; // ebx
+  __int64 result; // rax
+  struct _WNF_USER_SUBSCRIPTION *v10[2]; // [rsp+30h] [rbp-18h] BYREF
+
+  *(_OWORD *)v10 = 0LL;
+  WnfSerializationGroup = RtlAllocateWnfSerializationGroup();
+  v8 = SubscribeToSingleWNFEvent(&WNF_FOD_STATE_CHANGE, WnfSerializationGroup, a2, a3, v10);
+  if ( v8 < 0
+    || (v8 = SubscribeToSingleWNFEvent(&WNF_LANG_FOD_INSTALLATION_STARTED, WnfSerializationGroup, a2, a3, &v10[1]),
+        v8 < 0) )
+  {
+    UnsubscribeFromSingleWNFEvent_WaitForCompletion(&v10[1]);
+    UnsubscribeFromSingleWNFEvent_WaitForCompletion(v10);
+  }
+  result = (unsigned int)v8;
+  *a4 = *(_OWORD *)v10;
+  return result;
+}

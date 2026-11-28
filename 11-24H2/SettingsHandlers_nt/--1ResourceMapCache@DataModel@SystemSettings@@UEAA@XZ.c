@@ -1,0 +1,14 @@
+/*
+ * XREFs of ??1ResourceMapCache@DataModel@SystemSettings@@UEAA@XZ @ 0x180153408
+ * Callers:
+ *     ??_EResourceMapCache@DataModel@SystemSettings@@UEAAPEAXI@Z @ 0x180153780 (--_EResourceMapCache@DataModel@SystemSettings@@UEAAPEAXI@Z.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x18004E0F0 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ */
+
+void __fastcall SystemSettings::DataModel::ResourceMapCache::~ResourceMapCache(
+        SystemSettings::DataModel::ResourceMapCache *this)
+{
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 8);
+  Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Foundation::Collections::IIterator<IInspectable *>,Microsoft::WRL::FtmBase>::~RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Foundation::Collections::IIterator<IInspectable *>,Microsoft::WRL::FtmBase>((__int64)this);
+}

@@ -1,0 +1,14 @@
+/*
+ * XREFs of _Microsoft::WRL::Details::MakeAndInitialize_CBaseTrayFlyoutExperienceManager_IInspectable_IServiceProvider_____ptr64_&___ptr64_unsigned_short_const_____ptr64_&___ptr64_unsigned_short_const_____ptr64_&___ptr64__::_1_::dtor$0 @ 0x1801AF298
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Microsoft::WRL::Details::MakeAndInitialize_CBaseTrayFlyoutExperienceManager_IInspectable_IServiceProvider_____ptr64_____ptr64_unsigned_short_const_____ptr64_____ptr64_unsigned_short_const_____ptr64_____ptr64__::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2)
+{
+  Microsoft::WRL::Details::MakeAllocator<CBaseTrayFlyoutExperienceManager::DebounceDetection::Notification>::~MakeAllocator<CBaseTrayFlyoutExperienceManager::DebounceDetection::Notification>((void **)(a2 + 56));
+}

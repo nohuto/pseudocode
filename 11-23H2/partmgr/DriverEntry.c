@@ -1,26 +1,28 @@
 /*
- * XREFs of DriverEntry @ 0x1C002A078
+ * XREFs of DriverEntry @ 0x1C002B1F8
  * Callers:
- *     GsDriverEntry @ 0x1C002A010 (GsDriverEntry.c)
+ *     GsDriverEntry @ 0x1C002B010 (GsDriverEntry.c)
  * Callees:
- *     McGenEventRegister_EtwRegister @ 0x1C000B2BC (McGenEventRegister_EtwRegister.c)
- *     memset @ 0x1C000BA40 (memset.c)
- *     TraceLoggingRegisterEx_EtwRegister_EtwSetInformation @ 0x1C0023238 (TraceLoggingRegisterEx_EtwRegister_EtwSetInformation.c)
- *     ?PmUnload@@YAXPEAU_DRIVER_OBJECT@@@Z @ 0x1C00268E0 (-PmUnload@@YAXPEAU_DRIVER_OBJECT@@@Z.c)
- *     ?PmQueryGlobalSettings@@YAJPEAU_CONTROL_EXTENSION@@@Z @ 0x1C002A404 (-PmQueryGlobalSettings@@YAJPEAU_CONTROL_EXTENSION@@@Z.c)
+ *     McGenEventRegister_EtwRegister @ 0x1C000B32C (McGenEventRegister_EtwRegister.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
+ *     TraceLoggingRegisterEx_EtwRegister_EtwSetInformation @ 0x1C00246E8 (TraceLoggingRegisterEx_EtwRegister_EtwSetInformation.c)
+ *     ?PmUnload@@YAXPEAU_DRIVER_OBJECT@@@Z @ 0x1C0027E10 (-PmUnload@@YAXPEAU_DRIVER_OBJECT@@@Z.c)
+ *     wil_InitializeFeatureStaging @ 0x1C002B078 (wil_InitializeFeatureStaging.c)
+ *     ?PmQueryGlobalSettings@@YAJPEAU_CONTROL_EXTENSION@@@Z @ 0x1C002B588 (-PmQueryGlobalSettings@@YAJPEAU_CONTROL_EXTENSION@@@Z.c)
  */
 
 NTSTATUS __stdcall DriverEntry(_DRIVER_OBJECT *DriverObject, PUNICODE_STRING RegistryPath)
 {
   int GlobalSettings; // ebx
-  char *DeviceExtension; // rdi
-  struct _UNICODE_STRING DestinationString; // [rsp+40h] [rbp-38h] BYREF
-  struct _UNICODE_STRING SymbolicLinkName; // [rsp+50h] [rbp-28h] BYREF
+  __int64 v5; // rdi
+  _UNICODE_STRING DestinationString; // [rsp+40h] [rbp-38h] BYREF
+  _UNICODE_STRING SymbolicLinkName; // [rsp+50h] [rbp-28h] BYREF
   PDEVICE_OBJECT DeviceObject; // [rsp+80h] [rbp+8h] BYREF
 
   DeviceObject = 0LL;
   DestinationString = 0LL;
   SymbolicLinkName = 0LL;
+  wil_InitializeFeatureStaging();
   TraceLoggingRegisterEx_EtwRegister_EtwSetInformation();
   McGenEventRegister_EtwRegister();
   memset64(DriverObject->MajorFunction, (unsigned __int64)PmGlobalDispatch, 0x1CuLL);
@@ -28,55 +30,55 @@ NTSTATUS __stdcall DriverEntry(_DRIVER_OBJECT *DriverObject, PUNICODE_STRING Reg
   DriverObject->DriverUnload = (PDRIVER_UNLOAD)PmUnload;
   memset64(&PmControlDispatch, (unsigned __int64)PmFail, 0x1CuLL);
   PmControlDispatch = (__int64)PmCreate;
-  qword_1C0017300 = (__int64)PmControlDeviceControl;
-  qword_1C00172A0 = (__int64)PmCleanup;
-  qword_1C0017320 = (__int64)PmCleanup;
+  qword_1C0018300 = (__int64)PmControlDeviceControl;
+  qword_1C00182A0 = (__int64)PmCleanup;
+  qword_1C0018320 = (__int64)PmCleanup;
   memset64(&PmFilterDispatch, (unsigned __int64)PmPassThrough, 0x1CuLL);
-  qword_1C0017390 = (__int64)PmWrite;
-  qword_1C0017388 = (__int64)PmIo;
-  qword_1C00173E0 = (__int64)PmFilterDeviceControl;
-  qword_1C00173B8 = (__int64)PmIo;
-  qword_1C00173E8 = (__int64)PmFilterInternalDeviceControl;
+  qword_1C0018390 = (__int64)PmWrite;
+  qword_1C0018388 = (__int64)PmIo;
+  qword_1C00183E0 = (__int64)PmFilterDeviceControl;
+  qword_1C00183B8 = (__int64)PmIo;
+  qword_1C00183E8 = (__int64)PmFilterInternalDeviceControl;
   memset64(&PartitionDispatch, (unsigned __int64)PmFail, 0x1CuLL);
-  qword_1C0017420 = (__int64)PmPower;
-  qword_1C00171C8 = (__int64)PartitionIo;
-  qword_1C0017428 = (__int64)PmSystemControl;
-  qword_1C00171D0 = (__int64)PartitionWrite;
-  qword_1C0017448 = (__int64)PmPnp;
+  qword_1C0018420 = (__int64)PmPower;
+  qword_1C00181C8 = (__int64)PartitionIo;
+  qword_1C0018428 = (__int64)PmSystemControl;
+  qword_1C00181D0 = (__int64)PartitionWrite;
+  qword_1C0018448 = (__int64)PmPnp;
   PartitionDispatch = (__int64)PmCreate;
-  qword_1C00171C0 = (__int64)PmCleanup;
-  qword_1C0017220 = (__int64)PartitionDeviceControl;
-  qword_1C0017240 = (__int64)PmCleanup;
+  qword_1C00181C0 = (__int64)PmCleanup;
+  qword_1C0018220 = (__int64)PartitionDeviceControl;
+  qword_1C0018240 = (__int64)PmCleanup;
   RtlInitUnicodeString(&DestinationString, L"\\Device\\PartmgrControl");
   GlobalSettings = IoCreateDevice(DriverObject, 0x1B0u, &DestinationString, 0x2Du, 0x100u, 0, &DeviceObject);
   if ( GlobalSettings < 0 )
-    goto LABEL_8;
+    goto LABEL_7;
   PmControlObject = DeviceObject;
-  DeviceExtension = (char *)DeviceObject->DeviceExtension;
-  memset(DeviceExtension + 16, 0, 0x1A0uLL);
-  *(_QWORD *)DeviceExtension = &PmControlDispatch;
-  *((_QWORD *)DeviceExtension + 1) = DriverObject;
-  KeInitializeMutex((PRKMUTEX)(DeviceExtension + 16), 0);
-  *((_QWORD *)DeviceExtension + 10) = DeviceExtension + 72;
-  *((_QWORD *)DeviceExtension + 9) = DeviceExtension + 72;
-  *((_QWORD *)DeviceExtension + 12) = DeviceExtension + 88;
-  *((_QWORD *)DeviceExtension + 11) = DeviceExtension + 88;
-  KeInitializeMutex((PRKMUTEX)(DeviceExtension + 104), 0);
+  v5 = *((_QWORD *)DeviceObject + 8);
+  memset((void *)(v5 + 16), 0, 0x1A0uLL);
+  *(_QWORD *)v5 = &PmControlDispatch;
+  *(_QWORD *)(v5 + 8) = DriverObject;
+  KeInitializeMutex((PRKMUTEX)(v5 + 16), 0);
+  *(_QWORD *)(v5 + 80) = v5 + 72;
+  *(_QWORD *)(v5 + 72) = v5 + 72;
+  *(_QWORD *)(v5 + 96) = v5 + 88;
+  *(_QWORD *)(v5 + 88) = v5 + 88;
+  KeInitializeMutex((PRKMUTEX)(v5 + 104), 0);
   RtlInitializeGenericTableAvl(
-    (PRTL_AVL_TABLE)(DeviceExtension + 192),
+    (PRTL_AVL_TABLE)(v5 + 192),
     (PRTL_AVL_COMPARE_ROUTINE)PmTableSignatureCompareRoutine,
     (PRTL_AVL_ALLOCATE_ROUTINE)PmTableAllocateRoutine,
     (PRTL_AVL_FREE_ROUTINE)PmTableFreeRoutine,
-    DeviceExtension);
+    (PVOID)v5);
   RtlInitializeGenericTableAvl(
-    (PRTL_AVL_TABLE)(DeviceExtension + 296),
+    (PRTL_AVL_TABLE)(v5 + 296),
     (PRTL_AVL_COMPARE_ROUTINE)PmTableGuidCompareRoutine,
     (PRTL_AVL_ALLOCATE_ROUTINE)PmTableAllocateRoutine,
     (PRTL_AVL_FREE_ROUTINE)PmTableFreeRoutine,
-    DeviceExtension);
-  GlobalSettings = RtlDuplicateUnicodeString(1u, RegistryPath, (PUNICODE_STRING)(DeviceExtension + 408));
+    (PVOID)v5);
+  GlobalSettings = RtlDuplicateUnicodeString(1u, RegistryPath, (PUNICODE_STRING)(v5 + 408));
   if ( GlobalSettings < 0
-    || (GlobalSettings = PmQueryGlobalSettings((struct _CONTROL_EXTENSION *)DeviceExtension), GlobalSettings < 0)
+    || (GlobalSettings = PmQueryGlobalSettings((struct _CONTROL_EXTENSION *)v5), GlobalSettings < 0)
     || (RtlInitUnicodeString(&SymbolicLinkName, L"\\DosDevices\\PartmgrControl"),
         GlobalSettings = IoCreateSymbolicLink(&SymbolicLinkName, &DestinationString),
         GlobalSettings < 0)
@@ -86,11 +88,11 @@ NTSTATUS __stdcall DriverEntry(_DRIVER_OBJECT *DriverObject, PUNICODE_STRING Reg
                            &VOLMGR_VOLUME_MANAGER_GUID,
                            DriverObject,
                            (PDRIVER_NOTIFICATION_CALLBACK_ROUTINE)PmVolumeManagerNotification,
-                           DeviceExtension,
-                           (PVOID *)DeviceExtension + 50),
+                           (PVOID)v5,
+                           (PVOID *)(v5 + 400)),
         GlobalSettings < 0) )
   {
-LABEL_8:
+LABEL_7:
     PmUnload(DriverObject);
   }
   else

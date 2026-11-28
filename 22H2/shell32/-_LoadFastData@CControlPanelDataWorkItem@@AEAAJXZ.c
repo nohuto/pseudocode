@@ -1,0 +1,41 @@
+/*
+ * XREFs of ?_LoadFastData@CControlPanelDataWorkItem@@AEAAJXZ @ 0x1800F0F24
+ * Callers:
+ *     ?DoWork@CControlPanelDataWorkItem@@UEAAJXZ @ 0x1800F0FC0 (-DoWork@CControlPanelDataWorkItem@@UEAAJXZ.c)
+ * Callees:
+ *     ?EnsureLoaded@CControlPanelTasks@@QEAAJPEAUIShellFolder2@@PEAUIEnumIDList@@K@Z @ 0x1800F08BC (-EnsureLoaded@CControlPanelTasks@@QEAAJPEAUIShellFolder2@@PEAUIEnumIDList@@K@Z.c)
+ *     ?EnsureLoaded@CControlPanelAppletList@@QEAAJKPEAPEAUIShellFolder2@@PEAPEAUIEnumIDList@@@Z @ 0x1800F0C7C (-EnsureLoaded@CControlPanelAppletList@@QEAAJKPEAPEAUIShellFolder2@@PEAPEAUIEnumIDList@@@Z.c)
+ *     ?EnsureLoaded@CControlPanelCategoryList@@UEAAJXZ @ 0x1800F0D60 (-EnsureLoaded@CControlPanelCategoryList@@UEAAJXZ.c)
+ *     ?EnsureHomePageTasksLoaded@CControlPanelTasks@@QEAAJXZ @ 0x1800FD0BC (-EnsureHomePageTasksLoaded@CControlPanelTasks@@QEAAJXZ.c)
+ */
+
+__int64 __fastcall CControlPanelDataWorkItem::_LoadFastData(CControlPanelDataWorkItem *this)
+{
+  int v2; // edi
+  struct IEnumIDList *v3; // r8
+  IShellFolder *v4; // rdx
+  CControlPanelTasks *v5; // rcx
+
+  v2 = CControlPanelCategoryList::EnsureLoaded(*((CControlPanelCategoryList **)this + 13));
+  if ( v2 >= 0 )
+  {
+    v2 = CControlPanelAppletList::EnsureLoaded(
+           *((CControlPanelItemListBase **)this + 12),
+           0x2060u,
+           (LPVOID *)this + 9,
+           (struct IEnumIDList **)this + 10);
+    if ( v2 >= 0 )
+    {
+      v3 = (struct IEnumIDList *)*((_QWORD *)this + 10);
+      v4 = (IShellFolder *)*((_QWORD *)this + 9);
+      v5 = (CControlPanelTasks *)*((_QWORD *)this + 14);
+      *((_BYTE *)this + 89) = 1;
+      if ( (int)CControlPanelTasks::EnsureLoaded(v5, v4, v3, 0x2060u) >= 0 )
+      {
+        if ( *((_BYTE *)this + 90) )
+          CControlPanelTasks::EnsureHomePageTasksLoaded(*((CControlPanelTasks **)this + 14));
+      }
+    }
+  }
+  return (unsigned int)v2;
+}

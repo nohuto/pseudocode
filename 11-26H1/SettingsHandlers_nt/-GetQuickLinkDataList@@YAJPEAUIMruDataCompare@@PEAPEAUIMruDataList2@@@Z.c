@@ -1,0 +1,41 @@
+/*
+ * XREFs of ?GetQuickLinkDataList@@YAJPEAUIMruDataCompare@@PEAPEAUIMruDataList2@@@Z @ 0x1802366D8
+ * Callers:
+ *     ClearQuickLinksForShare @ 0x18023685C (ClearQuickLinksForShare.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIAssociationElement@@@WRL@Microsoft@@IEAAKXZ @ 0x180224750 (-InternalRelease@-$ComPtr@UIAssociationElement@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x18028D010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+__int64 __fastcall GetQuickLinkDataList(struct IMruDataCompare *a1, LPVOID *a2)
+{
+  HRESULT v3; // ebx
+  LPVOID ppv; // [rsp+50h] [rbp+8h] BYREF
+
+  *a2 = 0LL;
+  ppv = 0LL;
+  Microsoft::WRL::ComPtr<IAssociationElement>::InternalRelease((__int64 *)&ppv);
+  v3 = CoCreateInstance(
+         &GUID_53bd6b4e_3780_4693_afc3_7161c2f3ee9c,
+         0LL,
+         3u,
+         &GUID_714629e5_da8f_49cd_ad14_605b09744c4a,
+         &ppv);
+  if ( v3 >= 0 )
+  {
+    v3 = (*(__int64 (__fastcall **)(LPVOID, __int64, __int64, __int64, const wchar_t *, _QWORD))(*(_QWORD *)ppv + 80LL))(
+           ppv,
+           100LL,
+           1LL,
+           -2147483647LL,
+           L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SharingMFU",
+           0LL);
+    if ( v3 >= 0 )
+    {
+      *a2 = ppv;
+      ppv = 0LL;
+    }
+  }
+  Microsoft::WRL::ComPtr<IAssociationElement>::InternalRelease((__int64 *)&ppv);
+  return (unsigned int)v3;
+}

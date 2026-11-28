@@ -1,10 +1,10 @@
 /*
- * XREFs of PmIoctlReauctionDisk @ 0x1C000E6E4
+ * XREFs of PmIoctlReauctionDisk @ 0x1C000F254
  * Callers:
- *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C00038D0 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0003900 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
- *     PmWakeupNotificationWorkItem @ 0x1C000353C (PmWakeupNotificationWorkItem.c)
- *     PmSetInitialDiskAttributes @ 0x1C0021F84 (PmSetInitialDiskAttributes.c)
+ *     PmWakeupNotificationWorkItem @ 0x1C000356C (PmWakeupNotificationWorkItem.c)
+ *     PmSetInitialDiskAttributes @ 0x1C0023434 (PmSetInitialDiskAttributes.c)
  */
 
 __int64 __fastcall PmIoctlReauctionDisk(__int64 a1)

@@ -1,0 +1,31 @@
+/*
+ * XREFs of sub_1804386A0 @ 0x1804386A0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie @ 0x180111690 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x18012D900 (_guard_dispatch_icall_nop.c)
+ *     sub_180437BBC @ 0x180437BBC (sub_180437BBC.c)
+ *     sub_180437DA8 @ 0x180437DA8 (sub_180437DA8.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall sub_1804386A0(__int64 a1, unsigned int a2, __int64 a3)
+{
+  LPARAM lParam[3]; // [rsp+20h] [rbp-48h] BYREF
+  unsigned int v8; // [rsp+38h] [rbp-30h]
+
+  if ( GetCurrentThreadId() == *(_DWORD *)(a1 + 24) )
+  {
+    (*(void (__fastcall **)(_QWORD, _QWORD, __int64))(**(_QWORD **)(a1 + 32) + 32LL))(*(_QWORD *)(a1 + 32), a2, a3);
+  }
+  else
+  {
+    sub_180437BBC(lParam, *(_QWORD *)(a1 + 32), a3);
+    lParam[0] = (LPARAM)&off_1805AA0B0;
+    v8 = a2;
+    SendMessageW(*(HWND *)(a1 + 16), 0x4ACu, 0LL, (LPARAM)lParam);
+    sub_180437DA8((__int64)lParam);
+  }
+  return 0LL;
+}

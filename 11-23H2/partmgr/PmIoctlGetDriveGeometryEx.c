@@ -1,82 +1,81 @@
 /*
- * XREFs of PmIoctlGetDriveGeometryEx @ 0x1C00225C4
+ * XREFs of PmIoctlGetDriveGeometryEx @ 0x1C0023A74
  * Callers:
- *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C00038D0 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0003900 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
- *     PmGetDriveLayoutEx @ 0x1C0002B60 (PmGetDriveLayoutEx.c)
- *     memset @ 0x1C000BA40 (memset.c)
+ *     PmGetDriveLayoutEx @ 0x1C0002B90 (PmGetDriveLayoutEx.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
  */
 
-__int64 __fastcall PmIoctlGetDriveGeometryEx(__int64 a1, IRP *a2)
+__int64 __fastcall PmIoctlGetDriveGeometryEx(__int64 a1, __int64 a2)
 {
-  struct _IO_STACK_LOCATION *CurrentStackLocation; // r15
+  __int64 v2; // r15
   __int64 v4; // rsi
-  unsigned int Length; // r14d
-  struct _IRP *MasterIrp; // rbx
-  int Status; // ebp
+  unsigned int v5; // r14d
+  __int64 v6; // rbx
+  int DriveLayout; // ebp
   __int64 v8; // rax
   int v9; // eax
 
-  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  v2 = *(_QWORD *)(a2 + 184);
   v4 = *(_QWORD *)(a1 + 64);
-  Length = CurrentStackLocation->Parameters.Read.Length;
-  if ( Length < 0x20 )
+  v5 = *(_DWORD *)(v2 + 8);
+  if ( v5 < 0x20 )
   {
     return (unsigned int)-1073741789;
   }
   else
   {
-    memset(a2->AssociatedIrp.MasterIrp, 0, Length);
-    MasterIrp = a2->AssociatedIrp.MasterIrp;
-    CurrentStackLocation->Parameters.Read.Length = 24;
-    CurrentStackLocation->Parameters.Read.ByteOffset.LowPart = 458752;
-    IoForwardIrpSynchronously(*(PDEVICE_OBJECT *)(v4 + 16), a2);
-    Status = a2->IoStatus.Status;
-    if ( Status >= 0 )
+    memset(*(void **)(a2 + 24), 0, v5);
+    v6 = *(_QWORD *)(a2 + 24);
+    *(_DWORD *)(v2 + 8) = 24;
+    *(_DWORD *)(v2 + 24) = 458752;
+    IoForwardIrpSynchronously(*(PDEVICE_OBJECT *)(v4 + 16), (PIRP)a2);
+    DriveLayout = *(_DWORD *)(a2 + 48);
+    if ( DriveLayout >= 0 )
     {
-      CurrentStackLocation->Parameters.Read.Length = 8;
-      CurrentStackLocation->Parameters.Read.ByteOffset.LowPart = 475228;
-      a2->AssociatedIrp.MasterIrp = (struct _IRP *)&MasterIrp->AssociatedIrp;
-      IoForwardIrpSynchronously(*(PDEVICE_OBJECT *)(v4 + 16), a2);
-      Status = a2->IoStatus.Status;
-      a2->AssociatedIrp.MasterIrp = MasterIrp;
-      if ( Status >= 0 )
+      *(_DWORD *)(v2 + 8) = 8;
+      *(_DWORD *)(v2 + 24) = 475228;
+      *(_QWORD *)(a2 + 24) = v6 + 24;
+      IoForwardIrpSynchronously(*(PDEVICE_OBJECT *)(v4 + 16), (PIRP)a2);
+      DriveLayout = *(_DWORD *)(a2 + 48);
+      *(_QWORD *)(a2 + 24) = v6;
+      if ( DriveLayout >= 0 )
       {
         v8 = 40LL;
-        if ( Length < 0x28 )
-          v8 = Length;
-        a2->IoStatus.Information = v8;
-        if ( Length >= 0x38 )
+        if ( v5 < 0x28 )
+          v8 = v5;
+        *(_QWORD *)(a2 + 56) = v8;
+        if ( v5 >= 0x38 )
         {
-          a2->IoStatus.Information = 56LL;
+          *(_QWORD *)(a2 + 56) = 56LL;
           KeWaitForSingleObject((PVOID)(v4 + 56), Executive, 0, 0, 0LL);
-          Status = PmGetDriveLayoutEx((KSPIN_LOCK *)v4, 0LL);
-          if ( Status >= 0 )
+          DriveLayout = PmGetDriveLayoutEx((KSPIN_LOCK *)v4, 0LL);
+          if ( DriveLayout >= 0 )
           {
-            LODWORD(MasterIrp->ThreadListEntry.Flink) = 24;
+            *(_DWORD *)(v6 + 32) = 24;
             v9 = *(_DWORD *)(v4 + 912);
-            HIDWORD(MasterIrp->ThreadListEntry.Flink) = v9;
+            *(_DWORD *)(v6 + 36) = v9;
             if ( v9 )
             {
               if ( v9 == 1 )
-                *(_OWORD *)&MasterIrp->ThreadListEntry.Blink = *(_OWORD *)(v4 + 920);
+                *(_OWORD *)(v6 + 40) = *(_OWORD *)(v4 + 920);
             }
             else
             {
-              LODWORD(MasterIrp->ThreadListEntry.Blink) = *(_DWORD *)(v4 + 920);
-              HIDWORD(MasterIrp->ThreadListEntry.Blink) = *(_DWORD *)(v4 + 924);
+              *(_DWORD *)(v6 + 40) = *(_DWORD *)(v4 + 920);
+              *(_DWORD *)(v6 + 44) = *(_DWORD *)(v4 + 924);
             }
           }
           KeReleaseMutex((PRKMUTEX)(v4 + 56), 0);
-          if ( Length >= 0x70 )
+          if ( v5 >= 0x70 )
           {
-            a2->IoStatus.Information = 112LL;
-            *(struct _LIST_ENTRY **)((char *)&MasterIrp->ThreadListEntry.Flink
-                                   + LODWORD(MasterIrp->ThreadListEntry.Flink)) = (struct _LIST_ENTRY *)56;
+            *(_QWORD *)(a2 + 56) = 112LL;
+            *(_QWORD *)(*(unsigned int *)(v6 + 32) + v6 + 32) = 56LL;
           }
         }
       }
     }
   }
-  return (unsigned int)Status;
+  return (unsigned int)DriveLayout;
 }

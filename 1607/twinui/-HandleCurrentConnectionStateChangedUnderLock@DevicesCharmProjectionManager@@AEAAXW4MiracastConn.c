@@ -1,0 +1,52 @@
+/*
+ * XREFs of ?HandleCurrentConnectionStateChangedUnderLock@DevicesCharmProjectionManager@@AEAAXW4MiracastConnectionState@@@Z @ 0x1804E0B60
+ * Callers:
+ *     ?OnMiracastDeviceStateChange@DevicesCharmProjectionManager@@AEAAXU_WNF_STATE_NAME@@KPEAU_WNF_TYPE_ID@@PEBU_NETWORK_DISPLAY_STATE_CHANGE_NOTIFICATION@@@Z @ 0x1804E1054 (-OnMiracastDeviceStateChange@DevicesCharmProjectionManager@@AEAAXU_WNF_STATE_NAME@@KPEAU_WNF_TYP.c)
+ *     ?UpdateCurrentConnectionUnderLock@DevicesCharmProjectionManager@@AEAAXPEAVMiracastConnection@@@Z @ 0x1804E2704 (-UpdateCurrentConnectionUnderLock@DevicesCharmProjectionManager@@AEAAXPEAVMiracastConnection@@@Z.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1801D8F40 (_guard_dispatch_icall_nop.c)
+ *     WPP_SF_ @ 0x180293524 (WPP_SF_.c)
+ *     ?ShowProjectConnectionErrorToast@DevicesCharmProjectionManager@@CAJW4MiracastConnectionError@@@Z @ 0x1804E177C (-ShowProjectConnectionErrorToast@DevicesCharmProjectionManager@@CAJW4MiracastConnectionError@@@Z.c)
+ *     ?UpdateCurrentConnectionUnderLock@DevicesCharmProjectionManager@@AEAAXPEAVMiracastConnection@@@Z @ 0x1804E2704 (-UpdateCurrentConnectionUnderLock@DevicesCharmProjectionManager@@AEAAXPEAVMiracastConnection@@@Z.c)
+ *     WPP_SF_D @ 0x1804E289C (WPP_SF_D_ea_1804E289C.c)
+ */
+
+void __fastcall DevicesCharmProjectionManager::HandleCurrentConnectionStateChangedUnderLock(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3)
+{
+  int v3; // edi
+  PVOID *v5; // rcx
+  int v6; // [rsp+38h] [rbp+10h] BYREF
+  char v7; // [rsp+40h] [rbp+18h] BYREF
+
+  v3 = a2;
+  v5 = (PVOID *)WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
+    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
+    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  {
+    WPP_SF_D(*((_QWORD *)WPP_GLOBAL_Control + 12), a2, a3, (unsigned int)a2);
+    v5 = (PVOID *)WPP_GLOBAL_Control;
+  }
+  if ( v3 == 4 )
+  {
+    if ( v5 != &WPP_GLOBAL_Control && (*((_BYTE *)v5 + 108) & 1) != 0 && *((_BYTE *)v5 + 105) >= 4u )
+      WPP_SF_((TRACEHANDLE)v5[12], 0x3Fu, &WPP_14ad5bb4bb4f3f116b868046357dce49_Traceguids);
+    DevicesCharmProjectionManager::UpdateCurrentConnectionUnderLock((DevicesCharmProjectionManager *)a1, 0LL);
+  }
+  else if ( v3 == 6 )
+  {
+    if ( v5 != &WPP_GLOBAL_Control && (*((_BYTE *)v5 + 108) & 1) != 0 && *((_BYTE *)v5 + 105) >= 4u )
+      WPP_SF_((TRACEHANDLE)v5[12], 0x3Eu, &WPP_14ad5bb4bb4f3f116b868046357dce49_Traceguids);
+    if ( !*(_BYTE *)(a1 + 104) && !*(_DWORD *)(a1 + 88) )
+    {
+      (*(void (__fastcall **)(_QWORD, char *, int *))(**(_QWORD **)(a1 + 96) + 64LL))(*(_QWORD *)(a1 + 96), &v7, &v6);
+      if ( v6 == 1 )
+        DevicesCharmProjectionManager::ShowProjectConnectionErrorToast();
+    }
+    *(_BYTE *)(a1 + 104) = 1;
+  }
+  DevicesCharmProjectionManager::CheckAndUnregisterForWnfNotificationsIfNecessaryUnderLock((DevicesCharmProjectionManager *)a1);
+}

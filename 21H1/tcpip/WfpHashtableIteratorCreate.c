@@ -1,0 +1,19 @@
+/*
+ * XREFs of WfpHashtableIteratorCreate @ 0x1C014CB04
+ * Callers:
+ *     IPsecVisitHashTableEntries @ 0x1C02464CC (IPsecVisitHashTableEntries.c)
+ *     IPsecDeleteAllFwdStateEntries @ 0x1C02497CC (IPsecDeleteAllFwdStateEntries.c)
+ *     IdpDeleteAllStateEntries @ 0x1C0253624 (IdpDeleteAllStateEntries.c)
+ *     IdpQosDeleteAllFlows @ 0x1C0253F5C (IdpQosDeleteAllFlows.c)
+ * Callees:
+ *     <none>
+ */
+
+BOOLEAN __fastcall WfpHashtableIteratorCreate(_RTL_DYNAMIC_HASH_TABLE *a1, __int64 a2)
+{
+  BOOLEAN result; // al
+
+  result = RtlInitEnumerationHashTable(a1, (PRTL_DYNAMIC_HASH_TABLE_ENUMERATOR)(a2 + 8));
+  *(_QWORD *)a2 = a1;
+  return result;
+}

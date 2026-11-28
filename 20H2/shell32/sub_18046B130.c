@@ -1,0 +1,41 @@
+/*
+ * XREFs of sub_18046B130 @ 0x18046B130
+ * Callers:
+ *     <none>
+ * Callees:
+ *     sub_1801D9BC8 @ 0x1801D9BC8 (sub_1801D9BC8.c)
+ *     sub_18046692C @ 0x18046692C (sub_18046692C.c)
+ */
+
+__int64 __fastcall sub_18046B130(__int64 a1, int a2, int a3)
+{
+  _UNKNOWN **v6; // r10
+  __int64 v7; // rcx
+  int v8; // ebx
+  _DWORD v10[10]; // [rsp+30h] [rbp-28h] BYREF
+
+  v6 = (_UNKNOWN **)off_1806D3008;
+  if ( off_1806D3008 != (_UNKNOWN *)&off_1806D3008 && (*((_BYTE *)off_1806D3008 + 28) & 8) != 0 )
+  {
+    sub_1801D9BC8(*((_QWORD *)off_1806D3008 + 2), 0x48u, (__int64)&unk_180645C90, a2);
+    v6 = (_UNKNOWN **)off_1806D3008;
+  }
+  if ( ((unsigned __int8)a2 & (unsigned __int8)(a2 - 1) & 3) == 0 && (a2 & 3) != 0 && (unsigned int)(a3 - 1) <= 2 )
+  {
+    v7 = *(_QWORD *)(a1 + 24);
+    v10[0] = *(_DWORD *)(a1 + 32);
+    v10[1] = a2;
+    v10[2] = a3;
+    v8 = sub_18046692C(v7, (__int64)v10);
+    if ( v8 >= 0 )
+      return (unsigned int)v8;
+    v6 = (_UNKNOWN **)off_1806D3008;
+  }
+  else
+  {
+    v8 = -2147024809;
+  }
+  if ( v6 != &off_1806D3008 && (*((_BYTE *)v6 + 28) & 2) != 0 )
+    sub_1801D9BC8((__int64)v6[2], 0x4Au, (__int64)&unk_180645C90, a2);
+  return (unsigned int)v8;
+}

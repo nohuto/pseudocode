@@ -1,0 +1,14 @@
+/*
+ * XREFs of _std::make_shared_Microsoft::Diagnostics::ETWForwarder__GUID_const_&_int_unsigned_char_std::basic_string_view_wchar_t_std::char_traits_wchar_t____&__::_1_::dtor$0 @ 0x1800FA138
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAX_K@Z @ 0x18000BEDC (--3@YAXPEAX_K@Z.c)
+ */
+
+void __fastcall std::make_shared_Microsoft::Diagnostics::ETWForwarder__GUID_const___int_unsigned_char_std::basic_string_view_wchar_t_std::char_traits_wchar_t_______::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2)
+{
+  operator delete(*(void **)(a2 + 80));
+}

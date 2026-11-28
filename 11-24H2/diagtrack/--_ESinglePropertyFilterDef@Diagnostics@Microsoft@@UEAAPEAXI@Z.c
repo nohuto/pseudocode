@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??_ESinglePropertyFilterDef@Diagnostics@Microsoft@@UEAAPEAXI@Z @ 0x1800C3680
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1SinglePropertyFilterDef@Diagnostics@Microsoft@@UEAA@XZ @ 0x1800C36C0 (--1SinglePropertyFilterDef@Diagnostics@Microsoft@@UEAA@XZ.c)
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z @ 0x18019A6D0 (--3@YAXPEAXAEBUnothrow_t@std@@@Z.c)
+ */
+
+Microsoft::Diagnostics::SinglePropertyFilterDef *__fastcall Microsoft::Diagnostics::SinglePropertyFilterDef::`vector deleting destructor'(
+        Microsoft::Diagnostics::SinglePropertyFilterDef *this,
+        char a2)
+{
+  Microsoft::Diagnostics::SinglePropertyFilterDef::~SinglePropertyFilterDef(this);
+  if ( (a2 & 1) != 0 )
+    operator delete(this, (const struct std::nothrow_t *)0xD8);
+  return this;
+}

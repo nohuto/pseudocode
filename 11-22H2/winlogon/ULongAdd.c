@@ -1,0 +1,22 @@
+/*
+ * XREFs of ULongAdd @ 0x1400A8D2C
+ * Callers:
+ *     WlSecureDesktoppValidatePromptingInfo @ 0x1400A9B54 (WlSecureDesktoppValidatePromptingInfo.c)
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __stdcall ULongAdd(ULONG ulAugend, ULONG ulAddend, ULONG *pulResult)
+{
+  ULONG v3; // eax
+  ULONG v4; // edx
+  HRESULT result; // eax
+
+  v3 = ulAugend + ulAddend;
+  v4 = -1;
+  if ( v3 >= ulAugend )
+    v4 = v3;
+  result = v3 < ulAugend ? 0x80070216 : 0;
+  *pulResult = v4;
+  return result;
+}

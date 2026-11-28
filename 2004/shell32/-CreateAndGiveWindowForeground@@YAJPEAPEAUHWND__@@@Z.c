@@ -1,0 +1,49 @@
+/*
+ * XREFs of ?CreateAndGiveWindowForeground@@YAJPEAPEAUHWND__@@@Z @ 0x18029CB54
+ * Callers:
+ *     ?PromptUser@CProximityParams@@QEAAJPEBG@Z @ 0x18029EDC0 (-PromptUser@CProximityParams@@QEAAJPEBG@Z.c)
+ *     ?SetDirectVolume@CAutoPlayParams@@SAJPEBG@Z @ 0x18029F9A0 (-SetDirectVolume@CAutoPlayParams@@SAJPEBG@Z.c)
+ * Callees:
+ *     ResultFromKnownLastError @ 0x18005697C (ResultFromKnownLastError.c)
+ *     __security_check_cookie @ 0x1801117C0 (__security_check_cookie.c)
+ */
+
+__int64 __fastcall CreateAndGiveWindowForeground(HWND *a1)
+{
+  HWND WindowInBand; // rax
+  signed int Error; // ebx
+  _QWORD v5[10]; // [rsp+70h] [rbp-68h] BYREF
+
+  v5[0] = 0LL;
+  v5[2] = 0LL;
+  v5[4] = 0LL;
+  v5[7] = 0LL;
+  v5[1] = DefWindowProcW;
+  v5[3] = &_ImageBase;
+  v5[6] = 16LL;
+  v5[5] = LoadCursorW(0LL, (LPCWSTR)0x7F00);
+  v5[8] = L"AutoPlayIntermediateWindow";
+  SHRegisterClassW(v5);
+  WindowInBand = (HWND)CreateWindowInBand(
+                         0LL,
+                         L"AutoPlayIntermediateWindow",
+                         0LL,
+                         0LL,
+                         0,
+                         0,
+                         0,
+                         0,
+                         0LL,
+                         0LL,
+                         &_ImageBase,
+                         0LL,
+                         4);
+  *a1 = WindowInBand;
+  if ( WindowInBand )
+    Error = 0;
+  else
+    Error = ResultFromKnownLastError();
+  if ( Error >= 0 )
+    SetForegroundWindow(*a1);
+  return (unsigned int)Error;
+}

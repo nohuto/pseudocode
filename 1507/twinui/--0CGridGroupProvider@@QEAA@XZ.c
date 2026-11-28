@@ -1,0 +1,22 @@
+/*
+ * XREFs of ??0CGridGroupProvider@@QEAA@XZ @ 0x1802E57E0
+ * Callers:
+ *     ?Create@?$BaseElementProvider@VCGridGroupProvider@@VCGridGroupProxy@@VElementProvider@DirectUI@@@@SAJPEAVElement@DirectUI@@PEAVInvokeHelper@3@PEAPEAVElementProvider@3@@Z @ 0x1802E60C4 (-Create@-$BaseElementProvider@VCGridGroupProvider@@VCGridGroupProxy@@VElementProvider@DirectUI@@.c)
+ * Callees:
+ *     DllAddRef @ 0x1800F53E8 (DllAddRef.c)
+ */
+
+CGridGroupProvider *__fastcall CGridGroupProvider::CGridGroupProvider(CGridGroupProvider *this)
+{
+  DirectUI::ElementProvider::ElementProvider(this);
+  *(_QWORD *)this = &CGridGroupProvider::`vftable'{for `DirectUI::RefcountBase'};
+  *((_QWORD *)this + 2) = &CGridGroupProvider::`vftable'{for `IRawElementProviderSimple'};
+  *((_QWORD *)this + 3) = &BaseElementProvider<CGridGroupProvider,CGridGroupProxy,DirectUI::ElementProvider>::`vftable'{for `IRawElementProviderFragment'};
+  *((_QWORD *)this + 4) = &BaseElementProvider<CSummaryGridTileProvider,CSummaryGridTileProxy,DirectUI::ElementProvider>::`vftable'{for `IRawElementProviderAdviseEvents'};
+  DllAddRef();
+  *(_QWORD *)this = &CGridGroupProvider::`vftable'{for `DirectUI::RefcountBase'};
+  *((_QWORD *)this + 2) = &CGridGroupProvider::`vftable'{for `IRawElementProviderSimple'};
+  *((_QWORD *)this + 3) = &BaseElementProvider<CGridGroupProvider,CGridGroupProxy,DirectUI::ElementProvider>::`vftable'{for `IRawElementProviderFragment'};
+  *((_QWORD *)this + 4) = &BaseElementProvider<CSummaryGridTileProvider,CSummaryGridTileProxy,DirectUI::ElementProvider>::`vftable'{for `IRawElementProviderAdviseEvents'};
+  return this;
+}

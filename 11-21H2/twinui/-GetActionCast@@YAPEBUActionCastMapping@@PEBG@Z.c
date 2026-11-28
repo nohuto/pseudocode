@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?GetActionCast@@YAPEBUActionCastMapping@@PEBG@Z @ 0x180129094
+ * Callers:
+ *     ?_ExecuteDefault@CActionExecutionBroker@@AEAAJPEAUHSTRING__@@PEAUIActivatedEventArgs@Activation@ApplicationModel@Windows@@PEAUIActionActivationInfo@Actions@56@0@Z @ 0x180123AF4 (-_ExecuteDefault@CActionExecutionBroker@@AEAAJPEAUHSTRING__@@PEAUIActivatedEventArgs@Activation@.c)
+ * Callees:
+ *     <none>
+ */
+
+wchar_t **__fastcall GetActionCast(LPCWCH lpString2)
+{
+  wchar_t **v2; // rbx
+  __int64 v3; // rdi
+
+  v2 = off_18054DAC0;
+  v3 = 0LL;
+  while ( CompareStringOrdinal((LPCWCH)*v2, -1, lpString2, -1, 1) != 2 )
+  {
+    v2 += 4;
+    if ( v2 == (wchar_t **)&`wil::details::FeatureLogging::StaticHandle::StaticHandle'::`2'::__hInner )
+      return (wchar_t **)v3;
+  }
+  return v2;
+}

@@ -1,0 +1,14 @@
+/*
+ * XREFs of _CTSimpleArray_CProperTreeHost::AppAndEnterpriseIds_4294967294_CTPolicyCoTaskMem_CProperTreeHost::AppAndEnterpriseIds__CSimpleArrayStandardCompareHelper_CProperTreeHost::AppAndEnterpriseIds__CSimpleArrayStandardMergeHelper_CProperTreeHost::AppAndEnterpriseIds___::_Add_CProperTreeHost::AppAndEnterpriseIds_&&__::_1_::dtor$1 @ 0x1804921AA
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CTSimpleArray_CProperTreeHost::AppAndEnterpriseIds_4294967294_CTPolicyCoTaskMem_CProperTreeHost::AppAndEnterpriseIds__CSimpleArrayStandardCompareHelper_CProperTreeHost::AppAndEnterpriseIds__CSimpleArrayStandardMergeHelper_CProperTreeHost::AppAndEnterpriseIds___::_Add_CProperTreeHost::AppAndEnterpriseIds_____::_1_::dtor_1(
+        __int64 a1,
+        __int64 a2)
+{
+  Microsoft::WRL::ComPtr<IApplicationAssociationRegistration>::~ComPtr<IApplicationAssociationRegistration>(*(__int64 **)(a2 + 80));
+}

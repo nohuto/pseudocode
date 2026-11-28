@@ -1,0 +1,56 @@
+/*
+ * XREFs of ??1?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@std@@QEAA@XZ @ 0x18000AFE0
+ * Callers:
+ *     _dynamic_initializer_for__Windows::Data::LunarCalendar::Schema::s_languageType_metadata__ @ 0x180005280 (_dynamic_initializer_for__Windows--Data--LunarCalendar--Schema--s_languageType_metadata__.c)
+ *     __dynamic_initializer_for__Windows::Data::LunarCalendar::Schema::s_languageType_metadata___::_1_::dtor$0 @ 0x1800052CC (__dynamic_initializer_for__Windows--Data--LunarCalendar--Schema--s_languageType_metadata___--_1_.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerActions::Schema::s_actions_metadata__ @ 0x1800054A0 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerActions--Schema--s_actions_metad.c)
+ *     __dynamic_initializer_for__Windows::Data::Input::RadialControllerActions::Schema::s_actions_metadata___::_1_::dtor$3 @ 0x18000559D (__dynamic_initializer_for__Windows--Data--Input--RadialControllerActions--Schema--s_ea_18000559D.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerSettingsCache::Schema::s_appConfigurations_metadata__ @ 0x1800055B0 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerSettingsCache--Schema--s_appConf.c)
+ *     __dynamic_initializer_for__Windows::Data::Input::RadialControllerSettingsCache::Schema::s_appConfigurations_metadata___::_1_::dtor$3 @ 0x1800056AD (__dynamic_initializer_for__Windows--Data--Input--RadialControllerSettingsCache--Sch_ea_1800056AD.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerSettings::Schema::s_appTools_metadata__ @ 0x1800056C0 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerSettings--Schema--s_appTools_met.c)
+ *     __dynamic_initializer_for__Windows::Data::Input::RadialControllerSettings::Schema::s_appTools_metadata___::_1_::dtor$3 @ 0x1800057BD (__dynamic_initializer_for__Windows--Data--Input--RadialControllerSettings--Schema--_ea_1800057BD.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerActionTriggers::Schema::s_click_metadata__ @ 0x1800057D0 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerActionTriggers--Schema--s_click_.c)
+ *     __dynamic_initializer_for__Windows::Data::Input::RadialControllerActionTriggers::Schema::s_click_metadata___::_1_::dtor$3 @ 0x1800058D5 (__dynamic_initializer_for__Windows--Data--Input--RadialControllerActionTriggers--Sc_ea_1800058D5.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerActions::Schema::s_defaultActionId_metadata__ @ 0x1800058F0 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerActions--Schema--s_defaultAction.c)
+ *     __dynamic_initializer_for__Windows::Data::Input::RadialControllerActions::Schema::s_defaultActionId_metadata___::_1_::dtor$3 @ 0x1800059E6 (__dynamic_initializer_for__Windows--Data--Input--RadialControllerActions--Schema--s_ea_1800059E6.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerActions::Schema::s_defaultActionIndex_metadata__ @ 0x180005A00 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerActions--Schema--s__ea_180005A00.c)
+ *     __dynamic_initializer_for__Windows::Data::Input::RadialControllerActions::Schema::s_defaultActionIndex_metadata___::_1_::dtor$3 @ 0x180005AF6 (__dynamic_initializer_for__Windows--Data--Input--RadialControllerActions--Schema--s_ea_180005AF6.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerSettings::Schema::s_defaultActions_metadata__ @ 0x180005B10 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerSettings--Schema--s_defaultActio.c)
+ *     __dynamic_initializer_for__Windows::Data::Input::RadialControllerSettings::Schema::s_defaultActions_metadata___::_1_::dtor$3 @ 0x180005C0D (__dynamic_initializer_for__Windows--Data--Input--RadialControllerSettings--Schema--_ea_180005C0D.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerActionsCache::Schema::s_displayName_metadata__ @ 0x180005C20 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerActionsCache--Schema--s_displayN.c)
+ *     __dynamic_initializer_for__Windows::Data::Input::RadialControllerActionsCache::Schema::s_displayName_metadata___::_1_::dtor$3 @ 0x180005D1D (__dynamic_initializer_for__Windows--Data--Input--RadialControllerActionsCache--Sche_ea_180005D1D.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerTool::Schema::s_displayName_metadata__ @ 0x180005D30 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerTool--Schema--s_displayName_meta.c)
+ *     __dynamic_initializer_for__Windows::Data::Input::RadialControllerTool::Schema::s_displayName_metadata___::_1_::dtor$3 @ 0x180005E2D (__dynamic_initializer_for__Windows--Data--Input--RadialControllerTool--Schema--s_di_ea_180005E2D.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerActionsCache::Schema::s_iconPath_metadata__ @ 0x180005E40 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerActionsCache--Schema--s_iconPath.c)
+ *     __dynamic_initializer_for__Windows::Data::Input::RadialControllerActionsCache::Schema::s_iconPath_metadata___::_1_::dtor$3 @ 0x180005F3D (__dynamic_initializer_for__Windows--Data--Input--RadialControllerActionsCache--Sche_ea_180005F3D.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerTool::Schema::s_iconText_metadata__ @ 0x180005F50 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerTool--Schema--s_iconText_metadat.c)
+ *     __dynamic_initializer_for__Windows::Data::Input::RadialControllerTool::Schema::s_iconText_metadata___::_1_::dtor$3 @ 0x18000604D (__dynamic_initializer_for__Windows--Data--Input--RadialControllerTool--Schema--s_ic_ea_18000604D.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerActionsCache::Schema::s_imagePath_metadata__ @ 0x180006060 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerActionsCache--Schema--s_imagePat.c)
+ *     __dynamic_initializer_for__Windows::Data::Input::RadialControllerActionsCache::Schema::s_imagePath_metadata___::_1_::dtor$3 @ 0x18000615D (__dynamic_initializer_for__Windows--Data--Input--RadialControllerActionsCache--Sche_ea_18000615D.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerActionTriggers::Schema::s_left_metadata__ @ 0x180006170 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerActionTriggers--Schema--s_left_m.c)
+ *     __dynamic_initializer_for__Windows::Data::Input::RadialControllerActionTriggers::Schema::s_left_metadata___::_1_::dtor$3 @ 0x180006275 (__dynamic_initializer_for__Windows--Data--Input--RadialControllerActionTriggers--Sc_ea_180006275.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerActionTriggers::Schema::s_right_metadata__ @ 0x180006290 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerActionTriggers--Schema--s_right_.c)
+ *     __dynamic_initializer_for__Windows::Data::Input::RadialControllerActionTriggers::Schema::s_right_metadata___::_1_::dtor$3 @ 0x180006395 (__dynamic_initializer_for__Windows--Data--Input--RadialControllerActionTriggers--Sc_ea_180006395.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerTool::Schema::s_toolId_metadata__ @ 0x1800063B0 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerTool--Schema--s_toolId_metadata_.c)
+ *     __dynamic_initializer_for__Windows::Data::Input::RadialControllerTool::Schema::s_toolId_metadata___::_1_::dtor$3 @ 0x1800064A9 (__dynamic_initializer_for__Windows--Data--Input--RadialControllerTool--Schema--s_to_ea_1800064A9.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerActions::Schema::s_triggers_metadata__ @ 0x1800064C0 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerActions--Schema--s_triggers_meta.c)
+ *     __dynamic_initializer_for__Windows::Data::Input::RadialControllerActions::Schema::s_triggers_metadata___::_1_::dtor$3 @ 0x1800065BD (__dynamic_initializer_for__Windows--Data--Input--RadialControllerActions--Schema--s_ea_1800065BD.c)
+ *     _dynamic_initializer_for__Windows::Data::Input::RadialControllerTool::Schema::s_virtualKeyActions_metadata__ @ 0x1800065D0 (_dynamic_initializer_for__Windows--Data--Input--RadialControllerTool--Schema--s_virtualKeyAction.c)
+ *     __dynamic_initializer_for__Windows::Data::Input::RadialControllerTool::Schema::s_virtualKeyActions_metadata___::_1_::dtor$3 @ 0x1800066CD (__dynamic_initializer_for__Windows--Data--Input--RadialControllerTool--Schema--s_vi_ea_1800066CD.c)
+ *     _Windows::Data::Input::RadialControllerSettingsCache::Schema::GetMetadata_::_1_::dtor$3 @ 0x18008665C (_Windows--Data--Input--RadialControllerSettingsCache--Schema--GetMetadata_--_1_--dtor$3.c)
+ *     _Windows::Data::Input::RadialControllerSettings::Schema::GetMetadata_::_1_::dtor$3 @ 0x18008670C (_Windows--Data--Input--RadialControllerSettings--Schema--GetMetadata_--_1_--dtor$3.c)
+ *     _Windows::Data::Input::RadialControllerActionsCache::Schema::GetMetadata_::_1_::dtor$3 @ 0x1800867F4 (_Windows--Data--Input--RadialControllerActionsCache--Schema--GetMetadata_--_1_--dtor$3.c)
+ *     _Windows::Data::Input::RadialControllerTool::Schema::GetMetadata_::_1_::dtor$3 @ 0x180086964 (_Windows--Data--Input--RadialControllerTool--Schema--GetMetadata_--_1_--dtor$3.c)
+ *     _Windows::Data::Input::RadialControllerActions::Schema::GetMetadata_::_1_::dtor$3 @ 0x1800869C4 (_Windows--Data--Input--RadialControllerActions--Schema--GetMetadata_--_1_--dtor$3.c)
+ *     _Windows::Data::Input::RadialControllerActionTriggers::Schema::GetMetadata_::_1_::dtor$3 @ 0x180086A24 (_Windows--Data--Input--RadialControllerActionTriggers--Schema--GetMetadata_--_1_--dtor$3.c)
+ *     _Windows::Data::LunarCalendar::Schema::GetMetadata_::_1_::dtor$3 @ 0x180086A9C (_Windows--Data--LunarCalendar--Schema--GetMetadata_--_1_--dtor$3.c)
+ *     _bond::Metadata::Metadata_::_1_::dtor$2 @ 0x180252D3D (_bond--Metadata--Metadata_--_1_--dtor$2.c)
+ * Callees:
+ *     ?clear@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@$0A@@std@@@std@@QEAAXXZ @ 0x18000BA80 (-clear@-$_Tree@V-$_Tmap_traits@V-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@V12.c)
+ */
+
+void __fastcall std::map<std::string,std::string>::~map<std::string,std::string>(void **a1)
+{
+  std::_Tree<std::_Tmap_traits<std::string,std::string,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>,0>>::clear(a1);
+  operator delete(*a1);
+}

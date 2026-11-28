@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?Release@CLocalCopyHelper@@W3AGKXZ @ 0x699AD930
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+unsigned int __stdcall CLocalCopyHelper::Release(int a1)
+{
+  return CLocalCopyHelper::Release((CLocalCopyHelper *)(a1 - 4));
+}

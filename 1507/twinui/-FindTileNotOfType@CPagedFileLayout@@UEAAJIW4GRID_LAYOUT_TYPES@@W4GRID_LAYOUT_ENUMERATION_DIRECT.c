@@ -1,0 +1,14 @@
+/*
+ * XREFs of ?FindTileNotOfType@CPagedFileLayout@@UEAAJIW4GRID_LAYOUT_TYPES@@W4GRID_LAYOUT_ENUMERATION_DIRECTION@@PEAI@Z @ 0x180161CD0
+ * Callers:
+ *     ?FindTileNotOfType@CPagedFileLayout@@W7EAAJIW4GRID_LAYOUT_TYPES@@W4GRID_LAYOUT_ENUMERATION_DIRECTION@@PEAI@Z @ 0x180161CE0 (-FindTileNotOfType@CPagedFileLayout@@W7EAAJIW4GRID_LAYOUT_TYPES@@W4GRID_LAYOUT_ENUMERATION_DIREC.c)
+ *     ?FindTileNotOfType@CPagedFileLayout@@WBA@EAAJIW4GRID_LAYOUT_TYPES@@W4GRID_LAYOUT_ENUMERATION_DIRECTION@@PEAI@Z @ 0x180161CF0 (-FindTileNotOfType@CPagedFileLayout@@WBA@EAAJIW4GRID_LAYOUT_TYPES@@W4GRID_LAYOUT_ENUMERATION_DIR.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CPagedFileLayout::FindTileNotOfType(__int64 a1, int a2, __int64 a3, __int64 a4, _DWORD *a5)
+{
+  *a5 = a2;
+  return 0LL;
+}

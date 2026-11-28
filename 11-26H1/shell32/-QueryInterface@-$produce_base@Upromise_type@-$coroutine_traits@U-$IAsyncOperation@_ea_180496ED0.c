@@ -1,0 +1,55 @@
+/*
+ * XREFs of ?QueryInterface@?$produce_base@Upromise_type@?$coroutine_traits@U?$IAsyncOperation@_N@Foundation@Windows@winrt@@PEAVDragTrayShellHostHandler@@PEAUIDataObject@@@experimental@std@@UIAsyncInfo@Foundation@Windows@winrt@@X@impl@winrt@@UEAAHAEBUguid@3@PEAPEAX@Z @ 0x180496ED0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?AddRef@?$root_implements@Uiterator@?$iterable_base@U?$vector_impl@Uhstring@winrt@@V?$vector@Uhstring@winrt@@V?$allocator@Uhstring@winrt@@@std@@@std@@Usingle_threaded_collection_base@impl@2@@impl@winrt@@Uhstring@3@Ucollection_version@23@@winrt@@U?$IIterator@Uhstring@winrt@@@Collections@Foundation@Windows@3@@impl@winrt@@QEAAIXZ @ 0x1802241A8 (-AddRef@-$root_implements@Uiterator@-$iterable_base@U-$vector_impl@Uhstring@winrt@@V-$vector@Uhs.c)
+ */
+
+__int64 __fastcall winrt::impl::produce_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,DragTrayShellHostHandler *,IDataObject *>::promise_type,winrt::Windows::Foundation::IAsyncInfo,void>::QueryInterface(
+        char *a1,
+        _QWORD *a2,
+        char **a3)
+{
+  volatile signed __int64 *v4; // rcx
+  __int64 v5; // rax
+  char *v6; // rax
+  __int64 v7; // r9
+  __int64 v8; // rax
+
+  v4 = (volatile signed __int64 *)((unsigned __int64)(a1 - 24) & -(__int64)(a1 != 0LL));
+  v5 = *a2 - winrt::impl::guid_v<winrt::Windows::Foundation::IAsyncOperation<bool>>;
+  if ( *a2 == winrt::impl::guid_v<winrt::Windows::Foundation::IAsyncOperation<bool>> )
+    v5 = a2[1] - 0x2A36A3B8CC71E19BLL;
+  if ( !v5 )
+  {
+    if ( v4 )
+    {
+      v6 = a1 - 8;
+      v7 = 16LL;
+      goto LABEL_11;
+    }
+LABEL_14:
+    v6 = 0LL;
+    goto LABEL_15;
+  }
+  v8 = *a2 - winrt::impl::guid_v<winrt::Windows::Foundation::IAsyncInfo>;
+  if ( *a2 == winrt::impl::guid_v<winrt::Windows::Foundation::IAsyncInfo> )
+    v8 = a2[1] - 0x46000000000000C0LL;
+  if ( v8 || !v4 )
+    goto LABEL_14;
+  v6 = a1;
+  v7 = 24LL;
+LABEL_11:
+  if ( !a1 )
+    v6 = (char *)v7;
+LABEL_15:
+  *a3 = v6;
+  if ( !v6 )
+    return winrt::impl::root_implements<winrt::impl::key_value_pair<winrt::Windows::Foundation::Collections::IKeyValuePair<enum winrt::WindowsUdk::UI::Shell::DesktopSpotlight::WallpaperAttribute,winrt::hstring>>,winrt::Windows::Foundation::Collections::IKeyValuePair<enum winrt::WindowsUdk::UI::Shell::DesktopSpotlight::WallpaperAttribute,winrt::hstring>>::query_interface_common(
+             v4,
+             a2,
+             a3);
+  winrt::impl::root_implements<winrt::iterable_base<winrt::impl::vector_impl<winrt::hstring,std::vector<winrt::hstring>,winrt::impl::single_threaded_collection_base>,winrt::hstring,winrt::impl::collection_version>::iterator,winrt::Windows::Foundation::Collections::IIterator<winrt::hstring>>::AddRef((__int64)v4);
+  return 0LL;
+}

@@ -1,0 +1,65 @@
+/*
+ * XREFs of _lambda_825b026118e21869f72c79766e8cc8a3_::operator() @ 0x101486C0
+ * Callers:
+ *     Windows::Internal::ComTaskPool::CTaskWrapper__lambda_825b026118e21869f72c79766e8cc8a3___::Run @ 0x10149000 (Windows--Internal--ComTaskPool--CTaskWrapper__lambda_825b026118e21869f72c79766e8cc8a3___--Run.c)
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YGXPAXIPBDJ@Z @ 0x100E4757 (-Return_Hr@in1diag3@details@wil@@YGXPAXIPBDJ@Z.c)
+ *     ?_Log_Hr@in1diag3@details@wil@@YGXPAXIPBDJ@Z @ 0x10106A30 (-_Log_Hr@in1diag3@details@wil@@YGXPAXIPBDJ@Z.c)
+ *     @__security_check_cookie@4 @ 0x10126360 (@__security_check_cookie@4.c)
+ *     __EH_epilog3 @ 0x10126A35 (__EH_epilog3.c)
+ *     __EH_prolog3 @ 0x10126A67 (__EH_prolog3.c)
+ *     ??1ActivityThreadWatcher@wil@@QAE@XZ @ 0x101E61D2 (--1ActivityThreadWatcher@wil@@QAE@XZ.c)
+ *     ?ContinueOnCurrentThread@?$ActivityBase@VShellPlacementLogging@Logging@CreativeFramework@@$00$0EAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QAE?AVActivityThreadWatcher@2@XZ @ 0x101E6B0D (-ContinueOnCurrentThread@-$ActivityBase@VShellPlacementLogging@Logging@CreativeFramework@@$00$0E.c)
+ *     _anonymous_namespace_::EnsureScreenClipAppPackageRegistered @ 0x103508FE (_anonymous_namespace_--EnsureScreenClipAppPackageRegistered.c)
+ *     ?Stop@?$ActivityBase@VClickNoteLogging@@$00$0EAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QAEXJ@Z @ 0x10351543 (-Stop@-$ActivityBase@VClickNoteLogging@@$00$0EAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProvi.c)
+ *     ?DoScreenclipLaunch@ClickNoteCommon@@SGJABV?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@@Z @ 0x103FD4A8 (-DoScreenclipLaunch@ClickNoteCommon@@SGJABV-$NativeString@V-$CoTaskMemPolicy@G@Inter_ea_103FD4A8.c)
+ */
+
+void *__thiscall lambda_825b026118e21869f72c79766e8cc8a3_::operator()(char *this)
+{
+  void *v2; // eax
+  void *v3; // eax
+  int v4; // ecx
+  void *v5; // esi
+  unsigned int v7; // [esp+0h] [ebp-40h]
+  const char *v8; // [esp+4h] [ebp-3Ch]
+  int v9; // [esp+8h] [ebp-38h]
+  _BYTE v10[44]; // [esp+10h] [ebp-30h] BYREF
+  int v11; // [esp+3Ch] [ebp-4h]
+  void *retaddr; // [esp+44h] [ebp+4h]
+
+  wil::ActivityBase<CreativeFramework::Logging::ShellPlacementLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::ContinueOnCurrentThread(
+    (struct wil::details::IFailureCallback *)(this + 32),
+    (wil::details::StoredCallContextInfo *)v10);
+  v11 = 0;
+  v2 = (void *)anonymous_namespace_::EnsureScreenClipAppPackageRegistered(*(_DWORD *)this);
+  if ( (int)v2 < 0 )
+    wil::details::in1diag3::_Log_Hr(
+      retaddr,
+      (wil::details::in1diag3 *)"shell\\twinui\\clicknote\\lib\\clicknote.cpp",
+      v2,
+      v7,
+      v8,
+      v9);
+  v3 = (void *)ClickNoteCommon::DoScreenclipLaunch(this + 16);
+  v5 = v3;
+  if ( (int)v3 >= 0 )
+  {
+    wil::ActivityBase<ClickNoteLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop(v4);
+    v5 = 0;
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      740,
+      (int)retaddr,
+      (wil::details::in1diag3 *)"shell\\twinui\\clicknote\\lib\\clicknote.cpp",
+      v3,
+      v7,
+      v8,
+      v9);
+  }
+  v11 = -1;
+  wil::ActivityThreadWatcher::~ActivityThreadWatcher((wil::ActivityThreadWatcher *)v10);
+  return v5;
+}

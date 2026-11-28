@@ -1,9 +1,9 @@
 /*
- * XREFs of ?PmCheckIdsMbr@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@PEAEPEAW4_DISK_OFFLINE_REASON@@@Z @ 0x1C001CE64
+ * XREFs of ?PmCheckIdsMbr@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@PEAEPEAW4_DISK_OFFLINE_REASON@@@Z @ 0x1C001E254
  * Callers:
- *     ?PmCheckIds@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@PEAEPEAW4_DISK_OFFLINE_REASON@@@Z @ 0x1C0003CEC (-PmCheckIds@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@PEAEPEAW4_DISK_OFFLINE_.c)
+ *     ?PmCheckIds@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@PEAEPEAW4_DISK_OFFLINE_REASON@@@Z @ 0x1C0003D1C (-PmCheckIds@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@PEAEPEAW4_DISK_OFFLINE_.c)
  * Callees:
- *     ?PmIsRedundantPath@@YAJPEAU_DEVICE_EXTENSION@@0PEAE@Z @ 0x1C0026C38 (-PmIsRedundantPath@@YAJPEAU_DEVICE_EXTENSION@@0PEAE@Z.c)
+ *     ?PmIsRedundantPath@@YAJPEAU_DEVICE_EXTENSION@@0PEAE@Z @ 0x1C0028170 (-PmIsRedundantPath@@YAJPEAU_DEVICE_EXTENSION@@0PEAE@Z.c)
  */
 
 __int64 __fastcall PmCheckIdsMbr(
@@ -13,8 +13,8 @@ __int64 __fastcall PmCheckIdsMbr(
         enum _DISK_OFFLINE_REASON *a4)
 {
   int IsRedundantPath; // ebx
-  char *DeviceExtension; // rsi
-  ULONG Signature; // eax
+  __int64 v8; // rsi
+  DWORD Signature; // eax
   struct _DEVICE_EXTENSION **v10; // rax
   struct _DEVICE_EXTENSION *inserted; // rax
   struct _DEVICE_EXTENSION **v12; // rdx
@@ -22,12 +22,12 @@ __int64 __fastcall PmCheckIdsMbr(
   __int128 v15; // [rsp+30h] [rbp-20h]
   __int64 v16; // [rsp+40h] [rbp-10h]
   unsigned __int8 v17; // [rsp+88h] [rbp+38h] BYREF
-  unsigned __int8 NewElement; // [rsp+90h] [rbp+40h] BYREF
+  BOOLEAN NewElement; // [rsp+90h] [rbp+40h] BYREF
 
   IsRedundantPath = 0;
   v17 = 0;
   NewElement = 0;
-  DeviceExtension = (char *)PmControlObject->DeviceExtension;
+  v8 = *((_QWORD *)PmControlObject + 8);
   *(_DWORD *)a4 = 0;
   v16 = 0LL;
   *a3 = 0;
@@ -37,7 +37,7 @@ __int64 __fastcall PmCheckIdsMbr(
   if ( Signature )
   {
     DWORD2(v15) = Signature;
-    v10 = (struct _DEVICE_EXTENSION **)RtlLookupElementGenericTableAvl((PRTL_AVL_TABLE)(DeviceExtension + 192), &Buffer);
+    v10 = (struct _DEVICE_EXTENSION **)RtlLookupElementGenericTableAvl((PRTL_AVL_TABLE)(v8 + 192), &Buffer);
     if ( v10 )
     {
       IsRedundantPath = PmIsRedundantPath(a1, v10[2], &v17);
@@ -48,7 +48,7 @@ __int64 __fastcall PmCheckIdsMbr(
     {
       DWORD2(v15) = a2->Mbr.Signature;
       inserted = (struct _DEVICE_EXTENSION *)RtlInsertElementGenericTableAvl(
-                                               (PRTL_AVL_TABLE)(DeviceExtension + 192),
+                                               (PRTL_AVL_TABLE)(v8 + 192),
                                                &Buffer,
                                                0x28u,
                                                &NewElement);

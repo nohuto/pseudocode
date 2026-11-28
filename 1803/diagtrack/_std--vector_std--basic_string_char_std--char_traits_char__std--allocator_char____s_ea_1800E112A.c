@@ -1,0 +1,18 @@
+/*
+ * XREFs of _std::vector_std::basic_string_char_std::char_traits_char__std::allocator_char____std::allocator_std::basic_string_char_std::char_traits_char__std::allocator_char_______::emplace_back_std::basic_string_char_std::char_traits_char__std::allocator_char______::_1_::catch$87 @ 0x1800E112A
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_Deallocate@std@@YAXPEAX_K1@Z @ 0x180005D90 (-_Deallocate@std@@YAXPEAX_K1@Z.c)
+ *     _CxxThrowException_0 @ 0x18000C21E (_CxxThrowException_0.c)
+ *     ??_G?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAPEAXI@Z @ 0x1800631A4 (--_G-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@QEAAPEAXI@Z.c)
+ */
+
+void __fastcall __noreturn std::vector_std::basic_string_char_std::char_traits_char__std::allocator_char____std::allocator_std::basic_string_char_std::char_traits_char__std::allocator_char_______::emplace_back_std::basic_string_char_std::char_traits_char__std::allocator_char______::_1_::catch_87(
+        __int64 a1,
+        __int64 a2)
+{
+  std::string::`scalar deleting destructor'(*(_QWORD *)(a2 + 128) + 32LL * *(_QWORD *)(a2 + 112));
+  std::_Deallocate(*(char **)(a2 + 128), *(_QWORD *)(a2 + 136), 0x20uLL);
+  throw;
+}

@@ -1,9 +1,9 @@
 /*
- * XREFs of ??_GPM_DRIVE@@UEAAPEAXI@Z @ 0x1C0010080
+ * XREFs of ??_GPM_DRIVE@@UEAAPEAXI@Z @ 0x1C0010C10
  * Callers:
  *     <none>
  * Callees:
- *     ??1PM_DRIVE@@UEAA@XZ @ 0x1C0027DD4 (--1PM_DRIVE@@UEAA@XZ.c)
+ *     ??1PM_DRIVE@@UEAA@XZ @ 0x1C0029334 (--1PM_DRIVE@@UEAA@XZ.c)
  */
 
 PM_DRIVE *__fastcall PM_DRIVE::`scalar deleting destructor'(PM_DRIVE *P, char a2)

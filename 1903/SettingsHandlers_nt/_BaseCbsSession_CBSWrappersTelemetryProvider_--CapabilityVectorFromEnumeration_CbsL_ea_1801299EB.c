@@ -1,0 +1,14 @@
+/*
+ * XREFs of _BaseCbsSession_CBSWrappersTelemetryProvider_::CapabilityVectorFromEnumeration_CbsLanguageFeature_bool___cdecl(CbsLanguageFeature_const_&)__::_1_::dtor$2 @ 0x1801299EB
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall BaseCbsSession_CBSWrappersTelemetryProvider_::CapabilityVectorFromEnumeration_CbsLanguageFeature_bool___cdecl_CbsLanguageFeature_const_____::_1_::dtor_2(
+        __int64 a1,
+        __int64 a2)
+{
+  CbsLanguageFeature::~CbsLanguageFeature((CbsLanguageFeature *)(a2 + 112));
+}

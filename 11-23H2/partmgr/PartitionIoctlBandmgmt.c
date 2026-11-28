@@ -1,22 +1,22 @@
 /*
- * XREFs of PartitionIoctlBandmgmt @ 0x1C001C20C
+ * XREFs of PartitionIoctlBandmgmt @ 0x1C001D5FC
  * Callers:
- *     ?PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C00027E0 (-PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0002810 (-PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
- *     PartitionOffset @ 0x1C0002784 (PartitionOffset.c)
- *     PartitionPassThrough @ 0x1C00027B4 (PartitionPassThrough.c)
- *     PartitionLength @ 0x1C0002B2C (PartitionLength.c)
+ *     PartitionOffset @ 0x1C00027B4 (PartitionOffset.c)
+ *     PartitionPassThrough @ 0x1C00027E4 (PartitionPassThrough.c)
+ *     PartitionLength @ 0x1C0002B5C (PartitionLength.c)
  */
 
-__int64 __fastcall PartitionIoctlBandmgmt(__int64 a1, IRP *a2)
+__int64 __fastcall PartitionIoctlBandmgmt(__int64 a1, __int64 a2)
 {
   __int64 v2; // rsi
-  struct _IO_STACK_LOCATION *CurrentStackLocation; // rdx
+  __int64 v4; // rdx
   _DWORD *v5; // rdi
-  __int64 *p_AssociatedIrp; // r14
-  _QWORD *p_MdlAddress; // rbx
+  __int64 *v6; // r14
+  _QWORD *v7; // rbx
   unsigned int v8; // r8d
-  struct _IRP *MasterIrp; // r9
+  __int64 v10; // r9
   __int64 v11; // r10
   unsigned __int64 v12; // rax
   unsigned __int64 v13; // r9
@@ -25,46 +25,46 @@ __int64 __fastcall PartitionIoctlBandmgmt(__int64 a1, IRP *a2)
   unsigned int v16; // ebx
 
   v2 = *(_QWORD *)(a1 + 64);
-  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  v4 = *(_QWORD *)(a2 + 184);
   v5 = 0LL;
-  p_AssociatedIrp = 0LL;
-  p_MdlAddress = 0LL;
+  v6 = 0LL;
+  v7 = 0LL;
   v8 = 0;
-  MasterIrp = a2->AssociatedIrp.MasterIrp;
-  switch ( CurrentStackLocation->Parameters.Read.ByteOffset.LowPart )
+  v10 = *(_QWORD *)(a2 + 24);
+  switch ( *(_DWORD *)(v4 + 24) )
   {
-    case 0x2D148Cu:
-      p_AssociatedIrp = (__int64 *)&MasterIrp->AssociatedIrp;
+    case 0x2D148C:
+      v6 = (__int64 *)(v10 + 24);
       goto LABEL_3;
-    case 0x2D149Cu:
-    case 0x2DD494u:
+    case 0x2D149C:
+    case 0x2DD494:
       v8 = 24;
-      v5 = &MasterIrp->Size + 1;
-      p_MdlAddress = &MasterIrp->MdlAddress;
+      v5 = (_DWORD *)(v10 + 4);
+      v7 = (_QWORD *)(v10 + 8);
       break;
-    case 0x2DD498u:
+    case 0x2DD498:
       v8 = 40;
-      v5 = (_DWORD *)&MasterIrp->MdlAddress + 1;
-      p_MdlAddress = &MasterIrp->Flags;
+      v5 = (_DWORD *)(v10 + 12);
+      v7 = (_QWORD *)(v10 + 16);
       break;
-    case 0x2DD4A0u:
-      v5 = &MasterIrp->Size + 1;
-      p_MdlAddress = &MasterIrp->MdlAddress;
+    case 0x2DD4A0:
+      v5 = (_DWORD *)(v10 + 4);
+      v7 = (_QWORD *)(v10 + 8);
       goto LABEL_4;
-    case 0x2DD4A8u:
+    case 0x2DD4A8:
 LABEL_3:
-      p_MdlAddress = &MasterIrp->Flags;
-      v5 = (_DWORD *)&MasterIrp->MdlAddress + 1;
+      v7 = (_QWORD *)(v10 + 16);
+      v5 = (_DWORD *)(v10 + 12);
 LABEL_4:
       v8 = 32;
       break;
   }
-  if ( CurrentStackLocation->Parameters.Create.Options < v8 )
+  if ( *(_DWORD *)(v4 + 16) < v8 )
   {
     v16 = -1073741820;
 LABEL_29:
-    a2->IoStatus.Status = v16;
-    IofCompleteRequest(a2, 0);
+    *(_DWORD *)(a2 + 48) = v16;
+    IofCompleteRequest((PIRP)a2, 0);
     return v16;
   }
   KeWaitForSingleObject((PVOID)(*(_QWORD *)(v2 + 24) + 56LL), Executive, 0, 0, 0LL);
@@ -76,7 +76,7 @@ LABEL_28:
     goto LABEL_29;
   }
   v11 = 0x7FFFFFFFFFFFFFFFLL;
-  if ( *v5 != -1 || *p_MdlAddress == 0x7FFFFFFFFFFFFFFFLL )
+  if ( *v5 != -1 || *v7 == 0x7FFFFFFFFFFFFFFFLL )
     goto LABEL_11;
   v12 = PartitionLength(v2, 1);
   if ( v13 >= v12 )
@@ -85,10 +85,10 @@ LABEL_28:
     goto LABEL_28;
   }
   v14 = PartitionOffset(v2, 1);
-  *p_MdlAddress = v15 + v14;
+  *v7 = v15 + v14;
 LABEL_11:
-  if ( p_AssociatedIrp && *p_AssociatedIrp == v11 )
-    *p_AssociatedIrp = PartitionLength(v2, 1);
+  if ( v6 && *v6 == v11 )
+    *v6 = PartitionLength(v2, 1);
   KeReleaseMutex((PRKMUTEX)(*(_QWORD *)(v2 + 24) + 56LL), 0);
-  return (unsigned int)PartitionPassThrough(a1, (__int64)a2);
+  return (unsigned int)PartitionPassThrough(a1, a2);
 }

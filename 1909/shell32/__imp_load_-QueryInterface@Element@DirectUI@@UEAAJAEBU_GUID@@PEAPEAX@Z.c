@@ -1,0 +1,16 @@
+/*
+ * XREFs of __imp_load_?QueryInterface@Element@DirectUI@@UEAAJAEBU_GUID@@PEAPEAX@Z @ 0x18010D008
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall load__QueryInterface_Element_DirectUI__UEAAJAEBU_GUID__PEAPEAX_Z(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4)
+{
+  return _tailMerge_dui70_dll(a1, a2, a3, a4);
+}

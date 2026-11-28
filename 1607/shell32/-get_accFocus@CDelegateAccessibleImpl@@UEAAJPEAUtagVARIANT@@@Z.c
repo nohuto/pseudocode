@@ -1,0 +1,18 @@
+/*
+ * XREFs of ?get_accFocus@CDelegateAccessibleImpl@@UEAAJPEAUtagVARIANT@@@Z @ 0x1804FD480
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CDelegateAccessibleImpl::get_accFocus(CDelegateAccessibleImpl *this, struct tagVARIANT *a2)
+{
+  __int64 v2; // rcx
+
+  v2 = *((_QWORD *)this + 1);
+  if ( v2 )
+    return (*(__int64 (__fastcall **)(__int64, struct tagVARIANT *))(*(_QWORD *)v2 + 144LL))(v2, a2);
+  else
+    return 2147549183LL;
+}

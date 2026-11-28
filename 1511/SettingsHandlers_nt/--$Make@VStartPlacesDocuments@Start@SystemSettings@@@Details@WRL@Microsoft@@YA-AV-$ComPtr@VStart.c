@@ -1,0 +1,31 @@
+/*
+ * XREFs of ??$Make@VStartPlacesDocuments@Start@SystemSettings@@@Details@WRL@Microsoft@@YA?AV?$ComPtr@VStartPlacesDocuments@Start@SystemSettings@@@12@XZ @ 0x180200DE0
+ * Callers:
+ *     ?CreateInstance@StartPlacesDocuments@Start@SystemSettings@@SAJPEBUSettingDBItem@DataModel@3@PEAPEAUISettingItem@53@@Z @ 0x180201C20 (-CreateInstance@StartPlacesDocuments@Start@SystemSettings@@SAJPEBUSettingDBItem@DataModel@3@PEAP.c)
+ * Callees:
+ *     ?_Add_vtordisp2@?$basic_ios@GU?$char_traits@G@std@@@std@@UEAAXXZ @ 0x18000E4E0 (-_Add_vtordisp2@-$basic_ios@GU-$char_traits@G@std@@@std@@UEAAXXZ.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x180012E68 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     ??0?$StartPlacesBase@VCBoolSetting_False@DataModel@SystemSettings@@@Start@SystemSettings@@QEAA@XZ @ 0x1802018D0 (--0-$StartPlacesBase@VCBoolSetting_False@DataModel@SystemSettings@@@Start@SystemSettings@@QEAA@X.c)
+ */
+
+_QWORD *__fastcall Microsoft::WRL::Details::Make<SystemSettings::Start::StartPlacesDocuments>(_QWORD *a1)
+{
+  _QWORD *v2; // rax
+  _QWORD *v3; // rbx
+
+  *a1 = 0LL;
+  v2 = operator new(0xB8uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v3 = v2;
+  if ( v2 )
+  {
+    SystemSettings::Start::StartPlacesBase<SystemSettings::DataModel::CBoolSetting_False>::StartPlacesBase<SystemSettings::DataModel::CBoolSetting_False>(v2);
+    *v3 = &SystemSettings::Start::StartPlacesDocuments::`vftable'{for `SystemSettings::DataModel::ISettingItem'};
+    v3[1] = &SystemSettings::DataModel::CStickyKeyBooleanSetting::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,Microsoft::WRL::Details::InterfaceList<IWeakReferenceSource,Microsoft::WRL::Details::InterfaceList<SystemSettings::DataModel::ISettingItemTelemetry,Microsoft::WRL::Details::InterfaceList<Microsoft::WRL::FtmBase,Microsoft::WRL::Details::Nil>>>,1,0>'};
+    v3[2] = &SystemSettings::DataModel::CCursorThicknessSetting::`vftable'{for `SystemSettings::DataModel::ISettingItemTelemetry'};
+    v3[3] = &SystemSettings::DataModel::CTimeZoneSetAutoSetting::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,Microsoft::WRL::Details::InterfaceList<Microsoft::WRL::FtmBase,Microsoft::WRL::Details::Nil>,1,1>'};
+    if ( *a1 )
+      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a1 + 16LL))(*a1);
+    *a1 = v3;
+  }
+  return a1;
+}

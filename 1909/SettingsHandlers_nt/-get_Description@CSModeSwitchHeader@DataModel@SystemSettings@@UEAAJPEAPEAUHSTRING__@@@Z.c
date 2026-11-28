@@ -1,0 +1,90 @@
+/*
+ * XREFs of ?get_Description@CSModeSwitchHeader@DataModel@SystemSettings@@UEAAJPEAPEAUHSTRING__@@@Z @ 0x180047B50
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie @ 0x180019660 (__security_check_cookie.c)
+ *     ?GetBrandingEditionId@CActivationStateSingleton@DataModel@SystemSettings@@QEAAJPEAK@Z @ 0x180046068 (-GetBrandingEditionId@CActivationStateSingleton@DataModel@SystemSettings@@QEAAJPEAK@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x1800A1440 (_guard_dispatch_icall_nop.c)
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ @ 0x1800DCBB8 (-_Free@-$NativeString@V-$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ.c)
+ *     ?CheckToBreakOnFailure@?$CBreakOnFailureT@VCEmptyType@@@@SAXJ@Z @ 0x1800EF30C (-CheckToBreakOnFailure@-$CBreakOnFailureT@VCEmptyType@@@@SAXJ@Z.c)
+ *     ?FormatResourceMessageArgAlloc@DataModel@SystemSettings@@YAJPEBGPEAPEAGZZ @ 0x1800F1384 (-FormatResourceMessageArgAlloc@DataModel@SystemSettings@@YAJPEBGPEAPEAGZZ.c)
+ *     ?GetCurrent@CActivationStateSingleton@DataModel@SystemSettings@@SAPEAV123@XZ @ 0x1800F16F0 (-GetCurrent@CActivationStateSingleton@DataModel@SystemSettings@@SAPEAV123@XZ.c)
+ *     ?LogHResultEvent@?$CChkMacroETWLoggerT@VCEmptyType@@@@SAXJ@Z @ 0x1800F35AC (-LogHResultEvent@-$CChkMacroETWLoggerT@VCEmptyType@@@@SAXJ@Z.c)
+ *     ?WindowsCreateString@DataModel@SystemSettings@@YAJPEBGPEAPEAUHSTRING__@@@Z @ 0x1800F4724 (-WindowsCreateString@DataModel@SystemSettings@@YAJPEBGPEAPEAUHSTRING__@@@Z.c)
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CSModeSwitchHeader::get_Description(
+        SystemSettings::DataModel::CSModeSwitchHeader *this,
+        HSTRING *a2)
+{
+  unsigned int v3; // ebx
+  __int64 v4; // rcx
+  __int64 v5; // rax
+  int BrandingEditionId; // eax
+  SystemSettings::DataModel::CActivationStateSingleton *Current; // rax
+  HSTRING *v8; // r8
+  _BYTE v10[4]; // [rsp+30h] [rbp-D0h] BYREF
+  unsigned int v11; // [rsp+34h] [rbp-CCh] BYREF
+  SystemSettings::DataModel *v12; // [rsp+38h] [rbp-C8h] BYREF
+  __int64 v13; // [rsp+40h] [rbp-C0h]
+  __int64 v14; // [rsp+48h] [rbp-B8h]
+  unsigned __int16 *v15[66]; // [rsp+50h] [rbp-B0h] BYREF
+
+  v12 = 0LL;
+  v13 = 0LL;
+  v14 = 0LL;
+  if ( !a2 )
+  {
+    v3 = -2147024809;
+LABEL_3:
+    v4 = v3;
+LABEL_13:
+    CBreakOnFailureT<CEmptyType>::CheckToBreakOnFailure(v4);
+    goto LABEL_14;
+  }
+  v5 = *(_QWORD *)this;
+  LOWORD(v15[0]) = 0;
+  BrandingEditionId = (*(__int64 (__fastcall **)(SystemSettings::DataModel::CSModeSwitchHeader *, _BYTE *))(v5 + 80))(
+                        this,
+                        v10);
+  v3 = BrandingEditionId;
+  if ( BrandingEditionId < 0 )
+    goto LABEL_12;
+  if ( !v10[0] )
+  {
+    v3 = 1;
+    goto LABEL_14;
+  }
+  Current = SystemSettings::DataModel::CActivationStateSingleton::GetCurrent();
+  BrandingEditionId = SystemSettings::DataModel::CActivationStateSingleton::GetBrandingEditionId(Current, &v11);
+  v3 = BrandingEditionId;
+  if ( BrandingEditionId < 0 )
+    goto LABEL_12;
+  if ( !(unsigned int)BrandingLoadStringForEdition(L"Basebrd", 12LL, v11, v15, 260, 2) )
+  {
+    v3 = -2147024883;
+    goto LABEL_3;
+  }
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(&v12);
+  v13 = -1LL;
+  v14 = -1LL;
+  BrandingEditionId = SystemSettings::DataModel::FormatResourceMessageArgAlloc(
+                        (SystemSettings::DataModel *)L"SystemSettings_PCSystem_ProfessionalSModeUnlockHeader",
+                        (const unsigned __int16 *)&v12,
+                        v15);
+  v3 = BrandingEditionId;
+  if ( BrandingEditionId < 0
+    || (BrandingEditionId = SystemSettings::DataModel::WindowsCreateString(v12, (const unsigned __int16 *)a2, v8),
+        v3 = BrandingEditionId,
+        BrandingEditionId < 0) )
+  {
+LABEL_12:
+    v4 = (unsigned int)BrandingEditionId;
+    goto LABEL_13;
+  }
+LABEL_14:
+  CChkMacroETWLoggerT<CEmptyType>::LogHResultEvent(v3);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(&v12);
+  return v3;
+}

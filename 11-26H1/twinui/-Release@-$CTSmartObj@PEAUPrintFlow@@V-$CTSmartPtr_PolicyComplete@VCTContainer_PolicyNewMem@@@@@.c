@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?Release@?$CTSmartObj@PEAUPrintFlow@@V?$CTSmartPtr_PolicyComplete@VCTContainer_PolicyNewMem@@@@@@QEAAXXZ @ 0x1802FA67C
+ * Callers:
+ *     ??$_InitializeContract@UPrintFlow@@@CDevicesFlow@@AEAAJAEAV?$CTSmartPtr@UPrintFlow@@VCTContainer_PolicyNewMem@@@@P6AKPEAX@Z_NPEAPEAX@Z @ 0x1802F8DB0 (--$_InitializeContract@UPrintFlow@@@CDevicesFlow@@AEAAJAEAV-$CTSmartPtr@UPrintFlow@@VCTContainer.c)
+ *     ??1CDevicesFlow@@UEAA@XZ @ 0x1802F9380 (--1CDevicesFlow@@UEAA@XZ.c)
+ *     ?DisconnectUI@CDevicesFlow@@UEAAJW4DEVICESFLOW_FLAGS@@@Z @ 0x1802F9F60 (-DisconnectUI@CDevicesFlow@@UEAAJW4DEVICESFLOW_FLAGS@@@Z.c)
+ * Callees:
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z @ 0x180106438 (--3@YAXPEAXAEBUnothrow_t@std@@@Z.c)
+ *     ??1PrintFlow@@QEAA@XZ @ 0x1802F96D4 (--1PrintFlow@@QEAA@XZ.c)
+ */
+
+void __fastcall CTSmartObj<PrintFlow *,CTSmartPtr_PolicyComplete<CTContainer_PolicyNewMem>>::Release(PrintFlow **a1)
+{
+  PrintFlow *v1; // rbx
+
+  v1 = *a1;
+  *a1 = 0LL;
+  if ( v1 )
+  {
+    PrintFlow::~PrintFlow(v1);
+    operator delete(v1, (const struct std::nothrow_t *)0x30);
+  }
+}

@@ -1,0 +1,81 @@
+/*
+ * XREFs of ?GetStagedPackagePathForFullName@ARI@@YAJPEBGPEAIPEAG@Z @ 0x180051D70
+ * Callers:
+ *     GetStagedPackagePathByFullName @ 0x180051EE0 (GetStagedPackagePathByFullName.c)
+ * Callees:
+ *     RegOpenKeyExInternalW @ 0x18003EFD0 (RegOpenKeyExInternalW.c)
+ *     RegQueryValueExW @ 0x18003F2B0 (RegQueryValueExW.c)
+ *     RegCloseKey @ 0x180040530 (RegCloseKey.c)
+ *     ?RtlStringCchCatW@@YAJPEAG_KPEBG@Z @ 0x180050D80 (-RtlStringCchCatW@@YAJPEAG_KPEBG@Z.c)
+ *     ?MapErrorForInvalidPackageFullName@Registry@ARI@@YAJJPEBG@Z @ 0x180052D08 (-MapErrorForInvalidPackageFullName@Registry@ARI@@YAJJPEBG@Z.c)
+ *     ?GetPackagePathForFullName@ARI@@YAJPEBGPEAIPEAG@Z @ 0x180077360 (-GetPackagePathForFullName@ARI@@YAJPEBGPEAIPEAG@Z.c)
+ *     __security_check_cookie @ 0x180083AD0 (__security_check_cookie.c)
+ */
+
+ULONG __fastcall ARI::GetStagedPackagePathForFullName(ARI *this, HKEY a2, unsigned int *a3, unsigned __int16 *a4)
+{
+  WCHAR *v5; // rax
+  __int64 v8; // rdx
+  WCHAR v9; // cx
+  NTSTATUS v10; // eax
+  unsigned int v11; // eax
+  const unsigned __int16 *v12; // r8
+  unsigned __int16 *v13; // r9
+  LSTATUS v14; // ebx
+  DWORD cbData; // [rsp+30h] [rbp-218h] BYREF
+  DWORD Type; // [rsp+34h] [rbp-214h] BYREF
+  HKEY hKey; // [rsp+38h] [rbp-210h] BYREF
+  WCHAR SourceString[240]; // [rsp+40h] [rbp-208h] BYREF
+
+  v5 = SourceString;
+  v8 = 238LL;
+  while ( v8 != -2147483408 )
+  {
+    v9 = *(WCHAR *)((char *)v5
+                  + (char *)L"Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\CurrentVersion\\AppModel\\P"
+                             "ackageRepository\\Packages\\"
+                  - (char *)SourceString);
+    if ( !v9 )
+      break;
+    *v5++ = v9;
+    if ( !--v8 )
+    {
+      --v5;
+      break;
+    }
+  }
+  *v5 = 0;
+  v10 = RtlStringCchCatW(SourceString, 238LL, (char *)this);
+  if ( v10 < 0 )
+    return RtlNtStatusToDosErrorNoTeb(v10);
+  v11 = RegOpenKeyExInternalW(HKEY_LOCAL_MACHINE, SourceString, 0, 0x20019u, &hKey, 0LL);
+  if ( v11 )
+  {
+    if ( v11 == 2 )
+      return ARI::GetPackagePathForFullName(this, a2, a3, v13);
+    else
+      return ARI::Registry::MapErrorForInvalidPackageFullName((ARI::Registry *)v11, (int)this, v12);
+  }
+  cbData = 2 * *(_DWORD *)a2;
+  v14 = RegQueryValueExW(hKey, L"Path", 0LL, &Type, (LPBYTE)a3, &cbData);
+  RegCloseKey(hKey);
+  switch ( v14 )
+  {
+    case 234:
+      goto LABEL_15;
+    case 0:
+      if ( a3 )
+      {
+        if ( Type != 1 || !cbData || (cbData & 1) != 0 )
+          return 1358;
+        *(_DWORD *)a2 = cbData >> 1;
+        return 0;
+      }
+LABEL_15:
+      *(_DWORD *)a2 = cbData >> 1;
+      return 122;
+    case 2:
+      return 15701;
+  }
+  return v14;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CTpUtils::GetXblSandboxId_::_1_::dtor$1 @ 0x18036931D
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+BOOL __fastcall CTpUtils::GetXblSandboxId_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  return Performance::DelayLoad::CDelayLoadedModule<Performance::DelayLoad::CFakeSRWLock>::~CDelayLoadedModule<Performance::DelayLoad::CFakeSRWLock>((HMODULE *)(a2 + 64));
+}

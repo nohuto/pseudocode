@@ -1,0 +1,36 @@
+/*
+ * XREFs of ??$CreateAndInit@VTabbableItemList@@@DirectUI@@YAJPEAVElement@0@PEAKPEAPEAV10@@Z @ 0x18030138C
+ * Callers:
+ *     ?CreateInstance@?$ClassInfo@VTabbableItemList@@VItemList@DirectUI@@V?$StandardCreator@VTabbableItemList@@@3@@DirectUI@@UEAAJPEAVElement@2@PEAKPEAPEAV32@@Z @ 0x180302DC0 (-CreateInstance@-$ClassInfo@VTabbableItemList@@VItemList@DirectUI@@V-$StandardCreator@VTabbableI.c)
+ * Callees:
+ *     ?HAllocAndZero@DirectUI@@YAPEAX_K@Z @ 0x180109840 (-HAllocAndZero@DirectUI@@YAPEAX_K@Z.c)
+ */
+
+__int64 __fastcall DirectUI::CreateAndInit<TabbableItemList>(
+        struct DirectUI::Element *a1,
+        unsigned int *a2,
+        DirectUI::Selector **a3)
+{
+  DirectUI::ItemList *v6; // rax
+  DirectUI::Selector *v7; // rbx
+  int v8; // edi
+
+  *a3 = 0LL;
+  v6 = (DirectUI::ItemList *)DirectUI::HAllocAndZero((DirectUI *)0xC8);
+  v7 = v6;
+  if ( v6 )
+  {
+    DirectUI::ItemList::ItemList(v6);
+    *(_QWORD *)v7 = &TabbableItemList::`vftable';
+    v8 = DirectUI::Selector::Initialize(v7, a1, a2);
+    if ( v8 < 0 )
+      DirectUI::Element::Destroy(v7, 0);
+    else
+      *a3 = v7;
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return (unsigned int)v8;
+}

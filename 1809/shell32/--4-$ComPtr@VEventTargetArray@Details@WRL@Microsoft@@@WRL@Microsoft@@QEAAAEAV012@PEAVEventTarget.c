@@ -1,0 +1,34 @@
+/*
+ * XREFs of ??4?$ComPtr@VEventTargetArray@Details@WRL@Microsoft@@@WRL@Microsoft@@QEAAAEAV012@PEAVEventTargetArray@Details@12@@Z @ 0x1803A90B8
+ * Callers:
+ *     Microsoft::WRL::InvokeTraits__2_::InvokeDelegates__lambda_1de87c05fd8f9e342f5b9b896ac34622__Windows::UI::Xaml::Data::IPropertyChangedEventHandler_ @ 0x1803A6E64 (Microsoft--WRL--InvokeTraits__2_--InvokeDelegates__lambda_1de87c05fd8f9e342f5b9b896ac34622__Wind.c)
+ *     Microsoft::WRL::InvokeTraits__2_::InvokeDelegates__lambda_a7bf817b9f933d24c72485262bac1b40__Windows::UI::Xaml::Interop::IBindableVectorChangedEventHandler_ @ 0x1803A6FDC (Microsoft--WRL--InvokeTraits__2_--InvokeDelegates__lambda_a7bf817b9f933d24c72485262bac1b40__Wind.c)
+ * Callees:
+ *     ?Release@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UIUnknown@@@Details@WRL@Microsoft@@UEAAKXZ @ 0x1800C0930 (-Release@-$RuntimeClassImpl@U-$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UIUnknown@@@Detai.c)
+ *     ?InternalAddRef@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UIDispatchNotification@@@Details@WRL@Microsoft@@IEAAKXZ @ 0x1801A9524 (-InternalAddRef@-$RuntimeClassImpl@U-$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UIDispatch.c)
+ */
+
+__int64 *__fastcall Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(
+        __int64 *a1,
+        volatile int *a2)
+{
+  volatile int *v3; // r10
+  __int64 v4; // rcx
+
+  v3 = a2;
+  v4 = *a1;
+  if ( (volatile int *)v4 != a2 )
+  {
+    if ( a2 )
+    {
+      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IDispatchNotification>::InternalAddRef(
+        (__int64)a2,
+        a2);
+      v4 = *a1;
+    }
+    *a1 = (__int64)v3;
+    if ( v4 )
+      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v4, a2);
+  }
+  return a1;
+}

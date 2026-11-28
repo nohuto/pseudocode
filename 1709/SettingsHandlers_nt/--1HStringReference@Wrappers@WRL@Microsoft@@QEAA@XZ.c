@@ -1,0 +1,62 @@
+/*
+ * XREFs of ??1HStringReference@Wrappers@WRL@Microsoft@@QEAA@XZ @ 0x180055AE4
+ * Callers:
+ *     _SystemSettings::Personalization::SetSpotlightSessionContextParameters_::_1_::dtor$3 @ 0x1800298DA (_SystemSettings--Personalization--SetSpotlightSessionContextParameters_--_1_--dtor$3.c)
+ *     _SystemSettings::Personalization::SetSpotlightSessionContextParameters_::_1_::dtor$5 @ 0x1800298F2 (_SystemSettings--Personalization--SetSpotlightSessionContextParameters_--_1_--dtor$5.c)
+ *     _SystemSettings::Personalization::SetSpotlightSessionContextParameters_::_1_::dtor$6 @ 0x1800298FE (_SystemSettings--Personalization--SetSpotlightSessionContextParameters_--_1_--dtor$6.c)
+ *     _IsMsaConnected_::_1_::dtor$6 @ 0x18002C368 (_IsMsaConnected_--_1_--dtor$6.c)
+ *     _SystemSettings::RemoteDesktopHandlers::RemoteDesktopHomeUpgradeHandler::Invoke_::_1_::dtor$5 @ 0x18003282D (_SystemSettings--RemoteDesktopHandlers--RemoteDesktopHomeUpgradeHandler--Invoke_--_1_--dtor$5.c)
+ *     _SystemSettings::DataModel::CSettingBase::_NotifySyncService_::_1_::dtor$3 @ 0x1800677A6 (_SystemSettings--DataModel--CSettingBase--_NotifySyncService_--_1_--dtor$3.c)
+ *     _GetResourceStringById_::_1_::dtor$1 @ 0x18006D3F5 (_GetResourceStringById_--_1_--dtor$1.c)
+ *     _GetSystemProfileResourceMap_::_1_::dtor$1 @ 0x18006D7EB (_GetSystemProfileResourceMap_--_1_--dtor$1.c)
+ *     _GetSystemProfileResourceMap_::_1_::dtor$6 @ 0x18006D827 (_GetSystemProfileResourceMap_--_1_--dtor$6.c)
+ *     _GetSystemProfileResourceMap_::_1_::dtor$8 @ 0x18006D83F (_GetSystemProfileResourceMap_--_1_--dtor$8.c)
+ *     _SystemSettings::DataModel::CActivationStateSingleton::LaunchStoreAppAsync_::_1_::dtor$4 @ 0x1800896CC (_SystemSettings--DataModel--CActivationStateSingleton--LaunchStoreAppAsync_--_1_--dtor$4.c)
+ *     _Details::GetAppResult_::_1_::dtor$3 @ 0x18008D252 (_Details--GetAppResult_--_1_--dtor$3.c)
+ *     _Details::GetLaunchUri_::_1_::dtor$1 @ 0x18008D3AC (_Details--GetLaunchUri_--_1_--dtor$1.c)
+ *     _Details::GetLaunchUri_::_1_::dtor$3 @ 0x18008D3DE (_Details--GetLaunchUri_--_1_--dtor$3.c)
+ *     _Details::GetLauncherOptions_::_1_::dtor$2 @ 0x18008D659 (_Details--GetLauncherOptions_--_1_--dtor$2.c)
+ *     _SystemSettings::CDPDataModel::MsaIdentityProvider::RequestAuthTicket_::_1_::dtor$3 @ 0x18009823A (_SystemSettings--CDPDataModel--MsaIdentityProvider--RequestAuthTicket_--_1_--dtor$3.c)
+ *     _SystemSettings::CDPDataModel::MsaIdentityProvider::RequestAuthTicket_::_1_::dtor$4 @ 0x180098246 (_SystemSettings--CDPDataModel--MsaIdentityProvider--RequestAuthTicket_--_1_--dtor$4.c)
+ *     _SystemSettings::CDPDataModel::MsaIdentityProvider::RequestAuthTicket_::_1_::dtor$17 @ 0x1800982CA (_SystemSettings--CDPDataModel--MsaIdentityProvider--RequestAuthTicket_--_1_--dtor$17.c)
+ *     _SystemSettings::CDPDataModel::MsaIdentityProvider::RequestAuthTicket_::_1_::dtor$18 @ 0x1800982D6 (_SystemSettings--CDPDataModel--MsaIdentityProvider--RequestAuthTicket_--_1_--dtor$18.c)
+ *     __lambda_f520e2905c36bb8db0e647eae7eda17b_::operator()_::_1_::dtor$2 @ 0x1800C06B4 (__lambda_f520e2905c36bb8db0e647eae7eda17b_--operator()_--_1_--dtor$2.c)
+ *     _wil::ActivateInstance_Windows::Services::TargetedContent::Internal::ITargetedContentSubscriptionInternal__::_1_::dtor$1 @ 0x18015A122 (_wil--ActivateInstance_Windows--Services--TargetedContent--Internal--ITargetedConte_ea_18015A122.c)
+ *     _SystemSettings::WorkplaceHandlers::CorpDeviceEmailDialog::DoWebAuth_::_1_::dtor$7 @ 0x18017DD51 (_SystemSettings--WorkplaceHandlers--CorpDeviceEmailDialog--DoWebAuth_--_1_--dtor$7.c)
+ *     _SystemSettings::WorkplaceHandlers::CorpDeviceEmailDialog::DoWebAuth_::_1_::dtor$8 @ 0x18017DD5D (_SystemSettings--WorkplaceHandlers--CorpDeviceEmailDialog--DoWebAuth_--_1_--dtor$8.c)
+ *     _SystemSettings::DataModel::CWebAuthHelper::AddUrlToIntranetZone_::_1_::dtor$1 @ 0x180182680 (_SystemSettings--DataModel--CWebAuthHelper--AddUrlToIntranetZone_--_1_--dtor$1.c)
+ *     _SystemSettings::DataModel::CWebAuthHelper::DoWebAuthRequest_::_1_::dtor$2 @ 0x180182877 (_SystemSettings--DataModel--CWebAuthHelper--DoWebAuthRequest_--_1_--dtor$2.c)
+ *     _SystemSettings::DataModel::CWebAuthHelper::DoWebAuthRequest_::_1_::dtor$3 @ 0x180182883 (_SystemSettings--DataModel--CWebAuthHelper--DoWebAuthRequest_--_1_--dtor$3.c)
+ *     _SystemSettings::PenSettings::CDevicesPenLearnAboutInkWorkspaceLink::Invoke_::_1_::dtor$4 @ 0x180190C21 (_SystemSettings--PenSettings--CDevicesPenLearnAboutInkWorkspaceLink--Invoke_--_1_--dtor$4.c)
+ *     _SystemSettings::PenSettings::DeviceSpecificAppLink::Invoke_::_1_::dtor$4 @ 0x18019467F (_SystemSettings--PenSettings--DeviceSpecificAppLink--Invoke_--_1_--dtor$4.c)
+ *     _SystemSettings::ContinuumSetting::ConsentMode::GetPossibleValues_::_1_::dtor$1 @ 0x1801B6CDB (_SystemSettings--ContinuumSetting--ConsentMode--GetPossibleValues_--_1_--dtor$1.c)
+ *     _SystemSettings::ContinuumSetting::DiscoveryMode::GetPossibleValues_::_1_::dtor$1 @ 0x1801B6E5B (_SystemSettings--ContinuumSetting--DiscoveryMode--GetPossibleValues_--_1_--dtor$1.c)
+ *     _SystemSettings::ContinuumSetting::CContinuumSettingSingleton::OnSingletonInit_::_1_::dtor$5 @ 0x1801B7DED (_SystemSettings--ContinuumSetting--CContinuumSettingSingleton--OnSingletonInit_--_1_--dtor$5.c)
+ *     _SystemSettings::ContinuumSetting::CContinuumSettingSingleton::OnSingletonInit_::_1_::dtor$7 @ 0x1801B7E05 (_SystemSettings--ContinuumSetting--CContinuumSettingSingleton--OnSingletonInit_--_1_--dtor$7.c)
+ *     _SystemSettings::DataModel::CDefenderUseWindowsDefender::Invoke_::_1_::dtor$3 @ 0x1801BA958 (_SystemSettings--DataModel--CDefenderUseWindowsDefender--Invoke_--_1_--dtor$3.c)
+ *     _SystemSettings::DataModel::CFindMyPenLinkHandler::Invoke_::_1_::dtor$5 @ 0x1801BC790 (_SystemSettings--DataModel--CFindMyPenLinkHandler--Invoke_--_1_--dtor$5.c)
+ *     _SystemSettings::DataModel::CFindMyPenLinkHandler::Invoke_::_1_::dtor$14 @ 0x1801BC7E4 (_SystemSettings--DataModel--CFindMyPenLinkHandler--Invoke_--_1_--dtor$14.c)
+ *     _SystemSettings::RadialControllerSettings::CDevicesRadialControllerGlobalToolSlot::GetToolIdFromSettingItem_::_1_::dtor$2 @ 0x1801C5041 (_SystemSettings--RadialControllerSettings--CDevicesRadialControllerGlobalToolSlot--_ea_1801C5041.c)
+ *     _wil::GetActivationFactory_Windows::System::Profile::IEducationSettingsStatics__::_1_::dtor$1 @ 0x180238663 (_wil--GetActivationFactory_Windows--System--Profile--IEducationSettingsStatics__--_1_--dtor$1.c)
+ *     _ThemeAppModelWrapper::FindAllThemes_::_1_::dtor$0 @ 0x18023CABD (_ThemeAppModelWrapper--FindAllThemes_--_1_--dtor$0.c)
+ *     _ThemeAppModelWrapper::Initialize_::_1_::dtor$0 @ 0x18023DF60 (_ThemeAppModelWrapper--Initialize_--_1_--dtor$0.c)
+ *     _ThemeAppModelWrapper::Initialize_::_1_::dtor$4 @ 0x18023DF90 (_ThemeAppModelWrapper--Initialize_--_1_--dtor$4.c)
+ *     _ThemeAppModelWrapper::RegistryKeyChangeCallback_::_1_::dtor$1 @ 0x18023EDE1 (_ThemeAppModelWrapper--RegistryKeyChangeCallback_--_1_--dtor$1.c)
+ *     _ThemeAppModelWrapper::RegistryKeyChangeCallback_::_1_::dtor$2 @ 0x18023EDED (_ThemeAppModelWrapper--RegistryKeyChangeCallback_--_1_--dtor$2.c)
+ *     _ThemeAppModelWrapper::RegistryKeyChangeCallback_::_1_::dtor$4 @ 0x18023EE05 (_ThemeAppModelWrapper--RegistryKeyChangeCallback_--_1_--dtor$4.c)
+ *     _ThemeAppModelWrapper::RegistryKeyChangeCallback_::_1_::dtor$5 @ 0x18023EE11 (_ThemeAppModelWrapper--RegistryKeyChangeCallback_--_1_--dtor$5.c)
+ *     _ThemeAppModelWrapper::RegistryKeyChangeCallback_::_1_::dtor$7 @ 0x18023EE29 (_ThemeAppModelWrapper--RegistryKeyChangeCallback_--_1_--dtor$7.c)
+ *     _ThemeAppModelWrapper::RegistryKeyChangeCallback_::_1_::dtor$8 @ 0x18023EE35 (_ThemeAppModelWrapper--RegistryKeyChangeCallback_--_1_--dtor$8.c)
+ *     _ThemeAppModelWrapper::RegistryKeyChangeCallback_::_1_::dtor$10 @ 0x18023EE4D (_ThemeAppModelWrapper--RegistryKeyChangeCallback_--_1_--dtor$10.c)
+ *     _ThemeAppModelWrapper::RegistryKeyChangeCallback_::_1_::dtor$11 @ 0x18023EE59 (_ThemeAppModelWrapper--RegistryKeyChangeCallback_--_1_--dtor$11.c)
+ *     _ThemeAppModelWrapper::RegistryKeyChangeCallback_::_1_::dtor$13 @ 0x18023EE71 (_ThemeAppModelWrapper--RegistryKeyChangeCallback_--_1_--dtor$13.c)
+ *     _ThemeAppModelWrapper::RegistryKeyChangeCallback_::_1_::dtor$14 @ 0x18023EE7D (_ThemeAppModelWrapper--RegistryKeyChangeCallback_--_1_--dtor$14.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Microsoft::WRL::Wrappers::HStringReference::~HStringReference(
+        Microsoft::WRL::Wrappers::HStringReference *this)
+{
+  *((_QWORD *)this + 3) = 0LL;
+}

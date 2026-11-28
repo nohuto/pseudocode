@@ -1,0 +1,372 @@
+/*
+ * XREFs of ?TryToResolveSidToUserAccount@ITriggerInst@Diagnostics@Microsoft@@AEAA_NK@Z @ 0x180041C38
+ * Callers:
+ *     ?ResolveUserIdentifiers@ITriggerInst@Diagnostics@Microsoft@@QEAAX_NV?$optional@UProcessKey@@@std@@@Z @ 0x1802243E0 (-ResolveUserIdentifiers@ITriggerInst@Diagnostics@Microsoft@@QEAAX_NV-$optional@UProcessKey@@@std.c)
+ * Callees:
+ *     ??$Write@U?$_tlgWrapperByVal@$03@@U?$_tlgWrapSz@_W@@U2@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$03@@AEBU?$_tlgWrapSz@_W@@4@Z @ 0x1800019A8 (--$Write@U-$_tlgWrapperByVal@$03@@U-$_tlgWrapSz@_W@@U2@@-$_tlgWriteTemplate@$$A6AJPEBU_tlgProvid.c)
+ *     ??$Write@U?$_tlgWrapSz@_W@@U1@U?$_tlgWrapperByVal@$03@@U?$_tlgWrapperByVal@$00@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapSz@_W@@3AEBU?$_tlgWrapperByVal@$03@@AEBU?$_tlgWrapperByVal@$00@@@Z @ 0x1800025E4 (--$Write@U-$_tlgWrapSz@_W@@U1@U-$_tlgWrapperByVal@$03@@U-$_tlgWrapperByVal@$00@@@-$_tlgWriteTemp.c)
+ *     ??$Write@U?$_tlgWrapperByVal@$03@@U?$_tlgWrapSz@_W@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$03@@AEBU?$_tlgWrapSz@_W@@@Z @ 0x180002894 (--$Write@U-$_tlgWrapperByVal@$03@@U-$_tlgWrapSz@_W@@@-$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_.c)
+ *     ??$Write@U?$_tlgWrapSz@_W@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapSz@_W@@@Z @ 0x180002C98 (--$Write@U-$_tlgWrapSz@_W@@@-$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_.c)
+ *     ?IsSidALoggedInUser@UserManager@Diagnostics@Microsoft@@QEAA_NV?$basic_string_view@_WU?$char_traits@_W@std@@@std@@@Z @ 0x180041B30 (-IsSidALoggedInUser@UserManager@Diagnostics@Microsoft@@QEAA_NV-$basic_string_view@_WU-$char_trai.c)
+ *     ?GetUserSidForSession@UserManager@Diagnostics@Microsoft@@QEAA?AV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@K@Z @ 0x180042244 (-GetUserSidForSession@UserManager@Diagnostics@Microsoft@@QEAA-AV-$basic_string@_WU-$char_traits@.c)
+ *     ?unlock@_Mutex_base@std@@QEAAXXZ @ 0x180042AB0 (-unlock@_Mutex_base@std@@QEAAXXZ.c)
+ *     ?_Tidy_deallocate@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@AEAAXXZ @ 0x18005A240 (-_Tidy_deallocate@-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@AEAAXXZ.c)
+ *     ??4?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEAAAEAV01@$$QEAV01@@Z @ 0x18005E720 (--4-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@QEAAAEAV01@$$QEAV01@@Z.c)
+ *     ??0?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEAA@QEB_W_K@Z @ 0x1800B0610 (--0-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@QEAA@QEB_W_K@Z.c)
+ *     __security_check_cookie @ 0x18015D200 (__security_check_cookie.c)
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z @ 0x18015DA50 (--3@YAXPEAXAEBUnothrow_t@std@@@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=3
+char __fastcall Microsoft::Diagnostics::ITriggerInst::TryToResolveSidToUserAccount(
+        Microsoft::Diagnostics::ITriggerInst *this,
+        unsigned int a2)
+{
+  Microsoft::Diagnostics::ITriggerInst *v3; // rsi
+  __int64 v4; // r15
+  void **v5; // rbx
+  unsigned int v6; // r11d
+  _DWORD *v7; // rcx
+  __int64 v8; // rax
+  unsigned int i; // r8d
+  __int64 v10; // rax
+  __int64 v11; // rdx
+  char *v12; // r10
+  unsigned __int16 v13; // di
+  unsigned int v14; // r10d
+  _DWORD *v15; // rcx
+  __int64 v16; // rax
+  int v17; // r14d
+  unsigned int j; // r8d
+  __int64 v19; // rax
+  __int64 v20; // rdx
+  char *v21; // r11
+  unsigned __int16 v22; // di
+  __int64 v23; // r14
+  int v24; // eax
+  __int64 v25; // rcx
+  _QWORD *k; // rax
+  __int64 v27; // rdx
+  char *v28; // r8
+  Microsoft::Diagnostics::ITriggerInst *v29; // r9
+  signed __int64 v30; // r8
+  int v31; // eax
+  __int64 v32; // r8
+  __int64 v33; // r9
+  __int64 v35; // rcx
+  __int64 v36; // r8
+  __int64 v37; // r9
+  unsigned __int64 v38; // rax
+  const struct std::nothrow_t *v39; // rdx
+  void *v40; // rcx
+  void **v41; // rax
+  const wchar_t *v42; // rax
+  __int64 v43; // rdi
+  __int64 v44; // rcx
+  const WCHAR *v45; // rcx
+  __int64 v46; // rcx
+  BOOL v47; // edi
+  __int64 v48; // r8
+  __int64 v49; // r9
+  char IsSidALoggedInUser; // bl
+  LPCWSTR *v51; // rax
+  LPCWSTR *v52; // rax
+  _QWORD *v53; // rax
+  char v54[4]; // [rsp+40h] [rbp-59h] BYREF
+  _DWORD v55[3]; // [rsp+44h] [rbp-55h] BYREF
+  __int64 v56[2]; // [rsp+50h] [rbp-49h] BYREF
+  PSID Sid; // [rsp+60h] [rbp-39h] BYREF
+  const wchar_t *v58; // [rsp+68h] [rbp-31h] BYREF
+  LPCWSTR StringSid[3]; // [rsp+70h] [rbp-29h] BYREF
+  unsigned __int64 v60; // [rsp+88h] [rbp-11h]
+  void *v61[2]; // [rsp+90h] [rbp-9h] BYREF
+  __int128 v62; // [rsp+A0h] [rbp+7h]
+
+  v3 = this;
+  v4 = (__int64)*(&xmmword_180382A30 + 1);
+  v5 = (void **)((char *)this + 8);
+  v6 = 0;
+  if ( *((_DWORD *)this + 4) )
+  {
+    v7 = *v5;
+    if ( *((_BYTE *)*v5 + 7) >= 0xFEu )
+    {
+      v8 = (2 * (v7[1] & 0xFFFFFFu) + 15) >> 2;
+      if ( (_DWORD)v8 != v7[2] )
+      {
+        for ( i = v7[v8]; ; i = v7[i] )
+        {
+          if ( HIBYTE(v7[i + 1]) != 0xFD )
+          {
+            v10 = v7[i + 1] & 0xFFFFFFLL;
+            v11 = (__int64)&v7[i + 3];
+            if ( v10 == 4 )
+            {
+              v12 = (char *)L"data" - v11;
+              while ( 1 )
+              {
+                v13 = *(_WORD *)&v12[v11];
+                if ( *(_WORD *)v11 < v13 || *(_WORD *)v11 > v13 )
+                  break;
+                if ( v10 == 1 )
+                {
+                  v6 = i;
+                  goto LABEL_15;
+                }
+                --v10;
+                v11 += 2LL;
+              }
+            }
+          }
+          if ( i == v7[2] )
+            break;
+        }
+      }
+    }
+  }
+LABEL_15:
+  v14 = 0;
+  if ( *((_DWORD *)v5 + 2) )
+  {
+    v15 = *v5;
+    if ( *((_BYTE *)*v5 + 4 * v6 + 7) >= 0xFEu )
+    {
+      v16 = v6 + ((2 * (v15[v6 + 1] & 0xFFFFFFu) + 15) >> 2);
+      v17 = v15[v6 + 2];
+      if ( (_DWORD)v16 != v17 )
+      {
+        for ( j = v15[v16]; ; j = v15[j] )
+        {
+          if ( HIBYTE(v15[j + 1]) != 0xFD )
+          {
+            v19 = v15[j + 1] & 0xFFFFFF;
+            v20 = (__int64)&v15[j + 3];
+            if ( v19 == 13 )
+            {
+              v21 = (char *)L"PartA_UserSid" - v20;
+              while ( 1 )
+              {
+                v22 = *(_WORD *)&v21[v20];
+                if ( *(_WORD *)v20 < v22 || *(_WORD *)v20 > v22 )
+                  break;
+                if ( v19 == 1 )
+                {
+                  v14 = j;
+                  goto LABEL_29;
+                }
+                --v19;
+                v20 += 2LL;
+              }
+            }
+          }
+          if ( j == v17 )
+            break;
+        }
+      }
+    }
+  }
+LABEL_29:
+  v23 = 257LL;
+  if ( v14 )
+    goto LABEL_81;
+LABEL_30:
+  v5 = (void **)((char *)v3 + 288);
+  v23 = *((_QWORD *)v3 + 38);
+  v3 = (Microsoft::Diagnostics::ITriggerInst *)v5;
+  if ( (unsigned __int64)v5[3] >= 8 )
+    v3 = (Microsoft::Diagnostics::ITriggerInst *)*v5;
+  v24 = _Mtx_lock((_Mtx_t)(v4 + 8));
+  if ( v24 )
+  {
+    std::_Throw_C_error(v24);
+    goto LABEL_80;
+  }
+  v25 = *(_QWORD *)(v4 + 256);
+LABEL_34:
+  if ( v25 != *(_QWORD *)(v4 + 264) )
+  {
+    for ( k = *(_QWORD **)(v25 + 8); ; k += 10 )
+    {
+      if ( k == *(_QWORD **)(v25 + 16) )
+      {
+        v25 += 32LL;
+        goto LABEL_34;
+      }
+      v27 = k[3];
+      v28 = (char *)(k + 1);
+      if ( k[4] >= 8uLL )
+        v28 = *(char **)v28;
+      if ( v27 == v23 )
+      {
+        v29 = v3;
+        if ( !v27 )
+        {
+LABEL_48:
+          v31 = _Mtx_unlock((_Mtx_t)(v4 + 8));
+          if ( !v31 )
+          {
+            if ( *(_DWORD *)&CallbackContext > 5u
+              && (qword_18037A250 & 0x101) != 0
+              && (qword_18037A258 & 0x101) == qword_18037A258 )
+            {
+              if ( (unsigned __int64)v5[3] >= 8 )
+                v5 = (void **)*v5;
+              v56[0] = (__int64)v5;
+              _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<wchar_t>>(
+                (int)&CallbackContext,
+                (int)&dword_18032E8EB,
+                v32,
+                v33,
+                (const wchar_t **)v56);
+            }
+            return 1;
+          }
+LABEL_80:
+          std::_Throw_C_error(v31);
+LABEL_81:
+          v43 = v14;
+          v44 = (__int64)*v5 + 4 * v14;
+          if ( *(_BYTE *)(v44 + 7) == 0xF5 )
+          {
+            std::wstring::wstring(
+              StringSid,
+              (void *)(v44 + 4 * ((2 * (unsigned __int64)(*(_DWORD *)(v44 + 4) & 0xFFFFFF) + 15) >> 2)));
+            *((_BYTE *)*v5 + 4 * v43 + 7) = -3;
+            Sid = 0LL;
+            v45 = (const WCHAR *)StringSid;
+            if ( v60 >= 8 )
+              v45 = StringSid[0];
+            v47 = ConvertStringSidToSidW(v45, &Sid);
+            IsSidALoggedInUser = 0;
+            if ( v47 )
+            {
+              v51 = StringSid;
+              if ( v60 >= 8 )
+                v51 = (LPCWSTR *)StringSid[0];
+              v56[0] = (__int64)v51;
+              v56[1] = (__int64)StringSid[2];
+              IsSidALoggedInUser = Microsoft::Diagnostics::UserManager::IsSidALoggedInUser(v4, (__m128i *)v56);
+            }
+            if ( *(_DWORD *)&CallbackContext > 5u
+              && (v23 & qword_18037A250) != 0
+              && (v23 & qword_18037A258) == qword_18037A258 )
+            {
+              v54[0] = IsSidALoggedInUser;
+              v55[0] = v47;
+              v52 = StringSid;
+              if ( v60 >= 8 )
+                v52 = (LPCWSTR *)StringSid[0];
+              v58 = (const wchar_t *)v52;
+              v53 = (_QWORD *)((char *)v3 + 288);
+              if ( *((_QWORD *)v3 + 39) >= 8uLL )
+                v53 = (_QWORD *)*v53;
+              v56[0] = (__int64)v53;
+              _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<wchar_t>,_tlgWrapSz<wchar_t>,_tlgWrapperByVal<4>,_tlgWrapperByVal<1>>(
+                v46,
+                (int)&unk_18032E88C,
+                v48,
+                v49,
+                (const wchar_t **)v56,
+                &v58,
+                (__int64)v55,
+                (__int64)v54);
+            }
+            if ( v47 )
+            {
+              std::wstring::operator=((char *)v3 + 288, StringSid);
+              if ( Sid )
+                LocalFree(Sid);
+              std::wstring::_Tidy_deallocate(StringSid);
+              return IsSidALoggedInUser;
+            }
+            if ( Sid )
+              LocalFree(Sid);
+            std::wstring::_Tidy_deallocate(StringSid);
+          }
+          goto LABEL_30;
+        }
+        v30 = v28 - (char *)v3;
+        while ( *(_WORD *)((char *)v29 + v30) >= *(_WORD *)v29 && *(_WORD *)((char *)v29 + v30) <= *(_WORD *)v29 )
+        {
+          if ( v27 == 1 )
+            goto LABEL_48;
+          --v27;
+          v29 = (Microsoft::Diagnostics::ITriggerInst *)((char *)v29 + 2);
+        }
+      }
+    }
+  }
+  std::_Mutex_base::unlock((std::_Mutex_base *)(v4 + 8));
+  Microsoft::Diagnostics::UserManager::GetUserSidForSession(v4, v61, a2);
+  if ( (_QWORD)v62 )
+  {
+    if ( *(_DWORD *)&CallbackContext > 5u
+      && (qword_18037A250 & 0x101) != 0
+      && (qword_18037A258 & 0x101) == qword_18037A258 )
+    {
+      v41 = v61;
+      if ( *((_QWORD *)&v62 + 1) >= 8uLL )
+        v41 = (void **)v61[0];
+      v56[0] = (__int64)v41;
+      v42 = (const wchar_t *)v5;
+      if ( (unsigned __int64)v5[3] >= 8 )
+        v42 = (const wchar_t *)*v5;
+      v58 = v42;
+      v55[0] = a2;
+      _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapSz<wchar_t>,_tlgWrapSz<wchar_t>>(
+        v35,
+        (int)&unk_18032E988,
+        v36,
+        v37,
+        (__int64)v55,
+        &v58,
+        (const wchar_t **)v56);
+    }
+    if ( v5 == v61 )
+    {
+      v38 = *((_QWORD *)&v62 + 1);
+    }
+    else
+    {
+      std::wstring::_Tidy_deallocate(v5);
+      *(_OWORD *)v5 = *(_OWORD *)v61;
+      *((_OWORD *)v5 + 1) = v62;
+      *(_QWORD *)&v62 = 0LL;
+      v38 = 7LL;
+      *((_QWORD *)&v62 + 1) = 7LL;
+      LOWORD(v61[0]) = 0;
+    }
+    if ( v38 < 8 )
+      return 1;
+    v39 = (const struct std::nothrow_t *)(2 * v38 + 2);
+    v40 = v61[0];
+    if ( (unsigned __int64)v39 < 0x1000
+      || (v39 = (const struct std::nothrow_t *)(2 * v38 + 41),
+          v40 = (void *)*((_QWORD *)v61[0] - 1),
+          (unsigned __int64)((char *)v61[0] - (char *)v40 - 8) <= 0x1F) )
+    {
+      operator delete(v40, v39);
+      return 1;
+    }
+    _o__invalid_parameter_noinfo_noreturn(v40, v39);
+    __debugbreak();
+  }
+  if ( *(_DWORD *)&CallbackContext > 5u
+    && (qword_18037A250 & 0x101) != 0
+    && (qword_18037A258 & 0x101) == qword_18037A258 )
+  {
+    if ( (unsigned __int64)v5[3] >= 8 )
+      v5 = (void **)*v5;
+    v56[0] = (__int64)v5;
+    v55[0] = a2;
+    _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapSz<wchar_t>>(
+      v35,
+      (int)&unk_18032E92E,
+      v36,
+      v37,
+      (__int64)v55,
+      (const wchar_t **)v56);
+  }
+  std::wstring::_Tidy_deallocate(v61);
+  return 0;
+}

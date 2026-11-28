@@ -1,0 +1,16 @@
+/*
+ * XREFs of FreeGPOListInternalW @ 0x1800ABB40
+ * Callers:
+ *     <none>
+ * Callees:
+ *     BaseSetLastNTError @ 0x18003D540 (BaseSetLastNTError.c)
+ *     IsRsopLoggingEnabledInternalWorkerPresent @ 0x18008764C (IsRsopLoggingEnabledInternalWorkerPresent.c)
+ */
+
+__int64 __fastcall FreeGPOListInternalW(__int64 a1)
+{
+  if ( IsRsopLoggingEnabledInternalWorkerPresent() )
+    return FreeGPOListInternalWWorker(a1);
+  BaseSetLastNTError(-1073741822);
+  return 0LL;
+}

@@ -1,0 +1,30 @@
+/*
+ * XREFs of ??1AutoPlayTile@@UEAA@XZ @ 0x1802E1070
+ * Callers:
+ *     ??_GAutoPlayTile@@UEAAPEAXI@Z @ 0x1802E11E0 (--_GAutoPlayTile@@UEAAPEAXI@Z.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180007B14 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     ?Release@CAutoPlayHandlerChooser@@QEAAKXZ @ 0x1802E2FCC (-Release@CAutoPlayHandlerChooser@@QEAAKXZ.c)
+ */
+
+void __fastcall AutoPlayTile::~AutoPlayTile(AutoPlayTile *this)
+{
+  DirectUI::Proxy *v2; // rdi
+  __int64 v3; // rcx
+  CAutoPlayHandlerChooser *v4; // rcx
+
+  *(_QWORD *)this = &AutoPlayTile::`vftable'{for `DirectUI::TouchButton'};
+  v2 = (AutoPlayTile *)((char *)this + 360);
+  v3 = *((_QWORD *)this + 49);
+  *(_QWORD *)v2 = &AutoPlayTile::`vftable'{for `DirectUI::Proxy'};
+  if ( v3 )
+    DevCloseObjectQuery();
+  v4 = (CAutoPlayHandlerChooser *)*((_QWORD *)this + 50);
+  if ( v4 )
+    CAutoPlayHandlerChooser::Release(v4);
+  CoTaskMemFree(*((LPVOID *)this + 52));
+  CoTaskMemFree(*((LPVOID *)this + 51));
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 47);
+  DirectUI::Proxy::~Proxy(v2);
+  DirectUI::TouchButton::~TouchButton(this);
+}

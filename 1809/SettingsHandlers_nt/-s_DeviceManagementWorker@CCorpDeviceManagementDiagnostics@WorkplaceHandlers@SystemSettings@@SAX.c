@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?s_DeviceManagementWorker@CCorpDeviceManagementDiagnostics@WorkplaceHandlers@SystemSettings@@SAXPEAU_TP_CALLBACK_INSTANCE@@PEAXPEAU_TP_WORK@@@Z @ 0x1801B3930
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie @ 0x1800191A0 (__security_check_cookie.c)
+ *     memset_0 @ 0x18001D257 (memset_0.c)
+ */
+
+void __fastcall SystemSettings::WorkplaceHandlers::CCorpDeviceManagementDiagnostics::s_DeviceManagementWorker(
+        PTP_CALLBACK_INSTANCE a1,
+        PVOID a2,
+        PTP_WORK a3)
+{
+  WCHAR Dst[264]; // [rsp+20h] [rbp-228h] BYREF
+
+  memset_0(Dst, 0, 0x208uLL);
+  if ( ExpandEnvironmentStringsW(L"%PUBLIC%\\Documents\\MDMDiagnostics\\MDMDiagReport.xml", Dst, 0x104u) )
+    CreateMdmEnterpriseDiagnosticReport((const unsigned __int16 *)Dst);
+}

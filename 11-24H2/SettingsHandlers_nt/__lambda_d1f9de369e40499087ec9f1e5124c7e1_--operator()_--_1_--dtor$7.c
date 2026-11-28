@@ -1,0 +1,12 @@
+/*
+ * XREFs of __lambda_d1f9de369e40499087ec9f1e5124c7e1_::operator()_::_1_::dtor$7 @ 0x1802B0A7A
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall _lambda_d1f9de369e40499087ec9f1e5124c7e1_::operator()_::_1_::dtor_7(__int64 a1, __int64 a2)
+{
+  std::wstring::_Tidy_deallocate((void **)(a2 + 624));
+}

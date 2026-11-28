@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?Update@CTasksFolder@@UEAAJPEAUIBindCtx@@PEFBU_ITEMID_CHILD@@PEAPEAU3@@Z @ 0x1803561E0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GetObjectFromBindCtx@@YAJPEAUIBindCtx@@PEBGAEBU_GUID@@PEAPEAX@Z @ 0x18003ABE0 (-GetObjectFromBindCtx@@YAJPEAUIBindCtx@@PEBGAEBU_GUID@@PEAPEAX@Z.c)
+ *     ?SHILCloneFirst@@YAJPEFBU_ITEMIDLIST_RELATIVE@@PEAPEAU_ITEMID_CHILD@@@Z @ 0x1800927F8 (-SHILCloneFirst@@YAJPEFBU_ITEMIDLIST_RELATIVE@@PEAPEAU_ITEMID_CHILD@@@Z.c)
+ *     __security_check_cookie @ 0x180105910 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180118FC0 (_guard_dispatch_icall_nop.c)
+ *     ??$_BindCtx_SetValue@H@@YAJPEAUIBindCtx@@PEBGH@Z @ 0x1803547B4 (--$_BindCtx_SetValue@H@@YAJPEAUIBindCtx@@PEBGH@Z.c)
+ */
+
+__int64 __fastcall CTasksFolder::Update(
+        CTasksFolder *this,
+        struct IBindCtx *a2,
+        const ITEMIDLIST *a3,
+        struct _ITEMID_CHILD **a4)
+{
+  HRESULT v7; // ebx
+  IPropertyBag *propBag; // [rsp+20h] [rbp-38h] BYREF
+  PWSTR value; // [rsp+28h] [rbp-30h] BYREF
+
+  value = 0LL;
+  if ( (int)GetObjectFromBindCtx(
+              a2,
+              L"SHBindCtxPropertyBag",
+              &GUID_55272a00_42cb_11ce_8135_00aa004bb851,
+              (void **)&propBag) >= 0 )
+  {
+    v7 = PSPropertyBag_ReadStrAlloc(propBag, L"ExplicitProgid", &value);
+    ((void (__fastcall *)(IPropertyBag *))propBag->lpVtbl->Release)(propBag);
+    if ( v7 >= 0 )
+    {
+      _BindCtx_SetValue<int>(a2);
+      CoTaskMemFree(value);
+    }
+  }
+  return SHILCloneFirst(a3, a4);
+}

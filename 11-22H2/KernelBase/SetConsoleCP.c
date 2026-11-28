@@ -1,0 +1,27 @@
+/*
+ * XREFs of SetConsoleCP @ 0x180173FF0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     sub_180043108 @ 0x180043108 (sub_180043108.c)
+ */
+
+BOOL __stdcall SetConsoleCP(UINT wCodePageID)
+{
+  BOOL v1; // ebx
+  NTSTATUS v2; // eax
+  ULONG v3; // eax
+  _BYTE v5[8]; // [rsp+20h] [rbp-78h] BYREF
+  UINT v6; // [rsp+28h] [rbp-70h]
+  char v7; // [rsp+2Ch] [rbp-6Ch]
+
+  v1 = 0;
+  v6 = wCodePageID;
+  v7 = 0;
+  v2 = sub_180043108(0LL, (__int64)v5, 33554436LL, 8);
+  if ( v2 >= 0 )
+    return 1;
+  v3 = RtlNtStatusToDosError(v2);
+  RtlSetLastWin32Error(v3);
+  return v1;
+}

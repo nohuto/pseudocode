@@ -1,0 +1,36 @@
+/*
+ * XREFs of DeleteFiber @ 0x180083010
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __stdcall DeleteFiber(LPVOID lpFiber)
+{
+  struct _TEB *v2; // rcx
+  __int64 v3; // rdi
+
+  v2 = NtCurrentTeb();
+  if ( (v2->SameTebFlags & 4) != 0 && v2->NtTib.FiberData == lpFiber )
+  {
+    RtlExitUserThread(1);
+    __debugbreak();
+  }
+  else
+  {
+    RtlFreeUserStack(*((PVOID *)lpFiber + 4));
+    if ( !*((_QWORD *)lpFiber + 165) )
+      goto LABEL_3;
+  }
+  RtlFreeUserFiberShadowStack();
+LABEL_3:
+  v3 = *((_QWORD *)lpFiber + 162);
+  if ( v3 )
+  {
+    RtlProcessFlsData(v3, 1LL);
+    RtlProcessFlsData(v3, 2LL);
+  }
+  RtlFreeActivationContextStack(*((PACTIVATION_CONTEXT_STACK *)lpFiber + 161));
+  RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, lpFiber);
+}

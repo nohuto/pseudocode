@@ -1,0 +1,54 @@
+/*
+ * XREFs of _GenerateCompletionList @ 0x1805B5EC0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?SHCoInitialize@@YAJXZ @ 0x180076D5C (-SHCoInitialize@@YAJXZ.c)
+ *     ??2@YAPEAX_K@Z @ 0x180082A00 (--2@YAPEAX_K@Z.c)
+ *     McGenEventWrite_EtwEventWriteTransfer @ 0x1800AEF34 (McGenEventWrite_EtwEventWriteTransfer.c)
+ *     __security_check_cookie @ 0x1800EEEA0 (__security_check_cookie.c)
+ *     ??3@YAXPEAX_K@Z @ 0x1800EF184 (--3@YAXPEAX_K@Z.c)
+ *     ??_GCACBackgroundJobInitData@@QEAAPEAXI@Z @ 0x1805B527C (--_GCACBackgroundJobInitData@@QEAAPEAXI@Z.c)
+ *     ?GenerateCompletionList@CACBackgroundJob@@QEAAKPEAVCACBackgroundJobInitData@@@Z @ 0x1805B54A0 (-GenerateCompletionList@CACBackgroundJob@@QEAAKPEAVCACBackgroundJobInitData@@@Z.c)
+ */
+
+__int64 __fastcall GenerateCompletionList(struct CACBackgroundJobInitData *a1, __int64 a2, __int64 a3)
+{
+  __int64 v4; // rcx
+  HRESULT v5; // edi
+  __int64 v6; // r8
+  CACBackgroundJob *v7; // rax
+  CACBackgroundJob *v8; // rsi
+  _BYTE v10[16]; // [rsp+30h] [rbp-28h] BYREF
+
+  if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
+    McGenEventWrite_EtwEventWriteTransfer(
+      (__int64)a1,
+      &ShellTask_ACThread_GenerationCompletionListThread_Start,
+      a3,
+      1u,
+      (PEVENT_DATA_DESCRIPTOR)v10);
+  v5 = SHCoInitialize();
+  if ( v5 >= 0 )
+  {
+    v7 = (CACBackgroundJob *)operator new(0x28uLL);
+    v8 = v7;
+    if ( v7 )
+    {
+      CACBackgroundJob::GenerateCompletionList(v7, a1);
+      operator delete(v8);
+    }
+    if ( !v5 )
+      CoUninitialize();
+  }
+  if ( a1 )
+    CACBackgroundJobInitData::`scalar deleting destructor'(a1);
+  if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
+    McGenEventWrite_EtwEventWriteTransfer(
+      v4,
+      &ShellTask_ACThread_GenerationCompletionListThread_Stop,
+      v6,
+      1u,
+      (PEVENT_DATA_DESCRIPTOR)v10);
+  return 0LL;
+}

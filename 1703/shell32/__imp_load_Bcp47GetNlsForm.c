@@ -1,0 +1,12 @@
+/*
+ * XREFs of __imp_load_Bcp47GetNlsForm @ 0x18011004B
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 load_Bcp47GetNlsForm()
+{
+  return _tailMerge_Bcp47Langs_dll();
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?Release@CDiscImageMountVerb@@WHI@EAAKXZ @ 0x1801B6190
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+unsigned int __fastcall CDiscImageMountVerb::Release(__int64 a1)
+{
+  return CPlayExecute::Release((CPlayExecute *)(a1 - 120));
+}

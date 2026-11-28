@@ -1,0 +1,62 @@
+/*
+ * XREFs of ?AddIconTask@@YAJPEAUIShellTaskScheduler@@PEAUIShellFolder@@PEBU_ITEMIDLIST_ABSOLUTE@@PEFBU_ITEMIDLIST_RELATIVE@@P6AXPEAXII@Z4IPEAH@Z @ 0x18058753C
+ * Callers:
+ *     ?_GetBitmap@CMenuSFToolbar@@MEAAHHPEAVIBDATA@@H@Z @ 0x18057BBE0 (-_GetBitmap@CMenuSFToolbar@@MEAAHHPEAVIBDATA@@H@Z.c)
+ * Callees:
+ *     ??2@YAPEAX_K@Z @ 0x18006D5D0 (--2@YAPEAX_K@Z.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x18060E010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+__int64 __fastcall AddIconTask(
+        struct IShellTaskScheduler *a1,
+        struct IShellFolder *a2,
+        const ITEMIDLIST *a3,
+        const ITEMIDLIST *a4,
+        void (*a5)(void *, unsigned int, unsigned int),
+        void *a6,
+        unsigned int a7)
+{
+  LPITEMIDLIST v9; // rax
+  ITEMIDLIST *v10; // rdi
+  unsigned int v11; // esi
+  _DWORD *v12; // rax
+  _DWORD *v13; // rbx
+
+  if ( !a1 )
+    return 2147942487LL;
+  if ( a2 )
+    v9 = ILCombine(a3, a4);
+  else
+    v9 = ILClone(a4);
+  v10 = v9;
+  v11 = -2147024882;
+  v12 = operator new(0x68uLL);
+  v13 = v12;
+  if ( v12 )
+  {
+    v12[11] = 0;
+    v12[12] = 0;
+    *((_QWORD *)v12 + 7) = 0LL;
+    v12[16] = 0;
+    v12[10] = 1;
+    *(_QWORD *)v12 = &CIconTask::`vftable'{for `IRunnableTask'};
+    *((_QWORD *)v12 + 1) = &CSearchHistorySuggestionsTask::`vftable'{for `IServiceProvider'};
+    *((_QWORD *)v12 + 2) = &CRebuildSessionTask::`vftable'{for `IQueryContinue'};
+    *((_QWORD *)v12 + 3) = &CRebuildSessionTask::`vftable'{for `IObjectWithCancelEvent'};
+    *((_QWORD *)v12 + 4) = &CFrameTask::`vftable'{for `ITestRunnableTask'};
+    *((_QWORD *)v12 + 10) = CMenuSFToolbar::s_IconCallback;
+    *((_QWORD *)v12 + 11) = a6;
+    v12[24] = a7;
+    *((_QWORD *)v12 + 9) = v10;
+    v11 = ((__int64 (__fastcall *)(struct IShellTaskScheduler *, _DWORD *, void *, __int64, int))a1->lpVtbl->AddTask)(
+            a1,
+            v12,
+            &unk_1806B8F20,
+            -1LL,
+            0x10000000);
+    v10 = 0LL;
+    (*(void (__fastcall **)(_DWORD *))(*(_QWORD *)v13 + 16LL))(v13);
+  }
+  ILFree(v10);
+  return v11;
+}

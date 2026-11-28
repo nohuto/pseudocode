@@ -1,0 +1,116 @@
+/*
+ * XREFs of WfpPoolAllocNonPaged @ 0x1C0042A18
+ * Callers:
+ *     WfpAleAcquireTokenInformationFromToken @ 0x1C000FEDC (WfpAleAcquireTokenInformationFromToken.c)
+ *     WfpCreateProcessNotifyRoutine @ 0x1C00420D0 (WfpCreateProcessNotifyRoutine.c)
+ *     WfpAppTriggerCopySid @ 0x1C004297C (WfpAppTriggerCopySid.c)
+ *     WfpAleAuthorizeListen @ 0x1C0042DFC (WfpAleAuthorizeListen.c)
+ *     FindPermittedPorts @ 0x1C0052408 (FindPermittedPorts.c)
+ *     WfpAlepAuthorizeSend @ 0x1C0054124 (WfpAlepAuthorizeSend.c)
+ *     WfpAlepSetSecurity @ 0x1C007EAB4 (WfpAlepSetSecurity.c)
+ *     WfpAleRequestEndpointDeleteNotification @ 0x1C0081240 (WfpAleRequestEndpointDeleteNotification.c)
+ *     WfpAleAuthorizeRAW @ 0x1C008ABC4 (WfpAleAuthorizeRAW.c)
+ *     WfpAleAuthorizePromiscuousMode @ 0x1C008C234 (WfpAleAuthorizePromiscuousMode.c)
+ *     WfpAlepCopyCredentialData @ 0x1C009BB4C (WfpAlepCopyCredentialData.c)
+ *     WfpAleExtractExplicitCredentials @ 0x1C009CD5C (WfpAleExtractExplicitCredentials.c)
+ *     AlepCreateRedirectCallbackContext @ 0x1C011FD9C (AlepCreateRedirectCallbackContext.c)
+ *     HandOffIpsecStateToAleEntry @ 0x1C01201B8 (HandOffIpsecStateToAleEntry.c)
+ *     InetStartInspectionModule @ 0x1C0120338 (InetStartInspectionModule.c)
+ *     ReadExemptPortRangeList @ 0x1C0122F64 (ReadExemptPortRangeList.c)
+ *     TlShimInjectRedirectedPacket @ 0x1C012319C (TlShimInjectRedirectedPacket.c)
+ *     WfpAddRemovePerProcessorContexts @ 0x1C01242B0 (WfpAddRemovePerProcessorContexts.c)
+ *     WfpHandOffTupleStateToTemporaryAleEntry @ 0x1C0124E40 (WfpHandOffTupleStateToTemporaryAleEntry.c)
+ *     WfpTagAppIdToNblForRio @ 0x1C01250D4 (WfpTagAppIdToNblForRio.c)
+ *     TlShimCacheMatchedFilterList @ 0x1C01263E4 (TlShimCacheMatchedFilterList.c)
+ *     TlShimDiscoverPhysicalNexthopInterface @ 0x1C0126978 (TlShimDiscoverPhysicalNexthopInterface.c)
+ *     WfpCreateAndInsertOrderEntry @ 0x1C01292A0 (WfpCreateAndInsertOrderEntry.c)
+ *     WfpPacketQueueInit @ 0x1C0129A18 (WfpPacketQueueInit.c)
+ *     WfpQueueFwdPacket @ 0x1C0129C48 (WfpQueueFwdPacket.c)
+ *     WfpQueueRcvPacket @ 0x1C0129EE0 (WfpQueueRcvPacket.c)
+ *     NlShimCacheMatchedFwLayerFilterList @ 0x1C012C22C (NlShimCacheMatchedFwLayerFilterList.c)
+ *     WfpNlShimDiscoverPhysicalNexthopInterface @ 0x1C012D020 (WfpNlShimDiscoverPhysicalNexthopInterface.c)
+ *     AleDuplicateDeactivateNotifyContext @ 0x1C012F2D0 (AleDuplicateDeactivateNotifyContext.c)
+ *     AleRedirectRecordsDeserializeFromBuffer @ 0x1C0130680 (AleRedirectRecordsDeserializeFromBuffer.c)
+ *     AleRequestTcpConnectionAbort @ 0x1C0130C98 (AleRequestTcpConnectionAbort.c)
+ *     AlepAllocateCloneBindRedirectLayerData @ 0x1C0130EB0 (AlepAllocateCloneBindRedirectLayerData.c)
+ *     AlepAllocateCloneConnectRedirectLayerData @ 0x1C0130FF0 (AlepAllocateCloneConnectRedirectLayerData.c)
+ *     AlepCreateRedirectRecord @ 0x1C0131210 (AlepCreateRedirectRecord.c)
+ *     AlepDuplicateBindRedirectLayerData @ 0x1C0131500 (AlepDuplicateBindRedirectLayerData.c)
+ *     AlepDuplicateBindRequestInspectContext @ 0x1C01315E0 (AlepDuplicateBindRequestInspectContext.c)
+ *     AlepDuplicateConnectRedirectLayerData @ 0x1C01316E0 (AlepDuplicateConnectRedirectLayerData.c)
+ *     AlepDuplicateConnectRequestInspectContext @ 0x1C01317E0 (AlepDuplicateConnectRequestInspectContext.c)
+ *     AlepInitializeProxyMapping @ 0x1C01319A0 (AlepInitializeProxyMapping.c)
+ *     WfpAleMarshalFqbnValue @ 0x1C0132144 (WfpAleMarshalFqbnValue.c)
+ *     WfpAlepFindEndpointsForEDPPolicyChange @ 0x1C0133588 (WfpAlepFindEndpointsForEDPPolicyChange.c)
+ *     WfpAlepSecureSocketAddComplete @ 0x1C0134880 (WfpAlepSecureSocketAddComplete.c)
+ *     WfpAleInitializeEndpointHandleTable @ 0x1C0135520 (WfpAleInitializeEndpointHandleTable.c)
+ *     WfpAleInitializeRemoteEndpointPartition @ 0x1C0135C1C (WfpAleInitializeRemoteEndpointPartition.c)
+ *     WfpCopyTriggerProcessEntryList @ 0x1C0138F18 (WfpCopyTriggerProcessEntryList.c)
+ *     WfpCopyTriggerTimeEntryList @ 0x1C0138FE8 (WfpCopyTriggerTimeEntryList.c)
+ *     WfpCreateNrptEventSD @ 0x1C01390C8 (WfpCreateNrptEventSD.c)
+ *     WfpIncrementTriggerCountAndQ @ 0x1C01399A0 (WfpIncrementTriggerCountAndQ.c)
+ *     WfpLookupSecurityDescriptorAndUpdateCount @ 0x1C0139CA8 (WfpLookupSecurityDescriptorAndUpdateCount.c)
+ *     WfpSetVpnTriggerFilePaths @ 0x1C013A4C0 (WfpSetVpnTriggerFilePaths.c)
+ *     WfpSetVpnTriggerSecurityDescriptor @ 0x1C013A868 (WfpSetVpnTriggerSecurityDescriptor.c)
+ *     WfpSetVpnTriggerSids @ 0x1C013ACAC (WfpSetVpnTriggerSids.c)
+ *     WfpVpnCalloutClassifyV4 @ 0x1C013B6A0 (WfpVpnCalloutClassifyV4.c)
+ *     WfpVpnCalloutClassifyV6 @ 0x1C013B7D0 (WfpVpnCalloutClassifyV6.c)
+ *     WfpVpnInitNrptTriggers @ 0x1C013BF58 (WfpVpnInitNrptTriggers.c)
+ *     WfpVpnNrptTriggerHandlerThread @ 0x1C013C520 (WfpVpnNrptTriggerHandlerThread.c)
+ *     WfpVpnQueueDisconnectWorkItem @ 0x1C013C6CC (WfpVpnQueueDisconnectWorkItem.c)
+ *     WfpVpnSetStateDisconnected @ 0x1C013C8C4 (WfpVpnSetStateDisconnected.c)
+ *     WfpAleSetOrClearPeerTokenInformation @ 0x1C013D090 (WfpAleSetOrClearPeerTokenInformation.c)
+ *     WfpAlepCopyPeerTokenInformation @ 0x1C013D368 (WfpAlepCopyPeerTokenInformation.c)
+ *     WfpAleCopyPeerTokenInfoToTupleIPsecState @ 0x1C013D558 (WfpAleCopyPeerTokenInfoToTupleIPsecState.c)
+ *     WfpAleInsertTupleStateEntry @ 0x1C013D988 (WfpAleInsertTupleStateEntry.c)
+ *     WfpAleAuditEvent @ 0x1C013FEC8 (WfpAleAuditEvent.c)
+ *     WfpBufferCopy @ 0x1C014BF40 (WfpBufferCopy.c)
+ *     WfpHistogramCreate @ 0x1C014BFC0 (WfpHistogramCreate.c)
+ *     IPsecFwAddFlowContext @ 0x1C017E3E0 (IPsecFwAddFlowContext.c)
+ *     IPsecInitializePerProcPacketQueuesList @ 0x1C017EBF4 (IPsecInitializePerProcPacketQueuesList.c)
+ *     IPSecInitializePacketBatchQueue @ 0x1C01813B8 (IPSecInitializePacketBatchQueue.c)
+ *     IPsecCopyTrafficSelectorsToInternal @ 0x1C0181B60 (IPsecCopyTrafficSelectorsToInternal.c)
+ *     IPsecStartOffload @ 0x1C0181E58 (IPsecStartOffload.c)
+ *     WfpGetMD5HashBytes @ 0x1C01886D8 (WfpGetMD5HashBytes.c)
+ *     WfpIpAddressCheckAndAdd @ 0x1C01C00F0 (WfpIpAddressCheckAndAdd.c)
+ *     WfpAleAcquireFqbnFromToken @ 0x1C0229650 (WfpAleAcquireFqbnFromToken.c)
+ *     IPSecUpdateFlowHandleStateOnSa @ 0x1C0239D90 (IPSecUpdateFlowHandleStateOnSa.c)
+ *     IPsecCreatePktPendCtxt @ 0x1C0239F9C (IPsecCreatePktPendCtxt.c)
+ *     IPsecHandleAuthFailureInbound @ 0x1C023A144 (IPsecHandleAuthFailureInbound.c)
+ *     IPsecQueueAsyncPendComplete @ 0x1C023AA44 (IPsecQueueAsyncPendComplete.c)
+ *     IPSecInitializeSequenceNumberUsage @ 0x1C023D0C4 (IPSecInitializeSequenceNumberUsage.c)
+ *     IPsecCopyRemoteTokensFromPublicArray @ 0x1C023E88C (IPsecCopyRemoteTokensFromPublicArray.c)
+ *     IPsecInsertNewSeqRange @ 0x1C023EAC8 (IPsecInsertNewSeqRange.c)
+ *     IPsecAllocateAndFillRebalanceContext @ 0x1C0243D54 (IPsecAllocateAndFillRebalanceContext.c)
+ *     IPSecCreateHashTable @ 0x1C02461E0 (IPSecCreateHashTable.c)
+ *     IPSecInsertInS2STunnelInterfaceTable @ 0x1C0247E5C (IPSecInsertInS2STunnelInterfaceTable.c)
+ *     IPSecCopyKeyModuleBlob @ 0x1C024B940 (IPSecCopyKeyModuleBlob.c)
+ *     IPSecAllocateOffloadSaAdd @ 0x1C024D0DC (IPSecAllocateOffloadSaAdd.c)
+ *     IPSecAllocateOffloadSaDelete @ 0x1C024D174 (IPSecAllocateOffloadSaDelete.c)
+ *     IPSecAllocateOffloadSaParams @ 0x1C024D228 (IPSecAllocateOffloadSaParams.c)
+ *     IPsecInsertInSaList @ 0x1C024E9FC (IPsecInsertInSaList.c)
+ *     MIDL_user_allocate @ 0x1C0250A00 (MIDL_user_allocate.c)
+ * Callees:
+ *     WfpReportSysErrorAsNtStatus @ 0x1C0080AD0 (WfpReportSysErrorAsNtStatus.c)
+ *     WfpReportError @ 0x1C0080B34 (WfpReportError.c)
+ */
+
+__int64 __fastcall WfpPoolAllocNonPaged(SIZE_T NumberOfBytes, ULONG Tag, _QWORD *a3)
+{
+  __int64 v4; // rdi
+  PVOID PoolWithTag; // rax
+  __int64 v6; // rcx
+  __int64 v8; // rax
+
+  v4 = 0LL;
+  PoolWithTag = ExAllocatePoolWithTag((POOL_TYPE)512, NumberOfBytes, Tag);
+  *a3 = PoolWithTag;
+  if ( !PoolWithTag )
+  {
+    v8 = WfpReportSysErrorAsNtStatus(v6, "ExAllocatePoolWithTag", 3221225495LL);
+    v4 = v8;
+    if ( v8 )
+      WfpReportError(v8, "WfpPoolAllocNonPaged");
+  }
+  return v4;
+}

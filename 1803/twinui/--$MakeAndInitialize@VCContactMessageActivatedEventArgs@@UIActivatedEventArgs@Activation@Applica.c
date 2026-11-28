@@ -1,0 +1,41 @@
+/*
+ * XREFs of ??$MakeAndInitialize@VCContactMessageActivatedEventArgs@@UIActivatedEventArgs@Activation@ApplicationModel@Windows@@PEBGPEBGPEAUIContact2@Contacts@45@@Details@WRL@Microsoft@@YAJPEAPEAUIActivatedEventArgs@Activation@ApplicationModel@Windows@@$$QEAPEBG1$$QEAPEAUIContact2@Contacts@56@@Z @ 0x180166E94
+ * Callers:
+ *     ?ExecuteAction@MessageActionControlItem@Internal@Contacts@ApplicationModel@Windows@@UEAAJ_K0W4ActivationSource@2345@PEAUHSTRING__@@@Z @ 0x180169A50 (-ExecuteAction@MessageActionControlItem@Internal@Contacts@ApplicationModel@Windows@@UEAAJ_K0W4Ac.c)
+ * Callees:
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x180057D0C (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x180065F90 (_guard_dispatch_icall_nop.c)
+ *     ??0CContactMessageActivatedEventArgs@@QEAA@XZ @ 0x1801681E4 (--0CContactMessageActivatedEventArgs@@QEAA@XZ.c)
+ *     ?RuntimeClassInitialize@CContactMessageActivatedEventArgs@@QEAAJPEBG0PEAUIContact2@Contacts@ApplicationModel@Windows@@@Z @ 0x1803EC2DC (-RuntimeClassInitialize@CContactMessageActivatedEventArgs@@QEAAJPEBG0PEAUIContact2@Contacts@Appl.c)
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CContactMessageActivatedEventArgs,Windows::ApplicationModel::Activation::IActivatedEventArgs,unsigned short const *,unsigned short const *,Windows::ApplicationModel::Contacts::IContact2 *>(
+        _QWORD *a1,
+        const unsigned __int16 **a2,
+        const unsigned __int16 **a3,
+        struct Windows::ApplicationModel::Contacts::IContact2 **a4)
+{
+  CContactMessageActivatedEventArgs *v8; // rax
+  int v9; // ebx
+  CContactMessageActivatedEventArgs *v10; // rdi
+
+  *a1 = 0LL;
+  v8 = (CContactMessageActivatedEventArgs *)operator new(0xC8uLL, (const struct std::nothrow_t *)&std::nothrow);
+  if ( v8 )
+  {
+    v10 = CContactMessageActivatedEventArgs::CContactMessageActivatedEventArgs(v8);
+    v9 = CContactMessageActivatedEventArgs::RuntimeClassInitialize(v10, *a2, *a3, *a4);
+    if ( v9 >= 0 )
+      v9 = (**((__int64 (__fastcall ***)(__int64, GUID *, _QWORD *))v10 + 2))(
+             (__int64)v10 + 16,
+             &GUID_cf651713_cd08_4fd8_b697_a281b6544e2e,
+             a1);
+    if ( v10 )
+      (*(void (__fastcall **)(__int64))(*((_QWORD *)v10 + 2) + 16LL))((__int64)v10 + 16);
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return (unsigned int)v9;
+}

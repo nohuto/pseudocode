@@ -1,0 +1,347 @@
+/*
+ * XREFs of ?ParseFromBinary@ITriggerInst@Diagnostics@Microsoft@@UEAAXAEBVJsonBuilder@@VJsonConstIterator@@@Z @ 0x18009B190
+ * Callers:
+ *     ?ParseFromBinary@ETWTriggerInst@Diagnostics@Microsoft@@UEAAXAEBVJsonBuilder@@VJsonConstIterator@@@Z @ 0x180080560 (-ParseFromBinary@ETWTriggerInst@Diagnostics@Microsoft@@UEAAXAEBVJsonBuilder@@VJsonConstIterator@.c)
+ *     ?ParseFromBinary@AsimovSyntheticEvent@Diagnostics@Microsoft@@UEAAXAEBVJsonBuilder@@VJsonConstIterator@@@Z @ 0x180152BF0 (-ParseFromBinary@AsimovSyntheticEvent@Diagnostics@Microsoft@@UEAAXAEBVJsonBuilder@@VJsonConstIte.c)
+ *     ?ParseFromBinary@TimeTriggerInst@Diagnostics@Microsoft@@UEAAXAEBVJsonBuilder@@VJsonConstIterator@@@Z @ 0x1802FA520 (-ParseFromBinary@TimeTriggerInst@Diagnostics@Microsoft@@UEAAXAEBVJsonBuilder@@VJsonConstIterator.c)
+ * Callees:
+ *     ?_Decref@_Ref_count_base@std@@QEAAXXZ @ 0x18006F350 (-_Decref@_Ref_count_base@std@@QEAAXXZ.c)
+ *     ??$find@$$V@JsonBuilder@@QEAA?AVJsonIterator@@AEBVJsonConstIterator@@AEBV?$basic_string_view@_WU?$char_traits@_W@utl@@@utl@@@Z @ 0x180080118 (--$find@$$V@JsonBuilder@@QEAA-AVJsonIterator@@AEBVJsonConstIterator@@AEBV-$basic_string_view@_WU.c)
+ *     ?NextIndex@JsonBuilder@@AEBAII@Z @ 0x1800992F0 (-NextIndex@JsonBuilder@@AEBAII@Z.c)
+ *     ??$find@$$V@JsonBuilder@@QEBA?AVJsonConstIterator@@AEBV1@AEBV?$basic_string_view@_WU?$char_traits@_W@utl@@@utl@@@Z @ 0x180099330 (--$find@$$V@JsonBuilder@@QEBA-AVJsonConstIterator@@AEBV1@AEBV-$basic_string_view@_WU-$char_trait.c)
+ *     ??$DeserializeSimpleConvertTo@_K@ScenarioObjectCache@Diagnostics@Microsoft@@SA_NAEBVJsonBuilder@@VJsonConstIterator@@V?$basic_string_view@_WU?$char_traits@_W@std@@@std@@VDeserializeType@EnumDetails@12@AEA_K@Z @ 0x18009B868 (--$DeserializeSimpleConvertTo@_K@ScenarioObjectCache@Diagnostics@Microsoft@@SA_NAEBVJsonBuilder@.c)
+ *     ?DeserializeString@ScenarioObjectCache@Diagnostics@Microsoft@@SA_NAEBVJsonBuilder@@VJsonConstIterator@@V?$basic_string_view@_WU?$char_traits@_W@std@@@std@@VDeserializeType@EnumDetails@23@AEAV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@7@@Z @ 0x18009BA5C (-DeserializeString@ScenarioObjectCache@Diagnostics@Microsoft@@SA_NAEBVJsonBuilder@@VJsonConstIte.c)
+ *     ??$DeserializeSimpleVector@U_GUID@@@ScenarioObjectCache@Diagnostics@Microsoft@@SAXAEBVJsonBuilder@@VJsonConstIterator@@V?$basic_string_view@_WU?$char_traits@_W@std@@@std@@VDeserializeType@EnumDetails@12@AEAV?$vector@U_GUID@@V?$allocator@U_GUID@@@std@@@6@@Z @ 0x18009BC30 (--$DeserializeSimpleVector@U_GUID@@@ScenarioObjectCache@Diagnostics@Microsoft@@SAXAEBVJsonBuilde.c)
+ *     ??$Find@$$V@JsonBuilder@@AEBAIIAEBV?$basic_string_view@_WU?$char_traits@_W@utl@@@utl@@@Z @ 0x18009DBC0 (--$Find@$$V@JsonBuilder@@AEBAIIAEBV-$basic_string_view@_WU-$char_traits@_W@utl@@@utl@@@Z.c)
+ *     ??$DeserializeSimpleConvertTo@G@ScenarioObjectCache@Diagnostics@Microsoft@@SA_NAEBVJsonBuilder@@VJsonConstIterator@@V?$basic_string_view@_WU?$char_traits@_W@std@@@std@@VDeserializeType@EnumDetails@12@AEAG@Z @ 0x1800FC190 (--$DeserializeSimpleConvertTo@G@ScenarioObjectCache@Diagnostics@Microsoft@@SA_NAEBVJsonBuilder@@.c)
+ *     ?cbegin@JsonBuilder@@QEBA?AVJsonConstIterator@@AEBV2@@Z @ 0x1800FCAF8 (-cbegin@JsonBuilder@@QEBA-AVJsonConstIterator@@AEBV2@@Z.c)
+ *     ?cend@JsonBuilder@@QEBA?AVJsonConstIterator@@AEBV2@@Z @ 0x1800FD398 (-cend@JsonBuilder@@QEBA-AVJsonConstIterator@@AEBV2@@Z.c)
+ *     ??$DeserializeSimpleConvertTo@N@ScenarioObjectCache@Diagnostics@Microsoft@@SA_NAEBVJsonBuilder@@VJsonConstIterator@@V?$basic_string_view@_WU?$char_traits@_W@std@@@std@@VDeserializeType@EnumDetails@12@AEAN@Z @ 0x1800FD6EC (--$DeserializeSimpleConvertTo@N@ScenarioObjectCache@Diagnostics@Microsoft@@SA_NAEBVJsonBuilder@@.c)
+ *     ??4?$shared_ptr@UAggregateEventMetadata@Diagnostics@Microsoft@@@std@@QEAAAEAV01@$$QEAV01@@Z @ 0x18011D168 (--4-$shared_ptr@UAggregateEventMetadata@Diagnostics@Microsoft@@@std@@QEAAAEAV01@$$QEAV01@@Z.c)
+ *     ??$DeserializeSimpleConvertTo@U_GUID@@@ScenarioObjectCache@Diagnostics@Microsoft@@SA_NAEBVJsonBuilder@@VJsonConstIterator@@V?$basic_string_view@_WU?$char_traits@_W@std@@@std@@VDeserializeType@EnumDetails@12@AEAU_GUID@@@Z @ 0x180153240 (--$DeserializeSimpleConvertTo@U_GUID@@@ScenarioObjectCache@Diagnostics@Microsoft@@SA_NAEBVJsonBu.c)
+ *     ?ParseAggregateEventMetadataFromBinary@ITriggerInst@Diagnostics@Microsoft@@SA?AV?$shared_ptr@UAggregateEventMetadata@Diagnostics@Microsoft@@@std@@AEBVJsonBuilder@@VJsonConstIterator@@@Z @ 0x180158274 (-ParseAggregateEventMetadataFromBinary@ITriggerInst@Diagnostics@Microsoft@@SA-AV-$shared_ptr@UAg.c)
+ *     ?ParseFromBinary@IAsimovEvent@Diagnostics@Microsoft@@UEAAXAEBVJsonBuilder@@VJsonConstIterator@@@Z @ 0x1801AFAC0 (-ParseFromBinary@IAsimovEvent@Diagnostics@Microsoft@@UEAAXAEBVJsonBuilder@@VJsonConstIterator@@@.c)
+ *     ?Throw_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1801C4940 (-Throw_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ??$DeserializeEnum@VDifferentialPrivacyAlgorithm@Diagnostics@Microsoft@@@ScenarioObjectCache@Diagnostics@Microsoft@@SA_NAEBVJsonBuilder@@VJsonConstIterator@@V?$basic_string_view@_WU?$char_traits@_W@std@@@std@@VDeserializeType@EnumDetails@12@AEAVDifferentialPrivacyAlgorithm@12@@Z @ 0x1802E5DD8 (--$DeserializeEnum@VDifferentialPrivacyAlgorithm@Diagnostics@Microsoft@@@ScenarioObjectCache@Dia.c)
+ *     ??$DeserializeEnum@VDifferentialPrivacyHistogramType@Diagnostics@Microsoft@@@ScenarioObjectCache@Diagnostics@Microsoft@@SA_NAEBVJsonBuilder@@VJsonConstIterator@@V?$basic_string_view@_WU?$char_traits@_W@std@@@std@@VDeserializeType@EnumDetails@12@AEAVDifferentialPrivacyHistogramType@12@@Z @ 0x1802E5E3C (--$DeserializeEnum@VDifferentialPrivacyHistogramType@Diagnostics@Microsoft@@@ScenarioObjectCache.c)
+ *     ??$DeserializeSimpleConvertTo@V?$basic_string_view@_WU?$char_traits@_W@utl@@@utl@@@ScenarioObjectCache@Diagnostics@Microsoft@@SA_NAEBVJsonBuilder@@VJsonConstIterator@@V?$basic_string_view@_WU?$char_traits@_W@std@@@std@@VDeserializeType@EnumDetails@12@AEAV?$basic_string_view@_WU?$char_traits@_W@utl@@@utl@@@Z @ 0x1802E5EA0 (--$DeserializeSimpleConvertTo@V-$basic_string_view@_WU-$char_traits@_W@utl@@@utl@@@ScenarioObjec.c)
+ *     ??$emplace_back@UDifferentialPrivacyField@Diagnostics@Microsoft@@@?$vector@UDifferentialPrivacyField@Diagnostics@Microsoft@@V?$allocator@UDifferentialPrivacyField@Diagnostics@Microsoft@@@std@@@std@@QEAAAEAUDifferentialPrivacyField@Diagnostics@Microsoft@@$$QEAU234@@Z @ 0x1802E62CC (--$emplace_back@UDifferentialPrivacyField@Diagnostics@Microsoft@@@-$vector@UDifferentialPrivacyF.c)
+ */
+
+__int64 __fastcall Microsoft::Diagnostics::ITriggerInst::ParseFromBinary(__int64 a1, __int64 *a2, __int128 *a3)
+{
+  int v6; // r9d
+  int v7; // r9d
+  int v8; // r9d
+  unsigned int v9; // esi
+  __int64 *v10; // r14
+  __int128 v11; // xmm6
+  int v12; // r9d
+  int v13; // r9d
+  int v14; // r9d
+  int v15; // r9d
+  int v16; // r9d
+  int v17; // r9d
+  unsigned int v18; // eax
+  __int64 v19; // rax
+  int v20; // r9d
+  JsonBuilder *v22; // r15
+  unsigned int i; // r14d
+  int v24; // r9d
+  __int128 v25; // xmm7
+  int v26; // r9d
+  int v27; // r9d
+  int v28; // r9d
+  int v29; // r9d
+  int v30; // r9d
+  int v31; // [rsp+28h] [rbp-E0h]
+  int v32; // [rsp+28h] [rbp-E0h]
+  int v33; // [rsp+28h] [rbp-E0h]
+  int v34; // [rsp+28h] [rbp-E0h]
+  __int128 v35; // [rsp+38h] [rbp-D0h] BYREF
+  __int128 v36; // [rsp+48h] [rbp-C0h] BYREF
+  __int128 v37; // [rsp+58h] [rbp-B0h] BYREF
+  int v38[4]; // [rsp+68h] [rbp-A0h] BYREF
+  JsonBuilder *v39[2]; // [rsp+78h] [rbp-90h] BYREF
+  std::_Ref_count_base *v40[2]; // [rsp+88h] [rbp-80h] BYREF
+  __int128 v41; // [rsp+98h] [rbp-70h] BYREF
+  __int64 v42; // [rsp+A8h] [rbp-60h] BYREF
+  __int128 v43; // [rsp+B8h] [rbp-50h] BYREF
+  __int64 *v44; // [rsp+C8h] [rbp-40h] BYREF
+  unsigned int v45; // [rsp+D0h] [rbp-38h]
+  char v46; // [rsp+D8h] [rbp-30h] BYREF
+  int v47; // [rsp+D9h] [rbp-2Fh]
+  __int16 v48; // [rsp+DDh] [rbp-2Bh]
+  char v49; // [rsp+DFh] [rbp-29h]
+  __int128 v50; // [rsp+E0h] [rbp-28h]
+  __int64 v51; // [rsp+F0h] [rbp-18h]
+  __int64 v52; // [rsp+F8h] [rbp-10h]
+  char v53; // [rsp+100h] [rbp-8h]
+  int v54; // [rsp+101h] [rbp-7h]
+  __int16 v55; // [rsp+105h] [rbp-3h]
+  char v56; // [rsp+107h] [rbp-1h]
+  __int64 v57; // [rsp+108h] [rbp+0h]
+  _BYTE v58[8]; // [rsp+110h] [rbp+8h] BYREF
+  int v59; // [rsp+118h] [rbp+10h]
+  wil::details::in1diag3 *retaddr; // [rsp+180h] [rbp+78h]
+  __int64 v61; // [rsp+198h] [rbp+90h] BYREF
+  char v62; // [rsp+1A0h] [rbp+98h] BYREF
+
+  v35 = *a3;
+  Microsoft::Diagnostics::IAsimovEvent::ParseFromBinary(a1, a2, &v35);
+  LOBYTE(v6) = 0;
+  LOWORD(v61) = 0;
+  v35 = *(_OWORD *)&off_180390A98;
+  v36 = *a3;
+  Microsoft::Diagnostics::ScenarioObjectCache::DeserializeSimpleConvertTo<unsigned short>(
+    (_DWORD)a2,
+    (unsigned int)&v36,
+    (unsigned int)&v35,
+    v6,
+    (__int64)&v61);
+  if ( (_WORD)v61 != 1 )
+    wil::details::in1diag3::Throw_Hr(
+      retaddr,
+      (void *)0x886,
+      (unsigned int)"onecore\\base\\telemetry\\utc\\service\\triggers\\triggerinst.cpp",
+      (const char *)0x80070666LL,
+      v31);
+  LOBYTE(v7) = 0;
+  v35 = *(_OWORD *)&off_180390A88;
+  v36 = *a3;
+  Microsoft::Diagnostics::ScenarioObjectCache::DeserializeSimpleConvertTo<unsigned __int64>(
+    (_DWORD)a2,
+    (unsigned int)&v36,
+    (unsigned int)&v35,
+    v7,
+    a1 + 264);
+  *(_QWORD *)v38 = L"trgi";
+  *(_QWORD *)&v38[2] = 4LL;
+  JsonBuilder::find<>(a2, (__int64)v39, (__int64)a3, (__int64)v38);
+  v9 = (unsigned int)v39[1];
+  if ( !LODWORD(v39[1]) )
+    wil::details::in1diag3::Throw_Hr(
+      retaddr,
+      (void *)0x88D,
+      (unsigned int)"onecore\\base\\telemetry\\utc\\service\\triggers\\triggerinst.cpp",
+      (const char *)0x80070490LL,
+      v32);
+  v10 = (__int64 *)v39[0];
+  if ( *(_BYTE *)(*(_QWORD *)v39[0] + 4LL * LODWORD(v39[1]) + 7) != 0xFF )
+    wil::details::in1diag3::Throw_Hr(
+      retaddr,
+      (void *)0x88E,
+      (unsigned int)"onecore\\base\\telemetry\\utc\\service\\triggers\\triggerinst.cpp",
+      (const char *)0x8007000DLL,
+      v32);
+  LOBYTE(v8) = 1;
+  v11 = *(_OWORD *)v39;
+  v36 = *(_OWORD *)v39;
+  v35 = *(_OWORD *)&off_180390AD8;
+  Microsoft::Diagnostics::ScenarioObjectCache::DeserializeString(
+    (_DWORD)a2,
+    (unsigned int)&v36,
+    (unsigned int)&v35,
+    v8,
+    a1 + 704);
+  LOBYTE(v12) = 1;
+  v36 = v11;
+  v35 = *(_OWORD *)&off_180390AC8;
+  Microsoft::Diagnostics::ScenarioObjectCache::DeserializeString(
+    (_DWORD)a2,
+    (unsigned int)&v36,
+    (unsigned int)&v35,
+    v12,
+    a1 + 736);
+  LOBYTE(v13) = 1;
+  v36 = v11;
+  v35 = *(_OWORD *)&off_180390AB8;
+  Microsoft::Diagnostics::ScenarioObjectCache::DeserializeSimpleConvertTo<unsigned __int64>(
+    (_DWORD)a2,
+    (unsigned int)&v36,
+    (unsigned int)&v35,
+    v13,
+    a1 + 768);
+  v61 = 0LL;
+  LOBYTE(v14) = 1;
+  v36 = v11;
+  v35 = *(_OWORD *)&off_180390AA8;
+  if ( (unsigned __int8)Microsoft::Diagnostics::ScenarioObjectCache::DeserializeSimpleConvertTo<unsigned __int64>(
+                          (_DWORD)a2,
+                          (unsigned int)&v36,
+                          (unsigned int)&v35,
+                          v14,
+                          (__int64)&v61) )
+    *(_QWORD *)(a1 + 776) = v61;
+  LOBYTE(v15) = 1;
+  v36 = v11;
+  v35 = *(_OWORD *)&off_180391EB0;
+  Microsoft::Diagnostics::ScenarioObjectCache::DeserializeSimpleVector<_GUID>(
+    (_DWORD)a2,
+    (unsigned int)&v36,
+    (unsigned int)&v35,
+    v15,
+    a1 + 784);
+  LOBYTE(v16) = 1;
+  v36 = v11;
+  v35 = *(_OWORD *)&off_180391ED0;
+  Microsoft::Diagnostics::ScenarioObjectCache::DeserializeSimpleVector<_GUID>(
+    (_DWORD)a2,
+    (unsigned int)&v36,
+    (unsigned int)&v35,
+    v16,
+    a1 + 808);
+  LOBYTE(v17) = 1;
+  v36 = v11;
+  v35 = *(_OWORD *)&off_180391EC0;
+  Microsoft::Diagnostics::ScenarioObjectCache::DeserializeSimpleConvertTo<_GUID>(
+    (_DWORD)a2,
+    (unsigned int)&v36,
+    (unsigned int)&v35,
+    v17,
+    a1 + 880);
+  *(_QWORD *)v38 = L"dpfs";
+  *(_QWORD *)&v38[2] = 4LL;
+  if ( v10 != a2 )
+    __int2c();
+  v44 = a2;
+  v18 = JsonBuilder::Find<>(a2, v9, v38);
+  v45 = v18;
+  if ( v18 )
+  {
+    if ( *(_BYTE *)(*a2 + 4LL * v18 + 7) != 0xFE )
+      wil::details::in1diag3::Throw_Hr(
+        retaddr,
+        (void *)0x8BB,
+        (unsigned int)"onecore\\base\\telemetry\\utc\\service\\triggers\\triggerinst.cpp",
+        (const char *)0x8007000DLL,
+        v33);
+    v38[2] = 0;
+    *(_QWORD *)v38 = a1 + 16;
+    v35 = *(_OWORD *)v38;
+    v39[0] = (JsonBuilder *)L"data";
+    v39[1] = (JsonBuilder *)4;
+    JsonBuilder::find<>((__int64 *)(a1 + 16), &v36, (__int64)&v35, (__int64)v39);
+    if ( !DWORD2(v36) )
+      wil::details::in1diag3::Throw_Hr(
+        retaddr,
+        (void *)0x8BE,
+        (unsigned int)"onecore\\base\\telemetry\\utc\\service\\triggers\\triggerinst.cpp",
+        (const char *)0x80070490LL,
+        v33);
+    JsonBuilder::cbegin(a2, v39, &v44);
+    v22 = v39[0];
+    for ( i = (unsigned int)v39[1]; ; LODWORD(v39[1]) = i )
+    {
+      JsonBuilder::cend(a2, v58, &v44);
+      if ( i == v59 )
+        break;
+      if ( *(_BYTE *)(*(_QWORD *)v22 + 4LL * i + 7) != 0xFF )
+        wil::details::in1diag3::Throw_Hr(
+          retaddr,
+          (void *)0x8C2,
+          (unsigned int)"onecore\\base\\telemetry\\utc\\service\\triggers\\triggerinst.cpp",
+          (const char *)0x8007000DLL,
+          v33);
+      LOBYTE(v24) = 0;
+      v25 = *(_OWORD *)v39;
+      LOBYTE(v61) = 0;
+      v41 = *(_OWORD *)v39;
+      v37 = *(_OWORD *)&off_1803ACF10;
+      Microsoft::Diagnostics::ScenarioObjectCache::DeserializeEnum<Microsoft::Diagnostics::DifferentialPrivacyAlgorithm>(
+        (_DWORD)a2,
+        (unsigned int)&v41,
+        (unsigned int)&v37,
+        v24,
+        (__int64)&v61);
+      *(_OWORD *)v38 = 0uLL;
+      LOBYTE(v26) = 0;
+      v41 = v25;
+      v37 = *(_OWORD *)&off_1803ACF20;
+      Microsoft::Diagnostics::ScenarioObjectCache::DeserializeSimpleConvertTo<utl::basic_string_view<wchar_t,utl::char_traits<wchar_t>>>(
+        (_DWORD)a2,
+        (unsigned int)&v41,
+        (unsigned int)&v37,
+        v26,
+        (__int64)v38);
+      JsonBuilder::find<>((__int64 *)(a1 + 16), &v35, (__int64)&v36, (__int64)v38);
+      if ( !DWORD2(v35) )
+        wil::details::in1diag3::Throw_Hr(
+          retaddr,
+          (void *)0x8CA,
+          (unsigned int)"onecore\\base\\telemetry\\utc\\service\\triggers\\triggerinst.cpp",
+          (const char *)0x80070490LL,
+          v34);
+      LOBYTE(v27) = 0;
+      v42 = 0LL;
+      v41 = v25;
+      v37 = *(_OWORD *)&off_1803ACEF0;
+      Microsoft::Diagnostics::ScenarioObjectCache::DeserializeSimpleConvertTo<double>(
+        (_DWORD)a2,
+        (unsigned int)&v41,
+        (unsigned int)&v37,
+        v27,
+        (__int64)&v42);
+      LOBYTE(v28) = 0;
+      *(_QWORD *)&v41 = 0LL;
+      *(_OWORD *)v40 = v25;
+      v37 = *(_OWORD *)&off_1803ACF00;
+      Microsoft::Diagnostics::ScenarioObjectCache::DeserializeSimpleConvertTo<double>(
+        (_DWORD)a2,
+        (unsigned int)v40,
+        (unsigned int)&v37,
+        v28,
+        (__int64)&v41);
+      v62 = 0;
+      LOBYTE(v29) = 0;
+      v37 = v25;
+      *(_OWORD *)v40 = *(_OWORD *)&off_1803ACEE0;
+      Microsoft::Diagnostics::ScenarioObjectCache::DeserializeEnum<Microsoft::Diagnostics::DifferentialPrivacyHistogramType>(
+        (_DWORD)a2,
+        (unsigned int)&v37,
+        (unsigned int)v40,
+        v29,
+        (__int64)&v62);
+      *(_QWORD *)&v37 = 0LL;
+      LOBYTE(v30) = 0;
+      v43 = v25;
+      *(_OWORD *)v40 = *(_OWORD *)&off_1803ACED0;
+      Microsoft::Diagnostics::ScenarioObjectCache::DeserializeSimpleConvertTo<unsigned __int64>(
+        (_DWORD)a2,
+        (unsigned int)&v43,
+        (unsigned int)v40,
+        v30,
+        (__int64)&v37);
+      v46 = v61;
+      v47 = 0;
+      v48 = 0;
+      v49 = 0;
+      v53 = v62;
+      v54 = 0;
+      v55 = 0;
+      v56 = 0;
+      v50 = v35;
+      v57 = v37;
+      v51 = v42;
+      v52 = v41;
+      std::vector<Microsoft::Diagnostics::DifferentialPrivacyField>::emplace_back<Microsoft::Diagnostics::DifferentialPrivacyField>(
+        a1 + 896,
+        &v46);
+      i = JsonBuilder::NextIndex(v22, i);
+    }
+  }
+  v43 = v11;
+  v19 = Microsoft::Diagnostics::ITriggerInst::ParseAggregateEventMetadataFromBinary(v40, a2, &v43);
+  std::shared_ptr<Microsoft::Diagnostics::AggregateEventMetadata>::operator=(a1 + 832, v19);
+  if ( v40[1] )
+    std::_Ref_count_base::_Decref(v40[1]);
+  LOBYTE(v20) = 1;
+  *(_OWORD *)v40 = v11;
+  v43 = *(_OWORD *)&off_180391EA0;
+  return Microsoft::Diagnostics::ScenarioObjectCache::DeserializeSimpleConvertTo<unsigned __int64>(
+           (_DWORD)a2,
+           (unsigned int)v40,
+           (unsigned int)&v43,
+           v20,
+           a1 + 920);
+}

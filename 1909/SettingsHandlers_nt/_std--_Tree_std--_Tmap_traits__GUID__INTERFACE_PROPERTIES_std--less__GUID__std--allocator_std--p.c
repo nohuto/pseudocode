@@ -1,0 +1,18 @@
+/*
+ * XREFs of _std::_Tree_std::_Tmap_traits__GUID__INTERFACE_PROPERTIES_std::less__GUID__std::allocator_std::pair__GUID_const___INTERFACE_PROPERTIES____0___::_Insert_nohint_std::pair__GUID_const___INTERFACE_PROPERTIES__&_std::_Tree_node_std::pair__GUID_const___INTERFACE_PROPERTIES__void_______::_1_::catch$2 @ 0x1801FE2B9
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _CxxThrowException_0 @ 0x180019D3C (_CxxThrowException_0.c)
+ *     ?_Destroy_if_not_nil@?$_Tree@V?$_Tmap_traits@U_GUID@@U_INTERFACE_PROPERTIES@@U?$less@U_GUID@@@std@@V?$allocator@U?$pair@$$CBU_GUID@@U_INTERFACE_PROPERTIES@@@std@@@4@$0A@@std@@@std@@IEAAXPEAU?$_Tree_node@U?$pair@$$CBU_GUID@@U_INTERFACE_PROPERTIES@@@std@@PEAX@2@@Z @ 0x1801FF9F4 (-_Destroy_if_not_nil@-$_Tree@V-$_Tmap_traits@U_GUID@@U_INTERFACE_PROPERTIES@@U-$less@U_GUID@@@st.c)
+ */
+
+void __fastcall __noreturn std::_Tree_std::_Tmap_traits__GUID__INTERFACE_PROPERTIES_std::less__GUID__std::allocator_std::pair__GUID_const___INTERFACE_PROPERTIES____0___::_Insert_nohint_std::pair__GUID_const___INTERFACE_PROPERTIES____std::_Tree_node_std::pair__GUID_const___INTERFACE_PROPERTIES__void_______::_1_::catch_2(
+        __int64 a1,
+        __int64 a2)
+{
+  std::_Tree<std::_Tmap_traits<_GUID,_INTERFACE_PROPERTIES,std::less<_GUID>,std::allocator<std::pair<_GUID const,_INTERFACE_PROPERTIES>>,0>>::_Destroy_if_not_nil(
+    a1,
+    *(_QWORD *)(a2 + 144));
+  throw;
+}

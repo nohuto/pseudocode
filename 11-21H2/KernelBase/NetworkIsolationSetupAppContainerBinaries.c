@@ -1,0 +1,19 @@
+/*
+ * XREFs of NetworkIsolationSetupAppContainerBinaries @ 0x180160190
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __stdcall NetworkIsolationSetupAppContainerBinaries(
+        PSID applicationContainerSid,
+        LPCWSTR packageFullName,
+        LPCWSTR packageFolder,
+        LPCWSTR displayName,
+        BOOL bBinariesFullyComputed,
+        LPCWSTR *binaries,
+        DWORD binariesCount)
+{
+  return -2147024769;
+}

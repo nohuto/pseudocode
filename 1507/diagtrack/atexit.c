@@ -1,0 +1,50 @@
+/*
+ * XREFs of atexit @ 0x1800DD654
+ * Callers:
+ *     wil::details::_dynamic_initializer_for__g_threadFailureCallbacks__ @ 0x1800012D0 (wil--details--_dynamic_initializer_for__g_threadFailureCallbacks__.c)
+ *     _dynamic_initializer_for__std::_Error_objects_int_::_Generic_object__ @ 0x180001300 (_dynamic_initializer_for__std--_Error_objects_int_--_Generic_object__.c)
+ *     _dynamic_initializer_for__std::_Error_objects_int_::_Iostream_object__ @ 0x180001310 (_dynamic_initializer_for__std--_Error_objects_int_--_Iostream_object__.c)
+ *     _dynamic_initializer_for__std::_Error_objects_int_::_System_object__ @ 0x180001320 (_dynamic_initializer_for__std--_Error_objects_int_--_System_object__.c)
+ *     _dynamic_initializer_for__Microsoft::Diagnostics::CExtensionManager::m_defaultExtension__ @ 0x180001330 (_dynamic_initializer_for__Microsoft--Diagnostics--CExtensionManager--m_defaultExtension__.c)
+ *     _dynamic_initializer_for__Microsoft::Diagnostics::CExtensionManager::m_extensionInfo__ @ 0x1800013F0 (_dynamic_initializer_for__Microsoft--Diagnostics--CExtensionManager--m_extensionInfo__.c)
+ *     _dynamic_initializer_for__g_diagTrackActiveEvent__ @ 0x1800015E0 (_dynamic_initializer_for__g_diagTrackActiveEvent__.c)
+ *     _dynamic_initializer_for__g_shutdownMutex__ @ 0x1800015F0 (_dynamic_initializer_for__g_shutdownMutex__.c)
+ *     _dynamic_initializer_for__gs_lifetimeManager__ @ 0x180001620 (_dynamic_initializer_for__gs_lifetimeManager__.c)
+ *     _dynamic_initializer_for__Microsoft::Diagnostics::Utils::m_wtsapi32Module__ @ 0x180001660 (_dynamic_initializer_for__Microsoft--Diagnostics--Utils--m_wtsapi32Module__.c)
+ *     _dynamic_initializer_for__Microsoft::Diagnostics::CSettingsManager::k_backupFileExtension__ @ 0x180001670 (_dynamic_initializer_for__Microsoft--Diagnostics--CSettingsManager--k_backupFileExtension__.c)
+ *     _dynamic_initializer_for__Microsoft::Diagnostics::CWERLoggerBase::k_diagTrackGenericName__ @ 0x1800016A0 (_dynamic_initializer_for__Microsoft--Diagnostics--CWERLoggerBase--k_diagTrackGenericName__.c)
+ *     _dynamic_initializer_for__Microsoft::Diagnostics::IAction::k_actionOutputEnvironmentVarName__ @ 0x1800016D0 (_dynamic_initializer_for__Microsoft--Diagnostics--IAction--k_actionOutputEnvironmentVarName__.c)
+ *     _dynamic_initializer_for__Microsoft::Diagnostics::CAsimovUploader::k_shedNonCriticalEventsHeaderName__ @ 0x180001700 (_dynamic_initializer_for__Microsoft--Diagnostics--CAsimovUploader--k_shedNonCriticalEventsHeader.c)
+ *     _dynamic_initializer_for__Microsoft::Diagnostics::CAsimovUploader::k_shedNonCriticalEventsHeaderValue__ @ 0x180001730 (_dynamic_initializer_for__Microsoft--Diagnostics--CAsimovUploader--k_shedNonCritica_ea_180001730.c)
+ *     _dynamic_initializer_for__Microsoft::Diagnostics::CAsimovTriggerSerializer::k_telClientSyntheticProviderName__ @ 0x180001760 (_dynamic_initializer_for__Microsoft--Diagnostics--CAsimovTriggerSerializer--k_telClientSynthetic.c)
+ *     _dynamic_initializer_for__Microsoft::Diagnostics::CAsimovTriggerSerializer::k_connectivityHeartBeatEventName__ @ 0x180001790 (_dynamic_initializer_for__Microsoft--Diagnostics--CAsimovTriggerSerializer--k_connectivityHeartB.c)
+ *     _dynamic_initializer_for__Microsoft::Diagnostics::CAsimovTriggerSerializer::k_heartBeatEventName__ @ 0x1800017C0 (_dynamic_initializer_for__Microsoft--Diagnostics--CAsimovTriggerSerializer--k_heartBeatEventName.c)
+ *     _dynamic_initializer_for__Microsoft::Diagnostics::CAsimovTriggerSerializer::k_scenarioCompletedEventName__ @ 0x1800017F0 (_dynamic_initializer_for__Microsoft--Diagnostics--CAsimovTriggerSerializer--k_scenarioCompletedE.c)
+ *     _dynamic_initializer_for__Microsoft::Diagnostics::CAsimovTriggerSerializer::k_scenarioCancelledEventName__ @ 0x180001820 (_dynamic_initializer_for__Microsoft--Diagnostics--CAsimovTriggerSerializer--k_scenarioCancelledE.c)
+ *     _dynamic_initializer_for__Microsoft::Diagnostics::CAsimovTriggerSerializer::k_scenarioFailedEventName__ @ 0x180001850 (_dynamic_initializer_for__Microsoft--Diagnostics--CAsimovTriggerSerializer--k_scenarioFailedEven.c)
+ *     _dynamic_initializer_for__Microsoft::Diagnostics::CAsimovTriggerSerializer::k_latencyDataEventName__ @ 0x180001880 (_dynamic_initializer_for__Microsoft--Diagnostics--CAsimovTriggerSerializer--k_latencyDataEventNa.c)
+ *     _dynamic_initializer_for__Microsoft::Diagnostics::CTracer::m_mutex__ @ 0x1800018B0 (_dynamic_initializer_for__Microsoft--Diagnostics--CTracer--m_mutex__.c)
+ *     _dynamic_initializer_for__Microsoft::Diagnostics::CRunExeWithArgsAction::m_permissionMap__ @ 0x1800019B0 (_dynamic_initializer_for__Microsoft--Diagnostics--CRunExeWithArgsAction--m_permissionMap__.c)
+ *     _dynamic_initializer_for__Microsoft::Diagnostics::CRunExeWithArgsAction::m_defaultInspectors__ @ 0x1800019D0 (_dynamic_initializer_for__Microsoft--Diagnostics--CRunExeWithArgsAction--m_defaultInspectors__.c)
+ *     ATL::_dynamic_initializer_for__g_strheap__ @ 0x1800019E0 (ATL--_dynamic_initializer_for__g_strheap__.c)
+ *     ATL::_dynamic_initializer_for__g_strmgr__ @ 0x180001A20 (ATL--_dynamic_initializer_for__g_strmgr__.c)
+ *     _dynamic_initializer_for__g_LibraryCache__ @ 0x180001A30 (_dynamic_initializer_for__g_LibraryCache__.c)
+ *     std::_dynamic_initializer_for__initlocks__ @ 0x180001A60 (std--_dynamic_initializer_for__initlocks__.c)
+ *     ??0CExtensionManager@Diagnostics@Microsoft@@AEAA@_N@Z @ 0x180006E58 (--0CExtensionManager@Diagnostics@Microsoft@@AEAA@_N@Z.c)
+ *     ?ExtensionList@CGlobal@Diagnostics@Microsoft@@SAAEBV?$vector@PEAVIExtension@Diagnostics@Microsoft@@V?$allocator@PEAVIExtension@Diagnostics@Microsoft@@@std@@@std@@XZ @ 0x18000B098 (-ExtensionList@CGlobal@Diagnostics@Microsoft@@SAAEBV-$vector@PEAVIExtension@Diagnostics@Microsof.c)
+ *     ?ParseTriggerPropertyName@Utils@Diagnostics@Microsoft@@SA?AW4DataModelType@@AEAV?$vector@UPropertyKey@@V?$allocator@UPropertyKey@@@std@@@std@@@Z @ 0x1800159A0 (-ParseTriggerPropertyName@Utils@Diagnostics@Microsoft@@SA-AW4DataModelType@@AEAV-$vector@UProper.c)
+ *     ?SendDatabaseCorruptionReport@CWERLoggerBase@Diagnostics@Microsoft@@QEAAJJ@Z @ 0x18002BB9C (-SendDatabaseCorruptionReport@CWERLoggerBase@Diagnostics@Microsoft@@QEAAJJ@Z.c)
+ *     ??0CEscalationEngine@Diagnostics@Microsoft@@QEAA@XZ @ 0x180031004 (--0CEscalationEngine@Diagnostics@Microsoft@@QEAA@XZ.c)
+ *     ?GetStudyIdForPartner@CScenarioManager@Diagnostics@Microsoft@@AEAAIAEBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@Z @ 0x180046CCC (-GetStudyIdForPartner@CScenarioManager@Diagnostics@Microsoft@@AEAAIAEBV-$basic_string@GU-$char_t.c)
+ *     ?ConvertStructureArrayToDictionaryAndDeleteNullables@CProperty@Diagnostics@Microsoft@@QEAAXXZ @ 0x18004ECE8 (-ConvertStructureArrayToDictionaryAndDeleteNullables@CProperty@Diagnostics@Microsoft@@QEAAXXZ.c)
+ *     ?SerializeHeartBeatToJsonObject@CAsimovTriggerSerializer@Diagnostics@Microsoft@@QEAA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AEBUTriggerSettings@23@_JAEBUHeartBeatCounters@23@@Z @ 0x180076780 (-SerializeHeartBeatToJsonObject@CAsimovTriggerSerializer@Diagnostics@Microsoft@@QEAA-AV-$basic_s.c)
+ *     ?SerializeConnectivityHeartBeatToJsonObject@CAsimovTriggerSerializer@Diagnostics@Microsoft@@QEAA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AEBUTriggerSettings@23@I_KII@Z @ 0x1800769CC (-SerializeConnectivityHeartBeatToJsonObject@CAsimovTriggerSerializer@Diagnostics@Microsoft@@QEAA.c)
+ *     ?SerializeLatencyDataToJsonObject@CAsimovTriggerSerializer@Diagnostics@Microsoft@@QEAA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AEBUTriggerSettings@23@_JAEBULatencyDataCounters@23@@Z @ 0x180076C4C (-SerializeLatencyDataToJsonObject@CAsimovTriggerSerializer@Diagnostics@Microsoft@@QEAA-AV-$basic.c)
+ * Callees:
+ *     _onexit_0 @ 0x1800DD5B0 (_onexit_0.c)
+ */
+
+int __cdecl atexit(void (__cdecl *a1)())
+{
+  return (onexit_0((_onexit_t)a1) != 0LL) - 1;
+}

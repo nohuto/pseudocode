@@ -1,0 +1,16 @@
+/*
+ * XREFs of _Microsoft::Diagnostics::SettingsManager::ParseSettingsPass_::_1_::dtor$13 @ 0x18009834F
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAA@XZ @ 0x180003DB0 (--1-$basic_string@GU-$char_traits@G@std@@V-$allocator@G@2@@std@@QEAA@XZ.c)
+ */
+
+void __fastcall Microsoft::Diagnostics::SettingsManager::ParseSettingsPass_::_1_::dtor_13(__int64 a1, __int64 a2)
+{
+  if ( (*(_DWORD *)(a2 + 88) & 2) != 0 )
+  {
+    *(_DWORD *)(a2 + 88) &= ~2u;
+    std::wstring::~wstring((unsigned __int64 *)(a2 + 1664));
+  }
+}

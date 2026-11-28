@@ -1,0 +1,43 @@
+/*
+ * XREFs of ?StartActivity@InitializeCache@IconCacheTelemetry@@QEAAXXZ @ 0x18003C8C8
+ * Callers:
+ *     ?Initialize@CIconCache@@QEAAJXZ @ 0x18003C0A8 (-Initialize@CIconCache@@QEAAJXZ.c)
+ * Callees:
+ *     ?zInternalStart@?$ActivityBase@VIconCacheLogging@@$00$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAAXXZ @ 0x18003CA28 (-zInternalStart@-$ActivityBase@VIconCacheLogging@@$00$0A@$04$0A@U_TlgReflectorTag_Param0IsProvid.c)
+ *     ?get@?$static_lazy@VIconCacheLogging@@@details@wil@@QEAAPEAVIconCacheLogging@@P6AXXZ@Z @ 0x18003CA94 (-get@-$static_lazy@VIconCacheLogging@@@details@wil@@QEAAPEAVIconCacheLogging@@P6AXXZ@Z.c)
+ *     ??$Write@U?$_tlgWrapperByVal@$07@@U?$_tlgWrapperByVal@$03@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$07@@AEBU?$_tlgWrapperByVal@$03@@@Z @ 0x18003D204 (--$Write@U-$_tlgWrapperByVal@$07@@U-$_tlgWrapperByVal@$03@@@-$_tlgWriteTemplate@$$A6AJPEBU_tlgPr.c)
+ *     ?StartWatching@ThreadFailureCallbackHolder@details@wil@@QEAAXXZ @ 0x180060C38 (-StartWatching@ThreadFailureCallbackHolder@details@wil@@QEAAXXZ.c)
+ *     ?zInternalRelatedId@?$ActivityBase@VDefaultAssocLogging@@$00$0EAAAAAAAAAAA@$04$0BAAAAAA@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEBAPEBU_GUID@@XZ @ 0x18011D7E0 (-zInternalRelatedId@-$ActivityBase@VDefaultAssocLogging@@$00$0EAAAAAAAAAAA@$04$0BAAAAAA@U_TlgRef.c)
+ */
+
+void __fastcall IconCacheTelemetry::InitializeCache::StartActivity(IconCacheTelemetry::InitializeCache *this)
+{
+  __int64 v2; // rcx
+  _DWORD *v3; // rdi
+  DWORD CurrentThreadId; // eax
+  int v5; // eax
+  DWORD v6; // [rsp+40h] [rbp+8h] BYREF
+  __int64 v7; // [rsp+48h] [rbp+10h] BYREF
+
+  wil::ActivityBase<IconCacheLogging,1,0,5,0,_TlgReflectorTag_Param0IsProviderType>::zInternalStart(this);
+  v3 = *(_DWORD **)(wil::details::static_lazy<IconCacheLogging>::get(
+                      v2,
+                      _lambda_f05a07e40d1729db6cd35bb88e9864cb_::_lambda_invoker_cdecl_)
+                  + 8);
+  if ( *v3 > 5u )
+  {
+    CurrentThreadId = GetCurrentThreadId();
+    v7 = 0LL;
+    v6 = CurrentThreadId;
+    v5 = wil::ActivityBase<DefaultAssocLogging,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::zInternalRelatedId(this);
+    _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>>(
+      (_DWORD)v3,
+      (unsigned int)&unk_180616B4E,
+      *((_QWORD *)this + 6) + 8,
+      v5,
+      (__int64)&v7,
+      (__int64)&v6);
+  }
+  if ( !*((_DWORD *)this + 8) )
+    wil::details::ThreadFailureCallbackHolder::StartWatching((IconCacheTelemetry::InitializeCache *)((char *)this + 8));
+}

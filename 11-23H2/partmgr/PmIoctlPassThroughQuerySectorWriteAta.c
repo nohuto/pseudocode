@@ -1,25 +1,25 @@
 /*
- * XREFs of PmIoctlPassThroughQuerySectorWriteAta @ 0x1C00236F6
+ * XREFs of PmIoctlPassThroughQuerySectorWriteAta @ 0x1C0024BA6
  * Callers:
- *     ?PmSplitAndRedirectDeviceIoControl@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@PEAU_LIST_ENTRY@@@Z @ 0x1C001069C (-PmSplitAndRedirectDeviceIoControl@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@PEAU_LIST_ENTRY@@@Z.c)
- *     PmIoctlRedirect @ 0x1C001DAB0 (PmIoctlRedirect.c)
+ *     ?PmSplitAndRedirectDeviceIoControl@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@PEAU_LIST_ENTRY@@@Z @ 0x1C001122C (-PmSplitAndRedirectDeviceIoControl@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@PEAU_LIST_ENTRY@@@Z.c)
+ *     PmIoctlRedirect @ 0x1C001EF30 (PmIoctlRedirect.c)
  * Callees:
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
- *     RtlULongLongMult @ 0x1C000E7DC (RtlULongLongMult.c)
- *     PmGetDriveGeometry @ 0x1C002006C (PmGetDriveGeometry.c)
- *     PmSendDeviceControl @ 0x1C0021354 (PmSendDeviceControl.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
+ *     RtlULongLongMult @ 0x1C000F34C (RtlULongLongMult.c)
+ *     PmGetDriveGeometry @ 0x1C00214EC (PmGetDriveGeometry.c)
+ *     PmSendDeviceControl @ 0x1C0022804 (PmSendDeviceControl.c)
  */
 
-__int64 __fastcall PmIoctlPassThroughQuerySectorWriteAta(IRP *a1, _BYTE *a2, ULONGLONG *a3, ULONGLONG *a4)
+__int64 __fastcall PmIoctlPassThroughQuerySectorWriteAta(_IRP *a1, _BYTE *a2, ULONGLONG *a3, ULONGLONG *a4)
 {
-  struct _IO_STACK_LOCATION *CurrentStackLocation; // r13
+  __int64 v4; // r13
   ULONGLONG v5; // rbx
   ULONGLONG v9; // rsi
   int DriveGeometry; // edi
   char v11; // r12
   BOOLEAN v12; // al
-  unsigned int Options; // ecx
-  unsigned __int8 *MasterIrp; // rax
+  unsigned int v13; // ecx
+  unsigned __int8 *v14; // rax
   _BYTE *v15; // rdx
   unsigned __int8 *v16; // r8
   unsigned __int8 *v17; // r9
@@ -44,7 +44,7 @@ __int64 __fastcall PmIoctlPassThroughQuerySectorWriteAta(IRP *a1, _BYTE *a2, ULO
   __int128 v37; // [rsp+58h] [rbp-70h] BYREF
   ULONGLONG ullMultiplier; // [rsp+68h] [rbp-60h]
 
-  CurrentStackLocation = a1->Tail.Overlay.CurrentStackLocation;
+  v4 = *((_QWORD *)a1 + 23);
   ullMultiplier = 0LL;
   v5 = 0LL;
   v35 = 0LL;
@@ -55,23 +55,23 @@ __int64 __fastcall PmIoctlPassThroughQuerySectorWriteAta(IRP *a1, _BYTE *a2, ULO
   DriveGeometry = 0;
   v11 = 0;
   v12 = IoIs32bitProcess(a1);
-  Options = CurrentStackLocation->Parameters.Create.Options;
+  v13 = *(_DWORD *)(v4 + 16);
   if ( v12 )
   {
-    if ( Options < 0x28 )
+    if ( v13 < 0x28 )
       return (unsigned int)-1073741811;
-    MasterIrp = (unsigned __int8 *)a1->AssociatedIrp.MasterIrp;
-    v15 = MasterIrp + 32;
-    v16 = MasterIrp + 28;
-    v17 = MasterIrp + 27;
-    v18 = MasterIrp + 26;
-    v19 = MasterIrp + 25;
+    v14 = (unsigned __int8 *)*((_QWORD *)a1 + 3);
+    v15 = v14 + 32;
+    v16 = v14 + 28;
+    v17 = v14 + 27;
+    v18 = v14 + 26;
+    v19 = v14 + 25;
   }
   else
   {
-    if ( Options < 0x30 )
+    if ( v13 < 0x30 )
       return (unsigned int)-1073741811;
-    v20 = (unsigned __int8 *)a1->AssociatedIrp.MasterIrp;
+    v20 = (unsigned __int8 *)*((_QWORD *)a1 + 3);
     v15 = v20 + 40;
     v16 = v20 + 36;
     v17 = v20 + 35;
@@ -110,7 +110,7 @@ __int64 __fastcall PmIoctlPassThroughQuerySectorWriteAta(IRP *a1, _BYTE *a2, ULO
       {
         if ( *v15 != 1 )
           goto LABEL_28;
-        DriveGeometry = PmSendDeviceControl(CurrentStackLocation->DeviceObject, 0x7405Cu, 0LL, 0, &v35, 8u, 0);
+        DriveGeometry = PmSendDeviceControl(*(PDEVICE_OBJECT *)(v4 + 40), 0x7405Cu, 0LL, 0, &v35, 8u, 0);
         if ( DriveGeometry < 0 )
           return (unsigned int)DriveGeometry;
         v9 = v35;
@@ -159,7 +159,7 @@ LABEL_28:
   v5 = (unsigned __int8)v15[2] | (((unsigned __int8)v15[3] | (((unsigned __int8)v15[4] | ((unsigned __int64)(v32 & 0xF) << 8)) << 8)) << 8);
   *a2 = 1;
 LABEL_29:
-  DriveGeometry = PmGetDriveGeometry(CurrentStackLocation->DeviceObject, &v37);
+  DriveGeometry = PmGetDriveGeometry(*(_DEVICE_OBJECT **)(v4 + 40), &v37);
   if ( DriveGeometry >= 0 )
   {
     DriveGeometry = RtlULongLongMult(v5, HIDWORD(ullMultiplier), pullResult);

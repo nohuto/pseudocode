@@ -1,0 +1,47 @@
+/*
+ * XREFs of ?FindInputProfile@InputProfileMobileDataHelper@@YAPEBU_InputProfileTagsTable@1@PEB_W@Z @ 0x180226420
+ * Callers:
+ *     ?GetMethodIDFromInputProfileTag@InputProfileMobileDataHelper@@YAJPEB_WPEAK_N@Z @ 0x1802264FC (-GetMethodIDFromInputProfileTag@InputProfileMobileDataHelper@@YAJPEB_WPEAK_N@Z.c)
+ * Callees:
+ *     ?FailFast_GetLastError@in1diag3@details@wil@@YAXPEAXIPEBD@Z @ 0x1802263F0 (-FailFast_GetLastError@in1diag3@details@wil@@YAXPEAXIPEBD@Z.c)
+ */
+
+const struct InputProfileMobileDataHelper::_InputProfileTagsTable *__fastcall InputProfileMobileDataHelper::FindInputProfile(
+        LPCWCH lpString2,
+        const wchar_t *a2)
+{
+  int *v3; // rbx
+  __int64 v4; // rdi
+  LPCWCH *v5; // r14
+  int v6; // eax
+  __int64 v7; // r8
+  const char *v8; // r9
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+
+  v3 = (int *)&off_18027E680;
+  v4 = 162LL;
+  do
+  {
+    v5 = (LPCWCH *)&v3[6 * (v4 >> 1)];
+    v6 = CompareStringOrdinal(*v5, -1, lpString2, -1, 0);
+    if ( !v6 )
+    {
+      wil::details::in1diag3::FailFast_GetLastError(retaddr, (void *)0xD3, v7, v8);
+      JUMPOUT(0x1802264F4LL);
+    }
+    if ( v6 == 1 )
+    {
+      v3 = (int *)(v5 + 3);
+      v4 += -1 - (v4 >> 1);
+    }
+    else
+    {
+      v4 >>= 1;
+    }
+  }
+  while ( v4 > 0 );
+  if ( v3 == &load_config_used || CompareStringOrdinal(*(LPCWCH *)v3, -1, lpString2, -1, 0) != 2 )
+    return 0LL;
+  else
+    return (const struct InputProfileMobileDataHelper::_InputProfileTagsTable *)v3;
+}

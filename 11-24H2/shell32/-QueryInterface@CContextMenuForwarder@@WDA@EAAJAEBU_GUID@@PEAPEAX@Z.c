@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?QueryInterface@CContextMenuForwarder@@WDA@EAAJAEBU_GUID@@PEAPEAX@Z @ 0x1804211D0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CContextMenuForwarder::QueryInterface(__int64 a1, IID *a2, void **a3)
+{
+  return CContextMenuForwarder::QueryInterface((CContextMenuForwarder *)(a1 - 48), a2, a3);
+}

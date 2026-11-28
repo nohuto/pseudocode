@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?GetRuntimeClassName@CFileOpenPickerUIInternal@@WBI@EAAJPEAPEAUHSTRING__@@@Z @ 0x180109380
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __fastcall CFileOpenPickerUIInternal::GetRuntimeClassName(__int64 a1, HSTRING__ **a2)
+{
+  return CFileOpenPickerUIInternal::GetRuntimeClassName((CFileOpenPickerUIInternal *)(a1 - 24), a2);
+}

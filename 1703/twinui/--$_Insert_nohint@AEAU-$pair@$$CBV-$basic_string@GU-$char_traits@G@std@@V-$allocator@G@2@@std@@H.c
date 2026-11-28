@@ -1,0 +1,104 @@
+/*
+ * XREFs of ??$_Insert_nohint@AEAU?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@H@std@@PEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@H@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@HU?$less@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@H@std@@@2@$0A@@std@@@std@@IEAA?AU?$pair@V?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@H@std@@@std@@@std@@@std@@_N@1@_NAEAU?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@H@1@PEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@H@std@@PEAX@1@@Z @ 0x1802BC2E8
+ * Callers:
+ *     ??$_Insert_hint@AEAU?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@H@std@@PEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@H@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@HU?$less@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@H@std@@@2@$0A@@std@@@std@@IEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@H@std@@@std@@@std@@@1@V?$_Tree_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@H@std@@@std@@@std@@@1@AEAU?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@H@1@PEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@H@std@@PEAX@1@@Z @ 0x1802BBDB8 (--$_Insert_hint@AEAU-$pair@$$CBV-$basic_string@GU-$char_traits@G@std@@V-$allocator@G@2@@std@@H@s.c)
+ * Callees:
+ *     ?_Tidy@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAAX_N_K@Z @ 0x18001C7E0 (-_Tidy@-$basic_string@GU-$char_traits@G@std@@V-$allocator@G@2@@std@@QEAAX_N_K@Z.c)
+ *     ?compare@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEBAHAEBV12@@Z @ 0x180187AA0 (-compare@-$basic_string@GU-$char_traits@G@std@@V-$allocator@G@2@@std@@QEBAHAEBV12@@Z.c)
+ *     ??$_Insert_at@AEAU?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@H@std@@PEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@H@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@HU?$less@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@H@std@@@2@$0A@@std@@@std@@IEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@H@std@@@std@@@std@@@1@_NPEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@H@std@@PEAX@1@AEAU?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@H@1@1@Z @ 0x1802BB968 (--$_Insert_at@AEAU-$pair@$$CBV-$basic_string@GU-$char_traits@G@std@@V-$allocator@G@2@@std@@H@std.c)
+ */
+
+std::pair<std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const ,int> > > >,bool> *__fastcall std::_Tree<std::_Tmap_traits<std::wstring,int,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,int>>,0>>::_Insert_nohint<std::pair<std::wstring const,int> &,std::_Tree_node<std::pair<std::wstring const,int>,void *> *>(
+        std::_Tree<std::_Tmap_traits<std::wstring,int,std::less<std::wstring >,std::allocator<std::pair<std::wstring const ,int> >,0> > *this,
+        std::pair<std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const ,int> > > >,bool> *result,
+        bool _Val,
+        std::pair<std::wstring const ,int> *_Newnode,
+        std::_Tree_node<std::pair<std::wstring const ,int>,void *> *_Leftish)
+{
+  bool v8; // r14
+  std::_Tree_node<std::pair<std::wstring const ,int>,void *> *Myhead; // rdi
+  std::_Tree_node<std::pair<std::wstring const ,int>,void *> *Parent; // rbx
+  std::_Tree_node<std::pair<std::wstring const ,int>,void *> *Right; // rbx
+  std::_Tree<std::_Tmap_traits<std::wstring,int,std::less<std::wstring >,std::allocator<std::pair<std::wstring const ,int> >,0> > *v12; // rcx
+  std::pair<std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const ,int> > > >,bool> *v13; // rax
+  std::_Tree_node<std::pair<std::wstring const ,int>,void *> *Left; // rax
+  std::_Tree_node<std::pair<std::wstring const ,int>,void *> *i; // rax
+  std::_Tree_node<std::pair<std::wstring const ,int>,void *> *v16; // rdi
+  std::pair<std::wstring const ,int> *v17; // [rsp+20h] [rbp-38h]
+  std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const ,int> > > > resulta; // [rsp+60h] [rbp+8h] BYREF
+
+  try
+  {
+    Myhead = this->_Myhead;
+    Parent = this->_Myhead->_Parent;
+LABEL_2:
+    v8 = 1;
+    while ( !Parent->_Isnil )
+    {
+      Myhead = Parent;
+      if ( (int)std::wstring::compare((std::wstring *)&_Newnode->first, &Parent->_Myval.first) < 0 )
+      {
+        Parent = Parent->_Left;
+        goto LABEL_2;
+      }
+      v8 = 0;
+      Parent = Parent->_Right;
+    }
+    Right = Myhead;
+    if ( v8 )
+    {
+      if ( Myhead == this->_Myhead->_Left )
+      {
+        result->first = (std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const ,int> > > >)std::_Tree<std::_Tmap_traits<std::wstring,int,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,int>>,0>>::_Insert_at<std::pair<std::wstring const,int> &,std::_Tree_node<std::pair<std::wstring const,int>,void *> *>(this, &resulta, 1, Myhead, v17, _Leftish)->_Ptr;
+        result->second = 1;
+        return result;
+      }
+      if ( Myhead->_Isnil )
+      {
+        Right = Myhead->_Right;
+      }
+      else
+      {
+        Left = Myhead->_Left;
+        if ( Myhead->_Left->_Isnil )
+        {
+          for ( i = Myhead->_Parent; !i->_Isnil && Right == i->_Left; i = i->_Parent )
+            Right = i;
+          if ( !Right->_Isnil )
+            Right = i;
+        }
+        else
+        {
+          do
+          {
+            Right = Left;
+            Left = Left->_Right;
+          }
+          while ( !Left->_Isnil );
+        }
+      }
+    }
+    if ( (int)std::wstring::compare((std::wstring *)&Right->_Myval.first, &_Newnode->first) >= 0 )
+    {
+      v16 = _Leftish;
+      std::wstring::_Tidy((std::wstring *)&_Leftish->_Myval.first, 1, 0LL);
+      operator delete(v16);
+      result->first._Ptr = Right;
+      result->second = 0;
+    }
+    else
+    {
+      result->first = (std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<std::wstring const ,int> > > >)std::_Tree<std::_Tmap_traits<std::wstring,int,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,int>>,0>>::_Insert_at<std::pair<std::wstring const,int> &,std::_Tree_node<std::pair<std::wstring const,int>,void *> *>(this, &resulta, v8, Myhead, v17, _Leftish)->_Ptr;
+      result->second = 1;
+    }
+    v13 = result;
+  }
+  catch ( ... )
+  {
+    std::_Tree<std::_Tmap_traits<std::wstring,int,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,int>>,0>>::_Destroy_if_not_nil(
+      v12,
+      _Leftish);
+    throw;
+  }
+  return v13;
+}

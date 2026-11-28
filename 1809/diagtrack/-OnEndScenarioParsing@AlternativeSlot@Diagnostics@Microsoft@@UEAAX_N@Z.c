@@ -1,0 +1,73 @@
+/*
+ * XREFs of ?OnEndScenarioParsing@AlternativeSlot@Diagnostics@Microsoft@@UEAAX_N@Z @ 0x180195A80
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie @ 0x18000B530 (__security_check_cookie.c)
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180012B7C (-_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x18002C400 (_guard_dispatch_icall_nop.c)
+ *     _TlgKeywordOn @ 0x180046A8C (_TlgKeywordOn.c)
+ *     _TlgWrite @ 0x180046AB4 (_TlgWrite.c)
+ *     ?FindTraceByScenarioIdAndHash@TraceSlot@Diagnostics@Microsoft@@QEBA_NAEBU_GUID@@AEB_KPEAV?$shared_ptr@UCacheTraceInfo@Diagnostics@Microsoft@@@std@@_N@Z @ 0x180189EC0 (-FindTraceByScenarioIdAndHash@TraceSlot@Diagnostics@Microsoft@@QEBA_NAEBU_GUID@@AEB_KPEAV-$share.c)
+ */
+
+void __fastcall Microsoft::Diagnostics::AlternativeSlot::OnEndScenarioParsing(
+        Microsoft::Diagnostics::AlternativeSlot *this,
+        char a2)
+{
+  const GUID *v2; // r9
+  const struct _TlgProvider_t *v4; // rcx
+  const GUID *v5; // r8
+  __int64 v6; // rax
+  __int64 v7; // rax
+  int v8; // eax
+  __int64 v9; // [rsp+30h] [rbp-48h] BYREF
+  _BYTE pData[32]; // [rsp+38h] [rbp-40h] BYREF
+  char *v11; // [rsp+58h] [rbp-20h]
+  int v12; // [rsp+60h] [rbp-18h]
+  int v13; // [rsp+64h] [rbp-14h]
+  wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
+  char v15; // [rsp+88h] [rbp+10h] BYREF
+
+  v15 = a2;
+  LOBYTE(v2) = a2;
+  if ( hProvider > 4u && TlgKeywordOn((TraceLoggingHProvider)&hProvider, 0x48uLL) )
+  {
+    v13 = 0;
+    v11 = &v15;
+    v12 = 1;
+    TlgWrite(v4, &unk_1802B6DBF, v5, v2, 3u, (EVENT_DATA_DESCRIPTOR *)pData);
+    LOBYTE(v2) = v15;
+  }
+  if ( !(_BYTE)v2 )
+  {
+    v6 = *((_QWORD *)this + 1) - *(_QWORD *)&GUID_NULL.Data1;
+    if ( !v6 )
+      v6 = *((_QWORD *)this + 2) - *(_QWORD *)GUID_NULL.Data4;
+    if ( v6 )
+    {
+      v9 = *((_QWORD *)this + 3);
+      if ( !Microsoft::Diagnostics::TraceSlot::FindTraceByScenarioIdAndHash(
+              (__int64)this,
+              (__int64)this + 8,
+              &v9,
+              0LL,
+              0) )
+      {
+        v7 = *(_QWORD *)this;
+        v9 = 0LL;
+        v8 = (*(__int64 (__fastcall **)(Microsoft::Diagnostics::AlternativeSlot *, GUID *, GUID *, __int64 *))(v7 + 32))(
+               this,
+               &GUID_NULL,
+               &GUID_NULL,
+               &v9);
+        if ( v8 < 0 )
+          wil::details::in1diag3::_Log_Hr(
+            retaddr,
+            624LL,
+            (__int64)"onecore\\base\\telemetry\\utc\\service\\scenarios\\tracing\\alternativeslot.cpp",
+            (const char *)(unsigned int)v8);
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+/*
+ * XREFs of __anonymous_namespace_::GetStickyNotesMajorAndMinorApplicationVersionNumber_::_1_::dtor$4 @ 0x1800DC5DA
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall _anonymous_namespace_::GetStickyNotesMajorAndMinorApplicationVersionNumber_::_1_::dtor_4(
+        __int64 a1,
+        __int64 a2)
+{
+  return Microsoft::WRL::ComPtr<ApplicationTheme::IAppThemeApiStatics>::~ComPtr<ApplicationTheme::IAppThemeApiStatics>(a2 + 72);
+}

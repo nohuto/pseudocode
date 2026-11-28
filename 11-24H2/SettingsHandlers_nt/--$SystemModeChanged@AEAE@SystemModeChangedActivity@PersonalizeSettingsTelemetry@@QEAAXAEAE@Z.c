@@ -1,0 +1,41 @@
+/*
+ * XREFs of ??$SystemModeChanged@AEAE@SystemModeChangedActivity@PersonalizeSettingsTelemetry@@QEAAXAEAE@Z @ 0x1801E10DC
+ * Callers:
+ *     ?set_SystemUsesLightMode@ColorSingleton@Personalization@SystemSettings@@SAJE@Z @ 0x1801E2744 (-set_SystemUsesLightMode@ColorSingleton@Personalization@SystemSettings@@SAJE@Z.c)
+ * Callees:
+ *     ??$Write@U?$_tlgWrapperByVal@$00@@U?$_tlgWrapperByVal@$07@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$00@@AEBU?$_tlgWrapperByVal@$07@@@Z @ 0x180001CC0 (--$Write@U-$_tlgWrapperByVal@$00@@U-$_tlgWrapperByVal@$07@@@-$_tlgWriteTemplate@$$A6AJPEBU_tlgPr.c)
+ *     _tlgKeywordOn @ 0x1800459DC (_tlgKeywordOn.c)
+ *     ?Provider@PersonalizeSettingsLogging@@SAPEBU_tlgProvider_t@@XZ @ 0x18005A190 (-Provider@PersonalizeSettingsLogging@@SAPEBU_tlgProvider_t@@XZ.c)
+ */
+
+char __fastcall PersonalizeSettingsTelemetry::SystemModeChangedActivity::SystemModeChanged<unsigned char &>(
+        __int64 a1,
+        _BYTE *a2)
+{
+  const struct _tlgProvider_t *v4; // rax
+  __int64 v5; // rcx
+  __int64 v6; // r9
+  __int64 v7; // r8
+  bool v9; // [rsp+40h] [rbp+8h] BYREF
+  __int64 v10; // [rsp+50h] [rbp+18h] BYREF
+
+  v4 = PersonalizeSettingsLogging::Provider();
+  if ( *(_DWORD *)v4 > 5u )
+  {
+    LOBYTE(v4) = tlgKeywordOn((__int64)v4, 0x400000000000LL);
+    if ( (_BYTE)v4 )
+    {
+      v7 = *(_QWORD *)(a1 + 272);
+      v9 = *a2 != 0;
+      v10 = 50331648LL;
+      LOBYTE(v4) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<1>,_tlgWrapperByVal<8>>(
+                     v5,
+                     byte_1803A87FE,
+                     (const GUID *)(v7 + 8),
+                     v6,
+                     (__int64)&v9,
+                     (__int64)&v10);
+    }
+  }
+  return (char)v4;
+}

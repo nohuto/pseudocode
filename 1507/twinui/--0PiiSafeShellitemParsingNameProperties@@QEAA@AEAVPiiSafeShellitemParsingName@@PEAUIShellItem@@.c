@@ -1,0 +1,40 @@
+/*
+ * XREFs of ??0PiiSafeShellitemParsingNameProperties@@QEAA@AEAVPiiSafeShellitemParsingName@@PEAUIShellItem@@@Z @ 0x180514FD8
+ * Callers:
+ *     ?CommandHandlerInvoke_@FileExplorerTelemetry@@QEBAXW4EXPLORER_COMMAND_SQM_ID@@W4EXPLORER_COMMAND_SQM_INVOCATION_LOCATION@@KHPEAUIShellItem@@PEAUIUnknown@@K@Z @ 0x18000419C (-CommandHandlerInvoke_@FileExplorerTelemetry@@QEBAXW4EXPLORER_COMMAND_SQM_ID@@W4EXPLORER_COMMAND.c)
+ * Callees:
+ *     ??4?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAG$0A@$$T@details@wil@@@details@wil@@@wil@@QEAAAEAV01@$$QEAV01@@Z @ 0x1800D8890 (--4-$unique_any_t@V-$unique_storage@U-$resource_policy@PEAGP6AXPEAX@Z$1-CoTaskMemFree@@YAX0@ZU-$.c)
+ *     ?EnsurePiiSafe@PiiSafeShellitemParsingName@@AEAAXXZ @ 0x180515178 (-EnsurePiiSafe@PiiSafeShellitemParsingName@@AEAAXXZ.c)
+ *     ?PopulateBasicFields@PiiSafeShellitemParsingNameProperties@@AEAAXPEAUIShellItem@@@Z @ 0x180515B14 (-PopulateBasicFields@PiiSafeShellitemParsingNameProperties@@AEAAXPEAUIShellItem@@@Z.c)
+ *     details::safemake_cotaskmem_string_nothrow @ 0x180515E20 (details--safemake_cotaskmem_string_nothrow.c)
+ */
+
+PiiSafeShellitemParsingNameProperties *__fastcall PiiSafeShellitemParsingNameProperties::PiiSafeShellitemParsingNameProperties(
+        PiiSafeShellitemParsingNameProperties *this,
+        struct PiiSafeShellitemParsingName *a2,
+        struct IShellItem *a3)
+{
+  _QWORD *v6; // rax
+  LPVOID pv; // [rsp+30h] [rbp+8h] BYREF
+
+  *(_QWORD *)this = 0LL;
+  *((_QWORD *)this + 1) = 0LL;
+  *((_QWORD *)this + 2) = 0LL;
+  *((_QWORD *)this + 3) = 0LL;
+  *((_QWORD *)this + 4) = 0LL;
+  *((_QWORD *)this + 5) = 0LL;
+  *((_QWORD *)this + 6) = 0LL;
+  *((_DWORD *)this + 14) = 0;
+  *((_BYTE *)this + 60) = 0;
+  v6 = (_QWORD *)details::safemake_cotaskmem_string_nothrow(&pv, *(_QWORD *)a2);
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,0,std::nullptr_t>>>::operator=(
+    (_QWORD *)this + 4,
+    v6);
+  if ( pv )
+    CoTaskMemFree(pv);
+  PiiSafeShellitemParsingName::EnsurePiiSafe(a2);
+  *((_DWORD *)this + 14) = *((_DWORD *)a2 + 3);
+  if ( a3 )
+    PiiSafeShellitemParsingNameProperties::PopulateBasicFields(this, a3);
+  return this;
+}

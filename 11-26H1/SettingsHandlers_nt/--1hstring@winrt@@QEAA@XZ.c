@@ -1,0 +1,62 @@
+/*
+ * XREFs of ??1hstring@winrt@@QEAA@XZ @ 0x1800DD260
+ * Callers:
+ *     _AreStickersOnCurrentWallpaper_::_1_::dtor$3 @ 0x18027F841 (_AreStickersOnCurrentWallpaper_--_1_--dtor$3.c)
+ *     _AreStickersPresentOnWallpaper_::_1_::dtor$0 @ 0x18027F853 (_AreStickersPresentOnWallpaper_--_1_--dtor$0.c)
+ *     _AreStickersPresentOnWallpaper_::_1_::dtor$5 @ 0x18027F89B (_AreStickersPresentOnWallpaper_--_1_--dtor$5.c)
+ *     _IsImageInDesktopSpotlightLocationCommonCheck_::_1_::dtor$2 @ 0x18027FC4E (_IsImageInDesktopSpotlightLocationCommonCheck_--_1_--dtor$2.c)
+ *     _SystemSettings::Personalization::TextInput_CopilotHWKeyAppPicker::Invoke_::_1_::dtor$3 @ 0x18027FCF0 (_SystemSettings--Personalization--TextInput_CopilotHWKeyAppPicker--Invoke_--_1_--dtor$3.c)
+ *     _winrt::impl::consume_Windows_Foundation_IReference_winrt::Windows::Foundation::IReference_winrt::hstring__winrt::hstring_::Value_::_1_::dtor$0 @ 0x18027FE76 (_winrt--impl--consume_Windows_Foundation_IReference_winrt--Windows--Foundation--IReference_winrt.c)
+ *     _std::pair_winrt::hstring_const__winrt::hstring_::pair_winrt::hstring_const__winrt::hstring__unsigned_short_const___const_&_unsigned_short_const___const_&_0__::_1_::dtor$0 @ 0x180280457 (_std--pair_winrt--hstring_const__winrt--hstring_--pair_winrt--hstring_const__winrt--hstring__uns.c)
+ *     _SystemSettings::DataModel::CopilotHWKeyAppItemSingleton::SelectClicked_::_1_::dtor$0 @ 0x18028048D (_SystemSettings--DataModel--CopilotHWKeyAppItemSingleton--SelectClicked_--_1_--dtor$0.c)
+ *     _winrt::make_SystemSettings::Personalization::LockScreenWidgetSetting::WidgetInteractionAnalyticsInfo_unsigned_short_const___const_&_std::map_winrt::hstring_winrt::hstring_std::less_winrt::hstring__std::allocator_std::pair_winrt::hstring_const__winrt::hstring________::_1_::dtor$4 @ 0x180280648 (_winrt--make_SystemSettings--Personalization--LockScreenWidgetSetting--WidgetIntera_ea_180280648.c)
+ *     _SystemSettings::Personalization::LockScreenWidgetsPlatformInstall::LockScreenWidgetsPlatformInstall_::_1_::dtor$1 @ 0x1802808E4 (_SystemSettings--Personalization--LockScreenWidgetsPlatformInstall--LockScreenWidgetsPlatformIns.c)
+ *     _SystemSettings::Personalization::LockScreenWidgetsPlatformInstall::LockScreenWidgetsPlatformInstall_::_1_::dtor$2 @ 0x1802808FD (_SystemSettings--Personalization--LockScreenWidgetsPlatformInstall--LockScreenWidge_ea_1802808FD.c)
+ *     _SystemSettings::Personalization::LockScreenWidgetSetting::WidgetInteractionAnalyticsInfo::WidgetInteractionAnalyticsInfo_::_1_::dtor$2 @ 0x180280928 (_SystemSettings--Personalization--LockScreenWidgetSetting--WidgetInteractionAnalyti_ea_180280928.c)
+ *     _SystemSettings::Personalization::LockScreenWidgetRemoveButton::_LockScreenWidgetRemoveButton_::_1_::dtor$2 @ 0x18028093E (_SystemSettings--Personalization--LockScreenWidgetRemoveButton--_LockScreenWidgetRe_ea_18028093E.c)
+ *     _SystemSettings::Personalization::LockScreenWidgetsList::SetWidgetPositionBasedOnCurrentList_::_1_::dtor$3 @ 0x180280A79 (_SystemSettings--Personalization--LockScreenWidgetsList--SetWidgetPositionBasedOnCu_ea_180280A79.c)
+ *     __lambda_c63df5938b5e32cbd3483994e088b3e3_::operator()_::_1_::dtor$4 @ 0x180280A8B (__lambda_c63df5938b5e32cbd3483994e088b3e3_--operator()_--_1_--dtor$4.c)
+ *     _SystemSettings::Personalization::LockScreenHelper::ApplyUserSettingMigrationFlagIfNeeded_::_1_::dtor$11 @ 0x180280AC1 (_SystemSettings--Personalization--LockScreenHelper--ApplyUserSettingMigrationFlagIf_ea_180280AC1.c)
+ *     _SystemSettings::Personalization::TextInput_CopilotHardwareKeyboardChoice::SetAppsList_::_1_::dtor$9 @ 0x180280C07 (_SystemSettings--Personalization--TextInput_CopilotHardwareKeyboardChoice--SetAppsL_ea_180280C07.c)
+ *     _SystemSettings::Personalization::LockScreenHelper::ApplyUserSettingMigrationFlagIfNeeded_::_1_::dtor$7 @ 0x180280D4B (_SystemSettings--Personalization--LockScreenHelper--ApplyUserSettingMigrationFlagIf_ea_180280D4B.c)
+ *     _LogDesktopBackgroundInfo_::_1_::dtor$1 @ 0x180280D5D (_LogDesktopBackgroundInfo_--_1_--dtor$1.c)
+ *     _SystemSettings::Personalization::LockScreenWidgetSetting::DeleteWidgetAsync$_ResumeCoro$1_::_1_::dtor$12 @ 0x180280FC4 (_SystemSettings--Personalization--LockScreenWidgetSetting--DeleteWidgetAsync$_Resum_ea_180280FC4.c)
+ *     _SystemSettings::Personalization::LockScreenWidgetSetting::DeleteWidgetInstanceAndClearPropertiesAsync$_ResumeCoro$1_::_1_::dtor$0 @ 0x1802813B3 (_SystemSettings--Personalization--LockScreenWidgetSetting--DeleteWidgetInstanceAndC_ea_1802813B3.c)
+ *     _LockScreenWidgetPackageHelperBase::GetVolumeToInstallPackageAsync$_ResumeCoro$1_::_1_::dtor$17 @ 0x180281A44 (_LockScreenWidgetPackageHelperBase--GetVolumeToInstallPackageAsync$_ResumeCoro$1_--_1_--dtor$17.c)
+ *     _LockScreenWidgetPackageHelperBase::GetVolumeToInstallPackageAsync$_ResumeCoro$1_::_1_::dtor$18 @ 0x180281A79 (_LockScreenWidgetPackageHelperBase--GetVolumeToInstallPackageAsync$_ResumeCoro$1_--_1_--dtor$18.c)
+ *     _SystemSettings::Personalization::LockScreenWidgetsList::GetWidgetIndex_::_1_::dtor$2 @ 0x180281BF8 (_SystemSettings--Personalization--LockScreenWidgetsList--GetWidgetIndex_--_1_--dtor$2.c)
+ *     _SystemSettings::Personalization::GetAppNameFromAumid_::_1_::dtor$10 @ 0x180281CDA (_SystemSettings--Personalization--GetAppNameFromAumid_--_1_--dtor$10.c)
+ *     _LockScreenWidgetPackageHelperBase::InstallInboxedPackageAsync$_ResumeCoro$1_::_1_::dtor$40 @ 0x18028224A (_LockScreenWidgetPackageHelperBase--InstallInboxedPackageAsync$_ResumeCoro$1_--_1_--dtor$40.c)
+ *     _SystemSettings::Personalization::LockScreenWidgetsPlatformInstall::SubtitleResourceName_::_1_::dtor$0 @ 0x1802823DD (_SystemSettings--Personalization--LockScreenWidgetsPlatformInstall--SubtitleResourceName_--_1_--.c)
+ *     _LockScreenWidgetPackageHelperBase::IsEdgePackageInstalled_::_1_::dtor$0 @ 0x1802825AA (_LockScreenWidgetPackageHelperBase--IsEdgePackageInstalled_--_1_--dtor$0.c)
+ *     _LockScreenWidgetPackageHelperBase::IsEdgePackageInstalled_::_1_::dtor$1 @ 0x1802825D7 (_LockScreenWidgetPackageHelperBase--IsEdgePackageInstalled_--_1_--dtor$1.c)
+ *     _LockScreenWidgetPackageHelperBase::IsEdgePackageInstalled_::_1_::dtor$2 @ 0x180282604 (_LockScreenWidgetPackageHelperBase--IsEdgePackageInstalled_--_1_--dtor$2.c)
+ *     _LockScreenWidgetPackageHelperBase::IsEdgePackageInstalled_::_1_::dtor$3 @ 0x180282631 (_LockScreenWidgetPackageHelperBase--IsEdgePackageInstalled_--_1_--dtor$3.c)
+ *     _LockScreenWidgetPackageHelperBase::IsEdgePackageInstalled_::_1_::dtor$4 @ 0x18028265E (_LockScreenWidgetPackageHelperBase--IsEdgePackageInstalled_--_1_--dtor$4.c)
+ *     _LockScreenWidgetPackageHelperBase::IsFileSystemSupported_::_1_::dtor$2 @ 0x18028269D (_LockScreenWidgetPackageHelperBase--IsFileSystemSupported_--_1_--dtor$2.c)
+ *     _winrt::impl::consume_Windows_Foundation_Collections_IMap_winrt::Windows::Foundation::Collections::IMap_winrt::hstring_winrt::hstring__winrt::hstring_winrt::hstring_::Lookup_::_1_::dtor$0 @ 0x1802828F7 (_winrt--impl--consume_Windows_Foundation_Collections_IMap_winrt--Windows--Foundatio_ea_1802828F7.c)
+ *     _SystemSettings::Personalization::LockScreenWidgetSetting::NotifyWidgetPinned$_ResumeCoro$1_::_1_::dtor$4 @ 0x180283065 (_SystemSettings--Personalization--LockScreenWidgetSetting--NotifyWidgetPinned$_Resu_ea_180283065.c)
+ *     _SystemSettings::Personalization::LockScreenWidgetPicker::Open$_ResumeCoro$1_::_1_::dtor$5 @ 0x1802832C5 (_SystemSettings--Personalization--LockScreenWidgetPicker--Open$_ResumeCoro$1_--_1_--dtor$5.c)
+ *     _SystemSettings::Personalization::LockScreenWidgetsList::ReloadLockScreenWidgetsList$_ResumeCoro$1_::_1_::dtor$0 @ 0x180283525 (_SystemSettings--Personalization--LockScreenWidgetsList--ReloadLockScreenWidgetsList$_ResumeCoro.c)
+ *     _SystemSettings::Personalization::LockScreenWidgetsList::ReloadLockScreenWidgetsList$_ResumeCoro$1_::_1_::dtor$17 @ 0x180283813 (_SystemSettings--Personalization--LockScreenWidgetsList--ReloadLockScreenWidgetsLis_ea_180283813.c)
+ *     _SystemSettings::Personalization::LockScreenWidgetsList::ReloadLockScreenWidgetsList$_ResumeCoro$1_::_1_::dtor$25 @ 0x1802838A9 (_SystemSettings--Personalization--LockScreenWidgetsList--ReloadLockScreenWidgetsLis_ea_1802838A9.c)
+ *     _SystemSettings::DataModel::CopilotHWKeyAppItem::RuntimeClassInitialize_::_1_::dtor$3 @ 0x18028445E (_SystemSettings--DataModel--CopilotHWKeyAppItem--RuntimeClassInitialize_--_1_--dtor$3.c)
+ *     _LockScreenWidgetPackageHelperBase::TryInstallStoreApplicationAsync_::_1_::dtor$2 @ 0x1802848DF (_LockScreenWidgetPackageHelperBase--TryInstallStoreApplicationAsync_--_1_--dtor$2.c)
+ *     _LockScreenWidgetPackageHelperBase::TryInstallStoreApplicationAsync_::_1_::dtor$3 @ 0x1802848F1 (_LockScreenWidgetPackageHelperBase--TryInstallStoreApplicationAsync_--_1_--dtor$3.c)
+ *     _SystemSettings::Personalization::LockScreenWidgetsPlatformInstall::UpdateInstallationState_::_1_::dtor$0 @ 0x180284A01 (_SystemSettings--Personalization--LockScreenWidgetsPlatformInstall--UpdateInstallationState_--_1.c)
+ *     _SystemSettings::DataModel::CopilotHWKeyAppItem::RuntimeClassInitialize_::_1_::dtor$2 @ 0x1802851E3 (_SystemSettings--DataModel--CopilotHWKeyAppItem--RuntimeClassInitialize_--_1_--dtor$2.c)
+ *     _SystemSettings::DataModel::CopilotHWKeyAppItem::RuntimeClassInitialize_::_1_::dtor$1 @ 0x1802851F5 (_SystemSettings--DataModel--CopilotHWKeyAppItem--RuntimeClassInitialize_--_1_--dtor$1.c)
+ *     _SystemSettings::Personalization::TextInput_CopilotHardwareKeyboardChoice::SetAppsList_::_1_::dtor$1 @ 0x180285616 (_SystemSettings--Personalization--TextInput_CopilotHardwareKeyboardChoice--SetAppsL_ea_180285616.c)
+ *     _SystemSettings::Personalization::TextInput_CopilotHardwareKeyboardChoice::SetAppsList_::_1_::dtor$10 @ 0x18028564C (_SystemSettings--Personalization--TextInput_CopilotHardwareKeyboardChoice--SetAppsL_ea_18028564C.c)
+ *     _SystemSettings::Personalization::TextInput_CopilotHardwareKeyboardChoice::SetAppsList_::_1_::dtor$11 @ 0x18028565E (_SystemSettings--Personalization--TextInput_CopilotHardwareKeyboardChoice--SetAppsL_ea_18028565E.c)
+ *     _SystemSettings::Personalization::TextInput_CopilotHardwareKeyboardChoice::SetAppsList_::_1_::dtor$12 @ 0x180285670 (_SystemSettings--Personalization--TextInput_CopilotHardwareKeyboardChoice--SetAppsL_ea_180285670.c)
+ *     _SystemSettings::DataModel::CopilotHWKeyAppItem::RuntimeClassInitialize_::_1_::dtor$0 @ 0x180286550 (_SystemSettings--DataModel--CopilotHWKeyAppItem--RuntimeClassInitialize_--_1_--dtor$0.c)
+ * Callees:
+ *     <none>
+ */
+
+// attributes: thunk
+void __fastcall winrt::hstring::~hstring(winrt::hstring *this)
+{
+  winrt::handle_type<winrt::impl::hstring_traits>::close(this);
+}

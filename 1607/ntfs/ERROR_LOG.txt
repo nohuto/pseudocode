@@ -1,0 +1,3 @@
+[EXCEPTION] NtOfsPostNewLength @ 0x1C00B14E8: Hex-Rays returned no pseudocode for 0x1C00B14E8
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x1C00B14E8'), <traceback object at 0x000001F9558DDAC0>)
+

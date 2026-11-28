@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??_E?$RuntimeClass@U?$RuntimeClassFlags@$01@WRL@Microsoft@@VCWRLExecuteCommandBase@@UIInitializeCommand@@@WRL@Microsoft@@UEAAPEAXI@Z @ 0x18018D960
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1CWRLExecuteCommandBase@@MEAA@XZ @ 0x18018D86C (--1CWRLExecuteCommandBase@@MEAA@XZ.c)
+ */
+
+CWRLExecuteCommandBase *__fastcall Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CWRLExecuteCommandBase,IInitializeCommand>::`vector deleting destructor'(
+        CWRLExecuteCommandBase *a1,
+        char a2)
+{
+  *((_DWORD *)a1 + 35) = -1073741823;
+  CWRLExecuteCommandBase::~CWRLExecuteCommandBase(a1);
+  if ( (a2 & 1) != 0 )
+    operator delete(a1);
+  return a1;
+}

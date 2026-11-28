@@ -1,0 +1,39 @@
+/*
+ * XREFs of sub_1800C2228 @ 0x1800C2228
+ * Callers:
+ *     sub_180017568 @ 0x180017568 (sub_180017568.c)
+ *     sub_180017DD8 @ 0x180017DD8 (sub_180017DD8.c)
+ *     sub_18007C7A0 @ 0x18007C7A0 (sub_18007C7A0.c)
+ *     sub_18012C730 @ 0x18012C730 (sub_18012C730.c)
+ *     sub_180283E68 @ 0x180283E68 (sub_180283E68.c)
+ *     sub_18028F5DC @ 0x18028F5DC (sub_18028F5DC.c)
+ *     sub_18029EFC0 @ 0x18029EFC0 (sub_18029EFC0.c)
+ *     sub_1803020B8 @ 0x1803020B8 (sub_1803020B8.c)
+ *     sub_1803026D4 @ 0x1803026D4 (sub_1803026D4.c)
+ *     sub_180340A8C @ 0x180340A8C (sub_180340A8C.c)
+ *     sub_1803441F8 @ 0x1803441F8 (sub_1803441F8.c)
+ *     sub_18038FD44 @ 0x18038FD44 (sub_18038FD44.c)
+ *     sub_18039E03C @ 0x18039E03C (sub_18039E03C.c)
+ *     sub_18039E9C4 @ 0x18039E9C4 (sub_18039E9C4.c)
+ *     sub_1803DC830 @ 0x1803DC830 (sub_1803DC830.c)
+ *     sub_1803E1B24 @ 0x1803E1B24 (sub_1803E1B24.c)
+ *     sub_1803E1B90 @ 0x1803E1B90 (sub_1803E1B90.c)
+ *     sub_1803F33E0 @ 0x1803F33E0 (sub_1803F33E0.c)
+ *     sub_180424008 @ 0x180424008 (sub_180424008.c)
+ *     sub_180424068 @ 0x180424068 (sub_180424068.c)
+ *     sub_180424110 @ 0x180424110 (sub_180424110.c)
+ *     sub_1804404E8 @ 0x1804404E8 (sub_1804404E8.c)
+ *     sub_180446834 @ 0x180446834 (sub_180446834.c)
+ *     sub_180446C60 @ 0x180446C60 (sub_180446C60.c)
+ *     sub_180447D84 @ 0x180447D84 (sub_180447D84.c)
+ *     sub_18044A2CC @ 0x18044A2CC (sub_18044A2CC.c)
+ *     sub_18047BDE8 @ 0x18047BDE8 (sub_18047BDE8.c)
+ *     sub_1804F33DC @ 0x1804F33DC (sub_1804F33DC.c)
+ * Callees:
+ *     <none>
+ */
+
+_BOOL8 __fastcall sub_1800C2228(void *a1)
+{
+  return LocalFree(a1) == 0LL;
+}

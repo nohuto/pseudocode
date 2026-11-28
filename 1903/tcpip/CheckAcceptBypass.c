@@ -1,0 +1,136 @@
+/*
+ * XREFs of CheckAcceptBypass @ 0x1C0047F54
+ * Callers:
+ *     WfpAleAuthorizeReceive @ 0x1C0046EAC (WfpAleAuthorizeReceive.c)
+ *     WfpAleAuthorizeAccept @ 0x1C00B23E0 (WfpAleAuthorizeAccept.c)
+ * Callees:
+ *     WfpReportError @ 0x1C00021B4 (WfpReportError.c)
+ *     WfpPoolFree @ 0x1C008149C (WfpPoolFree.c)
+ *     __security_check_cookie @ 0x1C00D3810 (__security_check_cookie.c)
+ *     memset @ 0x1C00D4AC0 (memset.c)
+ *     WfpAleMarshalFqbnValue @ 0x1C015FA70 (WfpAleMarshalFqbnValue.c)
+ */
+
+__int64 __fastcall CheckAcceptBypass(
+        __int64 a1,
+        __int64 a2,
+        __int16 a3,
+        __int64 a4,
+        __int16 a5,
+        char a6,
+        __int64 a7,
+        int a8,
+        _OWORD *a9,
+        _DWORD *a10)
+{
+  unsigned int *v14; // rdx
+  unsigned int v15; // eax
+  unsigned __int16 v16; // r14
+  __int16 v17; // ax
+  bool v18; // zf
+  _QWORD *v19; // rdx
+  __int64 v20; // rcx
+  int v21; // eax
+  __int64 v22; // rcx
+  void *v23; // rcx
+  void *v24; // rax
+  __int64 v25; // rax
+  __int64 v26; // rbx
+  __int64 v27; // rax
+  __int128 v28; // xmm1
+  __int128 v29; // xmm0
+  __int128 v30; // xmm1
+  __int128 v31; // xmm0
+  __int128 v32; // xmm1
+  __int128 v34; // xmm0
+  __int64 v35; // [rsp+20h] [rbp-79h] BYREF
+  _OWORD v36[6]; // [rsp+30h] [rbp-69h] BYREF
+
+  v35 = a7;
+  memset(v36, 0, sizeof(v36));
+  memset(a10, 0, 0x28uLL);
+  v14 = **(unsigned int ***)(a4 + 16);
+  if ( a3 == 2 )
+  {
+    v15 = *v14;
+    v16 = 44;
+    BYTE11(v36[1]) = 4;
+    HIDWORD(v36[1]) = _byteswap_ulong(v15);
+    if ( a6 == 1 )
+      goto LABEL_21;
+  }
+  else
+  {
+    v34 = *(_OWORD *)v14;
+    v16 = 46;
+    BYTE11(v36[1]) = 16;
+    *(_OWORD *)((char *)&v36[1] + 12) = v34;
+  }
+  if ( a3 != 23 || a6 != 58 )
+  {
+    v17 = __ROR2__(a5, 8);
+    goto LABEL_5;
+  }
+LABEL_21:
+  v17 = a5;
+LABEL_5:
+  v18 = (*(_DWORD *)(a2 + 32) & 0x2000) == 0;
+  v19 = *(_QWORD **)(a1 + 496);
+  BYTE10(v36[1]) = a6;
+  WORD4(v36[1]) = v17;
+  v20 = *(_QWORD *)(v35 + 40);
+  *(_QWORD *)&v36[3] = *(_QWORD *)(v35 + 16);
+  DWORD2(v36[3]) = *(_DWORD *)(v20 + 24);
+  v21 = *(_DWORD *)(v20 + 20);
+  v22 = *(_QWORD *)(a1 + 488);
+  HIDWORD(v36[3]) = v21;
+  *((_QWORD *)&v36[0] + 1) = *(_QWORD *)(v22 + 16);
+  LODWORD(v36[0]) = *(unsigned __int16 *)(v22 + 10);
+  *(_QWORD *)&v36[1] = *v19;
+  HIDWORD(v36[2]) = a8;
+  if ( !v18 )
+    LODWORD(v36[4]) = *(_DWORD *)(a2 + 516);
+  v23 = (void *)v19[25];
+  v24 = &gAleNullSid;
+  *((_QWORD *)&v36[5] + 1) = 0LL;
+  LODWORD(v36[5]) = 0;
+  if ( v23 )
+    v24 = v23;
+  *((_QWORD *)&v36[4] + 1) = v24;
+  v25 = v19[12];
+  if ( v25 && (v26 = WfpAleMarshalFqbnValue(*(_QWORD *)(*(_QWORD *)(v25 + 8) + 32LL), &v36[5])) != 0
+    || (v26 = KfdCheckAcceptBypass(v16, v36, &v35, a10)) != 0 )
+  {
+    v27 = *((_QWORD *)&v36[5] + 1);
+  }
+  else
+  {
+    if ( !(_DWORD)v35 )
+    {
+      a10[7] |= 8u;
+      *a10 = 7;
+    }
+    v27 = 0LL;
+    v28 = v36[1];
+    *a9 = v36[0];
+    v29 = v36[2];
+    a9[1] = v28;
+    v30 = v36[3];
+    a9[2] = v29;
+    v31 = v36[4];
+    a9[3] = v30;
+    v32 = v36[5];
+    a9[4] = v31;
+    a9[5] = v32;
+    *((_QWORD *)&v36[5] + 1) = 0LL;
+  }
+  if ( v27 )
+  {
+    WfpPoolFree((char *)&v36[5] + 8);
+    *((_QWORD *)&v36[5] + 1) = 0LL;
+    LODWORD(v36[5]) = 0;
+  }
+  if ( v26 )
+    WfpReportError(v26, (int)"CheckAcceptBypass");
+  return v26;
+}

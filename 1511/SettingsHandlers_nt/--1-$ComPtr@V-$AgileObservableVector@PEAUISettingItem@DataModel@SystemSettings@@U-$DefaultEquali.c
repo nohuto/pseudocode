@@ -1,0 +1,68 @@
+/*
+ * XREFs of ??1?$ComPtr@V?$AgileObservableVector@PEAUISettingItem@DataModel@SystemSettings@@U?$DefaultEqualityPredicate@PEAUISettingItem@DataModel@SystemSettings@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUISettingItem@DataModel@SystemSettings@@@5678@@Internal@Collections@Foundation@Windows@@@WRL@Microsoft@@QEAA@XZ @ 0x1800291C4
+ * Callers:
+ *     _SystemSettings::Personalization::CBackgroundSingleton::_CBackgroundSingleton_::_1_::dtor$3 @ 0x18000A5DF (_SystemSettings--Personalization--CBackgroundSingleton--_CBackgroundSingleton_--_1_--dtor$3.c)
+ *     _SystemSettings::DataModel::CBatterySaverUsageDataDuration::GetPossibleValues_::_1_::dtor$2 @ 0x180057076 (_SystemSettings--DataModel--CBatterySaverUsageDataDuration--GetPossibleValues_--_1_--dtor$2.c)
+ *     _SystemSettings::DataModel::CConnectionAddVPNSetting::_GetProviderList_::_1_::dtor$2 @ 0x180068D16 (_SystemSettings--DataModel--CConnectionAddVPNSetting--_GetProviderList_--_1_--dtor$2.c)
+ *     _SystemSettings::DataModel::CDirectAccessSiteOverrideSetting::GetPossibleValues_::_1_::dtor$3 @ 0x18006A552 (_SystemSettings--DataModel--CDirectAccessSiteOverrideSetting--GetPossibleValues_--_1_--dtor$3.c)
+ *     _SystemSettings::DataModel::CAccessPointListSetting::GetPossibleAuthenticationValues_::_1_::dtor$2 @ 0x18007C87C (_SystemSettings--DataModel--CAccessPointListSetting--GetPossibleAuthenticationValue_ea_18007C87C.c)
+ *     _SystemSettings::DataModel::CAccessPointListSetting::GetPossibleValues_::_1_::dtor$2 @ 0x18007CB2F (_SystemSettings--DataModel--CAccessPointListSetting--GetPossibleValues_--_1_--dtor$2.c)
+ *     _SystemSettings::DataModel::CAccessPointListSetting::_AddResourceStringToVector_::_1_::dtor$2 @ 0x1800810F4 (_SystemSettings--DataModel--CAccessPointListSetting--_AddResourceStringToVector_--_1_--dtor$2.c)
+ *     _SystemSettings::DataModel::CNetworkSelectionSetting::_GetRoamingList_::_1_::dtor$2 @ 0x180082F0D (_SystemSettings--DataModel--CNetworkSelectionSetting--_GetRoamingList_--_1_--dtor$2.c)
+ *     _SystemSettings::DataModel::CConnectionVPNDialog::GetProperty_::_1_::dtor$2 @ 0x1800A22A5 (_SystemSettings--DataModel--CConnectionVPNDialog--GetProperty_--_1_--dtor$2.c)
+ *     _SystemSettings::DataModel::CConnectionEditVPNSetting::_GetProviderList_::_1_::dtor$0 @ 0x1800AAF91 (_SystemSettings--DataModel--CConnectionEditVPNSetting--_GetProviderList_--_1_--dtor$0.c)
+ *     _SystemSettings::DataModel::CConnectionEditVPNSetting::_GetServerList_::_1_::dtor$2 @ 0x1800AB210 (_SystemSettings--DataModel--CConnectionEditVPNSetting--_GetServerList_--_1_--dtor$2.c)
+ *     _SystemSettings::DataModel::CDisplayDuplicate::CDisplayDuplicate_::_1_::dtor$1 @ 0x1800BB6D5 (_SystemSettings--DataModel--CDisplayDuplicate--CDisplayDuplicate_--_1_--dtor$1.c)
+ *     _SystemSettings::DataModel::CDisplayResolution::CDisplayResolution_::_1_::dtor$2 @ 0x1800BBDA5 (_SystemSettings--DataModel--CDisplayResolution--CDisplayResolution_--_1_--dtor$2.c)
+ *     _SystemSettings::DataModel::DisplayDPIOverride::DisplayDPIOverride_::_1_::dtor$2 @ 0x1800BC12A (_SystemSettings--DataModel--DisplayDPIOverride--DisplayDPIOverride_--_1_--dtor$2.c)
+ *     _SystemSettings::DataModel::DisplayOrientation::DisplayOrientation_::_1_::dtor$1 @ 0x1800BC1E9 (_SystemSettings--DataModel--DisplayOrientation--DisplayOrientation_--_1_--dtor$1.c)
+ *     _SystemSettings::DataModel::CDisplayDuplicate::_CDisplayDuplicate_::_1_::dtor$1 @ 0x1800BCA73 (_SystemSettings--DataModel--CDisplayDuplicate--_CDisplayDuplicate_--_1_--dtor$1.c)
+ *     _SystemSettings::DataModel::CDisplayResolution::_CDisplayResolution_::_1_::dtor$2 @ 0x1800BD07E (_SystemSettings--DataModel--CDisplayResolution--_CDisplayResolution_--_1_--dtor$2.c)
+ *     _SystemSettings::DataModel::DisplayDPIOverride::_DisplayDPIOverride_::_1_::dtor$2 @ 0x1800BD3A2 (_SystemSettings--DataModel--DisplayDPIOverride--_DisplayDPIOverride_--_1_--dtor$2.c)
+ *     _SystemSettings::DataModel::DisplayOrientation::_DisplayOrientation_::_1_::dtor$1 @ 0x1800BD4A5 (_SystemSettings--DataModel--DisplayOrientation--_DisplayOrientation_--_1_--dtor$1.c)
+ *     _SystemSettings::DataModel::DisplayBrightness::DisplayBrightness_::_1_::dtor$1 @ 0x1800CD419 (_SystemSettings--DataModel--DisplayBrightness--DisplayBrightness_--_1_--dtor$1.c)
+ *     _SystemSettings::DataModel::DisplayBrightness::_scalar_deleting_destructor__::_1_::dtor$1 @ 0x1800CD633 (_SystemSettings--DataModel--DisplayBrightness--_scalar_deleting_destructor__--_1_--dtor$1.c)
+ *     _SystemSettings::DataModel::DisplayScalingOverride::DisplayScalingOverride_::_1_::dtor$2 @ 0x1800CFACF (_SystemSettings--DataModel--DisplayScalingOverride--DisplayScalingOverride_--_1_--dtor$2.c)
+ *     _SystemSettings::DataModel::DisplayScalingOverride::_DisplayScalingOverride_::_1_::dtor$2 @ 0x1800CFDDA (_SystemSettings--DataModel--DisplayScalingOverride--_DisplayScalingOverride_--_1_--dtor$2.c)
+ *     _SystemSettings::DataModel::DisplayMonitorCollection::GetValue_::_1_::dtor$1 @ 0x1800D24E2 (_SystemSettings--DataModel--DisplayMonitorCollection--GetValue_--_1_--dtor$1.c)
+ *     _SystemSettings::DataModel::CShareHistoryCountSetting::CShareHistoryCountSetting_::_1_::dtor$1 @ 0x1800E27ED (_SystemSettings--DataModel--CShareHistoryCountSetting--CShareHistoryCountSetting_--_1_--dtor$1.c)
+ *     _SystemSettings::DataModel::CShareHistoryCountSetting::_CShareHistoryCountSetting_::_1_::dtor$1 @ 0x1800E2CBE (_SystemSettings--DataModel--CShareHistoryCountSetting--_CShareHistoryCountSetting_--_1_--dtor$1.c)
+ *     _SystemSettings::DataModel::CLanguageAddInputMethodSetting::CLanguageAddInputMethodSetting_::_1_::dtor$2 @ 0x1800F8957 (_SystemSettings--DataModel--CLanguageAddInputMethodSetting--CLanguageAddInputMethod_ea_1800F8957.c)
+ *     _SystemSettings::DataModel::CLanguageAddInputMethodSetting::_CLanguageAddInputMethodSetting_::_1_::dtor$2 @ 0x1800F9A6E (_SystemSettings--DataModel--CLanguageAddInputMethodSetting--_CLanguageAddInputMetho_ea_1800F9A6E.c)
+ *     _SystemSettings::DataModel::CLanguageSpellCheckerOptionSetting::GetNamedValue_::_1_::dtor$2 @ 0x1800FE962 (_SystemSettings--DataModel--CLanguageSpellCheckerOptionSetting--GetNamedValue_--_1_--dtor$2.c)
+ *     _SystemSettings::DataModel::CLanguageHandWritingCHStoCHTConversion::GetPossibleValues_::_1_::dtor$0 @ 0x1800FEAFC (_SystemSettings--DataModel--CLanguageHandWritingCHStoCHTConversion--GetPossibleValues_--_1_--dto.c)
+ *     _SystemSettings::DataModel::CLanguageIMEListSettingBase::GetPossibleValues_::_1_::dtor$2 @ 0x18014088F (_SystemSettings--DataModel--CLanguageIMEListSettingBase--GetPossibleValues_--_1_--dtor$2.c)
+ *     _SystemSettings::Personalization::BackgroundChooseBackground::GetPossibleValues_::_1_::dtor$3 @ 0x18014CFA1 (_SystemSettings--Personalization--BackgroundChooseBackground--GetPossibleValues_--_1_--dtor$3.c)
+ *     _SystemSettings::Personalization::BackgroundChooseFit::GetPossibleValues_::_1_::dtor$3 @ 0x18014D342 (_SystemSettings--Personalization--BackgroundChooseFit--GetPossibleValues_--_1_--dtor$3.c)
+ *     _SystemSettings::Personalization::BackgroundCycleSlideshow::GetPossibleValues_::_1_::dtor$3 @ 0x18014D6C1 (_SystemSettings--Personalization--BackgroundCycleSlideshow--GetPossibleValues_--_1_--dtor$3.c)
+ *     _SystemSettings::Personalization::Background_SuggestedColors::GetPossibleValues_::_1_::dtor$0 @ 0x18014D88F (_SystemSettings--Personalization--Background_SuggestedColors--GetPossibleValues_--_1_--dtor$0.c)
+ *     _SystemSettings::Personalization::BackgroundHistory::GetHistory_::_1_::dtor$0 @ 0x1801561D0 (_SystemSettings--Personalization--BackgroundHistory--GetHistory_--_1_--dtor$0.c)
+ *     _SystemSettings::Personalization::CBackgroundSourceManager::_GetValue_FolderList_::_1_::dtor$0 @ 0x180158A42 (_SystemSettings--Personalization--CBackgroundSourceManager--_GetValue_FolderList_--_1_--dtor$0.c)
+ *     _SystemSettings::Personalization::ColorSetting_FromBackgroundImage::GetPossibleValues_::_1_::dtor$0 @ 0x18015B00E (_SystemSettings--Personalization--ColorSetting_FromBackgroundImage--GetPossibleValues_--_1_--dto.c)
+ *     _SystemSettings::Personalization::ColorSetting_SuggestedColors::GetPossibleValues_::_1_::dtor$0 @ 0x18015B364 (_SystemSettings--Personalization--ColorSetting_SuggestedColors--GetPossibleValues_--_1_--dtor$0.c)
+ *     _SystemSettings::Personalization::LockScreenStatusAppList::LockScreenStatusAppList_::_1_::dtor$1 @ 0x18015D34E (_SystemSettings--Personalization--LockScreenStatusAppList--LockScreenStatusAppList_--_1_--dtor$1.c)
+ *     _SystemSettings::Personalization::LockScreenStatusAppList::_LockScreenStatusAppList_::_1_::dtor$1 @ 0x18015D522 (_SystemSettings--Personalization--LockScreenStatusAppList--_LockScreenStatusAppList_ea_18015D522.c)
+ *     _SystemSettings::Personalization::CLockScreenBackground::GetHistory_::_1_::dtor$0 @ 0x18015F4DB (_SystemSettings--Personalization--CLockScreenBackground--GetHistory_--_1_--dtor$0.c)
+ *     _SystemSettings::Personalization::LockScreenChooseBackgroundType::GetPossibleValues_::_1_::dtor$1 @ 0x180160EF5 (_SystemSettings--Personalization--LockScreenChooseBackgroundType--GetPossibleValues_ea_180160EF5.c)
+ *     _SystemSettings::Personalization::CSlideshowSourceManager::_GetValue_FolderList_::_1_::dtor$0 @ 0x18016ADB2 (_SystemSettings--Personalization--CSlideshowSourceManager--_GetValue_FolderList_--_1_--dtor$0.c)
+ *     _SystemSettings::Personalization::CSlideshowSourceManager::_GetValue_PossibleFeedValues_::_1_::dtor$0 @ 0x18016B260 (_SystemSettings--Personalization--CSlideshowSourceManager--_GetValue_PossibleFeedValues_--_1_--d.c)
+ *     _SystemSettings::Personalization::WelcomeScreenBackground::GetCategoryHistory_::_1_::dtor$0 @ 0x18017198C (_SystemSettings--Personalization--WelcomeScreenBackground--GetCategoryHistory_--_1_--dtor$0.c)
+ *     _SystemSettings::Personalization::WelcomeScreenChooseBackgroundCategory::GetPossibleValues_::_1_::dtor$0 @ 0x180172402 (_SystemSettings--Personalization--WelcomeScreenChooseBackgroundCategory--GetPossibleValues_--_1_.c)
+ *     _SystemSettings::Personalization::WelcomeScreenBackground::GetRecentHistory_::_1_::dtor$0 @ 0x1801728A0 (_SystemSettings--Personalization--WelcomeScreenBackground--GetRecentHistory_--_1_--dtor$0.c)
+ *     _SystemSettings::Personalization::CSlideshowFolderHelper::AddFolder_::_1_::dtor$0 @ 0x180176E46 (_SystemSettings--Personalization--CSlideshowFolderHelper--AddFolder_--_1_--dtor$0.c)
+ *     _SystemSettings::Personalization::CSlideshowFolderHelper::GetFolderCount_::_1_::dtor$0 @ 0x180177273 (_SystemSettings--Personalization--CSlideshowFolderHelper--GetFolderCount_--_1_--dtor$0.c)
+ *     _SystemSettings::PenSettings::CDevicesPenSetHandednessConfiguration::GetPossibleValues_::_1_::dtor$2 @ 0x180192FB6 (_SystemSettings--PenSettings--CDevicesPenSetHandednessConfiguration--GetPossibleVal_ea_180192FB6.c)
+ *     _SystemSettings::DataModel::CRadioDataManagerSingleton::BuildRadioInstanceCollection_::_1_::dtor$3 @ 0x1801A163A (_SystemSettings--DataModel--CRadioDataManagerSingleton--BuildRadioInstanceCollectio_ea_1801A163A.c)
+ *     _SystemSettings::DataModel::CAccountPictureSetting::GetHistory_::_1_::dtor$1 @ 0x1801C9C9F (_SystemSettings--DataModel--CAccountPictureSetting--GetHistory_--_1_--dtor$1.c)
+ *     _SystemSettings::DataModel::CDelayLockList::GetPossibleValues_::_1_::dtor$1 @ 0x1801F1AB5 (_SystemSettings--DataModel--CDelayLockList--GetPossibleValues_--_1_--dtor$1.c)
+ *     _CImageWithHistorySetting::UpdateHistory_::_1_::dtor$0 @ 0x1801F5718 (_CImageWithHistorySetting--UpdateHistory_--_1_--dtor$0.c)
+ * Callees:
+ *     <none>
+ */
+
+// attributes: thunk
+__int64 __fastcall Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>>::~ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<SystemSettings::DataModel::ISettingItem *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::ISettingItem *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::ISettingItem *>>>(
+        __int64 a1)
+{
+  return Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(a1);
+}

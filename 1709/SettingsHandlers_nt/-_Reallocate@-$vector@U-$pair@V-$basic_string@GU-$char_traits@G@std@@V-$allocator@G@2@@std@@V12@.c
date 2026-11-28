@@ -1,0 +1,55 @@
+/*
+ * XREFs of ?_Reallocate@?$vector@U?$pair@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@V12@@std@@V?$allocator@U?$pair@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@V12@@std@@@2@@std@@IEAAX_K@Z @ 0x180067808
+ * Callers:
+ *     ?_Reserve@?$vector@U?$pair@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@V12@@std@@V?$allocator@U?$pair@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@V12@@std@@@2@@std@@IEAAX_K@Z @ 0x180067A04 (-_Reserve@-$vector@U-$pair@V-$basic_string@GU-$char_traits@G@std@@V-$allocator@G@2@@std@@V12@@st.c)
+ * Callees:
+ *     ?_Tidy@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAAX_N_K@Z @ 0x180007E50 (-_Tidy@-$basic_string@GU-$char_traits@G@std@@V-$allocator@G@2@@std@@QEAAX_N_K@Z.c)
+ *     ??2@YAPEAX_K@Z @ 0x180015100 (--2@YAPEAX_K@Z.c)
+ *     ?_Xbad_alloc@std@@YAXXZ @ 0x18001535C (-_Xbad_alloc@std@@YAXXZ.c)
+ *     ??$_Uninit_move@PEAU?$pair@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@V12@@std@@PEAU12@V?$allocator@U?$pair@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@V12@@std@@@2@U12@@std@@YAPEAU?$pair@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@V12@@0@PEAU10@00AEAU?$_Wrap_alloc@V?$allocator@U?$pair@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@V12@@std@@@std@@@0@0U_Nonscalar_ptr_iterator_tag@0@@Z @ 0x1800532EC (--$_Uninit_move@PEAU-$pair@V-$basic_string@GU-$char_traits@G@std@@V-$allocator@G@2@@std@@V12@@st.c)
+ */
+
+void __fastcall std::vector<std::pair<std::wstring,std::wstring>>::_Reallocate(void ***a1, unsigned __int64 a2)
+{
+  void **v4; // rdi
+  void **v5; // r12
+  void **v6; // r15
+  signed __int64 v7; // rsi
+  void **v8; // [rsp+68h] [rbp+10h]
+
+  v4 = 0LL;
+  v8 = 0LL;
+  if ( a2 )
+  {
+    if ( a2 > 0x3FFFFFFFFFFFFFFLL || (v4 = (void **)operator new(a2 << 6), (v8 = v4) == 0LL) )
+      std::_Xbad_alloc();
+  }
+  try
+  {
+    std::_Uninit_move<std::pair<std::wstring,std::wstring> *,std::pair<std::wstring,std::wstring> *,std::allocator<std::pair<std::wstring,std::wstring>>,std::pair<std::wstring,std::wstring>>(
+      *a1,
+      a1[1],
+      v4);
+  }
+  catch ( ... )
+  {
+    operator delete(v8);
+    throw;
+  }
+  v5 = a1[1];
+  v6 = *a1;
+  v7 = (char *)v5 - (char *)*a1;
+  if ( *a1 )
+  {
+    while ( v6 != v5 )
+    {
+      std::wstring::_Tidy(v6 + 4, 1, 0LL);
+      std::wstring::_Tidy(v6, 1, 0LL);
+      v6 += 8;
+    }
+    operator delete(*a1);
+  }
+  a1[2] = &v4[8 * a2];
+  a1[1] = (void **)((char *)v4 + (v7 & 0xFFFFFFFFFFFFFFC0uLL));
+  *a1 = v4;
+}

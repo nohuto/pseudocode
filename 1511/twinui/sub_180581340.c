@@ -1,0 +1,46 @@
+/*
+ * XREFs of sub_180581340 @ 0x180581340
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall sub_180581340(HWND a1, __int64 a2)
+{
+  HWND v5; // rdi
+  HWND Window; // rax
+  HWND Ancestor; // rax
+
+  if ( a1 == *(HWND *)a2 )
+  {
+    SetLastError(0);
+    return 0LL;
+  }
+  else
+  {
+    if ( GetPropW(a1, L"ImmersiveComponentOwnedWindow") == HANDLE_FLAG_INHERIT )
+    {
+      v5 = a1;
+      do
+      {
+        Window = GetWindow(v5, 4u);
+        Ancestor = GetAncestor(Window, 2u);
+        v5 = Ancestor;
+      }
+      while ( Ancestor
+           && Ancestor != *(HWND *)a2
+           && GetPropW(Ancestor, L"ImmersiveComponentOwnedWindow") != HANDLE_FLAG_INHERIT );
+      if ( v5 == *(HWND *)a2 )
+        SetWindowPos(
+          a1,
+          0LL,
+          *(_DWORD *)(a2 + 8),
+          *(_DWORD *)(a2 + 12),
+          *(_DWORD *)(a2 + 16) - *(_DWORD *)(a2 + 8),
+          *(_DWORD *)(a2 + 20) - *(_DWORD *)(a2 + 12),
+          0x4014u);
+    }
+    return 1LL;
+  }
+}

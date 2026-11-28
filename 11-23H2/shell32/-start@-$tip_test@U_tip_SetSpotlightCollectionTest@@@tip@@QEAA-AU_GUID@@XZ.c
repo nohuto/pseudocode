@@ -1,0 +1,48 @@
+/*
+ * XREFs of ?start@?$tip_test@U_tip_SetSpotlightCollectionTest@@@tip@@QEAA?AU_GUID@@XZ @ 0x1806147E8
+ * Callers:
+ *     ?SetSpotlightCollection@CDesktopWallpaper@@UEAAJPEBG00@Z @ 0x18060ECB0 (-SetSpotlightCollection@CDesktopWallpaper@@UEAAJPEBG00@Z.c)
+ * Callees:
+ *     ?start@?$test_common_data@$0A@@details@tip@@QEAA?AU_GUID@@XZ @ 0x18002561C (-start@-$test_common_data@$0A@@details@tip@@QEAA-AU_GUID@@XZ.c)
+ *     ??2@YAPEAX_K@Z @ 0x18007BDD0 (--2@YAPEAX_K@Z.c)
+ *     ?_Decref@_Ref_count_base@std@@QEAAXXZ @ 0x1800C2EE0 (-_Decref@_Ref_count_base@std@@QEAAXXZ.c)
+ *     ?has_ever_started@?$test_common_data@$00@details@tip@@QEAA_NXZ @ 0x180287710 (-has_ever_started@-$test_common_data@$00@details@tip@@QEAA_NXZ.c)
+ *     ??$?0$$V@?$_Ref_count_obj2@V?$test_merged_data@U_tip_SetSpotlightCollectionTest@@@details@tip@@@std@@QEAA@XZ @ 0x180608B98 (--$-0$$V@-$_Ref_count_obj2@V-$test_merged_data@U_tip_SetSpotlightCollectionTest@@@details@tip@@@.c)
+ */
+
+_OWORD *__fastcall tip::tip_test<_tip_SetSpotlightCollectionTest>::start(__int64 *a1, _OWORD *a2)
+{
+  __int64 v4; // rcx
+  std::_Ref_count_base *v5; // rcx
+  LPVOID v6; // rax
+  __int64 v7; // rcx
+  std::_Ref_count_base *v8; // rdx
+
+  v4 = *a1;
+  if ( v4 )
+  {
+    if ( tip::details::test_common_data<1>::has_ever_started(v4 + 8) )
+    {
+      *a1 = 0LL;
+      v5 = (std::_Ref_count_base *)a1[1];
+      a1[1] = 0LL;
+      if ( v5 )
+        std::_Ref_count_base::_Decref(v5);
+    }
+  }
+  if ( !*a1 )
+  {
+    v6 = operator new(0xC8uLL);
+    if ( v6 )
+      v7 = std::_Ref_count_obj2<tip::details::test_merged_data<_tip_SetSpotlightCollectionTest>>::_Ref_count_obj2<tip::details::test_merged_data<_tip_SetSpotlightCollectionTest>>((__int64)v6);
+    else
+      v7 = 0LL;
+    *a1 = v7 + 16;
+    v8 = (std::_Ref_count_base *)a1[1];
+    a1[1] = v7;
+    if ( v8 )
+      std::_Ref_count_base::_Decref(v8);
+  }
+  tip::details::test_common_data<0>::start(*a1 + 8, a2);
+  return a2;
+}

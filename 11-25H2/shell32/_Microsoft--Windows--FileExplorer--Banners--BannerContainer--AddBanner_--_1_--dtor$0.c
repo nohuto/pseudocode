@@ -1,0 +1,14 @@
+/*
+ * XREFs of _Microsoft::Windows::FileExplorer::Banners::BannerContainer::AddBanner_::_1_::dtor$0 @ 0x18060C8FE
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+int __fastcall Microsoft::Windows::FileExplorer::Banners::BannerContainer::AddBanner_::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2)
+{
+  return wil::details::lambda_call__lambda_5d63fd1958776b30e9c24e54e4755557___::_lambda_call__lambda_5d63fd1958776b30e9c24e54e4755557___(a2 + 48);
+}

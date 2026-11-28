@@ -1,13 +1,13 @@
 /*
- * XREFs of PmValidateIds @ 0x1C001CA28
+ * XREFs of PmValidateIds @ 0x1C001DE18
  * Callers:
- *     ?PmUpdateLayoutEx@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@E@Z @ 0x1C0002D88 (-PmUpdateLayoutEx@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@E@Z.c)
+ *     ?PmUpdateLayoutEx@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@E@Z @ 0x1C0002DB8 (-PmUpdateLayoutEx@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@E@Z.c)
  * Callees:
- *     ?PmCheckIds@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@PEAEPEAW4_DISK_OFFLINE_REASON@@@Z @ 0x1C0003CEC (-PmCheckIds@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@PEAEPEAW4_DISK_OFFLINE_.c)
- *     PmRemoveIds @ 0x1C0003DC0 (PmRemoveIds.c)
- *     PmSetDiskAttributes @ 0x1C0009178 (PmSetDiskAttributes.c)
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
- *     PmUpdateIds @ 0x1C002745C (PmUpdateIds.c)
+ *     ?PmCheckIds@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@PEAEPEAW4_DISK_OFFLINE_REASON@@@Z @ 0x1C0003D1C (-PmCheckIds@@YAJPEAU_DEVICE_EXTENSION@@PEAU_DRIVE_LAYOUT_INFORMATION_EX@@PEAEPEAW4_DISK_OFFLINE_.c)
+ *     PmRemoveIds @ 0x1C0003DF0 (PmRemoveIds.c)
+ *     PmSetDiskAttributes @ 0x1C00091C8 (PmSetDiskAttributes.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
+ *     PmUpdateIds @ 0x1C0028994 (PmUpdateIds.c)
  */
 
 __int64 __fastcall PmValidateIds(struct _DEVICE_EXTENSION *a1, struct _DRIVE_LAYOUT_INFORMATION_EX *a2)

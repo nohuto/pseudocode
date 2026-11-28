@@ -1,13 +1,13 @@
 /*
- * XREFs of PmSetPartitionAttributesMbr @ 0x1C000E374
+ * XREFs of PmSetPartitionAttributesMbr @ 0x1C000EED8
  * Callers:
- *     PmSetSnapshotData @ 0x1C000FD58 (PmSetSnapshotData.c)
- *     PartitionIoctlSetPartitionAttributes @ 0x1C00253E0 (PartitionIoctlSetPartitionAttributes.c)
+ *     PmSetSnapshotData @ 0x1C00108E8 (PmSetSnapshotData.c)
+ *     PartitionIoctlSetPartitionAttributes @ 0x1C0026904 (PartitionIoctlSetPartitionAttributes.c)
  * Callees:
- *     PmWakeupNotificationWorkItem @ 0x1C000353C (PmWakeupNotificationWorkItem.c)
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
- *     PmSetDeviceParameterBinary @ 0x1C00220DC (PmSetDeviceParameterBinary.c)
- *     ?PmWritePartitionAttributesMbr@@YAJPEAU_DEVICE_EXTENSION@@PEAU_PARTITION_ATTRIBUTES_TABLE@@K@Z @ 0x1C0024E3C (-PmWritePartitionAttributesMbr@@YAJPEAU_DEVICE_EXTENSION@@PEAU_PARTITION_ATTRIBUTES_TABLE@@K@Z.c)
+ *     PmWakeupNotificationWorkItem @ 0x1C000356C (PmWakeupNotificationWorkItem.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
+ *     PmSetDeviceParameterBinary @ 0x1C002358C (PmSetDeviceParameterBinary.c)
+ *     ?PmWritePartitionAttributesMbr@@YAJPEAU_DEVICE_EXTENSION@@PEAU_PARTITION_ATTRIBUTES_TABLE@@K@Z @ 0x1C0026360 (-PmWritePartitionAttributesMbr@@YAJPEAU_DEVICE_EXTENSION@@PEAU_PARTITION_ATTRIBUTES_TABLE@@K@Z.c)
  */
 
 __int64 __fastcall PmSetPartitionAttributesMbr(__int64 a1, __int64 a2, unsigned int a3)

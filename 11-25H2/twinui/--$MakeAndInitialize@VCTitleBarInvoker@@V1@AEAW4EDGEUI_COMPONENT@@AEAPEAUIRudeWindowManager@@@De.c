@@ -1,0 +1,45 @@
+/*
+ * XREFs of ??$MakeAndInitialize@VCTitleBarInvoker@@V1@AEAW4EDGEUI_COMPONENT@@AEAPEAUIRudeWindowManager@@@Details@WRL@Microsoft@@YAJPEAPEAVCTitleBarInvoker@@AEAW4EDGEUI_COMPONENT@@AEAPEAUIRudeWindowManager@@@Z @ 0x1800D8750
+ * Callers:
+ *     ?CEdgeInvoker_CreateInstance@@YAJW4EDGEUI_COMPONENT@@PEAUIRudeWindowManager@@AEBU_GUID@@PEAPEAX@Z @ 0x1800D5884 (-CEdgeInvoker_CreateInstance@@YAJW4EDGEUI_COMPONENT@@PEAUIRudeWindowManager@@AEBU_GUID@@PEAPEAX@.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x18000D2E4 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     ??1?$MakeAllocator@VSttExperienceManagerFactory@@@Details@WRL@Microsoft@@QEAA@XZ @ 0x1800220F4 (--1-$MakeAllocator@VSttExperienceManagerFactory@@@Details@WRL@Microsoft@@QEAA@XZ.c)
+ *     ?RuntimeClassInitialize@CEdgeInvoker@@QEAAJW4EDGEUI_COMPONENT@@PEAUIRudeWindowManager@@@Z @ 0x18005ACBC (-RuntimeClassInitialize@CEdgeInvoker@@QEAAJW4EDGEUI_COMPONENT@@PEAUIRudeWindowManager@@@Z.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x180110CB4 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     ??0CTitleBarInvoker@@QEAA@XZ @ 0x1801D7DFC (--0CTitleBarInvoker@@QEAA@XZ.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x1803C5010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+// Hidden C++ exception states: #wind=3
+__int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CTitleBarInvoker,CTitleBarInvoker,enum EDGEUI_COMPONENT &,IRudeWindowManager * &>(
+        CTitleBarInvoker **a1,
+        int *a2,
+        __int64 **a3)
+{
+  CTitleBarInvoker *v6; // rax
+  CTitleBarInvoker *v8; // rbx
+  int v9; // edi
+  CTitleBarInvoker *v10; // [rsp+40h] [rbp+8h] BYREF
+  void *v11; // [rsp+58h] [rbp+20h] BYREF
+
+  *a1 = 0LL;
+  v6 = (CTitleBarInvoker *)operator new(0x118uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v10 = v6;
+  if ( !v6 )
+    return 2147942414LL;
+  v8 = CTitleBarInvoker::CTitleBarInvoker(v6);
+  v10 = v8;
+  v11 = 0LL;
+  v9 = CEdgeInvoker::RuntimeClassInitialize((__int64)v8, *a2, *a3);
+  if ( v9 >= 0 )
+  {
+    if ( v8 )
+      (*(void (__fastcall **)(CTitleBarInvoker *))(*(_QWORD *)v8 + 8LL))(v8);
+    *a1 = v8;
+    v9 = 0;
+  }
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v10);
+  Microsoft::WRL::Details::MakeAllocator<SttExperienceManagerFactory>::~MakeAllocator<SttExperienceManagerFactory>(&v11);
+  return (unsigned int)v9;
+}

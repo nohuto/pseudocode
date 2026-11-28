@@ -1,0 +1,14 @@
+/*
+ * XREFs of WindowsInternal::TextInputSettings::SettingsManager::SpellingEnableSpellcheckingReader @ 0x180098460
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+char __fastcall WindowsInternal::TextInputSettings::SettingsManager::SpellingEnableSpellcheckingReader(
+        __int64 a1,
+        WindowsInternal::TextInputSettings::SettingsManager::SettingValue *a2)
+{
+  return WindowsInternal::TextInputSettings::SettingsManager::SpellingEnableReader(L"EnableSpellchecking", a2);
+}

@@ -1,0 +1,110 @@
+/*
+ * XREFs of ?LoadTopView@@YAJPEAUITopViewAwareItem@@PEBGPEAUTOPVIEWKEY@@@Z @ 0x18032552C
+ * Callers:
+ *     ?ConvertTopViewIDList@@YAJPEBU_ITEMIDLIST_ABSOLUTE@@PEBGPEAPEAU1@@Z @ 0x1801842C0 (-ConvertTopViewIDList@@YAJPEBU_ITEMIDLIST_ABSOLUTE@@PEBGPEAPEAU1@@Z.c)
+ * Callees:
+ *     __ @ 0x1800B8840 (__.c)
+ *     GetRootLibraryFromItemOrSearch @ 0x18015BA68 (GetRootLibraryFromItemOrSearch.c)
+ *     __security_check_cookie @ 0x1802AA930 (__security_check_cookie.c)
+ *     ?ClearViewSettingsForTopView@@YAXPEAUITopViewAwareItem@@PEBGAEBUTOPVIEWKEY@@@Z @ 0x1803234C4 (-ClearViewSettingsForTopView@@YAXPEAUITopViewAwareItem@@PEBGAEBUTOPVIEWKEY@@@Z.c)
+ *     ?IsBasicLibrary@@YAHPEAUIShellItem@@@Z @ 0x180324DA4 (-IsBasicLibrary@@YAHPEAUIShellItem@@@Z.c)
+ *     ?IsEnabledTopView@@YAHAEBU_GUID@@H@Z @ 0x180324F14 (-IsEnabledTopView@@YAHAEBU_GUID@@H@Z.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x1805DB010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+__int64 __fastcall LoadTopView(struct ITopViewAwareItem *a1, const unsigned __int16 *a2, struct _GUID *a3)
+{
+  __int64 v3; // rax
+  HRESULT Str; // ebx
+  int v8; // eax
+  DWORD v10[2]; // [rsp+30h] [rbp-D0h] BYREF
+  IPropertyBag *propBag; // [rsp+38h] [rbp-C8h] BYREF
+  IUnknown *punk; // [rsp+40h] [rbp-C0h] BYREF
+  LPITEMIDLIST ppidl; // [rsp+48h] [rbp-B8h] BYREF
+  int v14; // [rsp+50h] [rbp-B0h] BYREF
+  __int128 v15; // [rsp+58h] [rbp-A8h] BYREF
+  WCHAR value[40]; // [rsp+70h] [rbp-90h] BYREF
+  WCHAR psz[40]; // [rsp+C0h] [rbp-40h] BYREF
+
+  v3 = *(_QWORD *)a1;
+  punk = 0LL;
+  Str = (*(__int64 (__fastcall **)(struct ITopViewAwareItem *, IUnknown **))(v3 + 48))(a1, &punk);
+  if ( Str >= 0 )
+  {
+    ppidl = 0LL;
+    Str = SHGetIDListFromObject(punk, &ppidl);
+    if ( Str >= 0 )
+    {
+      propBag = 0LL;
+      Str = SHGetViewStatePropertyBag(ppidl, a2, 5u, &GUID_55272a00_42cb_11ce_8135_00aa004bb851, (void **)&propBag);
+      if ( Str >= 0 )
+      {
+        Str = PSPropertyBag_ReadStr(propBag, L"TV_FolderType", value, 39);
+        if ( Str >= 0 )
+        {
+          Str = SHCLSIDFromString(value, a3);
+          if ( Str >= 0 )
+          {
+            *(_QWORD *)v10 = 0LL;
+            if ( ((int (__fastcall *)(IUnknown *, _QWORD, const GUID *, GUID *, DWORD *))punk->lpVtbl[1].QueryInterface)(
+                   punk,
+                   0LL,
+                   &BHID_SFObject,
+                   &GUID_053b4a86_0dc9_40a3_b7ed_bc6a2e951f48,
+                   v10) >= 0 )
+            {
+              v15 = 0LL;
+              if ( (*(int (__fastcall **)(_QWORD, __int128 *))(**(_QWORD **)v10 + 24LL))(*(_QWORD *)v10, &v15) >= 0
+                && !_(&v15, a3) )
+              {
+                Str = -2147467259;
+              }
+              (*(void (__fastcall **)(_QWORD))(**(_QWORD **)v10 + 16LL))(*(_QWORD *)v10);
+            }
+            if ( Str >= 0 )
+            {
+              Str = PSPropertyBag_ReadStr(propBag, L"TV_TopViewID", psz, 39);
+              if ( Str >= 0 )
+              {
+                Str = SHCLSIDFromString(psz, a3 + 1);
+                if ( Str >= 0 )
+                {
+                  *(_QWORD *)v10 = 0LL;
+                  if ( (int)GetRootLibraryFromItemOrSearch((struct IShellItem *)punk, (__int64)v10) < 0 )
+                    goto LABEL_18;
+                  v8 = IsBasicLibrary(*(struct IShellItem **)v10);
+                  if ( !IsEnabledTopView(a3 + 1, v8) )
+                    Str = -2147467259;
+                  (*(void (**)(void))(**(_QWORD **)v10 + 16LL))();
+                  if ( Str >= 0 )
+                  {
+LABEL_18:
+                    v10[0] = 0;
+                    Str = PSPropertyBag_ReadDWORD(propBag, L"TV_TopViewVersion", v10);
+                    if ( Str >= 0 )
+                    {
+                      *(_QWORD *)&v15 = 0LL;
+                      Str = SHGetTopViewDescription(a3, &GUID_fe812157_522c_46cb_8d53_6efe3dce2c46, &v15);
+                      if ( Str >= 0 )
+                      {
+                        v14 = 0;
+                        Str = (*(__int64 (__fastcall **)(_QWORD, int *))(*(_QWORD *)v15 + 176LL))(v15, &v14);
+                        if ( Str >= 0 && v10[0] != v14 )
+                          ClearViewSettingsForTopView(a1, a2, (const struct TOPVIEWKEY *)a3);
+                        (*(void (__fastcall **)(_QWORD))(*(_QWORD *)v15 + 16LL))(v15);
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        ((void (__fastcall *)(IPropertyBag *))propBag->lpVtbl->Release)(propBag);
+      }
+      ILFree(ppidl);
+    }
+    ((void (__fastcall *)(IUnknown *))punk->lpVtbl->Release)(punk);
+  }
+  return (unsigned int)Str;
+}

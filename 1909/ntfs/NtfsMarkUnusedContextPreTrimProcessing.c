@@ -1,0 +1,88 @@
+/*
+ * XREFs of NtfsMarkUnusedContextPreTrimProcessing @ 0x1C0020100
+ * Callers:
+ *     NtfsCleanupIrpContext @ 0x1C001F660 (NtfsCleanupIrpContext.c)
+ *     NtfsPerformDismountOnVcb @ 0x1C015238C (NtfsPerformDismountOnVcb.c)
+ *     NtfsDefragFileInternal @ 0x1C01DEA98 (NtfsDefragFileInternal.c)
+ *     NtfsEncryptDecryptOnline @ 0x1C01E09F4 (NtfsEncryptDecryptOnline.c)
+ *     NtfsChangeVolumeSize @ 0x1C01ECF78 (NtfsChangeVolumeSize.c)
+ * Callees:
+ *     __security_check_cookie @ 0x1C002F1B0 (__security_check_cookie.c)
+ *     WPP_SF_q @ 0x1C0041738 (WPP_SF_q.c)
+ *     WPP_SF_ @ 0x1C0041C18 (WPP_SF_.c)
+ *     McTemplateK0pq @ 0x1C0041FDC (McTemplateK0pq.c)
+ */
+
+void __fastcall NtfsMarkUnusedContextPreTrimProcessing(__int64 a1)
+{
+  _QWORD *v1; // rbx
+  __int64 v2; // rdx
+  char v3; // si
+  __int64 v5; // rbp
+  __int128 *v6; // rax
+  __int64 v7; // r14
+  KIRQL v8; // cl
+  _QWORD *v9; // r8
+  __int64 v10; // rcx
+  __int128 *v11; // [rsp+30h] [rbp-48h]
+  __int128 v12; // [rsp+38h] [rbp-40h] BYREF
+
+  v1 = (_QWORD *)(a1 + 456);
+  v2 = *(_QWORD *)(a1 + 456);
+  v3 = 0;
+  v11 = 0LL;
+  v12 = 0uLL;
+  if ( v2 != a1 + 456 )
+  {
+    v5 = v2;
+    if ( WPP_GLOBAL_Control != (PDEVICE_OBJECT)&WPP_GLOBAL_Control
+      && (*((_DWORD *)WPP_GLOBAL_Control + 11) & 0x100000) != 0
+      && *((_BYTE *)WPP_GLOBAL_Control + 41) >= 4u
+      && (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0) )
+    {
+      WPP_SF_q(*((_QWORD *)WPP_GLOBAL_Control + 3), 23LL, &WPP_192bffb7434436867a13ff71c749ccef_Traceguids, a1);
+      v5 = *(_QWORD *)(a1 + 456);
+    }
+    v6 = *(__int128 **)(v5 + 48);
+    v7 = *(_QWORD *)(v5 + 16);
+    if ( v6 )
+    {
+      v11 = &v12;
+      v12 = *v6;
+    }
+    v8 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v7 + 1744));
+    if ( !*(_BYTE *)(v7 + 1800) )
+    {
+      v3 = 1;
+      *(_BYTE *)(v7 + 1800) = 1;
+    }
+    v9 = *(_QWORD **)(v7 + 1760);
+    *v9 = *v1;
+    *(_QWORD *)(v7 + 1760) = *(_QWORD *)(a1 + 464);
+    **(_QWORD **)(a1 + 464) = v7 + 1752;
+    *(_QWORD *)(*v1 + 8LL) = v9;
+    KeReleaseSpinLock((PKSPIN_LOCK)(v7 + 1744), v8);
+    v1[1] = v1;
+    *v1 = v1;
+    if ( (Microsoft_Windows_NtfsEnableBits & 0x10000) != 0 )
+      McTemplateK0pq(v10, &WORKITEM_QUEUE, v11, v5, 24);
+    if ( v3 )
+    {
+      if ( WPP_GLOBAL_Control != (PDEVICE_OBJECT)&WPP_GLOBAL_Control
+        && (*((_DWORD *)WPP_GLOBAL_Control + 11) & 0x100000) != 0
+        && *((_BYTE *)WPP_GLOBAL_Control + 41) >= 4u
+        && (*(_DWORD *)(a1 + 16) & 0x100000) == 0 )
+      {
+        WPP_SF_q(*((_QWORD *)WPP_GLOBAL_Control + 3), 24LL, &WPP_192bffb7434436867a13ff71c749ccef_Traceguids, v7);
+      }
+      ExQueueWorkItem((PWORK_QUEUE_ITEM)(v7 + 1768), DelayedWorkQueue);
+    }
+    if ( WPP_GLOBAL_Control != (PDEVICE_OBJECT)&WPP_GLOBAL_Control
+      && (*((_DWORD *)WPP_GLOBAL_Control + 11) & 0x100000) != 0
+      && *((_BYTE *)WPP_GLOBAL_Control + 41) >= 4u
+      && (*(_DWORD *)(a1 + 16) & 0x100000) == 0 )
+    {
+      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 3), 25LL, &WPP_192bffb7434436867a13ff71c749ccef_Traceguids);
+    }
+  }
+}

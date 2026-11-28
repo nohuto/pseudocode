@@ -1,0 +1,40 @@
+/*
+ * XREFs of CCDBurnGlobalSettingsDialog_CreateInstance @ 0x18033FA10
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??2@YAPEAX_K@Z @ 0x180058170 (--2@YAPEAX_K@Z.c)
+ *     ?Release@CCDBurnGlobalSettingsDialog@@UEAAKXZ @ 0x18033F4A0 (-Release@CCDBurnGlobalSettingsDialog@@UEAAKXZ.c)
+ */
+
+__int64 __fastcall CCDBurnGlobalSettingsDialog_CreateInstance(__int64 a1, const IID *a2, void **a3)
+{
+  unsigned int v5; // edi
+  _QWORD *v6; // rax
+  void *v7; // rbx
+
+  *a3 = 0LL;
+  v5 = -2147221232;
+  if ( !a1 )
+  {
+    v5 = -2147024882;
+    v6 = operator new(0x28uLL);
+    v7 = v6;
+    if ( v6 )
+    {
+      v6[2] = 0LL;
+      *v6 = &CCDBurnGlobalSettingsDialog::`vftable';
+      *((_DWORD *)v6 + 2) = 1;
+    }
+    else
+    {
+      v7 = 0LL;
+    }
+    if ( v7 )
+    {
+      v5 = QISearch(v7, &stru_1805ADA78, a2, a3);
+      CCDBurnGlobalSettingsDialog::Release((CCDBurnGlobalSettingsDialog *)v7);
+    }
+  }
+  return v5;
+}

@@ -1,0 +1,37 @@
+/*
+ * XREFs of IPSecNsConnWireInfoLookupComparisonCallback @ 0x1C0259520
+ * Callers:
+ *     <none>
+ * Callees:
+ *     IsTrafficMatchV4 @ 0x1C026563C (IsTrafficMatchV4.c)
+ */
+
+__int64 __fastcall IPSecNsConnWireInfoLookupComparisonCallback(__int64 a1, __int64 a2)
+{
+  unsigned int v2; // ebx
+  __int64 v3; // rsi
+  char v5; // al
+  __int16 v6; // cx
+  __int16 v7; // dx
+
+  v2 = 0;
+  v3 = a1 - 88;
+  if ( (unsigned int)IsTrafficMatchV4((int)a1 - 88, a2, 0, 0, 0, 0LL) )
+  {
+    v5 = *(_BYTE *)(v3 + 64);
+    if ( v5 == *(_BYTE *)(a2 + 64) )
+    {
+      v6 = *(_WORD *)(v3 + 66);
+      v7 = *(_WORD *)(a2 + 66);
+      if ( v5 == 1 )
+      {
+        LOBYTE(v2) = v6 == v7;
+      }
+      else if ( v6 == v7 )
+      {
+        return *(_WORD *)(v3 + 70) == *(_WORD *)(a2 + 70);
+      }
+    }
+  }
+  return v2;
+}

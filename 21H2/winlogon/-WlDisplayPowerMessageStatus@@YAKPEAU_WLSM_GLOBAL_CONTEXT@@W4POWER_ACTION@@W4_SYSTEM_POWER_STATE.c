@@ -1,0 +1,37 @@
+/*
+ * XREFs of ?WlDisplayPowerMessageStatus@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@W4POWER_ACTION@@W4_SYSTEM_POWER_STATE@@H@Z @ 0x140081118
+ * Callers:
+ *     ?WLGeneric_PowerTransition_Locked_Execute@@YAKPEAU_StateMachineCallContext@@@Z @ 0x140080E00 (-WLGeneric_PowerTransition_Locked_Execute@@YAKPEAU_StateMachineCallContext@@@Z.c)
+ *     ?WLGeneric_PowerTransition_Logged_On_Execute@@YAKPEAU_StateMachineCallContext@@@Z @ 0x140080EA0 (-WLGeneric_PowerTransition_Logged_On_Execute@@YAKPEAU_StateMachineCallContext@@@Z.c)
+ *     ?WLGeneric_PowerTransition_ShowResumeMsg_Enter@@YAXPEAU_StateMachineCallContext@@@Z @ 0x140080F60 (-WLGeneric_PowerTransition_ShowResumeMsg_Enter@@YAXPEAU_StateMachineCallContext@@@Z.c)
+ *     ?WLGeneric_PowerTransition_Welcome_Execute@@YAKPEAU_StateMachineCallContext@@@Z @ 0x140080FE0 (-WLGeneric_PowerTransition_Welcome_Execute@@YAKPEAU_StateMachineCallContext@@@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall WlDisplayPowerMessageStatus(
+        struct CUser **a1,
+        enum POWER_ACTION a2,
+        enum _SYSTEM_POWER_STATE a3,
+        int a4)
+{
+  unsigned int v5; // ecx
+
+  if ( (unsigned int)(a2 - 4) <= 2 )
+  {
+    v5 = 1100;
+  }
+  else if ( a2 == PowerActionWarmEject )
+  {
+    v5 = 1103;
+  }
+  else if ( a3 == PowerSystemHibernate )
+  {
+    v5 = a4 != 0 ? 3000 : 1102;
+  }
+  else
+  {
+    v5 = a4 != 0 ? 3001 : 1101;
+  }
+  return WlDisplayStatusByResourceId(v5, 6u, 0x10u, a1[4]);
+}

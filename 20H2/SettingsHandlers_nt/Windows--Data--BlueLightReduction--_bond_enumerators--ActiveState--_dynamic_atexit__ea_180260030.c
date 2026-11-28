@@ -1,0 +1,19 @@
+/*
+ * XREFs of Windows::Data::BlueLightReduction::_bond_enumerators::ActiveState::_dynamic_atexit_destructor_for___value_to_name_ActiveState__ @ 0x180260030
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_Erase@?$_Tree@V?$_Tmap_traits@W4ChangeSource@1_bond_enumerators@BlueLightReduction@Data@Windows@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@W4ChangeSource@1_bond_enumerators@BlueLightReduction@Data@Windows@@@7@V?$allocator@U?$pair@$$CBW4ChangeSource@1_bond_enumerators@BlueLightReduction@Data@Windows@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@7@$0A@@std@@@std@@IEAAXPEAU?$_Tree_node@U?$pair@$$CBW4ChangeSource@1_bond_enumerators@BlueLightReduction@Data@Windows@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@PEAX@2@@Z @ 0x18022542C (-_Erase@-$_Tree@V-$_Tmap_traits@W4ChangeSource@1_bond_enumerators@BlueLightReduction@Data@Window.c)
+ */
+
+void Windows::Data::BlueLightReduction::_bond_enumerators::ActiveState::_dynamic_atexit_destructor_for___value_to_name_ActiveState__()
+{
+  std::_Tree<std::_Tmap_traits<enum Windows::Data::BlueLightReduction::_bond_enumerators::ChangeSource::ChangeSource,std::string,std::less<enum Windows::Data::BlueLightReduction::_bond_enumerators::ChangeSource::ChangeSource>,std::allocator<std::pair<enum Windows::Data::BlueLightReduction::_bond_enumerators::ChangeSource::ChangeSource const,std::string>>,0>>::_Erase(
+    (__int64)&Windows::Data::BlueLightReduction::_bond_enumerators::ActiveState::_value_to_name_ActiveState,
+    *(__int64 **)(Windows::Data::BlueLightReduction::_bond_enumerators::ActiveState::_value_to_name_ActiveState + 8));
+  *(_QWORD *)(Windows::Data::BlueLightReduction::_bond_enumerators::ActiveState::_value_to_name_ActiveState + 8) = Windows::Data::BlueLightReduction::_bond_enumerators::ActiveState::_value_to_name_ActiveState;
+  *(_QWORD *)Windows::Data::BlueLightReduction::_bond_enumerators::ActiveState::_value_to_name_ActiveState = Windows::Data::BlueLightReduction::_bond_enumerators::ActiveState::_value_to_name_ActiveState;
+  *(_QWORD *)(Windows::Data::BlueLightReduction::_bond_enumerators::ActiveState::_value_to_name_ActiveState + 16) = Windows::Data::BlueLightReduction::_bond_enumerators::ActiveState::_value_to_name_ActiveState;
+  qword_1803A6EE0 = 0LL;
+  operator delete((void *)Windows::Data::BlueLightReduction::_bond_enumerators::ActiveState::_value_to_name_ActiveState);
+}

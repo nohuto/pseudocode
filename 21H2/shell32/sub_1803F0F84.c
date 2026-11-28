@@ -1,0 +1,23 @@
+/*
+ * XREFs of sub_1803F0F84 @ 0x1803F0F84
+ * Callers:
+ *     sub_1800FED20 @ 0x1800FED20 (sub_1800FED20.c)
+ *     sub_1803F1020 @ 0x1803F1020 (sub_1803F1020.c)
+ * Callees:
+ *     __security_check_cookie @ 0x180114150 (__security_check_cookie.c)
+ */
+
+HRESULT __fastcall sub_1803F0F84(BYTE *a1, LONG a2, __int64 a3)
+{
+  HRESULT result; // eax
+  PROPVARIANT propvar; // [rsp+20h] [rbp-28h] BYREF
+
+  propvar.bstrblobVal.pData = a1;
+  *(_OWORD *)&propvar.vt = 0LL;
+  propvar.lVal = a2;
+  propvar.vt = 4127;
+  result = PropVariantToStringAlloc(&propvar, (PWSTR *)(a3 + 8));
+  if ( result >= 0 )
+    *(_WORD *)a3 = 31;
+  return result;
+}

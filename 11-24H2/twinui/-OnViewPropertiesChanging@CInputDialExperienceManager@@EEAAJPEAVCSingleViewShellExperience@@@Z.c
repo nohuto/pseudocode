@@ -1,0 +1,151 @@
+/*
+ * XREFs of ?OnViewPropertiesChanging@CInputDialExperienceManager@@EEAAJPEAVCSingleViewShellExperience@@@Z @ 0x1802308F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ @ 0x1800130A8 (-InternalRelease@-$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ??$IID_PPV_ARGS_Helper@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@@@YAPEAPEAXV?$ComPtrRef@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@@Details@WRL@Microsoft@@@Z @ 0x180013604 (--$IID_PPV_ARGS_Helper@V-$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@@@YAPEAPEAXV-$ComPtrRef@V-$.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800239C4 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ??0?$ActivityBase@VInputDialTelemetry@InputDial@@$00$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA@PEBD_N@Z @ 0x18003562C (--0-$ActivityBase@VInputDialTelemetry@InputDial@@$00$0A@$04$0A@U_TlgReflectorTag_Param0IsProvide.c)
+ *     ?Stop@?$ActivityBase@VInputDialTelemetry@InputDial@@$00$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAAXJ@Z @ 0x18006B2E4 (-Stop@-$ActivityBase@VInputDialTelemetry@InputDial@@$00$0A@$04$0A@U_TlgReflectorTag_Param0IsProv.c)
+ *     ?Return_GetLastError@in1diag3@details@wil@@YAJPEAXIPEBD@Z @ 0x180108DEC (-Return_GetLastError@in1diag3@details@wil@@YAJPEAXIPEBD@Z.c)
+ *     __security_check_cookie @ 0x180110F70 (__security_check_cookie.c)
+ *     ?SetPosition@CSingleViewShellExperience@@QEAAJPEBUtagRECT@@@Z @ 0x180216520 (-SetPosition@CSingleViewShellExperience@@QEAAJPEBUtagRECT@@@Z.c)
+ *     ??1OnViewPropertiesChangingActivity@InputDialTelemetry@InputDial@@QEAA@XZ @ 0x18022DA78 (--1OnViewPropertiesChangingActivity@InputDialTelemetry@InputDial@@QEAA@XZ.c)
+ *     ?StartActivity@OnViewPropertiesChangingActivity@InputDialTelemetry@InputDial@@QEAAXXZ @ 0x1802324DC (-StartActivity@OnViewPropertiesChangingActivity@InputDialTelemetry@InputDial@@QEAAXXZ.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x1803C5010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+// Hidden C++ exception states: #wind=3
+__int64 __fastcall CInputDialExperienceManager::OnViewPropertiesChanging(
+        CInputDialExperienceManager *this,
+        struct CSingleViewShellExperience *a2)
+{
+  int v4; // r15d
+  int v5; // r12d
+  __int64 v6; // rdi
+  __int64 (__fastcall *v7)(__int64, SID *, GUID *, __int64 *); // rbx
+  int v8; // eax
+  unsigned int LastError; // ebx
+  __int64 v10; // rbx
+  __int64 (__fastcall *v11)(__int64, _QWORD, GUID *, GUID *, __int64 *); // rdi
+  __int64 *v12; // rax
+  int v13; // eax
+  __int64 v14; // rdx
+  const char *v15; // r9
+  int v16; // eax
+  int v17; // ecx
+  DWORD v18; // edx
+  int v19; // eax
+  int v20; // eax
+  __int64 v22; // [rsp+30h] [rbp-D0h] BYREF
+  __int64 v23; // [rsp+38h] [rbp-C8h] BYREF
+  HMONITOR hMonitor; // [rsp+40h] [rbp-C0h] BYREF
+  tagMONITORINFO mi; // [rsp+48h] [rbp-B8h] BYREF
+  _QWORD v26[42]; // [rsp+70h] [rbp-90h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+1F8h] [rbp+F8h]
+
+  wil::ActivityBase<InputDial::InputDialTelemetry,1,0,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<InputDial::InputDialTelemetry,1,0,5,0,_TlgReflectorTag_Param0IsProviderType>(
+    (struct wil::details::IFailureCallback *)v26,
+    (__int64)"OnViewPropertiesChangingActivity");
+  v26[0] = &InputDial::InputDialTelemetry::OnViewPropertiesChangingActivity::`vftable';
+  InputDial::InputDialTelemetry::OnViewPropertiesChangingActivity::StartActivity((InputDial::InputDialTelemetry::OnViewPropertiesChangingActivity *)v26);
+  v4 = (int)*((float *)a2 + 11);
+  v5 = (int)*((float *)a2 + 12);
+  if ( *((_BYTE *)this + 276) )
+  {
+    hMonitor = 0LL;
+    v23 = 0LL;
+    v6 = *((_QWORD *)this + 36);
+    v7 = *(__int64 (__fastcall **)(__int64, SID *, GUID *, __int64 *))(*(_QWORD *)v6 + 24LL);
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v23);
+    v8 = v7(v6, &SID_IImmersiveMonitorService, &GUID_4d4c1e64_e410_4faa_bafa_59ca069bfec2, &v23);
+    LastError = v8;
+    if ( v8 < 0 )
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        (void *)0x338,
+        (__int64)"shell\\twinui\\inputdial\\experiencemanager\\inputdialexperiencemanager.cpp",
+        (const char *)(unsigned int)v8);
+LABEL_12:
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v23);
+      goto LABEL_21;
+    }
+    v22 = 0LL;
+    v10 = v23;
+    v11 = *(__int64 (__fastcall **)(__int64, _QWORD, GUID *, GUID *, __int64 *))(*(_QWORD *)v23 + 72LL);
+    v12 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IImmersiveMonitor>>(&v22);
+    v13 = v11(v10, 0LL, &GUID_880b26f8_9197_43d0_8045_8702d0d72000, &GUID_880b26f8_9197_43d0_8045_8702d0d72000, v12);
+    LastError = v13;
+    if ( v13 < 0 )
+    {
+      v14 = 826LL;
+LABEL_6:
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        (void *)v14,
+        (__int64)"shell\\twinui\\inputdial\\experiencemanager\\inputdialexperiencemanager.cpp",
+        (const char *)(unsigned int)v13);
+LABEL_11:
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v22);
+      goto LABEL_12;
+    }
+    v13 = (*(__int64 (__fastcall **)(__int64, HMONITOR *))(*(_QWORD *)v22 + 40LL))(v22, &hMonitor);
+    LastError = v13;
+    if ( v13 < 0 )
+    {
+      v14 = 827LL;
+      goto LABEL_6;
+    }
+    mi.cbSize = 40;
+    memset(&mi.rcMonitor, 0, 36);
+    if ( !GetMonitorInfoW(hMonitor, &mi) )
+    {
+      LastError = wil::details::in1diag3::Return_GetLastError(
+                    retaddr,
+                    (void *)0x33F,
+                    (__int64)"shell\\twinui\\inputdial\\experiencemanager\\inputdialexperiencemanager.cpp",
+                    v15);
+      goto LABEL_11;
+    }
+    *((_DWORD *)this + 70) = (mi.rcMonitor.left + mi.rcMonitor.right) / 2 - v4 / 2;
+    *((_DWORD *)this + 71) = (mi.rcMonitor.top + mi.rcMonitor.bottom) / 2 - v5 / 2;
+    *((_BYTE *)this + 276) = 0;
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v22);
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v23);
+  }
+  v16 = *((_DWORD *)this + 70);
+  *((_DWORD *)this + 89) = v16;
+  v17 = *((_DWORD *)this + 71);
+  *((_DWORD *)this + 90) = v17;
+  *((_DWORD *)this + 91) = v4 + v16;
+  *((_DWORD *)this + 92) = v17 + v5;
+  if ( !IsRectEmpty((const RECT *)((char *)this + 372)) )
+  {
+    v19 = *((_DWORD *)this + 94);
+    if ( *((_DWORD *)this + 92) > v19 )
+      *((_DWORD *)this + 92) = v19;
+  }
+  if ( *((_QWORD *)a2 + 3)
+    && (v20 = CSingleViewShellExperience::SetPosition(a2, (const struct tagRECT *)((char *)this + 356)),
+        LastError = v20,
+        v20 < 0) )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)0x356,
+      (__int64)"shell\\twinui\\inputdial\\experiencemanager\\inputdialexperiencemanager.cpp",
+      (const char *)(unsigned int)v20);
+  }
+  else
+  {
+    wil::ActivityBase<InputDial::InputDialTelemetry,1,0,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop(
+      (__int64)v26,
+      v18);
+    LastError = 0;
+  }
+LABEL_21:
+  InputDial::InputDialTelemetry::OnViewPropertiesChangingActivity::~OnViewPropertiesChangingActivity((InputDial::InputDialTelemetry::OnViewPropertiesChangingActivity *)v26);
+  return LastError;
+}

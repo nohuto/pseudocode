@@ -1,29 +1,28 @@
 /*
- * XREFs of McTemplateK0qq_EtwWriteTransfer @ 0x1C000EFC4
+ * XREFs of McTemplateK0qq_EtwWriteTransfer @ 0x1C000FB54
  * Callers:
- *     PmEtwControlStart @ 0x1C001E5EC (PmEtwControlStart.c)
+ *     PmEtwControlStart @ 0x1C001FA6C (PmEtwControlStart.c)
  * Callees:
- *     McGenEventWrite_EtwWriteTransfer @ 0x1C0008518 (McGenEventWrite_EtwWriteTransfer.c)
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
+ *     McGenEventWrite_EtwWriteTransfer @ 0x1C0008568 (McGenEventWrite_EtwWriteTransfer.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
  */
 
 NTSTATUS __fastcall McTemplateK0qq_EtwWriteTransfer(__int64 a1, __int64 a2, const GUID *a3, int a4, __int64 a5)
 {
-  struct _EVENT_DATA_DESCRIPTOR v6; // [rsp+30h] [rbp-48h] BYREF
-  int *v7; // [rsp+40h] [rbp-38h]
-  int v8; // [rsp+48h] [rbp-30h]
-  int v9; // [rsp+4Ch] [rbp-2Ch]
-  __int64 *v10; // [rsp+50h] [rbp-28h]
-  int v11; // [rsp+58h] [rbp-20h]
-  int v12; // [rsp+5Ch] [rbp-1Ch]
-  int v13; // [rsp+98h] [rbp+20h] BYREF
+  _QWORD v6[3]; // [rsp+30h] [rbp-48h] BYREF
+  int v7; // [rsp+48h] [rbp-30h]
+  int v8; // [rsp+4Ch] [rbp-2Ch]
+  __int64 *v9; // [rsp+50h] [rbp-28h]
+  int v10; // [rsp+58h] [rbp-20h]
+  int v11; // [rsp+5Ch] [rbp-1Ch]
+  int v12; // [rsp+98h] [rbp+20h] BYREF
 
-  v13 = a4;
-  v7 = &v13;
-  v9 = 0;
-  v8 = 4;
-  v10 = &a5;
-  v12 = 0;
-  v11 = 4;
-  return McGenEventWrite_EtwWriteTransfer(4LL, &ControlStart, a3, 3u, &v6);
+  v12 = a4;
+  v6[2] = &v12;
+  v8 = 0;
+  v7 = 4;
+  v9 = &a5;
+  v11 = 0;
+  v10 = 4;
+  return McGenEventWrite_EtwWriteTransfer(4LL, &ControlStart, a3, 3u, (PEVENT_DATA_DESCRIPTOR)v6);
 }

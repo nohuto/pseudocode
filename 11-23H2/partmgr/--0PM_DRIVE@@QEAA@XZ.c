@@ -1,10 +1,10 @@
 /*
- * XREFs of ??0PM_DRIVE@@QEAA@XZ @ 0x1C001EE78
+ * XREFs of ??0PM_DRIVE@@QEAA@XZ @ 0x1C00202F8
  * Callers:
- *     PmCreateSpacesMetadata @ 0x1C001EEA8 (PmCreateSpacesMetadata.c)
- *     PmDeleteSpacesMetadata @ 0x1C001F13C (PmDeleteSpacesMetadata.c)
+ *     PmCreateSpacesMetadata @ 0x1C0020328 (PmCreateSpacesMetadata.c)
+ *     PmDeleteSpacesMetadata @ 0x1C00205BC (PmDeleteSpacesMetadata.c)
  * Callees:
- *     ??0SC_DRIVE@@QEAA@XZ @ 0x1C0006EF0 (--0SC_DRIVE@@QEAA@XZ.c)
+ *     ??0SC_DRIVE@@QEAA@XZ @ 0x1C0006F40 (--0SC_DRIVE@@QEAA@XZ.c)
  */
 
 PM_DRIVE *__fastcall PM_DRIVE::PM_DRIVE(PM_DRIVE *this)

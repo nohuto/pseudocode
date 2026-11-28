@@ -1,0 +1,54 @@
+/*
+ * XREFs of ?PopulateOsVersion@ETWTriggerInst@Diagnostics@Microsoft@@QEAAXXZ @ 0x180059A20
+ * Callers:
+ *     ?RecordOtherEventHeaderProperties@ETWTriggerInst@Diagnostics@Microsoft@@QEAAXAEBU_EVENT_RECORD@@AEBVUtcJsonEtwReader@@@Z @ 0x18010E680 (-RecordOtherEventHeaderProperties@ETWTriggerInst@Diagnostics@Microsoft@@QEAAXAEBU_EVENT_RECORD@@.c)
+ *     ?CreateTriggerFromTelemetryMessage@AgentManager@Diagnostics@Microsoft@@CA?AV?$shared_ptr@VETWTriggerInst@Diagnostics@Microsoft@@@std@@AEBUAgentTelemetryEventMessage@23@$$QEAVJsonBuilder@@K_N@Z @ 0x1801B733C (-CreateTriggerFromTelemetryMessage@AgentManager@Diagnostics@Microsoft@@CA-AV-$shared_ptr@VETWTri.c)
+ * Callees:
+ *     ?_Tidy_deallocate@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@AEAAXXZ @ 0x18005A240 (-_Tidy_deallocate@-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@AEAAXXZ.c)
+ *     __security_check_cookie @ 0x18015D200 (__security_check_cookie.c)
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z @ 0x18015DA50 (--3@YAXPEAXAEBUnothrow_t@std@@@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x1802A7540 (_guard_dispatch_icall_nop.c)
+ */
+
+void __fastcall Microsoft::Diagnostics::ETWTriggerInst::PopulateOsVersion(Microsoft::Diagnostics::ETWTriggerInst *this)
+{
+  _OWORD *v1; // rdi
+  __int64 v2; // rbx
+  _BYTE *v3; // rcx
+  const struct std::nothrow_t *v4; // rdx
+  _BYTE *v5; // [rsp+28h] [rbp-30h] BYREF
+  unsigned __int64 v6; // [rsp+40h] [rbp-18h]
+
+  if ( _InterlockedCompareExchange64((volatile signed __int64 *)&xmmword_1803829D0 + 1, 0LL, 0LL) )
+  {
+    v1 = (_OWORD *)((char *)this + 384);
+    v2 = (*(__int64 (__fastcall **)(_QWORD, _BYTE **))(**((_QWORD **)*(&xmmword_1803829D0 + 1) + 10) + 8LL))(
+           *((_QWORD *)*(&xmmword_1803829D0 + 1) + 10),
+           &v5);
+    if ( v1 != (_OWORD *)v2 )
+    {
+      std::wstring::_Tidy_deallocate(v1);
+      *v1 = *(_OWORD *)v2;
+      v1[1] = *(_OWORD *)(v2 + 16);
+      *(_QWORD *)(v2 + 16) = 0LL;
+      *(_QWORD *)(v2 + 24) = 7LL;
+      *(_WORD *)v2 = 0;
+    }
+    if ( v6 >= 8 )
+    {
+      v3 = v5;
+      v4 = (const struct std::nothrow_t *)(2 * v6 + 2);
+      if ( (unsigned __int64)v4 >= 0x1000 )
+      {
+        v3 = (_BYTE *)*((_QWORD *)v5 - 1);
+        v4 = (const struct std::nothrow_t *)(2 * v6 + 41);
+        if ( (unsigned __int64)(v5 - v3 - 8) > 0x1F )
+        {
+          _o__invalid_parameter_noinfo_noreturn(v3, v4);
+          __debugbreak();
+        }
+      }
+      operator delete(v3, v4);
+    }
+  }
+}

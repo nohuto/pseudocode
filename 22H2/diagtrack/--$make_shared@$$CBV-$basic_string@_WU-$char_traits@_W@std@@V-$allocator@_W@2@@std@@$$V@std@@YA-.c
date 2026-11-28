@@ -1,0 +1,28 @@
+/*
+ * XREFs of ??$make_shared@$$CBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@$$V@std@@YA?AV?$shared_ptr@$$CBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@0@XZ @ 0x1800DD0A8
+ * Callers:
+ *     ?ResolveUserIdentifiers@ITriggerInst@Diagnostics@Microsoft@@QEAAX_NV?$optional@UProcessKey@@@std@@@Z @ 0x180228F80 (-ResolveUserIdentifiers@ITriggerInst@Diagnostics@Microsoft@@QEAAX_NV-$optional@UProcessKey@@@std.c)
+ * Callees:
+ *     ??$_Set_ptr_rep_and_enable_shared@U_ExceptionHolder@details@Concurrency@@@?$shared_ptr@U_ExceptionHolder@details@Concurrency@@@std@@AEAAXPEAU_ExceptionHolder@details@Concurrency@@PEAV_Ref_count_base@1@@Z @ 0x180053618 (--$_Set_ptr_rep_and_enable_shared@U_ExceptionHolder@details@Concurrency@@@-$shared_ptr@U_Excepti.c)
+ *     ??2@YAPEAX_K@Z @ 0x180149404 (--2@YAPEAX_K@Z.c)
+ */
+
+_QWORD *__fastcall std::make_shared<std::wstring const,>(_QWORD *a1)
+{
+  _DWORD *v3; // [rsp+30h] [rbp+8h]
+
+  v3 = operator new(0x30uLL);
+  v3[2] = 1;
+  v3[3] = 1;
+  *(_QWORD *)v3 = &std::_Ref_count_obj<std::wstring const>::`vftable';
+  *((_QWORD *)v3 + 4) = 0LL;
+  *((_QWORD *)v3 + 5) = 7LL;
+  *((_WORD *)v3 + 8) = 0;
+  *a1 = 0LL;
+  a1[1] = 0LL;
+  std::shared_ptr<Concurrency::details::_ExceptionHolder>::_Set_ptr_rep_and_enable_shared<Concurrency::details::_ExceptionHolder>(
+    a1,
+    (__int64)(v3 + 4),
+    (__int64)v3);
+  return a1;
+}

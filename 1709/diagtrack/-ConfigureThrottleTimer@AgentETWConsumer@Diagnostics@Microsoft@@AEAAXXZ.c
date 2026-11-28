@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?ConfigureThrottleTimer@AgentETWConsumer@Diagnostics@Microsoft@@AEAAXXZ @ 0x18012D390
+ * Callers:
+ *     ??0AgentETWConsumer@Diagnostics@Microsoft@@QEAA@PEBGAEBU_GUID@@@Z @ 0x18012C778 (--0AgentETWConsumer@Diagnostics@Microsoft@@QEAA@PEBGAEBU_GUID@@@Z.c)
+ *     ?LoadSettingsFromHost@AgentETWConsumer@Diagnostics@Microsoft@@QEAAJAEAVJsonBuilder@@@Z @ 0x18012E87C (-LoadSettingsFromHost@AgentETWConsumer@Diagnostics@Microsoft@@QEAAJAEAVJsonBuilder@@@Z.c)
+ * Callees:
+ *     ?GetProducerThrottleTimerConfig@TriggerListener@Diagnostics@Microsoft@@SA?AUConfig@ConditionalTimer@23@XZ @ 0x18013075C (-GetProducerThrottleTimerConfig@TriggerListener@Diagnostics@Microsoft@@SA-AUConfig@ConditionalTi.c)
+ */
+
+void __fastcall Microsoft::Diagnostics::AgentETWConsumer::ConfigureThrottleTimer(
+        Microsoft::Diagnostics::AgentETWConsumer *this)
+{
+  _TP_TIMER *v2; // rcx
+  DWORD msPeriod[14]; // [rsp+20h] [rbp-38h] BYREF
+  _FILETIME pftDueTime; // [rsp+60h] [rbp+8h] BYREF
+
+  Microsoft::Diagnostics::TriggerListener::GetProducerThrottleTimerConfig(msPeriod);
+  v2 = (_TP_TIMER *)*((_QWORD *)this + 1015);
+  pftDueTime = (_FILETIME)(-10000LL * msPeriod[0]);
+  SetThreadpoolTimer(v2, &pftDueTime, msPeriod[0], msPeriod[8]);
+}

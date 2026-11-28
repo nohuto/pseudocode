@@ -1,0 +1,61 @@
+/*
+ * XREFs of ??1?$CMemString@UCMemString_PolicyCoTaskMem@@@@QEAA@XZ @ 0x18013F44C
+ * Callers:
+ *     _CBrokeredLauncher::_LaunchUriAsync_bool_Windows::Internal::CBasicResult_unsigned_char_0____::_1_::dtor$2 @ 0x1800DB720 (_CBrokeredLauncher--_LaunchUriAsync_bool_Windows--Internal--CBasicResult_unsigned_c_ea_1800DB720.c)
+ *     _CBrokeredLauncher::_LaunchUriAsync_bool_Windows::Internal::CBasicResult_unsigned_char_0____::_1_::dtor$4 @ 0x1800DB744 (_CBrokeredLauncher--_LaunchUriAsync_bool_Windows--Internal--CBasicResult_unsigned_c_ea_1800DB744.c)
+ *     _CBrokeredLauncher::_LaunchUriAsync_bool_Windows::Internal::CBasicResult_unsigned_char_0____::_1_::dtor$7 @ 0x1800DB77A (_CBrokeredLauncher--_LaunchUriAsync_bool_Windows--Internal--CBasicResult_unsigned_c_ea_1800DB77A.c)
+ *     _CBrokeredLauncher::_LaunchUriAsync_bool_Windows::Internal::CBasicResult_unsigned_char_0____::_1_::dtor$8 @ 0x1800DB78C (_CBrokeredLauncher--_LaunchUriAsync_bool_Windows--Internal--CBasicResult_unsigned_c_ea_1800DB78C.c)
+ *     _CBrokeredLauncher::RetrieveCallerUIContextAppIdImpersonationTokenPFNAndWindowModel_::_1_::dtor$2 @ 0x1800DB83F (_CBrokeredLauncher--RetrieveCallerUIContextAppIdImpersonationTokenPFNAndWindowModel_ea_1800DB83F.c)
+ *     _CBrokeredLauncher::RetrieveCallerUIContextAppIdImpersonationTokenPFNAndWindowModel_::_1_::dtor$3 @ 0x1800DB851 (_CBrokeredLauncher--RetrieveCallerUIContextAppIdImpersonationTokenPFNAndWindowModel_ea_1800DB851.c)
+ *     _CBrokeredLauncher::_LaunchFileAsync_enum_Windows::System::LaunchFileStatus_Windows::Internal::CBasicResult_enum_Windows::System::LaunchFileStatus_4____::_1_::dtor$2 @ 0x180152A31 (_CBrokeredLauncher--_LaunchFileAsync_enum_Windows--System--LaunchFileStatus_Windows_ea_180152A31.c)
+ *     _CBrokeredLauncher::_LaunchFileAsync_enum_Windows::System::LaunchFileStatus_Windows::Internal::CBasicResult_enum_Windows::System::LaunchFileStatus_4____::_1_::dtor$4 @ 0x180152A49 (_CBrokeredLauncher--_LaunchFileAsync_enum_Windows--System--LaunchFileStatus_Windows_ea_180152A49.c)
+ *     _CBrokeredLauncher::_LaunchFileAsync_enum_Windows::System::LaunchFileStatus_Windows::Internal::CBasicResult_enum_Windows::System::LaunchFileStatus_4____::_1_::dtor$5 @ 0x180152A55 (_CBrokeredLauncher--_LaunchFileAsync_enum_Windows--System--LaunchFileStatus_Windows_ea_180152A55.c)
+ *     _CBrokeredLauncher::_LaunchFileAsync_enum_Windows::System::LaunchFileStatus_Windows::Internal::CBasicResult_enum_Windows::System::LaunchFileStatus_4____::_1_::dtor$6 @ 0x180152A61 (_CBrokeredLauncher--_LaunchFileAsync_enum_Windows--System--LaunchFileStatus_Windows_ea_180152A61.c)
+ *     _CBrokeredLauncher::_LaunchFileAsync_enum_Windows::System::LaunchFileStatus_Windows::Internal::CBasicResult_enum_Windows::System::LaunchFileStatus_4____::_1_::dtor$7 @ 0x180152A6D (_CBrokeredLauncher--_LaunchFileAsync_enum_Windows--System--LaunchFileStatus_Windows_ea_180152A6D.c)
+ *     _CBrokeredLauncher::_LaunchFileAsync_enum_Windows::System::LaunchFileStatus_Windows::Internal::CBasicResult_enum_Windows::System::LaunchFileStatus_4____::_1_::dtor$8 @ 0x180152A79 (_CBrokeredLauncher--_LaunchFileAsync_enum_Windows--System--LaunchFileStatus_Windows_ea_180152A79.c)
+ *     _CBrokeredLauncher::_LaunchFileAsync_bool_Windows::Internal::CBasicResult_unsigned_char_0____::_1_::dtor$2 @ 0x180152ED1 (_CBrokeredLauncher--_LaunchFileAsync_bool_Windows--Internal--CBasicResult_unsigned__ea_180152ED1.c)
+ *     _CBrokeredLauncher::_LaunchFileAsync_bool_Windows::Internal::CBasicResult_unsigned_char_0____::_1_::dtor$4 @ 0x180152EE9 (_CBrokeredLauncher--_LaunchFileAsync_bool_Windows--Internal--CBasicResult_unsigned__ea_180152EE9.c)
+ *     _CBrokeredLauncher::_LaunchFileAsync_bool_Windows::Internal::CBasicResult_unsigned_char_0____::_1_::dtor$5 @ 0x180152EF5 (_CBrokeredLauncher--_LaunchFileAsync_bool_Windows--Internal--CBasicResult_unsigned__ea_180152EF5.c)
+ *     _CBrokeredLauncher::_LaunchFileAsync_bool_Windows::Internal::CBasicResult_unsigned_char_0____::_1_::dtor$6 @ 0x180152F01 (_CBrokeredLauncher--_LaunchFileAsync_bool_Windows--Internal--CBasicResult_unsigned__ea_180152F01.c)
+ *     _CBrokeredLauncher::_LaunchFileAsync_bool_Windows::Internal::CBasicResult_unsigned_char_0____::_1_::dtor$7 @ 0x180152F0D (_CBrokeredLauncher--_LaunchFileAsync_bool_Windows--Internal--CBasicResult_unsigned__ea_180152F0D.c)
+ *     _CBrokeredLauncher::_LaunchFileAsync_bool_Windows::Internal::CBasicResult_unsigned_char_0____::_1_::dtor$8 @ 0x180152F19 (_CBrokeredLauncher--_LaunchFileAsync_bool_Windows--Internal--CBasicResult_unsigned__ea_180152F19.c)
+ *     _CBrokeredLauncher::_LaunchUriAsync_enum_Windows::System::LaunchUriStatus_Windows::Internal::CBasicResult_enum_Windows::System::LaunchUriStatus_3____::_1_::dtor$2 @ 0x18015344C (_CBrokeredLauncher--_LaunchUriAsync_enum_Windows--System--LaunchUriStatus_Windows--_ea_18015344C.c)
+ *     _CBrokeredLauncher::_LaunchUriAsync_enum_Windows::System::LaunchUriStatus_Windows::Internal::CBasicResult_enum_Windows::System::LaunchUriStatus_3____::_1_::dtor$4 @ 0x180153464 (_CBrokeredLauncher--_LaunchUriAsync_enum_Windows--System--LaunchUriStatus_Windows--_ea_180153464.c)
+ *     _CBrokeredLauncher::_LaunchUriAsync_enum_Windows::System::LaunchUriStatus_Windows::Internal::CBasicResult_enum_Windows::System::LaunchUriStatus_3____::_1_::dtor$7 @ 0x180153488 (_CBrokeredLauncher--_LaunchUriAsync_enum_Windows--System--LaunchUriStatus_Windows--_ea_180153488.c)
+ *     _CBrokeredLauncher::_LaunchUriAsync_enum_Windows::System::LaunchUriStatus_Windows::Internal::CBasicResult_enum_Windows::System::LaunchUriStatus_3____::_1_::dtor$8 @ 0x180153494 (_CBrokeredLauncher--_LaunchUriAsync_enum_Windows--System--LaunchUriStatus_Windows--_ea_180153494.c)
+ *     _CBrokeredLauncher::CLaunchHelper::_IsUriLaunchAllowed_::_1_::dtor$0 @ 0x1801645CF (_CBrokeredLauncher--CLaunchHelper--_IsUriLaunchAllowed_--_1_--dtor$0.c)
+ *     _CBrokeredLauncher::_LaunchFolderAsync_::_1_::dtor$1 @ 0x1801649CE (_CBrokeredLauncher--_LaunchFolderAsync_--_1_--dtor$1.c)
+ *     _CBrokeredLauncher::_LaunchFolderAsync_::_1_::dtor$3 @ 0x1801649E6 (_CBrokeredLauncher--_LaunchFolderAsync_--_1_--dtor$3.c)
+ *     _CBrokeredLauncher::_LaunchFolderAsync_::_1_::dtor$4 @ 0x1801649F2 (_CBrokeredLauncher--_LaunchFolderAsync_--_1_--dtor$4.c)
+ *     _CBrokeredLauncher::_LaunchFolderAsync_::_1_::dtor$5 @ 0x1801649FE (_CBrokeredLauncher--_LaunchFolderAsync_--_1_--dtor$5.c)
+ *     _CAssociationWarning::_SetDialogContent_::_1_::dtor$0 @ 0x18016B991 (_CAssociationWarning--_SetDialogContent_--_1_--dtor$0.c)
+ *     _CAssociationWarning::_SetDialogContent_::_1_::dtor$2 @ 0x18016B9A9 (_CAssociationWarning--_SetDialogContent_--_1_--dtor$2.c)
+ *     _CAppInstanceFolder::GetDisplayNameOf_::_1_::dtor$0 @ 0x18030E6CC (_CAppInstanceFolder--GetDisplayNameOf_--_1_--dtor$0.c)
+ *     _CAppInstanceFolder::_AddContactProperties_::_1_::dtor$0 @ 0x18030FD67 (_CAppInstanceFolder--_AddContactProperties_--_1_--dtor$0.c)
+ *     _CAppInstanceFolder::_BindToLocalCopy_::_1_::dtor$3 @ 0x18030FFB9 (_CAppInstanceFolder--_BindToLocalCopy_--_1_--dtor$3.c)
+ *     _CAppInstanceFolder::_ParseWithStorageItem_::_1_::dtor$5 @ 0x1803108F2 (_CAppInstanceFolder--_ParseWithStorageItem_--_1_--dtor$5.c)
+ *     _CAppInstanceView::CacheCallbackForItem_::_1_::dtor$0 @ 0x180314073 (_CAppInstanceView--CacheCallbackForItem_--_1_--dtor$0.c)
+ *     _CAppInstanceView::CreateViewWindow_::_1_::dtor$2 @ 0x180314FC3 (_CAppInstanceView--CreateViewWindow_--_1_--dtor$2.c)
+ *     _CAppInstanceView::GetAppName_::_1_::dtor$2 @ 0x180316394 (_CAppInstanceView--GetAppName_--_1_--dtor$2.c)
+ *     _CAppInstanceView::GetCachedCallbackForItem_::_1_::dtor$0 @ 0x180316536 (_CAppInstanceView--GetCachedCallbackForItem_--_1_--dtor$0.c)
+ *     _CAppInstanceView::GetPackageFullNameAndAppUserModelId_::_1_::dtor$1 @ 0x18031713D (_CAppInstanceView--GetPackageFullNameAndAppUserModelId_--_1_--dtor$1.c)
+ *     _CAppInstanceView::GetPackageFullNameAndAppUserModelId_::_1_::dtor$2 @ 0x180317149 (_CAppInstanceView--GetPackageFullNameAndAppUserModelId_--_1_--dtor$2.c)
+ *     _CAppInstanceView::InitializeContractEventArgs_::_1_::dtor$1 @ 0x1803191C3 (_CAppInstanceView--InitializeContractEventArgs_--_1_--dtor$1.c)
+ *     _CFileOpenPickerUIBase::_GetValidatedItem_::_1_::dtor$0 @ 0x1803299E8 (_CFileOpenPickerUIBase--_GetValidatedItem_--_1_--dtor$0.c)
+ *     _CTargetFileRequest::CTargetFileRequest_::_1_::dtor$4 @ 0x18032BB79 (_CTargetFileRequest--CTargetFileRequest_--_1_--dtor$4.c)
+ *     _CPickerController::GetThemeColorsForShellItem_::_1_::dtor$0 @ 0x180337145 (_CPickerController--GetThemeColorsForShellItem_--_1_--dtor$0.c)
+ *     __GetExtensionListItemPropertyStoreForAppItem_::_1_::dtor$0 @ 0x18033AA37 (__GetExtensionListItemPropertyStoreForAppItem_--_1_--dtor$0.c)
+ *     _CPickerController::_MapFolderToPreferredLocation_::_1_::dtor$1 @ 0x18033B3DB (_CPickerController--_MapFolderToPreferredLocation_--_1_--dtor$1.c)
+ *     _CPickerController::CPickerController_::_1_::dtor$6 @ 0x1803437D8 (_CPickerController--CPickerController_--_1_--dtor$6.c)
+ *     __AddFileTypeToArray_::_1_::dtor$0 @ 0x1803528C4 (__AddFileTypeToArray_--_1_--dtor$0.c)
+ *     _CSplashScreenTimer::CSplashScreenTimer_::_1_::dtor$4 @ 0x1803E4048 (_CSplashScreenTimer--CSplashScreenTimer_--_1_--dtor$4.c)
+ *     _CImmersiveSplash_RequestSplashScreenIconicThumbnail_::_1_::dtor$0 @ 0x1803E4DB2 (_CImmersiveSplash_RequestSplashScreenIconicThumbnail_--_1_--dtor$0.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CMemString<CMemString_PolicyCoTaskMem>::~CMemString<CMemString_PolicyCoTaskMem>(
+        CMemString<CMemString_PolicyCoTaskMem> *this)
+{
+  CoTaskMemFree(this->_psz);
+}

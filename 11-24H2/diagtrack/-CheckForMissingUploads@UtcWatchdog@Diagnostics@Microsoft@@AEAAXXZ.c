@@ -1,0 +1,232 @@
+/*
+ * XREFs of ?CheckForMissingUploads@UtcWatchdog@Diagnostics@Microsoft@@AEAAXXZ @ 0x18021B148
+ * Callers:
+ *     ?OnTimerExpire@UtcWatchdog@Diagnostics@Microsoft@@AEAAXXZ @ 0x1801429D0 (-OnTimerExpire@UtcWatchdog@Diagnostics@Microsoft@@AEAAXXZ.c)
+ * Callees:
+ *     ??$?0$00X@?$unique_ptr@XUprocess_heap_deleter@wil@@@wistd@@QEAA@PEAX@Z @ 0x18000133C (--$-0$00X@-$unique_ptr@XUprocess_heap_deleter@wil@@@wistd@@QEAA@PEAX@Z.c)
+ *     ?SetQword@Registry@Utils@Diagnostics@Microsoft@@SAJPEAUHKEY__@@V?$basic_string_view@_WU?$char_traits@_W@std@@@std@@1_KK@Z @ 0x1800216DC (-SetQword@Registry@Utils@Diagnostics@Microsoft@@SAJPEAUHKEY__@@V-$basic_string_view_ea_1800216DC.c)
+ *     ?GetQword@Registry@Utils@Diagnostics@Microsoft@@SAJPEAUHKEY__@@V?$basic_string_view@_WU?$char_traits@_W@std@@@std@@1AEA_K@Z @ 0x180022FE8 (-GetQword@Registry@Utils@Diagnostics@Microsoft@@SAJPEAUHKEY__@@V-$basic_string_view@_WU-$char_tr.c)
+ *     ?GetFileTimeAsULL@Time@Utils@Diagnostics@Microsoft@@SA_KXZ @ 0x180023FF0 (-GetFileTimeAsULL@Time@Utils@Diagnostics@Microsoft@@SA_KXZ.c)
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18003C29C (-_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?GetMetadataEngine@LifetimeManager@Diagnostics@Microsoft@@QEAAAEAVMetadataEngine@23@XZ @ 0x180054DA4 (-GetMetadataEngine@LifetimeManager@Diagnostics@Microsoft@@QEAAAEAVMetadataEngine@23@XZ.c)
+ *     ?_Decref@_Ref_count_base@std@@QEAAXXZ @ 0x1800A8030 (-_Decref@_Ref_count_base@std@@QEAAXXZ.c)
+ *     ?GetAsimovUploadQueue@LifetimeManager@Diagnostics@Microsoft@@QEAAAEAVAsimovUploadQueue@23@XZ @ 0x1800B8DF8 (-GetAsimovUploadQueue@LifetimeManager@Diagnostics@Microsoft@@QEAAAEAVAsimovUploadQueue@23@XZ.c)
+ *     ?GetWerUploadTimesInTicks@WerUploadTimesMetadata@Diagnostics@Microsoft@@QEAA?AV?$queue@_KV?$deque@_KV?$allocator@_K@std@@@std@@@std@@XZ @ 0x18010AB04 (-GetWerUploadTimesInTicks@WerUploadTimesMetadata@Diagnostics@Microsoft@@QEAA-AV-$queue@_KV-$dequ.c)
+ *     ?_Getal@?$vector@U?$pair@V?$basic_string_view@DU?$char_traits@D@std@@@std@@V?$unique_any_t@V?$unique_storage@U?$handle_null_resource_policy@P6AHPEAX@Z$1?CloseHandle@@YAH0@Z@details@wil@@@details@wil@@@wil@@@std@@V?$allocator@U?$pair@V?$basic_string_view@DU?$char_traits@D@std@@@std@@V?$unique_any_t@V?$unique_storage@U?$handle_null_resource_policy@P6AHPEAX@Z$1?CloseHandle@@YAH0@Z@details@wil@@@details@wil@@@wil@@@std@@@2@@std@@AEAAAEAV?$allocator@U?$pair@V?$basic_string_view@DU?$char_traits@D@std@@@std@@V?$unique_any_t@V?$unique_storage@U?$handle_null_resource_policy@P6AHPEAX@Z$1?CloseHandle@@YAH0@Z@details@wil@@@details@wil@@@wil@@@std@@@2@XZ @ 0x18011354C (-_Getal@-$vector@U-$pair@V-$basic_string_view@DU-$char_traits@D@std@@@std@@V-$unique_any_t@V-$un.c)
+ *     ?front@?$queue@_KV?$deque@_KV?$allocator@_K@std@@@std@@@std@@QEAAAEA_KXZ @ 0x18014863C (-front@-$queue@_KV-$deque@_KV-$allocator@_K@std@@@std@@@std@@QEAAAEA_KXZ.c)
+ *     ?empty@?$queue@_KV?$deque@_KV?$allocator@_K@std@@@std@@@std@@QEBA_NXZ @ 0x1801501BC (-empty@-$queue@_KV-$deque@_KV-$allocator@_K@std@@@std@@@std@@QEBA_NXZ.c)
+ *     ?LifetimeManager@Global@Diagnostics@Microsoft@@SAAEAV023@XZ @ 0x1801592B4 (-LifetimeManager@Global@Diagnostics@Microsoft@@SAAEAV023@XZ.c)
+ *     ?GetUtcStartTickCount@LifetimeManager@Diagnostics@Microsoft@@QEBA_KXZ @ 0x18015BC14 (-GetUtcStartTickCount@LifetimeManager@Diagnostics@Microsoft@@QEBA_KXZ.c)
+ *     ?GetSuccessfulUploadTimesInTicks@AsimovUploadQueue@Diagnostics@Microsoft@@QEAA?AV?$queue@_KV?$deque@_KV?$allocator@_K@std@@@std@@@std@@XZ @ 0x1801758D0 (-GetSuccessfulUploadTimesInTicks@AsimovUploadQueue@Diagnostics@Microsoft@@QEAA-AV-$queue@_KV-$de.c)
+ *     ?GetAllHiddenMetadata@MetadataEngine@Diagnostics@Microsoft@@QEBAAEBV?$map@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$shared_ptr@VMetadata@Diagnostics@Microsoft@@@2@U?$less@X@2@V?$allocator@U?$pair@$$CBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$shared_ptr@VMetadata@Diagnostics@Microsoft@@@2@@std@@@2@@std@@XZ @ 0x18018E244 (-GetAllHiddenMetadata@MetadataEngine@Diagnostics@Microsoft@@QEBAAEBV-$map@V-$basic_string@_WU-$c.c)
+ *     ??1?$queue@_KV?$deque@_KV?$allocator@_K@std@@@std@@@std@@QEAA@XZ @ 0x1801983EC (--1-$queue@_KV-$deque@_KV-$allocator@_K@std@@@std@@@std@@QEAA@XZ.c)
+ *     ??$verify_hresult@J@wil@@YAJJ@Z @ 0x180199DEC (--$verify_hresult@J@wil@@YAJJ@Z.c)
+ *     ?GetDimensionFields@InlineMetricEventSettings@Diagnostics@Microsoft@@UEBAAEBV?$vector@V?$shared_ptr@VIDimensionDef@Diagnostics@Microsoft@@@std@@V?$allocator@V?$shared_ptr@VIDimensionDef@Diagnostics@Microsoft@@@std@@@2@@std@@XZ @ 0x180199E20 (-GetDimensionFields@InlineMetricEventSettings@Diagnostics@Microsoft@@UEBAAEBV-$vector@V-$shared_.c)
+ *     ??$_Find@V?$basic_zstring_view@_W@wil@@@?$_Tree@V?$_Tmap_traits@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$shared_ptr@VMetadata@Diagnostics@Microsoft@@@2@U?$less@X@2@V?$allocator@U?$pair@$$CBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$shared_ptr@VMetadata@Diagnostics@Microsoft@@@2@@std@@@2@$0A@@std@@@std@@AEBAPEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$shared_ptr@VMetadata@Diagnostics@Microsoft@@@2@@std@@PEAX@1@AEBV?$basic_zstring_view@_W@wil@@@Z @ 0x180217E7C (--$_Find@V-$basic_zstring_view@_W@wil@@@-$_Tree@V-$_Tmap_traits@V-$basic_string@_WU-$char_traits.c)
+ *     ??$static_pointer_cast@VWerUploadTimesMetadata@Diagnostics@Microsoft@@VMetadata@23@@std@@YA?AV?$shared_ptr@VWerUploadTimesMetadata@Diagnostics@Microsoft@@@0@AEBV?$shared_ptr@VMetadata@Diagnostics@Microsoft@@@0@@Z @ 0x180218B08 (--$static_pointer_cast@VWerUploadTimesMetadata@Diagnostics@Microsoft@@VMetadata@23@@std@@YA-AV-$.c)
+ *     ??0?$shared_ptr@VMetadata@Diagnostics@Microsoft@@@std@@QEAA@AEBV01@@Z @ 0x180218D3C (--0-$shared_ptr@VMetadata@Diagnostics@Microsoft@@@std@@QEAA@AEBV01@@Z.c)
+ *     ?ReportExceptionEx@UtcWatchdog@Diagnostics@Microsoft@@AEAAXKPEAXAEBU_CONTEXT@@0@Z @ 0x18021D620 (-ReportExceptionEx@UtcWatchdog@Diagnostics@Microsoft@@AEAAXKPEAXAEBU_CONTEXT@@0@Z.c)
+ *     ?back@?$queue@_KV?$deque@_KV?$allocator@_K@std@@@std@@@std@@QEAAAEA_KXZ @ 0x18021F95C (-back@-$queue@_KV-$deque@_KV-$allocator@_K@std@@@std@@@std@@QEAAAEA_KXZ.c)
+ */
+
+// Hidden C++ exception states: #wind=4
+void __fastcall Microsoft::Diagnostics::UtcWatchdog::CheckForMissingUploads(Microsoft::Diagnostics::UtcWatchdog *this)
+{
+  Microsoft::Diagnostics::LifetimeManager *v1; // rax
+  Microsoft::Diagnostics::LifetimeManager *v2; // rax
+  __int64 v3; // rdx
+  __int64 v4; // r8
+  const char *v5; // r9
+  struct Microsoft::Diagnostics::MetadataEngine *MetadataEngine; // rax
+  Microsoft::Diagnostics::LifetimeManager *v7; // rax
+  __int64 v8; // rdx
+  __int64 v9; // r8
+  const char *v10; // r9
+  struct Microsoft::Diagnostics::MetadataEngine *v11; // rax
+  Microsoft::Diagnostics::LifetimeManager *v12; // rax
+  __int64 v13; // rdx
+  __int64 v14; // r8
+  const char *v15; // r9
+  unsigned int v16; // eax
+  HANDLE CurrentThread; // rax
+  Microsoft::Diagnostics::WerUploadTimesMetadata *v18; // [rsp+38h] [rbp-6C0h] BYREF
+  std::_Ref_count_base *v19; // [rsp+40h] [rbp-6B8h]
+  __int64 v20; // [rsp+48h] [rbp-6B0h] BYREF
+  std::_Ref_count_base *v21; // [rsp+50h] [rbp-6A8h]
+  BOOL v22; // [rsp+58h] [rbp-6A0h]
+  int v23; // [rsp+5Ch] [rbp-69Ch]
+  int Qword; // [rsp+60h] [rbp-698h]
+  char *v25; // [rsp+68h] [rbp-690h]
+  unsigned __int64 v26; // [rsp+70h] [rbp-688h] BYREF
+  int v27[2]; // [rsp+78h] [rbp-680h]
+  __int64 AllHiddenMetadata; // [rsp+80h] [rbp-678h]
+  __int64 *v29; // [rsp+88h] [rbp-670h]
+  _QWORD v30[2]; // [rsp+90h] [rbp-668h] BYREF
+  __int64 v31; // [rsp+A0h] [rbp-658h]
+  __int64 v32; // [rsp+A8h] [rbp-650h]
+  __int64 v33; // [rsp+B0h] [rbp-648h]
+  _QWORD v34[7]; // [rsp+B8h] [rbp-640h] BYREF
+  unsigned __int64 v35; // [rsp+F0h] [rbp-608h]
+  unsigned __int64 v36; // [rsp+F8h] [rbp-600h]
+  __int64 v37; // [rsp+100h] [rbp-5F8h]
+  __int64 v38; // [rsp+108h] [rbp-5F0h]
+  Microsoft::Diagnostics::AsimovUploadQueue *AsimovUploadQueue; // [rsp+110h] [rbp-5E8h]
+  wil::details::in1diag3 *v40; // [rsp+118h] [rbp-5E0h]
+  void *v41; // [rsp+120h] [rbp-5D8h]
+  ULONGLONG v42; // [rsp+128h] [rbp-5D0h]
+  __int64 v43; // [rsp+130h] [rbp-5C8h]
+  char *v44[5]; // [rsp+138h] [rbp-5C0h] BYREF
+  char *v45[5]; // [rsp+160h] [rbp-598h] BYREF
+  __int128 v46; // [rsp+188h] [rbp-570h]
+  __int128 v47; // [rsp+198h] [rbp-560h]
+  __int128 v48; // [rsp+1B0h] [rbp-548h] BYREF
+  __int128 v49[3]; // [rsp+1C0h] [rbp-538h] BYREF
+  int v50[4]; // [rsp+1F0h] [rbp-508h] BYREF
+  int v51[4]; // [rsp+200h] [rbp-4F8h] BYREF
+  _CONTEXT ContextRecord; // [rsp+220h] [rbp-4D8h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+6F8h] [rbp+0h]
+
+  v1 = Microsoft::Diagnostics::Global::LifetimeManager();
+  v42 = Microsoft::Diagnostics::LifetimeManager::GetUtcStartTickCount(v1) + 172800000;
+  if ( v42 <= GetTickCount64() )
+  {
+    v2 = Microsoft::Diagnostics::Global::LifetimeManager();
+    MetadataEngine = Microsoft::Diagnostics::LifetimeManager::GetMetadataEngine(v2, v3, v4, v5);
+    AllHiddenMetadata = Microsoft::Diagnostics::MetadataEngine::GetAllHiddenMetadata((__int64)MetadataEngine);
+    v43 = std::vector<std::pair<std::string_view,wil::unique_any_t<wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>>>>::_Getal(AllHiddenMetadata);
+    v31 = std::_Tree<std::_Tmap_traits<std::wstring,std::shared_ptr<Microsoft::Diagnostics::Metadata>,std::less<void>,std::allocator<std::pair<std::wstring const,std::shared_ptr<Microsoft::Diagnostics::Metadata>>>,0>>::_Find<wil::basic_zstring_view<wchar_t>>(
+            AllHiddenMetadata,
+            (__int64)&off_18039C100);
+    wistd::unique_ptr<void,wil::process_heap_deleter>::unique_ptr<void,wil::process_heap_deleter>(v30, v31);
+    v7 = Microsoft::Diagnostics::Global::LifetimeManager();
+    v11 = Microsoft::Diagnostics::LifetimeManager::GetMetadataEngine(v7, v8, v9, v10);
+    v32 = Microsoft::Diagnostics::MetadataEngine::GetAllHiddenMetadata((__int64)v11);
+    v29 = (__int64 *)std::vector<std::pair<std::string_view,wil::unique_any_t<wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>>>>::_Getal(v32);
+    v33 = *v29;
+    wistd::unique_ptr<void,wil::process_heap_deleter>::unique_ptr<void,wil::process_heap_deleter>(v34, v33);
+    v34[1] = v34;
+    v22 = v30[0] == v34[0];
+    if ( v30[0] != v34[0] )
+    {
+      v34[2] = v30[0] + 32LL;
+      v34[3] = v30[0] + 32LL;
+      v34[4] = v30[0] + 32LL;
+      v34[5] = v30[0] + 32LL;
+      std::shared_ptr<Microsoft::Diagnostics::Metadata>::shared_ptr<Microsoft::Diagnostics::Metadata>(
+        &v20,
+        v30[0] + 64LL);
+      std::static_pointer_cast<Microsoft::Diagnostics::WerUploadTimesMetadata,Microsoft::Diagnostics::Metadata>(
+        (__int64 *)&v18,
+        (__int64)&v20);
+      v34[6] = v18;
+      v30[1] = v18;
+      Microsoft::Diagnostics::WerUploadTimesMetadata::GetWerUploadTimesInTicks(v18, (__int64 *)v44);
+      v35 = *(_QWORD *)Microsoft::Diagnostics::InlineMetricEventSettings::GetDimensionFields((__int64)v44);
+      v36 = v35;
+      if ( v35 >= 2 )
+      {
+        v37 = *(_QWORD *)std::queue<unsigned __int64>::front(v44);
+        v38 = *(_QWORD *)std::queue<unsigned __int64>::back(v44);
+        if ( v38 - v37 >= 1800000 )
+        {
+          v12 = Microsoft::Diagnostics::Global::LifetimeManager();
+          AsimovUploadQueue = Microsoft::Diagnostics::LifetimeManager::GetAsimovUploadQueue(v12, v13, v14, v15);
+          Microsoft::Diagnostics::AsimovUploadQueue::GetSuccessfulUploadTimesInTicks(AsimovUploadQueue, (__int64 *)v45);
+          if ( std::queue<unsigned __int64>::empty((__int64)v45) )
+          {
+            *(_FILETIME *)v27 = Microsoft::Diagnostics::Utils::Time::GetFileTimeAsULL();
+            v26 = 0LL;
+            v46 = *(_OWORD *)&off_18039C0E0;
+            v47 = *(_OWORD *)&off_18039C0F0;
+            v48 = *(_OWORD *)&off_18039C0E0;
+            v49[0] = *(_OWORD *)&off_18039C0F0;
+            Qword = Microsoft::Diagnostics::Utils::Registry::GetQword(HKEY_LOCAL_MACHINE, v49, &v48, &v26);
+            if ( Qword >= 0 || (v23 = -2147024894, Qword == -2147024894) )
+            {
+              if ( v26 && v26 + 12096000000000LL > *(_QWORD *)v27 && v26 <= *(_QWORD *)v27 )
+              {
+                std::queue<unsigned __int64>::~queue<unsigned __int64,std::deque<unsigned __int64>>(v45);
+                std::queue<unsigned __int64>::~queue<unsigned __int64,std::deque<unsigned __int64>>(v44);
+                if ( v19 )
+                  std::_Ref_count_base::_Decref(v19);
+                if ( v21 )
+                  std::_Ref_count_base::_Decref(v21);
+              }
+              else
+              {
+                v49[1] = *(_OWORD *)&off_18039C0E0;
+                v49[2] = *(_OWORD *)&off_18039C0F0;
+                *(_OWORD *)v50 = *(_OWORD *)&off_18039C0E0;
+                *(_OWORD *)v51 = *(_OWORD *)&off_18039C0F0;
+                v16 = Microsoft::Diagnostics::Utils::Registry::SetQword(
+                        HKEY_LOCAL_MACHINE,
+                        (__int128 *)v51,
+                        v50,
+                        *(__int64 *)v27,
+                        0);
+                LODWORD(v25) = wil::verify_hresult<long>(v16);
+                v40 = retaddr;
+                if ( (int)v25 < 0 )
+                  wil::details::in1diag3::_Log_Hr(
+                    v40,
+                    (void *)0x2DA,
+                    (int)"onecore\\base\\telemetry\\utc\\service\\engine\\utcwatchdog.cpp",
+                    (const char *)(unsigned int)v25);
+                memset(&ContextRecord, 0, sizeof(ContextRecord));
+                RtlCaptureContext(&ContextRecord);
+                v41 = retaddr;
+                CurrentThread = GetCurrentThread();
+                Microsoft::Diagnostics::UtcWatchdog::ReportExceptionEx(
+                  this,
+                  0x87C52006,
+                  CurrentThread,
+                  &ContextRecord,
+                  v41);
+                std::queue<unsigned __int64>::~queue<unsigned __int64,std::deque<unsigned __int64>>(v45);
+                std::queue<unsigned __int64>::~queue<unsigned __int64,std::deque<unsigned __int64>>(v44);
+                if ( v19 )
+                  std::_Ref_count_base::_Decref(v19);
+                if ( v21 )
+                  std::_Ref_count_base::_Decref(v21);
+              }
+            }
+            else
+            {
+              std::queue<unsigned __int64>::~queue<unsigned __int64,std::deque<unsigned __int64>>(v45);
+              std::queue<unsigned __int64>::~queue<unsigned __int64,std::deque<unsigned __int64>>(v44);
+              if ( v19 )
+                std::_Ref_count_base::_Decref(v19);
+              if ( v21 )
+                std::_Ref_count_base::_Decref(v21);
+            }
+          }
+          else
+          {
+            std::queue<unsigned __int64>::~queue<unsigned __int64,std::deque<unsigned __int64>>(v45);
+            std::queue<unsigned __int64>::~queue<unsigned __int64,std::deque<unsigned __int64>>(v44);
+            if ( v19 )
+              std::_Ref_count_base::_Decref(v19);
+            if ( v21 )
+              std::_Ref_count_base::_Decref(v21);
+          }
+        }
+        else
+        {
+          std::queue<unsigned __int64>::~queue<unsigned __int64,std::deque<unsigned __int64>>(v44);
+          if ( v19 )
+            std::_Ref_count_base::_Decref(v19);
+          if ( v21 )
+            std::_Ref_count_base::_Decref(v21);
+        }
+      }
+      else
+      {
+        std::queue<unsigned __int64>::~queue<unsigned __int64,std::deque<unsigned __int64>>(v44);
+        if ( v19 )
+          std::_Ref_count_base::_Decref(v19);
+        if ( v21 )
+          std::_Ref_count_base::_Decref(v21);
+      }
+    }
+  }
+}

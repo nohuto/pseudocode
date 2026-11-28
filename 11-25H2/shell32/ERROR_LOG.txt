@@ -1,0 +1,6 @@
+[EXCEPTION] ?IsDefaultNavigationTarget@@YA_NPEBG@Z @ 0x180168668: Hex-Rays returned no pseudocode for 0x180168668
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x180168668'), <traceback object at 0x00000222EF32E440>)
+
+[EXCEPTION] ?GetDefaultLocation@DefaultLocationUtilsImpl@@UEAAJPEAI@Z @ 0x1801686D0: Hex-Rays returned no pseudocode for 0x1801686D0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x1801686D0'), <traceback object at 0x00000222DA60DB40>)
+

@@ -1,0 +1,29 @@
+/*
+ * XREFs of ??R_lambda_30c76f5242c6b20fc6bf0ee086deecd9_@@QEAA?AV?$cloud_store_data@UQuietMoment@DoNotDisturb@Data@Windows@@@wil@@XZ @ 0x1800DE5EC
+ * Callers:
+ *     ?Run@?$functor_wrapper_other@AEAV_lambda_debcb0026eff91acc619fff51beac2d1_@@V?$cloud_store_data@UQuietMoment@DoNotDisturb@Data@Windows@@@wil@@@details@wil@@UEAAJXZ @ 0x1800E0930 (-Run@-$functor_wrapper_other@AEAV_lambda_debcb0026eff91acc619fff51beac2d1_@@V-$cloud_store_data@.c)
+ * Callees:
+ *     __security_check_cookie @ 0x1800B8820 (__security_check_cookie.c)
+ *     ??$call_load@UQuietMoment@DoNotDisturb@Data@Windows@@@cloud_store@wil@@AEAA?AV?$cloud_store_data@UQuietMoment@DoNotDisturb@Data@Windows@@@1@AEBUvalidated_data_reference@01@W4cloud_store_load_options@1@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z @ 0x1800DA7A8 (--$call_load@UQuietMoment@DoNotDisturb@Data@Windows@@@cloud_store@wil@@AEAA-AV-$cloud_store_data.c)
+ *     ??$validate_cloud_store_data_reference@UQuietMoment@DoNotDisturb@Data@Windows@@@cloud_store@wil@@CA?AUvalidated_data_reference@01@PEBU?$ItemReference@UQuietMoment@DoNotDisturb@Data@Windows@@@Platform@Data@Windows@@@Z @ 0x1800DD710 (--$validate_cloud_store_data_reference@UQuietMoment@DoNotDisturb@Data@Windows@@@cloud_store@wil@.c)
+ *     ??1validated_data_reference@cloud_store@wil@@QEAA@XZ @ 0x18018D918 (--1validated_data_reference@cloud_store@wil@@QEAA@XZ.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+const WCHAR *__fastcall _lambda_30c76f5242c6b20fc6bf0ee086deecd9_::operator()(
+        __int64 a1,
+        const WCHAR *a2,
+        __int64 a3,
+        const char *a4)
+{
+  WCHAR v7[48]; // [rsp+50h] [rbp-78h] BYREF
+
+  wil::cloud_store::validate_cloud_store_data_reference<Windows::Data::DoNotDisturb::QuietMoment>(
+    v7,
+    **(_QWORD **)(a1 + 16),
+    a3,
+    a4);
+  wil::cloud_store::call_load<Windows::Data::DoNotDisturb::QuietMoment>(*(_QWORD *)a1, a2, v7, **(_DWORD **)(a1 + 8));
+  wil::cloud_store::validated_data_reference::~validated_data_reference((wil::cloud_store::validated_data_reference *)v7);
+  return a2;
+}

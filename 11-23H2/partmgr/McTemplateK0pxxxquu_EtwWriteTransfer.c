@@ -1,15 +1,15 @@
 /*
- * XREFs of McTemplateK0pxxxquu_EtwWriteTransfer @ 0x1C000CB2E
+ * XREFs of McTemplateK0pxxxquu_EtwWriteTransfer @ 0x1C000D6AE
  * Callers:
  *     ?PmUpdateIoPower@@YAXPEAU_DISK_POWER_CONTEXT@@PEAU_IRP@@_K2@Z @ 0x1C0001340 (-PmUpdateIoPower@@YAXPEAU_DISK_POWER_CONTEXT@@PEAU_IRP@@_K2@Z.c)
  * Callees:
- *     McGenEventWrite_EtwWriteTransfer @ 0x1C0008518 (McGenEventWrite_EtwWriteTransfer.c)
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
+ *     McGenEventWrite_EtwWriteTransfer @ 0x1C0008568 (McGenEventWrite_EtwWriteTransfer.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
  */
 
 NTSTATUS McTemplateK0pxxxquu_EtwWriteTransfer(__int64 a1, __int64 a2, __int64 a3, ...)
 {
-  struct _EVENT_DATA_DESCRIPTOR v4; // [rsp+30h] [rbp-69h] BYREF
+  _BYTE v4[16]; // [rsp+30h] [rbp-69h] BYREF
   va_list v5; // [rsp+40h] [rbp-59h]
   __int64 v6; // [rsp+48h] [rbp-51h]
   va_list v7; // [rsp+50h] [rbp-49h]
@@ -70,5 +70,5 @@ NTSTATUS McTemplateK0pxxxquu_EtwWriteTransfer(__int64 a1, __int64 a2, __int64 a3
   v12 = 8LL;
   v16 = 1LL;
   v18 = 1LL;
-  return McGenEventWrite_EtwWriteTransfer(a1, &IoPower, 0LL, 8u, &v4);
+  return McGenEventWrite_EtwWriteTransfer(a1, &IoPower, 0LL, 8u, (PEVENT_DATA_DESCRIPTOR)v4);
 }

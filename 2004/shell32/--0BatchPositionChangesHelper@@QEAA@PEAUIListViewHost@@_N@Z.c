@@ -1,0 +1,58 @@
+/*
+ * XREFs of ??0BatchPositionChangesHelper@@QEAA@PEAUIListViewHost@@_N@Z @ 0x180080218
+ * Callers:
+ *     ?OnItemsDeleted@CListViewHost@@UEAAJIIIW4CHANGE_INDEX_TYPE@@@Z @ 0x180018150 (-OnItemsDeleted@CListViewHost@@UEAAJIIIW4CHANGE_INDEX_TYPE@@@Z.c)
+ *     ?SetItemCollection@CListViewHost@@UEAAJPEAUIItemCollection@@@Z @ 0x180039020 (-SetItemCollection@CListViewHost@@UEAAJPEAUIItemCollection@@@Z.c)
+ *     ?SetWorkAreasWithDPI@CListViewHost@@UEAAJPEAUWorkAreaWithDPI@@H@Z @ 0x1800784E0 (-SetWorkAreasWithDPI@CListViewHost@@UEAAJPEAUWorkAreaWithDPI@@H@Z.c)
+ *     ?InvalidateTryHarder@CListViewHost@@UEAAJXZ @ 0x180080070 (-InvalidateTryHarder@CListViewHost@@UEAAJXZ.c)
+ *     ?_SelectDelaySelectedItems@CDefView@@AEAAXH@Z @ 0x180081600 (-_SelectDelaySelectedItems@CDefView@@AEAAXH@Z.c)
+ *     ?OnCollectionChanged@CListViewHost@@UEAAJIW4COLLECTION_CHANGE_STATE@@@Z @ 0x180081B30 (-OnCollectionChanged@CListViewHost@@UEAAJIW4COLLECTION_CHANGE_STATE@@@Z.c)
+ *     ?_OnWinIniChange@CListViewHost@@AEAAX_KPEBG@Z @ 0x1800BAFD0 (-_OnWinIniChange@CListViewHost@@AEAAX_KPEBG@Z.c)
+ *     ?OnSettingsChanged@CListViewHost@@UEAAJK@Z @ 0x1800C9ED0 (-OnSettingsChanged@CListViewHost@@UEAAJK@Z.c)
+ *     ?SelectAndPositionItems@CDefView@@UEAAJIPEBQEFBU_ITEMID_CHILD@@PEAUtagPOINT@@K@Z @ 0x1801EFAB0 (-SelectAndPositionItems@CDefView@@UEAAJIPEBQEFBU_ITEMID_CHILD@@PEAUtagPOINT@@K@Z.c)
+ *     ?OnItemsAdded@CListViewHost@@UEAAJIIIW4CHANGE_INDEX_TYPE@@@Z @ 0x18042D190 (-OnItemsAdded@CListViewHost@@UEAAJIIIW4CHANGE_INDEX_TYPE@@@Z.c)
+ *     ?PositionSelectedItemsFromMove@CListViewHost@@UEAAJAEBUtagPOINT@@00_N@Z @ 0x18042D480 (-PositionSelectedItemsFromMove@CListViewHost@@UEAAJAEBUtagPOINT@@00_N@Z.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ @ 0x18001CB9C (-InternalRelease@-$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     _guard_dispatch_icall_nop @ 0x18012BF50 (_guard_dispatch_icall_nop.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+BatchPositionChangesHelper *__fastcall BatchPositionChangesHelper::BatchPositionChangesHelper(
+        BatchPositionChangesHelper *this,
+        struct IListViewHost *a2,
+        char a3)
+{
+  struct IListViewHost *v3; // rdi
+  struct IListViewHost *v5; // rcx
+  struct IListViewHost *v7; // [rsp+48h] [rbp+20h] BYREF
+
+  v3 = a2;
+  *(_BYTE *)this = a3;
+  *((_BYTE *)this + 1) = 0;
+  *((_QWORD *)this + 1) = 0LL;
+  if ( !*((_BYTE *)this + 1) )
+  {
+    *(_BYTE *)this = a3;
+    v5 = (struct IListViewHost *)*((_QWORD *)this + 1);
+    if ( v5 != a2 )
+    {
+      if ( a2 )
+      {
+        (*(void (__fastcall **)(struct IListViewHost *))(*(_QWORD *)a2 + 8LL))(a2);
+        v5 = (struct IListViewHost *)*((_QWORD *)this + 1);
+      }
+      v7 = v5;
+      *((_QWORD *)this + 1) = v3;
+      Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v7);
+      v5 = (struct IListViewHost *)*((_QWORD *)this + 1);
+    }
+    if ( v5 )
+    {
+      LOBYTE(a2) = *(_BYTE *)this;
+      (*(void (__fastcall **)(struct IListViewHost *, struct IListViewHost *))(*(_QWORD *)v5 + 40LL))(v5, a2);
+      *((_BYTE *)this + 1) = 1;
+    }
+  }
+  return this;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?GetRuntimeClassName@CProtocolActivatedEventArgs@@WMA@EAAJPEAPEAUHSTRING__@@@Z @ 0x1801D95E0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CProtocolActivatedEventArgs::GetRuntimeClassName(__int64 a1, HSTRING *a2)
+{
+  return CProtocolActivatedEventArgs::GetRuntimeClassName((CProtocolActivatedEventArgs *)(a1 - 192), a2);
+}

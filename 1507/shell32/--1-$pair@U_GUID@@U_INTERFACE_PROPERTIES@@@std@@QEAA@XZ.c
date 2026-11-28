@@ -1,0 +1,14 @@
+/*
+ * XREFs of ??1?$pair@U_GUID@@U_INTERFACE_PROPERTIES@@@std@@QEAA@XZ @ 0x1801E880C
+ * Callers:
+ *     sub_1801770A4 @ 0x1801770A4 (sub_1801770A4.c)
+ *     sub_180177A3F @ 0x180177A3F (sub_180177A3F.c)
+ *     sub_180177A4B @ 0x180177A4B (sub_180177A4B.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall std::pair<_GUID,_INTERFACE_PROPERTIES>::~pair<_GUID,_INTERFACE_PROPERTIES>(__int64 a1)
+{
+  _INTERFACE_PROPERTIES::~_INTERFACE_PROPERTIES((_INTERFACE_PROPERTIES *)(a1 + 16));
+}

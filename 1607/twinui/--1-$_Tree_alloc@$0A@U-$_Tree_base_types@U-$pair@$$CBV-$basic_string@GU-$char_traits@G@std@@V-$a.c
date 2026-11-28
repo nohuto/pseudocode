@@ -1,0 +1,61 @@
+/*
+ * XREFs of ??1?$_Tree_alloc@$0A@U?$_Tree_base_types@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@H@std@@V?$allocator@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@H@std@@@2@@std@@@std@@QEAA@XZ @ 0x180273260
+ * Callers:
+ *     _BroadcastDVRComponent::BroadcastDVRComponent_::_1_::dtor$12 @ 0x1801F1396 (_BroadcastDVRComponent--BroadcastDVRComponent_--_1_--dtor$12.c)
+ *     _BroadcastDVRComponent::BroadcastDVRComponent_::_1_::dtor$11 @ 0x1801F13A2 (_BroadcastDVRComponent--BroadcastDVRComponent_--_1_--dtor$11.c)
+ *     _BroadcastDVRComponent::BroadcastDVRComponent_::_1_::dtor$10 @ 0x1801F13AE (_BroadcastDVRComponent--BroadcastDVRComponent_--_1_--dtor$10.c)
+ *     _ShellPositionerManager::DoWorkForEachMonitor__lambda_5d6c75c4fc6dd390f64f3eb064d11cf6____::_1_::dtor$9 @ 0x1801F40F1 (_ShellPositionerManager--DoWorkForEachMonitor__lambda_5d6c75c4fc6dd390f64f3eb064d11cf6____--_1_-.c)
+ *     _ShellPositionerManager::DoWorkForEachMonitor__lambda_5d6c75c4fc6dd390f64f3eb064d11cf6____::_1_::dtor$8 @ 0x1801F40FD (_ShellPositionerManager--DoWorkForEachMonitor__lambda_5d6c75c4fc6dd390f64f3eb064d11_ea_1801F40FD.c)
+ *     _ShellPositionerManager::DoWorkForEachMonitor__lambda_5d6c75c4fc6dd390f64f3eb064d11cf6____::_1_::dtor$7 @ 0x1801F4109 (_ShellPositionerManager--DoWorkForEachMonitor__lambda_5d6c75c4fc6dd390f64f3eb064d11_ea_1801F4109.c)
+ *     _NotesManager::NotesManager_::_1_::dtor$19 @ 0x1801F4BFD (_NotesManager--NotesManager_--_1_--dtor$19.c)
+ *     _NotesManager::NotesManager_::_1_::dtor$18 @ 0x1801F4C09 (_NotesManager--NotesManager_--_1_--dtor$18.c)
+ *     _NotesManager::NotesManager_::_1_::dtor$17 @ 0x1801F4C15 (_NotesManager--NotesManager_--_1_--dtor$17.c)
+ *     _ModalWindowExperienceManager::ModalWindowExperienceManager_::_1_::dtor$13 @ 0x1801F4DEB (_ModalWindowExperienceManager--ModalWindowExperienceManager_--_1_--dtor$13.c)
+ *     _ModalWindowExperienceManager::ModalWindowExperienceManager_::_1_::dtor$12 @ 0x1801F4DF7 (_ModalWindowExperienceManager--ModalWindowExperienceManager_--_1_--dtor$12.c)
+ *     _ComponentUIPlugin::ComponentUIPlugin_::_1_::dtor$13 @ 0x1801F506F (_ComponentUIPlugin--ComponentUIPlugin_--_1_--dtor$13.c)
+ *     _ComponentUIPlugin::ComponentUIPlugin_::_1_::dtor$12 @ 0x1801F507B (_ComponentUIPlugin--ComponentUIPlugin_--_1_--dtor$12.c)
+ *     _ComponentUIPlugin::ComponentUIPlugin_::_1_::dtor$15 @ 0x1801F50C2 (_ComponentUIPlugin--ComponentUIPlugin_--_1_--dtor$15.c)
+ *     _ComponentUIPlugin::ComponentUIPlugin_::_1_::dtor$14 @ 0x1801F50CE (_ComponentUIPlugin--ComponentUIPlugin_--_1_--dtor$14.c)
+ *     _Windows::Internal::OneCore::ViewEventHandlers::ComponentRelationshipStore::ComponentRelationshipStore_::_1_::dtor$8 @ 0x1801F5121 (_Windows--Internal--OneCore--ViewEventHandlers--ComponentRelationshipStore--Compone_ea_1801F5121.c)
+ *     _Windows::Internal::OneCore::ViewEventHandlers::ComponentRelationshipStore::ComponentRelationshipStore_::_1_::dtor$7 @ 0x1801F512D (_Windows--Internal--OneCore--ViewEventHandlers--ComponentRelationshipStore--Compone_ea_1801F512D.c)
+ *     _Windows::Internal::OneCore::ViewEventHandlers::ComponentRelationshipStore::ComponentRelationshipStore_::_1_::dtor$13 @ 0x1801F5171 (_Windows--Internal--OneCore--ViewEventHandlers--ComponentRelationshipStore--Compone_ea_1801F5171.c)
+ *     _Windows::Internal::OneCore::ViewEventHandlers::ComponentRelationshipStore::ComponentRelationshipStore_::_1_::dtor$12 @ 0x1801F517D (_Windows--Internal--OneCore--ViewEventHandlers--ComponentRelationshipStore--Compone_ea_1801F517D.c)
+ *     _CDesktopPositioner::CDesktopPositioner_::_1_::dtor$13 @ 0x1801F5FD4 (_CDesktopPositioner--CDesktopPositioner_--_1_--dtor$13.c)
+ *     _CDesktopPositioner::CDesktopPositioner_::_1_::dtor$12 @ 0x1801F5FE0 (_CDesktopPositioner--CDesktopPositioner_--_1_--dtor$12.c)
+ *     _CDesktopPositioner::CDesktopPositioner_::_1_::dtor$11 @ 0x1801F5FEC (_CDesktopPositioner--CDesktopPositioner_--_1_--dtor$11.c)
+ *     _PenWorkspace::Discover::RecentAppsCache::RecentAppsCache_::_1_::dtor$14 @ 0x1801F72D0 (_PenWorkspace--Discover--RecentAppsCache--RecentAppsCache_--_1_--dtor$14.c)
+ *     _PenWorkspace::Discover::RecentAppsCache::RecentAppsCache_::_1_::dtor$13 @ 0x1801F72DC (_PenWorkspace--Discover--RecentAppsCache--RecentAppsCache_--_1_--dtor$13.c)
+ *     _CGlobalRudeWindowManager::CGlobalRudeWindowManager_::_1_::dtor$14 @ 0x1801F7A80 (_CGlobalRudeWindowManager--CGlobalRudeWindowManager_--_1_--dtor$14.c)
+ *     _CGlobalRudeWindowManager::CGlobalRudeWindowManager_::_1_::dtor$13 @ 0x1801F7A8C (_CGlobalRudeWindowManager--CGlobalRudeWindowManager_--_1_--dtor$13.c)
+ *     _CGlobalRudeWindowManager::CGlobalRudeWindowManager_::_1_::dtor$19 @ 0x1801F7AD3 (_CGlobalRudeWindowManager--CGlobalRudeWindowManager_--_1_--dtor$19.c)
+ *     _CGlobalRudeWindowManager::CGlobalRudeWindowManager_::_1_::dtor$18 @ 0x1801F7ADF (_CGlobalRudeWindowManager--CGlobalRudeWindowManager_--_1_--dtor$18.c)
+ *     _CGlobalRudeWindowManager::RecalculateRudeWindowState_::_1_::dtor$14 @ 0x1801F7C16 (_CGlobalRudeWindowManager--RecalculateRudeWindowState_--_1_--dtor$14.c)
+ *     _CGlobalRudeWindowManager::RecalculateRudeWindowState_::_1_::dtor$13 @ 0x1801F7C22 (_CGlobalRudeWindowManager--RecalculateRudeWindowState_--_1_--dtor$13.c)
+ *     _WindowSizeConverter::WindowSizeConverter_::_1_::dtor$7 @ 0x1801F9ECF (_WindowSizeConverter--WindowSizeConverter_--_1_--dtor$7.c)
+ *     _WindowSizeConverter::WindowSizeConverter_::_1_::dtor$6 @ 0x1801F9EDB (_WindowSizeConverter--WindowSizeConverter_--_1_--dtor$6.c)
+ *     _WindowSizeConverter::WindowSizeConverter_::_1_::dtor$5 @ 0x1801F9EE7 (_WindowSizeConverter--WindowSizeConverter_--_1_--dtor$5.c)
+ *     _AppCustomizedMenuMap::AppCustomizedMenuMap_::_1_::dtor$12 @ 0x1801FC6A8 (_AppCustomizedMenuMap--AppCustomizedMenuMap_--_1_--dtor$12.c)
+ *     _AppCustomizedMenuMap::AppCustomizedMenuMap_::_1_::dtor$11 @ 0x1801FC6B4 (_AppCustomizedMenuMap--AppCustomizedMenuMap_--_1_--dtor$11.c)
+ *     _AppCustomizedMenuMap::AppCustomizedMenuMap_::_1_::dtor$10 @ 0x1801FC6C0 (_AppCustomizedMenuMap--AppCustomizedMenuMap_--_1_--dtor$10.c)
+ *     _AppCustomizedMenuMap::AppCustomizedMenuMap_::_1_::dtor$16 @ 0x1801FC6E8 (_AppCustomizedMenuMap--AppCustomizedMenuMap_--_1_--dtor$16.c)
+ *     _AppCustomizedMenuMap::AppCustomizedMenuMap_::_1_::dtor$15 @ 0x1801FC6F4 (_AppCustomizedMenuMap--AppCustomizedMenuMap_--_1_--dtor$15.c)
+ *     _AppCustomizedMenuMap::AppCustomizedMenuMap_::_1_::dtor$14 @ 0x1801FC700 (_AppCustomizedMenuMap--AppCustomizedMenuMap_--_1_--dtor$14.c)
+ *     _AppCustomizedMenuMap::AppCustomizedMenuMap_::_1_::dtor$20 @ 0x1801FC728 (_AppCustomizedMenuMap--AppCustomizedMenuMap_--_1_--dtor$20.c)
+ *     _AppCustomizedMenuMap::AppCustomizedMenuMap_::_1_::dtor$19 @ 0x1801FC734 (_AppCustomizedMenuMap--AppCustomizedMenuMap_--_1_--dtor$19.c)
+ *     _AppCustomizedMenuMap::AppCustomizedMenuMap_::_1_::dtor$18 @ 0x1801FC740 (_AppCustomizedMenuMap--AppCustomizedMenuMap_--_1_--dtor$18.c)
+ *     _AppCustomizedMenuMap::AppCustomizedMenuMap_::_1_::dtor$24 @ 0x1801FC79E (_AppCustomizedMenuMap--AppCustomizedMenuMap_--_1_--dtor$24.c)
+ *     _AppCustomizedMenuMap::AppCustomizedMenuMap_::_1_::dtor$23 @ 0x1801FC7AA (_AppCustomizedMenuMap--AppCustomizedMenuMap_--_1_--dtor$23.c)
+ *     _AppCustomizedMenuMap::AppCustomizedMenuMap_::_1_::dtor$22 @ 0x1801FC7B6 (_AppCustomizedMenuMap--AppCustomizedMenuMap_--_1_--dtor$22.c)
+ *     _ModalWindowExperienceManager::UnsubscribeFromServices_::_1_::dtor$9 @ 0x180414277 (_ModalWindowExperienceManager--UnsubscribeFromServices_--_1_--dtor$9.c)
+ *     _ModalWindowExperienceManager::UnsubscribeFromServices_::_1_::dtor$8 @ 0x180414283 (_ModalWindowExperienceManager--UnsubscribeFromServices_--_1_--dtor$8.c)
+ *     _bond::Metadata::Metadata_::_1_::dtor$5 @ 0x1805A964C (_bond--Metadata--Metadata_--_1_--dtor$5.c)
+ *     _std::_Tree_std::_Tmap_traits_std::basic_string_char_std::char_traits_char__std::allocator_char____std::basic_string_char_std::char_traits_char__std::allocator_char____std::less_std::basic_string_char_std::char_traits_char__std::allocator_char______std::allocator_std::pair_std::basic_string_char_std::char_traits_char__std::allocator_char____const__std::basic_string_char_std::char_traits_char__std::allocator_char________0___::_Tree_std::_Tmap_traits_std::basic_string_char_std::char_traits_char__std::allocator_char____std::basic_string_char_std::char_traits_char__std::allocator_char____std::less_std::basic_string_char_std::char_traits_char__std::allocator_char______std::allocator_std::pair_std::basic_string_char_std::char_traits_char__std::allocator_char____const__std::basic_string_char_std::char_traits_char__std::allocator_char________0____::_1_::dtor$0 @ 0x1805A9C72 (_std--_Tree_std--_Tmap_traits_std--basic_string_char_std--char_traits_char__std--al_ea_1805A9C72.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall std::_Tree_alloc<0,std::_Tree_base_types<std::pair<std::wstring const,int>>>::~_Tree_alloc<0,std::_Tree_base_types<std::pair<std::wstring const,int>>>(
+        void **a1)
+{
+  operator delete(*a1);
+}

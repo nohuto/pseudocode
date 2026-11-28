@@ -1,0 +1,197 @@
+/*
+ * XREFs of ??0?$DynamicConfig@_K@Diagnostics@Microsoft@@QEAA@_KV?$array@VDynamicConfigInitOrder@Diagnostics@Microsoft@@$02@std@@V?$basic_string_view@_WU?$char_traits@_W@std@@@4@2_N23@Z @ 0x1800B7D90
+ * Callers:
+ *     ?CreateOneSettingsConfig@?$DynamicConfig@_K@Diagnostics@Microsoft@@SA?AV123@AEB_KV?$basic_string_view@_WU?$char_traits@_W@std@@@std@@_N@Z @ 0x1800B8CAC (-CreateOneSettingsConfig@-$DynamicConfig@_K@Diagnostics@Microsoft@@SA-AV123@AEB_KV-$basic_string.c)
+ *     ?CreateOneSettingsRegistryConfig@?$DynamicConfig@_K@Diagnostics@Microsoft@@SA?AV123@AEB_KV?$basic_string_view@_WU?$char_traits@_W@std@@@std@@11_N2@Z @ 0x1800B8E7C (-CreateOneSettingsRegistryConfig@-$DynamicConfig@_K@Diagnostics@Microsoft@@SA-AV123@AEB_KV-$basi.c)
+ *     ?CreateRegistryConfig@?$DynamicConfig@_K@Diagnostics@Microsoft@@SA?AV123@AEB_KV?$basic_string_view@_WU?$char_traits@_W@std@@@std@@1_N@Z @ 0x1800B9128 (-CreateRegistryConfig@-$DynamicConfig@_K@Diagnostics@Microsoft@@SA-AV123@AEB_KV-$basic_string_vi.c)
+ * Callees:
+ *     __security_check_cookie @ 0x18000B650 (__security_check_cookie.c)
+ *     ?ExpandEnvironmentStringsInString@String@Utils@Diagnostics@Microsoft@@SAXAEAV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@_NPEAX@Z @ 0x180012F04 (-ExpandEnvironmentStringsInString@String@Utils@Diagnostics@Microsoft@@SAXAEAV-$basic_string@_WU-.c)
+ *     ??1?$function@$$A6AXAEBU_SEB_EVENT_HEADER@@@Z@wistd@@QEAA@XZ @ 0x18003AC9C (--1-$function@$$A6AXAEBU_SEB_EVENT_HEADER@@@Z@wistd@@QEAA@XZ.c)
+ *     ?_FailFast_Unexpected@in1diag3@details@wil@@YAXPEAXIPEBD@Z @ 0x18003BA10 (-_FailFast_Unexpected@in1diag3@details@wil@@YAXPEAXIPEBD@Z.c)
+ *     ?_Tidy_deallocate@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEAAXXZ @ 0x18003F4EC (-_Tidy_deallocate@-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@QEAAXXZ.c)
+ *     ??$?0Vsz_wstring_view@@X@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEAA@AEBVsz_wstring_view@@AEBV?$allocator@_W@1@@Z @ 0x180040D48 (--$-0Vsz_wstring_view@@X@-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@QEAA@AE.c)
+ *     ??0?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEAA@AEBV01@@Z @ 0x180041B78 (--0-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@QEAA@AEBV01@@Z.c)
+ *     ??1?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAUHKEY__@@P6AJPEAU1@@Z$1?RegCloseKey@@YAJ0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@wil@@QEAA@XZ @ 0x180041E80 (--1-$unique_any_t@V-$unique_storage@U-$resource_policy@PEAUHKEY__@@P6AJPEAU1@@Z$1-RegCloseKey@@Y.c)
+ *     ??_Gregistry_watcher_state@details@wil@@QEAAPEAXI@Z @ 0x18005AEAC (--_Gregistry_watcher_state@details@wil@@QEAAPEAXI@Z.c)
+ *     ?create_common@?$registry_watcher_t@V?$unique_storage@U?$resource_policy@PEAUregistry_watcher_state@details@wil@@P6AXPEAU123@@Z$1?delete_registry_watcher_state@23@YAX0@ZU?$integral_constant@_K$01@wistd@@PEAU123@PEAU123@$0A@$$T@details@wil@@@details@wil@@Uerr_returncode_policy@3@@wil@@AEAAJ$$QEAV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAUHKEY__@@P6AJPEAU1@@Z$1?RegCloseKey@@YAJ0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@2@_N$$QEAV?$function@$$A6AXW4RegistryChangeKind@wil@@@Z@wistd@@@Z @ 0x18005E980 (-create_common@-$registry_watcher_t@V-$unique_storage@U-$resource_policy@PEAUregistry_watcher_st.c)
+ *     ?reset@?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAAXPEAU_RTL_SRWLOCK@@@Z @ 0x18005ED80 (-reset@-$unique_storage@U-$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1-ReleaseSRWLockExclus.c)
+ *     ?reset@?$unique_storage@U?$resource_policy@PEAUregistry_watcher_state@details@wil@@P6AXPEAU123@@Z$1?delete_registry_watcher_state@23@YAX0@ZU?$integral_constant@_K$01@wistd@@PEAU123@PEAU123@$0A@$$T@details@wil@@@details@wil@@QEAAXPEAUregistry_watcher_state@23@@Z @ 0x18005EE90 (-reset@-$unique_storage@U-$resource_policy@PEAUregistry_watcher_state@details@wil@@P6AXPEAU123@@.c)
+ *     ?RegisterSettingsReceiver@SettingsManager@Diagnostics@Microsoft@@QEAAXV?$basic_string_view@_WU?$char_traits@_W@std@@@std@@AEAVISettingReceiver@23@@Z @ 0x1800ADEE8 (-RegisterSettingsReceiver@SettingsManager@Diagnostics@Microsoft@@QEAAXV-$basic_string_view@_WU-$.c)
+ *     ?UpdateOneSettingsValue@?$DynamicConfig@_K@Diagnostics@Microsoft@@AEBA_NXZ @ 0x1800BA2A0 (-UpdateOneSettingsValue@-$DynamicConfig@_K@Diagnostics@Microsoft@@AEBA_NXZ.c)
+ *     ?UpdateRegistryValue@?$DynamicConfig@_K@Diagnostics@Microsoft@@AEBA_NXZ @ 0x1800BA754 (-UpdateRegistryValue@-$DynamicConfig@_K@Diagnostics@Microsoft@@AEBA_NXZ.c)
+ *     ?VerifyReadOrderPreconditions@?$DynamicConfig@_K@Diagnostics@Microsoft@@AEBAXXZ @ 0x1800BABBC (-VerifyReadOrderPreconditions@-$DynamicConfig@_K@Diagnostics@Microsoft@@AEBAXXZ.c)
+ */
+
+// Hidden C++ exception states: #wind=7
+__int64 __fastcall Microsoft::Diagnostics::DynamicConfig<unsigned __int64>::DynamicConfig<unsigned __int64>(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        const void **a4,
+        const void **a5,
+        char a6,
+        const void **a7,
+        char a8)
+{
+  _WORD *v12; // r12
+  wil::details::registry_watcher_state **v13; // rdi
+  const char *v14; // r9
+  _WORD *v15; // rbx
+  _WORD *v16; // rax
+  const WCHAR *v17; // rdx
+  wil::details::registry_watcher_state *v18; // rbx
+  LSTATUS v19; // eax
+  __int64 v20; // r8
+  bool v21; // sf
+  void *v22; // rdx
+  wil::details::registry_watcher_state *v24; // [rsp+58h] [rbp-B0h] BYREF
+  HKEY hKey; // [rsp+60h] [rbp-A8h] BYREF
+  const void **v26; // [rsp+68h] [rbp-A0h]
+  PSRWLOCK SRWLock[3]; // [rsp+70h] [rbp-98h] BYREF
+  __int128 v28; // [rsp+88h] [rbp-80h] BYREF
+  LPCWSTR lpSubKey[4]; // [rsp+98h] [rbp-70h] BYREF
+  _BYTE v30[8]; // [rsp+B8h] [rbp-50h] BYREF
+  _QWORD v31[15]; // [rsp+C0h] [rbp-48h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+180h] [rbp+78h]
+
+  SRWLock[1] = (PSRWLOCK)-2LL;
+  SRWLock[2] = (PSRWLOCK)a1;
+  v26 = a7;
+  *(_QWORD *)a1 = &Microsoft::Diagnostics::DynamicConfig<unsigned __int64>::`vftable';
+  _Mtx_init_in_situ((_Mtx_t)(a1 + 8), 258);
+  v12 = (_WORD *)(a1 + 88);
+  *(_DWORD *)(a1 + 88) = *(_DWORD *)a3;
+  *(_WORD *)(a1 + 92) = *(_WORD *)(a3 + 4);
+  *(_QWORD *)(a1 + 96) = a2;
+  std::wstring::wstring(a1 + 104, a4);
+  std::wstring::wstring(a1 + 136, a5);
+  *(_WORD *)(a1 + 168) = 0;
+  v13 = (wil::details::registry_watcher_state **)(a1 + 184);
+  *(_QWORD *)(a1 + 184) = 0LL;
+  std::wstring::wstring(a1 + 192, v26);
+  *(_BYTE *)(a1 + 224) = a8;
+  *(_WORD *)(a1 + 225) = 0;
+  Microsoft::Diagnostics::DynamicConfig<unsigned __int64>::VerifyReadOrderPreconditions(a1);
+  v15 = (_WORD *)(a1 + 94);
+  v16 = (_WORD *)(a1 + 88);
+  do
+  {
+    if ( *v16 == 1 )
+      break;
+    ++v16;
+  }
+  while ( v16 != v15 );
+  if ( v16 != v15 )
+  {
+    if ( !*(_QWORD *)(a1 + 120) )
+    {
+      wil::details::in1diag3::_FailFast_Unexpected(
+        retaddr,
+        45LL,
+        (__int64)"onecore\\base\\telemetry\\utc\\service\\engine\\dynamicconfig.cpp",
+        v14);
+      __debugbreak();
+    }
+    if ( !*(_QWORD *)(a1 + 152) )
+    {
+      wil::details::in1diag3::_FailFast_Unexpected(
+        retaddr,
+        46LL,
+        (__int64)"onecore\\base\\telemetry\\utc\\service\\engine\\dynamicconfig.cpp",
+        v14);
+      __debugbreak();
+    }
+    *(_BYTE *)(a1 + 169) = Microsoft::Diagnostics::DynamicConfig<unsigned __int64>::UpdateRegistryValue(a1);
+  }
+  while ( v12 != v15 && *v12 != 2 )
+    ++v12;
+  if ( v12 != v15 )
+  {
+    if ( !*(_QWORD *)(a1 + 208) )
+    {
+      wil::details::in1diag3::_FailFast_Unexpected(
+        retaddr,
+        54LL,
+        (__int64)"onecore\\base\\telemetry\\utc\\service\\engine\\dynamicconfig.cpp",
+        v14);
+      __debugbreak();
+    }
+    if ( !_InterlockedCompareExchange64((volatile signed __int64 *)&xmmword_180386340, 0LL, 0LL) )
+    {
+      wil::details::in1diag3::_FailFast_Unexpected(
+        retaddr,
+        57LL,
+        (__int64)"onecore\\base\\telemetry\\utc\\service\\engine\\dynamicconfig.cpp",
+        v14);
+      __debugbreak();
+    }
+    *(_BYTE *)(a1 + 226) = Microsoft::Diagnostics::DynamicConfig<unsigned __int64>::UpdateOneSettingsValue(a1);
+  }
+  if ( *(_BYTE *)(a1 + 224) )
+  {
+    v28 = *(_OWORD *)v26;
+    Microsoft::Diagnostics::SettingsManager::RegisterSettingsReceiver(
+      (__int64)xmmword_180386340,
+      (const void **)&v28,
+      (_QWORD *)a1);
+  }
+  if ( a6 )
+  {
+    std::wstring::wstring((__int64)lpSubKey);
+    Microsoft::Diagnostics::Utils::String::ExpandEnvironmentStringsInString((WCHAR *)lpSubKey, 1);
+    v31[0] = off_180294138;
+    v31[1] = a1;
+    v31[13] = v31;
+    v17 = (const WCHAR *)lpSubKey;
+    if ( lpSubKey[3] >= (LPCWSTR)8 )
+      v17 = lpSubKey[0];
+    v18 = 0LL;
+    v24 = 0LL;
+    hKey = 0LL;
+    v19 = RegCreateKeyExW(HKEY_LOCAL_MACHINE, v17, 0, 0LL, 0, 0x10u, 0LL, &hKey, 0LL);
+    v21 = v19 < 0;
+    if ( v19 > 0 )
+      v21 = 1;
+    if ( v21 )
+    {
+      wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>>(&hKey);
+    }
+    else
+    {
+      wil::registry_watcher_t<wil::details::unique_storage<wil::details::resource_policy<wil::details::registry_watcher_state *,void (*)(wil::details::registry_watcher_state *),&void wil::details::delete_registry_watcher_state(wil::details::registry_watcher_state *),wistd::integral_constant<unsigned __int64,2>,wil::details::registry_watcher_state *,wil::details::registry_watcher_state *,0,std::nullptr_t>>,wil::err_returncode_policy>::create_common(
+        (__int64)&v24,
+        &hKey,
+        v20,
+        (__int64)v30);
+      if ( hKey )
+        RegCloseKey(hKey);
+      v18 = v24;
+    }
+    if ( v13 != &v24 )
+    {
+      wil::details::unique_storage<wil::details::resource_policy<wil::details::registry_watcher_state *,void (*)(wil::details::registry_watcher_state *),&void wil::details::delete_registry_watcher_state(wil::details::registry_watcher_state *),wistd::integral_constant<unsigned __int64,2>,wil::details::registry_watcher_state *,wil::details::registry_watcher_state *,0,std::nullptr_t>>::reset(
+        v13,
+        v18);
+      v18 = 0LL;
+      v24 = 0LL;
+    }
+    if ( v18 )
+    {
+      AcquireSRWLockExclusive((PSRWLOCK)v18 + 19);
+      SRWLock[0] = (PSRWLOCK)((char *)v18 + 152);
+      if ( _InterlockedExchangeAdd((volatile signed __int32 *)v18 + 37, 0xFFFFFFFF) == 1 )
+      {
+        wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::reset(
+          SRWLock,
+          0LL);
+        wil::details::registry_watcher_state::`scalar deleting destructor'(v24, v22);
+      }
+      if ( SRWLock[0] )
+        ReleaseSRWLockExclusive(SRWLock[0]);
+    }
+    wistd::function<void (_SEB_EVENT_HEADER const &)>::~function<void (_SEB_EVENT_HEADER const &)>((__int64)v30);
+    std::wstring::_Tidy_deallocate((__int64)lpSubKey);
+  }
+  return a1;
+}

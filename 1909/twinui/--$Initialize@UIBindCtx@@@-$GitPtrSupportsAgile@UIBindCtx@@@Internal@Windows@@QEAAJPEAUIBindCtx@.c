@@ -1,0 +1,38 @@
+/*
+ * XREFs of ??$Initialize@UIBindCtx@@@?$GitPtrSupportsAgile@UIBindCtx@@@Internal@Windows@@QEAAJPEAUIBindCtx@@@Z @ 0x1803415E8
+ * Callers:
+ *     ?ProvideSaveFile@CFilePickerController@@UEAAJPEAUIShellItem@@PEAUIBindCtx@@@Z @ 0x18034EF70 (-ProvideSaveFile@CFilePickerController@@UEAAJPEAUIShellItem@@PEAUIBindCtx@@@Z.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIDCompositionSurface@@@WRL@Microsoft@@IEAAKXZ @ 0x180009100 (-InternalRelease@-$ComPtr@UIDCompositionSurface@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ??B?$ComPtrRef@VAgileRef@WRL@Microsoft@@@Details@WRL@Microsoft@@QEAAPEAVAgileRef@23@XZ @ 0x18004068C (--B-$ComPtrRef@VAgileRef@WRL@Microsoft@@@Details@WRL@Microsoft@@QEAAPEAVAgileRef@23@XZ.c)
+ *     _guard_dispatch_icall_nop @ 0x1800CC530 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall Windows::Internal::GitPtrSupportsAgile<IBindCtx>::Initialize<IBindCtx>(__int64 a1, IUnknown *a2)
+{
+  __int64 *v3; // rax
+  unsigned int v4; // ebx
+  IAgileReference **v5; // rdi
+  __int64 v6; // rcx
+  __int64 v8; // [rsp+30h] [rbp+8h] BYREF
+
+  v8 = a1;
+  v3 = (__int64 *)Microsoft::WRL::Details::ComPtrRef<Microsoft::WRL::AgileRef>::operator Microsoft::WRL::AgileRef *(&v8);
+  v4 = 0;
+  v5 = (IAgileReference **)v3;
+  if ( a2 )
+  {
+    Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease(v3);
+    return (unsigned int)RoGetAgileReference(AGILEREFERENCE_DEFAULT, &GUID_0000000e_0000_0000_c000_000000000046, a2, v5);
+  }
+  else
+  {
+    v6 = *v3;
+    v8 = 0LL;
+    *v3 = 0LL;
+    if ( v6 )
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 16LL))(v6);
+    Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease(&v8);
+  }
+  return v4;
+}

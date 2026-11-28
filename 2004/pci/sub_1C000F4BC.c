@@ -1,0 +1,79 @@
+/*
+ * XREFs of sub_1C000F4BC @ 0x1C000F4BC
+ * Callers:
+ *     sub_1C004C84C @ 0x1C004C84C (sub_1C004C84C.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1C000F7E0 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 sub_1C000F4BC(__int64 a1, __int64 a2, __int64 a3, __int64 a4, int a5, ...)
+{
+  const char *v5; // rdi
+  __int64 v6; // rbx
+  __int64 v8; // rdx
+  __int64 v9; // rdx
+  const char *v10; // rcx
+  __int64 v11; // rbx
+  int v13; // [rsp+20h] [rbp-68h]
+  __int64 v14; // [rsp+B8h] [rbp+30h] BYREF
+  va_list va; // [rsp+B8h] [rbp+30h]
+  __int64 v16; // [rsp+C0h] [rbp+38h] BYREF
+  va_list va1; // [rsp+C0h] [rbp+38h]
+  const char *v18; // [rsp+C8h] [rbp+40h]
+  va_list va2; // [rsp+D0h] [rbp+48h] BYREF
+
+  va_start(va2, a5);
+  va_start(va1, a5);
+  va_start(va, a5);
+  v14 = va_arg(va1, _QWORD);
+  va_copy(va2, va1);
+  v16 = va_arg(va2, _QWORD);
+  v18 = va_arg(va2, const char *);
+  v5 = v18;
+  v6 = -1LL;
+  if ( (*((_DWORD *)off_1C0034008 + 11) & 8) != 0 && *((_BYTE *)off_1C0034008 + 41) >= 4u )
+  {
+    if ( v18 )
+    {
+      v8 = -1LL;
+      do
+        ++v8;
+      while ( v18[v8] );
+      v9 = v8 + 1;
+    }
+    else
+    {
+      v9 = 5LL;
+    }
+    v10 = v18;
+    if ( !v18 )
+      v10 = "NULL";
+    qword_1C0035A70(
+      *((_QWORD *)off_1C0034008 + 3),
+      43LL,
+      &unk_1C002A210,
+      36LL,
+      (__int64 *)va,
+      8LL,
+      (__int64 *)va1,
+      4LL,
+      v10,
+      v9,
+      va2);
+  }
+  if ( v5 )
+  {
+    do
+      ++v6;
+    while ( v5[v6] );
+    v11 = v6 + 1;
+  }
+  else
+  {
+    v11 = 5LL;
+  }
+  if ( !v5 )
+    v5 = "NULL";
+  LOWORD(v13) = 36;
+  return WppAutoLogTrace(a1, 4LL, 4LL, &unk_1C002A210, v13, (__int64 *)va, 8LL, (__int64 *)va1, 4LL, v5, v11, va2);
+}

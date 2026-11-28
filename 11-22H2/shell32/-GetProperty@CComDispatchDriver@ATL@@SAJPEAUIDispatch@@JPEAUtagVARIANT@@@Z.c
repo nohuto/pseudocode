@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?GetProperty@CComDispatchDriver@ATL@@SAJPEAUIDispatch@@JPEAUtagVARIANT@@@Z @ 0x1805EF87C
+ * Callers:
+ *     ?AtlIPersistStreamInit_GetSizeMax2@ATL@@YAJPEAUATL_PROPMAP_ENTRY@1@PEAXPEAUIUnknown@@PEAT_ULARGE_INTEGER@@_N@Z @ 0x1805ED20C (-AtlIPersistStreamInit_GetSizeMax2@ATL@@YAJPEAUATL_PROPMAP_ENTRY@1@PEAXPEAUIUnknown@@PEAT_ULARGE.c)
+ *     ?AtlIPersistStreamInit_Save2@ATL@@YAJPEAUIStream@@HPEAUATL_PROPMAP_ENTRY@1@PEAXPEAUIUnknown@@_N@Z @ 0x1805ED8DC (-AtlIPersistStreamInit_Save2@ATL@@YAJPEAUIStream@@HPEAUATL_PROPMAP_ENTRY@1@PEAXPEAUIUnknown@@_N@.c)
+ *     ?DoVerbPrimary@?$IOleObjectImpl@VCShellFolderViewOC@@@ATL@@QEAAJPEBUtagRECT@@PEAUHWND__@@@Z @ 0x1805EEA68 (-DoVerbPrimary@-$IOleObjectImpl@VCShellFolderViewOC@@@ATL@@QEAAJPEBUtagRECT@@PEAUHWND__@@@Z.c)
+ *     ?GetAmbientLocaleID@CComControlBase@ATL@@QEAAJAEAK@Z @ 0x1805EF418 (-GetAmbientLocaleID@CComControlBase@ATL@@QEAAJAEAK@Z.c)
+ * Callees:
+ *     __security_check_cookie @ 0x1800EEEA0 (__security_check_cookie.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x180168C10 (_guard_xfg_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall ATL::CComDispatchDriver::GetProperty(struct IDispatch *a1, __int64 a2, struct tagVARIANT *a3)
+{
+  struct IUnknownVtbl *lpVtbl; // rax
+  __int128 v5; // [rsp+50h] [rbp-28h] BYREF
+  __int64 v6; // [rsp+60h] [rbp-18h]
+
+  if ( !a3 )
+    return 2147500035LL;
+  if ( !a1 )
+    return 2147942487LL;
+  lpVtbl = a1->lpVtbl;
+  v5 = 0LL;
+  v6 = 0LL;
+  return ((__int64 (__fastcall *)(struct IDispatch *, __int64, GUID *, __int64, __int16, __int128 *, struct tagVARIANT *, _QWORD, _QWORD))lpVtbl[2].QueryInterface)(
+           a1,
+           a2,
+           &GUID_NULL,
+           1024LL,
+           2,
+           &v5,
+           a3,
+           0LL,
+           0LL);
+}

@@ -1,0 +1,45 @@
+/*
+ * XREFs of ?_SetDisplayModeAllTiles@COperationStatusService@@AEAAXXZ @ 0x180404A00
+ * Callers:
+ *     ?OnListenedEvent@COperationStatusService@@UEAAXPEAVElement@DirectUI@@PEAUEvent@3@@Z @ 0x1803F9980 (-OnListenedEvent@COperationStatusService@@UEAAXPEAVElement@DirectUI@@PEAUEvent@3@@Z.c)
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop @ 0x180168C10 (_guard_xfg_dispatch_icall_nop.c)
+ *     ?_GetDeltaTime@COperationManagerTelemetry@@QEAAKXZ @ 0x1803FF460 (-_GetDeltaTime@COperationManagerTelemetry@@QEAAKXZ.c)
+ */
+
+void __fastcall COperationStatusService::_SetDisplayModeAllTiles(COperationStatusService *this)
+{
+  DirectUI::Element *v1; // rbx
+  unsigned __int16 v3; // ax
+  DirectUI::Element *Descendent; // rax
+  __int64 v5; // rdx
+  bool Selected; // si
+  unsigned __int64 v7; // rbx
+  int i; // eax
+  __int64 v9; // rcx
+  ULONGLONG *v10; // rcx
+
+  v1 = (DirectUI::Element *)*((_QWORD *)this + 29);
+  v3 = StrToID(L"eltDisplayModeBtn");
+  Descendent = DirectUI::Element::FindDescendent(v1, v3);
+  if ( Descendent )
+  {
+    Selected = DirectUI::Element::GetSelected(Descendent);
+    v7 = 0LL;
+    for ( i = 0; v7 < *((_QWORD *)this + 19); ++v7 )
+    {
+      if ( i < 0 )
+        break;
+      v9 = *(_QWORD *)(*((_QWORD *)this + 18) + 8 * v7);
+      LOBYTE(v5) = Selected;
+      i = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v9 + 144LL))(v9, v5);
+    }
+    v10 = (ULONGLONG *)((char *)this + 256);
+    if ( *((_BYTE *)this + 247) )
+      *((_DWORD *)this + 68) += COperationManagerTelemetry::_GetDeltaTime(v10);
+    else
+      *((_DWORD *)this + 67) += COperationManagerTelemetry::_GetDeltaTime(v10);
+    *((_BYTE *)this + 247) = Selected;
+  }
+  COperationStatusService::_OnTileSizeChange(this);
+}

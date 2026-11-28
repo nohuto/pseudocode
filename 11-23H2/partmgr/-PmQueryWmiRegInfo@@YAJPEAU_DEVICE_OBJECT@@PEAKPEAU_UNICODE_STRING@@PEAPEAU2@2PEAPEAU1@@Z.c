@@ -1,5 +1,5 @@
 /*
- * XREFs of ?PmQueryWmiRegInfo@@YAJPEAU_DEVICE_OBJECT@@PEAKPEAU_UNICODE_STRING@@PEAPEAU2@2PEAPEAU1@@Z @ 0x1C0022E90
+ * XREFs of ?PmQueryWmiRegInfo@@YAJPEAU_DEVICE_OBJECT@@PEAKPEAU_UNICODE_STRING@@PEAPEAU2@2PEAPEAU1@@Z @ 0x1C0024340
  * Callers:
  *     <none>
  * Callees:
@@ -14,14 +14,14 @@ __int64 __fastcall PmQueryWmiRegInfo(
         struct _UNICODE_STRING *a5,
         struct _DEVICE_OBJECT **a6)
 {
-  _QWORD *DeviceExtension; // rsi
-  char *v9; // rbx
+  __int64 v7; // rsi
+  __int64 v9; // rbx
 
-  DeviceExtension = a1->DeviceExtension;
-  v9 = (char *)PmControlObject->DeviceExtension;
+  v7 = *((_QWORD *)a1 + 8);
+  v9 = *((_QWORD *)PmControlObject + 8);
   RtlInitUnicodeString(a3, 0LL);
   *a2 = 33;
   *a4 = (struct _UNICODE_STRING *)(v9 + 408);
-  *a6 = (struct _DEVICE_OBJECT *)DeviceExtension[3];
+  *a6 = *(struct _DEVICE_OBJECT **)(v7 + 24);
   return 0LL;
 }

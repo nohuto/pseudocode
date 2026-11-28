@@ -1,0 +1,107 @@
+/*
+ * XREFs of ?_GetHelpText@COpenWithMenu@@IEAAJIIPEADI@Z @ 0x180337F78
+ * Callers:
+ *     ?GetCommandString@COpenWithMenu@@EEAAJ_KIPEAIPEADI@Z @ 0x180336990 (-GetCommandString@COpenWithMenu@@EEAAJ_KIPEAIPEADI@Z.c)
+ * Callees:
+ *     ?StringCchPrintfW@@YAJPEAG_KPEBGZZ @ 0x180042340 (-StringCchPrintfW@@YAJPEAG_KPEBGZZ.c)
+ *     DPA_GetPtr @ 0x180078D90 (DPA_GetPtr.c)
+ *     ?StringCchCopyA@@YAJPEAD_KPEBD@Z @ 0x18007D748 (-StringCchCopyA@@YAJPEAD_KPEBD@Z.c)
+ *     __security_check_cookie @ 0x180103AE0 (__security_check_cookie.c)
+ *     ?_CmdIDToMap@@YAPEBUICIVERBTOIDMAP@@_KHPEBU1@@Z @ 0x1801AF508 (-_CmdIDToMap@@YAPEBUICIVERBTOIDMAP@@_KHPEBU1@@Z.c)
+ *     ?StringCchPrintfA@@YAJPEAD_KPEBDZZ @ 0x180337EEC (-StringCchPrintfA@@YAJPEAD_KPEBDZZ.c)
+ */
+
+__int64 __fastcall COpenWithMenu::_GetHelpText(
+        COpenWithMenu *this,
+        unsigned int a2,
+        char a3,
+        WCHAR *a4,
+        int cchBufferMax)
+{
+  HINSTANCE v5; // rbx
+  int v8; // r14d
+  unsigned int v10; // ebp
+  const struct ICIVERBTOIDMAP *v11; // rax
+  UINT v12; // edx
+  int StringW; // eax
+  int v15; // ebx
+  __int64 v16; // rdx
+  WCHAR *v17; // rcx
+  WCHAR v18; // ax
+  WCHAR *v19; // rax
+  int *v20; // rax
+  unsigned __int64 v21; // rdx
+  __int64 v22; // rbx
+  WCHAR Buffer[80]; // [rsp+20h] [rbp-E8h] BYREF
+
+  v5 = g_hinst;
+  v8 = a3 & 4;
+  v10 = -2147467259;
+  v11 = _CmdIDToMap((const WCHAR *)a2, v8, (const struct ICIVERBTOIDMAP *)&off_180529F00);
+  if ( v11 )
+  {
+    v12 = *((_DWORD *)v11 + 5);
+    if ( v12 )
+    {
+      if ( v8 )
+        StringW = LoadStringW(v5, v12, a4, cchBufferMax);
+      else
+        StringW = LoadStringA(v5, v12, (LPSTR)a4, cchBufferMax);
+      if ( StringW )
+        return 0LL;
+      v10 = -2147024882;
+    }
+  }
+  v15 = 0;
+  if ( v8 )
+  {
+    if ( (unsigned __int64)(unsigned int)cchBufferMax - 1 > 0x7FFFFFFE )
+    {
+      if ( cchBufferMax )
+        *a4 = 0;
+    }
+    else
+    {
+      v16 = (unsigned int)cchBufferMax;
+      v17 = a4;
+      do
+      {
+        if ( !(2147483646LL - (unsigned int)cchBufferMax + v16) )
+          break;
+        v18 = *(WCHAR *)((char *)v17 + (char *)&pszStart - (char *)a4);
+        if ( !v18 )
+          break;
+        *v17++ = v18;
+        --v16;
+      }
+      while ( v16 );
+      v19 = v17 - 1;
+      if ( v16 )
+        v19 = v17;
+      *v19 = 0;
+    }
+  }
+  else
+  {
+    StringCchCopyA((char *)a4, (unsigned int)cchBufferMax, &byte_18054E737);
+  }
+  v20 = (int *)*((_QWORD *)this + 9);
+  if ( v20 )
+    v15 = *v20;
+  v21 = a2 - 2;
+  if ( v21 >= v15 )
+    return v10;
+  v22 = *((_QWORD *)g_pfn_DPA_GetPtr(*((HDPA *)this + 9), v21) + 2);
+  if ( !v22 )
+    return v10;
+  if ( v8 )
+  {
+    LoadStringW(g_hinst, 0x1504u, Buffer, 80);
+    return StringCchPrintfW(a4, (unsigned int)cchBufferMax, Buffer, v22);
+  }
+  else
+  {
+    LoadStringA(g_hinst, 0x1504u, (LPSTR)Buffer, 80);
+    return StringCchPrintfA((char *)a4, (unsigned int)cchBufferMax, (const char *)Buffer, v22);
+  }
+}

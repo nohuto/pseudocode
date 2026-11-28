@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CListViewHost::_InsertGroup_::_1_::dtor$0 @ 0x1804306C7
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CListViewHost::_InsertGroup_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>((__int64 *)(a2 + 48));
+}

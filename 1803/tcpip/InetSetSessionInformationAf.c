@@ -1,0 +1,91 @@
+/*
+ * XREFs of InetSetSessionInformationAf @ 0x1C0083794
+ * Callers:
+ *     TcpSetSockOptTcb @ 0x1C0043188 (TcpSetSockOptTcb.c)
+ *     TcpApplySynOptionsToTcb @ 0x1C005A3D0 (TcpApplySynOptionsToTcb.c)
+ *     RawSetSockOptEndpoint @ 0x1C0083444 (RawSetSockOptEndpoint.c)
+ *     TcpTryToEnterBHMode @ 0x1C008EF30 (TcpTryToEnterBHMode.c)
+ *     TcpSetSockOptListener @ 0x1C0090CB8 (TcpSetSockOptListener.c)
+ *     ExitBHMode @ 0x1C0112178 (ExitBHMode.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1C00950D0 (_guard_dispatch_icall_nop.c)
+ *     memset @ 0x1C0095440 (memset.c)
+ */
+
+__int64 __fastcall InetSetSessionInformationAf(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4,
+        int a5,
+        __int64 a6,
+        __int64 a7,
+        __int64 a8,
+        __int64 a9,
+        unsigned int a10,
+        unsigned int a11,
+        __int64 a12,
+        int a13,
+        __int64 a14,
+        int a15,
+        _QWORD *a16,
+        _DWORD *a17,
+        _BYTE *a18,
+        _BYTE *a19,
+        _DWORD *a20,
+        _DWORD *a21,
+        _WORD *a22,
+        _DWORD *a23)
+{
+  __int64 v27; // rax
+  int v28; // r8d
+  char v30; // al
+  _QWORD v31[20]; // [rsp+28h] [rbp-99h] BYREF
+
+  memset(v31, 0, 0x98uLL);
+  v31[0] = *(_QWORD *)(a1 + 40);
+  LODWORD(v31[3]) = a5;
+  v31[2] = a4;
+  if ( a6 )
+    v31[4] = *(_QWORD *)(a6 + 8);
+  else
+    v31[4] = 0LL;
+  v31[13] = a8;
+  v31[12] = a9;
+  v31[7] = __PAIR64__(a11, a10);
+  v31[8] = a12;
+  LODWORD(v31[9]) = a13;
+  v31[10] = a14;
+  LODWORD(v31[11]) = a15;
+  v31[1] = a7;
+  v27 = *(_QWORD *)(a1 + 48);
+  v31[6] = a2;
+  v31[15] = a3;
+  v28 = (*(__int64 (__fastcall **)(_QWORD *))(v27 + 288))(v31);
+  if ( v28 >= 0 )
+  {
+    if ( a16 )
+      *a16 = LODWORD(v31[11]);
+    if ( a17 )
+      *a17 = v31[14];
+    if ( a18 )
+      *a18 = v31[16];
+    if ( a19 )
+    {
+      v30 = BYTE1(v31[16]);
+      *a19 = BYTE1(v31[16]);
+      if ( v30 == 1 )
+      {
+        if ( a20 )
+          *a20 = HIDWORD(v31[16]);
+        if ( a21 )
+          *a21 = v31[17];
+        if ( a22 )
+          *a22 = WORD2(v31[17]);
+        if ( a23 )
+          *a23 = v31[18];
+      }
+    }
+  }
+  return (unsigned int)v28;
+}

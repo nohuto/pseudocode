@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?QueryInterface@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@U?$ChainInterfaces@UISwitchThumbnailFactory@@UIDCompBatcher@@VNil@Details@WRL@Microsoft@@V3456@V3456@V3456@V3456@V3456@V3456@V3456@@23@@Details@WRL@Microsoft@@UEAAJAEBU_GUID@@PEAPEAX@Z @ 0x1801BCC00
+ * Callers:
+ *     <none>
+ * Callees:
+ *     InlineIsEqualGUID @ 0x180052180 (InlineIsEqualGUID.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x1803CC010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::ChainInterfaces<ISwitchThumbnailFactory,IDCompBatcher,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>>::QueryInterface(
+        __int64 a1,
+        const GUID *a2,
+        _QWORD *a3)
+{
+  unsigned int v3; // ebx
+  const GUID *v4; // rcx
+  _QWORD *v5; // r8
+  __int64 v6; // r9
+  const GUID *v7; // rcx
+
+  v3 = 0;
+  *a3 = 0LL;
+  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046)
+    || InlineIsEqualGUID(v4, &GUID_3bb2b41c_a03f_4e91_87af_46a21b23a806)
+    || InlineIsEqualGUID(v7, &GUID_8cc5ce61_276e_45aa_b54f_2d02d032d0f7) )
+  {
+    *v5 = v6;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 8LL))(v6);
+  }
+  else
+  {
+    return (unsigned int)-2147467262;
+  }
+  return v3;
+}

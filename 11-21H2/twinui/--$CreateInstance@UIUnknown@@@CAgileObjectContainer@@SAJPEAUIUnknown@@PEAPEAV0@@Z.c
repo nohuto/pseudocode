@@ -1,0 +1,73 @@
+/*
+ * XREFs of ??$CreateInstance@UIUnknown@@@CAgileObjectContainer@@SAJPEAUIUnknown@@PEAPEAV0@@Z @ 0x180437230
+ * Callers:
+ *     ?RuntimeClassInitialize@CProximityShareOperation@@QEAAJAEBU_GUID@@PEAUIUnknown@@@Z @ 0x180437AB8 (-RuntimeClassInitialize@CProximityShareOperation@@QEAAJAEBU_GUID@@PEAUIUnknown@@@Z.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIViewEventDispatcher@ViewManagerInterop@Shell@Internal@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180014640 (-InternalRelease@-$ComPtr@UIViewEventDispatcher@ViewManagerInterop@Shell@Internal@Windows@@@WRL@.c)
+ *     ?s_GetCurrentApartmentId@CAgileObjectContainer@@KAJPEAK@Z @ 0x18001CDB8 (-s_GetCurrentApartmentId@CAgileObjectContainer@@KAJPEAK@Z.c)
+ *     ??I?$ComPtr@UIStreamReferencePrivate@@@WRL@Microsoft@@QEAA?AV?$ComPtrRef@V?$ComPtr@UIStreamReferencePrivate@@@WRL@Microsoft@@@Details@12@XZ @ 0x180032274 (--I-$ComPtr@UIStreamReferencePrivate@@@WRL@Microsoft@@QEAA-AV-$ComPtrRef@V-$ComPtr@UIStreamRefer.c)
+ *     ?Release@CAgileObjectContainer@@QEAAKXZ @ 0x180089F20 (-Release@CAgileObjectContainer@@QEAAKXZ.c)
+ *     ?Marshal@GlobalInterfaceTable@@SAJPEAUIUnknown@@AEBU_GUID@@PEAK@Z @ 0x180089F68 (-Marshal@GlobalInterfaceTable@@SAJPEAUIUnknown@@AEBU_GUID@@PEAK@Z.c)
+ *     ??0CAgileObjectContainer@@IEAA@PEAUIUnknown@@K@Z @ 0x18008A060 (--0CAgileObjectContainer@@IEAA@PEAUIUnknown@@K@Z.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x1800A8E78 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ */
+
+__int64 __fastcall CAgileObjectContainer::CreateInstance<IUnknown>(struct IUnknown *a1, CAgileObjectContainer **a2)
+{
+  HRESULT CurrentApartmentId; // ebx
+  CAgileObjectContainer *v5; // rax
+  CAgileObjectContainer *v6; // rax
+  CAgileObjectContainer *v7; // rdi
+  __int64 *v8; // rbx
+  __int64 v9; // rcx
+  __int64 v11[5]; // [rsp+20h] [rbp-28h] BYREF
+  unsigned int v12; // [rsp+58h] [rbp+10h] BYREF
+  __int64 v13; // [rsp+60h] [rbp+18h] BYREF
+  __int64 v14; // [rsp+68h] [rbp+20h] BYREF
+
+  *a2 = 0LL;
+  CurrentApartmentId = CAgileObjectContainer::s_GetCurrentApartmentId(&v12);
+  if ( CurrentApartmentId >= 0 )
+  {
+    v5 = (CAgileObjectContainer *)operator new(0x28uLL, (const struct std::nothrow_t *)&std::nothrow);
+    if ( v5 && (v6 = CAgileObjectContainer::CAgileObjectContainer(v5, a1, v12), (v7 = v6) != 0LL) )
+    {
+      CurrentApartmentId = GlobalInterfaceTable::Marshal(
+                             a1,
+                             &GUID_00000000_0000_0000_c000_000000000046,
+                             (unsigned int *)v6 + 7);
+      if ( CurrentApartmentId >= 0 )
+      {
+        v13 = 0LL;
+        CurrentApartmentId = 0;
+        if ( a1 )
+        {
+          v8 = (__int64 *)*Microsoft::WRL::ComPtr<IStreamReferencePrivate>::operator&((__int64)&v13, v11);
+          Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(v8);
+          CurrentApartmentId = RoGetAgileReference(
+                                 AGILEREFERENCE_DEFAULT,
+                                 &GUID_00000000_0000_0000_c000_000000000046,
+                                 a1,
+                                 (IAgileReference **)v8);
+        }
+        v9 = v13;
+        v13 = 0LL;
+        v14 = *((_QWORD *)v7 + 2);
+        *((_QWORD *)v7 + 2) = v9;
+        Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(&v14);
+        Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(&v13);
+        if ( CurrentApartmentId >= 0 )
+        {
+          *a2 = v7;
+          _InterlockedIncrement((volatile signed __int32 *)v7);
+        }
+      }
+      CAgileObjectContainer::Release(v7);
+    }
+    else
+    {
+      return (unsigned int)-2147024882;
+    }
+  }
+  return (unsigned int)CurrentApartmentId;
+}

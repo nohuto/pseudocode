@@ -1,0 +1,58 @@
+/*
+ * XREFs of ??$Write@U?$_tlgWrapperByVal@$07@@U?$_tlgWrapperByVal@$03@@U?$_tlgWrapSz@G@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$07@@AEBU?$_tlgWrapperByVal@$03@@AEBU?$_tlgWrapSz@G@@@Z @ 0x18026B784
+ * Callers:
+ *     ?StartActivity@WinOldLowStorageCleanup@Shell32LoggingTelemetry@@QEAAXPEBG@Z @ 0x180280898 (-StartActivity@WinOldLowStorageCleanup@Shell32LoggingTelemetry@@QEAAXPEBG@Z.c)
+ *     ?StartActivity@ClearUserAssociationsActivity@OpenWithTelemetry@@QEAAXPEBG@Z @ 0x1802F9010 (-StartActivity@ClearUserAssociationsActivity@OpenWithTelemetry@@QEAAXPEBG@Z.c)
+ *     ?StartActivity@LaunchSpotlightHotspotActivity@DesktopWallpaperTelemetry@@QEAAXPEBG@Z @ 0x18047B22C (-StartActivity@LaunchSpotlightHotspotActivity@DesktopWallpaperTelemetry@@QEAAXPEBG@Z.c)
+ *     ?StartActivity@RefreshCDMSpotlightHotspotActivity@DesktopWallpaperTelemetry@@QEAAXPEBG@Z @ 0x18055BD3C (-StartActivity@RefreshCDMSpotlightHotspotActivity@DesktopWallpaperTelemetry@@QEAAXPEBG@Z.c)
+ *     ?StartActivity@SettingSpotlightCollectionActivity@DesktopWallpaperTelemetry@@QEAAXPEBG@Z @ 0x18055BDF8 (-StartActivity@SettingSpotlightCollectionActivity@DesktopWallpaperTelemetry@@QEAAXPEBG@Z.c)
+ *     ?StartActivity@SettingSpotlightHotspotActivity@DesktopWallpaperTelemetry@@QEAAXPEBG@Z @ 0x18055BEB4 (-StartActivity@SettingSpotlightHotspotActivity@DesktopWallpaperTelemetry@@QEAAXPEBG@Z.c)
+ * Callees:
+ *     _tlgWriteTransfer_EtwEventWriteTransfer @ 0x1800689DC (_tlgWriteTransfer_EtwEventWriteTransfer.c)
+ *     __security_check_cookie @ 0x180109700 (__security_check_cookie.c)
+ */
+
+ULONG __fastcall _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>>(
+        __int64 a1,
+        unsigned __int8 *a2,
+        const GUID *a3,
+        const GUID *a4,
+        __int64 a5,
+        __int64 a6,
+        const WCHAR **a7)
+{
+  const WCHAR *v9; // rcx
+  __int64 v10; // rax
+  int v11; // edx
+  _BYTE v13[32]; // [rsp+30h] [rbp-68h] BYREF
+  __int64 v14; // [rsp+50h] [rbp-48h]
+  __int64 v15; // [rsp+58h] [rbp-40h]
+  __int64 v16; // [rsp+60h] [rbp-38h]
+  __int64 v17; // [rsp+68h] [rbp-30h]
+  const WCHAR *v18; // [rsp+70h] [rbp-28h]
+  int v19; // [rsp+78h] [rbp-20h]
+  int v20; // [rsp+7Ch] [rbp-1Ch]
+
+  v9 = *a7;
+  if ( *a7 )
+  {
+    v10 = -1LL;
+    do
+      ++v10;
+    while ( v9[v10] );
+    v11 = 2 * v10 + 2;
+  }
+  else
+  {
+    v9 = &pszStart;
+    v11 = 2;
+  }
+  v16 = a6;
+  v14 = a5;
+  v18 = v9;
+  v19 = v11;
+  v20 = 0;
+  v17 = 4LL;
+  v15 = 8LL;
+  return tlgWriteTransfer_EtwEventWriteTransfer(a1, a2, a3, a4, 5u, (PEVENT_DATA_DESCRIPTOR)v13);
+}

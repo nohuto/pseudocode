@@ -1,0 +1,23 @@
+/*
+ * XREFs of sub_1C001CEA0 @ 0x1C001CEA0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     sub_1C00094B0 @ 0x1C00094B0 (sub_1C00094B0.c)
+ */
+
+bool __fastcall sub_1C001CEA0(__int64 a1)
+{
+  __int64 v1; // rdx
+  __int16 v3; // [rsp+40h] [rbp+8h] BYREF
+
+  v3 = 0;
+  v1 = *(_QWORD *)(*(_QWORD *)(**(_QWORD **)(a1 + 16) + 928LL) + 8LL);
+  sub_1C00094B0(
+    *(_QWORD *)(*(_QWORD *)v1 + 104LL),
+    *(_DWORD *)(v1 + 8),
+    (unsigned __int8 *)&v3,
+    *(unsigned __int8 *)(v1 + 925) + 26,
+    2u);
+  return (v3 & 0x40) != 0;
+}

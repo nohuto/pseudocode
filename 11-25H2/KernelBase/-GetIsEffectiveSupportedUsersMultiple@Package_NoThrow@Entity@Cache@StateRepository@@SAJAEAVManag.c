@@ -1,0 +1,56 @@
+/*
+ * XREFs of ?GetIsEffectiveSupportedUsersMultiple@Package_NoThrow@Entity@Cache@StateRepository@@SAJAEAVManager_NoThrow@34@PEBGAEA_N@Z @ 0x18014E50C
+ * Callers:
+ *     PackageIsEffectiveSupportedUsersMultiple @ 0x18014E690 (PackageIsEffectiveSupportedUsersMultiple.c)
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18007F5C8 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     CouldMultiUserAppsBehaviorBePossibleForPackage @ 0x180100B50 (CouldMultiUserAppsBehaviorBePossibleForPackage.c)
+ *     ?GetIsSupportedUsersMultiple@Package_NoThrow@Entity@Cache@StateRepository@@SAJAEAVManager_NoThrow@34@PEBGAEA_N2@Z @ 0x18014E5B8 (-GetIsSupportedUsersMultiple@Package_NoThrow@Entity@Cache@StateRepository@@SAJAEAVManager_NoThro.c)
+ */
+
+__int64 __fastcall StateRepository::Cache::Entity::Package_NoThrow::GetIsEffectiveSupportedUsersMultiple(
+        struct StateRepository::Cache::Manager_NoThrow *a1,
+        unsigned __int16 *a2,
+        bool *a3)
+{
+  int IsSupportedUsersMultiple; // edi
+  __int64 v7; // rdx
+  bool v9; // [rsp+20h] [rbp-18h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+  BOOL v11; // [rsp+58h] [rbp+20h] BYREF
+
+  v11 = 0;
+  IsSupportedUsersMultiple = CouldMultiUserAppsBehaviorBePossibleForPackage(a2, &v11);
+  if ( IsSupportedUsersMultiple < 0 )
+  {
+    v7 = 1397LL;
+LABEL_3:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)v7,
+      (int)"onecore\\private\\base\\inc\\appmodel\\staterepository\\cache\\srcache-entity-package.hpp",
+      (const char *)(unsigned int)IsSupportedUsersMultiple);
+    return (unsigned int)IsSupportedUsersMultiple;
+  }
+  if ( v11 )
+  {
+    LOBYTE(v11) = 0;
+    v9 = 0;
+    IsSupportedUsersMultiple = StateRepository::Cache::Entity::Package_NoThrow::GetIsSupportedUsersMultiple(
+                                 a1,
+                                 a2,
+                                 (bool *)&v11,
+                                 &v9);
+    if ( IsSupportedUsersMultiple < 0 )
+    {
+      v7 = 1402LL;
+      goto LABEL_3;
+    }
+    *a3 = v11;
+  }
+  else
+  {
+    *a3 = 0;
+  }
+  return 0LL;
+}

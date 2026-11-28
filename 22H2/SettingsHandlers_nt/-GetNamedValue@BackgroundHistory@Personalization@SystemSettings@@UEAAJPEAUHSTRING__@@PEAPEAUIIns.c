@@ -1,0 +1,179 @@
+/*
+ * XREFs of ?GetNamedValue@BackgroundHistory@Personalization@SystemSettings@@UEAAJPEAUHSTRING__@@PEAPEAUIInspectable@@@Z @ 0x1800FF4B0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18000EFBC (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?_GetPVStatics@PropValueHelper@DataModel@SystemSettings@@CAJXZ @ 0x180018800 (-_GetPVStatics@PropValueHelper@DataModel@SystemSettings@@CAJXZ.c)
+ *     ?GetResourceStringById@DataModel@SystemSettings@@YAJPEBGPEAPEAUHSTRING__@@@Z @ 0x180055F34 (-GetResourceStringById@DataModel@SystemSettings@@YAJPEBGPEAPEAUHSTRING__@@@Z.c)
+ *     ??1?$ActivityBase@VPersonalizeSettingsLogging@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA@XZ @ 0x1800F4DCC (--1-$ActivityBase@VPersonalizeSettingsLogging@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0.c)
+ *     ?Destroy@?$ActivityBase@VPersonalizeSettingsLogging@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@IEAAXXZ @ 0x1800FBC64 (-Destroy@-$ActivityBase@VPersonalizeSettingsLogging@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_.c)
+ *     ?Stop@?$ActivityBase@VPersonalizeSettingsLogging@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAAXJ@Z @ 0x1800FC154 (-Stop@-$ActivityBase@VPersonalizeSettingsLogging@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Par.c)
+ *     ?StartActivity@BackgroundHistoryGetNamedValue@PersonalizeSettingsTelemetry@@QEAAXPEBG@Z @ 0x1800FEF24 (-StartActivity@BackgroundHistoryGetNamedValue@PersonalizeSettingsTelemetry@@QEAAXPEBG@Z.c)
+ *     ??$BackgroundHistoryIsEnabled@AEA_N@PersonalizeSettingsTelemetry@@SAXAEA_N@Z @ 0x1800FFB58 (--$BackgroundHistoryIsEnabled@AEA_N@PersonalizeSettingsTelemetry@@SAXAEA_N@Z.c)
+ *     ?GetCurrentBackgroundTypeUnvalidated@Personalization@SystemSettings@@YAJPEAW4BackgroundType@@@Z @ 0x18012A524 (-GetCurrentBackgroundTypeUnvalidated@Personalization@SystemSettings@@YAJPEAW4BackgroundType@@@Z.c)
+ *     ?GetNamedValue@CImageWithHistorySetting@@UEAAJPEAUHSTRING__@@PEAPEAUIInspectable@@@Z @ 0x180171C40 (-GetNamedValue@CImageWithHistorySetting@@UEAAJPEAUHSTRING__@@PEAPEAUIInspectable@@@Z.c)
+ *     __security_check_cookie @ 0x180225C00 (__security_check_cookie.c)
+ *     memset_0 @ 0x180226BF4 (memset_0.c)
+ *     _guard_dispatch_icall_nop @ 0x18022A7D0 (_guard_dispatch_icall_nop.c)
+ */
+
+// Hidden C++ exception states: #wind=4
+__int64 __fastcall SystemSettings::Personalization::BackgroundHistory::GetNamedValue(
+        SystemSettings::Personalization::BackgroundHistory *this,
+        HSTRING a2,
+        struct IInspectable **a3)
+{
+  const unsigned __int16 *StringRawBuffer; // rbx
+  const WCHAR *v7; // rax
+  enum BackgroundType *v8; // rdx
+  bool v9; // bl
+  __int64 v10; // rdx
+  int PVStatics; // edi
+  unsigned __int64 v12; // r9
+  __int64 v13; // rdx
+  const WCHAR *v14; // rax
+  HSTRING *v15; // r8
+  int ResourceStringById; // eax
+  HSTRING v17; // rbx
+  unsigned __int64 v18; // r9
+  __int64 v19; // rdx
+  int NamedValue; // eax
+  bool v22[8]; // [rsp+30h] [rbp-D0h] BYREF
+  HSTRING string; // [rsp+38h] [rbp-C8h] BYREF
+  _QWORD v24[4]; // [rsp+40h] [rbp-C0h] BYREF
+  int v25; // [rsp+60h] [rbp-A0h]
+  int *v26; // [rsp+68h] [rbp-98h]
+  int *v27; // [rsp+70h] [rbp-90h]
+  int v28; // [rsp+78h] [rbp-88h] BYREF
+  char v29; // [rsp+7Ch] [rbp-84h]
+  int v30; // [rsp+A0h] [rbp-60h] BYREF
+  const char *v31; // [rsp+A8h] [rbp-58h]
+  __int64 v32; // [rsp+B0h] [rbp-50h]
+  char v33; // [rsp+B8h] [rbp-48h]
+  __int64 v34; // [rsp+C0h] [rbp-40h]
+  _BYTE v35[144]; // [rsp+C8h] [rbp-38h] BYREF
+  __int64 v36; // [rsp+158h] [rbp+58h]
+  __int128 v37; // [rsp+160h] [rbp+60h]
+  __int64 v38; // [rsp+170h] [rbp+70h]
+  wil::details::in1diag3 *retaddr; // [rsp+1C8h] [rbp+C8h]
+
+  StringRawBuffer = (const unsigned __int16 *)WindowsGetStringRawBuffer(a2, 0LL);
+  v24[1] = 0LL;
+  v24[2] = v24;
+  v24[3] = 0LL;
+  v25 = 0;
+  v26 = &v30;
+  v27 = &v28;
+  v28 = 0;
+  v29 = 0;
+  v33 = 0;
+  v30 = 0;
+  v31 = "BackgroundHistoryGetNamedValue";
+  v32 = 0LL;
+  v34 = 1LL;
+  v36 = 0LL;
+  memset_0(v35, 0, sizeof(v35));
+  v37 = 0LL;
+  v38 = 0LL;
+  v24[0] = &PersonalizeSettingsTelemetry::BackgroundHistoryGetNamedValue::`vftable';
+  PersonalizeSettingsTelemetry::BackgroundHistoryGetNamedValue::StartActivity(
+    (PersonalizeSettingsTelemetry::BackgroundHistoryGetNamedValue *)v24,
+    StringRawBuffer);
+  *a3 = 0LL;
+  v7 = WindowsGetStringRawBuffer(a2, 0LL);
+  if ( CompareStringOrdinal(v7, -1, L"IsVisible", -1, 0) == 2 )
+  {
+    LODWORD(string) = 0;
+    SystemSettings::Personalization::GetCurrentBackgroundTypeUnvalidated((SystemSettings::Personalization *)&string, v8);
+    v9 = (_DWORD)string == 0;
+    v22[0] = (_DWORD)string == 0;
+    PersonalizeSettingsTelemetry::BackgroundHistoryIsEnabled<bool &>(v22);
+    PVStatics = SystemSettings::DataModel::PropValueHelper::_GetPVStatics();
+    if ( PVStatics < 0
+      || (LOBYTE(v10) = v9,
+          PVStatics = (*(__int64 (__fastcall **)(struct Windows::Foundation::IPropertyValueStatics *, __int64, struct IInspectable **))(*(_QWORD *)SystemSettings::DataModel::PropValueHelper::_pPVStatics + 136LL))(
+                        SystemSettings::DataModel::PropValueHelper::_pPVStatics,
+                        v10,
+                        a3),
+          PVStatics < 0) )
+    {
+      *a3 = 0LL;
+    }
+    if ( PVStatics < 0 )
+    {
+      v12 = (unsigned int)PVStatics;
+      v13 = 129LL;
+LABEL_21:
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        (void *)v13,
+        (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\backgroundhistory.cpp",
+        (const char *)v12);
+      goto LABEL_18;
+    }
+    goto LABEL_17;
+  }
+  v14 = WindowsGetStringRawBuffer(a2, 0LL);
+  if ( CompareStringOrdinal(v14, -1, L"BackgroundHistoryTitle", -1, 0) != 2 )
+  {
+    NamedValue = CImageWithHistorySetting::GetNamedValue(this, a2, a3);
+    PVStatics = NamedValue;
+    if ( NamedValue < 0 )
+    {
+      v12 = (unsigned int)NamedValue;
+      v13 = 140LL;
+      goto LABEL_21;
+    }
+    goto LABEL_17;
+  }
+  WindowsDeleteString(0LL);
+  string = 0LL;
+  ResourceStringById = SystemSettings::DataModel::GetResourceStringById(
+                         (SystemSettings::DataModel *)L"SystemSettings_Personalize_Background_History_Title",
+                         &string,
+                         v15);
+  PVStatics = ResourceStringById;
+  v17 = string;
+  if ( ResourceStringById >= 0 )
+  {
+    PVStatics = SystemSettings::DataModel::PropValueHelper::_GetPVStatics();
+    if ( PVStatics < 0
+      || (PVStatics = (*(__int64 (__fastcall **)(struct Windows::Foundation::IPropertyValueStatics *, HSTRING, struct IInspectable **))(*(_QWORD *)SystemSettings::DataModel::PropValueHelper::_pPVStatics + 144LL))(
+                        SystemSettings::DataModel::PropValueHelper::_pPVStatics,
+                        v17,
+                        a3),
+          PVStatics < 0) )
+    {
+      *a3 = 0LL;
+    }
+    if ( PVStatics >= 0 )
+    {
+      WindowsDeleteString(v17);
+LABEL_17:
+      wil::ActivityBase<PersonalizeSettingsLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop(
+        (__int64)v24,
+        0);
+      PVStatics = 0;
+      goto LABEL_18;
+    }
+    v18 = (unsigned int)PVStatics;
+    v19 = 136LL;
+  }
+  else
+  {
+    v18 = (unsigned int)ResourceStringById;
+    v19 = 135LL;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    (void *)v19,
+    (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\backgroundhistory.cpp",
+    (const char *)v18);
+  WindowsDeleteString(v17);
+LABEL_18:
+  v24[0] = &PersonalizeSettingsTelemetry::BackgroundHistoryGetNamedValue::`vftable';
+  wil::ActivityBase<PersonalizeSettingsLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::Destroy(v24);
+  wil::ActivityBase<PersonalizeSettingsLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::~ActivityBase<PersonalizeSettingsLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>((__int64)v24);
+  return (unsigned int)PVStatics;
+}

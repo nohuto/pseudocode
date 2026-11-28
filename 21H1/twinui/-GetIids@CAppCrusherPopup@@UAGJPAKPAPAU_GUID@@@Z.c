@@ -1,0 +1,15 @@
+/*
+ * XREFs of ?GetIids@CAppCrusherPopup@@UAGJPAKPAPAU_GUID@@@Z @ 0x101B3750
+ * Callers:
+ *     ?GetIids@CAppCrusherPopup@@WBE@AGJPAKPAPAU_GUID@@@Z @ 0x10155570 (-GetIids@CAppCrusherPopup@@WBE@AGJPAKPAPAU_GUID@@@Z.c)
+ * Callees:
+ *     ??$GetImplementedIIDS@V?$RuntimeClassImpl@U?$RuntimeClassFlags@$02@WRL@Microsoft@@$00$00$0A@VCWRLObjectWithSite@@UIAppCrusherPopup@@@Details@WRL@Microsoft@@@?$RuntimeClassBaseT@$02@Details@WRL@Microsoft@@KGJPAV?$RuntimeClassImpl@U?$RuntimeClassFlags@$02@WRL@Microsoft@@$00$00$0A@VCWRLObjectWithSite@@UIAppCrusherPopup@@@123@PAKPAPAU_GUID@@@Z @ 0x101B31F1 (--$GetImplementedIIDS@V-$RuntimeClassImpl@U-$RuntimeClassFlags@$02@WRL@Microsoft@@$00$00$0A@VCWR.c)
+ */
+
+int __thiscall CAppCrusherPopup::GetIids(void *ecx0, CAppCrusherPopup *this, unsigned int *a3, struct _GUID **a4)
+{
+  return Microsoft::WRL::Details::RuntimeClassBaseT<3>::GetImplementedIIDS<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CWRLObjectWithSite,IAppCrusherPopup>>(
+           (int)ecx0,
+           a3,
+           a4);
+}

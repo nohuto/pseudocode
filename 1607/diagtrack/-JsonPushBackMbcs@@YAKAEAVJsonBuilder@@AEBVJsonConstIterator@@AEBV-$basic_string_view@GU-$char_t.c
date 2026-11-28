@@ -1,0 +1,62 @@
+/*
+ * XREFs of ?JsonPushBackMbcs@@YAKAEAVJsonBuilder@@AEBVJsonConstIterator@@AEBV?$basic_string_view@GU?$char_traits@G@utl@@@utl@@AEBV?$basic_string_view@DU?$char_traits@D@utl@@@4@II@Z @ 0x18004A27C
+ * Callers:
+ *     ?AddValueAnsi@JsonEtwReader@@IEAAXAEBUFieldInfo@1@IPEBX@Z @ 0x180026B34 (-AddValueAnsi@JsonEtwReader@@IEAAXAEBUFieldInfo@1@IPEBX@Z.c)
+ * Callees:
+ *     ?AddValue@JsonBuilder@@QEAA?AVJsonIterator@@_NAEBVJsonConstIterator@@AEBV?$basic_string_view@GU?$char_traits@G@utl@@@utl@@W4JsonType@@IPEBX@Z @ 0x18001B390 (-AddValue@JsonBuilder@@QEAA-AVJsonIterator@@_NAEBVJsonConstIterator@@AEBV-$basic_string_view@GU-.c)
+ *     ?Data@JsonValue@@QEAAPEAXPEAI@Z @ 0x18004A3A0 (-Data@JsonValue@@QEAAPEAXPEAI@Z.c)
+ *     ?erase@JsonBuilder@@QEAA?AVJsonIterator@@VJsonConstIterator@@@Z @ 0x18007BC00 (-erase@JsonBuilder@@QEAA-AVJsonIterator@@VJsonConstIterator@@@Z.c)
+ */
+
+__int64 __fastcall JsonPushBackMbcs(void **a1, __int64 a2, char **a3, __int64 a4, UINT CodePage)
+{
+  DWORD LastError; // ebx
+  const CHAR *v9; // r15
+  int v10; // r12d
+  int v11; // eax
+  int cchWideChar; // esi
+  WCHAR *lpWideCharStr; // rax
+  DWORD v14; // edx
+  int v15; // eax
+  int v17[4]; // [rsp+40h] [rbp-38h] BYREF
+  _BYTE v18[16]; // [rsp+50h] [rbp-28h] BYREF
+
+  LastError = 0;
+  if ( *(_QWORD *)(a4 + 8) )
+  {
+    if ( *(_QWORD *)(a4 + 8) > 0x7FFFFFFFuLL )
+    {
+      return 534;
+    }
+    else
+    {
+      v9 = *(const CHAR **)a4;
+      v10 = *(_DWORD *)(a4 + 8);
+      v11 = MultiByteToWideChar(CodePage, 0, *(LPCCH *)a4, v10, 0LL, 0);
+      cchWideChar = v11;
+      if ( v11 )
+      {
+        JsonBuilder::AddValue(a1, v17, 0, a2, a3, 0xF5u, 2 * v11, 0LL);
+        lpWideCharStr = (WCHAR *)JsonValue::Data((JsonValue *)(**(_QWORD **)v17 + 4LL * (unsigned int)v17[2]), 0LL);
+        v15 = MultiByteToWideChar(CodePage, v14, v9, v10, lpWideCharStr, cchWideChar);
+        if ( v15 != cchWideChar )
+        {
+          if ( v15 )
+            LastError = 13;
+          else
+            LastError = GetLastError();
+          JsonBuilder::erase(a1, v18, v17);
+        }
+      }
+      else
+      {
+        return GetLastError();
+      }
+    }
+  }
+  else
+  {
+    JsonBuilder::AddValue(a1, v17, 0, a2, a3, 0xF5u, 0, 0LL);
+  }
+  return LastError;
+}

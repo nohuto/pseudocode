@@ -1,0 +1,42 @@
+/*
+ * XREFs of ?get_Description@CActivationChangePK@DataModel@SystemSettings@@UEAAJPEAPEAUHSTRING__@@@Z @ 0x1800831C0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GetResourceStringById@DataModel@SystemSettings@@YAJPEBGPEAPEAUHSTRING__@@@Z @ 0x18005B990 (-GetResourceStringById@DataModel@SystemSettings@@YAJPEBGPEAPEAUHSTRING__@@@Z.c)
+ *     ?CheckToBreakOnFailure@?$CBreakOnFailureT@VCEmptyType@@@@SAXJ@Z @ 0x18008C2B0 (-CheckToBreakOnFailure@-$CBreakOnFailureT@VCEmptyType@@@@SAXJ@Z.c)
+ *     ?LogHResultEvent@?$CChkMacroETWLoggerT@VCEmptyType@@@@SAXJ@Z @ 0x18008C324 (-LogHResultEvent@-$CChkMacroETWLoggerT@VCEmptyType@@@@SAXJ@Z.c)
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CActivationChangePK::get_Description(
+        SystemSettings::DataModel::CActivationChangePK *this,
+        HSTRING *a2,
+        HSTRING *a3)
+{
+  unsigned int v3; // ebx
+  __int64 v4; // rcx
+  int ResourceStringById; // eax
+
+  if ( !a2 )
+  {
+    v3 = -2147024809;
+    v4 = 2147942487LL;
+LABEL_5:
+    CBreakOnFailureT<CEmptyType>::CheckToBreakOnFailure(v4);
+    goto LABEL_6;
+  }
+  *a2 = 0LL;
+  ResourceStringById = SystemSettings::DataModel::GetResourceStringById(
+                         (SystemSettings::DataModel *)L"SystemSettings_Activation_ChangePKDescription",
+                         a2,
+                         a3);
+  v3 = ResourceStringById;
+  if ( ResourceStringById < 0 )
+  {
+    v4 = (unsigned int)ResourceStringById;
+    goto LABEL_5;
+  }
+LABEL_6:
+  CChkMacroETWLoggerT<CEmptyType>::LogHResultEvent(v3);
+  return v3;
+}

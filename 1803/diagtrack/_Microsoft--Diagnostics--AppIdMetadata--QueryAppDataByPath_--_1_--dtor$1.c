@@ -1,0 +1,12 @@
+/*
+ * XREFs of _Microsoft::Diagnostics::AppIdMetadata::QueryAppDataByPath_::_1_::dtor$1 @ 0x1800D56BC
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Microsoft::Diagnostics::AppIdMetadata::QueryAppDataByPath_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  Microsoft::Diagnostics::AppIdKey::~AppIdKey((Microsoft::Diagnostics::AppIdKey *)(a2 + 112));
+}

@@ -1,0 +1,29 @@
+/*
+ * XREFs of GetProcessShutdownParameters @ 0x18017E300
+ * Callers:
+ *     <none>
+ * Callees:
+ *     sub_18002BF60 @ 0x18002BF60 (sub_18002BF60.c)
+ *     __security_check_cookie @ 0x1800B1DE0 (__security_check_cookie.c)
+ */
+
+BOOL __stdcall GetProcessShutdownParameters(LPDWORD lpdwLevel, LPDWORD lpdwFlags)
+{
+  _BYTE ApiMessage[52]; // [rsp+20h] [rbp-3D8h] BYREF
+  NTSTATUS v6; // [rsp+54h] [rbp-3A4h]
+  DWORD v7; // [rsp+60h] [rbp-398h]
+  DWORD v8; // [rsp+64h] [rbp-394h]
+
+  CsrClientCallServer(ApiMessage, 0LL, (CSR_API_NUMBER)0x1000D, 8u);
+  if ( v6 >= 0 )
+  {
+    *lpdwLevel = v7;
+    *lpdwFlags = v8;
+    return 1;
+  }
+  else
+  {
+    sub_18002BF60(v6);
+    return 0;
+  }
+}

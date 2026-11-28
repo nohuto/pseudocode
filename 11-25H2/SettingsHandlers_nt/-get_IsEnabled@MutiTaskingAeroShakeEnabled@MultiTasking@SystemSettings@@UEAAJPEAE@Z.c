@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?get_IsEnabled@MutiTaskingAeroShakeEnabled@MultiTasking@SystemSettings@@UEAAJPEAE@Z @ 0x180240C50
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_AeroShakeEnabled@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z @ 0x18023DFFC (-ReportUsage@-$FeatureImpl@U__WilFeatureTraits_Feature_AeroShakeEnabled@@@details@wil@@QEAAX_NW4.c)
+ */
+
+__int64 __fastcall SystemSettings::MultiTasking::MutiTaskingAeroShakeEnabled::get_IsEnabled(
+        SystemSettings::MultiTasking::MutiTaskingAeroShakeEnabled *this,
+        unsigned __int8 *a2,
+        __int64 a3,
+        __int64 a4)
+{
+  __int64 result; // rax
+
+  wil::details::FeatureImpl<__WilFeatureTraits_Feature_AeroShakeEnabled>::ReportUsage(
+    `wil::Feature<__WilFeatureTraits_Feature_AeroShakeEnabled>::GetImpl'::`2'::impl,
+    1u,
+    0,
+    a4);
+  result = 0LL;
+  *a2 = 1;
+  return result;
+}

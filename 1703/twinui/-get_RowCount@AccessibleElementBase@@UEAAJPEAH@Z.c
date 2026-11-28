@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?get_RowCount@AccessibleElementBase@@UEAAJPEAH@Z @ 0x180336670
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180034148 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     _guard_dispatch_icall_nop @ 0x180128140 (_guard_dispatch_icall_nop.c)
+ *     ?_GetElement@AccessibleElementBase@@IEAAJAEBU_GUID@@PEAPEAX@Z @ 0x180185DA8 (-_GetElement@AccessibleElementBase@@IEAAJAEBU_GUID@@PEAPEAX@Z.c)
+ */
+
+__int64 __fastcall AccessibleElementBase::get_RowCount(AccessibleElementBase *this, int *pRetVal)
+{
+  int Element; // ebx
+  Microsoft::WRL::ComPtr<ISwitchItemGrid> spGrid; // [rsp+30h] [rbp+8h] BYREF
+
+  *pRetVal = 0;
+  spGrid.ptr_ = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((Microsoft::WRL::ComPtr<ITaskService> *)&spGrid);
+  Element = AccessibleElementBase::_GetElement(
+              (AccessibleElementBase *)((char *)this - 64),
+              &GUID_32fb1eed_1f54_4f39_8ace_bc73caac51e2,
+              (void **)&spGrid.ptr_);
+  if ( Element >= 0 )
+  {
+    *pRetVal = spGrid.ptr_->GetRowCount(spGrid.ptr_);
+    Element = 0;
+  }
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((Microsoft::WRL::ComPtr<ITaskService> *)&spGrid);
+  return (unsigned int)Element;
+}

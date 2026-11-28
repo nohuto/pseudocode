@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?to_abi@hresult_error@winrt@@QEBA?AUhresult@2@XZ @ 0x180115ED8
+ * Callers:
+ *     _winrt::to_hresult_::_1_::catch$13 @ 0x18026ACF0 (_winrt--to_hresult_--_1_--catch$13.c)
+ *     _winrt::to_hresult_::_1_::catch$15 @ 0x18026AD56 (_winrt--to_hresult_--_1_--catch$15.c)
+ *     _winrt::to_hresult_::_1_::catch$16 @ 0x18026ADEF (_winrt--to_hresult_--_1_--catch$16.c)
+ *     _winrt::to_hresult_::_1_::catch$17 @ 0x18026AE88 (_winrt--to_hresult_--_1_--catch$17.c)
+ *     _wil::details::ResultFromCaughtException_CppWinRt_::_1_::catch$1 @ 0x1802718B2 (_wil--details--ResultFromCaughtException_CppWinRt_--_1_--catch$1.c)
+ *     _wil::details::ResultFromCaughtException_CppWinRt_::_1_::catch$7 @ 0x180271A59 (_wil--details--ResultFromCaughtException_CppWinRt_--_1_--catch$7.c)
+ * Callees:
+ *     SetErrorInfo_0 @ 0x18000FF9D (SetErrorInfo_0.c)
+ *     ?unconditional_release_ref@?$com_ptr@UIGlobalInterfaceTable@impl@winrt@@@winrt@@AEAAXXZ @ 0x180102348 (-unconditional_release_ref@-$com_ptr@UIGlobalInterfaceTable@impl@winrt@@@winrt@@AEAAXXZ.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x18025BC90 (_guard_xfg_dispatch_icall_nop.c)
+ */
+
+_DWORD *__fastcall winrt::hresult_error::to_abi(__int64 a1, _DWORD *a2)
+{
+  void (__fastcall ***v4)(_QWORD, __int64 *, IErrorInfo **); // rcx
+  IErrorInfo *v5; // rbx
+  IErrorInfo *perrinfo; // [rsp+30h] [rbp+8h] BYREF
+  IErrorInfo *v8; // [rsp+38h] [rbp+10h] BYREF
+
+  v4 = *(void (__fastcall ****)(_QWORD, __int64 *, IErrorInfo **))(a1 + 16);
+  if ( v4 )
+  {
+    perrinfo = 0LL;
+    (**v4)(v4, &winrt::impl::guid_v<winrt::impl::IErrorInfo>, &perrinfo);
+    v5 = perrinfo;
+    v8 = perrinfo;
+    SetErrorInfo_0(0, perrinfo);
+    if ( v5 )
+      winrt::com_ptr<winrt::impl::IGlobalInterfaceTable>::unconditional_release_ref((__int64 *)&v8);
+  }
+  *a2 = *(_DWORD *)(a1 + 12);
+  return a2;
+}

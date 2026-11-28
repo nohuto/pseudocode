@@ -1,0 +1,12 @@
+/*
+ * XREFs of _SystemSettings::DataModel::CDataSetting::_SetValue_::_1_::dtor$1 @ 0x180067C8D
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CDataSetting::_SetValue_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  return Microsoft::WRL::ComPtr<Windows::Internal::StateRepository::IPackage>::~ComPtr<Windows::Internal::StateRepository::IPackage>((__int64 *)(a2 + 96));
+}

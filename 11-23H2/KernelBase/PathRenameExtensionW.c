@@ -1,0 +1,26 @@
+/*
+ * XREFs of PathRenameExtensionW @ 0x180145390
+ * Callers:
+ *     <none>
+ * Callees:
+ *     lstrlenW @ 0x1800228F0 (lstrlenW.c)
+ *     ?StringCchCopyW@@YAJPEAG_KPEBG@Z @ 0x180022D30 (-StringCchCopyW@@YAJPEAG_KPEBG@Z.c)
+ *     PathFindExtensionW @ 0x180056B50 (PathFindExtensionW.c)
+ */
+
+BOOL __stdcall PathRenameExtensionW(LPWSTR pszPath, LPCWSTR pszExt)
+{
+  char *ExtensionW; // rbp
+  __int64 v5; // rdi
+
+  if ( !pszPath )
+    return 0;
+  if ( !pszExt )
+    return 0;
+  ExtensionW = (char *)PathFindExtensionW(pszPath);
+  v5 = (ExtensionW - (char *)pszPath) >> 1;
+  if ( v5 + lstrlenW(pszExt) >= 260 )
+    return 0;
+  StringCchCopyW(ExtensionW, 260 - v5, (char *)pszExt);
+  return 1;
+}

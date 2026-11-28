@@ -1,0 +1,30 @@
+/*
+ * XREFs of ??1?$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@wil@@QEAA@XZ @ 0x180267570
+ * Callers:
+ *     ??1RadialControllerSingleton@RadialControllerSettings@SystemSettings@@UEAA@XZ @ 0x180018888 (--1RadialControllerSingleton@RadialControllerSettings@SystemSettings@@UEAA@XZ.c)
+ *     _SystemSettings::RadialControllerSettings::RadialControllerSingleton::_RadialControllerSingleton_::_1_::dtor$1 @ 0x18001894C (_SystemSettings--RadialControllerSettings--RadialControllerSingleton--_RadialContro_ea_18001894C.c)
+ *     ??$_ApplyX@EV?$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@wil@@@?$_Callable_obj@V_lambda_7cc96d5f93f0bbc8c2be9d17f5242554_@@$0A@@std@@QEAAE$$QEAV?$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@wil@@@Z @ 0x18025A74C (--$_ApplyX@EV-$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@wil@@@-$_Callable.c)
+ *     _std::_Callable_obj__lambda_7cc96d5f93f0bbc8c2be9d17f5242554__0_::_ApplyX_unsigned_char_wil::cloud_store_data_Windows::Data::Input::RadialControllerSettings____::_1_::dtor$1 @ 0x18025A7E3 (_std--_Callable_obj__lambda_7cc96d5f93f0bbc8c2be9d17f5242554__0_--_ApplyX_unsigned_char_wil--clo.c)
+ *     _std::_Callable_obj__lambda_7cc96d5f93f0bbc8c2be9d17f5242554__0_::_ApplyX_unsigned_char_wil::cloud_store_data_Windows::Data::Input::RadialControllerSettings____::_1_::dtor$3 @ 0x18025A7EF (_std--_Callable_obj__lambda_7cc96d5f93f0bbc8c2be9d17f5242554__0_--_ApplyX_unsigned__ea_18025A7EF.c)
+ *     _wil::cloud_store::unmarshal_Windows::Data::Input::RadialControllerSettings__::_1_::dtor$0 @ 0x180261DE3 (_wil--cloud_store--unmarshal_Windows--Data--Input--RadialControllerSettings__--_1_--dtor$0.c)
+ *     _SystemSettings::RadialControllerSettings::RadialControllerSingleton::RadialControllerSingleton_::_1_::dtor$1 @ 0x180265B18 (_SystemSettings--RadialControllerSettings--RadialControllerSingleton--RadialControl_ea_180265B18.c)
+ *     _lambda_6443db940031a6dcd2367cfa638f1713_::__lambda_6443db940031a6dcd2367cfa638f1713_ @ 0x180266424 (_lambda_6443db940031a6dcd2367cfa638f1713_--__lambda_6443db940031a6dcd2367cfa638f1713_.c)
+ *     ??1?$_Task_impl@V?$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@wil@@@details@Concurrency@@UEAA@XZ @ 0x180266C34 (--1-$_Task_impl@V-$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@wil@@@details.c)
+ *     _Concurrency::details::_Task_impl_wil::cloud_store_data_Windows::Data::Input::RadialControllerSettings___::__Task_impl_wil::cloud_store_data_Windows::Data::Input::RadialControllerSettings____::_1_::dtor$1 @ 0x180266C80 (_Concurrency--details--_Task_impl_wil--cloud_store_data_Windows--Data--Input--Radia_ea_180266C80.c)
+ *     __lambda_bcfc7e966661cc53cba1c728cadb07fa_::operator()_::_1_::dtor$2 @ 0x1802691CA (__lambda_bcfc7e966661cc53cba1c728cadb07fa_--operator()_--_1_--dtor$2.c)
+ *     ?_Continue@?$_ContinuationTaskHandle@V?$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@wil@@XV_lambda_6b5bdec6b9ada7f6d0ca9bdb79e03fec_@@U?$integral_constant@_N$0A@@std@@U_TypeSelectorNoAsync@details@Concurrency@@@?$task@V?$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@wil@@@Concurrency@@QEBAXU?$integral_constant@_N$0A@@std@@U_TypeSelectorNoAsync@details@3@@Z @ 0x18026FFD4 (-_Continue@-$_ContinuationTaskHandle@V-$cloud_store_data@URadialControllerSettings@Input@Data@Wi.c)
+ *     _Concurrency::task_wil::cloud_store_data_Windows::Data::Input::RadialControllerSettings___::_ContinuationTaskHandle_wil::cloud_store_data_Windows::Data::Input::RadialControllerSettings__void__lambda_6b5bdec6b9ada7f6d0ca9bdb79e03fec__std::integral_constant_bool_0__Concurrency::details::_TypeSelectorNoAsync_::_Continue_::_1_::dtor$0 @ 0x1802700ED (_Concurrency--task_wil--cloud_store_data_Windows--Data--Input--RadialControllerSettings___--_Con.c)
+ *     _Concurrency::task_wil::cloud_store_data_Windows::Data::Input::RadialControllerSettings___::_ContinuationTaskHandle_wil::cloud_store_data_Windows::Data::Input::RadialControllerSettings__void__lambda_6b5bdec6b9ada7f6d0ca9bdb79e03fec__std::integral_constant_bool_0__Concurrency::details::_TypeSelectorNoAsync_::_Continue_::_1_::dtor$6 @ 0x180270139 (_Concurrency--task_wil--cloud_store_data_Windows--Data--Input--RadialControllerSett_ea_180270139.c)
+ *     ?_Init@?$_InitialTaskHandle@V?$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@wil@@V_lambda_bcfc7e966661cc53cba1c728cadb07fa_@@U_TypeSelectorNoAsync@details@Concurrency@@@?$task@V?$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@wil@@@Concurrency@@QEBAXU_TypeSelectorNoAsync@details@3@@Z @ 0x180271C3C (-_Init@-$_InitialTaskHandle@V-$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@w.c)
+ *     _Concurrency::task_wil::cloud_store_data_Windows::Data::Input::RadialControllerSettings___::_InitialTaskHandle_wil::cloud_store_data_Windows::Data::Input::RadialControllerSettings___lambda_bcfc7e966661cc53cba1c728cadb07fa__Concurrency::details::_TypeSelectorNoAsync_::_Init_::_1_::dtor$2 @ 0x180271DB2 (_Concurrency--task_wil--cloud_store_data_Windows--Data--Input--RadialControllerSett_ea_180271DB2.c)
+ *     _Concurrency::task_wil::cloud_store_data_Windows::Data::Input::RadialControllerSettings___::_InitialTaskHandle_wil::cloud_store_data_Windows::Data::Input::RadialControllerSettings___lambda_bcfc7e966661cc53cba1c728cadb07fa__Concurrency::details::_TypeSelectorNoAsync_::_Init_::_1_::dtor$6 @ 0x180271DBE (_Concurrency--task_wil--cloud_store_data_Windows--Data--Input--RadialControllerSett_ea_180271DBE.c)
+ * Callees:
+ *     ??1?$CComPtr@UIConnectionInfo@@@ATL@@QEAA@XZ @ 0x1802A4B68 (--1-$CComPtr@UIConnectionInfo@@@ATL@@QEAA@XZ.c)
+ */
+
+void __fastcall wil::cloud_store_data<Windows::Data::Input::RadialControllerSettings>::~cloud_store_data<Windows::Data::Input::RadialControllerSettings>(
+        Windows::Data::Input::RadialControllerSettings *this)
+{
+  ATL::CComPtr<IConnectionInfo>::~CComPtr<IConnectionInfo>((char *)this + 120);
+  Windows::Data::Input::RadialControllerSettings::~RadialControllerSettings(this);
+}

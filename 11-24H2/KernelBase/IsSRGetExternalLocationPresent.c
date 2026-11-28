@@ -1,0 +1,25 @@
+/*
+ * XREFs of IsSRGetExternalLocationPresent @ 0x18012A714
+ * Callers:
+ *     ?ConvertToPackageInfo@_DEPENDENCY_GRAPH@DependencyMiniRepository@ARI@@QEBAJIIIIPEBU_PACKAGE_MUTABLE_PATHS@23@W4PackagePathType@@IPEAEAEAI@Z @ 0x18007E700 (-ConvertToPackageInfo@_DEPENDENCY_GRAPH@DependencyMiniRepository@ARI@@QEBAJIIIIPEBU_PACKAGE_MUTA.c)
+ *     ?SizeAsPackageInfo@_DEPENDENCY_GRAPH@DependencyMiniRepository@ARI@@QEBAJIAEAIPEBU_PACKAGE_MUTABLE_PATHS@23@W4PackagePathType@@I0@Z @ 0x18008E960 (-SizeAsPackageInfo@_DEPENDENCY_GRAPH@DependencyMiniRepository@ARI@@QEBAJIAEAIPEBU_PACKAGE_MUTABL.c)
+ * Callees:
+ *     ApiSetQueryApiSetPresence_0 @ 0x180129A29 (ApiSetQueryApiSetPresence_0.c)
+ */
+
+char IsSRGetExternalLocationPresent()
+{
+  char result; // al
+  char v1; // [rsp+30h] [rbp+8h] BYREF
+
+  if ( dword_1803AEEC8 == 1 )
+    return 1;
+  if ( dword_1803AEEC8 == 2 )
+    return 0;
+  v1 = 0;
+  if ( (int)ApiSetQueryApiSetPresence_0((__int64)L"np", (__int64)&v1) < 0 )
+    return 0;
+  result = v1;
+  dword_1803AEEC8 = 2 - (v1 != 0);
+  return result;
+}

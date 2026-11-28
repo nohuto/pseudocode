@@ -1,0 +1,64 @@
+/*
+ * XREFs of ?_IsValid@CControlPanelFolder@@CAPEFAU_IDCONTROL@@PEFBU_ITEMIDLIST_RELATIVE@@@Z @ 0x1801460AC
+ * Callers:
+ *     ?GetDetailsEx@CControlPanelFolder@@UEAAJPEFBU_ITEMID_CHILD@@PEBU_tagpropertykey@@PEAUtagVARIANT@@@Z @ 0x180145200 (-GetDetailsEx@CControlPanelFolder@@UEAAJPEFBU_ITEMID_CHILD@@PEBU_tagpropertykey@@PEAUtagVARIANT@.c)
+ *     ?GetDisplayNameOf@CControlPanelFolder@@UEAAJPEFBU_ITEMID_CHILD@@KPEAU_STRRET@@@Z @ 0x180145DC0 (-GetDisplayNameOf@CControlPanelFolder@@UEAAJPEFBU_ITEMID_CHILD@@KPEAU_STRRET@@@Z.c)
+ *     ?CallBack@CControlPanelFolder@@UEAAJPEAUIShellFolder@@PEAUHWND__@@PEAUIDataObject@@I_K_J@Z @ 0x1803A2C70 (-CallBack@CControlPanelFolder@@UEAAJPEAUIShellFolder@@PEAUHWND__@@PEAUIDataObject@@I_K_J@Z.c)
+ *     ?GetAttributesOf@CControlPanelFolder@@UEAAJIPEBQEFBU_ITEMID_CHILD@@PEAK@Z @ 0x1803A2EE0 (-GetAttributesOf@CControlPanelFolder@@UEAAJIPEBQEFBU_ITEMID_CHILD@@PEAK@Z.c)
+ *     ?GetUIObjectOf@CControlPanelFolder@@UEAAJPEAUHWND__@@IPEBQEFBU_ITEMID_CHILD@@AEBU_GUID@@PEAIPEAPEAX@Z @ 0x1803A32D0 (-GetUIObjectOf@CControlPanelFolder@@UEAAJPEAUHWND__@@IPEBQEFBU_ITEMID_CHILD@@AEBU_GUID@@PEAIPEAP.c)
+ * Callees:
+ *     ?StringCchLengthA@@YAJPEBD_KPEA_K@Z @ 0x180146228 (-StringCchLengthA@@YAJPEBD_KPEA_K@Z.c)
+ *     ?UnalignedStringCchLengthW@@YAJPEFBG_KPEA_K@Z @ 0x180146280 (-UnalignedStringCchLengthW@@YAJPEFBG_KPEA_K@Z.c)
+ *     ?_IsUnicodeCPLWorker@CControlPanelFolder@@CAPEFBU_IDCONTROLW@@PEFBU_IDCONTROL@@@Z @ 0x1801462D8 (-_IsUnicodeCPLWorker@CControlPanelFolder@@CAPEFBU_IDCONTROLW@@PEFBU_IDCONTROL@@@Z.c)
+ */
+
+struct _IDCONTROL *__fastcall CControlPanelFolder::_IsValid(const struct _ITEMIDLIST_RELATIVE *a1)
+{
+  unsigned int v1; // ebx
+  __int64 v2; // r11
+  unsigned __int16 v3; // r8
+  unsigned __int16 v4; // cx
+  unsigned __int16 *v5; // r11
+  unsigned __int64 v7; // rbx
+  unsigned __int16 v8; // r8
+  unsigned __int16 v9; // cx
+
+  if ( !a1
+    || *(_WORD *)a1 <= 0xCu
+    || (*((_DWORD *)a1 + 1) & 0xFF000000) != 0 && (*((_DWORD *)a1 + 1) & 0xFF000000) != 0xFF000000 )
+  {
+    return 0LL;
+  }
+  v1 = *(unsigned __int16 *)a1 - 12;
+  if ( *((unsigned __int16 *)a1 + 4) >= v1 )
+    return 0LL;
+  if ( *((unsigned __int16 *)a1 + 5) >= v1 )
+    return 0LL;
+  if ( (int)StringCchLengthA((const char *)a1 + 12, v1, 0LL) < 0 )
+    return 0LL;
+  v3 = *(_WORD *)(v2 + 8);
+  if ( v3 )
+  {
+    if ( (int)StringCchLengthA((const char *)(v3 + v2 + 12), v1 - v3, 0LL) < 0 )
+      return 0LL;
+  }
+  v4 = *(_WORD *)(v2 + 10);
+  if ( v4 )
+  {
+    if ( (int)StringCchLengthA((const char *)(v4 + v2 + 12), v1 - v4, 0LL) < 0 )
+      return 0LL;
+  }
+  if ( CControlPanelFolder::_IsUnicodeCPLWorker((const struct _IDCONTROL *)v2)
+    && ((v7 = (unsigned __int64)(*v5 - 24) >> 1, v5[10] >= (unsigned int)v7)
+     || v5[11] >= (unsigned int)v7
+     || (int)UnalignedStringCchLengthW(v5 + 12, (unsigned int)v7, 0LL) < 0
+     || (v8 = v5[10]) != 0 && (int)UnalignedStringCchLengthW(&v5[v8 + 12], (unsigned int)v7 - v8, 0LL) < 0
+     || (v9 = v5[11]) != 0 && (int)UnalignedStringCchLengthW(&v5[v9 + 12], (unsigned int)v7 - v9, 0LL) < 0) )
+  {
+    return 0LL;
+  }
+  else
+  {
+    return (struct _IDCONTROL *)v5;
+  }
+}

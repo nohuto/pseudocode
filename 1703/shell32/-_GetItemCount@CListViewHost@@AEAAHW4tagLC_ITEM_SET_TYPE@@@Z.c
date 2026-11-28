@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?_GetItemCount@CListViewHost@@AEAAHW4tagLC_ITEM_SET_TYPE@@@Z @ 0x1800C6514
+ * Callers:
+ *     ?GetItems@CListViewHost@@UEAAJW4tagLC_ITEM_SET_TYPE@@W4tagLC_ITEM_SET_ORDER@@AEBU_GUID@@PEAPEAX@Z @ 0x1800C6CA0 (-GetItems@CListViewHost@@UEAAJW4tagLC_ITEM_SET_TYPE@@W4tagLC_ITEM_SET_ORDER@@AEBU_GUID@@PEAPEAX@.c)
+ *     ?GetItemCount@CListViewHost@@UEAAJW4tagLC_ITEM_SET_TYPE@@PEAI@Z @ 0x1800C6DE0 (-GetItemCount@CListViewHost@@UEAAJW4tagLC_ITEM_SET_TYPE@@PEAI@Z.c)
+ * Callees:
+ *     IListView_GetSelectedCount @ 0x1800C4F28 (IListView_GetSelectedCount.c)
+ *     IListView_GetItemCount @ 0x1800C5BD4 (IListView_GetItemCount.c)
+ *     IListView_IsItemChecked @ 0x1804817B0 (IListView_IsItemChecked.c)
+ */
+
+__int64 __fastcall CListViewHost::_GetItemCount(__int64 a1, int a2)
+{
+  unsigned int v2; // ebx
+  int v6; // edx
+  unsigned int ItemCount; // edi
+
+  v2 = 0;
+  if ( !a2 )
+    return (unsigned int)IListView_GetItemCount(*(_QWORD *)(a1 + 872));
+  v6 = a2 - 1;
+  if ( !v6 )
+    return (unsigned int)IListView_GetSelectedCount(*(_QWORD *)(a1 + 872));
+  if ( v6 == 1 )
+  {
+    ItemCount = IListView_GetItemCount(*(_QWORD *)(a1 + 872));
+    while ( (--ItemCount & 0x80000000) == 0 )
+    {
+      if ( (unsigned int)IListView_IsItemChecked(*(_QWORD *)(a1 + 872), ItemCount) )
+        ++v2;
+    }
+  }
+  return v2;
+}

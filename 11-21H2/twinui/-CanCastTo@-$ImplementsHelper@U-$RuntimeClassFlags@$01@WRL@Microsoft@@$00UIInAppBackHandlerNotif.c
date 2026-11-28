@@ -1,0 +1,51 @@
+/*
+ * XREFs of ?CanCastTo@?$ImplementsHelper@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00UIInAppBackHandlerNotifications@@UITabletModeChangeListener@@UIApplicationViewChangeListener@@UIShellTargetingChangeNotification@@UITabletModePositionerManagerNotification@@@Details@WRL@Microsoft@@IEAAJAEBU_GUID@@PEAPEAXPEA_N@Z @ 0x1800777BC
+ * Callers:
+ *     ?QueryInterface@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@VCImmersiveShellComponentWithSite@@UIBackComponentService@@UIInAppBackHandlerNotifications@@UITabletModeChangeListener@@UIApplicationViewChangeListener@@UIShellTargetingChangeNotification@@UITabletModePositionerManagerNotification@@@Details@WRL@Microsoft@@UEAAJAEBU_GUID@@PEAPEAX@Z @ 0x180053D90 (-QueryInterface@-$RuntimeClassImpl@U-$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$_ea_180053D90.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IInAppBackHandlerNotifications,ITabletModeChangeListener,IApplicationViewChangeListener,IShellTargetingChangeNotification,ITabletModePositionerManagerNotification>::CanCastTo(
+        __int64 a1,
+        _DWORD *a2,
+        _QWORD *a3)
+{
+  if ( *a2 != 306029893
+    || a2[1] != *(_DWORD *)&GUID_123da545_707c_498e_911f_f007750ccd51.Data2
+    || a2[2] != *(_DWORD *)GUID_123da545_707c_498e_911f_f007750ccd51.Data4
+    || a2[3] != *(_DWORD *)&GUID_123da545_707c_498e_911f_f007750ccd51.Data4[4] )
+  {
+    a1 += 8LL;
+    if ( *a2 != -2030348378
+      || a2[1] != *(_DWORD *)&GUID_86fb57a6_3c81_4f40_a971_6280be4e526e.Data2
+      || a2[2] != *(_DWORD *)GUID_86fb57a6_3c81_4f40_a971_6280be4e526e.Data4
+      || a2[3] != *(_DWORD *)&GUID_86fb57a6_3c81_4f40_a971_6280be4e526e.Data4[4] )
+    {
+      a1 += 8LL;
+      if ( *a2 != 1920966295
+        || a2[1] != *(_DWORD *)&GUID_727f9e97_76ee_497b_a942_b6371328485c.Data2
+        || a2[2] != *(_DWORD *)GUID_727f9e97_76ee_497b_a942_b6371328485c.Data4
+        || a2[3] != *(_DWORD *)&GUID_727f9e97_76ee_497b_a942_b6371328485c.Data4[4] )
+      {
+        a1 += 8LL;
+        if ( *a2 != 739526881
+          || a2[1] != *(_DWORD *)&GUID_2c1448e1_7540_41b2_9b0d_188c012da2f1.Data2
+          || a2[2] != *(_DWORD *)GUID_2c1448e1_7540_41b2_9b0d_188c012da2f1.Data4
+          || a2[3] != *(_DWORD *)&GUID_2c1448e1_7540_41b2_9b0d_188c012da2f1.Data4[4] )
+        {
+          a1 += 8LL;
+          if ( *a2 != -1334129192
+            || a2[1] != *(_DWORD *)&GUID_b07acdd8_280b_4fe2_b920_95f945832a24.Data2
+            || a2[2] != *(_DWORD *)GUID_b07acdd8_280b_4fe2_b920_95f945832a24.Data4
+            || a2[3] != *(_DWORD *)&GUID_b07acdd8_280b_4fe2_b920_95f945832a24.Data4[4] )
+          {
+            return 2147500034LL;
+          }
+        }
+      }
+    }
+  }
+  *a3 = a1;
+  return 0LL;
+}

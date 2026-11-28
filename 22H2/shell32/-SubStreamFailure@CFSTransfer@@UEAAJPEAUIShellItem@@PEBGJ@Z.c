@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?SubStreamFailure@CFSTransfer@@UEAAJPEAUIShellItem@@PEBGJ@Z @ 0x180466CC0
+ * Callers:
+ *     ?_CheckForStreamLoss@CFSTransfer@@AEAAJPEAX0@Z @ 0x180467A74 (-_CheckForStreamLoss@CFSTransfer@@AEAAJPEAX0@Z.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x180151490 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CFSTransfer::SubStreamFailure(
+        CFSTransfer *this,
+        struct IShellItem *a2,
+        const unsigned __int16 *a3,
+        unsigned int a4)
+{
+  __int64 v4; // rcx
+
+  v4 = *((_QWORD *)this + 7);
+  if ( v4 )
+    return (*(__int64 (__fastcall **)(__int64, struct IShellItem *, const unsigned __int16 *))(*(_QWORD *)v4 + 64LL))(
+             v4,
+             a2,
+             a3);
+  else
+    return a4;
+}

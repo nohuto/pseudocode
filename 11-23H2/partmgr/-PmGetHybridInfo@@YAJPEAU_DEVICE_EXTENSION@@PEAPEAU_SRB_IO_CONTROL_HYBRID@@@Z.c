@@ -1,9 +1,9 @@
 /*
- * XREFs of ?PmGetHybridInfo@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAU_SRB_IO_CONTROL_HYBRID@@@Z @ 0x1C0022D20
+ * XREFs of ?PmGetHybridInfo@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAU_SRB_IO_CONTROL_HYBRID@@@Z @ 0x1C00241D0
  * Callers:
- *     ?PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z @ 0x1C0008570 (-PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z.c)
+ *     ?PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z @ 0x1C00085C0 (-PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z.c)
  * Callees:
- *     PmSendDeviceControl @ 0x1C0021354 (PmSendDeviceControl.c)
+ *     PmSendDeviceControl @ 0x1C0022804 (PmSendDeviceControl.c)
  */
 
 __int64 __fastcall PmGetHybridInfo(PDEVICE_OBJECT *a1, PVOID *a2)
@@ -12,7 +12,7 @@ __int64 __fastcall PmGetHybridInfo(PDEVICE_OBJECT *a1, PVOID *a2)
   char *Pool2; // rax
   void *v6; // rbx
   NTSTATUS v7; // eax
-  unsigned int v8; // edi
+  unsigned __int32 v8; // edi
 
   v4 = 152LL;
   while ( 1 )
@@ -20,7 +20,7 @@ __int64 __fastcall PmGetHybridInfo(PDEVICE_OBJECT *a1, PVOID *a2)
     Pool2 = (char *)ExAllocatePool2(64LL, v4, 1112108368LL);
     v6 = Pool2;
     if ( !Pool2 )
-      return (unsigned int)-1073741670;
+      return (unsigned __int32)-1073741670;
     *(_DWORD *)Pool2 = 28;
     *(_QWORD *)(Pool2 + 4) = 0x4B53494452425948LL;
     *((_DWORD *)Pool2 + 3) = 30;

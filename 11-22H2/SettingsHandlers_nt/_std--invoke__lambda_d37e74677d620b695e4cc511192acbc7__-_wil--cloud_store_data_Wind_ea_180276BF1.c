@@ -1,0 +1,14 @@
+/*
+ * XREFs of _std::invoke__lambda_d37e74677d620b695e4cc511192acbc7__&_wil::cloud_store_data_Windows::Data::Input::RadialControllerSettings____::_1_::dtor$3 @ 0x180276BF1
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall std::invoke__lambda_d37e74677d620b695e4cc511192acbc7____wil::cloud_store_data_Windows::Data::Input::RadialControllerSettings____::_1_::dtor_3(
+        __int64 a1,
+        __int64 a2)
+{
+  wil::cloud_store_data<Windows::Data::Input::RadialControllerSettings>::~cloud_store_data<Windows::Data::Input::RadialControllerSettings>(*(Windows::Data::Input::RadialControllerSettings **)(a2 + 368));
+}

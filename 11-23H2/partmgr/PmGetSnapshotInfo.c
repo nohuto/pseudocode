@@ -1,11 +1,11 @@
 /*
- * XREFs of PmGetSnapshotInfo @ 0x1C00233F4
+ * XREFs of PmGetSnapshotInfo @ 0x1C00248A4
  * Callers:
- *     PmIoctlGetSnapshotInfo @ 0x1C00232E0 (PmIoctlGetSnapshotInfo.c)
+ *     PmIoctlGetSnapshotInfo @ 0x1C0024790 (PmIoctlGetSnapshotInfo.c)
  * Callees:
- *     PmGetDriveLayoutEx @ 0x1C0002B60 (PmGetDriveLayoutEx.c)
- *     PmGetSnapshotData @ 0x1C0003EE0 (PmGetSnapshotData.c)
- *     memmove @ 0x1C000B740 (memmove.c)
+ *     PmGetDriveLayoutEx @ 0x1C0002B90 (PmGetDriveLayoutEx.c)
+ *     PmGetSnapshotData @ 0x1C0003F10 (PmGetSnapshotData.c)
+ *     memmove @ 0x1C000C2C0 (memmove.c)
  */
 
 __int64 __fastcall PmGetSnapshotInfo(KSPIN_LOCK *a1, __int64 *a2)

@@ -1,9 +1,9 @@
 /*
- * XREFs of PartitionIoctlVolumePostOnline @ 0x1C000A4CC
+ * XREFs of PartitionIoctlVolumePostOnline @ 0x1C000A53C
  * Callers:
- *     ?PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C00027E0 (-PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0002810 (-PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
- *     PmDecrementPendingPartitionsCount @ 0x1C000253C (PmDecrementPendingPartitionsCount.c)
+ *     PmDecrementPendingPartitionsCount @ 0x1C000256C (PmDecrementPendingPartitionsCount.c)
  */
 
 __int64 __fastcall PartitionIoctlVolumePostOnline(__int64 a1)

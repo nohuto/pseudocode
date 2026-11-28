@@ -1,0 +1,29 @@
+/*
+ * XREFs of ??0?$merged_data@U_tip_ShowStoreSACDialogTest@TipTests@@U12@@details@tip2@@QEAA@XZ @ 0x180136274
+ * Callers:
+ *     ?ensure_data@?$tip_test@V?$merged_data@U_tip_ShowStoreSACDialogTest@TipTests@@U12@@details@tip2@@@tip2@@AEBAAEAV?$com_ptr_t@V?$merged_data@U_tip_ShowStoreSACDialogTest@TipTests@@U12@@details@tip2@@Uerr_returncode_policy@wil@@@wil@@XZ @ 0x1801435EC (-ensure_data@-$tip_test@V-$merged_data@U_tip_ShowStoreSACDialogTest@TipTests@@U12@@details@tip2@.c)
+ * Callees:
+ *     ??0?$shared_data@$00$0A@$0A@@details@tip2@@QEAA@AEAUtest_data_interface@12@AEBUtest_info@2@@Z @ 0x180136344 (--0-$shared_data@$00$0A@$0A@@details@tip2@@QEAA@AEAUtest_data_interface@12@AEBUtest_info@2@@Z.c)
+ */
+
+__int64 __fastcall tip2::details::merged_data<TipTests::_tip_ShowStoreSACDialogTest,TipTests::_tip_ShowStoreSACDialogTest>::merged_data<TipTests::_tip_ShowStoreSACDialogTest,TipTests::_tip_ShowStoreSACDialogTest>(
+        __int64 a1)
+{
+  __int128 v3; // [rsp+20h] [rbp-60h]
+  _OWORD v4[3]; // [rsp+50h] [rbp-30h] BYREF
+
+  *(_QWORD *)&v3 = 0x410003731714LL;
+  *(_QWORD *)a1 = &tip2::details::test_data_interface::`vftable';
+  *((_QWORD *)&v3 + 1) = "ShowStoreSACDialogTest";
+  v4[0] = v3;
+  v4[2] = 0uLL;
+  v4[1] = 1uLL;
+  tip2::details::shared_data<1,0,0>::shared_data<1,0,0>(a1 + 8, a1, v4);
+  *(_BYTE *)(a1 + 272) = 0;
+  *(_QWORD *)(a1 + 280) = &pszDefault;
+  *(_QWORD *)a1 = &tip2::details::merged_data<TipTests::_tip_ShowStoreSACDialogTest,TipTests::_tip_ShowStoreSACDialogTest>::`vftable';
+  *(_DWORD *)(a1 + 288) = 1;
+  *(_QWORD *)(a1 + 296) = 0LL;
+  *(_QWORD *)(a1 + 264) = a1 + 16;
+  return a1;
+}

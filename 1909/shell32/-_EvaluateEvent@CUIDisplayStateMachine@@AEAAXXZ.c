@@ -1,0 +1,48 @@
+/*
+ * XREFs of ?_EvaluateEvent@CUIDisplayStateMachine@@AEAAXXZ @ 0x180481D6C
+ * Callers:
+ *     ?_ChangeState@CUICommandStateMachine@@AEAAXW4UI_VISIBLE_STATE@@@Z @ 0x18044C890 (-_ChangeState@CUICommandStateMachine@@AEAAXW4UI_VISIBLE_STATE@@@Z.c)
+ *     ?SetOnTimerEvent@CUIDisplayStateMachine@@QEAAXXZ @ 0x180481C34 (-SetOnTimerEvent@CUIDisplayStateMachine@@QEAAXXZ.c)
+ *     ?UnsetDisplayStateOnHoldMode@CUIDisplayStateMachine@@QEAAJXZ @ 0x180481CD4 (-UnsetDisplayStateOnHoldMode@CUIDisplayStateMachine@@QEAAJXZ.c)
+ * Callees:
+ *     ?MillisecondsElapsed@CTimeCounter@@QEAA_KXZ @ 0x180481C04 (-MillisecondsElapsed@CTimeCounter@@QEAA_KXZ.c)
+ *     ?_ChangeState@CUIDisplayStateMachine@@AEAAXW4UI_VISIBLE_STATE@@@Z @ 0x180481D04 (-_ChangeState@CUIDisplayStateMachine@@AEAAXW4UI_VISIBLE_STATE@@@Z.c)
+ */
+
+void __fastcall CUIDisplayStateMachine::_EvaluateEvent(CUIDisplayStateMachine *this)
+{
+  __int64 v2; // rdx
+  __int64 v3; // rdi
+  ULONGLONG v4; // r8
+  CTimeCounter *v5; // rcx
+  __int64 v6; // [rsp+20h] [rbp-18h]
+
+  v2 = *((int *)this + 2) + 16LL * *(int *)this;
+  v3 = *((int *)&unk_18061C620 + 3 * v2 + 2);
+  v6 = *(_QWORD *)((char *)&unk_18061C620 + 12 * v2);
+  if ( (_DWORD)v6 != 14 )
+  {
+    v4 = 0LL;
+    if ( HIDWORD(v6) )
+    {
+      if ( HIDWORD(v6) == 1 )
+      {
+        v5 = (CUIDisplayStateMachine *)((char *)this + 40);
+      }
+      else
+      {
+        if ( HIDWORD(v6) != 2 )
+          goto LABEL_9;
+        v5 = (CUIDisplayStateMachine *)((char *)this + 64);
+      }
+    }
+    else
+    {
+      v5 = (CUIDisplayStateMachine *)((char *)this + 16);
+    }
+    v4 = CTimeCounter::MillisecondsElapsed(v5);
+LABEL_9:
+    if ( v4 >= 9 * v3 / 0xAuLL )
+      CUIDisplayStateMachine::_ChangeState((__int64)this, v6);
+  }
+}

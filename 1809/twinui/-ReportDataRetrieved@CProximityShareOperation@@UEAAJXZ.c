@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?ReportDataRetrieved@CProximityShareOperation@@UEAAJXZ @ 0x180444DC0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180008AE8 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     _guard_dispatch_icall_nop @ 0x1800B1CC0 (_guard_dispatch_icall_nop.c)
+ *     WPP_SF_ @ 0x180156BA4 (WPP_SF_.c)
+ */
+
+__int64 __fastcall CProximityShareOperation::ReportDataRetrieved(CProximityShareOperation *this)
+{
+  __int64 v2; // rbx
+  int v3; // ebx
+  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
+
+  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
+    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
+    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  {
+    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0xBu, (__int64)&WPP_5fc6fac0656a3b04e9ac27f377ef61b4_Traceguids);
+  }
+  v5 = 0LL;
+  v2 = *((_QWORD *)this + 5);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v5);
+  v3 = (*(__int64 (__fastcall **)(__int64, char *, __int64 *))(*(_QWORD *)v2 + 48LL))(v2, (char *)this + 48, &v5);
+  if ( v3 >= 0 )
+    v3 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v5 + 80LL))(v5);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v5);
+  return (unsigned int)v3;
+}

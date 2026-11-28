@@ -1,0 +1,46 @@
+/*
+ * XREFs of McTemplateU0jz @ 0x1802C3CFC
+ * Callers:
+ *     ?SetCallTitle@CLockScreenCallBroker@@UEAAJAEBU_GUID@@PEBG@Z @ 0x1802C33F0 (-SetCallTitle@CLockScreenCallBroker@@UEAAJAEBU_GUID@@PEBG@Z.c)
+ * Callees:
+ *     McGenEventWrite @ 0x18002322C (McGenEventWrite.c)
+ *     __security_check_cookie @ 0x1800B0020 (__security_check_cookie.c)
+ */
+
+ULONG __fastcall McTemplateU0jz(__int64 a1, __int64 a2, __int64 a3, const wchar_t *a4)
+{
+  __int64 v4; // rax
+  int v5; // ecx
+  _BYTE v7[16]; // [rsp+30h] [rbp-48h] BYREF
+  __int64 v8; // [rsp+40h] [rbp-38h]
+  __int64 v9; // [rsp+48h] [rbp-30h]
+  const wchar_t *v10; // [rsp+50h] [rbp-28h]
+  int v11; // [rsp+58h] [rbp-20h]
+  int v12; // [rsp+5Ch] [rbp-1Ch]
+
+  v8 = a3;
+  v9 = 16LL;
+  if ( a4 )
+  {
+    v4 = -1LL;
+    do
+      ++v4;
+    while ( a4[v4] );
+    v5 = 2 * v4 + 2;
+  }
+  else
+  {
+    v5 = 10;
+  }
+  v11 = v5;
+  v12 = 0;
+  if ( !a4 )
+    a4 = L"NULL";
+  v10 = a4;
+  return McGenEventWrite(
+           MICROSOFT_TWINUI_PUBLISHER_Context,
+           &LockScreenCallBroker_CallTitleChanged,
+           a3,
+           3u,
+           (PEVENT_DATA_DESCRIPTOR)v7);
+}

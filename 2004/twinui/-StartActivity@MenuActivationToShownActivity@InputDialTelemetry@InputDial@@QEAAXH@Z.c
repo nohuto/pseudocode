@@ -1,0 +1,50 @@
+/*
+ * XREFs of ?StartActivity@MenuActivationToShownActivity@InputDialTelemetry@InputDial@@QEAAXH@Z @ 0x180266AF4
+ * Callers:
+ *     ?_ProcessSystemClickEvent@InputDialMenuStateModel@@AEAAJXZ @ 0x180269810 (-_ProcessSystemClickEvent@InputDialMenuStateModel@@AEAAJXZ.c)
+ * Callees:
+ *     ??$Write@U?$_tlgWrapperByVal@$07@@U?$_tlgWrapperByVal@$03@@U2@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$07@@AEBU?$_tlgWrapperByVal@$03@@4@Z @ 0x18004CE30 (--$Write@U-$_tlgWrapperByVal@$07@@U-$_tlgWrapperByVal@$03@@U2@@-$_tlgWriteTemplate@$$A6AJPEBU_tl.c)
+ *     ?StartWatching@ThreadFailureCallbackHolder@details@wil@@QEAAXXZ @ 0x18004E1C8 (-StartWatching@ThreadFailureCallbackHolder@details@wil@@QEAAXXZ.c)
+ *     _tlgKeywordOn @ 0x18004F92C (_tlgKeywordOn.c)
+ *     ?get@?$static_lazy@VInputDialTelemetry@InputDial@@@details@wil@@QEAAPEAVInputDialTelemetry@InputDial@@P6AXXZ@Z @ 0x180051024 (-get@-$static_lazy@VInputDialTelemetry@InputDial@@@details@wil@@QEAAPEAVInputDialTelemetry@Input.c)
+ *     ?zInternalRelatedId@?$ActivityBase@VMTCUILogging@@$00$0EAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEBAPEBU_GUID@@XZ @ 0x1800BFD5C (-zInternalRelatedId@-$ActivityBase@VMTCUILogging@@$00$0EAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Par.c)
+ *     ?zInternalStart@?$ActivityBase@VInputDialTelemetry@InputDial@@$00$0EAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAAXXZ @ 0x18026AD28 (-zInternalStart@-$ActivityBase@VInputDialTelemetry@InputDial@@$00$0EAAAAAAAAAAA@$04$0A@U_TlgRefl.c)
+ */
+
+void __fastcall InputDial::InputDialTelemetry::MenuActivationToShownActivity::StartActivity(
+        InputDial::InputDialTelemetry::MenuActivationToShownActivity *this,
+        int a2)
+{
+  __int64 v4; // rcx
+  _QWORD *v5; // rax
+  _DWORD *v6; // rdi
+  DWORD CurrentThreadId; // eax
+  const GUID *v8; // rax
+  int v9; // [rsp+60h] [rbp+8h] BYREF
+  DWORD v10; // [rsp+70h] [rbp+18h] BYREF
+  __int64 v11; // [rsp+78h] [rbp+20h] BYREF
+
+  wil::ActivityBase<InputDial::InputDialTelemetry,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::zInternalStart();
+  v5 = wil::details::static_lazy<InputDial::InputDialTelemetry>::get(
+         v4,
+         _lambda_3a0ae175e15b5b42d79e5d39f6a32223_::_lambda_invoker_cdecl_);
+  v6 = (_DWORD *)v5[1];
+  if ( *v6 > 5u && tlgKeywordOn(v5[1], 0x400000000000LL) )
+  {
+    CurrentThreadId = GetCurrentThreadId();
+    v11 = 0LL;
+    v10 = CurrentThreadId;
+    v9 = a2;
+    v8 = (const GUID *)wil::ActivityBase<MTCUILogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::zInternalRelatedId((__int64)this);
+    _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
+      (__int64)v6,
+      byte_1804CC013,
+      (const GUID *)(*((_QWORD *)this + 6) + 8LL),
+      v8,
+      (__int64)&v11,
+      (__int64)&v10,
+      (__int64)&v9);
+  }
+  if ( !*((_DWORD *)this + 8) )
+    wil::details::ThreadFailureCallbackHolder::StartWatching((InputDial::InputDialTelemetry::MenuActivationToShownActivity *)((char *)this + 8));
+}

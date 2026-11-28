@@ -1,0 +1,33 @@
+/*
+ * XREFs of PciVirtualization_Constructor @ 0x1C007BFD0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall PciVirtualization_Constructor(__int64 a1, __int64 a2, __int64 a3, unsigned __int16 a4, _QWORD *a5)
+{
+  __int64 result; // rax
+  __int64 v6; // rax
+
+  if ( a4 < 0x50u )
+    return 3221225473LL;
+  v6 = *(_QWORD *)(a1 + 200);
+  if ( !v6 || !*(_WORD *)(v6 + 408) )
+    return 3221225485LL;
+  if ( *(int *)(a1 + 1876) < 2 && (PciSystemWideHackFlags & 0x2000000) == 0 )
+    return 3221225659LL;
+  *a5 = 65616LL;
+  a5[2] = PciBusInterface_Reference;
+  a5[3] = PciVirtualization_Dereference;
+  a5[5] = PciVirtualization_GetFunctionData;
+  a5[4] = PciVirtualization_SetFunctionData;
+  a5[6] = PciVirtualization_GetLocation;
+  a5[7] = PciVirtualization_GetResources;
+  a5[8] = PciVirtualization_EnableVirtualization;
+  a5[9] = PciVirtualization_GetVirtualFunctionProbedBars;
+  result = 0LL;
+  a5[1] = a1;
+  return result;
+}

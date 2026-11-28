@@ -1,0 +1,42 @@
+/*
+ * XREFs of NdkpiCreatePd @ 0x1C00D2EC0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ndkpiCreateCompletionCore @ 0x1C00C451C (ndkpiCreateCompletionCore.c)
+ *     __security_check_cookie @ 0x1C00D6130 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1C00D7140 (_guard_dispatch_icall_nop.c)
+ *     McTemplateK0pp @ 0x1C01B77A8 (McTemplateK0pp.c)
+ */
+
+__int64 __fastcall NdkpiCreatePd(__int64 a1, __int64 a2, __int64 a3, __int64 *a4)
+{
+  __int64 v8; // rax
+  __int64 v9; // rbx
+  int v10; // eax
+  unsigned int v11; // edi
+  _QWORD v13[2]; // [rsp+30h] [rbp-48h] BYREF
+
+  v8 = FsbAllocate(qword_1C0203698);
+  v9 = v8;
+  if ( !v8 )
+    return 3221225626LL;
+  *(_DWORD *)v8 = 6;
+  *(_QWORD *)(v8 + 8) = a2;
+  *(_QWORD *)(v8 + 16) = a3;
+  if ( *((_DWORD *)&MICROSOFT_TCPIP_PROVIDER_Context + 9) == 1 && byte_1C020ACB6 < 0 )
+  {
+    v13[1] = 0LL;
+    v13[0] = a3;
+    McTemplateK0pp(&MICROSOFT_TCPIP_PROVIDER_Context, &NDKPI_CREATE_PD, v13, a1, a3);
+  }
+  v10 = (*(__int64 (__fastcall **)(__int64, __int64 (__fastcall *)(__int64, __int64, __int64), __int64, __int64 *))(*(_QWORD *)(a1 + 16) + 24LL))(
+          a1,
+          NdkpiCreateCompletion,
+          v9,
+          a4);
+  v11 = v10;
+  if ( v10 != 259 )
+    ndkpiCreateCompletionCore(v9, v10, *a4, 1);
+  return v11;
+}

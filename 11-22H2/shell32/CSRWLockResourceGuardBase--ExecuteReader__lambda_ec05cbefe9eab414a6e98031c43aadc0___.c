@@ -1,0 +1,31 @@
+/*
+ * XREFs of CSRWLockResourceGuardBase::ExecuteReader__lambda_ec05cbefe9eab414a6e98031c43aadc0___ @ 0x180292F44
+ * Callers:
+ *     ?GetCanonicalName@CFolderTypeDescription@@UEAAJPEAPEAG@Z @ 0x180293AA0 (-GetCanonicalName@CFolderTypeDescription@@UEAAJPEAPEAG@Z.c)
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop @ 0x180168C10 (_guard_xfg_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CSRWLockResourceGuardBase::ExecuteReader__lambda_ec05cbefe9eab414a6e98031c43aadc0___(
+        PSRWLOCK *a1,
+        LPWSTR ***a2)
+{
+  HRESULT v4; // edi
+
+  if ( !((unsigned __int8 (__fastcall *)(PSRWLOCK *))(*a1)->Ptr)(a1)
+    || ((AcquireSRWLockShared(a1[1]), ((unsigned __int8 (__fastcall *)(PSRWLOCK *))(*a1)->Ptr)(a1))
+      ? (v4 = SHStrDupW((LPCWSTR)*a2 + 48, *a2[1]))
+      : (v4 = -2147024875),
+        ReleaseSRWLockShared(a1[1]),
+        v4 == -2147024875) )
+  {
+    AcquireSRWLockExclusive(a1[1]);
+    if ( ((unsigned __int8 (__fastcall *)(PSRWLOCK *))(*a1)->Ptr)(a1)
+      || (v4 = ((__int64 (__fastcall *)(PSRWLOCK *))(*a1)[1].Ptr)(a1), v4 >= 0) )
+    {
+      v4 = SHStrDupW((LPCWSTR)*a2 + 48, *a2[1]);
+    }
+    ReleaseSRWLockExclusive(a1[1]);
+  }
+  return (unsigned int)v4;
+}

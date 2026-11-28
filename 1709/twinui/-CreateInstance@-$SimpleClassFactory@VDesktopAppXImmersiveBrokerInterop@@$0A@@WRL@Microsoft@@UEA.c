@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?CreateInstance@?$SimpleClassFactory@VDesktopAppXImmersiveBrokerInterop@@$0A@@WRL@Microsoft@@UEAAJPEAUIUnknown@@AEBU_GUID@@PEAPEAX@Z @ 0x1801DDC60
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIUnknown@@@WRL@Microsoft@@IEAAKXZ @ 0x180072790 (-InternalRelease@-$ComPtr@UIUnknown@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     _guard_dispatch_icall_nop @ 0x1800FCA90 (_guard_dispatch_icall_nop.c)
+ *     ??$MakeAndInitialize@VDesktopAppXImmersiveBrokerInterop@@UIUnknown@@$$V@Details@WRL@Microsoft@@YAJPEAPEAUIUnknown@@@Z @ 0x1801DD18C (--$MakeAndInitialize@VDesktopAppXImmersiveBrokerInterop@@UIUnknown@@$$V@Details@WRL@Microsoft@@Y.c)
+ */
+
+__int64 __fastcall Microsoft::WRL::SimpleClassFactory<DesktopAppXImmersiveBrokerInterop,0>::CreateInstance(
+        Microsoft::WRL::SimpleClassFactory<DesktopAppXImmersiveBrokerInterop,0> *this,
+        IUnknown *pUnkOuter,
+        const _GUID *riid,
+        void **ppvObject)
+{
+  int v6; // ebx
+  Microsoft::WRL::ComPtr<IUnknown> unk; // [rsp+38h] [rbp+10h] BYREF
+
+  *ppvObject = 0LL;
+  if ( pUnkOuter )
+  {
+    v6 = -2147221232;
+    RoOriginateError(2147746064LL, 0LL);
+  }
+  else
+  {
+    unk.ptr_ = 0LL;
+    v6 = Microsoft::WRL::Details::MakeAndInitialize<DesktopAppXImmersiveBrokerInterop,IUnknown,>((Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IAppLayoutItemEnum> **)&unk);
+    if ( v6 >= 0 )
+      v6 = unk.ptr_->QueryInterface(unk.ptr_, riid, ppvObject);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&unk);
+  }
+  return (unsigned int)v6;
+}

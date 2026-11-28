@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?_UseClassicViewState@@YAHXZ @ 0x1801D5250
+ * Callers:
+ *     ?_InitFromPreviousView@CDefView@@AEAAXPEAUIShellView@@@Z @ 0x18003B938 (-_InitFromPreviousView@CDefView@@AEAAXPEAUIShellView@@@Z.c)
+ * Callees:
+ *     __security_check_cookie @ 0x180108740 (__security_check_cookie.c)
+ */
+
+__int64 _UseClassicViewState(void)
+{
+  LSTATUS v0; // eax
+  unsigned int v1; // ecx
+  DWORD v3; // [rsp+30h] [rbp-18h] BYREF
+  int v4; // [rsp+34h] [rbp-14h] BYREF
+
+  v3 = 4;
+  v0 = SHGetValueW(
+         HKEY_CURRENT_USER,
+         L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+         L"ClassicViewState",
+         0LL,
+         &v4,
+         &v3);
+  v1 = 0;
+  if ( !v0 )
+    return v4 != 0;
+  return v1;
+}

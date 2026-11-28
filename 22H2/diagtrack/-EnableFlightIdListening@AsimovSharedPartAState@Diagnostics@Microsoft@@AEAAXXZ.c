@@ -1,0 +1,93 @@
+/*
+ * XREFs of ?EnableFlightIdListening@AsimovSharedPartAState@Diagnostics@Microsoft@@AEAAXXZ @ 0x180164BB4
+ * Callers:
+ *     ??0AsimovSharedPartAState@Diagnostics@Microsoft@@QEAA@XZ @ 0x1801631C0 (--0AsimovSharedPartAState@Diagnostics@Microsoft@@QEAA@XZ.c)
+ * Callees:
+ *     ??1?$com_ptr_t@UIFlightData@@Uerr_exception_policy@wil@@@wil@@QEAA@XZ @ 0x180040A14 (--1-$com_ptr_t@UIFlightData@@Uerr_exception_policy@wil@@@wil@@QEAA@XZ.c)
+ *     ?IsTestHookEnabled@General@Utils@Diagnostics@Microsoft@@SA_NV?$basic_string_view@_WU?$char_traits@_W@std@@@std@@@Z @ 0x180058AC4 (-IsTestHookEnabled@General@Utils@Diagnostics@Microsoft@@SA_NV-$basic_string_view@_WU-$char_trait.c)
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180083A2C (-_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ??1?$unique_ptr@VFlightChangeCallbackHandler@AsimovSharedPartAState@Diagnostics@Microsoft@@U?$default_delete@VFlightChangeCallbackHandler@AsimovSharedPartAState@Diagnostics@Microsoft@@@std@@@std@@QEAA@XZ @ 0x18011F0F8 (--1-$unique_ptr@VFlightChangeCallbackHandler@AsimovSharedPartAState@Diagnostics@Microsoft@@U-$de.c)
+ *     ?terminate@details@gsl@@YAXXZ @ 0x180146FC4 (-terminate@details@gsl@@YAXXZ.c)
+ *     ??2@YAPEAX_K@Z @ 0x180149404 (--2@YAPEAX_K@Z.c)
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z @ 0x180149940 (--3@YAXPEAXAEBUnothrow_t@std@@@Z.c)
+ *     ?UpdateFlightIdList@AsimovSharedPartAState@Diagnostics@Microsoft@@AEAAXAEAUIFlightsInfo@@@Z @ 0x180166750 (-UpdateFlightIdList@AsimovSharedPartAState@Diagnostics@Microsoft@@AEAAXAEAUIFlightsInfo@@@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x1802B24C0 (_guard_dispatch_icall_nop.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall Microsoft::Diagnostics::AsimovSharedPartAState::EnableFlightIdListening(
+        LPVOID *this,
+        __int64 a2,
+        __int64 a3)
+{
+  __int64 **v4; // rdi
+  HRESULT Instance; // eax
+  wil::details::in1diag3 *v6; // rcx
+  __int64 v7; // rdx
+  __int64 *v8; // rcx
+  __int64 v9; // rax
+  struct IFlightsInfo *v10; // rax
+  struct IFlightsInfo **v11; // rsi
+  struct IFlightsInfo *v12; // rcx
+  __int128 v13; // [rsp+30h] [rbp-18h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+  struct IFlightsInfo *v15; // [rsp+50h] [rbp+8h] BYREF
+
+  v4 = (__int64 **)(this + 98);
+  if ( this[98] )
+  {
+    gsl::details::terminate((gsl::details *)this, a2, a3);
+    JUMPOUT(0x180164D14LL);
+  }
+  *v4 = 0LL;
+  Instance = CoCreateInstance(&CLSID_FlightClientAPI, 0LL, 1u, &GUID_79588f37_5be1_4a35_b23d_29832257cada, this + 98);
+  v6 = retaddr;
+  if ( Instance < 0 )
+  {
+    v7 = 185LL;
+LABEL_4:
+    wil::details::in1diag3::_Log_Hr(
+      v6,
+      v7,
+      (__int64)"onecore\\base\\telemetry\\utc\\service\\asimov\\asimovsharedpartastate.cpp",
+      (const char *)(unsigned int)Instance);
+    return;
+  }
+  v13 = *(_OWORD *)&off_1802E4E60;
+  if ( !Microsoft::Diagnostics::Utils::General::IsTestHookEnabled(&v13) )
+  {
+    v15 = 0LL;
+    v8 = *v4;
+    v9 = **v4;
+    v15 = 0LL;
+    if ( (*(int (__fastcall **)(__int64 *, struct IFlightsInfo **))(v9 + 32))(v8, &v15) >= 0 )
+      Microsoft::Diagnostics::AsimovSharedPartAState::UpdateFlightIdList(
+        (Microsoft::Diagnostics::AsimovSharedPartAState *)this,
+        v15);
+    wil::com_ptr_t<IFlightData,wil::err_exception_policy>::~com_ptr_t<IFlightData,wil::err_exception_policy>((__int64 *)&v15);
+  }
+  v10 = (struct IFlightsInfo *)operator new(0x10uLL);
+  *(_QWORD *)v10 = &Microsoft::Diagnostics::AsimovSharedPartAState::FlightChangeCallbackHandler::`vftable';
+  *((_QWORD *)v10 + 1) = this;
+  v15 = v10;
+  v11 = (struct IFlightsInfo **)(this + 99);
+  if ( this + 99 != (LPVOID *)&v15 )
+  {
+    v15 = 0LL;
+    v12 = *v11;
+    *v11 = v10;
+    if ( v12 )
+      operator delete(v12, (const struct std::nothrow_t *)0x10);
+  }
+  std::unique_ptr<Microsoft::Diagnostics::AsimovSharedPartAState::FlightChangeCallbackHandler>::~unique_ptr<Microsoft::Diagnostics::AsimovSharedPartAState::FlightChangeCallbackHandler>((void **)&v15);
+  Instance = (*(__int64 (__fastcall **)(__int64 *, struct IFlightsInfo *, char *))(**v4 + 40))(
+               *v4,
+               *v11,
+               (char *)this + 776);
+  if ( Instance < 0 )
+  {
+    v6 = retaddr;
+    v7 = 204LL;
+    goto LABEL_4;
+  }
+}

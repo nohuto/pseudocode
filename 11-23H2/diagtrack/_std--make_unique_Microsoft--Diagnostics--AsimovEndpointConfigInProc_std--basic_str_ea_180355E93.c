@@ -1,0 +1,14 @@
+/*
+ * XREFs of _std::make_unique_Microsoft::Diagnostics::AsimovEndpointConfigInProc_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____const_&_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____const_&_0__::_1_::dtor$3 @ 0x180355E93
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall std::make_unique_Microsoft::Diagnostics::AsimovEndpointConfigInProc_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____const___std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____const___0__::_1_::dtor_3(
+        __int64 a1,
+        __int64 a2)
+{
+  std::recursive_mutex::~recursive_mutex((_Mtx_t)(*(_QWORD *)(a2 + 128) + 8LL));
+}

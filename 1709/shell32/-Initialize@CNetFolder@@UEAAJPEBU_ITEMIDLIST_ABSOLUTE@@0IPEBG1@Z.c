@@ -1,0 +1,46 @@
+/*
+ * XREFs of ?Initialize@CNetFolder@@UEAAJPEBU_ITEMIDLIST_ABSOLUTE@@0IPEBG1@Z @ 0x1803414C0
+ * Callers:
+ *     ?InitializeEx@CNetFolder@@UEAAJPEAUIBindCtx@@PEBU_ITEMIDLIST_ABSOLUTE@@PEBU_PERSIST_FOLDER_TARGET_INFO@@@Z @ 0x1803415B0 (-InitializeEx@CNetFolder@@UEAAJPEAUIBindCtx@@PEBU_ITEMIDLIST_ABSOLUTE@@PEBU_PERSIST_FOLDER_TARGE.c)
+ * Callees:
+ *     Pidl_Set @ 0x180081D88 (Pidl_Set.c)
+ *     ?_InitInnerFolder@CNetFolder@@AEAAJXZ @ 0x180343964 (-_InitInnerFolder@CNetFolder@@AEAAJXZ.c)
+ */
+
+__int64 __fastcall CNetFolder::Initialize(
+        CNetFolder *this,
+        const ITEMIDLIST *a2,
+        const ITEMIDLIST *a3,
+        int a4,
+        LPCWSTR psz,
+        LPCWSTR a6)
+{
+  HRESULT v9; // ebx
+
+  *((_DWORD *)this + 30) = a4;
+  if ( !Pidl_Set((volatile __int64 *)this + 10, a2) )
+    return (unsigned int)-2147024882;
+  *((_DWORD *)this + 24) = a3 != 0LL;
+  if ( !a3 )
+    a3 = a2;
+  if ( Pidl_Set((volatile __int64 *)this + 11, a3) )
+  {
+    v9 = 0;
+    CoTaskMemFree(*((LPVOID *)this + 14));
+    *((_QWORD *)this + 14) = 0LL;
+    CoTaskMemFree(*((LPVOID *)this + 13));
+    *((_QWORD *)this + 13) = 0LL;
+    if ( !psz || (v9 = SHStrDupW(psz, (LPWSTR *)this + 14), v9 >= 0) )
+    {
+      if ( a6 )
+        v9 = SHStrDupW(a6, (LPWSTR *)this + 13);
+      if ( v9 >= 0 )
+        return (unsigned int)CNetFolder::_InitInnerFolder((CNetFolder *)((char *)this - 64));
+    }
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return (unsigned int)v9;
+}

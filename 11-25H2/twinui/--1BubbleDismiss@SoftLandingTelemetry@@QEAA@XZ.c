@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??1BubbleDismiss@SoftLandingTelemetry@@QEAA@XZ @ 0x18032D054
+ * Callers:
+ *     ?Dismiss@CWindowsTipPresenter@WindowsTip@UI@Internal@Windows@@AEAAJW4ToastDismissalReason@Notifications@35@@Z @ 0x18032EE40 (-Dismiss@CWindowsTipPresenter@WindowsTip@UI@Internal@Windows@@AEAAJW4ToastDismissalReason@Notifi.c)
+ *     ?_Dismiss@CSoftLandingPresenter@SoftLanding@UI@Internal@Windows@@AEAAJW4ToastDismissalReason@Notifications@35@@Z @ 0x18033B62C (-_Dismiss@CSoftLandingPresenter@SoftLanding@UI@Internal@Windows@@AEAAJW4ToastDismissalReason@Not.c)
+ *     _Windows::Internal::UI::WindowsTip::CWindowsTipPresenter::Dismiss_::_1_::dtor$0 @ 0x1803C218D (_Windows--Internal--UI--WindowsTip--CWindowsTipPresenter--Dismiss_--_1_--dtor$0.c)
+ *     _Windows::Internal::UI::SoftLanding::CSoftLandingPresenter::_Dismiss_::_1_::dtor$0 @ 0x1803C26CB (_Windows--Internal--UI--SoftLanding--CSoftLandingPresenter--_Dismiss_--_1_--dtor$0.c)
+ * Callees:
+ *     ?Destroy@?$ActivityBase@VSoftLandingLogging@@$00$0EAAAAAAAAAAA@$04$0CAAAAAA@U_TlgReflectorTag_Param0IsProviderType@@@wil@@IEAAXXZ @ 0x1800F7D50 (-Destroy@-$ActivityBase@VSoftLandingLogging@@$00$0EAAAAAAAAAAA@$04$0CAAAAAA@U_TlgReflectorTag_Pa.c)
+ */
+
+void __fastcall SoftLandingTelemetry::BubbleDismiss::~BubbleDismiss(SoftLandingTelemetry::BubbleDismiss *this)
+{
+  *(_QWORD *)this = &SoftLandingTelemetry::BubbleDismiss::`vftable';
+  wil::ActivityBase<SoftLandingLogging,1,70368744177664,5,33554432,_TlgReflectorTag_Param0IsProviderType>::Destroy(this);
+  wil::ActivityBase<SoftLandingLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::~ActivityBase<SoftLandingLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>((__int64)this);
+}

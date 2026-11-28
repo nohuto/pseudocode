@@ -1,0 +1,48 @@
+/*
+ * XREFs of ?EnumObjectsEx@LibraryQueryFolder@@UEAAJPEAUHWND__@@PEAUIBindCtx@@KPEAUIItemFilter@@PEAPEAUIEnumIDList@@@Z @ 0x180280BD0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$CComPtr@UIUICommandWithBackgroundColor@@@ATL@@QEAA@XZ @ 0x1800088D0 (--1-$CComPtr@UIUICommandWithBackgroundColor@@@ATL@@QEAA@XZ.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800D2020 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     __security_check_cookie @ 0x1800EF190 (__security_check_cookie.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x180169100 (_guard_xfg_dispatch_icall_nop.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall LibraryQueryFolder::EnumObjectsEx(
+        LibraryQueryFolder *this,
+        HWND a2,
+        struct IBindCtx *a3,
+        unsigned int a4,
+        struct IItemFilter *a5,
+        struct IEnumIDList **a6)
+{
+  int v9; // eax
+  unsigned int v10; // ebx
+  __int64 v12; // [rsp+40h] [rbp-48h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+0h]
+
+  v12 = 0LL;
+  v9 = (***((__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))this + 6))(
+         *((_QWORD *)this + 6),
+         &GUID_711b2cfd_93d1_422b_bdf4_69be923f2449,
+         &v12);
+  v10 = v9;
+  if ( v9 >= 0 )
+    v10 = (*(__int64 (__fastcall **)(__int64, HWND, struct IBindCtx *, _QWORD, struct IItemFilter *, struct IEnumIDList **))(*(_QWORD *)v12 + 216LL))(
+            v12,
+            a2,
+            a3,
+            a4,
+            a5,
+            a6);
+  else
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)0x18A,
+      (int)"shell\\shell32\\libraryqueryfolder.h",
+      (const char *)(unsigned int)v9);
+  ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>(&v12);
+  return v10;
+}

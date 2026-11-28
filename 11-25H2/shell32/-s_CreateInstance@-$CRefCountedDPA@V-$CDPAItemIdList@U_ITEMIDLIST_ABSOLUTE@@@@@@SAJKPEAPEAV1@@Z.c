@@ -1,0 +1,50 @@
+/*
+ * XREFs of ?s_CreateInstance@?$CRefCountedDPA@V?$CDPAItemIdList@U_ITEMIDLIST_ABSOLUTE@@@@@@SAJKPEAPEAV1@@Z @ 0x18022430C
+ * Callers:
+ *     ?s_LoadFromProfile@CFileSource@@SAJPEAUICachedPrivateProfile@@PEAPEAV1@H@Z @ 0x1800B3B78 (-s_LoadFromProfile@CFileSource@@SAJPEAUICachedPrivateProfile@@PEAPEAV1@H@Z.c)
+ *     ?s_CreateFromShellItems@CFileSource@@SAJPEFBU_ITEMIDLIST_ABSOLUTE@@PEAUIShellItemArray@@PEAPEAV1@@Z @ 0x180101004 (-s_CreateFromShellItems@CFileSource@@SAJPEFBU_ITEMIDLIST_ABSOLUTE@@PEAUIShellItemArray@@PEAPEAV1.c)
+ *     ?Shuffle@CWallpaperCollection@@QEAAXPEBG@Z @ 0x180117968 (-Shuffle@CWallpaperCollection@@QEAAXPEBG@Z.c)
+ *     ?GetCandidates@CFileSource@@QEAAJPEBGW4GCF_FLAGS@@PEAHPEAPEAVCWallpaperCollection@@@Z @ 0x180117D64 (-GetCandidates@CFileSource@@QEAAJPEBGW4GCF_FLAGS@@PEAHPEAPEAVCWallpaperCollection@@@Z.c)
+ *     ?_GetAllCandidates@CFileSource@@AEAAJPEAPEAV?$CRefCountedDPA@V?$CDPAItemIdList@U_ITEMIDLIST_ABSOLUTE@@@@@@@Z @ 0x18011811C (-_GetAllCandidates@CFileSource@@AEAAJPEAPEAV-$CRefCountedDPA@V-$CDPAItemIdList@U_ITEMIDLIST_ABSO.c)
+ * Callees:
+ *     ?Release@?$CRefCountedDPA@V?$CDPAItemIdList@U_ITEMIDLIST_ABSOLUTE@@@@@@QEAAKXZ @ 0x1801180DC (-Release@-$CRefCountedDPA@V-$CDPAItemIdList@U_ITEMIDLIST_ABSOLUTE@@@@@@QEAAKXZ.c)
+ *     DPA_CreateEx @ 0x180128B18 (DPA_CreateEx.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x1802334FC (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ */
+
+__int64 __fastcall CRefCountedDPA<CDPAItemIdList<_ITEMIDLIST_ABSOLUTE>>::s_CreateInstance(
+        int cpGrow,
+        volatile signed __int32 **a2)
+{
+  unsigned int v2; // edi
+  volatile signed __int32 *v5; // rax
+  volatile signed __int32 *v6; // rbx
+  HDPA v7; // rax
+
+  v2 = 0;
+  *a2 = 0LL;
+  v5 = (volatile signed __int32 *)operator new(0x10uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v6 = v5;
+  if ( v5 )
+  {
+    *(_QWORD *)v5 = 0LL;
+    *((_DWORD *)v5 + 2) = 1;
+    v7 = DPA_CreateEx(cpGrow, 0LL);
+    *(_QWORD *)v6 = v7;
+    if ( v7 )
+    {
+      *a2 = v6;
+      _InterlockedIncrement(v6 + 2);
+    }
+    else
+    {
+      v2 = -2147024882;
+    }
+    CRefCountedDPA<CDPAItemIdList<_ITEMIDLIST_ABSOLUTE>>::Release(v6);
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return v2;
+}

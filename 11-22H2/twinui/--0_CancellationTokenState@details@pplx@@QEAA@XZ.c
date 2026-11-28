@@ -1,0 +1,29 @@
+/*
+ * XREFs of ??0_CancellationTokenState@details@pplx@@QEAA@XZ @ 0x180067BF8
+ * Callers:
+ *     ??0cancellation_token_source@pplx@@QEAA@XZ @ 0x180067BBC (--0cancellation_token_source@pplx@@QEAA@XZ.c)
+ * Callees:
+ *     ??0event_impl@details@pplx@@QEAA@XZ @ 0x180067C80 (--0event_impl@details@pplx@@QEAA@XZ.c)
+ *     ?_Buynode0@?$_List_alloc@$0A@U?$_List_base_types@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@V?$allocator@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@@std@@@std@@@std@@QEAAPEAU?$_List_node@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@PEAX@2@PEAU32@0@Z @ 0x18007777C (-_Buynode0@-$_List_alloc@$0A@U-$_List_base_types@V-$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@V.c)
+ */
+
+// Hidden C++ exception states: #wind=3
+pplx::details::_CancellationTokenState *__fastcall pplx::details::_CancellationTokenState::_CancellationTokenState(
+        pplx::details::_CancellationTokenState *this)
+{
+  __int64 v2; // rcx
+
+  *(_QWORD *)this = &pplx::details::_RefCounterBase::`vftable';
+  _InterlockedExchange((volatile __int32 *)this + 2, 1);
+  *(_QWORD *)this = &pplx::details::_CancellationTokenState::`vftable';
+  _InterlockedExchange((volatile __int32 *)this + 4, 0);
+  pplx::details::event_impl::event_impl((pplx::details::_CancellationTokenState *)((char *)this + 24));
+  InitializeCriticalSectionEx((LPCRITICAL_SECTION)((char *)this + 32), 0, 0);
+  *((_QWORD *)this + 12) = 0LL;
+  *((_QWORD *)this + 13) = 0LL;
+  *((_QWORD *)this + 12) = std::_List_alloc<0,std::_List_base_types<Microsoft::WRL::ComPtr<IImmersiveMonitor>>>::_Buynode0(
+                             v2,
+                             0LL,
+                             0LL);
+  return this;
+}

@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?ShowInternal@CPenWorkspaceExperienceManager@@AEAAJPEBG@Z @ 0x1801AB13C
+ * Callers:
+ *     ?LaunchHome@CPenWorkspaceExperienceManager@@AEAAJXZ @ 0x1801A7A30 (-LaunchHome@CPenWorkspaceExperienceManager@@AEAAJXZ.c)
+ *     ?LaunchOrTogglePenWorkspaceFromPoint@CPenWorkspaceExperienceManager@@UEAAJW4PenWorkspaceVerb@Experience@Shell@Internal@Windows@@UPoint@Foundation@6@@Z @ 0x1801A7C70 (-LaunchOrTogglePenWorkspaceFromPoint@CPenWorkspaceExperienceManager@@UEAAJW4PenWorkspaceVerb@Exp.c)
+ * Callees:
+ *     _TlgCreateWsz @ 0x180020558 (_TlgCreateWsz.c)
+ *     _TlgWrite @ 0x180020ECC (_TlgWrite.c)
+ *     __security_check_cookie @ 0x180057920 (__security_check_cookie.c)
+ *     ?get@?$static_lazy@VSingleViewExperienceLogging@@@details@wil@@QEAAPEAVSingleViewExperienceLogging@@P6AXXZ@Z @ 0x1801971B8 (-get@-$static_lazy@VSingleViewExperienceLogging@@@details@wil@@QEAAPEAVSingleViewExperienceLoggi.c)
+ *     ?ReactivateApp@CPenWorkspaceExperienceManager@@AEAAJPEBG@Z @ 0x1801A9D3C (-ReactivateApp@CPenWorkspaceExperienceManager@@AEAAJPEBG@Z.c)
+ *     ?Show@CPenWorkspaceExperienceManager@@AEAAJPEBG@Z @ 0x1801AAE78 (-Show@CPenWorkspaceExperienceManager@@AEAAJPEBG@Z.c)
+ */
+
+__int64 __fastcall CPenWorkspaceExperienceManager::ShowInternal(CPenWorkspaceExperienceManager *this, WCHAR *a2)
+{
+  TraceLoggingHProvider v4; // r10
+  _BYTE pData[32]; // [rsp+30h] [rbp-48h] BYREF
+  _BYTE v7[16]; // [rsp+50h] [rbp-28h] BYREF
+
+  if ( *(_DWORD *)wil::details::static_lazy<SingleViewExperienceLogging>::get(
+                    (__int64)this,
+                    (void (__cdecl *)())lambda_06f5e94c872aa149ebfb08f8c984f403_::_lambda_invoker_cdecl_)[1] > 5u )
+  {
+    TlgCreateWsz((PEVENT_DATA_DESCRIPTOR)v7, a2);
+    TlgWrite(v4, &unk_18048988F, 0LL, 0LL, 3u, (EVENT_DATA_DESCRIPTOR *)pData);
+  }
+  if ( *((_DWORD *)this + 141) == 1 && (int)((double)(clock() - *((_DWORD *)this + 143)) / 1000.0 * 1000.0) < 2000 )
+    return 0LL;
+  if ( *((_DWORD *)this + 40) == 2 )
+    return CPenWorkspaceExperienceManager::ReactivateApp(this, a2);
+  return CPenWorkspaceExperienceManager::Show(this, (char *)a2);
+}

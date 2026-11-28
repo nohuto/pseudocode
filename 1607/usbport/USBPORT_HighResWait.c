@@ -1,0 +1,31 @@
+/*
+ * XREFs of USBPORT_HighResWait @ 0x1C000A294
+ * Callers:
+ *     USBPORT_Wait @ 0x1C000A264 (USBPORT_Wait.c)
+ * Callees:
+ *     USBPORT_AllocateHighResTimer @ 0x1C000A338 (USBPORT_AllocateHighResTimer.c)
+ *     _guard_dispatch_icall_nop @ 0x1C0022670 (_guard_dispatch_icall_nop.c)
+ */
+
+char __fastcall USBPORT_HighResWait(int a1)
+{
+  __int64 v1; // rdi
+  __int64 v2; // rbx
+  __int64 v3; // r8
+  __int64 v4; // rdx
+  struct _KEVENT Event; // [rsp+30h] [rbp-28h] BYREF
+
+  v1 = a1;
+  if ( !HighResolutionTimerEnabled )
+    return 0;
+  KeInitializeEvent(&Event, NotificationEvent, 0);
+  v2 = USBPORT_AllocateHighResTimer(USBPORT_HighResTimerCompletion, &Event);
+  if ( !v2 )
+    return 0;
+  ((void (__fastcall *)(__int64, __int64, _QWORD, _QWORD))g_ExSetTimer)(v2, -10000 * v1, 0LL, 0LL);
+  KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
+  LOBYTE(v3) = 1;
+  LOBYTE(v4) = 1;
+  ((void (__fastcall *)(__int64, __int64, __int64, _QWORD))g_ExDeleteTimer)(v2, v4, v3, 0LL);
+  return 1;
+}

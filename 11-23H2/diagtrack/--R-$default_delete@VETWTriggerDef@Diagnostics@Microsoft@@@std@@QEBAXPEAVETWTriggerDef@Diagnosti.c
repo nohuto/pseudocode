@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??R?$default_delete@VETWTriggerDef@Diagnostics@Microsoft@@@std@@QEBAXPEAVETWTriggerDef@Diagnostics@Microsoft@@@Z @ 0x180166BF4
+ * Callers:
+ *     ??1?$unique_ptr@VETWTriggerDef@Diagnostics@Microsoft@@U?$default_delete@VETWTriggerDef@Diagnostics@Microsoft@@@std@@@std@@QEAA@XZ @ 0x1802A7834 (--1-$unique_ptr@VETWTriggerDef@Diagnostics@Microsoft@@U-$default_delete@VETWTriggerDef@Diagnosti.c)
+ *     ?_Destroy@?$_Ref_count_resource@PEAVETWTriggerDef@Diagnostics@Microsoft@@U?$default_delete@VETWTriggerDef@Diagnostics@Microsoft@@@std@@@std@@EEAAXXZ @ 0x1802AA010 (-_Destroy@-$_Ref_count_resource@PEAVETWTriggerDef@Diagnostics@Microsoft@@U-$default_delete@VETWT.c)
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop @ 0x1803457D0 (_guard_xfg_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall std::default_delete<Microsoft::Diagnostics::ETWTriggerDef>::operator()(__int64 a1, __int64 a2)
+{
+  __int64 result; // rax
+
+  if ( a2 )
+    return (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)a2 + 64LL))(a2, 1LL);
+  return result;
+}

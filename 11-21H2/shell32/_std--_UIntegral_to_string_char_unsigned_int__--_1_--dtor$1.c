@@ -1,0 +1,12 @@
+/*
+ * XREFs of _std::_UIntegral_to_string_char_unsigned_int__::_1_::dtor$1 @ 0x18021C7BA
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall std::_UIntegral_to_string_char_unsigned_int__::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  CAppCursorManager::~CAppCursorManager(*(CAppCursorManager **)(a2 + 32));
+}

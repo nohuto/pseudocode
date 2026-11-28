@@ -1,0 +1,12 @@
+/*
+ * XREFs of _SystemSettings::DataModel::CEmailClient::Send_::_1_::dtor$0 @ 0x1800B1E51
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall SystemSettings::DataModel::CEmailClient::Send_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::~NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>((void *)(a2 + 48));
+}

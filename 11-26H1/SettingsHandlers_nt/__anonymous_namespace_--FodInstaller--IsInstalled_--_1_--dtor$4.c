@@ -1,0 +1,12 @@
+/*
+ * XREFs of __anonymous_namespace_::FodInstaller::IsInstalled_::_1_::dtor$4 @ 0x18027C248
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall _anonymous_namespace_::FodInstaller::IsInstalled_::_1_::dtor_4(__int64 a1, __int64 a2)
+{
+  return wil::details::out_param_t<wistd::unique_ptr<unsigned short,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<unsigned short,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>(a2 + 104);
+}

@@ -1,9 +1,9 @@
 /*
- * XREFs of PmWmiCounterIoComplete @ 0x1C00041F0
+ * XREFs of PmWmiCounterIoComplete @ 0x1C0004240
  * Callers:
  *     <none>
  * Callees:
- *     PmPerfCounterIdleUpdate @ 0x1C00042C0 (PmPerfCounterIdleUpdate.c)
+ *     PmPerfCounterIdleUpdate @ 0x1C0004310 (PmPerfCounterIdleUpdate.c)
  */
 
 ULONG64 __fastcall PmWmiCounterIoComplete(__int64 a1, __int64 a2, _QWORD *a3)

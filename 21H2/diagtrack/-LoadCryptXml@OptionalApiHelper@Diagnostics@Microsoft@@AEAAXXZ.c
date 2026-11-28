@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?LoadCryptXml@OptionalApiHelper@Diagnostics@Microsoft@@AEAAXXZ @ 0x18012AD40
+ * Callers:
+ *     ?VerifySignature@XmlFileSignatureVerifier@Diagnostics@Microsoft@@CAJAEBV?$vector@W4byte@gsl@@V?$allocator@W4byte@gsl@@@std@@@std@@U_FILETIME@@@Z @ 0x18012A418 (-VerifySignature@XmlFileSignatureVerifier@Diagnostics@Microsoft@@CAJAEBV-$vector@W4byte@gsl@@V-$.c)
+ * Callees:
+ *     ?reset@?$unique_storage@U?$resource_policy@PEAUHINSTANCE__@@P6AHPEAU1@@Z$1?FreeLibrary@@YAH0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAAXPEAUHINSTANCE__@@@Z @ 0x180186E24 (-reset@-$unique_storage@U-$resource_policy@PEAUHINSTANCE__@@P6AHPEAU1@@Z$1-FreeLibrary@@YAH0@ZU-.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall Microsoft::Diagnostics::OptionalApiHelper::LoadCryptXml(
+        Microsoft::Diagnostics::OptionalApiHelper *this)
+{
+  HMODULE *v2; // rdi
+  HMODULE Library; // rax
+
+  if ( !*((_BYTE *)this + 3) )
+  {
+    v2 = (HMODULE *)((char *)this + 432);
+    Library = LoadLibraryExW(L"cryptxml.dll", 0LL, 0x800u);
+    wil::details::unique_storage<wil::details::resource_policy<HINSTANCE__ *,int (*)(HINSTANCE__ *),&int FreeLibrary(HINSTANCE__ *),wistd::integral_constant<unsigned __int64,0>,HINSTANCE__ *,HINSTANCE__ *,0,std::nullptr_t>>::reset(
+      v2,
+      Library);
+    if ( *v2 )
+    {
+      *((_QWORD *)this + 58) = GetProcAddress(*v2, "CryptXmlClose");
+      *((_QWORD *)this + 59) = GetProcAddress(*v2, "CryptXmlOpenToDecode");
+      *((_QWORD *)this + 60) = GetProcAddress(*v2, "CryptXmlGetDocContext");
+      *((_QWORD *)this + 61) = GetProcAddress(*v2, "CryptXmlVerifySignature");
+      *((_QWORD *)this + 62) = GetProcAddress(*v2, "CryptXmlGetSignature");
+      *((_QWORD *)this + 63) = GetProcAddress(*v2, "CryptXmlGetReference");
+      *((_QWORD *)this + 64) = GetProcAddress(*v2, "CryptXmlGetStatus");
+    }
+    *((_BYTE *)this + 3) = 1;
+  }
+}

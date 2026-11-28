@@ -1,0 +1,22 @@
+/*
+ * XREFs of PcwCreateQuery @ 0x18009A820
+ * Callers:
+ *     <none>
+ * Callees:
+ *     PcwpSendIoctl @ 0x18009A51C (PcwpSendIoctl.c)
+ */
+
+__int64 __fastcall PcwCreateQuery(PVOID OutputBuffer, __int64 a2)
+{
+  NTSTATUS v2; // eax
+  unsigned int v3; // ecx
+  __int64 v5; // [rsp+48h] [rbp+10h] BYREF
+  int v6; // [rsp+50h] [rbp+18h] BYREF
+
+  v5 = a2;
+  v2 = PcwpSendIoctl(0x224003u, &v5, 8u, OutputBuffer, 8u, &v6);
+  v3 = 0;
+  if ( v2 < 0 )
+    return (unsigned int)v2;
+  return v3;
+}

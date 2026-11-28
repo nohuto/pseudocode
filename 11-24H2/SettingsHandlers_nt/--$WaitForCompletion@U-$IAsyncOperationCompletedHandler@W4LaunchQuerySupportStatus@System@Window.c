@@ -1,0 +1,91 @@
+/*
+ * XREFs of ??$WaitForCompletion@U?$IAsyncOperationCompletedHandler@W4LaunchQuerySupportStatus@System@Windows@@@Foundation@Windows@@U?$IAsyncOperation@W4LaunchQuerySupportStatus@System@Windows@@@23@@@YAJPEAU?$IAsyncOperation@W4LaunchQuerySupportStatus@System@Windows@@@Foundation@Windows@@W4tagCOWAIT_FLAGS@@PEAX@Z @ 0x180232DF8
+ * Callers:
+ *     ?IsUriSupported@CFindMyPenHelper@DataModel@SystemSettings@@SAJPEAUIUriRuntimeClass@Foundation@Windows@@PEAUHSTRING__@@PEA_N@Z @ 0x180235690 (-IsUriSupported@CFindMyPenHelper@DataModel@SystemSettings@@SAJPEAUIUriRuntimeClass@Foundation@Wi.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x18004E0F0 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     ??$MakeAndInitialize@VFTMEventDelegate@?1???$WaitForCompletion@U?$IAsyncOperationCompletedHandler@W4LaunchQuerySupportStatus@System@Windows@@@Foundation@Windows@@U?$IAsyncOperation@W4LaunchQuerySupportStatus@System@Windows@@@23@@@YAJPEAU?$IAsyncOperation@W4LaunchQuerySupportStatus@System@Windows@@@Foundation@Windows@@W4tagCOWAIT_FLAGS@@PEAX@Z@V1?1???$WaitForCompletion@U?$IAsyncOperationCompletedHandler@W4LaunchQuerySupportStatus@System@Windows@@@Foundation@Windows@@U?$IAsyncOperation@W4LaunchQuerySupportStatus@System@Windows@@@23@@@YAJ012@Z@$$V@Details@WRL@Microsoft@@YAJPEAPEAVFTMEventDelegate@?1???$WaitForCompletion@U?$IAsyncOperationCompletedHandler@W4LaunchQuerySupportStatus@System@Windows@@@Foundation@Windows@@U?$IAsyncOperation@W4LaunchQuerySupportStatus@System@Windows@@@23@@@YAJPEAU?$IAsyncOperation@W4LaunchQuerySupportStatus@System@Windows@@@Foundation@Windows@@W4tagCOWAIT_FLAGS@@PEAX@Z@@Z @ 0x180232CB8 (--$MakeAndInitialize@VFTMEventDelegate@-1---$WaitForCompletion@U-$IAsyncOperationCo_ea_180232CB8.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x1802DC010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+__int64 __fastcall WaitForCompletion<Windows::Foundation::IAsyncOperationCompletedHandler<enum Windows::System::LaunchQuerySupportStatus>,Windows::Foundation::IAsyncOperation<enum Windows::System::LaunchQuerySupportStatus>>(
+        __int64 (__fastcall ***a1)(_QWORD, GUID *, __int64 *),
+        HRESULT a2,
+        __int64 a3)
+{
+  int SupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJPEAU__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__W4tagCOWAIT_FLAGS__PEAX_Z_V1_1____WaitForCompletion_U__IAsyncOperationCompletedHandler_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJ012_Z___V_Details_WRL_Microsoft__YAJPEAPEAVFTMEventDelegate__1____WaitForCompletion_U__IAsyncOperationCompletedHandler_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJPEAU__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__W4tagCOWAIT_FLAGS__PEAX_Z__Z; // ebx
+  char v5; // bl
+  __int64 v6; // rcx
+  __int64 (__fastcall *v7)(_QWORD, GUID *, __int64 *); // rbx
+  int v8; // eax
+  int (__fastcall *v9)(_QWORD, GUID *, __int64 *); // rbx
+  int (__fastcall ***v11)(_QWORD, _QWORD, _QWORD); // [rsp+30h] [rbp-20h] BYREF
+  HANDLE pHandles[3]; // [rsp+38h] [rbp-18h] BYREF
+  __int64 v13; // [rsp+70h] [rbp+20h] BYREF
+  HRESULT v14; // [rsp+78h] [rbp+28h] BYREF
+  __int64 dwindex; // [rsp+80h] [rbp+30h] BYREF
+  HANDLE *v16; // [rsp+88h] [rbp+38h] BYREF
+
+  dwindex = a3;
+  v14 = a2;
+  v11 = (int (__fastcall ***)(_QWORD, _QWORD, _QWORD))a1;
+  if ( a1 )
+    ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *)))(*a1)[1])(a1);
+  v16 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16);
+  SupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJPEAU__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__W4tagCOWAIT_FLAGS__PEAX_Z_V1_1____WaitForCompletion_U__IAsyncOperationCompletedHandler_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJ012_Z___V_Details_WRL_Microsoft__YAJPEAPEAVFTMEventDelegate__1____WaitForCompletion_U__IAsyncOperationCompletedHandler_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJPEAU__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__W4tagCOWAIT_FLAGS__PEAX_Z__Z = ___MakeAndInitialize_VFTMEventDelegate__1____WaitForCompletion_U__IAsyncOperationCompletedHandler_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJPEAU__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__W4tagCOWAIT_FLAGS__PEAX_Z_V1_1____WaitForCompletion_U__IAsyncOperationCompletedHandler_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJ012_Z___V_Details_WRL_Microsoft__YAJPEAPEAVFTMEventDelegate__1____WaitForCompletion_U__IAsyncOperationCompletedHandler_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJPEAU__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__W4tagCOWAIT_FLAGS__PEAX_Z__Z((char **)&v16);
+  v14 = SupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJPEAU__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__W4tagCOWAIT_FLAGS__PEAX_Z_V1_1____WaitForCompletion_U__IAsyncOperationCompletedHandler_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJ012_Z___V_Details_WRL_Microsoft__YAJPEAPEAVFTMEventDelegate__1____WaitForCompletion_U__IAsyncOperationCompletedHandler_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJPEAU__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__W4tagCOWAIT_FLAGS__PEAX_Z__Z;
+  if ( SupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJPEAU__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__W4tagCOWAIT_FLAGS__PEAX_Z_V1_1____WaitForCompletion_U__IAsyncOperationCompletedHandler_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJ012_Z___V_Details_WRL_Microsoft__YAJPEAPEAVFTMEventDelegate__1____WaitForCompletion_U__IAsyncOperationCompletedHandler_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJPEAU__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__W4tagCOWAIT_FLAGS__PEAX_Z__Z >= 0 )
+  {
+    SupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJPEAU__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__W4tagCOWAIT_FLAGS__PEAX_Z_V1_1____WaitForCompletion_U__IAsyncOperationCompletedHandler_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJ012_Z___V_Details_WRL_Microsoft__YAJPEAPEAVFTMEventDelegate__1____WaitForCompletion_U__IAsyncOperationCompletedHandler_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJPEAU__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__W4tagCOWAIT_FLAGS__PEAX_Z__Z = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *), HANDLE *))(*a1)[6])(a1, v16);
+    v14 = SupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJPEAU__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__W4tagCOWAIT_FLAGS__PEAX_Z_V1_1____WaitForCompletion_U__IAsyncOperationCompletedHandler_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJ012_Z___V_Details_WRL_Microsoft__YAJPEAPEAVFTMEventDelegate__1____WaitForCompletion_U__IAsyncOperationCompletedHandler_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJPEAU__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__W4tagCOWAIT_FLAGS__PEAX_Z__Z;
+    if ( SupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJPEAU__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__W4tagCOWAIT_FLAGS__PEAX_Z_V1_1____WaitForCompletion_U__IAsyncOperationCompletedHandler_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJ012_Z___V_Details_WRL_Microsoft__YAJPEAPEAVFTMEventDelegate__1____WaitForCompletion_U__IAsyncOperationCompletedHandler_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJPEAU__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__W4tagCOWAIT_FLAGS__PEAX_Z__Z >= 0 )
+    {
+      pHandles[0] = v16[7];
+      pHandles[1] = 0LL;
+      v5 = 0;
+      LODWORD(dwindex) = 0;
+      v14 = CoWaitForMultipleHandles(8u, 0xFFFFFFFF, 1u, pHandles, (LPDWORD)&dwindex);
+      if ( v14 >= 0 && (_DWORD)dwindex )
+      {
+        v14 = -2147023673;
+        v5 = 1;
+      }
+      v6 = 0LL;
+      v13 = 0LL;
+      if ( v5 )
+      {
+        v7 = **a1;
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v13);
+        v8 = v7(a1, &GUID_00000036_0000_0000_c000_000000000046, &v13);
+        v6 = v13;
+        if ( v8 >= 0 )
+        {
+          (*(void (__fastcall **)(__int64))(*(_QWORD *)v13 + 72LL))(v13);
+          v6 = v13;
+        }
+      }
+      if ( v14 < 0 || *((_DWORD *)v16 + 12) == 1 )
+        goto LABEL_17;
+      if ( !v6 )
+      {
+        v9 = (int (__fastcall *)(_QWORD, GUID *, __int64 *))**a1;
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v13);
+        if ( v9(a1, &GUID_00000036_0000_0000_c000_000000000046, &v13) < 0 )
+        {
+LABEL_17:
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v13);
+          SupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJPEAU__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__W4tagCOWAIT_FLAGS__PEAX_Z_V1_1____WaitForCompletion_U__IAsyncOperationCompletedHandler_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJ012_Z___V_Details_WRL_Microsoft__YAJPEAPEAVFTMEventDelegate__1____WaitForCompletion_U__IAsyncOperationCompletedHandler_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJPEAU__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__W4tagCOWAIT_FLAGS__PEAX_Z__Z = v14;
+          goto LABEL_18;
+        }
+        v6 = v13;
+      }
+      (*(void (__fastcall **)(__int64, HRESULT *))(*(_QWORD *)v6 + 64LL))(v6, &v14);
+      goto LABEL_17;
+    }
+  }
+LABEL_18:
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v16);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v11);
+  return (unsigned int)SupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJPEAU__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__W4tagCOWAIT_FLAGS__PEAX_Z_V1_1____WaitForCompletion_U__IAsyncOperationCompletedHandler_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJ012_Z___V_Details_WRL_Microsoft__YAJPEAPEAVFTMEventDelegate__1____WaitForCompletion_U__IAsyncOperationCompletedHandler_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__U__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___23___YAJPEAU__IAsyncOperation_W4LaunchQuerySupportStatus_System_Windows___Foundation_Windows__W4tagCOWAIT_FLAGS__PEAX_Z__Z;
+}

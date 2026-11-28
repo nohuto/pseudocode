@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?SetStringSetting@TextInputSettings@WindowsInternal@@YAXPEAUIRegistryAccess@SettingsManager@12@KPEBG1@Z @ 0x18007E9B0
+ * Callers:
+ *     std::_Func_impl_std::_Callable_obj__lambda_37cbc2ebac1b062fe3c8b9e9fd12c814__0__std::allocator_std::_Func_class_void_WindowsInternal::TextInputSettings::SettingsManager::IRegistryAccess_____ptr64_unsigned_short_const_____ptr64_WindowsInternal::TextInputSettings::SettingsManager::SettingValue_const_&___ptr64_std::_Nil_std::_Nil_std::_Nil_std::_Nil____void_WindowsInternal::TextInputSettings::SettingsManager::IRegistryAccess_____ptr64_unsigned_short_const_____ptr64_WindowsInternal::TextInputSettings::SettingsManager::SettingValue_const_&___ptr64_std::_Nil_std::_Nil_std::_Nil_std::_Nil_::_Do_call @ 0x18007F970 (std--_Func_impl_std--_Callable_obj__lambda_37cbc2ebac1b062fe3c8b9e9fd12c814__0__std_ea_18007F970.c)
+ * Callees:
+ *     ??1?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAA@XZ @ 0x180012E50 (--1-$basic_string@GU-$char_traits@G@std@@V-$allocator@G@2@@std@@QEAA@XZ.c)
+ *     __security_check_cookie @ 0x1800191A0 (__security_check_cookie.c)
+ *     ?GetRegistryPathFromMethodId@TextInputSettings@WindowsInternal@@YAXKAEAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@Z @ 0x18007DA90 (-GetRegistryPathFromMethodId@TextInputSettings@WindowsInternal@@YAXKAEAV-$basic_string@GU-$char_.c)
+ *     _guard_dispatch_icall_nop @ 0x180081C00 (_guard_dispatch_icall_nop.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall WindowsInternal::TextInputSettings::SetStringSetting(
+        WindowsInternal::TextInputSettings *this,
+        struct WindowsInternal::TextInputSettings::SettingsManager::IRegistryAccess *a2,
+        __int64 a3,
+        const unsigned __int16 *a4)
+{
+  void **v7; // rdx
+  void *v8[3]; // [rsp+38h] [rbp-40h] BYREF
+  unsigned __int64 v9; // [rsp+50h] [rbp-28h]
+
+  v9 = 7LL;
+  v8[2] = 0LL;
+  LOWORD(v8[0]) = 0;
+  WindowsInternal::TextInputSettings::GetRegistryPathFromMethodId((unsigned int)a2, v8);
+  v7 = v8;
+  if ( v9 >= 8 )
+    v7 = (void **)v8[0];
+  (*(void (__fastcall **)(WindowsInternal::TextInputSettings *, void **, __int64, const unsigned __int16 *))(*(_QWORD *)this + 48LL))(
+    this,
+    v7,
+    a3,
+    a4);
+  std::wstring::~wstring(v8);
+}

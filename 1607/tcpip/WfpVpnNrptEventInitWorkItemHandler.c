@@ -1,0 +1,72 @@
+/*
+ * XREFs of WfpVpnNrptEventInitWorkItemHandler @ 0x1C014D790
+ * Callers:
+ *     <none>
+ * Callees:
+ *     WfpReportSysErrorAsNtStatus @ 0x1C00797DC (WfpReportSysErrorAsNtStatus.c)
+ *     WfpReleaseFastWriteLock @ 0x1C0083490 (WfpReleaseFastWriteLock.c)
+ *     WfpAcquireFastWriteLock @ 0x1C00834F0 (WfpAcquireFastWriteLock.c)
+ *     WfpCreateNrptEventSD @ 0x1C014ADC4 (WfpCreateNrptEventSD.c)
+ *     WfpNrptSDFree @ 0x1C014BBA8 (WfpNrptSDFree.c)
+ */
+
+void __fastcall WfpVpnNrptEventInitWorkItemHandler(PVOID IoObject, char *Context, PIO_WORKITEM IoWorkItem)
+{
+  PVOID v3; // rsi
+  __int64 v5; // rcx
+  NTSTATUS v6; // ebx
+  _WORD *v7; // rcx
+  __int64 v8; // rax
+  NTSTATUS v9; // eax
+  PVOID Object; // [rsp+30h] [rbp-50h] BYREF
+  _WORD v11[4]; // [rsp+38h] [rbp-48h] BYREF
+  __int64 v12; // [rsp+40h] [rbp-40h]
+  _OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+48h] [rbp-38h] BYREF
+  struct _LOCK_STATE_EX v14; // [rsp+A8h] [rbp+28h] BYREF
+  HANDLE EventHandle; // [rsp+B8h] [rbp+38h] BYREF
+
+  EventHandle = 0LL;
+  v3 = 0LL;
+  Object = 0LL;
+  if ( WfpCreateNrptEventSD(&Object) )
+  {
+    v6 = -1073741670;
+    WfpReportSysErrorAsNtStatus(v5, (int)"WfpVpnNrptEventInitWorkItemHandler", -1073741670);
+  }
+  else
+  {
+    WfpAcquireFastWriteLock(&vpnTriggerLock, &v14);
+    if ( nrptEventSecurity )
+      WfpNrptSDFree((void **)Object);
+    else
+      nrptEventSecurity = (__int64)Object;
+    WfpReleaseFastWriteLock(&vpnTriggerLock, &v14);
+    v7 = *(_WORD **)Context;
+    v11[0] = **(_WORD **)Context - 2;
+    v11[1] = *v7;
+    v8 = *((_QWORD *)v7 + 1);
+    ObjectAttributes.RootDirectory = 0LL;
+    ObjectAttributes.Attributes = 0;
+    ObjectAttributes.SecurityQualityOfService = 0LL;
+    v12 = v8;
+    ObjectAttributes.ObjectName = (PUNICODE_STRING)v11;
+    ObjectAttributes.SecurityDescriptor = (PVOID)nrptEventSecurity;
+    ObjectAttributes.Length = 48;
+    v6 = ZwCreateEvent(&EventHandle, 0xC0000000, &ObjectAttributes, SynchronizationEvent, 0);
+    if ( !v6 )
+    {
+      v9 = ObReferenceObjectByHandle(EventHandle, 0x1F0003u, 0LL, 0, &Object, 0LL);
+      v3 = Object;
+      v6 = v9;
+      if ( v9 < 0 )
+      {
+        ZwClose(EventHandle);
+        EventHandle = 0LL;
+      }
+    }
+  }
+  *((_QWORD *)Context + 1) = EventHandle;
+  *((_QWORD *)Context + 2) = v3;
+  *((_DWORD *)Context + 6) = v6;
+  KeSetEvent((PRKEVENT)(Context + 32), 0, 0);
+}

@@ -1,0 +1,106 @@
+/*
+ * XREFs of ?PopulateShellItem@CImmersiveOpenWithUI@@AEAAJW4IMMERSIVE_OPENWITH_FLAGS@@PEBG@Z @ 0x180268360
+ * Callers:
+ *     ?CreateAndShow@CImmersiveOpenWithUI@@UEAAJPEAUHWND__@@PEBGW4IMMERSIVE_OPENWITH_FLAGS@@@Z @ 0x180264F40 (-CreateAndShow@CImmersiveOpenWithUI@@UEAAJPEAUHWND__@@PEBGW4IMMERSIVE_OPENWITH_FLAGS@@@Z.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ @ 0x18000B7D0 (-InternalRelease@-$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800205A0 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x1800A8E78 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x1800BAF90 (_guard_xfg_dispatch_icall_nop.c)
+ *     ??$SafeRelease@VCDummyUnknown@@@@YAXPEAPEAVCDummyUnknown@@@Z @ 0x1802579F8 (--$SafeRelease@VCDummyUnknown@@@@YAXPEAPEAVCDummyUnknown@@@Z.c)
+ *     ??0CDummyUnknown@@QEAA@XZ @ 0x180258B08 (--0CDummyUnknown@@QEAA@XZ.c)
+ *     ?SHSimpleItemFromAttributes@@YAJPEBGKAEBU_GUID@@PEAPEAX@Z @ 0x180268950 (-SHSimpleItemFromAttributes@@YAJPEBGKAEBU_GUID@@PEAPEAX@Z.c)
+ */
+
+__int64 __fastcall CImmersiveOpenWithUI::PopulateShellItem(__int64 a1, char a2, const WCHAR *a3)
+{
+  __int64 *v3; // rsi
+  __int64 *v5; // rcx
+  IBindCtx *v6; // rbx
+  HRESULT v7; // edi
+  LPBC v8; // rdi
+  CDummyUnknown *v9; // rax
+  HRESULT v10; // eax
+  unsigned __int64 v11; // r9
+  __int64 v12; // rdx
+  int v14; // eax
+  unsigned int v15; // ebx
+  LPBC ppbc; // [rsp+20h] [rbp-10h] BYREF
+  CDummyUnknown *v17; // [rsp+28h] [rbp-8h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+18h]
+  LPBC v19; // [rsp+68h] [rbp+38h] BYREF
+
+  v3 = (__int64 *)(a1 + 328);
+  v5 = (__int64 *)(a1 + 328);
+  if ( (a2 & 8) != 0 )
+  {
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(v5);
+    if ( SHCreateItemFromParsingName(a3, 0LL, &GUID_7e9fb0d3_919f_4307_ab2e_9b1860310c93, (void **)v3) < 0 )
+    {
+      v19 = 0LL;
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v19);
+      v6 = 0LL;
+      v19 = 0LL;
+      v7 = CreateBindCtx(0, &ppbc);
+      if ( v7 < 0 )
+        goto LABEL_14;
+      v8 = ppbc;
+      v9 = (CDummyUnknown *)operator new(0x40uLL, (const struct std::nothrow_t *)&std::nothrow);
+      if ( v9 && (v17 = CDummyUnknown::CDummyUnknown(v9)) != 0LL )
+      {
+        v7 = ((__int64 (__fastcall *)(LPBC, const wchar_t *, CDummyUnknown *))v8->RegisterObjectParam)(
+               v8,
+               L"Do not bind to Internet shell folder handlers",
+               v17);
+        SafeRelease<CDummyUnknown>(&v17);
+        if ( v7 >= 0 )
+        {
+          v6 = ppbc;
+          v19 = ppbc;
+          ((void (__fastcall *)(LPBC))ppbc->AddRef)(ppbc);
+        }
+      }
+      else
+      {
+        v7 = -2147024882;
+      }
+      ((void (__fastcall *)(LPBC))ppbc->Release)(ppbc);
+      if ( v7 < 0 )
+      {
+LABEL_14:
+        v11 = (unsigned int)v7;
+        v12 = 861LL;
+        goto LABEL_15;
+      }
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(v3);
+      v10 = SHCreateItemFromParsingName(a3, v6, &GUID_7e9fb0d3_919f_4307_ab2e_9b1860310c93, (void **)v3);
+      v7 = v10;
+      if ( v10 < 0 )
+      {
+        v11 = (unsigned int)v10;
+        v12 = 862LL;
+LABEL_15:
+        wil::details::in1diag3::Return_Hr(
+          retaddr,
+          (void *)v12,
+          (int)"shell\\twinui\\immersiveopenwithui\\lib\\immersiveopenwithui.cpp",
+          (const char *)v11);
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v19);
+        return (unsigned int)v7;
+      }
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v19);
+    }
+    return 0LL;
+  }
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(v5);
+  v14 = SHSimpleItemFromAttributes(a3, 0x80u, &GUID_7e9fb0d3_919f_4307_ab2e_9b1860310c93, (void **)v3);
+  v15 = v14;
+  if ( v14 >= 0 )
+    return 0LL;
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    (void *)0x363,
+    (int)"shell\\twinui\\immersiveopenwithui\\lib\\immersiveopenwithui.cpp",
+    (const char *)(unsigned int)v14);
+  return v15;
+}

@@ -1,0 +1,92 @@
+/*
+ * XREFs of UrbHandler_USBPORTStyle_Legacy_SCT_GetStatus @ 0x1C0011680
+ * Callers:
+ *     <none>
+ * Callees:
+ *     WPP_RECORDER_SF_ @ 0x1C0001268 (WPP_RECORDER_SF_.c)
+ *     Etw_GetStatusUrbDispatch @ 0x1C0018C64 (Etw_GetStatusUrbDispatch.c)
+ *     _guard_dispatch_icall_nop @ 0x1C001A0D0 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall UrbHandler_USBPORTStyle_Legacy_SCT_GetStatus(__int64 a1, _IRP *a2, __int64 a3, __int64 a4)
+{
+  __int16 v4; // r11
+  char v9; // r8
+  unsigned int v10; // esi
+  PWDF_DRIVER_GLOBALS v11; // rcx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
+  _DEVICE_OBJECT *v13; // rax
+  _IO_STACK_LOCATION *v14; // rax
+
+  v4 = *(_WORD *)(a3 + 36);
+  *(_WORD *)(a3 + 134) = v4;
+  *(_WORD *)(a3 + 130) = 0;
+  *(_BYTE *)(a3 + 128) ^= (*(_BYTE *)(a3 + 128) ^ (32
+                                                 * *((_BYTE *)&UrbDispatchTable + 24 * *(unsigned __int16 *)(a3 + 2)
+                                                                                + 13))) & 0x60;
+  v9 = *(_BYTE *)(a3 + 128) & 0x7F | (*((_BYTE *)&UrbDispatchTable + 24 * *(unsigned __int16 *)(a3 + 2) + 12) << 7);
+  *(_BYTE *)(a3 + 128) = v9;
+  *(_BYTE *)(a3 + 128) = v9 & 0xE0 | *((_BYTE *)&UrbDispatchTable + 24 * *(unsigned __int16 *)(a3 + 2) + 14) & 3;
+  *(_BYTE *)(a3 + 129) = *((_BYTE *)&UrbDispatchTable + 24 * *(unsigned __int16 *)(a3 + 2) + 15);
+  if ( v4 == 2 )
+  {
+    *(_DWORD *)(a3 + 32) |= 2u;
+    if ( *(char *)(a3 + 128) >= 0 )
+      *(_DWORD *)(a3 + 32) &= ~1u;
+    else
+      *(_DWORD *)(a3 + 32) |= 1u;
+    Etw_GetStatusUrbDispatch(a2, a3);
+    if ( (*(_DWORD *)(a3 + 32) & 8) != 0 )
+      *(_WORD *)(a3 + 2) = 8;
+    v11 = WdfDriverGlobals;
+    a2->Tail.Overlay.CurrentStackLocation->Control |= 1u;
+    CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+    *(_OWORD *)&CurrentStackLocation[-1].MajorFunction = *(_OWORD *)&CurrentStackLocation->MajorFunction;
+    *(_OWORD *)&CurrentStackLocation[-1].Parameters.QueryFile.FileInformationClass = *(_OWORD *)&CurrentStackLocation->Parameters.QueryFile.FileInformationClass;
+    *(_OWORD *)(&CurrentStackLocation[-1].Parameters.QueryDeviceRelations + 6) = *(_OWORD *)(&CurrentStackLocation->Parameters.QueryDeviceRelations
+                                                                                           + 6);
+    CurrentStackLocation[-1].FileObject = CurrentStackLocation->FileObject;
+    CurrentStackLocation[-1].Control = 0;
+    v13 = (_DEVICE_OBJECT *)(*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64))(WdfFunctions_01015 + 248))(
+                              v11,
+                              a1);
+    if ( IoSetCompletionRoutineEx(
+           v13,
+           a2,
+           (PIO_COMPLETION_ROUTINE)Urb_LegacyTransferUrbCompletion,
+           (PVOID)a3,
+           1u,
+           1u,
+           1u) < 0 )
+    {
+      v14 = a2->Tail.Overlay.CurrentStackLocation;
+      v14[-1].CompletionRoutine = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *, void *))Urb_LegacyTransferUrbCompletion;
+      v14[-1].Context = (void *)a3;
+      v14[-1].Control = -32;
+    }
+    (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, _IRP *, __int64, int))(WdfFunctions_01015 + 3216))(
+      WdfDriverGlobals,
+      a1,
+      a2,
+      a4,
+      2);
+    return 259;
+  }
+  else
+  {
+    WPP_RECORDER_SF_(
+      (__int64)WPP_GLOBAL_Control->DeviceExtension,
+      2u,
+      6u,
+      0xBu,
+      (__int64)&WPP_f7b0c6ef9089398ae56e3920913cb4c2_Traceguids);
+    v10 = -1073741811;
+    if ( (_FILE_OBJECT *)a3 == a2->Tail.Overlay.CurrentStackLocation->FileObject )
+      *(_DWORD *)(a3 - 68) = -1412628480;
+    *(_DWORD *)(a3 + 4) = -2147482880;
+    a2->IoStatus.Status = -1073741811;
+    a2->IoStatus.Information = 0LL;
+    IofCompleteRequest(a2, 0);
+  }
+  return v10;
+}

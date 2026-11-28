@@ -1,0 +1,14 @@
+/*
+ * XREFs of ?s_InitializationThread@?$CSingletonHelper@W4EThemeOperation@DataModel@SystemSettings@@@DataModel@SystemSettings@@CAKPEAX@Z @ 0x180067480
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_Initialization@?$CSingletonHelper@W4EThemeOperation@DataModel@SystemSettings@@@DataModel@SystemSettings@@AEAAXXZ @ 0x1800672C0 (-_Initialization@-$CSingletonHelper@W4EThemeOperation@DataModel@SystemSettings@@@DataModel@Syste.c)
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::DataModel::EThemeOperation>::s_InitializationThread(
+        __int64 a1)
+{
+  SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::DataModel::EThemeOperation>::_Initialization(a1);
+  return 0LL;
+}

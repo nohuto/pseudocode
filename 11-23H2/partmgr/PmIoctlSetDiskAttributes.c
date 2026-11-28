@@ -1,12 +1,12 @@
 /*
- * XREFs of PmIoctlSetDiskAttributes @ 0x1C001EAD4
+ * XREFs of PmIoctlSetDiskAttributes @ 0x1C001FF54
  * Callers:
- *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C00038D0 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0003900 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
- *     PmGetDriveLayoutEx @ 0x1C0002B60 (PmGetDriveLayoutEx.c)
- *     PmInvalidatePartitionTableCache @ 0x1C0005B8C (PmInvalidatePartitionTableCache.c)
- *     PmSetDiskAttributes @ 0x1C0009178 (PmSetDiskAttributes.c)
- *     PmUpdateIds @ 0x1C002745C (PmUpdateIds.c)
+ *     PmGetDriveLayoutEx @ 0x1C0002B90 (PmGetDriveLayoutEx.c)
+ *     PmInvalidatePartitionTableCache @ 0x1C0005BDC (PmInvalidatePartitionTableCache.c)
+ *     PmSetDiskAttributes @ 0x1C00091C8 (PmSetDiskAttributes.c)
+ *     PmUpdateIds @ 0x1C0028994 (PmUpdateIds.c)
  */
 
 __int64 __fastcall PmIoctlSetDiskAttributes(__int64 a1, __int64 a2)

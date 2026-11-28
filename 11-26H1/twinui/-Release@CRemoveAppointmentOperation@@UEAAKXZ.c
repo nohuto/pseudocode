@@ -1,0 +1,14 @@
+/*
+ * XREFs of ?Release@CRemoveAppointmentOperation@@UEAAKXZ @ 0x18015BA50
+ * Callers:
+ *     ?Release@CRemoveAppointmentOperation@@W7EAAKXZ @ 0x18015BA60 (-Release@CRemoveAppointmentOperation@@W7EAAKXZ.c)
+ *     ?Release@CRemoveAppointmentOperation@@WBA@EAAKXZ @ 0x18015BA70 (-Release@CRemoveAppointmentOperation@@WBA@EAAKXZ.c)
+ * Callees:
+ *     <none>
+ */
+
+// attributes: thunk
+__int64 __fastcall CRemoveAppointmentOperation::Release(__int64 this)
+{
+  return Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::ApplicationModel::Appointments::AppointmentsProvider::IRemoveAppointmentOperation,Microsoft::WRL::FtmBase>::Release(this);
+}

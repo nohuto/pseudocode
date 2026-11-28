@@ -1,0 +1,12 @@
+/*
+ * XREFs of sub_18011515A @ 0x18011515A
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall sub_18011515A(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+{
+  return sub_180114D5E(a1, a2, a3, a4);
+}

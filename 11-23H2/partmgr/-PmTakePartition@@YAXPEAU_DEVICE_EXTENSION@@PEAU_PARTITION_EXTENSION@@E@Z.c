@@ -1,10 +1,10 @@
 /*
- * XREFs of ?PmTakePartition@@YAXPEAU_DEVICE_EXTENSION@@PEAU_PARTITION_EXTENSION@@E@Z @ 0x1C0004A44
+ * XREFs of ?PmTakePartition@@YAXPEAU_DEVICE_EXTENSION@@PEAU_PARTITION_EXTENSION@@E@Z @ 0x1C0004A94
  * Callers:
- *     ?PmNotificationWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z @ 0x1C0001F80 (-PmNotificationWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z.c)
+ *     ?PmNotificationWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z @ 0x1C0001FB0 (-PmNotificationWorkItem@@YAXPEAU_DEVICE_OBJECT@@PEAX@Z.c)
  * Callees:
- *     PartitionLength @ 0x1C0002B2C (PartitionLength.c)
- *     memset @ 0x1C000BA40 (memset.c)
+ *     PartitionLength @ 0x1C0002B5C (PartitionLength.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
  */
 
 void __fastcall PmTakePartition(struct _DEVICE_EXTENSION *a1, struct _PARTITION_EXTENSION *a2, char a3)
@@ -19,9 +19,9 @@ void __fastcall PmTakePartition(struct _DEVICE_EXTENSION *a1, struct _PARTITION_
   KIRQL v13; // r9
   _OWORD *v14; // rax
   __int64 v15; // rax
-  IRP *v16; // rdx
-  struct _DEVICE_OBJECT *v17; // rcx
-  struct _IO_STACK_LOCATION *CurrentStackLocation; // rax
+  _IRP *v16; // rdx
+  _DEVICE_OBJECT *v17; // rcx
+  __int64 v18; // rax
   int v19; // eax
   unsigned int v20; // ecx
   __int64 v21; // [rsp+20h] [rbp-B8h] BYREF
@@ -65,14 +65,14 @@ void __fastcall PmTakePartition(struct _DEVICE_EXTENSION *a1, struct _PARTITION_
     v15 = *((_QWORD *)a1 + 107);
     --*(_BYTE *)(v15 + 67);
     *(_QWORD *)(v15 + 184) -= 72LL;
-    v16 = (IRP *)*((_QWORD *)a1 + 107);
-    v17 = *(struct _DEVICE_OBJECT **)(*((_QWORD *)a2 + 14) + 40LL);
-    CurrentStackLocation = v16->Tail.Overlay.CurrentStackLocation;
-    CurrentStackLocation->MajorFunction = 15;
-    v16->AssociatedIrp.MasterIrp = (struct _IRP *)&v21;
-    CurrentStackLocation->Parameters.Read.Length = 0;
-    CurrentStackLocation->Parameters.Create.Options = 24;
-    CurrentStackLocation->Parameters.Read.ByteOffset.LowPart = 7733252;
+    v16 = (_IRP *)*((_QWORD *)a1 + 107);
+    v17 = *(_DEVICE_OBJECT **)(*((_QWORD *)a2 + 14) + 40LL);
+    v18 = *((_QWORD *)v16 + 23);
+    *(_BYTE *)v18 = 15;
+    *((_QWORD *)v16 + 3) = &v21;
+    *(_DWORD *)(v18 + 8) = 0;
+    *(_DWORD *)(v18 + 16) = 24;
+    *(_DWORD *)(v18 + 24) = 7733252;
     IoForwardIrpSynchronously(v17, v16);
     _InterlockedDecrement((volatile signed __int32 *)(*((_QWORD *)a2 + 14) + 32LL));
     *((_QWORD *)a2 + 14) = 0LL;

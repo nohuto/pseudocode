@@ -1,0 +1,16 @@
+/*
+ * XREFs of _std::vector_bond::FieldDef_std::allocator_bond::FieldDef___::operator__::_1_::catch$2 @ 0x1802248F8
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _CxxThrowException_0 @ 0x180019D3C (_CxxThrowException_0.c)
+ *     ?_Tidy@?$vector@UFieldDef@bond@@V?$allocator@UFieldDef@bond@@@std@@@std@@IEAAXXZ @ 0x180224A64 (-_Tidy@-$vector@UFieldDef@bond@@V-$allocator@UFieldDef@bond@@@std@@@std@@IEAAXXZ.c)
+ */
+
+void __fastcall __noreturn std::vector_bond::FieldDef_std::allocator_bond::FieldDef___::operator__::_1_::catch_2(
+        __int64 a1,
+        __int64 a2)
+{
+  std::vector<bond::FieldDef>::_Tidy(*(_QWORD *)(a2 + 96));
+  throw;
+}

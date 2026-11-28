@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??$Start@$$V@Launched@ClickNoteLogTelemetry@@SA?AV01@XZ @ 0x1804B3A40
+ * Callers:
+ *     ?Launch@ClickNote@@UEAAJXZ @ 0x1804BB4D0 (-Launch@ClickNote@@UEAAJXZ.c)
+ * Callees:
+ *     ??0?$ActivityBase@VClickNoteLogging@@$00$0EAAAAAAAAAAA@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA@PEBD_N@Z @ 0x1804B44FC (--0-$ActivityBase@VClickNoteLogging@@$00$0EAAAAAAAAAAA@$04U_TlgReflectorTag_Param0I_ea_1804B44FC.c)
+ *     ?StartActivity@Launched@ClickNoteLogTelemetry@@QEAAXXZ @ 0x1804BBFB8 (-StartActivity@Launched@ClickNoteLogTelemetry@@QEAAXXZ.c)
+ */
+
+ClickNoteLogTelemetry::Launched *__fastcall ClickNoteLogTelemetry::Launched::Start<>(
+        ClickNoteLogTelemetry::Launched *this)
+{
+  wil::ActivityBase<ClickNoteLogging,1,70368744177664,5,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<ClickNoteLogging,1,70368744177664,5,_TlgReflectorTag_Param0IsProviderType>(this);
+  *(_QWORD *)this = &ClickNoteLogTelemetry::Launched::`vftable';
+  ClickNoteLogTelemetry::Launched::StartActivity(this);
+  return this;
+}

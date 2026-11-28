@@ -1,0 +1,73 @@
+/*
+ * XREFs of ?_GetFilterResults@CSuggestFilterWorker@@AEAAJXZ @ 0x18043ACA4
+ * Callers:
+ *     ?DoWork@CSuggestFilterWorker@@UEAAJXZ @ 0x180439740 (-DoWork@CSuggestFilterWorker@@UEAAJXZ.c)
+ * Callees:
+ *     ??8@YAHAEBU_tagpropertykey@@0@Z @ 0x180130EF8 (--8@YAHAEBU_tagpropertykey@@0@Z.c)
+ *     __security_check_cookie @ 0x180236460 (__security_check_cookie.c)
+ *     ?_GetFilters@CSuggestFilterWorker@@AEAAJPEAUIShellFolder3@@U_tagpropertykey@@@Z @ 0x18043ADF0 (-_GetFilters@CSuggestFilterWorker@@AEAAJPEAUIShellFolder3@@U_tagpropertykey@@@Z.c)
+ *     ?_GetFolder@CSuggestFilterWorker@@AEAAJAEBU_GUID@@PEAPEAX@Z @ 0x18043B07C (-_GetFolder@CSuggestFilterWorker@@AEAAJAEBU_GUID@@PEAPEAX@Z.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x1805F7010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+__int64 __fastcall CSuggestFilterWorker::_GetFilterResults(CSuggestFilterWorker *lParam, const struct _GUID *a2)
+{
+  int Folder; // ebx
+  __int64 v4; // rcx
+  unsigned int v5; // esi
+  __int64 v6; // rcx
+  int v7; // r9d
+  __int64 *v8; // r11
+  int v9; // eax
+  int v10; // r9d
+  unsigned int v11; // r10d
+  int v12; // ecx
+  struct _tagpropertykey v14; // [rsp+20h] [rbp-50h] BYREF
+  struct IShellFolder3 *v15; // [rsp+40h] [rbp-30h] BYREF
+  int v16; // [rsp+48h] [rbp-28h] BYREF
+  struct _tagpropertykey v17; // [rsp+50h] [rbp-20h] BYREF
+
+  v15 = 0LL;
+  Folder = CSuggestFilterWorker::_GetFolder(lParam, a2, (void **)&v15);
+  if ( Folder >= 0 )
+  {
+    v4 = *((_QWORD *)lParam + 15);
+    v16 = 0;
+    v5 = 0;
+    for ( Folder = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v4 + 24LL))(v4, &v16); (int)v5 < v16; ++v5 )
+    {
+      if ( Folder < 0 )
+        break;
+      v6 = *((_QWORD *)lParam + 15);
+      memset(&v17, 0, sizeof(v17));
+      Folder = (*(__int64 (__fastcall **)(__int64, _QWORD, struct _tagpropertykey *))(*(_QWORD *)v6 + 32LL))(
+                 v6,
+                 v5,
+                 &v17);
+      if ( Folder >= 0 && !(unsigned int)operator==((__int64)&v17, (__int64)lParam + 128) )
+      {
+        v7 = 1;
+        v8 = (__int64 *)&off_180640920;
+        while ( v7 )
+        {
+          v9 = operator==((__int64)&v17, *v8);
+          v12 = 0;
+          if ( !v9 )
+            v12 = v10;
+          v7 = v12;
+          if ( v11 >= 4 )
+          {
+            if ( v12 )
+            {
+              v14 = v17;
+              Folder = CSuggestFilterWorker::_GetFilters((LPARAM)lParam, v15, &v14);
+            }
+            break;
+          }
+        }
+      }
+    }
+    (*(void (__fastcall **)(struct IShellFolder3 *))(*(_QWORD *)v15 + 16LL))(v15);
+  }
+  return (unsigned int)Folder;
+}

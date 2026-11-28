@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?CFallbackPropStore_CreateInstance@@YAJPEAUIItemStore@@PEBUtagITEMKEY@@PEAUIShellFolder2@@PEAUIViewStateInfo@@AEBU_GUID@@PEAPEAX@Z @ 0x1802CA5D0
+ * Callers:
+ *     ?GetItemPropertyStore@CItemStore@@UEAAJW4GET_PROPERTY_STORE_TYPE@@PEBUtagITEMKEY@@PEAUIShellFolder2@@PEAUIViewStateInfo@@HAEBU_GUID@@PEAPEAX@Z @ 0x1802CB5E0 (-GetItemPropertyStore@CItemStore@@UEAAJW4GET_PROPERTY_STORE_TYPE@@PEBUtagITEMKEY@@PEAUIShellFold.c)
+ * Callees:
+ *     ?HAllocAndZero@DirectUI@@YAPEAX_K@Z @ 0x180060F60 (-HAllocAndZero@DirectUI@@YAPEAX_K@Z.c)
+ *     ??0CFallbackPropStore@@QEAA@PEAUIItemStore@@PEBUtagITEMKEY@@PEAUIShellFolder2@@PEAUIViewStateInfo@@@Z @ 0x1802CA48C (--0CFallbackPropStore@@QEAA@PEAUIItemStore@@PEBUtagITEMKEY@@PEAUIShellFolder2@@PEAUIViewStateInf.c)
+ *     ?Release@CFallbackPropStore@@UEAAKXZ @ 0x1802CCC90 (-Release@CFallbackPropStore@@UEAAKXZ.c)
+ */
+
+__int64 __fastcall CFallbackPropStore_CreateInstance(
+        struct IItemStore *a1,
+        const struct tagITEMKEY *a2,
+        struct IShellFolder2 *a3,
+        struct IViewStateInfo *a4,
+        IID *riid,
+        void **ppv)
+{
+  unsigned int v10; // edi
+  CFallbackPropStore *v11; // rax
+  CFallbackPropStore *v12; // rbx
+
+  v10 = -2147024882;
+  v11 = (CFallbackPropStore *)DirectUI::HAllocAndZero((DirectUI *)0x30);
+  if ( v11 )
+    v12 = CFallbackPropStore::CFallbackPropStore(v11, a1, a2, a3, a4);
+  else
+    v12 = 0LL;
+  if ( v12 )
+  {
+    v10 = QISearch(
+            v12,
+            &`CTRefBase<CStatusBarPropertyStore,IPropertyStore,CTRefBase_NoModuleLifetimePolicy>::QueryInterface'::`2'::qit,
+            riid,
+            ppv);
+    CFallbackPropStore::Release(v12);
+  }
+  return v10;
+}

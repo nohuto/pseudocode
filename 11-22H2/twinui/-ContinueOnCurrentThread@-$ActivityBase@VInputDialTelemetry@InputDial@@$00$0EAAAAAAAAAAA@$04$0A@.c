@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?ContinueOnCurrentThread@?$ActivityBase@VInputDialTelemetry@InputDial@@$00$0EAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA?AVActivityThreadWatcher@2@XZ @ 0x1802528F0
+ * Callers:
+ *     _lambda_71ae74f74888d637c85562ef224bc48a_::operator() @ 0x1800BC7F8 (_lambda_71ae74f74888d637c85562ef224bc48a_--operator().c)
+ *     _lambda_b77313e954014d84b78f3886c1783ac6_::operator() @ 0x1800BCAD4 (_lambda_b77313e954014d84b78f3886c1783ac6_--operator().c)
+ *     ?_ProcessHideAnimationCompletedEvent@InputDialMenuStateModel@@AEAAJXZ @ 0x1802A5AB4 (-_ProcessHideAnimationCompletedEvent@InputDialMenuStateModel@@AEAAJXZ.c)
+ *     ?_ProcessOnViewShownEvent@InputDialMenuStateModel@@AEAAJXZ @ 0x1802A6120 (-_ProcessOnViewShownEvent@InputDialMenuStateModel@@AEAAJXZ.c)
+ *     ?GetDeferral@CTargetFileRequest@@UEAAJPEAPEAUITargetFileRequestDeferral@Provider@Pickers@Storage@Windows@@@Z @ 0x180315860 (-GetDeferral@CTargetFileRequest@@UEAAJPEAPEAUITargetFileRequestDeferral@Provider@Pickers@Storage.c)
+ *     ?put_TargetFile@CTargetFileRequest@@UEAAJPEAUIStorageFile@Storage@Windows@@@Z @ 0x180316CE0 (-put_TargetFile@CTargetFileRequest@@UEAAJPEAUIStorageFile@Storage@Windows@@@Z.c)
+ *     ?v_OnCompleted@CTargetFileRequest@@EEAAJXZ @ 0x180316E70 (-v_OnCompleted@CTargetFileRequest@@EEAAJXZ.c)
+ * Callees:
+ *     ??0ActivityThreadWatcher@wil@@QEAA@PEAUIFailureCallback@details@1@AEBVStoredCallContextInfo@31@@Z @ 0x18005C614 (--0ActivityThreadWatcher@wil@@QEAA@PEAUIFailureCallback@details@1@AEBVStoredCallContextInfo@31@@.c)
+ */
+
+wil::ActivityThreadWatcher *__fastcall wil::ActivityBase<InputDial::InputDialTelemetry,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::ContinueOnCurrentThread(
+        struct wil::details::IFailureCallback *a1,
+        wil::ActivityThreadWatcher *this)
+{
+  _DWORD *v3; // r8
+
+  v3 = (_DWORD *)*((_QWORD *)a1 + 6);
+  if ( *v3 == 1 )
+  {
+    wil::ActivityThreadWatcher::ActivityThreadWatcher(
+      this,
+      a1,
+      (const struct wil::details::StoredCallContextInfo *)(v3 + 10));
+  }
+  else
+  {
+    *(_OWORD *)this = 0LL;
+    *((_OWORD *)this + 1) = 0LL;
+    *((_QWORD *)this + 4) = 0LL;
+    *((_QWORD *)this + 5) = 0LL;
+    *((_QWORD *)this + 6) = 0LL;
+    *((_DWORD *)this + 14) = 0;
+    *((_QWORD *)this + 8) = 0LL;
+  }
+  return this;
+}

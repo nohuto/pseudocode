@@ -1,0 +1,45 @@
+/*
+ * XREFs of ?RuntimeClassInitialize@CSimpleTempAppVisual@@QEAAJPEAUITemporaryAppVisual@@@Z @ 0x1805B2B58
+ * Callers:
+ *     ??$MakeAndInitialize@VCSimpleTempAppVisual@@V1@AEAPEAUITemporaryAppVisual@@@Details@WRL@Microsoft@@YAJPEAPEAVCSimpleTempAppVisual@@AEAPEAUITemporaryAppVisual@@@Z @ 0x1805B2628 (--$MakeAndInitialize@VCSimpleTempAppVisual@@V1@AEAPEAUITemporaryAppVisual@@@Details@WRL@Microsof.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIApplicationView@@@WRL@Microsoft@@IEAAKXZ @ 0x1800E4CD4 (-InternalRelease@-$ComPtr@UIApplicationView@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     _guard_dispatch_icall_nop @ 0x1801D8F40 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CSimpleTempAppVisual::RuntimeClassInitialize(
+        CSimpleTempAppVisual *this,
+        struct ITemporaryAppVisual *a2)
+{
+  int v4; // eax
+  __int64 v5; // rsi
+  __int64 v6; // rax
+  bool v7; // zf
+
+  (*(void (__fastcall **)(struct ITemporaryAppVisual *, __int64, char *))(*(_QWORD *)a2 + 24LL))(
+    a2,
+    1LL,
+    (char *)this + 48);
+  (*(void (__fastcall **)(struct ITemporaryAppVisual *, _QWORD, char *))(*(_QWORD *)a2 + 24LL))(
+    a2,
+    0LL,
+    (char *)this + 64);
+  v4 = (*(__int64 (__fastcall **)(struct ITemporaryAppVisual *))(*(_QWORD *)a2 + 32LL))(a2);
+  v5 = 0LL;
+  *((_DWORD *)this + 4) = v4;
+  if ( v4 == 7 )
+    v6 = 0LL;
+  else
+    v6 = (*(__int64 (__fastcall **)(struct ITemporaryAppVisual *))(*(_QWORD *)a2 + 56LL))(a2);
+  v7 = *((_DWORD *)this + 4) == 1;
+  *((_QWORD *)this + 4) = v6;
+  if ( !v7 )
+    v5 = (*(__int64 (__fastcall **)(struct ITemporaryAppVisual *))(*(_QWORD *)a2 + 64LL))(a2);
+  *((_QWORD *)this + 5) = v5;
+  Microsoft::WRL::ComPtr<IApplicationView>::InternalRelease((__int64 *)this + 3);
+  (*(void (__fastcall **)(struct ITemporaryAppVisual *, GUID *, char *))(*(_QWORD *)a2 + 48LL))(
+    a2,
+    &GUID_9ac0b5c8_1484_4c5b_9533_4134a0f97cea,
+    (char *)this + 24);
+  return 0LL;
+}

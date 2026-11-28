@@ -1,0 +1,40 @@
+/*
+ * XREFs of ??$RunFeatureDispatch@AEAV_lambda_66888a197600b708b2c114d0674b3bfb_@@@details@wil@@YA?AV?$cloud_store_data@UQuietHoursSettings@DoNotDisturb@Data@Windows@@@1@IAEBUDiagnosticsInfo@1@AEAV_lambda_66888a197600b708b2c114d0674b3bfb_@@Utag_return_other@01@@Z @ 0x1800D585C
+ * Callers:
+ *     ??$RunWithTelemetry@V_lambda_946e17dcb2a85c9bc5e68f28a12f1a3c_@@@cloud_store@wil@@CA?AV?$cloud_store_data@UQuietHoursSettings@DoNotDisturb@Data@Windows@@@1@AEBUDiagnosticsInfo@1@W4ReportingKind@1@$$QEAV_lambda_946e17dcb2a85c9bc5e68f28a12f1a3c_@@@Z @ 0x1800D5F20 (--$RunWithTelemetry@V_lambda_946e17dcb2a85c9bc5e68f28a12f1a3c_@@@cloud_store@wil@@CA-AV-$cloud_s.c)
+ * Callees:
+ *     ?RunFunctor@details@wil@@YAJAEAUIFunctor@12@AEAUIFunctorHost@12@@Z @ 0x18007E788 (-RunFunctor@details@wil@@YAJAEAUIFunctor@12@AEAUIFunctorHost@12@@Z.c)
+ *     ??0FeatureFunctorHost@details@wil@@QEAA@IAEBUDiagnosticsInfo@2@@Z @ 0x18007E7AC (--0FeatureFunctorHost@details@wil@@QEAA@IAEBUDiagnosticsInfo@2@@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=3
+__int64 __fastcall wil::details::RunFeatureDispatch<_lambda_66888a197600b708b2c114d0674b3bfb_ &>(
+        __int64 a1,
+        __int64 a2,
+        const struct DiagnosticsInfo *a3,
+        __int64 a4)
+{
+  struct wil::details::IFunctorHost *v5; // r8
+  _QWORD v7[3]; // [rsp+30h] [rbp-48h] BYREF
+  _BYTE v8[8]; // [rsp+48h] [rbp-30h] BYREF
+  __int64 v9; // [rsp+50h] [rbp-28h]
+  int v10; // [rsp+5Ch] [rbp-1Ch]
+
+  *(_BYTE *)a1 = 0;
+  *(_QWORD *)(a1 + 32) = 7LL;
+  *(_QWORD *)(a1 + 24) = 0LL;
+  *(_WORD *)(a1 + 8) = 0;
+  *(_BYTE *)(a1 + 40) = 0;
+  *(_DWORD *)(a1 + 44) = 0;
+  *(_QWORD *)(a1 + 56) = 0LL;
+  *(_WORD *)(a1 + 64) = 1;
+  *(_BYTE *)(a1 + 72) = 1;
+  v7[0] = &wil::details::functor_wrapper_other<_lambda_66888a197600b708b2c114d0674b3bfb_ &,wil::cloud_store_data<Windows::Data::DoNotDisturb::QuietHoursSettings>>::`vftable';
+  v7[1] = a4;
+  v7[2] = a1;
+  wil::details::FeatureFunctorHost::FeatureFunctorHost((wil::details::FeatureFunctorHost *)v8, 6201249, a3);
+  wil::details::RunFunctor((wil::details *)v7, (struct wil::details::IFunctor *)v8, v5);
+  if ( v9 )
+    *(_DWORD *)(v9 + 16) = v10;
+  return a1;
+}

@@ -1,0 +1,3 @@
+[EXCEPTION] ?RegisterProvider@tld@@YAJPEA_KPEBU_GUID@@PEBEP6AX1KE_K3PEAU_EVENT_FILTER_DESCRIPTOR@@PEAX@Z5@Z @ 0x1800B1308: Hex-Rays returned no pseudocode for 0x1800B1308
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x1800B1308'), <traceback object at 0x000002232BC8AE40>)
+

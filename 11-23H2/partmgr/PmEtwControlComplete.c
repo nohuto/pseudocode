@@ -1,10 +1,10 @@
 /*
- * XREFs of PmEtwControlComplete @ 0x1C001E574
+ * XREFs of PmEtwControlComplete @ 0x1C001F9F4
  * Callers:
- *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C00038D0 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0003900 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
- *     McTemplateK0qqq_EtwWriteTransfer @ 0x1C000F038 (McTemplateK0qqq_EtwWriteTransfer.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
+ *     McTemplateK0qqq_EtwWriteTransfer @ 0x1C000FBC8 (McTemplateK0qqq_EtwWriteTransfer.c)
  */
 
 NTSTATUS __fastcall PmEtwControlComplete(__int64 a1, __int64 a2, char a3)

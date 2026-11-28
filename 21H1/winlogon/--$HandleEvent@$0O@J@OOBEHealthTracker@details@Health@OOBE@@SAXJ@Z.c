@@ -1,0 +1,63 @@
+/*
+ * XREFs of ??$HandleEvent@$0O@J@OOBEHealthTracker@details@Health@OOBE@@SAXJ@Z @ 0x14006D814
+ * Callers:
+ *     ?WLGeneric_Logon_ReportSuccessResult_Execute@@YAKPEAU_StateMachineCallContext@@@Z @ 0x14000FA90 (-WLGeneric_Logon_ReportSuccessResult_Execute@@YAKPEAU_StateMachineCallContext@@@Z.c)
+ * Callees:
+ *     ?reset@?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@QEAAXPEAG@Z @ 0x14006CE34 (-reset@-$unique_storage@U-$resource_policy@PEAGP6AXPEAX@Z$1-CoTaskMemFree@@YAX0@ZU-$integral_con.c)
+ *     ??$SetHealthEventValueMember@H@OOBEScenarioEvents@details@Health@OOBE@@AEAAXAEAHAEBH@Z @ 0x14006DB2C (--$SetHealthEventValueMember@H@OOBEScenarioEvents@details@Health@OOBE@@AEAAXAEAHAEBH@Z.c)
+ *     ??$SetHealthEventValueMember@_N@OOBEScenarioEvents@details@Health@OOBE@@AEAAXAEA_NAEB_N@Z @ 0x14006DCB8 (--$SetHealthEventValueMember@_N@OOBEScenarioEvents@details@Health@OOBE@@AEAAXAEA_NAEB_N@Z.c)
+ *     ?Evaluate@OOBEScenarioEvents@details@Health@OOBE@@AEAAJXZ @ 0x14006F780 (-Evaluate@OOBEScenarioEvents@details@Health@OOBE@@AEAAJXZ.c)
+ *     ?GetRedirectionKeyPath@@YAJPEBG0PEAPEAG@Z @ 0x14006FE08 (-GetRedirectionKeyPath@@YAJPEBG0PEAPEAG@Z.c)
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x14007564C (-_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ */
+
+void __fastcall OOBE::Health::details::OOBEHealthTracker::HandleEvent<14,long>(int a1)
+{
+  int RedirectionKeyPath; // eax
+  __int64 v3; // rcx
+  __int64 v4; // rcx
+  int v5; // [rsp+20h] [rbp-30h]
+  int v6; // [rsp+40h] [rbp-10h] BYREF
+  LPCWSTR lpSubKey; // [rsp+48h] [rbp-8h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+8h]
+  int v9; // [rsp+68h] [rbp+18h] BYREF
+  int pvData; // [rsp+70h] [rbp+20h] BYREF
+  DWORD pcbData; // [rsp+78h] [rbp+28h] BYREF
+
+  lpSubKey = 0LL;
+  wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::reset(
+    (void **)&lpSubKey,
+    0LL);
+  RedirectionKeyPath = GetRedirectionKeyPath(
+                         L"OOBECompletedForOOBEHealth",
+                         L"Software\\Microsoft\\Windows\\CurrentVersion\\OOBE\\OOBECompletedForOOBEHealth",
+                         (unsigned __int16 **)&lpSubKey);
+  if ( RedirectionKeyPath >= 0 )
+  {
+    pvData = 0;
+    pcbData = 4;
+    RegGetValueW(HKEY_LOCAL_MACHINE, lpSubKey, L"AnyoneReadOOBECompleted", 0x20000010u, 0LL, &pvData, &pcbData);
+    if ( !pvData )
+    {
+      v6 = a1;
+      LOBYTE(v9) = a1 < 0;
+      OOBE::Health::details::OOBEScenarioEvents::SetHealthEventValueMember<bool>(byte_1400C79F0);
+      v9 = dword_1400C7A54 + 1;
+      OOBE::Health::details::OOBEScenarioEvents::SetHealthEventValueMember<int>(v3, &dword_1400C7A54, &v9);
+      if ( a1 < 0 )
+        OOBE::Health::details::OOBEScenarioEvents::SetHealthEventValueMember<int>(v4, &unk_1400C7A50, &v6);
+      OOBE::Health::details::OOBEScenarioEvents::Evaluate((OOBE::Health::details::OOBEScenarioEvents *)byte_1400C79F0);
+    }
+  }
+  else
+  {
+    wil::details::in1diag3::_Log_Hr(
+      retaddr,
+      (void *)0x4D4,
+      (unsigned int)"onecoreuap\\internal\\shell\\inc\\OOBEHealthTracker.h",
+      (const char *)(unsigned int)RedirectionKeyPath,
+      v5);
+  }
+  if ( lpSubKey )
+    CoTaskMemFree((LPVOID)lpSubKey);
+}

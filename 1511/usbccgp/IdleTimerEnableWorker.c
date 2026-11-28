@@ -1,0 +1,12 @@
+/*
+ * XREFs of IdleTimerEnableWorker @ 0x1C0011B10
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+LONG __fastcall IdleTimerEnableWorker(__int64 a1)
+{
+  return EnableIdleTimer(a1, 1);
+}

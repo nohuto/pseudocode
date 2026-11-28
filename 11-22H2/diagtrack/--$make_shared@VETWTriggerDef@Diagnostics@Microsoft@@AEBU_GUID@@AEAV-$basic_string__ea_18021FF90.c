@@ -1,0 +1,35 @@
+/*
+ * XREFs of ??$make_shared@VETWTriggerDef@Diagnostics@Microsoft@@AEBU_GUID@@AEAV?$basic_string_view@_WU?$char_traits@_W@std@@@std@@AEAY0BC@$$CB_W@std@@YA?AV?$shared_ptr@VETWTriggerDef@Diagnostics@Microsoft@@@0@AEBU_GUID@@AEAV?$basic_string_view@_WU?$char_traits@_W@std@@@0@AEAY0BC@$$CB_W@Z @ 0x18021FF90
+ * Callers:
+ *     ??0IsContinuumSessionActiveMetadata@Diagnostics@Microsoft@@QEAA@XZ @ 0x18022004C (--0IsContinuumSessionActiveMetadata@Diagnostics@Microsoft@@QEAA@XZ.c)
+ * Callees:
+ *     ??0ETWTriggerDef@Diagnostics@Microsoft@@QEAA@AEBU_GUID@@V?$basic_string_view@_WU?$char_traits@_W@std@@@std@@1@Z @ 0x18004DAC0 (--0ETWTriggerDef@Diagnostics@Microsoft@@QEAA@AEBU_GUID@@V-$basic_string_view@_WU-$char_traits@_W.c)
+ *     ??2@YAPEAX_K@Z @ 0x180168A24 (--2@YAPEAX_K@Z.c)
+ */
+
+_QWORD *__fastcall std::make_shared<Microsoft::Diagnostics::ETWTriggerDef,_GUID const &,std::wstring_view &,wchar_t const (&)[18]>(
+        _QWORD *a1,
+        __int64 a2,
+        __m128i *a3)
+{
+  __m128i v6; // [rsp+30h] [rbp-28h] BYREF
+  __m128i v7; // [rsp+40h] [rbp-18h] BYREF
+  _DWORD *v8; // [rsp+78h] [rbp+20h]
+
+  v8 = operator new(0x98uLL);
+  *(_OWORD *)v8 = 0LL;
+  v8[2] = 1;
+  v8[3] = 1;
+  *(_QWORD *)v8 = &std::_Ref_count_obj2<Microsoft::Diagnostics::ETWTriggerDef>::`vftable';
+  v6.m128i_i64[0] = (__int64)L"WTMDisplaySession";
+  v6.m128i_i64[1] = 17LL;
+  v7 = *a3;
+  Microsoft::Diagnostics::ETWTriggerDef::ETWTriggerDef(
+    (_QWORD *)v8 + 2,
+    &Microsoft::Diagnostics::EventBasedMetadata::k_mobileShellChromeTraceLoggingProviderGuid,
+    &v7,
+    &v6);
+  *a1 = v8 + 4;
+  a1[1] = v8;
+  return a1;
+}

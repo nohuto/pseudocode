@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CWallpaperRenderer::ExpireImages_::_1_::dtor$0 @ 0x180604B3A
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CWallpaperRenderer::ExpireImages_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  wil::ActivityThreadWatcher::~ActivityThreadWatcher((wil::ActivityThreadWatcher *)(a2 + 32));
+}

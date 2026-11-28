@@ -1,0 +1,116 @@
+/*
+ * XREFs of sub_1804187D0 @ 0x1804187D0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     j_??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x18014B814 (j_--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     memset @ 0x18015A7FE (memset.c)
+ *     sub_1801E0930 @ 0x1801E0930 (sub_1801E0930.c)
+ *     sub_18020F848 @ 0x18020F848 (sub_18020F848.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall sub_1804187D0(__int64 a1, unsigned int a2, unsigned int a3, HSTRING *a4, _DWORD *a5)
+{
+  HSTRING *v5; // r14
+  size_t v6; // rdi
+  __int64 v9; // rbx
+  unsigned int v10; // r15d
+  unsigned int v11; // r12d
+  HRESULT v12; // esi
+  unsigned int i; // ecx
+  _QWORD v15[10]; // [rsp+28h] [rbp-50h] BYREF
+  void *v16; // [rsp+80h] [rbp+8h]
+  HRESULT v17; // [rsp+88h] [rbp+10h] BYREF
+
+  v5 = a4;
+  v6 = a3;
+  v9 = 0LL;
+  v10 = 0;
+  v17 = 0;
+  if ( a3 )
+    memset(a4, 0, 8LL * a3);
+  *a5 = 0;
+  v16 = 0LL;
+  sub_18020F848((__int64)v15, (RTL_SRWLOCK *)(a1 + 96), &v17);
+  if ( *(_DWORD *)(a1 + 72) )
+    v16 = operator new(v6, (const struct std::nothrow_t *)&unk_1805F6980);
+  v11 = *(_DWORD *)(a1 + 64);
+  if ( a2 <= v11 )
+  {
+    v12 = v17;
+  }
+  else
+  {
+    v12 = -2147483637;
+    RoOriginateError(2147483659LL, 0LL);
+  }
+  if ( v12 >= 0 )
+  {
+    if ( *(_DWORD *)(a1 + 72) )
+    {
+      if ( (_DWORD)v6 )
+      {
+        do
+        {
+          if ( v10 + a2 >= v11 )
+            break;
+          v12 = WindowsDuplicateString(*(HSTRING *)(*(_QWORD *)(a1 + 80) + 8LL * (v10 + a2)), &v5[v10]);
+          if ( v12 < 0 )
+            break;
+          ++v10;
+        }
+        while ( v10 < (unsigned int)v6 );
+      }
+    }
+    else if ( (_DWORD)v6 )
+    {
+      do
+      {
+        if ( (unsigned int)v9 + a2 >= v11 )
+          break;
+        v12 = WindowsDuplicateString(*(HSTRING *)(*(_QWORD *)(a1 + 80) + 8LL * ((unsigned int)v9 + a2)), &v5[v9]);
+        if ( v12 < 0 )
+          break;
+        v9 = (unsigned int)(v9 + 1);
+      }
+      while ( (unsigned int)v9 < (unsigned int)v6 );
+    }
+  }
+  if ( v15[0] )
+  {
+    if ( *(_DWORD *)v15[0] == 1 )
+      --*(_DWORD *)(v15[0] + 8LL);
+    else
+      ReleaseSRWLockShared((PSRWLOCK)(v15[0] + 8LL));
+    v15[0] = 0LL;
+  }
+  if ( v12 < 0 )
+  {
+    if ( (_DWORD)v9 )
+    {
+      do
+      {
+        sub_1801E0930(v5++);
+        --v9;
+      }
+      while ( v9 );
+    }
+  }
+  else
+  {
+    if ( v10 )
+    {
+      for ( i = 0; i < (unsigned int)v6; ++i )
+      {
+        if ( i + a2 >= v11 )
+          break;
+        v12 = 0;
+        LODWORD(v9) = v9 + 1;
+      }
+    }
+    *a5 = v9;
+  }
+  operator delete[](v16);
+  return (unsigned int)v12;
+}

@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?GetSourceTrigger@ScenarioStateModelInst@Diagnostics@Microsoft@@QEBA?AV?$shared_ptr@VITriggerInst@Diagnostics@Microsoft@@@std@@XZ @ 0x180126090
+ * Callers:
+ *     ?SerializeTraceSnapEvent@ScenarioInst@Diagnostics@Microsoft@@QEBAXAEAVJsonBuilder@@@Z @ 0x1801F2800 (-SerializeTraceSnapEvent@ScenarioInst@Diagnostics@Microsoft@@QEBAXAEAVJsonBuilder@@@Z.c)
+ *     ?ShouldForceEscalationUpload@ScenarioInst@Diagnostics@Microsoft@@QEBA_NXZ @ 0x1801F2C58 (-ShouldForceEscalationUpload@ScenarioInst@Diagnostics@Microsoft@@QEBA_NXZ.c)
+ * Callees:
+ *     <none>
+ */
+
+_QWORD *__fastcall Microsoft::Diagnostics::ScenarioStateModelInst::GetSourceTrigger(__int64 a1, _QWORD *a2)
+{
+  __int64 v2; // r8
+  _QWORD *result; // rax
+
+  *a2 = 0LL;
+  a2[1] = 0LL;
+  v2 = *(_QWORD *)(a1 + 152);
+  if ( v2 )
+  {
+    _InterlockedIncrement((volatile signed __int32 *)(v2 + 8));
+    v2 = *(_QWORD *)(a1 + 152);
+  }
+  *a2 = *(_QWORD *)(a1 + 144);
+  result = a2;
+  a2[1] = v2;
+  return result;
+}

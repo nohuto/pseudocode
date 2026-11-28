@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?FindFirstTraceHashByScenarioId@TraceSlot@Diagnostics@Microsoft@@QEBA_KAEBU_GUID@@@Z @ 0x180256664
+ * Callers:
+ *     ?StartSlotTraceImpl@SelfDiagSlot@Diagnostics@Microsoft@@AEAAJAEBU_GUID@@0AEB_K@Z @ 0x180265EC8 (-StartSlotTraceImpl@SelfDiagSlot@Diagnostics@Microsoft@@AEAAJAEBU_GUID@@0AEB_K@Z.c)
+ * Callees:
+ *     ?FindTraceByScenarioIdAndHash@TraceSlot@Diagnostics@Microsoft@@QEBA_NAEBU_GUID@@AEB_KPEAV?$shared_ptr@UCacheTraceInfo@Diagnostics@Microsoft@@@std@@_N@Z @ 0x18001C4D0 (-FindTraceByScenarioIdAndHash@TraceSlot@Diagnostics@Microsoft@@QEBA_NAEBU_GUID@@AEB_KPEAV-$share.c)
+ *     ?_Decref@_Ref_count_base@std@@QEAAXXZ @ 0x1800331C0 (-_Decref@_Ref_count_base@std@@QEAAXXZ.c)
+ */
+
+unsigned __int64 __fastcall Microsoft::Diagnostics::TraceSlot::FindFirstTraceHashByScenarioId(
+        Microsoft::Diagnostics::TraceSlot *this,
+        const struct _GUID *a2)
+{
+  __int64 v3; // rbx
+  __int128 v4; // [rsp+30h] [rbp-18h] BYREF
+  __int64 v5; // [rsp+58h] [rbp+10h] BYREF
+
+  v5 = 0LL;
+  v4 = 0LL;
+  if ( Microsoft::Diagnostics::TraceSlot::FindTraceByScenarioIdAndHash(
+         (__int64)this,
+         (__int64)&Microsoft::Diagnostics::SelfDiagSlot::k_coalescedTraceGuid,
+         &v5,
+         &v4,
+         0) )
+  {
+    v3 = *(_QWORD *)(v4 + 24);
+    if ( *((_QWORD *)&v4 + 1) )
+      std::_Ref_count_base::_Decref(*((std::_Ref_count_base **)&v4 + 1));
+    return v3;
+  }
+  else
+  {
+    if ( *((_QWORD *)&v4 + 1) )
+      std::_Ref_count_base::_Decref(*((std::_Ref_count_base **)&v4 + 1));
+    return 0LL;
+  }
+}

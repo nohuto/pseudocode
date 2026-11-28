@@ -1,0 +1,58 @@
+/*
+ * XREFs of ?AddRef@CDefView@@UEAAKXZ @ 0x1800DA980
+ * Callers:
+ *     ?AddRef@CDefView@@W7EAAKXZ @ 0x18012CB70 (-AddRef@CDefView@@W7EAAKXZ.c)
+ *     ?AddRef@CDefView@@WBA@EAAKXZ @ 0x18012CB80 (-AddRef@CDefView@@WBA@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WBAA@EAAKXZ @ 0x18012CB90 (-AddRef@CDefView@@WBAA@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WBAI@EAAKXZ @ 0x18012CBA0 (-AddRef@CDefView@@WBAI@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WBBA@EAAKXZ @ 0x18012CBB0 (-AddRef@CDefView@@WBBA@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WBBI@EAAKXZ @ 0x18012CBC0 (-AddRef@CDefView@@WBBI@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WBCA@EAAKXZ @ 0x18012CBD0 (-AddRef@CDefView@@WBCA@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WBCI@EAAKXZ @ 0x18012CBE0 (-AddRef@CDefView@@WBCI@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WBDA@EAAKXZ @ 0x18012CBF0 (-AddRef@CDefView@@WBDA@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WBDI@EAAKXZ @ 0x18012CC00 (-AddRef@CDefView@@WBDI@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WBEA@EAAKXZ @ 0x18012CC10 (-AddRef@CDefView@@WBEA@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WBEI@EAAKXZ @ 0x18012CC20 (-AddRef@CDefView@@WBEI@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WBFA@EAAKXZ @ 0x18012CC30 (-AddRef@CDefView@@WBFA@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WBFI@EAAKXZ @ 0x18012CC40 (-AddRef@CDefView@@WBFI@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WBGA@EAAKXZ @ 0x18012CC50 (-AddRef@CDefView@@WBGA@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WBGI@EAAKXZ @ 0x18012CC60 (-AddRef@CDefView@@WBGI@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WBHA@EAAKXZ @ 0x18012CC70 (-AddRef@CDefView@@WBHA@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WBHI@EAAKXZ @ 0x18012CC80 (-AddRef@CDefView@@WBHI@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WBI@EAAKXZ @ 0x18012CC90 (-AddRef@CDefView@@WBI@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WBIA@EAAKXZ @ 0x18012CCA0 (-AddRef@CDefView@@WBIA@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WBII@EAAKXZ @ 0x18012CCB0 (-AddRef@CDefView@@WBII@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WBJA@EAAKXZ @ 0x18012CCC0 (-AddRef@CDefView@@WBJA@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WBJI@EAAKXZ @ 0x18012CCD0 (-AddRef@CDefView@@WBJI@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WCA@EAAKXZ @ 0x18012CCE0 (-AddRef@CDefView@@WCA@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WCI@EAAKXZ @ 0x18012CCF0 (-AddRef@CDefView@@WCI@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WDA@EAAKXZ @ 0x18012CD00 (-AddRef@CDefView@@WDA@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WDI@EAAKXZ @ 0x18012CD10 (-AddRef@CDefView@@WDI@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WEA@EAAKXZ @ 0x18012CD20 (-AddRef@CDefView@@WEA@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WEI@EAAKXZ @ 0x18012CD30 (-AddRef@CDefView@@WEI@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WFA@EAAKXZ @ 0x18012CD40 (-AddRef@CDefView@@WFA@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WFI@EAAKXZ @ 0x18012CD50 (-AddRef@CDefView@@WFI@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WGA@EAAKXZ @ 0x18012CD60 (-AddRef@CDefView@@WGA@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WGI@EAAKXZ @ 0x18012CD70 (-AddRef@CDefView@@WGI@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WHA@EAAKXZ @ 0x18012CD80 (-AddRef@CDefView@@WHA@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WHI@EAAKXZ @ 0x18012CD90 (-AddRef@CDefView@@WHI@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WIA@EAAKXZ @ 0x18012CDA0 (-AddRef@CDefView@@WIA@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WII@EAAKXZ @ 0x18012CDB0 (-AddRef@CDefView@@WII@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WJI@EAAKXZ @ 0x18012CDC0 (-AddRef@CDefView@@WJI@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WKA@EAAKXZ @ 0x18012CDD0 (-AddRef@CDefView@@WKA@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WKI@EAAKXZ @ 0x18012CDE0 (-AddRef@CDefView@@WKI@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WLA@EAAKXZ @ 0x18012CDF0 (-AddRef@CDefView@@WLA@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WLI@EAAKXZ @ 0x18012CE00 (-AddRef@CDefView@@WLI@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WMA@EAAKXZ @ 0x18012CE10 (-AddRef@CDefView@@WMA@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WMI@EAAKXZ @ 0x18012CE20 (-AddRef@CDefView@@WMI@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WOI@EAAKXZ @ 0x18012CE30 (-AddRef@CDefView@@WOI@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WPA@EAAKXZ @ 0x18012CE40 (-AddRef@CDefView@@WPA@EAAKXZ.c)
+ *     ?AddRef@CDefView@@WPI@EAAKXZ @ 0x18012CE50 (-AddRef@CDefView@@WPI@EAAKXZ.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CDefView::AddRef(CDefView *this)
+{
+  return (unsigned int)_InterlockedIncrement((volatile signed __int32 *)this + 113);
+}

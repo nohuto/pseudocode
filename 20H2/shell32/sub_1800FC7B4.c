@@ -1,0 +1,74 @@
+/*
+ * XREFs of sub_1800FC7B4 @ 0x1800FC7B4
+ * Callers:
+ *     sub_180032A00 @ 0x180032A00 (sub_180032A00.c)
+ *     sub_1800B27F4 @ 0x1800B27F4 (sub_1800B27F4.c)
+ *     sub_1800FA170 @ 0x1800FA170 (sub_1800FA170.c)
+ *     sub_18010C770 @ 0x18010C770 (sub_18010C770.c)
+ *     sub_1801BDFC0 @ 0x1801BDFC0 (sub_1801BDFC0.c)
+ *     sub_1801E5C40 @ 0x1801E5C40 (sub_1801E5C40.c)
+ *     sub_1801F42EC @ 0x1801F42EC (sub_1801F42EC.c)
+ *     sub_1802033C8 @ 0x1802033C8 (sub_1802033C8.c)
+ *     sub_180205020 @ 0x180205020 (sub_180205020.c)
+ *     sub_180208244 @ 0x180208244 (sub_180208244.c)
+ *     sub_180217EB0 @ 0x180217EB0 (sub_180217EB0.c)
+ *     sub_1802182C0 @ 0x1802182C0 (sub_1802182C0.c)
+ *     sub_18023E5EC @ 0x18023E5EC (sub_18023E5EC.c)
+ *     sub_18023EDB4 @ 0x18023EDB4 (sub_18023EDB4.c)
+ *     sub_18023F4D0 @ 0x18023F4D0 (sub_18023F4D0.c)
+ *     sub_180242ED8 @ 0x180242ED8 (sub_180242ED8.c)
+ *     sub_180243960 @ 0x180243960 (sub_180243960.c)
+ *     sub_180257A00 @ 0x180257A00 (sub_180257A00.c)
+ *     sub_1802581C0 @ 0x1802581C0 (sub_1802581C0.c)
+ *     sub_18025CFA0 @ 0x18025CFA0 (sub_18025CFA0.c)
+ *     sub_180262808 @ 0x180262808 (sub_180262808.c)
+ *     SHELL32_876 @ 0x180267470 (SHELL32_876.c)
+ *     sub_1802BD164 @ 0x1802BD164 (sub_1802BD164.c)
+ *     sub_1802BD1F8 @ 0x1802BD1F8 (sub_1802BD1F8.c)
+ *     sub_1802FE950 @ 0x1802FE950 (sub_1802FE950.c)
+ *     sub_1802FFC18 @ 0x1802FFC18 (sub_1802FFC18.c)
+ *     sub_1802FFCB0 @ 0x1802FFCB0 (sub_1802FFCB0.c)
+ *     sub_1802FFD48 @ 0x1802FFD48 (sub_1802FFD48.c)
+ *     sub_18031F2D0 @ 0x18031F2D0 (sub_18031F2D0.c)
+ *     sub_1803221D8 @ 0x1803221D8 (sub_1803221D8.c)
+ *     sub_18034B190 @ 0x18034B190 (sub_18034B190.c)
+ *     sub_18034BB50 @ 0x18034BB50 (sub_18034BB50.c)
+ *     sub_18034DF60 @ 0x18034DF60 (sub_18034DF60.c)
+ *     sub_180369560 @ 0x180369560 (sub_180369560.c)
+ *     sub_1803BA428 @ 0x1803BA428 (sub_1803BA428.c)
+ *     sub_1803BA558 @ 0x1803BA558 (sub_1803BA558.c)
+ *     sub_1803BA6BC @ 0x1803BA6BC (sub_1803BA6BC.c)
+ *     sub_1803BA7F8 @ 0x1803BA7F8 (sub_1803BA7F8.c)
+ *     sub_1803C0EDC @ 0x1803C0EDC (sub_1803C0EDC.c)
+ *     sub_1803CF6AC @ 0x1803CF6AC (sub_1803CF6AC.c)
+ *     sub_1803CF750 @ 0x1803CF750 (sub_1803CF750.c)
+ *     sub_1804206C4 @ 0x1804206C4 (sub_1804206C4.c)
+ *     sub_18042239C @ 0x18042239C (sub_18042239C.c)
+ *     sub_18045B8C8 @ 0x18045B8C8 (sub_18045B8C8.c)
+ *     sub_180486A2C @ 0x180486A2C (sub_180486A2C.c)
+ *     sub_180486FC8 @ 0x180486FC8 (sub_180486FC8.c)
+ *     sub_18048FC30 @ 0x18048FC30 (sub_18048FC30.c)
+ *     sub_18048FC90 @ 0x18048FC90 (sub_18048FC90.c)
+ *     sub_18048FCF0 @ 0x18048FCF0 (sub_18048FCF0.c)
+ *     sub_18048FD50 @ 0x18048FD50 (sub_18048FD50.c)
+ *     sub_18048FD90 @ 0x18048FD90 (sub_18048FD90.c)
+ *     sub_18048FDF0 @ 0x18048FDF0 (sub_18048FDF0.c)
+ *     sub_180493360 @ 0x180493360 (sub_180493360.c)
+ *     sub_1804933E4 @ 0x1804933E4 (sub_1804933E4.c)
+ *     sub_1804A24E0 @ 0x1804A24E0 (sub_1804A24E0.c)
+ *     sub_180522DC4 @ 0x180522DC4 (sub_180522DC4.c)
+ * Callees:
+ *     sub_18009ED20 @ 0x18009ED20 (sub_18009ED20.c)
+ */
+
+__int64 __fastcall sub_1800FC7B4(__int64 *a1, __int64 a2)
+{
+  int v2; // eax
+  unsigned int v3; // ecx
+
+  v2 = sub_18009ED20(*a1, 0x7FFFFFFF, a2);
+  v3 = -2147024882;
+  if ( v2 != -1 )
+    return 0;
+  return v3;
+}

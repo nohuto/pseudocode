@@ -1,0 +1,73 @@
+/*
+ * XREFs of sub_1803AC6D0 @ 0x1803AC6D0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x18012D900 (_guard_dispatch_icall_nop.c)
+ *     sub_18031BAEC @ 0x18031BAEC (sub_18031BAEC.c)
+ */
+
+__int64 __fastcall sub_1803AC6D0(__int64 a1, _DWORD *a2, _QWORD *a3)
+{
+  unsigned int v5; // edi
+  __int64 v6; // rdx
+  _QWORD *v7; // r8
+  __int64 v9; // r15
+  __int64 v10; // rbx
+  _QWORD *v11; // rsi
+  _DWORD *v12; // rcx
+  int v13; // ebp
+  int v14; // eax
+
+  v5 = 0;
+  if ( sub_18031BAEC(a2) )
+  {
+    if ( v7 )
+    {
+      *v7 = v6;
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 8LL))(v6);
+      return v5;
+    }
+    return 2147500035LL;
+  }
+  v9 = v6 + 16;
+  if ( v6 == -16 )
+    return (unsigned int)-2147024809;
+  if ( !a3 )
+    return (unsigned int)-2147467261;
+  *v7 = 0LL;
+  if ( !*a2 && !a2[1] && a2[2] == 192 && a2[3] == 1174405120 )
+  {
+    v10 = v6 + 32;
+    goto LABEL_13;
+  }
+  v11 = &unk_1805B15A0;
+  while ( 1 )
+  {
+    v12 = (_DWORD *)*(v11 - 2);
+    if ( v12 )
+    {
+      v13 = 0;
+      if ( *v12 != *a2 || v12[1] != a2[1] || v12[2] != a2[2] || v12[3] != a2[3] )
+        goto LABEL_25;
+    }
+    else
+    {
+      v13 = 1;
+    }
+    if ( *v11 == 1LL )
+      break;
+    v14 = ((__int64 (__fastcall *)(__int64, _DWORD *, _QWORD *, _QWORD))*v11)(v9, a2, a3, *(v11 - 1));
+    if ( !v14 || !v13 && v14 < 0 )
+      return (unsigned int)v14;
+LABEL_25:
+    v11 += 3;
+    if ( !*v11 )
+      return (unsigned int)-2147467262;
+  }
+  v10 = v9 + *(v11 - 1);
+LABEL_13:
+  (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 8LL))(v10);
+  *a3 = v10;
+  return v5;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of _re2::DFA::InlinedSearchLoop_0_1_0__::_1_::dtor$4 @ 0x18032A27A
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall re2::DFA::InlinedSearchLoop_0_1_0__::_1_::dtor_4(__int64 a1, __int64 a2)
+{
+  re2::DFA::StateSaver::~StateSaver((void **)(a2 + 72));
+}

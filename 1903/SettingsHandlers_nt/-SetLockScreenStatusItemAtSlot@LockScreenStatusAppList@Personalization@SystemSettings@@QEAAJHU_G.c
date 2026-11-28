@@ -1,0 +1,88 @@
+/*
+ * XREFs of ?SetLockScreenStatusItemAtSlot@LockScreenStatusAppList@Personalization@SystemSettings@@QEAAJHU_GUID@@@Z @ 0x18015DA00
+ * Callers:
+ *     ?SetValue@LockScreenStatusSlot@Personalization@SystemSettings@@UEAAJPEAUHSTRING__@@PEAUIInspectable@@@Z @ 0x18015DCF0 (-SetValue@LockScreenStatusSlot@Personalization@SystemSettings@@UEAAJPEAUHSTRING__@@PEAUIInspecta.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180013414 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     _guard_dispatch_icall_nop @ 0x1800A0DF0 (_guard_dispatch_icall_nop.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1800ACD68 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?RefreshSlots@LockScreenStatusAppList@Personalization@SystemSettings@@AEAAJXZ @ 0x18015D2D0 (-RefreshSlots@LockScreenStatusAppList@Personalization@SystemSettings@@AEAAJXZ.c)
+ *     ?GetTileManager@LockScreenSingleton@Personalization@SystemSettings@@QEAAJPEAPEAUILockScreenSettingsTileManager@lockframework@@@Z @ 0x180177B58 (-GetTileManager@LockScreenSingleton@Personalization@SystemSettings@@QEAAJPEAPEAUILockScreenSetti.c)
+ */
+
+__int64 __fastcall SystemSettings::Personalization::LockScreenStatusAppList::SetLockScreenStatusItemAtSlot(
+        SystemSettings::Personalization::LockScreenStatusAppList *this,
+        int a2,
+        struct _GUID *a3)
+{
+  __int64 *v3; // rbx
+  __int64 v5; // rcx
+  SystemSettings::Personalization::LockScreenSingleton *v8; // rcx
+  int TileManager; // esi
+  __int64 v10; // rdx
+  char v12; // r9
+  __int64 v13; // r8
+  int refreshed; // ebx
+  __int64 v15; // rdx
+  int v16[4]; // [rsp+20h] [rbp-28h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+  char v18; // [rsp+50h] [rbp+8h] BYREF
+
+  v3 = (__int64 *)((char *)this + 264);
+  v5 = *((_QWORD *)this + 33);
+  if ( !v5 )
+  {
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v3);
+    TileManager = SystemSettings::Personalization::LockScreenSingleton::GetTileManager(
+                    v8,
+                    (struct lockframework::ILockScreenSettingsTileManager **)v3);
+    if ( TileManager < 0 )
+    {
+      v10 = 450LL;
+LABEL_4:
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        v10,
+        (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\lockscreenstatusitems.cpp",
+        (const char *)(unsigned int)TileManager);
+      return (unsigned int)TileManager;
+    }
+    v5 = *v3;
+    if ( !*v3 )
+      return 1LL;
+  }
+  v18 = 0;
+  TileManager = (*(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)v5 + 72LL))(v5, &v18);
+  if ( TileManager < 0 )
+  {
+    v10 = 454LL;
+    goto LABEL_4;
+  }
+  if ( !*((_BYTE *)this + 248) || !v18 )
+    return 1LL;
+  v12 = *((_BYTE *)this + 249);
+  *(struct _GUID *)v16 = *a3;
+  v13 = (a2 + 1) & (unsigned int)-(v12 != 0);
+  LODWORD(v13) = v13 | 0x10000;
+  if ( v12 )
+    v13 = (a2 + 1) & (unsigned int)-(v12 != 0);
+  refreshed = (*(__int64 (__fastcall **)(__int64, int *, __int64))(*(_QWORD *)*v3 + 104LL))(*v3, v16, v13);
+  if ( refreshed < 0 )
+  {
+    v15 = 457LL;
+LABEL_14:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      v15,
+      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\lockscreenstatusitems.cpp",
+      (const char *)(unsigned int)refreshed);
+    return (unsigned int)refreshed;
+  }
+  refreshed = SystemSettings::Personalization::LockScreenStatusAppList::RefreshSlots(this);
+  if ( refreshed < 0 )
+  {
+    v15 = 459LL;
+    goto LABEL_14;
+  }
+  return 0LL;
+}

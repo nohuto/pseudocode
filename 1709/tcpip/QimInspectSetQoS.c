@@ -1,0 +1,81 @@
+/*
+ * XREFs of QimInspectSetQoS @ 0x1C015B0C8
+ * Callers:
+ *     TcpSetSockOptListener @ 0x1C0011878 (TcpSetSockOptListener.c)
+ *     TcpSetSockOptTcb @ 0x1C00708C0 (TcpSetSockOptTcb.c)
+ *     TcpSetSockOptEndpoint @ 0x1C0072C2C (TcpSetSockOptEndpoint.c)
+ *     UdpSetSockOptEndpoint @ 0x1C00739D4 (UdpSetSockOptEndpoint.c)
+ * Callees:
+ *     EQoSCreateQoSFlow @ 0x1C0161EDC (EQoSCreateQoSFlow.c)
+ *     EQoSDeleteQoSFlow @ 0x1C01620AC (EQoSDeleteQoSFlow.c)
+ *     EQoSDereferenceQoSFlow @ 0x1C0162108 (EQoSDereferenceQoSFlow.c)
+ */
+
+__int64 __fastcall QimInspectSetQoS(__int64 a1, __int64 a2, __int64 a3)
+{
+  __int64 v3; // rbx
+  int v4; // r9d
+  int v5; // ecx
+  __int64 result; // rax
+  _QWORD *PoolWithTag; // rax
+  __int64 *v8; // rdx
+  __int64 v9; // rbx
+  struct _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+40h] [rbp-28h] BYREF
+  __int64 v11; // [rsp+70h] [rbp+8h] BYREF
+
+  v3 = a1 + 640;
+  v4 = 0;
+  v5 = *(_DWORD *)(a1 + 656);
+  if ( (v5 & 1) != 0 )
+  {
+    if ( (v5 & 0x200) != 0 )
+    {
+      v4 = 1;
+    }
+    else if ( (v5 & 0x400) != 0 )
+    {
+      v4 = 2;
+    }
+  }
+  else if ( (v5 & 2) != 0 )
+  {
+    if ( (v5 & 0x200) != 0 )
+    {
+      v4 = 3;
+    }
+    else if ( (v5 & 0x400) != 0 )
+    {
+      v4 = 4;
+    }
+  }
+  v11 = 0LL;
+  result = EQoSCreateQoSFlow((unsigned int)&v11, a2, a3, v4, a2, a3);
+  if ( (int)result >= 0 )
+  {
+    KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)v3, &LockHandle);
+    while ( *(_DWORD *)(v3 + 8) )
+      ;
+    if ( !*(_QWORD *)(v3 + 24) )
+    {
+      PoolWithTag = ExAllocatePoolWithTag((POOL_TYPE)512, 0x18uLL, 0x65535145u);
+      *(_QWORD *)(v3 + 24) = PoolWithTag;
+      if ( !PoolWithTag )
+      {
+        KeReleaseInStackQueuedSpinLock(&LockHandle);
+        EQoSDeleteQoSFlow(v11);
+        return 3221225495LL;
+      }
+      *PoolWithTag = 0LL;
+      PoolWithTag[1] = 0LL;
+      PoolWithTag[2] = 0LL;
+    }
+    v8 = *(__int64 **)(v3 + 24);
+    v9 = *v8;
+    *v8 = v11;
+    KeReleaseInStackQueuedSpinLock(&LockHandle);
+    if ( v9 )
+      EQoSDereferenceQoSFlow(v9);
+    return 0LL;
+  }
+  return result;
+}

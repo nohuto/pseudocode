@@ -1,0 +1,52 @@
+/*
+ * XREFs of McGenEventWrite_EventWriteTransfer @ 0x180151968
+ * Callers:
+ *     McTemplateU0zt_EventWriteTransfer @ 0x1801518C4 (McTemplateU0zt_EventWriteTransfer.c)
+ *     McTemplateU0zqqd_EventWriteTransfer @ 0x18017A390 (McTemplateU0zqqd_EventWriteTransfer.c)
+ *     McTemplateU0zx_EventWriteTransfer @ 0x1801852D0 (McTemplateU0zx_EventWriteTransfer.c)
+ *     McTemplateU0zxxqqq_EventWriteTransfer @ 0x180185378 (McTemplateU0zxxqqq_EventWriteTransfer.c)
+ *     McTemplateU0zq_EventWriteTransfer @ 0x180192B48 (McTemplateU0zq_EventWriteTransfer.c)
+ *     McTemplateU0zztx_EventWriteTransfer @ 0x1801BD094 (McTemplateU0zztx_EventWriteTransfer.c)
+ *     ?SetTelemetryOptInLevel@UtcApiManager@Diagnostics@Microsoft@@QEAAJW4TelemetryLevel@@@Z @ 0x1801CEFA4 (-SetTelemetryOptInLevel@UtcApiManager@Diagnostics@Microsoft@@QEAAJW4TelemetryLevel@@@Z.c)
+ *     McTemplateU0zzq_EventWriteTransfer @ 0x1801D2CC4 (McTemplateU0zzq_EventWriteTransfer.c)
+ *     McTemplateU0zzqq_EventWriteTransfer @ 0x1801D2DA0 (McTemplateU0zzqq_EventWriteTransfer.c)
+ *     McTemplateU0zzqqq_EventWriteTransfer @ 0x1801D2E88 (McTemplateU0zzqqq_EventWriteTransfer.c)
+ *     McTemplateU0zzzzztzzzzdz_EventWriteTransfer @ 0x180247044 (McTemplateU0zzzzztzzzzdz_EventWriteTransfer.c)
+ *     McTemplateU0zqqx_EventWriteTransfer @ 0x180263ED4 (McTemplateU0zqqx_EventWriteTransfer.c)
+ *     McTemplateU0zqqxqqq_EventWriteTransfer @ 0x180263FA0 (McTemplateU0zqqxqqq_EventWriteTransfer.c)
+ *     McTemplateU0zqqxqqtqq_EventWriteTransfer @ 0x180264098 (McTemplateU0zqqxqqtqq_EventWriteTransfer.c)
+ *     McTemplateU0zQ4_EventWriteTransfer @ 0x180266960 (McTemplateU0zQ4_EventWriteTransfer.c)
+ *     McTemplateU0zqg_EventWriteTransfer @ 0x1802669FC (McTemplateU0zqg_EventWriteTransfer.c)
+ *     McTemplateU0zz_EventWriteTransfer @ 0x180267520 (McTemplateU0zz_EventWriteTransfer.c)
+ * Callees:
+ *     <none>
+ */
+
+ULONG __fastcall McGenEventWrite_EventWriteTransfer(
+        REGHANDLE *a1,
+        const EVENT_DESCRIPTOR *a2,
+        __int64 a3,
+        ULONG a4,
+        PEVENT_DATA_DESCRIPTOR UserData)
+{
+  unsigned __int16 *v5; // r10
+  int v6; // eax
+  int v8; // r9d
+
+  v5 = (unsigned __int16 *)a1[1];
+  v6 = 0;
+  if ( v5 )
+  {
+    *(_QWORD *)UserData = v5;
+    v6 = 2;
+    v8 = *v5;
+  }
+  else
+  {
+    *(_QWORD *)UserData = 0LL;
+    v8 = 0;
+  }
+  *((_DWORD *)UserData + 2) = v8;
+  *((_DWORD *)UserData + 3) = v6;
+  return EventWriteTransfer(*a1, a2, 0LL, 0LL, a4, UserData);
+}

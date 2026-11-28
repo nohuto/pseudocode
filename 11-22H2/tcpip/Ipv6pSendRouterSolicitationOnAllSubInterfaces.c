@@ -1,0 +1,28 @@
+/*
+ * XREFs of Ipv6pSendRouterSolicitationOnAllSubInterfaces @ 0x1C009CED4
+ * Callers:
+ *     Ipv6pRouterDiscoveryTimeout @ 0x1C0090AD0 (Ipv6pRouterDiscoveryTimeout.c)
+ * Callees:
+ *     IppGetNextSubInterfaceOnInterface @ 0x1C009D0D0 (IppGetNextSubInterfaceOnInterface.c)
+ *     Ipv6pSendRouterSolicitationOnSubInterface @ 0x1C009D1A4 (Ipv6pSendRouterSolicitationOnSubInterface.c)
+ */
+
+__int64 __fastcall Ipv6pSendRouterSolicitationOnAllSubInterfaces(__int64 a1, __int64 a2, __int64 a3)
+{
+  __int64 v4; // rbx
+  __int64 result; // rax
+  __int64 v8; // [rsp+48h] [rbp+20h] BYREF
+
+  v8 = 0LL;
+  v4 = 0LL;
+  while ( 1 )
+  {
+    result = IppGetNextSubInterfaceOnInterface(a1, &v8, v4);
+    v4 = result;
+    if ( !result )
+      break;
+    v8 = *(_QWORD *)(result + 16);
+    Ipv6pSendRouterSolicitationOnSubInterface(result, a2, a3);
+  }
+  return result;
+}

@@ -1,0 +1,28 @@
+/*
+ * XREFs of ??RAddWorkFireAction@Diagnostics@Microsoft@@QEBAXXZ @ 0x18010BCC4
+ * Callers:
+ *     ?_Do_call@?$_Func_impl_no_alloc@VAddWorkFireAction@Diagnostics@Microsoft@@X$$V@std@@EEAAXXZ @ 0x180142830 (-_Do_call@-$_Func_impl_no_alloc@VAddWorkFireAction@Diagnostics@Microsoft@@X$$V@std@@EEAAXXZ.c)
+ * Callees:
+ *     ?AddWork@AsimovUploadQueue@Diagnostics@Microsoft@@QEAAXVTriggerLatency@23@@Z @ 0x18010BCE4 (-AddWork@AsimovUploadQueue@Diagnostics@Microsoft@@QEAAXVTriggerLatency@23@@Z.c)
+ */
+
+__int64 Microsoft::Diagnostics::AddWorkFireAction::operator()()
+{
+  __int64 result; // rax
+  const char *v1; // r9
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  try
+  {
+    result = Microsoft::Diagnostics::AsimovUploadQueue::AddWork();
+  }
+  catch ( ... )
+  {
+    return wil::details::in1diag3::Log_CaughtException(
+             retaddr,
+             (void *)0x20,
+             (unsigned int)"onecore\\base\\telemetry\\utc\\service\\asimov\\asimovuploadqueue.cpp",
+             v1);
+  }
+  return result;
+}

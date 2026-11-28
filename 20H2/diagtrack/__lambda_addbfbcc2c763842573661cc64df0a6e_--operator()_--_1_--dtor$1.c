@@ -1,0 +1,12 @@
+/*
+ * XREFs of __lambda_addbfbcc2c763842573661cc64df0a6e_::operator()_::_1_::dtor$1 @ 0x1802B93E7
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall _lambda_addbfbcc2c763842573661cc64df0a6e_::operator()_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  std::optional<Microsoft::Diagnostics::ReadResult>::~optional<Microsoft::Diagnostics::ReadResult>((Microsoft::Diagnostics::ReadResult *)(a2 + 80));
+}

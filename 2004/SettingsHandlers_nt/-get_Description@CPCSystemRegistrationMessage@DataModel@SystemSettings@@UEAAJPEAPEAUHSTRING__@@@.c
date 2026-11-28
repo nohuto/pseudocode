@@ -1,0 +1,41 @@
+/*
+ * XREFs of ?get_Description@CPCSystemRegistrationMessage@DataModel@SystemSettings@@UEAAJPEAPEAUHSTRING__@@@Z @ 0x180088180
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GetResourceStringById@DataModel@SystemSettings@@YAJPEBGPEAPEAUHSTRING__@@@Z @ 0x18005D0F4 (-GetResourceStringById@DataModel@SystemSettings@@YAJPEBGPEAPEAUHSTRING__@@@Z.c)
+ *     ?CheckToBreakOnFailure@?$CBreakOnFailureT@VCEmptyType@@@@SAXJ@Z @ 0x18008DC20 (-CheckToBreakOnFailure@-$CBreakOnFailureT@VCEmptyType@@@@SAXJ@Z.c)
+ *     ?LogHResultEvent@?$CChkMacroETWLoggerT@VCEmptyType@@@@SAXJ@Z @ 0x18008DC94 (-LogHResultEvent@-$CChkMacroETWLoggerT@VCEmptyType@@@@SAXJ@Z.c)
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CPCSystemRegistrationMessage::get_Description(
+        SystemSettings::DataModel::CPCSystemRegistrationMessage *this,
+        HSTRING *a2,
+        HSTRING *a3)
+{
+  unsigned int v3; // ebx
+  __int64 v4; // rcx
+  int ResourceStringById; // eax
+
+  if ( !a2 )
+  {
+    v3 = -2147024809;
+    v4 = 2147942487LL;
+LABEL_5:
+    CBreakOnFailureT<CEmptyType>::CheckToBreakOnFailure(v4);
+    goto LABEL_6;
+  }
+  ResourceStringById = SystemSettings::DataModel::GetResourceStringById(
+                         (SystemSettings::DataModel *)L"SystemSettings_PCSystem_RegistrationMessage",
+                         a2,
+                         a3);
+  v3 = ResourceStringById;
+  if ( ResourceStringById < 0 )
+  {
+    v4 = (unsigned int)ResourceStringById;
+    goto LABEL_5;
+  }
+LABEL_6:
+  CChkMacroETWLoggerT<CEmptyType>::LogHResultEvent(v3);
+  return v3;
+}

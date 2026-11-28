@@ -1,0 +1,44 @@
+/*
+ * XREFs of ?_DiskToolsDlgProc@@YA_JPEAUHWND__@@I_K_J@Z @ 0x180320170
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_DiskToolsCommand@@YAHPEAUDRIVEPROPSHEETPAGE@@_K_J@Z @ 0x18031FF4C (-_DiskToolsCommand@@YAHPEAUDRIVEPROPSHEETPAGE@@_K_J@Z.c)
+ *     ?_DiskToolsPrshtInit@@YAXPEAUDRIVEPROPSHEETPAGE@@@Z @ 0x180320238 (-_DiskToolsPrshtInit@@YAXPEAUDRIVEPROPSHEETPAGE@@@Z.c)
+ */
+
+__int64 __fastcall _DiskToolsDlgProc(HWND hWnd, int a2, __int16 a3, LONG_PTR a4)
+{
+  HWND *WindowLongPtrW; // rax
+  int v9; // ebx
+  int v10; // ebx
+  int v11; // ebx
+
+  WindowLongPtrW = (HWND *)GetWindowLongPtrW(hWnd, 16);
+  v9 = a2 - 6;
+  if ( v9 )
+  {
+    v10 = v9 - 72;
+    if ( v10 )
+    {
+      v11 = v10 - 194;
+      if ( v11 )
+      {
+        if ( v11 == 1 )
+          return (int)_DiskToolsCommand(WindowLongPtrW, a3);
+        return 0LL;
+      }
+      SetWindowLongPtrW(hWnd, 16, a4);
+      *(_QWORD *)(a4 + 128) = hWnd;
+      _DiskToolsPrshtInit((struct DRIVEPROPSHEETPAGE *)a4);
+      return 1LL;
+    }
+    if ( *(_DWORD *)(a4 + 16) == -202 || *(_DWORD *)(a4 + 16) == -200 )
+      return 1LL;
+  }
+  else if ( a3 && WindowLongPtrW )
+  {
+    _DiskToolsPrshtInit((struct DRIVEPROPSHEETPAGE *)WindowLongPtrW);
+  }
+  return 0LL;
+}

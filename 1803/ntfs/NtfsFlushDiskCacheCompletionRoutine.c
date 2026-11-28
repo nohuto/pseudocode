@@ -1,0 +1,15 @@
+/*
+ * XREFs of NtfsFlushDiskCacheCompletionRoutine @ 0x1C0022060
+ * Callers:
+ *     <none>
+ * Callees:
+ *     NtfsStatusTraceAndDebugInternal @ 0x1C002C6C8 (NtfsStatusTraceAndDebugInternal.c)
+ */
+
+__int64 __fastcall NtfsFlushDiskCacheCompletionRoutine(__int64 a1, __int64 a2, struct _KEVENT *a3)
+{
+  KeSetEvent(a3, 0, 0);
+  if ( NtfsStatusDebugFlags )
+    NtfsStatusTraceAndDebugInternal(0LL, 3221225494LL, 1704426LL);
+  return 3221225494LL;
+}

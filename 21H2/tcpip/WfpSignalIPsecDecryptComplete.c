@@ -1,0 +1,20 @@
+/*
+ * XREFs of WfpSignalIPsecDecryptComplete @ 0x1C012A73C
+ * Callers:
+ *     IPSecNlReceiveDeTunneledDatagram @ 0x1C0249134 (IPSecNlReceiveDeTunneledDatagram.c)
+ * Callees:
+ *     WfpReportError @ 0x1C0065394 (WfpReportError.c)
+ *     WfpSignalIPsecDecryptCompleteInternal @ 0x1C012A7A4 (WfpSignalIPsecDecryptCompleteInternal.c)
+ */
+
+__int64 __fastcall WfpSignalIPsecDecryptComplete(int a1, int a2, int a3)
+{
+  __int64 v3; // rax
+  __int64 v4; // rbx
+
+  v3 = WfpSignalIPsecDecryptCompleteInternal(a1, a2, a3, 0, 0LL);
+  v4 = v3;
+  if ( v3 )
+    WfpReportError(v3, (int)"WfpSignalIPsecDecryptComplete");
+  return v4;
+}

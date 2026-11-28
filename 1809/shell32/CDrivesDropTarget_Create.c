@@ -1,0 +1,49 @@
+/*
+ * XREFs of CDrivesDropTarget_Create @ 0x1801078AC
+ * Callers:
+ *     SHELL32_CDrivesDropTarget_Create @ 0x1801078A0 (SHELL32_CDrivesDropTarget_Create.c)
+ * Callees:
+ *     ?HAllocAndZero@DirectUI@@YAPEAX_K@Z @ 0x180050480 (-HAllocAndZero@DirectUI@@YAPEAX_K@Z.c)
+ *     ?_Init@CIDLDropTarget@@QEAAJPEBU_ITEMIDLIST_ABSOLUTE@@@Z @ 0x180107A0C (-_Init@CIDLDropTarget@@QEAAJPEBU_ITEMIDLIST_ABSOLUTE@@@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x180122960 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CDrivesDropTarget_Create(__int64 a1, const struct _ITEMIDLIST_ABSOLUTE *a2, _QWORD *a3)
+{
+  CIDLDropTarget *v6; // rax
+  CIDLDropTarget *v7; // rbx
+  int v8; // edi
+
+  *a3 = 0LL;
+  v6 = (CIDLDropTarget *)DirectUI::HAllocAndZero((DirectUI *)0x50);
+  v7 = v6;
+  if ( v6 )
+  {
+    *((_QWORD *)v6 + 2) = 0LL;
+    *((_QWORD *)v6 + 1) = &CObjectWithSite::`vftable';
+    *((_QWORD *)v6 + 5) = 0LL;
+    *(_QWORD *)v6 = &CDrivesDropTarget::`vftable'{for `IDropTarget'};
+    *((_QWORD *)v6 + 1) = &CIDLDropTarget::`vftable'{for `CObjectWithSite'};
+    *((_DWORD *)v6 + 6) = 1;
+    *((_QWORD *)v6 + 4) = a1;
+  }
+  else
+  {
+    v7 = 0LL;
+  }
+  if ( v7 )
+  {
+    v8 = CIDLDropTarget::_Init(v7, a2);
+    if ( v8 >= 0 )
+      v8 = (**(__int64 (__fastcall ***)(CIDLDropTarget *, GUID *, _QWORD *))v7)(
+             v7,
+             &GUID_00000122_0000_0000_c000_000000000046,
+             a3);
+    (*(void (__fastcall **)(CIDLDropTarget *))(*(_QWORD *)v7 + 16LL))(v7);
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return (unsigned int)v8;
+}

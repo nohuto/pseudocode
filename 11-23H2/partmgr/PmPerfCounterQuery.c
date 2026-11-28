@@ -1,16 +1,16 @@
 /*
- * XREFs of PmPerfCounterQuery @ 0x1C001D5B0
+ * XREFs of PmPerfCounterQuery @ 0x1C001EA30
  * Callers:
- *     PmIoctlGetPerformanceInfo @ 0x1C001D4F8 (PmIoctlGetPerformanceInfo.c)
+ *     PmIoctlGetPerformanceInfo @ 0x1C001E978 (PmIoctlGetPerformanceInfo.c)
  * Callees:
- *     PmPerfCounterIdleUpdate @ 0x1C00042C0 (PmPerfCounterIdleUpdate.c)
- *     memset @ 0x1C000BA40 (memset.c)
+ *     PmPerfCounterIdleUpdate @ 0x1C0004310 (PmPerfCounterIdleUpdate.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
  */
 
 LONG __fastcall PmPerfCounterQuery(PRKMUTEX Mutex, int a2, _DWORD *a3)
 {
   char v6; // r15
-  unsigned int v7; // ebp
+  unsigned __int32 v7; // ebp
   int Flink_high; // eax
   ULONG64 v9; // rbx
   __int64 v10; // rcx

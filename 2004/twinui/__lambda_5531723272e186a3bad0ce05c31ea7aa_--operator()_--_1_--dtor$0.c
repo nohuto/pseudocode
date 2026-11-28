@@ -1,0 +1,12 @@
+/*
+ * XREFs of __lambda_5531723272e186a3bad0ce05c31ea7aa_::operator()_::_1_::dtor$0 @ 0x1802F4A9D
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall _lambda_5531723272e186a3bad0ce05c31ea7aa_::operator()_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  Microsoft::WRL::ComPtr<IComponentUIEventHandler>::~ComPtr<IComponentUIEventHandler>((__int64 *)(a2 + 80));
+}

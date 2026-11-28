@@ -1,0 +1,61 @@
+/*
+ * XREFs of ??1?$_Tree_alloc@$0A@U?$_Tree_base_types@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@H@std@@V?$allocator@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@H@std@@@2@@std@@@std@@QEAA@XZ @ 0x180127278
+ * Callers:
+ *     _CLanguageFeaturesOnDemandSingleton::CLanguageFeaturesOnDemandSingleton_::_1_::dtor$8 @ 0x1800176EB (_CLanguageFeaturesOnDemandSingleton--CLanguageFeaturesOnDemandSingleton_--_1_--dtor$8.c)
+ *     _CLanguageFeaturesOnDemandSingleton::CLanguageFeaturesOnDemandSingleton_::_1_::dtor$7 @ 0x1800176F7 (_CLanguageFeaturesOnDemandSingleton--CLanguageFeaturesOnDemandSingleton_--_1_--dtor$7.c)
+ *     _CLanguageFeaturesOnDemandSingleton::CLanguageFeaturesOnDemandSingleton_::_1_::dtor$6 @ 0x180017703 (_CLanguageFeaturesOnDemandSingleton--CLanguageFeaturesOnDemandSingleton_--_1_--dtor$6.c)
+ *     _SystemSettings::DataModel::CBatterySaverUsageDataSingleton::CBatterySaverUsageDataSingleton_::_1_::dtor$8 @ 0x18001779C (_SystemSettings--DataModel--CBatterySaverUsageDataSingleton--CBatterySaverUsageData_ea_18001779C.c)
+ *     _SystemSettings::DataModel::CBatterySaverUsageDataSingleton::CBatterySaverUsageDataSingleton_::_1_::dtor$7 @ 0x1800177A8 (_SystemSettings--DataModel--CBatterySaverUsageDataSingleton--CBatterySaverUsageData_ea_1800177A8.c)
+ *     _SystemSettings::DataModel::CBatterySaverUsageDataSingleton::CBatterySaverUsageDataSingleton_::_1_::dtor$6 @ 0x1800177B4 (_SystemSettings--DataModel--CBatterySaverUsageDataSingleton--CBatterySaverUsageData_ea_1800177B4.c)
+ *     _SystemSettings::DataModel::CBatterySaverUsageDataSingleton::CBatterySaverUsageDataSingleton_::_1_::dtor$12 @ 0x1800177DF (_SystemSettings--DataModel--CBatterySaverUsageDataSingleton--CBatterySaverUsageData_ea_1800177DF.c)
+ *     _SystemSettings::DataModel::CBatterySaverUsageDataSingleton::CBatterySaverUsageDataSingleton_::_1_::dtor$11 @ 0x1800177EB (_SystemSettings--DataModel--CBatterySaverUsageDataSingleton--CBatterySaverUsageData_ea_1800177EB.c)
+ *     _SystemSettings::DataModel::CBatterySaverUsageDataSingleton::CBatterySaverUsageDataSingleton_::_1_::dtor$10 @ 0x1800177F7 (_SystemSettings--DataModel--CBatterySaverUsageDataSingleton--CBatterySaverUsageData_ea_1800177F7.c)
+ *     _SystemSettings::DataModel::CBatterySaverUsageDataSingleton::CBatterySaverUsageDataSingleton_::_1_::dtor$16 @ 0x180017822 (_SystemSettings--DataModel--CBatterySaverUsageDataSingleton--CBatterySaverUsageData_ea_180017822.c)
+ *     _SystemSettings::DataModel::CBatterySaverUsageDataSingleton::CBatterySaverUsageDataSingleton_::_1_::dtor$15 @ 0x18001782E (_SystemSettings--DataModel--CBatterySaverUsageDataSingleton--CBatterySaverUsageData_ea_18001782E.c)
+ *     _SystemSettings::DataModel::CBatterySaverUsageDataSingleton::CBatterySaverUsageDataSingleton_::_1_::dtor$14 @ 0x18001783A (_SystemSettings--DataModel--CBatterySaverUsageDataSingleton--CBatterySaverUsageData_ea_18001783A.c)
+ *     _SystemSettings::DataModel::CBatterySaverBGCapabilitySingleton::CBatterySaverBGCapabilitySingleton_::_1_::dtor$8 @ 0x1800178DC (_SystemSettings--DataModel--CBatterySaverBGCapabilitySingleton--CBatterySaverBGCapa_ea_1800178DC.c)
+ *     _SystemSettings::DataModel::CBatterySaverBGCapabilitySingleton::CBatterySaverBGCapabilitySingleton_::_1_::dtor$7 @ 0x1800178E8 (_SystemSettings--DataModel--CBatterySaverBGCapabilitySingleton--CBatterySaverBGCapa_ea_1800178E8.c)
+ *     _SystemSettings::DataModel::CBatterySaverBGCapabilitySingleton::CBatterySaverBGCapabilitySingleton_::_1_::dtor$6 @ 0x1800178F4 (_SystemSettings--DataModel--CBatterySaverBGCapabilitySingleton--CBatterySaverBGCapa_ea_1800178F4.c)
+ *     _SystemSettings::DataModel::CBatterySaverBGCapabilitySingleton::CBatterySaverBGCapabilitySingleton_::_1_::dtor$12 @ 0x18001791F (_SystemSettings--DataModel--CBatterySaverBGCapabilitySingleton--CBatterySaverBGCapa_ea_18001791F.c)
+ *     _SystemSettings::DataModel::CBatterySaverBGCapabilitySingleton::CBatterySaverBGCapabilitySingleton_::_1_::dtor$11 @ 0x18001792B (_SystemSettings--DataModel--CBatterySaverBGCapabilitySingleton--CBatterySaverBGCapa_ea_18001792B.c)
+ *     _SystemSettings::DataModel::CBatterySaverBGCapabilitySingleton::CBatterySaverBGCapabilitySingleton_::_1_::dtor$10 @ 0x180017937 (_SystemSettings--DataModel--CBatterySaverBGCapabilitySingleton--CBatterySaverBGCapa_ea_180017937.c)
+ *     _SystemSettings::DataModel::CBackgroundAppsCapabilitySingleton::CBackgroundAppsCapabilitySingleton_::_1_::dtor$7 @ 0x18001799C (_SystemSettings--DataModel--CBackgroundAppsCapabilitySingleton--CBackgroundAppsCapa_ea_18001799C.c)
+ *     _SystemSettings::DataModel::CBackgroundAppsCapabilitySingleton::CBackgroundAppsCapabilitySingleton_::_1_::dtor$6 @ 0x1800179A8 (_SystemSettings--DataModel--CBackgroundAppsCapabilitySingleton--CBackgroundAppsCapa_ea_1800179A8.c)
+ *     _SystemSettings::DataModel::CBackgroundAppsCapabilitySingleton::CBackgroundAppsCapabilitySingleton_::_1_::dtor$5 @ 0x1800179B4 (_SystemSettings--DataModel--CBackgroundAppsCapabilitySingleton--CBackgroundAppsCapa_ea_1800179B4.c)
+ *     _SystemSettings::DataModel::CBackgroundAppsCapabilitySingleton::CBackgroundAppsCapabilitySingleton_::_1_::dtor$11 @ 0x1800179DF (_SystemSettings--DataModel--CBackgroundAppsCapabilitySingleton--CBackgroundAppsCapa_ea_1800179DF.c)
+ *     _SystemSettings::DataModel::CBackgroundAppsCapabilitySingleton::CBackgroundAppsCapabilitySingleton_::_1_::dtor$10 @ 0x1800179EB (_SystemSettings--DataModel--CBackgroundAppsCapabilitySingleton--CBackgroundAppsCapa_ea_1800179EB.c)
+ *     _SystemSettings::DataModel::CBackgroundAppsCapabilitySingleton::CBackgroundAppsCapabilitySingleton_::_1_::dtor$9 @ 0x1800179F7 (_SystemSettings--DataModel--CBackgroundAppsCapabilitySingleton--CBackgroundAppsCapa_ea_1800179F7.c)
+ *     _SystemSettings::DataModel::CBackgroundAppsAppList::_UpdateAppSetting_::_1_::dtor$8 @ 0x18004AE47 (_SystemSettings--DataModel--CBackgroundAppsAppList--_UpdateAppSetting_--_1_--dtor$8.c)
+ *     _SystemSettings::DataModel::CBackgroundAppsAppList::_UpdateAppSetting_::_1_::dtor$7 @ 0x18004AE53 (_SystemSettings--DataModel--CBackgroundAppsAppList--_UpdateAppSetting_--_1_--dtor$7.c)
+ *     _SystemSettings::DataModel::CBackgroundAppsAppList::_UpdateAppSetting_::_1_::dtor$6 @ 0x18004AE5F (_SystemSettings--DataModel--CBackgroundAppsAppList--_UpdateAppSetting_--_1_--dtor$6.c)
+ *     _SystemSettings::DataModel::CBatterySaverSettingBackgourndAppList::_UpdateAppSetting_::_1_::dtor$6 @ 0x180061681 (_SystemSettings--DataModel--CBatterySaverSettingBackgourndAppList--_UpdateAppSettin_ea_180061681.c)
+ *     _SystemSettings::DataModel::CBatterySaverSettingBackgourndAppList::_UpdateAppSetting_::_1_::dtor$5 @ 0x18006168D (_SystemSettings--DataModel--CBatterySaverSettingBackgourndAppList--_UpdateAppSettin_ea_18006168D.c)
+ *     _SystemSettings::DataModel::CBatterySaverSettingBackgourndAppList::_UpdateAppSetting_::_1_::dtor$4 @ 0x180061699 (_SystemSettings--DataModel--CBatterySaverSettingBackgourndAppList--_UpdateAppSettin_ea_180061699.c)
+ *     _SystemSettings::DataModel::CBatterySaverUsageAppList::_UpdateAppSetting_::_1_::dtor$10 @ 0x180061AE5 (_SystemSettings--DataModel--CBatterySaverUsageAppList--_UpdateAppSetting_--_1_--dtor$10.c)
+ *     _SystemSettings::DataModel::CBatterySaverUsageAppList::_UpdateAppSetting_::_1_::dtor$9 @ 0x180061AF1 (_SystemSettings--DataModel--CBatterySaverUsageAppList--_UpdateAppSetting_--_1_--dtor$9.c)
+ *     _SystemSettings::DataModel::CBatterySaverUsageAppList::_UpdateAppSetting_::_1_::dtor$8 @ 0x180061AFD (_SystemSettings--DataModel--CBatterySaverUsageAppList--_UpdateAppSetting_--_1_--dtor$8.c)
+ *     _CWcmListener::CWcmListener_::_1_::dtor$6 @ 0x180234273 (_CWcmListener--CWcmListener_--_1_--dtor$6.c)
+ *     _CWcmListener::CWcmListener_::_1_::dtor$5 @ 0x18023427F (_CWcmListener--CWcmListener_--_1_--dtor$5.c)
+ *     _CWcmListener::CWcmListener_::_1_::dtor$10 @ 0x18023429B (_CWcmListener--CWcmListener_--_1_--dtor$10.c)
+ *     _CWcmListener::CWcmListener_::_1_::dtor$9 @ 0x1802342A7 (_CWcmListener--CWcmListener_--_1_--dtor$9.c)
+ *     _CWcmListener::CWcmListener_::_1_::dtor$8 @ 0x1802342B3 (_CWcmListener--CWcmListener_--_1_--dtor$8.c)
+ *     _CWcmListener::CWcmListener_::_1_::dtor$12 @ 0x1802342DE (_CWcmListener--CWcmListener_--_1_--dtor$12.c)
+ *     _CWcmListener::CWcmListener_::_1_::dtor$11 @ 0x1802342EA (_CWcmListener--CWcmListener_--_1_--dtor$11.c)
+ *     _LockTdlHelper::MigrateLockScreenDefaults_::_1_::dtor$16 @ 0x18026AB4E (_LockTdlHelper--MigrateLockScreenDefaults_--_1_--dtor$16.c)
+ *     _LockTdlHelper::MigrateLockScreenDefaults_::_1_::dtor$15 @ 0x18026AB5A (_LockTdlHelper--MigrateLockScreenDefaults_--_1_--dtor$15.c)
+ *     _LockTdlHelper::MigrateLockScreenDefaults_::_1_::dtor$14 @ 0x18026AB66 (_LockTdlHelper--MigrateLockScreenDefaults_--_1_--dtor$14.c)
+ *     _LockTdlHelper::MigrateLockScreenDefaults_::_1_::dtor$20 @ 0x18026ABD2 (_LockTdlHelper--MigrateLockScreenDefaults_--_1_--dtor$20.c)
+ *     _LockTdlHelper::MigrateLockScreenDefaults_::_1_::dtor$19 @ 0x18026ABDE (_LockTdlHelper--MigrateLockScreenDefaults_--_1_--dtor$19.c)
+ *     _LockTdlHelper::MigrateLockScreenDefaults_::_1_::dtor$18 @ 0x18026ABEA (_LockTdlHelper--MigrateLockScreenDefaults_--_1_--dtor$18.c)
+ *     _LockTdlHelper::MigrateLockScreenTiles_::_1_::dtor$13 @ 0x18026B2E1 (_LockTdlHelper--MigrateLockScreenTiles_--_1_--dtor$13.c)
+ *     _LockTdlHelper::MigrateLockScreenTiles_::_1_::dtor$12 @ 0x18026B2ED (_LockTdlHelper--MigrateLockScreenTiles_--_1_--dtor$12.c)
+ *     _LockTdlHelper::MigrateLockScreenTiles_::_1_::dtor$11 @ 0x18026B2F9 (_LockTdlHelper--MigrateLockScreenTiles_--_1_--dtor$11.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall std::_Tree_alloc<0,std::_Tree_base_types<std::pair<std::wstring const,int>>>::~_Tree_alloc<0,std::_Tree_base_types<std::pair<std::wstring const,int>>>(
+        void **a1)
+{
+  operator delete(*a1);
+}

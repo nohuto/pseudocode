@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?OnCortanaShown@CPenWorkspaceExperienceManager@@AEAAJPEAUICortanaExperienceManager@Experience@Shell@Internal@Windows@@PEAUICortanaShownEventArgs@3456@@Z @ 0x1800941A0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CPenWorkspaceExperienceManager::OnCortanaShown(
+        CPenWorkspaceExperienceManager *this,
+        struct Windows::Internal::Shell::Experience::ICortanaExperienceManager *a2,
+        struct Windows::Internal::Shell::Experience::ICortanaShownEventArgs *a3)
+{
+  *((_BYTE *)this + 584) = 1;
+  return 0LL;
+}

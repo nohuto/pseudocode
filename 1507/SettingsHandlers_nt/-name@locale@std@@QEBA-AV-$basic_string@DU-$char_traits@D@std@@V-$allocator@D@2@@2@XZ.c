@@ -1,0 +1,42 @@
+/*
+ * XREFs of ?name@locale@std@@QEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ @ 0x18011A7C0
+ * Callers:
+ *     ?_Getcat@?$collate@G@std@@SA_KPEAPEBVfacet@locale@2@PEBV42@@Z @ 0x180117380 (-_Getcat@-$collate@G@std@@SA_KPEAPEBVfacet@locale@2@PEBV42@@Z.c)
+ * Callees:
+ *     __security_check_cookie @ 0x18000D060 (__security_check_cookie.c)
+ *     ??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA@PEBD@Z @ 0x18009BB78 (--0-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@QEAA@PEBD@Z.c)
+ *     ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAX_N_K@Z @ 0x18009BE04 (-_Tidy@-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@QEAAX_N_K@Z.c)
+ *     ??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA@$$QEAV01@@Z @ 0x18010F7F4 (--0-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@QEAA@$$QEAV01@@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall std::locale::name(_QWORD *a1, __int64 a2)
+{
+  char v3; // bl
+  char v4; // bl
+  _QWORD v6[4]; // [rsp+30h] [rbp-58h] BYREF
+  _QWORD v7[4]; // [rsp+50h] [rbp-38h] BYREF
+
+  if ( *a1 )
+  {
+    std::string::string((__int64)v7);
+    v3 = 2;
+  }
+  else
+  {
+    v6[3] = 15LL;
+    v6[2] = 0LL;
+    LOBYTE(v6[0]) = 0;
+    v3 = 1;
+  }
+  std::string::string(a2);
+  v4 = v3 | 4;
+  if ( (v4 & 2) != 0 )
+  {
+    v4 &= ~2u;
+    std::string::_Tidy(v7, 1, 0LL);
+  }
+  if ( (v4 & 1) != 0 )
+    std::string::_Tidy(v6, 1, 0LL);
+  return a2;
+}

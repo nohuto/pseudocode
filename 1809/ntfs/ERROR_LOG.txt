@@ -1,0 +1,3 @@
+[EXCEPTION] NtfsUserFsRequest @ 0x1C00E66DC: Hex-Rays returned no pseudocode for 0x1C00E66DC
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x1C00E66DC'), <traceback object at 0x00000235855D5A80>)
+

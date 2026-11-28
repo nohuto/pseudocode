@@ -1,0 +1,14 @@
+/*
+ * XREFs of _std::_Func_impl_std::_Callable_obj__lambda_a2b4495e612278517880efe4e4d10164__0__std::allocator_std::_Func_class_unsigned_char_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil____unsigned_char_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_::_Move_::_1_::dtor$4 @ 0x180114976
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall std::_Func_impl_std::_Callable_obj__lambda_a2b4495e612278517880efe4e4d10164__0__std::allocator_std::_Func_class_unsigned_char_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil____unsigned_char_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_std::_Nil_::_Move_::_1_::dtor_4(
+        __int64 a1,
+        __int64 a2)
+{
+  return std::_Callable_base<_lambda_1a04336100d94f9086f0d99cba777a14_,0>::~_Callable_base<_lambda_1a04336100d94f9086f0d99cba777a14_,0>(*(_QWORD *)(a2 + 88));
+}

@@ -1,0 +1,14 @@
+/*
+ * XREFs of ?StaticRuleUpdateThreadProc@CScenarioManager@Diagnostics@Microsoft@@SAKPEAX@Z @ 0x1800501B0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+// attributes: thunk
+__int64 __fastcall Microsoft::Diagnostics::CScenarioManager::StaticRuleUpdateThreadProc(
+        Microsoft::Diagnostics::CScenarioManager *this)
+{
+  return Microsoft::Diagnostics::CScenarioManager::RuleUpdateThreadProc(this);
+}

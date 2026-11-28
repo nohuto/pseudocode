@@ -1,0 +1,18 @@
+/*
+ * XREFs of ?IsVisible@CTrayClockFlyoutExperienceManager@@UEAAJPEAE@Z @ 0x180092010
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CTrayClockFlyoutExperienceManager::IsVisible(
+        CTrayClockFlyoutExperienceManager *this,
+        bool *isVisible)
+{
+  __int64 result; // rax
+
+  result = 0LL;
+  *isVisible = this->_spBaseFlyoutManager.ptr_->_isVisible;
+  return result;
+}

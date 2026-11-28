@@ -1,0 +1,12 @@
+/*
+ * XREFs of LsaICLookupSids @ 0x1800950A0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 LsaICLookupSids()
+{
+  return 3221225785LL;
+}

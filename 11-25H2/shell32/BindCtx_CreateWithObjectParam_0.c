@@ -1,0 +1,33 @@
+/*
+ * XREFs of BindCtx_CreateWithObjectParam_0 @ 0x18021722C
+ * Callers:
+ *     ?Init@CDefView@@QEAAJPEAUIShellFolder@@@Z @ 0x18015084C (-Init@CDefView@@QEAAJPEAUIShellFolder@@@Z.c)
+ *     ?_ReInitialize@CDefView@@AEAAJXZ @ 0x1802F7A70 (-_ReInitialize@CDefView@@AEAAJXZ.c)
+ * Callees:
+ *     BindCtx_AddObjectParam_5 @ 0x18022B1C0 (BindCtx_AddObjectParam_5.c)
+ *     __security_check_cookie @ 0x180232D10 (__security_check_cookie.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x18060E010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+__int64 __fastcall BindCtx_CreateWithObjectParam_0(__int64 a1, __int64 a2, _QWORD *a3)
+{
+  HRESULT v5; // ebx
+  LPBC v6; // rcx
+  LPBC v8; // [rsp+20h] [rbp-18h] BYREF
+
+  *a3 = 0LL;
+  v8 = 0LL;
+  v5 = CreateBindCtx(0, &v8);
+  if ( v5 >= 0 )
+  {
+    v5 = BindCtx_AddObjectParam_5(v8, L"ProgressAggregatorProvider", a2);
+    if ( v5 >= 0 )
+    {
+      v6 = v8;
+      *a3 = v8;
+      ((void (__fastcall *)(LPBC))v6->lpVtbl->AddRef)(v6);
+    }
+    ((void (__fastcall *)(LPBC))v8->lpVtbl->Release)(v8);
+  }
+  return (unsigned int)v5;
+}

@@ -1,0 +1,1518 @@
+[EXCEPTION] _dynamic_initializer_for__ATL::IConnectionPointContainerImpl_CShellFolderViewOC_::pConnMap__ @ 0x698A4550: Hex-Rays returned no pseudocode for 0x698A4550
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698A4550'), <traceback object at 0x0000029818573A80>)
+
+[EXCEPTION] ?CanShowTask@CControlPanelTasks@@QAE_NPBUCONTROLPANELTASK@@@Z @ 0x698A8542: Hex-Rays returned no pseudocode for 0x698A8542
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698A8542'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?_IsWowCPL@CControlPanelFolder@@CG_NPBU_IDCONTROL@@@Z @ 0x698A8F1F: Hex-Rays returned no pseudocode for 0x698A8F1F
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698A8F1F'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?StringCchLengthA@@YGJPBDIPAI@Z @ 0x698A99BA: Hex-Rays returned no pseudocode for 0x698A99BA
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698A99BA'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ?StringCchLengthW@@YGJPBGIPAI@Z @ 0x698AE0E5: Hex-Rays returned no pseudocode for 0x698AE0E5
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698AE0E5'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?_GetDescription@CControlPanelFolder@@CGJPBU_IDCONTROL@@PAGI@Z @ 0x698AEBC1: Hex-Rays returned no pseudocode for 0x698AEBC1
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698AEBC1'), <traceback object at 0x000002981857BC40>)
+
+[EXCEPTION] _SHELL32_CPL_CategoryIdArrayFromVariant@8 @ 0x698AEC30: Hex-Rays returned no pseudocode for 0x698AEC30
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698AEC30'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?_CanPaste@@YGJPAUIUnknown@@PAUIShellItemArray@@HPAH@Z @ 0x698B2410: Hex-Rays returned no pseudocode for 0x698B2410
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698B2410'), <traceback object at 0x0000029818587D80>)
+
+[EXCEPTION] ?_CanPasteLink@@YGJPAUIUnknown@@PAUIShellItemArray@@HPAH@Z @ 0x698B2430: Hex-Rays returned no pseudocode for 0x698B2430
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698B2430'), <traceback object at 0x0000029818587D80>)
+
+[EXCEPTION] ?s_PropertyWriteCallback@CDUIViewFrame@@CGXJPBG@Z @ 0x698BAF40: Hex-Rays returned no pseudocode for 0x698BAF40
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698BAF40'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?v_GetDrawTextFlags@CPropertyControlBase@@MAEIHHPAUHDC__@@@Z @ 0x698BD0C0: Hex-Rays returned no pseudocode for 0x698BD0C0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698BD0C0'), <traceback object at 0x000002981853E300>)
+
+[EXCEPTION] ?IsMultiValueProperty@@YGHABU_tagpropertykey@@@Z @ 0x698BE440: Hex-Rays returned no pseudocode for 0x698BE440
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698BE440'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?GetFont@CPropertyControlBase@@IAEPAUHFONT__@@PAU2@@Z @ 0x698BEB3C: Hex-Rays returned no pseudocode for 0x698BEB3C
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698BEB3C'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?s_EditWndProc@CAutoComplete@@KGJPAUHWND__@@IIJIK@Z @ 0x698C1770: Hex-Rays returned no pseudocode for 0x698C1770
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698C1770'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?_StopSearch@CAutoComplete@@IAEXXZ @ 0x698C202D: Hex-Rays returned no pseudocode for 0x698C202D
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698C202D'), <traceback object at 0x0000029818557400>)
+
+[EXCEPTION] _SHELL32_GetThumbnailAdornerFromFactory2@16 @ 0x698C57C0: Hex-Rays returned no pseudocode for 0x698C57C0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698C57C0'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?ResetFont@HWNDFloat@@IAEXXZ @ 0x698C88F9: Hex-Rays returned no pseudocode for 0x698C88F9
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698C88F9'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] _PathIsExeStub@4 @ 0x698CA1F0: Hex-Rays returned no pseudocode for 0x698CA1F0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698CA1F0'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?_CreateImageList@CThumbnailLookupTable@@AAEJABU_GUID@@HH_N0PAPAX@Z @ 0x698CC899: Hex-Rays returned no pseudocode for 0x698CC899
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698CC899'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ?SnapIconSize96Max256@@YGKK@Z @ 0x698CCAFE: Hex-Rays returned no pseudocode for 0x698CCAFE
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698CCAFE'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?_EnsureItemThumbnail@CThumbnailControlHost@@IAEJXZ @ 0x698CE30D: Hex-Rays returned no pseudocode for 0x698CE30D
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698CE30D'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?v_Close@CMenuStaticToolbar@@UAEXXZ @ 0x698CF460: Hex-Rays returned no pseudocode for 0x698CF460
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698CF460'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?_SetColors@CMenuBandMetrics@@QAEXXZ @ 0x698D01A9: Hex-Rays returned no pseudocode for 0x698D01A9
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698D01A9'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?SetKeyboardCue@CMenuToolbarBase@@QAEXXZ @ 0x698D0354: Hex-Rays returned no pseudocode for 0x698D0354
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698D0354'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?_SetFontMetrics@CMenuToolbarBase@@MAEXXZ @ 0x698D0700: Hex-Rays returned no pseudocode for 0x698D0700
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698D0700'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ??_GCFadeTask@@AAEPAXI@Z @ 0x698D12F5: Hex-Rays returned no pseudocode for 0x698D12F5
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698D12F5'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?_SubclassWindow@CNotifySubclassWndProc@@IAEHPAUHWND__@@I@Z @ 0x698D180C: Hex-Rays returned no pseudocode for 0x698D180C
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698D180C'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ?SyncFont@HWNDFloat@@IAEXXZ @ 0x698D2187: Hex-Rays returned no pseudocode for 0x698D2187
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698D2187'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?CSyncStatusHandler_InitTestIntegrationManager@@YGHPAT_RTL_RUN_ONCE@@PAXPAPAX@Z @ 0x698D2FC0: Hex-Rays returned no pseudocode for 0x698D2FC0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698D2FC0'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ??0CSyncStatusProviderInfo@@QAE@XZ @ 0x698D519B: Hex-Rays returned no pseudocode for 0x698D519B
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698D519B'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?LocalReAllocHelp@@YGPAXPAXK@Z @ 0x698D5DE6: Hex-Rays returned no pseudocode for 0x698D5DE6
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698D5DE6'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?Init@CControlPanelEnum@@QAEJXZ @ 0x698D74BE: Hex-Rays returned no pseudocode for 0x698D74BE
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698D74BE'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] _CCPLSearchTarget_CreateInstance@12 @ 0x698D7B10: Hex-Rays returned no pseudocode for 0x698D7B10
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698D7B10'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?SetIDList@CShellFolderSet@@UAGJPBU_ITEMIDLIST_ABSOLUTE@@@Z @ 0x698D84E0: Hex-Rays returned no pseudocode for 0x698D84E0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698D84E0'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] _PathIsTemporaryW@4 @ 0x698DE680: Hex-Rays returned no pseudocode for 0x698DE680
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698DE680'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?DUI_CreateParserFromResource@@YGJPAUHINSTANCE__@@IW4DUI_PARSER_LOAD_FLAGS@@W4DEVICE_SCALE_FACTOR@@PAUHWND__@@PAPAVDUIXmlParser@DirectUI@@@Z @ 0x698E0178: Hex-Rays returned no pseudocode for 0x698E0178
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698E0178'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?WndProc@CHWNDView@@UAEJPAUHWND__@@IIJ@Z @ 0x698E1F00: Hex-Rays returned no pseudocode for 0x698E1F00
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698E1F00'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] _COpenWithExplorerCommand_CreateInstance@12 @ 0x698E2B40: Hex-Rays returned no pseudocode for 0x698E2B40
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698E2B40'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?CreateInnerObject@SyncProviderRecycleBinsContainer@@UAGJPAPAUIUnknown@@@Z @ 0x698E59D0: Hex-Rays returned no pseudocode for 0x698E59D0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698E59D0'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] _CACLMRU_CreateInstance@12 @ 0x698EE9C0: Hex-Rays returned no pseudocode for 0x698EE9C0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698EE9C0'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?_RemoveCompletion@CAutoComplete@@IAEXXZ @ 0x698EED9D: Hex-Rays returned no pseudocode for 0x698EED9D
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698EED9D'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?GetCurFolder@CControlPanelCategoryFolder@@UAGJPAPAU_ITEMIDLIST_ABSOLUTE@@@Z @ 0x698F06D0: Hex-Rays returned no pseudocode for 0x698F06D0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698F06D0'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] _CNewItemCommand_CreateInstance@12 @ 0x698F0F00: Hex-Rays returned no pseudocode for 0x698F0F00
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698F0F00'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?GetDefaultColumnState@CControlPanelCategoryFolder@@UAGJIPAK@Z @ 0x698F3DE0: Hex-Rays returned no pseudocode for 0x698F3DE0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698F3DE0'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ?MapColumnToSCID@CControlPanelCategoryFolder@@UAGJIPAU_tagpropertykey@@@Z @ 0x698F3E00: Hex-Rays returned no pseudocode for 0x698F3E00
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698F3E00'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?GetDetailsOf@CControlPanelCategoryFolder@@UAGJPBU_ITEMID_CHILD@@IPAU_SHELLDETAILS@@@Z @ 0x698F3E20: Hex-Rays returned no pseudocode for 0x698F3E20
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698F3E20'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ?GetDetailsOfImpl@@YGJPBUCOLUMN_INFO@@IPAUHINSTANCE__@@PAUIShellFolder2@@PBU_ITEMID_CHILD@@IPAU_SHELLDETAILS@@@Z @ 0x698F3E43: Hex-Rays returned no pseudocode for 0x698F3E43
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698F3E43'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?HiddenWndProc@@YGJPAUHWND__@@IIJ@Z @ 0x698F6050: Hex-Rays returned no pseudocode for 0x698F6050
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698F6050'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?_PeekStack@CCommonParentUndoUnit@@AAEPAUIOleUndoUnit@@XZ @ 0x698F667D: Hex-Rays returned no pseudocode for 0x698F667D
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698F667D'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] _SHWaitOp_Operate@8 @ 0x698F79E7: Hex-Rays returned no pseudocode for 0x698F79E7
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698F79E7'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?GetIDList@CDefView@@UAGJPAPAU_ITEMIDLIST_ABSOLUTE@@@Z @ 0x698F8680: Hex-Rays returned no pseudocode for 0x698F8680
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698F8680'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ?GetCurFolder@CAppSuggestedLocationsFolder@@UAGJPAPAU_ITEMIDLIST_ABSOLUTE@@@Z @ 0x698F9050: Hex-Rays returned no pseudocode for 0x698F9050
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698F9050'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ?CreateInstance@?$ClassInfo@VCThumbnailControlHost@@VElement@DirectUI@@V?$StandardCreator@VCThumbnailControlHost@@@3@@DirectUI@@UAEJPAVElement@2@PAKPAPAV32@@Z @ 0x698F9610: Hex-Rays returned no pseudocode for 0x698F9610
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698F9610'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?CreateInstance@?$ClassInfo@VCAppControlHost@@VHWNDFloat@@V?$StandardCreator@VCAppControlHost@@@DirectUI@@@DirectUI@@UAEJPAVElement@2@PAKPAPAV32@@Z @ 0x698F9AC0: Hex-Rays returned no pseudocode for 0x698F9AC0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698F9AC0'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?CreateInstance@?$ClassInfo@VCPreviewBackground@@VCElementWithSite@@V?$StandardCreator@VCPreviewBackground@@@DirectUI@@@DirectUI@@UAEJPAVElement@2@PAKPAPAV32@@Z @ 0x698F9B80: Hex-Rays returned no pseudocode for 0x698F9B80
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698F9B80'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?CreateInstance@?$ClassInfo@VCDetailsContainer@@VCElementWithSite@@V?$StandardCreator@VCDetailsContainer@@@DirectUI@@@DirectUI@@UAEJPAVElement@2@PAKPAPAV32@@Z @ 0x698FA0F0: Hex-Rays returned no pseudocode for 0x698FA0F0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698FA0F0'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?CreateInstance@?$ClassInfo@VBannerContainer@Banners@FileExplorer@Windows@Microsoft@@VCFrameModule@@V?$StandardCreator@VBannerContainer@Banners@FileExplorer@Windows@Microsoft@@@DirectUI@@@DirectUI@@UAEJPAVElement@2@PAKPAPAV32@@Z @ 0x698FA150: Hex-Rays returned no pseudocode for 0x698FA150
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698FA150'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?CreateInstance@?$ClassInfo@VSyncProviderRecycleBinsContainer@@VCFrameModule@@V?$StandardCreator@VSyncProviderRecycleBinsContainer@@@DirectUI@@@DirectUI@@UAEJPAVElement@2@PAKPAPAV32@@Z @ 0x698FA170: Hex-Rays returned no pseudocode for 0x698FA170
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698FA170'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] _CBitBucket_CreateInstance@12 @ 0x698FA2E0: Hex-Rays returned no pseudocode for 0x698FA2E0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698FA2E0'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?_InitSource@CAssocSystemExtElement@@MAEJXZ @ 0x698FA6B0: Hex-Rays returned no pseudocode for 0x698FA6B0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698FA6B0'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] _SHCreateLocalServer@16 @ 0x698FB990: Hex-Rays returned no pseudocode for 0x698FB990
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698FB990'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?IsLowMICProcess@@YGHXZ @ 0x698FBCA8: Hex-Rays returned no pseudocode for 0x698FBCA8
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698FBCA8'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?_ActivateView@CDesktopBrowser@@IAEJXZ @ 0x698FC2BA: Hex-Rays returned no pseudocode for 0x698FC2BA
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698FC2BA'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ??8@YGHABU_tagpropertykey@@0@Z @ 0x698FC8F9: Hex-Rays returned no pseudocode for 0x698FC8F9
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698FC8F9'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?CopyTo@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@QBEJPAGI@Z @ 0x698FCEFA: Hex-Rays returned no pseudocode for 0x698FCEFA
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698FCEFA'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?GetWindow@CDefFolderMenu@@UAGJPAPAUHWND__@@@Z @ 0x698FE760: Hex-Rays returned no pseudocode for 0x698FE760
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698FE760'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?FindConnectionPoint@CExplorerBrowser@@UAGJABU_GUID@@PAPAUIConnectionPoint@@@Z @ 0x698FFD70: Hex-Rays returned no pseudocode for 0x698FFD70
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698FFD70'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?GetIDsOfNames@CFolderItemVerbs@@UAGJABU_GUID@@PAPAGIKPAJ@Z @ 0x698FFEA0: Hex-Rays returned no pseudocode for 0x698FFEA0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698FFEA0'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?Invoke@CShellDispatch@@UAGJJABU_GUID@@KGPAUtagDISPPARAMS@@PAUtagVARIANT@@PAUtagEXCEPINFO@@PAI@Z @ 0x698FFED0: Hex-Rays returned no pseudocode for 0x698FFED0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x698FFED0'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?GetTypeInfo@CFolderItemVerb@@UAGJIKPAPAUITypeInfo@@@Z @ 0x69900160: Hex-Rays returned no pseudocode for 0x69900160
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69900160'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?IsEqualGUID@@YGHABU_GUID@@0@Z @ 0x699002EE: Hex-Rays returned no pseudocode for 0x699002EE
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x699002EE'), <traceback object at 0x0000029805DF5A00>)
+
+[EXCEPTION] ?_EnsureInfoBarsPosted@CBrowserProgressAggregator@@AAEXXZ @ 0x69900B38: Hex-Rays returned no pseudocode for 0x69900B38
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69900B38'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?StringCchVPrintfW@@YGJPAGIPBGPAD@Z @ 0x69906EBD: Hex-Rays returned no pseudocode for 0x69906EBD
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69906EBD'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?s_GetTranscodedImagePath@CTranscodedImage@@SGPAGXZ @ 0x69909C08: Hex-Rays returned no pseudocode for 0x69909C08
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69909C08'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?ResetImages@CMultimonWallpaperState@@QAEXXZ @ 0x69909C48: Hex-Rays returned no pseudocode for 0x69909C48
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69909C48'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] _SHELL32_AreAllItemsAvailable@12 @ 0x6990CD50: Hex-Rays returned no pseudocode for 0x6990CD50
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x6990CD50'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?RecordSRUMFeatureUsage@details@wil@@YGXIII@Z @ 0x6990E8B0: Hex-Rays returned no pseudocode for 0x6990E8B0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x6990E8B0'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] _SHGetFileInfoWStub@20 @ 0x69913870: Hex-Rays returned no pseudocode for 0x69913870
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69913870'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?ReadWallpaperStyleFromReg@@YGXPAK@Z @ 0x6991672C: Hex-Rays returned no pseudocode for 0x6991672C
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x6991672C'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ?PathIsNetworkOrRelativeOrSubstitutedPath@@YGHPBG@Z @ 0x6991B8E6: Hex-Rays returned no pseudocode for 0x6991B8E6
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x6991B8E6'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?StringCchCopyNW@@YGJPAGIPBGI@Z @ 0x6991C466: Hex-Rays returned no pseudocode for 0x6991C466
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x6991C466'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] _CRecycleBinManager_CreateInstance@12 @ 0x6991E9F0: Hex-Rays returned no pseudocode for 0x6991E9F0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x6991E9F0'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] _StringCchCopyW@12 @ 0x699207F0: Hex-Rays returned no pseudocode for 0x699207F0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x699207F0'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] _CApplicationAssociationRegistration_CreateInstance@12 @ 0x69922FF0: Hex-Rays returned no pseudocode for 0x69922FF0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69922FF0'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?CopyFieldsFrom@IconGridItemWorker@@QAEJPBUIconGridItem@@@Z @ 0x69933E9A: Hex-Rays returned no pseudocode for 0x69933E9A
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69933E9A'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?Validate@IconNameTable@@UAGJPAGIPA_N@Z @ 0x699391C0: Hex-Rays returned no pseudocode for 0x699391C0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x699391C0'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?SetFlush@CChangeNotify@@QAEXW4FLUSH@@@Z @ 0x69946738: Hex-Rays returned no pseudocode for 0x69946738
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69946738'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?_IsViewStacked@CDefView@@AAEHXZ @ 0x69946FD6: Hex-Rays returned no pseudocode for 0x69946FD6
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69946FD6'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?OnImageListChanged@CListViewHost@@UAGJXZ @ 0x6994C020: Hex-Rays returned no pseudocode for 0x6994C020
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x6994C020'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?SHLogicalToPhysicalDPIForImages@@YGXPAUHWND__@@PAH@Z @ 0x6994C04B: Hex-Rays returned no pseudocode for 0x6994C04B
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x6994C04B'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ?SetDefaultImageList@CListViewHost@@AAEJPAU_IMAGELIST@@@Z @ 0x6994C8A3: Hex-Rays returned no pseudocode for 0x6994C8A3
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x6994C8A3'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] _DllCanUnloadNow@0 @ 0x699567B0: Hex-Rays returned no pseudocode for 0x699567B0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x699567B0'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?_SendPerfInfo@CPerfTrackProvider@@EAEXXZ @ 0x6995D210: Hex-Rays returned no pseudocode for 0x6995D210
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x6995D210'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?GetContextAndNotifyFailure@details@wil@@YGXPAUFailureInfo@2@PADI@Z @ 0x699619B0: Hex-Rays returned no pseudocode for 0x699619B0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x699619B0'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?EnsureAllocated@ThreadLocalData@details_abi@wil@@QAE_N_N@Z @ 0x69961BF2: Hex-Rays returned no pseudocode for 0x69961BF2
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69961BF2'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?StringCchCopyA@@YGJPADIPBD@Z @ 0x69961D18: Hex-Rays returned no pseudocode for 0x69961D18
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69961D18'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?Realloc@CTLocalAllocPolicy@@SGJPAXK0IPAPAX@Z @ 0x69963DEF: Hex-Rays returned no pseudocode for 0x69963DEF
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69963DEF'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?ReleaseMutex@details@wil@@YGXPAX@Z @ 0x69964330: Hex-Rays returned no pseudocode for 0x69964330
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69964330'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?CloseHandle@details@wil@@YGXPAX@Z @ 0x69964360: Hex-Rays returned no pseudocode for 0x69964360
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69964360'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?OnPrepareDone@CDefViewSink@@UAGJIJ@Z @ 0x69964620: Hex-Rays returned no pseudocode for 0x69964620
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69964620'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] _FlushFileClass@0 @ 0x69968BB8: Hex-Rays returned no pseudocode for 0x69968BB8
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69968BB8'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?Exec@CDesktopBrowser@@UAGJPBU_GUID@@KKPAUtagVARIANT@@1@Z @ 0x69969CB0: Hex-Rays returned no pseudocode for 0x69969CB0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69969CB0'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?DDECallback@@YGPAUHDDEDATA__@@IIPAUHCONV__@@PAUHSZ__@@1PAU1@KK@Z @ 0x6996B690: Hex-Rays returned no pseudocode for 0x6996B690
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x6996B690'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?InvalidateEmptyText@CListViewHost@@UAGJXZ @ 0x6996C8C0: Hex-Rays returned no pseudocode for 0x6996C8C0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x6996C8C0'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?CopyFieldsTo@IconGridItemWorker@@QAEJPAUIconGridItem@@@Z @ 0x6997443A: Hex-Rays returned no pseudocode for 0x6997443A
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x6997443A'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] _PathCleanupSpecStub@8 @ 0x69976DC0: Hex-Rays returned no pseudocode for 0x69976DC0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69976DC0'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?MapColumnToSCID@CControlPanelFolder@@UAGJIPAU_tagpropertykey@@@Z @ 0x69977EA0: Hex-Rays returned no pseudocode for 0x69977EA0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69977EA0'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?AddDesktop@DesktopDictionary@@QAEJPAPAVDesktopData@@@Z @ 0x6997AE99: Hex-Rays returned no pseudocode for 0x6997AE99
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x6997AE99'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] _SHMapIDListToSystemImageListIndex@16 @ 0x6997B610: Hex-Rays returned no pseudocode for 0x6997B610
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x6997B610'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] __vsnprintf_s_l @ 0x6997CF08: Hex-Rays returned no pseudocode for 0x6997CF08
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x6997CF08'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] __vsnprintf_s @ 0x6997CF3A: Hex-Rays returned no pseudocode for 0x6997CF3A
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x6997CF3A'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?MaybeGetExceptionString@details@wil@@YGXABVResultException@2@PAGI@Z @ 0x69981C75: Hex-Rays returned no pseudocode for 0x69981C75
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69981C75'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?RecordFeatureUsageCallback@details@wil@@YGXIW4wil_details_ServiceReportingKind@@IPAUwil_details_FeatureReportingCache@@PAUwil_details_RecordUsageResult@@@Z @ 0x69982C30: Hex-Rays returned no pseudocode for 0x69982C30
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69982C30'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?zInternalRelatedId@?$ActivityBase@VShell32Logging@@$00$0EAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QBEPBU_GUID@@XZ @ 0x699831F5: Hex-Rays returned no pseudocode for 0x699831F5
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x699831F5'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?Stub_EnsureUniqueStub@@YGHPBU_ITEMIDLIST_ABSOLUTE@@HUtagPOINT@@PAPAUHWND__@@@Z @ 0x699835EE: Hex-Rays returned no pseudocode for 0x699835EE
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x699835EE'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] _lambda_ce50b30375999f8249d5dcd28ebd14e2_::operator() @ 0x69983EAC: Hex-Rays returned no pseudocode for 0x69983EAC
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69983EAC'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] wistd::__function::__func__lambda_7731db93b1928843698d67bff20ca697__long___stdcall(unsigned_short___unsigned_int_unsigned_int__)_::operator() @ 0x69983EF0: Hex-Rays returned no pseudocode for 0x69983EF0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69983EF0'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?allocate@cotaskmem_allocator@details@wil@@SGPAXI@Z @ 0x69984F2E: Hex-Rays returned no pseudocode for 0x69984F2E
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69984F2E'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] _lambda_e6e4f0b47c1c6491a5c4a388b11de09f_::_lambda_invoker_stdcall_ @ 0x699878B0: Hex-Rays returned no pseudocode for 0x699878B0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x699878B0'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] _AddCommas@12 @ 0x699882A8: Hex-Rays returned no pseudocode for 0x699882A8
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x699882A8'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?IsAppEnabledForType@DynamicProgIdManagerWrapper@Details@DynamicProgIdHelpers@@UAGJPAUHSTRING__@@0PAE@Z @ 0x69989210: Hex-Rays returned no pseudocode for 0x69989210
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69989210'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?IsProgIdEnabled@DynamicProgIdManagerWrapper@Details@DynamicProgIdHelpers@@UAGJPAUHSTRING__@@PAE@Z @ 0x69989310: Hex-Rays returned no pseudocode for 0x69989310
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69989310'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?ReadExePath@Private@BrowserChannels@@YG_NPAUHKEY__@@PAGK@Z @ 0x69991EFF: Hex-Rays returned no pseudocode for 0x69991EFF
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69991EFF'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] Windows::Internal::ComTaskPool::CTaskWrapper__lambda_224e5c9277250ad8b13a2cc1e358c430___::Run @ 0x69994010: Hex-Rays returned no pseudocode for 0x69994010
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69994010'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ??R_lambda_294b5aeb31fc523e65977dbe09bca355_@@QBEJXZ @ 0x69997CCB: Hex-Rays returned no pseudocode for 0x69997CCB
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69997CCB'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?MarkAsTombstone@CPinnedList@@UAGJPBU_ITEMIDLIST_ABSOLUTE@@W4PINNEDLISTMODIFYCALLER@@@Z @ 0x699A0FB0: Hex-Rays returned no pseudocode for 0x699A0FB0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x699A0FB0'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ??R_lambda_7fffd422e45b48bcf2d299bd1cd19651_@@QBEJPAUIInspectable@@@Z @ 0x699A2F5D: Hex-Rays returned no pseudocode for 0x699A2F5D
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x699A2F5D'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] _StateRepoNewMenuCache_EnsureCacheAsync@0 @ 0x699A3850: Hex-Rays returned no pseudocode for 0x699A3850
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x699A3850'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] Windows::Internal::ComTaskPool::CTaskWrapper__lambda_99bf768e31ae25134126d989433fadc2___::Run @ 0x699A3CF0: Hex-Rays returned no pseudocode for 0x699A3CF0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x699A3CF0'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?MemoryAlloc@@YGPAXK@Z @ 0x699A4F29: Hex-Rays returned no pseudocode for 0x699A4F29
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x699A4F29'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] _lambda_c0833d2760b52b2b4bca6d712aa8f73c_::operator() @ 0x699A64C3: Hex-Rays returned no pseudocode for 0x699A64C3
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x699A64C3'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] _StringCchCopyA@12 @ 0x69A100E4: Hex-Rays returned no pseudocode for 0x69A100E4
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A100E4'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] _StringCchPrintfW @ 0x69A10DE0: Hex-Rays returned no pseudocode for 0x69A10DE0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A10DE0'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] _StringCchCatA@12 @ 0x69A14249: Hex-Rays returned no pseudocode for 0x69A14249
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A14249'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] _BroadcastFontChange@0 @ 0x69A148A8: Hex-Rays returned no pseudocode for 0x69A148A8
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A148A8'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] _lcbGetCount@8 @ 0x69A1621D: Hex-Rays returned no pseudocode for 0x69A1621D
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A1621D'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] _lcbGetCurSel@8 @ 0x69A16237: Hex-Rays returned no pseudocode for 0x69A16237
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A16237'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] _StringCchCopyNW@16 @ 0x69A16EA9: Hex-Rays returned no pseudocode for 0x69A16EA9
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A16EA9'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] _IsWinExe@4 @ 0x69A170E8: Hex-Rays returned no pseudocode for 0x69A170E8
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A170E8'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] _lstrcpypadA@12 @ 0x69A1AA52: Hex-Rays returned no pseudocode for 0x69A1AA52
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A1AA52'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ??_G?$DefaultModule@$04@Details@WRL@Microsoft@@UAEPAXI@Z @ 0x69A1D6A0: Hex-Rays returned no pseudocode for 0x69A1D6A0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A1D6A0'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?GetLastErrorFailHr@details@wil@@YGJXZ @ 0x69A1DE4D: Hex-Rays returned no pseudocode for 0x69A1DE4D
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A1DE4D'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?TranslateAcceleratorIO@CCalendarControl@@UAGJPAUtagMSG@@@Z @ 0x69A21C20: Hex-Rays returned no pseudocode for 0x69A21C20
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A21C20'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?s_SubclassProc@CCalendarControl@@CGJPAUHWND__@@IIJIK@Z @ 0x69A23110: Hex-Rays returned no pseudocode for 0x69A23110
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A23110'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?CreateInstance@?$ClassInfo@VCControlPanelCategoryModuleInner@@VCElementWithSite@@V?$StandardCreator@VCControlPanelCategoryModuleInner@@@DirectUI@@@DirectUI@@UAEJPAVElement@2@PAKPAPAV32@@Z @ 0x69A24620: Hex-Rays returned no pseudocode for 0x69A24620
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A24620'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?CreateInstance@?$ClassInfo@VCControlPanelNavModuleInner@@VCElementWithSite@@V?$StandardCreator@VCControlPanelNavModuleInner@@@DirectUI@@@DirectUI@@UAEJPAVElement@2@PAKPAPAV32@@Z @ 0x69A24660: Hex-Rays returned no pseudocode for 0x69A24660
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A24660'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?CreateInstance@?$ClassInfo@VCPreviewMetadataInner@@VCElementWithSite@@V?$StandardCreator@VCPreviewMetadataInner@@@DirectUI@@@DirectUI@@UAEJPAVElement@2@PAKPAPAV32@@Z @ 0x69A246F0: Hex-Rays returned no pseudocode for 0x69A246F0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A246F0'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?CreateInstance@?$ClassInfo@VCPreviewThumbnailInner@@VCElementWithSite@@V?$StandardCreator@VCPreviewThumbnailInner@@@DirectUI@@@DirectUI@@UAEJPAVElement@2@PAKPAPAV32@@Z @ 0x69A24710: Hex-Rays returned no pseudocode for 0x69A24710
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A24710'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?CreateInstance@?$ClassInfo@VCPreviewTitleAreaInner@@VCElementWithSite@@V?$StandardCreator@VCPreviewTitleAreaInner@@@DirectUI@@@DirectUI@@UAEJPAVElement@2@PAKPAPAV32@@Z @ 0x69A24730: Hex-Rays returned no pseudocode for 0x69A24730
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A24730'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?CreateInstance@?$ClassInfo@VCProperTreeModuleInner@@VCElementWithSite@@V?$StandardCreator@VCProperTreeModuleInner@@@DirectUI@@@DirectUI@@UAEJPAVElement@2@PAKPAPAV32@@Z @ 0x69A24750: Hex-Rays returned no pseudocode for 0x69A24750
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A24750'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?CreateInstance@?$ClassInfo@VCReadingPaneModuleInner@@VCElementWithSite@@V?$StandardCreator@VCReadingPaneModuleInner@@@DirectUI@@@DirectUI@@UAEJPAVElement@2@PAKPAPAV32@@Z @ 0x69A24770: Hex-Rays returned no pseudocode for 0x69A24770
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A24770'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?CreateInstance@?$ClassInfo@VCSaveDialogPreviewMetadataInner@@VCPreviewMetadataInner@@V?$StandardCreator@VCSaveDialogPreviewMetadataInner@@@DirectUI@@@DirectUI@@UAEJPAVElement@2@PAKPAPAV32@@Z @ 0x69A24790: Hex-Rays returned no pseudocode for 0x69A24790
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A24790'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?CreateInstance@?$ClassInfo@VCSplitButton@@VCElementWithSite@@V?$StandardCreator@VCSplitButton@@@DirectUI@@@DirectUI@@UAEJPAVElement@2@PAKPAPAV32@@Z @ 0x69A247B0: Hex-Rays returned no pseudocode for 0x69A247B0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A247B0'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?GetCommandString@CCDBurn@@UAGJIIPAIPADI@Z @ 0x69A29AA0: Hex-Rays returned no pseudocode for 0x69A29AA0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A29AA0'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?GetIDsOfNames@CEraseEventHandler@@UAGJABU_GUID@@PAPAGIKPAJ@Z @ 0x69A29B40: Hex-Rays returned no pseudocode for 0x69A29B40
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A29B40'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?GetTypeInfo@CBurnEventHandler@@UAGJIKPAPAUITypeInfo@@@Z @ 0x69A29F60: Hex-Rays returned no pseudocode for 0x69A29F60
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A29F60'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?Invoke@CBurnEventHandler@@UAGJJABU_GUID@@KGPAUtagDISPPARAMS@@PAUtagVARIANT@@PAUtagEXCEPINFO@@PAI@Z @ 0x69A2A2B0: Hex-Rays returned no pseudocode for 0x69A2A2B0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A2A2B0'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?ReplaceDlgIcon@@YGXPAUHWND__@@IPAUHICON__@@@Z @ 0x69A2AEF2: Hex-Rays returned no pseudocode for 0x69A2AEF2
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A2AEF2'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?Update@CBurnEventHandler@@UAGJPAUIDispatch@@0@Z @ 0x69A2B870: Hex-Rays returned no pseudocode for 0x69A2B870
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A2B870'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?Update@CEraseEventHandler@@UAGJPAUIDispatch@@JJ@Z @ 0x69A2B8A0: Hex-Rays returned no pseudocode for 0x69A2B8A0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A2B8A0'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?_SetupFirstPage@CCDBurn@@AAEXPAUHWND__@@H@Z @ 0x69A3378E: Hex-Rays returned no pseudocode for 0x69A3378E
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A3378E'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?_WizSubclassProc@CCDBurn@@CGJPAUHWND__@@IIJIK@Z @ 0x69A34C30: Hex-Rays returned no pseudocode for 0x69A34C30
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A34C30'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?s_ChangeFilesDlgProc@CCDBurn@@SGHPAUHWND__@@IIJ@Z @ 0x69A34E10: Hex-Rays returned no pseudocode for 0x69A34E10
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A34E10'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?s_DoneDlgProc@CCDBurn@@SGHPAUHWND__@@IIJ@Z @ 0x69A35010: Hex-Rays returned no pseudocode for 0x69A35010
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A35010'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?s_EarlyExitDlgProc@CCDBurn@@SGHPAUHWND__@@IIJ@Z @ 0x69A350F0: Hex-Rays returned no pseudocode for 0x69A350F0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A350F0'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?s_HDFullDlgProc@CCDBurn@@SGHPAUHWND__@@IIJ@Z @ 0x69A35160: Hex-Rays returned no pseudocode for 0x69A35160
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A35160'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?s_NameSpeedDlgProc@CCDBurn@@SGHPAUHWND__@@IIJ@Z @ 0x69A351D0: Hex-Rays returned no pseudocode for 0x69A351D0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A351D0'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?s_NoFilesDlgProc@CCDBurn@@SGHPAUHWND__@@IIJ@Z @ 0x69A351F0: Hex-Rays returned no pseudocode for 0x69A351F0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A351F0'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?s_ProgressDlgProc@CCDBurn@@SGHPAUHWND__@@IIJ@Z @ 0x69A35210: Hex-Rays returned no pseudocode for 0x69A35210
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A35210'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?s_StartEraseDlgProc@CCDBurn@@SGHPAUHWND__@@IIJ@Z @ 0x69A352A0: Hex-Rays returned no pseudocode for 0x69A352A0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A352A0'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?s_WaitForMediaDlgProc@CCDBurn@@SGHPAUHWND__@@IIJ@Z @ 0x69A352C0: Hex-Rays returned no pseudocode for 0x69A352C0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A352C0'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?PrintersGetCommand_RunDLLW@@YGXPAUHWND__@@PAUHINSTANCE__@@PAGH@Z @ 0x69A35D60: Hex-Rays returned no pseudocode for 0x69A35D60
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A35D60'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?AddOne@HStringReference@Wrappers@WRL@Microsoft@@CGII@Z @ 0x69A37593: Hex-Rays returned no pseudocode for 0x69A37593
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A37593'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?CreateReference@HStringReference@Wrappers@WRL@Microsoft@@AAEXPBGII@Z @ 0x69A3778D: Hex-Rays returned no pseudocode for 0x69A3778D
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A3778D'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?GetPropSetMap@PropertySetHelper@ShellHelpers@Internal@Windows@@AAEJPAPAU?$IMap@PAUHSTRING__@@PAUIInspectable@@@Collections@Foundation@4@@Z @ 0x69A379E0: Hex-Rays returned no pseudocode for 0x69A379E0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A379E0'), <traceback object at 0x00000298028CDB40>)
+
+[EXCEPTION] ?Clone@CEnumChildIDListArray@@UAGJPAPAUIEnumIDList@@@Z @ 0x69A3CC20: Hex-Rays returned no pseudocode for 0x69A3CC20
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A3CC20'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?Clone@CEnumChildIDListOverItemCollection@@UAGJPAPAUIEnumIDList@@@Z @ 0x69A3CC40: Hex-Rays returned no pseudocode for 0x69A3CC40
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A3CC40'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?ExceptionThrown@FeatureFunctorHost@details@wil@@UAEJPAX@Z @ 0x69A3E390: Hex-Rays returned no pseudocode for 0x69A3E390
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A3E390'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?SetRedraw@CDefView@@UAGJH@Z @ 0x69A457A0: Hex-Rays returned no pseudocode for 0x69A457A0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A457A0'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?SetViewModeAndIconSize@CDefView@@UAGJW4FOLDERVIEWMODE@@H@Z @ 0x69A45A70: Hex-Rays returned no pseudocode for 0x69A45A70
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A45A70'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] StringValidateDestAndLengthW @ 0x69A46E11: Hex-Rays returned no pseudocode for 0x69A46E11
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A46E11'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?_GetCommandString@CDefView@@AAEJIPAGI@Z @ 0x69A4C117: Hex-Rays returned no pseudocode for 0x69A4C117
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A4C117'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?s_EditWndProc@CScopeDialog@@CGJPAUHWND__@@IIJIK@Z @ 0x69A591E0: Hex-Rays returned no pseudocode for 0x69A591E0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A591E0'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] _AddCommasExportW@8 @ 0x69A63A90: Hex-Rays returned no pseudocode for 0x69A63A90
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A63A90'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?QueryString@CAssocStarElement@@UAGJW4ASSOCQUERY@@PBGPAPAG@Z @ 0x69A6F390: Hex-Rays returned no pseudocode for 0x69A6F390
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A6F390'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?_InitSource@CAssocClsidElement@@MAEJXZ @ 0x69A70CC0: Hex-Rays returned no pseudocode for 0x69A70CC0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A70CC0'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] _SHGetNewLinkInfoW@20 @ 0x69A750E0: Hex-Rays returned no pseudocode for 0x69A750E0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A750E0'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?SHRegSetFILETIME@@YGJPAUHKEY__@@PBG1PBU_FILETIME@@@Z @ 0x69A7AABB: Hex-Rays returned no pseudocode for 0x69A7AABB
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A7AABB'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?SetEvent@?$event_t@V?$unique_storage@U?$resource_policy@PAXP6GXPAX@Z$1?CloseHandle@details@wil@@YGX0@ZU?$integral_constant@I$0A@@wistd@@PAXPAX$0A@$$T@details@wil@@@details@wil@@Uerr_returncode_policy@3@@wil@@QBEXXZ @ 0x69A7AAE5: Hex-Rays returned no pseudocode for 0x69A7AAE5
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A7AAE5'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?SetEvent@details@wil@@YGXPAX@Z @ 0x69A7AB10: Hex-Rays returned no pseudocode for 0x69A7AB10
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A7AB10'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] _Control_RunDLLAsUserW@16 @ 0x69A7FBC0: Hex-Rays returned no pseudocode for 0x69A7FBC0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A7FBC0'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] _Control_RunDLLNoFallback@16 @ 0x69A7FBE0: Hex-Rays returned no pseudocode for 0x69A7FBE0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A7FBE0'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ?GetValue@CCategorizableItemOnItemStore@@UAGJABU_tagpropertykey@@PAUtagPROPVARIANT@@@Z @ 0x69A81A90: Hex-Rays returned no pseudocode for 0x69A81A90
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A81A90'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] _SHELL32_Create_IEnumUICommand@16 @ 0x69A8E560: Hex-Rays returned no pseudocode for 0x69A8E560
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A8E560'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] _Create_IEnumUICommandFromDefArray@16 @ 0x69A8E590: Hex-Rays returned no pseudocode for 0x69A8E590
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A8E590'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ?_FreeDragData@CDragDropHelper@@AAEXXZ @ 0x69A90CC3: Hex-Rays returned no pseudocode for 0x69A90CC3
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A90CC3'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] _DisconnectWindowsDialog@4 @ 0x69A929E0: Hex-Rays returned no pseudocode for 0x69A929E0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A929E0'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] _LogoffWindowsDialog@4 @ 0x69A92AA0: Hex-Rays returned no pseudocode for 0x69A92AA0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A92AA0'), <traceback object at 0x0000029805DF5140>)
+
+[EXCEPTION] ?Invoke@CViewOptionsCommand@@UAGJPAUIShellItemArray@@PAUIBindCtx@@@Z @ 0x69A9A3F0: Hex-Rays returned no pseudocode for 0x69A9A3F0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A9A3F0'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?QueryService@COpenWithTypeOverride@@UAGJABU_GUID@@0PAPAX@Z @ 0x69A9B1B0: Hex-Rays returned no pseudocode for 0x69A9B1B0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A9B1B0'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] _CBurnExecute_CreateInstance@12 @ 0x69A9FF10: Hex-Rays returned no pseudocode for 0x69A9FF10
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A9FF10'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] _CCloseWindowExecute_CreateInstance@12 @ 0x69A9FF30: Hex-Rays returned no pseudocode for 0x69A9FF30
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69A9FF30'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] _CIncludeInLibraryExecute_CreateInstance@12 @ 0x69AA00E0: Hex-Rays returned no pseudocode for 0x69AA00E0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AA00E0'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] _CInvertSelectionExecute_CreateInstance@12 @ 0x69AA0100: Hex-Rays returned no pseudocode for 0x69AA0100
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AA0100'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] _CMenuBarExecute_CreateInstance@12 @ 0x69AA0120: Hex-Rays returned no pseudocode for 0x69AA0120
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AA0120'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] _COpenSearchViewSiteExecute_CreateInstance@12 @ 0x69AA01E0: Hex-Rays returned no pseudocode for 0x69AA01E0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AA01E0'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] _CRenameExecute_CreateInstance@12 @ 0x69AA0440: Hex-Rays returned no pseudocode for 0x69AA0440
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AA0440'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] _CSelectAllExecute_CreateInstance@12 @ 0x69AA0500: Hex-Rays returned no pseudocode for 0x69AA0500
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AA0500'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] _CSelectNoneExecute_CreateInstance@12 @ 0x69AA0520: Hex-Rays returned no pseudocode for 0x69AA0520
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AA0520'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] _StampIconForElevation@12 @ 0x69AA69D0: Hex-Rays returned no pseudocode for 0x69AA69D0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AA69D0'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?IsEnabledTopView@@YGHABU_GUID@@H@Z @ 0x69AAFF98: Hex-Rays returned no pseudocode for 0x69AAFF98
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AAFF98'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?MarshalInterface@CPropertyStoreUndoUnit@@UAGJPAUIStream@@ABU_GUID@@PAXK2K@Z @ 0x69AB62A0: Hex-Rays returned no pseudocode for 0x69AB62A0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AB62A0'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ?_RegisterOWL@CAssocHandler@@AAEXXZ @ 0x69ABB66F: Hex-Rays returned no pseudocode for 0x69ABB66F
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69ABB66F'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?SetProgIdAsDefault@?QIApplicationAssociationRegistrationInternal@@CApplicationAssociationRegistration@@UAGJPBG0W4ASSOCIATIONTYPE@@@Z @ 0x69AC0EF0: Hex-Rays returned no pseudocode for 0x69AC0EF0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AC0EF0'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?StringCbPrintfW@@YAJPAGIPBGZZ @ 0x69ACCCC1: Hex-Rays returned no pseudocode for 0x69ACCCC1
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69ACCCC1'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?SupportsResource@CSimpleItemResources@@UAGJPBUSHELL_ITEM_RESOURCE@@@Z @ 0x69AD3DE0: Hex-Rays returned no pseudocode for 0x69AD3DE0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AD3DE0'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?_IsZoneIdentifierResource@@YG_NPBUSHELL_ITEM_RESOURCE@@@Z @ 0x69AD3EC2: Hex-Rays returned no pseudocode for 0x69AD3EC2
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AD3EC2'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] _SHELL32_CDBurn_GetCDInfo@12 @ 0x69AD41E0: Hex-Rays returned no pseudocode for 0x69AD41E0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AD41E0'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] _SHELL32_CDBurn_GetLiveFSDiscInfo@12 @ 0x69AD4200: Hex-Rays returned no pseudocode for 0x69AD4200
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AD4200'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] _SHELL32_CDBurn_GetTaskInfo@20 @ 0x69AD4220: Hex-Rays returned no pseudocode for 0x69AD4220
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AD4220'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] _SHELL32_CLocationFolderUI_CreateInstance@16 @ 0x69AD4480: Hex-Rays returned no pseudocode for 0x69AD4480
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AD4480'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] _SHELL32_CMountPoint_DoAutorun@8 @ 0x69AD44A0: Hex-Rays returned no pseudocode for 0x69AD44A0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AD44A0'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] _SHELL32_CPL_IsLegacyCanonicalNameListedUnderKey@8 @ 0x69AD4580: Hex-Rays returned no pseudocode for 0x69AD4580
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AD4580'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] _SHELL32_CPL_ModifyWowDisplayName@8 @ 0x69AD45A0: Hex-Rays returned no pseudocode for 0x69AD45A0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AD45A0'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] _SHELL32_CreateConfirmationInterrupt@12 @ 0x69AD4680: Hex-Rays returned no pseudocode for 0x69AD4680
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AD4680'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] _SHELL32_CreateConflictInterrupt@20 @ 0x69AD46A0: Hex-Rays returned no pseudocode for 0x69AD46A0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AD46A0'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] _SHELL32_CreateDefaultOperationDataProvider@8 @ 0x69AD46D0: Hex-Rays returned no pseudocode for 0x69AD46D0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AD46D0'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] _SHELL32_CreateFileFolderContextMenu@20 @ 0x69AD46F0: Hex-Rays returned no pseudocode for 0x69AD46F0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AD46F0'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] _SHELL32_GenerateAppID@16 @ 0x69AD47A0: Hex-Rays returned no pseudocode for 0x69AD47A0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AD47A0'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] _SHELL32_GetThumbnailAdornerFromFactory@12 @ 0x69AD4890: Hex-Rays returned no pseudocode for 0x69AD4890
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AD4890'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] _SHELL32_HandleUnrecognizedFileSystem@16 @ 0x69AD48B0: Hex-Rays returned no pseudocode for 0x69AD48B0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AD48B0'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] _SHELL32_NormalizeRating@8 @ 0x69AD4910: Hex-Rays returned no pseudocode for 0x69AD4910
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AD4910'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] _SHELL32_SimpleRatingToFilterCondition@12 @ 0x69AD4B90: Hex-Rays returned no pseudocode for 0x69AD4B90
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AD4B90'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] _SHELL32_StampIconForFile@12 @ 0x69AD4BB0: Hex-Rays returned no pseudocode for 0x69AD4BB0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AD4BB0'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?StringCbCopyNW@@YGJPAGIPBGI@Z @ 0x69AD8064: Hex-Rays returned no pseudocode for 0x69AD8064
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AD8064'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?GetFileSystem@CShellDriveProps@@UAEJPAGH@Z @ 0x69ADB310: Hex-Rays returned no pseudocode for 0x69ADB310
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69ADB310'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?GetType@CShellDriveProps@@UAEJPAGH@Z @ 0x69ADB790: Hex-Rays returned no pseudocode for 0x69ADB790
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69ADB790'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?Init@CFileSystemDriveProps@@QAEJPBG@Z @ 0x69ADB957: Hex-Rays returned no pseudocode for 0x69ADB957
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69ADB957'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?_s_CompareCLSID@CFSIconOverlayManager@@CGHPBU_GUID@@0J@Z @ 0x69ADD8EB: Hex-Rays returned no pseudocode for 0x69ADD8EB
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69ADD8EB'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] _CFSIconOverlayManager_CreateInstance@12 @ 0x69ADD910: Hex-Rays returned no pseudocode for 0x69ADD910
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69ADD910'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?SubclassProc@CInputLimiter@@SGJPAUHWND__@@IIJIK@Z @ 0x69ADEAD0: Hex-Rays returned no pseudocode for 0x69ADEAD0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69ADEAD0'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] _SHLaunchPropSheet@12 @ 0x69ADF419: Hex-Rays returned no pseudocode for 0x69ADF419
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69ADF419'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?_IsEntry@CCLSIDInfoCache@@ABEHABU_GUID@@H@Z @ 0x69AE092D: Hex-Rays returned no pseudocode for 0x69AE092D
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AE092D'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] _CTopViewRestoreDefaultExecute_CreateInstance@12 @ 0x69AE3750: Hex-Rays returned no pseudocode for 0x69AE3750
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AE3750'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?EnsureApplicationDefaultsCapability@ApplicationDefaultCategoriesImpl@@AAEJXZ @ 0x69AEE6CC: Hex-Rays returned no pseudocode for 0x69AEE6CC
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AEE6CC'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?SetDefaultApplication@ApplicationDefaultCategoriesImpl@@UAGJW4ApplicationDefaultCategory@ApplicationDefaults@Internal@Windows@@PAUHSTRING__@@@Z @ 0x69AEEB80: Hex-Rays returned no pseudocode for 0x69AEEB80
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AEEB80'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ?GetCommands@CUsersLibrariesCommandProvider@@UAGJPAUIUnknown@@ABU_GUID@@PAPAX@Z @ 0x69AEF310: Hex-Rays returned no pseudocode for 0x69AEF310
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AEF310'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?ControlPanelViewModeSQM@@YGXK@Z @ 0x69AF09F3: Hex-Rays returned no pseudocode for 0x69AF09F3
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AF09F3'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?GetWowCplInfo@COpenControlPanel@@UAGJPBGPAPAUHICON__@@PAH@Z @ 0x69AF0D50: Hex-Rays returned no pseudocode for 0x69AF0D50
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AF0D50'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?AddPages@CBitBucket@@UAGJP6GHPAU_PSP@@J@ZJ@Z @ 0x69AF2120: Hex-Rays returned no pseudocode for 0x69AF2120
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AF2120'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?CallBack@CBitBucket@@UAGJPAUIShellFolder@@PAUHWND__@@PAUIDataObject@@IIJ@Z @ 0x69AF2430: Hex-Rays returned no pseudocode for 0x69AF2430
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69AF2430'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?_BitmapReady@CExtractThumbnailTask@@AAEJPAUHBITMAP__@@@Z @ 0x69B0B735: Hex-Rays returned no pseudocode for 0x69B0B735
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B0B735'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?IsModified@CTextPropertyControl@@UAGJPAH@Z @ 0x69B0D7A0: Hex-Rays returned no pseudocode for 0x69B0D7A0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B0D7A0'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?SetModified@CTextPropertyControl@@UAGJH@Z @ 0x69B0D940: Hex-Rays returned no pseudocode for 0x69B0D940
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B0D940'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?_UpdateSelection@CDropListControlBase@@AAEJXZ @ 0x69B0EF99: Hex-Rays returned no pseudocode for 0x69B0EF99
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B0EF99'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?s_subclassBaseProc@CDropListControlBase@@CGJPAUHWND__@@IIJIK@Z @ 0x69B0F230: Hex-Rays returned no pseudocode for 0x69B0F230
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B0F230'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?s_subclassProc@CDropListControlBase@@CGJPAUHWND__@@IIJIK@Z @ 0x69B0F290: Hex-Rays returned no pseudocode for 0x69B0F290
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B0F290'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ?s_subclassProc@CHyperlinkPropertyControl@@CGJPAUHWND__@@IIJIK@Z @ 0x69B0F2F0: Hex-Rays returned no pseudocode for 0x69B0F2F0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B0F2F0'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?v_AdjustWindowRect@CPathPropertyControl@@EAEJPAUHWND__@@PAUtagRECT@@PBU3@H@Z @ 0x69B0F440: Hex-Rays returned no pseudocode for 0x69B0F440
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B0F440'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?v_Commit@CDropListControlBase@@MAEXXZ @ 0x69B0F600: Hex-Rays returned no pseudocode for 0x69B0F600
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B0F600'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?CompareIDs@CCommonPlaceFolder@@UAGJJPBU_ITEMIDLIST_RELATIVE@@0@Z @ 0x69B10E80: Hex-Rays returned no pseudocode for 0x69B10E80
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B10E80'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?GetDefaultColumnState@CCommonPlaceFolder@@UAGJIPAK@Z @ 0x69B113C0: Hex-Rays returned no pseudocode for 0x69B113C0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B113C0'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?GetDetailsOf@CCommonPlaceFolder@@UAGJPBU_ITEMID_CHILD@@IPAU_SHELLDETAILS@@@Z @ 0x69B113E0: Hex-Rays returned no pseudocode for 0x69B113E0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B113E0'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?GetPaneState@CHomeGroupUserFolder@@UAGJABU_GUID@@PAK@Z @ 0x69B11410: Hex-Rays returned no pseudocode for 0x69B11410
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B11410'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?MapColumnToSCID@CCommonPlaceFolder@@UAGJIPAU_tagpropertykey@@@Z @ 0x69B119A0: Hex-Rays returned no pseudocode for 0x69B119A0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B119A0'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?GetDefaultColumnState@CLayoutFolder@@UAGJIPAK@Z @ 0x69B13B70: Hex-Rays returned no pseudocode for 0x69B13B70
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B13B70'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?GetDetailsOf@CLayoutFolder@@UAGJPBU_ITEMID_CHILD@@IPAU_SHELLDETAILS@@@Z @ 0x69B13CA0: Hex-Rays returned no pseudocode for 0x69B13CA0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B13CA0'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?MapColumnToSCID@CLayoutFolder@@UAGJIPAU_tagpropertykey@@@Z @ 0x69B14730: Hex-Rays returned no pseudocode for 0x69B14730
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B14730'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?_OnGetHelpTopic@CLayoutFolderCB@@IAEJKPAU_SFVM_HELPTOPIC_DATA@@@Z @ 0x69B1651B: Hex-Rays returned no pseudocode for 0x69B1651B
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B1651B'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?EnterPreview@CIconSizeCommand@@QAEJXZ @ 0x69B186A4: Hex-Rays returned no pseudocode for 0x69B186A4
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B186A4'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?ExitPreview@CIconSizeCommand@@QAEJW4ICON_SIZE_EXIT_PREVIEW_ACTION@@@Z @ 0x69B18BE9: Hex-Rays returned no pseudocode for 0x69B18BE9
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B18BE9'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?OnPropertyChanged@ConflictItemTile@@UAEXPBUPropertyInfo@DirectUI@@HPAVValue@3@1@Z @ 0x69B1FC10: Hex-Rays returned no pseudocode for 0x69B1FC10
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B1FC10'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?_HideDetails@COperationStatusTile@@AAEJXZ @ 0x69B25C42: Hex-Rays returned no pseudocode for 0x69B25C42
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B25C42'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?_InitializeSmoothers@COperationStatusTileRateChart@@AAEJXZ @ 0x69B26D87: Hex-Rays returned no pseudocode for 0x69B26D87
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B26D87'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?_OnNCHitTest@COperationStatusService@@AAEJJ@Z @ 0x69B27A7F: Hex-Rays returned no pseudocode for 0x69B27A7F
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B27A7F'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?_ShowDetails@COperationStatusTile@@AAEJXZ @ 0x69B2AEF4: Hex-Rays returned no pseudocode for 0x69B2AEF4
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B2AEF4'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?_ShowSeries@COperationStatusTileRateChart@@AAEXXZ @ 0x69B2AFF1: Hex-Rays returned no pseudocode for 0x69B2AFF1
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B2AFF1'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?s_SetDoForAllRegistrySetting@ConfirmationInterruptElement@@SGJ_N@Z @ 0x69B2D55E: Hex-Rays returned no pseudocode for 0x69B2D55E
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B2D55E'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?_RegGetString@CRTFPreviewHandler@@AAEJPAUHKEY__@@PBG1PAGK@Z @ 0x69B2E714: Hex-Rays returned no pseudocode for 0x69B2E714
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B2E714'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] _CRTFPreviewHandler_CreateInstance@12 @ 0x69B2E820: Hex-Rays returned no pseudocode for 0x69B2E820
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B2E820'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] _CTxtPreviewHandler_CreateInstance@12 @ 0x69B2E840: Hex-Rays returned no pseudocode for 0x69B2E840
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B2E840'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?v_GetBackupSubDirectoryName@CStartMenuPin@@MAEJPAGI@Z @ 0x69B2F160: Hex-Rays returned no pseudocode for 0x69B2F160
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B2F160'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?v_SetPinStreamVersion@CStartMenuPin@@UAEJK@Z @ 0x69B2F380: Hex-Rays returned no pseudocode for 0x69B2F380
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B2F380'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?v_SetRemovedChangeCount@CStartMenuPin@@MAEJK@Z @ 0x69B2F3A0: Hex-Rays returned no pseudocode for 0x69B2F3A0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B2F3A0'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?Initialize@CEnumExplorerCommandOverIContextMenu@@UAGJPBU_ITEMIDLIST_ABSOLUTE@@PAUIDataObject@@PAUHKEY__@@@Z @ 0x69B301A0: Hex-Rays returned no pseudocode for 0x69B301A0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B301A0'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?GetCommandString@COpenFileLocationMenu@@UAGJIIPAIPADI@Z @ 0x69B31CF0: Hex-Rays returned no pseudocode for 0x69B31CF0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B31CF0'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ??$InternalCallback@UPINNED_PEOPLE_CHANGED_DATA@CPinnedPeopleList@@@?$wnf_subscription_state@UPINNED_PEOPLE_CHANGED_DATA@CPinnedPeopleList@@@details@wil@@QAEXPBUPINNED_PEOPLE_CHANGED_DATA@CPinnedPeopleList@@K@Z @ 0x69B369AD: Hex-Rays returned no pseudocode for 0x69B369AD
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B369AD'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?GetDWORD@CDefaultRegistry@@EAGJPAUHKEY__@@PBG1PAK@Z @ 0x69B376A0: Hex-Rays returned no pseudocode for 0x69B376A0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B376A0'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?GetString@CDefaultRegistry@@EAGJPAUHKEY__@@PBG1PAGK@Z @ 0x69B37730: Hex-Rays returned no pseudocode for 0x69B37730
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B37730'), <traceback object at 0x0000029805DF5140>)
+
+[EXCEPTION] ?SetDWORD@CDefaultRegistry@@EAGJPAUHKEY__@@PBG1K@Z @ 0x69B37F20: Hex-Rays returned no pseudocode for 0x69B37F20
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B37F20'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?SetLastUsedApp@CPinnedPeopleList@@UAGJPBG0@Z @ 0x69B37F40: Hex-Rays returned no pseudocode for 0x69B37F40
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B37F40'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?SetString@CDefaultRegistry@@EAGJPAUHKEY__@@PBG1PAG@Z @ 0x69B37F90: Hex-Rays returned no pseudocode for 0x69B37F90
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B37F90'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?SetVisiblePinCapacity@CPinnedPeopleList@@UAGJI@Z @ 0x69B37FB0: Hex-Rays returned no pseudocode for 0x69B37FB0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B37FB0'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] _CShellIconGlobalSettings_CreateInstance@12 @ 0x69B38940: Hex-Rays returned no pseudocode for 0x69B38940
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B38940'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?CreateInstance@CMVQueryEnumFactory@@UAGJPAUIUnknown@@ABU_GUID@@PAPAX@Z @ 0x69B39140: Hex-Rays returned no pseudocode for 0x69B39140
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B39140'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?Initialize@CAggregateMultipleValues@@QAEJXZ @ 0x69B39BA2: Hex-Rays returned no pseudocode for 0x69B39BA2
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B39BA2'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?IsModified@CMVPEditControl@@UAGJPAH@Z @ 0x69B39C80: Hex-Rays returned no pseudocode for 0x69B39C80
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B39C80'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?QueryInsertObject@CMVPRichEditOleCallback@@UAGJPAU_GUID@@PAUIStorage@@J@Z @ 0x69B3A5B0: Hex-Rays returned no pseudocode for 0x69B3A5B0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B3A5B0'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?Realloc@CTGlobalAllocPolicy@@SGJPAXK0IPAPAX@Z @ 0x69B3A6FD: Hex-Rays returned no pseudocode for 0x69B3A6FD
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B3A6FD'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?_InIMEComposition@CMVPEditControl@@AAEHXZ @ 0x69B3C174: Hex-Rays returned no pseudocode for 0x69B3C174
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B3C174'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?_OnEditIMEMessage@CMVPEditControl@@AAEJPAUHWND__@@IIJ@Z @ 0x69B3CBA1: Hex-Rays returned no pseudocode for 0x69B3CBA1
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B3CBA1'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?_ProtectUndoRedoMessage@CMVPEditControl@@AAEJPAUHWND__@@IIJ@Z @ 0x69B3DC8C: Hex-Rays returned no pseudocode for 0x69B3DC8C
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B3DC8C'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?s_ListViewSubclassProc@CSummaryPage@@CGJPAUHWND__@@IIJIK@Z @ 0x69B41B30: Hex-Rays returned no pseudocode for 0x69B41B30
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B41B30'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?GetDisplayNameOf@CPublishedItemsFolder@@UAGJPBU_ITEMID_CHILD@@KPAU_STRRET@@@Z @ 0x69B49390: Hex-Rays returned no pseudocode for 0x69B49390
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B49390'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?Initialize@CAutoplayContentHandler@@UAGJKPBG@Z @ 0x69B4F280: Hex-Rays returned no pseudocode for 0x69B4F280
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B4F280'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?GetDirectoryAlloc@CACLIShellFolder@@UAGJPAPAG@Z @ 0x69B54EC0: Hex-Rays returned no pseudocode for 0x69B54EC0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B54EC0'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?_ElevationDialogCallback@@YGJPAUHWND__@@IIJJ@Z @ 0x69B55EF0: Hex-Rays returned no pseudocode for 0x69B55EF0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B55EF0'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?GetIsUnsupportedFileSystem@CMtPtLocal@@QAEJPAHPAGK@Z @ 0x69B5698E: Hex-Rays returned no pseudocode for 0x69B5698E
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B5698E'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?RealMessage@CCDBurnFolderViewCB@@UAGJIIJ@Z @ 0x69B5EBC0: Hex-Rays returned no pseudocode for 0x69B5EBC0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B5EBC0'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?QueryInterface@CRecycleBinCleaner@@UAGJABU_GUID@@PAPAX@Z @ 0x69B5F690: Hex-Rays returned no pseudocode for 0x69B5F690
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B5F690'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?Load@CExeDropTarget@@UAGJPBGK@Z @ 0x69B5FC30: Hex-Rays returned no pseudocode for 0x69B5FC30
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B5FC30'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?Load@CShellCmdFileIcon@@UAGJPBGK@Z @ 0x69B60720: Hex-Rays returned no pseudocode for 0x69B60720
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B60720'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?CreateInstance@?$ClassInfo@VCCommandModuleInner@@VCElementWithSite@@V?$StandardCreator@VCCommandModuleInner@@@DirectUI@@@DirectUI@@UAEJPAVElement@2@PAKPAPAV32@@Z @ 0x69B60F40: Hex-Rays returned no pseudocode for 0x69B60F40
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B60F40'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?QueryService@CCommandButtonSite@@UAGJABU_GUID@@0PAPAX@Z @ 0x69B61570: Hex-Rays returned no pseudocode for 0x69B61570
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B61570'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?_TryParseNameWithNamespace@CMergedFolder@@MAEJPBVCMergedFldrNamespace@@PAUHWND__@@PAUIBindCtx@@PBGPAPAU_ITEMID_CHILD@@@Z @ 0x69B67D80: Hex-Rays returned no pseudocode for 0x69B67D80
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B67D80'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?GetDefaultColumnState@COtherUsersFolder@@UAGJIPAK@Z @ 0x69B68C70: Hex-Rays returned no pseudocode for 0x69B68C70
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B68C70'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?GetDetailsOf@COtherUsersFolder@@UAGJPBU_ITEMID_CHILD@@IPAU_SHELLDETAILS@@@Z @ 0x69B68DE0: Hex-Rays returned no pseudocode for 0x69B68DE0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B68DE0'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?MapColumnToSCID@COtherUsersFolder@@UAGJIPAU_tagpropertykey@@@Z @ 0x69B69930: Hex-Rays returned no pseudocode for 0x69B69930
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B69930'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?s_SingleFilePrshtDlgCopySubclassProc@CFilePropSheetPage@@CGJPAUHWND__@@IIJIK@Z @ 0x69B81980: Hex-Rays returned no pseudocode for 0x69B81980
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B81980'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ?CompareIDs@CTasksFolder@@UAGJJPBU_ITEMIDLIST_RELATIVE@@0@Z @ 0x69B826F0: Hex-Rays returned no pseudocode for 0x69B826F0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B826F0'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?EnumObjects@CTasksFolder@@UAGJPAUHWND__@@KPAPAUIEnumIDList@@@Z @ 0x69B830C0: Hex-Rays returned no pseudocode for 0x69B830C0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B830C0'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?GetDefaultColumnState@CTasksFolder@@UAGJIPAK@Z @ 0x69B83140: Hex-Rays returned no pseudocode for 0x69B83140
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B83140'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?GetDetailsOf@CTasksFolder@@UAGJPBU_ITEMID_CHILD@@IPAU_SHELLDETAILS@@@Z @ 0x69B831C0: Hex-Rays returned no pseudocode for 0x69B831C0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B831C0'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?MapColumnToSCID@CTasksFolder@@UAGJIPAU_tagpropertykey@@@Z @ 0x69B83AB0: Hex-Rays returned no pseudocode for 0x69B83AB0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B83AB0'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?s_SortAppletsInSearchResultsRank@CAppletAndTaskEnum@@CGHPBUSEARCHRESULTAPPLET@1@0J@Z @ 0x69B84D50: Hex-Rays returned no pseudocode for 0x69B84D50
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B84D50'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?GetCommandString@CAutomationCM@@UAGJIIPAIPADI@Z @ 0x69B874F0: Hex-Rays returned no pseudocode for 0x69B874F0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B874F0'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?GetPreviewerCLSID@@YGJPAUIShellItem@@PAU_GUID@@PAW4HANDLERFLAGS@@@Z @ 0x69B91D0F: Hex-Rays returned no pseudocode for 0x69B91D0F
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B91D0F'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?_Timeout@CUserNotification@@AAEXXZ @ 0x69B92A2C: Hex-Rays returned no pseudocode for 0x69B92A2C
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B92A2C'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ?GetValue@CFallbackPropStore@@UAGJABU_tagpropertykey@@PAUtagPROPVARIANT@@@Z @ 0x69B96850: Hex-Rays returned no pseudocode for 0x69B96850
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B96850'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?s_TreeViewSubclassWndProc@CRegTreeOptions@@KGJPAUHWND__@@IIJIK@Z @ 0x69B9DDE0: Hex-Rays returned no pseudocode for 0x69B9DDE0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B9DDE0'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?v_WndProc@CUserEventTimer@@AAEJIIJ@Z @ 0x69B9F970: Hex-Rays returned no pseudocode for 0x69B9F970
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69B9F970'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?v_SetPinStreamVersion@CTaskbandPin@@UAEJK@Z @ 0x69BA0BA0: Hex-Rays returned no pseudocode for 0x69BA0BA0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BA0BA0'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?v_SetRemovedChangeCount@CTaskbandPin@@MAEJK@Z @ 0x69BA0BC0: Hex-Rays returned no pseudocode for 0x69BA0BC0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BA0BC0'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?_IsComboboxDropped@CAutoComplete@@IAEHXZ @ 0x69BA1FFB: Hex-Rays returned no pseudocode for 0x69BA1FFB
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BA1FFB'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?s_ParentWndProc@CAutoComplete@@KGJPAUHWND__@@IIJIK@Z @ 0x69BA3350: Hex-Rays returned no pseudocode for 0x69BA3350
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BA3350'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?GetCommandString@COpenWithMenu@@EAGJIIPAIPADI@Z @ 0x69BA4400: Hex-Rays returned no pseudocode for 0x69BA4400
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BA4400'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?QueryService@COpenWithMenu@@EAGJABU_GUID@@0PAPAX@Z @ 0x69BA50A0: Hex-Rays returned no pseudocode for 0x69BA50A0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BA50A0'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?StringCchPrintfA@@YAJPADIPBDZZ @ 0x69BA54A5: Hex-Rays returned no pseudocode for 0x69BA54A5
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BA54A5'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?GetDefaultColumnState@CAppSuggestedLocationsFolder@@UAGJIPAK@Z @ 0x69BA5D50: Hex-Rays returned no pseudocode for 0x69BA5D50
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BA5D50'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?GetDetailsOf@CAppSuggestedLocationsFolder@@UAGJPBU_ITEMID_CHILD@@IPAU_SHELLDETAILS@@@Z @ 0x69BA5E40: Hex-Rays returned no pseudocode for 0x69BA5E40
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BA5E40'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?MapColumnToSCID@CAppSuggestedLocationsFolder@@UAGJIPAU_tagpropertykey@@@Z @ 0x69BA6280: Hex-Rays returned no pseudocode for 0x69BA6280
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BA6280'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?ConfirmConflict@CTransferConfirmationProxy@@UAGJPBUCONFIRM_CONFLICT_PARAMS@@PAUISyncMgrConflictItems@@PAUCONFIRM_CONFLICT_RESULT@@PAPAUISyncMgrConflictResolutionItems@@@Z @ 0x69BA7E20: Hex-Rays returned no pseudocode for 0x69BA7E20
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BA7E20'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?GetItem@?$CStructArray@VCConfirmConflictItem@@UISyncMgrConflictItems@@@@UAGJIPAUCONFIRM_CONFLICT_ITEM@@@Z @ 0x69BA8030: Hex-Rays returned no pseudocode for 0x69BA8030
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BA8030'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ?ShiftLeftCallBack@ConfirmationDlgUtils@@YGHPAUHWND__@@J@Z @ 0x69BA82F0: Hex-Rays returned no pseudocode for 0x69BA82F0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BA82F0'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?Execute@CCleanRecentDocsCommand@@UAGJXZ @ 0x69BA93E0: Hex-Rays returned no pseudocode for 0x69BA93E0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BA93E0'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?CompareIDs@CControlPanelFolder@@UAGJJPBU_ITEMIDLIST_RELATIVE@@0@Z @ 0x69BA9830: Hex-Rays returned no pseudocode for 0x69BA9830
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BA9830'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?GetDetailsOf@CControlPanelFolder@@UAGJPBU_ITEMID_CHILD@@IPAU_SHELLDETAILS@@@Z @ 0x69BA9AB0: Hex-Rays returned no pseudocode for 0x69BA9AB0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BA9AB0'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ?EquivViewModes@@YGHII@Z @ 0x69BAD35A: Hex-Rays returned no pseudocode for 0x69BAD35A
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BAD35A'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?s_SliderWndProc@CViewSlider@@CGJPAUHWND__@@IIJIK@Z @ 0x69BAFA60: Hex-Rays returned no pseudocode for 0x69BAFA60
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BAFA60'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?SetInvokeVerbs@CContextMenuForwarder@@UAGJQBQBGI@Z @ 0x69BB3F90: Hex-Rays returned no pseudocode for 0x69BB3F90
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BB3F90'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] _CResultsFolder_CreateInstance@12 @ 0x69BB4880: Hex-Rays returned no pseudocode for 0x69BB4880
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BB4880'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?OnDPIChanged@CRatingsControl@@UAGJXZ @ 0x69BBA1A0: Hex-Rays returned no pseudocode for 0x69BBA1A0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BBA1A0'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?Enum@CFontPropertySetStg@@UAGJPAPAUIEnumSTATPROPSETSTG@@@Z @ 0x69BBBB30: Hex-Rays returned no pseudocode for 0x69BBBB30
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BBBB30'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?GetDefaultColumnState@CCommandFolder@@UAGJIPAK@Z @ 0x69BBDD30: Hex-Rays returned no pseudocode for 0x69BBDD30
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BBDD30'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?GetDetailsOf@CCommandFolder@@UAGJPBU_ITEMID_CHILD@@IPAU_SHELLDETAILS@@@Z @ 0x69BBDD70: Hex-Rays returned no pseudocode for 0x69BBDD70
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BBDD70'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?MapColumnToSCID@CCommandFolder@@UAGJIPAU_tagpropertykey@@@Z @ 0x69BBE390: Hex-Rays returned no pseudocode for 0x69BBE390
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BBE390'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?HideEstimates@CProgressDialog@@UAGJXZ @ 0x69BBFCA0: Hex-Rays returned no pseudocode for 0x69BBFCA0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BBFCA0'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?SetProgressDataInvalid@CProgressDialog@@UAGJXZ @ 0x69BC0790: Hex-Rays returned no pseudocode for 0x69BC0790
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BC0790'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?_Stop@CProgressDialog@@AAEJXZ @ 0x69BC3992: Hex-Rays returned no pseudocode for 0x69BC3992
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BC3992'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?DisableInfoBar@CInfoBarManager@@UAGJPBG@Z @ 0x69BC4F40: Hex-Rays returned no pseudocode for 0x69BC4F40
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BC4F40'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] _wil::details::WaitForCompletion_Windows::Foundation::IAsyncOperation_Windows::Services::TargetedContent::TargetedContentContainer_______::_2_::CompletionDelegate::Invoke @ 0x69BCFA20: Hex-Rays returned no pseudocode for 0x69BCFA20
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BCFA20'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?ComputeEnlightenmentSampleGroupHash@@YGJ_NPAPAG@Z @ 0x69BD0117: Hex-Rays returned no pseudocode for 0x69BD0117
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BD0117'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?GetMultipleDelete@CConfirmationInterrupt@@UAGJPAH@Z @ 0x69BD2420: Hex-Rays returned no pseudocode for 0x69BD2420
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BD2420'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?GetTitle@CConflictInterrupt@@UAGJPAPAG@Z @ 0x69BD2830: Hex-Rays returned no pseudocode for 0x69BD2830
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BD2830'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?ApplyExtraPrompts@@YGJXZ @ 0x69BD75A3: Hex-Rays returned no pseudocode for 0x69BD75A3
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BD75A3'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?GetLocation@CPropertyThumbnailHandler@@UAGJPAGKPAKPBUtagSIZE@@K1@Z @ 0x69BE1E10: Hex-Rays returned no pseudocode for 0x69BE1E10
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BE1E10'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?s_MouseProc@CPropertyControlBase@@CGJHIJ@Z @ 0x69BE86F0: Hex-Rays returned no pseudocode for 0x69BE86F0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BE86F0'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?_UpdatePreviewThumbnail@CPreviewMetadataInner@@AAEXXZ @ 0x69BECD1F: Hex-Rays returned no pseudocode for 0x69BECD1F
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BECD1F'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?CreateInstance@?$ClassInfo@VCReadingPaneModuleHost@@VHWNDHost@DirectUI@@V?$StandardCreator@VCReadingPaneModuleHost@@@3@@DirectUI@@UAEJPAVElement@2@PAKPAPAV32@@Z @ 0x69BEE790: Hex-Rays returned no pseudocode for 0x69BEE790
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BEE790'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?s_SortAppletsInSearchResultsRank@CControlPanelCategoryModuleInner@@CGHPBUSEARCHRESULTAPPLET@1@0J@Z @ 0x69BF17A0: Hex-Rays returned no pseudocode for 0x69BF17A0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BF17A0'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?CreateInstance@?$ClassInfo@VCDisplayElement@@VButton@DirectUI@@V?$StandardCreator@VCDisplayElement@@@3@@DirectUI@@UAEJPAVElement@2@PAKPAPAV32@@Z @ 0x69BF3550: Hex-Rays returned no pseudocode for 0x69BF3550
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BF3550'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?GetCommandString@CNullSpaceContextMenu@@UAGJIIPAIPADI@Z @ 0x69BF4E30: Hex-Rays returned no pseudocode for 0x69BF4E30
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BF4E30'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?OnTabletModeChanged@CProperTreeHost@@UAGJXZ @ 0x69BF5D60: Hex-Rays returned no pseudocode for 0x69BF5D60
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BF5D60'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?CreateInstance@?$ClassInfo@VCAppControlsModuleInner@@VElement@DirectUI@@V?$StandardCreator@VCAppControlsModuleInner@@@3@@DirectUI@@UAEJPAVElement@2@PAKPAPAV32@@Z @ 0x69BF6F80: Hex-Rays returned no pseudocode for 0x69BF6F80
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BF6F80'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?CreateInstance@?$ClassInfo@VCStatusBarModuleInner@@VCElementWithSite@@V?$StandardCreator@VCStatusBarModuleInner@@@DirectUI@@@DirectUI@@UAEJPAVElement@2@PAKPAPAV32@@Z @ 0x69BF7130: Hex-Rays returned no pseudocode for 0x69BF7130
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BF7130'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?CreateInstance@?$ClassInfo@VCSaveControlsModuleInner@@VElement@DirectUI@@V?$StandardCreator@VCSaveControlsModuleInner@@@3@@DirectUI@@UAEJPAVElement@2@PAKPAPAV32@@Z @ 0x69BF7DC0: Hex-Rays returned no pseudocode for 0x69BF7DC0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BF7DC0'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?GetItem@?$CStructArray@VCConfirmConflictResultInfo@@UISyncMgrConflictResolutionItems@@@@UAGJIPAUCONFIRM_CONFLICT_RESULT_INFO@@@Z @ 0x69BF82F0: Hex-Rays returned no pseudocode for 0x69BF82F0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BF82F0'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?OnHelp@CConflictResolutionDlg@@MAEJXZ @ 0x69BF88F0: Hex-Rays returned no pseudocode for 0x69BF88F0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BF88F0'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?s_HelpNotifyHandler@CConflictResolutionDlg@@KGHIIJPAJPAX@Z @ 0x69BFA250: Hex-Rays returned no pseudocode for 0x69BFA250
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BFA250'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?CreateInstance@?$ClassInfo@VSyncProviderRecycleBinLinks@@VButton@DirectUI@@V?$StandardCreator@VSyncProviderRecycleBinLinks@@@3@@DirectUI@@UAEJPAVElement@2@PAKPAPAV32@@Z @ 0x69BFDBE0: Hex-Rays returned no pseudocode for 0x69BFDBE0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69BFDBE0'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?DismissEdit@CListViewHost@@UAGJXZ @ 0x69C01790: Hex-Rays returned no pseudocode for 0x69C01790
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C01790'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?GetLCItemForIndex@CListViewHost@@AAEJPAUIObjectCollection@@HPAUtagLCITEM@@@Z @ 0x69C02257: Hex-Rays returned no pseudocode for 0x69C02257
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C02257'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?OnGroupCollectionChanged@CListViewHost@@QAEJXZ @ 0x69C02D40: Hex-Rays returned no pseudocode for 0x69C02D40
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C02D40'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ?_DoColumnsMenu@CListViewHost@@AAEXPBUtagPOINT@@@Z @ 0x69C04624: Hex-Rays returned no pseudocode for 0x69C04624
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C04624'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ?OpenSource@CStaticSource@@UAGJPBGPAPAUIQuerySource@@@Z @ 0x69C0DE60: Hex-Rays returned no pseudocode for 0x69C0DE60
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C0DE60'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?_NavigateToOptions@CCscWorkOfflineTaskDialog@@AAEJXZ @ 0x69C0F9ED: Hex-Rays returned no pseudocode for 0x69C0F9ED
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C0F9ED'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?_NavigateToProgress@CCscWorkOfflineTaskDialog@@AAEJXZ @ 0x69C0FA10: Hex-Rays returned no pseudocode for 0x69C0FA10
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C0FA10'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?DSA_CPTaskWOCmpICB@@YGHPBUTASKWITHOVERRIDE@@0J@Z @ 0x69C0FCFE: Hex-Rays returned no pseudocode for 0x69C0FCFE
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C0FCFE'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?OnComplete@CFilePlaceholderDownloadCallback@@UAGJJ@Z @ 0x69C14CD0: Hex-Rays returned no pseudocode for 0x69C14CD0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C14CD0'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?OnProgress@CFilePlaceholderDownloadCallback@@UAGJ_K0@Z @ 0x69C14D30: Hex-Rays returned no pseudocode for 0x69C14D30
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C14D30'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?ShouldContinue@CFilePlaceholderDownloadCallback@@UAGJXZ @ 0x69C15CD0: Hex-Rays returned no pseudocode for 0x69C15CD0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C15CD0'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?WaitForCompletion@CFilePlaceholderDownloadCallback@@QAEJXZ @ 0x69C162BC: Hex-Rays returned no pseudocode for 0x69C162BC
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C162BC'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?s_WndProc@CCloseSession@@CGJPAUHWND__@@IIJ@Z @ 0x69C1C6D0: Hex-Rays returned no pseudocode for 0x69C1C6D0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C1C6D0'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?OnGetWorkingDirAlloc@CFSFolderViewCB@@AAEJKIPAPAG@Z @ 0x69C1F67A: Hex-Rays returned no pseudocode for 0x69C1F67A
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C1F67A'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?IsKnownFolderChild@@YGHABU_GUID@@PBUKNOWNFOLDER_DEFINITION@@@Z @ 0x69C26061: Hex-Rays returned no pseudocode for 0x69C26061
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C26061'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?AddFrameToWICBitmap@@YGJPAUIWICImagingFactory@@PAUIWICBitmapEncoder@@PAUIWICBitmapSource@@U_GUID@@W4EncodingOptions@@@Z @ 0x69C2C650: Hex-Rays returned no pseudocode for 0x69C2C650
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C2C650'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?_UpdateElements@IndividualConflictTileElement@@AAEJPAVElement@DirectUI@@0HPBG1@Z @ 0x69C36584: Hex-Rays returned no pseudocode for 0x69C36584
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C36584'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?s_SetIsSkipModeRegistrySetting@IndividualConflictsDialogHWNDElement@@CGJ_N@Z @ 0x69C36B64: Hex-Rays returned no pseudocode for 0x69C36B64
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C36B64'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?GetPinTimeForPinnedItem@@YGJPBU_ITEMIDLIST_ABSOLUTE@@PAU_FILETIME@@@Z @ 0x69C38D2D: Hex-Rays returned no pseudocode for 0x69C38D2D
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C38D2D'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?Modify@CPinnedList@@UAGJPBU_ITEMIDLIST_ABSOLUTE@@0W4PINNEDLISTMODIFYCALLER@@@Z @ 0x69C39EA0: Hex-Rays returned no pseudocode for 0x69C39EA0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C39EA0'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?v_GetBackupSubDirectoryName@CPinnedList@@UAEJPAGI@Z @ 0x69C3C1E0: Hex-Rays returned no pseudocode for 0x69C3C1E0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C3C1E0'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ?MoveElementTo@CSFStorage@@UAGJPBGPAUIStorage@@0K@Z @ 0x69C43440: Hex-Rays returned no pseudocode for 0x69C43440
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C43440'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?OrderItem_Compare@@YGHPAX0J@Z @ 0x69C48310: Hex-Rays returned no pseudocode for 0x69C48310
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C48310'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?SetEditFocus@@YGXPAUHWND__@@@Z @ 0x69C49BFA: Hex-Rays returned no pseudocode for 0x69C49BFA
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C49BFA'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?_DisableAllChildren@@YGXPAUHWND__@@@Z @ 0x69C49CE9: Hex-Rays returned no pseudocode for 0x69C49CE9
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C49CE9'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?_FindTarget@@YGXPAULINKPROP_DATA@@@Z @ 0x69C49F65: Hex-Rays returned no pseudocode for 0x69C49F65
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C49F65'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?Init@CUnmappedXmlString@@UAEJPAUIXmlReader@@W4XmlNodeType@@@Z @ 0x69C4D910: Hex-Rays returned no pseudocode for 0x69C4D910
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C4D910'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?GetAssocSystemElement@CMtPtRemote@@UAEJPAPAUIAssociationElement@@@Z @ 0x69C51F70: Hex-Rays returned no pseudocode for 0x69C51F70
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C51F70'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?GetLocation@CRecycleBinBase@@UAGJPAGK@Z @ 0x69C53550: Hex-Rays returned no pseudocode for 0x69C53550
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C53550'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?_ConvertRecycleDataToDELETEDITEM@CRecycleBinBase@@IAEJPBGPBURecycleDataV2@@PAUtagDELETEDITEM@@@Z @ 0x69C53F7A: Hex-Rays returned no pseudocode for 0x69C53F7A
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C53F7A'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?QueryInterface@CFTAssocInfo@@UAGJABU_GUID@@PAPAX@Z @ 0x69C5F2B0: Hex-Rays returned no pseudocode for 0x69C5F2B0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C5F2B0'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?_OnCloseUDFSession@@YGJPAUIUnknown@@PAUIShellItemArray@@PAUIBindCtx@@@Z @ 0x69C60830: Hex-Rays returned no pseudocode for 0x69C60830
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C60830'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?_OnEject@@YGJPAUIUnknown@@PAUIShellItemArray@@PAUIBindCtx@@@Z @ 0x69C60850: Hex-Rays returned no pseudocode for 0x69C60850
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C60850'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?EnumObjects@CHomeGroupUserFolder@@UAGJPAUHWND__@@KPAPAUIEnumIDList@@@Z @ 0x69C62040: Hex-Rays returned no pseudocode for 0x69C62040
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C62040'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?GetDefaultColumnState@CHomeGroupUserFolder@@UAGJIPAK@Z @ 0x69C62290: Hex-Rays returned no pseudocode for 0x69C62290
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C62290'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?GetDetailsOf@CHomeGroupUserFolder@@UAGJPBU_ITEMID_CHILD@@IPAU_SHELLDETAILS@@@Z @ 0x69C623C0: Hex-Rays returned no pseudocode for 0x69C623C0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C623C0'), <traceback object at 0x0000029805DF5A00>)
+
+[EXCEPTION] ?MapColumnToSCID@CHomeGroupUserFolder@@UAGJIPAU_tagpropertykey@@@Z @ 0x69C62B50: Hex-Rays returned no pseudocode for 0x69C62B50
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C62B50'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?_PostMessageToBGThread@CRichPreviewThreadData@@ABEJIIJ@Z @ 0x69C650FE: Hex-Rays returned no pseudocode for 0x69C650FE
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C650FE'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?CloseWindow_Callback@@YGHPAUHWND__@@J@Z @ 0x69C65680: Hex-Rays returned no pseudocode for 0x69C65680
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C65680'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?UpdateWallpaperTransition@@YGJW4WALLPAPER_TRANSITION_TYPE@@J@Z @ 0x69C659D0: Hex-Rays returned no pseudocode for 0x69C659D0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C659D0'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] _lambda_2e1195d47a1ef7a1902fc46028998597_::_lambda_invoker_stdcall_ @ 0x69C6B7E0: Hex-Rays returned no pseudocode for 0x69C6B7E0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C6B7E0'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] _lambda_8e3412e7acac85e01b7a57998f5aa3f9_::_lambda_invoker_stdcall_ @ 0x69C6B7F0: Hex-Rays returned no pseudocode for 0x69C6B7F0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C6B7F0'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] _lambda_965d61b18136c37ad209b9b685d4c2ab_::_lambda_invoker_stdcall_ @ 0x69C6B800: Hex-Rays returned no pseudocode for 0x69C6B800
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C6B800'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?DoGlobalFolderOptionsGeneral@@YGXXZ @ 0x69C6BAA3: Hex-Rays returned no pseudocode for 0x69C6BAA3
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C6BAA3'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?DoGlobalFolderOptionsSearch@@YGXXZ @ 0x69C6BABE: Hex-Rays returned no pseudocode for 0x69C6BABE
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C6BABE'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?DoGlobalFolderOptionsView@@YGXXZ @ 0x69C6BADA: Hex-Rays returned no pseudocode for 0x69C6BADA
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C6BADA'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?DDE_ExploreFolder@@YGHPBGPBIPAU_DDECONV@@@Z @ 0x69C6E4F0: Hex-Rays returned no pseudocode for 0x69C6E4F0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C6E4F0'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?DDE_ViewFolder@@YGHPBGPBIPAU_DDECONV@@@Z @ 0x69C6EA50: Hex-Rays returned no pseudocode for 0x69C6EA50
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C6EA50'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] _DDEHandleMsgs@16 @ 0x69C70CF3: Hex-Rays returned no pseudocode for 0x69C70CF3
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C70CF3'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] _DDEHandleTimeout@4 @ 0x69C70D6B: Hex-Rays returned no pseudocode for 0x69C70D6B
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C70D6B'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ?wait@?$event_t@V?$unique_storage@U?$resource_policy@PAXP6GXPAX@Z$1?CloseHandle@details@wil@@YGX0@ZU?$integral_constant@I$0A@@wistd@@PAXPAX$0A@$$T@details@wil@@@details@wil@@Uerr_returncode_policy@3@@wil@@QBE_NK@Z @ 0x69C727AD: Hex-Rays returned no pseudocode for 0x69C727AD
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C727AD'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] _StateRepoNewMenuCache_GetNewMenuEntries@4 @ 0x69C727E7: Hex-Rays returned no pseudocode for 0x69C727E7
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C727E7'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?EnumSubCommands@CCopyMoveToMenuCommand@@UAGJPAPAUIEnumExplorerCommand@@@Z @ 0x69C730C0: Hex-Rays returned no pseudocode for 0x69C730C0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C730C0'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?GetCommandString@CCopyAsPathMenu@@UAGJIIPAIPADI@Z @ 0x69C73140: Hex-Rays returned no pseudocode for 0x69C73140
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C73140'), <traceback object at 0x0000029804CB5880>)
+
+[EXCEPTION] ?_DoDragDrop@CCopyMoveToMenu@@AAEJPAU_CMINVOKECOMMANDINFO@@PBU_ITEMIDLIST_ABSOLUTE@@@Z @ 0x69C7466A: Hex-Rays returned no pseudocode for 0x69C7466A
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C7466A'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?ForceFullRefresh@@YGJXZ @ 0x69C74FCF: Hex-Rays returned no pseudocode for 0x69C74FCF
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C74FCF'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?GetPattern@CActiveDesktop@@UAGJPAGIK@Z @ 0x69C75050: Hex-Rays returned no pseudocode for 0x69C75050
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C75050'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?GetWallpaper@CActiveDesktop@@UAGJPAGIK@Z @ 0x69C75110: Hex-Rays returned no pseudocode for 0x69C75110
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C75110'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?QueryInterface@CActiveDesktop@@UAGJABU_GUID@@PAPAX@Z @ 0x69C75190: Hex-Rays returned no pseudocode for 0x69C75190
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C75190'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?_Initialize@CActiveDesktop@@AAEXXZ @ 0x69C75833: Hex-Rays returned no pseudocode for 0x69C75833
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C75833'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?GetSizeMax@?$IPersistStreamInitImpl@VCShellFolderViewOC@@@ATL@@UAGJPAT_ULARGE_INTEGER@@@Z @ 0x69C7FCC0: Hex-Rays returned no pseudocode for 0x69C7FCC0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C7FCC0'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?GetSlideshow@CModifiedState@@QAEJPAPAUIShellItemArray@@@Z @ 0x69C8893D: Hex-Rays returned no pseudocode for 0x69C8893D
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C8893D'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] _CAutoColorization::_ComputeColorAlgorithm_::_5_::CBucketComparator::Compare @ 0x69C8B1F8: Hex-Rays returned no pseudocode for 0x69C8B1F8
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C8B1F8'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?GetPath@CMemoryCachedImage@@UBEJPAGI@Z @ 0x69C8C4B0: Hex-Rays returned no pseudocode for 0x69C8C4B0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C8C4B0'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?IsLastUpdatedMonitorPrimary@CMultimonWallpaperState@@QBE_NXZ @ 0x69C8C705: Hex-Rays returned no pseudocode for 0x69C8C705
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C8C705'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?SetLastUpdatedIndex@CWallpaperRenderer@@QAEXH@Z @ 0x69C8CC21: Hex-Rays returned no pseudocode for 0x69C8CC21
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C8CC21'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?Destroy@CAnimatedWallpaperWindow@@UAGJXZ @ 0x69C90350: Hex-Rays returned no pseudocode for 0x69C90350
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C90350'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] Windows::Internal::ComTaskPool::CTaskWrapper__lambda_0f28f4347b6a5f9e294c68d35955bde8___::Run @ 0x69C92120: Hex-Rays returned no pseudocode for 0x69C92120
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C92120'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] _SHShowManageLibraryUI@20 @ 0x69C98050: Hex-Rays returned no pseudocode for 0x69C98050
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C98050'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] _CSearchConnectorFolder_CreateInstance@12 @ 0x69C9F110: Hex-Rays returned no pseudocode for 0x69C9F110
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69C9F110'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?_OnLibraryChanged@CLibraryPropHandler@@AAEXXZ @ 0x69CA211B: Hex-Rays returned no pseudocode for 0x69CA211B
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CA211B'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?RuntimeClassInitialize@CLocationFolderUI@@QAEJPBU_ITEMIDLIST_ABSOLUTE@@PAUIShellItem@@@Z @ 0x69CA38F2: Hex-Rays returned no pseudocode for 0x69CA38F2
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CA38F2'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?GetKey@CTypeAheadSearchHistoryProvider@@UAGJPAPAUHKEY__@@@Z @ 0x69CA87D0: Hex-Rays returned no pseudocode for 0x69CA87D0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CA87D0'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?GetStoreEntryTask@CTypeAheadSearchHistoryProvider@@UAGJPBG0ABU_GUID@@PAPAX@Z @ 0x69CA87F0: Hex-Rays returned no pseudocode for 0x69CA87F0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CA87F0'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?TriggerTimer@CTypeAheadFramework@@UAGJXZ @ 0x69CA96F0: Hex-Rays returned no pseudocode for 0x69CA96F0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CA96F0'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?StringCbCopyW@@YGJPAGIPBG@Z @ 0x69CAF2DC: Hex-Rays returned no pseudocode for 0x69CAF2DC
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CAF2DC'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?DUI_SetDescendentElementForegroundColor@@YGJPAVElement@DirectUI@@PBGK@Z @ 0x69CB293D: Hex-Rays returned no pseudocode for 0x69CB293D
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CB293D'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] _BroadcastCabinetStateChangeAsync@0 @ 0x69CB3A88: Hex-Rays returned no pseudocode for 0x69CB3A88
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CB3A88'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?GetSearchText@CWordWheel@@UAGJPAGI@Z @ 0x69CB3FE0: Hex-Rays returned no pseudocode for 0x69CB3FE0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CB3FE0'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ??0CContextMenuOnContextMenuArrayNoDuplicateVerbs@@IAE@XZ @ 0x69CB5601: Hex-Rays returned no pseudocode for 0x69CB5601
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CB5601'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?GetCommandString@CContextMenuRenameVerb@@UAGJIIPAIPADI@Z @ 0x69CB5C60: Hex-Rays returned no pseudocode for 0x69CB5C60
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CB5C60'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?ILRootedFindIDList@@YGPBU_ITEMIDLIST_ABSOLUTE@@PBU1@@Z @ 0x69CBB85E: Hex-Rays returned no pseudocode for 0x69CBB85E
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CBB85E'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?_DefWindowProc@CNotifySubclassWndProc@@MAEJPAUHWND__@@IIJ@Z @ 0x69CBBDF0: Hex-Rays returned no pseudocode for 0x69CBBDF0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CBBDF0'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] _SHILTranslateGlobalEvent@12 @ 0x69CBFE8F: Hex-Rays returned no pseudocode for 0x69CBFE8F
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CBFE8F'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?GetIDsOfNames@CShellFolderView@@UAGJABU_GUID@@PAPAGIKPAJ@Z @ 0x69CC6160: Hex-Rays returned no pseudocode for 0x69CC6160
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CC6160'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] ?GetTypeInfo@CShellFolderView@@UAGJIKPAPAUITypeInfo@@@Z @ 0x69CC6210: Hex-Rays returned no pseudocode for 0x69CC6210
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CC6210'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ?GetIDsOfNames@CFolderItem@@UAGJABU_GUID@@PAPAGIKPAJ@Z @ 0x69CC7940: Hex-Rays returned no pseudocode for 0x69CC7940
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CC7940'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?GetTypeInfo@CFolderItemsMultiLevel@@UAGJIKPAPAUITypeInfo@@@Z @ 0x69CC7AF0: Hex-Rays returned no pseudocode for 0x69CC7AF0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CC7AF0'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?Invoke@CFolderItem@@UAGJJABU_GUID@@KGPAUtagDISPPARAMS@@PAUtagVARIANT@@PAUtagEXCEPINFO@@PAI@Z @ 0x69CC7CB0: Hex-Rays returned no pseudocode for 0x69CC7CB0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CC7CB0'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ?Initialize@CFolderItemsMultiLevel@@UAGJPBU_ITEMIDLIST_ABSOLUTE@@@Z @ 0x69CC8E90: Hex-Rays returned no pseudocode for 0x69CC8E90
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CC8E90'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?GetInterfaceSafetyOptions@CObjectSafety@@UAGJABU_GUID@@PAK1@Z @ 0x69CCC0D0: Hex-Rays returned no pseudocode for 0x69CCC0D0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CCC0D0'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ?SetInterfaceSafetyOptions@CObjectSafety@@UAGJABU_GUID@@KK@Z @ 0x69CCC270: Hex-Rays returned no pseudocode for 0x69CCC270
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CCC270'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?GetIDsOfNames@CFolderItems@@UAGJABU_GUID@@PAPAGIKPAJ@Z @ 0x69CCC540: Hex-Rays returned no pseudocode for 0x69CCC540
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CCC540'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?GetTypeInfo@CFolderItems@@UAGJIKPAPAUITypeInfo@@@Z @ 0x69CCC570: Hex-Rays returned no pseudocode for 0x69CCC570
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CCC570'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?Initialize@CFolderItems@@UAGJPBU_ITEMIDLIST_ABSOLUTE@@@Z @ 0x69CCC590: Hex-Rays returned no pseudocode for 0x69CCC590
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CCC590'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?Invoke@CFolderItems@@UAGJJABU_GUID@@KGPAUtagDISPPARAMS@@PAUtagVARIANT@@PAUtagEXCEPINFO@@PAI@Z @ 0x69CCC5B0: Hex-Rays returned no pseudocode for 0x69CCC5B0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CCC5B0'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?_GetTitleW@CISFBand@@MAEJPAGK@Z @ 0x69CD0020: Hex-Rays returned no pseudocode for 0x69CD0020
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CD0020'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?_GetLocalizedLinksFolder@CQuickLinks@@AAEXPAGK@Z @ 0x69CD430A: Hex-Rays returned no pseudocode for 0x69CD430A
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CD430A'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?QueryInterface@CMenuBandMetrics@@UAGJABU_GUID@@PAPAX@Z @ 0x69CD5930: Hex-Rays returned no pseudocode for 0x69CD5930
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CD5930'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?_UnregisterToolbar@CSFToolbar@@IAEXXZ @ 0x69CDB004: Hex-Rays returned no pseudocode for 0x69CDB004
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CDB004'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?OnPosRectChangeDB@CBaseBar@@UAGJPAUtagRECT@@@Z @ 0x69CDC0A0: Hex-Rays returned no pseudocode for 0x69CDC0A0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CDC0A0'), <traceback object at 0x0000029805DF5AC0>)
+
+[EXCEPTION] ?_OnCreate@CBaseBar@@MAEXXZ @ 0x69CDC490: Hex-Rays returned no pseudocode for 0x69CDC490
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CDC490'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?PopupClose@CMenuToolbarBase@@QAEXXZ @ 0x69CDF149: Hex-Rays returned no pseudocode for 0x69CDF149
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CDF149'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?_FlashChevron@CMenuToolbarBase@@MAEXXZ @ 0x69CDFDD0: Hex-Rays returned no pseudocode for 0x69CDFDD0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CDFDD0'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?_IsBelowNSSeparator@CMenuSFToolbar@@IAEHH@Z @ 0x69CE4A6C: Hex-Rays returned no pseudocode for 0x69CE4A6C
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CE4A6C'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?_ObtainPIDLName@CMenuSFToolbar@@MAEXPBU_ITEMID_CHILD@@PAGH@Z @ 0x69CE4D90: Hex-Rays returned no pseudocode for 0x69CE4D90
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CE4D90'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?_RemoveChevron@CMenuSFToolbar@@IAEXXZ @ 0x69CE5B88: Hex-Rays returned no pseudocode for 0x69CE5B88
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CE5B88'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?_RemoveNSSeparator@CMenuSFToolbar@@IAEXXZ @ 0x69CE5C4B: Hex-Rays returned no pseudocode for 0x69CE5C4B
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CE5C4B'), <traceback object at 0x00000298028CDB80>)
+
+[EXCEPTION] ?_SetFontMetrics@CMenuSFToolbar@@MAEXXZ @ 0x69CE5E60: Hex-Rays returned no pseudocode for 0x69CE5E60
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CE5E60'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?s_IconCallback@CMenuSFToolbar@@KGXPAXII@Z @ 0x69CE6100: Hex-Rays returned no pseudocode for 0x69CE6100
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CE6100'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?_PostMessage@CMNLock@@EAE_NXZ @ 0x69CE8EF0: Hex-Rays returned no pseudocode for 0x69CE8EF0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CE8EF0'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?CancelMenu@CMenuAgent@@QAEXPBX@Z @ 0x69CE9277: Hex-Rays returned no pseudocode for 0x69CE9277
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CE9277'), <traceback object at 0x0000029804C9D180>)
+
+[EXCEPTION] ?SelectFirstItem@CTrackPopupBar@@QAEXXZ @ 0x69CE993C: Hex-Rays returned no pseudocode for 0x69CE993C
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CE993C'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] _StringCchLengthW@12 @ 0x69CEA8B1: Hex-Rays returned no pseudocode for 0x69CEA8B1
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CEA8B1'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?SetSearchOptionValue@@YGJKH@Z @ 0x69CEBD85: Hex-Rays returned no pseudocode for 0x69CEBD85
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CEBD85'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?LocaleHasReverseDiacritics@@YG_NPBG@Z @ 0x69CF5208: Hex-Rays returned no pseudocode for 0x69CF5208
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CF5208'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?s_GetInterval@CSlideshowSettings@@SGJPAK@Z @ 0x69CFB033: Hex-Rays returned no pseudocode for 0x69CFB033
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CFB033'), <traceback object at 0x0000029818545AC0>)
+
+[EXCEPTION] ?PostSlideshowMessage@@YGJIIJ@Z @ 0x69CFB266: Hex-Rays returned no pseudocode for 0x69CFB266
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CFB266'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?UpdatePersonalizationWindowsProc@@YGHPAUHWND__@@J@Z @ 0x69CFB2F0: Hex-Rays returned no pseudocode for 0x69CFB2F0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69CFB2F0'), <traceback object at 0x0000029818545B80>)
+
+[EXCEPTION] ?CreateInstance@?$ClassInfo@VBannerV1@Banners@FileExplorer@Windows@Microsoft@@VButton@DirectUI@@V?$StandardCreator@VBannerV1@Banners@FileExplorer@Windows@Microsoft@@@7@@DirectUI@@UAEJPAVElement@2@PAKPAPAV32@@Z @ 0x69D06920: Hex-Rays returned no pseudocode for 0x69D06920
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69D06920'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?CreateInstance@?$ClassInfo@VBannerKFM@Banners@FileExplorer@Windows@Microsoft@@VButton@DirectUI@@V?$StandardCreator@VBannerKFM@Banners@FileExplorer@Windows@Microsoft@@@7@@DirectUI@@UAEJPAVElement@2@PAKPAPAV32@@Z @ 0x69D078E0: Hex-Rays returned no pseudocode for 0x69D078E0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69D078E0'), <traceback object at 0x0000029818545180>)
+
+[EXCEPTION] ?CloseBannerForExplorerWindow@@YG_NPAUHWND__@@PBU_ITEMIDLIST_ABSOLUTE@@J@Z @ 0x69D099E0: Hex-Rays returned no pseudocode for 0x69D099E0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69D099E0'), <traceback object at 0x000002981857A540>)
+
+[EXCEPTION] ?UpdateSettings@BannerData@Banners@FileExplorer@Windows@Microsoft@@AAEJW4BANNER_NOTIFICATION_EVENT@@@Z @ 0x69D0B8A0: Hex-Rays returned no pseudocode for 0x69D0B8A0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69D0B8A0'), <traceback object at 0x000002980461D180>)
+
+[EXCEPTION] _lambda_ac928a8aa7ad7de2f749ac54f7a5155b_::operator() @ 0x69D0BB0A: Hex-Rays returned no pseudocode for 0x69D0BB0A
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69D0BB0A'), <traceback object at 0x0000029804C9DAC0>)
+
+[EXCEPTION] ?GetPropertyBag@IconLayoutEngine@@QAEJABU_GUID@@PAPAX@Z @ 0x69D0BFB0: Hex-Rays returned no pseudocode for 0x69D0BFB0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69D0BFB0'), <traceback object at 0x0000029805DF5B80>)
+
+[EXCEPTION] ?FailValidation@@YGJPBGPAGIPA_N@Z @ 0x69D0C4A1: Hex-Rays returned no pseudocode for 0x69D0C4A1
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x69D0C4A1'), <traceback object at 0x000002981857A540>)
+

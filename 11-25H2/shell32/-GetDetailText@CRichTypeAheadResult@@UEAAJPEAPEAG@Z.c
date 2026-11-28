@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?GetDetailText@CRichTypeAheadResult@@UEAAJPEAPEAG@Z @ 0x18053C930
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CRichTypeAheadResult::GetDetailText(CRichTypeAheadResult *this, char **a2)
+{
+  const WCHAR *v2; // r8
+
+  *a2 = 0LL;
+  v2 = (const WCHAR *)*((_QWORD *)this + 6);
+  if ( v2 )
+    return _AllocString<CTCoAllocPolicy>((__int64)this, (__int64)a2, v2, a2);
+  else
+    return 2147500037LL;
+}

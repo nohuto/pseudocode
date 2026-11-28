@@ -1,0 +1,62 @@
+/*
+ * XREFs of ?_IsStagingPathOK@CCDBurn@@CAHPEBG0@Z @ 0x180268EEC
+ * Callers:
+ *     ?_EnsureStagingFolder@CCDBurn@@CAHHPEBGPEAGK@Z @ 0x1802649D4 (-_EnsureStagingFolder@CCDBurn@@CAHHPEBGPEAGK@Z.c)
+ * Callees:
+ *     ?StringCchCopyW@@YAJPEAG_KPEBG@Z @ 0x1800B06A0 (-StringCchCopyW@@YAJPEAG_KPEBG@Z.c)
+ *     __security_check_cookie @ 0x1800EEEA0 (__security_check_cookie.c)
+ *     ?RemoveVolumeNameBackslash@@YAXPEAG@Z @ 0x1802600C4 (-RemoveVolumeNameBackslash@@YAXPEAG@Z.c)
+ */
+
+__int64 __fastcall CCDBurn::_IsStagingPathOK(LPCWCH lpString2, char *a2)
+{
+  const WCHAR *FileNameW; // r14
+  unsigned int v4; // edi
+  DWORD v5; // ebx
+  HKEY hKey; // [rsp+38h] [rbp-D0h] BYREF
+  DWORD pcbData; // [rsp+40h] [rbp-C8h] BYREF
+  int pvData; // [rsp+44h] [rbp-C4h] BYREF
+  WCHAR pszPath[264]; // [rsp+48h] [rbp-C0h] BYREF
+  WCHAR Name[264]; // [rsp+258h] [rbp+150h] BYREF
+  WCHAR String1[264]; // [rsp+468h] [rbp+360h] BYREF
+
+  pszPath[0] = 0;
+  StringCchCopyW((char *)pszPath, 260LL, a2);
+  RemoveVolumeNameBackslash(pszPath);
+  FileNameW = PathFindFileNameW(pszPath);
+  v4 = 1;
+  if ( !RegOpenKeyExW(
+          HKEY_CURRENT_USER,
+          L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\CD Burning\\StagingInfo",
+          0,
+          0x20019u,
+          &hKey) )
+  {
+    v5 = 0;
+    while ( 1 )
+    {
+      v4 = 1;
+      if ( RegEnumKeyW(hKey, v5, Name, 0x104u) )
+        break;
+      pcbData = 4;
+      if ( SHGetValueW(hKey, Name, L"Active", 0LL, &pvData, &pcbData)
+        || !pvData
+        || (String1[0] = 0, pcbData = 520, SHGetValueW(hKey, Name, L"StagingPath", 0LL, String1, &pcbData)) )
+      {
+        ++v5;
+      }
+      else
+      {
+        if ( CompareStringOrdinal(String1, -1, lpString2, -1, 1) == 2
+          && CompareStringOrdinal(Name, -1, FileNameW, -1, 1) != 2 )
+        {
+          v4 = 0;
+          break;
+        }
+        ++v5;
+      }
+    }
+    RegCloseKey(hKey);
+  }
+  return v4;
+}

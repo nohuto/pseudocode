@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?Release@?$RuntimeClass@U?$InterfaceList@U?$IIterator@PEAUIItemCommand@Storage@Internal@Windows@@@Collections@Foundation@Windows@@VNil@Details@WRL@Microsoft@@@Details@WRL@Microsoft@@U?$RuntimeClassFlags@$00@34@$00$00$0A@@Details@WRL@Microsoft@@UEAAKXZ @ 0x180494BC0
+ * Callers:
+ *     ?Release@?$RuntimeClass@U?$InterfaceList@U?$IIterator@PEAUIItemCommand@Storage@Internal@Windows@@@Collections@Foundation@Windows@@VNil@Details@WRL@Microsoft@@@Details@WRL@Microsoft@@U?$RuntimeClassFlags@$00@34@$00$00$0A@@Details@WRL@Microsoft@@W7EAAKXZ @ 0x180181C00 (-Release@-$RuntimeClass@U-$InterfaceList@U-$IIterator@PEAUIItemCommand@Storage@Internal@Windows@.c)
+ *     ?InternalRelease@?$ComPtr@V?$SimpleVectorIterator@PEAUIItemCommand@Storage@Internal@Windows@@V?$Vector@PEAUIItemCommand@Storage@Internal@Windows@@U?$DefaultEqualityPredicate@PEAUIItemCommand@Storage@Internal@Windows@@@3Collections@Foundation@4@U?$DefaultLifetimeTraits@PEAUIItemCommand@Storage@Internal@Windows@@@3674@U?$DefaultVectorOptions@PEAUIItemCommand@Storage@Internal@Windows@@@3674@@3Collections@Foundation@4@U?$DefaultLifetimeTraits@PEAUIItemCommand@Storage@Internal@Windows@@@3674@UIntVersionTag@XWinRT@@$0A@@Internal@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180494924 (-InternalRelease@-$ComPtr@V-$SimpleVectorIterator@PEAUIItemCommand@Storage@Internal@Windows@@V-$.c)
+ *     ?Release@?$SimpleVectorIterator@PEAUIItemCommand@Storage@Internal@Windows@@V?$Vector@PEAUIItemCommand@Storage@Internal@Windows@@U?$DefaultEqualityPredicate@PEAUIItemCommand@Storage@Internal@Windows@@@3Collections@Foundation@4@U?$DefaultLifetimeTraits@PEAUIItemCommand@Storage@Internal@Windows@@@3674@U?$DefaultVectorOptions@PEAUIItemCommand@Storage@Internal@Windows@@@3674@@3Collections@Foundation@4@U?$DefaultLifetimeTraits@PEAUIItemCommand@Storage@Internal@Windows@@@3674@UIntVersionTag@XWinRT@@$0A@@Internal@Collections@Foundation@Windows@@UEAAKXZ @ 0x180494E10 (-Release@-$SimpleVectorIterator@PEAUIItemCommand@Storage@Internal@Windows@@V-$Vecto_ea_180494E10.c)
+ * Callees:
+ *     ?SetProgressForApp@CStateChangeRegistryPackageChangeListener@@MEAAXPEBGI@Z @ 0x1800DD4C0 (-SetProgressForApp@CStateChangeRegistryPackageChangeListener@@MEAAXPEBGI@Z.c)
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::RuntimeClass<Microsoft::WRL::Details::InterfaceList<Windows::Foundation::Collections::IIterator<Windows::Internal::Storage::IItemCommand *>,Microsoft::WRL::Details::Nil>,Microsoft::WRL::RuntimeClassFlags<1>,1,1,0>::Release(
+        volatile signed __int64 *a1)
+{
+  signed __int64 v1; // rax
+  unsigned __int32 v2; // esi
+  signed __int64 v3; // rtt
+
+  v1 = *((_QWORD *)a1 + 3);
+  while ( v1 >= 0 )
+  {
+    v2 = v1 - 1;
+    v3 = v1;
+    v1 = _InterlockedCompareExchange64(a1 + 3, v1 - 1, v1);
+    if ( v3 == v1 )
+      goto LABEL_6;
+  }
+  v2 = _InterlockedDecrement((volatile signed __int32 *)(2 * v1 + 16));
+LABEL_6:
+  if ( !v2 )
+  {
+    if ( a1 )
+      (*(void (__fastcall **)(volatile signed __int64 *, __int64))(*a1 + 80))(a1, 1LL);
+    if ( Microsoft::WRL::Details::ModuleBase::module_ )
+      (*(void (__fastcall **)(struct Microsoft::WRL::Details::ModuleBase *))(*(_QWORD *)Microsoft::WRL::Details::ModuleBase::module_
+                                                                           + 16LL))(Microsoft::WRL::Details::ModuleBase::module_);
+  }
+  return v2;
+}

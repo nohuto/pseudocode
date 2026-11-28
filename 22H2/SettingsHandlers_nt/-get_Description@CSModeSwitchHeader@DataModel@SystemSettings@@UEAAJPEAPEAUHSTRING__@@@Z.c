@@ -1,0 +1,94 @@
+/*
+ * XREFs of ?get_Description@CSModeSwitchHeader@DataModel@SystemSettings@@UEAAJPEAPEAUHSTRING__@@@Z @ 0x1800858D0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$Set@PEAG@HString@Wrappers@WRL@Microsoft@@QEAAJAEBQEAGUDummy@Details@23@@Z @ 0x180017F14 (--$Set@PEAG@HString@Wrappers@WRL@Microsoft@@QEAAJAEBQEAGUDummy@Details@23@@Z.c)
+ *     ?GetCurrent@CActivationStateSingleton@DataModel@SystemSettings@@SAPEAV123@XZ @ 0x1800782E4 (-GetCurrent@CActivationStateSingleton@DataModel@SystemSettings@@SAPEAV123@XZ.c)
+ *     ?FormatResourceMessageArgAlloc@DataModel@SystemSettings@@YAJPEBGPEAPEAGZZ @ 0x180084BF8 (-FormatResourceMessageArgAlloc@DataModel@SystemSettings@@YAJPEBGPEAPEAGZZ.c)
+ *     ?CheckToBreakOnFailure@?$CBreakOnFailureT@VCEmptyType@@@@SAXJ@Z @ 0x180085298 (-CheckToBreakOnFailure@-$CBreakOnFailureT@VCEmptyType@@@@SAXJ@Z.c)
+ *     ?LogHResultEvent@?$CChkMacroETWLoggerT@VCEmptyType@@@@SAXJ@Z @ 0x18008530C (-LogHResultEvent@-$CChkMacroETWLoggerT@VCEmptyType@@@@SAXJ@Z.c)
+ *     __security_check_cookie @ 0x180225C00 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x18022A7D0 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CSModeSwitchHeader::get_Description(
+        SystemSettings::DataModel::CSModeSwitchHeader *this,
+        HSTRING *a2)
+{
+  HRESULT v3; // ebx
+  __int64 v4; // rax
+  int v5; // eax
+  int v6; // ecx
+  unsigned int v7; // ebx
+  const WCHAR *v8; // rax
+  _BYTE v10[8]; // [rsp+30h] [rbp-D0h] BYREF
+  HSTRING string; // [rsp+38h] [rbp-C8h] BYREF
+  LPVOID pv; // [rsp+40h] [rbp-C0h] BYREF
+  __int64 v13; // [rsp+48h] [rbp-B8h]
+  __int64 v14; // [rsp+50h] [rbp-B0h]
+  const WCHAR *v15; // [rsp+58h] [rbp-A8h] BYREF
+  unsigned __int16 *v16[66]; // [rsp+60h] [rbp-A0h] BYREF
+
+  pv = 0LL;
+  v13 = 0LL;
+  v14 = 0LL;
+  if ( !a2 )
+  {
+    v3 = -2147024809;
+LABEL_15:
+    v6 = v3;
+    goto LABEL_16;
+  }
+  v4 = *(_QWORD *)this;
+  LOWORD(v16[0]) = 0;
+  v5 = (*(__int64 (__fastcall **)(SystemSettings::DataModel::CSModeSwitchHeader *, _BYTE *))(v4 + 80))(this, v10);
+  v3 = v5;
+  if ( v5 < 0 )
+    goto LABEL_4;
+  if ( !v10[0] )
+  {
+    v3 = 1;
+    goto LABEL_17;
+  }
+  v7 = *((_DWORD *)SystemSettings::DataModel::CActivationStateSingleton::GetCurrent() + 504);
+  CChkMacroETWLoggerT<CEmptyType>::LogHResultEvent(0);
+  if ( !(unsigned int)BrandingLoadStringForEdition(L"Basebrd", 12LL, v7, v16, 260, 2) )
+  {
+    v3 = -2147024883;
+    goto LABEL_15;
+  }
+  if ( pv )
+    CoTaskMemFree(pv);
+  v13 = -1LL;
+  v14 = -1LL;
+  v5 = SystemSettings::DataModel::FormatResourceMessageArgAlloc(
+         (SystemSettings::DataModel *)L"SystemSettings_PCSystem_ProfessionalSModeUnlockHeader",
+         (unsigned __int16 **)&pv,
+         v16);
+  v3 = v5;
+  if ( v5 < 0 )
+  {
+LABEL_4:
+    v6 = v5;
+LABEL_16:
+    CBreakOnFailureT<CEmptyType>::CheckToBreakOnFailure(v6);
+    goto LABEL_17;
+  }
+  v8 = &pszDefault;
+  string = 0LL;
+  if ( pv )
+    v8 = (const WCHAR *)pv;
+  v15 = v8;
+  v3 = Microsoft::WRL::Wrappers::HString::Set<unsigned short *>(&string, &v15);
+  *a2 = string;
+  string = 0LL;
+  WindowsDeleteString(0LL);
+  if ( v3 < 0 )
+    goto LABEL_15;
+LABEL_17:
+  CChkMacroETWLoggerT<CEmptyType>::LogHResultEvent(v3);
+  if ( pv )
+    CoTaskMemFree(pv);
+  return (unsigned int)v3;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of __QueryConnectionAndDisplayState_::_1_::dtor$1 @ 0x1802BC0AC
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall _QueryConnectionAndDisplayState_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  ATL::CComPtr<IShellItem>::~CComPtr<IShellItem>((__int64 *)(a2 + 40));
+}

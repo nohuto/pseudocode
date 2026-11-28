@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?_GetItemFromParseAndCreateItemBindCtx@@YAJPEAUIBindCtx@@AEBU_GUID@@PEAPEAX@Z @ 0x180049DD4
+ * Callers:
+ *     SHCreateItemFromParsingName @ 0x180049CB0 (SHCreateItemFromParsingName.c)
+ * Callees:
+ *     ?GetObjectFromBindCtx@@YAJPEAUIBindCtx@@PEBGAEBU_GUID@@PEAPEAX@Z @ 0x18006730C (-GetObjectFromBindCtx@@YAJPEAUIBindCtx@@PEBGAEBU_GUID@@PEAPEAX@Z.c)
+ *     __security_check_cookie @ 0x18010DC90 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180122960 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall _GetItemFromParseAndCreateItemBindCtx(struct IBindCtx *a1, const struct _GUID *a2, void **a3)
+{
+  int ObjectFromBindCtx; // ebx
+  void *v7; // [rsp+20h] [rbp-28h] BYREF
+
+  *a3 = 0LL;
+  ObjectFromBindCtx = GetObjectFromBindCtx(a1, L"ParseAndCreateItem", &GUID_67efed0e_e827_4408_b493_78f3982b685c, &v7);
+  if ( ObjectFromBindCtx >= 0 )
+  {
+    ObjectFromBindCtx = (*(__int64 (__fastcall **)(void *, const struct _GUID *, void **))(*(_QWORD *)v7 + 32LL))(
+                          v7,
+                          a2,
+                          a3);
+    (*(void (__fastcall **)(void *))(*(_QWORD *)v7 + 16LL))(v7);
+  }
+  return (unsigned int)ObjectFromBindCtx;
+}

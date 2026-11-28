@@ -1,5 +1,5 @@
 /*
- * XREFs of _tlgDefineProvider_annotation__TlgPmTelemetryProv @ 0x1C000F3D4
+ * XREFs of _tlgDefineProvider_annotation__TlgPmTelemetryProv @ 0x1C000FF64
  * Callers:
  *     <none>
  * Callees:

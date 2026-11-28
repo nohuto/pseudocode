@@ -1,9 +1,9 @@
 /*
- * XREFs of PmSetDeviceParameter @ 0x1C001EDF8
+ * XREFs of PmSetDeviceParameter @ 0x1C0020278
  * Callers:
- *     PmSetDiskAttributes @ 0x1C0009178 (PmSetDiskAttributes.c)
+ *     PmSetDiskAttributes @ 0x1C00091C8 (PmSetDiskAttributes.c)
  * Callees:
- *     ?PmOpenDeviceParameter@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAX@Z @ 0x1C0022170 (-PmOpenDeviceParameter@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAX@Z.c)
+ *     ?PmOpenDeviceParameter@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAX@Z @ 0x1C0023620 (-PmOpenDeviceParameter@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAX@Z.c)
  */
 
 __int64 __fastcall PmSetDeviceParameter(struct _DEVICE_EXTENSION *a1, __int64 a2, int a3)

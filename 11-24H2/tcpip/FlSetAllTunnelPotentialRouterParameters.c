@@ -1,0 +1,42 @@
+/*
+ * XREFs of FlSetAllTunnelPotentialRouterParameters @ 0x14019FCC0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     FlpNdisRequest @ 0x1400FED20 (FlpNdisRequest.c)
+ *     FlpFindInterface @ 0x1400FF0F4 (FlpFindInterface.c)
+ *     FlpDereferenceInterface @ 0x1400FF174 (FlpDereferenceInterface.c)
+ */
+
+__int64 __fastcall FlSetAllTunnelPotentialRouterParameters(__int64 a1)
+{
+  __int64 v1; // rbx
+  int v2; // eax
+  volatile signed __int32 *Interface; // rdi
+  unsigned int v5; // ebx
+
+  v1 = *(_QWORD *)(a1 + 32);
+  if ( *(_DWORD *)(a1 + 52) )
+    return 3221225485LL;
+  v2 = *(_DWORD *)(a1 + 48);
+  if ( v2 == 4 )
+  {
+    if ( *(_DWORD *)(a1 + 24) != 8 || v1 )
+      return 3221225485LL;
+  }
+  else if ( v2 != 2 || !v1 )
+  {
+    return 3221225485LL;
+  }
+  Interface = FlpFindInterface(*(_QWORD *)(*(_QWORD *)a1 + 40LL) + 440LL, **(_QWORD **)(a1 + 16), 0);
+  if ( Interface )
+  {
+    v5 = FlpNdisRequest((__int64)Interface, 0, 1, 251724055, v1, v1 != 0 ? 4 : 0, 0LL);
+    FlpDereferenceInterface(Interface);
+  }
+  else
+  {
+    return (unsigned int)-1073741275;
+  }
+  return v5;
+}

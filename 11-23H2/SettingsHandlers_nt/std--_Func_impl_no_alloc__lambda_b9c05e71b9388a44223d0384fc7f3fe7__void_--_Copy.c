@@ -1,0 +1,15 @@
+/*
+ * XREFs of std::_Func_impl_no_alloc__lambda_b9c05e71b9388a44223d0384fc7f3fe7__void_::_Copy @ 0x1800EA560
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+_QWORD *__fastcall std::_Func_impl_no_alloc__lambda_b9c05e71b9388a44223d0384fc7f3fe7__void_::_Copy(
+        __int64 a1,
+        _QWORD *a2)
+{
+  *a2 = off_180290620;
+  return a2;
+}

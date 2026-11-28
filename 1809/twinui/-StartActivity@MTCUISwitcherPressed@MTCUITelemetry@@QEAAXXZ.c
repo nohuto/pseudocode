@@ -1,0 +1,62 @@
+/*
+ * XREFs of ?StartActivity@MTCUISwitcherPressed@MTCUITelemetry@@QEAAXXZ @ 0x1803EA1E4
+ * Callers:
+ *     ?OnNextApp@CTransportControlsManager@@QEAAJXZ @ 0x1803E9978 (-OnNextApp@CTransportControlsManager@@QEAAJXZ.c)
+ * Callees:
+ *     TraceLoggingProviderEnabled @ 0x180044178 (TraceLoggingProviderEnabled.c)
+ *     ??1CAutoSRWExclusiveLock@@QEAA@XZ @ 0x1800470B4 (--1CAutoSRWExclusiveLock@@QEAA@XZ.c)
+ *     ?StartWatching@ThreadFailureCallbackHolder@details@wil@@QEAAXXZ @ 0x180048758 (-StartWatching@ThreadFailureCallbackHolder@details@wil@@QEAAXXZ.c)
+ *     _TlgKeywordOn @ 0x180048CA8 (_TlgKeywordOn.c)
+ *     _TlgWrite @ 0x180048CD4 (_TlgWrite.c)
+ *     __security_check_cookie @ 0x18009C4C0 (__security_check_cookie.c)
+ *     ?zInternalRelatedId@?$ActivityBase@VPWSExperienceManagerLogging@@$00$0EAAAAAAAAAAA@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEBAPEBU_GUID@@XZ @ 0x1800A6578 (-zInternalRelatedId@-$ActivityBase@VPWSExperienceManagerLogging@@$00$0EAAAAAAAAAAA@$04U_TlgRefle.c)
+ *     ?LockExclusive@?$ActivityBase@VCommonStartTelemetryLogging@@$00$0EAAAAAAAAAAA@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@AEAA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@$0A@$$T@details@wil@@@details@wil@@@2@XZ @ 0x1800F3608 (-LockExclusive@-$ActivityBase@VCommonStartTelemetryLogging@@$00$0EAAAAAAAAAAA@$04U_TlgReflectorT.c)
+ *     ?get@?$static_lazy@VMTCUILogging@@@details@wil@@QEAAPEAVMTCUILogging@@P6AXXZ@Z @ 0x1803E21FC (-get@-$static_lazy@VMTCUILogging@@@details@wil@@QEAAPEAVMTCUILogging@@P6AXXZ@Z.c)
+ */
+
+void __fastcall MTCUITelemetry::MTCUISwitcherPressed::StartActivity(MTCUITelemetry::MTCUISwitcherPressed *this)
+{
+  __int64 v2; // rdi
+  __int64 v3; // rcx
+  TraceLoggingHProvider *v4; // rax
+  __int64 v5; // rcx
+  LPVOID v6; // rax
+  const struct _TlgProvider_t *v7; // rdi
+  DWORD CurrentThreadId; // eax
+  const GUID *v9; // rax
+  RTL_SRWLOCK *v10; // [rsp+30h] [rbp-48h] BYREF
+  _BYTE pData[32]; // [rsp+38h] [rbp-40h] BYREF
+  RTL_SRWLOCK **v12; // [rsp+58h] [rbp-20h]
+  int v13; // [rsp+60h] [rbp-18h]
+  int v14; // [rsp+64h] [rbp-14h]
+
+  wil::ActivityBase<CommonStartTelemetryLogging,1,70368744177664,5,_TlgReflectorTag_Param0IsProviderType>::LockExclusive(
+    (__int64)this,
+    &v10);
+  v2 = *((_QWORD *)this + 6);
+  v4 = (TraceLoggingHProvider *)wil::details::static_lazy<MTCUILogging>::get(
+                                  v3,
+                                  (void (__cdecl *)())lambda_47d2d14a6d1fcb8d7586003d7680f44e_::_lambda_invoker_cdecl_);
+  if ( TraceLoggingProviderEnabled(v4[1], 5u, 0x200000000000uLL) )
+    EventActivityIdControl(3u, (LPGUID)(v2 + 8));
+  else
+    *(_QWORD *)(v2 + 8) = 0LL;
+  *(_DWORD *)v2 = 1;
+  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v10);
+  v6 = wil::details::static_lazy<MTCUILogging>::get(
+         v5,
+         (void (__cdecl *)())lambda_47d2d14a6d1fcb8d7586003d7680f44e_::_lambda_invoker_cdecl_);
+  v7 = (const struct _TlgProvider_t *)*((_QWORD *)v6 + 1);
+  if ( *(_DWORD *)v7 > 5u && TlgKeywordOn(*((TraceLoggingHProvider *)v6 + 1), 0x200000000000uLL) )
+  {
+    CurrentThreadId = GetCurrentThreadId();
+    v14 = 0;
+    LODWORD(v10) = CurrentThreadId;
+    v12 = &v10;
+    v13 = 4;
+    v9 = (const GUID *)wil::ActivityBase<PWSExperienceManagerLogging,1,70368744177664,5,_TlgReflectorTag_Param0IsProviderType>::zInternalRelatedId((__int64)this);
+    TlgWrite(v7, &unk_1804F91AF, (LPCGUID)(*((_QWORD *)this + 6) + 8LL), v9, 3u, (EVENT_DATA_DESCRIPTOR *)pData);
+  }
+  if ( !*((_DWORD *)this + 8) )
+    wil::details::ThreadFailureCallbackHolder::StartWatching((MTCUITelemetry::MTCUISwitcherPressed *)((char *)this + 8));
+}

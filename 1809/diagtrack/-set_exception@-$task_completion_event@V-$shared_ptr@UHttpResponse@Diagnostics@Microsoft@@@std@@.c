@@ -1,0 +1,41 @@
+/*
+ * XREFs of ?set_exception@?$task_completion_event@V?$shared_ptr@UHttpResponse@Diagnostics@Microsoft@@@std@@@Concurrency@@QEBA_NVexception_ptr@std@@@Z @ 0x1800F7258
+ * Callers:
+ *     ?OnError@HttpRequest@Diagnostics@Microsoft@@AEAAXVexception_ptr@std@@@Z @ 0x1800F5118 (-OnError@HttpRequest@Diagnostics@Microsoft@@AEAAXVexception_ptr@std@@@Z.c)
+ * Callees:
+ *     ?_Tidy@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@AEAAXXZ @ 0x18001C868 (-_Tidy@-$vector@U-$pair@KK@std@@V-$allocator@U-$pair@KK@std@@@2@@std@@AEAAXXZ.c)
+ *     ??$_StoreException@Vexception_ptr@std@@@?$task_completion_event@V?$shared_ptr@UHttpResponse@Diagnostics@Microsoft@@@std@@@Concurrency@@QEBA_NVexception_ptr@std@@AEBV_TaskCreationCallstack@details@1@@Z @ 0x1800F3ED4 (--$_StoreException@Vexception_ptr@std@@@-$task_completion_event@V-$shared_ptr@UHttpResponse@Diag.c)
+ *     ?_CancelInternal@?$task_completion_event@V?$shared_ptr@UHttpResponse@Diagnostics@Microsoft@@@std@@@Concurrency@@AEBA_NXZ @ 0x1800F62B0 (-_CancelInternal@-$task_completion_event@V-$shared_ptr@UHttpResponse@Diagnostics@Microsoft@@@std.c)
+ */
+
+// Hidden C++ exception states: #wind=6
+char __fastcall Concurrency::task_completion_event<std::shared_ptr<Microsoft::Diagnostics::HttpResponse>>::set_exception(
+        __int64 *a1,
+        void *a2)
+{
+  char v4; // bl
+  _BYTE v6[16]; // [rsp+28h] [rbp-48h] BYREF
+  _BYTE v7[16]; // [rsp+38h] [rbp-38h] BYREF
+  void *v8; // [rsp+48h] [rbp-28h] BYREF
+  __int128 v9; // [rsp+50h] [rbp-20h] BYREF
+  __int64 v10; // [rsp+60h] [rbp-10h]
+  void *retaddr; // [rsp+88h] [rbp+18h]
+
+  v9 = 0LL;
+  v4 = 0;
+  v10 = 0LL;
+  v8 = retaddr;
+  __ExceptionPtrCopy(v6, a2);
+  __ExceptionPtrCopy(v7, v6);
+  if ( Concurrency::task_completion_event<std::shared_ptr<Microsoft::Diagnostics::HttpResponse>>::_StoreException<std::exception_ptr>(
+         a1,
+         v7,
+         (__int64)&v8) )
+  {
+    v4 = Concurrency::task_completion_event<std::shared_ptr<Microsoft::Diagnostics::HttpResponse>>::_CancelInternal(a1);
+  }
+  __ExceptionPtrDestroy(v6);
+  std::vector<std::pair<unsigned long,unsigned long>>::_Tidy((__int64)&v9);
+  __ExceptionPtrDestroy(a2);
+  return v4;
+}

@@ -1,0 +1,14 @@
+/*
+ * XREFs of _wil::ActivateInstance_Windows::Services::TargetedContent::Internal::ITargetedContentSubscriptionInternal__::_1_::dtor$1 @ 0x18018A514
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall wil::ActivateInstance_Windows::Services::TargetedContent::Internal::ITargetedContentSubscriptionInternal__::_1_::dtor_1(
+        __int64 a1,
+        __int64 a2)
+{
+  Microsoft::WRL::Wrappers::HStringReference::~HStringReference((Microsoft::WRL::Wrappers::HStringReference *)(a2 + 72));
+}

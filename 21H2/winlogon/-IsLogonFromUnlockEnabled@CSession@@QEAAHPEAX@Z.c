@@ -1,0 +1,51 @@
+/*
+ * XREFs of ?IsLogonFromUnlockEnabled@CSession@@QEAAHPEAX@Z @ 0x14000518C
+ * Callers:
+ *     ?WLGeneric_LockScreen_Execute@@YAKPEAU_StateMachineCallContext@@@Z @ 0x140001630 (-WLGeneric_LockScreen_Execute@@YAKPEAU_StateMachineCallContext@@@Z.c)
+ *     ?WLGeneric_Unlocking_Execute@@YAKPEAU_StateMachineCallContext@@@Z @ 0x140002FC0 (-WLGeneric_Unlocking_Execute@@YAKPEAU_StateMachineCallContext@@@Z.c)
+ *     ?WLGeneric_Request_Unlock_Credz_Execute@@YAKPEAU_StateMachineCallContext@@@Z @ 0x140004200 (-WLGeneric_Request_Unlock_Credz_Execute@@YAKPEAU_StateMachineCallContext@@@Z.c)
+ *     ?WLGeneric_DelayLock_Execute@@YAKPEAU_StateMachineCallContext@@@Z @ 0x140074390 (-WLGeneric_DelayLock_Execute@@YAKPEAU_StateMachineCallContext@@@Z.c)
+ * Callees:
+ *     ?RegQueryDWORD@CMachine@@QEAAKPEBG0KPEAK@Z @ 0x14000F1E0 (-RegQueryDWORD@CMachine@@QEAAKPEBG0KPEAK@Z.c)
+ *     ?IsUserManagerServiceAvailable@@YAHXZ @ 0x14001DFC8 (-IsUserManagerServiceAvailable@@YAHXZ.c)
+ *     ?GetMachinePolicy@CMachine@@QEAAKPEBGK@Z @ 0x140027FB4 (-GetMachinePolicy@CMachine@@QEAAKPEBGK@Z.c)
+ *     __security_check_cookie @ 0x140038C00 (__security_check_cookie.c)
+ *     IsWinLogonExtPresent @ 0x140039FFC (IsWinLogonExtPresent.c)
+ *     memset_0 @ 0x140048D96 (memset_0.c)
+ */
+
+__int64 __fastcall CSession::IsLogonFromUnlockEnabled(CSession *this, void *a2)
+{
+  CMachine *v3; // rcx
+  unsigned int v4; // edi
+  __int64 v5; // rbx
+  unsigned int v7[4]; // [rsp+30h] [rbp-148h] BYREF
+  _OSVERSIONINFOW VersionInformation; // [rsp+40h] [rbp-138h] BYREF
+  char v9; // [rsp+15Ah] [rbp-1Eh]
+
+  v7[0] = 0;
+  memset_0(&VersionInformation.dwMajorVersion, 0, 0x118uLL);
+  CMachine::RegQueryDWORD(v3, L"Software\\Microsoft\\Windows NT\\CurrentVersion\\Winlogon", L"DisableBackButton", 0, v7);
+  VersionInformation.dwOSVersionInfoSize = 284;
+  if ( !v7[0] )
+    return 0;
+  if ( !GetVersionExW(&VersionInformation) )
+    return 0;
+  v4 = 1;
+  if ( v9 != 1 )
+    return 0;
+  if ( *(_DWORD *)(*((_QWORD *)a2 + 2) + 148LL) == 1 )
+    return 0;
+  if ( !(unsigned __int8)IsWinLogonExtPresent() )
+    return 0;
+  if ( !(unsigned int)IsUserManagerServiceAvailable() )
+    return 0;
+  v5 = *((_QWORD *)a2 + 2);
+  if ( RtlGetActiveConsoleId() != *(_DWORD *)(v5 + 88)
+    || CMachine::GetMachinePolicy(*((CMachine **)a2 + 1), L"HideFastUserSwitching", 0)
+    || CMachine::GetMachinePolicy(*((CMachine **)a2 + 1), L"DontDisplayLastUserName", 0) )
+  {
+    return 0;
+  }
+  return v4;
+}

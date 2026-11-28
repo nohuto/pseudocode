@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??0CPreviewThumbnail@@QEAA@XZ @ 0x1803986C0
+ * Callers:
+ *     ??$FrameModule_CreateImpl@VCPreviewThumbnail@@$0A@$00$00@@YAJPEAVElement@DirectUI@@PEAKPEAPEAV01@@Z @ 0x180112D00 (--$FrameModule_CreateImpl@VCPreviewThumbnail@@$0A@$00$00@@YAJPEAVElement@DirectUI@@PEAKPEAPEAV01.c)
+ * Callees:
+ *     ??0CFrameModule@@QEAA@XZ @ 0x180113218 (--0CFrameModule@@QEAA@XZ.c)
+ */
+
+CPreviewThumbnail *__fastcall CPreviewThumbnail::CPreviewThumbnail(CPreviewThumbnail *this)
+{
+  CFrameModule::CFrameModule(this);
+  *(_QWORD *)this = &CPreviewThumbnail::`vftable'{for `DirectUI::Element'};
+  *((_QWORD *)this + 25) = &CPreviewThumbnail::`vftable'{for `IUnknown'};
+  *((_QWORD *)this + 26) = &CPreviewThumbnail::`vftable'{for `CElementWithSite'};
+  *((_QWORD *)this + 28) = &CPreviewThumbnail::`vftable'{for `IFrameModule'};
+  *((_QWORD *)this + 29) = &CPreviewThumbnail::`vftable';
+  return this;
+}

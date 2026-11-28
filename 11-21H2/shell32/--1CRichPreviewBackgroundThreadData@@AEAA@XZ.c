@@ -1,0 +1,45 @@
+/*
+ * XREFs of ??1CRichPreviewBackgroundThreadData@@AEAA@XZ @ 0x18052EC4C
+ * Callers:
+ *     ?Release@CRichPreviewBackgroundThreadData@@UEAAKXZ @ 0x18052F590 (-Release@CRichPreviewBackgroundThreadData@@UEAAKXZ.c)
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop @ 0x180134750 (_guard_xfg_dispatch_icall_nop.c)
+ *     ??$SafeRelease@UIOleWindow@@@@YAXPEAPEAUIOleWindow@@@Z @ 0x18052EC14 (--$SafeRelease@UIOleWindow@@@@YAXPEAPEAUIOleWindow@@@Z.c)
+ *     ?_CleanupTempFile@CRichPreviewBackgroundThreadData@@AEAAXXZ @ 0x18052F70C (-_CleanupTempFile@CRichPreviewBackgroundThreadData@@AEAAXXZ.c)
+ *     ?_ResetProcessingEvent@CRichPreviewBackgroundThreadData@@AEAAJPEBG@Z @ 0x180530518 (-_ResetProcessingEvent@CRichPreviewBackgroundThreadData@@AEAAJPEBG@Z.c)
+ *     ?_SetProcessingEvent@CRichPreviewBackgroundThreadData@@AEAAJPEBG@Z @ 0x18053054C (-_SetProcessingEvent@CRichPreviewBackgroundThreadData@@AEAAJPEBG@Z.c)
+ */
+
+void __fastcall CRichPreviewBackgroundThreadData::~CRichPreviewBackgroundThreadData(
+        CRichPreviewBackgroundThreadData *this)
+{
+  const unsigned __int16 *v2; // rdx
+  const unsigned __int16 *v3; // rdx
+  __int64 v4; // rcx
+
+  *(_QWORD *)this = &CRichPreviewBackgroundThreadData::`vftable'{for `IPreviewHandlerFrame'};
+  *((_QWORD *)this + 1) = &CRichPreviewBackgroundThreadData::`vftable'{for `IHlinkFrame'};
+  *((_QWORD *)this + 2) = &CRichPreviewBackgroundThreadData::`vftable'{for `IServiceProvider'};
+  CRichPreviewBackgroundThreadData::_CleanupTempFile(this);
+  if ( *((_QWORD *)this + 18) )
+  {
+    if ( *((_QWORD *)this + 14) && (int)CRichPreviewBackgroundThreadData::_ResetProcessingEvent(this, v2) >= 0 )
+    {
+      if ( *((_DWORD *)this + 17) )
+      {
+        (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 14) + 48LL))(*((_QWORD *)this + 14));
+        IUnknown_SetSite(*((IUnknown **)this + 14), 0LL);
+      }
+      (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 14) + 16LL))(*((_QWORD *)this + 14));
+      CRichPreviewBackgroundThreadData::_SetProcessingEvent(this, v3);
+    }
+    CloseHandle(*((HANDLE *)this + 18));
+  }
+  v4 = *((_QWORD *)this + 16);
+  *((_QWORD *)this + 16) = 0LL;
+  if ( v4 )
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 16LL))(v4);
+  *((_BYTE *)this + 136) = 0;
+  DestroyWindow(*((HWND *)this + 7));
+  SafeRelease<IOleWindow>((__int64 *)this + 5);
+}

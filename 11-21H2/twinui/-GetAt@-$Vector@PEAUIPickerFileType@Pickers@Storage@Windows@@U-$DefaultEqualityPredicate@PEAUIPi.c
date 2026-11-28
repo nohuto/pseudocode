@@ -1,0 +1,53 @@
+/*
+ * XREFs of ?GetAt@?$Vector@PEAUIPickerFileType@Pickers@Storage@Windows@@U?$DefaultEqualityPredicate@PEAUIPickerFileType@Pickers@Storage@Windows@@@Internal@Collections@Foundation@4@U?$DefaultLifetimeTraits@PEAUIPickerFileType@Pickers@Storage@Windows@@@6784@U?$DefaultVectorOptions@PEAUIPickerFileType@Pickers@Storage@Windows@@@6784@@Internal@Collections@Foundation@Windows@@UEAAJIPEAPEAUIPickerFileType@Pickers@Storage@5@@Z @ 0x18033C2C0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Read@SerializingLockPolicy@XWinRT@@SA?AV?$LockHolder@VComLock@XWinRT@@UAcquireRead@detail@2@@detail@2@AEAVComLock@2@PEAJ@Z @ 0x180018638 (-Read@SerializingLockPolicy@XWinRT@@SA-AV-$LockHolder@VComLock@XWinRT@@UAcquireRead@detail@2@@de.c)
+ *     ??$Construct@UIPickerFileType@Pickers@Storage@Windows@@@InterfaceLifetimeTraits@XWinRT@@SAJPEAPEAUIPickerFileType@Pickers@Storage@Windows@@PEAU2345@@Z @ 0x1803376C8 (--$Construct@UIPickerFileType@Pickers@Storage@Windows@@@InterfaceLifetimeTraits@XWinRT@@SAJPEAPE.c)
+ *     ??$Destroy@UIPickerFileType@Pickers@Storage@Windows@@@InterfaceLifetimeTraits@XWinRT@@SAXPEAPEAUIPickerFileType@Pickers@Storage@Windows@@@Z @ 0x1803376FC (--$Destroy@UIPickerFileType@Pickers@Storage@Windows@@@InterfaceLifetimeTraits@XWinRT@@SAXPEAPEAU.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::Storage::Pickers::IPickerFileType *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Storage::Pickers::IPickerFileType *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Storage::Pickers::IPickerFileType *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<Windows::Storage::Pickers::IPickerFileType *>>::GetAt(
+        __int64 a1,
+        unsigned int a2,
+        __int64 *a3)
+{
+  __int64 v4; // rsi
+  int v6; // ebx
+  RTL_SRWLOCK *v7; // rcx
+  int v9; // [rsp+40h] [rbp+8h] BYREF
+  RTL_SRWLOCK *v10; // [rsp+50h] [rbp+18h] BYREF
+
+  v4 = a2;
+  *a3 = 0LL;
+  XWinRT::SerializingLockPolicy::Read(&v10, (RTL_SRWLOCK *)(a1 + 72), &v9);
+  v6 = v9;
+  if ( v9 >= 0 )
+  {
+    if ( (unsigned int)v4 >= *(_DWORD *)(a1 + 40) )
+    {
+      v6 = -2147483637;
+      RoOriginateError(2147483659LL, 0LL);
+    }
+    if ( v6 >= 0 )
+    {
+      XWinRT::InterfaceLifetimeTraits::Destroy<Windows::Storage::Pickers::IPickerFileType>(a3);
+      v6 = XWinRT::InterfaceLifetimeTraits::Construct<Windows::Storage::Pickers::IPickerFileType>(
+             a3,
+             *(_QWORD *)(*(_QWORD *)(a1 + 56) + 8 * v4));
+    }
+  }
+  if ( v10 )
+  {
+    v7 = v10 + 1;
+    if ( LODWORD(v10->Ptr) == 1 )
+      --LODWORD(v7->Ptr);
+    else
+      ReleaseSRWLockShared(v7);
+  }
+  if ( v6 >= 0 )
+    return 0;
+  return (unsigned int)v6;
+}

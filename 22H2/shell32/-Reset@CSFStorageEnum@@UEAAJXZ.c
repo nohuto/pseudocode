@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?Reset@CSFStorageEnum@@UEAAJXZ @ 0x1804A5A20
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x180151490 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CSFStorageEnum::Reset(CSFStorageEnum *this)
+{
+  __int64 v1; // rcx
+  __int64 result; // rax
+
+  v1 = *((_QWORD *)this + 3);
+  result = 0LL;
+  if ( v1 )
+    return (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v1 + 40LL))(v1);
+  return result;
+}

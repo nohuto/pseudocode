@@ -1,0 +1,13 @@
+/*
+ * XREFs of _DragTrayShellHostHandler::CheckDataObjectAsync$_ResumeCoro$1_::_1_::dtor$15 @ 0x1805D70D9
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAA@XZ @ 0x1800695D0 (--1-$basic_string@GU-$char_traits@G@std@@V-$allocator@G@2@@std@@QEAA@XZ.c)
+ */
+
+void __fastcall DragTrayShellHostHandler::CheckDataObjectAsync__ResumeCoro_1_::_1_::dtor_15(__int64 a1, __int64 a2)
+{
+  *(_QWORD *)(a2 + 312) = *(_QWORD *)(a2 + 80) + 296LL;
+  std::wstring::~wstring(*(void **)(a2 + 312));
+}

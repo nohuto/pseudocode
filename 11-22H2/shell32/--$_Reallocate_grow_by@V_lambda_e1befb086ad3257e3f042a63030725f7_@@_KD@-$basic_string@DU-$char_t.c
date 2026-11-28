@@ -1,0 +1,58 @@
+/*
+ * XREFs of ??$_Reallocate_grow_by@V_lambda_e1befb086ad3257e3f042a63030725f7_@@_KD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAAAEAV01@_KV_lambda_e1befb086ad3257e3f042a63030725f7_@@_KD@Z @ 0x18027B530
+ * Callers:
+ *     ?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@_KD@Z @ 0x180286FE4 (-append@-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@QEAAAEAV12@_KD@Z.c)
+ * Callees:
+ *     ??$_Allocate@$0BA@U_Default_allocate_traits@std@@$0A@@std@@YAPEAX_K@Z @ 0x180085DAC (--$_Allocate@$0BA@U_Default_allocate_traits@std@@$0A@@std@@YAPEAX_K@Z.c)
+ *     ??$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z @ 0x1800DDFF4 (--$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z.c)
+ *     memset_0 @ 0x1800F02D8 (memset_0.c)
+ *     memcpy_0 @ 0x180168BC8 (memcpy_0.c)
+ *     ?_Xlen_string@std@@YAXXZ @ 0x180276B4C (-_Xlen_string@std@@YAXXZ.c)
+ *     ?_Calculate_growth@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEBA_K_K@Z @ 0x180286ABC (-_Calculate_growth@-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@std@@AEBA_K_K@Z.c)
+ */
+
+void **__fastcall std::string::_Reallocate_grow_by<_lambda_e1befb086ad3257e3f042a63030725f7_,unsigned __int64,char>(
+        void **Src,
+        unsigned __int64 a2,
+        __int64 a3,
+        size_t a4)
+{
+  size_t v4; // rbp
+  unsigned __int64 v7; // r13
+  unsigned __int64 v8; // rdi
+  __int64 v9; // rbx
+  char *v10; // rax
+  char *v11; // r14
+  char *v12; // rdi
+  char *v13; // r12
+  void *v14; // rbx
+
+  v4 = (size_t)Src[2];
+  if ( 0x7FFFFFFFFFFFFFFFLL - v4 < a2 )
+    std::_Xlen_string();
+  v7 = (unsigned __int64)Src[3];
+  v8 = a2 + v4;
+  v9 = std::string::_Calculate_growth(Src, a2 + v4);
+  v10 = (char *)std::_Allocate<16,std::_Default_allocate_traits,0>(v9 + 1);
+  Src[2] = (void *)v8;
+  v11 = v10;
+  Src[3] = (void *)v9;
+  v12 = &v10[v4];
+  v13 = &v10[a4];
+  if ( v7 < 0x10 )
+  {
+    memcpy_0(v10, Src, v4);
+    memset_0(v12, 0, a4);
+    v13[v4] = 0;
+  }
+  else
+  {
+    v14 = *Src;
+    memcpy_0(v10, *Src, v4);
+    memset_0(v12, 0, a4);
+    v13[v4] = 0;
+    std::_Deallocate<16,0>(v14, v7 + 1);
+  }
+  *Src = v11;
+  return Src;
+}

@@ -1,0 +1,60 @@
+/*
+ * XREFs of ?SerializeToBinary@StartTraceActionDef@Diagnostics@Microsoft@@UEBAXAEAVJsonBuilder@@VJsonIterator@@PEBVIScenarioSerializableValueFinalizer@23@@Z @ 0x1803235C0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?SerializeToBinary@IActionDef@Diagnostics@Microsoft@@UEBAXAEAVJsonBuilder@@VJsonIterator@@PEBVIScenarioSerializableValueFinalizer@23@@Z @ 0x180047A50 (-SerializeToBinary@IActionDef@Diagnostics@Microsoft@@UEBAXAEAVJsonBuilder@@VJsonIterator@@PEBVIS.c)
+ *     ?AddValue@JsonBuilder@@QEAA?AVJsonIterator@@_NAEBVJsonConstIterator@@AEBV?$basic_string_view@_WU?$char_traits@_W@utl@@@utl@@W4JsonType@@IPEBX@Z @ 0x1800799E0 (-AddValue@JsonBuilder@@QEAA-AVJsonIterator@@_NAEBVJsonConstIterator@@AEBV-$basic_string_view@_WU.c)
+ */
+
+unsigned __int8 __fastcall Microsoft::Diagnostics::StartTraceActionDef::SerializeToBinary(
+        __int64 a1,
+        unsigned __int64 *a2,
+        _OWORD *a3)
+{
+  unsigned __int64 v6; // kr00_8
+  unsigned __int8 result; // al
+  char *v8; // rsi
+  __int64 v9[2]; // [rsp+40h] [rbp-20h] BYREF
+  __int128 v10; // [rsp+50h] [rbp-10h] BYREF
+  unsigned __int64 Src; // [rsp+70h] [rbp+10h] BYREF
+
+  *(_OWORD *)v9 = *a3;
+  Microsoft::Diagnostics::IActionDef::SerializeToBinary(a1, (int)a2, (__int128 *)v9);
+  v9[0] = (__int64)L"ph";
+  v9[1] = 2LL;
+  JsonBuilder::AddValue(a2, &v10, 0, (__int64)a3, (char *)v9, 0xF6u, 8u, (char *)(a1 + 128));
+  v6 = *(_QWORD *)(a1 + 136);
+  v9[0] = (__int64)L"ms";
+  v9[1] = 2LL;
+  Src = v6 / 0x989680;
+  JsonBuilder::AddValue(a2, &v10, 0, (__int64)a3, (char *)v9, 0xF6u, 8u, (char *)&Src);
+  result = *(_BYTE *)(a1 + 144);
+  if ( result )
+  {
+    LOBYTE(Src) = *(_BYTE *)(a1 + 144);
+    v9[0] = (__int64)L"pri";
+    v9[1] = 3LL;
+    result = (unsigned __int8)JsonBuilder::AddValue(a2, &v10, 0, (__int64)a3, (char *)v9, 0xF6u, 1u, (char *)&Src);
+  }
+  if ( *(_BYTE *)(a1 + 145) )
+  {
+    v9[0] = (__int64)L"al";
+    v9[1] = 2LL;
+    result = (unsigned __int8)JsonBuilder::AddValue(a2, &v10, 0, (__int64)a3, (char *)v9, 0xF9u, 1u, (char *)(a1 + 145));
+  }
+  if ( *(_BYTE *)(a1 + 146) )
+  {
+    v9[0] = (__int64)L"re";
+    v9[1] = 2LL;
+    result = (unsigned __int8)JsonBuilder::AddValue(a2, &v10, 0, (__int64)a3, (char *)v9, 0xF9u, 1u, (char *)(a1 + 146));
+  }
+  v8 = (char *)(a1 + 148);
+  if ( *(_DWORD *)v8 )
+  {
+    v9[0] = (__int64)L"bc";
+    v9[1] = 2LL;
+    return (unsigned __int8)JsonBuilder::AddValue(a2, &v10, 0, (__int64)a3, (char *)v9, 0xF6u, 4u, v8);
+  }
+  return result;
+}

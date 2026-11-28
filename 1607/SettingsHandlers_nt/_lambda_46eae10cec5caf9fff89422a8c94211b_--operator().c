@@ -1,0 +1,53 @@
+/*
+ * XREFs of _lambda_46eae10cec5caf9fff89422a8c94211b_::operator() @ 0x1802DB0DC
+ * Callers:
+ *     ?_Do_call@?$_Func_impl@U?$_Callable_obj@V_lambda_46eae10cec5caf9fff89422a8c94211b_@@$0A@@wistd@@V?$function_allocator@V?$_Func_class@JU_Nil@wistd@@U12@U12@U12@U12@U12@U12@@wistd@@@details@2@JU_Nil@2@U52@U52@U52@U52@U52@U52@@wistd@@UEAAJXZ @ 0x1802DE080 (-_Do_call@-$_Func_impl@U-$_Callable_obj@V_lambda_46eae10cec5caf9fff89422a8c94211b_@@$0A@@wistd@@.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180010CD8 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     __security_check_cookie @ 0x1800193A0 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x18003FAF0 (_guard_dispatch_icall_nop.c)
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180052584 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ */
+
+__int64 __fastcall lambda_46eae10cec5caf9fff89422a8c94211b_::operator()(__int64 **a1)
+{
+  int v2; // eax
+  unsigned int v3; // ebx
+  __int64 v4; // rdx
+  __int64 *v6; // rax
+  __int64 *v7; // rbx
+  __int64 *v8; // rcx
+  __int64 v9; // rdi
+  __int128 v10; // [rsp+20h] [rbp-38h] BYREF
+  __int128 v11; // [rsp+30h] [rbp-28h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
+
+  v2 = (*(__int64 (__fastcall **)(__int64, __int128 *))(*(_QWORD *)**a1 + 32LL))(**a1, &v11);
+  v3 = v2;
+  if ( v2 < 0 )
+  {
+    v4 = 490LL;
+LABEL_3:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      (void *)v4,
+      (__int64)"onecoreuap\\shell\\onecoretdlhelpers\\tiledatalayeritemwrappers.cpp",
+      (const char *)(unsigned int)v2);
+    return v3;
+  }
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(*a1);
+  v6 = a1[1];
+  v7 = *a1;
+  v8 = *a1;
+  v10 = v11;
+  v9 = *v6;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v8);
+  v2 = (*(__int64 (__fastcall **)(__int64, __int128 *, __int64 *))(*(_QWORD *)v9 + 48LL))(v9, &v10, v7);
+  v3 = v2;
+  if ( v2 < 0 )
+  {
+    v4 = 493LL;
+    goto LABEL_3;
+  }
+  return 0LL;
+}

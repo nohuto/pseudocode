@@ -1,20 +1,20 @@
 /*
- * XREFs of ?PmSurpriseRemoval@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C001E1A8
+ * XREFs of ?PmSurpriseRemoval@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C001F628
  * Callers:
- *     ?PmPnp@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C001C340 (-PmPnp@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PmPnp@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C001D730 (-PmPnp@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
- *     ?PmRemoveHelper@@YAXPEAU_DEVICE_EXTENSION@@@Z @ 0x1C00047F4 (-PmRemoveHelper@@YAXPEAU_DEVICE_EXTENSION@@@Z.c)
+ *     ?PmRemoveHelper@@YAXPEAU_DEVICE_EXTENSION@@@Z @ 0x1C0004844 (-PmRemoveHelper@@YAXPEAU_DEVICE_EXTENSION@@@Z.c)
  */
 
 __int64 __fastcall PmSurpriseRemoval(struct _DEVICE_OBJECT *a1, struct _IRP *a2)
 {
-  PDEVICE_OBJECT *DeviceExtension; // rbx
-  unsigned int Status; // edi
+  __int64 v2; // rbx
+  unsigned int v4; // edi
 
-  DeviceExtension = (PDEVICE_OBJECT *)a1->DeviceExtension;
-  IoForwardIrpSynchronously(DeviceExtension[2], a2);
-  Status = a2->IoStatus.Status;
-  PmRemoveHelper((struct _DEVICE_EXTENSION *)DeviceExtension);
+  v2 = *((_QWORD *)a1 + 8);
+  IoForwardIrpSynchronously(*(PDEVICE_OBJECT *)(v2 + 16), a2);
+  v4 = *((_DWORD *)a2 + 12);
+  PmRemoveHelper((struct _DEVICE_EXTENSION *)v2);
   IofCompleteRequest(a2, 0);
-  return Status;
+  return v4;
 }

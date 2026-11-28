@@ -1,0 +1,30 @@
+/*
+ * XREFs of EdpCleanupAuditWorkQueue @ 0x1C01AFD04
+ * Callers:
+ *     WfpAleInitializeIo @ 0x1C013F444 (WfpAleInitializeIo.c)
+ *     WfpAleShutdownIo @ 0x1C013FCF0 (WfpAleShutdownIo.c)
+ * Callees:
+ *     ?EdpCleanupAppWorkItemList@@YAXPEAU_LIST_ENTRY@@@Z @ 0x1C01AFAD0 (-EdpCleanupAppWorkItemList@@YAXPEAU_LIST_ENTRY@@@Z.c)
+ *     ?EdppCleanupAppCache@@YAXPEAU_LIST_ENTRY@@@Z @ 0x1C01B01A0 (-EdppCleanupAppCache@@YAXPEAU_LIST_ENTRY@@@Z.c)
+ */
+
+void EdpCleanupAuditWorkQueue()
+{
+  struct _LIST_ENTRY *v0; // rcx
+  struct _LIST_ENTRY *v1; // rcx
+
+  if ( g_WorkQueueInitialized )
+  {
+    byte_1C020A6EC = ExAcquireSpinLockExclusive(&g_AppInfoCacheLock);
+    EdppCleanupAppCache(v0);
+    g_AppInfoCacheItem = 0;
+    if ( g_hEdpPurgeWnfEvtHandle )
+      ExUnsubscribeWnfStateChange();
+    ExReleaseSpinLockExclusive(&g_AppInfoCacheLock, byte_1C020A6EC);
+    OldIrql = ExAcquireSpinLockExclusive(&g_AuditAppWorkLock);
+    EdpCleanupAppWorkItemList(v1);
+    g_AuditAppWorkItem = 0;
+    ExReleaseSpinLockExclusive(&g_AuditAppWorkLock, OldIrql);
+    g_WorkQueueInitialized = 0;
+  }
+}

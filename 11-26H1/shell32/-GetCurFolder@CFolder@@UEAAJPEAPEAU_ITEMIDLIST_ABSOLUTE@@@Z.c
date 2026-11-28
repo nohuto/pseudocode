@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?GetCurFolder@CFolder@@UEAAJPEAPEAU_ITEMIDLIST_ABSOLUTE@@@Z @ 0x180551D80
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CFolder::GetCurFolder(const ITEMIDLIST **this, struct _ITEMIDLIST_ABSOLUTE **a2)
+{
+  return SHILClone(this[15], a2);
+}

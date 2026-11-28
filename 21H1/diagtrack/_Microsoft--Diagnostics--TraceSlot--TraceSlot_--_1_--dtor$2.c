@@ -1,0 +1,12 @@
+/*
+ * XREFs of _Microsoft::Diagnostics::TraceSlot::TraceSlot_::_1_::dtor$2 @ 0x1802C11B5
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Microsoft::Diagnostics::TraceSlot::TraceSlot_::_1_::dtor_2(__int64 a1, __int64 a2)
+{
+  std::unordered_multimap<unsigned __int64,std::shared_ptr<Microsoft::Diagnostics::CacheTraceInfo>>::~unordered_multimap<unsigned __int64,std::shared_ptr<Microsoft::Diagnostics::CacheTraceInfo>>(*(_QWORD *)(a2 + 80) + 128LL);
+}

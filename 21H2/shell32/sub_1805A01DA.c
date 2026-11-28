@@ -1,0 +1,12 @@
+/*
+ * XREFs of sub_1805A01DA @ 0x1805A01DA
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall sub_1805A01DA(__int64 a1, __int64 a2)
+{
+  sub_180122410((__int64 *)(a2 + 64));
+}

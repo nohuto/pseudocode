@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?_TraceConnectCharmDisplayUI@DeviceHierarchy@@CAX_N@Z @ 0x1803F6F60
+ * Callers:
+ *     ?_HandleInvokeDevicesUI@DeviceHierarchy@@AEAAXW4DEVICESFLOW_FLAGS@@@Z @ 0x1803F657C (-_HandleInvokeDevicesUI@DeviceHierarchy@@AEAAXW4DEVICESFLOW_FLAGS@@@Z.c)
+ *     ?_LaunchTapSend@DeviceHierarchy@@AEAAXXZ @ 0x1803F6728 (-_LaunchTapSend@DeviceHierarchy@@AEAAXXZ.c)
+ * Callees:
+ *     McTemplateU0q @ 0x180014264 (McTemplateU0q.c)
+ */
+
+void __fastcall DeviceHierarchy::_TraceConnectCharmDisplayUI(char a1)
+{
+  if ( a1 )
+  {
+    if ( (Microsoft_Windows_Immersive_ShellEnableBits & 4) != 0 )
+    {
+      McTemplateU0q((__int64)MICROSOFT_TWINUI_PUBLISHER_Context, (__int64)&ConnectCharm_DisplayUI_Stop, 0);
+      if ( (Microsoft_Windows_Immersive_ShellEnableBits & 4) != 0 )
+        McTemplateU0q((__int64)MICROSOFT_TWINUI_PUBLISHER_Context, (__int64)&ConnectCharm_DisplayUI_EndToEnd_Stop, 0);
+    }
+  }
+  else if ( (Microsoft_Windows_Immersive_ShellEnableBits & 4) != 0 )
+  {
+    McTemplateU0q((__int64)MICROSOFT_TWINUI_PUBLISHER_Context, (__int64)&ConnectCharm_DisplayUI_Start, 0);
+    if ( (Microsoft_Windows_Immersive_ShellEnableBits & 4) != 0 )
+      McTemplateU0((__int64)MICROSOFT_TWINUI_PUBLISHER_Context, (__int64)&ConnectCharm_DisplayUI_EndToEnd_Start);
+  }
+}

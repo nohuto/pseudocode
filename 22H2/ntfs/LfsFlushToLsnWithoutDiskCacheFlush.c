@@ -1,0 +1,45 @@
+/*
+ * XREFs of LfsFlushToLsnWithoutDiskCacheFlush @ 0x1C011D9E4
+ * Callers:
+ *     NtfsCommonWrite @ 0x1C001B570 (NtfsCommonWrite.c)
+ *     NtfsCommitCurrentTransaction @ 0x1C00F4330 (NtfsCommitCurrentTransaction.c)
+ *     NtfsCommonFlushBuffers @ 0x1C01124F4 (NtfsCommonFlushBuffers.c)
+ *     TxfPrepareFileForTxfLogging @ 0x1C0179EC8 (TxfPrepareFileForTxfLogging.c)
+ *     NtfsZeroRangeInStream @ 0x1C01F2ABC (NtfsZeroRangeInStream.c)
+ * Callees:
+ *     LfsReleaseLch @ 0x1C001472C (LfsReleaseLch.c)
+ *     LfsFlushToLsnPriv @ 0x1C011DAE8 (LfsFlushToLsnPriv.c)
+ */
+
+__int64 __fastcall LfsFlushToLsnWithoutDiskCacheFlush(__int64 a1, __int64 a2, char a3, _QWORD *a4)
+{
+  unsigned int v8; // r15d
+  __int64 v9; // r9
+  __int64 v10; // rdi
+
+  v8 = 0;
+  if ( !a1 || *(_WORD *)a1 != 2049 )
+    ExRaiseStatus(-1073741790);
+  if ( a4 )
+    *a4 = 0LL;
+  ExAcquireResourceExclusiveLite(*(PERESOURCE *)(a1 + 56), 1u);
+  v10 = *(_QWORD *)(a1 + 24);
+  if ( v10 )
+  {
+    if ( (*(_DWORD *)(v10 + 428) & 0x400) == 0 )
+    {
+      if ( *(_WORD *)(a1 + 34) >= *(_WORD *)(*(_QWORD *)(v10 + 200) + 8LL)
+        || *(_WORD *)(a1 + 32) != *(_WORD *)(*(unsigned int *)(a1 + 48) + *(_QWORD *)(v10 + 208) + 20LL) )
+      {
+        ExRaiseStatus(-1073741790);
+      }
+      LOBYTE(v9) = a3;
+      LfsFlushToLsnPriv(*(_QWORD *)(a1 + 24), a2, 0LL, v9);
+    }
+    v8 = *(_DWORD *)(v10 + 560);
+    if ( a4 )
+      *a4 = *(_QWORD *)(v10 + 280);
+  }
+  LfsReleaseLch(a1);
+  return v8;
+}

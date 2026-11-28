@@ -1,0 +1,12 @@
+/*
+ * XREFs of _SystemSettings::DataModel::CFindMyPenTimeInfoHandler::GetValue_::_1_::dtor$0 @ 0x1801E9E2F
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall SystemSettings::DataModel::CFindMyPenTimeInfoHandler::GetValue_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::~NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>(a2 + 32);
+}

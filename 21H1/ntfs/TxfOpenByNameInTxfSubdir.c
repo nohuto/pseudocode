@@ -1,0 +1,26 @@
+/*
+ * XREFs of TxfOpenByNameInTxfSubdir @ 0x1C0175208
+ * Callers:
+ *     TxfDeleteLinks @ 0x1C019C970 (TxfDeleteLinks.c)
+ *     TxfScavengeTxfIds @ 0x1C019D558 (TxfScavengeTxfIds.c)
+ *     TxfCleanTxfDir @ 0x1C01ADD3C (TxfCleanTxfDir.c)
+ *     TxfOpenFileCheckIdNoncached @ 0x1C0262EF0 (TxfOpenFileCheckIdNoncached.c)
+ * Callees:
+ *     TxfIoCreateFile @ 0x1C017527C (TxfIoCreateFile.c)
+ */
+
+__int64 __fastcall TxfOpenByNameInTxfSubdir(__int64 a1, __int64 a2, __int64 a3, __int16 a4, int a5, int a6, _QWORD *a7)
+{
+  __int16 v7; // r9
+  int v8; // eax
+  __int128 v10; // [rsp+40h] [rbp-18h] BYREF
+
+  v7 = 2 * a4;
+  v10 = 0LL;
+  WORD1(v10) = v7;
+  *a7 = 0LL;
+  v8 = *(_DWORD *)(a1 + 428);
+  LOWORD(v10) = v7;
+  *((_QWORD *)&v10 + 1) = a3;
+  return TxfIoCreateFile(a1, &v10, *(_QWORD *)(a2 + 72), (v8 & 0x80008) != 0 ? 2097168 : 0x200000);
+}

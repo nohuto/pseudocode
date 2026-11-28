@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?DSA_CPTaskCmpICB@@YAHPEBUCONTROLPANELTASK@@0_J@Z @ 0x180541D54
+ * Callers:
+ *     ?Search@?$CDSA_Base@UCONTROLPANELTASK@@@@QEBAHPEBUCONTROLPANELTASK@@HP6AH00_J@Z1I@Z @ 0x180542128 (-Search@-$CDSA_Base@UCONTROLPANELTASK@@@@QEBAHPEBUCONTROLPANELTASK@@HP6AH00_J@Z1I@Z.c)
+ * Callees:
+ *     IsEqualGUID @ 0x1800A1250 (IsEqualGUID.c)
+ */
+
+_BOOL8 __fastcall DSA_CPTaskCmpICB(const struct CONTROLPANELTASK *a1, const GUID *a2, const GUID *a3)
+{
+  return IsEqualGUID(a2, a3) == 0;
+}

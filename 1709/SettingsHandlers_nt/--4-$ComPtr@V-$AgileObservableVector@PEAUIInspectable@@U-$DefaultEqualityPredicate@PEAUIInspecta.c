@@ -1,0 +1,41 @@
+/*
+ * XREFs of ??4?$ComPtr@V?$AgileObservableVector@PEAUIInspectable@@U?$DefaultEqualityPredicate@PEAUIInspectable@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUIInspectable@@@3456@@Internal@Collections@Foundation@Windows@@@WRL@Microsoft@@QEAAAEAV012@AEBV012@@Z @ 0x1801ACD60
+ * Callers:
+ *     ?UpdateHistory@CImageWithHistorySetting@@IEAAXXZ @ 0x1801ACE7C (-UpdateHistory@CImageWithHistorySetting@@IEAAXXZ.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@V?$AgileObservableVector@PEAUIInspectable@@U?$DefaultEqualityPredicate@PEAUIInspectable@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUIInspectable@@@3456@@Internal@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x1801B7884 (-InternalRelease@-$ComPtr@V-$AgileObservableVector@PEAUIInspectable@@U-$DefaultEqualityPredicate.c)
+ */
+
+__int64 *__fastcall Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::operator=(
+        __int64 *a1,
+        __int64 *a2)
+{
+  __int64 v2; // r8
+  signed __int64 v4; // rax
+  signed __int64 v5; // rtt
+  __int64 v7; // [rsp+30h] [rbp+8h] BYREF
+
+  v2 = *a2;
+  if ( *a1 != *a2 )
+  {
+    v7 = *a2;
+    if ( v2 )
+    {
+      v4 = *(_QWORD *)(v2 + 88);
+      while ( v4 >= 0 )
+      {
+        v5 = v4;
+        v4 = _InterlockedCompareExchange64((volatile signed __int64 *)(v2 + 88), v4 + 1, v4);
+        if ( v5 == v4 )
+          goto LABEL_8;
+      }
+      _InterlockedIncrement((volatile signed __int32 *)(2 * v4 + 16));
+LABEL_8:
+      v2 = v7;
+    }
+    v7 = *a1;
+    *a1 = v2;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::InternalRelease(&v7);
+  }
+  return a1;
+}

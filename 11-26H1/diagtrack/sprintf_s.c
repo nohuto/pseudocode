@@ -1,0 +1,21 @@
+/*
+ * XREFs of sprintf_s @ 0x1801FFD28
+ * Callers:
+ *     ?to_string@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@N@Z @ 0x180045B2C (-to_string@std@@YA-AV-$basic_string@DU-$char_traits@D@std@@V-$allocator@D@2@@1@N@Z.c)
+ *     ?RenderCustom@UtcJsonRenderer@@EEAAXAEAV?$PodVector@D@JsonInternal@@AEBVJsonConstIterator@@@Z @ 0x180047670 (-RenderCustom@UtcJsonRenderer@@EEAAXAEAV-$PodVector@D@JsonInternal@@AEBVJsonConstIterator@@@Z.c)
+ *     ?ToStringImpl@TraceLoggingCorrelationVector@@AEAA_N_KPEAD@Z @ 0x18025C95C (-ToStringImpl@TraceLoggingCorrelationVector@@AEAA_N_KPEAD@Z.c)
+ * Callees:
+ *     __local_stdio_printf_options @ 0x1801FE454 (__local_stdio_printf_options.c)
+ *     _o___stdio_common_vsprintf_s_0 @ 0x1801FF7D2 (_o___stdio_common_vsprintf_s_0.c)
+ */
+
+int sprintf_s(char *const Buffer, const size_t BufferCount, const char *const Format, ...)
+{
+  int result; // eax
+
+  _local_stdio_printf_options();
+  result = o___stdio_common_vsprintf_s_0();
+  if ( result < 0 )
+    return -1;
+  return result;
+}

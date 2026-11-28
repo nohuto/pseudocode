@@ -1,0 +1,12 @@
+/*
+ * XREFs of __lambda_ad770abcf3268a778282296a53832660_::operator()_::_1_::dtor$12 @ 0x1803BC585
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall _lambda_ad770abcf3268a778282296a53832660_::operator()_::_1_::dtor_12(__int64 a1, __int64 a2)
+{
+  winrt::Windows::Foundation::IAsyncAction::~IAsyncAction((winrt::Windows::Foundation::IAsyncAction *)(a2 + 248));
+}

@@ -1,0 +1,44 @@
+/*
+ * XREFs of ?UsbHelper_GetDeviceSpeed@@YAKPEAGGPEAW4_USB_DEVICE_SPEED@@@Z @ 0x180537374
+ * Callers:
+ *     GetUSBDiskSpeedInformation @ 0x180536B00 (GetUSBDiskSpeedInformation.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall UsbHelper_GetDeviceSpeed(unsigned __int16 *a1, unsigned __int16 a2, enum _USB_DEVICE_SPEED *a3)
+{
+  DWORD LastError; // ebx
+  unsigned __int8 *v6; // rdi
+  HANDLE FileW; // rsi
+  unsigned __int8 *lpOutBuffer; // rax
+  DWORD BytesReturned; // [rsp+78h] [rbp+20h] BYREF
+
+  LastError = 0;
+  v6 = 0LL;
+  FileW = CreateFileW(a1, 0, 3u, 0LL, 3u, 0, 0LL);
+  if ( FileW == (HANDLE)-1LL )
+    goto LABEL_2;
+  lpOutBuffer = (unsigned __int8 *)malloc(0x23uLL);
+  v6 = lpOutBuffer;
+  if ( lpOutBuffer )
+  {
+    *(_DWORD *)lpOutBuffer = a2;
+    if ( !DeviceIoControl(FileW, 0x220448u, lpOutBuffer, 0x23u, lpOutBuffer, 0x23u, &BytesReturned, 0LL) )
+    {
+LABEL_2:
+      LastError = GetLastError();
+      goto LABEL_7;
+    }
+    *a3 = v6[23];
+  }
+  else
+  {
+    LastError = 14;
+  }
+LABEL_7:
+  free(v6);
+  if ( FileW != (HANDLE)-1LL )
+    CloseHandle(FileW);
+  return LastError;
+}

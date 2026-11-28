@@ -1,0 +1,12 @@
+/*
+ * XREFs of _SaveFlyoutPosition_::_1_::dtor$25_0 @ 0x18012B8D0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall SaveFlyoutPosition_::_1_::dtor_25_0(__int64 a1, __int64 a2)
+{
+  winrt::hstring::~hstring((winrt::hstring *)(a2 + 240));
+}

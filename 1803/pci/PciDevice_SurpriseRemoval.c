@@ -1,0 +1,89 @@
+/*
+ * XREFs of PciDevice_SurpriseRemoval @ 0x1C0041FC0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     PciDisableInterrupts @ 0x1C0002248 (PciDisableInterrupts.c)
+ *     PciDisconnectDevice @ 0x1C0004070 (PciDisconnectDevice.c)
+ *     PciReadSlotIdData @ 0x1C0004640 (PciReadSlotIdData.c)
+ *     PciIsSameDevice @ 0x1C0004BC0 (PciIsSameDevice.c)
+ *     PciBus_PowerDereference @ 0x1C0005B30 (PciBus_PowerDereference.c)
+ *     __security_check_cookie @ 0x1C000B090 (__security_check_cookie.c)
+ *     PciCanDisableDevice @ 0x1C001601C (PciCanDisableDevice.c)
+ *     ExpressWaitForPendingTransactions @ 0x1C001867C (ExpressWaitForPendingTransactions.c)
+ *     PciSetHardwarePowerStatePassive @ 0x1C0036F38 (PciSetHardwarePowerStatePassive.c)
+ *     PciBeginStateTransition @ 0x1C003D3C0 (PciBeginStateTransition.c)
+ *     PciCommitStateTransition @ 0x1C003F334 (PciCommitStateTransition.c)
+ *     PciDeleteVolatileInterruptRoutingData @ 0x1C0042188 (PciDeleteVolatileInterruptRoutingData.c)
+ *     PciAttemptDeviceReset @ 0x1C00523F0 (PciAttemptDeviceReset.c)
+ */
+
+__int64 __fastcall PciDevice_SurpriseRemoval(__int64 a1, __int64 a2, __int64 a3)
+{
+  char v4; // dl
+  __int64 v5; // rax
+  _BYTE *v6; // rcx
+  int CanDisableDevice; // esi
+  __int64 v8; // rcx
+  int v9; // eax
+  _BYTE v11[16]; // [rsp+20h] [rbp-28h] BYREF
+
+  if ( (int)PciReadSlotIdData(*(_QWORD *)(a3 + 80), *(_DWORD *)(a3 + 28), (__int64)v11) >= 0
+    && PciIsSameDevice(a3, (__int64)v11) )
+  {
+    v4 = 1;
+  }
+  else
+  {
+    _InterlockedAnd64((volatile signed __int64 *)(a3 + 1328), 0xFFFFFFFFFFFFFEFFuLL);
+    v4 = 0;
+  }
+  v5 = *(_QWORD *)(a3 + 1328);
+  if ( (v5 & 0x80000000) != 0 )
+  {
+    if ( (v5 & 0x1000000000LL) != 0 )
+    {
+      *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a3 + 80) + 96LL) + 672LL) + 108LL) = 1;
+      _InterlockedAnd64((volatile signed __int64 *)(a3 + 1328), 0xFFFFFFEFFFFFFFFFuLL);
+    }
+    _InterlockedAnd64((volatile signed __int64 *)(a3 + 1328), 0xFFFFFFFF7FFFFFFFuLL);
+    if ( v4 && (*(_QWORD *)(a3 + 1328) & 0x40000000000LL) != 0 )
+      PciAttemptDeviceReset(a3);
+    IoInvalidateDeviceRelations(*(PDEVICE_OBJECT *)(*(_QWORD *)(a3 + 80) + 232LL), BusRelations);
+  }
+  if ( (*(_DWORD *)(a3 + 1328) & 0x100LL) != 0 )
+  {
+    CanDisableDevice = PciCanDisableDevice(a3);
+    if ( CanDisableDevice != 2 )
+    {
+      PciDisableInterrupts(v6);
+      PciDisconnectDevice(a3);
+      v8 = *(_QWORD *)(a3 + 136);
+      if ( v8 )
+        ExpressWaitForPendingTransactions(v8);
+      if ( *(_DWORD *)(a3 + 1032) != 4 && !CanDisableDevice )
+      {
+        PoSetPowerState(*(PDEVICE_OBJECT *)(a3 + 64), DevicePowerState, (POWER_STATE)4);
+        PciSetHardwarePowerStatePassive(a3, 4);
+      }
+    }
+  }
+  else
+  {
+    PciDeleteVolatileInterruptRoutingData(a3);
+  }
+  if ( *(_DWORD *)(a3 + 1032) == 1 )
+    PciBus_PowerDereference(*(volatile signed __int32 **)(a3 + 80), 1);
+  v9 = *(_DWORD *)(a3 + 1328);
+  *(_DWORD *)(a3 + 1032) = 4;
+  if ( (v9 & 0x200) != 0 )
+  {
+    PciBeginStateTransition(a3, 4);
+    PciCommitStateTransition(a3, 4u);
+  }
+  else if ( *(_DWORD *)(a3 + 4) )
+  {
+    PciBeginStateTransition(a3, 0);
+  }
+  return 0LL;
+}

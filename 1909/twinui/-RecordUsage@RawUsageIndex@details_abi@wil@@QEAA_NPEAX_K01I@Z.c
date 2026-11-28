@@ -1,0 +1,68 @@
+/*
+ * XREFs of ?RecordUsage@RawUsageIndex@details_abi@wil@@QEAA_NPEAX_K01I@Z @ 0x18011EAA4
+ * Callers:
+ *     ?RecordFeatureError@FeatureStateData@details_abi@wil@@QEAA_NIAEBUFEATURE_ERROR@@@Z @ 0x18011E808 (-RecordFeatureError@FeatureStateData@details_abi@wil@@QEAA_NIAEBUFEATURE_ERROR@@@Z.c)
+ *     ?RecordUsage@?$UsageIndex@W4wil_details_ServiceReportingKind@@I$01@details_abi@wil@@QEAA_NW4wil_details_ServiceReportingKind@@II@Z @ 0x18011EA70 (-RecordUsage@-$UsageIndex@W4wil_details_ServiceReportingKind@@I$01@details_abi@wil@@QEAA_NW4wil_.c)
+ * Callees:
+ *     ?SetBuffer@RawUsageIndex@details_abi@wil@@QEAAXPEAX_K1@Z @ 0x18001D7E4 (-SetBuffer@RawUsageIndex@details_abi@wil@@QEAAXPEAX_K1@Z.c)
+ *     ?ensure@heap_buffer@details_abi@wil@@QEAA_N_K@Z @ 0x18001DA00 (-ensure@heap_buffer@details_abi@wil@@QEAA_N_K@Z.c)
+ *     ?RecordUsageInternal@RawUsageIndex@details_abi@wil@@AEAA_NPEAX_K01I@Z @ 0x18002C710 (-RecordUsageInternal@RawUsageIndex@details_abi@wil@@AEAA_NPEAX_K01I@Z.c)
+ *     ?HFree@DirectUI@@YAXPEAX@Z @ 0x18008B4E0 (-HFree@DirectUI@@YAXPEAX@Z.c)
+ */
+
+char __fastcall wil::details_abi::RawUsageIndex::RecordUsage(
+        DirectUI **this,
+        void *a2,
+        size_t a3,
+        void *a4,
+        size_t a5,
+        unsigned int a6)
+{
+  unsigned __int64 v11; // rdx
+  void *v12; // rdx
+  DirectUI *v13; // rcx
+  DirectUI *v14; // rdi
+  void *v15[2]; // [rsp+30h] [rbp-38h] BYREF
+  __int128 v16; // [rsp+40h] [rbp-28h]
+
+  if ( wil::details_abi::RawUsageIndex::RecordUsageInternal((wil::details_abi::RawUsageIndex *)this, a2, a3, a4, a5, a6) )
+    return 1;
+  v11 = a3 + a5 + 32;
+  if ( this[3] )
+  {
+    if ( *((_BYTE *)this + 58) )
+      wil::details_abi::heap_buffer::ensure((wil::details_abi::heap_buffer *)(this + 3), v11);
+  }
+  else
+  {
+    *(_OWORD *)v15 = 0LL;
+    v16 = 0LL;
+    if ( wil::details_abi::heap_buffer::ensure((wil::details_abi::heap_buffer *)v15, v11 + 10) )
+    {
+      wil::details_abi::RawUsageIndex::SetBuffer(
+        (wil::details_abi::RawUsageIndex *)this,
+        (char *)v15[0],
+        0LL,
+        (const char *)(v16 - (unsigned __int64)v15[0]));
+      v13 = this[6];
+      v14 = 0LL;
+      this[6] = (DirectUI *)*((_QWORD *)&v16 + 1);
+      if ( v13 )
+        DirectUI::HFree(v13, v12);
+      *((_BYTE *)this + 58) = 1;
+    }
+    else
+    {
+      v14 = (DirectUI *)*((_QWORD *)&v16 + 1);
+    }
+    if ( v14 )
+      DirectUI::HFree(v14, v12);
+  }
+  return wil::details_abi::RawUsageIndex::RecordUsageInternal(
+           (wil::details_abi::RawUsageIndex *)this,
+           a2,
+           a3,
+           a4,
+           a5,
+           a6);
+}

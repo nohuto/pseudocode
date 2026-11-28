@@ -1,0 +1,64 @@
+/*
+ * XREFs of InetSetAllPortExclusionGrantingParameters @ 0x1401475D0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     InetReleasePortReservation @ 0x1400BAB38 (InetReleasePortReservation.c)
+ *     AcquirePortReservationWithFlags @ 0x1400BABD4 (AcquirePortReservationWithFlags.c)
+ *     InetLookupPortReservation @ 0x140146E68 (InetLookupPortReservation.c)
+ *     InetVerifyExclusionFlags @ 0x140147DAC (InetVerifyExclusionFlags.c)
+ *     _guard_dispatch_icall @ 0x1401B7400 (_guard_dispatch_icall.c)
+ */
+
+__int64 __fastcall InetSetAllPortExclusionGrantingParameters(__int64 a1)
+{
+  unsigned __int16 v1; // bp
+  struct _ERESOURCE *v3; // rsi
+  unsigned __int16 *v5; // rax
+  __int16 *v6; // rdi
+  int v7; // eax
+  __int16 v8; // ax
+  unsigned __int16 v9; // r8
+  __int16 v10; // dx
+  unsigned int v11; // ebx
+  __int16 v12; // [rsp+60h] [rbp+8h] BYREF
+  __int64 v13; // [rsp+68h] [rbp+10h] BYREF
+
+  v1 = 0;
+  v3 = (struct _ERESOURCE *)(*(__int64 (**)(void))(a1 + 8))();
+  if ( *(_DWORD *)(a1 + 24) != 4 )
+    return 3221225990LL;
+  v5 = *(unsigned __int16 **)(a1 + 32);
+  v6 = *(__int16 **)(a1 + 16);
+  if ( v5 )
+    v1 = *v5;
+  v7 = *(_DWORD *)(a1 + 48);
+  if ( v7 == 1 )
+  {
+    v8 = *v6;
+    v13 = 0LL;
+    if ( v8 )
+    {
+      v9 = v6[1];
+      v12 = v8;
+      return AcquirePortReservationWithFlags(v3, &v12, v9, -1LL, 0LL, &v13, v1);
+    }
+    return 3221225485LL;
+  }
+  if ( v7 != 3 )
+    return 3221225485LL;
+  v10 = *v6;
+  v12 = 0;
+  v13 = 0LL;
+  if ( !InetLookupPortReservation(v3, v10, &v12, &v13) || v12 != v6[1] )
+    return 3221226021LL;
+  KeEnterCriticalRegion();
+  ExAcquireResourceSharedLite(v3, 1u);
+  v11 = InetVerifyExclusionFlags(v3[1].SharedWaiters, v13, v1);
+  ExReleaseResourceLite(v3);
+  KeLeaveCriticalRegion();
+  if ( v11 )
+    return v11;
+  InetReleasePortReservation(v3, v13, 0LL);
+  return 0LL;
+}

@@ -1,7 +1,7 @@
 /*
- * XREFs of __report_gsfailure @ 0x1C000B400
+ * XREFs of __report_gsfailure @ 0x1C000B470
  * Callers:
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
  * Callees:
  *     <none>
  */

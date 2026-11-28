@@ -1,9 +1,9 @@
 /*
- * XREFs of ?PmPropagateVerify@@YAXPEAU_DEVICE_EXTENSION@@@Z @ 0x1C000ED40
+ * XREFs of ?PmPropagateVerify@@YAXPEAU_DEVICE_EXTENSION@@@Z @ 0x1C000F8D0
  * Callers:
  *     ?PmIoCompletion@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@PEAX@Z @ 0x1C0001010 (-PmIoCompletion@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@PEAX@Z.c)
  * Callees:
- *     PmInvalidatePartitionTableCache @ 0x1C0005B8C (PmInvalidatePartitionTableCache.c)
+ *     PmInvalidatePartitionTableCache @ 0x1C0005BDC (PmInvalidatePartitionTableCache.c)
  */
 
 void __fastcall PmPropagateVerify(struct _DEVICE_EXTENSION *a1)
@@ -11,9 +11,9 @@ void __fastcall PmPropagateVerify(struct _DEVICE_EXTENSION *a1)
   KIRQL v2; // al
   struct _DEVICE_EXTENSION *i; // r8
   PIRP Irp; // rax
-  IRP *v5; // rdx
-  struct _IO_STACK_LOCATION *CurrentStackLocation; // rcx
-  struct _IO_STACK_LOCATION *v7; // rax
+  _IRP *v5; // rdx
+  __int64 v6; // rcx
+  __int64 v7; // rax
 
   PmInvalidatePartitionTableCache((__int64)a1);
   v2 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)a1 + 14);
@@ -28,17 +28,17 @@ void __fastcall PmPropagateVerify(struct _DEVICE_EXTENSION *a1)
   v5 = Irp;
   if ( Irp )
   {
-    CurrentStackLocation = Irp->Tail.Overlay.CurrentStackLocation;
-    CurrentStackLocation[-1].MajorFunction = 14;
-    CurrentStackLocation[-1].Parameters.Read.Length = 0;
-    CurrentStackLocation[-1].Parameters.Create.Options = 0;
-    CurrentStackLocation[-1].Parameters.Read.ByteOffset.LowPart = 459783;
-    Irp->RequestorMode = 0;
-    Irp->AssociatedIrp.MasterIrp = 0LL;
-    v7 = Irp->Tail.Overlay.CurrentStackLocation;
-    v7[-1].CompletionRoutine = PmPropagateVerifyCompletion;
-    v7[-1].Context = 0LL;
-    v7[-1].Control = -32;
+    v6 = *((_QWORD *)Irp + 23);
+    *(_BYTE *)(v6 - 72) = 14;
+    *(_DWORD *)(v6 - 64) = 0;
+    *(_DWORD *)(v6 - 56) = 0;
+    *(_DWORD *)(v6 - 48) = 459783;
+    *((_BYTE *)Irp + 64) = 0;
+    *((_QWORD *)Irp + 3) = 0LL;
+    v7 = *((_QWORD *)Irp + 23);
+    *(_QWORD *)(v7 - 16) = PmPropagateVerifyCompletion;
+    *(_QWORD *)(v7 - 8) = 0LL;
+    *(_BYTE *)(v7 - 69) = -32;
     IofCallDriver(*((PDEVICE_OBJECT *)a1 + 2), v5);
   }
 }

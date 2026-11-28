@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?StartConsumingSingleForwarder@ETWConsumer@Diagnostics@Microsoft@@QEAAXAEBVETWForwarder@23@@Z @ 0x18014A41C
+ * Callers:
+ *     ?ApplySingleForwarder@ScenarioManager@Diagnostics@Microsoft@@AEAAX$$QEAV?$shared_ptr@VIForwarder@Diagnostics@Microsoft@@@std@@_N@Z @ 0x18026EF38 (-ApplySingleForwarder@ScenarioManager@Diagnostics@Microsoft@@AEAAX$$QEAV-$shared_ptr@VIForwarder.c)
+ * Callees:
+ *     ?StartConsumingForwarder@EtwSession@Diagnostics@Microsoft@@QEBAXAEBVETWForwarder@23@@Z @ 0x180037574 (-StartConsumingForwarder@EtwSession@Diagnostics@Microsoft@@QEBAXAEBVETWForwarder@23@@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall Microsoft::Diagnostics::ETWConsumer::StartConsumingSingleForwarder(
+        Microsoft::Diagnostics::ETWConsumer *this,
+        GUID *a2)
+{
+  RTL_SRWLOCK *v4; // rbx
+  const char *v5; // r9
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  v4 = (RTL_SRWLOCK *)((char *)this + 512);
+  AcquireSRWLockShared((PSRWLOCK)this + 64);
+  if ( *((_QWORD *)this + 69) )
+  {
+    try
+    {
+      Microsoft::Diagnostics::EtwSession::StartConsumingForwarder((const wchar_t *)this + 260, a2);
+    }
+    catch ( ... )
+    {
+      wil::details::in1diag3::Log_CaughtException(
+        retaddr,
+        (void *)0x970,
+        (unsigned int)"onecore\\base\\telemetry\\utc\\service\\triggers\\etwconsumer.cpp",
+        v5);
+      return;
+    }
+  }
+  if ( v4 )
+    ReleaseSRWLockShared(v4);
+}

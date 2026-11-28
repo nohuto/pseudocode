@@ -1,0 +1,27 @@
+/*
+ * XREFs of shell::TaskScheduler::CSimpleRunnableTaskParam__lambda_fec1b65d3ec739f8d6997c1c4683626f__CAutoMemPtr_IHM_PER_WINDOW_NOTIFICATION_CONTEXT___::CSimpleRunnableTaskParam__lambda_fec1b65d3ec739f8d6997c1c4683626f__CAutoMemPtr_IHM_PER_WINDOW_NOTIFICATION_CONTEXT___ @ 0x18029B83C
+ * Callers:
+ *     ?_SubmitWindowNotificationTask@CInputHostLayout@@AEAAJPEAUHWND__@@W4IHM_DISPLAY_MODE@@PEAUIUnknown@@@Z @ 0x18029CD1C (-_SubmitWindowNotificationTask@CInputHostLayout@@AEAAJPEAUHWND__@@W4IHM_DISPLAY_MODE@@PEAUIUnkno.c)
+ * Callees:
+ *     ??0CRunnableTask@@IEAA@W4RUN_TASK_FLAGS@@@Z @ 0x1800106B4 (--0CRunnableTask@@IEAA@W4RUN_TASK_FLAGS@@@Z.c)
+ */
+
+_QWORD *__fastcall shell::TaskScheduler::CSimpleRunnableTaskParam__lambda_fec1b65d3ec739f8d6997c1c4683626f__CAutoMemPtr_IHM_PER_WINDOW_NOTIFICATION_CONTEXT___::CSimpleRunnableTaskParam__lambda_fec1b65d3ec739f8d6997c1c4683626f__CAutoMemPtr_IHM_PER_WINDOW_NOTIFICATION_CONTEXT___(
+        _QWORD *a1,
+        __int64 a2,
+        __int64 *a3)
+{
+  __int64 v5; // rax
+
+  CRunnableTask::CRunnableTask((__int64)a1);
+  *a1 = &off_180497810;
+  a1[1] = &CAppBarTask::`vftable'{for `IServiceProvider'};
+  a1[2] = &CAppBarTask::`vftable'{for `IQueryContinue'};
+  a1[3] = &CAppBarTask::`vftable'{for `IObjectWithCancelEvent'};
+  a1[4] = &CAppBarTask::`vftable'{for `ITestRunnableTask'};
+  a1[10] = 0LL;
+  v5 = *a3;
+  *a3 = 0LL;
+  a1[10] = v5;
+  return a1;
+}

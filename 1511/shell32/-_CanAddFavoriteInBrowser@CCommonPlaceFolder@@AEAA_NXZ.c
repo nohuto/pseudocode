@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?_CanAddFavoriteInBrowser@CCommonPlaceFolder@@AEAA_NXZ @ 0x180396E3C
+ * Callers:
+ *     ?CallBack@CCommonPlaceFolder@@UEAAJPEAUIShellFolder@@PEAUHWND__@@PEAUIDataObject@@I_K_J@Z @ 0x180395550 (-CallBack@CCommonPlaceFolder@@UEAAJPEAUIShellFolder@@PEAUHWND__@@PEAUIDataObject@@I_K_J@Z.c)
+ *     ?GetState@CCommonPlaceFolder@@UEAAJPEAUIShellItemArray@@HPEAK@Z @ 0x180395AB0 (-GetState@CCommonPlaceFolder@@UEAAJPEAUIShellItemArray@@HPEAK@Z.c)
+ * Callees:
+ *     ??1?$CComPtr@UIShellTaskScheduler@@@ATL@@QEAA@XZ @ 0x180019E50 (--1-$CComPtr@UIShellTaskScheduler@@@ATL@@QEAA@XZ.c)
+ *     __security_check_cookie @ 0x180165FE0 (__security_check_cookie.c)
+ */
+
+bool __fastcall CCommonPlaceFolder::_CanAddFavoriteInBrowser(CCommonPlaceFolder *this)
+{
+  IUnknown *v1; // rcx
+  bool v2; // bl
+  void *ppvOut; // [rsp+20h] [rbp-18h] BYREF
+
+  v1 = (IUnknown *)*((_QWORD *)this + 15);
+  ppvOut = 0LL;
+  v2 = IUnknown_QueryService(v1, &IID_IShellItemBrowser, &GUID_9536ca39_1acb_4ae6_ad27_2403d04ca28f, &ppvOut) >= 0;
+  ATL::CComPtr<IShellTaskScheduler>::~CComPtr<IShellTaskScheduler>(&ppvOut);
+  return v2;
+}

@@ -1,0 +1,59 @@
+/*
+ * XREFs of sub_18025D8D0 @ 0x18025D8D0
+ * Callers:
+ *     sub_180209844 @ 0x180209844 (sub_180209844.c)
+ *     sub_180469E8C @ 0x180469E8C (sub_180469E8C.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall sub_18025D8D0(const WCHAR *a1, int *a2)
+{
+  PWSTR v3; // rax
+  unsigned int v4; // ebx
+  WCHAR v5; // cx
+  PWSTR v6; // rdi
+  WCHAR v7; // dx
+  int v8; // eax
+
+  v3 = StrChrW_0(a1, 0x28u);
+  v4 = 0;
+  if ( !v3 )
+    goto LABEL_12;
+  do
+  {
+    v5 = v3[1];
+    v6 = v3 + 1;
+    if ( v5 )
+    {
+      v7 = v3[1];
+      do
+      {
+        v5 = v7;
+        if ( v7 < 0x30u )
+          break;
+        if ( v7 > 0x39u )
+          break;
+        v5 = *++v6;
+        v7 = *v6;
+      }
+      while ( *v6 );
+    }
+    if ( v5 == 41 )
+      break;
+    v3 = StrChrW_0(v3 + 1, 0x28u);
+  }
+  while ( v3 );
+  if ( v3 && v3 != v6 )
+  {
+    v8 = StrToIntW(v3 + 1);
+  }
+  else
+  {
+LABEL_12:
+    v8 = 1;
+    v4 = 1;
+  }
+  *a2 = v8;
+  return v4;
+}

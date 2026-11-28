@@ -1,9 +1,9 @@
 /*
- * XREFs of PartitionOverlapIo @ 0x1C000F0C0
+ * XREFs of PartitionOverlapIo @ 0x1C000FC50
  * Callers:
  *     <none>
  * Callees:
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
  */
 
 __int64 __fastcall PartitionOverlapIo(int a1, __int64 a2, ULONG a3, __int64 a4, _QWORD *a5)
@@ -16,14 +16,14 @@ __int64 __fastcall PartitionOverlapIo(int a1, __int64 a2, ULONG a3, __int64 a4, 
   PIRP Irp; // rdi
   void *v15; // rbx
   struct _MDL *Mdl; // rax
-  struct _MDL *MdlAddress; // rcx
-  struct _IO_STACK_LOCATION *CurrentStackLocation; // rbx
-  struct _IO_STACK_LOCATION *v19; // rbx
-  struct _FILE_OBJECT *v20; // rax
-  struct _IO_STACK_LOCATION *v21; // rcx
-  struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 *p_ListEntry; // rdi
-  struct _LIST_ENTRY *v23; // rsi
-  struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 **Blink; // rax
+  struct _MDL *v17; // rcx
+  __int64 v18; // rbx
+  __int64 v19; // rbx
+  __int64 v20; // rax
+  __int64 v21; // rcx
+  _QWORD *v22; // rdi
+  __int64 v23; // rsi
+  _QWORD *v24; // rax
   __int128 v25; // [rsp+30h] [rbp-48h] BYREF
 
   v6 = 0;
@@ -44,43 +44,43 @@ __int64 __fastcall PartitionOverlapIo(int a1, __int64 a2, ULONG a3, __int64 a4, 
                  + *(unsigned int *)(*(_QWORD *)(v9 + 8) + 44LL)
                  - *(_QWORD *)(v10 + 24));
     Mdl = IoAllocateMdl(v15, a3, 0, 0, Irp);
-    Irp->MdlAddress = Mdl;
+    *((_QWORD *)Irp + 1) = Mdl;
     if ( Mdl )
     {
       IoBuildPartialMdl(*(PMDL *)(v9 + 8), Mdl, v15, a3);
-      CurrentStackLocation = Irp->Tail.Overlay.CurrentStackLocation;
-      Irp->Flags |= *(_DWORD *)(v9 + 16) & 2;
-      v19 = CurrentStackLocation - 1;
-      Irp->Tail.Overlay.Thread = *(PETHREAD *)(v9 + 152);
-      v20 = *(struct _FILE_OBJECT **)(v9 + 192);
-      --Irp->CurrentLocation;
-      Irp->Tail.Overlay.OriginalFileObject = v20;
-      Irp->Tail.Overlay.CurrentStackLocation = v19;
-      *(_OWORD *)&v19[-1].MajorFunction = *(_OWORD *)v10;
-      *(_OWORD *)&v19[-1].Parameters.NotifyDirectoryEx.CompletionFilter = *(_OWORD *)(v10 + 16);
-      *(_OWORD *)(&v19[-1].Parameters.SetQuota + 6) = *(_OWORD *)(v10 + 32);
-      v19[-1].FileObject = *(PFILE_OBJECT *)(v10 + 48);
-      v19[-1].Control = 0;
-      v19[-1].Parameters.Read.Length = a3;
-      v19[-1].Parameters.Read.ByteOffset.QuadPart = a4 + *(_QWORD *)(a2 + 24) - *(_QWORD *)(a2 + 16);
+      v18 = *((_QWORD *)Irp + 23);
+      *((_DWORD *)Irp + 4) |= *(_DWORD *)(v9 + 16) & 2;
+      v19 = v18 - 72;
+      *((_QWORD *)Irp + 19) = *(_QWORD *)(v9 + 152);
+      v20 = *(_QWORD *)(v9 + 192);
+      --*((_BYTE *)Irp + 67);
+      *((_QWORD *)Irp + 24) = v20;
+      *((_QWORD *)Irp + 23) = v19;
+      *(_OWORD *)(v19 - 72) = *(_OWORD *)v10;
+      *(_OWORD *)(v19 - 56) = *(_OWORD *)(v10 + 16);
+      *(_OWORD *)(v19 - 40) = *(_OWORD *)(v10 + 32);
+      *(_QWORD *)(v19 - 24) = *(_QWORD *)(v10 + 48);
+      *(_BYTE *)(v19 - 69) = 0;
+      *(_DWORD *)(v19 - 64) = a3;
+      *(_QWORD *)(v19 - 48) = a4 + *(_QWORD *)(a2 + 24) - *(_QWORD *)(a2 + 16);
       if ( (unsigned __int8)IoIsActivityTracingEnabled() && (int)IoGetActivityIdIrp(v9, &v25) >= 0 )
         IoSetActivityIdIrp(Irp, &v25);
-      v6 = IoPropagateIrpExtensionEx(v9, Irp, a4 - v19[-1].Parameters.Read.ByteOffset.QuadPart, 0xFFFFFFFFLL);
+      v6 = IoPropagateIrpExtensionEx(v9, Irp, a4 - *(_QWORD *)(v19 - 48), 0xFFFFFFFFLL);
       if ( (v6 & 0x80000000) == 0 )
       {
-        v21 = Irp->Tail.Overlay.CurrentStackLocation;
-        p_ListEntry = (struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 *)&Irp->Tail.Overlay.ListEntry;
-        v21[-1].Context = (PVOID)v9;
-        v23 = (struct _LIST_ENTRY *)(v9 + 168);
-        v21[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)PartitionChildIoCompletion;
-        v21[-1].Control = -32;
-        Blink = (struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 **)v23->Blink;
-        if ( *Blink != (struct _IRP::$::$2AD798E65616C4F7304824DBFA27E419::$665C8370128C04AB892B069E6FB086E8 *)v23 )
+        v21 = *((_QWORD *)Irp + 23);
+        v22 = (_QWORD *)((char *)Irp + 168);
+        *(_QWORD *)(v21 - 8) = v9;
+        v23 = v9 + 168;
+        *(_QWORD *)(v21 - 16) = PartitionChildIoCompletion;
+        *(_BYTE *)(v21 - 69) = -32;
+        v24 = *(_QWORD **)(v23 + 8);
+        if ( *v24 != v23 )
           __fastfail(3u);
-        p_ListEntry->ListEntry.Flink = v23;
-        p_ListEntry->ListEntry.Blink = (struct _LIST_ENTRY *)Blink;
-        *Blink = p_ListEntry;
-        v23->Blink = &p_ListEntry->ListEntry;
+        *v22 = v23;
+        v22[1] = v24;
+        *v24 = v22;
+        *(_QWORD *)(v23 + 8) = v22;
         return v6;
       }
     }
@@ -88,9 +88,9 @@ __int64 __fastcall PartitionOverlapIo(int a1, __int64 a2, ULONG a3, __int64 a4, 
     {
       v6 = -1073741670;
     }
-    MdlAddress = Irp->MdlAddress;
-    if ( MdlAddress )
-      IoFreeMdl(MdlAddress);
+    v17 = (struct _MDL *)*((_QWORD *)Irp + 1);
+    if ( v17 )
+      IoFreeMdl(v17);
     IoFreeIrp(Irp);
     return v6;
   }

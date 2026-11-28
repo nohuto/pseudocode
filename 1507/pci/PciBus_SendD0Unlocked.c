@@ -1,0 +1,33 @@
+/*
+ * XREFs of PciBus_SendD0Unlocked @ 0x1C000E8F8
+ * Callers:
+ *     RootPmeEventDispatcher @ 0x1C0007BE0 (RootPmeEventDispatcher.c)
+ * Callees:
+ *     WPP_RECORDER_SF_Dd @ 0x1C0007B4C (WPP_RECORDER_SF_Dd_ea_1C0007B4C.c)
+ *     WPP_RECORDER_SF_D @ 0x1C000F0FC (WPP_RECORDER_SF_D_ea_1C000F0FC.c)
+ */
+
+NTSTATUS __fastcall PciBus_SendD0Unlocked(PVOID Context)
+{
+  NTSTATUS result; // eax
+  int v3; // r8d
+  PVOID Contexta; // [rsp+20h] [rbp-28h]
+
+  WPP_RECORDER_SF_D(
+    *((_QWORD *)Context + 90),
+    4,
+    5,
+    24,
+    (__int64)&WPP_219e5985f3f59127d27299e6c5c0b37a_Traceguids,
+    *((_DWORD *)Context + 61));
+  result = PoRequestPowerIrp(
+             *((PDEVICE_OBJECT *)Context + 27),
+             2u,
+             (POWER_STATE)1,
+             (PREQUEST_POWER_COMPLETE)PciBus_PowerCompletion,
+             Context,
+             0LL);
+  if ( result < 0 )
+    return WPP_RECORDER_SF_Dd(*((_QWORD *)Context + 90), 2u, v3, 0x19u, (__int64)Contexta);
+  return result;
+}

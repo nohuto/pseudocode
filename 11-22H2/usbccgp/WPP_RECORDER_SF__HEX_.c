@@ -1,0 +1,25 @@
+/*
+ * XREFs of WPP_RECORDER_SF__HEX_ @ 0x1C000B7B0
+ * Callers:
+ *     BuildFunctionConfigurationDescriptor @ 0x1C000B4A0 (BuildFunctionConfigurationDescriptor.c)
+ *     GetUniqueIdFromCSInterface @ 0x1C0013A10 (GetUniqueIdFromCSInterface.c)
+ *     TryGetConfigDescriptor @ 0x1C0028370 (TryGetConfigDescriptor.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1C000FC40 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall WPP_RECORDER_SF__HEX_(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        unsigned __int16 a4,
+        __int64 a5,
+        _QWORD *a6)
+{
+  int v9; // [rsp+20h] [rbp-38h]
+
+  if ( (HIDWORD(WPP_GLOBAL_Control->Timer) & 1) != 0 && BYTE1(WPP_GLOBAL_Control->Timer) >= 4u )
+    pfnWppTraceMessage(WPP_GLOBAL_Control->AttachedDevice, 43LL, a5, a4, a6 + 1, 2LL, *a6, *((__int16 *)a6 + 4), 0LL);
+  LOWORD(v9) = a4;
+  return WppAutoLogTrace(a1, 4LL, 1LL, a5, v9, a6 + 1, 2LL, *a6, *((__int16 *)a6 + 4), 0LL);
+}

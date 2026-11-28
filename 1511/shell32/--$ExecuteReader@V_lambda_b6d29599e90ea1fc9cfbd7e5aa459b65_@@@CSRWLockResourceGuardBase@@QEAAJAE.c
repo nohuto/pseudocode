@@ -1,0 +1,32 @@
+/*
+ * XREFs of ??$ExecuteReader@V_lambda_b6d29599e90ea1fc9cfbd7e5aa459b65_@@@CSRWLockResourceGuardBase@@QEAAJAEBV_lambda_b6d29599e90ea1fc9cfbd7e5aa459b65_@@@Z @ 0x18023D5D8
+ * Callers:
+ *     ?GetFolderTypeMode@CFolderTypeDescription@@UEAAJPEAW4FT_MODE@@@Z @ 0x18023E890 (-GetFolderTypeMode@CFolderTypeDescription@@UEAAJPEAW4FT_MODE@@@Z.c)
+ * Callees:
+ *     ?SetProgressForApp@CStateChangeRegistryPackageChangeListener@@MEAAXPEBGI@Z @ 0x1800DD4C0 (-SetProgressForApp@CStateChangeRegistryPackageChangeListener@@MEAAXPEBGI@Z.c)
+ */
+
+__int64 __fastcall CSRWLockResourceGuardBase::ExecuteReader<_lambda_b6d29599e90ea1fc9cfbd7e5aa459b65_>(
+        PSRWLOCK *a1,
+        __int64 a2)
+{
+  int v4; // ebx
+
+  if ( !((unsigned __int8 (__fastcall *)(PSRWLOCK *))(*a1)->Ptr)(a1)
+    || ((AcquireSRWLockShared(a1[1]), ((unsigned __int8 (__fastcall *)(PSRWLOCK *))(*a1)->Ptr)(a1))
+      ? (v4 = 0, ***(_DWORD ***)a2 = *(_DWORD *)(*(_QWORD *)(a2 + 8) + 1176LL))
+      : (v4 = -2147024875),
+        ReleaseSRWLockShared(a1[1]),
+        v4 == -2147024875) )
+  {
+    AcquireSRWLockExclusive(a1[1]);
+    if ( ((unsigned __int8 (__fastcall *)(PSRWLOCK *))(*a1)->Ptr)(a1)
+      || (v4 = ((__int64 (__fastcall *)(PSRWLOCK *))(*a1)[1].Ptr)(a1), v4 >= 0) )
+    {
+      v4 = 0;
+      ***(_DWORD ***)a2 = *(_DWORD *)(*(_QWORD *)(a2 + 8) + 1176LL);
+    }
+    ReleaseSRWLockExclusive(a1[1]);
+  }
+  return (unsigned int)v4;
+}

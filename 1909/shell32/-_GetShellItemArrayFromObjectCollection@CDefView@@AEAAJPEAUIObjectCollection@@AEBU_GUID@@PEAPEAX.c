@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?_GetShellItemArrayFromObjectCollection@CDefView@@AEAAJPEAUIObjectCollection@@AEBU_GUID@@PEAPEAX@Z @ 0x180051720
+ * Callers:
+ *     ?_GetItemsWorker@CDefView@@AEAAJIHAEBU_GUID@@PEAPEAX@Z @ 0x1800AF668 (-_GetItemsWorker@CDefView@@AEAAJIHAEBU_GUID@@PEAPEAX@Z.c)
+ *     ?_GetContextMenuFromObjectCollection@CDefView@@AEAAJPEAUIObjectCollection@@AEBU_GUID@@PEAPEAX@Z @ 0x1801D66D8 (-_GetContextMenuFromObjectCollection@CDefView@@AEAAJPEAUIObjectCollection@@AEBU_GUID@@PEAPEAX@Z.c)
+ * Callees:
+ *     __security_check_cookie @ 0x180105D80 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x1801183B0 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CDefView::_GetShellItemArrayFromObjectCollection(
+        CDefView *this,
+        struct IObjectCollection *a2,
+        const struct _GUID *a3,
+        void **a4)
+{
+  struct IObjectCollectionVtbl *lpVtbl; // rax
+  unsigned int ItemArrayFromObjectArray; // eax
+  unsigned int v10; // ebx
+  __int64 v12; // [rsp+30h] [rbp-38h] BYREF
+
+  *a4 = 0LL;
+  lpVtbl = a2->lpVtbl;
+  v12 = 0LL;
+  if ( ((__int64 (__fastcall *)(struct IObjectCollection *, GUID *, __int64 *))lpVtbl->QueryInterface)(
+         a2,
+         &GUID_7465aad4_d469_4305_9c0f_a4403853f4e6,
+         &v12) >= 0 )
+    ItemArrayFromObjectArray = (*(__int64 (__fastcall **)(__int64, _QWORD, const struct _GUID *, void **))(*(_QWORD *)v12 + 24LL))(
+                                 v12,
+                                 *((_QWORD *)this + 67),
+                                 a3,
+                                 a4);
+  else
+    ItemArrayFromObjectArray = CreateItemArrayFromObjectArray(*((_QWORD *)this + 67), a2, a3, a4);
+  v10 = ItemArrayFromObjectArray;
+  if ( v12 )
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 16LL))(v12);
+  return v10;
+}

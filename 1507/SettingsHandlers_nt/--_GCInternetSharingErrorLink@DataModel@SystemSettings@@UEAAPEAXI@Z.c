@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??_GCInternetSharingErrorLink@DataModel@SystemSettings@@UEAAPEAXI@Z @ 0x18006DFD0
+ * Callers:
+ *     ??_ECInternetSharingErrorLink@DataModel@SystemSettings@@WCA@EAAPEAXI@Z @ 0x180013630 (--_ECInternetSharingErrorLink@DataModel@SystemSettings@@WCA@EAAPEAXI@Z.c)
+ * Callees:
+ *     ??1CInternetSharingErrorLink@DataModel@SystemSettings@@UEAA@XZ @ 0x18006D4B4 (--1CInternetSharingErrorLink@DataModel@SystemSettings@@UEAA@XZ.c)
+ */
+
+SystemSettings::DataModel::CInternetSharingErrorLink *__fastcall SystemSettings::DataModel::CInternetSharingErrorLink::`scalar deleting destructor'(
+        SystemSettings::DataModel::CInternetSharingErrorLink *this,
+        char a2)
+{
+  SystemSettings::DataModel::CInternetSharingErrorLink::~CInternetSharingErrorLink(this);
+  if ( (a2 & 1) != 0 )
+    operator delete(this);
+  return this;
+}

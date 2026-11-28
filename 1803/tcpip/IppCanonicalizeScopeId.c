@@ -1,0 +1,60 @@
+/*
+ * XREFs of IppCanonicalizeScopeId @ 0x1C0030C20
+ * Callers:
+ *     IppEvaluateSortInformationEx @ 0x1C002EF2C (IppEvaluateSortInformationEx.c)
+ *     IppProcessPhysicalInterfaceRequest @ 0x1C0030F6C (IppProcessPhysicalInterfaceRequest.c)
+ *     IppGetAllBestRouteParameters @ 0x1C0032468 (IppGetAllBestRouteParameters.c)
+ *     IpNlpSetSessionInfo @ 0x1C0044A00 (IpNlpSetSessionInfo.c)
+ *     IppGetInterfaceIndexFromSocketOption @ 0x1C0079CE4 (IppGetInterfaceIndexFromSocketOption.c)
+ *     IpInvalidatePathCachedInformation @ 0x1C014C73C (IpInvalidatePathCachedInformation.c)
+ *     IppFindOrSpoofLocalAddressForRawSend @ 0x1C01530A8 (IppFindOrSpoofLocalAddressForRawSend.c)
+ *     IppFindLocalAddress @ 0x1C015AB28 (IppFindLocalAddress.c)
+ *     IppDetermineLinkLocalScopeId @ 0x1C016B070 (IppDetermineLinkLocalScopeId.c)
+ * Callees:
+ *     INET_IS_ADDR_LOOPBACK @ 0x1C0032D0C (INET_IS_ADDR_LOOPBACK.c)
+ *     _guard_dispatch_icall_nop @ 0x1C00950D0 (_guard_dispatch_icall_nop.c)
+ */
+
+char __fastcall IppCanonicalizeScopeId(int *a1, __int64 a2, int *a3)
+{
+  __int64 v3; // r14
+  unsigned int v6; // edi
+  int v8; // eax
+  int v9; // r8d
+  int v10; // eax
+
+  v3 = *((_QWORD *)a1 + 5);
+  v6 = (unsigned int)*a3 >> 28;
+  v8 = (*(__int64 (__fastcall **)(__int64))(v3 + 168))(a2);
+  if ( v6 )
+  {
+    if ( v6 != v8 )
+      return 0;
+  }
+  else
+  {
+    *a3 = *a3 & 0xFFFFFFF | (v8 << 28);
+  }
+  v9 = *a3;
+  if ( (*a3 & 0xF0000000) == 0xE0000000 )
+  {
+    if ( (v9 & 0xFFFFFFF) == 0 )
+    {
+      v10 = *a1;
+LABEL_6:
+      *a3 = v9 ^ (v9 ^ v10) & 0xFFFFFFF;
+      return 1;
+    }
+  }
+  else
+  {
+    if ( !(unsigned __int8)INET_IS_ADDR_LOOPBACK(*(unsigned __int16 *)(v3 + 28), a2) )
+      return 1;
+    if ( (v9 & 0xFFFFFFF) == 0 )
+    {
+      v10 = a1[7];
+      goto LABEL_6;
+    }
+  }
+  return 0;
+}

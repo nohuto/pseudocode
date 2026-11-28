@@ -1,0 +1,12 @@
+/*
+ * XREFs of _ModalWindowExperienceManager::UnsubscribeFromServices_::_1_::dtor$11 @ 0x1802BAA6B
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall ModalWindowExperienceManager::UnsubscribeFromServices_::_1_::dtor_11(__int64 a1, __int64 a2)
+{
+  std::vector<HWND__ *>::~vector<HWND__ *>(a2 + 96);
+}

@@ -1,0 +1,36 @@
+/*
+ * XREFs of sub_18011EBA0 @ 0x18011EBA0
+ * Callers:
+ *     sub_18011F5E4 @ 0x18011F5E4 (sub_18011F5E4.c)
+ * Callees:
+ *     sub_180040F50 @ 0x180040F50 (sub_180040F50.c)
+ *     __security_check_cookie @ 0x180111690 (__security_check_cookie.c)
+ *     CloseHandle @ 0x180112D03 (CloseHandle.c)
+ */
+
+_QWORD *__fastcall sub_18011EBA0(_QWORD *a1, HANDLE *a2)
+{
+  _QWORD *v4; // rcx
+  HANDLE v5; // rax
+
+  v4 = sub_180040F50(0x18uLL);
+  if ( v4 )
+  {
+    v5 = *a2;
+    *a2 = 0LL;
+    v4[1] = v5;
+    *((_DWORD *)v4 + 4) = 1;
+    *v4 = off_1805A6D50;
+  }
+  else
+  {
+    v4 = 0LL;
+  }
+  *a1 = v4;
+  if ( *a2 )
+  {
+    CloseHandle(*a2);
+    *a2 = 0LL;
+  }
+  return a1;
+}

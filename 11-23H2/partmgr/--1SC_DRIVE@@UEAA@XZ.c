@@ -1,12 +1,12 @@
 /*
- * XREFs of ??1SC_DRIVE@@UEAA@XZ @ 0x1C0006FDC
+ * XREFs of ??1SC_DRIVE@@UEAA@XZ @ 0x1C000702C
  * Callers:
- *     ??_ESC_DRIVE@@UEAAPEAXI@Z @ 0x1C0010EC0 (--_ESC_DRIVE@@UEAAPEAXI@Z.c)
- *     PmCreateSpacesMetadata @ 0x1C001EEA8 (PmCreateSpacesMetadata.c)
- *     PmDeleteSpacesMetadata @ 0x1C001F13C (PmDeleteSpacesMetadata.c)
- *     ??1PM_DRIVE@@UEAA@XZ @ 0x1C0027DD4 (--1PM_DRIVE@@UEAA@XZ.c)
+ *     ??_ESC_DRIVE@@UEAAPEAXI@Z @ 0x1C0011A50 (--_ESC_DRIVE@@UEAAPEAXI@Z.c)
+ *     PmCreateSpacesMetadata @ 0x1C0020328 (PmCreateSpacesMetadata.c)
+ *     PmDeleteSpacesMetadata @ 0x1C00205BC (PmDeleteSpacesMetadata.c)
+ *     ??1PM_DRIVE@@UEAA@XZ @ 0x1C0029334 (--1PM_DRIVE@@UEAA@XZ.c)
  * Callees:
- *     ??1SC_DISK@@UEAA@XZ @ 0x1C0009618 (--1SC_DISK@@UEAA@XZ.c)
+ *     ??1SC_DISK@@UEAA@XZ @ 0x1C0009684 (--1SC_DISK@@UEAA@XZ.c)
  */
 
 void __fastcall SC_DRIVE::~SC_DRIVE(SC_DRIVE *this)

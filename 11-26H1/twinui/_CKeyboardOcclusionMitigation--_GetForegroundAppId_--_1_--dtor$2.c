@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CKeyboardOcclusionMitigation::_GetForegroundAppId_::_1_::dtor$2 @ 0x1803C566C
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CKeyboardOcclusionMitigation::_GetForegroundAppId_::_1_::dtor_2(__int64 a1, __int64 a2)
+{
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>((void **)(a2 + 40));
+}

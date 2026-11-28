@@ -1,0 +1,187 @@
+/*
+ * XREFs of ?OnInput@HWNDFloat@@UEAAXPEAUInputEvent@DirectUI@@@Z @ 0x180489200
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie @ 0x180109700 (__security_check_cookie.c)
+ */
+
+void __fastcall HWNDFloat::OnInput(HWNDFloat *this, struct DirectUI::InputEvent *a2)
+{
+  WPARAM v2; // rsi
+  int v5; // ecx
+  unsigned int v6; // eax
+  UINT v7; // r8d
+  unsigned int v8; // eax
+  unsigned int v9; // eax
+  unsigned int v10; // eax
+  unsigned int v11; // eax
+  __int64 v12; // rdx
+  int v13; // r8d
+  HWND v14; // r15
+  UINT v15; // r14d
+  HWND v16; // rax
+  LPARAM lParam; // r9
+  int v18; // edx
+  int v19; // edx
+  int v20; // edx
+  int v21; // edx
+  UINT v22; // eax
+  WPARAM v23; // r12
+  struct HGADGET__ *DisplayNode; // rax
+  HWND Parent; // rax
+  HWND v26; // rcx
+  HWND v27; // rax
+  POINT pt; // [rsp+30h] [rbp-40h] BYREF
+  tagRECT Rect; // [rsp+38h] [rbp-38h] BYREF
+  _DWORD v30[4]; // [rsp+48h] [rbp-28h] BYREF
+  tagRECT rc; // [rsp+58h] [rbp-18h] BYREF
+
+  v2 = 0LL;
+  if ( *((_DWORD *)a2 + 3) || !*((_QWORD *)this + 28) || DirectUI::Element::IsDestroyed(this) )
+    goto LABEL_44;
+  v5 = *((_DWORD *)a2 + 4);
+  if ( !v5 )
+  {
+    if ( (*((_BYTE *)this + 300) & 2) != 0 )
+      return;
+    v12 = *((unsigned int *)a2 + 5);
+    if ( (unsigned int)v12 > 5 )
+      goto LABEL_44;
+    if ( !*((_BYTE *)a2 + 40) )
+    {
+      v13 = 0;
+      goto LABEL_27;
+    }
+    v13 = *((unsigned __int8 *)a2 + 40) - 1;
+    if ( (unsigned int)v13 <= 2 )
+    {
+LABEL_27:
+      v14 = (HWND)*((_QWORD *)this + 26);
+      v15 = HWNDFloat::g_rgMouseMap[3 * v12 + v13];
+      v16 = v14;
+      lParam = *((unsigned __int16 *)a2 + 16) | (*((unsigned __int16 *)a2 + 18) << 16);
+      if ( (_DWORD)v12 )
+      {
+        v18 = v12 - 1;
+        if ( v18 )
+        {
+          v19 = v18 - 1;
+          if ( v19 )
+          {
+            v20 = v19 - 1;
+            if ( !v20 )
+            {
+              v2 = *((unsigned int *)a2 + 11);
+              goto LABEL_42;
+            }
+            v21 = v20 - 1;
+            if ( v21 )
+            {
+              if ( v21 == 1 )
+                return;
+              goto LABEL_42;
+            }
+          }
+        }
+        else
+        {
+          v22 = v15 + 2;
+          if ( *((_DWORD *)a2 + 12) != 1 )
+            v22 = v15;
+          v15 = v22;
+        }
+      }
+      v23 = *((unsigned int *)a2 + 11);
+      pt.x = *((unsigned __int16 *)a2 + 16);
+      pt.y = WORD1(lParam);
+      DisplayNode = DirectUI::Element::GetDisplayNode(this);
+      GetGadgetRect(DisplayNode, v30, 12LL);
+      GetWindowRect(*((HWND *)this + 27), &Rect);
+      Parent = GetParent(*((HWND *)this + 27));
+      MapWindowPoints(0LL, Parent, (LPPOINT)&Rect, 2u);
+      pt.x += Rect.left - v30[0];
+      v26 = (HWND)*((_QWORD *)this + 26);
+      pt.y += Rect.top - v30[1];
+      GetWindowRect(v26, &rc);
+      v27 = GetParent(*((HWND *)this + 27));
+      MapWindowPoints(0LL, v27, (LPPOINT)&rc, 2u);
+      if ( PtInRect(&rc, pt) )
+        MapWindowPoints(*((HWND *)this + 27), *((HWND *)this + 26), &pt, 1u);
+      else
+        v14 = (HWND)*((_QWORD *)this + 27);
+      v2 = v23;
+      lParam = LOWORD(pt.x) | (unsigned __int64)(LOWORD(pt.y) << 16);
+      v16 = (HWND)*((_QWORD *)this + 26);
+      if ( v14 != v16 )
+      {
+        SendMessageW(*((HWND *)this + 27), v15, v23, lParam);
+        goto LABEL_21;
+      }
+LABEL_42:
+      CallWindowProcW(*((WNDPROC *)this + 28), v16, v15, v2, lParam);
+LABEL_21:
+      *((_BYTE *)a2 + 8) = 1;
+      return;
+    }
+LABEL_44:
+    DirectUI::Element::OnInput(this, a2);
+    return;
+  }
+  if ( v5 != 1 )
+    goto LABEL_44;
+  if ( (*((_BYTE *)this + 300) & 4) != 0 )
+    return;
+  v6 = *((_DWORD *)a2 + 5);
+  if ( v6 > 5 )
+    goto LABEL_44;
+  v7 = 0;
+  if ( v6 )
+  {
+    v8 = v6 - 1;
+    if ( v8 )
+    {
+      v9 = v8 - 1;
+      if ( v9 )
+      {
+        v10 = v9 - 1;
+        if ( v10 )
+        {
+          v11 = v10 - 1;
+          if ( v11 )
+          {
+            if ( v11 == 1 )
+              v7 = 262;
+          }
+          else
+          {
+            v7 = 261;
+          }
+        }
+        else
+        {
+          v7 = 260;
+        }
+      }
+      else
+      {
+        v7 = 258;
+      }
+    }
+    else
+    {
+      v7 = 257;
+    }
+  }
+  else
+  {
+    v7 = 256;
+  }
+  if ( !CallWindowProcW(
+          *((WNDPROC *)this + 28),
+          *((HWND *)this + 26),
+          v7,
+          *((unsigned __int16 *)a2 + 16),
+          *(unsigned int *)((char *)a2 + 34)) )
+    goto LABEL_21;
+}

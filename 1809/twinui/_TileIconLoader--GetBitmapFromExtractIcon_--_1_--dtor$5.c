@@ -1,0 +1,12 @@
+/*
+ * XREFs of _TileIconLoader::GetBitmapFromExtractIcon_::_1_::dtor$5 @ 0x1803FA850
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+BOOL __fastcall TileIconLoader::GetBitmapFromExtractIcon_::_1_::dtor_5(__int64 a1, __int64 a2)
+{
+  return wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HICON__ *,int (*)(HICON__ *),&int DestroyIcon(HICON__ *),wistd::integral_constant<unsigned __int64,0>,HICON__ *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HICON__ *,int (*)(HICON__ *),&int DestroyIcon(HICON__ *),wistd::integral_constant<unsigned __int64,0>,HICON__ *,0,std::nullptr_t>>>((HICON *)(a2 + 72));
+}

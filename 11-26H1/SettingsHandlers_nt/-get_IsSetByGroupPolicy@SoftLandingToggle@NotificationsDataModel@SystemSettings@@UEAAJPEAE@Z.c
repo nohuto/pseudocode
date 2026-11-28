@@ -1,0 +1,15 @@
+/*
+ * XREFs of ?get_IsSetByGroupPolicy@SoftLandingToggle@NotificationsDataModel@SystemSettings@@UEAAJPEAE@Z @ 0x1800BEB00
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?IsPlacementPolicyAllowed@Policy@CreativeFramework@@YA_NW4ContentDeliveryPolicy@12@W4StorePolicy@12@PEAW4412@@Z @ 0x180268DC4 (-IsPlacementPolicyAllowed@Policy@CreativeFramework@@YA_NW4ContentDeliveryPolicy@12@W4StorePolicy.c)
+ */
+
+__int64 __fastcall SystemSettings::NotificationsDataModel::SoftLandingToggle::get_IsSetByGroupPolicy(
+        SystemSettings::NotificationsDataModel::SoftLandingToggle *this,
+        unsigned __int8 *a2)
+{
+  *a2 = CreativeFramework::Policy::IsPlacementPolicyAllowed(5LL) ^ 1;
+  return 0LL;
+}

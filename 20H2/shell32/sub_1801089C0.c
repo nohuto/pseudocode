@@ -1,0 +1,27 @@
+/*
+ * XREFs of sub_1801089C0 @ 0x1801089C0
+ * Callers:
+ *     sub_1801088E0 @ 0x1801088E0 (sub_1801088E0.c)
+ * Callees:
+ *     sub_180071A98 @ 0x180071A98 (sub_180071A98.c)
+ *     sub_180108A24 @ 0x180108A24 (sub_180108A24.c)
+ *     _guard_dispatch_icall_nop @ 0x18012D900 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall sub_1801089C0(__int64 a1, __int64 a2)
+{
+  __int64 *v2; // rdi
+
+  v2 = (__int64 *)(a1 + 208);
+  if ( a2 != *(_QWORD *)(a1 + 208) )
+  {
+    sub_180071A98(v2);
+    if ( a2 )
+    {
+      *v2 = a2;
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)a2 + 8LL))(a2);
+      sub_180108A24(a1);
+    }
+  }
+  return 0LL;
+}

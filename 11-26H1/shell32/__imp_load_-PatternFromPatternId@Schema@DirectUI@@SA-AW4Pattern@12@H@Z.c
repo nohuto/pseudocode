@@ -1,0 +1,16 @@
+/*
+ * XREFs of __imp_load_?PatternFromPatternId@Schema@DirectUI@@SA?AW4Pattern@12@H@Z @ 0x1802B36BE
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall load__PatternFromPatternId_Schema_DirectUI__SA_AW4Pattern_12_H_Z(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4)
+{
+  return _tailMerge_dui70_dll(a1, a2, a3, a4);
+}

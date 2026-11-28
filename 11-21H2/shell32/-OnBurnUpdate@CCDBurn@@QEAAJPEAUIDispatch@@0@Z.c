@@ -1,0 +1,127 @@
+/*
+ * XREFs of ?OnBurnUpdate@CCDBurn@@QEAAJPEAUIDispatch@@0@Z @ 0x1801FE460
+ * Callers:
+ *     ?Update@CBurnEventHandler@@UEAAJPEAUIDispatch@@0@Z @ 0x1801FFA00 (-Update@CBurnEventHandler@@UEAAJPEAUIDispatch@@0@Z.c)
+ * Callees:
+ *     ??1?$CComPtr@UIUICommandWithBackgroundColor@@@ATL@@QEAA@XZ @ 0x180056340 (--1-$CComPtr@UIUICommandWithBackgroundColor@@@ATL@@QEAA@XZ.c)
+ *     __security_check_cookie @ 0x180109700 (__security_check_cookie.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x180134750 (_guard_xfg_dispatch_icall_nop.c)
+ *     ?_SetProgress@CCDBurn@@AEAAXK@Z @ 0x18020A508 (-_SetProgress@CCDBurn@@AEAAXK@Z.c)
+ *     ?_SetStatus@CCDBurn@@AEAAXI@Z @ 0x18020A554 (-_SetStatus@CCDBurn@@AEAAXI@Z.c)
+ *     ?_SetTimeRemaining@CCDBurn@@AEAAXJ@Z @ 0x18020A5D0 (-_SetTimeRemaining@CCDBurn@@AEAAXJ@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall CCDBurn::OnBurnUpdate(CCDBurn *this, struct IDispatch *a2, struct IDispatch *a3)
+{
+  struct IDispatch *v3; // r9
+  int v5; // esi
+  int v6; // r15d
+  bool v7; // zf
+  __int64 v8; // rcx
+  int v9; // eax
+  int v10; // r14d
+  int v11; // ebx
+  int v12; // r8d
+  __int64 v14; // [rsp+20h] [rbp-20h] BYREF
+  int v15; // [rsp+28h] [rbp-18h] BYREF
+  int v16; // [rsp+2Ch] [rbp-14h] BYREF
+
+  v3 = a2;
+  v5 = 0;
+  v6 = 0;
+  v7 = *((_DWORD *)this + 178) == 0;
+  v8 = 0LL;
+  v14 = 0LL;
+  if ( v7 )
+  {
+    if ( a3 )
+    {
+      ((void (__fastcall *)(struct IDispatch *, GUID *, __int64 *, struct IDispatch *))a3->lpVtbl->QueryInterface)(
+        a3,
+        &GUID_2735413d_7f64_5b0f_8f00_5d77afbe261e,
+        &v14,
+        a2);
+      v8 = v14;
+    }
+    if ( v8 )
+    {
+      v6 = (*(__int64 (__fastcall **)(__int64, int *, struct IDispatch *, struct IDispatch *))(*(_QWORD *)v8 + 136LL))(
+             v8,
+             &v15,
+             a3,
+             v3);
+      if ( v6 >= 0 && v15 >= 0 )
+      {
+        if ( v15 <= 3 )
+        {
+          *((_DWORD *)this + 194) = v15;
+        }
+        else if ( v15 == 4 )
+        {
+          CCDBurn::_SetStatus(this, 0x311Bu);
+          if ( *((_DWORD *)this + 194) != 4 )
+          {
+            (*(void (__fastcall **)(__int64, char *))(*(_QWORD *)v14 + 128LL))(v14, (char *)this + 780);
+            (*(void (__fastcall **)(__int64, char *))(*(_QWORD *)v14 + 64LL))(v14, (char *)this + 784);
+            *((_DWORD *)this + 196) -= *((_DWORD *)this + 197);
+            *((_DWORD *)this + 194) = 4;
+          }
+          (*(void (__fastcall **)(__int64, int *))(*(_QWORD *)v14 + 80LL))(v14, &v16);
+          v9 = *((_DWORD *)this + 197);
+          if ( v16 >= v9 )
+          {
+            v10 = 1;
+            v11 = v16 - v9;
+            v12 = *((_DWORD *)this + 196);
+            if ( v12 > 0 && v11 <= v12 )
+            {
+              v5 = MulDiv(v11, 900, v12);
+              v10 = MulDiv(*((_DWORD *)this + 196) - v11, *((_DWORD *)this + 195), *((_DWORD *)this + 196)) + 1;
+            }
+            CCDBurn::_SetProgress(this, v5 + 50);
+            CCDBurn::_SetTimeRemaining(this, v10);
+          }
+        }
+        else if ( v15 == 5 )
+        {
+          if ( *((_DWORD *)this + 194) != 5 )
+          {
+            CCDBurn::_SetStatus(this, 0x311Du);
+            CCDBurn::_SetProgress(this, 0x3B6u);
+            *((_DWORD *)this + 194) = 5;
+          }
+        }
+        else if ( v15 == 6 && *((_DWORD *)this + 194) != 6 )
+        {
+          CCDBurn::_SetStatus(this, 0x311Eu);
+          CCDBurn::_SetProgress(this, 0x3E8u);
+          CCDBurn::_SetTimeRemaining(this, 0);
+          *((_DWORD *)this + 194) = 6;
+        }
+      }
+    }
+  }
+  else
+  {
+    if ( a2 )
+    {
+      ((void (__fastcall *)(struct IDispatch *, GUID *, __int64 *))a2->lpVtbl->QueryInterface)(
+        a2,
+        &GUID_27354153_9f64_5b0f_8f00_5d77afbe261e,
+        &v14);
+      v8 = v14;
+    }
+    if ( v8 )
+    {
+      (*(void (__fastcall **)(__int64, struct IDispatch *, struct IDispatch *, struct IDispatch *))(*(_QWORD *)v8 + 336LL))(
+        v8,
+        a2,
+        a3,
+        v3);
+      CCDBurn::_SetTimeRemaining(this, 0);
+    }
+  }
+  ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>(&v14);
+  return (unsigned int)v6;
+}

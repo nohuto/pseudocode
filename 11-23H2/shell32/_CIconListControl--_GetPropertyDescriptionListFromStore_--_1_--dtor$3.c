@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CIconListControl::_GetPropertyDescriptionListFromStore_::_1_::dtor$3 @ 0x1801B715F
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __fastcall CIconListControl::_GetPropertyDescriptionListFromStore_::_1_::dtor_3(__int64 a1, __int64 a2)
+{
+  return CPropVariant::~CPropVariant((PROPVARIANT *)(a2 + 80));
+}

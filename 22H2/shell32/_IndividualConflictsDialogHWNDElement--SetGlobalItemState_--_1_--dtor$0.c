@@ -1,0 +1,12 @@
+/*
+ * XREFs of _IndividualConflictsDialogHWNDElement::SetGlobalItemState_::_1_::dtor$0 @ 0x18048C597
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall IndividualConflictsDialogHWNDElement::SetGlobalItemState_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  DirectUI::AutoDefer::~AutoDefer((DirectUI::AutoDefer *)(a2 + 48));
+}

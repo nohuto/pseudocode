@@ -1,0 +1,32 @@
+/*
+ * XREFs of InetQueryInterfacePropertyAf @ 0x1C00B078C
+ * Callers:
+ *     OlmRssQueryInterface @ 0x1C00B0750 (OlmRssQueryInterface.c)
+ *     OlmTcpRscGetAllStats @ 0x1C00C2380 (OlmTcpRscGetAllStats.c)
+ *     OlmQuerySetRscCapabilities @ 0x1C00CF6B4 (OlmQuerySetRscCapabilities.c)
+ *     OlmDropRateWorkerRoutine @ 0x1C0145660 (OlmDropRateWorkerRoutine.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1C00E5800 (_guard_dispatch_icall_nop.c)
+ *     memset @ 0x1C00E5B80 (memset.c)
+ */
+
+__int64 __fastcall InetQueryInterfacePropertyAf(__int64 a1, __int64 a2, int a3, int a4, int a5, __int64 a6, _DWORD *a7)
+{
+  __int64 result; // rax
+  _DWORD v12[2]; // [rsp+20h] [rbp-40h] BYREF
+  __int64 v13; // [rsp+28h] [rbp-38h]
+  __int64 v14; // [rsp+30h] [rbp-30h]
+  _QWORD v15[5]; // [rsp+38h] [rbp-28h] BYREF
+
+  v14 = 0LL;
+  memset(v15, 0, sizeof(v15));
+  v12[1] = a5;
+  v13 = a6;
+  v15[3] = a2;
+  HIDWORD(v15[4]) = a3;
+  v12[0] = a4;
+  LODWORD(v14) = *a7;
+  result = (*(__int64 (__fastcall **)(_QWORD *, _DWORD *))(*(_QWORD *)(a1 + 48) + 192LL))(v15, v12);
+  *a7 = v14;
+  return result;
+}

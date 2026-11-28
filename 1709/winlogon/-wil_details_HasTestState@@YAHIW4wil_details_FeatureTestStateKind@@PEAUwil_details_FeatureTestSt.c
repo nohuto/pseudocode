@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?wil_details_HasTestState@@YAHIW4wil_details_FeatureTestStateKind@@PEAUwil_details_FeatureTestState@@@Z @ 0x14004CF10
+ * Callers:
+ *     ?GetCachedFeatureEnabledState@?$Feature@U__WilFeatureTraits_Feature_ContentDeliveryPolicyRestrictions@@@wil@@CA?AW4wil_details_CachedFeatureEnabledState@@_N@Z @ 0x140001270 (-GetCachedFeatureEnabledState@-$Feature@U__WilFeatureTraits_Feature_ContentDeliveryPolicyRestric.c)
+ *     ?wil_QueryFeatureState@@YAHPEAUwil_FeatureState@@IHW4wil_FeatureStore@@PEAH@Z @ 0x140001498 (-wil_QueryFeatureState@@YAHPEAUwil_FeatureState@@IHW4wil_FeatureStore@@PEAH@Z.c)
+ *     ?wil_HasFeatureTestState@@YAHIPEAW4wil_FeatureEnabledState@@@Z @ 0x14004CEE0 (-wil_HasFeatureTestState@@YAHIPEAW4wil_FeatureEnabledState@@@Z.c)
+ *     ?GetCachedFeatureEnabledState@?$Feature@U__WilFeatureTraits_Feature_AutomaticSignOnLockSetting@@@wil@@CA?AW4wil_details_CachedFeatureEnabledState@@_N@Z @ 0x140060E80 (-GetCachedFeatureEnabledState@-$Feature@U__WilFeatureTraits_Feature_AutomaticSignOnLockSetting@@.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall wil_details_HasTestState(int a1, int a2, _OWORD *a3)
+{
+  unsigned int v3; // ebx
+  struct wil_details_FeatureTestState *i; // rax
+  __int128 v8; // xmm1
+
+  v3 = 0;
+  if ( g_wil_details_testStates )
+  {
+    AcquireSRWLockShared(&g_wil_details_testFeatureStateLock);
+    for ( i = g_wil_details_testStates; i; i = (struct wil_details_FeatureTestState *)*((_QWORD *)i + 3) )
+    {
+      if ( *((_DWORD *)i + 1) == a1 && *(_DWORD *)i == a2 )
+      {
+        v3 = 1;
+        v8 = *((_OWORD *)i + 1);
+        *a3 = *(_OWORD *)i;
+        a3[1] = v8;
+        break;
+      }
+    }
+    ReleaseSRWLockShared(&g_wil_details_testFeatureStateLock);
+  }
+  return v3;
+}

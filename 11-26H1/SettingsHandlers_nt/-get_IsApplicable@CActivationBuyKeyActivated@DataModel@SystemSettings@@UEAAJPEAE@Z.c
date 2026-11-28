@@ -1,0 +1,61 @@
+/*
+ * XREFs of ?get_IsApplicable@CActivationBuyKeyActivated@DataModel@SystemSettings@@UEAAJPEAE@Z @ 0x1800A8210
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?CheckToBreakOnFailure@?$CBreakOnFailureT@VCEmptyType@@@@SAXJ@Z @ 0x18009B9D0 (-CheckToBreakOnFailure@-$CBreakOnFailureT@VCEmptyType@@@@SAXJ@Z.c)
+ *     ?GetActivationState@CActivationStateSingleton@DataModel@SystemSettings@@QEAAJPEAW4_SL_GENUINE_STATE@@@Z @ 0x18009E280 (-GetActivationState@CActivationStateSingleton@DataModel@SystemSettings@@QEAAJPEAW4_SL_GENUINE_ST.c)
+ *     ?GetCurrent@CActivationStateSingleton@DataModel@SystemSettings@@SAPEAV123@XZ @ 0x18009FC8C (-GetCurrent@CActivationStateSingleton@DataModel@SystemSettings@@SAPEAV123@XZ.c)
+ *     ?LogHResultEvent@?$CChkMacroETWLoggerT@VCEmptyType@@@@SAXJ@Z @ 0x1800A43B0 (-LogHResultEvent@-$CChkMacroETWLoggerT@VCEmptyType@@@@SAXJ@Z.c)
+ *     ?get_IsApplicable@CActivationBuyKey@DataModel@SystemSettings@@UEAAJPEAE@Z @ 0x1800A8190 (-get_IsApplicable@CActivationBuyKey@DataModel@SystemSettings@@UEAAJPEAE@Z.c)
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CActivationBuyKeyActivated::get_IsApplicable(
+        SystemSettings::DataModel::CActivationBuyKeyActivated *this,
+        unsigned __int8 *a2)
+{
+  unsigned __int8 v2; // di
+  unsigned int v5; // ebx
+  int v6; // ecx
+  enum _SL_GENUINE_STATE *Current; // rax
+  int ActivationState; // eax
+  unsigned __int8 v10; // [rsp+48h] [rbp+10h] BYREF
+  enum _SL_GENUINE_STATE v11; // [rsp+50h] [rbp+18h] BYREF
+
+  v2 = 0;
+  v11 = SL_GEN_STATE_INVALID_LICENSE;
+  v10 = 0;
+  v5 = 0;
+  if ( a2 )
+  {
+    if ( SystemSettings::DataModel::CActivationStateSingleton::GetCurrent() )
+    {
+      Current = (enum _SL_GENUINE_STATE *)SystemSettings::DataModel::CActivationStateSingleton::GetCurrent();
+      ActivationState = SystemSettings::DataModel::CActivationStateSingleton::GetActivationState(Current, &v11);
+      v5 = ActivationState;
+      if ( ActivationState < 0 )
+      {
+LABEL_6:
+        v6 = ActivationState;
+        goto LABEL_3;
+      }
+      if ( v11 == SL_GEN_STATE_IS_GENUINE )
+      {
+        ActivationState = SystemSettings::DataModel::CActivationBuyKey::get_IsApplicable(this, &v10);
+        v5 = ActivationState;
+        if ( ActivationState < 0 )
+          goto LABEL_6;
+        v2 = v10;
+      }
+    }
+    *a2 = v2;
+    goto LABEL_11;
+  }
+  v5 = -2147024809;
+  v6 = -2147024809;
+LABEL_3:
+  CBreakOnFailureT<CEmptyType>::CheckToBreakOnFailure(v6);
+LABEL_11:
+  CChkMacroETWLoggerT<CEmptyType>::LogHResultEvent(v5);
+  return v5;
+}

@@ -1,0 +1,57 @@
+/*
+ * XREFs of ??1CProjectionManager@@UEAA@XZ @ 0x180338D30
+ * Callers:
+ *     ??_GCProjectionManager@@UEAAPEAXI@Z @ 0x1803390D4 (--_GCProjectionManager@@UEAAPEAXI@Z.c)
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIPackagePolicyStatics@StateRepository@Internal@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180008AC0 (-InternalRelease@-$ComPtr@UIPackagePolicyStatics@StateRepository@Internal@Windows@@@WRL@Microsof.c)
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180008AE8 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     _guard_dispatch_icall_nop @ 0x1800B1CC0 (_guard_dispatch_icall_nop.c)
+ *     ??1CImmersiveShellComponentWithGITSite@@UEAA@XZ @ 0x1800F0E00 (--1CImmersiveShellComponentWithGITSite@@UEAA@XZ.c)
+ *     ?DestroyMem@CTContainer_PolicyLocalMem@@SAHPEAX@Z @ 0x18013A108 (-DestroyMem@CTContainer_PolicyLocalMem@@SAHPEAX@Z.c)
+ *     ??_G?$ComPtr@UIProjectionContext@@@WRL@Microsoft@@QEAAPEAXI@Z @ 0x1801DBD88 (--_G-$ComPtr@UIProjectionContext@@@WRL@Microsoft@@QEAAPEAXI@Z.c)
+ */
+
+void __fastcall CProjectionManager::~CProjectionManager(CProjectionManager *this)
+{
+  __int64 v2; // rcx
+  void *v3; // rcx
+  unsigned __int64 v4; // rdi
+
+  *(_QWORD *)this = &CProjectionManager::`vftable'{for `Microsoft::WRL::Details::Selector<Microsoft::WRL::FtmBase,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>,CImmersiveShellComponentWithGITSite,IProjectionManager,IImmersiveMonitorNotification,IAppSwitcherNotification,IImmersiveApplicationNotification>>'};
+  *((_QWORD *)this + 4) = &CProjectionManager::`vftable'{for `Microsoft::WRL::Details::Selector<Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<CImmersiveShellComponentWithGITSite>,IProjectionManager,IImmersiveMonitorNotification,IAppSwitcherNotification,IImmersiveApplicationNotification>,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>,CImmersiveShellComponentWithGITSite,IProjectionManager,IImmersiveMonitorNotification,IAppSwitcherNotification,IImmersiveApplicationNotification>>'};
+  *((_QWORD *)this + 9) = &CProjectionManager::`vftable'{for `IImmersiveShellComponent'};
+  *((_QWORD *)this + 10) = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Microsoft::WRL::FtmBase,CImmersiveShellComponentWithGITSite,IProjectionManager,IImmersiveMonitorNotification,IAppSwitcherNotification,IImmersiveApplicationNotification>::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IServiceProvider>'};
+  *((_QWORD *)this + 17) = &CProjectionManager::`vftable'{for `IProjectionManager'};
+  *((_QWORD *)this + 18) = &CProjectionManager::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IImmersiveMonitorNotification,IAppSwitcherNotification,IImmersiveApplicationNotification>'};
+  *((_QWORD *)this + 19) = &CProjectionManager::`vftable'{for `IAppSwitcherNotification'};
+  *((_QWORD *)this + 20) = &CProjectionManager::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IImmersiveApplicationNotification>'};
+  Microsoft::WRL::ComPtr<Windows::Internal::StateRepository::IPackagePolicyStatics>::InternalRelease((__int64 *)this + 36);
+  v2 = *((_QWORD *)this + 35);
+  if ( v2 )
+  {
+    *((_QWORD *)this + 35) = 0LL;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
+  }
+  Microsoft::WRL::ComPtr<Windows::Internal::StateRepository::IPackagePolicyStatics>::InternalRelease((__int64 *)this + 34);
+  v3 = (void *)*((_QWORD *)this + 25);
+  if ( v3 )
+  {
+    v4 = 0LL;
+    if ( *((_QWORD *)this + 26) )
+    {
+      do
+        Microsoft::WRL::ComPtr<IProjectionContext>::`scalar deleting destructor'((__int64 *)(*((_QWORD *)this + 25)
+                                                                                           + 8 * v4++));
+      while ( v4 < *((_QWORD *)this + 26) );
+      v3 = (void *)*((_QWORD *)this + 25);
+    }
+    CTContainer_PolicyLocalMem::DestroyMem(v3);
+    *((_QWORD *)this + 25) = 0LL;
+  }
+  *((_QWORD *)this + 26) = 0LL;
+  *((_QWORD *)this + 28) = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 23);
+  *((_DWORD *)this + 43) = -1073741823;
+  CImmersiveShellComponentWithGITSite::~CImmersiveShellComponentWithGITSite((CProjectionManager *)((char *)this + 32));
+  Microsoft::WRL::FtmBase::~FtmBase(this);
+}

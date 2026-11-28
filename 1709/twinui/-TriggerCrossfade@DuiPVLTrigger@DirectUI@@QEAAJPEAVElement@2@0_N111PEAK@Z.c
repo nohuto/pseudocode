@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?TriggerCrossfade@DuiPVLTrigger@DirectUI@@QEAAJPEAVElement@2@0_N111PEAK@Z @ 0x1803D3ACC
+ * Callers:
+ *     ?_OnEntryCountChanged@FlowUIBase@@IEAAJXZ @ 0x1803D4030 (-_OnEntryCountChanged@FlowUIBase@@IEAAJXZ.c)
+ *     ?_TransitionContentTo@SharingUI@@AEAAJPEAVElement@DirectUI@@@Z @ 0x1803DCE60 (-_TransitionContentTo@SharingUI@@AEAAJPEAVElement@DirectUI@@@Z.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1800FCA90 (_guard_dispatch_icall_nop.c)
+ *     ?EnsureObject@DuiPVLTrigger@DirectUI@@IEAAJXZ @ 0x180183F3C (-EnsureObject@DuiPVLTrigger@DirectUI@@IEAAJXZ.c)
+ */
+
+HRESULT __fastcall DirectUI::DuiPVLTrigger::TriggerCrossfade(
+        DirectUI::DuiPVLTrigger *this,
+        DirectUI::Element *peToFadeOut,
+        DirectUI::Element *peToFadeIn,
+        bool fLayoutAlreadySet,
+        bool fDestroy,
+        bool pdwCookie,
+        bool peToFadeOut_0,
+        unsigned int *a8)
+{
+  HRESULT result; // eax
+  bool v14; // [rsp+30h] [rbp-28h]
+
+  result = DirectUI::DuiPVLTrigger::EnsureObject(this);
+  if ( result >= 0 )
+  {
+    v14 = 0;
+    return this->m_pde->TriggerCrossfade(this->m_pde, peToFadeOut, peToFadeIn, 0, fDestroy, pdwCookie, v14, a8);
+  }
+  return result;
+}

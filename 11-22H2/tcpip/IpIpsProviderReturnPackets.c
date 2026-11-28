@@ -1,0 +1,32 @@
+/*
+ * XREFs of IpIpsProviderReturnPackets @ 0x1C00E0140
+ * Callers:
+ *     <none>
+ * Callees:
+ *     WPP_SF_S @ 0x1C0169CC4 (WPP_SF_S.c)
+ *     IppInjectIpsPackets @ 0x1C019585C (IppInjectIpsPackets.c)
+ */
+
+PDEVICE_OBJECT *__fastcall IpIpsProviderReturnPackets(__int64 a1, __int64 a2, __int64 a3)
+{
+  PDEVICE_OBJECT *result; // rax
+  __int64 v4; // rdx
+
+  if ( *(_DWORD *)a2 == 1767067721 )
+    return (PDEVICE_OBJECT *)IppInjectIpsPackets(a1, a2, a3, 0LL, 0, 0LL);
+  v4 = *(_QWORD *)(a2 + 24) + 56LL * *(unsigned __int16 *)(a2 + 32);
+  **(_QWORD **)(v4 + 16) = *(_QWORD *)(a3 + 8);
+  *(_QWORD *)(v4 + 16) = *(_QWORD *)(a3 + 16);
+  result = &WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (PDEVICE_OBJECT)&WPP_GLOBAL_Control
+    && *((_BYTE *)WPP_GLOBAL_Control + 41) >= 5u
+    && (*((_DWORD *)WPP_GLOBAL_Control + 11) & 0x800000) != 0 )
+  {
+    return (PDEVICE_OBJECT *)WPP_SF_S(
+                               *((_QWORD *)WPP_GLOBAL_Control + 3),
+                               48LL,
+                               &WPP_464668ba7d653b9ed0123a206489d07d_Traceguids,
+                               a1 + 28);
+  }
+  return result;
+}

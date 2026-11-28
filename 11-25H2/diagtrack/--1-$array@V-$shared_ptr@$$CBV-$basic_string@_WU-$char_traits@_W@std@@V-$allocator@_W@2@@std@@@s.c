@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??1?$array@V?$shared_ptr@$$CBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@std@@$04@std@@QEAA@XZ @ 0x180118D58
+ * Callers:
+ *     _Microsoft::Diagnostics::IAsimovEvent::IAsimovEvent_::_1_::dtor$6 @ 0x18035A7D8 (_Microsoft--Diagnostics--IAsimovEvent--IAsimovEvent_--_1_--dtor$6.c)
+ * Callees:
+ *     ??_M@YAXPEAX_K1P6AX0@Z@Z @ 0x18019A0C8 (--_M@YAXPEAX_K1P6AX0@Z@Z.c)
+ */
+
+void __fastcall std::array<std::shared_ptr<std::wstring const>,5>::~array<std::shared_ptr<std::wstring const>,5>(
+        void *a1)
+{
+  `eh vector destructor iterator'(
+    a1,
+    0x10uLL,
+    5uLL,
+    (void (*)(void *))std::shared_ptr<Microsoft::Diagnostics::MarkupMetricFieldInfo>::~shared_ptr<Microsoft::Diagnostics::MarkupMetricFieldInfo>);
+}

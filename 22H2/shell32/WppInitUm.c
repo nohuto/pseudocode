@@ -1,0 +1,36 @@
+/*
+ * XREFs of WppInitUm @ 0x1800B1070
+ * Callers:
+ *     DllMain @ 0x18012435C (DllMain.c)
+ * Callees:
+ *     __security_check_cookie @ 0x180113DD0 (__security_check_cookie.c)
+ */
+
+__int64 WppInitUm()
+{
+  CPublishedItemsService *v0; // rbx
+  __int64 *i; // rdi
+  __int64 v2; // r8
+  __int64 result; // rax
+  _QWORD v4[2]; // [rsp+40h] [rbp-28h] BYREF
+
+  v0 = WPP_GLOBAL_Control;
+  for ( i = &WPP_REGISTRATION_GUIDS; v0; v0 = *(CPublishedItemsService **)v0 )
+  {
+    v2 = *i;
+    v4[0] = v2;
+    ++i;
+    v4[1] = 0LL;
+    *((_QWORD *)v0 + 4) = v2;
+    result = ((__int64 (__fastcall *)(__int64 (__fastcall *)(), CPublishedItemsService *, __int64, __int64, _QWORD *, _QWORD, _QWORD, char *))EtwRegisterTraceGuidsW)(
+               WppControlCallback,
+               v0,
+               v2,
+               1LL,
+               v4,
+               0LL,
+               0LL,
+               (char *)v0 + 8);
+  }
+  return result;
+}

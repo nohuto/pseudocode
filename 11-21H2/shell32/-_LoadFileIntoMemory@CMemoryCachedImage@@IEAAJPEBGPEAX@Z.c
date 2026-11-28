@@ -1,0 +1,95 @@
+/*
+ * XREFs of ?_LoadFileIntoMemory@CMemoryCachedImage@@IEAAJPEBGPEAX@Z @ 0x18006E774
+ * Callers:
+ *     ?_CreateImageResources@CMemoryCachedImage@@IEAAJPEAX@Z @ 0x18006E6F8 (-_CreateImageResources@CMemoryCachedImage@@IEAAJPEAX@Z.c)
+ * Callees:
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180054F40 (-_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     PrefetchFile @ 0x18006FE08 (PrefetchFile.c)
+ *     __security_check_cookie @ 0x180109700 (__security_check_cookie.c)
+ *     _guard_xfg_dispatch_icall_nop @ 0x180134750 (_guard_xfg_dispatch_icall_nop.c)
+ *     ?_Log_GetLastError@in1diag3@details@wil@@YAXPEAXIPEBD@Z @ 0x18023F4E0 (-_Log_GetLastError@in1diag3@details@wil@@YAXPEAXIPEBD@Z.c)
+ */
+
+__int64 __fastcall CMemoryCachedImage::_LoadFileIntoMemory(
+        CMemoryCachedImage *this,
+        const unsigned __int16 *a2,
+        void *a3)
+{
+  HRESULT v5; // eax
+  unsigned int v6; // ebx
+  HGLOBAL v7; // rax
+  const char *v8; // r9
+  HGLOBAL v9; // rdx
+  HRESULT StreamOnHGlobal; // eax
+  __int64 v12; // rdx
+  IStream *ppstm; // [rsp+30h] [rbp-28h] BYREF
+  int v14; // [rsp+38h] [rbp-20h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
+
+  PrefetchFile(a2, *((unsigned int *)this + 142), a3);
+  v5 = SHCreateStreamOnFileEx(a2, 0, 0x80u, 0, 0LL, &ppstm);
+  v6 = v5;
+  if ( v5 < 0 )
+  {
+    wil::details::in1diag3::_Log_Hr(
+      retaddr,
+      (void *)0x1CF,
+      (int)"shell\\shell32\\unicpp\\wallpaperrenderer.cpp",
+      (const char *)(unsigned int)v5);
+    return v6;
+  }
+  v7 = GlobalAlloc(0, *((unsigned int *)this + 142));
+  *((_QWORD *)this + 74) = v7;
+  v9 = v7;
+  if ( v7 )
+  {
+    v6 = -2147024882;
+  }
+  else
+  {
+    wil::details::in1diag3::_Log_GetLastError(
+      retaddr,
+      (void *)0x1D2,
+      (unsigned int)"shell\\shell32\\unicpp\\wallpaperrenderer.cpp",
+      v8);
+    v9 = (HGLOBAL)*((_QWORD *)this + 74);
+    v6 = -2147024882;
+    if ( !v9 )
+      goto LABEL_7;
+  }
+  StreamOnHGlobal = ((__int64 (__fastcall *)(IStream *, HGLOBAL, _QWORD, int *))ppstm->lpVtbl->Read)(
+                      ppstm,
+                      v9,
+                      *((unsigned int *)this + 142),
+                      &v14);
+  if ( StreamOnHGlobal < 0 )
+  {
+    v12 = 471LL;
+LABEL_16:
+    wil::details::in1diag3::_Log_Hr(
+      retaddr,
+      (void *)v12,
+      (int)"shell\\shell32\\unicpp\\wallpaperrenderer.cpp",
+      (const char *)(unsigned int)StreamOnHGlobal);
+    goto LABEL_17;
+  }
+  if ( v14 != *((_DWORD *)this + 142) )
+  {
+LABEL_17:
+    GlobalFree(*((HGLOBAL *)this + 74));
+    *((_QWORD *)this + 74) = 0LL;
+    goto LABEL_7;
+  }
+  StreamOnHGlobal = CreateStreamOnHGlobal(*((HGLOBAL *)this + 74), 1, (LPSTREAM *)this + 1);
+  v6 = StreamOnHGlobal;
+  if ( StreamOnHGlobal < 0 )
+  {
+    v12 = 473LL;
+    goto LABEL_16;
+  }
+LABEL_7:
+  if ( !*((_QWORD *)this + 1) )
+    v6 = -2147467259;
+  ((void (*)(void))ppstm->lpVtbl->Release)();
+  return v6;
+}

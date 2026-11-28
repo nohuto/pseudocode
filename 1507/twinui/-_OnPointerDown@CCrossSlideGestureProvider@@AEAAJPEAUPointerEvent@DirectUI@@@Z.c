@@ -1,0 +1,72 @@
+/*
+ * XREFs of ?_OnPointerDown@CCrossSlideGestureProvider@@AEAAJPEAUPointerEvent@DirectUI@@@Z @ 0x180581880
+ * Callers:
+ *     ?_HandlePointerInput@CCrossSlideGestureProvider@@AEAAJPEAUPointerEvent@DirectUI@@@Z @ 0x1805813FC (-_HandlePointerInput@CCrossSlideGestureProvider@@AEAAJPEAUPointerEvent@DirectUI@@@Z.c)
+ * Callees:
+ *     ?DUI_GetMouseEventAbsolutePos@@YAJPEAVElement@DirectUI@@PEBUtagPOINT@@PEAU3@@Z @ 0x180513F24 (-DUI_GetMouseEventAbsolutePos@@YAJPEAVElement@DirectUI@@PEBUtagPOINT@@PEAU3@@Z.c)
+ *     ?_InitializeInteractionContext@CCrossSlideGestureProvider@@AEAAJXZ @ 0x18058156C (-_InitializeInteractionContext@CCrossSlideGestureProvider@@AEAAJXZ.c)
+ *     ?_ProcessRegionInteraction@CCrossSlideGestureProvider@@AEAA_NI@Z @ 0x180581C88 (-_ProcessRegionInteraction@CCrossSlideGestureProvider@@AEAA_NI@Z.c)
+ *     ?_ResetGestureDetection@CCrossSlideGestureProvider@@AEAAXXZ @ 0x1805820C4 (-_ResetGestureDetection@CCrossSlideGestureProvider@@AEAAXXZ.c)
+ *     ?_StopTrackingPointers@CCrossSlideGestureProvider@@AEAAXXZ @ 0x1805823A0 (-_StopTrackingPointers@CCrossSlideGestureProvider@@AEAAXXZ.c)
+ *     ?_TrackPointer@CCrossSlideGestureProvider@@AEAAXI_N@Z @ 0x180582424 (-_TrackPointer@CCrossSlideGestureProvider@@AEAAXI_N@Z.c)
+ *     ?ContainsKey@?$CSimpleHashTable@I_KV?$CDefaultHashPolicy@I@@V?$CDefaultKeyCompare@I@@VCDefaultResizePolicy@@VCDefaultRehashPolicy@@@@QEBAJAEBI@Z @ 0x180586A88 (-ContainsKey@-$CSimpleHashTable@I_KV-$CDefaultHashPolicy@I@@V-$CDefaultKeyCompare@I@@VCDefaultRe.c)
+ */
+
+__int64 __fastcall CCrossSlideGestureProvider::_OnPointerDown(
+        CCrossSlideGestureProvider *this,
+        struct DirectUI::PointerEvent *a2)
+{
+  _DWORD *v2; // rbp
+  unsigned int *v5; // rdi
+  __int64 v6; // rcx
+  __int64 v7; // rcx
+  unsigned int v8; // eax
+  DirectUI::Element *v10; // [rsp+20h] [rbp-38h] BYREF
+  __int64 v11; // [rsp+28h] [rbp-30h]
+  unsigned int v12; // [rsp+40h] [rbp-18h]
+  char v13; // [rsp+44h] [rbp-14h]
+  char v14; // [rsp+60h] [rbp+8h] BYREF
+
+  v2 = (_DWORD *)((char *)this + 200);
+  if ( !*((_DWORD *)this + 50) || *((_DWORD *)this + 12) == 4 )
+  {
+    v5 = (unsigned int *)((char *)a2 + 40);
+    if ( (int)CSimpleHashTable<unsigned int,unsigned __int64,CDefaultHashPolicy<unsigned int>,CDefaultKeyCompare<unsigned int>,CDefaultResizePolicy,CDefaultRehashPolicy>::ContainsKey(
+                (char *)this + 200,
+                (char *)a2 + 40) < 0 )
+    {
+      if ( !*v2
+        && (int)CCrossSlideGestureProvider::_InitializeInteractionContext(this) >= 0
+        && (int)AddPointerInteractionContext(*((_QWORD *)this + 5), *v5) >= 0 )
+      {
+        v6 = *((_QWORD *)this + 13);
+        if ( v6 )
+          AddPointerInteractionContext(v6, *v5);
+        CCrossSlideGestureProvider::_ProcessRegionInteraction(this, *v5);
+      }
+      v11 = 0LL;
+      *((_BYTE *)this + 240) = 1;
+      v7 = *(_QWORD *)DirectUI::TouchScrollViewer::SetContactNeeded(&v14);
+      v8 = *v5;
+      v11 = v7;
+      v10 = (DirectUI::Element *)*((_QWORD *)this + 35);
+      v12 = v8;
+      v13 = 0;
+      DirectUI::Element::FireEvent(v10, (struct DirectUI::Event *)&v10, 1, 0);
+      if ( !*v2 )
+      {
+        DUI_GetMouseEventAbsolutePos(
+          *(struct DirectUI::Element **)a2,
+          (const struct tagPOINT *)a2 + 4,
+          (struct tagPOINT *)this + 29);
+        CCrossSlideGestureProvider::_TrackPointer(this, *v5, 0);
+      }
+    }
+  }
+  else
+  {
+    CCrossSlideGestureProvider::_StopTrackingPointers(this);
+    CCrossSlideGestureProvider::_ResetGestureDetection(this);
+  }
+  return 0LL;
+}

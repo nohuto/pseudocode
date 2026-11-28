@@ -1,0 +1,12 @@
+/*
+ * XREFs of _std::_Uninitialized_default_fill_n1_std::pair__GUID_unsigned_long______ptr64_unsigned___int64_std::allocator_std::pair__GUID_unsigned_long______::_1_::catch$0 @ 0x180094C54
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _CxxThrowException_0 @ 0x180079AF0 (_CxxThrowException_0.c)
+ */
+
+void __noreturn std::_Uninitialized_default_fill_n1_std::pair__GUID_unsigned_long______ptr64_unsigned___int64_std::allocator_std::pair__GUID_unsigned_long______::_1_::catch_0()
+{
+  throw;
+}

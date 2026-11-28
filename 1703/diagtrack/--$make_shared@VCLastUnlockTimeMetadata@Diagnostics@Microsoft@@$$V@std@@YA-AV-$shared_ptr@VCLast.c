@@ -1,0 +1,24 @@
+/*
+ * XREFs of ??$make_shared@VCLastUnlockTimeMetadata@Diagnostics@Microsoft@@$$V@std@@YA?AV?$shared_ptr@VCLastUnlockTimeMetadata@Diagnostics@Microsoft@@@0@XZ @ 0x180055BA4
+ * Callers:
+ *     ?Create@CMetadata@Diagnostics@Microsoft@@SA?AV?$shared_ptr@VCMetadata@Diagnostics@Microsoft@@@std@@PEBG@Z @ 0x180058AE8 (-Create@CMetadata@Diagnostics@Microsoft@@SA-AV-$shared_ptr@VCMetadata@Diagnostics@Microsoft@@@st.c)
+ * Callees:
+ *     ??0CLastUnlockTimeMetadata@Diagnostics@Microsoft@@QEAA@XZ @ 0x180055E8C (--0CLastUnlockTimeMetadata@Diagnostics@Microsoft@@QEAA@XZ.c)
+ *     ??2@YAPEAX_K@Z @ 0x180078858 (--2@YAPEAX_K@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=3
+_QWORD *__fastcall std::make_shared<Microsoft::Diagnostics::CLastUnlockTimeMetadata,>(_QWORD *a1)
+{
+  _DWORD *v2; // rdi
+
+  v2 = operator new(0x58uLL);
+  v2[2] = 1;
+  v2[3] = 1;
+  *(_QWORD *)v2 = &std::_Ref_count_obj<Microsoft::Diagnostics::CLastDeviceArrivalTimeMetadata>::`vftable';
+  if ( v2 != (_DWORD *)-16LL )
+    Microsoft::Diagnostics::CLastUnlockTimeMetadata::CLastUnlockTimeMetadata((Microsoft::Diagnostics::CLastUnlockTimeMetadata *)(v2 + 4));
+  a1[1] = v2;
+  *a1 = v2 + 4;
+  return a1;
+}

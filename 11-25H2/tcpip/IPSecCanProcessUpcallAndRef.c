@@ -1,0 +1,43 @@
+/*
+ * XREFs of IPSecCanProcessUpcallAndRef @ 0x14027D95C
+ * Callers:
+ *     IPSecUpcallNotifySaExpiration @ 0x14026F090 (IPSecUpcallNotifySaExpiration.c)
+ *     IPSecUpcallNotifySaNegotiation @ 0x14026F114 (IPSecUpcallNotifySaNegotiation.c)
+ *     IPSecUpcallNotifySaOffloaded @ 0x14026F270 (IPSecUpcallNotifySaOffloaded.c)
+ *     IPSecUpcallNotifyClearTextResponse @ 0x14027D888 (IPSecUpcallNotifyClearTextResponse.c)
+ * Callees:
+ *     <none>
+ */
+
+char IPSecCanProcessUpcallAndRef()
+{
+  char v0; // di
+  KIRQL CurrentIrql; // bl
+  __int64 v2; // rcx
+  _DWORD *v3; // rax
+  struct _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
+
+  memset(&LockHandle, 0, sizeof(LockHandle));
+  v0 = 0;
+  CurrentIrql = KeGetCurrentIrql();
+  KeAcquireInStackQueuedSpinLock(&qword_14022DC88, &LockHandle);
+  if ( CurrentIrql != 2 && gWfpPerProContext )
+  {
+    v2 = *(_QWORD *)(72 * KeGetCurrentProcessorNumberEx(0LL) + gWfpPerProContext);
+    *(_QWORD *)(v2 + 8) = MEMORY[0xFFFFF78000000008];
+    *(_DWORD *)v2 = 4;
+  }
+  if ( byte_14022DC91 )
+  {
+    v0 = 1;
+    ++dword_14022DC80;
+  }
+  if ( gWfpPerProContext )
+  {
+    v3 = *(_DWORD **)(72 * KeGetCurrentProcessorNumberEx(0LL) + gWfpPerProContext);
+    if ( *v3 == 4 )
+      *v3 = 0;
+  }
+  KeReleaseInStackQueuedSpinLock(&LockHandle);
+  return v0;
+}

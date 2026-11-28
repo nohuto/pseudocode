@@ -1,0 +1,76 @@
+/*
+ * XREFs of sub_1C000BDDC @ 0x1C000BDDC
+ * Callers:
+ *     sub_1C0048BEC @ 0x1C0048BEC (sub_1C0048BEC.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall sub_1C000BDDC(__int64 a1, unsigned int a2, unsigned int *a3)
+{
+  unsigned int v3; // r9d
+
+  v3 = 0;
+  if ( a2 > 7 )
+  {
+    switch ( a2 )
+    {
+      case 8u:
+        a2 = 9;
+        break;
+      case 9u:
+        a2 = 10;
+        goto LABEL_5;
+      case 0xAu:
+        a2 = 11;
+        goto LABEL_5;
+      case 0xBu:
+        a2 = 13;
+        goto LABEL_5;
+      case 0xCu:
+        a2 = 14;
+        goto LABEL_5;
+      case 0xDu:
+        a2 = 15;
+        goto LABEL_5;
+    }
+  }
+  else
+  {
+    if ( a2 == 7 )
+      goto LABEL_7;
+    if ( !a2 )
+    {
+      a2 = 0;
+      goto LABEL_5;
+    }
+    if ( a2 != 1 )
+    {
+      if ( a2 == 2 )
+        goto LABEL_14;
+      if ( a2 == 3 )
+      {
+LABEL_13:
+        a2 = 2;
+        goto LABEL_5;
+      }
+      if ( a2 != 4 )
+      {
+        if ( a2 != 5 )
+          goto LABEL_13;
+LABEL_14:
+        a2 = 1;
+        goto LABEL_5;
+      }
+LABEL_7:
+      a2 = 3;
+      goto LABEL_5;
+    }
+    a2 = *(_BYTE *)(a1 + 54) == 0;
+  }
+  if ( a2 > 0xF )
+    return (unsigned int)-1073741823;
+LABEL_5:
+  *a3 = a2;
+  return v3;
+}

@@ -1,0 +1,33 @@
+/*
+ * XREFs of sub_1800999F8 @ 0x1800999F8
+ * Callers:
+ *     sub_180021974 @ 0x180021974 (sub_180021974.c)
+ *     sub_180022938 @ 0x180022938 (sub_180022938.c)
+ *     sub_180023B54 @ 0x180023B54 (sub_180023B54.c)
+ *     sub_180023C68 @ 0x180023C68 (sub_180023C68.c)
+ *     sub_180023D80 @ 0x180023D80 (sub_180023D80.c)
+ *     sub_1800241BC @ 0x1800241BC (sub_1800241BC.c)
+ *     sub_180027BD8 @ 0x180027BD8 (sub_180027BD8.c)
+ *     sub_18009965C @ 0x18009965C (sub_18009965C.c)
+ *     sub_1800C34C8 @ 0x1800C34C8 (sub_1800C34C8.c)
+ *     sub_1800D9A9C @ 0x1800D9A9C (sub_1800D9A9C.c)
+ *     sub_1800D9BB0 @ 0x1800D9BB0 (sub_1800D9BB0.c)
+ *     sub_1801098F8 @ 0x1801098F8 (sub_1801098F8.c)
+ *     sub_18010AB60 @ 0x18010AB60 (sub_18010AB60.c)
+ *     sub_18010AE08 @ 0x18010AE08 (sub_18010AE08.c)
+ *     sub_18010AF58 @ 0x18010AF58 (sub_18010AF58.c)
+ *     sub_1801C2E9C @ 0x1801C2E9C (sub_1801C2E9C.c)
+ *     sub_180415E6C @ 0x180415E6C (sub_180415E6C.c)
+ * Callees:
+ *     sub_180099A4C @ 0x180099A4C (sub_180099A4C.c)
+ */
+
+_QWORD *__fastcall sub_1800999F8(_QWORD *a1)
+{
+  sub_180099A4C();
+  *a1 = &off_1805931A8;
+  a1[25] = off_180592B88;
+  a1[26] = off_180592B60;
+  a1[28] = off_180593178;
+  return a1;
+}

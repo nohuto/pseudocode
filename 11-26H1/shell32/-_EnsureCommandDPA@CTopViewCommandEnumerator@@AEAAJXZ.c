@@ -1,0 +1,117 @@
+/*
+ * XREFs of ?_EnsureCommandDPA@CTopViewCommandEnumerator@@AEAAJXZ @ 0x1803681D4
+ * Callers:
+ *     ?Next@CTopViewCommandEnumerator@@UEAAJKPEAPEAUIExplorerCommand@@PEAK@Z @ 0x180366F80 (-Next@CTopViewCommandEnumerator@@UEAAJKPEAPEAUIExplorerCommand@@PEAK@Z.c)
+ * Callees:
+ *     ??2@YAPEAX_K@Z @ 0x18007BB10 (--2@YAPEAX_K@Z.c)
+ *     ??0CObjectWithSite@@QEAA@XZ @ 0x18007C24C (--0CObjectWithSite@@QEAA@XZ.c)
+ *     __ @ 0x1800B8840 (__.c)
+ *     ?AppendPtr@?$CDPA_Base@U_ITEMIDLIST_ABSOLUTE@@V?$CTContainer_PolicyUnOwned@U_ITEMIDLIST_ABSOLUTE@@@@@@QEAAJPEAU_ITEMIDLIST_ABSOLUTE@@PEAH@Z @ 0x180178364 (-AppendPtr@-$CDPA_Base@U_ITEMIDLIST_ABSOLUTE@@V-$CTContainer_PolicyUnOwned@U_ITEMIDLIST_ABSOLUTE.c)
+ *     __security_check_cookie @ 0x1802AA930 (__security_check_cookie.c)
+ *     ?IsEnabledTopView@@YAHAEBU_GUID@@H@Z @ 0x180324F14 (-IsEnabledTopView@@YAHAEBU_GUID@@H@Z.c)
+ *     ?Create@?$CDPA_Base@UIUnknown@@V?$CTContainer_PolicyRelease@UIUnknown@@@@@@QEAAHH@Z @ 0x180366410 (-Create@-$CDPA_Base@UIUnknown@@V-$CTContainer_PolicyRelease@UIUnknown@@@@@@QEAAHH@Z.c)
+ *     ?Release@CTopViewSubCommand@@UEAAKXZ @ 0x1803670B0 (-Release@CTopViewSubCommand@@UEAAKXZ.c)
+ *     ?_AddCanonicalCommand@CTopViewCommandEnumerator@@AEAAJPEBG@Z @ 0x180368138 (-_AddCanonicalCommand@CTopViewCommandEnumerator@@AEAAJPEBG@Z.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x1805DB010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+__int64 __fastcall CTopViewCommandEnumerator::_EnsureCommandDPA(CTopViewCommandEnumerator *this)
+{
+  int appended; // ebx
+  HDPA *v2; // r15
+  __int64 v4; // rcx
+  unsigned int v5; // r14d
+  __int64 v6; // rcx
+  __int128 v7; // xmm6
+  struct _GUID v8; // xmm7
+  int v9; // ebx
+  int v10; // r8d
+  CObjectWithSite *v11; // rax
+  CObjectWithSite *v12; // rdi
+  int v13; // edx
+  __int64 v15; // [rsp+38h] [rbp-48h] BYREF
+  unsigned int v16; // [rsp+40h] [rbp-40h] BYREF
+  struct _GUID v17; // [rsp+48h] [rbp-38h] BYREF
+
+  appended = 0;
+  v2 = (HDPA *)((char *)this + 72);
+  if ( !*((_QWORD *)this + 9) )
+  {
+    if ( CDPA_Base<IUnknown,CTContainer_PolicyRelease<IUnknown>>::Create((HDPA *)this + 9) )
+    {
+      v4 = *((_QWORD *)this + 7);
+      v16 = 0;
+      appended = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v4 + 128LL))(v4, &v16);
+      if ( appended >= 0 )
+      {
+        v5 = 0;
+        do
+        {
+          if ( v5 >= v16 )
+            break;
+          v6 = *((_QWORD *)this + 7);
+          v15 = 0LL;
+          appended = (*(__int64 (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v6 + 136LL))(
+                       v6,
+                       v5,
+                       &GUID_fe812157_522c_46cb_8d53_6efe3dce2c46,
+                       &v15);
+          if ( appended >= 0 )
+          {
+            v17 = 0LL;
+            appended = (*(__int64 (__fastcall **)(__int64, struct _GUID *))(*(_QWORD *)v15 + 88LL))(v15, &v17);
+            if ( appended >= 0 )
+            {
+              v7 = *((_OWORD *)this + 1);
+              v8 = v17;
+              v9 = !IsEnabledTopView(&v17, *((_DWORD *)this + 12));
+              if ( _(&v17, (_QWORD *)this + 4) )
+                v9 = 17 - (v10 != 0);
+              v11 = (CObjectWithSite *)operator new(0x48uLL);
+              v12 = v11;
+              if ( v11 )
+              {
+                CObjectWithSite::CObjectWithSite(v11);
+                *((_DWORD *)v12 + 6) = 1;
+                *((_QWORD *)v12 + 2) = &CTopViewSubCommand::`vftable'{for `IExplorerCommand'};
+                *(_QWORD *)v12 = &CTopViewSubCommand::`vftable'{for `CObjectWithSite'};
+                *((_DWORD *)v12 + 15) = v9;
+                *((_DWORD *)v12 + 16) = v13;
+                *(_OWORD *)((char *)v12 + 28) = v7;
+                *(struct _GUID *)((char *)v12 + 44) = v8;
+                appended = CDPA_Base<_ITEMIDLIST_ABSOLUTE,CTContainer_PolicyUnOwned<_ITEMIDLIST_ABSOLUTE>>::AppendPtr(
+                             v2,
+                             (void *)(((unsigned __int64)v12 + 16) & ((unsigned __int128)-(__int128)(unsigned __int64)v12 >> 64)));
+                if ( appended >= 0 )
+                  _InterlockedIncrement((volatile signed __int32 *)v12 + 6);
+                CTopViewSubCommand::Release(v12);
+                if ( appended >= 0 && _(&v17, &TOPVIEWID_ByFolder) )
+                  appended = CTopViewCommandEnumerator::_AddCanonicalCommand((HDPA *)this, L"Windows.separator");
+              }
+              else
+              {
+                appended = -2147024882;
+              }
+            }
+            (*(void (__fastcall **)(__int64))(*(_QWORD *)v15 + 16LL))(v15);
+          }
+          ++v5;
+        }
+        while ( appended >= 0 );
+        if ( (*((_BYTE *)this + 64) & 1) != 0 )
+        {
+          appended = CTopViewCommandEnumerator::_AddCanonicalCommand((HDPA *)this, L"Windows.separator");
+          if ( appended >= 0 )
+            return (unsigned int)CTopViewCommandEnumerator::_AddCanonicalCommand(
+                                   (HDPA *)this,
+                                   L"Windows.topviewrestoredefault");
+        }
+      }
+    }
+    else
+    {
+      return (unsigned int)-2147024882;
+    }
+  }
+  return (unsigned int)appended;
+}

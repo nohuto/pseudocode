@@ -1,0 +1,72 @@
+/*
+ * XREFs of ?_EnsureChunkBufferCapacity@CGrep@@AEAAJXZ @ 0x180230B3C
+ * Callers:
+ *     ?_GetNextTextBlock@CGrep@@AEAAJXZ @ 0x1802319B8 (-_GetNextTextBlock@CGrep@@AEAAJXZ.c)
+ * Callees:
+ *     ?ULongLongMult@@YAJ_K0PEA_K@Z @ 0x18006CAF4 (-ULongLongMult@@YAJ_K0PEA_K@Z.c)
+ *     ?Alloc@CTLocalAllocPolicy@@SAJPEAXK_KPEAPEAX@Z @ 0x18016AC00 (-Alloc@CTLocalAllocPolicy@@SAJPEAXK_KPEAPEAX@Z.c)
+ */
+
+__int64 __fastcall CGrep::_EnsureChunkBufferCapacity(CGrep *this)
+{
+  unsigned __int64 v1; // rdx
+  unsigned __int64 v2; // r14
+  __int64 v4; // rcx
+  signed int v5; // r8d
+  void **v6; // rdi
+  void *v7; // rsi
+  unsigned __int64 v8; // rax
+  void *v9; // rcx
+  HLOCAL v10; // rax
+  _WORD *v11; // rcx
+  SIZE_T uBytes; // [rsp+40h] [rbp+8h] BYREF
+
+  v1 = *((_QWORD *)this + 8);
+  v2 = *((_QWORD *)this + 20);
+  v4 = *((_QWORD *)this + 19);
+  v5 = 0;
+  if ( v1 < 8 )
+    v1 = 8LL;
+  if ( v2 < v1 + v4 )
+  {
+    v6 = (void **)((char *)this + 144);
+    *((_QWORD *)this + 20) = 2 * v2;
+    v7 = (void *)*((_QWORD *)this + 18);
+    v8 = 2 * v2 + 1;
+    *((_QWORD *)this + 18) = 0LL;
+    if ( v8 <= 0xFFFFFFFF )
+    {
+      *v6 = 0LL;
+      v5 = ULongLongMult((unsigned int)v8, 2uLL, &uBytes);
+      if ( v5 >= 0 )
+      {
+        if ( v7 )
+        {
+          v10 = LocalReAlloc(v7, uBytes, 0x42u);
+          *v6 = v10;
+          v5 = v10 == 0LL ? 0x8007000E : 0;
+        }
+        else
+        {
+          v5 = CTLocalAllocPolicy::Alloc(v9, 64, uBytes, v6);
+        }
+      }
+      if ( v5 < 0 )
+      {
+        *v6 = v7;
+        *((_QWORD *)this + 20) = v2;
+      }
+      else
+      {
+        v11 = *v6;
+        *((_QWORD *)this + 28) = (char *)*v6 + 2 * ((__int64)(*((_QWORD *)this + 28) - (_QWORD)v7) >> 1);
+        v11[*((_QWORD *)this + 19)] = 0;
+      }
+    }
+    else
+    {
+      return (unsigned int)-2147024362;
+    }
+  }
+  return (unsigned int)v5;
+}

@@ -1,0 +1,37 @@
+/*
+ * XREFs of NetioEtwTraceNblOobInfo @ 0x1C0189FD4
+ * Callers:
+ *     IppLbIndicatePackets @ 0x1C0087418 (IppLbIndicatePackets.c)
+ *     FlFastSendPackets @ 0x1C0089200 (FlFastSendPackets.c)
+ *     FlReceiveNetBufferListChainCalloutRoutine @ 0x1C009BA80 (FlReceiveNetBufferListChainCalloutRoutine.c)
+ *     FlpSendPacketsHelper @ 0x1C009CD30 (FlpSendPacketsHelper.c)
+ *     NetioEtwTraceNblChainOobInfo @ 0x1C00DF0BC (NetioEtwTraceNblChainOobInfo.c)
+ * Callees:
+ *     McTemplateK0pqpppppppp @ 0x1C0189E00 (McTemplateK0pqpppppppp.c)
+ */
+
+char __fastcall NetioEtwTraceNblOobInfo(_QWORD *a1, unsigned __int8 a2, __int64 a3)
+{
+  char result; // al
+
+  if ( *((_DWORD *)&MICROSOFT_TCPIP_PROVIDER_Context + 9) == 1 )
+  {
+    result = byte_1C0206F38;
+    if ( byte_1C0206F38 < 0 )
+      return McTemplateK0pqpppppppp(
+               (struct _MCGEN_TRACE_CONTEXT *)&MICROSOFT_TCPIP_PROVIDER_Context,
+               a2,
+               a3,
+               a1,
+               a2,
+               a1[18],
+               a1[20],
+               a1[22],
+               a1[26],
+               a1[27],
+               a1[38],
+               a1[40],
+               a1[35]);
+  }
+  return result;
+}

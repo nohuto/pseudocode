@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?Initiate@VoicePackageInstallEventListener@Speech@SystemSettings@@UEAAJPEAUIEnumCbsUpdate@@PEAH@Z @ 0x1800DDB30
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?NotifyInstalledVoicesListChanged@AddVoicesSingleton@Speech@SystemSettings@@QEAAXXZ @ 0x1800D170C (-NotifyInstalledVoicesListChanged@AddVoicesSingleton@Speech@SystemSettings@@QEAAXXZ.c)
+ *     ?NotifyVoiceInstallStatusChanged@AddVoicesSingleton@Speech@SystemSettings@@QEAAXAEBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@I@Z @ 0x1800D1794 (-NotifyVoiceInstallStatusChanged@AddVoicesSingleton@Speech@SystemSettings@@QEAAXAEBV-$basic_stri.c)
+ */
+
+__int64 __fastcall SystemSettings::Speech::VoicePackageInstallEventListener::Initiate(
+        SystemSettings::Speech::VoicePackageInstallEventListener *this,
+        struct IEnumCbsUpdate *a2,
+        int *a3)
+{
+  void **v4; // rdi
+  void **i; // rbx
+  __int64 result; // rax
+
+  *((_DWORD *)this + 5) = 0;
+  v4 = (void **)*((_QWORD *)this + 4);
+  for ( i = (void **)*((_QWORD *)this + 3); i != v4; i += 4 )
+    SystemSettings::Speech::AddVoicesSingleton::NotifyVoiceInstallStatusChanged((__int64)this, i, 1);
+  SystemSettings::Speech::AddVoicesSingleton::NotifyInstalledVoicesListChanged((SystemSettings::Speech::AddVoicesSingleton *)&SystemSettings::Speech::g_AddVoicesSingleton);
+  result = 0LL;
+  *a3 = 1;
+  return result;
+}

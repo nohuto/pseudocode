@@ -1,0 +1,38 @@
+/*
+ * XREFs of FlpEtFindFilterRecordUnderLock @ 0x14004E938
+ * Callers:
+ *     FlpEdgeTraversalCalloutClassify @ 0x14004E760 (FlpEdgeTraversalCalloutClassify.c)
+ *     FlpEdgeTraversalCalloutNotify @ 0x1400F8A10 (FlpEdgeTraversalCalloutNotify.c)
+ * Callees:
+ *     <none>
+ */
+
+KSPIN_LOCK *__fastcall FlpEtFindFilterRecordUnderLock(__int64 a1, unsigned __int64 a2)
+{
+  KSPIN_LOCK *v3; // rdx
+  KSPIN_LOCK *result; // rax
+  KSPIN_LOCK *v5; // rcx
+  KSPIN_LOCK **v6; // r8
+  KSPIN_LOCK v7; // rcx
+
+  v3 = &TeredoFilterSet[2 * (((unsigned __int16)a2 + HIWORD(a2) + WORD1(a2) + (unsigned __int64)WORD2(a2)) % 0x82) + 2];
+  for ( result = (KSPIN_LOCK *)*v3; ; result = (KSPIN_LOCK *)*result )
+  {
+    if ( result == v3 )
+      return 0LL;
+    v5 = (KSPIN_LOCK *)*result;
+    if ( result[2] == a2 )
+      break;
+  }
+  if ( (KSPIN_LOCK *)v5[1] != result
+    || (v6 = (KSPIN_LOCK **)result[1], *v6 != result)
+    || (*v6 = v5, v5[1] = (KSPIN_LOCK)v6, v7 = *v3, *(KSPIN_LOCK **)(*v3 + 8) != v3) )
+  {
+    __fastfail(3u);
+  }
+  *result = v7;
+  result[1] = (KSPIN_LOCK)v3;
+  *(_QWORD *)(v7 + 8) = result;
+  *v3 = (KSPIN_LOCK)result;
+  return result;
+}

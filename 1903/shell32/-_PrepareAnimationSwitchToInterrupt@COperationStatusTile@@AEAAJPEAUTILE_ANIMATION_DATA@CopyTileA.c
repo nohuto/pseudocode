@@ -1,0 +1,42 @@
+/*
+ * XREFs of ?_PrepareAnimationSwitchToInterrupt@COperationStatusTile@@AEAAJPEAUTILE_ANIMATION_DATA@CopyTileAnimationUtils@@@Z @ 0x1802E25FC
+ * Callers:
+ *     ?_PrepareAnimationData@COperationStatusTile@@AEAAJW4ANIM_TRANSITION_TYPE@CopyTileAnimationUtils@@PEAUTILE_ANIMATION_DATA@3@@Z @ 0x1802E2350 (-_PrepareAnimationData@COperationStatusTile@@AEAAJW4ANIM_TRANSITION_TYPE@CopyTileAnimationUtils@.c)
+ * Callees:
+ *     ?_InitializeTileContentAnimationElements@COperationStatusTile@@AEAAXPEAPEAVElement@DirectUI@@000@Z @ 0x1802E02B4 (-_InitializeTileContentAnimationElements@COperationStatusTile@@AEAAXPEAPEAVElement@DirectUI@@000.c)
+ *     ?_RefreshCore@COperationStatusTileRateChart@@AEAAXW4RefreshTypes@1@@Z @ 0x1802E31F4 (-_RefreshCore@COperationStatusTileRateChart@@AEAAXW4RefreshTypes@1@@Z.c)
+ *     ?PrepareAnimationDestinationElement@CopyTileAnimationUtils@@YAJPEAVElement@DirectUI@@@Z @ 0x18042D85C (-PrepareAnimationDestinationElement@CopyTileAnimationUtils@@YAJPEAVElement@DirectUI@@@Z.c)
+ */
+
+__int64 __fastcall COperationStatusTile::_PrepareAnimationSwitchToInterrupt(
+        DirectUI::Element **this,
+        struct DirectUI::Element **a2)
+{
+  struct DirectUI::Element **v2; // r9
+  unsigned __int16 v5; // ax
+  unsigned __int16 v6; // ax
+  CopyTileAnimationUtils *Descendent; // rax
+  struct DirectUI::Element *v8; // rdx
+  unsigned int v9; // edi
+  struct DirectUI::Element **v11; // [rsp+20h] [rbp-18h]
+
+  v11 = a2 + 6;
+  v2 = a2 + 5;
+  if ( *((_BYTE *)this + 536) )
+  {
+    COperationStatusTile::_InitializeTileContentAnimationElements(this, 0LL, 0LL, v2, v11);
+  }
+  else
+  {
+    COperationStatusTile::_InitializeTileContentAnimationElements(this, a2 + 3, a2 + 4, v2, v11);
+    v5 = StrToID(L"eltRegularTile");
+    a2[1] = DirectUI::Element::FindDescendent(this[19], v5);
+  }
+  v6 = StrToID(L"eltInterruptPane");
+  Descendent = DirectUI::Element::FindDescendent(this[19], v6);
+  a2[2] = Descendent;
+  v9 = CopyTileAnimationUtils::PrepareAnimationDestinationElement(Descendent, v8);
+  if ( *((_BYTE *)this + 160) )
+    COperationStatusTileRateChart::_RefreshCore(this[22], *((_BYTE *)this[22] + 2021) != 0 ? 2 : 0);
+  return v9;
+}

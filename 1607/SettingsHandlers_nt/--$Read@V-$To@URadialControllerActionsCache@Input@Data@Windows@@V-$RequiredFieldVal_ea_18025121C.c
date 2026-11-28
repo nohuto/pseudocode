@@ -1,0 +1,72 @@
+/*
+ * XREFs of ??$Read@V?$To@URadialControllerActionsCache@Input@Data@Windows@@V?$RequiredFieldValiadator@URadialControllerActionsCache@Input@Data@Windows@@@bond@@@bond@@@?$ParserInheritance@AEAV?$JSONReader@VInputBuffer@bond@@@bond@@V?$DynamicParser@AEAV?$JSONReader@VInputBuffer@bond@@@bond@@@2@@detail@bond@@IEAA_NAEBVRuntimeSchema@2@AEBV?$To@URadialControllerActionsCache@Input@Data@Windows@@V?$RequiredFieldValiadator@URadialControllerActionsCache@Input@Data@Windows@@@bond@@@2@@Z @ 0x18025121C
+ * Callers:
+ *     ??$Apply@VRuntimeSchema@bond@@V?$To@URadialControllerActionsCache@Input@Data@Windows@@V?$RequiredFieldValiadator@URadialControllerActionsCache@Input@Data@Windows@@@bond@@@2@@?$DynamicParser@AEAV?$JSONReader@VInputBuffer@bond@@@bond@@@bond@@QEAA_NAEBV?$To@URadialControllerActionsCache@Input@Data@Windows@@V?$RequiredFieldValiadator@URadialControllerActionsCache@Input@Data@Windows@@@bond@@@1@AEBVRuntimeSchema@1@@Z @ 0x180246500 (--$Apply@VRuntimeSchema@bond@@V-$To@URadialControllerActionsCache@Input@Data@Window_ea_180246500.c)
+ *     ??$Read@V?$To@URadialControllerActionsCache@Input@Data@Windows@@V?$RequiredFieldValiadator@URadialControllerActionsCache@Input@Data@Windows@@@bond@@@bond@@@?$ParserInheritance@AEAV?$JSONReader@VInputBuffer@bond@@@bond@@V?$DynamicParser@AEAV?$JSONReader@VInputBuffer@bond@@@bond@@@2@@detail@bond@@IEAA_NAEBVRuntimeSchema@2@AEBV?$To@URadialControllerActionsCache@Input@Data@Windows@@V?$RequiredFieldValiadator@URadialControllerActionsCache@Input@Data@Windows@@@bond@@@2@@Z @ 0x18025121C (--$Read@V-$To@URadialControllerActionsCache@Input@Data@Windows@@V-$RequiredFieldVal_ea_18025121C.c)
+ * Callees:
+ *     ??$Read@V?$To@URadialControllerActionsCache@Input@Data@Windows@@V?$RequiredFieldValiadator@URadialControllerActionsCache@Input@Data@Windows@@@bond@@@bond@@@?$ParserInheritance@AEAV?$JSONReader@VInputBuffer@bond@@@bond@@V?$DynamicParser@AEAV?$JSONReader@VInputBuffer@bond@@@bond@@@2@@detail@bond@@IEAA_NAEBVRuntimeSchema@2@AEBV?$To@URadialControllerActionsCache@Input@Data@Windows@@V?$RequiredFieldValiadator@URadialControllerActionsCache@Input@Data@Windows@@@bond@@@2@@Z @ 0x18025121C (--$Read@V-$To@URadialControllerActionsCache@Input@Data@Windows@@V-$RequiredFieldVal_ea_18025121C.c)
+ *     ??$ReadFields@V?$To@URadialControllerActionsCache@Input@Data@Windows@@V?$RequiredFieldValiadator@URadialControllerActionsCache@Input@Data@Windows@@@bond@@@bond@@@?$DynamicParser@AEAV?$JSONReader@VInputBuffer@bond@@@bond@@@bond@@AEAA_NAEBVRuntimeSchema@1@AEBV?$To@URadialControllerActionsCache@Input@Data@Windows@@V?$RequiredFieldValiadator@URadialControllerActionsCache@Input@Data@Windows@@@bond@@@1@@Z @ 0x180256364 (--$ReadFields@V-$To@URadialControllerActionsCache@Input@Data@Windows@@V-$RequiredFi_ea_180256364.c)
+ *     ??0?$bonded@XAEAV?$CompactBinaryReader@VInputBuffer@bond@@@bond@@@bond@@QEAA@AEAV?$CompactBinaryReader@VInputBuffer@bond@@@1@AEBVRuntimeSchema@1@_N@Z @ 0x18026422C (--0-$bonded@XAEAV-$CompactBinaryReader@VInputBuffer@bond@@@bond@@@bond@@QEAA@AEAV-$CompactBinary.c)
+ *     ??1?$bonded@XAEAV?$JSONReader@VInputBuffer@bond@@@bond@@@bond@@QEAA@XZ @ 0x1802673AC (--1-$bonded@XAEAV-$JSONReader@VInputBuffer@bond@@@bond@@@bond@@QEAA@XZ.c)
+ *     ??1shared_count@detail@boost@@QEAA@XZ @ 0x18026824C (--1shared_count@detail@boost@@QEAA@XZ.c)
+ *     ?GetBaseSchema@RuntimeSchema@bond@@QEBA?AV12@XZ @ 0x18026B940 (-GetBaseSchema@RuntimeSchema@bond@@QEBA-AV12@XZ.c)
+ *     ?ReadStructBegin@?$JSONReader@VInputBuffer@bond@@@bond@@QEAAXXZ @ 0x18026DF18 (-ReadStructBegin@-$JSONReader@VInputBuffer@bond@@@bond@@QEAAXXZ.c)
+ *     ?ReadStructEnd@?$JSONReader@VInputBuffer@bond@@@bond@@QEAAXXZ @ 0x18026DF78 (-ReadStructEnd@-$JSONReader@VInputBuffer@bond@@@bond@@QEAAXXZ.c)
+ *     ?schema_depth@detail@bond@@YAGAEBVRuntimeSchema@2@@Z @ 0x180279554 (-schema_depth@detail@bond@@YAGAEBVRuntimeSchema@2@@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+char __fastcall bond::detail::ParserInheritance<bond::JSONReader<bond::InputBuffer> &,bond::DynamicParser<bond::JSONReader<bond::InputBuffer> &>>::Read<bond::To<Windows::Data::Input::RadialControllerActionsCache,bond::RequiredFieldValiadator<Windows::Data::Input::RadialControllerActionsCache>>>(
+        _QWORD *a1,
+        bond::detail *a2,
+        _WORD *a3)
+{
+  __int64 v6; // rbp
+  __int64 v7; // rax
+  char v8; // cl
+  char v9; // bl
+  __int64 BaseSchema; // rax
+  __int64 v11; // r9
+  __int64 v13; // [rsp+28h] [rbp-60h] BYREF
+  char v14; // [rsp+30h] [rbp-58h]
+  _BYTE v15[24]; // [rsp+58h] [rbp-30h] BYREF
+  _BYTE v16[16]; // [rsp+70h] [rbp-18h] BYREF
+
+  v6 = *a1;
+  if ( bond::detail::schema_depth(a2, a2) <= 1u )
+  {
+    *a3 = -1;
+    if ( *(_QWORD *)(224LL * *(unsigned __int16 *)(*((_QWORD *)a2 + 1) + 4LL) + **(_QWORD **)a2 + 192) )
+    {
+      BaseSchema = bond::RuntimeSchema::GetBaseSchema(a2, v15);
+      LOBYTE(v11) = 1;
+      bond::bonded<void,bond::CompactBinaryReader<bond::InputBuffer> &>::bonded<void,bond::CompactBinaryReader<bond::InputBuffer> &>(
+        &v13,
+        v6,
+        BaseSchema,
+        v11,
+        -2LL);
+      bond::bonded<void,bond::JSONReader<bond::InputBuffer> &>::~bonded<void,bond::JSONReader<bond::InputBuffer> &>(&v13);
+      boost::detail::shared_count::~shared_count((boost::detail::shared_count *)v16);
+    }
+    return bond::DynamicParser<bond::JSONReader<bond::InputBuffer> &>::ReadFields<bond::To<Windows::Data::Input::RadialControllerActionsCache,bond::RequiredFieldValiadator<Windows::Data::Input::RadialControllerActionsCache>>>(
+             a1,
+             a2,
+             a3);
+  }
+  else
+  {
+    bond::JSONReader<bond::InputBuffer>::ReadStructBegin(*a1);
+    v7 = bond::RuntimeSchema::GetBaseSchema(a2, v15);
+    v8 = *((_BYTE *)a1 + 8);
+    v13 = v6;
+    v14 = v8;
+    v9 = bond::detail::ParserInheritance<bond::JSONReader<bond::InputBuffer> &,bond::DynamicParser<bond::JSONReader<bond::InputBuffer> &>>::Read<bond::To<Windows::Data::Input::RadialControllerActionsCache,bond::RequiredFieldValiadator<Windows::Data::Input::RadialControllerActionsCache>>>(
+           &v13,
+           v7,
+           a3);
+    boost::detail::shared_count::~shared_count((boost::detail::shared_count *)v16);
+    bond::JSONReader<bond::InputBuffer>::ReadStructEnd(*a1);
+  }
+  return v9;
+}

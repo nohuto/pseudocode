@@ -1,0 +1,14 @@
+/*
+ * XREFs of _Microsoft::Diagnostics::EventTranscriptManager::FetchTranscriptRecordsPage_::_1_::dtor$15 @ 0x1802D57F7
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Microsoft::Diagnostics::EventTranscriptManager::FetchTranscriptRecordsPage_::_1_::dtor_15(
+        __int64 a1,
+        __int64 a2)
+{
+  std::vector<long>::~vector<long>(a2 + 600);
+}

@@ -1,0 +1,25 @@
+/*
+ * XREFs of _lambda_a14d51737e4a932c237827bbaa8d7d55_::operator() @ 0x1804731D8
+ * Callers:
+ *     ?GetMany@?$SimpleVectorIterator@PEAUIItemCommand@Storage@Internal@Windows@@V?$Vector@PEAUIItemCommand@Storage@Internal@Windows@@U?$DefaultEqualityPredicate@PEAUIItemCommand@Storage@Internal@Windows@@@3Collections@Foundation@4@U?$DefaultLifetimeTraits@PEAUIItemCommand@Storage@Internal@Windows@@@3674@U?$DefaultVectorOptions@PEAUIItemCommand@Storage@Internal@Windows@@@3674@@3Collections@Foundation@4@U?$DefaultLifetimeTraits@PEAUIItemCommand@Storage@Internal@Windows@@@3674@UIntVersionTag@XWinRT@@$0A@@Internal@Collections@Foundation@Windows@@UEAAJIPEAPEAUIItemCommand@Storage@25@PEAI@Z @ 0x180473F10 (-GetMany@-$SimpleVectorIterator@PEAUIItemCommand@Storage@Internal@Windows@@V-$Vector@PEAUIItemCo.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x180122960 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall lambda_a14d51737e4a932c237827bbaa8d7d55_::operator()(__int64 a1, __int64 a2, _DWORD *a3)
+{
+  int v5; // edi
+  __int64 result; // rax
+
+  v5 = a2;
+  result = (*(__int64 (__fastcall **)(_QWORD, __int64, _QWORD, _QWORD, _QWORD))(**(_QWORD **)(**(_QWORD **)a1 + 32LL)
+                                                                              + 128LL))(
+             *(_QWORD *)(**(_QWORD **)a1 + 32LL),
+             a2,
+             **(unsigned int **)(a1 + 8),
+             **(_QWORD **)(a1 + 16),
+             **(_QWORD **)(a1 + 24));
+  if ( (int)result >= 0 )
+    *a3 = v5 + ***(_DWORD ***)(a1 + 24);
+  return result;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of SessionIdleCallback__lambda_d01d769641b0a3ac426af1e1f82876ea___::OnIdleStateChanged @ 0x18003BED0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall SessionIdleCallback__lambda_d01d769641b0a3ac426af1e1f82876ea___::OnIdleStateChanged(__int64 a1)
+{
+  return lambda_d01d769641b0a3ac426af1e1f82876ea_::operator()(a1 + 16);
+}

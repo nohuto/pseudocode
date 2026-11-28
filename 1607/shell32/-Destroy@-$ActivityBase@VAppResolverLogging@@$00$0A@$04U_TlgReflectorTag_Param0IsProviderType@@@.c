@@ -1,0 +1,61 @@
+/*
+ * XREFs of ?Destroy@?$ActivityBase@VAppResolverLogging@@$00$0A@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@IEAAXXZ @ 0x1800C4A6C
+ * Callers:
+ *     ?OnUnknownUninstallFinished@TileDataLayerAppResolverReconciler@@UEAAJXZ @ 0x180028AC0 (-OnUnknownUninstallFinished@TileDataLayerAppResolverReconciler@@UEAAJXZ.c)
+ *     ??1TAR_OnInstallFinished@AppResolverTelemetry@@QEAA@XZ @ 0x180029018 (--1TAR_OnInstallFinished@AppResolverTelemetry@@QEAA@XZ.c)
+ *     ??1TAR_JumplistChangedForItem@AppResolverTelemetry@@QEAA@XZ @ 0x180036448 (--1TAR_JumplistChangedForItem@AppResolverTelemetry@@QEAA@XZ.c)
+ *     ??1TAR_RankChangedForItem@AppResolverTelemetry@@QEAA@XZ @ 0x180089098 (--1TAR_RankChangedForItem@AppResolverTelemetry@@QEAA@XZ.c)
+ *     ??1TAR_AllRanksHaveChanged@AppResolverTelemetry@@QEAA@XZ @ 0x180571F54 (--1TAR_AllRanksHaveChanged@AppResolverTelemetry@@QEAA@XZ.c)
+ *     ??1TAR_OnServiceFailureOccured@AppResolverTelemetry@@QEAA@XZ @ 0x180571FAC (--1TAR_OnServiceFailureOccured@AppResolverTelemetry@@QEAA@XZ.c)
+ *     ?OnAllAppsTileAdded@TileDataLayerAppResolverReconciler@@UEAAJPEAUITileInfo@@@Z @ 0x1805749A0 (-OnAllAppsTileAdded@TileDataLayerAppResolverReconciler@@UEAAJPEAUITileInfo@@@Z.c)
+ *     ?OnAllAppsTileRemoved@TileDataLayerAppResolverReconciler@@UEAAJPEAUITileInfo@@@Z @ 0x180574AC0 (-OnAllAppsTileRemoved@TileDataLayerAppResolverReconciler@@UEAAJPEAUITileInfo@@@Z.c)
+ * Callees:
+ *     ?LockExclusive@?$ActivityBase@VFileExplorerLogging@@$00$0CAAAAAAAAAAA@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@AEAA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$01@wistd@@PEAU1@$0A@$$T@details@wil@@@details@wil@@@2@XZ @ 0x180043D2C (-LockExclusive@-$ActivityBase@VFileExplorerLogging@@$00$0CAAAAAAAAAAA@$04U_TlgReflectorTag_Param.c)
+ *     ?SetStopResult@?$ActivityData@VFileExplorerLogging@@U_TlgReflectorTag_Param0IsProviderType@@@?$ActivityBase@VFileExplorerLogging@@$00$0A@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA_NJPEAJ@Z @ 0x180044394 (-SetStopResult@-$ActivityData@VFileExplorerLogging@@U_TlgReflectorTag_Param0IsProviderType@@@-$A.c)
+ *     ?reset@?$shared_object@V?$ActivityData@VAppResolverLogging@@U_TlgReflectorTag_Param0IsProviderType@@@?$ActivityBase@VAppResolverLogging@@$0A@$0A@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@@details@wil@@QEAAXXZ @ 0x18008A3A0 (-reset@-$shared_object@V-$ActivityData@VAppResolverLogging@@U_TlgReflectorTag_Param0IsProviderTy.c)
+ *     ?ReportStopActivity@?$ActivityBase@VAppResolverLogging@@$00$0A@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@AEAAXJ@Z @ 0x1800C479C (-ReportStopActivity@-$ActivityBase@VAppResolverLogging@@$00$0A@$04U_TlgReflectorTag_Param0IsProv.c)
+ */
+
+void __fastcall wil::ActivityBase<AppResolverLogging,1,0,5,_TlgReflectorTag_Param0IsProviderType>::Destroy(
+        AppResolverTelemetry::TAR_RankChangedForItem *this)
+{
+  volatile signed __int32 **v1; // rdi
+  char v3; // si
+  _DWORD *v4; // rcx
+  int v5; // edx
+  PSRWLOCK SRWLock; // [rsp+30h] [rbp+8h] BYREF
+
+  v1 = (volatile signed __int32 **)((char *)this + 304);
+  v3 = 1;
+  if ( !*((_QWORD *)this + 38) )
+    goto LABEL_2;
+  wil::ActivityBase<FileExplorerLogging,1,35184372088832,5,_TlgReflectorTag_Param0IsProviderType>::LockExclusive(
+    (__int64)this,
+    &SRWLock);
+  if ( !*v1 || **v1 != 1 )
+  {
+    v3 = 0;
+    wil::details::shared_object<wil::ActivityBase<AppResolverLogging,0,0,5,_TlgReflectorTag_Param0IsProviderType>::ActivityData<AppResolverLogging,_TlgReflectorTag_Param0IsProviderType>>::reset(v1);
+  }
+  if ( SRWLock )
+    ReleaseSRWLockExclusive(SRWLock);
+  if ( v3 )
+  {
+LABEL_2:
+    v4 = (_DWORD *)*((_QWORD *)this + 6);
+    if ( *v4 == 1 )
+    {
+      LODWORD(SRWLock) = v4[21];
+      v5 = -2147024322;
+      if ( (int)SRWLock < 0 )
+        v5 = (int)SRWLock;
+      wil::ActivityBase<FileExplorerLogging,1,0,5,_TlgReflectorTag_Param0IsProviderType>::ActivityData<FileExplorerLogging,_TlgReflectorTag_Param0IsProviderType>::SetStopResult(
+        (__int64)v4,
+        v5,
+        &SRWLock);
+      wil::ActivityBase<AppResolverLogging,1,0,5,_TlgReflectorTag_Param0IsProviderType>::ReportStopActivity(
+        this,
+        (int)SRWLock);
+    }
+  }
+}

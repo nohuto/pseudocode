@@ -1,0 +1,55 @@
+/*
+ * XREFs of IppLbEnqueueInlineMode @ 0x1C016BD4C
+ * Callers:
+ *     IppLoopbackEnqueue @ 0x1C0038D10 (IppLoopbackEnqueue.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall IppLbEnqueueInlineMode(__int64 a1, _QWORD *a2)
+{
+  KIRQL v4; // si
+  unsigned __int64 v5; // rbx
+  __int64 v6; // rdx
+  __int128 Parameter; // [rsp+30h] [rbp-28h] BYREF
+  __int64 v8; // [rsp+40h] [rbp-18h]
+
+  Parameter = 0LL;
+  v8 = 0LL;
+  while ( *a2 )
+  {
+    v4 = KfRaiseIrql(2u);
+    v5 = *(_QWORD *)(*(_QWORD *)(a1 + 18144) + 8LL * HIDWORD(KeGetPcr()[1].LockArray));
+    KeAcquireSpinLockAtDpcLevel((PKSPIN_LOCK)v5);
+    if ( *a2 )
+    {
+      **(_QWORD **)(v5 + 16) = *a2;
+      *(_QWORD *)(v5 + 16) = a2[1];
+    }
+    *a2 = 0LL;
+    a2[1] = a2;
+    if ( !*(_BYTE *)(v5 + 28) )
+    {
+      *(_BYTE *)(v5 + 28) = 1;
+      Parameter = v5;
+      LOBYTE(v8) = v4;
+      KeExpandKernelStackAndCalloutEx(
+        (PEXPAND_STACK_CALLOUT)IppLbTransmitStackCallout,
+        &Parameter,
+        0x4800uLL,
+        0,
+        *(PVOID *)(v5 + 32));
+      v6 = *(_QWORD *)(v5 + 8);
+      if ( v6 )
+      {
+        *(_QWORD *)a2[1] = v6;
+        a2[1] = *(_QWORD *)(v5 + 16);
+      }
+      *(_QWORD *)(v5 + 8) = 0LL;
+      *(_BYTE *)(v5 + 28) &= ~1u;
+      *(_QWORD *)(v5 + 16) = v5 + 8;
+    }
+    KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)v5);
+    KeLowerIrql(v4);
+  }
+}

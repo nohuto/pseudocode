@@ -1,0 +1,14 @@
+/*
+ * XREFs of _Concurrency::task_wil::cloud_store_data_Windows::Data::BlueLightReduction::Settings___::task_wil::cloud_store_data_Windows::Data::BlueLightReduction::Settings_____lambda_e0fd177ccb7d24a079d2a555b7ad3de5____::_1_::dtor$0 @ 0x180260D3E
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Concurrency::task_wil::cloud_store_data_Windows::Data::BlueLightReduction::Settings___::task_wil::cloud_store_data_Windows::Data::BlueLightReduction::Settings_____lambda_e0fd177ccb7d24a079d2a555b7ad3de5____::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2)
+{
+  _lambda_0129554fc0a3e0f717a5f55c516ddcc7_::~_lambda_0129554fc0a3e0f717a5f55c516ddcc7_(*(_lambda_0129554fc0a3e0f717a5f55c516ddcc7_ **)(a2 + 208));
+}

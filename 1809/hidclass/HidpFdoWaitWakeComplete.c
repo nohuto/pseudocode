@@ -1,0 +1,88 @@
+/*
+ * XREFs of HidpFdoWaitWakeComplete @ 0x1C001A340
+ * Callers:
+ *     HidpFdoSendWaitWakeIrp @ 0x1C001A024 (HidpFdoSendWaitWakeIrp.c)
+ * Callees:
+ *     CompleteAllCollectionWaitWakeIrps @ 0x1C00028D8 (CompleteAllCollectionWaitWakeIrps.c)
+ *     HIDSM_AddEvent @ 0x1C0007EF0 (HIDSM_AddEvent.c)
+ *     __security_check_cookie @ 0x1C000B880 (__security_check_cookie.c)
+ *     WPP_RECORDER_SF_ @ 0x1C0012610 (WPP_RECORDER_SF_.c)
+ *     TraceLoggingWaitWakeCompletedInSuppressInput @ 0x1C001A830 (TraceLoggingWaitWakeCompletedInSuppressInput.c)
+ */
+
+void __fastcall HidpFdoWaitWakeComplete(
+        PDEVICE_OBJECT DeviceObject,
+        UCHAR MinorFunction,
+        POWER_STATE PowerState,
+        __int64 Context,
+        PIO_STATUS_BLOCK IoStatus)
+{
+  unsigned __int16 v6; // r9
+  int v7; // r8d
+  signed __int32 v8; // eax
+  _WORD *v9; // r11
+  int v10; // r8d
+  unsigned int v11; // r10d
+  __int64 v12; // rdx
+  _WORD v13[16]; // [rsp+40h] [rbp-58h] BYREF
+  _WORD v14[16]; // [rsp+60h] [rbp-38h] BYREF
+
+  if ( LOWORD(WPP_GLOBAL_Control->DeviceType) )
+    WPP_RECORDER_SF_(
+      WPP_GLOBAL_Control->DeviceExtension,
+      5,
+      9,
+      64,
+      (__int64)&WPP_b96b5e8109cf3b7706f672fc8d03121c_Traceguids);
+  if ( IoStatus->Status >= 0 )
+  {
+    if ( *(_DWORD *)(Context + 1688) )
+    {
+      v6 = 0;
+      v7 = MEMORY[0xFFFFF78000000014];
+      v8 = _InterlockedCompareExchange((volatile signed __int32 *)(Context + 1728), 0, 0);
+      v9 = *(_WORD **)(Context + 80);
+      v10 = v7 - v8;
+      if ( v9 )
+      {
+        if ( v9 != MmBadPointer )
+        {
+          v11 = *(_DWORD *)(Context + 96);
+          if ( v11 )
+          {
+            do
+            {
+              if ( v6 >= 0x10u )
+                break;
+              v12 = v6++;
+              v14[v12] = v9[176 * v12 + 5];
+              v13[v12] = v9[176 * v12 + 4];
+            }
+            while ( v6 < v11 );
+            if ( v6 )
+              TraceLoggingWaitWakeCompletedInSuppressInput(
+                Context,
+                _InterlockedCompareExchange((volatile signed __int32 *)(Context + 1720), 0, 0),
+                v10,
+                (unsigned int)v14,
+                (__int64)v13,
+                v6,
+                v11,
+                *(_BYTE *)(Context + 1896));
+          }
+        }
+      }
+    }
+  }
+  *(_QWORD *)(Context + 296) = MmBadPointer;
+  *(_DWORD *)(Context + 304) = 1;
+  HIDSM_AddEvent((char *)(Context + 632), 2031);
+  CompleteAllCollectionWaitWakeIrps(Context, 0);
+  if ( LOWORD(WPP_GLOBAL_Control->DeviceType) )
+    WPP_RECORDER_SF_(
+      WPP_GLOBAL_Control->DeviceExtension,
+      5,
+      9,
+      65,
+      (__int64)&WPP_b96b5e8109cf3b7706f672fc8d03121c_Traceguids);
+}

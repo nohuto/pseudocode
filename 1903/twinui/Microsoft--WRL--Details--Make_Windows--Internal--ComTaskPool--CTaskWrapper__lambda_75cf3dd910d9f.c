@@ -1,0 +1,37 @@
+/*
+ * XREFs of Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_75cf3dd910d9f4eee93613acd4d2a0ea_____lambda_75cf3dd910d9f4eee93613acd4d2a0ea___ @ 0x180409408
+ * Callers:
+ *     Windows::Internal::ComTaskPool::QueueTask__lambda_75cf3dd910d9f4eee93613acd4d2a0ea___ @ 0x18040963C (Windows--Internal--ComTaskPool--QueueTask__lambda_75cf3dd910d9f4eee93613acd4d2a0ea___.c)
+ * Callees:
+ *     ?Release@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UIComPoolTask@Internal@Windows@@@Details@WRL@Microsoft@@UEAAKXZ @ 0x180017820 (-Release@-$RuntimeClassImpl@U-$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UIComPoolTask@Int.c)
+ *     ??0?$RuntimeClass@U?$RuntimeClassFlags@$01@WRL@Microsoft@@UIComPoolTask@Internal@Windows@@@WRL@Microsoft@@QEAA@XZ @ 0x180072598 (--0-$RuntimeClass@U-$RuntimeClassFlags@$01@WRL@Microsoft@@UIComPoolTask@Internal@Windows@@@WRL@M.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x1800AE598 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ */
+
+Microsoft::WRL::ComPtr<Windows::Internal::ComTaskPool::CTaskWrapper<<lambda_75cf3dd910d9f4eee93613acd4d2a0ea> > > *__fastcall Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_75cf3dd910d9f4eee93613acd4d2a0ea_____lambda_75cf3dd910d9f4eee93613acd4d2a0ea___(
+        Microsoft::WRL::ComPtr<Windows::Internal::ComTaskPool::CTaskWrapper<<lambda_75cf3dd910d9f4eee93613acd4d2a0ea> > > *result,
+        CPrivacyUIController::_TryAcquireLockAndExecuteOrRunLater::__l7::<lambda_75cf3dd910d9f4eee93613acd4d2a0ea> *<args_0>)
+{
+  Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask> *v4; // rax
+  Windows::Internal::ComTaskPool::CTaskWrapper<<lambda_75cf3dd910d9f4eee93613acd4d2a0ea> > *v5; // rbx
+
+  result->ptr_ = 0LL;
+  v4 = (Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask> *)operator new(0x28uLL, &std::nothrow);
+  v5 = (Windows::Internal::ComTaskPool::CTaskWrapper<<lambda_75cf3dd910d9f4eee93613acd4d2a0ea> > *)v4;
+  if ( v4 )
+  {
+    Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>(v4);
+    v5->spThis.ptr_ = 0LL;
+    if ( &v5->CPrivacyUIController::_TryAcquireLockAndExecuteOrRunLater::__l7::<lambda_75cf3dd910d9f4eee93613acd4d2a0ea> != <args_0> )
+    {
+      v5->spThis.ptr_ = <args_0>->spThis.ptr_;
+      <args_0>->spThis.ptr_ = 0LL;
+    }
+    v5->fn = <args_0>->fn;
+    v5->__vftable = (Windows::Internal::ComTaskPool::CTaskWrapper<<lambda_75cf3dd910d9f4eee93613acd4d2a0ea> >_vtbl *)Windows::Internal::ComTaskPool::CTaskWrapper__lambda_75cf3dd910d9f4eee93613acd4d2a0ea___::_vftable_;
+    if ( result->ptr_ )
+      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Windows::Internal::IComPoolTask>::Release(result->ptr_);
+    result->ptr_ = v5;
+  }
+  return result;
+}

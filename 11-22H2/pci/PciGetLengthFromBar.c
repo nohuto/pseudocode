@@ -1,0 +1,32 @@
+/*
+ * XREFs of PciGetLengthFromBar @ 0x1C0009EE0
+ * Callers:
+ *     PciRequirementFromRomBar @ 0x1C00053EC (PciRequirementFromRomBar.c)
+ *     PciType0_GetRequirements @ 0x1C00075E0 (PciType0_GetRequirements.c)
+ *     PciRequirementFromBar @ 0x1C0009DA0 (PciRequirementFromBar.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall PciGetLengthFromBar(unsigned int a1, int a2)
+{
+  __int64 v2; // r9
+  __int64 i; // rdx
+
+  v2 = a2 & ((a2 & 1) != 0 ? -4 : -16);
+  if ( a1 )
+  {
+    v2 |= (unsigned __int64)a1 << 32;
+    i = -v2;
+  }
+  else
+  {
+    i = (unsigned int)-(int)v2;
+  }
+  if ( ((i - 1) & i) != 0 )
+  {
+    for ( i = 4LL; (i | v2) != v2; i *= 2LL )
+      ;
+  }
+  return i;
+}

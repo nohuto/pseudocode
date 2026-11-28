@@ -1,0 +1,18 @@
+/*
+ * XREFs of ?get_ContentType@CLauncherOptions@@UEAAJPEAPEAUHSTRING__@@@Z @ 0x1800ADA40
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1SyncLockShared@Details@Wrappers@WRL@Microsoft@@QEAA@XZ @ 0x18010FD94 (--1SyncLockShared@Details@Wrappers@WRL@Microsoft@@QEAA@XZ.c)
+ *     ?LockShared@SRWLock@Wrappers@WRL@Microsoft@@QEAA?AVSyncLockShared@Details@234@XZ @ 0x1801479F0 (-LockShared@SRWLock@Wrappers@WRL@Microsoft@@QEAA-AVSyncLockShared@Details@234@XZ.c)
+ */
+
+__int64 __fastcall CLauncherOptions::get_ContentType(CLauncherOptions *this, HSTRING__ **value)
+{
+  Microsoft::WRL::Wrappers::Details::SyncLockShared lock; // [rsp+30h] [rbp+8h] BYREF
+
+  Microsoft::WRL::Wrappers::SRWLock::LockShared(&this->m_lock, &lock);
+  LODWORD(value) = WindowsDuplicateString(this->_strContentType._hstring, value);
+  Microsoft::WRL::Wrappers::Details::SyncLockShared::~SyncLockShared(&lock);
+  return (unsigned int)value;
+}

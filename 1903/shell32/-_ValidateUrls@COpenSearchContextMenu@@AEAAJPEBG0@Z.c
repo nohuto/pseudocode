@@ -1,0 +1,71 @@
+/*
+ * XREFs of ?_ValidateUrls@COpenSearchContextMenu@@AEAAJPEBG0@Z @ 0x1804CC684
+ * Callers:
+ *     ?Initialize@COpenSearchContextMenu@@UEAAJPEBU_ITEMIDLIST_ABSOLUTE@@PEAUIDataObject@@PEAUHKEY__@@@Z @ 0x1804CC350 (-Initialize@COpenSearchContextMenu@@UEAAJPEBU_ITEMIDLIST_ABSOLUTE@@PEAUIDataObject@@PEAUHKEY__@@.c)
+ * Callees:
+ *     ??1?$CComPtr@UIShellTaskScheduler@@@ATL@@QEAA@XZ @ 0x1800D2580 (--1-$CComPtr@UIShellTaskScheduler@@@ATL@@QEAA@XZ.c)
+ *     __security_check_cookie @ 0x180105910 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180118FC0 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall COpenSearchContextMenu::_ValidateUrls(
+        COpenSearchContextMenu *this,
+        const unsigned __int16 *a2,
+        const unsigned __int16 *a3)
+{
+  unsigned int v5; // ebx
+  BOOL v6; // eax
+  IUri *v7; // rcx
+  OLECHAR *v8; // rcx
+  BSTR pbstr; // [rsp+20h] [rbp-40h] BYREF
+  IUri *v11; // [rsp+28h] [rbp-38h] BYREF
+  IUri *ppURI; // [rsp+30h] [rbp-30h] BYREF
+  int v13; // [rsp+38h] [rbp-28h] BYREF
+  int v14; // [rsp+3Ch] [rbp-24h] BYREF
+  int v15; // [rsp+40h] [rbp-20h] BYREF
+  PCWSTR psz2; // [rsp+48h] [rbp-18h] BYREF
+
+  ppURI = 0LL;
+  v5 = -2147467259;
+  if ( CreateUri(a2, 4u, 0LL, &ppURI) >= 0 )
+  {
+    v11 = 0LL;
+    if ( CreateUri(a3, 4u, 0LL, &v11) < 0
+      || ((int (__fastcall *)(IUri *, IUri *, int *))ppURI->lpVtbl[9].QueryInterface)(ppURI, v11, &v13) < 0
+      || v13
+      || ((int (__fastcall *)(IUri *, int *))ppURI->lpVtbl[8].QueryInterface)(ppURI, &v14) < 0
+      || ((int (__fastcall *)(IUri *, int *))v11->lpVtbl[8].QueryInterface)(v11, &v15) < 0
+      || v14 != v15 )
+    {
+      goto LABEL_20;
+    }
+    v6 = v14 == 2 || v14 == 11;
+    v7 = ppURI;
+    pbstr = 0LL;
+    *((_DWORD *)this + 20) = v6;
+    if ( ((int (__fastcall *)(IUri *, BSTR *))v7->lpVtbl[4].AddRef)(v7, &pbstr) >= 0 )
+    {
+      v8 = pbstr;
+      if ( !pbstr )
+      {
+LABEL_19:
+        SysFreeString(v8);
+LABEL_20:
+        ATL::CComPtr<IShellTaskScheduler>::~CComPtr<IShellTaskScheduler>((__int64 *)&v11);
+        goto LABEL_21;
+      }
+      if ( SysStringLen(pbstr) )
+      {
+        psz2 = 0LL;
+        if ( ((int (__fastcall *)(IUri *, PCWSTR *))v11->lpVtbl[4].AddRef)(v11, &psz2) >= 0 )
+          v5 = UrlCompareW(pbstr, psz2, 0) != 0 ? 0x80004005 : 0;
+        SysFreeString((BSTR)psz2);
+      }
+    }
+    v8 = pbstr;
+    goto LABEL_19;
+  }
+LABEL_21:
+  ATL::CComPtr<IShellTaskScheduler>::~CComPtr<IShellTaskScheduler>((__int64 *)&ppURI);
+  return v5;
+}

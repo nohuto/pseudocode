@@ -1,0 +1,14 @@
+/*
+ * XREFs of _Concurrency::task_wil::cloud_store_data_Windows::Data::Input::RadialControllerSettings___::_CreateImpl_::_1_::dtor$7 @ 0x1802C7B55
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z @ 0x18005DD38 (--3@YAXPEAXAEBUnothrow_t@std@@@Z.c)
+ */
+
+void __fastcall Concurrency::task_wil::cloud_store_data_Windows::Data::Input::RadialControllerSettings___::_CreateImpl_::_1_::dtor_7(
+        __int64 a1,
+        __int64 a2)
+{
+  operator delete(*(void **)(a2 + 184));
+}

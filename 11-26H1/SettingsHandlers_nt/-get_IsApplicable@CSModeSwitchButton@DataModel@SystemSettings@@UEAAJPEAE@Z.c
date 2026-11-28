@@ -1,0 +1,60 @@
+/*
+ * XREFs of ?get_IsApplicable@CSModeSwitchButton@DataModel@SystemSettings@@UEAAJPEAE@Z @ 0x1800AA0D0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?CheckToBreakOnFailure@?$CBreakOnFailureT@VCEmptyType@@@@SAXJ@Z @ 0x18009B9D0 (-CheckToBreakOnFailure@-$CBreakOnFailureT@VCEmptyType@@@@SAXJ@Z.c)
+ *     ?GetActivationState@CActivationStateSingleton@DataModel@SystemSettings@@QEAAJPEAW4_SL_GENUINE_STATE@@@Z @ 0x18009E280 (-GetActivationState@CActivationStateSingleton@DataModel@SystemSettings@@QEAAJPEAW4_SL_GENUINE_ST.c)
+ *     ?GetCurrent@CActivationStateSingleton@DataModel@SystemSettings@@SAPEAV123@XZ @ 0x18009FC8C (-GetCurrent@CActivationStateSingleton@DataModel@SystemSettings@@SAPEAV123@XZ.c)
+ *     ?GetIsSModeEnabled@CActivationStateSingleton@DataModel@SystemSettings@@QEAAJPEAH@Z @ 0x1800A0F5C (-GetIsSModeEnabled@CActivationStateSingleton@DataModel@SystemSettings@@QEAAJPEAH@Z.c)
+ *     ?GetIsSModeSwitchAllowed@CActivationStateSingleton@DataModel@SystemSettings@@QEAAJPEAH@Z @ 0x1800A0F98 (-GetIsSModeSwitchAllowed@CActivationStateSingleton@DataModel@SystemSettings@@QEAAJPEAH@Z.c)
+ *     ?LogHResultEvent@?$CChkMacroETWLoggerT@VCEmptyType@@@@SAXJ@Z @ 0x1800A43B0 (-LogHResultEvent@-$CChkMacroETWLoggerT@VCEmptyType@@@@SAXJ@Z.c)
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CSModeSwitchButton::get_IsApplicable(
+        SystemSettings::DataModel::CSModeSwitchButton *this,
+        unsigned __int8 *a2)
+{
+  unsigned __int8 v2; // di
+  unsigned int v3; // ebx
+  enum _SL_GENUINE_STATE *Current; // rax
+  int ActivationState; // eax
+  SystemSettings::DataModel::CActivationStateSingleton *v7; // rax
+  SystemSettings::DataModel::CActivationStateSingleton *v8; // rax
+  enum _SL_GENUINE_STATE v10; // [rsp+48h] [rbp+10h] BYREF
+  int v11; // [rsp+50h] [rbp+18h] BYREF
+  int v12; // [rsp+58h] [rbp+20h] BYREF
+
+  v2 = 1;
+  v11 = 0;
+  v3 = 0;
+  v10 = SL_GEN_STATE_INVALID_LICENSE;
+  *a2 = 0;
+  v12 = 0;
+  if ( SystemSettings::DataModel::CActivationStateSingleton::GetCurrent() )
+  {
+    Current = (enum _SL_GENUINE_STATE *)SystemSettings::DataModel::CActivationStateSingleton::GetCurrent();
+    ActivationState = SystemSettings::DataModel::CActivationStateSingleton::GetActivationState(Current, &v10);
+    v3 = ActivationState;
+    if ( ActivationState < 0
+      || (v7 = SystemSettings::DataModel::CActivationStateSingleton::GetCurrent(),
+          ActivationState = SystemSettings::DataModel::CActivationStateSingleton::GetIsSModeEnabled(v7, &v11),
+          v3 = ActivationState,
+          ActivationState < 0)
+      || (v8 = SystemSettings::DataModel::CActivationStateSingleton::GetCurrent(),
+          ActivationState = SystemSettings::DataModel::CActivationStateSingleton::GetIsSModeSwitchAllowed(v8, &v12),
+          v3 = ActivationState,
+          ActivationState < 0) )
+    {
+      CBreakOnFailureT<CEmptyType>::CheckToBreakOnFailure(ActivationState);
+    }
+    else
+    {
+      if ( v10 || !v11 || !v12 )
+        v2 = 0;
+      *a2 = v2;
+    }
+  }
+  CChkMacroETWLoggerT<CEmptyType>::LogHResultEvent(v3);
+  return v3;
+}

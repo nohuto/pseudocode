@@ -1,0 +1,12 @@
+/*
+ * XREFs of ??_ECSummaryPage@@GBI@EAAPEAXI@Z @ 0x1801172A0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void *__fastcall CSummaryPage::`vector deleting destructor'(__int64 a1, unsigned int a2)
+{
+  return CSummaryPage::`scalar deleting destructor'((CSummaryPage *)(a1 - 24), a2);
+}

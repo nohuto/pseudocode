@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?Initialize@CPFDropTarget@@QEAAJXZ @ 0x1802BE9EC
+ * Callers:
+ *     CPFDropTarget_CreateInstance @ 0x1802C085C (CPFDropTarget_CreateInstance.c)
+ * Callees:
+ *     SHBindToObject @ 0x18003FA80 (SHBindToObject.c)
+ *     __security_check_cookie @ 0x18010DC90 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180122960 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CPFDropTarget::Initialize(CPFDropTarget *this)
+{
+  HRESULT v2; // ebx
+  void *ppv; // [rsp+30h] [rbp-28h] BYREF
+  LPITEMIDLIST ppidl; // [rsp+38h] [rbp-20h] BYREF
+
+  v2 = SHGetKnownFolderIDList(&FOLDERID_Links, 0, 0LL, &ppidl);
+  if ( v2 >= 0 )
+  {
+    v2 = SHBindToObject(0LL, ppidl, 0LL, &GUID_000214e6_0000_0000_c000_000000000046, &ppv);
+    if ( v2 >= 0 )
+    {
+      v2 = (*(__int64 (__fastcall **)(void *, _QWORD, GUID *, char *))(*(_QWORD *)ppv + 64LL))(
+             ppv,
+             *((_QWORD *)this + 6),
+             &GUID_00000122_0000_0000_c000_000000000046,
+             (char *)this + 16);
+      (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);
+    }
+    CoTaskMemFree(ppidl);
+  }
+  return (unsigned int)v2;
+}

@@ -1,0 +1,86 @@
+/*
+ * XREFs of ?_OnArrowKeyOrMouseWheel@CViewSlider@@AEAAHH@Z @ 0x1804B8A74
+ * Callers:
+ *     ?SliderWndProc@CViewSlider@@AEAA_JPEAUHWND__@@I_K_J@Z @ 0x1804B76D8 (-SliderWndProc@CViewSlider@@AEAA_JPEAUHWND__@@I_K_J@Z.c)
+ * Callees:
+ *     ?_UpdatePosition@CViewSlider@@AEAA_JHHPEAH@Z @ 0x1804BA070 (-_UpdatePosition@CViewSlider@@AEAA_JHHPEAH@Z.c)
+ */
+
+__int64 __fastcall CViewSlider::_OnArrowKeyOrMouseWheel(HWND *this, int a2)
+{
+  unsigned int v4; // edi
+  unsigned int v5; // esi
+  unsigned __int64 v6; // rcx
+  int v7; // eax
+  int v8; // ebp
+  int v9; // r15d
+  int v10; // ebx
+  int v11; // r14d
+  int v13; // [rsp+50h] [rbp+8h] BYREF
+
+  v4 = 0;
+  v5 = 160 - SendMessageW(this[7], 0x400u, 0LL, 0LL);
+  if ( v5 == dword_180826524 )
+  {
+    v6 = -(__int64)(a2 != 0) & 0xFFFFFFFFFFFFFFFCuLL;
+LABEL_5:
+    v7 = *(_DWORD *)((char *)&g_rguSnapSpots + v6 + 28);
+    goto LABEL_12;
+  }
+  if ( v5 == dword_180826520 )
+  {
+    v6 = -(__int64)(a2 != 0) & 0xFFFFFFFFFFFFFFF8uLL;
+    goto LABEL_5;
+  }
+  if ( v5 == HIDWORD(qword_180826518) )
+  {
+    v7 = *(_DWORD *)((char *)&g_rguSnapSpots + (-(__int64)(a2 != 0) & 0xFFFFFFFFFFFFFFF8uLL) + 24);
+  }
+  else
+  {
+    v7 = qword_180826518;
+    if ( v5 == (_DWORD)qword_180826518 )
+    {
+      v7 = *(_DWORD *)((char *)&g_rguSnapSpots + (-(__int64)(a2 != 0) & 0xFFFFFFFFFFFFFFF8uLL) + 20);
+    }
+    else if ( v5 > dword_180826514 || a2 )
+    {
+      goto LABEL_14;
+    }
+  }
+LABEL_12:
+  if ( v7 != -1 )
+  {
+    v8 = 160 - v7;
+    v4 = 1;
+    SendMessageW(this[7], 0x405u, 1uLL, 160 - v7);
+    CViewSlider::_UpdatePosition((CViewSlider *)this, v8, 0, 0LL);
+    return v4;
+  }
+LABEL_14:
+  v13 = 0;
+  v9 = a2 != 0 ? 1 : -1;
+  v10 = v9 + v5;
+  v11 = 160 - (v9 + v5);
+  while ( v10 <= 160 )
+  {
+    if ( v10 < 0 )
+    {
+      v10 = 0;
+      goto LABEL_21;
+    }
+    CViewSlider::_UpdatePosition((CViewSlider *)this, v11, 0, &v13);
+    if ( v13 )
+      goto LABEL_21;
+    v10 += v9;
+    v11 -= v9;
+  }
+  v10 = 160;
+LABEL_21:
+  if ( v10 != v5 )
+  {
+    v4 = 1;
+    SendMessageW(this[7], 0x405u, 1uLL, 160 - v10);
+  }
+  return v4;
+}

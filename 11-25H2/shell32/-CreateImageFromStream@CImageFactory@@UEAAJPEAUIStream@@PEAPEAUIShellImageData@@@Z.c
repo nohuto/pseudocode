@@ -1,0 +1,45 @@
+/*
+ * XREFs of ?CreateImageFromStream@CImageFactory@@UEAAJPEAUIStream@@PEAPEAUIShellImageData@@@Z @ 0x18015F270
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??2@YAPEAX_K@Z @ 0x18006D5D0 (--2@YAPEAX_K@Z.c)
+ *     ?Release@CImageData@@UEAAKXZ @ 0x18015F370 (-Release@CImageData@@UEAAKXZ.c)
+ *     ??0CImageData@@QEAA@XZ @ 0x18015F3A4 (--0CImageData@@QEAA@XZ.c)
+ *     __security_check_cookie @ 0x180232D10 (__security_check_cookie.c)
+ *     _guard_dispatch_icall$thunk$10345483385596137414 @ 0x18060E010 (_guard_dispatch_icall$thunk$10345483385596137414.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CImageFactory::CreateImageFromStream(
+        CImageFactory *this,
+        struct IStream *a2,
+        struct IShellImageData **a3)
+{
+  HRESULT v5; // edi
+  void *v6; // rax
+  CImageData *v7; // rbx
+  void *ppv; // [rsp+20h] [rbp-28h] BYREF
+
+  v5 = -2147024882;
+  v6 = operator new(0xC8uLL);
+  ppv = v6;
+  if ( v6 )
+    v7 = CImageData::CImageData((CImageData *)v6);
+  else
+    v7 = 0LL;
+  if ( v7 )
+  {
+    ppv = 0LL;
+    v5 = QISearch(v7, &stru_180621F50, &GUID_00000109_0000_0000_c000_000000000046, &ppv);
+    if ( v5 >= 0 )
+    {
+      v5 = (*(__int64 (__fastcall **)(void *, struct IStream *))(*(_QWORD *)ppv + 40LL))(ppv, a2);
+      (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);
+      if ( v5 >= 0 )
+        v5 = QISearch(v7, &stru_180621F50, &GUID_bfdeec12_8040_4403_a5ea_9e07dafcf530, (void **)a3);
+    }
+    CImageData::Release(v7);
+  }
+  return (unsigned int)v5;
+}

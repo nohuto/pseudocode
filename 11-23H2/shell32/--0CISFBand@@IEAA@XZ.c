@@ -1,0 +1,57 @@
+/*
+ * XREFs of ??0CISFBand@@IEAA@XZ @ 0x180663F04
+ * Callers:
+ *     CISFBand_CreateInstance @ 0x1806674F0 (CISFBand_CreateInstance.c)
+ *     ??0CQuickLinks@@QEAA@XZ @ 0x18066B4C4 (--0CQuickLinks@@QEAA@XZ.c)
+ * Callees:
+ *     ??0CToolBand@@IEAA@XZ @ 0x1800445E4 (--0CToolBand@@IEAA@XZ.c)
+ *     memset_0 @ 0x1800F05D8 (memset_0.c)
+ *     ??0CSFToolbar@@IEAA@XZ @ 0x18066FBC0 (--0CSFToolbar@@IEAA@XZ.c)
+ */
+
+CISFBand *__fastcall CISFBand::CISFBand(CISFBand *this)
+{
+  unsigned int v2; // eax
+
+  memset_0(this, 0, 0x68uLL);
+  CToolBand::CToolBand(this);
+  *((_QWORD *)this + 2) = &CToolbarBand::`vftable'{for `IDeskBand2'};
+  *(_QWORD *)this = &CToolbarBand::`vftable'{for `CObjectWithSite'};
+  *((_QWORD *)this + 3) = &CToolbarBand::`vftable'{for `IInputObject2'};
+  *((_QWORD *)this + 4) = &CToolbarBand::`vftable'{for `IPersistStream'};
+  *((_QWORD *)this + 5) = &CToolbarBand::`vftable'{for `IOleCommandTarget'};
+  *((_QWORD *)this + 6) = &CToolbarBand::`vftable'{for `IServiceProvider'};
+  *((_QWORD *)this + 7) = &CToolbarBand::`vftable'{for `IFolderBandToolbar'};
+  *((_QWORD *)this + 12) = &CToolbarBand::`vftable';
+  CSFToolbar::CSFToolbar((CISFBand *)((char *)this + 104));
+  *((_DWORD *)this + 22) |= 1u;
+  *((_DWORD *)this + 135) = -1;
+  *((_DWORD *)this + 118) |= 0x10000u;
+  *(_QWORD *)this = &CISFBand::`vftable'{for `CObjectWithSite'};
+  *((_QWORD *)this + 2) = &CISFBand::`vftable'{for `IDeskBand2'};
+  *((_QWORD *)this + 3) = &CISFBand::`vftable'{for `IInputObject2'};
+  *((_QWORD *)this + 4) = &CISFBand::`vftable'{for `IPersistStream'};
+  *((_QWORD *)this + 5) = &CISFBand::`vftable'{for `IOleCommandTarget'};
+  *((_QWORD *)this + 6) = &CISFBand::`vftable'{for `IServiceProvider'};
+  *((_QWORD *)this + 7) = &CISFBand::`vftable'{for `IFolderBandToolbar'};
+  *((_QWORD *)this + 12) = &CISFBand::`vftable'{for `CToolbarBand'};
+  *((_QWORD *)this + 13) = &CISFBand::`vftable'{for `IWinEventHandler'};
+  *((_QWORD *)this + 14) = &CISFBand::`vftable'{for `IShellChangeNotify'};
+  *((_QWORD *)this + 15) = &CISFBand::`vftable'{for `IDropTarget'};
+  *((_QWORD *)this + 16) = &CISFBand::`vftable'{for `IEnterpriseDropTarget'};
+  *((_QWORD *)this + 33) = &CISFBand::`vftable'{for `IContextMenu'};
+  *((_QWORD *)this + 34) = &CISFBand::`vftable'{for `IShellFolderBand'};
+  *((_QWORD *)this + 35) = &CISFBand::`vftable'{for `ISFToolbarTasksCallback'};
+  *((_QWORD *)this + 36) = &CISFBand::`vftable'{for `CNotifySubclassWndProc'};
+  *((_QWORD *)this + 60) = &CISFBand::`vftable'{for `IDeskBandInfo'};
+  *((_QWORD *)this + 61) = &CISFBand::`vftable'{for `IFolderBandPriv'};
+  v2 = (SHRegGetBoolValueFromHKCUHKLM(
+          L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          L"CascadeFolderBands",
+          0)
+      ? 0x800
+      : 0) | *((_DWORD *)this + 128) & 0xFFFFF7FF;
+  *((_QWORD *)this + 68) = 0LL;
+  *((_DWORD *)this + 128) = v2;
+  return this;
+}

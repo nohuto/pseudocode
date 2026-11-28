@@ -1,0 +1,71 @@
+/*
+ * XREFs of ?EnsureDataInstanceIsUpToDate@?$CLanguageSpecificOptionSingleton@VCKeyboardLayoutData@@@@AEAAJPEBG@Z @ 0x1801213FC
+ * Callers:
+ *     ?GetDataInstance@?$CLanguageSpecificOptionSingleton@VCKeyboardLayoutData@@@@QEAAJPEBGPEAV?$shared_ptr@VCKeyboardLayoutData@@@std@@@Z @ 0x180121504 (-GetDataInstance@-$CLanguageSpecificOptionSingleton@VCKeyboardLayoutData@@@@QEAAJPEBGPEAV-$share.c)
+ * Callees:
+ *     ?InternalUnlock@SyncLockExclusive@Details@Wrappers@WRL@Microsoft@@AEAAXXZ @ 0x18001294C (-InternalUnlock@SyncLockExclusive@Details@Wrappers@WRL@Microsoft@@AEAAXXZ.c)
+ *     wil::ResultFromException__lambda_ee07155c43ea4e9f2bc9c10769ab8655___ @ 0x18004A180 (wil--ResultFromException__lambda_ee07155c43ea4e9f2bc9c10769ab8655___.c)
+ *     ?GetLatestFeaturesChangeStamp@?$CLanguageSpecificOptionSingleton@VCKeyboardLayoutData@@@@CAJPEAUWNF_CHANGE_STAMP_STRUCT@wil@@0@Z @ 0x18004C830 (-GetLatestFeaturesChangeStamp@-$CLanguageSpecificOptionSingleton@VCKeyboardLayoutData@@@@CAJPEAU.c)
+ *     ?compare@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEBAHPEBG@Z @ 0x1800CC9A4 (-compare@-$basic_string@GU-$char_traits@G@std@@V-$allocator@G@2@@std@@QEBAHPEBG@Z.c)
+ *     ?InitializeData@?$CLanguageSpecificOptionSingleton@VCKeyboardLayoutData@@@@AEAAJXZ @ 0x180122768 (-InitializeData@-$CLanguageSpecificOptionSingleton@VCKeyboardLayoutData@@@@AEAAJXZ.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CLanguageSpecificOptionSingleton<CKeyboardLayoutData>::EnsureDataInstanceIsUpToDate(
+        __int64 a1,
+        _WORD *a2)
+{
+  RTL_SRWLOCK *v3; // rbx
+  __int64 v4; // r8
+  struct wil::WNF_CHANGE_STAMP_STRUCT *v5; // r9
+  char v6; // r15
+  char v7; // r12
+  int v8; // r14d
+  unsigned int v9; // ebx
+  unsigned int v10; // edi
+  _QWORD v12[3]; // [rsp+28h] [rbp-18h] BYREF
+  unsigned int v13; // [rsp+80h] [rbp+40h] BYREF
+  _WORD *v14; // [rsp+88h] [rbp+48h] BYREF
+  unsigned int v15; // [rsp+90h] [rbp+50h] BYREF
+  RTL_SRWLOCK *v16; // [rsp+98h] [rbp+58h] BYREF
+
+  v14 = a2;
+  v3 = (RTL_SRWLOCK *)(a1 + 184);
+  AcquireSRWLockExclusive((PSRWLOCK)(a1 + 184));
+  v16 = v3;
+  v6 = 1;
+  if ( (unsigned int)std::wstring::compare(a1 + 208, v14) )
+  {
+    v7 = 1;
+    v12[0] = a1;
+    v12[1] = &v14;
+    wil::ResultFromException__lambda_ee07155c43ea4e9f2bc9c10769ab8655___(v12);
+  }
+  else
+  {
+    v7 = 0;
+  }
+  v13 = 0;
+  v15 = 0;
+  v8 = CLanguageSpecificOptionSingleton<CKeyboardLayoutData>::GetLatestFeaturesChangeStamp(
+         (bool *)&v15,
+         (bool *)&v13,
+         v4,
+         v5);
+  if ( v8 >= 0 )
+  {
+    v9 = v13;
+    v10 = v15;
+    if ( *(_DWORD *)(a1 + 240) >= v15 && *(_DWORD *)(a1 + 244) >= v13 )
+      v6 = 0;
+    if ( !*(_QWORD *)(a1 + 192) || v7 || v6 )
+      v8 = CLanguageSpecificOptionSingleton<CKeyboardLayoutData>::InitializeData(a1);
+    if ( v8 >= 0 && v6 )
+    {
+      *(_DWORD *)(a1 + 244) = v9;
+      *(_DWORD *)(a1 + 240) = v10;
+    }
+  }
+  Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v16);
+  return (unsigned int)v8;
+}

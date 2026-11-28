@@ -1,0 +1,66 @@
+/*
+ * XREFs of ?WerpHeapFree@@YAHPEAU_WER_HEAP_MAIN_HEADER@@PEAX@Z @ 0x18000EF7C
+ * Callers:
+ *     WerpRegisterFile @ 0x18000ED08 (WerpRegisterFile.c)
+ *     ?_DeleteElement@@YAJPEAU_WER_PEB_HEADER_BLOCK@@PEAU_WER_GATHER@@1@Z @ 0x18000EF0C (-_DeleteElement@@YAJPEAU_WER_PEB_HEADER_BLOCK@@PEAU_WER_GATHER@@1@Z.c)
+ *     ?WerpRegisterMemoryBlockInternal@@YAJPEAXKH@Z @ 0x18000F2AC (-WerpRegisterMemoryBlockInternal@@YAJPEAXKH@Z.c)
+ *     WerpRegisterRuntimeExceptionModule @ 0x180010510 (WerpRegisterRuntimeExceptionModule.c)
+ *     ?_DeleteElement@@YAJPEAU_WER_PEB_HEADER_BLOCK@@PEAU_WER_DUMP_COLLECTION@@1@Z @ 0x1800D40A8 (-_DeleteElement@@YAJPEAU_WER_PEB_HEADER_BLOCK@@PEAU_WER_DUMP_COLLECTION@@1@Z.c)
+ *     ?_DeleteElement@@YAJPEAU_WER_PEB_HEADER_BLOCK@@PEAU_WER_METADATA@@1@Z @ 0x1800D4154 (-_DeleteElement@@YAJPEAU_WER_PEB_HEADER_BLOCK@@PEAU_WER_METADATA@@1@Z.c)
+ *     WerpRegisterDumpCollection @ 0x1800D5180 (WerpRegisterDumpCollection.c)
+ *     WerpRegisterMetadata @ 0x1800D532C (WerpRegisterMetadata.c)
+ *     WerpUnregisterRuntimeExceptionModule @ 0x1800D581C (WerpUnregisterRuntimeExceptionModule.c)
+ * Callees:
+ *     ?WerpHeapUnLock@@YAHPEAU_WER_HEAP_MAIN_HEADER@@@Z @ 0x18000FC40 (-WerpHeapUnLock@@YAHPEAU_WER_HEAP_MAIN_HEADER@@@Z.c)
+ *     ?WerpHeapLock@@YAHPEAU_WER_HEAP_MAIN_HEADER@@@Z @ 0x18000FC5C (-WerpHeapLock@@YAHPEAU_WER_HEAP_MAIN_HEADER@@@Z.c)
+ *     SetLastError_0 @ 0x180027E60 (SetLastError_0.c)
+ */
+
+__int64 __fastcall WerpHeapFree(struct _WER_HEAP_MAIN_HEADER *a1, void **a2)
+{
+  unsigned int v4; // ebx
+  char *v5; // rcx
+  _QWORD *v6; // rdx
+  char **v7; // rax
+
+  v4 = 0;
+  if ( !a1 || !a2 )
+  {
+    DbgPrintEx(0x96u, 0, "WER/Heap:%u: ERROR Invalid arguments\n", 548);
+    SetLastError_0(0x57u);
+    return 0LL;
+  }
+  if ( !(unsigned int)WerpHeapLock(a1) )
+  {
+    DbgPrintEx(0x96u, 0, "WER/Heap:%u: ERROR Failed to lock the heap\n", 556);
+    return 0LL;
+  }
+  v5 = (char *)(a2 - 5);
+  if ( *(a2 - 3) == a2 )
+  {
+    if ( *(_QWORD *)v5 )
+      *(_QWORD *)(*(_QWORD *)v5 + 8LL) = *((_QWORD *)v5 + 1);
+    v6 = (_QWORD *)*((_QWORD *)v5 + 1);
+    if ( v6 )
+      *v6 = *(_QWORD *)v5;
+    if ( v5 == *((char **)a1 + 4) )
+      *((_QWORD *)a1 + 4) = *((_QWORD *)v5 + 1);
+    if ( v5 == *((char **)a1 + 5) )
+      *((_QWORD *)a1 + 5) = *(_QWORD *)v5;
+    *((_DWORD *)v5 + 8) = 0;
+    v7 = (char **)*((_QWORD *)a1 + 8);
+    *((_QWORD *)v5 + 1) = v7;
+    if ( v7 )
+      *v7 = v5;
+    *(_QWORD *)v5 = 0LL;
+    *((_QWORD *)a1 + 8) = v5;
+    v4 = 1;
+  }
+  else
+  {
+    DbgPrintEx(0x96u, 0, "WER/Heap:%u: ERROR Invalid block passed\n", 571);
+    SetLastError_0(0x57u);
+  }
+  WerpHeapUnLock(a1);
+  return v4;
+}

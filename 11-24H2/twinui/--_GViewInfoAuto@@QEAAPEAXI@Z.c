@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??_GViewInfoAuto@@QEAAPEAXI@Z @ 0x18026737C
+ * Callers:
+ *     ??1?$_Temporary_owner@UViewInfoAuto@@@std@@QEAA@XZ @ 0x180266338 (--1-$_Temporary_owner@UViewInfoAuto@@@std@@QEAA@XZ.c)
+ *     ?_Destroy@?$_Ref_count@UViewInfoAuto@@@std@@EEAAXXZ @ 0x18026E380 (-_Destroy@-$_Ref_count@UViewInfoAuto@@@std@@EEAAXXZ.c)
+ * Callees:
+ *     ??1ViewInfoAuto@@QEAA@XZ @ 0x18003EF10 (--1ViewInfoAuto@@QEAA@XZ.c)
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z @ 0x180111460 (--3@YAXPEAXAEBUnothrow_t@std@@@Z.c)
+ */
+
+ViewInfoAuto *__fastcall ViewInfoAuto::`scalar deleting destructor'(ViewInfoAuto *this, unsigned __int64 a2)
+{
+  ViewInfoAuto::~ViewInfoAuto(this, a2);
+  operator delete(this, (const struct std::nothrow_t *)0x70);
+  return this;
+}

@@ -1,0 +1,71 @@
+/*
+ * XREFs of EQoSHkeRegister @ 0x1C022BD90
+ * Callers:
+ *     EQoSHkeUpdateLayerRegistration @ 0x1C01496C0 (EQoSHkeUpdateLayerRegistration.c)
+ * Callees:
+ *     RoReferenceEx @ 0x1C005BA60 (RoReferenceEx.c)
+ *     _guard_dispatch_icall_nop @ 0x1C00A0050 (_guard_dispatch_icall_nop.c)
+ *     EQoSHkeDereferenceBindingContext @ 0x1C0149688 (EQoSHkeDereferenceBindingContext.c)
+ */
+
+__int64 EQoSHkeRegister()
+{
+  int v0; // ebx
+  __int64 v1; // rax
+
+  if ( !EQoSHkeBindingContext )
+    return 3221225635LL;
+  KeEnterCriticalRegion();
+  ExAcquirePushLockExclusiveEx(&EQoSHkePushLock, 0LL);
+  if ( !EQoSHkeBindingContext
+    || *(_DWORD *)(EQoSHkeBindingContext + 64)
+    || !RoReferenceEx((volatile signed __int32 *)EQoSHkeBindingContext) )
+  {
+    ExReleasePushLockExclusiveEx(&EQoSHkePushLock, 0LL);
+    KeLeaveCriticalRegion();
+    return 3221225635LL;
+  }
+  *(_DWORD *)(EQoSHkeBindingContext + 64) = 3;
+  ExReleasePushLockExclusiveEx(&EQoSHkePushLock, 0LL);
+  KeLeaveCriticalRegion();
+  v0 = (*(__int64 (__fastcall **)(_QWORD, __int64, __int64))(*(_QWORD *)(EQoSHkeBindingContext + 16) + 8LL))(
+         *(_QWORD *)(EQoSHkeBindingContext + 8),
+         EQoSHkeBindingContext + 32,
+         EQoSHkeBindingContext + 56);
+  KeEnterCriticalRegion();
+  ExAcquirePushLockExclusiveEx(&EQoSHkePushLock, 0LL);
+  if ( v0 >= 0 )
+  {
+    if ( *(_DWORD *)(EQoSHkeBindingContext + 64) == 1 )
+    {
+      ExReleasePushLockExclusiveEx(&EQoSHkePushLock, 0LL);
+      KeLeaveCriticalRegion();
+      (*(void (__fastcall **)(_QWORD, _QWORD))(*(_QWORD *)(EQoSHkeBindingContext + 16) + 16LL))(
+        *(_QWORD *)(EQoSHkeBindingContext + 8),
+        *(_QWORD *)(EQoSHkeBindingContext + 56));
+      KeEnterCriticalRegion();
+      ExAcquirePushLockExclusiveEx(&EQoSHkePushLock, 0LL);
+      v1 = EQoSHkeBindingContext;
+      *(_DWORD *)(EQoSHkeBindingContext + 64) = 0;
+      *(_QWORD *)(v1 + 56) = 0LL;
+      ExReleasePushLockExclusiveEx(&EQoSHkePushLock, 0LL);
+      KeLeaveCriticalRegion();
+      EQoSHkeDereferenceBindingContext();
+      return (unsigned int)-1073741661;
+    }
+    else
+    {
+      *(_DWORD *)(EQoSHkeBindingContext + 64) = 2;
+      ExReleasePushLockExclusiveEx(&EQoSHkePushLock, 0LL);
+      KeLeaveCriticalRegion();
+    }
+  }
+  else
+  {
+    *(_DWORD *)(EQoSHkeBindingContext + 64) = 0;
+    ExReleasePushLockExclusiveEx(&EQoSHkePushLock, 0LL);
+    KeLeaveCriticalRegion();
+    EQoSHkeDereferenceBindingContext();
+  }
+  return (unsigned int)v0;
+}

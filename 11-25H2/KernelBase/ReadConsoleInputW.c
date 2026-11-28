@@ -1,0 +1,16 @@
+/*
+ * XREFs of ReadConsoleInputW @ 0x1800EFF40
+ * Callers:
+ *     <none>
+ * Callees:
+ *     GetConsoleInput @ 0x1800EFF94 (GetConsoleInput.c)
+ */
+
+BOOL __stdcall ReadConsoleInputW(
+        HANDLE hConsoleInput,
+        PINPUT_RECORD lpBuffer,
+        DWORD nLength,
+        LPDWORD lpNumberOfEventsRead)
+{
+  return GetConsoleInput(hConsoleInput, 0, 1);
+}

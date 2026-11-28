@@ -1,0 +1,32 @@
+/*
+ * XREFs of ?GetInputLanguagesForSID@UserLanguages@@CA?AV?$vector@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@V?$allocator@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@2@@std@@PEAX@Z @ 0x18011117C
+ * Callers:
+ *     ?GetInputLanguagesForUser@UserLanguages@@CA?AV?$vector@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@V?$allocator@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@2@@std@@AEBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@3@@Z @ 0x18011121C (-GetInputLanguagesForUser@UserLanguages@@CA-AV-$vector@$$CBV-$basic_string@GU-$char_traits@G@std.c)
+ * Callees:
+ *     ?VectorFromDelimitedString@@YA?AV?$vector@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@V?$allocator@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@2@@std@@PEBGG@Z @ 0x180112AEC (-VectorFromDelimitedString@@YA-AV-$vector@$$CBV-$basic_string@GU-$char_traits@G@std@@V-$allocato.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+_QWORD *__fastcall UserLanguages::GetInputLanguagesForSID(_QWORD *a1, __int64 a2)
+{
+  PCWSTR StringRawBuffer; // rax
+  HSTRING string; // [rsp+50h] [rbp+18h] BYREF
+
+  string = 0LL;
+  WindowsDeleteString(0LL);
+  string = 0LL;
+  if ( (int)GetUserLanguagesForUser(a2, 59LL, &string) >= 0 )
+  {
+    StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
+    VectorFromDelimitedString(a1, StringRawBuffer);
+  }
+  else
+  {
+    *a1 = 0LL;
+    a1[1] = 0LL;
+    a1[2] = 0LL;
+  }
+  if ( string )
+    WindowsDeleteString(string);
+  return a1;
+}

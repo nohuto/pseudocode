@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?GetPendingItem@CDesktopBrowser@@UEAAJAEBU_GUID@@PEAPEAX@Z @ 0x1800F7570
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CDesktopBrowser::GetPendingItem(CDesktopBrowser *this, const struct _GUID *a2, void **a3)
+{
+  *a3 = 0LL;
+  return 2147500033LL;
+}

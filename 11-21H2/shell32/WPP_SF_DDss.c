@@ -1,0 +1,31 @@
+/*
+ * XREFs of WPP_SF_DDss @ 0x1804F6A4C
+ * Callers:
+ *     ?_RotateAndReuseRealizedTilesByConflictRange@IndividualConflictsDialogHWNDElement@@AEAAJKK@Z @ 0x1804F5618 (-_RotateAndReuseRealizedTilesByConflictRange@IndividualConflictsDialogHWNDElement@@AEAAJKK@Z.c)
+ * Callees:
+ *     __security_check_cookie @ 0x180109700 (__security_check_cookie.c)
+ */
+
+__int64 __fastcall WPP_SF_DDss(__int64 a1, __int64 a2, __int64 a3, int a4, char a5, __int64 a6, __int64 a7)
+{
+  __int64 v7; // rax
+  __int64 v9; // rcx
+  int v11; // [rsp+70h] [rbp-18h] BYREF
+
+  v7 = -1LL;
+  v11 = a4;
+  if ( a7 )
+  {
+    v9 = -1LL;
+    do
+      ++v9;
+    while ( *(_BYTE *)(a7 + v9) );
+  }
+  if ( a6 )
+  {
+    do
+      ++v7;
+    while ( *(_BYTE *)(a6 + v7) );
+  }
+  return EtwTraceMessage(a1, 43LL, &WPP_9954b63f79f03dbefdd005ae1693b875_Traceguids, 54LL, &v11);
+}

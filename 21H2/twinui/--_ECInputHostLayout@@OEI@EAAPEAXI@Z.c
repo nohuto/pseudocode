@@ -1,0 +1,12 @@
+/*
+ * XREFs of ??_ECInputHostLayout@@OEI@EAAPEAXI@Z @ 0x1800F05A0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void *__fastcall CInputHostLayout::`vector deleting destructor'(__int64 a1, unsigned int a2)
+{
+  return CInputHostLayout::`scalar deleting destructor'((CInputHostLayout *)(a1 - 72), a2);
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CDCompCustomPaintThumbnail::CustomPaint_::_1_::dtor$0_0 @ 0x1801CFC1B
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CDCompCustomPaintThumbnail::CustomPaint_::_1_::dtor_0_0(__int64 a1, __int64 a2)
+{
+  CDCompAbstractThumbnail::CAutoBatcher::~CAutoBatcher((CDCompAbstractThumbnail::CAutoBatcher *)(a2 + 72));
+}

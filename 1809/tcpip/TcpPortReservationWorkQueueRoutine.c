@@ -1,0 +1,157 @@
+/*
+ * XREFs of TcpPortReservationWorkQueueRoutine @ 0x1C00D5090
+ * Callers:
+ *     TcpSetSockOptEndpoint @ 0x1C004C4C8 (TcpSetSockOptEndpoint.c)
+ * Callees:
+ *     InetGetCompartmentContext @ 0x1C0096C1C (InetGetCompartmentContext.c)
+ *     TcpDereferenceEndpoint @ 0x1C009B6BC (TcpDereferenceEndpoint.c)
+ *     InetVerifyAccessToPortReservation @ 0x1C00D57D8 (InetVerifyAccessToPortReservation.c)
+ *     AcquirePortReservationWithFlags @ 0x1C00D9CE8 (AcquirePortReservationWithFlags.c)
+ *     __security_check_cookie @ 0x1C00E2880 (__security_check_cookie.c)
+ *     McTemplateK0qqhhx @ 0x1C00E3270 (McTemplateK0qqhhx.c)
+ *     _guard_dispatch_icall_nop @ 0x1C00E5800 (_guard_dispatch_icall_nop.c)
+ *     InetReleasePortReservation @ 0x1C01BC0A8 (InetReleasePortReservation.c)
+ */
+
+__int64 __fastcall TcpPortReservationWorkQueueRoutine(_QWORD *a1)
+{
+  _QWORD *v2; // r14
+  unsigned __int64 v3; // rcx
+  int v4; // edx
+  __int64 v5; // rsi
+  __int16 *v6; // rcx
+  __int16 v7; // r13
+  PERESOURCE *CompartmentContext; // rax
+  signed int v9; // edi
+  unsigned int v10; // eax
+  __int64 v11; // rcx
+  unsigned int v12; // ebx
+  char v13; // al
+  __int64 v14; // rcx
+  __int64 v15; // rax
+  unsigned int ProcessId; // eax
+  __int64 v17; // rcx
+  unsigned int v18; // ebx
+  char ProcessStartKey; // al
+  PERESOURCE *v20; // rax
+  __int64 v21; // rbx
+  PERESOURCE *v22; // rax
+  __int64 v23; // rdx
+  __int64 v24; // r8
+  __int64 result; // rax
+  __int16 v26; // [rsp+40h] [rbp-40h]
+  __int64 v27; // [rsp+48h] [rbp-38h] BYREF
+  __int64 v28; // [rsp+50h] [rbp-30h]
+  _QWORD v29[2]; // [rsp+58h] [rbp-28h] BYREF
+  _QWORD v30[2]; // [rsp+68h] [rbp-18h] BYREF
+
+  do
+  {
+    v28 = 0LL;
+    v2 = a1;
+    v3 = a1[6];
+    a1 = (_QWORD *)*a1;
+    v4 = *((_DWORD *)v2 + 8);
+    v5 = v2[1];
+    if ( v4 == -1744830364 )
+    {
+      if ( v3 < 4 || v2[8] < 0x10uLL )
+        goto LABEL_16;
+      v6 = (__int16 *)v2[5];
+      v27 = 0LL;
+      v7 = v6[1];
+      v26 = *v6;
+      CompartmentContext = (PERESOURCE *)InetGetCompartmentContext(TcpCompartmentSet, **(_DWORD **)(v5 + 80));
+      v9 = AcquirePortReservationWithFlags(*CompartmentContext, *(PEPROCESS *)(v5 + 32), (__int64)&v27, 2);
+      if ( v9 < 0 )
+      {
+        if ( *((_DWORD *)&MICROSOFT_TCPIP_PROVIDER_Context + 9) == 1 && (Microsoft_Windows_TCPIPEnableBits & 8) != 0 )
+        {
+          ProcessId = (unsigned int)PsGetProcessId(*(PEPROCESS *)(v5 + 32));
+          v17 = *(_QWORD *)(v5 + 32);
+          v18 = ProcessId;
+          v30[0] = v5;
+          v30[1] = 0LL;
+          ProcessStartKey = PsGetProcessStartKey(v17);
+          McTemplateK0qqhhx(
+            (unsigned int)&MICROSOFT_TCPIP_PROVIDER_Context,
+            (unsigned int)&TCP_ENDPOINT_FAILED_PORT_RESERVATION,
+            (unsigned int)v30,
+            v18,
+            v9,
+            v26,
+            v7,
+            ProcessStartKey);
+        }
+      }
+      else
+      {
+        if ( *((_DWORD *)&MICROSOFT_TCPIP_PROVIDER_Context + 9) == 1 && (Microsoft_Windows_TCPIPEnableBits & 8) != 0 )
+        {
+          v10 = (unsigned int)PsGetProcessId(*(PEPROCESS *)(v5 + 32));
+          v11 = *(_QWORD *)(v5 + 32);
+          v12 = v10;
+          v29[0] = v5;
+          v29[1] = 0LL;
+          v13 = PsGetProcessStartKey(v11);
+          McTemplateK0qqhhx(
+            (unsigned int)&MICROSOFT_TCPIP_PROVIDER_Context,
+            (unsigned int)&TCP_ENDPOINT_ACQUIRE_PORT_RESERVATION,
+            (unsigned int)v29,
+            v12,
+            0,
+            v26,
+            v7,
+            v13);
+        }
+        v14 = v2[7];
+        v15 = v27;
+        v28 = 16LL;
+        *(_WORD *)v14 = v26;
+        *(_WORD *)(v14 + 2) = v7;
+        *(_QWORD *)(v14 + 8) = v15;
+      }
+    }
+    else
+    {
+      if ( v4 == -1744830363 )
+      {
+        if ( v3 >= 8 )
+        {
+          v20 = (PERESOURCE *)InetGetCompartmentContext(TcpCompartmentSet, **(_DWORD **)(v5 + 80));
+          v9 = (unsigned __int8)InetReleasePortReservation(*v20) == 0 ? 0xC000000D : 0;
+          goto LABEL_23;
+        }
+LABEL_16:
+        v9 = -1073741306;
+        goto LABEL_23;
+      }
+      if ( v3 < 8 )
+        goto LABEL_16;
+      v21 = *(_QWORD *)v2[5];
+      if ( !v21
+        || (v22 = (PERESOURCE *)InetGetCompartmentContext(TcpCompartmentSet, **(_DWORD **)(v5 + 80)),
+            v9 = InetVerifyAccessToPortReservation(*v22),
+            v9 >= 0) )
+      {
+        KeWaitForSingleObject((PVOID)(v5 + 232), Executive, 0, 0, 0LL);
+        if ( (*(_DWORD *)(v5 + 12) & 1) != 0 )
+        {
+          v9 = -1073741256;
+        }
+        else
+        {
+          *(_QWORD *)(v5 + 224) = v21;
+          v9 = 0;
+        }
+        KeReleaseSemaphore((PRKSEMAPHORE)(v5 + 232), 0, 1, 0);
+      }
+    }
+LABEL_23:
+    ((void (__fastcall *)(_QWORD, _QWORD, __int64))v2[2])(v2[3], (unsigned int)v9, v28);
+    TcpDereferenceEndpoint(v5, v23, v24);
+    result = FsbFree(v2);
+  }
+  while ( a1 );
+  return result;
+}

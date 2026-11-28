@@ -1,0 +1,39 @@
+/*
+ * XREFs of ??$CreateAndInit@VCPropertyButton@@H@DirectUI@@YAJHPEAVElement@0@PEAKPEAPEAV10@@Z @ 0x1803E6DA8
+ * Callers:
+ *     ?CreateInstance@?$ClassInfo@VCPropertyButton@@VButton3d@@V?$StandardCreator@VCPropertyButton@@@DirectUI@@@DirectUI@@UEAAJPEAVElement@2@PEAKPEAPEAV32@@Z @ 0x1803E6F50 (-CreateInstance@-$ClassInfo@VCPropertyButton@@VButton3d@@V-$StandardCreator@VCPropertyButton@@@D.c)
+ * Callees:
+ *     ?HAllocAndZero@DirectUI@@YAPEAX_K@Z @ 0x180060F60 (-HAllocAndZero@DirectUI@@YAPEAX_K@Z.c)
+ *     ??0Button3d@@QEAA@XZ @ 0x18009128C (--0Button3d@@QEAA@XZ.c)
+ */
+
+__int64 __fastcall DirectUI::CreateAndInit<CPropertyButton,int>(
+        __int64 a1,
+        struct DirectUI::Element *a2,
+        unsigned int *a3,
+        Button3d **a4)
+{
+  Button3d *v7; // rax
+  Button3d *v8; // rbx
+  int v9; // edi
+
+  *a4 = 0LL;
+  v7 = (Button3d *)DirectUI::HAllocAndZero((DirectUI *)0xD0);
+  v8 = v7;
+  if ( v7 )
+  {
+    Button3d::Button3d(v7);
+    *(_QWORD *)v8 = &CPropertyButton::`vftable';
+    *((_QWORD *)v8 + 25) = 0LL;
+    v9 = DirectUI::Button::Initialize(v8, 3u, a2, a3);
+    if ( v9 < 0 )
+      DirectUI::Element::Destroy(v8, 0);
+    else
+      *a4 = v8;
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return (unsigned int)v9;
+}

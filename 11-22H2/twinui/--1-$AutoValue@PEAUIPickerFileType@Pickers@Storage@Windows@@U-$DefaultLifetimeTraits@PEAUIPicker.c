@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??1?$AutoValue@PEAUIPickerFileType@Pickers@Storage@Windows@@U?$DefaultLifetimeTraits@PEAUIPickerFileType@Pickers@Storage@Windows@@@Internal@Collections@Foundation@4@@XWinRT@@QEAA@XZ @ 0x1803313B0
+ * Callers:
+ *     _Windows::Foundation::Collections::Internal::Vector_Windows::Storage::Pickers::IPickerFileType___Windows::Foundation::Collections::Internal::DefaultEqualityPredicate_Windows::Storage::Pickers::IPickerFileType____Windows::Foundation::Collections::Internal::DefaultLifetimeTraits_Windows::Storage::Pickers::IPickerFileType____Windows::Foundation::Collections::Internal::DefaultVectorOptions_Windows::Storage::Pickers::IPickerFileType_____::InsertAtInternal_::_1_::dtor$0 @ 0x180337D1B (_Windows--Foundation--Collections--Internal--Vector_Windows--Storage--Pickers--IPic_ea_180337D1B.c)
+ *     _Windows::Foundation::Collections::Internal::Vector_Windows::Storage::Pickers::IPickerFileType___Windows::Foundation::Collections::Internal::DefaultEqualityPredicate_Windows::Storage::Pickers::IPickerFileType____Windows::Foundation::Collections::Internal::DefaultLifetimeTraits_Windows::Storage::Pickers::IPickerFileType____Windows::Foundation::Collections::Internal::DefaultVectorOptions_Windows::Storage::Pickers::IPickerFileType_____::RemoveAtInternal_::_1_::dtor$0 @ 0x180340832 (_Windows--Foundation--Collections--Internal--Vector_Windows--Storage--Pickers--IPic_ea_180340832.c)
+ *     _Windows::Foundation::Collections::Internal::Vector_Windows::Storage::Pickers::IPickerFileType___Windows::Foundation::Collections::Internal::DefaultEqualityPredicate_Windows::Storage::Pickers::IPickerFileType____Windows::Foundation::Collections::Internal::DefaultLifetimeTraits_Windows::Storage::Pickers::IPickerFileType____Windows::Foundation::Collections::Internal::DefaultVectorOptions_Windows::Storage::Pickers::IPickerFileType_____::SetAt_::_1_::dtor$0 @ 0x1803413D4 (_Windows--Foundation--Collections--Internal--Vector_Windows--Storage--Pickers--IPic_ea_1803413D4.c)
+ *     _Windows::Foundation::Collections::Internal::Vector_Windows::Storage::Pickers::IPickerFileType___Windows::Foundation::Collections::Internal::DefaultEqualityPredicate_Windows::Storage::Pickers::IPickerFileType____Windows::Foundation::Collections::Internal::DefaultLifetimeTraits_Windows::Storage::Pickers::IPickerFileType____Windows::Foundation::Collections::Internal::DefaultVectorOptions_Windows::Storage::Pickers::IPickerFileType_____::SetAt_::_1_::dtor$1 @ 0x1803413E0 (_Windows--Foundation--Collections--Internal--Vector_Windows--Storage--Pickers--IPic_ea_1803413E0.c)
+ * Callees:
+ *     ??$Destroy@UIPickerFileType@Pickers@Storage@Windows@@@InterfaceLifetimeTraits@XWinRT@@SAXPEAPEAUIPickerFileType@Pickers@Storage@Windows@@@Z @ 0x18032EFF4 (--$Destroy@UIPickerFileType@Pickers@Storage@Windows@@@InterfaceLifetimeTraits@XWinRT@@SAXPEAPEAU.c)
+ */
+
+__int64 __fastcall XWinRT::AutoValue<Windows::Storage::Pickers::IPickerFileType *,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Storage::Pickers::IPickerFileType *>>::~AutoValue<Windows::Storage::Pickers::IPickerFileType *,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::Storage::Pickers::IPickerFileType *>>(
+        __int64 *a1)
+{
+  return XWinRT::InterfaceLifetimeTraits::Destroy<Windows::Storage::Pickers::IPickerFileType>(a1);
+}

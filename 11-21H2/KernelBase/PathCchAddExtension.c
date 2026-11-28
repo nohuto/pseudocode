@@ -1,0 +1,71 @@
+/*
+ * XREFs of PathCchAddExtension @ 0x180082FD0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?StringCchCopyW@@YAJPEAG_KPEBG@Z @ 0x18003E3D0 (-StringCchCopyW@@YAJPEAG_KPEBG@Z.c)
+ *     ?IsExtendedLengthDosDevicePath@@YA_NPEBG@Z @ 0x18003E948 (-IsExtendedLengthDosDevicePath@@YA_NPEBG@Z.c)
+ *     PathCchFindExtension @ 0x180062050 (PathCchFindExtension.c)
+ *     ?StringCchCopyExW@@YAJPEAG_KPEBGPEAPEAGPEA_KK@Z @ 0x18006A670 (-StringCchCopyExW@@YAJPEAG_KPEBGPEAPEAGPEA_KK@Z.c)
+ *     ?IsValidExtensionWorker@@YA_NPEBG@Z @ 0x180083100 (-IsValidExtensionWorker@@YA_NPEBG@Z.c)
+ */
+
+HRESULT __stdcall PathCchAddExtension(PWSTR pszPath, size_t cchPath, PCWSTR pszExt)
+{
+  size_t v4; // rbx
+  bool v6; // bp
+  HRESULT result; // eax
+  PCWSTR v8; // rdi
+  char *v9; // rcx
+  unsigned __int64 v10; // rdx
+  bool v11; // zf
+  PCWSTR ppszExt; // [rsp+60h] [rbp+8h] BYREF
+  unsigned __int64 v13; // [rsp+78h] [rbp+20h] BYREF
+
+  v4 = cchPath;
+  if ( !pszPath || cchPath - 1 > 0x7FFF || !IsValidExtensionWorker((wchar_t *)pszExt) )
+    return -2147024809;
+  v6 = IsExtendedLengthDosDevicePath(pszPath);
+  if ( !v6 && v4 > 0x104 )
+    v4 = 260LL;
+  ppszExt = 0LL;
+  result = PathCchFindExtension(pszPath, v4, &ppszExt);
+  if ( result >= 0 )
+  {
+    v8 = ppszExt;
+    if ( *ppszExt )
+      return 1;
+    if ( !*pszExt || *pszExt == 46 && !pszExt[1] )
+      return 0;
+    v9 = (char *)ppszExt;
+    v10 = v4 - (ppszExt - pszPath);
+    v11 = *pszExt == 46;
+    v13 = v10;
+    if ( !v11 )
+    {
+      result = StringCchCopyExW((STRSAFE_LPWSTR)ppszExt, v10, L".", (unsigned __int16 **)&ppszExt, &v13, 0);
+      if ( result < 0 )
+      {
+LABEL_14:
+        if ( result != -2147024774 )
+          return result;
+        *v8 = 0;
+        if ( v6 )
+        {
+          if ( v4 != 0x8000 )
+            return result;
+        }
+        else if ( v4 != 260 )
+        {
+          return result;
+        }
+        return -2147024690;
+      }
+      v9 = (char *)ppszExt;
+      v10 = v13;
+    }
+    result = StringCchCopyW(v9, v10, (char *)pszExt);
+    goto LABEL_14;
+  }
+  return result;
+}

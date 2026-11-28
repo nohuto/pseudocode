@@ -1,0 +1,12 @@
+/*
+ * XREFs of SystemSettings::DataModel::_dynamic_atexit_destructor_for__g_CBatterySaverUsageDataSingleton__ @ 0x180016CF0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void SystemSettings::DataModel::_dynamic_atexit_destructor_for__g_CBatterySaverUsageDataSingleton__()
+{
+  SystemSettings::DataModel::CBatterySaverUsageDataSingleton::~CBatterySaverUsageDataSingleton((void **)&SystemSettings::DataModel::g_CBatterySaverUsageDataSingleton);
+}

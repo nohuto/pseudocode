@@ -1,0 +1,46 @@
+/*
+ * XREFs of ?_RestoreChangeCallback@CRegistryChangeListener@@AEAAJXZ @ 0x180176994
+ * Callers:
+ *     ?Exec@CRegistryChangeListener@@UEAAJPEBU_GUID@@KKPEAUtagVARIANT@@1@Z @ 0x180176580 (-Exec@CRegistryChangeListener@@UEAAJPEBU_GUID@@KKPEAUtagVARIANT@@1@Z.c)
+ *     ?_Initialize@CRegistryChangeListener@@QEAAJPEAUHKEY__@@PEBGW4REGISTRY_LISTENER_FLAGS@@P6AXPEAX@Z3@Z @ 0x1801767A0 (-_Initialize@CRegistryChangeListener@@QEAAJPEAUHKEY__@@PEBGW4REGISTRY_LISTENER_FLAGS@@P6AXPEAX@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+int __fastcall CRegistryChangeListener::_RestoreChangeCallback(CRegistryChangeListener *this)
+{
+  HKEY *phkResult; // rbx
+  int result; // eax
+  const WCHAR *v4; // rdx
+  bool v5; // sf
+
+  phkResult = (HKEY *)((char *)this + 32);
+  if ( (*((_BYTE *)this + 88) & 1) == 0
+    || RegQueryInfoKeyW(*phkResult, 0LL, 0LL, 0LL, 0LL, 0LL, 0LL, 0LL, 0LL, 0LL, 0LL, 0LL) != 1018 )
+  {
+    goto LABEL_3;
+  }
+  RegCloseKey(*phkResult);
+  v4 = (const WCHAR *)*((_QWORD *)this + 10);
+  *phkResult = 0LL;
+  result = RegCreateKeyExW(HKEY_CURRENT_USER, v4, 0, 0LL, 0, 0x20019u, 0LL, phkResult, 0LL);
+  v5 = result < 0;
+  if ( result > 0 )
+  {
+    result = (unsigned __int16)result | 0x80070000;
+    v5 = result < 0;
+  }
+  if ( !v5 )
+  {
+LABEL_3:
+    result = RegNotifyChangeKeyValue(
+               *phkResult,
+               (*((_BYTE *)this + 88) & 2) != 0,
+               ((*((_DWORD *)this + 22) & 4) != 0) + 4,
+               *((HANDLE *)this + 3),
+               1);
+    if ( result > 0 )
+      return (unsigned __int16)result | 0x80070000;
+  }
+  return result;
+}

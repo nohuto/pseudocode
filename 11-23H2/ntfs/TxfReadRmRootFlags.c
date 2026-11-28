@@ -1,0 +1,25 @@
+/*
+ * XREFs of TxfReadRmRootFlags @ 0x1C01A6AC8
+ * Callers:
+ *     TxfFsctlQueryRmInformation @ 0x1C0183EB8 (TxfFsctlQueryRmInformation.c)
+ *     TxfStartRm @ 0x1C01981E0 (TxfStartRm.c)
+ *     TxfFsctlTransactionActive @ 0x1C02803C8 (TxfFsctlTransactionActive.c)
+ * Callees:
+ *     TxfReadTxfDataAttribute @ 0x1C01A6B3C (TxfReadTxfDataAttribute.c)
+ */
+
+char __fastcall TxfReadRmRootFlags(__int64 a1, __int64 a2, _DWORD *a3)
+{
+  char result; // al
+  _BYTE v5[48]; // [rsp+20h] [rbp-48h] BYREF
+  __int64 v6; // [rsp+50h] [rbp-18h]
+
+  v6 = 0LL;
+  result = TxfReadTxfDataAttribute(a1, a2, v5);
+  if ( result )
+  {
+    *a3 = v6 & 0xFFF00000;
+    return 1;
+  }
+  return result;
+}

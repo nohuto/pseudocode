@@ -1,0 +1,25 @@
+/*
+ * XREFs of HidpSetRegistryValue @ 0x1C0017354
+ * Callers:
+ *     HidpAddDevice @ 0x1C0034A40 (HidpAddDevice.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall HidpSetRegistryValue(PDEVICE_OBJECT DeviceObject, const WCHAR *a2, __int64 a3, void *a4)
+{
+  NTSTATUS v6; // ebx
+  HANDLE DeviceRegKey; // [rsp+30h] [rbp-28h] BYREF
+  _UNICODE_STRING ValueName; // [rsp+38h] [rbp-20h] BYREF
+
+  DeviceRegKey = 0LL;
+  ValueName = 0LL;
+  RtlInitUnicodeString(&ValueName, a2);
+  v6 = IoOpenDeviceRegistryKey(DeviceObject, 1u, 0x1F0000u, &DeviceRegKey);
+  if ( v6 >= 0 )
+  {
+    v6 = ZwSetValueKey(DeviceRegKey, &ValueName, 0, 4u, a4, 4u);
+    ZwClose(DeviceRegKey);
+  }
+  return (unsigned int)v6;
+}

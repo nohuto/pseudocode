@@ -1,0 +1,43 @@
+/*
+ * XREFs of ??$?0AEBUpiecewise_construct_t@std@@V?$tuple@$$QEAUProviderPackedKeywordPair@ETWConsumer@Diagnostics@Microsoft@@@1@V?$tuple@$$V@1@@?$_Tree_temp_node@V?$allocator@U?$_Tree_node@U?$pair@$$CBUProviderPackedKeywordPair@ETWConsumer@Diagnostics@Microsoft@@K@std@@PEAX@std@@@std@@@std@@QEAA@AEAV?$allocator@U?$_Tree_node@U?$pair@$$CBUProviderPackedKeywordPair@ETWConsumer@Diagnostics@Microsoft@@K@std@@PEAX@std@@@1@PEAU?$_Tree_node@U?$pair@$$CBUProviderPackedKeywordPair@ETWConsumer@Diagnostics@Microsoft@@K@std@@PEAX@1@AEBUpiecewise_construct_t@1@$$QEAV?$tuple@$$QEAUProviderPackedKeywordPair@ETWConsumer@Diagnostics@Microsoft@@@1@$$QEAV?$tuple@$$V@1@@Z @ 0x18004D9D4
+ * Callers:
+ *     ?LogConsumerDroppedTrigger@ETWConsumer@Diagnostics@Microsoft@@AEAAXAEBVETWTriggerInst@23@_K@Z @ 0x18004C0D0 (-LogConsumerDroppedTrigger@ETWConsumer@Diagnostics@Microsoft@@AEAAXAEBVETWTriggerInst@23@_K@Z.c)
+ * Callees:
+ *     ??$?0$$QEAUProviderPackedKeywordPair@ETWConsumer@Diagnostics@Microsoft@@$$Z$$V@?$pair@$$CBUProviderPackedKeywordPair@ETWConsumer@Diagnostics@Microsoft@@K@std@@QEAA@Upiecewise_construct_t@1@V?$tuple@$$QEAUProviderPackedKeywordPair@ETWConsumer@Diagnostics@Microsoft@@@1@V?$tuple@$$V@1@@Z @ 0x18004DBB4 (--$-0$$QEAUProviderPackedKeywordPair@ETWConsumer@Diagnostics@Microsoft@@$$Z$$V@-$pair@$$CBUProvi.c)
+ *     ??$_Allocate@$0BA@U_Default_allocate_traits@std@@@std@@YAPEAX_K@Z @ 0x1801CEFC4 (--$_Allocate@$0BA@U_Default_allocate_traits@std@@@std@@YAPEAX_K@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+_QWORD *std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<Microsoft::Diagnostics::ETWConsumer::ProviderPackedKeywordPair const,unsigned long>,void *>>>::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<Microsoft::Diagnostics::ETWConsumer::ProviderPackedKeywordPair const,unsigned long>,void *>>>(
+        _QWORD *a1,
+        __int64 a2,
+        __int64 a3,
+        ...)
+{
+  __int64 v5; // rax
+  __int64 i; // rcx
+  __int64 v8; // [rsp+48h] [rbp+20h] BYREF
+  va_list va; // [rsp+48h] [rbp+20h]
+  __int64 *v10; // [rsp+50h] [rbp+28h]
+  va_list va1; // [rsp+58h] [rbp+30h] BYREF
+
+  va_start(va1, a3);
+  va_start(va, a3);
+  v8 = va_arg(va1, _QWORD);
+  v10 = va_arg(va1, __int64 *);
+  *a1 = a2;
+  a1[1] = 0LL;
+  v5 = std::_Allocate<16,std::_Default_allocate_traits>(56LL);
+  a1[1] = v5;
+  v8 = *v10;
+  ____0__QEAUProviderPackedKeywordPair_ETWConsumer_Diagnostics_Microsoft____Z__V___pair___CBUProviderPackedKeywordPair_ETWConsumer_Diagnostics_Microsoft__K_std__QEAA_Upiecewise_construct_t_1_V__tuple___QEAUProviderPackedKeywordPair_ETWConsumer_Diagnostics_Microsoft___1_V__tuple___V_1__Z(
+    v5 + 28,
+    v10,
+    (__int64 *)va);
+  *(_QWORD *)a1[1] = a3;
+  *(_QWORD *)(a1[1] + 8LL) = a3;
+  *(_QWORD *)(a1[1] + 16LL) = a3;
+  for ( i = 0LL; i < 2; ++i )
+    *(_BYTE *)(a1[1] + i + 24) = 0;
+  return a1;
+}

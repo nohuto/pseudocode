@@ -1,0 +1,40 @@
+/*
+ * XREFs of NtfsSetVcbDirtyFlag @ 0x1C0222100
+ * Callers:
+ *     NtfsPostVcbIsCorrupt @ 0x1C00550D0 (NtfsPostVcbIsCorrupt.c)
+ *     NtfsMarkVolumeDirty @ 0x1C01C4298 (NtfsMarkVolumeDirty.c)
+ * Callees:
+ *     NtfsSetVolumeInformationFlags @ 0x1C0027AD4 (NtfsSetVolumeInformationFlags.c)
+ *     NtfsForceFullChkdsk @ 0x1C01AB7B8 (NtfsForceFullChkdsk.c)
+ */
+
+void __fastcall NtfsSetVcbDirtyFlag(__int64 a1, __int64 a2, __int64 a3, int a4, char a5, unsigned __int16 a6)
+{
+  int v7; // edx
+  unsigned __int16 v9; // bx
+  __int16 v10; // ax
+
+  v7 = *(_DWORD *)(a2 + 4);
+  if ( (v7 & 8) != 0 )
+  {
+    if ( *(_BYTE *)(a2 + 5200) )
+      return;
+    v9 = a6;
+    v10 = a6 & 0x40;
+    if ( (a6 & 0x40) == 0 )
+      return;
+  }
+  else
+  {
+    v9 = a6;
+    v10 = a6 & 0x40;
+  }
+  if ( (v7 & 0x2000000) == 0 )
+  {
+    _InterlockedOr((volatile signed __int32 *)(a2 + 4), 8u);
+    *(_BYTE *)(a2 + 5200) = v10 != 0;
+    NtfsForceFullChkdsk(a1, a5 != 0 ? 0x802 : 0, a3, a4 | 0x10000000);
+    if ( v9 )
+      NtfsSetVolumeInformationFlags(a1, a2, v9, v9, 0, 0LL);
+  }
+}

@@ -1,37 +1,37 @@
 /*
- * XREFs of ?PmGetRegistryId@@YAJPEAU_DEVICE_EXTENSION@@PEAU_GUID@@@Z @ 0x1C0021DEC
+ * XREFs of ?PmGetRegistryId@@YAJPEAU_DEVICE_EXTENSION@@PEAU_GUID@@@Z @ 0x1C002329C
  * Callers:
- *     ?PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z @ 0x1C0008570 (-PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z.c)
+ *     ?PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z @ 0x1C00085C0 (-PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z.c)
  * Callees:
- *     __security_check_cookie @ 0x1C000B3D0 (__security_check_cookie.c)
- *     memset @ 0x1C000BA40 (memset.c)
- *     ?PmOpenDeviceParameter@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAX@Z @ 0x1C0022170 (-PmOpenDeviceParameter@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAX@Z.c)
+ *     __security_check_cookie @ 0x1C000B440 (__security_check_cookie.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
+ *     ?PmOpenDeviceParameter@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAX@Z @ 0x1C0023620 (-PmOpenDeviceParameter@@YAJPEAU_DEVICE_EXTENSION@@PEAPEAX@Z.c)
  */
 
 __int64 __fastcall PmGetRegistryId(struct _DEVICE_EXTENSION *a1, struct _GUID *a2)
 {
   NTSTATUS v4; // ebx
-  int RegistryValues; // eax
+  NTSTATUS RegistryValues; // eax
   NTSTATUS v6; // eax
   PCWSTR Path; // [rsp+30h] [rbp-69h] BYREF
-  struct _UNICODE_STRING GuidString; // [rsp+38h] [rbp-61h] BYREF
-  _QWORD v10[14]; // [rsp+50h] [rbp-49h] BYREF
+  _UNICODE_STRING GuidString; // [rsp+38h] [rbp-61h] BYREF
+  _RTL_QUERY_REGISTRY_TABLE QueryTable[2]; // [rsp+50h] [rbp-49h] BYREF
   UUID Uuid; // [rsp+C0h] [rbp+27h] BYREF
 
   Path = 0LL;
   Uuid = 0LL;
   GuidString = 0LL;
-  memset(v10, 0, sizeof(v10));
+  memset(QueryTable, 0, sizeof(QueryTable));
   *a2 = GUID_NULL;
   v4 = PmOpenDeviceParameter(a1, (void **)&Path);
   if ( v4 >= 0 )
   {
-    v10[0] = 0LL;
-    v10[2] = L"DiskId";
-    v10[3] = &GuidString;
-    LODWORD(v10[1]) = 292;
-    LODWORD(v10[4]) = 0x1000000;
-    RegistryValues = RtlQueryRegistryValuesEx(0x40000000LL, Path, v10);
+    QueryTable[0].QueryRoutine = 0LL;
+    QueryTable[0].Name = (PWSTR)L"DiskId";
+    QueryTable[0].EntryContext = &GuidString;
+    QueryTable[0].Flags = 292;
+    QueryTable[0].DefaultType = 0x1000000;
+    RegistryValues = RtlQueryRegistryValuesEx(0x40000000u, Path, QueryTable, 0LL, 0LL);
     v4 = RegistryValues;
     if ( RegistryValues >= 0 )
     {

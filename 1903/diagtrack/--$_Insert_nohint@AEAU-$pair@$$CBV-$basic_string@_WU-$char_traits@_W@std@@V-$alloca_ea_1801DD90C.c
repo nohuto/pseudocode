@@ -1,0 +1,147 @@
+/*
+ * XREFs of ??$_Insert_nohint@AEAU?$pair@$$CBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$unique_ptr@VTenant@Diagnostics@Microsoft@@U?$default_delete@VTenant@Diagnostics@Microsoft@@@std@@@2@@std@@PEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$unique_ptr@VTenant@Diagnostics@Microsoft@@U?$default_delete@VTenant@Diagnostics@Microsoft@@@std@@@2@@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$unique_ptr@VTenant@Diagnostics@Microsoft@@U?$default_delete@VTenant@Diagnostics@Microsoft@@@std@@@2@U?$less@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$unique_ptr@VTenant@Diagnostics@Microsoft@@U?$default_delete@VTenant@Diagnostics@Microsoft@@@std@@@2@@std@@@2@$0A@@std@@@std@@IEAA?AU?$pair@V?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$unique_ptr@VTenant@Diagnostics@Microsoft@@U?$default_delete@VTenant@Diagnostics@Microsoft@@@std@@@2@@std@@@std@@@std@@@std@@_N@1@_NAEAU?$pair@$$CBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$unique_ptr@VTenant@Diagnostics@Microsoft@@U?$default_delete@VTenant@Diagnostics@Microsoft@@@std@@@2@@1@PEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$unique_ptr@VTenant@Diagnostics@Microsoft@@U?$default_delete@VTenant@Diagnostics@Microsoft@@@std@@@2@@std@@PEAX@1@@Z @ 0x1801DD90C
+ * Callers:
+ *     ??$emplace@V?$basic_string_view@_WU?$char_traits@_W@std@@@std@@V?$unique_ptr@VTenant@Diagnostics@Microsoft@@U?$default_delete@VTenant@Diagnostics@Microsoft@@@std@@@2@@?$_Tree@V?$_Tmap_traits@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$unique_ptr@VTenant@Diagnostics@Microsoft@@U?$default_delete@VTenant@Diagnostics@Microsoft@@@std@@@2@U?$less@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$unique_ptr@VTenant@Diagnostics@Microsoft@@U?$default_delete@VTenant@Diagnostics@Microsoft@@@std@@@2@@std@@@2@$0A@@std@@@std@@QEAA?AU?$pair@V?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$unique_ptr@VTenant@Diagnostics@Microsoft@@U?$default_delete@VTenant@Diagnostics@Microsoft@@@std@@@2@@std@@@std@@@std@@@std@@_N@1@$$QEAV?$basic_string_view@_WU?$char_traits@_W@std@@@1@$$QEAV?$unique_ptr@VTenant@Diagnostics@Microsoft@@U?$default_delete@VTenant@Diagnostics@Microsoft@@@std@@@1@@Z @ 0x1801DDAE4 (--$emplace@V-$basic_string_view@_WU-$char_traits@_W@std@@@std@@V-$unique_ptr@VTenant@Diagnostics.c)
+ * Callees:
+ *     ??$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z @ 0x180004DF0 (--$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x180023B60 (_guard_dispatch_icall_nop.c)
+ *     ?_Tidy_deallocate@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEAAXXZ @ 0x1800350BC (-_Tidy_deallocate@-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@QEAAXXZ.c)
+ *     ?compare@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEBAHAEBV12@@Z @ 0x18004D16C (-compare@-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@QEBAHAEBV12@@Z.c)
+ *     ??$_Insert_at@AEAU?$pair@$$CBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$unique_ptr@VTenant@Diagnostics@Microsoft@@U?$default_delete@VTenant@Diagnostics@Microsoft@@@std@@@2@@std@@PEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$unique_ptr@VTenant@Diagnostics@Microsoft@@U?$default_delete@VTenant@Diagnostics@Microsoft@@@std@@@2@@std@@PEAX@2@@?$_Tree@V?$_Tmap_traits@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$unique_ptr@VTenant@Diagnostics@Microsoft@@U?$default_delete@VTenant@Diagnostics@Microsoft@@@std@@@2@U?$less@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$unique_ptr@VTenant@Diagnostics@Microsoft@@U?$default_delete@VTenant@Diagnostics@Microsoft@@@std@@@2@@std@@@2@$0A@@std@@@std@@IEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$unique_ptr@VTenant@Diagnostics@Microsoft@@U?$default_delete@VTenant@Diagnostics@Microsoft@@@std@@@2@@std@@@std@@@std@@@1@_NPEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$unique_ptr@VTenant@Diagnostics@Microsoft@@U?$default_delete@VTenant@Diagnostics@Microsoft@@@std@@@2@@std@@PEAX@1@AEAU?$pair@$$CBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$unique_ptr@VTenant@Diagnostics@Microsoft@@U?$default_delete@VTenant@Diagnostics@Microsoft@@@std@@@2@@1@1@Z @ 0x1801DD7A0 (--$_Insert_at@AEAU-$pair@$$CBV-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_ea_1801DD7A0.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall std::_Tree<std::_Tmap_traits<std::wstring,std::unique_ptr<Microsoft::Diagnostics::Tenant>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::unique_ptr<Microsoft::Diagnostics::Tenant>>>,0>>::_Insert_nohint<std::pair<std::wstring const,std::unique_ptr<Microsoft::Diagnostics::Tenant>> &,std::_Tree_node<std::pair<std::wstring const,std::unique_ptr<Microsoft::Diagnostics::Tenant>>,void *> *>(
+        __int64 *a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4,
+        _QWORD *a5)
+{
+  _QWORD *v8; // r15
+  __int64 v9; // rdi
+  __int64 v10; // rbx
+  unsigned int v11; // r14d
+  int v12; // eax
+  __int64 v13; // rbx
+  __int64 v14; // rcx
+  __int64 v15; // rcx
+  __int64 result; // rax
+  __int64 v17; // rax
+  __int64 v18; // rax
+  __int64 v19; // rdx
+  int v20; // eax
+  void *v21; // rdi
+  void (__fastcall ***v22)(_QWORD, __int64); // rcx
+  int v23; // [rsp+20h] [rbp-48h]
+  __int64 v24; // [rsp+70h] [rbp+8h] BYREF
+
+  v8 = (_QWORD *)*a1;
+  v9 = *a1;
+  v10 = *(_QWORD *)(*a1 + 8);
+  LOBYTE(v11) = 1;
+  while ( !*(_BYTE *)(v10 + 25) )
+  {
+    v9 = v10;
+    LOBYTE(v12) = std::wstring::compare(a4, v10 + 32);
+    v11 = (unsigned int)v12 >> 31;
+    if ( v12 >= 0 )
+      v10 = *(_QWORD *)(v10 + 16);
+    else
+      v10 = *(_QWORD *)v10;
+  }
+  try
+  {
+    v13 = v9;
+    v14 = v9;
+    if ( (_BYTE)v11 )
+    {
+      if ( v9 == *v8 )
+      {
+        *(_QWORD *)a2 = *std::_Tree<std::_Tmap_traits<std::wstring,std::unique_ptr<Microsoft::Diagnostics::Tenant>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::unique_ptr<Microsoft::Diagnostics::Tenant>>>,0>>::_Insert_at<std::pair<std::wstring const,std::unique_ptr<Microsoft::Diagnostics::Tenant>> &,std::_Tree_node<std::pair<std::wstring const,std::unique_ptr<Microsoft::Diagnostics::Tenant>>,void *> *>(
+                           a1,
+                           &v24,
+                           1,
+                           (_QWORD *)v9,
+                           v23,
+                           (__int64)a5);
+        *(_BYTE *)(a2 + 8) = 1;
+        return a2;
+      }
+      if ( *(_BYTE *)(v9 + 25) )
+      {
+        v13 = *(_QWORD *)(v9 + 16);
+      }
+      else
+      {
+        v17 = *(_QWORD *)v9;
+        if ( *(_BYTE *)(*(_QWORD *)v9 + 25LL) )
+        {
+          v18 = *(_QWORD *)(v9 + 8);
+          if ( !*(_BYTE *)(v18 + 25) )
+          {
+            v19 = v9;
+            do
+            {
+              v14 = v19;
+              if ( v19 != *(_QWORD *)v18 )
+                break;
+              v13 = v18;
+              v18 = *(_QWORD *)(v18 + 8);
+              v19 = v13;
+              v14 = v13;
+            }
+            while ( !*(_BYTE *)(v18 + 25) );
+          }
+          if ( !*(_BYTE *)(v13 + 25) )
+          {
+            v13 = v18;
+            v14 = v18;
+          }
+          goto LABEL_21;
+        }
+        do
+        {
+          v13 = v17;
+          v17 = *(_QWORD *)(v17 + 16);
+        }
+        while ( !*(_BYTE *)(v17 + 25) );
+      }
+      v14 = v13;
+    }
+LABEL_21:
+    LOBYTE(v20) = std::wstring::compare(v14 + 32, a4);
+    if ( v20 >= 0 )
+    {
+      v21 = a5;
+      v22 = (void (__fastcall ***)(_QWORD, __int64))a5[8];
+      if ( v22 )
+        (**v22)(v22, 1LL);
+      std::wstring::_Tidy_deallocate((__int64)v21 + 32);
+      std::_Deallocate<16,0>(v21, 0x48uLL);
+      *(_QWORD *)a2 = v13;
+      *(_BYTE *)(a2 + 8) = 0;
+      result = a2;
+    }
+    else
+    {
+      *(_QWORD *)a2 = *std::_Tree<std::_Tmap_traits<std::wstring,std::unique_ptr<Microsoft::Diagnostics::Tenant>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::unique_ptr<Microsoft::Diagnostics::Tenant>>>,0>>::_Insert_at<std::pair<std::wstring const,std::unique_ptr<Microsoft::Diagnostics::Tenant>> &,std::_Tree_node<std::pair<std::wstring const,std::unique_ptr<Microsoft::Diagnostics::Tenant>>,void *> *>(
+                         a1,
+                         &v24,
+                         v11,
+                         (_QWORD *)v9,
+                         v23,
+                         (__int64)a5);
+      *(_BYTE *)(a2 + 8) = 1;
+      result = a2;
+    }
+  }
+  catch ( ... )
+  {
+    std::_Tree<std::_Tmap_traits<std::wstring,std::unique_ptr<Microsoft::Diagnostics::Tenant>,std::less<std::wstring>,std::allocator<std::pair<std::wstring const,std::unique_ptr<Microsoft::Diagnostics::Tenant>>>,0>>::_Destroy_if_node(
+      v15,
+      a5);
+    throw;
+  }
+  return result;
+}

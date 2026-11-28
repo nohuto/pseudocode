@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?GetSamplingCategory@MarkupEventSettings@Diagnostics@Microsoft@@UEBA_KXZ @ 0x1802926C0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+unsigned __int64 __fastcall Microsoft::Diagnostics::MarkupEventSettings::GetSamplingCategory(
+        Microsoft::Diagnostics::MarkupEventSettings *this)
+{
+  return *((_QWORD *)this + 19);
+}

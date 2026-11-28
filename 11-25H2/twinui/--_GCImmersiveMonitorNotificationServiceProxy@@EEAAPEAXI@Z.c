@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??_GCImmersiveMonitorNotificationServiceProxy@@EEAAPEAXI@Z @ 0x1800CD3B0
+ * Callers:
+ *     ??_ECImmersiveMonitorNotificationServiceProxy@@GEI@EAAPEAXI@Z @ 0x180273730 (--_ECImmersiveMonitorNotificationServiceProxy@@GEI@EAAPEAXI@Z.c)
+ * Callees:
+ *     ??1CImmersiveMonitorNotificationServiceProxy@@EEAA@XZ @ 0x1800FF800 (--1CImmersiveMonitorNotificationServiceProxy@@EEAA@XZ.c)
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z @ 0x180111180 (--3@YAXPEAXAEBUnothrow_t@std@@@Z.c)
+ */
+
+CImmersiveMonitorNotificationServiceProxy *__fastcall CImmersiveMonitorNotificationServiceProxy::`scalar deleting destructor'(
+        CImmersiveMonitorNotificationServiceProxy *this,
+        char a2)
+{
+  CImmersiveMonitorNotificationServiceProxy::~CImmersiveMonitorNotificationServiceProxy(this);
+  if ( (a2 & 1) != 0 )
+    operator delete(this, (const struct std::nothrow_t *)0x108);
+  return this;
+}

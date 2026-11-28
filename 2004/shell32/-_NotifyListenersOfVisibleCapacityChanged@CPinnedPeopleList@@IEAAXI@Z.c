@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?_NotifyListenersOfVisibleCapacityChanged@CPinnedPeopleList@@IEAAXI@Z @ 0x18032C98C
+ * Callers:
+ *     ?SetVisiblePinCapacity@CPinnedPeopleList@@UEAAJI@Z @ 0x18032C4F0 (-SetVisiblePinCapacity@CPinnedPeopleList@@UEAAJI@Z.c)
+ * Callees:
+ *     __security_check_cookie @ 0x1801117C0 (__security_check_cookie.c)
+ *     memset_0 @ 0x180112B9C (memset_0.c)
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1801E04B8 (-_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ */
+
+void __fastcall CPinnedPeopleList::_NotifyListenersOfVisibleCapacityChanged(CPinnedPeopleList *this, int a2)
+{
+  int v3; // eax
+  _DWORD Buffer[24]; // [rsp+30h] [rbp-78h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+0h]
+
+  memset_0(Buffer, 0, 0x5CuLL);
+  Buffer[0] = 3;
+  Buffer[21] = a2;
+  v3 = RtlPublishWnfStateData(WNF_SHEL_PEOPLE_PINNED_LIST_CHANGED, 0LL, Buffer, 0x5Cu, 0LL) | 0x10000000;
+  if ( v3 < 0 )
+    wil::details::in1diag3::_Log_Hr(
+      retaddr,
+      343LL,
+      (__int64)"onecoreuap\\internal\\shell\\inc\\private\\SharedStorageSources\\PinnedPeople.cpp",
+      (const char *)(unsigned int)v3);
+}

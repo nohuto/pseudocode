@@ -1,0 +1,42 @@
+/*
+ * XREFs of ?RegSetCommonDatapointValue@CommonDatapoints@Microsoft@@CAJPEAUHKEY__@@KKPEAEK@Z @ 0x180062840
+ * Callers:
+ *     ?UpdateStaticCommonDatapointsInRegistry@CommonDatapoints@Microsoft@@SAJXZ @ 0x180062344 (-UpdateStaticCommonDatapointsInRegistry@CommonDatapoints@Microsoft@@SAJXZ.c)
+ * Callees:
+ *     ?StringCchPrintfW@@YAJPEAG_KPEBGZZ @ 0x1800629E0 (-StringCchPrintfW@@YAJPEAG_KPEBGZZ.c)
+ *     __security_check_cookie @ 0x180078680 (__security_check_cookie.c)
+ *     memset @ 0x180079ADE (memset.c)
+ */
+
+__int64 __fastcall Microsoft::CommonDatapoints::RegSetCommonDatapointValue(
+        HKEY hKey,
+        unsigned int a2,
+        DWORD a3,
+        unsigned __int8 *a4,
+        DWORD cbData)
+{
+  int v9; // ebx
+  LSTATUS v10; // eax
+  WCHAR ValueName[64]; // [rsp+30h] [rbp-C8h] BYREF
+
+  v9 = -2147024809;
+  memset(ValueName, 0, sizeof(ValueName));
+  if ( hKey )
+  {
+    if ( a4 )
+    {
+      if ( cbData )
+      {
+        v9 = StringCchPrintfW((unsigned __int16 *)ValueName, 0x40uLL, L"%u", a2);
+        if ( v9 >= 0 )
+        {
+          v10 = RegSetValueExW(hKey, ValueName, 0, a3, a4, cbData);
+          v9 = v10;
+          if ( v10 > 0 )
+            return (unsigned __int16)v10 | 0x80070000;
+        }
+      }
+    }
+  }
+  return (unsigned int)v9;
+}

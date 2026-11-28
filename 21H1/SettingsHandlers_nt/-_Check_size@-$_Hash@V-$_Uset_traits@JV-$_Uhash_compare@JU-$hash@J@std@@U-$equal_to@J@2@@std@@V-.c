@@ -1,0 +1,69 @@
+/*
+ * XREFs of ?_Check_size@?$_Hash@V?$_Uset_traits@JV?$_Uhash_compare@JU?$hash@J@std@@U?$equal_to@J@2@@std@@V?$allocator@J@2@$0A@@std@@@std@@IEAAXXZ @ 0x180038CD0
+ * Callers:
+ *     ??$_Insert@JU_Nil@std@@@?$_Hash@V?$_Uset_traits@JV?$_Uhash_compare@JU?$hash@J@std@@U?$equal_to@J@2@@std@@V?$allocator@J@2@$0A@@std@@@std@@IEAA?AU?$pair@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@J@std@@@std@@@std@@_N@1@$$QEAJU_Nil@1@@Z @ 0x180037988 (--$_Insert@JU_Nil@std@@@-$_Hash@V-$_Uset_traits@JV-$_Uhash_compare@JU-$hash@J@std@@U-$equal_to@J.c)
+ *     ??$_Insert@AEBJV?$_List_unchecked_const_iterator@V?$_List_val@U?$_List_simple_types@J@std@@@std@@U_Iterator_base0@2@@std@@@?$_Hash@V?$_Uset_traits@JV?$_Uhash_compare@JU?$hash@J@std@@U?$equal_to@J@2@@std@@V?$allocator@J@2@$0A@@std@@@std@@IEAA?AU?$pair@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@J@std@@@std@@@std@@_N@1@AEBJV?$_List_unchecked_const_iterator@V?$_List_val@U?$_List_simple_types@J@std@@@std@@U_Iterator_base0@2@@1@@Z @ 0x18003CC88 (--$_Insert@AEBJV-$_List_unchecked_const_iterator@V-$_List_val@U-$_List_simple_types@J@std@@@std@.c)
+ * Callees:
+ *     ?_Init@?$_Hash@V?$_Uset_traits@JV?$_Uhash_compare@JU?$hash@J@std@@U?$equal_to@J@2@@std@@V?$allocator@J@2@$0A@@std@@@std@@IEAAX_K@Z @ 0x1800322C4 (-_Init@-$_Hash@V-$_Uset_traits@JV-$_Uhash_compare@JU-$hash@J@std@@U-$equal_to@J@2@@std@@V-$alloc.c)
+ *     ??$_Insert@AEBJV?$_List_unchecked_const_iterator@V?$_List_val@U?$_List_simple_types@J@std@@@std@@U_Iterator_base0@2@@std@@@?$_Hash@V?$_Uset_traits@JV?$_Uhash_compare@JU?$hash@J@std@@U?$equal_to@J@2@@std@@V?$allocator@J@2@$0A@@std@@@std@@IEAA?AU?$pair@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@J@std@@@std@@@std@@_N@1@AEBJV?$_List_unchecked_const_iterator@V?$_List_val@U?$_List_simple_types@J@std@@@std@@U_Iterator_base0@2@@1@@Z @ 0x18003CC88 (--$_Insert@AEBJV-$_List_unchecked_const_iterator@V-$_List_val@U-$_List_simple_types@J@std@@@std@.c)
+ */
+
+void __fastcall std::_Hash<std::_Uset_traits<long,std::_Uhash_compare<long,std::hash<long>,std::equal_to<long>>,std::allocator<long>,0>>::_Check_size(
+        __int64 *a1)
+{
+  __int64 v1; // r8
+  unsigned __int64 v3; // rdx
+  float v4; // xmm0_4
+  __int64 v5; // rax
+  float v6; // xmm1_4
+  _QWORD *v7; // rax
+  __int64 v8; // rdi
+  __int64 v9; // rbx
+  _BYTE v10[24]; // [rsp+20h] [rbp-18h] BYREF
+
+  v1 = a1[1];
+  v3 = a1[6];
+  if ( v1 < 0 )
+  {
+    v5 = a1[1] & 1 | ((unsigned __int64)a1[1] >> 1);
+    v4 = (float)(int)v5 + (float)(int)v5;
+  }
+  else
+  {
+    v4 = (float)(int)v1;
+  }
+  if ( (v3 & 0x8000000000000000uLL) != 0LL )
+    v6 = (float)(int)(a1[6] & 1 | (v3 >> 1)) + (float)(int)(a1[6] & 1 | (v3 >> 1));
+  else
+    v6 = (float)(int)v3;
+  if ( (float)(v4 / v6) > *((float *)a1 + 14) )
+  {
+    if ( v3 >= 0x200 )
+    {
+      if ( v3 < 0xFFFFFFFFFFFFFFFLL )
+        v3 *= 2LL;
+    }
+    else
+    {
+      v3 *= 8LL;
+    }
+    std::_Hash<std::_Uset_traits<long,std::_Uhash_compare<long,std::hash<long>,std::equal_to<long>>,std::allocator<long>,0>>::_Init(
+      a1,
+      v3);
+    v7 = (_QWORD *)*a1;
+    if ( (_QWORD *)*v7 != v7 )
+    {
+      v8 = v7[1];
+      do
+      {
+        v9 = *(_QWORD *)*a1;
+        std::_Hash<std::_Uset_traits<long,std::_Uhash_compare<long,std::hash<long>,std::equal_to<long>>,std::allocator<long>,0>>::_Insert<long const &,std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<long>>,std::_Iterator_base0>>(
+          a1,
+          v10,
+          v9 + 16,
+          v9);
+      }
+      while ( v9 != v8 );
+    }
+  }
+}

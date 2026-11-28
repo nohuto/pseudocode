@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?DeregisterFolderChangeNotification@CBackgroundSingleton@Personalization@SystemSettings@@AEAAXXZ @ 0x1801DDF2C
+ * Callers:
+ *     ?OnSingletonDeinit@CBackgroundSingleton@Personalization@SystemSettings@@MEAAXXZ @ 0x1801DE1E0 (-OnSingletonDeinit@CBackgroundSingleton@Personalization@SystemSettings@@MEAAXXZ.c)
+ *     ?RegisterFolderChangeNotification@CBackgroundSingleton@Personalization@SystemSettings@@AEAAXXZ @ 0x1801DE2F0 (-RegisterFolderChangeNotification@CBackgroundSingleton@Personalization@SystemSettings@@AEAAXXZ.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall SystemSettings::Personalization::CBackgroundSingleton::DeregisterFolderChangeNotification(
+        SystemSettings::Personalization::CBackgroundSingleton *this)
+{
+  ULONG v2; // ecx
+
+  v2 = *((_DWORD *)this + 272);
+  if ( v2 )
+  {
+    SHChangeNotifyDeregister(v2);
+    *((_DWORD *)this + 272) = 0;
+  }
+}

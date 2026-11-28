@@ -1,0 +1,148 @@
+/*
+ * XREFs of ??$_Regex_replace1@V?$back_insert_iterator@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@std@@PEB_WV?$regex_traits@_W@2@_WU?$char_traits@_W@2@V?$allocator@_W@2@@std@@YA?AV?$back_insert_iterator@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@0@V10@PEB_W1AEBV?$basic_regex@_WV?$regex_traits@_W@std@@@0@AEBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@0@W4match_flag_type@regex_constants@0@@Z @ 0x18024F640
+ * Callers:
+ *     ??$regex_replace@V?$regex_traits@_W@std@@_WU?$char_traits@_W@2@V?$allocator@_W@2@@std@@YA?AV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@0@AEBV10@AEBV?$basic_regex@_WV?$regex_traits@_W@std@@@0@PEB_WW4match_flag_type@regex_constants@0@@Z @ 0x18024F9A4 (--$regex_replace@V-$regex_traits@_W@std@@_WU-$char_traits@_W@2@V-$allocator@_W@2@@std@@YA-AV-$ba.c)
+ * Callees:
+ *     ??$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z @ 0x180004FF8 (--$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z.c)
+ *     ?c_str@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEBAPEB_WXZ @ 0x18001378C (-c_str@-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@QEBAPEB_WXZ.c)
+ *     ?push_back@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEAAX_W@Z @ 0x18005ED44 (-push_back@-$basic_string@_WU-$char_traits@_W@std@@V-$allocator@_W@2@@std@@QEAAX_W@Z.c)
+ *     ??$_Regex_search1@PEB_WV?$allocator@V?$sub_match@PEB_W@std@@@std@@_WV?$regex_traits@_W@2@PEB_W@std@@YA_NPEB_W0PEAV?$match_results@PEB_WV?$allocator@V?$sub_match@PEB_W@std@@@std@@@0@AEBV?$basic_regex@_WV?$regex_traits@_W@std@@@0@W4match_flag_type@regex_constants@0@0@Z @ 0x18017B4F0 (--$_Regex_search1@PEB_WV-$allocator@V-$sub_match@PEB_W@std@@@std@@_WV-$regex_traits@_W@2@PEB_W@s.c)
+ *     ??$_Format_default@PEB_WV?$allocator@V?$sub_match@PEB_W@std@@@std@@PEB_WV?$back_insert_iterator@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@2@@std@@YA?AV?$back_insert_iterator@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@0@AEBV?$match_results@PEB_WV?$allocator@V?$sub_match@PEB_W@std@@@std@@@0@V10@PEB_W2W4match_flag_type@regex_constants@0@@Z @ 0x18024F194 (--$_Format_default@PEB_WV-$allocator@V-$sub_match@PEB_W@std@@@std@@PEB_WV-$back_insert_iterator@.c)
+ *     ??$_Format_sed@PEB_WV?$allocator@V?$sub_match@PEB_W@std@@@std@@PEB_WV?$back_insert_iterator@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@2@@std@@YA?AV?$back_insert_iterator@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@0@AEBV?$match_results@PEB_WV?$allocator@V?$sub_match@PEB_W@std@@@std@@@0@V10@PEB_W2W4match_flag_type@regex_constants@0@@Z @ 0x18024F48C (--$_Format_sed@PEB_WV-$allocator@V-$sub_match@PEB_W@std@@@std@@PEB_WV-$back_insert_iterator@V-$b.c)
+ */
+
+// Hidden C++ exception states: #wind=1
+void ***__fastcall std::_Regex_replace1<std::back_insert_iterator<std::wstring>,wchar_t const *,std::regex_traits<wchar_t>,wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>>(
+        void ***a1,
+        void **a2,
+        unsigned __int16 *a3,
+        unsigned __int64 a4,
+        __int64 *a5,
+        _QWORD *a6)
+{
+  int v10; // r15d
+  int v11; // eax
+  unsigned __int16 *v12; // rsi
+  __int64 v13; // r14
+  unsigned __int64 v14; // rdi
+  unsigned __int16 *v15; // rax
+  __int64 v16; // rdx
+  void ***v17; // rax
+  void *v18; // r8
+  __int64 v19; // rdx
+  _QWORD *v20; // rax
+  __int64 *v21; // rcx
+  _QWORD *v22; // rax
+  __int64 v23; // rdx
+  __int64 v24; // rcx
+  __int64 v25; // r14
+  unsigned __int64 v26; // rdi
+  unsigned __int16 *v28; // [rsp+28h] [rbp-81h]
+  __int64 v29; // [rsp+48h] [rbp-61h] BYREF
+  char v30; // [rsp+50h] [rbp-59h]
+  __int128 v31; // [rsp+58h] [rbp-51h]
+  __int128 v32; // [rsp+68h] [rbp-41h]
+  unsigned __int64 v33; // [rsp+78h] [rbp-31h]
+  char v34; // [rsp+80h] [rbp-29h]
+  __int128 v35; // [rsp+88h] [rbp-21h]
+  char v36; // [rsp+98h] [rbp-11h]
+  _QWORD v37[2]; // [rsp+A0h] [rbp-9h] BYREF
+  char v38; // [rsp+B0h] [rbp+7h]
+  void **v39; // [rsp+F8h] [rbp+4Fh] BYREF
+  void **v40; // [rsp+108h] [rbp+5Fh] BYREF
+
+  v29 = 0LL;
+  v30 = 0;
+  v31 = 0LL;
+  v32 = 0LL;
+  v33 = 0LL;
+  v34 = 0;
+  v35 = 0LL;
+  v36 = 0;
+  v37[0] = 0LL;
+  v37[1] = 0LL;
+  v38 = 0;
+  v10 = 0;
+  v11 = 0;
+  while ( std::_Regex_search1<wchar_t const *,std::allocator<std::sub_match<wchar_t const *>>,wchar_t,std::regex_traits<wchar_t>,wchar_t const *>(
+            (__int64)a3,
+            a4,
+            (__int64)&v29,
+            a5,
+            v10 | v11,
+            (__int64)a3) )
+  {
+    v12 = (unsigned __int16 *)*((_QWORD *)&v32 + 1);
+    v13 = 0LL;
+    v14 = (v33 - *((_QWORD *)&v32 + 1) + 1) >> 1;
+    if ( *((_QWORD *)&v32 + 1) > v33 )
+      v14 = 0LL;
+    if ( v14 )
+    {
+      do
+      {
+        std::wstring::push_back(a2, *v12++);
+        ++v13;
+      }
+      while ( v13 != v14 );
+    }
+    v15 = (unsigned __int16 *)std::wstring::c_str(a6);
+    v28 = &v15[v16];
+    if ( (v10 & 0x400) != 0 )
+      v17 = std::_Format_sed<wchar_t const *,std::allocator<std::sub_match<wchar_t const *>>,wchar_t const *,std::back_insert_iterator<std::wstring>>(
+              &v39,
+              (__int64)&v29,
+              a2,
+              v15,
+              v28);
+    else
+      v17 = std::_Format_default<wchar_t const *,std::allocator<std::sub_match<wchar_t const *>>,wchar_t const *,std::back_insert_iterator<std::wstring>>(
+              &v40,
+              &v29,
+              a2,
+              v15,
+              v28);
+    a2 = *v17;
+    v18 = (void *)v31;
+    v19 = (*((_QWORD *)&v31 + 1) - (_QWORD)v31) / 24LL;
+    v20 = v37;
+    if ( v19 )
+      v20 = (_QWORD *)v31;
+    a3 = (unsigned __int16 *)v20[1];
+    if ( a3 == (unsigned __int16 *)a4 )
+      goto LABEL_23;
+    v21 = v37;
+    if ( v19 )
+      v21 = (__int64 *)v31;
+    v22 = v37;
+    if ( v19 )
+      v22 = (_QWORD *)v31;
+    v23 = *v21;
+    v24 = v22[1];
+    if ( v23 != v24 )
+      v10 |= 0x100u;
+    v11 = 0x2000;
+    if ( v23 != v24 )
+      v11 = 0;
+  }
+  v18 = (void *)v31;
+LABEL_23:
+  v25 = 0LL;
+  v26 = (a4 - (unsigned __int64)a3 + 1) >> 1;
+  if ( (unsigned __int64)a3 > a4 )
+    v26 = 0LL;
+  if ( v26 )
+  {
+    do
+    {
+      std::wstring::push_back(a2, *a3++);
+      ++v25;
+    }
+    while ( v25 != v26 );
+    v18 = (void *)v31;
+  }
+  *a1 = a2;
+  if ( v18 )
+    std::_Deallocate<16,0>(v18, 24 * (((_QWORD)v32 - (_QWORD)v18) / 24LL));
+  return a1;
+}

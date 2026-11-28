@@ -1,0 +1,106 @@
+/*
+ * XREFs of ?GetValue@?$CRegUtilT@KUCRegType@@$0A@$0A@@@SAJPEAUHKEY__@@PEBG1PEAK2@Z @ 0x1800CA030
+ * Callers:
+ *     ?GetActivationErrorDetailsFromCloud@CEMErrorHandler@@SAJJPEAPEAG0@Z @ 0x18024C3DC (-GetActivationErrorDetailsFromCloud@CEMErrorHandler@@SAJJPEAPEAG0@Z.c)
+ * Callees:
+ *     ??$RegOpenKeyAccess64BitView@$0A@@?$CRegUtilT@KUCRegType@@$0A@$0A@@@CAJPEAUHKEY__@@PEBGKPEAPEAU1@@Z @ 0x1800C4F1C (--$RegOpenKeyAccess64BitView@$0A@@-$CRegUtilT@KUCRegType@@$0A@$0A@@@CAJPEAUHKEY__@@PEBGKPEAPEAU1.c)
+ *     ?C_Win32Error2HR@?$SErrorConverterT@VCEmptyType@@@@SAHKPEAJ@Z @ 0x1800C7290 (-C_Win32Error2HR@-$SErrorConverterT@VCEmptyType@@@@SAHKPEAJ@Z.c)
+ *     ?CheckToBreakOnFailure@?$CBreakOnFailureT@VCEmptyType@@@@SAXJ@Z @ 0x1800C72E8 (-CheckToBreakOnFailure@-$CBreakOnFailureT@VCEmptyType@@@@SAXJ@Z.c)
+ *     ?LogHResultEvent@?$CChkMacroETWLoggerT@VCEmptyType@@@@SAXJ@Z @ 0x1800CB078 (-LogHResultEvent@-$CChkMacroETWLoggerT@VCEmptyType@@@@SAXJ@Z.c)
+ *     ?MemoryAlloc@@YAPEAX_K@Z @ 0x1800CB134 (-MemoryAlloc@@YAPEAX_K@Z.c)
+ *     ?Attach@?$SP@GV?$SP_MEM@G@@@@QEAAXPEAG@Z @ 0x1800CF3E0 (-Attach@-$SP@GV-$SP_MEM@G@@@@QEAAXPEAG@Z.c)
+ *     ?Reset@?$SP@GV?$SP_MEM@G@@@@QEAAXXZ @ 0x1802516C4 (-Reset@-$SP@GV-$SP_MEM@G@@@@QEAAXXZ.c)
+ */
+
+__int64 __fastcall CRegUtilT<unsigned long,CRegType,0,0>::GetValue(
+        __int64 a1,
+        const WCHAR *a2,
+        const WCHAR *a3,
+        _DWORD *a4,
+        unsigned int a5)
+{
+  BYTE *lpData; // rbx
+  int v8; // eax
+  unsigned int v9; // esi
+  int v10; // ecx
+  LSTATUS v11; // eax
+  int v12; // eax
+  void *v13; // rax
+  int v14; // r14d
+  DWORD Type; // [rsp+30h] [rbp-20h] BYREF
+  HKEY hKey; // [rsp+38h] [rbp-18h] BYREF
+  _QWORD v18[2]; // [rsp+40h] [rbp-10h] BYREF
+  __int64 cbData; // [rsp+70h] [rbp+20h] BYREF
+
+  cbData = a1;
+  hKey = 0LL;
+  lpData = 0LL;
+  v18[0] = 0LL;
+  v8 = CRegUtilT<unsigned long,CRegType,0,0>::RegOpenKeyAccess64BitView<0>(HKEY_LOCAL_MACHINE, a2, (__int64)a3, &hKey);
+  a5 = v8;
+  v9 = v8;
+  if ( v8 >= 0 )
+  {
+    LODWORD(cbData) = 0;
+    while ( 1 )
+    {
+      v11 = RegQueryValueExW(hKey, a3, 0LL, &Type, lpData, (LPDWORD)&cbData);
+      LOBYTE(v12) = SErrorConverterT<CEmptyType>::C_Win32Error2HR(v11, (signed int *)&a5);
+      if ( !v12 )
+      {
+        v9 = a5;
+        goto LABEL_18;
+      }
+      if ( lpData )
+        break;
+      if ( !(_DWORD)cbData )
+      {
+        v9 = -2147418113;
+        goto LABEL_18;
+      }
+      v13 = MemoryAlloc((unsigned int)cbData);
+      SP<unsigned short,SP_MEM<unsigned short>>::Attach(v18, v13);
+      lpData = (BYTE *)v18[0];
+      if ( !v18[0] )
+      {
+        v9 = -2147024882;
+LABEL_18:
+        v10 = v9;
+        goto LABEL_19;
+      }
+    }
+    if ( Type != 4 )
+    {
+      v9 = -2147024883;
+      goto LABEL_18;
+    }
+    v14 = 0;
+    if ( (_DWORD)cbData == 4 )
+    {
+      *a4 = *(_DWORD *)lpData;
+    }
+    else
+    {
+      v14 = -2147024883;
+      CBreakOnFailureT<CEmptyType>::CheckToBreakOnFailure(-2147024883);
+    }
+    CChkMacroETWLoggerT<CEmptyType>::LogHResultEvent((unsigned int)v14);
+    v9 = v14;
+    if ( v14 < 0 )
+    {
+      v10 = v14;
+      goto LABEL_19;
+    }
+  }
+  else
+  {
+    v10 = v8;
+LABEL_19:
+    CBreakOnFailureT<CEmptyType>::CheckToBreakOnFailure(v10);
+  }
+  CChkMacroETWLoggerT<CEmptyType>::LogHResultEvent(v9);
+  SP<unsigned short,SP_MEM<unsigned short>>::Reset(v18);
+  if ( hKey )
+    RegCloseKey(hKey);
+  return v9;
+}

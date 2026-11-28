@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?get_Name@CFolderItem@@UEAAJPEAPEAG@Z @ 0x18052B3F0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_ItemName@CFolderItem@@AEAAJIPEAPEAG@Z @ 0x18052AF20 (-_ItemName@CFolderItem@@AEAAJIPEAPEAG@Z.c)
+ *     ?_SecurityCheck@CFolderItem@@AEAAJXZ @ 0x18052B0C0 (-_SecurityCheck@CFolderItem@@AEAAJXZ.c)
+ */
+
+HRESULT __fastcall CFolderItem::get_Name(CFolderItem *this, unsigned __int16 **a2)
+{
+  HRESULT result; // eax
+  unsigned __int16 **v3; // rdx
+  LPCITEMIDLIST *v4; // r9
+
+  if ( !a2 )
+    return -2147024809;
+  *a2 = 0LL;
+  if ( !*((_DWORD *)this + 26) )
+    return -2147418113;
+  result = CFolderItem::_SecurityCheck(this);
+  if ( result >= 0 )
+    return CFolderItem::_ItemName(v4, 1u, v3);
+  return result;
+}

@@ -1,0 +1,60 @@
+/*
+ * XREFs of ?_ReQueueAndRetry@CUploadQueueManager@@AEAAJPEAV?$CCoSimpleArray@PEAUERROR_QUEUE_ENTRY@@$0PPPPPPPO@V?$CSimpleArrayStandardCompareHelper@PEAUERROR_QUEUE_ENTRY@@@@@@@Z @ 0x1801C4734
+ * Callers:
+ *     ?_FlushAndUploadErrors@CUploadQueueManager@@AEAAJXZ @ 0x1801C3ED8 (-_FlushAndUploadErrors@CUploadQueueManager@@AEAAJXZ.c)
+ * Callees:
+ *     ?InternalUnlock@SyncLockExclusive@Details@Wrappers@WRL@Microsoft@@AEAAXXZ @ 0x180084E34 (-InternalUnlock@SyncLockExclusive@Details@Wrappers@WRL@Microsoft@@AEAAXXZ.c)
+ *     __security_check_cookie @ 0x1800B8540 (__security_check_cookie.c)
+ *     McGenEventWrite_EventWriteTransfer @ 0x180131B74 (McGenEventWrite_EventWriteTransfer.c)
+ *     ??$_InsertAt@$$QEAPEAG@?$CTSimpleArray@PEAG$0PPPPPPPO@V?$CTPolicyCoTaskMem@PEAG@@VCSimpleArrayCaseInsensitiveOrdinalStringCompareHelper@@V?$CSimpleArrayStandardMergeHelper@PEAG@@@@QEAAJ$$QEAPEAG_K@Z @ 0x1801B3788 (--$_InsertAt@$$QEAPEAG@-$CTSimpleArray@PEAG$0PPPPPPPO@V-$CTPolicyCoTaskMem@PEAG@@VCSimpleArrayCa.c)
+ *     ?_CleanErrorQueue@CUploadQueueManager@@AEAAXPEAV?$CCoSimpleArray@PEAUERROR_QUEUE_ENTRY@@$0PPPPPPPO@V?$CSimpleArrayStandardCompareHelper@PEAUERROR_QUEUE_ENTRY@@@@@@@Z @ 0x1801C3C1C (-_CleanErrorQueue@CUploadQueueManager@@AEAAXPEAV-$CCoSimpleArray@PEAUERROR_QUEUE_ENTRY@@$0PPPPPP.c)
+ *     ?_ScheduleRetryTimer@CUploadQueueManager@@AEAAJXZ @ 0x1801C483C (-_ScheduleRetryTimer@CUploadQueueManager@@AEAAJXZ.c)
+ */
+
+__int64 __fastcall CUploadQueueManager::_ReQueueAndRetry(char *CallbackContext, _QWORD *a2, __int64 a3)
+{
+  int v3; // edi
+  RTL_SRWLOCK *v6; // rbx
+  __int64 v7; // rbx
+  int inserted; // eax
+  RTL_SRWLOCK *v10; // [rsp+30h] [rbp-38h] BYREF
+  _BYTE v11[16]; // [rsp+38h] [rbp-30h] BYREF
+
+  v3 = 0;
+  if ( (unsigned int)_InterlockedIncrement((volatile signed __int32 *)CallbackContext + 54) >= 3 )
+  {
+    if ( (Microsoft_Windows_Immersive_ShellEnableBits & 0x100000) != 0 )
+      McGenEventWrite_EventWriteTransfer(
+        &MICROSOFT_TWINUI_PUBLISHER_Context,
+        &ConnectedSearch_ErrorInstDroppedRetry,
+        a3,
+        1u,
+        (PEVENT_DATA_DESCRIPTOR)v11);
+    CUploadQueueManager::_CleanErrorQueue((__int64)CallbackContext, a2);
+  }
+  else
+  {
+    v6 = (RTL_SRWLOCK *)(CallbackContext + 40);
+    AcquireSRWLockExclusive((PSRWLOCK)CallbackContext + 5);
+    v10 = v6;
+    v7 = 0LL;
+    do
+    {
+      if ( (unsigned __int64)(unsigned int)v7 >= a2[1] )
+        break;
+      inserted = CTSimpleArray<unsigned short *,4294967294,CTPolicyCoTaskMem<unsigned short *>,CSimpleArrayCaseInsensitiveOrdinalStringCompareHelper,CSimpleArrayStandardMergeHelper<unsigned short *>>::_InsertAt<unsigned short * &&>(
+                   (_QWORD *)CallbackContext + 6,
+                   (_QWORD *)(*a2 + 8 * v7),
+                   (unsigned int)v7);
+      v3 = inserted;
+      if ( inserted >= 0 )
+        *(_QWORD *)(*a2 + 8 * v7) = 0LL;
+      v7 = (unsigned int)(v7 + 1);
+    }
+    while ( inserted >= 0 );
+    Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v10);
+    if ( v3 >= 0 && !CallbackContext[200] )
+      return (unsigned int)CUploadQueueManager::_ScheduleRetryTimer(CallbackContext);
+  }
+  return (unsigned int)v3;
+}

@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??1CDelegateAccessibleImpl@@MEAA@XZ @ 0x1800F1074
+ * Callers:
+ *     ??1CAutoComplete@@MEAA@XZ @ 0x1800F1ADC (--1CAutoComplete@@MEAA@XZ.c)
+ *     ??_ECDelegateAccessibleImpl@@MEAAPEAXI@Z @ 0x18053EE10 (--_ECDelegateAccessibleImpl@@MEAAPEAXI@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CDelegateAccessibleImpl::~CDelegateAccessibleImpl(CDelegateAccessibleImpl *this)
+{
+  __int64 v1; // rcx
+
+  *(_QWORD *)this = &CDelegateAccessibleImpl::`vftable';
+  v1 = *((_QWORD *)this + 1);
+  if ( v1 )
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v1 + 16LL))(v1);
+}

@@ -1,0 +1,36 @@
+/*
+ * XREFs of IterateOverIterator_XWinRT::InterfaceLifetimeTraits_Windows::ApplicationModel::Contacts::ContactPhone____lambda_1939aba7e9d54aaf897b0bd039d1f10b__&_ @ 0x1801F951C
+ * Callers:
+ *     IterateOverIterable_XWinRT::InterfaceLifetimeTraits_Windows::ApplicationModel::Contacts::ContactPhone____lambda_1939aba7e9d54aaf897b0bd039d1f10b__&_ @ 0x1801F8DD8 (IterateOverIterable_XWinRT--InterfaceLifetimeTraits_Windows--ApplicationModel--Cont_ea_1801F8DD8.c)
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop @ 0x1800D6F40 (_guard_xfg_dispatch_icall_nop.c)
+ *     ??$Destroy@UIContactPhone@Contacts@ApplicationModel@Windows@@@InterfaceLifetimeTraits@XWinRT@@SAXPEAPEAUIContactPhone@Contacts@ApplicationModel@Windows@@@Z @ 0x1801F80CC (--$Destroy@UIContactPhone@Contacts@ApplicationModel@Windows@@@InterfaceLifetimeTraits@XWinRT@@SA.c)
+ *     _lambda_1939aba7e9d54aaf897b0bd039d1f10b_::operator() @ 0x1801FB6B8 (_lambda_1939aba7e9d54aaf897b0bd039d1f10b_--operator().c)
+ */
+
+__int64 __fastcall IterateOverIterator_XWinRT::InterfaceLifetimeTraits_Windows::ApplicationModel::Contacts::ContactPhone____lambda_1939aba7e9d54aaf897b0bd039d1f10b____(
+        __int64 a1,
+        __int64 a2)
+{
+  int i; // eax
+  int v5; // ebx
+  char v7; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v8; // [rsp+40h] [rbp+18h] BYREF
+
+  for ( i = (*(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)a1 + 56LL))(a1, &v7);
+        ;
+        i = (*(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)a1 + 64LL))(a1, &v7) )
+  {
+    v5 = i;
+    if ( i < 0 || !v7 )
+      break;
+    v8 = 0LL;
+    v5 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)a1 + 48LL))(a1, &v8);
+    if ( v5 >= 0 )
+      v5 = lambda_1939aba7e9d54aaf897b0bd039d1f10b_::operator()(a2, v8);
+    XWinRT::InterfaceLifetimeTraits::Destroy<Windows::ApplicationModel::Contacts::IContactPhone>(&v8);
+    if ( v5 < 0 )
+      break;
+  }
+  return (unsigned int)v5;
+}

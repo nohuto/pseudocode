@@ -1,0 +1,52 @@
+/*
+ * XREFs of ??$AsWeak@VModalExperienceDialog@@@WRL@Microsoft@@YAJPEAVModalExperienceDialog@@PEAVWeakRef@01@@Z @ 0x180294EA4
+ * Callers:
+ *     ?RuntimeClassInitialize@ModalExperienceDialog@@QEAAJPEAVModalWindowExperienceManager@@AEAV?$shared_ptr@UViewInfoAuto@@@std@@W4ModalExperienceDialogConfigFlags@@@Z @ 0x18029EA98 (-RuntimeClassInitialize@ModalExperienceDialog@@QEAAJPEAVModalWindowExperienceManager@@AEAV-$shar.c)
+ * Callees:
+ *     ?InternalAddRef@?$ComPtr@UIWindowingEnvironmentConfig@@@WRL@Microsoft@@IEBAXXZ @ 0x180013060 (-InternalAddRef@-$ComPtr@UIWindowingEnvironmentConfig@@@WRL@Microsoft@@IEBAXXZ.c)
+ *     ?InternalRelease@?$ComPtr@UIDCompositionSurface@@@WRL@Microsoft@@IEAAKXZ @ 0x180013E84 (-InternalRelease@-$ComPtr@UIDCompositionSurface@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     _guard_dispatch_icall_nop @ 0x1800CB930 (_guard_dispatch_icall_nop.c)
+ *     ??$AsIID@V?$RuntimeClassImpl@U?$RuntimeClassFlags@$02@WRL@Microsoft@@$00$00$0A@V?$ChainLink@VObjectWithSrwLock@@@Chaining@Shell@Internal@Windows@@UILightDismissNotification@@UIApplicationFrameTitleBarPinButtonHandler@@VFtmBase@23@@Details@WRL@Microsoft@@@?$RuntimeClassBaseT@$02@Details@WRL@Microsoft@@KAJPEAV?$RuntimeClassImpl@U?$RuntimeClassFlags@$02@WRL@Microsoft@@$00$00$0A@V?$ChainLink@VObjectWithSrwLock@@@Chaining@Shell@Internal@Windows@@UILightDismissNotification@@UIApplicationFrameTitleBarPinButtonHandler@@VFtmBase@23@@123@AEBU_GUID@@PEAPEAX@Z @ 0x180294DF4 (--$AsIID@V-$RuntimeClassImpl@U-$RuntimeClassFlags@$02@WRL@Microsoft@@$00$00$0A@V-$ChainLink@VObj.c)
+ */
+
+__int64 __fastcall Microsoft::WRL::AsWeak<ModalExperienceDialog>(__int64 a1, __int64 *a2)
+{
+  int v3; // eax
+  __int64 v4; // rbx
+  int v5; // edi
+  __int64 v6; // rdi
+  __int64 v7; // rax
+  __int64 v9; // [rsp+20h] [rbp-10h] BYREF
+  __int64 v10; // [rsp+60h] [rbp+30h] BYREF
+  __int64 v11; // [rsp+68h] [rbp+38h] BYREF
+
+  v10 = 0LL;
+  v3 = Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Internal::Shell::Chaining::ChainLink<ObjectWithSrwLock>,ILightDismissNotification,IApplicationFrameTitleBarPinButtonHandler,Microsoft::WRL::FtmBase>>(
+         a1,
+         &GUID_00000038_0000_0000_c000_000000000046,
+         &v10);
+  v4 = v10;
+  v5 = v3;
+  if ( v3 >= 0 )
+  {
+    v11 = 0LL;
+    v5 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v10 + 24LL))(v10, &v11);
+    if ( v5 >= 0 )
+    {
+      v6 = v11;
+      v10 = v11;
+      Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v10);
+      v7 = *a2;
+      v10 = 0LL;
+      v9 = v7;
+      *a2 = v6;
+      Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease(&v9);
+      Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease(&v10);
+      v5 = 0;
+    }
+    Microsoft::WRL::ComPtr<IDCompositionSurface>::InternalRelease(&v11);
+  }
+  if ( v4 )
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 16LL))(v4);
+  return (unsigned int)v5;
+}

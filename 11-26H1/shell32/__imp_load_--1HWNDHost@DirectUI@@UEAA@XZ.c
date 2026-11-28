@@ -1,0 +1,12 @@
+/*
+ * XREFs of __imp_load_??1HWNDHost@DirectUI@@UEAA@XZ @ 0x1802B207C
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall load___1HWNDHost_DirectUI__UEAA_XZ(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+{
+  return _tailMerge_dui70_dll(a1, a2, a3, a4);
+}

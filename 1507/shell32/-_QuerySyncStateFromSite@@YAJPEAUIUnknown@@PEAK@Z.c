@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?_QuerySyncStateFromSite@@YAJPEAUIUnknown@@PEAK@Z @ 0x18023E55C
+ * Callers:
+ *     ?v_GetState@CCscUiCmdObject_Sync@@MEAAJPEAUIUnknown@@PEAUIShellItemArray@@HPEAH@Z @ 0x18023EB50 (-v_GetState@CCscUiCmdObject_Sync@@MEAAJPEAUIUnknown@@PEAUIShellItemArray@@HPEAH@Z.c)
+ * Callees:
+ *     __security_check_cookie @ 0x180156EB0 (__security_check_cookie.c)
+ *     ?_QueryConnectionAndDisplayState@@YAJPEAUIUnknown@@PEAUIShellItemArray@@PEAW4tagOFFLINEFILES_CONNECT_STATE@@PEAW4tagOFFLINEFILES_OFFLINE_REASON@@PEAH@Z @ 0x18023E108 (-_QueryConnectionAndDisplayState@@YAJPEAUIUnknown@@PEAUIShellItemArray@@PEAW4tagOFFLINEFILES_CON.c)
+ */
+
+__int64 __fastcall _QuerySyncStateFromSite(struct IUnknown *a1, unsigned int *a2)
+{
+  __int64 result; // rax
+  DWORD v4; // [rsp+30h] [rbp-28h] BYREF
+  int v5; // [rsp+34h] [rbp-24h] BYREF
+  DWORD v6; // [rsp+38h] [rbp-20h] BYREF
+
+  *a2 = 2;
+  result = _QueryConnectionAndDisplayState(a1, 0LL, &v4, &v6, &v5);
+  if ( (int)result >= 0 && v5 && (((v4 - 2) & 0xFFFFFFFD) == 0 || v4 == 1 && v6 != 4) )
+    *a2 = 0;
+  return result;
+}

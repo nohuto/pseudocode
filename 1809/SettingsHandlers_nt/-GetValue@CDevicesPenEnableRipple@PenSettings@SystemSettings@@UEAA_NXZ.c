@@ -1,0 +1,15 @@
+/*
+ * XREFs of ?GetValue@CDevicesPenEnableRipple@PenSettings@SystemSettings@@UEAA_NXZ @ 0x1801C22D0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+bool __fastcall SystemSettings::PenSettings::CDevicesPenEnableRipple::GetValue(
+        SystemSettings::PenSettings::CDevicesPenEnableRipple *this)
+{
+  char pvParam; // [rsp+38h] [rbp+10h] BYREF
+
+  return !SystemParametersInfoW(0x201Eu, 0, &pvParam, 0) || (pvParam & 3) != 0;
+}

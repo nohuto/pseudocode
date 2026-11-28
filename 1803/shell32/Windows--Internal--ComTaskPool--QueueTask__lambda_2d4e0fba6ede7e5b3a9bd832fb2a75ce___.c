@@ -1,0 +1,36 @@
+/*
+ * XREFs of Windows::Internal::ComTaskPool::QueueTask__lambda_2d4e0fba6ede7e5b3a9bd832fb2a75ce___ @ 0x1801C3A04
+ * Callers:
+ *     ?Activate@LowDiskNotificationActivationCallback@@UEAAJPEBG0PEBUNOTIFICATION_USER_INPUT_DATA@@K@Z @ 0x1801C4280 (-Activate@LowDiskNotificationActivationCallback@@UEAAJPEBG0PEBUNOTIFICATION_USER_INPUT_DATA@@K@Z.c)
+ * Callees:
+ *     ?RunTask@ComTaskPool@Internal@Windows@@SAJW4TaskApartment@23@W4TaskOptions@23@KKPEAUIComPoolTask@23@PEAPEAUIUnknown@@@Z @ 0x180007884 (-RunTask@ComTaskPool@Internal@Windows@@SAJW4TaskApartment@23@W4TaskOptions@23@KKPEAUIComPoolTask.c)
+ *     ?InternalRelease@?$ComPtr@UIAssociationElement@@@WRL@Microsoft@@IEAAKXZ @ 0x1800673A0 (-InternalRelease@-$ComPtr@UIAssociationElement@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     _guard_dispatch_icall_nop @ 0x1800ECC70 (_guard_dispatch_icall_nop.c)
+ *     Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_2d4e0fba6ede7e5b3a9bd832fb2a75ce_____lambda_2d4e0fba6ede7e5b3a9bd832fb2a75ce___ @ 0x1801C3808 (Microsoft--WRL--Details--Make_Windows--Internal--ComTaskPool--CTaskWrapper__lambda_2d4e0fba6ede7.c)
+ */
+
+__int64 Windows::Internal::ComTaskPool::QueueTask__lambda_2d4e0fba6ede7e5b3a9bd832fb2a75ce___()
+{
+  struct Windows::Internal::IComPoolTask **v0; // rax
+  struct Windows::Internal::IComPoolTask *v1; // rbx
+  __int64 v2; // rcx
+  DWORD CurrentThreadId; // eax
+  unsigned int v4; // ebx
+  __int64 v6; // [rsp+50h] [rbp+18h] BYREF
+  struct Windows::Internal::IComPoolTask *v7; // [rsp+58h] [rbp+20h] BYREF
+
+  v0 = (struct Windows::Internal::IComPoolTask **)Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_2d4e0fba6ede7e5b3a9bd832fb2a75ce_____lambda_2d4e0fba6ede7e5b3a9bd832fb2a75ce___(&v6);
+  v1 = *v0;
+  *v0 = 0LL;
+  v2 = v6;
+  v7 = v1;
+  if ( v6 )
+  {
+    v6 = 0LL;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
+  }
+  CurrentThreadId = GetCurrentThreadId();
+  v4 = Windows::Internal::ComTaskPool::RunTask(3u, 0, CurrentThreadId, 0, v1, 0LL);
+  Microsoft::WRL::ComPtr<IAssociationElement>::InternalRelease((__int64 *)&v7);
+  return v4;
+}

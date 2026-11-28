@@ -1,0 +1,30 @@
+/*
+ * XREFs of ??$Make@VCCHSPinyinIME_EUDPEditSetting@DataModel@SystemSettings@@$$V@Details@WRL@Microsoft@@YA?AV?$ComPtr@VCCHSPinyinIME_EUDPEditSetting@DataModel@SystemSettings@@@12@XZ @ 0x180116E48
+ * Callers:
+ *     ?CreateInstance@CCHSPinyinIME_EUDPEditSetting@DataModel@SystemSettings@@SAJPEBGPEAPEAUISettingItem@23@@Z @ 0x18012C408 (-CreateInstance@CCHSPinyinIME_EUDPEditSetting@DataModel@SystemSettings@@SAJPEBGPEAPEAUISettingIt.c)
+ * Callees:
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x18001C494 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x18007DA10 (_guard_dispatch_icall_nop.c)
+ *     ??0CCHSPinyinIME_EUDPEditSetting@DataModel@SystemSettings@@QEAA@XZ @ 0x18011F4E4 (--0CCHSPinyinIME_EUDPEditSetting@DataModel@SystemSettings@@QEAA@XZ.c)
+ */
+
+// Hidden C++ exception states: #wind=3
+__int64 *__fastcall Microsoft::WRL::Details::Make<SystemSettings::DataModel::CCHSPinyinIME_EUDPEditSetting,>(
+        __int64 *a1)
+{
+  SystemSettings::DataModel::CCHSPinyinIME_EUDPEditSetting *v2; // rax
+  __int64 v3; // rdi
+
+  *a1 = 0LL;
+  v2 = (SystemSettings::DataModel::CCHSPinyinIME_EUDPEditSetting *)operator new(
+                                                                     0x108uLL,
+                                                                     (const struct std::nothrow_t *)&std::nothrow);
+  if ( v2 )
+  {
+    v3 = SystemSettings::DataModel::CCHSPinyinIME_EUDPEditSetting::CCHSPinyinIME_EUDPEditSetting(v2);
+    if ( *a1 )
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)*a1 + 16LL))(*a1);
+    *a1 = v3;
+  }
+  return a1;
+}

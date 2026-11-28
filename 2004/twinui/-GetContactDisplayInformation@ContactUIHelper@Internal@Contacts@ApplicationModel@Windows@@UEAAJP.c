@@ -1,0 +1,159 @@
+/*
+ * XREFs of ?GetContactDisplayInformation@ContactUIHelper@Internal@Contacts@ApplicationModel@Windows@@UEAAJPEAU?$IVectorView@PEAVContact@Contacts@ApplicationModel@Windows@@@Collections@Foundation@5@PEAPEAU?$IVectorView@PEAUIContactDisplayInformation@Internal@Contacts@ApplicationModel@Windows@@@785@@Z @ 0x1801B3B30
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x180011594 (-InternalRelease@-$ComPtr@U-$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Micros.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x1800B6898 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x1800C8490 (_guard_dispatch_icall_nop.c)
+ *     ??$MakeAndInitialize@VContactsListManager@Internal@Contacts@ApplicationModel@Windows@@UIContactsListManager@2345@PEAUHSTRING__@@@Details@WRL@Microsoft@@YAJPEAPEAUIContactsListManager@Internal@Contacts@ApplicationModel@Windows@@$$QEAPEAUHSTRING__@@@Z @ 0x1801B3244 (--$MakeAndInitialize@VContactsListManager@Internal@Contacts@ApplicationModel@Windows@@UIContacts.c)
+ *     ??0?$Vector@PEAUIContactDisplayInformation@Internal@Contacts@ApplicationModel@Windows@@U?$DefaultEqualityPredicate@PEAUIContactDisplayInformation@Internal@Contacts@ApplicationModel@Windows@@@2Collections@Foundation@5@U?$DefaultLifetimeTraits@PEAUIContactDisplayInformation@Internal@Contacts@ApplicationModel@Windows@@@2785@U?$DefaultVectorOptions@PEAUIContactDisplayInformation@Internal@Contacts@ApplicationModel@Windows@@@2785@@Internal@Collections@Foundation@Windows@@QEAA@AEBU?$DefaultEqualityPredicate@PEAUIContactDisplayInformation@Internal@Contacts@ApplicationModel@Windows@@@1234@Upermission@01234@@Z @ 0x1801B3470 (--0-$Vector@PEAUIContactDisplayInformation@Internal@Contacts@ApplicationModel@Windows@@U-$Defaul.c)
+ *     ?GetProviderForContact@Internal@Contacts@ApplicationModel@Windows@@YAJPEAUIContact2@234@PEAPEAUHSTRING__@@@Z @ 0x1801B4060 (-GetProviderForContact@Internal@Contacts@ApplicationModel@Windows@@YAJPEAUIContact2@234@PEAPEAUH.c)
+ *     ??$MakeAndInitialize@VContactDisplayInformation@Internal@Contacts@ApplicationModel@Windows@@UIContactDisplayInformation@2345@AEAPEAUIContact@345@AEAPEAUIContactsListManager@2345@AEAPEAU?$IMapView@PEAUHSTRING__@@PEAUIInspectable@@@Collections@Foundation@5@@Details@WRL@Microsoft@@YAJPEAPEAUIContactDisplayInformation@Internal@Contacts@ApplicationModel@Windows@@AEAPEAUIContact@567@AEAPEAUIContactsListManager@4567@AEAPEAU?$IMapView@PEAUHSTRING__@@PEAUIInspectable@@@Collections@Foundation@7@@Z @ 0x1801B5D84 (--$MakeAndInitialize@VContactDisplayInformation@Internal@Contacts@ApplicationModel@Windows@@UICo.c)
+ *     ?GetContactServicesInformation@@YAJPEAPEAU?$IMapView@PEAUHSTRING__@@PEAUIInspectable@@@Collections@Foundation@Windows@@@Z @ 0x180404484 (-GetContactServicesInformation@@YAJPEAPEAU-$IMapView@PEAUHSTRING__@@PEAUIInspectable@@@Collectio.c)
+ */
+
+__int64 __fastcall Windows::ApplicationModel::Contacts::Internal::ContactUIHelper::GetContactDisplayInformation(
+        __int64 a1,
+        __int64 *a2,
+        _QWORD *a3)
+{
+  __int64 v5; // rbx
+  int ContactServicesInformation; // r14d
+  void *v7; // rax
+  __int64 v8; // rax
+  __int64 v9; // rax
+  HSTRING *v10; // r8
+  int ProviderForContact; // eax
+  HSTRING v12; // rdi
+  unsigned int v13; // r15d
+  __int64 v14; // rsi
+  __int64 v16; // [rsp+20h] [rbp-50h] BYREF
+  __int64 v17; // [rsp+28h] [rbp-48h] BYREF
+  Windows::ApplicationModel::Contacts::Internal *v18; // [rsp+30h] [rbp-40h] BYREF
+  __int64 (__fastcall ***v19)(_QWORD, GUID *, Windows::ApplicationModel::Contacts::Internal **); // [rsp+38h] [rbp-38h] BYREF
+  __int64 v20; // [rsp+40h] [rbp-30h] BYREF
+  __int64 v21; // [rsp+48h] [rbp-28h] BYREF
+  __int64 v22; // [rsp+50h] [rbp-20h] BYREF
+  __int64 v23; // [rsp+58h] [rbp-18h] BYREF
+  __int64 v24; // [rsp+60h] [rbp-10h] BYREF
+  __int64 v25; // [rsp+C0h] [rbp+50h] BYREF
+  HSTRING string; // [rsp+C8h] [rbp+58h] BYREF
+
+  *a3 = 0LL;
+  v21 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v21);
+  v5 = 0LL;
+  v25 = 0LL;
+  v21 = 0LL;
+  ContactServicesInformation = 0;
+  v7 = operator new(0x68uLL, (const struct std::nothrow_t *)&std::nothrow);
+  if ( v7
+    && (v8 = Windows::Foundation::Collections::Internal::Vector<Windows::ApplicationModel::Contacts::Internal::IContactDisplayInformation *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::ApplicationModel::Contacts::Internal::IContactDisplayInformation *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::ApplicationModel::Contacts::Internal::IContactDisplayInformation *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<Windows::ApplicationModel::Contacts::Internal::IContactDisplayInformation *>>::Vector<Windows::ApplicationModel::Contacts::Internal::IContactDisplayInformation *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::ApplicationModel::Contacts::Internal::IContactDisplayInformation *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<Windows::ApplicationModel::Contacts::Internal::IContactDisplayInformation *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<Windows::ApplicationModel::Contacts::Internal::IContactDisplayInformation *>>((__int64)v7),
+        (v25 = v8) != 0) )
+  {
+    v25 = 0LL;
+    v5 = v8;
+    v21 = v8;
+  }
+  else
+  {
+    ContactServicesInformation = -2147024882;
+  }
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v25);
+  if ( ContactServicesInformation >= 0 )
+  {
+    v9 = *a2;
+    v20 = 0LL;
+    ContactServicesInformation = (*(__int64 (__fastcall **)(__int64 *, __int64 *))(v9 + 56))(a2, &v25);
+    if ( ContactServicesInformation >= 0 )
+    {
+      if ( (_DWORD)v25 )
+      {
+        v19 = 0LL;
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
+        ContactServicesInformation = (*(__int64 (__fastcall **)(__int64 *, _QWORD, _QWORD))(*a2 + 48))(a2, 0LL, &v19);
+        if ( ContactServicesInformation >= 0 )
+        {
+          v18 = 0LL;
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v18);
+          ContactServicesInformation = (**v19)(v19, &GUID_f312f365_bb77_4c94_802d_8328cee40c08, &v18);
+          if ( ContactServicesInformation >= 0 )
+          {
+            WindowsDeleteString(0LL);
+            string = 0LL;
+            ProviderForContact = Windows::ApplicationModel::Contacts::Internal::GetProviderForContact(
+                                   v18,
+                                   (struct Windows::ApplicationModel::Contacts::IContact2 *)&string,
+                                   v10);
+            v12 = string;
+            ContactServicesInformation = ProviderForContact;
+            if ( ProviderForContact >= 0 )
+            {
+              if ( !WindowsIsStringEmpty(string) )
+              {
+                string = v12;
+                Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v20);
+                ContactServicesInformation = Microsoft::WRL::Details::MakeAndInitialize<Windows::ApplicationModel::Contacts::Internal::ContactsListManager,Windows::ApplicationModel::Contacts::Internal::IContactsListManager,HSTRING__ *>(
+                                               &v20,
+                                               &string);
+              }
+              if ( ContactServicesInformation >= 0 )
+              {
+                v17 = 0LL;
+                Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v17);
+                ContactServicesInformation = GetContactServicesInformation(&v17);
+                if ( ContactServicesInformation >= 0 )
+                {
+                  v13 = 0;
+                  v14 = v17;
+                  do
+                  {
+                    if ( v13 >= (unsigned int)v25 )
+                      break;
+                    v16 = 0LL;
+                    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
+                    ContactServicesInformation = (*(__int64 (__fastcall **)(__int64 *, _QWORD, __int64 *))(*a2 + 48))(
+                                                   a2,
+                                                   v13,
+                                                   &v16);
+                    if ( ContactServicesInformation >= 0 )
+                    {
+                      string = 0LL;
+                      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&string);
+                      v23 = v20;
+                      v24 = v16;
+                      v22 = v14;
+                      ContactServicesInformation = Microsoft::WRL::Details::MakeAndInitialize<Windows::ApplicationModel::Contacts::Internal::ContactDisplayInformation,Windows::ApplicationModel::Contacts::Internal::IContactDisplayInformation,Windows::ApplicationModel::Contacts::IContact * &,Windows::ApplicationModel::Contacts::Internal::IContactsListManager * &,Windows::Foundation::Collections::IMapView<HSTRING__ *,IInspectable *> * &>(
+                                                     &string,
+                                                     &v24,
+                                                     &v23,
+                                                     &v22);
+                      if ( ContactServicesInformation >= 0 )
+                        ContactServicesInformation = (*(__int64 (__fastcall **)(__int64, HSTRING))(*(_QWORD *)v5 + 104LL))(
+                                                       v5,
+                                                       string);
+                      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&string);
+                    }
+                    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
+                    ++v13;
+                  }
+                  while ( ContactServicesInformation >= 0 );
+                }
+                Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v17);
+              }
+            }
+            WindowsDeleteString(v12);
+          }
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v18);
+        }
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v19);
+      }
+      if ( ContactServicesInformation >= 0 )
+        ContactServicesInformation = (*(__int64 (__fastcall **)(__int64, _QWORD *))(*(_QWORD *)v5 + 64LL))(v5, a3);
+    }
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v20);
+  }
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v21);
+  return (unsigned int)ContactServicesInformation;
+}

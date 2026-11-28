@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?_GetGVILabelOrMixedCaseFromReg@CMtPtRemote@@EEAAHPEAGK@Z @ 0x1804649C0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+// attributes: thunk
+__int64 __fastcall CMtPtRemote::_GetGVILabelOrMixedCaseFromReg(CMtPtRemote *this, char *a2, unsigned int a3)
+{
+  return CMtPtRemote::_GetGVILabel(this, a2, a3);
+}

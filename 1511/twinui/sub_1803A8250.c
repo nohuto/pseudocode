@@ -1,0 +1,34 @@
+/*
+ * XREFs of sub_1803A8250 @ 0x1803A8250
+ * Callers:
+ *     sub_1803A49E0 @ 0x1803A49E0 (sub_1803A49E0.c)
+ * Callees:
+ *     _guard_check_icall_nop @ 0x18014B140 (_guard_check_icall_nop.c)
+ */
+
+__int64 __fastcall sub_1803A8250(__int64 a1, __int64 a2, __int64 a3, _DWORD *a4, _QWORD *a5)
+{
+  _QWORD *v6; // r15
+  __int64 result; // rax
+  char v9; // [rsp+60h] [rbp+8h] BYREF
+  unsigned int v10; // [rsp+70h] [rbp+18h] BYREF
+
+  v10 = 0;
+  v6 = a5;
+  *a5 = 0LL;
+  *a4 = 0;
+  result = (*(__int64 (__fastcall **)(__int64, _QWORD, unsigned int *))(*(_QWORD *)a2 + 80LL))(
+             a2,
+             *(_QWORD *)(a1 + 416),
+             &v10);
+  if ( (int)result >= 0 )
+    return (*(__int64 (__fastcall **)(__int64, _QWORD, __int64, char *, _QWORD **, _QWORD *, _DWORD *))(*(_QWORD *)a2 + 192LL))(
+             a2,
+             v10,
+             0x10000LL,
+             &v9,
+             &a5,
+             v6,
+             a4);
+  return result;
+}

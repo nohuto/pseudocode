@@ -1,0 +1,33 @@
+/*
+ * XREFs of TcpQuerySecurityTcb @ 0x1C014A014
+ * Callers:
+ *     TcpIoControlTcb @ 0x1C0003F10 (TcpIoControlTcb.c)
+ * Callees:
+ *     TcpQuerySecurityTcbWorkQueueRoutine @ 0x1C014A0E0 (TcpQuerySecurityTcbWorkQueueRoutine.c)
+ */
+
+__int64 __fastcall TcpQuerySecurityTcb(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+{
+  _QWORD *Pool2; // rax
+  _QWORD *v9; // rbx
+
+  Pool2 = (_QWORD *)ExAllocatePool2(64LL, 112LL, 1364681556LL);
+  v9 = Pool2;
+  if ( !Pool2 )
+    return 3221225495LL;
+  Pool2[1] = a1;
+  _InterlockedIncrement((volatile signed __int32 *)(a1 + 104));
+  Pool2[2] = a2;
+  Pool2[3] = a3;
+  Pool2[4] = a4;
+  if ( KeGetCurrentIrql() )
+  {
+    NetioInsertWorkQueue(&TcpQuerySecurityTcbWorkQueue, v9);
+  }
+  else
+  {
+    *v9 = 0LL;
+    TcpQuerySecurityTcbWorkQueueRoutine(v9);
+  }
+  return 259LL;
+}

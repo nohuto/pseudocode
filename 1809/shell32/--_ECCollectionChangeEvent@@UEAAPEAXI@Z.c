@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??_ECCollectionChangeEvent@@UEAAPEAXI@Z @ 0x180416FB0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3CZeroInitNew@@SAXPEAX@Z @ 0x18004FCE0 (--3CZeroInitNew@@SAXPEAX@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x180122960 (_guard_dispatch_icall_nop.c)
+ */
+
+CCollectionChangeEvent *__fastcall CCollectionChangeEvent::`vector deleting destructor'(
+        CCollectionChangeEvent *this,
+        char a2)
+{
+  *(_QWORD *)this = &CCollectionDispatchEvent::`vftable';
+  (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 1) + 16LL))(*((_QWORD *)this + 1));
+  if ( (a2 & 1) != 0 )
+    CZeroInitNew::operator delete(this);
+  return this;
+}

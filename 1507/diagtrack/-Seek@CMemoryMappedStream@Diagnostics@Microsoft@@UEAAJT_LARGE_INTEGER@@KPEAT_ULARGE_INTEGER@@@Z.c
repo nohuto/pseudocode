@@ -1,0 +1,42 @@
+/*
+ * XREFs of ?Seek@CMemoryMappedStream@Diagnostics@Microsoft@@UEAAJT_LARGE_INTEGER@@KPEAT_ULARGE_INTEGER@@@Z @ 0x1800D56A0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall Microsoft::Diagnostics::CMemoryMappedStream::Seek(
+        union _LARGE_INTEGER *this,
+        union _LARGE_INTEGER a2,
+        int a3,
+        union _ULARGE_INTEGER *a4)
+{
+  int v4; // r8d
+
+  if ( a3 )
+  {
+    v4 = a3 - 1;
+    if ( v4 )
+    {
+      if ( v4 != 1 )
+      {
+        if ( a4 )
+          a4->QuadPart = 0LL;
+        return 2147942487LL;
+      }
+      this[4].QuadPart = this[3].QuadPart - a2.QuadPart;
+    }
+    else
+    {
+      this[4].QuadPart += a2.QuadPart;
+    }
+  }
+  else
+  {
+    this[4] = a2;
+  }
+  if ( a4 )
+    *a4 = (union _ULARGE_INTEGER)this[4].QuadPart;
+  return 0LL;
+}

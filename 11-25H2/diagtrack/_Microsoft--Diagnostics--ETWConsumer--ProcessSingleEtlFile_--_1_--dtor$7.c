@@ -1,0 +1,12 @@
+/*
+ * XREFs of _Microsoft::Diagnostics::ETWConsumer::ProcessSingleEtlFile_::_1_::dtor$7 @ 0x18035BD6E
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Microsoft::Diagnostics::ETWConsumer::ProcessSingleEtlFile_::_1_::dtor_7(__int64 a1, __int64 a2)
+{
+  Microsoft::Diagnostics::AsimovSyntheticEvent::~AsimovSyntheticEvent((Microsoft::Diagnostics::AsimovSyntheticEvent *)(a2 + 816));
+}

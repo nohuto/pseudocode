@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?ReportCanceled@CAddAppointmentOperation@@UEAAJXZ @ 0x18015E830
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+// attributes: thunk
+__int64 __fastcall CAddAppointmentOperation::ReportCanceled(CAddAppointmentOperation *this)
+{
+  return CReplaceAppointmentOperation::_CompleteAction(this);
+}

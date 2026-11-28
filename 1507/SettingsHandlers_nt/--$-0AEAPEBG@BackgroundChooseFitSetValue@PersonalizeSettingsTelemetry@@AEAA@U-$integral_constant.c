@@ -1,0 +1,44 @@
+/*
+ * XREFs of ??$?0AEAPEBG@BackgroundChooseFitSetValue@PersonalizeSettingsTelemetry@@AEAA@U?$integral_constant@D$0A@@wistd@@AEAPEBG@Z @ 0x180140D44
+ * Callers:
+ *     ??$Start@AEAPEBG@BackgroundChooseFitSetValue@PersonalizeSettingsTelemetry@@SA?AV01@AEAPEBG@Z @ 0x180141E08 (--$Start@AEAPEBG@BackgroundChooseFitSetValue@PersonalizeSettingsTelemetry@@SA-AV01@AEAPEBG@Z.c)
+ * Callees:
+ *     atexit @ 0x18000D3DC (atexit.c)
+ *     ??0?$ActivityBase@$00$0CAAAAAAAAAAA@$04@wil@@QEAA@PEBU_TlgProvider_t@@PEBD_N@Z @ 0x1800B68F8 (--0-$ActivityBase@$00$0CAAAAAAAAAAA@$04@wil@@QEAA@PEBU_TlgProvider_t@@PEBD_N@Z.c)
+ *     ??1Completer@?$static_lazy@VPersonalizeSettingsTelemetry@@@details@wil@@QEAA@XZ @ 0x180142608 (--1Completer@-$static_lazy@VPersonalizeSettingsTelemetry@@@details@wil@@QEAA@XZ.c)
+ *     ?StartActivity@BackgroundChooseFitSetValue@PersonalizeSettingsTelemetry@@QEAAXPEBG@Z @ 0x1801470D8 (-StartActivity@BackgroundChooseFitSetValue@PersonalizeSettingsTelemetry@@QEAAXPEBG@Z.c)
+ */
+
+struct wil::details::IFailureCallback *__fastcall PersonalizeSettingsTelemetry::BackgroundChooseFitSetValue::BackgroundChooseFitSetValue(
+        struct wil::details::IFailureCallback *a1,
+        char a2,
+        const unsigned __int16 **a3)
+{
+  _RTL_RUN_ONCE *v6; // [rsp+20h] [rbp-18h] BYREF
+  int v7; // [rsp+28h] [rbp-10h]
+  LPVOID Context; // [rsp+40h] [rbp+8h] BYREF
+  BOOL fPending; // [rsp+48h] [rbp+10h] BYREF
+
+  LOBYTE(fPending) = a2;
+  if ( (`PersonalizeSettingsTelemetry::Instance'::`2'::`local static guard' & 1) == 0 )
+  {
+    `PersonalizeSettingsTelemetry::Instance'::`2'::`local static guard' |= 1u;
+    atexit((void (__cdecl *)())`PersonalizeSettingsTelemetry::Instance'::`2'::`dynamic atexit destructor for 'wrapper'');
+  }
+  InitOnceBeginInitialize(&`PersonalizeSettingsTelemetry::Instance'::`2'::wrapper, 0, &fPending, &Context);
+  if ( fPending )
+  {
+    v7 = 0;
+    Context = &qword_180375BD8;
+    v6 = &`PersonalizeSettingsTelemetry::Instance'::`2'::wrapper;
+    qword_180375BD8 = (__int64)&ImeSettingsTraceLoggingTelemetry::`vftable';
+    wil::details::static_lazy<PersonalizeSettingsTelemetry>::Completer::~Completer(&v6);
+  }
+  wil::ActivityBase<1,35184372088832,5>::ActivityBase<1,35184372088832,5>(
+    a1,
+    *((_QWORD *)Context + 1),
+    (__int64)"BackgroundChooseFitSetValue");
+  *(_QWORD *)a1 = &PersonalizeSettingsTelemetry::BackgroundChooseFitSetValue::`vftable';
+  PersonalizeSettingsTelemetry::BackgroundChooseFitSetValue::StartActivity(a1, *a3);
+  return a1;
+}

@@ -1,7 +1,7 @@
 /*
- * XREFs of __memset_spec_ermsb_repmovsb @ 0x1C000BDC0
+ * XREFs of __memset_spec_ermsb_repmovsb @ 0x1C000C940
  * Callers:
- *     __memset_spec_ermsb @ 0x1C000BC80 (__memset_spec_ermsb.c)
+ *     __memset_spec_ermsb @ 0x1C000C800 (__memset_spec_ermsb.c)
  * Callees:
  *     <none>
  */

@@ -1,0 +1,39 @@
+/*
+ * XREFs of Windows::Internal::ComTaskPool::QueueTask__lambda_75cf3dd910d9f4eee93613acd4d2a0ea___ @ 0x1803ED31C
+ * Callers:
+ *     CPrivacyUIController::_TryAcquireLockAndExecuteOrRunLater__lambda_19fd8bb47ba0b1d2d77b59749feb3ff4___ @ 0x1803ED5AC (CPrivacyUIController--_TryAcquireLockAndExecuteOrRunLater__lambda_19fd8bb47ba0b1d2d77b59749feb3f.c)
+ * Callees:
+ *     ?Release@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UIComPoolTask@Internal@Windows@@@Details@WRL@Microsoft@@UEAAKXZ @ 0x18006C720 (-Release@-$RuntimeClassImpl@U-$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UIComPoolTask@Int.c)
+ *     ?InternalRelease@?$ComPtr@UIComPoolTask@Internal@Windows@@@WRL@Microsoft@@IEAAKXZ @ 0x18006E2B0 (-InternalRelease@-$ComPtr@UIComPoolTask@Internal@Windows@@@WRL@Microsoft@@IEAAKXZ.c)
+ *     Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_75cf3dd910d9f4eee93613acd4d2a0ea_____lambda_75cf3dd910d9f4eee93613acd4d2a0ea___ @ 0x1803ED168 (Microsoft--WRL--Details--Make_Windows--Internal--ComTaskPool--CTaskWrapper__lambda_75cf3dd910d9f.c)
+ */
+
+__int64 __fastcall Windows::Internal::ComTaskPool::QueueTask__lambda_75cf3dd910d9f4eee93613acd4d2a0ea___(
+        __int64 a1,
+        __int64 a2,
+        unsigned int a3,
+        char *a4)
+{
+  volatile signed __int32 **v5; // rax
+  __int64 v6; // rbx
+  volatile signed __int32 *v7; // rcx
+  unsigned int v8; // ebx
+  volatile signed __int32 *v10; // [rsp+30h] [rbp-18h] BYREF
+  __int64 v11; // [rsp+38h] [rbp-10h] BYREF
+
+  v5 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_75cf3dd910d9f4eee93613acd4d2a0ea_____lambda_75cf3dd910d9f4eee93613acd4d2a0ea___(
+         &v10,
+         a4);
+  v6 = (__int64)*v5;
+  *v5 = 0LL;
+  v7 = v10;
+  v11 = v6;
+  if ( v10 )
+  {
+    v10 = 0LL;
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Windows::Internal::IComPoolTask>::Release(v7);
+  }
+  v8 = SHTaskPoolQueueTask(3LL, 2LL, a3);
+  Microsoft::WRL::ComPtr<Windows::Internal::IComPoolTask>::InternalRelease(&v11);
+  return v8;
+}

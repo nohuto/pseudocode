@@ -1,0 +1,38 @@
+/*
+ * XREFs of IppProcessBlockSource @ 0x1C017C1E0
+ * Callers:
+ *     IpNlpSetSessionInfo @ 0x1C0055CD0 (IpNlpSetSessionInfo.c)
+ * Callees:
+ *     IppValidateMulticastOptions @ 0x1C008CEB0 (IppValidateMulticastOptions.c)
+ *     IppTraceSessionMulticastOp @ 0x1C008CF60 (IppTraceSessionMulticastOp.c)
+ *     IppFindMulticastSessionState @ 0x1C008D928 (IppFindMulticastSessionState.c)
+ *     IppModifyMulticastSessionState @ 0x1C00AF050 (IppModifyMulticastSessionState.c)
+ */
+
+__int64 __fastcall IppProcessBlockSource(__int64 a1, __int64 a2, int a3, void *a4, int *a5)
+{
+  int v9; // edi
+  int v10; // ebx
+  _DWORD *MulticastSessionState; // rax
+  __int64 v12; // rcx
+
+  v9 = 12;
+  v10 = IppValidateMulticastOptions(*(_QWORD *)(a1 + 40), (__int64)a4, 1u, (__int64)a5, 5);
+  if ( v10 >= 0 )
+  {
+    MulticastSessionState = IppFindMulticastSessionState(a2, a1, a4, a3);
+    if ( MulticastSessionState && MulticastSessionState[6] )
+    {
+      v10 = IppModifyMulticastSessionState(v12, MulticastSessionState, 0, 0, 1, 1, (__int64)a5);
+      if ( v10 < 0 )
+        v9 = 11;
+    }
+    else
+    {
+      v9 = 8;
+      v10 = -1073741811;
+    }
+  }
+  IppTraceSessionMulticastOp(5, v9, *(int **)(a1 + 40), (int *)a4, a5, v10);
+  return (unsigned int)v10;
+}

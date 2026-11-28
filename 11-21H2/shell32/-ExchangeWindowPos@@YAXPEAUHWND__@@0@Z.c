@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?ExchangeWindowPos@@YAXPEAUHWND__@@0@Z @ 0x1802C19E4
+ * Callers:
+ *     ?InitRunDlg@CRunDlg@@AEAAXPEAUHWND__@@@Z @ 0x1802C2120 (-InitRunDlg@CRunDlg@@AEAAXPEAUHWND__@@@Z.c)
+ * Callees:
+ *     __security_check_cookie @ 0x180109700 (__security_check_cookie.c)
+ *     SHMapWindowRects @ 0x18059BE58 (SHMapWindowRects.c)
+ */
+
+void __fastcall ExchangeWindowPos(HWND hWnd, HWND a2)
+{
+  HWND Parent; // rbx
+  tagRECT Rect; // [rsp+40h] [rbp-38h] BYREF
+  tagRECT v6; // [rsp+50h] [rbp-28h] BYREF
+
+  Parent = GetParent(hWnd);
+  GetWindowRect(hWnd, &Rect);
+  GetWindowRect(a2, &v6);
+  SHMapWindowRects(0LL, Parent);
+  SetWindowPos(hWnd, 0LL, v6.left, v6.top, 0, 0, 5u);
+  SetWindowPos(a2, 0LL, Rect.left, Rect.top, 0, 0, 5u);
+}

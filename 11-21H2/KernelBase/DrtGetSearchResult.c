@@ -1,0 +1,15 @@
+/*
+ * XREFs of DrtGetSearchResult @ 0x18015D120
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __stdcall DrtGetSearchResult(
+        HDRT_SEARCH_CONTEXT hSearchContext,
+        ULONG ulSearchResultSize,
+        DRT_SEARCH_RESULT *pSearchResult)
+{
+  return -2147024769;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of IPsecIsUdpEspPacket @ 0x1C019A980
+ * Callers:
+ *     <none>
+ * Callees:
+ *     IppIsUdpEspPacket @ 0x1C00BECFC (IppIsUdpEspPacket.c)
+ */
+
+char __fastcall IPsecIsUdpEspPacket(struct _NET_BUFFER *a1)
+{
+  return IppIsUdpEspPacket(a1);
+}

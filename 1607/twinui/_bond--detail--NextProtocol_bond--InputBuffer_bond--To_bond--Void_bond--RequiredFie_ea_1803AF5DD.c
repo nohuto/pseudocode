@@ -1,0 +1,14 @@
+/*
+ * XREFs of _bond::detail::NextProtocol_bond::InputBuffer_bond::To_bond::Void_bond::RequiredFieldValiadator_bond::Void____boost::mpl::l_iter_boost::mpl::l_item_boost::mpl::long__1__bond::CompactBinaryReader_bond::InputBuffer__boost::mpl::l_end______::_1_::dtor$2 @ 0x1803AF5DD
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall bond::detail::NextProtocol_bond::InputBuffer_bond::To_bond::Void_bond::RequiredFieldValiadator_bond::Void____boost::mpl::l_iter_boost::mpl::l_item_boost::mpl::long__1__bond::CompactBinaryReader_bond::InputBuffer__boost::mpl::l_end______::_1_::dtor_2(
+        __int64 a1,
+        __int64 a2)
+{
+  return bond::bonded<void,bond::ProtocolReader<bond::InputBuffer>>::~bonded<void,bond::ProtocolReader<bond::InputBuffer>>(a2 + 240);
+}

@@ -1,0 +1,15 @@
+/*
+ * XREFs of ?GetRuntimeClassName@?$Vector@PEAUIUnknown@@U?$DefaultEqualityPredicate@PEAUIUnknown@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUIUnknown@@@3456@U?$VectorOptions@PEAUIUnknown@@$0A@$00$0A@@3456@@Internal@Collections@Foundation@Windows@@UEAAJPEAPEAUHSTRING__@@@Z @ 0x18021B090
+ * Callers:
+ *     ?GetRuntimeClassName@?$Vector@PEAUIUnknown@@U?$DefaultEqualityPredicate@PEAUIUnknown@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUIUnknown@@@3456@U?$VectorOptions@PEAUIUnknown@@$0A@$00$0A@@3456@@Internal@Collections@Foundation@Windows@@WBA@EAAJPEAPEAUHSTRING__@@@Z @ 0x18021B0C0 (-GetRuntimeClassName@-$Vector@PEAUIUnknown@@U-$DefaultEqualityPredicate@PEAUIUnknow_ea_18021B0C0.c)
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __fastcall Windows::Foundation::Collections::Internal::Vector<IUnknown *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IUnknown *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IUnknown *>,Windows::Foundation::Collections::Internal::VectorOptions<IUnknown *,0,1,0>>::GetRuntimeClassName(
+        __int64 a1,
+        HSTRING *a2)
+{
+  *a2 = 0LL;
+  return WindowsCreateString((PCNZWCH)L"Windows.Foundation.Collections.IVector`1<IUnknown>", 0x32u, a2);
+}

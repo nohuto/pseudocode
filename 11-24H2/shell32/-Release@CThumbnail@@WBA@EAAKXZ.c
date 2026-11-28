@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?Release@CThumbnail@@WBA@EAAKXZ @ 0x1803A0D10
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CThumbnail::Release(__int64 a1)
+{
+  return CThumbnail::Release((CThumbnail *)(a1 - 16));
+}

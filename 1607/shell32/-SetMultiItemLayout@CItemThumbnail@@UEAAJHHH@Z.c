@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?SetMultiItemLayout@CItemThumbnail@@UEAAJHHH@Z @ 0x180005200
+ * Callers:
+ *     ?Initialize@CItemThumbnail@@QEAAJHHHHH@Z @ 0x1800053EC (-Initialize@CItemThumbnail@@QEAAJHHHHH@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CItemThumbnail::SetMultiItemLayout(CItemThumbnail *this, int a2, int a3, int a4)
+{
+  int v4; // r10d
+  unsigned int v5; // r11d
+
+  v4 = a3;
+  v5 = -2147024809;
+  if ( a2 > a3 )
+    v4 = a2;
+  if ( v4 * (a4 - 1) < 256 )
+  {
+    *((_DWORD *)this + 10) = a2;
+    v5 = 0;
+    *((_DWORD *)this + 11) = a3;
+    *((_DWORD *)this + 8) = a4;
+  }
+  return v5;
+}

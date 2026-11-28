@@ -1,0 +1,130 @@
+/*
+ * XREFs of ?IsStale@CExtensionList@@UEAAJW4ExtensionListStalenessFlags@@PEAH@Z @ 0x180405AA0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ @ 0x18007FBA0 (-_Free@-$NativeString@V-$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ.c)
+ *     __security_check_cookie @ 0x18009A530 (__security_check_cookie.c)
+ *     ?UAGetLoggerIDByContractID@@YAJPEBGPEAU_GUID@@@Z @ 0x18011BBD8 (-UAGetLoggerIDByContractID@@YAJPEBGPEAU_GUID@@@Z.c)
+ *     ?ConcatFormat@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@QEAAJPEBGZZ @ 0x1801B8180 (-ConcatFormat@-$NativeString@V-$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@QEAAJPEBG.c)
+ *     ?_GetLastExtensionCatalogWriteTime@CExtensionList@@AEAAJPEAU_FILETIME@@@Z @ 0x180406C48 (-_GetLastExtensionCatalogWriteTime@CExtensionList@@AEAAJPEAU_FILETIME@@@Z.c)
+ *     ?_GetRegKeyLastWriteTime@@YAJPEAUHKEY__@@PEBG1W4REG_LAST_WRITE_OPTION@@PEAU_FILETIME@@@Z @ 0x180406FCC (-_GetRegKeyLastWriteTime@@YAJPEAUHKEY__@@PEBG1W4REG_LAST_WRITE_OPTION@@PEAU_FILETIME@@@Z.c)
+ */
+
+__int64 __fastcall CExtensionList::IsStale(__int64 a1, char a2, _DWORD *a3)
+{
+  __int64 v6; // r9
+  int v7; // ebx
+  LSTATUS v8; // eax
+  LSTATUS v9; // eax
+  signed int v10; // edi
+  DWORD v11; // ebx
+  LSTATUS v12; // eax
+  LONG v13; // eax
+  _FILETIME v14; // rcx
+  LONG v15; // eax
+  _FILETIME v16; // rcx
+  void *v17; // rcx
+  _FILETIME ftLastWriteTime; // [rsp+60h] [rbp-A0h] BYREF
+  FILETIME FileTime1; // [rsp+68h] [rbp-98h] BYREF
+  DWORD cchName; // [rsp+70h] [rbp-90h] BYREF
+  HKEY hKey; // [rsp+78h] [rbp-88h] BYREF
+  LPCWSTR lpSubKey[3]; // [rsp+80h] [rbp-80h] BYREF
+  IID v24; // [rsp+98h] [rbp-68h] BYREF
+  WCHAR Name[264]; // [rsp+B0h] [rbp-50h] BYREF
+
+  *a3 = 0;
+  if ( (a2 & 1) == 0 )
+    goto LABEL_5;
+  if ( (int)CExtensionList::_GetLastExtensionCatalogWriteTime((CExtensionList *)a1, &FileTime1) >= 0 )
+    *a3 = CompareFileTime(&FileTime1, (const FILETIME *)(a1 + 96)) != 0;
+  if ( !*a3 )
+  {
+LABEL_5:
+    if ( (a2 & 2) != 0 )
+    {
+      v6 = *(_QWORD *)(a1 + 72);
+      ftLastWriteTime = 0LL;
+      memset(lpSubKey, 0, sizeof(lpSubKey));
+      v7 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::ConcatFormat(
+             (unsigned __int16 **)lpSubKey,
+             L"%s\\%s",
+             L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\AppContract",
+             v6);
+      if ( v7 >= 0 )
+      {
+        v8 = RegOpenKeyExW(HKEY_CURRENT_USER, lpSubKey[0], 0, 0x20019u, &hKey);
+        v7 = v8;
+        if ( v8 > 0 )
+          v7 = (unsigned __int16)v8 | 0x80070000;
+        if ( v7 < 0 )
+        {
+          if ( v7 == -2147024894 )
+          {
+            GetSystemTimeAsFileTime(&ftLastWriteTime);
+            v7 = 0;
+          }
+        }
+        else
+        {
+          v9 = RegQueryInfoKeyW(hKey, 0LL, 0LL, 0LL, 0LL, 0LL, 0LL, 0LL, 0LL, 0LL, 0LL, &ftLastWriteTime);
+          v10 = v9;
+          if ( v9 > 0 )
+            v10 = (unsigned __int16)v9 | 0x80070000;
+          v11 = 0;
+          while ( v10 >= 0 )
+          {
+            cchName = 260;
+            v12 = RegEnumKeyExW(hKey, v11, Name, &cchName, 0LL, 0LL, 0LL, (PFILETIME)&v24);
+            v10 = v12;
+            if ( v12 > 0 )
+              v10 = (unsigned __int16)v12 | 0x80070000;
+            if ( v10 >= 0 )
+            {
+              v13 = CompareFileTime((const FILETIME *)&v24, &ftLastWriteTime);
+              v14 = ftLastWriteTime;
+              if ( v13 > 0 )
+                v14 = *(_FILETIME *)&v24.Data1;
+              ftLastWriteTime = v14;
+            }
+            ++v11;
+          }
+          v7 = 0;
+          if ( v10 != -2147024637 )
+            v7 = v10;
+          if ( v7 >= 0 )
+          {
+            GetSystemTimeAsFileTime(&FileTime1);
+            v15 = CompareFileTime(&FileTime1, &ftLastWriteTime);
+            v16 = ftLastWriteTime;
+            if ( v15 < 0 )
+              v16 = FileTime1;
+            ftLastWriteTime = v16;
+          }
+          RegCloseKey(hKey);
+        }
+      }
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)lpSubKey);
+      if ( v7 >= 0 )
+        *a3 = CompareFileTime(&ftLastWriteTime, (const FILETIME *)(a1 + 104)) != 0;
+    }
+    if ( !*a3 && (a2 & 4) != 0 && (int)UAGetLoggerIDByContractID(*(char **)(a1 + 72), &v24) >= 0 )
+    {
+      ftLastWriteTime = 0LL;
+      if ( StringFromCLSID(&v24, (LPOLESTR *)&ftLastWriteTime) >= 0
+        && (int)((__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD, _QWORD))_GetRegKeyLastWriteTime)(
+                  -2147483647LL,
+                  L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist",
+                  ftLastWriteTime,
+                  0LL,
+                  &FileTime1) >= 0 )
+      {
+        *a3 = CompareFileTime(&FileTime1, (const FILETIME *)(a1 + 112)) != 0;
+      }
+      v17 = (void *)ftLastWriteTime;
+      ftLastWriteTime = 0LL;
+      CoTaskMemFree(v17);
+    }
+  }
+  return 0LL;
+}

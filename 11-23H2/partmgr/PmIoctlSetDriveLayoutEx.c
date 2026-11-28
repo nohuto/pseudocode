@@ -1,50 +1,52 @@
 /*
- * XREFs of PmIoctlSetDriveLayoutEx @ 0x1C001EC1C
+ * XREFs of PmIoctlSetDriveLayoutEx @ 0x1C002009C
  * Callers:
- *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C00038D0 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0003900 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
- *     PmSetDriveLayoutEx @ 0x1C001ED08 (PmSetDriveLayoutEx.c)
+ *     PmSetDriveLayoutEx @ 0x1C0020188 (PmSetDriveLayoutEx.c)
  */
 
 __int64 __fastcall PmIoctlSetDriveLayoutEx(__int64 a1, _QWORD *a2)
 {
   __int64 v2; // r14
-  __int64 v4; // r13
+  struct _KMUTANT *v4; // r13
   unsigned int v5; // edx
-  unsigned int v6; // esi
-  unsigned __int64 v7; // rcx
-  unsigned int v8; // edi
-  __int64 v9; // rcx
+  __int64 v6; // r15
+  unsigned int v7; // esi
+  unsigned __int64 v8; // rcx
+  unsigned int v9; // edi
+  __int64 v10; // rcx
 
   v2 = a2[23];
-  v4 = *(_QWORD *)(a1 + 64);
+  v4 = *(struct _KMUTANT **)(a1 + 64);
   v5 = *(_DWORD *)(v2 + 16);
   if ( v5 < 0x30 )
     return (unsigned int)-1073741820;
-  v6 = -1;
-  v7 = 144LL * *(unsigned int *)(a2[3] + 4LL);
-  if ( v7 > 0xFFFFFFFF )
+  v6 = a2[3];
+  v7 = -1;
+  v8 = 144LL * *(unsigned int *)(v6 + 4);
+  if ( v8 > 0xFFFFFFFF )
     return (unsigned int)-1073741675;
-  if ( (unsigned int)v7 < 0xFFFFFFD0 )
-    v6 = v7 + 48;
-  v8 = (unsigned int)v7 >= 0xFFFFFFD0 ? 0xC0000095 : 0;
-  if ( (unsigned int)v7 < 0xFFFFFFD0 )
+  if ( (unsigned int)v8 < 0xFFFFFFD0 )
+    v7 = v8 + 48;
+  v9 = (unsigned int)v8 >= 0xFFFFFFD0 ? 0xC0000095 : 0;
+  if ( (unsigned int)v8 < 0xFFFFFFD0 )
   {
-    if ( v5 >= v6 )
+    if ( v5 >= v7 )
     {
-      KeWaitForSingleObject((PVOID)(v4 + 56), Executive, 0, 0, 0LL);
-      v8 = PmSetDriveLayoutEx((struct _DEVICE_EXTENSION *)v4);
-      KeReleaseMutex((PRKMUTEX)(v4 + 56), 0);
-      if ( (v8 & 0x80000000) == 0 )
+      KeWaitForSingleObject(&v4[1], Executive, 0, 0, 0LL);
+      v9 = PmSetDriveLayoutEx(v4, v6);
+      KeReleaseMutex(v4 + 1, 0);
+      if ( (v9 & 0x80000000) == 0 )
       {
-        v9 = *(unsigned int *)(v2 + 8);
-        if ( (unsigned int)v9 >= v6 )
-          v9 = v6;
-        a2[7] = v9;
+        v10 = *(unsigned int *)(v2 + 8);
+        if ( (unsigned int)v10 >= v7 )
+          v10 = v7;
+        a2[7] = v10;
       }
-      return v8;
+      return v9;
     }
     return (unsigned int)-1073741820;
   }
-  return v8;
+  return v9;
 }

@@ -1,8 +1,8 @@
 /*
- * XREFs of RtlULongLongMult @ 0x1C000E7DC
+ * XREFs of RtlULongLongMult @ 0x1C000F34C
  * Callers:
- *     PmIoctlPassThroughQuerySectorWriteAta @ 0x1C00236F6 (PmIoctlPassThroughQuerySectorWriteAta.c)
- *     PmIoctlPassThroughQuerySectorWriteScsi @ 0x1C0023976 (PmIoctlPassThroughQuerySectorWriteScsi.c)
+ *     PmIoctlPassThroughQuerySectorWriteAta @ 0x1C0024BA6 (PmIoctlPassThroughQuerySectorWriteAta.c)
+ *     PmIoctlPassThroughQuerySectorWriteScsi @ 0x1C0024E26 (PmIoctlPassThroughQuerySectorWriteScsi.c)
  * Callees:
  *     <none>
  */

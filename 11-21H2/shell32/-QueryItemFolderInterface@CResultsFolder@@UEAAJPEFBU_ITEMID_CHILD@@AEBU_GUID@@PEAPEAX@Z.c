@@ -1,0 +1,47 @@
+/*
+ * XREFs of ?QueryItemFolderInterface@CResultsFolder@@UEAAJPEFBU_ITEMID_CHILD@@AEBU_GUID@@PEAPEAX@Z @ 0x180438C20
+ * Callers:
+ *     ?BindToObject@CResultsFolder@@UEAAJPEFBU_ITEMIDLIST_RELATIVE@@PEAUIBindCtx@@AEBU_GUID@@PEAPEAX@Z @ 0x180436A80 (-BindToObject@CResultsFolder@@UEAAJPEFBU_ITEMIDLIST_RELATIVE@@PEAUIBindCtx@@AEBU_GUID@@PEAPEAX@Z.c)
+ *     ?GetAttributesOf@CResultsFolder@@UEAAJIPEBQEFBU_ITEMID_CHILD@@PEAK@Z @ 0x180437280 (-GetAttributesOf@CResultsFolder@@UEAAJIPEBQEFBU_ITEMID_CHILD@@PEAK@Z.c)
+ *     ?GetDetailsEx@CResultsFolder@@UEAAJPEFBU_ITEMID_CHILD@@PEBU_tagpropertykey@@PEAUtagVARIANT@@@Z @ 0x1804374F0 (-GetDetailsEx@CResultsFolder@@UEAAJPEFBU_ITEMID_CHILD@@PEBU_tagpropertykey@@PEAUtagVARIANT@@@Z.c)
+ *     ?GetDisplayNameOf@CResultsFolder@@UEAAJPEFBU_ITEMID_CHILD@@KPEAU_STRRET@@@Z @ 0x180437740 (-GetDisplayNameOf@CResultsFolder@@UEAAJPEFBU_ITEMID_CHILD@@KPEAU_STRRET@@@Z.c)
+ *     ?GetIconOf@CResultsFolder@@UEAAJPEFBU_ITEMID_CHILD@@IPEAH@Z @ 0x180437930 (-GetIconOf@CResultsFolder@@UEAAJPEFBU_ITEMID_CHILD@@IPEAH@Z.c)
+ *     ?GetOverlayIndex@CResultsFolder@@UEAAJPEFBU_ITEMID_CHILD@@PEAH@Z @ 0x180437AD0 (-GetOverlayIndex@CResultsFolder@@UEAAJPEFBU_ITEMID_CHILD@@PEAH@Z.c)
+ *     ?GetUIObjectOf@CResultsFolder@@UEAAJPEAUHWND__@@IPEBQEFBU_ITEMID_CHILD@@AEBU_GUID@@PEAIPEAPEAX@Z @ 0x180437BF0 (-GetUIObjectOf@CResultsFolder@@UEAAJPEAUHWND__@@IPEBQEFBU_ITEMID_CHILD@@AEBU_GUID@@PEAIPEAPEAX@Z.c)
+ *     ?SetNameOf@CResultsFolder@@UEAAJPEAUHWND__@@PEFBU_ITEMID_CHILD@@PEBGKPEAPEAU3@@Z @ 0x180439360 (-SetNameOf@CResultsFolder@@UEAAJPEAUHWND__@@PEFBU_ITEMID_CHILD@@PEBGKPEAPEAU3@@Z.c)
+ * Callees:
+ *     DPA_GetPtr @ 0x180081FBC (DPA_GetPtr.c)
+ *     SHBindToObject @ 0x18008BEC0 (SHBindToObject.c)
+ *     ?_FolderIDListFromIDList@CResultsFolder@@CAJPEFBU_ITEMID_CHILD@@PEAPEFBU_ITEMIDLIST_ABSOLUTE@@@Z @ 0x1804398D0 (-_FolderIDListFromIDList@CResultsFolder@@CAJPEFBU_ITEMID_CHILD@@PEAPEFBU_ITEMIDLIST_ABSOLUTE@@@Z.c)
+ *     ?_GetFolderIndex@CResultsFolder@@CAIPEFBU_ITEMID_CHILD@@@Z @ 0x1804399FC (-_GetFolderIndex@CResultsFolder@@CAIPEFBU_ITEMID_CHILD@@@Z.c)
+ *     ?_InterfaceFromRFI@CResultsFolder@@AEAAJPEAURESULT_FOLDER_ITEM@@AEBU_GUID@@PEAPEAX@Z @ 0x180439BF4 (-_InterfaceFromRFI@CResultsFolder@@AEAAJPEAURESULT_FOLDER_ITEM@@AEBU_GUID@@PEAPEAX@Z.c)
+ */
+
+__int64 __fastcall CResultsFolder::QueryItemFolderInterface(
+        CResultsFolder *this,
+        const struct _ITEMID_CHILD *a2,
+        const struct _GUID *a3,
+        void **a4)
+{
+  int v8; // edi
+  unsigned int FolderIndex; // eax
+  struct RESULT_FOLDER_ITEM *Ptr; // rax
+  CResultsFolder *v11; // rcx
+  LPCITEMIDLIST pidl; // [rsp+50h] [rbp+8h] BYREF
+
+  *a4 = 0LL;
+  v8 = -2147467259;
+  EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 48));
+  FolderIndex = CResultsFolder::_GetFolderIndex(a2);
+  Ptr = (struct RESULT_FOLDER_ITEM *)DPA_GetPtr(*((HDPA *)this + 11), FolderIndex);
+  if ( Ptr )
+    v8 = CResultsFolder::_InterfaceFromRFI(v11, Ptr, a3, a4);
+  LeaveCriticalSection((LPCRITICAL_SECTION)((char *)this + 48));
+  if ( v8 < 0 )
+  {
+    v8 = CResultsFolder::_FolderIDListFromIDList(a2, (const struct _ITEMIDLIST_ABSOLUTE **)&pidl);
+    if ( v8 >= 0 )
+      return (unsigned int)SHBindToObject(0LL, pidl, 0LL, a3, a4);
+  }
+  return (unsigned int)v8;
+}

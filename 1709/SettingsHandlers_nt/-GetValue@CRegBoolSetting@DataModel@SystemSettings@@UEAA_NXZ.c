@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?GetValue@CRegBoolSetting@DataModel@SystemSettings@@UEAA_NXZ @ 0x18005B2C0
+ * Callers:
+ *     ?GetValue@CShareClearAndFlushSetting@DataModel@SystemSettings@@UEAA_NXZ @ 0x1800B0A80 (-GetValue@CShareClearAndFlushSetting@DataModel@SystemSettings@@UEAA_NXZ.c)
+ *     ?GetValue@CShareRegBoolWithFlushSetting@DataModel@SystemSettings@@UEAA_NXZ @ 0x1800B0C90 (-GetValue@CShareRegBoolWithFlushSetting@DataModel@SystemSettings@@UEAA_NXZ.c)
+ * Callees:
+ *     <none>
+ */
+
+bool __fastcall SystemSettings::DataModel::CRegBoolSetting::GetValue(SystemSettings::DataModel::CRegBoolSetting *this)
+{
+  __int64 v1; // rcx
+  int v3; // [rsp+40h] [rbp+8h] BYREF
+  DWORD v4; // [rsp+48h] [rbp+10h] BYREF
+
+  v1 = *((_QWORD *)this + 12);
+  v3 = *(unsigned __int8 *)(v1 + 16);
+  v4 = 4;
+  SHGetValueW(*(HKEY *)(v1 + 24), *(LPCWSTR *)(v1 + 32), *(LPCWSTR *)(v1 + 40), 0LL, &v3, &v4);
+  return v3 == 1;
+}

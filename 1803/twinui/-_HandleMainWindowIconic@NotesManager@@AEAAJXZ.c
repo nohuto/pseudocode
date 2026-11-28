@@ -1,0 +1,74 @@
+/*
+ * XREFs of ?_HandleMainWindowIconic@NotesManager@@AEAAJXZ @ 0x1802753C4
+ * Callers:
+ *     ?_HandleMainWindowPositionChanged@NotesManager@@AEAAJXZ @ 0x180275528 (-_HandleMainWindowPositionChanged@NotesManager@@AEAAJXZ.c)
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180020E44 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     __security_check_cookie @ 0x180057920 (__security_check_cookie.c)
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x18005F938 (-_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x180065F90 (_guard_dispatch_icall_nop.c)
+ *     ??1?$vector@V?$shared_ptr@UViewInfoAuto@@@std@@V?$allocator@V?$shared_ptr@UViewInfoAuto@@@std@@@2@@std@@QEAA@XZ @ 0x18023D7F4 (--1-$vector@V-$shared_ptr@UViewInfoAuto@@@std@@V-$allocator@V-$shared_ptr@UViewInfoAuto@@@std@@@.c)
+ *     wil::ResultFromException__lambda_f886ebb2803557f8455e9e91aa14db7a___ @ 0x1802559D4 (wil--ResultFromException__lambda_f886ebb2803557f8455e9e91aa14db7a___.c)
+ *     ??0?$ActivityBase@VNotesManagerLogging@@$0A@$0A@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA@PEBD_N@Z @ 0x1802568CC (--0-$ActivityBase@VNotesManagerLogging@@$0A@$0A@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@.c)
+ *     ??1HandleMainWindowIconic@NotesManagerTraceLogging@@QEAA@XZ @ 0x1802576B0 (--1HandleMainWindowIconic@NotesManagerTraceLogging@@QEAA@XZ.c)
+ *     ?StartActivity@HandleMainWindowIconic@NotesManagerTraceLogging@@QEAAXXZ @ 0x18025F17C (-StartActivity@HandleMainWindowIconic@NotesManagerTraceLogging@@QEAAXXZ.c)
+ *     ?Stop@?$ActivityBase@VNotesManagerLogging@@$0A@$0A@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAAXJ@Z @ 0x180261CA8 (-Stop@-$ActivityBase@VNotesManagerLogging@@$0A@$0A@$04U_TlgReflectorTag_Param0IsProviderType@@@w.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall NotesManager::_HandleMainWindowIconic(NotesManager *this)
+{
+  int v2; // eax
+  unsigned int v3; // ebx
+  __int64 i; // rbx
+  __int64 v5; // rdi
+  int v6; // eax
+  int v8[4]; // [rsp+28h] [rbp-E0h] BYREF
+  __int64 v9; // [rsp+38h] [rbp-D0h]
+  RTL_SRWLOCK *v10[3]; // [rsp+40h] [rbp-C8h] BYREF
+  _QWORD v11[40]; // [rsp+58h] [rbp-B0h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+1B0h] [rbp+A8h]
+
+  v10[2] = (RTL_SRWLOCK *)-2LL;
+  wil::ActivityBase<NotesManagerLogging,0,0,5,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<NotesManagerLogging,0,0,5,_TlgReflectorTag_Param0IsProviderType>(
+    (struct wil::details::IFailureCallback *)v11,
+    (__int64)"HandleMainWindowIconic");
+  v11[0] = &NotesManagerTraceLogging::HandleMainWindowIconic::`vftable';
+  NotesManagerTraceLogging::HandleMainWindowIconic::StartActivity((NotesManagerTraceLogging::HandleMainWindowIconic *)v11);
+  *(_OWORD *)v8 = 0LL;
+  v9 = 0LL;
+  v10[0] = (RTL_SRWLOCK *)this;
+  v10[1] = (RTL_SRWLOCK *)v8;
+  v2 = wil::ResultFromException__lambda_f886ebb2803557f8455e9e91aa14db7a___(v10);
+  v3 = v2;
+  if ( v2 >= 0 )
+  {
+    _InterlockedExchange((volatile __int32 *)this + 60, 0);
+    v5 = *(_QWORD *)&v8[2];
+    for ( i = *(_QWORD *)v8; i != v5; i += 16LL )
+    {
+      v6 = (*(__int64 (__fastcall **)(_QWORD, __int64))(**(_QWORD **)(*(_QWORD *)i + 32LL) + 128LL))(
+             *(_QWORD *)(*(_QWORD *)i + 32LL),
+             2LL);
+      if ( v6 < 0 )
+        wil::details::in1diag3::_Log_Hr(
+          retaddr,
+          5724LL,
+          (__int64)"shell\\twinui\\notes\\notesmanager\\lib\\notesmanager.cpp",
+          (const char *)(unsigned int)v6);
+    }
+    wil::ActivityBase<NotesManagerLogging,0,0,5,_TlgReflectorTag_Param0IsProviderType>::Stop((__int64)v11);
+    v3 = 0;
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      5718LL,
+      (__int64)"shell\\twinui\\notes\\notesmanager\\lib\\notesmanager.cpp",
+      (const char *)(unsigned int)v2);
+  }
+  std::vector<std::shared_ptr<ViewInfoAuto>>::~vector<std::shared_ptr<ViewInfoAuto>>((__int64)v8);
+  NotesManagerTraceLogging::HandleMainWindowIconic::~HandleMainWindowIconic((NotesManagerTraceLogging::HandleMainWindowIconic *)v11);
+  return v3;
+}

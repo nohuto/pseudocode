@@ -1,0 +1,46 @@
+/*
+ * XREFs of ?GetConnectionInfoList@COperator@@UEAAJPEAPEAUIConnectionInfoList@@@Z @ 0x1801F5E40
+ * Callers:
+ *     <none>
+ * Callees:
+ *     WPP_SF_ @ 0x1801D2904 (WPP_SF_.c)
+ *     WPP_SF_D @ 0x1801D2930 (WPP_SF_D.c)
+ *     _guard_dispatch_icall_nop @ 0x18023E130 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall COperator::GetConnectionInfoList(COperator *this, struct IConnectionInfoList **a2)
+{
+  __int64 v4; // rcx
+  unsigned int v5; // ebx
+  __int64 v6; // rcx
+
+  v4 = WPP_GLOBAL_Control;
+  if ( (_UNKNOWN *)WPP_GLOBAL_Control != &WPP_GLOBAL_Control
+    && *(_BYTE *)(WPP_GLOBAL_Control + 25LL) >= 5u
+    && (*(_DWORD *)(WPP_GLOBAL_Control + 28LL) & 0x20000) != 0 )
+  {
+    WPP_SF_(*(_QWORD *)(WPP_GLOBAL_Control + 16LL), 0x28u, &WPP_d73731b7d4dd34ced1bb106f11bc2645_Traceguids);
+    v4 = WPP_GLOBAL_Control;
+  }
+  v5 = 0;
+  if ( a2 )
+  {
+    *a2 = (struct IConnectionInfoList *)*((_QWORD *)this + 10);
+    v6 = *((_QWORD *)this + 10);
+    if ( v6 )
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 8LL))(v6);
+    goto LABEL_12;
+  }
+  v5 = -2147467261;
+  if ( (_UNKNOWN *)v4 == &WPP_GLOBAL_Control )
+    return v5;
+  if ( *(_BYTE *)(v4 + 25) >= 2u && (*(_DWORD *)(v4 + 28) & 0x20000) != 0 )
+  {
+    WPP_SF_D(*(_QWORD *)(v4 + 16), 0x29u, &WPP_d73731b7d4dd34ced1bb106f11bc2645_Traceguids, -2147467261);
+LABEL_12:
+    v4 = WPP_GLOBAL_Control;
+  }
+  if ( (_UNKNOWN *)v4 != &WPP_GLOBAL_Control && *(_BYTE *)(v4 + 25) >= 5u && (*(_DWORD *)(v4 + 28) & 0x20000) != 0 )
+    WPP_SF_(*(_QWORD *)(v4 + 16), 0x2Au, &WPP_d73731b7d4dd34ced1bb106f11bc2645_Traceguids);
+  return v5;
+}

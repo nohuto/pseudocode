@@ -1,21 +1,21 @@
 /*
- * XREFs of ?PmStartDevice@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C000A8E0
+ * XREFs of ?PmStartDevice@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C000A950
  * Callers:
- *     ?PmPnp@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C001C340 (-PmPnp@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PmPnp@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C001D730 (-PmPnp@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
- *     ?PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z @ 0x1C0008570 (-PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z.c)
+ *     ?PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z @ 0x1C00085C0 (-PmStartDeviceInternal@@YAJPEAU_DEVICE_EXTENSION@@PEAU_IRP@@@Z.c)
  */
 
-__int64 __fastcall PmStartDevice(struct _DEVICE_OBJECT *a1, struct _IRP *a2)
+__int64 __fastcall PmStartDevice(struct _DEVICE_EXTENSION **a1, struct _IRP *a2)
 {
   struct _IO_WORKITEM *WorkItem; // rcx
 
-  if ( !*((_BYTE *)PmControlObject->DeviceExtension + 165) )
-    return PmStartDeviceInternal((struct _DEVICE_EXTENSION *)a1->DeviceExtension, a2);
-  WorkItem = IoAllocateWorkItem(a1);
+  if ( !*(_BYTE *)(*((_QWORD *)PmControlObject + 8) + 165LL) )
+    return PmStartDeviceInternal(a1[8], a2);
+  WorkItem = IoAllocateWorkItem((PDEVICE_OBJECT)a1);
   if ( !WorkItem )
     return 3221225626LL;
-  a2->Tail.Overlay.CurrentStackLocation->Control |= 1u;
+  *(_BYTE *)(*((_QWORD *)a2 + 23) + 3LL) |= 1u;
   IoQueueWorkItemEx(WorkItem, PmStartDeviceWorkItem, HyperCriticalWorkQueue, a2);
   return 259LL;
 }

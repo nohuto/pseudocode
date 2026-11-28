@@ -1,9 +1,9 @@
 /*
- * XREFs of ??_EPM_DISK@@UEAAPEAXI@Z @ 0x1C000E460
+ * XREFs of ??_EPM_DISK@@UEAAPEAXI@Z @ 0x1C000EFD0
  * Callers:
  *     <none>
  * Callees:
- *     ??1PM_DISK@@UEAA@XZ @ 0x1C00215C8 (--1PM_DISK@@UEAA@XZ.c)
+ *     ??1PM_DISK@@UEAA@XZ @ 0x1C0022A78 (--1PM_DISK@@UEAA@XZ.c)
  */
 
 PM_DISK *__fastcall PM_DISK::`vector deleting destructor'(PM_DISK *P, char a2)

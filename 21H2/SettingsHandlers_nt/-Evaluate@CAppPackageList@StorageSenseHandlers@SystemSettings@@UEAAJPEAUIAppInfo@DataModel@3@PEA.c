@@ -1,0 +1,130 @@
+/*
+ * XREFs of ?Evaluate@CAppPackageList@StorageSenseHandlers@SystemSettings@@UEAAJPEAUIAppInfo@DataModel@3@PEAE@Z @ 0x1801FC000
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InitFromItem@?$CPropertyStoreHelperBase@UIPropertyStore@@@@QEAAJPEAUIUnknown@@W4GETPROPERTYSTOREFLAGS@@PEBU_tagpropertykey@@I@Z @ 0x1800A6128 (-InitFromItem@-$CPropertyStoreHelperBase@UIPropertyStore@@@@QEAAJPEAUIUnknown@@W4GETPROPERTYSTOR.c)
+ *     ??$GetString@U_tagpropertykey@@@?$CPropertyStoreHelperBase@UIPropertyStore@@@@QEBAJU_tagpropertykey@@PEAPEAG@Z @ 0x1800A6C34 (--$GetString@U_tagpropertykey@@@-$CPropertyStoreHelperBase@UIPropertyStore@@@@QEBAJU_tagproperty.c)
+ *     ??$GetUInt32@U_tagpropertykey@@@?$CPropertyStoreHelperBase@UIPropertyStore@@@@QEBAJU_tagpropertykey@@PEAK@Z @ 0x18015E184 (--$GetUInt32@U_tagpropertykey@@@-$CPropertyStoreHelperBase@UIPropertyStore@@@@QEBAJU_tagproperty.c)
+ *     ?GetPackageFullName@CAppInfo@StorageSenseHandlers@SystemSettings@@QEAAJPEAPEAUHSTRING__@@@Z @ 0x1801FA8A4 (-GetPackageFullName@CAppInfo@StorageSenseHandlers@SystemSettings@@QEAAJPEAPEAUHSTRING__@@@Z.c)
+ *     __security_check_cookie @ 0x1802271A0 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x18022BD70 (_guard_dispatch_icall_nop.c)
+ */
+
+// Hidden C++ exception states: #wind=5
+__int64 __fastcall SystemSettings::StorageSenseHandlers::CAppPackageList::Evaluate(
+        SystemSettings::StorageSenseHandlers::CAppPackageList *this,
+        struct SystemSettings::DataModel::IAppInfo *a2,
+        unsigned __int8 *a3)
+{
+  int v5; // eax
+  const WCHAR *StringRawBuffer; // rax
+  __int64 (__fastcall ***v7)(_QWORD, GUID *, __int64 *); // rcx
+  __int64 v8; // rdx
+  int v9; // eax
+  int v10; // eax
+  void *v11; // rcx
+  LONG v13; // [rsp+30h] [rbp-59h] BYREF
+  __int64 v14; // [rsp+38h] [rbp-51h] BYREF
+  __int64 (__fastcall ***v15)(_QWORD, GUID *, __int64 *); // [rsp+40h] [rbp-49h] BYREF
+  HSTRING string; // [rsp+48h] [rbp-41h] BYREF
+  __int128 v17; // [rsp+50h] [rbp-39h] BYREF
+  int v18; // [rsp+60h] [rbp-29h]
+  LPVOID pv[3]; // [rsp+70h] [rbp-19h] BYREF
+  __int128 v20; // [rsp+88h] [rbp-1h] BYREF
+  int v21; // [rsp+98h] [rbp+Fh]
+  __int128 v22; // [rsp+9Ch] [rbp+13h]
+  int v23; // [rsp+ACh] [rbp+23h]
+  __int128 v24; // [rsp+B0h] [rbp+27h]
+  int v25; // [rsp+C0h] [rbp+37h]
+
+  *a3 = 0;
+  v5 = *((_DWORD *)this + 10);
+  if ( (v5 & 2) != 0 )
+  {
+    *a3 = 1;
+    v5 = *((_DWORD *)this + 10);
+  }
+  if ( (v5 & 1) != 0 )
+  {
+    *a3 = 0;
+    WindowsDeleteString(0LL);
+    string = 0LL;
+    if ( (int)SystemSettings::StorageSenseHandlers::CAppInfo::GetPackageFullName(a2, &string) < 0
+      || (StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL),
+          CompareStringOrdinal(StringRawBuffer, -1, L"Inbox", -1, 0) == 2) )
+    {
+LABEL_27:
+      WindowsDeleteString(string);
+      return 0LL;
+    }
+    v7 = 0LL;
+    v15 = 0LL;
+    v8 = *((unsigned int *)a2 + 10);
+    if ( (_DWORD)v8 )
+    {
+      if ( *((int *)a2 + 11) < 0 )
+      {
+LABEL_25:
+        if ( v7 )
+        {
+          v15 = 0LL;
+          ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *)))(*v7)[2])(v7);
+        }
+        goto LABEL_27;
+      }
+      v9 = (*(__int64 (__fastcall **)(__int64, __int64, GUID *, __int64 (__fastcall ****)(_QWORD, GUID *, __int64 *)))(*(_QWORD *)qword_180353020 + 40LL))(
+             qword_180353020,
+             v8,
+             &GUID_7e9fb0d3_919f_4307_ab2e_9b1860310c93,
+             &v15);
+      v7 = v15;
+    }
+    else
+    {
+      v9 = -2147024809;
+    }
+    if ( v9 >= 0 )
+    {
+      v20 = PKEY_AppUserModel_HostEnvironment;
+      v21 = 14;
+      v22 = PKEY_AppUserModel_InstalledBy;
+      v23 = 18;
+      v24 = PKEY_AppUserModel_ParentID;
+      v25 = 19;
+      v14 = 0LL;
+      if ( (int)CPropertyStoreHelperBase<IPropertyStore>::InitFromItem((__int64)&v14, v7, 0, (__int64)&v20, 3u) >= 0 )
+      {
+        v13 = 0;
+        v17 = PKEY_AppUserModel_HostEnvironment;
+        v18 = 14;
+        if ( (int)CPropertyStoreHelperBase<IPropertyStore>::GetUInt32<_tagpropertykey>(&v14, &v17, &v13) >= 0
+          && (unsigned int)(v13 - 1) <= 1 )
+        {
+          v13 = 0;
+          v17 = PKEY_AppUserModel_InstalledBy;
+          v18 = 18;
+          if ( (int)CPropertyStoreHelperBase<IPropertyStore>::GetUInt32<_tagpropertykey>(&v14, &v17, &v13) < 0 || !v13 )
+          {
+            pv[0] = 0LL;
+            v17 = PKEY_AppUserModel_ParentID;
+            v18 = 19;
+            pv[1] = (LPVOID)-1LL;
+            pv[2] = (LPVOID)-1LL;
+            v10 = CPropertyStoreHelperBase<IPropertyStore>::GetString<_tagpropertykey>(&v14, &v17, (LARGE_INTEGER *)pv);
+            v11 = pv[0];
+            if ( v10 < 0 || !pv[0] || !*(_WORD *)pv[0] )
+              *a3 = 1;
+            if ( v11 )
+              CoTaskMemFree(v11);
+          }
+        }
+      }
+      if ( v14 )
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 16LL))(v14);
+      v7 = v15;
+    }
+    goto LABEL_25;
+  }
+  return 0LL;
+}

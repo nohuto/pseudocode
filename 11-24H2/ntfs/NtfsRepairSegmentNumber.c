@@ -1,0 +1,78 @@
+/*
+ * XREFs of NtfsRepairSegmentNumber @ 0x1400F8FA4
+ * Callers:
+ *     NtfsVerifyAndFixFileRecord @ 0x1400FAA34 (NtfsVerifyAndFixFileRecord.c)
+ * Callees:
+ *     NtfsWriteLog @ 0x14015CE00 (NtfsWriteLog.c)
+ *     NtfsRepairLogAddMsg @ 0x140293DEC (NtfsRepairLogAddMsg.c)
+ *     NtfsRepairRedirect @ 0x14029CDFC (NtfsRepairRedirect.c)
+ */
+
+__int64 __fastcall NtfsRepairSegmentNumber(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        _QWORD *a4,
+        __int64 a5,
+        __int64 a6,
+        __int64 a7)
+{
+  int v7; // r14d
+  __int64 v8; // r13
+  __int64 v12; // rdi
+  __int64 v13; // rdi
+  __int64 result; // rax
+  __int64 v15; // [rsp+9Ah] [rbp-2Eh]
+
+  v7 = a1;
+  v8 = *(_QWORD *)(a1 + 96);
+  if ( a4[6] )
+    v12 = *(unsigned int *)(a4[4] + 16LL);
+  else
+    v12 = *(unsigned int *)(a2 + 8);
+  v13 = v12 << *(_BYTE *)(*(_QWORD *)(a2 + 96) + 492LL);
+  NtfsRepairRedirect(a1, a6, a7, 0LL);
+  LOWORD(v15) = *(_WORD *)(a5 + 4);
+  *(_DWORD *)((char *)&v15 + 2) = *(_DWORD *)a5;
+  *(_QWORD *)(a3 + 8) = NtfsWriteLog(
+                          v7,
+                          *(_QWORD *)(v8 + 48),
+                          a4[2],
+                          0,
+                          0LL,
+                          0,
+                          2,
+                          a3,
+                          *(_DWORD *)(a3 + 24),
+                          v13,
+                          0,
+                          0,
+                          *(_DWORD *)(v8 + 360));
+  *(_DWORD *)(a3 + 42) = v15;
+  *(_WORD *)(a3 + 46) = WORD2(v15);
+  result = NtfsWriteLog(
+             v7,
+             *(_QWORD *)(v8 + 48),
+             a4[2],
+             2,
+             a3,
+             *(_DWORD *)(a3 + 24),
+             0,
+             0LL,
+             0,
+             v13,
+             0,
+             0,
+             *(_DWORD *)(v8 + 360));
+  *(_QWORD *)(a3 + 8) = result;
+  if ( a7 )
+  {
+    *(_DWORD *)a7 |= 0x1FFu;
+    *(_DWORD *)(a7 + 4) |= 3u;
+    *(_DWORD *)(a7 + 8) |= 0x200000u;
+    *(_DWORD *)(a7 + 12) |= 1u;
+    *(_QWORD *)(a7 + 96) |= 8uLL;
+    return NtfsRepairLogAddMsg(a7, 25003LL, L"%I64x", *(_QWORD *)(a2 + 8));
+  }
+  return result;
+}

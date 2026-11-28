@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?ShouldShowRecent@HomeFolderSettings@@SA_NXZ @ 0x1805B5AF8
+ * Callers:
+ *     ?FolderOptionsDlgProc@@YA_JPEAUHWND__@@I_K_J@Z @ 0x180217B90 (-FolderOptionsDlgProc@@YA_JPEAUHWND__@@I_K_J@Z.c)
+ *     ?SetShowRecent@HomeFolderSettings@@SAX_N@Z @ 0x180219BD8 (-SetShowRecent@HomeFolderSettings@@SAX_N@Z.c)
+ * Callees:
+ *     ?IsRecentDocsEnabled@@YA_NXZ @ 0x1802A0514 (-IsRecentDocsEnabled@@YA_NXZ.c)
+ *     __security_check_cookie @ 0x1802AA930 (__security_check_cookie.c)
+ */
+
+char HomeFolderSettings::ShouldShowRecent(void)
+{
+  char v0; // bl
+  int v1; // eax
+  int v3; // [rsp+30h] [rbp-18h] BYREF
+  DWORD v4; // [rsp+34h] [rbp-14h] BYREF
+
+  v3 = 0;
+  v4 = 4;
+  v0 = 1;
+  if ( SHRegGetValueFromHKCUHKLM(
+         L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+         L"ShowRecent",
+         24,
+         0LL,
+         &v3,
+         &v4) )
+  {
+    v1 = 1;
+    v3 = 1;
+  }
+  else
+  {
+    v1 = v3;
+  }
+  if ( !v1 || !IsRecentDocsEnabled() )
+    return 0;
+  return v0;
+}

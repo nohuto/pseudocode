@@ -1,0 +1,12 @@
+/*
+ * XREFs of _HostedApplicationExperienceManager::PurgeUnrecoveredViews_::_1_::dtor$1 @ 0x1800C391E
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall HostedApplicationExperienceManager::PurgeUnrecoveredViews_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock((RTL_SRWLOCK **)(a2 + 56));
+}

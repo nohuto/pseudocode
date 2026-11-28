@@ -1,0 +1,33 @@
+/*
+ * XREFs of CDebugOutput_CreateInstance @ 0x180502F58
+ * Callers:
+ *     IUnknown_DumpContents @ 0x18050306C (IUnknown_DumpContents.c)
+ * Callees:
+ *     ?Release@CDefFolderMenuCallback@@UEAAKXZ @ 0x18001ADB0 (-Release@CDefFolderMenuCallback@@UEAAKXZ.c)
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x18015724C (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ */
+
+__int64 __fastcall CDebugOutput_CreateInstance(__int64 a1, void **a2)
+{
+  unsigned int v3; // edi
+  _QWORD *v4; // rbx
+
+  v3 = -2147024882;
+  v4 = operator new((DirectUI *)0x218, (const struct std::nothrow_t *)&std::nothrow);
+  if ( v4 )
+  {
+    v4[1] = 1LL;
+    *v4 = &CDebugOutput::`vftable';
+    *((_WORD *)v4 + 8) = 0;
+  }
+  else
+  {
+    v4 = 0LL;
+  }
+  if ( v4 )
+  {
+    v3 = QISearch(v4, &`CDebugOutput::QueryInterface'::`2'::qit, &GUID_f7d6fbcf_779d_4963_9c4e_df502292d652, a2);
+    CDefFolderMenuCallback::Release((CDefFolderMenuCallback *)v4);
+  }
+  return v3;
+}

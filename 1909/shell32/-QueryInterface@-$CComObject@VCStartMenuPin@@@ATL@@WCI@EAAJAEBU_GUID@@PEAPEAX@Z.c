@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?QueryInterface@?$CComObject@VCStartMenuPin@@@ATL@@WCI@EAAJAEBU_GUID@@PEAPEAX@Z @ 0x18011D310
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall ATL::CComObject<CStartMenuPin>::QueryInterface(__int64 a1, _DWORD *a2, _QWORD *a3)
+{
+  return ATL::CComObject<CStartMenuPin>::QueryInterface(a1 - 40, a2, a3);
+}

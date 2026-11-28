@@ -1,0 +1,67 @@
+/*
+ * XREFs of IPSecNsProcessInboundSecurePacket @ 0x1C01F4838
+ * Callers:
+ *     IppReceiveEspNbl @ 0x1C0164B34 (IppReceiveEspNbl.c)
+ * Callees:
+ *     IpSecGetSecurityContext @ 0x1C005289C (IpSecGetSecurityContext.c)
+ *     WfpReportSysErrorAsNtStatus @ 0x1C0052AA0 (WfpReportSysErrorAsNtStatus.c)
+ *     __security_check_cookie @ 0x1C00BCA90 (__security_check_cookie.c)
+ *     WfpReportErrorIPSec @ 0x1C014D948 (WfpReportErrorIPSec.c)
+ *     IPSecGetHeaderFromNetBuffer @ 0x1C016B6CC (IPSecGetHeaderFromNetBuffer.c)
+ *     IPSecNsProcessInboundSecureIcmpPacket @ 0x1C01F479C (IPSecNsProcessInboundSecureIcmpPacket.c)
+ *     IPSecNsProcessInboundSecurePacketCommon @ 0x1C01F495C (IPSecNsProcessInboundSecurePacketCommon.c)
+ *     IPSecIsSaUDPESP @ 0x1C01F6B64 (IPSecIsSaUDPESP.c)
+ */
+
+__int64 __fastcall IPSecNsProcessInboundSecurePacket(unsigned int a1, __int64 a2)
+{
+  __int64 v3; // rbx
+  __int64 SecurityContext; // rax
+  __int64 v6; // rsi
+  __int64 v7; // r14
+  int v8; // eax
+  __int64 v9; // rcx
+  __int64 v10; // rax
+  __int64 v12; // [rsp+30h] [rbp-48h] BYREF
+  unsigned __int8 *v13; // [rsp+38h] [rbp-40h] BYREF
+  _BYTE v14[24]; // [rsp+40h] [rbp-38h] BYREF
+
+  v3 = 0LL;
+  v12 = 0LL;
+  SecurityContext = IpSecGetSecurityContext(a2);
+  v6 = SecurityContext;
+  if ( SecurityContext )
+  {
+    v7 = *(_QWORD *)(SecurityContext + 8);
+    if ( (unsigned int)IPSecIsSaUDPESP(v7) )
+    {
+      if ( a1 <= 0x11 )
+      {
+        v8 = 131138;
+        if ( _bittest(&v8, a1) )
+        {
+          IPSecGetHeaderFromNetBuffer(a1, *(_QWORD *)(a2 + 8), (__int64)v14, (__int64 *)&v13);
+          if ( v13 )
+          {
+            if ( a1 == 1 )
+              v10 = IPSecNsProcessInboundSecureIcmpPacket(v7, *(_QWORD *)(a2 + 8), v13, &v12);
+            else
+              v10 = IPSecNsProcessInboundSecurePacketCommon(v7, a1, *(_QWORD *)(a2 + 8), (_DWORD)v13, (__int64)&v12);
+            v3 = v10;
+            if ( v10 )
+              goto LABEL_13;
+            *(_QWORD *)(v6 + 16) = v12;
+          }
+          else
+          {
+            v3 = WfpReportSysErrorAsNtStatus(v9, (int)"IPSecGetHeaderFromNetBuffer", -1073741823);
+          }
+          if ( v3 )
+LABEL_13:
+            WfpReportErrorIPSec(v3, "IPSecNsProcessInboundSecurePacket");
+        }
+      }
+    }
+  }
+  return v3;
+}

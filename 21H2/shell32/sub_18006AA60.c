@@ -1,0 +1,75 @@
+/*
+ * XREFs of sub_18006AA60 @ 0x18006AA60
+ * Callers:
+ *     sub_180080758 @ 0x180080758 (sub_180080758.c)
+ *     sub_1800808F0 @ 0x1800808F0 (sub_1800808F0.c)
+ *     sub_1800D83D0 @ 0x1800D83D0 (sub_1800D83D0.c)
+ *     sub_180109D90 @ 0x180109D90 (sub_180109D90.c)
+ *     sub_180122128 @ 0x180122128 (sub_180122128.c)
+ *     ?dtor$0@?0???$__acrt_get_current_directory@U__crt_win32_buffer_internal_dynamic_resizing@@@@YAHAEAV?$__crt_win32_buffer@DU__crt_win32_buffer_internal_dynamic_resizing@@@@@Z@4HA_0 @ 0x180122235 (-dtor$0@-0---$__acrt_get_current_directory@U__crt_win32_buffer_internal_dynamic_res_ea_180122235.c)
+ *     sub_180124658 @ 0x180124658 (sub_180124658.c)
+ *     sub_180141624 @ 0x180141624 (sub_180141624.c)
+ *     sub_18014179F @ 0x18014179F (sub_18014179F.c)
+ *     ?dtor$0@?0???$__acrt_get_current_directory@U__crt_win32_buffer_internal_dynamic_resizing@@@@YAHAEAV?$__crt_win32_buffer@DU__crt_win32_buffer_internal_dynamic_resizing@@@@@Z@4HA_55 @ 0x18016362D (-dtor$0@-0---$__acrt_get_current_directory@U__crt_win32_buffer_internal_dynamic_res_ea_18016362D.c)
+ *     sub_180163651 @ 0x180163651 (sub_180163651.c)
+ *     sub_180203FC0 @ 0x180203FC0 (sub_180203FC0.c)
+ *     ?dtor$0@?0??_wcrtomb_s_l@@YAHQEAHQEAD_K_WQEAU_Mbstatet@@QEAU__crt_locale_pointers@@@Z@4HA_39 @ 0x18020418C (-dtor$0@-0--_wcrtomb_s_l@@YAHQEAHQEAD_K_WQEAU_Mbstatet@@QEAU__crt_locale_pointers@@@Z@4HA_39.c)
+ *     unknown_libname_184 @ 0x180204198 (unknown_libname_184.c)
+ *     sub_180227ADC @ 0x180227ADC (sub_180227ADC.c)
+ *     ?dtor$0@?0???$__acrt_get_current_directory@U__crt_win32_buffer_internal_dynamic_resizing@@@@YAHAEAV?$__crt_win32_buffer@DU__crt_win32_buffer_internal_dynamic_resizing@@@@@Z@4HA_118 @ 0x180227B76 (-dtor$0@-0---$__acrt_get_current_directory@U__crt_win32_buffer_internal_dynamic_res_ea_180227B76.c)
+ *     sub_18025650C @ 0x18025650C (sub_18025650C.c)
+ *     ?dtor$0@?0??do_put@?$time_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@DU?$char_traits@D@std@@@2@V32@AEAVios_base@2@DPEBUtm@@DD@Z@4HA_29 @ 0x1802567E8 (-dtor$0@-0--do_put@-$time_put@DV-$ostreambuf_iterator@DU-$char_traits@D@std@@@std@@_ea_1802567E8.c)
+ *     sub_1802597C8 @ 0x1802597C8 (sub_1802597C8.c)
+ *     sub_18025CF48 @ 0x18025CF48 (sub_18025CF48.c)
+ *     ?dtor$0@?0??_wcstombs_l_helper@@YA_KPEADPEB_W_KPEAU__crt_locale_pointers@@@Z@4HA_37 @ 0x18025D0D8 (-dtor$0@-0--_wcstombs_l_helper@@YA_KPEADPEB_W_KPEAU__crt_locale_pointers@@@Z@4HA_37.c)
+ *     unknown_libname_240 @ 0x18025D0E4 (unknown_libname_240.c)
+ *     sub_18025D0F0 @ 0x18025D0F0 (sub_18025D0F0.c)
+ *     SHELL32_945 @ 0x18029F8A0 (SHELL32_945.c)
+ *     sub_1802B8820 @ 0x1802B8820 (sub_1802B8820.c)
+ *     ?getZName@UnDecorator@@CA?AVDName@@_N0@Z_2 @ 0x1802BA5B4 (-getZName@UnDecorator@@CA-AVDName@@_N0@Z_2.c)
+ *     sub_1802D3710 @ 0x1802D3710 (sub_1802D3710.c)
+ *     sub_1802D37F8 @ 0x1802D37F8 (sub_1802D37F8.c)
+ *     unknown_libname_800 @ 0x1802D39F5 (unknown_libname_800.c)
+ *     sub_1802D4398 @ 0x1802D4398 (sub_1802D4398.c)
+ *     ?dtor$0@?0???$__acrt_get_current_directory@U__crt_win32_buffer_internal_dynamic_resizing@@@@YAHAEAV?$__crt_win32_buffer@DU__crt_win32_buffer_internal_dynamic_resizing@@@@@Z@4HA_185 @ 0x1802D4424 (-dtor$0@-0---$__acrt_get_current_directory@U__crt_win32_buffer_internal_dynamic_res_ea_1802D4424.c)
+ *     sub_1802D4DA0 @ 0x1802D4DA0 (sub_1802D4DA0.c)
+ *     sub_1802D4F0A @ 0x1802D4F0A (sub_1802D4F0A.c)
+ *     sub_1803AA450 @ 0x1803AA450 (sub_1803AA450.c)
+ *     sub_1803AA6B0 @ 0x1803AA6B0 (sub_1803AA6B0.c)
+ *     sub_1803D9AC0 @ 0x1803D9AC0 (sub_1803D9AC0.c)
+ *     sub_1804624ED @ 0x1804624ED (sub_1804624ED.c)
+ *     sub_180462500 @ 0x180462500 (sub_180462500.c)
+ *     sub_18046270C @ 0x18046270C (sub_18046270C.c)
+ *     sub_180498B80 @ 0x180498B80 (sub_180498B80.c)
+ *     sub_180498D09 @ 0x180498D09 (sub_180498D09.c)
+ *     sub_180498D15 @ 0x180498D15 (sub_180498D15.c)
+ *     sub_1804A15E0 @ 0x1804A15E0 (sub_1804A15E0.c)
+ *     ?dtor$0@?0??_wcstombs_l_helper@@YA_KPEADPEB_W_KPEAU__crt_locale_pointers@@@Z@4HA_115 @ 0x1804A18EA (-dtor$0@-0--_wcstombs_l_helper@@YA_KPEADPEB_W_KPEAU__crt_locale_pointers@@@Z@4HA_115.c)
+ *     sub_1804A18F6 @ 0x1804A18F6 (sub_1804A18F6.c)
+ *     sub_1804A2431 @ 0x1804A2431 (sub_1804A2431.c)
+ *     sub_1804EECD0 @ 0x1804EECD0 (sub_1804EECD0.c)
+ *     sub_1804EED28 @ 0x1804EED28 (sub_1804EED28.c)
+ *     sub_1804EEFFC @ 0x1804EEFFC (sub_1804EEFFC.c)
+ *     sub_1804EF068 @ 0x1804EF068 (sub_1804EF068.c)
+ *     sub_1804EF0EC @ 0x1804EF0EC (sub_1804EF0EC.c)
+ *     sub_1804F2E34 @ 0x1804F2E34 (sub_1804F2E34.c)
+ *     sub_1804F33EC @ 0x1804F33EC (sub_1804F33EC.c)
+ *     sub_1804F3508 @ 0x1804F3508 (sub_1804F3508.c)
+ *     sub_1805329F8 @ 0x1805329F8 (sub_1805329F8.c)
+ *     sub_180532D48 @ 0x180532D48 (sub_180532D48.c)
+ *     sub_180532EA4 @ 0x180532EA4 (sub_180532EA4.c)
+ *     sub_180532F4C @ 0x180532F4C (sub_180532F4C.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x180153CB0 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall sub_18006AA60(__int64 *a1)
+{
+  __int64 v1; // rcx
+  __int64 result; // rax
+
+  v1 = *a1;
+  if ( v1 )
+    return (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v1 + 16LL))(v1);
+  return result;
+}

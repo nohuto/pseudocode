@@ -1,0 +1,14 @@
+/*
+ * XREFs of FsLibInitializeRangeLocks @ 0x1C02691C4
+ * Callers:
+ *     DriverEntry @ 0x1C0267944 (DriverEntry.c)
+ * Callees:
+ *     <none>
+ */
+
+void FsLibInitializeRangeLocks()
+{
+  ExInitializeNPagedLookasideList(&FsLibRangeLockIntLookasideList, 0LL, 0LL, 0x200u, 0x410uLL, 0x6E694C52u, 0x10u);
+  ExInitializeNPagedLookasideList(&FsLibRangeLockLookasideList, 0LL, 0LL, 0x200u, 0x28uLL, 0x696C4C52u, 8u);
+  KeInitializeGuardedMutex(&FsLibCreateRangeLock);
+}

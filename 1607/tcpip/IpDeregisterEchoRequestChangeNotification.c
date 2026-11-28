@@ -1,0 +1,20 @@
+/*
+ * XREFs of IpDeregisterEchoRequestChangeNotification @ 0x1C01743D0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall IpDeregisterEchoRequestChangeNotification(_QWORD *a1)
+{
+  __int64 v1; // rbx
+  struct _KEVENT *v2; // rdi
+
+  v1 = *a1;
+  v2 = (struct _KEVENT *)(*a1 + 184LL);
+  KeInitializeEvent(v2, NotificationEvent, 0);
+  if ( _InterlockedDecrement((volatile signed __int32 *)(v1 + 176)) != 1 )
+    KeWaitForSingleObject(v2, UserRequest, 0, 0, 0LL);
+  IppDereferenceNsiClientContext(*(_QWORD *)(v1 + 32));
+}

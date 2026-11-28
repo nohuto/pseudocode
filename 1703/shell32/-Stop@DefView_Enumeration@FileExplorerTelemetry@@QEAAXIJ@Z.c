@@ -1,0 +1,154 @@
+/*
+ * XREFs of ?Stop@DefView_Enumeration@FileExplorerTelemetry@@QEAAXIJ@Z @ 0x1803DA008
+ * Callers:
+ *     ?InternalResumeRT@CEnumThread@@UEAAJXZ @ 0x1803D9430 (-InternalResumeRT@CEnumThread@@UEAAJXZ.c)
+ * Callees:
+ *     ?zInternalStop@?$ActivityBase@VFileExplorerLogging@@$00$0CAAAAAAAAAAA@$04U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAAXXZ @ 0x180037F84 (-zInternalStop@-$ActivityBase@VFileExplorerLogging@@$00$0CAAAAAAAAAAA@$04U_TlgReflectorTag_Param.c)
+ *     ?StopWatching@ThreadFailureCallbackHolder@details@wil@@QEAAXXZ @ 0x180038448 (-StopWatching@ThreadFailureCallbackHolder@details@wil@@QEAAXXZ.c)
+ *     _TlgKeywordOn @ 0x1800385A4 (_TlgKeywordOn.c)
+ *     ?get@?$static_lazy@VFileExplorerLogging@@@details@wil@@QEAAPEAVFileExplorerLogging@@P6AXXZ@Z @ 0x1800393C0 (-get@-$static_lazy@VFileExplorerLogging@@@details@wil@@QEAAPEAVFileExplorerLogging@@P6AXXZ@Z.c)
+ *     _TlgCreateWsz @ 0x18004DC6C (_TlgCreateWsz.c)
+ *     _TlgCreateSz @ 0x180091D00 (_TlgCreateSz.c)
+ *     _TlgWrite @ 0x180093CA0 (_TlgWrite.c)
+ *     __security_check_cookie @ 0x180108740 (__security_check_cookie.c)
+ */
+
+void __fastcall FileExplorerTelemetry::DefView_Enumeration::Stop(
+        FileExplorerTelemetry::DefView_Enumeration *this,
+        int a2,
+        int a3)
+{
+  int *v3; // rdi
+  int v5; // eax
+  int *v6; // rdi
+  __int64 v7; // rcx
+  LPVOID v8; // rax
+  const CHAR *v9; // rdx
+  const CHAR *v10; // rdx
+  const WCHAR *v11; // rdx
+  const CHAR *v12; // rdx
+  const CHAR *v13; // rdx
+  const CHAR *v14; // rdx
+  TraceLoggingHProvider v15; // r10
+  const struct _TlgProvider_t *v16; // rdi
+  int v17; // ecx
+  DWORD CurrentThreadId; // eax
+  DWORD v19; // [rsp+30h] [rbp-D0h] BYREF
+  int v20; // [rsp+34h] [rbp-CCh] BYREF
+  int v21; // [rsp+38h] [rbp-C8h] BYREF
+  int v22; // [rsp+3Ch] [rbp-C4h] BYREF
+  int v23; // [rsp+40h] [rbp-C0h] BYREF
+  char v24[32]; // [rsp+50h] [rbp-B0h] BYREF
+  int *v25; // [rsp+70h] [rbp-90h]
+  __int64 v26; // [rsp+78h] [rbp-88h]
+  DWORD *v27; // [rsp+80h] [rbp-80h]
+  __int64 v28; // [rsp+88h] [rbp-78h]
+  int *v29; // [rsp+90h] [rbp-70h]
+  __int64 v30; // [rsp+98h] [rbp-68h]
+  int *v31; // [rsp+A0h] [rbp-60h]
+  __int64 v32; // [rsp+A8h] [rbp-58h]
+  char pData[32]; // [rsp+C0h] [rbp-40h] BYREF
+  int *v34; // [rsp+E0h] [rbp-20h]
+  __int64 v35; // [rsp+E8h] [rbp-18h]
+  char v36[16]; // [rsp+F0h] [rbp-10h] BYREF
+  int *v37; // [rsp+100h] [rbp+0h]
+  __int64 v38; // [rsp+108h] [rbp+8h]
+  char v39[16]; // [rsp+110h] [rbp+10h] BYREF
+  int *v40; // [rsp+120h] [rbp+20h]
+  __int64 v41; // [rsp+128h] [rbp+28h]
+  char v42[16]; // [rsp+130h] [rbp+30h] BYREF
+  int *v43; // [rsp+140h] [rbp+40h]
+  __int64 v44; // [rsp+148h] [rbp+48h]
+  char v45[16]; // [rsp+150h] [rbp+50h] BYREF
+  DWORD *v46; // [rsp+160h] [rbp+60h]
+  __int64 v47; // [rsp+168h] [rbp+68h]
+  char v48[16]; // [rsp+170h] [rbp+70h] BYREF
+  char v49[16]; // [rsp+180h] [rbp+80h] BYREF
+  int *v50; // [rsp+190h] [rbp+90h]
+  __int64 v51; // [rsp+198h] [rbp+98h]
+  char v52[16]; // [rsp+1A0h] [rbp+A0h] BYREF
+  char v53[16]; // [rsp+1B0h] [rbp+B0h] BYREF
+  int *v54; // [rsp+1C0h] [rbp+C0h]
+  __int64 v55; // [rsp+1C8h] [rbp+C8h]
+  int *v56; // [rsp+1D0h] [rbp+D0h]
+  __int64 v57; // [rsp+1D8h] [rbp+D8h]
+  int v58; // [rsp+238h] [rbp+138h] BYREF
+  int v59; // [rsp+240h] [rbp+140h] BYREF
+
+  v59 = a3;
+  v58 = a2;
+  v3 = (int *)*((_QWORD *)this + 6);
+  v5 = v3[19];
+  if ( v5 < 0 && v5 == v3[21] )
+    v6 = v3 + 20;
+  else
+    v6 = 0LL;
+  wil::ActivityBase<FileExplorerLogging,1,35184372088832,5,_TlgReflectorTag_Param0IsProviderType>::zInternalStop((__int64)this);
+  v8 = wil::details::static_lazy<FileExplorerLogging>::get(
+         v7,
+         lambda_ef118433b3637342f6c5dfe6692936b5_::_lambda_invoker_cdecl_);
+  if ( v6 )
+  {
+    if ( **((_DWORD **)v8 + 1) > 5u && TlgKeywordOn(*((TraceLoggingHProvider *)v8 + 1), 0x200000000000uLL) )
+    {
+      v9 = (const CHAR *)*((_QWORD *)v6 + 6);
+      v21 = v6[1];
+      v34 = &v21;
+      v35 = 4LL;
+      TlgCreateSz((PEVENT_DATA_DESCRIPTOR)v36, v9);
+      v10 = (const CHAR *)*((_QWORD *)v6 + 15);
+      v37 = v6 + 14;
+      v38 = 4LL;
+      TlgCreateSz((PEVENT_DATA_DESCRIPTOR)v39, v10);
+      v11 = (const WCHAR *)*((_QWORD *)v6 + 2);
+      v22 = *v6;
+      v40 = &v22;
+      v41 = 4LL;
+      TlgCreateWsz((PEVENT_DATA_DESCRIPTOR)v42, v11);
+      v12 = (const CHAR *)*((_QWORD *)v6 + 8);
+      v23 = v6[6];
+      v43 = &v23;
+      v44 = 4LL;
+      TlgCreateSz((PEVENT_DATA_DESCRIPTOR)v45, v12);
+      v13 = (const CHAR *)*((_QWORD *)v6 + 10);
+      v19 = v6[18];
+      v46 = &v19;
+      v47 = 4LL;
+      TlgCreateSz((PEVENT_DATA_DESCRIPTOR)v48, v13);
+      TlgCreateWsz((PEVENT_DATA_DESCRIPTOR)v49, *((LPCWSTR *)v6 + 11));
+      v14 = (const CHAR *)*((_QWORD *)v6 + 13);
+      v20 = v6[24];
+      v50 = &v20;
+      v51 = 4LL;
+      TlgCreateSz((PEVENT_DATA_DESCRIPTOR)v52, v14);
+      TlgCreateWsz((PEVENT_DATA_DESCRIPTOR)v53, *((LPCWSTR *)v6 + 14));
+      v55 = 4LL;
+      v56 = &v59;
+      v54 = &v58;
+      v57 = 4LL;
+      TlgWrite(v15, &unk_180568546, (LPCGUID)(*((_QWORD *)this + 6) + 8LL), 0LL, 0x12u, (EVENT_DATA_DESCRIPTOR *)pData);
+    }
+  }
+  else
+  {
+    v16 = (const struct _TlgProvider_t *)*((_QWORD *)v8 + 1);
+    if ( *(_DWORD *)v16 > 5u && TlgKeywordOn(*((TraceLoggingHProvider *)v8 + 1), 0x200000000000uLL) )
+    {
+      v17 = *(_DWORD *)(*((_QWORD *)this + 6) + 76LL);
+      v25 = &v20;
+      v20 = v17;
+      v26 = 4LL;
+      CurrentThreadId = GetCurrentThreadId();
+      v28 = 4LL;
+      v19 = CurrentThreadId;
+      v30 = 4LL;
+      v27 = &v19;
+      v29 = &v58;
+      v31 = &v59;
+      v32 = 4LL;
+      TlgWrite(v16, &unk_1805684E8, (LPCGUID)(*((_QWORD *)this + 6) + 8LL), 0LL, 6u, (EVENT_DATA_DESCRIPTOR *)v24);
+    }
+  }
+  if ( *((_DWORD *)this + 8) )
+    wil::details::ThreadFailureCallbackHolder::StopWatching((FileExplorerTelemetry::DefView_Enumeration *)((char *)this + 8));
+}

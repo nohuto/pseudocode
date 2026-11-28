@@ -1,0 +1,12 @@
+[EXCEPTION] WPP_RECORDER_SF_ @ 0x1C0004220: Hex-Rays returned no pseudocode for 0x1C0004220
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x1C0004220'), <traceback object at 0x0000024D8AD60600>)
+
+[EXCEPTION] WPP_RECORDER_SF_q @ 0x1C00042C0: Hex-Rays returned no pseudocode for 0x1C00042C0
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x1C00042C0'), <traceback object at 0x0000024D8ADB8600>)
+
+[EXCEPTION] WPP_RECORDER_SF_d @ 0x1C0004620: Hex-Rays returned no pseudocode for 0x1C0004620
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x1C0004620'), <traceback object at 0x0000024D8AD50F40>)
+
+[EXCEPTION] WPP_RECORDER_SF_i @ 0x1C0005CAC: Hex-Rays returned no pseudocode for 0x1C0005CAC
+[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x1C0005CAC'), <traceback object at 0x0000024D8A878B00>)
+

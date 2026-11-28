@@ -1,0 +1,14 @@
+/*
+ * XREFs of _CUpdateSearcher::StartSearch_::_1_::catch$1 @ 0x1802337BD
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+// positive sp value has been detected, the output may be wrong!
+void *__fastcall CUpdateSearcher::StartSearch_::_1_::catch_1(__int64 a1, __int64 a2)
+{
+  *(_DWORD *)(a2 + 32) = -2147024882;
+  return &loc_180233689;
+}

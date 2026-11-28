@@ -1,0 +1,14 @@
+/*
+ * XREFs of Windows::Internal::ComTaskPool::CTaskWrapper__lambda_41dc05d0b29c8075fd87de33bfd78e93___::Run @ 0x18038B5D0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     SHChangeNotify @ 0x180095C10 (SHChangeNotify.c)
+ */
+
+void __fastcall Windows::Internal::ComTaskPool::CTaskWrapper__lambda_41dc05d0b29c8075fd87de33bfd78e93___::Run(
+        __int64 a1)
+{
+  SHChangeNotify(0x4000000, 0x3000u, (LPCVOID)(a1 + 28), *(LPCVOID *)(*(_QWORD *)(a1 + 16) + 8LL));
+  SHChangeNotify(4096, 0, *(LPCVOID *)(*(_QWORD *)(a1 + 16) + 8LL), 0LL);
+}

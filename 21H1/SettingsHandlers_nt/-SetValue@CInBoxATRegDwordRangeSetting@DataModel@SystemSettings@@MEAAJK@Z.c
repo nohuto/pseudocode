@@ -1,0 +1,49 @@
+/*
+ * XREFs of ?SetValue@CInBoxATRegDwordRangeSetting@DataModel@SystemSettings@@MEAAJK@Z @ 0x18007C850
+ * Callers:
+ *     ?SetValue@ColorFilteringFilterTypeSetting@DataModel@SystemSettings@@MEAAJK@Z @ 0x18004E140 (-SetValue@ColorFilteringFilterTypeSetting@DataModel@SystemSettings@@MEAAJK@Z.c)
+ *     ?SetValue@CMagnifierZoomLevelSetting@DataModel@SystemSettings@@MEAAJK@Z @ 0x18006FF90 (-SetValue@CMagnifierZoomLevelSetting@DataModel@SystemSettings@@MEAAJK@Z.c)
+ * Callees:
+ *     ?OnValueChanged@CSettingBase@DataModel@SystemSettings@@QEAAXPEBG@Z @ 0x1800174DC (-OnValueChanged@CSettingBase@DataModel@SystemSettings@@QEAAXPEBG@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x18023A190 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CInBoxATRegDwordRangeSetting::SetValue(
+        SystemSettings::DataModel::CInBoxATRegDwordRangeSetting *this,
+        int a2)
+{
+  unsigned int v3; // ebx
+  LSTATUS v4; // eax
+  int pvData; // [rsp+48h] [rbp+10h] BYREF
+
+  pvData = a2;
+  v3 = 1;
+  if ( !*((_BYTE *)this + 244) )
+  {
+    (*(void (__fastcall **)(SystemSettings::DataModel::CInBoxATRegDwordRangeSetting *))(*(_QWORD *)this + 264LL))(this);
+    a2 = pvData;
+  }
+  if ( *((_DWORD *)this + 60) != a2 )
+  {
+    v4 = SHSetValueW(
+           *(HKEY *)(*((_QWORD *)this + 11) + 40LL),
+           *(LPCWSTR *)(*((_QWORD *)this + 11) + 48LL),
+           *(LPCWSTR *)(*((_QWORD *)this + 11) + 56LL),
+           4u,
+           &pvData,
+           4u);
+    if ( v4 )
+    {
+      v3 = (unsigned __int16)v4 | 0x80070000;
+      if ( v4 <= 0 )
+        return (unsigned int)v4;
+    }
+    else
+    {
+      v3 = 0;
+      *((_DWORD *)this + 60) = pvData;
+      SystemSettings::DataModel::CSettingBase::OnValueChanged(this, L"Value");
+    }
+  }
+  return v3;
+}

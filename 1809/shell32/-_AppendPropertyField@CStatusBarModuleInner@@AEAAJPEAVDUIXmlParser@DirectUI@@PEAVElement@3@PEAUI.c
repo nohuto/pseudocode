@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?_AppendPropertyField@CStatusBarModuleInner@@AEAAJPEAVDUIXmlParser@DirectUI@@PEAVElement@3@PEAUIPropertyDescription@@PEAUIPropertyValue@@@Z @ 0x180019F38
+ * Callers:
+ *     ?_AppendProperty@CStatusBarModuleInner@@AEAAJPEAVDUIXmlParser@DirectUI@@PEAVElement@3@PEAUIPropertyStoreCache@@PEAUIPropertyDescription@@@Z @ 0x180020FCC (-_AppendProperty@CStatusBarModuleInner@@AEAAJPEAVDUIXmlParser@DirectUI@@PEAVElement@3@PEAUIPrope.c)
+ * Callees:
+ *     ?SetCurrentValue@CMetadataElement@@QEAAJPEAUIUnknown@@@Z @ 0x18001A000 (-SetCurrentValue@CMetadataElement@@QEAAJPEAUIUnknown@@@Z.c)
+ *     ??$element_cast@VCMetadataElement@@@@YAPEAVCMetadataElement@@PEAVElement@DirectUI@@@Z @ 0x18001A058 (--$element_cast@VCMetadataElement@@@@YAPEAVCMetadataElement@@PEAVElement@DirectUI@@@Z.c)
+ *     ?_CreateFieldElement@CStatusBarModuleInner@@AEAAJPEAVDUIXmlParser@DirectUI@@PEBGPEAUIPropertyDescription@@PEAPEAVElement@3@@Z @ 0x180021424 (-_CreateFieldElement@CStatusBarModuleInner@@AEAAJPEAVDUIXmlParser@DirectUI@@PEBGPEAUIPropertyDes.c)
+ *     ?InitializeForDisplay@CMetadataElement@@QEAAJPEAUIPropertyDescription@@W4CONTROLTYPE@1@AEBU_GUID@@_N@Z @ 0x180023518 (-InitializeForDisplay@CMetadataElement@@QEAAJPEAUIPropertyDescription@@W4CONTROLTYPE@1@AEBU_GUID.c)
+ */
+
+__int64 __fastcall CStatusBarModuleInner::_AppendPropertyField(
+        CStatusBarModuleInner *this,
+        struct DirectUI::DUIXmlParser *a2,
+        struct DirectUI::Element *a3,
+        struct IPropertyDescription *a4,
+        struct IUnknown *a5)
+{
+  int v7; // ebx
+  unsigned __int16 v8; // ax
+  struct DirectUI::Element *Descendent; // rax
+  CMetadataElement *v10; // rsi
+  struct DirectUI::Element *v12; // [rsp+30h] [rbp-18h] BYREF
+
+  v7 = CStatusBarModuleInner::_CreateFieldElement(this, a2, L"PropertyField", a4, &v12);
+  if ( v7 >= 0 )
+  {
+    v8 = StrToID(L"PropertyValue");
+    Descendent = DirectUI::Element::FindDescendent(v12, v8);
+    v10 = (CMetadataElement *)element_cast<CMetadataElement>(Descendent);
+    v7 = CMetadataElement::SetCurrentValue(v10, a5);
+    if ( v7 >= 0 && (v7 = CMetadataElement::InitializeForDisplay(v10, a4, 0LL), v7 >= 0) )
+      return (unsigned int)DirectUI::Element::Add(a3, v12);
+    else
+      DirectUI::Element::Destroy(v12, 1);
+  }
+  return (unsigned int)v7;
+}

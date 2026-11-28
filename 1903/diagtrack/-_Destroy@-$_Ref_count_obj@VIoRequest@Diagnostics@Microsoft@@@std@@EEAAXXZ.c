@@ -1,0 +1,17 @@
+/*
+ * XREFs of ?_Destroy@?$_Ref_count_obj@VIoRequest@Diagnostics@Microsoft@@@std@@EEAAXXZ @ 0x1800E7450
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?CloseHandle@details@wil@@YAXPEAX@Z @ 0x1800126CC (-CloseHandle@details@wil@@YAXPEAX@Z.c)
+ */
+
+void __fastcall std::_Ref_count_obj<Microsoft::Diagnostics::IoRequest>::_Destroy(__int64 a1, void *a2)
+{
+  wil::details *v3; // rcx
+
+  v3 = *(wil::details **)(a1 + 96);
+  if ( v3 )
+    wil::details::CloseHandle(v3, a2);
+  std::vector<unsigned char>::_Tidy(a1 + 40);
+}

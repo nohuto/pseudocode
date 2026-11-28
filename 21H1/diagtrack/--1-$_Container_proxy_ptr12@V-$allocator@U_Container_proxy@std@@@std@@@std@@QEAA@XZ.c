@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??1?$_Container_proxy_ptr12@V?$allocator@U_Container_proxy@std@@@std@@@std@@QEAA@XZ @ 0x180134F78
+ * Callers:
+ *     _std::deque_unsigned___int64_std::allocator_unsigned___int64___::deque_unsigned___int64_std::allocator_unsigned___int64____::_1_::dtor$0 @ 0x1802B0CD6 (_std--deque_unsigned___int64_std--allocator_unsigned___int64___--deque_unsigned___int64_std--all.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall std::_Container_proxy_ptr12<std::allocator<std::_Container_proxy>>::~_Container_proxy_ptr12<std::allocator<std::_Container_proxy>>(
+        char **a1)
+{
+  char *v1; // rcx
+
+  v1 = *a1;
+  if ( v1 )
+    std::_Deallocate<16,0>(v1, (const struct std::nothrow_t *)0x10);
+}

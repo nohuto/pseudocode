@@ -1,0 +1,52 @@
+/*
+ * XREFs of sub_1C0017E3C @ 0x1C0017E3C
+ * Callers:
+ *     sub_1C0017AA8 @ 0x1C0017AA8 (sub_1C0017AA8.c)
+ * Callees:
+ *     sub_1C00117B0 @ 0x1C00117B0 (sub_1C00117B0.c)
+ */
+
+__int64 __fastcall sub_1C0017E3C(__int64 a1, _WORD *a2)
+{
+  ULONG_PTR v2; // rdi
+  unsigned int v4; // esi
+  __int16 v5; // bp
+  _RTL_BITMAP *v6; // rbx
+  ULONG ClearBits; // edx
+  __int64 result; // rax
+  _RTL_BITMAP *Pool2; // rax
+
+  v2 = *(_QWORD *)(a1 + 64);
+  sub_1C00117B0(v2, *(_DWORD *)v2, 0x4F444648u);
+  v4 = -1073741670;
+  v5 = 0;
+  if ( (*(_DWORD *)(v2 + 1328) & 0x4000) != 0 )
+  {
+    v6 = *(_RTL_BITMAP **)(v2 + 1080);
+    if ( !v6 )
+      goto LABEL_5;
+  }
+  else
+  {
+    Pool2 = (_RTL_BITMAP *)ExAllocatePool2(64LL, 32LL, 1885500277LL);
+    v6 = Pool2;
+    if ( !Pool2 )
+      goto LABEL_5;
+    RtlInitializeBitMap(Pool2, &Pool2[1].SizeOfBitMap, 0x80u);
+    RtlClearAllBits(v6);
+    RtlSetBit(v6, 0);
+    *(_DWORD *)(v2 + 1328) |= 0x4000u;
+    *(_QWORD *)(v2 + 1080) = v6;
+  }
+  ClearBits = RtlFindClearBits(v6, 1u, 1u);
+  if ( ClearBits - 1 <= 0x7E )
+  {
+    v5 = ClearBits;
+    RtlSetBit(v6, ClearBits);
+    v4 = 0;
+  }
+LABEL_5:
+  result = v4;
+  *a2 = v5;
+  return result;
+}

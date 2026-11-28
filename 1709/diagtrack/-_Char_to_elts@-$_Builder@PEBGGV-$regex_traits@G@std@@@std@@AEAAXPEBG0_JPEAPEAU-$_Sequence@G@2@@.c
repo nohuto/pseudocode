@@ -1,0 +1,64 @@
+/*
+ * XREFs of ?_Char_to_elts@?$_Builder@PEBGGV?$regex_traits@G@std@@@std@@AEAAXPEBG0_JPEAPEAU?$_Sequence@G@2@@Z @ 0x18018BE78
+ * Callers:
+ *     ?_Add_equiv@?$_Builder@PEBGGV?$regex_traits@G@std@@@std@@QEAAXPEBG0_J@Z @ 0x18018AC30 (-_Add_equiv@-$_Builder@PEBGGV-$regex_traits@G@std@@@std@@QEAAXPEBG0_J@Z.c)
+ *     ?_Do_ex_class@?$_Parser@PEBGGV?$regex_traits@G@std@@@std@@AEAAXW4_Meta_type@2@@Z @ 0x18018D218 (-_Do_ex_class@-$_Parser@PEBGGV-$regex_traits@G@std@@@std@@AEAAXW4_Meta_type@2@@Z.c)
+ * Callees:
+ *     ??2@YAPEAX_K@Z @ 0x180005AB8 (--2@YAPEAX_K@Z.c)
+ *     ?_Insert@?$_Buf@G@std@@QEAAXG@Z @ 0x18018DCF8 (-_Insert@-$_Buf@G@std@@QEAAXG@Z.c)
+ */
+
+unsigned int *__fastcall std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Char_to_elts(
+        __int64 a1,
+        unsigned __int16 *a2,
+        unsigned __int64 a3,
+        unsigned int a4,
+        unsigned int **a5)
+{
+  unsigned int **v5; // rdi
+  __int64 v6; // rbx
+  unsigned int *v10; // rsi
+  unsigned int *result; // rax
+  unsigned int *v12; // rsi
+  unsigned __int64 v13; // rdi
+
+  v5 = a5;
+  v6 = 0LL;
+  v10 = *a5;
+  if ( !*a5 )
+    goto LABEL_6;
+  do
+  {
+    result = *v5;
+    if ( a4 >= **v5 )
+      break;
+    v5 = (unsigned int **)(result + 6);
+  }
+  while ( *((_QWORD *)result + 3) );
+  v10 = *v5;
+  if ( !*v5 || a4 != *v10 )
+  {
+LABEL_6:
+    result = (unsigned int *)operator new(0x20uLL);
+    *result = a4;
+    *((_QWORD *)result + 1) = 0LL;
+    *((_QWORD *)result + 2) = 0LL;
+    *v5 = result;
+    *((_QWORD *)result + 3) = v10;
+  }
+  v12 = *v5;
+  v13 = (a3 - (unsigned __int64)a2 + 1) >> 1;
+  if ( (unsigned __int64)a2 > a3 )
+    v13 = 0LL;
+  if ( v13 )
+  {
+    do
+    {
+      result = (unsigned int *)std::_Buf<unsigned short>::_Insert(v12 + 2, *a2);
+      ++v6;
+      ++a2;
+    }
+    while ( v6 != v13 );
+  }
+  return result;
+}

@@ -1,0 +1,14 @@
+/*
+ * XREFs of _std::_Tree_std::_Tmap_traits_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____std::map_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____std::array_Microsoft::Diagnostics::UserIdentityCacheEntry_3__std::less_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t______std::allocator_std::pair_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____const__std::array_Microsoft::Diagnostics::UserIdentityCacheEntry_3________std::less_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t______std::allocator_std::pair_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____const__std::map_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____std::array_Microsoft::Diagnostics::UserIdentityCacheEntry_3__std::less_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t______std::allocator_std::pair_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____const__std::array_Microsoft::Diagnostics::UserIdentityCacheEntry_3____________0___::emplace_hint_std::piecewise_construct_t_const_&_std::tuple_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____const_&__std::tuple_____::_1_::dtor$2 @ 0x1802BB648
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall std::_Tree_std::_Tmap_traits_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____std::map_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____std::array_Microsoft::Diagnostics::UserIdentityCacheEntry_3__std::less_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t______std::allocator_std::pair_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____const__std::array_Microsoft::Diagnostics::UserIdentityCacheEntry_3________std::less_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t______std::allocator_std::pair_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____const__std::map_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____std::array_Microsoft::Diagnostics::UserIdentityCacheEntry_3__std::less_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t______std::allocator_std::pair_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____const__std::array_Microsoft::Diagnostics::UserIdentityCacheEntry_3____________0___::emplace_hint_std::piecewise_construct_t_const___std::tuple_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____const____std::tuple_____::_1_::dtor_2(
+        __int64 a1,
+        __int64 a2)
+{
+  std::wstring::_Tidy_deallocate(*(char ***)(a2 + 136));
+}

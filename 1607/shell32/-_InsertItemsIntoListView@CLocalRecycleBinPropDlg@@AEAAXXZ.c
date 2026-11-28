@@ -1,0 +1,83 @@
+/*
+ * XREFs of ?_InsertItemsIntoListView@CLocalRecycleBinPropDlg@@AEAAXXZ @ 0x18047D848
+ * Callers:
+ *     ?OnInitDialog@CLocalRecycleBinPropDlg@@EEAA_J_K_J@Z @ 0x18047D250 (-OnInitDialog@CLocalRecycleBinPropDlg@@EEAA_J_K_J@Z.c)
+ * Callees:
+ *     SHGetStockIconInfo @ 0x180042CE0 (SHGetStockIconInfo.c)
+ *     DPA_GetPtr @ 0x180073010 (DPA_GetPtr.c)
+ *     __security_check_cookie @ 0x1801A33D0 (__security_check_cookie.c)
+ *     memset_0 @ 0x1801B2126 (memset_0.c)
+ *     _guard_dispatch_icall_nop @ 0x1801B2170 (_guard_dispatch_icall_nop.c)
+ *     ?GetLocationDisplayName@@YAJPEAUIRecycleBin@@PEAGI@Z @ 0x18047CFB8 (-GetLocationDisplayName@@YAJPEAUIRecycleBin@@PEAGI@Z.c)
+ */
+
+void __fastcall CLocalRecycleBinPropDlg::_InsertItemsIntoListView(CLocalRecycleBinPropDlg *this)
+{
+  HWND DlgItem; // rbx
+  int i; // edi
+  _DWORD *v4; // rax
+  int v5; // eax
+  struct IRecycleBin **Ptr; // r14
+  int v7; // eax
+  int v8; // r15d
+  BOOL DiskFreeSpace; // eax
+  int lParam; // [rsp+20h] [rbp-E0h] BYREF
+  _DWORD lParam_4[5]; // [rsp+24h] [rbp-DCh] BYREF
+  WCHAR *v12; // [rsp+38h] [rbp-C8h]
+  int iSysImageIndex; // [rsp+44h] [rbp-BCh]
+  struct IRecycleBin **v14; // [rsp+48h] [rbp-B8h]
+  LPARAM v15; // [rsp+80h] [rbp-80h] BYREF
+  int v16; // [rsp+88h] [rbp-78h]
+  WCHAR *v17; // [rsp+98h] [rbp-68h]
+  ULARGE_INTEGER TotalNumberOfBytes; // [rsp+E0h] [rbp-20h] BYREF
+  SHSTOCKICONINFO psii; // [rsp+F0h] [rbp-10h] BYREF
+  WCHAR DirectoryName[264]; // [rsp+310h] [rbp+210h] BYREF
+
+  DlgItem = GetDlgItem(*((HWND *)this + 1), 1006);
+  memset_0(lParam_4, 0, 0x54uLL);
+  lParam = 7;
+  for ( i = 0; ; ++i )
+  {
+    v4 = (_DWORD *)*((_QWORD *)this + 7);
+    v5 = v4 ? *v4 : 0;
+    if ( i >= v5 )
+      break;
+    Ptr = (struct IRecycleBin **)g_pfn_DPA_GetPtr(*((HDPA *)this + 7), i);
+    memset_0(DirectoryName, 0, 0x208uLL);
+    GetLocationDisplayName(*Ptr, (char *)DirectoryName);
+    v12 = DirectoryName;
+    v7 = SendMessageW(DlgItem, 0x1004u, 0LL, 0LL);
+    psii.cbSize = 544;
+    lParam_4[0] = v7;
+    memset_0(&psii.hIcon, 0, 0x218uLL);
+    SHGetStockIconInfo(SIID_FOLDER, 0x4000u, &psii);
+    iSysImageIndex = psii.iSysImageIndex;
+    v14 = Ptr;
+    v8 = SendMessageW(DlgItem, 0x104Du, 0LL, (LPARAM)&lParam);
+    if ( v8 != -1 )
+    {
+      DirectoryName[0] = 0;
+      if ( (*(int (__fastcall **)(struct IRecycleBin *, WCHAR *, __int64))(*(_QWORD *)*Ptr + 160LL))(
+             *Ptr,
+             DirectoryName,
+             260LL) >= 0 )
+      {
+        DiskFreeSpace = GetDiskFreeSpaceExW(DirectoryName, 0LL, &TotalNumberOfBytes, 0LL);
+        TotalNumberOfBytes.QuadPart &= -(__int64)DiskFreeSpace;
+        StrFormatByteSizeW(TotalNumberOfBytes.QuadPart, DirectoryName, 0x104u);
+      }
+      v17 = DirectoryName;
+      v16 = 1;
+      SendMessageW(DlgItem, 0x1074u, v8, (LPARAM)&v15);
+    }
+  }
+  lParam_4[0] = SendMessageW(DlgItem, 0x100Cu, 0xFFFFFFFFFFFFFFFFuLL, 0LL);
+  lParam = 8;
+  lParam_4[3] = 3;
+  lParam_4[2] = 3;
+  if ( lParam_4[0] != -1 )
+  {
+    SendMessageW(DlgItem, 0x104Cu, 0LL, (LPARAM)&lParam);
+    SendMessageW(DlgItem, 0x1013u, lParam_4[0], 0LL);
+  }
+}

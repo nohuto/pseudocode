@@ -1,7 +1,7 @@
 /*
- * XREFs of ?ScGetDriveHeaderVersion@@YAEW4_SC_VERSION@@@Z @ 0x1C0007088
+ * XREFs of ?ScGetDriveHeaderVersion@@YAEW4_SC_VERSION@@@Z @ 0x1C00070D8
  * Callers:
- *     PmCreateSpacesMetadata @ 0x1C001EEA8 (PmCreateSpacesMetadata.c)
+ *     PmCreateSpacesMetadata @ 0x1C0020328 (PmCreateSpacesMetadata.c)
  * Callees:
  *     <none>
  */

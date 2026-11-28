@@ -1,0 +1,216 @@
+/*
+ * XREFs of ?Format@SC_TABLE@@SAPEAEPEBVSC_FIELD@@KPEAXPEAE@Z @ 0x1C0005004
+ * Callers:
+ *     ?Format@SC_DRIVE_HEADER@@QEAAXKPEAPEAEK@Z @ 0x1C0004F20 (-Format@SC_DRIVE_HEADER@@QEAAXKPEAPEAEK@Z.c)
+ * Callees:
+ *     <none>
+ */
+
+unsigned __int8 *__fastcall SC_TABLE::Format(const struct SC_FIELD *a1, unsigned int a2, char *a3, unsigned __int8 *a4)
+{
+  unsigned __int16 *v5; // rbx
+  unsigned __int16 *v6; // r11
+  int v7; // ecx
+  char *v8; // rdx
+  int v9; // ecx
+  int v10; // ecx
+  int v11; // ecx
+  int v12; // ecx
+  int v13; // ecx
+  int v15; // ecx
+  int v16; // ecx
+  __int64 v17; // rcx
+  unsigned __int8 *v18; // rdx
+  unsigned __int8 v19; // al
+  unsigned __int8 *v20; // r8
+  unsigned __int8 *v21; // r10
+  int j; // ecx
+  unsigned int v23; // r8d
+  int i; // ecx
+  int v25; // eax
+  unsigned __int8 *v26; // r8
+  __int16 v27; // cx
+  unsigned __int8 v28; // al
+  int v29; // ecx
+  int v30; // ecx
+  unsigned __int8 *v31; // r8
+  __int64 v32; // rcx
+  __int16 v33; // cx
+  unsigned __int8 v34; // al
+
+  v5 = (unsigned __int16 *)((char *)a1 + 12 * a2);
+  if ( a1 < (const struct SC_FIELD *)v5 )
+  {
+    v6 = (unsigned __int16 *)((char *)a1 + 4);
+    while ( 1 )
+    {
+      v7 = *((_DWORD *)v6 - 1);
+      v8 = &a3[v6[2]];
+      if ( v7 > 7 )
+        break;
+      if ( v7 == 7 )
+      {
+        v26 = *(unsigned __int8 **)v8;
+        v27 = *(_WORD *)&a3[*v6];
+        if ( *(_QWORD *)v8 )
+        {
+          a4[1] = v27;
+          *a4 = HIBYTE(v27);
+          for ( a4 += 2; v27; --v27 )
+          {
+            v28 = *v26++;
+            *a4++ = v28;
+          }
+          goto LABEL_13;
+        }
+LABEL_41:
+        *(_WORD *)a4 = 0;
+        goto LABEL_12;
+      }
+      v9 = v7 - 1;
+      if ( !v9 )
+        goto LABEL_34;
+      v10 = v9 - 1;
+      if ( !v10 )
+      {
+        *a4 = v8[1];
+        a4[1] = *v8;
+LABEL_12:
+        a4 += 2;
+        goto LABEL_13;
+      }
+      v11 = v10 - 1;
+      if ( v11 )
+      {
+        v12 = v11 - 1;
+        if ( !v12 )
+        {
+          v23 = *(_DWORD *)v8;
+          v21 = a4++;
+          for ( i = 24; i >= 0; i -= 8 )
+          {
+            if ( (unsigned __int8)(v23 >> i) )
+              break;
+          }
+          for ( ; i >= 0; i -= 8 )
+            *a4++ = v23 >> i;
+          goto LABEL_33;
+        }
+        v13 = v12 - 1;
+        if ( v13 )
+        {
+          if ( v13 == 1 )
+          {
+            v20 = *(unsigned __int8 **)v8;
+            v21 = a4++;
+            for ( j = 56; j >= 0; j -= 8 )
+            {
+              if ( (unsigned __int8)((unsigned __int64)v20 >> j) )
+                break;
+            }
+            for ( ; j >= 0; j -= 8 )
+              *a4++ = (unsigned __int64)v20 >> j;
+LABEL_33:
+            *v21 = (_BYTE)a4 - (_BYTE)v21 - 1;
+          }
+        }
+        else
+        {
+          *a4 = v8[7];
+          a4[1] = v8[6];
+          a4[2] = v8[5];
+          a4[3] = v8[4];
+          a4[4] = v8[3];
+          a4[5] = v8[2];
+          a4[6] = v8[1];
+          a4[7] = *v8;
+          a4 += 8;
+        }
+      }
+      else
+      {
+        *a4 = v8[3];
+        a4[1] = v8[2];
+        a4[2] = v8[1];
+        a4[3] = *v8;
+        a4 += 4;
+      }
+LABEL_13:
+      v6 += 6;
+      if ( v6 - 2 >= v5 )
+        return a4;
+    }
+    v15 = v7 - 8;
+    if ( v15 )
+    {
+      v16 = v15 - 1;
+      if ( !v16 )
+      {
+        v17 = 8LL;
+        *a4 = v8[3];
+        a4[1] = v8[2];
+        a4[2] = v8[1];
+        a4[3] = *v8;
+        a4[4] = v8[5];
+        a4[5] = v8[4];
+        a4[6] = v8[7];
+        a4[7] = v8[6];
+        a4 += 8;
+        v18 = (unsigned __int8 *)(v8 + 8);
+        do
+        {
+          v19 = *v18++;
+          *a4++ = v19;
+          --v17;
+        }
+        while ( v17 );
+        goto LABEL_13;
+      }
+      v29 = v16 - 1;
+      if ( v29 )
+      {
+        v30 = v29 - 1;
+        if ( v30 )
+        {
+          if ( v30 == 1 )
+            a4 += v6[1];
+          goto LABEL_13;
+        }
+LABEL_34:
+        LOBYTE(v25) = *v8;
+      }
+      else if ( *(_DWORD *)v8 )
+      {
+        _BitScanReverse((unsigned int *)&v25, *(_DWORD *)v8);
+      }
+      else
+      {
+        LOBYTE(v25) = -1;
+      }
+      *a4++ = v25;
+      goto LABEL_13;
+    }
+    v31 = *(unsigned __int8 **)v8;
+    if ( *(_QWORD *)v8 )
+    {
+      v32 = -1LL;
+      do
+        ++v32;
+      while ( *(_WORD *)&v31[2 * v32] );
+      v33 = v32 + 1;
+      a4[1] = v33;
+      *a4 = HIBYTE(v33);
+      for ( a4 += 2; v33; --v33 )
+      {
+        *a4 = v31[1];
+        v34 = *v31;
+        v31 += 2;
+        a4[1] = v34;
+        a4 += 2;
+      }
+      goto LABEL_13;
+    }
+    goto LABEL_41;
+  }
+  return a4;
+}

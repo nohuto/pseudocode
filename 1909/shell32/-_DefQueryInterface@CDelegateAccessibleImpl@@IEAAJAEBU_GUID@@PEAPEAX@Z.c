@@ -1,0 +1,57 @@
+/*
+ * XREFs of ?_DefQueryInterface@CDelegateAccessibleImpl@@IEAAJAEBU_GUID@@PEAPEAX@Z @ 0x1804F442C
+ * Callers:
+ *     ?QueryInterface@CAutoComplete@@UEAAJAEBU_GUID@@PEAPEAX@Z @ 0x1800D2570 (-QueryInterface@CAutoComplete@@UEAAJAEBU_GUID@@PEAPEAX@Z.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1801183B0 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall CDelegateAccessibleImpl::_DefQueryInterface(
+        CDelegateAccessibleImpl *this,
+        const struct _GUID *a2,
+        void **a3)
+{
+  __int64 v4; // rax
+  __int64 v5; // rax
+  __int64 v6; // rax
+  void (__fastcall ***v7)(_QWORD, GUID *); // rcx
+  __int64 v8; // rax
+  __int64 result; // rax
+
+  *a3 = 0LL;
+  v4 = *(_QWORD *)&a2->Data1 - *(_QWORD *)&IID_IUnknown.Data1;
+  if ( *(_QWORD *)&a2->Data1 == *(_QWORD *)&IID_IUnknown.Data1 )
+    v4 = *(_QWORD *)a2->Data4 - *(_QWORD *)IID_IUnknown.Data4;
+  if ( !v4 )
+    goto LABEL_15;
+  v5 = *(_QWORD *)&a2->Data1 - *(_QWORD *)&IID_IAccessible.Data1;
+  if ( *(_QWORD *)&a2->Data1 == *(_QWORD *)&IID_IAccessible.Data1 )
+    v5 = *(_QWORD *)a2->Data4 - *(_QWORD *)IID_IAccessible.Data4;
+  if ( !v5 )
+    goto LABEL_15;
+  v6 = *(_QWORD *)&a2->Data1 - *(_QWORD *)&IID_IDispatch.Data1;
+  if ( *(_QWORD *)&a2->Data1 == *(_QWORD *)&IID_IDispatch.Data1 )
+    v6 = *(_QWORD *)a2->Data4 - *(_QWORD *)IID_IDispatch.Data4;
+  if ( v6 )
+  {
+    v7 = (void (__fastcall ***)(_QWORD, GUID *))*((_QWORD *)this + 1);
+    if ( v7 )
+    {
+      v8 = *(_QWORD *)&a2->Data1 - *(_QWORD *)&IID_IEnumVARIANT.Data1;
+      if ( *(_QWORD *)&a2->Data1 == *(_QWORD *)&IID_IEnumVARIANT.Data1 )
+        v8 = *(_QWORD *)a2->Data4 - *(_QWORD *)IID_IEnumVARIANT.Data4;
+      if ( !v8 )
+        (**v7)(v7, &IID_IEnumVARIANT);
+    }
+  }
+  else
+  {
+LABEL_15:
+    *a3 = this;
+    (*(void (__fastcall **)(CDelegateAccessibleImpl *))(*(_QWORD *)this + 8LL))(this);
+  }
+  result = 2147500034LL;
+  if ( *a3 )
+    return 0LL;
+  return result;
+}

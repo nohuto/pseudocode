@@ -1,0 +1,15 @@
+/*
+ * XREFs of _Windows::Internal::UI::WindowsTip::SoftLandingV2Helper::ClearCacheAsync$_ResumeCoro$1_::_1_::dtor$2 @ 0x1803C0BE0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$async_map_view@Uhstring@winrt@@U12@@param@winrt@@QEAA@XZ @ 0x180320CB8 (--1-$async_map_view@Uhstring@winrt@@U12@@param@winrt@@QEAA@XZ.c)
+ */
+
+void __fastcall Windows::Internal::UI::WindowsTip::SoftLandingV2Helper::ClearCacheAsync__ResumeCoro_1_::_1_::dtor_2(
+        __int64 a1,
+        __int64 a2)
+{
+  *(_QWORD *)(a2 + 88) = *(_QWORD *)(a2 + 192) + 32LL;
+  winrt::param::async_map_view<winrt::hstring,winrt::hstring>::~async_map_view<winrt::hstring,winrt::hstring>(*(winrt::Windows::Foundation::IAsyncAction **)(a2 + 88));
+}

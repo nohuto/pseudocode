@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?QueryInterface@CSnippingStream@Diagnostics@Microsoft@@UEAAJAEBU_GUID@@PEAPEAX@Z @ 0x1800D9FA0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall Microsoft::Diagnostics::CSnippingStream::QueryInterface(
+        Microsoft::Diagnostics::CSnippingStream *this,
+        const struct _GUID *a2,
+        void **a3)
+{
+  if ( *(_QWORD *)&a2->Data1 == *(_QWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data1
+    && *(_QWORD *)a2->Data4 == *(_QWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
+    || *(_QWORD *)&a2->Data1 == *(_QWORD *)&GUID_0c733a30_2a1c_11ce_ade5_00aa0044773d.Data1
+    && *(_QWORD *)a2->Data4 == *(_QWORD *)GUID_0c733a30_2a1c_11ce_ade5_00aa0044773d.Data4 )
+  {
+    *a3 = this;
+    return 0LL;
+  }
+  else
+  {
+    *a3 = 0LL;
+    return 2147500034LL;
+  }
+}

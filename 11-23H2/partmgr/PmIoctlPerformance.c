@@ -1,19 +1,19 @@
 /*
- * XREFs of PmIoctlPerformance @ 0x1C001DCC4
+ * XREFs of PmIoctlPerformance @ 0x1C001F144
  * Callers:
- *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C00038D0 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0003900 (-PmFilterDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
- *     memset @ 0x1C000BA40 (memset.c)
- *     PmWmiCounterQuery @ 0x1C001D860 (PmWmiCounterQuery.c)
- *     PmWmiCounterEnable @ 0x1C00223F0 (PmWmiCounterEnable.c)
+ *     memset @ 0x1C000C5C0 (memset.c)
+ *     PmWmiCounterQuery @ 0x1C001ECE0 (PmWmiCounterQuery.c)
+ *     PmWmiCounterEnable @ 0x1C00238A0 (PmWmiCounterEnable.c)
  */
 
 __int64 __fastcall PmIoctlPerformance(__int64 a1, _QWORD *a2)
 {
-  int RegistryValues; // ebx
+  NTSTATUS RegistryValues; // ebx
   __int64 v4; // rdi
   char *v5; // rbp
-  _QWORD v7[17]; // [rsp+30h] [rbp-88h] BYREF
+  _RTL_QUERY_REGISTRY_TABLE QueryTable[2]; // [rsp+30h] [rbp-88h] BYREF
   int v8; // [rsp+C0h] [rbp+8h] BYREF
 
   v8 = 0;
@@ -24,12 +24,12 @@ __int64 __fastcall PmIoctlPerformance(__int64 a1, _QWORD *a2)
   v5 = (char *)a2[3];
   if ( !*(_BYTE *)(v4 + 704) )
   {
-    memset(v7, 0, 0x70uLL);
-    v7[2] = L"EnableCounterForIoctl";
-    LODWORD(v7[1]) = 288;
-    v7[3] = &v8;
-    LODWORD(v7[4]) = 0x4000000;
-    RegistryValues = RtlQueryRegistryValuesEx(1LL, off_1C0017088, v7);
+    memset(QueryTable, 0, sizeof(QueryTable));
+    QueryTable[0].Name = (PWSTR)L"EnableCounterForIoctl";
+    QueryTable[0].Flags = 288;
+    QueryTable[0].EntryContext = &v8;
+    QueryTable[0].DefaultType = 0x4000000;
+    RegistryValues = RtlQueryRegistryValuesEx(1u, Path, QueryTable, 0LL, 0LL);
     if ( RegistryValues < 0 )
       return (unsigned int)RegistryValues;
     if ( v8 != 1 )

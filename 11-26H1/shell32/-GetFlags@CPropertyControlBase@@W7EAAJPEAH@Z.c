@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?GetFlags@CPropertyControlBase@@W7EAAJPEAH@Z @ 0x180434F90
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CPropertyControlBase::GetFlags(__int64 a1, int *a2)
+{
+  return CPropertyControlBase::GetFlags((CPropertyControlBase *)(a1 - 8), a2);
+}

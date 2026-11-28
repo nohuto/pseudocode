@@ -1,0 +1,81 @@
+/*
+ * XREFs of ?_GetItemInfotip@CTasksFolder@@AEAAJPEFBU_ITEMID_CHILD@@PEAGI@Z @ 0x1802EFD38
+ * Callers:
+ *     ?GetUIObjectOf@CTasksFolder@@UEAAJPEAUHWND__@@IPEBQEFBU_ITEMID_CHILD@@AEBU_GUID@@PEAIPEAPEAX@Z @ 0x1802EE980 (-GetUIObjectOf@CTasksFolder@@UEAAJPEAUHWND__@@IPEBQEFBU_ITEMID_CHILD@@AEBU_GUID@@PEAIPEAPEAX@Z.c)
+ * Callees:
+ *     ?StringCchPrintfW@@YAJPEAG_KPEBGZZ @ 0x180039B10 (-StringCchPrintfW@@YAJPEAG_KPEBGZZ.c)
+ *     ILFindLastID @ 0x18003A0F0 (ILFindLastID.c)
+ *     ?StringCchCopyW@@YAJPEAG_KPEBG@Z @ 0x180053C50 (-StringCchCopyW@@YAJPEAG_KPEBG@Z.c)
+ *     DisplayNameOfW @ 0x18009C420 (DisplayNameOfW.c)
+ *     __security_check_cookie @ 0x1800DF240 (__security_check_cookie.c)
+ *     memset_0 @ 0x1800ECC36 (memset_0.c)
+ *     ?GetDataFromIDList@?$CItemIDFactory@UTASKIDL@@$0CDABILDD@@@SAJPEFBU_ITEMIDLIST_RELATIVE@@PEAPEFBUTASKIDL@@@Z @ 0x1802EE238 (-GetDataFromIDList@-$CItemIDFactory@UTASKIDL@@$0CDABILDD@@@SAJPEFBU_ITEMIDLIST_RELATIVE@@PEAPEFB.c)
+ *     ?_GetAppPidl@CTasksFolder@@AEAAJAEBU_GUID@@PEAPEAU_ITEMIDLIST_RELATIVE@@@Z @ 0x1802EF8EC (-_GetAppPidl@CTasksFolder@@AEAAJAEBU_GUID@@PEAPEAU_ITEMIDLIST_RELATIVE@@@Z.c)
+ *     ?_GetAppletDescriptionFromTaskIDList@CTasksFolder@@AEAAJPEFBU_ITEMID_CHILD@@PEAPEAG@Z @ 0x1802EF9B8 (-_GetAppletDescriptionFromTaskIDList@CTasksFolder@@AEAAJPEFBU_ITEMID_CHILD@@PEAPEAG@Z.c)
+ *     ?_GetAppletIDListFromTaskIDList@CTasksFolder@@AEAAJPEFBU_ITEMID_CHILD@@PEAPEAU_ITEMIDLIST_ABSOLUTE@@@Z @ 0x1802EFB60 (-_GetAppletIDListFromTaskIDList@CTasksFolder@@AEAAJPEFBU_ITEMID_CHILD@@PEAPEAU_ITEMIDLIST_ABSOLU.c)
+ */
+
+__int64 __fastcall CTasksFolder::_GetItemInfotip(
+        CTasksFolder *this,
+        const struct _ITEMID_CHILD *a2,
+        unsigned __int16 *a3)
+{
+  CTasksFolder *v6; // rcx
+  int DataFromIDList; // ebx
+  LPCITEMIDLIST v8; // rbx
+  const ITEMIDLIST *ID; // rax
+  CTasksFolder *v10; // rcx
+  HRESULT AppPidl; // edi
+  LPCITEMIDLIST pidl; // [rsp+30h] [rbp-D0h] BYREF
+  LPVOID pv; // [rsp+38h] [rbp-C8h] BYREF
+  unsigned __int16 v16[120]; // [rsp+40h] [rbp-C0h] BYREF
+  WCHAR v17[264]; // [rsp+130h] [rbp+30h] BYREF
+
+  DataFromIDList = CItemIDFactory<TASKIDL,587303731>::GetDataFromIDList((__int64)a2, (__int64)&pidl);
+  if ( DataFromIDList >= 0 )
+  {
+    v8 = pidl;
+    if ( LOBYTE(pidl[11].mkid.cb) )
+    {
+      DataFromIDList = CTasksFolder::_GetAppletIDListFromTaskIDList(v6, a2, (struct _ITEMIDLIST_ABSOLUTE **)&pidl);
+      if ( DataFromIDList >= 0 )
+      {
+        ID = ILFindLastID(pidl);
+        DataFromIDList = DisplayNameOfW(*((_QWORD *)this + 12), ID, 0LL, v17, 0x104u);
+        if ( DataFromIDList >= 0 )
+        {
+          DataFromIDList = CTasksFolder::_GetAppletDescriptionFromTaskIDList(v10, a2, (unsigned __int16 **)&pv);
+          if ( DataFromIDList >= 0 )
+          {
+            DataFromIDList = StringCchPrintfW(a3, 1024LL, L"%s\n%s", v17, pv);
+            CoTaskMemFree(pv);
+          }
+        }
+        CoTaskMemFree((LPVOID)pidl);
+      }
+    }
+    else
+    {
+      memset_0(v17, 0, 0x208uLL);
+      AppPidl = CTasksFolder::_GetAppPidl(
+                  this,
+                  (const struct _GUID *)((char *)&v8[5].mkid.cb + 1),
+                  (struct _ITEMIDLIST_RELATIVE **)&pidl);
+      if ( AppPidl >= 0 )
+      {
+        AppPidl = DisplayNameOfW(*((_QWORD *)this + 12), pidl, 0LL, v17, 0x104u);
+        CoTaskMemFree((LPVOID)pidl);
+      }
+      memset_0(v16, 0, sizeof(v16));
+      DataFromIDList = DisplayNameOfW((__int64)this, (const ITEMIDLIST *)a2, 0LL, v16, 0x78u);
+      if ( DataFromIDList >= 0 )
+      {
+        if ( AppPidl < 0 )
+          return (unsigned int)StringCchCopyW((char *)a3, 1024LL, (char *)v16);
+        else
+          return (unsigned int)StringCchPrintfW(a3, 1024LL, L"%s\n%s", v17, v16);
+      }
+    }
+  }
+  return (unsigned int)DataFromIDList;
+}

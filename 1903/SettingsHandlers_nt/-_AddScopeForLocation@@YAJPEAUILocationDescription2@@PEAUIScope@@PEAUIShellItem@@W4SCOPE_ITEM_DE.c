@@ -1,0 +1,78 @@
+/*
+ * XREFs of ?_AddScopeForLocation@@YAJPEAUILocationDescription2@@PEAUIScope@@PEAUIShellItem@@W4SCOPE_ITEM_DEPTH@@W4SCOPE_ITEM_FLAGS@@PEBG@Z @ 0x1801516A0
+ * Callers:
+ *     ?CreateScopeFromLibraryDescription@@YAJPEAUILibraryDescription@@PEAUIShellItem@@1W4LIBRARY_SCOPE_FLAGS@@W4SCOPE_ITEM_DEPTH@@W4SCOPE_ITEM_FLAGS@@PEBGPEAPEAUIScope@@@Z @ 0x18014968C (-CreateScopeFromLibraryDescription@@YAJPEAUILibraryDescription@@PEAUIShellItem@@1W4LIBRARY_SCOPE.c)
+ * Callees:
+ *     _guard_dispatch_icall_nop @ 0x1800A0DF0 (_guard_dispatch_icall_nop.c)
+ *     ?_AddScopeForItem@@YAJPEAUIShellItem@@PEAUIScope@@PEBGW4SCOPE_ITEM_DEPTH@@W4SCOPE_ITEM_FLAGS@@2@Z @ 0x18015158C (-_AddScopeForItem@@YAJPEAUIShellItem@@PEAUIScope@@PEBGW4SCOPE_ITEM_DEPTH@@W4SCOPE_ITEM_FLAGS@@2@.c)
+ *     ?_CreateScopeItemForLocation@@YAJPEAUIShellItem@@PEAUILocationDescription@@PEAPEAU1@@Z @ 0x180151824 (-_CreateScopeItemForLocation@@YAJPEAUIShellItem@@PEAUILocationDescription@@PEAPEAU1@@Z.c)
+ */
+
+__int64 __fastcall _AddScopeForLocation(__int64 a1, __int64 a2, struct IShellItem *a3, __int64 a4, int a5, LPVOID pv)
+{
+  int v9; // ebx
+  struct IShellItem *v10; // rcx
+  struct ILocationDescription *v11; // rdx
+  __int64 v12; // r9
+  __int64 v14; // [rsp+20h] [rbp-20h]
+  __int64 v15; // [rsp+28h] [rbp-18h]
+  struct IShellItem *v16; // [rsp+30h] [rbp-10h] BYREF
+  struct IShellItem *v17; // [rsp+50h] [rbp+10h] BYREF
+
+  if ( (*(int (__fastcall **)(__int64, GUID *, struct IShellItem **))(*(_QWORD *)a1 + 160LL))(
+         a1,
+         &GUID_655d1685_2bfd_4f7f_ad22_5ab61c8d8798,
+         &v16) >= 0 )
+  {
+    v9 = ((__int64 (__fastcall *)(struct IShellItem *, _QWORD, GUID *, LPVOID *))v16->lpVtbl[1].QueryInterface)(
+           v16,
+           0LL,
+           &GUID_2c1c7e2e_2d0e_4059_831e_1e6f82335c2e,
+           &pv);
+    if ( v9 >= 0 )
+    {
+      do
+      {
+        if ( (*(unsigned int (__fastcall **)(LPVOID, __int64, GUID *, struct IShellItem **, _QWORD))(*(_QWORD *)pv + 24LL))(
+               pv,
+               1LL,
+               &GUID_dd400ff4_a119_405f_970e_a9a5e7e828c0,
+               &v17,
+               0LL) )
+        {
+          break;
+        }
+        v9 = (*(__int64 (__fastcall **)(__int64, struct IShellItem *))(*(_QWORD *)a2 + 24LL))(a2, v17);
+        ((void (__fastcall *)(struct IShellItem *))v17->lpVtbl->Release)(v17);
+      }
+      while ( v9 >= 0 );
+      (*(void (__fastcall **)(LPVOID))(*(_QWORD *)pv + 16LL))(pv);
+    }
+    v10 = v16;
+    goto LABEL_13;
+  }
+  if ( (*(int (__fastcall **)(__int64, GUID *, struct IShellItem **))(*(_QWORD *)a1 + 112LL))(
+         a1,
+         &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
+         &v17) >= 0
+    || (v9 = _CreateScopeItemForLocation(a3, v11, &v17), v9 >= 0) )
+  {
+    if ( ((int (__fastcall *)(struct IShellItem *, __int64, LPVOID *))v17->lpVtbl->GetDisplayName)(
+           v17,
+           2147647488LL,
+           &pv) < 0 )
+    {
+      v9 = 1;
+    }
+    else
+    {
+      CoTaskMemFree(pv);
+      LODWORD(v14) = a5;
+      v9 = _AddScopeForItem((__int64)v17, a2, 0LL, v12, v14, v15);
+    }
+    v10 = v17;
+LABEL_13:
+    ((void (__fastcall *)(struct IShellItem *))v10->lpVtbl->Release)(v10);
+  }
+  return (unsigned int)v9;
+}

@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?GetLocation@CPropertyThumbnailHandler@@UEAAJPEAGKPEAKPEBUtagSIZE@@K1@Z @ 0x180420240
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CPropertyThumbnailHandler::GetLocation(
+        CPropertyThumbnailHandler *this,
+        char *a2,
+        unsigned int a3,
+        unsigned int *a4,
+        const struct tagSIZE *a5,
+        unsigned int a6,
+        unsigned int *a7)
+{
+  *((struct tagSIZE *)this + 9) = *a5;
+  *a7 = 2;
+  return StringCchCopyW(a2, a3, *((char **)this + 10));
+}

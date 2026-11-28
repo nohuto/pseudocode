@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?v_Cancel@CMVPEditControl@@EEAAXXZ @ 0x180423E90
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CMVPEditControl::v_Cancel(IUnknown **this)
+{
+  struct IUnknown **v1; // rbx
+
+  v1 = this + 47;
+  IUnknown_Set(this + 47, this[46]);
+  CMVPEditControl::_LoadControlFromIUnknown(this, *v1);
+}

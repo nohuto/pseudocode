@@ -1,5 +1,5 @@
 /*
- * XREFs of ?PmPropagateVerifyCompletion@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@PEAX@Z @ 0x1C000EE20
+ * XREFs of ?PmPropagateVerifyCompletion@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@PEAX@Z @ 0x1C000F9B0
  * Callers:
  *     <none>
  * Callees:

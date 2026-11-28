@@ -1,0 +1,103 @@
+/*
+ * XREFs of ?StartSettingsCopier@SettingsCopier@@SAJXZ @ 0x18029AB08
+ * Callers:
+ *     ?Start@StartList@@QEAAJPEAVAccommodation@@PEAXHH@Z @ 0x18029A238 (-Start@StartList@@QEAAJPEAVAccommodation@@PEAXHH@Z.c)
+ * Callees:
+ *     ?StringCchPrintfW@@YAJPEAG_KPEBGZZ @ 0x180012958 (-StringCchPrintfW@@YAJPEAG_KPEBGZZ.c)
+ *     memset_0 @ 0x1800197A4 (memset_0.c)
+ *     ?StringCchLengthW@@YAJPEBG_KPEA_K@Z @ 0x1800786FC (-StringCchLengthW@@YAJPEBG_KPEA_K@Z.c)
+ *     ?FindProcess@Accommodation@@SAKPEBGPEAPEAXH@Z @ 0x1802970E0 (-FindProcess@Accommodation@@SAKPEBGPEAPEAXH@Z.c)
+ *     ??1?$CHeapPtr@GVCCRTAllocator@ATL@@@ATL@@QEAA@XZ @ 0x180297BA4 (--1-$CHeapPtr@GVCCRTAllocator@ATL@@@ATL@@QEAA@XZ.c)
+ *     ?Allocate@?$CHeapPtr@GVCCRTAllocator@ATL@@@ATL@@QEAA_N_K@Z @ 0x180297DB8 (-Allocate@-$CHeapPtr@GVCCRTAllocator@ATL@@@ATL@@QEAA_N_K@Z.c)
+ *     ?IsProcessInATJob@CATUtils@@SAHPEAX@Z @ 0x18029AD78 (-IsProcessInATJob@CATUtils@@SAHPEAX@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 SettingsCopier::StartSettingsCopier(void)
+{
+  int IsProcessInATJob; // ebx
+  char *v2; // rdi
+  unsigned int v3; // ebx
+  const WCHAR *v4; // rbx
+  DWORD v5; // eax
+  signed int LastError; // eax
+  _PROCESS_INFORMATION ProcessInformation; // [rsp+60h] [rbp-41h] BYREF
+  _STARTUPINFOW StartupInfo; // [rsp+78h] [rbp-29h] BYREF
+  HANDLE hObject; // [rsp+108h] [rbp+67h] BYREF
+  LPWSTR lpDst; // [rsp+110h] [rbp+6Fh] BYREF
+
+  if ( (unsigned int)Accommodation::FindProcess(L"ATBroker.exe", &hObject, 0) )
+  {
+    IsProcessInATJob = CATUtils::IsProcessInATJob(hObject);
+    CloseHandle(hObject);
+    if ( IsProcessInATJob )
+      return 0LL;
+  }
+  hObject = 0LL;
+  if ( (int)StringCchLengthW(
+              (const unsigned __int16 *)StartList::_atBrokerExe,
+              0x7FFFFFFFLL,
+              (unsigned __int64 *)&hObject) < 0 )
+    return 2147500037LL;
+  v2 = (char *)hObject + 260;
+  if ( (char *)hObject + 260 < hObject )
+    return 2147500037LL;
+  lpDst = 0LL;
+  if ( ATL::CHeapPtr<unsigned short,ATL::CCRTAllocator>::Allocate(&lpDst, (unsigned __int64)hObject + 260) )
+  {
+    v4 = lpDst;
+    v5 = ExpandEnvironmentStringsW(StartList::_atBrokerExe, lpDst, (DWORD)v2);
+    if ( v5 )
+    {
+      if ( v5 <= (unsigned __int64)v2 )
+      {
+        if ( v2 + 260 < v2 )
+        {
+          v3 = -2147467259;
+        }
+        else
+        {
+          hObject = 0LL;
+          if ( ATL::CHeapPtr<unsigned short,ATL::CCRTAllocator>::Allocate(&hObject, (unsigned __int64)(v2 + 260)) )
+          {
+            if ( (int)StringCchPrintfW((wchar_t *)hObject, (__int64)(v2 + 260), L"%s /copy", v4) >= 0
+              && (memset_0(&StartupInfo, 0, sizeof(StartupInfo)),
+                  StartupInfo.cb = 104,
+                  CreateProcessW(v4, (LPWSTR)hObject, 0LL, 0LL, 0, 0, 0LL, 0LL, &StartupInfo, &ProcessInformation)) )
+            {
+              CloseHandle(ProcessInformation.hProcess);
+              CloseHandle(ProcessInformation.hThread);
+              v3 = 0;
+            }
+            else
+            {
+              v3 = -2147467259;
+            }
+          }
+          else
+          {
+            v3 = -2147024882;
+          }
+          ATL::CHeapPtr<unsigned short,ATL::CCRTAllocator>::~CHeapPtr<unsigned short,ATL::CCRTAllocator>(&hObject);
+        }
+      }
+      else
+      {
+        v3 = -2147024774;
+      }
+    }
+    else
+    {
+      LastError = GetLastError();
+      v3 = LastError;
+      if ( LastError > 0 )
+        v3 = (unsigned __int16)LastError | 0x80070000;
+    }
+  }
+  else
+  {
+    v3 = -2147024882;
+  }
+  ATL::CHeapPtr<unsigned short,ATL::CCRTAllocator>::~CHeapPtr<unsigned short,ATL::CCRTAllocator>((void **)&lpDst);
+  return v3;
+}

@@ -1,0 +1,42 @@
+/*
+ * XREFs of CLocalCopyHelper_CreateInstance @ 0x180349540
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x1801140F0 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     ?Release@CLocalCopyHelper@@UEAAKXZ @ 0x180348560 (-Release@CLocalCopyHelper@@UEAAKXZ.c)
+ */
+
+__int64 __fastcall CLocalCopyHelper_CreateInstance(__int64 a1, const IID *a2, void **a3)
+{
+  unsigned int v5; // edi
+  _QWORD *v6; // rax
+  void *v7; // rbx
+
+  *a3 = 0LL;
+  v5 = -2147024882;
+  v6 = operator new(0x270uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v7 = v6;
+  if ( v6 )
+  {
+    *((_DWORD *)v6 + 6) = 1;
+    *v6 = &CLocalCopyHelper::`vftable'{for `IInitializeWithItem'};
+    v6[1] = &CLocalCopyHelper::`vftable'{for `ILocalCopy'};
+    v6[2] = &CLocalCopyHelper::`vftable'{for `IPersist'};
+    v6[4] = 0LL;
+    v6[5] = 0LL;
+    v6[6] = 0LL;
+    *((_BYTE *)v6 + 98) = 0;
+    *((_WORD *)v6 + 50) = 0;
+  }
+  else
+  {
+    v7 = 0LL;
+  }
+  if ( v7 )
+  {
+    v5 = QISearch(v7, &stru_1805D0310, a2, a3);
+    CLocalCopyHelper::Release((CLocalCopyHelper *)v7);
+  }
+  return v5;
+}

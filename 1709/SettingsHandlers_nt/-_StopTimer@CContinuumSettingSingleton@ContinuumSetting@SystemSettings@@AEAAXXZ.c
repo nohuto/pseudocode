@@ -1,0 +1,24 @@
+/*
+ * XREFs of ?_StopTimer@CContinuumSettingSingleton@ContinuumSetting@SystemSettings@@AEAAXXZ @ 0x1801B94DC
+ * Callers:
+ *     ??1CContinuumSettingSingleton@ContinuumSetting@SystemSettings@@UEAA@XZ @ 0x18001476C (--1CContinuumSettingSingleton@ContinuumSetting@SystemSettings@@UEAA@XZ.c)
+ *     ??_ECContinuumSettingSingleton@ContinuumSetting@SystemSettings@@UEAAPEAXI@Z @ 0x1801B57F0 (--_ECContinuumSettingSingleton@ContinuumSetting@SystemSettings@@UEAAPEAXI@Z.c)
+ *     ?s_TimerCallback@CContinuumSettingSingleton@ContinuumSetting@SystemSettings@@CAXPEAU_TP_CALLBACK_INSTANCE@@PEAXPEAU_TP_TIMER@@@Z @ 0x1801B98B0 (-s_TimerCallback@CContinuumSettingSingleton@ContinuumSetting@SystemSettings@@CAXPEAU_TP_CALLBACK.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall SystemSettings::ContinuumSetting::CContinuumSettingSingleton::_StopTimer(
+        SystemSettings::ContinuumSetting::CContinuumSettingSingleton *this)
+{
+  _TP_TIMER *v2; // rcx
+
+  v2 = (_TP_TIMER *)*((_QWORD *)this + 23);
+  if ( v2 )
+  {
+    SetThreadpoolTimer(v2, 0LL, 0, 0);
+    WaitForThreadpoolTimerCallbacks(*((PTP_TIMER *)this + 23), 1);
+    CloseThreadpoolTimer(*((PTP_TIMER *)this + 23));
+    *((_QWORD *)this + 23) = 0LL;
+  }
+}

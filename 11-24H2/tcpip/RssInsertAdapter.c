@@ -1,0 +1,23 @@
+/*
+ * XREFs of RssInsertAdapter @ 0x140285008
+ * Callers:
+ *     RssCreateAdapter @ 0x14026022C (RssCreateAdapter.c)
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall RssInsertAdapter(_QWORD *a1)
+{
+  KIRQL v2; // al
+  _QWORD *v3; // rcx
+
+  v2 = KeAcquireSpinLockRaiseToDpc(&RssAdapterListLock);
+  v3 = (_QWORD *)qword_14022F018;
+  if ( *(__int64 **)qword_14022F018 != &RssAdapterList )
+    __fastfail(3u);
+  *a1 = &RssAdapterList;
+  a1[1] = v3;
+  *v3 = a1;
+  qword_14022F018 = (__int64)a1;
+  KeReleaseSpinLock(&RssAdapterListLock, v2);
+}

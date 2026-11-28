@@ -1,0 +1,167 @@
+/*
+ * XREFs of CTcpAckCallback @ 0x1C00721BC
+ * Callers:
+ *     CTcpNotifyEvent @ 0x1C0072130 (CTcpNotifyEvent.c)
+ * Callees:
+ *     CTcpTryToOpenDWnd @ 0x1C00BDEB8 (CTcpTryToOpenDWnd.c)
+ *     __security_check_cookie @ 0x1C00C09C0 (__security_check_cookie.c)
+ *     Template_pqqqq @ 0x1C011AE28 (Template_pqqqq.c)
+ *     CTcpRecordSampleAndProcessAcknowledgement @ 0x1C0133144 (CTcpRecordSampleAndProcessAcknowledgement.c)
+ */
+
+__int64 __fastcall CTcpAckCallback(__int64 a1, __int64 a2, unsigned int **a3)
+{
+  unsigned int v3; // esi
+  int v7; // ebp
+  unsigned int *v8; // r10
+  unsigned int v9; // r9d
+  unsigned int v10; // r8d
+  unsigned int v12; // ecx
+  int v13; // eax
+  unsigned int v14; // edx
+  unsigned int v15; // ecx
+  int v16; // r11d
+  unsigned int v17; // r9d
+  int v18; // ecx
+  unsigned int v19; // eax
+  unsigned int *v20; // r8
+  unsigned int v21; // r9d
+  unsigned __int64 v22; // r10
+  bool v23; // cc
+  int *v24; // rcx
+  int v25; // eax
+  __int64 v26; // r9
+  int v27; // ecx
+  unsigned int *v28; // rdx
+  __int64 v29; // rax
+  unsigned __int64 v30; // rax
+  unsigned int v31; // r8d
+  _QWORD v32[2]; // [rsp+40h] [rbp-48h] BYREF
+
+  v3 = 0;
+  v7 = 1;
+  if ( (Microsoft_Windows_TCPIPEnableBits & 0x80000) != 0 )
+  {
+    v26 = a1 - 200;
+    if ( dword_1C01DE0A4 == 1 && (!TcpipTraceFiltersExist || (*(_WORD *)(v26 + 610) & 0x200) != 0) )
+    {
+      v27 = *(_DWORD *)(a2 + 4);
+      v28 = *a3;
+      v32[1] = 0LL;
+      Template_pqqqq(
+        v27,
+        (unsigned int)&TCP_CTCP_DATA_TRANSFER_CUM_ACK,
+        (unsigned int)v32,
+        v26,
+        *v28,
+        *(_DWORD *)(v26 + 148),
+        v27,
+        *(_DWORD *)(v26 + 124) - v27,
+        v26,
+        0LL);
+    }
+  }
+  if ( (*(_BYTE *)(a2 + 24) & 1) != 0 )
+  {
+    v24 = (int *)*a3;
+    if ( *(_DWORD *)a2 - *(_DWORD *)(a2 + 36) < 0 )
+    {
+      v31 = *(_DWORD *)(a2 + 4);
+      if ( *v24 < v31 )
+      {
+LABEL_31:
+        if ( *(_WORD *)(a1 + 24) != *(_WORD *)(a1 + 26) )
+        {
+          *(_QWORD *)(a1 + 20) = 0LL;
+          *(_WORD *)(a1 + 28) = -1;
+          *(_WORD *)(a1 + 30) = 0;
+          *(_DWORD *)(a1 + 32) = 0;
+          *(_DWORD *)(a1 + 44) = 0;
+        }
+        return v3;
+      }
+      v25 = *v24 + *(_DWORD *)(a2 + 8) - v31;
+    }
+    else
+    {
+      v25 = *a3[1];
+    }
+    *v24 = v25;
+    goto LABEL_31;
+  }
+  v8 = *a3;
+  v9 = *(_DWORD *)(a2 + 16);
+  v10 = **a3;
+  if ( v10 >= v9 )
+    return 0LL;
+  if ( v10 < *a3[1] )
+  {
+    v12 = *(_DWORD *)(a2 + 4);
+    v13 = v12;
+    v14 = 8 * *(_DWORD *)(a2 + 8);
+    if ( v14 < v12 )
+      v13 = 8 * *(_DWORD *)(a2 + 8);
+    if ( v10 + v13 < v9 )
+    {
+      if ( v14 < v12 )
+        v12 = 8 * *(_DWORD *)(a2 + 8);
+      v9 = v10 + v12;
+    }
+    *v8 = v9;
+    v15 = **a3;
+    if ( v15 < *a3[1] || *(_DWORD *)(a1 + 16) )
+      return v3;
+    v23 = v15 <= 0xDEA8;
+    goto LABEL_23;
+  }
+  v16 = *(_DWORD *)(a2 + 8);
+  v17 = *(_DWORD *)(a2 + 4);
+  v18 = v17;
+  if ( 8 * v16 < v17 )
+    v18 = 8 * v16;
+  if ( v18 * *(_DWORD *)(a2 + 8) / v10 <= 1 )
+  {
+    v19 = 1;
+  }
+  else
+  {
+    if ( 8 * v16 < v17 )
+      v17 = 8 * v16;
+    v19 = v17 * v16 / v10;
+  }
+  *v8 = v10 + v19;
+  v20 = *a3;
+  v21 = *(_DWORD *)(a2 + 16);
+  v22 = **a3;
+  if ( (unsigned int)v22 <= v21 )
+  {
+    if ( *(_DWORD *)(a1 + 16) )
+    {
+      v29 = *(unsigned int *)(a1 + 20);
+      if ( (_DWORD)v29 )
+      {
+        v30 = (unsigned __int64)*(unsigned int *)(a2 + 4) * v29 / v22;
+        if ( v30 > 1 )
+          v7 = v30;
+        if ( (int)v22 + v7 > v21 )
+        {
+          *v20 = v21;
+        }
+        else
+        {
+          *v20 = v22 + v7;
+          *(_DWORD *)(a1 + 16) += v7;
+        }
+      }
+      CTcpRecordSampleAndProcessAcknowledgement(a1, a2, a3);
+      return v3;
+    }
+    v23 = (unsigned int)v22 <= 0xDEA8;
+LABEL_23:
+    if ( !v23 )
+      return (unsigned int)CTcpTryToOpenDWnd(a1, a2, a3);
+    return v3;
+  }
+  *v20 = v21;
+  return v3;
+}

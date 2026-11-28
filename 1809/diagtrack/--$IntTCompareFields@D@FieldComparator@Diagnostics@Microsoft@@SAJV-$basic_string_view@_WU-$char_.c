@@ -1,0 +1,59 @@
+/*
+ * XREFs of ??$IntTCompareFields@D@FieldComparator@Diagnostics@Microsoft@@SAJV?$basic_string_view@_WU?$char_traits@_W@std@@@std@@0U?$optional@VMathOperator@Filters@Diagnostics@Microsoft@@@better_enums@@_J0012@Z @ 0x180259604
+ * Callers:
+ *     ?CompareFieldsWithType@FieldComparator@Diagnostics@Microsoft@@SAJV?$basic_string_view@_WU?$char_traits@_W@std@@@std@@0U?$optional@VMathOperator@Filters@Diagnostics@Microsoft@@@better_enums@@00010W4_TDH_IN_TYPE@@U?$optional@VComparisonOperator@Filters@Diagnostics@Microsoft@@@7@@Z @ 0x18025A578 (-CompareFieldsWithType@FieldComparator@Diagnostics@Microsoft@@SAJV-$basic_string_vi_ea_18025A578.c)
+ * Callees:
+ *     ??$PerformMathOpT@D@Math@Utils@Diagnostics@Microsoft@@SAXAEADU?$optional@VMathOperator@Filters@Diagnostics@Microsoft@@@better_enums@@_J@Z @ 0x180259A2C (--$PerformMathOpT@D@Math@Utils@Diagnostics@Microsoft@@SAXAEADU-$optional@VMathOperator@Filters@D.c)
+ *     ??$ToIntT@D@String@Utils@Diagnostics@Microsoft@@SADV?$basic_string_view@_WU?$char_traits@_W@std@@@std@@@Z @ 0x180259DF4 (--$ToIntT@D@String@Utils@Diagnostics@Microsoft@@SADV-$basic_string_view@_WU-$char_traits@_W@std@.c)
+ */
+
+__int64 __fastcall Microsoft::Diagnostics::FieldComparator::IntTCompareFields<char>(
+        __int128 *a1,
+        __int128 *a2,
+        __int64 a3,
+        __int64 a4,
+        __int128 *a5,
+        __int128 *a6,
+        __int64 a7,
+        __int64 a8)
+{
+  char v11; // r14
+  char v12; // si
+  int v13; // edi
+  __int128 v15; // [rsp+30h] [rbp-10h] BYREF
+  char v16; // [rsp+70h] [rbp+30h] BYREF
+
+  v15 = *a1;
+  v11 = Microsoft::Diagnostics::Utils::String::ToIntT<char>(&v15);
+  v16 = v11;
+  v15 = *a5;
+  v12 = Microsoft::Diagnostics::Utils::String::ToIntT<char>(&v15);
+  LOBYTE(a5) = v12;
+  v13 = 0;
+  if ( *((_QWORD *)a2 + 1) )
+  {
+    v15 = *a2;
+    v11 &= Microsoft::Diagnostics::Utils::String::ToIntT<char>(&v15);
+    v16 = v11;
+  }
+  if ( *((_QWORD *)a6 + 1) )
+  {
+    v15 = *a6;
+    v12 &= Microsoft::Diagnostics::Utils::String::ToIntT<char>(&v15);
+    LOBYTE(a5) = v12;
+  }
+  if ( (_BYTE)a3 )
+  {
+    Microsoft::Diagnostics::Utils::Math::PerformMathOpT<char>(&v16, a3, a4);
+    v11 = v16;
+  }
+  if ( (_BYTE)a7 )
+  {
+    Microsoft::Diagnostics::Utils::Math::PerformMathOpT<char>(&a5, a7, a8);
+    v12 = (char)a5;
+  }
+  if ( v11 > v12 )
+    return 1LL;
+  LOBYTE(v13) = v11 >= v12;
+  return (unsigned int)(v13 - 1);
+}

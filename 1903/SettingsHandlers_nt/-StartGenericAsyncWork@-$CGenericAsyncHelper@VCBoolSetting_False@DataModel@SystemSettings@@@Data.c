@@ -1,0 +1,92 @@
+/*
+ * XREFs of ?StartGenericAsyncWork@?$CGenericAsyncHelper@VCBoolSetting_False@DataModel@SystemSettings@@@DataModel@SystemSettings@@UEAAXPEAVCSettingBase@23@@Z @ 0x18011BA70
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z @ 0x18001D834 (--2@YAPEAX_KAEBUnothrow_t@std@@@Z.c)
+ *     _guard_dispatch_icall_nop @ 0x1800A0DF0 (_guard_dispatch_icall_nop.c)
+ *     ??4?$ComPtr@VCSettingBase@DataModel@SystemSettings@@@WRL@Microsoft@@QEAAAEAV012@PEAVCSettingBase@DataModel@SystemSettings@@@Z @ 0x1800AF0A8 (--4-$ComPtr@VCSettingBase@DataModel@SystemSettings@@@WRL@Microsoft@@QEAAAEAV012@PEAVCSettingBase.c)
+ *     ??_GASYNC_PARAMS@?$CGenericAsyncHelper@VCNetworkPropertyCollectionSetting@DataModel@SystemSettings@@@DataModel@SystemSettings@@QEAAPEAXI@Z @ 0x1800AF1CC (--_GASYNC_PARAMS@-$CGenericAsyncHelper@VCNetworkPropertyCollectionSetting@DataModel@SystemSettin.c)
+ *     ?Close@?$HandleT@UHANDLENullTraits@HandleTraits@Wrappers@WRL@Microsoft@@@Wrappers@WRL@Microsoft@@QEAAXXZ @ 0x1800AF5AC (-Close@-$HandleT@UHANDLENullTraits@HandleTraits@Wrappers@WRL@Microsoft@@@Wrappers@WRL@Microsoft@.c)
+ *     ?DoAsyncWorkInternal@?$CGenericAsyncHelper@VCBoolSetting_False@DataModel@SystemSettings@@@DataModel@SystemSettings@@AEAAXPEAVCSettingBase@23@@Z @ 0x18011A42C (-DoAsyncWorkInternal@-$CGenericAsyncHelper@VCBoolSetting_False@DataModel@SystemSettings@@@DataMo.c)
+ */
+
+void __fastcall SystemSettings::DataModel::CGenericAsyncHelper<SystemSettings::DataModel::CBoolSetting_False>::StartGenericAsyncWork(
+        volatile __int32 *a1,
+        __int64 a2)
+{
+  volatile __int32 **v4; // rax
+  volatile __int32 **v5; // rbx
+  __int64 v6; // rdx
+  volatile __int32 *v7; // rcx
+  void *v8; // rcx
+  HANDLE Thread; // r14
+  signed int LastError; // eax
+  bool v11; // sf
+
+  if ( !_InterlockedExchange(a1 + 52, 2) )
+  {
+    v4 = (volatile __int32 **)operator new(0x18uLL, (const struct std::nothrow_t *)&std::nothrow);
+    v5 = v4;
+    if ( v4 )
+    {
+      *v4 = 0LL;
+      v4[1] = 0LL;
+    }
+    else
+    {
+      v5 = 0LL;
+    }
+    if ( !v5 )
+      goto LABEL_20;
+    Microsoft::WRL::ComPtr<SystemSettings::DataModel::CSettingBase>::operator=((__int64 *)v5 + 1, a2);
+    v7 = *v5;
+    if ( *v5 != a1 )
+    {
+      if ( a1 )
+      {
+        (*(void (__fastcall **)(volatile __int32 *))(*(_QWORD *)a1 + 8LL))(a1);
+        v7 = *v5;
+      }
+      *v5 = a1;
+      if ( v7 )
+        (*(void (__fastcall **)(volatile __int32 *))(*(_QWORD *)v7 + 16LL))(v7);
+    }
+    v5[2] = 0LL;
+    v8 = (void *)*((_QWORD *)a1 + 28);
+    if ( v8 )
+    {
+      WaitForSingleObject(v8, 0xFFFFFFFF);
+      Microsoft::WRL::Wrappers::HandleT<Microsoft::WRL::Wrappers::HandleTraits::HANDLENullTraits>::Close((__int64)(a1 + 54));
+    }
+    LOBYTE(v6) = 1;
+    (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)a2 + 168LL))(a2, v6);
+    Thread = CreateThread(
+               0LL,
+               0LL,
+               SystemSettings::DataModel::CGenericAsyncHelper<SystemSettings::DataModel::CBoolSetting_False>::s_GenericAsyncThread,
+               v5,
+               0,
+               0LL);
+    if ( Thread != *((HANDLE *)a1 + 28) )
+    {
+      Microsoft::WRL::Wrappers::HandleT<Microsoft::WRL::Wrappers::HandleTraits::HANDLENullTraits>::Close((__int64)(a1 + 54));
+      *((_QWORD *)a1 + 28) = Thread;
+    }
+    if ( !*((_QWORD *)a1 + 28) )
+    {
+      LastError = GetLastError();
+      v11 = LastError < 0;
+      if ( LastError > 0 )
+        v11 = 1;
+      if ( v11 )
+      {
+        SystemSettings::DataModel::CGenericAsyncHelper<SystemSettings::DataModel::CNetworkPropertyCollectionSetting>::ASYNC_PARAMS::`scalar deleting destructor'((__int64 *)v5);
+LABEL_20:
+        SystemSettings::DataModel::CGenericAsyncHelper<SystemSettings::DataModel::CBoolSetting_False>::DoAsyncWorkInternal(
+          a1,
+          a2);
+      }
+    }
+  }
+}

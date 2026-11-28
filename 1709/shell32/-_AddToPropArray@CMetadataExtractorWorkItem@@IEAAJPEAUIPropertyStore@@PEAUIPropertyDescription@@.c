@@ -1,0 +1,90 @@
+/*
+ * XREFs of ?_AddToPropArray@CMetadataExtractorWorkItem@@IEAAJPEAUIPropertyStore@@PEAUIPropertyDescription@@PEAUIPropertyStoreCache@@PEAH@Z @ 0x18039635C
+ * Callers:
+ *     ?_AddTitleToPropArray@CMetadataExtractorWorkItem@@IEAAJPEAUIShellItem@@PEAUIPropertyStore@@PEAUIPropertyDescription@@@Z @ 0x18017EFFC (-_AddTitleToPropArray@CMetadataExtractorWorkItem@@IEAAJPEAUIShellItem@@PEAUIPropertyStore@@PEAUI.c)
+ *     ?_ExtractNullSelection@CMetadataExtractorWorkItem@@IEAAXK@Z @ 0x18018C280 (-_ExtractNullSelection@CMetadataExtractorWorkItem@@IEAAXK@Z.c)
+ *     ?_AddListToPropArray@CMetadataExtractorWorkItem@@IEAAXPEAUIPropertyStore@@PEAUIPropertyDescriptionList@@PEAUIPropertyStoreCache@@PEAH@Z @ 0x180395EBC (-_AddListToPropArray@CMetadataExtractorWorkItem@@IEAAXPEAUIPropertyStore@@PEAUIPropertyDescripti.c)
+ *     ?_ExtractSelection@CMetadataExtractorWorkItem@@IEAAXKPEAUIShellItemArray@@@Z @ 0x180396A04 (-_ExtractSelection@CMetadataExtractorWorkItem@@IEAAXKPEAUIShellItemArray@@@Z.c)
+ * Callees:
+ *     __security_check_cookie @ 0x180103AE0 (__security_check_cookie.c)
+ *     _guard_dispatch_icall_nop @ 0x180112960 (_guard_dispatch_icall_nop.c)
+ *     ?_AddKeyAndValueToPropArray@CMetadataExtractorWorkItem@@IEAAJAEBU_tagpropertykey@@AEBUtagPROPVARIANT@@W4PROPDESC_VIEW_FLAGS@@H@Z @ 0x180395E14 (-_AddKeyAndValueToPropArray@CMetadataExtractorWorkItem@@IEAAJAEBU_tagpropertykey@@AEBUtagPROPVAR.c)
+ *     ?_GetValue@CMetadataExtractorWorkItem@@IEAAJPEAUIPropertyStoreCache@@PEAUIPropertyStore@@U_tagpropertykey@@PEAUtagPROPVARIANT@@@Z @ 0x180397114 (-_GetValue@CMetadataExtractorWorkItem@@IEAAJPEAUIPropertyStoreCache@@PEAUIPropertyStore@@U_tagpr.c)
+ */
+
+__int64 __fastcall CMetadataExtractorWorkItem::_AddToPropArray(
+        CMetadataExtractorWorkItem *this,
+        struct IPropertyStore *a2,
+        struct IPropertyDescription *a3,
+        struct IPropertyStoreCache *a4,
+        int *a5)
+{
+  int Value; // ebx
+  CMetadataExtractorWorkItem *v10; // rcx
+  BOOL v11; // edi
+  struct _tagpropertykey v13; // [rsp+30h] [rbp-61h] BYREF
+  __int64 v14; // [rsp+50h] [rbp-41h] BYREF
+  LPVOID pv; // [rsp+58h] [rbp-39h] BYREF
+  int v16; // [rsp+60h] [rbp-31h] BYREF
+  enum PROPDESC_VIEW_FLAGS v17; // [rsp+64h] [rbp-2Dh] BYREF
+  PROPVARIANT pvar; // [rsp+68h] [rbp-29h] BYREF
+  struct _tagpropertykey v19; // [rsp+80h] [rbp-11h] BYREF
+
+  Value = ((__int64 (__fastcall *)(struct IPropertyDescription *, enum PROPDESC_VIEW_FLAGS *))a3->lpVtbl->GetViewFlags)(
+            a3,
+            &v17);
+  if ( Value >= 0 )
+  {
+    Value = ((__int64 (__fastcall *)(struct IPropertyDescription *, struct _tagpropertykey *))a3->lpVtbl->GetPropertyKey)(
+              a3,
+              &v19);
+    if ( Value >= 0 )
+    {
+      memset(&pvar, 0, sizeof(pvar));
+      v13 = v19;
+      Value = CMetadataExtractorWorkItem::_GetValue(v10, a4, a2, &v13, &pvar);
+      if ( Value >= 0 )
+      {
+        Value = ((__int64 (__fastcall *)(struct IPropertyDescription *, PROPVARIANT *, _QWORD, LPVOID *))a3->lpVtbl->FormatForDisplay)(
+                  a3,
+                  &pvar,
+                  0LL,
+                  &pv);
+        if ( Value >= 0 )
+        {
+          v11 = *((_DWORD *)this + 29) == 1;
+          if ( *((_DWORD *)this + 29) != 1 )
+          {
+            ((void (__fastcall *)(struct IPropertyDescription *, __int64, int *))a3->lpVtbl->GetTypeFlags)(
+              a3,
+              2LL,
+              &v16);
+            v11 = (v16 & 2) != 0;
+            if ( (v16 & 2) == 0
+              && ((__int64 (__fastcall *)(struct IPropertyStore *, GUID *, __int64 *))a2->lpVtbl->QueryInterface)(
+                   a2,
+                   &GUID_c8e2d566_186e_4d49_bf41_6909ead56acc,
+                   &v14) >= 0 )
+            {
+              v11 = (*(__int64 (__fastcall **)(__int64, struct _tagpropertykey *))(*(_QWORD *)v14 + 24LL))(v14, &v19) != 0;
+              (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 16LL))(v14);
+            }
+          }
+          if ( !*(_WORD *)pv && (v11 || (v17 & 0x20) != 0) )
+          {
+            Value = -2147024809;
+          }
+          else
+          {
+            Value = CMetadataExtractorWorkItem::_AddKeyAndValueToPropArray(this, &v19, &pvar, (unsigned int)v17, v11);
+            if ( a5 && !v11 )
+              *a5 = 1;
+          }
+          CoTaskMemFree(pv);
+        }
+        PropVariantClear(&pvar);
+      }
+    }
+  }
+  return (unsigned int)Value;
+}

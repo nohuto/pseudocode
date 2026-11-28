@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?IsVarTypeValid@@YAHG@Z @ 0x18029B2C0
+ * Callers:
+ *     ?SHGetPropertyStoreFromPropertyParsingName@@YAJPEBGAEBU_GUID@@PEAPEAX@Z @ 0x18029B904 (-SHGetPropertyStoreFromPropertyParsingName@@YAJPEBGAEBU_GUID@@PEAPEAX@Z.c)
+ * Callees:
+ *     ??ACRGTypeSizes@@QEAAGH@Z @ 0x1801A24F0 (--ACRGTypeSizes@@QEAAGH@Z.c)
+ */
+
+__int64 __fastcall IsVarTypeValid(__int64 a1)
+{
+  int v1; // r9d
+  __int16 v2; // r10
+  int v3; // ecx
+  bool v4; // dl
+  bool v5; // dl
+  bool v6; // dl
+
+  v2 = CRGTypeSizes::operator[](a1, a1 & 0xFFF);
+  v3 = 0;
+  if ( (v1 & 0xFFFFF000) != 0 )
+  {
+    if ( (v2 & 0x20) != 0
+      || (v1 & 0x8000u) != 0
+      || (v4 = (v1 & 0x1000) != 0, (v1 & 0x6000) != 0 && v4)
+      || (v2 & 0x1000) == 0 && v4
+      || (v5 = (v1 & 0x2000) != 0, (v1 & 0x5000) != 0 && v5)
+      || (v2 & 0x2000) == 0 && v5
+      || (v6 = (v1 & 0x4000) != 0, (v1 & 0x3000) != 0 && v6)
+      || (v2 & 0x4000) == 0 && v6 )
+    {
+LABEL_13:
+      v3 = 1;
+    }
+  }
+  else if ( (v2 & 0x20) != 0 || (v2 & 0x8000) == 0 )
+  {
+    goto LABEL_13;
+  }
+  return v3 ^ 1u;
+}

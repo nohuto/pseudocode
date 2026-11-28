@@ -1,0 +1,72 @@
+/*
+ * XREFs of ExpressRootPortInitWheaErrorPacket @ 0x1C001A86C
+ * Callers:
+ *     ExpressRootPortAerInterruptRoutine @ 0x1C001A454 (ExpressRootPortAerInterruptRoutine.c)
+ * Callees:
+ *     PciReadDeviceConfig @ 0x1C0003EB0 (PciReadDeviceConfig.c)
+ *     memset @ 0x1C000C7C0 (memset.c)
+ */
+
+__int64 __fastcall ExpressRootPortInitWheaErrorPacket(__int64 a1, GUID *a2, __int64 a3, int a4, __int64 a5, int a6)
+{
+  int v10; // eax
+  _DWORD *v11; // rax
+  int v12; // ecx
+  unsigned int v13; // r9d
+  __int64 result; // rax
+  unsigned __int16 v15; // [rsp+48h] [rbp+20h] BYREF
+
+  memset(a2, 0, 0x120uLL);
+  v10 = a6;
+  *(_DWORD *)&a2[1].Data2 = a4;
+  *(_DWORD *)a2[1].Data4 = v10;
+  *(_QWORD *)&a2[5].Data1 |= 0xDFuLL;
+  *(_DWORD *)&a2->Data2 = 3;
+  *(_DWORD *)a2[3].Data4 = 3;
+  *(_DWORD *)&a2[1].Data4[4] = 4;
+  a2->Data1 = 1095059543;
+  *(_DWORD *)a2->Data4 = 288;
+  a2[1].Data1 = 2;
+  a2[2] = PCIe_NOTIFY_TYPE_GUID;
+  a2[4].Data1 = 80;
+  *(_DWORD *)&a2[4].Data2 = 208;
+  *(_QWORD *)&a2[3].Data1 = a2 + 5;
+  *(_DWORD *)a2[5].Data4 = **(_DWORD **)(a1 + 136);
+  *(_DWORD *)&a2[5].Data4[4] = 257;
+  PciReadDeviceConfig(a1, &a6, 4u, 2u);
+  PciReadDeviceConfig(a1, &v15, 6u, 2u);
+  a2[6].Data1 = v15 | ((unsigned __int16)a6 << 16);
+  *(_WORD *)a2[6].Data4 = *(_WORD *)(a1 + 32);
+  *(_WORD *)&a2[6].Data4[2] = *(_WORD *)(a1 + 34);
+  HIBYTE(a2[7].Data1) = *(_BYTE *)(a1 + 24);
+  *(_DWORD *)&a2[6].Data4[4] = *(_DWORD *)&a2[6].Data4[4] & 0xFF000000 | *(unsigned __int8 *)(a1 + 39) | ((*(unsigned __int8 *)(a1 + 38) | (*(unsigned __int8 *)(a1 + 37) << 7)) << 8);
+  a2[6].Data4[7] = (*(_DWORD *)(a1 + 28) >> 5) & 7;
+  LOBYTE(a2[7].Data1) = *(_BYTE *)(a1 + 28) & 0x1F;
+  a2[7].Data1 = a2[7].Data1 & 0xFF0000FF | (*(unsigned __int16 *)(*(_QWORD *)(*(_QWORD *)(a1 + 72) + 8LL) + 8LL) << 8);
+  v11 = *(_DWORD **)(a1 + 144);
+  if ( v11 )
+    *(_DWORD *)&a2[7].Data2 ^= (*(_DWORD *)&a2[7].Data2 ^ (*v11 << 11)) & 0xFFF800;
+  if ( **(_DWORD **)(a1 + 136) == 4 )
+    LOBYTE(a2[7].Data2) = *(_BYTE *)(a1 + 24);
+  *(_QWORD *)a2[7].Data4 = *(_QWORD *)(*(_QWORD *)(a1 + 136) + 104LL);
+  v12 = **(_DWORD **)(a1 + 136);
+  if ( v12 )
+  {
+    v13 = 44;
+    if ( v12 != 4 )
+      v13 = 12;
+  }
+  else
+  {
+    v13 = 20;
+  }
+  PciReadDeviceConfig(a1, &a2[8].Data2, *(unsigned __int8 *)(a1 + 56), v13);
+  a2[12] = *(GUID *)a3;
+  a2[13] = *(GUID *)(a3 + 16);
+  a2[14] = *(GUID *)(a3 + 32);
+  a2[15] = *(GUID *)(a3 + 48);
+  *(_QWORD *)&a2[16].Data1 = *(_QWORD *)(a3 + 64);
+  result = *(unsigned int *)(a3 + 72);
+  *(_DWORD *)a2[16].Data4 = result;
+  return result;
+}

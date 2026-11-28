@@ -1,0 +1,15 @@
+/*
+ * XREFs of ?get_DesiredRemainingView@CLauncherOptions@@UEAAJPEAW4ViewSizePreference@ViewManagement@UI@Windows@@@Z @ 0x180044610
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CLauncherOptions::get_DesiredRemainingView(
+        CLauncherOptions *this,
+        enum Windows::UI::ViewManagement::ViewSizePreference *a2)
+{
+  *(_DWORD *)a2 = *((_DWORD *)this + 27);
+  return 0LL;
+}

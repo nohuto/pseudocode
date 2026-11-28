@@ -1,0 +1,163 @@
+/*
+ * XREFs of ?GetGameEntryAttribs@IsGameManager@@AEAAJPEAUIGameEntry@KnownGameList@@PEA_N11111PEAGPEAK@Z @ 0x180114E54
+ * Callers:
+ *     ?IsGameEnabled@IsGameManager@@AEAAJPEAUIGameEntry@KnownGameList@@PEA_N@Z @ 0x180115CE8 (-IsGameEnabled@IsGameManager@@AEAAJPEAUIGameEntry@KnownGameList@@PEA_N@Z.c)
+ *     ?UpdateGameConfigStoreFromKGL@IsGameManager@@AEAAJXZ @ 0x180118698 (-UpdateGameConfigStoreFromKGL@IsGameManager@@AEAAJXZ.c)
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x180020E44 (-Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?StringCchPrintfW@@YAJPEAG_KPEBGZZ @ 0x180021460 (-StringCchPrintfW@@YAJPEAG_KPEBGZZ.c)
+ *     _guard_dispatch_icall_nop @ 0x180065F90 (_guard_dispatch_icall_nop.c)
+ */
+
+__int64 __fastcall IsGameManager::GetGameEntryAttribs(
+        IsGameManager *this,
+        struct KnownGameList::IGameEntry *a2,
+        bool *a3,
+        bool *a4,
+        bool *a5,
+        bool *a6,
+        bool *a7,
+        bool *a8,
+        wchar_t *Buffer,
+        unsigned int *a10)
+{
+  bool *v10; // rax
+  unsigned int v11; // esi
+  unsigned int v15; // edi
+  int v16; // ebx
+  __int64 v17; // rdx
+  unsigned int *v19; // r14
+  bool v20; // zf
+  bool *v21; // rcx
+  int v22; // [rsp+30h] [rbp-20h] BYREF
+  __int64 v23; // [rsp+38h] [rbp-18h]
+  unsigned int v24; // [rsp+40h] [rbp-10h]
+  wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+38h]
+  IsGameManager *v26; // [rsp+90h] [rbp+40h] BYREF
+  __int16 v27; // [rsp+98h] [rbp+48h] BYREF
+
+  v26 = this;
+  v10 = a5;
+  v11 = 0;
+  *a3 = 0;
+  *a4 = 0;
+  *v10 = 0;
+  v15 = 0;
+  *a6 = 0;
+  *a7 = 0;
+  *a8 = 0;
+  *Buffer = 0;
+  v16 = (*(__int64 (__fastcall **)(struct KnownGameList::IGameEntry *, IsGameManager **))(*(_QWORD *)a2 + 48LL))(
+          a2,
+          &v26);
+  if ( v16 < 0 )
+  {
+    v17 = 2137LL;
+    goto LABEL_3;
+  }
+  v19 = a10;
+  if ( !(_WORD)v26 )
+  {
+LABEL_30:
+    *v19 = v15;
+    return 0LL;
+  }
+  while ( 1 )
+  {
+    v16 = (*(__int64 (__fastcall **)(struct KnownGameList::IGameEntry *, _QWORD, __int16 *, int *))(*(_QWORD *)a2 + 64LL))(
+            a2,
+            v11,
+            &v27,
+            &v22);
+    if ( v16 < 0 )
+      break;
+    switch ( v27 )
+    {
+      case 258:
+        if ( v22 )
+        {
+          v16 = -2147418113;
+          v17 = 2148LL;
+          goto LABEL_3;
+        }
+        *a3 = (_DWORD)v23 != 0;
+        break;
+      case 257:
+        if ( v22 )
+        {
+          v16 = -2147418113;
+          v17 = 2154LL;
+          goto LABEL_3;
+        }
+        *a4 = (_DWORD)v23 != 0;
+        break;
+      case 256:
+        if ( v22 )
+        {
+          v16 = -2147418113;
+          v17 = 2160LL;
+          goto LABEL_3;
+        }
+        v20 = (_DWORD)v23 == 0;
+        v21 = a5;
+LABEL_24:
+        *v21 = !v20;
+        break;
+      case 260:
+        if ( v22 )
+        {
+          v16 = -2147418113;
+          v17 = 2166LL;
+          goto LABEL_3;
+        }
+        v20 = (_DWORD)v23 == 0;
+        v21 = a6;
+        goto LABEL_24;
+      case 320:
+        if ( v22 )
+        {
+          v16 = -2147418113;
+          v17 = 2172LL;
+          goto LABEL_3;
+        }
+        v20 = (_DWORD)v23 == 0;
+        v21 = a7;
+        goto LABEL_24;
+      case 323:
+        if ( v22 )
+        {
+          v16 = -2147418113;
+          v17 = 2178LL;
+          goto LABEL_3;
+        }
+        v20 = (_DWORD)v23 == 0;
+        v21 = a8;
+        goto LABEL_24;
+      case 1:
+        if ( v22 != 1 )
+        {
+          v16 = -2147418113;
+          v17 = 2184LL;
+          goto LABEL_3;
+        }
+        v16 = StringCchPrintfW(Buffer, *v19, L"%*s", v24 >> 1, v23);
+        if ( v16 < 0 )
+        {
+          v17 = 2186LL;
+          goto LABEL_3;
+        }
+        v15 = v24 >> 1;
+        break;
+    }
+    if ( ++v11 >= (unsigned __int16)v26 )
+      goto LABEL_30;
+  }
+  v17 = 2144LL;
+LABEL_3:
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    v17,
+    (__int64)"shell\\twinui\\broadcastdvrcomponent\\lib\\isgamemanager.cpp",
+    (const char *)(unsigned int)v16);
+  return (unsigned int)v16;
+}

@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?GetSerialNumbers@EventMonitor@Diagnostics@Microsoft@@QEAAXAEAK0@Z @ 0x180218598
+ * Callers:
+ *     ?GetSerialNumbers@EventMonitorManager@Diagnostics@Microsoft@@QEAA_NV?$basic_string_view@_WU?$char_traits@_W@std@@@std@@AEAK1@Z @ 0x180211E10 (-GetSerialNumbers@EventMonitorManager@Diagnostics@Microsoft@@QEAA_NV-$basic_string_view@_WU-$cha.c)
+ * Callees:
+ *     ?SaveValue@EventMonitor@Diagnostics@Microsoft@@IEBAXV?$basic_string_view@_WU?$char_traits@_W@std@@@std@@K@Z @ 0x180218CB8 (-SaveValue@EventMonitor@Diagnostics@Microsoft@@IEBAXV-$basic_string_view@_WU-$char_traits@_W@std.c)
+ */
+
+void __fastcall Microsoft::Diagnostics::EventMonitor::GetSerialNumbers(
+        Microsoft::Diagnostics::EventMonitor *this,
+        unsigned int *a2,
+        unsigned int *a3)
+{
+  __int128 v3; // [rsp+20h] [rbp-18h] BYREF
+
+  *a2 = *((_DWORD *)this + 16);
+  *a3 = (*((_DWORD *)this + 17))++;
+  v3 = *(_OWORD *)&off_180271C80;
+  Microsoft::Diagnostics::EventMonitor::SaveValue(this, &v3);
+}

@@ -1,0 +1,14 @@
+/*
+ * XREFs of _std::_Tree_std::_Tmap_traits_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____unsigned___int64_std::less_void__std::allocator_std::pair_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____const__unsigned___int64____0___::_Emplace_std::basic_string_view_wchar_t_std::char_traits_wchar_t____&_unsigned___int64_&__::_1_::dtor$0 @ 0x180316C3F
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall std::_Tree_std::_Tmap_traits_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____unsigned___int64_std::less_void__std::allocator_std::pair_std::basic_string_wchar_t_std::char_traits_wchar_t__std::allocator_wchar_t____const__unsigned___int64____0___::_Emplace_std::basic_string_view_wchar_t_std::char_traits_wchar_t______unsigned___int64____::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2)
+{
+  return std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,unsigned long>,void *>>>::~_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<std::wstring const,unsigned long>,void *>>>(a2 + 32);
+}

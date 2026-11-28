@@ -1,0 +1,12 @@
+/*
+ * XREFs of __lambda_e3b1d3e52fdccdab71d4af0e5253ce5e_::operator()_::_1_::dtor$1 @ 0x1800ECC6B
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall _lambda_e3b1d3e52fdccdab71d4af0e5253ce5e_::operator()_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  Microsoft::Diagnostics::CWideStringStream::~CWideStringStream(a2 + 416);
+}

@@ -1,0 +1,55 @@
+/*
+ * XREFs of ?TestPrivilege@CUser@@QEAAHKH@Z @ 0x14008F0BC
+ * Callers:
+ *     ?HandlePowerRequestFromLogonUI@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@IW4LogonUIPowerButtonSource@@PEAH@Z @ 0x14004B094 (-HandlePowerRequestFromLogonUI@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@IW4LogonUIPowerButtonSource@@PEAH@Z.c)
+ * Callees:
+ *     WPP_SF_ @ 0x140043664 (WPP_SF_.c)
+ *     ?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_ShadowAdmin@@@details@wil@@QEAA_NXZ @ 0x140053034 (-__private_IsEnabled@-$FeatureImpl@U__WilFeatureTraits_Feature_ShadowAdmin@@@details@wil@@QEAA_N.c)
+ *     ?TestTokenPrivilege@@YAHPEAXK@Z @ 0x1400996B8 (-TestTokenPrivilege@@YAHPEAXK@Z.c)
+ *     ?AicGetElevatedToken@@YAJPEAXPEAPEAX@Z @ 0x1400A9ABC (-AicGetElevatedToken@@YAJPEAXPEAPEAX@Z.c)
+ */
+
+__int64 __fastcall CUser::TestPrivilege(CUser *this)
+{
+  HANDLE v1; // rbx
+  unsigned int v3; // edx
+  void *v4; // rcx
+  unsigned int v5; // edx
+  unsigned int v6; // ebx
+  HANDLE Handle; // [rsp+30h] [rbp+8h] BYREF
+
+  v1 = (HANDLE)*((_QWORD *)this + 17);
+  if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_ShadowAdmin>::__private_IsEnabled((__int64)&`wil::Feature<__WilFeatureTraits_Feature_ShadowAdmin>::GetImpl'::`2'::impl) )
+  {
+    v4 = (void *)*((_QWORD *)this + 17);
+    Handle = 0LL;
+    if ( !(unsigned int)AicGetElevatedToken(v4, &Handle) )
+    {
+      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
+        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
+        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+      {
+        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x48u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
+      }
+      v1 = Handle;
+    }
+    v6 = TestTokenPrivilege(v1, v5);
+    if ( Handle )
+      NtClose(Handle);
+    return v6;
+  }
+  else
+  {
+    if ( *((_QWORD *)this + 18) )
+    {
+      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
+        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
+        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+      {
+        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x49u, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
+      }
+      v1 = (HANDLE)*((_QWORD *)this + 18);
+    }
+    return TestTokenPrivilege(v1, v3);
+  }
+}

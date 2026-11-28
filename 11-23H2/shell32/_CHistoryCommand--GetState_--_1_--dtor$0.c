@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CHistoryCommand::GetState_::_1_::dtor$0 @ 0x18030BD42
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CHistoryCommand::GetState_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  return ATL::CComPtr<IShellItem>::~CComPtr<IShellItem>((__int64 *)(a2 + 40));
+}

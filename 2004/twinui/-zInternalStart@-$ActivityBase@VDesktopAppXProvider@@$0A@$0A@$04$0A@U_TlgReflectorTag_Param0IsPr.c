@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?zInternalStart@?$ActivityBase@VDesktopAppXProvider@@$0A@$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAAXXZ @ 0x18000FD78
+ * Callers:
+ *     ?StartActivity@CreateApplicationIdentityInfo@DesktopAppXProvider@@QEAAXXZ @ 0x18000F9DC (-StartActivity@CreateApplicationIdentityInfo@DesktopAppXProvider@@QEAAXXZ.c)
+ *     ?StartActivity@ActivationShellExec@DesktopAppXProvider@@QEAAXXZ @ 0x18000FC2C (-StartActivity@ActivationShellExec@DesktopAppXProvider@@QEAAXXZ.c)
+ *     ?StartActivity@GetManifestedExecutable@DesktopAppXProvider@@QEAAXXZ @ 0x18016F53C (-StartActivity@GetManifestedExecutable@DesktopAppXProvider@@QEAAXXZ.c)
+ * Callees:
+ *     ?get@?$static_lazy@VDesktopAppXProvider@@@details@wil@@QEAAPEAVDesktopAppXProvider@@P6AXXZ@Z @ 0x18000FDEC (-get@-$static_lazy@VDesktopAppXProvider@@@details@wil@@QEAAPEAVDesktopAppXProvider@@P6AXXZ@Z.c)
+ *     ?LockExclusive@?$ActivityBase@VSingleViewExperienceLogging@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@AEAA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@2@XZ @ 0x18000FF5C (-LockExclusive@-$ActivityBase@VSingleViewExperienceLogging@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflec.c)
+ */
+
+void __fastcall wil::ActivityBase<DesktopAppXProvider,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::zInternalStart(
+        __int64 a1)
+{
+  __int64 v2; // rbx
+  __int64 v3; // rcx
+  RTL_SRWLOCK *v4; // rcx
+  PSRWLOCK SRWLock; // [rsp+30h] [rbp+8h] BYREF
+
+  wil::ActivityBase<SingleViewExperienceLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::LockExclusive(
+    a1,
+    &SRWLock);
+  v2 = *(_QWORD *)(a1 + 48);
+  if ( **(_DWORD **)(wil::details::static_lazy<DesktopAppXProvider>::get(
+                       v3,
+                       _lambda_7d47696adb3c506dad77b6b0f3bb8e0c_::_lambda_invoker_cdecl_)
+                   + 8) <= 5u )
+    *(_OWORD *)(v2 + 8) = 0LL;
+  else
+    EventActivityIdControl(3u, (LPGUID)(v2 + 8));
+  v4 = SRWLock;
+  *(_DWORD *)v2 = 1;
+  if ( v4 )
+    ReleaseSRWLockExclusive(v4);
+}

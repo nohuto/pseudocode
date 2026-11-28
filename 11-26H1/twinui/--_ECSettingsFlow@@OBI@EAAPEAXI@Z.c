@@ -1,0 +1,12 @@
+/*
+ * XREFs of ??_ECSettingsFlow@@OBI@EAAPEAXI@Z @ 0x1802E2900
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+RTL_SRWLOCK *__fastcall CSettingsFlow::`vector deleting destructor'(__int64 a1, char a2)
+{
+  return CSettingsFlow::`scalar deleting destructor'((RTL_SRWLOCK *)(a1 - 24), a2);
+}

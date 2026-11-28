@@ -1,248 +1,272 @@
 /*
- * XREFs of PartitionIoctlDsm @ 0x1C001D0A8
+ * XREFs of PartitionIoctlDsm @ 0x1C001E498
  * Callers:
- *     ?PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C00027E0 (-PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
+ *     ?PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z @ 0x1C0002810 (-PartitionDeviceControl@@YAJPEAU_DEVICE_OBJECT@@PEAU_IRP@@@Z.c)
  * Callees:
- *     PartitionSendRequest @ 0x1C0002A90 (PartitionSendRequest.c)
- *     PartitionLength @ 0x1C0002B2C (PartitionLength.c)
- *     PmEnumerateOverlaps @ 0x1C0004060 (PmEnumerateOverlaps.c)
- *     QuadAlignOffset @ 0x1C000B434 (QuadAlignOffset.c)
- *     memmove @ 0x1C000B740 (memmove.c)
+ *     PartitionSendRequest @ 0x1C0002AC0 (PartitionSendRequest.c)
+ *     PartitionLength @ 0x1C0002B5C (PartitionLength.c)
+ *     PmEnumerateOverlaps @ 0x1C0004090 (PmEnumerateOverlaps.c)
+ *     RtlULongAdd @ 0x1C000417C (RtlULongAdd.c)
+ *     Feature_625365307__private_IsEnabledDeviceUsage @ 0x1C000B4F8 (Feature_625365307__private_IsEnabledDeviceUsage.c)
+ *     QuadAlignOffset @ 0x1C000B54C (QuadAlignOffset.c)
+ *     memmove @ 0x1C000C2C0 (memmove.c)
+ *     RtlULongMult @ 0x1C000F374 (RtlULongMult.c)
  */
 
-__int64 __fastcall PartitionIoctlDsm(__int64 a1, IRP *a2)
+__int64 __fastcall PartitionIoctlDsm(__int64 a1, __int64 a2)
 {
-  struct _IO_STACK_LOCATION *CurrentStackLocation; // rsi
-  unsigned int v3; // r9d
-  __int64 v4; // r13
-  unsigned int v5; // r12d
-  unsigned int Options; // r8d
+  __int64 v2; // rax
+  ULONG v3; // r10d
+  ULONG v4; // r15d
+  __int64 v6; // r12
+  ULONG v7; // esi
   int v8; // ebx
-  struct _IRP *MasterIrp; // rdi
-  ULONG Flags; // r10d
-  unsigned int *v11; // r14
-  LONG IrpCount; // edx
-  unsigned int v13; // ecx
-  unsigned int v14; // eax
-  unsigned __int64 v16; // rax
-  unsigned int v17; // r14d
-  unsigned __int64 *v18; // rsi
-  _QWORD **v19; // rax
-  unsigned int v20; // ecx
-  int v21; // r10d
-  ULONG v22; // ebx
-  unsigned int v23; // ecx
-  unsigned int Length; // eax
-  ULONG v25; // r12d
-  struct _IRP *Pool2; // rax
-  struct _IRP *v27; // rsi
-  ULONG v28; // ecx
-  unsigned int v29; // r8d
-  unsigned int v30; // eax
-  LONG v31; // eax
+  _DWORD *v9; // rdi
+  ULONG v10; // r14d
+  ULONG *v11; // r9
+  unsigned int v12; // ecx
+  ULONG v13; // r11d
+  unsigned int v14; // r9d
+  ULONG v15; // eax
+  unsigned __int64 v17; // rax
+  unsigned int v19; // r14d
+  unsigned __int64 *v20; // rsi
+  _QWORD **v21; // rax
+  ULONG v22; // ecx
+  ULONG v23; // edx
+  ULONG v24; // r14d
+  ULONG v25; // r15d
+  _DWORD *Pool2; // rax
+  _DWORD *v27; // rsi
+  ULONG *v28; // rbx
+  unsigned int v29; // eax
+  ULONG v30; // eax
+  unsigned int v31; // eax
   unsigned __int64 v32; // rax
   unsigned int v33; // eax
   unsigned __int64 *v34; // rbx
   unsigned __int64 v35; // rdi
-  struct _IO_STACK_LOCATION *v36; // rax
-  struct _IO_STACK_LOCATION *v37; // rax
-  struct _IRP *v38; // rcx
-  struct _IO_STACK_LOCATION *v39; // rax
-  __int128 v41; // [rsp+30h] [rbp-28h] BYREF
-  __int128 v42; // [rsp+40h] [rbp-18h]
-  unsigned int *v44; // [rsp+A8h] [rbp+50h] BYREF
-  char *v45; // [rsp+B0h] [rbp+58h] BYREF
-  struct _IO_STACK_LOCATION *v46; // [rsp+B8h] [rbp+60h]
+  __int64 v36; // rax
+  __int64 v37; // rax
+  __int64 v38; // rcx
+  __int64 v39; // rax
+  ULONG v40; // [rsp+30h] [rbp-48h] BYREF
+  ULONG *v41; // [rsp+38h] [rbp-40h]
+  char *v42; // [rsp+40h] [rbp-38h] BYREF
+  __int64 v43; // [rsp+48h] [rbp-30h]
+  __int128 v44; // [rsp+50h] [rbp-28h] BYREF
+  ULONG ulMultiplicand[6]; // [rsp+60h] [rbp-18h]
+  ULONG pulResult; // [rsp+C8h] [rbp+50h] BYREF
+  ULONG v48; // [rsp+D0h] [rbp+58h] BYREF
+  ULONG ulAddend; // [rsp+D8h] [rbp+60h] BYREF
 
-  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  v2 = *(_QWORD *)(a2 + 184);
   v3 = 0;
-  v45 = 0LL;
-  v4 = *(_QWORD *)(a1 + 64);
-  v5 = 0;
-  v41 = 0LL;
-  v46 = CurrentStackLocation;
   v42 = 0LL;
-  Options = CurrentStackLocation->Parameters.Create.Options;
-  if ( Options < 0x1C )
+  v48 = 0;
+  v4 = 0;
+  ulAddend = 0;
+  v6 = *(_QWORD *)(a1 + 64);
+  v44 = 0LL;
+  v40 = 0;
+  *(_OWORD *)ulMultiplicand = 0LL;
+  v7 = *(_DWORD *)(v2 + 16);
+  v43 = v2;
+  pulResult = 0;
+  if ( v7 < 0x1C )
     goto LABEL_2;
-  MasterIrp = a2->AssociatedIrp.MasterIrp;
-  Flags = MasterIrp->Flags;
-  v11 = (unsigned int *)&MasterIrp->MdlAddress + 1;
-  v44 = (unsigned int *)&MasterIrp->MdlAddress + 1;
-  if ( Flags )
+  v9 = *(_DWORD **)(a2 + 24);
+  v10 = v9[4];
+  v11 = v9 + 3;
+  v41 = v9 + 3;
+  if ( v10 )
   {
-    v5 = Flags + *v11;
-    if ( v5 < *v11 )
-      goto LABEL_25;
-    if ( *v11 < 0x1C || Options < v5 )
+    v8 = RtlULongAdd(*v11, v10, &pulResult);
+    if ( v8 < 0 )
+      goto LABEL_26;
+    if ( v12 < 0x1C )
+      goto LABEL_2;
+    v4 = pulResult;
+    if ( v7 < pulResult )
       goto LABEL_2;
   }
   else
   {
-    v44 = (unsigned int *)&MasterIrp->MdlAddress + 1;
+    v41 = v9 + 3;
   }
-  IrpCount = MasterIrp->AssociatedIrp.IrpCount;
-  if ( IrpCount )
+  v13 = v9[6];
+  if ( v13 )
   {
-    if ( ((__int64)MasterIrp->MdlAddress & 1) != 0 )
+    if ( (v9[2] & 1) != 0 )
       goto LABEL_2;
-    v13 = *(&MasterIrp->Flags + 1);
-    v3 = IrpCount + v13;
-    if ( IrpCount + v13 >= v13 )
+    v8 = RtlULongAdd(v9[5], v13, &v40);
+    if ( v8 < 0 )
+      goto LABEL_26;
+    if ( !v14 )
+      goto LABEL_2;
+    if ( (v13 & 0xF) != 0 )
+      goto LABEL_2;
+    if ( v14 < 0x1C )
+      goto LABEL_2;
+    v3 = v40;
+    if ( v7 < v40 || (((_BYTE)v9 + (_BYTE)v14) & 7) != 0 )
+      goto LABEL_2;
+    v11 = v41;
+  }
+  if ( v10 && v13 )
+  {
+    v15 = v9[5];
+    if ( !(*v11 >= v15 ? v3 <= *v11 : v4 <= v15) )
     {
-      if ( v13 && (IrpCount & 0xF) == 0 && v13 >= 0x1C && Options >= v3 && (((_BYTE)MasterIrp + (_BYTE)v13) & 7) == 0 )
-        goto LABEL_17;
 LABEL_2:
       v8 = -1073741811;
-LABEL_52:
-      a2->IoStatus.Status = v8;
-      IofCompleteRequest(a2, 0);
+LABEL_26:
+      *(_DWORD *)(a2 + 48) = v8;
+      IofCompleteRequest((PIRP)a2, 0);
       return (unsigned int)v8;
     }
-LABEL_25:
-    v8 = -1073741675;
-    goto LABEL_52;
   }
-LABEL_17:
-  if ( Flags && IrpCount )
+  KeWaitForSingleObject((PVOID)(*(_QWORD *)(v6 + 24) + 56LL), Executive, 0, 0, 0LL);
+  if ( (v9[2] & 1) != 0 )
   {
-    v14 = *(&MasterIrp->Flags + 1);
-    if ( !(*v11 >= v14 ? v3 <= *v11 : v5 <= v14) )
-      goto LABEL_2;
-  }
-  KeWaitForSingleObject((PVOID)(*(_QWORD *)(v4 + 24) + 56LL), Executive, 0, 0, 0LL);
-  if ( ((__int64)MasterIrp->MdlAddress & 1) != 0 )
-  {
-    v16 = PartitionLength(v4, 1);
+    v17 = PartitionLength(v6, 1);
     v8 = PmEnumerateOverlaps(
-           (_QWORD **)(v4 + 312),
+           (_QWORD **)(v6 + 312),
            0LL,
-           v16,
+           v17,
            (__int64 (__fastcall *)(__int64, _QWORD *, unsigned __int64, unsigned __int64, __int64))PartitionOverlapCount,
-           (__int64)&v41);
+           (__int64)&v44);
     if ( v8 < 0 )
     {
-LABEL_51:
-      KeReleaseMutex((PRKMUTEX)(*(_QWORD *)(v4 + 24) + 56LL), 0);
-      goto LABEL_52;
+LABEL_25:
+      KeReleaseMutex((PRKMUTEX)(*(_QWORD *)(v6 + 24) + 56LL), 0);
+      goto LABEL_26;
     }
   }
   else
   {
-    v17 = MasterIrp->AssociatedIrp.IrpCount;
-    v18 = (unsigned __int64 *)((char *)MasterIrp + *(&MasterIrp->Flags + 1));
-    if ( v17 >= 0x10 )
+    v19 = v9[6];
+    v20 = (unsigned __int64 *)((char *)v9 + (unsigned int)v9[5]);
+    if ( v19 >= 0x10 )
     {
-      v19 = (_QWORD **)(v4 + 312);
+      v21 = (_QWORD **)(v6 + 312);
       do
       {
         v8 = PmEnumerateOverlaps(
-               v19,
-               *v18,
-               v18[1],
+               v21,
+               *v20,
+               v20[1],
                (__int64 (__fastcall *)(__int64, _QWORD *, unsigned __int64, unsigned __int64, __int64))PartitionOverlapCount,
-               (__int64)&v41);
+               (__int64)&v44);
         if ( v8 < 0 )
-          goto LABEL_51;
-        v17 -= 16;
-        v19 = (_QWORD **)(v4 + 312);
-        v18 += 2;
+          goto LABEL_25;
+        v19 -= 16;
+        v21 = (_QWORD **)(v6 + 312);
+        v20 += 2;
       }
-      while ( v17 >= 0x10 );
+      while ( v19 >= 0x10 );
     }
-    CurrentStackLocation = v46;
-    v11 = v44;
   }
-  if ( !(_DWORD)v42 )
+  if ( !ulMultiplicand[0] )
   {
     v8 = -1073741811;
-    goto LABEL_51;
+    goto LABEL_25;
   }
-  v20 = 28;
-  if ( MasterIrp->Flags )
-    v20 = v5;
-  LODWORD(v44) = v20;
-  v8 = QuadAlignOffset(v20, &v44);
+  v22 = 28;
+  if ( v9[4] )
+    v22 = v4;
+  pulResult = v22;
+  v8 = QuadAlignOffset(v22, &pulResult);
   if ( v8 < 0 )
-    goto LABEL_51;
-  v22 = (unsigned int)v44;
-  v23 = (_DWORD)v44 + 16 * v21;
-  if ( v23 < (unsigned int)v44 )
+    goto LABEL_25;
+  if ( (unsigned int)Feature_625365307__private_IsEnabledDeviceUsage() )
   {
-    v8 = -1073741675;
-    goto LABEL_51;
+    v8 = RtlULongMult(ulMultiplicand[0], 0x10u, &ulAddend);
+    if ( v8 < 0 )
+      goto LABEL_25;
+    v23 = ulAddend;
   }
-  Length = CurrentStackLocation->Parameters.Read.Length;
-  if ( v23 >= Length )
-    Length = (_DWORD)v44 + 16 * v21;
-  v25 = Length;
-  Pool2 = (struct _IRP *)ExAllocatePool2(74LL, Length, 1112108368LL);
+  else
+  {
+    v23 = 16 * ulMultiplicand[0];
+  }
+  v24 = pulResult;
+  v8 = RtlULongAdd(pulResult, v23, &v48);
+  if ( v8 < 0 )
+    goto LABEL_25;
+  v25 = v48;
+  if ( v48 < *(_DWORD *)(v43 + 8) )
+    v25 = *(_DWORD *)(v43 + 8);
+  Pool2 = (_DWORD *)ExAllocatePool2(74LL, v25, 1112108368LL);
   v27 = Pool2;
   if ( !Pool2 )
   {
     v8 = -1073741670;
-    goto LABEL_51;
+    goto LABEL_25;
   }
-  v28 = MasterIrp->Flags;
-  v29 = *v11;
-  *(_DWORD *)&Pool2->Type = 28;
-  *(_DWORD *)(&Pool2->Size + 1) = *(_DWORD *)(&MasterIrp->Size + 1);
-  v30 = (__int64)MasterIrp->MdlAddress & 0xFFFFFFFE;
-  HIDWORD(v27->MdlAddress) = v29;
-  LODWORD(v27->MdlAddress) = v30;
-  v31 = 16 * v42;
-  v27->Flags = v28;
-  *(&v27->Flags + 1) = v22;
-  v27->AssociatedIrp.IrpCount = v31;
-  if ( v28 )
-    memmove((char *)v27 + v29, (char *)MasterIrp + v29, v28);
-  v45 = (char *)v27 + *(&v27->Flags + 1);
-  if ( ((__int64)MasterIrp->MdlAddress & 1) != 0 )
+  v28 = v41;
+  *Pool2 = 28;
+  Pool2[1] = v9[1];
+  v29 = v9[2] & 0xFFFFFFFE;
+  v27[5] = v24;
+  v27[2] = v29;
+  v27[3] = *v28;
+  v27[4] = v9[4];
+  if ( (unsigned int)Feature_625365307__private_IsEnabledDeviceUsage() )
+    v30 = ulAddend;
+  else
+    v30 = 16 * ulMultiplicand[0];
+  v27[6] = v30;
+  v31 = v9[4];
+  if ( v31 )
+    memmove((char *)v27 + (unsigned int)v27[3], (char *)v9 + *v28, v31);
+  v42 = (char *)v27 + (unsigned int)v27[5];
+  if ( (v9[2] & 1) != 0 )
   {
-    v32 = PartitionLength(v4, 1);
+    v32 = PartitionLength(v6, 1);
     PmEnumerateOverlaps(
-      (_QWORD **)(v4 + 312),
+      (_QWORD **)(v6 + 312),
       0LL,
       v32,
       (__int64 (__fastcall *)(__int64, _QWORD *, unsigned __int64, unsigned __int64, __int64))PartitionOverlapDsm,
-      (__int64)&v45);
+      (__int64)&v42);
   }
   else
   {
-    v33 = MasterIrp->AssociatedIrp.IrpCount;
-    v34 = (unsigned __int64 *)((char *)MasterIrp + *(&MasterIrp->Flags + 1));
+    v33 = v9[6];
+    v34 = (unsigned __int64 *)((char *)v9 + (unsigned int)v9[5]);
     if ( v33 >= 0x10 )
     {
       v35 = (unsigned __int64)v33 >> 4;
       do
       {
         PmEnumerateOverlaps(
-          (_QWORD **)(v4 + 312),
+          (_QWORD **)(v6 + 312),
           *v34,
           v34[1],
           (__int64 (__fastcall *)(__int64, _QWORD *, unsigned __int64, unsigned __int64, __int64))PartitionOverlapDsm,
-          (__int64)&v45);
+          (__int64)&v42);
         v34 += 2;
         --v35;
       }
       while ( v35 );
     }
   }
-  KeReleaseMutex((PRKMUTEX)(*(_QWORD *)(v4 + 24) + 56LL), 0);
-  v36 = a2->Tail.Overlay.CurrentStackLocation;
-  *(_OWORD *)&v36[-1].MajorFunction = *(_OWORD *)&v36->MajorFunction;
-  *(_OWORD *)&v36[-1].Parameters.NotifyDirectoryEx.CompletionFilter = *(_OWORD *)&v36->Parameters.NotifyDirectoryEx.CompletionFilter;
-  *(_OWORD *)(&v36[-1].Parameters.SetQuota + 6) = *(_OWORD *)(&v36->Parameters.SetQuota + 6);
-  v36[-1].FileObject = v36->FileObject;
-  v36[-1].Control = 0;
-  v37 = a2->Tail.Overlay.CurrentStackLocation;
-  v37[-1].Flags |= 0x12u;
-  v37[-1].Parameters.Create.Options = v25;
-  v38 = a2->AssociatedIrp.MasterIrp;
-  v39 = a2->Tail.Overlay.CurrentStackLocation;
-  a2->AssociatedIrp.MasterIrp = v27;
-  v39[-1].CompletionRoutine = (PIO_COMPLETION_ROUTINE)PartitionIoctlDsmCompletion;
-  v39[-1].Context = v38;
-  v39[-1].Control = -32;
-  return (unsigned int)PartitionSendRequest(a1, a2);
+  KeReleaseMutex((PRKMUTEX)(*(_QWORD *)(v6 + 24) + 56LL), 0);
+  v36 = *(_QWORD *)(a2 + 184);
+  *(_OWORD *)(v36 - 72) = *(_OWORD *)v36;
+  *(_OWORD *)(v36 - 56) = *(_OWORD *)(v36 + 16);
+  *(_OWORD *)(v36 - 40) = *(_OWORD *)(v36 + 32);
+  *(_QWORD *)(v36 - 24) = *(_QWORD *)(v36 + 48);
+  *(_BYTE *)(v36 - 69) = 0;
+  v37 = *(_QWORD *)(a2 + 184);
+  *(_BYTE *)(v37 - 70) |= 0x12u;
+  *(_DWORD *)(v37 - 56) = v25;
+  v38 = *(_QWORD *)(a2 + 24);
+  v39 = *(_QWORD *)(a2 + 184);
+  *(_QWORD *)(a2 + 24) = v27;
+  *(_QWORD *)(v39 - 16) = PartitionIoctlDsmCompletion;
+  *(_QWORD *)(v39 - 8) = v38;
+  *(_BYTE *)(v39 - 69) = -32;
+  return (unsigned int)PartitionSendRequest(a1, (_IRP *)a2);
 }

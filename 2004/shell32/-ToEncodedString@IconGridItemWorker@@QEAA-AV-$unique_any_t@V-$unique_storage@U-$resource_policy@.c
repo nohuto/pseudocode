@@ -1,0 +1,74 @@
+/*
+ * XREFs of ?ToEncodedString@IconGridItemWorker@@QEAA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@wil@@_K@Z @ 0x18004A44C
+ * Callers:
+ *     ?Serialize@IconGridItemWorker@@UEAAJPEAUIStream@@PEAG@Z @ 0x180049AB0 (-Serialize@IconGridItemWorker@@UEAAJPEAUIStream@@PEAG@Z.c)
+ * Callees:
+ *     ?HashParsingName@DesktopIconLayoutTelemetry@@SAJ_KPEBGW4IconItemFlags@@PEAPEAG@Z @ 0x18004A580 (-HashParsingName@DesktopIconLayoutTelemetry@@SAJ_KPEBGW4IconItemFlags@@PEAPEAG@Z.c)
+ *     ??$make_unique_string_nothrow@V?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@wil@@@wil@@YA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@0@PEBG_K@Z @ 0x180064BB0 (--$make_unique_string_nothrow@V-$unique_any_t@V-$unique_storage@U-$resource_policy@PEAGP6AXPEAX@.c)
+ *     ?StringCchPrintfW@@YAJPEAG_KPEBGZZ @ 0x18006E7A0 (-StringCchPrintfW@@YAJPEAG_KPEBGZZ.c)
+ *     __security_check_cookie @ 0x1801117C0 (__security_check_cookie.c)
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z @ 0x1801E04B8 (-_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z.c)
+ *     ?_Log_NullAlloc@in1diag3@details@wil@@YAXPEAXIPEBD@Z @ 0x1803EDC88 (-_Log_NullAlloc@in1diag3@details@wil@@YAXPEAXIPEBD@Z.c)
+ */
+
+// Hidden C++ exception states: #wind=3
+unsigned __int16 **__fastcall IconGridItemWorker::ToEncodedString(__int64 a1, unsigned __int16 **a2, __int64 a3)
+{
+  void *v5; // r14
+  __int64 v6; // rbx
+  const char *v7; // r9
+  int v8; // eax
+  DWORD LastError; // ebx
+  double v11; // [rsp+20h] [rbp-50h]
+  void *v12; // [rsp+40h] [rbp-30h] BYREF
+  char v13; // [rsp+48h] [rbp-28h]
+  unsigned __int16 **v14; // [rsp+50h] [rbp-20h]
+  LPVOID pv; // [rsp+58h] [rbp-18h]
+  wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+38h]
+
+  v14 = a2;
+  pv = 0LL;
+  v12 = 0LL;
+  v13 = 1;
+  DesktopIconLayoutTelemetry::HashParsingName(a3, *(_QWORD *)(a1 + 32), *(unsigned int *)(a1 + 40), &v12);
+  if ( v13 )
+  {
+    v5 = pv;
+    if ( pv )
+    {
+      LastError = GetLastError();
+      CoTaskMemFree(v5);
+      SetLastError(LastError);
+    }
+    pv = v12;
+  }
+  v6 = -1LL;
+  do
+    ++v6;
+  while ( *((_WORD *)pv + v6) );
+  wil::make_unique_string_nothrow<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
+    a2,
+    0LL,
+    v6 + 32);
+  if ( !*a2 )
+    wil::details::in1diag3::_Log_NullAlloc(
+      retaddr,
+      (void *)0x60,
+      (unsigned int)"shell\\shell32\\iconlayoutengine\\datamodel\\icongriddataworker.cpp",
+      v7);
+  if ( *a2 )
+  {
+    v11 = *(float *)(a1 + 20);
+    v8 = StringCchPrintfW(*a2, v6 + 32, L"(%3.3f,%3.3f) parsingName: %s", *(float *)(a1 + 16));
+    if ( v8 < 0 )
+      wil::details::in1diag3::_Log_Hr(
+        retaddr,
+        (void *)0x65,
+        (unsigned int)"shell\\shell32\\iconlayoutengine\\datamodel\\icongriddataworker.cpp",
+        (const char *)(unsigned int)v8,
+        SLODWORD(v11));
+  }
+  if ( pv )
+    CoTaskMemFree(pv);
+  return a2;
+}

@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??_G?$RuntimeClass@U?$RuntimeClassFlags@$01@WRL@Microsoft@@UIContextMenu@@UIContextMenu2@@UIContextMenu3@@UIShellExtInit@@@WRL@Microsoft@@UEAAPEAXI@Z @ 0x18026A7A0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z @ 0x180236768 (--3@YAXPEAXAEBUnothrow_t@std@@@Z.c)
+ */
+
+_DWORD *__fastcall Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IContextMenu,IContextMenu2,IContextMenu3,IShellExtInit>::`scalar deleting destructor'(
+        _DWORD *a1,
+        char a2)
+{
+  a1[9] = -1073741823;
+  if ( (a2 & 1) != 0 )
+    operator delete(a1, (const struct std::nothrow_t *)0x28);
+  return a1;
+}

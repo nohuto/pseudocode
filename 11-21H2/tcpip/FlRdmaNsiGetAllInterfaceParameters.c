@@ -1,0 +1,44 @@
+/*
+ * XREFs of FlRdmaNsiGetAllInterfaceParameters @ 0x1C01B92B0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     RtlAcquireReadLock @ 0x1C006F6A8 (RtlAcquireReadLock.c)
+ *     FlpDestroyInterface @ 0x1C01B0FF0 (FlpDestroyInterface.c)
+ *     FlRdmapFindInterfaceByIfIndex @ 0x1C01B96DC (FlRdmapFindInterfaceByIfIndex.c)
+ */
+
+__int64 __fastcall FlRdmaNsiGetAllInterfaceParameters(__int64 a1)
+{
+  bool v1; // zf
+  unsigned int *v3; // rdx
+  __int64 InterfaceByIfIndex; // rax
+  __int64 v6; // rbx
+  _QWORD *v7; // rcx
+  bool *v8; // rdi
+  KIRQL NewIrql; // [rsp+30h] [rbp+8h] BYREF
+
+  v1 = *(_DWORD *)(a1 + 32) == 0;
+  v3 = *(unsigned int **)(a1 + 16);
+  NewIrql = 0;
+  if ( !v1 )
+    return 3221225485LL;
+  InterfaceByIfIndex = FlRdmapFindInterfaceByIfIndex(*(_QWORD *)(*(_QWORD *)a1 + 40LL) + 440LL, *v3);
+  v6 = InterfaceByIfIndex;
+  if ( !InterfaceByIfIndex )
+    return 3221226021LL;
+  v7 = *(_QWORD **)(a1 + 72);
+  if ( v7 )
+    *v7 = *(_QWORD *)(InterfaceByIfIndex + 936);
+  v8 = *(bool **)(a1 + 56);
+  if ( v8 )
+  {
+    RtlAcquireReadLock((volatile signed __int32 *)(InterfaceByIfIndex + 40), &NewIrql);
+    *v8 = (*(_DWORD *)(v6 + 156) & 0x46) == 64;
+    _InterlockedDecrement((volatile signed __int32 *)(v6 + 48));
+    KeLowerIrql(NewIrql);
+  }
+  if ( _InterlockedExchangeAdd((volatile signed __int32 *)(v6 + 56), 0xFFFFFFFF) == 1 )
+    FlpDestroyInterface((PVOID)v6);
+  return 0LL;
+}

@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?_DrawDescriptionLineComp@CDragDropHelper@@AEAAXHPEBG00PEAUtagRECT@@11@Z @ 0x1801A7C3A
+ * Callers:
+ *     ?_DrawCustomImageAndDescription@CDragDropHelper@@AEAAXXZ @ 0x1802ED970 (-_DrawCustomImageAndDescription@CDragDropHelper@@AEAAXXZ.c)
+ * Callees:
+ *     ?_DrawDescriptionLine@CDragDropHelper@@AEAAXHHPEBGPEBUtagRECT@@@Z @ 0x1801A7B5E (-_DrawDescriptionLine@CDragDropHelper@@AEAAXHHPEBGPEBUtagRECT@@@Z.c)
+ */
+
+void __fastcall CDragDropHelper::_DrawDescriptionLineComp(
+        HTHEME *this,
+        int iPartId,
+        LPCWSTR pszText,
+        LPCWSTR a4,
+        LPCWSTR pszTexta,
+        struct tagRECT *a6,
+        struct tagRECT *a7,
+        struct tagRECT *a8)
+{
+  CDragDropHelper::_DrawDescriptionLine(this, iPartId, 1, pszText, a6);
+  CDragDropHelper::_DrawDescriptionLine(this, iPartId, 2, a4, a7);
+  CDragDropHelper::_DrawDescriptionLine(this, iPartId, 1, pszTexta, a8);
+}

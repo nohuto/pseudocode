@@ -1,0 +1,30 @@
+/*
+ * XREFs of IPSecInitializeSequenceNumberUsage @ 0x1C021BC20
+ * Callers:
+ *     IPSecUpdateLarvalInboundSa @ 0x1C017E80C (IPSecUpdateLarvalInboundSa.c)
+ *     IPSecAddOutboundSa @ 0x1C021A6B4 (IPSecAddOutboundSa.c)
+ * Callees:
+ *     WfpPoolAllocNonPaged @ 0x1C00590B4 (WfpPoolAllocNonPaged.c)
+ *     WfpReportErrorIPSec @ 0x1C015A820 (WfpReportErrorIPSec.c)
+ *     IPsecInsertNewSeqRange @ 0x1C021D38C (IPsecInsertNewSeqRange.c)
+ */
+
+__int64 __fastcall IPSecInitializeSequenceNumberUsage(__int64 a1)
+{
+  __int64 inserted; // rbx
+  _QWORD *v2; // rdi
+  _QWORD *v3; // rax
+
+  inserted = 0LL;
+  if ( (*(_DWORD *)(a1 + 464) & 2) != 0 )
+  {
+    v2 = (_QWORD *)(a1 + 472);
+    inserted = WfpPoolAllocNonPaged(0x10uLL, 0x73697049u, (_QWORD *)(a1 + 472));
+    if ( inserted
+      || (v3 = (_QWORD *)*v2, *v3 = 0LL, v3[1] = 0LL, (inserted = IPsecInsertNewSeqRange(*v2, *v2, 0LL)) != 0) )
+    {
+      WfpReportErrorIPSec(inserted, "IPSecInitializeSequenceNumberUsage");
+    }
+  }
+  return inserted;
+}

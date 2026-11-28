@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?UpdateAnimationFrame@COperationStatusTile@@UEAAJ_K@Z @ 0x1803FC260
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Release@COperationStatusTile@@UEAAKXZ @ 0x1801B89F0 (-Release@COperationStatusTile@@UEAAKXZ.c)
+ *     ?UpdateAnimationFrame@CTileAnimationManager@CopyTileAnimationUtils@@QEAAJ_K@Z @ 0x1801D3FE2 (-UpdateAnimationFrame@CTileAnimationManager@CopyTileAnimationUtils@@QEAAJ_K@Z.c)
+ */
+
+__int64 __fastcall COperationStatusTile::UpdateAnimationFrame(COperationStatusTile *this, unsigned __int64 a2)
+{
+  CopyTileAnimationUtils::CTileAnimator **v3; // rcx
+  unsigned int updated; // edi
+
+  _InterlockedIncrement((volatile signed __int32 *)this + 10);
+  v3 = (CopyTileAnimationUtils::CTileAnimator **)*((_QWORD *)this + 63);
+  updated = -2147467259;
+  if ( *v3 )
+    updated = CopyTileAnimationUtils::CTileAnimationManager::UpdateAnimationFrame(v3, a2);
+  COperationStatusTile::Release((COperationStatusTile *)((char *)this - 24));
+  return updated;
+}

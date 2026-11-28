@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?Initialize@CElsServiceInstance@@IEAAJU_GUID@@@Z @ 0x180308D94
+ * Callers:
+ *     ?DecomposeKoreanForPrefixMatch@CKoreanDecomposition@@QEAAJPEBGPEAPEAG@Z @ 0x180304798 (-DecomposeKoreanForPrefixMatch@CKoreanDecomposition@@QEAAJPEBGPEAPEAG@Z.c)
+ *     ?HasScript@CScriptAutoDetection@@QEAAJPEBG0@Z @ 0x1803086A8 (-HasScript@CScriptAutoDetection@@QEAAJPEBG0@Z.c)
+ * Callees:
+ *     __security_check_cookie @ 0x1800A8B90 (__security_check_cookie.c)
+ *     memset_0 @ 0x1800AAE69 (memset_0.c)
+ */
+
+__int64 __fastcall CElsServiceInstance::Initialize(PMAPPING_SERVICE_INFO *prgServices, struct _GUID *a2)
+{
+  HRESULT Services; // edi
+  _MAPPING_ENUM_OPTIONS pOptions; // [rsp+20h] [rbp-78h] BYREF
+  __int128 v6; // [rsp+70h] [rbp-28h] BYREF
+
+  Services = 0;
+  v6 = (__int128)*a2;
+  if ( !*((_BYTE *)prgServices + 12) )
+  {
+    AcquireSRWLockExclusive(&s_srwElsServiceLock);
+    if ( !*((_BYTE *)prgServices + 12) )
+    {
+      memset_0(&pOptions, 0, sizeof(pOptions));
+      pOptions.Size = 80LL;
+      pOptions.pGuid = (GUID *)&v6;
+      Services = MappingGetServices(&pOptions, prgServices, (DWORD *)prgServices + 2);
+      if ( Services >= 0 )
+      {
+        if ( *((_DWORD *)prgServices + 2) )
+          *((_BYTE *)prgServices + 12) = 1;
+        else
+          Services = -2147467259;
+      }
+    }
+    ReleaseSRWLockExclusive(&s_srwElsServiceLock);
+  }
+  return (unsigned int)Services;
+}

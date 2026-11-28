@@ -1,0 +1,95 @@
+/*
+ * XREFs of NtfsSendSdsCompactionEvent @ 0x1C023F8F4
+ * Callers:
+ *     NtfsSdsCompactionWorker @ 0x1C023F840 (NtfsSdsCompactionWorker.c)
+ * Callees:
+ *     NtfsReleaseVcb @ 0x1C000BAE0 (NtfsReleaseVcb.c)
+ *     __security_check_cookie @ 0x1C0032E20 (__security_check_cookie.c)
+ *     NtfsAcquireSharedVcb @ 0x1C0112440 (NtfsAcquireSharedVcb.c)
+ *     NtfsRepairGetVolumeId @ 0x1C015ACA0 (NtfsRepairGetVolumeId.c)
+ */
+
+__int64 __fastcall NtfsSendSdsCompactionEvent(__int64 a1, __int64 a2)
+{
+  unsigned __int32 v4; // r15d
+  char v5; // si
+  char v6; // bl
+  USHORT Length; // ax
+  int v9; // ecx
+  char v10; // [rsp+31h] [rbp-B7h] BYREF
+  char v11; // [rsp+32h] [rbp-B6h]
+  _WORD v12[2]; // [rsp+34h] [rbp-B4h] BYREF
+  __int16 v13; // [rsp+38h] [rbp-B0h] BYREF
+  _UNICODE_STRING DestinationString; // [rsp+40h] [rbp-A8h] BYREF
+  __int64 v15; // [rsp+50h] [rbp-98h]
+  __int64 v16; // [rsp+58h] [rbp-90h]
+  PWCH UserData; // [rsp+60h] [rbp-88h] BYREF
+  int v18; // [rsp+68h] [rbp-80h]
+  int v19; // [rsp+6Ch] [rbp-7Ch]
+  _WORD *v20; // [rsp+70h] [rbp-78h]
+  __int64 v21; // [rsp+78h] [rbp-70h]
+  __int64 v22; // [rsp+80h] [rbp-68h]
+  int v23; // [rsp+88h] [rbp-60h]
+  int v24; // [rsp+8Ch] [rbp-5Ch]
+  _WORD *v25; // [rsp+90h] [rbp-58h]
+  __int64 v26; // [rsp+98h] [rbp-50h]
+  __int16 *v27; // [rsp+A0h] [rbp-48h]
+  __int64 v28; // [rsp+A8h] [rbp-40h]
+
+  v16 = a1;
+  v15 = a2;
+  v4 = 0;
+  DestinationString = 0LL;
+  v12[0] = 0;
+  v13 = 0;
+  v5 = 0;
+  v11 = 0;
+  v6 = 0;
+  v10 = 0;
+  if ( (Microsoft_Windows_NtfsEnableBits & 4) == 0 )
+    return 3221225480LL;
+  if ( !ExIsResourceAcquiredSharedLite((PERESOURCE)(a2 + 2168)) )
+  {
+    NtfsAcquireSharedVcb(a1, a2, 1);
+    v5 = 1;
+    v11 = 1;
+  }
+  if ( (*(_DWORD *)(a2 + 4) & 0x8000823) == 1 && (*(_DWORD *)(a2 + 4) & 0x2000000) == 0 && *(_QWORD *)(a2 + 104) )
+  {
+    NtfsRepairGetVolumeId(a1, a2, 0, (__int64)&DestinationString, &v10);
+    Length = DestinationString.Length;
+    if ( !DestinationString.Length )
+    {
+      RtlInitUnicodeString(&DestinationString, L"??");
+      Length = DestinationString.Length;
+    }
+    UserData = DestinationString.Buffer;
+    v18 = Length;
+    v19 = 0;
+    v20 = v12;
+    v21 = 2LL;
+    v9 = *(unsigned __int16 *)(a2 + 7896);
+    v22 = *(_QWORD *)(a2 + 7904);
+    v23 = v9;
+    v24 = 0;
+    v25 = v12;
+    v26 = 2LL;
+    ExAcquireFastMutex((PFAST_MUTEX)(a2 + 7376));
+    v13 = *(_WORD *)(a2 + 7432);
+    ExReleaseFastMutex((PFAST_MUTEX)(a2 + 7376));
+    v27 = &v13;
+    v28 = 2LL;
+    v4 = EtwWrite(
+           NtfsGeneralEventProvider_Context,
+           &NTFS_SDS_COMPACTION_REQUIRED,
+           0LL,
+           5u,
+           (PEVENT_DATA_DESCRIPTOR)&UserData);
+    v6 = v10;
+  }
+  if ( v5 )
+    NtfsReleaseVcb(a1, a2);
+  if ( v6 )
+    RtlFreeUnicodeString(&DestinationString);
+  return v4;
+}
