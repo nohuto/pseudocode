@@ -1,0 +1,217 @@
+/*
+ * XREFs of RtlQueryImageFileKeyOption
+ * Callers:
+ *     LdrpInitializeExecutionOptions
+ *     LdrpMinimalMapModule
+ *     LdrpQueryAndUpdateVerifierLaunchCounter
+ *     RtlQueryApplicationKeyOption
+ *     RtlQueryImageFileExecutionOptions
+ * Callees:
+ *     __security_check_cookie
+ *     memmove
+ *     NtQueryValueKey
+ *     RtlAllocateHeap
+ *     RtlFreeHeap
+ *     RtlInitUnicodeStringEx
+ *     RtlUnicodeStringToInteger
+ */
+
+NTSTATUS __fastcall RtlQueryImageFileKeyOption(
+        HANDLE KeyHandle,
+        const WCHAR *a2,
+        int a3,
+        _DWORD *a4,
+        unsigned int a5,
+        ULONG *a6)
+{
+  NTSTATUS result; // eax
+  unsigned int v10; // esi
+  unsigned __int16 *v11; // rdi
+  NTSTATUS v12; // ebx
+  void *v13; // r12
+  ULONG Length; // ebx
+  void *ProcessHeap; // rcx
+  PVOID Heap; // rax
+  NTSTATUS v17; // eax
+  int v18; // ecx
+  ULONG v19; // eax
+  size_t v20; // r8
+  ULONG ResultLength; // [rsp+30h] [rbp-D0h] BYREF
+  _UNICODE_STRING DestinationString; // [rsp+38h] [rbp-C8h] BYREF
+  ULONG *v23; // [rsp+48h] [rbp-B8h]
+  _BYTE KeyValueInformation[1024]; // [rsp+50h] [rbp-B0h] BYREF
+
+  v23 = a6;
+  result = RtlInitUnicodeStringEx(&DestinationString, a2);
+  if ( result < 0 )
+  {
+    return result;
+  }
+  v10 = a5;
+  if ( a5 >= 0x3F4 )
+  {
+    Length = a5 + 12;
+    goto LABEL_9;
+  }
+  v11 = (unsigned __int16 *)KeyValueInformation;
+  result = NtQueryValueKey(
+             KeyHandle,
+             &DestinationString,
+             KeyValuePartialInformation,
+             KeyValueInformation,
+             0x400u,
+             &ResultLength);
+  v12 = result;
+  if ( result < 0 )
+  {
+    if ( result == STATUS_BUFFER_OVERFLOW )
+    {
+      while ( 1 )
+      {
+        Length = ResultLength;
+LABEL_9:
+        ProcessHeap = NtCurrentPeb()->ProcessHeap;
+        if ( !ProcessHeap )
+        {
+          return STATUS_NO_MEMORY;
+        }
+        Heap = RtlAllocateHeap(ProcessHeap, NtdllBaseTag + 1572864, Length);
+        v13 = Heap;
+        if ( !Heap )
+        {
+          return STATUS_NO_MEMORY;
+        }
+        v11 = (unsigned __int16 *)Heap;
+        v17 = NtQueryValueKey(KeyHandle, &DestinationString, KeyValuePartialInformation, Heap, Length, &ResultLength);
+        v12 = v17;
+        if ( v17 >= 0 )
+        {
+          goto LABEL_14;
+        }
+        if ( v17 != STATUS_BUFFER_OVERFLOW )
+        {
+          goto LABEL_23;
+        }
+        RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, v11);
+      }
+    }
+    return result;
+  }
+  v13 = 0LL;
+LABEL_14:
+  if ( !a3 )
+  {
+    if ( *((_DWORD *)v11 + 2) > a5 )
+    {
+      ResultLength = *((_DWORD *)v11 + 2);
+      goto LABEL_17;
+    }
+    a3 = *((_DWORD *)v11 + 1);
+    v10 = *((_DWORD *)v11 + 2);
+  }
+  v18 = *((_DWORD *)v11 + 1);
+  if ( ((v18 - 3) & 0xFFFFFFFB) == 0 )
+  {
+    if ( a3 != v18 )
+    {
+      goto LABEL_55;
+    }
+    ResultLength = *((_DWORD *)v11 + 2);
+    if ( !a4 || *((_DWORD *)v11 + 2) > v10 )
+    {
+      goto LABEL_17;
+    }
+    v20 = *((unsigned int *)v11 + 2);
+LABEL_50:
+    memmove(a4, v11 + 6, v20);
+    goto LABEL_18;
+  }
+  if ( v18 == 4 )
+  {
+    if ( a3 == 4 )
+    {
+      if ( v10 == 4 && *((_DWORD *)v11 + 2) == 4 )
+      {
+        ResultLength = 4;
+        if ( a4 )
+        {
+          *a4 = *((_DWORD *)v11 + 3);
+          goto LABEL_18;
+        }
+LABEL_17:
+        v12 = STATUS_BUFFER_OVERFLOW;
+LABEL_18:
+        if ( v23 && ((int)(v12 + 0x80000000) < 0 || v12 == STATUS_BUFFER_OVERFLOW) )
+        {
+          *v23 = ResultLength;
+        }
+        goto LABEL_22;
+      }
+      goto LABEL_33;
+    }
+LABEL_55:
+    v12 = STATUS_OBJECT_TYPE_MISMATCH;
+    goto LABEL_22;
+  }
+  if ( v18 == 11 )
+  {
+    if ( a3 != 11 )
+    {
+      goto LABEL_55;
+    }
+    if ( v10 == 8 && *((_DWORD *)v11 + 2) == 8 )
+    {
+      ResultLength = 8;
+      if ( a4 )
+      {
+        *(_QWORD *)a4 = *(_QWORD *)(v11 + 6);
+        goto LABEL_18;
+      }
+      goto LABEL_17;
+    }
+LABEL_33:
+    v12 = STATUS_INFO_LENGTH_MISMATCH;
+    goto LABEL_22;
+  }
+  if ( v18 != 1 )
+  {
+    v12 = STATUS_OBJECT_TYPE_MISMATCH;
+    goto LABEL_18;
+  }
+  if ( a3 != 4 )
+  {
+    v19 = *((_DWORD *)v11 + 2);
+    ResultLength = v19;
+    if ( v19 > v10 )
+    {
+      goto LABEL_17;
+    }
+    v20 = v19;
+    goto LABEL_50;
+  }
+  if ( v10 != 4 )
+  {
+    goto LABEL_33;
+  }
+  if ( ((unsigned __int8)a4 & 3) == 0 )
+  {
+    ResultLength = 4;
+    if ( a4 )
+    {
+      DestinationString.Buffer = v11 + 6;
+      DestinationString.Length = v11[4];
+      DestinationString.MaximumLength = v11[4];
+      v12 = RtlUnicodeStringToInteger(&DestinationString, 0, a4);
+      goto LABEL_18;
+    }
+    goto LABEL_17;
+  }
+  v12 = STATUS_DATATYPE_MISALIGNMENT;
+LABEL_22:
+  if ( v13 )
+  {
+LABEL_23:
+    RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, v13);
+  }
+  return v12;
+}

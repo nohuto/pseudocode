@@ -1,0 +1,35 @@
+/*
+ * XREFs of ??$WindowEventDispatcher_TryShowAsStandaloneAsync@AEAIAEAI@ViewManagerInteropTraceLogging@@SAXAEAI0@Z
+ * Callers:
+ *     ?TryShowAsStandaloneAsync@WindowEventDispatcher@@AEAAXIIW4ViewSizePreference@ViewManagement@UI@Windows@@0_KPEAUIAsyncCallback@@@Z
+ * Callees:
+ *     ??$Write@U?$_tlgWrapperByVal@$03@@U1@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$03@@3@Z
+ *     ?Provider@ViewManagerInteropLogging@@SAPEBU_tlgProvider_t@@XZ
+ */
+
+int __fastcall ViewManagerInteropTraceLogging::WindowEventDispatcher_TryShowAsStandaloneAsync<unsigned int &,unsigned int &>(
+        int *a1,
+        int *a2)
+{
+  const struct _tlgProvider_t *v4; // rax
+  __int64 v5; // r9
+  int v6; // edx
+  int v8; // [rsp+50h] [rbp+18h] BYREF
+  int v9; // [rsp+58h] [rbp+20h] BYREF
+
+  v4 = ViewManagerInteropLogging::Provider();
+  if ( *(_DWORD *)v4 > 5u )
+  {
+    v6 = *a2;
+    v9 = *a1;
+    v8 = v6;
+    LODWORD(v4) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
+                    (__int64)v4,
+                    byte_18087A03F,
+                    0LL,
+                    v5,
+                    (__int64)&v9,
+                    (__int64)&v8);
+  }
+  return (int)v4;
+}

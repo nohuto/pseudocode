@@ -1,0 +1,118 @@
+/*
+ * XREFs of ??$?6GU?$char_traits@G@std@@@std@@YAAEAV?$basic_ostream@GU?$char_traits@G@std@@@0@AEAV10@PEBG@Z
+ * Callers:
+ *     ??4?$ostream_iterator@HGU?$char_traits@G@std@@@std@@QEAAAEAV01@AEBH@Z
+ *     ?LaunchHome@CPenWorkspaceExperienceManager@@AEAAJXZ
+ *     ?SetHomePositionInApp@CPenWorkspaceExperienceManager@@AEAAJJJ@Z
+ *     ?SetTaskbarLocationInApp@CPenWorkspaceExperienceManager@@AEAAJW4EDGEUI_TRAYSTUCKPLACE@@@Z
+ * Callees:
+ *     ??0sentry@?$basic_ostream@GU?$char_traits@G@std@@@std@@QEAA@AEAV12@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall std::operator<<<unsigned short,std::char_traits<unsigned short>>(__int64 a1, __int64 a2)
+{
+  __int64 v2; // rbx
+  __int64 v3; // rdi
+  unsigned int v4; // esi
+  __int64 v5; // r12
+  __int64 v6; // r14
+  __int64 v7; // rbx
+  unsigned __int16 v8; // ax
+  __int16 v9; // ax
+  __int64 v10; // r8
+  __int64 v11; // rax
+  __int64 v12; // rbx
+  unsigned __int16 v13; // ax
+  __int64 v14; // rax
+  __int64 v16; // [rsp+20h] [rbp-48h] BYREF
+  char v17; // [rsp+28h] [rbp-40h]
+
+  v2 = a2;
+  v3 = a1;
+  v4 = 0;
+  v5 = -1LL;
+  do
+  {
+    ++v5;
+  }
+  while ( *(_WORD *)(a2 + 2 * v5) );
+  if ( std::ios_base::width(a1 + *(int *)(*(_QWORD *)a1 + 4LL)) <= 0
+    || std::ios_base::width(v3 + *(int *)(*(_QWORD *)v3 + 4LL)) <= v5 )
+  {
+    v6 = 0LL;
+  }
+  else
+  {
+    v6 = std::ios_base::width(v3 + *(int *)(*(_QWORD *)v3 + 4LL)) - v5;
+  }
+  std::basic_ostream<unsigned short>::sentry::sentry((__int64)&v16, v3);
+  if ( v17 )
+  {
+    if ( (std::ios_base::flags(v3 + *(int *)(*(_QWORD *)v3 + 4LL)) & 0x1C0) != 0x40 )
+    {
+      while ( v6 > 0 )
+      {
+        v7 = std::basic_ios<unsigned short>::rdbuf(v3 + *(int *)(*(_QWORD *)v3 + 4LL));
+        v8 = std::basic_ios<unsigned short>::fill(v3 + *(int *)(*(_QWORD *)v3 + 4LL));
+        try
+        {
+          v9 = std::basic_streambuf<unsigned short>::sputc(v7, v8);
+        }
+        catch ( ... )
+        {
+          LOBYTE(v10) = 1;
+          std::basic_ios<unsigned short>::setstate(a1 + *(int *)(*(_QWORD *)a1 + 4LL), 4LL, v10);
+          v3 = a1;
+          v4 = 0;
+          goto LABEL_22;
+        }
+        if ( v9 == -1 )
+        {
+          v4 = 4;
+          goto LABEL_20;
+        }
+        --v6;
+      }
+      v2 = a2;
+    }
+    v11 = std::basic_ios<unsigned short>::rdbuf(v3 + *(int *)(*(_QWORD *)v3 + 4LL));
+    if ( std::basic_streambuf<unsigned short>::sputn(v11, v2, v5) == v5 )
+    {
+      while ( v6 > 0 )
+      {
+        v12 = std::basic_ios<unsigned short>::rdbuf(v3 + *(int *)(*(_QWORD *)v3 + 4LL));
+        v13 = std::basic_ios<unsigned short>::fill(v3 + *(int *)(*(_QWORD *)v3 + 4LL));
+        if ( (unsigned __int16)std::basic_streambuf<unsigned short>::sputc(v12, v13) == 0xFFFF )
+        {
+          goto LABEL_19;
+        }
+        --v6;
+      }
+    }
+    else
+    {
+LABEL_19:
+      v4 = 4;
+    }
+LABEL_20:
+    std::ios_base::width(v3 + *(int *)(*(_QWORD *)v3 + 4LL), 0LL);
+  }
+  else
+  {
+    v4 = 4;
+  }
+LABEL_22:
+  std::basic_ios<unsigned short>::setstate(v3 + *(int *)(*(_QWORD *)v3 + 4LL), v4, 0LL);
+  if ( !std::uncaught_exception() )
+  {
+    std::basic_ostream<unsigned short>::_Osfx(v16);
+  }
+  v14 = std::basic_ios<unsigned short>::rdbuf(v16 + *(int *)(*(_QWORD *)v16 + 4LL));
+  if ( v14 )
+  {
+    (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v14 + 16LL))(v14, v14);
+  }
+  return v3;
+}

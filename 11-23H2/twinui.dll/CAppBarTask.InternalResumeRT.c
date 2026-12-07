@@ -1,0 +1,57 @@
+/*
+ * XREFs of ?InternalResumeRT@CAppBarTask@@UEAAJXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0CRPCTimeout@@QEAA@K@Z
+ *     ?Disarm@CBaseRPCTimeout@@QEAAXXZ
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall CAppBarTask::InternalResumeRT(CAppBarTask *this)
+{
+  __int64 v2; // rdx
+  __int64 v3; // r8
+  int v4; // ecx
+  int v5; // ecx
+  _QWORD Parameter[5]; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v8; // [rsp+50h] [rbp+8h] BYREF
+
+  CRPCTimeout::CRPCTimeout(Parameter, 0xFA0u);
+  v8 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v8);
+  if ( (int)CoreQueryWindowService(
+              *((_QWORD *)this + 9),
+              (__int64)&SID_EdgeGesture,
+              (__int64)&GUID_faac0612_d697_44ca_a78e_2704f0ce6e9d,
+              (__int64)&v8) >= 0 )
+  {
+    v2 = *((unsigned int *)this + 21);
+    v3 = *((_DWORD *)this + 21) == 0 ? 2 : 0;
+    v4 = *((_DWORD *)this + 20);
+    if ( v4 )
+    {
+      v5 = v4 - 1;
+      if ( v5 )
+      {
+        if ( v5 == 1 )
+        {
+          (*(void (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v8 + 40LL))(v8, v2, v3);
+        }
+      }
+      else
+      {
+        (*(void (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v8 + 32LL))(v8, v2, v3);
+      }
+    }
+    else
+    {
+      (*(void (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v8 + 24LL))(v8, v2, v3);
+    }
+  }
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v8);
+  CBaseRPCTimeout::Disarm((CBaseRPCTimeout *)Parameter);
+  return 0LL;
+}

@@ -1,0 +1,97 @@
+/*
+ * XREFs of ??1CValuePtr@@QEAA@XZ
+ * Callers:
+ *     ??0CAutoFont@@QEAA@PEAVElement@DirectUI@@PEAUHDC__@@@Z
+ *     ?_CreateControls@CAppControlsModuleInner@@AEAAJXZ
+ *     ?_WalkChildElements@@YAPEAVElement@DirectUI@@PEAV12@PEAUIClassInfo@2@@Z
+ *     ?DUI_GetBorderThickness@@YAXPEAVElement@DirectUI@@W4DUI_COORDINATES_SYSTEM@@PEAUtagRECT@@@Z
+ *     ?DUI_GetContentRect@@YAXPEAVElement@DirectUI@@W4DUI_COORDINATES_SYSTEM@@PEAUtagRECT@@@Z
+ *     ?DUI_GetContentStringSize@@YA?AUtagSIZE@@PEAUHDC__@@PEAVElement@DirectUI@@@Z
+ *     ?DUI_GetElementExtent@@YA?AUtagSIZE@@PEAVElement@DirectUI@@@Z
+ *     ?DUI_GetExtentToContentMargins@@YAXPEAVElement@DirectUI@@PEAUtagRECT@@H@Z
+ *     ?DUI_GetForegroundColor@@YAKPEAVElement@DirectUI@@@Z
+ *     ?DUI_GetPadding@@YAXPEAVElement@DirectUI@@W4DUI_COORDINATES_SYSTEM@@PEAUtagRECT@@@Z
+ *     ?DUI_MapElementPoint@@YAXPEAVElement@DirectUI@@0W4DUI_COORDINATES_SYSTEM@@PEBUtagPOINT@@PEAU4@@Z
+ *     ?DUI_ReduceElementBounds@@YAXPEAVElement@DirectUI@@W4DUI_COORDINATES_SYSTEM@@PEAUtagRECT@@@Z
+ *     ?DUI_SetAndScalePhysicalInt@@YAXPEAVElement@DirectUI@@PEBUPropertyInfo@2@H@Z
+ *     ?DUI_WalkElements@@YAXPEAVElement@DirectUI@@P6AH0PEAX@Z1@Z
+ *     __lambda_1091fb78800392c6403b7a591d69e0a8_::operator()_::_1_::dtor$0
+ *     _CAppControlsModuleInner::_CreateControls_::_1_::dtor$0
+ *     _CAppControlsModuleInner::_CreateControls_::_1_::dtor$1
+ *     _CAppControlsModuleInner::_CreateControls_::_1_::dtor$2
+ *     _CCommandModuleInner::_GetButtonStyles_::_1_::dtor$0
+ *     _CCommandModuleInner::_GetButtonStyles_::_1_::dtor$1
+ *     _CCommandModuleInner::_GetDisplayedAndTotalCommands_::_1_::dtor$0
+ *     _CCommandModuleInner::_InsertButtonToBand_::_1_::dtor$0
+ *     _CCommandModuleInner::GetAdjacent_::_1_::dtor$0
+ *     _CheckboxElement::Initialize_::_1_::dtor$0
+ *     _CheckButton::_SelfLayoutDoLayout_::_1_::dtor$0
+ *     _CheckButton::_SelfLayoutDoLayout_::_1_::dtor$1
+ *     _CheckButton::_SelfLayoutUpdateDesiredSize_::_1_::dtor$0
+ *     _CheckButton::_SelfLayoutUpdateDesiredSize_::_1_::dtor$1
+ *     _ConfirmationInterruptElement::_InitializeDoForAllCheckbox_::_1_::dtor$0
+ *     _ConflictInterruptElement::InitializeWithCustomCommandsForEdp_::_1_::dtor$2
+ *     _ConflictItemElement::SetConflictItem_::_1_::dtor$1
+ *     _ConflictItemTile::SetAccessibleText_::_1_::dtor$0
+ *     _ConflictItemTile::SetAccessibleText_::_1_::dtor$2
+ *     _COperationStatusService::_CalculateMinTileAreaHeight_::_1_::dtor$0
+ *     _COperationStatusTile::_CreateTileElement_::_1_::dtor$1
+ *     _COperationStatusTile::_FindLastLocationTarget_::_1_::dtor$0
+ *     _COperationStatusTile::_MoveFocusToNextTile_::_1_::dtor$0
+ *     _COperationStatusTile::GetSummaryText_::_1_::dtor$0
+ *     _CopyTileAnimationUtils::CreateBitmapFromElement_::_1_::dtor$0
+ *     _CopyTileAnimationUtils::InitializeAnimationElements_::_1_::dtor$0
+ *     _CopyTileAnimationUtils::PaintElementTree_::_1_::dtor$0
+ *     _CopyTileAnimationUtils::PaintElementTree_::_1_::dtor$1
+ *     _CopyTileAnimationUtils::PaintElementTree_::_1_::dtor$2
+ *     _CopyTileAnimationUtils::PaintElementTree_::_1_::dtor$3
+ *     _CopyTileAnimationUtils::PaintHWNDHostElement_::_1_::dtor$0
+ *     _CopyTileAnimationUtils::SetWidthChildElements_::_1_::dtor$0
+ *     _CopyTileAnimationUtils::SetWidthChildElements_::_1_::dtor$1
+ *     _CStatusBarModuleInner::_ClearProperties_::_1_::dtor$0
+ *     _DetailsPaneHwndHost::OnPropertyChanged_::_1_::dtor$0
+ *     _ElementWalkChildren__lambda_2e89f45e9a6b3b5c92ba8d8605048349____::_1_::dtor$0
+ *     _ElementWalkChildren__lambda_58e9c7be8c3c64e240d37f9ea2650a14____::_1_::dtor$0
+ *     _ElementWalkChildren__lambda_e0ce071490c5d75de91800f192b6dab6____::_1_::dtor$0
+ *     _IndividualConflictsDialogHWNDElement::_CleanupCurrentDataMode_::_1_::dtor$1
+ *     _IndividualConflictsDialogHWNDElement::_GetConflictTileElement_::_1_::dtor$0
+ *     _IndividualConflictsDialogHWNDElement::_InitializeRealizedTiles_::_1_::dtor$0
+ *     _IndividualConflictsDialogHWNDElement::_OnInitDialog_::_1_::dtor$3
+ *     _IndividualConflictsDialogHWNDElement::_ResetAndRequestTileContentByTileRange_::_1_::dtor$1
+ *     _IndividualConflictsDialogHWNDElement::IndividualConflictsDialogHWNDElement_::_1_::dtor$9
+ *     _OperationTileArea::_OnPageUpDown_::_1_::dtor$0
+ *     _OperationTileArea::_OnPageUpDown_::_1_::dtor$1
+ *     _OperationTileArea::_OnPageUpDown_::_1_::dtor$10
+ *     _OperationTileArea::_OnPageUpDown_::_1_::dtor$11
+ *     _OperationTileArea::_OnPageUpDown_::_1_::dtor$12
+ *     _OperationTileArea::_OnPageUpDown_::_1_::dtor$13
+ *     _OperationTileArea::_OnPageUpDown_::_1_::dtor$2
+ *     _OperationTileArea::_OnPageUpDown_::_1_::dtor$3
+ *     _OperationTileArea::_OnPageUpDown_::_1_::dtor$4
+ *     _OperationTileArea::_OnPageUpDown_::_1_::dtor$5
+ *     _OperationTileArea::_OnPageUpDown_::_1_::dtor$6
+ *     _OperationTileArea::_OnPageUpDown_::_1_::dtor$7
+ *     _OperationTileArea::_OnPageUpDown_::_1_::dtor$8
+ *     _OperationTileArea::_OnPageUpDown_::_1_::dtor$9
+ *     _OperationTileArea::OnEvent_::_1_::dtor$0
+ *     _OperationTileArea::OnEvent_::_1_::dtor$1
+ *     _OperationTileElement::EnsureVisible_::_1_::dtor$0
+ *     _OperationTileElement::OnPropertyChanged_::_1_::dtor$0
+ *     _OperationTileElement::UpdateHeader_::_1_::dtor$0
+ *     _OperationTileElement::UpdateHeader_::_1_::dtor$1
+ *     _OperationTileHeader::_UpdateHeaderElementValues_::_1_::dtor$1
+ *     _SelectorButton::OnPropertyChanged_::_1_::dtor$0
+ *     _SelectorButton::OnPropertyChanged_::_1_::dtor$1
+ *     _SetElementPropertyPath_::_1_::dtor$0
+ *     _ShellItemLinkFitter::_SelfLayoutDoLayout_::_1_::dtor$0
+ *     _ShellItemLinkFitter::_SelfLayoutUpdateDesiredSize_::_1_::dtor$0
+ *     _ShellItemLinkFitter::GetAdjacent_::_1_::dtor$0
+ *     _UpdateSaveDialogLabelsWidth_::_1_::dtor$0
+ * Callees:
+ *     ?Release@CValuePtr@@QEAAXXZ
+ */
+
+void __fastcall CValuePtr::~CValuePtr(CValuePtr *this)
+{
+  CValuePtr::Release(this);
+}

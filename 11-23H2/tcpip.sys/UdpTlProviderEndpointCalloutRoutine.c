@@ -1,0 +1,23 @@
+/*
+ * XREFs of UdpTlProviderEndpointCalloutRoutine
+ * Callers:
+ *     <none>
+ * Callees:
+ *     UdpCreateEndpoint
+ */
+
+void __fastcall UdpTlProviderEndpointCalloutRoutine(_QWORD *Parameter)
+{
+  __int64 v1; // rdx
+
+  v1 = Parameter[1];
+  *((_DWORD *)Parameter + 4) = UdpCreateEndpoint(
+                                 *Parameter,
+                                 *(_QWORD *)v1,
+                                 *(_QWORD *)(v1 + 8),
+                                 *(_WORD *)(v1 + 24),
+                                 *(_QWORD *)(v1 + 32),
+                                 *(_KPROCESS **)(v1 + 40),
+                                 *(_KTHREAD **)(v1 + 48),
+                                 *(_QWORD *)(v1 + 56));
+}

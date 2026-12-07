@@ -1,0 +1,121 @@
+/*
+ * XREFs of ?RuntimeClassInitialize@ApplicationViewFilteredCollection@@QEAAJPEAUIApplicationViewCollection@@PEAUIApplicationViewVisibilityDebouncedNotificationService@@PEAUIObjectCollection@@@Z
+ * Callers:
+ *     ??$MakeAndInitialize@VApplicationViewFilteredCollection@@V1@AEAPEAUIApplicationViewCollection@@AEAPEAUIApplicationViewVisibilityDebouncedNotificationService@@AEAPEAUIObjectCollection@@@Details@WRL@Microsoft@@YAJPEAPEAVApplicationViewFilteredCollection@@AEAPEAUIApplicationViewCollection@@AEAPEAUIApplicationViewVisibilityDebouncedNotificationService@@AEAPEAUIObjectCollection@@@Z
+ * Callees:
+ *     ??0?$ObjectArrayAdapterImpl@UIApplicationView@@V?$ComPtr@UIApplicationView@@@WRL@Microsoft@@@details@@QEAA@PEAUIObjectArray@@@Z
+ *     ??4?$ComPtr@UIDWriteTextFormat@@@WRL@Microsoft@@QEAAAEAV012@PEAUIDWriteTextFormat@@@Z
+ *     ?_EnsureCapacity@?$CTSimpleArray@V?$ComPtr@UIApplicationView@@@WRL@Microsoft@@$0PPPPPPPO@V?$CTPolicyCoTaskMem@V?$ComPtr@UIApplicationView@@@WRL@Microsoft@@@@V?$CSimpleArrayStandardCompareHelper@V?$ComPtr@UIApplicationView@@@WRL@Microsoft@@@@V?$CSimpleArrayStandardMergeHelper@V?$ComPtr@UIApplicationView@@@WRL@Microsoft@@@@@@QEAAJ_K0@Z
+ *     ?GetCurrentObject@Iterator@?$ObjectArrayAdapterImpl@UIApplicationView@@V?$ComPtr@UIApplicationView@@@WRL@Microsoft@@@details@@AEAAXXZ
+ *     ?InternalAddRef@?$ComPtr@UIWindowingEnvironmentConfig@@@WRL@Microsoft@@IEBAXXZ
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?InternalRelease@?$ComPtr@UIUnknown@@@WRL@Microsoft@@IEAAKXZ
+ *     ?Register@?$EventListener@UIApplicationViewVisibilityDebouncedNotificationService@@UIApplicationViewChangeListener@@VApplicationViewCollectionRegistration@@@EventRegistrationHelpers@@QEAAJPEAUIApplicationViewVisibilityDebouncedNotificationService@@@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=5
+__int64 __fastcall ApplicationViewFilteredCollection::RuntimeClassInitialize(
+        ApplicationViewFilteredCollection *this,
+        struct IApplicationViewCollection *a2,
+        struct IApplicationViewVisibilityDebouncedNotificationService *a3,
+        struct IObjectCollection *a4)
+{
+  void *v7; // r8
+  __int64 v8; // rbx
+  __int64 v9; // rdx
+  int v10; // eax
+  unsigned int v11; // esi
+  __int64 *v12; // rcx
+  int v13; // eax
+  unsigned int v14; // ebx
+  __int64 v16; // [rsp+20h] [rbp-40h] BYREF
+  unsigned int v17; // [rsp+28h] [rbp-38h]
+  unsigned int v18; // [rsp+30h] [rbp-30h] BYREF
+  __int64 v19; // [rsp+38h] [rbp-28h] BYREF
+  __int64 *v20; // [rsp+40h] [rbp-20h]
+  unsigned int v21; // [rsp+48h] [rbp-18h] BYREF
+  __int64 v22; // [rsp+50h] [rbp-10h] BYREF
+  __int64 *v23; // [rsp+58h] [rbp-8h]
+  wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+18h]
+
+  Microsoft::WRL::ComPtr<IDWriteTextFormat>::operator=((__int64 *)this + 9, (__int64)a2);
+  details::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>(
+    (__int64)&v16,
+    (__int64)a4);
+  v18 = 0;
+  v19 = 0LL;
+  v20 = &v16;
+  details::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>::Iterator::GetCurrentObject(&v18);
+  v21 = v17;
+  v22 = 0LL;
+  v23 = &v16;
+  details::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>::Iterator::GetCurrentObject(&v21);
+  while ( 1 )
+  {
+    if ( v18 == v21 && v20 == v23 )
+    {
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v22);
+      Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v19);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
+      v13 = EventRegistrationHelpers::EventListener<IApplicationViewVisibilityDebouncedNotificationService,IApplicationViewChangeListener,ApplicationViewCollectionRegistration>::Register(
+              (_QWORD *)this + 14,
+              (__int64)a3);
+      v14 = v13;
+      if ( v13 >= 0 )
+      {
+        return 0LL;
+      }
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        107LL,
+        (__int64)"pcshell\\twinui\\snapcomponent\\lib\\applicationviewfilteredcollection.cpp",
+        (const char *)(unsigned int)v13);
+      return v14;
+    }
+    v8 = v19;
+    if ( v19 )
+    {
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v19 + 8LL))(v19);
+    }
+    v9 = *((_QWORD *)this + 11);
+    if ( v9 == *((_QWORD *)this + 13) )
+    {
+      v10 = CTSimpleArray<Microsoft::WRL::ComPtr<IApplicationView>,4294967294,CTPolicyCoTaskMem<Microsoft::WRL::ComPtr<IApplicationView>>,CSimpleArrayStandardCompareHelper<Microsoft::WRL::ComPtr<IApplicationView>>,CSimpleArrayStandardMergeHelper<Microsoft::WRL::ComPtr<IApplicationView>>>::_EnsureCapacity(
+              (__int64)this + 80,
+              v9 + 1,
+              v7);
+      v11 = v10;
+      if ( v10 < 0 )
+      {
+        break;
+      }
+    }
+    v12 = (__int64 *)(*((_QWORD *)this + 10) + 8 * (*((_QWORD *)this + 11))++);
+    if ( v12 )
+    {
+      *v12 = v8;
+      Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(v12);
+    }
+    if ( v8 )
+    {
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 16LL))(v8);
+    }
+    ++v18;
+    details::ObjectArrayAdapterImpl<IApplicationView,Microsoft::WRL::ComPtr<IApplicationView>>::Iterator::GetCurrentObject(&v18);
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    105LL,
+    (__int64)"pcshell\\twinui\\snapcomponent\\lib\\applicationviewfilteredcollection.cpp",
+    (const char *)(unsigned int)v10);
+  if ( v8 )
+  {
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 16LL))(v8);
+  }
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v22);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v19);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
+  return v11;
+}

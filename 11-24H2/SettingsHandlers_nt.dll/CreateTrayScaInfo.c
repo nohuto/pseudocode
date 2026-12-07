@@ -1,0 +1,88 @@
+/*
+ * XREFs of CreateTrayScaInfo
+ * Callers:
+ *     ?GetTrayScaInfo@SystemIconListItem@NotificationsDataModel@SystemSettings@@AEAAPEAVTrayScaInfo@23@XZ
+ * Callees:
+ *     ??$Make@VTrayScaInfo@NotificationsDataModel@SystemSettings@@HH_NAEBU_GUID@@AEAY01$$CBGH@Details@WRL@Microsoft@@YA?AV?$ComPtr@VTrayScaInfo@NotificationsDataModel@SystemSettings@@@12@$$QEAH0$$QEA_NAEBU_GUID@@AEAY01$$CBG0@Z
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?FailFast_UnexpectedMsg@in1diag3@details@wil@@YAXPEAXIPEBD1ZZ
+ *     IsPenWorkspaceAllowed
+ */
+
+_QWORD *__fastcall CreateTrayScaInfo(_QWORD *a1, int a2)
+{
+  const CHAR *v3; // rdx
+  char v4; // bl
+  __int128 *v5; // rax
+  const CHAR *v6; // rdx
+  HRESULT v7; // eax
+  char *v9; // [rsp+20h] [rbp-30h]
+  void *v10; // [rsp+28h] [rbp-28h]
+  int v11[4]; // [rsp+40h] [rbp-10h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+18h]
+  DWORD pdwValue; // [rsp+78h] [rbp+28h] BYREF
+  int v14; // [rsp+80h] [rbp+30h] BYREF
+  int v15; // [rsp+88h] [rbp+38h] BYREF
+
+  if ( a2 == 433 )
+  {
+    v14 = 435;
+    v4 = 0;
+    if ( SHRestricted(REST_NOTRAYITEMSDISPLAY) || SHWindowsPolicy(&POLID_NoSetTaskbar, v6) || !IsPenWorkspaceAllowed() )
+    {
+      goto LABEL_14;
+    }
+    pdwValue = 1;
+    v7 = SLGetWindowsInformationDWORD(L"WindowsInkWorkspace-Enabled", &pdwValue);
+    if ( v7 < 0 )
+    {
+      wil::details::in1diag3::_Log_Hr(
+        retaddr,
+        45LL,
+        (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\notifications\\system.cpp",
+        (const char *)(unsigned int)v7);
+    }
+    if ( !pdwValue )
+    {
+LABEL_14:
+      v4 = 1;
+    }
+    v15 = 12;
+    v10 = &unk_18036110C;
+    v5 = (__int128 *)&TRAYID_PenWorkspace;
+    v11[0] = 433;
+  }
+  else
+  {
+    if ( a2 != 436 )
+    {
+      LODWORD(v9) = a2;
+      wil::details::in1diag3::FailFast_UnexpectedMsg(
+        retaddr,
+        (void *)0x155,
+        (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\notifications\\system.cpp",
+        "Unknown TrayScaInfo Name ID: %d",
+        v9);
+    }
+    v14 = 437;
+    v4 = 0;
+    if ( SHRestricted(REST_NOTRAYITEMSDISPLAY) || SHWindowsPolicy(&POLID_NoSetTaskbar, v3) )
+    {
+      v4 = 1;
+    }
+    v15 = 13;
+    v10 = &unk_1803610DC;
+    v5 = (__int128 *)&TRAYID_VirtualTouchpad;
+    v11[0] = 436;
+  }
+  LOBYTE(pdwValue) = v4;
+  Microsoft::WRL::Details::Make<SystemSettings::NotificationsDataModel::TrayScaInfo,int,int,bool,_GUID const &,unsigned short const (&)[2],int>(
+    a1,
+    v11,
+    &v15,
+    (char *)&pdwValue,
+    v5,
+    (__int64)v10,
+    &v14);
+  return a1;
+}

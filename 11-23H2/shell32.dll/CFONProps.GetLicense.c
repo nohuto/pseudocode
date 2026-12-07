@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?GetLicense@CFONProps@@UEAAJPEAPEAG@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CFONProps::GetLicense(CFONProps *this, unsigned __int16 **a2)
+{
+  *a2 = 0LL;
+  return 1LL;
+}

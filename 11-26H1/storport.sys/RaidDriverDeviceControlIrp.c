@@ -1,0 +1,38 @@
+/*
+ * XREFs of RaidDriverDeviceControlIrp
+ * Callers:
+ *     RaDriverDeviceControlIrp
+ * Callees:
+ *     LoadExtensionDriver
+ *     UnloadExtensionDriver
+ */
+
+__int64 __fastcall RaidDriverDeviceControlIrp(__int64 a1, _IRP *a2)
+{
+  __int64 CurrentStackLocation; // rcx
+  unsigned int v4; // ebx
+  unsigned int ExtensionDriver; // eax
+
+  CurrentStackLocation = (__int64)a2->Tail.Overlay.CurrentStackLocation;
+  a2->IoStatus.Information = 0LL;
+  if ( *(_DWORD *)(CurrentStackLocation + 24) == 15122436 )
+  {
+    ExtensionDriver = LoadExtensionDriver();
+    goto LABEL_6;
+  }
+  if ( *(_DWORD *)(CurrentStackLocation + 24) == 15122440 )
+  {
+    ExtensionDriver = UnloadExtensionDriver(
+                        CurrentStackLocation,
+                        (__int64)a2,
+                        (unsigned int)(*(_DWORD *)(CurrentStackLocation + 24) - 15122436));
+LABEL_6:
+    v4 = ExtensionDriver;
+    goto LABEL_7;
+  }
+  v4 = -1073741808;
+LABEL_7:
+  a2->IoStatus.Status = v4;
+  IofCompleteRequest(a2, 0);
+  return v4;
+}

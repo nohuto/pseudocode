@@ -1,0 +1,23 @@
+/*
+ * XREFs of IpNlpGetLocalAddressFromNextHop
+ * Callers:
+ *     <none>
+ * Callees:
+ *     CarAcquireCacheAwareReference
+ */
+
+__int64 __fastcall IpNlpGetLocalAddressFromNextHop(__int64 a1)
+{
+  __int64 v1; // rdi
+  _QWORD *v3; // r11
+
+  v1 = *(_QWORD *)(a1 + 8);
+  if ( *(_DWORD *)v1 != 1634496585 )
+  {
+    return 3221225485LL;
+  }
+  CarAcquireCacheAwareReference(*(_QWORD *)(v1 + 32), 1);
+  _InterlockedAdd((volatile signed __int32 *)(*v3 + 72LL * *(unsigned __int16 *)(v3[5] + 4LL) + 556), 2u);
+  *(_QWORD *)(a1 + 16) = v1;
+  return 0LL;
+}

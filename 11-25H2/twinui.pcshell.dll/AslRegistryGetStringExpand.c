@@ -1,0 +1,115 @@
+/*
+ * XREFs of AslRegistryGetStringExpand
+ * Callers:
+ *     AslEnvBuildBasic
+ * Callees:
+ *     AslEnvExpandStrings2
+ *     AslEnvGetProcessWowInfo
+ *     AslFree
+ *     AslLogCallPrintf
+ *     AslRegistryGetString
+ */
+
+__int64 __fastcall AslRegistryGetStringExpand(wchar_t **a1, void *a2, const WCHAR *a3, WCHAR *a4)
+{
+  void *v5; // rsi
+  int String; // eax
+  wchar_t *v8; // rdi
+  int v9; // ebx
+  int ProcessWowInfo; // eax
+  _WORD *Heap; // rax
+  __int64 v12; // r8
+  unsigned __int64 v13; // rbx
+  _WORD *v14; // rax
+  __int64 v16; // [rsp+20h] [rbp-40h]
+  __int64 v17; // [rsp+28h] [rbp-38h]
+  unsigned __int16 v18[2]; // [rsp+40h] [rbp-20h] BYREF
+  unsigned __int16 v19; // [rsp+44h] [rbp-1Ch] BYREF
+  wchar_t *Str; // [rsp+48h] [rbp-18h] BYREF
+  _QWORD v21[2]; // [rsp+50h] [rbp-10h] BYREF
+
+  v5 = 0LL;
+  v18[0] = -1;
+  Str = 0LL;
+  v19 = -1;
+  String = AslRegistryGetString(&Str, a2, a3);
+  v8 = Str;
+  v9 = String;
+  if ( String < 0 )
+  {
+    goto LABEL_16;
+  }
+  if ( !wcschr(Str, 0x25u) )
+  {
+    *a1 = v8;
+    return 0;
+  }
+  ProcessWowInfo = AslEnvGetProcessWowInfo(&v19, v18);
+  v9 = ProcessWowInfo;
+  if ( ProcessWowInfo >= 0 )
+  {
+    v21[0] = 260LL;
+    Heap = RtlAllocateHeap(NtCurrentPeb()->ProcessHeap, 8u, 0x208uLL);
+    v5 = Heap;
+    if ( !Heap )
+    {
+      v12 = 1408LL;
+LABEL_8:
+      AslLogCallPrintf(1LL, (__int64)"AslRegistryGetStringExpand", v12, (__int64)"Out of memory", v16);
+      v8 = Str;
+      v9 = -1073741801;
+      goto LABEL_16;
+    }
+    v8 = Str;
+    v9 = AslEnvExpandStrings2(a4, Str, Heap, 0x104uLL, v21, v19, v18[0]);
+    if ( v9 == -1073741789 )
+    {
+      AslFree(NtCurrentPeb()->ProcessHeap, v5);
+      v13 = v21[0];
+      v14 = RtlAllocateHeap(NtCurrentPeb()->ProcessHeap, 8u, 2LL * v21[0]);
+      v5 = v14;
+      if ( !v14 )
+      {
+        v12 = 1426LL;
+        goto LABEL_8;
+      }
+      v8 = Str;
+      v9 = AslEnvExpandStrings2(a4, Str, v14, v13, v21, v19, v18[0]);
+    }
+    if ( v9 >= 0 )
+    {
+      *a1 = (wchar_t *)v5;
+      v5 = 0LL;
+      v9 = 0;
+    }
+    else
+    {
+      LODWORD(v17) = v9;
+      AslLogCallPrintf(
+        1LL,
+        (__int64)"AslRegistryGetStringExpand",
+        1441LL,
+        (__int64)"AslEnvExpandStrings2 failed to expand strings for %ws [%x]",
+        (__int64)v8,
+        v17);
+    }
+    goto LABEL_16;
+  }
+  LODWORD(v16) = ProcessWowInfo;
+  AslLogCallPrintf(
+    1LL,
+    (__int64)"AslRegistryGetStringExpand",
+    1396LL,
+    (__int64)"AslEnvGetProcessWowInfo failed [%x]",
+    v16);
+LABEL_16:
+  if ( v8 )
+  {
+    RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, Str);
+  }
+  if ( v5 )
+  {
+    AslFree(NtCurrentPeb()->ProcessHeap, v5);
+  }
+  return (unsigned int)v9;
+}

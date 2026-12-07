@@ -1,0 +1,62 @@
+/*
+ * XREFs of ?IsCapXAPO@@YAJPEBGW4__MIDL___MIDL_itf_audioenginecore_0000_0000_0002@@U_GUID@@PEA_N@Z
+ * Callers:
+ *     ?GetModuleInfo@@YAXPEBGW4__MIDL___MIDL_itf_audioenginecore_0000_0000_0002@@AEBU_GUID@@PEAUIComCatalog@@PEAPEAG44PEA_NPEAUIPropertyStore@@@Z
+ * Callees:
+ *     ??1?$CComPtrBase@UIUnknown@@@ATL@@QEAA@XZ
+ *     ?CreateApoInstance@@YAJPEBGW4__MIDL___MIDL_itf_audioenginecore_0000_0000_0002@@U_GUID@@PEAPEAUIAudioProcessingObject@@@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?TryGetCapXAPO@@YAJPEBGW4__MIDL___MIDL_itf_audioenginecore_0000_0000_0002@@U_GUID@@PEAUIAudioProcessingObject@@PEAPEAUIAudioSystemEffects3@@@Z
+ */
+
+// Hidden C++ exception states: #wind=4
+__int64 __fastcall IsCapXAPO(__int64 a1, __int64 a2, IID *a3, bool *a4)
+{
+  unsigned int v6; // r14d
+  int v8; // eax
+  unsigned int v9; // ebx
+  int CapXAPO; // eax
+  IID v12; // [rsp+30h] [rbp-10h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+28h]
+  __int64 v14; // [rsp+80h] [rbp+40h] BYREF
+  LPVOID v15; // [rsp+88h] [rbp+48h] BYREF
+
+  v6 = a2;
+  *a4 = 0;
+  v15 = 0LL;
+  v12 = *a3;
+  v8 = CreateApoInstance(a1, a2, &v12, &v15);
+  v9 = v8;
+  if ( v8 >= 0 )
+  {
+    v14 = 0LL;
+    v12 = *a3;
+    CapXAPO = TryGetCapXAPO(a1, v6, (__int64)&v12, v15, &v14);
+    v9 = CapXAPO;
+    if ( CapXAPO >= 0 )
+    {
+      *a4 = v14 != 0;
+      ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v14);
+      v9 = 0;
+    }
+    else
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        188LL,
+        (__int64)"avcore\\audiocore\\server\\audiodg\\exe\\audiodgtelemetry.cpp",
+        (const char *)(unsigned int)CapXAPO);
+      ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>(&v14);
+    }
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      185LL,
+      (__int64)"avcore\\audiocore\\server\\audiodg\\exe\\audiodgtelemetry.cpp",
+      (const char *)(unsigned int)v8);
+  }
+  ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v15);
+  return v9;
+}

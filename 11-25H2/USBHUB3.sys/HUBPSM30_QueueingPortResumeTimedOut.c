@@ -1,0 +1,18 @@
+/*
+ * XREFs of HUBPSM30_QueueingPortResumeTimedOut
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall
+ *     HUBMUX_ReleaseInterruptReference
+ */
+
+__int64 __fastcall HUBPSM30_QueueingPortResumeTimedOut(__int64 a1)
+{
+  __int64 v1; // rbx
+
+  v1 = *(_QWORD *)(a1 + 960);
+  HUBMUX_ReleaseInterruptReference((volatile signed __int32 *)v1);
+  (*(void (__fastcall **)(_QWORD, __int64))(*(_QWORD *)(v1 + 1328) + 1480LL))(*(_QWORD *)(v1 + 1328), 4078LL);
+  return 3013LL;
+}

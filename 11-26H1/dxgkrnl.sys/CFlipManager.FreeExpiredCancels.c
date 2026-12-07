@@ -1,0 +1,45 @@
+/*
+ * XREFs of ?FreeExpiredCancels@CFlipManager@@AEAAX_K@Z
+ * Callers:
+ *     ?ConsumerDwmApplyUpdate@CFlipManager@@AEAAXPEAUFlipManagerTokenObject@@PEAVCCompositionFrame@@PEAPEAVCFlipPresentUpdate@@@Z
+ *     ?ConsumerImmediateTokenCompleted@CFlipManager@@QEAAXPEAVCFlipManagerToken@@PEAPEAVCToken@@PEAPEAVCFlipManagerSignal@@@Z
+ * Callees:
+ *     _guard_dispatch_icall
+ */
+
+void __fastcall CFlipManager::FreeExpiredCancels(CFlipManager *this, unsigned __int64 a2)
+{
+  char *v2; // rdi
+  char *v4; // rcx
+  __int64 v5; // rcx
+  char *v6; // rbx
+  __int64 v7; // rbx
+
+  v2 = (char *)this + 192;
+  v4 = (char *)*((_QWORD *)this + 24);
+  if ( v4 != v2 )
+  {
+    v5 = (unsigned __int64)(v4 - 8) & -(__int64)(v4 != 0LL);
+    if ( v5 )
+    {
+      do
+      {
+        v6 = *(char **)(v5 + 8);
+        if ( v6 == v2 || !v6 )
+        {
+          v7 = 0LL;
+        }
+        else
+        {
+          v7 = (__int64)(v6 - 8);
+        }
+        if ( a2 > *(_QWORD *)(v5 + 24) )
+        {
+          (**(void (__fastcall ***)(__int64, __int64))v5)(v5, 1LL);
+        }
+        v5 = v7;
+      }
+      while ( v7 );
+    }
+  }
+}

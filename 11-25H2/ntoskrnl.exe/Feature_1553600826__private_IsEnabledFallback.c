@@ -1,0 +1,12 @@
+/*
+ * XREFs of Feature_1553600826__private_IsEnabledFallback
+ * Callers:
+ *     Feature_1553600826__private_IsEnabledNoReportingNoInline
+ * Callees:
+ *     wil_details_IsEnabledFallback
+ */
+
+__int64 __fastcall Feature_1553600826__private_IsEnabledFallback(__int64 a1, __int64 a2)
+{
+  return wil_details_IsEnabledFallback(a1, a2, &Feature_1553600826__private_descriptor);
+}

@@ -1,0 +1,56 @@
+/*
+ * XREFs of ?Invoke@CHideSelectedCommand@@UEAAJPEAUIShellItemArray@@PEAUIBindCtx@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$CComPtr@VCFilePropSheetPage@@@ATL@@QEAA@XZ
+ *     ??1?$com_ptr_t@UIDataObject@@Uerr_exception_policy@wil@@@wil@@QEAA@XZ
+ *     ?ApplyFileAttributesAsync@CFilePropSheetPage@@QEAAXPEBUATTRIBUTESTATE@@PEAUHWND__@@@Z
+ *     ?GetWindowFromSite@@YAJPEAUIUnknown@@PEAPEAUHWND__@@@Z
+ *     ?InitWithItems@CFilePropSheetPage@@QEAAJPEAUIShellItemArray@@PEAUIBindCtx@@@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     CFilePropSheetPage_Create
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall CHideSelectedCommand::Invoke(IUnknown **this, struct IShellItemArray *a2, struct IBindCtx *a3)
+{
+  int v6; // edi
+  struct IShellItemArray *v7; // rdx
+  CFilePropSheetPage *v8; // rbx
+  CFilePropSheetPage *v10; // [rsp+20h] [rbp-40h] BYREF
+  _OWORD v11[2]; // [rsp+28h] [rbp-38h] BYREF
+  HWND phwnd; // [rsp+48h] [rbp-18h] BYREF
+  void *ppvOut; // [rsp+50h] [rbp-10h] BYREF
+
+  v10 = 0LL;
+  v6 = CFilePropSheetPage_Create(&v10);
+  if ( v6 >= 0 )
+  {
+    v7 = a2;
+    v8 = v10;
+    v6 = CFilePropSheetPage::InitWithItems(v10, v7, a3);
+    if ( v6 >= 0 )
+    {
+      v11[0] = *(_OWORD *)((char *)v8 + 1304);
+      *(_OWORD *)((char *)v11 + 12) = *(_OWORD *)((char *)v8 + 1316);
+      DWORD1(v11[0]) = DWORD1(v11[0]) != 1;
+      phwnd = 0LL;
+      GetWindowFromSite(*(this - 1), &phwnd);
+      CFilePropSheetPage::ApplyFileAttributesAsync(v8, (const struct ATTRIBUTESTATE *)v11, phwnd);
+      ppvOut = 0LL;
+      if ( IUnknown_QueryService(
+             *(this - 1),
+             &GUID_3d5d8c60_21e4_4b03_83b8_c73f8c940078,
+             &GUID_acd9b67a_ceab_4c6c_90a1_e857c659e39d,
+             &ppvOut) >= 0 )
+      {
+        (*(void (__fastcall **)(void *, __int64))(*(_QWORD *)ppvOut + 24LL))(ppvOut, 3LL);
+      }
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&ppvOut);
+    }
+  }
+  ATL::CComPtr<CFilePropSheetPage>::~CComPtr<CFilePropSheetPage>(&v10);
+  return (unsigned int)v6;
+}

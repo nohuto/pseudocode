@@ -1,0 +1,12 @@
+/*
+ * XREFs of _GamingOverlayExperienceManager::GamingOverlayExperienceManager_::_1_::dtor$8
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$vector@UGamepadButtonCollectionTracker@@V?$allocator@UGamepadButtonCollectionTracker@@@std@@@std@@QEAA@XZ
+ */
+
+void __fastcall GamingOverlayExperienceManager::GamingOverlayExperienceManager_::_1_::dtor_8(__int64 a1, __int64 a2)
+{
+  std::vector<GamepadButtonCollectionTracker>::~vector<GamepadButtonCollectionTracker>(*(_QWORD *)(a2 + 40) + 360LL);
+}

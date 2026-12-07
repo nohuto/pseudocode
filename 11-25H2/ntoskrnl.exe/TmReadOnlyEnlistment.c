@@ -1,0 +1,13 @@
+/*
+ * XREFs of TmReadOnlyEnlistment
+ * Callers:
+ *     CmKtmNotification
+ * Callees:
+ *     <none>
+ */
+
+// attributes: thunk
+NTSTATUS __stdcall TmReadOnlyEnlistment(PKENLISTMENT Enlistment, PLARGE_INTEGER TmVirtualClock)
+{
+  return __imp_TmReadOnlyEnlistment(Enlistment, TmVirtualClock);
+}

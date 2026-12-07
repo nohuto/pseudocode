@@ -1,0 +1,54 @@
+/*
+ * XREFs of ?GetDeviceTarget@CDirectFlipInfo@@QEAAJPEAPEAVIDeviceTarget@@@Z
+ * Callers:
+ *     ?RenderDirtyRegion@CDDisplayRenderTarget@@IEAAJPEAVCDrawingContext@@PEAVCComposeTop@@@Z
+ *     ?RenderDirtyRegion@CLegacyRenderTarget@@MEAAJPEAVCDrawingContext@@PEAVCComposeTop@@@Z
+ * Callees:
+ *     ?MilInstrumentationCheckHR_MaybeFailFast@@YAXKQEBJIJIPEAX@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CDirectFlipInfo::GetDeviceTarget(CDirectFlipInfo *this, struct IDeviceTarget **a2)
+{
+  __int64 v4; // rcx
+  __int64 (__fastcall ***v5)(_QWORD, GUID *, __int64 *); // rbx
+  signed __int32 v6; // eax
+  unsigned __int32 v7; // ebx
+  char *v8; // rdx
+  signed __int32 v9; // eax
+  __int64 v11; // [rsp+40h] [rbp+8h] BYREF
+
+  *a2 = 0LL;
+  v4 = *((_QWORD *)this + 2);
+  v11 = 0LL;
+  v5 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v4 + 48LL))(v4);
+  if ( v11 )
+  {
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v11 + 16LL))(v11);
+  }
+  v6 = (**v5)(v5, &GUID_302508ed_c63d_40f8_af07_af5881d2df95, &v11);
+  v7 = v6;
+  if ( v6 < 0 )
+  {
+    MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v6, 0x152u, 0LL);
+  }
+  else
+  {
+    v8 = (char *)this + 32;
+    if ( *((_DWORD *)this + 13) != 3 )
+    {
+      v8 = 0LL;
+    }
+    v9 = (*(__int64 (__fastcall **)(__int64, char *, struct IDeviceTarget **))(*(_QWORD *)v11 + 32LL))(v11, v8, a2);
+    v7 = v9;
+    if ( v9 < 0 )
+    {
+      MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v9, 0x155u, 0LL);
+    }
+  }
+  if ( v11 )
+  {
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v11 + 16LL))(v11);
+  }
+  return v7;
+}

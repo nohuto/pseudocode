@@ -1,0 +1,106 @@
+/*
+ * XREFs of ??1CDirectAccessListener@DataModel@SystemSettings@@UEAA@XZ
+ * Callers:
+ *     ??_ECDirectAccessListener@DataModel@SystemSettings@@UEAAPEAXI@Z
+ * Callees:
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z
+ *     ?_Adjust_manually_vector_aligned@std@@YAXAEAPEAXAEA_K@Z
+ */
+
+void __fastcall SystemSettings::DataModel::CDirectAccessListener::~CDirectAccessListener(
+        SystemSettings::DataModel::CDirectAccessListener *this)
+{
+  void *v2; // rcx
+  unsigned __int64 v3; // rbx
+  void *v4; // rcx
+  void *v5; // rcx
+  CO_MTA_USAGE_COOKIE v6; // rcx
+  char *v7; // rcx
+  void *v8; // rcx
+  __int64 v9; // rdx
+  _QWORD **v10; // rcx
+  _QWORD *v11; // rcx
+  _QWORD *v12; // rbx
+  char *v13; // rcx
+  unsigned __int64 v14; // [rsp+30h] [rbp+8h] BYREF
+  void *Block; // [rsp+38h] [rbp+10h] BYREF
+
+  v2 = (void *)*((_QWORD *)this + 41);
+  if ( v2 )
+  {
+    CoTaskMemFree(v2);
+    *((_QWORD *)this + 41) = 0LL;
+  }
+  *((_QWORD *)this + 42) = 0LL;
+  v3 = 0LL;
+  for ( *((_QWORD *)this + 43) = 0LL; v3 < *((_QWORD *)this + 37); ++v3 )
+  {
+    CoTaskMemFree(*(LPVOID *)(*((_QWORD *)this + 36) + 8 * v3));
+  }
+  v4 = (void *)*((_QWORD *)this + 36);
+  if ( v4 )
+  {
+    CoTaskMemFree(v4);
+    *((_QWORD *)this + 36) = 0LL;
+  }
+  *((_QWORD *)this + 37) = 0LL;
+  *((_QWORD *)this + 39) = 0LL;
+  v5 = (void *)*((_QWORD *)this + 30);
+  if ( v5 )
+  {
+    CoTaskMemFree(v5);
+    *((_QWORD *)this + 30) = 0LL;
+  }
+  *((_QWORD *)this + 31) = 0LL;
+  *((_QWORD *)this + 32) = 0LL;
+  v6 = (CO_MTA_USAGE_COOKIE)*((_QWORD *)this + 27);
+  if ( v6 )
+  {
+    CoDecrementMTAUsage(v6);
+    *((_QWORD *)this + 27) = 0LL;
+  }
+  v7 = (char *)*((_QWORD *)this + 25);
+  *((_QWORD *)this + 25) = 0LL;
+  if ( (unsigned __int64)(v7 - 1) <= 0xFFFFFFFFFFFFFFFDuLL )
+  {
+    CloseHandle(v7);
+  }
+  DeleteCriticalSection((LPCRITICAL_SECTION)this + 4);
+  DeleteCriticalSection((LPCRITICAL_SECTION)((char *)this + 112));
+  v8 = (void *)*((_QWORD *)this + 8);
+  if ( v8 )
+  {
+    v9 = *((_QWORD *)this + 10) - (_QWORD)v8;
+    Block = (void *)*((_QWORD *)this + 8);
+    v14 = v9 & 0xFFFFFFFFFFFFFFF8uLL;
+    if ( (v9 & 0xFFFFFFFFFFFFFFF8uLL) >= 0x1000 )
+    {
+      std::_Adjust_manually_vector_aligned(&Block, &v14);
+      v8 = Block;
+    }
+    operator delete(v8);
+    *((_QWORD *)this + 8) = 0LL;
+    *((_QWORD *)this + 9) = 0LL;
+    *((_QWORD *)this + 10) = 0LL;
+  }
+  v10 = (_QWORD **)*((_QWORD *)this + 6);
+  *v10[1] = 0LL;
+  v11 = *v10;
+  if ( v11 )
+  {
+    do
+    {
+      v12 = (_QWORD *)*v11;
+      operator delete(v11);
+      v11 = v12;
+    }
+    while ( v12 );
+  }
+  operator delete(*((void **)this + 6));
+  v13 = (char *)*((_QWORD *)this + 2);
+  *((_QWORD *)this + 2) = 0LL;
+  if ( (unsigned __int64)(v13 - 1) <= 0xFFFFFFFFFFFFFFFDuLL )
+  {
+    CloseHandle(v13);
+  }
+}

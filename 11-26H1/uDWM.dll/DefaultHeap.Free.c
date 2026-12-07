@@ -1,0 +1,153 @@
+/*
+ * XREFs of ?Free@DefaultHeap@@SAXPEAX@Z
+ * Callers:
+ *     ??1CBitmapSourceArray@@QEAA@XZ
+ *     ??1CContactManager@@QEAA@XZ
+ *     ??1CDesktopManager@@EEAA@XZ
+ *     ??1CWindowData@@QEAA@XZ
+ *     ??1VisualCollection@@QEAA@XZ
+ *     ??3CDisplayBlackCurtainAnimatedVisual@@KAXPEAXAEBUnothrow_t@std@@@Z
+ *     ??_E?$CTimeline@I@@UEAAPEAXI@Z
+ *     ??_E?$CTimeline@M@@UEAAPEAXI@Z
+ *     ??_ECAccentAcrylicBlurBehind@@UEAAPEAXI@Z
+ *     ??_ECAccentTransition@@UEAAPEAXI@Z
+ *     ??_ECAnimatedTransitionVisual@@MEAAPEAXI@Z
+ *     ??_ECAnimationComponent@@UEAAPEAXI@Z
+ *     ??_ECBitmapSource@@MEAAPEAXI@Z
+ *     ??_ECBorderSprite@@UEAAPEAXI@Z
+ *     ??_ECContactStationaryVisual@@MEAAPEAXI@Z
+ *     ??_ECDCompDesktopThumbnail@@UEAAPEAXI@Z
+ *     ??_ECDesktopManager@@EEAAPEAXI@Z
+ *     ??_ECDesktopThumbnail@@MEAAPEAXI@Z
+ *     ??_ECDisplayAnimatedVisual@@MEAAPEAXI@Z
+ *     ??_ECDisplayDisconnectAnimatedVisual@@MEAAPEAXI@Z
+ *     ??_ECDisplayDuplicateAnimatedVisual@@MEAAPEAXI@Z
+ *     ??_ECDisplayExtendAnimatedVisual@@MEAAPEAXI@Z
+ *     ??_ECDisplaySecondaryOnlyToDuplicateAnimatedVisual@@MEAAPEAXI@Z
+ *     ??_ECDisplaySecondaryOnlyToExtendAnimatedVisual@@MEAAPEAXI@Z
+ *     ??_ECFindMyMouseVisual@@UEAAPEAXI@Z
+ *     ??_ECFullScreenMagnifier@@EEAAPEAXI@Z
+ *     ??_ECGlobalLightSet@@EEAAPEAXI@Z
+ *     ??_ECIconicBitmapRegistry@@UEAAPEAXI@Z
+ *     ??_ECIconicSprite@@UEAAPEAXI@Z
+ *     ??_ECImmersiveWindowIconic@@MEAAPEAXI@Z
+ *     ??_ECLegacyNonClientBackground@@UEAAPEAXI@Z
+ *     ??_ECLivePreviewTimeline@@UEAAPEAXI@Z
+ *     ??_ECMagnifierControl@@EEAAPEAXI@Z
+ *     ??_ECMicaSystemBackdropVisual@@UEAAPEAXI@Z
+ *     ??_ECNineGridVisual@@UEAAPEAXI@Z
+ *     ??_ECPrimitiveGroupVisual@@MEAAPEAXI@Z
+ *     ??_ECProjectionBorderVisualShim@@UEAAPEAXI@Z
+ *     ??_ECRotateTransformProxy@@UEAAPEAXI@Z
+ *     ??_ECSecondaryWindowRepresentation@@MEAAPEAXI@Z
+ *     ??_ECThemePartPrimitive@@MEAAPEAXI@Z
+ *     ??_ECThumbnailAnimatedVisual@@UEAAPEAXI@Z
+ *     ??_ECThumbnailVisual@@MEAAPEAXI@Z
+ *     ??_ECTouchPressHoldVisual@@MEAAPEAXI@Z
+ *     ??_ECTransitionWindowSnapshot@@MEAAPEAXI@Z
+ *     ??_ECVirtualDesktopThumbnail@@UEAAPEAXI@Z
+ *     ??_ECVirtualDesktopThumbnailCVI@@UEAAPEAXI@Z
+ *     ??_ECVisual@@MEAAPEAXI@Z
+ *     ??_ECWindowIconic@@MEAAPEAXI@Z
+ *     ??_ECWindowList@@UEAAPEAXI@Z
+ *     ??_ECWindowTarget@@UEAAPEAXI@Z
+ *     ??_GCAccent@@MEAAPEAXI@Z
+ *     ??_GCAcrylicSheet@@EEAAPEAXI@Z
+ *     ??_GCAcrylicSystemBackdropVisual@@UEAAPEAXI@Z
+ *     ??_GCBaseRenderTargetProxy@@UEAAPEAXI@Z
+ *     ??_GCButton@@MEAAPEAXI@Z
+ *     ??_GCButtonGlyph@@MEAAPEAXI@Z
+ *     ??_GCButtonVisual@@MEAAPEAXI@Z
+ *     ??_GCCaptureBorderVisual@@UEAAPEAXI@Z
+ *     ??_GCClientArea@@MEAAPEAXI@Z
+ *     ??_GCColorPrimitive@@MEAAPEAXI@Z
+ *     ??_GCCompositor@@MEAAPEAXI@Z
+ *     ??_GCContainerVisual@@MEAAPEAXI@Z
+ *     ??_GCContainerVisualProxy@@UEAAPEAXI@Z
+ *     ??_GCDCompDesktopThumbnailCVI@@UEAAPEAXI@Z
+ *     ??_GCDDisplayManager@@EEAAPEAXI@Z
+ *     ??_GCDesktopThumbnailCVIVisual@@MEAAPEAXI@Z
+ *     ??_GCDirectTouchVisual@@MEAAPEAXI@Z
+ *     ??_GCDisplayBlackCurtainAnimatedVisual@@MEAAPEAXI@Z
+ *     ??_GCDisplayDuplicateToExtendAnimatedVisual@@MEAAPEAXI@Z
+ *     ??_GCDisplayExtendToDuplicateAnimatedVisual@@MEAAPEAXI@Z
+ *     ??_GCDisplayMixedModeAnimatedVisual@@MEAAPEAXI@Z
+ *     ??_GCDisplaySecondaryOnlyAnimatedVisual@@MEAAPEAXI@Z
+ *     ??_GCDWMDXGIEnumeration@@MEAAPEAXI@Z
+ *     ??_GCDWriteText@@UEAAPEAXI@Z
+ *     ??_GCFlickVisual@@MEAAPEAXI@Z
+ *     ??_GCGlobalTimeTrackVisual@@MEAAPEAXI@Z
+ *     ??_GCGraphicsDeviceManager@@MEAAPEAXI@Z
+ *     ??_GCIconicAnimatedVisual@@MEAAPEAXI@Z
+ *     ??_GCImage@@UEAAPEAXI@Z
+ *     ??_GCImmersiveIconicBitmapRegistry@@UEAAPEAXI@Z
+ *     ??_GCIndirectTouchVisual@@MEAAPEAXI@Z
+ *     ??_GCLivePreview@@MEAAPEAXI@Z
+ *     ??_GCLoginTransition@@QEAAPEAXI@Z
+ *     ??_GCMagnifier@@EEAAPEAXI@Z
+ *     ??_GCNineGridImagePrimitive@@MEAAPEAXI@Z
+ *     ??_GCPenBarrelKeyVisual@@MEAAPEAXI@Z
+ *     ??_GCPenPressHoldVisual@@MEAAPEAXI@Z
+ *     ??_GCPerMonitorDesktopThumbnail@@EEAAPEAXI@Z
+ *     ??_GCPressTapVisual@@MEAAPEAXI@Z
+ *     ??_GCProjectedShadowScene@@MEAAPEAXI@Z
+ *     ??_GCProjectionBorderVisual@@UEAAPEAXI@Z
+ *     ??_GCPropertyChangeRecord@CWindowPropertyTracker@@QEAAPEAXI@Z
+ *     ??_GCSolidRectangleVisual@@UEAAPEAXI@Z
+ *     ??_GCSpriteVisualProxy@@UEAAPEAXI@Z
+ *     ??_GCTetherVisual@@MEAAPEAXI@Z
+ *     ??_GCThumbnailTransition@@UEAAPEAXI@Z
+ *     ??_GCTopLevelWindow3D@@MEAAPEAXI@Z
+ *     ??_GCTopLevelWindow@@EEAAPEAXI@Z
+ *     ??_GCTouchDragVisual@@MEAAPEAXI@Z
+ *     ??_GCTouchVisual@@MEAAPEAXI@Z
+ *     ??_GCVisualProxy@@UEAAPEAXI@Z
+ *     ??_GCWindowBackgroundTreatmentVisual@@UEAAPEAXI@Z
+ *     ??_GCWindowBorder@@UEAAPEAXI@Z
+ *     ??_GCWindowData@@QEAAPEAXI@Z
+ *     ??_GCWindowSnapshot@@MEAAPEAXI@Z
+ *     ?_AnimateOpaqueVisuals@CLivePreview@@AEAAJXZ
+ *     ?_CollectWindows@CLivePreview@@AEAAJXZ
+ *     ?_StartAnimateOpaqueVisuals@CLivePreview@@AEAAJAEBV?$DynArray@PEAVCWindowData@@$0A@@@_N@Z
+ *     ?ActivateLivePreview@CDesktopManager@@SAJPEAULivePreviewRequest@@@Z
+ *     ?CleanupThemeStatics@CTopLevelWindow@@SAXXZ
+ *     ?CreateGeometryFromHRGN@ResourceHelper@@SAJPEAUHRGN__@@PEAPEAVCRgnGeometryProxy@@@Z
+ *     ?DestroyPendingSprites@CWindowList@@QEAAXXZ
+ *     ?FireTimeEvents@CDesktopManager@@AEAAJPEA_N@Z
+ *     ?FreeTableData@?$CGenericTableMap@W4IMMERSIVE_COLOR_TYPE@@UColorData@ColorCache@@@@CAXPEAU_RTL_GENERIC_TABLE@@PEAX@Z
+ *     ?HandleFlickFeedbackMessage@CContactManager@@QEAAJ_NI@Z
+ *     ?HandleKeystateFeedbackMessage@CContactManager@@QEAAJ_NI@Z
+ *     ?ImmediateCancelLivePreview@CDesktopManager@@QEAAJXZ
+ *     ?ImmediateDestroyWindow@CWindowList@@AEAAXPEAVCWindowData@@@Z
+ *     ?IsEquivalentRotated@CDWMDisplaySet@@QEBA_NPEBV1@@Z
+ *     ?LoadFeedbackString@CContactManager@@IEAAPEAGPEAUHINSTANCE__@@HPEAH@Z
+ *     ?NotifyRepresentationChanged@CWindowData@@QEAAJXZ
+ *     ?PostActivateLivePreview@CDesktopManager@@QEAAJPEBUMILCMD_DWM_REDIRECTION_ACTIVATELIVEPREVIEW@@@Z
+ *     ?Release@CAnimationEngine@@UEAAKXZ
+ *     ?Release@CAnimationResource@@UEAAKXZ
+ *     ?Release@CDWMDisplay@@QEBAKXZ
+ *     ?ReleaseContents@CBitmapSourceArray@@QEAAX_N@Z
+ *     ?ReleaseMonitorRenderTargets@CDesktopManager@@AEAAJXZ
+ *     ?RemoveAll@VisualCollection@@QEAAXXZ
+ *     ?Reset@?$DynArray@PEAVCWindowData@@$0A@@@QEAAXH@Z
+ *     ?ScheduleAnimation@CDisplayAnimatedVisual@@IEAAJAEAV?$vector@V?$com_ptr_t@VCAnimatedTransitionVisual@@Uerr_returncode_policy@wil@@@wil@@V?$allocator@V?$com_ptr_t@VCAnimatedTransitionVisual@@Uerr_returncode_policy@wil@@@wil@@@std@@@std@@PEAUIAnimationListener@@HHPEAI@Z
+ *     ?ScheduleStartAnimation@CStoryboard@@QEAAJXZ
+ *     ?SetTitle@CWindowData@@QEAAJPEAGH@Z
+ *     ?ShrinkToSize@?$DynArrayImpl@$0A@@@IEAAXI@Z
+ *     ?StartAnimation@AnimatedTransitionVisualWrapper@implementation@Transitions@Udwm@winrt@@QEAAXHH@Z
+ *     ?StartAnimation@CLoginTransition@@QEAAJHPEAVCVisual@@0_K@Z
+ *     ?ValidateVisual@CTopLevelWindow@@UEAAJXZ
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall DefaultHeap::Free(void *lpMem)
+{
+  HANDLE ProcessHeap; // rax
+
+  if ( lpMem )
+  {
+    ProcessHeap = GetProcessHeap();
+    HeapFree(ProcessHeap, 0, lpMem);
+  }
+}

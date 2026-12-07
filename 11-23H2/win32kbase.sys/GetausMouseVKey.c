@@ -1,0 +1,16 @@
+/*
+ * XREFs of GetausMouseVKey
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void *__fastcall GetausMouseVKey(_QWORD *a1)
+{
+  void *result; // rax
+
+  result = &ausMouseVKey;
+  *a1 = &ausMouseVKey;
+  return result;
+}

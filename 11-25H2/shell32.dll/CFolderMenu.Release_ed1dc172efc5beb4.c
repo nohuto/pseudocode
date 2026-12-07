@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?Release@CFolderMenu@@WBI@EAAKXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Release@CFolderMenu@@UEAAKXZ
+ */
+
+__int64 __fastcall CFolderMenu::Release(__int64 a1)
+{
+  return CFolderMenu::Release((CFolderMenu *)(a1 - 24));
+}

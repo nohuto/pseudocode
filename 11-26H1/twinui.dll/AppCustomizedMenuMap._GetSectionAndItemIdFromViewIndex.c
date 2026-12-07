@@ -1,0 +1,37 @@
+/*
+ * XREFs of ?_GetSectionAndItemIdFromViewIndex@AppCustomizedMenuMap@@AEAA_NAEBV?$vector@V?$shared_ptr@VMenuSection@@@std@@V?$allocator@V?$shared_ptr@VMenuSection@@@std@@@2@@std@@IPEAI1@Z
+ * Callers:
+ *     ?SetActiveToolIndex@AppCustomizedMenuMap@@QEAAJPEAUHWND__@@I@Z
+ * Callees:
+ *     ?_GetSectionAndItemIndexFromViewIndex@AppCustomizedMenuMap@@AEAA_NAEBV?$vector@V?$shared_ptr@VMenuSection@@@std@@V?$allocator@V?$shared_ptr@VMenuSection@@@std@@@2@@std@@IPEAI1@Z
+ */
+
+char __fastcall AppCustomizedMenuMap::_GetSectionAndItemIdFromViewIndex(
+        __int64 a1,
+        __int64 *a2,
+        unsigned int a3,
+        _DWORD *a4,
+        _DWORD *a5)
+{
+  _DWORD *v5; // rsi
+  char SectionAndItemIndexFromViewIndex; // r9
+  __int64 v9; // rax
+  unsigned int v11; // [rsp+40h] [rbp+8h] BYREF
+  int v12; // [rsp+44h] [rbp+Ch]
+  unsigned int v13; // [rsp+58h] [rbp+20h] BYREF
+
+  v12 = HIDWORD(a1);
+  v5 = a5;
+  *a4 = 0;
+  v11 = 0;
+  v13 = 0;
+  *v5 = 0;
+  SectionAndItemIndexFromViewIndex = AppCustomizedMenuMap::_GetSectionAndItemIndexFromViewIndex(a1, a2, a3, &v11, &v13);
+  if ( SectionAndItemIndexFromViewIndex )
+  {
+    v9 = 2LL * v11;
+    *a4 = **(_DWORD **)(*a2 + 16LL * v11);
+    *v5 = *(_DWORD *)(168LL * v13 + *(_QWORD *)(*(_QWORD *)(*a2 + 8 * v9) + 8LL));
+  }
+  return SectionAndItemIndexFromViewIndex;
+}

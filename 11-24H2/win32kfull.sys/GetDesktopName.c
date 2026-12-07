@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?GetDesktopName@@YAPEBGPEAUtagDESKTOP@@@Z
+ * Callers:
+ *     ?DestroyDesktop@@YAHPEAUtagDESKTOP@@@Z
+ *     ?DestroyPendingDesktops@@YAXPEAUtagTHREADINFO@@PEAUtagTERMINAL@@@Z
+ * Callees:
+ *     <none>
+ */
+
+const unsigned __int16 *__fastcall GetDesktopName(PVOID Object)
+{
+  __int64 UserSessionState; // rax
+  __int64 v3; // rbx
+  ULONG ReturnLength; // [rsp+30h] [rbp+8h] BYREF
+
+  UserSessionState = W32GetUserSessionState(Object);
+  ReturnLength = 198;
+  v3 = UserSessionState;
+  if ( !Object
+    || ObQueryNameString(Object, (POBJECT_NAME_INFORMATION)(UserSessionState + 50504), 0xC6u, &ReturnLength) < 0 )
+  {
+    return L"null";
+  }
+  *(_WORD *)(*(_QWORD *)(v3 + 50512) + 2 * ((unsigned __int64)*(unsigned __int16 *)(v3 + 50504) >> 1)) = 0;
+  return *(const unsigned __int16 **)(v3 + 50512);
+}

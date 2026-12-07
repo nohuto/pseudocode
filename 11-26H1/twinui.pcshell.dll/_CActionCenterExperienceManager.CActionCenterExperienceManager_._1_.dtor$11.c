@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CActionCenterExperienceManager::CActionCenterExperienceManager_::_1_::dtor$11
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1SmartCookie@@QEAA@XZ
+ */
+
+void __fastcall CActionCenterExperienceManager::CActionCenterExperienceManager_::_1_::dtor_11(__int64 a1, __int64 a2)
+{
+  SmartCookie::~SmartCookie((SmartCookie *)(*(_QWORD *)(a2 + 48) + 456LL));
+}

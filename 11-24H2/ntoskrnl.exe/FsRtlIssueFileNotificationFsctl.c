@@ -1,0 +1,57 @@
+/*
+ * XREFs of FsRtlIssueFileNotificationFsctl
+ * Callers:
+ *     IopInitializeCrashDump
+ *     MiCreatePagingFile
+ *     PopCreateHiberFile
+ *     PopResizeHiberFile
+ * Callees:
+ *     __security_check_cookie
+ *     IoBuildDeviceIoControlRequest
+ *     IofCallDriver
+ *     IoGetRelatedDeviceObject
+ *     KeInitializeEvent
+ *     KeWaitForSingleObject
+ */
+
+NTSTATUS __fastcall FsRtlIssueFileNotificationFsctl(PFILE_OBJECT FileObject, __int64 a2, __int128 *a3)
+{
+  struct _DEVICE_OBJECT *RelatedDeviceObject; // rdi
+  PIRP v6; // rax
+  IRP *v7; // rdx
+  NTSTATUS result; // eax
+  __int128 v9; // xmm0
+  struct _IO_STACK_LOCATION *CurrentStackLocation; // rax
+  _KEVENT Event; // [rsp+58h] [rbp+7h] BYREF
+  struct _IO_STATUS_BLOCK IoStatusBlock; // [rsp+70h] [rbp+1Fh] BYREF
+  _DWORD v13[2]; // [rsp+80h] [rbp+2Fh] BYREF
+  __int128 v14; // [rsp+88h] [rbp+37h]
+
+  memset(&Event, 0, sizeof(Event));
+  IoStatusBlock = 0LL;
+  v14 = 0LL;
+  KeInitializeEvent(&Event, NotificationEvent, 0);
+  RelatedDeviceObject = IoGetRelatedDeviceObject(FileObject);
+  v6 = IoBuildDeviceIoControlRequest(0x90204u, RelatedDeviceObject, 0LL, 0, 0LL, 0, 0, &Event, &IoStatusBlock);
+  v7 = v6;
+  if ( !v6 )
+  {
+    return STATUS_INSUFFICIENT_RESOURCES;
+  }
+  v9 = *a3;
+  v13[0] = 1;
+  v13[1] = 1;
+  v14 = v9;
+  v6->AssociatedIrp.MasterIrp = (struct _IRP *)v13;
+  CurrentStackLocation = v6->Tail.Overlay.CurrentStackLocation;
+  CurrentStackLocation[-1].FileObject = FileObject;
+  CurrentStackLocation[-1].MajorFunction = 13;
+  CurrentStackLocation[-1].Parameters.Create.Options = 24;
+  result = IofCallDriver(RelatedDeviceObject, v7);
+  if ( result == STATUS_PENDING )
+  {
+    KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
+    return IoStatusBlock.Status;
+  }
+  return result;
+}

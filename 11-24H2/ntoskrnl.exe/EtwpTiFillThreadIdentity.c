@@ -1,0 +1,35 @@
+/*
+ * XREFs of EtwpTiFillThreadIdentity
+ * Callers:
+ *     EtwpTimLogMitigationForProcess
+ *     EtwTiLogAllocExecVm
+ *     EtwTiLogImpersonateClient
+ *     EtwTiLogMapExecView
+ *     EtwTiLogProtectExecVm
+ *     EtwTiLogReadWriteVm
+ *     EtwTiLogSetContextThread
+ *     EtwTiLogSuspendResumeProcess
+ *     EtwTiLogSuspendResumeThread
+ *     EtwTiLogSyscallUsage
+ *     EtwTimLogProhibitChildProcessCreation
+ *     EtwTimLogProhibitLowILImageMap
+ *     EtwTimLogProhibitNonMicrosoftBinaries
+ *     NtMapViewOfSection
+ *     PsImpersonateClient
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall EtwpTiFillThreadIdentity(__int64 a1, __int64 a2)
+{
+  __int64 result; // rax
+
+  *(_DWORD *)(a1 + 12) = 0;
+  *(_QWORD *)a1 = a2 + 1296;
+  *(_DWORD *)(a1 + 8) = 4;
+  *(_DWORD *)(a1 + 28) = 0;
+  *(_QWORD *)(a1 + 16) = a2 + 1216;
+  result = 2LL;
+  *(_DWORD *)(a1 + 24) = 8;
+  return result;
+}

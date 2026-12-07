@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?UpdateBackdropFlags@CWindowBackgroundTreatment@@AEAAXXZ
+ * Callers:
+ *     ??0CWindowBackgroundTreatment@@AEAA@PEAVCComposition@@PEAVCBrush@@@Z
+ *     ?OnChanged@CWindowBackgroundTreatment@@UEAAHW4Flags@NotificationEventArgs@@PEAUIUnknown@@@Z
+ * Callees:
+ *     ?GetBrushGraph@CBrush@@QEAAPEAVCBrushRenderingGraph@@XZ
+ */
+
+void __fastcall CWindowBackgroundTreatment::UpdateBackdropFlags(CBrush **this, __int64 a2)
+{
+  struct CBrushRenderingGraph *BrushGraph; // rax
+  CBrush *v4; // rdx
+
+  BrushGraph = CBrush::GetBrushGraph(this[9], a2);
+  v4 = 0LL;
+  *((_BYTE *)this + 302) = 0;
+  if ( BrushGraph )
+  {
+    if ( this != (CBrush **)-302LL )
+    {
+      *((_BYTE *)this + 302) = *((_BYTE *)BrushGraph + 196);
+    }
+    v4 = (CBrush *)*((_QWORD *)BrushGraph + 26);
+  }
+  this[38] = v4;
+}

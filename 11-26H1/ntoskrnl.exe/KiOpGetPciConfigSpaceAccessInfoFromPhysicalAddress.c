@@ -1,0 +1,26 @@
+/*
+ * XREFs of KiOpGetPciConfigSpaceAccessInfoFromPhysicalAddress
+ * Callers:
+ *     KiOpPciConfigSpaceAccessCommon
+ * Callees:
+ *     _guard_dispatch_icall_no_overrides
+ */
+
+__int64 __fastcall KiOpGetPciConfigSpaceAccessInfoFromPhysicalAddress(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4,
+        __int64 a5,
+        int *a6)
+{
+  __int16 v6; // bx
+
+  v6 = a1;
+  if ( !off_140E00CC0[0] || !(unsigned __int8)guard_dispatch_icall_no_overrides(a1) )
+  {
+    return 3221225473LL;
+  }
+  *a6 = v6 & 0xFFF;
+  return 0LL;
+}

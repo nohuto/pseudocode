@@ -1,0 +1,48 @@
+/*
+ * XREFs of ?CaptureUsermodeParameters@QueryFontFileRequest@@UEAAXPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     memmove
+ */
+
+void __fastcall QueryFontFileRequest::CaptureUsermodeParameters(QueryFontFileRequest *this, void *a2)
+{
+  int v4; // ecx
+  int v5; // [rsp+48h] [rbp+10h] BYREF
+  void *Src; // [rsp+50h] [rbp+18h] BYREF
+
+  Src = 0LL;
+  v5 = 0;
+  GreProbeAndReadFromUntrustedVa((__int64)&Src, 8LL, (__int64)a2 + 16, 8LL, 1LL);
+  GreProbeAndReadFromUntrustedVa((__int64)&v5, 4LL, (__int64)a2 + 24, 4LL, 1LL);
+  v4 = v5;
+  if ( v5 >= 0 && Src == *((void **)this + 9) )
+  {
+    if ( *((_DWORD *)this + 12) == 1 )
+    {
+      if ( (v5 & 1) != 0 )
+      {
+        return;
+      }
+      if ( *((_QWORD *)this + 7) )
+      {
+        if ( (unsigned int)v5 > *((_DWORD *)this + 13) )
+        {
+          return;
+        }
+        if ( v5 > 0 )
+        {
+          memmove(*((void **)this + 7), Src, v5);
+          *(_WORD *)(*((_QWORD *)this + 7) + 2 * ((unsigned __int64)v5 >> 1) - 2) = 0;
+          v4 = v5;
+        }
+      }
+    }
+    else if ( *((_DWORD *)this + 12) != 2 )
+    {
+      return;
+    }
+    *((_DWORD *)this + 16) = v4;
+  }
+}

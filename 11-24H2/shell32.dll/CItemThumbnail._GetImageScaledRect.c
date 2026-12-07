@@ -1,0 +1,67 @@
+/*
+ * XREFs of ?_GetImageScaledRect@CItemThumbnail@@AEAAJPEAUIImageList2@@HUtagSIZE@@PEAUtagRECT@@@Z
+ * Callers:
+ *     ?Draw@CItemThumbnail@@UEAAJPEAUHDC__@@PEBUtagRECT@@H@Z
+ * Callees:
+ *     ?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_61136950@@@details@wil@@QEAA_NXZ
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CItemThumbnail::_GetImageScaledRect(
+        CItemThumbnail *this,
+        struct IImageList2 *a2,
+        unsigned int a3,
+        struct tagSIZE a4,
+        LPRECT lprc)
+{
+  _DWORD *v8; // rax
+  int v9; // r9d
+  int yBottom; // eax
+  int v12; // [rsp+30h] [rbp-20h] BYREF
+  int v13; // [rsp+34h] [rbp-1Ch] BYREF
+  int xRight[2]; // [rsp+38h] [rbp-18h] BYREF
+
+  v13 = 0;
+  v12 = 0;
+  *(struct tagSIZE *)xRight = a4;
+  if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_61136950>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_61136950>::GetImpl'::`2'::impl) )
+  {
+    if ( (*((_BYTE *)this + 56) & 0x20) != 0 )
+    {
+      v8 = (_DWORD *)*((_QWORD *)this + 10);
+      if ( v8 )
+      {
+        if ( *v8 == 1 )
+        {
+          v9 = *((_DWORD *)this + 26) - *((_DWORD *)this + 24);
+          if ( v9 > 0 )
+          {
+            yBottom = *((_DWORD *)this + 27) - *((_DWORD *)this + 25);
+            if ( yBottom > 0 )
+            {
+              goto LABEL_11;
+            }
+          }
+        }
+      }
+    }
+  }
+  if ( ((int (__fastcall *)(struct IImageList2 *, _QWORD, _QWORD, int *, int *))a2->lpVtbl->GetOriginalSize)(
+         a2,
+         a3,
+         0LL,
+         &v13,
+         &v12) >= 0
+    || ((int (__fastcall *)(struct IImageList2 *, int *, int *))a2->lpVtbl->GetIconSize)(a2, &v13, &v12) >= 0 )
+  {
+    v9 = v13;
+    yBottom = v12;
+LABEL_11:
+    SetRect(lprc, 0, 0, v9, yBottom);
+    CalculateAspectRatio((LPWSTR)xRight);
+    return 0LL;
+  }
+  SetRect(lprc, 0, 0, xRight[0], xRight[1]);
+  return 0LL;
+}

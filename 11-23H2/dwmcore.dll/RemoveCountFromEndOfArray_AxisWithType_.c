@@ -1,0 +1,32 @@
+/*
+ * XREFs of RemoveCountFromEndOfArray_AxisWithType_
+ * Callers:
+ *     ?ProcessInteractionTree@CGestureTargetingManager@@CAJPEBUIManipulationContext@@PEAUIInteractionResource@@W4InputType@@PEAUInteractionAxisGroup@@3PEAV?$DynArray@PEAUInteractionConfigurationGroup@@$0A@@@PEAUInteractionAxis@@PEAW4InteractionState@@PEAPEAU3@7@Z
+ * Callees:
+ *     ?MilInstrumentationCheckHR_MaybeFailFast@@YAXKQEBJIJIPEAX@Z
+ */
+
+void __fastcall RemoveCountFromEndOfArray_AxisWithType_(int a1, __int64 a2)
+{
+  int v3; // ebx
+  __int64 v4; // rcx
+
+  if ( a1 )
+  {
+    v3 = a1;
+    do
+    {
+      v4 = *(unsigned int *)(a2 + 24);
+      if ( (_DWORD)v4 )
+      {
+        *(_DWORD *)(a2 + 24) = v4 - 1;
+      }
+      else
+      {
+        MilInstrumentationCheckHR_MaybeFailFast(v4, 0LL, 0, 0x80070057, 0x19Cu, 0LL);
+      }
+      --v3;
+    }
+    while ( v3 );
+  }
+}

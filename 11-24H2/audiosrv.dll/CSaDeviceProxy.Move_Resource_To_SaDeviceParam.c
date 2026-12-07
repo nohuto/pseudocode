@@ -1,0 +1,54 @@
+/*
+ * XREFs of ?Move_Resource_To_SaDeviceParam@CSaDeviceProxy@@UEAAXPEAUSaDeviceParams@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0CResourcePriorityTracker@@QEAA@K@Z
+ *     ??0last_error_context@wil@@QEAA@XZ
+ *     ??1last_error_context@wil@@QEAA@XZ
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ?Free@?$CAutoPtr@VCResourcePriorityTracker@@@ATL@@QEAAXXZ
+ *     ?ReleaseAudioResourceHandle@@YAX_K@Z
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall CSaDeviceProxy::Move_Resource_To_SaDeviceParam(CSaDeviceProxy *this, _RTL_CRITICAL_SECTION **a2)
+{
+  char *v4; // rdi
+  __int64 v5; // rax
+  CResourcePriorityTracker *v6; // rax
+  _RTL_CRITICAL_SECTION *v7; // rbp
+  __int64 v8; // rdi
+  char v9; // [rsp+30h] [rbp+8h] BYREF
+
+  if ( *((_QWORD *)this + 7) )
+  {
+    if ( *((_QWORD *)this + 6) )
+    {
+      v4 = (char *)(a2 + 13);
+      if ( a2[13] )
+      {
+        ATL::CAutoPtr<CResourcePriorityTracker>::Free(a2 + 13);
+      }
+      v5 = *((_QWORD *)this + 6);
+      *((_QWORD *)this + 6) = 0LL;
+      *(_QWORD *)v4 = v5;
+      v6 = (CResourcePriorityTracker *)operator new(0x40uLL, (const struct std::nothrow_t *)&std::nothrow);
+      if ( v6 )
+      {
+        v6 = CResourcePriorityTracker::CResourcePriorityTracker(v6, *(_DWORD *)(*(_QWORD *)v4 + 56LL));
+      }
+      *((_QWORD *)this + 6) = v6;
+    }
+    v7 = (_RTL_CRITICAL_SECTION *)*((_QWORD *)this + 7);
+    v8 = (__int64)a2[12];
+    if ( v8 )
+    {
+      wil::last_error_context::last_error_context((wil::last_error_context *)&v9);
+      ReleaseAudioResourceHandle(v8);
+      wil::last_error_context::~last_error_context((wil::last_error_context *)&v9);
+    }
+    a2[12] = v7;
+    *((_QWORD *)this + 7) = 0LL;
+  }
+}

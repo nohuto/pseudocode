@@ -1,0 +1,36 @@
+/*
+ * XREFs of Control_ProcessTransferCompletion
+ * Callers:
+ *     Control_WdfEvtDpcForTransferCompletion
+ *     Control_WdfEvtWorkItemForTransferCompletion
+ * Callees:
+ *     _guard_dispatch_icall_nop
+ *     Control_Transfer_CompleteCancelable
+ *     TR_TransfersReclaimed
+ */
+
+void __fastcall Control_ProcessTransferCompletion(__int64 a1)
+{
+  bool v1; // di
+  __int64 v2; // rbx
+  KIRQL v3; // al
+  bool v4; // zf
+
+  v1 = 0;
+  v2 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, void *))(WdfFunctions_01023 + 1616))(
+         WdfDriverGlobals,
+         a1,
+         off_1C0065388);
+  v3 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(v2 + 96));
+  v4 = *(_QWORD *)(v2 + 344) == 0LL;
+  *(_BYTE *)(v2 + 104) = v3;
+  if ( !v4 && (int)Control_Transfer_CompleteCancelable((_QWORD *)v2) >= 0 )
+  {
+    v1 = (*(_BYTE *)(v2 + 352) & 2) != 0;
+  }
+  KeReleaseSpinLock((PKSPIN_LOCK)(v2 + 96), *(_BYTE *)(v2 + 104));
+  if ( v1 )
+  {
+    TR_TransfersReclaimed(v2);
+  }
+}

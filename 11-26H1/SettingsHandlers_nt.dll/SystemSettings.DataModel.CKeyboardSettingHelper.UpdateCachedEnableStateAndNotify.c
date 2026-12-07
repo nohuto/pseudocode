@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?UpdateCachedEnableStateAndNotify@CKeyboardSettingHelper@DataModel@SystemSettings@@UEAAX_N@Z
+ * Callers:
+ *     ?UpdateCachedEnableStateAndNotify@CFilterKeyboardSettingHelper@DataModel@SystemSettings@@UEAAX_N@Z
+ * Callees:
+ *     ??$_Notify@V_lambda_dc161c2385f253b892df8be3f78e6a7d_@@@?$CSingletonHelper@W4EThemeOperation@DataModel@SystemSettings@@@DataModel@SystemSettings@@AEAAXAEBV_lambda_dc161c2385f253b892df8be3f78e6a7d_@@@Z
+ */
+
+void __fastcall SystemSettings::DataModel::CKeyboardSettingHelper::UpdateCachedEnableStateAndNotify(
+        SystemSettings::DataModel::CKeyboardSettingHelper *this,
+        char a2)
+{
+  unsigned int *v2; // [rsp+30h] [rbp+8h] BYREF
+  int v3; // [rsp+38h] [rbp+10h] BYREF
+
+  if ( *((_BYTE *)this + 264) == a2 )
+  {
+    v3 = 4;
+  }
+  else
+  {
+    *((_BYTE *)this + 264) = a2;
+    v3 = 0;
+  }
+  v2 = (unsigned int *)&v3;
+  SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::DataModel::EThemeOperation>::_Notify<_lambda_dc161c2385f253b892df8be3f78e6a7d_>(
+    (__int64)this + 32,
+    &v2);
+}

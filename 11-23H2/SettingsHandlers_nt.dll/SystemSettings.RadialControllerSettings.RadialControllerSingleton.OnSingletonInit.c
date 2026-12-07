@@ -1,0 +1,92 @@
+/*
+ * XREFs of ?OnSingletonInit@RadialControllerSingleton@RadialControllerSettings@SystemSettings@@MEAAJXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0?$ActivityBase@VInputDialTelemetry@InputDial@@$00$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA@PEBD_N@Z
+ *     ??1SettingsSingletonInitActivity@InputDialTelemetry@InputDial@@QEAA@XZ
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ??R?$default_delete@VApplicationHelpers@RadialControllerSettings@SystemSettings@@@std@@QEBAXPEAVApplicationHelpers@RadialControllerSettings@SystemSettings@@@Z
+ *     ?BeginCdsLoadAsyncEvents@RadialControllerSingleton@RadialControllerSettings@SystemSettings@@AEAAJXZ
+ *     ?Info@InputDialTraceProvider@InputDial@@SAXPEBD0I0ZZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?StartActivity@SettingsSingletonInitActivity@InputDialTelemetry@InputDial@@QEAAXXZ
+ *     ?Stop@?$ActivityBase@VInputDialTelemetry@InputDial@@$00$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAAXJ@Z
+ *     __security_check_cookie
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall SystemSettings::RadialControllerSettings::RadialControllerSingleton::OnSingletonInit(
+        SystemSettings::RadialControllerSettings::RadialControllerSingleton *this)
+{
+  _QWORD *v2; // rax
+  __int64 v3; // rcx
+  __int64 *v4; // rdx
+  unsigned int v5; // ebx
+  __int64 v6; // r9
+  __int64 v7; // rdx
+  int AsyncEvents; // eax
+  int v9; // edx
+  int v11[2]; // [rsp+20h] [rbp-158h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+178h] [rbp+0h]
+
+  InputDial::InputDialTraceProvider::Info(
+    "shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\radialcontrollersingleton.cpp",
+    "na",
+    141,
+    "OnSingletonInit");
+  wil::ActivityBase<InputDial::InputDialTelemetry,1,0,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<InputDial::InputDialTelemetry,1,0,5,0,_TlgReflectorTag_Param0IsProviderType>(
+    (struct wil::details::IFailureCallback *)v11,
+    (__int64)"SettingsSingletonInitActivity");
+  *(_QWORD *)v11 = &InputDial::InputDialTelemetry::SettingsSingletonInitActivity::`vftable';
+  InputDial::InputDialTelemetry::SettingsSingletonInitActivity::StartActivity((InputDial::InputDialTelemetry::SettingsSingletonInitActivity *)v11);
+  if ( *((_QWORD *)this + 56) )
+  {
+    goto LABEL_8;
+  }
+  v2 = operator new(16LL, (const struct std::nothrow_t *)&std::nothrow);
+  if ( v2 )
+  {
+    *v2 = 0LL;
+    v2[1] = 0LL;
+  }
+  v4 = (__int64 *)*((_QWORD *)this + 56);
+  *((_QWORD *)this + 56) = v2;
+  if ( v4 )
+  {
+    std::default_delete<SystemSettings::RadialControllerSettings::ApplicationHelpers>::operator()(v3, v4);
+  }
+  if ( *((_QWORD *)this + 56) )
+  {
+LABEL_8:
+    AsyncEvents = SystemSettings::RadialControllerSettings::RadialControllerSingleton::BeginCdsLoadAsyncEvents(this);
+    v5 = AsyncEvents;
+    if ( AsyncEvents >= 0 )
+    {
+      wil::ActivityBase<InputDial::InputDialTelemetry,1,0,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop(v11, v9);
+      InputDial::InputDialTraceProvider::Info(
+        "shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\radialcontrollersingleton.cpp",
+        "na",
+        154,
+        "OnSingletonInit: exit");
+      v5 = 0;
+      goto LABEL_12;
+    }
+    v6 = (unsigned int)AsyncEvents;
+    v7 = 151LL;
+  }
+  else
+  {
+    v5 = -2147024882;
+    v6 = 2147942414LL;
+    v7 = 148LL;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    v7,
+    (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\radialcontrollersingleton.cpp",
+    (const char *)v6);
+LABEL_12:
+  InputDial::InputDialTelemetry::SettingsSingletonInitActivity::~SettingsSingletonInitActivity((InputDial::InputDialTelemetry::SettingsSingletonInitActivity *)v11);
+  return v5;
+}

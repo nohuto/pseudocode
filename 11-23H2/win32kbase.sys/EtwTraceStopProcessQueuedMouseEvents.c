@@ -1,0 +1,18 @@
+/*
+ * XREFs of EtwTraceStopProcessQueuedMouseEvents
+ * Callers:
+ *     ?ProcessMouseEvent@CMouseProcessor@@QEAAXXZ
+ * Callees:
+ *     McTemplateK0_EtwWriteTransfer
+ */
+
+NTSTATUS __fastcall EtwTraceStopProcessQueuedMouseEvents(__int64 a1)
+{
+  NTSTATUS result; // eax
+
+  if ( (Microsoft_Windows_Win32kEnableBits & 0x20000000) != 0 )
+  {
+    return McTemplateK0_EtwWriteTransfer(a1, &StopProcessQueuedMouseEvents, &W32kControlGuid);
+  }
+  return result;
+}

@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?IsIndexerSupportedDriveType@@YAHPEBG@Z
+ * Callers:
+ *     ?CanIndexLocation@@YAHPEAUIShellItem@@PEAW4AIETYPE@@@Z
+ * Callees:
+ *     __security_check_cookie
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall IsIndexerSupportedDriveType(const unsigned __int16 *a1)
+{
+  unsigned int v1; // ebx
+  UINT v2; // edi
+  UINT DriveTypeW; // eax
+  WCHAR szVolumePathName[264]; // [rsp+20h] [rbp-228h] BYREF
+
+  v1 = 0;
+  if ( GetVolumePathNameW(a1, szVolumePathName, 0x104u) )
+  {
+    v2 = SetErrorMode(0x8001u);
+    DriveTypeW = GetDriveTypeW(szVolumePathName);
+    if ( DriveTypeW == 3
+      || DriveTypeW == 2 && !(unsigned int)SHWindowsPolicy((__int64)&POLID_DisableRemovableDriveIndexing) )
+    {
+      v1 = 1;
+    }
+    SetErrorMode(v2);
+  }
+  return v1;
+}

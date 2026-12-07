@@ -1,0 +1,106 @@
+/*
+ * XREFs of NtfsGatherAllocationInformationEx
+ * Callers:
+ *     NtfsQueryFsFullSizeInfoEx
+ * Callees:
+ *     NtfsAcquireExclusiveScbEx
+ *     NtfsAcquireSharedFcb
+ *     NtfsGetCallersUserId
+ *     NtfsGetRemainingQuota
+ *     NtfsQueryStoragePoolAvailableAllocation
+ *     NtfsReleaseFcbEx
+ *     NtfsScanEntireBitmap
+ */
+
+void __fastcall NtfsGatherAllocationInformationEx(_LIST_ENTRY *a1, __int64 a2, _QWORD *a3)
+{
+  char v6; // r12
+  __int64 v7; // rax
+  __int64 v8; // rcx
+  __int64 v9; // rax
+  __int64 v10; // rbx
+  _LIST_ENTRY *Flink; // rax
+  int CallersUserId; // eax
+  int v13; // ecx
+  unsigned __int64 v14; // rdx
+  unsigned __int64 v15; // rax
+  unsigned __int64 v16; // rdx
+  __int64 v17; // r8
+  _QWORD v18[8]; // [rsp+38h] [rbp-40h] BYREF
+  unsigned __int64 v19; // [rsp+98h] [rbp+20h] BYREF
+
+  v6 = 0;
+  if ( (*(_DWORD *)(a2 + 4504) & 0x20) != 0 )
+  {
+    NtfsAcquireSharedFcb((__int64)a1, *(_QWORD *)(*(_QWORD *)(a2 + 136) + 184LL), *(_QWORD *)(a2 + 136), 0);
+    v6 = 1;
+  }
+  NtfsAcquireExclusiveScbEx(a1, *(_QWORD *)(a2 + 72), 0);
+  if ( (*(_BYTE *)(a2 + 4) & 0x81) == 0x81 )
+  {
+    NtfsScanEntireBitmap((__int64 **)a1, a2, 10, 2);
+  }
+  v7 = *(_QWORD *)(a2 + 296);
+  *a3 = v7;
+  a3[3] = v7;
+  ExAcquireResourceSharedLite((PERESOURCE)(a2 + 10792), 1u);
+  KeAcquireGuardedMutex((PKGUARDED_MUTEX)(a2 + 720));
+  ExAcquireFastMutexUnsafe((PFAST_MUTEX)(a2 + 6376));
+  a3[7] = *(_QWORD *)(a2 + 328) + (*(__int64 *)(a2 + 328) >> 8) + *(_QWORD *)(a2 + 6368);
+  ExReleaseFastMutexUnsafe((PFAST_MUTEX)(a2 + 6376));
+  KeReleaseGuardedMutex((PKGUARDED_MUTEX)(a2 + 720));
+  a3[8] = *(_QWORD *)(a2 + 11288);
+  ExReleaseResourceLite((PERESOURCE)(a2 + 10792));
+  a3[6] = *(_QWORD *)(a2 + 296) - *(_QWORD *)(a2 + 304);
+  v8 = a3[7];
+  v9 = *(_QWORD *)(a2 + 304) - v8;
+  a3[1] = v9;
+  a3[4] = v9;
+  v10 = v8 + *(_QWORD *)(a2 + 296) - *(_QWORD *)(a2 + 304);
+  if ( (*(_DWORD *)(a2 + 4504) & 0x20) != 0 )
+  {
+    v19 = 0LL;
+    v18[0] = 0LL;
+    Flink = a1[6].Blink[11].Blink[3].Flink[2].Flink;
+    if ( !Flink || (CallersUserId = HIDWORD(Flink[5].Blink)) == 0 )
+    {
+      CallersUserId = NtfsGetCallersUserId(a1);
+    }
+    NtfsGetRemainingQuota((__int64)a1, CallersUserId, &v19, v18, 0LL);
+    v13 = *(_DWORD *)(a2 + 488);
+    v14 = v19 >> v13;
+    v19 = v14;
+    v15 = v18[0] >> v13;
+    v18[0] >>= v13;
+    if ( v14 < a3[4] )
+    {
+      a3[4] = v14;
+    }
+    if ( v15 < *(_QWORD *)(a2 + 296) )
+    {
+      a3[3] = v15;
+    }
+  }
+  if ( (*(_DWORD *)(a2 + 24) & 0x20000200) == 0x20000200 )
+  {
+    a3[9] = *(_QWORD *)(a2 + 288) - v10;
+    NtfsQueryStoragePoolAvailableAllocation(a1, a2, a3 + 10);
+    v16 = a3[10] + a3[9];
+    if ( v16 < a3[1] )
+    {
+      a3[1] = v16;
+      v17 = a3[7];
+      a3[2] = *(_QWORD *)(a2 + 304) - v16 - v17;
+      if ( a3[4] > v16 )
+      {
+        a3[4] = v16;
+        a3[5] = a3[3] - a3[6] - v16 - v17;
+      }
+    }
+  }
+  NtfsReleaseFcbEx((__int64)a1, *(_QWORD *)(*(_QWORD *)(a2 + 72) + 184LL), 0);
+  if ( v6 )
+  {
+    NtfsReleaseFcbEx((__int64)a1, *(_QWORD *)(*(_QWORD *)(a2 + 136) + 184LL), 0);
+  }
+}

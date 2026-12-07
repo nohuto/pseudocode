@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?GetPriorityClass@VIDMM_SEGMENT@@SA?AW4_VIDMM_ALLOCATION_PRIORITY_CLASS@@K@Z
+ * Callers:
+ *     ?AddCommitment@VIDMM_PROCESS@@QEAAXPEAU_VIDMM_DEVICE_COMMITMENT_INFO@@KPEAVVIDMM_SEGMENT@@EPEAU_VIDMM_GLOBAL_ALLOC@@@Z
+ *     ?EvictResource@VIDMM_APERTURE_SEGMENT@@UEAAXPEAU_VIDMM_GLOBAL_ALLOC@@EEEPEAU_VIDMM_LOCAL_ALLOC@@@Z
+ *     ?EvictResource@VIDMM_MEMORY_SEGMENT@@UEAAXPEAU_VIDMM_GLOBAL_ALLOC@@EEEPEAU_VIDMM_LOCAL_ALLOC@@@Z
+ *     ?RemoveCommitment@VIDMM_PROCESS@@QEAAXPEAU_VIDMM_DEVICE_COMMITMENT_INFO@@KPEAVVIDMM_SEGMENT@@EPEAU_VIDMM_GLOBAL_ALLOC@@@Z
+ *     ?UpdateAllocationPriority@VIDMM_GLOBAL@@QEAAXPEAUVIDMM_ALLOC@@K@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall VIDMM_SEGMENT::GetPriorityClass(unsigned int a1)
+{
+  if ( a1 >= 0xC8000000 )
+  {
+    return 4LL;
+  }
+  if ( a1 >= 0xA0000000 )
+  {
+    return 3LL;
+  }
+  if ( a1 < 0x78000000 )
+  {
+    return a1 >= 0x50000000;
+  }
+  return 2LL;
+}

@@ -1,0 +1,58 @@
+/*
+ * XREFs of ACPIRootIrpCancelRemoveOrStopDevice
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ACPIDebugGetIrpText
+ *     ACPIInternalGetDeviceExtension
+ *     ACPIThermalAcquireCoolingInterfaces
+ *     WPP_RECORDER_SF_qsLqss
+ */
+
+__int64 __fastcall ACPIRootIrpCancelRemoveOrStopDevice(ULONG_PTR a1, _IRP *a2)
+{
+  __int64 DeviceExtension; // rax
+  __int64 v4; // rbx
+  unsigned __int8 MinorFunction; // bp
+  __int64 v6; // rcx
+  unsigned __int32 v7; // esi
+  char *IrpText; // rax
+  const char *v9; // r8
+  const char *v10; // r10
+
+  DeviceExtension = ACPIInternalGetDeviceExtension(a1);
+  v4 = DeviceExtension;
+  MinorFunction = a2->Tail.Overlay.CurrentStackLocation->MinorFunction;
+  if ( (*(_DWORD *)(DeviceExtension + 8) & 0x200000) == 0 )
+  {
+    if ( *(_DWORD *)(DeviceExtension + 368) == 1 )
+    {
+      *(_DWORD *)(DeviceExtension + 368) = *(_DWORD *)(DeviceExtension + 372);
+    }
+    if ( !*(_QWORD *)(DeviceExtension + 656) )
+    {
+      ACPIThermalAcquireCoolingInterfaces(DeviceExtension);
+    }
+  }
+  ++a2->CurrentLocation;
+  ++a2->Tail.Overlay.CurrentStackLocation;
+  a2->IoStatus.Status = 0;
+  v7 = IofCallDriver(*(PDEVICE_OBJECT *)(v4 + 776), a2);
+  if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  {
+    IrpText = ACPIDebugGetIrpText(v6, MinorFunction);
+    WPP_RECORDER_SF_qsLqss(
+      WPP_GLOBAL_Control->AutoLogContext,
+      4u,
+      5u,
+      0xAu,
+      (LPGUID)&WPP_5bc6e79a123531d7c9d801a540817179_Traceguids,
+      (char)a2,
+      IrpText,
+      v7,
+      v4,
+      v10,
+      v9);
+  }
+  return v7;
+}

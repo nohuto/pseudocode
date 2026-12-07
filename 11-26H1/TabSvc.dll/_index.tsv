@@ -1,0 +1,1151 @@
+name	rva	section	file	instruction_hash
+??$Write@U?$_tlgWrapSz@D@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapSz@D@@@Z	0x1008	.text	_tlgWriteTemplate_long (_tlgProvider_t const _,void const _,_GUID const _,_GUID_cc9c6f55cccdcffb.c	039467ad8d03d796
+??$Write@$$V@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2@Z	0x1100	.text	_tlgWriteTemplate_long (_tlgProvider_t const _,void const _,_GUID const _,_GUID_e5327806e1ce47f5.c	0e773c9ce82cd57f
+_tlgWriteTransfer_EtwEventWriteTransfer	0x1150	.text	_tlgWriteTransfer_EtwEventWriteTransfer.c	163cf2ada7c0ce58
+??$Write@U?$_tlgWrapSz@D@@U?$_tlgWrapperByVal@$00@@U2@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapSz@D@@AEBU?$_tlgWrapperByVal@$00@@4@Z	0x11F4	.text	_tlgWriteTemplate_long (_tlgProvider_t const _,void const _,_GUID const _,_GUID_dfc19a7007a8cd8d.c	798d45f763d3afa7
+??$Write@U?$_tlgWrapSz@D@@U?$_tlgWrapperByVal@$03@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapSz@D@@AEBU?$_tlgWrapperByVal@$03@@@Z	0x12B8	.text	_tlgWriteTemplate_long (_tlgProvider_t const _,void const _,_GUID const _,_GUID_6d23e0c7987ec34e.c	5df5a939643051eb
+??$Write@U?$_tlgWrapSz@G@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapSz@G@@@Z	0x1360	.text	_tlgWriteTemplate_long (_tlgProvider_t const _,void const _,_GUID const _,_GUID_9eba1de706ed0ca1.c	73e9f41846b1e04a
+??$Write@U?$_tlgWrapSz@G@@U?$_tlgWrapperByVal@$03@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapSz@G@@AEBU?$_tlgWrapperByVal@$03@@@Z	0x13F4	.text	_tlgWriteTemplate_long (_tlgProvider_t const _,void const _,_GUID const _,_GUID_e04563ba1e4638de.c	2edb875405b9a44d
+??$Write@U?$_tlgWrapperByVal@$03@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$03@@@Z	0x14A0	.text	_tlgWriteTemplate_long (_tlgProvider_t const _,void const _,_GUID const _,_GUID_3bbda1d96d87aac2.c	2307fb5cdaf21160
+??$Write@U?$_tlgWrapperByVal@$03@@U1@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$03@@3@Z	0x1508	.text	_tlgWriteTemplate_long (_tlgProvider_t const _,void const _,_GUID const _,_GUID_51c93b3d8776c3c4.c	4102485656da34bd
+??$Write@U?$_tlgWrapperByVal@$03@@U1@U1@U1@U1@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$03@@3333@Z	0x1580	.text	_tlgWriteTemplate_long (_tlgProvider_t const _,void const _,_GUID const _,_GUID_77b8e5d155ecf761.c	55a22b3e156c902e
+??$Write@U?$_tlgWrapperByVal@$03@@U1@U1@U?$_tlgWrapperByVal@$01@@U1@U?$_tlgWrapSz@D@@U2@U3@U3@U3@U2@U3@U3@U3@U3@U1@U3@U1@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$03@@33AEBU?$_tlgWrapperByVal@$01@@3AEBU?$_tlgWrapSz@D@@455545555353@Z	0x162C	.text	_tlgWriteTemplate_long (_tlgProvider_t const _,void const _,_GUID const _,_GUID_d3659e23136617fb.c	937948e5599c58f7
+??$Write@U?$_tlgWrapperByVal@$03@@U1@U1@U?$_tlgWrapperByVal@$01@@U?$_tlgWrapperByVal@$00@@U1@U3@U?$_tlgWrapperByVal@$07@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$03@@33AEBU?$_tlgWrapperByVal@$01@@AEBU?$_tlgWrapperByVal@$00@@35AEBU?$_tlgWrapperByVal@$07@@@Z	0x1908	.text	_tlgWriteTemplate_long (_tlgProvider_t const _,void const _,_GUID const _,_GUID_b426199d1f569f31.c	61d784b7b5f8cbf6
+??$Write@U?$_tlgWrapperByVal@$03@@U1@U1@U?$_tlgWrapperByVal@$01@@U?$_tlgWrapperByVal@$00@@U1@U?$_tlgWrapperByVal@$07@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$03@@33AEBU?$_tlgWrapperByVal@$01@@AEBU?$_tlgWrapperByVal@$00@@3AEBU?$_tlgWrapperByVal@$07@@@Z	0x19E0	.text	_tlgWriteTemplate_long (_tlgProvider_t const _,void const _,_GUID const _,_GUID_ca774de6a3925842.c	a4b7238773b047e5
+??$Write@U?$_tlgWrapperByVal@$03@@U?$_tlgWrapSz@D@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$03@@AEBU?$_tlgWrapSz@D@@@Z	0x1AA8	.text	_tlgWriteTemplate_long (_tlgProvider_t const _,void const _,_GUID const _,_GUID_30c5f62fc6795fdf.c	c39e1acfd54133cc
+??$Write@U?$_tlgWrapperByVal@$03@@U?$_tlgWrapperByVal@$00@@U?$_tlgWrapSz@G@@U1@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$03@@AEBU?$_tlgWrapperByVal@$00@@AEBU?$_tlgWrapSz@G@@3@Z	0x1B4C	.text	_tlgWriteTemplate_long (_tlgProvider_t const _,void const _,_GUID const _,_GUID_50977f8f8a627e7a.c	2108cd3bb9423327
+??$Write@U?$_tlgWrapperByVal@$07@@U1@U?$_tlgWrapperByVal@$03@@U?$_tlgWrapSz@D@@U2@U3@U2@U?$_tlgWrapSz@G@@U2@U3@U2@U3@U4@U2@U3@U4@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$07@@3AEBU?$_tlgWrapperByVal@$03@@AEBU?$_tlgWrapSz@D@@454AEBU?$_tlgWrapSz@G@@45456456@Z	0x1C14	.text	_tlgWriteTemplate_long (_tlgProvider_t const _,void const _,_GUID const _,_GUID_b969e01526c80237.c	ea6727fa2d6212b2
+??$Write@U?$_tlgWrapperByVal@$07@@U?$_tlgWrapperByVal@$03@@U?$_tlgWrapSz@D@@U2@U3@U2@U?$_tlgWrapSz@G@@U2@U3@U2@U3@U4@U2@U3@U4@U2@U2@U3@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$07@@AEBU?$_tlgWrapperByVal@$03@@AEBU?$_tlgWrapSz@D@@454AEBU?$_tlgWrapSz@G@@45456456445@Z	0x1EC8	.text	_tlgWriteTemplate_long (_tlgProvider_t const _,void const _,_GUID const _,_GUID_736591895171d22c.c	7517f6d18f8b9519
+TraceLoggingRegisterEx_EtwEventRegister_EtwEventSetInformation	0x21C0	.text	TraceLoggingRegisterEx_EtwEventRegister_EtwEventSetInformation.c	a61d048d9377f193
+??$Write@U?$_tlgWrapSz@G@@U1@U?$_tlgWrapperByVal@$03@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapSz@G@@3AEBU?$_tlgWrapperByVal@$03@@@Z	0x2284	.text	_tlgWriteTemplate_long (_tlgProvider_t const _,void const _,_GUID const _,_GUID_e0c3024dbeb1fb81.c	e4c5ed98bbbef973
+??$Write@U?$_tlgWrapSz@G@@U?$_tlgWrapSz@D@@U?$_tlgWrapperByVal@$03@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapSz@G@@AEBU?$_tlgWrapSz@D@@AEBU?$_tlgWrapperByVal@$03@@@Z	0x237C	.text	_tlgWriteTemplate_long (_tlgProvider_t const _,void const _,_GUID const _,_GUID_5ee67e29addaa6ec.c	c592ec4b4b72001f
+??$Write@U?$_tlgWrapperByVal@$03@@U?$_tlgWrapSz@G@@U1@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$03@@AEBU?$_tlgWrapSz@G@@3@Z	0x2470	.text	_tlgWriteTemplate_long (_tlgProvider_t const _,void const _,_GUID const _,_GUID_c1546b6a85896fa9.c	fcfce78b96df2b2d
+??$Write@U?$_tlgWrapperByVal@$03@@U?$_tlgWrapSz@G@@U2@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$03@@AEBU?$_tlgWrapSz@G@@4@Z	0x253C	.text	_tlgWriteTemplate_long (_tlgProvider_t const _,void const _,_GUID const _,_GUID_98385358b927f0da.c	2762d647fce14e3d
+??$Write@U?$_tlgWrapperByVal@$03@@U?$_tlgWrapSz@D@@U1@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$03@@AEBU?$_tlgWrapSz@D@@3@Z	0x2638	.text	_tlgWriteTemplate_long (_tlgProvider_t const _,void const _,_GUID const _,_GUID_803be7147a5e8e10.c	027bdff9d73582a2
+wil::details::_dynamic_initializer_for__g_header_init_InitializeStagingHeaderInternalApi__	0x2700	.text	wil.details._dynamic_initializer_for__g_header_init_InitializeStagingHeaderInternalApi__.c	736a11123ae6aa62
+wil::details::_dynamic_initializer_for__g_header_init_WilInitialize_ResultMacros_DesktopOrSystem__	0x2780	.text	wil.details._dynamic_initializer_for__g_header_init_WilInitialize_ResultMacros_DesktopOrSystem__.c	368674e0b3bc588c
+wil::details::_dynamic_initializer_for__g_featureStateManager__	0x2800	.text	wil.details._dynamic_initializer_for__g_featureStateManager__.c	22c93c65b32a06d6
+ATL::_dynamic_initializer_for__g_strheap__	0x2870	.text	ATL._dynamic_initializer_for__g_strheap__.c	eb757cdfbbd03fbb
+wil::details::_dynamic_initializer_for__g_header_init_InitializeResultExceptions__	0x28C0	.text	wil.details._dynamic_initializer_for__g_header_init_InitializeResultExceptions__.c	8058b4fd2e53a47d
+wil::details::_dynamic_initializer_for__g_header_init_InitializeResultHeader__	0x2900	.text	wil.details._dynamic_initializer_for__g_header_init_InitializeResultHeader__.c	88ac966130222188
+wil::details::_dynamic_initializer_for__g_enabledStateManager__	0x2940	.text	wil.details._dynamic_initializer_for__g_enabledStateManager__.c	67aa65c43be1d1f9
+_dynamic_initializer_for___Module__	0x2970	.text	_dynamic_initializer_for___Module__.c	0bc0ff1ad41daad9
+_dynamic_initializer_for__g_header_init_StagingEventsInitialize__	0x2990	.text	_dynamic_initializer_for__g_header_init_StagingEventsInitialize__.c	6ffdfb862a5aaaac
+wil::details::_dynamic_initializer_for__g_header_init_InitializeStagingSRUMFeatureReporting__	0x29B0	.text	wil.details._dynamic_initializer_for__g_header_init_InitializeStagingSRUMFeatureReporting__.c	675b10b579c51f50
+ATL::_dynamic_initializer_for__g_strmgr__	0x29D0	.text	ATL._dynamic_initializer_for__g_strmgr__.c	62a52a570610f952
+wil::details::_dynamic_initializer_for__g_processLocalData__	0x29F0	.text	wil.details._dynamic_initializer_for__g_processLocalData__.c	df57b6f43feb7107
+tip2::details::_dynamic_initializer_for__g_header_init_tip_initialize_exceptions__	0x2A10	.text	tip2.details._dynamic_initializer_for__g_header_init_tip_initialize_exceptions__.c	60607c9b5a2a9503
+wil::details::_dynamic_initializer_for__g_threadFailureCallbacks__	0x2A30	.text	wil.details._dynamic_initializer_for__g_threadFailureCallbacks__.c	282c558bd4ecd559
+_dynamic_initializer_for__g_uacIndicatorControlHost__	0x2A50	.text	_dynamic_initializer_for__g_uacIndicatorControlHost__.c	e433d0140586f87d
+?CreateEventInSession@@YAPEAXKPEAGKHHPEAX@Z	0x2A70	.text	CreateEventInSession.c	6aaf9b422a85689b
+?OpenMutexInSession@@YAPEAXKPEAGK@Z	0x2C40	.text	OpenMutexInSession.c	2d822fec592a28c0
+?_OpenSessionDirectory@@YAPEAXK@Z	0x2FA0	.text	_OpenSessionDirectory.c	4b95cb3aa4278cbe
+?StringCchPrintfW@@YAJPEAG_KPEBGZZ	0x3180	.text	StringCchPrintfW.c	189d06ae476826c9
+?LicenseCheck@@YAHXZ	0x3208	.text	LicenseCheck.c	3ed37ca42c46b973
+?Copy@CDacl@ATL@@AEAAXAEBU_ACL@@@Z	0xDFD0	.text	ATL.CDacl.Copy.c	fff64f2ac3eb08f4
+??0CSid@ATL@@QEAA@AEBV01@@Z	0xE510	.text	ATL.CSid.CSid_695a3aff8ec0d506.c	78cb604c6fb06938
+??0?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@QEAA@XZ	0xE770	.text	ATL.CStringT_unsigned short,ATL.StrTraitATL_unsigned short,ATL.ChTraitsCRT_unsi_2649df788c5a0b40.c	13a964dfa5cee2d5
+?MemoryAlloc@@YAPEAX_K@Z	0xE7A8	.text	MemoryAlloc.c	441bef30edded8cc
+?FindPenProcess@CServiceModule@@QEAAPEAVCPenProcess@@PEBVCPenProcessInfo@@K@Z	0xE7E0	.text	CServiceModule.FindPenProcess.c	23fb71d7ab6c9abc
+_tlgKeywordOn	0xE830	.text	_tlgKeywordOn.c	be12699e25e51e62
+StringVPrintfWorkerW	0xE860	.text	StringVPrintfWorkerW.c	5fbc44785139834b
+?ProcessScmEvents@CServiceModule@@QEAAJXZ	0xE8C0	.text	CServiceModule.ProcessScmEvents.c	9d3b39359bcd1ebf
+??0CAccessAce@CDacl@ATL@@QEAA@AEBVCSid@2@KE_N@Z	0xE940	.text	ATL.CDacl.CAccessAce.CAccessAce.c	6fc459c9f92e382f
+?Init@CPenProcess@@QEAAHPEBVCPenProcessInfo@@PEAVCPenSession@@@Z	0xEA80	.text	CPenProcess.Init.c	d5d39a7879198fa4
+?Add@?$CAtlArray@V?$CAutoPtr@VCAccessAce@CDacl@ATL@@@ATL@@V?$CAutoPtrElementTraits@VCAccessAce@CDacl@ATL@@@2@@ATL@@QEAA_KAEAV?$CAutoPtr@VCAccessAce@CDacl@ATL@@@2@@Z	0xED20	.text	ATL.CAtlArray_ATL.CAutoPtr_ATL.CDacl.CAccessAce_,ATL.CAutoPtrElementTraits_ATL._f6f822dc9cd69f27.c	01da54dea652f1e1
+?Append@StringBuffer@@QEAAJPEBG@Z	0xEE50	.text	StringBuffer.Append.c	2e9f54293679b1a5
+?AddScmEvent@CServiceModule@@QEAAJKKKPEAX@Z	0xEF50	.text	CServiceModule.AddScmEvent.c	609db8e3aab25461
+?CreateProcessCommandLine@CPenProcess@@AEAAHPEAPEAG0@Z	0xEFAC	.text	CPenProcess.CreateProcessCommandLine.c	e87a177c3644b366
+?StringAllocateAndCopyCore@@YAJPEAPEAGPEAGH@Z	0xF050	.text	StringAllocateAndCopyCore.c	bc10547d1281af91
+?SetServiceStatusHelper@CServiceModule@@QEAAXK@Z	0xF0E0	.text	CServiceModule.SetServiceStatusHelper.c	2201a2de7c29724b
+?SetOwner@StringSd@@QEAAJPEBG@Z	0xF250	.text	StringSd.SetOwner.c	3bd3274acc838fd1
+_tlgEnableCallback	0xF3C0	.text	_tlgEnableCallback.c	6febd6422f0e1b1b
+??4?$SP@EV?$SP_HLOCAL@E@@@@QEAAAEAV0@V?$CTypeWrapper@PEAE@@@Z	0xF440	.text	SP_unsigned char,SP_HLOCAL_unsigned char__.operator=.c	8742aedd3f04bd45
+?Allow@StringAce@@YAPEAGPEBGK@Z	0xF490	.text	StringAce.Allow.c	3194f2a2a2829e1e
+?_AddAcl@StringSd@@AEAAJPEBG0@Z	0xF670	.text	StringSd._AddAcl.c	b4c3543028e4fec8
+?Path@CPenProcessInfo@@QEBAPEBGXZ	0xF7A0	.text	CPenProcessInfo.Path.c	d4cb783ceef6d08c
+?IsWizardOnlyAccount@@YA_NPEBG@Z	0xF800	.text	IsWizardOnlyAccount.c	e24705213c7f819d
+?IsValid@CSid@ATL@@QEBA_NXZ	0xF920	.text	ATL.CSid.IsValid.c	c697778e609fa3c4
+?Reset@?$SP@EV?$SP_HLOCAL@E@@@@QEAAXXZ	0xF960	.text	SP_unsigned char,SP_HLOCAL_unsigned char__.Reset.c	53b14be2baff96ff
+?CreateTabtipRegKey@@YAXPEAX@Z	0xF9A0	.text	CreateTabtipRegKey.c	423bdb3b458a215b
+?CreateACLedTabtipRegKey@@YAJPEAG@Z	0xFA0C	.text	CreateACLedTabtipRegKey.c	beaeb9cf97bc9ccc
+?GetUserSid@@YAJPEAXQEAG_K@Z	0xFBC0	.text	GetUserSid.c	8e9286646103c3c3
+?SHRegGetBOOLWithREGSAM@@YAJPEAUHKEY__@@PEBG1KPEAH@Z	0xFE00	.text	SHRegGetBOOLWithREGSAM.c	e0d7d0ed68ccf39d
+?ShutdownDisabledPenProcesses@CServiceModule@@QEAAXH@Z	0xFEE0	.text	CServiceModule.ShutdownDisabledPenProcesses.c	7e9a0f9db03cf135
+?Reset@?$SH@PEAXVSH_HANDLE@@@@QEAAXXZ	0xFFC0	.text	SH_void _,SH_HANDLE_.Reset.c	871846edcabcc01f
+?GetSecurityDescriptor@StringSd@@QEAAJPEAPEAX@Z	0x10000	.text	StringSd.GetSecurityDescriptor.c	485a0a11dab4d441
+?ReportUsageToService@details@wil@@YAXPEAUwil_details_FeatureReportingCache@@IHHPEBUFEATURE_LOGGED_TRAITS@@HW4wil_ReportingKind@@_K@Z	0x1005C	.text	wil.details.ReportUsageToService.c	406167448db1bac9
+wil_details_FeatureReporting_RecordUsageInCache	0x10298	.text	wil_details_FeatureReporting_RecordUsageInCache.c	f4a4ed8643d2d108
+?GetPACL@CAcl@ATL@@QEBAPEBU_ACL@@XZ	0x10420	.text	ATL.CAcl.GetPACL.c	f8ec08966870c751
+??0CSid@ATL@@QEAA@AEBU_SID_IDENTIFIER_AUTHORITY@@EZZ	0x105D0	.text	ATL.CSid.CSid_3db5d7bbcfe7f153.c	394da7d71fb2a916
+?GetLocal@?$ThreadLocalStorage@PEAVThreadFailureCallbackHolder@details@wil@@@details_abi@wil@@QEAAPEAPEAVThreadFailureCallbackHolder@details@3@_N@Z	0x107C0	.text	wil.details_abi.ThreadLocalStorage_wil.details.ThreadFailureCallbackHolder __.GetLocal.c	bb3c2192002ed6da
+?SafeCloseKey@@YAXPEAPEAUHKEY__@@@Z	0x10890	.text	SafeCloseKey.c	9942cd7d215620b3
+?GetModifiedManualOverride@CPenProcessInfo@@QEBAKK@Z	0x108D0	.text	CPenProcessInfo.GetModifiedManualOverride.c	574b5d911b7e5ece
+?WilApiImpl_GetFeatureEnabledState@details@wil@@YA?AW4FEATURE_ENABLED_STATE@@IW4FEATURE_CHANGE_TIME@@PEAH@Z	0x10910	.text	wil.details.WilApiImpl_GetFeatureEnabledState.c	7cb56a61331befb0
+wil_RtlStagingConfig_QueryFeatureState	0x10A34	.text	wil_RtlStagingConfig_QueryFeatureState.c	3410bc316aab21ec
+?FindPenSession@CServiceModule@@QEAAHK@Z	0x10B50	.text	CServiceModule.FindPenSession.c	cf832f09e3d71f6f
+?OnCtfmonRequest@CServiceModule@@QEAAXPEAVCPenSession@@@Z	0x10B90	.text	CServiceModule.OnCtfmonRequest.c	911a3400239173e2
+?ShouldRun@COobeTabTipProcessInfo@@UEBAHAEBUSystemState@@@Z	0x10CA0	.text	COobeTabTipProcessInfo.ShouldRun.c	e13cd8dc225449a2
+?PrepareAcesForACL@CDacl@ATL@@EEBAXXZ	0x10CD0	.text	ATL.CDacl.PrepareAcesForACL.c	e99f32a0867d59b1
+?AddUserAgentString@@YAJK@Z	0x10E30	.text	AddUserAgentString.c	2012ecaaf4c12143
+?Remove@?$CPbPreallocArray@USessionDelayHandles@CServiceModule@@$09@@QEAAJI@Z	0x10F60	.text	CPbPreallocArray_CServiceModule.SessionDelayHandles,10_.Remove.c	f7d9ed42f2a615e3
+?OnSignaled@SubscriptionList@details_abi@wil@@QEAAXAEAVsrwlock@3@@Z	0x10FBC	.text	wil.details_abi.SubscriptionList.OnSignaled.c	5585565f9715d94a
+?push_back@heap_buffer@details_abi@wil@@QEAA_NPEBX_K@Z	0x110DC	.text	wil.details_abi.heap_buffer.push_back.c	42369f4484eb5ffa
+?Clear@CSid@ATL@@AEAAXXZ	0x11164	.text	ATL.CSid.Clear.c	55fc1e37b0446efd
+?Empty@?$CSimpleStringT@G$0A@@ATL@@QEAAXXZ	0x111AC	.text	ATL.CSimpleStringT_unsigned short,0_.Empty.c	bbfb920fe70e622a
+?ProcessShutdownInProgress@wil@@YA_NXZ	0x11208	.text	wil.ProcessShutdownInProgress.c	188df6ed115340f4
+?MutexName@CPenProcessInfo@@UEBAPEBGXZ	0x11240	.text	CPenProcessInfo.MutexName.c	5a1d9e8c0a27f9f9
+??1?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@QEAA@XZ	0x1124C	.text	ATL.CStringT_unsigned short,ATL.StrTraitATL_unsigned short,ATL.ChTraitsCRT_unsi_e4e2a61382829b5d.c	6b9e02b34b571049
+?StringCchCatW@@YAJPEAG_KPEBG@Z	0x11280	.text	StringCchCatW.c	26344a40297d301c
+??0RawUsageIndex@details_abi@wil@@QEAA@GGW4CountSize@12@G0@Z	0x11328	.text	wil.details_abi.RawUsageIndex.RawUsageIndex.c	5de9e6c5ee83dd69
+??1FeatureStateManager@details@wil@@QEAA@XZ	0x113AC	.text	wil.details.FeatureStateManager.~FeatureStateManager.c	a36891f652255304
+?EnsureCoalescedTimer_SetTimer@details@wil@@YAXAEAV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_TP_TIMER@@P6AXPEAU1@@Z$1?Destroy@?$DestroyThreadPoolTimer@USystemThreadPoolMethods@details@wil@@$0A@@details@wil@@SAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@2@AEA_N_J@Z	0x114A0	.text	wil.details.EnsureCoalescedTimer_SetTimer.c	1a0b13be0a1f1500
+?Record@UsageIndexes@details_abi@wil@@QEAAXXZ	0x114E8	.text	wil.details_abi.UsageIndexes.Record.c	7548ee6df2b8682c
+?Copy@CSid@ATL@@AEAAXAEBU_SID@@@Z	0x115F4	.text	ATL.CSid.Copy.c	880c289db2b1a341
+?Release@CPenProcess@@QEAAKXZ	0x11678	.text	CPenProcess.Release.c	1fb829ea5e15573a
+?RetrieveUsageUnderLock@FeatureStateData@details_abi@wil@@AEAAXAEAUUsageIndexes@23@@Z	0x116B0	.text	wil.details_abi.FeatureStateData.RetrieveUsageUnderLock.c	18b613f6b855b122
+?EnsurePenSession@CServiceModule@@QEAAPEAVCPenSession@@K@Z	0x11718	.text	CServiceModule.EnsurePenSession.c	220081797f9bad03
+?Desktop@CSystemCtfmonProcessInfo@@UEBAPEBGXZ	0x11800	.text	CSystemCtfmonProcessInfo.Desktop.c	b297ef339bd9479d
+wil_details_MapReportingKind	0x11810	.text	wil_details_MapReportingKind.c	4f4c1f90d78bc84b
+LUASetUIAToken	0x118B0	.text	LUASetUIAToken.c	47b66808fb71c83c
+?GetManualOverride@@YAKXZ	0x11B18	.text	GetManualOverride.c	db2a213d607713d6
+?LowerBound@RawUsageIndex@details_abi@wil@@AEAAPEAEPEAE_KPEAX1@Z	0x11BD8	.text	wil.details_abi.RawUsageIndex.LowerBound.c	26223b5c328a844c
+?Desktop@CPenProcessInfo@@UEBAPEBGXZ	0x11CB0	.text	CPenProcessInfo.Desktop.c	acc97c53e1c8401d
+?MutexName@CCtfmonProcessInfo@@UEBAPEBGXZ	0x11CC0	.text	CCtfmonProcessInfo.MutexName.c	0b0cc6f3e6b12e46
+?CreateSystemEvent@@YAPEAXPEBUSystemEventInfo@@@Z	0x11CD0	.text	CreateSystemEvent.c	d51e04b9030d492f
+wil_details_FeatureReporting_IncrementUsageInCache	0x11D60	.text	wil_details_FeatureReporting_IncrementUsageInCache.c	c7e758c11646dba5
+?HandlerEx@CServiceModule@@QEAAKKKPEAX0@Z	0x11E60	.text	CServiceModule.HandlerEx.c	4961553fe91991f1
+?OnSecureDesktopSwitch@CServiceModule@@QEAAXPEAVCPenSession@@@Z	0x122C0	.text	CServiceModule.OnSecureDesktopSwitch.c	c89a8ac7ae76b460
+?OnSessionLogon@CServiceModule@@QEAAXK_N@Z	0x12430	.text	CServiceModule.OnSessionLogon_634dc09184522c53.c	d0f2b0fa54c7bb1d
+?OnStateChange@EnabledStateManager@details@wil@@QEAAXXZ	0x12730	.text	wil.details.EnabledStateManager.OnStateChange.c	579824a6fd5c19b9
+?OnTimer@EnabledStateManager@details@wil@@QEAAXXZ	0x127C4	.text	wil.details.EnabledStateManager.OnTimer.c	b21461eeca41ab9b
+?ServiceHandler@CServiceModule@@SAKKKPEAX0@Z	0x12820	.text	CServiceModule.ServiceHandler.c	b143e79a4c090060
+?StartPenProcessCore@CServiceModule@@QEAAXPEBVCPenProcessInfo@@PEAVCPenSession@@PEAXPEBUCPenProcessStartInfo@@@Z	0x12850	.text	CServiceModule.StartPenProcessCore.c	ae6f7d73cc8ab403
+?EnsureRunning@CPenProcess@@QEAAHPEBUCPenProcessStartInfo@@HH@Z	0x12E10	.text	CPenProcess.EnsureRunning.c	2248f1e05f05e441
+??1?$unique_storage@U?$resource_policy@PEAU_RTL_CRITICAL_SECTION@@P6AXPEAU1@@Z$1?LeaveCriticalSection@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAA@XZ	0x13BA0	.text	wil.details.unique_storage_wil.details.resource_policy__RTL_CRITICAL_SECTION _,_fc5d6f402f5e76c8.c	5242d0e8ff0eedfc
+?WilApiImpl_RecordFeatureUsage@details@wil@@YAXIIIPEBD@Z	0x13BD0	.text	wil.details.WilApiImpl_RecordFeatureUsage.c	c13572c833af2fbb
+?RecordFeatureUsage@FeatureStateManager@details@wil@@QEAAXIW4wil_details_ServiceReportingKind@@_K@Z	0x13D4C	.text	wil.details.FeatureStateManager.RecordFeatureUsage.c	11c5a89411057dcd
+?EnsureStateData@FeatureStateManager@details@wil@@AEAA_NXZ	0x13E48	.text	wil.details.FeatureStateManager.EnsureStateData.c	0083c17e9d6cc957
+?RecordFeatureUsage@FeatureStateData@details_abi@wil@@QEAA_NIW4wil_details_ServiceReportingKind@@_K@Z	0x13ED8	.text	wil.details_abi.FeatureStateData.RecordFeatureUsage.c	6fd81e602516ff07
+?RecordUsage@FeatureStateData@details_abi@wil@@QEAAXXZ	0x13FA0	.text	wil.details_abi.FeatureStateData.RecordUsage.c	d99b341603b5b3d4
+??1UsageIndexes@details_abi@wil@@QEAA@XZ	0x14044	.text	wil.details_abi.UsageIndexes.~UsageIndexes.c	723df4b4d8667035
+??0UsageIndexes@details_abi@wil@@QEAA@XZ	0x140A4	.text	wil.details_abi.UsageIndexes.UsageIndexes.c	b269040c231ec9d6
+?GetSize@UsageIndexProperty@details_abi@wil@@QEBA_KXZ	0x141C4	.text	wil.details_abi.UsageIndexProperty.GetSize.c	f4ac0ab833235ca5
+??1CSid@ATL@@UEAA@XZ	0x141F8	.text	ATL.CSid.~CSid.c	0fa012b3b42e9daa
+?get@?$static_lazy@VFeatureLogging@details@wil@@@details@wil@@QEAAPEAVFeatureLogging@23@P6AXXZ@Z	0x1423C	.text	wil.details.static_lazy_wil.details.FeatureLogging_.get.c	d859fe2bd2e5efd1
+??1test_state@tip2@@QEAA@XZ	0x14304	.text	tip2.test_state.~test_state.c	83f0f6a1780dd0d8
+?clear@?$vector_nothrow@V?$unique_any_t@V?$unique_storage@U?$resource_policy@PEADP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEADPEAD$0A@$$T@details@wil@@@details@wil@@@wil@@@tip2@@QEAAXXZ	0x1433C	.text	tip2.vector_nothrow_wil.unique_any_t_wil.details.unique_storage_wil.details.res_fa1d4e81758e22ad.c	86e6656679b3b92f
+??1?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@QEAA@XZ	0x143C4	.text	wil.details.unique_storage_wil.details.resource_policy_void _,void (_)(void _),_dbe908c4a16d5894.c	8d6a5e545b6d5652
+?clear@?$vector_nothrow@Utest_flag@tip2@@@tip2@@QEAAXXZ	0x143E8	.text	tip2.vector_nothrow_tip2.test_flag_.clear.c	6b676f2f7d572a32
+?clear@?$vector_nothrow@VStoredFailureInfo@wil@@@tip2@@QEAAXXZ	0x14480	.text	tip2.vector_nothrow_wil.StoredFailureInfo_.clear.c	59e74c836702e96e
+?StringCchCopyW@@YAJPEAG_KPEBG@Z	0x1451C	.text	StringCchCopyW.c	49c1991aea97d373
+??1?$ProcessLocalStorage@VFeatureStateData@details_abi@wil@@@details_abi@wil@@QEAA@XZ	0x14590	.text	wil.details_abi.ProcessLocalStorage_wil.details_abi.FeatureStateData_.~ProcessL_8567d5bc8f0503dd.c	157fd025a7581037
+??1EnabledStateManager@details@wil@@QEAA@XZ	0x145B0	.text	wil.details.EnabledStateManager.~EnabledStateManager.c	adbec566901642bb
+?ProcessShutdown@EnabledStateManager@details@wil@@QEAAXXZ	0x14630	.text	wil.details.EnabledStateManager.ProcessShutdown.c	8b0e4fe69ce57411
+?Reset@?$SP@PEAGV?$SP_MEM@PEAG@@@@QEAAXXZ	0x146A8	.text	SP_unsigned short _,SP_MEM_unsigned short ___.Reset.c	18c306121179a4c4
+?MemoryFree@@YAXPEAX@Z	0x146D4	.text	MemoryFree.c	bc9f25080737d239
+??0?$CSimpleStringT@G$0A@@ATL@@QEAA@AEBV01@@Z	0x14708	.text	ATL.CSimpleStringT_unsigned short,0_.CSimpleStringT_unsigned short,0_.c	fe565cad88991283
+TestReport	0x147B4	.text	TestReport.c	3db5fc495b300cff
+tip_details_GetKernelBaseModuleHandle	0x14808	.text	tip_details_GetKernelBaseModuleHandle.c	3bc3e10ee6f5032c
+?EnableDisableSettings@CTabTipProcessInfo@@SAXK@Z	0x14840	.text	CTabTipProcessInfo.EnableDisableSettings.c	f9a6676f69fa6192
+?_AddRemoveUserAgentStringKey@CTabTipProcessInfo@@CAXH@Z	0x14854	.text	CTabTipProcessInfo._AddRemoveUserAgentStringKey.c	bdd4103be3334aff
+?RemoveUserAgentString@@YAJK@Z	0x14938	.text	RemoveUserAgentString.c	bcecf3b98a3dd501
+??1?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@wil@@QEAA@XZ	0x149AC	.text	wil.unique_any_t_wil.details.unique_storage_wil.details.resource_policy__RTL_SR_cb3ecbf1a8425e2d.c	2cc3d56d381a42e5
+??1?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAA@XZ	0x149B8	.text	wil.details.unique_storage_wil.details.resource_policy__RTL_SRWLOCK _,void (_)(_12c7e5e0be990f7c.c	34829ecc87d8c9f5
+?GetAce@CDacl@ATL@@EEBAPEBVCAce@CAcl@2@I@Z	0x149E0	.text	ATL.CDacl.GetAce.c	a9556f026402dc68
+?reason_string@details@tip2@@YAPEBDPEBD@Z	0x14A0C	.text	tip2.details.reason_string.c	3f3f3580832e0d06
+?reset@?$unique_storage@U?$resource_policy@PEAU_TP_TIMER@@P6AXPEAU1@@Z$1?Destroy@?$DestroyThreadPoolTimer@USystemThreadPoolMethods@details@wil@@$0A@@details@wil@@SAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAAXPEAU_TP_TIMER@@@Z	0x14A2C	.text	wil.details.unique_storage_wil.details.resource_policy__TP_TIMER _,void (_)(_TP_85fd63bcc8a5dd9e.c	91e5be49b0cf27b6
+??0SubscriptionList@details_abi@wil@@QEAA@XZ	0x14A80	.text	wil.details_abi.SubscriptionList.SubscriptionList.c	fa946864e8053a00
+?_lambda_invoker_cdecl_@_lambda_d51448ba32f8ef42e59400edd4566183_@@CA@PEAU_TP_CALLBACK_INSTANCE@@PEAXPEAU_TP_TIMER@@@Z	0x14AC0	.text	_lambda_d51448ba32f8ef42e59400edd4566183_._lambda_invoker_cdecl_.c	b3289885283d4ba0
+TestCreate	0x14B14	.text	TestCreate.c	1c9dacba28384f4b
+?PrivateTraceEvent@@YAXPEBU_GUID@@K_KE@Z	0x14BB0	.text	PrivateTraceEvent.c	3dc57d932c16fc99
+?ensure@heap_buffer@details_abi@wil@@QEAA_N_K@Z	0x14C18	.text	wil.details_abi.heap_buffer.ensure.c	6f1c3cd7c42ba8d8
+?AtlThrowLastWin32@ATL@@YAXXZ	0x14C48	.text	ATL.AtlThrowLastWin32.c	1b3e62331f961d64
+?AtlThrowImpl@ATL@@YAXJ@Z	0x14C74	.text	ATL.AtlThrowImpl.c	65b8b36894467b2e
+??1SubscriptionList@details_abi@wil@@QEAA@XZ	0x14C94	.text	wil.details_abi.SubscriptionList.~SubscriptionList.c	fbb828a48b75883c
+?wil_details_GetNtDllProcedureAddress@@YAP6A_JXZPEBD@Z	0x14CD0	.text	wil_details_GetNtDllProcedureAddress.c	7fe6265fd6f1ade8
+??1?$CPbPreallocArray@PEAVCPenProcess@@$09@@QEAA@XZ	0x14CFC	.text	CPbPreallocArray_CPenProcess _,10_.~CPbPreallocArray_CPenProcess _,10_.c	d7f0ba075320eefe
+?GetLogonSessionSid@@YAJPEAXPEAPEAG@Z	0x14D24	.text	GetLogonSessionSid.c	2bec38547dfeb11f
+?GetLength@CAccessAce@CDacl@ATL@@UEBAIXZ	0x14E10	.text	ATL.CDacl.CAccessAce.GetLength.c	11ade27f1d1061c3
+??0EnabledStateManager@details@wil@@QEAA@XZ	0x14E34	.text	wil.details.EnabledStateManager.EnabledStateManager.c	5d38b9ece5843830
+?reset@?$unique_storage@U?$handle_null_resource_policy@P6AHPEAX@Z$1?CloseHandle@@YAH0@Z@details@wil@@@details@wil@@QEAAXPEAX@Z	0x14E84	.text	wil.details.unique_storage_wil.details.handle_null_resource_policy_int (_)(void_a7b4617b0bc65312.c	4ddd2cb302730949
+??1?$CAutoPtr@VCAccessAce@CDacl@ATL@@@ATL@@QEAA@XZ	0x14EE4	.text	ATL.CAutoPtr_ATL.CDacl.CAccessAce_.~CAutoPtr_ATL.CDacl.CAccessAce_.c	92818b7124c47c4e
+?Free@?$CAutoPtr@VCAccessAce@CDacl@ATL@@@ATL@@QEAAXXZ	0x14EF0	.text	ATL.CAutoPtr_ATL.CDacl.CAccessAce_.Free.c	8a55e013323aeb1b
+??1?$CPbPreallocArray@USessionDelayHandles@CServiceModule@@$09@@QEAA@XZ	0x14F28	.text	CPbPreallocArray_CServiceModule.SessionDelayHandles,10_.~CPbPreallocArray_CServ_b2ed2269fdda4fe9.c	90ca78d31ced4898
+??1CWin32Heap@ATL@@UEAA@XZ	0x14F54	.text	ATL.CWin32Heap.~CWin32Heap.c	82f89ead9a71295f
+?reset@?$unique_storage@U?$resource_policy@PEAUHTIPTEST__@@P6AXPEAU1@@Z$1?TestClose@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAAXPEAUHTIPTEST__@@@Z	0x14F8C	.text	wil.details.unique_storage_wil.details.resource_policy_HTIPTEST__ _,void (_)(HT_24b951044ad10e23.c	59aceb6bf3ed0eef
+??0ThreadFailureCallbackHolder@details@wil@@QEAA@PEAUIFailureCallback@12@PEAUCallContextInfo@2@_N@Z	0x14FE0	.text	wil.details.ThreadFailureCallbackHolder.ThreadFailureCallbackHolder.c	a7177fabdd816f80
+?StartWatching@ThreadFailureCallbackHolder@details@wil@@QEAAXXZ	0x15018	.text	wil.details.ThreadFailureCallbackHolder.StartWatching.c	90d0f5a4fcf5f922
+?EnterCriticalSection@wil@@YA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_CRITICAL_SECTION@@P6AXPEAU1@@Z$1?LeaveCriticalSection@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@1@PEAU_RTL_CRITICAL_SECTION@@@Z	0x15094	.text	wil.EnterCriticalSection.c	e4000e13900ef99b
+??1?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@Z$1?UnregisterWilFeatureConfigurationChange@details@wil@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@QEAA@XZ	0x150CC	.text	wil.details.unique_storage_wil.details.resource_policy_void _,void (_)(void _),_a5b05eb5465958b0.c	cfda27812de8c191
+??1?$unique_any_t@V?$unique_storage@U?$handle_null_resource_policy@P6AHPEAX@Z$1?CloseHandle@@YAH0@Z@details@wil@@@details@wil@@@wil@@QEAA@XZ	0x15114	.text	wil.unique_any_t_wil.details.unique_storage_wil.details.handle_null_resource_po_72211d946e60493d.c	73a13712835fb1a5
+??1?$unique_storage@U?$handle_null_resource_policy@P6AHPEAX@Z$1?CloseHandle@@YAH0@Z@details@wil@@@details@wil@@QEAA@XZ	0x15120	.text	wil.details.unique_storage_wil.details.handle_null_resource_policy_int (_)(void_5e571cf22313c60c.c	108d2e949243c07f
+?SafeReleaseAndCloseMutex@@YAXAEAPEAX@Z	0x1514C	.text	SafeReleaseAndCloseMutex.c	1fc53a2fe1e670c4
+??1RawUsageIndex@details_abi@wil@@QEAA@XZ	0x1518C	.text	wil.details_abi.RawUsageIndex.~RawUsageIndex.c	2787b983dc9c77b6
+??1?$unique_storage@U?$resource_policy@PEAU_TP_TIMER@@P6AXPEAU1@@Z$1?Destroy@?$DestroyThreadPoolTimer@USystemThreadPoolMethods@details@wil@@$0A@@details@wil@@SAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAA@XZ	0x151B8	.text	wil.details.unique_storage_wil.details.resource_policy__TP_TIMER _,void (_)(_TP_7204492476a79f0a.c	f2e64f32097fd9f4
+??1?$unique_storage@U?$resource_policy@PEAUFEATURE_STATE_CHANGE_SUBSCRIPTION__@@P6AXPEAU1@@Z$1?UnsubscribeProcessWideUsageFlush@details@wil@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAA@XZ	0x151D8	.text	wil.details.unique_storage_wil.details.resource_policy_FEATURE_STATE_CHANGE_SUB_59bca053a0e6d816.c	3268e9da924823da
+??1?$unique_storage@U?$resource_policy@PEAUFEATURE_STATE_CHANGE_SUBSCRIPTION__@@P6AXPEAU1@@Z$1?WilApi_UnsubscribeFeatureStateChangeNotification@details@wil@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAA@XZ	0x151F8	.text	wil.details.unique_storage_wil.details.resource_policy_FEATURE_STATE_CHANGE_SUB_aaa8ef9f273dafbf.c	132d879d9e2983ad
+RtlUIntAdd	0x15218	.text	RtlUIntAdd.c	cc70f8ba372a5bbd
+?SetGroup@StringSd@@QEAAJPEBG@Z	0x15238	.text	StringSd.SetGroup.c	a8282694b0e991cd
+?Release@CStringData@ATL@@QEAAXXZ	0x1528C	.text	ATL.CStringData.Release.c	e176be3d4c2579f9
+?AtlHresultFromLastError@ATL@@YAJXZ	0x152BC	.text	ATL.AtlHresultFromLastError.c	8bcb9d995bc87bda
+??1?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6APEAXPEAX@Z$1?LocalFree@@YAPEAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@wil@@QEAA@XZ	0x152E4	.text	wil.unique_any_t_wil.details.unique_storage_wil.details.resource_policy_unsigne_a68efc90b5798dd1.c	e812794ef913c7a7
+??1?$unique_storage@U?$resource_policy@PEAGP6APEAXPEAX@Z$1?LocalFree@@YAPEAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@QEAA@XZ	0x152F0	.text	wil.details.unique_storage_wil.details.resource_policy_unsigned short _,void _ _524f110f9b6ecc74.c	a8748bf85441aefd
+??1?$unique_storage@U?$resource_policy@PEAUHTIPTEST__@@P6AXPEAU1@@Z$1?TestClose@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAA@XZ	0x15314	.text	wil.details.unique_storage_wil.details.resource_policy_HTIPTEST__ _,void (_)(HT_415bd0ba9dfecf18.c	74b58c495bb615a7
+?destroy@?$__func@V_lambda_8db0ce862824541f40dfb767113f1e28_@@$$A6A_NPEAX_K01I@Z@__function@wistd@@UEAAXXZ	0x15340	.text	wistd.__function.__func__lambda_8db0ce862824541f40dfb767113f1e28_,bool (void _,_e5eb279322304cc4.c	b18472cd70672b4c
+??A?$CAtlArray@V?$CAutoPtr@VCAccessAce@CDacl@ATL@@@ATL@@V?$CAutoPtrElementTraits@VCAccessAce@CDacl@ATL@@@2@@ATL@@QEAAAEAV?$CAutoPtr@VCAccessAce@CDacl@ATL@@@1@_K@Z	0x1534C	.text	ATL.CAtlArray_ATL.CAutoPtr_ATL.CDacl.CAccessAce_,ATL.CAutoPtrElementTraits_ATL._6cc6fd3f06c23194.c	06ce4871ad74297a
+??$GetPtrAs@PEAG@?$SP@PEAGV?$SP_MEM@PEAG@@@@QEBAPEAPEAGXZ	0x15374	.text	SP_unsigned short _,SP_MEM_unsigned short ___.GetPtrAs_unsigned short __.c	45c8362ab7c16685
+?WilApi_GetFeatureEnabledState@details@wil@@YA?AW4FEATURE_ENABLED_STATE@@IW4FEATURE_CHANGE_TIME@@PEAH@Z	0x15388	.text	wil.details.WilApi_GetFeatureEnabledState.c	4505f61e64ee5044
+?AddDaclAce@StringSd@@QEAAJPEBG@Z	0x153B0	.text	StringSd.AddDaclAce.c	17edcf8962721e63
+??1ThreadFailureCallbackHolder@details@wil@@QEAA@XZ	0x153D4	.text	wil.details.ThreadFailureCallbackHolder.~ThreadFailureCallbackHolder.c	de8f2c8f82a02fe3
+?SubscribeFeatureStateCacheToConfigurationChanges@details@wil@@YAXPEATwil_details_FeatureStateCache@@W4wil_FeatureChangeTime@@I@Z	0x153F0	.text	wil.details.SubscribeFeatureStateCacheToConfigurationChanges.c	0832d370146ecbde
+?SubscribeFeatureStateCacheToConfigurationChanges@EnabledStateManager@details@wil@@QEAAXPEATwil_details_FeatureStateCache@@W4wil_FeatureChangeTime@@I@Z	0x1540C	.text	wil.details.EnabledStateManager.SubscribeFeatureStateCacheToConfigurationChanges.c	4e129c8ffa278903
+??0CPenProcess@@QEAA@XZ	0x154B4	.text	CPenProcess.CPenProcess.c	52faf22e00b3894a
+?_lambda_invoker_cdecl_@_lambda_1ad7ecfab602a777ecf020873216a663_@@CA@PEAX@Z	0x15560	.text	_lambda_1ad7ecfab602a777ecf020873216a663_._lambda_invoker_cdecl_.c	208ab7dc95b3c2b0
+?_lambda_invoker_cdecl_@_lambda_152aa9d2a3a0648fa2fa7fcef514b376_@@CA@PEAX@Z	0x15590	.text	_lambda_152aa9d2a3a0648fa2fa7fcef514b376_._lambda_invoker_cdecl_.c	acba785aa4da63ef
+??1?$Scope@PEAGV?$ScopedArrayPolicy@PEAG@@@@QEAA@XZ	0x155B8	.text	Scope_unsigned short _,ScopedArrayPolicy_unsigned short ___.~Scope_unsigned sho_78215b607d70cd56.c	b76fdd72516b08e3
+??1?$Scope@PEAGV?$ScopedLocalPolicy@PEAG@@@@QEAA@XZ	0x155C8	.text	Scope_unsigned short _,ScopedLocalPolicy_unsigned short ___.~Scope_unsigned sho_faee02b3ee71ac29.c	a1777cb22475990d
+??1StringSd@@QEAA@XZ	0x155E0	.text	StringSd.~StringSd.c	b69970608f079e39
+?_lambda_invoker_cdecl_@_lambda_aa194dc0bf891154933407eb98fb868a_@@CA@PEAX@Z	0x155F0	.text	_lambda_aa194dc0bf891154933407eb98fb868a_._lambda_invoker_cdecl_.c	42d07b02a2d9e6fd
+initialize_legacy_wide_specifiers	0x15610	.text	initialize_legacy_wide_specifiers.c	cd24be202f95ed48
+__local_stdio_printf_options	0x15634	.text	__local_stdio_printf_options.c	e0735de2458f8610
+__local_stdio_scanf_options	0x15644	.text	__local_stdio_scanf_options.c	d123b110ac9cce75
+initialize_msvcrt_compatibility	0x15660	.text	initialize_msvcrt_compatibility.c	5149332bd6307113
+dllmain_crt_dispatch	0x15690	.text	dllmain_crt_dispatch.c	af51bdca05371fbd
+dllmain_crt_process_attach	0x156E8	.text	dllmain_crt_process_attach.c	678a1f264e7106dc
+dllmain_crt_process_detach	0x15800	.text	dllmain_crt_process_detach.c	3972e9c8e327247c
+dllmain_dispatch	0x1588C	.text	dllmain_dispatch.c	00abe4deee62a09d
+_DllMainCRTStartup	0x159C0	.text	_DllMainCRTStartup.c	68c5e369cdf61ff5
+__security_check_cookie	0x15A10	.text	__security_check_cookie.c	8a3ec48f2f2f7867
+??3@YAXPEAX_K@Z	0x15A34	.text	operator delete_6c046eaaba25e93d.c	26601447855fbc5c
+__raise_securityfailure	0x15A40	.text	__raise_securityfailure.c	abb3e03500f54259
+__report_gsfailure	0x15A80	.text	__report_gsfailure.c	c43e404e72d32bc1
+capture_previous_context	0x15B5C	.text	capture_previous_context.c	ef181ff5ae973ac5
+??2@YAPEAX_K@Z	0x15BF4	.text	operator new_d6f367d88c490f9a.c	70586638cfb34b8d
+??2@YAPEAX_KAEBUnothrow_t@std@@@Z	0x15C38	.text	operator new_68fda8b38b6c623a.c	84e7af7e1fc532a6
+__scrt_acquire_startup_lock	0x15C5C	.text	__scrt_acquire_startup_lock.c	aded445845c5c3df
+__scrt_dllmain_after_initialize_c	0x15C9C	.text	__scrt_dllmain_after_initialize_c.c	598540fd07df142d
+__scrt_dllmain_before_initialize_c	0x15CD8	.text	__scrt_dllmain_before_initialize_c.c	40d1073718ab755d
+__scrt_dllmain_crt_thread_attach	0x15CF4	.text	__scrt_dllmain_crt_thread_attach.c	8ee512dcfaf851c4
+__scrt_dllmain_crt_thread_detach	0x15D24	.text	__scrt_dllmain_crt_thread_detach.c	609f641a0c361ae9
+__scrt_dllmain_exception_filter	0x15D40	.text	__scrt_dllmain_exception_filter.c	87679351b9cdc42d
+__scrt_dllmain_uninitialize_c	0x15DA8	.text	__scrt_dllmain_uninitialize_c.c	d6e5c484ea136d80
+__scrt_dllmain_uninitialize_critical	0x15DE0	.text	__scrt_dllmain_uninitialize_critical.c	b80afc1b230935fc
+__scrt_initialize_crt	0x15DFC	.text	__scrt_initialize_crt.c	7de8491831a15cac
+__scrt_initialize_onexit_tables	0x15E3C	.text	__scrt_initialize_onexit_tables.c	dc66284993231602
+__scrt_is_nonwritable_in_current_image	0x15ED0	.text	__scrt_is_nonwritable_in_current_image.c	b80b83a0096ac1c0
+__scrt_release_startup_lock	0x15F70	.text	__scrt_release_startup_lock.c	90d914e77c33fe63
+__scrt_uninitialize_crt	0x15F9C	.text	__scrt_uninitialize_crt.c	94ed32c764b2b4c2
+_onexit	0x15FCC	.text	_onexit.c	38489ac20a451a2a
+atexit	0x1600C	.text	atexit.c	bbbb55ab2e3c5cc8
+??_U@YAPEAX_K@Z	0x1602C	.text	operator new[]_855911d228b4d50e.c	f0aaa8559c59aa41
+??_U@YAPEAX_KAEBUnothrow_t@std@@@Z	0x16038	.text	operator new[]_a20fea804d1b86d1.c	9a8ec3299759d9b2
+??_Gtype_info@@UEAAPEAXI@Z	0x16060	.text	type_info.`scalar deleting destructor'.c	b21a38b61efb627c
+??3@YAXPEAX@Z	0x1608C	.text	operator delete_839f87f55abfd768.c	653ecf23364844df
+__security_init_cookie	0x16098	.text	__security_init_cookie.c	12cff8201835287d
+?__scrt_initialize_type_info@@YAXXZ	0x16158	.text	__scrt_initialize_type_info.c	d90e46440f801800
+?__scrt_uninitialize_type_info@@YAXXZ	0x1616C	.text	__scrt_uninitialize_type_info.c	700efee25a48c4ee
+__scrt_initialize_default_local_stdio_options	0x16180	.text	__scrt_initialize_default_local_stdio_options.c	bdcbb26ba41370ff
+__scrt_get_dyn_tls_init_callback	0x161A4	.text	__scrt_get_dyn_tls_init_callback.c	92015c55c8b9db1f
+__crt_debugger_hook	0x161B4	.text	__crt_debugger_hook.c	c2d02a478f95777c
+__scrt_fastfail	0x161C8	.text	__scrt_fastfail.c	c979fed218c0df67
+_RTC_Initialize	0x1633C	.text	_RTC_Initialize.c	518bba00397cc947
+_RTC_Terminate	0x16380	.text	_RTC_Terminate.c	1a73f3cc9b5aea39
+??0bad_alloc@std@@QEAA@XZ	0x163C8	.text	std.bad_alloc.bad_alloc_b190d35afc2ad49a.c	46d2617779ce1fdb
+?__scrt_throw_std_bad_alloc@@YAXXZ	0x163F0	.text	__scrt_throw_std_bad_alloc.c	c9a646f218b3008e
+?__scrt_throw_std_bad_array_new_length@@YAXXZ	0x16418	.text	__scrt_throw_std_bad_array_new_length.c	ca103372c183f81c
+__isa_available_init	0x16440	.text	__isa_available_init.c	df41f02bb99eea86
+_get_startup_argv_mode	0x166DC	.text	_get_startup_argv_mode.c	b6e2a67cf7729cad
+__scrt_is_ucrt_dll_in_use	0x166E8	.text	__scrt_is_ucrt_dll_in_use.c	e05e1060171c4054
+_guard_check_icall_nop	0x16700	.text	_guard_check_icall_nop.c	b18472cd70672b4c
+_initterm_0	0x16716	.text	_initterm_0.c	42e745c3975aa596
+_initterm_e_0	0x16722	.text	_initterm_e_0.c	be503d81af4108b7
+__CxxFrameHandler4_0	0x1672E	.text	__CxxFrameHandler4_0.c	698f04411085be23
+__std_terminate_0	0x1673A	.text	__std_terminate_0.c	8119026ae81da4af
+_o___std_exception_copy_0	0x16746	.text	_o___std_exception_copy_0.c	97e267927305cc4a
+_o___std_exception_destroy_0	0x16752	.text	_o___std_exception_destroy_0.c	df6bd0dd0b050356
+__std_type_info_destroy_list	0x1675E	.text	__std_type_info_destroy_list.c	36241d70bb942bc8
+_o___stdio_common_vswprintf_0	0x1676A	.text	_o___stdio_common_vswprintf_0.c	24ab461d9d509bee
+_o__callnewh_0	0x16776	.text	_o__callnewh_0.c	d390c9de18a41af9
+_o__cexit_0	0x16782	.text	_o__cexit_0.c	f00d5fe7f6f02c33
+_o__configure_narrow_argv_0	0x1678E	.text	_o__configure_narrow_argv_0.c	74a63fc2fc73519d
+_crt_atexit	0x1679A	.text	_crt_atexit.c	8c84ef5e2316b9c3
+_execute_onexit_table	0x167A6	.text	_execute_onexit_table.c	d91ec1f5c2410ab1
+_initialize_narrow_environment	0x167B2	.text	_initialize_narrow_environment.c	81327cd27af8c9f3
+_initialize_onexit_table	0x167BE	.text	_initialize_onexit_table.c	057e6c25c1a4f8ab
+_invalid_parameter_noinfo	0x167CA	.text	_invalid_parameter_noinfo.c	71430d213799ef3f
+_purecall	0x167E0	.text	_purecall.c	8f73a86bddcedaeb
+_o__register_onexit_function_0	0x167EC	.text	_o__register_onexit_function_0.c	9eafeddd7cb4adb5
+_o__seh_filter_dll_0	0x167F8	.text	_o__seh_filter_dll_0.c	4ae0099c95f128d1
+free	0x16804	.text	free.c	e709d03c11e88ac4
+_o_malloc_0	0x16810	.text	_o_malloc_0.c	02cf3a8263527f37
+__C_specific_handler_0	0x1681C	.text	__C_specific_handler_0.c	db12d13fccbb0fbf
+__CxxFrameHandler3_0	0x16828	.text	__CxxFrameHandler3_0.c	4ffa3e3582775588
+memset_0	0x16834	.text	memset_0.c	79b76737b35868c7
+_CxxThrowException_0	0x16840	.text	_CxxThrowException_0.c	6d12ee4eeb26575c
+_vsnwprintf	0x1684C	.text	_vsnwprintf.c	2e8747afa7bd006f
+_vscwprintf	0x168B8	.text	_vscwprintf.c	458f2c0be01855d7
+__tailMerge_api_ms_win_service_core_l1_1_0_dll	0x16902	.text	__tailMerge_api_ms_win_service_core_l1_1_0_dll.c	a4be755034ccb0f8
+__imp_load_SetServiceStatus	0x16981	.text	__imp_load_SetServiceStatus.c	c8065197c32cd5fa
+__imp_load_RegisterServiceCtrlHandlerExW	0x16993	.text	__imp_load_RegisterServiceCtrlHandlerExW.c	8b5b913016df615e
+__tailMerge_api_ms_win_service_management_l1_1_0_dll	0x1699F	.text	__tailMerge_api_ms_win_service_management_l1_1_0_dll.c	4505b3f881b80202
+__imp_load_OpenServiceW	0x16A1E	.text	__imp_load_OpenServiceW.c	77fd69647bf3b7c5
+__imp_load_OpenSCManagerW	0x16A30	.text	__imp_load_OpenSCManagerW.c	3d38b94e66d0e581
+__imp_load_CloseServiceHandle	0x16A42	.text	__imp_load_CloseServiceHandle.c	26edb5196af8120d
+__tailMerge_api_ms_win_service_management_l2_1_0_dll	0x16A4E	.text	__tailMerge_api_ms_win_service_management_l2_1_0_dll.c	2f52e32d9e9b4e21
+__imp_load_ChangeServiceConfigW	0x16ACD	.text	__imp_load_ChangeServiceConfigW.c	919300ddebbd39a9
+__imp_load_QueryServiceConfigW	0x16ADF	.text	__imp_load_QueryServiceConfigW.c	852fe409ab8c5a07
+__tailMerge_api_ms_win_security_sddl_l1_1_0_dll	0x16AEB	.text	__tailMerge_api_ms_win_security_sddl_l1_1_0_dll.c	e986865c453c7f51
+__imp_load_ConvertStringSecurityDescriptorToSecurityDescriptorW	0x16B6A	.text	__imp_load_ConvertStringSecurityDescriptorToSecurityDescriptorW.c	531d81c0828f3ac5
+__imp_load_ConvertSidToStringSidW	0x16B7C	.text	__imp_load_ConvertSidToStringSidW.c	c464c352dcbc2e79
+__imp_load_ConvertStringSidToSidW	0x16B8E	.text	__imp_load_ConvertStringSidToSidW.c	d4a0442732ce853f
+__tailMerge_user32_dll	0x16B9A	.text	__tailMerge_user32_dll.c	640cc7a59139a0ab
+__imp_load_UnregisterDeviceNotification	0x16C19	.text	__imp_load_UnregisterDeviceNotification.c	a6a94b93472b8d9f
+__imp_load_RegisterDeviceNotificationW	0x16C2B	.text	__imp_load_RegisterDeviceNotificationW.c	37261f6e8cc4e9d0
+__imp_load_GetSystemMetrics	0x16C3D	.text	__imp_load_GetSystemMetrics.c	4065a3e8a74fe653
+__tailMerge_hid_dll	0x16C49	.text	__tailMerge_hid_dll.c	66efe9b574d51a68
+__imp_load_HidD_GetHidGuid	0x16CC8	.text	__imp_load_HidD_GetHidGuid.c	213e9815f001774a
+__tailMerge_wtsapi32_dll	0x16CD4	.text	__tailMerge_wtsapi32_dll.c	3a53fb1d3d2c0892
+__imp_load_WTSQuerySessionInformationW	0x16D53	.text	__imp_load_WTSQuerySessionInformationW.c	393996c33a3e5f44
+__imp_load_WTSQueryUserToken	0x16D65	.text	__imp_load_WTSQueryUserToken.c	c35c6b9bd05acdbb
+__imp_load_WTSEnumerateSessionsW	0x16D77	.text	__imp_load_WTSEnumerateSessionsW.c	cd9bc2373c752226
+__imp_load_WTSFreeMemory	0x16D89	.text	__imp_load_WTSFreeMemory.c	3a74fe8dda00c45a
+__tailMerge_userenv_dll	0x16D95	.text	__tailMerge_userenv_dll.c	8c403ba2759e6a3f
+__imp_load_DestroyEnvironmentBlock	0x16E14	.text	__imp_load_DestroyEnvironmentBlock.c	d70f36f48a852e44
+__imp_load_CreateEnvironmentBlock	0x16E26	.text	__imp_load_CreateEnvironmentBlock.c	e6fd9cccad31871b
+__tailMerge_ext_ms_win_session_winsta_l1_1_6_dll	0x16E32	.text	__tailMerge_ext_ms_win_session_winsta_l1_1_6_dll.c	40f2f221d9d7fb16
+__imp_load_WinStationGetSpecialSessionFlags	0x16EB1	.text	__imp_load_WinStationGetSpecialSessionFlags.c	e61a9ab785f01868
+IsWinStationGetSpecialSessionFlagsPresent	0x16EC4	.text	IsWinStationGetSpecialSessionFlagsPresent.c	546690a9706d1004
+IsWinStationQueryInformationWPresent	0x16F18	.text	IsWinStationQueryInformationWPresent.c	38e30755f4e146d7
+__tailMerge_ext_ms_win_session_winsta_l1_1_0_dll	0x16F66	.text	__tailMerge_ext_ms_win_session_winsta_l1_1_0_dll.c	3da187970eaa8adc
+__imp_load_WinStationQueryInformationW	0x16FE5	.text	__imp_load_WinStationQueryInformationW.c	edc0f8794444435b
+__tailMerge_coremessaging_dll	0x16FF1	.text	__tailMerge_coremessaging_dll.c	62cb7d959d30c01f
+__imp_load_CoreUICreate	0x17070	.text	__imp_load_CoreUICreate.c	adc3638bde2eeda4
+__imp_load_HidD_FreePreparsedData	0x17082	.text	__imp_load_HidD_FreePreparsedData.c	7156fd2808e8cdbc
+__imp_load_HidD_GetPreparsedData	0x17094	.text	__imp_load_HidD_GetPreparsedData.c	f4023dd0ccf53df4
+__imp_load_HidP_GetCaps	0x170A6	.text	__imp_load_HidP_GetCaps.c	0d43980f7394c143
+__tailMerge_api_ms_win_rtcore_ntuser_window_l1_1_0_dll	0x170B2	.text	__tailMerge_api_ms_win_rtcore_ntuser_window_l1_1_0_dll.c	bc6877e0ecdd35a9
+__imp_load_PostThreadMessageW	0x17131	.text	__imp_load_PostThreadMessageW.c	a90f69d31fab801b
+ApiSetQueryApiSetPresence_0	0x17143	.text	ApiSetQueryApiSetPresence_0.c	60e70a594914aa9c
+__scrt_initialize_thread_safe_statics	0x17150	.text	__scrt_initialize_thread_safe_statics.c	cce066dd225176fc
+__scrt_uninitialize_thread_safe_statics	0x17230	.text	__scrt_uninitialize_thread_safe_statics.c	ff0c7544b267d392
+_Init_thread_footer	0x17260	.text	_Init_thread_footer.c	9ae9768b62203396
+_Init_thread_header	0x172C8	.text	_Init_thread_header.c	2007316109db9e54
+_Init_thread_notify	0x17334	.text	_Init_thread_notify.c	d0924d33133a9148
+_Init_thread_wait_v2	0x1737C	.text	_Init_thread_wait_v2.c	93f726dd4b89729a
+__scrt_stub_for_acrt_uninitialize_critical	0x173E0	.text	__scrt_stub_for_acrt_uninitialize_critical.c	f6f3f8a148932e63
+__scrt_stub_for_is_c_termination_complete	0x173EC	.text	__scrt_stub_for_is_c_termination_complete.c	5a1d9e8c0a27f9f9
+?_lambda_invoker_cdecl_@_lambda_0374aa0a5d1201b2358c6bce99369c58_@@CA@PEAU_TP_CALLBACK_INSTANCE@@PEAXPEAU_TP_TIMER@@@Z	0x17400	.text	_lambda_0374aa0a5d1201b2358c6bce99369c58_._lambda_invoker_cdecl_.c	9f6b1674e721d6c8
+?_lambda_invoker_cdecl_@_lambda_120d0c6b51dc644cb63ed5c7fc62f6c3_@@CA@XZ	0x17410	.text	_lambda_120d0c6b51dc644cb63ed5c7fc62f6c3_._lambda_invoker_cdecl_.c	4b564db7a24fd7a0
+?_lambda_invoker_cdecl_@_lambda_5035b992506f4af81a770c5842624510_@@CA@PEAU_TP_CALLBACK_INSTANCE@@PEAXPEAU_TP_TIMER@@@Z	0x17470	.text	_lambda_5035b992506f4af81a770c5842624510_._lambda_invoker_cdecl_.c	82c81d8152a0f3fa
+?_lambda_invoker_cdecl_@_lambda_fee8cea507d2413a58be13acfb66740a_@@CA@PEAX@Z	0x174E0	.text	_lambda_fee8cea507d2413a58be13acfb66740a_._lambda_invoker_cdecl_.c	56f4f4f73ac07a98
+??$?0AEBK@?$_Tree_temp_node@V?$allocator@U?$_Tree_node@KPEAX@std@@@std@@@std@@QEAA@AEAV?$allocator@U?$_Tree_node@KPEAX@std@@@1@PEAU?$_Tree_node@KPEAX@1@AEBK@Z	0x174EC	.text	std._Tree_temp_node_std.allocator_std._Tree_node_unsigned long,void ____._Tree__08c56e1b93712434.c	6c73647c2f992113
+??$?0PEAXUprocess_heap_deleter@wil@@@?$__compressed_pair@PEAXUprocess_heap_deleter@wil@@@wistd@@QEAA@$$QEAPEAX$$QEAUprocess_heap_deleter@wil@@@Z	0x17558	.text	wistd.__compressed_pair_void _,wil.process_heap_deleter_.__compressed_pair_void_8996737852773656.c	d51eaf102854dae5
+??$?RAEAUansistring_tag@tson@@@output_archive@tson@@QEAAAEAV01@AEAUansistring_tag@1@@Z	0x1756C	.text	tson.output_archive.operator()_tson.ansistring_tag &_.c	a3e54d105d622da9
+??$?RAEAUsize_tag@tson@@@input_archive@tson@@QEAAAEAV01@AEAUsize_tag@1@@Z	0x175CC	.text	tson.input_archive.operator()_tson.size_tag &_.c	3b7f088947ca573f
+??$?RAEAUstring_tag@tson@@@output_archive@tson@@QEAAAEAV01@AEAUstring_tag@1@@Z	0x17648	.text	tson.output_archive.operator()_tson.string_tag &_.c	5fd6e292b080d031
+??$?RAEA_N@output_archive@tson@@QEAAAEAV01@AEA_N@Z	0x176A8	.text	tson.output_archive.operator()_bool &_.c	69fe84c8aab02162
+??$?RUsize_tag@tson@@@output_archive@tson@@QEAAAEAV01@$$QEAUsize_tag@1@@Z	0x17724	.text	tson.output_archive.operator()_tson.size_tag_.c	51dccf249a45af80
+??$?RV?$nvp@AEAD@tson@@@input_archive@tson@@QEAAAEAV01@$$QEAV?$nvp@AEAD@1@@Z	0x17770	.text	tson.input_archive.operator()_tson.nvp_char &__.c	4ba63abc5aa364cf
+??$?RV?$nvp@AEAD@tson@@@output_archive@tson@@QEAAAEAV01@$$QEAV?$nvp@AEAD@1@@Z	0x177E4	.text	tson.output_archive.operator()_tson.nvp_char &__.c	9dc2aeab05c273bb
+??$?RV?$nvp@AEAE@tson@@@input_archive@tson@@QEAAAEAV01@$$QEAV?$nvp@AEAE@1@@Z	0x17870	.text	tson.input_archive.operator()_tson.nvp_unsigned char &__.c	721e7ce87f2150ed
+??$?RV?$nvp@AEAE@tson@@@output_archive@tson@@QEAAAEAV01@$$QEAV?$nvp@AEAE@1@@Z	0x178D0	.text	tson.output_archive.operator()_tson.nvp_unsigned char &__.c	ae8eef2adac19839
+??$?RV?$nvp@AEAF@tson@@@input_archive@tson@@QEAAAEAV01@$$QEAV?$nvp@AEAF@1@@Z	0x17924	.text	tson.input_archive.operator()_tson.nvp_short &__.c	87f8c25d3aabd889
+??$?RV?$nvp@AEAJ@tson@@V?$nvp@AEAUansistring_buffer_tag@tson@@@1@V?$nvp@AEAG@1@V21@V?$nvp@AEAI@1@V?$nvp@AEAUstring_buffer_tag@tson@@@1@V21@@input_archive@tson@@QEAAAEAV01@$$QEAV?$nvp@AEAJ@1@$$QEAV?$nvp@AEAUansistring_buffer_tag@tson@@@1@$$QEAV?$nvp@AEAG@1@1$$QEAV?$nvp@AEAI@1@$$QEAV?$nvp@AEAUstring_buffer_tag@tson@@@1@1@Z	0x1798C	.text	tson.input_archive.operator()_tson.nvp_long &_,tson.nvp_tson.ansistring_buffer__05f9a344415e0d01.c	8154fd090221e3ab
+??$?RV?$nvp@AEAN@tson@@@input_archive@tson@@QEAAAEAV01@$$QEAV?$nvp@AEAN@1@@Z	0x17A20	.text	tson.input_archive.operator()_tson.nvp_double &__.c	e705a7122a6d9813
+??$?RV?$nvp@AEAN@tson@@@output_archive@tson@@QEAAAEAV01@$$QEAV?$nvp@AEAN@1@@Z	0x17A88	.text	tson.output_archive.operator()_tson.nvp_double &__.c	00fa36605c8a5a4a
+??$?RV?$nvp@AEAUansistring_skip_tag@tson@@@tson@@@input_archive@tson@@QEAAAEAV01@$$QEAV?$nvp@AEAUansistring_skip_tag@tson@@@1@@Z	0x17AF4	.text	tson.input_archive.operator()_tson.nvp_tson.ansistring_skip_tag &__.c	da1bffa746fd2984
+??$?RV?$nvp@AEAV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEADP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEADPEAD$0A@$$T@details@wil@@@details@wil@@@wil@@@tson@@@input_archive@tson@@QEAAAEAV01@$$QEAV?$nvp@AEAV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEADP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEADPEAD$0A@$$T@details@wil@@@details@wil@@@wil@@@1@@Z	0x17B78	.text	tson.input_archive.operator()_tson.nvp_wil.unique_any_t_wil.details.unique_stor_f708adb80fbe2cb3.c	761997026fc6045f
+??$?RV?$nvp@AEAV?$vector_nothrow@V?$unique_any_t@V?$unique_storage@U?$resource_policy@PEADP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEADPEAD$0A@$$T@details@wil@@@details@wil@@@wil@@@tip2@@@tson@@V?$nvp@AEAV?$vector_nothrow@VStoredFailureInfo@wil@@@tip2@@@1@V?$nvp@AEAV?$vector_nothrow@Utest_flag@tip2@@@tip2@@@1@@input_archive@tson@@QEAAAEAV01@$$QEAV?$nvp@AEAV?$vector_nothrow@V?$unique_any_t@V?$unique_storage@U?$resource_policy@PEADP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEADPEAD$0A@$$T@details@wil@@@details@wil@@@wil@@@tip2@@@1@$$QEAV?$nvp@AEAV?$vector_nothrow@VStoredFailureInfo@wil@@@tip2@@@1@$$QEAV?$nvp@AEAV?$vector_nothrow@Utest_flag@tip2@@@tip2@@@1@@Z	0x17BAC	.text	tson.input_archive.operator()_tson.nvp_tip2.vector_nothrow_wil.unique_any_t_wil_4a60a6fa7f5a5e07.c	9aa56e96a867f5f4
+??$?RV?$nvp@AEAV?$vector_nothrow@V?$unique_any_t@V?$unique_storage@U?$resource_policy@PEADP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEADPEAD$0A@$$T@details@wil@@@details@wil@@@wil@@@tip2@@@tson@@V?$nvp@AEAV?$vector_nothrow@VStoredFailureInfo@wil@@@tip2@@@1@V?$nvp@AEAV?$vector_nothrow@Utest_flag@tip2@@@tip2@@@1@@output_archive@tson@@QEAAAEAV01@$$QEAV?$nvp@AEAV?$vector_nothrow@V?$unique_any_t@V?$unique_storage@U?$resource_policy@PEADP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEADPEAD$0A@$$T@details@wil@@@details@wil@@@wil@@@tip2@@@1@$$QEAV?$nvp@AEAV?$vector_nothrow@VStoredFailureInfo@wil@@@tip2@@@1@$$QEAV?$nvp@AEAV?$vector_nothrow@Utest_flag@tip2@@@tip2@@@1@@Z	0x17C4C	.text	tson.output_archive.operator()_tson.nvp_tip2.vector_nothrow_wil.unique_any_t_wi_666145164a589254.c	28df97f4e8a2fb09
+??$?RV?$nvp@AEA_J@tson@@@input_archive@tson@@QEAAAEAV01@$$QEAV?$nvp@AEA_J@1@@Z	0x17CC4	.text	tson.input_archive.operator()_tson.nvp___int64 &__.c	89d79b700de2faa1
+??$?RV?$nvp@AEA_K@tson@@@input_archive@tson@@QEAAAEAV01@$$QEAV?$nvp@AEA_K@1@@Z	0x17D2C	.text	tson.input_archive.operator()_tson.nvp_unsigned __int64 &__.c	a9a1d56da550179d
+??$?RV?$nvp@Uansistring_tag@tson@@@tson@@@output_archive@tson@@QEAAAEAV01@$$QEAV?$nvp@Uansistring_tag@tson@@@1@@Z	0x17D94	.text	tson.output_archive.operator()_tson.nvp_tson.ansistring_tag__.c	706ce93298b3881c
+??$GetActivationFactory@UIBacklightServerHostStatics@BacklightServer@Lights@Devices@Internal@Windows@@@wil@@YA?AV?$com_ptr_t@UIBacklightServerHostStatics@BacklightServer@Lights@Devices@Internal@Windows@@Uerr_exception_policy@wil@@@0@PEBG@Z	0x17DC4	.text	wil.GetActivationFactory_Windows.Internal.Devices.Lights.BacklightServer.IBackl_52cbf2b721676291.c	04d0539d663b83c4
+??$GetProcAddress@P6AJPEAX0@_E@details@wil@@YAP6AJPEAX0@_EPEAUHINSTANCE__@@PEBD@Z	0x17E84	.text	__$GetProcAddress@P6AJPEAX0@_E@details@wil@@YAP6AJPEAX0@_EPEAUHINSTANCE__@@PEBD@Z.c	4ec1c62b7287964e
+??$GetProcAddress@P6AXPEAU_EXCEPTION_RECORD@@PEAU_CONTEXT@@K@Z@details@wil@@YAP6AXPEAU_EXCEPTION_RECORD@@PEAU_CONTEXT@@K@ZPEAUHINSTANCE__@@PEBD@Z	0x17EA0	.text	wil.details.GetProcAddress_void (_)(_EXCEPTION_RECORD _,_CONTEXT _,unsigned long)_.c	a0d6ce4cf1c9e87c
+??$ReportFailure_Base@$00$0A@@details@wil@@YAXPEAXIPEBD110AEBUResultStatus@01@PEBGW4ReportFailureOptions@01@W4FailureFlags@1@@Z	0x17EBC	.text	wil.details.ReportFailure_Base_1,0_.c	6e3abc62a514790e
+??$ReportFailure_Base@$01$0A@@details@wil@@YAXPEAXIPEBD110AEBUResultStatus@01@PEBGW4ReportFailureOptions@01@W4FailureFlags@1@@Z	0x17EC8	.text	wil.details.ReportFailure_Base_2,0_.c	325fd664fe0caf4b
+??$ReportFailure_Base@$02$0A@@details@wil@@YAXPEAXIPEBD110AEBUResultStatus@01@PEBGW4ReportFailureOptions@01@W4FailureFlags@1@@Z	0x17F1C	.text	wil.details.ReportFailure_Base_3,0_.c	c9f7f7c5ed895b64
+??$ReportFailure_Base@$0A@$0A@@details@wil@@YAXPEAXIPEBD110AEBUResultStatus@01@PEBGW4ReportFailureOptions@01@W4FailureFlags@1@@Z	0x17F54	.text	wil.details.ReportFailure_Base_0,0_.c	035267bed84c3478
+??$ReportFailure_CaughtException@$01@details@wil@@YAJPEAXIPEBD110W4SupportedExceptions@1@@Z	0x17F80	.text	wil.details.ReportFailure_CaughtException_2_.c	dd619c0a0f612ac9
+??$ReportFailure_CaughtExceptionCommon@$01@details@wil@@YA?AUResultStatus@01@PEAXIPEBD110PEAG_KW4SupportedExceptions@1@@Z	0x18024	.text	wil.details.ReportFailure_CaughtExceptionCommon_2_.c	c2adbc815ca42fef
+??$ReportFailure_GetLastError@$01@details@wil@@YAKPEAXIPEBD110@Z	0x18148	.text	wil.details.ReportFailure_GetLastError_2_.c	7e054b4775dc184f
+??$ReportFailure_GetLastError@$02@details@wil@@YAKPEAXIPEBD110@Z	0x181FC	.text	wil.details.ReportFailure_GetLastError_3_.c	69bc221602830cfb
+??$ReportFailure_GetLastErrorHr@$00@details@wil@@YAJPEAXIPEBD110@Z	0x18278	.text	wil.details.ReportFailure_GetLastErrorHr_1_.c	1575b800c56da7c9
+??$ReportFailure_Hr@$00@details@wil@@YAXPEAXIPEBD110JW4FailureFlags@1@@Z	0x18310	.text	wil.details.ReportFailure_Hr_1_.c	f19bd76a70a4e732
+??$ReportFailure_Hr@$01@details@wil@@YAXPEAXIPEBD110JW4FailureFlags@1@@Z	0x18360	.text	wil.details.ReportFailure_Hr_2_.c	7089dff414420b57
+??$ReportFailure_Hr@$02@details@wil@@YAXPEAXIPEBD110JW4FailureFlags@1@@Z	0x183C4	.text	wil.details.ReportFailure_Hr_3_.c	7210035a18aec922
+??$ReportFailure_Hr@$0A@@details@wil@@YAXPEAXIPEBD110JW4FailureFlags@1@@Z	0x18428	.text	wil.details.ReportFailure_Hr_0_.c	74accf56989cb500
+??$ReportFailure_HrMsg@$01@details@wil@@YAXPEAXIPEBD110J1PEAD@Z	0x18484	.text	wil.details.ReportFailure_HrMsg_2_.c	eb53d5a64b3eb101
+??$ReportFailure_HrMsg@$02@details@wil@@YAXPEAXIPEBD110J1PEAD@Z	0x184EC	.text	wil.details.ReportFailure_HrMsg_3_.c	439885d2e57b6c46
+??$ReportFailure_Msg@$01@details@wil@@YAXPEAXIPEBD110AEBUResultStatus@01@1PEAD@Z	0x18574	.text	wil.details.ReportFailure_Msg_2_.c	b15f7de3c0e13f11
+??$ReportFailure_NoReturn@$02@details@wil@@YAXPEAXIPEBD110AEBUResultStatus@01@PEBGW4ReportFailureOptions@01@@Z	0x18628	.text	wil.details.ReportFailure_NoReturn_3_.c	ccc76e2a0aeb8064
+??$ReportFailure_NoReturn@$0A@@details@wil@@YAXPEAXIPEBD110AEBUResultStatus@01@PEBGW4ReportFailureOptions@01@@Z	0x186E8	.text	wil.details.ReportFailure_NoReturn_0_.c	033b055b2feb2da2
+??$ReportFailure_Return@$00@details@wil@@YAXPEAXIPEBD110AEBUResultStatus@01@PEBGW4ReportFailureOptions@01@W4FailureFlags@1@@Z	0x187F4	.text	wil.details.ReportFailure_Return_1_.c	fe7b5cdb343066f0
+??$ReportFailure_Return@$01@details@wil@@YAXPEAXIPEBD110AEBUResultStatus@01@PEBGW4ReportFailureOptions@01@W4FailureFlags@1@@Z	0x18A9C	.text	wil.details.ReportFailure_Return_2_.c	4598eeab4284ac05
+??$WriteResultString@PEBD@details@wil@@YAPEAEPEAE0PEBDPEAPEBD@Z	0x18BC4	.text	wil.details.WriteResultString_char const __.c	9c11589c2e4f732b
+??$WriteResultString@PEBG@details@wil@@YAPEAEPEAE0PEBGPEAPEBG@Z	0x18C3C	.text	wil.details.WriteResultString_unsigned short const __.c	c643e1ec6fad1101
+??$_Allocate@$0BA@U_Default_allocate_traits@std@@@std@@YAPEAX_K@Z	0x18CC4	.text	std._Allocate_16,std._Default_allocate_traits_.c	a3d331b8080bf40e
+??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPEAX_K@Z	0x18CE8	.text	std._Allocate_manually_vector_aligned_std._Default_allocate_traits_.c	47c2eaad9dea1516
+??$_Deallocate@$0BA@@std@@YAXPEAX_K@Z	0x18D40	.text	std._Deallocate_16_.c	f6ad88ce06387e27
+??$_Emplace@AEBK@?$_Tree@V?$_Tset_traits@KU?$less@K@std@@V?$allocator@K@2@$0A@@std@@@std@@IEAA?AU?$pair@PEAU?$_Tree_node@KPEAX@std@@_N@1@AEBK@Z	0x18D80	.text	std._Tree_std._Tset_traits_unsigned long,std.less_unsigned long_,std.allocator__b3a06890fdb6363e.c	837779d47a6284d9
+??$_Emplace_back_internal@AEBUtagDESKTOP_SWITCH_REPORT@@@?$deque@UtagDESKTOP_SWITCH_REPORT@@V?$allocator@UtagDESKTOP_SWITCH_REPORT@@@std@@@std@@AEAAXAEBUtagDESKTOP_SWITCH_REPORT@@@Z	0x18E40	.text	std.deque_tagDESKTOP_SWITCH_REPORT,std.allocator_tagDESKTOP_SWITCH_REPORT__._Em_d4719a8c698993ec.c	c421d559d59884eb
+??$_Erase_tree@V?$allocator@U?$_Tree_node@KPEAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@K@std@@@std@@QEAAXAEAV?$allocator@U?$_Tree_node@KPEAX@std@@@1@PEAU?$_Tree_node@KPEAX@1@@Z	0x18EE4	.text	std._Tree_val_std._Tree_simple_types_unsigned long__._Erase_tree_std.allocator__edacb21356b70bb5.c	21e509c3ac33edb1
+??$_Find_lower_bound@K@?$_Tree@V?$_Tset_traits@KU?$less@K@std@@V?$allocator@K@2@$0A@@std@@@std@@IEBA?AU?$_Tree_find_result@PEAU?$_Tree_node@KPEAX@std@@@1@AEBK@Z	0x18F40	.text	std._Tree_std._Tset_traits_unsigned long,std.less_unsigned long_,std.allocator__89749ee3705cba4b.c	9024f20d492afcdb
+??$consume@E@read_buffer@tson@@QEAA_NAEAE@Z	0x18F94	.text	tson.read_buffer.consume_unsigned char_.c	ade4fb13ccd8dce7
+??$load_nothrow@Utest_flag@tip2@@@tson@@YAXAEAVinput_archive@0@AEAV?$vector_nothrow@Utest_flag@tip2@@@tip2@@@Z	0x18FC0	.text	tson.load_nothrow_tip2.test_flag_.c	76fa17ba1d3eeff3
+??$load_nothrow@V?$unique_any_t@V?$unique_storage@U?$resource_policy@PEADP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEADPEAD$0A@$$T@details@wil@@@details@wil@@@wil@@@tson@@YAXAEAVinput_archive@0@AEAV?$vector_nothrow@V?$unique_any_t@V?$unique_storage@U?$resource_policy@PEADP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEADPEAD$0A@$$T@details@wil@@@details@wil@@@wil@@@tip2@@@Z	0x190E0	.text	tson.load_nothrow_wil.unique_any_t_wil.details.unique_storage_wil.details.resou_d29443f65388315a.c	ee9fa30642bc883f
+??$load_nothrow@VStoredFailureInfo@wil@@@tson@@YAXAEAVinput_archive@0@AEAV?$vector_nothrow@VStoredFailureInfo@wil@@@tip2@@@Z	0x19198	.text	tson.load_nothrow_wil.StoredFailureInfo_.c	46ea1ad428fd158f
+??$open@V?$tip_test@V?$merged_data@U_tip_TabSvcServiceMainBeginTipTest@@U1@@details@tip2@@@tip2@@@tip2@@YA?AV?$tip_test@V?$merged_data@U_tip_TabSvcServiceMainBeginTipTest@@U1@@details@tip2@@@0@XZ	0x1925C	.text	tip2.open_tip2.tip_test_tip2.details.merged_data__tip_TabSvcServiceMainBeginTip_4a9813fd4af1f45c.c	66651536303d3dc7
+??$process@V?$nvp@AEAG@tson@@@input_archive@tson@@AEAAX$$QEAV?$nvp@AEAG@1@@Z	0x192AC	.text	tson.input_archive.process_tson.nvp_unsigned short &__.c	e886199a5dfe121c
+??$process@V?$nvp@AEAG@tson@@@output_archive@tson@@AEAAX$$QEAV?$nvp@AEAG@1@@Z	0x19310	.text	tson.output_archive.process_tson.nvp_unsigned short &__.c	6776c6d46dba95cb
+??$process@V?$nvp@AEAI@tson@@V?$nvp@AEAUstring_buffer_tag@tson@@@2@V?$nvp@AEAUansistring_buffer_tag@tson@@@2@@input_archive@tson@@AEAAX$$QEAV?$nvp@AEAI@1@$$QEAV?$nvp@AEAUstring_buffer_tag@tson@@@1@$$QEAV?$nvp@AEAUansistring_buffer_tag@tson@@@1@@Z	0x1936C	.text	tson.input_archive.process_tson.nvp_unsigned int &_,tson.nvp_tson.string_buffer_98f026f1a8665e18.c	a3105bd5a2c54eb0
+??$process@V?$nvp@AEAJ@tson@@@input_archive@tson@@AEAAX$$QEAV?$nvp@AEAJ@1@@Z	0x1941C	.text	tson.input_archive.process_tson.nvp_long &__.c	414ba351e0307929
+??$process@V?$nvp@AEAJ@tson@@@output_archive@tson@@AEAAX$$QEAV?$nvp@AEAJ@1@@Z	0x19480	.text	tson.output_archive.process_tson.nvp_long &__.c	88dc0c9ff89ac817
+??$process@V?$nvp@AEAJ@tson@@V12@V12@V?$nvp@AEA_N@2@V32@V32@V32@@output_archive@tson@@AEAAX$$QEAV?$nvp@AEAJ@1@00$$QEAV?$nvp@AEA_N@1@111@Z	0x194D8	.text	tson.output_archive.process_tson.nvp_long &_,tson.nvp_long &_,tson.nvp_long &_,_0ac49e26ac72032f.c	bbde5dd419746a06
+??$process@V?$nvp@AEAK@tson@@@input_archive@tson@@AEAAX$$QEAV?$nvp@AEAK@1@@Z	0x19598	.text	tson.input_archive.process_tson.nvp_unsigned long &__.c	689af72756f728e5
+??$process@V?$nvp@AEAK@tson@@@output_archive@tson@@AEAAX$$QEAV?$nvp@AEAK@1@@Z	0x195FC	.text	tson.output_archive.process_tson.nvp_unsigned long &__.c	f16d6c45af8e8cd0
+??$process@V?$nvp@AEAUansistring_tag@tson@@@tson@@V?$nvp@AEAI@2@V?$nvp@AEAUstring_tag@tson@@@2@V12@@output_archive@tson@@AEAAX$$QEAV?$nvp@AEAUansistring_tag@tson@@@1@$$QEAV?$nvp@AEAI@1@$$QEAV?$nvp@AEAUstring_tag@tson@@@1@0@Z	0x19654	.text	tson.output_archive.process_tson.nvp_tson.ansistring_tag &_,tson.nvp_unsigned i_8720ad14482897dc.c	c3b1adbe0c7a24a9
+??$process@V?$nvp@AEAV?$vector_nothrow@Utest_flag@tip2@@@tip2@@@tson@@@input_archive@tson@@AEAAX$$QEAV?$nvp@AEAV?$vector_nothrow@Utest_flag@tip2@@@tip2@@@1@@Z	0x19710	.text	tson.input_archive.process_tson.nvp_tip2.vector_nothrow_tip2.test_flag_ &__.c	55fb9ca8cc2b5ae4
+??$process@V?$nvp@AEAV?$vector_nothrow@Utest_flag@tip2@@@tip2@@@tson@@@output_archive@tson@@AEAAX$$QEAV?$nvp@AEAV?$vector_nothrow@Utest_flag@tip2@@@tip2@@@1@@Z	0x19758	.text	tson.output_archive.process_tson.nvp_tip2.vector_nothrow_tip2.test_flag_ &__.c	b1dac52837524e8f
+??$process@V?$nvp@AEAV?$vector_nothrow@VStoredFailureInfo@wil@@@tip2@@@tson@@V?$nvp@AEAV?$vector_nothrow@Utest_flag@tip2@@@tip2@@@2@@output_archive@tson@@AEAAX$$QEAV?$nvp@AEAV?$vector_nothrow@VStoredFailureInfo@wil@@@tip2@@@1@$$QEAV?$nvp@AEAV?$vector_nothrow@Utest_flag@tip2@@@tip2@@@1@@Z	0x197E4	.text	tson.output_archive.process_tson.nvp_tip2.vector_nothrow_wil.StoredFailureInfo__9691d88686135de6.c	d2351cf559544279
+??$process@V?$nvp@AEA_N@tson@@@input_archive@tson@@AEAAX$$QEAV?$nvp@AEA_N@1@@Z	0x1988C	.text	tson.input_archive.process_tson.nvp_bool &__.c	5595315546153c3e
+??$push_back@E@write_buffer@tson@@QEAA_NAEBE@Z	0x19900	.text	tson.write_buffer.push_back_unsigned char_.c	7499cff1fcb07297
+??$read_cotaskmem_string@Uansistring_tag@tson@@V?$unique_any_t@V?$unique_storage@U?$resource_policy@PEADP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEADPEAD$0A@$$T@details@wil@@@details@wil@@@wil@@@input_archive@tson@@AEAAXAEAV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEADP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEADPEAD$0A@$$T@details@wil@@@details@wil@@@wil@@@Z	0x19954	.text	tson.input_archive.read_cotaskmem_string_tson.ansistring_tag,wil.unique_any_t_w_88174df4acecbcde.c	1413c99fed777f19
+??$read_cotaskmem_string@Ustring_tag@tson@@V?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@wil@@@input_archive@tson@@AEAAXAEAV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@wil@@@Z	0x199FC	.text	tson.input_archive.read_cotaskmem_string_tson.string_tag,wil.unique_any_t_wil.d_ac838f0b7c905d1a.c	3b73e15a5fb8dcc6
+??$read_string_buffer@Uansistring_buffer_tag@tson@@@input_archive@tson@@AEAAXW4archive_marker@details@1@AEAUansistring_buffer_tag@1@@Z	0x19AA4	.text	tson.input_archive.read_string_buffer_tson.ansistring_buffer_tag_.c	5a25af35b1883174
+??$read_string_buffer@Ustring_buffer_tag@tson@@@input_archive@tson@@AEAAXW4archive_marker@details@1@AEAUstring_buffer_tag@1@@Z	0x19B80	.text	tson.input_archive.read_string_buffer_tson.string_buffer_tag_.c	f04a8554534e9d03
+??$read_string_two_phase@Uansistring_tag@tson@@@input_archive@tson@@AEAAXW4archive_marker@details@1@AEAUansistring_tag@1@@Z	0x19C6C	.text	tson.input_archive.read_string_two_phase_tson.ansistring_tag_.c	6c528fc98e8255c5
+??$read_string_two_phase@Ustring_tag@tson@@@input_archive@tson@@AEAAXW4archive_marker@details@1@AEAUstring_tag@1@@Z	0x19D10	.text	tson.input_archive.read_string_two_phase_tson.string_tag_.c	50ef0171338eb1ca
+??$save_nothrow@V?$unique_any_t@V?$unique_storage@U?$resource_policy@PEADP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEADPEAD$0A@$$T@details@wil@@@details@wil@@@wil@@@tson@@YAXAEAVoutput_archive@0@AEAV?$vector_nothrow@V?$unique_any_t@V?$unique_storage@U?$resource_policy@PEADP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEADPEAD$0A@$$T@details@wil@@@details@wil@@@wil@@@tip2@@@Z	0x19DC4	.text	tson.save_nothrow_wil.unique_any_t_wil.details.unique_storage_wil.details.resou_43a87262164215c9.c	8afb0ba5c3b7da55
+??$serialize@Vinput_archive@tson@@@_tip_CreateBacklightServerTipTest@@QEAAXAEAVinput_archive@tson@@@Z	0x19E70	.text	_tip_CreateBacklightServerTipTest.serialize_tson.input_archive_.c	066c6a229607d046
+??$serialize@Vinput_archive@tson@@@_tip_TabSvcServiceMainBeginTipTest@@QEAAXAEAVinput_archive@tson@@@Z	0x19F4C	.text	_tip_TabSvcServiceMainBeginTipTest.serialize_tson.input_archive_.c	88a4ef85f9eb6476
+??$serialize@Vinput_archive@tson@@@stored_flag_requirements@details@tip2@@QEAAXAEAVinput_archive@tson@@@Z	0x1A094	.text	tip2.details.stored_flag_requirements.serialize_tson.input_archive_.c	6092edae6d80fbe5
+??$serialize@Voutput_archive@tson@@@_tip_CreateBacklightServerTipTest@@QEAAXAEAVoutput_archive@tson@@@Z	0x1A120	.text	_tip_CreateBacklightServerTipTest.serialize_tson.output_archive_.c	bc11ea7faa161508
+??$serialize@Voutput_archive@tson@@@_tip_TabSvcServiceMainBeginTipTest@@QEAAXAEAVoutput_archive@tson@@@Z	0x1A200	.text	_tip_TabSvcServiceMainBeginTipTest.serialize_tson.output_archive_.c	ffa1b4ad48b13036
+??$serialize@Voutput_archive@tson@@@stored_flag_requirements@details@tip2@@QEAAXAEAVoutput_archive@tson@@@Z	0x1A32C	.text	tip2.details.stored_flag_requirements.serialize_tson.output_archive_.c	69e13c4dc7504383
+??$start_and_watch_errors@V?$tip_test@V?$merged_data@U_tip_TabSvcServiceMainBeginTipTest@@U1@@details@tip2@@@tip2@@@tip2@@YA?A_PXZ	0x1A3B8	.text	tip2.start_and_watch_errors_tip2.tip_test_tip2.details.merged_data__tip_TabSvcS_5f291596fa1607c7.c	fb1d89d6e86bf6a8
+??$swap@UtagDESKTOP_SWITCH_REPORT@@V?$deque@UtagDESKTOP_SWITCH_REPORT@@V?$allocator@UtagDESKTOP_SWITCH_REPORT@@@std@@@std@@$0A@@std@@YAXAEAV?$queue@UtagDESKTOP_SWITCH_REPORT@@V?$deque@UtagDESKTOP_SWITCH_REPORT@@V?$allocator@UtagDESKTOP_SWITCH_REPORT@@@std@@@std@@@0@0@Z	0x1A42C	.text	std.swap_tagDESKTOP_SWITCH_REPORT,std.deque_tagDESKTOP_SWITCH_REPORT,std.alloca_810110d311ae946d.c	1885e66f68ca31f4
+??$tip_make_shared_nothrow@V?$merged_data@U_tip_TabSvcServiceMainBeginTipTest@@U1@@details@tip2@@AEAPEAU_GUID@@@details@tip2@@YA?AV?$com_ptr_t@V?$merged_data@U_tip_TabSvcServiceMainBeginTipTest@@U1@@details@tip2@@Uerr_returncode_policy@wil@@@wil@@AEAPEAU_GUID@@@Z	0x1A4A0	.text	tip2.details.tip_make_shared_nothrow_tip2.details.merged_data__tip_TabSvcServic_d247a36a7e3921d8.c	45cf9e67c517a75b
+??0?$_Tree_temp_node_alloc@V?$allocator@U?$_Tree_node@KPEAX@std@@@std@@@std@@QEAA@AEAV?$allocator@U?$_Tree_node@KPEAX@std@@@1@@Z	0x1A4F0	.text	std._Tree_temp_node_alloc_std.allocator_std._Tree_node_unsigned long,void ____._c0169948105a1931.c	c677af0c85342602
+??0?$merged_data@U_tip_CreateBacklightServerTipTest@@U1@@details@tip2@@QEAA@XZ	0x1A528	.text	tip2.details.merged_data__tip_CreateBacklightServerTipTest,_tip_CreateBacklight_452c7363861775a5.c	7b848885483a9b1f
+??0?$merged_data@U_tip_TabSvcCoreMessagingInitTipTest_attributes@@Vtest_data_basic@tip2@@@details@tip2@@QEAA@XZ	0x1A60C	.text	tip2.details.merged_data__tip_TabSvcCoreMessagingInitTipTest_attributes,tip2.te_89c8eb9c133a232c.c	94bf92c57bd3dac8
+??0?$merged_data@U_tip_TabSvcServiceMainBeginTipTest@@U1@@details@tip2@@QEAA@PEAU_GUID@@@Z	0x1A72C	.text	tip2.details.merged_data__tip_TabSvcServiceMainBeginTipTest,_tip_TabSvcServiceM_8dd597a119ee081c.c	83d757046068c5ca
+??0?$merged_data@U_tip_TabSvcServiceMainBeginTipTest@@U1@@details@tip2@@QEAA@XZ	0x1A82C	.text	tip2.details.merged_data__tip_TabSvcServiceMainBeginTipTest,_tip_TabSvcServiceM_c51b89e5346b7219.c	8940adafa49afaec
+??0?$queue@UtagDESKTOP_SWITCH_REPORT@@V?$deque@UtagDESKTOP_SWITCH_REPORT@@V?$allocator@UtagDESKTOP_SWITCH_REPORT@@@std@@@std@@@std@@QEAA@XZ	0x1A90C	.text	std.queue_tagDESKTOP_SWITCH_REPORT,std.deque_tagDESKTOP_SWITCH_REPORT,std.alloc_a500545853ccc4a7.c	9d29315601815789
+??0?$shared_data@$00$0A@$0A@@details@tip2@@QEAA@AEAUtest_data_interface@12@AEBUtest_info@2@@Z	0x1A964	.text	tip2.details.shared_data_1,0,0_.shared_data_1,0,0_.c	9262f9c0368058c9
+??0?$unique_ptr@XUprocess_heap_deleter@wil@@@wistd@@QEAA@$$QEAV01@@Z	0x1A9CC	.text	wistd.unique_ptr_void,wil.process_heap_deleter_.unique_ptr_void,wil.process_heap_deleter_.c	96001787e44dfbc2
+??0CServiceModule@@QEAA@XZ	0x1A9F8	.text	CServiceModule.CServiceModule.c	b3f80ed1bf8fe417
+??0ResultException@wil@@QEAA@AEBV01@@Z	0x1AB20	.text	wil.ResultException.ResultException.c	fd738df95098156a
+??0StoredFailureInfo@wil@@QEAA@AEBUFailureInfo@1@@Z	0x1AC0C	.text	wil.StoredFailureInfo.StoredFailureInfo.c	1f1eab27689508c4
+??0bad_alloc@std@@QEAA@AEBV01@@Z	0x1AC40	.text	std.bad_alloc.bad_alloc_b1467e4d88845bbc.c	ba72b8601130fcc6
+??0bad_array_new_length@std@@QEAA@AEBV01@@Z	0x1AC68	.text	std.bad_array_new_length.bad_array_new_length_e37fa692a23b8763.c	3042ed3ed9ef3f27
+??0bad_array_new_length@std@@QEAA@XZ	0x1AC90	.text	std.bad_array_new_length.bad_array_new_length_5cb28188b005239b.c	8a6b4a58dd3096e1
+??0exception@std@@QEAA@AEBV01@@Z	0x1ACB8	.text	std.exception.exception.c	1cb7acd43ca8243a
+??0heap_buffer@details_abi@wil@@QEAA@$$QEAU012@@Z	0x1ACF4	.text	wil.details_abi.heap_buffer.heap_buffer.c	a7cd749b8a70fdc0
+??0input_archive@tson@@QEAA@AEAVread_buffer@1@E@Z	0x1AD28	.text	tson.input_archive.input_archive.c	d71f9ba17d4c01f2
+??0last_error_context@wil@@QEAA@XZ	0x1ADC0	.text	wil.last_error_context.last_error_context.c	f8fe12a45f2cd597
+??0output_archive@tson@@QEAA@AEAVwrite_buffer@1@E@Z	0x1ADEC	.text	tson.output_archive.output_archive.c	0b231f76549bc2f7
+??0read_buffer@tson@@QEAA@PEBD@Z	0x1AEA0	.text	tson.read_buffer.read_buffer.c	0276a7c1c07b967c
+??0test_flag@tip2@@QEAA@$$QEAU01@@Z	0x1AF34	.text	tip2.test_flag.test_flag.c	9c9d93edde0798f2
+??0test_state@tip2@@QEAA@XZ	0x1AFD0	.text	tip2.test_state.test_state.c	4104f10af5da0172
+??1?$ProcessLocalStorageData@UProcessLocalData@details_abi@wil@@@details_abi@wil@@QEAA@XZ	0x1B040	.text	wil.details_abi.ProcessLocalStorageData_wil.details_abi.ProcessLocalData_.~Proc_d004780b236c4b1a.c	c1ad5657c2fe0d83
+??1?$ProcessLocalStorageData@VFeatureStateData@details_abi@wil@@@details_abi@wil@@QEAA@XZ	0x1B070	.text	wil.details_abi.ProcessLocalStorageData_wil.details_abi.FeatureStateData_.~Proc_c8ba53408b7793fe.c	918337edff9aa40d
+??1?$ThreadLocalStorage@PEAVThreadFailureCallbackHolder@details@wil@@@details_abi@wil@@QEAA@XZ	0x1B0A0	.text	wil.details_abi.ThreadLocalStorage_wil.details.ThreadFailureCallbackHolder __.~_a2162544669f48a1.c	1a8df1616155939d
+??1?$ThreadLocalStorage@UThreadLocalData@details_abi@wil@@@details_abi@wil@@QEAA@XZ	0x1B11C	.text	wil.details_abi.ThreadLocalStorage_wil.details_abi.ThreadLocalData_.~ThreadLoca_8729663ff25bbb54.c	6e50149090f7624f
+??1?$_Alloc_construct_ptr@V?$allocator@U?$_Tree_node@KPEAX@std@@@std@@@std@@QEAA@XZ	0x1B1A0	.text	std._Alloc_construct_ptr_std.allocator_std._Tree_node_unsigned long,void ____.~_748d4fd117a018e0.c	037d4d0c4223bd61
+??1?$_Tree@V?$_Tset_traits@KU?$less@K@std@@V?$allocator@K@2@$0A@@std@@@std@@QEAA@XZ	0x1B1C4	.text	std._Tree_std._Tset_traits_unsigned long,std.less_unsigned long_,std.allocator__a5b4f48296b0757c.c	c48962a23c5c77a8
+??1?$com_ptr_t@UIMessageSession@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ	0x1B1F4	.text	wil.com_ptr_t_IMessageSession,wil.err_returncode_policy_.~com_ptr_t_IMessageSes_8e5f9247908bb6d5.c	ffa67cd43a1dfa38
+??1?$com_ptr_t@V?$merged_data@U_tip_CreateBacklightServerTipTest@@U1@@details@tip2@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ	0x1B21C	.text	wil.com_ptr_t_tip2.details.merged_data__tip_CreateBacklightServerTipTest,_tip_C_47dea065f1b1349b.c	ad7520dd035d5649
+??1?$com_ptr_t@V?$merged_data@U_tip_TabSvcCoreMessagingInitTipTest_attributes@@Vtest_data_basic@tip2@@@details@tip2@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ	0x1B23C	.text	wil.com_ptr_t_tip2.details.merged_data__tip_TabSvcCoreMessagingInitTipTest_attr_152253a6fad23037.c	a0695a98d04a0829
+??1?$com_ptr_t@V?$merged_data@U_tip_TabSvcServiceMainBeginTipTest@@U1@@details@tip2@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ	0x1B25C	.text	wil.com_ptr_t_tip2.details.merged_data__tip_TabSvcServiceMainBeginTipTest,_tip__8cf7c39bb8406ab3.c	44a9f6d608c214f5
+??1?$deque@UtagDESKTOP_SWITCH_REPORT@@V?$allocator@UtagDESKTOP_SWITCH_REPORT@@@std@@@std@@QEAA@XZ	0x1B27C	.text	std.deque_tagDESKTOP_SWITCH_REPORT,std.allocator_tagDESKTOP_SWITCH_REPORT__.~de_e199f48766c70729.c	c89595050ba62103
+??1?$function@$$A6A_NPEAX_K01I@Z@wistd@@QEAA@XZ	0x1B2D0	.text	wistd.function_bool (void _,unsigned __int64,void _,unsigned __int64,unsigned i_71cd30bbe497a67b.c	6831e168871bc462
+wil::details::lambda_call__lambda_1e736bff5b28648e2da06f574ebf91bb___::_lambda_call__lambda_1e736bff5b28648e2da06f574ebf91bb___	0x1B2F8	.text	wil.details.lambda_call__lambda_1e736bff5b28648e2da06f574ebf91bb___._lambda_cal_93f49024d90cd983.c	5f408c735994ec3f
+??1?$merged_data@U_tip_CreateBacklightServerTipTest@@U1@@details@tip2@@QEAA@XZ	0x1B324	.text	tip2.details.merged_data__tip_CreateBacklightServerTipTest,_tip_CreateBacklight_1aa5f1eec2f7bcfe.c	2f90489776646cff
+??1?$merged_data@U_tip_TabSvcCoreMessagingInitTipTest_attributes@@Vtest_data_basic@tip2@@@details@tip2@@QEAA@XZ	0x1B37C	.text	tip2.details.merged_data__tip_TabSvcCoreMessagingInitTipTest_attributes,tip2.te_4d13bf8413a8c081.c	328ddd3555188965
+??1?$merged_data@U_tip_TabSvcServiceMainBeginTipTest@@U1@@details@tip2@@QEAA@XZ	0x1B3F4	.text	tip2.details.merged_data__tip_TabSvcServiceMainBeginTipTest,_tip_TabSvcServiceM_038c82c92541e876.c	4e501637691ec007
+??1?$queue@UtagDESKTOP_SWITCH_REPORT@@V?$deque@UtagDESKTOP_SWITCH_REPORT@@V?$allocator@UtagDESKTOP_SWITCH_REPORT@@@std@@@std@@@std@@QEAA@XZ	0x1B44C	.text	std.queue_tagDESKTOP_SWITCH_REPORT,std.deque_tagDESKTOP_SWITCH_REPORT,std.alloc_2d51b5fa9a768bfa.c	87958c7b3f8a0ed6
+??1?$shared_data@$0A@$0A@$00@details@tip2@@QEAA@XZ	0x1B458	.text	tip2.details.shared_data_0,0,1_.~shared_data_0,0,1_.c	53787398afe98f1a
+??1?$test_data_control@V?$merged_data@U_tip_CreateBacklightServerTipTest@@U1@@details@tip2@@@tip2@@QEAA@XZ	0x1B494	.text	tip2.test_data_control_tip2.details.merged_data__tip_CreateBacklightServerTipTe_8a1ac237eb37953a.c	a0fd99f64b1e7b7a
+??1?$test_data_control@V?$merged_data@U_tip_TabSvcServiceMainBeginTipTest@@U1@@details@tip2@@@tip2@@QEAA@XZ	0x1B4CC	.text	tip2.test_data_control_tip2.details.merged_data__tip_TabSvcServiceMainBeginTipT_1e7e767df0cb2bfe.c	b81416fd9c7d8ed8
+??1?$test_watcher@V?$merged_data@U_tip_CreateBacklightServerTipTest@@U1@@details@tip2@@@tip2@@QEAA@XZ	0x1B504	.text	tip2.test_watcher_tip2.details.merged_data__tip_CreateBacklightServerTipTest,_t_31219335874a5849.c	f0031d5ec8c33252
+??1?$test_watcher@V?$merged_data@U_tip_TabSvcCoreMessagingInitTipTest_attributes@@Vtest_data_basic@tip2@@@details@tip2@@@tip2@@QEAA@XZ	0x1B52C	.text	tip2.test_watcher_tip2.details.merged_data__tip_TabSvcCoreMessagingInitTipTest__07e3b586326f9d1b.c	07de599a8b5f5235
+??1?$test_watcher@V?$merged_data@U_tip_TabSvcServiceMainBeginTipTest@@U1@@details@tip2@@@tip2@@QEAA@XZ	0x1B554	.text	tip2.test_watcher_tip2.details.merged_data__tip_TabSvcServiceMainBeginTipTest,__39a46489a29d3775.c	76ff5573e7361102
+??1?$tip_test@V?$merged_data@U_tip_TabSvcServiceMainBeginTipTest@@U1@@details@tip2@@@tip2@@QEAA@XZ	0x1B57C	.text	tip2.tip_test_tip2.details.merged_data__tip_TabSvcServiceMainBeginTipTest,_tip__7fe06882768146e5.c	8eab2c8bd5bfdca4
+??1?$unique_any_t@V?$event_t@V?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@_E$1?CloseHandle@details@wil@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@Uerr_returncode_policy@3@@wil@@@wil@@QEAA@XZ	0x1B588	.text	__1_$unique_any_t@V_$event_t@V_$unique_storage@U_$resource_policy@PEAXP6AXPEAX@_8d8a5258e96c2c0d.c	aa12312ff1bc3e18
+??1?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAUHINSTANCE__@@P6AHPEAU1@@Z$1?FreeLibrary@@YAH0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@wil@@QEAA@XZ	0x1B594	.text	wil.unique_any_t_wil.details.unique_storage_wil.details.resource_policy_HINSTAN_60240d6f8e50440b.c	a511e544b34a8db9
+??1?$unique_com_token@UIMessageSession@@_K$$A6AXPEAU1@_K@Z$1?IMessageSessionCloseEndpointFunction@details@wil@@YAX01@Z$0A@@wil@@QEAA@XZ	0x1B5A0	.text	wil.unique_com_token_IMessageSession,unsigned __int64,void (IMessageSession _,u_6ec89f4d42666321.c	0b2968b8464fb3b6
+??1?$unique_ptr@VControllerDetector@@U?$default_delete@VControllerDetector@@@std@@@std@@QEAA@XZ	0x1B5B0	.text	std.unique_ptr_ControllerDetector,std.default_delete_ControllerDetector__.~uniq_c28a11ecd4c525a1.c	09a409b9ffb37aef
+??1?$unique_storage@U?$resource_policy@PEAUHINSTANCE__@@P6AHPEAU1@@Z$1?FreeLibrary@@YAH0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAA@XZ	0x1B5D0	.text	wil.details.unique_storage_wil.details.resource_policy_HINSTANCE__ _,int (_)(HI_fe6b563692baa007.c	ee45fe1de02699c0
+??1?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@_E$1?CloseHandle@details@wil@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@QEAA@XZ	0x1B5F4	.text	__1_$unique_storage@U_$resource_policy@PEAXP6AXPEAX@_E$1_CloseHandle@details@wi_58d36095cea92d3c.c	49fa1f50e19aba13
+??1?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@_E$1?ReleaseMutex@details@wil@@YAX0@ZU?$integral_constant@_K$01@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@QEAA@XZ	0x1B614	.text	__1_$unique_storage@U_$resource_policy@PEAXP6AXPEAX@_E$1_ReleaseMutex@details@w_d53e4e1adfd8bc1f.c	449aa2e7b614e73b
+??1CServiceModule@@UEAA@XZ	0x1B634	.text	CServiceModule.~CServiceModule.c	dba6a3c1327a7c99
+??1Completer@?$static_lazy@VFeatureLogging@details@wil@@@details@wil@@QEAA@XZ	0x1B6E8	.text	wil.details.static_lazy_wil.details.FeatureLogging_.Completer.~Completer.c	f87b44b65c59da26
+??1FeatureStateData@details_abi@wil@@QEAA@XZ	0x1B750	.text	wil.details_abi.FeatureStateData.~FeatureStateData.c	224756a24195424e
+??1HStringReference@Wrappers@WRL@Microsoft@@QEAA@XZ	0x1B780	.text	Microsoft.WRL.Wrappers.HStringReference.~HStringReference.c	833d2f773a234630
+??1ResultException@wil@@UEAA@XZ	0x1B790	.text	wil.ResultException.~ResultException.c	6a05cb709fd883ab
+??1SemaphoreValue@details_abi@wil@@QEAA@XZ	0x1B7D0	.text	wil.details_abi.SemaphoreValue.~SemaphoreValue.c	6ca21e5074464f0c
+??1TraceLoggingProvider@wil@@MEAA@XZ	0x1B7F8	.text	wil.TraceLoggingProvider.~TraceLoggingProvider.c	66c54ffc7f76d5ff
+??1bad_array_new_length@std@@UEAA@XZ	0x1B834	.text	std.bad_array_new_length.~bad_array_new_length.c	b0659c689bb9f12d
+??1last_error_context@wil@@QEAA@XZ	0x1B850	.text	wil.last_error_context.~last_error_context.c	0ae374a2a557e6a0
+??1stored_flag_requirements@details@tip2@@QEAA@XZ	0x1B874	.text	tip2.details.stored_flag_requirements.~stored_flag_requirements.c	cf46691f13be0eb9
+??4?$com_ptr_t@V?$merged_data@U_tip_TabSvcServiceMainBeginTipTest@@U1@@details@tip2@@Uerr_returncode_policy@wil@@@wil@@QEAAAEAV01@$$QEAV01@@Z	0x1B8A4	.text	wil.com_ptr_t_tip2.details.merged_data__tip_TabSvcServiceMainBeginTipTest,_tip__21085ebefdba57fa.c	0eb6d96aaec87094
+??4?$unique_ptr@XUprocess_heap_deleter@wil@@@wistd@@QEAAAEAV01@$$QEAV01@@Z	0x1B8D8	.text	wistd.unique_ptr_void,wil.process_heap_deleter_.operator=.c	201885dd70b0daac
+??C?$tip_test@V?$merged_data@U_tip_TabSvcServiceMainBeginTipTest@@U1@@details@tip2@@@tip2@@QEAA?AV?$test_data_control@V?$merged_data@U_tip_TabSvcServiceMainBeginTipTest@@U1@@details@tip2@@@1@XZ	0x1B90C	.text	tip2.tip_test_tip2.details.merged_data__tip_TabSvcServiceMainBeginTipTest,_tip__644d055522bccda5.c	4950db1b7246a812
+??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@K@std@@@std@@U_Iterator_base0@2@@std@@QEAAAEAV01@XZ	0x1B948	.text	std._Tree_unchecked_const_iterator_std._Tree_val_std._Tree_simple_types_unsigne_c4802d1d3c36d40f.c	baae10fce3364bb0
+??R?$__func@V_lambda_8db0ce862824541f40dfb767113f1e28_@@$$A6A_NPEAX_K01I@Z@__function@wistd@@UEAA_N$$QEAPEAX$$QEA_K01$$QEAI@Z	0x1B9A0	.text	wistd.__function.__func__lambda_8db0ce862824541f40dfb767113f1e28_,bool (void _,_244ee37a89b2907d.c	5773481d521799c0
+??R?$default_delete@VControllerDetector@@@std@@QEBAXPEAVControllerDetector@@@Z	0x1BA0C	.text	std.default_delete_ControllerDetector_.operator().c	96f8859a1743ba50
+??_E?$__base@$$A6A_NPEAX_K01I@Z@__function@wistd@@UEAAPEAXI@Z	0x1BA40	.text	wistd.__function.__base_bool (void _,unsigned __int64,void _,unsigned __int64,u_7899f0e5fcbaf98a.c	b3441305d09abcaa
+??_E?$__func@V_lambda_8db0ce862824541f40dfb767113f1e28_@@$$A6A_NPEAX_K01I@Z@__function@wistd@@UEAAPEAXI@Z	0x1BA80	.text	wistd.__function.__func__lambda_8db0ce862824541f40dfb767113f1e28_,bool (void _,_3bd0ee1b50177b85.c	2ce76271fdd3e6e5
+??_ECPenProcessInfo@@UEAAPEAXI@Z	0x1BAC0	.text	CPenProcessInfo.`vector deleting destructor'.c	c3dda11d79c2d805
+??_ECServiceModule@@UEAAPEAXI@Z	0x1BB00	.text	CServiceModule.`vector deleting destructor'.c	6016ab4d003140d9
+??_EFeatureLogging@details@wil@@UEAAPEAXI@Z	0x1BB40	.text	wil.details.FeatureLogging.`vector deleting destructor'.c	edd5e77e633d81c5
+??_GResultException@wil@@UEAAPEAXI@Z	0x1BB80	.text	wil.ResultException.`scalar deleting destructor'.c	933edae112a3b97f
+??_GStoredFailureInfo@wil@@QEAAPEAXI@Z	0x1BBBC	.text	wil.StoredFailureInfo.`scalar deleting destructor'.c	cf28597323c89868
+??_ETraceLoggingProvider@wil@@MEAAPEAXI@Z	0x1BBF0	.text	wil.TraceLoggingProvider.`vector deleting destructor'.c	9e4ce0c03703e32c
+??_Ebad_alloc@std@@UEAAPEAXI@Z	0x1BC30	.text	std.bad_alloc.`vector deleting destructor'.c	2c21425e10ca5432
+??_Gtest_flag@tip2@@QEAAPEAXI@Z	0x1BC7C	.text	tip2.test_flag.`scalar deleting destructor'.c	3db53a13311d3043
+?Acquire@?$ProcessLocalStorageData@UProcessLocalData@details_abi@wil@@@details_abi@wil@@SAJPEBDPEAPEAV123@@Z	0x1BCA8	.text	wil.details_abi.ProcessLocalStorageData_wil.details_abi.ProcessLocalData_.Acquire.c	ea5f7b56265d025c
+?Acquire@?$ProcessLocalStorageData@VFeatureStateData@details_abi@wil@@@details_abi@wil@@SAJPEBDPEAPEAV123@@Z	0x1BE24	.text	wil.details_abi.ProcessLocalStorageData_wil.details_abi.FeatureStateData_.Acquire.c	fd85aa121e6b24f1
+?AddPenSession@CServiceModule@@MEAAPEAVCPenSession@@PEAV2@@Z	0x1BFA0	.text	CServiceModule.AddPenSession.c	0a899de2647173a1
+?Clear@ThreadLocalData@details_abi@wil@@QEAAXXZ	0x1C018	.text	wil.details_abi.ThreadLocalData.Clear.c	1f2e23ca90935ecc
+?CloseHandle@details@wil@@YAXPEAX@Z	0x1C0D8	.text	wil.details.CloseHandle.c	4a191dc23fc9c778
+?Compare@UsageIndexProperty@details_abi@wil@@QEBAHPEAX_K@Z	0x1C110	.text	wil.details_abi.UsageIndexProperty.Compare.c	76de0068ceddccf0
+?CreateAdjustedProcessToken@CServiceModule@@QEAAHXZ	0x1C144	.text	CServiceModule.CreateAdjustedProcessToken.c	7078b88ec4a8db3c
+?CreateFromValueInternal@SemaphoreValue@details_abi@wil@@AEAAJPEBG_N_K@Z	0x1C394	.text	wil.details_abi.SemaphoreValue.CreateFromValueInternal.c	e4893d0a6976d011
+?CreatePenProcess@CServiceModule@@MEAAPEAVCPenProcess@@XZ	0x1C4B0	.text	CServiceModule.CreatePenProcess.c	e3cdbe3363fea30a
+?CreatePenSession@CServiceModule@@UEAAPEAVCPenSession@@K@Z	0x1C4E0	.text	CServiceModule.CreatePenSession.c	d1655f15ddbc3023
+?DebugBreak@details@wil@@YAXXZ	0x1C640	.text	wil.details.DebugBreak.c	097eb1a473e8dc1c
+?Destroy@?$DestroyThreadPoolTimer@USystemThreadPoolMethods@details@wil@@$0A@@details@wil@@SAXPEAU_TP_TIMER@@@Z	0x1C654	.text	wil.details.DestroyThreadPoolTimer_wil.details.SystemThreadPoolMethods,0_.Destroy.c	249141306f4e6d44
+?Destroy@CServiceModule@@QEAAXXZ	0x1C6A0	.text	CServiceModule.Destroy.c	1360fa2e71a179dd
+?Destroy@SemaphoreValue@details_abi@wil@@QEAAXXZ	0x1C734	.text	wil.details_abi.SemaphoreValue.Destroy.c	9e79f1a90fac00f8
+?EnsureSize@?$CPbPreallocArray@PEAVCPenSession@@$09@@IEAAJIH@Z	0x1C75C	.text	CPbPreallocArray_CPenSession _,10_.EnsureSize.c	53858edf3d878718
+?EnsureSize@?$CPbPreallocArray@USessionDelayHandles@CServiceModule@@$09@@IEAAJIH@Z	0x1C834	.text	CPbPreallocArray_CServiceModule.SessionDelayHandles,10_.EnsureSize.c	f4ff33480fb8b051
+?EnsureSubscribedToFeatureConfigurationChanges@details@wil@@YAIXZ	0x1C930	.text	wil.details.EnsureSubscribedToFeatureConfigurationChanges.c	ff2d1c3f1b280573
+?EnsureSubscribedToFeatureConfigurationChangesImpl@EnabledStateManager@details@wil@@AEAAIXZ	0x1C958	.text	wil.details.EnabledStateManager.EnsureSubscribedToFeatureConfigurationChangesImpl.c	431b0ec437295bd7
+?EnsureSubscribedToUsageFlush@EnabledStateManager@details@wil@@QEAAXP6AXPEAX@Z@Z	0x1C9FC	.text	wil.details.EnabledStateManager.EnsureSubscribedToUsageFlush.c	ec1f62ef8c971ab1
+?FailFast_Unexpected@in1diag3@details@wil@@YAXPEAXIPEBD@Z	0x1CA88	.text	wil.details.in1diag3.FailFast_Unexpected.c	a032a859ebe73794
+?FailFast_UnexpectedMsg@in1diag3@details@wil@@YAXPEAXIPEBD1ZZ	0x1CAB8	.text	wil.details.in1diag3.FailFast_UnexpectedMsg.c	c01624ea5bbe1732
+?FeatureLoggingHook@details@wil@@YAXIPEBUFEATURE_LOGGED_TRAITS@@PEBUFEATURE_ERROR@@HPEBW4wil_ReportingKind@@PEBW4wil_VariantReportingKind@@E_K@Z	0x1CAF0	.text	wil.details.FeatureLoggingHook.c	2c722b8a453f01e5
+?FindInsertionPointOrIncrement@RawUsageIndex@details_abi@wil@@AEAAPEAEAEAUUsageIndexProperty@23@PEAEPEAX_KI@Z	0x1CF48	.text	wil.details_abi.RawUsageIndex.FindInsertionPointOrIncrement.c	f277919dc0a8c0fe
+?FlushUsage@FeatureStateManager@details@wil@@QEAAXXZ	0x1D0C0	.text	wil.details.FeatureStateManager.FlushUsage.c	5755d362dab5e913
+?FormatNtStatusMsg@details@wil@@YAXJPEAGK@Z	0x1D110	.text	wil.details.FormatNtStatusMsg.c	9625c968b868ead8
+?FromResult@ResultStatus@details@wil@@SA?AU123@J@Z	0x1D174	.text	wil.details.ResultStatus.FromResult.c	3e6760cf48e1141a
+?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_AgentSessionsWave1@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ	0x1D1A0	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_AgentSessionsWave1_.GetCache_cf1bef6176851f8e.c	96afd783bb6b3735
+?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_ExcludeKillTabtip@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ	0x1D2EC	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_ExcludeKillTabtip_.GetCached_d14e5dc31c497848.c	e3856defa5ca877b
+?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_LocPerfVal@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ	0x1D438	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_LocPerfVal_.GetCachedFeatureEnabledState.c	1a52da0587cc9d91
+?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_Standalone_26_07_NonSec@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ	0x1D584	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_Standalone_26_07_NonSec_.Get_2eccd140d3c63885.c	e1a631940ad500ab
+?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_Standalone_26_08_NonSec@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ	0x1D6D0	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_Standalone_26_08_NonSec_.Get_0e296e1382e0dca0.c	2377ced7d476ca89
+?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_Standalone_26_09_NonSec@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ	0x1D81C	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_Standalone_26_09_NonSec_.Get_1c66ae165fb279e0.c	9079d276fc20f72f
+?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_Standalone_Future@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ	0x1D968	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_Standalone_Future_.GetCached_91f249aa09759ad3.c	bc1a575901a9fa83
+?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_TIPAddUsedFeatureStates@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ	0x1DAB4	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TIPAddUsedFeatureStates_.Get_16d682ba3cd3dea4.c	9ed5f24d9ac0ab0a
+?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_TIPLimitErrorWatcherAccumulation@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ	0x1DC00	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TIPLimitErrorWatcherAccumula_445f5c528b3219e5.c	af50bf55e9b05238
+?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_TSR61092462@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ	0x1DD4C	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TSR61092462_.GetCachedFeatureEnabledState.c	3f2062a0841913b5
+?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_TabsvcLockDelay@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ	0x1DE98	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TabsvcLockDelay_.GetCachedFeatureEnabledState.c	0b814159e7b9e26f
+?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_Tessera_202605Retail@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ	0x1DFE4	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_Tessera_202605Retail_.GetCac_964e9cc432c44e3f.c	6e560147b2eaa268
+?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_Tessera_Phase2@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ	0x1E130	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_Tessera_Phase2_.GetCachedFeatureEnabledState.c	355631a8222fbfbe
+?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_TestLoc03@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ	0x1E27C	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TestLoc03_.GetCachedFeatureEnabledState.c	2288d23e96c9c066
+?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_TestUxGate@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ	0x1E3C8	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TestUxGate_.GetCachedFeatureEnabledState.c	3e631f2d96250aa4
+?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_UtilitySessionLsmIntegration@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ	0x1E514	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_UtilitySessionLsmIntegration_467bd227d8fc1c0b.c	477dbe983c6c5af0
+?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_UxAccOptimization@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ	0x1E660	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_UxAccOptimization_.GetCached_625e0819434c3c4d.c	c9b12218f989ded5
+?GetContextAndNotifyFailure@ThreadFailureCallbackHolder@details@wil@@SAXPEAUFailureInfo@3@PEAD_K@Z	0x1E7AC	.text	wil.details.ThreadFailureCallbackHolder.GetContextAndNotifyFailure.c	a54bed05ae8e39d9
+?GetContextAndNotifyFailure@details@wil@@YAXPEAUFailureInfo@2@PEAD_K@Z	0x1E880	.text	wil.details.GetContextAndNotifyFailure.c	17ea66ceb4121bef
+?GetCurrentFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_AgentSessionsWave1@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@PEAH@Z	0x1E8F4	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_AgentSessionsWave1_.GetCurre_e949b1850ecc320c.c	1657068b0a32d2a2
+?GetCurrentFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_ExcludeKillTabtip@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@PEAH@Z	0x1E9D8	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_ExcludeKillTabtip_.GetCurren_827e3651a556d247.c	b2a5d02323218b14
+?GetCurrentFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_LocPerfVal@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@PEAH@Z	0x1EABC	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_LocPerfVal_.GetCurrentFeatureEnabledState.c	b2143780ea76095f
+?GetCurrentFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_Standalone_26_07_NonSec@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@PEAH@Z	0x1EB98	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_Standalone_26_07_NonSec_.Get_3c67aa944a61de22.c	90f4e90773213ad3
+?GetCurrentFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_Standalone_26_08_NonSec@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@PEAH@Z	0x1EC14	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_Standalone_26_08_NonSec_.Get_8ae3b5524fde1b10.c	d1452a1fc3eb427e
+?GetCurrentFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_Standalone_26_09_NonSec@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@PEAH@Z	0x1EC90	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_Standalone_26_09_NonSec_.Get_a7f2bbc165174c06.c	9ac58a85a8beb765
+?GetCurrentFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_Standalone_Future@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@PEAH@Z	0x1ED0C	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_Standalone_Future_.GetCurren_92cc64fc2b2321a9.c	68429943af3d3a9e
+?GetCurrentFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_TIPAddUsedFeatureStates@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@PEAH@Z	0x1EDB4	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TIPAddUsedFeatureStates_.Get_22ac4931f585cc1e.c	158aba9cee33c92a
+?GetCurrentFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_TIPLimitErrorWatcherAccumulation@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@PEAH@Z	0x1EE5C	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TIPLimitErrorWatcherAccumula_7afdf65718d6ae39.c	675f143d18d70191
+?GetCurrentFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_TSR61092462@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@PEAH@Z	0x1EF04	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TSR61092462_.GetCurrentFeatureEnabledState.c	ea776cdddf3adf75
+?GetCurrentFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_TabsvcLockDelay@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@PEAH@Z	0x1EFEC	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TabsvcLockDelay_.GetCurrentF_8cea4ffcc1a7cd7a.c	c19ee53c771384cc
+?GetCurrentFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_Tessera_202605Retail@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@PEAH@Z	0x1F0D0	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_Tessera_202605Retail_.GetCur_8e0b22dfc91aa264.c	80e353a6db6ba560
+?GetCurrentFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_Tessera_Phase2@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@PEAH@Z	0x1F1A0	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_Tessera_Phase2_.GetCurrentFeatureEnabledState.c	2a5b51be53aa9815
+?GetCurrentFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_TestLoc03@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@PEAH@Z	0x1F2A4	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TestLoc03_.GetCurrentFeatureEnabledState.c	277739247e218a43
+?GetCurrentFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_TestUxGate@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@PEAH@Z	0x1F320	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TestUxGate_.GetCurrentFeatureEnabledState.c	8f4fb8b411fb6632
+?GetCurrentFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_UtilitySessionLsmIntegration@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@PEAH@Z	0x1F428	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_UtilitySessionLsmIntegration_2253db679c3efaf4.c	b4841dcfff27c27c
+?GetCurrentFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_UxAccOptimization@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@PEAH@Z	0x1F50C	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_UxAccOptimization_.GetCurren_cfc0744c328c64b7.c	5161753313ba005f
+?GetCurrentModuleName@details@wil@@YAPEBDXZ	0x1F600	.text	wil.details.GetCurrentModuleName.c	9159493418616356
+?GetFailureLogString@wil@@YAJPEAG_KAEBUFailureInfo@1@@Z	0x1F644	.text	wil.GetFailureLogString.c	a0895f31f4c1a56e
+?GetLastErrorFail@details@wil@@YAKPEAXIPEBD110@Z	0x1F90C	.text	wil.details.GetLastErrorFail.c	4fb2636ce02d19f1
+?GetLastErrorFailHr@details@wil@@YAJXZ	0x1F97C	.text	wil.details.GetLastErrorFailHr.c	b59f89b8a81232c8
+?GetModuleInformation@details@wil@@YA_NPEAXPEAIPEAD_K@Z	0x1F9B0	.text	wil.details.GetModuleInformation.c	e02b2bf196c10946
+?GetPenSession@CServiceModule@@QEAAPEAVCPenSession@@K@Z	0x1FAF4	.text	CServiceModule.GetPenSession.c	8c62dac438d522cb
+?GetShared@?$ProcessLocalStorage@VFeatureStateData@details_abi@wil@@@details_abi@wil@@QEAAPEAVFeatureStateData@23@XZ	0x1FBC4	.text	wil.details_abi.ProcessLocalStorage_wil.details_abi.FeatureStateData_.GetShared.c	1cfe3e61e5c3a20d
+?GetThreadContext@ThreadFailureCallbackHolder@details@wil@@SA_NPEAUFailureInfo@3@PEAV123@PEAD_K@Z	0x1FC1C	.text	wil.details.ThreadFailureCallbackHolder.GetThreadContext.c	411a80087687cea6
+?GetThreadLocalDataCache@details_abi@wil@@YAPEAUThreadLocalData@12@_N@Z	0x1FD18	.text	wil.details_abi.GetThreadLocalDataCache.c	5ccb0dbc2f8d4bec
+?GetValueFromSemaphore@SemaphoreValue@details_abi@wil@@CAJPEAXPEAJ@Z	0x1FDE0	.text	wil.details_abi.SemaphoreValue.GetValueFromSemaphore.c	6814e4314ee4d176
+?HrToNtStatus@details@wil@@YAJJ@Z	0x1FF6C	.text	wil.details.HrToNtStatus.c	246dda38bd40b256
+?IMessageSessionCloseEndpointFunction@details@wil@@YAXPEAUIMessageSession@@_K@Z	0x20130	.text	wil.details.IMessageSessionCloseEndpointFunction.c	f710433465db828c
+?Init@CServiceModule@@QEAAHPEAUHINSTANCE__@@KPEAPEAG@Z	0x20148	.text	CServiceModule.Init.c	e37032ccb97fca19
+?IsCamCxhOnlyUser@@YA_NPEBG@Z	0x205A8	.text	IsCamCxhOnlyUser.c	6c6ec608ebbda992
+?IsOobe@COobeTabTipProcessInfo@@UEBAHXZ	0x20650	.text	COobeTabTipProcessInfo.IsOobe.c	b6e2a67cf7729cad
+?Iterate@RawUsageIndex@details_abi@wil@@QEBA_NV?$function@$$A6A_NPEAX_K01I@Z@wistd@@@Z	0x20660	.text	wil.details_abi.RawUsageIndex.Iterate.c	6b3a46743eda0a5a
+?LogFailure@details@wil@@YAXPEAXIPEBD110W4FailureType@2@AEBUResultStatus@12@PEBG_NPEAG_KPEAD7W4FailureFlags@2@PEAUFailureInfo@2@@Z	0x20794	.text	wil.details.LogFailure.c	754e9bf2fab9eaaf
+?LogStringPrintf@details@wil@@YAPEAGPEAGPEBG1ZZ	0x20AA8	.text	wil.details.LogStringPrintf.c	582a98fc702ca9e2
+?Log_CaughtException@in1diag3@details@wil@@YAJPEAXIPEBD@Z	0x20AFC	.text	wil.details.in1diag3.Log_CaughtException.c	1e32d5caa61b8fe3
+?Log_Hr@in1diag3@details@wil@@YAJPEAXIPEBDJ@Z	0x20B1C	.text	wil.details.in1diag3.Log_Hr.c	999fde95f61030aa
+?Log_HrIfMsg@in1diag3@details@wil@@YA_NPEAXIPEBDJ_N1ZZ	0x20B60	.text	wil.details.in1diag3.Log_HrIfMsg.c	64daa9aa235e4aac
+?MakeAndInitialize@?$ProcessLocalStorageData@UProcessLocalData@details_abi@wil@@@details_abi@wil@@CAJPEBG$$QEAV?$unique_any_t@V?$mutex_t@V?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@_E$1?CloseHandle@details@wil@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@Uerr_returncode_policy@3@@wil@@@3@PEAPEAV123@@Z	0x20BB4	.text	wil.details_abi.ProcessLocalStorageData_wil.details_abi.ProcessLocalData_.MakeAndInitialize.c	4a8d6fe7b8eebe02
+?MakeAndInitialize@?$ProcessLocalStorageData@VFeatureStateData@details_abi@wil@@@details_abi@wil@@CAJPEBG$$QEAV?$unique_any_t@V?$mutex_t@V?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@_E$1?CloseHandle@details@wil@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@Uerr_returncode_policy@3@@wil@@@3@PEAPEAV123@@Z	0x20CFC	.text	wil.details_abi.ProcessLocalStorageData_wil.details_abi.FeatureStateData_.MakeAndInitialize.c	fa79988a758ab27b
+?MaybeGetExceptionString@details@wil@@YAXAEBVResultException@2@PEAG_K@Z	0x20E4C	.text	wil.details.MaybeGetExceptionString_26f6aad9ef21f5a5.c	3c9b32f330c784dd
+?MaybeGetExceptionString@details@wil@@YAXAEBVexception@std@@PEAG_K@Z	0x20E78	.text	wil.details.MaybeGetExceptionString_4cbec7e6c06ce66e.c	d6af1b9c91e29230
+?MicrosoftInternalNotifyFailure@details@wil@@YAXPEAUFailureInfo@2@@Z	0x20EC0	.text	wil.details.MicrosoftInternalNotifyFailure.c	89906a549b345877
+?MonitorThreadProc@CServiceModule@@SAKPEAX@Z	0x20FA0	.text	CServiceModule.MonitorThreadProc.c	e02839ae0b0947b3
+?NotifyFailure@?$test_watcher@V?$merged_data@U_tip_CreateBacklightServerTipTest@@U1@@details@tip2@@@tip2@@EEAA_NAEBUFailureInfo@wil@@@Z	0x214A0	.text	tip2.test_watcher_tip2.details.merged_data__tip_CreateBacklightServerTipTest,_t_8cee6666535ce1e8.c	8446d8108ef93000
+?NotifyFailure@?$test_watcher@V?$merged_data@U_tip_TabSvcCoreMessagingInitTipTest_attributes@@Vtest_data_basic@tip2@@@details@tip2@@@tip2@@EEAA_NAEBUFailureInfo@wil@@@Z	0x214C0	.text	tip2.test_watcher_tip2.details.merged_data__tip_TabSvcCoreMessagingInitTipTest__9cfb0191a91b06a5.c	e151fec364a0067b
+?NotifyFailure@TraceLoggingProvider@wil@@EEAA_NAEBUFailureInfo@2@@Z	0x214E0	.text	wil.TraceLoggingProvider.NotifyFailure.c	622ca1d90248aff8
+?NtStatusToHr@details@wil@@YAJJ@Z	0x2151C	.text	wil.details.NtStatusToHr.c	143cc198b2f9902d
+?OnConsoleConnect@CServiceModule@@QEAAXK@Z	0x21578	.text	CServiceModule.OnConsoleConnect.c	56b1addbc8b2c861
+?OnErrorReported@TraceLoggingProvider@wil@@MEAAX_NAEBUFailureInfo@2@@Z	0x21650	.text	wil.TraceLoggingProvider.OnErrorReported.c	f14a143c85af1148
+?OnRemoteConnect@CServiceModule@@QEAAXK@Z	0x2168C	.text	CServiceModule.OnRemoteConnect.c	e9a5379021987ff3
+?OnSessionLogoff@CServiceModule@@UEAAXK@Z	0x21760	.text	CServiceModule.OnSessionLogoff.c	20ec452af118c3b0
+?OnSessionLogon@CServiceModule@@UEAAXK@Z	0x21880	.text	CServiceModule.OnSessionLogon_4bc0c612a1f88c05.c	ac8ed04642ae30de
+?OnSystemTabtipRequest@CServiceModule@@QEAAXPEAVCPenSession@@@Z	0x21B88	.text	CServiceModule.OnSystemTabtipRequest.c	10403cf9edffeb22
+?OnSystemTextInputProcessRequest@CServiceModule@@QEAAXPEAVCPenSession@@_N@Z	0x21CEC	.text	CServiceModule.OnSystemTextInputProcessRequest.c	6fdc883e265e5d07
+?OnTabtipRequest@CServiceModule@@QEAAXPEAVCPenSession@@_N@Z	0x21E98	.text	CServiceModule.OnTabtipRequest.c	105e50fda17f2549
+?OnUserDesktopSwitch@CServiceModule@@QEAAXPEAVCPenSession@@@Z	0x21FF0	.text	CServiceModule.OnUserDesktopSwitch.c	32c3d8c2ea9f9c4d
+?PrintLoggingMessage@details@wil@@YAXPEAG_KPEBDPEAD@Z	0x22174	.text	wil.details.PrintLoggingMessage.c	a02de79eafe962bd
+?ProcessHeapAlloc@details@wil@@YAPEAXK_K@Z	0x22210	.text	wil.details.ProcessHeapAlloc.c	f622a723a3122a58
+?ProcessShutdown@FeatureStateData@details_abi@wil@@QEAAXXZ	0x222C0	.text	wil.details_abi.FeatureStateData.ProcessShutdown.c	39c691ecb5b4d62f
+?Provider@FeatureLogging@details@wil@@SAPEBU_tlgProvider_t@@XZ	0x22308	.text	wil.details.FeatureLogging.Provider.c	3c80686c1e30d051
+?QuerySessionConnectState@CServiceModule@@MEAA?AW4_WTS_CONNECTSTATE_CLASS@@K@Z	0x22330	.text	CServiceModule.QuerySessionConnectState.c	812735a78b47c62d
+?QueueBackgroundUsageReporting@EnabledStateManager@details@wil@@QEAAXIPEAUwil_details_FeatureReportingCache@@@Z	0x22458	.text	wil.details.EnabledStateManager.QueueBackgroundUsageReporting.c	26dc7fc06d264c48
+?RaiseException@Details@WRL@Microsoft@@YAXJK@Z	0x22548	.text	Microsoft.WRL.Details.RaiseException.c	c0349bd5120fce56
+?Read@UsageIndexProperty@details_abi@wil@@QEAA_NAEAPEAEPEAE@Z	0x22564	.text	wil.details_abi.UsageIndexProperty.Read.c	74d5d741c61e4a17
+?RecognizeCaughtExceptionFromCallback@details@wil@@YAJPEAG_K@Z	0x22650	.text	wil.details.RecognizeCaughtExceptionFromCallback.c	644550a63776e122
+?RecordCachedUsageUnderLock@EnabledStateManager@details@wil@@AEAAXAEBV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@3@@Z	0x22698	.text	wil.details.EnabledStateManager.RecordCachedUsageUnderLock.c	27d910c805690267
+?RecordException@details@wil@@YAHJ@Z	0x22704	.text	wil.details.RecordException.c	3b1ad92a735cf8d1
+?RecordFailFast@details@wil@@YAHJ@Z	0x22730	.text	wil.details.RecordFailFast.c	7d38f487fc76414a
+?RecordLog@details@wil@@YAHJ@Z	0x22744	.text	wil.details.RecordLog.c	f8213249f56c228a
+?RecordReturn@details@wil@@YAHJ@Z	0x22764	.text	wil.details.RecordReturn.c	8482939847d6c11b
+?RecordSRUMFeatureUsage@details@wil@@YAXIII@Z	0x22790	.text	wil.details.RecordSRUMFeatureUsage.c	4af9dcee3c097b49
+?RecordUsage@?$UsageIndex@W4wil_details_ServiceReportingKind@@I$01@details_abi@wil@@QEAA_NW4wil_details_ServiceReportingKind@@II@Z	0x227A0	.text	wil.details_abi.UsageIndex_enum wil_details_ServiceReportingKind,unsigned int,2_.RecordUsage.c	2daf0ca4db77fe87
+?RecordUsage@?$UsageIndex@W4wil_details_ServiceReportingKind@@I$0A@@details_abi@wil@@QEAA_NW4wil_details_ServiceReportingKind@@II@Z	0x227D8	.text	wil.details_abi.UsageIndex_enum wil_details_ServiceReportingKind,unsigned int,0_.RecordUsage.c	3346918ba183f3b7
+?RecordUsage@RawUsageIndex@details_abi@wil@@QEAA_NPEAX_K01I@Z	0x22810	.text	wil.details_abi.RawUsageIndex.RecordUsage.c	1087902c5e4423ac
+?RecordUsageInternal@RawUsageIndex@details_abi@wil@@AEAA_NPEAX_K01I@Z	0x22920	.text	wil.details_abi.RawUsageIndex.RecordUsageInternal.c	cb4603acc207872a
+?RecordWnfUsageIndex@details_abi@wil@@YAXPEBU__WIL__WNF_STATE_NAME@@_KAEBVRawUsageIndex@12@@Z	0x22B58	.text	wil.details_abi.RecordWnfUsageIndex.c	5501530e886b0c71
+?RegisterServiceCtrlHandlerW@CServiceModule@@MEAAHXZ	0x22D60	.text	CServiceModule.RegisterServiceCtrlHandlerW.c	4f06cf71dfb8d260
+?Release@?$ProcessLocalStorageData@UProcessLocalData@details_abi@wil@@@details_abi@wil@@QEAAXXZ	0x22E84	.text	wil.details_abi.ProcessLocalStorageData_wil.details_abi.ProcessLocalData_.Release.c	7892a2d88811d033
+?Release@?$ProcessLocalStorageData@VFeatureStateData@details_abi@wil@@@details_abi@wil@@QEAAXXZ	0x22F10	.text	wil.details_abi.ProcessLocalStorageData_wil.details_abi.FeatureStateData_.Release.c	2bff07b8e12aa27f
+?Release@?$merged_data@U_tip_CreateBacklightServerTipTest@@U1@@details@tip2@@AEAAKXZ	0x22FAC	.text	tip2.details.merged_data__tip_CreateBacklightServerTipTest,_tip_CreateBacklight_02353196b930e408.c	22414d3038af746f
+?Release@?$merged_data@U_tip_TabSvcCoreMessagingInitTipTest_attributes@@Vtest_data_basic@tip2@@@details@tip2@@AEAAKXZ	0x22FF4	.text	tip2.details.merged_data__tip_TabSvcCoreMessagingInitTipTest_attributes,tip2.te_1a5a8aae4304513d.c	1493610448a87646
+?Release@?$merged_data@U_tip_TabSvcServiceMainBeginTipTest@@U1@@details@tip2@@AEAAKXZ	0x2303C	.text	tip2.details.merged_data__tip_TabSvcServiceMainBeginTipTest,_tip_TabSvcServiceM_533d70adc1f690e7.c	f316c4dfa3e1aae5
+?ReleaseMutex@details@wil@@YAXPEAX@Z	0x23084	.text	wil.details.ReleaseMutex.c	f08121d2fe7b9d3d
+?RemovePenSession@CServiceModule@@QEAAXK@Z	0x230BC	.text	CServiceModule.RemovePenSession.c	e22e47265a50a2ff
+?ReportTelemetryFailure@TraceLoggingProvider@wil@@IEAAXAEBUFailureInfo@2@@Z	0x2321C	.text	wil.TraceLoggingProvider.ReportTelemetryFailure.c	d94d6182a36357ec
+?ReportTraceLoggingFailure@TraceLoggingProvider@wil@@IEAAXAEBUFailureInfo@2@@Z	0x23384	.text	wil.TraceLoggingProvider.ReportTraceLoggingFailure.c	eb91bc8b2e54b8cc
+?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_AgentSessionsWave1@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z	0x234EC	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_AgentSessionsWave1_.ReportUsage.c	3823c113cd732f5b
+?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_ExcludeKillTabtip@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z	0x23578	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_ExcludeKillTabtip_.ReportUsage.c	10d9c89f9e45fff4
+?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_LocPerfVal@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z	0x23608	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_LocPerfVal_.ReportUsage.c	6dd2b65b39426c52
+?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_Standalone_26_07_NonSec@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z	0x23694	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_Standalone_26_07_NonSec_.ReportUsage.c	34eb296fad6dbd9d
+?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_Standalone_26_08_NonSec@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z	0x23718	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_Standalone_26_08_NonSec_.ReportUsage.c	3425918b92bbf8fa
+?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_Standalone_26_09_NonSec@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z	0x2379C	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_Standalone_26_09_NonSec_.ReportUsage.c	380331f20d94b262
+?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_Standalone_Future@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z	0x23820	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_Standalone_Future_.ReportUsage.c	6d19fb283667e61d
+?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_TIPAddUsedFeatureStates@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z	0x238AC	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TIPAddUsedFeatureStates_.ReportUsage.c	5b2ba903c64ed5f3
+?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_TIPLimitErrorWatcherAccumulation@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z	0x2393C	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TIPLimitErrorWatcherAccumulation_.ReportUsage.c	c4a826905832ba0a
+?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_TSR61092462@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z	0x239CC	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TSR61092462_.ReportUsage.c	5966cfd0adfe730f
+?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_TabsvcLockDelay@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z	0x23A68	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TabsvcLockDelay_.ReportUsage.c	ea71571e022f2eac
+?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_Tessera_202605Retail@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z	0x23AF8	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_Tessera_202605Retail_.ReportUsage.c	2ae786da85e23c17
+?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_Tessera_Phase2@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z	0x23B84	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_Tessera_Phase2_.ReportUsage.c	7713f950f313ce4a
+?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_TestLoc03@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z	0x23C10	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TestLoc03_.ReportUsage.c	1236337a4da7398b
+?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_TestUxGate@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z	0x23C94	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TestUxGate_.ReportUsage.c	526202d05474e056
+?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_UtilitySessionLsmIntegration@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z	0x23D20	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_UtilitySessionLsmIntegration_.ReportUsage.c	42c13b89848e9e8e
+?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_UxAccOptimization@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z	0x23DB0	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_UxAccOptimization_.ReportUsage.c	b4fa5481542f1142
+?ResultFromCaughtException@wil@@YAJXZ	0x23E3C	.text	wil.ResultFromCaughtException.c	31a2a83b692fb05d
+?ResultFromCaughtExceptionInternal@details@wil@@YA?AUResultStatus@12@PEAG_KPEA_N@Z	0x23EA0	.text	wil.details.ResultFromCaughtExceptionInternal.c	b85ba1a14c61ecc6
+?ResultStringSize@details@wil@@YA_KPEBD@Z	0x23F98	.text	wil.details.ResultStringSize_6684ff30d9f27978.c	19b73dcab7b2ffe5
+?ResultStringSize@details@wil@@YA_KPEBG@Z	0x23FBC	.text	wil.details.ResultStringSize_a385c0dbdc67c920.c	372e383da7668c21
+?Rethrow@details@wil@@YAXXZ	0x23FF0	.text	wil.details.Rethrow.c	17fb62d252d17e42
+?Return_GetLastError@in1diag3@details@wil@@YAJPEAXIPEBD@Z	0x24004	.text	wil.details.in1diag3.Return_GetLastError.c	aa828a3084f299a1
+?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z	0x24024	.text	wil.details.in1diag3.Return_Hr.c	66e7d213ab3f1048
+?RtlDllShutdownInProgress@details@wil@@YAEXZ	0x24050	.text	wil.details.RtlDllShutdownInProgress.c	bed86b49745752a2
+?RtlNtStatusToDosErrorNoTeb@details@wil@@YAKJ@Z	0x240A0	.text	wil.details.RtlNtStatusToDosErrorNoTeb.c	de79a6a91eb213a8
+?ServiceMain@CServiceModule@@SAXKPEAPEAG@Z	0x240F0	.text	CServiceModule.ServiceMain.c	2e23ecee7f3a599a
+?ServiceMainBegin@CServiceModule@@UEAAHXZ	0x241E0	.text	CServiceModule.ServiceMainBegin.c	fbd379a654aa0026
+?ServiceMainEnd@CServiceModule@@QEAAXXZ	0x24A74	.text	CServiceModule.ServiceMainEnd.c	ac99b1f4925eb921
+?ServiceStopCallback@CServiceModule@@SAXPEAXE@Z	0x24CC0	.text	CServiceModule.ServiceStopCallback.c	09b5ed30e3586df1
+?Set@ThreadLocalFailureInfo@details_abi@wil@@QEAAXAEBUFailureInfo@3@I@Z	0x24D50	.text	wil.details_abi.ThreadLocalFailureInfo.Set.c	b2bebe10e177326f
+?SetBuffer@RawUsageIndex@details_abi@wil@@QEAAXPEAX_K1@Z	0x24EAC	.text	wil.details_abi.RawUsageIndex.SetBuffer.c	958243de10344698
+?SetEvent@details@wil@@YAXPEAX@Z	0x24FC4	.text	wil.details.SetEvent.c	6e6f1a6734610d04
+?SetFailureInfo@StoredFailureInfo@wil@@QEAAXAEBUFailureInfo@2@@Z	0x24FFC	.text	wil.StoredFailureInfo.SetFailureInfo.c	c6897548b84e4e5a
+?SetLastError@ThreadLocalData@details_abi@wil@@QEAAXAEBUFailureInfo@3@@Z	0x25280	.text	wil.details_abi.ThreadLocalData.SetLastError.c	26da8266c82e68ee
+?ShouldRun@CCtfmonProcessInfo@@UEBAHAEBUSystemState@@@Z	0x25380	.text	CCtfmonProcessInfo.ShouldRun.c	cea5f9620c077a07
+?WantsAutomaticRestart@COobeCtfmonProcessInfo@@UEBAHAEBUSystemState@@@Z	0x25390	.text	COobeCtfmonProcessInfo.WantsAutomaticRestart.c	d64d8c226606d240
+?SkipValues@RawUsageIndex@details_abi@wil@@AEAAPEAEAEAUUsageIndexProperty@23@PEAE@Z	0x2539C	.text	wil.details_abi.RawUsageIndex.SkipValues.c	da555745e7546b0d
+?Start@CServiceModule@@QEAAHXZ	0x2546C	.text	CServiceModule.Start.c	08a4aa20c0e53d31
+?StartControllerWatcher@CServiceModule@@QEAA_NXZ	0x2568C	.text	CServiceModule.StartControllerWatcher.c	cf5f2164c6795796
+?StartEnabledPenProcesses@CServiceModule@@QEAAXXZ	0x25754	.text	CServiceModule.StartEnabledPenProcesses.c	5cf11a1415ee5fbe
+?StartPenProcessAsSystem@CServiceModule@@UEAAXPEBVCPenProcessInfo@@PEAVCPenSession@@PEBUCPenProcessStartInfo@@@Z	0x25850	.text	CServiceModule.StartPenProcessAsSystem.c	088093d5ad56c27b
+?StartPenProcessAsUser@CServiceModule@@UEAAXPEBVCPenProcessInfo@@PEAVCPenSession@@PEBUCPenProcessStartInfo@@@Z	0x25B30	.text	CServiceModule.StartPenProcessAsUser.c	049ac09ad021388b
+?StartPenProcessesForAllSessions@CServiceModule@@UEAAXXZ	0x25E50	.text	CServiceModule.StartPenProcessesForAllSessions.c	420f6e2dee143c31
+?StartTabletPCRegistryWatcher@CServiceModule@@QEAA_NXZ	0x25F80	.text	CServiceModule.StartTabletPCRegistryWatcher.c	f04b2c6c17735e05
+?Stop@CServiceModule@@QEAAXXZ	0x26080	.text	CServiceModule.Stop.c	6ec314edbf4c8edd
+?StopWatching@ThreadFailureCallbackHolder@details@wil@@QEAAXXZ	0x2620C	.text	wil.details.ThreadFailureCallbackHolder.StopWatching.c	4f2d67ae59937120
+?StringCchVPrintfW@@YAJPEAG_KPEBGPEAD@Z	0x26280	.text	StringCchVPrintfW.c	28bef1c83e147e90
+?SubscribeToEnabledStateChanges@FeatureStateManager@details@wil@@QEAAXPEAPEAUFEATURE_STATE_CHANGE_SUBSCRIPTION__@@P6AXPEAX@Z1@Z	0x262BC	.text	wil.details.FeatureStateManager.SubscribeToEnabledStateChanges.c	636494a2d26a5d46
+?SubscribeToUsageFlush@FeatureStateManager@details@wil@@QEAAXPEAPEAUFEATURE_STATE_CHANGE_SUBSCRIPTION__@@P6AXPEAX@Z@Z	0x26390	.text	wil.details.FeatureStateManager.SubscribeToUsageFlush.c	9ebb617d0e21555c
+?SubscribeUnderLock@SubscriptionList@details_abi@wil@@QEAAXPEAPEAUFEATURE_STATE_CHANGE_SUBSCRIPTION__@@P6AXPEAX@Z1@Z	0x26490	.text	wil.details_abi.SubscriptionList.SubscribeUnderLock.c	99bd41905ee27212
+?SvchostPushServiceGlobals@CServiceModule@@SAXPEAU_SVCHOST_GLOBAL_DATA@@@Z	0x26530	.text	CServiceModule.SvchostPushServiceGlobals.c	8df648af475ddcc4
+?Swap@RawUsageIndex@details_abi@wil@@QEAAXAEAV123@@Z	0x26548	.text	wil.details_abi.RawUsageIndex.Swap.c	f7b5d0674a445d55
+?ThrowResultException@wil@@YAXAEBUFailureInfo@1@@Z	0x265EC	.text	wil.ThrowResultException.c	4c01da76cb1dd1ef
+?ThrowResultExceptionInternal@details@wil@@YAXAEBUFailureInfo@2@@Z	0x26610	.text	wil.details.ThrowResultExceptionInternal.c	dd3cb936680f0a81
+?TryGetPointer@SemaphoreValue@details_abi@wil@@SAJPEBGPEAPEAX@Z	0x2665C	.text	wil.details_abi.SemaphoreValue.TryGetPointer.c	f6dc830ba658237e
+?TryGetValueInternal@SemaphoreValue@details_abi@wil@@CAJPEBG_NPEA_KPEA_N@Z	0x266E0	.text	wil.details_abi.SemaphoreValue.TryGetValueInternal.c	229a63a3a27c243e
+?Unsubscribe@SubscriptionList@details_abi@wil@@QEAAXAEAVsrwlock@3@PEAUFEATURE_STATE_CHANGE_SUBSCRIPTION__@@@Z	0x268BC	.text	wil.details_abi.SubscriptionList.Unsubscribe.c	c558c46223b47c80
+?UnsubscribeProcessWideUsageFlush@details@wil@@YAXPEAUFEATURE_STATE_CHANGE_SUBSCRIPTION__@@@Z	0x26948	.text	wil.details.UnsubscribeProcessWideUsageFlush.c	9f337efc50c491ef
+?UpdateCount@UsageIndexProperty@details_abi@wil@@QEAAXI@Z	0x26978	.text	wil.details_abi.UsageIndexProperty.UpdateCount.c	fed7e4077c1148e0
+?UpdateHardwarePresenceStatus@CServiceModule@@UEAAXXZ	0x269D0	.text	CServiceModule.UpdateHardwarePresenceStatus.c	58b5d68959c623a4
+?UpdateVersionString@@YAXXZ	0x26A58	.text	UpdateVersionString.c	9eba3a4de49e5a5b
+?UseWatchDog@CTabTipProcessInfo@@UEBA_NXZ	0x26CC0	.text	CTabTipProcessInfo.UseWatchDog.c	f6f3f8a148932e63
+?WantsAutomaticRestart@CCtfmonProcessInfo@@UEBAHAEBUSystemState@@@Z	0x26CD0	.text	CCtfmonProcessInfo.WantsAutomaticRestart.c	e17125083291ee1c
+?WantsAutomaticRestart@CSystemCtfmonProcessInfo@@UEBAHAEBUSystemState@@@Z	0x26CF0	.text	CSystemCtfmonProcessInfo.WantsAutomaticRestart.c	9449f056bdd6bb9e
+?WilApiImpl_SubscribeFeatureStateChangeNotification@details@wil@@YAXPEAPEAUFEATURE_STATE_CHANGE_SUBSCRIPTION__@@P6AXPEAX@Z1@Z	0x26D00	.text	wil.details.WilApiImpl_SubscribeFeatureStateChangeNotification.c	0088368c3b4678e0
+?WilApiImpl_UnsubscribeFeatureStateChangeNotification@details@wil@@YAXPEAUFEATURE_STATE_CHANGE_SUBSCRIPTION__@@@Z	0x26D40	.text	wil.details.WilApiImpl_UnsubscribeFeatureStateChangeNotification.c	b3fdbad02ece61e2
+?WilApi_RecordFeatureUsage@details@wil@@YAXIIIPEBD@Z	0x26D98	.text	wil.details.WilApi_RecordFeatureUsage.c	6225f4a5823f0f5a
+?WilApi_RecordFeatureUsageReports@details@wil@@YAXPEAU__WIL_RTL_FEATURE_USAGE_DATA@@_K@Z	0x26DC8	.text	wil.details.WilApi_RecordFeatureUsageReports.c	7b52826cc08532cf
+?WilApi_UnsubscribeFeatureStateChangeNotification@details@wil@@YAXPEAUFEATURE_STATE_CHANGE_SUBSCRIPTION__@@@Z	0x26E0C	.text	wil.details.WilApi_UnsubscribeFeatureStateChangeNotification.c	27568afb4c7ca5fa
+?WilDynamicLoadRaiseFailFastException@details@wil@@YAXPEAU_EXCEPTION_RECORD@@PEAU_CONTEXT@@K@Z	0x26E40	.text	wil.details.WilDynamicLoadRaiseFailFastException.c	1655e3f258195528
+?WilFailFast@details@wil@@YAXAEBUFailureInfo@2@@Z	0x26EA0	.text	wil.details.WilFailFast.c	3efbb1b944ad8748
+?WilInternalTelAssertUM@details@wil@@YAXPEBDPEBX@Z	0x26F50	.text	wil.details.WilInternalTelAssertUM.c	0b9e29b42760cd46
+?WilRaiseFailFastException@details@wil@@YAXPEAU_EXCEPTION_RECORD@@PEAU_CONTEXT@@K@Z	0x26FD8	.text	wil.details.WilRaiseFailFastException.c	3df6f6b8a97e4d1c
+?Write@UsageIndexProperty@details_abi@wil@@QEBA_NAEAPEAEPEAE@Z	0x27004	.text	wil.details_abi.UsageIndexProperty.Write.c	18f7d8d86ae62b18
+?_Adjust_manually_vector_aligned@std@@YAXAEAPEAXAEA_K@Z	0x270FC	.text	std._Adjust_manually_vector_aligned.c	9bcd3903f2d32202
+?_ArmSecureTeardown@CServiceModule@@IEAAXPEAVCPenSession@@K@Z	0x27148	.text	CServiceModule._ArmSecureTeardown.c	09599d26319f9e8c
+?_CancelSecureTeardown@CServiceModule@@IEAAXPEAVCPenSession@@@Z	0x27254	.text	CServiceModule._CancelSecureTeardown.c	ad3ad6c301451f00
+?_CheckLicense@CServiceModule@@IEAAXH@Z	0x2733C	.text	CServiceModule._CheckLicense.c	c8e37a0bf94edc32
+?_Check_grow_by_1@?$_Tree@V?$_Tset_traits@KU?$less@K@std@@V?$allocator@K@2@$0A@@std@@@std@@IEAAXXZ	0x2744C	.text	std._Tree_std._Tset_traits_unsigned long,std.less_unsigned long_,std.allocator__eaf0db7c13e78baf.c	db33ec69b4f7f6c4
+?_CreateScmEvent@CServiceModule@@IEAAPEAUScmEvent@1@KKKPEAX@Z	0x27474	.text	CServiceModule._CreateScmEvent.c	0cdbf5ee33aa66e3
+?_DelayStartTabtip@CServiceModule@@IEAA_NK@Z	0x274D0	.text	CServiceModule._DelayStartTabtip.c	b2c49cae396615f1
+?_DestroyScmEvent@CServiceModule@@IEAAXPEAUScmEvent@1@@Z	0x27770	.text	CServiceModule._DestroyScmEvent.c	bcde98f6aac1db13
+?_EnableDisablePenProcessTypes@CServiceModule@@IEAAHH@Z	0x27794	.text	CServiceModule._EnableDisablePenProcessTypes.c	6733d7c84cdd8c9b
+?_Erase@?$_Tree@V?$_Tset_traits@KU?$less@K@std@@V?$allocator@K@2@$0A@@std@@@std@@AEAA_KU?$pair@PEAU?$_Tree_node@KPEAX@std@@PEAU12@@2@@Z	0x278AC	.text	std._Tree_std._Tset_traits_unsigned long,std.less_unsigned long_,std.allocator__e7c794d7b5d7bb04.c	97103538614c6a8f
+?_ExecuteSecureTeardown@CServiceModule@@IEAAXPEAVCPenSession@@K@Z	0x27970	.text	CServiceModule._ExecuteSecureTeardown.c	d6174b52b42987db
+?_Extract@?$_Tree_val@U?$_Tree_simple_types@K@std@@@std@@QEAAPEAU?$_Tree_node@KPEAX@2@V?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@K@std@@@std@@U_Iterator_base0@2@@2@@Z	0x279F4	.text	std._Tree_val_std._Tree_simple_types_unsigned long__._Extract.c	13fe04a9a6ba0bbe
+?_FailFastImmediate_Unexpected@in1diag3@details@wil@@YAXXZ	0x27C9C	.text	wil.details.in1diag3._FailFastImmediate_Unexpected.c	8f79bef6fb9e23c9
+nullsub_1	0x27CA3	.text	nullsub_1.c	595efb99c85abc01
+?_FailFast_GetLastError@in1diag3@details@wil@@YAXPEAXIPEBD@Z	0x27CAC	.text	wil.details.in1diag3._FailFast_GetLastError.c	d51c1c221f8273bf
+?_FailFast_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z	0x27CC8	.text	wil.details.in1diag3._FailFast_Hr.c	bbd27f77a26a1043
+?_FailFast_Unexpected@in1diag3@details@wil@@YAXPEAXIPEBD@Z	0x27CE8	.text	wil.details.in1diag3._FailFast_Unexpected.c	812fd73a2f56d036
+?_GetPath@CCtfmonProcessInfo@@MEBAHPEAGK@Z	0x27D10	.text	CCtfmonProcessInfo._GetPath.c	25affa87f7155708
+?_Growmap@?$deque@UtagDESKTOP_SWITCH_REPORT@@V?$allocator@UtagDESKTOP_SWITCH_REPORT@@@std@@@std@@AEAAX_K@Z	0x27D38	.text	std.deque_tagDESKTOP_SWITCH_REPORT,std.allocator_tagDESKTOP_SWITCH_REPORT__._Growmap.c	e6828bfa3e963429
+?_InitializeCoreMessagingThread@CServiceModule@@MEAAJXZ	0x27EC0	.text	CServiceModule._InitializeCoreMessagingThread.c	78a16244d6ded00e
+?_Insert_node@?$_Tree_val@U?$_Tree_simple_types@K@std@@@std@@QEAAPEAU?$_Tree_node@KPEAX@2@U?$_Tree_id@PEAU?$_Tree_node@KPEAX@std@@@2@QEAU32@@Z	0x280C8	.text	std._Tree_val_std._Tree_simple_types_unsigned long__._Insert_node.c	fae8db85e0c99dd6
+?_IsComposableSession@CServiceModule@@MEAA_NK@Z	0x28200	.text	CServiceModule._IsComposableSession.c	610bd0b681c17280
+?_IsRailSession@CServiceModule@@MEAA_NK@Z	0x282A0	.text	CServiceModule._IsRailSession.c	1643d7278f0b705b
+?_IsTabtipTypeEnabledForSession@CServiceModule@@IEBA_NPEAVCPenSession@@W4Id@@@Z	0x28398	.text	CServiceModule._IsTabtipTypeEnabledForSession.c	ba84bae05f73f9c7
+?_Log_GetLastError@in1diag3@details@wil@@YAXPEAXIPEBD@Z	0x284FC	.text	wil.details.in1diag3._Log_GetLastError.c	9befd7e246f86281
+?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z	0x2851C	.text	wil.details.in1diag3._Log_Hr.c	c9429a15cb364476
+?_Lrotate@?$_Tree_val@U?$_Tree_simple_types@K@std@@@std@@QEAAXPEAU?$_Tree_node@KPEAX@2@@Z	0x28554	.text	std._Tree_val_std._Tree_simple_types_unsigned long__._Lrotate.c	aac69c27114d11c6
+?_Min@?$_Tree_val@U?$_Tree_simple_types@K@std@@@std@@SAPEAU?$_Tree_node@KPEAX@2@PEAU32@@Z	0x285A4	.text	std._Tree_val_std._Tree_simple_types_unsigned long__._Min.c	736d3a2d64f975ef
+?_OnDesktopSwitchReport@CServiceModule@@IEAAXAEBUtagDESKTOP_SWITCH_REPORT@@@Z	0x285C8	.text	CServiceModule._OnDesktopSwitchReport.c	b48343f55ff943ec
+?_OnDesktopSwitchReportReceived@CServiceModule@@KAJPEAXPEBXH@Z	0x28810	.text	CServiceModule._OnDesktopSwitchReportReceived.c	26c6f7559e153786
+?_OnSecureTeardownTimerFired@CServiceModule@@IEAAXXZ	0x28880	.text	CServiceModule._OnSecureTeardownTimerFired.c	0278850f711418ba
+?_OnSessionConnect@CServiceModule@@IEAAXK_N@Z	0x2890C	.text	CServiceModule._OnSessionConnect.c	ccd27a1eee4afb5d
+?_ProcessScmEvent@CServiceModule@@IEAAJPEAUScmEvent@1@@Z	0x28B30	.text	CServiceModule._ProcessScmEvent.c	475df7a4b2102efe
+?_ProcessSessionEvents@CServiceModule@@IEAAXPEAVCPenSession@@@Z	0x295F0	.text	CServiceModule._ProcessSessionEvents.c	35508c1fe4558501
+?_RemovePenProcessesWorker@CServiceModule@@IEAAXKKK@Z	0x29B10	.text	CServiceModule._RemovePenProcessesWorker.c	363ceaf99dd41a50
+?_Reset_map@?$deque@UtagDESKTOP_SWITCH_REPORT@@V?$allocator@UtagDESKTOP_SWITCH_REPORT@@@std@@@std@@AEAAXXZ	0x29E70	.text	std.deque_tagDESKTOP_SWITCH_REPORT,std.allocator_tagDESKTOP_SWITCH_REPORT__._Reset_map.c	ec80412c9c264a2e
+?_Rrotate@?$_Tree_val@U?$_Tree_simple_types@K@std@@@std@@QEAAXPEAU?$_Tree_node@KPEAX@2@@Z	0x29EF8	.text	std._Tree_val_std._Tree_simple_types_unsigned long__._Rrotate.c	21e2ad298493d6db
+?_SetServiceTypeAutoStart@CServiceModule@@MEAAHXZ	0x29F50	.text	CServiceModule._SetServiceTypeAutoStart.c	9ecd08605dc85f8a
+?_ShutdownCoreMessagingThread@CServiceModule@@IEAAJXZ	0x2A234	.text	CServiceModule._ShutdownCoreMessagingThread.c	a22e9a3b60f45d55
+?_StartPenProcessesWorker@CServiceModule@@IEAAXKW4_WTS_CONNECTSTATE_CLASS@@HHH@Z	0x2A338	.text	CServiceModule._StartPenProcessesWorker.c	34c9fa7ee77266ab
+?_StopOobeProcesses@CServiceModule@@IEAAXK@Z	0x2A908	.text	CServiceModule._StopOobeProcesses.c	794cb30d5d63d267
+?_Throw_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z	0x2A960	.text	wil.details.in1diag3._Throw_Hr.c	405efcadc33888c7
+?_Throw_bad_array_new_length@std@@YAXXZ	0x2A980	.text	std._Throw_bad_array_new_length.c	3d68963c668ed77d
+?_Throw_tree_length_error@std@@YAXXZ	0x2A9BC	.text	std._Throw_tree_length_error.c	31a18f31de36d91b
+?_TryLoadBacklightServer@CServiceModule@@IEAAJXZ	0x2A9DC	.text	CServiceModule._TryLoadBacklightServer.c	de8992b8a04c28fb
+?_TryStartSystemProcesses@CServiceModule@@IEAAXPEAVCPenSession@@_N@Z	0x2AC10	.text	CServiceModule._TryStartSystemProcesses.c	23ae76603d2994a3
+?_Xlen@?$deque@UtagDESKTOP_SWITCH_REPORT@@V?$allocator@UtagDESKTOP_SWITCH_REPORT@@@std@@@std@@CAXXZ	0x2AD24	.text	std.deque_tagDESKTOP_SWITCH_REPORT,std.allocator_tagDESKTOP_SWITCH_REPORT__._Xlen.c	872495211c872e29
+?__move@?$__func@V_lambda_8db0ce862824541f40dfb767113f1e28_@@$$A6A_NPEAX_K01I@Z@__function@wistd@@UEAAXPEAV?$__base@$$A6A_NPEAX_K01I@Z@23@@Z	0x2AD50	.text	wistd.__function.__func__lambda_8db0ce862824541f40dfb767113f1e28_,bool (void _,_4a5e17a412372bb4.c	09da83f7f7b93932
+?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_AgentSessionsWave1@@@details@wil@@QEAA_NW4ReportingKind@3@@Z	0x2AD74	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_AgentSessionsWave1_.__private_IsEnabled.c	6ff3bbff7497b72d
+?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_ExcludeKillTabtip@@@details@wil@@QEAA_NXZ	0x2ADCC	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_ExcludeKillTabtip_.__private_IsEnabled.c	bd69f5e73a8f7424
+?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_LocPerfVal@@@details@wil@@QEAA_NW4ReportingKind@3@@Z	0x2AE24	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_LocPerfVal_.__private_IsEnabled.c	f655c92d5e94bd70
+?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_Standalone_Future@@@details@wil@@QEAA_NW4ReportingKind@3@@Z	0x2AE7C	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_Standalone_Future_.__private_IsEnabled.c	8981c95f53cab5a6
+?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_TIPAddUsedFeatureStates@@@details@wil@@QEAA_NXZ	0x2AED4	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TIPAddUsedFeatureStates_.__private_IsEnabled.c	f4ba7354c4957195
+?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_TIPLimitErrorWatcherAccumulation@@@details@wil@@QEAA_NXZ	0x2AF2C	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TIPLimitErrorWatcherAccumula_c0eb79cb9377af80.c	39adb80f19ccb3a2
+?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_TSR61092462@@@details@wil@@QEAA_NW4ReportingKind@3@@Z	0x2AF84	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TSR61092462_.__private_IsEna_33e00bd7182d1fca.c	caa8348e72b1da06
+?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_TSR61092462@@@details@wil@@QEAA_NXZ	0x2AFDC	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TSR61092462_.__private_IsEna_6515a3aa43f6594e.c	008155f690a9fe6d
+?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_TabsvcLockDelay@@@details@wil@@QEAA_NXZ	0x2B034	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TabsvcLockDelay_.__private_IsEnabled.c	51719a93be98ac7a
+?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_Tessera_202605Retail@@@details@wil@@QEAA_NW4ReportingKind@3@@Z	0x2B08C	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_Tessera_202605Retail_.__private_IsEnabled.c	17be76dab2830045
+?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_Tessera_Phase2@@@details@wil@@QEAA_NW4ReportingKind@3@@Z	0x2B0E4	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_Tessera_Phase2_.__private_IsEnabled.c	c1f308b137a6e059
+?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_TestUxGate@@@details@wil@@QEAA_NW4ReportingKind@3@@Z	0x2B13C	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TestUxGate_.__private_IsEnabled.c	dc28ebdf820fef4b
+?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_UtilitySessionLsmIntegration@@@details@wil@@QEAA_NXZ	0x2B194	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_UtilitySessionLsmIntegration_c2705a7075c5ca53.c	c280544b85587a56
+?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_UxAccOptimization@@@details@wil@@QEAA_NW4ReportingKind@3@@Z	0x2B1EC	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_UxAccOptimization_.__private_IsEnabled.c	2b8a5f005073b8ed
+?acquire@?$mutex_t@V?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@_E$1?CloseHandle@details@wil@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@Uerr_returncode_policy@3@@wil@@QEBA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@_E$1?ReleaseMutex@details@wil@@YAX0@ZU?$integral_constant@_K$01@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@@2@PEAKKH@Z	0x2B244	.text	_acquire@_$mutex_t@V_$unique_storage@U_$resource_policy@PEAXP6AXPEAX@_E$1_Close_840074b609f76edb.c	f95373a82c6ddce0
+?advance@read_buffer@tson@@QEAAPEAEXZ	0x2B29C	.text	tson.read_buffer.advance.c	be608a32b949b45e
+?assign@shared_buffer@details@wil@@AEAAXPEAJ_K@Z	0x2B2C0	.text	wil.details.shared_buffer.assign.c	9f363b3284253418
+?begin_update@?$shared_data@$00$0A@$0A@@details@tip2@@AEAA_NXZ	0x2B304	.text	tip2.details.shared_data_1,0,0_.begin_update.c	b16de7a1ad8e5d92
+?complete_helper@?$shared_data@$00$0A@$0A@@details@tip2@@AEAAXW4TestQueryOptions@@@Z	0x2B3F0	.text	tip2.details.shared_data_1,0,0_.complete_helper.c	6b0e75f5b5678158
+?complete_helper@?$shared_data@$0A@$0A@$00@details@tip2@@AEAAXW4TestQueryOptions@@@Z	0x2B4B0	.text	tip2.details.shared_data_0,0,1_.complete_helper.c	12221204e382cdc2
+?complete_without_lock@?$shared_data@$00$0A@$0A@@details@tip2@@AEAAXXZ	0x2B560	.text	tip2.details.shared_data_1,0,0_.complete_without_lock.c	ee2290161d170f6f
+?consume_expected_marker@input_archive@tson@@AEAA_NW4archive_marker@details@2@J@Z	0x2B5B0	.text	tson.input_archive.consume_expected_marker.c	aa3afc884e23c8dd
+?consume_n@read_buffer@tson@@QEAA_NPEAX_K@Z	0x2B5EC	.text	tson.read_buffer.consume_n.c	89947c729ee4abb6
+?count@?$_Tree@V?$_Tset_traits@KU?$less@K@std@@V?$allocator@K@2@$0A@@std@@@std@@QEBA_KAEBK@Z	0x2B638	.text	std._Tree_std._Tset_traits_unsigned long,std.less_unsigned long_,std.allocator__64f7cd571e5b7d10.c	4558703dbdeb31f5
+?create@?$event_t@V?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@_E$1?CloseHandle@details@wil@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@Uerr_returncode_policy@3@@wil@@QEAAJW4EventOptions@2@PEBGPEAU_SECURITY_ATTRIBUTES@@PEA_N@Z	0x2B670	.text	_create@_$event_t@V_$unique_storage@U_$resource_policy@PEAXP6AXPEAX@_E$1_CloseH_0cd7777f28fd30bc.c	c5c9a75b5ebd36f1
+?create@?$semaphore_t@V?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@_E$1?CloseHandle@details@wil@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@Uerr_returncode_policy@3@@wil@@QEAAJJJPEBGKPEAU_SECURITY_ATTRIBUTES@@PEA_N@Z	0x2B6E0	.text	_create@_$semaphore_t@V_$unique_storage@U_$resource_policy@PEAXP6AXPEAX@_E$1_Cl_f4f3f3e5cf840a67.c	4ce44d20e0a65fc6
+?deserialize@?$merged_data@U_tip_CreateBacklightServerTipTest@@U1@@details@tip2@@EEAAXAEAVinput_archive@tson@@@Z	0x2B750	.text	tip2.details.merged_data__tip_CreateBacklightServerTipTest,_tip_CreateBacklight_0bbd3bca75953add.c	6eddbba1f01b97d5
+?deserialize@?$merged_data@U_tip_TabSvcCoreMessagingInitTipTest_attributes@@Vtest_data_basic@tip2@@@details@tip2@@EEAAXAEAVinput_archive@tson@@@Z	0x2B7B0	.text	tip2.details.merged_data__tip_TabSvcCoreMessagingInitTipTest_attributes,tip2.te_2260f89d7dc7a886.c	225db6b753ec533e
+?deserialize@?$merged_data@U_tip_TabSvcServiceMainBeginTipTest@@U1@@details@tip2@@EEAAXAEAVinput_archive@tson@@@Z	0x2B820	.text	tip2.details.merged_data__tip_TabSvcServiceMainBeginTipTest,_tip_TabSvcServiceM_2f4bd1c6a5d9f3a6.c	fd38ed5a1bfff06f
+?deserialize@?$shared_data@$00$0A@$0A@@details@tip2@@AEAAXAEAVinput_archive@tson@@@Z	0x2B878	.text	tip2.details.shared_data_1,0,0_.deserialize.c	004a765b5195e042
+?deserialize_data@?$shared_data@$00$0A@$0A@@details@tip2@@AEAAXAEBUTestInfo@TestInfo_ODR_guard@@@Z	0x2B8EC	.text	tip2.details.shared_data_1,0,0_.deserialize_data.c	625a6ecb2d65a5c1
+?end_update@?$shared_data@$00$0A@$0A@@details@tip2@@AEAAXXZ	0x2BA80	.text	tip2.details.shared_data_1,0,0_.end_update.c	e8427a4297171999
+?end_update@?$shared_data@$0A@$0A@$00@details@tip2@@AEAAXXZ	0x2BBC8	.text	tip2.details.shared_data_0,0,1_.end_update.c	a5c4ee1cc7032dc5
+?ensure_data@?$tip_test@V?$merged_data@U_tip_TabSvcServiceMainBeginTipTest@@U1@@details@tip2@@@tip2@@AEBAAEAV?$com_ptr_t@V?$merged_data@U_tip_TabSvcServiceMainBeginTipTest@@U1@@details@tip2@@Uerr_returncode_policy@wil@@@wil@@XZ	0x2BD0C	.text	tip2.tip_test_tip2.details.merged_data__tip_TabSvcServiceMainBeginTipTest,_tip__07504e3e265fe8c7.c	9047a155f4742f6f
+?erase@?$_Tree@V?$_Tset_traits@KU?$less@K@std@@V?$allocator@K@2@$0A@@std@@@std@@QEAA_KAEBK@Z	0x2BD6C	.text	std._Tree_std._Tset_traits_unsigned long,std.less_unsigned long_,std.allocator__ccc61bd7ef6a9488.c	f0af4525d97f6383
+?erase@?$vector_nothrow@VStoredFailureInfo@wil@@@tip2@@QEAAXPEAVStoredFailureInfo@wil@@@Z	0x2BE00	.text	tip2.vector_nothrow_wil.StoredFailureInfo_.erase.c	898bbf88af038062
+?evaluate@?$merged_data@U_tip_CreateBacklightServerTipTest@@U1@@details@tip2@@EEAAXXZ	0x2BF50	.text	tip2.details.merged_data__tip_CreateBacklightServerTipTest,_tip_CreateBacklight_45489e327b677976.c	5f92e1aad78ba835
+?evaluate@?$merged_data@U_tip_TabSvcCoreMessagingInitTipTest_attributes@@Vtest_data_basic@tip2@@@details@tip2@@EEAAXXZ	0x2BF70	.text	tip2.details.merged_data__tip_TabSvcCoreMessagingInitTipTest_attributes,tip2.te_8dc9f5efb54f5e32.c	7798fb2739d1eb5c
+?evaluate@?$merged_data@U_tip_TabSvcServiceMainBeginTipTest@@U1@@details@tip2@@EEAAXXZ	0x2BFC0	.text	tip2.details.merged_data__tip_TabSvcServiceMainBeginTipTest,_tip_TabSvcServiceM_0fcaa329c4ec8839.c	1d3124d812f4c678
+?evaluate@?$shared_data@$00$0A@$0A@@details@tip2@@AEAAXXZ	0x2BFD4	.text	tip2.details.shared_data_1,0,0_.evaluate.c	0f6bc535ae3b66af
+?evaluate@_tip_CreateBacklightServerTipTest@@QEAAXXZ	0x2C044	.text	_tip_CreateBacklightServerTipTest.evaluate.c	b33a2a57a400e555
+?evaluate@_tip_TabSvcServiceMainBeginTipTest@@QEAAXXZ	0x2C1E8	.text	_tip_TabSvcServiceMainBeginTipTest.evaluate.c	2a2357ea1dfefed4
+?evaluate_and_report@?$shared_data@$00$0A@$0A@@details@tip2@@AEAAX_J@Z	0x2C3A4	.text	tip2.details.shared_data_1,0,0_.evaluate_and_report.c	d9e383f9cffbfcae
+?evaluate_and_report@?$shared_data@$0A@$0A@$00@details@tip2@@AEAAX_J@Z	0x2C600	.text	tip2.details.shared_data_0,0,1_.evaluate_and_report.c	2c8ffc7380e0e3a3
+?evaluate_flags@details@tip2@@YA_NAEBVtest_state@2@PEBUtest_requirement@2@11@Z	0x2C86C	.text	tip2.details.evaluate_flags.c	fc23140badc273ec
+?find_flags_match@details@tip2@@YAPEBUtest_requirement@2@AEBVtest_state@2@PEBU32@_N@Z	0x2C92C	.text	tip2.details.find_flags_match.c	31591943907c92d6
+?finish@output_archive@tson@@QEAAJXZ	0x2C978	.text	tson.output_archive.finish.c	57cc2024c8bd876c
+?finishNode@input_archive@tson@@QEAAXXZ	0x2CA2C	.text	tson.input_archive.finishNode.c	eee02ccdcd9f566e
+?finishNode@output_archive@tson@@QEAAXXZ	0x2CA7C	.text	tson.output_archive.finishNode.c	8fdf0d270e2c23d1
+?has_ever_started@?$shared_data@$00$0A@$0A@@details@tip2@@AEAA_NXZ	0x2CB84	.text	tip2.details.shared_data_1,0,0_.has_ever_started.c	f65d06ae76d4ccba
+?last_error@test_state@tip2@@QEBAPEBUFailureInfo@wil@@XZ	0x2CBA4	.text	tip2.test_state.last_error.c	78a98a62f554b4bb
+?load_nothrow@tson@@YAXAEAVinput_archive@1@AEAUtest_flag@tip2@@@Z	0x2CBE4	.text	tson.load_nothrow_87721b511ae314de.c	c0524c549b2f8022
+?load_nothrow@tson@@YAXAEAVinput_archive@1@AEAVStoredFailureInfo@wil@@@Z	0x2CF24	.text	tson.load_nothrow_81d318c8a450f0c9.c	e238d86cac482034
+?log_failure@?$shared_data@$00$0A@$0A@@details@tip2@@AEAAXAEBUFailureInfo@wil@@@Z	0x2D12C	.text	tip2.details.shared_data_1,0,0_.log_failure.c	31f222809a0819df
+?log_failure@?$shared_data@$0A@$0A@$00@details@tip2@@AEAAXAEBUFailureInfo@wil@@@Z	0x2D1C8	.text	tip2.details.shared_data_0,0,1_.log_failure.c	5929c75d6a7f3b09
+?make_string_tag@tson@@YA?AUansistring_tag@1@PEBD@Z	0x2D280	.text	tson.make_string_tag_501f0f0b4a779985.c	cdaaba243ed26335
+?make_string_tag@tson@@YA?AUstring_tag@1@PEBG@Z	0x2D2B8	.text	tson.make_string_tag_2fee1cb2de12d267.c	1a3791274d308f46
+?on_destroy@?$shared_data@$00$0A@$0A@@details@tip2@@IEAAXXZ	0x2D2F8	.text	tip2.details.shared_data_1,0,0_.on_destroy.c	cc2ec9f297e93a29
+?on_result@?$shared_data@$00$0A@$0A@@details@tip2@@AEAAXAEAUTipReportingInfo@@@Z	0x2D324	.text	tip2.details.shared_data_1,0,0_.on_result.c	928f7dabe61faf63
+?open_without_lock@?$shared_data@$00$0A@$0A@@details@tip2@@IEAAXPEAU_GUID@@@Z	0x2D384	.text	tip2.details.shared_data_1,0,0_.open_without_lock.c	421de649141e2fa8
+?push_back@?$vector_nothrow@VStoredFailureInfo@wil@@@tip2@@QEAA_N$$QEAVStoredFailureInfo@wil@@@Z	0x2D458	.text	tip2.vector_nothrow_wil.StoredFailureInfo_.push_back.c	f61c6812d718e5fe
+?push_back@write_buffer@tson@@QEAA_NPEBX_K@Z	0x2D53C	.text	tson.write_buffer.push_back.c	4b58c9f3f2f783ed
+?reserve@?$vector_nothrow@Utest_flag@tip2@@@tip2@@QEAA_N_K@Z	0x2D5B0	.text	tip2.vector_nothrow_tip2.test_flag_.reserve.c	61986cabc6fb56c6
+?reserve@?$vector_nothrow@V?$unique_any_t@V?$unique_storage@U?$resource_policy@PEADP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEADPEAD$0A@$$T@details@wil@@@details@wil@@@wil@@@tip2@@QEAA_N_K@Z	0x2D68C	.text	tip2.vector_nothrow_wil.unique_any_t_wil.details.unique_storage_wil.details.res_c7615de30ff91d1f.c	c280f6b5782b2039
+?reserve@?$vector_nothrow@VStoredFailureInfo@wil@@@tip2@@QEAA_N_K@Z	0x2D760	.text	tip2.vector_nothrow_wil.StoredFailureInfo_.reserve.c	523bd3e34723e738
+?reserve@heap_buffer@details_abi@wil@@QEAA_N_K@Z	0x2D8E4	.text	wil.details_abi.heap_buffer.reserve.c	5ae2e85171188930
+?reserve@write_buffer@tson@@AEAA_N_K@Z	0x2D9A4	.text	tson.write_buffer.reserve.c	716af90b4a10ed2f
+?reset@?$com_ptr_t@UIBacklightServerHost@BacklightServer@Lights@Devices@Internal@Windows@@Uerr_returncode_policy@wil@@@wil@@QEAAXXZ	0x2DA78	.text	wil.com_ptr_t_Windows.Internal.Devices.Lights.BacklightServer.IBacklightServerH_82ebe9933fb8b846.c	9b92e47bae824a0b
+?reset@?$com_ptr_t@V?$merged_data@U_tip_CreateBacklightServerTipTest@@U1@@details@tip2@@Uerr_returncode_policy@wil@@@wil@@QEAAXXZ	0x2DAA8	.text	wil.com_ptr_t_tip2.details.merged_data__tip_CreateBacklightServerTipTest,_tip_C_fc3b7a99528f4630.c	40fabf1a66c30b4e
+?reset@?$com_ptr_t@V?$merged_data@U_tip_TabSvcServiceMainBeginTipTest@@U1@@details@tip2@@Uerr_returncode_policy@wil@@@wil@@QEAAXXZ	0x2DAD0	.text	wil.com_ptr_t_tip2.details.merged_data__tip_TabSvcServiceMainBeginTipTest,_tip__aa2d65c2d94359d2.c	c667990c41c036df
+?reset@?$unique_com_token@UIMessageSession@@_K$$A6AXPEAU1@_K@Z$1?IMessageSessionCloseEndpointFunction@details@wil@@YAX01@Z$0A@@wil@@QEAAXPEAUIMessageSession@@_K@Z	0x2DAF8	.text	wil.unique_com_token_IMessageSession,unsigned __int64,void (IMessageSession _,u_2f15484601076ebc.c	0afb9ddb692b1e12
+?reset@?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@QEAAXPEAG@Z	0x2DB74	.text	wil.details.unique_storage_wil.details.resource_policy_unsigned short _,void (__fbe000a0c4b717a5.c	d20f3509a4b863c0
+?reset@?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@_E$1?CloseHandle@details@wil@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@QEAAXPEAX@Z	0x2DBD0	.text	_reset@_$unique_storage@U_$resource_policy@PEAXP6AXPEAX@_E$1_CloseHandle@detail_5729e0011c9cebd9.c	f24a2ece53e2950d
+?reset@?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@_E$1?ReleaseMutex@details@wil@@YAX0@ZU?$integral_constant@_K$01@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@QEAAXPEAX@Z	0x2DC24	.text	_reset@_$unique_storage@U_$resource_policy@PEAXP6AXPEAX@_E$1_ReleaseMutex@detai_0d1a4fad2c4da1f5.c	c8c812a03ececf73
+?reset@shared_buffer@details@wil@@QEAAXXZ	0x2DC78	.text	wil.details.shared_buffer.reset.c	a4d57f802b56e4b4
+?s_CoreMessagingThreadProc@CServiceModule@@KAKPEAX@Z	0x2DCE0	.text	CServiceModule.s_CoreMessagingThreadProc.c	9d0860e953ed7329
+?s_LogonCallback@CServiceModule@@SAXPEAXE@Z	0x2E0B0	.text	CServiceModule.s_LogonCallback.c	6b1022a63be4c545
+?s_StartInputPersonalizationCallback@CServiceModule@@SAXPEAXE@Z	0x2E120	.text	CServiceModule.s_StartInputPersonalizationCallback.c	beaf03b9b8bedfa2
+?save_nothrow@tson@@YAXAEAVoutput_archive@1@AEAUtest_flag@tip2@@@Z	0x2E1B0	.text	tson.save_nothrow_4a2c0d9336ebd66c.c	af5979493dd61b90
+?save_nothrow@tson@@YAXAEAVoutput_archive@1@AEAVStoredFailureInfo@wil@@@Z	0x2E500	.text	tson.save_nothrow_d5eec4ab76257fc0.c	8bc3e52f8c903b2c
+?search@input_archive@tson@@AEAA_NXZ	0x2E6AC	.text	tson.input_archive.search.c	c330a2215c65f944
+?serialize@?$merged_data@U_tip_CreateBacklightServerTipTest@@U1@@details@tip2@@EEAAXAEAVoutput_archive@tson@@W4serialize_options@23@@Z	0x2E7B0	.text	tip2.details.merged_data__tip_CreateBacklightServerTipTest,_tip_CreateBacklight_3ec244bfb72149c8.c	b1d83db3ed9183c8
+?serialize@?$merged_data@U_tip_TabSvcCoreMessagingInitTipTest_attributes@@Vtest_data_basic@tip2@@@details@tip2@@EEAAXAEAVoutput_archive@tson@@W4serialize_options@23@@Z	0x2E860	.text	tip2.details.merged_data__tip_TabSvcCoreMessagingInitTipTest_attributes,tip2.te_ec0ef2bbe369f800.c	1819c305c5cca4af
+?serialize@?$merged_data@U_tip_TabSvcServiceMainBeginTipTest@@U1@@details@tip2@@EEAAXAEAVoutput_archive@tson@@W4serialize_options@23@@Z	0x2E920	.text	tip2.details.merged_data__tip_TabSvcServiceMainBeginTipTest,_tip_TabSvcServiceM_495b428a893f1bda.c	0b35bb773bd80906
+?serialize@?$shared_data@$00$0A@$0A@@details@tip2@@AEAAXAEAVoutput_archive@tson@@W4serialize_options@23@@Z	0x2E9C4	.text	tip2.details.shared_data_1,0,0_.serialize.c	0cba7066b2cd2fc8
+?serialize_data@?$shared_data@$00$0A@$0A@@details@tip2@@AEAAPEBDAEAVwrite_buffer@tson@@W4serialize_options@23@@Z	0x2EA28	.text	tip2.details.shared_data_1,0,0_.serialize_data.c	21c5d39280736111
+?serialize_data@?$shared_data@$0A@$0A@$00@details@tip2@@AEAAPEBDAEAVwrite_buffer@tson@@W4serialize_options@23@@Z	0x2EBAC	.text	tip2.details.shared_data_0,0,1_.serialize_data.c	90906eb3d6bce2b3
+?set_position@write_buffer@tson@@QEAAX_K@Z	0x2ED38	.text	tson.write_buffer.set_position.c	81c7180c73a815e1
+?start@?$shared_data@$00$0A@$0A@@details@tip2@@AEAA?AU_GUID@@XZ	0x2ED70	.text	tip2.details.shared_data_1,0,0_.start.c	90dfedf2f0b04936
+?start@?$shared_data@$0A@$0A@$00@details@tip2@@AEAA?AU_GUID@@XZ	0x2EE94	.text	tip2.details.shared_data_0,0,1_.start.c	5f2ab67a9ca210cf
+?start@?$tip_test@V?$merged_data@U_tip_CreateBacklightServerTipTest@@U1@@details@tip2@@@tip2@@QEAA?AU_GUID@@XZ	0x2EFCC	.text	tip2.tip_test_tip2.details.merged_data__tip_CreateBacklightServerTipTest,_tip_C_1bb2e1ea4e78548d.c	bc3fc078645b334d
+?start@?$tip_test@V?$merged_data@U_tip_TabSvcCoreMessagingInitTipTest_attributes@@Vtest_data_basic@tip2@@@details@tip2@@@tip2@@QEAA?AU_GUID@@XZ	0x2F06C	.text	tip2.tip_test_tip2.details.merged_data__tip_TabSvcCoreMessagingInitTipTest_attr_8ea015c5e231422a.c	7c7c3cf0dfd689a6
+?startNode@input_archive@tson@@QEAAXXZ	0x2F114	.text	tson.input_archive.startNode.c	427ecc01aba47a37
+?startNode@output_archive@tson@@QEAAXXZ	0x2F19C	.text	tson.output_archive.startNode.c	f50562a15c1a9424
+?test_interface_with_exception_guard@details@tip2@@YA_NAEAUtest_data_interface@12@PEAVoutput_archive@tson@@W4serialize_options@12@PEAVinput_archive@5@PEBUTipReportingInfo@@@Z	0x2F1E0	.text	tip2.details.test_interface_with_exception_guard.c	85786fbabc627987
+?top@?$stack@W4node_type@output_archive@tson@@@details@tson@@QEAAAEAW4node_type@output_archive@3@XZ	0x2F234	.text	tson.details.stack_enum tson.output_archive.node_type_.top.c	18fe5250890de9d1
+?upgrade_string_size@input_archive@tson@@AEAAGE@Z	0x2F254	.text	tson.input_archive.upgrade_string_size.c	3873b39bc14db18d
+?what@ResultException@wil@@UEBAPEBDXZ	0x2F2A0	.text	wil.ResultException.what.c	ff0bfb536556fb2e
+?what@exception@std@@UEBAPEBDXZ	0x2F410	.text	std.exception.what.c	97e752bf4a8bf8dc
+?wil_details_GetKernelBaseProcAddress@@YAP6A_JXZPEBD@Z	0x2F42C	.text	wil_details_GetKernelBaseProcAddress.c	f52f3f7ea6f554bf
+?wil_details_GetNtDllModuleHandle@@YAPEAUHINSTANCE__@@XZ	0x2F490	.text	wil_details_GetNtDllModuleHandle.c	e28a67d2ffc8a7dc
+?wil_details_WriteSRUMWnfUsageBuffer@@YAJPEAV?$heap_vector@Uwil_details_FeatureUsageSRUM@@@details_abi@wil@@@Z	0x2F4C8	.text	wil_details_WriteSRUMWnfUsageBuffer.c	bfce4df944af0a8e
+?write_name@output_archive@tson@@AEAA_N_N@Z	0x2F6B0	.text	tson.output_archive.write_name.c	d0f18ef02621f430
+?write_string_bytes@output_archive@tson@@AEAAX_KPEAX0@Z	0x2F7E4	.text	tson.output_archive.write_string_bytes.c	d4fe66e89b292447
+?write_type@output_archive@tson@@AEAA_N_NW4archive_marker@details@2@@Z	0x2F894	.text	tson.output_archive.write_type.c	6e30126707df93dd
+TestClose	0x2F8D0	.text	TestClose.c	be99b9ccb25ced80
+TestOpen	0x2F924	.text	TestOpen.c	b46f121af4dd0c67
+TestQueryData	0x2F9C8	.text	TestQueryData.c	a2435aa54bcc04f1
+TestUnlockData	0x2FA58	.text	TestUnlockData.c	4cb31d4f89cc6231
+WPP_SF_	0x2FADC	.text	WPP_SF_.c	e1808bfd8b7132a6
+WPP_SF_s	0x2FB14	.text	WPP_SF_s.c	61b71686a9d5c737
+WPP_SF_sd	0x2FB78	.text	WPP_SF_sd.c	8c2086bc869bdca5
+WPP_SF_sL	0x2FBF4	.text	WPP_SF_sL.c	09c700706b4d4c92
+WPP_SF_sS	0x2FC50	.text	WPP_SF_sS.c	ac584ed04d853ccb
+WPP_SF_sSl	0x2FD00	.text	WPP_SF_sSl.c	770071513f0148f6
+WPP_SF_slS	0x2FDC4	.text	WPP_SF_slS.c	286deb3158106bee
+WPP_SF_sll	0x2FE88	.text	WPP_SF_sll.c	36e8b6f996d28486
+WPP_SF_sq	0x2FF1C	.text	WPP_SF_sq.c	0baaabfa939796ec
+WppCleanupUm	0x2FF78	.text	WppCleanupUm.c	0fed1f280c2d135d
+WppControlCallback	0x2FFE0	.text	WppControlCallback.c	b7edb40ce20e07a8
+WppInitUm	0x3007C	.text	WppInitUm.c	8a7c51d91f98a717
+_tlgDefineProvider_annotation__Tlgg_hInputLoggerProv	0x3010C	.text	_tlgDefineProvider_annotation__Tlgg_hInputLoggerProv.c	9c0a2d9ca832739d
+memcpy_s	0x30118	.text	memcpy_s.c	a26eeff5f7a36658
+wil_RtlStagingConfig_RecordFeatureUsage	0x301B4	.text	wil_RtlStagingConfig_RecordFeatureUsage.c	24df59fd3a452150
+wil_StagingConfig_LogStagedFeatureUsage	0x30220	.text	wil_StagingConfig_LogStagedFeatureUsage.c	dc9d1f9ba093ea4b
+wil_details_FeatureReporting_IncrementOpportunityInCache	0x30280	.text	wil_details_FeatureReporting_IncrementOpportunityInCache.c	c446f8eaa7a18666
+wil_details_NtQueryWnfStateData	0x30374	.text	wil_details_NtQueryWnfStateData.c	e55466cfe01ad295
+wil_details_NtUpdateWnfStateData	0x303EC	.text	wil_details_NtUpdateWnfStateData.c	9a575f25b1c27a53
+wil_details_RecordCachedUsage	0x3047C	.text	wil_details_RecordCachedUsage.c	59f673be37ee0aef
+??0CAccessObjectAce@CDacl@ATL@@QEAA@AEBVCSid@2@KE_NPEBU_GUID@@2@Z	0x305C8	.text	ATL.CDacl.CAccessObjectAce.CAccessObjectAce.c	229d501747297c7a
+??0CSid@ATL@@QEAA@PEBU_SID@@PEBG@Z	0x306DC	.text	ATL.CSid.CSid_63a3c91d238c5b4a.c	5e59517ed08afacd
+??1?$CAtlArray@V?$CAutoPtr@VCAccessAce@CDacl@ATL@@@ATL@@V?$CAutoPtrElementTraits@VCAccessAce@CDacl@ATL@@@2@@ATL@@QEAA@XZ	0x30758	.text	ATL.CAtlArray_ATL.CAutoPtr_ATL.CDacl.CAccessAce_,ATL.CAutoPtrElementTraits_ATL._871ff2f52e5e01a3.c	f3bf96af8287c375
+??1?$CAutoPtrArray@VCAccessAce@CDacl@ATL@@@ATL@@QEAA@XZ	0x30790	.text	ATL.CAutoPtrArray_ATL.CDacl.CAccessAce_.~CAutoPtrArray_ATL.CDacl.CAccessAce_.c	b695a16ed0e316d4
+wil::details::lambda_call__lambda_3a2cdb7fbb8f8cdab104c1f992ea83af___::_lambda_call__lambda_3a2cdb7fbb8f8cdab104c1f992ea83af___	0x3079C	.text	wil.details.lambda_call__lambda_3a2cdb7fbb8f8cdab104c1f992ea83af___._lambda_cal_289c44ae42d94cac.c	2b6f25d9d37f2de1
+??1CAccessAce@CDacl@ATL@@UEAA@XZ	0x307E0	.text	ATL.CDacl.CAccessAce.~CAccessAce.c	a1ecc75cb7208791
+??1CAccessObjectAce@CDacl@ATL@@UEAA@XZ	0x307F8	.text	ATL.CDacl.CAccessObjectAce.~CAccessObjectAce.c	ef68437ee2f57219
+??1CAce@CAcl@ATL@@UEAA@XZ	0x3084C	.text	ATL.CAcl.CAce.~CAce.c	715f9fa1bf5fde61
+??1CAcl@ATL@@UEAA@XZ	0x30888	.text	ATL.CAcl.~CAcl.c	cd8d06a3118c80f1
+??1CDacl@ATL@@UEAA@XZ	0x308A8	.text	ATL.CDacl.~CDacl.c	1eca5270c4489bc9
+??1CPenProcess@@UEAA@XZ	0x308F0	.text	CPenProcess.~CPenProcess.c	3df29e6679e9e16f
+??4?$CAutoPtr@VCAccessAce@CDacl@ATL@@@ATL@@QEAAAEAV01@AEAV01@@Z	0x30990	.text	ATL.CAutoPtr_ATL.CDacl.CAccessAce_.operator=.c	ac428d366ec5e33f
+??_ECAccessAce@CDacl@ATL@@UEAAPEAXI@Z	0x309E0	.text	ATL.CDacl.CAccessAce.`vector deleting destructor'.c	f88b07f4639a3610
+??_ECAccessObjectAce@CDacl@ATL@@UEAAPEAXI@Z	0x30A30	.text	ATL.CDacl.CAccessObjectAce.`vector deleting destructor'.c	9a9a61b393d6712a
+??_GCAce@CAcl@ATL@@UEAAPEAXI@Z	0x30A70	.text	ATL.CAcl.CAce.`scalar deleting destructor'.c	f4778d5349e19efc
+??_ECAcl@ATL@@UEAAPEAXI@Z	0x30AB0	.text	ATL.CAcl.`vector deleting destructor'.c	d657e0de765284ef
+??_ECDacl@ATL@@UEAAPEAXI@Z	0x30B00	.text	ATL.CDacl.`vector deleting destructor'.c	0d0a669daf87609d
+??_GCPenProcess@@UEAAPEAXI@Z	0x30B40	.text	CPenProcess.`scalar deleting destructor'.c	842f328c23757fd4
+??_GCSid@ATL@@UEAAPEAXI@Z	0x30B80	.text	ATL.CSid.`scalar deleting destructor'.c	93580101e06427d9
+?AceType@CAccessAce@CDacl@ATL@@UEBAEXZ	0x30BC0	.text	ATL.CDacl.CAccessAce.AceType.c	40e8fcaf22c4e037
+?AceType@CAccessObjectAce@CDacl@ATL@@UEBAEXZ	0x30BE0	.text	ATL.CDacl.CAccessObjectAce.AceType.c	a5c18d5c812a1e7c
+?AddAllowedAce@CDacl@ATL@@QEAA_NAEBVCSid@2@KE@Z	0x30BF4	.text	ATL.CDacl.AddAllowedAce.c	e3b8340cb097e81f
+?AtlCrtErrorCheck@ATL@@YAHH@Z	0x30CCC	.text	ATL.AtlCrtErrorCheck.c	c98271de751ef424
+?CallDestructors@?$CAtlArray@V?$CAutoPtr@VCAccessAce@CDacl@ATL@@@ATL@@V?$CAutoPtrElementTraits@VCAccessAce@CDacl@ATL@@@2@@ATL@@CAXPEAV?$CAutoPtr@VCAccessAce@CDacl@ATL@@@2@_K@Z	0x30D18	.text	ATL.CAtlArray_ATL.CAutoPtr_ATL.CDacl.CAccessAce_,ATL.CAutoPtrElementTraits_ATL._101db3fd0e678ce7.c	03a124315c891b92
+?CreateProcessW@CPenProcess@@MEAAHPEAX@Z	0x30D60	.text	CPenProcess.CreateProcessW.c	3c2968e8d0347313
+?CreateWatchDogThread@CPenProcess@@MEAAXXZ	0x310C0	.text	CPenProcess.CreateWatchDogThread.c	0e2212f3092dbaba
+?GetACE@CAccessAce@CDacl@ATL@@UEBAPEAXXZ	0x31290	.text	ATL.CDacl.CAccessAce.GetACE.c	fed7f626b993adcb
+?GetACE@CAccessObjectAce@CDacl@ATL@@UEBAPEAXXZ	0x31370	.text	ATL.CDacl.CAccessObjectAce.GetACE.c	92fdef199b2c1a9c
+?GetAceCount@CDacl@ATL@@UEBAIXZ	0x314B0	.text	ATL.CDacl.GetAceCount.c	8b641225cb4ad5be
+?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_295645497@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ	0x314BC	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_295645497_.GetCachedFeatureEnabledState.c	09c6e5d6721bd08e
+?GetCurrentFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_295645497@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@PEAH@Z	0x31608	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_295645497_.GetCurrentFeatureEnabledState.c	bb899562dc932a49
+?GetCustomSecurityDescriptor@@YAJPEBG0PEAX@Z	0x316BC	.text	GetCustomSecurityDescriptor.c	a0553142e6bac138
+?GetDuplicateToken@CPenProcess@@EEAAHPEAXPEAPEAXH@Z	0x31940	.text	CPenProcess.GetDuplicateToken.c	b984e65f25f1ea5d
+?GetLength@CAccessObjectAce@CDacl@ATL@@UEBAIXZ	0x31BF0	.text	ATL.CDacl.CAccessObjectAce.GetLength.c	b77c56654e736e30
+?GetModule@CPenProcess@@UEAAAEAVCServiceModule@@XZ	0x31C40	.text	CPenProcess.GetModule.c	415051dd4dd61199
+?GetProcessExitCode@CPenProcess@@MEAAHPEAK@Z	0x31C50	.text	CPenProcess.GetProcessExitCode.c	e8eefbdc267ce1d6
+?InheritedObjectType@CAccessObjectAce@CDacl@ATL@@UEBA?AU_GUID@@XZ	0x31C70	.text	ATL.CDacl.CAccessObjectAce.InheritedObjectType.c	6e4687e407375df1
+?ObjectType@CAce@CAcl@ATL@@UEBA?AU_GUID@@XZ	0x31CA0	.text	ATL.CAcl.CAce.ObjectType.c	00f62ae7b5c9f826
+?IsObjectAce@CAce@CAcl@ATL@@UEBA_NXZ	0x31CC0	.text	ATL.CAcl.CAce.IsObjectAce.c	605372a82093e30b
+?LoadAccount@CSid@ATL@@QEAA_NPEBU_SID@@PEBG@Z	0x31CCC	.text	ATL.CSid.LoadAccount.c	b4d72759d74015d3
+?ObjectType@CAccessObjectAce@CDacl@ATL@@UEBA?AU_GUID@@XZ	0x31D20	.text	ATL.CDacl.CAccessObjectAce.ObjectType.c	f177da2fc1a408d2
+?OpenProcessMutexInSession@CPenProcess@@MEAAPEAXXZ	0x31D50	.text	CPenProcess.OpenProcessMutexInSession.c	6a91ad00dd920075
+?Order@CAccessAce@CDacl@ATL@@SAHAEBV123@0@Z	0x31EBC	.text	ATL.CDacl.CAccessAce.Order.c	5e3b2c39040f111d
+?Relinquish@CPenProcess@@QEAAHXZ	0x31F7C	.text	CPenProcess.Relinquish.c	f1ec4f7549c23e86
+?RemoveAce@CDacl@ATL@@UEAAXI@Z	0x320A0	.text	ATL.CDacl.RemoveAce.c	2b69b784c960f6c6
+?RemoveAllAces@CDacl@ATL@@UEAAXXZ	0x320C0	.text	ATL.CDacl.RemoveAllAces.c	2a0f6f9ae9a39ac2
+?RemoveAt@?$CAtlArray@V?$CAutoPtr@VCAccessAce@CDacl@ATL@@@ATL@@V?$CAutoPtrElementTraits@VCAccessAce@CDacl@ATL@@@2@@ATL@@QEAAX_K0@Z	0x32134	.text	ATL.CAtlArray_ATL.CAutoPtr_ATL.CDacl.CAccessAce_,ATL.CAutoPtrElementTraits_ATL._95be86ba6fa70b4f.c	7349c5184324eb6e
+?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_295645497@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z	0x321C8	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_295645497_.ReportUsage.c	3a95758033158a18
+?Restart@CPenProcess@@UEAAHXZ	0x32260	.text	CPenProcess.Restart.c	796a36614298ef0d
+?ResultFromKnownLastError@@YAJXZ	0x32300	.text	ResultFromKnownLastError.c	8e72381f46142bca
+?SetLength@?$CSimpleStringT@G$0A@@ATL@@AEAAXH@Z	0x32334	.text	ATL.CSimpleStringT_unsigned short,0_.SetLength.c	a8003a66bda5cbf8
+?ShutdownWatchDogThread@CPenProcess@@MEAAXXZ	0x32370	.text	CPenProcess.ShutdownWatchDogThread.c	941aa3d19ce79b4f
+?Start@CPenProcess@@UEAAHXZ	0x32440	.text	CPenProcess.Start.c	e9b6fd40f30e4043
+?StaticWatchDogThreadProc@CPenProcess@@KAKPEAX@Z	0x32490	.text	CPenProcess.StaticWatchDogThreadProc.c	29304952812b6870
+?Stop@CPenProcess@@UEAAHXZ	0x32670	.text	CPenProcess.Stop.c	fb78ca583d6af34c
+?ThrowMemoryException@?$CSimpleStringT@G$0A@@ATL@@KAXXZ	0x327AC	.text	ATL.CSimpleStringT_unsigned short,0_.ThrowMemoryException.c	eb81639489644d6f
+?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_295645497@@@details@wil@@QEAA_NXZ	0x327C4	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_295645497_.__private_IsEnabled.c	a078bd8807e815f4
+LUASetUIAToken2	0x3281C	.text	LUASetUIAToken2.c	5c6f3c17d3df3f74
+WPP_SF_sSSS	0x32C0C	.text	WPP_SF_sSSS.c	054dee0e6b18e046
+WPP_SF_sSdS	0x32D24	.text	WPP_SF_sSdS.c	a738cdef3a0bc664
+WPP_SF_sdS	0x32E08	.text	WPP_SF_sdS.c	620a0229479b8d8b
+WPP_SF_slSS	0x32EB0	.text	WPP_SF_slSS.c	ff218e00d7458bf0
+memmove_s	0x32F98	.text	memmove_s.c	a7b4799c4c89e01b
+??1CPenSession@@UEAA@XZ	0x33000	.text	CPenSession.~CPenSession.c	5626dfe401be8ab2
+??_ECPenSession@@UEAAPEAXI@Z	0x330A0	.text	CPenSession.`vector deleting destructor'.c	5dda97379c9d07fc
+?Initialize@CPenSession@@UEAAHXZ	0x330E0	.text	CPenSession.Initialize.c	eec4fd836658c8a4
+?SetDesktopSwitchState@CPenSession@@QEAAXW4tagDSR_DESKTOP_TYPE@@0@Z	0x33BB4	.text	CPenSession.SetDesktopSwitchState.c	470f567b093b0090
+?SystemInitialize@CPenSession@@UEAAHXZ	0x33C10	.text	CPenSession.SystemInitialize.c	23ca741e06edf93b
+?CommandLine@CCtfmonProcessInfo@@UEBAHPEAPEAGAEAUCommandLineData@@@Z	0x33FD0	.text	CCtfmonProcessInfo.CommandLine.c	5ceb59264f189986
+?CommandLine@CPenProcessInfo@@UEBAHPEAPEAGAEAUCommandLineData@@@Z	0x34060	.text	CPenProcessInfo.CommandLine.c	d0d6525c6cdc2aee
+?CommandLine@CTabTipProcessInfo@@UEBAHPEAPEAGAEAUCommandLineData@@@Z	0x34080	.text	CTabTipProcessInfo.CommandLine.c	2b8247b8f8fafaf4
+?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_PreventLaunchingTabTipInMultiSession@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ	0x3408C	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_PreventLaunchingTabTipInMult_50cd283e9e566b71.c	f7808c551fb0a5a7
+?GetCurrentFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_PreventLaunchingTabTipInMultiSession@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@PEAH@Z	0x34178	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_PreventLaunchingTabTipInMult_8698a8a55b0997b7.c	7ad3820284304dc5
+?ModifyProcessToken@CPenProcessInfo@@UEBAHPEAXPEAPEAX@Z	0x34230	.text	CPenProcessInfo.ModifyProcessToken.c	2185f1b9bdf13238
+?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_PreventLaunchingTabTipInMultiSession@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z	0x3424C	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_PreventLaunchingTabTipInMult_2eb1c6ebbc4495a4.c	004fcad9b6cbb85a
+?ShouldRun@CSystemTabTipProcessInfo@@UEBAHAEBUSystemState@@@Z	0x342E0	.text	CSystemTabTipProcessInfo.ShouldRun.c	4b12f2cb4cb56bfe
+?ShouldRun@CTabTipProcessInfo@@UEBAHAEBUSystemState@@@Z	0x342F0	.text	CTabTipProcessInfo.ShouldRun.c	35a3c6020b5a4352
+?WantsAutomaticRestart@CPenProcessInfo@@UEBAHAEBUSystemState@@@Z	0x34320	.text	CPenProcessInfo.WantsAutomaticRestart.c	12f1d7a69cada631
+?WantsAutomaticRestart@CTabTipProcessInfo@@UEBAHAEBUSystemState@@@Z	0x34360	.text	CTabTipProcessInfo.WantsAutomaticRestart.c	ff478286f1eb6586
+?_GetPath@CTabTipProcessInfo@@MEBAHPEAGK@Z	0x343D0	.text	CTabTipProcessInfo._GetPath.c	a80a22cb298eea6b
+?_PrepareCommandLine@CTabTipProcessInfo@@IEBAHPEAPEAGAEAUCommandLineData@@@Z	0x34668	.text	CTabTipProcessInfo._PrepareCommandLine.c	edda9437190bccc2
+?_ShouldRun@CTabTipProcessInfo@@IEBAHAEBUSystemState@@@Z	0x3474C	.text	CTabTipProcessInfo._ShouldRun.c	b9cb5609bfa87f67
+?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_PreventLaunchingTabTipInMultiSession@@@details@wil@@QEAA_NXZ	0x34790	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_PreventLaunchingTabTipInMult_d03d878542bc9f78.c	3a98cb084b8e4e12
+LogTabSvcFallbackTelemetry	0x347F0	.text	LogTabSvcFallbackTelemetry.c	d3c9f22f1df31dd7
+DllMain	0x34864	.text	DllMain.c	b3afabfe91223ca3
+?OpenEventInSession@@YAPEAXKPEAGK@Z	0x348DC	.text	OpenEventInSession.c	f1b794544122a47b
+WPP_SF_sSd	0x34A70	.text	WPP_SF_sSd.c	d327a499283a2dff
+??$AtlMultiply@_K@ATL@@YAJPEA_K_K1@Z	0x34B34	.text	ATL.AtlMultiply_unsigned __int64_.c	6301701e3d85e13b
+??_GCAtlStringMgr@ATL@@UEAAPEAXI@Z	0x34B70	.text	ATL.CAtlStringMgr.`scalar deleting destructor'.c	ea2bd11a42094a34
+??_ECWin32Heap@ATL@@UEAAPEAXI@Z	0x34BA0	.text	ATL.CWin32Heap.`vector deleting destructor'.c	b4f36df404ce04b1
+?Allocate@CAtlStringMgr@ATL@@UEAAPEAUCStringData@2@HH@Z	0x34BE0	.text	ATL.CAtlStringMgr.Allocate.c	1b9d34abc8df8a63
+?Allocate@CWin32Heap@ATL@@UEAAPEAX_K@Z	0x34C80	.text	ATL.CWin32Heap.Allocate.c	9b0e370df6e1332b
+?Clone@CAtlStringMgr@ATL@@UEAAPEAUIAtlStringMgr@2@XZ	0x34CA0	.text	ATL.CAtlStringMgr.Clone.c	f547745cb2b5d60d
+?Free@CAtlStringMgr@ATL@@UEAAXPEAUCStringData@2@@Z	0x34CB0	.text	ATL.CAtlStringMgr.Free.c	74f8fec02bebafc7
+?Free@CWin32Heap@ATL@@UEAAXPEAX@Z	0x34CD0	.text	ATL.CWin32Heap.Free.c	2e7fd63e83eb1433
+?GetNilString@CAtlStringMgr@ATL@@UEAAPEAUCStringData@2@XZ	0x34D00	.text	ATL.CAtlStringMgr.GetNilString.c	c9a9f330ecd08be3
+?GetSize@CWin32Heap@ATL@@UEAA_KPEAX@Z	0x34D10	.text	ATL.CWin32Heap.GetSize.c	61885e776fd9fee1
+?Reallocate@CAtlStringMgr@ATL@@UEAAPEAUCStringData@2@PEAU32@HH@Z	0x34D30	.text	ATL.CAtlStringMgr.Reallocate.c	44ee6312183a8de2
+?Reallocate@CWin32Heap@ATL@@UEAAPEAXPEAX_K@Z	0x34DB0	.text	ATL.CWin32Heap.Reallocate.c	d5ca55167312f5d5
+??$GetForWindowsEdition@$0?HPPPPPPO@@ShellProgramConfiguration@@SA?AU0@PEBG@Z	0x34E08	.text	ShellProgramConfiguration.GetForWindowsEdition_-2147483646_.c	5daf75f5f4273e0e
+??$_Construct@$0A@G@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AEAAXG_K@Z	0x34EA0	.text	std.basic_string_unsigned short,std.char_traits_unsigned short_,std.allocator_u_9ef66a625965a874.c	ec64a6d157dcdb6b
+??$str_printf@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@wil@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@PEBGZZ	0x34F6C	.text	wil.str_printf_std.basic_string_unsigned short,std.char_traits_unsigned short_,_39e8a2615aa1c8b4.c	195b8cf9bc0a4658
+??$str_vprintf_nothrow@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@details@wil@@YAJAEAV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@PEBGAEAPEAD@Z	0x34FEC	.text	wil.details.str_vprintf_nothrow_std.basic_string_unsigned short,std.char_traits_dee46974b2984ff1.c	db18a92911b73707
+??1?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAA@XZ	0x35170	.text	std.basic_string_unsigned short,std.char_traits_unsigned short_,std.allocator_u_52ef5e8574a8d19c.c	a134a314c8cfd423
+??1?$unique_storage@U?$resource_policy@PEAUHKEY__@@P6AJPEAU1@@Z$1?RegCloseKey@@YAJ0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAA@XZ	0x3517C	.text	wil.details.unique_storage_wil.details.resource_policy_HKEY__ _,long (_)(HKEY___787adda3b73a9e02.c	a56a9884fdd4b204
+??4?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAAAEAV01@$$QEAV01@@Z	0x351A0	.text	std.basic_string_unsigned short,std.char_traits_unsigned short_,std.allocator_u_23f17b95cb987f5d.c	b3d9cc4e4c6b9560
+?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_TabsvcMonitorsHidGamepad@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ	0x351F0	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TabsvcMonitorsHidGamepad_.Ge_693e4692a89115dd.c	a32b8ea373a96322
+?GetCurrentFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_TabsvcMonitorsHidGamepad@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@PEAH@Z	0x3533C	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TabsvcMonitorsHidGamepad_.Ge_f7065ec2c0b26439.c	865cf579264f1920
+?IsActiveSessionCountLimited@@YA_NXZ	0x35420	.text	IsActiveSessionCountLimited.c	6869a05ab4bc577f
+?IsTabTipEnabled@@YAHHHKKPEAK@Z	0x354F0	.text	IsTabTipEnabled.c	744d4e08bba4c382
+?IsTabTipPrelaunchEnabled@@YA_NXZ	0x35564	.text	IsTabTipPrelaunchEnabled.c	c8c775b8b6f6a130
+?IsTouchDisabled@@YA_NXZ	0x3562C	.text	IsTouchDisabled.c	1b5a2cb5f7ca21b7
+?QueryTabletOrGamingHardware@@YA?AUHARDWARE_INFO@@XZ	0x356EC	.text	QueryTabletOrGamingHardware.c	baae78d2e9a61491
+?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_TabsvcMonitorsHidGamepad@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z	0x357EC	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TabsvcMonitorsHidGamepad_.ReportUsage.c	cab35c1dd61af891
+?_Calculate_growth@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@CA_K_K00@Z	0x3587C	.text	std.basic_string_unsigned short,std.char_traits_unsigned short_,std.allocator_u_ee9ee2221b2d691c.c	061f4245ac36c19a
+?_Tidy_deallocate@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AEAAXXZ	0x358AC	.text	std.basic_string_unsigned short,std.char_traits_unsigned short_,std.allocator_u_ddcea5ab147752d1.c	a891850292fcbb07
+?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_TabsvcMonitorsHidGamepad@@@details@wil@@QEAA_NXZ	0x358F0	.text	wil.details.FeatureImpl___WilFeatureTraits_Feature_TabsvcMonitorsHidGamepad_.__private_IsEnabled.c	e87c37d9b5767a56
+?make@?$string_maker@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@details@wil@@QEAAJPEBG_K@Z	0x35948	.text	wil.details.string_maker_std.basic_string_unsigned short,std.char_traits_unsign_916bfcefea44a31a.c	8d77b8d756697856
+??1?$unique_ptr@$$BY0A@GU?$default_delete@$$BY0A@G@std@@@std@@QEAA@XZ	0x359B8	.text	std.unique_ptr_unsigned short [0],std.default_delete_unsigned short [0]__.~uniq_d5def637547cac0f.c	07488e5704166daa
+??1?$unique_storage@U?$handle_invalid_resource_policy@P6AHPEAX@Z$1?CloseHandle@@YAH0@Z@details@wil@@@details@wil@@QEAA@XZ	0x359D8	.text	wil.details.unique_storage_wil.details.handle_invalid_resource_policy_int (_)(v_23562379b047a6d8.c	452b72cff470a497
+??1?$unique_storage@U?$resource_policy@PEAUHCMNOTIFICATION__@@P6AKPEAU1@@Z$1?CM_Unregister_Notification@@YAK0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAA@XZ	0x35A04	.text	wil.details.unique_storage_wil.details.resource_policy_HCMNOTIFICATION__ _,unsi_ffae71ea805b166d.c	a277670d8d3615a1
+??1?$unique_storage@U?$resource_policy@PEAU_HIDP_PREPARSED_DATA@@P6AEPEAU1@@Z$1?HidD_FreePreparsedData@@YAE0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAA@XZ	0x35A28	.text	wil.details.unique_storage_wil.details.resource_policy__HIDP_PREPARSED_DATA _,u_de7cf80260dbeea5.c	a8d34cca1f4590ad
+??1ControllerDetector@@QEAA@XZ	0x35A4C	.text	ControllerDetector.~ControllerDetector.c	7eddbe321387cd7a
+?CMEventCallback@ControllerDetector@@CAKPEAUHCMNOTIFICATION__@@PEAXW4_CM_NOTIFY_ACTION@@PEAU_CM_NOTIFY_EVENT_DATA@@K@Z	0x35AD0	.text	ControllerDetector.CMEventCallback.c	3bfc6d7525eaeb44
+?HandleControllerConnectionEvent@ControllerDetector@@AEAAXW4_CM_NOTIFY_ACTION@@@Z	0x35AF8	.text	ControllerDetector.HandleControllerConnectionEvent.c	a0d04f706831a8bc
+?IsControllerPresent@ControllerDetector@@SA_NXZ	0x35B50	.text	ControllerDetector.IsControllerPresent.c	3189afb21ab10864
+IsHidGamepadInterface	0x35B8C	.text	IsHidGamepadInterface.c	c4b5ada488623d09
+IsHidGamepadPresent	0x35CA4	.text	IsHidGamepadPresent.c	4387f994776325c8
+?IsXUsbDevicePresent@@YA_NXZ	0x35DF0	.text	IsXUsbDevicePresent.c	669299ffa35b0d58
+?RegisterForControllerConnectionEvents@ControllerDetector@@AEAAJXZ	0x35EE0	.text	ControllerDetector.RegisterForControllerConnectionEvents.c	7a8a3892a4756ca5
+?RegisterForInterfaceConnectionEvents@ControllerDetector@@AEAAJAEBU_GUID@@AEAV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAUHCMNOTIFICATION__@@P6AKPEAU1@@Z$1?CM_Unregister_Notification@@YAK0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@wil@@@Z	0x35F98	.text	ControllerDetector.RegisterForInterfaceConnectionEvents.c	439daf8ed17c4402
+?StartMonitoring@ControllerDetector@@QEAAJPEAX@Z	0x36064	.text	ControllerDetector.StartMonitoring.c	1e1a27abec88a436
+?reset@?$unique_storage@U?$resource_policy@PEAUHCMNOTIFICATION__@@P6AKPEAU1@@Z$1?CM_Unregister_Notification@@YAK0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAAXPEAUHCMNOTIFICATION__@@@Z	0x360F0	.text	wil.details.unique_storage_wil.details.resource_policy_HCMNOTIFICATION__ _,unsi_a72075d7f0b8a859.c	780f26a74c1441b8
+?Deactivate@UACIndicatorControlHost@@QEAAXXZ	0x3614C	.text	UACIndicatorControlHost.Deactivate.c	c40f7e172574ec94
+Feature_ShadowAdmin__private_IsEnabledDeviceUsageNoInline	0x361A0	.text	Feature_ShadowAdmin__private_IsEnabledDeviceUsageNoInline.c	3b69be882a268a2d
+Feature_ShadowAdmin__private_IsEnabledFallback	0x361D4	.text	Feature_ShadowAdmin__private_IsEnabledFallback.c	f04d8a6a1f642bd3
+LUAIsShadowAdminEnabled	0x361E0	.text	LUAIsShadowAdminEnabled.c	1397e3a3a0cdd088
+wil_details_AreDependenciesEnabled	0x3622C	.text	wil_details_AreDependenciesEnabled.c	52edcbe9bec0c9b4
+wil_details_FeatureReporting_ReportUsageToService	0x362CC	.text	wil_details_FeatureReporting_ReportUsageToService.c	59cc9e33c255c2da
+wil_details_FeatureReporting_ReportUsageToServiceDirect	0x36348	.text	wil_details_FeatureReporting_ReportUsageToServiceDirect.c	371cf9f7d721178d
+wil_details_FeatureStateCache_ReevaluateCachedFeatureEnabledState	0x363BC	.text	wil_details_FeatureStateCache_ReevaluateCachedFeatureEnabledState.c	69bfb9f754b775f8
+wil_details_FeatureStateCache_TryEnableDeviceUsageFastPath	0x364DC	.text	wil_details_FeatureStateCache_TryEnableDeviceUsageFastPath.c	8f80b2b0365136b8
+wil_details_GetCurrentFeatureEnabledState	0x36524	.text	wil_details_GetCurrentFeatureEnabledState.c	f2ee9d02623f1e90
+wil_details_IsEnabledFallback	0x36644	.text	wil_details_IsEnabledFallback.c	403bb352969a57d9
+__delayLoadHelper2	0x366E0	.text	__delayLoadHelper2.c	0908457f8b08676e
+??4?$SP@KV?$SP_MEM@K@@@@QEAAAEAV0@V?$CTypeWrapper@PEAK@@@Z	0x36724	.text	SP_unsigned long,SP_MEM_unsigned long__.operator=.c	754466c8a22c27d6
+sub_180036760	0x36760	.text	sub_180036760.c	523b721eacb8c3c3
+sub_180036790	0x36790	.text	sub_180036790.c	9992910efcac361a
+RtlULongLongAdd	0x3679C	.text	RtlULongLongAdd.c	49e49c9d41c366b4
+StringCchLengthW	0x367C0	.text	StringCchLengthW.c	1aa20271ab99c86a
+StringLengthWorkerW	0x367E8	.text	StringLengthWorkerW.c	10d1d3da7a9ab3af
+__GSHandlerCheck	0x36838	.text	__GSHandlerCheck.c	10cd98a6a8ccd2f6
+__GSHandlerCheckCommon	0x3685C	.text	__GSHandlerCheckCommon.c	3278804db40b4cd2
+__GSHandlerCheck_EH4	0x368C4	.text	__GSHandlerCheck_EH4.c	4eaedb4cff6c4a28
+_alloca_probe	0x36960	.text	_alloca_probe.c	533338a3d778e221
+wcscmp_0	0x369B4	.text	wcscmp_0.c	241dddca1caa39e6
+memcmp_0	0x369C0	.text	memcmp_0.c	2be269f90e77ae07
+memcpy_0	0x369CC	.text	memcpy_0.c	0bacf62d983620f9
+memmove_0	0x369D8	.text	memmove_0.c	676c78a90aaa78b6
+_guard_dispatch_icall	0x36A00	.text	_guard_dispatch_icall.c	16a76d0e789b94ce
+_guard_dispatch_icall_nop	0x36A20	.text	_guard_dispatch_icall_nop.c	7eccc1b45f65c7e8
+_guard_xfg_dispatch_icall_nop	0x36A40	.text	_guard_xfg_dispatch_icall_nop.c	16a76d0e789b94ce
+_ATL::CDacl::Copy_::_1_::dtor$0	0x36A50	.text	_ATL.CDacl.Copy_._1_.dtor$0.c	70713993ebe1dbbc
+_ATL::CDacl::Copy_::_1_::dtor$1	0x36A70	.text	_ATL.CDacl.Copy_._1_.dtor$1.c	1eedb1c82d36a5c3
+_ATL::CDacl::Copy_::_1_::dtor$2	0x36A90	.text	_ATL.CDacl.Copy_._1_.dtor$2.c	7b876c6e1734afb4
+_ATL::CDacl::Copy_::_1_::dtor$3	0x36AC0	.text	_ATL.CDacl.Copy_._1_.dtor$3.c	6d525207b4328465
+_ATL::CDacl::Copy_::_1_::catch$12	0x36AF0	.text	_ATL.CDacl.Copy_._1_.catch$12.c	613a9eeff4629afe
+_ATL::CDacl::Copy_::_1_::catch$13	0x36B20	.text	_ATL.CDacl.Copy_._1_.catch$13.c	613a9eeff4629afe
+_ATL::CSid::CSid_::_1_::dtor$0	0x36B50	.text	_ATL.CSid.CSid_._1_.dtor$0.c	aabb198769469e48
+_ATL::CSid::CSid_::_1_::dtor$1	0x36B70	.text	_ATL.CSid.CSid_._1_.dtor$1.c	1ca2fdadae35b485
+_ATL::CSid::CSid_::_1_::dtor$2	0x36B90	.text	_ATL.CSid.CSid_._1_.dtor$2.c	bee30c8f90ef4d1b
+_ATL::CSid::CSid_::_1_::dtor$3	0x36BB0	.text	_ATL.CSid.CSid_._1_.dtor$3.c	80aeb007be5d2088
+_StringAllocateAndCopyCore_::_1_::catch$0	0x36BD0	.text	_StringAllocateAndCopyCore_._1_.catch$0.c	53768ae8f3d54e94
+_StringAce::Allow_::_1_::dtor$0	0x36C00	.text	_StringAce.Allow_._1_.dtor$0.c	b5e781ac57f1f2b3
+_StringAce::Allow_::_1_::dtor$1	0x36C20	.text	_StringAce.Allow_._1_.dtor$1.c	bde6c7ae08fac4a2
+_ATL::CSid::CSid_::_1_::dtor$0_0	0x36C40	.text	_ATL.CSid.CSid_._1_.dtor$0_0.c	22d6c8fac98154c2
+_ATL::CSid::CSid_::_1_::dtor$1_0	0x36C60	.text	_ATL.CSid.CSid_._1_.dtor$1_0.c	a2f306564206cfbc
+_ATL::CSid::CSid_::_1_::dtor$2_0	0x36C80	.text	_ATL.CSid.CSid_._1_.dtor$2_0.c	bf1e6ed2852883f8
+_ATL::CSid::CSid_::_1_::dtor$3_0	0x36CA0	.text	_ATL.CSid.CSid_._1_.dtor$3_0.c	cd21de582752e4be
+_wil::details_abi::FeatureStateData::RecordUsage_::_1_::dtor$0	0x36CB6	.text	_wil.details_abi.FeatureStateData.RecordUsage_._1_.dtor$0.c	97d921e81afeffbc
+_operator_new_::_1_::catch$0	0x36D54	.text	_operator_new_._1_.catch$0.c	5483ca3c51455fa8
+_operator_new[]_::_1_::catch$0	0x36D93	.text	_operator_new[]_._1_.catch$0.c	5483ca3c51455fa8
+_wil::GetActivationFactory_Windows::Internal::Devices::Lights::BacklightServer::IBacklightServerHostStatics__::_1_::dtor$0	0x36DB4	.text	_wil.GetActivationFactory_Windows.Internal.Devices.Lights.BacklightServer.IBack_b225d571fe26ee43.c	83dc658599169d5c
+_wil::GetActivationFactory_Windows::Internal::Devices::Lights::BacklightServer::IBacklightServerHostStatics__::_1_::dtor$1	0x36DE1	.text	_wil.GetActivationFactory_Windows.Internal.Devices.Lights.BacklightServer.IBack_b97e157e05c08b11.c	5cb31bdc38983aa4
+_std::_Tree_temp_node_alloc_std::allocator_std::_Tree_node_unsigned_long_void_______::_Tree_temp_node_alloc_std::allocator_std::_Tree_node_unsigned_long_void________::_1_::dtor$0	0x36DF3	.text	_std._Tree_temp_node_alloc_std.allocator_std._Tree_node_unsigned_long_void______51be6345af12bc68.c	b686fd4b9099a125
+_CServiceModule::CServiceModule_::_1_::dtor$0	0x36E05	.text	_CServiceModule.CServiceModule_._1_.dtor$0.c	91218135efd38343
+_CServiceModule::CServiceModule_::_1_::dtor$1	0x36E1E	.text	_CServiceModule.CServiceModule_._1_.dtor$1.c	0194937713f6502c
+_CServiceModule::CServiceModule_::_1_::dtor$2	0x36E37	.text	_CServiceModule.CServiceModule_._1_.dtor$2.c	e9a201b5d9ceac04
+_CServiceModule::CServiceModule_::_1_::dtor$3	0x36E50	.text	_CServiceModule.CServiceModule_._1_.dtor$3.c	4957735e8f3a1b3c
+_CServiceModule::CServiceModule_::_1_::dtor$4	0x36E69	.text	_CServiceModule.CServiceModule_._1_.dtor$4.c	7e4e192b62b4cd06
+_CServiceModule::CServiceModule_::_1_::dtor$5	0x36E82	.text	_CServiceModule.CServiceModule_._1_.dtor$5.c	37d33acbf3bbca36
+_CServiceModule::CServiceModule_::_1_::dtor$6	0x36E9B	.text	_CServiceModule.CServiceModule_._1_.dtor$6.c	1f50fa8ea7520068
+_CServiceModule::CServiceModule_::_1_::dtor$7	0x36EB4	.text	_CServiceModule.CServiceModule_._1_.dtor$7.c	dbd654a30dd4f910
+_CServiceModule::CServiceModule_::_1_::dtor$8	0x36ECD	.text	_CServiceModule.CServiceModule_._1_.dtor$8.c	351fd4a974d4bec8
+_CServiceModule::CServiceModule_::_1_::dtor$9	0x36EE6	.text	_CServiceModule.CServiceModule_._1_.dtor$9.c	0ccdb148c97ab15d
+_CServiceModule::CServiceModule_::_1_::dtor$10	0x36EFF	.text	_CServiceModule.CServiceModule_._1_.dtor$10.c	2c24e71bcdca6629
+_wil::details_abi::RawUsageIndex::Iterate_::_1_::dtor$0	0x36F18	.text	_wil.details_abi.RawUsageIndex.Iterate_._1_.dtor$0.c	cb9e1c5ac3caf8fe
+_CServiceModule::MonitorThreadProc_::_1_::dtor$0	0x36F2A	.text	_CServiceModule.MonitorThreadProc_._1_.dtor$0.c	bfd0dc6c7d755a54
+_CServiceModule::OnSessionLogon_::_1_::dtor$0	0x36F40	.text	_CServiceModule.OnSessionLogon_._1_.dtor$0.c	5eb6b1bacd34a1cc
+_CServiceModule::OnSessionLogon_::_1_::dtor$1	0x36F60	.text	_CServiceModule.OnSessionLogon_._1_.dtor$1.c	743eef7654660254
+_CServiceModule::OnSessionLogon_::_1_::dtor$0_0	0x36F72	.text	_CServiceModule.OnSessionLogon_._1_.dtor$0_0.c	26de9721aa8254e7
+_CServiceModule::OnSessionLogon_::_1_::dtor$1_0	0x36F84	.text	_CServiceModule.OnSessionLogon_._1_.dtor$1_0.c	29ccdfaff896f4fd
+_wil::details::RecognizeCaughtExceptionFromCallback_::_1_::catch$0	0x36F96	.text	_wil.details.RecognizeCaughtExceptionFromCallback_._1_.catch$0.c	72e4f02686305e81
+_CServiceModule::ServiceMainEnd_::_1_::catch$0	0x36FDB	.text	_CServiceModule.ServiceMainEnd_._1_.catch$0.c	53768ae8f3d54e94
+_wil::details_abi::RecordWnfUsageIndex_::_1_::dtor$0	0x36FFF	.text	_wil.details_abi.RecordWnfUsageIndex_._1_.dtor$0.c	e75fc821ed54fdcd
+_wil::details::ResultFromCaughtExceptionInternal_::_1_::catch$0	0x37011	.text	_wil.details.ResultFromCaughtExceptionInternal_._1_.catch$0.c	fa4cf172207e67e4
+_wil::details::ResultFromCaughtExceptionInternal_::_1_::catch$1	0x37074	.text	_wil.details.ResultFromCaughtExceptionInternal_._1_.catch$1.c	4b799a069aa104d2
+_wil::details::ResultFromCaughtExceptionInternal_::_1_::catch$2	0x370CA	.text	_wil.details.ResultFromCaughtExceptionInternal_._1_.catch$2.c	ec16db9983366668
+_wil::details::ResultFromCaughtExceptionInternal_::_1_::catch$3	0x37125	.text	_wil.details.ResultFromCaughtExceptionInternal_._1_.catch$3.c	ce6fd1762abc5dd6
+_wil::details::ResultFromCaughtExceptionInternal_::_1_::catch$4	0x37188	.text	_wil.details.ResultFromCaughtExceptionInternal_._1_.catch$4.c	b4db55f78c23d93d
+_wil::details::ResultFromCaughtExceptionInternal_::_1_::catch$5	0x371DE	.text	_wil.details.ResultFromCaughtExceptionInternal_._1_.catch$5.c	feb60d4890eb3ec3
+_wil::details::string_maker_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short_____::make_::_1_::catch$8	0x37234	.text	_wil.details.string_maker_std.basic_string_unsigned_short_std.char_traits_unsig_26d100f4f9e00e02.c	53768ae8f3d54e94
+_CServiceModule::ServiceMain_::_1_::catch$0	0x37258	.text	_CServiceModule.ServiceMain_._1_.catch$0.c	e0c0c2879618ce2d
+_CServiceModule::ServiceMainBegin_::_1_::dtor$0	0x3728B	.text	_CServiceModule.ServiceMainBegin_._1_.dtor$0.c	a6732b051e9c5b6b
+_CServiceModule::ServiceMainBegin_::_1_::dtor$3	0x3729D	.text	_CServiceModule.ServiceMainBegin_._1_.dtor$3.c	9e0f813934e9e9e2
+_CServiceModule::ServiceMainBegin_::_1_::dtor$4	0x372AF	.text	_CServiceModule.ServiceMainBegin_._1_.dtor$4.c	59c51f000001f191
+_CServiceModule::ServiceMainBegin_::_1_::dtor$5	0x372C1	.text	_CServiceModule.ServiceMainBegin_._1_.dtor$5.c	2b4d8d3c0d46bdb4
+_CServiceModule::SvchostPushServiceGlobals_::_1_::catch$0	0x372D3	.text	_CServiceModule.SvchostPushServiceGlobals_._1_.catch$0.c	e90868e2d0ae4253
+_CServiceModule::_DelayStartTabtip_::_1_::dtor$0	0x37306	.text	_CServiceModule._DelayStartTabtip_._1_.dtor$0.c	04be86c0d8f5b49e
+_CServiceModule::_DelayStartTabtip_::_1_::dtor$1	0x37318	.text	_CServiceModule._DelayStartTabtip_._1_.dtor$1.c	dee20c50e9380f21
+_CServiceModule::_DelayStartTabtip_::_1_::dtor$2	0x3732A	.text	_CServiceModule._DelayStartTabtip_._1_.dtor$2.c	1a19e88452727b91
+_CServiceModule::_DelayStartTabtip_::_1_::dtor$3	0x3733C	.text	_CServiceModule._DelayStartTabtip_._1_.dtor$3.c	3cc0b06262a4c5be
+_CServiceModule::_OnDesktopSwitchReportReceived_::_1_::dtor$0	0x3734E	.text	_CServiceModule._OnDesktopSwitchReportReceived_._1_.dtor$0.c	8b6e3846db9e5f3d
+_CServiceModule::_TryLoadBacklightServer_::_1_::dtor$0	0x37360	.text	_CServiceModule._TryLoadBacklightServer_._1_.dtor$0.c	885be3a59db5e7c3
+_CServiceModule::_TryLoadBacklightServer_::_1_::dtor$2	0x37372	.text	_CServiceModule._TryLoadBacklightServer_._1_.dtor$2.c	ba59655a5a1bf21b
+_CServiceModule::_TryLoadBacklightServer_::_1_::dtor$3	0x37384	.text	_CServiceModule._TryLoadBacklightServer_._1_.dtor$3.c	6e44a5cca14a0972
+_CServiceModule::_TryLoadBacklightServer_::_1_::catch$18	0x37396	.text	_CServiceModule._TryLoadBacklightServer_._1_.catch$18.c	cdbc881a1ee9dbe9
+_CServiceModule::s_CoreMessagingThreadProc_::_1_::dtor$0	0x373F8	.text	_CServiceModule.s_CoreMessagingThreadProc_._1_.dtor$0.c	036c42778d5a46ab
+_CServiceModule::s_CoreMessagingThreadProc_::_1_::dtor$1	0x3740A	.text	_CServiceModule.s_CoreMessagingThreadProc_._1_.dtor$1.c	f14e73a4d6e936f2
+_ATL::CDacl::CAccessObjectAce::CAccessObjectAce_::_1_::dtor$0	0x3741C	.text	_ATL.CDacl.CAccessObjectAce.CAccessObjectAce_._1_.dtor$0.c	ae1f6af44e81876b
+_ATL::CDacl::AddAllowedAce_::_1_::catch$2	0x3742E	.text	_ATL.CDacl.AddAllowedAce_._1_.catch$2.c	006299deda3d41bb
+_ATL::CSid::CSid_::_1_::dtor$0_1	0x37452	.text	_ATL.CSid.CSid_._1_.dtor$0_1.c	e884be86e054be27
+_ATL::CSid::CSid_::_1_::dtor$1_1	0x37468	.text	_ATL.CSid.CSid_._1_.dtor$1_1.c	e9f73496cf93a88c
+_ATL::CSid::CSid_::_1_::dtor$2_1	0x3747E	.text	_ATL.CSid.CSid_._1_.dtor$2_1.c	8c5c1e645a36b0e7
+_ATL::CSid::CSid_::_1_::dtor$3_1	0x37494	.text	_ATL.CSid.CSid_._1_.dtor$3_1.c	021d6581fbecf20b
+_ATL::CDacl::AddAllowedAce_::_1_::dtor$0	0x374AA	.text	_ATL.CDacl.AddAllowedAce_._1_.dtor$0.c	3a4e7989d65b7252
+_ATL::CDacl::AddAllowedAce_::_1_::dtor$1	0x374BC	.text	_ATL.CDacl.AddAllowedAce_._1_.dtor$1.c	60a16e95c38f3bf8
+_CPenProcess::CreateProcessW_::_1_::dtor$0	0x374E0	.text	_CPenProcess.CreateProcessW_._1_.dtor$0.c	efb9639acf2b9673
+_GetCustomSecurityDescriptor_::_1_::dtor$0	0x374F2	.text	_GetCustomSecurityDescriptor_._1_.dtor$0.c	2eadac9d4176dc7e
+_GetCustomSecurityDescriptor_::_1_::dtor$1	0x37504	.text	_GetCustomSecurityDescriptor_._1_.dtor$1.c	4c2a0ee3e2164a7d
+_GetCustomSecurityDescriptor_::_1_::dtor$2	0x37516	.text	_GetCustomSecurityDescriptor_._1_.dtor$2.c	c1df411e549ff94c
+_GetCustomSecurityDescriptor_::_1_::dtor$3	0x37528	.text	_GetCustomSecurityDescriptor_._1_.dtor$3.c	84fa4c5ba6ddc59a
+_ATL::CSid::LoadAccount_::_1_::catch$0	0x3753E	.text	_ATL.CSid.LoadAccount_._1_.catch$0.c	70c0efd2c086993e
+_CPenSession::Initialize_::_1_::dtor$0	0x37564	.text	_CPenSession.Initialize_._1_.dtor$0.c	600b848317e6fabb
+_CPenSession::Initialize_::_1_::dtor$24	0x37576	.text	_CPenSession.Initialize_._1_.dtor$24.c	8922735543e337e2
+_CPenSession::Initialize_::_1_::dtor$25	0x37588	.text	_CPenSession.Initialize_._1_.dtor$25.c	1a59e47bf6598aff
+_CPenSession::Initialize_::_1_::dtor$26	0x3759A	.text	_CPenSession.Initialize_._1_.dtor$26.c	da5ec67db17e18ee
+_wil::str_printf_std::basic_string_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short______::_1_::dtor$0	0x375AC	.text	_wil.str_printf_std.basic_string_unsigned_short_std.char_traits_unsigned_short__19227bea20b548d1.c	3558f6e20e286a83
+_ControllerDetector::StartMonitoring_::_1_::dtor$0	0x375D9	.text	_ControllerDetector.StartMonitoring_._1_.dtor$0.c	ce6484694eab0903
+wil::details::_dynamic_atexit_destructor_for__g_featureStateManager__	0x375F0	.text	wil.details._dynamic_atexit_destructor_for__g_featureStateManager__.c	0b41e87a05dbad0b
+wil::details::_dynamic_atexit_destructor_for__g_enabledStateManager__	0x37630	.text	wil.details._dynamic_atexit_destructor_for__g_enabledStateManager__.c	a61d38326b44125e
+ATL::_dynamic_atexit_destructor_for__g_strheap__	0x37660	.text	ATL._dynamic_atexit_destructor_for__g_strheap__.c	56961a1a7e89142b
+wil::details::_dynamic_atexit_destructor_for__g_processLocalData__	0x376A0	.text	wil.details._dynamic_atexit_destructor_for__g_processLocalData__.c	07549a8b20b31c19
+ATL::_dynamic_atexit_destructor_for__g_strmgr__	0x376D0	.text	ATL._dynamic_atexit_destructor_for__g_strmgr__.c	f24e08344d27117a
+_dynamic_atexit_destructor_for__g_uacIndicatorControlHost__	0x376F0	.text	_dynamic_atexit_destructor_for__g_uacIndicatorControlHost__.c	31bf5160bdc461ff
+_dynamic_atexit_destructor_for___Module__	0x37710	.text	_dynamic_atexit_destructor_for___Module__.c	fe5c169b67942049
+wil::details::_dynamic_atexit_destructor_for__g_threadFailureCallbacks__	0x37730	.text	wil.details._dynamic_atexit_destructor_for__g_threadFailureCallbacks__.c	deda44fd5dec3a33
+_guard_dispatch_icall$thunk$10345483385596137414	0x38010	fothk	_guard_dispatch_icall$thunk$10345483385596137414.c	b48fcd4aac2dd413

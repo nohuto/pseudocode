@@ -1,0 +1,95 @@
+/*
+ * XREFs of ?_AddContactProperties@CAppInstanceFolder@@AEAAJPEAUIPropertyStore@@PEBG@Z
+ * Callers:
+ *     ?_ParseAsContact@CAppInstanceFolder@@AEAAJPEBGPEAUIBindCtx@@PEAPEAU_ITEMID_CHILD@@@Z
+ * Callees:
+ *     ?DisplayNameOfAsString@@YAJPEAUIShellFolder@@PEFBU_ITEMIDLIST_RELATIVE@@KPEAPEAG@Z
+ *     ?GetCacheLocationForImage@@YAJPEBGPEAG_K@Z
+ *     ?ResultFromKnownLastError@@YAJXZ
+ *     ?StringCchPrintfW@@YAJPEAG_KPEBGZZ
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     InitPropVariantFromFileTimeEx
+ *     IPropertyStore_SetBool
+ *     IPropertyStore_SetString
+ *     IPropertyStore_SetUInt32
+ *     memset_0
+ *     PropVariantClear_0
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CAppInstanceFolder::_AddContactProperties(
+        const ITEMIDLIST **this,
+        struct IPropertyStore *a2,
+        const unsigned __int16 *a3)
+{
+  int v6; // esi
+  HRESULT v7; // ebx
+  LPVOID pv; // [rsp+30h] [rbp-D0h] BYREF
+  _FILETIME FileTime; // [rsp+38h] [rbp-C8h] BYREF
+  FILETIME pftOut; // [rsp+40h] [rbp-C0h] BYREF
+  FILETIME v12; // [rsp+48h] [rbp-B8h] BYREF
+  PROPVARIANT pvar; // [rsp+50h] [rbp-B0h] BYREF
+  PROPVARIANT propvar; // [rsp+68h] [rbp-98h] BYREF
+  unsigned __int16 v15[264]; // [rsp+80h] [rbp-80h] BYREF
+  unsigned __int16 v16[264]; // [rsp+290h] [rbp+190h] BYREF
+
+  v6 = IPropertyStore_SetString((__int64 *)a2, (__int64)&PKEY_ItemId, (__int64)a3);
+  if ( v6 >= 0 )
+  {
+    v6 = IPropertyStore_SetUInt32((__int64 *)a2, (__int64)&PKEY_SFGAOFlags, 4456448);
+    if ( v6 >= 0 )
+    {
+      v6 = IPropertyStore_SetBool((__int64)a2, (__int64)&PKEY_IsFolder, 0);
+      if ( v6 >= 0 )
+      {
+        pftOut = 0LL;
+        memset(&propvar, 0, sizeof(propvar));
+        if ( ((int (__fastcall *)(struct IPropertyStore *, const PROPERTYKEY *, PROPVARIANT *))a2->lpVtbl->GetValue)(
+               a2,
+               &PKEY_DateModified,
+               &propvar) < 0
+          || (v7 = PropVariantToFileTime(&propvar, 0, &pftOut), PropVariantClear_0(&propvar), v7 < 0) )
+        {
+          *(_OWORD *)&propvar.vt = 0LL;
+          GetSystemTime((LPSYSTEMTIME)&propvar);
+          FileTime = 0LL;
+          if ( SystemTimeToFileTime((const SYSTEMTIME *)&propvar, &FileTime) || ResultFromKnownLastError() >= 0 )
+          {
+            v12 = FileTime;
+            memset(&pvar, 0, sizeof(pvar));
+            if ( (int)InitPropVariantFromFileTimeEx(&v12, 257, 257, &pvar) >= 0 )
+            {
+              ((void (__fastcall *)(struct IPropertyStore *, const PROPERTYKEY *, PROPVARIANT *))a2->lpVtbl->SetValue)(
+                a2,
+                &PKEY_DateModified,
+                &pvar);
+              PropVariantClear_0(&pvar);
+            }
+          }
+        }
+        pv = 0LL;
+        CoTaskMemFree(0LL);
+        if ( (int)DisplayNameOfAsString(0LL, this[8], 0x8000u, (unsigned __int16 **)&pv) >= 0
+          && (int)StringCchPrintfW(v16, 260LL, L"%s\\%s", pv, a3) >= 0 )
+        {
+          memset_0(v15, 0, 0x208uLL);
+          if ( (int)GetCacheLocationForImage(v16, v15) >= 0 )
+          {
+            IPropertyStore_SetString((__int64 *)a2, (__int64)&PKEY_ImageParsingName, (__int64)v15);
+          }
+        }
+        CoTaskMemFree(pv);
+      }
+    }
+  }
+  IPropertyStore_SetString(
+    (__int64 *)a2,
+    (__int64)&PKEY_PropList_ContentViewModeForBrowse,
+    (__int64)L"prop:System.ItemNameDisplay;System.FileDescription");
+  IPropertyStore_SetString(
+    (__int64 *)a2,
+    (__int64)&PKEY_PropList_TileInfo,
+    (__int64)L"prop:System.ItemNameDisplay;System.FileDescription");
+  return (unsigned int)v6;
+}

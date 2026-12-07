@@ -1,0 +1,37 @@
+/*
+ * XREFs of ?Initialize@CUpdateFilesAsyncVectorViewResult@@QEAAJAEBUPICKER_RESULTS@@@Z
+ * Callers:
+ *     ??R_lambda_cef3ba3aafd407a2f9e0d318707d4b0d_@@QEBAJW4AsyncStage@Internal@Windows@@JPEAUIPickerInitializationInfo@@AEAVCUpdateFilesAsyncVectorViewResult@@@Z
+ * Callees:
+ *     ??$MakeAndInitialize@VCMarshalStream@CMarshaledInterface@@V12@AEBU_GUID@@AEAPEAUIUnknown@@AEAW4MARSHAL_KIND@@@Details@WRL@Microsoft@@YAJPEAPEAVCMarshalStream@CMarshaledInterface@@AEBU_GUID@@AEAPEAUIUnknown@@AEAW4MARSHAL_KIND@@@Z
+ *     ?InternalRelease@?$ComPtr@UIViewEventDispatcher@ViewManagerInterop@Shell@Internal@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?MarshalCallbacks@CPickerResultWithMarshaledCallbacks@@IEAAJAEBUPICKER_RESULTS@@@Z
+ */
+
+__int64 __fastcall CUpdateFilesAsyncVectorViewResult::Initialize(
+        CUpdateFilesAsyncVectorViewResult *this,
+        const struct PICKER_RESULTS *a2)
+{
+  __int64 result; // rax
+  void *v5; // r8
+  int v6; // [rsp+38h] [rbp+10h] BYREF
+  IUnknown *v7; // [rsp+40h] [rbp+18h] BYREF
+
+  result = 0LL;
+  if ( *(_QWORD *)a2 )
+  {
+    v7 = *(IUnknown **)a2;
+    v6 = 1;
+    Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease((__int64 *)this + 6);
+    result = Microsoft::WRL::Details::MakeAndInitialize<CMarshaledInterface::CMarshalStream,CMarshaledInterface::CMarshalStream,_GUID const &,IUnknown * &,enum MARSHAL_KIND &>(
+               (__int64 *)this + 6,
+               &GUID_92ca9dcd_5622_4bba_a805_5e9f541bd8c9,
+               &v7,
+               &v6);
+    if ( (int)result >= 0 )
+    {
+      return CPickerResultWithMarshaledCallbacks::MarshalCallbacks(this, a2, v5);
+    }
+  }
+  return result;
+}

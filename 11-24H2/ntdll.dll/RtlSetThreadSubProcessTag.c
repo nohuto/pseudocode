@@ -1,0 +1,53 @@
+/*
+ * XREFs of RtlSetThreadSubProcessTag
+ * Callers:
+ *     EtwDeliverDataBlock
+ *     EtwpProcessNotification
+ *     RtlpTpIoCallback
+ *     RtlpTpWorkCallback
+ *     RtlpWnfWalkUserSubscriptionList
+ *     TppWorkCallbackPrologRelease
+ * Callees:
+ *     __security_check_cookie
+ *     NtTraceEvent
+ *     RtlGetCurrentServiceSessionId
+ */
+
+PVOID RtlSetThreadSubProcessTag(PVOID SubProcessTag)
+{
+  struct _TEB *v1; // rax
+  unsigned __int8 *v2; // rdi
+  PVOID v3; // rbx
+  _DWORD *SharedData; // rdx
+  _BYTE *v5; // rax
+  _OWORD Fields[2]; // [rsp+20h] [rbp-38h] BYREF
+  int v8; // [rsp+40h] [rbp-18h]
+  int v9; // [rsp+44h] [rbp-14h]
+
+  v1 = NtCurrentTeb();
+  v2 = (_BYTE *)(&SharedUserData + 912);
+  v3 = v1->SubProcessTag;
+  v1->SubProcessTag = SubProcessTag;
+  SharedData = NtCurrentPeb()->SharedData;
+  if ( SharedData && *SharedData )
+  {
+    v5 = (char *)NtCurrentPeb()->SharedData + 566;
+  }
+  else
+  {
+    v5 = (_BYTE *)(&SharedUserData + 912);
+  }
+  if ( *v5 && SubProcessTag != v3 )
+  {
+    memset(Fields, 0, sizeof(Fields));
+    WORD3(Fields[0]) = 1349;
+    v8 = (int)v3;
+    v9 = (int)SubProcessTag;
+    if ( RtlGetCurrentServiceSessionId() )
+    {
+      v2 = (unsigned __int8 *)NtCurrentPeb()->SharedData + 566;
+    }
+    NtTraceEvent((HANDLE)*v2, 0x402u, 8u, Fields);
+  }
+  return v3;
+}

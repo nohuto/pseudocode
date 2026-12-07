@@ -1,0 +1,69 @@
+/*
+ * XREFs of ?GetEdidForTarget@EDIDCACHE@DxgMonitor@@UEAAJU_LUID@@IEQEAEPEAW4_D3DKMDT_MONITOR_CAPABILITIES_ORIGIN@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0DXGAUTOMUTEX@@QEAA@QEAVDXGFASTMUTEX@@E@Z
+ *     ??1DXGPROCESSCOPYPROTECTIONMUTEX@@QEAA@XZ
+ *     ?Acquire@DXGAUTOMUTEX@@QEAAXXZ
+ *     ?AddEdid@EDIDCACHE@DxgMonitor@@UEAAXU_LUID@@IEPEBEW4_D3DKMDT_MONITOR_CAPABILITIES_ORIGIN@@@Z
+ *     ?ReadEdidFromRegistry@EDIDCACHE@DxgMonitor@@CAJIPEAEPEAW4_D3DKMDT_MONITOR_CAPABILITIES_ORIGIN@@@Z
+ *     ?Release@DXGAUTOMUTEX@@QEAAXXZ
+ */
+
+__int64 __fastcall DxgMonitor::EDIDCACHE::GetEdidForTarget(
+        DxgMonitor::EDIDCACHE *this,
+        struct _LUID a2,
+        unsigned int a3,
+        char a4,
+        unsigned __int8 *const a5,
+        enum _D3DKMDT_MONITOR_CAPABILITIES_ORIGIN *a6)
+{
+  unsigned int i; // ecx
+  __int64 v12; // rax
+  unsigned int v13; // ebx
+  _BYTE v14[40]; // [rsp+30h] [rbp-28h] BYREF
+  LONG HighPart; // [rsp+6Ch] [rbp+14h]
+
+  HighPart = a2.HighPart;
+  if ( !a5 )
+  {
+    return 3221225713LL;
+  }
+  DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v14, (DxgMonitor::EDIDCACHE *)((char *)this + 616), 0);
+  DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v14);
+  for ( i = 0; i < 4; ++i )
+  {
+    v12 = 152LL * i;
+    if ( *(_DWORD *)((char *)this + v12 + 16) == a2.LowPart
+      && *(_QWORD *)((char *)this + v12 + 20) == __PAIR64__(a3, HighPart) )
+    {
+      *(_OWORD *)a5 = *(_OWORD *)((char *)this + v12 + 32);
+      *((_OWORD *)a5 + 1) = *(_OWORD *)((char *)this + v12 + 48);
+      *((_OWORD *)a5 + 2) = *(_OWORD *)((char *)this + v12 + 64);
+      *((_OWORD *)a5 + 3) = *(_OWORD *)((char *)this + v12 + 80);
+      *((_OWORD *)a5 + 4) = *(_OWORD *)((char *)this + v12 + 96);
+      *((_OWORD *)a5 + 5) = *(_OWORD *)((char *)this + v12 + 112);
+      *((_OWORD *)a5 + 6) = *(_OWORD *)((char *)this + v12 + 128);
+      *((_OWORD *)a5 + 7) = *(_OWORD *)((char *)this + v12 + 144);
+      if ( a6 )
+      {
+        *a6 = *(enum _D3DKMDT_MONITOR_CAPABILITIES_ORIGIN *)((char *)this + v12 + 28);
+      }
+      DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v14);
+      return 0LL;
+    }
+  }
+  DXGAUTOMUTEX::Release((DXGAUTOMUTEX *)v14);
+  if ( a4 && (int)DxgMonitor::EDIDCACHE::ReadEdidFromRegistry(a3, a5, a6) >= 0 )
+  {
+    DxgMonitor::EDIDCACHE::AddEdid(this, a2, a3, 0, a5, *a6);
+    v13 = 0;
+  }
+  else
+  {
+    v13 = -1073741275;
+  }
+  DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v14);
+  return v13;
+}

@@ -1,0 +1,47 @@
+/*
+ * XREFs of HUBDTX_GetBOSDescriptorHeaderUsingControlTransfer
+ * Callers:
+ *     HUBDSM_GettingBOSDescriptorHeader
+ * Callees:
+ *     HUBDTX_GetDescriptor
+ *     HUBSM_AddEvent
+ *     WPP_RECORDER_SF_d
+ */
+
+__int64 __fastcall HUBDTX_GetBOSDescriptorHeaderUsingControlTransfer(_QWORD *a1)
+{
+  void *v2; // rcx
+  PVOID *v3; // rax
+  void *v4; // rcx
+  __int64 result; // rax
+  __int64 v6; // [rsp+28h] [rbp-20h]
+
+  v2 = (void *)a1[257];
+  if ( v2 )
+  {
+    ExFreePoolWithTag(v2, 'd3HU');
+  }
+  v3 = (PVOID *)a1[331];
+  if ( v3 && *v3 )
+  {
+    ExFreePoolWithTag(*v3, 'd3HU');
+  }
+  v4 = (void *)a1[331];
+  if ( v4 )
+  {
+    ExFreePoolWithTag(v4, 'd3HU');
+  }
+  a1[257] = 0LL;
+  a1[331] = 0LL;
+  result = HUBDTX_GetDescriptor((__int64)a1, (__int64)a1 + 1732, 255, 15, 0, 0);
+  if ( (int)result < 0 )
+  {
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      LODWORD(v6) = result;
+      WPP_RECORDER_SF_d(*(PVOID *)(a1[1] + 1432LL), 2u, 5u, 0x44u, &WPP_8d032ab049113d718a947e634e262d78_Traceguids, v6);
+    }
+    return HUBSM_AddEvent((__int64)(a1 + 63), 4004);
+  }
+  return result;
+}

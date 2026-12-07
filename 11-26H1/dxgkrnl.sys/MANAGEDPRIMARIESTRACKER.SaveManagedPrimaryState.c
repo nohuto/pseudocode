@@ -1,0 +1,110 @@
+/*
+ * XREFs of ?SaveManagedPrimaryState@MANAGEDPRIMARIESTRACKER@@QEAAXPEAVDXGDEVICE@@I@Z
+ * Callers:
+ *     ?DxgkDestroyAllocationInternal@@YAJPEAVDXGPROCESS@@PEAVDXGDEVICE@@PEAIPEAPEAVDXGALLOCATION@@IAEAPEBIIU_D3DDDICB_DESTROYALLOCATION2FLAGS@@PEBIPEAU_DXGK_DISPLAY_SCENARIO_CONTEXT@@E@Z
+ *     ?DxgkReleaseVidPnSourceOwnerAndRestartCdds@@YAXPEAVDXGDEVICE@@PEAU_DXGK_DISPLAY_SCENARIO_CONTEXT@@E@Z
+ *     ?SetVidPnSourceOwnerInternal@@YAJPEBU_D3DKMT_SETVIDPNSOURCEOWNER@@U_D3DKMT_VIDPNSOURCEOWNER_FLAGS@@PEBQEAXPEAU_DXGK_DISPLAY_SCENARIO_CONTEXT@@@Z
+ * Callees:
+ *     ??0DXGAUTOPUSHLOCKEXCLUSIVE@@QEAA@QEAVDXGPUSHLOCK@@@Z
+ *     ??1DXGAUTOPUSHLOCK@@QEAA@XZ
+ *     ?GetDisplayedPrimary@DXGDEVICE@@QEAAPEBVDXGALLOCATION@@I@Z
+ *     ?GetVidPnSourceOwner@ADAPTER_DISPLAY@@QEBAPEAVDXGDEVICE@@I@Z
+ *     ?GetVidPnSourceOwnerType@ADAPTER_DISPLAY@@QEBA?AW4_D3DKMT_VIDPNSOURCEOWNER_TYPE@@I@Z
+ *     ?IsAllocationPinnableOrNoNeedPin@DXGDEVICE@@QEAAHIPEBVDXGALLOCATION@@@Z
+ *     ?IsCoreResourceExclusiveOwner@DXGADAPTER@@QEBAEXZ
+ *     ?IsVidPnSourceVisible@ADAPTER_DISPLAY@@QEBAEI@Z
+ *     DxgkLogInternalTriageEvent
+ *     MicrosoftTelemetryAssertTriggeredMsgKM
+ */
+
+void __fastcall MANAGEDPRIMARIESTRACKER::SaveManagedPrimaryState(
+        MANAGEDPRIMARIESTRACKER *this,
+        struct DXGDEVICE *a2,
+        int a3)
+{
+  __int64 v6; // rdi
+  struct DXGDEVICE *VidPnSourceOwner; // rax
+  struct _KTHREAD **v8; // rbp
+  int v9; // edx
+  const struct DXGALLOCATION *DisplayedPrimary; // rax
+  const struct DXGALLOCATION *v11; // r14
+  int v12; // ebp
+  _BYTE v13[88]; // [rsp+50h] [rbp-58h] BYREF
+
+  if ( !*(_QWORD *)this )
+  {
+    WdLogSingleEntry0(1LL);
+    WdLogGlobalForLineNumber = 77;
+    DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"m_pDisplayCore != NULL", 77LL, 0LL, 0LL, 0LL, 0LL);
+  }
+  if ( !DXGADAPTER::IsCoreResourceExclusiveOwner(*(PERESOURCE **)(*(_QWORD *)this + 16LL)) )
+  {
+    WdLogSingleEntry0(1LL);
+    WdLogGlobalForLineNumber = 80;
+    DxgkLogInternalTriageEvent(
+      0LL,
+      262146LL,
+      0xFFFFFFFFLL,
+      L"m_pDisplayCore->IsCoreResourceExclusiveOwner()",
+      80LL,
+      0LL,
+      0LL,
+      0LL,
+      0LL);
+  }
+  *((_DWORD *)this + 104) |= 4u;
+  v6 = 0LL;
+  if ( *((_DWORD *)this + 104) >> 3 )
+  {
+    while ( 1 )
+    {
+      *((_QWORD *)this + v6 + 2) = 0LL;
+      if ( (unsigned int)ADAPTER_DISPLAY::GetVidPnSourceOwnerType(*(ADAPTER_DISPLAY **)this, v6) - 1 > 1 )
+      {
+        goto LABEL_15;
+      }
+      VidPnSourceOwner = ADAPTER_DISPLAY::GetVidPnSourceOwner(*(ADAPTER_DISPLAY **)this, v6);
+      v8 = (struct _KTHREAD **)VidPnSourceOwner;
+      if ( a2 == VidPnSourceOwner )
+      {
+        if ( _bittest(&a3, v6) )
+        {
+          goto LABEL_15;
+        }
+      }
+      *((_QWORD *)this + v6 + 2) = VidPnSourceOwner;
+      v9 = *((_DWORD *)this + v6 + 84) ^ ((unsigned __int16)*((_DWORD *)this + v6 + 84) ^ (unsigned __int16)((unsigned __int8)BYTE1(*((_DWORD *)VidPnSourceOwner + v6 + 310)) << 8)) & 0x100;
+      *((_DWORD *)this + v6 + 84) = v9;
+      *((_DWORD *)this + v6 + 84) = v9 ^ ((unsigned __int16)v9 ^ (unsigned __int16)((unsigned __int8)(*((_DWORD *)VidPnSourceOwner + v6 + 310) >> 9) << 9)) & 0x200;
+      DisplayedPrimary = DXGDEVICE::GetDisplayedPrimary((struct _KTHREAD **)VidPnSourceOwner, v6);
+      v11 = DisplayedPrimary;
+      if ( !DisplayedPrimary )
+      {
+        goto LABEL_13;
+      }
+      if ( !(unsigned int)DXGDEVICE::IsAllocationPinnableOrNoNeedPin((DXGDEVICE *)v8, v6, DisplayedPrimary) )
+      {
+        break;
+      }
+      *((_QWORD *)this + v6 + 18) = v11;
+      DXGAUTOPUSHLOCKEXCLUSIVE::DXGAUTOPUSHLOCKEXCLUSIVE((DXGAUTOPUSHLOCKEXCLUSIVE *)v13, v8 + 38);
+      v12 = *((_DWORD *)v8 + v6 + 294);
+      DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v13);
+LABEL_14:
+      *((_DWORD *)this + v6 + 68) = v12;
+      *((_BYTE *)this + v6 + 400) = ADAPTER_DISPLAY::IsVidPnSourceVisible(*(ADAPTER_DISPLAY **)this, v6);
+LABEL_15:
+      v6 = (unsigned int)(v6 + 1);
+      if ( (unsigned int)v6 >= *((_DWORD *)this + 104) >> 3 )
+      {
+        return;
+      }
+    }
+    MicrosoftTelemetryAssertTriggeredMsgKM((__int64)"Displayed Primary is not in the primary allocation list during SaveM"
+                                                    "anagedPrimaryState.");
+LABEL_13:
+    *((_QWORD *)this + v6 + 18) = 0LL;
+    v12 = 0;
+    goto LABEL_14;
+  }
+}

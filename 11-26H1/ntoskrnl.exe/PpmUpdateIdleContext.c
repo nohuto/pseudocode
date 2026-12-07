@@ -1,0 +1,25 @@
+/*
+ * XREFs of PpmUpdateIdleContext
+ * Callers:
+ *     PpmUpdateIdleStates
+ * Callees:
+ *     KeGetPrcb
+ */
+
+__int64 __fastcall PpmUpdateIdleContext(unsigned int a1, __int64 a2)
+{
+  __int64 v3; // rcx
+
+  v3 = *(_QWORD *)(KeGetPrcb(a1) + 35008);
+  if ( !v3 )
+  {
+    return 3221225659LL;
+  }
+  if ( !*(_QWORD *)(v3 + 664) )
+  {
+    return 3221225865LL;
+  }
+  *(_DWORD *)(v3 + 44) = 4;
+  *(_QWORD *)(v3 + 664) = *(_QWORD *)(a2 + 8);
+  return 0LL;
+}

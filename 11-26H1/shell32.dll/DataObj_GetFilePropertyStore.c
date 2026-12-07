@@ -1,0 +1,76 @@
+/*
+ * XREFs of ?DataObj_GetFilePropertyStore@@YAJPEAUIDataObject@@JPEAUIPersistSerializedPropStorage@@@Z
+ * Callers:
+ *     ?IsRemoteFileFromDataObject@@YA_NPEAUIDataObject@@J@Z
+ * Callees:
+ *     ??1?$CCoTaskMemPtr@E@@QEAA@XZ
+ *     ?_InitClipboardFormats@@YAXXZ
+ *     ?Alloc@CTCoAllocPolicy@@SAJPEAXK_KPEAPEAX@Z
+ *     ?DataObj_GetBlobWithIndex@@YAJPEAUIDataObject@@IJPEAXI@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall DataObj_GetFilePropertyStore(
+        struct IDataObject *a1,
+        __int64 a2,
+        struct IPersistSerializedPropStorage *a3)
+{
+  __int64 result; // rax
+  void *v6; // rcx
+  unsigned int v7; // edi
+  int BlobWithIndex; // eax
+  unsigned int v9; // ebx
+  __int64 v10; // rdx
+  unsigned int v11[2]; // [rsp+30h] [rbp-28h] BYREF
+  void *v12[4]; // [rsp+38h] [rbp-20h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
+
+  _InitClipboardFormats();
+  v11[0] = 0;
+  result = DataObj_GetBlobWithIndex(a1, g_cfFilePropertyStoreByteSize_Storage, 0, v11, 4u);
+  if ( (int)result >= 0 )
+  {
+    v12[0] = 0LL;
+    v7 = v11[0];
+    BlobWithIndex = CTCoAllocPolicy::Alloc(v6, 1, v11[0], v12);
+    v9 = BlobWithIndex;
+    if ( BlobWithIndex >= 0 )
+    {
+      BlobWithIndex = DataObj_GetBlobWithIndex(a1, g_cfFilePropertyStore_Storage, 0, v12[0], v7);
+      v9 = BlobWithIndex;
+      if ( BlobWithIndex >= 0 )
+      {
+        BlobWithIndex = ((__int64 (__fastcall *)(struct IPersistSerializedPropStorage *, void *, _QWORD))a3->lpVtbl->SetPropertyStorage)(
+                          a3,
+                          v12[0],
+                          v7);
+        v9 = BlobWithIndex;
+        if ( BlobWithIndex >= 0 )
+        {
+          v9 = 0;
+          goto LABEL_10;
+        }
+        v10 = 506LL;
+      }
+      else
+      {
+        v10 = 503LL;
+      }
+    }
+    else
+    {
+      v10 = 502LL;
+    }
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      v10,
+      (__int64)"onecoreuap\\internal\\shell\\inc\\private\\dobjutil_storage.h",
+      (const char *)(unsigned int)BlobWithIndex);
+LABEL_10:
+    CCoTaskMemPtr<unsigned char>::~CCoTaskMemPtr<unsigned char>(v12);
+    return v9;
+  }
+  return result;
+}

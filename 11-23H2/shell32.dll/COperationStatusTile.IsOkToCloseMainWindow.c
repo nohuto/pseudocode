@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?IsOkToCloseMainWindow@COperationStatusTile@@UEAAJPEA_N@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?IsVisible@COperationStatusTile@@UEAAJPEA_N@Z
+ */
+
+__int64 __fastcall COperationStatusTile::IsOkToCloseMainWindow(COperationStatusTile *this, bool *a2)
+{
+  bool v5; // [rsp+30h] [rbp+8h] BYREF
+
+  *a2 = 1;
+  if ( *((_BYTE *)this + 514) || (int)COperationStatusTile::IsVisible(this, &v5) >= 0 && v5 || **((_QWORD **)this + 63) )
+  {
+    *a2 = 0;
+  }
+  return 0LL;
+}

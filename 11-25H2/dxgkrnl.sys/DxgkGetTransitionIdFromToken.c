@@ -1,0 +1,27 @@
+/*
+ * XREFs of DxgkGetTransitionIdFromToken
+ * Callers:
+ *     ?CreateAdapter@DXGGLOBAL@@QEAAJPEAU_DEVICE_OBJECT@@PEAPEAVDXGADAPTER@@PEAXPEAU_DXGK_ADAPTER_CAPS@@PEAU_DXGK_DISPLAY_SCENARIO_CONTEXT@@@Z
+ * Callees:
+ *     ??0DXGAUTOMUTEX@@QEAA@QEAVDXGFASTMUTEX@@E@Z
+ *     ??1DXGPROCESSCOPYPROTECTIONMUTEX@@QEAA@XZ
+ *     ?Acquire@DXGAUTOMUTEX@@QEAAXXZ
+ *     ?GetGlobal@DXGGLOBAL@@SAPEAV1@XZ
+ */
+
+__int64 __fastcall DxgkGetTransitionIdFromToken(__int64 a1, _QWORD *a2)
+{
+  struct DXGGLOBAL *Global; // rax
+  _BYTE v6[24]; // [rsp+20h] [rbp-18h] BYREF
+
+  if ( !a1 || !a2 )
+  {
+    return 3221225485LL;
+  }
+  Global = DXGGLOBAL::GetGlobal();
+  DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v6, (struct DXGFASTMUTEX *const)(*((_QWORD *)Global + 122) + 88LL), 0);
+  DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v6);
+  *a2 = *(_QWORD *)(a1 + 48);
+  DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v6);
+  return 0LL;
+}

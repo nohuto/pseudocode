@@ -1,0 +1,58 @@
+/*
+ * XREFs of ?EnsureD2DFactory@CD2DFactory@@QEAAJXZ
+ * Callers:
+ *     ?Startup@@YAJXZ
+ * Callees:
+ *     ?MilInstrumentationCheckHR_MaybeFailFast@@YAXKQEBJIJIPEAX@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CD2DFactory::EnsureD2DFactory(CD2DFactory *this)
+{
+  unsigned __int32 v1; // ebx
+  HRESULT Factory; // eax
+  __int64 v3; // rcx
+  signed __int32 v4; // eax
+  CD2DFactory *pFactoryOptions; // [rsp+40h] [rbp+8h] BYREF
+
+  pFactoryOptions = this;
+  v1 = 0;
+  if ( !g_DeviceManager )
+  {
+    LODWORD(pFactoryOptions) = 0;
+    g_DeviceManager = 0LL;
+    Factory = D2D1CreateFactory(
+                D2D1_FACTORY_TYPE_MULTI_THREADED,
+                &GUID_bb12d362_daee_4b9a_aa1d_14ba401cfa1f,
+                (const D2D1_FACTORY_OPTIONS *)&pFactoryOptions,
+                (void **)&g_DeviceManager);
+    v1 = Factory;
+    if ( Factory < 0 )
+    {
+      MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, Factory, 0x23u, 0LL);
+    }
+    else
+    {
+      v3 = qword_18044CF98;
+      qword_18044CF98 = 0LL;
+      if ( v3 )
+      {
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v3 + 16LL))(v3);
+      }
+      v4 = (**(__int64 (__fastcall ***)(__int64, GUID *, __int64 *))g_DeviceManager)(
+             g_DeviceManager,
+             &GUID_6f72c0a2_6db7_46e9_9b62_b58a23f4928b,
+             &qword_18044CF98);
+      v1 = v4;
+      if ( v4 < 0 )
+      {
+        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v4, 0x25u, 0LL);
+      }
+      else
+      {
+        (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)qword_18044CF98 + 48LL))(qword_18044CF98, 0LL);
+      }
+    }
+  }
+  return v1;
+}

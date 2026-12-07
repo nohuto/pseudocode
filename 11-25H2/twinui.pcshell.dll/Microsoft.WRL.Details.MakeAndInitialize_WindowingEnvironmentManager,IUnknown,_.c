@@ -1,0 +1,54 @@
+/*
+ * XREFs of ??$MakeAndInitialize@VWindowingEnvironmentManager@@UIUnknown@@$$V@Details@WRL@Microsoft@@YAJPEAPEAUIUnknown@@@Z
+ * Callers:
+ *     ?CreateInstance@?$SimpleClassFactory@VWindowingEnvironmentManager@@$0A@@WRL@Microsoft@@UEAAJPEAUIUnknown@@AEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     ??$AsIID@V?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@VFtmBase@23@VCImmersiveShellComponentWithGITSite@@UIWindowingEnvironmentManager@@UIWindowingEnvironmentManagerInternal@@@Details@WRL@Microsoft@@@?$RuntimeClassBaseT@$01@Details@WRL@Microsoft@@KAJPEAV?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@VFtmBase@23@VCImmersiveShellComponentWithGITSite@@UIWindowingEnvironmentManager@@UIWindowingEnvironmentManagerInternal@@@123@AEBU_GUID@@PEAPEAX@Z
+ *     ??0WindowingEnvironmentManager@@QEAA@XZ
+ *     ??1?$MakeAllocator@VNotification@DebounceDetection@CBaseTrayFlyoutExperienceManager@@@Details@WRL@Microsoft@@QEAA@XZ
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ?Release@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@VFtmBase@23@VCImmersiveShellComponentWithGITSite@@UIWindowingEnvironmentManager@@UIWindowingEnvironmentManagerInternal@@@Details@WRL@Microsoft@@UEAAKXZ
+ *     ?RuntimeClassInitialize@WindowingEnvironmentManager@@QEAAJXZ
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<WindowingEnvironmentManager,IUnknown,>(void **a1)
+{
+  void *v2; // rax
+  RTL_SRWLOCK *v4; // rbx
+  volatile int *v5; // rdx
+  int v6; // edi
+  void *v7; // [rsp+40h] [rbp+8h] BYREF
+  void *v8; // [rsp+48h] [rbp+10h]
+  void *v9; // [rsp+50h] [rbp+18h]
+
+  *a1 = 0LL;
+  v2 = operator new(208LL, (const struct std::nothrow_t *)&std::nothrow);
+  v7 = v2;
+  v8 = v2;
+  if ( v2 )
+  {
+    v9 = v2;
+    v4 = (RTL_SRWLOCK *)WindowingEnvironmentManager::WindowingEnvironmentManager((WindowingEnvironmentManager *)v2);
+    v6 = WindowingEnvironmentManager::RuntimeClassInitialize(v4);
+    if ( v6 >= 0 )
+    {
+      v6 = Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,CImmersiveShellComponentWithGITSite,IWindowingEnvironmentManager,IWindowingEnvironmentManagerInternal>>(
+             (Microsoft::WRL::FtmBase *)v4,
+             (__int64)&GUID_00000000_0000_0000_c000_000000000046,
+             a1);
+    }
+    if ( v4 )
+    {
+      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Microsoft::WRL::FtmBase,CImmersiveShellComponentWithGITSite,IWindowingEnvironmentManager,IWindowingEnvironmentManagerInternal>::Release(
+        (__int64)v4,
+        v5);
+    }
+    return (unsigned int)v6;
+  }
+  else
+  {
+    Microsoft::WRL::Details::MakeAllocator<CBaseTrayFlyoutExperienceManager::DebounceDetection::Notification>::~MakeAllocator<CBaseTrayFlyoutExperienceManager::DebounceDetection::Notification>(&v7);
+    return 2147942414LL;
+  }
+}

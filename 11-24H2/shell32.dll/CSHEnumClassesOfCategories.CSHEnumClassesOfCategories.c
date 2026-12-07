@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??0CSHEnumClassesOfCategories@@IEAA@XZ
+ * Callers:
+ *     SHEnumClassesOfCategories
+ * Callees:
+ *     <none>
+ */
+
+CSHEnumClassesOfCategories *__fastcall CSHEnumClassesOfCategories::CSHEnumClassesOfCategories(
+        CSHEnumClassesOfCategories *this)
+{
+  *((_QWORD *)this + 1) = 1LL;
+  *(_QWORD *)this = &CSHEnumClassesOfCategories::`vftable';
+  *((_QWORD *)this + 2) = 0LL;
+  *((_QWORD *)this + 3) = 0LL;
+  *((_QWORD *)this + 4) = 0LL;
+  *((_QWORD *)this + 5) = 0LL;
+  return this;
+}

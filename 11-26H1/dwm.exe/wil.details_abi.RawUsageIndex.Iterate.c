@@ -1,0 +1,85 @@
+/*
+ * XREFs of ?Iterate@RawUsageIndex@details_abi@wil@@QEBA_NV?$function@$$A6A_NPEAX_K01I@Z@wistd@@@Z
+ * Callers:
+ *     ?RecordWnfUsageIndex@details_abi@wil@@YAXPEBU__WIL__WNF_STATE_NAME@@_KAEBVRawUsageIndex@12@@Z
+ * Callees:
+ *     ??1?$function@$$A6A_NPEAX_K01I@Z@wistd@@QEAA@XZ
+ *     ?Read@UsageIndexProperty@details_abi@wil@@QEAA_NAEAPEAEPEAE@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+char __fastcall wil::details_abi::RawUsageIndex::Iterate(__int64 a1, __int64 a2)
+{
+  unsigned __int8 *v2; // rax
+  __int64 v5; // r14
+  unsigned int i; // ebx
+  __int64 v7; // rcx
+  __int64 v9; // [rsp+40h] [rbp-29h] BYREF
+  __int64 v10; // [rsp+48h] [rbp-21h] BYREF
+  __int64 v11; // [rsp+50h] [rbp-19h] BYREF
+  __int16 v12; // [rsp+58h] [rbp-11h] BYREF
+  char v13; // [rsp+5Ah] [rbp-Fh]
+  int v14; // [rsp+5Ch] [rbp-Dh]
+  unsigned __int16 v15; // [rsp+60h] [rbp-9h]
+  __int128 v16; // [rsp+68h] [rbp-1h]
+  __int16 v17; // [rsp+78h] [rbp+Fh] BYREF
+  char v18; // [rsp+7Ah] [rbp+11h]
+  unsigned int v19; // [rsp+7Ch] [rbp+13h]
+  unsigned __int16 v20; // [rsp+80h] [rbp+17h]
+  __int128 v21; // [rsp+88h] [rbp+1Fh]
+  int v22; // [rsp+D0h] [rbp+67h] BYREF
+  unsigned __int8 *v23; // [rsp+E0h] [rbp+77h] BYREF
+  __int64 v24; // [rsp+E8h] [rbp+7Fh] BYREF
+
+  v2 = (unsigned __int8 *)(*(_QWORD *)(a1 + 24) + 10LL);
+  v19 = 0;
+  v23 = v2;
+  v17 = *(_WORD *)(a1 + 2);
+  v18 = *(_BYTE *)(a1 + 4);
+  v20 = 0;
+  v12 = *(_WORD *)(a1 + 6);
+  v13 = *(_BYTE *)(a1 + 8);
+  v15 = 0;
+  v21 = 0LL;
+  v14 = 0;
+  v16 = 0LL;
+  while ( wil::details_abi::UsageIndexProperty::Read(
+            (wil::details_abi::UsageIndexProperty *)&v17,
+            &v23,
+            *(unsigned __int8 **)(a1 + 32)) )
+  {
+    v5 = *((_QWORD *)&v21 + 1);
+    for ( i = 0;
+          i < v19
+       && wil::details_abi::UsageIndexProperty::Read(
+            (wil::details_abi::UsageIndexProperty *)&v12,
+            &v23,
+            *(unsigned __int8 **)(a1 + 32));
+          ++i )
+    {
+      v7 = *(_QWORD *)(a2 + 112);
+      v22 = v14;
+      v24 = v15;
+      v9 = *((_QWORD *)&v16 + 1);
+      v10 = v20;
+      v11 = v5;
+      if ( !v7 )
+      {
+        __fastfail(7u);
+      }
+      if ( !(*(unsigned __int8 (__fastcall **)(__int64, __int64 *, __int64 *, __int64 *, __int64 *, int *))(*(_QWORD *)v7 + 32LL))(
+              v7,
+              &v11,
+              &v10,
+              &v9,
+              &v24,
+              &v22) )
+      {
+        wistd::function<bool (void *,unsigned __int64,void *,unsigned __int64,unsigned int)>::~function<bool (void *,unsigned __int64,void *,unsigned __int64,unsigned int)>(a2);
+        return 0;
+      }
+    }
+  }
+  wistd::function<bool (void *,unsigned __int64,void *,unsigned __int64,unsigned int)>::~function<bool (void *,unsigned __int64,void *,unsigned __int64,unsigned int)>(a2);
+  return 1;
+}

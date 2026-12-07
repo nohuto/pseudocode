@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?bAllClosed@PATH_CORE@@QEBA_NXZ
+ * Callers:
+ *     ?bAllClosed@EPATHOBJ@@QEAA_NXZ
+ * Callees:
+ *     <none>
+ */
+
+char __fastcall PATH_CORE::bAllClosed(PATH_CORE *this)
+{
+  __int64 **i; // rdx
+
+  for ( i = (__int64 **)*((_QWORD *)this + 1); i; i = (__int64 **)*i )
+  {
+    if ( ((_DWORD)i[2] & 0xA) == 2 )
+    {
+      return 0;
+    }
+  }
+  return 1;
+}

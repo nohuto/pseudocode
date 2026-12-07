@@ -1,0 +1,71 @@
+/*
+ * XREFs of PciDisablePme
+ * Callers:
+ *     PciDevice_WakeTriggered
+ *     PciDeviceWaitWakeCancel
+ *     PciPowerUpDeviceTimerCallback
+ * Callees:
+ *     ExpressRootPortAckPmeEvent
+ *     PciAdjustPmeEnable
+ *     WPP_RECORDER_SF_Dq
+ */
+
+char __fastcall PciDisablePme(__int64 a1, __int64 a2, __int64 a3)
+{
+  _UNKNOWN **v4; // rax
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  __int64 v7; // rcx
+  int v9; // [rsp+20h] [rbp-28h]
+
+  _InterlockedAnd64((volatile signed __int64 *)(a1 + 1408), 0xFFFFFFFFFFFFDFFFuLL);
+  if ( (*(_DWORD *)(a1 + 1408) & 0x800LL) != 0 )
+  {
+    LOBYTE(v4) = PciAdjustPmeEnable(a1, 0, 0);
+    v5 = *(_QWORD *)(a1 + 144);
+    if ( *(_DWORD *)(v5 + 288) == 3 )
+    {
+      LOBYTE(v4) = (PciSystemWideHackFlags & 0x80u) == 0;
+      if ( (*(_BYTE *)(*(_QWORD *)(v5 + 136) + 72LL) & 4) != 0 || (PciSystemWideHackFlags & 0x80u) != 0 )
+      {
+        v6 = *(_QWORD *)(v5 + 144);
+        if ( v6 )
+        {
+          v7 = *(_QWORD *)(v6 + 992);
+          if ( *(_DWORD *)v7 != 4 )
+          {
+            if ( *(_DWORD *)v7 == 5 )
+            {
+              v7 = *(_QWORD *)(v7 + 1728);
+            }
+            else
+            {
+              if ( *(_DWORD *)v7 != 6 )
+              {
+                return (char)v4;
+              }
+              v7 = *(_QWORD *)(v7 + 1904);
+            }
+          }
+          if ( v7 )
+          {
+            LOBYTE(v4) = ExpressRootPortAckPmeEvent(v7);
+          }
+        }
+      }
+    }
+  }
+  else
+  {
+    v4 = &WPP_RECORDER_INITIALIZED;
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      LOBYTE(v4) = PciSkipWppTracing[0];
+      if ( !PciSkipWppTracing[0] )
+      {
+        LOBYTE(v4) = WPP_RECORDER_SF_Dq(*(PVOID *)(*(_QWORD *)(a1 + 144) + 864LL), 4u, a3, 0x2Du, v9);
+      }
+    }
+  }
+  return (char)v4;
+}

@@ -1,0 +1,45 @@
+/*
+ * XREFs of ?CreateInstance@CExtensionListItem@@SAJPEAUIExtensionRegistration@Foundation@Windows@@PEAUIExtensionStateManager@@AEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     ?_Initialize@CExtensionList@@AEAAJPEBG0@Z
+ * Callees:
+ *     ??$Make@VCExtensionListItem@@$$V@Details@WRL@Microsoft@@YA?AV?$ComPtr@VCExtensionListItem@@@12@XZ
+ *     ?_Initialize@CExtensionListItem@@AEAAJPEAUIExtensionRegistration@Foundation@Windows@@PEAUIExtensionStateManager@@@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CExtensionListItem::CreateInstance(
+        struct Windows::Foundation::IExtensionRegistration *a1,
+        struct IExtensionStateManager *a2,
+        struct _GUID *a3,
+        void **a4)
+{
+  CExtensionListItem *v7; // rbx
+  int v8; // edi
+  CExtensionListItem *v10; // [rsp+40h] [rbp+18h] BYREF
+
+  v10 = (CExtensionListItem *)a3;
+  *a4 = 0LL;
+  Microsoft::WRL::Details::Make<CExtensionListItem,>(&v10);
+  v7 = v10;
+  if ( v10 )
+  {
+    v8 = CExtensionListItem::_Initialize(v10, a1, a2);
+    if ( v8 >= 0 )
+    {
+      v8 = (**(__int64 (__fastcall ***)(CExtensionListItem *, GUID *, void **))v7)(
+             v7,
+             &GUID_51c82e0a_1438_4979_8d15_cc7ce56e52e4,
+             a4);
+    }
+  }
+  else
+  {
+    v8 = -2147024882;
+  }
+  if ( v7 )
+  {
+    (*(void (__fastcall **)(CExtensionListItem *))(*(_QWORD *)v7 + 16LL))(v7);
+  }
+  return (unsigned int)v8;
+}

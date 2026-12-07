@@ -1,0 +1,100 @@
+/*
+ * XREFs of ?TestTokenPrivilege@@YAHPEAXK@Z
+ * Callers:
+ *     ?TestPrivilege@CUser@@QEAAHKH@Z
+ * Callees:
+ *     ?WLAlloc@@YAPEAX_K@Z
+ *     UHHeapFree
+ *     WPP_SF_
+ *     WPP_SF_d
+ */
+
+__int64 __fastcall TestTokenPrivilege(HANDLE a1)
+{
+  unsigned int v1; // ebx
+  int v2; // edi
+  NTSTATUS v3; // eax
+  unsigned int *v4; // rsi
+  NTSTATUS v6; // r14d
+  unsigned int i; // ecx
+  HANDLE TokenHandle; // [rsp+60h] [rbp+30h] BYREF
+  ULONG TokenInformationLength; // [rsp+68h] [rbp+38h] BYREF
+  unsigned int *v10; // [rsp+70h] [rbp+40h] BYREF
+
+  TokenHandle = a1;
+  v1 = 0;
+  TokenInformationLength = 0;
+  v2 = 0;
+  if ( !a1 )
+  {
+    if ( NtOpenProcessToken((HANDLE)0xFFFFFFFFFFFFFFFFLL, 8u, &TokenHandle) < 0 )
+    {
+      if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
+        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
+        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      {
+        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x35u, (__int64)&WPP_932ba2c18fdb30d97cb25d59969001c0_Traceguids);
+      }
+      return 0LL;
+    }
+    a1 = TokenHandle;
+    v2 = 1;
+  }
+  v3 = NtQueryInformationToken(a1, TokenPrivileges, 0LL, 0, &TokenInformationLength);
+  if ( v3 != STATUS_BUFFER_TOO_SMALL )
+  {
+    if ( v3 < 0
+      && WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
+      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
+      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    {
+      WPP_SF_d(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x36u,
+        (__int64)&WPP_932ba2c18fdb30d97cb25d59969001c0_Traceguids,
+        v3);
+    }
+LABEL_19:
+    if ( v2 )
+    {
+      NtClose(TokenHandle);
+    }
+    return 0LL;
+  }
+  v10 = (unsigned int *)WLAlloc(TokenInformationLength);
+  v4 = v10;
+  if ( !v10 )
+  {
+    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
+      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
+      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    {
+      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x37u, (__int64)&WPP_932ba2c18fdb30d97cb25d59969001c0_Traceguids);
+    }
+    goto LABEL_19;
+  }
+  v6 = NtQueryInformationToken(TokenHandle, TokenPrivileges, v10, TokenInformationLength, &TokenInformationLength);
+  if ( v2 )
+  {
+    NtClose(TokenHandle);
+  }
+  if ( v6 >= 0 )
+  {
+    for ( i = 0; i < *v4; ++i )
+    {
+      if ( *(_QWORD *)&v4[3 * i + 1] == 19LL )
+      {
+        v1 = 1;
+        break;
+      }
+    }
+  }
+  else if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
+         && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
+         && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+  {
+    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x38u, (__int64)&WPP_932ba2c18fdb30d97cb25d59969001c0_Traceguids);
+  }
+  UHHeapFree((void **)&v10);
+  return v1;
+}

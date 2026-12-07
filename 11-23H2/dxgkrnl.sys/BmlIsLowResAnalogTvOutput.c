@@ -1,0 +1,16 @@
+/*
+ * XREFs of BmlIsLowResAnalogTvOutput
+ * Callers:
+ *     BmlFillPreferredMonitorMode
+ *     BmlGetMonitorModePreference
+ * Callees:
+ *     <none>
+ */
+
+bool __fastcall BmlIsLowResAnalogTvOutput(__int64 a1)
+{
+  int v1; // eax
+
+  v1 = *(_DWORD *)(a1 + 80);
+  return v1 == -1 || v1 == 1 || v1 == 2 || v1 == 3 || v1 == 14;
+}

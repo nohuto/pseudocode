@@ -1,0 +1,54 @@
+/*
+ * XREFs of ??$call@P6A?AUPackageManager@Deployment@Management@Windows@winrt@@AEBUIActivationFactory@Foundation@45@@Z@?$factory_cache_entry@UPackageManager@Deployment@Management@Windows@winrt@@UIActivationFactory@Foundation@45@@impl@winrt@@QEAA?A_P$$QEAP6A?AUPackageManager@Deployment@Management@Windows@2@AEBUIActivationFactory@Foundation@62@@Z@Z
+ * Callers:
+ *     ??0PackageManager@Deployment@Management@Windows@winrt@@QEAA@XZ
+ * Callees:
+ *     ??$get_activation_factory@UIActivationFactory@Foundation@Windows@winrt@@@winrt@@YA?AUIActivationFactory@Foundation@Windows@0@AEBUhstring@param@0@@Z
+ *     ??0hstring@param@winrt@@QEAA@AEBV?$basic_string_view@GU?$char_traits@G@std@@@std@@@Z
+ *     ??1?$com_ptr@UIWeakReferenceSource@impl@winrt@@@winrt@@QEAA@XZ
+ *     ?unconditional_release_ref@?$com_ptr@UIGlobalInterfaceTable@impl@winrt@@@winrt@@AEAAXXZ
+ *     _guard_xfg_dispatch_icall_nop
+ *     WINRT_IMPL_InterlockedPushEntrySList
+ */
+
+__int64 __fastcall winrt::impl::factory_cache_entry<winrt::Windows::Management::Deployment::PackageManager,winrt::Windows::Foundation::IActivationFactory>::call<winrt::Windows::Management::Deployment::PackageManager (*)(winrt::Windows::Foundation::IActivationFactory const &)>(
+        void (__fastcall ***a1)(_QWORD, __int64 *, __int64 *),
+        __int64 a2,
+        void (__fastcall **a3)(__int64, __int64 *))
+{
+  __int64 v6[2]; // [rsp+28h] [rbp-48h] BYREF
+  _QWORD v7[2]; // [rsp+38h] [rbp-38h] BYREF
+  __int64 v8[5]; // [rsp+48h] [rbp-28h] BYREF
+  void (__fastcall ***v9)(_QWORD, __int64 *, __int64 *); // [rsp+80h] [rbp+10h] BYREF
+  __int64 v10; // [rsp+98h] [rbp+28h] BYREF
+
+  v9 = a1;
+  v7[0] = L"Windows.Management.Deployment.PackageManager";
+  v7[1] = 44LL;
+  winrt::param::hstring::hstring((winrt::param::hstring *)v8, (__int64)v7);
+  winrt::get_activation_factory<winrt::Windows::Foundation::IActivationFactory>(&v9, v8);
+  if ( v9 && (v10 = 0LL, (**v9)(v9, &winrt::impl::guid_v<winrt::impl::IAgileObject>, &v10), (v6[0] = v10) != 0) )
+  {
+    winrt::com_ptr<winrt::impl::IGlobalInterfaceTable>::unconditional_release_ref(v6);
+    v6[1] = (__int64)&qword_180382BB8;
+    _InterlockedIncrement64(&qword_180382BB8);
+    if ( !_InterlockedCompareExchange64(
+            &winrt::impl::factory_cache_entry_v<winrt::Windows::Management::Deployment::PackageManager,winrt::Windows::Foundation::IActivationFactory>,
+            (signed __int64)v9,
+            0LL) )
+    {
+      v9 = 0LL;
+      WINRT_IMPL_InterlockedPushEntrySList(&`winrt::impl::get_factory_cache'::`2'::cache, &stru_180382BC0);
+    }
+    (*a3)(
+      a2,
+      &winrt::impl::factory_cache_entry_v<winrt::Windows::Management::Deployment::PackageManager,winrt::Windows::Foundation::IActivationFactory>);
+    _InterlockedDecrement64(&qword_180382BB8);
+  }
+  else
+  {
+    (*a3)(a2, (__int64 *)&v9);
+  }
+  winrt::com_ptr<winrt::impl::IWeakReferenceSource>::~com_ptr<winrt::impl::IWeakReferenceSource>((__int64 *)&v9);
+  return a2;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of DpiOpenPnpRegistryKey
+ * Callers:
+ *     VidSchiReadNodeConfiguration
+ * Callees:
+ *     _guard_dispatch_icall_nop
+ */
+
+__int64 __fastcall DpiOpenPnpRegistryKey(__int64 a1)
+{
+  return ((__int64 (__fastcall *)(__int64, __int64, __int64))DxgCoreInterface[1])(a1, 2LL, 131097LL);
+}

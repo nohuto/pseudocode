@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?message@_Future_error_category2@std@@UEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@H@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA@QEBD@Z
+ *     ?_Future_error_map@std@@YAPEBDH@Z
+ */
+
+_QWORD *__fastcall std::_Future_error_category2::message(__int64 a1, _QWORD *a2, int a3)
+{
+  char *v4; // rax
+  unsigned int v5; // r8d
+
+  v4 = (char *)std::_Future_error_map(a3);
+  if ( !v4 )
+  {
+    v4 = (char *)std::_Syserror_map(v5);
+  }
+  std::string::string(a2, v4);
+  return a2;
+}

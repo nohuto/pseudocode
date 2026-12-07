@@ -1,0 +1,91 @@
+/*
+ * XREFs of ?ShowIndividualConflictsDialog@@YA?AW4INDIVIDUAL_CONFLICT_DIALOG_RESULT@@PEAUHWND__@@W4OPERATION_TYPE@@PEAUIShellItem@@2PEAUIConflictInterrupt@@PEAVCollectedConflictTelemetry@@PEAPEAUOPERATION_INTERRUPT_RESPONSE_AGGREGATED@@@Z
+ * Callers:
+ *     ?LaunchConflictDialog@ConflictItemTile@@QEAAJXZ
+ * Callees:
+ *     ??1?$CComPtr@UIUICommandWithBackgroundColor@@@ATL@@QEAA@XZ
+ *     ?ConflictDialogData_CreateInstanceOnNewSTAThread@@YAJPEAPEAUIConflictDialogDataResponse@@@Z
+ *     ?ShowDialog@IndividualConflictsDialogHWNDElement@@SA?AW4INDIVIDUAL_CONFLICT_DIALOG_RESULT@@PEAUHWND__@@W4OPERATION_TYPE@@PEAUIShellItem@@2PEAUIConflictDialogData@@PEAUIConflictInterruptFilter@@PEAVCollectedConflictTelemetry@@@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ *     WPP_SF_
+ *     WPP_SF_d
+ */
+
+// Hidden C++ exception states: #wind=3
+__int64 __fastcall ShowIndividualConflictsDialog(
+        HWND a1,
+        int a2,
+        struct IUnknown *a3,
+        struct IUnknown *a4,
+        __int64 (__fastcall ***a5)(_QWORD, GUID *, __int64 *),
+        const DLGTEMPLATE *a6,
+        _QWORD *a7)
+{
+  unsigned int v10; // edi
+  int v11; // ebx
+  unsigned int v12; // esi
+  __int64 v13; // rax
+  int v14; // eax
+  struct IConflictDialogDataResponse *v17; // [rsp+50h] [rbp-28h] BYREF
+  struct IUnknown *v18; // [rsp+58h] [rbp-20h] BYREF
+  __int64 v19; // [rsp+60h] [rbp-18h] BYREF
+
+  v10 = 0;
+  *a7 = 0LL;
+  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+  {
+    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x3Du, (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids);
+  }
+  v19 = 0LL;
+  v11 = (**a5)(a5, &GUID_cd904a72_e610_47b1_af43_2e47adb17c70, &v19);
+  if ( v11 < 0 )
+  {
+    goto LABEL_16;
+  }
+  v17 = 0LL;
+  v11 = ConflictDialogData_CreateInstanceOnNewSTAThread(&v17);
+  if ( v11 >= 0 )
+  {
+    v11 = (*(__int64 (__fastcall **)(struct IConflictDialogDataResponse *, __int64 (__fastcall ***)(_QWORD, GUID *, __int64 *)))(*(_QWORD *)v17 + 24LL))(
+            v17,
+            a5);
+    if ( v11 >= 0 )
+    {
+      v18 = 0LL;
+      v11 = (**(__int64 (__fastcall ***)(struct IConflictDialogDataResponse *, GUID *, struct IUnknown **))v17)(
+              v17,
+              &GUID_106fe53d_7a09_42d0_862a_cc5b126e979a,
+              &v18);
+      if ( v11 >= 0 )
+      {
+        v12 = IndividualConflictsDialogHWNDElement::ShowDialog(a1, a2, a3, a4, v18, v19, a6);
+        v13 = *(_QWORD *)v17;
+        v14 = v12 == 2
+            ? (*(__int64 (__fastcall **)(struct IConflictDialogDataResponse *, _QWORD *))(v13 + 32))(v17, a7)
+            : (*(__int64 (**)(void))(v13 + 40))();
+        v11 = v14;
+        if ( v14 >= 0 )
+        {
+          v10 = v12;
+        }
+      }
+      ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>((__int64 *)&v18);
+    }
+  }
+  ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>((__int64 *)&v17);
+  if ( v11 < 0 )
+  {
+LABEL_16:
+    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+    {
+      WPP_SF_d(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x3Eu,
+        (__int64)&WPP_5fa357bef7d437c2fe4f356caa423400_Traceguids,
+        v11);
+    }
+  }
+  ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>(&v19);
+  return v10;
+}

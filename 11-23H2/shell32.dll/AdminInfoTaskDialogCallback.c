@@ -1,0 +1,16 @@
+/*
+ * XREFs of AdminInfoTaskDialogCallback
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ShellExecuteW
+ */
+
+__int64 __fastcall AdminInfoTaskDialogCallback(__int64 a1, int a2, __int64 a3, __int64 a4, LPCWSTR lpFile)
+{
+  if ( a2 == 3 )
+  {
+    ShellExecuteW(0LL, L"open", lpFile, 0LL, 0LL, 1);
+  }
+  return 0LL;
+}

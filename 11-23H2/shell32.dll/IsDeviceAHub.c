@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?IsDeviceAHub@@YAKPEAXPEAU_DO_DEVINFO_DATA@@PEAE@Z
+ * Callers:
+ *     GetUSBDiskSpeedInformation
+ * Callees:
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall IsDeviceAHub(__int64 a1, struct _DO_DEVINFO_DATA *a2, unsigned __int8 *a3)
+{
+  unsigned int v4; // ebx
+  unsigned __int8 v5; // al
+  int v7[8]; // [rsp+30h] [rbp-38h] BYREF
+
+  v7[0] = 32;
+  v4 = 0;
+  if ( (unsigned int)DevObjEnumDeviceInterfaces(a1, (__int64)a2, (__int64)&GUID_DEVINTERFACE_USB_HUB, 0LL, (__int64)v7) )
+  {
+    v5 = 1;
+    goto LABEL_6;
+  }
+  if ( GetLastError() == 259 )
+  {
+    v5 = 0;
+LABEL_6:
+    *a3 = v5;
+    return v4;
+  }
+  return GetLastError();
+}

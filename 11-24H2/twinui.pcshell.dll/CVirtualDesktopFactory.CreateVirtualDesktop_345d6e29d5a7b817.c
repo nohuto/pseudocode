@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?CreateVirtualDesktop@CVirtualDesktopFactory@@UEAAJAEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?CVirtualDesktop_CreateInstance@@YAJPEAUIVirtualDesktopVisibilityPolicy@@PEAUIVirtualDesktopLock@@AEBU_GUID@@PEAPEAX@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+__int64 __fastcall CVirtualDesktopFactory::CreateVirtualDesktop(
+        struct IVirtualDesktopVisibilityPolicy **this,
+        struct _GUID *a2,
+        void **a3)
+{
+  int Instance; // eax
+  unsigned int v4; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  Instance = CVirtualDesktop_CreateInstance(this[2], this[3], a2, a3);
+  v4 = Instance;
+  if ( Instance < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      27LL,
+      (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\virtualdesktopfactory.cpp",
+      (const char *)(unsigned int)Instance);
+  }
+  return v4;
+}

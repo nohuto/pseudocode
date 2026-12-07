@@ -1,0 +1,155 @@
+/*
+ * XREFs of ?BTreeSplitChild@?$B_TREE@KU_ST_HASH_ENTRY@?$ST_STORE@USM_TRAITS@@@@$0BAAA@UNP_CONTEXT@@UST_HASH_ENTRY_COMPARATOR@2@@@SAPEAUNODE@?$B_TREE_HEADER@KU_ST_HASH_ENTRY@?$ST_STORE@USM_TRAITS@@@@@@PEAU1@PEAUSEARCH_RESULT@1@@Z
+ * Callers:
+ *     ?BTreeInsertEx@?$B_TREE@KU_ST_REGION_ENTRY@?$ST_STORE@USM_TRAITS@@@@$0BAAA@UNP_CONTEXT@@UST_REGION_ENTRY_COMPARATOR@2@@@SAJPEAU1@PEAUSEARCH_RESULT@1@PEAK@Z
+ * Callees:
+ *     ?BTreeDeleteNode@?$B_TREE@T_SM_PAGE_KEY@@U_ST_PAGE_ENTRY@?$ST_STORE@USM_TRAITS@@@@$0BAAA@UNP_CONTEXT@@U?$B_TREE_KEY_COMPARATOR@T_SM_PAGE_KEY@@@@@@SAXPEAU1@PEAUNODE@?$B_TREE_HEADER@T_SM_PAGE_KEY@@U_ST_PAGE_ENTRY@?$ST_STORE@USM_TRAITS@@@@@@@Z
+ *     ?BTreeInsertEx@?$B_TREE@KU_ST_REGION_ENTRY@?$ST_STORE@USM_TRAITS@@@@$0BAAA@UNP_CONTEXT@@UST_REGION_ENTRY_COMPARATOR@2@@@SAJPEAU1@PEAUSEARCH_RESULT@1@PEAK@Z
+ *     ?BTreeNewNode@?$B_TREE@T_SM_PAGE_KEY@@U_ST_PAGE_ENTRY@?$ST_STORE@USM_TRAITS@@@@$0BAAA@UNP_CONTEXT@@U?$B_TREE_KEY_COMPARATOR@T_SM_PAGE_KEY@@@@@@SAPEAUNODE@?$B_TREE_HEADER@T_SM_PAGE_KEY@@U_ST_PAGE_ENTRY@?$ST_STORE@USM_TRAITS@@@@@@PEAU1@KK@Z
+ *     ?NpGetResidentLeaf@NP_CONTEXT@@SAPEAUB_TREE_NODE_HDR@@PEAUNP_CTX@1@PEAT_NP_LEAF_PTR@@@Z
+ *     memmove
+ */
+
+__int64 __fastcall B_TREE<unsigned long,ST_STORE<SM_TRAITS>::_ST_HASH_ENTRY,4096,NP_CONTEXT,ST_STORE<SM_TRAITS>::ST_HASH_ENTRY_COMPARATOR>::BTreeSplitChild(
+        char **a1,
+        __int64 a2)
+{
+  __int64 v3; // rdi
+  char **v5; // r15
+  char *v6; // rbx
+  char *v7; // rax
+  __int64 v8; // r14
+  __int64 v9; // rbp
+  int *v10; // r9
+  int v11; // eax
+  char *v12; // r15
+  unsigned int v13; // edx
+  unsigned __int64 v14; // r15
+  char *v15; // rax
+  struct NP_CONTEXT::NP_CTX *v16; // rcx
+  char *v17; // r15
+  union _NP_LEAF_PTR *v18; // rdx
+  int v19; // r8d
+  char *v20; // rcx
+  int v21; // ecx
+  int v22; // eax
+  struct NP_CONTEXT::NP_CTX *v23; // rcx
+  union _NP_LEAF_PTR *v24; // rdx
+  __int128 v26; // [rsp+20h] [rbp-48h] BYREF
+  __int16 v27; // [rsp+78h] [rbp+10h]
+  char **Src; // [rsp+80h] [rbp+18h]
+
+  v3 = 0LL;
+  v5 = (char **)(*(_QWORD *)a2 + 16LL * (unsigned int)(*(_DWORD *)(a2 + 24) - 1));
+  Src = v5;
+  v6 = *v5;
+  v7 = B_TREE<_SM_PAGE_KEY,ST_STORE<SM_TRAITS>::_ST_PAGE_ENTRY,4096,NP_CONTEXT,B_TREE_KEY_COMPARATOR<_SM_PAGE_KEY>>::BTreeNewNode(
+         (__int64)a1,
+         (unsigned __int8)(*v5)[3],
+         (*v5)[2]);
+  v8 = (__int64)v7;
+  if ( !v7 )
+  {
+    return v3;
+  }
+  DWORD1(v26) = 0;
+  *((_QWORD *)&v26 + 1) = v7;
+  v9 = (*(_DWORD *)v6 >> 1) & 0x7FFF;
+  if ( v6[3] )
+  {
+    v10 = (int *)&v6[4 * v9 + 16];
+    if ( (*(_DWORD *)v6 & 1) != 0 && v10 + 1 < (int *)v5[1] )
+    {
+      ++v10;
+      LODWORD(v9) = v9 + 1;
+    }
+    v11 = *v10;
+    v12 = 0LL;
+  }
+  else
+  {
+    v10 = 0LL;
+    v12 = &v6[16 * v9 + 16];
+    v11 = *(_DWORD *)v12;
+  }
+  LODWORD(v26) = v11;
+  v13 = (unsigned __int16)*(_DWORD *)v6 - (_DWORD)v9;
+  v27 = *(_DWORD *)v6 - v9;
+  if ( v6[3] )
+  {
+    if ( **(_DWORD **)((unsigned __int64)(a1 + 2) & -(__int64)(a1 != 0LL)) == -1 )
+    {
+      *(_QWORD *)(v8 + 8) = *((_QWORD *)v6 + 1);
+    }
+    memmove((void *)(v8 + 16), v10, 4LL * v13);
+  }
+  else
+  {
+    v27 = v13 - 1;
+    memmove((void *)(v8 + 16), v12 + 16, 16LL * (v13 - 1));
+    *(_QWORD *)(v8 + 8) = *((_QWORD *)v12 + 1);
+  }
+  v14 = (unsigned __int64)(a1 + 2);
+  *(_WORD *)v8 = v27;
+  if ( *a1 == v6 )
+  {
+    v15 = B_TREE<_SM_PAGE_KEY,ST_STORE<SM_TRAITS>::_ST_PAGE_ENTRY,4096,NP_CONTEXT,B_TREE_KEY_COMPARATOR<_SM_PAGE_KEY>>::BTreeNewNode(
+            (__int64)a1,
+            0LL,
+            v6[2] + 1);
+    v17 = v15;
+    if ( v15 )
+    {
+      v18 = (union _NP_LEAF_PTR *)(v15 + 8);
+      v19 = 1;
+      *((_QWORD *)v15 + 1) = v6;
+      *((_OWORD *)v15 + 1) = v26;
+      *(_WORD *)v15 = 1;
+      *a1 = v15;
+      if ( v6[3] && **(_DWORD **)((unsigned __int64)(a1 + 2) & -(__int64)(a1 != 0LL)) != -1 )
+      {
+        *(_DWORD *)v18 |= 1u;
+        NP_CONTEXT::NpGetResidentLeaf(v16, v18);
+      }
+      memmove(Src + 2, Src, 16LL * (unsigned int)(*(_DWORD *)(a2 + 28) - v19));
+      v20 = v17 + 16;
+      *Src = v17;
+      v14 = (unsigned __int64)(a1 + 2);
+      Src[1] = v20;
+      v21 = ++*(_DWORD *)(a2 + 24);
+      goto LABEL_20;
+    }
+LABEL_27:
+    B_TREE<_SM_PAGE_KEY,ST_STORE<SM_TRAITS>::_ST_PAGE_ENTRY,4096,NP_CONTEXT,B_TREE_KEY_COMPARATOR<_SM_PAGE_KEY>>::BTreeDeleteNode(
+      (__int64)a1,
+      v8);
+    return v3;
+  }
+  --*(_DWORD *)(a2 + 24);
+  v22 = B_TREE<unsigned long,ST_STORE<SM_TRAITS>::_ST_REGION_ENTRY,4096,NP_CONTEXT,ST_STORE<SM_TRAITS>::ST_REGION_ENTRY_COMPARATOR>::BTreeInsertEx(
+          a1,
+          a2,
+          &v26);
+  v21 = ++*(_DWORD *)(a2 + 24);
+  if ( v22 < 0 )
+  {
+    goto LABEL_27;
+  }
+LABEL_20:
+  if ( v6[3] )
+  {
+    v23 = (struct NP_CONTEXT::NP_CTX *)(2LL * (unsigned int)(v21 - 2));
+    v24 = (union _NP_LEAF_PTR *)(*(_QWORD *)(*(_QWORD *)a2 + 8LL * (_QWORD)v23 + 8) + 8LL);
+    if ( **(_DWORD **)(v14 & -(__int64)(a1 != 0LL)) != -1 )
+    {
+      *(_DWORD *)v24 |= 1u;
+      NP_CONTEXT::NpGetResidentLeaf(v23, v24);
+    }
+  }
+  *(_WORD *)v6 = v9;
+  if ( v6[3] && **(_DWORD **)(v14 & -(__int64)(a1 != 0LL)) == -1 )
+  {
+    *((_QWORD *)v6 + 1) = v8;
+  }
+  return v8;
+}

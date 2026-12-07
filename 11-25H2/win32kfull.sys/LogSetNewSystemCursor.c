@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?LogSetNewSystemCursor@@YAXIPEAU_UNICODE_STRING@@W4InputTracing_SetSystemCursorReason@@@Z
+ * Callers:
+ *     ?zzzInternalSetSystemCursor@@YAXPEAUtagCURSOR@@IPEAU_UNICODE_STRING@@W4InputTracing_SetSystemCursorReason@@@Z
+ * Callees:
+ *     ?SetSystemCursor@Cursor@InputTraceLogging@@SAXPEAUtagCURSOR@@KPEAU_UNICODE_STRING@@W4InputTracing_SetSystemCursorReason@@PEAGI@Z
+ *     __security_check_cookie
+ *     memset_0
+ */
+
+char __fastcall LogSetNewSystemCursor(unsigned int a1, __int64 a2, int a3)
+{
+  __int64 v4; // rbx
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  __int64 UserSessionState; // rax
+  unsigned int v10; // [rsp+28h] [rbp-240h]
+  unsigned __int16 v11[264]; // [rsp+30h] [rbp-238h] BYREF
+
+  v4 = a1;
+  memset_0(v11, 0, 0x208uLL);
+  UserSessionState = W32GetUserSessionState(v7, v6);
+  return InputTraceLogging::Cursor::SetSystemCursor(
+           *(_QWORD *)(UserSessionState + 552 * v4 + 23064),
+           v4,
+           a2,
+           a3,
+           v11,
+           v10);
+}

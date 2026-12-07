@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?CloseHandle@details@wil@@YAXPEAX@Z
+ * Callers:
+ *     ??1?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@_E$1?CloseHandle@details@wil@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@QEAA@XZ
+ *     ?Acquire@?$ProcessLocalStorageData@UProcessLocalData@details_abi@wil@@@details_abi@wil@@SAJPEBDPEAPEAV123@@Z
+ *     ?Acquire@?$ProcessLocalStorageData@VFeatureStateData@details_abi@wil@@@details_abi@wil@@SAJPEBDPEAPEAV123@@Z
+ *     ?ConsolidateNewMenuExtensions@@YAJXZ
+ *     ?Initialize@BannerDataModel@Banners@FileExplorer@Windows@Microsoft@@AEAAJXZ
+ *     ?Initialize@StateRepoNewMenuCache@@AEAAJPEA_N@Z
+ *     ?reset@?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@_E$1?CloseHandle@details@wil@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@QEAAXPEAX@Z
+ *     ?TryGetValueInternal@SemaphoreValue@details_abi@wil@@CAJPEBG_NPEA_KPEA_N@Z
+ * Callees:
+ *     ?_FailFast_GetLastError@in1diag3@details@wil@@YAXPEAXIPEBD@Z
+ */
+
+void __fastcall wil::details::CloseHandle(wil::details *this, void *a2)
+{
+  __int64 v2; // r8
+  const char *v3; // r9
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  if ( !CloseHandle(this) )
+  {
+    wil::details::in1diag3::_FailFast_GetLastError(retaddr, (void *)0x9E2, v2, v3);
+  }
+}

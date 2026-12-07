@@ -1,0 +1,136 @@
+/*
+ * XREFs of LdrpMapResourceFile
+ * Callers:
+ *     LdrLoadAlternateResourceModuleEx
+ * Callees:
+ *     MmMapViewInSessionSpace
+ *     MmUnmapViewInSystemSpace
+ *     ObfDereferenceObjectWithTag
+ *     ObReferenceObjectByHandle
+ *     RtlImageNtHeaderEx
+ *     ZwClose
+ *     ZwCreateFile
+ *     ZwCreateSection
+ */
+
+__int64 __fastcall LdrpMapResourceFile(__int64 a1, UNICODE_STRING *a2, HANDLE *a3, _QWORD *a4, ULONG_PTR *a5)
+{
+  PVOID v8; // rdi
+  NTSTATUS v9; // ebx
+  int v10; // esi
+  ULONG v11; // esi
+  PIMAGE_NT_HEADERS v12; // rsi
+  NTSTATUS v13; // eax
+  ULONG_PTR *v14; // rcx
+  PIMAGE_NT_HEADERS OutHeaders; // [rsp+60h] [rbp-41h] BYREF
+  LARGE_INTEGER MaximumSize; // [rsp+68h] [rbp-39h] BYREF
+  HANDLE SectionHandle; // [rsp+70h] [rbp-31h] BYREF
+  PVOID MappedBase; // [rsp+78h] [rbp-29h] BYREF
+  ULONG_PTR ViewSize; // [rsp+80h] [rbp-21h] BYREF
+  OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+88h] [rbp-19h] BYREF
+  struct _IO_STATUS_BLOCK IoStatusBlock; // [rsp+B8h] [rbp+17h] BYREF
+  HANDLE FileHandle; // [rsp+100h] [rbp+5Fh] BYREF
+
+  FileHandle = 0LL;
+  SectionHandle = 0LL;
+  MappedBase = 0LL;
+  MaximumSize.QuadPart = 0LL;
+  ViewSize = 0LL;
+  v8 = 0LL;
+  memset(&ObjectAttributes, 0, 44);
+  IoStatusBlock = 0LL;
+  if ( a1 && a2 && a4 )
+  {
+    OutHeaders = 0LL;
+    RtlImageNtHeaderEx(1u, (PVOID)(a1 & 0xFFFFFFFFFFFFFFFCuLL), 0LL, &OutHeaders);
+    if ( OutHeaders )
+    {
+      v10 = OutHeaders->OptionalHeader.MajorSubsystemVersion < 6u ? 6 : 0;
+      ObjectAttributes.Length = 48;
+      v11 = v10 + 2;
+      ObjectAttributes.RootDirectory = 0LL;
+      ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE;
+      ObjectAttributes.ObjectName = a2;
+      *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+      v9 = ZwCreateFile(
+             &FileHandle,
+             GENERIC_READ,
+             &ObjectAttributes,
+             &IoStatusBlock,
+             0LL,
+             0,
+             FILE_SHARE_READ|FILE_SHARE_DELETE,
+             FILE_OPEN,
+             0,
+             0LL,
+             0);
+      if ( v9 >= 0 )
+      {
+        *(_QWORD *)&ObjectAttributes.Length = 48LL;
+        *(_QWORD *)&ObjectAttributes.Attributes = 576LL;
+        ObjectAttributes.RootDirectory = 0LL;
+        ObjectAttributes.ObjectName = 0LL;
+        *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+        MaximumSize.QuadPart = 0LL;
+        v9 = ZwCreateSection(&SectionHandle, 0xF0005u, &ObjectAttributes, &MaximumSize, v11, 0x8000000u, FileHandle);
+        if ( v9 >= 0 )
+        {
+          OutHeaders = 0LL;
+          v9 = ObReferenceObjectByHandle(SectionHandle, 0, 0LL, 0, (PVOID *)&OutHeaders, 0LL);
+          v12 = OutHeaders;
+          ZwClose(SectionHandle);
+          if ( v9 >= 0 )
+          {
+            v13 = MmMapViewInSessionSpace(v12, &MappedBase, &ViewSize);
+            v8 = MappedBase;
+            v9 = v13;
+            if ( v13 >= 0 )
+            {
+              OutHeaders = 0LL;
+              RtlImageNtHeaderEx(1u, MappedBase, 0LL, &OutHeaders);
+              if ( !OutHeaders )
+              {
+                v9 = STATUS_INVALID_IMAGE_FORMAT;
+              }
+            }
+          }
+          if ( v12 )
+          {
+            ObfDereferenceObjectWithTag(v12, 'tlfD');
+          }
+          if ( v9 < 0 )
+          {
+            if ( v8 )
+            {
+              MmUnmapViewInSystemSpace(v8);
+            }
+          }
+          else
+          {
+            v14 = a5;
+            *a4 = v8;
+            if ( v14 )
+            {
+              *v14 = ViewSize;
+            }
+            if ( a3 )
+            {
+              *a3 = FileHandle;
+              return (unsigned int)v9;
+            }
+          }
+        }
+      }
+    }
+    else
+    {
+      v9 = STATUS_INVALID_IMAGE_FORMAT;
+    }
+    if ( FileHandle )
+    {
+      ZwClose(FileHandle);
+    }
+    return (unsigned int)v9;
+  }
+  return 3221225485LL;
+}

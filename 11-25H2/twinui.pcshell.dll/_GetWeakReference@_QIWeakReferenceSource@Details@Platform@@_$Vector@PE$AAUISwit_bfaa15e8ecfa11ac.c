@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?GetWeakReference@?QIWeakReferenceSource@Details@Platform@@?$Vector@PE$AAUISwitchItemContextMenuMetadata@Switcher@Experiences@ComposableShell@WindowsInternal@@U?$equal_to@PE$AAUISwitchItemContextMenuMetadata@Switcher@Experiences@ComposableShell@WindowsInternal@@@std@@$00@Collections@3@UE$AAAPE$AAUIWeakReference@23@XZ
+ * Callers:
+ *     ?__abi_Platform_Details_IWeakReferenceSource____abi_GetWeakReference@?QIWeakReferenceSource@Details@Platform@@?$Vector@PE$AAUISwitchItemContextMenuMetadata@Switcher@Experiences@ComposableShell@WindowsInternal@@U?$equal_to@PE$AAUISwitchItemContextMenuMetadata@Switcher@Experiences@ComposableShell@WindowsInternal@@@std@@$00@Collections@3@UE$AAAJPEAPE$AAUIWeakReference@23@@Z
+ *     ?GetWeakReference@?QIWeakReferenceSource@Details@Platform@@?$Vector@PE$AAUISwitchItemContextMenuMetadata@Switcher@Experiences@ComposableShell@WindowsInternal@@U?$equal_to@PE$AAUISwitchItemContextMenuMetadata@Switcher@Experiences@ComposableShell@WindowsInternal@@@std@@$00@Collections@3@WEA@E$AAAPE$AAUIWeakReference@23@XZ
+ * Callees:
+ *     ?__abi_winrt_ptr_ctor@@YAPEAXQE$ADVObject@Platform@@@Z
+ *     ?__abi_winrt_ptr_dtor@@YAXQE$ADVObject@Platform@@@Z
+ */
+
+__int64 __fastcall _GetWeakReference__QIWeakReferenceSource_Details_Platform____Vector_PE_AAUISwitchItemContextMenuMetadata_Switcher_Experiences_ComposableShell_WindowsInternal__U__equal_to_PE_AAUISwitchItemContextMenuMetadata_Switcher_Experiences_ComposableShell_WindowsInternal___std___00_Collections_3_UE_AAAPE_AAUIWeakReference_23_XZ(
+        __int64 a1)
+{
+  __int64 v1; // rbx
+  CWin32ApplicationView *v3; // [rsp+30h] [rbp+8h]
+
+  v3 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(*(_QWORD *)(a1 + 136));
+  v1 = __abi_winrt_ptr_ctor((__int64)v3);
+  __abi_winrt_ptr_dtor(v3);
+  return v1;
+}

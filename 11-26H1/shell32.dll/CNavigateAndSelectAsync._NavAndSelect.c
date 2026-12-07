@@ -1,0 +1,71 @@
+/*
+ * XREFs of ?_NavAndSelect@CNavigateAndSelectAsync@@AEAAJPEAUIShellBrowser@@PEAUIShellItem@@@Z
+ * Callers:
+ *     ?_InvokeThreadProc@CNavigateAndSelectAsync@@AEAAJXZ
+ * Callees:
+ *     ??1CWaitForNavigateComplete@@QEAA@XZ
+ *     ?Connect@CWaitForNavigateComplete@@QEAAJHPEAUIShellBrowser@@@Z
+ *     ?SHILCloneFirst@@YAJPEFBU_ITEMIDLIST_RELATIVE@@PEAPEAU_ITEMID_CHILD@@@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CNavigateAndSelectAsync::_NavAndSelect(CNavigateAndSelectAsync *this, IUnknown *a2, IUnknown *a3)
+{
+  int v5; // ebx
+  const ITEMIDLIST *ID; // rax
+  LPVOID pv; // [rsp+30h] [rbp-50h] BYREF
+  DWORD dwindex[2]; // [rsp+38h] [rbp-48h] BYREF
+  LPITEMIDLIST ppidl; // [rsp+40h] [rbp-40h] BYREF
+  IUnknown punk; // [rsp+48h] [rbp-38h] BYREF
+  void **v12; // [rsp+50h] [rbp-30h]
+  __int64 v13; // [rsp+58h] [rbp-28h]
+  HANDLE pHandles[2]; // [rsp+60h] [rbp-20h] BYREF
+
+  punk.lpVtbl = (struct IUnknownVtbl *)&CWaitForNavigateComplete::`vftable'{for `DWebBrowserEvents'};
+  v12 = &CWaitForNavigateComplete::`vftable'{for `IExplorerBrowserEvents'};
+  v13 = 0LL;
+  pHandles[0] = CreateEventW(0LL, 1, 0, 0LL);
+  pHandles[1] = 0LL;
+  v5 = CWaitForNavigateComplete::Connect(&punk, 1, a2);
+  if ( v5 >= 0 )
+  {
+    ppidl = 0LL;
+    v5 = SHGetIDListFromObject(a3, &ppidl);
+    if ( v5 >= 0 )
+    {
+      pv = 0LL;
+      ID = ILFindLastID(ppidl);
+      v5 = SHILCloneFirst(ID, (struct _ITEMID_CHILD **)&pv);
+      if ( v5 >= 0 )
+      {
+        ILRemoveLastID(ppidl);
+        v5 = ((__int64 (__fastcall *)(IUnknown *, LPITEMIDLIST, __int64))a2->lpVtbl[3].Release)(a2, ppidl, 1LL);
+        if ( v5 >= 0 )
+        {
+          dwindex[0] = 0;
+          v5 = CoWaitForMultipleHandles(0, 0x2710u, 1u, pHandles, dwindex);
+          if ( v5 >= 0 )
+          {
+            *(_QWORD *)dwindex = 0LL;
+            v5 = ((__int64 (__fastcall *)(IUnknown *, DWORD *))a2->lpVtbl[5].QueryInterface)(a2, dwindex);
+            if ( v5 >= 0 )
+            {
+              v5 = (*(__int64 (__fastcall **)(_QWORD, LPVOID, __int64))(**(_QWORD **)dwindex + 112LL))(
+                     *(_QWORD *)dwindex,
+                     pv,
+                     29LL);
+              (*(void (__fastcall **)(_QWORD))(**(_QWORD **)dwindex + 16LL))(*(_QWORD *)dwindex);
+            }
+          }
+        }
+        CoTaskMemFree(pv);
+      }
+      CoTaskMemFree(ppidl);
+    }
+    CWaitForNavigateComplete::Connect(&punk, 0, a2);
+  }
+  CWaitForNavigateComplete::~CWaitForNavigateComplete((CWaitForNavigateComplete *)&punk);
+  return (unsigned int)v5;
+}

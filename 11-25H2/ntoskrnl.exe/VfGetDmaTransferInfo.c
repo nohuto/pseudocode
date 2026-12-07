@@ -1,0 +1,16 @@
+/*
+ * XREFs of VfGetDmaTransferInfo
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall_no_overrides
+ *     ViGetRealDmaAdapter
+ */
+
+__int64 __fastcall VfGetDmaTransferInfo(ULONG_PTR a1, __int64 a2, __int64 a3, unsigned int a4, char a5, __int64 a6)
+{
+  __int64 RealDmaAdapter; // rax
+
+  RealDmaAdapter = ViGetRealDmaAdapter(a1);
+  return guard_dispatch_icall_no_overrides(RealDmaAdapter, a2, a3, a4, a5, a6);
+}

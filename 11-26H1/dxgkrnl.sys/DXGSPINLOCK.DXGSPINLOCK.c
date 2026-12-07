@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??0DXGSPINLOCK@@QEAA@XZ
+ * Callers:
+ *     ??0BLTQUEUE@@QEAA@PEAVDXGDODPRESENT@@IPEAU_KEVENT@@E@Z
+ *     ??0DXGADAPTER@@QEAA@PEAVDXGGLOBAL@@@Z
+ *     ??0DXGGLOBAL@@AEAA@XZ
+ *     ??0DXGVIRTUALMACHINE@@QEAA@PEAVDXGPROCESSVMWP@@@Z
+ * Callees:
+ *     <none>
+ */
+
+DXGSPINLOCK *__fastcall DXGSPINLOCK::DXGSPINLOCK(DXGSPINLOCK *this)
+{
+  *((_QWORD *)this + 1) = 0LL;
+  KeInitializeSpinLock((PKSPIN_LOCK)this);
+  return this;
+}

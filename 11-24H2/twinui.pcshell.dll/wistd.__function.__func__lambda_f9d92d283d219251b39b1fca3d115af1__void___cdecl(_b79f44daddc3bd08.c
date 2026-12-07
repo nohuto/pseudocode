@@ -1,0 +1,23 @@
+/*
+ * XREFs of wistd::__function::__func__lambda_f9d92d283d219251b39b1fca3d115af1__void___cdecl(enum_wil::RegistryChangeKind)_::___func__lambda_f9d92d283d219251b39b1fca3d115af1__void___cdecl(enum_wil::RegistryChangeKind)_
+ * Callers:
+ *     wistd::__function::__func__lambda_f9d92d283d219251b39b1fca3d115af1__void___cdecl(enum_wil::RegistryChangeKind)_::_scalar_deleting_destructor_
+ * Callees:
+ *     ?_Decref@_Ref_count_base@std@@QEAAXXZ
+ */
+
+void **__fastcall wistd::__function::__func__lambda_f9d92d283d219251b39b1fca3d115af1__void___cdecl_enum_wil::RegistryChangeKind__::___func__lambda_f9d92d283d219251b39b1fca3d115af1__void___cdecl_enum_wil::RegistryChangeKind__(
+        _QWORD *a1)
+{
+  std::_Ref_count_base *v2; // rcx
+  void **result; // rax
+
+  v2 = (std::_Ref_count_base *)a1[2];
+  if ( v2 )
+  {
+    std::_Ref_count_base::_Decref(v2);
+  }
+  result = &wistd::__function::__base<void (enum Windows::Internal::Shell::Holographic::UserDisplayContext const &)>::`vftable';
+  *a1 = &wistd::__function::__base<void (enum Windows::Internal::Shell::Holographic::UserDisplayContext const &)>::`vftable';
+  return result;
+}

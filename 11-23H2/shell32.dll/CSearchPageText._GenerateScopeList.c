@@ -1,0 +1,95 @@
+/*
+ * XREFs of ?_GenerateScopeList@CSearchPageText@@AEAAJPEAUIShellItem@@H@Z
+ * Callers:
+ *     ?_CheckSingleSubQuery@CSearchPageText@@AEAAJPEAUIScope@@PEAUIShellItemArray@@H@Z
+ *     ?LayoutInitialized@CSearchPageText@@UEAAJXZ
+ * Callees:
+ *     ??$SafeRelease@UIScope@@@@YAXPEAPEAUIScope@@@Z
+ *     ??$SafeRelease@UIShellItemArray@@@@YAXPEAPEAUIShellItemArray@@@Z
+ *     ?_CheckSingleSubQuery@CSearchPageText@@AEAAJPEAUIScope@@PEAUIShellItemArray@@H@Z
+ *     ?IsAutoList@@YAJPEAUIShellItem@@PEAUICompositionProcessor@@PEAH@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CSearchPageText::_GenerateScopeList(CSearchPageText *this, struct IShellItem *a2, int a3)
+{
+  int v6; // ebx
+  __int64 v7; // rax
+  unsigned __int16 v8; // ax
+  __int64 Descendent; // rax
+  struct IShellItemArray *v11; // [rsp+30h] [rbp-40h] BYREF
+  struct IScope *ppv; // [rsp+38h] [rbp-38h] BYREF
+  __int64 v13; // [rsp+40h] [rbp-30h] BYREF
+  GUID v14; // [rsp+50h] [rbp-20h] BYREF
+  int v15; // [rsp+60h] [rbp-10h] BYREF
+
+  v6 = IsAutoList(a2, (struct ICompositionProcessor *)a2, &v15);
+  if ( v6 >= 0 && v15 )
+  {
+    if ( a3
+      && CoCreateInstance(
+           &GUID_f235ce7d_b143_4d4f_ad93_64e48d53a5fb,
+           0LL,
+           1u,
+           &GUID_a768a74d_ae70_45d6_9997_ea0c0bd5513e,
+           (LPVOID *)&ppv) >= 0 )
+    {
+      v7 = *(_QWORD *)ppv;
+      v14 = GUID_4f800859_0bd6_4e63_bbdc_38d3b616ca48;
+      if ( (*(int (__fastcall **)(struct IScope *, GUID *, _QWORD, GUID *, struct IShellItemArray **))(v7 + 24))(
+             ppv,
+             &v14,
+             0LL,
+             &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
+             &v11) >= 0 )
+      {
+        if ( ((unsigned int (__fastcall *)(struct IShellItem *, struct IShellItemArray *, __int64, int *))a2->lpVtbl->Compare)(
+               a2,
+               v11,
+               0x10000000LL,
+               &v15) == 1 )
+        {
+          if ( (int)STORAGE_SHCreateShellItemArrayFromShellItem(
+                      (__int64)a2,
+                      (__int64)&GUID_b63ea76d_1f85_456f_a19c_48159efa858b,
+                      (__int64)&v14) >= 0 )
+          {
+            (*(void (__fastcall **)(_QWORD))(**(_QWORD **)&v14.Data1 + 16LL))(*(_QWORD *)&v14.Data1);
+          }
+        }
+        else
+        {
+          v8 = StrToID((__int64)L"Currently");
+          Descendent = DirectUI::Element::FindDescendent((__int64)this, v8);
+          DirectUI::Element::SetLayoutPos(Descendent, 4294967293LL);
+        }
+        ((void (__fastcall *)(struct IShellItemArray *))v11->lpVtbl->Release)(v11);
+      }
+      (*(void (__fastcall **)(struct IScope *))(*(_QWORD *)ppv + 16LL))(ppv);
+    }
+    v6 = ((__int64 (__fastcall *)(struct IShellItem *, _QWORD, const GUID *, GUID *, __int64 *))a2->lpVtbl->BindToHandler)(
+           a2,
+           0LL,
+           &BHID_SFViewObject,
+           &GUID_dc0ac42a_141e_4876_9c43_824829440de0,
+           &v13);
+    if ( v6 >= 0 )
+    {
+      v6 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD, struct IScope **, struct IShellItemArray **))(*(_QWORD *)v13 + 24LL))(
+             v13,
+             2LL,
+             0LL,
+             &ppv,
+             &v11);
+      if ( v6 >= 0 )
+      {
+        v6 = CSearchPageText::_CheckSingleSubQuery(this, ppv, v11, 0);
+        SafeRelease<IScope>((__int64 *)&ppv);
+        SafeRelease<IShellItemArray>((__int64 *)&v11);
+      }
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v13 + 16LL))(v13);
+    }
+  }
+  return (unsigned int)v6;
+}

@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?EnableAutoRotationPreferences@CRotationManagerSync@@UEAAJXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?IsCalledOnIAMThread@CIAMGlobals@@QEBA_NXZ
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CRotationManagerSync::EnableAutoRotationPreferences(CRotationManagerSync *this)
+{
+  unsigned int v2; // ebx
+
+  v2 = 0;
+  if ( CIAMGlobals::IsCalledOnIAMThread(this) )
+  {
+    AcquireSRWLockExclusive(CApplicationManagerUtility::g_pIAMGlobals);
+    if ( ++*((_DWORD *)this + 11) == 1 )
+    {
+      (*(void (__fastcall **)(char *))(*((_QWORD *)this - 1) + 32LL))((char *)this - 8);
+    }
+    ReleaseSRWLockExclusive(CApplicationManagerUtility::g_pIAMGlobals);
+  }
+  else
+  {
+    return (unsigned int)-2147024891;
+  }
+  return v2;
+}

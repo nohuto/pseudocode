@@ -1,0 +1,46 @@
+/*
+ * XREFs of ?GetFONTOBJXform@UMPDOBJ@@QEAAPEAU_XFORMOBJ@@PEAU_FONTOBJ@@@Z
+ * Callers:
+ *     NtGdiFONTOBJ_pxoGetXform
+ * Callees:
+ *     ??$GetDDIOBJ@U_FONTOBJ@@@UMPDOBJ@@QEAAPEAU_FONTOBJ@@PEAU1@@Z
+ *     ??1RFONTOBJ@@QEAA@XZ
+ *     ?pxoFont@UMPDOBJ@@QEAAHPEAPEAU_XFORMOBJ@@@Z
+ *     ?UMPDAcquireRFONTSem@@YAXAEAVRFONTOBJ@@PEAVUMPDOBJ@@KKPEBH@Z
+ *     ?UMPDReleaseRFONTSem@@YAHAEAVRFONTOBJ@@PEAVUMPDOBJ@@PEAK2PEAPEAH@Z
+ */
+
+struct _XFORMOBJ *__fastcall UMPDOBJ::GetFONTOBJXform(UMPDOBJ *this, struct _FONTOBJ *a2)
+{
+  struct _XFORMOBJ *result; // rax
+  struct _XFORMOBJ *v4; // rsi
+  struct _XFORMOBJ *v5; // rbx
+  struct _XFORMOBJ *v6; // [rsp+48h] [rbp+10h] BYREF
+  struct _XFORMOBJ *v7; // [rsp+50h] [rbp+18h] BYREF
+
+  result = (struct _XFORMOBJ *)UMPDOBJ::GetDDIOBJ<_FONTOBJ>((__int64)this, (__int64)a2);
+  v4 = result;
+  if ( result )
+  {
+    v5 = (struct _XFORMOBJ *)*((_QWORD *)this + 39);
+    if ( !v5 )
+    {
+      v6 = result;
+      UMPDAcquireRFONTSem((struct RFONTOBJ *)&v6, this, 0, 0, 0LL);
+      v7 = v4 + 56;
+      if ( v4 == (struct _XFORMOBJ *)-224LL || !(unsigned int)UMPDOBJ::pxoFont(this, &v7) )
+      {
+        v5 = 0LL;
+      }
+      else
+      {
+        v5 = v7;
+      }
+      UMPDReleaseRFONTSem((struct RFONTOBJ *)&v6, this, 0LL, 0LL, 0LL);
+      v6 = 0LL;
+      RFONTOBJ::~RFONTOBJ((RFONTOBJ *)&v6);
+    }
+    return v5;
+  }
+  return result;
+}

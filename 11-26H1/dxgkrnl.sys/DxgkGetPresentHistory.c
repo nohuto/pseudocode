@@ -1,0 +1,12 @@
+/*
+ * XREFs of DxgkGetPresentHistory
+ * Callers:
+ *     <none>
+ * Callees:
+ *     DxgkGetPresentHistoryInternal
+ */
+
+__int64 __fastcall DxgkGetPresentHistory(char *a1, __int64 a2, __int64 a3)
+{
+  return DxgkGetPresentHistoryInternal(a1, 1, a3);
+}

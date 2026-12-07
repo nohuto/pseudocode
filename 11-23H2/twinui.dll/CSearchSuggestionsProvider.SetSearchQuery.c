@@ -1,0 +1,68 @@
+/*
+ * XREFs of ?SetSearchQuery@CSearchSuggestionsProvider@@UEAAJPEBG0IIPEBQEBGI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$MakeAndInitialize@VCSimpleQueryWithLinguisticAlternatives@@UIQueryWithLinguisticAlternatives@@AEAPEBGAEAIAEAIAEAPEBQEBGAEAI@Details@WRL@Microsoft@@YAJPEAPEAUIQueryWithLinguisticAlternatives@@AEAPEBGAEAI2AEAPEBQEBG2@Z
+ *     ?_ValidateNotClosed@CSearchSuggestionsProvider@@AEBAJXZ
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CSearchSuggestionsProvider::SetSearchQuery(
+        CSearchSuggestionsProvider *this,
+        const unsigned __int16 *a2,
+        const unsigned __int16 *a3,
+        unsigned int a4,
+        unsigned int a5,
+        const unsigned __int16 *const *a6,
+        unsigned int a7)
+{
+  __int64 v11; // rbx
+  int v12; // edi
+  unsigned int v13; // edi
+  unsigned int v15; // [rsp+30h] [rbp-30h] BYREF
+  unsigned int v16; // [rsp+38h] [rbp-28h] BYREF
+  __int64 v17; // [rsp+40h] [rbp-20h] BYREF
+  const unsigned __int16 *const *v18; // [rsp+48h] [rbp-18h] BYREF
+  const unsigned __int16 *v19; // [rsp+50h] [rbp-10h] BYREF
+  unsigned int v20; // [rsp+90h] [rbp+30h] BYREF
+
+  v11 = 0LL;
+  v12 = CSearchSuggestionsProvider::_ValidateNotClosed((CSearchSuggestionsProvider *)((char *)this - 24));
+  if ( v12 >= 0 )
+  {
+    v13 = a7;
+    v17 = 0LL;
+    if ( a7 )
+    {
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v17);
+      v18 = a6;
+      v15 = a5;
+      v20 = v13;
+      v16 = a4;
+      v19 = a2;
+      v12 = Microsoft::WRL::Details::MakeAndInitialize<CSimpleQueryWithLinguisticAlternatives,IQueryWithLinguisticAlternatives,unsigned short const * &,unsigned int &,unsigned int &,unsigned short const * const * &,unsigned int &>(
+              &v17,
+              &v19,
+              &v16,
+              (int *)&v15,
+              &v18,
+              &v20);
+      if ( v12 < 0 )
+      {
+LABEL_6:
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v17);
+        return (unsigned int)v12;
+      }
+      v11 = v17;
+    }
+    v12 = (*(__int64 (__fastcall **)(_QWORD, const unsigned __int16 *, const unsigned __int16 *, __int64))(**((_QWORD **)this + 6) + 56LL))(
+            *((_QWORD *)this + 6),
+            a2,
+            a3,
+            v11);
+    goto LABEL_6;
+  }
+  return (unsigned int)v12;
+}

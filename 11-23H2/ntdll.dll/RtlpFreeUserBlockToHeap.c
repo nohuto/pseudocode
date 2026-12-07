@@ -1,0 +1,36 @@
+/*
+ * XREFs of RtlpFreeUserBlockToHeap
+ * Callers:
+ *     RtlpFreeUserBlock
+ *     RtlpLowFragHeapFlushCaches
+ * Callees:
+ *     RtlFreeHeap
+ *     RtlpGetHeapProtection
+ *     ZwProtectVirtualMemory
+ */
+
+LOGICAL __fastcall RtlpFreeUserBlockToHeap(_DWORD *HeapHandle, _BYTE *BaseAddress, ULONG a3)
+{
+  char v6; // cl
+  __int64 v7; // r8
+  ULONG HeapProtection; // eax
+  ULONG_PTR RegionSize; // [rsp+48h] [rbp+10h] BYREF
+  ULONG OldProtection; // [rsp+50h] [rbp+18h] BYREF
+  PVOID BaseAddressa; // [rsp+58h] [rbp+20h] BYREF
+
+  OldProtection = a3;
+  if ( BaseAddress[17] )
+  {
+    v6 = BaseAddress[16];
+    RegionSize = 4096LL;
+    v7 = 1LL << v6;
+    if ( (unsigned __int64)(1LL << v6) > 0xF0000 )
+    {
+      v7 = 983040LL;
+    }
+    BaseAddressa = &BaseAddress[v7 + *((unsigned __int16 *)BaseAddress + 9)];
+    HeapProtection = RtlpGetHeapProtection(HeapHandle, 1);
+    ZwProtectVirtualMemory((HANDLE)0xFFFFFFFFFFFFFFFFLL, &BaseAddressa, &RegionSize, HeapProtection, &OldProtection);
+  }
+  return RtlFreeHeap(HeapHandle, 0x800000u, BaseAddress);
+}

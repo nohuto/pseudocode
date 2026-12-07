@@ -1,0 +1,301 @@
+/*
+ * XREFs of ?_Getifld@?$num_get@_WV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@AEBAHPEADAEAV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@2@1HAEBVlocale@2@@Z
+ * Callers:
+ *     ?do_get@?$num_get@_WV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@2@V32@0AEAVios_base@2@AEAHAEA_J@Z
+ *     ?do_get@?$num_get@_WV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@2@V32@0AEAVios_base@2@AEAHAEA_K@Z
+ *     ?do_get@?$num_get@_WV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@2@V32@0AEAVios_base@2@AEAHAEA_N@Z
+ *     ?do_get@?$num_get@_WV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@2@V32@0AEAVios_base@2@AEAHAEAG@Z
+ *     ?do_get@?$num_get@_WV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@2@V32@0AEAVios_base@2@AEAHAEAI@Z
+ *     ?do_get@?$num_get@_WV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@2@V32@0AEAVios_base@2@AEAHAEAJ@Z
+ *     ?do_get@?$num_get@_WV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@2@V32@0AEAVios_base@2@AEAHAEAK@Z
+ *     ?do_get@?$num_get@_WV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@2@V32@0AEAVios_base@2@AEAHAEAPEAX@Z
+ * Callees:
+ *     ??$_Find_elem@G@std@@YA_KPEAGG@Z
+ *     ??$use_facet@V?$ctype@_W@std@@@std@@YAAEBV?$ctype@_W@0@AEBVlocale@0@@Z
+ *     ??$use_facet@V?$numpunct@_W@std@@@std@@YAAEBV?$numpunct@_W@0@AEBVlocale@0@@Z
+ *     ??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA@_KD@Z
+ *     ??D?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@QEBAAEBGXZ
+ *     ?_Inc@?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@AEAAXXZ
+ *     ?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAX_N_K@Z
+ *     ?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@_KD@Z
+ *     ?equal@?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@QEBA_NAEBV12@@Z
+ *     ?grouping@?$numpunct@G@std@@QEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ
+ *     ?thousands_sep@?$numpunct@G@std@@QEBAGXZ
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall std::num_get<wchar_t,std::istreambuf_iterator<wchar_t>>::_Getifld(
+        __int64 a1,
+        char *a2,
+        __int64 a3,
+        __int64 a4,
+        __int16 a5,
+        std::locale *a6)
+{
+  const struct std::locale::facet *v8; // rbx
+  char v9; // r13
+  const struct std::locale::facet *v10; // rax
+  char *v11; // r14
+  _WORD *v12; // rax
+  __int64 v13; // rcx
+  _WORD *v14; // rax
+  int v15; // eax
+  unsigned __int64 v16; // r15
+  unsigned int v17; // ebx
+  _WORD *v18; // rax
+  __int64 v19; // rsi
+  _WORD *v20; // rax
+  _WORD *v21; // rax
+  unsigned __int64 v22; // r12
+  __int16 *v23; // rax
+  unsigned __int64 v24; // rax
+  char v25; // al
+  const void **v26; // rax
+  const void **v27; // rax
+  const void **v28; // rax
+  const void **v29; // r9
+  const void **v30; // rax
+  const void **v31; // rcx
+  char v32; // dl
+  const void **v33; // rax
+  const void **v35; // rax
+  char v36; // [rsp+30h] [rbp-89h]
+  __int16 v37; // [rsp+32h] [rbp-87h]
+  char *v39; // [rsp+40h] [rbp-79h]
+  char *v40; // [rsp+48h] [rbp-71h]
+  const void *v41[3]; // [rsp+50h] [rbp-69h] BYREF
+  unsigned __int64 v42; // [rsp+68h] [rbp-51h]
+  const void *v43[4]; // [rsp+70h] [rbp-49h] BYREF
+  _WORD v44[28]; // [rsp+90h] [rbp-29h] BYREF
+
+  v40 = a2;
+  v8 = std::use_facet<std::numpunct<wchar_t>>(a6);
+  std::numpunct<unsigned short>::grouping((__int64)v8, (__int64)v43);
+  v9 = 0;
+  if ( v43[2] )
+  {
+    v37 = std::numpunct<unsigned short>::thousands_sep((__int64)v8);
+  }
+  else
+  {
+    v37 = 0;
+  }
+  v10 = std::use_facet<std::ctype<wchar_t>>(a6);
+  (*(void (__fastcall **)(const struct std::locale::facet *, const char *, char *, _WORD *))(*(_QWORD *)v10 + 88LL))(
+    v10,
+    "0123456789ABCDEFabcdef-+Xx",
+    "",
+    v44);
+  v11 = a2;
+  if ( std::istreambuf_iterator<wchar_t>::equal(a3, a4) )
+  {
+    goto LABEL_10;
+  }
+  v12 = (_WORD *)std::istreambuf_iterator<unsigned short>::operator*(a3);
+  v13 = a3;
+  if ( *v12 == v44[23] )
+  {
+    *a2 = 43;
+  }
+  else
+  {
+    v14 = (_WORD *)std::istreambuf_iterator<unsigned short>::operator*(a3);
+    if ( *v14 != v44[22] )
+    {
+      goto LABEL_10;
+    }
+    *a2 = 45;
+    v13 = a3;
+  }
+  v11 = a2 + 1;
+  std::istreambuf_iterator<unsigned short>::_Inc(v13);
+LABEL_10:
+  v15 = a5 & 0xE00;
+  v16 = 8LL;
+  if ( v15 == 1024 )
+  {
+    v17 = 8;
+  }
+  else if ( v15 == 2048 )
+  {
+    v17 = 16;
+  }
+  else
+  {
+    v17 = v15 != 0 ? 0xA : 0;
+  }
+  v36 = 0;
+  if ( std::istreambuf_iterator<wchar_t>::equal(a3, a4)
+    || (v18 = (_WORD *)std::istreambuf_iterator<unsigned short>::operator*(a3), *v18 != v44[0]) )
+  {
+    v19 = 0LL;
+    if ( !v17 )
+    {
+      goto LABEL_29;
+    }
+  }
+  else
+  {
+    v9 = 1;
+    std::istreambuf_iterator<unsigned short>::_Inc(a3);
+    v19 = 0LL;
+    if ( !std::istreambuf_iterator<wchar_t>::equal(a3, a4)
+      && ((v20 = (_WORD *)std::istreambuf_iterator<unsigned short>::operator*(a3), *v20 == v44[25])
+       || (v21 = (_WORD *)std::istreambuf_iterator<unsigned short>::operator*(a3), *v21 == v44[24])) )
+    {
+      if ( (v17 & 0xFFFFFFEF) == 0 )
+      {
+        v17 = 16;
+        v9 = 0;
+        std::istreambuf_iterator<unsigned short>::_Inc(a3);
+        goto LABEL_26;
+      }
+    }
+    else if ( !v17 )
+    {
+      v17 = 8;
+      goto LABEL_26;
+    }
+  }
+  if ( v17 != 10 )
+  {
+LABEL_26:
+    if ( v17 != 8 )
+    {
+      v16 = 22LL;
+    }
+    goto LABEL_30;
+  }
+LABEL_29:
+  v16 = 10LL;
+LABEL_30:
+  std::string::string(v41, 1uLL, v9);
+  v39 = a2 + 31;
+  v22 = v42;
+  while ( !std::istreambuf_iterator<wchar_t>::equal(a3, a4) )
+  {
+    v23 = (__int16 *)std::istreambuf_iterator<unsigned short>::operator*(a3);
+    v24 = std::_Find_elem<unsigned short>(v44, *v23);
+    if ( v24 >= v16 )
+    {
+      v28 = v41;
+      v29 = (const void **)v41[0];
+      if ( v22 >= 0x10 )
+      {
+        v28 = (const void **)v41[0];
+      }
+      if ( !*((_BYTE *)v28 + v19) || !v37 )
+      {
+        goto LABEL_52;
+      }
+      if ( *(_WORD *)std::istreambuf_iterator<unsigned short>::operator*(a3) != v37 )
+      {
+        break;
+      }
+      std::string::append((__int64)v41, 1uLL, 0);
+      ++v19;
+      goto LABEL_49;
+    }
+    v25 = `std::num_get<wchar_t,std::istreambuf_iterator<wchar_t>>::_Getifld'::`2'::_Src[v24];
+    *v11 = v25;
+    if ( (v36 || v25 != 48) && v11 < v39 )
+    {
+      ++v11;
+      v36 = 1;
+    }
+    v9 = 1;
+    v26 = v41;
+    if ( v22 >= 0x10 )
+    {
+      v26 = (const void **)v41[0];
+    }
+    if ( *((_BYTE *)v26 + v19) != 127 )
+    {
+      v27 = v41;
+      if ( v22 >= 0x10 )
+      {
+        v27 = (const void **)v41[0];
+      }
+      ++*((_BYTE *)v27 + v19);
+LABEL_49:
+      v22 = v42;
+    }
+    std::istreambuf_iterator<unsigned short>::_Inc(a3);
+  }
+  v29 = (const void **)v41[0];
+LABEL_52:
+  if ( v19 )
+  {
+    v30 = v41;
+    if ( v42 >= 0x10 )
+    {
+      v30 = v29;
+    }
+    if ( *((char *)v30 + v19) <= 0 )
+    {
+      v9 = 0;
+    }
+    else
+    {
+      ++v19;
+    }
+  }
+  v31 = v43;
+  if ( v43[3] >= (const void *)0x10 )
+  {
+    v31 = (const void **)v43[0];
+  }
+  if ( v9 )
+  {
+    while ( v19 )
+    {
+      v32 = *(_BYTE *)v31;
+      if ( *(_BYTE *)v31 == 127 )
+      {
+        break;
+      }
+      if ( --v19 )
+      {
+        v33 = v41;
+        if ( v42 >= 0x10 )
+        {
+          v33 = v29;
+        }
+        if ( v32 != *((_BYTE *)v33 + v19) )
+        {
+          goto LABEL_67;
+        }
+      }
+      else
+      {
+        v35 = v41;
+        if ( v42 >= 0x10 )
+        {
+          v35 = v29;
+        }
+        if ( v32 < *(char *)v35 )
+        {
+          goto LABEL_67;
+        }
+      }
+      if ( *((char *)v31 + 1) > 0 )
+      {
+        v31 = (const void **)((char *)v31 + 1);
+      }
+    }
+    if ( !v36 )
+    {
+      *v11++ = 48;
+    }
+  }
+  else
+  {
+LABEL_67:
+    v11 = v40;
+  }
+  *v11 = 0;
+  std::string::_Tidy(v41, 1, 0LL);
+  std::string::_Tidy(v43, 1, 0LL);
+  return v17;
+}

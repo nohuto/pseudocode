@@ -1,0 +1,27 @@
+/*
+ * XREFs of _dynamic_initializer_for__g_header_init_ResultLoggingInitialize__
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?WilFailFast@details@wil@@YAXAEBUFailureInfo@2@@Z
+ *     __security_check_cookie
+ *     memset_0
+ */
+
+__int64 (__fastcall *dynamic_initializer_for__g_header_init_ResultLoggingInitialize__())(_QWORD, _QWORD)
+{
+  __int64 (__fastcall *result)(_QWORD, _QWORD); // rax
+  const struct wil::FailureInfo *v1; // rdx
+  _BYTE v2[160]; // [rsp+20h] [rbp-B8h] BYREF
+
+  result = wil::details::g_pfnTelemetryCallback;
+  if ( wil::details::g_pfnTelemetryCallback
+    && (char *)wil::details::g_pfnTelemetryCallback != (char *)wil::ErrorHandlingHelpers::FallbackTelemetryCallback )
+  {
+    memset_0(v2, 0, 0x98uLL);
+    wil::details::WilFailFast((wil::details *)v2, v1);
+  }
+  wil::details::g_pfnTelemetryCallback = (__int64 (__fastcall *)(_QWORD, _QWORD))wil::ErrorHandlingHelpers::FallbackTelemetryCallback;
+  g_header_init_ResultLoggingInitialize = 1;
+  return result;
+}

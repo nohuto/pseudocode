@@ -1,0 +1,53 @@
+/*
+ * XREFs of ?GetActiveQuietHoursProfile@GamingOverlayExperienceManager@@UEAAJPEAK@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$wnf_query_nothrow@H@wil@@YAJAEBU_WNF_STATE_NAME@@PEA_NPEAHPEAUWNF_CHANGE_STAMP_STRUCT@0@@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+__int64 __fastcall GamingOverlayExperienceManager::GetActiveQuietHoursProfile(
+        GamingOverlayExperienceManager *this,
+        unsigned int *a2,
+        __int64 a3,
+        __int64 a4)
+{
+  int v6; // eax
+  unsigned int v7; // edi
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  char v9; // [rsp+38h] [rbp+10h] BYREF
+
+  if ( a2 )
+  {
+    v9 = 0;
+    v6 = wil::wnf_query_nothrow<int>(&WNF_SHEL_QUIETHOURS_ACTIVE_PROFILE_CHANGED, &v9, a2, a4);
+    v7 = v6;
+    if ( v6 >= 0 )
+    {
+      if ( !v9 )
+      {
+        *a2 = 0;
+      }
+      return 0LL;
+    }
+    else
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        4463LL,
+        (__int64)"pcshell\\twinui\\gamingoverlayexperiencemanager\\lib\\GamingOverlayExperienceManager.cpp",
+        (const char *)(unsigned int)v6);
+      return v7;
+    }
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      4460LL,
+      (__int64)"pcshell\\twinui\\gamingoverlayexperiencemanager\\lib\\GamingOverlayExperienceManager.cpp",
+      (const char *)0x80004003LL);
+    return 2147500035LL;
+  }
+}

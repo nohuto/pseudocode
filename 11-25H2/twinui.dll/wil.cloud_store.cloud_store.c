@@ -1,0 +1,47 @@
+/*
+ * XREFs of ??0cloud_store@wil@@QEAA@W4PartitionKind@Cloud@Storage@Internal@Windows@@PEBG1W4CloudStoreOptions@3456@II@Z
+ * Callers:
+ *     ?LoadSettingsDataOnDemand@AppCustomizedMenuMap@@QEAAJXZ
+ * Callees:
+ *     ??$?0AEAW4CloudStoreOptions@Cloud@Storage@Internal@Windows@@$$T$$TAEAPEBGUWaitTimes@1234@@?$_Ref_count_obj2@Vshared_cloud_store_state@details@wil@@@std@@QEAA@AEAW4CloudStoreOptions@Cloud@Storage@Internal@Windows@@$$QEA$$T1AEAPEBG$$QEAUWaitTimes@3456@@Z
+ *     ??2@YAPEAX_K@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=5
+__int64 __fastcall wil::cloud_store::cloud_store(__int64 a1)
+{
+  __int64 v2; // rax
+  int v4; // [rsp+30h] [rbp-38h] BYREF
+  WCHAR *v5; // [rsp+38h] [rbp-30h] BYREF
+  __int64 v6; // [rsp+40h] [rbp-28h] BYREF
+  __int128 v7; // [rsp+48h] [rbp-20h]
+  __int64 v8; // [rsp+90h] [rbp+28h] BYREF
+  __int64 v9; // [rsp+98h] [rbp+30h] BYREF
+
+  v4 = 0;
+  v5 = 0LL;
+  v9 = 30000LL;
+  v8 = 0LL;
+  v6 = 0LL;
+  *(_QWORD *)&v7 = operator new(96LL);
+  v2 = std::_Ref_count_obj2<wil::details::shared_cloud_store_state>::_Ref_count_obj2<wil::details::shared_cloud_store_state>(
+         v7,
+         &v4,
+         &v6,
+         &v8,
+         &v5,
+         &v9);
+  *(_QWORD *)a1 = v2 + 16;
+  *(_QWORD *)(a1 + 8) = v2;
+  v7 = 0LL;
+  *(_DWORD *)(a1 + 16) = 0;
+  *(_OWORD *)(a1 + 24) = 0LL;
+  *(_QWORD *)(a1 + 24) = 0LL;
+  *(_QWORD *)(a1 + 32) = 0LL;
+  if ( wil::details::g_pfnFailFastInLoaderCallout )
+  {
+    wil::details::g_pfnFailFastInLoaderCallout();
+  }
+  return a1;
+}

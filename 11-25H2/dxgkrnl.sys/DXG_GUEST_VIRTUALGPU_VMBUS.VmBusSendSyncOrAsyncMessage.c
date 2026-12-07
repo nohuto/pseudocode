@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?VmBusSendSyncOrAsyncMessage@DXG_GUEST_VIRTUALGPU_VMBUS@@QEAAJPEAUDXGVMBUSMESSAGE@@@Z
+ * Callers:
+ *     ?VmBusSendSetRedirectedFlipFenceValue@DXG_GUEST_VIRTUALGPU_VMBUS@@QEAAJPEAVDXGPROCESS@@PEAU_DXGSHAREDSYNCOBJECT@@_K@Z
+ *     ?VmBusSendSignalFenceNtSharedByRef@DXG_GUEST_VIRTUALGPU_VMBUS@@QEAAJPEAVDXGPROCESS@@PEAVDXGCONTEXT@@I_K@Z
+ *     ?VmBusSendSignalSyncObject@DXG_GUEST_VIRTUALGPU_VMBUS@@QEAAJPEAVDXGPROCESS@@IPEBIU_D3DDDICB_SIGNALFLAGS@@K1PEB_K_KPEBQEAX_N6PEAVDXGDEVICE@@@Z
+ *     ?VmBusSendSubmitCommand@DXG_GUEST_VIRTUALGPU_VMBUS@@QEAAJPEAVDXGPROCESS@@PEAU_D3DKMT_SUBMITCOMMAND@@@Z
+ *     ?VmBusSendSubmitCommandToHwQueue@DXG_GUEST_VIRTUALGPU_VMBUS@@QEAAJPEAVDXGPROCESS@@PEBU_D3DKMT_SUBMITCOMMANDTOHWQUEUE@@@Z
+ *     ?VmBusSendWaitForSyncObjectFromGpu@DXG_GUEST_VIRTUALGPU_VMBUS@@QEAAJPEAVDXGPROCESS@@PEAVDXGCONTEXT@@PEBIPEAPEAVDXGSYNCOBJECT@@PEAPEAVDXGDEVICESYNCOBJECT@@PEB_K_KIPEAVDXGHWQUEUE@@@Z
+ * Callees:
+ *     ?GetGlobal@DXGGLOBAL@@SAPEAV1@XZ
+ *     ?VmBusSendAsyncMessage@DXG_VMBUS_CHANNEL_BASE@@QEAAJPEAEPEAUDXGKVMB_COMMAND_BASE@@IPEAU_MDL@@@Z
+ *     ?VmBusSendSyncMessageStatusReturn@DXG_VMBUS_CHANNEL_BASE@@QEAAJPEAEPEAUDXGKVMB_COMMAND_BASE@@IPEAU_MDL@@@Z
+ */
+
+__int64 __fastcall DXG_GUEST_VIRTUALGPU_VMBUS::VmBusSendSyncOrAsyncMessage(
+        struct _KTHREAD **this,
+        struct DXGVMBUSMESSAGE *a2)
+{
+  if ( !*((_BYTE *)DXGGLOBAL::GetGlobal() + 1748) )
+  {
+    return DXG_VMBUS_CHANNEL_BASE::VmBusSendSyncMessageStatusReturn(
+             this,
+             *((unsigned __int8 **)a2 + 1),
+             *(struct DXGKVMB_COMMAND_BASE **)a2,
+             *((_DWORD *)a2 + 4));
+  }
+  *(_DWORD *)(*(_QWORD *)a2 + 12LL) |= 0x100u;
+  return DXG_VMBUS_CHANNEL_BASE::VmBusSendAsyncMessage(
+           (DXG_VMBUS_CHANNEL_BASE *)this,
+           *((unsigned __int8 **)a2 + 1),
+           *(struct DXGKVMB_COMMAND_BASE **)a2,
+           *((_DWORD *)a2 + 4));
+}

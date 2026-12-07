@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??_GDMMVIDPNTARGETSET@@UEAAPEAXI@Z
+ * Callers:
+ *     ??_EDMMVIDPNTARGETSET@@WEA@EAAPEAXI@Z
+ *     ??_EDMMVIDPNTARGETSET@@WFA@EAAPEAXI@Z
+ * Callees:
+ *     ??1DMMVIDPNTARGETSET@@UEAA@XZ
+ *     ??3?$DXGQUOTAALLOCATOR@$0BAA@$0GNGCEDEG@@@SAXPEAX@Z
+ */
+
+DMMVIDPNTARGETSET *__fastcall DMMVIDPNTARGETSET::`scalar deleting destructor'(DMMVIDPNTARGETSET *this, char a2)
+{
+  DMMVIDPNTARGETSET::~DMMVIDPNTARGETSET(this);
+  if ( (a2 & 1) != 0 )
+  {
+    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(this);
+  }
+  return this;
+}

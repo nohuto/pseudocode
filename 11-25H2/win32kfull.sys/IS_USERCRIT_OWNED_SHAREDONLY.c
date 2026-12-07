@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?IS_USERCRIT_OWNED_SHAREDONLY@@YA_NXZ
+ * Callers:
+ *     ??$DeferrableUnlockObjectAssignment@UtagDESKTOP@@@@YAXPEAPEAUtagDESKTOP@@@Z
+ *     ??$DeferrableUnlockObjectAssignment@UtagWINDOWSTATION@@@@YAXPEAPEAUtagWINDOWSTATION@@@Z
+ *     ??0?$ObjectLock@$$V@?$DomainExclusive@VDLT_HANDLEMANAGER@@@?$DomainShared@$$V@SharedUserCritOnly@@QEAA@XZ
+ *     ??0xxxLeaveSharedEnterExclusiveLeaveReEnterSharedIfRequired@@QEAA@XZ
+ *     ?AllocTouchInputInfo@@YAPEAUHTOUCHINPUT__@@PEAUtagTHREADINFO@@IPEBUtagTOUCHINPUT@@IPEAK@Z
+ *     ?DelayHookFree@@YAXPEAUtagHOOK@@@Z
+ *     _FreeGestureInfo
+ *     _FreeTouchInputInfo
+ *     FreeSpb
+ *     MapDesktop
+ * Callees:
+ *     ?GET_USERCRIT_DISPOSITION@@YA?AW4tagUserCritDisposition@@XZ
+ */
+
+bool IS_USERCRIT_OWNED_SHAREDONLY(void)
+{
+  return (unsigned int)GET_USERCRIT_DISPOSITION() == 1;
+}

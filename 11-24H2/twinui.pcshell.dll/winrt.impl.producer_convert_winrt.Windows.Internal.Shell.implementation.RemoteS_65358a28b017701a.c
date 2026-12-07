@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??0?$producer_convert@URemoteSessionWindowManager@implementation@Shell@Internal@Windows@winrt@@U13456@X@impl@winrt@@QEAA@XZ
+ * Callers:
+ *     ??0?$producers_base@URemoteSessionWindowManager@implementation@Shell@Internal@Windows@winrt@@V?$tuple@URemoteSessionWindowManager@Shell@Internal@Windows@winrt@@@std@@@impl@winrt@@QEAA@XZ
+ * Callees:
+ *     ??0?$producer@URemoteSessionWindowManager@implementation@Shell@Internal@Windows@winrt@@UIRemoteSessionWindowManager@3456@X@impl@winrt@@QEAA@XZ
+ */
+
+__int64 __fastcall winrt::impl::producer_convert<winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager,winrt::Windows::Internal::Shell::RemoteSessionWindowManager,void>::producer_convert<winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager,winrt::Windows::Internal::Shell::RemoteSessionWindowManager,void>(
+        _QWORD *a1)
+{
+  __int64 v1; // rcx
+
+  winrt::impl::producer<winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager,winrt::Windows::Internal::Shell::IRemoteSessionWindowManager,void>::producer<winrt::Windows::Internal::Shell::implementation::RemoteSessionWindowManager,winrt::Windows::Internal::Shell::IRemoteSessionWindowManager,void>(a1);
+  return v1;
+}

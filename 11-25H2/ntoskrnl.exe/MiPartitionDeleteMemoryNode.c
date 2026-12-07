@@ -1,0 +1,52 @@
+/*
+ * XREFs of MiPartitionDeleteMemoryNode
+ * Callers:
+ *     MiRemovePhysicalMemory
+ * Callees:
+ *     ExAcquireSpinLockExclusive
+ *     MiDeletePartitionPageNode
+ *     MiMakePartitionMemoryBlock
+ *     MiReleaseSpinLockExclusive
+ *     RtlAvlRemoveNode
+ */
+
+void __fastcall MiPartitionDeleteMemoryNode(__int64 a1, __int64 a2, __int64 a3)
+{
+  PVOID *v5; // rsi
+  unsigned __int64 v6; // rdx
+  unsigned __int64 v7; // rcx
+  KIRQL v8; // bl
+
+  if ( (ULONG *)a1 != &MiSystemPartition )
+  {
+    v5 = *(PVOID **)(a1 + 24);
+    if ( v5 )
+    {
+      v6 = a2 & 0x3FFFFFFFFFFFFFFFLL;
+      do
+      {
+        v7 = (unsigned __int64)v5[3] & 0x3FFFFFFFFFFFFFFFLL;
+        if ( v6 >= v7 )
+        {
+          if ( v6 < (unsigned __int64)v5[4] + v7 )
+          {
+            break;
+          }
+          v5 = (PVOID *)v5[1];
+        }
+        else
+        {
+          v5 = (PVOID *)*v5;
+        }
+      }
+      while ( v5 );
+    }
+    v8 = ExAcquireSpinLockExclusive((PEX_SPIN_LOCK)(a1 + 200));
+    RtlAvlRemoveNode((unsigned __int64 *)(a1 + 24), (__int64)v5);
+    *(_QWORD *)(a1 + 18512) -= a3;
+    *(_BYTE *)(a1 + 12) = 1;
+    MiReleaseSpinLockExclusive((_DWORD *)(a1 + 200), v8);
+    MiMakePartitionMemoryBlock(a1);
+    MiDeletePartitionPageNode(v5);
+  }
+}

@@ -1,0 +1,56 @@
+/*
+ * XREFs of ?GetDeferral@CTargetFileRequest@@UEAAJPEAPEAUITargetFileRequestDeferral@Provider@Pickers@Storage@Windows@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$_GetDeferral@VCTargetFileRequestDeferral@@@?$CDeferrableRequest@UITargetFileRequestDeferral@Provider@Pickers@Storage@Windows@@@@IEAAJPEAPEAUITargetFileRequestDeferral@Provider@Pickers@Storage@Windows@@@Z
+ *     ?ClearMessage@StoredCallContextInfo@details@wil@@QEAAXXZ
+ *     ?ContinueOnCurrentThread@?$ActivityBase@VInputDialTelemetry@InputDial@@$00$0EAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA?AVActivityThreadWatcher@2@XZ
+ *     ?GetDeferral@SaveFileToPickerProvider@FilePickerTelemetryDesktop@@QEAAXJ@Z
+ *     ?StopWatching@ThreadFailureCallbackHolder@details@wil@@QEAAXXZ
+ *     __security_check_cookie
+ *     McGenEventWrite_EventWriteTransfer
+ */
+
+__int64 __fastcall CTargetFileRequest::GetDeferral(
+        CTargetFileRequest *this,
+        struct Windows::Storage::Pickers::Provider::ITargetFileRequestDeferral **a2,
+        __int64 a3)
+{
+  unsigned int v5; // edi
+  _BYTE v7[32]; // [rsp+30h] [rbp-78h] BYREF
+  _BYTE v8[24]; // [rsp+50h] [rbp-58h] BYREF
+  int v9; // [rsp+68h] [rbp-40h]
+  _EVENT_DATA_DESCRIPTOR v10; // [rsp+80h] [rbp-28h] BYREF
+
+  if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
+  {
+    McGenEventWrite_EventWriteTransfer(
+      &MICROSOFT_TWINUI_PUBLISHER_Context,
+      &Picker_FileSavePickerUI_TargetFileRequest_Defer,
+      a3,
+      1u,
+      &v10);
+  }
+  *a2 = 0LL;
+  if ( *((_BYTE *)this + 32) )
+  {
+    v5 = -2147483634;
+  }
+  else
+  {
+    v5 = CDeferrableRequest<Windows::Storage::Pickers::Provider::ITargetFileRequestDeferral>::_GetDeferral<CTargetFileRequestDeferral>(
+           (__int64)this + 16,
+           a2);
+  }
+  wil::ActivityBase<InputDial::InputDialTelemetry,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::ContinueOnCurrentThread(
+    (CTargetFileRequest *)((char *)this + 72),
+    (wil::ActivityThreadWatcher *)v7);
+  FilePickerTelemetryDesktop::SaveFileToPickerProvider::GetDeferral((CTargetFileRequest *)((char *)this + 72), v5);
+  if ( v9 )
+  {
+    wil::details::ThreadFailureCallbackHolder::StopWatching((wil::details::ThreadFailureCallbackHolder *)v8);
+  }
+  wil::details::StoredCallContextInfo::ClearMessage((wil::details::StoredCallContextInfo *)v7);
+  return v5;
+}

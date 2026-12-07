@@ -1,0 +1,27 @@
+/*
+ * XREFs of WerpCreateCompletionEvent
+ * Callers:
+ *     RtlReportExceptionEx
+ *     RtlReportExceptionHelper
+ * Callees:
+ *     ZwCreateEvent
+ */
+
+NTSTATUS __fastcall WerpCreateCompletionEvent(HANDLE *a1)
+{
+  _OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+30h] [rbp-38h] BYREF
+
+  *(&ObjectAttributes.Length + 1) = 0;
+  *(&ObjectAttributes.Attributes + 1) = 0;
+  if ( !a1 )
+  {
+    return STATUS_INVALID_PARAMETER_1;
+  }
+  *a1 = 0LL;
+  ObjectAttributes.Length = 48;
+  ObjectAttributes.RootDirectory = 0LL;
+  ObjectAttributes.Attributes = OBJ_INHERIT;
+  *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+  ObjectAttributes.ObjectName = 0LL;
+  return ZwCreateEvent(a1, 0x1F0003u, &ObjectAttributes, NotificationEvent, 0);
+}

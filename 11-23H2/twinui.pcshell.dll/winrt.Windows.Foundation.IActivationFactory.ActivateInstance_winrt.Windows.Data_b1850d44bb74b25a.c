@@ -1,0 +1,48 @@
+/*
+ * XREFs of ??$ActivateInstance@UXmlDocument@Dom@Xml@Data@Windows@winrt@@@IActivationFactory@Foundation@Windows@winrt@@QEBA?AUXmlDocument@Dom@Xml@Data@23@XZ
+ * Callers:
+ *     ?_lambda_invoker_cdecl_@_lambda_e39067982572d3667926157dc9eb0f0a_@@CA@AEBUIActivationFactory@Foundation@Windows@winrt@@@Z
+ *     _anonymous_namespace_::CreateConsentToastXmlDocument
+ * Callees:
+ *     ?throw_hresult@winrt@@YAXUhresult@1@@Z
+ *     ?unconditional_release_ref@IUnknown@Foundation@Windows@winrt@@AEAAXXZ
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+_QWORD *__fastcall winrt::Windows::Foundation::IActivationFactory::ActivateInstance<winrt::Windows::Data::Xml::Dom::XmlDocument>(
+        _QWORD *a1,
+        _QWORD *a2)
+{
+  signed int v3; // eax
+  void (__fastcall ***v4)(_QWORD, void *, _QWORD *); // rax
+  _QWORD *v6; // [rsp+28h] [rbp-20h] BYREF
+  void (__fastcall ***v7)(_QWORD, void *, _QWORD *); // [rsp+30h] [rbp-18h] BYREF
+
+  v6 = a2;
+  v7 = 0LL;
+  v3 = (*(__int64 (__fastcall **)(_QWORD, void (__fastcall ****)(_QWORD, void *, _QWORD *)))(*(_QWORD *)*a1 + 48LL))(
+         *a1,
+         &v7);
+  if ( v3 < 0 )
+  {
+    winrt::throw_hresult(v3);
+  }
+  v4 = v7;
+  if ( v7 )
+  {
+    v6 = 0LL;
+    (**v7)(v7, &winrt::impl::guid_v<winrt::Windows::Data::Xml::Dom::IXmlDocument>, &v6);
+    *a2 = v6;
+    v4 = v7;
+  }
+  else
+  {
+    *a2 = 0LL;
+  }
+  if ( v4 )
+  {
+    winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Windows::Foundation::IUnknown *)&v7);
+  }
+  return a2;
+}

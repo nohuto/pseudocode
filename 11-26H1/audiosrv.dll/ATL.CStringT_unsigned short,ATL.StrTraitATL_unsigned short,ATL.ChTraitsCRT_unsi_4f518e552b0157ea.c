@@ -1,0 +1,146 @@
+/*
+ * XREFs of ?Format@?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@QEAAXPEBGZZ
+ * Callers:
+ *     ?CalculateStaticId@CAppAudioSessionId@@AEAAJXZ
+ *     ?CalculateStaticId@CAudioSessionInstanceId@@AEAAJXZ
+ *     ?GetStreamSwitchId@CAudioSession@@UEAAJPEAPEAG@Z
+ *     ?ToPersistedString@CAudioSessionInstanceId@@QEBAJAEAV?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@H@Z
+ *     ?ToStreamSwitchString@CAudioSessionInstanceId@@QEBAJAEAV?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@@Z
+ *     ?ToString@CAppInstanceId@@QEBAJAEAV?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@@Z
+ * Callees:
+ *     ?AtlThrowImpl@ATL@@YAXJ@Z
+ *     ?Empty@?$CSimpleStringT@G$0A@@ATL@@QEAAXXZ
+ *     ?LoadStringW@?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@QEAAHI@Z
+ *     ?PrepareWrite2@?$CSimpleStringT@G$0A@@ATL@@AEAAXH@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     _invalid_parameter_noinfo
+ *     _vscwprintf
+ *     memcpy_0
+ *     memmove_0
+ *     vswprintf_s
+ */
+
+// Hidden C++ exception states: #wind=2
+const void *ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::Format(
+        const void **a1,
+        const wchar_t *a2,
+        ...)
+{
+  int v4; // eax
+  __int64 v5; // rbp
+  __int64 v6; // rcx
+  __int64 v7; // rcx
+  __int64 v8; // rdi
+  wchar_t *v9; // rbx
+  const void *result; // rax
+  __int64 v11; // r15
+  wchar_t *v12; // rdx
+  __int64 v13; // rax
+  unsigned __int64 v14; // r13
+  unsigned int v15; // [rsp+20h] [rbp-58h]
+  wchar_t *Format[10]; // [rsp+28h] [rbp-50h] BYREF
+  va_list ArgList; // [rsp+90h] [rbp+18h] BYREF
+
+  va_start(ArgList, a2);
+  Format[0] = 0LL;
+  if ( !a2 )
+  {
+    ATL::AtlThrowImpl(-2147024809);
+  }
+  v4 = vscwprintf(a2, ArgList);
+  v5 = v4;
+  if ( v4 == -1 )
+  {
+    ATL::AtlThrowImpl(-2147024882);
+  }
+  v6 = *((_QWORD *)*a1 - 3);
+  if ( !v6 || (v7 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v6 + 32LL))(v6)) == 0 )
+  {
+    v7 = ((__int64 (__fastcall *)(void ***))ATL::g_strmgr[4])(&ATL::g_strmgr);
+    if ( !v7 )
+    {
+      ATL::AtlThrowImpl(-2147467259);
+    }
+  }
+  v13 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v7 + 24LL))(v7);
+  v9 = (wchar_t *)(v13 + 24);
+  Format[0] = (wchar_t *)(v13 + 24);
+  if ( (unsigned __int64)a2 < 0x10000 )
+  {
+    ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::LoadStringW(
+      (ATL::CAtlBaseModule *)Format,
+      (unsigned __int16)a2);
+    v9 = Format[0];
+    goto LABEL_14;
+  }
+  v8 = -1LL;
+  do
+  {
+    ++v8;
+  }
+  while ( a2[v8] );
+  if ( !(_DWORD)v8 )
+  {
+    ATL::CSimpleStringT<unsigned short,0>::Empty((__int64 *)Format);
+    v9 = Format[0];
+    goto LABEL_14;
+  }
+  v15 = *(_DWORD *)(v13 + 8);
+  v14 = a2 - v9;
+  if ( (int)((*(_DWORD *)(v13 + 12) - v8) | (1 - *(_DWORD *)(v13 + 16))) < 0 )
+  {
+    ATL::CSimpleStringT<unsigned short,0>::PrepareWrite2((const void **)Format, v8);
+    v9 = Format[0];
+  }
+  v11 = 2LL * (int)v8;
+  if ( v14 > v15 )
+  {
+    if ( !v11 )
+    {
+      goto LABEL_11;
+    }
+    if ( v9 )
+    {
+      memcpy_0(v9, a2, 2LL * (int)v8);
+      goto LABEL_11;
+    }
+    goto LABEL_26;
+  }
+  v12 = &v9[v14];
+  if ( v11 )
+  {
+    if ( !v9 || !v12 )
+    {
+LABEL_26:
+      *(_DWORD *)_o__errno() = 22;
+      invalid_parameter_noinfo();
+      goto LABEL_11;
+    }
+    memmove_0(v9, v12, 2LL * (int)v8);
+  }
+LABEL_11:
+  if ( (int)v8 < 0 || (int)v8 > *((_DWORD *)v9 - 3) )
+  {
+    ATL::AtlThrowImpl(-2147024809);
+  }
+  *((_DWORD *)v9 - 4) = v8;
+  v9[(unsigned __int64)v11 / 2] = 0;
+LABEL_14:
+  if ( (int)((*((_DWORD *)*a1 - 3) - v5) | (1 - *((_DWORD *)*a1 - 2))) < 0 )
+  {
+    ATL::CSimpleStringT<unsigned short,0>::PrepareWrite2(a1, v5);
+  }
+  vswprintf_s((wchar_t *const)*a1, (int)v5 + 1, v9, ArgList);
+  if ( (int)v5 < 0 || (int)v5 > *((_DWORD *)*a1 - 3) )
+  {
+    ATL::AtlThrowImpl(-2147024809);
+  }
+  *((_DWORD *)*a1 - 4) = v5;
+  result = *a1;
+  *((_WORD *)*a1 + v5) = 0;
+  if ( _InterlockedExchangeAdd((volatile signed __int32 *)v9 - 2, 0xFFFFFFFF) <= 1 )
+  {
+    return (const void *)(*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)v9 - 3) + 8LL))(*((_QWORD *)v9 - 3));
+  }
+  return result;
+}

@@ -1,0 +1,21 @@
+/*
+ * XREFs of PopSetDisplayStatus
+ * Callers:
+ *     NtPowerInformation
+ *     PopPowerInformationInternal
+ * Callees:
+ *     PopAcquireAdaptiveLock
+ *     PopReleaseAdaptiveLock
+ *     PopSetSessionDisplayStatus
+ *     PsGetProcessSessionIdEx
+ */
+
+void __fastcall PopSetDisplayStatus(int a1)
+{
+  unsigned int ProcessSessionId; // ebx
+
+  ProcessSessionId = PsGetProcessSessionIdEx((__int64)KeGetCurrentThread()->ApcState.Process);
+  PopAcquireAdaptiveLock(1);
+  PopSetSessionDisplayStatus(ProcessSessionId, a1, 1);
+  PopReleaseAdaptiveLock();
+}

@@ -1,0 +1,21 @@
+/*
+ * XREFs of ??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA@XZ
+ * Callers:
+ *     ?ApplyInputToSpectreResource@CScenePbrMaterial@@IEAAXPEAUISpectreMaterial@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PEAVCSceneSurfaceMaterialInput@@@Z
+ * Callees:
+ *     ??$_Deallocate@$0BA@@std@@YAXPEAX_K@Z
+ */
+
+void __fastcall std::string::~string(__int64 a1)
+{
+  unsigned __int64 v1; // rdx
+
+  v1 = *(_QWORD *)(a1 + 24);
+  if ( v1 > 0xF )
+  {
+    std::_Deallocate<16>(*(void **)a1, v1 + 1);
+  }
+  *(_QWORD *)(a1 + 16) = 0LL;
+  *(_QWORD *)(a1 + 24) = 15LL;
+  *(_BYTE *)a1 = 0;
+}

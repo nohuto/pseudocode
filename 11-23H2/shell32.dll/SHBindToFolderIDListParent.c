@@ -1,0 +1,17 @@
+/*
+ * XREFs of SHBindToFolderIDListParent
+ * Callers:
+ *     <none>
+ * Callees:
+ *     SHBindToFolderIDListParentEx
+ */
+
+HRESULT __stdcall SHBindToFolderIDListParent(
+        IShellFolder *psfRoot,
+        LPCITEMIDLIST pidl,
+        const IID *const riid,
+        void **ppv,
+        LPCITEMIDLIST *ppidlLast)
+{
+  return SHBindToFolderIDListParentEx(psfRoot, pidl, 0LL, riid, ppv, ppidlLast);
+}

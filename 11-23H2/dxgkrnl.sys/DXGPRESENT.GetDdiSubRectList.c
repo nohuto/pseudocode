@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?GetDdiSubRectList@DXGPRESENT@@QEBAPEAUtagRECT@@I@Z
+ * Callers:
+ *     ?Present@DXGCONTEXT@@QEAAJPEBUDXGK_PRESENT_PARAMS@@PEAVCOREDEVICEACCESS@@PEAVDXGADAPTERSTOPRESETLOCKSHARED@@PEAVCWin32kLocks@@PEAPEAV1@PEAUVIDSCH_SUBMIT_DATA_BASE@@@Z
+ *     ?PresentFromCdd@DXGCONTEXT@@QEAAJPEAU_D3DKMT_SUBMITPRESENTTOHWQUEUE@@IPEAVCOREDEVICEACCESS@@PEAVDXGADAPTERSTOPRESETLOCKSHARED@@PEAPEAV1@@Z
+ * Callees:
+ *     <none>
+ */
+
+struct tagRECT *__fastcall DXGPRESENT::GetDdiSubRectList(DXGPRESENT *this, unsigned int a2)
+{
+  if ( a2 >= *((_DWORD *)this + 17) && a2 )
+  {
+    return 0LL;
+  }
+  else
+  {
+    return (struct tagRECT *)*((_QWORD *)this + a2 + 28);
+  }
+}

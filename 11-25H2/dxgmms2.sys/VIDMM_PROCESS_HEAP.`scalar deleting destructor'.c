@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??_GVIDMM_PROCESS_HEAP@@UEAAPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1VIDMM_PROCESS_HEAP@@UEAA@XZ
+ *     ??3@YAXPEAX@Z
+ */
+
+VIDMM_PROCESS_HEAP *__fastcall VIDMM_PROCESS_HEAP::`scalar deleting destructor'(VIDMM_PROCESS_HEAP *this, char a2)
+{
+  VIDMM_PROCESS_HEAP::~VIDMM_PROCESS_HEAP(this);
+  if ( (a2 & 1) != 0 )
+  {
+    operator delete(this);
+  }
+  return this;
+}

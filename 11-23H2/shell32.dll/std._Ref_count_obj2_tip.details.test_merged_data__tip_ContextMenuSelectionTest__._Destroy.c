@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?_Destroy@?$_Ref_count_obj2@V?$test_merged_data@U_tip_ContextMenuSelectionTest@@@details@tip@@@std@@EEAAXXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$test_common_data@$00@details@tip@@QEAA@XZ
+ */
+
+void __fastcall std::_Ref_count_obj2<tip::details::test_merged_data<_tip_ContextMenuSelectionTest>>::_Destroy(
+        __int64 a1)
+{
+  tip::details::test_common_data<1>::~test_common_data<1>(a1 + 24);
+}

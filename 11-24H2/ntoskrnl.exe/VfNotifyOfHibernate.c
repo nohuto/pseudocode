@@ -1,0 +1,42 @@
+/*
+ * XREFs of VfNotifyOfHibernate
+ * Callers:
+ *     PopInvokeSystemStateHandler
+ * Callees:
+ *     _guard_dispatch_icall_no_overrides
+ *     VfDisableHalVerifier
+ *     VfIsVerifierExtensionEnabled
+ */
+
+void __fastcall VfNotifyOfHibernate(char a1)
+{
+  int IsVerifierExtensionEnabled; // eax
+  __int64 v2; // rcx
+  int v3; // r8d
+
+  if ( a1 )
+  {
+    if ( ViVerifyDma )
+    {
+      ViEnableAfterHibernate = 1;
+      VfDisableHalVerifier();
+    }
+  }
+  else
+  {
+    if ( !ViEnableAfterHibernate )
+    {
+      return;
+    }
+    ViVerifyDma = 1;
+    ViEnableAfterHibernate = 0;
+  }
+  IsVerifierExtensionEnabled = VfIsVerifierExtensionEnabled();
+  if ( IsVerifierExtensionEnabled == v3 )
+  {
+    if ( ViFnExtensionHiberFunc )
+    {
+      guard_dispatch_icall_no_overrides(v2);
+    }
+  }
+}

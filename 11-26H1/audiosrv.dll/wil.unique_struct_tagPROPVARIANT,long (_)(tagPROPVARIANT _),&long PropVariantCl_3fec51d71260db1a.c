@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?reset@?$unique_struct@UtagPROPVARIANT@@P6AJPEAU1@@Z$1?PropVariantClear@@YAJ0@ZP6AX0@Z$1?PropVariantInit@@YAX0@Z@wil@@QEAAXXZ
+ * Callers:
+ *     ?GetDevicePipeFormat@EffectPack@@QEAAJW4__MIDL___MIDL_itf_audioengineendpoint_0000_0000_0001@@U_GUID@@PEAPEAUtWAVEFORMATEX@@@Z
+ *     MigrateSpatialProperties
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall wil::unique_struct<tagPROPVARIANT,long (*)(tagPROPVARIANT *),&long PropVariantClear(tagPROPVARIANT *),void (*)(tagPROPVARIANT *),&void PropVariantInit(tagPROPVARIANT *)>::reset(
+        PROPVARIANT *a1)
+{
+  __int64 result; // rax
+
+  PropVariantClear(a1);
+  result = 0LL;
+  *(_OWORD *)&a1->vt = 0LL;
+  a1->bstrblobVal.pData = 0LL;
+  return result;
+}

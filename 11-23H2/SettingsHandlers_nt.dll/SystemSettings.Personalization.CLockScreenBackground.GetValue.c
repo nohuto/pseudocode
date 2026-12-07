@@ -1,0 +1,67 @@
+/*
+ * XREFs of ?GetValue@CLockScreenBackground@Personalization@SystemSettings@@UEAAJPEAPEAUIInspectable@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$unique_storage@U?$resource_policy@PEAU_RTL_CRITICAL_SECTION@@P6AXPEAU1@@Z$1?LeaveCriticalSection@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@IEAA@XZ
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ
+ *     ?_InitializeLockScreenInterfaces@CLockScreenBackground@Personalization@SystemSettings@@AEAAJXZ
+ *     ?CreateString@PropValueHelper@DataModel@SystemSettings@@SAJPEBGPEAPEAUIInspectable@@@Z
+ *     ?EnterCriticalSection@wil@@YA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_CRITICAL_SECTION@@P6AXPEAU1@@Z$1?LeaveCriticalSection@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@1@PEAU_RTL_CRITICAL_SECTION@@@Z
+ *     ?GetItemPath@@YAJPEAUIShellItem@@0PEAPEAG@Z
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=3
+__int64 __fastcall SystemSettings::Personalization::CLockScreenBackground::GetValue(
+        SystemSettings::Personalization::CLockScreenBackground *this,
+        struct IInspectable **a2)
+{
+  int ItemPath; // ebx
+  __int64 v5; // rdi
+  __int64 (__fastcall *v6)(__int64, _QWORD, struct IShellItem **, _QWORD, _QWORD); // rbx
+  struct IShellItem *v7; // rcx
+  unsigned __int16 *v9; // [rsp+30h] [rbp-20h] BYREF
+  __int64 v10; // [rsp+38h] [rbp-18h]
+  __int64 v11; // [rsp+40h] [rbp-10h]
+  struct IShellItem *v12; // [rsp+70h] [rbp+20h] BYREF
+  _RTL_CRITICAL_SECTION *v13; // [rsp+78h] [rbp+28h] BYREF
+
+  wil::EnterCriticalSection(&v13, (_RTL_CRITICAL_SECTION *)((char *)this + 312));
+  *a2 = 0LL;
+  if ( *((_QWORD *)this + 36) )
+  {
+    ItemPath = 0;
+  }
+  else
+  {
+    ItemPath = SystemSettings::Personalization::CLockScreenBackground::_InitializeLockScreenInterfaces(this);
+  }
+  v12 = 0LL;
+  if ( ItemPath >= 0 )
+  {
+    v5 = *((_QWORD *)this + 37);
+    v6 = *(__int64 (__fastcall **)(__int64, _QWORD, struct IShellItem **, _QWORD, _QWORD))(*(_QWORD *)v5 + 32LL);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v12);
+    ItemPath = v6(v5, 0LL, &v12, 0LL, 0LL);
+    if ( ItemPath >= 0 )
+    {
+      v9 = 0LL;
+      v10 = 0LL;
+      v11 = 0LL;
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v9);
+      v10 = -1LL;
+      v11 = -1LL;
+      ItemPath = GetItemPath(v7, v12, &v9);
+      if ( ItemPath >= 0 )
+      {
+        ItemPath = SystemSettings::DataModel::PropValueHelper::CreateString(v9, a2);
+      }
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v9);
+    }
+  }
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v12);
+  wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>(&v13);
+  return (unsigned int)ItemPath;
+}

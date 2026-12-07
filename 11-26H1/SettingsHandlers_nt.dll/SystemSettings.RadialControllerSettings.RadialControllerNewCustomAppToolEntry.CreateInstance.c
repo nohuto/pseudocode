@@ -1,0 +1,56 @@
+/*
+ * XREFs of ?CreateInstance@RadialControllerNewCustomAppToolEntry@RadialControllerSettings@SystemSettings@@SAJPEAUHSTRING__@@PEAPEAV123@@Z
+ * Callers:
+ *     ?GetProperty@RadialControllerAddCustomAppToolSetting@RadialControllerSettings@SystemSettings@@MEAAJPEAUHSTRING__@@PEAPEAUIInspectable@@@Z
+ * Callees:
+ *     ??$Make@VRadialControllerNewCustomAppToolEntry@RadialControllerSettings@SystemSettings@@$$V@Details@WRL@Microsoft@@YA?AV?$ComPtr@VRadialControllerNewCustomAppToolEntry@RadialControllerSettings@SystemSettings@@@12@XZ
+ *     ?InternalRelease@?$ComPtr@VCBrailleSelectDeviceSetting@Accessibility@SystemSettings@@@WRL@Microsoft@@IEAAKXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?Set@HString@Wrappers@WRL@Microsoft@@QEAAJAEBQEAUHSTRING__@@@Z
+ */
+
+__int64 __fastcall SystemSettings::RadialControllerSettings::RadialControllerNewCustomAppToolEntry::CreateInstance(
+        HSTRING a1,
+        struct SystemSettings::RadialControllerSettings::RadialControllerNewCustomAppToolEntry **a2)
+{
+  unsigned int v3; // ebx
+  __int64 v4; // rdx
+  __int64 v5; // r9
+  int v6; // eax
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  HSTRING v9; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v10; // [rsp+38h] [rbp+10h] BYREF
+
+  v9 = a1;
+  *a2 = 0LL;
+  Microsoft::WRL::Details::Make<SystemSettings::RadialControllerSettings::RadialControllerNewCustomAppToolEntry,>((__int64)&v10);
+  if ( v10 )
+  {
+    v6 = Microsoft::WRL::Wrappers::HString::Set((HSTRING *)(v10 + 248), &v9);
+    v3 = v6;
+    if ( v6 >= 0 )
+    {
+      v3 = 0;
+      *(_DWORD *)(v10 + 320) = -1;
+      *a2 = (struct SystemSettings::RadialControllerSettings::RadialControllerNewCustomAppToolEntry *)v10;
+      v10 = 0LL;
+      goto LABEL_7;
+    }
+    v5 = (unsigned int)v6;
+    v4 = 37LL;
+  }
+  else
+  {
+    v3 = -2147024882;
+    v4 = 35LL;
+    v5 = 2147942414LL;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    v4,
+    (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\radialcontrollernewcustomapptoolentry.cpp",
+    (const char *)v5);
+LABEL_7:
+  Microsoft::WRL::ComPtr<SystemSettings::Accessibility::CBrailleSelectDeviceSetting>::InternalRelease(&v10);
+  return v3;
+}

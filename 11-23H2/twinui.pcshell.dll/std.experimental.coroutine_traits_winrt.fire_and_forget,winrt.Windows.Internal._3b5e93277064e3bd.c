@@ -1,0 +1,96 @@
+/*
+ * XREFs of ?unhandled_exception@promise_type@?$coroutine_traits@Ufire_and_forget@winrt@@PEAUSnapFlyoutInstance@implementation@SnapComponent@Shell@Internal@Windows@2@@experimental@std@@QEBAXXZ
+ * Callers:
+ *     _CActionCenterExperienceManager::CreateDisplayMonitorInfoCollectionAsync$_ResumeCoro$1_::_1_::catch$7
+ *     _CActionCenterExperienceManager::DismissRequested$_ResumeCoro$1_::_1_::catch$18
+ *     _CActionCenterExperienceManager::ShowRequested$_ResumeCoro$1_::_1_::catch$19
+ *     _CAppThumbnailWindow::StartSwitchGestureOperationAsync$_ResumeCoro$1_::_1_::catch$22
+ *     _CControlCenterExperienceManager::CreateDisplayMonitorInfoCollectionAsync$_ResumeCoro$1_::_1_::catch$23
+ *     _CControlCenterExperienceManager::DismissRequested$_ResumeCoro$1_::_1_::catch$18
+ *     _CControlCenterExperienceManager::OnDisplayMonitorInfoChangedAsync$_ResumeCoro$1_::_1_::catch$7
+ *     _CControlCenterExperienceManager::PrelaunchExperienceAsync$_ResumeCoro$1_::_1_::catch$29
+ *     _CControlCenterExperienceManager::ShowRequested$_ResumeCoro$1_::_1_::catch$19
+ *     _CJumpViewExperienceManager::DismissRequested$_ResumeCoro$1_::_1_::catch$7
+ *     _CLauncherTipContextMenu::RunMigrationTasksAsyncHelper$_ResumeCoro$1_::_1_::catch$5
+ *     _CMultitaskingViewManager::DismissRequested$_ResumeCoro$1_::_1_::catch$9
+ *     _CMultitaskingViewManager::DismissRequestedVirtualDesktopSwitcher$_ResumeCoro$1_::_1_::catch$9
+ *     _CMultitaskingViewManager::ShowRequested$_ResumeCoro$1_::_1_::catch$16
+ *     _CMultitaskingViewManager::ShowRequestedVirtualDesktopSwitcher$_ResumeCoro$1_::_1_::catch$16
+ *     _CopilotHotkeyManager::CancelHoldAsync$_ResumeCoro$1_::_1_::catch$9
+ *     _CopilotHotkeyManager::MonitorForCopilotExtendedSignals$_ResumeCoro$1_::_1_::catch$11
+ *     _CopilotHotkeyManager::TryInvokeCopilotFromHardwareKeyAsync$_ResumeCoro$1_::_1_::catch$5
+ *     _CopilotHotkeyManager::TryInvokeCopilotOrCustomAppFromHardwareKeyAsync$_ResumeCoro$1_::_1_::catch$12
+ *     _CopilotHotkeyManager::TrySendingCopilotHardwareKeyLongPressSignal$_ResumeCoro$1_::_1_::catch$19
+ *     _CStartExperienceManager::CreateDisplayMonitorInfoCollectionAsync$_ResumeCoro$1_::_1_::catch$23
+ *     _CStartExperienceManager::OnDisplayMonitorInfoChangedAsync$_ResumeCoro$1_::_1_::catch$7
+ *     _CToastCenterExperienceManager::OnDisplayMonitorInfoChangedAsync$_ResumeCoro$1_::_1_::catch$7
+ *     _CToastCenterExperienceManager::RegisterForDisplayMonitorInfoChangedAsync$_ResumeCoro$1_::_1_::catch$9
+ *     _CVirtualTouchpadExperienceManager::DismissRequested$_ResumeCoro$1_::_1_::catch$7
+ *     _CVirtualTouchpadExperienceManager::ShowRequested$_ResumeCoro$1_::_1_::catch$7
+ *     _GamingOverlayExperienceManager::UnregisterFromXusbConnectionEventsOnBackground$_ResumeCoro$1_::_1_::catch$8
+ *     _JointResize::TagViewWithLogoAsync$_ResumeCoro$1_::_1_::catch$25
+ *     _MultitaskingViewGestureHandler::CacheMonitorInfoCollectionAsync$_ResumeCoro$1_::_1_::catch$8
+ *     _MultitaskingViewGestureHandler::InitiateSwipeDownAsync$_ResumeCoro$1_::_1_::catch$12
+ *     _SnapFlyoutHost::HideAsync$_ResumeCoro$1_::_1_::catch$12
+ *     _SnapFlyoutHost::InternalShutdownAsync$_ResumeCoro$1_::_1_::catch$17
+ *     _SnapFlyoutHost::ShowFlyoutAsync$_ResumeCoro$1_::_1_::catch$8
+ *     _SnapFlyoutHost::ShowSnapBarAsync$_ResumeCoro$1_::_1_::catch$6
+ *     _SnapFlyoutHost::ShowSnapBarOnMonitorAsync$_ResumeCoro$1_::_1_::catch$9
+ *     _SnapFlyoutHost::ShutdownSnapFlyoutsAsync$_ResumeCoro$1_::_1_::catch$17
+ *     _SnapInteraction::SendTelemetryAsync$_ResumeCoro$1_::_1_::catch$6
+ *     _TouchEdgeGripperHost::CreateGripperWindowAsync$_ResumeCoro$1_::_1_::catch$23
+ *     _TouchEdgeGripperHost::DismissGripperWindowAsync$_ResumeCoro$1_::_1_::catch$24
+ *     _TouchEdgeGripperHost::HideGripperAsync$_ResumeCoro$1_::_1_::catch$8
+ *     _TouchEdgeGripperHost::NotifyGripperDismissedIfNecessaryAsync$_ResumeCoro$1_::_1_::catch$6
+ *     _TouchEdgeGripperHost::NotifyGripperPressedAsync$_ResumeCoro$1_::_1_::catch$6
+ *     _TouchEdgeGripperHost::ShowGripperAsync$_ResumeCoro$1_::_1_::catch$7
+ *     _VirtualDesktopSwitcherHost::DismissAsync$_ResumeCoro$1_::_1_::catch$6
+ *     _winrt::impl::await_adapter_winrt::Windows::Foundation::IAsyncOperation_winrt::Windows::Foundation::IReference_bool_____::cancel_asynchronously$_ResumeCoro$1_::_1_::catch$6
+ *     _winrt::impl::await_adapter_winrt::Windows::Foundation::IAsyncOperationWithProgress_unsigned_int_unsigned_int___::cancel_asynchronously$_ResumeCoro$1_::_1_::catch$6
+ *     _winrt::impl::await_adapter_winrt::Windows::Foundation::IAsyncOperationWithProgress_winrt::Windows::Management::Deployment::DeploymentResult_winrt::Windows::Management::Deployment::DeploymentProgress___::cancel_asynchronously$_ResumeCoro$1_::_1_::catch$7
+ *     _winrt::Windows::Internal::Shell::implementation::AppBackupListener::BackupAppAsync$_ResumeCoro$1_::_1_::catch$15
+ *     _winrt::Windows::Internal::Shell::implementation::AppBackupListener::BackupAppAsyncWithRetry$_ResumeCoro$1_::_1_::catch$19
+ *     _winrt::Windows::Internal::Shell::implementation::AppBackupListener::BackupDeviceMetaDataAsync$_ResumeCoro$1_::_1_::catch$13
+ *     _winrt::Windows::Internal::Shell::implementation::AppBackupListener::InitializeAppBackupListenerAsync$_ResumeCoro$1_::_1_::catch$13
+ *     _winrt::Windows::Internal::Shell::implementation::AppBackupListener::OnTileAdded$_ResumeCoro$1_::_1_::catch$20
+ *     _winrt::Windows::Internal::Shell::implementation::AppBackupListener::OnTileChanged$_ResumeCoro$1_::_1_::catch$15
+ *     _winrt::Windows::Internal::Shell::implementation::AppBackupListener::OnTileRemoved$_ResumeCoro$1_::_1_::catch$16
+ *     _winrt::Windows::Internal::Shell::implementation::DashboardManager::DismissDashboardAsync$_ResumeCoro$1_::_1_::catch$26
+ *     _winrt::Windows::Internal::Shell::implementation::DashboardManager::OnTaskbarSettingChanged$_ResumeCoro$1_::_1_::catch$3
+ *     _winrt::Windows::Internal::Shell::implementation::DashboardManager::RaiseStartUpEvent$_ResumeCoro$1_::_1_::catch$8
+ *     _winrt::Windows::Internal::Shell::implementation::DashboardManager::RunWidgetCanvasDelayedInitializeAsync$_ResumeCoro$1_::_1_::catch$57
+ *     _winrt::Windows::Internal::Shell::implementation::DashboardManager::ShowDashboardAsync$_ResumeCoro$1_::_1_::catch$48
+ *     _winrt::Windows::Internal::Shell::implementation::DashboardManager::ToggleDashboardVisibilityAsync$_ResumeCoro$1_::_1_::catch$26
+ *     _winrt::Windows::Internal::Shell::implementation::DashboardManager::TryUpdatePrelaunchSettingsAsync$_ResumeCoro$1_::_1_::catch$6
+ *     _winrt::Windows::Internal::Shell::implementation::DashboardManager::UpdateWidgetsTelemetryAsync$_ResumeCoro$1_::_1_::catch$22
+ *     _winrt::Windows::Internal::Shell::implementation::DashboardManager::VerifyAndActivateAppAsync$_ResumeCoro$1_::_1_::catch$74
+ *     _winrt::Windows::Internal::Shell::implementation::DiscoverabilityManager::InitializeAsync$_ResumeCoro$1_::_1_::catch$12
+ *     _winrt::Windows::Internal::Shell::implementation::FocusSessionComponent::InitializeAsync$_ResumeCoro$1_::_1_::catch$12
+ *     _winrt::Windows::Internal::Shell::implementation::ImeContextMenuManager::DismissContextMenu$_ResumeCoro$1_::_1_::catch$7
+ *     _winrt::Windows::Internal::Shell::implementation::ImeContextMenuManager::ShowContextMenu$_ResumeCoro$1_::_1_::catch$7
+ *     _winrt::Windows::Internal::Shell::implementation::MeetAndChatIris::ReportMeetAndChatUsage$_ResumeCoro$1_::_1_::catch$10
+ *     _winrt::Windows::Internal::Shell::implementation::MeetAndChatManager::PerformPostDesktopReadyInitialization$_ResumeCoro$1_::_1_::catch$12
+ *     _winrt::Windows::Internal::Shell::implementation::PinManager::PinItemToTaskbarShimAsync$_ResumeCoro$1_::_1_::catch$25
+ *     _winrt::Windows::Internal::Shell::implementation::SwitchConnectionHandler::CloseCloudPCConnection$_ResumeCoro$1_::_1_::catch$49
+ *     _winrt::Windows::Internal::Shell::implementation::TabProxyWindow::SetAndCreateIconFromGlyphAsync$_ResumeCoro$1_::_1_::catch$15
+ *     _winrt::Windows::Internal::Shell::implementation::TabProxyWindow::SetWindowIconAsync$_ResumeCoro$1_::_1_::catch$35
+ *     _winrt::Windows::Internal::Shell::implementation::TabProxyWindow::SetWindowLivePreviewAsync$_ResumeCoro$1_::_1_::catch$38
+ *     _winrt::Windows::Internal::Shell::implementation::TabProxyWindow::SetWindowThumbnailAsync$_ResumeCoro$1_::_1_::catch$16
+ *     _winrt::Windows::Internal::Shell::implementation::WindowsTracker::final_release$_ResumeCoro$1_::_1_::catch$10
+ *     _winrt::Windows::Internal::Shell::implementation::WindowTabHost::DelayedUpdateActivationTimestamp$_ResumeCoro$1_::_1_::catch$20
+ *     _winrt::Windows::Internal::Shell::implementation::WindowTabHost::InitializeDataAsync$_ResumeCoro$1_::_1_::catch$6
+ *     _winrt::Windows::Internal::Shell::SnapComponent::implementation::DesktopSnapLayoutManager::LaunchSnappedWindowsInternalAsync$_ResumeCoro$1_::_1_::catch$24
+ *     _winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance::ShowFlyoutAsync$_ResumeCoro$1_::_1_::catch$14
+ *     _XamlLauncher::LauncherDismissRequested$_ResumeCoro$1_::_1_::catch$34
+ *     _XamlLauncher::LauncherShowRequested$_ResumeCoro$1_::_1_::catch$14
+ *     _XamlLauncher::SearchDismissRequested$_ResumeCoro$1_::_1_::catch$15
+ *     _XamlLauncher::SearchShowRequested$_ResumeCoro$1_::_1_::catch$12
+ * Callees:
+ *     ?terminate@winrt@@YAXXZ
+ */
+
+void __fastcall __noreturn std::experimental::coroutine_traits<winrt::fire_and_forget,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance *>::promise_type::unhandled_exception(
+        winrt *a1)
+{
+  winrt::terminate(a1);
+}

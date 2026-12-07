@@ -1,0 +1,47 @@
+/*
+ * XREFs of RtlInterlockedClearBitRunEx
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+unsigned __int64 __fastcall RtlInterlockedClearBitRunEx(__int64 a1, unsigned __int64 a2, unsigned __int64 a3)
+{
+  volatile signed __int32 *v4; // r10
+  __int64 v5; // r8
+  unsigned __int64 result; // rax
+
+  v4 = (volatile signed __int32 *)(*(_QWORD *)(a1 + 8) + 4 * (a2 >> 5));
+  v5 = a2 & 0x1F;
+  result = v5 + a3;
+  if ( v5 + a3 <= 0x20 )
+  {
+    if ( a3 == 32 )
+    {
+      *v4 = 0;
+      return result;
+    }
+    result = (unsigned int)~(((1 << a3) - 1) << v5);
+    goto LABEL_4;
+  }
+  if ( (a2 & 0x1F) != 0 )
+  {
+    result = (unsigned int)~(((1 << (32 - (a2 & 0x1F))) - 1) << v5);
+    _InterlockedAnd(v4, result);
+    a3 -= 32 - (unsigned int)(a2 & 0x1F);
+    ++v4;
+  }
+  while ( a3 >= 0x20 )
+  {
+    *v4++ = 0;
+    a3 -= 32LL;
+  }
+  if ( a3 )
+  {
+    result = (unsigned int)(-1 << a3);
+LABEL_4:
+    _InterlockedAnd(v4, result);
+  }
+  return result;
+}

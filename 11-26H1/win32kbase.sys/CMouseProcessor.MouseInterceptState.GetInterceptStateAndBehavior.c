@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?GetInterceptStateAndBehavior@MouseInterceptState@CMouseProcessor@@QEBA_NPEAW4_MOUSE_PREINTERCEPT_BEHAVIOR@@@Z
+ * Callers:
+ *     IsMouseInterceptEnabled
+ * Callees:
+ *     ApiSetEdtionGetInputDesktopId
+ */
+
+char __fastcall CMouseProcessor::MouseInterceptState::GetInterceptStateAndBehavior(
+        PULONG_PTR PushLock,
+        enum _MOUSE_PREINTERCEPT_BEHAVIOR *a2)
+{
+  __int64 v4; // rcx
+  char v5; // bl
+  unsigned __int64 v7; // rbx
+
+  if ( a2 )
+  {
+    *(_DWORD *)a2 = 0;
+  }
+  KeEnterCriticalRegion();
+  ExAcquirePushLockSharedEx(PushLock, 0);
+  if ( *((_BYTE *)PushLock + 8) && (v7 = PushLock[2], v7 == ApiSetEdtionGetInputDesktopId(v4)) )
+  {
+    v5 = 1;
+    if ( a2 )
+    {
+      *(_DWORD *)a2 = *((_DWORD *)PushLock + 3);
+    }
+  }
+  else
+  {
+    v5 = 0;
+  }
+  ExReleasePushLockSharedEx(PushLock, 0);
+  KeLeaveCriticalRegion();
+  return v5;
+}

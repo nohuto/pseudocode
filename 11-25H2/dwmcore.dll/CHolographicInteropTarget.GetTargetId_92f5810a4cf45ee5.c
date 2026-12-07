@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?GetTargetId@CHolographicInteropTarget@@WFA@EBAAEBUtagCOMPOSITION_TARGET_ID@@XZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GetTargetId@CHolographicInteropTarget@@UEBAAEBUtagCOMPOSITION_TARGET_ID@@XZ
+ */
+
+const struct tagCOMPOSITION_TARGET_ID *__fastcall CHolographicInteropTarget::GetTargetId(__int64 a1)
+{
+  return CHolographicInteropTarget::GetTargetId((CHolographicInteropTarget *)(a1 - 80));
+}

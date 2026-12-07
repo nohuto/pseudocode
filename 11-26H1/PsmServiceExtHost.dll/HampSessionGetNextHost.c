@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?HampSessionGetNextHost@@YAPEAU_RM_HAM_ACTIVITY_HOST@@PEAU1@@Z
+ * Callers:
+ *     ?HampManagerOnDplKeyStateChanged@@YAJPEAU_HOST_ACTIVITY_MANAGER@@PEAU_EDP_DPL_WNF_KEYS_STATE_DATA@@@Z
+ *     ?HampSessionTerminate@@YAJPEAU_HAM_SESSION@@W4_HAM_TERMINATE_TYPE@@W4_HAM_TERMINATE_REASON@@PEAU_HAM_CLIENT_CONTEXT@@K@Z
+ * Callees:
+ *     ?HampHostEnumerateHostsInNode@@YAPEAU_RM_HAM_ACTIVITY_HOST@@PEAU_HAM_RC_TREE_NODE@@W4_HAM_HIERARCHY_DEPTH@@PEAU1@@Z
+ */
+
+struct _RM_HAM_ACTIVITY_HOST *__fastcall HampSessionGetNextHost(struct _RM_HAM_ACTIVITY_HOST *a1)
+{
+  return HampHostEnumerateHostsInNode(
+           *(_RTL_SRWLOCK **)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)a1 + 99) + 88LL) + 88LL) + 160LL),
+           1,
+           (__int64)a1);
+}

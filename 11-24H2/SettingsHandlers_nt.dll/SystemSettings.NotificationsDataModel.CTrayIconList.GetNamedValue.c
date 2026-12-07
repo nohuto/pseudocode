@@ -1,0 +1,48 @@
+/*
+ * XREFs of ?GetNamedValue@CTrayIconList@NotificationsDataModel@SystemSettings@@UEAAJPEAUHSTRING__@@PEAPEAUIInspectable@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?CreateBoolean@PropValueHelper@DataModel@SystemSettings@@SAJEPEAPEAUIInspectable@@@Z
+ *     ?CreateString@PropValueHelper@DataModel@SystemSettings@@SAJPEBGPEAPEAUIInspectable@@@Z
+ *     ?IsHstringEqual@DataModel@SystemSettings@@YA_NPEAUHSTRING__@@PEBG@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+__int64 __fastcall SystemSettings::NotificationsDataModel::CTrayIconList::GetNamedValue(
+        SystemSettings::NotificationsDataModel::CTrayIconList *this,
+        SystemSettings::DataModel *a2,
+        struct IInspectable **a3)
+{
+  const unsigned __int16 *v6; // r8
+  int Boolean; // ebx
+  __int64 v8; // rdx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  *a3 = 0LL;
+  if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_18035F5A0, (const unsigned __int16 *)a3) )
+  {
+    Boolean = SystemSettings::DataModel::PropValueHelper::CreateBoolean(*((_BYTE *)this + 296), a3);
+    if ( Boolean < 0 )
+    {
+      v8 = 514LL;
+LABEL_4:
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        v8,
+        (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\notifications\\taskbar.cpp",
+        (const char *)(unsigned int)Boolean);
+      return (unsigned int)Boolean;
+    }
+  }
+  else if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_18035F5B0, v6) )
+  {
+    Boolean = SystemSettings::DataModel::PropValueHelper::CreateString(&LocaleName, a3);
+    if ( Boolean < 0 )
+    {
+      v8 = 519LL;
+      goto LABEL_4;
+    }
+  }
+  return 0LL;
+}

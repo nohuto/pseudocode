@@ -1,0 +1,48 @@
+/*
+ * XREFs of ?Invoke@__abi_PointerToMemberWeakRefCapture@?1???$?0VGuidedSnapAssistViewController@@P8IXamlMultitaskingViewController@@E$AAAXPE$AAUISwitchItem@Multitasking@ComposableShell@Internal@Windows@@@Z@ItemInvokedEventHandler@Switcher@Experiences@ComposableShell@WindowsInternal@@QE$AAA@PE$AAVGuidedSnapAssistViewController@@P8IXamlMultitaskingViewController@@E$AAAXPE$AAUISwitchItem@Multitasking@5Internal@Windows@@@ZW4CallbackContext@Platform@@_N@Z@UEAAX1@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?__abi_winrt_cast_to@@YAPE$AAVObject@Platform@@_NPE$AAV12@AEBU_GUID@@@Z
+ *     ?__abi_winrt_ptr_ctor@@YAPEAXQE$ADVObject@Platform@@@Z
+ *     ?__abi_winrt_ptr_dtor@@YAXQE$ADVObject@Platform@@@Z
+ *     ?Resolve@IWeakReference@Details@Platform@@UE$AAAPE$AAVObject@3@PEAVGuid@3@@Z
+ *     _CxxThrowException_0
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=6
+void __fastcall `WindowsInternal::ComposableShell::Experiences::Switcher::ItemInvokedEventHandler::ItemInvokedEventHandler'::`2'::__abi_PointerToMemberWeakRefCapture::Invoke(
+        __int64 a1,
+        __int64 a2)
+{
+  CWin32ApplicationView *v4; // rbx
+  CWin32ApplicationView *v5; // rdi
+  CWin32ApplicationView *v6; // rbx
+  __int64 pExceptionObject; // [rsp+40h] [rbp+8h] BYREF
+  CWin32ApplicationView *v8; // [rsp+50h] [rbp+18h]
+  __int64 Exception; // [rsp+58h] [rbp+20h]
+
+  v4 = (CWin32ApplicationView *)Platform::Details::IWeakReference::Resolve(
+                                  *(_QWORD *)(a1 + 8),
+                                  (__int64)&_uuidof__AVGuidedSnapAssistViewController__);
+  pExceptionObject = (__int64)v4;
+  v5 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v4);
+  v8 = v5;
+  __abi_winrt_ptr_dtor(v4);
+  if ( !v5 )
+  {
+    Exception = Platform::Details::Heap::AllocateException(104LL, 144LL);
+    Exception = Platform::DisconnectedException::DisconnectedException(Exception);
+    pExceptionObject = __abi_winrt_ptr_ctor(Exception);
+    throw (Platform::DisconnectedException **)&pExceptionObject;
+  }
+  v6 = (CWin32ApplicationView *)__abi_winrt_cast_to(
+                                  0,
+                                  (__int64 (__fastcall ***)(_QWORD, __int64, __int64 *))v5,
+                                  (__int64)&_uuidof__AVGuidedSnapAssistViewController__);
+  pExceptionObject = (__int64)v6;
+  (*(void (__fastcall **)(char *, __int64))(a1 + 16))((char *)v6 + *(int *)(a1 + 24), a2);
+  __abi_winrt_ptr_dtor(v6);
+  __abi_winrt_ptr_dtor(v5);
+}

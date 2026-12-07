@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?QueryService@CTargetViewSizePreference@@UEAAJAEBU_GUID@@0PEAPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIUnknown@@@WRL@Microsoft@@IEAAKXZ
+ *     ?SiteUnk@CWRLObjectWithGITSite@@IEAA?AV?$ComPtr@UIUnknown@@@WRL@Microsoft@@XZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CTargetViewSizePreference::QueryService(
+        CTargetViewSizePreference *this,
+        const struct _GUID *a2,
+        const struct _GUID *a3,
+        void **a4)
+{
+  __int64 v5; // rax
+  char *v8; // rcx
+  unsigned __int32 Service; // ebx
+  IUnknown **v10; // rax
+  __int64 v12[3]; // [rsp+20h] [rbp-18h] BYREF
+
+  v5 = *(_QWORD *)&a2->Data1 - *(_QWORD *)&SID_LaunchTargetViewSizePreference.Revision;
+  if ( *(_QWORD *)&a2->Data1 == *(_QWORD *)&SID_LaunchTargetViewSizePreference.Revision )
+  {
+    v5 = *(_QWORD *)a2->Data4 - *(_QWORD *)SID_LaunchTargetViewSizePreference.SubAuthority;
+  }
+  v8 = (char *)this - 40;
+  if ( v5 )
+  {
+    v10 = (IUnknown **)CWRLObjectWithGITSite::SiteUnk((__int64)v8, v12);
+    Service = IUnknown_QueryService(*v10, a2, a3, a4);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(v12);
+  }
+  else
+  {
+    return (**(unsigned int (__fastcall ***)(char *, const struct _GUID *, void **))v8)(v8, a3, a4);
+  }
+  return Service;
+}

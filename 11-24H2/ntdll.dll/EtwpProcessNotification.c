@@ -1,0 +1,77 @@
+/*
+ * XREFs of EtwpProcessNotification
+ * Callers:
+ *     EtwDeliverDataBlock
+ * Callees:
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     EtwpProcessInternalNotification
+ *     EtwProcessPrivateLoggerRequest
+ *     EtwpUpdateEnableInfoAndCallback
+ *     RtlSetThreadSubProcessTag
+ */
+
+__int64 __fastcall EtwpProcessNotification(__int64 a1, __int64 a2, _QWORD *a3, _DWORD *a4, _BYTE *a5)
+{
+  unsigned __int8 v9; // si
+  PVOID v10; // rax
+  int v11; // edx
+  void *v12; // rbp
+  __int16 v13; // ax
+  __int16 v14; // ax
+  __int64 v15; // rax
+  __int64 v17; // rax
+  __int64 v18; // rdx
+
+  v9 = 0;
+  v10 = RtlSetThreadSubProcessTag((PVOID)*(unsigned int *)(a1 + 248));
+  v11 = *(_DWORD *)a2;
+  v12 = v10;
+  v13 = *(_WORD *)(a1 + 86);
+  if ( *(_DWORD *)a2 == 3 )
+  {
+    v14 = v13 & 0x3FFF;
+    if ( v14 == 3 || v14 == 2 )
+    {
+      if ( *(__int16 *)(a2 + 78) < 0 && PrivateLoggerNotificationEntry )
+      {
+        v15 = *(_QWORD *)(PrivateLoggerNotificationEntry + 88);
+      }
+      else
+      {
+        v15 = *(_QWORD *)(a1 + 88);
+      }
+      *a3 = v15;
+      *(_QWORD *)(a2 + 24) = v15;
+      EtwpUpdateEnableInfoAndCallback(a1, a2);
+      *a5 = 1;
+    }
+  }
+  else if ( v11 == 4 )
+  {
+    if ( (v13 & 0x3FFF) == 3 || (v13 & 0x3FFF) == 2 )
+    {
+      *a3 = *(_QWORD *)(a1 + 88);
+      *a4 = EtwProcessPrivateLoggerRequest(a2);
+      v9 = 1;
+      *a5 = 1;
+    }
+  }
+  else if ( (v13 & 0x3FFF) == v11 )
+  {
+    v17 = *(_QWORD *)(a1 + 88);
+    *(_QWORD *)(a2 + 24) = v17;
+    v18 = *(_QWORD *)(a1 + 56);
+    *a3 = v17;
+    *a4 = (*(__int64 (__fastcall **)(__int64, __int64))(a1 + 48))(a2, v18);
+    *a5 = 1;
+  }
+  else if ( (v13 & 0x3FFF) == 0xA
+         && v11 == 7
+         && *(_DWORD *)(a2 + 36) == (unsigned int)NtCurrentTeb()->ClientId.UniqueProcess )
+  {
+    *a4 = EtwpProcessInternalNotification(a1, a2);
+    *a5 = 1;
+  }
+  RtlSetThreadSubProcessTag(v12);
+  return v9;
+}

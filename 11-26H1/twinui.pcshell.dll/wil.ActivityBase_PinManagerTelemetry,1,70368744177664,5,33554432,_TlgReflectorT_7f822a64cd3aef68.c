@@ -1,0 +1,59 @@
+/*
+ * XREFs of ?Destroy@?$ActivityBase@VPinManagerTelemetry@@$00$0EAAAAAAAAAAA@$04$0CAAAAAA@U_TlgReflectorTag_Param0IsProviderType@@@wil@@IEAAXXZ
+ * Callers:
+ *     ??1PinManagerPinItemFromTrustedCaller@PinManagerTelemetry@@QEAA@XZ
+ *     ??1PinManagerRequestPinItem@PinManagerTelemetry@@QEAA@XZ
+ *     ??1PinManagerUnpinTaskbarItem@PinManagerTelemetry@@QEAA@XZ
+ *     ??1PinManagerUpdatePinnedTaskbarItem@PinManagerTelemetry@@QEAA@XZ
+ * Callees:
+ *     ??1CAutoSRWExclusiveLock@@QEAA@XZ
+ *     ?LockExclusive@?$ActivityBase@VTaskbarLogging@@$00$0CAAAAAAAAAAA@$04$0CAAAAAA@U_TlgReflectorTag_Param0IsProviderType@@@wil@@AEAA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@2@XZ
+ *     ?reset@?$shared_object@V?$ActivityData@VPinManagerTelemetry@@U_TlgReflectorTag_Param0IsProviderType@@@?$ActivityBase@VPinManagerTelemetry@@$00$0EAAAAAAAAAAA@$04$0BAAAAAA@U_TlgReflectorTag_Param0IsProviderType@@@wil@@@details@wil@@QEAAXXZ
+ *     ?SetStopResult@?$ActivityData@VPinManagerTelemetry@@U_TlgReflectorTag_Param0IsProviderType@@@?$ActivityBase@VPinManagerTelemetry@@$00$0EAAAAAAAAAAA@$04$0CAAAAAA@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA_NJPEAJ@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+void __fastcall wil::ActivityBase<PinManagerTelemetry,1,70368744177664,5,33554432,_TlgReflectorTag_Param0IsProviderType>::Destroy(
+        volatile signed __int32 **a1)
+{
+  volatile signed __int32 **v1; // rdi
+  char v3; // si
+  volatile signed __int32 *v4; // rcx
+  int v5; // edx
+  RTL_SRWLOCK *v6[3]; // [rsp+20h] [rbp-18h] BYREF
+
+  v1 = a1 + 35;
+  v3 = 1;
+  if ( !a1[35] )
+  {
+    goto LABEL_6;
+  }
+  v6[0] = 0LL;
+  wil::ActivityBase<TaskbarLogging,1,35184372088832,5,33554432,_TlgReflectorTag_Param0IsProviderType>::LockExclusive(
+    (__int64)a1,
+    v6);
+  if ( !*v1 || **v1 != 1 )
+  {
+    v3 = 0;
+    wil::details::shared_object<wil::ActivityBase<PinManagerTelemetry,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::ActivityData<PinManagerTelemetry,_TlgReflectorTag_Param0IsProviderType>>::reset(v1);
+  }
+  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(v6);
+  if ( v3 )
+  {
+LABEL_6:
+    v4 = a1[34];
+    if ( *v4 == 1 )
+    {
+      v5 = -2147024322;
+      if ( *((int *)v4 + 22) < 0 )
+      {
+        v5 = *((_DWORD *)v4 + 22);
+      }
+      wil::ActivityBase<PinManagerTelemetry,1,70368744177664,5,33554432,_TlgReflectorTag_Param0IsProviderType>::ActivityData<PinManagerTelemetry,_TlgReflectorTag_Param0IsProviderType>::SetStopResult(
+        (__int64)v4,
+        v5,
+        (int *)v6);
+      (*((void (__fastcall **)(volatile signed __int32 **))*a1 + 1))(a1);
+    }
+  }
+}

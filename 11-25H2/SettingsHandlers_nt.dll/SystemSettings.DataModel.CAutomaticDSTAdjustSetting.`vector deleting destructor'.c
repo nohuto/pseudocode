@@ -1,0 +1,20 @@
+/*
+ * XREFs of ??_ECAutomaticDSTAdjustSetting@DataModel@SystemSettings@@UEAAPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1CAutomaticDSTAdjustSetting@DataModel@SystemSettings@@UEAA@XZ
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z
+ */
+
+SystemSettings::DataModel::CAutomaticDSTAdjustSetting *__fastcall SystemSettings::DataModel::CAutomaticDSTAdjustSetting::`vector deleting destructor'(
+        SystemSettings::DataModel::CAutomaticDSTAdjustSetting *this,
+        char a2)
+{
+  SystemSettings::DataModel::CAutomaticDSTAdjustSetting::~CAutomaticDSTAdjustSetting(this);
+  if ( (a2 & 1) != 0 )
+  {
+    operator delete(this);
+  }
+  return this;
+}

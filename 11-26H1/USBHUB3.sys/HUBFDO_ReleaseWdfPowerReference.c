@@ -1,0 +1,29 @@
+/*
+ * XREFs of HUBFDO_ReleaseWdfPowerReference
+ * Callers:
+ *     HUBHSM_SendingInterruptTransfer
+ *     HUBHSM_SendingInterruptTransferAfterResettingPipe
+ *     HUBHSM_SignalingPnPPowerEventOnPendingStop
+ *     HUBHSM_WaitingForDevicesToReleaseReferenceOnD0ExitFinalFromReset
+ *     HUBHSM_WaitingForEnableInterruptsOnSx
+ * Callees:
+ *     _guard_dispatch_icall
+ */
+
+void __fastcall HUBFDO_ReleaseWdfPowerReference(__int64 a1)
+{
+  KIRQL v2; // bl
+
+  if ( (*(_DWORD *)(a1 + 40) & 0x4000) != 0 )
+  {
+    v2 = KfRaiseIrql(2u);
+    (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, _QWORD, _QWORD, __int64, const char *))(WdfFunctions_01015 + 3512))(
+      WdfDriverGlobals,
+      *(_QWORD *)(a1 + 16),
+      0LL,
+      2645LL,
+      "onecore\\drivers\\wdm\\usb\\usb3\\hub\\src\\hubfdo.c");
+    KeLowerIrql(v2);
+    _InterlockedAnd((volatile signed __int32 *)(a1 + 40), 0xFFFFBFFF);
+  }
+}

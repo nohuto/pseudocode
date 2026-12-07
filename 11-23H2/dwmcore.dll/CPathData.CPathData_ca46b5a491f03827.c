@@ -1,0 +1,55 @@
+/*
+ * XREFs of ??0CPathData@@QEAA@PEAUID2D1Factory@@V?$span@$$CBE$0?0@gsl@@@Z
+ * Callers:
+ *     ?GetShapeDataCore@CLineGeometry@@MEBAJPEBUD2D_SIZE_F@@PEAVCShapePtr@@@Z
+ *     ?GetSimplifiedPathDataInternal@CShape@@MEBAJPEAPEAVCPathData@@@Z
+ *     ?ProcessSetPath@CPathGeometry@@QEAAJPEAVCResourceTable@@PEBUtagMILCMD_PATHGEOMETRY_SETPATH@@@Z
+ *     ?ProcessSetPathData@CKeyframeAnimation@@QEAAJPEAVCResourceTable@@PEBUtagMILCMD_KEYFRAMEANIMATION_SETPATHDATA@@PEBXI@Z
+ *     ?Simplify@CPathData@@QEBAJPEAPEAV1@@Z
+ *     ?Trim@CTrimPathOperation@@QEAAJPEBVCPathData@@MMMPEAPEAV2@@Z
+ * Callees:
+ *     ??$insert@V?$span_iterator@$$CBE@details@gsl@@$0A@@?$vector@EV?$allocator@E@std@@@std@@QEAA?AV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@E@std@@@std@@@1@V?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@E@std@@@std@@@1@V?$span_iterator@$$CBE@details@gsl@@1@Z
+ *     ?reserve@?$vector@EV?$allocator@E@std@@@std@@QEAAX_K@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CPathData::CPathData(__int64 a1, __int64 a2, SIZE_T *a3)
+{
+  __int64 *v3; // rsi
+  SIZE_T v6; // rbx
+  _BYTE *v7; // r8
+  _QWORD v9[4]; // [rsp+30h] [rbp-48h] BYREF
+  _QWORD v10[4]; // [rsp+50h] [rbp-28h] BYREF
+  __int64 v11; // [rsp+80h] [rbp+8h] BYREF
+
+  v3 = (__int64 *)(a1 + 16);
+  *(_DWORD *)(a1 + 8) = 0;
+  *(_QWORD *)a1 = &CPathData::`vftable';
+  *(_QWORD *)(a1 + 16) = 0LL;
+  *(_QWORD *)(a1 + 24) = 0LL;
+  *(_QWORD *)(a1 + 32) = 0LL;
+  *(_QWORD *)(a1 + 40) = a2;
+  if ( a2 )
+  {
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)a2 + 8LL))(a2);
+  }
+  *(_QWORD *)(a1 + 52) = 0LL;
+  *(_QWORD *)(a1 + 64) = 0LL;
+  *(_BYTE *)(a1 + 72) = 0;
+  v6 = *a3;
+  std::vector<unsigned char>::reserve(v3, *a3);
+  v7 = *(_BYTE **)(a1 + 24);
+  v9[0] = a3[1];
+  v10[0] = v9[0];
+  v10[2] = v9[0];
+  v9[1] = v6 + v9[0];
+  v9[2] = v6 + v9[0];
+  v10[1] = v6 + v9[0];
+  std::vector<unsigned char>::insert<gsl::details::span_iterator<unsigned char const>,0>(
+    v3,
+    &v11,
+    v7,
+    (__int64)v10,
+    (__int64)v9);
+  return a1;
+}

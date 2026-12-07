@@ -1,0 +1,62 @@
+/*
+ * XREFs of HUBREG_WriteStringToDeviceHardwareKey
+ * Callers:
+ *     HUBPDO_EvtDevicePrepareHardware
+ * Callees:
+ *     _guard_dispatch_icall
+ *     WPP_RECORDER_SF_d
+ */
+
+__int64 __fastcall HUBREG_WriteStringToDeviceHardwareKey(__int64 a1, __int64 a2, __int64 a3)
+{
+  __int64 v5; // rax
+  int v6; // ebx
+  USHORT v7; // r9
+  char v9[8]; // [rsp+28h] [rbp-20h]
+  __int64 v10; // [rsp+58h] [rbp+10h] BYREF
+
+  v10 = 0LL;
+  v5 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, _QWORD))(WdfFunctions_01015 + 1632))(
+         WdfDriverGlobals,
+         *(_QWORD *)(a1 + 16));
+  v6 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, __int64, __int64, _QWORD, __int64 *))(WdfFunctions_01015 + 384))(
+         WdfDriverGlobals,
+         v5,
+         1LL,
+         131078LL,
+         0LL,
+         &v10);
+  if ( v6 < 0 )
+  {
+    if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      goto LABEL_8;
+    }
+    v7 = 98;
+    goto LABEL_7;
+  }
+  v6 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, void *, __int64))(WdfFunctions_01015 + 1960))(
+         WdfDriverGlobals,
+         v10,
+         &g_SymbolicName,
+         a3);
+  if ( v6 < 0 && WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  {
+    v7 = 99;
+LABEL_7:
+    *(_DWORD *)v9 = v6;
+    WPP_RECORDER_SF_d(
+      *(PVOID *)(*(_QWORD *)(a1 + 8) + 1432LL),
+      2u,
+      5u,
+      v7,
+      &WPP_8d96bf4c75ea395135242ab09d20af03_Traceguids,
+      *(_QWORD *)v9);
+  }
+LABEL_8:
+  if ( v10 )
+  {
+    (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS))(WdfFunctions_01015 + 1848))(WdfDriverGlobals);
+  }
+  return (unsigned int)v6;
+}

@@ -1,0 +1,70 @@
+/*
+ * XREFs of ??$call@P6A?AUDispatcherQueue@System@Windows@winrt@@AEBUIDispatcherQueueStatics@234@@Z@?$factory_cache_entry@UDispatcherQueue@System@Windows@winrt@@UIDispatcherQueueStatics@234@@impl@winrt@@QEAA?A_P$$QEAP6A?AUDispatcherQueue@System@Windows@2@AEBUIDispatcherQueueStatics@452@@Z@Z
+ * Callers:
+ *     ?GetForCurrentThread@DispatcherQueue@System@Windows@winrt@@SA@XZ
+ * Callees:
+ *     ??$get_runtime_activation_factory_impl@$0A@@impl@winrt@@YA?AUhresult@1@AEBUhstring@param@1@AEBUguid@1@PEAPEAX@Z
+ *     ??0hstring@param@winrt@@QEAA@AEBV?$basic_string_view@GU?$char_traits@G@std@@@std@@@Z
+ *     ??1WidgetCanvasExtension@Widgets@Shell@UI@WindowsUdk@winrt@@QEAA@XZ
+ *     ?check_hresult@winrt@@YA?AUhresult@1@U21@AEBUslim_source_location@impl@1@@Z
+ *     ?unconditional_release_ref@?$com_ptr@Utype@?$abi@UIUnknown@Foundation@Windows@winrt@@X@impl@winrt@@@winrt@@AEAAXXZ
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     WINRT_IMPL_InterlockedPushEntrySList
+ */
+
+__int64 __fastcall winrt::impl::factory_cache_entry<winrt::Windows::System::DispatcherQueue,winrt::Windows::System::IDispatcherQueueStatics>::call<winrt::Windows::System::DispatcherQueue (*)(winrt::Windows::System::IDispatcherQueueStatics const &)>(
+        __int64 a1,
+        __int64 a2,
+        void (__fastcall **a3)(__int64, __int64 *))
+{
+  void (__fastcall ***v6)(_QWORD, _QWORD, _QWORD); // [rsp+20h] [rbp-39h] BYREF
+  signed int v7; // [rsp+28h] [rbp-31h] BYREF
+  __int64 v8; // [rsp+30h] [rbp-29h] BYREF
+  void (__fastcall ***v9)(_QWORD, __int64 *, __int64 *); // [rsp+38h] [rbp-21h] BYREF
+  signed int v10; // [rsp+44h] [rbp-15h] BYREF
+  __int64 v11[3]; // [rsp+48h] [rbp-11h] BYREF
+  unsigned int v12; // [rsp+60h] [rbp+7h] BYREF
+  __int128 v13; // [rsp+68h] [rbp+Fh]
+  __int64 v14[4]; // [rsp+78h] [rbp+1Fh] BYREF
+  __int64 v15; // [rsp+98h] [rbp+3Fh] BYREF
+
+  v8 = a2;
+  v11[0] = (__int64)L"Windows.System.DispatcherQueue";
+  v11[1] = 30LL;
+  winrt::param::hstring::hstring((__int64)v14, v11);
+  v9 = 0LL;
+  v12 = 0;
+  v13 = 0LL;
+  winrt::impl::get_runtime_activation_factory_impl<0>(
+    &v7,
+    v14,
+    (__int64)&winrt::impl::guid_v<winrt::Windows::System::IDispatcherQueueStatics>,
+    (__int64)&v9);
+  winrt::check_hresult(&v10, v7, &v12);
+  v6 = (void (__fastcall ***)(_QWORD, _QWORD, _QWORD))v9;
+  if ( v9 && (v15 = 0LL, (**v9)(v9, &winrt::impl::guid_v<winrt::impl::IAgileObject>, &v15), (v8 = v15) != 0) )
+  {
+    winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref(&v8);
+    v11[2] = (__int64)&qword_1804089D8;
+    _InterlockedIncrement64(&qword_1804089D8);
+    if ( !_InterlockedCompareExchange64(
+            &winrt::impl::factory_cache_entry_v<winrt::Windows::System::DispatcherQueue,winrt::Windows::System::IDispatcherQueueStatics>,
+            (signed __int64)v6,
+            0LL) )
+    {
+      v6 = 0LL;
+      WINRT_IMPL_InterlockedPushEntrySList(&`winrt::impl::get_factory_cache'::`2'::cache, &stru_1804089E0);
+    }
+    (*a3)(
+      a2,
+      &winrt::impl::factory_cache_entry_v<winrt::Windows::System::DispatcherQueue,winrt::Windows::System::IDispatcherQueueStatics>);
+    _InterlockedDecrement64(&qword_1804089D8);
+  }
+  else
+  {
+    (*a3)(a2, (__int64 *)&v6);
+  }
+  winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)&v6);
+  return a2;
+}

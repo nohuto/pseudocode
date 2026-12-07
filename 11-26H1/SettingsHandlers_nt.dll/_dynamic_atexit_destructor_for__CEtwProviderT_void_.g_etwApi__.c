@@ -1,0 +1,18 @@
+/*
+ * XREFs of _dynamic_atexit_destructor_for__CEtwProviderT_void_::g_etwApi__
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 dynamic_atexit_destructor_for__CEtwProviderT_void_::g_etwApi__()
+{
+  __int64 result; // rax
+
+  result = 0LL;
+  CEtwProviderT<void>::g_etwApi = 0LL;
+  xmmword_1803B55F8 = 0uLL;
+  qword_1803B5608 = 0LL;
+  return result;
+}

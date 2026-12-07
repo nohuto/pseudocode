@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?QueryService@ControlPanelLinkSite@@UEAAJAEBU_GUID@@0PEAPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop
+ *     IsEqualGUID
+ */
+
+__int64 __fastcall ControlPanelLinkSite::QueryService(
+        ControlPanelLinkSite *this,
+        struct _GUID *a2,
+        const struct _GUID *a3,
+        void **a4)
+{
+  __int64 v5; // r9
+  unsigned int v6; // r10d
+  __int64 (__fastcall ***v7)(_QWORD, const struct _GUID *, __int64); // r11
+
+  *a4 = 0LL;
+  if ( IsEqualGUID(a2, &IID_IVerifyingTrust) )
+  {
+    return (unsigned int)(**v7)(v7, a3, v5);
+  }
+  return v6;
+}

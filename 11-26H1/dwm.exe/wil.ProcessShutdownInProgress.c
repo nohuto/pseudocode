@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?ProcessShutdownInProgress@wil@@YA_NXZ
+ * Callers:
+ *     ?FlushUsage@FeatureStateManager@details@wil@@QEAAXXZ
+ *     ?QueueBackgroundSRUMUsageReporting@FeatureStateManager@details@wil@@QEAAXIGI@Z
+ *     ?RecordFeatureUsage@FeatureStateManager@details@wil@@QEAAXIW4wil_details_ServiceReportingKind@@_K@Z
+ *     ?Release@?$ProcessLocalStorageData@UProcessLocalData@details_abi@wil@@@details_abi@wil@@QEAAXXZ
+ *     ?Release@?$ProcessLocalStorageData@VFeatureStateData@details_abi@wil@@@details_abi@wil@@QEAAXXZ
+ *     ?WilApiImpl_SubscribeFeatureStateChangeNotification@details@wil@@YAXPEAPEAUFEATURE_STATE_CHANGE_SUBSCRIPTION__@@P6AXPEAX@Z1@Z
+ *     wil::details::_dynamic_atexit_destructor_for__g_featureStateManager__
+ * Callees:
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+bool __fastcall wil::ProcessShutdownInProgress(wil *this)
+{
+  return wil::details::g_processShutdownInProgress
+      || wil::details::g_pfnDllShutdownInProgress && (unsigned __int8)wil::details::g_pfnDllShutdownInProgress(this);
+}

@@ -1,0 +1,91 @@
+/*
+ * XREFs of ?OnViewCloaking@CortanaDesktopExperienceView@@AEAAJXZ
+ * Callers:
+ *     ?OnViewChanged@CortanaDesktopExperienceView@@AEAAJPEAUIShellExperienceView@Experience@Shell@Internal@Windows@@PEAUIShellExperienceViewChangedArg@3456@@Z
+ * Callees:
+ *     ??$?0PEBG@HStringReference@Wrappers@WRL@Microsoft@@QEAA@AEBQEBGUDummy@Details@23@@Z
+ *     ??$ActivateInstance@V?$ComPtr@UIPropertySet@Collections@Foundation@Windows@@@WRL@Microsoft@@@Foundation@Windows@@YAJPEAUHSTRING__@@V?$ComPtrRef@V?$ComPtr@UIPropertySet@Collections@Foundation@Windows@@@WRL@Microsoft@@@Details@WRL@Microsoft@@@Z
+ *     ??$SetValue@E@PropertySetHelper@ShellHelpers@Internal@Windows@@AEAAJPEAUHSTRING__@@P8IPropertyValueStatics@Foundation@3@EAAJEPEAPEAUIInspectable@@@ZE@Z
+ *     ??0PropertySetHelper@ShellHelpers@Internal@Windows@@QEAA@PEAUIPropertySet@Collections@Foundation@3@@Z
+ *     ?CreateReference@HStringReference@Wrappers@WRL@Microsoft@@AEAAXPEBGII@Z
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?NotifyView@CortanaDesktopExperienceView@@AEAAJPEBGPEAUIPropertySet@Collections@Foundation@Windows@@@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CortanaDesktopExperienceView::OnViewCloaking(CortanaDesktopExperienceView *this)
+{
+  int v2; // eax
+  unsigned int v3; // ebx
+  HSTRING_HEADER *v4; // rax
+  __int64 v5; // r8
+  int v6; // eax
+  __int64 v7; // rdx
+  __int64 v9; // [rsp+20h] [rbp-40h] BYREF
+  struct Windows::Foundation::Collections::IPropertySet *v10; // [rsp+28h] [rbp-38h] BYREF
+  HSTRING_HEADER hstringHeader; // [rsp+30h] [rbp-30h] BYREF
+  __int64 v12; // [rsp+48h] [rbp-18h]
+  wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+8h]
+
+  (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 12) + 88LL))(*((_QWORD *)this + 12));
+  v10 = 0LL;
+  v12 = 0LL;
+  Microsoft::WRL::Wrappers::HStringReference::CreateReference(
+    &hstringHeader,
+    L"Windows.Foundation.Collections.ValueSet",
+    0x28u,
+    0x27u);
+  v2 = Windows::Foundation::ActivateInstance<Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IPropertySet>>(
+         v12,
+         (__int64 *)&v10);
+  v3 = v2;
+  if ( v2 >= 0 )
+  {
+    Windows::Internal::ShellHelpers::PropertySetHelper::PropertySetHelper(
+      (Windows::Internal::ShellHelpers::PropertySetHelper *)&v9,
+      v10);
+    v4 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&hstringHeader, (const WCHAR **)&off_1807D8270);
+    v6 = Windows::Internal::ShellHelpers::PropertySetHelper::SetValue<unsigned char>(
+           &v9,
+           (__int64)v4[1].Reserved.Reserved1,
+           v5,
+           0);
+    v3 = v6;
+    if ( v6 >= 0 )
+    {
+      v6 = CortanaDesktopExperienceView::NotifyView(this, L"NotifyCloakStateChanged", v10);
+      v3 = v6;
+      if ( v6 >= 0 )
+      {
+        *((_BYTE *)this + 244) = 0;
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v9);
+        v3 = 0;
+        goto LABEL_9;
+      }
+      v7 = 1032LL;
+    }
+    else
+    {
+      v7 = 1030LL;
+    }
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      v7,
+      (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\cortanadesktopexperienceview.cpp",
+      (const char *)(unsigned int)v6);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v9);
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      1025LL,
+      (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\cortanadesktopexperienceview.cpp",
+      (const char *)(unsigned int)v2);
+  }
+LABEL_9:
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v10);
+  return v3;
+}

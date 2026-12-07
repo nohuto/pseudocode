@@ -1,0 +1,67 @@
+/*
+ * XREFs of ?DeviceInterfaceClassGuidFromCapabilitySid@CapabilityUtils@@YAJPEAXPEAPEAG@Z
+ * Callers:
+ *     ?CreateOrderedCapabilityDisplayList@CapabilityUtils@@YAJPEBGPEAU_SID_AND_ATTRIBUTES@@KPEAV?$CCoSimpleArray@PEAUCapabilityDisplayData@CapabilityUtils@@$0PPPPPPPO@V?$CSimpleArrayStandardCompareHelper@PEAUCapabilityDisplayData@CapabilityUtils@@@@@@@Z
+ * Callees:
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ
+ *     ?InitializeFormat@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@QEAAJPEBGZZ
+ *     ?IsDeviceCapabilitySid@CapabilityUtils@@YAHPEAX@Z
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall CapabilityUtils::DeviceInterfaceClassGuidFromCapabilitySid(
+        PSID pSid,
+        _QWORD *a2,
+        unsigned __int16 **a3)
+{
+  int v5; // ebx
+  unsigned int v6; // ebx
+  UUID *p_Uuid; // rdi
+  RPC_WSTR StringUuid; // [rsp+20h] [rbp-40h] BYREF
+  wchar_t *v10; // [rsp+28h] [rbp-38h] BYREF
+  __int64 v11; // [rsp+30h] [rbp-30h]
+  __int64 v12; // [rsp+38h] [rbp-28h]
+  UUID Uuid; // [rsp+40h] [rbp-20h] BYREF
+
+  *a2 = 0LL;
+  if ( (unsigned int)CapabilityUtils::IsDeviceCapabilitySid((CapabilityUtils *)pSid, a2) )
+  {
+    v6 = 0;
+    p_Uuid = &Uuid;
+    do
+    {
+      p_Uuid->Data1 = *GetSidSubAuthority(pSid, ++v6);
+      p_Uuid = (UUID *)((char *)p_Uuid + 4);
+    }
+    while ( v6 < 4 );
+    StringUuid = 0LL;
+    if ( UuidToStringW(&Uuid, &StringUuid) )
+    {
+      return (unsigned int)-2147467259;
+    }
+    else
+    {
+      v10 = 0LL;
+      v11 = 0LL;
+      v12 = 0LL;
+      v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
+             &v10,
+             L"{%s}",
+             StringUuid);
+      if ( v5 >= 0 )
+      {
+        *a2 = v10;
+        v10 = 0LL;
+        v12 = 0LL;
+        v11 = 0LL;
+      }
+      RpcStringFreeW(&StringUuid);
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v10);
+    }
+  }
+  else
+  {
+    return (unsigned int)-2147024809;
+  }
+  return (unsigned int)v5;
+}

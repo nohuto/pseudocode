@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?GetMetaData@CIndirectSwapchainRenderTarget@@AEAAXPEAPEAXPEAI@Z
+ * Callers:
+ *     ?Unregister@CIndirectSwapchainRenderTarget@@AEAAXXZ
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CIndirectSwapchainRenderTarget::GetMetaData(
+        CIndirectSwapchainRenderTarget *this,
+        void **a2,
+        unsigned int *a3)
+{
+  unsigned int v3; // r9d
+  void *v4; // rax
+
+  v3 = *((_DWORD *)this + 606);
+  v4 = 0LL;
+  if ( v3 )
+  {
+    v4 = (void *)*((_QWORD *)this + 300);
+  }
+  *a2 = v4;
+  *a3 = v3;
+}

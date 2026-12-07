@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?HideVisuals@CMagnifierRenderTarget@@MEAAXXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?HideVisuals@COffScreenRenderTarget@@MEAAXXZ
+ *     ?HideVisuals@CVisualGroup@@QEAAXXZ
+ */
+
+void __fastcall CMagnifierRenderTarget::HideVisuals(CMagnifierRenderTarget *this)
+{
+  CVisualGroup *v2; // rcx
+  CVisualGroup *v3; // rcx
+
+  v2 = *(CVisualGroup **)(*((_QWORD *)this + 3) + 6216LL);
+  if ( v2 )
+  {
+    CVisualGroup::HideVisuals(v2);
+  }
+  v3 = (CVisualGroup *)*((_QWORD *)this + 327);
+  if ( v3 )
+  {
+    CVisualGroup::HideVisuals(v3);
+  }
+  COffScreenRenderTarget::HideVisuals(this);
+}

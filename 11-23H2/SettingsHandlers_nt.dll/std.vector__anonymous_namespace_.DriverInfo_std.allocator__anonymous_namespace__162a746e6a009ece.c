@@ -1,0 +1,24 @@
+/*
+ * XREFs of std::vector__anonymous_namespace_::DriverInfo_std::allocator__anonymous_namespace_::DriverInfo___::_Tidy
+ * Callers:
+ *     std::vector__anonymous_namespace_::DriverInfo_std::allocator__anonymous_namespace_::DriverInfo___::_vector__anonymous_namespace_::DriverInfo_std::allocator__anonymous_namespace_::DriverInfo___
+ * Callees:
+ *     ??$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z
+ *     std::_Destroy_range_std::allocator__anonymous_namespace_::DriverInfo___
+ */
+
+void __fastcall std::vector__anonymous_namespace_::DriverInfo_std::allocator__anonymous_namespace_::DriverInfo___::_Tidy(
+        __int64 a1)
+{
+  void *v2; // rcx
+
+  v2 = *(void **)a1;
+  if ( v2 )
+  {
+    std::_Destroy_range_std::allocator__anonymous_namespace_::DriverInfo___((__int64)v2, *(_QWORD *)(a1 + 8));
+    std::_Deallocate<16,0>(*(void **)a1, 8 * ((__int64)(*(_QWORD *)(a1 + 16) - *(_QWORD *)a1) >> 3));
+    *(_QWORD *)a1 = 0LL;
+    *(_QWORD *)(a1 + 8) = 0LL;
+    *(_QWORD *)(a1 + 16) = 0LL;
+  }
+}

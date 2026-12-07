@@ -1,0 +1,57 @@
+/*
+ * XREFs of ?SetKnobEphemeralValue@KnobNamespace@@AEAAJPEB_W_K@Z
+ * Callers:
+ *     ?Ioctl@KnobNamespace@@SAJ_NKKKPEAX1PEAK@Z
+ * Callees:
+ *     ??0KLockThisExclusive@@QEAA@AEAVKPushLockBase@@@Z
+ *     ??1KLockHolder@@QEAA@XZ
+ *     ?CommitSingleKnob@KnobCollection@@QEAAXAEBUKnobDescriptor@@AEAUKnobState@@_K_N@Z
+ *     ?FindKnobByName@KnobNamespace@@AEAA_NPEB_WPEAPEAVKnobCollection@@PEAPEBUKnobDescriptor@@PEAPEAUKnobState@@@Z
+ *     ?GetCurrentValue@KnobDescriptor@@QEBA_KXZ
+ *     ?ValidateKnobValue@KnobCollection@@QEAAJAEA_KAEBUKnobDescriptor@@@Z
+ */
+
+__int64 __fastcall KnobNamespace::SetKnobEphemeralValue(KnobNamespace *this, const wchar_t *a2, unsigned __int64 a3)
+{
+  unsigned int v5; // ebx
+  KnobDescriptor *v6; // rdi
+  unsigned int v7; // eax
+  struct KnobState *v8; // rbx
+  __int64 CurrentValue; // rax
+  KnobDescriptor *v11; // [rsp+30h] [rbp-20h] BYREF
+  KLockHolder v12; // [rsp+38h] [rbp-18h] BYREF
+  struct KnobState *v13; // [rsp+70h] [rbp+20h] BYREF
+  unsigned __int64 v14; // [rsp+80h] [rbp+30h] BYREF
+  struct KnobCollection *v15; // [rsp+88h] [rbp+38h] BYREF
+
+  v14 = a3;
+  v15 = 0LL;
+  v11 = 0LL;
+  v13 = 0LL;
+  KLockThisExclusive::KLockThisExclusive((KLockThisExclusive *)&v12, &this->m_lock);
+  if ( KnobNamespace::FindKnobByName(this, a2, (_LIST_ENTRY ***)&v15, (const struct KnobDescriptor **)&v11, &v13) )
+  {
+    v6 = v11;
+    v7 = KnobCollection::ValidateKnobValue(v15, &v14, v11);
+    v5 = v7;
+    if ( v7 )
+    {
+      *((_DWORD *)v13 + 2) = v7;
+    }
+    else
+    {
+      v8 = v13;
+      *(_QWORD *)v13 = v14;
+      *((_DWORD *)v8 + 4) = 4;
+      CurrentValue = KnobDescriptor::GetCurrentValue(v6);
+      KnobCollection::CommitSingleKnob(v15, v6, v8, CurrentValue, 0);
+      v5 = *((_DWORD *)v8 + 2);
+    }
+  }
+  else
+  {
+    v5 = -1073741772;
+  }
+  KLockHolder::~KLockHolder(&v12);
+  return v5;
+}

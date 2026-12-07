@@ -1,0 +1,91 @@
+/*
+ * XREFs of ?ValidateConnectionFormatMatchesEndpoint@CAudioProcessor@@AEAAJAEBVCConnectionNode@@PEAUIAudioEndpoint@@@Z
+ * Callers:
+ *     ?AttachEndpointToConnection@CAudioProcessor@@AEAAJ_KPEAUIAudioEndpoint@@AEAV?$CAtlList@PEAVCConnectionNode@@VCConnectionNodeTraits@@@ATLRT@@PEAPEAVCConnectionNode@@@Z
+ * Callees:
+ *     ?GetBitsPerSample@@YAIPEBUtWAVEFORMATEX@@@Z
+ *     ?reset@?$unique_ptr@UKSMULTIPLE_ITEM@@U?$function_deleter@P6AXPEAX@Z$1?CoTaskMemFree@@YAX0@Z@wil@@@wistd@@QEAAXPEAUKSMULTIPLE_ITEM@@@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall CAudioProcessor::ValidateConnectionFormatMatchesEndpoint(
+        CAudioProcessor *this,
+        const struct CConnectionNode *a2,
+        struct IAudioEndpoint *a3)
+{
+  struct IAudioEndpointVtbl *lpVtbl; // rax
+  int v5; // edi
+  char *v6; // rcx
+  _WORD *v7; // rdx
+  void *v9; // rcx
+  void *v10; // [rsp+28h] [rbp-18h] BYREF
+  char v11; // [rsp+30h] [rbp-10h]
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+8h]
+  LPVOID pv; // [rsp+50h] [rbp+10h] BYREF
+
+  pv = 0LL;
+  lpVtbl = a3->lpVtbl;
+  v10 = 0LL;
+  v11 = 1;
+  v5 = ((__int64 (__fastcall *)(struct IAudioEndpoint *, void **))lpVtbl->GetFrameFormat)(a3, &v10);
+  if ( v11 )
+  {
+    wistd::unique_ptr<KSMULTIPLE_ITEM,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(
+      &pv,
+      v10);
+  }
+  if ( v5 < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      2761LL,
+      (__int64)"avcore\\audiocore\\engine\\core\\processor\\audioprocessor.cpp",
+      (const char *)(unsigned int)v5);
+    v9 = pv;
+    pv = 0LL;
+    if ( v9 )
+    {
+      CoTaskMemFree(v9);
+    }
+    return (unsigned int)v5;
+  }
+  else
+  {
+    if ( *((unsigned __int16 *)pv + 7) >> 3 != *((_DWORD *)a2 + 11)
+      || *((unsigned __int16 *)pv + 1) != *((_DWORD *)a2 + 10)
+      || (unsigned int)GetBitsPerSample((const struct tWAVEFORMATEX *)pv) != *((_DWORD *)a2 + 12)
+      || (float)*((int *)v6 + 1) != *((float *)a2 + 13) )
+    {
+      goto LABEL_17;
+    }
+    v7 = v6 + 24;
+    if ( *(_WORD *)v6 != 0xFFFE )
+    {
+      v7 = v6;
+    }
+    if ( *v7 == *((_WORD *)a2 + 12) )
+    {
+      pv = 0LL;
+      if ( v6 )
+      {
+        CoTaskMemFree(v6);
+      }
+      return 0LL;
+    }
+    else
+    {
+LABEL_17:
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        2768LL,
+        (__int64)"avcore\\audiocore\\engine\\core\\processor\\audioprocessor.cpp",
+        (const char *)0x887C001ELL);
+      wistd::unique_ptr<KSMULTIPLE_ITEM,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(
+        &pv,
+        0LL);
+      return 2289827870LL;
+    }
+  }
+}

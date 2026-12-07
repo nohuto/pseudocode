@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?RuntimeClassInitialize@TabletModeViewManager@@QEAAJXZ
+ * Callers:
+ *     ??$MakeAndInitialize@VTabletModeViewManager@@UIUnknown@@$$V@Details@WRL@Microsoft@@YAJPEAPEAUIUnknown@@@Z
+ * Callees:
+ *     ?RegisterServiceInformation@CImmersiveShellComponent@@QEAAJPEBUISC_SERVICE@1@I@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall TabletModeViewManager::RuntimeClassInitialize(TabletModeViewManager *this)
+{
+  int v1; // eax
+  unsigned int v2; // ebx
+  int v4[4]; // [rsp+20h] [rbp-38h] BYREF
+  __int128 v5; // [rsp+30h] [rbp-28h]
+  wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
+
+  *(GUID *)v4 = GUID_373e56cf_0a1b_4b4a_a1a4_a46b25ffd7e3;
+  v5 = 0LL;
+  v1 = CImmersiveShellComponent::RegisterServiceInformation(
+         (TabletModeViewManager *)((char *)this + 24),
+         (__int64)v4,
+         1uLL);
+  v2 = v1;
+  if ( v1 < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      134LL,
+      (__int64)"pcshell\\twinui\\tabletmode\\lib\\tabletmodeviewmanager.cpp",
+      (const char *)(unsigned int)v1);
+  }
+  return v2;
+}

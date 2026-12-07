@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??_GVIDMM_RECYCLE_BLOCK@@QEAAPEAXI@Z
+ * Callers:
+ *     ?CreateBlockAndRange@VIDMM_RECYCLE_HEAP@@AEAAPEAVVIDMM_RECYCLE_MULTIRANGE@@_KIE@Z
+ *     ?CreateBlockForType@VIDMM_RECYCLE_HEAP@@AEAAPEAVVIDMM_RECYCLE_BLOCK@@_KE@Z
+ *     ?Destroy@VIDMM_RECYCLE_MULTIRANGE@@QEAAXXZ
+ *     ?Destroy@VIDMM_RECYCLE_RANGE@@QEAAXXZ
+ *     ?DestroyMultirange@VIDMM_RECYCLE_HEAP_MGR@@QEAAXPEAVVIDMM_RECYCLE_MULTIRANGE@@@Z
+ * Callees:
+ *     ??1VIDMM_RECYCLE_BLOCK@@QEAA@XZ
+ *     ??3@YAXPEAX@Z
+ */
+
+VIDMM_RECYCLE_BLOCK *__fastcall VIDMM_RECYCLE_BLOCK::`scalar deleting destructor'(VIDMM_RECYCLE_BLOCK *this)
+{
+  VIDMM_RECYCLE_BLOCK::~VIDMM_RECYCLE_BLOCK(this);
+  operator delete(this);
+  return this;
+}

@@ -1,0 +1,133 @@
+/*
+ * XREFs of WfpAlepCopyCredentialData
+ * Callers:
+ *     WfpAleInsertCredentialInformation
+ * Callees:
+ *     RtlStringCbCopyNW
+ *     WfpPoolAllocNonPaged
+ *     WfpPoolFree
+ *     WfpReportError
+ *     WfpReportSysErrorAsNtStatus
+ *     WfpSizeTAdd
+ *     WfpSizeTMultiply
+ */
+
+__int64 __fastcall WfpAlepCopyCredentialData(
+        STRSAFE_PCNZWCH pszSrc,
+        unsigned __int64 a2,
+        const wchar_t *a3,
+        unsigned __int64 a4,
+        STRSAFE_PCNZWCH pszSrca,
+        unsigned __int64 a6,
+        __int64 a7)
+{
+  const WCHAR *v7; // rsi
+  const WCHAR *v8; // r14
+  __int64 v12; // rdi
+  NTSTATUS v13; // eax
+  __int64 v14; // rcx
+  __int64 v15; // rax
+  __int64 v16; // rax
+  NTSTRSAFE_PWSTR pszDest; // [rsp+20h] [rbp-50h] BYREF
+  NTSTRSAFE_PWSTR v19; // [rsp+28h] [rbp-48h] BYREF
+  NTSTRSAFE_PWSTR v20; // [rsp+30h] [rbp-40h] BYREF
+  size_t cbToCopy; // [rsp+38h] [rbp-38h] BYREF
+  size_t cbDest; // [rsp+40h] [rbp-30h] BYREF
+  size_t v23; // [rsp+48h] [rbp-28h] BYREF
+  size_t NumberOfBytes; // [rsp+50h] [rbp-20h] BYREF
+  size_t v25; // [rsp+58h] [rbp-18h] BYREF
+  size_t v26[2]; // [rsp+60h] [rbp-10h] BYREF
+
+  pszDest = 0LL;
+  v7 = 0LL;
+  cbDest = 0LL;
+  cbToCopy = 0LL;
+  v8 = 0LL;
+  NumberOfBytes = 0LL;
+  v23 = 0LL;
+  v26[0] = 0LL;
+  v25 = 0LL;
+  v19 = 0LL;
+  v20 = 0LL;
+  v12 = WfpSizeTMultiply(a2, 2uLL, &cbToCopy);
+  if ( !v12 )
+  {
+    v12 = WfpSizeTAdd(cbToCopy, 2LL, &cbDest);
+    if ( !v12 )
+    {
+      v12 = WfpPoolAllocNonPaged(cbDest, 'iClA', &pszDest);
+      if ( !v12 )
+      {
+        v13 = RtlStringCbCopyNW(pszDest, cbDest, pszSrc, cbToCopy);
+        if ( v13 )
+        {
+          goto LABEL_13;
+        }
+        v12 = WfpSizeTMultiply(a4, 2uLL, &v23);
+        if ( !v12 )
+        {
+          v12 = WfpSizeTAdd(v23, 2LL, &NumberOfBytes);
+          if ( !v12 )
+          {
+            v15 = WfpPoolAllocNonPaged(NumberOfBytes, 'iClA', &v19);
+            v8 = v19;
+            v12 = v15;
+            if ( !v15 )
+            {
+              v13 = RtlStringCbCopyNW(v19, NumberOfBytes, a3, v23);
+              if ( v13 )
+              {
+                goto LABEL_13;
+              }
+              v12 = WfpSizeTMultiply(a6, 2uLL, &v25);
+              if ( !v12 )
+              {
+                v12 = WfpSizeTAdd(v25, 2LL, v26);
+                if ( !v12 )
+                {
+                  v16 = WfpPoolAllocNonPaged(v26[0], 'iClA', &v20);
+                  v7 = v20;
+                  v12 = v16;
+                  if ( !v16 )
+                  {
+                    v13 = RtlStringCbCopyNW(v20, v26[0], pszSrca, v25);
+                    if ( !v13 )
+                    {
+                      RtlInitUnicodeString((PUNICODE_STRING)(a7 + 8), pszDest);
+                      RtlInitUnicodeString((PUNICODE_STRING)(a7 + 24), v8);
+                      RtlInitUnicodeString((PUNICODE_STRING)(a7 + 40), v7);
+                      return v12;
+                    }
+LABEL_13:
+                    v12 = WfpReportSysErrorAsNtStatus(v14, "RtlStringCbCopyNW", v13);
+                    if ( !v12 )
+                    {
+                      return v12;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      if ( pszDest )
+      {
+        WfpPoolFree((void **)&pszDest);
+      }
+      if ( v8 )
+      {
+        WfpPoolFree((void **)&v19);
+      }
+      if ( v7 )
+      {
+        WfpPoolFree((void **)&v20);
+      }
+    }
+  }
+  if ( v12 )
+  {
+    WfpReportError(v12, "WfpAlepCopyCredentialData");
+  }
+  return v12;
+}

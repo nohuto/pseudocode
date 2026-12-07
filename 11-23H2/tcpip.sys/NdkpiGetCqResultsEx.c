@@ -1,0 +1,67 @@
+/*
+ * XREFs of NdkpiGetCqResultsEx
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie
+ *     _guard_dispatch_icall_nop
+ *     McTemplateK0pqqppddqx_EtwWriteTransfer
+ */
+
+__int64 __fastcall NdkpiGetCqResultsEx(__int64 a1, __int64 a2)
+{
+  unsigned int v4; // esi
+  unsigned int v6; // edi
+  __int64 *v7; // rbx
+  __int64 v8; // [rsp+20h] [rbp-78h]
+  __int64 v9; // [rsp+28h] [rbp-70h]
+  __int64 v10; // [rsp+40h] [rbp-58h]
+  __int64 v11; // [rsp+48h] [rbp-50h]
+  __int64 v12; // [rsp+50h] [rbp-48h]
+  __int64 v13; // [rsp+58h] [rbp-40h]
+  GUID v14; // [rsp+60h] [rbp-38h] BYREF
+
+  v4 = (*(__int64 (**)(void))(*(_QWORD *)(a1 + 16) + 48LL))();
+  if ( (unk_1C0222707 & 0x10) != 0 )
+  {
+    v6 = 0;
+    if ( v4 )
+    {
+      v7 = (__int64 *)(a2 + 32);
+      do
+      {
+        if ( dword_1C021B774 )
+        {
+          v14 = 0LL;
+          if ( (unk_1C0222707 & 0x10) != 0 )
+          {
+            v13 = *v7;
+            LODWORD(v12) = *((_DWORD *)v7 - 2);
+            LODWORD(v11) = v4;
+            LODWORD(v10) = v6 + 1;
+            *(_QWORD *)&v14.Data1 = *(v7 - 2);
+            LODWORD(v9) = *((_DWORD *)v7 - 7);
+            LODWORD(v8) = *((_DWORD *)v7 - 8);
+            McTemplateK0pqqppddqx_EtwWriteTransfer(
+              MICROSOFT_TCPIP_PROVIDER_Context,
+              v6 + 1,
+              &v14,
+              a1,
+              v8,
+              v9,
+              *(v7 - 3),
+              *(_QWORD *)&v14.Data1,
+              v10,
+              v11,
+              v12,
+              v13);
+          }
+        }
+        ++v6;
+        v7 += 5;
+      }
+      while ( v6 < v4 );
+    }
+  }
+  return v4;
+}

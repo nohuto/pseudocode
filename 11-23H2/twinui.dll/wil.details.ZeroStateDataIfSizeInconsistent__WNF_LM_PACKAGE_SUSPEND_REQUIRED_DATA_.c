@@ -1,0 +1,34 @@
+/*
+ * XREFs of ??$ZeroStateDataIfSizeInconsistent@U_WNF_LM_PACKAGE_SUSPEND_REQUIRED_DATA@@@details@wil@@YAXPEAU_WNF_LM_PACKAGE_SUSPEND_REQUIRED_DATA@@KK@Z
+ * Callers:
+ *     ??$wnf_query_nothrow@U_WNF_LM_PACKAGE_SUSPEND_REQUIRED_DATA@@@wil@@YAJAEBU_WNF_STATE_NAME@@PEA_NPEAU_WNF_LM_PACKAGE_SUSPEND_REQUIRED_DATA@@PEAUWNF_CHANGE_STAMP_STRUCT@0@@Z
+ * Callees:
+ *     ?Log_HrMsg@in1diag3@details@wil@@YAJPEAXIPEBDJ1ZZ
+ *     memset_0
+ */
+
+void *__fastcall wil::details::ZeroStateDataIfSizeInconsistent<_WNF_LM_PACKAGE_SUSPEND_REQUIRED_DATA>(
+        void *a1,
+        int a2,
+        int a3)
+{
+  void *result; // rax
+  const char *v5; // [rsp+28h] [rbp-10h]
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+
+  if ( a3 )
+  {
+    if ( a2 != 264 )
+    {
+      wil::details::in1diag3::Log_HrMsg(
+        retaddr,
+        (void *)0x271,
+        (__int64)"onecore\\internal\\sdk\\inc\\wil\\Resource.h",
+        (const char *)0x8000FFFFLL,
+        (int)"Inconsistent state data size in wnf_query",
+        v5);
+      return memset_0(a1, 0, 0x108uLL);
+    }
+  }
+  return result;
+}

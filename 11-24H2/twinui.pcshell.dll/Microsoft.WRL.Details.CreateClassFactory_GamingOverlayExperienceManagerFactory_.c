@@ -1,0 +1,62 @@
+/*
+ * XREFs of ??$CreateClassFactory@VGamingOverlayExperienceManagerFactory@@@Details@WRL@Microsoft@@YAJPEAIPEBUCreatorMap@012@AEBU_GUID@@PEAPEAUIUnknown@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$MakeAndInitialize@VGamingOverlayExperienceManagerFactory@@V1@$$V@Details@WRL@Microsoft@@YAJPEAPEAVGamingOverlayExperienceManagerFactory@@@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall Microsoft::WRL::Details::CreateClassFactory<GamingOverlayExperienceManagerFactory>(
+        _DWORD *a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4)
+{
+  int v7; // ebx
+  GamingOverlayExperienceManagerFactory *v9; // rbx
+  int v10; // eax
+  unsigned int v11; // edi
+  GamingOverlayExperienceManagerFactory *v12; // [rsp+20h] [rbp-28h] BYREF
+
+  v12 = 0LL;
+  v7 = Microsoft::WRL::Details::MakeAndInitialize<GamingOverlayExperienceManagerFactory,GamingOverlayExperienceManagerFactory,>(&v12);
+  if ( v7 >= 0 )
+  {
+    v9 = v12;
+    *((_DWORD *)v12 + 5) = *a1;
+    v10 = (**(__int64 (__fastcall ***)(GamingOverlayExperienceManagerFactory *, __int64, __int64))v9)(v9, a3, a4);
+    v11 = v10;
+    if ( (*(_BYTE *)a1 & 1) != 0 )
+    {
+      if ( v10 < 0 )
+      {
+        *((_DWORD *)v9 + 5) &= 0xFFFFFFFA;
+      }
+      else if ( (*(_BYTE *)a1 & 4) != 0 )
+      {
+        (*(void (__fastcall **)(struct Microsoft::WRL::Details::ModuleBase *))(*(_QWORD *)Microsoft::WRL::Details::ModuleBase::module_
+                                                                             + 8LL))(Microsoft::WRL::Details::ModuleBase::module_);
+      }
+      else
+      {
+        v9 = 0LL;
+      }
+    }
+    if ( v9 )
+    {
+      (*(void (__fastcall **)(GamingOverlayExperienceManagerFactory *))(*(_QWORD *)v9 + 16LL))(v9);
+    }
+    return v11;
+  }
+  else
+  {
+    if ( v12 )
+    {
+      (*(void (__fastcall **)(GamingOverlayExperienceManagerFactory *))(*(_QWORD *)v12 + 16LL))(v12);
+    }
+    return (unsigned int)v7;
+  }
+}

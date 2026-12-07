@@ -1,0 +1,257 @@
+/*
+ * XREFs of NtfsInsertCachedLcn
+ * Callers:
+ *     NtfsInsertCachedRunInTier
+ *     NtfsRemoveCachedRunInTier
+ * Callees:
+ *     NtfsDeleteCachedLcnAtIndex
+ *     NtfsGetCachedBinIndex
+ *     NtfsGetDelWindow
+ *     NtfsGrowLengthInCachedLcn
+ *     NtfsInsertCachedLcnAtIndex
+ *     NtfsLookupCachedLcn
+ */
+
+bool __fastcall NtfsInsertCachedLcn(__int64 a1, __int64 a2, __int64 a3, __int64 a4, char a5)
+{
+  __int64 v8; // r13
+  __int64 *v9; // rsi
+  __int64 v10; // r14
+  __int64 v11; // r8
+  __int64 v12; // r15
+  unsigned __int16 v13; // dx
+  __int64 *v14; // r9
+  unsigned __int16 v15; // r8
+  __int64 v16; // r11
+  __int64 v17; // rcx
+  __int64 v18; // r8
+  __int64 v19; // rdx
+  __int64 v20; // r13
+  unsigned __int16 CachedBinIndex; // ax
+  char v23; // r8
+  unsigned __int16 v24; // r14
+  __int64 v25; // rcx
+  __int64 v26; // r8
+  __int64 v27; // r9
+  __int64 v28; // rax
+  unsigned __int16 v29; // ax
+  unsigned __int16 v30; // ax
+  __int64 v31; // rcx
+  __int16 *DelWindow; // rax
+  __int16 v33; // cx
+  __int64 v34; // rax
+  __int64 v35; // rbx
+  char v36; // al
+  char v37; // r10
+  __int64 v38; // rax
+  __int64 v39; // rax
+  __int64 v40; // r13
+  __int64 v41; // rbx
+  __int64 v42; // rcx
+  unsigned __int16 v43; // [rsp+40h] [rbp-30h] BYREF
+  __int64 v44; // [rsp+48h] [rbp-28h]
+  __int64 *v45; // [rsp+50h] [rbp-20h]
+  __int64 v46; // [rsp+58h] [rbp-18h]
+  __int64 v47; // [rsp+60h] [rbp-10h] BYREF
+  __int64 v48; // [rsp+68h] [rbp-8h] BYREF
+  _LIST_ENTRY *v49; // [rsp+B0h] [rbp+40h]
+  char v50; // [rsp+C8h] [rbp+58h]
+
+  v49 = (_LIST_ENTRY *)a1;
+  v43 = 0;
+  v8 = 0LL;
+  v48 = 0LL;
+  v9 = 0LL;
+  v47 = 0LL;
+  v46 = 0LL;
+  v44 = 0LL;
+  if ( !a4 )
+  {
+    return 0;
+  }
+  if ( a5 )
+  {
+    CachedBinIndex = NtfsGetCachedBinIndex(a1, **(_QWORD **)a2, *(_WORD *)(a2 + 68), a4);
+    a1 = *(_QWORD *)(a2 + 24);
+    if ( *(_WORD *)(a1 + 2LL * CachedBinIndex) >= *(_WORD *)(a2 + 58) )
+    {
+      return 0;
+    }
+  }
+  NtfsLookupCachedLcn(a1, a2, a3, 0, &v48, &v47, &v43);
+  v10 = v43;
+  v11 = *(_QWORD *)(a2 + 8);
+  v43 = -1;
+  LOWORD(v12) = -1;
+  v13 = -1;
+  v14 = (__int64 *)(v11 + 24 * v10);
+  v45 = v14;
+  if ( (_WORD)v10 )
+  {
+    v12 = (unsigned __int16)(v10 - 1);
+    v43 = v10 - 1;
+    v13 = v10 - 1;
+    v9 = (__int64 *)(v11 + 24 * v12);
+    if ( !v9[1] )
+    {
+      DelWindow = (__int16 *)NtfsGetDelWindow(a2, v13, v12, 1, 0LL);
+      v14 = v45;
+      v33 = *DelWindow;
+      if ( *DelWindow )
+      {
+        v34 = *(_QWORD *)(a2 + 8);
+        v13 = v33 - 1;
+        LOWORD(v12) = v33 - 1;
+        v43 = v33 - 1;
+        v9 = (__int64 *)(v34 + 24LL * (unsigned __int16)(v33 - 1));
+      }
+      else
+      {
+        LOWORD(v12) = -1;
+        v43 = -1;
+        v13 = -1;
+      }
+    }
+    v8 = *v9 + v9[1];
+  }
+  v15 = *(_WORD *)(a2 + 62);
+  v16 = a3 + a4;
+  if ( (unsigned __int16)v10 < v15 )
+  {
+    v17 = v14[1];
+    if ( v17 )
+    {
+      v44 = v17 + *v14;
+    }
+  }
+  if ( a3 == v8 && v13 != 0xFFFF )
+  {
+    a3 = *v9;
+    v46 = v9[1];
+    v19 = a3;
+    v23 = 1;
+    v9[1] = v46 + a4;
+    v50 = 1;
+    goto LABEL_20;
+  }
+  if ( (unsigned __int16)v10 < v15 )
+  {
+    v18 = v14[1];
+    if ( v18 )
+    {
+      v19 = *v14;
+      if ( v16 >= *v14 )
+      {
+        v20 = v44;
+        if ( a3 >= v19 && v16 <= v44 )
+        {
+          return 1;
+        }
+        v45 = (__int64 *)*v14;
+        v35 = v19;
+        if ( a3 >= v19 )
+        {
+          v36 = 0;
+        }
+        else
+        {
+          *v14 = a3;
+          v36 = 1;
+          v46 = v18;
+          v35 = a3;
+          v19 = a3;
+          v45 = (__int64 *)a3;
+        }
+        v37 = v36;
+        v43 = v10;
+        if ( v16 > v20 )
+        {
+          v37 = 1;
+        }
+        v50 = v37;
+        v9 = v14;
+        v38 = v16 - v35;
+        LOWORD(v12) = v10;
+        if ( v16 <= v20 )
+        {
+          v18 = v46;
+          v38 = v20 - v35;
+          v19 = (__int64)v45;
+        }
+        v46 = v18;
+        v23 = v37;
+        v14[1] = v38;
+        if ( v16 <= v20 )
+        {
+LABEL_25:
+          if ( v23 )
+          {
+            v29 = NtfsGetCachedBinIndex((__int64)v49, **(_QWORD **)a2, *(_WORD *)(a2 + 68), v46);
+            --*(_WORD *)(2LL * v29 + *(_QWORD *)(a2 + 24));
+            v30 = NtfsGetCachedBinIndex((__int64)v49, **(_QWORD **)a2, *(_WORD *)(a2 + 68), v9[1]);
+            ++*(_WORD *)(2LL * v30 + *(_QWORD *)(a2 + 24));
+            v31 = v9[1] - v46;
+            *(_QWORD *)(**(_QWORD **)a2 + 4976LL) += v31;
+            NtfsGrowLengthInCachedLcn(v31, a2, v9, v12);
+          }
+          return 1;
+        }
+LABEL_20:
+        v24 = v12 + 1;
+        v25 = v19 + v9[1];
+        v44 = v25;
+        if ( (unsigned __int16)(v12 + 1) < *(_WORD *)(a2 + 62) )
+        {
+          while ( 1 )
+          {
+            v26 = *(_QWORD *)(a2 + 8);
+            v27 = *(_QWORD *)(v26 + 24LL * v24 + 8);
+            if ( v27 )
+            {
+              v39 = *(_QWORD *)(v26 + 24LL * v24);
+              if ( v25 < v39 )
+              {
+                goto LABEL_24;
+              }
+              v40 = v39 + v27;
+              if ( v25 < v39 + v27 )
+              {
+                v50 = 1;
+                v9[1] = v40 - *v9;
+                v44 = v39 + v27;
+              }
+              v41 = *v9;
+              NtfsDeleteCachedLcnAtIndex((__int64)v49, (_QWORD *)a2, v24, *(_WORD *)(v26 + 24LL * v24 + 16));
+              if ( *v9 != v41 || !v9[1] )
+              {
+                NtfsLookupCachedLcn(v42, a2, a3, 0, &v48, &v47, &v43);
+                LOWORD(v12) = v43;
+                v9 = (__int64 *)(*(_QWORD *)(a2 + 8) + 24LL * v43);
+                v24 = v43 + 1;
+              }
+              v25 = v44;
+              if ( v44 == v40 )
+              {
+LABEL_24:
+                v23 = v50;
+                goto LABEL_25;
+              }
+            }
+            else
+            {
+              v28 = NtfsGetDelWindow(a2, v24, v24, 1, 0LL);
+              v25 = v44;
+              v24 = *(_WORD *)(v28 + 2) + 1;
+            }
+            if ( v24 >= *(_WORD *)(a2 + 62) )
+            {
+              goto LABEL_24;
+            }
+          }
+        }
+        goto LABEL_25;
+      }
+    }
+  }
+  return NtfsInsertCachedLcnAtIndex(v49, a2, a3, a4, v10) != 0;
+}

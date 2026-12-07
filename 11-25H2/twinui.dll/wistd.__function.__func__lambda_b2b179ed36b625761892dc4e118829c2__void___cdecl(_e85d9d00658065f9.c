@@ -1,0 +1,49 @@
+/*
+ * XREFs of wistd::__function::__func__lambda_b2b179ed36b625761892dc4e118829c2__void___cdecl(CreativeFramework::Triggers::WnfContentIdPathData_const_&)_::operator()
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?NotificationSLBubbleStateChangedCallback@@YAJUWnfContentIdPathData@Triggers@CreativeFramework@@@Z
+ */
+
+__int64 __fastcall wistd::__function::__func__lambda_b2b179ed36b625761892dc4e118829c2__void___cdecl_CreativeFramework::Triggers::WnfContentIdPathData_const____::operator()(
+        __int64 a1,
+        _OWORD *a2)
+{
+  __int64 v2; // rcx
+  unsigned __int16 *v3; // rax
+  __int128 v4; // xmm1
+  __int128 v5; // xmm0
+  __int128 v6; // xmm1
+  __int128 v7; // xmm0
+  __int128 v8; // xmm1
+  __int128 v9; // xmm0
+  __int128 v10; // xmm1
+  unsigned __int16 v12[516]; // [rsp+20h] [rbp-408h] BYREF
+
+  v2 = 8LL;
+  v3 = v12;
+  do
+  {
+    v4 = a2[1];
+    *(_OWORD *)v3 = *a2;
+    v5 = a2[2];
+    *((_OWORD *)v3 + 1) = v4;
+    v6 = a2[3];
+    *((_OWORD *)v3 + 2) = v5;
+    v7 = a2[4];
+    *((_OWORD *)v3 + 3) = v6;
+    v8 = a2[5];
+    *((_OWORD *)v3 + 4) = v7;
+    v9 = a2[6];
+    *((_OWORD *)v3 + 5) = v8;
+    v10 = a2[7];
+    a2 += 8;
+    *((_OWORD *)v3 + 6) = v9;
+    v3 += 64;
+    *((_OWORD *)v3 - 1) = v10;
+    --v2;
+  }
+  while ( v2 );
+  return NotificationSLBubbleStateChangedCallback(v12);
+}

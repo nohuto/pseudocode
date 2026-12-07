@@ -1,0 +1,33 @@
+/*
+ * XREFs of ??$capture@UIObjMgr@@A6AHAEBUguid@winrt@@PEAXI0PEAPEAX@_EAEBU23@AEAPEAXAEAI@winrt@@YA?AU?$com_ptr@UIObjMgr@@@0@A6AHAEBUguid@0@PEAXI0PEAPEAX@_E0AEAPEAXAEAI@Z
+ * Callers:
+ *     ?LoadMetadata@XamlApplication@implementation@XamlExplorerHost@Shell@Internal@Windows@winrt@@AEAAXXZ
+ * Callees:
+ *     ?throw_hresult@winrt@@YAXUhresult@1@@Z
+ *     __security_check_cookie
+ *     CoCreateInstance_0
+ */
+
+LPVOID *__fastcall ___capture_UIObjMgr__A6AHAEBUguid_winrt__PEAXI0PEAPEAX__EAEBU23_AEAPEAXAEAI_winrt__YA_AU__com_ptr_UIObjMgr___0_A6AHAEBUguid_0_PEAXI0PEAPEAX__E0AEAPEAXAEAI_Z(
+        LPVOID *a1,
+        __int64 a2,
+        const IID *a3,
+        IUnknown **a4,
+        DWORD *a5)
+{
+  IUnknown *v5; // rdx
+  HRESULT v7; // eax
+  LPVOID *result; // rax
+  LPVOID ppv; // [rsp+38h] [rbp-20h] BYREF
+
+  v5 = *a4;
+  ppv = 0LL;
+  v7 = CoCreateInstance_0(a3, v5, *a5, &winrt::impl::guid_v<IObjMgr>, &ppv);
+  if ( v7 < 0 )
+  {
+    winrt::throw_hresult(v7);
+  }
+  result = a1;
+  *a1 = ppv;
+  return result;
+}

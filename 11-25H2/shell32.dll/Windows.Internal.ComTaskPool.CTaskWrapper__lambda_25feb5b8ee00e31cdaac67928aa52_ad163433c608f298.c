@@ -1,0 +1,17 @@
+/*
+ * XREFs of Windows::Internal::ComTaskPool::CTaskWrapper__lambda_25feb5b8ee00e31cdaac67928aa52910___::_CTaskWrapper__lambda_25feb5b8ee00e31cdaac67928aa52910___
+ * Callers:
+ *     Windows::Internal::ComTaskPool::CTaskWrapper__lambda_25feb5b8ee00e31cdaac67928aa52910___::_scalar_deleting_destructor_
+ * Callees:
+ *     _lambda_25feb5b8ee00e31cdaac67928aa52910_::__lambda_25feb5b8ee00e31cdaac67928aa52910_
+ */
+
+__int64 __fastcall Windows::Internal::ComTaskPool::CTaskWrapper__lambda_25feb5b8ee00e31cdaac67928aa52910___::_CTaskWrapper__lambda_25feb5b8ee00e31cdaac67928aa52910___(
+        __int64 a1)
+{
+  __int64 result; // rax
+
+  result = lambda_25feb5b8ee00e31cdaac67928aa52910_::__lambda_25feb5b8ee00e31cdaac67928aa52910_((__int64 *)(a1 + 16));
+  *(_DWORD *)(a1 + 12) = -1073741823;
+  return result;
+}

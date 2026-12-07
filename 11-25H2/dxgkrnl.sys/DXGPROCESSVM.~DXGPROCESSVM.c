@@ -1,0 +1,15 @@
+/*
+ * XREFs of ??1DXGPROCESSVM@@UEAA@XZ
+ * Callers:
+ *     ??_EDXGPROCESSVM@@UEAAPEAXI@Z
+ * Callees:
+ *     ??1DXGPROCESS@@MEAA@XZ
+ *     ??3?$DXGQUOTAALLOCATOR@$0BAA@$0GNGCEDEG@@@SAXPEAX@Z
+ */
+
+void __fastcall DXGPROCESSVM::~DXGPROCESSVM(void **this)
+{
+  *this = &DXGPROCESSVM::`vftable';
+  DXGQUOTAALLOCATOR<256,1835156294>::operator delete(this[78]);
+  DXGPROCESS::~DXGPROCESS((DXGPROCESS *)this);
+}

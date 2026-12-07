@@ -1,0 +1,78 @@
+/*
+ * XREFs of ?MessageHandler@XamlExplorerHostWindow@implementation@XamlExplorerHost@Shell@Internal@Windows@winrt@@AEAA_JI_K_J@Z
+ * Callers:
+ *     ?WndProc@XamlExplorerHostWindow@implementation@XamlExplorerHost@Shell@Internal@Windows@winrt@@SA_JQEAUHWND__@@I_K_J@Z
+ * Callees:
+ *     ??$?RUXamlExplorerHostWindow@implementation@XamlExplorerHost@Shell@Internal@Windows@winrt@@UActivationChangedEventArgs@23456@@?$event@U?$TypedEventHandler@UXamlExplorerHostWindow@XamlExplorerHost@Shell@Internal@Windows@winrt@@UActivationChangedEventArgs@23456@@Foundation@Windows@winrt@@@winrt@@QEAAXAEBUXamlExplorerHostWindow@implementation@XamlExplorerHost@Shell@Internal@Windows@1@AEBUActivationChangedEventArgs@45671@@Z
+ *     ??0?$producers_base@UActivationChangedEventArgs@implementation@XamlExplorerHost@Shell@Internal@Windows@winrt@@V?$tuple@UActivationChangedEventArgs@XamlExplorerHost@Shell@Internal@Windows@winrt@@@std@@@impl@winrt@@QEAA@XZ
+ *     ??2@YAPEAX_K@Z
+ *     ?unconditional_release_ref@?$com_ptr@UAppBackupListener@implementation@Shell@Internal@Windows@winrt@@@winrt@@AEAAXXZ
+ */
+
+// Hidden C++ exception states: #wind=1
+LRESULT __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow::MessageHandler(
+        winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow *this,
+        UINT a2,
+        WPARAM a3,
+        LPARAM a4)
+{
+  char v9; // r14
+  LPARAM v10; // r15
+  _QWORD *v11; // rax
+  __int64 v12; // r8
+  __int64 v13; // rcx
+  const char *v14; // r9
+  __int64 v15[9]; // [rsp+30h] [rbp-48h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
+
+  if ( a2 == 6 )
+  {
+    if ( a3 )
+    {
+      v9 = 1;
+      v10 = *((_QWORD *)this + 5);
+    }
+    else
+    {
+      v9 = 0;
+      v10 = a4;
+    }
+    try
+    {
+      v11 = operator new(40LL);
+      winrt::impl::producers_base<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::ActivationChangedEventArgs,std::tuple<winrt::Windows::Internal::Shell::XamlExplorerHost::ActivationChangedEventArgs>>::producers_base<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::ActivationChangedEventArgs,std::tuple<winrt::Windows::Internal::Shell::XamlExplorerHost::ActivationChangedEventArgs>>(v11 + 2);
+      _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
+      *(_QWORD *)(v12 + 8) = 1LL;
+      *(_BYTE *)(v12 + 24) = v9;
+      *(_QWORD *)(v12 + 32) = v10;
+      *(_QWORD *)v12 = &winrt::impl::heap_implements<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::ActivationChangedEventArgs>::`vftable';
+      v15[0] = v13 & -(__int64)(v12 != 0);
+      winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow,winrt::Windows::Internal::Shell::XamlExplorerHost::ActivationChangedEventArgs>>::operator()<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow,winrt::Windows::Internal::Shell::XamlExplorerHost::ActivationChangedEventArgs>(
+        (RTL_SRWLOCK *)this + 9,
+        (__int64)this,
+        v15);
+      if ( v15[0] )
+      {
+        winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(v15);
+      }
+    }
+    catch ( ... )
+    {
+      return (int)wil::details::in1diag3::Return_CaughtException(
+                    retaddr,
+                    (void *)0x5E,
+                    (unsigned int)"pcshell\\twinui\\xamlexplorerhost\\lib\\XamlExplorerHostIslandWindow.cpp",
+                    v14);
+    }
+    return DefWindowProcW(*((HWND *)this + 5), a2, a3, a4);
+  }
+  if ( a2 != 16 )
+  {
+    if ( a2 == 70 && (*(_BYTE *)(a4 + 32) & 1) == 0 )
+    {
+      MoveWindow(*((HWND *)this + 7), 0, 0, *(_DWORD *)(a4 + 24), *(_DWORD *)(a4 + 28), 1);
+    }
+    return DefWindowProcW(*((HWND *)this + 5), a2, a3, a4);
+  }
+  return 0LL;
+}

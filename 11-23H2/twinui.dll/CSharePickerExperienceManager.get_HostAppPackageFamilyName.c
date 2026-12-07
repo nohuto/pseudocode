@@ -1,0 +1,44 @@
+/*
+ * XREFs of ?get_HostAppPackageFamilyName@CSharePickerExperienceManager@@UEAAJPEAPEAUHSTRING__@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?IsPreReleaseExperience@ExperienceManagerUtils@@YA_NXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+__int64 __fastcall CSharePickerExperienceManager::get_HostAppPackageFamilyName(
+        CSharePickerExperienceManager *this,
+        HSTRING *a2)
+{
+  char IsPreReleaseExperience; // al
+  const WCHAR *v4; // rcx
+  __int64 v5; // rdx
+  HRESULT String; // eax
+  unsigned __int32 v7; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  IsPreReleaseExperience = ExperienceManagerUtils::IsPreReleaseExperience(this);
+  v4 = L"ShareExperienceHostVS_ccv6fwk6gx0xp";
+  if ( !IsPreReleaseExperience )
+  {
+    v4 = L"Microsoft.Windows.ShellExperienceHost_cw5n1h2txyewy";
+  }
+  v5 = -1LL;
+  do
+  {
+    ++v5;
+  }
+  while ( v4[v5] );
+  String = WindowsCreateString(v4, v5, a2);
+  v7 = String;
+  if ( String < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      616LL,
+      (__int64)"shell\\twinui\\experiencemanagers\\lib\\sharepickerexperiencemanager.cpp",
+      (const char *)(unsigned int)String);
+  }
+  return v7;
+}

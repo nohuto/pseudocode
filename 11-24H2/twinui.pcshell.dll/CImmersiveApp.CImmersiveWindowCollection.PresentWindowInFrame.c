@@ -1,0 +1,82 @@
+/*
+ * XREFs of ?PresentWindowInFrame@CImmersiveWindowCollection@CImmersiveApp@@QEAAJPEAUITaskWindow@@@Z
+ * Callers:
+ *     ?_SetApplicationWindow@CImmersiveWindowCollection@CImmersiveApp@@AEAAJ_K@Z
+ *     ?AddFirstView@CImmersiveWindowCollection@CImmersiveApp@@QEAAJPEAUIViewWrapper@ViewManagerInterop@Shell@Internal@Windows@@PEAUITaskWindow@@@Z
+ *     ?DeleteWindow@CImmersiveWindowCollection@CImmersiveApp@@QEAAJAEBVCTaskWindowFinder@@PEA_NPEAPEAUITaskWindow@@@Z
+ * Callees:
+ *     ?EnsurePositionOffsetAsync@CImmersiveWindowCollection@CImmersiveApp@@QEAAXXZ
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?QueueAyncPositionReconciliation@CImmersiveWindowCollection@CImmersiveApp@@QEAAXXZ
+ *     ?QueueAyncVisibilityReconciliation@CImmersiveWindowCollection@CImmersiveApp@@QEAAXXZ
+ *     ?ReconcileVisibility@CImmersiveWindowCollection@CImmersiveApp@@QEAAJXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CImmersiveApp::CImmersiveWindowCollection::PresentWindowInFrame(
+        __int64 **this,
+        struct ITaskWindow *a2)
+{
+  int v4; // ebx
+  __int64 v5; // rdx
+  __int64 *v7; // rax
+  int (__fastcall *v8)(struct ITaskWindow *, GUID *, __int64 *); // rbx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  __int64 v10; // [rsp+40h] [rbp+18h] BYREF
+
+  v4 = CImmersiveApp::CImmersiveWindowCollection::ReconcileVisibility(this);
+  if ( v4 < 0 )
+  {
+    v5 = 7439LL;
+    goto LABEL_5;
+  }
+  if ( a2 )
+  {
+    (*(void (__fastcall **)(struct ITaskWindow *))(*(_QWORD *)a2 + 72LL))(a2);
+    v4 = (*(__int64 (__fastcall **)(__int64 *, struct ITaskWindow *))(*this[18] + 32))(this[18], a2);
+    if ( v4 < 0 )
+    {
+      v5 = 7457LL;
+LABEL_5:
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        v5,
+        (__int64)"pcshell\\twinui\\appmanager\\lib\\immapp.cpp",
+        (const char *)(unsigned int)v4);
+      return (unsigned int)v4;
+    }
+    CImmersiveApp::CImmersiveWindowCollection::EnsurePositionOffsetAsync((CImmersiveApp::CImmersiveWindowCollection *)this);
+    CImmersiveApp::CImmersiveWindowCollection::QueueAyncPositionReconciliation((CImmersiveApp::CImmersiveWindowCollection *)this);
+    v7 = this[19];
+    if ( v7 && *((_DWORD *)v7 + 224) )
+    {
+      v10 = 0LL;
+      v8 = *(int (__fastcall **)(struct ITaskWindow *, GUID *, __int64 *))(*(_QWORD *)a2 + 40LL);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v10);
+      if ( v8(a2, &GUID_79eaeb1a_4280_4be7_b345_9f7a790149f5, &v10) >= 0 )
+      {
+        (*(void (__fastcall **)(__int64, _QWORD, _QWORD))(*(_QWORD *)v10 + 608LL))(
+          v10,
+          *((unsigned int *)this[19] + 224),
+          *((unsigned int *)this[19] + 225));
+      }
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v10);
+    }
+  }
+  else
+  {
+    v4 = (*(__int64 (__fastcall **)(__int64 *))(*this[18] + 40))(this[18]);
+    if ( v4 < 0 )
+    {
+      v5 = 7480LL;
+      goto LABEL_5;
+    }
+  }
+  if ( (unsigned __int64)this[21] >= 2 || !a2 )
+  {
+    CImmersiveApp::CImmersiveWindowCollection::QueueAyncVisibilityReconciliation((CImmersiveApp::CImmersiveWindowCollection *)this);
+  }
+  return 0LL;
+}

@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?IsBurner@CMtPtLocal@@UEAAHXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CMtPtLocal::IsBurner(CMtPtLocal *this)
+{
+  unsigned int v1; // ebx
+  int v3; // [rsp+20h] [rbp-18h] BYREF
+  _BYTE v4[4]; // [rsp+24h] [rbp-14h] BYREF
+
+  v1 = 0;
+  if ( (*(int (__fastcall **)(CMtPtLocal *, int *, _BYTE *))(*(_QWORD *)this + 256LL))(this, &v3, v4) >= 0 )
+  {
+    return v3 & 0x60F3E6;
+  }
+  return v1;
+}

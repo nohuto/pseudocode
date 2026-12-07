@@ -1,0 +1,412 @@
+/*
+ * XREFs of PiDevCfgEnforceDevicePolicy
+ * Callers:
+ *     PiDevCfgConfigureDevice
+ * Callees:
+ *     _wcsicmp
+ *     ExFreePoolWithTag
+ *     IopOpenRegistryKeyEx
+ *     PiDevCfgQueryPolicyEnabled
+ *     PiDevCfgQueryPolicyStringList
+ *     ZwClose
+ *     ZwOpenKey
+ */
+
+__int64 __fastcall PiDevCfgEnforceDevicePolicy(__int64 a1, __int64 a2, const wchar_t *a3)
+{
+  BOOL v3; // r13d
+  NTSTATUS v6; // eax
+  unsigned int v7; // ebx
+  char v9; // r15
+  unsigned int v10; // ebx
+  int v11; // eax
+  _WORD *v12; // rdi
+  int v13; // eax
+  PVOID v14; // rsi
+  __int64 v15; // rax
+  const wchar_t *i; // rdi
+  __int64 v17; // rax
+  int v18; // eax
+  wchar_t *v19; // rdi
+  int v20; // eax
+  wchar_t *v21; // r12
+  wchar_t *v22; // r13
+  wchar_t *v23; // r14
+  __int64 v24; // rcx
+  const wchar_t *v25; // rsi
+  char v26; // r14
+  const wchar_t *j; // rdi
+  __int64 v28; // rax
+  const wchar_t *k; // rdi
+  __int64 v30; // rax
+  __int64 v31; // rax
+  int v32; // eax
+  wchar_t *v33; // r14
+  int v34; // eax
+  wchar_t *v35; // rsi
+  const wchar_t *m; // rdi
+  __int64 v37; // rax
+  const wchar_t *n; // rdi
+  __int64 v39; // rax
+  char v40; // al
+  PVOID v41; // rcx
+  unsigned int v42; // eax
+  char v43; // [rsp+28h] [rbp-69h]
+  char v44; // [rsp+29h] [rbp-68h]
+  char v45; // [rsp+2Ah] [rbp-67h]
+  char v46; // [rsp+2Bh] [rbp-66h]
+  char v47; // [rsp+2Ch] [rbp-65h]
+  HANDLE Handle; // [rsp+30h] [rbp-61h] BYREF
+  PVOID P; // [rsp+38h] [rbp-59h] BYREF
+  UNICODE_STRING v50; // [rsp+40h] [rbp-51h] BYREF
+  BOOL v51; // [rsp+50h] [rbp-41h]
+  wchar_t *Str1; // [rsp+58h] [rbp-39h] BYREF
+  wchar_t *v53; // [rsp+60h] [rbp-31h] BYREF
+  HANDLE KeyHandle; // [rsp+68h] [rbp-29h] BYREF
+  PVOID v55; // [rsp+70h] [rbp-21h] BYREF
+  wchar_t *v56; // [rsp+78h] [rbp-19h] BYREF
+  wchar_t *v57; // [rsp+80h] [rbp-11h] BYREF
+  OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+88h] [rbp-9h] BYREF
+  bool v61; // [rsp+110h] [rbp+7Fh] BYREF
+
+  *(_QWORD *)&v50.Length = 8913030LL;
+  Handle = 0LL;
+  v50.Buffer = L"\\Registry\\Machine\\Software\\Policies\\Microsoft\\Windows\\DeviceInstall";
+  P = 0LL;
+  ObjectAttributes.ObjectName = &v50;
+  v55 = 0LL;
+  Str1 = 0LL;
+  v53 = 0LL;
+  v56 = 0LL;
+  v57 = 0LL;
+  v61 = 0;
+  *(_QWORD *)&ObjectAttributes.Length = 48LL;
+  *(_QWORD *)&ObjectAttributes.Attributes = 576LL;
+  KeyHandle = 0LL;
+  ObjectAttributes.RootDirectory = 0LL;
+  *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+  v6 = ZwOpenKey(&KeyHandle, KEY_READ, &ObjectAttributes);
+  if ( v6 == STATUS_OBJECT_NAME_NOT_FOUND )
+  {
+    if ( !PnpBootMode )
+    {
+LABEL_3:
+      v7 = 0;
+      goto LABEL_4;
+    }
+    *(_DWORD *)&v50.Length = 6422624;
+    v50.Buffer = L"\\Registry\\Machine\\System\\DriverDatabase\\Policies";
+    v6 = IopOpenRegistryKeyEx(&KeyHandle, 0LL, &v50, 0x20019u);
+  }
+  if ( v6 < 0 )
+  {
+    goto LABEL_3;
+  }
+  v50.Buffer = L"Restrictions";
+  *(_DWORD *)&v50.Length = 1703960;
+  if ( IopOpenRegistryKeyEx(&Handle, KeyHandle, &v50, 0x20019u) < 0 )
+  {
+    goto LABEL_3;
+  }
+  LOBYTE(v3) = 0;
+  v9 = 0;
+  v51 = v3;
+  v43 = 0;
+  v46 = 0;
+  v45 = 0;
+  v44 = 0;
+  v47 = 0;
+  v10 = 1;
+  if ( (int)PiDevCfgQueryPolicyEnabled(Handle, L"AllowDenyLayered", &v61) >= 0 )
+  {
+    LOBYTE(v3) = v61;
+    v51 = v61;
+  }
+  if ( (int)PiDevCfgQueryPolicyEnabled(Handle, L"DenyRemovableDevices", &v61) >= 0
+    && v61
+    && (*(_BYTE *)(a1 + 560) & 0x10) != 0 )
+  {
+    v9 = 1;
+  }
+  v11 = PiDevCfgQueryPolicyStringList(Handle, L"AllowDeviceClasses", &P);
+  v12 = P;
+  if ( v11 < 0 )
+  {
+    v12 = 0LL;
+  }
+  P = v12;
+  v13 = PiDevCfgQueryPolicyStringList(Handle, L"DenyDeviceClasses", &v55);
+  v14 = v55;
+  if ( v13 < 0 )
+  {
+    v14 = 0LL;
+  }
+  v55 = v14;
+  if ( a3 )
+  {
+    if ( v12 )
+    {
+      while ( *v12 )
+      {
+        if ( !wcsicmp(v12, a3) )
+        {
+          v43 = 1;
+          break;
+        }
+        v15 = -1LL;
+        do
+        {
+          ++v15;
+        }
+        while ( v12[v15] );
+        v12 += v15 + 1;
+      }
+    }
+    else if ( !v14 )
+    {
+      goto LABEL_40;
+    }
+    if ( v14 )
+    {
+      for ( i = (const wchar_t *)v14; *i; i += v17 + 1 )
+      {
+        if ( !wcsicmp(i, a3) )
+        {
+          v46 = 1;
+          v9 = 1;
+          break;
+        }
+        v17 = -1LL;
+        do
+        {
+          ++v17;
+        }
+        while ( i[v17] );
+      }
+    }
+  }
+LABEL_40:
+  v18 = PiDevCfgQueryPolicyStringList(Handle, L"AllowDeviceIDs", &Str1);
+  v19 = Str1;
+  if ( v18 < 0 )
+  {
+    v19 = 0LL;
+  }
+  Str1 = v19;
+  v20 = PiDevCfgQueryPolicyStringList(Handle, L"DenyDeviceIDs", &v53);
+  v21 = v53;
+  if ( v20 < 0 )
+  {
+    v21 = 0LL;
+  }
+  if ( v19 )
+  {
+    LODWORD(v19) = 0;
+  }
+  else if ( !v21 )
+  {
+    goto LABEL_78;
+  }
+  v22 = Str1;
+  v23 = 0LL;
+  v24 = a2;
+  v53 = 0LL;
+  do
+  {
+    v25 = *(const wchar_t **)(v24 + 16LL * (_QWORD)v23 + 48);
+    if ( v25 && *v25 )
+    {
+      v26 = v44;
+      do
+      {
+        if ( v22 && !v26 )
+        {
+          for ( j = v22; *j; j += v28 + 1 )
+          {
+            if ( !wcsicmp(j, v25) )
+            {
+              v26 = 1;
+              v43 = 1;
+              break;
+            }
+            v28 = -1LL;
+            do
+            {
+              ++v28;
+            }
+            while ( j[v28] );
+          }
+          LODWORD(v19) = 0;
+        }
+        if ( v21 && !v45 )
+        {
+          for ( k = v21; *k; k += v30 + 1 )
+          {
+            if ( !wcsicmp(k, v25) )
+            {
+              v45 = 1;
+              v9 = 1;
+              break;
+            }
+            v30 = -1LL;
+            do
+            {
+              ++v30;
+            }
+            while ( k[v30] );
+          }
+          LODWORD(v19) = 0;
+        }
+        v31 = -1LL;
+        do
+        {
+          ++v31;
+        }
+        while ( v25[v31] );
+        v25 += v31 + 1;
+      }
+      while ( *v25 );
+      v24 = a2;
+      v44 = v26;
+      v23 = v53;
+    }
+    v23 = (wchar_t *)((char *)v23 + 1);
+    v53 = v23;
+  }
+  while ( v23 != (wchar_t *)2 );
+  LOBYTE(v3) = v51;
+LABEL_78:
+  v32 = PiDevCfgQueryPolicyStringList(Handle, L"AllowInstanceIDs", &v56);
+  v33 = v56;
+  if ( v32 < 0 )
+  {
+    v33 = 0LL;
+  }
+  v34 = PiDevCfgQueryPolicyStringList(Handle, L"DenyInstanceIDs", &v57);
+  v35 = v57;
+  if ( v34 < 0 )
+  {
+    v35 = 0LL;
+  }
+  if ( v33 )
+  {
+    for ( m = v33; *m; m += v37 + 1 )
+    {
+      if ( !wcsicmp(m, *(const wchar_t **)(a2 + 8)) )
+      {
+        v47 = 1;
+        v43 = 1;
+        break;
+      }
+      v37 = -1LL;
+      do
+      {
+        ++v37;
+      }
+      while ( m[v37] );
+    }
+    LODWORD(v19) = 0;
+  }
+  else if ( !v35 )
+  {
+    goto LABEL_102;
+  }
+  if ( v35 )
+  {
+    for ( n = v35; *n; n += v39 + 1 )
+    {
+      if ( !wcsicmp(n, *(const wchar_t **)(a2 + 8)) )
+      {
+        v40 = 1;
+        LODWORD(v19) = 0;
+        goto LABEL_113;
+      }
+      v39 = -1LL;
+      do
+      {
+        ++v39;
+      }
+      while ( n[v39] );
+    }
+    LODWORD(v19) = 0;
+  }
+LABEL_102:
+  if ( v9 )
+  {
+    v40 = 0;
+LABEL_113:
+    if ( !v3 || v43 == (_BYTE)v19 )
+    {
+      v41 = P;
+LABEL_126:
+      v7 = -1073740959;
+      goto LABEL_127;
+    }
+    if ( v40 )
+    {
+      v10 = (unsigned int)v19;
+    }
+    else if ( v45 == (_BYTE)v19 )
+    {
+      v10 = 3 - (v46 != 0);
+    }
+    if ( v47 == (_BYTE)v19 )
+    {
+      v42 = 2 - (v44 != 0);
+    }
+    else
+    {
+      v42 = (unsigned int)v19;
+    }
+    v7 = v42 >= v10 ? 0xC0000361 : 0;
+LABEL_124:
+    v41 = P;
+    goto LABEL_127;
+  }
+  if ( v43 || v3 || (int)PiDevCfgQueryPolicyEnabled(Handle, L"DenyUnspecified", &v61) < 0 || !v61 )
+  {
+    v7 = 0;
+    goto LABEL_124;
+  }
+  v41 = P;
+  if ( (a3 || !P) && (!PnpSetupInProgress || !PnpSetupUpgradeInProgress) )
+  {
+    goto LABEL_126;
+  }
+  v7 = 0;
+LABEL_127:
+  if ( v41 )
+  {
+    ExFreePoolWithTag(v41, 0);
+  }
+  if ( v55 )
+  {
+    ExFreePoolWithTag(v55, 0);
+  }
+  if ( Str1 )
+  {
+    ExFreePoolWithTag(Str1, 0);
+  }
+  if ( v21 )
+  {
+    ExFreePoolWithTag(v21, 0);
+  }
+  if ( v33 )
+  {
+    ExFreePoolWithTag(v33, 0);
+  }
+  if ( v35 )
+  {
+    ExFreePoolWithTag(v35, 0);
+  }
+LABEL_4:
+  if ( Handle )
+  {
+    ZwClose(Handle);
+  }
+  if ( KeyHandle )
+  {
+    ZwClose(KeyHandle);
+  }
+  return v7;
+}

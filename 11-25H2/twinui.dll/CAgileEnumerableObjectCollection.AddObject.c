@@ -1,0 +1,240 @@
+/*
+ * XREFs of ?AddObject@CAgileEnumerableObjectCollection@@UEAAJPEAUIUnknown@@@Z
+ * Callers:
+ *     ?GetInstalledLegacyApps@PublicShellFeedbackBroker@@UEAAJPEAPEAUIObjectArray@@@Z
+ * Callees:
+ *     ??0?$ReentrancyGuard@$0A@@detail@XWinRT@@QEAA@ZZ
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ?Acquire@Git@Details@Internal@Windows@@QEAAJXZ
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?QueryInterface@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UIFeedbackHubApp@@@Details@WRL@Microsoft@@UEAAJAEBU_GUID@@PEAPEAX@Z
+ *     ?RaiseEvent@?$VectorOptions@PEAUIStorageFolder@Storage@Windows@@$0A@$0A@$0A@@Internal@Collections@Foundation@Windows@@SAJZZ
+ *     ?Release@ReferencedGitCookie@?$GitStorageType@UIInspectable@@@detail@XWinRT@@QEAAKXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     memmove_s_0
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall CAgileEnumerableObjectCollection::AddObject(
+        CAgileEnumerableObjectCollection *this,
+        struct IUnknown *a2)
+{
+  __int64 v3; // rsi
+  volatile signed __int32 *v4; // r14
+  char v5; // bp
+  HRESULT (__cdecl *QueryInterface)(IUnknown *, const IID *const, void **); // rax
+  int v7; // eax
+  volatile signed __int32 *v8; // rax
+  Windows::Internal::Details::Git *v9; // rcx
+  volatile signed __int32 *v10; // r15
+  int v11; // edi
+  __int64 v12; // rcx
+  RTL_SRWLOCK *v13; // rcx
+  __int64 v14; // r13
+  unsigned int v15; // r8d
+  int v16; // edi
+  unsigned int v17; // edi
+  __int64 v18; // rcx
+  __int64 v19; // rax
+  unsigned int v20; // eax
+  RTL_SRWLOCK *v21; // rcx
+  __int64 v23; // rcx
+  __int64 v24; // [rsp+20h] [rbp-58h]
+  __int128 v25; // [rsp+30h] [rbp-48h]
+  char v26; // [rsp+80h] [rbp+8h] BYREF
+  unsigned __int8 v27; // [rsp+88h] [rbp+10h]
+  __int64 v28; // [rsp+90h] [rbp+18h] BYREF
+
+  v3 = *((_QWORD *)this + 6);
+  v4 = 0LL;
+  *(_QWORD *)&v25 = 0LL;
+  v5 = 0;
+  BYTE8(v25) = 0;
+  if ( !a2 )
+  {
+LABEL_42:
+    v11 = 0;
+    goto LABEL_12;
+  }
+  v28 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v28);
+  QueryInterface = a2->lpVtbl->QueryInterface;
+  if ( (char *)QueryInterface == (char *)Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IFeedbackHubApp>::QueryInterface )
+  {
+    v7 = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IFeedbackHubApp>::QueryInterface(
+           (__int64)a2,
+           &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90,
+           &v28);
+  }
+  else
+  {
+    v7 = ((__int64 (__fastcall *)(struct IUnknown *, GUID *, __int64 *))QueryInterface)(
+           a2,
+           &GUID_94ea2b94_e9cc_49e0_c0ff_ee64ca8f5b90,
+           &v28);
+  }
+  if ( v7 >= 0 )
+  {
+    v5 = 0;
+    BYTE8(v25) = 0;
+    v4 = (volatile signed __int32 *)a2;
+    *(_QWORD *)&v25 = a2;
+    ((void (__fastcall *)(struct IUnknown *))a2->lpVtbl->AddRef)(a2);
+    v23 = v28;
+    if ( v28 )
+    {
+      v28 = 0LL;
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v23 + 16LL))(v23);
+    }
+    goto LABEL_42;
+  }
+  v8 = (volatile signed __int32 *)operator new(8LL, (const struct std::nothrow_t *)&std::nothrow);
+  v10 = v8;
+  if ( v8 )
+  {
+    *v8 = 1;
+    *((_DWORD *)v8 + 1) = 0;
+    v11 = Windows::Internal::Details::Git::Acquire(v9);
+    if ( v11 >= 0 )
+    {
+      v11 = (*(__int64 (__fastcall **)(__int64, struct IUnknown *, GUID *, volatile signed __int32 *))(*(_QWORD *)qword_1804D3D48 + 24LL))(
+              qword_1804D3D48,
+              a2,
+              &GUID_00000000_0000_0000_c000_000000000046,
+              v10 + 1);
+    }
+    if ( v11 < 0 )
+    {
+      XWinRT::detail::GitStorageType<IInspectable>::ReferencedGitCookie::Release(v10);
+    }
+    else
+    {
+      v4 = v10;
+      *(_QWORD *)&v25 = v10;
+      v5 = 1;
+      BYTE8(v25) = 1;
+    }
+  }
+  else
+  {
+    v11 = -2147024882;
+  }
+  v12 = v28;
+  if ( v28 )
+  {
+    v28 = 0LL;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 16LL))(v12);
+  }
+LABEL_12:
+  if ( v11 < 0 )
+  {
+    v4 = 0LL;
+    v5 = 0;
+    goto LABEL_32;
+  }
+  v13 = (RTL_SRWLOCK *)(v3 + 120);
+  if ( *(_DWORD *)(v3 + 112) == 1 )
+  {
+    if ( !LODWORD(v13->Ptr) )
+    {
+      LODWORD(v13->Ptr) = -268435456;
+    }
+  }
+  else
+  {
+    AcquireSRWLockExclusive(v13);
+  }
+  v14 = *(unsigned int *)(v3 + 80);
+  if ( (unsigned int)v14 >= 0x7FFFFFFF )
+  {
+    goto LABEL_16;
+  }
+  XWinRT::detail::ReentrancyGuard<0>::ReentrancyGuard<0>((__int64)&v26, *(unsigned __int8 *)(v3 + 133), v3 + 136);
+  v11 = 0;
+  v15 = *(_DWORD *)(v3 + 84);
+  if ( *(_DWORD *)(v3 + 80) + 1 <= v15 )
+  {
+LABEL_24:
+    v20 = *(_DWORD *)(v3 + 80);
+    if ( (unsigned int)v14 < v20
+      && memmove_s_0(
+           (void *const)(*(_QWORD *)(v3 + 96) + 16LL * (unsigned int)(v14 + 1)),
+           16LL * (unsigned int)(*(_DWORD *)(v3 + 84) - v14 - 1),
+           (const void *const)(*(_QWORD *)(v3 + 96) + 16 * v14),
+           16LL * (v20 - (unsigned int)v14)) )
+    {
+      v11 = -2147418113;
+      RoOriginateError(2147549183LL, 0LL);
+    }
+    else
+    {
+      *(_OWORD *)(*(_QWORD *)(v3 + 96) + 16 * v14) = v25;
+      v4 = 0LL;
+      v5 = 0;
+      ++*(_DWORD *)(v3 + 80);
+      ++*(_DWORD *)(v3 + 128);
+      if ( (unsigned __int8)*(_DWORD *)(*(_QWORD *)(v3 + 96) + 16 * v14 + 8) )
+      {
+        ++*(_DWORD *)(v3 + 88);
+      }
+    }
+    goto LABEL_27;
+  }
+  v16 = 1;
+  if ( v15 + 1 <= (v15 >> 1) + v15 )
+  {
+    v16 = v15 >> 1;
+  }
+  v17 = v15 + v16;
+  v18 = *(_QWORD *)(v3 + 96);
+  if ( v18 )
+  {
+    v19 = _o_realloc(v18, 16LL * v17);
+  }
+  else
+  {
+    v19 = (__int64)malloc(16LL * v17);
+  }
+  if ( v19 )
+  {
+    *(_QWORD *)(v3 + 96) = v19;
+    *(_DWORD *)(v3 + 84) = v17;
+    v11 = 0;
+    goto LABEL_24;
+  }
+LABEL_16:
+  v11 = -2147024882;
+LABEL_27:
+  if ( v3 != -112 )
+  {
+    v21 = (RTL_SRWLOCK *)(v3 + 120);
+    if ( *(_DWORD *)(v3 + 112) == 1 )
+    {
+      LODWORD(v21->Ptr) += 0x10000000;
+    }
+    else
+    {
+      ReleaseSRWLockExclusive(v21);
+    }
+  }
+  if ( v11 >= 0 )
+  {
+    LODWORD(v24) = v14;
+    v11 = Windows::Foundation::Collections::Internal::VectorOptions<Windows::Storage::IStorageFolder *,0,0,0>::RaiseEvent(
+            v27,
+            *(unsigned __int8 *)(v3 + 132),
+            v3,
+            1LL,
+            v24);
+  }
+LABEL_32:
+  if ( v5 )
+  {
+    XWinRT::detail::GitStorageType<IInspectable>::ReferencedGitCookie::Release(v4);
+  }
+  else if ( v4 )
+  {
+    (*(void (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)v4 + 16LL))(v4);
+  }
+  return (unsigned int)v11;
+}

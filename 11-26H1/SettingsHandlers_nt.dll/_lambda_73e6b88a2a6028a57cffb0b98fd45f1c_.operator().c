@@ -1,0 +1,71 @@
+/*
+ * XREFs of ??R_lambda_73e6b88a2a6028a57cffb0b98fd45f1c_@@QEAA@XZ
+ * Callers:
+ *     ?Run@?$functor_wrapper_other@AEAV_lambda_5849c632279bc92e40d2303f01363bfe_@@V?$task@V?$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@wil@@@Concurrency@@@details@wil@@UEAAJXZ
+ * Callees:
+ *     ??$?0V_lambda_1c1e762971aec1b5368d5fda6d3537c1_@@@?$task@V?$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@wil@@@Concurrency@@QEAA@V_lambda_1c1e762971aec1b5368d5fda6d3537c1_@@@Z
+ *     ??$validate_cloud_store_data_reference@URadialControllerSettings@Input@Data@Windows@@@cloud_store@wil@@CA?AUvalidated_data_reference@01@PEBU?$ItemReference@URadialControllerSettings@Input@Data@Windows@@@Platform@Data@Windows@@@Z
+ *     ??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA@AEBV01@@Z
+ *     ??0_lambda_c86cb25bdc39214cf78eec981cdcbdc4_@@QEAA@AEBV0@@Z
+ *     ??0validated_data_reference@cloud_store@wil@@QEAA@$$QEAU012@@Z
+ *     ??1_lambda_c86cb25bdc39214cf78eec981cdcbdc4_@@QEAA@XZ
+ *     ??1validated_data_reference@cloud_store@wil@@QEAA@XZ
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall _lambda_73e6b88a2a6028a57cffb0b98fd45f1c_::operator()(__int64 a1, __int64 a2)
+{
+  int *v4; // rbx
+  __int64 v5; // rdi
+  int v7; // [rsp+4Ah] [rbp-B6h]
+  __int16 v8; // [rsp+4Eh] [rbp-B2h]
+  _QWORD v9[3]; // [rsp+50h] [rbp-B0h] BYREF
+  __int16 v10; // [rsp+68h] [rbp-98h]
+  int v11; // [rsp+6Ah] [rbp-96h]
+  __int16 v12; // [rsp+6Eh] [rbp-92h]
+  char v13; // [rsp+70h] [rbp-90h]
+  _BYTE v14[184]; // [rsp+78h] [rbp-88h] BYREF
+  _QWORD v15[2]; // [rsp+130h] [rbp+30h] BYREF
+  int v16; // [rsp+140h] [rbp+40h]
+  __int64 v17; // [rsp+148h] [rbp+48h]
+  __int64 v18; // [rsp+150h] [rbp+50h]
+  _QWORD v19[12]; // [rsp+158h] [rbp+58h] BYREF
+  int v20; // [rsp+1B8h] [rbp+B8h]
+  _QWORD v21[4]; // [rsp+1C0h] [rbp+C0h] BYREF
+  _QWORD v22[12]; // [rsp+1E0h] [rbp+E0h] BYREF
+  _UNKNOWN *retaddr; // [rsp+268h] [rbp+168h]
+
+  wil::cloud_store::validate_cloud_store_data_reference<Windows::Data::Input::RadialControllerSettings>(
+    v22,
+    **(_QWORD **)(a1 + 48));
+  v4 = *(int **)(a1 + 40);
+  v5 = *(_QWORD *)(a1 + 56);
+  v15[0] = *(_QWORD *)a1;
+  v15[1] = *(_QWORD *)(a1 + 8);
+  *(_QWORD *)a1 = 0LL;
+  *(_QWORD *)(a1 + 8) = 0LL;
+  v16 = *(_DWORD *)(a1 + 16);
+  v17 = *(_QWORD *)(a1 + 24);
+  v18 = *(_QWORD *)(a1 + 32);
+  *(_QWORD *)(a1 + 24) = 0LL;
+  *(_QWORD *)(a1 + 32) = 0LL;
+  wil::cloud_store::validated_data_reference::validated_data_reference(v19, (__int64)v22);
+  v20 = *v4;
+  std::string::string(v21, v5);
+  v9[0] = retaddr;
+  v9[1] = "onecoreuap\\internal\\sdk\\inc\\wil\\clouddata.h";
+  v9[2] = "LoadAsync";
+  v10 = 1319;
+  v11 = v7;
+  v12 = v8;
+  v13 = 0;
+  _lambda_c86cb25bdc39214cf78eec981cdcbdc4_::_lambda_c86cb25bdc39214cf78eec981cdcbdc4_(
+    (_lambda_c86cb25bdc39214cf78eec981cdcbdc4_ *)v14,
+    (const struct _lambda_c86cb25bdc39214cf78eec981cdcbdc4_ *)v15);
+  Concurrency::task<wil::cloud_store_data<Windows::Data::Input::RadialControllerSettings>>::task<wil::cloud_store_data<Windows::Data::Input::RadialControllerSettings>>(
+    a2,
+    (__int64)v9);
+  _lambda_c86cb25bdc39214cf78eec981cdcbdc4_::~_lambda_c86cb25bdc39214cf78eec981cdcbdc4_((_lambda_c86cb25bdc39214cf78eec981cdcbdc4_ *)v15);
+  wil::cloud_store::validated_data_reference::~validated_data_reference((wil::cloud_store::validated_data_reference *)v22);
+  return a2;
+}

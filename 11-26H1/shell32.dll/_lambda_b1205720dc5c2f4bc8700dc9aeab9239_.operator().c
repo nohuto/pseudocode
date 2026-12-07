@@ -1,0 +1,70 @@
+/*
+ * XREFs of _lambda_b1205720dc5c2f4bc8700dc9aeab9239_::operator()
+ * Callers:
+ *     ?ResizeImageListsPerWorkArea@CListViewHost@@AEAAJXZ
+ * Callees:
+ *     ??1?$out_param_t@V?$unique_ptr@$$BY0A@UtagLVWORKAREAWITHDPI@@U?$default_delete@$$BY0A@UtagLVWORKAREAWITHDPI@@@wistd@@@wistd@@@details@wil@@QEAA@XZ
+ *     ??3CZeroInitNew@@SAXPEAX@Z
+ *     ?GetWorkAreasWithDPI@CListViewHost@@AEAAJPEA_KPEAPEAUtagLVWORKAREAWITHDPI@@@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ *     CListViewHost::IterateThroughImageServicesPerWorkArea__lambda_a3f83ad82e162aced2d7be3b13651a6c___
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall lambda_b1205720dc5c2f4bc8700dc9aeab9239_::operator()(CListViewHost **a1)
+{
+  int WorkAreasWithDPI; // ebx
+  int v3; // eax
+  unsigned int v4; // ebx
+  void *v5; // rcx
+  void *v7; // rcx
+  unsigned __int64 v8[2]; // [rsp+20h] [rbp-40h] BYREF
+  void **p_lpMem; // [rsp+30h] [rbp-30h] BYREF
+  struct tagLVWORKAREAWITHDPI *v10; // [rsp+38h] [rbp-28h] BYREF
+  char v11; // [rsp+40h] [rbp-20h]
+  void *lpMem; // [rsp+48h] [rbp-18h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+8h]
+
+  v8[0] = 0LL;
+  lpMem = 0LL;
+  p_lpMem = &lpMem;
+  v10 = 0LL;
+  v11 = 1;
+  WorkAreasWithDPI = CListViewHost::GetWorkAreasWithDPI(*a1, v8, &v10);
+  wil::details::out_param_t<wistd::unique_ptr<tagLVWORKAREAWITHDPI [0],wistd::default_delete<tagLVWORKAREAWITHDPI [0]>>>::~out_param_t<wistd::unique_ptr<tagLVWORKAREAWITHDPI [0],wistd::default_delete<tagLVWORKAREAWITHDPI [0]>>>((__int64)&p_lpMem);
+  if ( WorkAreasWithDPI < 0 )
+  {
+    v7 = lpMem;
+    lpMem = 0LL;
+    if ( v7 )
+    {
+      CZeroInitNew::operator delete(v7);
+    }
+    return 0LL;
+  }
+  else
+  {
+    v8[0] = (unsigned __int64)*a1;
+    v8[1] = (unsigned __int64)&lpMem;
+    v3 = CListViewHost::IterateThroughImageServicesPerWorkArea__lambda_a3f83ad82e162aced2d7be3b13651a6c___(
+           (CListViewHost *)v8[0],
+           (__int64)v8);
+    v4 = v3;
+    if ( v3 < 0 )
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        4548LL,
+        (__int64)"shell\\shell32\\listviewhost.cpp",
+        (const char *)(unsigned int)v3);
+    }
+    v5 = lpMem;
+    lpMem = 0LL;
+    if ( v5 )
+    {
+      CZeroInitNew::operator delete(v5);
+    }
+    return v4;
+  }
+}

@@ -1,0 +1,18 @@
+/*
+ * XREFs of EtwTraceDitShutdown
+ * Callers:
+ *     <none>
+ * Callees:
+ *     McTemplateK0_EtwWriteTransfer
+ */
+
+NTSTATUS __fastcall EtwTraceDitShutdown(__int64 a1)
+{
+  NTSTATUS result; // eax
+
+  if ( (Microsoft_Windows_Win32kEnableBits & 0x20000000) != 0 )
+  {
+    return McTemplateK0_EtwWriteTransfer(a1, &DitShutdown, &W32kControlGuid);
+  }
+  return result;
+}

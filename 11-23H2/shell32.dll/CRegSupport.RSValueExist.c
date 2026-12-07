@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?RSValueExist@CRegSupport@@UEAAHPEBG0@Z
+ * Callers:
+ *     ?_Init@CMtPtRemote@@AEAAJPEBG0H@Z
+ *     ?GetBOOL@CFTAssocInfo@@UEAAJKPEAH@Z
+ * Callees:
+ *     ?_GetSubKey@CRegSupport@@IEAAPEAUHKEY__@@PEBGHK@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CRegSupport::RSValueExist(CRegSupport *this, const unsigned __int16 *a2, const unsigned __int16 *a3)
+{
+  unsigned int v5; // ebx
+  HKEY SubKey; // rax
+  HKEY v7; // rsi
+
+  v5 = 0;
+  SubKey = CRegSupport::_GetSubKey(this, a2, 0, 0xFFFFFFFF);
+  v7 = SubKey;
+  if ( SubKey )
+  {
+    LOBYTE(v5) = RegQueryValueExW(SubKey, a3, 0LL, 0LL, 0LL, 0LL) == 0;
+    (*(void (__fastcall **)(CRegSupport *, HKEY))(*(_QWORD *)this + 64LL))(this, v7);
+  }
+  return v5;
+}

@@ -1,3 +1,0 @@
-[EXCEPTION] ?GetAdjacentItemData@CTileLayout@@UEAAJAEBVCTileLayoutData@@W4GRID_LAYOUT_ENUMERATION_DIRECTION@@PEAV2@@Z @ 0x180594F60: Hex-Rays returned no pseudocode for 0x180594F60
-[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x180594F60'), <traceback object at 0x00000244DA069740>)
-

@@ -1,0 +1,75 @@
+/*
+ * XREFs of ??$CreateGitHelper@U?$ITypedEventHandler@PEAVAudioDeviceModulesManager@Devices@Media@Windows@@PEAVAudioDeviceModuleNotificationEventArgs@234@@Foundation@Windows@@V?$GitPtrSupportsAgile@U?$ITypedEventHandler@PEAVAudioDeviceModulesManager@Devices@Media@Windows@@PEAVAudioDeviceModuleNotificationEventArgs@234@@Foundation@Windows@@@Internal@3@@Details@Internal@Windows@@YAJPEAU?$ITypedEventHandler@PEAVAudioDeviceModulesManager@Devices@Media@Windows@@PEAVAudioDeviceModuleNotificationEventArgs@234@@Foundation@2@PEAPEAU342@@Z
+ * Callers:
+ *     ?add_ModuleNotificationReceived@AudioDeviceModulesManager@Devices@Media@Windows@@UEAAJPEAU?$ITypedEventHandler@PEAVAudioDeviceModulesManager@Devices@Media@Windows@@PEAVAudioDeviceModuleNotificationEventArgs@234@@Foundation@4@PEAUEventRegistrationToken@@@Z
+ * Callees:
+ *     ??0?$GitInvokeHelper@U?$ITypedEventHandler@PEAVAudioDeviceModulesManager@Devices@Media@Windows@@PEAVAudioDeviceModuleNotificationEventArgs@234@@Foundation@Windows@@V?$GitPtrSupportsAgile@U?$ITypedEventHandler@PEAVAudioDeviceModulesManager@Devices@Media@Windows@@PEAVAudioDeviceModuleNotificationEventArgs@234@@Foundation@Windows@@@Internal@3@$01@Details@Internal@Windows@@QEAA@XZ
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ??B?$ComPtrRef@VAgileRef@WRL@Microsoft@@@Details@WRL@Microsoft@@QEAAPEAVAgileRef@23@XZ
+ *     ?InternalRelease@?$ComPtr@UIAgileReference@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall Windows::Internal::Details::CreateGitHelper<Windows::Foundation::ITypedEventHandler<Windows::Media::Devices::AudioDeviceModulesManager *,Windows::Media::Devices::AudioDeviceModuleNotificationEventArgs *>,Windows::Internal::GitPtrSupportsAgile<Windows::Foundation::ITypedEventHandler<Windows::Media::Devices::AudioDeviceModulesManager *,Windows::Media::Devices::AudioDeviceModuleNotificationEventArgs *>>>(
+        IUnknown *pUnk,
+        _QWORD *a2)
+{
+  _OWORD *v4; // rax
+  __int64 *v5; // rbx
+  HRESULT AgileReference; // edi
+  __int64 *v7; // rax
+  IAgileReference **v8; // rdi
+  __int64 *v10; // [rsp+48h] [rbp+10h] BYREF
+  __int64 v11; // [rsp+50h] [rbp+18h] BYREF
+
+  *a2 = 0LL;
+  v4 = operator new(56LL, (const struct std::nothrow_t *)&std::nothrow);
+  if ( v4 )
+  {
+    *v4 = 0LL;
+    v4[1] = 0LL;
+    v4[2] = 0LL;
+    *((_QWORD *)v4 + 6) = 0LL;
+    v5 = (__int64 *)Windows::Internal::Details::GitInvokeHelper<Windows::Foundation::ITypedEventHandler<Windows::Media::Devices::AudioDeviceModulesManager *,Windows::Media::Devices::AudioDeviceModuleNotificationEventArgs *>,Windows::Internal::GitPtrSupportsAgile<Windows::Foundation::ITypedEventHandler<Windows::Media::Devices::AudioDeviceModulesManager *,Windows::Media::Devices::AudioDeviceModuleNotificationEventArgs *>>,2>::GitInvokeHelper<Windows::Foundation::ITypedEventHandler<Windows::Media::Devices::AudioDeviceModulesManager *,Windows::Media::Devices::AudioDeviceModuleNotificationEventArgs *>,Windows::Internal::GitPtrSupportsAgile<Windows::Foundation::ITypedEventHandler<Windows::Media::Devices::AudioDeviceModulesManager *,Windows::Media::Devices::AudioDeviceModuleNotificationEventArgs *>>,2>((__int64)v4);
+  }
+  else
+  {
+    v5 = 0LL;
+  }
+  if ( !v5 )
+  {
+    AgileReference = -2147024882;
+    goto LABEL_11;
+  }
+  v10 = v5 + 6;
+  v7 = Microsoft::WRL::Details::ComPtrRef<Microsoft::WRL::AgileRef>::operator Microsoft::WRL::AgileRef *(&v10);
+  v8 = (IAgileReference **)v7;
+  if ( pUnk )
+  {
+    Microsoft::WRL::ComPtr<IAgileReference>::InternalRelease(v7);
+    AgileReference = RoGetAgileReference(AGILEREFERENCE_DEFAULT, &GUID_b2f6b1fd_7092_5724_b2ce_91b1176e80e1, pUnk, v8);
+    if ( AgileReference < 0 )
+    {
+      goto LABEL_11;
+    }
+  }
+  else
+  {
+    v11 = 0LL;
+    v10 = (__int64 *)*v7;
+    *v7 = 0LL;
+    Microsoft::WRL::ComPtr<IAgileReference>::InternalRelease((__int64 *)&v10);
+    Microsoft::WRL::ComPtr<IAgileReference>::InternalRelease(&v11);
+  }
+  AgileReference = (*(__int64 (__fastcall **)(__int64 *, GUID *, _QWORD *))*v5)(
+                     v5,
+                     &GUID_b2f6b1fd_7092_5724_b2ce_91b1176e80e1,
+                     a2);
+LABEL_11:
+  if ( v5 )
+  {
+    (*(void (__fastcall **)(__int64 *))(*v5 + 16))(v5);
+  }
+  return (unsigned int)AgileReference;
+}

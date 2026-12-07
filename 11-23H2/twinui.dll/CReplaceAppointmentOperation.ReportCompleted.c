@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?ReportCompleted@CReplaceAppointmentOperation@@UEAAJPEAUHSTRING__@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_CompleteAction@CReplaceAppointmentOperation@@AEAAJXZ
+ *     ?Initialize@String@Internal@Windows@@QEAAJAEBQEAUHSTRING__@@@Z
+ *     ?OriginateErrorWithResourceString@@YAXJPEAUHINSTANCE__@@I@Z
+ */
+
+__int64 __fastcall CReplaceAppointmentOperation::ReportCompleted(HSTRING *this, HSTRING string)
+{
+  int v3; // ebx
+  HSTRING v5; // [rsp+38h] [rbp+10h] BYREF
+
+  v5 = string;
+  if ( WindowsIsStringEmpty(string) )
+  {
+    v3 = -2147024809;
+    OriginateErrorWithResourceString(0x80070057, 0LL, 0x2BC8u);
+  }
+  else
+  {
+    v3 = Windows::Internal::String::Initialize(this + 10, &v5);
+    if ( v3 >= 0 )
+    {
+      return (unsigned int)CReplaceAppointmentOperation::_CompleteAction((CReplaceAppointmentOperation *)this);
+    }
+  }
+  return (unsigned int)v3;
+}

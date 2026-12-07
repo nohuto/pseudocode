@@ -1,0 +1,138 @@
+/*
+ * XREFs of ?GetGestureAction@TouchpadSettingsManager@@UEAAJW4TOUCHPAD_GESTURE_TYPE@@W4TOUCHPAD_GESTURE_DIRECTION@@PEAW4PRECISIONTOUCHPAD_ADVANCED_SLIDE_ACTION@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GetCustomSettingIdentifier@TouchpadSettingsManager@@AEBA_NW4TOUCHPAD_GESTURE_TYPE@@W4TOUCHPAD_GESTURE_DIRECTION@@PEAW4SETTING_IDENTIFIER@@@Z
+ *     ?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_SV2RCFixesTwinui@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall TouchpadSettingsManager::GetGestureAction(__int64 a1, int a2, __int64 a3, int *a4)
+{
+  int v5; // r14d
+  int v8; // r11d
+  __int64 v9; // rbx
+  _RTL_CRITICAL_SECTION *v10; // r15
+  int v11; // ebx
+  __int64 v12; // rdx
+  __int64 v13; // rbx
+  _RTL_CRITICAL_SECTION *v14; // r15
+  __int64 v16; // r8
+  int *v17; // r9
+  int v18; // eax
+  _DWORD *v19; // rax
+  wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+28h]
+  int v21; // [rsp+68h] [rbp+38h] BYREF
+  unsigned int v22; // [rsp+78h] [rbp+48h] BYREF
+
+  v5 = a3;
+  *a4 = 0;
+  v8 = 0;
+  v21 = 0;
+  switch ( a2 )
+  {
+    case 0:
+      return 0LL;
+    case 1:
+      v13 = a1 + 16;
+      wil::details::FeatureImpl<__WilFeatureTraits_Feature_SV2RCFixesTwinui>::ReportUsage(
+        `wil::Feature<__WilFeatureTraits_Feature_SV2RCFixesTwinui>::GetImpl'::`2'::impl,
+        1u,
+        a3,
+        a4);
+      v14 = (_RTL_CRITICAL_SECTION *)(v13 + 16);
+      EnterCriticalSection((LPCRITICAL_SECTION)(v13 + 16));
+      v11 = (*(__int64 (__fastcall **)(_QWORD, __int64, int *))(**(_QWORD **)(v13 + 8) + 40LL))(
+              *(_QWORD *)(v13 + 8),
+              17LL,
+              &v21);
+      if ( v14 )
+      {
+        LeaveCriticalSection(v14);
+      }
+      if ( v11 < 0 )
+      {
+        v12 = 289LL;
+        goto LABEL_12;
+      }
+      goto LABEL_13;
+    case 2:
+      v9 = a1 + 16;
+      wil::details::FeatureImpl<__WilFeatureTraits_Feature_SV2RCFixesTwinui>::ReportUsage(
+        `wil::Feature<__WilFeatureTraits_Feature_SV2RCFixesTwinui>::GetImpl'::`2'::impl,
+        1u,
+        a3,
+        a4);
+      v10 = (_RTL_CRITICAL_SECTION *)(v9 + 16);
+      EnterCriticalSection((LPCRITICAL_SECTION)(v9 + 16));
+      v11 = (*(__int64 (__fastcall **)(_QWORD, __int64, int *))(**(_QWORD **)(v9 + 8) + 40LL))(
+              *(_QWORD *)(v9 + 8),
+              18LL,
+              &v21);
+      if ( v10 )
+      {
+        LeaveCriticalSection(v10);
+      }
+      if ( v11 < 0 )
+      {
+        v12 = 293LL;
+LABEL_12:
+        wil::details::in1diag3::Return_Hr(
+          retaddr,
+          v12,
+          (__int64)"shell\\twinui\\touchpadgestureprovider\\lib\\touchpadsettingsmanager.cpp",
+          (const char *)(unsigned int)v11);
+        return (unsigned int)v11;
+      }
+LABEL_13:
+      v8 = v21;
+      break;
+  }
+  if ( v8 == 0xFFFF )
+  {
+    if ( !TouchpadSettingsManager::GetCustomSettingIdentifier(a1, a2, v5, &v22) )
+    {
+      v11 = -2147467259;
+      v12 = 308LL;
+      goto LABEL_12;
+    }
+    wil::details::FeatureImpl<__WilFeatureTraits_Feature_SV2RCFixesTwinui>::ReportUsage(
+      `wil::Feature<__WilFeatureTraits_Feature_SV2RCFixesTwinui>::GetImpl'::`2'::impl,
+      1u,
+      v16,
+      v17);
+    EnterCriticalSection((LPCRITICAL_SECTION)(a1 + 32));
+    v11 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, int *))(**(_QWORD **)(a1 + 24) + 40LL))(
+            *(_QWORD *)(a1 + 24),
+            v22,
+            &v21);
+    if ( a1 != -32 )
+    {
+      LeaveCriticalSection((LPCRITICAL_SECTION)(a1 + 32));
+    }
+    if ( v11 < 0 )
+    {
+      v12 = 310LL;
+      goto LABEL_12;
+    }
+    v18 = v21;
+  }
+  else
+  {
+    v19 = &TouchpadSettingsManager::s_GestureSetToActionMapping;
+    while ( *v19 != v8 || v19[1] != v5 )
+    {
+      v19 += 3;
+      if ( v19 == (_DWORD *)&unk_1804E3AA8 )
+      {
+        return 0LL;
+      }
+    }
+    v18 = v19[2];
+  }
+  *a4 = v18;
+  return 0LL;
+}

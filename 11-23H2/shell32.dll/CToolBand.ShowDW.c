@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?ShowDW@CToolBand@@UEAAJH@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CToolBand::ShowDW(CToolBand *this)
+{
+  return 0LL;
+}

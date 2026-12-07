@@ -1,0 +1,27 @@
+/*
+ * XREFs of PiIommuSaveDeviceAtsSettings
+ * Callers:
+ *     PiDmaGuardProcessPreAddDevice
+ * Callees:
+ *     _PnpSetObjectProperty
+ */
+
+__int64 __fastcall PiIommuSaveDeviceAtsSettings(__int64 a1, __int64 a2)
+{
+  unsigned __int16 *v3; // rdx
+  char v5; // [rsp+60h] [rbp+8h] BYREF
+
+  v3 = *(unsigned __int16 **)(a1 + 48);
+  v5 = (unsigned __int8)((*(_BYTE *)(*(_QWORD *)(a1 + 720) + 16LL) >> 2) | *(_BYTE *)(*(_QWORD *)(a1 + 720) + 16LL) & 0x40) >> 5;
+  return PnpSetObjectProperty(
+           *(_QWORD **)&PiPnpRtlCtx,
+           v3,
+           1u,
+           a2,
+           0LL,
+           (__int64)DEVPKEY_Device_AtsSettings,
+           4099,
+           (__int64)&v5,
+           1u,
+           0);
+}

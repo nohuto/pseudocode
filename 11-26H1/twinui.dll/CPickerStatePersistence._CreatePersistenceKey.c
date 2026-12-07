@@ -1,0 +1,66 @@
+/*
+ * XREFs of ?_CreatePersistenceKey@CPickerStatePersistence@@AEAAJKPEAPEAUHKEY__@@@Z
+ * Callers:
+ *     ?GetUniqueId@CPickerStatePersistence@@QEAAJPEAU_GUID@@@Z
+ *     ?PersistLastLocation@CPickerStatePersistence@@QEAAJPEAUIShellItem@@@Z
+ * Callees:
+ *     ??1?$CAutoHandle@PEAUHKEY__@@@@QEAA@XZ
+ *     ?_GetStateHandle@CPickerStatePersistence@@AEAAJPEAPEAX@Z
+ *     ?GetStateRegKey@CallerIdentity@@YAJPEAXPEBGKPEAPEAUHKEY__@@@Z
+ */
+
+// Hidden C++ exception states: #wind=3
+__int64 __fastcall CPickerStatePersistence::_CreatePersistenceKey(CPickerStatePersistence *this, __int64 a2, HKEY *a3)
+{
+  int StateHandle; // ebx
+  LSTATUS v6; // eax
+  LSTATUS v7; // eax
+  LSTATUS Key; // eax
+  CallerIdentity *v10; // [rsp+50h] [rbp-10h] BYREF
+  HKEY hKey; // [rsp+58h] [rbp-8h] BYREF
+  HKEY v12; // [rsp+90h] [rbp+30h] BYREF
+  HKEY phkResult; // [rsp+98h] [rbp+38h] BYREF
+
+  *a3 = 0LL;
+  v10 = 0LL;
+  StateHandle = CPickerStatePersistence::_GetStateHandle((CallerIdentity **)this, (void **)&v10, (void **)a3);
+  if ( StateHandle >= 0 )
+  {
+    hKey = 0LL;
+    StateHandle = CallerIdentity::GetStateRegKey(v10, 0LL, (const unsigned __int16 *)0x2001F, &hKey);
+    if ( StateHandle >= 0 )
+    {
+      phkResult = 0LL;
+      v6 = RegCreateKeyExW(hKey, L"PersistedPickerData", 0, 0LL, 0, 0x2001Fu, 0LL, &phkResult, 0LL);
+      StateHandle = v6;
+      if ( v6 > 0 )
+      {
+        StateHandle = (unsigned __int16)v6 | 0x80070000;
+      }
+      if ( StateHandle >= 0 )
+      {
+        v12 = 0LL;
+        v7 = RegCreateKeyExW(phkResult, *((LPCWSTR *)this + 1), 0, 0LL, 0, 0x2001Fu, 0LL, &v12, 0LL);
+        StateHandle = v7;
+        if ( v7 > 0 )
+        {
+          StateHandle = (unsigned __int16)v7 | 0x80070000;
+        }
+        if ( StateHandle >= 0 )
+        {
+          Key = RegCreateKeyExW(v12, *((LPCWSTR *)this + 2), 0, 0LL, 0, 0x2001Fu, 0LL, a3, 0LL);
+          StateHandle = Key;
+          if ( Key > 0 )
+          {
+            StateHandle = (unsigned __int16)Key | 0x80070000;
+          }
+        }
+        CAutoHandle<HKEY__ *>::~CAutoHandle<HKEY__ *>(&v12);
+      }
+      CAutoHandle<HKEY__ *>::~CAutoHandle<HKEY__ *>(&phkResult);
+    }
+    CloseState((__int64)v10);
+    CAutoHandle<HKEY__ *>::~CAutoHandle<HKEY__ *>(&hKey);
+  }
+  return (unsigned int)StateHandle;
+}

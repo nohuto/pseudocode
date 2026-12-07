@@ -1,0 +1,19 @@
+/*
+ * XREFs of Feature_761773371__private_IsEnabledDeviceUsageNoInline
+ * Callers:
+ *     InitializeRestartState
+ * Callees:
+ *     Feature_761773371__private_IsEnabledFallback
+ */
+
+__int64 Feature_761773371__private_IsEnabledDeviceUsageNoInline()
+{
+  if ( (Feature_761773371__private_featureState & 0x10) != 0 )
+  {
+    return Feature_761773371__private_featureState & 1;
+  }
+  else
+  {
+    return Feature_761773371__private_IsEnabledFallback((unsigned int)Feature_761773371__private_featureState, 3);
+  }
+}

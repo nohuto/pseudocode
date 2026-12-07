@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?OnShellHookMessage@AppViewTitleChangeListener@DataEngine@TaskFlow@Shell@Internal@Windows@@UEAAJ_K_J@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?TryUpdateAndReportTitleChange@AppViewTitleChangeListener@DataEngine@TaskFlow@Shell@Internal@Windows@@AEAAX_K@Z
+ */
+
+__int64 __fastcall Windows::Internal::Shell::TaskFlow::DataEngine::AppViewTitleChangeListener::OnShellHookMessage(
+        RTL_SRWLOCK *this,
+        __int64 a2,
+        __int64 a3)
+{
+  RTL_SRWLOCK *v5; // rdi
+
+  if ( a2 == 6 && (PVOID)a3 == this[11].Ptr )
+  {
+    v5 = this + 10;
+    AcquireSRWLockExclusive(this + 10);
+    Windows::Internal::Shell::TaskFlow::DataEngine::AppViewTitleChangeListener::TryUpdateAndReportTitleChange(
+      (Windows::Internal::Shell::TaskFlow::DataEngine::AppViewTitleChangeListener *)&this[-2],
+      a3);
+    if ( v5 )
+    {
+      ReleaseSRWLockExclusive(v5);
+    }
+  }
+  return 0LL;
+}

@@ -1,0 +1,110 @@
+/*
+ * XREFs of KsepEvntLogShimsApplied
+ * Callers:
+ *     KseDriverLoadImage
+ * Callees:
+ *     __security_check_cookie
+ *     EtwEventEnabled
+ *     EtwWriteEx
+ *     KsepPoolAllocatePaged
+ *     KsepPoolFreePaged
+ *     RtlAppendUnicodeStringToString
+ *     RtlAppendUnicodeToString
+ *     RtlStringFromGUIDEx
+ */
+
+void __fastcall KsepEvntLogShimsApplied(unsigned __int16 *a1, __int64 a2, unsigned int a3)
+{
+  unsigned int v4; // r12d
+  UNICODE_STRING *Paged; // rax
+  UNICODE_STRING *v7; // rsi
+  unsigned __int16 v8; // r14
+  wchar_t *p_Length; // rdi
+  UNICODE_STRING *v10; // rbx
+  unsigned __int16 *v11; // r15
+  wchar_t *Buffer; // rbx
+  unsigned int i; // ebx
+  ULONG v14; // eax
+  unsigned int v15; // [rsp+40h] [rbp-49h] BYREF
+  UNICODE_STRING Destination; // [rsp+48h] [rbp-41h] BYREF
+  unsigned __int16 *v17; // [rsp+58h] [rbp-31h]
+  struct _EVENT_DATA_DESCRIPTOR UserData; // [rsp+60h] [rbp-29h] BYREF
+  __int64 v19; // [rsp+70h] [rbp-19h]
+  __int64 v20; // [rsp+78h] [rbp-11h]
+  unsigned int *v21; // [rsp+80h] [rbp-9h]
+  __int64 v22; // [rsp+88h] [rbp-1h]
+  wchar_t *v23; // [rsp+90h] [rbp+7h]
+  int v24; // [rsp+98h] [rbp+Fh]
+  int v25; // [rsp+9Ch] [rbp+13h]
+
+  v17 = a1;
+  v4 = 0;
+  v15 = a3;
+  Destination = 0LL;
+  if ( KseEtwHandle && EtwEventEnabled(KseEtwHandle, &KseShimsApplied) && v15 && a2 && a1 )
+  {
+    Paged = (UNICODE_STRING *)KsepPoolAllocatePaged(94LL * v15);
+    v7 = Paged;
+    if ( Paged )
+    {
+      v8 = 0;
+      p_Length = &Paged[v15].Length;
+      do
+      {
+        v10 = &v7[v4];
+        *v10 = 0LL;
+        v10->Buffer = p_Length;
+        p_Length += 39;
+        v10->MaximumLength = 78;
+        RtlStringFromGUIDEx((PGUID)(a2 + 80LL * v4++), v10, 0);
+        v8 += v10->Length + 4;
+      }
+      while ( v4 < v15 );
+      v11 = v17;
+      if ( v8 )
+      {
+        Destination.Buffer = (wchar_t *)KsepPoolAllocatePaged(v8);
+        Buffer = Destination.Buffer;
+        if ( Destination.Buffer )
+        {
+          Destination.MaximumLength = v8;
+          for ( i = 0; i < v15; ++i )
+          {
+            if ( RtlAppendUnicodeStringToString(&Destination, &v7[i]) < 0
+              || i != v15 - 1 && RtlAppendUnicodeToString(&Destination, L"\n") < 0 )
+            {
+              goto LABEL_18;
+            }
+          }
+          Buffer = Destination.Buffer;
+          UserData.Ptr = *((_QWORD *)v11 + 1);
+          v14 = *v11 + 2;
+          v20 = 4LL;
+          UserData.Size = v14;
+          v19 = a2 + 68;
+          v21 = &v15;
+          v22 = 4LL;
+          v24 = Destination.Length + 2;
+          UserData.Reserved = 0;
+          v23 = Destination.Buffer;
+          v25 = 0;
+          EtwWriteEx(KseEtwHandle, &KseShimsApplied, 0LL, 0, 0LL, 0LL, 4u, &UserData);
+        }
+      }
+      else
+      {
+LABEL_18:
+        Buffer = Destination.Buffer;
+      }
+      KsepPoolFreePaged(v7);
+    }
+    else
+    {
+      Buffer = Destination.Buffer;
+    }
+    if ( Buffer )
+    {
+      KsepPoolFreePaged(Buffer);
+    }
+  }
+}

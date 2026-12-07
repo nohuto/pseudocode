@@ -1,0 +1,18 @@
+/*
+ * XREFs of ?GetClippingVisual@CDCompAbstractThumbnail@@MEAAJPEAPEAUIDCompositionVisual@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CDCompAbstractThumbnail::GetClippingVisual(
+        CDCompAbstractThumbnail *this,
+        struct IDCompositionVisual **a2)
+{
+  return (***((__int64 (__fastcall ****)(_QWORD, GUID *, struct IDCompositionVisual **))this + 15))(
+           *((_QWORD *)this + 15),
+           &GUID_4d93059d_097b_4651_9a60_f0f25116e2f3,
+           a2);
+}

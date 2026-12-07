@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?HandleNotification@CInboxATAutoStartAtLogonDesktop@DataModel@SystemSettings@@UEAAXW4SettingsACCRefreshClass@23@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?OnValueChanged@CSettingBase@DataModel@SystemSettings@@QEAAXPEBG@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+void __fastcall SystemSettings::DataModel::CInboxATAutoStartAtLogonDesktop::HandleNotification(__int64 a1, int a2)
+{
+  SystemSettings::DataModel::CSettingBase *v2; // rbx
+
+  if ( a2 == 3 )
+  {
+    v2 = (SystemSettings::DataModel::CSettingBase *)(a1 - 256);
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)(a1 - 256) + 312LL))(a1 - 256);
+    SystemSettings::DataModel::CSettingBase::OnValueChanged(v2, L"Value");
+  }
+}

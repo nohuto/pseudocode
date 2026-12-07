@@ -1,0 +1,39 @@
+/*
+ * XREFs of ??$load_nothrow@VStoredFailureInfo@wil@@@tson@@YAXAEAVinput_archive@0@AEAV?$vector_nothrow@VStoredFailureInfo@wil@@@tip2@@@Z
+ * Callers:
+ *     ?deserialize_data@?$shared_data@$00$00$00@details@tip2@@AEAAXAEBUTestInfo@TestInfo_ODR_guard@@@Z
+ *     ?deserialize_data@?$shared_data@$00$0A@$0A@@details@tip2@@AEAAXAEBUTestInfo@TestInfo_ODR_guard@@@Z
+ * Callees:
+ *     ??$?RAEAUsize_tag@tson@@@input_archive@tson@@QEAAAEAV01@AEAUsize_tag@1@@Z
+ *     ?clear@?$vector_nothrow@VStoredFailureInfo@wil@@@tip2@@QEAAXXZ
+ *     ?finishNode@input_archive@tson@@QEAAXXZ
+ *     ?load_nothrow@tson@@YAXAEAVinput_archive@1@AEAVStoredFailureInfo@wil@@@Z
+ *     ?push_back@?$vector_nothrow@VStoredFailureInfo@wil@@@tip2@@QEAA_N$$QEAVStoredFailureInfo@wil@@@Z
+ *     ?reset@shared_buffer@details@wil@@QEAAXXZ
+ *     ?startNode@input_archive@tson@@QEAAXXZ
+ *     memset_0
+ */
+
+void __fastcall tson::load_nothrow<wil::StoredFailureInfo>(tson *this, _QWORD *a2)
+{
+  __int64 i; // rbx
+  struct wil::StoredFailureInfo *v5; // r8
+  _BYTE v6[152]; // [rsp+20h] [rbp-B8h] BYREF
+  volatile signed __int32 *v7[3]; // [rsp+B8h] [rbp-20h] BYREF
+  __int64 v8; // [rsp+F0h] [rbp+18h] BYREF
+
+  v8 = 0LL;
+  tson::input_archive::operator()<tson::size_tag &>((__int64 *)this, &v8);
+  tip2::vector_nothrow<wil::StoredFailureInfo>::clear(a2);
+  for ( i = v8; i; --i )
+  {
+    v7[0] = 0LL;
+    v7[1] = 0LL;
+    memset_0(v6, 0, sizeof(v6));
+    tson::input_archive::startNode(this);
+    tson::load_nothrow(this, (struct tson::input_archive *)v6, v5);
+    tson::input_archive::finishNode(this);
+    tip2::vector_nothrow<wil::StoredFailureInfo>::push_back((__int64)a2, (__int64)v6);
+    wil::details::shared_buffer::reset(v7);
+  }
+}

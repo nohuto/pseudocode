@@ -1,0 +1,28 @@
+/*
+ * XREFs of ??1?$DynArrayImpl@$00@@IEAA@XZ
+ * Callers:
+ *     ??1?$DynArray@PEAVCBaseExpression@@$00@@QEAA@XZ
+ *     ??1CComposition@@MEAA@XZ
+ *     ??1CCompositionCubeMap@@UEAA@XZ
+ *     ??1CExpression@@MEAA@XZ
+ *     ??1CExpressionManager@@EEAA@XZ
+ *     ??1CRenderData@@MEAA@XZ
+ *     ??_ECExpressionValueStack@@UEAAPEAXI@Z
+ *     ?DestroyDefaultAnimations@CInteractionTracker@@AEAAX_N@Z
+ *     ?ProcessSetBindingBroken@CKeyframeAnimation@@UEAAJPEAVCResourceTable@@PEBUtagMILCMD_BASEEXPRESSION_SETBINDINGBROKEN@@@Z
+ *     ?TransitionToInertia@CInteractionTracker@@AEAA_NW4InertiaReason@1@@Z
+ * Callees:
+ *     ??3@YAXPEAX@Z
+ */
+
+void __fastcall DynArrayImpl<1>::~DynArrayImpl<1>(void **a1)
+{
+  void *v2; // rcx
+
+  v2 = *a1;
+  if ( v2 != a1[1] )
+  {
+    operator delete(v2);
+    *a1 = 0LL;
+  }
+}

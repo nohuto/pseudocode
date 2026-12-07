@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?SetBootstrapProxy@BaseBamoPeerImpl@BamoImpl@Microsoft@@QEAAJI@Z
+ * Callers:
+ *     ?Thunk_SetBootstrapProxy_5@?$IBamoPeer_dataprovider_AutoBamos_Receive@VBamoPeerImpl@dataprovider_AutoBamos@BamoImpl@@@@SAJPEAXPEAPEAX@Z
+ * Callees:
+ *     ?SetBootstrapProxy@BaseBamoConnectionImpl@BamoImpl@Microsoft@@QEAAJPEAVBaseBamoPeerImpl@23@I@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall Microsoft::BamoImpl::BaseBamoPeerImpl::SetBootstrapProxy(
+        Microsoft::BamoImpl::BaseBamoPeerImpl *this,
+        unsigned int a2)
+{
+  (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 2) + 16LL))(*((_QWORD *)this + 2));
+  return Microsoft::BamoImpl::BaseBamoConnectionImpl::SetBootstrapProxy(
+           *(Microsoft::BamoImpl::BaseBamoConnectionImpl **)(*((_QWORD *)this + 3) + 32LL),
+           this,
+           a2);
+}

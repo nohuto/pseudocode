@@ -1,0 +1,75 @@
+/*
+ * XREFs of MiInitializeSystemPtes
+ * Callers:
+ *     MiInitNucleus
+ * Callees:
+ *     ExGenRandom
+ *     MiGetAnyMultiplexedVm
+ *     MiInitializeDynamicRegion
+ *     MiInitializePteInfo
+ *     MiInitializeSystemWorkingSetList
+ *     MiObtainSystemVa
+ */
+
+__int64 MiInitializeSystemPtes()
+{
+  __int64 v0; // rbp
+  unsigned __int64 v1; // rsi
+  char *AnyMultiplexedVm; // rax
+  __int64 v3; // rdi
+  _QWORD *v4; // rax
+  char *v5; // rax
+  unsigned __int64 v6; // r14
+  __int64 result; // rax
+  int v8; // [rsp+60h] [rbp+8h]
+
+  v0 = qword_140E38C68;
+  v1 = qword_140E38C70;
+  AnyMultiplexedVm = MiGetAnyMultiplexedVm(4);
+  v3 = (__int64)AnyMultiplexedVm;
+  if ( (*((_DWORD *)AnyMultiplexedVm + 46) & 0xF) == 1 )
+  {
+    v4 = &unk_140E388C0;
+  }
+  else
+  {
+    v4 = AnyMultiplexedVm + 192;
+  }
+  *v4 = &unk_140E36100;
+  if ( (int)MiInitializeSystemWorkingSetList((__int64)&MiSystemPartition, v3, 5, 0LL) < 0 )
+  {
+    return 0LL;
+  }
+  v5 = MiGetAnyMultiplexedVm(5);
+  if ( (int)MiInitializeSystemWorkingSetList((__int64)&MiSystemPartition, (__int64)v5, 6, 0LL) < 0 )
+  {
+    return 0LL;
+  }
+  KeGetCurrentPrcb()->PteBitCache = -1LL;
+  v6 = ((((v1 >> 15) + 4095) & 0xFFFFFFFFFFFFF000uLL) * (dword_140FC61FC & 2 | 1LL) + (v1 >> 24) + 0x1FFFFF) >> 21;
+  qword_140E2EFE8 = v1 + v0 - ((unsigned __int64)((unsigned int)v6 + (ExGenRandom(1) & 0x3FFF)) << 21);
+  if ( !(unsigned int)MiInitializePteInfo(
+                        (__int64)&qword_140E376E8,
+                        8,
+                        (v1 >> 24) + qword_140E2EFE8,
+                        4,
+                        v0,
+                        v1,
+                        1u,
+                        qword_140E35E98) )
+  {
+    return 0LL;
+  }
+  v8 = *(_DWORD *)(v3 + 184);
+  LOBYTE(v8) = v8 & 0xF0 | 5;
+  *(_WORD *)(v3 + 184) = v8;
+  if ( !(unsigned int)MiInitializeDynamicRegion(8, v0, v1) )
+  {
+    return 0LL;
+  }
+  MiObtainSystemVa((unsigned int)v6, 12);
+  MiFlags |= 0x40000000uLL;
+  result = 1LL;
+  qword_140E36030 = 0LL;
+  return result;
+}

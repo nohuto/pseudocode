@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?SetCapabilitiesHeader@PermissionsUI@@QEAAJHH@Z
+ * Callers:
+ *     ?_LoadCapabilities@PermissionsController@@AEAAXPEAVPermissionsUI@@H@Z
+ * Callees:
+ *     ?DUI_SetElementTextAndAccName@@YAJPEAVElement@DirectUI@@PEBGPEAUHINSTANCE__@@@Z
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall PermissionsUI::SetCapabilitiesHeader(PermissionsUI *this, int a2, int a3)
+{
+  unsigned __int16 v6; // ax
+  struct DirectUI::Element *Descendent; // rbx
+  UINT v9; // edx
+  WCHAR Buffer[128]; // [rsp+20h] [rbp-118h] BYREF
+
+  v6 = StrToID((__int64)L"eCapabilitiesHeader");
+  Descendent = (struct DirectUI::Element *)DirectUI::Element::FindDescendent((__int64)this, v6);
+  if ( !Descendent )
+  {
+    return 2147500037LL;
+  }
+  if ( a3 )
+  {
+    v9 = 5522;
+  }
+  else
+  {
+    v9 = 5524 - (a2 != 0);
+  }
+  LoadStringW(&_ImageBase, v9, Buffer, 128);
+  return DUI_SetElementTextAndAccName(Descendent, Buffer, 0LL);
+}

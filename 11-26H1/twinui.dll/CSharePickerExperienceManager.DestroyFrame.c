@@ -1,0 +1,74 @@
+/*
+ * XREFs of ?DestroyFrame@CSharePickerExperienceManager@@AEAAJXZ
+ * Callers:
+ *     ?OnViewDestroyed@CSharePickerExperienceManager@@MEAAJPEAVCSingleViewShellExperience@@@Z
+ * Callees:
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?TraceLoggingInfo@NearbyShareUXTraceLogging@@SAXPEBDZZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CSharePickerExperienceManager::DestroyFrame(CSharePickerExperienceManager *this)
+{
+  int *v2; // rbx
+  DWORD CurrentThreadId; // eax
+  int v4; // eax
+  __int64 v5; // rax
+  __int64 v6; // rdx
+  int v7; // eax
+  int v9[2]; // [rsp+20h] [rbp-18h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+
+  v2 = (int *)((char *)this + 664);
+  if ( *((_DWORD *)this + 173) != 4 || *(_QWORD *)v2 )
+  {
+    if ( *((_DWORD *)this + 164) )
+    {
+      v4 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 84) + 48LL))(*((_QWORD *)this + 84));
+      if ( v4 < 0 )
+      {
+        wil::details::in1diag3::_Log_Hr(
+          retaddr,
+          1688LL,
+          (__int64)"shell\\twinui\\experiencemanagers\\lib\\sharepickerexperiencemanager.cpp",
+          (const char *)(unsigned int)v4);
+      }
+      *((_DWORD *)this + 164) = 0;
+    }
+    *(_QWORD *)v9 = 0LL;
+    v5 = 0LL;
+    if ( v9 != v2 )
+    {
+      *(_QWORD *)v9 = *(_QWORD *)v2;
+      v6 = *(_QWORD *)v9;
+      *(_QWORD *)v2 = 0LL;
+      v5 = v6;
+    }
+    if ( v5 )
+    {
+      v7 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 84) + 32LL))(*((_QWORD *)this + 84));
+      if ( v7 < 0 )
+      {
+        wil::details::in1diag3::_Log_Hr(
+          retaddr,
+          1696LL,
+          (__int64)"shell\\twinui\\experiencemanagers\\lib\\sharepickerexperiencemanager.cpp",
+          (const char *)(unsigned int)v7);
+      }
+    }
+    *((_DWORD *)this + 173) = 4;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)v9);
+  }
+  else
+  {
+    CurrentThreadId = GetCurrentThreadId();
+    NearbyShareUXTraceLogging::TraceLoggingInfo(
+      "%S(%d) Frame already destroyed. ThreadId=%u",
+      (const wchar_t *)"CSharePickerExperienceManager::DestroyFrame",
+      1682,
+      CurrentThreadId);
+  }
+  return 0LL;
+}

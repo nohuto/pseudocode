@@ -1,0 +1,15 @@
+/*
+ * XREFs of ??0?$MUTEX_MEMBER_LOCK@VMONITOR_MGR@@$0NI@@@QEAA@AEAVMONITOR_MGR@@@Z
+ * Callers:
+ *     ?_RemoveMonitorEventHandler@MONITOR_MGR@@QEAAJPEAUHDXGMONITOREVENT__@@@Z
+ * Callees:
+ *     ??0MUTEX_LOCK@@QEAA@AEAVDXGFASTMUTEX@@@Z
+ */
+
+MUTEX_LOCK *__fastcall MUTEX_MEMBER_LOCK<MONITOR_MGR,216>::MUTEX_MEMBER_LOCK<MONITOR_MGR,216>(
+        MUTEX_LOCK *a1,
+        __int64 a2)
+{
+  MUTEX_LOCK::MUTEX_LOCK(a1, (struct DXGFASTMUTEX *)(a2 + 216));
+  return a1;
+}

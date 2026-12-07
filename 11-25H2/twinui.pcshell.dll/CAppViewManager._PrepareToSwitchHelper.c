@@ -1,0 +1,273 @@
+/*
+ * XREFs of ?_PrepareToSwitchHelper@CAppViewManager@@AEAAJPEAUHWND__@@0W4VIEW_SWITCH_PREFERENCES@@PEBUTransferWindowOptions@@PEAPEAUIImmersiveApplicationInternal@@PEA_N4@Z
+ * Callers:
+ *     ?_ContinueSwitchAsyncWorker@CAppViewManager@@AEAAJPEAUHWND__@@0W4VIEW_SWITCH_PREFERENCES@@VSwitchAsyncWorker@CAppViewManagerTelemetry@@PEAUIAsyncCallback@@@Z
+ *     ?_PrepareToSwitchAsyncWorker@CAppViewManager@@AEAAJPEAUHWND__@@0W4VIEW_SWITCH_PREFERENCES@@PEAUIAsyncCallback@@@Z
+ * Callees:
+ *     ??0?$ActivityBase@VCAppManagerLogging@@$0A@$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA@PEBD_N@Z
+ *     ??1PrepareToSwitchHelper@CAppViewManagerTelemetry@@QEAA@XZ
+ *     ??4?$ComPtr@UIApplicationView@@@WRL@Microsoft@@QEAAAEAV012@AEBV012@@Z
+ *     ?_GetGlomForWindow@CAppViewManager@@AEAAJPEAUHWND__@@PEAPEAUIImmersiveApplicationInternal@@PEA_N@Z
+ *     ?_IsMultiViewOperationAllowed@CAppViewManager@@AEAA_NPEAUIImmersiveApplicationInternal@@@Z
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?SHIsSameObject@@YAHPEAUIUnknown@@0@Z
+ *     ?StartActivity@PrepareToSwitchHelper@CAppViewManagerTelemetry@@QEAAXXZ
+ *     ?Stop@?$ActivityBase@VCAppManagerLogging@@$0A@$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAAXJ@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     WPP_SF_
+ *     WPP_SF_d
+ *     WPP_SF_qd
+ *     WPP_SF_qqL
+ */
+
+// Hidden C++ exception states: #wind=4
+__int64 __fastcall CAppViewManager::_PrepareToSwitchHelper(
+        CAppViewManager *a1,
+        HWND a2,
+        HWND a3,
+        int a4,
+        __int64 a5,
+        __int64 *a6,
+        _BYTE *a7,
+        _BYTE *a8)
+{
+  __int64 v12; // rdx
+  __int64 v13; // r8
+  bool v14; // r14
+  int GlomForWindow; // ebx
+  CAppViewManager *v16; // rcx
+  int v17; // eax
+  _QWORD *v18; // rcx
+  USHORT v19; // dx
+  int v20; // edi
+  int v21; // eax
+  struct IUnknown **v22; // rdx
+  int v23; // edi
+  int v24; // eax
+  __int64 v25; // rax
+  __int64 v27; // [rsp+20h] [rbp-E0h]
+  bool v28; // [rsp+30h] [rbp-D0h] BYREF
+  bool v29; // [rsp+31h] [rbp-CFh] BYREF
+  struct IUnknown *v30; // [rsp+38h] [rbp-C8h] BYREF
+  struct IUnknown *v31; // [rsp+40h] [rbp-C0h] BYREF
+  int v32; // [rsp+48h] [rbp-B8h]
+  __int64 v33; // [rsp+50h] [rbp-B0h] BYREF
+  int v34; // [rsp+58h] [rbp-A8h]
+  _BYTE *v35; // [rsp+60h] [rbp-A0h]
+  __int64 v36; // [rsp+68h] [rbp-98h]
+  _BYTE *v37; // [rsp+70h] [rbp-90h]
+  __int64 *v38; // [rsp+78h] [rbp-88h]
+  volatile signed __int32 *v39[42]; // [rsp+80h] [rbp-80h] BYREF
+
+  v36 = a5;
+  v38 = a6;
+  v37 = a7;
+  v35 = a8;
+  wil::ActivityBase<CAppManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<CAppManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>(
+    (__int64)v39,
+    (__int64)"PrepareToSwitchHelper");
+  v39[0] = (volatile signed __int32 *)&CAppViewManagerTelemetry::PrepareToSwitchHelper::`vftable';
+  CAppViewManagerTelemetry::PrepareToSwitchHelper::StartActivity((CAppViewManagerTelemetry::PrepareToSwitchHelper *)v39);
+  *a6 = 0LL;
+  *a7 = 0;
+  *a8 = 0;
+  if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  {
+    WPP_SF_qqL(*((_QWORD *)WPP_GLOBAL_Control + 2), v12, v13, a2, a3, a4);
+  }
+  v33 = 0LL;
+  v14 = 0;
+  v31 = 0LL;
+  v30 = 0LL;
+  v28 = 0;
+  v29 = 0;
+  if ( a2 == a3 )
+  {
+    GlomForWindow = -2147024809;
+    goto LABEL_62;
+  }
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v31);
+  GlomForWindow = CAppViewManager::_GetGlomForWindow(a1, a2, (struct IImmersiveApplicationInternal **)&v31, &v28);
+  if ( GlomForWindow < 0 )
+  {
+    goto LABEL_62;
+  }
+  if ( !v28 )
+  {
+    GlomForWindow = -2147024891;
+    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    {
+      WPP_SF_d(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x13u,
+        &WPP_f34efeb642fd315adf042c2aa30cbd6c_Traceguids,
+        -2147024891);
+    }
+    goto LABEL_62;
+  }
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v30);
+  GlomForWindow = CAppViewManager::_GetGlomForWindow(a1, a3, (struct IImmersiveApplicationInternal **)&v30, &v29);
+  if ( GlomForWindow < 0 )
+  {
+    goto LABEL_62;
+  }
+  if ( !CAppViewManager::_IsMultiViewOperationAllowed(v16, (struct IImmersiveApplicationInternal *)v30) )
+  {
+    GlomForWindow = -2147024891;
+    goto LABEL_62;
+  }
+  v32 = ((__int64 (__fastcall *)(struct IUnknown *))v31->lpVtbl[25].Release)(v31);
+  v34 = ((__int64 (__fastcall *)(struct IUnknown *))v30->lpVtbl[25].Release)(v30);
+  if ( v29 )
+  {
+    if ( !((unsigned __int8 (__fastcall *)(struct IUnknown *))v31->lpVtbl[16].Release)(v31)
+      && !((unsigned __int8 (__fastcall *)(struct IUnknown *))v30->lpVtbl[16].Release)(v30) )
+    {
+      if ( (a4 & 2) == 0 )
+      {
+        if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        {
+          WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x15u, &WPP_f34efeb642fd315adf042c2aa30cbd6c_Traceguids);
+        }
+        goto LABEL_47;
+      }
+      v17 = (*(__int64 (__fastcall **)(_QWORD *, struct IUnknown *, struct IUnknown *, _QWORD))(**((_QWORD **)a1 + 15)
+                                                                                              + 104LL))(
+              *((_QWORD **)a1 + 15),
+              v31,
+              v30,
+              0LL);
+      GlomForWindow = v17;
+      v18 = WPP_GLOBAL_Control;
+      if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) == 0 || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
+      {
+LABEL_47:
+        v22 = &v30;
+        v23 = 0;
+        goto LABEL_56;
+      }
+      v19 = 20;
+LABEL_46:
+      WPP_SF_d(v18[2], v19, &WPP_f34efeb642fd315adf042c2aa30cbd6c_Traceguids, v17);
+      goto LABEL_47;
+    }
+    if ( ((unsigned __int8 (__fastcall *)(struct IUnknown *))v30->lpVtbl[16].Release)(v30) )
+    {
+      v20 = a4 & 2;
+      goto LABEL_40;
+    }
+    if ( v34 != v32 )
+    {
+      v20 = a4 & 2;
+      if ( !v20 )
+      {
+LABEL_29:
+        if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+        {
+          WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x17u, &WPP_f34efeb642fd315adf042c2aa30cbd6c_Traceguids);
+        }
+        if ( (((__int64 (__fastcall *)(struct IUnknown *))v31->lpVtbl[11].Release)(v31) & 2) != 0 )
+        {
+          v14 = 1;
+        }
+        else
+        {
+          v14 = 0;
+          GlomForWindow = (*(__int64 (__fastcall **)(_QWORD *, struct IUnknown *))(**((_QWORD **)a1 + 15) + 80LL))(
+                            *((_QWORD **)a1 + 15),
+                            v30);
+        }
+        *v35 = 1;
+        goto LABEL_47;
+      }
+LABEL_40:
+      v14 = (((__int64 (__fastcall *)(struct IUnknown *))v31->lpVtbl[11].Release)(v31) & 2) != 0;
+      if ( v20 != 2 )
+      {
+        goto LABEL_47;
+      }
+      if ( ((unsigned __int8 (__fastcall *)(struct IUnknown *))v31->lpVtbl[16].Release)(v31) )
+      {
+        *v35 = 1;
+      }
+      v17 = (*(__int64 (__fastcall **)(_QWORD *, struct IUnknown *, struct IUnknown *, _QWORD))(**((_QWORD **)a1 + 15)
+                                                                                              + 104LL))(
+              *((_QWORD **)a1 + 15),
+              v31,
+              v30,
+              0LL);
+      GlomForWindow = v17;
+      v18 = WPP_GLOBAL_Control;
+      if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) == 0 || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
+      {
+        goto LABEL_47;
+      }
+      v19 = 22;
+      goto LABEL_46;
+    }
+    if ( (a4 & 2) == 0 )
+    {
+      goto LABEL_29;
+    }
+    v21 = (*(__int64 (__fastcall **)(_QWORD *, struct IUnknown *, struct IUnknown *, __int64))(**((_QWORD **)a1 + 15)
+                                                                                             + 104LL))(
+            *((_QWORD **)a1 + 15),
+            v30,
+            v31,
+            v36);
+    GlomForWindow = v21;
+    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    {
+      WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x18u, &WPP_f34efeb642fd315adf042c2aa30cbd6c_Traceguids, v21);
+    }
+  }
+  else if ( (unsigned int)SHIsSameObject(v31, v30) )
+  {
+    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    {
+      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x19u, &WPP_f34efeb642fd315adf042c2aa30cbd6c_Traceguids);
+    }
+  }
+  else
+  {
+    v24 = (*(__int64 (__fastcall **)(_QWORD *, HWND, struct IUnknown *, struct IUnknown *, __int64))(**((_QWORD **)a1 + 15) + 96LL))(
+            *((_QWORD **)a1 + 15),
+            a3,
+            v30,
+            v31,
+            v36);
+    GlomForWindow = v24;
+    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    {
+      LODWORD(v27) = v24;
+      WPP_SF_qd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Au, &WPP_f34efeb642fd315adf042c2aa30cbd6c_Traceguids, a2, v27);
+    }
+  }
+  v23 = 1;
+  v22 = &v31;
+LABEL_56:
+  Microsoft::WRL::ComPtr<IApplicationView>::operator=(&v33, v22);
+  if ( GlomForWindow >= 0 )
+  {
+    if ( v14 )
+    {
+      *v37 = 1;
+      if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      {
+        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Bu, &WPP_f34efeb642fd315adf042c2aa30cbd6c_Traceguids);
+      }
+    }
+    v25 = v33;
+    v33 = 0LL;
+    *v38 = v25;
+    GlomForWindow = v23;
+  }
+LABEL_62:
+  wil::ActivityBase<CAppManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::Stop((__int64)v39, GlomForWindow);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v30);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v31);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v33);
+  CAppViewManagerTelemetry::PrepareToSwitchHelper::~PrepareToSwitchHelper(v39);
+  return (unsigned int)GlomForWindow;
+}

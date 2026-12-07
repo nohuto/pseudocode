@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?QueryInterface@CIconListControl@@WBI@EAAJAEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?QueryInterface@CIconListControl@@UEAAJAEBU_GUID@@PEAPEAX@Z
+ */
+
+int __fastcall CIconListControl::QueryInterface(__int64 a1, IID *a2, void **a3)
+{
+  return CIconListControl::QueryInterface((CIconListControl *)(a1 - 24), a2, a3);
+}

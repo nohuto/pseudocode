@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?VidMmGetAllocationGpuVirtualAddress@VIDMM_EXPORT@@QEAA_KPEBUVIDMM_MULTI_ALLOC@@_NI@Z
+ * Callers:
+ *     ?BltFromVm@DXGCONTEXT@@QEAAJIIIPEAPEAV1@PEAVDXGHWQUEUE@@UtagRECT@@2IPEBU3@PEAVCOREDEVICEACCESS@@@Z
+ *     ?PrepareIndependentFlipToken@@YAJPEAU_D3DKMT_PRESENTHISTORYTOKEN@@PEAUDXGK_PRESENT_PARAMS@@PEAUVIDSCH_SUBMIT_DATA_BASE@@PEAVDXGCONTEXT@@PEAU_PRESENT_REDIRECTED_PARAMS@@PEAVCRefCountedBuffer@@@Z
+ *     ?SubmitPresentLda@DXGCONTEXT@@QEAAJPEBU_D3DKMT_PRESENT@@IPEAPEAV1@PEAVDXGALLOCATION@@PEAU_DXGKARG_PRESENT@@PEAUVIDSCH_SUBMIT_DATA_BASE@@W4_D3DDDIFORMAT@@@Z
+ *     ?SubmitPresentMultiPlaneOverlays3@DXGCONTEXT@@AEAAJPEBU_D3DKMT_PRESENT_MULTIPLANE_OVERLAY3@@EEEPEBVDXGALLOCATIONREFERENCE@@PEAEPEAU_DXGKARG_PRESENT@@PEAUVIDSCH_SUBMIT_DATA_BASE@@PEAPEAV1@@Z
+ * Callees:
+ *     _guard_dispatch_icall
+ */
+
+__int64 __fastcall VIDMM_EXPORT::VidMmGetAllocationGpuVirtualAddress(
+        VIDMM_EXPORT *this,
+        const struct VIDMM_MULTI_ALLOC *a2,
+        char a3,
+        unsigned int a4)
+{
+  const struct VIDMM_MULTI_ALLOC *v4; // r11
+
+  v4 = a2;
+  LOBYTE(a2) = a3;
+  return (*(__int64 (__fastcall **)(const struct VIDMM_MULTI_ALLOC *, const struct VIDMM_MULTI_ALLOC *, _QWORD))(*((_QWORD *)this + 1) + 224LL))(
+           v4,
+           a2,
+           a4);
+}

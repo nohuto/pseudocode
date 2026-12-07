@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CDesktopPositioner::CDesktopPositioner_::_1_::dtor$0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$RuntimeClass@U?$RuntimeClassFlags@$02@WRL@Microsoft@@VCImmersiveShellComponentWithGITSite@@U?$ChainInterfaces@UIDesktopPositioner@@UIBasicPositioner@@VNil@Details@WRL@Microsoft@@V3456@V3456@V3456@V3456@V3456@V3456@V3456@@23@U?$ChainInterfaces@UIDragDropViewCreationHandler@@UIBasicPositioner@@VNil@Details@WRL@Microsoft@@V3456@V3456@V3456@V3456@V3456@V3456@V3456@@23@U?$ChainInterfaces@UIApplicationViewStatePositioner@@UIBasicPositioner@@VNil@Details@WRL@Microsoft@@V3456@V3456@V3456@V3456@V3456@V3456@V3456@@23@U?$ChainInterfaces@UIShellPositionerViewHandoffWithShowCommand@@UIShellPositionerViewHandoff@@VNil@Details@WRL@Microsoft@@V3456@V3456@V3456@V3456@V3456@V3456@V3456@@23@UIShellPositionerWithSnapActivation@@UIImmersiveMonitorNotification@@UIApplicationViewChangeListener@@UITabletModeChangeListener@@UIPrivilegedOperationsConsumer@@UIWindowManagementShowMoveSizeEvents@@@WRL@Microsoft@@UEAA@XZ
+ */
+
+void __fastcall CDesktopPositioner::CDesktopPositioner_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  __1__RuntimeClass_U__RuntimeClassFlags__02_WRL_Microsoft__VCImmersiveShellComponentWithGITSite__U__ChainInterfaces_UIDesktopPositioner__UIBasicPositioner__VNil_Details_WRL_Microsoft__V3456_V3456_V3456_V3456_V3456_V3456_V3456__23_U__ChainInterfaces_UIDragDropViewCreationHandler__UIBasicPositioner__VNil_Details_WRL_Microsoft__V3456_V3456_V3456_V3456_V3456_V3456_V3456__23_U__ChainInterfaces_UIApplicationViewStatePositioner__UIBasicPositioner__VNil_Details_WRL_Microsoft__V3456_V3456_V3456_V3456_V3456_V3456_V3456__23_U__ChainInterfaces_UIShellPositionerViewHandoffWithShowCommand__UIShellPositionerViewHandoff__VNil_Details_WRL_Microsoft__V3456_V3456_V3456_V3456_V3456_V3456_V3456__23_UIShellPositionerWithSnapActivation__UIImmersiveMonitorNotification__UIApplicationViewChangeListener__UITabletModeChangeListener__UIPrivilegedOperationsConsumer__UIWindowManagementShowMoveSizeEvents___WRL_Microsoft__UEAA_XZ(*(_QWORD *)(a2 + 64));
+}

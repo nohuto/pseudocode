@@ -1,0 +1,35 @@
+/*
+ * XREFs of ??$IgnoredDisplaySettingsChange@AEBKAEAY0BA@$$CBG@GamingPosturePositionerTelemetryProvider@@SAXAEBKAEAY0BA@$$CBG@Z
+ * Callers:
+ *     _lambda_22e86e7f6318d7a8b21ce2e575828894_::operator()
+ * Callees:
+ *     ??$Write@U?$_tlgWrapperByVal@$03@@U?$_tlgWrapSz@G@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$03@@AEBU?$_tlgWrapSz@G@@@Z
+ *     ?Provider@GamingPosturePositionerTelemetryProvider@@SAPEBU_tlgProvider_t@@XZ
+ */
+
+int __fastcall GamingPosturePositionerTelemetryProvider::IgnoredDisplaySettingsChange<unsigned long const &,unsigned short const (&)[16]>(
+        _DWORD *a1,
+        __int64 a2)
+{
+  const struct _tlgProvider_t *v3; // rax
+  __int64 v4; // r8
+  __int64 v5; // r9
+  __int64 v7; // [rsp+48h] [rbp+10h] BYREF
+  const WCHAR *v8; // [rsp+50h] [rbp+18h] BYREF
+
+  v7 = a2;
+  v3 = GamingPosturePositionerTelemetryProvider::Provider((__int64)a1);
+  if ( *(_DWORD *)v3 > 5u )
+  {
+    v8 = L"No primary view";
+    LODWORD(v7) = *a1;
+    LODWORD(v3) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>>(
+                    (__int64)v3,
+                    byte_1808788AD,
+                    v4,
+                    v5,
+                    (__int64)&v7,
+                    &v8);
+  }
+  return (int)v3;
+}

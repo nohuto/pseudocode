@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??1DXGDODPRESENT@@QEAA@XZ
+ * Callers:
+ *     ??_GDXGDODPRESENT@@QEAAPEAXI@Z
+ * Callees:
+ *     ??_GBLTQUEUE@@QEAAPEAXI@Z
+ */
+
+void __fastcall DXGDODPRESENT::~DXGDODPRESENT(DXGDODPRESENT *this)
+{
+  unsigned int i; // ebx
+
+  for ( i = 0; i < *(_DWORD *)this; ++i )
+  {
+    BLTQUEUE::`scalar deleting destructor'((BLTQUEUE *)(*((_QWORD *)this + 1) + 3040LL * i), 0);
+  }
+}

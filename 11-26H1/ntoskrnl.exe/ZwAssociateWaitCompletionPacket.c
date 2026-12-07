@@ -1,0 +1,22 @@
+/*
+ * XREFs of ZwAssociateWaitCompletionPacket
+ * Callers:
+ *     DifZwAssociateWaitCompletionPacketWrapper
+ * Callees:
+ *     KiServiceInternal
+ */
+
+NTSTATUS ZwAssociateWaitCompletionPacket(
+        HANDLE WaitCompletionPacketHandle,
+        HANDLE IoCompletionHandle,
+        HANDLE TargetObjectHandle,
+        PVOID KeyContext,
+        PVOID ApcContext,
+        NTSTATUS IoStatus,
+        ULONG_PTR IoStatusInformation,
+        PBOOLEAN AlreadySignaled)
+{
+  _disable();
+  __readeflags();
+  return KiServiceInternal();
+}

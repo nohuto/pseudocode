@@ -1,0 +1,436 @@
+/*
+ * XREFs of ?HamSrvCreateActivity@@YAJPEAU_HAM_CLIENT_CONTEXT@@PEBGPEAEKKK_KPEAU_HAM_ACTIVITY_PROPERTIES@@PEAXPEA_K@Z
+ * Callers:
+ *     HamRpcSrvCreateActivity
+ * Callees:
+ *     ??$Write@U?$_tlgWrapSz@G@@U?$_tlgWrapperByVal@$07@@U2@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapSz@G@@AEBU?$_tlgWrapperByVal@$07@@4@Z
+ *     ??0HAM_ACTIVITY_RM_CONTEXT@@QEAA@PEAU_HAM_ACTIVITY@@@Z
+ *     ??2@YAPEAX_K@Z
+ *     ?HamObjectIdGenerate@@YA_KW4_HAM_OBJECT_TYPE@@@Z
+ *     ?HampActCreate@@YAJPEAU_HAM_CLIENT_CONTEXT@@PEAU_HOST_ACTIVITY_MANAGER@@PEAU_RM_HAM_ACTIVITY_HOST@@PEAU_HAM_ACTIVITY_PROPERTIES@@K_KPEAPEAU_HAM_ACTIVITY@@@Z
+ *     ?HampActInsert@@YAJPEAU_HAM_ACTIVITY@@@Z
+ *     ?HampClientIsActive@@YAKPEAU_HAM_CLIENT_CONTEXT@@@Z
+ *     ?HampDepGroupAddDonationDependency@@YAJPEAU_HAM_CLIENT_CONTEXT@@PEAU_RM_HAM_ACTIVITY_HOST@@_K1PEAU_HAM_ACTIVITY_PROPERTIES@@PEAPEAU_HAM_ACTIVITY@@@Z
+ *     ?HampHostAcquireLockSharedEx@@YAXPEAU_RM_HAM_ACTIVITY_HOST@@K@Z
+ *     ?HampHostCheckCompletePackageInsertion@@YAJPEAU_RM_HAM_ACTIVITY_HOST@@@Z
+ *     ?HampHostQueryHostGenerationForProcess@@YAJPEAU_RM_HAM_ACTIVITY_HOST@@PEAXPEA_K@Z
+ *     ?HampHostReleaseLockSharedEx@@YAXPEAU_RM_HAM_ACTIVITY_HOST@@K@Z
+ *     ?HampPkgIsServicingEnabled@@YAEPEAU_HAM_PACKAGE@@@Z
+ *     ?HampRmPopulateDefaultProperties@@YAJPEAU_HAM_ACTIVITY_PROPERTIES@@PEAU_HOST_ACTIVITY_MANAGER@@K@Z
+ *     ?HampSrvTraceActivityCreateStart@@YAXXZ
+ *     ?HampSrvTraceActivityCreateStop@@YAXJ_KPEAU_HAM_CLIENT_CONTEXT@@PEBGKPEAT_RM_SID@@0PEAU_HAM_ACTIVITY_PROPERTIES@@KKE@Z
+ *     ?HampUtilAreActivityPropertiesValid@@YAKPEAU_RM_PSM_HOST_INFO@@PEAU_HAM_ACTIVITY_PROPERTIES@@@Z
+ *     ?RmHamFindHost@@YAJPEAU_HOST_ACTIVITY_MANAGER@@_KW4_HOST_GROUP@@PEAPEAU_RM_HAM_ACTIVITY_HOST@@@Z
+ *     ?RmHamFindHostByProcessHandle@@YAJPEAU_HOST_ACTIVITY_MANAGER@@PEAXW4_HOST_GROUP@@PEAPEAU_RM_HAM_ACTIVITY_HOST@@@Z
+ *     ?RmHamFindOrCreateHost@@YAJPEAU_HOST_ACTIVITY_MANAGER@@PEAU_RM_PSM_HOST_INFO@@KW4_HOST_GROUP@@PEAPEAU_RM_HAM_ACTIVITY_HOST@@@Z
+ *     ?RmHamHostDereference@@YAXPEAU_RM_HAM_ACTIVITY_HOST@@@Z
+ *     ?RmHamHostReference@@YAPEAU_RM_HAM_ACTIVITY_HOST@@PEAU1@@Z
+ *     ?RmpAcquireGlobalLock@@YAXXZ
+ *     ?RmpReleaseGlobalLock@@YAXXZ
+ *     __security_check_cookie
+ *     _tlgKeywordOn
+ *     CemRcObjectDereference
+ *     memset_0
+ *     RmpResourceSetPropertiesRemoveAdditiveResources
+ */
+
+__int64 __fastcall HamSrvCreateActivity(
+        struct _HAM_CLIENT_CONTEXT *a1,
+        unsigned __int16 *a2,
+        unsigned __int8 *a3,
+        unsigned int a4,
+        unsigned int a5,
+        unsigned int a6,
+        __int64 a7,
+        struct _HAM_ACTIVITY_PROPERTIES *a8,
+        void *a9,
+        unsigned __int64 *a10)
+{
+  unsigned __int16 *v11; // r12
+  DWORD v13; // ebx
+  bool v14; // cf
+  PRTL_SRWLOCK v15; // r13
+  unsigned int v16; // eax
+  _WORD *v17; // rcx
+  __int64 v18; // rdx
+  __int16 v19; // ax
+  _WORD *v20; // rax
+  union _RM_SID *v21; // r15
+  unsigned int v22; // edx
+  int v23; // r8d
+  char v24; // r12
+  __int16 v25; // cx
+  struct _HAM_CLIENT_CONTEXT *v26; // rdi
+  unsigned __int64 v27; // r15
+  struct _HOST_ACTIVITY_MANAGER *v28; // r15
+  int v29; // eax
+  struct _RM_HAM_ACTIVITY_HOST *v30; // rdi
+  int Host; // ebx
+  struct _RM_HAM_ACTIVITY_HOST *v32; // r12
+  char *Heap; // rax
+  struct _HAM_ACTIVITY *v34; // rdi
+  _QWORD *v35; // rcx
+  struct _HAM_ACTIVITY_PROPERTIES *v36; // rax
+  __int64 v37; // rdx
+  __int128 v38; // xmm0
+  struct _HOST_ACTIVITY_MANAGER *v39; // rdx
+  HAM_ACTIVITY_RM_CONTEXT *v40; // rax
+  HAM_ACTIVITY_RM_CONTEXT *v41; // rax
+  unsigned __int64 v42; // r9
+  int v43; // eax
+  int v44; // ebx
+  DWORD v45; // edi
+  DWORD ProcessId; // eax
+  __int64 v48; // rcx
+  __int64 v49; // r8
+  __int64 v50; // r9
+  _RTL_SRWLOCK *v51; // rcx
+  char v52; // [rsp+60h] [rbp-A0h]
+  PRTL_SRWLOCK SRWLock; // [rsp+68h] [rbp-98h] BYREF
+  struct _HAM_ACTIVITY *v54; // [rsp+70h] [rbp-90h] BYREF
+  struct _RM_HAM_ACTIVITY_HOST *v55; // [rsp+78h] [rbp-88h]
+  union _RM_SID *v56; // [rsp+80h] [rbp-80h]
+  struct _HAM_CLIENT_CONTEXT *v57; // [rsp+88h] [rbp-78h]
+  HANDLE Process; // [rsp+90h] [rbp-70h]
+  unsigned __int64 v59; // [rsp+98h] [rbp-68h] BYREF
+  unsigned __int16 *v60; // [rsp+A0h] [rbp-60h]
+  unsigned __int64 v61; // [rsp+A8h] [rbp-58h]
+  _RTL_SRWLOCK *v62; // [rsp+B0h] [rbp-50h] BYREF
+  unsigned __int64 *v63; // [rsp+B8h] [rbp-48h]
+  _OWORD TlsValue[8]; // [rsp+C0h] [rbp-40h] BYREF
+  __int64 v65; // [rsp+140h] [rbp+40h]
+  _BYTE v66[464]; // [rsp+150h] [rbp+50h] BYREF
+  _BYTE DestinationSid[68]; // [rsp+320h] [rbp+220h] BYREF
+  unsigned int v68; // [rsp+364h] [rbp+264h]
+  unsigned int v69; // [rsp+368h] [rbp+268h]
+  __int64 v70; // [rsp+370h] [rbp+270h]
+
+  v11 = a2;
+  Process = a9;
+  v60 = a2;
+  v57 = a1;
+  v63 = a10;
+  memset_0(v66, 0, 0x228uLL);
+  v13 = HampLockTrackerId;
+  v65 = 0LL;
+  memset(TlsValue, 0, sizeof(TlsValue));
+  if ( HampLockTrackerId != -1 )
+  {
+    if ( TlsGetValue(HampLockTrackerId) )
+    {
+      __int2c();
+    }
+    TlsSetValue(v13, TlsValue);
+  }
+  HampSrvTraceActivityCreateStart();
+  v14 = *(_DWORD *)a8 < 0x8000000u;
+  v15 = 0LL;
+  v54 = 0LL;
+  v55 = 0LL;
+  v52 = 0;
+  v61 = -1LL;
+  if ( !v14
+    || wcsnlen((const wchar_t *)a8 + 6, 0x40uLL) == 64
+    || wcsnlen((const wchar_t *)a8 + 70, 0x40uLL) == 64
+    || *((int *)a8 + 67) > 5 )
+  {
+    *((_WORD *)a8 + 69) = 0;
+    Host = -1073741578;
+    *((_WORD *)a8 + 133) = 0;
+    goto LABEL_77;
+  }
+  if ( !HampClientIsActive((_RTL_SRWLOCK *)v57) )
+  {
+    Host = -1073741661;
+    goto LABEL_77;
+  }
+  LODWORD(SRWLock) = 0;
+  if ( !(unsigned __int8)PsmIsValidKey((__int64)v11) )
+  {
+    v44 = -1073741585;
+    goto LABEL_76;
+  }
+  if ( a4 < 0xC || !RtlValidSid(a3) || RtlLengthSid(a3) != a4 )
+  {
+    v44 = -1073741584;
+LABEL_76:
+    Host = v44 + 1;
+    if ( Host >= 0 )
+    {
+      goto LABEL_25;
+    }
+LABEL_77:
+    v21 = 0LL;
+    goto LABEL_78;
+  }
+  if ( !a6 || ((a6 - 1) & a6) != 0 || (_BitScanForward(&v16, a6), v16 >= 4) )
+  {
+    v44 = -1073741581;
+    goto LABEL_76;
+  }
+  if ( a7 == -1 )
+  {
+    v44 = -1073741580;
+    goto LABEL_76;
+  }
+  memset_0(v66, 0, 0x228uLL);
+  v17 = v66;
+  v18 = 232LL;
+  do
+  {
+    if ( v18 == -2147483414 )
+    {
+      break;
+    }
+    v19 = *(_WORD *)((char *)v17 + (char *)v11 - v66);
+    if ( !v19 )
+    {
+      break;
+    }
+    *v17++ = v19;
+    --v18;
+  }
+  while ( v18 );
+  v20 = v17 - 1;
+  if ( v18 )
+  {
+    v20 = v17;
+  }
+  *v20 = 0;
+  RtlCopySid(0x44u, DestinationSid, a3);
+  v68 = a5;
+  v69 = a6;
+  v70 = a7;
+LABEL_25:
+  v21 = (union _RM_SID *)DestinationSid;
+  v56 = (union _RM_SID *)DestinationSid;
+  if ( !(unsigned int)HampUtilAreActivityPropertiesValid((struct _RM_PSM_HOST_INFO *)v66, a8) )
+  {
+    Host = -1073741578;
+    goto LABEL_78;
+  }
+  v22 = *(_DWORD *)a8;
+  if ( (*(_DWORD *)a8 & 0x80000) != 0 && !Process )
+  {
+    Host = -1073741776;
+    goto LABEL_78;
+  }
+  v23 = (v22 >> 22) & 1 | 2;
+  if ( (v22 & 0x2000000) == 0 )
+  {
+    v23 = (v22 >> 22) & 1;
+  }
+  v24 = (v22 & 0x2000000) != 0;
+  v25 = *((_WORD *)a8 + 156);
+  if ( (v25 & 0xEu) >= 4 || (v25 & 0x40) != 0 )
+  {
+    v23 |= 4u;
+  }
+  v26 = v57;
+  v27 = (*((_QWORD *)v57 + 4) & 0xFFFFFFFFFFFFFFFCuLL) - 48LL * *((unsigned __int8 *)v57 + 164);
+  SRWLock = 0LL;
+  v28 = (struct _HOST_ACTIVITY_MANAGER *)(v27 - 16);
+  if ( (v22 & 0x200000) != 0 )
+  {
+    Host = RmHamFindHost((__int64)v28, v70, v24, &SRWLock);
+    if ( Host >= 0 )
+    {
+      v15 = SRWLock;
+    }
+  }
+  else
+  {
+    v29 = RmHamFindOrCreateHost(v28, (__int64)v66, v23, v24, (struct _RM_HAM_ACTIVITY_HOST **)&SRWLock);
+    v30 = (struct _RM_HAM_ACTIVITY_HOST *)SRWLock;
+    Host = v29;
+    if ( v29 < 0 || (Host = HampHostCheckCompletePackageInsertion(SRWLock), Host < 0) )
+    {
+      if ( v30 )
+      {
+        RmHamHostDereference(v30);
+      }
+    }
+    else
+    {
+      v15 = (PRTL_SRWLOCK)v30;
+    }
+    v26 = v57;
+  }
+  if ( Host >= 0 )
+  {
+    if ( HampPkgIsServicingEnabled(*((_RTL_SRWLOCK **)v15[99].Ptr + 11))
+      && (unsigned int)dword_1800E82B0 > 4
+      && tlgKeywordOn((__int64)&dword_1800E82B0, 0x400000000008LL) )
+    {
+      SRWLock = (PRTL_SRWLOCK)v15[-4].Ptr;
+      v62 = v15 + 3;
+      v59 = 0x1000000LL;
+      _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<8>,_tlgWrapperByVal<8>>(
+        v48,
+        byte_1800D5598,
+        v49,
+        v50,
+        (const wchar_t **)&v62,
+        (__int64)&SRWLock,
+        (__int64)&v59);
+    }
+    if ( Process )
+    {
+      v59 = 0LL;
+      SRWLock = 0LL;
+      Host = RmHamFindHostByProcessHandle((__int64)v28, Process, v24, &SRWLock);
+      if ( Host < 0 || (Host = HampHostQueryHostGenerationForProcess(SRWLock, Process, &v59), Host < 0) )
+      {
+        if ( SRWLock )
+        {
+          RmHamHostDereference((struct _RM_HAM_ACTIVITY_HOST *)SRWLock);
+        }
+        v32 = 0LL;
+        if ( Host == -1073741275 )
+        {
+          Host = -1058275323;
+        }
+        goto LABEL_52;
+      }
+      v32 = (struct _RM_HAM_ACTIVITY_HOST *)SRWLock;
+      if ( v15 == SRWLock )
+      {
+        RmpResourceSetPropertiesRemoveAdditiveResources((__int64)a8 + 280);
+        v52 = 1;
+        v43 = HampActCreate(v26, v28, (struct _RM_HAM_ACTIVITY_HOST *)v15, a8, v42, v42, &v54);
+      }
+      else
+      {
+        v43 = HampDepGroupAddDonationDependency(v26, SRWLock, v59, v15, a8, &v54);
+      }
+      Host = v43;
+      if ( v43 >= 0 )
+      {
+        v34 = v54;
+        goto LABEL_49;
+      }
+    }
+    else
+    {
+      Heap = (char *)RtlAllocateHeap(NtCurrentPeb()->ProcessHeap, 0, 0x238uLL);
+      v34 = (struct _HAM_ACTIVITY *)Heap;
+      if ( Heap )
+      {
+        memset_0(Heap + 40, 0, 0x210uLL);
+        v32 = 0LL;
+        *(_QWORD *)v34 = 0LL;
+        *((_QWORD *)v34 + 1) = 0LL;
+        *((_QWORD *)v34 + 3) = 1LL;
+        *((_QWORD *)v34 + 2) = -1LL;
+        *((_QWORD *)v34 + 4) = (char *)v28 + 440;
+        *((_QWORD *)v34 + 5) = HamObjectIdGenerate(5);
+        v35 = (_QWORD *)((char *)v34 + 112);
+        v36 = a8;
+        *((_WORD *)v34 + 281) = 1536;
+        v37 = 3LL;
+        do
+        {
+          v35 += 16;
+          v38 = *(_OWORD *)v36;
+          v36 = (struct _HAM_ACTIVITY_PROPERTIES *)((char *)v36 + 128);
+          *((_OWORD *)v35 - 8) = v38;
+          *((_OWORD *)v35 - 7) = *((_OWORD *)v36 - 7);
+          *((_OWORD *)v35 - 6) = *((_OWORD *)v36 - 6);
+          *((_OWORD *)v35 - 5) = *((_OWORD *)v36 - 5);
+          *((_OWORD *)v35 - 4) = *((_OWORD *)v36 - 4);
+          *((_OWORD *)v35 - 3) = *((_OWORD *)v36 - 3);
+          *((_OWORD *)v35 - 2) = *((_OWORD *)v36 - 2);
+          *((_OWORD *)v35 - 1) = *((_OWORD *)v36 - 1);
+          --v37;
+        }
+        while ( v37 );
+        *v35 = *(_QWORD *)v36;
+        RmpAcquireGlobalLock();
+        *((_QWORD *)v34 + 10) = RmHamHostReference((struct _RM_HAM_ACTIVITY_HOST *)v15);
+        RmpReleaseGlobalLock();
+        *((_QWORD *)v34 + 64) = 0LL;
+        if ( (*(_DWORD *)a8 & 0x40000) != 0 )
+        {
+          HampHostAcquireLockSharedEx(*((_RTL_SRWLOCK **)v34 + 10), 0);
+          v51 = (_RTL_SRWLOCK *)*((_QWORD *)v34 + 10);
+          *((_RTL_SRWLOCK *)v34 + 65) = v15[102];
+          HampHostReleaseLockSharedEx(v51);
+        }
+        else
+        {
+          *((_QWORD *)v34 + 65) = 0LL;
+        }
+        v39 = (struct _HOST_ACTIVITY_MANAGER *)((*((_QWORD *)v34 + 4) & 0xFFFFFFFFFFFFFFFCuLL) - 440);
+        *((_QWORD *)v34 + 8) = v57;
+        Host = HampRmPopulateDefaultProperties((struct _HAM_ACTIVITY *)((char *)v34 + 112), v39, 0);
+        if ( Host >= 0 )
+        {
+          v40 = (HAM_ACTIVITY_RM_CONTEXT *)operator new(0x20uLL);
+          if ( v40 && (v41 = HAM_ACTIVITY_RM_CONTEXT::HAM_ACTIVITY_RM_CONTEXT(v40, v34)) != 0LL )
+          {
+            *((_QWORD *)v34 + 11) = v41;
+            Host = HampActInsert((PRTL_BALANCED_NODE)v34);
+            if ( Host >= 0 )
+            {
+LABEL_49:
+              v61 = *((_QWORD *)v34 + 5);
+              *v63 = v61;
+              Host = 0;
+              goto LABEL_50;
+            }
+          }
+          else
+          {
+            Host = -1073741801;
+          }
+        }
+        CemRcObjectDereference(v34);
+      }
+      else
+      {
+        v32 = v55;
+        Host = -1073741801;
+      }
+    }
+    v34 = v54;
+LABEL_50:
+    if ( v34 )
+    {
+      CemRcObjectDereference(v34);
+    }
+    goto LABEL_52;
+  }
+  v32 = v55;
+LABEL_52:
+  if ( v15 )
+  {
+    RmHamHostDereference((struct _RM_HAM_ACTIVITY_HOST *)v15);
+  }
+  if ( v32 )
+  {
+    RmHamHostDereference(v32);
+  }
+  v11 = v60;
+  LODWORD(v15) = 0;
+  v21 = v56;
+LABEL_78:
+  v45 = HampLockTrackerId;
+  if ( HampLockTrackerId != -1 )
+  {
+    if ( *(_QWORD *)TlsGetValue(HampLockTrackerId) )
+    {
+      __int2c();
+    }
+    TlsSetValue(v45, 0LL);
+  }
+  if ( Process )
+  {
+    ProcessId = GetProcessId(Process);
+  }
+  else
+  {
+    ProcessId = (unsigned int)v15;
+  }
+  HampSrvTraceActivityCreateStop(Host, v61, v57, v11, a6, v21, a7, a8, (unsigned int)v15, ProcessId, v52);
+  return (unsigned int)Host;
+}

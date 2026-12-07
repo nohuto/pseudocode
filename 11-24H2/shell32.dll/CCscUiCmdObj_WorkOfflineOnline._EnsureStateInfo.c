@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?_EnsureStateInfo@CCscUiCmdObj_WorkOfflineOnline@@AEAAJPEAUIShellItemArray@@@Z
+ * Callers:
+ *     ?v_GetIconResID@CCscUiCmdObj_WorkOfflineOnline@@MEAAJPEAUIShellItemArray@@PEAIPEAW4SHSTOCKICONID@@@Z
+ *     ?v_GetTitleResIDs@CCscUiCmdObj_WorkOfflineOnline@@MEAAJPEAUIShellItemArray@@PEAI111@Z
+ *     ?v_GetTooltipResID@CCscUiCmdObj_WorkOfflineOnline@@MEAAJPEAUIShellItemArray@@PEAI@Z
+ * Callees:
+ *     ?v_GetState@CCscUiCmdObj_WorkOfflineOnline@@MEAAJPEAUIUnknown@@PEAUIShellItemArray@@HPEAH@Z
+ */
+
+__int64 __fastcall CCscUiCmdObj_WorkOfflineOnline::_EnsureStateInfo(struct IUnknown **this, struct IShellItemArray *a2)
+{
+  __int64 result; // rax
+  int v4; // [rsp+40h] [rbp+8h] BYREF
+
+  result = 0LL;
+  if ( *((_DWORD *)this + 16) == -1 )
+  {
+    v4 = 0;
+    result = CCscUiCmdObj_WorkOfflineOnline::v_GetState((CCscUiCmdObj_WorkOfflineOnline *)this, this[1], a2, 1, &v4);
+    if ( (int)result >= 0 )
+    {
+      *((_DWORD *)this + 16) = v4;
+    }
+  }
+  return result;
+}

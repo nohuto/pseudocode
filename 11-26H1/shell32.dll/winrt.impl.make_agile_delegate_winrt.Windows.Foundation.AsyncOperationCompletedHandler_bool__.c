@@ -1,0 +1,68 @@
+/*
+ * XREFs of ??$make_agile_delegate@U?$AsyncOperationCompletedHandler@_N@Foundation@Windows@winrt@@@impl@winrt@@YA?AU?$AsyncOperationCompletedHandler@_N@Foundation@Windows@1@AEBU2341@@Z
+ * Callers:
+ *     ?Completed@?$promise_base@Upromise_type@?$coroutine_traits@U?$IAsyncOperation@_N@Foundation@Windows@winrt@@$$V@experimental@std@@U?$IAsyncOperation@_N@Foundation@Windows@winrt@@X@impl@winrt@@QEAAXAEBU?$AsyncOperationCompletedHandler@_N@Foundation@Windows@3@@Z
+ * Callees:
+ *     ??$?0V_lambda_12ef4a55c56a96ec7ad58335194b061f_@@@?$AsyncOperationCompletedHandler@_N@Foundation@Windows@winrt@@QEAA@V_lambda_12ef4a55c56a96ec7ad58335194b061f_@@@Z
+ *     ?InternalAddRef@?$ComPtr@UITileActivatedInfo@Activation@ApplicationModel@Windows@@@WRL@Microsoft@@IEBAXXZ
+ *     ?unconditional_release_ref@?$com_ptr@VCDesktopSpotlightNextContextMenuVerb@@@winrt@@AEAAXXZ
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     WINRT_IMPL_RoGetAgileReference
+ */
+
+__int64 *__fastcall winrt::impl::make_agile_delegate<winrt::Windows::Foundation::AsyncOperationCompletedHandler<bool>>(
+        __int64 *a1,
+        __int64 *a2)
+{
+  void (__fastcall ***v4)(_QWORD, __int64 *, __int64 *); // rcx
+  IUnknown *v5; // r8
+  IAgileReference *v6; // rax
+  IAgileReference *v8; // [rsp+20h] [rbp-40h] BYREF
+  IID v9; // [rsp+28h] [rbp-38h]
+  __int64 v10; // [rsp+38h] [rbp-28h] BYREF
+  IAgileReference *ppAgileReference; // [rsp+40h] [rbp-20h] BYREF
+  IID riid; // [rsp+48h] [rbp-18h] BYREF
+
+  v4 = (void (__fastcall ***)(_QWORD, __int64 *, __int64 *))*a2;
+  if ( *a2 )
+  {
+    v10 = 0LL;
+    (**v4)(v4, &winrt::impl::guid_v<winrt::impl::IAgileObject>, &v10);
+    if ( v10 )
+    {
+      winrt::com_ptr<CDesktopSpotlightNextContextMenuVerb>::unconditional_release_ref(&v10);
+      *a1 = *a2;
+      Microsoft::WRL::ComPtr<Windows::ApplicationModel::Activation::ITileActivatedInfo>::InternalAddRef(a1);
+      return a1;
+    }
+    v5 = (IUnknown *)*a2;
+  }
+  else
+  {
+    v5 = 0LL;
+  }
+  riid = (IID)winrt::impl::guid_v<winrt::Windows::Foundation::AsyncOperationCompletedHandler<bool>>;
+  ppAgileReference = 0LL;
+  WINRT_IMPL_RoGetAgileReference(AGILEREFERENCE_DEFAULT, &riid, v5, &ppAgileReference);
+  v6 = ppAgileReference;
+  if ( ppAgileReference )
+  {
+    ppAgileReference = 0LL;
+    v8 = v6;
+    v9 = riid;
+    winrt::Windows::Foundation::AsyncOperationCompletedHandler<bool>::AsyncOperationCompletedHandler<bool>(
+      a1,
+      (__int64)&v8);
+  }
+  else
+  {
+    *a1 = *a2;
+    Microsoft::WRL::ComPtr<Windows::ApplicationModel::Activation::ITileActivatedInfo>::InternalAddRef(a1);
+  }
+  if ( ppAgileReference )
+  {
+    winrt::com_ptr<CDesktopSpotlightNextContextMenuVerb>::unconditional_release_ref((__int64 *)&ppAgileReference);
+  }
+  return a1;
+}

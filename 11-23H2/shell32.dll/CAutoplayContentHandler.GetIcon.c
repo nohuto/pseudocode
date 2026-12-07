@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?GetIcon@CAutoplayContentHandler@@UEAAJHPEAPEAUHICON__@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie
+ *     memset_0
+ *     SHGetStockIconInfo
+ */
+
+HRESULT __fastcall CAutoplayContentHandler::GetIcon(CAutoplayContentHandler *this, int a2, HICON *a3)
+{
+  __int64 v6; // rax
+  HRESULT result; // eax
+  SHSTOCKICONINFO psii; // [rsp+20h] [rbp-238h] BYREF
+
+  memset_0(&psii.cbSize + 1, 0, 0x21CuLL);
+  *a3 = 0LL;
+  v6 = *((int *)this + 3);
+  psii.cbSize = 544;
+  result = SHGetStockIconInfo(*((SHSTOCKICONID *)&unk_18070B284 + 10 * v6), 257 - (a2 != 0), &psii);
+  if ( result >= 0 )
+  {
+    *a3 = psii.hIcon;
+  }
+  return result;
+}

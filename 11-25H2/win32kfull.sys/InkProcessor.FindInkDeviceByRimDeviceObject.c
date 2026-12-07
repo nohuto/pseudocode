@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?FindInkDeviceByRimDeviceObject@InkProcessor@@AEBAPEAVInkDevice@@PEBURawInputManagerDeviceObject@@@Z
+ * Callers:
+ *     ?OnDeviceClosed@InkProcessor@@QEAAXPEAURawInputManagerDeviceObject@@@Z
+ *     ?OnDeviceOpened@InkProcessor@@QEAAXPEAURawInputManagerDeviceObject@@@Z
+ *     ?OnDeviceRemoved@InkProcessor@@QEAAXPEAURawInputManagerDeviceObject@@@Z
+ * Callees:
+ *     <none>
+ */
+
+struct InkDevice *__fastcall InkProcessor::FindInkDeviceByRimDeviceObject(
+        InkProcessor *this,
+        const struct RawInputManagerDeviceObject *a2)
+{
+  char *v2; // r9
+  _QWORD *i; // rcx
+
+  v2 = (char *)this + 16;
+  for ( i = (_QWORD *)*((_QWORD *)this + 2); i != (_QWORD *)v2; i = (_QWORD *)*i )
+  {
+    if ( (const struct RawInputManagerDeviceObject *)*(i - 9) == a2 )
+    {
+      return (struct InkDevice *)(i - 11);
+    }
+  }
+  return 0LL;
+}

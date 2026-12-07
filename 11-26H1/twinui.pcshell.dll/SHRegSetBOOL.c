@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?SHRegSetBOOL@@YAJPEAUHKEY__@@PEBG1H@Z
+ * Callers:
+ *     ?ConsiderShowStartAutomatically@XamlLauncher@@AEAAXXZ
+ *     ?EnablePreloadForUser@InputAppPreloader@KeyboardHosting@@QEAAXXZ
+ *     ?LogPackagenameForSysprep@implementation@Shell@Internal@Windows@winrt@@YAXXZ
+ *     ?OnDeviceArrival@AccessibilityExperienceManager@@UEAAXPEBUDeviceInfo@@@Z
+ *     ?OnDeviceRemoval@AccessibilityExperienceManager@@UEAAXPEBUDeviceInfo@@@Z
+ *     ?WasPreviouslyInstalled@LockScreenWidgetPackageHelperBase@@IEAAJPEBG_N@Z
+ *     _lambda_f3e85fa88693585ad2a9e6d9f2c793ab_::operator()
+ *     CortanaHelpers::UpdateCortanaAboveLockValueBasedOnEnterprisePolicy
+ *     LockScreenWidgetPackageHelperBase::InstallInboxedPackageAsync$_ResumeCoro$1
+ * Callees:
+ *     ?_RegSetKeyValueWithSDDL@@YAKPEAUHKEY__@@PEBG1KPEBXKPEAU_SECURITY_ATTRIBUTES@@@Z
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall SHRegSetBOOL(HKEY a1, const unsigned __int16 *a2, const unsigned __int16 *a3, int a4)
+{
+  __int64 result; // rax
+  BOOL v5; // [rsp+40h] [rbp-18h] BYREF
+
+  v5 = a4 != 0;
+  result = _RegSetKeyValueWithSDDL(a1, a2, a3, 4u, (BYTE *)&v5, 4u);
+  if ( (int)result > 0 )
+  {
+    return (unsigned __int16)result | 0x80070000;
+  }
+  return result;
+}

@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?GetPidl@CExplorerBrowser@@UEAAJPEAPEAU_ITEMIDLIST_ABSOLUTE@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?SHILClone@@YAJPEFBU_ITEMIDLIST_RELATIVE@@PEAPEAU1@@Z
+ */
+
+__int64 __fastcall CExplorerBrowser::GetPidl(CExplorerBrowser *this, struct _ITEMIDLIST_ABSOLUTE **a2)
+{
+  const ITEMIDLIST *v2; // rcx
+  __int64 result; // rax
+
+  v2 = (const ITEMIDLIST *)*((_QWORD *)this + 22);
+  result = 2147500037LL;
+  if ( v2 )
+  {
+    return SHILClone(v2, a2);
+  }
+  return result;
+}

@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?GetSortColumns@CDesktopBrowser@@UEAAJPEAUSORTCOLUMN@@IPEAI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CDesktopBrowser::GetSortColumns(
+        CDesktopBrowser *this,
+        struct SORTCOLUMN *a2,
+        __int64 a3,
+        unsigned int *a4)
+{
+  return 2147500033LL;
+}

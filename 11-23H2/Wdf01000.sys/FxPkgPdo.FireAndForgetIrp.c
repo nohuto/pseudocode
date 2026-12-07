@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?FireAndForgetIrp@FxPkgPdo@@EEAAJPEAVFxIrp@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?CompletePnpRequest@FxPkgPnp@@IEAAJPEAVFxIrp@@J@Z
+ *     ?CompletePowerRequest@FxPkgPnp@@IEAAJPEAVFxIrp@@J@Z
+ */
+
+__int64 __fastcall FxPkgPdo::FireAndForgetIrp(FxPkgPdo *this, FxIrp *Irp)
+{
+  unsigned int Status; // r8d
+
+  Status = Irp->m_Irp->IoStatus.Status;
+  if ( Irp->m_Irp->Tail.Overlay.CurrentStackLocation->MajorFunction == 22 )
+  {
+    return FxPkgPnp::CompletePowerRequest(this, Irp, Status);
+  }
+  else
+  {
+    return FxPkgPnp::CompletePnpRequest(this, Irp, Status);
+  }
+}

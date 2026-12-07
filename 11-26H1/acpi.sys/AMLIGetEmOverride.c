@@ -1,0 +1,35 @@
+/*
+ * XREFs of AMLIGetEmOverride
+ * Callers:
+ *     AMLIInitialize
+ * Callees:
+ *     <none>
+ */
+
+__int64 AMLIGetEmOverride()
+{
+  __int64 result; // rax
+  int v1; // [rsp+30h] [rbp+8h] BYREF
+
+  v1 = 0;
+  gOverrideFlags = 0;
+  if ( (int)EmClientQueryRuleState((__int64)&GUID_EM_RULE_AMLI_RETURN_REV1, (__int64)&v1) >= 0 && v1 == 2 )
+  {
+    gOverrideFlags |= 2u;
+  }
+  if ( (int)EmClientQueryRuleState((__int64)&GUID_EM_RULE_AMLI_RETURN_REV3, (__int64)&v1) >= 0 && v1 == 2 )
+  {
+    gOverrideFlags |= 0x10u;
+  }
+  if ( (int)EmClientQueryRuleState((__int64)&GUID_EM_RULE_AMLI_IGNORE_PACKAGE_LENGTH_CHECK, (__int64)&v1) >= 0
+    && v1 == 2 )
+  {
+    gOverrideFlags |= 4u;
+  }
+  result = EmClientQueryRuleState((__int64)&GUID_EM_RULE_AMLI_USE_NAMESPACE_OVERRIDE, (__int64)&v1);
+  if ( (int)result >= 0 && v1 == 2 )
+  {
+    gOverrideFlags |= 0x20u;
+  }
+  return result;
+}

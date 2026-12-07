@@ -1,0 +1,97 @@
+/*
+ * XREFs of SimpleToRealIDListWithContext
+ * Callers:
+ *     ?get_Description@CSlideshowFolder@Personalization@SystemSettings@@UEAAJPEAPEAUHSTRING__@@@Z
+ * Callees:
+ *     ??1?$CCoTaskMemPtr@E@@QEAA@XZ
+ *     ?FailForceReturn@@YAHJ@Z
+ *     ?GetParsingBindCtx@@YAJPEAUIShellFolder2@@PEFBU_ITEMID_CHILD@@HPEAPEAUIBindCtx@@@Z
+ *     ?GetRealIDL@@YAJPEAUIBindCtx@@PEAUIShellFolder@@PEFBU_ITEMID_CHILD@@PEAPEAU3@@Z
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?InternalRelease@?$ComPtr@UIAssociationElement@@@WRL@Microsoft@@IEAAKXZ
+ *     BindCtx_RegisterFolderEnumMode
+ *     ILFree_0
+ *     SHGetIDListFromObject_0
+ */
+
+__int64 __fastcall SimpleToRealIDListWithContext(void *a1, __int64 a2, const ITEMIDLIST *a3, LPITEMIDLIST *a4)
+{
+  __int64 v6; // rdx
+  signed int ParsingBindCtx; // ebx
+  int RealIDL; // eax
+  int v9; // ecx
+  __int64 v10; // r8
+  __int64 v11; // rdx
+  IUnknown *v12; // rcx
+  const ITEMIDLIST *v13; // rdi
+  LPITEMIDLIST v14; // rax
+  ITEMIDLIST *v15; // rcx
+  struct IBindCtx *v17; // [rsp+30h] [rbp-20h] BYREF
+  LPITEMIDLIST ppidl; // [rsp+38h] [rbp-18h] BYREF
+  LPCITEMIDLIST pidl2; // [rsp+40h] [rbp-10h] BYREF
+  struct IBindCtx *v20; // [rsp+48h] [rbp-8h] BYREF
+  void *ppv; // [rsp+70h] [rbp+20h] BYREF
+  LPCITEMIDLIST ppidlLast; // [rsp+88h] [rbp+38h] BYREF
+
+  ppv = a1;
+  *a4 = 0LL;
+  v20 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v20);
+  ParsingBindCtx = BindCtx_RegisterFolderEnumMode(0LL, v6, &v20);
+  if ( ParsingBindCtx >= 0 )
+  {
+    ppv = 0LL;
+    ppidlLast = 0LL;
+    Microsoft::WRL::ComPtr<IAssociationElement>::InternalRelease((__int64 *)&ppv);
+    ParsingBindCtx = SHBindToFolderIDListParent(0LL, a3, &GUID_93f2f68c_1d1b_11d3_a30e_00c04f79abd1, &ppv, &ppidlLast);
+    if ( ParsingBindCtx >= 0 )
+    {
+      pidl2 = 0LL;
+      RealIDL = GetRealIDL(v20, (struct IShellFolder *)ppv, ppidlLast, (struct _ITEMID_CHILD **)&pidl2);
+      ParsingBindCtx = RealIDL;
+      if ( RealIDL >= 0 )
+      {
+        goto LABEL_11;
+      }
+      if ( FailForceReturn(RealIDL) || v9 == -2147024809 )
+      {
+        ppidl = 0LL;
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppidl);
+        ParsingBindCtx = GetParsingBindCtx((IShellFolder *)ppv, ppidlLast, v10, (struct IBindCtx **)&ppidl);
+        if ( ParsingBindCtx >= 0 )
+        {
+          v17 = 0LL;
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v17);
+          ParsingBindCtx = BindCtx_RegisterFolderEnumMode((IBindCtx *)ppidl, v11, &v17);
+          if ( ParsingBindCtx >= 0 )
+          {
+            ParsingBindCtx = GetRealIDL(v17, (struct IShellFolder *)ppv, ppidlLast, (struct _ITEMID_CHILD **)&pidl2);
+          }
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v17);
+        }
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppidl);
+        if ( ParsingBindCtx >= 0 )
+        {
+LABEL_11:
+          v12 = (IUnknown *)ppv;
+          v13 = pidl2;
+          *a4 = 0LL;
+          ppidl = 0LL;
+          ParsingBindCtx = SHGetIDListFromObject_0(v12, &ppidl);
+          if ( ParsingBindCtx >= 0 )
+          {
+            v14 = ILCombine(ppidl, v13);
+            v15 = ppidl;
+            *a4 = v14;
+            ParsingBindCtx = v14 == 0LL ? 0x8007000E : 0;
+            ILFree_0(v15);
+          }
+        }
+      }
+      CCoTaskMemPtr<unsigned char>::~CCoTaskMemPtr<unsigned char>((void **)&pidl2);
+    }
+    Microsoft::WRL::ComPtr<IAssociationElement>::InternalRelease((__int64 *)&ppv);
+  }
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v20);
+  return (unsigned int)ParsingBindCtx;
+}

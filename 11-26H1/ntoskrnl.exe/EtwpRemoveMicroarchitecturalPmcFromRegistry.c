@@ -1,0 +1,48 @@
+/*
+ * XREFs of EtwpRemoveMicroarchitecturalPmcFromRegistry
+ * Callers:
+ *     EtwSetPerformanceTraceInformation
+ * Callees:
+ *     EtwpFindMatchingPmcRegistryGroup
+ *     EtwpRemoveMicroarchitecturalPmcFromPmcGroup
+ *     ExAllocatePool2
+ *     ExFreePoolWithTag
+ *     KiGetCpuVendor
+ */
+
+__int64 __fastcall EtwpRemoveMicroarchitecturalPmcFromRegistry(wchar_t *Str1, size_t MaxCount, __int64 a3)
+{
+  unsigned int v4; // esi
+  int CpuVendor; // eax
+  __int64 v7; // r9
+  int v8; // r15d
+  unsigned int v9; // edi
+  wchar_t *Pool2; // rax
+  __int64 v11; // rcx
+  WCHAR *v12; // rbx
+  int MatchingPmcRegistryGroup; // edi
+
+  v4 = MaxCount;
+  CpuVendor = KiGetCpuVendor();
+  v7 = -1LL;
+  v8 = CpuVendor;
+  do
+  {
+    ++v7;
+  }
+  while ( aRegistryMachin_227[v7] );
+  v9 = 2 * v7 + 514;
+  Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v9, 'PwtE');
+  v12 = Pool2;
+  if ( !Pool2 )
+  {
+    return 3221225495LL;
+  }
+  MatchingPmcRegistryGroup = EtwpFindMatchingPmcRegistryGroup(v11, v8, a3, v9, Pool2);
+  if ( MatchingPmcRegistryGroup >= 0 )
+  {
+    MatchingPmcRegistryGroup = EtwpRemoveMicroarchitecturalPmcFromPmcGroup(v12, Str1, v4);
+  }
+  ExFreePoolWithTag(v12, 'PwtE');
+  return (unsigned int)MatchingPmcRegistryGroup;
+}

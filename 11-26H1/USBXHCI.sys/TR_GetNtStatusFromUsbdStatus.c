@@ -1,0 +1,42 @@
+/*
+ * XREFs of TR_GetNtStatusFromUsbdStatus
+ * Callers:
+ *     Isoch_PrepareStage
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall TR_GetNtStatusFromUsbdStatus(int a1)
+{
+  if ( a1 <= -1073737728 )
+  {
+    switch ( a1 )
+    {
+      case -1073737728:
+        return 3221225626LL;
+      case -1073739264:
+      case -2147483136:
+      case -2147482880:
+      case -2147482112:
+        return 3221225485LL;
+      case -1073738240:
+        return 3221225659LL;
+    }
+  }
+  else
+  {
+    if ( a1 == -1073676288 )
+    {
+      return 3221225760LL;
+    }
+    if ( a1 == -1073713152 )
+    {
+      return 3221225486LL;
+    }
+    if ( (unsigned int)a1 <= 1 )
+    {
+      return 0LL;
+    }
+  }
+  return 3221225473LL;
+}

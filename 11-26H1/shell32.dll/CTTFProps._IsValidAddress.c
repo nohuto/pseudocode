@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?_IsValidAddress@CTTFProps@@AEAAHPEAEK@Z
+ * Callers:
+ *     ?_CacheNameStrings@CTTFProps@@AEAAJGG@Z
+ *     ?_GetNameTable@CTTFProps@@AEAAJPEAPEBUTTF_PARTIALNAMETABLE@1@PEAG1@Z
+ *     ?_TTFGetOffsetToTable@CTTFProps@@AEAAKKPEAK@Z
+ *     ?_TTFSetTTCIndex@CTTFProps@@AEAAJK@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CTTFProps::_IsValidAddress(CTTFProps *this, unsigned __int8 *a2, int a3)
+{
+  unsigned int v3; // r9d
+  unsigned __int8 *v4; // rdx
+  unsigned __int64 v5; // r8
+
+  v3 = 0;
+  if ( (unsigned __int64)a2 >= *((_QWORD *)this + 3) )
+  {
+    v4 = &a2[-*((_QWORD *)this + 3)];
+    v5 = (unsigned __int64)&v4[a3];
+    if ( v5 >= (unsigned __int64)v4 )
+    {
+      return v5 <= *((unsigned int *)this + 8);
+    }
+  }
+  return v3;
+}

@@ -1,0 +1,54 @@
+/*
+ * XREFs of ?Log_IfFailedWithExpected@in1diag3@details@wil@@YAJPEAXIPEBDJIZZ
+ * Callers:
+ *     ?_CheckForRetranscode@CTranscodedImage@@IEAAJII@Z
+ *     ?_GetWallpaperBitmap@CWallpaperRenderer@@AEBA_NPEAUHDC__@@PEBUtagRECT@@PEAW4DESKTOP_WALLPAPER_POSITION@@PEAPEAUHBITMAP__@@@Z
+ *     ?_GetWallpaperBitmapHelper@CWallpaperRenderer@@AEBA_NPEAUHDC__@@PEBUtagRECT@@PEAVCMemoryCachedImage@@PEAW4DESKTOP_WALLPAPER_POSITION@@PEAPEAUHBITMAP__@@@Z
+ *     ?ApplyMDMPolicy@CDefaultAssociationsProfileHandler@@AEAAJXZ
+ *     ?GetSize@CTranscodedImage@@UEAAJPEAI0@Z
+ *     ?InternalModify@CPinnedList@@IEAAJPEBU_ITEMIDLIST_ABSOLUTE@@0W4PINNEDLISTMODIFYCALLER@@W4PinnedListModifyFlags@@@Z
+ *     ?InternalResumeRT@CDeleteDiskCacheTask@@UEAAJXZ
+ *     ?OnSettingsChanged@CListViewHost@@UEAAJK@Z
+ *     ?s_DeleteDiskCacheFromShellTask@CWallpaperRenderer@@SAJPEBG@Z
+ *     ?s_SaveBitmapToDiskCacheFromShellTask@CWallpaperRenderer@@SAJPEBGHHW4DESKTOP_WALLPAPER_POSITION@@PEAUHBITMAP__@@_N@Z
+ * Callees:
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+__int64 wil::details::in1diag3::Log_IfFailedWithExpected(
+        wil::details::in1diag3 *this,
+        __int64 a2,
+        __int64 a3,
+        const char *a4,
+        unsigned int a5,
+        ...)
+{
+  unsigned int v5; // ebx
+  unsigned int v6; // eax
+  unsigned int *v7; // r9
+
+  v5 = (unsigned int)a4;
+  v6 = 0;
+  if ( (int)a4 < 0 )
+  {
+    if ( a5 )
+    {
+      v7 = &a5;
+      do
+      {
+        v7 += 2;
+        if ( v5 == *v7 )
+        {
+          break;
+        }
+        ++v6;
+      }
+      while ( v6 < a5 );
+    }
+    if ( v6 == a5 )
+    {
+      wil::details::in1diag3::_Log_Hr(this, a2, a3, (const char *)v5);
+    }
+  }
+  return v5;
+}

@@ -1,0 +1,16 @@
+/*
+ * XREFs of _std::vector_CApplication___std::allocator_CApplication_____::_Emplace_reallocate_CApplication___&__::_1_::catch$0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z
+ *     _CxxThrowException_0
+ */
+
+void __fastcall __noreturn std::vector_CApplication___std::allocator_CApplication_____::_Emplace_reallocate_CApplication______::_1_::catch_0(
+        __int64 a1,
+        __int64 a2)
+{
+  std::_Deallocate<16,0>(*(void **)(a2 + 88), 8LL * *(_QWORD *)(a2 + 80));
+  throw;
+}

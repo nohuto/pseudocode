@@ -1,0 +1,85 @@
+/*
+ * XREFs of ?Reset@ADAPTER_DISPLAY@@QEAAJPEAU_TDR_RECOVERY_CONTEXT@@@Z
+ * Callers:
+ *     ?Reset@DXGADAPTER@@QEAAJPEAU_TDR_RECOVERY_CONTEXT@@@Z
+ * Callees:
+ *     ??0DXGAUTOMUTEX@@QEAA@QEAVDXGFASTMUTEX@@E@Z
+ *     ?Acquire@DXGAUTOMUTEX@@QEAAXXZ
+ *     ?Acquire@DXGFASTMUTEX@@QEAAXXZ
+ *     ?DmmReset@@YAXPEAX@Z
+ *     ?IterateOutputDuplMgrsForRender@@YAJPEAVDXGADAPTER@@P6AJPEAVOUTPUTDUPL_MGR@@PEAX@Z2@Z
+ *     ?OpmReset@ADAPTER_DISPLAY@@AEAAXXZ
+ *     ?Release@DXGAUTOMUTEX@@QEAAXXZ
+ *     ?Release@DXGFASTMUTEX@@QEAAXXZ
+ *     ?Reset@BLTQUEUE@@QEAAXE@Z
+ *     ?Reset@DISPLAY_SOURCE@@AEAAJPEAU_TDR_RECOVERY_CONTEXT@@@Z
+ *     ?Reset@DXGPROTECTEDSESSION@@QEAAXXZ
+ */
+
+__int64 __fastcall ADAPTER_DISPLAY::Reset(DXGADAPTER **this, struct _TDR_RECOVERY_CONTEXT *a2)
+{
+  unsigned int i; // edi
+  struct _TDR_RECOVERY_CONTEXT *v4; // rdx
+  DXGADAPTER **j; // rax
+  DXGPROTECTEDSESSION *k; // rdi
+  DXGADAPTER *v7; // rdi
+  unsigned int m; // esi
+  _QWORD *v9; // rbx
+  __int64 v10; // rax
+  _BYTE v12[16]; // [rsp+20h] [rbp-28h] BYREF
+  _BYTE v13[24]; // [rsp+30h] [rbp-18h] BYREF
+
+  DmmReset(this[2]);
+  for ( i = 0; i < *((_DWORD *)this + 24); ++i )
+  {
+    DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v12, (struct DXGFASTMUTEX *const)(this + 76), 0);
+    DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v12);
+    DISPLAY_SOURCE::Reset((DXGADAPTER *)((char *)this[16] + 4000 * i), v4);
+    DXGAUTOMUTEX::Release((DXGAUTOMUTEX *)v12);
+    if ( v12[8] )
+    {
+      DXGAUTOMUTEX::Release((DXGAUTOMUTEX *)v12);
+    }
+  }
+  IterateOutputDuplMgrsForRender(
+    this[2],
+    (__int64 (__fastcall *)(__int64, void *))lambda_8c4f9d5363fac7cd16350590c99b22c5_::_lambda_invoker_cdecl_,
+    0LL);
+  ADAPTER_DISPLAY::OpmReset(this);
+  DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v13, (struct DXGFASTMUTEX *const)(this + 4), 0);
+  DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v13);
+  for ( j = (DXGADAPTER **)this[10]; j != this + 10 && j; j = (DXGADAPTER **)*j )
+  {
+    *((_DWORD *)j + 14) = 0;
+  }
+  DXGAUTOMUTEX::Release((DXGAUTOMUTEX *)v13);
+  DXGFASTMUTEX::Acquire((DXGFASTMUTEX *)(this + 83));
+  for ( k = this[89]; k != (DXGPROTECTEDSESSION *)(this + 89) && k; k = *(DXGPROTECTEDSESSION **)k )
+  {
+    DXGPROTECTEDSESSION::Reset(k);
+  }
+  DXGFASTMUTEX::Release((DXGFASTMUTEX *)(this + 83));
+  v7 = this[56];
+  if ( v7 )
+  {
+    for ( m = 0; m < *(_DWORD *)v7; ++m )
+    {
+      BLTQUEUE::Reset((BLTQUEUE *)(*((_QWORD *)v7 + 1) + 2920LL * m), 0);
+    }
+  }
+  v9 = this + 115;
+  v10 = 2LL;
+  do
+  {
+    *(v9 - 1) = 0LL;
+    *v9 = 0LL;
+    v9 += 10;
+    --v10;
+  }
+  while ( v10 );
+  if ( v13[8] )
+  {
+    DXGAUTOMUTEX::Release((DXGAUTOMUTEX *)v13);
+  }
+  return 0LL;
+}

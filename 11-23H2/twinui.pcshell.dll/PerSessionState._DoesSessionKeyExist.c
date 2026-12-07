@@ -1,0 +1,27 @@
+/*
+ * XREFs of PerSessionState::_DoesSessionKeyExist
+ * Callers:
+ *     ?_HasDesktopSwitchCompleted@PerSessionState@@YA_NXZ
+ *     ?HasLoginCompleted@PerSessionState@@YA_NXZ
+ * Callees:
+ *     <none>
+ */
+
+char __fastcall PerSessionState::_DoesSessionKeyExist(LPCWSTR lpSubKey)
+{
+  char v2; // bl
+  HKEY hKey; // [rsp+48h] [rbp+10h] BYREF
+  HKEY phkResult; // [rsp+50h] [rbp+18h] BYREF
+
+  v2 = 0;
+  if ( (int)SHCreateSessionKey(131097LL, (__int64)&hKey) >= 0 )
+  {
+    if ( !RegOpenKeyExW(hKey, lpSubKey, 0, 0x20019u, &phkResult) )
+    {
+      v2 = 1;
+      RegCloseKey(phkResult);
+    }
+    RegCloseKey(hKey);
+  }
+  return v2;
+}

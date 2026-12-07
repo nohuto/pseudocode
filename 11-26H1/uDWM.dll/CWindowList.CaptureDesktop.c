@@ -1,0 +1,151 @@
+/*
+ * XREFs of ?CaptureDesktop@CWindowList@@UEAAJHHHH_KW4DXGI_FORMAT@@PEAPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$?8V?$unique_storage@U?$handle_null_resource_policy@P6AHPEAX@Z$1?CloseHandle@@YAH0@Z@details@wil@@@details@wil@@@wil@@YA_N$$TAEBV?$unique_any_t@V?$unique_storage@U?$handle_null_resource_policy@P6AHPEAX@Z$1?CloseHandle@@YAH0@Z@details@wil@@@details@wil@@@0@@Z
+ *     ??1?$unique_storage@U?$handle_null_resource_policy@P6AHPEAX@Z$1?CloseHandle@@YAH0@Z@details@wil@@@details@wil@@QEAA@XZ
+ *     ?MilInstrumentationCheckHR_MaybeFailFast@@YAXKQEBJIJIPEAX@Z
+ *     ?SyncDesktopCaptureBits@CCompositor@@QEAAJU_LUID@@HHIIW4DXGI_FORMAT@@_KPEAX@Z
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall CWindowList::CaptureDesktop(
+        CWindowList *this,
+        unsigned int a2,
+        unsigned int a3,
+        unsigned int a4,
+        unsigned int a5,
+        unsigned __int64 a6,
+        enum DXGI_FORMAT a7,
+        void **a8)
+{
+  __int64 v8; // rbp
+  unsigned int v11; // eax
+  unsigned __int64 v12; // rcx
+  unsigned int v13; // edi
+  unsigned __int64 dwMaximumSizeLow; // rcx
+  char *FileMappingW; // rbx
+  __int64 v17; // rcx
+  signed __int32 v18; // eax
+  bool v19; // zf
+  void *v20[2]; // [rsp+50h] [rbp-28h] BYREF
+
+  v8 = a4;
+  v20[1] = &CDesktopManager::s_csDwmInstance;
+  EnterCriticalSection(&CDesktopManager::s_csDwmInstance);
+  *a8 = 0LL;
+  if ( a7 > DXGI_FORMAT_R8G8_UNORM )
+  {
+    if ( a7 == DXGI_FORMAT_R8_UNORM || a7 == DXGI_FORMAT_A8_UNORM )
+    {
+      v11 = 1;
+      goto LABEL_8;
+    }
+    if ( a7 == DXGI_FORMAT_B8G8R8A8_UNORM )
+    {
+      goto LABEL_7;
+    }
+    v19 = a7 == DXGI_FORMAT_B8G8R8X8_UNORM;
+    goto LABEL_20;
+  }
+  if ( a7 == DXGI_FORMAT_R8G8_UNORM )
+  {
+    v11 = 2;
+    goto LABEL_8;
+  }
+  if ( a7 == DXGI_FORMAT_R32G32B32A32_FLOAT )
+  {
+    v11 = 32;
+    goto LABEL_8;
+  }
+  v11 = 8;
+  if ( a7 != DXGI_FORMAT_R16G16B16A16_FLOAT && a7 != DXGI_FORMAT_R16G16B16A16_UNORM )
+  {
+    if ( a7 == DXGI_FORMAT_R10G10B10A2_UNORM )
+    {
+LABEL_7:
+      v11 = 4;
+      goto LABEL_8;
+    }
+    v19 = a7 == DXGI_FORMAT_R8G8B8A8_UNORM;
+LABEL_20:
+    if ( !v19 )
+    {
+      v11 = 0;
+      goto LABEL_8;
+    }
+    goto LABEL_7;
+  }
+LABEL_8:
+  if ( (int)v8 > 0 && (int)a5 > 0 && v11 )
+  {
+    v12 = v8 * v11;
+    if ( v12 <= 0xFFFFFFFF )
+    {
+      dwMaximumSizeLow = a5 * ((v12 + 3) & 0xFFFFFFFC);
+      if ( dwMaximumSizeLow > 0xFFFFFFFF )
+      {
+        v13 = -2147024362;
+        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, 0x80070216, 0x19DDu, 0LL);
+      }
+      else
+      {
+        FileMappingW = (char *)CreateFileMappingW(
+                                 (HANDLE)0xFFFFFFFFFFFFFFFFLL,
+                                 0LL,
+                                 0x8000004u,
+                                 0,
+                                 dwMaximumSizeLow,
+                                 0LL);
+        v20[0] = FileMappingW;
+        if ( wil::operator==<wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>>(
+               v17,
+               v20) )
+        {
+          v13 = -2147024882;
+          MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, 0x8007000E, 0x19E7u, 0LL);
+          if ( (unsigned __int64)(FileMappingW - 1) <= 0xFFFFFFFFFFFFFFFDuLL )
+          {
+            CloseHandle(FileMappingW);
+          }
+        }
+        else
+        {
+          v18 = CCompositor::SyncDesktopCaptureBits(
+                  *((CCompositor **)CDesktopManager::s_pDesktopManagerInstance + 6),
+                  (struct _LUID)0xFFFFFFFE00000000uLL,
+                  a2,
+                  a3,
+                  v8,
+                  a5,
+                  a7,
+                  a6,
+                  FileMappingW);
+          v13 = v18;
+          if ( v18 < 0 )
+          {
+            MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, v18, 0x19F3u, 0LL);
+            wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>::~unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>(v20);
+          }
+          else
+          {
+            *a8 = FileMappingW;
+          }
+        }
+      }
+    }
+    else
+    {
+      v13 = -2147024362;
+      MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, 0x80070216, 0x19D9u, 0LL);
+    }
+  }
+  else
+  {
+    v13 = -2147024809;
+    MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, 0x80070057, 0x19F8u, 0LL);
+  }
+  LeaveCriticalSection(&CDesktopManager::s_csDwmInstance);
+  return v13;
+}

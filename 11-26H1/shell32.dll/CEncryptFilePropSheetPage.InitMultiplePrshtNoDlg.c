@@ -1,0 +1,125 @@
+/*
+ * XREFs of ?InitMultiplePrshtNoDlg@CEncryptFilePropSheetPage@@QEAAHXZ
+ * Callers:
+ *     ?_Encrypt@CEncryptionContextMenu@@AEAAKXZ
+ * Callees:
+ *     ??1?$unique_any_t@V?$unique_storage@U?$resource_policy@PEADP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEADPEAD$0A@$$T@details@wil@@@details@wil@@@wil@@QEAA@XZ
+ *     ?_SetInitialFileAttribs@CFilePropSheetPage@@IEAAXKK@Z
+ *     ?_UpdateSizeField@CFilePropSheetPage@@IEAAXPEBU_WIN32_FIND_DATAW@@@Z
+ *     ?IDA_GetIDListPtr@@YAPEFBU_ITEMIDLIST_RELATIVE@@PEBU_IDA@@I@Z
+ *     ?put@?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@wil@@QEAAPEAPEAGXZ
+ *     ?set_nothrow@?$unique_string_value@V?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@wil@@@wil@@QEAAJPEBG@Z
+ *     ?StringCchCopyW@@YAJPEAG_KPEBG@Z
+ *     __security_check_cookie
+ *     GetVolumeFlags
+ *     HIDA_FillFindData
+ *     memset_0
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CEncryptFilePropSheetPage::InitMultiplePrshtNoDlg(CEncryptFilePropSheetPage *this)
+{
+  UINT v2; // r13d
+  BOOL v3; // r12d
+  BOOL v4; // r14d
+  unsigned __int16 v5; // si
+  unsigned int v6; // r15d
+  int v7; // edi
+  void **v8; // rax
+  DWORD FileAttributesW; // eax
+  const struct _IDA *v10; // rax
+  const WCHAR *IDListPtr; // rax
+  void **v12; // rax
+  __int64 v13; // r8
+  const char *v14; // r9
+  LPCWSTR lpFileName; // [rsp+38h] [rbp-C8h] BYREF
+  SHFILEINFOW psfi; // [rsp+40h] [rbp-C0h] BYREF
+  WCHAR v18[264]; // [rsp+300h] [rbp+200h] BYREF
+  WCHAR String1[264]; // [rsp+510h] [rbp+410h] BYREF
+
+  memset_0(&psfi, 0, sizeof(psfi));
+  v2 = 0;
+  lpFileName = 0LL;
+  memset_0(String1, 0, 0x208uLL);
+  memset_0(v18, 0, 0x208uLL);
+  v3 = 0;
+  v4 = 1;
+  v5 = 0;
+  v6 = -1;
+  v7 = -1;
+  v8 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put((void **)&lpFileName);
+  if ( !(unsigned int)HIDA_FillFindData(*(_QWORD *)(*((_QWORD *)this + 161) + 640LL), 0LL, (LPCWSTR *)v8, 0LL, 0) )
+  {
+    goto LABEL_25;
+  }
+  do
+  {
+    FileAttributesW = GetFileAttributesW(lpFileName);
+    v6 &= FileAttributesW;
+    v5 |= FileAttributesW;
+    if ( !v3 )
+    {
+      v10 = (const struct _IDA *)GlobalLock(*(HGLOBAL *)(*((_QWORD *)this + 161) + 640LL));
+      IDListPtr = (const WCHAR *)IDA_GetIDListPtr(v10, v2);
+      SHGetFileInfoW(IDListPtr, 0, &psfi, 0x2B8u, 0x408u);
+      if ( String1[0] )
+      {
+        v3 = lstrcmpW(String1, psfi.szTypeName) != 0;
+      }
+      else
+      {
+        StringCchCopyW(String1, 0x104uLL, psfi.szTypeName);
+      }
+    }
+    v7 &= GetVolumeFlags((unsigned __int16 *)lpFileName, (LPWSTR)this + 594, 0x30u);
+    if ( v4 )
+    {
+      PathRemoveFileSpecW((LPWSTR)lpFileName);
+      if ( v18[0] )
+      {
+        v4 = lstrcmpiW(v18, lpFileName) == 0;
+      }
+      else
+      {
+        StringCchCopyW(v18, 0x104uLL, (unsigned __int16 *)lpFileName);
+      }
+    }
+    ++v2;
+    v12 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::put((void **)&lpFileName);
+  }
+  while ( (unsigned int)HIDA_FillFindData(*(_QWORD *)(*((_QWORD *)this + 161) + 640LL), v2, (LPCWSTR *)v12, 0LL, 0) );
+  if ( (v7 & 0x20000) != 0 )
+  {
+LABEL_25:
+    if ( !SHRestricted(REST_NOENCRYPTION) )
+    {
+      *((_BYTE *)this + 40) = 1;
+    }
+  }
+  if ( (v7 & 0x10) != 0 )
+  {
+    *(_DWORD *)(*((_QWORD *)this + 161) + 660LL) = 1;
+  }
+  if ( (v7 & 0x40) != 0 )
+  {
+    *((_DWORD *)this + 11) = 1;
+  }
+  if ( (v5 & 0x10) != 0 )
+  {
+    *((_DWORD *)this + 325) = 1;
+  }
+  CFilePropSheetPage::_SetInitialFileAttribs(this, v6, v5);
+  *(_OWORD *)((char *)this + 1332) = *(_OWORD *)((char *)this + 1304);
+  *((_OWORD *)this + 84) = *(_OWORD *)((char *)this + 1316);
+  if ( v4 )
+  {
+    wil::unique_string_value<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>::set_nothrow(
+      (void **)this + 3,
+      (char *)v18,
+      v13,
+      v14);
+  }
+  CFilePropSheetPage::_UpdateSizeField(this, 0LL);
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<char *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,char *,char *,0,std::nullptr_t>>>((void **)&lpFileName);
+  return 1LL;
+}

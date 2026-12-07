@@ -1,0 +1,39 @@
+/*
+ * XREFs of ??1?$ComPtr@VEventTargetArray@Details@WRL@Microsoft@@@WRL@Microsoft@@QEAA@XZ
+ * Callers:
+ *     _Microsoft::WRL::InvokeTraits_2_::InvokeDelegates__lambda_3eacb20c151e496351201ea89fcb335d__Windows::Foundation::ITypedEventHandler_Windows::Internal::Shell::ModalExperience::IModalWindowExperienceManager___Windows::Internal::Shell::ModalExperience::IModalExperienceEventArgs____Microsoft::WRL::InvokeModeOptions_2____::_1_::dtor$0
+ *     _Microsoft::WRL::InvokeTraits_2_::InvokeDelegates__lambda_59e994f2eaf01d738a621f8e27b10c92__Windows::Foundation::ITypedEventHandler_Windows::Internal::Shell::WindowManagementEvents::IWindowManagementEvents2___Windows::Internal::Shell::WindowManagementEvents::ArrangedWindowResizeStartedEventArgs____Microsoft::WRL::InvokeModeOptions_2____::_1_::dtor$0
+ *     _Microsoft::WRL::InvokeTraits__2_::InvokeDelegates__lambda_dd17c1921db611ab3d09c1997ea689ff__Windows::Foundation::ITypedEventHandler_Windows::Internal::Shell::WindowManagementEvents::IWindowManagementEvents2___Windows::Internal::Shell::WindowManagementEvents::WindowArrangementEventArgs__Microsoft::WRL::InvokeModeOptions__2____::_1_::dtor$0
+ * Callees:
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::~ComPtr<Microsoft::WRL::Details::EventTargetArray>(
+        volatile signed __int32 **a1)
+{
+  volatile signed __int32 *v1; // r8
+  signed __int32 v2; // edx
+  __int64 result; // rax
+
+  v1 = *a1;
+  if ( *a1 )
+  {
+    *a1 = 0LL;
+    do
+    {
+      v2 = *((_DWORD *)v1 + 3);
+    }
+    while ( v2 != 0x7FFFFFFF && v2 != _InterlockedCompareExchange(v1 + 3, v2 - 1, v2) );
+    result = (unsigned int)(v2 - 1);
+    if ( v2 == 1 )
+    {
+      result = (*(__int64 (__fastcall **)(volatile signed __int32 *, __int64))(*(_QWORD *)v1 + 24LL))(v1, 1LL);
+      if ( Microsoft::WRL::Details::ModuleBase::module_ )
+      {
+        return (*(__int64 (__fastcall **)(struct Microsoft::WRL::Details::ModuleBase *))(*(_QWORD *)Microsoft::WRL::Details::ModuleBase::module_
+                                                                                       + 16LL))(Microsoft::WRL::Details::ModuleBase::module_);
+      }
+    }
+  }
+  return result;
+}

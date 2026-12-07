@@ -1,0 +1,35 @@
+/*
+ * XREFs of ??$?0VXamlAltTabViewController@@P8IXamlMultitaskingViewController@@E$AAAXPE$AAUISwitchItem@Multitasking@ComposableShell@Internal@Windows@@@Z@ItemCloseInvokedEventHandler@Switcher@Experiences@ComposableShell@WindowsInternal@@QE$AAA@PE$AAVXamlAltTabViewController@@P8IXamlMultitaskingViewController@@E$AAAXPE$AAUISwitchItem@Multitasking@3Internal@Windows@@@ZW4CallbackContext@Platform@@_N@Z
+ * Callers:
+ *     ?RegisterForEvents@?QXamlBaseViewController@@XamlAltTabViewController@@UE$AAAXAEBUXamlExplorerHostWindow@XamlExplorerHost@Shell@Internal@Windows@winrt@@PE$AAVSwitcherControlBase@Switcher@Experiences@ComposableShell@WindowsInternal@@PE$AAUISwitcherViewModel@Switcher@Experiences@ComposableShell@WindowsInternal@@@Z
+ * Callees:
+ *     ??0__abi_FTMWeakRefData@@QEAA@PE$AAVObject@Platform@@W4CallbackContext@2@@Z
+ *     ??0__abi_PointerToMemberWeakRefCapture@?1???$?0VXamlAltTabViewController@@P8IXamlMultitaskingViewController@@E$AAAXPE$AAUISwitchItem@Multitasking@ComposableShell@Internal@Windows@@@Z@ItemCloseInvokedEventHandler@Switcher@Experiences@ComposableShell@WindowsInternal@@QE$AAA@PE$AAVXamlAltTabViewController@@P8IXamlMultitaskingViewController@@E$AAAXPE$AAUISwitchItem@Multitasking@4Internal@Windows@@@ZW4CallbackContext@Platform@@_N@Z@QEAA@0P86@E$AAAX1@Z@Z
+ */
+
+_QWORD *__fastcall WindowsInternal::ComposableShell::Experiences::Switcher::ItemCloseInvokedEventHandler::ItemCloseInvokedEventHandler(
+        _QWORD *a1,
+        __int64 a2)
+{
+  __int64 v4; // rax
+  __int128 v6; // [rsp+20h] [rbp-18h] BYREF
+
+  Platform::Delegate::Delegate((__int64)(a1 + 2));
+  *a1 = &WindowsInternal::ComposableShell::Experiences::Switcher::ItemCloseInvokedEventHandler::`vftable'{for `__abi_IUnknown'};
+  a1[1] = &WindowsInternal::ComposableShell::Experiences::Switcher::ItemCloseInvokedEventHandler::`vftable'{for `Platform::Object'};
+  a1[2] = &WindowsInternal::ComposableShell::Experiences::Switcher::ItemCloseInvokedEventHandler::`vftable';
+  __abi_FTMWeakRefData::__abi_FTMWeakRefData((__int64)(a1 + 3));
+  a1[37] = a1 + 5;
+  v4 = 0LL;
+  if ( a1 != (_QWORD *)-40LL )
+  {
+    *(_QWORD *)&v6 = IXamlSwitcherWindowInteractionEvents::OnLightDismiss;
+    DWORD2(v6) = 16;
+    v4 = `WindowsInternal::ComposableShell::Experiences::Switcher::ItemCloseInvokedEventHandler::ItemCloseInvokedEventHandler'::`2'::__abi_PointerToMemberWeakRefCapture::__abi_PointerToMemberWeakRefCapture(
+           (__int64)(a1 + 5),
+           a2,
+           &v6);
+  }
+  a1[37] = v4;
+  return a1;
+}

@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?VidMmQueryProcessAdapterStatistics@VIDMM_EXPORT@@QEAAJPEAVVIDMM_GLOBAL@@GPEAVDXGPROCESS@@PEAU_D3DKMT_QUERYSTATISTICS_PROCESS_ADAPTER_INFORMATION@@@Z
+ * Callers:
+ *     ?QueryProcessStatistics@@YAJPEAU_D3DKMT_QUERYSTATISTICS@@PEAVDXGADAPTER@@PEAVDXGPROCESS@@@Z
+ * Callees:
+ *     _guard_dispatch_icall
+ */
+
+__int64 __fastcall VIDMM_EXPORT::VidMmQueryProcessAdapterStatistics(
+        VIDMM_EXPORT *this,
+        struct VIDMM_GLOBAL *a2,
+        unsigned __int16 a3,
+        struct DXGPROCESS *a4,
+        struct _D3DKMT_QUERYSTATISTICS_PROCESS_ADAPTER_INFORMATION *a5)
+{
+  __int64 v6; // r8
+
+  v6 = *((_QWORD *)a4 + 8);
+  if ( v6 )
+  {
+    v6 = *(_QWORD *)(v6 + 8LL * (unsigned int)(*(_DWORD *)this - 1));
+  }
+  return (*(__int64 (__fastcall **)(struct VIDMM_GLOBAL *, _QWORD, __int64, struct _D3DKMT_QUERYSTATISTICS_PROCESS_ADAPTER_INFORMATION *))(*((_QWORD *)this + 1) + 296LL))(
+           a2,
+           a3,
+           v6,
+           a5);
+}

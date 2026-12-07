@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?Release@TargetedContentTriggerImpl@Internal@TargetedContent@Services@Windows@@W7EAAKXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Release@TargetedContentTriggerImpl@Internal@TargetedContent@Services@Windows@@UEAAKXZ
+ */
+
+__int64 __fastcall Windows::Services::TargetedContent::Internal::TargetedContentTriggerImpl::Release(__int64 a1)
+{
+  return Windows::Services::TargetedContent::Internal::TargetedContentTriggerImpl::Release(a1 - 8);
+}

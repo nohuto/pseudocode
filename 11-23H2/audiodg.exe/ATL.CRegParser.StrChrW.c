@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?StrChrW@CRegParser@ATL@@KAPEAGPEAGG@Z
+ * Callers:
+ *     ?PreProcessBuffer@CRegParser@ATL@@QEAAJPEAGPEAPEAG@Z
+ *     ?RegisterSubkeys@CRegParser@ATL@@IEAAJPEAGPEAUHKEY__@@HH@Z
+ * Callees:
+ *     <none>
+ */
+
+LPWSTR __fastcall ATL::CRegParser::StrChrW(unsigned __int16 *lpsz, __int16 a2)
+{
+  __int64 v2; // rbx
+  LPWSTR result; // rax
+  WCHAR i; // cx
+
+  v2 = 0LL;
+  result = lpsz;
+  if ( lpsz )
+  {
+    for ( i = *lpsz; i; i = *result )
+    {
+      if ( i == a2 )
+      {
+        return result;
+      }
+      result = CharNextW(result);
+    }
+    return (LPWSTR)v2;
+  }
+  return result;
+}

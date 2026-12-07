@@ -1,0 +1,210 @@
+/*
+ * XREFs of ?ndisWdfSetBusyAsync@@YAEPEAU_NDIS_MINIPORT_BLOCK@@KW4_NDIS_SS_BUSY_REASON@@PEAXK@Z
+ * Callers:
+ *     ?ndisReturnNblWithPowerQueue@@YAXPEAXPEAU_NET_BUFFER_LIST@@K@Z
+ *     ?ndisSetBusyAsync@@YAEPEAU_NDIS_MINIPORT_BLOCK@@KW4_NDIS_SS_BUSY_REASON@@PEAXK@Z
+ *     ?ndisWdfReturnNbl@@YAXPEAXPEAU_NET_BUFFER_LIST@@K@Z
+ * Callees:
+ *     ?ndisCancelDequeuedDirectOidRequests@@YAXPEAU_NDIS_MINIPORT_BLOCK@@PEAU_LIST_ENTRY@@@Z
+ *     ?NdisClassifyNblChain2@@YAXPEAU_NET_BUFFER_LIST@@P6A_KPEAX0@Z1PEAUNBL_QUEUE_t@@3@Z
+ *     ?ndisDequeueDirectOidsByRequestId@@YAXPEAU_NDIS_SELECTIVE_SUSPEND@@PEAXPEAU_LIST_ENTRY@@@Z
+ *     ?ndisIncrementAsyncIdleCountersLocked@@YAEPEAU_NDIS_SELECTIVE_SUSPEND@@KW4_NDIS_SS_BUSY_REASON@@@Z
+ *     ?ndisMSendNetBufferListsCompleteInternal@@YAXPEAU_NDIS_MINIPORT_BLOCK@@PEAU_NET_BUFFER_LIST@@KE@Z
+ *     ?ndisNblTrackerTransferOwnershipInternal@@YAXPEAU_NET_BUFFER_LIST@@PEAUNDIS_NBL_TRACKER_HANDLE__@@1W4_NDIS_NBL_TRACKER_OWNERSHIP_EVENT@@K@Z
+ *     ?ndisQueueReceiveNblsOnMiniport@@YAXPEAU_NDIS_SELECTIVE_SUSPEND@@PEAU_NET_BUFFER_LIST@@@Z
+ *     ?NdisSetStatusInNblChain@@YAXPEAU_NET_BUFFER_LIST@@H@Z
+ *     ?ndisWdfAcquirePowerReferenceHelper@@YAXPEAU_NDIS_MINIPORT_BLOCK@@EE@Z
+ *     McTemplateK0qq_EtwWriteTransfer
+ *     ndisSelectiveSuspendSetResumeBusyReason
+ *     PktMonClientNblDropNdis
+ */
+
+bool __fastcall ndisWdfSetBusyAsync(__int64 a1, int a2, unsigned int a3, __int64 a4, unsigned int a5)
+{
+  __int64 v5; // rbx
+  struct _NET_BUFFER_LIST *v7; // rdi
+  unsigned int v10; // r12d
+  unsigned __int64 (*v11)(void *, struct _NET_BUFFER_LIST *); // rdx
+  KIRQL v12; // r15
+  char v13; // di
+  _DWORD *v14; // rcx
+  char v16; // r15
+  _QWORD *v17; // r15
+  _QWORD *v18; // rax
+  char v19; // r13
+  __int64 v20; // rcx
+  __int64 v21; // r8
+  _QWORD *v22; // rdx
+  _QWORD *v23; // rax
+  _QWORD *v24; // r15
+  struct _NET_BUFFER_LIST *v25; // rcx
+  struct NBL_QUEUE_t *v26; // [rsp+20h] [rbp-40h]
+  struct _LIST_ENTRY v27; // [rsp+30h] [rbp-30h] BYREF
+  __int64 v28; // [rsp+40h] [rbp-20h] BYREF
+  __int64 *v29; // [rsp+48h] [rbp-18h]
+  _QWORD v30[2]; // [rsp+50h] [rbp-10h] BYREF
+  KIRQL v31; // [rsp+A0h] [rbp+40h]
+
+  v5 = *(_QWORD *)(a1 + 4448);
+  v27.Blink = &v27;
+  v7 = 0LL;
+  v27.Flink = &v27;
+  v10 = 0;
+  v12 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)v5);
+  v31 = v12;
+  if ( (*(_DWORD *)(v5 + 512)
+     || *(_DWORD *)(v5 + 516)
+     || *(_DWORD *)(v5 + 528)
+     || *(_DWORD *)(v5 + 532)
+     || *(_DWORD *)(v5 + 520)
+     || *(_DWORD *)(v5 + 524)
+     || *(_DWORD *)(v5 + 576)
+     || *(_DWORD *)(v5 + 508))
+    && KeReadStateEvent((PRKEVENT)(v5 + 272)) )
+  {
+    v13 = ndisIncrementAsyncIdleCountersLocked(v5, a2, a3);
+    ndisSelectiveSuspendSetResumeBusyReason(v14, 0, a3, 0);
+    KeReleaseSpinLock((PKSPIN_LOCK)v5, v12);
+    return v13;
+  }
+  if ( a3 == 54 )
+  {
+    goto LABEL_25;
+  }
+  v16 = 0;
+  v27.Blink = &v27;
+  v27.Flink = &v27;
+  switch ( a3 )
+  {
+    case '1':
+      v19 = 0;
+      goto LABEL_35;
+    case '3':
+      ndisDequeueDirectOidsByRequestId((struct _NDIS_SELECTIVE_SUSPEND *)v5, (_LIST_ENTRY *)a4, &v27);
+LABEL_57:
+      KeReleaseSpinLock((PKSPIN_LOCK)v5, v31);
+      goto LABEL_39;
+    case '5':
+      v24 = (_QWORD *)(v5 + 544);
+      v25 = *(struct _NET_BUFFER_LIST **)(v5 + 544);
+      if ( v25 )
+      {
+        v28 = 0LL;
+        v29 = &v28;
+        v30[0] = 0LL;
+        v30[1] = v30;
+        NdisClassifyNblChain2(v25, v11, (void *)a4, (struct NBL_QUEUE_t *)&v28, (struct NBL_QUEUE_t *)v30);
+        if ( *v24 != v28 )
+        {
+          if ( v28 )
+          {
+            *v24 = v28;
+            *(_QWORD *)(v5 + 552) = v29;
+            v29 = &v28;
+            v28 = 0LL;
+          }
+          else
+          {
+            *v24 = 0LL;
+            *(_QWORD *)(v5 + 552) = v5 + 544;
+          }
+        }
+        v7 = (struct _NET_BUFFER_LIST *)v30[0];
+        KeReleaseSpinLock((PKSPIN_LOCK)v5, v31);
+        goto LABEL_38;
+      }
+      goto LABEL_57;
+    case '4':
+      v17 = 0LL;
+      if ( *(_DWORD *)ndisNblTrackerMode )
+      {
+        ndisNblTrackerTransferOwnershipInternal((struct _NET_BUFFER_LIST *)a4, 0LL, *(_QWORD *)(v5 + 608), 1u, 1u);
+      }
+      v18 = (_QWORD *)a4;
+      if ( a4 )
+      {
+        do
+        {
+          v18[14] = a5;
+          v17 = v18;
+          v18 = (_QWORD *)*v18;
+        }
+        while ( v18 );
+      }
+      **(_QWORD **)(v5 + 552) = a4;
+      *(_QWORD *)(v5 + 552) = v17;
+      *(_DWORD *)(v5 + 632) = 0;
+      break;
+    case '2':
+      v22 = *(_QWORD **)(v5 + 592);
+      v23 = (_QWORD *)(a4 + 72);
+      if ( *v22 != v5 + 584 )
+      {
+        __fastfail(3u);
+      }
+      *v23 = v5 + 584;
+      *(_QWORD *)(a4 + 80) = v22;
+      *v22 = v23;
+      *(_QWORD *)(v5 + 592) = v23;
+      *(_DWORD *)(v5 + 632) = *(_DWORD *)(a4 + 32);
+      break;
+  }
+LABEL_25:
+  v16 = 1;
+  if ( *(_DWORD *)(v5 + 512)
+    || *(_DWORD *)(v5 + 516)
+    || *(_DWORD *)(v5 + 528)
+    || *(_DWORD *)(v5 + 532)
+    || *(_DWORD *)(v5 + 520)
+    || *(_DWORD *)(v5 + 524)
+    || *(_DWORD *)(v5 + 576)
+    || *(_DWORD *)(v5 + 508) )
+  {
+    v19 = 0;
+  }
+  else
+  {
+    v19 = 1;
+    KeClearEvent((PRKEVENT)(v5 + 272));
+    v10 = a3;
+  }
+  ndisIncrementAsyncIdleCountersLocked(v5, a2, a3);
+LABEL_35:
+  KeReleaseSpinLock((PKSPIN_LOCK)v5, v31);
+  if ( v16 )
+  {
+    if ( v19 )
+    {
+      ndisWdfAcquirePowerReferenceHelper((struct _NDIS_FILTER_BLOCK *)a1, 0LL, 1u);
+    }
+LABEL_38:
+    if ( v7 )
+    {
+      if ( byte_140122870 && (*(_DWORD *)(a1 + 5872) & 2) != 0 )
+      {
+        PktMonClientNblDropNdis(a1 + 5816, (__int64)v7, v21, 2LL, -1071448017, -536866804);
+      }
+      NdisSetStatusInNblChain(v7, -1071448052);
+      ndisMSendNetBufferListsCompleteInternal((struct _NDIS_FILTER_BLOCK *)a1, v7, 0, 0);
+    }
+  }
+LABEL_39:
+  if ( v27.Flink != &v27 )
+  {
+    ndisCancelDequeuedDirectOidRequests((struct _NDIS_MINIPORT_BLOCK *)a1, &v27);
+  }
+  if ( v10 )
+  {
+    if ( (byte_140120101 & 8) != 0 )
+    {
+      LODWORD(v26) = v10;
+      McTemplateK0qq_EtwWriteTransfer(
+        v20,
+        (const EVENT_DESCRIPTOR *)">(",
+        (const GUID *)(a1 + 4008),
+        (*(_QWORD *)(a1 + 4024) >> 24) & 0xFFFFFF,
+        (__int64)v26);
+    }
+  }
+  return a3 == 54;
+}

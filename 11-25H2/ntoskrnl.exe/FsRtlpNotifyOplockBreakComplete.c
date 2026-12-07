@@ -1,0 +1,12 @@
+/*
+ * XREFs of FsRtlpNotifyOplockBreakComplete
+ * Callers:
+ *     <none>
+ * Callees:
+ *     IofCompleteRequest
+ */
+
+void __fastcall FsRtlpNotifyOplockBreakComplete(__int64 a1, IRP *a2)
+{
+  IofCompleteRequest(a2, 1);
+}

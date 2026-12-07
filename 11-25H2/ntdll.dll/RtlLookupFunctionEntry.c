@@ -1,0 +1,206 @@
+/*
+ * XREFs of RtlLookupFunctionEntry
+ * Callers:
+ *     __report_gsfailure
+ *     _invalid_parameter
+ *     InitSpecialMachineFrames
+ *     RtlDispatchException
+ *     RtlInitializeHistoryTable
+ *     RtlpSameFunction
+ *     RtlRaiseException
+ *     RtlUnwindEx
+ * Callees:
+ *     RtlpLookupDynamicFunctionEntry
+ *     RtlpxLookupFunctionTable
+ */
+
+PRUNTIME_FUNCTION __stdcall RtlLookupFunctionEntry(
+        ULONG64 ControlPc,
+        PULONG64 ImageBase,
+        PUNWIND_HISTORY_TABLE HistoryTable)
+{
+  char *v6; // r8
+  unsigned int v7; // r10d
+  ULONG64 v8; // rbx
+  ULONG64 v9; // rdx
+  char *v10; // r9
+  struct _IMAGE_RUNTIME_FUNCTION_ENTRY *v11; // rax
+  int v12; // r11d
+  int k; // r14d
+  int v14; // r10d
+  PRUNTIME_FUNCTION FunctionEntry; // rcx
+  __int64 v16; // rdx
+  PRUNTIME_FUNCTION result; // rax
+  DWORD j; // edx
+  DWORD64 v19; // r8
+  __int64 UnwindInfoAddress; // rax
+  __int64 Count; // rdx
+  unsigned __int64 v22; // r8
+  unsigned __int64 v23; // rdx
+  BYTE GlobalHint; // cl
+  unsigned int i; // r9d
+  unsigned int *v26; // r8
+  unsigned __int64 v27; // rdx
+  unsigned __int64 v28; // rdx
+  __int128 v29; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v30; // [rsp+30h] [rbp-18h]
+
+  if ( !HistoryTable )
+  {
+    goto LABEL_2;
+  }
+  if ( !HistoryTable->Once
+    || (HistoryTable->Once = 0,
+        v28 = *(_QWORD *)&RtlpUnwindHistoryTable[4 * (unsigned __int8)byte_1801ED355 + 6],
+        (result = *(PRUNTIME_FUNCTION *)&RtlpUnwindHistoryTable[4 * (unsigned __int8)byte_1801ED355 + 8]) == 0LL)
+    || ControlPc < v28 + result->BeginAddress
+    || ControlPc >= v28 + result->EndAddress )
+  {
+    if ( HistoryTable->Search )
+    {
+      if ( ControlPc >= qword_1801ED358 && ControlPc < qword_1801ED360 )
+      {
+        GlobalHint = HistoryTable->GlobalHint;
+        for ( i = GlobalHint; i < RtlpUnwindHistoryTable[0]; ++i )
+        {
+          v26 = *(unsigned int **)&RtlpUnwindHistoryTable[4 * i + 8];
+          v27 = *(_QWORD *)&RtlpUnwindHistoryTable[4 * i + 6];
+          if ( ControlPc >= v27 + *v26 && ControlPc < v27 + v26[1] )
+          {
+            result = *(PRUNTIME_FUNCTION *)&RtlpUnwindHistoryTable[4 * i + 8];
+            HistoryTable->GlobalHint = GlobalHint + 1;
+            *ImageBase = v27;
+            return result;
+          }
+        }
+      }
+      if ( ControlPc >= HistoryTable->LowAddress && ControlPc < HistoryTable->HighAddress )
+      {
+        for ( j = HistoryTable->LocalHint; j < HistoryTable->Count; ++j )
+        {
+          v19 = HistoryTable->Entry[j].ImageBase;
+          FunctionEntry = HistoryTable->Entry[j].FunctionEntry;
+          if ( ControlPc >= v19 + FunctionEntry->BeginAddress && ControlPc < v19 + FunctionEntry->EndAddress )
+          {
+            ++HistoryTable->LocalHint;
+            *ImageBase = v19;
+            UnwindInfoAddress = FunctionEntry->UnwindInfoAddress;
+            if ( (UnwindInfoAddress & 1) == 0 )
+            {
+              return FunctionEntry;
+            }
+            return (PRUNTIME_FUNCTION)(v19 + UnwindInfoAddress - 1);
+          }
+        }
+      }
+    }
+LABEL_2:
+    v30 = 0LL;
+    v29 = 0LL;
+    if ( ControlPc < *((_QWORD *)&xmmword_1801ED440 + 1)
+      || ControlPc >= *((_QWORD *)&xmmword_1801ED440 + 1) + (unsigned __int64)(unsigned int)qword_1801ED450 )
+    {
+      v6 = RtlpxLookupFunctionTable((PVOID)ControlPc, (char **)&v29);
+    }
+    else
+    {
+      v6 = (char *)xmmword_1801ED440;
+      v29 = xmmword_1801ED440;
+      v30 = qword_1801ED450;
+    }
+    if ( v6 )
+    {
+      *ImageBase = *((_QWORD *)&v29 + 1);
+      v7 = HIDWORD(v30) / 0xC;
+      if ( HIDWORD(v30) / 0xC )
+      {
+        v8 = ControlPc - *ImageBase;
+        v9 = *(unsigned int *)&v6[12 * v7 - 12];
+        v10 = &v6[12 * v7 - 12];
+        v11 = 0LL;
+        if ( v8 < v9 )
+        {
+          v12 = v7 - 2;
+          for ( k = 0; v12 >= k; LODWORD(v9) = *(_DWORD *)&v6[12 * v14] )
+          {
+            v14 = (k + v12) >> 1;
+            v10 = &v6[12 * v14];
+            if ( v8 < *(unsigned int *)v10 )
+            {
+              v12 = v14 - 1;
+            }
+            else
+            {
+              LODWORD(v9) = *(_DWORD *)&v6[12 * v14];
+              if ( v8 < *((unsigned int *)v10 + 3) )
+              {
+                break;
+              }
+              k = v14 + 1;
+            }
+          }
+        }
+        if ( v8 >= (unsigned int)v9 && v8 < *((unsigned int *)v10 + 1) )
+        {
+          v11 = (struct _IMAGE_RUNTIME_FUNCTION_ENTRY *)v10;
+        }
+      }
+      else
+      {
+        v11 = 0LL;
+      }
+    }
+    else
+    {
+      v11 = (struct _IMAGE_RUNTIME_FUNCTION_ENTRY *)RtlpLookupDynamicFunctionEntry(ControlPc, ImageBase);
+    }
+    if ( !v11 )
+    {
+      goto LABEL_17;
+    }
+    if ( !HistoryTable )
+    {
+      goto LABEL_17;
+    }
+    if ( HistoryTable->Search )
+    {
+      goto LABEL_17;
+    }
+    Count = HistoryTable->Count;
+    if ( (unsigned int)Count >= 0xC )
+    {
+      goto LABEL_17;
+    }
+    HistoryTable->Count = Count + 1;
+    HistoryTable->Entry[Count].ImageBase = *ImageBase;
+    HistoryTable->Entry[(unsigned int)Count].FunctionEntry = v11;
+    v22 = *ImageBase + v11->BeginAddress;
+    v23 = *ImageBase + v11->EndAddress;
+    if ( v22 < HistoryTable->LowAddress )
+    {
+      HistoryTable->LowAddress = v22;
+    }
+    if ( v23 > HistoryTable->HighAddress )
+    {
+      HistoryTable->HighAddress = v23;
+      FunctionEntry = v11;
+    }
+    else
+    {
+LABEL_17:
+      FunctionEntry = v11;
+      if ( !v11 )
+      {
+        return FunctionEntry;
+      }
+    }
+    v16 = v11->UnwindInfoAddress;
+    if ( (v16 & 1) != 0 )
+    {
+      return (PRUNTIME_FUNCTION)(v16 + *ImageBase - 1);
+    }
+    return FunctionEntry;
+  }
+  *ImageBase = v28;
+  return result;
+}

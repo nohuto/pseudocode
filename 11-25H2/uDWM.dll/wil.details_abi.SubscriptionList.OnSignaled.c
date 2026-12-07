@@ -1,0 +1,74 @@
+/*
+ * XREFs of ?OnSignaled@SubscriptionList@details_abi@wil@@QEAAXAEAVsrwlock@3@@Z
+ * Callers:
+ *     ?_lambda_invoker_cdecl_@_lambda_152aa9d2a3a0648fa2fa7fcef514b376_@@CA@PEAX@Z
+ *     ?_lambda_invoker_cdecl_@_lambda_1ad7ecfab602a777ecf020873216a663_@@CA@PEAX@Z
+ *     ?FlushUsage@FeatureStateManager@details@wil@@QEAAXXZ
+ * Callees:
+ *     ?_lambda_invoker_cdecl_@_lambda_fee8cea507d2413a58be13acfb66740a_@@CA@PEAX@Z
+ *     ?OnStateChange@EnabledStateManager@details@wil@@QEAAXXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+void __fastcall wil::details_abi::SubscriptionList::OnSignaled(LPCRITICAL_SECTION lpCriticalSection, PSRWLOCK SRWLock)
+{
+  unsigned __int64 v4; // rdi
+  unsigned __int64 v5; // rbx
+  void (__fastcall *v6)(RTL_SRWLOCK *); // r14
+  RTL_SRWLOCK *v7; // r15
+  __int64 v8; // rax
+  PRTL_CRITICAL_SECTION_DEBUG DebugInfo; // rdx
+  __m128i v10; // xmm1
+
+  AcquireSRWLockShared(SRWLock);
+  v4 = (*(_QWORD *)&lpCriticalSection[1].LockCount - (unsigned __int64)lpCriticalSection[1].DebugInfo) >> 4;
+  if ( SRWLock )
+  {
+    ReleaseSRWLockShared(SRWLock);
+  }
+  v5 = 0LL;
+  while ( v5 < v4 )
+  {
+    v6 = 0LL;
+    v7 = 0LL;
+    EnterCriticalSection(lpCriticalSection);
+    AcquireSRWLockExclusive(SRWLock);
+    v8 = 16 * v5;
+    while ( v5 < v4 )
+    {
+      DebugInfo = lpCriticalSection[1].DebugInfo;
+      if ( *(_QWORD *)((char *)&DebugInfo->Type + v8) )
+      {
+        v10 = *((__m128i *)&DebugInfo->Type + v5++);
+        v7 = (RTL_SRWLOCK *)_mm_srli_si128(v10, 8).m128i_u64[0];
+        v6 = (void (__fastcall *)(RTL_SRWLOCK *))v10.m128i_i64[0];
+        break;
+      }
+      ++v5;
+      v8 += 16LL;
+    }
+    if ( SRWLock )
+    {
+      ReleaseSRWLockExclusive(SRWLock);
+    }
+    if ( v6 )
+    {
+      if ( v6 == _lambda_fee8cea507d2413a58be13acfb66740a_::_lambda_invoker_cdecl_ )
+      {
+        _lambda_fee8cea507d2413a58be13acfb66740a_::_lambda_invoker_cdecl_(v7);
+      }
+      else if ( v6 == wil::details::EnabledStateManager::OnStateChange )
+      {
+        wil::details::EnabledStateManager::OnStateChange(v7);
+      }
+      else
+      {
+        v6(v7);
+      }
+    }
+    if ( lpCriticalSection )
+    {
+      LeaveCriticalSection(lpCriticalSection);
+    }
+  }
+}

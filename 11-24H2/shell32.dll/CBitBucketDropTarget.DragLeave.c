@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?DragLeave@CBitBucketDropTarget@@UEAAJXZ
+ * Callers:
+ *     ?Drop@CBitBucketDropTarget@@UEAAJPEAUIDataObject@@KU_POINTL@@PEAK@Z
+ *     ?Drop@CLibraryDropTarget@@UEAAJPEAUIDataObject@@KU_POINTL@@PEAK@Z
+ * Callees:
+ *     ??$SafeRelease@UIViewSettings@@@@YAXPEAPEAUIViewSettings@@@Z
+ *     ?RemoveDescriptionFromDataObject@@YAXPEAUIDataObject@@I@Z
+ */
+
+__int64 __fastcall CBitBucketDropTarget::DragLeave(struct IDataObject **this)
+{
+  __int64 *v1; // rbx
+
+  v1 = (__int64 *)(this + 7);
+  RemoveDescriptionFromDataObject(this[7], g_cfDropDescription);
+  SafeRelease<IViewSettings>(v1);
+  return 0LL;
+}

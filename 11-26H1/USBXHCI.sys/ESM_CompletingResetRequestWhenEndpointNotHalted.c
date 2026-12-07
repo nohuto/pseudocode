@@ -1,0 +1,13 @@
+/*
+ * XREFs of ESM_CompletingResetRequestWhenEndpointNotHalted
+ * Callers:
+ *     <none>
+ * Callees:
+ *     Endpoint_SM_CompleteResetRequestFromClient
+ */
+
+__int64 __fastcall ESM_CompletingResetRequestWhenEndpointNotHalted(__int64 a1, __int64 a2, __int64 a3)
+{
+  Endpoint_SM_CompleteResetRequestFromClient(*(_QWORD *)(a1 + 960), a2, a3);
+  return 29LL;
+}

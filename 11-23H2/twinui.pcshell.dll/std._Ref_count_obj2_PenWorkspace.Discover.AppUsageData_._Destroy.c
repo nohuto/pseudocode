@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?_Destroy@?$_Ref_count_obj2@UAppUsageData@Discover@PenWorkspace@@@std@@EEAAXXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_Tidy_deallocate@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AEAAXXZ
+ */
+
+__int64 __fastcall std::_Ref_count_obj2<PenWorkspace::Discover::AppUsageData>::_Destroy(__int64 a1)
+{
+  return std::wstring::_Tidy_deallocate(a1 + 16);
+}

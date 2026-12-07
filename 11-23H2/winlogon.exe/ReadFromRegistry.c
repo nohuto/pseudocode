@@ -1,0 +1,59 @@
+/*
+ * XREFs of ?ReadFromRegistry@@YAKQEAG@Z
+ * Callers:
+ *     ?CheckThirdPartyStatus@@YAKPEAH@Z
+ * Callees:
+ *     ?DbgPrintfW@@YAXKPEBGZZ
+ *     __security_check_cookie
+ *     memcpy_0
+ *     memset_0
+ */
+
+__int64 __fastcall ReadFromRegistry(unsigned __int16 *const a1)
+{
+  unsigned __int32 ValueW; // ebx
+  int v3; // edx
+  const BYTE *v4; // rcx
+  unsigned int v5; // r10d
+  __int64 v7; // [rsp+20h] [rbp-848h]
+  DWORD pcbData[4]; // [rsp+40h] [rbp-828h] BYREF
+  _BYTE Src[2048]; // [rsp+50h] [rbp-818h] BYREF
+
+  memset_0(Src, 0, sizeof(Src));
+  pcbData[0] = 1024;
+  ValueW = RegGetValueW(
+             HKEY_LOCAL_MACHINE,
+             L"SYSTEM\\CurrentControlSet\\Control\\EAS",
+             L"ThirdPartyEncryptionProviderPath",
+             2u,
+             0LL,
+             Src,
+             pcbData);
+  if ( ValueW )
+  {
+    v3 = 94;
+    v4 = &pPassword;
+    v5 = 1;
+  }
+  else
+  {
+    memcpy_0(a1, Src, 0x800uLL);
+    v3 = 98;
+    v4 = (const BYTE *)a1;
+    if ( !a1 )
+    {
+      v4 = &pPassword;
+    }
+    v5 = 4;
+  }
+  LODWORD(v7) = v3;
+  DbgPrintfW(
+    v5,
+    (size_t *)L"(0x%08x) %ws:%u : %ws:%ws\n",
+    ValueW,
+    L"onecore\\ds\\security\\eas\\policyengine\\utilregs.cxx",
+    v7,
+    L"RegGetValueW(ThirdPartyEncryptionProviderPath)",
+    v4);
+  return ValueW;
+}

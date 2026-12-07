@@ -1,0 +1,89 @@
+/*
+ * XREFs of RtlpDidUnicodeToOemWork
+ * Callers:
+ *     RtlUnicodeStringToCountedOemString
+ *     RtlUpcaseUnicodeStringToCountedOemString
+ *     RtlUpcaseUnicodeStringToOemString
+ * Callees:
+ *     PsGetCurrentServerSiloGlobals
+ *     RtlpIsUtf8Process
+ */
+
+char __fastcall RtlpDidUnicodeToOemWork(__int64 a1, __int64 a2)
+{
+  unsigned __int16 *v2; // rdi
+  char v3; // bl
+  _WORD *CurrentServerSiloGlobals; // rax
+  unsigned int v6; // r9d
+  __int16 v7; // bp
+  __int16 v8; // r11
+  unsigned int v9; // ecx
+  unsigned int v11; // edx
+  unsigned int v12; // r10d
+  __int64 v13; // r14
+  __int64 v14; // rcx
+  __int64 v15; // rdi
+  bool v16; // zf
+  signed __int32 v17[14]; // [rsp+0h] [rbp-38h] BYREF
+
+  v2 = (unsigned __int16 *)a1;
+  v3 = 1;
+  LOBYTE(a1) = 1;
+  if ( !RtlpIsUtf8Process(a1) )
+  {
+    _InterlockedOr(v17, 0);
+    CurrentServerSiloGlobals = PsGetCurrentServerSiloGlobals();
+    v6 = *v2;
+    v7 = CurrentServerSiloGlobals[566];
+    v8 = CurrentServerSiloGlobals[568];
+    if ( CurrentServerSiloGlobals[570] )
+    {
+      v11 = 0;
+      v12 = 0;
+      if ( !*v2 )
+      {
+        return v3;
+      }
+      v13 = *((_QWORD *)v2 + 1);
+      while ( 1 )
+      {
+        v14 = *(unsigned __int8 *)(v11 + v13);
+        if ( *(_WORD *)(*((_QWORD *)CurrentServerSiloGlobals + 152) + 2 * v14)
+          && (v15 = v11 + 1, (unsigned int)v15 < v6) )
+        {
+          ++v11;
+          v16 = ((char)v14 << 8) + *(unsigned __int8 *)(v15 + v13) == v7;
+        }
+        else
+        {
+          v16 = (char)v14 == (unsigned __int8)v7;
+        }
+        if ( v16 && *(_WORD *)(*(_QWORD *)(a2 + 8) + 2LL * v12) != v8 )
+        {
+          break;
+        }
+        ++v11;
+        ++v12;
+        if ( v11 >= v6 )
+        {
+          return v3;
+        }
+      }
+      return 0;
+    }
+    v9 = 0;
+    if ( *v2 )
+    {
+      while ( *(char *)(v9 + *((_QWORD *)v2 + 1)) != (unsigned __int8)v7
+           || *(_WORD *)(*(_QWORD *)(a2 + 8) + 2LL * v9) == v8 )
+      {
+        if ( ++v9 >= v6 )
+        {
+          return v3;
+        }
+      }
+      return 0;
+    }
+  }
+  return v3;
+}

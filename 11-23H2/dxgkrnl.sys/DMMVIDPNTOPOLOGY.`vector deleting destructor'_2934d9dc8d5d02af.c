@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??_EDMMVIDPNTOPOLOGY@@UEAAPEAXI@Z
+ * Callers:
+ *     ??_EDMMVIDPNTOPOLOGY@@WDI@EAAPEAXI@Z
+ *     ??_EDMMVIDPNTOPOLOGY@@WKA@EAAPEAXI@Z
+ *     ??_EDMMVIDPNTOPOLOGY@@WLA@EAAPEAXI@Z
+ * Callees:
+ *     ??1DMMVIDPNTOPOLOGY@@UEAA@XZ
+ */
+
+DMMVIDPNTOPOLOGY *__fastcall DMMVIDPNTOPOLOGY::`vector deleting destructor'(DMMVIDPNTOPOLOGY *P, char a2)
+{
+  DMMVIDPNTOPOLOGY::~DMMVIDPNTOPOLOGY(P);
+  if ( (a2 & 1) != 0 && P )
+  {
+    ExFreePoolWithTag(P, 0);
+  }
+  return P;
+}

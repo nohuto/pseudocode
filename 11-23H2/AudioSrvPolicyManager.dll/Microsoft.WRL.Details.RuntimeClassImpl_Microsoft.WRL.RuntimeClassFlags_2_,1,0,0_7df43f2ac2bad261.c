@@ -1,0 +1,42 @@
+/*
+ * XREFs of ?QueryInterface@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UIAudioProcess@@UIAudioProcessInternal@@@Details@WRL@Microsoft@@UEAAJAEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     ?QueryInterface@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UIAudioProcess@@UIAudioProcessInternal@@@Details@WRL@Microsoft@@W7EAAJAEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop
+ *     InlineIsEqualGUID
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IAudioProcess,IAudioProcessInternal>::QueryInterface(
+        __int64 a1,
+        int *a2,
+        _QWORD *a3)
+{
+  __int64 v4; // r11
+  unsigned int v5; // ebx
+  int v6; // edx
+
+  v4 = a1;
+  v5 = 0;
+  *a3 = 0LL;
+  v6 = *a2;
+  if ( !v6
+    && a2[1] == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
+    && a2[2] == *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
+    && a2[3] == *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4]
+    || v6 == -135935609
+    && a2[1] == *(_DWORD *)&GUID_f7e5c987_5246_49cc_be2e_bb1de50fc200.Data2
+    && a2[2] == *(_DWORD *)GUID_f7e5c987_5246_49cc_be2e_bb1de50fc200.Data4
+    && a2[3] == *(_DWORD *)&GUID_f7e5c987_5246_49cc_be2e_bb1de50fc200.Data4[4]
+    || InlineIsEqualGUID(a2, &GUID_2ea99478_7574_414c_8ba3_0c615b1716a4) )
+  {
+    *a3 = v4;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 8LL))(v4);
+  }
+  else
+  {
+    return (unsigned int)-2147467262;
+  }
+  return v5;
+}

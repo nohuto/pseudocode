@@ -1,0 +1,14 @@
+/*
+ * XREFs of _TwinUI::Cortana::CortanaPositionerSelector::SetActivePositioner_::_1_::dtor$2
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$ComPtr@UICreatingProcess@@@WRL@Microsoft@@QEAA@XZ
+ */
+
+__int64 __fastcall TwinUI::Cortana::CortanaPositionerSelector::SetActivePositioner_::_1_::dtor_2(
+        __int64 a1,
+        __int64 a2)
+{
+  return Microsoft::WRL::ComPtr<ICreatingProcess>::~ComPtr<ICreatingProcess>((__int64 *)(a2 + 152));
+}

@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?ndisCountSetBits64@@YAK_K@Z
+ * Callers:
+ *     ?ndisPDPcwQueueDepthCallback@@YAJW4_PCW_CALLBACK_TYPE@@PEAT_PCW_CALLBACK_INFORMATION@@PEAX@Z
+ *     ?ndisPDPcwUtilizationCallback@@YAJW4_PCW_CALLBACK_TYPE@@PEAT_PCW_CALLBACK_INFORMATION@@PEAX@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall ndisCountSetBits64(__int64 a1)
+{
+  __int64 result; // rax
+
+  for ( result = 0LL; a1; a1 &= a1 - 1 )
+  {
+    result = (unsigned int)(result + 1);
+  }
+  return result;
+}

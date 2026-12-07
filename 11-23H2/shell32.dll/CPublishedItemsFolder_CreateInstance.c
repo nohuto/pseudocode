@@ -1,0 +1,32 @@
+/*
+ * XREFs of CPublishedItemsFolder_CreateInstance
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0CPublishedItemsFolder@@QEAA@XZ
+ *     ??2@YAPEAX_K@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CPublishedItemsFolder_CreateInstance(__int64 a1, __int64 a2, _QWORD *a3)
+{
+  unsigned int v5; // ebx
+  CPublishedItemsFolder *v6; // rax
+  CPublishedItemsFolder *v7; // rax
+  CPublishedItemsFolder *v8; // rdi
+
+  *a3 = 0LL;
+  v5 = -2147024882;
+  v6 = (CPublishedItemsFolder *)operator new(0xF0uLL);
+  if ( v6 )
+  {
+    v7 = CPublishedItemsFolder::CPublishedItemsFolder(v6);
+    v8 = v7;
+    if ( v7 )
+    {
+      v5 = (***((__int64 (__fastcall ****)(_QWORD, __int64, _QWORD *))v7 + 3))(*((_QWORD *)v7 + 3), a2, a3);
+      (*(void (__fastcall **)(_QWORD))(**((_QWORD **)v8 + 3) + 16LL))(*((_QWORD *)v8 + 3));
+    }
+  }
+  return v5;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?QueryInterface@CLocalCopyHelper@@W7EAAJAEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?QueryInterface@CLocalCopyHelper@@UEAAJAEBU_GUID@@PEAPEAX@Z
+ */
+
+HRESULT __fastcall CLocalCopyHelper::QueryInterface(__int64 a1, const struct _GUID *a2, void **a3)
+{
+  return CLocalCopyHelper::QueryInterface((CLocalCopyHelper *)(a1 - 8), a2, a3);
+}

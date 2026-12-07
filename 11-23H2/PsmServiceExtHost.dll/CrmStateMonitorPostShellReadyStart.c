@@ -1,0 +1,32 @@
+/*
+ * XREFs of CrmStateMonitorPostShellReadyStart
+ * Callers:
+ *     CrmStateMonitorStart
+ * Callees:
+ *     CrmRegisterToStateMonitor
+ *     CrmStateMonitorStateSizeGet
+ *     memcpy_0
+ */
+
+NTSTATUS __fastcall CrmStateMonitorPostShellReadyStart(char *Context)
+{
+  _DWORD *v1; // r9
+  int v3; // ecx
+  unsigned int v4; // eax
+  const void *v5; // r9
+  void *v6; // r10
+  NTSTATUS result; // eax
+
+  v1 = Context + 56;
+  *((_QWORD *)Context + 5) = Context + 56;
+  v3 = *(_DWORD *)Context;
+  *v1 = 1;
+  v4 = CrmStateMonitorStateSizeGet(v3);
+  memcpy_0(v6, v5, v4);
+  result = TpAllocTimer((PTP_TIMER *)Context + 17, CrmStateMonitorPostShellReadyTimerCallback, Context, 0LL);
+  if ( result >= 0 )
+  {
+    return CrmRegisterToStateMonitor(Context + 64, 12LL);
+  }
+  return result;
+}

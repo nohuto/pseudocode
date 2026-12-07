@@ -1,0 +1,43 @@
+/*
+ * XREFs of RtlpNameprepAsciiWorker
+ * Callers:
+ *     RtlIdnToAscii
+ *     RtlIdnToNameprepUnicode
+ * Callees:
+ *     ExAllocatePool2
+ *     ExFreePoolWithTag
+ *     RtlpNameprepAsciiRealWorker
+ */
+
+__int64 __fastcall RtlpNameprepAsciiWorker(int a1, const WCHAR *a2, unsigned int a3, __int64 a4, LONG *a5, char a6)
+{
+  PVOID Pool2; // rsi
+  wchar_t *v11; // rax
+  wchar_t *v12; // rbx
+  unsigned int v13; // edi
+  char v15; // [rsp+38h] [rbp-40h]
+  char v16; // [rsp+48h] [rbp-30h]
+
+  Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 0x3FEuLL, 'EndI');
+  v11 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, 0x406uLL, 'EndI');
+  v12 = v11;
+  if ( Pool2 && v11 )
+  {
+    v13 = RtlpNameprepAsciiRealWorker(a1, a2, a3, a4, a5, a6, Pool2, v15, v11, v16);
+  }
+  else
+  {
+    v13 = -1073741801;
+    if ( !Pool2 )
+    {
+      goto LABEL_6;
+    }
+  }
+  ExFreePoolWithTag(Pool2, 0);
+LABEL_6:
+  if ( v12 )
+  {
+    ExFreePoolWithTag(v12, 0);
+  }
+  return v13;
+}

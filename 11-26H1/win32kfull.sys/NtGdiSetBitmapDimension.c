@@ -1,0 +1,28 @@
+/*
+ * XREFs of NtGdiSetBitmapDimension
+ * Callers:
+ *     <none>
+ * Callees:
+ *     GreSetBitmapDimension
+ */
+
+__int64 __fastcall NtGdiSetBitmapDimension(Gre::Base *a1, unsigned int a2, unsigned int a3, __int64 a4)
+{
+  unsigned int v5; // ebx
+  __int64 v7; // [rsp+40h] [rbp+8h] BYREF
+
+  v7 = 0LL;
+  if ( a1 )
+  {
+    v5 = GreSetBitmapDimension(a1, a2, a3, &v7);
+    if ( v5 && a4 )
+    {
+      GreProbeAndWriteToUntrustedVa(a4, 8LL, (__int64)&v7, 8LL, 1LL);
+    }
+  }
+  else
+  {
+    return 0;
+  }
+  return v5;
+}

@@ -1,0 +1,45 @@
+/*
+ * XREFs of ?_OptionsCallbackProc@CCscWorkOfflineTaskDialog@@CAJPEAUHWND__@@I_K_J2@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_OnOptionsButtonClicked@CCscWorkOfflineTaskDialog@@AEAAJH@Z
+ */
+
+__int64 __fastcall CCscWorkOfflineTaskDialog::_OptionsCallbackProc(
+        HWND a1,
+        int a2,
+        int a3,
+        __int64 a4,
+        CCscWorkOfflineTaskDialog *a5)
+{
+  int v5; // r9d
+  int v6; // edx
+  int v7; // edx
+
+  v5 = 0;
+  if ( a2 && (v6 = a2 - 1) != 0 )
+  {
+    v7 = v6 - 1;
+    if ( v7 )
+    {
+      if ( v7 == 3 )
+      {
+        *((_QWORD *)a5 + 2) = 0LL;
+      }
+    }
+    else
+    {
+      v5 = CCscWorkOfflineTaskDialog::_OnOptionsButtonClicked((HWND *)a5, a3);
+      if ( v5 < 0 )
+      {
+        return 1;
+      }
+    }
+  }
+  else
+  {
+    *((_QWORD *)a5 + 2) = a1;
+  }
+  return (unsigned int)v5;
+}

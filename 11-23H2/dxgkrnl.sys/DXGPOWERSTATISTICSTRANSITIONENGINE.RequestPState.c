@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?RequestPState@DXGPOWERSTATISTICSTRANSITIONENGINE@@AEAAXI@Z
+ * Callers:
+ *     ?CalculatePState@DXGPOWERSTATISTICSTRANSITIONENGINE@@AEAAXI@Z
+ *     ?EnableStablePState@DXGPOWERSTATISTICSTRANSITIONENGINE@@QEAAXXZ
+ *     ?ForcePState@DXGPOWERSTATISTICSTRANSITIONENGINE@@QEAAXI@Z
+ *     ?ForcePStateCeiling@DXGPOWERSTATISTICSTRANSITIONENGINE@@QEAAXI@Z
+ *     ?ForcePStateFloor@DXGPOWERSTATISTICSTRANSITIONENGINE@@QEAAXI@Z
+ *     ?ProcessFirstFrameTimer@DXGADAPTER@@QEAAXXZ
+ *     ?RecordLeavingIdleFState@DXGPOWERSTATISTICSTRANSITIONENGINE@@QEAAXXZ
+ * Callees:
+ *     ?QueuePStateRequestWorkItem@DXGADAPTER@@QEAAXII@Z
+ */
+
+void __fastcall DXGPOWERSTATISTICSTRANSITIONENGINE::RequestPState(DXGPOWERSTATISTICSTRANSITIONENGINE *this, __int32 a2)
+{
+  if ( a2 != *((_DWORD *)this + 15) && !*((_BYTE *)this + 89) )
+  {
+    DXGADAPTER::QueuePStateRequestWorkItem(*(DXGADAPTER **)this, *((_DWORD *)this + 2), a2);
+    *((_DWORD *)this + 15) = a2;
+  }
+}

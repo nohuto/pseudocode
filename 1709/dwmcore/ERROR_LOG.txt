@@ -1,3 +1,0 @@
-[EXCEPTION] ?GetTopCpuClipInScope@CScopedClipStack@@QEAAJPEAPEBVCShape@@@Z @ 0x180031E04: Hex-Rays returned no pseudocode for 0x180031E04
-[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x180031E04'), <traceback object at 0x00000201C2E34D40>)
-

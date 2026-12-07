@@ -1,0 +1,41 @@
+/*
+ * XREFs of ?_MakeRoomAt@?$CTSimpleArray@PEAG$0PPPPPPPO@V?$CTPolicyCoTaskMem@PEAG@@VCSimpleArrayCaseInsensitiveOrdinalStringCompareHelper@@V?$CSimpleArrayStandardMergeHelper@PEAG@@@@QEAAJ_K@Z
+ * Callers:
+ *     ?_InitializeMembers@CUserFilesDescriptionEnum@@AEAAJPEAUIHomeGroupStatus@@@Z
+ *     ?ConsolidateNewMenuExtensions@@YAJXZ
+ * Callees:
+ *     ?_EnsureCapacity@?$CTSimpleArray@PEAU_ITEMIDLIST_ABSOLUTE@@$0PPPPPPPO@V?$CTPolicyCoTaskMem@PEAU_ITEMIDLIST_ABSOLUTE@@@@V?$CSimpleArrayStandardCompareHelper@PEAU_ITEMIDLIST_ABSOLUTE@@@@V?$CSimpleArrayStandardMergeHelper@PEAU_ITEMIDLIST_ABSOLUTE@@@@@@QEAAJ_K0@Z
+ *     memmove_0
+ */
+
+__int64 __fastcall CTSimpleArray<unsigned short *,4294967294,CTPolicyCoTaskMem<unsigned short *>,CSimpleArrayCaseInsensitiveOrdinalStringCompareHelper,CSimpleArrayStandardMergeHelper<unsigned short *>>::_MakeRoomAt(
+        _QWORD *a1,
+        unsigned __int64 a2)
+{
+  int v2; // esi
+  unsigned __int64 v3; // rdi
+  unsigned __int64 v6; // rdi
+  unsigned __int64 v7; // r8
+
+  v2 = 0;
+  v3 = a2;
+  if ( a2 < a1[1] )
+  {
+    v3 = a1[1];
+  }
+  v6 = v3 + 1;
+  if ( v6 <= a1[3]
+    || (v2 = CTSimpleArray<_ITEMIDLIST_ABSOLUTE *,4294967294,CTPolicyCoTaskMem<_ITEMIDLIST_ABSOLUTE *>,CSimpleArrayStandardCompareHelper<_ITEMIDLIST_ABSOLUTE *>,CSimpleArrayStandardMergeHelper<_ITEMIDLIST_ABSOLUTE *>>::_EnsureCapacity(
+               (__int64)a1,
+               v6),
+        v2 >= 0) )
+  {
+    v7 = a1[1];
+    if ( a2 < v7 )
+    {
+      memmove_0((void *)(*a1 + 8 * a2 + 8), (const void *)(*a1 + 8 * a2), 8 * (v7 - a2));
+    }
+    a1[1] = v6;
+  }
+  return (unsigned int)v2;
+}

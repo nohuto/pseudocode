@@ -1,0 +1,47 @@
+/*
+ * XREFs of ??$HexStringToNumber@E@?$CMiscHelpersT@VCEmptyType@@@@CAJPEBGPEAE@Z
+ * Callers:
+ *     ?DecodeGuid@?$CMiscHelpersT@VCEmptyType@@@@CAJPEBGPEAU_GUID@@@Z
+ * Callees:
+ *     ?CheckToBreakOnFailure@?$CBreakOnFailureT@VCEmptyType@@@@SAXJ@Z
+ *     ?LogHResultEvent@?$CChkMacroETWLoggerT@VCEmptyType@@@@SAXJ@Z
+ */
+
+__int64 __fastcall CMiscHelpersT<CEmptyType>::HexStringToNumber<unsigned char>(__int64 a1, _BYTE *a2)
+{
+  unsigned int v2; // ebx
+  char v3; // r8
+  unsigned int i; // r9d
+  __int16 v6; // cx
+  char v7; // r8
+
+  v2 = 0;
+  v3 = 0;
+  for ( i = 0; i < 2; ++i )
+  {
+    v6 = *(_WORD *)(a1 + 2LL * i);
+    if ( (unsigned __int16)(v6 - 48) <= 9u )
+    {
+      v7 = 16 * (v3 + 13);
+LABEL_7:
+      v3 = v6 + v7;
+      continue;
+    }
+    if ( (unsigned __int16)(v6 - 65) <= 5u )
+    {
+      v7 = 16 * v3 - 55;
+      goto LABEL_7;
+    }
+    if ( (unsigned __int16)(v6 - 97) > 5u )
+    {
+      v2 = -2147024809;
+      CBreakOnFailureT<CEmptyType>::CheckToBreakOnFailure(-2147024809);
+      goto LABEL_13;
+    }
+    v3 = *(_BYTE *)(a1 + 2LL * i) + 16 * v3 - 87;
+  }
+  *a2 = v3;
+LABEL_13:
+  CChkMacroETWLoggerT<CEmptyType>::LogHResultEvent(v2);
+  return v2;
+}

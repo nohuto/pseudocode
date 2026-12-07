@@ -1,0 +1,14 @@
+/*
+ * XREFs of _std::_Func_impl_no_alloc__lambda_4fdc386f179534c42db8efd1e272121e__void_enum_StorePromptResult_bool_::_Copy_::_1_::dtor$0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1_Guard_type@?1???$_Global_new@V?$_Func_impl_no_alloc@V_lambda_4fdc386f179534c42db8efd1e272121e_@@XW4StorePromptResult@@_N@std@@V_lambda_4fdc386f179534c42db8efd1e272121e_@@@std@@YAPEAV?$_Func_impl_no_alloc@V_lambda_4fdc386f179534c42db8efd1e272121e_@@XW4StorePromptResult@@_N@1@$$QEAV_lambda_4fdc386f179534c42db8efd1e272121e_@@@Z@QEAA@XZ
+ */
+
+void __fastcall std::_Func_impl_no_alloc__lambda_4fdc386f179534c42db8efd1e272121e__void_enum_StorePromptResult_bool_::_Copy_::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2)
+{
+  `std::_Global_new<std::_Func_impl_no_alloc<_lambda_4fdc386f179534c42db8efd1e272121e_,void,enum StorePromptResult,bool>,_lambda_4fdc386f179534c42db8efd1e272121e_>'::`2'::_Guard_type::~_Guard_type((void **)(a2 + 48));
+}

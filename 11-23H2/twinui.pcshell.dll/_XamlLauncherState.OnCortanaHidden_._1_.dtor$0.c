@@ -1,0 +1,12 @@
+/*
+ * XREFs of _XamlLauncherState::OnCortanaHidden_::_1_::dtor$0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     wil::details::ScopeExitFn__lambda_1a1b69572b2427e301e3b5ddb63e16dd___::_ScopeExitFn__lambda_1a1b69572b2427e301e3b5ddb63e16dd___
+ */
+
+void __fastcall XamlLauncherState::OnCortanaHidden_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  wil::details::ScopeExitFn__lambda_1a1b69572b2427e301e3b5ddb63e16dd___::_ScopeExitFn__lambda_1a1b69572b2427e301e3b5ddb63e16dd___(a2 + 48);
+}

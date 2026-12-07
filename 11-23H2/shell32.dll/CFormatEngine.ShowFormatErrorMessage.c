@@ -1,0 +1,50 @@
+/*
+ * XREFs of ?ShowFormatErrorMessage@CFormatEngine@@QEAAXW4_FMIFS_PACKET_TYPE@@IPEBG@Z
+ * Callers:
+ *     ?FormatCallback@@YAEW4_FMIFS_PACKET_TYPE@@KPEAX@Z
+ *     ?FormatCallback@CUdfFormatter@@AEAAEW4_FMIFS_PACKET_TYPE@@KPEAX@Z
+ * Callees:
+ *     ?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_ID56287097@@@details@wil@@QEAA_NXZ
+ *     MessageBoxHelper::ShellMessageBoxTextScaled__
+ */
+
+int __fastcall CFormatEngine::ShowFormatErrorMessage(__int64 a1, int a2, unsigned __int16 a3, const WCHAR *a4)
+{
+  char v7; // al
+  HWND v8; // rdx
+  int result; // eax
+  char IsEnabled; // al
+  HWND v11; // rdx
+
+  if ( a2 != 8 || *(_DWORD *)(a1 + 140) )
+  {
+    IsEnabled = wil::details::FeatureImpl<__WilFeatureTraits_Feature_ID56287097>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ID56287097>::GetImpl'::`2'::impl);
+    v11 = *(HWND *)(a1 + 104);
+    if ( IsEnabled )
+    {
+      return MessageBoxHelper::ShellMessageBoxTextScaled__(g_hinst, v11, (LPCWSTR)a3, a4, 0x30u);
+    }
+    else
+    {
+      return ShellMessageBoxW(g_hinst, v11, (LPCWSTR)a3, a4, 0x30u);
+    }
+  }
+  else
+  {
+    v7 = wil::details::FeatureImpl<__WilFeatureTraits_Feature_ID56287097>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ID56287097>::GetImpl'::`2'::impl);
+    v8 = *(HWND *)(a1 + 104);
+    if ( v7 )
+    {
+      result = MessageBoxHelper::ShellMessageBoxTextScaled__(g_hinst, v8, (LPCWSTR)a3, a4, 0x134u);
+    }
+    else
+    {
+      result = ShellMessageBoxW(g_hinst, v8, (LPCWSTR)a3, a4, 0x134u);
+    }
+    if ( result == 6 )
+    {
+      *(_DWORD *)(a1 + 136) = 1;
+    }
+  }
+  return result;
+}

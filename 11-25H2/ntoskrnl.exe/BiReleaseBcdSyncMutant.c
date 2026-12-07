@@ -1,0 +1,33 @@
+/*
+ * XREFs of BiReleaseBcdSyncMutant
+ * Callers:
+ *     BcdCloseObject
+ *     BcdCloseStore
+ *     BcdCreateObject
+ *     BcdDeleteObject
+ *     BcdEnumerateObjects
+ *     BcdFlushStore
+ *     BcdForciblyUnloadStore
+ *     BcdGetElementDataWithFlags
+ *     BcdMarkAsSystemStore
+ *     BcdOpenObject
+ *     BcdOpenStore
+ *     BcdOpenSystemStore
+ *     BcdQueryObject
+ *     BcdSetElementDataWithFlags
+ *     BiBindEfiBootManager
+ *     BiDeleteElement
+ * Callees:
+ *     ZwReleaseMutant
+ */
+
+NTSTATUS __fastcall BiReleaseBcdSyncMutant(char a1)
+{
+  NTSTATUS result; // eax
+
+  if ( !a1 && BcdMutantHandle != (HANDLE)-1LL )
+  {
+    return ZwReleaseMutant(BcdMutantHandle, 0LL);
+  }
+  return result;
+}

@@ -1,0 +1,25 @@
+/*
+ * XREFs of ??$load_runtime_function@P6AXH@_EP6AXH@_E@impl@winrt@@YAXPEBGPEBDAEAP6AXH@_EP6AXH@_E@Z
+ * Callers:
+ *     ?terminate@winrt@@YAXXZ
+ * Callees:
+ *     LoadLibraryW_0
+ *     WINRT_IMPL_GetProcAddress
+ */
+
+void ___load_runtime_function_P6AXH__EP6AXH__E_impl_winrt__YAXPEBGPEBDAEAP6AXH__EP6AXH__E_Z()
+{
+  HMODULE LibraryW_0; // rax
+  FARPROC ProcAddress; // rax
+
+  if ( !`winrt::terminate'::`2'::handler )
+  {
+    LibraryW_0 = LoadLibraryW_0(L"combase.dll");
+    ProcAddress = WINRT_IMPL_GetProcAddress(LibraryW_0, "RoFailFastWithErrorContext");
+    if ( !ProcAddress )
+    {
+      ProcAddress = (FARPROC)winrt::impl::fallback_RoFailFastWithErrorContext;
+    }
+    `winrt::terminate'::`2'::handler = (__int64)ProcAddress;
+  }
+}

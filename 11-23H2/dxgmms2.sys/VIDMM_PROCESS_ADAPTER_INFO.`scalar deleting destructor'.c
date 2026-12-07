@@ -1,0 +1,20 @@
+/*
+ * XREFs of ??_GVIDMM_PROCESS_ADAPTER_INFO@@QEAAPEAXI@Z
+ * Callers:
+ *     ??1VIDMM_PROCESS@@QEAA@XZ
+ *     ?DestroyAdapterInfo@VIDMM_PROCESS@@QEAAXK@Z
+ *     ?InitializeProcessAdapterInfo@VIDMM_PROCESS@@IEAAPEAUVIDMM_PROCESS_ADAPTER_INFO@@PEAVVIDMM_GLOBAL@@@Z
+ * Callees:
+ *     ??1VIDMM_PROCESS_ADAPTER_INFO@@QEAA@XZ
+ */
+
+VIDMM_PROCESS_ADAPTER_INFO *__fastcall VIDMM_PROCESS_ADAPTER_INFO::`scalar deleting destructor'(
+        VIDMM_PROCESS_ADAPTER_INFO *P)
+{
+  VIDMM_PROCESS_ADAPTER_INFO::~VIDMM_PROCESS_ADAPTER_INFO(P);
+  if ( P )
+  {
+    ExFreePoolWithTag(P, 0);
+  }
+  return P;
+}

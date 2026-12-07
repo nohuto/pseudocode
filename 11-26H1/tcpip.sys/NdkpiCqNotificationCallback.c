@@ -1,0 +1,22 @@
+/*
+ * XREFs of NdkpiCqNotificationCallback
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie
+ *     _guard_dispatch_icall
+ *     McTemplateK0pq_EtwWriteTransfer
+ */
+
+__int64 __fastcall NdkpiCqNotificationCallback(__int64 a1, unsigned int a2)
+{
+  GUID v5; // [rsp+30h] [rbp-28h] BYREF
+
+  if ( dword_14022C424 && (unk_140236827 & 0x20) != 0 )
+  {
+    *(_QWORD *)&v5.Data1 = *(_QWORD *)(a1 + 32);
+    *(_QWORD *)v5.Data4 = 0LL;
+    McTemplateK0pq_EtwWriteTransfer(MICROSOFT_TCPIP_PROVIDER_Context, &NDKPI_CQ_NOTIFICATION_CALLBACK, &v5);
+  }
+  return (*(__int64 (__fastcall **)(_QWORD, _QWORD))(a1 + 24))(*(_QWORD *)(a1 + 32), a2);
+}

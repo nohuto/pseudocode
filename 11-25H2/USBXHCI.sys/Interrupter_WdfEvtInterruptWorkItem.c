@@ -1,0 +1,35 @@
+/*
+ * XREFs of Interrupter_WdfEvtInterruptWorkItem
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall
+ *     Controller_LowerAndTrackIrql
+ *     Controller_RaiseAndTrackIrql
+ *     Interrupter_DeferredWorkProcessor
+ */
+
+void __fastcall Interrupter_WdfEvtInterruptWorkItem(__int64 a1, __int64 a2)
+{
+  char v4; // di
+  __int64 *v5; // rbx
+
+  v4 = 0;
+  v5 = (__int64 *)((*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, void *))(WdfFunctions_01033 + 1616))(
+                     WdfDriverGlobals,
+                     a1,
+                     off_1400711F8)
+                 + 8);
+  if ( KeGetCurrentIrql() != 2 )
+  {
+    v4 = Controller_RaiseAndTrackIrql(*v5);
+  }
+  Interrupter_DeferredWorkProcessor(a1, a2, 1);
+  if ( v4 )
+  {
+    if ( KeGetCurrentIrql() == 2 )
+    {
+      Controller_LowerAndTrackIrql((_QWORD *)*v5);
+    }
+  }
+}

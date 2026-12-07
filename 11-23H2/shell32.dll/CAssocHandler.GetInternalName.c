@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?GetInternalName@CAssocHandler@@QEAAJPEAPEBG@Z
+ * Callers:
+ *     ?_HandleNewAssoc@CEnumHandlers@@AEAAXPEAPEAVCAssocHandler@@PEAPEAUIAssocHandler@@PEAI@Z
+ * Callees:
+ *     ?_EnsureAppPath@CAssocHandler@@AEAAJXZ
+ */
+
+__int64 __fastcall CAssocHandler::GetInternalName(CAssocHandler *this, const unsigned __int16 **a2)
+{
+  __int64 result; // rax
+
+  *a2 = 0LL;
+  result = CAssocHandler::_EnsureAppPath(this);
+  if ( (int)result >= 0 )
+  {
+    *a2 = (const unsigned __int16 *)*((_QWORD *)this + 27);
+  }
+  return result;
+}

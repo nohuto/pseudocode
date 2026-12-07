@@ -1,0 +1,21 @@
+/*
+ * XREFs of CmFcpCopySectionState
+ * Callers:
+ *     CmFcManagerQueryFeatureConfigurationSectionInformation
+ *     CmFcManagerStartRuntimePhase
+ * Callees:
+ *     PsReferenceSiloContext
+ */
+
+void __fastcall CmFcpCopySectionState(__int64 a1, __int64 a2)
+{
+  void *v2; // rcx
+
+  *(_OWORD *)a1 = *(_OWORD *)a2;
+  *(_QWORD *)(a1 + 16) = *(_QWORD *)(a2 + 16);
+  v2 = *(void **)(a1 + 8);
+  if ( v2 )
+  {
+    PsReferenceSiloContext(v2);
+  }
+}

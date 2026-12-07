@@ -1,0 +1,35 @@
+/*
+ * XREFs of PciDispatchDeviceControl
+ * Callers:
+ *     <none>
+ * Callees:
+ *     PciControl_DeviceControl
+ *     PciPassIrp
+ */
+
+__int64 __fastcall PciDispatchDeviceControl(__int64 a1, _IRP *a2)
+{
+  _DWORD *v3; // rcx
+  unsigned int v4; // ebx
+
+  v3 = *(_DWORD **)(a1 + 64);
+  if ( !v3 || *v3 != 1130980176 )
+  {
+    if ( v3[1] == 2 )
+    {
+      v4 = -1073741810;
+    }
+    else
+    {
+      if ( *v3 == 1114202960 )
+      {
+        return (unsigned int)PciPassIrp((__int64)v3, a2);
+      }
+      v4 = -1073741808;
+    }
+    a2->IoStatus.Status = v4;
+    IofCompleteRequest(a2, 0);
+    return v4;
+  }
+  return PciControl_DeviceControl(a1, a2);
+}

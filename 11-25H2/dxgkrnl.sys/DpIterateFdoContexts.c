@@ -1,0 +1,50 @@
+/*
+ * XREFs of ?DpIterateFdoContexts@@YAXP6AJPEAU_FDO_CONTEXT@@PEAX@Z1@Z
+ * Callers:
+ *     ?DpiKsrCancel@@YAXPEAX@Z
+ *     DpiKsrCallback
+ *     DpiKsrDoKsrSave
+ * Callees:
+ *     ?AcquireMiniportListMutex@@YAXXZ
+ *     ?ReleaseMiniportListMutex@@YAXXZ
+ *     _guard_dispatch_icall
+ */
+
+void __fastcall DpIterateFdoContexts(__int64 (__fastcall *a1)(__int64 *, void *), void *a2)
+{
+  __int64 v4; // rbx
+  __int64 *v5; // rdi
+  int v6; // eax
+
+  AcquireMiniportListMutex();
+  v4 = qword_14016CEC8;
+  if ( *(_QWORD *)v4 != v4 )
+  {
+    do
+    {
+      KeWaitForSingleObject((PVOID)(v4 + 72), Executive, 0, 0, 0LL);
+      v5 = *(__int64 **)(v4 + 56);
+      if ( (__int64 *)*v5 != v5 )
+      {
+        do
+        {
+          if ( *((_DWORD *)v5 + 4) == 1953656900 && *((_DWORD *)v5 + 5) == 2 )
+          {
+            v6 = a1(v5, a2);
+            if ( v6 < 0 )
+            {
+              WdLogSingleEntry1(2LL, v6);
+              WdLogGlobalForLineNumber = 538;
+            }
+          }
+          v5 = (__int64 *)*v5;
+        }
+        while ( *v5 != *(_QWORD *)(v4 + 56) );
+      }
+      KeReleaseMutex((PRKMUTEX)(v4 + 72), 0);
+      v4 = *(_QWORD *)v4;
+    }
+    while ( *(_QWORD *)v4 != qword_14016CEC8 );
+  }
+  ReleaseMiniportListMutex();
+}

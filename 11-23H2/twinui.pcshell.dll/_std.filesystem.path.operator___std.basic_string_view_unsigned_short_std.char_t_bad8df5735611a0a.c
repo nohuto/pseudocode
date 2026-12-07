@@ -1,0 +1,14 @@
+/*
+ * XREFs of _std::filesystem::path::operator___std::basic_string_view_unsigned_short_std::char_traits_unsigned_short____0__::_1_::dtor$0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$value_iterator_data@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@reg@wil@@QEAA@XZ
+ */
+
+void __fastcall std::filesystem::path::operator___std::basic_string_view_unsigned_short_std::char_traits_unsigned_short____0__::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2)
+{
+  wil::reg::value_iterator_data<std::wstring>::~value_iterator_data<std::wstring>(a2 + 48);
+}

@@ -1,0 +1,99 @@
+/*
+ * XREFs of TelemetryData_pCreateDumpFile
+ * Callers:
+ *     TelemetryData_pWriteDumpFile
+ * Callees:
+ *     __security_check_cookie
+ *     RtlStringCbPrintfW
+ */
+
+__int64 __fastcall TelemetryData_pCreateDumpFile(__int64 a1, HANDLE *a2)
+{
+  NTSTATUS v4; // edi
+  unsigned int i; // esi
+  const wchar_t *v6; // r8
+  PLARGE_INTEGER AllocationSize; // [rsp+20h] [rbp-A9h]
+  ULONG FileAttributes[2]; // [rsp+28h] [rbp-A1h]
+  __int64 ShareAccess; // [rsp+30h] [rbp-99h]
+  __int64 Disposition; // [rsp+38h] [rbp-91h]
+  __int64 CreateOptions; // [rsp+40h] [rbp-89h]
+  PVOID EaBuffer; // [rsp+48h] [rbp-81h]
+  LARGE_INTEGER SystemTime; // [rsp+70h] [rbp-59h] BYREF
+  LARGE_INTEGER LocalTime; // [rsp+78h] [rbp-51h] BYREF
+  OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+80h] [rbp-49h] BYREF
+  UNICODE_STRING DestinationString; // [rsp+B0h] [rbp-19h] BYREF
+  _IO_STATUS_BLOCK IoStatusBlock; // [rsp+C0h] [rbp-9h] BYREF
+  TIME_FIELDS TimeFields; // [rsp+D0h] [rbp+7h] BYREF
+
+  TimeFields = 0LL;
+  LocalTime.QuadPart = 0LL;
+  v4 = STATUS_UNSUCCESSFUL;
+  SystemTime = *(LARGE_INTEGER *)&SharedUserData.SystemTime.LowPart;
+  ExSystemTimeToLocalTime(&SystemTime, &LocalTime);
+  RtlTimeToTimeFields(&LocalTime, &TimeFields);
+  for ( i = 0; i <= 0xA; ++i )
+  {
+    v6 = L"%ws-%04u%02u%02u-%02u%02u-%02u.dmp";
+    LODWORD(EaBuffer) = i;
+    if ( !i )
+    {
+      v6 = L"%ws-%04u%02u%02u-%02u%02u.dmp";
+    }
+    LODWORD(CreateOptions) = TimeFields.Minute;
+    LODWORD(Disposition) = TimeFields.Hour;
+    LODWORD(ShareAccess) = TimeFields.Day;
+    FileAttributes[0] = TimeFields.Month;
+    LODWORD(AllocationSize) = TimeFields.Year;
+    if ( RtlStringCbPrintfW(
+           (NTSTRSAFE_PWSTR)(a1 + 656),
+           0x50uLL,
+           v6,
+           a1 + 624,
+           AllocationSize,
+           *(_QWORD *)FileAttributes,
+           ShareAccess,
+           Disposition,
+           CreateOptions,
+           EaBuffer) < 0 )
+    {
+      v4 = STATUS_UNSUCCESSFUL;
+      *(_WORD *)(a1 + 656) = 0;
+      break;
+    }
+    if ( RtlStringCbPrintfW((NTSTRSAFE_PWSTR)(a1 + 736), 0x208uLL, L"%ws\\%ws\\%ws", a1 + 104, a1 + 624, a1 + 656) < 0 )
+    {
+      break;
+    }
+    DestinationString = 0LL;
+    memset(&ObjectAttributes, 0, 44);
+    IoStatusBlock = 0LL;
+    RtlInitUnicodeString(&DestinationString, (PCWSTR)(a1 + 736));
+    ObjectAttributes.RootDirectory = 0LL;
+    ObjectAttributes.Length = 48;
+    ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE;
+    ObjectAttributes.ObjectName = &DestinationString;
+    *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+    v4 = IoCreateFile(
+           a2,
+           FILE_GENERIC_WRITE,
+           &ObjectAttributes,
+           &IoStatusBlock,
+           0LL,
+           0x80u,
+           0,
+           FILE_CREATE,
+           FILE_WRITE_THROUGH|FILE_SYNCHRONOUS_IO_NONALERT,
+           0LL,
+           0,
+           CreateFileTypeNone,
+           0LL,
+           0x100u);
+    if ( v4 >= 0 )
+    {
+      return (unsigned int)v4;
+    }
+  }
+  *(_WORD *)(a1 + 736) = 0;
+  *a2 = 0LL;
+  return (unsigned int)v4;
+}

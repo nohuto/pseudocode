@@ -1,0 +1,43 @@
+/*
+ * XREFs of ?GetSize@CTranscodedImage@@UEAAJPEAI0@Z
+ * Callers:
+ *     ?SetWallpaperPosition@CWallpaperRenderer@@QEAA_NW4DESKTOP_WALLPAPER_POSITION@@_NPEA_N@Z
+ * Callees:
+ *     ?_CheckForRetranscode@CTranscodedImage@@IEAAJII@Z
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?GetSize@CMemoryCachedImage@@UEAAJPEAI0@Z
+ *     ?Log_IfFailedWithExpected@in1diag3@details@wil@@YAJPEAXIPEBDJIZZ
+ */
+
+__int64 __fastcall CTranscodedImage::GetSize(CTranscodedImage *this, unsigned int *a2, unsigned int *a3)
+{
+  int v6; // eax
+  unsigned int v7; // ebx
+  unsigned int Size; // eax
+  wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
+
+  *a2 = 0;
+  *a3 = 0;
+  v6 = CTranscodedImage::_CheckForRetranscode(this, 0LL, 0LL);
+  v7 = v6;
+  if ( v6 >= 0 )
+  {
+    Size = CMemoryCachedImage::GetSize(this, a2, a3);
+    return (unsigned int)wil::details::in1diag3::Log_IfFailedWithExpected(
+                           retaddr,
+                           2743LL,
+                           (__int64)"shell\\shell32\\unicpp\\wallpaperrenderer.cpp",
+                           (const char *)Size,
+                           1u,
+                           0x8000FFFF);
+  }
+  else
+  {
+    wil::details::in1diag3::_Log_Hr(
+      retaddr,
+      2741LL,
+      (__int64)"shell\\shell32\\unicpp\\wallpaperrenderer.cpp",
+      (const char *)(unsigned int)v6);
+  }
+  return v7;
+}

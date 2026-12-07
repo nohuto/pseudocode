@@ -1,0 +1,20 @@
+/*
+ * XREFs of ??1?$_Task_impl@E@details@Concurrency@@UEAA@XZ
+ * Callers:
+ *     ??_E?$_Task_impl@E@details@Concurrency@@UEAAPEAXI@Z
+ * Callees:
+ *     ??1?$_Func_class@EE@std@@QEAA@XZ
+ *     ??1_Task_impl_base@details@Concurrency@@UEAA@XZ
+ *     ?_DeregisterCancellation@_Task_impl_base@details@Concurrency@@QEAAXXZ
+ */
+
+void __fastcall Concurrency::details::_Task_impl<unsigned char>::~_Task_impl<unsigned char>(
+        Concurrency::details::_Task_impl_base *this)
+{
+  __int64 v2; // rdx
+
+  *(_QWORD *)this = &Concurrency::details::_Task_impl<unsigned char>::`vftable';
+  Concurrency::details::_Task_impl_base::_DeregisterCancellation(this);
+  std::_Func_class<unsigned char,unsigned char>::~_Func_class<unsigned char,unsigned char>((__int64)this + 376, v2);
+  Concurrency::details::_Task_impl_base::~_Task_impl_base(this);
+}

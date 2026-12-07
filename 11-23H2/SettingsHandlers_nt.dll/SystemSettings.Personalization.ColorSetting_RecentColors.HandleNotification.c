@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?HandleNotification@ColorSetting_RecentColors@Personalization@SystemSettings@@UEAAXW4ColorNotification@23@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?OnValueChanged@CSettingBase@DataModel@SystemSettings@@QEAAXPEBG@Z
+ */
+
+void __fastcall SystemSettings::Personalization::ColorSetting_RecentColors::HandleNotification(__int64 a1, int a2)
+{
+  const unsigned __int16 *v2; // rdx
+
+  if ( a2 == 2 )
+  {
+    v2 = L"PossibleValues";
+  }
+  else
+  {
+    if ( a2 )
+    {
+      return;
+    }
+    v2 = L"Value";
+  }
+  SystemSettings::DataModel::CSettingBase::OnValueChanged((SystemSettings::DataModel::CSettingBase *)(a1 - 208), v2);
+}

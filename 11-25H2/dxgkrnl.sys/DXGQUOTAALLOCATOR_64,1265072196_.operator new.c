@@ -1,0 +1,13 @@
+/*
+ * XREFs of ??2?$DXGQUOTAALLOCATOR@$0EA@$0ELGHHIEE@@@SAPEAX_K@Z
+ * Callers:
+ *     ?CreateDoorbell@DXGHWQUEUE@@QEAAJPEAU_D3DKMT_CREATE_DOORBELL@@@Z
+ *     ?CreateHwQueue@DXGCONTEXT@@QEAAJPEAU_D3DKMT_CREATEHWQUEUE@@PEAXPEAPEAVDXGHWQUEUE@@@Z
+ * Callees:
+ *     <none>
+ */
+
+PVOID __fastcall DXGQUOTAALLOCATOR<64,1265072196>::operator new(SIZE_T NumberOfBytes)
+{
+  return ExAllocatePool2(POOL_FLAG_USE_QUOTA|POOL_FLAG_NON_PAGED, NumberOfBytes, 'KgxD');
+}

@@ -1,0 +1,41 @@
+/*
+ * XREFs of ?Instance@WinlogonProvider@@KAPEAV1@XZ
+ * Callers:
+ *     ??$NotifyKernelOnUserPresenceOnDesktopForDMAProtection@AEAH@WinlogonProvider@@SAXAEAH@Z
+ *     ??$ResilientSwitchDesktopWithFade@AEAW4_DESKTOPID@@AEAK@WinlogonProvider@@SAXAEAW4_DESKTOPID@@AEAK@Z
+ *     ??$TraceCollectedWhenLocked@PEAVTraceLoggingCorrelationVector@@J_N@WinlogonProvider@@SAX$$QEAPEAVTraceLoggingCorrelationVector@@$$QEAJ$$QEA_N@Z
+ *     ?EscalateScenario@CTraceCollector@@QEAAJK_N@Z
+ *     ?FallbackTelemetryCallback@WinlogonProvider@@SAX_NAEBUFailureInfo@wil@@@Z
+ *     ?IsEnabled@WinlogonProvider@@SA_NE_K@Z
+ *     ?RequestCredentials@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@W4_WLUI_REQUEST_REASON@@W4_WLUI_REQUEST_FLAGS@@PEAU_CRED_PROV_CREDENTIAL@@3PEAIPEAH@Z
+ *     ?WLGeneric_NotifyCreateSession_Execute@@YAKPEAU_StateMachineCallContext@@@Z
+ *     ?WLGeneric_PostUnlockActions_Execute@@YAKPEAU_StateMachineCallContext@@@Z
+ * Callees:
+ *     ??1Completer@?$static_lazy@VWinlogonProvider@@@details@wil@@QEAA@XZ
+ *     atexit
+ */
+
+struct WinlogonProvider *WinlogonProvider::Instance(void)
+{
+  _RTL_RUN_ONCE *v1; // [rsp+20h] [rbp-18h] BYREF
+  int v2; // [rsp+28h] [rbp-10h]
+  BOOL v3; // [rsp+40h] [rbp+8h] BYREF
+  __int64 *v4; // [rsp+48h] [rbp+10h] BYREF
+
+  v4 = 0LL;
+  v3 = 0;
+  if ( InitOnceBeginInitialize(&`WinlogonProvider::Instance'::`2'::wrapper, 0, &v3, (LPVOID *)&v4) && v3 )
+  {
+    qword_1400E3B48 = 0LL;
+    dword_1400E3B54 = 0;
+    v4 = &qword_1400E3B40;
+    qword_1400E3B40 = (__int64)&wil::details::FeatureLogging::`vftable';
+    v1 = &`WinlogonProvider::Instance'::`2'::wrapper;
+    byte_1400E3B50 = 0;
+    qword_1400E3B58 = (__int64)&`WinlogonProvider::StaticHandle::StaticHandle'::`2'::__hInner;
+    atexit(_lambda_f797ced12571d8b6384b94fd58acdc96_::_lambda_invoker_cdecl_);
+    v2 = 0;
+    wil::details::static_lazy<WinlogonProvider>::Completer::~Completer(&v1);
+  }
+  return (struct WinlogonProvider *)v4;
+}

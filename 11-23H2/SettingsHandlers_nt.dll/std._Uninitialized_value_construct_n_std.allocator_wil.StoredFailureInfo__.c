@@ -1,0 +1,26 @@
+/*
+ * XREFs of ??$_Uninitialized_value_construct_n@V?$allocator@VStoredFailureInfo@wil@@@std@@@std@@YAPEAVStoredFailureInfo@wil@@PEAV12@_KAEAV?$allocator@VStoredFailureInfo@wil@@@0@@Z
+ * Callers:
+ *     ??$_Resize_reallocate@U_Value_init_tag@std@@@?$vector@VStoredFailureInfo@wil@@V?$allocator@VStoredFailureInfo@wil@@@std@@@std@@AEAAX_KAEBU_Value_init_tag@1@@Z
+ *     ??$load@VJSONInputArchive@cereal@@VStoredFailureInfo@wil@@V?$allocator@VStoredFailureInfo@wil@@@std@@@cereal@@YAXAEAVJSONInputArchive@0@AEAV?$vector@VStoredFailureInfo@wil@@V?$allocator@VStoredFailureInfo@wil@@@std@@@std@@@Z
+ * Callees:
+ *     ??$_Destroy_range@V?$allocator@VStoredFailureInfo@wil@@@std@@@std@@YAXPEAVStoredFailureInfo@wil@@QEAV12@AEAV?$allocator@VStoredFailureInfo@wil@@@0@@Z
+ *     memset_0
+ */
+
+wil::StoredFailureInfo *__fastcall std::_Uninitialized_value_construct_n<std::allocator<wil::StoredFailureInfo>>(
+        wil::StoredFailureInfo *this,
+        __int64 a2)
+{
+  __int64 i; // rdi
+
+  for ( i = a2; i; --i )
+  {
+    *((_QWORD *)this + 19) = 0LL;
+    *((_QWORD *)this + 20) = 0LL;
+    memset_0(this, 0, 0x98uLL);
+    this = (wil::StoredFailureInfo *)((char *)this + 168);
+  }
+  std::_Destroy_range<std::allocator<wil::StoredFailureInfo>>((volatile signed __int32 **)this, this);
+  return this;
+}

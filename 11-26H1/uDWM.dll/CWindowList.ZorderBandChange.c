@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?ZorderBandChange@CWindowList@@UEAAJPEAUIDwmWindow@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GetSyncedWindowData@CWindowList@@QEAAXPEAUIDwmWindow@@_NPEAPEAVCWindowData@@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CWindowList::ZorderBandChange(CWindowList *this, struct IDwmWindow *a2)
+{
+  struct CWindowData *v4; // rbx
+  struct CWindowData *v6; // [rsp+40h] [rbp+18h] BYREF
+  _RTL_CRITICAL_SECTION *v7; // [rsp+48h] [rbp+20h]
+
+  v7 = &CDesktopManager::s_csDwmInstance;
+  EnterCriticalSection(&CDesktopManager::s_csDwmInstance);
+  v6 = 0LL;
+  CWindowList::GetSyncedWindowData(this, a2, 1, &v6);
+  v4 = v6;
+  if ( v6 )
+  {
+    *((_DWORD *)v4 + 32) = (*(__int64 (__fastcall **)(struct IDwmWindow *))(*(_QWORD *)a2 + 48LL))(a2);
+  }
+  LeaveCriticalSection(&CDesktopManager::s_csDwmInstance);
+  return 0LL;
+}

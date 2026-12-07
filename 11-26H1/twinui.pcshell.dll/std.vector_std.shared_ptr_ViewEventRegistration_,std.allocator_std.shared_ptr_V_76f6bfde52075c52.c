@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?_Change_array@?$vector@V?$shared_ptr@UViewEventRegistration@@@std@@V?$allocator@V?$shared_ptr@UViewEventRegistration@@@std@@@2@@std@@AEAAXQEAV?$shared_ptr@UViewEventRegistration@@@2@_K1@Z
+ * Callers:
+ *     ??$_Emplace_reallocate@AEBV?$shared_ptr@UViewEventRegistration@@@std@@@?$vector@V?$shared_ptr@UViewEventRegistration@@@std@@V?$allocator@V?$shared_ptr@UViewEventRegistration@@@std@@@2@@std@@AEAAPEAV?$shared_ptr@UViewEventRegistration@@@1@QEAV21@AEBV21@@Z
+ * Callees:
+ *     ??$_Deallocate@$0BA@@std@@YAXPEAX_K@Z
+ *     ?_Decref@_Ref_count_base@std@@QEAAXXZ
+ */
+
+void __fastcall std::vector<std::shared_ptr<ViewEventRegistration>>::_Change_array(
+        void **a1,
+        char *a2,
+        __int64 a3,
+        __int64 a4)
+{
+  char *v4; // rbx
+  char *v9; // r14
+  std::_Ref_count_base *v10; // rcx
+
+  v4 = (char *)*a1;
+  if ( *a1 )
+  {
+    v9 = (char *)a1[1];
+    while ( v4 != v9 )
+    {
+      v10 = (std::_Ref_count_base *)*((_QWORD *)v4 + 1);
+      if ( v10 )
+      {
+        std::_Ref_count_base::_Decref(v10);
+      }
+      v4 += 16;
+    }
+    std::_Deallocate<16>(*a1, (struct std::nothrow_t *)(((_BYTE *)a1[2] - (_BYTE *)*a1) & 0xFFFFFFFFFFFFFFF0uLL));
+  }
+  *a1 = a2;
+  a1[1] = &a2[16 * a3];
+  a1[2] = &a2[16 * a4];
+}

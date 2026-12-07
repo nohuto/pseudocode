@@ -1,0 +1,40 @@
+/*
+ * XREFs of TcpipCreateMemoryConditionEvent
+ * Callers:
+ *     InitializeMemoryUsageTracking
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall TcpipCreateMemoryConditionEvent(PCWSTR SourceString, PVOID *a2)
+{
+  NTSTATUS v3; // ebx
+  NTSTATUS v4; // eax
+  HANDLE v5; // rcx
+  UNICODE_STRING DestinationString; // [rsp+30h] [rbp-40h] BYREF
+  OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+40h] [rbp-30h] BYREF
+  HANDLE EventHandle; // [rsp+88h] [rbp+18h] BYREF
+  PVOID Object; // [rsp+90h] [rbp+20h] BYREF
+
+  *a2 = 0LL;
+  EventHandle = 0LL;
+  DestinationString = 0LL;
+  memset(&ObjectAttributes, 0, 44);
+  RtlInitUnicodeString(&DestinationString, SourceString);
+  ObjectAttributes.Length = 48;
+  ObjectAttributes.ObjectName = &DestinationString;
+  ObjectAttributes.RootDirectory = 0LL;
+  ObjectAttributes.Attributes = OBJ_KERNEL_HANDLE;
+  *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+  v3 = ZwOpenEvent(&EventHandle, 1u, &ObjectAttributes);
+  if ( v3 >= 0 )
+  {
+    Object = 0LL;
+    v4 = ObReferenceObjectByHandle(EventHandle, 1u, 0LL, 0, &Object, 0LL);
+    v5 = EventHandle;
+    v3 = v4;
+    *a2 = Object;
+    ZwClose(v5);
+  }
+  return (unsigned int)v3;
+}

@@ -1,0 +1,41 @@
+/*
+ * XREFs of ?_SetFocusToFirstTabStopElement@CDUIViewFrame@@AEAAXPEAVElement@DirectUI@@@Z
+ * Callers:
+ *     ?_FixUpKeyboardFocus@CDUIViewFrame@@AEAAXW4VIEWREASONTOACTIVATE@@@Z
+ * Callees:
+ *     ?_FixupCrossDUIViewFocus@CDUIViewFrame@@AEAAXXZ
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+void __fastcall CDUIViewFrame::_SetFocusToFirstTabStopElement(CDUIViewFrame *this, struct DirectUI::Element *a2)
+{
+  __int64 v4; // rax
+  HWND v5; // rax
+  _BYTE v6[24]; // [rsp+30h] [rbp-28h] BYREF
+
+  if ( a2 == *((struct DirectUI::Element **)this + 19) )
+  {
+    (*(void (__fastcall **)(struct DirectUI::Element *))(*(_QWORD *)a2 + 168LL))(a2);
+  }
+  else
+  {
+    DirectUI::NavReference::Init((__int64)v6, (__int64)a2, 0LL);
+    v4 = (*(__int64 (__fastcall **)(struct DirectUI::Element *, _QWORD, __int64, _BYTE *, int))(*(_QWORD *)a2 + 152LL))(
+           a2,
+           0LL,
+           3LL,
+           v6,
+           3);
+    if ( v4 )
+    {
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 168LL))(v4);
+    }
+    else
+    {
+      v5 = (HWND)(*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 16) + 360LL))(*((_QWORD *)this + 16));
+      SetFocus(v5);
+    }
+  }
+  CDUIViewFrame::_FixupCrossDUIViewFocus((struct IUnknown **)this);
+}

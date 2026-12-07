@@ -1,0 +1,162 @@
+/*
+ * XREFs of IPSecNlSendTunnelDatagram
+ * Callers:
+ *     IpSecOutboundPktTunnelProcessingCommon
+ * Callees:
+ *     IPSecAddSendDatagramToTunnelPacketQueue
+ *     IPSecCalculateIPHeaderChecksumBeforeTunneling
+ *     IPSecCleanupSendTunnelDatagramContext
+ *     IPSecFireDiagEvent
+ *     IPSecGetProviderContextFromClientInfo
+ *     IPSecGetReferenceObjectFromClientInfo
+ *     IpSecGetSecurityContext
+ *     IpsecReportPacketDropToPktMon
+ *     IPSecSetUpSendDatagram
+ *     IPSecSetupSendSessionInfo
+ *     IPSecSetupTunnelSendInjectionContext
+ *     memset
+ *     NetioExpandKernelStackAndCallout
+ *     RoReferenceEx
+ *     WfpAllocFromNPagedLookasideList
+ *     WfpErrorToNtStatus
+ *     WfpReportAppErrorAsNtStatus
+ *     WfpReportErrorIPSec
+ */
+
+__int64 __fastcall IPSecNlSendTunnelDatagram(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        _OWORD *a4,
+        _BYTE *a5,
+        int a6,
+        __int64 a7,
+        int a8,
+        int a9)
+{
+  int v11; // r12d
+  __int64 v13; // rax
+  _QWORD *v14; // rbx
+  __int64 v15; // rdi
+  volatile signed __int32 *ReferenceObjectFromClientInfo; // rax
+  __int64 v17; // rcx
+  _QWORD *v18; // r13
+  __int64 v19; // rcx
+  _DWORD *SecurityContext; // rax
+  _DWORD *v21; // rax
+  unsigned int LockArray_high; // ebx
+  KIRQL CurrentIrql; // al
+  __int64 v24; // r9
+  __int128 v25; // xmm1
+  __int128 v26; // xmm0
+  __int128 v27; // xmm1
+  int v28; // eax
+  int v29; // eax
+  unsigned int v31; // [rsp+28h] [rbp-81h]
+  PVOID Parameter; // [rsp+68h] [rbp-41h] BYREF
+  void *v33; // [rsp+70h] [rbp-39h] BYREF
+  _OWORD v34[4]; // [rsp+78h] [rbp-31h] BYREF
+
+  Parameter = 0LL;
+  v33 = 0LL;
+  v11 = 0;
+  v13 = WfpAllocFromNPagedLookasideList(&stru_1C0224E00, &Parameter);
+  v14 = Parameter;
+  v15 = v13;
+  if ( !v13 )
+  {
+    memset(Parameter, 0, 0x170uLL);
+    v14[2] = 0LL;
+    ReferenceObjectFromClientInfo = (volatile signed __int32 *)IPSecGetReferenceObjectFromClientInfo(a1, a6);
+    if ( RoReferenceEx(ReferenceObjectFromClientInfo) )
+    {
+      v14[1] = v17;
+      v11 = 1;
+      v14[2] = IPSecGetProviderContextFromClientInfo(a1, *(_DWORD *)(a3 + 120) != 4 ? 0x29 : 0);
+      v15 = WfpAllocFromNPagedLookasideList(&stru_1C0224D80, &v33);
+      if ( !v15 )
+      {
+        v18 = v33;
+        v14[3] = v33;
+        v15 = IPSecSetupSendSessionInfo(
+                *(_DWORD *)(a3 + 120) != 4 ? 0x29 : 0,
+                (_QWORD *)v14[2],
+                a8,
+                a3,
+                a2,
+                (_OWORD *)v14 + 9,
+                v18);
+        if ( !v15 )
+        {
+          IPSecSetUpSendDatagram(a2, 0, a5, a6, v18[6], a3, a9, (__int64)(v14 + 10), v14 + 20, (_OWORD *)v14 + 2);
+          IPSecCalculateIPHeaderChecksumBeforeTunneling(v19, a6, v14[2], a2);
+          *(_DWORD *)(a2 + 140) = 0;
+          v15 = IPSecSetupTunnelSendInjectionContext((volatile signed __int32 *)a3, *(_QWORD *)(a3 + 208), a4, a2, a9);
+          if ( !v15 )
+          {
+            SecurityContext = (_DWORD *)IpSecGetSecurityContext(a2);
+            *SecurityContext |= 0x80u;
+            v21 = (_DWORD *)IpSecGetSecurityContext(a2);
+            *v21 |= 0x40000u;
+            NetioReferenceNetBufferList(a2);
+            *(_QWORD *)(a2 + 144) = 0LL;
+            *(_QWORD *)(a2 + 208) = 0LL;
+            if ( !a9 )
+            {
+              LockArray_high = HIDWORD(KeGetPcr()[1].LockArray);
+              CurrentIrql = KeGetCurrentIrql();
+              v31 = LockArray_high;
+              v14 = Parameter;
+              NetioExpandKernelStackAndCallout(
+                gTunnelStackBlock,
+                IPSecNlSendTunnelDatagramExpandStack,
+                Parameter,
+                v24,
+                v31,
+                CurrentIrql);
+              goto LABEL_16;
+            }
+            v15 = IPSecAddSendDatagramToTunnelPacketQueue(v14);
+            if ( !v15 )
+            {
+              v14 = 0LL;
+              goto LABEL_16;
+            }
+          }
+        }
+      }
+    }
+    else
+    {
+      v15 = WfpReportAppErrorAsNtStatus(v17, "IPSecNlSendTunnelDatagram", -1073741823);
+      if ( !v15 )
+      {
+        goto LABEL_16;
+      }
+    }
+  }
+  v25 = *(_OWORD *)(a3 + 1080);
+  v34[0] = *(_OWORD *)(a3 + 1064);
+  v26 = *(_OWORD *)(a3 + 1096);
+  v34[1] = v25;
+  v27 = *(_OWORD *)(a3 + 1112);
+  v34[2] = v26;
+  v34[3] = v27;
+  if ( byte_1C0222840 && (dword_1C021E6F8 & 2) != 0 )
+  {
+    v28 = WfpErrorToNtStatus(v15);
+    IpsecReportPacketDropToPktMon(a2, v28, 0, 0, 0, 0LL, 0LL, 0, 0, 0, -536838130);
+  }
+  v29 = WfpErrorToNtStatus(v15);
+  IPSecFireDiagEvent((int *)v34, 0LL, 0LL, 0, *(_DWORD *)(a3 + 216), v29, a2);
+LABEL_16:
+  if ( v14 )
+  {
+    IPSecCleanupSendTunnelDatagramContext(v14, v11);
+  }
+  if ( v15 )
+  {
+    WfpReportErrorIPSec(v15, "IPSecNlSendTunnelDatagram", 618LL);
+  }
+  return v15;
+}

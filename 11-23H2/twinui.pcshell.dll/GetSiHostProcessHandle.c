@@ -1,0 +1,49 @@
+/*
+ * XREFs of ?GetSiHostProcessHandle@@YAJKPEAPEAX@Z
+ * Callers:
+ *     ?SnapshotCpuCyclesUsedBySiHost@XamlLauncherState@@AEAAJPEA_K@Z
+ *     ?v_PublishServices@UwpWindowEventDispatcher@@UEAAJPEAUIServiceProvider@@PEAUIProfferService@@@Z
+ *     ?v_PublishServices@WindowEventDispatcher@@UEAAJPEAUIServiceProvider@@PEAUIProfferService@@@Z
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIDCompositionTarget@@@WRL@Microsoft@@IEAAKXZ
+ *     ?IUnknown_GetServerProcessHandle@@YAJPEAUIUnknown@@KPEAPEAX@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall GetSiHostProcessHandle(DWORD a1, void **a2)
+{
+  HRESULT Instance; // ebx
+  int ServerProcessHandle; // eax
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+  struct IUnknown *ppv; // [rsp+48h] [rbp+10h] BYREF
+
+  *a2 = 0LL;
+  ppv = 0LL;
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&ppv);
+  Instance = CoCreateInstance(
+               &GUID_6b3b8d23_fa8d_40b9_8dbd_b950333e2c52,
+               0LL,
+               0x404u,
+               &GUID_6d5140c1_7436_11ce_8034_00aa006009fa,
+               (LPVOID *)&ppv);
+  if ( Instance >= 0 )
+  {
+    ServerProcessHandle = IUnknown_GetServerProcessHandle(ppv, a1, a2);
+    Instance = ServerProcessHandle;
+    if ( ServerProcessHandle < 0 )
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        14LL,
+        (__int64)"desktop\\internal\\shell\\inc\\private\\ShellInfrastructureHelpers.h",
+        (const char *)(unsigned int)ServerProcessHandle);
+    }
+    else
+    {
+      Instance = 0;
+    }
+  }
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&ppv);
+  return (unsigned int)Instance;
+}

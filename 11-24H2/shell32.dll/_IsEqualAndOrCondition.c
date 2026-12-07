@@ -1,0 +1,79 @@
+/*
+ * XREFs of ?_IsEqualAndOrCondition@@YAHPEAUICondition@@0PEAUIPropertyKeyStore@@@Z
+ * Callers:
+ *     ?IsEqualCondition@@YAHPEAUICondition@@0PEAUIPropertyKeyStore@@@Z
+ * Callees:
+ *     ??$SafeRelease@UIViewSettings@@@@YAXPEAPEAUIViewSettings@@@Z
+ *     ?IsEqualCondition@@YAHPEAUICondition@@0PEAUIPropertyKeyStore@@@Z
+ *     ?SHNextObjectFromEnumUnknown@@YAJPEAUIEnumUnknown@@AEBU_GUID@@PEAPEAX@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall _IsEqualAndOrCondition(struct ICondition *a1, struct ICondition *a2, struct IPropertyKeyStore *a3)
+{
+  struct IConditionVtbl *lpVtbl; // rax
+  unsigned int v6; // ebx
+  struct IConditionVtbl *v7; // rax
+  struct IEnumUnknown *v8; // rbx
+  int v9; // edi
+  signed int v10; // eax
+  struct ICondition *v12; // [rsp+20h] [rbp-30h] BYREF
+  struct ICondition *v13; // [rsp+28h] [rbp-28h] BYREF
+  struct IEnumUnknown *v14; // [rsp+30h] [rbp-20h] BYREF
+  struct IEnumUnknown *v15; // [rsp+38h] [rbp-18h] BYREF
+
+  lpVtbl = a1->lpVtbl;
+  v6 = 0;
+  v15 = 0LL;
+  if ( ((int (__fastcall *)(struct ICondition *, GUID *, struct IEnumUnknown **))lpVtbl->GetSubConditions)(
+         a1,
+         &GUID_00000100_0000_0000_c000_000000000046,
+         &v15) >= 0 )
+  {
+    v7 = a2->lpVtbl;
+    v14 = 0LL;
+    if ( ((int (__fastcall *)(struct ICondition *, GUID *, struct IEnumUnknown **))v7->GetSubConditions)(
+           a2,
+           &GUID_00000100_0000_0000_c000_000000000046,
+           &v14) >= 0 )
+    {
+      while ( 1 )
+      {
+        v13 = 0LL;
+        v12 = 0LL;
+        v8 = v14;
+        v9 = SHNextObjectFromEnumUnknown(v15, &GUID_0fc988d4_c935_4b97_a973_46282ea175c8, (void **)&v13);
+        v10 = ~(unsigned int)SHNextObjectFromEnumUnknown(v8, &GUID_0fc988d4_c935_4b97_a973_46282ea175c8, (void **)&v12);
+        if ( v9 < 0 )
+        {
+          break;
+        }
+        if ( v10 >= 0 )
+        {
+          goto LABEL_9;
+        }
+        v6 = IsEqualCondition(v13, v12, a3);
+        ((void (__fastcall *)(struct ICondition *))v13->lpVtbl->Release)(v13);
+        ((void (__fastcall *)(struct ICondition *))v12->lpVtbl->Release)(v12);
+        if ( !v6 )
+        {
+          goto LABEL_10;
+        }
+      }
+      if ( v10 >= 0 )
+      {
+        v6 = 1;
+        goto LABEL_10;
+      }
+LABEL_9:
+      SafeRelease<IViewSettings>((__int64 *)&v12);
+      SafeRelease<IViewSettings>((__int64 *)&v13);
+      v6 = 0;
+LABEL_10:
+      ((void (__fastcall *)(struct IEnumUnknown *))v14->lpVtbl->Release)(v14);
+    }
+    ((void (__fastcall *)(struct IEnumUnknown *))v15->lpVtbl->Release)(v15);
+  }
+  return v6;
+}

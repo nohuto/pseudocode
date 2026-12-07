@@ -1,0 +1,78 @@
+/*
+ * XREFs of ExpInitializeSvm
+ * Callers:
+ *     ExpInitSystemPhase1
+ * Callees:
+ *     _guard_dispatch_icall_no_overrides
+ *     ExAllocatePool2
+ */
+
+PVOID *ExpInitializeSvm()
+{
+  unsigned int v0; // r8d
+  bool v1; // zf
+  PVOID Pool2; // rax
+  char *v3; // rdx
+  unsigned int v4; // r9d
+  __int64 v5; // rax
+  __int64 v6; // rcx
+  _QWORD *v7; // rax
+  PVOID *result; // rax
+  unsigned int v9; // [rsp+40h] [rbp+8h] BYREF
+
+  v9 = 0;
+  guard_dispatch_icall_no_overrides(0LL, &v9, &ExpSvmAgents, &ExpSvmIommuSystemContext);
+  v0 = v9;
+  v1 = v9 == 1;
+  if ( v9 > 1 )
+  {
+    Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 104LL * v9, 'vSxE');
+    v0 = v9;
+    v1 = v9 == 1;
+    ExpSvmWorkQueues = (__int64)Pool2;
+  }
+  if ( v1 || (v3 = (char *)ExpSvmWorkQueues) == 0LL )
+  {
+    v3 = (char *)&ExpSvmStaticWorkQueue;
+    v0 = 1;
+    ExpSvmWorkQueues = (__int64)&ExpSvmStaticWorkQueue;
+    v4 = 0;
+    ExpSvmNumberOfWorkQueues = 1;
+  }
+  else
+  {
+    ExpSvmNumberOfWorkQueues = v0;
+    v4 = 0;
+    if ( !v0 )
+    {
+      goto LABEL_9;
+    }
+  }
+  do
+  {
+    v5 = v4;
+    v6 = 104LL * v4++;
+    *(_QWORD *)&v3[v6 + 16] = ExpSvmWorkerThread;
+    *(_QWORD *)&v3[v6 + 24] = v5;
+    *(_QWORD *)&v3[v6] = 0LL;
+    *(_QWORD *)&v3[v6 + 56] = ExpSvmDpcRoutine;
+    *(_DWORD *)&v3[v6 + 32] = 275;
+    *(_QWORD *)&v3[v6 + 64] = v5;
+    *(_QWORD *)&v3[v6 + 88] = 0LL;
+    *(_QWORD *)&v3[v6 + 48] = 0LL;
+    *(_DWORD *)&v3[v6 + 96] = 0;
+  }
+  while ( v4 < v0 );
+LABEL_9:
+  v7 = (_QWORD *)HalIommuDispatch;
+  *(_QWORD *)(HalIommuDispatch + 96) = ExpSvmFaultRoutine;
+  v7[13] = ExpSvmReferenceAsid;
+  v7[14] = ExpSvmDereferenceAsid;
+  v7[15] = ExpSvmServicePageFault;
+  result = &ExpAtsSvmDevices;
+  qword_140EFAB98 = (__int64)&ExpAtsSvmDevices;
+  ExpAtsSvmDevices = &ExpAtsSvmDevices;
+  qword_140EFAB78 = 0LL;
+  ExpAtsSvmDeviceListLock = 0LL;
+  return result;
+}

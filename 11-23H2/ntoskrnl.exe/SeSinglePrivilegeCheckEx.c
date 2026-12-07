@@ -1,0 +1,31 @@
+/*
+ * XREFs of SeSinglePrivilegeCheckEx
+ * Callers:
+ *     CmpSetAccessStateForBackupRestore
+ *     RtlpSetSecurityObject
+ *     SepCheckForCriticalAceRemoval
+ *     SepValidOwnerSubjectContext
+ * Callees:
+ *     __security_check_cookie
+ *     SePrivilegeCheck
+ *     SePrivilegedServiceAuditAlarm
+ */
+
+BOOLEAN __fastcall SeSinglePrivilegeCheckEx(LUID a1, struct _SECURITY_SUBJECT_CONTEXT *a2, KPROCESSOR_MODE a3)
+{
+  BOOLEAN v5; // al
+  BOOLEAN v6; // di
+  struct _PRIVILEGE_SET v8; // [rsp+20h] [rbp-28h] BYREF
+
+  v8.PrivilegeCount = 1;
+  v8.Control = 1;
+  v8.Privilege[0].Luid = a1;
+  v8.Privilege[0].Attributes = 0;
+  v5 = SePrivilegeCheck(&v8, a2, a3);
+  v6 = v5;
+  if ( a3 )
+  {
+    SePrivilegedServiceAuditAlarm(0LL, (__int64 *)a2, &v8.PrivilegeCount, v5);
+  }
+  return v6;
+}

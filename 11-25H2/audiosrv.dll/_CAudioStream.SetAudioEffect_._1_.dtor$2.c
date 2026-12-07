@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CAudioStream::SetAudioEffect_::_1_::dtor$2
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$vector@UAudioEffectInternal@@V?$allocator@UAudioEffectInternal@@@std@@@std@@QEAA@XZ
+ */
+
+void __fastcall CAudioStream::SetAudioEffect_::_1_::dtor_2(__int64 a1, __int64 a2)
+{
+  std::vector<AudioEffectInternal>::~vector<AudioEffectInternal>(a2 + 80);
+}

@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?s_CreateInstance@CNewItemCommand@@SAJAEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     CNewItemCommand_CreateInstance
+ * Callees:
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ?Release@CNewItemCommand@@UEAAKXZ
+ */
+
+__int64 __fastcall CNewItemCommand::s_CreateInstance(IID *riid, void **ppv)
+{
+  CNewItemCommand *v4; // rax
+  CNewItemCommand *v5; // rbx
+  unsigned int v6; // edi
+
+  *ppv = 0LL;
+  v4 = (CNewItemCommand *)operator new(0x20uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v5 = v4;
+  if ( v4 )
+  {
+    *((_QWORD *)v4 + 1) = 0LL;
+    *((_DWORD *)v4 + 6) = 1;
+    *(_QWORD *)v4 = &CNewItemCommand::`vftable'{for `CObjectWithSite'};
+    *((_QWORD *)v4 + 2) = &CNewItemCommand::`vftable'{for `IExplorerCommand'};
+    v6 = QISearch(v4, &`CNewItemCommand::QueryInterface'::`2'::qit, riid, ppv);
+    CNewItemCommand::Release(v5);
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return v6;
+}

@@ -1,0 +1,115 @@
+/*
+ * XREFs of ?HideRemember@CPenWorkspaceExperienceManager@@AEAAJXZ
+ * Callers:
+ *     ?HandleHideFromKeyboardHook@CPenWorkspaceExperienceManager@@AEAAX_NK@Z
+ *     ?OnEventQueued@CPenWorkspaceExperienceManager@@EEAAJPEAVCSingleViewShellExperience@@PEAUHSTRING__@@PEAUIPropertySet@Collections@Foundation@Windows@@@Z
+ * Callees:
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?get@?$static_lazy@VSingleViewExperienceLogging@@@details@wil@@QEAAPEAVSingleViewExperienceLogging@@P6AXXZ@Z
+ *     ?IsScreenLocked@CPenWorkspaceExperienceManager@@AEAAJPEA_N@Z
+ *     ?MoveToZBand@CPenWorkspaceExperienceManager@@AEAAJW4ZBID@@@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ *     _tlgWriteTransfer_EventWriteTransfer
+ */
+
+__int64 __fastcall CPenWorkspaceExperienceManager::HideRemember(CPenWorkspaceExperienceManager *this)
+{
+  _DWORD *v2; // rcx
+  __int64 v3; // rcx
+  int v4; // ebx
+  __int64 v5; // rdx
+  int v7; // eax
+  CPenWorkspaceExperienceManager *v8; // rcx
+  unsigned int v9; // edi
+  int IsScreenLocked; // eax
+  int v11; // eax
+  __int64 v12; // rcx
+  __int64 v13; // rdx
+  int v14; // eax
+  bool v15; // [rsp+30h] [rbp-38h] BYREF
+  int v16; // [rsp+34h] [rbp-34h] BYREF
+  _EVENT_DATA_DESCRIPTOR v17; // [rsp+38h] [rbp-30h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
+
+  v2 = (_DWORD *)wil::details::static_lazy<SingleViewExperienceLogging>::get(
+                   (__int64)this,
+                   (void (__cdecl *)())_lambda_06f5e94c872aa149ebfb08f8c984f403_::_lambda_invoker_cdecl_)[1];
+  if ( *v2 > 5u )
+  {
+    tlgWriteTransfer_EventWriteTransfer((__int64)v2, (unsigned __int8 *)dword_1804AF9DE, 0LL, 0LL, 2u, &v17);
+  }
+  v3 = *((_QWORD *)this + 63);
+  if ( !v3 )
+  {
+    v4 = -2147467259;
+    v5 = 2099LL;
+LABEL_5:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      v5,
+      (__int64)"shell\\twinui\\experiencemanagers\\lib\\penworkspaceexperiencemanager.cpp",
+      (const char *)(unsigned int)v4);
+    return (unsigned int)v4;
+  }
+  v16 = 0;
+  v7 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v3 + 200LL))(v3, &v16);
+  v9 = v7;
+  if ( v7 >= 0 )
+  {
+    if ( !v16 && *((_DWORD *)this + 145) )
+    {
+      v15 = 0;
+      IsScreenLocked = CPenWorkspaceExperienceManager::IsScreenLocked(v8, &v15);
+      if ( IsScreenLocked < 0 )
+      {
+        wil::details::in1diag3::_Log_Hr(
+          retaddr,
+          2116LL,
+          (__int64)"shell\\twinui\\experiencemanagers\\lib\\penworkspaceexperiencemanager.cpp",
+          (const char *)(unsigned int)IsScreenLocked);
+      }
+      if ( !v15 )
+      {
+        v11 = CPenWorkspaceExperienceManager::MoveToZBand((__int64)this);
+        if ( v11 < 0 )
+        {
+          wil::details::in1diag3::_Log_Hr(
+            retaddr,
+            2120LL,
+            (__int64)"shell\\twinui\\experiencemanagers\\lib\\penworkspaceexperiencemanager.cpp",
+            (const char *)(unsigned int)v11);
+        }
+      }
+      v12 = *((_QWORD *)this + 63);
+      v13 = *((unsigned int *)this + 145);
+      *((_DWORD *)this + 145) = 0;
+      v14 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v12 + 120LL))(v12, v13);
+      if ( v14 < 0 )
+      {
+        wil::details::in1diag3::_Log_Hr(
+          retaddr,
+          2125LL,
+          (__int64)"shell\\twinui\\experiencemanagers\\lib\\penworkspaceexperiencemanager.cpp",
+          (const char *)(unsigned int)v14);
+      }
+      v4 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 63) + 88LL))(*((_QWORD *)this + 63));
+      if ( v4 < 0 )
+      {
+        v5 = 2126LL;
+        goto LABEL_5;
+      }
+    }
+    return 0LL;
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      2102LL,
+      (__int64)"shell\\twinui\\experiencemanagers\\lib\\penworkspaceexperiencemanager.cpp",
+      (const char *)(unsigned int)v7);
+    return v9;
+  }
+}

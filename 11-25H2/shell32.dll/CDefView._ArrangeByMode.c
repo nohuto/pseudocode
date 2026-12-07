@@ -1,0 +1,144 @@
+/*
+ * XREFs of ?_ArrangeByMode@CDefView@@AEAAXHAEBU_tagpropertykey@@W4VIEW_ARRANGEMENT_MODE@@@Z
+ * Callers:
+ *     ?_DoColumnClicked@CDefView@@AEAAXAEBU_tagpropertykey@@@Z
+ *     ?_NavigateToColumnFilter@CDefView@@AEAAJAEBU_tagpropertykey@@PEAUIFilterCondition@@W4tagARRANGE_MODE@@H@Z
+ *     ?ArrangeByColumn@CDefView@@UEAAXW4ARRANGEMENT_TYPE@@AEBU_tagpropertykey@@@Z
+ *     ?OnCommit@CDefView@@UEAAJIAEBU_tagpropertykey@@W4tagARRANGE_MODE@@@Z
+ *     ?Rearrange@CDefView@@UEAAJ_J@Z
+ * Callees:
+ *     ??1?$CComPtr@UISortColumnArray@@@ATL@@QEAA@XZ
+ *     ??8@YAHAEBU_tagpropertykey@@0@Z
+ *     ?_ApplyArrangeBy@CDefView@@AEAAXPEAUISortColumnArray@@AEBU_tagpropertykey@@H1@Z
+ *     ?_CanGroupBy@CDefView@@AEAAHAEBU_tagpropertykey@@@Z
+ *     ?_CreateSortColumnArray@CDefView@@AEAAJAEBU_tagpropertykey@@HPEAPEAUISortColumnArray@@@Z
+ *     ?_DoColumnClicked@CDefView@@AEAAXAEBU_tagpropertykey@@@Z
+ *     ?_GetArrangeMode@CDefView@@AEAA?AW4VIEW_ARRANGEMENT_MODE@@XZ
+ *     ?_GetCurrentSortColumnArray@CDefView@@AEAAXPEAUSORTCOLUMN@@IPEAI@Z
+ *     ?_UpdateSortColumnArray@CDefView@@AEAAJAEBU_tagpropertykey@@HPEAUSORTCOLUMN@@IPEAI@Z
+ *     ?GetDefaultSortDirection@@YAHAEBU_tagpropertykey@@@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     IsStackableProperty
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall CDefView::_ArrangeByMode(__int64 a1, __int64 a2, const struct _tagpropertykey *a3, int a4)
+{
+  __int64 v7; // r8
+  int ArrangeMode; // r12d
+  unsigned int v9; // esi
+  unsigned int v10; // r14d
+  const struct _tagpropertykey *v11; // rdx
+  __int64 v12; // rcx
+  bool v13; // zf
+  int SortColumnArray; // eax
+  __int64 v15; // rcx
+  unsigned int v16; // [rsp+20h] [rbp-A9h]
+  unsigned int v17; // [rsp+30h] [rbp-99h] BYREF
+  int v18; // [rsp+34h] [rbp-95h] BYREF
+  struct ISortColumnArray *v19; // [rsp+38h] [rbp-91h] BYREF
+  struct _tagpropertykey v20; // [rsp+40h] [rbp-89h] BYREF
+  __int128 v21; // [rsp+58h] [rbp-71h] BYREF
+  int v22; // [rsp+68h] [rbp-61h]
+  struct _tagpropertykey v23; // [rsp+70h] [rbp-59h] BYREF
+  struct SORTCOLUMN v24; // [rsp+90h] [rbp-39h] BYREF
+
+  ArrangeMode = CDefView::_GetArrangeMode((CDefView *)a1);
+  v9 = 1;
+  if ( a4 == 1 && !(unsigned int)CDefView::_CanGroupBy((CDefView *)a1, a3)
+    || a4 == 2 && !(unsigned int)IsStackableProperty(a3) )
+  {
+    a4 = 0;
+  }
+  v19 = 0LL;
+  memset(&v23, 0, sizeof(v23));
+  memset(&v20, 0, sizeof(v20));
+  v10 = 1;
+  if ( a4 )
+  {
+    if ( a4 != 1 )
+    {
+      if ( a4 != 2 )
+      {
+        goto LABEL_32;
+      }
+      v23 = *a3;
+      v11 = (const struct _tagpropertykey *)&PKEY_DefaultGroupOrder;
+      goto LABEL_29;
+    }
+    v12 = *(_QWORD *)(a1 + 1296);
+    if ( v12 )
+    {
+      (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v12 + 376LL))(v12, 0LL);
+    }
+    v20 = *a3;
+    v17 = 0;
+    CDefView::_GetCurrentSortColumnArray((CDefView *)a1, &v24, v7, &v17);
+    v18 = 0;
+    v21 = 0LL;
+    v22 = 0;
+    if ( ArrangeMode == 1
+      && (*(int (__fastcall **)(_QWORD, __int128 *, int *))(**(_QWORD **)(a1 + 1384) + 24LL))(
+           *(_QWORD *)(a1 + 1384),
+           &v21,
+           &v18) >= 0
+      && (unsigned int)operator==((__int64)a3, (__int64)&v21) )
+    {
+      v10 = v18 == 0;
+    }
+    else
+    {
+      if ( v17 && (unsigned int)operator==((__int64)&v24, (__int64)a3) )
+      {
+        v10 = 0;
+        v13 = v24.direction == 1;
+      }
+      else
+      {
+        v10 = 0;
+        v13 = (unsigned int)GetDefaultSortDirection(&v20) == 1;
+      }
+      LOBYTE(v10) = v13;
+      if ( ArrangeMode != 1 )
+      {
+        goto LABEL_22;
+      }
+    }
+    if ( (unsigned int)operator==((__int64)a3, (__int64)&v21) )
+    {
+LABEL_23:
+      CDefView::_UpdateSortColumnArray((CDefView *)a1, a3, v9, &v24, v16, &v17);
+      SortColumnArray = CreateSortColumnArray(
+                          0LL,
+                          (__int64)&v24,
+                          v17,
+                          (__int64)&GUID_6dfc60fb_f2e9_459b_beb5_288f1a7c7d54,
+                          (__int64)&v19);
+      goto LABEL_30;
+    }
+LABEL_22:
+    v9 = 0;
+    goto LABEL_23;
+  }
+  if ( ArrangeMode == 1 )
+  {
+    CDefView::_DoColumnClicked((CDefView *)a1, a3);
+    goto LABEL_32;
+  }
+  v15 = *(_QWORD *)(a1 + 1296);
+  if ( v15 )
+  {
+    (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v15 + 376LL))(v15, 0LL);
+  }
+  v11 = a3;
+LABEL_29:
+  SortColumnArray = CDefView::_CreateSortColumnArray((CDefView *)a1, v11, a4 == ArrangeMode, &v19);
+LABEL_30:
+  if ( SortColumnArray >= 0 )
+  {
+    CDefView::_ApplyArrangeBy((CDefView *)a1, v19, &v20, v10, &v23);
+  }
+LABEL_32:
+  ATL::CComPtr<ISortColumnArray>::~CComPtr<ISortColumnArray>(&v19);
+}

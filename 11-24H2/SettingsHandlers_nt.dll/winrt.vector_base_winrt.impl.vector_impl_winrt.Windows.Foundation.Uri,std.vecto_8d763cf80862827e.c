@@ -1,0 +1,52 @@
+/*
+ * XREFs of ?InsertAt@?$vector_base@U?$vector_impl@UUri@Foundation@Windows@winrt@@V?$vector@UUri@Foundation@Windows@winrt@@V?$allocator@UUri@Foundation@Windows@winrt@@@std@@@std@@Usingle_threaded_collection_base@impl@4@@impl@winrt@@UUri@Foundation@Windows@3@@winrt@@QEAAXIAEBUUri@Foundation@Windows@2@@Z
+ * Callers:
+ *     ?InsertAt@?$produce@U?$vector_impl@UUri@Foundation@Windows@winrt@@V?$vector@UUri@Foundation@Windows@winrt@@V?$allocator@UUri@Foundation@Windows@winrt@@@std@@@std@@Usingle_threaded_collection_base@impl@4@@impl@winrt@@U?$IVector@UUri@Foundation@Windows@winrt@@@Collections@Foundation@Windows@3@@impl@winrt@@UEAAHIPEAX@Z
+ * Callees:
+ *     ??$emplace@AEBUUri@Foundation@Windows@winrt@@@?$vector@UUri@Foundation@Windows@winrt@@V?$allocator@UUri@Foundation@Windows@winrt@@@std@@@std@@QEAA?AV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@UUri@Foundation@Windows@winrt@@@std@@@std@@@1@V?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@UUri@Foundation@Windows@winrt@@@std@@@std@@@1@AEBUUri@Foundation@Windows@winrt@@@Z
+ *     ??0hresult_error@winrt@@QEAA@Uhresult@1@AEBUslim_source_location@impl@1@@Z
+ *     _CxxThrowException_0
+ */
+
+__int64 **__fastcall winrt::vector_base<winrt::impl::vector_impl<winrt::Windows::Foundation::Uri,std::vector<winrt::Windows::Foundation::Uri>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Uri>::InsertAt(
+        volatile signed __int32 *a1,
+        unsigned int a2,
+        __int64 *a3)
+{
+  __int64 v3; // r9
+  __int64 v4; // r10
+  __int64 v5; // r11
+  unsigned int v7; // [rsp+20h] [rbp-38h] BYREF
+  __int128 v8; // [rsp+28h] [rbp-30h]
+  _BYTE pExceptionObject[32]; // [rsp+38h] [rbp-20h] BYREF
+  __int64 *v10; // [rsp+60h] [rbp+8h] BYREF
+
+  v3 = (__int64)(a1 + 2);
+  v4 = 48LL;
+  if ( !a1 )
+  {
+    v3 = 48LL;
+  }
+  if ( a2 > (unsigned __int64)((__int64)(*(_QWORD *)(v3 + 8) - *(_QWORD *)v3) >> 3) )
+  {
+    v7 = 0;
+    v8 = 0LL;
+    winrt::hresult_error::hresult_error((__int64)pExceptionObject, winrt::impl::error_out_of_bounds, &v7);
+    throw (winrt::hresult_out_of_bounds *)pExceptionObject;
+  }
+  _InterlockedIncrement(a1);
+  if ( a1 )
+  {
+    v5 = (__int64)(a1 + 2);
+    v4 = (__int64)(a1 + 2);
+  }
+  else
+  {
+    v5 = 48LL;
+  }
+  return std::vector<winrt::Windows::Foundation::Uri>::emplace<winrt::Windows::Foundation::Uri const &>(
+           v5,
+           &v10,
+           (__int64 *)(*(_QWORD *)v4 + 8LL * a2),
+           a3);
+}

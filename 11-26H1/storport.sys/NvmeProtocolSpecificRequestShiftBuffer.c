@@ -1,0 +1,30 @@
+/*
+ * XREFs of NvmeProtocolSpecificRequestShiftBuffer
+ * Callers:
+ *     NvmeQueryProtocolInfoFeatureData
+ *     NvmeQueryProtocolInfoIdentifyData
+ *     NvmeQueryProtocolInfoLogPageData
+ *     NvmeSetProtocolInfoFeatureData
+ * Callees:
+ *     memmove
+ */
+
+__int64 __fastcall NvmeProtocolSpecificRequestShiftBuffer(__int64 a1)
+{
+  __int64 v1; // rsi
+  unsigned int v3; // eax
+  __int64 *v5; // rcx
+  __int64 v6; // rbx
+
+  v1 = *(_QWORD *)(a1 + 184);
+  v3 = *(_DWORD *)(v1 + 16);
+  if ( v3 < 8 )
+  {
+    return 3221225485LL;
+  }
+  v5 = *(__int64 **)(a1 + 24);
+  v6 = *v5;
+  memmove(v5, v5 + 1, v3 - 8);
+  *(_QWORD *)(*(unsigned int *)(v1 + 16) + *(_QWORD *)(a1 + 24) - 8LL) = v6;
+  return 0LL;
+}

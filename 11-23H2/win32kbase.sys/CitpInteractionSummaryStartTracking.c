@@ -1,0 +1,51 @@
+/*
+ * XREFs of ?CitpInteractionSummaryStartTracking@@YAXPEAU_CIT_IMPACT_CONTEXT@@PEAU_CIT_INTERACTION_SUMMARY@@@Z
+ * Callers:
+ *     ?CitpInteractionSummariesFlush@@YAXPEAU_CIT_IMPACT_CONTEXT@@_N@Z
+ *     ?CitpInteractionSummaryEnsure@@YAPEAU_CIT_INTERACTION_SUMMARY@@PEAU_CIT_IMPACT_CONTEXT@@PEAU_CIT_PROCESS@@G@Z
+ * Callees:
+ *     memset
+ */
+
+void __fastcall CitpInteractionSummaryStartTracking(
+        struct _CIT_IMPACT_CONTEXT *a1,
+        struct _CIT_INTERACTION_SUMMARY *a2)
+{
+  struct _CIT_IMPACT_CONTEXT **v4; // rcx
+
+  if ( (*((_BYTE *)a2 + 100) & 2) != 0 )
+  {
+    *((_OWORD *)a2 + 2) = 0LL;
+    *((_OWORD *)a2 + 3) = 0LL;
+    *((_QWORD *)a2 + 8) = 0LL;
+    *((_WORD *)a2 + 36) = 0;
+    *((_QWORD *)a2 + 2) = 0LL;
+    *(_QWORD *)((char *)a2 + 132) = 0LL;
+    *(_QWORD *)((char *)a2 + 140) = 0LL;
+    *(_QWORD *)((char *)a2 + 148) = 0LL;
+    *(_QWORD *)((char *)a2 + 102) = 0LL;
+    *(_DWORD *)((char *)a2 + 110) = 0;
+    *((_WORD *)a2 + 57) = 0;
+    memset(*((void **)a2 + 20), 0, *((_QWORD *)a2 + 21));
+    *((_DWORD *)a2 + 29) &= 0xFF000000;
+    *((_DWORD *)a2 + 31) &= 0xFF000000;
+  }
+  else
+  {
+    *((_WORD *)a2 + 50) |= 2u;
+    *((_DWORD *)a2 + 23) = (SharedUserData.TickCountQuad * SharedUserData.TickCountMultiplier) >> 24;
+  }
+  if ( (*((_BYTE *)a2 + 100) & 1) == 0 )
+  {
+    *((_QWORD *)a2 + 2) = **((_QWORD **)a2 + 3);
+  }
+  v4 = (struct _CIT_IMPACT_CONTEXT **)*((_QWORD *)a1 + 34);
+  if ( *v4 != (struct _CIT_IMPACT_CONTEXT *)((char *)a1 + 264) )
+  {
+    __fastfail(3u);
+  }
+  *(_QWORD *)a2 = (char *)a1 + 264;
+  *((_QWORD *)a2 + 1) = v4;
+  *v4 = a2;
+  *((_QWORD *)a1 + 34) = a2;
+}

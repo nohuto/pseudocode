@@ -1,0 +1,17 @@
+/*
+ * XREFs of SHQueryShellFolderValue
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_GetEntry@CCLSIDInfoCache@@AEAAXAEBU_GUID@@PEAUCLSID_CACHE_ENTRY@@@Z
+ *     __security_check_cookie
+ */
+
+_BOOL8 __fastcall SHQueryShellFolderValue(struct _GUID *a1, int a2)
+{
+  _BYTE v4[36]; // [rsp+20h] [rbp-38h] BYREF
+  int v5; // [rsp+44h] [rbp-14h]
+
+  CCLSIDInfoCache::_GetEntry((CCLSIDInfoCache *)a1, a1, (struct CLSID_CACHE_ENTRY *)v4);
+  return a2 == (a2 & v5);
+}

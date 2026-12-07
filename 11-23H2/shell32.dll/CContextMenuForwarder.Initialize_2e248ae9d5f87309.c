@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?Initialize@CContextMenuForwarder@@UEAAJPEBU_ITEMIDLIST_ABSOLUTE@@PEAUIDataObject@@PEAUHKEY__@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CContextMenuForwarder::Initialize(
+        CContextMenuForwarder *this,
+        const struct _ITEMIDLIST_ABSOLUTE *a2,
+        struct IDataObject *a3,
+        HKEY a4)
+{
+  __int64 v4; // rcx
+
+  v4 = *((_QWORD *)this + 7);
+  if ( v4 )
+  {
+    return (*(__int64 (__fastcall **)(__int64, const struct _ITEMIDLIST_ABSOLUTE *, struct IDataObject *, HKEY))(*(_QWORD *)v4 + 24LL))(
+             v4,
+             a2,
+             a3,
+             a4);
+  }
+  else
+  {
+    return 2147500037LL;
+  }
+}

@@ -1,0 +1,66 @@
+/*
+ * XREFs of ?Register@?$EventListener@UIApplicationViewCollection@@UIApplicationViewChangeListener@@VApplicationViewEventRegistration@details@AppViewEventHelpers@@@AppViewEventHelpers@@QEAAJPEAUIApplicationViewCollection@@@Z
+ * Callers:
+ *     ?InitializeDataSource@AppViewDataSourceAdapterBase@@IEAAXPEAUIApplicationViewCollection@@PEAUIApplicationViewIconLoader@@PEAUIImmersiveShellHookService@@PEAUIDesktopThumbnailDevice@Desktop@Multitasking@Shell@Internal@Windows@@@Z
+ * Callees:
+ *     ??$?4VApplicationViewEventRegistration@details@AppViewEventHelpers@@X@?$com_ptr_t@VApplicationViewEventRegistration@details@AppViewEventHelpers@@Uerr_exception_policy@wil@@@wil@@QEAAAEAV01@AEBV?$ComPtr@VApplicationViewEventRegistration@details@AppViewEventHelpers@@@WRL@Microsoft@@@Z
+ *     ??$MakeAndInitializeOrThrow@VApplicationViewEventRegistration@details@AppViewEventHelpers@@AEAPEAUIApplicationViewChangeListener@@@wil@@YA?AV?$ComPtr@VApplicationViewEventRegistration@details@AppViewEventHelpers@@@WRL@Microsoft@@AEAPEAUIApplicationViewChangeListener@@@Z
+ *     ?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_2473319736@@@details@wil@@QEAA_NXZ
+ *     ?Throw_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?Unregister@?$EventListener@UIApplicationViewCollection@@UIApplicationViewChangeListener@@VApplicationViewEventRegistration@details@AppViewEventHelpers@@@AppViewEventHelpers@@QEAAXXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall AppViewEventHelpers::EventListener<IApplicationViewCollection,IApplicationViewChangeListener,AppViewEventHelpers::details::ApplicationViewEventRegistration>::Register(
+        __int64 a1,
+        __int64 a2)
+{
+  int v4; // eax
+  __int64 *v5; // rbx
+  RTL_SRWLOCK *v6; // rdi
+  __int64 v7; // rcx
+  int v9; // [rsp+20h] [rbp-8h]
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  __int64 v11; // [rsp+40h] [rbp+18h] BYREF
+
+  AppViewEventHelpers::EventListener<IApplicationViewCollection,IApplicationViewChangeListener,AppViewEventHelpers::details::ApplicationViewEventRegistration>::Unregister((RTL_SRWLOCK *)a1);
+  wil::MakeAndInitializeOrThrow<AppViewEventHelpers::details::ApplicationViewEventRegistration,IApplicationViewChangeListener * &>(
+    &v11,
+    (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))a1);
+  v4 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v11 + 40LL))(v11, a2);
+  if ( v4 < 0 )
+  {
+    wil::details::in1diag3::Throw_Hr(
+      retaddr,
+      222LL,
+      (__int64)"pcshell\\private\\shell\\inc\\AppViewDataSource\\AppViewEventHelpers.h",
+      (const char *)(unsigned int)v4,
+      v9);
+  }
+  if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_2473319736>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_2473319736>::GetImpl'::`2'::impl) )
+  {
+    v5 = (__int64 *)(a1 + 8);
+    v6 = (RTL_SRWLOCK *)(a1 + 16);
+    AcquireSRWLockExclusive(v6);
+    wil::com_ptr_t<AppViewEventHelpers::details::ApplicationViewEventRegistration,wil::err_exception_policy>::operator=<AppViewEventHelpers::details::ApplicationViewEventRegistration,void>(
+      v5,
+      &v11);
+    if ( v6 )
+    {
+      ReleaseSRWLockExclusive(v6);
+    }
+  }
+  else
+  {
+    wil::com_ptr_t<AppViewEventHelpers::details::ApplicationViewEventRegistration,wil::err_exception_policy>::operator=<AppViewEventHelpers::details::ApplicationViewEventRegistration,void>(
+      (__int64 *)(a1 + 8),
+      &v11);
+  }
+  v7 = v11;
+  if ( v11 )
+  {
+    v11 = 0LL;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 16LL))(v7);
+  }
+  return 0LL;
+}

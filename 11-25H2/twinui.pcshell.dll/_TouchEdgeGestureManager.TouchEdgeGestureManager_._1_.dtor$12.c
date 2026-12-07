@@ -1,0 +1,12 @@
+/*
+ * XREFs of _TouchEdgeGestureManager::TouchEdgeGestureManager_::_1_::dtor$12
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?destroy@?$__func@V_lambda_919ed0165ca58c719ea15f04406310d9_@@$$A6AXAEBK@Z@__function@wistd@@UEAAXXZ
+ */
+
+void __fastcall TouchEdgeGestureManager::TouchEdgeGestureManager_::_1_::dtor_12(__int64 a1, __int64 a2)
+{
+  wistd::__function::__func<_lambda_919ed0165ca58c719ea15f04406310d9_,void (unsigned long const &)>::destroy((char *)(a2 + 144));
+}

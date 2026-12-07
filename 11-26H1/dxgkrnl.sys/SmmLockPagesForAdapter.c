@@ -1,0 +1,51 @@
+/*
+ * XREFs of SmmLockPagesForAdapter
+ * Callers:
+ *     ?SmmLockPagedObject@@YAJPEAUSYSMM_PHYSICAL_OBJECT@@PEAUSYSMM_ADAPTER_OBJECT@@@Z
+ * Callees:
+ *     DxgkLogInternalTriageEvent
+ *     SmmLockPages
+ *     SmmUnlockPages
+ */
+
+__int64 __fastcall SmmLockPagesForAdapter(__int64 a1, void *a2, unsigned __int64 a3, PMDL *a4)
+{
+  unsigned int v4; // ebp
+  int v7; // eax
+  _MDL *v8; // rbx
+  PMDL i; // rcx
+  PMDL Mdl; // [rsp+50h] [rbp-38h] BYREF
+
+  v4 = a3;
+  Mdl = 0LL;
+  v7 = SmmLockPages(a2, a3, &Mdl);
+  v8 = Mdl;
+  if ( v7 >= 0 && (*(_DWORD *)(a1 + 92) & 1) == 0 )
+  {
+    for ( i = Mdl + 1; i != (_MDL *)((char *)&Mdl[1] + 8 * ((unsigned __int64)v4 >> 12)); i = (PMDL)((char *)i + 8) )
+    {
+      if ( i->Next > (_MDL *)(*(_QWORD *)(a1 + 8) >> 12) )
+      {
+        WdLogSingleEntry0(2LL);
+        WdLogGlobalForLineNumber = 319;
+        DxgkLogInternalTriageEvent(
+          0LL,
+          0x40000LL,
+          0xFFFFFFFFLL,
+          L"MmProbeAndLockPages returned an MDL with a PFN that the adapter cannot access.",
+          319LL,
+          0LL,
+          0LL,
+          0LL,
+          0LL);
+        if ( v8 )
+        {
+          SmmUnlockPages(v8);
+        }
+        return 3223191809LL;
+      }
+    }
+  }
+  *a4 = Mdl;
+  return 0LL;
+}

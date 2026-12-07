@@ -1,0 +1,42 @@
+/*
+ * XREFs of ??1CConnectorProcessingModeCharacteristics@@QEAA@XZ
+ * Callers:
+ *     ??1?$unique_ptr@VCConnectorProcessingModeCharacteristics@@U?$default_delete@VCConnectorProcessingModeCharacteristics@@@std@@@std@@QEAA@XZ
+ *     ?DiscoverConnectorProcessingModeCharacteristics@CEndpointCharacteristics@@AEAAJW4__MIDL___MIDL_itf_audioengineendpoint_0000_0000_0001@@IPEATKSDATAFORMAT@@PEAUPacketSizeConstraints@@_N_JAEAV?$vector@V?$unique_ptr@VCConnectorProcessingModeCharacteristics@@U?$default_delete@VCConnectorProcessingModeCharacteristics@@@std@@@std@@V?$allocator@V?$unique_ptr@VCConnectorProcessingModeCharacteristics@@U?$default_delete@VCConnectorProcessingModeCharacteristics@@@std@@@std@@@2@@std@@PEAVCUnsupportedConnectorFormats@@@Z
+ * Callees:
+ *     ??$_Deallocate@$0BA@@std@@YAXPEAX_K@Z
+ *     ??$_Destroy_range@V?$allocator@V?$unique_ptr@UCConnectorFormatCharacteristics@@U?$default_delete@UCConnectorFormatCharacteristics@@@std@@@std@@@std@@@std@@YAXPEAV?$unique_ptr@UCConnectorFormatCharacteristics@@U?$default_delete@UCConnectorFormatCharacteristics@@@std@@@0@QEAV10@AEAV?$allocator@V?$unique_ptr@UCConnectorFormatCharacteristics@@U?$default_delete@UCConnectorFormatCharacteristics@@@std@@@std@@@0@@Z
+ *     ??$_Destroy_range@V?$allocator@V?$unique_ptr@UtWAVEFORMATEX@@U?$function_deleter@P6AXPEAX@Z$1?CoTaskMemFree@@YAX0@Z@wil@@@wistd@@@std@@@std@@YAXPEAV?$unique_ptr@UtWAVEFORMATEX@@U?$function_deleter@P6AXPEAX@Z$1?CoTaskMemFree@@YAX0@Z@wil@@@wistd@@QEAV12@AEAV?$allocator@V?$unique_ptr@UtWAVEFORMATEX@@U?$function_deleter@P6AXPEAX@Z$1?CoTaskMemFree@@YAX0@Z@wil@@@wistd@@@0@@Z
+ */
+
+void __fastcall CConnectorProcessingModeCharacteristics::~CConnectorProcessingModeCharacteristics(
+        CConnectorProcessingModeCharacteristics *this)
+{
+  void **v2; // rcx
+  void ***v3; // rcx
+
+  v2 = (void **)*((_QWORD *)this + 5);
+  if ( v2 )
+  {
+    std::_Destroy_range<std::allocator<wistd::unique_ptr<tWAVEFORMATEX,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>>(
+      v2,
+      *((void ***)this + 6));
+    std::_Deallocate<16>(
+      *((void **)this + 5),
+      (struct std::nothrow_t *)((*((_QWORD *)this + 7) - *((_QWORD *)this + 5)) & 0xFFFFFFFFFFFFFFF8uLL));
+    *((_QWORD *)this + 5) = 0LL;
+    *((_QWORD *)this + 6) = 0LL;
+    *((_QWORD *)this + 7) = 0LL;
+  }
+  v3 = (void ***)*((_QWORD *)this + 2);
+  if ( v3 )
+  {
+    std::_Destroy_range<std::allocator<std::unique_ptr<CConnectorFormatCharacteristics>>>(v3, *((void ****)this + 3));
+    std::_Deallocate<16>(
+      *((void **)this + 2),
+      (struct std::nothrow_t *)((*((_QWORD *)this + 4) - *((_QWORD *)this + 2)) & 0xFFFFFFFFFFFFFFF8uLL));
+    *((_QWORD *)this + 2) = 0LL;
+    *((_QWORD *)this + 3) = 0LL;
+    *((_QWORD *)this + 4) = 0LL;
+  }
+}

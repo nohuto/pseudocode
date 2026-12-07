@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?FreeHandleSafe@DXGPROCESS@@QEAAXI@Z
+ * Callers:
+ *     ??1DXGCONTEXT@@QEAA@XZ
+ *     ??1DXGHWQUEUE@@IEAA@XZ
+ *     ??1DXGOVERLAY@@QEAA@XZ
+ *     ??1DXGPAGINGQUEUE@@IEAA@XZ
+ *     ?Close@DXGPROTECTEDSESSION@@QEAA_NI@Z
+ *     ?CreateHandle@DXGADAPTER@@QEAAJPEAVDXGPROCESS@@PEAI@Z
+ *     ?Destroy@DXGK_TRANSPORT_BUFFER@@QEAAXXZ
+ *     ?Destroy@DXGPROCESS@@QEAAXPEAU_DXGK_DISPLAY_SCENARIO_CONTEXT@@E@Z
+ *     ?Destroy@DXGSYNCOBJECT@@QEAAXXZ
+ *     ?DestroyAllDeviceState@DXGDEVICE@@QEAAXPEAVCOREDEVICEACCESS@@@Z
+ *     ?DestroyCoreAllocations@DXGSHAREDRESOURCE@@QEAAXPEAPEAXI@Z
+ *     ?DestroyVmProcess@DXGPROCESSVM@@QEAAXXZ
+ *     ?DxgkpDuplicateHandleToVm@@YAJPEAU_D3DKMT_DUPLICATEHANDLE@@@Z
+ *     ?Open@DXGKEYEDMUTEX@@QEAAJPEAIPEAXI_N@Z
+ *     ?Open@DXGSYNCOBJECT@@QEAAJPEAVADAPTER_RENDER@@PEAVDXGDEVICE@@PEAPEAVDXGDEVICESYNCOBJECT@@PEAIPEAPEAXPEA_KIPEAPEAVDXGADAPTERSYNCOBJECT@@_NU_D3DDDI_SYNCHRONIZATIONOBJECT_FLAGS@@PEAVDXGPAGINGQUEUE@@PEAE77I@Z
+ * Callees:
+ *     ?AcquireExclusive@DXGPUSHLOCK@@QEAAXXZ
+ *     ?FreeHandle@HMGRTABLE@@QEAAXI@Z
+ */
+
+void __fastcall DXGPROCESS::FreeHandleSafe(DXGPROCESS *this, unsigned int a2)
+{
+  unsigned __int64 *v2; // rsi
+
+  v2 = (unsigned __int64 *)((char *)this + 248);
+  DXGPUSHLOCK::AcquireExclusive((DXGPROCESS *)((char *)this + 248));
+  HMGRTABLE::FreeHandle((DXGPROCESS *)((char *)this + 280), a2);
+  *((_QWORD *)this + 32) = 0LL;
+  ExReleasePushLockExclusiveEx(v2, 0);
+  KeLeaveCriticalRegion();
+}

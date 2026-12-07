@@ -1,0 +1,18 @@
+/*
+ * XREFs of wil::details::lambda_call__lambda_2cb3e1f1f2e0dbf55111174055fded3b___::_lambda_call__lambda_2cb3e1f1f2e0dbf55111174055fded3b___
+ * Callers:
+ *     ?DeriveAndCacheMixFormatsForConnector@EffectPack@@AEAAJW4__MIDL___MIDL_itf_audioengineendpoint_0000_0000_0001@@@Z
+ *     _EffectPack::DeriveAndCacheMixFormatsForConnector_::_1_::dtor$11
+ * Callees:
+ *     _lambda_2cb3e1f1f2e0dbf55111174055fded3b_::operator()
+ */
+
+void __fastcall wil::details::lambda_call__lambda_2cb3e1f1f2e0dbf55111174055fded3b___::_lambda_call__lambda_2cb3e1f1f2e0dbf55111174055fded3b___(
+        __int64 a1)
+{
+  if ( *(_BYTE *)(a1 + 32) )
+  {
+    *(_BYTE *)(a1 + 32) = 0;
+    lambda_2cb3e1f1f2e0dbf55111174055fded3b_::operator()((__int64 *)a1);
+  }
+}

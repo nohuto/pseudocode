@@ -1,0 +1,31 @@
+/*
+ * XREFs of UdpStartHashModule
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 UdpStartHashModule()
+{
+  _EX_RUNDOWN_REF_CACHE_AWARE *CacheAwareRundownProtection; // rax
+  NTSTATUS v1; // ebx
+
+  CacheAwareRundownProtection = ExAllocateCacheAwareRundownProtection(NonPagedPoolNx, 'rpdU');
+  UdpRssHashRundown = CacheAwareRundownProtection;
+  if ( !CacheAwareRundownProtection )
+  {
+    return 3221225626LL;
+  }
+  ExWaitForRundownProtectionReleaseCacheAware(CacheAwareRundownProtection);
+  v1 = NmrRegisterClient(&UdpRssHashClientNotify, 0LL, &UdpRssClientHandle);
+  if ( v1 < 0 )
+  {
+    ExFreeCacheAwareRundownProtection(UdpRssHashRundown);
+  }
+  else
+  {
+    UdpStartedModules |= 0x100uLL;
+  }
+  return (unsigned int)v1;
+}

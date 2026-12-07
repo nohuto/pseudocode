@@ -1,0 +1,49 @@
+/*
+ * XREFs of ?GetValue@CBrailleDriverSetting@Accessibility@SystemSettings@@UEAAJPEAUHSTRING__@@PEAPEAUIInspectable@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?CreateBoolean@PropValueHelper@DataModel@SystemSettings@@SAJEPEAPEAUIInspectable@@@Z
+ *     ?GetErrorMessage@CBrailleDriverSetting@Accessibility@SystemSettings@@AEBAJPEAPEAUIInspectable@@@Z
+ *     ?GetValue@?$CListSettingBase@P6AJPEBUSettingDBItem@DataModel@SystemSettings@@PEAPEAUISettingItem@23@@Z@DataModel@SystemSettings@@UEAAJPEAUHSTRING__@@PEAPEAUIInspectable@@@Z
+ *     ?IsHstringEqual@DataModel@SystemSettings@@YA_NPEAUHSTRING__@@PEBG@Z
+ */
+
+__int64 __fastcall SystemSettings::Accessibility::CBrailleDriverSetting::GetValue(
+        SystemSettings::Accessibility::CBrailleDriverSetting *this,
+        SystemSettings::DataModel *a2,
+        struct IInspectable **a3)
+{
+  const unsigned __int16 *v6; // r8
+  __int64 result; // rax
+  const char *v9; // r9
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  *a3 = 0LL;
+  if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_18036EE60, (const unsigned __int16 *)a3) )
+  {
+    return SystemSettings::Accessibility::CBrailleDriverSetting::GetErrorMessage(
+             (SystemSettings::Accessibility::CBrailleDriverSetting *)((char *)this - 32),
+             a3);
+  }
+  if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_18036F730, v6) )
+  {
+    return SystemSettings::DataModel::PropValueHelper::CreateBoolean(*((_BYTE *)this + 208), a3);
+  }
+  try
+  {
+    result = SystemSettings::DataModel::CListSettingBase<long (*)(SystemSettings::DataModel::SettingDBItem const *,SystemSettings::DataModel::ISettingItem * *)>::GetValue(
+               (__int64 *)this,
+               a2,
+               (const unsigned __int16 *)a3);
+  }
+  catch ( ... )
+  {
+    return (unsigned int)wil::details::in1diag3::Return_CaughtException(
+                           retaddr,
+                           (void *)0x1135,
+                           (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
+                           v9);
+  }
+  return result;
+}

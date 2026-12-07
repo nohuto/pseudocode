@@ -1,0 +1,50 @@
+/*
+ * XREFs of ??$IconCache_RestoreResult@_NAEA_NAEAJ@IconCacheTelemetry@@SAX$$QEA_NAEA_NAEAJ@Z
+ * Callers:
+ *     IconCacheRestore
+ * Callees:
+ *     ?Provider@IconCacheLogging@@SAPEBU_tlgProvider_t@@XZ
+ *     __security_check_cookie
+ *     _tlgWriteTransfer_EtwEventWriteTransfer
+ */
+
+int __fastcall IconCacheTelemetry::IconCache_RestoreResult<bool,bool &,long &>(char *a1, char *a2, int *a3)
+{
+  const struct _tlgProvider_t *v6; // rax
+  char v7; // dl
+  int v8; // r8d
+  char v10; // [rsp+38h] [rbp-19h] BYREF
+  char v11; // [rsp+39h] [rbp-18h] BYREF
+  int v12; // [rsp+3Ch] [rbp-15h] BYREF
+  _EVENT_DATA_DESCRIPTOR v13; // [rsp+48h] [rbp-9h] BYREF
+  char *v14; // [rsp+68h] [rbp+17h]
+  __int64 v15; // [rsp+70h] [rbp+1Fh]
+  char *v16; // [rsp+78h] [rbp+27h]
+  __int64 v17; // [rsp+80h] [rbp+2Fh]
+  int *v18; // [rsp+88h] [rbp+37h]
+  __int64 v19; // [rsp+90h] [rbp+3Fh]
+
+  v6 = IconCacheLogging::Provider((__int64)a1);
+  if ( *(_DWORD *)v6 > 5u )
+  {
+    v7 = *a2;
+    v8 = *a3;
+    v11 = *a1;
+    v18 = &v12;
+    v16 = &v10;
+    v14 = &v11;
+    v12 = v8;
+    v10 = v7;
+    v19 = 4LL;
+    v17 = 1LL;
+    v15 = 1LL;
+    LODWORD(v6) = tlgWriteTransfer_EtwEventWriteTransfer(
+                    (__int64)v6,
+                    (unsigned __int8 *)dword_1806D4AC3,
+                    0LL,
+                    0LL,
+                    5u,
+                    &v13);
+  }
+  return (int)v6;
+}

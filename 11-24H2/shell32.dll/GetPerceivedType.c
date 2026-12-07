@@ -1,0 +1,42 @@
+/*
+ * XREFs of ?GetPerceivedType@@YA?AW4tagPERCEIVED@@PEAUIShellFolder@@PEFBU_ITEMID_CHILD@@@Z
+ * Callers:
+ *     ?_IsAutoPlayType@@YAJPEBG0PEAH@Z
+ *     ?FoundItem@CAutoPlayParams@@UEAAJPEAUIShellFolder@@PEFBU_ITEMID_CHILD@@@Z
+ *     ?FoundItem@CProximityParams@@UEAAJPEAUIShellFolder@@PEFBU_ITEMID_CHILD@@@Z
+ *     ?FoundItem@CVerbWalkCallback@@UEAAJPEAUIShellFolder@@PEFBU_ITEMID_CHILD@@@Z
+ *     ?GetPerceivedTypeFromItem@@YAJPEAUIShellItem@@PEAW4tagPERCEIVED@@@Z
+ * Callees:
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall GetPerceivedType(struct IShellFolder *a1, const struct _ITEMID_CHILD *a2)
+{
+  struct IShellFolderVtbl *lpVtbl; // rax
+  unsigned int v4; // ebx
+  __int64 v6; // [rsp+30h] [rbp-38h] BYREF
+  VARIANT varIn; // [rsp+38h] [rbp-30h] BYREF
+
+  lpVtbl = a1->lpVtbl;
+  v4 = 0;
+  v6 = 0LL;
+  if ( ((__int64 (__fastcall *)(struct IShellFolder *, GUID *, __int64 *))lpVtbl->QueryInterface)(
+         a1,
+         &GUID_93f2f68c_1d1b_11d3_a30e_00c04f79abd1,
+         &v6) >= 0 )
+  {
+    memset(&varIn, 0, sizeof(varIn));
+    if ( (*(int (__fastcall **)(__int64, const struct _ITEMID_CHILD *, const PROPERTYKEY *, VARIANT *))(*(_QWORD *)v6 + 136LL))(
+           v6,
+           a2,
+           &PKEY_PerceivedType,
+           &varIn) >= 0 )
+    {
+      v4 = VariantToInt32WithDefault(&varIn, 0);
+      VariantClear(&varIn);
+    }
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 16LL))(v6);
+  }
+  return v4;
+}

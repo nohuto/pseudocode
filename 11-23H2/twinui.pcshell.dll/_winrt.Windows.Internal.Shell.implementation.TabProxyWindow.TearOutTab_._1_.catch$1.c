@@ -1,0 +1,36 @@
+/*
+ * XREFs of _winrt::Windows::Internal::Shell::implementation::TabProxyWindow::TearOutTab_::_1_::catch$1
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_FailFast_Unexpected@in1diag3@details@wil@@YAXPEAXIPEBD@Z
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?IsRpcDisconnectError@Shell@Internal@Windows@@YA_NJ@Z
+ */
+
+__int64 __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWindow::TearOutTab_::_1_::catch_1(
+        __int64 a1,
+        __int64 a2)
+{
+  int v3; // ebx
+  const char *v4; // r9
+
+  v3 = *(_DWORD *)(*(_QWORD *)(a2 + 48) + 12LL);
+  if ( !Windows::Internal::Shell::IsRpcDisconnectError((Windows::Internal::Shell *)(unsigned int)v3) )
+  {
+    wil::details::in1diag3::_FailFast_Unexpected(
+      *(wil::details::in1diag3 **)(a2 + 72),
+      1002LL,
+      (__int64)"pcshell\\twinui\\windowtabhost\\lib\\tabproxywindow.cpp",
+      v4);
+  }
+  if ( v3 < 0 )
+  {
+    wil::details::in1diag3::_Log_Hr(
+      *(wil::details::in1diag3 **)(a2 + 72),
+      1006LL,
+      (__int64)"pcshell\\twinui\\windowtabhost\\lib\\tabproxywindow.cpp",
+      (const char *)(unsigned int)v3);
+  }
+  return 0LL;
+}

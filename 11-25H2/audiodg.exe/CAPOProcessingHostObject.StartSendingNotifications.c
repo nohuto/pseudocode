@@ -1,0 +1,80 @@
+/*
+ * XREFs of ?StartSendingNotifications@CAPOProcessingHostObject@@QEAAJXZ
+ * Callers:
+ *     ?RegisterAPONotifications@CAPOProcessingHost@@UEAAJPEAUIAudioProcessingObjectNotifications@@PEBG@Z
+ * Callees:
+ *     ??$make_shared@VCSerialWorkQueue@@$$V@std@@YA?AV?$shared_ptr@VCSerialWorkQueue@@@0@XZ
+ *     ??4?$shared_ptr@VCSerialWorkQueue@@@std@@QEAAAEAV01@$$QEAV01@@Z
+ *     ?_Decref@_Ref_count_base@std@@QEAAXXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CAPOProcessingHostObject::StartSendingNotifications(_RTL_CRITICAL_SECTION *this)
+{
+  _RTL_CRITICAL_SECTION *v2; // rbx
+  __int64 *v3; // rax
+  const char *v4; // r9
+  __int64 result; // rax
+  __int64 v6; // [rsp+20h] [rbp-18h] BYREF
+  std::_Ref_count_base *v7; // [rsp+28h] [rbp-10h]
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+
+  v2 = this + 1;
+  EnterCriticalSection(this + 1);
+  try
+  {
+    if ( this[2].DebugInfo )
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        91LL,
+        (__int64)"avcore\\audiocore\\server\\audiodg\\exe\\apoprocessinghostobject.cpp",
+        (const char *)0x8000FFFFLL);
+      if ( v2 )
+      {
+        LeaveCriticalSection(v2);
+      }
+      result = 2147549183LL;
+    }
+    else
+    {
+      v3 = std::make_shared<CSerialWorkQueue,>(&v6);
+      std::shared_ptr<CSerialWorkQueue>::operator=(&this[2].DebugInfo, v3);
+      if ( v7 )
+      {
+        std::_Ref_count_base::_Decref(v7);
+      }
+      if ( this[2].DebugInfo )
+      {
+        if ( v2 )
+        {
+          LeaveCriticalSection(v2);
+        }
+        result = 0LL;
+      }
+      else
+      {
+        wil::details::in1diag3::Return_Hr(
+          retaddr,
+          93LL,
+          (__int64)"avcore\\audiocore\\server\\audiodg\\exe\\apoprocessinghostobject.cpp",
+          (const char *)0x8007000ELL);
+        if ( v2 )
+        {
+          LeaveCriticalSection(v2);
+        }
+        result = 2147942414LL;
+      }
+    }
+  }
+  catch ( ... )
+  {
+    return (unsigned int)wil::details::in1diag3::Return_CaughtException(
+                           retaddr,
+                           (void *)0x60,
+                           (unsigned int)"avcore\\audiocore\\server\\audiodg\\exe\\apoprocessinghostobject.cpp",
+                           v4);
+  }
+  return result;
+}

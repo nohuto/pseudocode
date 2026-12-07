@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?VidMmGetAllocationHint@@YAPEBU_DXGK_ALLOCATIONUSAGEHINT@@PEBUVIDMM_GLOBAL_ALLOC@@@Z
+ * Callers:
+ *     ?CreateOneAllocation@VIDMM_GLOBAL@@QEAAJPEAVVIDMM_DEVICE@@K_K1KKKU_D3DDDI_SEGMENTPREFERENCE@@U_DXGK_ALLOCATIONINFOFLAGS@@U_DXGK_ALLOCATIONINFOFLAGS2@@PEBVDXGADAPTERALLOCATION@@PEAX6KE6PEAVVIDMM_PAGE_TABLE_BASE@@PEAPEAUVIDMM_CROSSADAPTER_ALLOC@@PEAPEAUVIDMM_GLOBAL_ALLOC@@@Z
+ *     ?VidMmReportGlobalAlloc@@YAXPEBVDXGADAPTER@@PEBVDXGDEVICE@@PEBUVIDMM_GLOBAL_ALLOC@@PEBVDXGSHAREDRESOURCE@@@Z
+ * Callees:
+ *     <none>
+ */
+
+const struct _DXGK_ALLOCATIONUSAGEHINT *__fastcall VidMmGetAllocationHint(const struct VIDMM_GLOBAL_ALLOC *a1)
+{
+  __int64 v1; // rcx
+  const struct _DXGK_ALLOCATIONUSAGEHINT *result; // rax
+  __int64 v3; // rcx
+
+  v1 = *((_QWORD *)a1 + 1);
+  result = (const struct _DXGK_ALLOCATIONUSAGEHINT *)&unk_14005BDD8;
+  if ( v1 )
+  {
+    v3 = *(_QWORD *)(v1 + 24);
+    if ( v3 )
+    {
+      return (const struct _DXGK_ALLOCATIONUSAGEHINT *)v3;
+    }
+  }
+  return result;
+}

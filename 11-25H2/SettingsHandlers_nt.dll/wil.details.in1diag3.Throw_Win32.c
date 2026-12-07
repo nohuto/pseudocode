@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?Throw_Win32@in1diag3@details@wil@@YAXPEAXIPEBDK@Z
+ * Callers:
+ *     ?RemoveDeviceFromUIList@CBrailleInstalledDevicesCollectionSetting@Accessibility@SystemSettings@@AEAAJAEBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@Z
+ * Callees:
+ *     ??$ReportFailure_Win32@$0A@@details@wil@@YAJPEAXIPEBD110K@Z
+ */
+
+void __fastcall __noreturn wil::details::in1diag3::Throw_Win32(
+        wil::details::in1diag3 *this,
+        void *a2,
+        __int64 a3,
+        const char *a4,
+        unsigned int a5)
+{
+  int v5; // [rsp+20h] [rbp-28h]
+  __int64 retaddr; // [rsp+48h] [rbp+0h]
+
+  wil::details::ReportFailure_Win32<0>(
+    (__int64)this,
+    2931LL,
+    (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
+    (__int64)a4,
+    v5,
+    retaddr,
+    1168);
+}

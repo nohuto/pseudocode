@@ -1,0 +1,18 @@
+/*
+ * XREFs of AcpiDiagOverrideAttribute
+ * Callers:
+ *     ACPIInitRecordEmOverrides
+ * Callees:
+ *     __security_check_cookie
+ */
+
+NTSTATUS __fastcall AcpiDiagOverrideAttribute(__int16 a1)
+{
+  _EVENT_DATA_DESCRIPTOR v2; // [rsp+30h] [rbp-28h] BYREF
+  __int16 v3; // [rsp+60h] [rbp+8h] BYREF
+
+  v3 = a1;
+  v2.Ptr = (unsigned __int64)&v3;
+  *(_QWORD *)&v2.Size = 2LL;
+  return EtwWrite(AcpiDiagHandle, &ACPI_ETW_EVENT_ACPI_OVERRIDE, 0LL, 1u, &v2);
+}

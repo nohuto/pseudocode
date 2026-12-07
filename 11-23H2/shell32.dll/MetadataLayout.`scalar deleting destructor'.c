@@ -1,0 +1,21 @@
+/*
+ * XREFs of ??_GMetadataLayout@@UEAAPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1MetadataLayout@@UEAA@XZ
+ *     ??3@YAXPEAX_K@Z
+ */
+
+DirectUI **__fastcall MetadataLayout::`scalar deleting destructor'(DirectUI **this, void *a2)
+{
+  char v2; // bl
+
+  v2 = (char)a2;
+  MetadataLayout::~MetadataLayout(this, a2);
+  if ( (v2 & 1) != 0 )
+  {
+    operator delete(this);
+  }
+  return this;
+}

@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??1MiracastDeviceChallenge@@UEAA@XZ
+ * Callers:
+ *     ??_EMiracastDeviceChallenge@@UEAAPEAXI@Z
+ * Callees:
+ *     ?_Free@?$NativeString@V?$LocalMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     ?InternalRelease@?$ComPtr@UIUnknown@@@WRL@Microsoft@@IEAAKXZ
+ */
+
+// Hidden C++ exception states: #wind=3
+void __fastcall MiracastDeviceChallenge::~MiracastDeviceChallenge(_RTL_CRITICAL_SECTION *this)
+{
+  DeleteCriticalSection(this + 2);
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&this[1].SpinCount);
+  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)&this[1].LockCount);
+  HIDWORD(this[1].DebugInfo) = -1073741823;
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&this->SpinCount);
+}

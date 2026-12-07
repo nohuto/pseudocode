@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?HideFlyout@CAutoPlayHandlerChooser@@QEAAXXZ
+ * Callers:
+ *     ?HandleCancel@CAutoplayDialog@@MEAA_JGH@Z
+ *     ?OnOK@CAutoplayDialog@@MEAA_JG@Z
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop
+ *     WPP_SF_l
+ */
+
+void __fastcall CAutoPlayHandlerChooser::HideFlyout(CAutoPlayHandlerChooser *this)
+{
+  __int64 v2; // rcx
+
+  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
+    && (*((_BYTE *)WPP_GLOBAL_Control + 68) & 1) != 0
+    && *((_BYTE *)WPP_GLOBAL_Control + 65) >= 4u )
+  {
+    WPP_SF_l(
+      *((_QWORD *)WPP_GLOBAL_Control + 7),
+      0xEu,
+      (__int64)&WPP_26b0e15f6d0c3d491cd5fd1ed9cb4416_Traceguids,
+      *((_QWORD *)this + 26) != 0LL);
+  }
+  v2 = *((_QWORD *)this + 26);
+  if ( v2 )
+  {
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 280LL))(v2);
+  }
+}

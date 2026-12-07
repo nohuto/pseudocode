@@ -1,0 +1,26 @@
+/*
+ * XREFs of ??1?$vector@V?$ComPtr@UIDiscoverRecentItem@@@WRL@Microsoft@@V?$allocator@V?$ComPtr@UIDiscoverRecentItem@@@WRL@Microsoft@@@std@@@std@@QEAA@XZ
+ * Callers:
+ *     _PenWorkspaceDiscoverBroker::GetRecentItems_::_1_::dtor$0
+ * Callees:
+ *     ??$_Deallocate@$0BA@@std@@YAXPEAX_K@Z
+ *     ??$_Destroy_range@V?$allocator@V?$ComPtr@UIDiscoverRecentItem@@@WRL@Microsoft@@@std@@@std@@YAXPEAV?$ComPtr@UIDiscoverRecentItem@@@WRL@Microsoft@@QEAV123@AEAV?$allocator@V?$ComPtr@UIDiscoverRecentItem@@@WRL@Microsoft@@@0@@Z
+ */
+
+void __fastcall std::vector<Microsoft::WRL::ComPtr<IDiscoverRecentItem>>::~vector<Microsoft::WRL::ComPtr<IDiscoverRecentItem>>(
+        __int64 a1)
+{
+  __int64 *v2; // rcx
+
+  v2 = *(__int64 **)a1;
+  if ( v2 )
+  {
+    std::_Destroy_range<std::allocator<Microsoft::WRL::ComPtr<IDiscoverRecentItem>>>(v2, *(__int64 **)(a1 + 8));
+    std::_Deallocate<16>(
+      *(void **)a1,
+      (struct std::nothrow_t *)((*(_QWORD *)(a1 + 16) - *(_QWORD *)a1) & 0xFFFFFFFFFFFFFFF8uLL));
+    *(_QWORD *)a1 = 0LL;
+    *(_QWORD *)(a1 + 8) = 0LL;
+    *(_QWORD *)(a1 + 16) = 0LL;
+  }
+}

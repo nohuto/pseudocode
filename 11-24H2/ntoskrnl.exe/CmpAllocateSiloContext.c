@@ -1,0 +1,30 @@
+/*
+ * XREFs of CmpAllocateSiloContext
+ * Callers:
+ *     CmpGetOrCreateContextForSiloNoRef
+ * Callees:
+ *     PsCreateSiloContext
+ */
+
+NTSTATUS __fastcall CmpAllocateSiloContext(_EJOB *a1, PVOID *a2)
+{
+  NTSTATUS result; // eax
+  _QWORD *v4; // rcx
+  PVOID ReturnedSiloContext; // [rsp+50h] [rbp+18h] BYREF
+
+  ReturnedSiloContext = 0LL;
+  result = PsCreateSiloContext(a1, 0x28u, PagedPool, CmpFreeSiloContextCallback, &ReturnedSiloContext);
+  if ( result >= 0 )
+  {
+    v4 = ReturnedSiloContext;
+    *a2 = ReturnedSiloContext;
+    v4[4] = 0LL;
+    *(_OWORD *)v4 = 0LL;
+    *((_OWORD *)v4 + 1) = 0LL;
+    *v4 = 0LL;
+    v4[3] = v4 + 2;
+    v4[2] = v4 + 2;
+    return 0;
+  }
+  return result;
+}

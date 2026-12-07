@@ -1,0 +1,46 @@
+/*
+ * XREFs of ??0?$ActivityBase@VShell32Logging@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA@$$QEAV01@_N@Z
+ * Callers:
+ *     ??$Make@V?$CTaskWrapper@V_lambda_68629a2cfc93c9567073a2a3da4bf69e_@@@ComTaskPool@Internal@Windows@@V_lambda_68629a2cfc93c9567073a2a3da4bf69e_@@@Details@WRL@Microsoft@@YA?AV?$ComPtr@V?$CTaskWrapper@V_lambda_68629a2cfc93c9567073a2a3da4bf69e_@@@ComTaskPool@Internal@Windows@@@12@$$QEAV_lambda_68629a2cfc93c9567073a2a3da4bf69e_@@@Z
+ * Callees:
+ *     ??0?$ActivityData@VShell32Logging@@U_TlgReflectorTag_Param0IsProviderType@@@?$ActivityBase@VShell32Logging@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA@$$QEAV012@@Z
+ *     ??0ThreadFailureCallbackHolder@details@wil@@QEAA@PEAUIFailureCallback@12@PEAUCallContextInfo@2@_N@Z
+ *     ?StopWatching@ThreadFailureCallbackHolder@details@wil@@QEAAXXZ
+ */
+
+struct wil::details::IFailureCallback *__fastcall wil::ActivityBase<Shell32Logging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<Shell32Logging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>(
+        struct wil::details::IFailureCallback *a1,
+        __int64 a2,
+        char a3)
+{
+  char *v5; // rsi
+  __int64 v6; // rax
+  bool v7; // zf
+
+  *(_QWORD *)a1 = &wil::ActivityBase<Shell32Logging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::`vftable';
+  wil::details::ThreadFailureCallbackHolder::ThreadFailureCallbackHolder(
+    (struct wil::details::IFailureCallback *)((char *)a1 + 8),
+    a1,
+    0LL,
+    a3);
+  v5 = (char *)a1 + 56;
+  wil::ActivityBase<Shell32Logging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityData<Shell32Logging,_TlgReflectorTag_Param0IsProviderType>::ActivityData<Shell32Logging,_TlgReflectorTag_Param0IsProviderType>(
+    (__int64)a1 + 56,
+    a2 + 56);
+  *((_QWORD *)a1 + 39) = *(_QWORD *)(a2 + 312);
+  *(_QWORD *)(a2 + 312) = 0LL;
+  v6 = *((_QWORD *)a1 + 39);
+  if ( v6 )
+  {
+    v5 = (char *)(v6 + 8);
+  }
+  *((_QWORD *)a1 + 6) = v5;
+  *((_QWORD *)a1 + 5) = v5 + 40;
+  v7 = *(_DWORD *)(a2 + 32) == 0;
+  *(_QWORD *)(a2 + 48) = a2 + 56;
+  if ( !v7 )
+  {
+    wil::details::ThreadFailureCallbackHolder::StopWatching((wil::details::ThreadFailureCallbackHolder *)(a2 + 8));
+  }
+  return a1;
+}

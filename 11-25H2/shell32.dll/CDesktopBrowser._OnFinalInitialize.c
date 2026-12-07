@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?_OnFinalInitialize@CDesktopBrowser@@IEAAX_J@Z
+ * Callers:
+ *     ?_WndProcBS@CDesktopBrowser@@IEAA_JPEAUHWND__@@I_K_J@Z
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CDesktopBrowser::_OnFinalInitialize(CDesktopBrowser *this, LPARAM a2)
+{
+  if ( !*((_BYTE *)this + 806) )
+  {
+    *((_BYTE *)this + 806) = 1;
+    SetTimer(*((HWND *)this + 18), 2uLL, 0x493E0u, 0LL);
+    SHUpdateRecycleBinIcon();
+    SendMessageW(*((HWND *)this + 18), 0x455u, 0LL, 0LL);
+  }
+  PostMessageW(*((HWND *)this + 30), 0x574u, 0LL, a2);
+}

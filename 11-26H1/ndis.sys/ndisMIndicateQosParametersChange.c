@@ -1,0 +1,219 @@
+/*
+ * XREFs of ?ndisMIndicateQosParametersChange@@YAEPEAU_NDIS_MINIPORT_BLOCK@@HPEAXK@Z
+ * Callers:
+ *     ?ndisIndicateStatusInternal@@YAXPEAU_NDIS_MINIPORT_BLOCK@@PEAU_NDIS_STATUS_INDICATION@@E@Z
+ *     ?ndisMRawIndicateStatusEx@@YAXPEAUNDIS_MINIPORT_ADAPTER_HANDLE__@@PEAU_NDIS_STATUS_INDICATION@@@Z
+ * Callees:
+ *     ?NdisTraceLoggingQosOperationalStatus@@YAXPEAU_NDIS_MINIPORT_BLOCK@@@Z
+ *     ?ndisValidateQosParameters@@YAHPEAU_NDIS_MINIPORT_BLOCK@@EPEAU_NDIS_QOS_PARAMETERS@@KPEAK@Z
+ *     memcmp
+ *     memmove
+ *     WPP_RECORDER_SF_
+ *     WPP_RECORDER_SF_D
+ *     WPP_RECORDER_SF_d
+ *     WPP_RECORDER_SF_DL
+ *     WPP_RECORDER_SF_LLLLLLLL
+ *     WPP_RECORDER_SF_qDqL
+ */
+
+unsigned __int8 __fastcall ndisMIndicateQosParametersChange(
+        struct _NDIS_MINIPORT_BLOCK *a1,
+        int a2,
+        struct _NDIS_QOS_PARAMETERS *a3,
+        __int64 a4)
+{
+  unsigned int v4; // ebp
+  WPP_TRACE_CONTROL_BLOCK *v8; // rcx
+  unsigned __int16 v9; // r9
+  UCHAR v10; // dl
+  __int64 Type; // rdx
+  unsigned int Size; // eax
+  int v13; // eax
+  _NDIS_OBJECT_HEADER v14; // r15d
+  __int64 v15; // r12
+  __int64 v16; // r14
+  const void **v17; // r14
+  PVOID Pool2; // r13
+  int MessageGuid; // [rsp+20h] [rbp-78h]
+  char v21[8]; // [rsp+28h] [rbp-70h]
+  __int64 v22; // [rsp+30h] [rbp-68h]
+  __int64 v23; // [rsp+40h] [rbp-58h]
+
+  v4 = a4;
+  if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED && WPP_GLOBAL_Control->AutoLogVerboseEnabled )
+  {
+    WPP_RECORDER_SF_qDqL(
+      WPP_GLOBAL_Control->AutoLogContext,
+      5u,
+      0x18u,
+      0xABu,
+      (LPGUID)&WPP_25b834d1ac3037e5d4b0474774a88db6_Traceguids,
+      a1,
+      a2,
+      a3,
+      a4);
+  }
+  if ( !a1->QosHwCapabilities )
+  {
+    if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      return 0;
+    }
+    v8 = WPP_GLOBAL_Control;
+    if ( !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
+    {
+      return 0;
+    }
+    v9 = 172;
+    v10 = 5;
+    goto LABEL_45;
+  }
+  if ( v4 < 0x34 )
+  {
+    if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      return 0;
+    }
+    if ( WPP_GLOBAL_Control->AutoLogVerboseEnabled )
+    {
+      *(_DWORD *)v21 = v4;
+      WPP_RECORDER_SF_d(
+        WPP_GLOBAL_Control->AutoLogContext,
+        5u,
+        0x18u,
+        0xADu,
+        (LPGUID)&WPP_25b834d1ac3037e5d4b0474774a88db6_Traceguids,
+        *(_QWORD *)v21);
+    }
+    goto LABEL_43;
+  }
+  Type = a3->Header.Type;
+  if ( (_BYTE)Type != 0xB6
+    || (Size = a3->Header.Size, (unsigned __int16)Size < 0x34u)
+    || a3->Header.Revision != 1
+    || (a4 = a3->Header.Size, v4 < Size) )
+  {
+    if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      return 0;
+    }
+    if ( WPP_GLOBAL_Control->AutoLogVerboseEnabled )
+    {
+      WPP_RECORDER_SF_LLLLLLLL(
+        WPP_GLOBAL_Control->AutoLogContext,
+        Type,
+        a3->Header.Size,
+        a4,
+        MessageGuid,
+        Type,
+        v22,
+        a3->Header.Size,
+        v23);
+    }
+LABEL_43:
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      v8 = WPP_GLOBAL_Control;
+      v9 = 175;
+      v10 = 2;
+LABEL_45:
+      WPP_RECORDER_SF_(v8->AutoLogContext, v10, 0x18u, v9, (LPGUID)&WPP_25b834d1ac3037e5d4b0474774a88db6_Traceguids);
+    }
+    return 0;
+  }
+  LOBYTE(Type) = a2 == 1073873056;
+  v13 = ndisValidateQosParameters(a1, Type, (__int64)a3, a4, 0LL);
+  if ( v13 )
+  {
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      *(_DWORD *)v21 = v13;
+      WPP_RECORDER_SF_D(
+        WPP_GLOBAL_Control->AutoLogContext,
+        2u,
+        0x18u,
+        0xB0u,
+        (LPGUID)&WPP_25b834d1ac3037e5d4b0474774a88db6_Traceguids,
+        *(_QWORD *)v21);
+    }
+    return 0;
+  }
+  v14 = (_NDIS_OBJECT_HEADER)a3->Header.Size;
+  v15 = 4936LL;
+  if ( a2 != 1073873056 )
+  {
+    v15 = 4952LL;
+  }
+  v16 = 4928LL;
+  if ( a2 != 1073873056 )
+  {
+    v16 = 4944LL;
+  }
+  v17 = (const void **)(&a1->Header.Type + v16);
+  if ( *(unsigned int *)&v14 <= *(_DWORD *)((char *)&a1->Header + v15) )
+  {
+    if ( *((_WORD *)*v17 + 1) == *(_WORD *)&v14.Type && !memcmp(*v17, a3, a3->Header.Size) )
+    {
+      if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      {
+        *(_DWORD *)v21 = a2;
+        WPP_RECORDER_SF_d(
+          WPP_GLOBAL_Control->AutoLogContext,
+          4u,
+          0x18u,
+          0xB2u,
+          (LPGUID)&WPP_25b834d1ac3037e5d4b0474774a88db6_Traceguids,
+          *(_QWORD *)v21);
+      }
+      return 0;
+    }
+  }
+  else
+  {
+    Pool2 = ExAllocatePool2(POOL_FLAG_UNINITIALIZED|POOL_FLAG_NON_PAGED, a3->Header.Size, 'sqDN');
+    if ( !Pool2 )
+    {
+      if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      {
+        LODWORD(v22) = a2;
+        *(_NDIS_OBJECT_HEADER *)v21 = v14;
+        WPP_RECORDER_SF_DL(
+          WPP_GLOBAL_Control->AutoLogContext,
+          2u,
+          0x18u,
+          0xB1u,
+          (LPGUID)&WPP_25b834d1ac3037e5d4b0474774a88db6_Traceguids,
+          *(_QWORD *)v21,
+          v22);
+      }
+      return 0;
+    }
+    if ( *v17 )
+    {
+      ExFreePoolWithTag((PVOID)*v17, 0);
+    }
+    *v17 = Pool2;
+    *(_NDIS_OBJECT_HEADER *)((char *)&a1->Header + v15) = v14;
+  }
+  memmove((void *)*v17, a3, a3->Header.Size);
+  if ( a2 == 1073873056 )
+  {
+    NdisTraceLoggingQosOperationalStatus(a1);
+  }
+  if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED && WPP_GLOBAL_Control->AutoLogVerboseEnabled )
+  {
+    LODWORD(v23) = v4;
+    LODWORD(v22) = a2;
+    WPP_RECORDER_SF_qDqL(
+      WPP_GLOBAL_Control->AutoLogContext,
+      5u,
+      0x18u,
+      0xB3u,
+      (LPGUID)&WPP_25b834d1ac3037e5d4b0474774a88db6_Traceguids,
+      a1,
+      v22,
+      a3,
+      v23);
+  }
+  return 1;
+}

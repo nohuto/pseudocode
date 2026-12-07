@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?UnregisterCOMObject@?$Module@$00VInProcModule@Details@Platform@@@WRL@Microsoft@@UEAAJPEB_WPEAKI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     RoOriginateError_0
+ */
+
+__int64 Microsoft::WRL::Module<1,Platform::Details::InProcModule>::UnregisterCOMObject()
+{
+  RoOriginateError_0(2147500033LL, 0LL);
+  return 2147500033LL;
+}

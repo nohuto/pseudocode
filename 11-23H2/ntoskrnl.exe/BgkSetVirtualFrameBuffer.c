@@ -1,0 +1,151 @@
+/*
+ * XREFs of BgkSetVirtualFrameBuffer
+ * Callers:
+ *     <none>
+ * Callees:
+ *     BgAcquireSpinLock
+ *     BgConvertResources
+ *     BgGetDisplayContext
+ *     BgGetIsColorOverridden
+ *     BgReleaseSpinLock
+ *     BgSetFrameBufferAccess
+ *     memmove
+ *     memset
+ */
+
+__int64 __fastcall BgkSetVirtualFrameBuffer(
+        __int64 a1,
+        __int64 (__fastcall *a2)(_QWORD, _QWORD, _QWORD),
+        __int64 a3,
+        __int64 a4)
+{
+  char v4; // di
+  __int128 *DisplayContext; // rbp
+  char IsColorOverridden; // dl
+  int v9; // ecx
+  unsigned int v10; // r14d
+  unsigned int v11; // r15d
+  int v12; // eax
+  size_t v13; // rsi
+  _DWORD *v14; // r9
+  size_t v15; // rsi
+  __int64 v16; // r8
+  __int64 v17; // rax
+  unsigned int v18; // [rsp+48h] [rbp+10h] BYREF
+
+  v18 = 0;
+  v4 = 0;
+  if ( a2 )
+  {
+    qword_140C6AC30 = a2;
+  }
+  else if ( !qword_140C6AC30 )
+  {
+    return 3221225712LL;
+  }
+  if ( !a1 )
+  {
+    return 0LL;
+  }
+  DisplayContext = BgGetDisplayContext(a1, (__int64)a2, a3, a4);
+  IsColorOverridden = BgGetIsColorOverridden(&v18);
+  if ( *(_BYTE *)DisplayContext && *((_BYTE *)DisplayContext + 1) )
+  {
+    v9 = *((_DWORD *)DisplayContext + 4);
+    v10 = 24;
+    if ( v9 == 4 )
+    {
+      v11 = 24;
+    }
+    else
+    {
+      v11 = 1;
+      if ( v9 == 5 )
+      {
+        v11 = 32;
+      }
+    }
+    v12 = *(_DWORD *)(a1 + 36);
+    if ( v12 == 4 )
+    {
+      IsColorOverridden = 0;
+    }
+    else
+    {
+      v10 = 1;
+      if ( v12 == 5 )
+      {
+        v10 = 32;
+      }
+    }
+    v13 = *((_DWORD *)DisplayContext + 1) * *((_DWORD *)DisplayContext + 3) * (v11 >> 3);
+    if ( v13 != *(_QWORD *)(a1 + 8) )
+    {
+      return 3221225473LL;
+    }
+    if ( !*(_BYTE *)(a1 + 40) )
+    {
+      BgAcquireSpinLock();
+      memmove(*(void **)a1, *((const void **)DisplayContext + 4), v13);
+      v4 = 1;
+      goto LABEL_31;
+    }
+    v14 = *(_DWORD **)a1;
+    if ( !IsColorOverridden )
+    {
+      memset(*(void **)a1, 0, *((_DWORD *)DisplayContext + 1) * *((_DWORD *)DisplayContext + 3) * (v11 >> 3));
+LABEL_29:
+      BgAcquireSpinLock();
+LABEL_31:
+      v17 = *(_QWORD *)(a1 + 16);
+      if ( v4 )
+      {
+        *(_DWORD *)(v17 + 4) = 0;
+        *(_DWORD *)(*(_QWORD *)(a1 + 16) + 12LL) = 0;
+        *(_DWORD *)(*(_QWORD *)(a1 + 16) + 8LL) = *((_DWORD *)DisplayContext + 2);
+        *(_DWORD *)(*(_QWORD *)(a1 + 16) + 16LL) = *((_DWORD *)DisplayContext + 1);
+      }
+      else
+      {
+        *(_DWORD *)(v17 + 4) = -1;
+        *(_DWORD *)(*(_QWORD *)(a1 + 16) + 12LL) = -1;
+        *(_DWORD *)(*(_QWORD *)(a1 + 16) + 8LL) = 0;
+        *(_DWORD *)(*(_QWORD *)(a1 + 16) + 16LL) = 0;
+      }
+      **(_DWORD **)(a1 + 16) = 0;
+      if ( v11 != v10 )
+      {
+        BgConvertResources(v10);
+      }
+      *((_QWORD *)DisplayContext + 4) = *(_QWORD *)a1;
+      *(__int128 *)((char *)DisplayContext + 4) = *(_OWORD *)(a1 + 24);
+      BgSetFrameBufferAccess(*(_QWORD *)(a1 + 16), *(_QWORD *)(a1 + 16) + 4LL, *(_QWORD *)(a1 + 16) + 24LL);
+      byte_140C6AC38 = 1;
+      BgReleaseSpinLock();
+      return 0LL;
+    }
+    v15 = v13 >> 2;
+    if ( v15 )
+    {
+      v16 = v18;
+      if ( ((unsigned __int8)v14 & 4) == 0 )
+      {
+        goto LABEL_26;
+      }
+      *v14 = v18;
+      if ( --v15 )
+      {
+        ++v14;
+LABEL_26:
+        memset64(v14, v16 | (v16 << 32), v15 >> 1);
+        if ( (v15 & 1) != 0 )
+        {
+          v14[v15 - 1] = v16;
+        }
+      }
+    }
+    v4 = 1;
+    goto LABEL_29;
+  }
+  return 3221225474LL;
+}

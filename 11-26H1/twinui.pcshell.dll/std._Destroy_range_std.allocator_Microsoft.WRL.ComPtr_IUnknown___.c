@@ -1,0 +1,28 @@
+/*
+ * XREFs of ??$_Destroy_range@V?$allocator@V?$ComPtr@UIUnknown@@@WRL@Microsoft@@@std@@@std@@YAXPEAV?$ComPtr@UIUnknown@@@WRL@Microsoft@@QEAV123@AEAV?$allocator@V?$ComPtr@UIUnknown@@@WRL@Microsoft@@@0@@Z
+ * Callers:
+ *     ??$_Uninitialized_move@PEAV?$ComPtr@UIApplicationView@@@WRL@Microsoft@@V?$allocator@V?$ComPtr@UIApplicationView@@@WRL@Microsoft@@@std@@@std@@YAPEAV?$ComPtr@UIApplicationView@@@WRL@Microsoft@@QEAV123@0PEAV123@AEAV?$allocator@V?$ComPtr@UIApplicationView@@@WRL@Microsoft@@@0@@Z
+ *     ??1_Reallocation_guard@?$vector@V?$ComPtr@UIApplicationView@@@WRL@Microsoft@@V?$allocator@V?$ComPtr@UIApplicationView@@@WRL@Microsoft@@@std@@@std@@QEAA@XZ
+ *     ??1ObjectArray@Discover@PenWorkspace@@UEAA@XZ
+ *     ??1PeoplePaneViewManager@@UEAA@XZ
+ *     ?_Change_array@?$vector@V?$ComPtr@UIUnknown@@@WRL@Microsoft@@V?$allocator@V?$ComPtr@UIUnknown@@@WRL@Microsoft@@@std@@@std@@AEAAXQEAV?$ComPtr@UIUnknown@@@WRL@Microsoft@@_K1@Z
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIUnknown@@@WRL@Microsoft@@IEAAKXZ
+ */
+
+__int64 __fastcall std::_Destroy_range<std::allocator<Microsoft::WRL::ComPtr<IUnknown>>>(__int64 *a1, __int64 *a2)
+{
+  __int64 *v3; // rbx
+  __int64 result; // rax
+
+  if ( a1 != a2 )
+  {
+    v3 = a1;
+    do
+    {
+      result = Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(v3++);
+    }
+    while ( v3 != a2 );
+  }
+  return result;
+}

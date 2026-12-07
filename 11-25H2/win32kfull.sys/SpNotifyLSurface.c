@@ -1,0 +1,58 @@
+/*
+ * XREFs of ?SpNotifyLSurface@@YAJPEAUHDEV__@@PEAUHLSURF__@@HKPEAU_CD_HLSURF_CREATIONCONTEXT@@@Z
+ * Callers:
+ *     ?CreateHLSURFClone@SFMLOGICALSURFACE@@SAPEAUHLSURF__@@PEAUHDEV__@@PEAV1@HHH@Z
+ *     ?DeInitialize@SFMLOGICALSURFACE@@QEAAXPEAUHLSURF__@@@Z
+ *     ?hlsurfCreateLogicalSurfaceObject@@YAPEAUHLSURF__@@QEAUHDEV__@@KPEAU_CD_HLSURF_CREATIONCONTEXT@@@Z
+ * Callees:
+ *     ??$GreAcquireSemaphoreCommon@$07P6AXPEAUHSEMAPHORE__@@@Z@@YAXP6AXPEAUHSEMAPHORE__@@@Z0@Z
+ *     ??$GreReleaseSemaphoreCommon@$07P6AXPEAUHSEMAPHORE__@@@Z@@YAXP6AXPEAUHSEMAPHORE__@@@Z0@Z
+ *     ?bNeedRenderHint@@YAHAEAVPDEVOBJ@@@Z
+ *     _guard_dispatch_icall
+ */
+
+__int64 __fastcall SpNotifyLSurface(_QWORD *a1, __int64 a2, int a3, int a4, struct _CD_HLSURF_CREATIONCONTEXT *a5)
+{
+  __int64 v7; // rbx
+  __int64 v9; // r14
+  unsigned int v10; // edi
+  __int64 v12; // xmm1_8
+  __int128 v13; // [rsp+30h] [rbp-48h] BYREF
+  __int128 v14; // [rsp+40h] [rbp-38h]
+  __int64 v15; // [rsp+50h] [rbp-28h]
+  _QWORD *v16; // [rsp+80h] [rbp+8h] BYREF
+
+  v16 = a1;
+  v13 = 0LL;
+  v14 = 0LL;
+  v15 = 0LL;
+  v7 = a1[6];
+  v9 = a3;
+  GreAcquireSemaphoreCommon<8,void (*)(HSEMAPHORE__ *)>((void (__fastcall *)(__int64))GreAcquireSemaphoreInternal, v7);
+  if ( (unsigned int)bNeedRenderHint((struct PDEVOBJ *)&v16) )
+  {
+    *(_QWORD *)&v13 = a2;
+    DWORD2(v13) = a4;
+    if ( a5 )
+    {
+      v12 = *((_QWORD *)a5 + 2);
+      v14 = *(_OWORD *)a5;
+      v15 = v12;
+    }
+    v10 = ((__int64 (__fastcall *)(_QWORD, _QWORD, __int64, __int128 *))a1[428])(
+            a1[223],
+            65541 - (unsigned int)((_DWORD)v9 != 0),
+            40LL,
+            &v13);
+    EtwBindLogicalSurfaceRHEvent(a2, v9);
+  }
+  else
+  {
+    v10 = -1073741822;
+  }
+  if ( v7 )
+  {
+    GreReleaseSemaphoreCommon<8,void (*)(HSEMAPHORE__ *)>(GreReleaseSemaphoreExclusiveInternal, v7);
+  }
+  return v10;
+}

@@ -1,0 +1,40 @@
+/*
+ * XREFs of DrvIsNotUsingGraphicsDevice
+ * Callers:
+ *     ?Win32kPnpNotify@@YAJPEAU_VIDEO_WIN32K_CALLBACKS_PARAMS@@PEAU_DXGK_DISPLAY_SCENARIO_CONTEXT@@@Z
+ * Callees:
+ *     ?IS_USERCRIT_OWNED_AT_ALL@@YA_NXZ
+ */
+
+__int64 __fastcall DrvIsNotUsingGraphicsDevice(__int64 a1)
+{
+  int v2; // ebx
+  unsigned int v3; // edx
+  __int64 i; // rdi
+
+  v2 = 0;
+  if ( !IS_USERCRIT_OWNED_AT_ALL() )
+  {
+    WdLogSingleEntry0(1LL);
+  }
+  if ( !a1 )
+  {
+    return 1LL;
+  }
+  v3 = *(_DWORD *)(a1 + 20);
+  if ( !v3 )
+  {
+    return 1LL;
+  }
+  for ( i = a1 + 40;
+        (*(_DWORD *)(*(_QWORD *)i + 40LL) & 0x20000) != 0
+     || (*(_DWORD *)(*(_QWORD *)(*(_QWORD *)i + 2552LL) + 160LL) & 0x2000000) != 0;
+        i += 56LL )
+  {
+    if ( ++v2 >= v3 )
+    {
+      return 1LL;
+    }
+  }
+  return 0LL;
+}

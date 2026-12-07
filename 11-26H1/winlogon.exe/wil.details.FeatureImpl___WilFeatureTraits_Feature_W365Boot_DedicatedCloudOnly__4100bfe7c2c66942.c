@@ -1,0 +1,51 @@
+/*
+ * XREFs of ?GetCurrentFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_W365Boot_DedicatedCloudOnly@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@PEAH@Z
+ * Callers:
+ *     ?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_W365Boot_DedicatedCloudOnly@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ
+ * Callees:
+ *     ?WilApi_GetFeatureEnabledState@details@wil@@YA?AW4FEATURE_ENABLED_STATE@@IW4FEATURE_CHANGE_TIME@@PEAH@Z
+ */
+
+_QWORD *__fastcall wil::details::FeatureImpl<__WilFeatureTraits_Feature_W365Boot_DedicatedCloudOnly>::GetCurrentFeatureEnabledState(
+        __int64 a1,
+        _QWORD *a2,
+        __int64 a3,
+        int *a4)
+{
+  unsigned int FeatureEnabledState; // r8d
+  int v6; // eax
+  int v7; // r10d
+  int v8; // edx
+  unsigned int v9; // ecx
+  int v10; // r9d
+  int v11; // r8d
+  int v12; // r9d
+  unsigned int v13; // ecx
+  _QWORD *result; // rax
+
+  FeatureEnabledState = (unsigned int)wil::details::WilApi_GetFeatureEnabledState(
+                                        (wil::details *)0x2B5EDCE,
+                                        3LL,
+                                        a3,
+                                        a4);
+  v6 = 0;
+  *a2 = 0LL;
+  v7 = FeatureEnabledState & 0x80;
+  v8 = 64;
+  v9 = FeatureEnabledState;
+  v10 = -((FeatureEnabledState & 0x40) != 0);
+  v11 = (FeatureEnabledState & 3) << 7;
+  v12 = v10 & 0x800;
+  v13 = v9 & 0xFFFFFF3F;
+  if ( v13 )
+  {
+    if ( v13 == 2 )
+    {
+      v6 = 64;
+    }
+    v8 = v6;
+  }
+  result = a2;
+  *(_DWORD *)a2 = (v7 != 0 ? 1025 : 1) | v12 | v11 | v8;
+  return result;
+}

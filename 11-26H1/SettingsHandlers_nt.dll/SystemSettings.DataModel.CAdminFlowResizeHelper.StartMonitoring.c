@@ -1,0 +1,63 @@
+/*
+ * XREFs of ?StartMonitoring@CAdminFlowResizeHelper@DataModel@SystemSettings@@QEAAJPEAUHWND__@@@Z
+ * Callers:
+ *     ?Invoke@CLanguageKeyboardLayoutSelection@DataModel@SystemSettings@@MEAAJPEAUHWND__@@@Z
+ *     ?Invoke@CSetDateTimeFlyout@DataModel@SystemSettings@@UEAAJPEAUHWND__@@@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CAdminFlowResizeHelper::StartMonitoring(
+        SystemSettings::DataModel::CAdminFlowResizeHelper *this,
+        __int64 a2)
+{
+  signed int v2; // ebx
+  HANDLE EventW; // rax
+  signed int LastError; // eax
+  signed int v7; // eax
+
+  v2 = 0;
+  if ( !*((_QWORD *)this + 2) && a2 )
+  {
+    EventW = CreateEventW(0LL, 1, 0, L"Local\\Windows.SystemSettings.AdminFlowResizeEvent");
+    *((_QWORD *)this + 2) = EventW;
+    if ( EventW )
+    {
+      goto LABEL_17;
+    }
+    LastError = GetLastError();
+    v2 = LastError;
+    if ( LastError > 0 )
+    {
+      v2 = (unsigned __int16)LastError | 0x80070000;
+    }
+    if ( v2 >= 0 )
+    {
+LABEL_17:
+      if ( (unsigned int)SHSetWindowSubclass(
+                           a2,
+                           (__int64)SystemSettings::DataModel::CAdminFlowResizeHelper::s_SubclassProc,
+                           0LL,
+                           (__int64)this) )
+      {
+        *((_QWORD *)this + 1) = a2;
+      }
+      else
+      {
+        v7 = GetLastError();
+        v2 = v7;
+        if ( v7 > 0 )
+        {
+          v2 = (unsigned __int16)v7 | 0x80070000;
+        }
+        if ( v2 >= 0 )
+        {
+          v2 = -2147467259;
+        }
+        CloseHandle(*((HANDLE *)this + 2));
+        *((_QWORD *)this + 2) = 0LL;
+      }
+    }
+  }
+  return (unsigned int)v2;
+}

@@ -1,0 +1,109 @@
+/*
+ * XREFs of ?Delete@LockScreenWidgetSetting@Personalization@SystemSettings@@QEAAXXZ
+ * Callers:
+ *     ?HandleNotification@LockScreenWidgetSetting@Personalization@SystemSettings@@UEAAXULockScreenWidgetsNotification@23@@Z
+ * Callees:
+ *     ??$LockScreenUserClickedRemoveWidget@PEBG@PersonalizeSettingsTelemetry@@SAX$$QEAPEBG@Z
+ *     ??1?$com_ptr_t@V?$merged_data@U_tip_LockScreenSettingsWidgetInteractionTest@@U1@@details@tip2@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ
+ *     ??1?$test_data_control@V?$merged_data@U_tip_LockScreenSettingsWidgetInteractionTest@@U1@@details@tip2@@@tip2@@QEAA@XZ
+ *     ??4?$com_ptr_t@V?$merged_data@U_tip_LockScreenSettingsWidgetInteractionTest@@U1@@details@tip2@@Uerr_returncode_policy@wil@@@wil@@QEAAAEAV01@$$QEAV01@@Z
+ *     ??C?$tip_test@V?$merged_data@U_tip_LockScreenSettingsWidgetInteractionTest@@U1@@details@tip2@@@tip2@@QEAA?AV?$test_data_control@V?$merged_data@U_tip_LockScreenSettingsWidgetInteractionTest@@U1@@details@tip2@@@1@XZ
+ *     ?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_55707948@@@details@wil@@QEAA_NXZ
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?_Tidy_deallocate@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AEAAXXZ
+ *     ?AddShellExperienceCapability@LockScreenHelper@Personalization@SystemSettings@@SAJXZ
+ *     ?assign@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAAAEAV12@QEBG@Z
+ *     ?complete@?$tip_test@V?$merged_data@U_tip_ReorderWidgetsInUIListTest@Personalization@SystemSettings@@U123@@details@tip2@@@tip2@@QEAAXXZ
+ *     ?DeleteWidgetAsync@LockScreenWidgetSetting@Personalization@SystemSettings@@QEAA?AUfire_and_forget@winrt@@XZ
+ *     ?ensure_data@?$tip_test@V?$merged_data@U_tip_LockScreenSettingsWidgetInteractionTest@@U1@@details@tip2@@@tip2@@AEBAAEAV?$com_ptr_t@V?$merged_data@U_tip_LockScreenSettingsWidgetInteractionTest@@U1@@details@tip2@@Uerr_returncode_policy@wil@@@wil@@XZ
+ *     ?SetUserCustomizedFlagIfNeeded@LockScreenHelper@Personalization@SystemSettings@@SAJXZ
+ *     ?start@?$shared_data@$0A@$0A@$0A@@details@tip2@@AEAA?AU_GUID@@XZ
+ *     ?WidgetDefinitionId@LockScreenWidgetSetting@Personalization@SystemSettings@@QEAA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@XZ
+ *     __security_check_cookie
+ */
+
+// Hidden C++ exception states: #wind=2
+void __fastcall SystemSettings::Personalization::LockScreenWidgetSetting::Delete(volatile signed __int32 **this)
+{
+  int v2; // eax
+  int v3; // eax
+  __int64 v4; // rax
+  volatile signed __int32 **v5; // rax
+  __int64 v6; // rax
+  _WORD *v7; // rsi
+  volatile signed __int32 **v8; // rax
+  __int64 v9; // r8
+  volatile signed __int32 **v10; // rcx
+  const WCHAR *v11; // [rsp+20h] [rbp-40h] BYREF
+  _BYTE v12[8]; // [rsp+28h] [rbp-38h] BYREF
+  _OWORD v13[2]; // [rsp+30h] [rbp-30h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+8h]
+
+  v2 = SystemSettings::Personalization::LockScreenHelper::AddShellExperienceCapability();
+  if ( v2 < 0 )
+  {
+    wil::details::in1diag3::_Log_Hr(
+      retaddr,
+      2862LL,
+      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\lockscreenwidgets.cpp",
+      (const char *)(unsigned int)v2);
+  }
+  v3 = SystemSettings::Personalization::LockScreenHelper::SetUserCustomizedFlagIfNeeded();
+  if ( v3 < 0 )
+  {
+    wil::details::in1diag3::_Log_Hr(
+      retaddr,
+      2863LL,
+      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\lockscreenwidgets.cpp",
+      (const char *)(unsigned int)v3);
+  }
+  if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_55707948>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_55707948>::GetImpl'::`2'::impl) )
+  {
+    v4 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetDefinitionId((__int64)this, (__int64)v13);
+    if ( *(_QWORD *)(v4 + 24) > 7uLL )
+    {
+      v4 = *(_QWORD *)v4;
+    }
+    v11 = (const WCHAR *)v4;
+    PersonalizeSettingsTelemetry::LockScreenUserClickedRemoveWidget<unsigned short const *>(&v11);
+    std::wstring::_Tidy_deallocate((void **)v13);
+  }
+  v11 = 0LL;
+  v5 = tip2::tip_test<tip2::details::merged_data<_tip_LockScreenSettingsWidgetInteractionTest,_tip_LockScreenSettingsWidgetInteractionTest>>::ensure_data((volatile signed __int32 **)&v11);
+  tip2::details::shared_data<0,0,0>::start((__int64)(*v5 + 2), v13);
+  wil::com_ptr_t<tip2::details::merged_data<_tip_LockScreenSettingsWidgetInteractionTest,_tip_LockScreenSettingsWidgetInteractionTest>,wil::err_returncode_policy>::operator=(
+    this + 49,
+    (volatile signed __int32 **)&v11);
+  wil::com_ptr_t<tip2::details::merged_data<_tip_LockScreenSettingsWidgetInteractionTest,_tip_LockScreenSettingsWidgetInteractionTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_LockScreenSettingsWidgetInteractionTest,_tip_LockScreenSettingsWidgetInteractionTest>,wil::err_returncode_policy>((volatile signed __int32 **)&v11);
+  *((_DWORD *)*tip2::tip_test<tip2::details::merged_data<_tip_LockScreenSettingsWidgetInteractionTest,_tip_LockScreenSettingsWidgetInteractionTest>>::operator->(
+                 this + 49,
+                 (volatile signed __int32 **)&v11)
+  + 68) = 2;
+  tip2::test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsWidgetInteractionTest,_tip_LockScreenSettingsWidgetInteractionTest>>::~test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsWidgetInteractionTest,_tip_LockScreenSettingsWidgetInteractionTest>>((volatile signed __int32 **)&v11);
+  v6 = SystemSettings::Personalization::LockScreenWidgetSetting::WidgetDefinitionId((__int64)this, (__int64)v13);
+  v7 = (_WORD *)v6;
+  if ( *(_QWORD *)(v6 + 24) > 7uLL )
+  {
+    v7 = *(_WORD **)v6;
+  }
+  v8 = tip2::tip_test<tip2::details::merged_data<_tip_LockScreenSettingsWidgetInteractionTest,_tip_LockScreenSettingsWidgetInteractionTest>>::operator->(
+         this + 49,
+         (volatile signed __int32 **)&v11);
+  std::wstring::assign((_QWORD *)*v8 + 35, v7, v9);
+  tip2::test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsWidgetInteractionTest,_tip_LockScreenSettingsWidgetInteractionTest>>::~test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsWidgetInteractionTest,_tip_LockScreenSettingsWidgetInteractionTest>>((volatile signed __int32 **)&v11);
+  std::wstring::_Tidy_deallocate((void **)v13);
+  v10 = this + 49;
+  if ( this[48] )
+  {
+    *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_LockScreenSettingsWidgetInteractionTest,_tip_LockScreenSettingsWidgetInteractionTest>>::operator->(
+                  v10,
+                  (volatile signed __int32 **)&v11)
+    + 312) = 0;
+    tip2::test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsWidgetInteractionTest,_tip_LockScreenSettingsWidgetInteractionTest>>::~test_data_control<tip2::details::merged_data<_tip_LockScreenSettingsWidgetInteractionTest,_tip_LockScreenSettingsWidgetInteractionTest>>((volatile signed __int32 **)&v11);
+    SystemSettings::Personalization::LockScreenWidgetSetting::DeleteWidgetAsync((__int64)this, v12);
+  }
+  else
+  {
+    tip2::tip_test<tip2::details::merged_data<SystemSettings::Personalization::_tip_ReorderWidgetsInUIListTest,SystemSettings::Personalization::_tip_ReorderWidgetsInUIListTest>>::complete((__int64 *)v10);
+  }
+}

@@ -1,0 +1,15 @@
+/*
+ * XREFs of imp_VfWdfDmaEnablerWdmGetDmaAdapter
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall_nop
+ */
+
+_DMA_ADAPTER *__fastcall imp_VfWdfDmaEnablerWdmGetDmaAdapter(
+        _WDF_DRIVER_GLOBALS *DriverGlobals,
+        WDFDMAENABLER__ *DmaEnabler,
+        __int64 DmaDirection)
+{
+  return WdfVersion.Functions.pfnWdfDmaEnablerWdmGetDmaAdapter(DriverGlobals, DmaEnabler, DmaDirection);
+}

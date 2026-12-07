@@ -1,0 +1,24 @@
+/*
+ * XREFs of ?OnEnqueue@VIDMM_TASK_PENALTY_BOX@@UEAAXPEAUVIDMM_WORKER_THREAD2@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0DXGAUTOPUSHLOCKEXCLUSIVE@@QEAA@QEAVDXGPUSHLOCK@@@Z
+ *     ??1DXGAUTOPUSHLOCK@@QEAA@XZ
+ */
+
+void __fastcall VIDMM_TASK_PENALTY_BOX::OnEnqueue(VIDMM_TASK_PENALTY_BOX *this, struct VIDMM_WORKER_THREAD2 *a2)
+{
+  _QWORD *v4; // rdx
+  _BYTE v5[40]; // [rsp+20h] [rbp-28h] BYREF
+
+  DXGAUTOPUSHLOCKEXCLUSIVE::DXGAUTOPUSHLOCKEXCLUSIVE(
+    (DXGAUTOPUSHLOCKEXCLUSIVE *)v5,
+    (struct _KTHREAD **)(*(_QWORD *)a2 + 45016LL));
+  v4 = (_QWORD *)*((_QWORD *)a2 + 733);
+  if ( v4 != (_QWORD *)((char *)a2 + 5864) )
+  {
+    *((_QWORD *)this + 8) = v4[4];
+  }
+  DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v5);
+}

@@ -1,0 +1,21 @@
+/*
+ * XREFs of ??$Start@AEAW4SESSION_IDLE_STATE_FLAGS@@@MenuActivationToShownActivity@InputDialTelemetry@InputDial@@SA?AV012@AEAW4SESSION_IDLE_STATE_FLAGS@@@Z
+ * Callers:
+ *     ?_ProcessSystemClickEvent@InputDialMenuStateModel@@AEAAJXZ
+ * Callees:
+ *     ??0?$ActivityBase@VInputDialTelemetry@InputDial@@$00$0EAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA@PEBD_N@Z
+ *     ?StartActivity@MenuActivationToShownActivity@InputDialTelemetry@InputDial@@QEAAXH@Z
+ */
+
+// Hidden C++ exception states: #wind=1
+InputDial::InputDialTelemetry::MenuActivationToShownActivity *__fastcall InputDial::InputDialTelemetry::MenuActivationToShownActivity::Start<enum SESSION_IDLE_STATE_FLAGS &>(
+        InputDial::InputDialTelemetry::MenuActivationToShownActivity *this,
+        int *a2)
+{
+  wil::ActivityBase<InputDial::InputDialTelemetry,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<InputDial::InputDialTelemetry,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>(
+    this,
+    (__int64)"MenuActivationToShownActivity");
+  *(_QWORD *)this = &InputDial::InputDialTelemetry::MenuActivationToShownActivity::`vftable';
+  InputDial::InputDialTelemetry::MenuActivationToShownActivity::StartActivity(this, *a2);
+  return this;
+}

@@ -1,0 +1,44 @@
+/*
+ * XREFs of __scrt_is_nonwritable_in_current_image
+ * Callers:
+ *     dllmain_crt_process_attach
+ * Callees:
+ *     <none>
+ */
+
+bool __fastcall _scrt_is_nonwritable_in_current_image(__int64 a1)
+{
+  _WORD *v2; // rcx
+  unsigned __int64 v3; // r9
+  _DWORD *v4; // rdx
+  _DWORD *v5; // r8
+  unsigned __int64 v6; // rcx
+
+  if ( _ImageBase != 23117 )
+  {
+    return 0;
+  }
+  if ( *(_DWORD *)((char *)&_ImageBase + (int)off_18000003C) != 17744 )
+  {
+    return 0;
+  }
+  v2 = (__int16 *)((char *)&word_180000018 + (int)off_18000003C);
+  if ( *v2 != 523 )
+  {
+    return 0;
+  }
+  v3 = a1 - (_QWORD)&_ImageBase;
+  v4 = (_DWORD *)((char *)v2 + *(unsigned __int16 *)((char *)&word_180000014 + (int)off_18000003C));
+  v5 = &v4[10 * *(unsigned __int16 *)((char *)&word_180000006 + (int)off_18000003C)];
+  while ( v4 != v5 )
+  {
+    v6 = (unsigned int)v4[3];
+    if ( v3 >= v6 && v3 < (unsigned int)(v6 + v4[2]) )
+    {
+      return v4 && v4[9] >= 0;
+    }
+    v4 += 10;
+  }
+  v4 = 0LL;
+  return v4 && v4[9] >= 0;
+}

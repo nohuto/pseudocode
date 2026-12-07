@@ -1,0 +1,87 @@
+/*
+ * XREFs of RtlpQueryLowBoxId
+ * Callers:
+ *     RtlpAllocateAtomTableEntry
+ *     RtlpLookupLowBox
+ *     RtlpLookupOrCreateLowBox
+ * Callees:
+ *     ObfDereferenceObjectWithTag
+ *     ObpPushStackInfo
+ *     PsReferenceEffectiveToken
+ *     PsReferencePrimaryTokenWithTag
+ *     SeQueryInformationToken
+ */
+
+__int64 RtlpQueryLowBoxId()
+{
+  ULONG_PTR v0; // rax
+  int v1; // edi
+  ULONG_PTR v2; // rbx
+  _KPROCESS *Process; // rdx
+  signed __int64 ActiveProcessors; // rax
+  signed __int64 v5; // rtt
+  void *v7; // rdi
+  PVOID v8; // [rsp+30h] [rbp-28h] BYREF
+  bool v9; // [rsp+60h] [rbp+8h] BYREF
+  PVOID TokenInformation; // [rsp+68h] [rbp+10h] BYREF
+  int v11; // [rsp+70h] [rbp+18h] BYREF
+  int v12; // [rsp+78h] [rbp+20h] BYREF
+
+  LODWORD(v8) = 0;
+  v11 = 0;
+  v12 = 0;
+  v0 = PsReferenceEffectiveToken((__int64)KeGetCurrentThread(), 0x6D6F7441u, &v11, &v9, &v12, 0LL);
+  v1 = v11;
+  v2 = v0;
+  if ( v11 == 2 && v12 < 2 )
+  {
+    v7 = (void *)PsReferencePrimaryTokenWithTag((__int64)KeGetCurrentThread()->ApcState.Process, 0x6D6F7441u);
+    SeQueryInformationToken(v7, TokenIsAppContainer, &v8);
+    if ( (_DWORD)v8 == 1 )
+    {
+      if ( v2 )
+      {
+        ObfDereferenceObjectWithTag((PVOID)v2, 'motA');
+      }
+      v2 = (ULONG_PTR)v7;
+      v1 = 1;
+      v11 = 1;
+    }
+    else
+    {
+      ObfDereferenceObjectWithTag(v7, 'motA');
+      v1 = v11;
+    }
+  }
+  LODWORD(TokenInformation) = 0;
+  SeQueryInformationToken((PACCESS_TOKEN)v2, TokenAppContainerNumber, &TokenInformation);
+  if ( v1 == 1 )
+  {
+    Process = KeGetCurrentThread()->ApcState.Process;
+    _m_prefetchw(&Process[1].ActiveProcessors);
+    ActiveProcessors = (signed __int64)Process[1].ActiveProcessors;
+    while ( (v2 ^ ActiveProcessors) < 0xF )
+    {
+      v5 = ActiveProcessors;
+      ActiveProcessors = _InterlockedCompareExchange64(
+                           (volatile signed __int64 *)&Process[1].ActiveProcessors,
+                           ActiveProcessors + 1,
+                           ActiveProcessors);
+      if ( v5 == ActiveProcessors )
+      {
+        if ( ObpTraceFlags )
+        {
+          ObpPushStackInfo(v2 - 48);
+        }
+        return (unsigned int)TokenInformation;
+      }
+    }
+    goto LABEL_10;
+  }
+  if ( v2 )
+  {
+LABEL_10:
+    ObfDereferenceObjectWithTag((PVOID)v2, 'motA');
+  }
+  return (unsigned int)TokenInformation;
+}

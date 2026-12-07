@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??1CISFMenuCallback@@EEAA@XZ
+ * Callers:
+ *     ??_GCISFMenuCallback@@EEAAPEAXI@Z
+ * Callees:
+ *     ??$SafeRelease@UIViewSettings@@@@YAXPEAPEAUIViewSettings@@@Z
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall CISFMenuCallback::~CISFMenuCallback(CISFMenuCallback *this)
+{
+  *(_QWORD *)this = &CISFMenuCallback::`vftable'{for `IShellMenuCallback'};
+  *((_QWORD *)this + 1) = &CISFMenuCallback::`vftable'{for `CObjectWithSite'};
+  ILFree(*((LPITEMIDLIST *)this + 6));
+  SafeRelease<IViewSettings>((__int64 *)this + 4);
+  *((_QWORD *)this + 1) = &CObjectWithSite::`vftable';
+  SafeRelease<IViewSettings>((__int64 *)this + 2);
+}

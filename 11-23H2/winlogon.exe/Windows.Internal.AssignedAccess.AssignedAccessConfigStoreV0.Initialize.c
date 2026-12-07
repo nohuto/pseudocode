@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?Initialize@AssignedAccessConfigStoreV0@AssignedAccess@Internal@Windows@@AEAA_NXZ
+ * Callers:
+ *     GetAssignedAccessTypeForUser
+ * Callees:
+ *     ??$make_unique_string_nothrow@V?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@wil@@@wil@@YA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@0@PEBG_K@Z
+ */
+
+bool __fastcall Windows::Internal::AssignedAccess::AssignedAccessConfigStoreV0::Initialize(
+        Windows::Internal::AssignedAccess::AssignedAccessConfigStoreV0 *this,
+        __int64 a2,
+        __int64 a3,
+        const char *a4)
+{
+  char v5; // di
+  __int64 v6; // rsi
+  void *v7; // rcx
+  __int64 v9; // [rsp+30h] [rbp+8h] BYREF
+
+  v5 = 0;
+  wil::make_unique_string_nothrow<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
+    &v9,
+    (char *)L"SOFTWARE\\Microsoft\\Windows Embedded\\Lockdown",
+    0xFFFFFFFFFFFFFFFFuLL,
+    a4);
+  v6 = v9;
+  if ( v9 )
+  {
+    v7 = (void *)*((_QWORD *)this + 1);
+    if ( v7 )
+    {
+      CoTaskMemFree(v7);
+    }
+    *((_QWORD *)this + 1) = v6;
+    v5 = 1;
+    *((_QWORD *)this + 3) = -1LL;
+    *((_QWORD *)this + 2) = -1LL;
+  }
+  return v5 != 0;
+}

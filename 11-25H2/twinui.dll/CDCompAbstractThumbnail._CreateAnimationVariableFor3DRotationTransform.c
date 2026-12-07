@@ -1,0 +1,55 @@
+/*
+ * XREFs of ?_CreateAnimationVariableFor3DRotationTransform@CDCompAbstractThumbnail@@IEAAJUAxisRotationInfo@1@PEAUIDCompositionRotateTransform3D@@PEAPEAUIUIAnimationVariable2@@@Z
+ * Callers:
+ *     ?_EnsureTiltAnimationVariable@CDCompAbstractThumbnail@@IEAAJXZ
+ *     ?_MakeOneShotAnimatedRotationTransform@CDCompAbstractThumbnail@@IEAAJW4DCompThumbnailAnimation@@PEAPEAUIDCompositionRotateTransform3D@@PEAUIUIAnimationStoryboardEventHandler2@@@Z
+ * Callees:
+ *     ??$_InitializeVariable@V_lambda_466f052378d1758faf07b0052541d127_@@@CDCompAbstractThumbnail@@AEAAJQEANHPEAPEAUIUIAnimationVariable2@@PEAPEAUIUIAnimationVariableOffset@@V_lambda_466f052378d1758faf07b0052541d127_@@@Z
+ *     ?InternalAddRef@?$ComPtr@UIInspectable@@@WRL@Microsoft@@IEBAXXZ
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     __security_check_cookie
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall CDCompAbstractThumbnail::_CreateAnimationVariableFor3DRotationTransform(
+        __int64 a1,
+        float *a2,
+        __int64 a3,
+        _QWORD *a4)
+{
+  __int64 v8; // r8
+  int v9; // ebx
+  __int64 v11; // [rsp+20h] [rbp-50h]
+  __int64 v12; // [rsp+30h] [rbp-40h] BYREF
+  __int64 v13; // [rsp+38h] [rbp-38h] BYREF
+  __int64 v14; // [rsp+40h] [rbp-30h] BYREF
+  double v15[4]; // [rsp+48h] [rbp-28h] BYREF
+
+  *a4 = 0LL;
+  v12 = 0LL;
+  v14 = a3;
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v14);
+  v15[0] = *a2;
+  v15[1] = a2[1];
+  v15[2] = a2[2];
+  v15[3] = a2[3];
+  v13 = a3;
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v13);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v12);
+  v9 = CDCompAbstractThumbnail::_InitializeVariable<_lambda_466f052378d1758faf07b0052541d127_>(
+         a1,
+         (__int64)v15,
+         v8,
+         &v12,
+         v11,
+         &v13);
+  if ( v9 >= 0 )
+  {
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v12);
+    *a4 = v12;
+    v9 = 0;
+  }
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v14);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v12);
+  return (unsigned int)v9;
+}

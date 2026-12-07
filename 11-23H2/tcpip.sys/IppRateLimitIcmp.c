@@ -1,0 +1,38 @@
+/*
+ * XREFs of IppRateLimitIcmp
+ * Callers:
+ *     IppSendRedirect
+ * Callees:
+ *     IppDereferenceLocalAddress
+ *     IppDereferenceNeighbor
+ *     IppGetNextHopFromPath
+ */
+
+char __fastcall IppRateLimitIcmp(__int64 a1)
+{
+  bool v2; // bl
+  unsigned __int64 v3; // rdi
+  _DWORD *NextHopFromPath; // rax
+
+  v2 = 0;
+  v3 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL / 0x1F4;
+  NextHopFromPath = (_DWORD *)IppGetNextHopFromPath(a1);
+  if ( NextHopFromPath )
+  {
+    v2 = *NextHopFromPath == 1634496585;
+    if ( *NextHopFromPath == 1634496585 )
+    {
+      IppDereferenceLocalAddress((__int64)NextHopFromPath);
+    }
+    else if ( *NextHopFromPath == 1701736521 )
+    {
+      IppDereferenceNeighbor((__int64)NextHopFromPath);
+    }
+  }
+  if ( (unsigned int)(v3 - *(_DWORD *)(a1 + 88)) <= 1 && !v2 )
+  {
+    return 1;
+  }
+  *(_DWORD *)(a1 + 88) = v3;
+  return 0;
+}

@@ -1,0 +1,60 @@
+/*
+ * XREFs of FsFilterAllocateCompletionStack
+ * Callers:
+ *     FsFilterCtrlInit
+ * Callees:
+ *     ExAllocatePool2
+ *     KeWaitForSingleObject
+ *     memset
+ */
+
+__int64 __fastcall FsFilterAllocateCompletionStack(__int64 a1, char a2)
+{
+  _QWORD *v4; // rdi
+  __int16 *v5; // rsi
+  PVOID Pool2; // rbp
+  __int64 result; // rax
+
+  v4 = 0LL;
+  v5 = 0LL;
+  Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 32LL * *(unsigned __int16 *)(a1 + 72), 'gmSF');
+  if ( Pool2 )
+  {
+    goto LABEL_13;
+  }
+  if ( a2 )
+  {
+    return 3221225626LL;
+  }
+  switch ( *(unsigned __int8 *)(a1 + 4) )
+  {
+    case 0xFAu:
+      goto LABEL_11;
+    case 0xFBu:
+      goto LABEL_10;
+    case 0xFCu:
+LABEL_11:
+      v4 = (_QWORD *)ReleaseOpsReservePool;
+      v5 = &ReleaseOpsEvent;
+      break;
+    case 0xFDu:
+LABEL_10:
+      v4 = AcquireOpsReservePool;
+      v5 = &AcquireOpsEvent;
+      break;
+    case 0xFEu:
+      goto LABEL_11;
+    case 0xFFu:
+      goto LABEL_10;
+  }
+  KeWaitForSingleObject(v5, Executive, 0, 0, 0LL);
+  Pool2 = v4 + 1;
+  *v4 = KeGetCurrentThread();
+  memset(v4 + 1, 0, 0x3C8uLL);
+  *(_DWORD *)(a1 + 64) |= 2u;
+LABEL_13:
+  *(_DWORD *)(a1 + 64) |= 1u;
+  result = 0LL;
+  *(_QWORD *)(a1 + 80) = Pool2;
+  return result;
+}

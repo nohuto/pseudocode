@@ -1,0 +1,170 @@
+/*
+ * XREFs of ?get_Description@CActivationDescription@DataModel@SystemSettings@@UEAAJPEAPEAUHSTRING__@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ
+ *     ?_Initialize@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAJPEBG_K@Z
+ *     ?GetCurrent@CActivationStateSingleton@DataModel@SystemSettings@@SAPEAV123@XZ
+ *     ?GetExpirationDate@CActivationStateSingleton@DataModel@SystemSettings@@QEAAJPEAPEAG@Z
+ *     ?GetResourceStringById@DataModel@SystemSettings@@YAJPEBGPEAPEAG@Z
+ *     ?InitializeFormat@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@QEAAJPEBGZZ
+ *     ?LogError@CProviderUtils@@SAXJI@Z
+ *     ?LogHResultEvent@?$CChkMacroETWLoggerT@VCEmptyType@@@@SAXJ@Z
+ *     ?WindowsCreateString@DataModel@SystemSettings@@YAJPEBGPEAPEAUHSTRING__@@@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CActivationDescription::get_Description(
+        SystemSettings::DataModel::CActivationDescription *this,
+        HSTRING *a2)
+{
+  __int64 v2; // rax
+  SystemSettings::DataModel *v3; // rsi
+  int String; // ebx
+  WCHAR *v6; // rbx
+  SystemSettings::DataModel::CActivationStateSingleton *Current; // rax
+  unsigned __int16 **v8; // r8
+  unsigned __int16 **v9; // r8
+  int v10; // ebx
+  struct SystemSettings::DataModel::CActivationStateSingleton *v11; // rax
+  WCHAR *v12; // rbx
+  unsigned __int16 **v13; // r8
+  char *v14; // rbx
+  int v15; // edi
+  HSTRING *v16; // r8
+  signed int v17; // ebx
+  unsigned __int16 **v18; // r8
+  signed int v19; // eax
+  unsigned __int16 v21[4]; // [rsp+30h] [rbp-29h] BYREF
+  __int64 v22; // [rsp+38h] [rbp-21h]
+  __int64 v23; // [rsp+40h] [rbp-19h]
+  unsigned __int16 v24[4]; // [rsp+48h] [rbp-11h] BYREF
+  __int64 v25; // [rsp+50h] [rbp-9h]
+  __int64 v26; // [rsp+58h] [rbp-1h]
+  unsigned __int16 v27[4]; // [rsp+60h] [rbp+7h] BYREF
+  __int64 v28; // [rsp+68h] [rbp+Fh]
+  __int64 v29; // [rsp+70h] [rbp+17h]
+  _QWORD v30[3]; // [rsp+78h] [rbp+1Fh] BYREF
+  char v31; // [rsp+C0h] [rbp+67h] BYREF
+  unsigned __int16 *v32; // [rsp+D0h] [rbp+77h] BYREF
+
+  v2 = *(_QWORD *)this;
+  *(_QWORD *)v21 = 0LL;
+  v3 = 0LL;
+  v22 = 0LL;
+  v23 = 0LL;
+  memset(v30, 0, sizeof(v30));
+  String = (*(__int64 (__fastcall **)(SystemSettings::DataModel::CActivationDescription *, char *))(v2 + 80))(
+             this,
+             &v31);
+  if ( String >= 0 && v31 )
+  {
+    if ( SystemSettings::DataModel::CActivationStateSingleton::GetCurrent() )
+    {
+      v6 = (WCHAR *)*((_QWORD *)SystemSettings::DataModel::CActivationStateSingleton::GetCurrent() + 240);
+      if ( v6 )
+      {
+        *(_QWORD *)v27 = 0LL;
+        v28 = 0LL;
+        v29 = 0LL;
+        *(_QWORD *)v24 = 0LL;
+        v25 = 0LL;
+        v26 = 0LL;
+        Current = SystemSettings::DataModel::CActivationStateSingleton::GetCurrent();
+        if ( SystemSettings::DataModel::CActivationStateSingleton::GetExpirationDate(Current, (char **)&v32) >= 0 )
+        {
+          Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v27);
+          v28 = -1LL;
+          v29 = -1LL;
+          if ( (int)SystemSettings::DataModel::GetResourceStringById(
+                      L"SystemSettings_Activation_EXPIRING_START",
+                      (char **)v27,
+                      v8) >= 0 )
+          {
+            Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v24);
+            v25 = -1LL;
+            v26 = -1LL;
+            if ( (int)SystemSettings::DataModel::GetResourceStringById(v6, (char **)v24, v9) >= 0 )
+            {
+              Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
+                (__int64)v21,
+                (size_t *)L"%ws %ws %ws",
+                *(_QWORD *)v27,
+                v32,
+                *(_QWORD *)v24);
+            }
+          }
+        }
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v24);
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v27);
+      }
+      else
+      {
+        v10 = *((_DWORD *)SystemSettings::DataModel::CActivationStateSingleton::GetCurrent() + 501);
+        CChkMacroETWLoggerT<CEmptyType>::LogHResultEvent(0);
+        v11 = SystemSettings::DataModel::CActivationStateSingleton::GetCurrent();
+        if ( v10 )
+        {
+          v14 = (char *)*((_QWORD *)v11 + 251);
+          CChkMacroETWLoggerT<CEmptyType>::LogHResultEvent(0);
+          Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
+            (__int64)v21,
+            v14,
+            0xFFFFFFFFFFFFFFFFuLL);
+        }
+        else
+        {
+          v12 = (WCHAR *)*((_QWORD *)v11 + 237);
+          if ( v12 )
+          {
+            Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v21);
+            v22 = -1LL;
+            v23 = -1LL;
+            SystemSettings::DataModel::GetResourceStringById(v12, (char **)v21, v13);
+          }
+        }
+      }
+    }
+    v15 = *((_DWORD *)SystemSettings::DataModel::CActivationStateSingleton::GetCurrent() + 500);
+    CChkMacroETWLoggerT<CEmptyType>::LogHResultEvent(0);
+    v17 = 0;
+    if ( v15 < 0 )
+    {
+      *(_QWORD *)v27 = 0LL;
+      v28 = 0LL;
+      v29 = 0LL;
+      *(_QWORD *)v24 = 0LL;
+      v25 = 0LL;
+      v26 = 0LL;
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v27);
+      v28 = -1LL;
+      v29 = -1LL;
+      SystemSettings::DataModel::GetResourceStringById(L"SystemSettings_Activation_ErrorCode", (char **)v27, v18);
+      if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
+                  (__int64)v24,
+                  (size_t *)L"%ws 0x%X",
+                  *(_QWORD *)v27,
+                  (unsigned int)v15) >= 0 )
+      {
+        v19 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeFormat(
+                (__int64)v30,
+                (size_t *)L"%ws %ws",
+                *(_QWORD *)v21,
+                *(_QWORD *)v24);
+        v3 = (SystemSettings::DataModel *)v30[0];
+        v17 = v19;
+      }
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v24);
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v27);
+      if ( v17 < 0 )
+      {
+        CProviderUtils::LogError(v17, 0x1C22u);
+      }
+    }
+    String = SystemSettings::DataModel::WindowsCreateString(v3, (unsigned __int16 *)a2, v16);
+  }
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v30);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v21);
+  return (unsigned int)String;
+}

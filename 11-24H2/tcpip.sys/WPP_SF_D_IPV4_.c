@@ -1,0 +1,25 @@
+/*
+ * XREFs of WPP_SF_D_IPV4_
+ * Callers:
+ *     Ipv4pAddLinkLayerSuffixAddresses
+ *     Ipv4pAddressInterface
+ * Callees:
+ *     _guard_dispatch_icall
+ */
+
+__int64 __fastcall WPP_SF_D_IPV4_(__int64 a1, unsigned __int16 a2, __int64 a3, int a4, __int64 a5)
+{
+  int v6; // [rsp+78h] [rbp+20h] BYREF
+
+  v6 = a4;
+  return ((__int64 (__fastcall *)(__int64, __int64, void *, _QWORD, int *, __int64, __int64, __int64, _QWORD))pfnWppTraceMessage)(
+           a1,
+           43LL,
+           &WPP_c47043a8b2f7325d7a0d993708d01039_Traceguids,
+           a2,
+           &v6,
+           4LL,
+           a5,
+           4LL,
+           0LL);
+}

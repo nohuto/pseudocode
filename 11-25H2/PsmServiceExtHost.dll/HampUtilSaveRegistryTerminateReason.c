@@ -1,0 +1,59 @@
+/*
+ * XREFs of ?HampUtilSaveRegistryTerminateReason@@YAJPEBGPEAXW4_HAM_TERMINATE_REASON@@@Z
+ * Callers:
+ *     ?HampAppSaveTerminateReason@@YAXPEAU_HAM_APPLICATION@@W4_HAM_TERMINATE_REASON@@@Z
+ * Callees:
+ *     ?HampUtilCreateVolatileUserRegKey@@YAJPEAXKPEAPEAUHKEY__@@@Z
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall HampUtilSaveRegistryTerminateReason(__int64 a1, void *a2, int a3)
+{
+  signed int v4; // ebx
+  LSTATUS v5; // eax
+  LSTATUS v7; // eax
+  BYTE Data[8]; // [rsp+30h] [rbp-148h] BYREF
+  HKEY hKey; // [rsp+38h] [rbp-140h] BYREF
+  int v10[4]; // [rsp+40h] [rbp-138h] BYREF
+  WCHAR ValueName[136]; // [rsp+50h] [rbp-128h] BYREF
+
+  *(_DWORD *)Data = a3;
+  v10[0] = 130;
+  hKey = 0LL;
+  PsmGetAumidFromKey(a1, (__int64)v10, (__int64)ValueName);
+  v4 = HampUtilCreateVolatileUserRegKey(a2, 0x20006u, &hKey);
+  if ( v4 >= 0 )
+  {
+    if ( *(_DWORD *)Data )
+    {
+      v7 = RegSetValueExW(hKey, ValueName, 0, 4u, Data, 4u);
+      v4 = v7;
+      if ( v7 > 0 )
+      {
+        v4 = (unsigned __int16)v7 | 0xC0070000;
+      }
+    }
+    else
+    {
+      v5 = RegDeleteValueW(hKey, ValueName);
+      v4 = v5;
+      if ( v5 > 0 )
+      {
+        v4 = (unsigned __int16)v5 | 0xC0070000;
+      }
+      if ( v4 == -1073283070 )
+      {
+        v4 = 279;
+      }
+    }
+    if ( v4 >= 0 )
+    {
+      v4 = 0;
+    }
+  }
+  if ( hKey )
+  {
+    RegCloseKey(hKey);
+  }
+  return (unsigned int)v4;
+}

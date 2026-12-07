@@ -1,0 +1,23 @@
+/*
+ * XREFs of ??0CMMNotificationDelegator@AudioEffectsWatcher@@QEAA@XZ
+ * Callers:
+ *     ??$MakeAndInitialize@VCMMNotificationDelegator@AudioEffectsWatcher@@UIMMNotificationClient@@AEAPEBGPEAX@Details@WRL@Microsoft@@YAJPEAPEAUIMMNotificationClient@@AEAPEBG$$QEAPEAX@Z
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+AudioEffectsWatcher::CMMNotificationDelegator *__fastcall AudioEffectsWatcher::CMMNotificationDelegator::CMMNotificationDelegator(
+        AudioEffectsWatcher::CMMNotificationDelegator *this)
+{
+  *((_DWORD *)this + 3) = 1;
+  *(_QWORD *)this = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IMMNotificationClient>::`vftable';
+  if ( Microsoft::WRL::Details::ModuleBase::module_ )
+  {
+    (*(void (__fastcall **)(Microsoft::WRL::Details *))(*(_QWORD *)Microsoft::WRL::Details::ModuleBase::module_ + 8LL))(Microsoft::WRL::Details::ModuleBase::module_);
+  }
+  *(_QWORD *)this = &AudioEffectsWatcher::CMMNotificationDelegator::`vftable';
+  *((_QWORD *)this + 2) = 0LL;
+  *((_QWORD *)this + 3) = 0LL;
+  *((_QWORD *)this + 4) = 0LL;
+  return this;
+}

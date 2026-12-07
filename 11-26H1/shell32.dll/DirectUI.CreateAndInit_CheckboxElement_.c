@@ -1,0 +1,51 @@
+/*
+ * XREFs of ??$CreateAndInit@VCheckboxElement@@@DirectUI@@YAJPEAVElement@0@PEAKPEAPEAV10@@Z
+ * Callers:
+ *     ?CreateInstance@?$ClassInfo@VCheckboxElement@@VAccessibleButton@DirectUI@@V?$StandardCreator@VCheckboxElement@@@3@@DirectUI@@UEAAJPEAVElement@2@PEAKPEAPEAV32@@Z
+ * Callees:
+ *     ??0?$CThreadAffineObjectWithDUIResource@$1?g_resmgrOperationStatusMgrDUI@@3VCDUIResourceManager@@A@@QEAA@IW4DUI_RESOURCE_MANAGER_INIT_FLAGS@@@Z
+ *     ?allocate@heap_allocator@details@wil@@SAPEAX_K@Z
+ *     ?Initialize@CheckboxElement@@QEAAJPEAVElement@DirectUI@@PEAK@Z
+ *     IsComCtl32Present
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall DirectUI::CreateAndInit<CheckboxElement>(
+        struct DirectUI::Element *a1,
+        unsigned int *a2,
+        CheckboxElement **a3)
+{
+  CheckboxElement *v6; // rax
+  CheckboxElement *v7; // rbx
+  BOOLEAN v8; // al
+  __int64 v9; // rdx
+  int v10; // edi
+
+  *a3 = 0LL;
+  v6 = (CheckboxElement *)wil::details::heap_allocator::allocate(0x108uLL);
+  v7 = v6;
+  if ( v6 )
+  {
+    DirectUI::AccessibleButton::AccessibleButton((__int64)v6);
+    v8 = IsComCtl32Present();
+    CThreadAffineObjectWithDUIResource<&CDUIResourceManager g_resmgrOperationStatusMgrDUI>::CThreadAffineObjectWithDUIResource<&CDUIResourceManager g_resmgrOperationStatusMgrDUI>(
+      (_DWORD *)v7 + 54,
+      v9,
+      v8 == 0 ? 2 : 0);
+    *(_QWORD *)v7 = &CheckboxElement::`vftable';
+    v10 = CheckboxElement::Initialize(v7, a1, a2);
+    if ( v10 < 0 )
+    {
+      DirectUI::Element::Destroy((__int64)v7, 0LL);
+    }
+    else
+    {
+      *a3 = v7;
+    }
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return (unsigned int)v10;
+}

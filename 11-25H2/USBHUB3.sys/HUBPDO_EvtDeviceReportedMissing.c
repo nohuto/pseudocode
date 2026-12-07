@@ -1,0 +1,22 @@
+/*
+ * XREFs of HUBPDO_EvtDeviceReportedMissing
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall
+ *     EventWriteUSBHUB3_ETW_EVENT_CLIENT_INITIATED_RECOVERY_ACTION_Cleanup
+ *     HUBSM_AddDsmEvent
+ */
+
+NTSTATUS __fastcall HUBPDO_EvtDeviceReportedMissing(__int64 a1)
+{
+  __int64 v1; // rbx
+  __int64 v2; // rdx
+
+  v1 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, void *))(WdfFunctions_01015 + 1616))(
+         WdfDriverGlobals,
+         a1,
+         off_14006D0F8);
+  HUBSM_AddDsmEvent(*(_QWORD *)(v1 + 24), 4083);
+  return EventWriteUSBHUB3_ETW_EVENT_CLIENT_INITIATED_RECOVERY_ACTION_Cleanup(*(_QWORD *)(v1 + 24), v2);
+}

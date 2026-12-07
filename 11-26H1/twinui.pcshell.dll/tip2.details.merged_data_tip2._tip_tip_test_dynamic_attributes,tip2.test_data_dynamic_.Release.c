@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?Release@?$merged_data@U_tip_tip_test_dynamic_attributes@tip2@@Vtest_data_dynamic@2@@details@tip2@@AEAAKXZ
+ * Callers:
+ *     ??1?$com_ptr_t@V?$merged_data@U_tip_tip_test_dynamic_attributes@tip2@@Vtest_data_dynamic@2@@details@tip2@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ
+ *     ??4?$com_ptr_t@V?$merged_data@U_tip_tip_test_dynamic_attributes@tip2@@Vtest_data_dynamic@2@@details@tip2@@Uerr_returncode_policy@wil@@@wil@@QEAAAEAV01@$$QEAV01@@Z
+ * Callees:
+ *     ??1?$merged_data@U_tip_tip_test_dynamic_attributes@tip2@@Vtest_data_dynamic@2@@details@tip2@@QEAA@XZ
+ */
+
+__int64 __fastcall tip2::details::merged_data<tip2::_tip_tip_test_dynamic_attributes,tip2::test_data_dynamic>::Release(
+        volatile signed __int32 *pv,
+        const struct std::nothrow_t *a2)
+{
+  unsigned __int32 v3; // ebx
+
+  v3 = _InterlockedDecrement(pv + 112);
+  if ( !v3 )
+  {
+    tip2::details::merged_data<tip2::_tip_tip_test_dynamic_attributes,tip2::test_data_dynamic>::~merged_data<tip2::_tip_tip_test_dynamic_attributes,tip2::test_data_dynamic>(
+      (__int64)pv,
+      a2);
+    CoTaskMemFree((LPVOID)pv);
+  }
+  return v3;
+}

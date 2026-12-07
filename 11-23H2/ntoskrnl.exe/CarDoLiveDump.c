@@ -1,0 +1,54 @@
+/*
+ * XREFs of CarDoLiveDump
+ * Callers:
+ *     CarWriteLivedump
+ * Callees:
+ *     CarLiveDump
+ *     DifiDbgPrint
+ *     ExAllocatePool2
+ *     ExQueueWorkItem
+ */
+
+__int64 __fastcall CarDoLiveDump(__int64 a1, unsigned int a2, __int64 a3, __int64 a4, __int64 a5)
+{
+  unsigned int v5; // ebx
+  const char *v7; // r8
+  _WORK_QUEUE_ITEM *Pool2; // rax
+
+  v5 = 0;
+  if ( !a1 )
+  {
+    return 3221225485LL;
+  }
+  qword_140C34F88 = a2;
+  qword_140C34FA0 = a5;
+  CarLiveDumpData = a1;
+  qword_140C34F90 = a3;
+  qword_140C34F98 = a4;
+  v7 = *(const char **)(a1 + 1112);
+  if ( v7 )
+  {
+    DifiDbgPrint("Driver Verifier: Livedump scheduled with Error Code: 0x%X Error Message: '%s'\n", a2, v7);
+  }
+  if ( KeGetCurrentIrql() )
+  {
+    Pool2 = (_WORK_QUEUE_ITEM *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x20uLL, 'NraC');
+    if ( Pool2 )
+    {
+      Pool2->Parameter = Pool2;
+      Pool2->WorkerRoutine = CarLiveDump;
+      Pool2->List.Flink = 0LL;
+      ExQueueWorkItem(Pool2, SuperCriticalWorkQueue);
+      return 259;
+    }
+    else
+    {
+      return (unsigned int)-1073741801;
+    }
+  }
+  else
+  {
+    CarLiveDump(0LL);
+  }
+  return v5;
+}

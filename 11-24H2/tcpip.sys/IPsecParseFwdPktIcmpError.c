@@ -1,0 +1,75 @@
+/*
+ * XREFs of IPsecParseFwdPktIcmpError
+ * Callers:
+ *     IPsecParseFwdPktIcmp
+ * Callees:
+ *     IppInspectSkipNetworkLayerHeaders
+ *     IPsecParseFwdPktIcmp
+ *     IPsecParseFwdPktTcp
+ *     IPsecParseFwdPktUdp
+ *     WfpReportErrorIPSec
+ *     WfpReportSysErrorAsNtStatus
+ */
+
+__int64 __fastcall IPsecParseFwdPktIcmpError(_NET_BUFFER *a1, __int64 a2)
+{
+  unsigned __int8 *v2; // rbp
+  __int64 v3; // rbx
+  int v6; // eax
+  __int64 v7; // rcx
+  __int64 v8; // rax
+  int v9; // ecx
+  int v10; // ecx
+  int v11; // ecx
+  int v12; // ecx
+  __int64 v14; // rax
+
+  v2 = (unsigned __int8 *)(a2 + 56);
+  v3 = 0LL;
+  v6 = IppInspectSkipNetworkLayerHeaders(*(_DWORD *)a2 != 4 ? 0x29 : 0, a1, 1u, 0, 0LL, 0LL, (_BYTE *)(a2 + 56), 0LL);
+  if ( !v6 )
+  {
+    v9 = *v2;
+    *(_DWORD *)(a2 + 80) = *(_DWORD *)(a2 + 80) != 1;
+    v10 = v9 - 1;
+    if ( v10 )
+    {
+      v11 = v10 - 5;
+      if ( v11 )
+      {
+        v12 = v11 - 11;
+        if ( v12 )
+        {
+          if ( v12 != 41 )
+          {
+            return v3;
+          }
+          goto LABEL_7;
+        }
+        v14 = IPsecParseFwdPktUdp(a1, a2);
+      }
+      else
+      {
+        v14 = IPsecParseFwdPktTcp(a1, a2);
+      }
+      v3 = v14;
+      if ( !v14 )
+      {
+        return v3;
+      }
+      goto LABEL_9;
+    }
+LABEL_7:
+    v8 = IPsecParseFwdPktIcmp(a1, a2);
+    goto LABEL_8;
+  }
+  v8 = WfpReportSysErrorAsNtStatus(v7, "IppInspectSkipNetworkLayerHeaders", v6);
+LABEL_8:
+  v3 = v8;
+LABEL_9:
+  if ( v3 )
+  {
+    WfpReportErrorIPSec(v3, "IPsecParseFwdPktIcmpError", 1126LL);
+  }
+  return v3;
+}

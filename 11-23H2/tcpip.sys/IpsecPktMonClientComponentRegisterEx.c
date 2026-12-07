@@ -1,0 +1,70 @@
+/*
+ * XREFs of IpsecPktMonClientComponentRegisterEx
+ * Callers:
+ *     IpsecPktMonRegister
+ * Callees:
+ *     _guard_dispatch_icall_nop
+ */
+
+__int64 __fastcall IpsecPktMonClientComponentRegisterEx(__int64 a1, __int64 a2, __int64 a3)
+{
+  unsigned int v5; // ebx
+  __int128 v7; // [rsp+30h] [rbp-38h] BYREF
+  __int128 v8; // [rsp+40h] [rbp-28h]
+  __int128 v9; // [rsp+50h] [rbp-18h]
+
+  v7 = 0LL;
+  v8 = 0LL;
+  v9 = 0LL;
+  if ( (_QWORD)xmmword_1C0222860 )
+  {
+    KeWaitForSingleObject(&IpsecPktMonCompMutex, Executive, 0, 0, 0LL);
+    if ( qword_1C021E6E8 )
+    {
+      v5 = -1073741816;
+    }
+    else
+    {
+      dword_1C021E6E0 = 0;
+      qword_1C021E6D8 = (__int64)&qword_1C021E6D0;
+      qword_1C021E6D0 = (__int64)&qword_1C021E6D0;
+      *(_QWORD *)&v8 = a2;
+      LOWORD(v7) = 48;
+      *((_QWORD *)&v7 + 1) = &PktMon_Ipsec_Com;
+      *((_QWORD *)&v8 + 1) = a3;
+      *(_QWORD *)&v9 = 0x30000000DLL;
+      DWORD2(v9) = 4;
+      if ( ExAcquireRundownProtectionCacheAware(qword_1C0222838) )
+      {
+        v5 = (*(__int64 (__fastcall **)(_QWORD, __int128 *, __int64 *))(*((_QWORD *)&xmmword_1C0222860 + 1) + 8LL))(
+               xmmword_1C0222860,
+               &v7,
+               &qword_1C021E6E8);
+        if ( !v5 )
+        {
+          dword_1C021E6F4 = 3;
+          if ( *(__int64 **)(IpsecPktMonCompList + 8) != &IpsecPktMonCompList )
+          {
+            __fastfail(3u);
+          }
+          ++IpsecPktMonCompCount;
+          PktMon_Ipsec_Com = IpsecPktMonCompList;
+          qword_1C021E6C8 = (__int64)&IpsecPktMonCompList;
+          *(_QWORD *)(IpsecPktMonCompList + 8) = &PktMon_Ipsec_Com;
+          IpsecPktMonCompList = (__int64)&PktMon_Ipsec_Com;
+        }
+        ExReleaseRundownProtectionCacheAware(qword_1C0222838);
+      }
+      else
+      {
+        v5 = -1073741738;
+      }
+    }
+    KeReleaseMutex(&IpsecPktMonCompMutex, 0);
+  }
+  else
+  {
+    return (unsigned int)-1073741661;
+  }
+  return v5;
+}

@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?UnhookEventForAllWindowsAsync@WindowsTracker@implementation@Shell@Internal@Windows@winrt@@QEAA?AUIAsyncAction@Foundation@56@XZ
+ * Callers:
+ *     ?UnhookEventForAllWindowsAsync@?$produce@UWindowsTracker@implementation@Shell@Internal@Windows@winrt@@UIWindowsTracker@3456@@impl@winrt@@UEAAHPEAPEAX@Z
+ * Callees:
+ *     ??2@YAPEAX_K@Z
+ *     winrt::Windows::Internal::Shell::implementation::WindowsTracker::UnhookEventForAllWindowsAsync$_InitCoro$2
+ */
+
+winrt::Windows::Foundation::IUnknown *__fastcall winrt::Windows::Internal::Shell::implementation::WindowsTracker::UnhookEventForAllWindowsAsync(
+        __int64 a1,
+        winrt::Windows::Foundation::IUnknown *a2)
+{
+  void *v4; // rax
+  int v6; // [rsp+108h] [rbp+10h] BYREF
+
+  v4 = operator new(201LL);
+  v6 = 0;
+  winrt::Windows::Internal::Shell::implementation::WindowsTracker::UnhookEventForAllWindowsAsync__InitCoro_2(
+    &v6,
+    (unsigned __int64)v4 + 96,
+    a2,
+    a1);
+  return a2;
+}

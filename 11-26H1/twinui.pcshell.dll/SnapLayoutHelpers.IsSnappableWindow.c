@@ -1,0 +1,112 @@
+/*
+ * XREFs of ?IsSnappableWindow@SnapLayoutHelpers@@YA_NPEAUIApplicationView@@PEAUIImmersiveMonitor@@_NPEAUIVirtualDesktopManagerInternal@@@Z
+ * Callers:
+ *     ?_ShouldShowViewInSnapAssist@CSnapAssistControllerBase@@IEAA_NPEAUIImmersiveMonitor@@PEAUIApplicationView@@AEBV?$vector@V?$ComPtr@UISnappedWindow@@@WRL@Microsoft@@V?$allocator@V?$ComPtr@UISnappedWindow@@@WRL@Microsoft@@@std@@@std@@PEAUIAppLayout@@@Z
+ *     ?GetSnappableWindowList@DesktopSnapLayoutManager@implementation@SnapComponent@Shell@Internal@Windows@winrt@@CA?AV?$vector@U?$com_ptr@UIApplicationView@@@winrt@@V?$allocator@U?$com_ptr@UIApplicationView@@@winrt@@@std@@@std@@XZ
+ * Callees:
+ *     ??1?$com_ptr_t@UIDataObject@@Uerr_exception_policy@wil@@@wil@@QEAA@XZ
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?CanMaximizeView@ApplicationViewHelpers@@YA_NPEAUIApplicationView@@@Z
+ *     ?CanResizeView@ApplicationViewHelpers@@YA_NPEAUIApplicationView@@@Z
+ *     ?HasRootSwitchableOwner@ApplicationViewHelpers@@YA_NPEAUIApplicationView@@@Z
+ *     ?IsViewShownInSwitchers@ApplicationViewHelpers@@YA_NPEAUIApplicationView@@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=3
+char __fastcall SnapLayoutHelpers::IsSnappableWindow(
+        __int64 (__fastcall ***this)(ApplicationViewHelpers *, GUID *, __int64 *),
+        struct IApplicationView *a2,
+        struct IImmersiveMonitor *a3,
+        __int64 *a4)
+{
+  char v4; // di
+  struct IApplicationView *v6; // rdx
+  int v7; // eax
+  int v8; // eax
+  struct IApplicationView *v9; // rdx
+  __int64 v11; // rax
+  int v12; // eax
+  __int64 v13[2]; // [rsp+20h] [rbp-10h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+8h]
+  struct IApplicationView *v15; // [rsp+48h] [rbp+18h] BYREF
+  int v16; // [rsp+58h] [rbp+28h] BYREF
+
+  v15 = a2;
+  v4 = (char)a3;
+  v13[0] = 0LL;
+  if ( a4 )
+  {
+    v11 = *a4;
+    v13[0] = 0LL;
+    v12 = (*(__int64 (__fastcall **)(__int64 *, __int64 *))(v11 + 48))(a4, v13);
+    if ( v12 < 0 )
+    {
+      wil::details::in1diag3::_Log_Hr(
+        retaddr,
+        2612LL,
+        (__int64)"pcshell\\twinui\\snapcomponent\\lib\\snaplayouthelpers.cpp",
+        (const char *)(unsigned int)v12);
+      goto LABEL_14;
+    }
+  }
+  if ( !ApplicationViewHelpers::CanResizeView(this, a2) || !ApplicationViewHelpers::CanMaximizeView(this, v6) )
+  {
+    goto LABEL_14;
+  }
+  LODWORD(v15) = 0;
+  if ( v13[0] )
+  {
+    v7 = (*(__int64 (__fastcall **)(__int64, _QWORD, struct IApplicationView **))(*(_QWORD *)v13[0] + 24LL))(
+           v13[0],
+           this,
+           &v15);
+    if ( v7 < 0 )
+    {
+      wil::details::in1diag3::_Log_Hr(
+        retaddr,
+        2627LL,
+        (__int64)"pcshell\\twinui\\snapcomponent\\lib\\snaplayouthelpers.cpp",
+        (const char *)(unsigned int)v7);
+    }
+    else if ( !(_DWORD)v15 )
+    {
+      goto LABEL_14;
+    }
+  }
+  v16 = 0;
+  v8 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(ApplicationViewHelpers *, GUID *, __int64 *), int *))(*this)[30])(
+         this,
+         &v16);
+  if ( v8 < 0 )
+  {
+    wil::details::in1diag3::_Log_Hr(
+      retaddr,
+      2635LL,
+      (__int64)"pcshell\\twinui\\snapcomponent\\lib\\snaplayouthelpers.cpp",
+      (const char *)(unsigned int)v8);
+  }
+  else if ( !v16 )
+  {
+    goto LABEL_14;
+  }
+  if ( v4 && ApplicationViewHelpers::HasRootSwitchableOwner((struct IUnknown *)this, v9) )
+  {
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(v13);
+    return 0;
+  }
+  if ( !ApplicationViewHelpers::IsViewShownInSwitchers((ApplicationViewHelpers *)this, v9) )
+  {
+LABEL_14:
+    if ( v13[0] )
+    {
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v13[0] + 16LL))(v13[0]);
+    }
+    return 0;
+  }
+  if ( v13[0] )
+  {
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v13[0] + 16LL))(v13[0]);
+  }
+  return 1;
+}

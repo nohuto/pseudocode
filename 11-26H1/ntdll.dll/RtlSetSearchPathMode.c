@@ -1,0 +1,72 @@
+/*
+ * XREFs of RtlSetSearchPathMode
+ * Callers:
+ *     <none>
+ * Callees:
+ *     RtlAcquireSRWLockExclusive
+ *     RtlFreeHeap_0
+ *     RtlReleaseSRWLockExclusive
+ */
+
+NTSTATUS RtlSetSearchPathMode(ULONG Flags)
+{
+  ULONG v2; // eax
+  ULONG v3; // esi
+  NTSTATUS v4; // esi
+  _QWORD *v5; // rdi
+
+  if ( (Flags & 0xFFFE7FFE) != 0 )
+  {
+    return STATUS_INVALID_PARAMETER;
+  }
+  v2 = Flags & 0x10000;
+  if ( (Flags & 1) != 0 )
+  {
+    if ( !v2 )
+    {
+      v3 = Flags & 0x8000;
+      goto LABEL_5;
+    }
+    return STATUS_INVALID_PARAMETER;
+  }
+  if ( !v2 || (Flags & 0x8000) != 0 )
+  {
+    return STATUS_INVALID_PARAMETER;
+  }
+  v3 = 0;
+LABEL_5:
+  RtlAcquireSRWLockExclusive(&stru_1801C8390);
+  if ( (RtlpSearchPathMode & 0x8000) == 0 || v3 )
+  {
+    RtlpSearchPathMode = Flags;
+    v4 = 0;
+  }
+  else
+  {
+    v4 = STATUS_ACCESS_DENIED;
+  }
+  RtlReleaseSRWLockExclusive(&stru_1801C8390);
+  if ( v4 >= 0 )
+  {
+    RtlAcquireSRWLockExclusive(&RtlpCachedPathLock);
+    v5 = RtlpSearchPath;
+    RtlpSearchPath = 0LL;
+    if ( v5 )
+    {
+      if ( v5[10]-- != 1LL )
+      {
+        v5 = 0LL;
+      }
+    }
+    else
+    {
+      v5 = 0LL;
+    }
+    RtlReleaseSRWLockExclusive(&RtlpCachedPathLock);
+    if ( v5 )
+    {
+      RtlFreeHeap_0(NtCurrentPeb()->ProcessHeap, 0, v5);
+    }
+  }
+  return v4;
+}

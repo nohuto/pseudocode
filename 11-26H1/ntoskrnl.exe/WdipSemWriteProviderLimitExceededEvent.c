@@ -1,0 +1,21 @@
+/*
+ * XREFs of WdipSemWriteProviderLimitExceededEvent
+ * Callers:
+ *     WdipSemUpdateProviderTableWithEvent
+ * Callees:
+ *     __security_check_cookie
+ *     WdipSemWriteEvent
+ */
+
+NTSTATUS __fastcall WdipSemWriteProviderLimitExceededEvent(ULONGLONG a1)
+{
+  struct _EVENT_DATA_DESCRIPTOR v2; // [rsp+30h] [rbp-28h] BYREF
+
+  if ( !a1 )
+  {
+    return STATUS_INVALID_PARAMETER;
+  }
+  v2.Ptr = a1;
+  *(_QWORD *)&v2.Size = 16LL;
+  return WdipSemWriteEvent(a1, &WDI_SEM_EVENT_INIT_PROVIDER_MAX, 0LL, 1u, &v2);
+}

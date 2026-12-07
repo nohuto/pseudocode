@@ -1,0 +1,31 @@
+/*
+ * XREFs of _lambda_da86ed8d661c25183b18c02454e8bd0c_::_lambda_da86ed8d661c25183b18c02454e8bd0c_
+ * Callers:
+ *     ?NotifyInputAppPropertyChanged@TouchKeyboardExperienceManager2@@UEAAJPEAUHSTRING__@@0@Z
+ *     ?OnInputAppPropertyChanged@TouchKeyboardExperienceManager@@AEAAJPEAUHSTRING__@@0@Z
+ * Callees:
+ *     ??0?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAA@AEBV01@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=3
+__int64 *__fastcall lambda_da86ed8d661c25183b18c02454e8bd0c_::_lambda_da86ed8d661c25183b18c02454e8bd0c_(
+        __int64 *a1,
+        __int64 *a2,
+        __int64 *a3,
+        __int64 **a4,
+        __int64 **a5)
+{
+  __int64 v8; // rcx
+
+  v8 = *a2;
+  *a1 = *a2;
+  if ( v8 )
+  {
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 8LL))(v8);
+  }
+  a1[1] = *a3;
+  std::wstring::wstring(a1 + 2, a4);
+  std::wstring::wstring(a1 + 6, a5);
+  return a1;
+}

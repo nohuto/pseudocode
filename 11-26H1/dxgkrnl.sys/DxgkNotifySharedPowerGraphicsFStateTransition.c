@@ -1,0 +1,18 @@
+/*
+ * XREFs of DxgkNotifySharedPowerGraphicsFStateTransition
+ * Callers:
+ *     ?CompleteFStateTransitionCB@DXGADAPTER@@QEAAXI@Z
+ *     ?SetPowerComponentActiveCBWorker@DXGADAPTER@@QEAAXIEK@Z
+ *     ?SetPowerComponentIdleCBWorker@DXGADAPTER@@QEAAXIK@Z
+ * Callees:
+ *     ?GetGlobal@DXGGLOBAL@@SAPEAV1@XZ
+ *     ?NotifySharedPowerGraphicsFStateTransition@DXGGLOBAL@@QEAAXQEAXKIE@Z
+ */
+
+void __fastcall DxgkNotifySharedPowerGraphicsFStateTransition(void *a1, unsigned int a2, unsigned int a3, char a4)
+{
+  DXGGLOBAL *Global; // rax
+
+  Global = DXGGLOBAL::GetGlobal();
+  DXGGLOBAL::NotifySharedPowerGraphicsFStateTransition(Global, a1, a2, a3, a4);
+}

@@ -1,0 +1,67 @@
+/*
+ * XREFs of EtwpCovSampLookasideGrow
+ * Callers:
+ *     EtwpCovSampCaptureContextStart
+ *     EtwpCovSampCaptureWorkerThread
+ * Callees:
+ *     _guard_dispatch_icall_no_overrides
+ *     ExFreePoolWithTag
+ *     KeAcquireSpinLockRaiseToDpc
+ *     KeReleaseSpinLock
+ *     RtlpInterlockedPushEntrySList
+ */
+
+__int64 __fastcall EtwpCovSampLookasideGrow(__int64 a1, __int64 a2)
+{
+  __int64 v2; // rsi
+  unsigned int v5; // ebx
+  __int64 v6; // rdi
+  KIRQL v7; // r14
+  _QWORD *v8; // rcx
+
+  v2 = *(_QWORD *)(a2 + 32);
+  KeGetCurrentIrql();
+  if ( *(_DWORD *)(a2 + 52) < *(_DWORD *)(a2 + 56) )
+  {
+    v6 = guard_dispatch_icall_no_overrides(a1);
+    if ( v6 )
+    {
+      v7 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(a1 + 632));
+      if ( *(_DWORD *)(a2 + 40) && *(_DWORD *)(a2 + 52) < *(_DWORD *)(a2 + 56) )
+      {
+        _InterlockedIncrement((volatile signed __int32 *)(a2 + 52));
+        ++*(_DWORD *)(v2 + 72);
+        v8 = *(_QWORD **)(v2 + 40);
+        if ( *v8 != v2 + 32 )
+        {
+          __fastfail(3u);
+        }
+        *(_QWORD *)(v6 + 32) = v8;
+        *(_QWORD *)(v6 + 24) = v2 + 32;
+        *v8 = v6 + 24;
+        *(_QWORD *)(v2 + 40) = v6 + 24;
+        RtlpInterlockedPushEntrySList((PSLIST_HEADER)a2, (PSLIST_ENTRY)v6);
+        v6 = 0LL;
+        v5 = 0;
+      }
+      else
+      {
+        v5 = 255;
+      }
+      KeReleaseSpinLock((PKSPIN_LOCK)(a1 + 632), v7);
+      if ( v6 )
+      {
+        ExFreePoolWithTag((PVOID)v6, 'VwtE');
+      }
+    }
+    else
+    {
+      return (unsigned int)-1073741670;
+    }
+  }
+  else
+  {
+    return 255;
+  }
+  return v5;
+}

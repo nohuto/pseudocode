@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?GetRotateBaseKey_Value@CustomActionUtilities@RadialControllerSettings@SystemSettings@@SAJAEBV?$vector@HV?$allocator@H@std@@@std@@PEAPEAUIInspectable@@@Z
+ * Callers:
+ *     ?GetProperty@CDevicesRadialControllerCustomTool@RadialControllerSettings@SystemSettings@@UEAAJPEAUHSTRING__@@PEAPEAUIInspectable@@@Z
+ * Callees:
+ *     ?GetCustomActionItem_FromBaseKeyList@CustomActionUtilities@RadialControllerSettings@SystemSettings@@SA?AUCustomAction_BaseKeyType@23@AEBV?$vector@HV?$allocator@H@std@@@std@@@Z
+ *     ?GetResourceStringValue@DataModel@SystemSettings@@YAJPEBGPEAPEAUIInspectable@@@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+__int64 __fastcall SystemSettings::RadialControllerSettings::CustomActionUtilities::GetRotateBaseKey_Value(_QWORD *a1)
+{
+  SystemSettings::DataModel **CustomActionItem_FromBaseKeyList; // rax
+  struct IInspectable **v2; // r8
+  struct IInspectable **v3; // r10
+  int ResourceStringValue; // eax
+  unsigned int v5; // ebx
+  __int128 v7; // [rsp+20h] [rbp-18h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+
+  CustomActionItem_FromBaseKeyList = (SystemSettings::DataModel **)SystemSettings::RadialControllerSettings::CustomActionUtilities::GetCustomActionItem_FromBaseKeyList(
+                                                                     &v7,
+                                                                     a1);
+  ResourceStringValue = SystemSettings::DataModel::GetResourceStringValue(CustomActionItem_FromBaseKeyList[1], v3, v2);
+  v5 = ResourceStringValue;
+  if ( ResourceStringValue >= 0 )
+  {
+    return 0LL;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    208LL,
+    (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\customactionutilities.cpp",
+    (const char *)(unsigned int)ResourceStringValue);
+  return v5;
+}

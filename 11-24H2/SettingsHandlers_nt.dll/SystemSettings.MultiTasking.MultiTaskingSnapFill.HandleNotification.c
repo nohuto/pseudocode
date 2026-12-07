@@ -1,0 +1,14 @@
+/*
+ * XREFs of ?HandleNotification@MultiTaskingSnapFill@MultiTasking@SystemSettings@@UEAAXW4AeroSnapNotification@23@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?OnValueChanged@CSettingBase@DataModel@SystemSettings@@QEAAXPEBG@Z
+ */
+
+void __fastcall SystemSettings::MultiTasking::MultiTaskingSnapFill::HandleNotification(__int64 a1)
+{
+  SystemSettings::DataModel::CSettingBase::OnValueChanged(
+    (SystemSettings::DataModel::CSettingBase *)(a1 - 208),
+    (const unsigned __int16 *)&stru_180347370);
+}

@@ -1,0 +1,64 @@
+/*
+ * XREFs of RtlStringCbCopyW
+ * Callers:
+ *     WfpAleAuditEvent
+ *     WfpAleCaptureKnownProcessFileName
+ * Callees:
+ *     <none>
+ */
+
+NTSTATUS __stdcall RtlStringCbCopyW(NTSTRSAFE_PWSTR pszDest, size_t cbDest, NTSTRSAFE_PCWSTR pszSrc)
+{
+  NTSTRSAFE_PWSTR v3; // r10
+  size_t v4; // r9
+  __int64 v5; // rax
+  NTSTRSAFE_PWSTR v6; // rax
+  NTSTATUS result; // eax
+
+  v3 = pszDest;
+  v4 = cbDest >> 1;
+  if ( cbDest < 2 )
+  {
+    result = STATUS_INVALID_PARAMETER;
+    if ( !v4 )
+    {
+      return result;
+    }
+LABEL_14:
+    *pszDest = 0;
+    return result;
+  }
+  if ( v4 > 0x7FFFFFFF )
+  {
+    result = STATUS_INVALID_PARAMETER;
+    goto LABEL_14;
+  }
+  v5 = 2147483646LL;
+  do
+  {
+    if ( !v5 )
+    {
+      break;
+    }
+    if ( !*pszSrc )
+    {
+      break;
+    }
+    *v3++ = *pszSrc++;
+    --v5;
+    --v4;
+  }
+  while ( v4 );
+  v6 = v3 - 1;
+  if ( v4 )
+  {
+    v6 = v3;
+  }
+  *v6 = 0;
+  result = STATUS_BUFFER_OVERFLOW;
+  if ( v4 )
+  {
+    return 0;
+  }
+  return result;
+}

@@ -1,0 +1,104 @@
+/*
+ * XREFs of RtlIntegerToUnicode
+ * Callers:
+ *     RtlConvertSidToUnicodeString
+ * Callees:
+ *     __security_check_cookie
+ *     memmove
+ */
+
+__int64 __fastcall RtlIntegerToUnicode(unsigned int a1, unsigned int a2, int a3, char *a4)
+{
+  unsigned int v6; // r10d
+  int v8; // ecx
+  int v9; // r8d
+  _WORD *v10; // r9
+  __int64 v11; // rdx
+  __int64 v12; // rbx
+  bool v13; // cc
+  int v15; // r10d
+  __int64 v16; // rsi
+  unsigned __int64 v17; // rcx
+  _WORD *v18; // rdi
+  _BYTE v19[14]; // [rsp+62h] [rbp-36h] BYREF
+
+  v6 = a2;
+  switch ( a2 )
+  {
+    case 0xAu:
+      goto LABEL_2;
+    case 0u:
+      v6 = 10;
+LABEL_2:
+      v8 = 0;
+      v9 = 0;
+      break;
+    case 0x10u:
+      v8 = 4;
+      v9 = 15;
+      break;
+    case 8u:
+      v8 = 3;
+      v9 = 7;
+      break;
+    case 2u:
+      v8 = 1;
+      v9 = 1;
+      break;
+    default:
+      return 3221225485LL;
+  }
+  if ( !v8 )
+  {
+    v9 = 0;
+  }
+  v10 = v19;
+  do
+  {
+    if ( v8 )
+    {
+      v11 = a1 & v9;
+      a1 >>= v8;
+    }
+    else
+    {
+      v11 = a1 % v6;
+      a1 /= v6;
+    }
+    *--v10 = RtlpIntegerWChars[v11];
+  }
+  while ( a1 );
+  v12 = (v19 - (_BYTE *)v10) >> 1;
+  if ( a3 >= 0 )
+  {
+    goto LABEL_10;
+  }
+  v15 = a3;
+  a3 = -a3;
+  v13 = (int)v12 <= a3;
+  if ( (int)v12 < a3 )
+  {
+    v16 = (unsigned int)(a3 - v12);
+    v17 = 2 * v16 / 2uLL;
+    v18 = a4;
+    while ( v17 )
+    {
+      *v18++ = 48;
+      --v17;
+    }
+    a4 += 2 * v16;
+    a3 = -(int)v16 - v15;
+LABEL_10:
+    v13 = (int)v12 <= a3;
+  }
+  if ( !v13 )
+  {
+    return 2147483653LL;
+  }
+  memmove(a4, v10, 2LL * (unsigned int)v12);
+  if ( (int)v12 < a3 )
+  {
+    *(_WORD *)&a4[2 * (unsigned int)v12] = 0;
+  }
+  return 0LL;
+}

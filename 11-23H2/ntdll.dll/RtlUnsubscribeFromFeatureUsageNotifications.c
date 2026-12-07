@@ -1,0 +1,14 @@
+/*
+ * XREFs of RtlUnsubscribeFromFeatureUsageNotifications
+ * Callers:
+ *     <none>
+ * Callees:
+ *     RtlpFcUpdateUsageSubscriptions
+ */
+
+NTSTATUS RtlUnsubscribeFromFeatureUsageNotifications(
+        PRTL_FEATURE_USAGE_SUBSCRIPTION_DETAILS SubscriptionDetails,
+        SIZE_T SubscriptionCount)
+{
+  return RtlpFcUpdateUsageSubscriptions((__int64)SubscriptionDetails, SubscriptionCount, 1u);
+}

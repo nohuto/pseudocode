@@ -1,0 +1,50 @@
+/*
+ * XREFs of ?StartProgressDialog@CProgressDialog@@UEAAJPEAUHWND__@@PEAUIUnknown@@KPEBX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_BeginAction@CProgressDialog@@AEAAJK@Z
+ *     ?Initialize@CProgressDialog@@UEAAJKPEBG0@Z
+ *     ?SHRegGetBOOLWithREGSAM@@YAJPEAUHKEY__@@PEBG1KPEAH@Z
+ */
+
+__int64 __fastcall CProgressDialog::StartProgressDialog(CProgressDialog *this, HWND a2, struct IUnknown *a3, char a4)
+{
+  int v4; // eax
+  __int64 result; // rax
+  int v9[6]; // [rsp+30h] [rbp-18h] BYREF
+
+  v4 = dword_180729858;
+  if ( !dword_180729858 )
+  {
+    v9[0] = 0;
+    SHRegGetBOOLWithREGSAM(
+      HKEY_LOCAL_MACHINE,
+      L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+      L"DisableProgress",
+      0,
+      v9);
+    v4 = 2 - (v9[0] != 0);
+    dword_180729858 = v4;
+  }
+  if ( v4 == 1 )
+  {
+    return 0LL;
+  }
+  result = 2147549183LL;
+  if ( !*((_DWORD *)this + 42) )
+  {
+    result = 0LL;
+    if ( !*((_DWORD *)this + 44) )
+    {
+      result = CProgressDialog::Initialize((CProgressDialog *)((char *)this + 24), a4 & 9, 0LL, 0LL);
+      if ( (int)result >= 0 )
+      {
+        *((_QWORD *)this + 11) = a2;
+        *((_DWORD *)this + 33) = a4 & 4;
+        return CProgressDialog::_BeginAction((CProgressDialog *)((char *)this - 8), a4 & 0x7F);
+      }
+    }
+  }
+  return result;
+}

@@ -1,0 +1,83 @@
+/*
+ * XREFs of MiPrefetchControlArea
+ * Callers:
+ *     MiLoadSectionIntoVsmEnclave
+ *     MiSetPagesModified
+ *     MiValidateSectionCreate
+ *     MiWalkEntireImage
+ * Callees:
+ *     ExFreePoolWithTag
+ *     KeAbPostReleaseEx
+ *     KeAbPreAcquire
+ *     KeLeaveCriticalRegionThread
+ *     MiDereferenceInPageAutoBoostLock
+ *     MiGetInPageAutoBoostLock
+ *     MiPfCompletePrefetchIos
+ *     MiPfExecuteReadList
+ *     MiPfPrepareSequentialReadList
+ *     MiPfPutPagesInTransition
+ *     MiReleaseReadListResources
+ */
+
+__int64 __fastcall MiPrefetchControlArea(
+        __int64 a1,
+        signed __int64 a2,
+        unsigned __int64 a3,
+        unsigned int a4,
+        unsigned int a5,
+        unsigned int a6)
+{
+  struct _KTHREAD *CurrentThread; // rdi
+  volatile signed __int64 *v11; // rax
+  volatile signed __int64 *v12; // rsi
+  __int64 v13; // rax
+  ULONG_PTR v14; // rbp
+  int List; // ebx
+  int v17; // eax
+  PVOID v18; // rcx
+  PVOID P[2]; // [rsp+50h] [rbp-38h] BYREF
+
+  P[0] = 0LL;
+  CurrentThread = KeGetCurrentThread();
+  --CurrentThread->KernelApcDisable;
+  v11 = MiGetInPageAutoBoostLock();
+  v12 = v11;
+  if ( v11 )
+  {
+    v13 = KeAbPreAcquire(v11, 0LL, 0LL);
+    v14 = v13;
+    if ( v13 )
+    {
+      *(_BYTE *)(v13 + 18) = 1;
+    }
+    List = MiPfPrepareSequentialReadList(0LL, a1, a2, 0LL, a3, a4, a6, v12, (__int64 *)P);
+    if ( List >= 0 && P[0] )
+    {
+      ++BYTE6(CurrentThread[1].Queue);
+      *((_DWORD *)P[0] + 26) = 0;
+      v17 = MiPfPutPagesInTransition((__int64)P[0], 0LL, a5, a6, 0LL);
+      v18 = P[0];
+      List = v17;
+      if ( v17 >= 0 && *((PVOID *)P[0] + 15) != (char *)P[0] + 120 )
+      {
+        MiPfExecuteReadList((__int64)P[0], a5, a6, 0LL);
+        MiPfCompletePrefetchIos((char **)P[0] + 15, 0LL, 0LL);
+        v18 = P[0];
+      }
+      MiReleaseReadListResources((__int64)v18);
+      --BYTE6(CurrentThread[1].Queue);
+      ExFreePoolWithTag(P[0], 0);
+    }
+    if ( v14 )
+    {
+      KeAbPostReleaseEx((ULONG_PTR)v12, v14);
+    }
+    MiDereferenceInPageAutoBoostLock(v12);
+  }
+  else
+  {
+    List = -1073741670;
+  }
+  KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  return (unsigned int)List;
+}

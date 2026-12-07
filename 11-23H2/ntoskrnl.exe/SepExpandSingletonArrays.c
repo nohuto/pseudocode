@@ -1,0 +1,98 @@
+/*
+ * XREFs of SepExpandSingletonArrays
+ * Callers:
+ *     SepAddLuidToIndexEntry
+ * Callees:
+ *     ExAcquireSpinLockExclusive
+ *     ExAllocatePool2
+ *     ExFreePoolWithTag
+ *     ExReleaseSpinLockExclusiveFromDpcLevel
+ *     KiRemoveSystemWorkPriorityKick
+ *     memmove
+ *     memset
+ */
+
+__int64 SepExpandSingletonArrays()
+{
+  PVOID Pool2; // rax
+  void *v1; // rsi
+  unsigned __int64 v2; // rdi
+  _QWORD *v3; // rax
+  _QWORD *v4; // r14
+  PEX_SPIN_LOCK v5; // rbx
+  void *v6; // rsi
+  LONG *v7; // rcx
+  unsigned __int8 CurrentIrql; // al
+  struct _KPRCB *CurrentPrcb; // r11
+  _DWORD *SchedulerAssist; // r9
+  int v12; // eax
+  bool v13; // zf
+  unsigned __int8 v14; // al
+  struct _KPRCB *v15; // r9
+  _DWORD *v16; // r8
+  int v17; // eax
+
+  Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x600uLL, 'tDeS');
+  v1 = Pool2;
+  if ( !Pool2 )
+  {
+    return 3221225495LL;
+  }
+  memset(Pool2, 0, 0x600uLL);
+  v2 = ExAcquireSpinLockExclusive(SepSingletonGlobal);
+  v3 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 8LL * (unsigned int)(SepSingletonGlobal[1] + 1), 'tDeS');
+  v4 = v3;
+  if ( !v3 )
+  {
+    ExReleaseSpinLockExclusiveFromDpcLevel(SepSingletonGlobal);
+    if ( (_DWORD)KiIrqlFlags )
+    {
+      CurrentIrql = KeGetCurrentIrql();
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0
+        && CurrentIrql <= 0xFu
+        && (unsigned __int8)v2 <= 0xFu
+        && CurrentIrql >= 2u )
+      {
+        CurrentPrcb = KeGetCurrentPrcb();
+        SchedulerAssist = CurrentPrcb->SchedulerAssist;
+        v12 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v2 + 1));
+        v13 = (v12 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v12;
+        if ( v13 )
+        {
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
+        }
+      }
+    }
+    __writecr8(v2);
+    ExFreePoolWithTag(v1, 'tDeS');
+    return 3221225495LL;
+  }
+  v5 = SepSingletonGlobal;
+  memmove(v3, *((const void **)SepSingletonGlobal + 1), 8LL * (unsigned int)SepSingletonGlobal[1]);
+  v4[v5[1]] = v1;
+  v6 = (void *)*((_QWORD *)v5 + 1);
+  v7 = SepSingletonGlobal;
+  ++v5[1];
+  *((_QWORD *)v5 + 1) = v4;
+  ExReleaseSpinLockExclusiveFromDpcLevel(v7);
+  if ( (_DWORD)KiIrqlFlags )
+  {
+    v14 = KeGetCurrentIrql();
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v14 <= 0xFu && (unsigned __int8)v2 <= 0xFu && v14 >= 2u )
+    {
+      v15 = KeGetCurrentPrcb();
+      v16 = v15->SchedulerAssist;
+      v17 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v2 + 1));
+      v13 = (v17 & v16[5]) == 0;
+      v16[5] &= v17;
+      if ( v13 )
+      {
+        KiRemoveSystemWorkPriorityKick((__int64)v15);
+      }
+    }
+  }
+  __writecr8(v2);
+  ExFreePoolWithTag(v6, 'tDeS');
+  return 0LL;
+}

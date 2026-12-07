@@ -1,6 +1,0 @@
-[EXCEPTION] ?DeletepJob@@YAXPEAPEAU_WINLOGON_JOB@@H@Z @ 0x140031BAC: Hex-Rays returned no pseudocode for 0x140031BAC
-[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x140031BAC'), <traceback object at 0x0000024095313340>)
-
-[EXCEPTION] ?WaitForInactivityExecuteThread@@YAXPEAU_StateMachineCallContext@@@Z @ 0x140031D20: Hex-Rays returned no pseudocode for 0x140031D20
-[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x140031D20'), <traceback object at 0x000002409B833340>)
-

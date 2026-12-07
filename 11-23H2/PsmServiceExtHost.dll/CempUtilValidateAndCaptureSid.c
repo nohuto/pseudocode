@@ -1,0 +1,20 @@
+/*
+ * XREFs of CempUtilValidateAndCaptureSid
+ * Callers:
+ *     ?HamSrvLogoffUser@@YAJPEAU_HAM_CLIENT_CONTEXT@@PEAEKK@Z
+ *     ?HamSrvRetrieveDynamicIdForHostId@@YAJPEAU_HOST_ACTIVITY_MANAGER@@PEAEKK_KPEAU_GUID@@@Z
+ * Callees:
+ *     CempUtilValidateSid
+ */
+
+NTSTATUS __fastcall CempUtilValidateAndCaptureSid(PSID SourceSid, unsigned int a2, void *a3)
+{
+  if ( (int)CempUtilValidateSid(SourceSid, a2) >= 0 )
+  {
+    return RtlCopySid(0x44u, a3, SourceSid);
+  }
+  else
+  {
+    return STATUS_INVALID_PARAMETER_1;
+  }
+}

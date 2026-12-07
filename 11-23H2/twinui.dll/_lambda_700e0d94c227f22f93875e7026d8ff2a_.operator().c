@@ -1,0 +1,73 @@
+/*
+ * XREFs of _lambda_700e0d94c227f22f93875e7026d8ff2a_::operator()
+ * Callers:
+ *     Windows::Internal::ComTaskPool::CTaskWrapper__lambda_700e0d94c227f22f93875e7026d8ff2a___::Run
+ * Callees:
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?GetCurrentObject@Iterator@?$ObjectArrayAdapterImpl@UIImmersiveSettingsCacheNotification@@V?$ComPtr@UIImmersiveSettingsCacheNotification@@@WRL@Microsoft@@@details@@AEAAXXZ
+ *     ?InternalAddRef@?$ComPtr@UIWindowingEnvironmentConfig@@@WRL@Microsoft@@IEBAXXZ
+ *     ?InternalRelease@?$ComPtr@UIObjectArray@@@WRL@Microsoft@@IEAAKXZ
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall lambda_700e0d94c227f22f93875e7026d8ff2a_::operator()(unsigned int *a1)
+{
+  __int64 v1; // rbx
+  int v3; // eax
+  unsigned int *v4; // rcx
+  __int64 v5; // rbx
+  __int64 v7; // [rsp+20h] [rbp-40h] BYREF
+  int v8; // [rsp+28h] [rbp-38h] BYREF
+  unsigned int v9; // [rsp+30h] [rbp-30h] BYREF
+  __int64 v10; // [rsp+38h] [rbp-28h] BYREF
+  __int64 *v11; // [rsp+40h] [rbp-20h]
+  int v12; // [rsp+48h] [rbp-18h] BYREF
+  __int64 v13; // [rsp+50h] [rbp-10h] BYREF
+  __int64 *v14; // [rsp+58h] [rbp-8h]
+  wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+8h]
+  __int64 v16; // [rsp+70h] [rbp+10h] BYREF
+
+  v7 = *((_QWORD *)a1 + 1);
+  v1 = v7;
+  Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v7);
+  v8 = 0;
+  v3 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v1 + 24LL))(v1, &v8);
+  if ( v3 < 0 )
+  {
+    wil::details::in1diag3::_Log_Hr(
+      retaddr,
+      16LL,
+      (__int64)"shell\\inc\\ObjectArrayAdapter.h",
+      (const char *)(unsigned int)v3);
+  }
+  v9 = 0;
+  v10 = 0LL;
+  v11 = &v7;
+  details::ObjectArrayAdapterImpl<IImmersiveSettingsCacheNotification,Microsoft::WRL::ComPtr<IImmersiveSettingsCacheNotification>>::Iterator::GetCurrentObject(&v9);
+  v4 = (unsigned int *)&v12;
+  v13 = 0LL;
+  v12 = v8;
+  v14 = &v7;
+  while ( 1 )
+  {
+    details::ObjectArrayAdapterImpl<IImmersiveSettingsCacheNotification,Microsoft::WRL::ComPtr<IImmersiveSettingsCacheNotification>>::Iterator::GetCurrentObject(v4);
+    if ( v9 == v12 && v11 == v14 )
+    {
+      break;
+    }
+    v5 = v10;
+    v16 = v10;
+    if ( v10 )
+    {
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 8LL))(v10);
+    }
+    (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v5 + 24LL))(v5, *a1);
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v16);
+    ++v9;
+    v4 = &v9;
+  }
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v13);
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v10);
+  return Microsoft::WRL::ComPtr<IObjectArray>::InternalRelease(&v7);
+}

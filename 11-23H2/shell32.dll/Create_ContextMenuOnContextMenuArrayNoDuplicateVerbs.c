@@ -1,0 +1,47 @@
+/*
+ * XREFs of Create_ContextMenuOnContextMenuArrayNoDuplicateVerbs
+ * Callers:
+ *     ?_OnInitMenuPopup@CDefView@@AEAA_JPEAUHMENU__@@HH@Z
+ *     ?ResultsWrapIContextMenus@@YAJPEAUIDataObject@@PEAUIContextMenu@@1AEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     ??0CContextMenuOnContextMenuArrayNoDuplicateVerbs@@IEAA@XZ
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ?Initialize@CContextMenuOnContextMenuArrayNoDuplicateVerbs@@IEAAJQEAPEAUIContextMenu@@I@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall Create_ContextMenuOnContextMenuArrayNoDuplicateVerbs(
+        struct IContextMenu **a1,
+        __int64 a2,
+        __int64 a3,
+        _QWORD *a4)
+{
+  CContextMenuOnContextMenuArrayNoDuplicateVerbs *v6; // rax
+  CContextMenuOnContextMenuArrayNoDuplicateVerbs *v7; // rax
+  CContextMenuOnContextMenuArrayNoDuplicateVerbs *v8; // rbx
+  int v9; // edi
+
+  *a4 = 0LL;
+  v6 = (CContextMenuOnContextMenuArrayNoDuplicateVerbs *)operator new(
+                                                           0x100uLL,
+                                                           (const struct std::nothrow_t *)&std::nothrow);
+  if ( v6
+    && (v7 = CContextMenuOnContextMenuArrayNoDuplicateVerbs::CContextMenuOnContextMenuArrayNoDuplicateVerbs(v6),
+        (v8 = v7) != 0LL) )
+  {
+    v9 = CContextMenuOnContextMenuArrayNoDuplicateVerbs::Initialize(v7, a1);
+    if ( v9 >= 0 )
+    {
+      v9 = (**(__int64 (__fastcall ***)(CContextMenuOnContextMenuArrayNoDuplicateVerbs *, GUID *, _QWORD *))v8)(
+             v8,
+             &GUID_000214e4_0000_0000_c000_000000000046,
+             a4);
+    }
+    (*(void (__fastcall **)(CContextMenuOnContextMenuArrayNoDuplicateVerbs *))(*(_QWORD *)v8 + 16LL))(v8);
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return (unsigned int)v9;
+}

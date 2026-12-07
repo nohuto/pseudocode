@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?OnDeviceAdded@CAudioSrv@@UEAAJPEBG@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?QueueOnDeviceWorkItem@CAudioSrv@@AEAAJPEBGW4ONDEVICE_WORK_ITEM_TYPE@@K@Z
+ */
+
+__int64 __fastcall CAudioSrv::OnDeviceAdded(CAudioSrv *this, char *a2)
+{
+  return CAudioSrv::QueueOnDeviceWorkItem((__int64)this - 72, a2, 2, 0);
+}

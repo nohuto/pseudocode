@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??_ECConditionEvaluator@@UEAAPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1CConditionEvaluator@@UEAA@XZ
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z
+ */
+
+CConditionEvaluator *__fastcall CConditionEvaluator::`vector deleting destructor'(CConditionEvaluator *this, char a2)
+{
+  CConditionEvaluator::~CConditionEvaluator(this);
+  if ( (a2 & 1) != 0 )
+  {
+    operator delete(this, (const struct std::nothrow_t *)0x68);
+  }
+  return this;
+}

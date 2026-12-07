@@ -1,0 +1,433 @@
+/*
+ * XREFs of memmove
+ * Callers:
+ *     ??$read@U_POINTFIX@@@?$umptr_r@U_POINTL@@@@QEBA_NPEAU_POINTFIX@@_K_J@Z
+ *     ??0PDEVOBJ@@QEAA@PEAU_LDEV@@PEAU_devicemodeW@@PEBG22PEAXPEAU_GDIINFO@@PEAUtagDEVINFO@@HKK@Z
+ *     ??0PDEVOBJ@@QEAA@PEAUHDEV__@@K@Z
+ *     ?__DisplayDriverQueryRoutine@@YAJPEAGKPEAXK11@Z
+ *     ?__EnumDisplayQueryRoutine@@YAJPEAGKPEAXK11@Z
+ *     ?AddElement@?$CList@VCOPMProtectedOutput@@@OPM@@QEAAJPEAVCOPMProtectedOutput@@PEAK@Z
+ *     ?AddSegments@CGenericInkMarshaler@DirectComposition@@AEAAJPEBE_KPEA_N@Z
+ *     ?AddSegments@CInkMarshaler@DirectComposition@@AEAAJPEBUD2D1_INK_BEZIER_SEGMENT@@IPEA_N@Z
+ *     ?bClone@PATH_CORE@@QEAA_NAEBV1@@Z
+ *     ?bExpand@RGNCOREOBJ@@QEAA_NK@Z
+ *     ?bFastFillWrapper@RGNMEMOBJ@@AEAAHAEAVEPATHOBJ@@@Z
+ *     ?BuildBatch@CApplicationChannel@DirectComposition@@IEAA_NPEAPEAVCBatch@2@0K_NAEAVCMilCommandBatchParser@12@PEAII@Z
+ *     ?BuildManipulationInputInfo@CTouchProcessor@@QEAAXPEAUtagMANIPULATION_INPUT_INFO@@IPEBUCPointerInputFrame@@@Z
+ *     ?bUpload@RGNCOREOBJ@@QEAAHPEBJK@Z
+ *     ?bXform@EXFORMOBJ@@QEBA_NPEBU_POINTL@@PEAU2@_K@Z
+ *     ?bXform@EXFORMOBJ@@QEBA_NPEBU_VECTORL@@PEAU2@_K@Z
+ *     ?bXform@EXFORMOBJ@@QEBA_NPEBVVECTORFL@@PEAV2@_K@Z
+ *     ?CaptureDEVMODEW@@YAPEAU_devicemodeW@@REAU1@@Z
+ *     ?CaptureDriverInfo2W@@YAPEAU_DRIVER_INFO_2W@@PEAU1@@Z
+ *     ?CitpContextUserLogon@@YAJPEAU_CIT_IMPACT_CONTEXT@@PEBU_LUID@@@Z
+ *     ?CitpProcessGetProgramId@@YAJPEAUtagPROCESSINFO@@PEAU_CIT_PROGRAM_ID@@@Z
+ *     ?CitpStringDuplicate@@YAJPEAPEAGPEBG_K@Z
+ *     ?CleanUpListItemsPendingDeletion@CInteractionTrackerBindingManagerMarshaler@DirectComposition@@AEAAXPEAVCApplicationChannel@2@@Z
+ *     ?CloneLogicalCollection@@YAHPEAEKPEAKK@Z
+ *     ?CommitRimCompleteFrame@CTouchProcessor@@IEAAPEAUCPointerInputFrame@@PEAURIMCOMPLETEFRAME@@_N1@Z
+ *     ?Configure@COPMProtectedOutput@@QEAAJQEAU_DXGKMDT_OPM_CONFIGURE_PARAMETERS@@KPEBE@Z
+ *     ?Copy@CMarshaledArrayBase@DirectComposition@@IEAAJPEBX_K1K@Z
+ *     ?CopyRawDataList@CTouchProcessor@@IEAAPEAUCPointerRawData@@PEBUCPointerInputFrame@@@Z
+ *     ?CopyString@Runtime@CoreMessagingK@@SAJPEBGW4PoolTag@2@PEAPEAG@Z
+ *     ?CreateSurfacePal@@YAHVXEPALOBJ@@KKK@Z
+ *     ?DispBrokerQueryDisplayConfig@@YAJIIPEAIPEAUDISPLAYCONFIG_PATH_INFO_INTERNAL@@PEAW4DISPLAYCONFIG_TOPOLOGY_ID@@_N@Z
+ *     ?DrvCollectColorProfileForUser@@YAJPEAU_D3DKMT_ESCAPE_WIN32K_COLOR_PROFILE@@I@Z
+ *     ?DrvCreateMDEV@@YAPEAU_MDEV@@PEAU_UNICODE_STRING@@PEAU_devicemodeW@@PEAXKPEAU1@KHHPEAUD3DKMT_GETPATHSMODALITY@@@Z
+ *     ?DrvDriverExtraCallback@@YAJPEAGKPEAXK11@Z
+ *     ?DrvGetDeviceConfigurationInformation@@YAXPEAUtagGRAPHICS_DEVICE@@PEAXH@Z
+ *     ?DrvProbeAndCaptureDevmode@@YAJPEAUtagGRAPHICS_DEVICE@@PEAPEAU_devicemodeW@@PEAH2PEAU2@HHHH3@Z
+ *     ?DrvProbeAndCaptureString@@YAJPEAU_UNICODE_STRING@@PEAUAUTO_FREE_STRING@@@Z
+ *     ?DrvProcessSetDisplayConfigParameters@@YAJAEAU_D3DKMT_DISPLAY_CALLOUT_BATCH_ACTION@@IPEAUtagDESKTOP@@PEAEPEAU_DXGK_DISPLAY_SCENARIO_CONTEXT@@@Z
+ *     ?DrvProcessWin32kEscape@@YAJPEAU_D3DKMT_ESCAPE@@@Z
+ *     ?DrvRemoveAdapterLuid@@YAJU_LUID@@@Z
+ *     ?DxLddmLogProcessPrimaryLockCount@@YAXK@Z
+ *     ?EmitAddTimeEvents@CAnimationMarshaler@DirectComposition@@IEAA_NPEAPEAVCBatch@2@@Z
+ *     ?EmitApplicationIdCommand@CApplicationChannel@DirectComposition@@IEAA_NPEAPEAVCBatch@2@@Z
+ *     ?EmitCommands@CMilCommandBatchParser@CApplicationChannel@DirectComposition@@QEAA_NPEAPEAVCBatch@3@@Z
+ *     ?EmitDescriptionCommand@CApplicationChannel@DirectComposition@@IEAA_NPEAPEAVCBatch@2@@Z
+ *     ?EmitEdgyConfiguration@CManipulationMarshaler@DirectComposition@@IEAA_NPEAPEAVCBatch@2@@Z
+ *     ?EmitPropertiesUpdate@CGenericInkMarshaler@DirectComposition@@AEAA_NPEAPEAVCBatch@2@@Z
+ *     ?EmitSegmentUpdate@CGenericInkMarshaler@DirectComposition@@AEAA_NPEAPEAVCBatch@2@@Z
+ *     ?EmitSetDirtyAndBoundsRectCommand@CPrimitiveGroupMarshaler@DirectComposition@@IEAA_NPEAPEAVCBatch@2@@Z
+ *     ?EmitSetInertiaModifierAnimations@CInteractionTrackerMarshaler@DirectComposition@@AEAA_NPEAPEAVCBatch@2@@Z
+ *     ?EmitSetTrackerBindingMode@CInteractionTrackerBindingManagerMarshaler@DirectComposition@@AEAA_NPEAPEAVCBatch@2@@Z
+ *     ?EmitTable@CTableTransferEffectMarshaler@DirectComposition@@IEAA_NPEAPEAVCBatch@2@I@Z
+ *     ?EnsureTagAllocation@CDeletedNotificationList@DirectComposition@@QEAAJXZ
+ *     ?EnsureTokenBufferSize@SfmTokenArray@@AEAAJI@Z
+ *     ?FormFullImageName@@YAKPEBU_UNICODE_STRING@@PEAU1@1@Z
+ *     ?ForwardPnpNotificationToISM@CBaseInput@@CAXW4_KnownRIMDeviceKind@@PEBUDEVICEINFO@@QEAXK@Z
+ *     ?Get@CContentRects@@AEAA_NIPEAUtagRECT@@PEAI@Z
+ *     ?GetCOPPCompatibleInformation@COPMProtectedOutput@@QEAAJQEAU_DXGKMDT_OPM_COPP_COMPATIBLE_GET_INFO_PARAMETERS@@PEAU_DXGKMDT_OPM_REQUESTED_INFORMATION@@@Z
+ *     ?GetInformation@COPMProtectedOutput@@QEAAJQEAU_DXGKMDT_OPM_GET_INFO_PARAMETERS@@PEAU_DXGKMDT_OPM_REQUESTED_INFORMATION@@@Z
+ *     ?GetNotificationTokens@SfmTokenArray@@QEAAJIPEAIPEAU_D3DKMT_PRESENTHISTORYTOKEN@@@Z
+ *     ?GrantAccessHandle@Win32JobObject@@YA_NKPEAX_N@Z
+ *     ?GreProbeAndReadFromUntrustedVa@@YAXPEAX_KPEBX11@Z
+ *     ?GreProbeAndWriteToUntrustedVa@@YAXPEAX_KPEBX11@Z
+ *     ?Grow@?$CDynamicArray@E$0HHHAHDFF@@@IEAAJI@Z
+ *     ?Grow@?$CDynamicArray@I$0HHHAHDFF@@@IEAAJI@Z
+ *     ?Grow@?$CDynamicArray@PEAUContactRangeConfiguration@CInteractionConfigurationGroup@DirectComposition@@$0HHHAHDFF@@@IEAAJI@Z
+ *     ?Grow@?$CDynamicArray@PEAUInjectManipulationArgs@@$0HHHAHDFF@@@IEAAJI@Z
+ *     ?Grow@?$CDynamicArray@UPropertyInfo@?$PropertySetStorage@VCDynamicArrayDefaultTag@@VPropertySetKernelModeAllocator@@@@$0HHHAHDFF@@@IEAAJI@Z
+ *     ?Grow@CDCompDynamicArrayBase@DirectComposition@@QEAAJ_KK@Z
+ *     ?hCreateHDEV@@YAPEAUHDEV__@@PEAUtagGRAPHICS_DEVICE@@PEAU_DRV_NAMES@@PEAU_devicemodeW@@PEAXKKHHKPEAPEAU1@@Z
+ *     ?InitializeCursorGlobals@@YAJXZ
+ *     ?InitializeInputSettingsGlobals@@YAJXZ
+ *     ?InitializeSensorGlobals@@YAJXZ
+ *     ?Insert@?$CSortedVector@PEAXPEAX@NSInstrumentation@@QEAA_NAEBQEAX0@Z
+ *     ?InsertObject@CLinearObjectTableBase@DirectComposition@@QEAAJPEAXPEAI@Z
+ *     ?LookUpAndRemove@?$CSortedVector@PEAXPEAX@NSInstrumentation@@QEAA_NAEBQEAXPEAPEAX@Z
+ *     ?Marshal@CMarshaledArrayBase@DirectComposition@@IEAA_NPEAPEAVCBatch@2@IPEAKKW4MILCMD@@2_K@Z
+ *     ?MarshalArray@SendProcessor@Calling@CoreMessaging@@AEAAXPEAHPEBX@Z
+ *     ?MarshalSend@SendProcessor@Calling@CoreMessaging@@QEAAJPEAXIPEAD@Z
+ *     ?MarshalStringArray@SendProcessor@Calling@CoreMessaging@@AEAAXPEAHPEBXI@Z
+ *     ?PacketCallback@CIVChannel@@AEAAJPEAU_IVSRContext@@@Z
+ *     ?ProcessCommandBufferIterator@CApplicationChannel@DirectComposition@@IEAAJPEAXI_NPEAK@Z
+ *     ?push_back@CGenericPropertyList@DirectComposition@@QEAA_NPEAVCGenericProperty@2@@Z
+ *     ?ReadLayoutFile@@YAPEAUtagKbdLayer@@PEAUtagKBDFILE@@PEAXII@Z
+ *     ?ReAllocate@?$CSortedVector@PEAXPEAX@NSInstrumentation@@AEAA_N_K@Z
+ *     ?ReferenceDereferenceCommon@CReferenceCountedType@CReferenceTracker@NSInstrumentation@@AEAAXPEAUSCircularBuffer@123@_N@Z
+ *     ?RegisterExternalResource@CApplicationChannel@DirectComposition@@IEAAJPEAVCResourceMarshaler@2@IIW4RegistrationReason@12@@Z
+ *     ?RegisterResource@CApplicationChannel@DirectComposition@@IEAAJPEAVCResourceMarshaler@2@@Z
+ *     ?ReleaseAllReferences@CInteractionTrackerBindingManagerMarshaler@DirectComposition@@MEAAXPEAVCApplicationChannel@2@@Z
+ *     ?ReleaseAllResources@CApplicationChannel@DirectComposition@@QEAAXPEA_N@Z
+ *     ?ReleaseHandle@CLinearObjectTableBase@DirectComposition@@QEAAXI@Z
+ *     ?ReleaseResource@CApplicationChannel@DirectComposition@@QEAA_KPEAVCResourceMarshaler@2@@Z
+ *     ?ReleaseResource@CApplicationChannel@DirectComposition@@QEAAJI@Z
+ *     ?RemoveHandle@Win32JobObject@@YAXPEAXPEAU_HANDLEENTRY@@@Z
+ *     ?RemoveTrackerBindings@CInteractionTrackerBindingManagerMarshaler@DirectComposition@@QEAAXPEAVCApplicationChannel@2@I@Z
+ *     ?Reset@CInputSpace@@QEAAXPEAU1@@Z
+ *     ?ReturnResourceLifetimeTag@CResourceMarshaler@DirectComposition@@QEAAXPEAVCDeletedNotificationList@2@@Z
+ *     ?Send@ServerPorts@CoreMessagingK@@SAJPEAXDPEBXI@Z
+ *     ?SendGestureOutput@CBasePTPEngine@@IEAAXW4Action@Gesture@Payload@PTPEngineOutput@@HIPEAUPTPEnginePointerNode@@@Z
+ *     ?Serialize@CIVSerializer@@IEAAJPEAPEAXQEAX_K_N@Z
+ *     ?Set@CContentRects@@AEAA_NIPEBUtagRECT@@@Z
+ *     ?SetBufferProperty@CAnimationMarshaler@DirectComposition@@UEAAJPEAVCApplicationChannel@2@IPEBX_KPEA_N@Z
+ *     ?SetBufferProperty@CComponentTransform3DMarshaler@DirectComposition@@UEAAJPEAVCApplicationChannel@2@IPEBX_KPEA_N@Z
+ *     ?SetBufferProperty@CExpressionMarshaler@DirectComposition@@UEAAJPEAVCApplicationChannel@2@IPEBX_KPEA_N@Z
+ *     ?SetBufferProperty@CGenericMarshaler@DirectComposition@@UEAAJPEAVCApplicationChannel@2@IPEBX_KPEA_N@Z
+ *     ?SetBufferProperty@CInteractionTrackerBindingManagerMarshaler@DirectComposition@@UEAAJPEAVCApplicationChannel@2@IPEBX_KPEA_N@Z
+ *     ?SetBufferProperty@CInteractionTrackerMarshaler@DirectComposition@@UEAAJPEAVCApplicationChannel@2@IPEBX_KPEA_N@Z
+ *     ?SetBufferProperty@CManipulationMarshaler@DirectComposition@@UEAAJPEAVCApplicationChannel@2@IPEBX_KPEA_N@Z
+ *     ?SetBufferProperty@CPrimitiveGroupMarshaler@DirectComposition@@UEAAJPEAVCApplicationChannel@2@IPEBX_KPEA_N@Z
+ *     ?SetBufferProperty@CRemoteAppRenderTargetMarshaler@DirectComposition@@UEAAJPEAVCApplicationChannel@2@IPEBX_KPEA_N@Z
+ *     ?SetBufferProperty@CTableTransferEffectMarshaler@DirectComposition@@UEAAJPEAVCApplicationChannel@2@IPEBX_KPEA_N@Z
+ *     ?SetGroupedFGBoost@GroupedFGBoostProp@@SAJPEAUtagWND@@KPEAPEAU_EPROCESS@@@Z
+ *     ?SetProperties@CGenericInkMarshaler@DirectComposition@@AEAAJPEBE_KPEA_N@Z
+ *     ?SetRemarshalingFlags@CInteractionTrackerBindingManagerMarshaler@DirectComposition@@MEAA_NXZ
+ *     ?SetSegments@CInkMarshaler@DirectComposition@@AEAAJIPEBUD2D1_INK_BEZIER_SEGMENT@@IPEA_N@Z
+ *     ?SpiGetStickyKeys@@YAHKPEAX@Z
+ *     ?SpiSetAccessTimeOut@@YAHKPEAXHHPEAH@Z
+ *     ?SpiSetFilterKeys@@YAHKPEAXHHPEAH@Z
+ *     ?SpiSetStickyKeys@@YAHKPEAXHHPEAH@Z
+ *     ?SpiSetToggleKeys@@YAHKPEAXHHPEAH@Z
+ *     ?StubDispEnablePDEV@@YAPEAUDHPDEV__@@PEAU_devicemodeW@@PEAGKPEAPEAUHSURF__@@KPEAKKPEAUtagDEVINFO@@PEAUHDEV__@@1PEAX@Z
+ *     ?TransferTokens@SfmTokenArray@@QEAAJPEAV1@@Z
+ *     ?UpdateDisplayMode@PDEVOBJ@@QEAAHPEAU_devicemodeW@@@Z
+ *     ?UploadForFloodFill@RGNCOREOBJ@@QEAAJPEBJKPEAJK@Z
+ *     ?vCopy@RGNCOREOBJ@@QEBAXAEBV1@@Z
+ *     ?vCopyTo@DC@@QEAAXAEAVXDCOBJ@@@Z
+ *     AllocAce
+ *     CheckDesktopPolicy
+ *     CreateNewEventEntry
+ *     CreateProp
+ *     DCompositionNotifyPendingPresent
+ *     DrvBuildDevmodeList
+ *     DrvEnumDisplayDevices
+ *     DrvEnumDisplaySettings
+ *     DrvGetDisplayDriverNames
+ *     DrvGetDisplayDriverParameters
+ *     DrvUpdateDisplayDriverParameters
+ *     FastGetProfileIntFromID
+ *     FastGetProfileIntsW
+ *     FastGetProfileKeysW
+ *     FastGetProfileStringFromIDW
+ *     FastGetProfileValue
+ *     FastUpdateWinIni
+ *     FastWriteProfileValue
+ *     InitDisplayBrokerMessage_DispBroker::AlpcDatagram_1___lambda_0389f40e646f18740e1f12cb9d5b37a1__&DrvSampleDisplayState_
+ *     InitDisplayBrokerMessage_DispBroker::AlpcDatagram_5___lambda_875a4a1f2c10e7b2fa0649a176de5115__&DrvSampleDisplayState_
+ *     InitDisplayBrokerMessage_DispBroker::AlpcRequest_7___lambda_cc443f55816a528e59093b1569cde5ac__&DrvSampleDisplayState_
+ *     InitializeTelemetryAssertsKMWorkerInternal
+ *     InitScancodeMap
+ *     InitSystemThread
+ *     InsertModecapList
+ *     memcpy_s
+ *     NtDCompositionGetDeletedResources
+ *     NtDCompositionGetFrameLegacyTokens
+ *     NtDCompositionWaitForCompositorClock
+ *     NtGdiConfigureOPMProtectedOutput
+ *     NtGdiExtCreateRegion
+ *     NtGdiGetCertificate
+ *     NtGdiGetCertificateByHandle
+ *     NtGdiGetRegionData
+ *     NtGdiOpenDCW
+ *     NtGdiPolyPolyDraw
+ *     NtMITSynthesizeTouchInput
+ *     NtRIMDeviceIoControl
+ *     NtSetShellCursorState
+ *     NtUserDisplayConfigGetDeviceInfo
+ *     NtUserInitializeGenericHidInjection
+ *     NtUserInjectDeviceInput
+ *     NtUserSetFeatureReportResponse
+ *     NtUserSystemParametersInfo
+ *     NtUserToUnicodeEx
+ *     PREALLOCMEM2
+ *     RIMAllocateAsyncInputWorkItem
+ *     RIMAssignPreparsedData
+ *     rimCopyInstancePathFromRimDev
+ *     rimFindOtherQueuedFrames
+ *     rimGetCompleteFrameAndReleaseHoldingFrame
+ *     rimGetCompleteFrameFromIVCompleteFrame
+ *     RIMGetDevicePreparsedDataLockfree
+ *     RIMGetProductString
+ *     RIMIDE_InitializePointerDeviceInjection
+ *     RIMIDE_InjectGenericHidInput
+ *     RIMIDECreateHIDDesc
+ *     RIMInjectInput
+ *     rimObsCopyMessage
+ *     rimProcessInput
+ *     rimQueueApiSetHidRawInputAsyncWorkItem
+ *     rimStoreRawDataBlock
+ *     RtlCopyVolatileMemory
+ *     RtlLoadStringOrError
+ *     RtlMoveVolatileMemory
+ *     SafelyCopyKernelModeDataToUserModeData__DXGKMDT_OPM_REQUESTED_INFORMATION_
+ *     SafelyCopyUserModeDataToKernelModeData__DXGKMDT_OPM_CONFIGURE_PARAMETERS_
+ *     SafelyCopyUserModeDataToKernelModeData__DXGKMDT_OPM_COPP_COMPATIBLE_GET_INFO_PARAMETERS_
+ *     SafelyCopyUserModeDataToKernelModeData__DXGKMDT_OPM_GET_INFO_PARAMETERS_
+ *     SendShellClipChanged
+ *     SetHandleFlag
+ *     UserAllocDefaultCompositionSecurityDescriptor
+ *     UserCaptureSid
+ *     UserPostNKAPCBuffer
+ *     UserReAllocPool
+ *     UserReAllocPoolWithQuota
+ *     WppTraceCallback
+ *     xxxCreateThreadInfo
+ *     xxxSystemParametersInfo
+ *     xxxUserChangeDisplaySettings
+ * Callees:
+ *     <none>
+ */
+
+void *__cdecl memmove(void *a1, const void *Src, size_t Size)
+{
+  void *result; // rax
+  __int64 v4; // r11
+  __int64 v5; // rdx
+  __int128 v6; // xmm1
+  bool v7; // cf
+  signed __int64 v8; // rdx
+  char v9; // r11
+  _BYTE *v10; // rcx
+  char v11; // r11
+  char *v12; // r11
+  signed __int64 v13; // rdx
+  __m128 v14; // xmm0
+  unsigned __int64 v15; // rcx
+  unsigned __int64 v16; // rcx
+  __m128 v17; // xmm1
+  unsigned __int64 v18; // r8
+  unsigned __int64 v19; // r9
+  __int128 v20; // xmm1
+  __int128 v21; // xmm2
+  __int128 v22; // xmm3
+  __m128 v23; // xmm4
+  unsigned __int64 j; // r9
+  unsigned __int64 v25; // r8
+  unsigned __int64 v26; // r9
+  __m128 v27; // xmm1
+  __m128 v28; // xmm2
+  __m128 v29; // xmm3
+  __m128 v30; // xmm4
+  char *v31; // rcx
+  __int128 v32; // xmm0
+  unsigned __int64 v33; // rcx
+  size_t v34; // r8
+  _OWORD *v35; // r11
+  __int128 v36; // xmm1
+  size_t v37; // r9
+  __int128 v38; // xmm1
+  __int128 v39; // xmm2
+  __int128 v40; // xmm3
+  __int128 v41; // xmm4
+  size_t i; // r9
+  size_t v43; // r8
+
+  result = a1;
+  if ( Size < 8 )
+  {
+    if ( Size )
+    {
+      v7 = Src < a1;
+      v8 = (_BYTE *)Src - (_BYTE *)a1;
+      if ( v7 )
+      {
+        v10 = (char *)a1 + Size;
+        do
+        {
+          v11 = v10[v8 - 1];
+          --v10;
+          --Size;
+          *v10 = v11;
+        }
+        while ( Size );
+      }
+      else
+      {
+        do
+        {
+          v9 = *((_BYTE *)a1 + v8);
+          a1 = (char *)a1 + 1;
+          --Size;
+          *((char *)a1 - 1) = v9;
+        }
+        while ( Size );
+      }
+    }
+  }
+  else if ( Size > 0x10 )
+  {
+    if ( Size > 0x20 )
+    {
+      v12 = (char *)Src + Size;
+      v7 = Src < a1;
+      v13 = (_BYTE *)Src - (_BYTE *)a1;
+      if ( v7 && v12 > a1 )
+      {
+        v31 = (char *)a1 + Size;
+        v32 = *(_OWORD *)&v31[v13 - 16];
+        v33 = (unsigned __int64)(v31 - 16);
+        v34 = Size - 16;
+        if ( (v33 & 0xF) != 0 )
+        {
+          v35 = (_OWORD *)v33;
+          v33 &= 0xFFFFFFFFFFFFFFF0uLL;
+          v36 = *(_OWORD *)(v33 + v13);
+          *v35 = v32;
+          v32 = v36;
+          v34 = v33 - (_QWORD)result;
+        }
+        v37 = v34 >> 6;
+        if ( v34 >> 6 )
+        {
+          v34 &= 0x3Fu;
+          do
+          {
+            v38 = *(_OWORD *)(v33 + v13 - 16);
+            v39 = *(_OWORD *)(v33 + v13 - 32);
+            v40 = *(_OWORD *)(v33 + v13 - 48);
+            v41 = *(_OWORD *)(v33 + v13 - 64);
+            *(_OWORD *)v33 = v32;
+            v33 -= 64LL;
+            --v37;
+            *(_OWORD *)(v33 + 48) = v38;
+            *(_OWORD *)(v33 + 32) = v39;
+            *(_OWORD *)(v33 + 16) = v40;
+            v32 = v41;
+          }
+          while ( v37 );
+        }
+        for ( i = v34 >> 4; i; --i )
+        {
+          *(_OWORD *)v33 = v32;
+          v32 = *(_OWORD *)(v33 + v13 - 16);
+          v33 -= 16LL;
+        }
+        v43 = v34 & 0xF;
+        if ( v43 )
+        {
+          *(_OWORD *)(v33 - v43) = *(_OWORD *)(v33 - v43 + v13);
+        }
+        *(_OWORD *)v33 = v32;
+      }
+      else
+      {
+        v14 = *(__m128 *)((char *)a1 + v13);
+        v15 = (unsigned __int64)a1 + 16;
+        if ( (v15 & 0xF) != 0 )
+        {
+          v16 = v15 & 0xFFFFFFFFFFFFFFF0uLL;
+          v17 = *(__m128 *)(v16 + v13);
+          *(__m128 *)result = v14;
+          v14 = v17;
+          v15 = v16 + 16;
+        }
+        v18 = (unsigned __int64)result + Size - v15;
+        v19 = v18 >> 6;
+        if ( v18 >> 6 )
+        {
+          if ( v19 > 0x1000 )
+          {
+            v26 = v18 >> 6;
+            v18 &= 0x3Fu;
+            _mm_prefetch((const char *)(v15 + v13 + 64), 0);
+            do
+            {
+              v27 = *(__m128 *)(v15 + v13);
+              v28 = *(__m128 *)(v15 + v13 + 16);
+              v29 = *(__m128 *)(v15 + v13 + 32);
+              v30 = *(__m128 *)(v15 + v13 + 48);
+              _mm_stream_ps((float *)(v15 - 16), v14);
+              v15 += 64LL;
+              _mm_prefetch((const char *)(v15 + v13 + 64), 0);
+              --v26;
+              _mm_stream_ps((float *)(v15 - 64), v27);
+              _mm_stream_ps((float *)(v15 - 48), v28);
+              _mm_stream_ps((float *)(v15 - 32), v29);
+              v14 = v30;
+            }
+            while ( v26 );
+            _mm_sfence();
+          }
+          else
+          {
+            v18 &= 0x3Fu;
+            do
+            {
+              v20 = *(_OWORD *)(v15 + v13);
+              v21 = *(_OWORD *)(v15 + v13 + 16);
+              v22 = *(_OWORD *)(v15 + v13 + 32);
+              v23 = *(__m128 *)(v15 + v13 + 48);
+              *(__m128 *)(v15 - 16) = v14;
+              v15 += 64LL;
+              --v19;
+              *(_OWORD *)(v15 - 64) = v20;
+              *(_OWORD *)(v15 - 48) = v21;
+              *(_OWORD *)(v15 - 32) = v22;
+              v14 = v23;
+            }
+            while ( v19 );
+          }
+        }
+        for ( j = v18 >> 4; j; --j )
+        {
+          *(__m128 *)(v15 - 16) = v14;
+          v14 = *(__m128 *)(v15 + v13);
+          v15 += 16LL;
+        }
+        v25 = v18 & 0xF;
+        if ( v25 )
+        {
+          *(_OWORD *)(v15 + v25 - 16) = *(_OWORD *)(v15 + v25 - 16 + v13);
+        }
+        *(__m128 *)(v15 - 16) = v14;
+      }
+    }
+    else
+    {
+      v6 = *(_OWORD *)((char *)Src + Size - 16);
+      *(_OWORD *)a1 = *(_OWORD *)Src;
+      *(_OWORD *)((char *)a1 + Size - 16) = v6;
+    }
+  }
+  else
+  {
+    v4 = *(_QWORD *)Src;
+    v5 = *(_QWORD *)((char *)Src + Size - 8);
+    *(_QWORD *)a1 = v4;
+    *(_QWORD *)((char *)a1 + Size - 8) = v5;
+  }
+  return result;
+}

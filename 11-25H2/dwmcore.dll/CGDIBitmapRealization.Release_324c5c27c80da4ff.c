@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?Release@CGDIBitmapRealization@@WBFA@EAAKXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Release@CDxHandleYUVBitmapRealization@@UEAAKXZ
+ */
+
+__int64 __fastcall CGDIBitmapRealization::Release(__int64 a1)
+{
+  return CDxHandleYUVBitmapRealization::Release((CDxHandleYUVBitmapRealization *)(a1 - 336));
+}

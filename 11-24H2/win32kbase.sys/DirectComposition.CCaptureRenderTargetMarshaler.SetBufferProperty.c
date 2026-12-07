@@ -1,0 +1,43 @@
+/*
+ * XREFs of ?SetBufferProperty@CCaptureRenderTargetMarshaler@DirectComposition@@UEAAJPEAVCApplicationChannel@2@IPEBX_KPEA_N@Z
+ * Callers:
+ *     ?SetBufferProperty@CVirtualMonitorCaptureRenderTargetMarshaler@DirectComposition@@UEAAJPEAVCApplicationChannel@2@IPEBX_KPEA_N@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall DirectComposition::CCaptureRenderTargetMarshaler::SetBufferProperty(
+        DirectComposition::CCaptureRenderTargetMarshaler *this,
+        struct DirectComposition::CApplicationChannel *a2,
+        int a3,
+        __int64 *a4,
+        unsigned __int64 a5,
+        bool *a6)
+{
+  unsigned int v6; // edx
+  __int64 v8; // rax
+  __int64 v9; // rcx
+
+  v6 = 0;
+  *a6 = 0;
+  if ( a3 == 2 )
+  {
+    if ( a5 == 8 )
+    {
+      v9 = *a4;
+      *((_DWORD *)this + 4) |= 0x80u;
+      *(_QWORD *)((char *)this + 60) = v9;
+      goto LABEL_8;
+    }
+  }
+  else if ( a3 == 12 && a5 == 8 )
+  {
+    v8 = *a4;
+    *((_DWORD *)this + 4) |= 0x10000u;
+    *((_QWORD *)this + 18) = v8;
+LABEL_8:
+    *a6 = 1;
+    return v6;
+  }
+  return (unsigned int)-1073741811;
+}

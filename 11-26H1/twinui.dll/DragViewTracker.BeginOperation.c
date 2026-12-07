@@ -1,0 +1,75 @@
+/*
+ * XREFs of ?BeginOperation@DragViewTracker@@UEAAJAEBU_GUID@@PEAUIImmersiveApplication@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??4?$ComPtr@UIImmersiveApplication@@@WRL@Microsoft@@QEAAAEAV012@PEAUIImmersiveApplication@@@Z
+ *     ?AcquireSRWLockExclusive@wil@@YA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@1@PEAU_RTL_SRWLOCK@@@Z
+ *     ?HasOperation@DragViewTracker@@UEAAJAEBU_GUID@@PEAH@Z
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     ?InternalUnlock@SyncLockExclusive@Details@Wrappers@WRL@Microsoft@@AEAAXXZ
+ *     ?push_back@?$vector@UDragDropOperationInfo@DragViewTracker@@V?$allocator@UDragDropOperationInfo@DragViewTracker@@@std@@@std@@QEAAXAEBUDragDropOperationInfo@DragViewTracker@@@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall DragViewTracker::BeginOperation(
+        DragViewTracker *this,
+        const struct _GUID *a2,
+        struct IImmersiveApplication *a3)
+{
+  int HasOperation; // eax
+  unsigned int v7; // ebx
+  const char *v9; // r9
+  RTL_SRWLOCK *v10; // [rsp+20h] [rbp-58h] BYREF
+  struct _GUID v11; // [rsp+28h] [rbp-50h] BYREF
+  __int64 v12; // [rsp+38h] [rbp-40h] BYREF
+  int v13; // [rsp+40h] [rbp-38h]
+  __int64 v14; // [rsp+44h] [rbp-34h]
+  wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
+
+  LODWORD(v10) = 0;
+  HasOperation = DragViewTracker::HasOperation((RTL_SRWLOCK *)this, a2, (int *)&v10);
+  v7 = HasOperation;
+  if ( HasOperation >= 0 )
+  {
+    if ( !(_DWORD)v10 )
+    {
+      v12 = 0LL;
+      v13 = 0;
+      v14 = 0LL;
+      v11 = *a2;
+      Microsoft::WRL::ComPtr<IImmersiveApplication>::operator=(&v12, (__int64)a3);
+      wil::AcquireSRWLockExclusive(&v10, (RTL_SRWLOCK *)this + 9);
+      try
+      {
+        std::vector<DragViewTracker::DragDropOperationInfo>::push_back(
+          (__int64 *)this + 6,
+          (const struct DragViewTracker::DragDropOperationInfo *)&v11);
+        Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v10);
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v12);
+      }
+      catch ( ... )
+      {
+        LODWORD(v10) = wil::details::in1diag3::Return_CaughtException(
+                         retaddr,
+                         (void *)0x5D,
+                         (__int64)"shell\\twinui\\dragdrop\\lib\\dragview.cpp",
+                         v9);
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v12);
+        return (unsigned int)v10;
+      }
+    }
+    return 0LL;
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      77LL,
+      (__int64)"shell\\twinui\\dragdrop\\lib\\dragview.cpp",
+      (const char *)(unsigned int)HasOperation);
+    return v7;
+  }
+}

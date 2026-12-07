@@ -1,0 +1,296 @@
+/*
+ * XREFs of ?ControlGainedHelper@CompactOverlayPositioner@@AEAAJPEAUIApplicationView@@0@Z
+ * Callers:
+ *     ?ControlGainedForActivation@CompactOverlayPositioner@@UEAAJPEAUIApplicationView@@W4SHELL_POSITIONER_TYPE@@PEAUIUnknown@@@Z
+ *     ?ControlGainedHelper@CompactOverlayPositioner@@AEAAJPEAUIObjectArray@@@Z
+ *     ?InitializePosition@CompactOverlayPositioner@@UEAAJPEAUIApplicationView@@PEAUIUnknown@@PEAUIPresentationRequestedArgs@@0@Z
+ * Callees:
+ *     ?EnsureCompactOverlayWindowStored@CompactOverlayPositioner@@AEAAJPEAUIApplicationView@@PEAUHWND__@@@Z
+ *     ?GetCompactOverlayWindowPositions@CompactOverlayPositioner@@AEAAJPEAUIImmersiveMonitor@@PEAUIApplicationView@@AEAV?$vector@UCRect@Geometry@@V?$allocator@UCRect@Geometry@@@std@@@std@@@Z
+ *     ?GetViewSizeConstraints@CompactOverlayPositioner@@AEAAJPEAUIApplicationView@@PEAW4CompactOverlaySizeConstraints@ViewModePreferencesHelpers@@@Z
+ *     ?GetWindowForView@ApplicationViewHelpers@@YAPEAUHWND__@@PEAUIApplicationView@@@Z
+ *     ?InternalAddRef@?$ComPtr@UIWindowingEnvironmentConfig@@@WRL@Microsoft@@IEBAXXZ
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     ?InternalRelease@?$ComPtr@UIShellTargetingTracker@@@WRL@Microsoft@@IEAAKXZ
+ *     ?MoveViewsToMonitor@CompactOverlayPositioner@@AEAAJPEAUIImmersiveMonitor@@AEAV?$vector@UViewSizePair@@V?$allocator@UViewSizePair@@@std@@@std@@AEAV?$vector@UCRect@Geometry@@V?$allocator@UCRect@Geometry@@@std@@@4@_N3@Z
+ *     ?push_back@?$vector@UViewSizePair@@V?$allocator@UViewSizePair@@@std@@@std@@QEAAX$$QEAUViewSizePair@@@Z
+ *     ?ResizeToMonitorConstraints@CompactOverlayPositioner@@AEAAJPEAUIImmersiveMonitor@@PEAUtagSIZE@@W4CompactOverlaySizeConstraints@ViewModePreferencesHelpers@@@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=4
+__int64 __fastcall CompactOverlayPositioner::ControlGainedHelper(
+        CompactOverlayPositioner *this,
+        struct IUnknown *a2,
+        struct IApplicationView *a3)
+{
+  int v6; // eax
+  unsigned int v7; // ebx
+  __int64 (__fastcall *v9)(struct IApplicationView *, struct IImmersiveMonitor **); // rbx
+  int ViewSizeConstraints; // eax
+  __int64 v11; // rdx
+  ULONG (__cdecl *AddRef)(IUnknown *); // rbx
+  struct IUnknown *v13; // r8
+  struct IImmersiveMonitor *v14; // rdx
+  CompactOverlayPositioner *v15; // rcx
+  int CompactOverlayWindowPositions; // eax
+  int v17; // r15d
+  __int64 v18; // rsi
+  __int64 *j; // rbx
+  int v20; // eax
+  __int64 *k; // rbx
+  int v22; // eax
+  struct IApplicationView *v23; // rdx
+  __int64 *m; // rbx
+  HWND WindowForView; // rax
+  __int64 v26; // rsi
+  __int64 *n; // rbx
+  __int64 v28; // rsi
+  __int64 *i; // rbx
+  struct IImmersiveMonitor *v30; // [rsp+30h] [rbp-A8h] BYREF
+  __int64 v31; // [rsp+38h] [rbp-A0h] BYREF
+  unsigned int v32; // [rsp+40h] [rbp-98h] BYREF
+  __int128 v33; // [rsp+48h] [rbp-90h] BYREF
+  __int64 v34; // [rsp+58h] [rbp-80h]
+  int v35; // [rsp+60h] [rbp-78h] BYREF
+  __int128 v36; // [rsp+68h] [rbp-70h] BYREF
+  __int64 v37; // [rsp+78h] [rbp-60h]
+  int v38; // [rsp+80h] [rbp-58h] BYREF
+  __int64 v39[2]; // [rsp+88h] [rbp-50h] BYREF
+  __int128 v40; // [rsp+98h] [rbp-40h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+D8h] [rbp+0h]
+
+  v35 = 0;
+  v6 = ((__int64 (__fastcall *)(struct IUnknown *, int *))a2->lpVtbl[9].QueryInterface)(a2, &v35);
+  v7 = v6;
+  if ( v6 < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      1044LL,
+      (__int64)"shell\\twinui\\compactoverlay\\lib\\positioner\\compactoverlaypositioner.cpp",
+      (const char *)(unsigned int)v6);
+    return v7;
+  }
+  v30 = 0LL;
+  if ( !a3 || v35 )
+  {
+    AddRef = a2->lpVtbl[3].AddRef;
+    Microsoft::WRL::ComPtr<IShellTargetingTracker>::InternalRelease((__int64 *)&v30);
+    ViewSizeConstraints = ((__int64 (__fastcall *)(struct IUnknown *, struct IImmersiveMonitor **))AddRef)(a2, &v30);
+    v7 = ViewSizeConstraints;
+    if ( ViewSizeConstraints < 0 )
+    {
+      v11 = 1054LL;
+      goto LABEL_10;
+    }
+  }
+  else
+  {
+    v9 = *(__int64 (__fastcall **)(struct IApplicationView *, struct IImmersiveMonitor **))(*(_QWORD *)a3 + 80LL);
+    Microsoft::WRL::ComPtr<IShellTargetingTracker>::InternalRelease((__int64 *)&v30);
+    ViewSizeConstraints = v9(a3, &v30);
+    v7 = ViewSizeConstraints;
+    if ( ViewSizeConstraints < 0 )
+    {
+      v11 = 1050LL;
+LABEL_10:
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        v11,
+        (__int64)"shell\\twinui\\compactoverlay\\lib\\positioner\\compactoverlaypositioner.cpp",
+        (const char *)(unsigned int)ViewSizeConstraints);
+LABEL_46:
+      Microsoft::WRL::ComPtr<IShellTargetingTracker>::InternalRelease((__int64 *)&v30);
+      return v7;
+    }
+  }
+  v31 = 0LL;
+  ViewSizeConstraints = (*(__int64 (__fastcall **)(char *, struct IUnknown *, __int64 *, int *))(*((_QWORD *)this + 13)
+                                                                                               + 40LL))(
+                          (char *)this + 104,
+                          a2,
+                          &v31,
+                          &v38);
+  v7 = ViewSizeConstraints;
+  if ( ViewSizeConstraints < 0 )
+  {
+    v11 = 1061LL;
+    goto LABEL_10;
+  }
+  if ( !v38 || (int)v31 <= 0 || SHIDWORD(v31) <= 0 )
+  {
+    v40 = 0LL;
+    ViewSizeConstraints = (*(__int64 (__fastcall **)(struct IImmersiveMonitor *, __int128 *))(*(_QWORD *)v30 + 72LL))(
+                            v30,
+                            &v40);
+    v7 = ViewSizeConstraints;
+    if ( ViewSizeConstraints < 0 )
+    {
+      v11 = 1066LL;
+      goto LABEL_10;
+    }
+    LODWORD(v31) = (DWORD2(v40) - (int)v40) / 4;
+    HIDWORD(v31) = (HIDWORD(v40) - DWORD1(v40)) / 4;
+  }
+  ViewSizeConstraints = CompactOverlayPositioner::GetViewSizeConstraints(
+                          this,
+                          a2,
+                          (enum ViewModePreferencesHelpers::CompactOverlaySizeConstraints *)&v32);
+  v7 = ViewSizeConstraints;
+  if ( ViewSizeConstraints < 0 )
+  {
+    v11 = 1071LL;
+    goto LABEL_10;
+  }
+  ViewSizeConstraints = CompactOverlayPositioner::ResizeToMonitorConstraints(this, v30, (int *)&v31, v32);
+  v7 = ViewSizeConstraints;
+  if ( ViewSizeConstraints < 0 )
+  {
+    v11 = 1072LL;
+    goto LABEL_10;
+  }
+  v33 = 0LL;
+  v34 = 0LL;
+  try
+  {
+    v39[0] = (__int64)a2;
+    Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(v39);
+    v39[1] = v31;
+    std::vector<ViewSizePair>::push_back((__int64 *)&v33, v39);
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(v39);
+    v36 = 0LL;
+    v37 = 0LL;
+    v13 = a2;
+    v14 = v30;
+    v15 = this;
+  }
+  catch ( ... )
+  {
+    v32 = wil::details::in1diag3::Return_CaughtException(
+            retaddr,
+            (void *)0x438,
+            (__int64)"shell\\twinui\\compactoverlay\\lib\\positioner\\compactoverlaypositioner.cpp",
+            (const char *)&v36);
+    v28 = v33;
+    if ( (_QWORD)v33 )
+    {
+      for ( i = (__int64 *)v33; i != *((__int64 **)&v33 + 1); i += 2 )
+      {
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(i);
+      }
+      operator delete(v28);
+    }
+    Microsoft::WRL::ComPtr<IShellTargetingTracker>::InternalRelease((__int64 *)&v30);
+    return v32;
+  }
+  CompactOverlayWindowPositions = CompactOverlayPositioner::GetCompactOverlayWindowPositions(
+                                    (__int64)v15,
+                                    (__int64)v14,
+                                    v13,
+                                    (__int64 *)&v36);
+  v17 = CompactOverlayWindowPositions;
+  if ( CompactOverlayWindowPositions < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      1083LL,
+      (__int64)"shell\\twinui\\compactoverlay\\lib\\positioner\\compactoverlaypositioner.cpp",
+      (const char *)(unsigned int)CompactOverlayWindowPositions);
+    if ( (_QWORD)v36 )
+    {
+      operator delete(v36);
+      v36 = 0LL;
+      v37 = 0LL;
+    }
+    v18 = v33;
+    if ( !(_QWORD)v33 )
+    {
+      goto LABEL_45;
+    }
+    for ( j = (__int64 *)v33; j != *((__int64 **)&v33 + 1); j += 2 )
+    {
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(j);
+    }
+LABEL_44:
+    operator delete(v18);
+LABEL_45:
+    v7 = v17;
+    goto LABEL_46;
+  }
+  v20 = CompactOverlayPositioner::MoveViewsToMonitor((__int64)this, v30, &v33, (__int64 *)&v36, 1, 0);
+  v17 = v20;
+  if ( v20 < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      1084LL,
+      (__int64)"shell\\twinui\\compactoverlay\\lib\\positioner\\compactoverlaypositioner.cpp",
+      (const char *)(unsigned int)v20);
+    if ( (_QWORD)v36 )
+    {
+      operator delete(v36);
+      v36 = 0LL;
+      v37 = 0LL;
+    }
+    v18 = v33;
+    if ( !(_QWORD)v33 )
+    {
+      goto LABEL_45;
+    }
+    for ( k = (__int64 *)v33; k != *((__int64 **)&v33 + 1); k += 2 )
+    {
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(k);
+    }
+    goto LABEL_44;
+  }
+  v22 = ((__int64 (__fastcall *)(struct IUnknown *, _QWORD))a2->lpVtbl[18].QueryInterface)(a2, 0LL);
+  v17 = v22;
+  if ( v22 < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      1087LL,
+      (__int64)"shell\\twinui\\compactoverlay\\lib\\positioner\\compactoverlaypositioner.cpp",
+      (const char *)(unsigned int)v22);
+    if ( (_QWORD)v36 )
+    {
+      operator delete(v36);
+      v36 = 0LL;
+      v37 = 0LL;
+    }
+    v18 = v33;
+    if ( !(_QWORD)v33 )
+    {
+      goto LABEL_45;
+    }
+    for ( m = (__int64 *)v33; m != *((__int64 **)&v33 + 1); m += 2 )
+    {
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(m);
+    }
+    goto LABEL_44;
+  }
+  WindowForView = (HWND)ApplicationViewHelpers::GetWindowForView(
+                          (__int64 (__fastcall ***)(ApplicationViewHelpers *, GUID *, __int64 *))a2,
+                          v23);
+  CompactOverlayPositioner::EnsureCompactOverlayWindowStored(this, (struct IApplicationView *)a2, WindowForView);
+  if ( (_QWORD)v36 )
+  {
+    operator delete(v36);
+    v36 = 0LL;
+    v37 = 0LL;
+  }
+  v26 = v33;
+  if ( (_QWORD)v33 )
+  {
+    for ( n = (__int64 *)v33; n != *((__int64 **)&v33 + 1); n += 2 )
+    {
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(n);
+    }
+    operator delete(v26);
+  }
+  Microsoft::WRL::ComPtr<IShellTargetingTracker>::InternalRelease((__int64 *)&v30);
+  return 0LL;
+}

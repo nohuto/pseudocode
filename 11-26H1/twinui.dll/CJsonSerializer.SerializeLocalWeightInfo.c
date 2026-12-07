@@ -1,0 +1,153 @@
+/*
+ * XREFs of ?SerializeLocalWeightInfo@CJsonSerializer@@QEAAJPEAUIObjectArray@@NPEAPEAG@Z
+ * Callers:
+ *     _lambda_08dcb6601af1a7513701b4ad78028994_::operator()
+ * Callees:
+ *     ??$ActivateInstance@V?$ComPtr@UIJsonObject@Json@Data@Windows@@@WRL@Microsoft@@@Foundation@Windows@@YAJPEAUHSTRING__@@V?$ComPtrRef@V?$ComPtr@UIJsonObject@Json@Data@Windows@@@WRL@Microsoft@@@Details@WRL@Microsoft@@@Z
+ *     ?_AddObjectToArray@CJsonSerializer@@AEAAJPEAUIJsonObject@Json@Data@Windows@@PEAUIJsonArray@345@@Z
+ *     ?_CreateAndSetNumberValue@CJsonSerializer@@AEAAJPEBGNPEAUIJsonObject@Json@Data@Windows@@@Z
+ *     ?_CreateAndSetObjectValue@CJsonSerializer@@AEAAJPEBGPEAUIJsonObject@Json@Data@Windows@@1@Z
+ *     ?_CreateAndSetStringValue@CJsonSerializer@@AEAAJPEBG0PEAUIJsonObject@Json@Data@Windows@@@Z
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ
+ *     ?CreateReference@HStringReference@Wrappers@WRL@Microsoft@@AEAAXPEBGII@Z
+ *     ?GetEmptyJsonArray@CJsonSerializer@@QEAAJPEAPEAUIJsonArray@Json@Data@Windows@@@Z
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     ?StringifyJsonArray@CJsonSerializer@@QEAAJPEAUIJsonArray@Json@Data@Windows@@PEAPEAG@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CJsonSerializer::SerializeLocalWeightInfo(
+        CJsonSerializer *this,
+        struct IObjectArray *a2,
+        double a3,
+        const wchar_t **a4)
+{
+  CJsonSerializer *v7; // rcx
+  int EmptyJsonArray; // ebx
+  struct IObjectArrayVtbl *lpVtbl; // rax
+  unsigned int v10; // esi
+  CJsonSerializer *v11; // rcx
+  struct IObjectArrayVtbl *v12; // rax
+  HRESULT (__stdcall *GetAt)(IObjectArray *, UINT, const IID *const, void **); // rbx
+  __int64 v14; // rbx
+  __int64 (__fastcall *v15)(__int64, HSTRING_HEADER *); // rdi
+  __int64 v16; // rbx
+  __int64 (__fastcall *v17)(__int64, struct Windows::Data::Json::IJsonObject **); // rdi
+  CJsonSerializer *v18; // rcx
+  CJsonSerializer *v19; // rcx
+  struct Windows::Data::Json::IJsonObject *v21; // [rsp+38h] [rbp-39h] BYREF
+  unsigned int v22; // [rsp+40h] [rbp-31h] BYREF
+  __int64 v23; // [rsp+48h] [rbp-29h] BYREF
+  struct Windows::Data::Json::IJsonArray *v24; // [rsp+50h] [rbp-21h] BYREF
+  struct Windows::Data::Json::IJsonObject *v25; // [rsp+58h] [rbp-19h] BYREF
+  HSTRING_HEADER hstringHeader; // [rsp+60h] [rbp-11h] BYREF
+  __int64 v27; // [rsp+78h] [rbp+7h]
+
+  *a4 = 0LL;
+  v24 = 0LL;
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v24);
+  EmptyJsonArray = CJsonSerializer::GetEmptyJsonArray(v7, &v24);
+  if ( EmptyJsonArray >= 0 )
+  {
+    v21 = 0LL;
+    v27 = 0LL;
+    Microsoft::WRL::Wrappers::HStringReference::CreateReference(
+      &hstringHeader,
+      L"Windows.Data.Json.JsonObject",
+      0x1Du,
+      0x1Cu);
+    EmptyJsonArray = Windows::Foundation::ActivateInstance<Microsoft::WRL::ComPtr<Windows::Data::Json::IJsonObject>>(
+                       v27,
+                       (__int64 *)&v21);
+    if ( EmptyJsonArray >= 0 )
+    {
+      EmptyJsonArray = CJsonSerializer::_CreateAndSetStringValue(this, L"T", L"D.LocalContents", v21);
+      if ( EmptyJsonArray >= 0 )
+      {
+        EmptyJsonArray = CJsonSerializer::_CreateAndSetStringValue(this, L"Service", L"Bing", v21);
+        if ( EmptyJsonArray >= 0 )
+        {
+          EmptyJsonArray = CJsonSerializer::_CreateAndSetStringValue(this, L"Scenario", L"LocalContentRanking", v21);
+          if ( EmptyJsonArray >= 0 )
+          {
+            EmptyJsonArray = CJsonSerializer::_CreateAndSetNumberValue(this, L"SizeThreshold", a3, v21);
+            if ( EmptyJsonArray >= 0 )
+            {
+              lpVtbl = a2->lpVtbl;
+              v22 = 0;
+              v10 = 0;
+              EmptyJsonArray = ((__int64 (__fastcall *)(struct IObjectArray *, unsigned int *))lpVtbl->GetCount)(
+                                 a2,
+                                 &v22);
+              if ( EmptyJsonArray >= 0 )
+              {
+                while ( v10 < v22 )
+                {
+                  v12 = a2->lpVtbl;
+                  v23 = 0LL;
+                  GetAt = v12->GetAt;
+                  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v23);
+                  EmptyJsonArray = ((__int64 (__fastcall *)(struct IObjectArray *, _QWORD, GUID *, __int64 *))GetAt)(
+                                     a2,
+                                     v10,
+                                     &GUID_bfd28008_b2a5_48bb_b0dc_a54de4d003e0,
+                                     &v23);
+                  if ( EmptyJsonArray >= 0 )
+                  {
+                    v14 = v23;
+                    memset(&hstringHeader, 0, sizeof(hstringHeader));
+                    v15 = *(__int64 (__fastcall **)(__int64, HSTRING_HEADER *))(*(_QWORD *)v23 + 24LL);
+                    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&hstringHeader);
+                    *(_QWORD *)&hstringHeader.Reserved.Reserved2[8] = -1LL;
+                    *(_QWORD *)&hstringHeader.Reserved.Reserved2[16] = -1LL;
+                    EmptyJsonArray = v15(v14, &hstringHeader);
+                    if ( EmptyJsonArray >= 0 )
+                    {
+                      v16 = v23;
+                      v25 = 0LL;
+                      v17 = *(__int64 (__fastcall **)(__int64, struct Windows::Data::Json::IJsonObject **))(*(_QWORD *)v23 + 32LL);
+                      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v25);
+                      EmptyJsonArray = v17(v16, &v25);
+                      if ( EmptyJsonArray >= 0 )
+                      {
+                        EmptyJsonArray = CJsonSerializer::_CreateAndSetObjectValue(
+                                           v18,
+                                           (const unsigned __int16 *)hstringHeader.Reserved.Reserved1,
+                                           (__int64 (__fastcall ***)(struct Windows::Data::Json::IJsonObject *, GUID *, __int64 *))v25,
+                                           v21);
+                      }
+                      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v25);
+                    }
+                    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&hstringHeader);
+                  }
+                  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v23);
+                  ++v10;
+                  if ( EmptyJsonArray < 0 )
+                  {
+                    goto LABEL_19;
+                  }
+                }
+                EmptyJsonArray = CJsonSerializer::_AddObjectToArray(
+                                   v11,
+                                   (__int64 (__fastcall ***)(struct Windows::Data::Json::IJsonObject *, GUID *, __int64 *))v21,
+                                   (__int64 (__fastcall ***)(struct Windows::Data::Json::IJsonArray *, GUID *, CJsonSerializer **))v24);
+                if ( EmptyJsonArray >= 0 )
+                {
+                  EmptyJsonArray = CJsonSerializer::StringifyJsonArray(
+                                     v19,
+                                     (__int64 (__fastcall ***)(struct Windows::Data::Json::IJsonArray *, GUID *, CJsonSerializer **))v24,
+                                     a4);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+LABEL_19:
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v21);
+  }
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v24);
+  return (unsigned int)EmptyJsonArray;
+}

@@ -1,0 +1,14 @@
+/*
+ * XREFs of ?SetOldPackageInformation@CPackageInformation@@UEAAJPEAUIPackageInformation@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CPackageInformation::SetOldPackageInformation(
+        CPackageInformation *this,
+        struct IPackageInformation *a2)
+{
+  return 0LL;
+}

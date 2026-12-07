@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?FindByUserOrDefaultAccountAndName@AppExtension@StateRepository@Internal@Windows@winrt@@SA@AEBUUser@2345@AEBUhstring@param@5@@Z
+ * Callers:
+ *     ?GetTargetAppExtensionDetails@CopilotHotkeyManager@@AEAA?AUTargetAppExtensionDetails@@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@Z
+ *     ?IsAnyAppExtensionProviderInstalled@CopilotKeyAppHelpers@@YA_NPEBG@Z
+ * Callees:
+ *     ??$call@AEAV_lambda_a12e806a0fd69726e8b76ba9540bf820_@@@?$factory_cache_entry@UAppExtension@StateRepository@Internal@Windows@winrt@@UIAppExtensionStatics@2345@@impl@winrt@@QEAA?A_PAEAV_lambda_a12e806a0fd69726e8b76ba9540bf820_@@@Z
+ *     ??R_lambda_a12e806a0fd69726e8b76ba9540bf820_@@QEBA@AEBUIAppExtensionStatics@StateRepository@Internal@Windows@winrt@@@Z
+ */
+
+const struct winrt::Windows::Internal::StateRepository::User *__fastcall winrt::Windows::Internal::StateRepository::AppExtension::FindByUserOrDefaultAccountAndName(
+        const struct winrt::Windows::Internal::StateRepository::User *a1,
+        const struct winrt::param::hstring *a2,
+        __int64 *a3)
+{
+  __int64 *v5[4]; // [rsp+28h] [rbp-20h] BYREF
+
+  v5[0] = (__int64 *)a2;
+  v5[1] = a3;
+  _InterlockedIncrement64(&qword_18095E348);
+  if ( winrt::impl::factory_cache_entry_v<winrt::Windows::Internal::StateRepository::AppExtension,winrt::Windows::Internal::StateRepository::IAppExtensionStatics> )
+  {
+    _lambda_a12e806a0fd69726e8b76ba9540bf820_::operator()(
+      v5,
+      a1,
+      (__int64 **)&winrt::impl::factory_cache_entry_v<winrt::Windows::Internal::StateRepository::AppExtension,winrt::Windows::Internal::StateRepository::IAppExtensionStatics>);
+    _InterlockedDecrement64(&qword_18095E348);
+  }
+  else
+  {
+    _InterlockedDecrement64(&qword_18095E348);
+    winrt::impl::factory_cache_entry<winrt::Windows::Internal::StateRepository::AppExtension,winrt::Windows::Internal::StateRepository::IAppExtensionStatics>::call<_lambda_a12e806a0fd69726e8b76ba9540bf820_ &>(
+      (__int64)a1,
+      a1,
+      v5);
+  }
+  return a1;
+}

@@ -1,0 +1,137 @@
+/*
+ * XREFs of RtlpFindNextActivationContextSection
+ * Callers:
+ *     RtlFindActivationContextSectionGuid
+ *     RtlFindActivationContextSectionString
+ * Callees:
+ *     RtlpLocateActivationContextSection
+ */
+
+__int64 __fastcall RtlpFindNextActivationContextSection(__int64 a1, _QWORD *a2, _DWORD *a3, __int64 *a4)
+{
+  struct _TEB *v4; // r15
+  char *ActivationContextData; // rbp
+  __int64 ActivationContext; // rdi
+  _PEB *ProcessEnvironmentBlock; // rdx
+  int v12; // r14d
+  unsigned int v13; // ecx
+  __int64 result; // rax
+  int v15; // eax
+  _ACTIVATION_CONTEXT_STACK *ActivationContextStackPointer; // rax
+  _PEB *v17; // [rsp+80h] [rbp+8h]
+
+  v4 = NtCurrentTeb();
+  ActivationContextData = 0LL;
+  ActivationContext = 0LL;
+  ProcessEnvironmentBlock = v4->ProcessEnvironmentBlock;
+  v17 = ProcessEnvironmentBlock;
+  if ( a4 )
+  {
+    *a4 = 0LL;
+  }
+  v12 = 2;
+  while ( 1 )
+  {
+    v13 = *(_DWORD *)(a1 + 20);
+    if ( v13 )
+    {
+      if ( v13 == 1 )
+      {
+LABEL_23:
+        ActivationContextData = (char *)ProcessEnvironmentBlock->ActivationContextData;
+        if ( ActivationContextData )
+        {
+          ActivationContext = 0LL;
+          *(_DWORD *)(a1 + 20) = 2;
+          goto LABEL_9;
+        }
+      }
+      else if ( v13 != 2 )
+      {
+LABEL_7:
+        if ( v13 > 3 )
+        {
+          return 3221225701LL;
+        }
+        goto LABEL_8;
+      }
+      ActivationContextData = (char *)ProcessEnvironmentBlock->SystemDefaultActivationContextData;
+      ActivationContext = -4LL;
+      if ( ActivationContextData )
+      {
+        *(_DWORD *)(a1 + 20) = 3;
+        goto LABEL_9;
+      }
+      goto LABEL_7;
+    }
+    ActivationContextStackPointer = v4->ActivationContextStackPointer;
+    if ( !ActivationContextStackPointer || !ActivationContextStackPointer->ActiveFrame )
+    {
+      goto LABEL_23;
+    }
+    ActivationContext = (__int64)ActivationContextStackPointer->ActiveFrame->ActivationContext;
+    if ( ActivationContext )
+    {
+      if ( ActivationContext == -4 )
+      {
+        ActivationContextData = (char *)ProcessEnvironmentBlock->SystemDefaultActivationContextData;
+      }
+      else
+      {
+        if ( ActivationContext == -3 )
+        {
+          ActivationContextData = "Actx ";
+          *(_DWORD *)(a1 + 20) = 1;
+          goto LABEL_8;
+        }
+        ActivationContextData = *(char **)(ActivationContext + 24);
+      }
+    }
+    if ( !ActivationContextData )
+    {
+      goto LABEL_23;
+    }
+    *(_DWORD *)(a1 + 20) = 1;
+LABEL_8:
+    if ( !ActivationContextData )
+    {
+      return 3222601729LL;
+    }
+LABEL_9:
+    result = RtlpLocateActivationContextSection(
+               ActivationContextData,
+               *(_QWORD **)(a1 + 8),
+               *(_DWORD *)(a1 + 16),
+               a2,
+               a3);
+    if ( (int)result >= 0 )
+    {
+      break;
+    }
+    if ( (_DWORD)result == -1072365567 )
+    {
+      ProcessEnvironmentBlock = v17;
+      if ( *(_DWORD *)(a1 + 20) != 3 )
+      {
+        continue;
+      }
+    }
+    return result;
+  }
+  v15 = 0;
+  if ( ActivationContext != -4 )
+  {
+    v12 = 0;
+  }
+  LOBYTE(v15) = ActivationContext == 0;
+  *(_DWORD *)(a1 + 24) = v12 | v15;
+  if ( a4 )
+  {
+    if ( ActivationContext == -4 )
+    {
+      ActivationContext = 0LL;
+    }
+    *a4 = ActivationContext;
+  }
+  return 0LL;
+}

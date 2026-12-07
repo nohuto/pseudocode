@@ -1,0 +1,32 @@
+/*
+ * XREFs of ?Process@PropsToXmlEngine@@QEAAJPEAUIXmlWriter@@PEBUXMLPROP_ITEM@@PEAUIUnknown@@@Z
+ * Callers:
+ *     ?_WriteFragmentToString@COpenSearchLocationCreator@@AEAAJPEAUIUnknown@@PEAPEAG@Z
+ *     ?Save@CPublishBase@@UEAAJPEAUIStream@@H@Z
+ * Callees:
+ *     ??1CXPContext@@QEAA@XZ
+ *     ?_WriteNode@PropsToXmlEngine@@IEAAJPEBUXMLPROP_ITEM@@PEBGIPEAVCXmlElement@@H@Z
+ *     __security_check_cookie
+ *     memset_0
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall PropsToXmlEngine::Process(
+        PropsToXmlEngine *this,
+        struct IXmlWriter *a2,
+        const struct XMLPROP_ITEM *a3,
+        struct IUnknown *a4)
+{
+  _BYTE v9[8]; // [rsp+30h] [rbp-78h] BYREF
+  const struct XMLPROP_ITEM *v10; // [rsp+38h] [rbp-70h]
+  IUnknown *ppunk; // [rsp+68h] [rbp-40h] BYREF
+
+  memset_0(v9, 0, 0x48uLL);
+  IUnknown_Set(&ppunk, a4);
+  v10 = a3;
+  *((_QWORD *)this + 1) = a2;
+  *(_QWORD *)this = v9;
+  LODWORD(a4) = PropsToXmlEngine::_WriteNode((struct CXPContext **)this, a3, 0LL, 0, 0LL, 0);
+  CXPContext::~CXPContext((CXPContext *)v9);
+  return (unsigned int)a4;
+}

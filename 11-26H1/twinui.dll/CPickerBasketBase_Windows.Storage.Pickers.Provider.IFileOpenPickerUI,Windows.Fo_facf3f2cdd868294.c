@@ -1,0 +1,54 @@
+/*
+ * XREFs of ?_AddItemToBasket@?$CPickerBasketBase@UIFileOpenPickerUI@Provider@Pickers@Storage@Windows@@U?$ITypedEventHandler@PEAVFileOpenPickerUI@Provider@Pickers@Storage@Windows@@PEAVFileRemovedEventArgs@2345@@Foundation@5@VCFileRemovedEventArgs@@@@IEAAJPEBGPEAUIBindCtx@@@Z
+ * Callers:
+ *     ?AddFile@CFileOpenPickerUIBase@@UEAAJPEAUHSTRING__@@PEAUIStorageFile@Storage@Windows@@PEAW4AddFileResult@Provider@Pickers@45@@Z
+ * Callees:
+ *     ??$WeakRefAs@V?$ComPtrRef@V?$ComPtr@UIAppInstanceViewPriv@@@WRL@Microsoft@@@Details@WRL@Microsoft@@@@YAJAEBVWeakRef@WRL@Microsoft@@V?$ComPtrRef@V?$ComPtr@UIAppInstanceViewPriv@@@WRL@Microsoft@@@Details@12@@Z
+ *     ?AddPtr@?$CHashTable@XG@@QEAAJPEBGPEAX@Z
+ *     ?Create@CByteHashTable@@QEAAJIIIIP6AIPEBEII@Z@Z
+ *     ?DeletePtr@?$CHashTable@XG@@QEAAJPEBGPEAPEAX@Z
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CPickerBasketBase<Windows::Storage::Pickers::Provider::IFileOpenPickerUI,Windows::Foundation::ITypedEventHandler<Windows::Storage::Pickers::Provider::FileOpenPickerUI *,Windows::Storage::Pickers::Provider::FileRemovedEventArgs *>,CFileRemovedEventArgs>::_AddItemToBasket(
+        __int64 a1,
+        unsigned __int8 *a2,
+        __int64 a3)
+{
+  int v6; // ebx
+  CByteHashTable *v7; // rdi
+  int v8; // eax
+  __int64 v9; // r8
+  struct CByteHashTable::BHASHENTRY *v10; // r9
+  __int64 v12; // [rsp+40h] [rbp+8h] BYREF
+
+  v12 = 0LL;
+  v6 = WeakRefAs<Microsoft::WRL::Details::ComPtrRef<Microsoft::WRL::ComPtr<IAppInstanceViewPriv>>>(
+         (_QWORD *)(a1 + 40),
+         &v12);
+  if ( v6 >= 0 )
+  {
+    v7 = (CByteHashTable *)(a1 + 104);
+    if ( *((_QWORD *)v7 + 2) || (v6 = CByteHashTable::Create(v7), v6 >= 0) )
+    {
+      v6 = CHashTable<void,unsigned short>::AddPtr(v7, a2);
+      if ( v6 >= 0 )
+      {
+        v8 = (*(__int64 (__fastcall **)(__int64, unsigned __int8 *, __int64))(*(_QWORD *)v12 + 56LL))(v12, a2, a3);
+        v6 = 0;
+        if ( v8 < 0 )
+        {
+          v6 = v8;
+        }
+        if ( v6 < 0 )
+        {
+          CHashTable<void,unsigned short>::DeletePtr(v7, a2, v9, v10);
+        }
+      }
+    }
+  }
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v12);
+  return (unsigned int)v6;
+}

@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?FormatWriteParams@FxRequestContext@@QEAAXPEAVIFxMemory@@PEAU_WDFMEMORY_OFFSET@@@Z
+ * Callers:
+ *     FxIoTargetFormatIo
+ * Callees:
+ *     _guard_dispatch_icall
+ */
+
+void __fastcall FxRequestContext::FormatWriteParams(
+        FxRequestContext *this,
+        IFxMemory *WriteMemory,
+        _WDFMEMORY_OFFSET *WriteOffsets)
+{
+  unsigned __int64 BufferOffset; // rbx
+
+  BufferOffset = 0LL;
+  this->m_CompletionParams.Type = WdfRequestTypeWrite;
+  if ( WriteMemory )
+  {
+    this->m_CompletionParams.Parameters.Others.Argument1.Value = (unsigned __int64)WriteMemory->GetHandle(WriteMemory);
+  }
+  if ( WriteOffsets )
+  {
+    BufferOffset = WriteOffsets->BufferOffset;
+  }
+  this->m_CompletionParams.Parameters.Write.Offset = BufferOffset;
+}

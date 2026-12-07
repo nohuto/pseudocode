@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?HwndLookupAllocTableData@@YAPEAXPEAU_RTL_GENERIC_TABLE@@K@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+PVOID __fastcall HwndLookupAllocTableData(_RTL_GENERIC_TABLE *Table, CLONG ByteSize)
+{
+  PVOID result; // rax
+
+  result = 0LL;
+  if ( ByteSize )
+  {
+    return (PVOID)Win32AllocPoolZInit(ByteSize, 1282242372LL);
+  }
+  return result;
+}

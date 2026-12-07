@@ -1,0 +1,41 @@
+/*
+ * XREFs of DragViewEventSource::_CallHandler__lambda_472fd3cd6210a30bd7018c1148c61e7f___
+ * Callers:
+ *     _lambda_0568d022e7d68540d2c6b2a4e91135e0_::operator()
+ * Callees:
+ *     ?InternalAddRef@?$ComPtr@UIInspectable@@@WRL@Microsoft@@IEBAXXZ
+ *     ?InternalRelease@?$ComPtr@UIViewEventDispatcher@ViewManagerInterop@Shell@Internal@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?InternalUnlock@SyncLockExclusive@Details@Wrappers@WRL@Microsoft@@AEAAXXZ
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall DragViewEventSource::_CallHandler__lambda_472fd3cd6210a30bd7018c1148c61e7f___(
+        RTL_SRWLOCK *a1,
+        __int64 a2)
+{
+  RTL_SRWLOCK *v4; // rbx
+  __int64 v5; // rbx
+  unsigned int v6; // edi
+  PVOID Ptr; // [rsp+40h] [rbp+8h] BYREF
+  RTL_SRWLOCK *v9; // [rsp+50h] [rbp+18h] BYREF
+
+  v4 = a1 + 11;
+  AcquireSRWLockExclusive(a1 + 11);
+  v9 = v4;
+  Ptr = a1[7].Ptr;
+  v5 = (__int64)Ptr;
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&Ptr);
+  v6 = -2147023728;
+  if ( v5 )
+  {
+    v6 = (*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, _QWORD))(*(_QWORD *)v5 + 72LL))(
+           v5,
+           *(_QWORD *)a2,
+           **(_QWORD **)(a2 + 8),
+           0LL);
+  }
+  Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease((__int64 *)&Ptr);
+  Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v9);
+  return v6;
+}

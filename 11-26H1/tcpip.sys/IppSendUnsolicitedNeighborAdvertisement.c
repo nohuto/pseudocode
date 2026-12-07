@@ -1,0 +1,72 @@
+/*
+ * XREFs of IppSendUnsolicitedNeighborAdvertisement
+ * Callers:
+ *     IppAddressSetTimeout
+ *     IppDadAnnouncementTimeout
+ * Callees:
+ *     _guard_dispatch_icall
+ *     IppGetNextSubInterfaceOnInterface
+ *     IppTraceNeighborDiscovery
+ *     IppTraceNsUnderDs
+ */
+
+_QWORD *__fastcall IppSendUnsolicitedNeighborAdvertisement(__int64 a1)
+{
+  __int64 v1; // rbx
+  _QWORD *v3; // r8
+  __int64 v4; // rbp
+  __int64 v5; // rcx
+  _QWORD *result; // rax
+  _QWORD *v7; // rdi
+  __int64 v8; // [rsp+70h] [rbp+8h] BYREF
+
+  v1 = *(_QWORD *)(a1 + 8);
+  v8 = 0LL;
+  v3 = 0LL;
+  v4 = *(_QWORD *)(*(_QWORD *)v1 + 40LL);
+  while ( 1 )
+  {
+    result = IppGetNextSubInterfaceOnInterface(v1, &v8, v3);
+    v7 = result;
+    if ( !result )
+    {
+      break;
+    }
+    v8 = result[2];
+    if ( (int *)v4 == &Ipv4Global )
+    {
+      if ( (unk_140236828 & 0x10) != 0 )
+      {
+        IppTraceNeighborDiscovery(v1, **(const void ***)(a1 + 16), **(const void ***)(a1 + 16), 11);
+      }
+      if ( IsSystemInDs )
+      {
+        IppTraceNsUnderDs(1, *(_WORD *)(*(_QWORD *)(*(_QWORD *)v1 + 40LL) + 28LL));
+      }
+      v5 = **(_QWORD **)(a1 + 16);
+      LOBYTE(v5) = 1;
+      (*(void (__fastcall **)(__int64, __int64, _QWORD *, _QWORD, __int64, _QWORD, _QWORD))(v4 + 312))(
+        v5,
+        v1,
+        v7,
+        0LL,
+        a1,
+        0LL,
+        **(_QWORD **)(a1 + 16));
+    }
+    else
+    {
+      if ( (unk_140236828 & 0x10) != 0 )
+      {
+        IppTraceNeighborDiscovery(v1, &in6addr_any, **(const void ***)(a1 + 16), 13);
+      }
+      if ( IsSystemInDs )
+      {
+        IppTraceNsUnderDs(1, *(_WORD *)(*(_QWORD *)(*(_QWORD *)v1 + 40LL) + 28LL));
+      }
+      (*(void (__fastcall **)(_QWORD *, _QWORD, const IN6_ADDR *, __int64))(v4 + 320))(v7, 0LL, &in6addr_any, a1);
+    }
+    v3 = v7;
+  }
+  return result;
+}

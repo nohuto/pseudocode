@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?_AddOrUpdateListener@Edgy@@YAHPEAUtagDESKTOP@@PEAXW4tagEDGY_LOCATION@@PEAUHWND__@@@Z
+ * Callers:
+ *     EdgyRegisterListener
+ * Callees:
+ *     ?_FindListener@Edgy@@YAPEAUtagEDGY_LISTENER@@AEAUtagEDGY_DATA@@PEAXW4tagEDGY_LOCATION@@@Z
+ *     ?_GrowListeners@Edgy@@YAHAEAUtagEDGY_DATA@@@Z
+ *     ?_InitializeData@Edgy@@YAPEAUtagEDGY_DATA@@PEAUtagDESKTOP@@@Z
+ */
+
+__int64 __fastcall Edgy::_AddOrUpdateListener(Edgy *a1, struct tagDESKTOP *a2, int a3, __int64 a4)
+{
+  struct tagEDGY_DATA *v4; // rbx
+  struct tagEDGY_DATA *v8; // rdx
+  __int64 Listener; // rcx
+
+  v4 = (struct tagEDGY_DATA *)*((_QWORD *)a1 + 675);
+  if ( !v4 )
+  {
+    v4 = Edgy::_InitializeData(a1, a2);
+    if ( !v4 )
+    {
+      return 0LL;
+    }
+  }
+  Listener = Edgy::_FindListener((__int64)v4, (__int64)a2, a3);
+  if ( !Listener )
+  {
+    if ( *(_DWORD *)v4 >= *((_DWORD *)v4 + 1) && !(unsigned int)Edgy::_GrowListeners(v4, v8) )
+    {
+      return 0LL;
+    }
+    Listener = *((_QWORD *)v4 + 1) + 32LL * (unsigned int)(*(_DWORD *)v4)++;
+    *(_QWORD *)Listener = a2;
+    *(_DWORD *)(Listener + 16) = a3;
+  }
+  *(_QWORD *)(Listener + 8) = a4;
+  return 1LL;
+}

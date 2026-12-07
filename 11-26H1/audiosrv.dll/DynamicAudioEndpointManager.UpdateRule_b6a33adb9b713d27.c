@@ -1,0 +1,162 @@
+/*
+ * XREFs of ?UpdateRule@DynamicAudioEndpointManager@@QEAAJPEAUIAudioProcess@@_JPEAU_DynamicRoutingRule@@@Z
+ * Callers:
+ *     ?UpdateRule@DynamicAudioEndpointManager@@QEAAJPEAX_JPEAU_DynamicRoutingRule@@@Z
+ * Callees:
+ *     ??$_Try_emplace@AEB_J$$V@?$map@_JV?$ComPtr@UIUnknown@@@WRL@Microsoft@@U?$less@_J@std@@V?$allocator@U?$pair@$$CB_JV?$ComPtr@UIUnknown@@@WRL@Microsoft@@@std@@@5@@std@@AEAA?AU?$pair@PEAU?$_Tree_node@U?$pair@$$CB_JV?$ComPtr@UIUnknown@@@WRL@Microsoft@@@std@@PEAX@std@@_N@1@AEB_J@Z
+ *     ??0?$com_ptr_t@VCEndpointCharacteristics@@Uerr_returncode_policy@wil@@@wil@@QEAA@PEAVCEndpointCharacteristics@@@Z
+ *     ??1?$com_ptr_t@UIHolographicDisplay@Holographic@Graphics@Windows@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ
+ *     ??1?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAA@XZ
+ *     ?BuildRefreshListAndAddRule@DynamicAudioEndpointManager@@AEAAJ_NW4__MIDL___MIDL_itf_mmdeviceapip_0000_0000_0001@@W4__MIDL___MIDL_itf_mmdeviceapi_0000_0000_0001@@PEAUIPolicyRule@@QEAY05_N@Z
+ *     ?RefreshPublishedDefaults@DynamicAudioEndpointManager@@AEAAJQEAY05_NK@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?VerifyListIntegrityAndRefreshDependencies@DynamicAudioEndpointManager@@AEAA_NQEAY05_N@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     memset_0
+ */
+
+// Hidden C++ exception states: #wind=5
+__int64 __fastcall DynamicAudioEndpointManager::UpdateRule(
+        RTL_SRWLOCK *this,
+        struct IAudioProcess *a2,
+        __int64 a3,
+        struct _DynamicRoutingRule *a4)
+{
+  RTL_SRWLOCK *v6; // rbx
+  __int64 v7; // rax
+  unsigned int v8; // ebx
+  int v9; // eax
+  __int64 v10; // rdx
+  int refreshed; // eax
+  int v13; // eax
+  int v14[2]; // [rsp+30h] [rbp-D0h] BYREF
+  struct IAudioProcess *v15; // [rsp+38h] [rbp-C8h] BYREF
+  RTL_SRWLOCK *v16; // [rsp+40h] [rbp-C0h] BYREF
+  __int64 v17[2]; // [rsp+48h] [rbp-B8h] BYREF
+  _QWORD v18[4]; // [rsp+58h] [rbp-A8h] BYREF
+  char v19; // [rsp+78h] [rbp-88h]
+  _BYTE v20[288]; // [rsp+80h] [rbp-80h] BYREF
+  __int64 v21; // [rsp+1A0h] [rbp+A0h] BYREF
+  int v22; // [rsp+1A8h] [rbp+A8h]
+  wil::details::in1diag3 *retaddr; // [rsp+1E8h] [rbp+E8h]
+
+  v15 = a2;
+  v18[0] = a3;
+  v21 = 0LL;
+  v22 = 0;
+  v6 = this + 2;
+  AcquireSRWLockExclusive(this + 2);
+  v16 = v6;
+  memset_0(v20, 0, 0x114uLL);
+  *(_QWORD *)v14 = 0LL;
+  v7 = std::map<__int64,Microsoft::WRL::ComPtr<IUnknown>>::_Try_emplace<__int64 const &,>(
+         &this[81].Ptr,
+         (__int64)v17,
+         v18);
+  wil::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>::com_ptr_t<CEndpointCharacteristics,wil::err_returncode_policy>(
+    v17,
+    *(_QWORD *)(*(_QWORD *)v7 + 40LL));
+  if ( !v17[0] )
+  {
+    v8 = -2147024809;
+LABEL_14:
+    wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(v17);
+    wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)v14);
+    wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v16);
+    return v8;
+  }
+  *(_QWORD *)v14 = 0LL;
+  v9 = (**(__int64 (__fastcall ***)(__int64, GUID *, int *))v17[0])(
+         v17[0],
+         &GUID_950f62ca_d61d_43ce_893e_dbf6fe56fbf3,
+         v14);
+  v8 = v9;
+  if ( v9 < 0 )
+  {
+    v10 = 535LL;
+LABEL_5:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      v10,
+      (__int64)"avcore\\audiocore\\server\\audiosrv\\defaultdevice\\dynamicrouting.cpp",
+      (const char *)(unsigned int)v9);
+    goto LABEL_14;
+  }
+  v9 = (*(__int64 (__fastcall **)(_QWORD, struct IAudioProcess *, _BYTE *))(**(_QWORD **)v14 + 88LL))(
+         *(_QWORD *)v14,
+         v15,
+         v20);
+  v8 = v9;
+  if ( v9 < 0 )
+  {
+    v10 = 537LL;
+    goto LABEL_5;
+  }
+  v9 = (*(__int64 (__fastcall **)(_QWORD, struct IAudioProcess *, struct _DynamicRoutingRule *))(**(_QWORD **)v14 + 96LL))(
+         *(_QWORD *)v14,
+         v15,
+         a4);
+  v8 = v9;
+  if ( v9 < 0 )
+  {
+    v10 = 539LL;
+    goto LABEL_5;
+  }
+  v18[1] = v14;
+  v18[2] = &v15;
+  v18[3] = v20;
+  v19 = 1;
+  refreshed = DynamicAudioEndpointManager::BuildRefreshListAndAddRule(
+                (__int64)this,
+                0LL,
+                *(unsigned int *)a4,
+                *((_DWORD *)a4 + 1),
+                *(__int64 *)v14,
+                (__int64)&v21);
+  v8 = refreshed;
+  if ( refreshed < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      545LL,
+      (__int64)"avcore\\audiocore\\server\\audiosrv\\defaultdevice\\dynamicrouting.cpp",
+      (const char *)(unsigned int)refreshed);
+    (*(void (__fastcall **)(_QWORD, struct IAudioProcess *, _BYTE *))(**(_QWORD **)v14 + 96LL))(
+      *(_QWORD *)v14,
+      v15,
+      v20);
+    goto LABEL_14;
+  }
+  if ( !DynamicAudioEndpointManager::VerifyListIntegrityAndRefreshDependencies(
+          (DynamicAudioEndpointManager *)this,
+          (bool (*const)[6])&v21) )
+  {
+    v8 = -2147467259;
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      548LL,
+      (__int64)"avcore\\audiocore\\server\\audiosrv\\defaultdevice\\dynamicrouting.cpp",
+      (const char *)0x80004005LL);
+    (*(void (__fastcall **)(_QWORD, struct IAudioProcess *, _BYTE *))(**(_QWORD **)v14 + 96LL))(
+      *(_QWORD *)v14,
+      v15,
+      v20);
+    goto LABEL_14;
+  }
+  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(v17);
+  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)v14);
+  wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v16);
+  v13 = DynamicAudioEndpointManager::RefreshPublishedDefaults(this, (bool (*const)[6])&v21, 0);
+  v8 = v13;
+  if ( v13 < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      553LL,
+      (__int64)"avcore\\audiocore\\server\\audiosrv\\defaultdevice\\dynamicrouting.cpp",
+      (const char *)(unsigned int)v13);
+    return v8;
+  }
+  return 0LL;
+}

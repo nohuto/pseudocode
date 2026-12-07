@@ -1,0 +1,14 @@
+/*
+ * XREFs of ?Release@CrossFadeEffect@Effects@Composition@UI@Internal@Microsoft@@W7EAAKXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Release@GaussianBlurEffect@Effects@Composition@UI@Internal@Microsoft@@UEAAKXZ
+ */
+
+__int64 __fastcall Microsoft::Internal::UI::Composition::Effects::CrossFadeEffect::Release(
+        __int64 a1,
+        volatile int *a2)
+{
+  return Microsoft::Internal::UI::Composition::Effects::GaussianBlurEffect::Release(a1 - 8, a2);
+}

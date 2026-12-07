@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?_IsDotDotSegment@CShellUrl@@AEAAHPEBG@Z
+ * Callers:
+ *     ?_ParseNextSegment@CShellUrl@@AEAAJPEBU_ITEMIDLIST_ABSOLUTE@@PEBGPEAHH@Z
+ *     ?_ParseRelativePidl@CShellUrl@@AEAAJPEBGPEAHKPEBU_ITEMIDLIST_ABSOLUTE@@HH@Z
+ * Callees:
+ *     <none>
+ */
+
+_BOOL8 __fastcall CShellUrl::_IsDotDotSegment(CShellUrl *this, const unsigned __int16 *a2)
+{
+  unsigned __int16 v2; // ax
+  _BOOL8 result; // rax
+
+  result = 0;
+  if ( *a2 == 46 && a2[1] == 46 )
+  {
+    v2 = a2[2];
+    if ( !v2 || v2 == 47 || v2 == 92 )
+    {
+      return 1;
+    }
+  }
+  return result;
+}

@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?PowerPolicyPostParentToD0ToChildren@FxPkgPnp@@AEAAXXZ
+ * Callers:
+ *     ?PowerPolicyChildrenCanPowerUp@FxPkgPnp@@AEAAXXZ
+ * Callees:
+ *     ?GetNextEntryLocked@FxTransactionedList@@IEAAPEAUFxTransactionedEntry@@PEAU2@@Z
+ *     ?LockForEnum@FxTransactionedList@@QEAAXPEAU_FX_DRIVER_GLOBALS@@@Z
+ *     ?PostParentToD0@FxChildList@@QEAAXXZ
+ *     ?UnlockFromEnum@FxTransactionedList@@QEAAXPEAU_FX_DRIVER_GLOBALS@@@Z
+ */
+
+void __fastcall FxPkgPnp::PowerPolicyPostParentToD0ToChildren(FxPkgPnp *this)
+{
+  FxEnumerationInfo *m_EnumInfo; // rcx
+  FxTransactionedEntry *v3; // rdi
+  FxTransactionedEntry *NextEntryLocked; // rax
+  __int64 v5; // r8
+
+  m_EnumInfo = this->m_EnumInfo;
+  if ( m_EnumInfo )
+  {
+    FxTransactionedList::LockForEnum(&m_EnumInfo->m_ChildListList, this->m_Globals);
+    v3 = 0LL;
+    while ( 1 )
+    {
+      NextEntryLocked = FxTransactionedList::GetNextEntryLocked(&this->m_EnumInfo->m_ChildListList, v3);
+      v3 = NextEntryLocked;
+      if ( !NextEntryLocked )
+      {
+        break;
+      }
+      FxChildList::PostParentToD0((FxChildList *)NextEntryLocked->m_TransactionedObject);
+    }
+    FxTransactionedList::UnlockFromEnum((FxTransactionedList *)(v5 + 40), this->m_Globals);
+  }
+}

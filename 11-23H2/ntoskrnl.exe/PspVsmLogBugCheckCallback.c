@@ -1,0 +1,21 @@
+/*
+ * XREFs of PspVsmLogBugCheckCallback
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall PspVsmLogBugCheckCallback(
+        KBUGCHECK_CALLBACK_REASON Reason,
+        PKBUGCHECK_REASON_CALLBACK_RECORD Record,
+        _QWORD *ReasonSpecificData,
+        ULONG ReasonSpecificDataLength)
+{
+  if ( PspIumLogBuffer )
+  {
+    ReasonSpecificData[4] = PspIumLogBuffer;
+    *((_DWORD *)ReasonSpecificData + 10) = 0x2000;
+    *((_OWORD *)ReasonSpecificData + 1) = xmmword_1400418A0;
+  }
+}

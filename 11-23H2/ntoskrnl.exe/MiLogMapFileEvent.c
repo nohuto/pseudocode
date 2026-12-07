@@ -1,0 +1,25 @@
+/*
+ * XREFs of MiLogMapFileEvent
+ * Callers:
+ *     MiMapViewOfDataSection
+ *     MiMapViewOfImageSection
+ *     MiUnmapVad
+ * Callees:
+ *     MiFillMapFileInfo
+ *     MiLogPerfMemoryEvent
+ */
+
+char __fastcall MiLogMapFileEvent(__int64 a1, unsigned __int16 a2)
+{
+  char result; // al
+  _OWORD v4[3]; // [rsp+30h] [rbp-38h] BYREF
+
+  result = *(_DWORD *)(a1 + 48) & 0x70;
+  memset(v4, 0, sizeof(v4));
+  if ( result != 16 )
+  {
+    MiFillMapFileInfo(a1, (__int64)v4);
+    return MiLogPerfMemoryEvent(a2, 0x8000, (__int64)v4, 44, 4200707);
+  }
+  return result;
+}

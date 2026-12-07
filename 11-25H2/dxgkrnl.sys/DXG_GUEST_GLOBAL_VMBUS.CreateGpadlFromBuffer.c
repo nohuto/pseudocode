@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?CreateGpadlFromBuffer@DXG_GUEST_GLOBAL_VMBUS@@QEAAJPEAXIPEAI@Z
+ * Callers:
+ *     ?VmBusSendCreateAllocation@DXG_GUEST_VIRTUALGPU_VMBUS@@QEAAJIIIPEBU_D3DKMT_CREATEALLOCATION@@PEAU_D3DDDI_ALLOCATIONINFO2@@PEAPEAXPEBX3EEPEAPEAE@Z
+ * Callees:
+ *     ??0DXGAUTOPUSHLOCKSHARED@@QEAA@QEAVDXGPUSHLOCK@@@Z
+ *     ??1DXGAUTOPUSHLOCK@@QEAA@XZ
+ *     _guard_dispatch_icall
+ */
+
+__int64 __fastcall DXG_GUEST_GLOBAL_VMBUS::CreateGpadlFromBuffer(
+        struct _KTHREAD **this,
+        void *a2,
+        unsigned int a3,
+        unsigned int *a4)
+{
+  _BYTE v9[40]; // [rsp+30h] [rbp-28h] BYREF
+
+  DXGAUTOPUSHLOCKSHARED::DXGAUTOPUSHLOCKSHARED((DXGAUTOPUSHLOCKSHARED *)v9, this + 2);
+  LODWORD(a4) = ((__int64 (__fastcall *)(struct _KTHREAD *, _QWORD, void *, _QWORD, unsigned int *))qword_14016C4B0)(
+                  *this,
+                  0LL,
+                  a2,
+                  a3,
+                  a4);
+  DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v9);
+  return (unsigned int)a4;
+}

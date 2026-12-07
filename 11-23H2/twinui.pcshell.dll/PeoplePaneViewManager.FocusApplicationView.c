@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?FocusApplicationView@PeoplePaneViewManager@@AEAAJPEAUIApplicationView@@_N@Z
+ * Callers:
+ *     ?OnApplicationViewChanged@PeoplePaneViewManager@@UEAAJPEAUIApplicationView@@W4APPLICATION_VIEW_CHANGE@@PEAUIUnknown@@@Z
+ * Callees:
+ *     ?_Decref@_Ref_count_base@std@@QEAAXXZ
+ *     ?FindViewInfoByApplicationView@PeoplePaneViewManager@@AEAAJPEAUIApplicationView@@AEAV?$shared_ptr@UPeoplePaneViewInfo@@@std@@@Z
+ *     ?NotifyListeners@PeoplePaneViewManager@@AEAAXW4PeoplePaneViewChange@@PEBGH@Z
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall PeoplePaneViewManager::FocusApplicationView(
+        RTL_SRWLOCK *this,
+        struct IApplicationView *a2,
+        unsigned __int8 a3)
+{
+  int v3; // edi
+  char *v5; // r8
+  std::_Ref_count_base *v7[2]; // [rsp+20h] [rbp-18h] BYREF
+
+  v3 = a3;
+  *(_OWORD *)v7 = 0LL;
+  if ( (int)PeoplePaneViewManager::FindViewInfoByApplicationView(this, (__int64)a2, (__int64 *)v7) >= 0 )
+  {
+    v5 = (char *)v7[0];
+    if ( *((_BYTE *)v7[0] + 56) == 1 )
+    {
+      if ( *((_QWORD *)v7[0] + 3) >= 8uLL )
+      {
+        v5 = *(char **)v7[0];
+      }
+      PeoplePaneViewManager::NotifyListeners((__int64)this, (v3 ^ 1) + 2, v5, *((_DWORD *)v7[0] + 10));
+    }
+  }
+  if ( v7[1] )
+  {
+    std::_Ref_count_base::_Decref(v7[1]);
+  }
+  return 0LL;
+}

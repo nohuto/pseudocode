@@ -1,0 +1,40 @@
+/*
+ * XREFs of MessageBoxHelper::ShellMessageBoxTextScaled_void___
+ * Callers:
+ *     ?BrowseCallback@@YAHPEAUHWND__@@I_J1@Z
+ * Callees:
+ *     ??1?$unique_storage@U?$resource_policy@PEAUHINSTANCE__@@P6AHPEAU1@@Z$1?FreeLibrary@@YAH0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@IEAA@XZ
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall MessageBoxHelper::ShellMessageBoxTextScaled_void___(
+        __int64 a1,
+        HWND a2,
+        const WCHAR *a3,
+        __int64 a4,
+        __int64 a5,
+        __int64 a6)
+{
+  HINSTANCE v8; // rbp
+  HMODULE LibraryW; // rax
+  FARPROC ProcAddress; // rax
+  int v11; // eax
+  unsigned int v12; // ebx
+  HMODULE v14; // [rsp+40h] [rbp-28h] BYREF
+
+  v8 = g_hinst;
+  LibraryW = LoadLibraryW(L"shlwapi.dll");
+  v14 = LibraryW;
+  if ( LibraryW && (ProcAddress = GetProcAddress(LibraryW, "ShellMessageBoxInternal")) != 0LL )
+  {
+    v11 = ProcAddress(v8, a2, 1LL, a3, 30327LL, 16, a6);
+  }
+  else
+  {
+    v11 = ShellMessageBoxW(v8, a2, a3, (LPCWSTR)0x7677, 0x10u, a6);
+  }
+  v12 = v11;
+  wil::details::unique_storage<wil::details::resource_policy<HINSTANCE__ *,int (*)(HINSTANCE__ *),&int FreeLibrary(HINSTANCE__ *),wistd::integral_constant<unsigned __int64,0>,HINSTANCE__ *,HINSTANCE__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HINSTANCE__ *,int (*)(HINSTANCE__ *),&int FreeLibrary(HINSTANCE__ *),wistd::integral_constant<unsigned __int64,0>,HINSTANCE__ *,HINSTANCE__ *,0,std::nullptr_t>>(&v14);
+  return v12;
+}

@@ -1,0 +1,48 @@
+/*
+ * XREFs of ?_InvokeItem@CCommandFolder@@AEAAJPEAUIDataObject@@@Z
+ * Callers:
+ *     ?CallBack@CCommandFolder@@UEAAJPEAUIShellFolder@@PEAUHWND__@@PEAUIDataObject@@I_K_J@Z
+ * Callees:
+ *     ??$SafeRelease@UIViewSettings@@@@YAXPEAPEAUIViewSettings@@@Z
+ *     ?_GetCommandFromItemID@CCommandFolder@@AEAAJPEFBU_ITEMID_CHILD@@AEBU_GUID@@PEAPEAX@Z
+ *     ?DataObj_GetChildIDList@@YAJPEAUIDataObject@@PEAPEAU_ITEMID_CHILD@@@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CCommandFolder::_InvokeItem(struct IUnknown **this, struct IDataObject *a2)
+{
+  int ChildIDList; // ebx
+  __int64 v4; // rcx
+  LPITEMIDLIST pidl; // [rsp+20h] [rbp-20h] BYREF
+  IUnknown *punk; // [rsp+28h] [rbp-18h] BYREF
+  __int64 v8; // [rsp+30h] [rbp-10h] BYREF
+
+  pidl = 0LL;
+  ChildIDList = DataObj_GetChildIDList(a2, (struct _ITEMID_CHILD **)&pidl);
+  if ( ChildIDList >= 0 )
+  {
+    punk = 0LL;
+    ChildIDList = CCommandFolder::_GetCommandFromItemID(
+                    this,
+                    (const struct _ITEMID_CHILD *)pidl,
+                    &GUID_a08ce4d0_fa25_44ab_b57c_c7b1c323e0b9,
+                    (void **)&punk);
+    if ( ChildIDList >= 0 )
+    {
+      v4 = (__int64)this[4];
+      v8 = 0LL;
+      ChildIDList = GetSelectionFromSite(v4, (__int64)&v8);
+      if ( (int)(ChildIDList + 0x80000000) < 0 || ChildIDList == -2147023728 )
+      {
+        IUnknown_SetSite(punk, this[4]);
+        ChildIDList = ((__int64 (__fastcall *)(IUnknown *, __int64, _QWORD))punk->lpVtbl[2].Release)(punk, v8, 0LL);
+        IUnknown_SetSite(punk, 0LL);
+      }
+      SafeRelease<IViewSettings>(&v8);
+      ((void (__fastcall *)(IUnknown *))punk->lpVtbl->Release)(punk);
+    }
+    ILFree(pidl);
+  }
+  return (unsigned int)ChildIDList;
+}

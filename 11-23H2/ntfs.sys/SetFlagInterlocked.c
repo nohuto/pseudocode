@@ -1,0 +1,130 @@
+/*
+ * XREFs of SetFlagInterlocked
+ * Callers:
+ *     NtfsAddAllocationForNonResidentWrite
+ *     NtfsAddSparseAllocation
+ *     NtfsAttachCorruption_BadOrOrphanFRS
+ *     NtfsCacheCoherencyFlush
+ *     NtfsChangeAttributeValue
+ *     NtfsChangeVolumeSize
+ *     NtfsCheckpointForVolumeSnapshot
+ *     NtfsCloseAttributesFromRestart
+ *     NtfsCommonCleanup
+ *     NtfsCommonCreate
+ *     NtfsCommonPnp
+ *     NtfsCommonVolumeOpen
+ *     NtfsCommonWrite
+ *     NtfsCompleteLargeAllocation
+ *     NtfsCorruptionHandling
+ *     NtfsCreateAttribute
+ *     NtfsCreateInternalAttributeStream
+ *     NtfsCreateNonresidentWithValue
+ *     NtfsDefragFileInternal
+ *     NtfsDeleteUsnJournal
+ *     NtfsDeleteUsnSpecial
+ *     NtfsDeleteVcb
+ *     NtfsDismountVolume
+ *     NtfsEncryptDecryptOnline
+ *     NtfsEncryptionFsctl
+ *     NtfsFillVcbVolumeGuid
+ *     NtfsFilterCallbackAcquireForCreateSection
+ *     NtfsFixDataError
+ *     NtfsFlushLsnStreamsReal
+ *     NtfsFlushVolume
+ *     NtfsFlushVolumeFlushSingleFcb
+ *     NtfsFsdClose
+ *     NtfsGetDiskProperties
+ *     NtfsGetNextViewEntry
+ *     NtfsInitializeDevice
+ *     NtfsInitializeObjectIdIndex
+ *     NtfsInitializeRemovableDevice
+ *     NtfsInitializeUsnJournal
+ *     NtfsInitializeVcb
+ *     NtfsInsertPrefixHashEntry
+ *     NtfsLockUnlockSystemFilePages
+ *     NtfsLockVolumeInternal
+ *     NtfsMarkHandle
+ *     NtfsMountVolume
+ *     NtfsNonCachedIo
+ *     NtfsNotifyChangeDirectory
+ *     NtfsOpenAttribute
+ *     NtfsOpenSystemFile
+ *     NtfsPerformDismountOnVcbNonpaged
+ *     NtfsPostProcessEncryptedCreate
+ *     NtfsPostWriteProcessing
+ *     NtfsProcessException
+ *     NtfsPushIndexRoot
+ *     NtfsQueryDirectory
+ *     NtfsQueryViewIndex
+ *     NtfsReadFileRecord
+ *     NtfsReduceMftZone
+ *     NtfsReleaseVcbCheckDelete
+ *     NtfsRemoveDataAttributes
+ *     NtfsRemoveSupersededTarget
+ *     NtfsRenameLcb
+ *     NtfsRenameToPrivateDir
+ *     NtfsRepairDeleteIndexEntryByName
+ *     NtfsReserveCcbNamesInLcb
+ *     NtfsResetVolsnapBehaviorForVolume
+ *     NtfsRestartIndexEnumeration
+ *     NtfsRestartUsnJournalPriv
+ *     NtfsRestoreScbSnapshots
+ *     NtfsSetAllocationInfo
+ *     NtfsSetBasicInfo
+ *     NtfsSetBootloaderAccessed
+ *     NtfsSetCompression
+ *     NtfsSetDispositionInfo
+ *     NtfsSetEncryption
+ *     NtfsSetEndOfFileInfo
+ *     NtfsSetExtendedDasdIo
+ *     NtfsSetFileObject
+ *     NtfsSetFsVolumeObjectIdInfo
+ *     NtfsSetPersistentVolumeState
+ *     NtfsSetSfioReservation
+ *     NtfsSetSparse
+ *     NtfsSetSupportedFeatures
+ *     NtfsSetupUsnJournal
+ *     NtfsSetVcbDirtyFlag
+ *     NtfsSetVcbShortNameCreationFlag
+ *     NtfsSetVcbTieringVolumeFlags
+ *     NtfsShutdownVolume
+ *     NtfsStartLogFile
+ *     NtfsTeardownFromLcb
+ *     NtfsToggleTraceVolume
+ *     NtfsUnloadNtfsMcbRange
+ *     NtfsUpdateCcbsForLcbMove
+ *     NtfsUpdateDefaultDataScb
+ *     NtfsUpdateFileDupInfo
+ *     NtfsUpdateFileTimestampsForChange
+ *     NtfsUpdateScbFromAttribute
+ *     NtfsUpdateScbFromMemory
+ *     NtfsUpdateTieringInfo
+ *     NtfsUpdateVcbFromGptAttributes
+ *     NtfsUpdateVcbStateToReloadClusters
+ *     NtfsVerifyVolumeRequest
+ *     NtfsWriteRawEncrypted
+ *     NtOfsSetForCryptoOffloadPresenceState
+ *     NtOfsSetLength
+ *     OpenAttributeForRestart
+ *     OpenAttributesForRestart
+ *     PushIndexRoot
+ *     TxfDeleteFile
+ *     TxfDoAddRemoveNameWork
+ *     TxfDoSetShortNameWork
+ *     TxfFlushAndInvalidateExistingStructures
+ *     TxfIncrementBackupAttributeDependencies
+ *     TxfIoCreateFile
+ *     TxfMarkObjectAsClfsLog
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall SetFlagInterlocked(unsigned int *a1, unsigned int a2)
+{
+  if ( (a2 & *a1) == a2 )
+  {
+    return *a1;
+  }
+  _m_prefetchw(a1);
+  return (unsigned int)_InterlockedOr((volatile signed __int32 *)a1, a2);
+}

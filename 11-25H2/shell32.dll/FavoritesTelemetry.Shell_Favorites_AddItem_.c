@@ -1,0 +1,41 @@
+/*
+ * XREFs of ?Shell_Favorites_AddItem_@FavoritesTelemetry@@QEBAXPEAUIShellItem@@@Z
+ * Callers:
+ *     ?_AddItem@CCommonPlaceFolder@@CAJPEAUIShellItem@@@Z
+ * Callees:
+ *     ??$Write@U?$_tlgWrapSz@G@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapSz@G@@@Z
+ *     ?GetHashFromShellItem@FileExplorerTelemetryDesktop@@IEBAJPEAUIShellItem@@PEAG_K@Z
+ *     ?IsEnabled@FavoritesTelemetry@@SA_NE_K@Z
+ *     ?Provider@FileExplorerLogging@@SAPEBU_tlgProvider_t@@XZ
+ *     __security_check_cookie
+ *     _tlgKeywordOn
+ */
+
+void __fastcall FavoritesTelemetry::Shell_Favorites_AddItem_(FavoritesTelemetry *this, IUnknown *punk)
+{
+  __int64 v4; // rcx
+  const struct _tlgProvider_t *v5; // rcx
+  __int64 v6; // rcx
+  __int64 v7; // r9
+  const WCHAR *v8; // [rsp+30h] [rbp-238h] BYREF
+  char v9[528]; // [rsp+40h] [rbp-228h] BYREF
+
+  if ( FavoritesTelemetry::IsEnabled((__int64)this) )
+  {
+    FileExplorerTelemetryDesktop::GetHashFromShellItem(this, punk, v9);
+    v5 = FileExplorerLogging::Provider(v4);
+    if ( *(_DWORD *)v5 > 5u )
+    {
+      if ( tlgKeywordOn((__int64)v5, 0x200000000000LL) )
+      {
+        v8 = (const WCHAR *)v9;
+        _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>>(
+          v6,
+          byte_1806DA1A9,
+          0LL,
+          v7,
+          &v8);
+      }
+    }
+  }
+}

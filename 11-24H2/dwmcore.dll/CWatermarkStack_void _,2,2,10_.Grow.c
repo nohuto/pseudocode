@@ -1,0 +1,72 @@
+/*
+ * XREFs of ?Grow@?$CWatermarkStack@PEAX$01$01$09@@AEAAJ_KIIPEAPEAX@Z
+ * Callers:
+ *     ?PreCompute@CPreComputeContext@@IEAAJPEAVCVisualTree@@@Z
+ * Callees:
+ *     ??3@YAXPEAX@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     memcpy_0
+ *     MIDL_user_allocate
+ */
+
+__int64 __fastcall CWatermarkStack<void *,2,2,10>::Grow(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4,
+        const void **a5)
+{
+  unsigned __int64 v6; // rdi
+  __int64 v7; // rdx
+  unsigned int v8; // ebx
+  __int64 result; // rax
+  unsigned __int64 v10; // rbx
+  void *v11; // rax
+  const void *v12; // rsi
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  v6 = 2LL * *(unsigned int *)(a1 + 12);
+  if ( v6 > 0xFFFFFFFF )
+  {
+    v7 = 98LL;
+LABEL_3:
+    v8 = -2147024362;
+LABEL_4:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      v7,
+      (__int64)"onecoreuap\\windows\\DWM\\dwmcore\\common\\WatermarkStack.inl",
+      (const char *)v8);
+    return v8;
+  }
+  if ( (unsigned int)v6 <= 2 )
+  {
+    LODWORD(v6) = 2;
+  }
+  v10 = 8LL * *(unsigned int *)(a1 + 8);
+  if ( v10 > 0xFFFFFFFF )
+  {
+    v7 = 101LL;
+    goto LABEL_3;
+  }
+  if ( 0xFFFFFFFFFFFFFFFFuLL / (unsigned int)v6 <= 8 )
+  {
+    v8 = -2147024809;
+    goto LABEL_11;
+  }
+  v11 = MIDL_user_allocate(8LL * (unsigned int)v6);
+  v12 = v11;
+  if ( !v11 )
+  {
+    v8 = -2147024882;
+LABEL_11:
+    v7 = 104LL;
+    goto LABEL_4;
+  }
+  memcpy_0(v11, *a5, (unsigned int)v10);
+  operator delete((void *)*a5);
+  *a5 = v12;
+  result = 0LL;
+  *(_DWORD *)(a1 + 12) = v6;
+  return result;
+}

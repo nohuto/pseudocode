@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?_OnNavigate@CSearchOnlyLibraryPage@@MEAAXXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+void __fastcall CSearchOnlyLibraryPage::_OnNavigate(IUnknown **this)
+{
+  void *ppvOut; // [rsp+30h] [rbp-18h] BYREF
+
+  ppvOut = 0LL;
+  if ( IUnknown_QueryService(
+         this[27],
+         &GUID_3dec5f26_8322_497c_b1a9_d76f2646b3cc,
+         &GUID_b722bccb_4e68_101b_a2bc_00aa00404770,
+         &ppvOut) >= 0
+    || IUnknown_QueryService(this[27], &IID_ICommDlgBrowser, &GUID_b722bccb_4e68_101b_a2bc_00aa00404770, &ppvOut) >= 0 )
+  {
+    IUnknown_Exec((__int64)ppvOut, (__int64)&GUID_d4d21454_070f_4033_88f6_1b8d7ba630a9, 12LL, 0LL, 0LL, 0LL);
+    (*(void (__fastcall **)(void *))(*(_QWORD *)ppvOut + 16LL))(ppvOut);
+  }
+}

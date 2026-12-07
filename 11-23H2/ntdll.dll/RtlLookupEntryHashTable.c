@@ -1,0 +1,36 @@
+/*
+ * XREFs of RtlLookupEntryHashTable
+ * Callers:
+ *     <none>
+ * Callees:
+ *     RtlpPopulateContext
+ */
+
+PRTL_DYNAMIC_HASH_TABLE_ENTRY RtlLookupEntryHashTable(
+        PRTL_DYNAMIC_HASH_TABLE HashTable,
+        ULONG_PTR Signature,
+        PRTL_DYNAMIC_HASH_TABLE_CONTEXT Context)
+{
+  PRTL_DYNAMIC_HASH_TABLE_CONTEXT v4; // rbx
+  _RTL_DYNAMIC_HASH_TABLE_ENTRY *v5; // rdi
+  PRTL_DYNAMIC_HASH_TABLE_ENTRY *PrevLinkage; // rcx
+  char v8; // [rsp+20h] [rbp-28h] BYREF
+
+  v4 = (PRTL_DYNAMIC_HASH_TABLE_CONTEXT)&v8;
+  v5 = 0LL;
+  if ( Context )
+  {
+    v4 = Context;
+  }
+  RtlpPopulateContext(HashTable, (__int64)v4, Signature);
+  PrevLinkage = (PRTL_DYNAMIC_HASH_TABLE_ENTRY *)v4->PrevLinkage;
+  if ( (PRTL_DYNAMIC_HASH_TABLE_ENTRY)v4->ChainHead == *PrevLinkage )
+  {
+    return 0LL;
+  }
+  if ( (*PrevLinkage)->Signature == Signature )
+  {
+    return *PrevLinkage;
+  }
+  return v5;
+}

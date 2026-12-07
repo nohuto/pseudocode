@@ -1,0 +1,44 @@
+/*
+ * XREFs of ??$Make@VCBrailleSelectDeviceSetting@Accessibility@SystemSettings@@$$V@Details@WRL@Microsoft@@YA?AV?$ComPtr@VCBrailleSelectDeviceSetting@Accessibility@SystemSettings@@@12@XZ
+ * Callers:
+ *     ?GetProperty@CBrailleInstalledDeviceSetting@Accessibility@SystemSettings@@UEAAJPEAUHSTRING__@@PEAPEAUIInspectable@@@Z
+ * Callees:
+ *     ??0CBrailleSelectDeviceSetting@Accessibility@SystemSettings@@QEAA@XZ
+ *     ??1?$MakeAllocator@VCBrailleTableLanguageOutputSetting@Accessibility@SystemSettings@@@Details@WRL@Microsoft@@QEAA@XZ
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     memset_0
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::Make<SystemSettings::Accessibility::CBrailleSelectDeviceSetting,>(
+        __int64 a1)
+{
+  SystemSettings::Accessibility::CBrailleSelectDeviceSetting *v2; // rax
+  SystemSettings::Accessibility::CBrailleSelectDeviceSetting *v3; // rdi
+  SystemSettings::Accessibility::CBrailleSelectDeviceSetting *v4; // rdi
+  SystemSettings::Accessibility::CBrailleSelectDeviceSetting *v6; // [rsp+58h] [rbp+10h] BYREF
+  SystemSettings::Accessibility::CBrailleSelectDeviceSetting *v7; // [rsp+60h] [rbp+18h]
+  SystemSettings::Accessibility::CBrailleSelectDeviceSetting *v8; // [rsp+68h] [rbp+20h]
+
+  *(_QWORD *)a1 = 0LL;
+  v2 = (SystemSettings::Accessibility::CBrailleSelectDeviceSetting *)operator new(
+                                                                       280LL,
+                                                                       (const struct std::nothrow_t *)&std::nothrow);
+  v3 = v2;
+  v6 = v2;
+  v7 = v2;
+  if ( v2 )
+  {
+    v8 = v2;
+    memset_0(v2, 0, 0x118uLL);
+    v4 = SystemSettings::Accessibility::CBrailleSelectDeviceSetting::CBrailleSelectDeviceSetting(v3);
+    if ( *(_QWORD *)a1 )
+    {
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)(*(_QWORD *)a1 + 32LL) + 16LL))(*(_QWORD *)a1 + 32LL);
+    }
+    *(_QWORD *)a1 = v4;
+    v6 = 0LL;
+  }
+  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v6);
+  return a1;
+}

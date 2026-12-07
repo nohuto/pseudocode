@@ -1,0 +1,54 @@
+/*
+ * XREFs of ?ResolveProviders@LibraryQueryFolder@@UEAAJPEAUIScope@@W4FULLTEXT_HANDLE_TYPE@@PEAUIServiceProvider@@AEBU_tagpropertykey@@AEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$CComPtr@UIUICommandWithBackgroundColor@@@ATL@@QEAA@XZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall LibraryQueryFolder::ResolveProviders(
+        __int64 a1,
+        __int64 a2,
+        unsigned int a3,
+        __int64 a4,
+        __int64 a5,
+        __int64 a6,
+        __int64 a7)
+{
+  int v10; // eax
+  unsigned int v11; // ebx
+  __int64 v13; // [rsp+40h] [rbp-48h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+0h]
+
+  v13 = 0LL;
+  v10 = (***(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))(a1 + 56))(
+          *(_QWORD *)(a1 + 56),
+          &GUID_bf2d36d6_72a6_4ee1_8553_3d90aa88800f,
+          &v13);
+  v11 = v10;
+  if ( v10 >= 0 )
+  {
+    v11 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD, __int64, __int64, __int64, __int64))(*(_QWORD *)v13 + 24LL))(
+            v13,
+            a2,
+            a3,
+            a4,
+            a5,
+            a6,
+            a7);
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      287LL,
+      (__int64)"shell\\shell32\\libraryqueryfolder.h",
+      (const char *)(unsigned int)v10);
+  }
+  ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>(&v13);
+  return v11;
+}

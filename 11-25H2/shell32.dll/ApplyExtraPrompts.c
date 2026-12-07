@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?ApplyExtraPrompts@@YAJXZ
+ * Callers:
+ *     ?OnCreate@CDefaultAssociationsProfileHandler@@UEAAJPEBG0K@Z
+ *     ?OnLoad@CDefaultAssociationsProfileHandler@@UEAAJPEBG0KH@Z
+ * Callees:
+ *     ?s_AdjustPromptCount@CAssocHandler@@SAXPEBG0W4PromptAdjustment@1@W4ASSOC_FILTER@@@Z
+ */
+
+__int64 __fastcall ApplyExtraPrompts(__int64 a1, __int64 a2, __int64 a3)
+{
+  const WCHAR **v3; // rbx
+
+  v3 = (const WCHAR **)off_18065C300;
+  do
+  {
+    CAssocHandler::s_AdjustPromptCount(*v3++, 0LL, a3, ASSOC_FILTER_NONE);
+  }
+  while ( v3 != (const WCHAR **)&c_recommendedAppExtsOrUriSchemes );
+  return 0LL;
+}

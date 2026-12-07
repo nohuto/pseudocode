@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??_GTouchKeyboardCustomThemeItemModel@Personalization@SystemSettings@@UEAAPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z
+ */
+
+SystemSettings::Personalization::TouchKeyboardCustomThemeItemModel *__fastcall SystemSettings::Personalization::TouchKeyboardCustomThemeItemModel::`scalar deleting destructor'(
+        SystemSettings::Personalization::TouchKeyboardCustomThemeItemModel *this,
+        char a2)
+{
+  *(_QWORD *)this = &SystemSettings::Personalization::TouchKeyboardCustomThemeItemModel::`vftable';
+  if ( (a2 & 1) != 0 )
+  {
+    operator delete(this);
+  }
+  return this;
+}

@@ -1,0 +1,31 @@
+/*
+ * XREFs of NtGdiGetCurrentDpiInfo
+ * Callers:
+ *     <none>
+ * Callees:
+ *     DrvGetCurrentDpiInfo
+ *     memset
+ */
+
+__int64 __fastcall NtGdiGetCurrentDpiInfo(int a1, _OWORD *a2)
+{
+  __int64 result; // rax
+  _OWORD v5[6]; // [rsp+20h] [rbp-68h] BYREF
+
+  memset(v5, 0, sizeof(v5));
+  result = DrvGetCurrentDpiInfo(a1, (__int64)v5);
+  if ( (int)result >= 0 )
+  {
+    if ( (unsigned __int64)a2 >= MmUserProbeAddress )
+    {
+      a2 = (_OWORD *)MmUserProbeAddress;
+    }
+    *a2 = v5[0];
+    a2[1] = v5[1];
+    a2[2] = v5[2];
+    a2[3] = v5[3];
+    a2[4] = v5[4];
+    a2[5] = v5[5];
+  }
+  return result;
+}

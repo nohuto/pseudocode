@@ -1,0 +1,74 @@
+/*
+ * XREFs of ?SetCustomAnimationFinalValue@CInteractionTrackerBindingManager@@QEAAJPEAVCInteractionTrackerBase@@PEAVCKeyframeAnimation@@W4CustomAnimationTarget@@@Z
+ * Callers:
+ *     ?StopCustomAnimation@CInteractionTracker2@@AEAAXH_N@Z
+ *     ?StopCustomAnimation@CInteractionTracker@@AEAAXH_N@Z
+ * Callees:
+ *     ?BringBoundTrackersPositionAndScaleInSync@CInteractionTrackerBindingManager@@QEAAXPEBVCInteractionTrackerBase@@PEAV2@W4InteractionTrackerBindingModeFlags@@@Z
+ *     ?DestroyCurrent@CExpressionValue@@AEAAXXZ
+ *     ?GetLastKeyframeValue@CKeyframeAnimation@@QEBAPEBVKeyframeValue@@XZ
+ *     ?GetValue@KeyframeValue@@QEBAJPEAVCExpressionValueStack@@PEAVCExpressionValue@@@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CInteractionTrackerBindingManager::SetCustomAnimationFinalValue(
+        __int64 a1,
+        __int64 *a2,
+        CKeyframeAnimation *a3,
+        int a4)
+{
+  const struct KeyframeValue *LastKeyframeValue; // rax
+  const char *v8; // r9
+  int Value; // eax
+  __int64 v10; // rdx
+  unsigned int v11; // ebx
+  __int64 v13; // rax
+  char v14; // r9
+  __int64 v15; // [rsp+20h] [rbp-88h] BYREF
+  int v16; // [rsp+28h] [rbp-80h]
+  int v17; // [rsp+60h] [rbp-48h]
+  __int64 v18; // [rsp+70h] [rbp-38h] BYREF
+  int v19; // [rsp+78h] [rbp-30h]
+  wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+0h]
+
+  LastKeyframeValue = CKeyframeAnimation::GetLastKeyframeValue(a3);
+  if ( !LastKeyframeValue || *((_DWORD *)LastKeyframeValue + 5) != 1 )
+  {
+    return 0LL;
+  }
+  v17 = 0;
+  Value = KeyframeValue::GetValue(LastKeyframeValue, 0LL, (struct CExpressionValue *)&v15, v8);
+  v11 = Value;
+  if ( Value < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      1342LL,
+      (__int64)"onecoreuap\\windows\\dwm\\dwmcore\\resources\\interactiontrackerbindingmanager.cpp",
+      (const char *)(unsigned int)Value);
+    CExpressionValue::DestroyCurrent((CExpressionValue *)&v15);
+    return v11;
+  }
+  if ( !a4 )
+  {
+    v19 = v16;
+    v13 = *a2;
+    v18 = v15;
+    (*(void (__fastcall **)(__int64 *, __int64 *, __int64))(v13 + 472))(a2, &v18, 1LL);
+    v14 = 3;
+LABEL_9:
+    CInteractionTrackerBindingManager::BringBoundTrackersPositionAndScaleInSync(a1, (__int64)a2, a2, v14);
+    goto LABEL_10;
+  }
+  if ( a4 == 1 )
+  {
+    (*(void (__fastcall **)(__int64 *, __int64, __int64))(*a2 + 496))(a2, v10, 1LL);
+    v14 = 4;
+    goto LABEL_9;
+  }
+LABEL_10:
+  CExpressionValue::DestroyCurrent((CExpressionValue *)&v15);
+  return 0LL;
+}

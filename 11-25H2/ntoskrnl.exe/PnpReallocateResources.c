@@ -1,0 +1,118 @@
+/*
+ * XREFs of PnpReallocateResources
+ * Callers:
+ *     PiProcessResourceRequirementsChanged
+ * Callees:
+ *     IopCommitConfiguration
+ *     KeLeaveCriticalRegion
+ *     KeReleaseSemaphore
+ *     KeWaitForSingleObject
+ *     memset_0
+ *     PipClearDevNodeFlags
+ *     PipSetDevNodeFlags
+ *     PnpBuildCmResourceLists
+ *     PnpFindBestConfiguration
+ *     PnpFreeResourceRequirementsForAssignTable
+ *     PnpGetResourceRequirementsForAssignTable
+ *     PnpRebalance
+ *     PnpReleaseResourcesInternal
+ *     PnpRequestDeviceRemoval
+ *     PnpRestoreResourcesInternal
+ *     PnpStartDeviceNode
+ *     PnpUpdateRebootRequiredReason
+ */
+
+void __fastcall PnpReallocateResources(ULONG_PTR a1)
+{
+  struct _KTHREAD *CurrentThread; // rax
+  unsigned int v3; // r14d
+  __int64 v4; // rax
+  int ResourceRequirementsForAssignTable; // eax
+  unsigned int v6; // esi
+  int BestConfiguration; // edi
+  int started; // eax
+  int v9; // r9d
+  int v10; // r8d
+  __int64 v11; // rdx
+  int v12; // esi
+  __int128 v13; // [rsp+30h] [rbp-50h] BYREF
+  __int64 v14; // [rsp+40h] [rbp-40h] BYREF
+  int v15; // [rsp+48h] [rbp-38h]
+  int v16; // [rsp+4Ch] [rbp-34h]
+  __int64 v17; // [rsp+58h] [rbp-28h]
+  _BYTE vars0[24]; // [rsp+80h] [rbp+0h] BYREF
+  unsigned int v19; // [rsp+A0h] [rbp+20h] BYREF
+
+  memset_0(&v14, 0, 0x40uLL);
+  v19 = 0;
+  v13 = 0LL;
+  CurrentThread = KeGetCurrentThread();
+  --CurrentThread->KernelApcDisable;
+  KeWaitForSingleObject(&PpRegistrySemaphore, DelayExecution, 0, 0, 0LL);
+  if ( (*(_DWORD *)(a1 + 396) & 0x400) == 0 )
+  {
+    goto LABEL_17;
+  }
+  v3 = *(_DWORD *)(a1 + 396) & 0x100;
+  PipClearDevNodeFlags(a1, 256);
+  if ( (*(_DWORD *)(a1 + 396) & 0x800) != 0 )
+  {
+    v4 = *(_QWORD *)(a1 + 32);
+    v17 = 0LL;
+    v15 |= 0x280u;
+    v14 = v4;
+    v16 = 4;
+    ResourceRequirementsForAssignTable = PnpGetResourceRequirementsForAssignTable(
+                                           (unsigned __int64)&v14,
+                                           (unsigned __int64)vars0,
+                                           &v19);
+    v6 = v19;
+    BestConfiguration = ResourceRequirementsForAssignTable;
+    if ( !v19 )
+    {
+      goto LABEL_15;
+    }
+    if ( *(_QWORD *)(a1 + 416) )
+    {
+      PnpReleaseResourcesInternal((_QWORD *)a1);
+    }
+    BestConfiguration = PnpFindBestConfiguration(&v14, v6, (__int64 **)&v13);
+    if ( BestConfiguration < 0 || (BestConfiguration = IopCommitConfiguration((_QWORD **)&v13), BestConfiguration < 0) )
+    {
+      v12 = PnpRestoreResourcesInternal(a1);
+      if ( v12 < 0 )
+      {
+        PnpUpdateRebootRequiredReason(*(unsigned __int16 **)(a1 + 48), v11, 0x4000LL);
+        v9 = v12;
+        v10 = 14;
+        goto LABEL_12;
+      }
+    }
+    else
+    {
+      PipClearDevNodeFlags(a1, 3072);
+      PnpBuildCmResourceLists((unsigned __int64)&v14, (unsigned __int64)vars0, 1);
+      started = PnpStartDeviceNode(a1, 1, 1);
+      BestConfiguration = started;
+      if ( started < 0 )
+      {
+        v9 = started;
+        v10 = 12;
+LABEL_12:
+        PnpRequestDeviceRemoval(a1, 0, v10, v9);
+      }
+    }
+    PnpFreeResourceRequirementsForAssignTable((unsigned __int64)&v14, (unsigned __int64)vars0);
+    goto LABEL_15;
+  }
+  BestConfiguration = PnpRebalance(a1, 0LL, 0, 0);
+LABEL_15:
+  if ( BestConfiguration < 0 )
+  {
+    PipClearDevNodeFlags(a1, 256);
+    PipSetDevNodeFlags(a1, v3);
+  }
+LABEL_17:
+  KeReleaseSemaphore(&PpRegistrySemaphore, 0, 1, 0);
+  KeLeaveCriticalRegion();
+}

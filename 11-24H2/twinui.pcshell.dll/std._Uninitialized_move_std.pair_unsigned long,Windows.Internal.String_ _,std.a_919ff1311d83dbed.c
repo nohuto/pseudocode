@@ -1,0 +1,33 @@
+/*
+ * XREFs of ??$_Uninitialized_move@PEAU?$pair@KVString@Internal@Windows@@@std@@V?$allocator@U?$pair@KVString@Internal@Windows@@@std@@@2@@std@@YAPEAU?$pair@KVString@Internal@Windows@@@0@QEAU10@0PEAU10@AEAV?$allocator@U?$pair@KVString@Internal@Windows@@@std@@@0@@Z
+ * Callers:
+ *     ??$_Emplace_reallocate@U?$pair@KVString@Internal@Windows@@@std@@@?$vector@U?$pair@KVString@Internal@Windows@@@std@@V?$allocator@U?$pair@KVString@Internal@Windows@@@std@@@2@@std@@AEAAPEAU?$pair@KVString@Internal@Windows@@@1@QEAU21@$$QEAU21@@Z
+ * Callees:
+ *     ??$_Destroy_range@V?$allocator@U?$pair@KVString@Internal@Windows@@@std@@@std@@@std@@YAXPEAU?$pair@KVString@Internal@Windows@@@0@QEAU10@AEAV?$allocator@U?$pair@KVString@Internal@Windows@@@std@@@0@@Z
+ */
+
+char *__fastcall std::_Uninitialized_move<std::pair<unsigned long,Windows::Internal::String> *,std::allocator<std::pair<unsigned long,Windows::Internal::String>>>(
+        _QWORD *a1,
+        _QWORD *a2,
+        char *a3)
+{
+  _QWORD *v5; // r8
+  char *v6; // r9
+
+  if ( a1 != a2 )
+  {
+    v5 = a1 + 1;
+    v6 = (char *)(a3 - (char *)a1);
+    do
+    {
+      *(_DWORD *)a3 = *((_DWORD *)v5 - 2);
+      a3 += 16;
+      *(_QWORD *)((char *)v5 + (_QWORD)v6) = *v5;
+      *v5 = 0LL;
+      v5 += 2;
+    }
+    while ( v5 - 1 != a2 );
+  }
+  std::_Destroy_range<std::allocator<std::pair<unsigned long,Windows::Internal::String>>>((__int64)a3, (__int64)a3);
+  return a3;
+}

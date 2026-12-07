@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?RmpObjectTableCleanup@@YAXPEAU_RM_OBJECT_TABLE@@@Z
+ * Callers:
+ *     ?RmpCleanupAllModules@@YAXPEAU_RM_SERVICE_GLOBALS@@@Z
+ * Callees:
+ *     ?HampFreeHeap@@YAXPEAX@Z
+ */
+
+void __fastcall RmpObjectTableCleanup(_RTL_SRWLOCK *a1)
+{
+  _RTL_SRWLOCK *v1; // rdi
+  PVOID Ptr; // rbx
+
+  v1 = a1 + 2;
+  RtlAcquireSRWLockExclusive(a1 + 2);
+  Ptr = a1[1].Ptr;
+  RtlReleaseSRWLockExclusive(v1);
+  if ( Ptr )
+  {
+    HampFreeHeap(Ptr);
+  }
+}

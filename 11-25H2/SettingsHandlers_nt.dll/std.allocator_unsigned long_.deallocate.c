@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?deallocate@?$allocator@K@std@@QEAAXQEAK_K@Z
+ * Callers:
+ *     _std::vector_unsigned_long_std::allocator_unsigned_long___::_Emplace_reallocate_unsigned_long__::_1_::catch$0
+ * Callees:
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z
+ *     ?_Adjust_manually_vector_aligned@std@@YAXAEAPEAXAEA_K@Z
+ */
+
+void __fastcall std::allocator<unsigned long>::deallocate(__int64 a1, void *a2, __int64 a3)
+{
+  void *v3; // rax
+  __int64 v4; // [rsp+30h] [rbp+8h] BYREF
+  void *v5; // [rsp+38h] [rbp+10h] BYREF
+
+  v3 = a2;
+  v4 = 4 * a3;
+  v5 = a2;
+  if ( (unsigned __int64)(4 * a3) >= 0x1000 )
+  {
+    std::_Adjust_manually_vector_aligned(&v5, (unsigned __int64 *)&v4);
+    v3 = v5;
+  }
+  operator delete(v3);
+}

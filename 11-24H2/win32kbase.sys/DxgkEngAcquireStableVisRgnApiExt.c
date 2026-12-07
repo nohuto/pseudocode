@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?DxgkEngAcquireStableVisRgnApiExt@@YAHPEAUHDC__@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall
+ */
+
+__int64 __fastcall DxgkEngAcquireStableVisRgnApiExt(HDC a1, __int64 a2, __int64 a3, __int64 a4)
+{
+  unsigned int v5; // ebx
+  int (*v6)(void); // rax
+  __int64 v7; // rdx
+  __int64 v8; // rcx
+  __int64 v9; // r8
+  __int64 v10; // r9
+  unsigned int (__fastcall *v11)(HDC); // rax
+
+  v5 = 0;
+  v6 = *(int (**)(void))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(a1, a2, a3, a4) + 24) + 320LL);
+  if ( !v6 || v6() < 0 )
+  {
+    return 0LL;
+  }
+  v11 = *(unsigned int (__fastcall **)(HDC))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(v8, v7, v9, v10) + 24) + 328LL);
+  if ( v11 )
+  {
+    return v11(a1);
+  }
+  return v5;
+}

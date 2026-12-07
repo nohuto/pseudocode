@@ -1,0 +1,20 @@
+/*
+ * XREFs of ??_GLockScreenChooseBackgroundType@Personalization@SystemSettings@@UEAAPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1LockScreenChooseBackgroundType@Personalization@SystemSettings@@UEAA@XZ
+ *     ??3@YAXPEAX_K@Z
+ */
+
+_RTL_CRITICAL_SECTION *__fastcall SystemSettings::Personalization::LockScreenChooseBackgroundType::`scalar deleting destructor'(
+        _RTL_CRITICAL_SECTION *this,
+        char a2)
+{
+  SystemSettings::Personalization::LockScreenChooseBackgroundType::~LockScreenChooseBackgroundType(this);
+  if ( (a2 & 1) != 0 )
+  {
+    operator delete(this);
+  }
+  return this;
+}

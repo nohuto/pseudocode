@@ -1,0 +1,84 @@
+/*
+ * XREFs of ?GetShellItemArray@@YAJPEAUIFolderView@@PEAPEAUIShellItemArray@@PEAK2@Z
+ * Callers:
+ *     ?_RefreshMetadata@CPreviewMetadataInner@@AEAAJXZ
+ *     ?_RefreshMetadata@CPreviewTitleAreaInner@@AEAAJXZ
+ *     ?OnEvent@CPreviewMetadataInner@@UEAAXPEAUEvent@DirectUI@@@Z
+ * Callees:
+ *     ??1?$com_ptr_t@UIDataObject@@Uerr_exception_policy@wil@@@wil@@QEAA@XZ
+ *     ?IShellItemArray_GetEstimatedCount@@YAJPEAUIShellItemArray@@PEAK@Z
+ *     ?Release@?$CComPtr@UITipAutoCompleteClient@@@ATL@@QEAAXXZ
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall GetShellItemArray(
+        struct IFolderView *a1,
+        struct IShellItemArray **a2,
+        unsigned int *a3,
+        unsigned int *a4)
+{
+  int v8; // edi
+  unsigned int v9; // eax
+  unsigned int v10; // ecx
+  struct IShellItemArray *v11; // rax
+  unsigned int v13; // [rsp+30h] [rbp-28h] BYREF
+  struct IShellItemArray *v14; // [rsp+38h] [rbp-20h] BYREF
+  int v15; // [rsp+40h] [rbp-18h] BYREF
+
+  *a2 = 0LL;
+  if ( a3 )
+  {
+    *a3 = 0;
+  }
+  if ( a4 )
+  {
+    *a4 = 0;
+  }
+  v8 = 0;
+  v14 = 0LL;
+  v13 = 0;
+  if ( ((int (__fastcall *)(struct IFolderView *, __int64, GUID *, struct IShellItemArray **))a1->lpVtbl->Items)(
+         a1,
+         1LL,
+         &GUID_b63ea76d_1f85_456f_a19c_48159efa858b,
+         &v14) >= 0
+    && (int)IShellItemArray_GetEstimatedCount(v14, &v13) >= 0
+    && (v9 = v13) != 0 )
+  {
+    v10 = v13;
+  }
+  else
+  {
+    ATL::CComPtr<ITipAutoCompleteClient>::Release(&v14);
+    v15 = 0;
+    v8 = ((__int64 (__fastcall *)(struct IFolderView *, __int64, int *))a1->lpVtbl->ItemCount)(a1, 2LL, &v15);
+    if ( v8 < 0 )
+    {
+      goto LABEL_18;
+    }
+    v10 = v15;
+    if ( v15 < 0 )
+    {
+      v8 = -2147024362;
+      goto LABEL_18;
+    }
+    v8 = 0;
+    v9 = v13;
+  }
+  if ( a3 )
+  {
+    *a3 = v10;
+  }
+  if ( a4 )
+  {
+    *a4 = v9;
+  }
+  v11 = v14;
+  v14 = 0LL;
+  *a2 = v11;
+LABEL_18:
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v14);
+  return (unsigned int)v8;
+}

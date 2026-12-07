@@ -1,0 +1,31 @@
+/*
+ * XREFs of ??_GVisualCaptureBitsResponse@@UEAAPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1VisualCaptureBitsResponse@@UEAA@XZ
+ *     ??3@YAXPEAX@Z
+ *     ?__global_delete@@YAXPEAX_K@Z
+ */
+
+VisualCaptureBitsResponse *__fastcall VisualCaptureBitsResponse::`scalar deleting destructor'(
+        VisualCaptureBitsResponse *this,
+        void *a2)
+{
+  char v2; // di
+
+  v2 = (char)a2;
+  VisualCaptureBitsResponse::~VisualCaptureBitsResponse(this, a2);
+  if ( (v2 & 1) != 0 )
+  {
+    if ( (v2 & 4) != 0 )
+    {
+      __global_delete(this);
+    }
+    else
+    {
+      operator delete(this);
+    }
+  }
+  return this;
+}

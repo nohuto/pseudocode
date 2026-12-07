@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?FindReceiverEntry@CProjectedShadowScene@@AEBAPEAUReceiverEntry@1@PEBVCProjectedShadowReceiver@@@Z
+ * Callers:
+ *     ?DiscardCachesForReceiver@CProjectedShadowScene@@QEAAXPEAVCProjectedShadowReceiver@@@Z
+ *     ?DrawShadows@CProjectedShadowScene@@QEAAJPEAVCDrawingContext@@PEAVCProjectedShadowReceiver@@@Z
+ *     ?PrepareShadows@CProjectedShadowScene@@AEAAJPEAVCDrawingContext@@PEAVCProjectedShadowReceiver@@@Z
+ *     ?ProcessSetReceivers@CProjectedShadowScene@@QEAAJPEAVCResourceTable@@PEBUtagDCOMPCMD_RESOURCE_SETCOLLECTIONPROPERTY@@PEBXI_N@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 **__fastcall CProjectedShadowScene::FindReceiverEntry(
+        CProjectedShadowScene *this,
+        const struct CProjectedShadowReceiver *a2)
+{
+  __int64 ***v2; // rcx
+  __int64 **i; // rax
+
+  v2 = (__int64 ***)*((_QWORD *)this + 11);
+  for ( i = *v2; i != (__int64 **)v2; i = (__int64 **)*i )
+  {
+    if ( i[2] == (__int64 *)a2 )
+    {
+      return i + 2;
+    }
+  }
+  return 0LL;
+}

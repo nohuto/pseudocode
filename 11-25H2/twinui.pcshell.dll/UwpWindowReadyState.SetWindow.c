@@ -1,0 +1,50 @@
+/*
+ * XREFs of ?SetWindow@UwpWindowReadyState@@QEAAXPEAUHWND__@@W4WindowCreatedType@@@Z
+ * Callers:
+ *     ?SetWindowId@UwpWindowWrapperBase@@AEAAXUWindowId@WindowManagement@ApplicationModel@Internal@Windows@@W4WindowCreatedType@@@Z
+ *     _lambda_eb4780c1661a573af0d01df637dfa0a8_::operator()
+ * Callees:
+ *     ??R?$_Func_class@X_N@std@@QEBAX_N@Z
+ *     ?_WaitForUnfreezeIfNecessary@UwpWindowReadyState@@AEAAXXZ
+ *     ?Clear@WaitFlags@UwpWindowReadyState@@QEAAXPEBV2@W4UwpWindowReadinessWaitFlags@@@Z
+ *     ?GetShouldWaitForLayoutCompletion@LayoutCompletedHelper@@YA_NPEAUHWND__@@@Z
+ *     ?IsReadyForPresentation@WindowReadyState@@QEAA_NXZ
+ *     ?Set@WaitFlags@UwpWindowReadyState@@QEAAXPEBV2@W4UwpWindowReadinessWaitFlags@@@Z
+ *     __security_check_cookie
+ */
+
+void __fastcall UwpWindowReadyState::SetWindow(__int64 a1, LayoutCompletedHelper *a2, int a3)
+{
+  bool IsReadyForPresentation; // al
+  __int64 v7; // rdx
+  __int64 v8; // rcx
+  char v9; // r14
+  HWND v10; // rdx
+  bool ShouldWaitForLayoutCompletion; // al
+  char v12; // al
+  tagRECT Rect; // [rsp+20h] [rbp-38h] BYREF
+
+  IsReadyForPresentation = WindowReadyState::IsReadyForPresentation((WindowReadyState *)a1);
+  *(_QWORD *)v8 = v7;
+  v9 = IsReadyForPresentation;
+  UwpWindowReadyState::WaitFlags::Clear((int *)(v8 + 8), (__int64 *)v8, 6);
+  if ( a2 )
+  {
+    ShouldWaitForLayoutCompletion = LayoutCompletedHelper::GetShouldWaitForLayoutCompletion(a2, v10);
+    *(_BYTE *)(a1 + 12) = ShouldWaitForLayoutCompletion;
+    if ( ShouldWaitForLayoutCompletion && a3 != 1 )
+    {
+      UwpWindowReadyState::WaitFlags::Set((int *)(a1 + 8), (__int64 *)a1, 2);
+    }
+    Rect = 0LL;
+    GetWindowRect((HWND)a2, &Rect);
+    *(_DWORD *)(a1 + 16) = Rect.right - Rect.left;
+    *(_DWORD *)(a1 + 20) = Rect.bottom - Rect.top;
+    UwpWindowReadyState::_WaitForUnfreezeIfNecessary((UwpWindowReadyState *)a1);
+  }
+  v12 = WindowReadyState::IsReadyForPresentation((WindowReadyState *)a1);
+  if ( v12 != v9 )
+  {
+    std::_Func_class<void,bool>::operator()(a1 + 24, v12);
+  }
+}

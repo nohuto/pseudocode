@@ -1,0 +1,14 @@
+/*
+ * XREFs of ?begin@?$config_vector@V?$key_value@PEBG_KU__semanticScriptToMinLength_type_names@semanticSearchQueryMinLength_props@@@fc@@@fc@@QEBAPEBV?$key_value@PEBG_KU__semanticScriptToMinLength_type_names@semanticSearchQueryMinLength_props@@@2@XZ
+ * Callers:
+ *     ?compare@?$config_vector@V?$key_value@PEBG_KU__semanticScriptToMinLength_type_names@semanticSearchQueryMinLength_props@@@fc@@@fc@@MEBAHPEAX@Z
+ * Callees:
+ *     ?ensure_initialized@config_property_base@fc@@IEAAXXZ
+ */
+
+__int64 __fastcall fc::config_vector<fc::key_value<unsigned short const *,unsigned __int64,semanticSearchQueryMinLength_props::__semanticScriptToMinLength_type_names>>::begin(
+        __int64 a1)
+{
+  fc::config_property_base::ensure_initialized((fc::config_property_base *)(a1 + 8));
+  return *(_QWORD *)(a1 + 40);
+}

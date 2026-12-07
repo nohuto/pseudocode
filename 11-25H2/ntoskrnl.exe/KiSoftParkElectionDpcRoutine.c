@@ -1,0 +1,85 @@
+/*
+ * XREFs of KiSoftParkElectionDpcRoutine
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ExAcquireSpinLockExclusiveAtDpcLevel
+ *     ExReleaseSpinLockExclusiveFromDpcLevel
+ *     HvlNotifyLongSpinWait
+ *     KiCheckVpBackingLongSpinWaitHypercall
+ *     KiFlushSoftwareInterruptBatch
+ *     KiPerformSoftParkElection
+ *     KiProcessDeferredReadyList
+ *     KiShouldSoftParkElectionBePerformed
+ *     KiSoftParkElectionUnparkProcessor
+ *     memset_0
+ */
+
+void __fastcall KiSoftParkElectionDpcRoutine(__int64 a1, __int64 a2)
+{
+  struct _KPRCB *CurrentPrcb; // rsi
+  __int64 v4; // r14
+  unsigned int v5; // edi
+  unsigned __int64 v6; // rdi
+  unsigned __int64 v7; // rcx
+  __int64 v8[5]; // [rsp+20h] [rbp-28h] BYREF
+
+  v8[0] = 0LL;
+  CurrentPrcb = KeGetCurrentPrcb();
+  v4 = *(_QWORD *)(*((_QWORD *)&KiProcessorBlock
+                   + *((unsigned int *)qword_140F23608
+                     + 64 * (unsigned __int64)*(unsigned __int16 *)(a2 + 710)
+                     + *(unsigned __int8 *)(a2 + 705)))
+                 + 192LL);
+  ExAcquireSpinLockExclusiveAtDpcLevel((PEX_SPIN_LOCK)(v4 + 120));
+  v5 = 0;
+  while ( _interlockedbittestandset64((volatile signed __int32 *)(a2 + 768), 0LL) )
+  {
+    do
+    {
+      if ( (++v5 & HvlLongSpinCountMask) == 0
+        && (HvlEnlightenments & 0x40) != 0
+        && KiCheckVpBackingLongSpinWaitHypercall() )
+      {
+        HvlNotifyLongSpinWait(v5);
+      }
+      else
+      {
+        _mm_pause();
+      }
+    }
+    while ( *(_QWORD *)(a2 + 768) );
+  }
+  *(_BYTE *)(a2 + 788) = 0;
+  if ( KiShouldSoftParkElectionBePerformed(a2)
+    && (v6 = KiPerformSoftParkElection(v4, a2),
+        ++*(_QWORD *)(a2 + 776),
+        *(_DWORD *)(a2 + 784) = 0,
+        *(_QWORD *)(a2 + 792) = 0LL,
+        *(_QWORD *)(a2 + 1760) = 0LL,
+        memset_0((void *)(a2 + 864), 0, 0x380uLL),
+        v6) )
+  {
+    _InterlockedAnd64((volatile signed __int64 *)(a2 + 768), 0LL);
+    do
+    {
+      _BitScanForward64(&v7, v6);
+      v6 &= ~(1LL << v7);
+      KiSoftParkElectionUnparkProcessor(
+        CurrentPrcb,
+        *((_QWORD *)&KiProcessorBlock
+        + *((unsigned int *)qword_140F23608 + 64 * *(unsigned __int16 *)(v4 + 136) + (int)v7)),
+        v4,
+        v8);
+    }
+    while ( v6 );
+    ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v4 + 120));
+    KiFlushSoftwareInterruptBatch((char *)&CurrentPrcb->DeferredDispatchInterrupts);
+    KiProcessDeferredReadyList(CurrentPrcb, v8, 2u);
+  }
+  else
+  {
+    _InterlockedAnd64((volatile signed __int64 *)(a2 + 768), 0LL);
+    ExReleaseSpinLockExclusiveFromDpcLevel((PEX_SPIN_LOCK)(v4 + 120));
+  }
+}

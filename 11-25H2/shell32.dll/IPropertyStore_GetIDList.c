@@ -1,0 +1,26 @@
+/*
+ * XREFs of IPropertyStore_GetIDList
+ * Callers:
+ *     ?_GetAppletIDListFromTaskIDList@CTasksFolder@@AEAAJPEFBU_ITEMID_CHILD@@PEAPEAU_ITEMIDLIST_ABSOLUTE@@@Z
+ * Callees:
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     PropVariantToIDList
+ */
+
+__int64 __fastcall IPropertyStore_GetIDList(__int64 *a1, __int64 a2, struct _ITEMIDLIST_ABSOLUTE **a3)
+{
+  __int64 v4; // rax
+  int v5; // ebx
+  PROPVARIANT pvar; // [rsp+20h] [rbp-28h] BYREF
+
+  *a3 = 0LL;
+  v4 = *a1;
+  memset(&pvar, 0, sizeof(pvar));
+  v5 = (*(__int64 (__fastcall **)(__int64 *, void *, PROPVARIANT *))(v4 + 40))(a1, &unk_1806A5690, &pvar);
+  if ( v5 >= 0 )
+  {
+    v5 = PropVariantToIDList(&pvar.vt, a3);
+    PropVariantClear(&pvar);
+  }
+  return (unsigned int)v5;
+}

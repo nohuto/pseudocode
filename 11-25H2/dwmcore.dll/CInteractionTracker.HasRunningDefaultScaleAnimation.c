@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?HasRunningDefaultScaleAnimation@CInteractionTracker@@QEBA_NXZ
+ * Callers:
+ *     ?CheckForIdle@CInteractionTracker@@AEAAXXZ
+ *     ?ProcessMousewheelManipulation@CInteractionTracker@@AEAAXXZ
+ * Callees:
+ *     <none>
+ */
+
+bool __fastcall CInteractionTracker::HasRunningDefaultScaleAnimation(CInteractionTracker *this)
+{
+  __int64 v1; // rdx
+  bool result; // al
+
+  v1 = *((_QWORD *)this + 59);
+  result = 0;
+  if ( v1 )
+  {
+    return *(char *)(v1 + 544) < 0;
+  }
+  return result;
+}

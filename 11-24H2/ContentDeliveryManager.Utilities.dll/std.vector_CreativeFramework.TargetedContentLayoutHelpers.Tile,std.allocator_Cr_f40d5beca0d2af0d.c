@@ -1,0 +1,57 @@
+/*
+ * XREFs of ?_Reallocate@?$vector@UTile@TargetedContentLayoutHelpers@CreativeFramework@@V?$allocator@UTile@TargetedContentLayoutHelpers@CreativeFramework@@@std@@@std@@IEAAX_K@Z
+ * Callers:
+ *     ?_Reserve@?$vector@UTile@TargetedContentLayoutHelpers@CreativeFramework@@V?$allocator@UTile@TargetedContentLayoutHelpers@CreativeFramework@@@std@@@std@@IEAAX_K@Z
+ * Callees:
+ *     ??$_Uninit_move@PEAUTile@TargetedContentLayoutHelpers@CreativeFramework@@PEAU123@V?$allocator@UTile@TargetedContentLayoutHelpers@CreativeFramework@@@std@@U123@@std@@YAPEAUTile@TargetedContentLayoutHelpers@CreativeFramework@@PEAU123@00AEAU?$_Wrap_alloc@V?$allocator@UTile@TargetedContentLayoutHelpers@CreativeFramework@@@std@@@0@0U_Nonscalar_ptr_iterator_tag@0@@Z
+ *     ??2@YAPEAX_K@Z
+ *     ?_Destroy@?$vector@UTile@TargetedContentLayoutHelpers@CreativeFramework@@V?$allocator@UTile@TargetedContentLayoutHelpers@CreativeFramework@@@std@@@std@@IEAAXPEAUTile@TargetedContentLayoutHelpers@CreativeFramework@@0@Z
+ *     ?_Xbad_alloc@std@@YAXXZ
+ */
+
+char *__fastcall std::vector<CreativeFramework::TargetedContentLayoutHelpers::Tile>::_Reallocate(
+        __int64 *a1,
+        unsigned __int64 a2)
+{
+  char *v4; // rbx
+  __int64 v5; // rcx
+  __int64 v6; // r14
+  char *result; // rax
+  __int64 v8; // [rsp+48h] [rbp+10h]
+
+  v4 = 0LL;
+  v8 = 0LL;
+  if ( a2 )
+  {
+    if ( a2 > 0x492492492492492LL || (v4 = (char *)operator new(56 * a2), (v8 = (__int64)v4) == 0) )
+    {
+      std::_Xbad_alloc();
+    }
+  }
+  try
+  {
+    std::_Uninit_move<CreativeFramework::TargetedContentLayoutHelpers::Tile *,CreativeFramework::TargetedContentLayoutHelpers::Tile *,std::allocator<CreativeFramework::TargetedContentLayoutHelpers::Tile>,CreativeFramework::TargetedContentLayoutHelpers::Tile>(
+      *a1,
+      a1[1],
+      (__int64)v4);
+  }
+  catch ( ... )
+  {
+    operator delete(v8);
+    throw;
+  }
+  v6 = 0x6DB6DB6DB6DB6DB7LL * ((a1[1] - *a1) >> 3);
+  if ( *a1 )
+  {
+    std::vector<CreativeFramework::TargetedContentLayoutHelpers::Tile>::_Destroy(
+      v5,
+      (const void **)*a1,
+      (const void **)a1[1]);
+    operator delete(*a1);
+  }
+  a1[2] = (__int64)&v4[56 * a2];
+  result = &v4[56 * v6];
+  a1[1] = (__int64)result;
+  *a1 = (__int64)v4;
+  return result;
+}

@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?VidMmConvertSegmentPreferences@@YAXPEBVVIDMM_GLOBAL@@U_D3DDDI_SEGMENTPREFERENCE@@PEAUVIDMM_SEGMENT_PREFERENCES@@@Z
+ * Callers:
+ *     ?CreateOneAllocation@VIDMM_GLOBAL@@QEAAJPEAVVIDMM_DEVICE@@K_K1KW4_DXGK_PAGESIZE@@2KKKU_D3DDDI_SEGMENTPREFERENCE@@U_DXGK_ALLOCATIONINFOFLAGS@@U_DXGK_ALLOCATIONINFOFLAGS2@@PEBVDXGADAPTERALLOCATION@@PEAX77KE7PEAVVIDMM_PAGE_TABLE_BASE@@PEAPEAUVIDMM_CROSSADAPTER_ALLOC@@PEAVVIDMM_FENCE_STORAGE_PAGE@@PEAPEAUVIDMM_GLOBAL_ALLOC@@PEAE@Z
+ *     ?UpdateAllocationProperty@VIDMM_GLOBAL@@QEAAJPEAUVIDMM_PAGING_QUEUE@@PEAUVIDMM_MULTI_ALLOC@@PEBUVIDMM_UPDATEALLOCPROPERTY@@PEA_K@Z
+ *     UpdateAllocationProperty
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall VidMmConvertSegmentPreferences(
+        const struct VIDMM_GLOBAL *a1,
+        struct _D3DDDI_SEGMENTPREFERENCE a2,
+        struct VIDMM_SEGMENT_PREFERENCES *a3)
+{
+  __int64 Value; // [rsp+18h] [rbp+18h]
+
+  if ( g_Feature_IntelligentCarveout && (*((_BYTE *)a1 + 41082) & 2) != 0 )
+  {
+    LODWORD(Value) = a2.Value & 0x2FBEFBEF;
+    HIDWORD(Value) = (a2.Value >> 4) & 0x1041041;
+  }
+  else
+  {
+    Value = a2.Value;
+  }
+  *(_QWORD *)a3 = Value;
+}

@@ -1,0 +1,115 @@
+/*
+ * XREFs of ?_SetupAppList@CLockScreenApplicationFlyout@@AEAAJPEAVElement@DirectUI@@@Z
+ * Callers:
+ *     ?_CreateDialogRoot@CLockScreenApplicationFlyout@@AEAAJPEAPEAVElement@DirectUI@@@Z
+ * Callees:
+ *     ??$ElementCast@VElement@DirectUI@@@@YAJPEAVElement@DirectUI@@PEAPEAV01@@Z
+ *     ?_InitializeContentionAppList@CLockScreenApplicationFlyout@@AEAAJPEAVCSimpleAppList@@PEAVElement@DirectUI@@@Z
+ *     ?_InitializeDescription@CLockScreenApplicationFlyout@@AEAAJPEAVElement@DirectUI@@_N@Z
+ *     ?_ShowClearSelectionOption@CLockScreenApplicationFlyout@@AEAAJPEAVElement@DirectUI@@@Z
+ *     ?DUI_SetElementStringProperty@@YAJPEAVElement@DirectUI@@P6APEBUPropertyInfo@2@XZPEBGPEAUHINSTANCE__@@@Z
+ *     ?InitializeElement@CSimpleAppList@@QEAAJW4LOCK_SCREEN_APPLICATION_CAPABILITIES@@PEAVElement@DirectUI@@W4SIMPLE_APPLIST_FLAGS@@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CLockScreenApplicationFlyout::_SetupAppList(
+        CLockScreenApplicationFlyout *this,
+        struct DirectUI::Element *a2)
+{
+  unsigned __int16 v4; // ax
+  __int64 Descendent; // rax
+  int v6; // edi
+  struct CSimpleAppList *v7; // r14
+  __int64 v8; // rax
+  unsigned __int16 v9; // ax
+  __int64 v10; // rax
+  __int64 result; // rax
+  int v12; // eax
+  __int64 v13; // r8
+  struct DirectUI::Element *v14; // [rsp+40h] [rbp+18h] BYREF
+
+  v4 = StrToID((__int64)L"AppList");
+  Descendent = DirectUI::Element::FindDescendent((__int64)a2, v4);
+  v6 = 0;
+  v7 = (struct CSimpleAppList *)Descendent;
+  if ( !Descendent )
+  {
+    return 2147500037LL;
+  }
+  v8 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)Descendent + 280LL))(Descendent);
+  if ( !(*(unsigned __int8 (__fastcall **)(__int64, struct DirectUI::IClassInfo *))(*(_QWORD *)v8 + 80LL))(
+          v8,
+          CSimpleAppList::Class) )
+  {
+    return 2147500037LL;
+  }
+  v14 = 0LL;
+  v9 = StrToID((__int64)L"AppListEmptyDesc");
+  v10 = DirectUI::Element::FindDescendent((__int64)a2, v9);
+  result = ElementCast<DirectUI::Element>(v10, (__int64 *)&v14);
+  if ( (int)result >= 0 )
+  {
+    v12 = *((_DWORD *)this + 153);
+    if ( v12 == 1 )
+    {
+      v13 = 10450LL;
+    }
+    else
+    {
+      v13 = 10463LL;
+      if ( v12 != 16 )
+      {
+        v13 = 10451LL;
+      }
+    }
+    result = DUI_SetElementStringProperty(
+               v14,
+               DirectUI::Element::ContentProp,
+               (const unsigned __int16 *)v13,
+               (unsigned __int64)&_ImageBase);
+    if ( (int)result >= 0 )
+    {
+      if ( *((_DWORD *)this + 5) == 1 )
+      {
+        result = CLockScreenApplicationFlyout::_InitializeDescription(this, a2, 0);
+        if ( (int)result >= 0 )
+        {
+          if ( !*((_BYTE *)this + 88)
+            || (result = CLockScreenApplicationFlyout::_ShowClearSelectionOption(this, a2), (int)result >= 0) )
+          {
+            if ( (unsigned int)(LoadStringW(&_ImageBase, 0x28D7u, (LPWSTR)this + 45, 260) - 1) <= 0x103 )
+            {
+              LOBYTE(v6) = *((_BYTE *)this + 88) != 0;
+              return CSimpleAppList::InitializeElement((__int64)v7, *((_DWORD *)this + 153), v14, v6);
+            }
+            else
+            {
+              return 2147942522LL;
+            }
+          }
+        }
+      }
+      else if ( *((_DWORD *)this + 5) == 2 )
+      {
+        result = CLockScreenApplicationFlyout::_InitializeDescription(this, a2, 1u);
+        if ( (int)result >= 0 )
+        {
+          if ( !*((_BYTE *)this + 88) )
+          {
+            return CLockScreenApplicationFlyout::_InitializeContentionAppList(this, v7, v14);
+          }
+          result = CLockScreenApplicationFlyout::_ShowClearSelectionOption(this, a2);
+          if ( (int)result >= 0 )
+          {
+            return CLockScreenApplicationFlyout::_InitializeContentionAppList(this, v7, v14);
+          }
+        }
+      }
+      else
+      {
+        return 2147549183LL;
+      }
+    }
+  }
+  return result;
+}

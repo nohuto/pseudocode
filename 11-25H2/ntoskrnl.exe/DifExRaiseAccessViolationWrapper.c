@@ -1,0 +1,58 @@
+/*
+ * XREFs of DifExRaiseAccessViolationWrapper
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall_no_overrides
+ *     DifGetAPIThunkContextById
+ *     DifGetReturnAddressForWrappers
+ *     ExAcquireRundownProtection_0
+ *     ExRaiseAccessViolation
+ *     ExReleaseRundownProtection_0
+ */
+
+void __noreturn DifExRaiseAccessViolationWrapper()
+{
+  __int64 *APIThunkContextById; // rax
+  __int64 *v1; // rbx
+  int v2; // eax
+  BOOLEAN v3; // di
+  _QWORD *v4; // rsi
+  _QWORD *i; // rbx
+  void *retaddr; // [rsp+28h] [rbp+0h]
+  PVOID ReturnAddressForWrappers; // [rsp+30h] [rbp+8h] BYREF
+
+  ReturnAddressForWrappers = 0LL;
+  APIThunkContextById = DifGetAPIThunkContextById(394);
+  v1 = APIThunkContextById;
+  if ( APIThunkContextById )
+  {
+    v2 = *((_DWORD *)APIThunkContextById + 3);
+    if ( (v2 & 0x18) != 0 )
+    {
+      ReturnAddressForWrappers = retaddr;
+    }
+    else if ( (v2 & 4) != 0 )
+    {
+      ReturnAddressForWrappers = DifGetReturnAddressForWrappers();
+    }
+    v3 = 0;
+    if ( !VfDifRunningWithoutReboot && (VfOptionFlags & 0x800) == 0
+      || (v3 = ExAcquireRundownProtection_0(&DifRebootlessRundown)) != 0 )
+    {
+      v4 = v1 + 4;
+      for ( i = (_QWORD *)v1[4]; i != v4; i = (_QWORD *)*i )
+      {
+        if ( i != (_QWORD *)16 )
+        {
+          guard_dispatch_icall_no_overrides((__int64)&ReturnAddressForWrappers);
+        }
+      }
+      if ( v3 )
+      {
+        ExReleaseRundownProtection_0(&DifRebootlessRundown);
+      }
+    }
+  }
+  ExRaiseAccessViolation();
+}

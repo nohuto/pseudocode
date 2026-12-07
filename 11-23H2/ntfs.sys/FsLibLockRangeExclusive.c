@@ -1,0 +1,92 @@
+/*
+ * XREFs of FsLibLockRangeExclusive
+ * Callers:
+ *     NtfsAcquireRange
+ * Callees:
+ *     __security_check_cookie
+ *     FsLibInsertWaitingLock
+ *     FsLibPrivateCheckFirstWaitingRangeLockForAccess
+ *     FsLibPrivateCheckForExclusiveRangeLockAccess
+ *     FsLibPrivateInitializeRangeLock
+ *     FsLibPrivateInsertRangeLockExclusive
+ */
+
+__int64 __fastcall FsLibLockRangeExclusive(
+        volatile signed __int64 *a1,
+        unsigned __int64 a2,
+        __int64 a3,
+        int a4,
+        _QWORD *a5)
+{
+  unsigned __int64 v5; // r15
+  KSPIN_LOCK *v9; // rbx
+  unsigned int inserted; // ebx
+  __int64 result; // rax
+  _QWORD *v12; // rax
+  _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-30h] BYREF
+  __int128 v14; // [rsp+48h] [rbp-18h] BYREF
+
+  v5 = a2 + a3 - 1;
+  memset(&LockHandle, 0, sizeof(LockHandle));
+  if ( v5 < a2 && a3 )
+  {
+    return 3221225889LL;
+  }
+  v9 = (KSPIN_LOCK *)*a1;
+  if ( *a1 )
+  {
+LABEL_3:
+    *(_QWORD *)&v14 = a2;
+    *((_QWORD *)&v14 + 1) = v5;
+    if ( !v9[2] )
+    {
+      KeAcquireInStackQueuedSpinLock(v9, &LockHandle);
+      if ( !v9[2] )
+      {
+        v12 = ExAllocateFromNPagedLookasideList(&FsLibRangeLockIntLookasideList);
+        v9[2] = (KSPIN_LOCK)v12;
+        if ( !v12 )
+        {
+          KeReleaseInStackQueuedSpinLock(&LockHandle);
+          return 3221225626LL;
+        }
+        v12[1] = 0LL;
+        *(_QWORD *)v9[2] = 0LL;
+      }
+      KeReleaseInStackQueuedSpinLock(&LockHandle);
+    }
+    if ( !v9[3] || (a4 & 2) != 0 )
+    {
+      KeAcquireInStackQueuedSpinLock(v9, &LockHandle);
+    }
+    else
+    {
+      KeAcquireInStackQueuedSpinLock(v9, &LockHandle);
+      if ( v9[3] && !FsLibPrivateCheckFirstWaitingRangeLockForAccess((__int64)v9, (__int64 *)&v14, a4) )
+      {
+        goto LABEL_22;
+      }
+    }
+    if ( FsLibPrivateCheckForExclusiveRangeLockAccess((__int64)v9, (__int64 *)&v14) )
+    {
+      inserted = FsLibPrivateInsertRangeLockExclusive((__int64)v9, &v14, a5);
+LABEL_8:
+      KeReleaseInStackQueuedSpinLock(&LockHandle);
+      return inserted;
+    }
+LABEL_22:
+    if ( a4 < 0 )
+    {
+      return FsLibInsertWaitingLock((__int64)v9, (__int64)&v14, a4 | 1u, &LockHandle, (__int64)a5);
+    }
+    inserted = -1073741739;
+    goto LABEL_8;
+  }
+  result = FsLibPrivateInitializeRangeLock(a1);
+  if ( (int)result >= 0 )
+  {
+    v9 = (KSPIN_LOCK *)*a1;
+    goto LABEL_3;
+  }
+  return result;
+}

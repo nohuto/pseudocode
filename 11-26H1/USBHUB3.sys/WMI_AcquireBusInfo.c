@@ -1,0 +1,52 @@
+/*
+ * XREFs of WMI_AcquireBusInfo
+ * Callers:
+ *     WMI_ExecuteMethodUsbWmiStdData
+ * Callees:
+ *     __security_check_cookie
+ *     HUBUCX_GetControllerName
+ *     WPP_RECORDER_SF_
+ *     WPP_RECORDER_SF_d
+ */
+
+__int64 __fastcall WMI_AcquireBusInfo(__int64 a1, unsigned int a2, _DWORD *a3, __int64 a4)
+{
+  int ControllerName; // ebx
+  char v9[4]; // [rsp+28h] [rbp-30h]
+  int v10; // [rsp+30h] [rbp-28h] BYREF
+  __int16 v11; // [rsp+34h] [rbp-24h]
+
+  *a3 = 0;
+  if ( a2 >= 0x10 )
+  {
+    v10 = 0;
+    v11 = 0;
+    ControllerName = HUBUCX_GetControllerName(a1, &v10, 6u);
+    if ( ControllerName >= 0 )
+    {
+      *(_DWORD *)(a4 + 12) = v10;
+      *(_QWORD *)(a4 + 4) = 0LL;
+      *a3 = 16;
+    }
+    else if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      *(_DWORD *)v9 = ControllerName;
+      WPP_RECORDER_SF_d(
+        *(PVOID *)(a1 + 2536),
+        2u,
+        3u,
+        0xCu,
+        &WPP_4f6ba6e6da693b84fd450e9357a9227f_Traceguids,
+        *(_DWORD *)v9);
+    }
+  }
+  else
+  {
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      WPP_RECORDER_SF_(*(PVOID *)(a1 + 2536), 2u, 3u, 0xBu, &WPP_4f6ba6e6da693b84fd450e9357a9227f_Traceguids);
+    }
+    return (unsigned int)-1073741789;
+  }
+  return (unsigned int)ControllerName;
+}

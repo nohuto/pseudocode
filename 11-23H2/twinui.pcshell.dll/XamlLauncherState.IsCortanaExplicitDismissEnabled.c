@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?IsCortanaExplicitDismissEnabled@XamlLauncherState@@UEAA_NXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+bool __fastcall XamlLauncherState::IsCortanaExplicitDismissEnabled(XamlLauncherState *this)
+{
+  __int64 v1; // rcx
+  int v2; // eax
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  char v5; // [rsp+30h] [rbp+8h] BYREF
+
+  v1 = *((_QWORD *)this + 8);
+  v5 = 0;
+  v2 = (*(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)v1 + 168LL))(v1, &v5);
+  if ( v2 < 0 )
+  {
+    wil::details::in1diag3::_Log_Hr(
+      retaddr,
+      1065LL,
+      (__int64)"pcshell\\twinui\\xamllauncher\\lib\\xamllauncherstate.cpp",
+      (const char *)(unsigned int)v2);
+  }
+  return v5 != 0;
+}

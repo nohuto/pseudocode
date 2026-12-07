@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?OnKeyUp@BadgeWindow@@AEAAXI@Z
+ * Callers:
+ *     ?v_WndProc@BadgeWindow@@EEAA_JPEAUHWND__@@I_K_J@Z
+ * Callees:
+ *     ?IsVisible@BadgeWindow@@UEAA_NXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall BadgeWindow::OnKeyUp(_RTL_CRITICAL_SECTION *this, int a2)
+{
+  if ( BadgeWindow::IsVisible((HWND *)this) && a2 == 32 && HIDWORD(this[3].SpinCount) == 32 )
+  {
+    EnterCriticalSection(this + 1);
+    (*(void (__fastcall **)(ULONG_PTR))(*(_QWORD *)this->SpinCount + 56LL))(this->SpinCount);
+    if ( this != (_RTL_CRITICAL_SECTION *)-40LL )
+    {
+      LeaveCriticalSection(this + 1);
+    }
+  }
+  HIDWORD(this[3].SpinCount) = 0;
+}

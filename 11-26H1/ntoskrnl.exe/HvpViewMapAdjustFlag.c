@@ -1,0 +1,50 @@
+/*
+ * XREFs of HvpViewMapAdjustFlag
+ * Callers:
+ *     HvMarkHiveWithNoSectionExtend
+ *     HvUnlockHiveFilePages
+ * Callees:
+ *     HvpViewMapFindViewForFileOffset
+ *     HvpViewMapMakeViewRangeUnCOWByPolicy
+ */
+
+__int64 __fastcall HvpViewMapAdjustFlag(ULONG_PTR a1, int a2, char a3)
+{
+  __int64 i; // rdx
+  _QWORD *ViewForFileOffset; // rbx
+  int v6; // eax
+
+  if ( (a2 & 0xFFFFFFF5) != 0 )
+  {
+    goto LABEL_14;
+  }
+  if ( (a2 & 2) == 0 )
+  {
+    if ( (a2 & 8) == 0 )
+    {
+      return 0LL;
+    }
+    if ( a3 )
+    {
+      v6 = *(_DWORD *)(a1 + 32);
+      if ( (v6 & 8) == 0 )
+      {
+        *(_DWORD *)(a1 + 32) = v6 | 8;
+        return 0LL;
+      }
+    }
+LABEL_14:
+    __fastfail(5u);
+  }
+  if ( (a2 & 8) != 0 || a3 || (a2 & *(_DWORD *)(a1 + 32)) == 0 )
+  {
+    goto LABEL_14;
+  }
+  for ( i = 4096LL; i < *(_QWORD *)(a1 + 8); i = ViewForFileOffset[6] )
+  {
+    ViewForFileOffset = (_QWORD *)HvpViewMapFindViewForFileOffset(a1, i);
+    HvpViewMapMakeViewRangeUnCOWByPolicy(a1, ViewForFileOffset, ViewForFileOffset[5], ViewForFileOffset[6]);
+  }
+  *(_DWORD *)(a1 + 32) &= ~2u;
+  return 0LL;
+}

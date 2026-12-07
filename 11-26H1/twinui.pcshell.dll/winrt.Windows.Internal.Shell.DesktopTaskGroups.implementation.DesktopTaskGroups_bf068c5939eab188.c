@@ -1,0 +1,115 @@
+/*
+ * XREFs of ?PinUnpinToAllDesktops@DesktopTaskGroupsSwitchItemController@implementation@DesktopTaskGroups@Shell@Internal@Windows@winrt@@QEAAXAEBUISwitchItem@Multitasking@ComposableShell@567@@Z
+ * Callers:
+ *     ?PinUnpinToAllDesktops@?$produce@UDesktopTaskGroupsSwitchItemController@implementation@DesktopTaskGroups@Shell@Internal@Windows@winrt@@UIPlatformTaskGroupsSwitchItemController@TaskGroups@4567@@impl@winrt@@UEAAHPEAX@Z
+ * Callees:
+ *     ??$as@UTaskGroup@TaskGroups@Shell@Internal@Windows@winrt@@@IUnknown@Foundation@Windows@winrt@@QEBA?A_PXZ
+ *     ??1?$com_ptr_t@UIDataObject@@Uerr_exception_policy@wil@@@wil@@QEAA@XZ
+ *     ??1ISnapLayoutManagerExtension@PlatformExtensions@Shell@Internal@Windows@winrt@@QEAA@XZ
+ *     ?_FailFast_Unexpected@in1diag3@details@wil@@YAXPEAXIPEBD@Z
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?AppSpecifiedId@?$consume_Windows_Internal_Tiles_ITile@UITile@Tiles@Internal@Windows@winrt@@@impl@winrt@@QEBA@XZ
+ *     ?IsTaskGroupPinned@DesktopTaskGroupsSwitchItemController@implementation@DesktopTaskGroups@Shell@Internal@Windows@winrt@@AEAA_NAEBUTaskGroup@TaskGroups@4567@@Z
+ *     ?reset@?$com_ptr_t@UIUwpWindowWrapperInternal@@Uerr_exception_policy@wil@@@wil@@QEAAXXZ
+ *     ?SnapAssistSnappedWindows@?$consume_Windows_Internal_Shell_WindowSnapping_IGuidedSnapAssistCompletedArgs@UIGuidedSnapAssistCompletedArgs@WindowSnapping@Shell@Internal@Windows@winrt@@@impl@winrt@@QEBA@XZ
+ *     ?unconditional_release_ref@?$com_ptr@UAppBackupListener@implementation@Shell@Internal@Windows@winrt@@@winrt@@AEAAXXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     CoTaskMemFree_0
+ */
+
+// Hidden C++ exception states: #wind=5
+void __fastcall winrt::Windows::Internal::Shell::DesktopTaskGroups::implementation::DesktopTaskGroupsSwitchItemController::PinUnpinToAllDesktops(
+        winrt::Windows::Internal::Shell::DesktopTaskGroups::implementation::DesktopTaskGroupsSwitchItemController *this,
+        __int64 **a2,
+        __int64 a3,
+        const char *a4)
+{
+  _QWORD *v5; // rax
+  void *v6; // r15
+  char *v7; // r14
+  char *v8; // r12
+  char v9; // r15
+  unsigned int v10; // edi
+  __int64 v11; // rsi
+  __int64 (__fastcall *v12)(__int64, _QWORD, __int64 *); // rbx
+  int v13; // eax
+  __int64 *v14; // rcx
+  __int64 v15; // rax
+  LPVOID pv; // [rsp+20h] [rbp-10h] BYREF
+  unsigned int v17; // [rsp+28h] [rbp-8h]
+  wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+38h]
+  __int64 v19; // [rsp+70h] [rbp+40h] BYREF
+  __int64 *v20; // [rsp+80h] [rbp+50h] BYREF
+  __int64 v21; // [rsp+88h] [rbp+58h] BYREF
+
+  if ( !*((_QWORD *)this + 5) )
+  {
+    wil::details::in1diag3::_FailFast_Unexpected(
+      retaddr,
+      93LL,
+      (__int64)"pcshell\\twinui\\taskgroups\\lib\\desktoptaskgroupsswitchitemcontroller.cpp",
+      a4);
+  }
+  v5 = winrt::impl::consume_Windows_Internal_Tiles_ITile<winrt::Windows::Internal::Tiles::ITile>::AppSpecifiedId(
+         a2,
+         &v21);
+  winrt::Windows::Foundation::IUnknown::as<winrt::Windows::Internal::Shell::TaskGroups::TaskGroup>(
+    (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))v5,
+    &v20);
+  if ( v21 )
+  {
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v21);
+  }
+  LOBYTE(v19) = winrt::Windows::Internal::Shell::DesktopTaskGroups::implementation::DesktopTaskGroupsSwitchItemController::IsTaskGroupPinned(
+                  this,
+                  &v20);
+  winrt::impl::consume_Windows_Internal_Shell_WindowSnapping_IGuidedSnapAssistCompletedArgs<winrt::Windows::Internal::Shell::WindowSnapping::IGuidedSnapAssistCompletedArgs>::SnapAssistSnappedWindows(
+    &v20,
+    (__int64)&pv);
+  v6 = pv;
+  v7 = (char *)pv;
+  v8 = (char *)pv + 4 * v17;
+  if ( pv != v8 )
+  {
+    v9 = v19;
+    do
+    {
+      v10 = *(_DWORD *)v7;
+      v19 = 0LL;
+      v11 = *((_QWORD *)this + 3);
+      v12 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64 *))(*(_QWORD *)v11 + 48LL);
+      wil::com_ptr_t<IUwpWindowWrapperInternal,wil::err_exception_policy>::reset(&v19);
+      v13 = v12(v11, v10, &v19);
+      if ( v13 >= 0 )
+      {
+        v14 = (__int64 *)*((_QWORD *)this + 5);
+        v15 = *v14;
+        if ( v9 )
+        {
+          (*(void (__fastcall **)(__int64 *, __int64))(v15 + 64))(v14, v19);
+        }
+        else
+        {
+          (*(void (__fastcall **)(__int64 *, __int64))(v15 + 56))(v14, v19);
+        }
+      }
+      else
+      {
+        wil::details::in1diag3::_Log_Hr(
+          retaddr,
+          102LL,
+          (__int64)"pcshell\\twinui\\taskgroups\\lib\\desktoptaskgroupsswitchitemcontroller.cpp",
+          (const char *)(unsigned int)v13);
+      }
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v19);
+      v7 += 4;
+    }
+    while ( v7 != v8 );
+    v6 = pv;
+  }
+  if ( v6 )
+  {
+    CoTaskMemFree_0(v6);
+  }
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v20);
+}

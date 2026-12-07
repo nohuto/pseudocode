@@ -1,0 +1,14 @@
+/*
+ * XREFs of ATL::_dynamic_initializer_for___AtlComModule__
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0CAtlComModule@ATL@@QEAA@XZ
+ *     atexit
+ */
+
+int __fastcall ATL::_dynamic_initializer_for___AtlComModule__(ATL::CAtlComModule *a1)
+{
+  ATL::CAtlComModule::CAtlComModule(a1);
+  return atexit((void (__cdecl *)())ATL::_dynamic_atexit_destructor_for___AtlComModule__);
+}

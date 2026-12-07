@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?OnPropertyChanging@ViewControl@@UEAA_NPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?IsEqual@PropNotify@DirectUI@@SA_NPEBUPropertyInfo@2@HP6APEBU32@XZ@Z
+ */
+
+bool __fastcall ViewControl::OnPropertyChanging(
+        ViewControl *this,
+        const struct DirectUI::PropertyInfo *a2,
+        unsigned int a3,
+        struct DirectUI::Value *a4,
+        struct DirectUI::Value *a5)
+{
+  if ( (DirectUI::PropNotify::IsEqual(a2, a3, DirectUI::Element::MouseWithinProp)
+     || DirectUI::PropNotify::IsEqual(a2, a3, DirectUI::Element::KeyFocusedProp)
+     || DirectUI::PropNotify::IsEqual(a2, a3, DirectUI::Element::KeyWithinProp)
+     || DirectUI::PropNotify::IsEqual(a2, a3, DirectUI::Element::MouseFocusedProp)
+     || DirectUI::PropNotify::IsEqual(a2, a3, DirectUI::Button::PressedProp)
+     || DirectUI::PropNotify::IsEqual(a2, a3, DirectUI::Element::SelectedProp))
+    && *((_DWORD *)this + 66) )
+  {
+    return 0;
+  }
+  else
+  {
+    return DirectUI::Element::OnPropertyChanging((__int64)this, (__int64)a2, a3, (__int64)a4, (__int64)a5);
+  }
+}

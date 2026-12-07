@@ -1,0 +1,42 @@
+/*
+ * XREFs of ?ProcessCreate@CDDisplayRenderTarget@@QEAAJPEAVCResourceTable@@PEBUtagMILCMD_DDISPLAYRENDERTARGET_CREATE@@@Z
+ * Callers:
+ *     ?ProcessMessage@CGlobalComposition@@EEAAJW4MILCMD@@PEBXIPEAVCChannelContext@@PEAVCResourceTable@@@Z
+ * Callees:
+ *     ?reset@?$unique_storage@U?$handle_null_resource_policy@P6AHPEAX@Z$1?CloseHandle@@YAH0@Z@details@wil@@@details@wil@@QEAAXPEAX@Z
+ *     ?SetSDRBoost@CDDisplayRenderTarget@@IEAAXM@Z
+ */
+
+__int64 __fastcall CDDisplayRenderTarget::ProcessCreate(
+        void **this,
+        struct CResourceTable *a2,
+        const struct tagMILCMD_DDISPLAYRENDERTARGET_CREATE *a3)
+{
+  void *v3; // rdx
+  int v6; // eax
+  int v7; // eax
+
+  v3 = (void *)*((_QWORD *)a3 + 3);
+  if ( v3 != (void *)-1LL )
+  {
+    wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>::reset(
+      this + 23,
+      v3);
+  }
+  this[4139] = (void *)*((_QWORD *)a3 + 1);
+  v6 = *((_DWORD *)a3 + 4);
+  *((_DWORD *)this + 8280) = 0;
+  *((_DWORD *)this + 8284) = v6;
+  *((_DWORD *)this + 8285) = *((_DWORD *)a3 + 5);
+  *((_DWORD *)this + 32) = *((_DWORD *)a3 + 8);
+  *((_DWORD *)this + 34) = *((_DWORD *)a3 + 9);
+  CDDisplayRenderTarget::SetSDRBoost((CDDisplayRenderTarget *)this, 1.0);
+  this[15] = (void *)*((_QWORD *)a3 + 5);
+  v7 = 3;
+  if ( *((_DWORD *)a3 + 12) < 3u )
+  {
+    v7 = 2;
+  }
+  *((_DWORD *)this + 8286) = v7;
+  return 0LL;
+}

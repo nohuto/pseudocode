@@ -1,0 +1,33 @@
+/*
+ * XREFs of ??1DXGVIRTUALMACHINE@@QEAA@XZ
+ * Callers:
+ *     ??_GDXGVIRTUALMACHINE@@QEAAPEAXI@Z
+ * Callees:
+ *     ??3@YAXPEAX@Z
+ *     ?AcquireExclusive@DXGPUSHLOCK@@QEAAXXZ
+ *     ?GetGlobal@DXGGLOBAL@@SAPEAV1@XZ
+ */
+
+void __fastcall DXGVIRTUALMACHINE::~DXGVIRTUALMACHINE(DXGVIRTUALMACHINE *this)
+{
+  struct DXGGLOBAL *Global; // rdi
+  char *v3; // rbx
+  __int64 v4; // rax
+  char **v5; // rdx
+
+  Global = DXGGLOBAL::GetGlobal();
+  v3 = (char *)this + 8;
+  DXGPUSHLOCK::AcquireExclusive((unsigned __int64 *)Global + 61);
+  v4 = *((_QWORD *)this + 1);
+  if ( *(char **)(*(_QWORD *)v3 + 8LL) != v3 || (v5 = (char **)*((_QWORD *)this + 2), *v5 != v3) )
+  {
+    __fastfail(3u);
+  }
+  *v5 = (char *)v4;
+  *(_QWORD *)(v4 + 8) = v5;
+  --*((_DWORD *)Global + 434);
+  *((_QWORD *)Global + 62) = 0LL;
+  ExReleasePushLockExclusiveEx((PULONG_PTR)Global + 61, 0);
+  KeLeaveCriticalRegion();
+  operator delete(*((void **)this + 27));
+}

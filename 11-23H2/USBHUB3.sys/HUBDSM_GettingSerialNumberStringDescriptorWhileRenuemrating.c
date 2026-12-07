@@ -1,0 +1,13 @@
+/*
+ * XREFs of HUBDSM_GettingSerialNumberStringDescriptorWhileRenuemrating
+ * Callers:
+ *     <none>
+ * Callees:
+ *     HUBDTX_GetSerialNumberStringDescriptorUsingControlTransfer
+ */
+
+__int64 __fastcall HUBDSM_GettingSerialNumberStringDescriptorWhileRenuemrating(__int64 a1)
+{
+  HUBDTX_GetSerialNumberStringDescriptorUsingControlTransfer(*(_QWORD *)(a1 + 960));
+  return 1000LL;
+}

@@ -1,0 +1,22 @@
+/*
+ * XREFs of ??_EEdidMonitorDescriptor@DxgMonitor@@UEAAPEAXI@Z
+ * Callers:
+ *     ??_EEdidMonitorDescriptor@DxgMonitor@@W7EAAPEAXI@Z
+ *     ?CopyInstance@EdidMonitorDescriptor@DxgMonitor@@UEBA?AV?$unique_ptr@UIMonitorDescriptor@DxgMonitor@@U?$default_delete@UIMonitorDescriptor@DxgMonitor@@@wistd@@@wistd@@XZ
+ *     ?CopyWithoutOverrides@EdidMonitorDescriptor@DxgMonitor@@UEBA?AV?$unique_ptr@UIMonitorDescriptor@DxgMonitor@@U?$default_delete@UIMonitorDescriptor@DxgMonitor@@@wistd@@@wistd@@XZ
+ *     ?CreateFromDescriptors@EdidMonitorDescriptor@DxgMonitor@@SAJ$$QEAV?$unique_ptr@UWmiMonitorDescriptor@DxgMonitor@@U?$default_delete@UWmiMonitorDescriptor@DxgMonitor@@@wistd@@@wistd@@AEAV?$unique_ptr@UIMonitorDescriptor@DxgMonitor@@U?$default_delete@UIMonitorDescriptor@DxgMonitor@@@wistd@@@4@@Z
+ * Callees:
+ *     ??1EdidMonitorDescriptor@DxgMonitor@@UEAA@XZ
+ */
+
+DxgMonitor::EdidMonitorDescriptor *__fastcall DxgMonitor::EdidMonitorDescriptor::`vector deleting destructor'(
+        DxgMonitor::EdidMonitorDescriptor *P,
+        char a2)
+{
+  DxgMonitor::EdidMonitorDescriptor::~EdidMonitorDescriptor(P);
+  if ( (a2 & 1) != 0 && P )
+  {
+    ExFreePoolWithTag(P, 0);
+  }
+  return P;
+}

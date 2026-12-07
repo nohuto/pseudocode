@@ -1,0 +1,12 @@
+/*
+ * XREFs of _TouchKeyboardExperienceManager::TouchKeyboardExperienceManager_::_1_::dtor$32
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1TouchKeyboardThemeInfo@TouchKeyboardExperienceManager@@QEAA@XZ
+ */
+
+void __fastcall TouchKeyboardExperienceManager::TouchKeyboardExperienceManager_::_1_::dtor_32(__int64 a1, __int64 a2)
+{
+  TouchKeyboardExperienceManager::TouchKeyboardThemeInfo::~TouchKeyboardThemeInfo((void **)(*(_QWORD *)(a2 + 96) + 1016LL));
+}

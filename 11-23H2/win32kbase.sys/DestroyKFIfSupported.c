@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?DestroyKFIfSupported@@YAXPEAUtagKBDFILE@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     DestroyKF
+ */
+
+void __fastcall DestroyKFIfSupported(struct tagKBDFILE *a1)
+{
+  DestroyKF(a1);
+}

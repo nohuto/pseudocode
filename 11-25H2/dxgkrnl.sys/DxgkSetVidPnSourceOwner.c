@@ -1,0 +1,150 @@
+/*
+ * XREFs of DxgkSetVidPnSourceOwner
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1CDisplayScenarioContextScope@@QEAA@XZ
+ *     ?DisableDWMVirtualModeOnVidPnSource@@YAJII@Z
+ *     ?PopProfilerEntry@DXGETWPROFILER_BASE@@QEAAXXZ
+ *     ?SetVidPnSourceOwnerInternal@@YAJPEBU_D3DKMT_SETVIDPNSOURCEOWNER@@U_D3DKMT_VIDPNSOURCEOWNER_FLAGS@@PEBQEAXPEAU_DXGK_DISPLAY_SCENARIO_CONTEXT@@@Z
+ *     __security_check_cookie
+ *     DXGETWPROFILER_BASE_PushProfilerEntry
+ *     DxgkLogInternalTriageEvent
+ *     McTemplateK0q_EtwWriteTransfer
+ *     RtlCopyVolatileMemory
+ */
+
+__int64 __fastcall DxgkSetVidPnSourceOwner(struct _D3DKMT_SETVIDPNSOURCEOWNER *a1)
+{
+  __int64 v2; // rcx
+  __int64 v3; // r8
+  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v4; // rdi
+  struct _D3DKMT_SETVIDPNSOURCEOWNER *v5; // rdx
+  struct _DXGK_DISPLAY_SCENARIO_CONTEXT **p_pType; // rdx
+  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v7; // r8
+  unsigned int v8; // ebx
+  __int64 v9; // rcx
+  __int64 v10; // r8
+  struct _D3DKMT_SETVIDPNSOURCEOWNER *v12; // rdx
+  const volatile void *pVidPnSourceId; // rdx
+  const volatile void *p_VidPnSourceCount; // rdx
+  __int64 v15; // rcx
+  __int64 v16; // r8
+  __int64 v17; // rcx
+  __int64 v18; // r8
+  unsigned int v19; // [rsp+50h] [rbp-68h] BYREF
+  int v20; // [rsp+58h] [rbp-60h] BYREF
+  __int64 v21; // [rsp+60h] [rbp-58h]
+  char v22; // [rsp+68h] [rbp-50h]
+  struct _D3DKMT_VIDPNSOURCEOWNER_FLAGS Destination; // [rsp+70h] [rbp-48h] BYREF
+  int v24; // [rsp+74h] [rbp-44h] BYREF
+  unsigned int v25; // [rsp+78h] [rbp-40h] BYREF
+  _BYTE v26[8]; // [rsp+80h] [rbp-38h] BYREF
+  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v27[2]; // [rsp+88h] [rbp-30h] BYREF
+  GUID v28; // [rsp+98h] [rbp-20h] BYREF
+
+  v26[0] = 0;
+  v28 = 0LL;
+  EtwActivityIdControl(3u, &v28);
+  DisplayScenarioContextEnsureAndAssociate((__int64)&v28, 47LL, 0LL, (__int64)v27, (__int64)v26);
+  v4 = v27[0];
+  v20 = -1;
+  v21 = 0LL;
+  if ( (qword_14016A4C0 & 2) != 0 )
+  {
+    v22 = 1;
+    v20 = 2077;
+    if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+    {
+      McTemplateK0q_EtwWriteTransfer(v2, &EventProfilerEnter, v3, 2077);
+    }
+  }
+  else
+  {
+    v22 = 0;
+  }
+  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v20, 2077);
+  Destination.0 = 0;
+  v5 = a1 + 1;
+  if ( (unsigned __int64)&a1[1] >= MmUserProbeAddress )
+  {
+    v5 = (struct _D3DKMT_SETVIDPNSOURCEOWNER *)MmUserProbeAddress;
+  }
+  RtlCopyVolatileMemory(&Destination, v5, 4uLL);
+  p_pType = (struct _DXGK_DISPLAY_SCENARIO_CONTEXT **)&a1[1].pType;
+  if ( (unsigned __int64)&a1[1].pType >= MmUserProbeAddress )
+  {
+    p_pType = (struct _DXGK_DISPLAY_SCENARIO_CONTEXT **)MmUserProbeAddress;
+  }
+  v7 = *p_pType;
+  v27[1] = *p_pType;
+  if ( (*(_BYTE *)&Destination.0 & 2) != 0 )
+  {
+    v19 = 0;
+    v25 = 0;
+    v24 = 0;
+    v12 = a1;
+    if ( (unsigned __int64)a1 >= MmUserProbeAddress )
+    {
+      v12 = (struct _D3DKMT_SETVIDPNSOURCEOWNER *)MmUserProbeAddress;
+    }
+    RtlCopyVolatileMemory(&v19, v12, 4uLL);
+    pVidPnSourceId = a1->pVidPnSourceId;
+    if ( (unsigned __int64)pVidPnSourceId >= MmUserProbeAddress )
+    {
+      pVidPnSourceId = (const volatile void *)MmUserProbeAddress;
+    }
+    RtlCopyVolatileMemory(&v25, pVidPnSourceId, 4uLL);
+    p_VidPnSourceCount = &a1->VidPnSourceCount;
+    if ( (unsigned __int64)&a1->VidPnSourceCount >= MmUserProbeAddress )
+    {
+      p_VidPnSourceCount = (const volatile void *)MmUserProbeAddress;
+    }
+    RtlCopyVolatileMemory(&v24, p_VidPnSourceCount, 4uLL);
+    if ( v24 == 1 )
+    {
+      v8 = DisableDWMVirtualModeOnVidPnSource(v19, v25);
+      DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v20);
+      if ( v22 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+      {
+        McTemplateK0q_EtwWriteTransfer(v17, &EventProfilerExit, v18, v20);
+      }
+    }
+    else
+    {
+      WdLogSingleEntry1(2LL, v19);
+      WdLogGlobalForLineNumber = 3675;
+      DxgkLogInternalTriageEvent(
+        0LL,
+        0x40000LL,
+        0xFFFFFFFFLL,
+        L"DisableDWMVirtualMode can only be used with a single VidPn source",
+        v19,
+        0LL,
+        0LL,
+        0LL,
+        0LL);
+      DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v20);
+      if ( v22 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+      {
+        McTemplateK0q_EtwWriteTransfer(v15, &EventProfilerExit, v16, v20);
+      }
+      v8 = -1073741811;
+    }
+    CDisplayScenarioContextScope::~CDisplayScenarioContextScope((CDisplayScenarioContextScope *)v26);
+  }
+  else
+  {
+    v8 = SetVidPnSourceOwnerInternal(a1, Destination, (void *const *)v7, v4);
+    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v20);
+    if ( v22 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+    {
+      McTemplateK0q_EtwWriteTransfer(v9, &EventProfilerExit, v10, v20);
+    }
+    if ( v26[0] )
+    {
+      DisplayScenarioContextDissociate((__int64)v27);
+    }
+  }
+  return v8;
+}

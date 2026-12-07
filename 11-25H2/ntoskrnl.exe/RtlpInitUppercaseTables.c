@@ -1,0 +1,41 @@
+/*
+ * XREFs of RtlpInitUppercaseTables
+ * Callers:
+ *     ExInitializeNls
+ * Callees:
+ *     NtGetNlsSectionPtr
+ *     PsGetCurrentServerSiloGlobals
+ */
+
+__int64 RtlpInitUppercaseTables()
+{
+  volatile __int64 *CurrentServerSiloGlobals; // rax
+  volatile __int64 *v1; // rbx
+  NTSTATUS NlsSectionPtr; // eax
+  PVOID v3; // rcx
+  PVOID SectionPointer; // [rsp+48h] [rbp+10h] BYREF
+
+  CurrentServerSiloGlobals = (volatile __int64 *)PsGetCurrentServerSiloGlobals();
+  SectionPointer = 0LL;
+  v1 = CurrentServerSiloGlobals;
+  NlsSectionPtr = NtGetNlsSectionPtr(0xEu, 0, 0LL, &SectionPointer, 0LL);
+  v3 = SectionPointer;
+  if ( NlsSectionPtr < 0 )
+  {
+    v3 = 0LL;
+  }
+  SectionPointer = v3;
+  if ( v3 )
+  {
+    _InterlockedExchange64(v1 + 150, (__int64)v3 + 4);
+    _InterlockedExchange64(v1 + 151, (__int64)SectionPointer + 2 * *((unsigned __int16 *)SectionPointer + 1) + 4);
+    *((_QWORD *)v1 + 149) = SectionPointer;
+  }
+  else
+  {
+    *((_QWORD *)v1 + 150) = 0LL;
+    *((_QWORD *)v1 + 151) = 0LL;
+    *((_QWORD *)v1 + 149) = 0LL;
+  }
+  return 0LL;
+}

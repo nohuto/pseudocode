@@ -1,0 +1,83 @@
+/*
+ * XREFs of ??$AsIID@V?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@VCImmersiveShellComponentWithGITSite@@UIPenSignalManager@@VFtmBase@23@@Details@WRL@Microsoft@@@?$RuntimeClassBaseT@$01@Details@WRL@Microsoft@@KAJPEAV?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@VCImmersiveShellComponentWithGITSite@@UIPenSignalManager@@VFtmBase@23@@123@AEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     ?QueryInterface@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@VCImmersiveShellComponentWithGITSite@@UIPenSignalManager@@VFtmBase@23@@Details@WRL@Microsoft@@UEAAJAEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     ?CanCastTo@?$ImplementsHelper@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00U?$ImplementsMarker@V?$FtmBaseEnableIfAgile@$00@@@Details@23@@Details@WRL@Microsoft@@IEAAJAEBU_GUID@@PEAPEAXPEA_N@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     InlineIsEqualGUID
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithGITSite,IPenSignalManager,Microsoft::WRL::FtmBase>>(
+        __int64 a1,
+        _DWORD *a2,
+        _QWORD *a3)
+{
+  __int64 v4; // rdx
+  int CanCastTo; // ebx
+  _DWORD *v7; // r9
+  __int64 v8; // r10
+
+  *a3 = 0LL;
+  if ( *a2 )
+  {
+    if ( *a2 == -62389853
+      && a2[1] == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data2
+      && a2[2] == *(_DWORD *)GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4
+      && a2[3] == *(_DWORD *)&GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352.Data4[4] )
+    {
+      *a3 = a1;
+      CanCastTo = 0;
+LABEL_8:
+      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a3 + 8LL))(*a3);
+      return (unsigned int)CanCastTo;
+    }
+LABEL_3:
+    v4 = a1 + 40;
+    if ( *a2 == -428157847
+      && a2[1] == *(_DWORD *)&GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4.Data2
+      && a2[2] == *(_DWORD *)GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4.Data4
+      && a2[3] == *(_DWORD *)&GUID_e67ad469_a445_4371_82a5_7a5cefa85fc4.Data4[4]
+      || (v4 = a1 + 48, *a2 == 1834041537)
+      && a2[1] == *(_DWORD *)&GUID_6d5140c1_7436_11ce_8034_00aa006009fa.Data2
+      && a2[2] == *(_DWORD *)GUID_6d5140c1_7436_11ce_8034_00aa006009fa.Data4
+      && a2[3] == *(_DWORD *)&GUID_6d5140c1_7436_11ce_8034_00aa006009fa.Data4[4] )
+    {
+      *a3 = v4;
+      CanCastTo = 0;
+    }
+    else
+    {
+      CanCastTo = -2147467262;
+    }
+    if ( CanCastTo == -2147467262 )
+    {
+      if ( InlineIsEqualGUID(a2, &GUID_2fe3e8a9_4505_46e5_8f1e_14dbf97f6e0d) )
+      {
+        *a3 = v8;
+        CanCastTo = 0;
+      }
+      else
+      {
+        CanCastTo = Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<FtmBaseEnableIfAgile<1>>>::CanCastTo(
+                      v8 + 8,
+                      v7,
+                      a3);
+      }
+    }
+    if ( CanCastTo < 0 )
+    {
+      return (unsigned int)CanCastTo;
+    }
+    goto LABEL_8;
+  }
+  if ( a2[1] != *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data2
+    || a2[2] != *(_DWORD *)GUID_00000000_0000_0000_c000_000000000046.Data4
+    || a2[3] != *(_DWORD *)&GUID_00000000_0000_0000_c000_000000000046.Data4[4] )
+  {
+    goto LABEL_3;
+  }
+  *a3 = a1;
+  (*(void (__fastcall **)(__int64, _DWORD *, _QWORD *, _DWORD *))(*(_QWORD *)a1 + 8LL))(a1, a2, a3, a2);
+  return 0LL;
+}

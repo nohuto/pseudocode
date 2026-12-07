@@ -1,0 +1,40 @@
+/*
+ * XREFs of IppProcessUnblockSource
+ * Callers:
+ *     IpNlpSetSessionInfo
+ * Callees:
+ *     IppFindMulticastSessionState
+ *     IppModifyMulticastSessionState
+ *     IppTraceSessionMulticastOp
+ *     IppValidateMulticastOptions
+ */
+
+__int64 __fastcall IppProcessUnblockSource(__int64 a1, __int64 a2, int a3, int *a4, unsigned int *a5)
+{
+  unsigned int v9; // edi
+  int v10; // ebx
+  _QWORD *MulticastSessionState; // rax
+  __int64 v12; // rcx
+
+  v9 = 12;
+  v10 = IppValidateMulticastOptions(*(_QWORD *)(a1 + 40), a4, 1u, (__int64)a5, 6);
+  if ( v10 >= 0 )
+  {
+    MulticastSessionState = IppFindMulticastSessionState(a2, a1, a4, a3);
+    if ( MulticastSessionState && *((_DWORD *)MulticastSessionState + 6) )
+    {
+      v10 = IppModifyMulticastSessionState(v12, (__int64)MulticastSessionState, 1u, (__int64)a5, 1, 0, 0LL);
+      if ( v10 < 0 )
+      {
+        v9 = 11;
+      }
+    }
+    else
+    {
+      v9 = 8;
+      v10 = -1073741811;
+    }
+  }
+  IppTraceSessionMulticastOp(6, v9, *(int **)(a1 + 40), a4, a5, v10);
+  return (unsigned int)v10;
+}

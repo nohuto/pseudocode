@@ -1,0 +1,43 @@
+/*
+ * XREFs of ?get_UserFallbackSettingData@?$produce@UTouchKeyboardTapInvokeSetting@Keyboard@SystemSettings@@UITapInvokeTelemetryDataProvider@TouchKeyboard@Shell@Internal@Windows@winrt@@@impl@winrt@@UEAAHPEAPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0hstring@winrt@@QEAA@PEBG@Z
+ *     ?close@?$handle_type@Uhstring_traits@impl@winrt@@@winrt@@QEAAXXZ
+ *     SystemSettings::Keyboard::ConvertToSettingStringValue
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall winrt::impl::produce<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting,winrt::Windows::Internal::Shell::TouchKeyboard::ITapInvokeTelemetryDataProvider>::get_UserFallbackSettingData(
+        __int64 a1,
+        volatile signed __int32 **a2)
+{
+  __int64 v3; // rax
+  const unsigned __int16 *v4; // rax
+  volatile signed __int32 *v5; // rax
+  __int64 result; // rax
+  volatile signed __int32 *v7; // [rsp+30h] [rbp+8h] BYREF
+
+  *a2 = 0LL;
+  v3 = a1 + 60;
+  if ( !a1 )
+  {
+    v3 = 84LL;
+  }
+  v4 = SystemSettings::Keyboard::ConvertToSettingStringValue(*(_DWORD *)v3);
+  try
+  {
+    winrt::hstring::hstring((winrt::hstring *)&v7, v4);
+    v5 = v7;
+    v7 = 0LL;
+    *a2 = v5;
+    winrt::handle_type<winrt::impl::hstring_traits>::close(&v7);
+    result = 0LL;
+  }
+  catch ( ... )
+  {
+    return (unsigned int)*winrt::to_hresult(&v7);
+  }
+  return result;
+}

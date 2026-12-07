@@ -1,0 +1,31 @@
+/*
+ * XREFs of PopBootLoaderTraceCopyPfnList
+ * Callers:
+ *     PopBuildMemoryImageHeader
+ * Callees:
+ *     memmove
+ *     PoSetHiberRange
+ */
+
+void __fastcall PopBootLoaderTraceCopyPfnList(_QWORD *MemoryMap, __int64 a2)
+{
+  __int64 v2; // rsi
+  unsigned __int64 v5; // rbx
+  PVOID *v6; // rsi
+
+  v2 = MemoryMap[29];
+  if ( v2 )
+  {
+    v5 = (unsigned __int64)*(unsigned int *)(v2 + 40) >> 12;
+    v6 = (PVOID *)(v2 + 48);
+    memmove((void *)(a2 + 944), v6, 8 * v5);
+    for ( *(_DWORD *)(a2 + 940) = v5; v5; --v5 )
+    {
+      PoSetHiberRange(MemoryMap, 0xC000u, *v6++, 1uLL, 'dMiF');
+    }
+  }
+  else
+  {
+    *(_DWORD *)(a2 + 940) = 0;
+  }
+}

@@ -1,0 +1,45 @@
+/*
+ * XREFs of ViDmaInit
+ * Callers:
+ *     VfDmaPluginEntry
+ * Callees:
+ *     ExInitializeNPagedLookasideListInternal
+ */
+
+void ViDmaInit()
+{
+  if ( !ViAdapterListInitialized )
+  {
+    qword_140C36A10 = 0LL;
+    ViAdapterList.Blink = &ViAdapterList;
+    ViAdapterList.Flink = &ViAdapterList;
+    ViAdapterListInitialized = 1;
+  }
+  if ( !ViDomainCommonBufferListInitialized )
+  {
+    qword_140C36A50 = 0LL;
+    qword_140C36A48 = (__int64)&ViDomainCommonBufferList;
+    ViDomainCommonBufferList = (__int64)&ViDomainCommonBufferList;
+    ViDomainCommonBufferListInitialized = 1;
+  }
+  if ( !ViHalWaitBlockLookasideInitialized )
+  {
+    ExInitializeNPagedLookasideListInternal(
+      (__int64)&ViHalWaitBlockLookaside,
+      0LL,
+      (void (__stdcall *)(PVOID))VfUtilFreePoolCheckIRQL,
+      512,
+      152,
+      1449943368,
+      16,
+      VfInitializedWithoutReboot);
+    ViHalWaitBlockLookasideInitialized = 1;
+  }
+  ViVerifyDma = 1;
+  if ( (unsigned int)HalPrivateDispatchTable >= 0x3A )
+  {
+    VfRealHalAllocateMapRegisters = (__int64)off_140C01A00[0];
+    off_140C01A00[0] = VfHalAllocateMapRegisters;
+  }
+  ViDoubleBufferDma = 1;
+}

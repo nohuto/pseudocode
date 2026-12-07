@@ -1,0 +1,67 @@
+/*
+ * XREFs of ?MoveNext@SplitIterator@?$NaiveSplitView@PEAUHSTRING__@@IU?$DefaultEqualityPredicate@PEAUHSTRING__@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUHSTRING__@@@3456@U?$DefaultLifetimeTraits@I@3456@U?$DefaultHashMapOptions@PEAUHSTRING__@@IU?$DefaultLifetimeTraits@PEAUHSTRING__@@@Internal@Collections@Foundation@Windows@@@3456@@Internal@Collections@Foundation@Windows@@UEAAJPEAE@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?EnsureForced@SplitIterator@?$NaiveSplitView@PEAUHSTRING__@@IU?$DefaultEqualityPredicate@PEAUHSTRING__@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUHSTRING__@@@3456@U?$DefaultLifetimeTraits@I@3456@U?$DefaultHashMapOptions@PEAUHSTRING__@@IU?$DefaultLifetimeTraits@PEAUHSTRING__@@@Internal@Collections@Foundation@Windows@@@3456@@Internal@Collections@Foundation@Windows@@AEAAJXZ
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall Windows::Foundation::Collections::Internal::NaiveSplitView<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::DefaultHashMapOptions<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>>>::SplitIterator::MoveNext(
+        __int64 a1,
+        bool *a2)
+{
+  RTL_SRWLOCK *v4; // rbx
+  int v5; // edi
+  _QWORD *v6; // r14
+  char v8; // [rsp+40h] [rbp+8h] BYREF
+
+  *a2 = 0;
+  v4 = (RTL_SRWLOCK *)(a1 + 40);
+  if ( *(_DWORD *)(a1 + 32) == 1 )
+  {
+    if ( !LODWORD(v4->Ptr) )
+    {
+      LODWORD(v4->Ptr) = -268435456;
+    }
+  }
+  else
+  {
+    AcquireSRWLockExclusive((PSRWLOCK)(a1 + 40));
+  }
+  v5 = Windows::Foundation::Collections::Internal::NaiveSplitView<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::DefaultHashMapOptions<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>>>::SplitIterator::EnsureForced(a1);
+  if ( v5 >= 0 )
+  {
+    v6 = (_QWORD *)(a1 + 56);
+    if ( *(_QWORD *)(a1 + 56) )
+    {
+      v8 = 0;
+      v5 = (*(__int64 (__fastcall **)(_QWORD, char *))(*(_QWORD *)*v6 + 64LL))(*v6, &v8);
+      if ( v5 >= 0 )
+      {
+        if ( v8
+          || (Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)(a1 + 56)),
+              v5 = Windows::Foundation::Collections::Internal::NaiveSplitView<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<unsigned int>,Windows::Foundation::Collections::Internal::DefaultHashMapOptions<HSTRING__ *,unsigned int,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>>>::SplitIterator::EnsureForced(a1),
+              v5 >= 0) )
+        {
+          *a2 = *v6 != 0LL;
+        }
+      }
+    }
+    else
+    {
+      v5 = -2147483637;
+      RoOriginateError(2147483659LL, 0LL);
+    }
+  }
+  if ( *(_DWORD *)(a1 + 32) == 1 )
+  {
+    LODWORD(v4->Ptr) += 0x10000000;
+  }
+  else
+  {
+    ReleaseSRWLockExclusive(v4);
+  }
+  return (unsigned int)v5;
+}

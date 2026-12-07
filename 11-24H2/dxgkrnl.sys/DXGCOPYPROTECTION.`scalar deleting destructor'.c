@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??_GDXGCOPYPROTECTION@@QEAAPEAXI@Z
+ * Callers:
+ *     ?CreateCopyProtection@ADAPTER_DISPLAY@@QEAAJIIPEAI@Z
+ *     ?DestroyCopyProtection@ADAPTER_DISPLAY@@QEAAJII@Z
+ * Callees:
+ *     ??1DXGCOPYPROTECTION@@QEAA@XZ
+ *     ??3?$DXGQUOTAALLOCATOR@$0BAA@$0GNGCEDEG@@@SAXPEAX@Z
+ */
+
+DXGCOPYPROTECTION *__fastcall DXGCOPYPROTECTION::`scalar deleting destructor'(DXGCOPYPROTECTION *this)
+{
+  DXGCOPYPROTECTION::~DXGCOPYPROTECTION(this);
+  DXGQUOTAALLOCATOR<256,1835156294>::operator delete(this);
+  return this;
+}

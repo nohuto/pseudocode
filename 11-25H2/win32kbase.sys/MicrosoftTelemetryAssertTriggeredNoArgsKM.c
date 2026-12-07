@@ -1,0 +1,112 @@
+/*
+ * XREFs of MicrosoftTelemetryAssertTriggeredNoArgsKM
+ * Callers:
+ *     ??$GreAcquireSemaphore@$01$$V@@YAXAEAUSESSION_GLOBALS@Base@Gre@@@Z
+ *     ??$GreAcquireSemaphore@$02$$V@@YAXAEAUSESSION_GLOBALS@Base@Gre@@@Z
+ *     ??$GreAcquireSemaphore@$03VPDEVOBJ@@@@YAXVPDEVOBJ@@@Z
+ *     ??$GreAcquireSemaphore@$05$$V@@YAXAEAUSESSION_GLOBALS@Base@Gre@@@Z
+ *     ??$GreAcquireSemaphore@$06$$V@@YAXAEAUSESSION_GLOBALS@Base@Gre@@@Z
+ *     ??$GreAcquireSemaphore@$09$$V@@YAXAEAUSESSION_GLOBALS@Base@Gre@@@Z
+ *     ??$GreAcquireSemaphore@$0BE@$$V@@YAXAEAUSESSION_GLOBALS@Base@Gre@@@Z
+ *     ??$GreAcquireSemaphore@$0N@$$V@@YAXAEAUSESSION_GLOBALS@Base@Gre@@@Z
+ *     ??$GreAcquireSemaphoreCommon@$00P6AXPEAUHSEMAPHORE__@@@Z@@YAXP6AXPEAUHSEMAPHORE__@@@Z0@Z
+ *     ??$GreAcquireSemaphoreCommon@$01P6AXPEAUHSEMAPHORE__@@@Z@@YAXP6AXPEAUHSEMAPHORE__@@@Z0@Z
+ *     ??$GreAcquireSemaphoreCommon@$02P6AXPEAUHSEMAPHORE__@@@Z@@YAXP6AXPEAUHSEMAPHORE__@@@Z0@Z
+ *     ??$GreAcquireSemaphoreCommon@$06P6AXPEAUHSEMAPHORE__@@@Z@@YAXP6AXPEAUHSEMAPHORE__@@@Z0@Z
+ *     ??$GreAcquireSemaphoreCommon@$07P6AXPEAUHSEMAPHORE__@@@Z@@YAXP6AXPEAUHSEMAPHORE__@@@Z0@Z
+ *     ??$GreAcquireSemaphoreCommon@$0BE@P6AXPEAUHSEMAPHORE__@@@Z@@YAXP6AXPEAUHSEMAPHORE__@@@Z0@Z
+ *     ??$GreAcquireSemaphoreShared@$00$$V@@YAXAEAUSESSION_GLOBALS@Base@Gre@@@Z
+ *     ??$GreAcquireSemaphoreShared@$01$$V@@YAXAEAUSESSION_GLOBALS@Base@Gre@@@Z
+ *     ??$GreAcquireSemaphoreShared@$02$$V@@YAXAEAUSESSION_GLOBALS@Base@Gre@@@Z
+ *     ??$GrepAcquireLockValidate@$00@@YAXXZ
+ *     ??$GrepAcquireLockValidate@$0BD@@@YAXXZ
+ *     ??$GrepAcquireLockValidate@$0CA@@@YAXXZ
+ *     ??$GrepAcquireLockValidate@$0CE@@@YAXXZ
+ *     ??$GrepAcquireLockValidate@$0L@@@YAXXZ
+ *     ??$GrepAcquireLockValidate@$0O@@@YAXXZ
+ *     ??0?$SEMOBJ@$03@@QEAA@AEAVPDEVOBJ@@@Z
+ *     ??0?$SEMOBJ@$05@@QEAA@AEAUSESSION_GLOBALS@Base@Gre@@@Z
+ *     ??0?$SEMOBJ@$09@@QEAA@AEAUSESSION_GLOBALS@Base@Gre@@@Z
+ *     ??0?$SEMOBJ@$0BE@@@QEAA@XZ
+ *     ??0?$SEMOBJ@$0CB@@@QEAA@AEAUSESSION_GLOBALS@Base@Gre@@@Z
+ *     ??0?$SEMOBJ@$0N@@@QEAA@AEAUSESSION_GLOBALS@Base@Gre@@@Z
+ *     ??0?$SEMOBJEXORSHARED@$01@@QEAA@AEAUSESSION_GLOBALS@Base@Gre@@_N@Z
+ *     ??0?$SEMOBJSHARED@$00@@QEAA@AEAUSESSION_GLOBALS@Base@Gre@@@Z
+ *     ??0?$SEMOBJSHARED@$00@@QEAA@XZ
+ *     ??0?$SEMOBJSHARED@$0O@@@QEAA@AEAUSESSION_GLOBALS@Base@Gre@@@Z
+ *     ??0APIDCOBJ@@QEAA@PEAUHDC__@@@Z
+ *     ??0NEEDDYNAMICMODECHANGESHARELOCK@@QEAA@_N@Z
+ *     ??0PDEVOBJ@@QEAA@PEAU_LDEV@@PEAU_devicemodeW@@PEBG22PEAXPEAU_GDIINFO@@PEAUtagDEVINFO@@HKK@Z
+ *     ?bDeleteHandle@RGNOBJAPI@@QEAAHXZ
+ *     ?bDeleteSurface@SURFACE@@QEAAHW4_CLEANUPTYPE@@H@Z
+ *     ?bInverse@EXFORMOBJ@@QEAA_NAEBUMATRIX@@@Z
+ *     ?bLock@DEVLOCKOBJ@@QEAAHAEAVXDCOBJ@@H@Z
+ *     ?bMultiply@EXFORMOBJ@@QEAA_NAEBUMATRIX@@0K@Z
+ *     ?bOldPenNominal@DC@@QEAAHAEAVEXFORMOBJ@@J@Z
+ *     ?bXform@EXFORMOBJ@@QEBA_NPEBU_POINTFIX@@PEAU_POINTL@@_K@Z
+ *     ?bXform@EXFORMOBJ@@QEBA_NPEBU_POINTL@@PEAU2@_K@Z
+ *     ?bXform@EXFORMOBJ@@QEBA_NPEBU_POINTL@@PEAU_POINTFIX@@_K@Z
+ *     ?bXform@EXFORMOBJ@@QEBA_NPEBU_VECTORFX@@PEAU_VECTORL@@_K@Z
+ *     ?bXform@EXFORMOBJ@@QEBA_NPEBU_VECTORL@@PEAU2@_K@Z
+ *     ?bXform@EXFORMOBJ@@QEBA_NPEBU_VECTORL@@PEAU_VECTORFX@@_K_N@Z
+ *     ?bXform@EXFORMOBJ@@QEBA_NPEBVVECTORFL@@PEAV2@_K@Z
+ *     ?bXformRound@EXFORMOBJR@@QEBA_NAEAV?$umptr_r@U_POINTL@@@@PEAU_POINTFIX@@_K@Z
+ *     ?CheckImEnabled@@YAEXZ
+ *     ?DrvDisableDisplay@@YAHPEAUHDEV__@@H@Z
+ *     ?DrvEnableDisplay@@YAHPEAUHDEV__@@@Z
+ *     ?DrvGetRegistryHandleFromDeviceMap@@YAPEAXPEAUtagGRAPHICS_DEVICE@@W4_DISP_DRIVER_REGISTRY_TYPE@@PEBKPEAGKPEAJ@Z
+ *     ?DrvUpdateDisplayModeInPdev@@YAHPEAUHDEV__@@PEAUD3DKMT_GETPATHSMODALITY@@@Z
+ *     ?freepathalloc@@YAXPEAVPATHALLOC@@@Z
+ *     ?GrepCreateCompatibleDC@@YAPEAUHDC__@@AEAVOPTAPIDCOBJ@@@Z
+ *     ?GrepSelectPalette@@YAPEAUHPALETTE__@@AEAVXDCOBJ@@PEAU1@H@Z
+ *     ?HmgRemoveObjectImpl@@YAPEAXPEAUHOBJ__@@JJKEPEAK@Z
+ *     ?newpathalloc@@YAPEAVPATHALLOC@@XZ
+ *     ?ProcessTranslatedChar@@YAJPEAU_CHARHOOKSTRUCT@@@Z
+ *     ?Protect@ThreadRestrictNewHandlesRegion@@SA_NPEAU_GRETHREAD@@PEAX@Z
+ *     ?vGetCoefficient@EXFORMOBJ@@QEBAXPEAU_FD_XFORM@@@Z
+ *     ?vGetCoefficient@EXFORMOBJ@@QEBAXPEAU_XFORML@@@Z
+ *     ?vGetCoefficient@EXFORMOBJ@@QEBAXPEAUtagFLOATOBJ_XFORM@@@Z
+ *     ?vOrder@EXFORMOBJ@@QEBAXAEAU_RECTL@@@Z
+ *     DrvDisableMDEV
+ *     DrvDisplayConfigSetDeviceInfo
+ *     DrvEnableMDEV
+ *     DrvUpdateGraphicsDeviceList
+ *     GreAcquireHmgrSemaphore
+ *     GreLockVisRgn
+ *     GreSetMagicColors
+ *     GreSfmGetNotificationTokens
+ *     HmgInsertObjectInternal
+ *     HmgRemoveObject
+ *     ImpAcquireLock
+ *     ImpCleanupLock
+ *     ImpCleanupWork
+ *     ImpCompleteRpc
+ *     ImpInitializeLock
+ *     ImpInitializeWork
+ *     ImpProcessSequence
+ *     ImpQueueCharacter
+ *     ImpReleaseLock
+ *     ImpRpcAsyncInit
+ *     ImpRpcAsyncResponseHandler
+ *     ImpRpcAsyncUnInit
+ *     ImpRpcConnect
+ *     ImpRpcDisconnect
+ *     ImpRpcQueryEnabledStateAsync
+ *     ImpRpcSendString
+ *     ImpShutdownWorker
+ *     ImpWaitForWorkerShutdown
+ *     ImpWorkerRoutine
+ *     ImSessionStart
+ *     ImSessionStop
+ *     xxxInitProcessInfo
+ *     xxxRemoteConnect
+ * Callees:
+ *     MicrosoftTelemetryAssertTriggeredWorker
+ */
+
+void MicrosoftTelemetryAssertTriggeredNoArgsKM()
+{
+  unsigned __int64 retaddr; // [rsp+38h] [rbp+0h]
+
+  MicrosoftTelemetryAssertTriggeredWorker(retaddr, 0, 0LL, -1, -1, 0LL);
+}

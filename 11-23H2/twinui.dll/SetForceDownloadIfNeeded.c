@@ -1,0 +1,24 @@
+/*
+ * XREFs of ?SetForceDownloadIfNeeded@@YAJPEAUIShellItem@@_N@Z
+ * Callers:
+ *     ?_UpdateForceDownloadIfRequired@CImmersiveOpenWithUI@@AEAAXAEBV?$ComPtr@UIAssocHandler@@@WRL@Microsoft@@@Z
+ * Callees:
+ *     ?GetUpdateInformation@@YAJPEAUIShellItem@@PEAPEAUHSTRING__@@1PEAUSUpdateContext@@PEAPEAUIPropertyStore@@@Z
+ *     ?SetForceDownload@@YAJPEAUIShellItem@@_N@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall SetForceDownloadIfNeeded(struct IShellItem *a1, char a2)
+{
+  unsigned int v4; // ebx
+  ITEMIDLIST *v5; // r9
+  int v7; // [rsp+40h] [rbp+8h] BYREF
+
+  v4 = 0;
+  ((void (__fastcall *)(struct IShellItem *, __int64, int *))a1->lpVtbl->GetAttributes)(a1, 0x40000LL, &v7);
+  if ( (v7 & 0x40000) == 0 && (int)GetUpdateInformation((IUnknown *)a1, 0LL, 0LL, v5) >= 0 )
+  {
+    return (unsigned int)SetForceDownload(a1, a2);
+  }
+  return v4;
+}

@@ -1,0 +1,30 @@
+/*
+ * XREFs of wil_details_EvaluateFeatureDependencies
+ * Callers:
+ *     wil_details_ReevaluateOnFeatureConfigurationChange
+ *     wil_InitializeFeatureStaging
+ * Callees:
+ *     wil_details_EvaluateFeatureDependencies_GetCachedFeatureEnabledState
+ *     wil_details_EvaluateFeatureDependencies_UpdateFeatureDesiredStates
+ *     wil_details_FeatureDescriptors_SkipPadding
+ */
+
+_QWORD *wil_details_EvaluateFeatureDependencies()
+{
+  _QWORD *i; // rcx
+  _QWORD *result; // rax
+  _QWORD *v2; // rbx
+
+  wil_details_EvaluateFeatureDependencies_UpdateFeatureDesiredStates();
+  for ( i = &wil_details_featureDescriptors_a; ; i = v2 + 7 )
+  {
+    result = wil_details_FeatureDescriptors_SkipPadding(i);
+    v2 = result;
+    if ( !result )
+    {
+      break;
+    }
+    wil_details_EvaluateFeatureDependencies_GetCachedFeatureEnabledState((_DWORD *)*result, (__int64)result);
+  }
+  return result;
+}

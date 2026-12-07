@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?s_SortAppletsInSearchResultsRank@CAppletAndTaskEnum@@CAHPEBUSEARCHRESULTAPPLET@1@0_J@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?s_FindAppletInSortArray@CControlPanelAppletList@@CAHPEBGPEBQEBGH@Z
+ */
+
+__int64 __fastcall CAppletAndTaskEnum::s_SortAppletsInSearchResultsRank(const WCHAR *a1, const WCHAR *a2)
+{
+  int AppletInSortArray; // ebx
+  int v5; // edx
+  unsigned int v6; // ecx
+
+  AppletInSortArray = CControlPanelAppletList::s_FindAppletInSortArray(
+                        a1,
+                        (const unsigned __int16 *const *)&off_1806225A0,
+                        44);
+  if ( AppletInSortArray < 0 )
+  {
+    return 1LL;
+  }
+  v5 = CControlPanelAppletList::s_FindAppletInSortArray(a2, (const unsigned __int16 *const *)&off_1806225A0, 44);
+  if ( v5 < 0 )
+  {
+    return 0xFFFFFFFFLL;
+  }
+  v6 = -1;
+  if ( AppletInSortArray > v5 )
+  {
+    return 1;
+  }
+  return v6;
+}

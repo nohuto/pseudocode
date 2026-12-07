@@ -1,0 +1,48 @@
+/*
+ * XREFs of ?DisplayID_GetColorDataRaw@@YAJPEBUDisplayIDObj@@PEAUDISPLAY_COLOR_DATA_RAW@@PEAW4DISPLAY_NATIVE_COLOR_DEPTH@@PEA_N@Z
+ * Callers:
+ *     ?GetColorDataRaw@DisplayIdMonitorDescriptor@DxgMonitor@@UEBAJAEAUDISPLAY_COLOR_DATA_RAW@@@Z
+ * Callees:
+ *     ?DisplayID_GetBlock@@YAJAEBUDisplayIDObj@@W4_DISPLAYID_DATA_BLOCK_TYPE@@AEAPEBU_DISPLAYID_BLOCK_HEADER@@@Z
+ */
+
+__int64 __fastcall DisplayID_GetColorDataRaw(
+        const struct DisplayIDObj *a1,
+        struct DISPLAY_COLOR_DATA_RAW *a2,
+        enum DISPLAY_NATIVE_COLOR_DEPTH *a3,
+        bool *a4)
+{
+  unsigned __int8 *v8; // rax
+  bool v9; // zf
+  unsigned __int8 *v10; // [rsp+30h] [rbp+8h] BYREF
+
+  if ( a1 && a2 && a3 && a4 )
+  {
+    if ( !*((_BYTE *)a1 + 16) )
+    {
+      return 3223126019LL;
+    }
+    v10 = 0LL;
+    if ( (int)DisplayID_GetBlock((__int64 *)a1, 33, &v10) < 0 )
+    {
+      return 3221226021LL;
+    }
+    v8 = v10;
+    if ( *v10 == 33 && v10[2] == 29 )
+    {
+      *(_DWORD *)a2 = v10[12] | ((v10[13] & 0xF) << 8);
+      *((_DWORD *)a2 + 1) = (v8[13] >> 4) | (16 * v8[14]);
+      *((_DWORD *)a2 + 2) = v8[15] | ((v8[16] & 0xF) << 8);
+      *((_DWORD *)a2 + 3) = (v8[16] >> 4) | (16 * v8[17]);
+      *((_DWORD *)a2 + 4) = v8[18] | ((v8[19] & 0xF) << 8);
+      *((_DWORD *)a2 + 5) = (v8[19] >> 4) | (16 * v8[20]);
+      *((_DWORD *)a2 + 6) = v8[21] | ((v8[22] & 0xF) << 8);
+      *((_DWORD *)a2 + 7) = (v8[22] >> 4) | (16 * v8[23]);
+      v9 = (v8[11] & 0x40) == 0;
+      *(_DWORD *)a3 = v8[30] & 7;
+      *a4 = !v9;
+      return 0LL;
+    }
+  }
+  return 3221225485LL;
+}

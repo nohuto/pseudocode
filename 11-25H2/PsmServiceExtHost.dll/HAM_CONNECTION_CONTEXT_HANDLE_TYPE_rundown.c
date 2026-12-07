@@ -1,0 +1,13 @@
+/*
+ * XREFs of HAM_CONNECTION_CONTEXT_HANDLE_TYPE_rundown
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?HamSrvDisconnect@@YAXPEAU_HAM_CLIENT_CONTEXT@@@Z
+ */
+
+// attributes: thunk
+void __fastcall HAM_CONNECTION_CONTEXT_HANDLE_TYPE_rundown(_RTL_SRWLOCK *a1)
+{
+  HamSrvDisconnect(a1);
+}

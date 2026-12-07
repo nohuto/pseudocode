@@ -1,0 +1,148 @@
+/*
+ * XREFs of ?Drop@CDVDropTarget@@QEAAJPEAUIDataObject@@KU_POINTL@@PEAK@Z
+ * Callers:
+ *     ?Drop@CDefView@@UEAAJPEAUIDataObject@@KU_POINTL@@PEAK@Z
+ * Callees:
+ *     ??$DVDropTargetDrop@AEBKAEAKAEAKAEAJAEAJAEAPEAUIItem@@@DefViewTelemetry@@SAXAEBKAEAK1AEAJ2AEAPEAUIItem@@@Z
+ *     ??$SafeRelease@UIChildId@@@@YAXPEAPEAUIChildId@@@Z
+ *     ?_AlterEffect@CDefView@@AEAAXKPEAKI@Z
+ *     ?_GetItemAfterInsertMark@CDVDropTarget@@AEAAJPEAPEAUIChildId@@@Z
+ *     ?_PerformDrop@CDVDropTarget@@AEAAXPEAUHWND__@@PEAUIDropTarget@@PEAUIDataObject@@KU_POINTL@@PEFBU_ITEMID_CHILD@@PEAK@Z
+ *     ?_SameViewMoveIcons@CDefView@@AEAAXXZ
+ *     ?DragLeave@CDVDropTarget@@QEAAJXZ
+ *     ?IsMoveInSameFolder@CDefView@@UEAAJXZ
+ *     ?IsSafeToDrop@CDefView@@UEAAHPEAUIDataObject@@H@Z
+ *     ?Release@CDefView@@UEAAKXZ
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CDVDropTarget::Drop(
+        CDVDropTarget *this,
+        struct IDataObject *a2,
+        unsigned int a3,
+        struct _POINTL a4,
+        unsigned int *a5)
+{
+  char *v5; // rsi
+  __int64 v8; // rcx
+  struct _POINTL v9; // rbx
+  const struct _ITEMID_CHILD *v10; // rdi
+  int v11; // edx
+  int (__fastcall ***v12)(_QWORD, GUID *, IUnknown **); // rcx
+  const struct _ITEMID_CHILD *v13; // rax
+  IUnknown *v14; // r15
+  unsigned int v15; // r13d
+  __int64 v16; // rcx
+  unsigned int v18; // [rsp+40h] [rbp-31h] BYREF
+  struct IDataObject *v19; // [rsp+48h] [rbp-29h]
+  struct IChildId *v20; // [rsp+50h] [rbp-21h] BYREF
+  IUnknown *punk; // [rsp+58h] [rbp-19h] BYREF
+  unsigned int v22; // [rsp+60h] [rbp-11h] BYREF
+  struct _POINTL v23; // [rsp+68h] [rbp-9h] BYREF
+
+  v5 = (char *)this - 520;
+  v19 = a2;
+  v22 = a3;
+  v23 = a4;
+  _InterlockedIncrement((volatile signed __int32 *)this - 1);
+  IUnknown_Set((IUnknown **)this, (IUnknown *)a2);
+  v8 = *((_QWORD *)v5 + 158);
+  v9 = v23;
+  v10 = 0LL;
+  *((struct _POINTL *)v5 + 93) = v23;
+  if ( v8 )
+  {
+    (*(void (__fastcall **)(__int64, _QWORD, char *, __int64, char *))(*(_QWORD *)v8 + 112LL))(
+      v8,
+      0LL,
+      v5 + 744,
+      1LL,
+      v5 + 744);
+  }
+  v11 = *((_DWORD *)this + 15);
+  v18 = *a5;
+  CDefView::_AlterEffect((struct IViewSettings **)v5, v11, a5, 3);
+  if ( (*((_BYTE *)this + 60) & 1) != 0 && *a5 == 2 && !(unsigned int)CDefView::IsMoveInSameFolder((CDefView *)(v5 + 8)) )
+  {
+    v20 = 0LL;
+    CDVDropTarget::_GetItemAfterInsertMark(this, &v20);
+    CDefView::_SameViewMoveIcons((CDefView *)v5);
+    v12 = (int (__fastcall ***)(_QWORD, GUID *, IUnknown **))*((_QWORD *)this + 5);
+    if ( v12 && (**v12)(v12, &GUID_e0eecf93_8b48_44af_a377_07852487b85c, &punk) >= 0 )
+    {
+      IUnknown_SetSite(punk, (IUnknown *)v5);
+      if ( v20 )
+      {
+        v13 = (const struct _ITEMID_CHILD *)(*(__int64 (__fastcall **)(struct IChildId *))(*(_QWORD *)v20 + 24LL))(v20);
+      }
+      else
+      {
+        v13 = 0LL;
+      }
+      CDVDropTarget::_PerformDrop(
+        this,
+        *((EdpHelpers **)v5 + 86),
+        *((struct IDropTarget **)this + 5),
+        a2,
+        v22,
+        v9,
+        v13,
+        a5);
+      IUnknown_SetSite(punk, 0LL);
+      ((void (__fastcall *)(IUnknown *))punk->lpVtbl->Release)(punk);
+    }
+    SetForegroundWindow(*((HWND *)v5 + 86));
+    *a5 = 0;
+    SafeRelease<IChildId>((__int64 *)&v20);
+  }
+  else
+  {
+    v14 = (IUnknown *)*((_QWORD *)this + 5);
+    if ( v14 && *((_DWORD *)this + 14) )
+    {
+      *((_QWORD *)this + 5) = 0LL;
+      v15 = v22;
+      *((_DWORD *)v5 + 216) |= 2u;
+      CDefView::_AlterEffect((struct IViewSettings **)v5, v15, a5, 3);
+      v16 = *((_QWORD *)v5 + 129);
+      if ( v16 )
+      {
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v16 + 32LL))(v16);
+      }
+      IUnknown_SetSite(v14, (IUnknown *)v5);
+      if ( (unsigned int)CDefView::IsSafeToDrop((struct IUnknown **)v5 + 58, v19, 1) )
+      {
+        v20 = 0LL;
+        CDVDropTarget::_GetItemAfterInsertMark(this, &v20);
+        if ( v20 )
+        {
+          v10 = (const struct _ITEMID_CHILD *)(*(__int64 (__fastcall **)(struct IChildId *))(*(_QWORD *)v20 + 24LL))(v20);
+        }
+        CDVDropTarget::_PerformDrop(this, *((EdpHelpers **)v5 + 86), (struct IDropTarget *)v14, v19, v15, v9, v10, a5);
+        SafeRelease<IChildId>((__int64 *)&v20);
+      }
+      else
+      {
+        ((void (__fastcall *)(IUnknown *))v14->lpVtbl[1].Release)(v14);
+      }
+      IUnknown_SetSite(v14, 0LL);
+      ((void (__fastcall *)(IUnknown *))v14->lpVtbl->Release)(v14);
+      *((_DWORD *)v5 + 216) &= ~2u;
+    }
+    else
+    {
+      *a5 = 0;
+    }
+  }
+  DefViewTelemetry::DVDropTargetDrop<unsigned long const &,unsigned long &,unsigned long &,long &,long &,IItem * &>(
+    (int *)&v18,
+    (int *)a5,
+    (int *)&v22,
+    (int *)&v23,
+    &v23.y,
+    (__int64 *)this + 1);
+  CDVDropTarget::DragLeave(this);
+  CDefView::Release((CDefView *)v5);
+  return 0LL;
+}

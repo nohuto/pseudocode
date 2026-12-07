@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?Run@?$CTaskWrapper@V_lambda_d7330908e70fd781f0f6eb575a895759_@@@ComTaskPool@Internal@Windows@@UEAAXXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?TerminateApp@@YAXIPEBG@Z
+ */
+
+void __fastcall Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_d7330908e70fd781f0f6eb575a895759_>::Run(
+        __int64 a1)
+{
+  const unsigned __int16 *v1; // rdx
+
+  v1 = (const unsigned __int16 *)(a1 + 24);
+  if ( *(_QWORD *)(a1 + 48) > 7uLL )
+  {
+    v1 = *(const unsigned __int16 **)v1;
+  }
+  TerminateApp(*(_DWORD *)(a1 + 16), v1);
+}

@@ -1,0 +1,142 @@
+/*
+ * XREFs of _dynamic_initializer_for__Windows::Data::Input::RadialControllerActionTriggers::Schema::metadata__
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$_Copy_nodes@$0A@@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@$0A@@std@@@std@@IEAAPEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PEAX@1@PEAU21@0@Z
+ *     ??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PEAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@std@@@std@@QEAAXAEAV?$allocator@U?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PEAX@std@@@1@PEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PEAX@1@@Z
+ *     ??$_Reallocate_for@V_lambda_66f57f934f28d61049862f64df852ff0_@@PEBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAAAEAV01@_KV_lambda_66f57f934f28d61049862f64df852ff0_@@PEBD@Z
+ *     ??0IMyPeopleSettingsListener@@QEAA@XZ
+ *     ??2@YAPEAX_K@Z
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z
+ *     atexit
+ *     memmove_0
+ */
+
+// Hidden C++ exception states: #wind=4
+int dynamic_initializer_for__Windows::Data::Input::RadialControllerActionTriggers::Schema::metadata__()
+{
+  _QWORD *v0; // rax
+  _QWORD *v1; // rax
+  __int64 v2; // r8
+  _BYTE *v3; // rbx
+  __int64 v4; // r8
+  _BYTE *v5; // rbx
+  _QWORD *v6; // rbx
+  char **v7; // rcx
+  __int64 **v8; // r8
+  __int64 *i; // rcx
+  __int64 v10; // rax
+  __int64 j; // rcx
+  void *Block[2]; // [rsp+20h] [rbp-28h] BYREF
+
+  *(_OWORD *)Block = 0LL;
+  v0 = operator new(96LL);
+  *v0 = v0;
+  v0[1] = v0;
+  v0[2] = v0;
+  *((_WORD *)v0 + 12) = 257;
+  Block[0] = v0;
+  Windows::Data::Input::RadialControllerActionTriggers::Schema::metadata = 0LL;
+  *(_QWORD *)&xmmword_180430270 = 0LL;
+  *((_QWORD *)&xmmword_180430270 + 1) = 15LL;
+  Windows::Data::Input::RadialControllerActionTriggers::Schema::metadata = 0;
+  *(_OWORD *)&xmmword_180430280 = 0LL;
+  xmmword_180430290 = (__int128)_mm_load_si128((const __m128i *)&_xmm);
+  LOBYTE(xmmword_180430280) = 0;
+  qword_1804302A0 = 0LL;
+  qword_1804302A8 = 0LL;
+  v1 = operator new(96LL);
+  *v1 = v1;
+  v1[1] = v1;
+  v1[2] = v1;
+  *((_WORD *)v1 + 12) = 257;
+  qword_1804302A0 = v1;
+  dword_1804302B0 = 0;
+  qword_1804302B8 = 0LL;
+  qword_1804302C0 = 0LL;
+  qword_1804302C8 = 0LL;
+  xmmword_1804302D0 = 0LL;
+  xmmword_1804302E0 = (__int128)_mm_load_si128((const __m128i *)&_xmm);
+  LOBYTE(xmmword_1804302D0) = 0;
+  xmmword_1804302F0 = 0LL;
+  xmmword_180430300 = (__int128)_mm_load_si128((const __m128i *)&_xmm);
+  LOWORD(xmmword_1804302F0) = 0;
+  byte_180430310 = 0;
+  if ( *((_QWORD *)&xmmword_180430270 + 1) < 0x1EuLL )
+  {
+    std::string::_Reallocate_for<_lambda_66f57f934f28d61049862f64df852ff0_,char const *>(
+      (__int64)&Windows::Data::Input::RadialControllerActionTriggers::Schema::metadata,
+      0x1EuLL,
+      v2,
+      "RadialControllerActionTriggers");
+  }
+  else
+  {
+    v3 = &Windows::Data::Input::RadialControllerActionTriggers::Schema::metadata;
+    if ( *((_QWORD *)&xmmword_180430270 + 1) > 0xFuLL )
+    {
+      v3 = (_BYTE *)Windows::Data::Input::RadialControllerActionTriggers::Schema::metadata;
+    }
+    *(_QWORD *)&xmmword_180430270 = 30LL;
+    memmove_0(v3, "RadialControllerActionTriggers", 0x1EuLL);
+    v3[30] = 0;
+  }
+  if ( *((_QWORD *)&xmmword_180430290 + 1) < 0x31uLL )
+  {
+    std::string::_Reallocate_for<_lambda_66f57f934f28d61049862f64df852ff0_,char const *>(
+      (__int64)&xmmword_180430280,
+      0x31uLL,
+      v4,
+      "Windows.Data.Input.RadialControllerActionTriggers");
+  }
+  else
+  {
+    v5 = xmmword_180430280;
+    *(_QWORD *)&xmmword_180430290 = 49LL;
+    memmove_0(xmmword_180430280, "Windows.Data.Input.RadialControllerActionTriggers", 0x31uLL);
+    v5[49] = 0;
+  }
+  v6 = (_QWORD *)qword_1804302A0;
+  std::_Tree_val<std::_Tree_simple_types<std::pair<std::string const,std::string>>>::_Erase_tree<std::allocator<std::_Tree_node<std::pair<std::string const,std::string>,void *>>>(
+    (__int64)&qword_1804302A0,
+    (__int64)&qword_1804302A0,
+    *(__int64 **)(qword_1804302A0 + 8LL));
+  v6[1] = v6;
+  *v6 = v6;
+  v6[2] = v6;
+  qword_1804302A8 = 0LL;
+  IMyPeopleSettingsListener::IMyPeopleSettingsListener((IMyPeopleSettingsListener *)Block);
+  IMyPeopleSettingsListener::IMyPeopleSettingsListener((IMyPeopleSettingsListener *)&qword_1804302A0);
+  *(_QWORD *)(qword_1804302A0 + 8LL) = std::_Tree<std::_Tmap_traits<std::string,std::string,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>,0>>::_Copy_nodes<0>(
+                                         v7,
+                                         *((_QWORD *)Block[0] + 1),
+                                         qword_1804302A0);
+  qword_1804302A8 = (__int64)Block[1];
+  v8 = *(__int64 ***)(qword_1804302A0 + 8LL);
+  if ( *((_BYTE *)v8 + 25) )
+  {
+    *qword_1804302A0 = qword_1804302A0;
+    *(_QWORD *)(qword_1804302A0 + 16LL) = qword_1804302A0;
+  }
+  else
+  {
+    for ( i = *v8; !*((_BYTE *)i + 25); i = (__int64 *)*i )
+    {
+      v8 = (__int64 **)i;
+    }
+    *qword_1804302A0 = v8;
+    v10 = *(_QWORD *)(qword_1804302A0 + 8LL);
+    for ( j = *(_QWORD *)(v10 + 16); !*(_BYTE *)(j + 25); j = *(_QWORD *)(j + 16) )
+    {
+      v10 = j;
+    }
+    *(_QWORD *)(qword_1804302A0 + 16LL) = v10;
+  }
+  std::_Tree_val<std::_Tree_simple_types<std::pair<std::string const,std::string>>>::_Erase_tree<std::allocator<std::_Tree_node<std::pair<std::string const,std::string>,void *>>>(
+    (__int64)Block,
+    (__int64)Block,
+    *((__int64 **)Block[0] + 1));
+  operator delete(Block[0]);
+  return atexit((void (__cdecl *)())dynamic_atexit_destructor_for__Windows::Data::Input::RadialControllerActionTriggers::Schema::metadata__);
+}

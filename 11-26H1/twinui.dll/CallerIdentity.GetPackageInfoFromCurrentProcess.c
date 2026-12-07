@@ -1,0 +1,55 @@
+/*
+ * XREFs of ?GetPackageInfoFromCurrentProcess@CallerIdentity@@YAJIPEAIPEAPEAUPACKAGE_INFO@@@Z
+ * Callers:
+ *     ?GetPackageInfoFromPackageFullName@CallerIdentity@@YAJPEBGIPEAIPEAPEAUPACKAGE_INFO@@@Z
+ * Callees:
+ *     ??1?$CCoTaskMemPtr@E@@QEAA@XZ
+ *     ?Alloc@CTCoAllocPolicy@@SAJPEAXK_KPEAPEAX@Z
+ */
+
+__int64 __fastcall CallerIdentity::GetPackageInfoFromCurrentProcess(
+        UINT32 flags,
+        UINT32 *a2,
+        unsigned int *a3,
+        struct PACKAGE_INFO **a4)
+{
+  void *v7; // rcx
+  int v8; // ebx
+  BYTE *v9; // rdi
+  LONG CurrentPackageInfo; // eax
+  UINT32 bufferLength; // [rsp+58h] [rbp+38h] BYREF
+  UINT32 count; // [rsp+60h] [rbp+40h] BYREF
+  BYTE *buffer; // [rsp+68h] [rbp+48h] BYREF
+
+  *a2 = 0;
+  *(_QWORD *)a3 = 0LL;
+  bufferLength = 0;
+  count = 0;
+  if ( GetCurrentPackageInfo(flags, &bufferLength, 0LL, &count) == 122 )
+  {
+    buffer = 0LL;
+    v8 = CTCoAllocPolicy::Alloc(v7, 1, bufferLength, (void **)&buffer);
+    if ( v8 >= 0 )
+    {
+      v9 = buffer;
+      CurrentPackageInfo = GetCurrentPackageInfo(flags, &bufferLength, buffer, &count);
+      v8 = CurrentPackageInfo;
+      if ( CurrentPackageInfo > 0 )
+      {
+        v8 = (unsigned __int16)CurrentPackageInfo | 0x80070000;
+      }
+      if ( v8 >= 0 )
+      {
+        *a2 = count;
+        buffer = 0LL;
+        *(_QWORD *)a3 = v9;
+      }
+    }
+    CCoTaskMemPtr<unsigned char>::~CCoTaskMemPtr<unsigned char>((void **)&buffer);
+  }
+  else
+  {
+    return (unsigned int)-2147418113;
+  }
+  return (unsigned int)v8;
+}

@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?s_DialogProc@CConflictResolutionDlg@@KA_JPEAUHWND__@@I_K_J@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?DialogProc@CConflictResolutionDlg@@IEAA_JI_K_J@Z
+ */
+
+__int64 __fastcall CConflictResolutionDlg::s_DialogProc(HWND hWnd, int a2, __int64 a3, LONG_PTR a4)
+{
+  __int64 v5; // rbx
+  CConflictResolutionDlg *WindowLongPtrW; // rsi
+
+  v5 = 0LL;
+  WindowLongPtrW = (CConflictResolutionDlg *)GetWindowLongPtrW(hWnd, 16);
+  if ( a2 == 272 )
+  {
+    *(_QWORD *)(a4 + 256) = hWnd;
+    WindowLongPtrW = (CConflictResolutionDlg *)a4;
+    SetWindowLongPtrW(hWnd, 16, a4);
+  }
+  if ( WindowLongPtrW )
+  {
+    return CConflictResolutionDlg::DialogProc(WindowLongPtrW, a2, a3, a4);
+  }
+  return v5;
+}

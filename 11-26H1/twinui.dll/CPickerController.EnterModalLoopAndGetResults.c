@@ -1,0 +1,119 @@
+/*
+ * XREFs of ?EnterModalLoopAndGetResults@CPickerController@@UEAAJPEAUHWND__@@PEBUPICKER_PARAMETERS@@PEBUPICKER_CALLER_INFORMATION@@PEAUPICKER_RESULTS@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$_AllocString@VCTCoAllocPolicy@@@@YAJPEAXKPEBGPEAPEAG@Z
+ *     ??0CTouchViewPerfTrackCallback@@QEAA@W4PICKER_TYPE@@W4PICKER_MODE@@@Z
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ
+ *     ?_GetResults@CPickerController@@AEAAJPEAUIObjectArray@@PEAUPICKER_RESULTS@@@Z
+ *     ?_Initialize@CPickerController@@AEAAJPEBUPICKER_CALLER_INFORMATION@@@Z
+ *     ?_ModalComplete@CPickerController@@AEAAXXZ
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     ?Release@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UIBrowserTrackEventsCallback@@@Details@WRL@Microsoft@@UEAAKXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     McTemplateU0qq_EventWriteTransfer
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CPickerController::EnterModalLoopAndGetResults(
+        CPickerController *this,
+        HWND a2,
+        const struct PICKER_PARAMETERS *a3,
+        const WCHAR **a4,
+        struct PICKER_RESULTS *a5)
+{
+  struct PICKER_RESULTS *v8; // rbp
+  CPickerController *v9; // r14
+  __int64 v10; // rax
+  volatile int *v11; // rdx
+  __int64 v12; // rcx
+  __int64 v13; // rdx
+  __int64 v14; // rcx
+  __int64 v15; // rdx
+  __int64 v16; // rcx
+  __int64 v17; // rcx
+  int Results; // ebx
+  __int64 (__fastcall *v19)(CPickerController *, GUID *, struct IObjectArray **); // rbx
+  CPickerController *v20; // rcx
+  struct IObjectArray *v22; // [rsp+40h] [rbp+8h] BYREF
+
+  v8 = a5;
+  *(_OWORD *)a5 = 0LL;
+  *((_QWORD *)v8 + 2) = 0LL;
+  v9 = (CPickerController *)((char *)this - 16);
+  *((_QWORD *)this + 48) = a2;
+  *((_QWORD *)this + 30) = a3;
+  v10 = (__int64)operator new(32LL, (const struct std::nothrow_t *)&std::nothrow);
+  if ( v10 )
+  {
+    v10 = CTouchViewPerfTrackCallback::CTouchViewPerfTrackCallback(v10, *(_DWORD *)a3, *((_DWORD *)a3 + 1));
+  }
+  v12 = *((_QWORD *)this + 52);
+  *((_QWORD *)this + 52) = v10;
+  if ( v12 )
+  {
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IBrowserTrackEventsCallback>::Release(
+      v12,
+      v11);
+  }
+  if ( a4[3] )
+  {
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)this + 160);
+    *((_QWORD *)this + 21) = -1LL;
+    *((_QWORD *)this + 22) = -1LL;
+    _AllocString<CTCoAllocPolicy>(v14, v13, a4[3], (_QWORD *)this + 20);
+  }
+  if ( a4[4] )
+  {
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)this + 680);
+    *((_QWORD *)this + 86) = -1LL;
+    *((_QWORD *)this + 87) = -1LL;
+    _AllocString<CTCoAllocPolicy>(v16, v15, a4[4], (_QWORD *)this + 85);
+  }
+  Results = CPickerController::_Initialize(v9, a4);
+  if ( Results >= 0 )
+  {
+    if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
+    {
+      McTemplateU0qq_EventWriteTransfer(
+        v17,
+        &Picker_PickerLaunched_Info,
+        **((unsigned int **)this + 30),
+        *(_DWORD *)(*((_QWORD *)this + 30) + 4LL));
+    }
+    Results = (*(__int64 (__fastcall **)(CPickerController *))(*(_QWORD *)v9 + 104LL))(v9);
+    if ( Results >= 0 )
+    {
+      if ( !*((_BYTE *)this + 252) )
+      {
+        Results = (*(__int64 (__fastcall **)(CPickerController *))(*(_QWORD *)v9 + 112LL))(v9);
+      }
+      *((_BYTE *)this + 376) = 0;
+      if ( Results >= 0 && (!*((_BYTE *)this + 252) || **((_DWORD **)this + 30) == 3) )
+      {
+        v22 = 0LL;
+        v19 = *(__int64 (__fastcall **)(CPickerController *, GUID *, struct IObjectArray **))(*(_QWORD *)v9 + 200LL);
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v22);
+        Results = v19(v9, &GUID_92ca9dcd_5622_4bba_a805_5e9f541bd8c9, &v22);
+        if ( Results < 0 )
+        {
+          if ( **((_DWORD **)this + 30) == 3 && Results == -2147024875 )
+          {
+            Results = 1;
+          }
+        }
+        else
+        {
+          Results = CPickerController::_GetResults(v20, v22, v8);
+        }
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v22);
+      }
+      (*(void (__fastcall **)(char *, struct PICKER_RESULTS *))(*((_QWORD *)this - 2) + 240LL))((char *)this - 16, v8);
+      CPickerController::_ModalComplete((CPickerController *)((char *)this - 16));
+    }
+  }
+  *((_QWORD *)this + 48) = 0LL;
+  return (unsigned int)Results;
+}

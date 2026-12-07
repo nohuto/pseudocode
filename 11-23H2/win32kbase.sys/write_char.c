@@ -1,0 +1,41 @@
+/*
+ * XREFs of write_char
+ * Callers:
+ *     _output_l
+ *     write_multi_char
+ *     write_string
+ * Callees:
+ *     _flsbuf
+ */
+
+int __fastcall write_char(char a1, FILE *a2, _DWORD *a3)
+{
+  int result; // eax
+
+  result = a2->_flag;
+  if ( (result & 0x40) == 0 || a2->_base )
+  {
+    if ( --a2->_cnt < 0 )
+    {
+      result = flsbuf(a1, a2);
+    }
+    else
+    {
+      *a2->_ptr++ = a1;
+      result = (unsigned __int8)a1;
+    }
+    if ( result == -1 )
+    {
+      *a3 = -1;
+    }
+    else
+    {
+      ++*a3;
+    }
+  }
+  else
+  {
+    ++*a3;
+  }
+  return result;
+}

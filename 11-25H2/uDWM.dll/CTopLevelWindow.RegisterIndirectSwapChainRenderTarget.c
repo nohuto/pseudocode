@@ -1,0 +1,92 @@
+/*
+ * XREFs of ?RegisterIndirectSwapChainRenderTarget@CTopLevelWindow@@QEAAJPEAX_NU_LUID@@@Z
+ * Callers:
+ *     ?RegisterIndirectSwapchainRenderTargetForWindow@CWindowList@@UEAAJPEAUIDwmWindow@@PEAX_NU_LUID@@@Z
+ * Callees:
+ *     ??1?$com_ptr_t@VCDisplaySecondaryOnlyToExtendAnimatedVisual@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ
+ *     ?CreateIndirectSwapchainRenderTargetProxy@CCompositor@@QEAAJPEAPEAVCIndirectSwapchainRenderTargetProxy@@@Z
+ *     ?GetCanvasClientTransformRootVisualProxy@CTopLevelWindow@@QEAAPEAVCVisualProxy@@XZ
+ *     ?GetCanvasRootVisualProxy@CTopLevelWindow@@QEAAPEAVCVisualProxy@@XZ
+ *     ?MilInstrumentationCheckHR_MaybeFailFast@@YAXKQEBJIJIPEAX@Z
+ *     ?SetSwapchainTarget@CTopLevelWindow@@AEAAJPEAVCIndirectSwapchainRenderTargetProxy@@_N@Z
+ *     ?SyncCreate@CIndirectSwapchainRenderTargetProxy@@QEAAJPEAXU_LUID@@PEBVCVisualProxy@@@Z
+ *     ?Unregister@CIndirectSwapchainRenderTargetProxy@@QEAAJXZ
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CTopLevelWindow::RegisterIndirectSwapChainRenderTarget(
+        CTopLevelWindow *this,
+        void *a2,
+        char a3,
+        struct _LUID a4)
+{
+  struct CIndirectSwapchainRenderTargetProxy *v8; // rbx
+  signed __int32 v9; // esi
+  unsigned int v10; // eax
+  struct CVisualProxy *CanvasRootVisualProxy; // rax
+  const struct CVisualProxy *v12; // r14
+  signed __int32 v13; // eax
+  signed __int32 v14; // eax
+  CIndirectSwapchainRenderTargetProxy *v16; // [rsp+60h] [rbp+8h] BYREF
+
+  v8 = 0LL;
+  v16 = 0LL;
+  if ( *((_QWORD *)this + 95) )
+  {
+    v9 = -2147024891;
+    v10 = 5928;
+    goto LABEL_15;
+  }
+  if ( a3 )
+  {
+    CanvasRootVisualProxy = CTopLevelWindow::GetCanvasRootVisualProxy(this);
+  }
+  else
+  {
+    CanvasRootVisualProxy = CTopLevelWindow::GetCanvasClientTransformRootVisualProxy(this);
+  }
+  v12 = CanvasRootVisualProxy;
+  if ( !CanvasRootVisualProxy )
+  {
+    v9 = -2147467261;
+    v10 = 5945;
+    goto LABEL_15;
+  }
+  v9 = CCompositor::CreateIndirectSwapchainRenderTargetProxy(
+         *((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 6),
+         &v16);
+  v8 = v16;
+  if ( v9 < 0 )
+  {
+    v10 = 5951;
+LABEL_15:
+    MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, v9, v10, 0LL);
+    if ( a2 )
+    {
+      CloseHandle(a2);
+    }
+    goto LABEL_17;
+  }
+  v13 = CIndirectSwapchainRenderTargetProxy::SyncCreate(v16, a2, a4, v12);
+  v9 = v13;
+  if ( v13 < 0 )
+  {
+    MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, v13, 0x174Au, 0LL);
+  }
+  else
+  {
+    v14 = CTopLevelWindow::SetSwapchainTarget(this, v8, a3);
+    v9 = v14;
+    if ( v14 < 0 )
+    {
+      MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0LL, v14, 0x174Fu, 0LL);
+    }
+  }
+LABEL_17:
+  if ( v8 && v9 < 0 )
+  {
+    CIndirectSwapchainRenderTargetProxy::Unregister(v8);
+  }
+  wil::com_ptr_t<CDisplaySecondaryOnlyToExtendAnimatedVisual,wil::err_returncode_policy>::~com_ptr_t<CDisplaySecondaryOnlyToExtendAnimatedVisual,wil::err_returncode_policy>(&v16);
+  return (unsigned int)v9;
+}

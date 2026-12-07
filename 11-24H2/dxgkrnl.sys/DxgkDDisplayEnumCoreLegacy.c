@@ -1,0 +1,60 @@
+/*
+ * XREFs of ?DxgkDDisplayEnumCoreLegacy@@YAJPEAU_D3DKMT_DDISPLAY_ENUM@@@Z
+ * Callers:
+ *     DxgkDDisplayEnumInternalLegacy
+ * Callees:
+ *     ?GetGlobal@DXGGLOBAL@@SAPEAV1@XZ
+ *     ?IterateAdaptersWithCallback@DXGGLOBAL@@QEAAJP6AJPEAVDXGADAPTER@@PEAX@Z1W4_ITERATE_ADAPTER_FLAGS@@@Z
+ */
+
+__int64 __fastcall DxgkDDisplayEnumCoreLegacy(struct _D3DKMT_DDISPLAY_ENUM *a1)
+{
+  struct DXGGLOBAL *Global; // rax
+  struct DXGGLOBAL *v2; // rax
+  struct DXGGLOBAL *v3; // rax
+  int *v5; // [rsp+20h] [rbp-20h] BYREF
+  struct _D3DKMT_DDISPLAY_ENUM **v6; // [rsp+28h] [rbp-18h]
+  unsigned int *v7; // [rsp+30h] [rbp-10h]
+  struct _D3DKMT_DDISPLAY_ENUM *v8; // [rsp+50h] [rbp+10h] BYREF
+  int v9; // [rsp+58h] [rbp+18h] BYREF
+  unsigned int v10; // [rsp+60h] [rbp+20h] BYREF
+
+  v8 = a1;
+  v9 = 0;
+  v10 = 0;
+  Global = DXGGLOBAL::GetGlobal();
+  v5 = &v9;
+  v6 = &v8;
+  v7 = &v10;
+  DXGGLOBAL::IterateAdaptersWithCallback(
+    (__int64)Global,
+    (__int64 (__fastcall *)(_QWORD *, void *))lambda_41398c31cc0f700d760001d873ef57ff_::_lambda_invoker_cdecl_,
+    &v5,
+    4);
+  v2 = DXGGLOBAL::GetGlobal();
+  v5 = &v9;
+  v6 = &v8;
+  DXGGLOBAL::IterateAdaptersWithCallback(
+    (__int64)v2,
+    (__int64 (__fastcall *)(_QWORD *, void *))lambda_8e59e2f5871f73323db3c72d44f78f96_::_lambda_invoker_cdecl_,
+    &v5,
+    3);
+  v3 = DXGGLOBAL::GetGlobal();
+  v5 = &v9;
+  v6 = &v8;
+  DXGGLOBAL::IterateAdaptersWithCallback(
+    (__int64)v3,
+    (__int64 (__fastcall *)(_QWORD *, void *))lambda_8e59e2f5871f73323db3c72d44f78f96_::_lambda_invoker_cdecl_,
+    &v5,
+    5);
+  *(_DWORD *)v8 = v9;
+  *((_DWORD *)v8 + 4) = v10;
+  if ( *((_DWORD *)v8 + 1) < *(_DWORD *)v8 )
+  {
+    return 3221225507LL;
+  }
+  else
+  {
+    return *((_DWORD *)v8 + 5) < v10 ? 0xC0000023 : 0;
+  }
+}

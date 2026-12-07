@@ -1,0 +1,58 @@
+/*
+ * XREFs of ?_InitPossibleValues@CInputTouchPadSetActivationTimeout@Input@SystemSettings@@AEAAJXZ
+ * Callers:
+ *     ?GetPossibleValues@CInputTouchPadSetActivationTimeout@Input@SystemSettings@@UEAAJPEAPEAUIInspectable@@@Z
+ *     ?GetValue@CInputTouchPadSetActivationTimeout@Input@SystemSettings@@UEAAJPEAPEAUIInspectable@@@Z
+ *     ?SetValue@CInputTouchPadSetActivationTimeout@Input@SystemSettings@@UEAAJPEAUIPropertyValue@Foundation@Windows@@@Z
+ * Callees:
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ
+ *     ?GetResourceStringById@DataModel@SystemSettings@@YAJPEBGPEAPEAG@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+__int64 __fastcall SystemSettings::Input::CInputTouchPadSetActivationTimeout::_InitPossibleValues(
+        SystemSettings::Input::CInputTouchPadSetActivationTimeout *this)
+{
+  bool v2; // zf
+  wchar_t **v3; // r14
+  __int64 i; // rbp
+  char *v5; // rbx
+  unsigned __int16 **v6; // r8
+  int ResourceStringById; // eax
+  unsigned int v8; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  if ( !*((_BYTE *)this + 340) )
+  {
+    v2 = (dword_1803FC300 & 1) == 0;
+    v3 = off_180316A40;
+    *((_DWORD *)this + 84) = 4;
+    if ( v2 )
+    {
+      v3 = off_180316A70;
+    }
+    for ( i = 0LL; (unsigned int)i < *((_DWORD *)this + 84); i = (unsigned int)(i + 1) )
+    {
+      v5 = (char *)this + 24 * i + 240;
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v5);
+      *((_QWORD *)v5 + 1) = -1LL;
+      *((_QWORD *)v5 + 2) = -1LL;
+      ResourceStringById = SystemSettings::DataModel::GetResourceStringById(
+                             (SystemSettings::DataModel *)v3[i],
+                             (char **)v5,
+                             v6);
+      v8 = ResourceStringById;
+      if ( ResourceStringById < 0 )
+      {
+        wil::details::in1diag3::Return_Hr(
+          retaddr,
+          214LL,
+          (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\input\\touchpaddevicehandlers.cpp",
+          (const char *)(unsigned int)ResourceStringById);
+        return v8;
+      }
+    }
+    *((_BYTE *)this + 340) = 1;
+  }
+  return 0LL;
+}

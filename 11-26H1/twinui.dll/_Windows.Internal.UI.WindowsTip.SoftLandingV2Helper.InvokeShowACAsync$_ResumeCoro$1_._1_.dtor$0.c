@@ -1,0 +1,15 @@
+/*
+ * XREFs of _Windows::Internal::UI::WindowsTip::SoftLandingV2Helper::InvokeShowACAsync$_ResumeCoro$1_::_1_::dtor$0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$tip_test@V?$merged_data@U_tip_TwinuiNotificationDecayShowACTest@@U1@@details@tip2@@@tip2@@QEAA@XZ
+ */
+
+__int64 __fastcall Windows::Internal::UI::WindowsTip::SoftLandingV2Helper::InvokeShowACAsync__ResumeCoro_1_::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2)
+{
+  *(_QWORD *)(a2 + 240) = *(_QWORD *)(a2 + 56) + 16LL;
+  return tip2::tip_test<tip2::details::merged_data<_tip_TwinuiNotificationDecayShowACTest,_tip_TwinuiNotificationDecayShowACTest>>::~tip_test<tip2::details::merged_data<_tip_TwinuiNotificationDecayShowACTest,_tip_TwinuiNotificationDecayShowACTest>>(*(volatile signed __int32 ***)(a2 + 240));
+}

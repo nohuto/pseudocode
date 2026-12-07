@@ -1,0 +1,83 @@
+/*
+ * XREFs of ?SaveItemTimesToRegistry@CCourtesyEngineLogic@SoftLanding@UI@Internal@Windows@@AEAAJXZ
+ * Callers:
+ *     ?Shutdown@CCourtesyEngineLogic@SoftLanding@UI@Internal@Windows@@UEAAJXZ
+ * Callees:
+ *     ?_RegSetKeyValueWithSDDL@@YAKPEAUHKEY__@@PEBG1KPEBXKPEAU_SECURITY_ATTRIBUTES@@@Z
+ *     ?Add@FileTime@wil@@YA?AU_FILETIME@@AEBU3@_J@Z
+ *     ?ExpireItemsOlderThan@CCourtesyEngineLogic@SoftLanding@UI@Internal@Windows@@AEAAXAEBU_FILETIME@@@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?StringCchPrintfW@@YAJPEAG_KPEBGZZ
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall Windows::Internal::UI::SoftLanding::CCourtesyEngineLogic::SaveItemTimesToRegistry(
+        Windows::Internal::UI::SoftLanding::CCourtesyEngineLogic *this)
+{
+  __int64 v2; // rdi
+  int v3; // ebx
+  int v4; // eax
+  __int64 v5; // rdx
+  _FILETIME SystemTimeAsFileTime; // [rsp+48h] [rbp-C0h] BYREF
+  struct _FILETIME v8; // [rsp+50h] [rbp-B8h] BYREF
+  WCHAR pszValue[256]; // [rsp+58h] [rbp-B0h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+270h] [rbp+168h]
+
+  GetSystemTimeAsFileTime(&SystemTimeAsFileTime);
+  v8 = wil::FileTime::Add((wil::FileTime *)&SystemTimeAsFileTime, (const struct _FILETIME *)-*((_QWORD *)this + 4));
+  Windows::Internal::UI::SoftLanding::CCourtesyEngineLogic::ExpireItemsOlderThan(this, &v8);
+  v2 = 0LL;
+  if ( !*((_DWORD *)this + 6) )
+  {
+    return 0LL;
+  }
+  while ( 1 )
+  {
+    v3 = StringCchPrintfW(pszValue, 256LL, L"ItemTime%d", (unsigned int)v2);
+    if ( v3 < 0 )
+    {
+      break;
+    }
+    if ( (unsigned int)v2 >= *((_DWORD *)this + 16) )
+    {
+      SHDeleteValueW(
+        HKEY_CURRENT_USER,
+        L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SoftLanding",
+        pszValue);
+    }
+    else
+    {
+      SystemTimeAsFileTime = *(_FILETIME *)(*((_QWORD *)this + 7) + 8 * v2);
+      v4 = _RegSetKeyValueWithSDDL(
+             HKEY_CURRENT_USER,
+             L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\SoftLanding",
+             pszValue,
+             3u,
+             (BYTE *)&SystemTimeAsFileTime,
+             8u);
+      v3 = v4;
+      if ( v4 > 0 )
+      {
+        v3 = (unsigned __int16)v4 | 0x80070000;
+      }
+      if ( v3 < 0 )
+      {
+        v5 = 152LL;
+        goto LABEL_12;
+      }
+    }
+    v2 = (unsigned int)(v2 + 1);
+    if ( (unsigned int)v2 >= *((_DWORD *)this + 6) )
+    {
+      return 0LL;
+    }
+  }
+  v5 = 147LL;
+LABEL_12:
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    v5,
+    (__int64)"shell\\twinui\\softlanding\\lib\\softlandingcourtesyengine.cpp",
+    (const char *)(unsigned int)v3);
+  return (unsigned int)v3;
+}

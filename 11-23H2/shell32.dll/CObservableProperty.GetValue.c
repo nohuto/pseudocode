@@ -1,0 +1,77 @@
+/*
+ * XREFs of ?GetValue@CObservableProperty@@UEAAJPEAUIInspectable@@PEAPEAU2@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$As@UIRandomAccessStream@Streams@Storage@Windows@@@?$ComPtr@UIInspectable@@@WRL@Microsoft@@QEBAJV?$ComPtrRef@V?$ComPtr@UIRandomAccessStream@Streams@Storage@Windows@@@WRL@Microsoft@@@Details@12@@Z
+ *     ?_SetIsStream@CObservableProperty@@AEAAXXZ
+ *     ?InternalAddRef@?$ComPtr@UIInspectable@@@WRL@Microsoft@@IEBAXXZ
+ *     ?InternalRelease@?$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=3
+__int64 __fastcall CObservableProperty::GetValue(
+        CObservableProperty *this,
+        struct IInspectable *a2,
+        struct IInspectable **a3)
+{
+  int v5; // ebx
+  struct IInspectable **v6; // rsi
+  __int64 v7; // rdi
+  __int64 (__fastcall *v8)(__int64, _QWORD, char *); // rbx
+  __int64 v9; // rbx
+  __int64 (__fastcall *v10)(__int64, __int64 (__fastcall ****)(_QWORD, GUID *, struct IInspectable **)); // rdi
+  __int64 (__fastcall ***v12)(_QWORD, GUID *, struct IInspectable **); // [rsp+20h] [rbp-38h] BYREF
+  int v13; // [rsp+28h] [rbp-30h] BYREF
+  __int64 v14; // [rsp+30h] [rbp-28h] BYREF
+
+  *a3 = 0LL;
+  v5 = (*(__int64 (__fastcall **)(_QWORD, int *))(**((_QWORD **)this + 7) + 56LL))(*((_QWORD *)this + 7), &v13);
+  if ( v5 >= 0 )
+  {
+    v6 = (struct IInspectable **)((char *)this + 48);
+    if ( v13 != *((_DWORD *)this + 17) || !*v6 )
+    {
+      *((_DWORD *)this + 17) = v13;
+      v7 = *((_QWORD *)this + 7);
+      v8 = *(__int64 (__fastcall **)(__int64, _QWORD, char *))(*(_QWORD *)v7 + 48LL);
+      Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)this + 6);
+      v5 = v8(v7, *((_QWORD *)this + 5), (char *)this + 48);
+      if ( v5 < 0 )
+      {
+        return (unsigned int)v5;
+      }
+      CObservableProperty::_SetIsStream(this);
+    }
+    if ( *((_BYTE *)this + 64) && *v6 )
+    {
+      v14 = 0LL;
+      v5 = Microsoft::WRL::ComPtr<IInspectable>::As<Windows::Storage::Streams::IRandomAccessStream>(
+             (__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))this + 6,
+             &v14);
+      if ( v5 >= 0 )
+      {
+        v12 = 0LL;
+        v9 = v14;
+        v10 = *(__int64 (__fastcall **)(__int64, __int64 (__fastcall ****)(_QWORD, GUID *, struct IInspectable **)))(*(_QWORD *)v14 + 96LL);
+        Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v12);
+        v5 = v10(v9, &v12);
+        if ( v5 >= 0 )
+        {
+          v5 = (**v12)(v12, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90, a3);
+        }
+        Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v12);
+      }
+      Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v14);
+    }
+    else
+    {
+      Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)this + 6);
+      *a3 = *v6;
+      return 0;
+    }
+  }
+  return (unsigned int)v5;
+}

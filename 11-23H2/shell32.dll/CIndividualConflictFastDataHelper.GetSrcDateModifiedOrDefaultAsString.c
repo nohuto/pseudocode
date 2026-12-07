@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?GetSrcDateModifiedOrDefaultAsString@CIndividualConflictFastDataHelper@@QEBAJPEAPEAG@Z
+ * Callers:
+ *     ?SetTileContent@IndividualConflictTileElement@@QEAAJPEBUINDIVIDUAL_CONFLICT_FAST_DATA@@PEAUIShellItem@@1PEAVValue@DirectUI@@@Z
+ * Callees:
+ *     ??$TResourceStringAllocCopyEx@PEAG@@YAJPEAUHINSTANCE__@@IGP6AJPEAX_KPEAPEAG@Z13@Z
+ *     ?_ConvertPropVariantToString@CIndividualConflictFastDataHelper@@AEBAJAEBU_tagpropertykey@@AEBUtagPROPVARIANT@@W4PROPDESC_FORMAT_FLAGS@@PEAPEAG@Z
+ *     ?_GetDateModifiedFormatFlags@CIndividualConflictFastDataHelper@@AEBA?AW4PROPDESC_FORMAT_FLAGS@@XZ
+ */
+
+__int64 __fastcall CIndividualConflictFastDataHelper::GetSrcDateModifiedOrDefaultAsString(
+        CIndividualConflictFastDataHelper *this,
+        unsigned __int16 **a2)
+{
+  unsigned int DateModifiedFormatFlags; // eax
+  unsigned __int16 **v6; // [rsp+20h] [rbp-38h]
+  struct tagPROPVARIANT v7; // [rsp+30h] [rbp-28h] BYREF
+
+  *a2 = 0LL;
+  if ( !(**((unsigned int **)this + 1) + ((unsigned __int64)*(unsigned int *)(*((_QWORD *)this + 1) + 4LL) << 32)) )
+  {
+    return TResourceStringAllocCopyEx<unsigned short *>(
+             g_hinst,
+             0x81ABu,
+             0LL,
+             (__int64 (__fastcall *)(_QWORD, size_t, char **))ResourceStringAllocCopyExCoAlloc,
+             v6,
+             (char *)a2);
+  }
+  DateModifiedFormatFlags = CIndividualConflictFastDataHelper::_GetDateModifiedFormatFlags(this);
+  v7.vt = 64;
+  v7.hVal.QuadPart = **((_QWORD **)this + 1);
+  return CIndividualConflictFastDataHelper::_ConvertPropVariantToString(
+           this,
+           &PKEY_DateModified,
+           &v7,
+           DateModifiedFormatFlags,
+           a2);
+}

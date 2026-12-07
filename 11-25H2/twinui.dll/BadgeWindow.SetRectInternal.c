@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?SetRectInternal@BadgeWindow@@AEAAJAEBUCRect@Geometry@@@Z
+ * Callers:
+ *     ?OnMouseMove@BadgeWindow@@AEAAXAEBUCPoint@Geometry@@@Z
+ *     ?SetPosition@BadgeWindow@@UEAAJAEBUBadgePosition@@@Z
+ *     ?SetRect@BadgeWindow@@UEAAJAEBUCRect@Geometry@@@Z
+ * Callees:
+ *     ?Return_GetLastError@in1diag3@details@wil@@YAJPEAXIPEBD@Z
+ */
+
+__int64 __fastcall BadgeWindow::SetRectInternal(HWND *this, const struct Geometry::CRect *a2)
+{
+  const char *v3; // r9
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+
+  if ( !SetWindowPos(
+          this[3],
+          HWND_MESSAGE|0x2LL,
+          *(_DWORD *)a2,
+          *((_DWORD *)a2 + 1),
+          *((_DWORD *)a2 + 2) - *(_DWORD *)a2,
+          *((_DWORD *)a2 + 3) - *((_DWORD *)a2 + 1),
+          0x10u) )
+  {
+    return wil::details::in1diag3::Return_GetLastError(
+             retaddr,
+             (void *)0x17F,
+             (__int64)"shell\\twinui\\enterprisechrome\\lib\\badgewindow.cpp",
+             v3);
+  }
+  InvalidateRect(this[3], 0LL, 0);
+  return 0LL;
+}

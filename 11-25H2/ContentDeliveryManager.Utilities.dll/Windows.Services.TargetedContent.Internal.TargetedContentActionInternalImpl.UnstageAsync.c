@@ -1,0 +1,47 @@
+/*
+ * XREFs of ?UnstageAsync@TargetedContentActionInternalImpl@Internal@TargetedContent@Services@Windows@@UEAAJPEAPEAUIAsyncAction@Foundation@5@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$?0$00X@?$unique_ptr@XUprocess_heap_deleter@wil@@@wistd@@QEAA@PEAX@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     Windows::Internal::MakeAsyncAction_Microsoft::WRL::AsyncCausalityOptions_&_anonymous_namespace_::StageOperationName_&GUID_CAUSALITY_WINDOWS_PLATFORM_ID_2__Windows::Internal::ComTaskPoolHandler__lambda_8fc037e9c5692c08cdcfbbc1d2336d71___
+ */
+
+__int64 __fastcall Windows::Services::TargetedContent::Internal::TargetedContentActionInternalImpl::UnstageAsync(
+        Windows::Services::TargetedContent::Internal::TargetedContentActionInternalImpl *this,
+        struct Windows::Foundation::IAsyncAction **a2)
+{
+  _QWORD *v2; // rax
+  __int64 *v3; // r8
+  int v4; // eax
+  unsigned int v5; // ebx
+  __int64 v7; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v8; // [rsp+28h] [rbp-10h]
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+  __int64 v10; // [rsp+40h] [rbp+8h] BYREF
+
+  *a2 = 0LL;
+  v2 = wistd::unique_ptr<void,wil::process_heap_deleter>::unique_ptr<void,wil::process_heap_deleter>(
+         &v10,
+         (__int64)this - 48);
+  LODWORD(v8) = 0;
+  v4 = Windows::Internal::MakeAsyncAction_Microsoft::WRL::AsyncCausalityOptions___anonymous_namespace_::StageOperationName__GUID_CAUSALITY_WINDOWS_PLATFORM_ID_2__Windows::Internal::ComTaskPoolHandler__lambda_8fc037e9c5692c08cdcfbbc1d2336d71___(
+         (__int64)&v7,
+         v3,
+         (__int64)v3,
+         v2,
+         0x8200000003LL,
+         v8);
+  v5 = v4;
+  if ( v4 >= 0 )
+  {
+    return 0LL;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    203LL,
+    (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\dll\\targetedcontentactions.cpp",
+    (const char *)(unsigned int)v4);
+  return v5;
+}

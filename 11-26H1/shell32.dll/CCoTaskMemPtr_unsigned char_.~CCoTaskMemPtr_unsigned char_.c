@@ -1,0 +1,137 @@
+/*
+ * XREFs of ??1?$CCoTaskMemPtr@E@@QEAA@XZ
+ * Callers:
+ *     ??1?$CCoTaskMemPtr@G@@QEAA@XZ
+ *     ??1CBaseCommandHandler@@MEAA@XZ
+ *     ??1CByValueConfirmationInterrupt@@UEAA@XZ
+ *     ??1CByValueSingleConflictInterrupt@@UEAA@XZ
+ *     ??1CCommandStateBase@@MEAA@XZ
+ *     ??1CEnumNewItemSubCommands@@UEAA@XZ
+ *     ??1CLocationFolderUI@@UEAA@XZ
+ *     ??1COpenSearchContextMenu@@MEAA@XZ
+ *     ??1COpenSearchLocationCreator@@QEAA@XZ
+ *     ??1COperationDataProvider@@AEAA@XZ
+ *     ??1CPCSettingsFolder@@UEAA@XZ
+ *     ??1CPlayExecute@@UEAA@XZ
+ *     ??1CSearchHistoryString@@QEAA@XZ
+ *     ??1LOCATIONDISPLAYINFO@@QEAA@XZ
+ *     ??1NavigateToAsyncWorkItem@CProperTreeHost@@QEAA@XZ
+ *     ??1OnNavigateAsyncWorkItem@CProperTreeHost@@QEAA@XZ
+ *     ??1RecycleDataV2@@QEAA@XZ
+ *     ??1STR_RESULTS_PROCESSING_CONFIG@@QEAA@XZ
+ *     ??_GCOpenLocationTask@@QEAAPEAXI@Z
+ *     ?_AddFirstItemToCommandArray@CRegistryVerbsContextMenu@@AEAAJIPEAVCMenuMatchCommand@@@Z
+ *     ?_AddItemImage@CItemThumbnail@@AEAAJPEAUIShellFolder@@PEBUCHILDID_AND_ITEM@1@@Z
+ *     ?_AddToRecentDocs@CDefView@@AEAAJPEFBU_ITEMID_CHILD@@@Z
+ *     ?_AddToRecentDocs@CRegistryVerbsContextMenu@@AEAAXI@Z
+ *     ?_AllocFolderMenuItemData@CFolderMenu@@AEAAJPEAUIExplorerCommand@@PEAUIShellItemArray@@W4ICONSTATE@1@PEAPEAUFOLDERMENUITEMDATA@@@Z
+ *     ?_CanPlay@@YAJPEAUIUnknown@@PEAUIShellItemArray@@HPEAHW4WALK_CB_FLAGS@@@Z
+ *     ?_CanRestoreWithHistoryVault@@YAJPEAUIUnknown@@PEAUIShellItemArray@@HPEAH@Z
+ *     ?_CheckForReNavigateOrClose@CFSNotifyHelper@@IEAAJPEAUIUnknown@@JPEBU_ITEMIDLIST_ABSOLUTE@@1@Z
+ *     ?_CountItemsAndSpace@CRecycleBinBase@@IEAAJPEA_K0@Z
+ *     ?_CreateFavorite@CExecuteOpenSearchDescription@@AEAAJPEAUIShellItem@@PEAPEAU2@@Z
+ *     ?_CreateGroupFolderSearchItem@CDefView@@AEAAJPEAUIItem@@PEAPEAU_ITEMIDLIST_ABSOLUTE@@@Z
+ *     ?_CreateSearchOnAnyFolder@CDefView@@AEAAJPEAUIShellItem@@U_GUID@@AEBU_tagpropertykey@@W4SCOPE_ITEM_DEPTH@@PEAPEAU_ITEMIDLIST_ABSOLUTE@@@Z
+ *     ?_DownloadUsingFileOperation@CLocalCopyHelper@@IEAAJPEAUHWND__@@W4LCFLAGS@@PEAUIFileOperationProgressSink@@@Z
+ *     ?_EnsurePlayMusicMode@CPlayMusicCommand@@AEAAXPEAUIShellItemArray@@@Z
+ *     ?_ExecuteSettingActivationContext@CExecuteAppIDAndActivationContext@@AEAAJPEBGPEAUIShellItem2@@AEBU_GUID@@@Z
+ *     ?_FinalizeLocation@COpenSearchLocationCreator@@AEAAJXZ
+ *     ?_GetHelpText@CRegistryVerbsContextMenu@@AEAAJIIPEADI@Z
+ *     ?_GetLocationDescriptionForItem@CExecuteOpenSearchDescription@@AEAAJPEAUIShellItem@@AEBU_GUID@@PEAPEAX@Z
+ *     ?_GetLocationItem@COpenFileLocationMenu@@AEAAJ_NPEAPEAUIShellItem2@@PEA_N@Z
+ *     ?_GetMenuString@CRegistryVerbsContextMenu@@AEAAHIIPEAGI@Z
+ *     ?_GetSearchHistoryStringFromMRU@CSearchHistorySuggestionsTask@@AEAAJPEAUIMruDataList@@HAEAVCSearchHistoryString@@PEA_N@Z
+ *     ?_Initialize@RecycleDataV2@@QEAAJPEBG@Z
+ *     ?_Initialize@RecycleDataV2@@SAJPEBURecycleDataV1@@PEAU1@@Z
+ *     ?_InitializeLocation@COpenSearchLocationCreator@@AEAAJXZ
+ *     ?_OnChooseProgram@@YAJPEAUIUnknown@@PEAUIShellItemArray@@PEAUIBindCtx@@@Z
+ *     ?_OnOpenSearchViewSite@@YAJPEAUIUnknown@@PEAUIShellItemArray@@PEAUIBindCtx@@@Z
+ *     ?_OnSendToCD@@YAJPEAUIUnknown@@PEAUIShellItemArray@@PEAUIBindCtx@@@Z
+ *     ?_ParseDrive@CShellUrl@@AEAAJPEBG@Z
+ *     ?_ParseMSExtensionElement@COpenSearchLocationCreator@@AEAAJPEAUIXmlReader@@@Z
+ *     ?_ParseMSExtensionResultsProcessingElement@COpenSearchLocationCreator@@AEAAJPEAUIXmlReader@@@Z
+ *     ?_ParseOpenSearchElement@COpenSearchLocationCreator@@AEAAJPEAUIXmlReader@@@Z
+ *     ?_PersistSingleSelection@CDefView@@AEAAXXZ
+ *     ?_PreRecycleItem@CRecycleBinBase@@IEAAJPEBGK_KPEAG1@Z
+ *     ?_QuickEnter@CAutoComplete@@IEAAPEAGH@Z
+ *     ?_QuickParse@CShellUrl@@AEAAJPEBU_ITEMIDLIST_ABSOLUTE@@PEBG1PEAHH@Z
+ *     ?_ReadRecycleData@CRecycleBinBase@@IEAAJPEBGPEAURecycleDataV2@@@Z
+ *     ?_SaveLocationAsSearchConnector@CExecuteOpenSearchDescription@@AEAAJPEAUILocationDescription@@PEBGPEAHPEAPEAUIShellItem@@@Z
+ *     ?_ShouldReparentItem@CDefView@@AEAAJPEBU_ITEMIDLIST_ABSOLUTE@@@Z
+ *     ?_ShowInstallDialog@CExecuteOpenSearchDescription@@AEAAJPEBGPEAUILocationDescription@@@Z
+ *     ?_UpdateLinkDlg@@YAXPEAULINKPROP_DATA@@@Z
+ *     ?_ValidateTemplate@COpenSearchLocationCreator@@AEAAJPEBG@Z
+ *     ?BindToHandlerOverStream@CLocalCopyHelper@@UEAAJPEAUIBindCtx@@AEBU_GUID@@PEAPEAUIStream@@1PEAPEAX@Z
+ *     ?BreakText@CACWordBreaker@@QEAAJPEBG@Z
+ *     ?ConvertMSUriToFileUri@@YAJPEAUIPropertyStore@@PEAUIUri@@PEAGPEAPEAU2@@Z
+ *     ?CreateLocationFromURL@COpenSearchLocationCreator@@UEAAJPEAUHWND__@@PEBGAEBU_GUID@@PEAPEAX@Z
+ *     ?DataObj_GetFilePropertyStore@@YAJPEAUIDataObject@@JPEAUIPersistSerializedPropStorage@@@Z
+ *     ?Drop@CExeDropTarget@@UEAAJPEAUIDataObject@@KU_POINTL@@PEAK@Z
+ *     ?EnumSubCommands@CNewItemCommand@@UEAAJPEAPEAUIEnumExplorerCommand@@@Z
+ *     ?Execute@CExecuteItem@@QEAAJXZ
+ *     ?Execute@CExecuteOpenSearchDescription@@UEAAJXZ
+ *     ?Execute@CExecuteVerbOnProperty@@UEAAJXZ
+ *     ?GetDownloadDestination@CLocalCopyHelper@@UEAAJW4LCFLAGS@@PEAPEAUIShellItem@@PEAPEAG@Z
+ *     ?GetFileData@CRecycleBinBase@@UEAAJPEBGPEAUtagDELETEDITEM@@@Z
+ *     ?GetHashFromShellItem@FileExplorerTelemetryDesktop@@IEBAJPEAUIShellItem@@PEAG_K@Z
+ *     ?GetItemNamespaceCLSIDFromFolder@@YAJPEAUIUnknown@@PEAU_GUID@@@Z
+ *     ?GetOpenSearchUrl@@YAJPEAUIShellItemArray@@PEAUIUnknown@@PEAPEAG@Z
+ *     ?GetPackageInfoFromCurrentProcess@CallerIdentity@@YAJIPEAIPEAPEAUPACKAGE_INFO@@@Z
+ *     ?GetPackageInfoFromPackageFullNameWithoutInProcessCache@CallerIdentity@@YAJPEBGIPEAIPEAPEAUPACKAGE_INFO@@@Z
+ *     ?GetPCSettingsPathForCurrentUser@@YAJPEAGI@Z
+ *     ?GetShellFolder@@YAJPEBGPEAPEAUIShellFolder@@@Z
+ *     ?GetSinglePackageFullNameFromPackageFamilyName@CallerIdentity@@YAJPEBGPEAPEAG@Z
+ *     ?GetState@COpenSearchViewSiteState@@UEAAJPEAUIShellItemArray@@HPEAK@Z
+ *     ?IconIndex@CAppInfo@@QEAAHXZ
+ *     ?Initialize@COpenSearchContextMenu@@UEAAJPEBU_ITEMIDLIST_ABSOLUTE@@PEAUIDataObject@@PEAUHKEY__@@@Z
+ *     ?InternalModify@CPinnedList@@IEAAJPEBU_ITEMIDLIST_ABSOLUTE@@0W4PINNEDLISTMODIFYCALLER@@W4PinnedListModifyFlags@@@Z
+ *     ?InternalResumeRT@CSearchHistoryStoreEntryTask@@UEAAJXZ
+ *     ?Invoke@CCopyMoveToItem@@UEAAJPEAUIShellItemArray@@PEAUIBindCtx@@@Z
+ *     ?Invoke@CHistoryCommand@@UEAAJPEAUIShellItemArray@@PEAUIBindCtx@@@Z
+ *     ?Invoke@CViewRemotePrintersCommand@@UEAAJPEAUIShellItemArray@@PEAUIBindCtx@@@Z
+ *     ?IsDuplicateImmersive@CAutoplayHandler@@UEAAJPEAUIAutoplayHandler@@PEAH@Z
+ *     ?IsEmpty@CRecycleBinBase@@UEAAJXZ
+ *     ?MoveFileWithUsnSourceInfo@@YAJPEBG0KK@Z
+ *     ?NetSetUserPicture@@YAJPEBG00@Z
+ *     ?Next@CPCSettingsEnum@@UEAAJKPEAPEAU_ITEMID_CHILD@@PEAK@Z
+ *     ?NotifyChange@CCacheEntry@SyncStatus@Shell@Windows@@UEAAXXZ
+ *     ?OnEndLabelEdit@CDefView@@UEAAJPEAUIItem@@PEBGW4RenameOperationStatus@@@Z
+ *     ?OnGroupZoom@CDefView@@UEAAJPEAUIItem@@@Z
+ *     ?OnSyncStatusChange@CCacheEntry@SyncStatus@Shell@Windows@@UEAAJAEBU_GUID@@PEAUIPropertyStore@@@Z
+ *     ?Open@COpenControlPanel@@UEAAJPEBG0PEAUIUnknown@@@Z
+ *     ?ParseDisplayName@CPCSettingsFolder@@UEAAJPEAUHWND__@@PEAUIBindCtx@@PEAGPEAKPEAPEAU_ITEMIDLIST_RELATIVE@@3@Z
+ *     ?PinShellLink@CPinnedList@@UEAAJPEBGPEAUIShellLinkW@@@Z
+ *     ?PurgeAll@CRecycleBinBase@@UEAAJPEAUIFileOperation@@@Z
+ *     ?QueryContextMenu@CRegistryVerbsContextMenu@@UEAAJPEAUHMENU__@@IIII@Z
+ *     ?ReplaceParameters@@YAJPEBG000HPEAKHPEAUIShellItem@@KPEAPEAXPEAPEAG@Z
+ *     ?RestoreItem@CRecycleBinBase@@UEAAJPEAUIShellItem@@PEAUIFileOperation@@@Z
+ *     ?Search_@FileExplorerTelemetry@@QEBAXPEAUIShellItem@@PEBD@Z
+ *     ?Serialize@HIDDENRECYCLEBINDATAV2@@QEAAJPEAPEAEPEAG@Z
+ *     ?SetPinTimeForPinnedItem@@YAJPEBU_ITEMIDLIST_ABSOLUTE@@PEAU_FILETIME@@PEAPEAU1@@Z
+ *     ?StartActivityWithCorrelationVector@DefViewSearchNavigate@FileExplorerTelemetry@@QEAAXPEBDPEAUIUnknown@@1@Z
+ *     ?TrimPrecedingWhiteSpaceAndNormalizeWhiteSpace@@YAJPEBGPEAPEAG@Z
+ *     ?WriteLocations@COperationDataProvider@@UEAAJPEAUIShellItem@@0@Z
+ *     _CPCSettingsFolder::ParseDisplayName_::_1_::dtor$5
+ *     _CSearchHistoryStoreEntryTask::InternalResumeRT_::_1_::dtor$2
+ *     _CSearchHistorySuggestionsTask::_GetSearchHistoryStringFromMRU_::_1_::dtor$0
+ *     _CShellUrl::_QuickParse_::_1_::dtor$2
+ *     _DataObj_GetFilePropertyStore_::_1_::dtor$0
+ *     _NetSetUserPicture_::_1_::dtor$0
+ *     _SetPinTimeForPinnedItem_::_1_::dtor$1
+ *     FillUrlTemplate
+ *     SHGetTargetFolderIDList
+ *     SHGetTargetFolderItem
+ *     SHGetUserPicturePathEx
+ *     SimpleToRealIDListWithContext
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CCoTaskMemPtr<unsigned char>::~CCoTaskMemPtr<unsigned char>(void **a1)
+{
+  void *v2; // rcx
+
+  v2 = *a1;
+  *a1 = 0LL;
+  CoTaskMemFree(v2);
+}

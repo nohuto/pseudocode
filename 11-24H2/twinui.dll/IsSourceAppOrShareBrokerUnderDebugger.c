@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?IsSourceAppOrShareBrokerUnderDebugger@@YA_NPEBG@Z
+ * Callers:
+ *     ?_PopulateUI@SharingUI@@EEAAJPEAUIUnknown@@@Z
+ * Callees:
+ *     ?IsAppBeingDebugged@ApiPolicyChecker@CallerIdentity@@YAJPEBGPEAH@Z
+ */
+
+char __fastcall IsSourceAppOrShareBrokerUnderDebugger(CallerIdentity::ApiPolicyChecker *a1, __int64 a2, int *a3)
+{
+  char v3; // bl
+  int v5; // [rsp+30h] [rbp+8h] BYREF
+
+  v3 = 0;
+  v5 = 0;
+  if ( a1 )
+  {
+    CallerIdentity::ApiPolicyChecker::IsAppBeingDebugged(a1, (unsigned __int16 *)&v5, a3);
+    if ( v5 )
+    {
+      return 1;
+    }
+  }
+  if ( IsDebuggerPresent() )
+  {
+    return 1;
+  }
+  return v3;
+}

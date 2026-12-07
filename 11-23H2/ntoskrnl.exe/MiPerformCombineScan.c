@@ -1,0 +1,22 @@
+/*
+ * XREFs of MiPerformCombineScan
+ * Callers:
+ *     MiComputeCombineHash
+ * Callees:
+ *     MiComputeHash64
+ */
+
+__int64 __fastcall MiPerformCombineScan(__int64 a1, __int64 a2)
+{
+  unsigned int v2; // r8d
+  __int64 v3; // r11
+  unsigned __int64 v5; // [rsp+28h] [rbp-10h]
+
+  v5 = MiComputeHash64((__int64)(*(_QWORD *)(a2 + 56) << 25) >> 16);
+  *(_QWORD *)(v3 + 8) = v5;
+  if ( !v5 )
+  {
+    return 0;
+  }
+  return v2;
+}

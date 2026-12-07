@@ -1,0 +1,12 @@
+/*
+ * XREFs of KeOrAffinityEx
+ * Callers:
+ *     <none>
+ * Callees:
+ *     KiOrAffinityEx
+ */
+
+__int64 __fastcall KeOrAffinityEx(char *a1, _WORD *a2, _BYTE *a3)
+{
+  return KiOrAffinityEx(a1, a2, a3, 0x14u);
+}

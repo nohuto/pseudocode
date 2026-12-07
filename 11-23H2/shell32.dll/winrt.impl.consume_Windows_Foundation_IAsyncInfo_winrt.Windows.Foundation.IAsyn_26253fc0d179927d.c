@@ -1,0 +1,52 @@
+/*
+ * XREFs of ?Status@?$consume_Windows_Foundation_IAsyncInfo@U?$IAsyncOperation@UHostShellExecuteResult@System@Internal@Windows@winrt@@@Foundation@Windows@winrt@@@impl@winrt@@QEBA@XZ
+ * Callers:
+ *     ??$wait_get@U?$IAsyncOperation@UUISettingsController@Core@ViewManagement@UI@Windows@winrt@@@Foundation@Windows@winrt@@@impl@winrt@@YA?A_PAEBU?$IAsyncOperation@UUISettingsController@Core@ViewManagement@UI@Windows@winrt@@@Foundation@Windows@1@@Z
+ *     ?DesktopSpotlightReportAction@@YAJUDesktopSpotlightExtension@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@PEBG@Z
+ *     ?ResolveHostShellExecute@@YAJAEAU_SHELLEXECUTEINFOW@@AEAEAEAV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAUHSTRING__@@P6AJPEAU1@@Z$1?WindowsDeleteString@@YAJ0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@wil@@@Z
+ * Callees:
+ *     ?throw_hresult@winrt@@YAXUhresult@1@@Z
+ *     ?unconditional_release_ref@?$com_ptr@UIGlobalInterfaceTable@impl@winrt@@@winrt@@AEAAXXZ
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall winrt::impl::consume_Windows_Foundation_IAsyncInfo<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Internal::System::HostShellExecuteResult>>::Status(
+        __int64 *a1)
+{
+  __int64 v1; // rcx
+  __int64 v2; // rbx
+  signed int v3; // eax
+  __int64 v5; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v6; // [rsp+28h] [rbp-20h] BYREF
+  unsigned int v7; // [rsp+30h] [rbp-18h] BYREF
+
+  v7 = 0;
+  v1 = *a1;
+  if ( v1 )
+  {
+    v6 = 0LL;
+    (**(void (__fastcall ***)(__int64, __int64 *, __int64 *))v1)(
+      v1,
+      &winrt::impl::guid_v<winrt::Windows::Foundation::IAsyncInfo>,
+      &v6);
+    v1 = v6;
+    v2 = v6;
+  }
+  else
+  {
+    v2 = 0LL;
+  }
+  v5 = v1;
+  v3 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v1 + 56LL))(v1, &v7);
+  if ( v3 < 0 )
+  {
+    winrt::throw_hresult(v3);
+  }
+  if ( v2 )
+  {
+    winrt::com_ptr<winrt::impl::IGlobalInterfaceTable>::unconditional_release_ref(&v5);
+  }
+  return v7;
+}

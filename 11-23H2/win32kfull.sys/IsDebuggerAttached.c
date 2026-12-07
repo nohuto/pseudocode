@@ -1,0 +1,25 @@
+/*
+ * XREFs of IsDebuggerAttached
+ * Callers:
+ *     ?InForegroundQueue@@YAHPEBUtagTHREADINFO@@H@Z
+ *     _anonymous_namespace_::CanSetForegroundWindow
+ *     IsAdaptiveQueueDetachExempted
+ *     SlowAppThreadInShellFrame
+ *     TryDetachShellFrame
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall IsDebuggerAttached(__int64 a1)
+{
+  unsigned int v2; // ebx
+  __int64 v3; // rcx
+
+  v2 = 0;
+  v3 = *(_QWORD *)a1;
+  if ( v3 && PsGetProcessDebugPort(v3) && (!*(_DWORD *)(a1 + 900) || (unsigned __int8)ExQueryFastCacheDevLicense()) )
+  {
+    return 1;
+  }
+  return v2;
+}

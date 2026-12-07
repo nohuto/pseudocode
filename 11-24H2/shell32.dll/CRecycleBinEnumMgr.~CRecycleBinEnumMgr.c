@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??1CRecycleBinEnumMgr@@AEAA@XZ
+ * Callers:
+ *     ?Release@CRecycleBinEnumMgr@@UEAAKXZ
+ * Callees:
+ *     ??$SafeRelease@UIViewSettings@@@@YAXPEAPEAUIViewSettings@@@Z
+ *     ?Release@CRecycleBinManager@@UEAAKXZ
+ */
+
+void __fastcall CRecycleBinEnumMgr::~CRecycleBinEnumMgr(CRecycleBinEnumMgr *this)
+{
+  *(_QWORD *)this = &CRecycleBinEnumMgr::`vftable';
+  SafeRelease<IViewSettings>((__int64 *)this + 4);
+  *((_DWORD *)this + 7) = 0;
+  CRecycleBinManager::Release(*((CRecycleBinManager **)this + 2));
+}

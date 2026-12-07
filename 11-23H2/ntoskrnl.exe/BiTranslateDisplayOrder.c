@@ -1,0 +1,39 @@
+/*
+ * XREFs of BiTranslateDisplayOrder
+ * Callers:
+ *     BiExportEfiBootManager
+ * Callees:
+ *     BiTranslateObjectIdentifier
+ */
+
+__int64 __fastcall BiTranslateDisplayOrder(_QWORD *a1, _QWORD *a2, __int64 a3, _DWORD *a4)
+{
+  __int64 v4; // rbx
+  unsigned int v5; // esi
+  __int64 v10; // rbp
+  __int64 result; // rax
+
+  v4 = 0LL;
+  v5 = 0;
+  if ( *a4 )
+  {
+    v10 = (unsigned int)*a4;
+    do
+    {
+      if ( (int)BiTranslateObjectIdentifier(a1, a2, (_DWORD *)(a3 + 4 * v4)) >= 0 )
+      {
+        v4 = (unsigned int)(v4 + 1);
+      }
+      else
+      {
+        v5 = -2147483635;
+      }
+      a2 += 2;
+      --v10;
+    }
+    while ( v10 );
+  }
+  result = v5;
+  *a4 = v4;
+  return result;
+}

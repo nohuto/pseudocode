@@ -1,0 +1,256 @@
+/*
+ * XREFs of HUBREG_UpdateSqmFlags
+ * Callers:
+ *     HUBPDO_EvtDevicePrepareHardware
+ *     HUBPDO_EvtDeviceUsageNotificationEx
+ * Callees:
+ *     _guard_dispatch_icall
+ *     WPP_RECORDER_SF_d
+ */
+
+int __fastcall HUBREG_UpdateSqmFlags(__int64 a1)
+{
+  __int64 v2; // rax
+  int result; // eax
+  USHORT v4; // r9
+  int v5; // edi
+  __int64 v6; // rax
+  int v7; // r9d
+  char v8[8]; // [rsp+28h] [rbp-28h]
+  int v9; // [rsp+70h] [rbp+20h] BYREF
+  __int64 v10; // [rsp+78h] [rbp+28h] BYREF
+  __int64 v11; // [rsp+80h] [rbp+30h] BYREF
+
+  v9 = 0;
+  v11 = 0LL;
+  v10 = 0LL;
+  v2 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, _QWORD))(WdfFunctions_01015 + 1632))(
+         WdfDriverGlobals,
+         *(_QWORD *)(a1 + 16));
+  result = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, __int64, __int64, _QWORD, __int64 *))(WdfFunctions_01015 + 384))(
+             WdfDriverGlobals,
+             v2,
+             1LL,
+             131103LL,
+             0LL,
+             &v11);
+  if ( result < 0 )
+  {
+    if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      goto LABEL_42;
+    }
+    v4 = 119;
+    goto LABEL_41;
+  }
+  result = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, const wchar_t *, __int64, _DWORD, _QWORD, _QWORD, __int64 *))(WdfFunctions_01015 + 1840))(
+             WdfDriverGlobals,
+             v11,
+             L"\b\n",
+             131103LL,
+             0,
+             0LL,
+             0LL,
+             &v10);
+  if ( result < 0 )
+  {
+    if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      goto LABEL_42;
+    }
+    v4 = 120;
+    goto LABEL_41;
+  }
+  result = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, const wchar_t *, int *))(WdfFunctions_01015 + 1920))(
+             WdfDriverGlobals,
+             v10,
+             L"\"$",
+             &v9);
+  v5 = result;
+  if ( result >= 0 )
+  {
+    v7 = v9;
+  }
+  else
+  {
+    if ( result != -1073741772 )
+    {
+      if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      {
+        v6 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, WDFDRIVER__ *, void *))(WdfFunctions_01015 + 1616))(
+               WdfDriverGlobals,
+               WdfDriverGlobals->Driver,
+               off_14006D1E8);
+        *(_DWORD *)v8 = v5;
+        result = WPP_RECORDER_SF_d(
+                   *(PVOID *)(v6 + 64),
+                   2u,
+                   2u,
+                   0x79u,
+                   &WPP_8d96bf4c75ea395135242ab09d20af03_Traceguids,
+                   *(_QWORD *)v8);
+      }
+      goto LABEL_42;
+    }
+    v7 = 0;
+  }
+  v9 = *(_DWORD *)(a1 + 1648) | 8 | v7;
+  result = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, const wchar_t *))(WdfFunctions_01015 + 1968))(
+             WdfDriverGlobals,
+             v10,
+             L"\"$");
+  if ( result < 0 )
+  {
+    if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      goto LABEL_42;
+    }
+    v4 = 122;
+    goto LABEL_41;
+  }
+  result = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, const wchar_t *, _QWORD))(WdfFunctions_01015 + 1968))(
+             WdfDriverGlobals,
+             v10,
+             L"(*",
+             *(unsigned int *)(*(_QWORD *)(a1 + 8) + 216LL));
+  if ( result < 0 )
+  {
+    if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      goto LABEL_42;
+    }
+    v4 = 123;
+    goto LABEL_41;
+  }
+  result = RtlNumberOfSetBits((PRTL_BITMAP)(a1 + 2600));
+  if ( !result )
+  {
+    goto LABEL_42;
+  }
+  result = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, const wchar_t *, __int64, int, __int64))(WdfFunctions_01015 + 1928))(
+             WdfDriverGlobals,
+             v10,
+             L"24",
+             4LL,
+             4,
+             a1 + 2616);
+  if ( result < 0 )
+  {
+    if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      goto LABEL_42;
+    }
+    v4 = 124;
+    goto LABEL_41;
+  }
+  result = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, const wchar_t *, __int64, int, __int64))(WdfFunctions_01015 + 1928))(
+             WdfDriverGlobals,
+             v10,
+             L"24",
+             4LL,
+             4,
+             a1 + 2620);
+  if ( result < 0 )
+  {
+    if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      goto LABEL_42;
+    }
+    v4 = 125;
+    goto LABEL_41;
+  }
+  result = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, const wchar_t *, __int64, int, __int64))(WdfFunctions_01015 + 1928))(
+             WdfDriverGlobals,
+             v10,
+             L"24",
+             4LL,
+             4,
+             a1 + 2624);
+  if ( result < 0 )
+  {
+    if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      goto LABEL_42;
+    }
+    v4 = 126;
+    goto LABEL_41;
+  }
+  result = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, const wchar_t *, __int64, int, __int64))(WdfFunctions_01015 + 1928))(
+             WdfDriverGlobals,
+             v10,
+             L"24",
+             4LL,
+             4,
+             a1 + 2628);
+  if ( result < 0 )
+  {
+    if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      goto LABEL_42;
+    }
+    v4 = 127;
+    goto LABEL_41;
+  }
+  result = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, const wchar_t *, __int64, int, __int64))(WdfFunctions_01015 + 1928))(
+             WdfDriverGlobals,
+             v10,
+             L"24",
+             4LL,
+             4,
+             a1 + 2632);
+  if ( result < 0 )
+  {
+    if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      goto LABEL_42;
+    }
+    v4 = 128;
+    goto LABEL_41;
+  }
+  result = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, const wchar_t *, __int64, int, __int64))(WdfFunctions_01015 + 1928))(
+             WdfDriverGlobals,
+             v10,
+             L"24",
+             4LL,
+             4,
+             a1 + 2636);
+  if ( result < 0 )
+  {
+    if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      goto LABEL_42;
+    }
+    v4 = 129;
+    goto LABEL_41;
+  }
+  result = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, const wchar_t *, __int64, int, __int64))(WdfFunctions_01015 + 1928))(
+             WdfDriverGlobals,
+             v10,
+             L"24",
+             4LL,
+             4,
+             a1 + 2640);
+  if ( result < 0 && WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  {
+    v4 = 130;
+LABEL_41:
+    *(_DWORD *)v8 = result;
+    result = WPP_RECORDER_SF_d(
+               *(PVOID *)(*(_QWORD *)(a1 + 8) + 1432LL),
+               2u,
+               5u,
+               v4,
+               &WPP_8d96bf4c75ea395135242ab09d20af03_Traceguids,
+               *(_QWORD *)v8);
+  }
+LABEL_42:
+  if ( v10 )
+  {
+    result = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS))(WdfFunctions_01015 + 1848))(WdfDriverGlobals);
+  }
+  if ( v11 )
+  {
+    return (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS))(WdfFunctions_01015 + 1848))(WdfDriverGlobals);
+  }
+  return result;
+}

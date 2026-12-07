@@ -1,0 +1,71 @@
+/*
+ * XREFs of ?SetComponents@CSceneNode@@QEAAJAEBV?$span@PEAVCSceneComponent@@$0?0@gsl@@@Z
+ * Callers:
+ *     ?ProcessMessage@CGlobalComposition@@EEAAJW4MILCMD@@PEBXIPEAVCChannelContext@@PEAVCResourceTable@@@Z
+ * Callees:
+ *     ??$find@V?$span_iterator@PEAVCSceneNode@@@details@gsl@@PEAVCSceneNode@@@std@@YA?AV?$span_iterator@PEAVCSceneNode@@@details@gsl@@V123@V123@AEBQEAVCSceneNode@@@Z
+ *     ?DehydrateSpectreResources@CSceneComponent@@QEAAXPEAVCSceneNode@@@Z
+ *     ?MilInstrumentationCheckHR_MaybeFailFast@@YAXKQEBJIJIPEAX@Z
+ *     ?SetOrAppendComponents@?$CSceneNodeGeneratedT@VCSceneNode@@VCSceneObject@@@@AEAAJAEBV?$span@PEAVCSceneComponent@@$0?0@gsl@@_N@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CSceneNode::SetComponents(struct CSceneNode *a1, __int64 *a2)
+{
+  CSceneComponent **v2; // rbx
+  CSceneComponent **v4; // r14
+  __int64 v6; // rdx
+  __int64 v7; // rax
+  __int64 v8; // rcx
+  __int64 v9; // rcx
+  signed __int32 appended; // eax
+  unsigned __int32 v11; // ebx
+  __int64 v13; // [rsp+30h] [rbp-19h] BYREF
+  __int64 v14; // [rsp+38h] [rbp-11h]
+  __int64 v15; // [rsp+40h] [rbp-9h]
+  _QWORD v16[4]; // [rsp+50h] [rbp+7h] BYREF
+  _QWORD v17[4]; // [rsp+70h] [rbp+27h] BYREF
+  CSceneComponent *v18; // [rsp+B0h] [rbp+67h] BYREF
+
+  v2 = (CSceneComponent **)*((_QWORD *)a1 + 13);
+  v4 = (CSceneComponent **)*((_QWORD *)a1 + 14);
+  while ( v2 != v4 )
+  {
+    v6 = a2[1];
+    v18 = *v2;
+    v7 = *a2;
+    v13 = v6;
+    v16[0] = v6;
+    v16[2] = v6;
+    v14 = v6 + 8 * v7;
+    v15 = v14;
+    v16[1] = v14;
+    std::find<gsl::details::span_iterator<CSceneNode *>,CSceneNode *>(
+      (__int64)v17,
+      (__int64)v16,
+      (__int64)&v13,
+      (unsigned __int64 *)&v18);
+    v8 = a2[1];
+    if ( v17[0] != v8 || (v9 = v8 + 8 * *a2, v17[1] != v9) )
+    {
+      ((void (*)(void))`gsl::details::get_terminate_handler'::`2'::handler)();
+      __debugbreak();
+    }
+    if ( v17[2] == v9 )
+    {
+      CSceneComponent::DehydrateSpectreResources((__int64 **)v18, a1);
+    }
+    ++v2;
+  }
+  appended = CSceneNodeGeneratedT<CSceneNode,CSceneObject>::SetOrAppendComponents(a1, (__int64)a2, 0);
+  v11 = appended;
+  if ( appended < 0 )
+  {
+    MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, appended, 0xA3u, 0LL);
+  }
+  else
+  {
+    return 0;
+  }
+  return v11;
+}

@@ -1,0 +1,68 @@
+/*
+ * XREFs of ?_IsOkToCloseMainWindow@COperationStatusService@@AEAA_NPEAUIOperationStatusTilePriv@@@Z
+ * Callers:
+ *     ?_HideMainWindowIfNeeded@COperationStatusService@@AEAAXPEAUIOperationStatusTilePriv@@@Z
+ * Callees:
+ *     ??$_CopySimpleArray@V?$CCoSimpleArray@V?$CComPtr@UIOperationStatusTilePriv@@@ATL@@$0PPPPPPPO@V?$CSimpleArrayStandardCompareHelper@V?$CComPtr@UIOperationStatusTilePriv@@@ATL@@@@@@@@YAJAEBV?$CCoSimpleArray@V?$CComPtr@UIOperationStatusTilePriv@@@ATL@@$0PPPPPPPO@V?$CSimpleArrayStandardCompareHelper@V?$CComPtr@UIOperationStatusTilePriv@@@ATL@@@@@@PEAV0@@Z
+ *     ?RemoveAll@?$CTSimpleArray@V?$CComPtr@UISearchTypeAheadResult@@@ATL@@$0PPPPPPPO@V?$CTPolicyCoTaskMem@V?$CComPtr@UISearchTypeAheadResult@@@ATL@@@@V?$CSimpleArrayStandardCompareHelper@V?$CComPtr@UISearchTypeAheadResult@@@ATL@@@@V?$CSimpleArrayStandardMergeHelper@V?$CComPtr@UISearchTypeAheadResult@@@ATL@@@@@@QEAAXXZ
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=1
+char __fastcall COperationStatusService::_IsOkToCloseMainWindow(
+        COperationStatusService *this,
+        struct IOperationStatusTilePriv *a2)
+{
+  bool v3; // si
+  char v4; // bl
+  unsigned __int64 v5; // rdi
+  _QWORD **v6; // r14
+  _QWORD **v8; // [rsp+20h] [rbp-40h] BYREF
+  unsigned __int64 v9; // [rsp+28h] [rbp-38h]
+  __int64 v10; // [rsp+30h] [rbp-30h]
+  __int64 v11; // [rsp+38h] [rbp-28h]
+  char v12[4]; // [rsp+40h] [rbp-20h] BYREF
+  int v13; // [rsp+44h] [rbp-1Ch] BYREF
+  int v14; // [rsp+48h] [rbp-18h] BYREF
+
+  v3 = 0;
+  v13 = 0;
+  if ( a2 )
+  {
+    v3 = (*(int (__fastcall **)(struct IOperationStatusTilePriv *, int *))(*(_QWORD *)a2 + 72LL))(a2, &v13) >= 0;
+  }
+  v4 = 1;
+  v8 = 0LL;
+  v9 = 0LL;
+  v10 = 0LL;
+  v11 = 0LL;
+  if ( (int)_CopySimpleArray<CCoSimpleArray<ATL::CComPtr<IOperationStatusTilePriv>,4294967294,CSimpleArrayStandardCompareHelper<ATL::CComPtr<IOperationStatusTilePriv>>>>(
+              (__int64 *)this + 18,
+              (void **)&v8) >= 0 )
+  {
+    v5 = 0LL;
+    v6 = v8;
+    while ( 1 )
+    {
+      v4 = 1;
+      if ( v5 >= v9 )
+      {
+        break;
+      }
+      v14 = 0;
+      if ( (*(int (__fastcall **)(_QWORD *, int *))(*v6[v5] + 72LL))(v6[v5], &v14) >= 0 && (!v3 || v14 != v13) )
+      {
+        v12[0] = 0;
+        if ( (*(int (__fastcall **)(_QWORD *, char *))(*v6[v5] + 312LL))(v6[v5], v12) >= 0 && !v12[0] )
+        {
+          v4 = 0;
+          break;
+        }
+      }
+      ++v5;
+    }
+  }
+  CTSimpleArray<ATL::CComPtr<ISearchTypeAheadResult>,4294967294,CTPolicyCoTaskMem<ATL::CComPtr<ISearchTypeAheadResult>>,CSimpleArrayStandardCompareHelper<ATL::CComPtr<ISearchTypeAheadResult>>,CSimpleArrayStandardMergeHelper<ATL::CComPtr<ISearchTypeAheadResult>>>::RemoveAll((__int64)&v8);
+  return v4;
+}

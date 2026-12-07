@@ -1,0 +1,20 @@
+/*
+ * XREFs of PciType1_IoLimit
+ * Callers:
+ *     PciType1_GetRequirements
+ *     PciType1_GetResources
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall PciType1_IoLimit(__int64 a1)
+{
+  int v1; // eax
+
+  v1 = *(unsigned __int8 *)(a1 + 29) << 8;
+  if ( (*(_BYTE *)(a1 + 29) & 1) != 0 )
+  {
+    v1 |= *(unsigned __int16 *)(a1 + 50) << 16;
+  }
+  return v1 | 0xFFFu;
+}

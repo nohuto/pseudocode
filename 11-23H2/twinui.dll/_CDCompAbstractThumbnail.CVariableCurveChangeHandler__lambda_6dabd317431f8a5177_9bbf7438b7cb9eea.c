@@ -1,0 +1,14 @@
+/*
+ * XREFs of _CDCompAbstractThumbnail::CVariableCurveChangeHandler__lambda_6dabd317431f8a5177b7aa81ab62f33c___::OnCurveChanged_::_1_::dtor$2
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$ComPtr@UIComponentUIEventHandler@@@WRL@Microsoft@@QEAA@XZ
+ */
+
+__int64 __fastcall CDCompAbstractThumbnail::CVariableCurveChangeHandler__lambda_6dabd317431f8a5177b7aa81ab62f33c___::OnCurveChanged_::_1_::dtor_2(
+        __int64 a1,
+        __int64 a2)
+{
+  return Microsoft::WRL::ComPtr<IComponentUIEventHandler>::~ComPtr<IComponentUIEventHandler>((__int64 *)(a2 + 56));
+}

@@ -1,0 +1,63 @@
+/*
+ * XREFs of NtfsIsCompressionUnitFullySparse
+ * Callers:
+ *     NtfsPrepareComplexBuffers
+ *     NtfsZeroData
+ * Callees:
+ *     NtfsAttachCorruption_BadOrOrphanFRS
+ *     NtfsAttachRepairInfoPriv
+ *     NtfsLookupAllocation
+ *     NtfsRaiseStatusInternal
+ *     NtfsStatusTraceAndDebugInternal
+ */
+
+char __fastcall NtfsIsCompressionUnitFullySparse(__int64 a1, __int64 a2, unsigned __int64 a3)
+{
+  __int64 v4; // rcx
+  char v5; // bl
+  signed __int64 v7; // rsi
+  LONGLONG v8; // r14
+  char v9; // cl
+  signed __int64 v10; // rax
+  __int64 v12; // r9
+  signed __int64 v13; // [rsp+68h] [rbp+10h] BYREF
+  LONGLONG v14; // [rsp+70h] [rbp+18h] BYREF
+
+  v4 = *(_QWORD *)(a2 + 192);
+  v5 = 0;
+  v14 = 0LL;
+  v13 = 0LL;
+  v7 = (unsigned __int64)(unsigned int)(*(_DWORD *)(a2 + 452) + *(_DWORD *)(v4 + 480)) >> *(_DWORD *)(v4 + 488);
+  v8 = -(int)v7 & a3;
+  v9 = NtfsLookupAllocation(a1, a2, v8, &v14, &v13);
+  v10 = v13;
+  while ( !v9 )
+  {
+    if ( v10 >= v7 )
+    {
+      return 1;
+    }
+    v8 += v10;
+    v7 -= v10;
+    v9 = NtfsLookupAllocation(a1, a2, v8, &v14, &v13);
+    v10 = v13;
+    if ( !v13 )
+    {
+      NtfsAttachCorruption_BadOrOrphanFRS(
+        a1,
+        2,
+        0x1A7000C0DEELL,
+        v12,
+        (_DWORD *)(*(_QWORD *)(a2 + 184) + 8LL),
+        *(_QWORD *)(a2 + 184),
+        0);
+      NtfsAttachRepairInfoPriv(a1, 256, 0LL, 0x1A7000C0DEELL);
+      if ( NtfsStatusDebugFlags )
+      {
+        NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0xC0DEEu);
+      }
+      NtfsRaiseStatusInternal(a1, -1073741566, *(_QWORD *)(a2 + 184) + 8, *(_QWORD *)(a2 + 184), 789998LL);
+    }
+  }
+  return v5;
+}

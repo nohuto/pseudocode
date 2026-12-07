@@ -1,0 +1,32 @@
+/*
+ * XREFs of KiDynamicProcessorInitialization
+ * Callers:
+ *     KiStartDynamicProcessor
+ * Callees:
+ *     __security_check_cookie
+ *     KeOptimizeSpecCtrlSettings
+ *     KeRevertToUserGroupAffinityThread
+ *     KeSetSystemGroupAffinityThread
+ *     KeWriteProtectProcessorState
+ */
+
+void __fastcall KiDynamicProcessorInitialization(__int64 a1)
+{
+  __int64 v1; // rdx
+  unsigned int v3; // ecx
+  _GROUP_AFFINITY Affinity; // [rsp+20h] [rbp-38h] BYREF
+  _GROUP_AFFINITY PreviousAffinity; // [rsp+30h] [rbp-28h] BYREF
+
+  v1 = *(unsigned int *)(a1 + 36);
+  Affinity = 0LL;
+  v3 = *((_DWORD *)KiGlobalState + v1);
+  Affinity.Reserved[1] = 0;
+  Affinity.Reserved[2] = 0;
+  *(_DWORD *)&Affinity.Group = (unsigned __int16)(v3 >> 6);
+  Affinity.Mask = 1LL << v3;
+  PreviousAffinity = 0LL;
+  KeSetSystemGroupAffinityThread(&Affinity, &PreviousAffinity);
+  KeWriteProtectProcessorState((__int64 *)(a1 - 384));
+  KeOptimizeSpecCtrlSettings(1);
+  KeRevertToUserGroupAffinityThread(&PreviousAffinity);
+}

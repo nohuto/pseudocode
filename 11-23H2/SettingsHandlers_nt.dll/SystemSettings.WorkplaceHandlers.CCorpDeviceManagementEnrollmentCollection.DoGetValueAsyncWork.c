@@ -1,0 +1,148 @@
+/*
+ * XREFs of ?DoGetValueAsyncWork@CCorpDeviceManagementEnrollmentCollection@WorkplaceHandlers@SystemSettings@@UEAAXXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$_Notify@V_lambda_52f6ad0a0bc035f608f9a4c46ec2952c_@@@?$CSingletonHelper@UCorpDeviceNotification@DataModel@SystemSettings@@@DataModel@SystemSettings@@AEAAXAEBV_lambda_52f6ad0a0bc035f608f9a4c46ec2952c_@@@Z
+ *     ??1?$unique_storage@U?$resource_policy@PEAGP6AXPEAG@Z$1?SysFreeString@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@IEAA@XZ
+ *     ??1last_error_context@wil@@QEAA@XZ
+ *     ?AddEnrollmentToSettingsList@CCorpDeviceManagementEnrollmentCollection@WorkplaceHandlers@SystemSettings@@AEAAJPEBGW4EnrollmentEnrollType@@@Z
+ *     ?DestroyMem@CTContainer_PolicyLocalMem@@SAHPEAX@Z
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_xfg_dispatch_icall_nop
+ *     SystemSettings::WorkplaceHandlers::GetCurrentUserSid
+ */
+
+// Hidden C++ exception states: #wind=9
+void __fastcall SystemSettings::WorkplaceHandlers::CCorpDeviceManagementEnrollmentCollection::DoGetValueAsyncWork(
+        SystemSettings::WorkplaceHandlers::CCorpDeviceManagementEnrollmentCollection *this)
+{
+  __int64 DatabaseManagerInstance; // rdi
+  int (__fastcall *v3)(__int64, __int64, __int64 *); // rbx
+  __int64 v4; // rbx
+  unsigned int (__fastcall *v5)(__int64, __int64 *); // rdi
+  void *v6; // rbx
+  __int64 v7; // rax
+  int (__fastcall *v8)(__int64, BSTR *); // rsi
+  void *v9; // rcx
+  unsigned __int16 *v10; // rax
+  int v11; // r8d
+  int v12; // ecx
+  __int64 v13; // rdi
+  int (__fastcall *v14)(__int64, BSTR *); // r14
+  OLECHAR *v15; // rsi
+  wil::details::runtime_init_wrapper *v16; // rcx
+  BSTR bstrString; // [rsp+20h] [rbp-40h] BYREF
+  BSTR v18; // [rsp+28h] [rbp-38h] BYREF
+  __int64 v19; // [rsp+30h] [rbp-30h] BYREF
+  OLECHAR *v20; // [rsp+38h] [rbp-28h] BYREF
+  unsigned __int16 *v21; // [rsp+40h] [rbp-20h] BYREF
+  __int64 v22; // [rsp+48h] [rbp-18h] BYREF
+  __int64 *v23; // [rsp+50h] [rbp-10h] BYREF
+  int v24; // [rsp+A8h] [rbp+48h] BYREF
+  int v25; // [rsp+B0h] [rbp+50h]
+  __int64 *v26; // [rsp+B8h] [rbp+58h] BYREF
+
+  v25 = RoInitialize(1LL);
+  if ( v25 >= 0 )
+  {
+    v19 = 0LL;
+    v26 = 0LL;
+    DatabaseManagerInstance = GetDatabaseManagerInstance();
+    v3 = *(int (__fastcall **)(__int64, __int64, __int64 *))(*(_QWORD *)DatabaseManagerInstance + 32LL);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v19);
+    if ( v3(DatabaseManagerInstance, 222306401LL, &v19) < 0 )
+    {
+      goto LABEL_22;
+    }
+    v4 = v19;
+    v5 = *(unsigned int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v19 + 24LL);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v26);
+    if ( v5(v4, (__int64 *)&v26) )
+    {
+      goto LABEL_22;
+    }
+    v18 = 0LL;
+    bstrString = 0LL;
+    v6 = 0LL;
+    v21 = 0LL;
+    v20 = 0LL;
+    v7 = *v26;
+    v20 = 0LL;
+    if ( (*(int (__fastcall **)(__int64 *, OLECHAR **))(v7 + 32))(v26, &v20) >= 0
+      && (*(int (__fastcall **)(__int64 *, int *))(*v26 + 48))(v26, &v24) >= 0 )
+    {
+      if ( v24 == 6 )
+      {
+        goto LABEL_15;
+      }
+      v8 = *(int (__fastcall **)(__int64, BSTR *))(*v26 + 112);
+      bstrString = 0LL;
+      if ( v8((__int64)v26, &bstrString) >= 0 )
+      {
+        if ( (int)SystemSettings::WorkplaceHandlers::GetCurrentUserSid(&v21) < 0 )
+        {
+          wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(unsigned short *),&void SysFreeString(unsigned short *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<unsigned short *,void (*)(unsigned short *),&void SysFreeString(unsigned short *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>(&v20);
+          v9 = v21;
+LABEL_21:
+          CTContainer_PolicyLocalMem::DestroyMem(v9);
+          wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(unsigned short *),&void SysFreeString(unsigned short *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<unsigned short *,void (*)(unsigned short *),&void SysFreeString(unsigned short *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>(&bstrString);
+          wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(unsigned short *),&void SysFreeString(unsigned short *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<unsigned short *,void (*)(unsigned short *),&void SysFreeString(unsigned short *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>(&v18);
+LABEL_22:
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v26);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v19);
+          RoUninitialize(v16);
+          return;
+        }
+        v6 = v21;
+        v10 = v21;
+        do
+        {
+          v11 = *(unsigned __int16 *)((char *)v10 + (char *)bstrString - (char *)v21);
+          v12 = *v10 - v11;
+          if ( v12 )
+          {
+            break;
+          }
+          ++v10;
+        }
+        while ( v11 );
+        if ( v12 )
+        {
+          v22 = 5LL;
+          v23 = &v22;
+          SystemSettings::DataModel::CSingletonHelper<SystemSettings::DataModel::CorpDeviceNotification>::_Notify<_lambda_52f6ad0a0bc035f608f9a4c46ec2952c_>(
+            (__int64)&SystemSettings::DataModel::CCorpDeviceNotificationSingleton::_corpDeviceNotificationInstance,
+            &v23);
+LABEL_19:
+          wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(unsigned short *),&void SysFreeString(unsigned short *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<unsigned short *,void (*)(unsigned short *),&void SysFreeString(unsigned short *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>(&v20);
+          v9 = v6;
+          goto LABEL_21;
+        }
+LABEL_15:
+        v13 = (__int64)v26;
+        v14 = *(int (__fastcall **)(__int64, BSTR *))(*v26 + 104);
+        v15 = v18;
+        if ( v18 )
+        {
+          LOBYTE(v22) = 0;
+          HIDWORD(v22) = GetLastError();
+          SysFreeString(v15);
+          wil::last_error_context::~last_error_context((wil::last_error_context *)&v22);
+        }
+        v18 = 0LL;
+        if ( v14(v13, &v18) >= 0 )
+        {
+          SystemSettings::WorkplaceHandlers::CCorpDeviceManagementEnrollmentCollection::AddEnrollmentToSettingsList(
+            (__int64)this - 32,
+            (char *)v18,
+            v24);
+        }
+        goto LABEL_19;
+      }
+    }
+    wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(unsigned short *),&void SysFreeString(unsigned short *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<unsigned short *,void (*)(unsigned short *),&void SysFreeString(unsigned short *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>(&v20);
+    v9 = 0LL;
+    goto LABEL_21;
+  }
+}

@@ -1,0 +1,47 @@
+/*
+ * XREFs of ?OnGetItemCategory@CAlphaCategorizer@@MEAAJPEAUICategorizableItem@@PEAUIShellFolder2@@PEAUtagPROPVARIANT@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_AddCategory@CDetailCategorizer@@IEAAJPEBGAEBUtagPROPVARIANT@@PEAK@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CAlphaCategorizer::OnGetItemCategory(
+        CAlphaCategorizer *this,
+        struct ICategorizableItem *a2,
+        struct IShellFolder2 *a3,
+        struct tagPROPVARIANT *a4)
+{
+  int v6; // ebx
+  unsigned int v8; // [rsp+30h] [rbp-858h] BYREF
+  PROPVARIANT propvar; // [rsp+38h] [rbp-850h] BYREF
+  WCHAR pwszText[1024]; // [rsp+50h] [rbp-838h] BYREF
+
+  a4->lVal = -10;
+  a4->vt = 19;
+  v6 = (*(__int64 (__fastcall **)(struct ICategorizableItem *, char *, PROPVARIANT *))(*(_QWORD *)a2 + 24LL))(
+         a2,
+         (char *)this + 24,
+         &propvar);
+  if ( v6 >= 0 )
+  {
+    v6 = PSFormatForDisplay((const PROPERTYKEY *const)((char *)this + 24), &propvar, PDFF_DEFAULT, pwszText, 0x400u);
+    if ( (int)(v6 + 0x80000000) < 0 || v6 == -2147024774 )
+    {
+      if ( pwszText[0] )
+      {
+        pwszText[1] = 0;
+        CharUpperW(pwszText);
+        v6 = CDetailCategorizer::_AddCategory(this, (char *)pwszText, &propvar, &v8);
+        if ( v6 >= 0 )
+        {
+          a4->lVal = v8;
+        }
+      }
+    }
+    PropVariantClear(&propvar);
+  }
+  return (unsigned int)v6;
+}

@@ -1,0 +1,52 @@
+/*
+ * XREFs of ??$_IteratorGetMany@U?$IIterator_impl@H$00@Collections@Foundation@Windows@@H@Detail@Collections@Foundation@Windows@@YAJPEAU?$IIterator_impl@H$00@123@IPEAHPEAI@Z
+ * Callers:
+ *     ?GetMany@?$IIterator_impl@H$00@Collections@Foundation@Windows@@UEAAJIPEAHPEAI@Z
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop
+ *     memset_0
+ */
+
+__int64 __fastcall Windows::Foundation::Collections::Detail::_IteratorGetMany<Windows::Foundation::Collections::IIterator_impl<int,1>,int>(
+        __int64 a1,
+        unsigned int a2,
+        void *a3,
+        _DWORD *a4)
+{
+  __int64 v8; // rbx
+  __int64 result; // rax
+  char v10; // [rsp+48h] [rbp+10h] BYREF
+
+  v10 = 0;
+  v8 = 0LL;
+  memset_0(a3, 0, 4LL * a2);
+  *a4 = 0;
+  result = (*(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)a1 + 56LL))(a1, &v10);
+  if ( (int)result >= 0 )
+  {
+    while ( v10 )
+    {
+      if ( (unsigned int)v8 < a2 )
+      {
+        result = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)a1 + 48LL))(a1, (__int64)a3 + 4 * v8);
+        if ( (int)result < 0 )
+        {
+          return result;
+        }
+        v8 = (unsigned int)(v8 + 1);
+        result = (*(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)a1 + 64LL))(a1, &v10);
+        if ( (int)result >= 0 )
+        {
+          continue;
+        }
+      }
+      if ( (int)result < 0 )
+      {
+        return result;
+      }
+      break;
+    }
+    *a4 = v8;
+  }
+  return result;
+}

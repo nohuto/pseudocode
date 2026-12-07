@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?save_value@config_parser@details@fc@@UEAAJPEBDI0@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?save_value@config_parser@details@fc@@UEAAJPEBDI0_K@Z
+ */
+
+__int64 __fastcall fc::details::config_parser::save_value(
+        fc::details::config_parser *this,
+        DirectUI *a2,
+        unsigned int a3,
+        const char *a4)
+{
+  unsigned __int64 v4; // rax
+
+  if ( a4 )
+  {
+    v4 = -1LL;
+    do
+    {
+      ++v4;
+    }
+    while ( a4[v4] );
+  }
+  else
+  {
+    v4 = 0LL;
+  }
+  return fc::details::config_parser::save_value(this, a2, a3, a4, v4);
+}

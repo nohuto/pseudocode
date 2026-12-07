@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?_GetGVILabel@CMtPtRemote@@EEAAHPEAGK@Z
+ * Callers:
+ *     ?_GetGVILabelOrMixedCaseFromReg@CMtPtRemote@@EEAAHPEAGK@Z
+ * Callees:
+ *     ?_UpdateGFAAndGVIInfo@CMtPtRemote@@AEAAHXZ
+ *     ?StringCchCopyW@@YAJPEAG_KPEBG@Z
+ */
+
+__int64 __fastcall CMtPtRemote::_GetGVILabel(CMtPtRemote *this, char *a2, unsigned int a3)
+{
+  unsigned int v3; // ebx
+  __int64 v7; // r8
+
+  v3 = 0;
+  *(_WORD *)a2 = 0;
+  if ( (unsigned int)CMtPtRemote::_UpdateGFAAndGVIInfo(this) )
+  {
+    v7 = *((_QWORD *)this + 72);
+    if ( *(_DWORD *)(v7 + 144) )
+    {
+      return (int)StringCchCopyW(a2, a3, (char *)(v7 + 4)) >= 0;
+    }
+  }
+  return v3;
+}

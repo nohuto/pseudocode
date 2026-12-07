@@ -1,0 +1,61 @@
+/*
+ * XREFs of ?SwitchToView@MultitaskingViewGestureHandlerHelpers@@YAJPEAUIApplicationViewCollection@@PEAUIApplicationViewSwitcher@@PEAUIApplicationView@@@Z
+ * Callers:
+ *     ?SwitchToWindow@MultitaskingViewGestureHandlerHelpers@@YAJPEAUIApplicationViewCollection@@PEAUIApplicationViewSwitcher@@PEAUHWND__@@@Z
+ * Callees:
+ *     ??1?$com_ptr_t@UIDataObject@@Uerr_exception_policy@wil@@@wil@@QEAA@XZ
+ *     ?_Log_GetLastError@in1diag3@details@wil@@YAXPEAXIPEBD@Z
+ *     ?GetWindowForView@ApplicationViewHelpers@@YAPEAUHWND__@@PEAUIApplicationView@@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall MultitaskingViewGestureHandlerHelpers::SwitchToView(
+        MultitaskingViewGestureHandlerHelpers *this,
+        struct IApplicationViewCollection *a2,
+        __int64 (__fastcall ***a3)(CWin32ApplicationView *this, struct _GUID *a2, void **a3),
+        struct IApplicationView *a4)
+{
+  __int64 (__fastcall ***v4)(CWin32ApplicationView *, struct _GUID *, void **); // rdi
+  HWND WindowForView; // rbp
+  HANDLE PropW; // rdx
+  int (__fastcall *v9)(MultitaskingViewGestureHandlerHelpers *, HANDLE, _QWORD); // rax
+  UINT v10; // eax
+  const char *v11; // r9
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  __int64 (__fastcall ***v14)(CWin32ApplicationView *, struct _GUID *, void **); // [rsp+30h] [rbp+8h] BYREF
+
+  v4 = a3;
+  if ( !this || !a2 )
+  {
+    return 0LL;
+  }
+  WindowForView = ApplicationViewHelpers::GetWindowForView(a3, a2);
+  PropW = GetPropW(WindowForView, (LPCWSTR)0xA920);
+  if ( PropW )
+  {
+    v9 = *(int (__fastcall **)(MultitaskingViewGestureHandlerHelpers *, HANDLE, _QWORD))(*(_QWORD *)this + 48LL);
+    v14 = 0LL;
+    if ( v9(this, PropW, &v14) >= 0 )
+    {
+      v4 = v14;
+    }
+    v10 = dword_180949228;
+    if ( dword_180949228
+      || (v10 = RegisterWindowMessageW(L"TabSwitch"), (dword_180949228 = v10) != 0)
+      || (wil::details::in1diag3::_Log_GetLastError(
+            retaddr,
+            (void *)0xD7,
+            (__int64)"pcshell\\twinui\\multitaskingview\\lib\\multitaskingviewgesturehandlerhelpers.cpp",
+            v11),
+          (v10 = dword_180949228) != 0) )
+    {
+      PostMessageW(WindowForView, v10, 0LL, 0LL);
+    }
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v14);
+  }
+  CoAllowSetForegroundWindow((IUnknown *)a2, 0LL);
+  return (*(__int64 (__fastcall **)(struct IApplicationViewCollection *, __int64 (__fastcall ***)(CWin32ApplicationView *, struct _GUID *, void **)))(*(_QWORD *)a2 + 24LL))(
+           a2,
+           v4);
+}

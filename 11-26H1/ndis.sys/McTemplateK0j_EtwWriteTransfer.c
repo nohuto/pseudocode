@@ -1,0 +1,24 @@
+/*
+ * XREFs of McTemplateK0j_EtwWriteTransfer
+ * Callers:
+ *     ndisNsiClientParameterChangeHandler
+ * Callees:
+ *     __security_check_cookie
+ *     McGenEventWrite_EtwWriteTransfer
+ */
+
+NTSTATUS __fastcall McTemplateK0j_EtwWriteTransfer(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+{
+  _EVENT_DATA_DESCRIPTOR v5; // [rsp+30h] [rbp-38h] BYREF
+  __int64 v6; // [rsp+40h] [rbp-28h]
+  __int64 v7; // [rsp+48h] [rbp-20h]
+
+  v6 = a4;
+  v7 = 16LL;
+  return McGenEventWrite_EtwWriteTransfer(
+           NDIS_PROVIDER_ID_Context,
+           &ChangeNotificationNetwork,
+           (const GUID *)&NDIS_PROVIDER_ID,
+           2u,
+           &v5);
+}

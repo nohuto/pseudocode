@@ -1,0 +1,157 @@
+/*
+ * XREFs of ?_InitWriteSpeedSelection@CCDBurn@@AEAAXPEAUHWND__@@@Z
+ * Callers:
+ *     ?_NameSpeedDlgProc@CCDBurn@@AEAA_JPEAUHWND__@@I_K_J@Z
+ * Callees:
+ *     ??$TResourceStringAllocCopyEx@PEAG@@YAJPEAUHINSTANCE__@@IGP6AJPEAX_KPEAPEAG@Z13@Z
+ *     ?_GetBurnXFactor@CCDBurn@@CAXJJPEAJ0@Z
+ *     ?_GetCachedMediaInfo@CCDBurn@@CAJPEBG0PEAXK@Z
+ *     ?_GetCurrentWriteSpeeds@CCDBurn@@AEAAJPEAPEAUtagSAFEARRAY@@@Z
+ *     ?_GetXFactorString@CCDBurn@@CAJJJPEAGI@Z
+ *     __security_check_cookie
+ */
+
+void __fastcall CCDBurn::_InitWriteSpeedSelection(CCDBurn *this, WCHAR *hDlg)
+{
+  WCHAR *v2; // r15
+  HWND v4; // r14
+  int v5; // r13d
+  int v6; // edi
+  int XFactorString; // ebx
+  IPropertyBag *v8; // rcx
+  IPropertyBag *v9; // rcx
+  LONG v10; // r14d
+  LONG v11; // r12d
+  __int64 v12; // r15
+  int v13; // eax
+  __int64 v14; // r8
+  int v15; // [rsp+20h] [rbp-79h]
+  LPCWSTR lpString; // [rsp+30h] [rbp-69h] BYREF
+  HWND hWnd; // [rsp+38h] [rbp-61h]
+  int v18; // [rsp+40h] [rbp-59h] BYREF
+  int v19; // [rsp+44h] [rbp-55h] BYREF
+  ULONG cElements; // [rsp+48h] [rbp-51h]
+  int v21; // [rsp+4Ch] [rbp-4Dh]
+  SAFEARRAY *psa; // [rsp+50h] [rbp-49h] BYREF
+  void *ppvData; // [rsp+58h] [rbp-41h] BYREF
+  LONG v24; // [rsp+60h] [rbp-39h] BYREF
+  LONG v25; // [rsp+64h] [rbp-35h] BYREF
+  int v26; // [rsp+68h] [rbp-31h] BYREF
+  DWORD value; // [rsp+6Ch] [rbp-2Dh] BYREF
+  unsigned __int16 lParam[32]; // [rsp+70h] [rbp-29h] BYREF
+
+  v2 = hDlg;
+  lpString = hDlg;
+  hWnd = GetDlgItem((HWND)hDlg, 14687);
+  v4 = hWnd;
+  SendMessageW(hWnd, 0x14Bu, 0LL, 0LL);
+  SetDlgItemTextW((HWND)v2, 14680, &pszStart);
+  v5 = 0;
+  v18 = 0;
+  v19 = 0;
+  psa = 0LL;
+  v6 = 75;
+  XFactorString = CCDBurn::_GetCurrentWriteSpeeds(this, &psa);
+  if ( XFactorString >= 0 )
+  {
+    ppvData = 0LL;
+    XFactorString = SafeArrayAccessData(psa, &ppvData);
+    if ( XFactorString >= 0 )
+    {
+      cElements = psa->rgsabound[0].cElements;
+      if ( cElements )
+      {
+        v26 = 0;
+        CCDBurn::_GetCachedMediaInfo((const unsigned __int16 *)this + 66, L"Media Type", &v26, 4u);
+        if ( (v26 & 6) == 0 )
+        {
+          v6 = (v26 & 0x700000) != 0 ? 2195 : 680;
+        }
+        v8 = (IPropertyBag *)*((_QWORD *)this + 86);
+        value = 0;
+        if ( PSPropertyBag_ReadDWORD(v8, L"HR", &value) >= 0 && value == -1062599936 )
+        {
+          v9 = (IPropertyBag *)*((_QWORD *)this + 86);
+          v25 = 0;
+          v24 = 0;
+          if ( PSPropertyBag_ReadLONG(v9, L"WriteSpeed", &v25) >= 0
+            && PSPropertyBag_ReadLONG(*((IPropertyBag **)this + 86), L"XConversion", &v24) >= 0 )
+          {
+            CCDBurn::_GetBurnXFactor(v25, v24, &v18, &v19);
+            v5 = 1;
+          }
+        }
+        v10 = 0;
+        v11 = 0;
+        v24 = 0;
+        v12 = 0LL;
+        v25 = 0;
+        while ( (unsigned int)v12 < cElements )
+        {
+          v21 = *((_DWORD *)ppvData + 6 * v12 + 2);
+          CCDBurn::_GetBurnXFactor(v21, v6, &v24, &v25);
+          v11 = v25;
+          v10 = v24;
+          XFactorString = CCDBurn::_GetXFactorString(v24, v25, lParam, 0x20u);
+          if ( XFactorString >= 0 )
+          {
+            v13 = SendMessageW(hWnd, 0x143u, 0LL, (LPARAM)lParam);
+            if ( v13 < 0 )
+            {
+              XFactorString = -2147024882;
+              goto LABEL_25;
+            }
+            if ( (unsigned int)SendMessageW(hWnd, 0x151u, v13, v21) == -1 )
+            {
+              XFactorString = -2147467259;
+            }
+          }
+          v12 = (unsigned int)(v12 + 1);
+          if ( XFactorString < 0 )
+          {
+            goto LABEL_25;
+          }
+        }
+        SendMessageW(hWnd, 0x14Eu, 0LL, 0LL);
+        if ( v5 && (v18 < v10 || v18 == v10 && v19 <= v11) )
+        {
+          v5 = 0;
+        }
+LABEL_25:
+        v4 = hWnd;
+        v2 = (WCHAR *)lpString;
+      }
+      else
+      {
+        XFactorString = -2147418113;
+      }
+      SafeArrayUnaccessData(psa);
+    }
+    SafeArrayDestroy(psa);
+  }
+  if ( XFactorString >= 0 )
+  {
+    PSPropertyBag_WriteLONG(*((IPropertyBag **)this + 86), L"XConversion", v6);
+    if ( v5 )
+    {
+      lpString = 0LL;
+      if ( (int)TResourceStringAllocCopyEx<unsigned short *>(
+                  g_hinst,
+                  0x3135u,
+                  v14,
+                  (__int64 (__fastcall *)(_QWORD, size_t, char **))ResourceStringAllocCopyExLocalAlloc,
+                  v15,
+                  (char *)&lpString) >= 0 )
+      {
+        SetDlgItemTextW((HWND)v2, 14680, lpString);
+        LocalFree((HLOCAL)lpString);
+      }
+    }
+  }
+  else
+  {
+    EnableWindow(v4, 0);
+    PSPropertyBag_Delete(*((IPropertyBag **)this + 86), L"XConversion");
+    PSPropertyBag_Delete(*((IPropertyBag **)this + 86), L"WriteSpeed");
+  }
+}

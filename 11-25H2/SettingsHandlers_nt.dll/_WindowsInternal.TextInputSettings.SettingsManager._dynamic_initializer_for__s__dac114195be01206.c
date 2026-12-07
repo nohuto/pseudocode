@@ -1,0 +1,16 @@
+/*
+ * XREFs of _WindowsInternal::TextInputSettings::SettingsManager::_dynamic_initializer_for__s_registryEntryTable___::_1_::dtor$162
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1RegistryEntry@SettingsManager@TextInputSettings@WindowsInternal@@QEAA@XZ
+ */
+
+void __fastcall WindowsInternal::TextInputSettings::SettingsManager::_dynamic_initializer_for__s_registryEntryTable___::_1_::dtor_162(
+        __int64 a1,
+        __int64 a2)
+{
+  WindowsInternal::TextInputSettings::SettingsManager::RegistryEntry::~RegistryEntry(
+    (WindowsInternal::TextInputSettings::SettingsManager::RegistryEntry *)&unk_180426420,
+    a2);
+}

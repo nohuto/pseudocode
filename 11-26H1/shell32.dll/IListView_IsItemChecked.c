@@ -1,0 +1,31 @@
+/*
+ * XREFs of IListView_IsItemChecked
+ * Callers:
+ *     ?_GetItemCount@CListViewHost@@AEAAHW4tagLC_ITEM_SET_TYPE@@@Z
+ *     ?_GetItemIndexArray@CListViewHost@@AEAAJW4tagLC_ITEM_SET_TYPE@@W4tagLC_ITEM_SET_ORDER@@PEAV?$CDSA@H@@@Z
+ * Callees:
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+_BOOL8 __fastcall IListView_IsItemChecked(__int64 a1, __int64 a2)
+{
+  unsigned int v2; // ecx
+  unsigned int v4; // [rsp+40h] [rbp+8h] BYREF
+
+  v4 = 0;
+  if ( a1
+    && (*(int (__fastcall **)(__int64, __int64, __int64, __int64, unsigned int *))(*(_QWORD *)a1 + 152LL))(
+         a1,
+         a2,
+         0xFFFFFFFFLL,
+         61440LL,
+         &v4) >= 0 )
+  {
+    v2 = v4;
+  }
+  else
+  {
+    v2 = 0;
+  }
+  return ((v2 >> 12) & 0xF) == 2;
+}

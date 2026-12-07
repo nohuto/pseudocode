@@ -1,0 +1,62 @@
+/*
+ * XREFs of ?FreeCredentialContext@CGlobalStore@@QEAAXW4CredentialContextType@1@@Z
+ * Callers:
+ *     ?CleanupUnlock@@YAXPEAU_WLSM_GLOBAL_CONTEXT@@@Z
+ *     ?SetCredentialContext@CGlobalStore@@QEAAJPEBGW4CredentialContextType@1@@Z
+ *     ?TransferCredentialContextToTarget@CGlobalStore@@QEAAXXZ
+ *     ?WLGeneric_FindDestinationSession_Execute@@YAKPEAU_StateMachineCallContext@@@Z
+ *     ?WLGeneric_FindDestinationSession_Unlock_Execute@@YAKPEAU_StateMachineCallContext@@@Z
+ *     ?WLGeneric_Unlock_LogonUser_Execute@@YAKPEAU_StateMachineCallContext@@@Z
+ *     ?WLGeneric_Unlocking_Execute@@YAKPEAU_StateMachineCallContext@@@Z
+ * Callees:
+ *     UHHeapFree
+ *     WPP_SF_S
+ */
+
+BOOL __fastcall CGlobalStore::FreeCredentialContext(__int64 a1, int a2)
+{
+  void **v2; // rbx
+  const char *v3; // r9
+  CUser *v4; // rcx
+  unsigned __int16 v5; // dx
+  BOOL result; // eax
+
+  if ( !a2 )
+  {
+    v2 = (void **)(a1 + 120);
+    v3 = *(const char **)(a1 + 120);
+    if ( !v3 )
+    {
+      return result;
+    }
+    v4 = WPP_GLOBAL_Control;
+    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
+      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) == 0
+      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
+    {
+LABEL_10:
+      result = UHHeapFree(v2);
+      *v2 = 0LL;
+      return result;
+    }
+    v5 = 26;
+LABEL_9:
+    WPP_SF_S(*((_QWORD *)v4 + 2), v5, (__int64)&WPP_bba41b86eff236b897a2824d2759dac3_Traceguids, v3);
+    goto LABEL_10;
+  }
+  v2 = (void **)(a1 + 128);
+  v3 = *(const char **)(a1 + 128);
+  if ( v3 )
+  {
+    v4 = WPP_GLOBAL_Control;
+    if ( WPP_GLOBAL_Control == (CUser *)&WPP_GLOBAL_Control
+      || (*((_BYTE *)WPP_GLOBAL_Control + 28) & 4) == 0
+      || *((_BYTE *)WPP_GLOBAL_Control + 25) < 4u )
+    {
+      goto LABEL_10;
+    }
+    v5 = 27;
+    goto LABEL_9;
+  }
+  return result;
+}

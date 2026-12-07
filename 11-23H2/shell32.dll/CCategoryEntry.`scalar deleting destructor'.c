@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??_GCCategoryEntry@@QEAAPEAXI@Z
+ * Callers:
+ *     ??$DPA_DeleteCB@VCCategoryEntry@@@@YAHPEAVCCategoryEntry@@PEAX@Z
+ *     ?_AddCategoryEntry@CCategoryEnum@@AEAAJPEAUICategoryDescription@@@Z
+ * Callees:
+ *     ??1CCategoryEntry@@QEAA@XZ
+ *     ??3@YAXPEAX_K@Z
+ */
+
+CCategoryEntry *__fastcall CCategoryEntry::`scalar deleting destructor'(CCategoryEntry *this)
+{
+  CCategoryEntry::~CCategoryEntry(this);
+  operator delete(this);
+  return this;
+}

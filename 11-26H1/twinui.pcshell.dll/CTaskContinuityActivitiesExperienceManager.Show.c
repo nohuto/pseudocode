@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?Show@CTaskContinuityActivitiesExperienceManager@@UEAAJXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?Show@CSingleViewShellExperience@@QEAAJW4ShowOptions@1@@Z
+ */
+
+__int64 __fastcall CTaskContinuityActivitiesExperienceManager::Show(CTaskContinuityActivitiesExperienceManager *this)
+{
+  int v1; // eax
+  unsigned int v2; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  v1 = CSingleViewShellExperience::Show((__int64)this + 72, 0LL);
+  v2 = v1;
+  if ( v1 >= 0 )
+  {
+    return 0LL;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    186LL,
+    (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\taskcontinuityactivitiesexperiencemanager.cpp",
+    (const char *)(unsigned int)v1);
+  return v2;
+}

@@ -1,0 +1,14 @@
+/*
+ * XREFs of _dynamic_initializer_for__g_clsidInfoCache__
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0CCLSIDInfoCache@@QEAA@XZ
+ *     atexit
+ */
+
+int __fastcall dynamic_initializer_for__g_clsidInfoCache__(CCLSIDInfoCache *a1)
+{
+  CCLSIDInfoCache::CCLSIDInfoCache(a1);
+  return atexit((void (__cdecl *)())dynamic_atexit_destructor_for__g_clsidInfoCache__);
+}

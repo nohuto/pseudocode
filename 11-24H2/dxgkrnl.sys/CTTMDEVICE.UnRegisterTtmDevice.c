@@ -1,0 +1,110 @@
+/*
+ * XREFs of ?UnRegisterTtmDevice@CTTMDEVICE@@QEAAXE@Z
+ * Callers:
+ *     ?DestroyTtmDeviceWorker@DXGSESSIONMGR@@CAXPEAX@Z
+ *     ?SetConsoleSession@DXGSESSIONMGR@@QEAAXE@Z
+ * Callees:
+ *     ?Attach@CPROCESSATTACHHELPER@@QEAAXPEAU_EPROCESS@@@Z
+ *     ?Detach@CPROCESSATTACHHELPER@@QEAAXXZ
+ *     ?GetGlobal@DXGGLOBAL@@SAPEAV1@XZ
+ *     __security_check_cookie
+ *     DxgkLogInternalTriageEvent
+ */
+
+void __fastcall CTTMDEVICE::UnRegisterTtmDevice(CTTMDEVICE *this, char a2)
+{
+  __int64 v4; // rax
+  _KEVENT *p_Event; // rax
+  __int64 v6; // rdx
+  CTTMDEVICE **v7; // r8
+  CTTMDEVICE **v8; // rdx
+  _KEVENT Event; // [rsp+50h] [rbp-78h] BYREF
+  _KAPC_STATE ApcState; // [rsp+68h] [rbp-60h] BYREF
+  char v11; // [rsp+98h] [rbp-30h]
+
+  memset(&Event, 0, sizeof(Event));
+  if ( *(struct _KTHREAD **)(*((_QWORD *)DXGGLOBAL::GetGlobal() + 122) + 344LL) != KeGetCurrentThread() )
+  {
+    WdLogSingleEntry0(1LL);
+    WdLogGlobalForLineNumber = 6553;
+    DxgkLogInternalTriageEvent(
+      0LL,
+      262146LL,
+      0xFFFFFFFFLL,
+      L"DXGGLOBAL::GetGlobal()->GetSessionMgr()->IsTtmDeviceListLockOwner()",
+      6553LL,
+      0LL,
+      0LL,
+      0LL,
+      0LL);
+  }
+  if ( *((_BYTE *)this + 913) )
+  {
+    if ( a2 )
+    {
+      WdLogSingleEntry0(1LL);
+      WdLogGlobalForLineNumber = 6560;
+      DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"!m_DeleteOnStop || !Wait", 6560LL, 0LL, 0LL, 0LL, 0LL);
+    }
+    if ( *((_BYTE *)this + 913) && *(CTTMDEVICE **)this != this )
+    {
+      WdLogSingleEntry0(1LL);
+      WdLogGlobalForLineNumber = 6566;
+      DxgkLogInternalTriageEvent(
+        0LL,
+        262146LL,
+        0xFFFFFFFFLL,
+        L"!m_DeleteOnStop || IsListEmpty(&m_ListSessionMan)",
+        6566LL,
+        0LL,
+        0LL,
+        0LL,
+        0LL);
+    }
+  }
+  if ( !*((_QWORD *)this + 8) )
+  {
+    WdLogSingleEntry0(1LL);
+    WdLogGlobalForLineNumber = 6575;
+    DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"m_pOwnerAdapter != NULL", 6575LL, 0LL, 0LL, 0LL, 0LL);
+  }
+  v4 = _InterlockedExchangeAdd((volatile signed __int32 *)this + 156, 1u) & 0x1F;
+  *((_DWORD *)this + 2 * v4 + 157) = 1073741825;
+  *((_DWORD *)this + 2 * (unsigned int)v4 + 158) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL;
+  ExWaitForRundownProtectionRelease((PEX_RUNDOWN_REF)this + 6);
+  if ( *((_QWORD *)this + 7) )
+  {
+    WdLogSingleEntry0(1LL);
+    WdLogGlobalForLineNumber = 6595;
+    DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"m_pWaitEvent == NULL", 6595LL, 0LL, 0LL, 0LL, 0LL);
+  }
+  if ( a2 )
+  {
+    KeInitializeEvent(&Event, SynchronizationEvent, 0);
+    p_Event = &Event;
+  }
+  else
+  {
+    p_Event = 0LL;
+  }
+  *((_QWORD *)this + 7) = p_Event;
+  v6 = *((_QWORD *)this + 4);
+  v11 = 0;
+  CPROCESSATTACHHELPER::Attach(&ApcState, *(PRKPROCESS *)(v6 + 18656));
+  *((_QWORD *)this + 4) = 0LL;
+  v7 = (CTTMDEVICE **)*((_QWORD *)this + 2);
+  if ( v7[1] != (CTTMDEVICE *)((char *)this + 16)
+    || (v8 = (CTTMDEVICE **)*((_QWORD *)this + 3), *v8 != (CTTMDEVICE *)((char *)this + 16)) )
+  {
+    __fastfail(3u);
+  }
+  *v8 = (CTTMDEVICE *)v7;
+  v7[1] = (CTTMDEVICE *)v8;
+  TtmNotifyDeviceDeparture(1LL, (__int64)this);
+  CPROCESSATTACHHELPER::Detach(&ApcState);
+  if ( a2 )
+  {
+    KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
+  }
+  CPROCESSATTACHHELPER::Detach(&ApcState);
+}

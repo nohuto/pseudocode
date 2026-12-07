@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?_KillIntervalTimer@CUserEventTimer@@AEAAXXZ
+ * Callers:
+ *     ??1CUserEventTimer@@EEAA@XZ
+ *     ?KillUserEventTimer@CUserEventTimer@@UEAAJPEAUHWND__@@K@Z
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CUserEventTimer::_KillIntervalTimer(CUserEventTimer *this)
+{
+  UINT_PTR v1; // rdx
+  _DWORD *v3; // rax
+
+  v1 = *((_QWORD *)this + 3);
+  if ( v1 )
+  {
+    v3 = (_DWORD *)*((_QWORD *)this + 2);
+    if ( v3 )
+    {
+      if ( !*v3 )
+      {
+        KillTimer(*((HWND *)this + 4), v1);
+        *((_QWORD *)this + 3) = 0LL;
+      }
+    }
+  }
+}

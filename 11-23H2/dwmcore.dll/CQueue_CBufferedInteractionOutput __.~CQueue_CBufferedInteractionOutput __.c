@@ -1,0 +1,38 @@
+/*
+ * XREFs of ??1?$CQueue@PEAVCBufferedInteractionOutput@@@@QEAA@XZ
+ * Callers:
+ *     ??1CInteractionContextWrapper@@EEAA@XZ
+ * Callees:
+ *     ??3@YAXPEAX_K@Z
+ */
+
+void __fastcall CQueue<CBufferedInteractionOutput *>::~CQueue<CBufferedInteractionOutput *>(_DWORD *a1)
+{
+  _RTL_CRITICAL_SECTION *v2; // rdi
+  __int64 v3; // rsi
+  _QWORD *v4; // rcx
+  __int64 v5; // rax
+
+  v2 = (_RTL_CRITICAL_SECTION *)(a1 + 6);
+  do
+  {
+    v3 = 0LL;
+    EnterCriticalSection(v2);
+    v4 = *(_QWORD **)a1;
+    if ( *(_DWORD **)(*(_QWORD *)a1 + 8LL) != a1 || (v5 = *v4, *(_QWORD **)(*v4 + 8LL) != v4) )
+    {
+      __fastfail(3u);
+    }
+    *(_QWORD *)a1 = v5;
+    *(_QWORD *)(v5 + 8) = a1;
+    if ( v4 != (_QWORD *)a1 )
+    {
+      v3 = v4[2];
+      operator delete(v4);
+      --a1[4];
+    }
+    LeaveCriticalSection(v2);
+  }
+  while ( v3 );
+  DeleteCriticalSection(v2);
+}

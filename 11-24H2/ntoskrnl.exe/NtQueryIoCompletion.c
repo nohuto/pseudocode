@@ -1,0 +1,87 @@
+/*
+ * XREFs of NtQueryIoCompletion
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ExRaiseDatatypeMisalignment
+ *     ObfDereferenceObject
+ *     ObReferenceObjectByHandle
+ */
+
+NTSTATUS NtQueryIoCompletion(
+        HANDLE IoCompletionHandle,
+        IO_COMPLETION_INFORMATION_CLASS IoCompletionInformationClass,
+        PVOID IoCompletionInformation,
+        ULONG IoCompletionInformationLength,
+        PULONG ReturnLength)
+{
+  KPROCESSOR_MODE PreviousMode; // r15
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  PULONG v10; // rbx
+  int v11; // esi
+  int v12; // r14d
+  PVOID Object; // [rsp+38h] [rbp-30h] BYREF
+
+  if ( IoCompletionInformationClass )
+  {
+    return STATUS_INVALID_INFO_CLASS;
+  }
+  if ( IoCompletionInformationLength != 4 )
+  {
+    return STATUS_INFO_LENGTH_MISMATCH;
+  }
+  PreviousMode = KeGetCurrentThread()->PreviousMode;
+  if ( PreviousMode )
+  {
+    if ( ((unsigned __int8)IoCompletionInformation & 3) != 0 )
+    {
+      ExRaiseDatatypeMisalignment();
+    }
+    v8 = 0x7FFFFFFF0000LL;
+    v9 = 0x7FFFFFFF0000LL;
+    if ( (unsigned __int64)IoCompletionInformation < 0x7FFFFFFF0000LL )
+    {
+      v9 = (__int64)IoCompletionInformation;
+    }
+    *(_BYTE *)v9 = *(_BYTE *)v9;
+    *(_BYTE *)(v9 + 3) = *(_BYTE *)(v9 + 3);
+    v10 = ReturnLength;
+    if ( ReturnLength )
+    {
+      if ( (unsigned __int64)ReturnLength < 0x7FFFFFFF0000LL )
+      {
+        v8 = (__int64)ReturnLength;
+      }
+      *(_DWORD *)v8 = *(_DWORD *)v8;
+    }
+  }
+  else
+  {
+    v10 = ReturnLength;
+  }
+  Object = 0LL;
+  v11 = ObReferenceObjectByHandle(IoCompletionHandle, 1u, IoCompletionObjectType, PreviousMode, &Object, 0LL);
+  if ( v11 >= 0 )
+  {
+    v12 = *((_DWORD *)Object + 1);
+    ObfDereferenceObject(Object);
+    if ( PreviousMode )
+    {
+      *(_DWORD *)IoCompletionInformation = v12;
+      if ( v10 )
+      {
+        *v10 = 4;
+      }
+    }
+    else
+    {
+      *(_DWORD *)IoCompletionInformation = v12;
+      if ( v10 )
+      {
+        *v10 = 4;
+      }
+    }
+  }
+  return v11;
+}

@@ -1,0 +1,126 @@
+/*
+ * XREFs of CmpRunDownCmRM
+ * Callers:
+ *     CmShutdownCmRM
+ * Callees:
+ *     CmpCleanupTransactionState
+ *     CmpDelayFreeCmRm
+ *     ExReleaseFastMutexUnsafe
+ *     KeLeaveCriticalRegion
+ *     LOCK_CM_RM_LIST
+ *     LOCK_TRANSACTION_LIST
+ *     ObDereferenceObjectDeferDelete
+ */
+
+void __fastcall CmpRunDownCmRM(__int64 a1, char a2)
+{
+  __int64 v4; // rax
+  _QWORD *v5; // rdx
+  __int64 v6; // rax
+  __int64 v7; // rcx
+  _QWORD *v8; // rax
+  __int64 v9; // rax
+  void *v10; // rcx
+  void *v11; // rcx
+  __int64 *v12; // rcx
+  __int64 **v13; // rdx
+  __int64 *v14; // rdx
+  _QWORD **v15; // [rsp+20h] [rbp-10h] BYREF
+  __int64 *v16; // [rsp+28h] [rbp-8h]
+
+  if ( a1 && !*(_DWORD *)(a1 + 64) )
+  {
+    v16 = (__int64 *)&v15;
+    v15 = &v15;
+    LOCK_TRANSACTION_LIST();
+    v4 = CmpLazyCommitListHead;
+    if ( (__int64 *)CmpLazyCommitListHead != &CmpLazyCommitListHead )
+    {
+      do
+      {
+        v12 = *(__int64 **)v4;
+        if ( *(_QWORD *)(v4 + 32) == a1 )
+        {
+          if ( v12[1] != v4 )
+          {
+            goto LABEL_19;
+          }
+          v13 = *(__int64 ***)(v4 + 8);
+          if ( *v13 != (__int64 *)v4 )
+          {
+            goto LABEL_19;
+          }
+          *v13 = v12;
+          v12[1] = (__int64)v13;
+          v14 = v16;
+          if ( (_QWORD ***)*v16 != &v15 )
+          {
+            goto LABEL_19;
+          }
+          *(_QWORD *)(v4 + 8) = v16;
+          *(_QWORD *)v4 = &v15;
+          *v14 = v4;
+          v16 = (__int64 *)v4;
+        }
+        v4 = (__int64)v12;
+      }
+      while ( v12 != &CmpLazyCommitListHead );
+    }
+    ExReleaseFastMutexUnsafe(&CmpTransactionListLock);
+    KeLeaveCriticalRegion();
+    while ( 1 )
+    {
+      v5 = v15;
+      if ( v15[1] != &v15 )
+      {
+        goto LABEL_19;
+      }
+      v6 = (__int64)*v15;
+      if ( (_QWORD **)(*v15)[1] != v15 )
+      {
+        goto LABEL_19;
+      }
+      v15 = (_QWORD **)*v15;
+      *(_QWORD *)(v6 + 8) = &v15;
+      if ( v5 == &v15 )
+      {
+        break;
+      }
+      CmpCleanupTransactionState(a1, v5 - 4, 4, 0);
+    }
+    LOCK_CM_RM_LIST();
+    *(_DWORD *)(a1 + 104) |= 8u;
+    v7 = *(_QWORD *)a1;
+    if ( *(_QWORD *)(*(_QWORD *)a1 + 8LL) != a1 || (v8 = *(_QWORD **)(a1 + 8), *v8 != a1) )
+    {
+LABEL_19:
+      __fastfail(3u);
+    }
+    *v8 = v7;
+    *(_QWORD *)(v7 + 8) = v8;
+    v9 = *(_QWORD *)(a1 + 80);
+    if ( v9 )
+    {
+      *(_QWORD *)(v9 + 4160) = 0LL;
+      *(_QWORD *)(a1 + 80) = 0LL;
+    }
+    ExReleaseFastMutexUnsafe(&CmpRmListLock);
+    KeLeaveCriticalRegion();
+    v10 = *(void **)(a1 + 56);
+    if ( v10 )
+    {
+      ObDereferenceObjectDeferDelete(v10);
+      *(_QWORD *)(a1 + 56) = 0LL;
+    }
+    v11 = *(void **)(a1 + 40);
+    if ( v11 )
+    {
+      ObDereferenceObjectDeferDelete(v11);
+      *(_QWORD *)(a1 + 40) = 0LL;
+    }
+    if ( a2 == 1 )
+    {
+      CmpDelayFreeCmRm((_QWORD *)a1);
+    }
+  }
+}

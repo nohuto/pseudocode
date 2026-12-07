@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_IgnoreFastForegroundLostInvokeAbort@@@details@wil@@QEAA_NXZ
+ * Callers:
+ *     ?CompleteStartShowTelemetry@XamlLauncherState@@AEAAXJPEAVLauncherInvokeActivity@CommonStartTelemetry@@@Z
+ *     ?HideStartAndCortana@XamlLauncherState@@UEAAXW4IMMERSIVELAUNCHERDISMISSMETHOD@@@Z
+ *     ?OnStartFailedToGetForegroundImpl@XamlLauncherState@@AEAAJXZ
+ *     ?ShowStartView@XamlLauncherState@@UEAAJW4IMMERSIVELAUNCHERSHOWMETHOD@@W4IMMERSIVELAUNCHERSHOWFLAGS@@@Z
+ * Callees:
+ *     ?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_IgnoreFastForegroundLostInvokeAbort@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ
+ *     ?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_IgnoreFastForegroundLostInvokeAbort@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z
+ */
+
+char __fastcall wil::details::FeatureImpl<__WilFeatureTraits_Feature_IgnoreFastForegroundLostInvokeAbort>::__private_IsEnabled(
+        wil::details *a1)
+{
+  char v2; // di
+  __int64 v4; // [rsp+38h] [rbp+10h] BYREF
+
+  wil::details::FeatureImpl<__WilFeatureTraits_Feature_IgnoreFastForegroundLostInvokeAbort>::GetCachedFeatureEnabledState(
+    a1,
+    &v4);
+  v2 = v4 & 1;
+  wil::details::FeatureImpl<__WilFeatureTraits_Feature_IgnoreFastForegroundLostInvokeAbort>::ReportUsage(
+    (volatile signed __int32 *)a1,
+    v4 & 1,
+    3u);
+  Feature_IgnoreFastForegroundLostInvokeAbort__private_lastUsedTickCount = GetTickCount();
+  return v2;
+}

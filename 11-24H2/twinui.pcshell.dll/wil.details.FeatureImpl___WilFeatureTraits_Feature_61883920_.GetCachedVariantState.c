@@ -1,0 +1,64 @@
+/*
+ * XREFs of ?GetCachedVariantState@?$FeatureImpl@U__WilFeatureTraits_Feature_61883920@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ
+ * Callers:
+ *     ?DetectUnresponsiveProcess@UndockedSearchAppExperienceManager@@AEAA_NPEAUHWND__@@@Z
+ * Callees:
+ *     ?EnsureSubscribedToFeatureConfigurationChanges@details@wil@@YAIXZ
+ *     ?GetCurrentVariantState@?$FeatureImpl@U__WilFeatureTraits_Feature_61883920@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@PEAH@Z
+ *     ?SubscribeFeatureStateCacheToConfigurationChanges@details@wil@@YAXPEATwil_details_FeatureStateCache@@W4wil_FeatureChangeTime@@I@Z
+ */
+
+__int64 __fastcall wil::details::FeatureImpl<__WilFeatureTraits_Feature_61883920>::GetCachedVariantState(
+        wil::details *a1,
+        __int64 a2)
+{
+  __int64 v3; // rax
+  int v4; // esi
+  __int64 v5; // rcx
+  signed __int64 i; // rcx
+  int v7; // edx
+  int v8; // r9d
+  signed __int64 v9; // rax
+  wil::details *v11; // [rsp+30h] [rbp+8h] BYREF
+  int v12; // [rsp+38h] [rbp+10h] BYREF
+  int v13; // [rsp+3Ch] [rbp+14h]
+
+  v11 = a1;
+  v3 = *(_QWORD *)Feature_61883920__descriptor;
+  *(_QWORD *)a2 = *(_QWORD *)Feature_61883920__descriptor;
+  if ( (v3 & 0xC) != 0xC )
+  {
+    LODWORD(v11) = 0;
+    v4 = wil::details::EnsureSubscribedToFeatureConfigurationChanges(a1);
+    wil::details::FeatureImpl<__WilFeatureTraits_Feature_61883920>::GetCurrentVariantState(v5, &v12, (int *)&v11);
+    for ( i = *(_QWORD *)a2; ; i = v9 )
+    {
+      v7 = v12;
+      v8 = i;
+      *(_QWORD *)a2 = i;
+      if ( (i & 8) == 0 )
+      {
+        *(_DWORD *)(a2 + 4) = v13;
+        v8 = v7 & 0x800 | ((_DWORD)v11 != 0 ? 8 : 0) | i & 0xFFFC07F7 | v7 & 0x3F000;
+        *(_DWORD *)a2 = v8;
+      }
+      if ( (i & 4) == 0 )
+      {
+        *(_DWORD *)a2 = v7 & 0x400 | v8 & 0xFFFFFBFF | 4;
+      }
+      v9 = _InterlockedCompareExchange64((volatile signed __int64 *)Feature_61883920__descriptor, *(_QWORD *)a2, i);
+      if ( i == v9 )
+      {
+        break;
+      }
+    }
+    if ( (i & 4) == 0 )
+    {
+      wil::details::SubscribeFeatureStateCacheToConfigurationChanges(
+        (volatile signed __int32 *)Feature_61883920__descriptor,
+        3,
+        v4);
+    }
+  }
+  return a2;
+}

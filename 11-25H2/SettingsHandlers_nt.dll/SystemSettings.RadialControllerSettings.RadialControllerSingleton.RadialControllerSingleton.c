@@ -1,0 +1,50 @@
+/*
+ * XREFs of ??0RadialControllerSingleton@RadialControllerSettings@SystemSettings@@QEAA@XZ
+ * Callers:
+ *     ?GetInstance@RadialControllerSingleton@RadialControllerSettings@SystemSettings@@SAAEAV123@XZ
+ * Callees:
+ *     ??0?$cloud_store_data@URadialControllerSettings@Input@Data@Windows@@@wil@@QEAA@XZ
+ *     ??0?$cloud_store_data@URadialControllerSettingsCache@Input@Data@Windows@@@wil@@QEAA@XZ
+ *     ??0?$CSingletonHelper@AEAURadialControllerNotificationItem@RadialControllerSettings@SystemSettings@@@DataModel@SystemSettings@@QEAA@XZ
+ *     ??0?$map@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@URadialControllerAppListInfo@RadialControllerSettings@SystemSettings@@U?$less@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@URadialControllerAppListInfo@RadialControllerSettings@SystemSettings@@@std@@@2@@std@@QEAA@XZ
+ *     ??0cloud_store@wil@@QEAA@W4PartitionKind@Cloud@Storage@Internal@Windows@@PEBG1W4CloudStoreOptions@3456@II@Z
+ *     ??0RadialControllerTool@Input@Data@Windows@@QEAA@XZ
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?Info@InputDialTraceProvider@InputDial@@SAXPEBD0I0ZZ
+ *     ?ResetCdsLoadHandles@RadialControllerSingleton@RadialControllerSettings@SystemSettings@@AEAAJXZ
+ */
+
+// Hidden C++ exception states: #wind=6
+void *__fastcall SystemSettings::RadialControllerSettings::RadialControllerSingleton::RadialControllerSingleton(
+        SystemSettings::RadialControllerSettings::RadialControllerSingleton *this)
+{
+  int Handles; // eax
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+
+  SystemSettings::DataModel::CSingletonHelper<SystemSettings::RadialControllerSettings::RadialControllerNotificationItem &>::CSingletonHelper<SystemSettings::RadialControllerSettings::RadialControllerNotificationItem &>();
+  qword_1804338E0 = &SystemSettings::RadialControllerSettings::RadialControllerSingleton::`vftable';
+  qword_1804339C8 = 0LL;
+  qword_1804339D0 = 0LL;
+  wil::cloud_store_data<Windows::Data::Input::RadialControllerSettings>::cloud_store_data<Windows::Data::Input::RadialControllerSettings>((__int64)&unk_1804339D8);
+  wil::cloud_store_data<Windows::Data::Input::RadialControllerSettingsCache>::cloud_store_data<Windows::Data::Input::RadialControllerSettingsCache>((__int64)&unk_180433A70);
+  wil::cloud_store::cloud_store((__int64)&unk_180433AA0);
+  qword_180433AC8 = 0LL;
+  std::map<std::wstring,SystemSettings::RadialControllerSettings::RadialControllerAppListInfo>::map<std::wstring,SystemSettings::RadialControllerSettings::RadialControllerAppListInfo>(qword_180433AD0);
+  qword_180433AE0 = 0LL;
+  Windows::Data::Input::RadialControllerTool::RadialControllerTool((Windows::Data::Input::RadialControllerTool *)&unk_180433AE8);
+  InputDial::InputDialTraceProvider::Info(
+    (const wchar_t *)"shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\radialcontrollersingleton.cpp",
+    (const wchar_t *)"na",
+    86,
+    (const char *)&MultiByteStr);
+  Handles = SystemSettings::RadialControllerSettings::RadialControllerSingleton::ResetCdsLoadHandles((void **)&qword_1804338E0);
+  if ( Handles < 0 )
+  {
+    wil::details::in1diag3::_Log_Hr(
+      retaddr,
+      88LL,
+      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\radialcontroller\\radialcontrollersingleton.cpp",
+      (const char *)(unsigned int)Handles);
+  }
+  return &qword_1804338E0;
+}

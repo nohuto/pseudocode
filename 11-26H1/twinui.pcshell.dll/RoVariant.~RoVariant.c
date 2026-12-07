@@ -1,0 +1,37 @@
+/*
+ * XREFs of ??1RoVariant@@QEAA@XZ
+ * Callers:
+ *     ?EnsureWindowPosition@CJumpViewExperienceManager@@AEAAJPEAVCSingleViewShellExperience@@@Z
+ *     ?GetRectFromPropertySet@PeoplePaneViewManager@@AEAAJPEBGPEAUtagRECT@@@Z
+ *     ?IsWindowVisibleInContactPanel@PeoplePaneViewManager@@AEAAJPEAUHWND__@@PEBGPEAH@Z
+ *     ?OnViewPropertiesChanging@CJumpViewExperienceManager@@MEAAJPEAVCSingleViewShellExperience@@@Z
+ *     ?OnViewPropertiesChanging@CPeopleBarJumpViewExperienceManager@@MEAAJPEAVCSingleViewShellExperience@@@Z
+ *     ?OnViewPropertiesChanging@CQuickConnectExperienceManager@@MEAAJPEAVCSingleViewShellExperience@@@Z
+ *     ?OnViewPropertiesChanging@CShoulderTapExperienceManager@@MEAAJPEAVCSingleViewShellExperience@@@Z
+ *     ?UpdateWindowPosition@CQuickConnectExperienceManager@@AEAAJPEAVCSingleViewShellExperience@@@Z
+ *     _CJumpViewExperienceManager::EnsureWindowPosition_::_1_::dtor$1
+ *     _CJumpViewExperienceManager::EnsureWindowPosition_::_1_::dtor$4
+ *     _CJumpViewExperienceManager::EnsureWindowPosition_::_1_::dtor$7
+ *     _CJumpViewExperienceManager::OnViewPropertiesChanging_::_1_::dtor$1
+ *     _CPeopleBarJumpViewExperienceManager::OnViewPropertiesChanging_::_1_::dtor$1
+ *     _CQuickConnectExperienceManager::OnViewPropertiesChanging_::_1_::dtor$2
+ *     _CQuickConnectExperienceManager::OnViewPropertiesChanging_::_1_::dtor$5
+ *     _CQuickConnectExperienceManager::OnViewPropertiesChanging_::_1_::dtor$8
+ *     _CQuickConnectExperienceManager::UpdateWindowPosition_::_1_::dtor$2
+ *     _CSingleViewShellExperience::OnViewPropertiesChangedBase_::_1_::dtor$3
+ *     _PeoplePaneViewManager::GetRectFromPropertySet_::_1_::dtor$5
+ *     _PeoplePaneViewManager::IsWindowVisibleInContactPanel_::_1_::dtor$5
+ * Callees:
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+void __fastcall RoVariant::~RoVariant(RoVariant *this)
+{
+  __int64 v2; // rcx
+
+  v2 = *(_QWORD *)this;
+  if ( v2 && (*((_DWORD *)this + 2) == 3 || *((_DWORD *)this + 2) == 7) )
+  {
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
+  }
+}

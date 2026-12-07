@@ -1,0 +1,46 @@
+/*
+ * XREFs of ?_InitInvokeProgIdAndVerb@CAutoplayHandler@@AEAAJPEAUIQuerySource@@@Z
+ * Callers:
+ *     ?InitializeStatic@CAutoplayHandler@@UEAAJPEBG@Z
+ * Callees:
+ *     ??$_AllocString@VCTCoAllocPolicy@@@@YAJPEAXKPEBGPEAPEAG@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+HRESULT __fastcall CAutoplayHandler::_InitInvokeProgIdAndVerb(CAutoplayHandler *this, struct IQuerySource *a2)
+{
+  HRESULT result; // eax
+  const WCHAR *v5; // r9
+  const WCHAR *v6; // r8
+  __int64 v7; // rdx
+  __int64 v8; // rcx
+  DWORD pcchOut[4]; // [rsp+30h] [rbp-248h] BYREF
+  WCHAR pszOut[264]; // [rsp+40h] [rbp-238h] BYREF
+
+  result = (*(__int64 (__fastcall **)(struct IQuerySource *, _QWORD, const wchar_t *, char *))(*(_QWORD *)a2 + 32LL))(
+             a2,
+             *((_QWORD *)this + 2),
+             L"InvokeProgId",
+             (char *)this + 48);
+  if ( result >= 0 )
+  {
+    result = (*(__int64 (__fastcall **)(struct IQuerySource *, _QWORD, const wchar_t *, char *))(*(_QWORD *)a2 + 32LL))(
+               a2,
+               *((_QWORD *)this + 2),
+               L"InvokeVerb",
+               (char *)this + 56);
+    if ( result >= 0 )
+    {
+      v5 = (const WCHAR *)*((_QWORD *)this + 7);
+      v6 = (const WCHAR *)*((_QWORD *)this + 6);
+      pcchOut[0] = 260;
+      result = AssocQueryStringW(0, ASSOCSTR_COMMAND, v6, v5, pszOut, pcchOut);
+      if ( result >= 0 )
+      {
+        return _AllocString<CTCoAllocPolicy>(v8, v7, pszOut, (char **)this + 8);
+      }
+    }
+  }
+  return result;
+}

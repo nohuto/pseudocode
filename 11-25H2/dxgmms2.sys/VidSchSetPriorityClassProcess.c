@@ -1,0 +1,41 @@
+/*
+ * XREFs of VidSchSetPriorityClassProcess
+ * Callers:
+ *     <none>
+ * Callees:
+ *     DxgkLogInternalTriageEvent
+ */
+
+__int64 __fastcall VidSchSetPriorityClassProcess(__int64 a1, unsigned int a2, int a3)
+{
+  __int64 v4; // rcx
+  __int64 v5; // r8
+
+  if ( !a1 )
+  {
+    WdLogSingleEntry1(1LL, -1073741811LL);
+    WdLogGlobalForLineNumber = 3496;
+    DxgkLogInternalTriageEvent(
+      v4,
+      0x40000LL,
+      v5,
+      (__int64)L"NULL pointer in pVidSchProcess, returning 0x%I64x",
+      -1073741811LL,
+      0LL,
+      0LL,
+      0LL);
+    return 3221225485LL;
+  }
+  if ( a2 > 5 )
+  {
+    WdLogSingleEntry2(3LL, (int)a2, -1073741811LL);
+    WdLogGlobalForLineNumber = 3509;
+    return 3221225485LL;
+  }
+  if ( a3 )
+  {
+    *(_BYTE *)(a1 + 2633) = 1;
+  }
+  *(_DWORD *)(a1 + 24) = a2;
+  return 0LL;
+}

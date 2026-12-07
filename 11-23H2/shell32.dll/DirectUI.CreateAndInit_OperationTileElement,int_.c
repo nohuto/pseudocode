@@ -1,0 +1,37 @@
+/*
+ * XREFs of ??$CreateAndInit@VOperationTileElement@@H@DirectUI@@YAJHPEAVElement@0@PEAKPEAPEAV10@@Z
+ * Callers:
+ *     ?s_CreateInstance@OperationTileElement@@SAJAEBVCDUIResourceManager@@PEAVElement@DirectUI@@PEAKPEAPEAV34@@Z
+ * Callees:
+ *     ?allocate@heap_allocator@details@wil@@SAPEAX_K@Z
+ */
+
+__int64 __fastcall DirectUI::CreateAndInit<OperationTileElement,int>(__int64 a1, __int64 a2, __int64 a3, _QWORD *a4)
+{
+  _QWORD *v5; // rax
+  _QWORD *v6; // rbx
+  int v7; // edi
+
+  *a4 = 0LL;
+  v5 = wil::details::heap_allocator::allocate(0xD8uLL);
+  v6 = v5;
+  if ( v5 )
+  {
+    DirectUI::Element::Element((__int64)v5);
+    *v6 = &OperationTileElement::`vftable';
+    v7 = DirectUI::Element::Initialize((__int64)v6, 0LL, 0LL, 0LL);
+    if ( v7 < 0 )
+    {
+      DirectUI::Element::Destroy((__int64)v6, 0LL);
+    }
+    else
+    {
+      *a4 = v6;
+    }
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return (unsigned int)v7;
+}

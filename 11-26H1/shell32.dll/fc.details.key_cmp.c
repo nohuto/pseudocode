@@ -1,0 +1,41 @@
+/*
+ * XREFs of ?key_cmp@details@fc@@YAHPEBD0@Z
+ * Callers:
+ *     ?find@?$key_value@PEBG_KU__semanticScriptToMinLength_type_names@semanticSearchQueryMinLength_props@@@fc@@MEAAPEAUvproperty@details@2@PEBD@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall fc::details::key_cmp(fc::details *this, fc::details *a2, const char *a3)
+{
+  __int64 v4; // rdx
+  char v5; // al
+
+  if ( this == a2 )
+  {
+    return 0LL;
+  }
+  if ( !this )
+  {
+    return 0xFFFFFFFFLL;
+  }
+  if ( !a2 )
+  {
+    return 1LL;
+  }
+  v4 = a2 - this;
+  while ( 1 )
+  {
+    v5 = *(_BYTE *)this;
+    if ( *(_BYTE *)this != *((_BYTE *)this + v4) )
+    {
+      break;
+    }
+    this = (fc::details *)((char *)this + 1);
+    if ( !v5 )
+    {
+      return 0LL;
+    }
+  }
+  return *(_BYTE *)this < *((_BYTE *)this + v4) ? -1 : 1;
+}

@@ -1,0 +1,47 @@
+/*
+ * XREFs of MiLockPagableSections
+ * Callers:
+ *     MiCancelPhase0Locking
+ *     MiEnablePagingOfDriver
+ *     MiUnlockBootPageSections
+ * Callees:
+ *     MiImagePagable
+ *     MiLockPagableImageSection
+ *     MmImageSectionPagable
+ *     RtlImageNtHeaderEx
+ */
+
+__int64 __fastcall MiLockPagableSections(__int64 a1, unsigned int a2)
+{
+  void *v2; // rbx
+  __int64 result; // rax
+  int NumberOfSections; // edi
+  char *v7; // rbx
+  PIMAGE_NT_HEADERS OutHeaders; // [rsp+40h] [rbp+8h] BYREF
+
+  v2 = *(void **)(a1 + 48);
+  result = MiImagePagable(a1, (unsigned __int64)v2);
+  if ( result )
+  {
+    OutHeaders = 0LL;
+    RtlImageNtHeaderEx(1u, v2, 0LL, &OutHeaders);
+    result = OutHeaders->FileHeader.SizeOfOptionalHeader;
+    NumberOfSections = OutHeaders->FileHeader.NumberOfSections;
+    v7 = (char *)&OutHeaders->OptionalHeader + result;
+    if ( (_WORD)NumberOfSections )
+    {
+      do
+      {
+        result = MmImageSectionPagable((__int64)v7);
+        if ( (_DWORD)result )
+        {
+          result = (__int64)MiLockPagableImageSection(a1, (ULONG_PTR)v7, a2);
+        }
+        v7 += 40;
+        --NumberOfSections;
+      }
+      while ( NumberOfSections );
+    }
+  }
+  return result;
+}

@@ -1,0 +1,20 @@
+/*
+ * XREFs of ??_E?$CGenericAsyncHelper@VCCollectionSetting@DataModel@SystemSettings@@@DataModel@SystemSettings@@UEAAPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$CGenericAsyncHelper@VCCollectionSetting@DataModel@SystemSettings@@@DataModel@SystemSettings@@UEAA@XZ
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z
+ */
+
+volatile int **__fastcall SystemSettings::DataModel::CGenericAsyncHelper<SystemSettings::DataModel::CCollectionSetting>::`vector deleting destructor'(
+        volatile int **Block,
+        char a2)
+{
+  SystemSettings::DataModel::CGenericAsyncHelper<SystemSettings::DataModel::CCollectionSetting>::~CGenericAsyncHelper<SystemSettings::DataModel::CCollectionSetting>(Block);
+  if ( (a2 & 1) != 0 )
+  {
+    operator delete(Block);
+  }
+  return Block;
+}

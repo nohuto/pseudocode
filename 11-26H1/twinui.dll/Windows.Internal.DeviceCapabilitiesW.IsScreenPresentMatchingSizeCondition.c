@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?IsScreenPresentMatchingSizeCondition@DeviceCapabilitiesW@Internal@Windows@@YA_NMW4tagCONDITION_OPERATION@@@Z
+ * Callers:
+ *     ?IsScreenSizeRequirementMet@DeviceCapabilitiesW@Internal@Windows@@YA_NW4Capability@123@@Z
+ * Callees:
+ *     <none>
+ */
+
+char __fastcall Windows::Internal::DeviceCapabilitiesW::IsScreenPresentMatchingSizeCondition(
+        Windows::Internal::DeviceCapabilitiesW *this,
+        float a2,
+        enum tagCONDITION_OPERATION a3)
+{
+  int v3; // edx
+  float v4; // xmm0_4
+  int v5; // edi
+  char v6; // bl
+  int v7; // edi
+  double v9; // [rsp+50h] [rbp+18h] BYREF
+
+  v9 = 0.0;
+  v5 = v3;
+  v6 = 0;
+  if ( GetIntegratedDisplaySize(&v9) >= 0 )
+  {
+    v7 = v5 - 4;
+    if ( v7 )
+    {
+      if ( v7 == 1 )
+      {
+        return v4 >= v9;
+      }
+    }
+    else
+    {
+      return v9 > v4;
+    }
+  }
+  return v6;
+}

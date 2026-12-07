@@ -1,0 +1,96 @@
+/*
+ * XREFs of ?MulLineTo@@YAHPEAU_SURFOBJ@@PEAU_CLIPOBJ@@PEAU_BRUSHOBJ@@JJJJPEAU_RECTL@@K@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0MULTIBRUSH@@QEAA@PEAU_BRUSHOBJ@@JPEAU_VDEV@@PEAU_SURFOBJ@@H@Z
+ *     ??1MULTISURF@@QEAA@XZ
+ *     ?bFindSurface@MSURF@@QEAAHPEAU_SURFOBJ@@PEAU_CLIPOBJ@@PEAU_RECTL@@@Z
+ *     ?bNextSurface@MSURF@@QEAAHXZ
+ *     ?IsMetaDevBitmapForMirroring@@YAHPEAU_SURFOBJ@@@Z
+ *     ?LoadElement@MULTIBRUSH@@QEAAXPEAU_DISPSURF@@PEAVSURFACE@@@Z
+ *     ?StoreElement@MULTIBRUSH@@QEAAXJ@Z
+ *     ?vInit@MULTISURF@@AEAAXPEAU_SURFOBJ@@PEAU_RECTL@@@Z
+ *     __security_check_cookie
+ *     EngLineTo
+ *     OffLineTo
+ */
+
+__int64 __fastcall MulLineTo(
+        struct _SURFOBJ *a1,
+        struct _CLIPOBJ *a2,
+        struct _BRUSHOBJ *a3,
+        LONG x1,
+        LONG y1,
+        LONG x2,
+        LONG y2,
+        struct _RECTL *a8,
+        MIX mix)
+{
+  DHPDEV dhpdev; // rdi
+  unsigned int v14; // ebx
+  struct _SURFOBJ *v15; // rcx
+  int i; // eax
+  BOOL (__stdcall *v18)(SURFOBJ *, CLIPOBJ *, BRUSHOBJ *, LONG, LONG, LONG, LONG, RECTL *, MIX); // rcx
+  _DWORD v19[12]; // [rsp+60h] [rbp-A0h] BYREF
+  _BYTE v20[56]; // [rsp+90h] [rbp-70h] BYREF
+  struct _DISPSURF *v21; // [rsp+C8h] [rbp-38h]
+  SURFOBJ *v22; // [rsp+D0h] [rbp-30h]
+  struct _CLIPOBJ *v23; // [rsp+D8h] [rbp-28h]
+  int *v24; // [rsp+E0h] [rbp-20h]
+  _BYTE v25[40]; // [rsp+F0h] [rbp-10h] BYREF
+  __int64 v26; // [rsp+118h] [rbp+18h]
+  char v27; // [rsp+120h] [rbp+20h]
+  int v28; // [rsp+124h] [rbp+24h]
+  SURFOBJ *pso; // [rsp+148h] [rbp+48h]
+  RECTL *prclBounds; // [rsp+150h] [rbp+50h]
+
+  dhpdev = a1->dhpdev;
+  v14 = 1;
+  if ( IsMetaDevBitmapForMirroring(a1) )
+  {
+    v26 = 0LL;
+    v28 = 0;
+    v27 = 0;
+    MULTISURF::vInit((MULTISURF *)v25, v15, a8);
+    v14 = EngLineTo(pso, a2, a3, x1, y1, x2, y2, prclBounds, mix);
+    MULTISURF::~MULTISURF((MULTISURF *)v25);
+  }
+  MULTIBRUSH::MULTIBRUSH(
+    (MULTIBRUSH *)v19,
+    a3,
+    *((_DWORD *)dhpdev + 4),
+    (struct _VDEV *)dhpdev,
+    *((struct _SURFOBJ **)dhpdev + 6),
+    0);
+  if ( !v19[0] )
+  {
+    return 0LL;
+  }
+  for ( i = MSURF::bFindSurface((MSURF *)v20, a1, a2, a8); i; i = MSURF::bNextSurface((MSURF *)v20) )
+  {
+    MULTIBRUSH::LoadElement((MULTIBRUSH *)v19, v21, (struct SURFACE *)&v22[-1].pvScan0);
+    if ( ((__int64)v22[1].hsurf & 0x100) != 0 )
+    {
+      v18 = *(BOOL (__stdcall **)(SURFOBJ *, CLIPOBJ *, BRUSHOBJ *, LONG, LONG, LONG, LONG, RECTL *, MIX))(*((_QWORD *)v21 + 7) + 2912LL);
+    }
+    else
+    {
+      v18 = EngLineTo;
+    }
+    v14 &= OffLineTo(
+             (__int64 (__fastcall *)(SURFOBJ *, struct _CLIPOBJ *, BRUSHOBJ *, _QWORD, int, int, int, RECTL *, MIX))v18,
+             v24,
+             v22,
+             v23,
+             a3,
+             x1,
+             y1,
+             x2,
+             y2,
+             a8,
+             mix);
+    MULTIBRUSH::StoreElement((MULTIBRUSH *)v19, *((_DWORD *)v21 + 4));
+  }
+  return v14;
+}

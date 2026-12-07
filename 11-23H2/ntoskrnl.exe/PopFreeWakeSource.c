@@ -1,0 +1,57 @@
+/*
+ * XREFs of PopFreeWakeSource
+ * Callers:
+ *     PopProcessDeviceWakeSource
+ *     PopProcessWakeSourceWork
+ *     PopUnlinkWakeSources
+ * Callees:
+ *     ExDeleteWakeTimerInfo
+ *     ExFreePoolWithTag
+ */
+
+void __fastcall PopFreeWakeSource(_DWORD *P)
+{
+  int v2; // ecx
+  void *v3; // rcx
+  void *v4; // rcx
+  void *v5; // rcx
+  void *v6; // rcx
+  void *v7; // rcx
+
+  v2 = P[4];
+  if ( v2 )
+  {
+    if ( (unsigned int)(v2 - 2) <= 1 )
+    {
+      v3 = (void *)*((_QWORD *)P + 3);
+      if ( v3 )
+      {
+        ExDeleteWakeTimerInfo(v3);
+      }
+    }
+  }
+  else
+  {
+    v4 = (void *)*((_QWORD *)P + 4);
+    if ( v4 )
+    {
+      ExFreePoolWithTag(v4, ' meM');
+    }
+    v5 = (void *)*((_QWORD *)P + 6);
+    if ( v5 )
+    {
+      ExFreePoolWithTag(v5, ' meM');
+    }
+    v6 = (void *)*((_QWORD *)P + 8);
+    if ( v6 )
+    {
+      ExFreePoolWithTag(v6, ' meM');
+    }
+    v7 = (void *)*((_QWORD *)P + 13);
+    if ( v7 )
+    {
+      ExFreePoolWithTag(v7, ' meM');
+    }
+  }
+  ExFreePoolWithTag(P, ' meM');
+}

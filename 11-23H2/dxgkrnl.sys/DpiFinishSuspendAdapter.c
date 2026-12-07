@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?DpiFinishSuspendAdapter@@YAXPEAU_FDO_CONTEXT@@@Z
+ * Callers:
+ *     DpiPowerArbiterThread
+ * Callees:
+ *     DpiCancelSuspendAdapterTimer
+ *     DpiRequestDevicePowerIrp
+ *     DpiSetDevicePowerTransitionState
+ */
+
+void __fastcall DpiFinishSuspendAdapter(struct _FDO_CONTEXT *a1)
+{
+  _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
+
+  memset(&LockHandle, 0, sizeof(LockHandle));
+  KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)a1 + 512, &LockHandle);
+  if ( *((_DWORD *)a1 + 1040) == 2 )
+  {
+    WdLogSingleEntry3(9LL, (__int64)a1, 0LL, 0LL);
+    *((_DWORD *)a1 + 1000) = 1;
+    KeResetEvent((PRKEVENT)((char *)a1 + 4112));
+    if ( *((_DWORD *)a1 + 1041) )
+    {
+      WdLogSingleEntry3(9LL, (__int64)a1, 0LL, 0LL);
+      DpiRequestDevicePowerIrp((__int64)a1, (POWER_STATE)4);
+      DpiSetDevicePowerTransitionState((__int64)a1, 4);
+      DpiCancelSuspendAdapterTimer((__int64)a1);
+    }
+    else
+    {
+      DpiSetDevicePowerTransitionState((__int64)a1, 3);
+    }
+  }
+  else
+  {
+    WdLogSingleEntry3(9LL, (__int64)a1, 1LL, 0LL);
+  }
+  KeReleaseInStackQueuedSpinLock(&LockHandle);
+}

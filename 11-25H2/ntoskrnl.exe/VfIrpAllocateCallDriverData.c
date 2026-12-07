@@ -1,0 +1,29 @@
+/*
+ * XREFs of VfIrpAllocateCallDriverData
+ * Callers:
+ *     IovCallDriver
+ * Callees:
+ *     ExAllocateFromNPagedLookasideList
+ *     IovpCheckIrpForCriticalTracking
+ *     memset_0
+ */
+
+__int64 __fastcall VfIrpAllocateCallDriverData(unsigned __int64 a1, _QWORD *a2)
+{
+  PVOID v4; // rax
+  unsigned int v5; // ebx
+
+  v4 = ExAllocateFromNPagedLookasideList(&ViIrpCallDriverDataList);
+  *a2 = v4;
+  v5 = 0;
+  if ( v4 )
+  {
+    memset_0(v4, 0, 0xC0uLL);
+    return 1LL;
+  }
+  else
+  {
+    LOBYTE(v5) = (unsigned int)IovpCheckIrpForCriticalTracking(a1) == 0;
+    return v5;
+  }
+}

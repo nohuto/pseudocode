@@ -1,0 +1,77 @@
+/*
+ * XREFs of ?_GetItemPropertyValueAndText2@CItemTile@@AEAAJPEAUIShellItem2@@AEBU_tagpropertykey@@1W4PROPDESC_FORMAT_FLAGS@@PEAUtagPROPVARIANT@@PEAPEAG@Z
+ * Callers:
+ *     ?_InitDate@CItemTile@@AEAAJPEBUCONFIRM_CONFLICT_ITEM@@_N@Z
+ *     ?_InitName@CItemTile@@AEAAJPEBUCONFIRM_CONFLICT_ITEM@@@Z
+ *     ?_InitPath@CItemTile@@AEAAJPEBUCONFIRM_CONFLICT_ITEM@@_N@Z
+ *     ?_InitSize@CItemTile@@AEAAJPEBUCONFIRM_CONFLICT_ITEM@@@Z
+ * Callees:
+ *     ??1?$CComPtr@UIUICommandWithBackgroundColor@@@ATL@@QEAA@XZ
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ *     IsEqualGUID
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall CItemTile::_GetItemPropertyValueAndText2(
+        CItemTile *this,
+        struct IShellItem2 *a2,
+        const struct _tagpropertykey *a3,
+        struct _tagpropertykey *a4,
+        enum PROPDESC_FORMAT_FLAGS a5,
+        struct tagPROPVARIANT *a6,
+        unsigned __int16 **a7)
+{
+  HRESULT v9; // ebx
+  __int64 v11; // [rsp+30h] [rbp-30h] BYREF
+  void *ppv; // [rsp+38h] [rbp-28h] BYREF
+  PROPERTYKEY propkey; // [rsp+40h] [rbp-20h] BYREF
+
+  *a7 = 0LL;
+  v11 = 0LL;
+  v9 = ((__int64 (__fastcall *)(struct IShellItem2 *, __int64, GUID *, __int64 *))a2->lpVtbl->GetPropertyStore)(
+         a2,
+         64LL,
+         &GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99,
+         &v11);
+  if ( v9 >= 0 )
+  {
+    propkey = *a3;
+    v9 = (*(__int64 (__fastcall **)(__int64, PROPERTYKEY *, struct tagPROPVARIANT *))(*(_QWORD *)v11 + 40LL))(
+           v11,
+           &propkey,
+           a6);
+    if ( v9 >= 0 )
+    {
+      if ( a6->vt )
+      {
+        goto LABEL_8;
+      }
+    }
+    if ( a4->pid || !IsEqualGUID(a4, &PKEY_Null) )
+    {
+      propkey = *a4;
+      v9 = (*(__int64 (__fastcall **)(__int64, PROPERTYKEY *, struct tagPROPVARIANT *))(*(_QWORD *)v11 + 40LL))(
+             v11,
+             &propkey,
+             a6);
+    }
+    if ( v9 >= 0 )
+    {
+LABEL_8:
+      ppv = 0LL;
+      v9 = PSGetPropertyDescription(&propkey, &GUID_6f79d558_3e96_4549_a1d1_7d75d2288814, &ppv);
+      if ( v9 >= 0 )
+      {
+        v9 = (*(__int64 (__fastcall **)(void *, struct tagPROPVARIANT *, _QWORD, unsigned __int16 **))(*(_QWORD *)ppv + 176LL))(
+               ppv,
+               a6,
+               (unsigned int)a5,
+               a7);
+      }
+      ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>((__int64 *)&ppv);
+    }
+  }
+  ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>(&v11);
+  return (unsigned int)v9;
+}

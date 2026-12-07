@@ -1,0 +1,38 @@
+/*
+ * XREFs of DxgkDdiGetVirtualGpuInfo
+ * Callers:
+ *     DpiFdoDispatchIoctl
+ * Callees:
+ *     ??0COREADAPTERACCESS@@QEAA@QEAVDXGADAPTER@@0@Z
+ *     ??1COREADAPTERACCESS@@QEAA@XZ
+ *     ?AcquireShared@COREADAPTERACCESS@@QEAAJPEBD@Z
+ *     ?GetVirtualGpuInfo@ADAPTER_RENDER@@QEAAJW4DXG_VIRTUAL_GPU_TYPE@@PEAU_DXGKARG_GETVIRTUALGPUINFO@@PEAU_LUID@@PEAU_GUID@@@Z
+ *     ?IsCoreResourceSharedOwner@DXGADAPTER@@QEBAEXZ
+ *     ?VgpuTrace@@YAXEJPEAXPEBG1ZZ
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall DxgkDdiGetVirtualGpuInfo(__int64 *a1, int a2, int *a3, _QWORD *a4, _OWORD *a5)
+{
+  unsigned int VirtualGpuInfo; // ebx
+  int v11; // [rsp+28h] [rbp-D0h]
+  _BYTE v12[144]; // [rsp+30h] [rbp-C8h] BYREF
+
+  COREADAPTERACCESS::COREADAPTERACCESS((COREADAPTERACCESS *)v12, (struct DXGADAPTER *const)a1, 0LL);
+  if ( DXGADAPTER::IsCoreResourceSharedOwner((DXGADAPTER *)a1)
+    || (int)COREADAPTERACCESS::AcquireShared((COREADAPTERACCESS *)v12, 0LL) >= 0 )
+  {
+    VirtualGpuInfo = ADAPTER_RENDER::GetVirtualGpuInfo(a1[397], a2, (__int64)a3, a4, a5);
+    if ( bTracingEnabled )
+    {
+      v11 = *a3;
+      VgpuTrace(1LL, VirtualGpuInfo, a1, L"DxgkDdiGetVirtualGpuInfo", (wchar_t *)L"%d", v11);
+    }
+  }
+  else
+  {
+    VirtualGpuInfo = -1073741130;
+  }
+  COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v12);
+  return VirtualGpuInfo;
+}

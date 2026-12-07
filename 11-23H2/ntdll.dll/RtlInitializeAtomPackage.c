@@ -1,0 +1,12 @@
+/*
+ * XREFs of RtlInitializeAtomPackage
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 RtlInitializeAtomPackage()
+{
+  return 0LL;
+}

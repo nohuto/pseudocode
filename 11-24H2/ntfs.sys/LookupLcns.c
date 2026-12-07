@@ -1,0 +1,103 @@
+/*
+ * XREFs of LookupLcns
+ * Callers:
+ *     NtfsCheckpointVolume
+ *     NtfsWriteLog
+ * Callees:
+ *     NtfsAttachCorruption_BadOrOrphanFRS
+ *     NtfsAttachRepairInfoPriv
+ *     NtfsLookupNtfsMcbEntryWithSyncFlag
+ *     NtfsLookupRealAllocationInternal
+ *     NtfsRaiseStatusInternal
+ *     NtfsStatusTraceAndDebugInternal
+ */
+
+char __fastcall LookupLcns(_LIST_ENTRY *a1, __int64 a2, __int64 a3, unsigned int a4, char a5, _QWORD *a6)
+{
+  char v11; // dl
+  __int64 v12; // r9
+  unsigned __int64 v13; // rax
+  __int64 v15; // r8
+  __int64 v16; // rcx
+  int v17[2]; // [rsp+50h] [rbp-28h] BYREF
+  int v18[2]; // [rsp+58h] [rbp-20h] BYREF
+
+  *(_QWORD *)v17 = 0LL;
+  *(_QWORD *)v18 = 0LL;
+  while ( 1 )
+  {
+    if ( !a4 )
+    {
+      return 1;
+    }
+    if ( !a5 )
+    {
+      v11 = NtfsLookupNtfsMcbEntryWithSyncFlag(a2 + 400, a3, (LONGLONG *)v18, (LONGLONG *)v17, 0LL, 0LL, 0LL, 0LL);
+      if ( !v11 || (v13 = *(_QWORD *)v18, *(_QWORD *)v18 == -1LL) )
+      {
+        v13 = 0LL;
+        v15 = a4;
+        *(_QWORD *)v18 = 0LL;
+        v11 = 0;
+        *(_QWORD *)v17 = a4;
+      }
+      else
+      {
+        v15 = *(_QWORD *)v17;
+      }
+      goto LABEL_14;
+    }
+    v11 = NtfsLookupRealAllocationInternal((__int64)a1, a2, 0, a3, v18, v17, 0LL, 0LL);
+    if ( !v11 )
+    {
+      return 0;
+    }
+    v13 = *(_QWORD *)v18;
+    if ( !*(_QWORD *)v18 )
+    {
+      NtfsAttachCorruption_BadOrOrphanFRS(
+        (__int64)a1,
+        2,
+        0x13500161BB9LL,
+        v12,
+        (_DWORD *)(*(_QWORD *)(a2 + 184) + 8LL),
+        *(_QWORD *)(a2 + 184),
+        0);
+      NtfsAttachRepairInfoPriv((__int64)a1, 256, 0LL, (_LIST_ENTRY *)0x13500161BB9LL);
+      if ( NtfsStatusDebugFlags )
+      {
+        NtfsStatusTraceAndDebugInternal(a1, 0xC0000102, 0x161BB9u);
+      }
+      NtfsRaiseStatusInternal((_DWORD)a1, -1073741566, *(_QWORD *)(a2 + 184) + 8, *(_QWORD *)(a2 + 184), 1448889LL);
+      __debugbreak();
+    }
+    v15 = *(_QWORD *)v17;
+LABEL_14:
+    if ( v15 > a4 )
+    {
+      v15 = a4;
+      *(_QWORD *)v17 = a4;
+    }
+    if ( (_DWORD)v15 )
+    {
+      v16 = (unsigned int)v15;
+      if ( v11 )
+      {
+        do
+        {
+          *a6++ = v13++;
+          --v16;
+        }
+        while ( v16 );
+        *(_QWORD *)v18 = v13;
+      }
+      else
+      {
+        memset64(a6, v13, (unsigned int)v15);
+        a6 += (unsigned int)v15;
+      }
+    }
+    a3 += v15;
+    a4 -= v15;
+  }
+}

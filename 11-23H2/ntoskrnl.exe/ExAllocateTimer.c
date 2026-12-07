@@ -1,0 +1,23 @@
+/*
+ * XREFs of ExAllocateTimer
+ * Callers:
+ *     CmFcManagerStartRuntimePhase
+ *     CreateTlgAggregateSession
+ *     EtwpUpdatePeriodicCaptureState
+ *     ExpInitSystemPhase1
+ *     sub_140B1B730
+ *     WdipSemStartTimeoutCheck
+ *     WdtpAllocateTimer
+ * Callees:
+ *     ExAllocateTimerInternal2
+ *     KeBugCheckEx
+ */
+
+PEX_TIMER ExAllocateTimer(PEXT_CALLBACK Callback, PVOID CallbackContext, ULONG Attributes)
+{
+  if ( (Attributes & 2) != 0 )
+  {
+    KeBugCheckEx(0xC7u, 9uLL, 0LL, Attributes, 0LL);
+  }
+  return (PEX_TIMER)ExAllocateTimerInternal2((__int64)Callback, (__int64)CallbackContext, 0LL, Attributes);
+}

@@ -1,0 +1,128 @@
+/*
+ * XREFs of StorPortSetDeviceQueueDepth
+ * Callers:
+ *     <none>
+ * Callees:
+ *     McTemplateK0zquuuqqqt_EtwWriteTransfer
+ *     RaidAdapterAcquireInterruptLock
+ *     RaidAdapterFindUnitAtDirql
+ *     RaidAdapterReleaseInterruptLock
+ *     RaidSetIoQueueDepth
+ */
+
+char __fastcall StorPortSetDeviceQueueDepth(
+        __int64 a1,
+        unsigned __int8 a2,
+        unsigned __int8 a3,
+        unsigned __int8 a4,
+        unsigned int a5)
+{
+  __int64 v5; // rbp
+  char v6; // di
+  int v7; // r15d
+  int v8; // r12d
+  int v9; // r13d
+  __int64 v10; // rbp
+  KIRQL CurrentIrql; // al
+  _QWORD *v12; // r14
+  _QWORD **v13; // rbp
+  _QWORD *i; // rbx
+  _QWORD *UnitAtDirql; // rsi
+  unsigned int v17; // r8d
+  KIRQL v18; // bl
+  int v19; // eax
+  __int64 v20; // rdx
+  __int64 v21; // r8
+  char v22; // r10
+  _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+60h] [rbp-48h] BYREF
+  int v24; // [rsp+B0h] [rbp+8h]
+
+  v5 = *(_QWORD *)(a1 - 16);
+  v6 = 0;
+  v7 = a4;
+  v8 = a3;
+  v9 = a2;
+  HIBYTE(v24) = 0;
+  if ( (*(_BYTE *)(v5 + 248) & 1) != 0 )
+  {
+    return 0;
+  }
+  v10 = *(_QWORD *)v5;
+  if ( !v10 )
+  {
+    return 0;
+  }
+  LOBYTE(v24) = a2;
+  BYTE1(v24) = a3;
+  BYTE2(v24) = a4;
+  CurrentIrql = KeGetCurrentIrql();
+  if ( CurrentIrql )
+  {
+    if ( (unsigned int)CurrentIrql >= *(_DWORD *)(v10 + 856) )
+    {
+      UnitAtDirql = RaidAdapterFindUnitAtDirql(v10, v24);
+    }
+    else
+    {
+      v18 = RaidAdapterAcquireInterruptLock(v10);
+      UnitAtDirql = RaidAdapterFindUnitAtDirql(v10, v24);
+      RaidAdapterReleaseInterruptLock(v10, v18);
+    }
+  }
+  else
+  {
+    memset(&LockHandle, 0, sizeof(LockHandle));
+    v12 = 0LL;
+    KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v10 + 136), &LockHandle);
+    v13 = (_QWORD **)(v10 + 144);
+    for ( i = *v13; i != v13; i = (_QWORD *)*i )
+    {
+      v12 = i - 8;
+      if ( ((unsigned __int8)BYTE2(*((_DWORD *)i + 10)) | ((((unsigned __int8)*((_DWORD *)i + 10) << 8) | (unsigned __int8)BYTE1(*((_DWORD *)i + 10))) << 8)) == (v7 | ((v8 | (v9 << 8)) << 8)) )
+      {
+        break;
+      }
+    }
+    KeReleaseInStackQueuedSpinLock(&LockHandle);
+    UnitAtDirql = 0LL;
+    if ( i != v13 )
+    {
+      UnitAtDirql = v12;
+    }
+  }
+  if ( !UnitAtDirql )
+  {
+    return 0;
+  }
+  v17 = *((_DWORD *)UnitAtDirql + 232);
+  if ( a5 > v17 )
+  {
+    return 0;
+  }
+  if ( *((_DWORD *)UnitAtDirql + 181) == a5 )
+  {
+    return 1;
+  }
+  v19 = RaidSetIoQueueDepth((__int64)(UnitAtDirql + 88), a5, v17);
+  if ( v19 == (_DWORD)v20 )
+  {
+    v6 = 1;
+    if ( (Microsoft_Windows_StorPortEnableBits & 0x10) != 0 )
+    {
+      McTemplateK0zquuuqqqt_EtwWriteTransfer(
+        *(unsigned int *)(UnitAtDirql[3] + 56LL),
+        v20,
+        v21,
+        *(const wchar_t **)(UnitAtDirql[3] + 48LL),
+        *(_DWORD *)(UnitAtDirql[3] + 56LL),
+        v9,
+        v8,
+        v7,
+        v22,
+        v20,
+        *((_DWORD *)UnitAtDirql + 232),
+        1);
+    }
+  }
+  return v6;
+}

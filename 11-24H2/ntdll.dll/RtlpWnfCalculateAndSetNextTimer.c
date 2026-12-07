@@ -1,0 +1,49 @@
+/*
+ * XREFs of RtlpWnfCalculateAndSetNextTimer
+ * Callers:
+ *     RtlpWnfNotificationThread
+ *     RtlpWnfRetryTimerCallback
+ * Callees:
+ *     RtlAcquireSRWLockShared
+ *     RtlpGetFirstWnfNameSubscription
+ *     RtlpGetNextWnfNameSubscription
+ *     RtlpWnfSetRetryTimer
+ *     RtlReleaseSRWLockShared
+ */
+
+void RtlpWnfCalculateAndSetNextTimer()
+{
+  unsigned __int64 v0; // rdi
+  int v1; // esi
+  __int64 FirstWnfNameSubscription; // rbx
+  unsigned __int64 *v3; // rax
+
+  v0 = 0LL;
+  v1 = 0;
+  RtlAcquireSRWLockShared((PRTL_SRWLOCK)(qword_1801D3280 + 8));
+  FirstWnfNameSubscription = RtlpGetFirstWnfNameSubscription();
+  if ( FirstWnfNameSubscription )
+  {
+    do
+    {
+      RtlAcquireSRWLockShared((PRTL_SRWLOCK)(FirstWnfNameSubscription + 64));
+      if ( *(_DWORD *)(FirstWnfNameSubscription + 124) == 2 )
+      {
+        v3 = (unsigned __int64 *)(FirstWnfNameSubscription + 136);
+        if ( !v0 || *v3 < v0 )
+        {
+          v0 = *v3;
+          v1 = 1;
+        }
+      }
+      RtlReleaseSRWLockShared((PRTL_SRWLOCK)(FirstWnfNameSubscription + 64));
+      FirstWnfNameSubscription = RtlpGetNextWnfNameSubscription(FirstWnfNameSubscription);
+    }
+    while ( FirstWnfNameSubscription );
+    if ( v1 )
+    {
+      RtlpWnfSetRetryTimer(v0);
+    }
+  }
+  RtlReleaseSRWLockShared((PRTL_SRWLOCK)(qword_1801D3280 + 8));
+}

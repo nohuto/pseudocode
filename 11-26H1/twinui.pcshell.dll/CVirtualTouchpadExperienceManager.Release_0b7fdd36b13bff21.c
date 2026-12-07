@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?Release@CVirtualTouchpadExperienceManager@@W7EAAKXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Release@CVirtualTouchpadExperienceManager@@UEAAKXZ
+ */
+
+__int64 __fastcall CVirtualTouchpadExperienceManager::Release(__int64 a1)
+{
+  return CVirtualTouchpadExperienceManager::Release(a1 - 8);
+}

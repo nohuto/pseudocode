@@ -1,0 +1,16 @@
+/*
+ * XREFs of GetgpPublicObjectList
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall GetgpPublicObjectList(_QWORD *a1)
+{
+  __int64 result; // rax
+
+  result = W32GetUserSessionState(a1);
+  *a1 = *(_QWORD *)(result + 20976);
+  return result;
+}

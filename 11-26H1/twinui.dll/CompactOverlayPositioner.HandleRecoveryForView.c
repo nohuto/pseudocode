@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?HandleRecoveryForView@CompactOverlayPositioner@@UEAAJPEAUIApplicationView@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?EnsureCompactOverlayWindowStored@CompactOverlayPositioner@@AEAAJPEAUIApplicationView@@PEAUHWND__@@@Z
+ *     ?GetWindowForView@ApplicationViewHelpers@@YAPEAUHWND__@@PEAUIApplicationView@@@Z
+ */
+
+__int64 __fastcall CompactOverlayPositioner::HandleRecoveryForView(
+        CompactOverlayPositioner *this,
+        int (__fastcall ***a2)(ApplicationViewHelpers *, GUID *, __int64 *))
+{
+  __int64 WindowForView; // rax
+
+  WindowForView = ApplicationViewHelpers::GetWindowForView(a2, (struct IApplicationView *)a2);
+  CompactOverlayPositioner::EnsureCompactOverlayWindowStored(
+    (CompactOverlayPositioner *)((char *)this - 96),
+    (struct IApplicationView *)a2,
+    WindowForView);
+  return 0LL;
+}

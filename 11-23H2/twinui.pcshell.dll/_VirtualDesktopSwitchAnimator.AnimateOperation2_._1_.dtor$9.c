@@ -1,0 +1,12 @@
+/*
+ * XREFs of _VirtualDesktopSwitchAnimator::AnimateOperation2_::_1_::dtor$9
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$tip_test@U_tip_OnLaunchedTest@XamlExplorerHostTipTests@@@tip@@QEAA@XZ
+ */
+
+void __fastcall VirtualDesktopSwitchAnimator::AnimateOperation2_::_1_::dtor_9(__int64 a1, __int64 a2)
+{
+  tip::tip_test<XamlExplorerHostTipTests::_tip_OnLaunchedTest>::~tip_test<XamlExplorerHostTipTests::_tip_OnLaunchedTest>(a2 + 96);
+}

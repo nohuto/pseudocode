@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?_AddFileExtsForKey@CBurnAudioCDExtension@@AEAAXPEBG@Z
+ * Callers:
+ *     ?_AddFileExtsForCLSID@CBurnAudioCDExtension@@AEAAXAEBU_GUID@@@Z
+ * Callees:
+ *     __security_check_cookie
+ *     DSA_InsertItem
+ *     memset_0
+ */
+
+void __fastcall CBurnAudioCDExtension::_AddFileExtsForKey(HDSA *this, const unsigned __int16 *a2)
+{
+  DWORD pcbData[4]; // [rsp+30h] [rbp-238h] BYREF
+  _BYTE pitem[528]; // [rsp+40h] [rbp-228h] BYREF
+
+  memset_0(pitem, 0, 0x208uLL);
+  pcbData[0] = 520;
+  if ( !SHRegGetValueFromHKCUHKLM(a2, L"SupportedFileTypes", 0xFFFF, 0LL, pitem, pcbData) )
+  {
+    DSA_InsertItem(this[11], 0x7FFFFFFF, pitem);
+  }
+}

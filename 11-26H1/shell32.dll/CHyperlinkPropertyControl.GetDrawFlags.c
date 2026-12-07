@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?GetDrawFlags@CHyperlinkPropertyControl@@UEAAJPEAH@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GetDrawFlags@CPropertyControlBase@@UEAAJPEAH@Z
+ */
+
+__int64 __fastcall CHyperlinkPropertyControl::GetDrawFlags(CHyperlinkPropertyControl *this, int *a2)
+{
+  __int64 result; // rax
+
+  result = CPropertyControlBase::GetDrawFlags(this, a2);
+  if ( (int)result >= 0 )
+  {
+    *a2 |= 4u;
+  }
+  return result;
+}

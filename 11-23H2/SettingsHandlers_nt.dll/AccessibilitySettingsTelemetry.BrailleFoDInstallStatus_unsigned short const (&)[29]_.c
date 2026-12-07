@@ -1,0 +1,39 @@
+/*
+ * XREFs of ??$BrailleFoDInstallStatus@AEAY0BN@$$CBG@AccessibilitySettingsTelemetry@@SAXAEAY0BN@$$CBG@Z
+ * Callers:
+ *     ?ReadInstallationState@CBrailleLogicSingleton@Accessibility@SystemSettings@@AEAAXXZ
+ * Callees:
+ *     ??$Write@U?$_tlgWrapSz@G@@U?$_tlgWrapperByVal@$07@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapSz@G@@AEBU?$_tlgWrapperByVal@$07@@@Z
+ *     ?Provider@AccessibilitySettingsTraceLogging@@SAQEBU_tlgProvider_t@@XZ
+ *     _tlgKeywordOn
+ */
+
+char __fastcall AccessibilitySettingsTelemetry::BrailleFoDInstallStatus<unsigned short const (&)[29]>(__int64 a1)
+{
+  const struct _tlgProvider_t *v1; // rax
+  __int64 v2; // rcx
+  __int64 v3; // r8
+  __int64 v4; // r9
+  __int64 v6; // [rsp+40h] [rbp+8h] BYREF
+  __int64 v7; // [rsp+48h] [rbp+10h] BYREF
+
+  v6 = a1;
+  v1 = AccessibilitySettingsTraceLogging::Provider(a1);
+  if ( *(_DWORD *)v1 > 5u )
+  {
+    LOBYTE(v1) = tlgKeywordOn((__int64)v1, 0x400000000000LL);
+    if ( (_BYTE)v1 )
+    {
+      v6 = 0x2000000LL;
+      v7 = (__int64)L"Braille FoD is not installed";
+      LOBYTE(v1) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<8>>(
+                     v2,
+                     (unsigned __int8 *)dword_18032CE49,
+                     v3,
+                     v4,
+                     (const WCHAR **)&v7,
+                     (__int64)&v6);
+    }
+  }
+  return (char)v1;
+}

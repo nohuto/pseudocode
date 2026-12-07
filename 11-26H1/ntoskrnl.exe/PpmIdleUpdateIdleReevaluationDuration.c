@@ -1,0 +1,59 @@
+/*
+ * XREFs of PpmIdleUpdateIdleReevaluationDuration
+ * Callers:
+ *     PpmIdleSelectStates
+ * Callees:
+ *     <none>
+ */
+
+char __fastcall PpmIdleUpdateIdleReevaluationDuration(
+        __int64 a1,
+        __int64 a2,
+        __int16 a3,
+        unsigned __int64 a4,
+        __int64 a5)
+{
+  char v5; // r11
+  __int64 *v6; // rdx
+  __int64 v7; // rcx
+  unsigned int v8; // eax
+  unsigned int v9; // ecx
+
+  v5 = 0;
+  if ( a2 == 2147483651LL )
+  {
+    if ( (a3 & 0x2000) == 0 )
+    {
+      if ( (a3 & 1) == 0 || *(_BYTE *)(a5 + 10) )
+      {
+        return v5;
+      }
+      v8 = *(_DWORD *)(a1 + 11812);
+      v9 = 0;
+      *(_BYTE *)(a5 + 10) = 1;
+      while ( v8 )
+      {
+        v8 >>= 4;
+        v9 += KeMaximumIncrement;
+      }
+      a4 = v9;
+    }
+  }
+  else
+  {
+    if ( a2 != 2147483656LL || *(_BYTE *)(a5 + 8) )
+    {
+      return v5;
+    }
+    v6 = PpmCurrentProfile;
+    v7 = 89LL * dword_140F11E2C;
+    *(_BYTE *)(a5 + 8) = 1;
+    a4 = (unsigned int)(10 * HIDWORD(v6[v7 + 36]));
+  }
+  if ( *(_QWORD *)a5 == -1LL || a4 < *(_QWORD *)a5 )
+  {
+    *(_QWORD *)a5 = a4;
+    return 1;
+  }
+  return v5;
+}

@@ -1,0 +1,51 @@
+/*
+ * XREFs of ?IndexOf@?$Vector@PEAUIStorageFolder@Storage@Windows@@U?$DefaultEqualityPredicate@PEAUIStorageFolder@Storage@Windows@@@Internal@Collections@Foundation@3@UInterfaceLifetimeTraits@XWinRT@@U?$DefaultVectorOptions@PEAUIStorageFolder@Storage@Windows@@@5673@@Internal@Collections@Foundation@Windows@@UEAAJPEAUIStorageFolder@Storage@5@PEAIPEAE@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z
+ *     ?IndexOfInternal@?$Vector@PEAUIStorageFolder@Storage@Windows@@U?$DefaultEqualityPredicate@PEAUIStorageFolder@Storage@Windows@@@Internal@Collections@Foundation@3@UInterfaceLifetimeTraits@XWinRT@@U?$DefaultVectorOptions@PEAUIStorageFolder@Storage@Windows@@@5673@@Internal@Collections@Foundation@Windows@@AEAAJPEAPEAUIStorageFolder@Storage@5@IPEAU675@PEAIPEAE@Z
+ *     ?Read@SerializingLockPolicy@XWinRT@@SA?AV?$LockHolder@VComLock@XWinRT@@UAcquireRead@detail@2@@detail@2@AEAVComLock@2@PEAJ@Z
+ */
+
+__int64 __fastcall Windows::Foundation::Collections::Internal::Vector<Windows::Storage::IStorageFolder *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Storage::IStorageFolder *>,XWinRT::InterfaceLifetimeTraits,Windows::Foundation::Collections::Internal::DefaultVectorOptions<Windows::Storage::IStorageFolder *>>::IndexOf(
+        __int64 a1,
+        __int64 (__fastcall ***a2)(__int64 a1, __int64 a2, __int64 *a3),
+        _DWORD *a3,
+        _BYTE *a4)
+{
+  const struct std::nothrow_t *v8; // rdx
+  __int64 v9; // rcx
+  unsigned int v10; // ebx
+  int v12; // [rsp+50h] [rbp+8h] BYREF
+  RTL_SRWLOCK *v13; // [rsp+60h] [rbp+18h] BYREF
+
+  *a3 = 0;
+  v12 = 0;
+  *a4 = 0;
+  XWinRT::SerializingLockPolicy::Read(&v13, (RTL_SRWLOCK *)(a1 + 80), &v12);
+  v10 = v12;
+  if ( v12 >= 0 )
+  {
+    v10 = Windows::Foundation::Collections::Internal::Vector<Windows::Storage::IStorageFolder *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<Windows::Storage::IStorageFolder *>,XWinRT::InterfaceLifetimeTraits,Windows::Foundation::Collections::Internal::DefaultVectorOptions<Windows::Storage::IStorageFolder *>>::IndexOfInternal(
+            v9,
+            *(_QWORD *)(a1 + 64),
+            *(_DWORD *)(a1 + 48),
+            a2,
+            a3,
+            a4);
+  }
+  if ( v13 )
+  {
+    if ( LODWORD(v13->Ptr) == 1 )
+    {
+      --LODWORD(v13[1].Ptr);
+    }
+    else
+    {
+      ReleaseSRWLockShared(v13 + 1);
+    }
+  }
+  operator delete(0LL, v8);
+  return v10;
+}

@@ -1,0 +1,26 @@
+/*
+ * XREFs of ZwNotifyChangeMultipleKeys
+ * Callers:
+ *     DifZwNotifyChangeMultipleKeysWrapper
+ * Callees:
+ *     KiServiceInternal
+ */
+
+NTSTATUS ZwNotifyChangeMultipleKeys(
+        HANDLE MasterKeyHandle,
+        ULONG Count,
+        OBJECT_ATTRIBUTES SubordinateObjects[],
+        HANDLE Event,
+        PIO_APC_ROUTINE ApcRoutine,
+        PVOID ApcContext,
+        PIO_STATUS_BLOCK IoStatusBlock,
+        ULONG CompletionFilter,
+        BOOLEAN WatchTree,
+        PVOID Buffer,
+        ULONG BufferSize,
+        BOOLEAN Asynchronous)
+{
+  _disable();
+  __readeflags();
+  return KiServiceInternal();
+}

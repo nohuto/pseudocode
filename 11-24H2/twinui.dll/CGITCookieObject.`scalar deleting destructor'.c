@@ -1,0 +1,43 @@
+/*
+ * XREFs of ??_GCGITCookieObject@@UEAAPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAX@Z
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?InternalRelease@?$ComPtr@UIMarshal@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=3
+CGITCookieObject *__fastcall CGITCookieObject::`scalar deleting destructor'(CGITCookieObject *this, char a2)
+{
+  int v4; // eax
+  volatile int *v5; // rdx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  *(_QWORD *)this = &CGITCookieObject::`vftable'{for `IGITCookieObject'};
+  *((_QWORD *)this + 1) = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IGITCookieObject,Microsoft::WRL::FtmBase>::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>>'};
+  if ( *((_DWORD *)this + 12) )
+  {
+    v4 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 7) + 32LL))(*((_QWORD *)this + 7));
+    if ( v4 < 0 )
+    {
+      wil::details::in1diag3::_Log_Hr(
+        retaddr,
+        39LL,
+        (__int64)"shell\\lib\\gitreglist.cpp",
+        (const char *)(unsigned int)v4);
+    }
+    *((_DWORD *)this + 12) = 0;
+  }
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 7);
+  *((_DWORD *)this + 11) = -1073741823;
+  Microsoft::WRL::ComPtr<IMarshal>::InternalRelease((_QWORD **)this + 4, v5);
+  if ( (a2 & 1) != 0 )
+  {
+    operator delete(this);
+  }
+  return this;
+}

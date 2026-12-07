@@ -1,0 +1,38 @@
+/*
+ * XREFs of SmKmAllocateMdlForLock
+ * Callers:
+ *     SmFpAllocate
+ *     SmFpPreAllocate
+ * Callees:
+ *     ExAllocatePool2
+ *     SmAcquireReleaseCharges
+ */
+
+_WORD *__fastcall SmKmAllocateMdlForLock(__int64 a1, unsigned __int64 a2)
+{
+  _WORD *v2; // rbx
+  unsigned __int64 v5; // rdi
+  _WORD *Pool2; // rax
+
+  v2 = 0LL;
+  if ( (unsigned int)SmAcquireReleaseCharges(a1, a2, 3, 0LL) )
+  {
+    v5 = (a2 + 4095) >> 12;
+    Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 8 * v5 + 48, 'LPms');
+    if ( Pool2 )
+    {
+      *(_QWORD *)Pool2 = 0LL;
+      Pool2[5] = 0;
+      *((_QWORD *)Pool2 + 4) = 0LL;
+      *((_DWORD *)Pool2 + 11) = 0;
+      v2 = Pool2;
+      Pool2[4] = 8 * (v5 + 6);
+      *((_DWORD *)Pool2 + 10) = a2;
+    }
+    else
+    {
+      SmAcquireReleaseCharges(a1, a2, 3, 1LL);
+    }
+  }
+  return v2;
+}

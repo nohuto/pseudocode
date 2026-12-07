@@ -1,0 +1,12 @@
+/*
+ * XREFs of _PenWorkspace::Discover::RecentAppsCache::LoadOEMApps_::_1_::dtor$4
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1Iterator@?$ObjectArrayAdapterImpl@UIPenWorkspaceLayoutItem@@V?$ComPtr@UIPenWorkspaceLayoutItem@@@WRL@Microsoft@@@details@@QEAA@XZ
+ */
+
+__int64 __fastcall PenWorkspace::Discover::RecentAppsCache::LoadOEMApps_::_1_::dtor_4(__int64 a1, __int64 a2)
+{
+  return details::ObjectArrayAdapterImpl<IPenWorkspaceLayoutItem,Microsoft::WRL::ComPtr<IPenWorkspaceLayoutItem>>::Iterator::~Iterator(a2 + 152);
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of __lambda_665315f8e7a3be3e9382c02473f3b139_::operator()_::_1_::dtor$11
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1hstring@winrt@@QEAA@XZ
+ */
+
+void __fastcall _lambda_665315f8e7a3be3e9382c02473f3b139_::operator()_::_1_::dtor_11(__int64 a1, __int64 a2)
+{
+  winrt::hstring::~hstring((volatile signed __int32 **)(a2 + 32));
+}

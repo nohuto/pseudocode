@@ -1,0 +1,52 @@
+/*
+ * XREFs of HUBHTX_ResetPortUsingControlTransfer
+ * Callers:
+ *     HUBPSM20_InitiatingResetPort
+ * Callees:
+ *     _guard_dispatch_icall
+ *     HUBMISC_ControlTransfer
+ *     WPP_RECORDER_SF_d
+ */
+
+__int64 __fastcall HUBHTX_ResetPortUsingControlTransfer(__int64 a1)
+{
+  char v1; // al
+  PVOID *v3; // rdi
+  __int64 result; // rax
+  int v5; // [rsp+28h] [rbp-40h]
+  char v6[8]; // [rsp+28h] [rbp-40h]
+
+  v1 = *(_BYTE *)(a1 + 168) & 0x1C;
+  *(_BYTE *)(a1 + 169) = 3;
+  *(_WORD *)(a1 + 170) = 4;
+  *(_BYTE *)(a1 + 168) = v1 | 0x23;
+  *(_WORD *)(a1 + 172) = *(_WORD *)(a1 + 200);
+  *(_DWORD *)(a1 + 8) = 3061;
+  *(_WORD *)(a1 + 174) = 0;
+  v3 = (PVOID *)(a1 + 1432);
+  if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  {
+    v5 = *(unsigned __int16 *)(a1 + 200);
+    WPP_RECORDER_SF_d(*v3, 4u, 4u, 0x2Eu, &WPP_70469c384dd13630d566350a6f2705ad_Traceguids, v5);
+  }
+  result = HUBMISC_ControlTransfer(
+             *(_QWORD *)a1,
+             *(_QWORD *)(*(_QWORD *)a1 + 248LL),
+             a1,
+             (_QWORD *)(a1 + 16),
+             (__int64)HUBHTX_PortControlTransferComplete,
+             0LL,
+             0,
+             0,
+             *(_BYTE *)(*(_QWORD *)a1 + 2288LL));
+  if ( (int)result < 0 )
+  {
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      *(_DWORD *)v6 = result;
+      WPP_RECORDER_SF_d(*v3, 2u, 4u, 0x2Fu, &WPP_70469c384dd13630d566350a6f2705ad_Traceguids, *(_QWORD *)v6);
+    }
+    return (*(__int64 (__fastcall **)(__int64, __int64))(a1 + 1240))(a1, 3008LL);
+  }
+  return result;
+}

@@ -1,0 +1,15 @@
+/*
+ * XREFs of _winrt::impl::produce_winrt::iterable_base_winrt::impl::map_impl_winrt::hstring_winrt::hstring_std::map_winrt::hstring_winrt::hstring_std::less_winrt::hstring__std::allocator_std::pair_winrt::hstring_const__winrt::hstring______winrt::impl::single_threaded_collection_base__winrt::Windows::Foundation::Collections::IKeyValuePair_winrt::hstring_winrt::hstring__winrt::impl::collection_version_::iterator_winrt::Windows::Foundation::Collections::IIterator_winrt::Windows::Foundation::Collections::IKeyValuePair_winrt::hstring_winrt::hstring_____::GetMany_::_1_::catch$0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?to_hresult@winrt@@YA?AUhresult@1@XZ
+ */
+
+__int64 __fastcall winrt::impl::produce_winrt::iterable_base_winrt::impl::map_impl_winrt::hstring_winrt::hstring_std::map_winrt::hstring_winrt::hstring_std::less_winrt::hstring__std::allocator_std::pair_winrt::hstring_const__winrt::hstring______winrt::impl::single_threaded_collection_base__winrt::Windows::Foundation::Collections::IKeyValuePair_winrt::hstring_winrt::hstring__winrt::impl::collection_version_::iterator_winrt::Windows::Foundation::Collections::IIterator_winrt::Windows::Foundation::Collections::IKeyValuePair_winrt::hstring_winrt::hstring_____::GetMany_::_1_::catch_0(
+        __int64 a1,
+        __int64 a2)
+{
+  *(_DWORD *)(a2 + 88) = *winrt::to_hresult((_DWORD *)(a2 + 88));
+  return 0LL;
+}

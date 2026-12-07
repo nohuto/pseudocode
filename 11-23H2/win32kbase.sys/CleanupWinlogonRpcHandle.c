@@ -1,0 +1,51 @@
+/*
+ * XREFs of ?CleanupWinlogonRpcHandle@@YAXXZ
+ * Callers:
+ *     CleanupLogonProcess
+ * Callees:
+ *     MicrosoftTelemetryAssertTriggeredArgsKM
+ */
+
+void CleanupWinlogonRpcHandle(void)
+{
+  int v0; // r8d
+  OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+40h] [rbp-30h] BYREF
+  HANDLE ProcessHandle; // [rsp+98h] [rbp+28h] BYREF
+  HANDLE ThreadHandle; // [rsp+A0h] [rbp+30h] BYREF
+
+  ProcessHandle = 0LL;
+  ThreadHandle = 0LL;
+  memset(&ObjectAttributes, 0, sizeof(ObjectAttributes));
+  if ( ObOpenObjectByPointer(gpepCSRSS, 0, 0LL, 2u, 0LL, 0, &ProcessHandle) >= 0 )
+  {
+    ObjectAttributes.Length = 48;
+    memset(&ObjectAttributes.RootDirectory, 0, 20);
+    *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+    if ( PsCreateSystemThread(
+           &ThreadHandle,
+           0x1FFFFFu,
+           &ObjectAttributes,
+           ProcessHandle,
+           0LL,
+           CleanupWinlogonRpcHandleWorker,
+           0LL) >= 0 )
+    {
+      goto LABEL_6;
+    }
+    v0 = 212;
+  }
+  else
+  {
+    v0 = 182;
+  }
+  MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, v0);
+LABEL_6:
+  if ( ProcessHandle )
+  {
+    ZwClose(ProcessHandle);
+  }
+  if ( ThreadHandle )
+  {
+    ZwClose(ThreadHandle);
+  }
+}

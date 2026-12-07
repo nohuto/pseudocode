@@ -1,0 +1,42 @@
+/*
+ * XREFs of Printjob_GetPidl
+ * Callers:
+ *     SHELL32_Printjob_GetPidl
+ * Callees:
+ *     __security_check_cookie
+ */
+
+LPITEMIDLIST __fastcall Printjob_GetPidl(__int64 a1, __int128 *a2)
+{
+  LPITEMIDLIST v2; // rbx
+  __int128 v4; // xmm0
+  int v5; // eax
+  __int64 v7; // [rsp+20h] [rbp-40h]
+  LPCITEMIDLIST pidl1; // [rsp+30h] [rbp-30h] BYREF
+  ITEMIDLIST pidl2[8]; // [rsp+38h] [rbp-28h] BYREF
+
+  v2 = 0LL;
+  pidl1 = 0LL;
+  LOWORD(v7) = 0;
+  if ( (int)ParsePrinterNameEx(a1, (__int64)&pidl1, 1LL, 0LL, v7) >= 0 )
+  {
+    v4 = 0LL;
+    memset(pidl2, 0, sizeof(pidl2));
+    pidl2[0].mkid.cb = 22;
+    if ( a2 )
+    {
+      v4 = *a2;
+      v5 = *((_DWORD *)a2 + 4);
+    }
+    else
+    {
+      v5 = 0;
+    }
+    *(_DWORD *)&pidl2[6].mkid.cb = v5;
+    *(_OWORD *)pidl2[0].mkid.abID = v4;
+    *(USHORT *)((char *)&pidl2[7].mkid.cb + 1) = 0;
+    v2 = ILCombine(pidl1, pidl2);
+    ILFree((LPITEMIDLIST)pidl1);
+  }
+  return v2;
+}

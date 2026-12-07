@@ -1,0 +1,46 @@
+/*
+ * XREFs of CControlPanelTasks_CreateInstance
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??2@YAPEAX_K@Z
+ *     ?Init@CTasksFolder@@QEAAJXZ
+ *     ?Release@CTasksFolder@@UEAAKXZ
+ */
+
+__int64 __fastcall CControlPanelTasks_CreateInstance(__int64 a1, const IID *a2, void **a3)
+{
+  int v5; // edi
+  _QWORD *v6; // rax
+  void *v7; // rbx
+
+  *a3 = 0LL;
+  v5 = -2147024882;
+  v6 = operator new(0x78uLL);
+  v7 = v6;
+  if ( v6 )
+  {
+    v6[7] = 0LL;
+    v6[9] = 0LL;
+    v6[11] = 0LL;
+    v6[12] = 0LL;
+    v6[13] = 0LL;
+    v6[14] = 0LL;
+    *v6 = &CTasksFolder::`vftable'{for `IShellFolder2'};
+    v6[1] = &CTasksFolder::`vftable'{for `IPersistFolder2'};
+    v6[2] = &CTasksFolder::`vftable'{for `IContextMenuCB'};
+    v6[3] = &CTasksFolder::`vftable'{for `IControlPanelGrepEnumerator'};
+    v6[4] = &CTasksFolder::`vftable'{for `IUpdateIDList'};
+    v6[5] = &CTasksFolder::`vftable'{for `IThumbnailHandlerFactory'};
+    v6[6] = &CTasksFolder::`vftable'{for `CObjectWithSite'};
+    v6[8] = &CTasksFolder::`vftable'{for `CItemIDFactory<TASKIDL,587303731>'};
+    *((_DWORD *)v6 + 20) = 1;
+    v5 = CTasksFolder::Init((void **)v6);
+    if ( v5 >= 0 )
+    {
+      v5 = QISearch(v7, &stru_1806E1920, a2, a3);
+    }
+    CTasksFolder::Release((CTasksFolder *)v7);
+  }
+  return (unsigned int)v5;
+}

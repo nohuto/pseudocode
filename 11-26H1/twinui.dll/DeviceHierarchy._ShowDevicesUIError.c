@@ -1,0 +1,72 @@
+/*
+ * XREFs of ?_ShowDevicesUIError@DeviceHierarchy@@AEAAJIPEBG@Z
+ * Callers:
+ *     ?_LaunchTapSend@DeviceHierarchy@@AEAAXXZ
+ * Callees:
+ *     ?_CreateChainedPopupWindow@DeviceHierarchy@@AEAAJIPEAPEAUIPopupWindow@@@Z
+ *     ?CreateElement@CDUIResourceManager@@QEBAJPEBGPEAVElement@DirectUI@@1PEAKPEAPEAV23@@Z
+ *     ?GenerateStringWithSourceTitle@@YAJW4SOURCE_TYPE@@PEBGPEAUHWND__@@W4AppNameType@@HPEAG_K@Z
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     ?SetHeader@DevicesUIError@@QEAAJPEBG0@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall DeviceHierarchy::_ShowDevicesUIError(DeviceHierarchy *this, __int64 a2, const unsigned __int16 *a3)
+{
+  __int64 v5; // rdx
+  int v6; // edi
+  struct IPopupWindow *v7; // rbx
+  __int64 Root; // rbx
+  unsigned __int16 v9; // ax
+  __int64 Descendent; // rax
+  DevicesUIError *v12; // [rsp+40h] [rbp-C0h] BYREF
+  struct IPopupWindow *v13; // [rsp+48h] [rbp-B8h] BYREF
+  unsigned __int16 v14[256]; // [rsp+50h] [rbp-B0h] BYREF
+
+  v13 = 0LL;
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v13);
+  v6 = DeviceHierarchy::_CreateChainedPopupWindow(this, v5, &v13);
+  if ( v6 >= 0 )
+  {
+    v12 = 0LL;
+    v6 = CDUIResourceManager::CreateElement(
+           (CDUIResourceManager *)g_SharingAndDevicesDUILifetimeManager,
+           L"DevicesUIError",
+           0LL,
+           0LL,
+           0LL,
+           &v12);
+    if ( v6 >= 0 )
+    {
+      if ( (int)GenerateStringWithSourceTitle(
+                  *((_DWORD *)this + 82),
+                  *((const WCHAR **)this + 33),
+                  *((HWND *)this + 30),
+                  1,
+                  0,
+                  v14) >= 0 )
+      {
+        DevicesUIError::SetHeader(v12, v14, a3);
+      }
+      v7 = v13;
+      v6 = (*(__int64 (__fastcall **)(struct IPopupWindow *, DevicesUIError *))(*(_QWORD *)v13 + 352LL))(v13, v12);
+      if ( v6 >= 0 )
+      {
+        v6 = (*(__int64 (__fastcall **)(struct IPopupWindow *))(*(_QWORD *)v7 + 272LL))(v7);
+        if ( v6 >= 0 )
+        {
+          Root = DirectUI::Element::GetRoot((__int64)v12);
+          v9 = StrToID((__int64)L"UpButton");
+          Descendent = DirectUI::Element::FindDescendent(Root, v9);
+          if ( Descendent )
+          {
+            (*(void (__fastcall **)(__int64))(*(_QWORD *)Descendent + 168LL))(Descendent);
+          }
+        }
+      }
+    }
+  }
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v13);
+  return (unsigned int)v6;
+}

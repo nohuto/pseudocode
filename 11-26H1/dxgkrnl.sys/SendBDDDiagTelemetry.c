@@ -1,0 +1,83 @@
+/*
+ * XREFs of SendBDDDiagTelemetry
+ * Callers:
+ *     DpiFdoStartAdapter
+ * Callees:
+ *     ??$Write@U?$_tlgWrapperByVal@$00@@U_tlgWrapperBinary@@U?$_tlgWrapperByVal@$03@@U3@U3@U3@U1@U1@U1@U1@U3@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$00@@AEBU_tlgWrapperBinary@@AEBU?$_tlgWrapperByVal@$03@@55533335@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall
+ *     _tlgKeywordOn
+ */
+
+void __fastcall SendBDDDiagTelemetry(__int64 a1)
+{
+  _DWORD *Pool2; // rax
+  _DWORD *v3; // rbx
+  __int64 v4; // rcx
+  __int64 v5; // rcx
+  __int64 v6; // r9
+  char v7; // [rsp+80h] [rbp-29h] BYREF
+  char v8; // [rsp+81h] [rbp-28h] BYREF
+  char v9; // [rsp+82h] [rbp-27h] BYREF
+  char v10; // [rsp+83h] [rbp-26h] BYREF
+  char v11[4]; // [rsp+84h] [rbp-25h] BYREF
+  int v12; // [rsp+88h] [rbp-21h] BYREF
+  int v13; // [rsp+8Ch] [rbp-1Dh] BYREF
+  int v14; // [rsp+90h] [rbp-19h] BYREF
+  int v15; // [rsp+94h] [rbp-15h] BYREF
+  int v16; // [rsp+98h] [rbp-11h] BYREF
+  _DWORD *v17; // [rsp+A0h] [rbp-9h] BYREF
+  __int16 v18; // [rsp+A8h] [rbp-1h]
+  _QWORD v19[6]; // [rsp+B0h] [rbp+7h] BYREF
+  GUID ActivityId; // [rsp+E0h] [rbp+37h] BYREF
+
+  Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 0x86E8uLL, 'trpD');
+  v3 = Pool2;
+  if ( Pool2 )
+  {
+    v4 = *(_QWORD *)(a1 + 40);
+    v19[1] = 0LL;
+    v19[3] = 34536LL;
+    v19[5] = 0LL;
+    v19[0] = 0LL;
+    v19[2] = Pool2;
+    v19[4] = 0LL;
+    if ( (*(int (__fastcall **)(__int64, _QWORD *))(v4 + 408))(v4, v19) >= 0 )
+    {
+      ActivityId = 0LL;
+      EtwActivityIdControl(3u, &ActivityId);
+      if ( (unsigned int)dword_140168660 > 5 && tlgKeywordOn((__int64)&dword_140168660, 0x400000000000LL) )
+      {
+        v12 = v3[8632];
+        v7 = *((_BYTE *)v3 + 34524);
+        v8 = *((_BYTE *)v3 + 34520);
+        v9 = *((_BYTE *)v3 + 34516);
+        v10 = *((_BYTE *)v3 + 34504);
+        v13 = v3[8628];
+        v14 = v3[8627];
+        v15 = v3[8625];
+        v16 = v3[8624];
+        v17 = v3 + 8608;
+        v18 = 64;
+        v11[0] = 1;
+        _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<1>,_tlgWrapperBinary,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>,_tlgWrapperByVal<1>,_tlgWrapperByVal<4>>(
+          v5,
+          byte_140148506,
+          &ActivityId,
+          v6,
+          (__int64)v11,
+          (__int64 *)&v17,
+          (__int64)&v16,
+          (__int64)&v15,
+          (__int64)&v14,
+          (__int64)&v13,
+          (__int64)&v10,
+          (__int64)&v9,
+          (__int64)&v8,
+          (__int64)&v7,
+          (__int64)&v12);
+      }
+    }
+    ExFreePoolWithTag(v3, 'trpD');
+  }
+}

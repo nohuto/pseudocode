@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?SetUpPreviewTimer@CInputDialExperienceManager@@AEAAJXZ
+ * Callers:
+ *     ?RuntimeClassInitialize@CInputDialExperienceManager@@QEAAJPEAUIServiceProvider@@@Z
+ * Callees:
+ *     ?Info@InputDialTraceProvider@InputDial@@SAXPEBD0I0ZZ
+ *     ?Return_GetLastError@in1diag3@details@wil@@YAJPEAXIPEBD@Z
+ */
+
+__int64 __fastcall CInputDialExperienceManager::SetUpPreviewTimer(_QWORD *pv)
+{
+  PTP_TIMER ThreadpoolTimer; // rax
+  const char *v3; // r9
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  InputDial::InputDialTraceProvider::Info(
+    "shell\\twinui\\inputdial\\experiencemanager\\inputdialexperiencemanager.cpp",
+    "na",
+    1369,
+    "SetUpPreviewTimer");
+  pv[52] = 0LL;
+  ThreadpoolTimer = CreateThreadpoolTimer(lambda_6539f1c426dfff793c6e6981dbab57a3_::_lambda_invoker_cdecl_, pv, 0LL);
+  pv[52] = ThreadpoolTimer;
+  if ( ThreadpoolTimer )
+  {
+    return 0LL;
+  }
+  else
+  {
+    return wil::details::in1diag3::Return_GetLastError(
+             retaddr,
+             (void *)0x562,
+             (__int64)"shell\\twinui\\inputdial\\experiencemanager\\inputdialexperiencemanager.cpp",
+             v3);
+  }
+}

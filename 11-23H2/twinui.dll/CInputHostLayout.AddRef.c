@@ -1,0 +1,14 @@
+/*
+ * XREFs of ?AddRef@CInputHostLayout@@WII@EAAKXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?AddRef@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@VCImmersiveShellComponentWithGITSite@@UIDialogManager@@UIPrivilegedOperationsConsumer@@VFtmBase@23@@Details@WRL@Microsoft@@UEAAKXZ
+ */
+
+__int64 __fastcall CInputHostLayout::AddRef(__int64 a1, volatile int *a2)
+{
+  return Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithGITSite,IDialogManager,IPrivilegedOperationsConsumer,Microsoft::WRL::FtmBase>::AddRef(
+           a1 - 136,
+           a2);
+}

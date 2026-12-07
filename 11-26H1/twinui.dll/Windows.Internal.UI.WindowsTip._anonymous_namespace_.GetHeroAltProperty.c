@@ -1,0 +1,54 @@
+/*
+ * XREFs of Windows::Internal::UI::WindowsTip::_anonymous_namespace_::GetHeroAltProperty
+ * Callers:
+ *     Windows::Internal::UI::WindowsTip::_anonymous_namespace_::GetCreativeStepVisualDataFromStepObject
+ * Callees:
+ *     ??0hstring@param@winrt@@QEAA@QEBG@Z
+ *     ??1IAsyncAction@Foundation@Windows@winrt@@QEAA@XZ
+ *     ?GetNamedObject@?$consume_Windows_Data_Json_IJsonObject@UIJsonObject@Json@Data@Windows@winrt@@@impl@winrt@@QEBA@AEBUhstring@param@3@@Z
+ *     ?GetNamedString@?$consume_Windows_Data_Json_IJsonObject@UIJsonObject@Json@Data@Windows@winrt@@@impl@winrt@@QEBA@AEBUhstring@param@3@@Z
+ *     ?HasKey@?$consume_Windows_Foundation_Collections_IMap@UJsonObject@Json@Data@Windows@winrt@@Uhstring@5@UIJsonValue@2345@@impl@winrt@@QEBA@AEBUhstring@param@3@@Z
+ */
+
+// Hidden C++ exception states: #wind=1
+_QWORD *__fastcall Windows::Internal::UI::WindowsTip::_anonymous_namespace_::GetHeroAltProperty(
+        _QWORD *a1,
+        __int64 **a2)
+{
+  __int64 v5[4]; // [rsp+28h] [rbp-48h] BYREF
+  __int64 v6[5]; // [rsp+48h] [rbp-28h] BYREF
+  __int64 *v7; // [rsp+90h] [rbp+20h] BYREF
+
+  winrt::param::hstring::hstring((winrt::param::hstring *)v5, L"hero.alt");
+  if ( winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Data::Json::JsonObject,winrt::hstring,winrt::Windows::Data::Json::IJsonValue>::HasKey(
+         (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))a2,
+         v5) )
+  {
+    winrt::param::hstring::hstring((winrt::param::hstring *)v5, L"hero.alt");
+    winrt::impl::consume_Windows_Data_Json_IJsonObject<winrt::Windows::Data::Json::IJsonObject>::GetNamedObject(
+      a2,
+      &v7,
+      v5);
+    winrt::param::hstring::hstring((winrt::param::hstring *)v6, L"text");
+    if ( winrt::impl::consume_Windows_Foundation_Collections_IMap<winrt::Windows::Data::Json::JsonObject,winrt::hstring,winrt::Windows::Data::Json::IJsonValue>::HasKey(
+           (__int64 (__fastcall ****)(_QWORD, void *, __int64 *))&v7,
+           v6) )
+    {
+      winrt::param::hstring::hstring((winrt::param::hstring *)v6, L"text");
+      winrt::impl::consume_Windows_Data_Json_IJsonObject<winrt::Windows::Data::Json::IJsonObject>::GetNamedString(
+        &v7,
+        a1,
+        v6);
+    }
+    else
+    {
+      *a1 = 0LL;
+    }
+    winrt::Windows::Foundation::IAsyncAction::~IAsyncAction((winrt::Windows::Foundation::IAsyncAction *)&v7);
+  }
+  else
+  {
+    *a1 = 0LL;
+  }
+  return a1;
+}

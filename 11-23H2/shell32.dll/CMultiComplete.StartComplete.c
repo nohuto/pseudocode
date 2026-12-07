@@ -1,0 +1,60 @@
+/*
+ * XREFs of ?StartComplete@CMultiComplete@@UEAAJPEBG@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_EnsurePopup@CMultiComplete@@AEAAJXZ
+ *     ?_HidePopup@CMultiComplete@@AEAAXXZ
+ *     ?NeedSearch@CMCJobManager@@QEAAHPEBG@Z
+ *     ?StartEnum@CMCJobManager@@QEAAJPEAUIClassFactory@@@Z
+ *     ?StartSearch@CMCJobManager@@QEAAJPEAUIUnknown@@PEBUMCENUMRESULTS@@PEBG@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ *     McGenEventWrite_EtwEventWriteTransfer
+ */
+
+__int64 __fastcall CMultiComplete::StartComplete(CMultiComplete *this, const unsigned __int16 *a2)
+{
+  CMCJobManager *v2; // rsi
+  __int64 v5; // rcx
+  __int64 v6; // r8
+  __int64 v7; // rcx
+  int started; // edi
+  _DWORD *v9; // rax
+  _EVENT_DATA_DESCRIPTOR v11; // [rsp+30h] [rbp-38h] BYREF
+
+  v2 = (CMultiComplete *)((char *)this + 88);
+  if ( (unsigned int)CMCJobManager::NeedSearch((CMultiComplete *)((char *)this + 88), a2) )
+  {
+    if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
+    {
+      McGenEventWrite_EtwEventWriteTransfer(v5, &Properties_MultiComplete_Populate_Start, v6, 1u, &v11);
+    }
+    v7 = *((_QWORD *)this + 8);
+    if ( v7 )
+    {
+      (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v7 + 48LL))(v7, 1LL);
+    }
+  }
+  else
+  {
+    CMultiComplete::_HidePopup(this);
+  }
+  if ( *((_DWORD *)this + 54) || (started = CMCJobManager::StartEnum(v2, *((struct IUnknown **)this + 6)), started >= 0) )
+  {
+    started = CMCJobManager::StartSearch(v2, (struct IUnknown *)this, (CMultiComplete *)((char *)this + 176), a2);
+    if ( started == 1 )
+    {
+      v9 = (_DWORD *)*((_QWORD *)this + 25);
+      if ( v9 && *v9 )
+      {
+        CMultiComplete::_EnsurePopup(this);
+      }
+      else
+      {
+        CMultiComplete::_HidePopup(this);
+      }
+    }
+  }
+  return (unsigned int)started;
+}

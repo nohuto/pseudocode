@@ -1,0 +1,32 @@
+/*
+ * XREFs of BusApiBuildMIDIFunctionUnit
+ * Callers:
+ *     USBParseMIDIElement
+ * Callees:
+ *     BusApiBuildFunctionUnit
+ */
+
+__int64 __fastcall BusApiBuildMIDIFunctionUnit(
+        __int64 a1,
+        int a2,
+        __int64 a3,
+        __int64 a4,
+        unsigned int a5,
+        __int64 a6,
+        const WCHAR *a7,
+        int a8)
+{
+  __int64 result; // rax
+  _QWORD v9[3]; // [rsp+50h] [rbp-18h] BYREF
+
+  v9[0] = 0LL;
+  result = BusApiBuildFunctionUnit(a1, a2, 8, 0, 0, a5, a6, a7, 0, v9);
+  if ( (int)result >= 0 )
+  {
+    if ( v9[0] )
+    {
+      *(_DWORD *)(v9[0] + 64LL) = a8;
+    }
+  }
+  return result;
+}

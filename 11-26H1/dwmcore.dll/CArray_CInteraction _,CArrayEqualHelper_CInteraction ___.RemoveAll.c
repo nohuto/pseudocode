@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?RemoveAll@?$CArray@PEAVCInteraction@@V?$CArrayEqualHelper@PEAVCInteraction@@@@@@QEAAXXZ
+ * Callers:
+ *     ?ResetDefaultStateForAllInteractions@CInteraction@@SAXXZ
+ *     _dynamic_atexit_destructor_for__CInteraction::s_DefaultStateLockedInteractions__
+ * Callees:
+ *     ??3@YAXPEAX@Z
+ */
+
+void __fastcall CArray<CInteraction *,CArrayEqualHelper<CInteraction *>>::RemoveAll(__int64 a1)
+{
+  void *v2; // rcx
+
+  v2 = *(void **)a1;
+  if ( v2 )
+  {
+    operator delete(v2);
+    *(_QWORD *)a1 = 0LL;
+  }
+  *(_QWORD *)(a1 + 8) = 0LL;
+}

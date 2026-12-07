@@ -1,0 +1,32 @@
+/*
+ * XREFs of PopCoalescingCheck
+ * Callers:
+ *     PopScanIdleList
+ * Callees:
+ *     PopCheckForWork
+ *     PopGetPolicyWorker
+ */
+
+__int64 __fastcall PopCoalescingCheck(unsigned int a1, unsigned int a2, int a3)
+{
+  unsigned int v3; // ebx
+
+  v3 = a2;
+  if ( a1 )
+  {
+    if ( a3 )
+    {
+      if ( a2 > a1 )
+      {
+        return a1 / 0x3E8 + 1;
+      }
+    }
+    else if ( *(_QWORD *)&SharedUserData.InterruptTime.LowPart - PopCoalescingLastFlushTime >= 10000000
+                                                                                             * (unsigned __int64)(unsigned int)PopCoalescingFlushInterval )
+    {
+      PopGetPolicyWorker(32);
+      PopCheckForWork();
+    }
+  }
+  return v3;
+}

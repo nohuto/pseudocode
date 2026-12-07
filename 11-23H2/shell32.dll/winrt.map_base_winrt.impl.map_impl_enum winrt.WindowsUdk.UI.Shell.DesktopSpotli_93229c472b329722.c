@@ -1,0 +1,62 @@
+/*
+ * XREFs of ?Insert@?$map_base@U?$map_impl@W4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@Uhstring@6@V?$map@W4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@Uhstring@6@U?$less@W4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@@std@@V?$allocator@U?$pair@$$CBW4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@Uhstring@6@@std@@@9@@std@@Usingle_threaded_collection_base@impl@6@@impl@winrt@@W4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@3@Uhstring@3@@winrt@@QEAA_NAEBW4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@2@AEBUhstring@2@@Z
+ * Callers:
+ *     ?Insert@?$produce@U?$map_impl@W4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@Uhstring@6@V?$map@W4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@Uhstring@6@U?$less@W4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@@std@@V?$allocator@U?$pair@$$CBW4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@Uhstring@6@@std@@@9@@std@@Usingle_threaded_collection_base@impl@6@@impl@winrt@@U?$IMap@W4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@Uhstring@6@@Collections@Foundation@Windows@3@@impl@winrt@@UEAAHHPEAXPEA_N@Z
+ * Callees:
+ *     ??$_Emplace@AEBW4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@AEBUhstring@6@@?$_Tree@V?$_Tmap_traits@W4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@Uhstring@6@U?$less@W4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@@std@@V?$allocator@U?$pair@$$CBW4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@Uhstring@6@@std@@@9@$0A@@std@@@std@@IEAA?AU?$pair@PEAU?$_Tree_node@U?$pair@$$CBW4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@Uhstring@6@@std@@PEAX@std@@_N@1@AEBW4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@AEBUhstring@8@@Z
+ *     ??4hstring@winrt@@QEAAAEAU01@AEBU01@@Z
+ *     ?close@?$handle_type@Uhstring_traits@impl@winrt@@@winrt@@QEAAXXZ
+ *     __security_check_cookie
+ */
+
+// Hidden C++ exception states: #wind=1
+bool __fastcall winrt::map_base<winrt::impl::map_impl<enum winrt::WindowsUdk::UI::Shell::DesktopSpotlight::WallpaperAttribute,winrt::hstring,std::map<enum winrt::WindowsUdk::UI::Shell::DesktopSpotlight::WallpaperAttribute,winrt::hstring>,winrt::impl::single_threaded_collection_base>,enum winrt::WindowsUdk::UI::Shell::DesktopSpotlight::WallpaperAttribute,winrt::hstring>::Insert(
+        volatile signed __int32 *a1,
+        int *a2,
+        winrt::impl **a3)
+{
+  __int64 v5; // rcx
+  char v6; // bl
+  volatile signed __int32 **v7; // rcx
+  volatile signed __int32 *v8; // rax
+  bool v9; // bl
+  __int64 v11; // [rsp+20h] [rbp-38h] BYREF
+  char v12; // [rsp+28h] [rbp-30h]
+  volatile signed __int32 *v13; // [rsp+30h] [rbp-28h] BYREF
+  char v14; // [rsp+38h] [rbp-20h]
+
+  v14 = 0;
+  _InterlockedIncrement(a1);
+  v5 = (__int64)(a1 + 2);
+  if ( !a1 )
+  {
+    v5 = 48LL;
+  }
+  std::_Tree<std::_Tmap_traits<enum winrt::WindowsUdk::UI::Shell::DesktopSpotlight::WallpaperAttribute,winrt::hstring,std::less<enum winrt::WindowsUdk::UI::Shell::DesktopSpotlight::WallpaperAttribute>,std::allocator<std::pair<enum winrt::WindowsUdk::UI::Shell::DesktopSpotlight::WallpaperAttribute const,winrt::hstring>>,0>>::_Emplace<enum winrt::WindowsUdk::UI::Shell::DesktopSpotlight::WallpaperAttribute const &,winrt::hstring const &>(
+    (__int64 *)v5,
+    (__int64)&v11,
+    a2,
+    (__int64)a3,
+    v11);
+  v6 = v12;
+  if ( !v12 )
+  {
+    if ( v14 )
+    {
+      winrt::handle_type<winrt::impl::hstring_traits>::close(&v13);
+      v14 = 0;
+    }
+    v7 = (volatile signed __int32 **)(v11 + 40);
+    v8 = *(volatile signed __int32 **)(v11 + 40);
+    *(_QWORD *)(v11 + 40) = 0LL;
+    v13 = v8;
+    v14 = 1;
+    winrt::hstring::operator=(v7, a3);
+  }
+  v9 = v6 == 0;
+  if ( v14 )
+  {
+    winrt::handle_type<winrt::impl::hstring_traits>::close(&v13);
+  }
+  return v9;
+}

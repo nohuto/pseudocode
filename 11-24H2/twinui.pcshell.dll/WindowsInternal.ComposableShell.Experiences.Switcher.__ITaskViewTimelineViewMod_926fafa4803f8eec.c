@@ -1,0 +1,32 @@
+/*
+ * XREFs of ?CreateInstance@__ITaskViewTimelineViewModelFactory@Switcher@Experiences@ComposableShell@WindowsInternal@@UE$AAAPE$AAVTaskViewTimelineViewModel@2345@PE$AAVSwitchItemListViewModel@2345@PE$AAVVirtualDesktopBarElementViewModel@2345@@Z
+ * Callers:
+ *     ??0TaskViewTimelineViewModel@Switcher@Experiences@ComposableShell@WindowsInternal@@QE$AAA@PE$AAVSwitchItemListViewModel@1234@PE$AAVVirtualDesktopBarElementViewModel@1234@@Z
+ * Callees:
+ *     ?__abi_ThrowIfFailed@@YAXJ@Z
+ *     ?__abi_winrt_ptr_ctor@@YAPEAXQE$ADVObject@Platform@@@Z
+ *     ?__abi_winrt_ptr_dtor@@YAXQE$ADVObject@Platform@@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall WindowsInternal::ComposableShell::Experiences::Switcher::__ITaskViewTimelineViewModelFactory::CreateInstance(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3)
+{
+  int v3; // eax
+  __int64 v4; // rbx
+  CWin32ApplicationView *v6; // [rsp+40h] [rbp+8h] BYREF
+
+  v6 = 0LL;
+  v3 = (*(__int64 (__fastcall **)(__int64, __int64, __int64, CWin32ApplicationView **))(*(_QWORD *)a1 + 56LL))(
+         a1,
+         a2,
+         a3,
+         &v6);
+  __abi_ThrowIfFailed(v3);
+  v4 = __abi_winrt_ptr_ctor((__int64)v6);
+  __abi_winrt_ptr_dtor(v6);
+  return v4;
+}

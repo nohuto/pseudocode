@@ -1,0 +1,63 @@
+/*
+ * XREFs of imp_VfWdfRequestCompleteWithPriorityBoost
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_GetObjectFromHandle@FxObject@@SAPEAV1@PEAXPEAG@Z
+ *     ?FxObjectHandleGetPtr@@YAXPEAU_FX_DRIVER_GLOBALS@@PEAXGPEAPEAX@Z
+ *     ?GetObjectHandleUnchecked@FxObject@@IEAAPEAXXZ
+ *     __security_check_cookie
+ *     _guard_dispatch_icall_nop
+ *     McTemplateK0upp_EtwWriteTransfer
+ */
+
+void __fastcall imp_VfWdfRequestCompleteWithPriorityBoost(
+        _WDF_DRIVER_GLOBALS *DriverGlobals,
+        WDFREQUEST__ *Request,
+        int Status,
+        char PriorityBoost)
+{
+  __int64 v5; // rbx
+  _FX_DRIVER_GLOBALS *m_Globals; // rcx
+  __int64 v10; // r9
+  int (__fastcall *_Arg2)(WDFDRIVER__ *, WDFDEVICE_INIT *); // rsi
+  const void *Context; // rax
+  __int64 v13; // r10
+  _MCGEN_TRACE_CONTEXT *v14; // rcx
+  unsigned __int16 ObjectOffset; // [rsp+30h] [rbp-30h] BYREF
+  void *PPObject; // [rsp+38h] [rbp-28h] BYREF
+  _GUID Guid; // [rsp+40h] [rbp-20h] BYREF
+
+  v5 = 0LL;
+  PPObject = 0LL;
+  ObjectOffset = 0;
+  Guid = 0LL;
+  m_Globals = FxObject::_GetObjectFromHandle((unsigned __int64)Request, &ObjectOffset)->m_Globals;
+  if ( (m_Globals->FxEnhancedVerifierOptions & 0xF00000) != 0 )
+  {
+    _Arg2 = m_Globals->Driver->m_DriverDeviceAdd.Method;
+    FxObjectHandleGetPtr(m_Globals, (unsigned __int64)Request, 0x1008u, &PPObject);
+    if ( IoGetActivityIdIrp(*((PIRP *)PPObject + 19), &Guid) == STATUS_NOT_FOUND )
+    {
+      EtwActivityIdControl(3u, &Guid);
+      IoSetActivityIdIrp(*((PIRP *)PPObject + 19), &Guid);
+    }
+    if ( (Microsoft_Windows_DriverFrameworks_KernelMode_PerformanceEnableBits[0] & 1) != 0 )
+    {
+      if ( !*((_BYTE *)PPObject + 214) )
+      {
+        v5 = *((_QWORD *)PPObject + 31);
+      }
+      Context = (const void *)FxObject::GetObjectHandleUnchecked(*(FxObject **)(v5 + 96));
+      McTemplateK0upp_EtwWriteTransfer(
+        v14,
+        &FX_REQUEST_COMPLETE,
+        &Guid,
+        **(_BYTE **)(*(_QWORD *)(v13 + 152) + 184LL),
+        _Arg2,
+        Context);
+    }
+  }
+  LOBYTE(v10) = PriorityBoost;
+  WdfVersion.Functions.pfnWdfRequestCompleteWithPriorityBoost(DriverGlobals, Request, Status, v10);
+}

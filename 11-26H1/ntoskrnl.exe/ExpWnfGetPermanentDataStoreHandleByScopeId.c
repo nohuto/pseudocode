@@ -1,0 +1,62 @@
+/*
+ * XREFs of ExpWnfGetPermanentDataStoreHandleByScopeId
+ * Callers:
+ *     ExpWnfEnumeratePermanentDataStoreHandles
+ *     ExpWnfGetPermanentDataStore
+ * Callees:
+ *     ExpWnfGetNameStoreRegistryRoot
+ *     ExpWnfGetPermanentPerUserDataStoreHandle
+ *     RtlInitUnicodeString
+ *     ZwCreateKey
+ */
+
+int __fastcall ExpWnfGetPermanentDataStoreHandleByScopeId(
+        int a1,
+        int a2,
+        void *a3,
+        __int64 a4,
+        int a5,
+        int a6,
+        HANDLE *KeyHandle)
+{
+  int result; // eax
+  NTSTATUS v8; // eax
+  int v9; // ecx
+  void *v10; // [rsp+40h] [rbp-11h] BYREF
+  UNICODE_STRING DestinationString; // [rsp+48h] [rbp-9h] BYREF
+  OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+58h] [rbp+7h] BYREF
+
+  v10 = 0LL;
+  memset(&ObjectAttributes, 0, 44);
+  DestinationString = 0LL;
+  if ( a5 )
+  {
+    return a6 != 0 ? -1073741822 : -1073741772;
+  }
+  if ( (a1 & 0xFFFFFFFB) != 0 )
+  {
+    if ( a1 == 2 && !a2 )
+    {
+      return ExpWnfGetPermanentPerUserDataStoreHandle(a3, KeyHandle);
+    }
+    return a6 != 0 ? -1073741822 : -1073741772;
+  }
+  result = ExpWnfGetNameStoreRegistryRoot(1, (volatile signed __int64 *)&v10);
+  if ( result >= 0 )
+  {
+    RtlInitUnicodeString(&DestinationString, L"Data");
+    ObjectAttributes.RootDirectory = v10;
+    ObjectAttributes.ObjectName = &DestinationString;
+    ObjectAttributes.Length = 48;
+    ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE;
+    *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+    v8 = ZwCreateKey(KeyHandle, KEY_ALL_ACCESS, &ObjectAttributes, 0, 0LL, 0, 0LL);
+    v9 = 0;
+    if ( v8 < 0 )
+    {
+      return v8;
+    }
+    return v9;
+  }
+  return result;
+}

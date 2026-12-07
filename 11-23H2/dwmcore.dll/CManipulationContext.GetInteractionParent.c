@@ -1,0 +1,14 @@
+/*
+ * XREFs of ?GetInteractionParent@CManipulationContext@@UEBAPEAUIInteractionResource@@AEBU2@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+struct IInteractionResource *__fastcall CManipulationContext::GetInteractionParent(
+        CManipulationContext *this,
+        const struct IInteractionResource *a2)
+{
+  return (struct IInteractionResource *)(*(__int64 (__fastcall **)(const struct IInteractionResource *))(*(_QWORD *)a2 + 96LL))(a2);
+}

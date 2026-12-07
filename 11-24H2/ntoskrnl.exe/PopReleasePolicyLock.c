@@ -1,0 +1,121 @@
+/*
+ * XREFs of PopReleasePolicyLock
+ * Callers:
+ *     NtInitiatePowerAction
+ *     NtPowerInformation
+ *     NtSetSystemPowerState
+ *     NtSetThreadExecutionState
+ *     PdcPoCurrentPdcPhase
+ *     PdcPoLowPower
+ *     PdcPoNetworkResiliency
+ *     PdcPoReportButton
+ *     PdcPoReportLidState
+ *     PdcPoResiliencyClient
+ *     PdcPoSetPowerAction
+ *     PdcPoVerifyActionPolicy
+ *     PdcPoVerifyPowerState
+ *     PoInitHiberServices
+ *     PoInitSystem
+ *     PopAdaptiveStandbyActionWorker
+ *     PopAdaptiveUpdateIdleContextWorker
+ *     PopAllowAwayModeSettingCallback
+ *     PopBatteryAdd
+ *     PopBatteryAlarmPowerSettingCallback
+ *     PopBatteryApplyCompositeState
+ *     PopBatteryRemove
+ *     PopBatteryUpdateCompositeInformation
+ *     PopBatteryUpdateTestExempt
+ *     PopBatteryWorker
+ *     PopCaptureSleepStudyStatistics
+ *     PopCheckAndHandleThermalConditions
+ *     PopCoalescingCallbackWorker
+ *     PopCoalescingNotify
+ *     PopCoalescingPowerSettingCallback
+ *     PopConsoleLockPowerSettingCallback
+ *     PopDeepSleepPowerSettingCallback
+ *     PopDiagTraceControlCallback
+ *     PopDiagTracePreSleepNotification
+ *     PopDirectedDripsInitializeBroadcast
+ *     PopDripsWatchdogCallbackWorker
+ *     PopEvaluateInputSuppressionAction
+ *     PopExternalMonitorUpdatedWorker
+ *     PopHardDiskPowerSettingCallback
+ *     PopIdleAoAcDozeToS4
+ *     PopIdleCsStateChanged
+ *     PopIdleGlobalUserPresenceCallback
+ *     PopInitPlatformSettings
+ *     PopIssueActionRequest
+ *     PopMonitorInvocation
+ *     PopNetConnectivityInStandbyCallback
+ *     PopNetDisconnectedStandbyModeCallback
+ *     PopNetEvaluationWorkerCallback
+ *     PopNetRefreshTimerWorkerCallback
+ *     PopNetResiliencyPhaseStateChanged
+ *     PopNetSetResiliencyPhaseBias
+ *     PopNetUpdateStandbyRequest
+ *     PopNetWnfLowPowerEpochCallback
+ *     PopNotifyPolicyDevice
+ *     PopPdcCsCheckSystemVolumeDevice
+ *     PopPdcCsDeviceNotification
+ *     PopPdcRegister
+ *     PopPdcUpdateDeviceCompliance
+ *     PopPolicyDeviceHandleWakeAlarmNotification
+ *     PopPolicyWorkerAction
+ *     PopPolicyWorkerActionPromote
+ *     PopPowerAggregatorDisengageAggressiveStandbyActions
+ *     PopPowerAggregatorDozeTimerWorker
+ *     PopPowerAggregatorEngageAggressiveStandbyActions
+ *     PopPowerAggregatorEnterScreenOff
+ *     PopPowerAggregatorNotifyAcDcStateChange
+ *     PopPowerAggregatorNotifyPdcPhaseState
+ *     PopPowerAggregatorScreenOffEnterStateHandler
+ *     PopPowerButtonSettingCallback
+ *     PopPowerInformationInternal
+ *     PopPowerRequestCallbackExecutionRequired
+ *     PopPowerSourceChangeCallback
+ *     PopPreCriticalBatteryNotify
+ *     PopRecalculateCBTriggerLevels
+ *     PopRecordLidStateWorker
+ *     PopS0LowPowerIdleInfo
+ *     PopSleepPowerSettingCallback
+ *     PopSleepstudyStartNextSession
+ *     PopSmartSuspendMakePredictions
+ *     PopSwitchForcedShutdownSettingCallback
+ *     PopSwitchUpdateUserShutdownScenarioState
+ *     PopThermalStateTransitionWorker
+ *     PopThermalZoneAdd
+ *     PopThermalZoneRemove
+ *     PopTransitionSystemPowerStateEx
+ *     PopUnlockAfterSleepWorker
+ *     PopUpdateExternalDisplayState
+ *     PopUpdateOverThrottledCount
+ *     PopUpdateUpgradeInProgress
+ *     PopUsb4DisplayPresenceUpdatedWorker
+ *     PopUserPresencePredictionModeCallback
+ *     PopUserPresentSetWorker
+ *     PopVideoBrightnessSettingsCallback
+ *     PopVideoPowerSettingCallback
+ *     PopWatchdogInit
+ *     PopWnfAudioCallback
+ *     PopWnfHibernatePolicyCallback
+ *     PopWnfSprActiveSessionChangeCallback
+ *     PopWnfUsb4DisplayPresenceCallback
+ *     PopWnfUserAwayPredictionCallback
+ *     PoSetSystemState
+ *     PoSetUserPresent
+ *     PoTtmInitiatePowerStateTransition
+ * Callees:
+ *     ExReleaseResourceLite
+ *     KeLeaveCriticalRegion
+ *     PopCheckForWork
+ *     PsBoostThreadIo
+ */
+
+void PopReleasePolicyLock()
+{
+  PopPolicyLockThread = 0LL;
+  ExReleaseResourceLite(&PopPolicyLock);
+  PopCheckForWork();
+  KeLeaveCriticalRegion();
+  PsBoostThreadIo((__int64)KeGetCurrentThread(), 1);
+}

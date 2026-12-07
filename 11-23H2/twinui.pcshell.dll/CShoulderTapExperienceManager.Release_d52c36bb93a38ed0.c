@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?Release@CShoulderTapExperienceManager@@UEAAKXZ
+ * Callers:
+ *     ?Release@CShoulderTapExperienceManager@@W7EAAKXZ
+ * Callees:
+ *     ?Release@?$RuntimeClassImpl@U?$RuntimeClassFlags@$02@WRL@Microsoft@@$00$00$0A@UIShoulderTapExperienceManager@Experience@Shell@Internal@Windows@@@Details@WRL@Microsoft@@UEAAKXZ
+ */
+
+// attributes: thunk
+__int64 __fastcall CShoulderTapExperienceManager::Release(__int64 this)
+{
+  return Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Internal::Shell::Experience::IShoulderTapExperienceManager>::Release(this);
+}

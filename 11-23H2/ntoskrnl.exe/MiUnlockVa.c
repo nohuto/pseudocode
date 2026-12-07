@@ -1,0 +1,20 @@
+/*
+ * XREFs of MiUnlockVa
+ * Callers:
+ *     MiMakeVaRangeNoAccess
+ *     MiSetProtectionOnSection
+ *     NtLockVirtualMemory
+ *     NtUnlockVirtualMemory
+ * Callees:
+ *     MI_READ_PTE_LOCK_FREE
+ *     MiUnlockWsle
+ */
+
+void __fastcall MiUnlockVa(__int64 a1, unsigned __int64 a2)
+{
+  unsigned __int64 v4; // rax
+  __int64 v5; // r9
+
+  v4 = MI_READ_PTE_LOCK_FREE(((a2 >> 9) & 0x7FFFFFFFF8LL) - 0x98000000000LL);
+  MiUnlockWsle(a1, a2, 48 * ((v4 >> 12) & 0xFFFFFFFFFFLL) - 0x220000000000LL, v5);
+}

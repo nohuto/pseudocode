@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?IsCompactOverlayModeSupported@CompactOverlayPositioner@@UEAAJPEAUIApplicationView@@PEAH@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?IsPPIEdition@@YA_NXZ
+ */
+
+__int64 __fastcall CompactOverlayPositioner::IsCompactOverlayModeSupported(
+        CompactOverlayPositioner *this,
+        struct IApplicationView *a2,
+        int *a3)
+{
+  BOOL v4; // ecx
+  __int64 result; // rax
+
+  v4 = !IsPPIEdition();
+  result = 0LL;
+  *a3 = v4;
+  return result;
+}

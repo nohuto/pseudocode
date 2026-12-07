@@ -1,0 +1,15 @@
+/*
+ * XREFs of ??_GDXGPROCESSSHAREDACCESS@@QEAAPEAXI@Z
+ * Callers:
+ *     ?ConfigureSharedResourceHelper@DXGDEVICE@@QEAAJEPEAXPEAVDXGSHAREDRESOURCE@@EH@Z
+ * Callees:
+ *     ??1DXGPROCESSSHAREDACCESS@@QEAA@XZ
+ *     ??3@YAXPEAX@Z
+ */
+
+DXGPROCESSSHAREDACCESS *__fastcall DXGPROCESSSHAREDACCESS::`scalar deleting destructor'(DXGPROCESSSHAREDACCESS *this)
+{
+  DXGPROCESSSHAREDACCESS::~DXGPROCESSSHAREDACCESS(this);
+  operator delete(this);
+  return this;
+}

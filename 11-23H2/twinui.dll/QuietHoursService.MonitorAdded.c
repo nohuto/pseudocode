@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?MonitorAdded@QuietHoursService@@UEAAJPEAUIImmersiveMonitor@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?SubscribeToMonitorEvents@QuietHoursService@@AEAAJPEAUIImmersiveMonitor@@@Z
+ */
+
+__int64 __fastcall QuietHoursService::MonitorAdded(__int64 **this, IUnknown *a2)
+{
+  int v2; // eax
+  unsigned int v3; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  v2 = QuietHoursService::SubscribeToMonitorEvents(this - 13, a2);
+  v3 = v2;
+  if ( v2 >= 0 )
+  {
+    return 0LL;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    240LL,
+    (__int64)"shell\\twinui\\quiethoursservice\\lib\\quiethoursservice.cpp",
+    (const char *)(unsigned int)v2);
+  return v3;
+}

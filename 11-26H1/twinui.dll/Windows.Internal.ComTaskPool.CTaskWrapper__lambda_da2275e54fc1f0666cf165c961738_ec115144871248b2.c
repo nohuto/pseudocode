@@ -1,0 +1,18 @@
+/*
+ * XREFs of Windows::Internal::ComTaskPool::CTaskWrapper__lambda_da2275e54fc1f0666cf165c961738c3f___::_CTaskWrapper__lambda_da2275e54fc1f0666cf165c961738c3f___
+ * Callers:
+ *     Windows::Internal::ComTaskPool::CTaskWrapper__lambda_da2275e54fc1f0666cf165c961738c3f___::_scalar_deleting_destructor_
+ * Callees:
+ *     ??1?$_Func_class@X$$V@std@@QEAA@XZ
+ */
+
+__int64 __fastcall Windows::Internal::ComTaskPool::CTaskWrapper__lambda_da2275e54fc1f0666cf165c961738c3f___::_CTaskWrapper__lambda_da2275e54fc1f0666cf165c961738c3f___(
+        __int64 a1,
+        __int64 a2)
+{
+  __int64 result; // rax
+
+  result = std::_Func_class<void,>::~_Func_class<void,>(a1 + 16, a2);
+  *(_DWORD *)(a1 + 12) = -1073741823;
+  return result;
+}

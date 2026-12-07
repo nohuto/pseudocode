@@ -1,0 +1,69 @@
+/*
+ * XREFs of ?wstring_to_string@util@cereal@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEBV?$basic_string_view@GU?$char_traits@G@std@@@4@@Z
+ * Callers:
+ *     ?saveValue@JSONOutputArchive@cereal@@QEAAXAEBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@Z
+ * Callees:
+ *     ??0Exception@cereal@@QEAA@PEBD@Z
+ *     ?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@_KD@Z
+ *     _CxxThrowException_0
+ */
+
+// Hidden C++ exception states: #wind=1
+void **__fastcall cereal::util::wstring_to_string(void **Src, __int64 a2)
+{
+  int v4; // eax
+  __int64 v5; // r8
+  void *cbMultiByte; // rdi
+  _QWORD *v7; // rax
+  CHAR *lpMultiByteStr; // rax
+  _BYTE pExceptionObject[24]; // [rsp+48h] [rbp-20h] BYREF
+
+  *Src = 0LL;
+  Src[2] = 0LL;
+  Src[3] = (void *)15;
+  *(_BYTE *)Src = 0;
+  if ( *(_QWORD *)(a2 + 8) )
+  {
+    v4 = WideCharToMultiByte(0xFDE9u, 0, *(LPCWCH *)a2, *(_DWORD *)(a2 + 8), 0LL, 0, 0LL, 0LL);
+    cbMultiByte = (void *)v4;
+    if ( v4 > 0 )
+    {
+      if ( v4 > (unsigned __int64)Src[2] )
+      {
+        std::string::append(Src, v4 - (_QWORD)Src[2], v5);
+      }
+      else
+      {
+        v7 = Src;
+        if ( (unsigned __int64)Src[3] >= 0x10 )
+        {
+          v7 = *Src;
+        }
+        Src[2] = cbMultiByte;
+        *((_BYTE *)cbMultiByte + (_QWORD)v7) = 0;
+      }
+      lpMultiByteStr = (CHAR *)Src;
+      if ( (unsigned __int64)Src[3] >= 0x10 )
+      {
+        lpMultiByteStr = (CHAR *)*Src;
+      }
+      LODWORD(cbMultiByte) = WideCharToMultiByte(
+                               0xFDE9u,
+                               0,
+                               *(LPCWCH *)a2,
+                               *(_DWORD *)(a2 + 8),
+                               lpMultiByteStr,
+                               (int)cbMultiByte,
+                               0LL,
+                               0LL);
+    }
+    if ( !(_DWORD)cbMultiByte )
+    {
+      cereal::Exception::Exception(
+        (cereal::Exception *)pExceptionObject,
+        "String conversion failed to convert a non-empty Unicode string to ANSI.");
+      throw (cereal::Exception *)pExceptionObject;
+    }
+  }
+  return Src;
+}

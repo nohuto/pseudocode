@@ -1,0 +1,370 @@
+/*
+ * XREFs of ?_WndProc@CEdgeUiInput@@AEAA_JI_K_J_N@Z
+ * Callers:
+ *     ?ForwardMessage@CEdgeUiInput@@UEAA_JI_K_J@Z
+ *     ?s_WndProc@CEdgeUiInput@@CA_JPEAUHWND__@@I_K_J@Z
+ * Callees:
+ *     ??$As@UIEdgeUiInputCallback@@@?$ComPtr@UIUnknown@@@WRL@Microsoft@@QEBAJV?$ComPtrRef@V?$ComPtr@UIEdgeUiInputCallback@@@WRL@Microsoft@@@Details@12@@Z
+ *     ?_CancelMouseDrag@CEdgeUiInput@@AEAAJXZ
+ *     ?_CancelTouchDrag@CEdgeUiInput@@AEAAJXZ
+ *     ?_GetCornerOrEdge@CEdgeUiInput@@AEAA?AW4EDGEUI_CORNEROREDGE@@_N@Z
+ *     ?_IsCurrentInputFromMouseOrPen@CEdgeUiInput@@AEAAHXZ
+ *     ?_IsPointerForEdgeInputRegisteredDevice@CEdgeUiInput@@AEAAHI@Z
+ *     ?_OnMouseDown@CEdgeUiInput@@AEAAXUtagPOINT@@_N@Z
+ *     ?_OnMouseHover@CEdgeUiInput@@AEAAXUtagPOINT@@@Z
+ *     ?_OnMouseLeave@CEdgeUiInput@@AEAAXXZ
+ *     ?_OnMouseMove@CEdgeUiInput@@AEAAXUtagPOINT@@_N1@Z
+ *     ?_OnMouseUp@CEdgeUiInput@@AEAAXUtagPOINT@@@Z
+ *     ?_OnPointerDown@CEdgeUiInput@@AEAAXIUtagPOINT@@_N@Z
+ *     ?_OnPointerUp@CEdgeUiInput@@AEAAXIUtagPOINT@@@Z
+ *     ?_OnPointerUpdate@CEdgeUiInput@@AEAAXIUtagPOINT@@@Z
+ *     ?_SampleInput@CEdgeUiInput@@AEAAXXZ
+ *     ?_SetInputObservation@CEdgeUiInput@@AEAAX_N@Z
+ *     ?_SetTemporaryDisableTimer@CEdgeUiInput@@AEAAX_NI@Z
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=3
+LRESULT __fastcall CEdgeUiInput::_WndProc(
+        CEdgeUiInput *this,
+        UINT Msg,
+        WPARAM wParam,
+        unsigned __int64 pszStr1,
+        char a5)
+{
+  __int64 v9; // rdi
+  void *v11; // rcx
+  IDropTarget *v12; // rdx
+  unsigned int v13; // r12d
+  char v14; // bl
+  __int64 v15; // rcx
+  unsigned __int64 v16; // r15
+  char v17; // bl
+  char *v18; // rdx
+  char *v19; // rdx
+  char *v20; // rdx
+  char *v21; // rdx
+  void *ppvOut; // [rsp+30h] [rbp-40h] BYREF
+  _QWORD v23[3]; // [rsp+38h] [rbp-38h] BYREF
+  tagTRACKMOUSEEVENT EventTrack; // [rsp+50h] [rbp-20h] BYREF
+  int v25; // [rsp+A8h] [rbp+38h] BYREF
+
+  v9 = 0LL;
+  if ( Msg == 675 )
+  {
+    if ( *((_DWORD *)this + 34) == 8 )
+    {
+      v25 = 1;
+      v23[0] = 17LL;
+      v23[1] = &v25;
+      v23[2] = 4LL;
+      SetWindowCompositionAttribute(*((_QWORD *)this + 18), (__int64)v23);
+    }
+    if ( *((_QWORD *)this + 14) && !*((_QWORD *)this + 22) )
+    {
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 14);
+    }
+    *(_WORD *)((char *)this + 155) = 0;
+    *(_QWORD *)&EventTrack.dwHoverTime = 0LL;
+    EventTrack.cbSize = 24;
+    EventTrack.dwFlags = -2147483645;
+    EventTrack.hwndTrack = (HWND)*((_QWORD *)this + 18);
+    TrackMouseEvent(&EventTrack);
+    ppvOut = 0LL;
+    if ( (int)Microsoft::WRL::ComPtr<IUnknown>::As<IEdgeUiInputCallback>(
+                (__int64 (__fastcall ****)(__int64, _DWORD *, __int64 *, __int64))this + 2,
+                (__int64 *)&ppvOut) >= 0 )
+    {
+      v21 = (char *)this + 24;
+      if ( !this )
+      {
+        v21 = 0LL;
+      }
+      (*(void (__fastcall **)(void *, char *))(*(_QWORD *)ppvOut + 112LL))(ppvOut, v21);
+    }
+    v11 = ppvOut;
+    if ( ppvOut )
+    {
+      ppvOut = 0LL;
+      (*(void (__fastcall **)(void *))(*(_QWORD *)v11 + 16LL))(v11);
+    }
+    goto LABEL_11;
+  }
+  if ( Msg == 26 )
+  {
+    if ( !*((_DWORD *)this + 34)
+      && pszStr1
+      && (CompareStringOrdinal((LPCWCH)pszStr1, -1, L"SettingsCacheChangeMessage", -1, 1) == 2
+       || !StrCmpICW((LPCWSTR)pszStr1, L"ConvertibleSlateMode")) )
+    {
+      ppvOut = 0LL;
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvOut);
+      if ( IUnknown_QueryService(
+             *((IUnknown **)this + 2),
+             (const GUID *const)&SID_EdgeUi,
+             &GUID_6e6c3c52_5a5e_4b4b_a0f8_7fe12621a93e,
+             &ppvOut) >= 0 )
+      {
+        (*(void (__fastcall **)(void *, _QWORD))(*(_QWORD *)ppvOut + 40LL))(ppvOut, 0LL);
+      }
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvOut);
+    }
+    goto LABEL_11;
+  }
+  if ( Msg > 0x200 )
+  {
+    switch ( Msg )
+    {
+      case 0x201u:
+        LODWORD(ppvOut) = (__int16)pszStr1;
+        HIDWORD(ppvOut) = SWORD1(pszStr1);
+        if ( (unsigned int)CEdgeUiInput::_IsCurrentInputFromMouseOrPen(this) )
+        {
+          if ( a5 && *((_DWORD *)this + 34) <= 1u )
+          {
+            CEdgeUiInput::_OnPointerDown(this, 1u, (struct tagPOINT)ppvOut, 1);
+            ppvOut = 0LL;
+            if ( (int)Microsoft::WRL::ComPtr<IUnknown>::As<IEdgeUiInputCallback>(
+                        (__int64 (__fastcall ****)(__int64, _DWORD *, __int64 *, __int64))this + 2,
+                        (__int64 *)&ppvOut) >= 0 )
+            {
+              v18 = (char *)this + 24;
+              if ( !this )
+              {
+                v18 = 0LL;
+              }
+              (*(void (__fastcall **)(void *, char *))(*(_QWORD *)ppvOut + 48LL))(ppvOut, v18);
+            }
+LABEL_82:
+            CEdgeUiInput::_CancelTouchDrag(this);
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
+          }
+          else
+          {
+            CEdgeUiInput::_OnMouseDown(this, (struct tagPOINT)ppvOut, a5);
+          }
+        }
+        else
+        {
+          CEdgeUiInput::_OnMouseMove(this, (struct tagPOINT)ppvOut);
+        }
+        break;
+      case 0x202u:
+        if ( (unsigned int)CEdgeUiInput::_IsCurrentInputFromMouseOrPen(this) )
+        {
+          LODWORD(ppvOut) = (__int16)pszStr1;
+          HIDWORD(ppvOut) = SWORD1(pszStr1);
+          CEdgeUiInput::_OnMouseUp(this, (struct tagPOINT)ppvOut);
+        }
+        return v9;
+      case 0x215u:
+        if ( *((_BYTE *)this + 152) )
+        {
+          if ( *((_QWORD *)this + 14) )
+          {
+            ppvOut = 0LL;
+            if ( (int)Microsoft::WRL::ComPtr<IUnknown>::As<IEdgeUiInputCallback>(
+                        (__int64 (__fastcall ****)(__int64, _DWORD *, __int64 *, __int64))this + 2,
+                        (__int64 *)&ppvOut) >= 0 )
+            {
+              v20 = (char *)this + 24;
+              if ( !this )
+              {
+                v20 = 0LL;
+              }
+              (*(void (__fastcall **)(void *, char *))(*(_QWORD *)ppvOut + 96LL))(ppvOut, v20);
+            }
+            Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppvOut);
+          }
+          CEdgeUiInput::_CancelMouseDrag(this);
+        }
+        return v9;
+      case 0x23Du:
+        CEdgeUiInput::_SetTemporaryDisableTimer((HWND *)this, 1, (unsigned __int16)pszStr1);
+        goto LABEL_11;
+      case 0x241u:
+      case 0x242u:
+      case 0x243u:
+      case 0x249u:
+      case 0x24Au:
+      case 0x24Bu:
+      case 0x24Du:
+      case 0x24Eu:
+      case 0x24Fu:
+        if ( !(unsigned int)CEdgeUiInput::_IsPointerForEdgeInputRegisteredDevice(this, (unsigned __int16)wParam) )
+        {
+          goto LABEL_11;
+        }
+        return v9;
+      case 0x245u:
+        v13 = (unsigned __int16)wParam;
+        if ( !(unsigned int)CEdgeUiInput::_IsPointerForEdgeInputRegisteredDevice(this, (unsigned __int16)wParam)
+          || (unsigned int)CEdgeUiInput::_GetCornerOrEdge((__int64)this, 0) != -1 )
+        {
+          goto LABEL_11;
+        }
+        LODWORD(ppvOut) = (__int16)pszStr1;
+        v16 = pszStr1 >> 16;
+        HIDWORD(ppvOut) = (__int16)v16;
+        if ( *((_DWORD *)this + 50) != (_DWORD)ppvOut || *((_DWORD *)this + 51) != (__int16)v16 )
+        {
+          *((_QWORD *)this + 25) = ppvOut;
+          ScreenToClient(*((HWND *)this + 18), (LPPOINT)&ppvOut);
+          v17 = *((_BYTE *)this + 154);
+          CEdgeUiInput::_OnPointerUpdate(this, (unsigned __int16)wParam, (struct tagPOINT)ppvOut);
+          if ( *((_DWORD *)this + 34) == 2 && !v17 && *((_BYTE *)this + 154) && *((_QWORD *)this + 12) )
+          {
+            goto LABEL_63;
+          }
+        }
+        return v9;
+      case 0x246u:
+        v13 = (unsigned __int16)wParam;
+        if ( !(unsigned int)CEdgeUiInput::_IsPointerForEdgeInputRegisteredDevice(this, (unsigned __int16)wParam)
+          || (unsigned int)CEdgeUiInput::_GetCornerOrEdge((__int64)this, 0) != -1 )
+        {
+          goto LABEL_11;
+        }
+        LODWORD(ppvOut) = (__int16)pszStr1;
+        HIDWORD(ppvOut) = SWORD1(pszStr1);
+        *((_DWORD *)this + 51) = 0x80000000;
+        *((_DWORD *)this + 50) = 0x80000000;
+        v14 = a5;
+        if ( !a5 )
+        {
+          v15 = *((_QWORD *)this + 15);
+          if ( v15 )
+          {
+            v14 = (*(unsigned __int8 (__fastcall **)(__int64, void *))(*(_QWORD *)v15 + 40LL))(v15, ppvOut) != 0;
+          }
+        }
+        ScreenToClient(*((HWND *)this + 18), (LPPOINT)&ppvOut);
+        CEdgeUiInput::_OnPointerDown(this, (unsigned __int16)wParam, (struct tagPOINT)ppvOut, v14);
+        if ( *((_BYTE *)this + 153) && *((_QWORD *)this + 12) && *((_DWORD *)this + 34) <= 1u )
+        {
+LABEL_63:
+          DwmShowContact(v13, 0LL);
+        }
+        return v9;
+      case 0x247u:
+        if ( !(unsigned int)CEdgeUiInput::_IsPointerForEdgeInputRegisteredDevice(this, (unsigned __int16)wParam)
+          || (unsigned int)CEdgeUiInput::_GetCornerOrEdge((__int64)this, 0) != -1 )
+        {
+          goto LABEL_11;
+        }
+        LODWORD(ppvOut) = (__int16)pszStr1;
+        HIDWORD(ppvOut) = SWORD1(pszStr1);
+        ScreenToClient(*((HWND *)this + 18), (LPPOINT)&ppvOut);
+        CEdgeUiInput::_OnPointerUp(this, (unsigned __int16)wParam, (struct tagPOINT)ppvOut);
+        return v9;
+      case 0x24Cu:
+        if ( !*((_BYTE *)this + 153) )
+        {
+          return v9;
+        }
+        ppvOut = 0LL;
+        if ( (int)Microsoft::WRL::ComPtr<IUnknown>::As<IEdgeUiInputCallback>(
+                    (__int64 (__fastcall ****)(__int64, _DWORD *, __int64 *, __int64))this + 2,
+                    (__int64 *)&ppvOut) >= 0 )
+        {
+          v19 = (char *)this + 24;
+          if ( !this )
+          {
+            v19 = 0LL;
+          }
+          (*(void (__fastcall **)(void *, char *))(*(_QWORD *)ppvOut + 48LL))(ppvOut, v19);
+        }
+        goto LABEL_82;
+      case 0x2A1u:
+        LODWORD(ppvOut) = (__int16)pszStr1;
+        HIDWORD(ppvOut) = SWORD1(pszStr1);
+        CEdgeUiInput::_OnMouseHover((HWND *)this, (struct tagPOINT)ppvOut);
+        goto LABEL_11;
+      case 0x2CCu:
+        return 65537LL;
+      default:
+        goto LABEL_10;
+    }
+  }
+  else if ( Msg == 512 )
+  {
+    if ( (unsigned int)CEdgeUiInput::_IsCurrentInputFromMouseOrPen(this)
+      && (*((_BYTE *)this + 152) || (wParam & 0x13) == 0) )
+    {
+      LODWORD(ppvOut) = (__int16)pszStr1;
+      HIDWORD(ppvOut) = SWORD1(pszStr1);
+      CEdgeUiInput::_OnMouseMove(this, (struct tagPOINT)ppvOut);
+    }
+  }
+  else
+  {
+    if ( Msg > 0x14 )
+    {
+      if ( Msg == 33 )
+      {
+        return 3LL;
+      }
+      if ( Msg == 275 )
+      {
+        if ( wParam == *((_QWORD *)this + 22) )
+        {
+          CEdgeUiInput::_SampleInput((tagPOINT *)this);
+        }
+        else if ( wParam == *((_QWORD *)this + 23) )
+        {
+          CEdgeUiInput::_SetTemporaryDisableTimer((HWND *)this, 0, 0);
+        }
+        goto LABEL_11;
+      }
+    }
+    else
+    {
+      switch ( Msg )
+      {
+        case 0x14u:
+          return 1LL;
+        case 1u:
+          SetPropW(*((HWND *)this + 18), L"UIA_WindowVisibilityOverridden", HANDLE_FLAG_PROTECT_FROM_CLOSE);
+          v12 = (IDropTarget *)((char *)this + 40);
+          if ( !this )
+          {
+            v12 = 0LL;
+          }
+          RegisterDragDrop(*((HWND *)this + 18), v12);
+          goto LABEL_11;
+        case 2u:
+          if ( *((_QWORD *)this + 22) )
+          {
+            CEdgeUiInput::_SetInputObservation((HWND *)this, 0);
+          }
+          RevokeDragDrop(*((HWND *)this + 18));
+          goto LABEL_11;
+        case 5u:
+          if ( IsIconic(*((HWND *)this + 18)) )
+          {
+            ShowWindow(*((HWND *)this + 18), 4);
+          }
+          goto LABEL_11;
+      }
+    }
+LABEL_10:
+    if ( Msg != CEdgeUiInput::s_WM_MouseLeftChildEdgy )
+    {
+LABEL_11:
+      if ( !a5 )
+      {
+        return DefWindowProcW(*((HWND *)this + 18), Msg, wParam, pszStr1);
+      }
+      return v9;
+    }
+    ppvOut = 0LL;
+    GetPhysicalCursorPos((LPPOINT)&ppvOut);
+    if ( *((HWND *)this + 18) != WindowFromPhysicalPoint((POINT)ppvOut) && GetCapture() != *((HWND *)this + 18) )
+    {
+      CEdgeUiInput::_OnMouseLeave(this);
+    }
+  }
+  return v9;
+}

@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?_GetFormatInfoDeviceInfo@CFormatEngine@@AEAAXXZ
+ * Callers:
+ *     ?PopulateFormatInfo@CFormatEngine@@QEAAJPEAGKPEAH@Z
+ * Callees:
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+void __fastcall CFormatEngine::_GetFormatInfoDeviceInfo(CFormatEngine *this)
+{
+  __int128 v2; // [rsp+20h] [rbp-28h] BYREF
+
+  v2 = 0LL;
+  if ( (*((unsigned __int8 (__fastcall **)(char *, __int128 *, __int64))this + 7))((char *)this + 670, &v2, 16LL) )
+  {
+    if ( *((_DWORD *)this + 209) )
+    {
+      *((_QWORD *)this + 86) = *((_QWORD *)&v2 + 1) * DWORD1(v2);
+    }
+    *((_DWORD *)this + 210) = v2 & 0x80;
+  }
+}

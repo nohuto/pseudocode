@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?_CheckDragStartBounds@CDragVisual@@AEAAXXZ
+ * Callers:
+ *     ?_UpdateThumbnailRect@CDragVisual@@AEAA_NAEBUCRect@Geometry@@@Z
+ *     ?SetDragStartPosition@CDragVisual@@UEAAXUtagPOINT@@@Z
+ * Callees:
+ *     __security_check_cookie
+ */
+
+void __fastcall CDragVisual::_CheckDragStartBounds(CDragVisual *this)
+{
+  __int128 v1; // xmm0
+  HWND v3; // rcx
+  LONG v4; // edx
+  LONG x; // ecx
+  LONG v6; // eax
+  tagPOINT Points[2]; // [rsp+20h] [rbp-28h] BYREF
+
+  v1 = *((_OWORD *)this + 15);
+  v3 = (HWND)*((_QWORD *)this + 19);
+  *(_OWORD *)&Points[0].x = v1;
+  MapWindowPoints(v3, 0LL, Points, 2u);
+  v4 = *((_DWORD *)this + 44);
+  x = Points[1].x;
+  v6 = Points[1].x;
+  if ( v4 < Points[1].x )
+  {
+    v6 = *((_DWORD *)this + 44);
+  }
+  if ( v6 <= Points[0].x )
+  {
+    x = Points[0].x;
+  }
+  else if ( v4 < Points[1].x )
+  {
+    x = *((_DWORD *)this + 44);
+  }
+  *((_DWORD *)this + 44) = x;
+}

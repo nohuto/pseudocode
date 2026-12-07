@@ -1,0 +1,167 @@
+/*
+ * XREFs of ?LogAppResize@CConnectedSearchShellService@@UEAAJPEBGW4VIEWMODE@@PEAUIViewportData@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_EnsureLoggerInitialized@CConnectedSearchShellService@@AEAAJPEA_N@Z
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ
+ *     ?_GetActiveSRVImpressionData@CConnectedSearchShellService@@AEAAJPEAPEAVCImpressionData@@@Z
+ *     ?_Initialize@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAJPEBG_K@Z
+ *     ?AcquireSRWLockExclusive@wil@@YA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@1@PEAU_RTL_SRWLOCK@@@Z
+ *     ?CompareOrdinalIgnoreCase@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@QEBAHPEBG_K@Z
+ *     ?GetImpressionGuid@CImpressionData@@QEAAJPEAPEAG@Z
+ *     ?GetUnixTimestamp@LoggerHelpers@@YA_KXZ
+ *     ?InternalAddRef@?$ComPtr@UIWindowingEnvironmentConfig@@@WRL@Microsoft@@IEBAXXZ
+ *     ?InternalAddRef@?$ComPtr@VCConnectedSearchShellService@@@WRL@Microsoft@@IEBAXXZ
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     ?InternalUnlock@SyncLockExclusive@Details@Wrappers@WRL@Microsoft@@AEAAXXZ
+ *     ?Release@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@VCImmersiveShellComponentWithGITSite@@U?$Implements@U?$RuntimeClassFlags@$01@WRL@Microsoft@@UIConnectedSearchLogger@@UIConnectedSearchLogger2@@UIConnectedSearchContextManager@@UIConnectedSearchAuthManager@@UIConnectedSearchSettingsManager@@UIConnectedSearchTemplateDownloader@@UIConnectedSearchImageDownloader@@UIConnectedSearchZeroInputCache@@@23@U?$Implements@U?$RuntimeClassFlags@$01@WRL@Microsoft@@UIIdentityAdvise@@UINetworkStatusChangedEventHandler@Connectivity@Networking@Windows@@UIImageDownloadedEventHandler@@@23@VFtmBase@23@@Details@WRL@Microsoft@@UEAAKXZ
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     _lambda_69087fb770e945906c609f47b2396c0c_::__lambda_69087fb770e945906c609f47b2396c0c_
+ *     McGenEventWrite_EventWriteTransfer
+ *     McTemplateU0q_EventWriteTransfer
+ *     Windows::Internal::ComTaskPool::QueueTask__lambda_69087fb770e945906c609f47b2396c0c___
+ */
+
+__int64 __fastcall CConnectedSearchShellService::LogAppResize(__int64 a1, const WCHAR *a2, __int64 a3, ULONGLONG a4)
+{
+  int v5; // r13d
+  int v8; // esi
+  bool v9; // di
+  int ActiveSRVImpressionData; // eax
+  LoggerHelpers *v11; // rcx
+  int v12; // edi
+  unsigned __int64 UnixTimestamp; // rax
+  unsigned __int64 v14; // rdi
+  __int64 v15; // rcx
+  __int64 v16; // r9
+  __int64 v17; // rax
+  unsigned int v18; // r8d
+  __int64 v19; // rdx
+  __int64 v20; // rcx
+  bool v22; // [rsp+30h] [rbp-79h] BYREF
+  struct CImpressionData *v23; // [rsp+38h] [rbp-71h] BYREF
+  __int64 v24; // [rsp+40h] [rbp-69h] BYREF
+  __int64 v25; // [rsp+48h] [rbp-61h]
+  __int64 v26; // [rsp+50h] [rbp-59h]
+  char v27; // [rsp+58h] [rbp-51h]
+  unsigned __int16 *v28; // [rsp+60h] [rbp-49h] BYREF
+  __int64 v29; // [rsp+68h] [rbp-41h]
+  __int64 v30; // [rsp+70h] [rbp-39h]
+  __int64 v31[4]; // [rsp+78h] [rbp-31h] BYREF
+  char v32; // [rsp+98h] [rbp-11h]
+  unsigned __int64 v33; // [rsp+A0h] [rbp-9h]
+  ULONGLONG v34; // [rsp+A8h] [rbp-1h] BYREF
+  int v35; // [rsp+B0h] [rbp+7h]
+  _EVENT_DATA_DESCRIPTOR v36; // [rsp+B8h] [rbp+Fh] BYREF
+
+  v5 = a3;
+  if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
+  {
+    McGenEventWrite_EventWriteTransfer(
+      &MICROSOFT_TWINUI_PUBLISHER_Context,
+      &ConnectedSearch_LogAppResizeEventEnter,
+      a3,
+      1u,
+      &v36);
+  }
+  v22 = 0;
+  v8 = CConnectedSearchShellService::_EnsureLoggerInitialized((CConnectedSearchShellService *)(a1 - 104), &v22);
+  if ( v8 >= 0 && !v22 )
+  {
+    v24 = 0LL;
+    v25 = 0LL;
+    v26 = 0LL;
+    v27 = 0;
+    v8 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
+           (LPVOID *)&v24,
+           (__int64)a2,
+           0xFFFFFFFFFFFFFFFFuLL);
+    if ( v8 >= 0 )
+    {
+      v23 = 0LL;
+      v9 = 1;
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v23);
+      ActiveSRVImpressionData = CConnectedSearchShellService::_GetActiveSRVImpressionData(
+                                  (RTL_SRWLOCK *)(a1 - 104),
+                                  &v23);
+      v11 = 0LL;
+      if ( ActiveSRVImpressionData < 0 )
+      {
+        goto LABEL_11;
+      }
+      v28 = 0LL;
+      v29 = 0LL;
+      v30 = 0LL;
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v28);
+      v29 = -1LL;
+      v30 = -1LL;
+      if ( (int)CImpressionData::GetImpressionGuid((RTL_SRWLOCK *)v23, &v28) >= 0
+        && Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::CompareOrdinalIgnoreCase(
+             (const WCHAR **)&v28,
+             a2,
+             -1) == 2 )
+      {
+        wil::AcquireSRWLockExclusive((RTL_SRWLOCK **)&v36, (RTL_SRWLOCK *)(a1 + 376));
+        v12 = *(_DWORD *)(a1 + 388);
+        *(_DWORD *)(a1 + 384) = v5;
+        Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock((RTL_SRWLOCK **)&v36);
+        v9 = v12 == 1;
+      }
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v28);
+      if ( v9 )
+      {
+LABEL_11:
+        UnixTimestamp = LoggerHelpers::GetUnixTimestamp(v11);
+        v36.Ptr = a1 - 104;
+        v14 = UnixTimestamp;
+        Microsoft::WRL::ComPtr<CConnectedSearchShellService>::InternalAddRef((__int64 *)&v36);
+        v36.Ptr = a4;
+        Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v36);
+        v31[0] = a1 - 104;
+        Microsoft::WRL::ComPtr<CConnectedSearchShellService>::InternalAddRef(v31);
+        v15 = v26;
+        v16 = v25;
+        v17 = v24;
+        v24 = 0LL;
+        v26 = 0LL;
+        v25 = 0LL;
+        v31[3] = v15;
+        v31[2] = v16;
+        v31[1] = v17;
+        v32 = 0;
+        v27 = 1;
+        v33 = v14;
+        v34 = a4;
+        Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v34);
+        v18 = *(_DWORD *)(a1 + 168);
+        v35 = v5;
+        v8 = Windows::Internal::ComTaskPool::QueueTask__lambda_69087fb770e945906c609f47b2396c0c___(
+               v20,
+               v19,
+               v18,
+               (__int64)v31);
+        lambda_69087fb770e945906c609f47b2396c0c_::__lambda_69087fb770e945906c609f47b2396c0c_(v31);
+        if ( a4 )
+        {
+          (*(void (__fastcall **)(ULONGLONG))(*(_QWORD *)a4 + 16LL))(a4);
+        }
+        if ( a1 != 104 )
+        {
+          Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,CImmersiveShellComponentWithGITSite,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IConnectedSearchLogger,IConnectedSearchLogger2,IConnectedSearchContextManager,IConnectedSearchAuthManager,IConnectedSearchSettingsManager,IConnectedSearchTemplateDownloader,IConnectedSearchImageDownloader,IConnectedSearchZeroInputCache>,Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,IIdentityAdvise,Windows::Networking::Connectivity::INetworkStatusChangedEventHandler,IImageDownloadedEventHandler>,Microsoft::WRL::FtmBase>::Release(a1 - 104);
+        }
+      }
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v23);
+    }
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v24);
+  }
+  if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
+  {
+    McTemplateU0q_EventWriteTransfer(
+      &MICROSOFT_TWINUI_PUBLISHER_Context,
+      &ConnectedSearch_LogAppResizeEventExit,
+      (unsigned int)v8);
+  }
+  return (unsigned int)v8;
+}

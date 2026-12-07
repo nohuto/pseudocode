@@ -1,0 +1,122 @@
+/*
+ * XREFs of ?_OnCreateNameSpace@CBrowseForFolder@@AEAAHPEAUHWND__@@PEAUtagRECT@@@Z
+ * Callers:
+ *     ?_OnInitDialog@CBrowseForFolder@@AEAAJPEAUHWND__@@@Z
+ * Callees:
+ *     ?_OnTreeSelectChange@CBrowseForFolder@@AEAAJK@Z
+ *     ?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_FileExplorerDarkTheme@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z
+ *     ?TranslateCloneOrDefault@@YAJPEBU_ITEMIDLIST_ABSOLUTE@@AEBU_GUID@@PEAPEAU1@@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ *     SHCreateItemFromIDList
+ */
+
+_BOOL8 __fastcall CBrowseForFolder::_OnCreateNameSpace(LPVOID *this, HWND a2, struct tagRECT *a3)
+{
+  _QWORD *v3; // rsi
+  HRESULT Instance; // ebx
+  int *v8; // r9
+  LPVOID v9; // rcx
+  unsigned int v10; // r14d
+  int v11; // eax
+  int v12; // r15d
+  const struct _ITEMIDLIST_ABSOLUTE *v13; // rcx
+  __int64 v14; // r8
+  _QWORD *v15; // rax
+  IUnknown *ppunk; // [rsp+30h] [rbp-30h] BYREF
+  IUnknown *punk; // [rsp+38h] [rbp-28h] BYREF
+  __int64 v19; // [rsp+40h] [rbp-20h] BYREF
+  __int64 v20; // [rsp+48h] [rbp-18h] BYREF
+  LPCITEMIDLIST pidl; // [rsp+50h] [rbp-10h] BYREF
+
+  v3 = this + 4;
+  Instance = CoCreateInstance(
+               &CLSID_NamespaceTreeControl,
+               0LL,
+               1u,
+               &GUID_028212a3_b627_47e9_8856_c14265554e4f,
+               this + 4);
+  if ( Instance >= 0 )
+  {
+    if ( (**(int (__fastcall ***)(_QWORD, GUID *, __int64 *))*v3)(*v3, &GUID_c0a651f5_b48b_11d2_b5ed_006097c686f6, &v19) >= 0 )
+    {
+      (*(void (__fastcall **)(__int64, LPVOID *))(*(_QWORD *)v19 + 24LL))(v19, this);
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v19 + 16LL))(v19);
+    }
+    if ( (**(int (__fastcall ***)(_QWORD, GUID *, __int64 *))*v3)(*v3, &GUID_536e14ed_11f6_02db_49b8_63d48565d0ce, &v20) >= 0 )
+    {
+      wil::details::FeatureImpl<__WilFeatureTraits_Feature_FileExplorerDarkTheme>::ReportUsage(
+        `wil::Feature<__WilFeatureTraits_Feature_FileExplorerDarkTheme>::GetImpl'::`2'::impl,
+        1u,
+        0,
+        v8);
+      (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)v20 + 24LL))(v20, 17LL);
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v20 + 16LL))(v20);
+    }
+    Instance = (*(__int64 (__fastcall **)(_QWORD, HWND, struct tagRECT *, __int64))(*(_QWORD *)*v3 + 24LL))(
+                 *v3,
+                 a2,
+                 a3,
+                 268599461LL);
+    if ( Instance >= 0 )
+    {
+      (*(void (__fastcall **)(_QWORD, LPVOID *, char *))(*(_QWORD *)*v3 + 32LL))(*v3, this, (char *)this + 96);
+      v9 = this[10];
+      v10 = 96;
+      v11 = *((_DWORD *)v9 + 10);
+      v12 = *((_DWORD *)v9 + 28);
+      v13 = (const struct _ITEMIDLIST_ABSOLUTE *)*((_QWORD *)v9 + 1);
+      if ( (v11 & 0x4000) == 0 )
+      {
+        v10 = (v11 & 0x2000 | 0x1000u) >> 7;
+      }
+      Instance = TranslateCloneOrDefault(v13, (KNOWNFOLDERID *)&FOLDERID_Desktop, (LPITEMIDLIST *)&pidl);
+      if ( Instance >= 0 )
+      {
+        Instance = SHCreateItemFromIDList(pidl, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, (void **)&punk);
+        if ( Instance >= 0 )
+        {
+          v14 = v10;
+          LODWORD(v14) = v10 | 0x80;
+          if ( !v12 )
+          {
+            v14 = v10;
+          }
+          Instance = (*(__int64 (__fastcall **)(_QWORD, IUnknown *, __int64, __int64, _QWORD))(*(_QWORD *)*v3 + 48LL))(
+                       *v3,
+                       punk,
+                       v14,
+                       2LL,
+                       0LL);
+          if ( Instance >= 0 )
+          {
+            v15 = this[10];
+            ppunk = 0LL;
+            if ( v15[1] )
+            {
+              IUnknown_Set(&ppunk, punk);
+            }
+            else
+            {
+              SHGetKnownFolderItem(
+                &FOLDERID_UsersFiles,
+                KF_FLAG_DEFAULT,
+                0LL,
+                &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
+                (void **)&ppunk);
+            }
+            if ( ppunk )
+            {
+              (*(void (__fastcall **)(_QWORD, IUnknown *, __int64))(*(_QWORD *)*v3 + 88LL))(*v3, ppunk, 1LL);
+              ((void (__fastcall *)(IUnknown *))ppunk->lpVtbl->Release)(ppunk);
+            }
+            CBrowseForFolder::_OnTreeSelectChange((CBrowseForFolder *)this, 2);
+          }
+          ((void (__fastcall *)(IUnknown *))punk->lpVtbl->Release)(punk);
+        }
+        CoTaskMemFree((LPVOID)pidl);
+      }
+    }
+  }
+  return Instance >= 0;
+}

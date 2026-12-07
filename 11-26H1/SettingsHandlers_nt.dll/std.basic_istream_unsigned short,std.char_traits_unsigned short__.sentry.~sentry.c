@@ -1,0 +1,13 @@
+/*
+ * XREFs of ??1sentry@?$basic_istream@GU?$char_traits@G@std@@@std@@QEAA@XZ
+ * Callers:
+ *     _std::getline_unsigned_short_std::char_traits_unsigned_short__std::allocator_unsigned_short____::_1_::dtor$0
+ * Callees:
+ *     ??1_Sentry_base@?$basic_istream@GU?$char_traits@G@std@@@std@@QEAA@XZ
+ */
+
+// attributes: thunk
+__int64 __fastcall std::basic_istream<unsigned short>::sentry::~sentry(__int64 a1)
+{
+  return std::basic_istream<unsigned short>::_Sentry_base::~_Sentry_base(a1);
+}

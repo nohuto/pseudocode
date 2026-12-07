@@ -1,0 +1,66 @@
+/*
+ * XREFs of ?_FireViewEvent@ShellExperienceView@Cortana@TwinUI@@AEAAJPEAUHSTRING__@@PEAUIPropertySet@Collections@Foundation@Windows@@@Z
+ * Callers:
+ *     ?OnEventQueued@ShellExperienceView@Cortana@TwinUI@@EEAAJPEAVCSingleViewShellExperience@@PEAUHSTRING__@@PEAUIPropertySet@Collections@Foundation@Windows@@@Z
+ * Callees:
+ *     ??$DoInvoke@V_lambda_3f330b8b04ee50d7a1fc1ebaa52a6160_@@@?$EventSource@U?$ITypedEventHandler@PEAUIShellExperienceView@Experience@Shell@Internal@Windows@@PEAUIShellExperienceViewEventArg@2345@@Foundation@Windows@@U?$InvokeModeOptions@$01@WRL@Microsoft@@@WRL@Microsoft@@AEAAJV_lambda_3f330b8b04ee50d7a1fc1ebaa52a6160_@@@Z
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     Microsoft::WRL::Details::MakeAndInitialize__TwinUI::Cortana::ShellExperienceView::_FireViewEvent_::_2_::ShellExperienceViewEventArg_Windows::Internal::Shell::Experience::IShellExperienceViewEventArg_HSTRING_____&_Windows::Foundation::Collections::IPropertySet___&_
+ */
+
+__int64 __fastcall TwinUI::Cortana::ShellExperienceView::_FireViewEvent(
+        TwinUI::Cortana::ShellExperienceView *this,
+        HSTRING a2,
+        struct Windows::Foundation::Collections::IPropertySet *a3)
+{
+  int v4; // eax
+  unsigned int v5; // ebx
+  __int64 v6; // rdx
+  TwinUI::Cortana::ShellExperienceView *v8; // [rsp+20h] [rbp-20h] BYREF
+  __int64 v9; // [rsp+28h] [rbp-18h] BYREF
+  __int128 v10; // [rsp+30h] [rbp-10h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+18h]
+  HSTRING v12; // [rsp+68h] [rbp+28h] BYREF
+  struct Windows::Foundation::Collections::IPropertySet *v13; // [rsp+70h] [rbp+30h] BYREF
+  __int64 v14; // [rsp+78h] [rbp+38h] BYREF
+
+  v13 = a3;
+  v12 = a2;
+  v14 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v14);
+  v4 = Microsoft::WRL::Details::MakeAndInitialize__TwinUI::Cortana::ShellExperienceView::_FireViewEvent_::_2_::ShellExperienceViewEventArg_Windows::Internal::Shell::Experience::IShellExperienceViewEventArg_HSTRING_______Windows::Foundation::Collections::IPropertySet_____(
+         &v14,
+         &v12,
+         (__int64 *)&v13);
+  v5 = v4;
+  if ( v4 >= 0 )
+  {
+    v9 = v14;
+    v8 = this;
+    *(_QWORD *)&v10 = &v8;
+    *((_QWORD *)&v10 + 1) = &v9;
+    v4 = Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::Experience::IShellExperienceView *,Windows::Internal::Shell::Experience::IShellExperienceViewEventArg *>,Microsoft::WRL::InvokeModeOptions<2>>::DoInvoke<_lambda_3f330b8b04ee50d7a1fc1ebaa52a6160_>(
+           (__int64)this + 288,
+           &v10);
+    v5 = v4;
+    if ( v4 >= 0 )
+    {
+      v5 = 0;
+      goto LABEL_7;
+    }
+    v6 = 368LL;
+  }
+  else
+  {
+    v6 = 367LL;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    v6,
+    (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\cortanashellexperienceview.cpp",
+    (const char *)(unsigned int)v4);
+LABEL_7:
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v14);
+  return v5;
+}

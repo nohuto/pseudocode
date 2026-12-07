@@ -1,0 +1,89 @@
+/*
+ * XREFs of ComputeHash
+ * Callers:
+ *     NvmeFabricControllerQueueComputeCtrlAugmentedChallenge
+ *     NvmeFabricControllerQueueComputeHostAugmentedChallenge
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall ComputeHash(
+        LPCWSTR pszAlgId,
+        ULONG cbInput,
+        PUCHAR pbInput,
+        ULONG cbSecret,
+        __int64 a5,
+        ULONG *a6,
+        PUCHAR a7)
+{
+  UCHAR *Pool2; // rdi
+  NTSTATUS Property; // ebx
+  ULONG *v12; // rsi
+  ULONG pcbResult; // [rsp+40h] [rbp-20h] BYREF
+  BCRYPT_ALG_HANDLE phAlgorithm; // [rsp+48h] [rbp-18h] BYREF
+  BCRYPT_HASH_HANDLE phHash; // [rsp+50h] [rbp-10h] BYREF
+  ULONG pbOutput; // [rsp+A8h] [rbp+48h] BYREF
+
+  phAlgorithm = 0LL;
+  phHash = 0LL;
+  Pool2 = 0LL;
+  pbOutput = 0;
+  pcbResult = 0;
+  Property = BCryptOpenAlgorithmProvider(&phAlgorithm, pszAlgId, 0LL, cbSecret != 0 ? 8 : 0);
+  if ( Property >= 0 )
+  {
+    Property = BCryptGetProperty(phAlgorithm, L"ObjectLength", (PUCHAR)&pbOutput, 4u, &pcbResult, 0);
+    if ( Property >= 0 )
+    {
+      Pool2 = (UCHAR *)ExAllocatePool2(POOL_FLAG_PAGED, pbOutput, 'ANaR');
+      if ( Pool2 )
+      {
+        v12 = a6;
+        Property = BCryptGetProperty(phAlgorithm, L"HashDigestLength", (PUCHAR)a6, 4u, &pcbResult, 0);
+        if ( Property >= 0 )
+        {
+          if ( *v12 <= 0x100 )
+          {
+            Property = BCryptCreateHash(
+                         phAlgorithm,
+                         &phHash,
+                         Pool2,
+                         pbOutput,
+                         (PUCHAR)(a5 & -(__int64)(cbSecret != 0)),
+                         cbSecret,
+                         0);
+            if ( Property >= 0 )
+            {
+              Property = BCryptHashData(phHash, pbInput, cbInput, 0);
+              if ( Property >= 0 )
+              {
+                Property = BCryptFinishHash(phHash, a7, *v12, 0);
+              }
+            }
+          }
+          else
+          {
+            Property = STATUS_NOT_SUPPORTED;
+          }
+        }
+      }
+      else
+      {
+        Property = STATUS_NO_MEMORY;
+      }
+    }
+  }
+  if ( phHash )
+  {
+    BCryptDestroyHash(phHash);
+  }
+  if ( Pool2 )
+  {
+    ExFreePoolWithTag(Pool2, 'ANaR');
+  }
+  if ( phAlgorithm )
+  {
+    BCryptCloseAlgorithmProvider(phAlgorithm, 0);
+  }
+  return (unsigned int)Property;
+}

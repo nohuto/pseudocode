@@ -1,0 +1,22 @@
+/*
+ * XREFs of ??4?$com_ptr@VSnapFlyoutHost@@@winrt@@QEAAAEAU01@$$QEAU01@@Z
+ * Callers:
+ *     ?InitializeSnapFlyoutHost@CShellSnapComponent@@AEAAJXZ
+ *     ?ShutdownSnapFlyout@CShellSnapComponent@@AEAAJXZ
+ * Callees:
+ *     ??1?$com_ptr@UTouchKeyboardTapInvokeSetting@Keyboard@SystemSettings@@@winrt@@QEAA@XZ
+ */
+
+_QWORD **__fastcall winrt::com_ptr<SnapFlyoutHost>::operator=(_QWORD **a1, _QWORD *a2)
+{
+  _QWORD *v4; // rax
+
+  if ( a1 != a2 )
+  {
+    winrt::com_ptr<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting>::~com_ptr<SystemSettings::Keyboard::TouchKeyboardTapInvokeSetting>(a1);
+    v4 = (_QWORD *)*a2;
+    *a2 = 0LL;
+    *a1 = v4;
+  }
+  return a1;
+}

@@ -1,0 +1,32 @@
+/*
+ * XREFs of ClosePointerDeviceProcessEvents
+ * Callers:
+ *     ?InitiateWin32kCleanup@@YAXXZ
+ *     InitializePointerDevicesPresenceState
+ * Callees:
+ *     <none>
+ */
+
+int __fastcall ClosePointerDeviceProcessEvents(__int64 a1, __int64 a2)
+{
+  __int64 v2; // rdx
+  __int64 v3; // rcx
+  __int64 UserSessionState; // rax
+  __int64 v5; // rax
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  __int64 v8; // rax
+
+  if ( *(_QWORD *)(W32GetUserSessionState(a1, a2) + 17744) )
+  {
+    UserSessionState = W32GetUserSessionState(v3, v2);
+    NtClose(*(HANDLE *)(UserSessionState + 17744));
+  }
+  v5 = W32GetUserSessionState(v3, v2);
+  if ( *(_QWORD *)(v5 + 17752) )
+  {
+    v8 = W32GetUserSessionState(v7, v6);
+    LODWORD(v5) = NtClose(*(HANDLE *)(v8 + 17752));
+  }
+  return v5;
+}

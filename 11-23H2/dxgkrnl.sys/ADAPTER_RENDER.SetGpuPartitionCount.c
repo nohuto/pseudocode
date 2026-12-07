@@ -1,0 +1,96 @@
+/*
+ * XREFs of ?SetGpuPartitionCount@ADAPTER_RENDER@@QEAAJW4DXG_VIRTUAL_GPU_TYPE@@PEAU_DXGKARG_SETGPUPARTITIONCOUNT@@E@Z
+ * Callers:
+ *     ?GetGpuPartitionInfo@ADAPTER_RENDER@@QEAAJW4DXG_VIRTUAL_GPU_TYPE@@PEAU_DXGKARG_GETGPUPARTITIONINFO@@@Z
+ *     DxgkDdiSetGpuPartitionCount
+ * Callees:
+ *     ??_U@YAPEAX_KIW4DXGK_POOL_FLAGS@@@Z
+ *     ?EnsureVirtualGpuProcess@ADAPTER_RENDER@@QEAAJXZ
+ *     _guard_dispatch_icall_nop
+ */
+
+__int64 __fastcall ADAPTER_RENDER::SetGpuPartitionCount(ADAPTER_RENDER *a1, int a2, __int64 a3, char a4)
+{
+  __int64 result; // rax
+  _BYTE *v8; // rcx
+  _BYTE *v9; // rax
+  _BYTE *v10; // rax
+
+  if ( a4 || (result = ADAPTER_RENDER::EnsureVirtualGpuProcess(a1), (int)result >= 0) )
+  {
+    if ( a2 == 1 )
+    {
+      v8 = (_BYTE *)*((_QWORD *)a1 + 234);
+      if ( !v8 )
+      {
+        v9 = operator new[](0x78uLL, 0x4B677844u, POOL_FLAG_PAGED);
+        v8 = v9;
+        if ( v9 )
+        {
+          v9[8] = 1;
+          *(_QWORD *)v9 = &DXGVIRTUALGPUMANAGER::`vftable';
+          *((_QWORD *)v9 + 4) = a1;
+          *((_DWORD *)v9 + 16) = -1;
+          *((_QWORD *)v9 + 5) = 0LL;
+          *((_QWORD *)v9 + 6) = 0LL;
+          *((_DWORD *)v9 + 14) = 0;
+          *((_DWORD *)v9 + 15) = 23;
+          *((_DWORD *)v9 + 24) = -1;
+          *((_QWORD *)v9 + 9) = 0LL;
+          *((_QWORD *)v9 + 10) = 0LL;
+          *((_DWORD *)v9 + 22) = 0;
+          *((_DWORD *)v9 + 23) = 22;
+          *((_QWORD *)v9 + 14) = v9 + 104;
+          *((_QWORD *)v9 + 13) = v9 + 104;
+          *(_QWORD *)v9 = &DXGVIRTUALGPUMANAGER_PARAV::`vftable';
+        }
+        else
+        {
+          v8 = 0LL;
+        }
+        *((_QWORD *)a1 + 234) = v8;
+        goto LABEL_9;
+      }
+    }
+    else
+    {
+      v8 = (_BYTE *)*((_QWORD *)a1 + 233);
+      if ( !v8 )
+      {
+        v10 = operator new[](0x78uLL, 0x4B677844u, POOL_FLAG_PAGED);
+        v8 = v10;
+        if ( v10 )
+        {
+          v10[8] = 0;
+          *(_QWORD *)v10 = &DXGVIRTUALGPUMANAGER::`vftable';
+          *((_QWORD *)v10 + 4) = a1;
+          *((_DWORD *)v10 + 16) = -1;
+          *((_QWORD *)v10 + 5) = 0LL;
+          *((_QWORD *)v10 + 6) = 0LL;
+          *((_DWORD *)v10 + 14) = 0;
+          *((_DWORD *)v10 + 15) = 23;
+          *((_DWORD *)v10 + 24) = -1;
+          *((_QWORD *)v10 + 9) = 0LL;
+          *((_QWORD *)v10 + 10) = 0LL;
+          *((_DWORD *)v10 + 22) = 0;
+          *((_DWORD *)v10 + 23) = 22;
+          *((_QWORD *)v10 + 14) = v10 + 104;
+          *((_QWORD *)v10 + 13) = v10 + 104;
+          *(_QWORD *)v10 = &DXGVIRTUALGPUMANAGER_GPUP::`vftable';
+        }
+        else
+        {
+          v8 = 0LL;
+        }
+        *((_QWORD *)a1 + 233) = v8;
+LABEL_9:
+        if ( !v8 )
+        {
+          return 3221225495LL;
+        }
+      }
+    }
+    return (*(__int64 (__fastcall **)(_BYTE *, __int64))(*(_QWORD *)v8 + 8LL))(v8, a3);
+  }
+  return result;
+}

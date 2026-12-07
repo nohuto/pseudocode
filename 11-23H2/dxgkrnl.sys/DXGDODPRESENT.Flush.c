@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?Flush@DXGDODPRESENT@@QEAAXXZ
+ * Callers:
+ *     ?AcquireCoreResourceExclusive@DXGADAPTER@@AEAAXW4DXGADAPTER_EXCLUSIVEACCESS_REASON@@IPEAD@Z
+ *     ?DisableAllPrimaries@ADAPTER_DISPLAY@@QEAAXPEAVADAPTER_RENDER@@@Z
+ *     ?DxgkDestroyAllocationInternal@@YAJPEAVDXGPROCESS@@PEAVDXGDEVICE@@PEAIPEAPEAVDXGALLOCATION@@IAEAPEBIIU_D3DDDICB_DESTROYALLOCATION2FLAGS@@PEBIPEAU_DXGK_DISPLAY_SCENARIO_CONTEXT@@E@Z
+ * Callees:
+ *     ?Flush@BLTQUEUE@@QEAAXXZ
+ */
+
+void __fastcall DXGDODPRESENT::Flush(DXGDODPRESENT *this)
+{
+  unsigned int i; // ebx
+
+  for ( i = 0; i < *(_DWORD *)this; ++i )
+  {
+    BLTQUEUE::Flush((BLTQUEUE *)(*((_QWORD *)this + 1) + 2920LL * i));
+  }
+}

@@ -1,0 +1,80 @@
+/*
+ * XREFs of ?Add@CAutoplayHandlerList@@UEAAJPEAUIAutoplayHandler@@@Z
+ * Callers:
+ *     ?_AddAutorunHandlerToList@CAutoplayContentHandler@@AEAAJPEAVCAutoplayHandlerList@@PEBU_FILETIME@@@Z
+ *     ?_AddHandlerToList@@YAJPEAVCAutoplayHandlerList@@PEBG1KHPEBU_FILETIME@@1@Z
+ *     ?_AddLegacyHandlerToList@CAutoplayContentHandler@@AEAAJPEAVCAutoplayHandlerList@@KPEBU_FILETIME@@@Z
+ * Callees:
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ *     DPA_GetPtr
+ *     DPA_InsertPtr
+ */
+
+__int64 __fastcall CAutoplayHandlerList::Add(CAutoplayHandlerList *this, struct IAutoplayHandler *a2)
+{
+  int v4; // ebx
+  int *v5; // rax
+  int v6; // r12d
+  int v7; // esi
+  PVOID Ptr; // rax
+  PVOID v9; // r14
+  int v10; // edx
+  LPVOID pv; // [rsp+20h] [rbp-30h] BYREF
+  int v13; // [rsp+28h] [rbp-28h] BYREF
+  int v14; // [rsp+2Ch] [rbp-24h] BYREF
+  FILETIME FileTime1; // [rsp+30h] [rbp-20h] BYREF
+  FILETIME FileTime2; // [rsp+38h] [rbp-18h] BYREF
+
+  FileTime1 = 0LL;
+  (*(void (__fastcall **)(struct IAutoplayHandler *, FILETIME *))(*(_QWORD *)a2 + 96LL))(a2, &FileTime1);
+  v4 = (*(__int64 (__fastcall **)(struct IAutoplayHandler *, LPVOID *))(*(_QWORD *)a2 + 32LL))(a2, &pv);
+  if ( v4 >= 0 )
+  {
+    v5 = (int *)*((_QWORD *)this + 2);
+    if ( v5 && (v6 = *v5, v7 = 0, *v5 > 0) )
+    {
+      while ( 1 )
+      {
+        Ptr = DPA_GetPtr(*((HDPA *)this + 2), v7);
+        v9 = Ptr;
+        if ( Ptr )
+        {
+          (*(void (__fastcall **)(PVOID, LPVOID, int *))(*(_QWORD *)Ptr + 152LL))(Ptr, pv, &v13);
+          (*(void (__fastcall **)(PVOID, struct IAutoplayHandler *, int *))(*(_QWORD *)v9 + 160LL))(v9, a2, &v14);
+          if ( !v13 || v14 )
+          {
+            goto LABEL_14;
+          }
+          (*(void (__fastcall **)(PVOID, FILETIME *))(*(_QWORD *)v9 + 96LL))(v9, &FileTime2);
+          if ( CompareFileTime(&FileTime1, &FileTime2) > 0 )
+          {
+            break;
+          }
+        }
+        if ( ++v7 >= v6 )
+        {
+          goto LABEL_9;
+        }
+      }
+      v10 = v7;
+    }
+    else
+    {
+LABEL_9:
+      v10 = 0x7FFFFFFF;
+    }
+    if ( DPA_InsertPtr(*((HDPA *)this + 2), v10, a2) == -1 )
+    {
+      v4 = -2147024882;
+    }
+    else
+    {
+      v4 = 0;
+      (*(void (__fastcall **)(struct IAutoplayHandler *))(*(_QWORD *)a2 + 8LL))(a2);
+    }
+LABEL_14:
+    CoTaskMemFree(pv);
+  }
+  return (unsigned int)v4;
+}

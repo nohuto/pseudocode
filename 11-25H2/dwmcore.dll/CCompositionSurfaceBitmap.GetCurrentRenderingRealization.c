@@ -1,0 +1,88 @@
+/*
+ * XREFs of ?GetCurrentRenderingRealization@CCompositionSurfaceBitmap@@UEAAJPEAPEAVIBitmapRealization@@@Z
+ * Callers:
+ *     ??0CDrawListBitmap@@QEAA@PEAVIBitmapResource@@@Z
+ *     ?AddOcclusionInformation@CCompositionSurfaceBitmap@@UEAAJPEAVCOcclusionContext@@AEBUD2D_SIZE_F@@@Z
+ *     ?CollectOcclusion@CWindowNode@@UEAAJPEAVCOcclusionContext@@PEAVCOcclusionInfo@@@Z
+ *     ?DrawAsOverlay@CDrawingContext@@QEAA_NPEAVIBitmapResource@@PEAV?$TMilRect_@HUtagRECT@@UD2D_POINTANDSIZE_L@@UMil3DRectL@@U_CMilRectL_@RectUniqueness@@@@@Z
+ *     ?FillShapeWithBitmap@CDrawingContext@@QEAAJPEAVIBitmapResource@@AEBVCMILMatrix@@AEBVCShape@@_NH@Z
+ *     ?GenerateEffectInput@CBackdropVisualImage@@QEAA?AUEffectInput@@XZ
+ *     ?GetBrushParameters@CBitmapRenderStrategy@@UEBAJPEBVCSurfaceBrush@@PEAVCBrushDrawListGenerator@@@Z
+ *     ?GetBrushParametersWorker@CBitmapResourceRenderStrategy@@KAJPEBVCSurfaceBrush@@PEAVIBitmapResource@@PEAULayoutData@CContent@@W4D2D1_INTERPOLATION_MODE@@PEAVCBrushDrawListGenerator@@@Z
+ *     ?GetLayoutParameters@CSwapchainRenderStrategy@@UEBAJPEBVCSurfaceBrush@@AEBUD2D_SIZE_F@@PEAU3@PEAUD2D_RECT_F@@PEAUD2D_MATRIX_3X2_F@@@Z
+ *     ?RealizeBitmaps@CPrimitiveGroupDrawListGenerator@@AEAAJXZ
+ * Callees:
+ *     ?ForceUpdateRenderingRealization@CGlobalCompositionSurfaceInfo@@IEAAJXZ
+ *     ?Log_Hr@in1diag3@details@wil@@YAJPEAXIPEBDJ@Z
+ *     ?MilInstrumentationCheckHR_MaybeFailFast@@YAXKQEBJIJIPEAX@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CCompositionSurfaceBitmap::GetCurrentRenderingRealization(
+        CCompositionSurfaceBitmap *this,
+        struct IBitmapRealization **a2)
+{
+  CGlobalCompositionSurfaceInfo *v2; // rbx
+  struct IBitmapRealization *(__fastcall *v4)(CGlobalCompositionSurfaceInfo *); // rax
+  __int64 v5; // rcx
+  struct IBitmapRealization *v6; // rax
+  __int64 (__fastcall *v7)(CMILRefCountImpl *); // rdx
+  int v8; // et0
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+
+  v2 = (CGlobalCompositionSurfaceInfo *)*((_QWORD *)this + 3);
+  if ( v2 )
+  {
+    v4 = *(struct IBitmapRealization *(__fastcall **)(CGlobalCompositionSurfaceInfo *))(*(_QWORD *)v2 + 48LL);
+    if ( v4 == CGlobalCompositionSurfaceInfo::GetRenderingRealization )
+    {
+      if ( !*((_QWORD *)v2 + 30) )
+      {
+        CGlobalCompositionSurfaceInfo::ForceUpdateRenderingRealization(v2);
+      }
+      v5 = *((_QWORD *)v2 + 30);
+      v6 = (struct IBitmapRealization *)(v5 + 8);
+      if ( !v5 )
+      {
+        v6 = 0LL;
+      }
+    }
+    else
+    {
+      v6 = v4(v2);
+    }
+    *a2 = v6;
+    if ( v6 )
+    {
+      v7 = *(__int64 (__fastcall **)(CMILRefCountImpl *))(*(_QWORD *)v6 + 8LL);
+      if ( v7 == CMILRefCountImpl::AddReference )
+      {
+        v8 = _InterlockedAdd((volatile signed __int32 *)v6, 1u);
+        if ( (v8 < 0) ^ __OFSUB__(v7, CMILRefCountImpl::AddReference) | (v8 == 0) )
+        {
+          wil::details::in1diag3::Log_Hr(
+            retaddr,
+            24LL,
+            (__int64)"onecoreuap\\windows\\dwm\\common\\shared\\refcountbase.cpp",
+            (const char *)0x8007029CLL);
+        }
+        return 0LL;
+      }
+      else
+      {
+        (*(void (__fastcall **)(struct IBitmapRealization *))(*(_QWORD *)v6 + 8LL))(v6);
+        return 0LL;
+      }
+    }
+    else
+    {
+      MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, 0x8898008B, 0xC0u, 0LL);
+      return 2291662987LL;
+    }
+  }
+  else
+  {
+    MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, 0x88982F04, 0xC5u, 0LL);
+    return 2291674884LL;
+  }
+}

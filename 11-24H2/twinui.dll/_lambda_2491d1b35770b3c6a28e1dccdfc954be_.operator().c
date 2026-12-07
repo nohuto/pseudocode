@@ -1,0 +1,67 @@
+/*
+ * XREFs of _lambda_2491d1b35770b3c6a28e1dccdfc954be_::operator()
+ * Callers:
+ *     wistd::__function::__func__lambda_2491d1b35770b3c6a28e1dccdfc954be__void___cdecl(int_const_&)_::operator()
+ * Callees:
+ *     ??$As@UIAsyncCallbackDispatcher@@@AgileRef@WRL@Microsoft@@QEBAJV?$ComPtrRef@V?$ComPtr@UIAsyncCallbackDispatcher@@@WRL@Microsoft@@@Details@12@@Z
+ *     ??0?$RuntimeClass@U?$RuntimeClassFlags@$01@WRL@Microsoft@@UIAsyncCallback@@VFtmBase@23@@WRL@Microsoft@@QEAA@XZ
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall lambda_2491d1b35770b3c6a28e1dccdfc954be_::operator()(_QWORD *a1, _DWORD *a2)
+{
+  int v2; // eax
+  _QWORD *v3; // rax
+  _QWORD *v4; // rbx
+  __int64 v5; // r9
+  __int64 v6; // rdx
+  int v8; // eax
+  int v9[4]; // [rsp+20h] [rbp-18h]
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+  __int64 v11; // [rsp+40h] [rbp+8h] BYREF
+
+  *(_QWORD *)v9 = *a1;
+  LOBYTE(v9[2]) = *a2 != 0;
+  v11 = 0LL;
+  v2 = Microsoft::WRL::AgileRef::As<IAsyncCallbackDispatcher>(
+         (_QWORD *)(*(_QWORD *)(*(_QWORD *)v9 + 64LL) + 48LL),
+         &v11);
+  if ( v2 < 0 )
+  {
+    v5 = (unsigned int)v2;
+    v6 = 73LL;
+    goto LABEL_4;
+  }
+  v3 = operator new(64LL, (const struct std::nothrow_t *)&std::nothrow);
+  v4 = v3;
+  if ( !v3 )
+  {
+    v5 = 2147942414LL;
+    v6 = 80LL;
+LABEL_4:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      v6,
+      (__int64)"onecoreuap\\internal\\shell\\inc\\CreationThreadDispatcher.h",
+      (const char *)v5);
+    return Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v11);
+  }
+  Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IAsyncCallback,Microsoft::WRL::FtmBase>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IAsyncCallback,Microsoft::WRL::FtmBase>((__int64)v3);
+  *v4 = off_1803C9498;
+  v4[1] = &CAsyncCallbackWithLambda<_lambda_2622211481a6421fda128fef999f1403_>::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>>'};
+  *((_OWORD *)v4 + 3) = *(_OWORD *)v9;
+  v8 = (*(__int64 (__fastcall **)(__int64, _QWORD *))(*(_QWORD *)v11 + 24LL))(v11, v4);
+  if ( v8 < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      81LL,
+      (__int64)"onecoreuap\\internal\\shell\\inc\\CreationThreadDispatcher.h",
+      (const char *)(unsigned int)v8);
+  }
+  (*(void (__fastcall **)(_QWORD *))(*v4 + 16LL))(v4);
+  return Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v11);
+}

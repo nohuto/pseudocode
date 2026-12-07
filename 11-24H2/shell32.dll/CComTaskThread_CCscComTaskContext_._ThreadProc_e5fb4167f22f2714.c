@@ -1,0 +1,88 @@
+/*
+ * XREFs of ?_ThreadProc@?$CComTaskThread@VCCscComTaskContext@@@@AEAAXXZ
+ * Callers:
+ *     ?_ThreadProc@?$CComTaskThread@VCCscComTaskContext@@@@CAKPEAX@Z
+ * Callees:
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     ResultFromLastError
+ */
+
+BOOL __fastcall CComTaskThread<CCscComTaskContext>::_ThreadProc(__int64 a1)
+{
+  DWORD CurrentThreadId; // eax
+  __int64 v3; // rcx
+  DWORD v4; // eax
+  HRESULT v5; // eax
+  int v6; // eax
+  int v7; // esi
+  int v8; // ecx
+  int v9; // ebp
+  int v10; // ebx
+  DWORD dwindex; // [rsp+30h] [rbp-28h] BYREF
+
+  CurrentThreadId = GetCurrentThreadId();
+  v3 = *(_QWORD *)(a1 + 56);
+  *(_DWORD *)(a1 + 100) = CurrentThreadId;
+  v4 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v3 + 8LL))(v3);
+  v5 = CoInitializeEx(0LL, v4);
+  *(_DWORD *)(a1 + 104) = v5;
+  if ( v5 >= 0 )
+  {
+    v6 = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 56) + 16LL))(*(_QWORD *)(a1 + 56));
+    *(_DWORD *)(a1 + 104) = v6;
+    if ( v6 >= 0 )
+    {
+      if ( SetEvent(*(HANDLE *)(a1 + 64)) )
+      {
+        v7 = 0;
+        while ( 1 )
+        {
+          dwindex = 0;
+          if ( CoWaitForMultipleHandles(0, 0xFFFFFFFF, 1u, (LPHANDLE)(a1 + 72), &dwindex) )
+          {
+            break;
+          }
+          ResetEvent(*(HANDLE *)(a1 + 72));
+          v8 = *(_DWORD *)(a1 + 108);
+          if ( v8 )
+          {
+            if ( v8 == 1 )
+            {
+              *(_DWORD *)(a1 + 104) = 0;
+              v7 = 1;
+            }
+          }
+          else
+          {
+            v9 = -2147164120;
+            v10 = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 56) + 8LL))(*(_QWORD *)(a1 + 56));
+            if ( (*(unsigned int (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 48) + 8LL))(*(_QWORD *)(a1 + 48)) == v10 )
+            {
+              v9 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(a1 + 48) + 16LL))(
+                     *(_QWORD *)(a1 + 48),
+                     *(_QWORD *)(a1 + 56));
+            }
+            *(_DWORD *)(*(_QWORD *)(a1 + 48) + 8LL) = v9;
+            *(_DWORD *)(a1 + 104) = v9;
+          }
+          SetEvent(*(HANDLE *)(a1 + 80));
+          if ( v7 )
+          {
+            goto LABEL_16;
+          }
+        }
+        *(_DWORD *)(a1 + 104) = -2147467259;
+      }
+      else
+      {
+        *(_DWORD *)(a1 + 104) = ResultFromLastError();
+      }
+LABEL_16:
+      (*(void (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 56) + 24LL))(*(_QWORD *)(a1 + 56));
+    }
+    CoUninitialize();
+  }
+  *(_DWORD *)(a1 + 100) = 0;
+  return SetEvent(*(HANDLE *)(a1 + 64));
+}

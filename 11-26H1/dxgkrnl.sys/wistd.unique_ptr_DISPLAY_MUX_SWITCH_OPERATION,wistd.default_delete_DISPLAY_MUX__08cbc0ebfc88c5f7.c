@@ -1,0 +1,24 @@
+/*
+ * XREFs of ?reset@?$unique_ptr@VDISPLAY_MUX_SWITCH_OPERATION@@U?$default_delete@VDISPLAY_MUX_SWITCH_OPERATION@@@wistd@@@wistd@@QEAAXPEAVDISPLAY_MUX_SWITCH_OPERATION@@@Z
+ * Callers:
+ *     ?CreateSwitchOperation@DISPLAY_MUX_MGR@@QEAAXPEAU_D3DKMT_DISPLAYMUX_SWITCH_PREPARE@@@Z
+ *     ?DpiDisplayMuxObjectDelete@@YAXPEAX@Z
+ * Callees:
+ *     ??1DISPLAY_MUX_SWITCH_OPERATION@@QEAA@XZ
+ *     ??3?$DXGQUOTAALLOCATOR@$0BAA@$0GNGCEDEG@@@SAXPEAX@Z
+ */
+
+void __fastcall wistd::unique_ptr<DISPLAY_MUX_SWITCH_OPERATION,wistd::default_delete<DISPLAY_MUX_SWITCH_OPERATION>>::reset(
+        DISPLAY_MUX_SWITCH_OPERATION **a1,
+        DISPLAY_MUX_SWITCH_OPERATION *a2)
+{
+  DISPLAY_MUX_SWITCH_OPERATION *v2; // rbx
+
+  v2 = *a1;
+  *a1 = a2;
+  if ( v2 )
+  {
+    DISPLAY_MUX_SWITCH_OPERATION::~DISPLAY_MUX_SWITCH_OPERATION(v2);
+    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v2);
+  }
+}

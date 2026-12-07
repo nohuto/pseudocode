@@ -1,0 +1,223 @@
+/*
+ * XREFs of ?DoDisplayDialogSync@ItemsUnavailableDialog@@QEAAJAEA_N@Z
+ * Callers:
+ *     ?AreAllItemsAvailable@@YAJ_NPEAUHWND__@@PEAUIShellItemArray@@PEAUIAssociationElement@@@Z
+ * Callees:
+ *     ??1?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@QEAA@XZ
+ *     ?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_ID53375151@@@details@wil@@QEAA_NXZ
+ *     ?_Initialize@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAJPEBG_K@Z
+ *     ?FindAndSize@ResourceString@Internal@Windows@@SA_NPEAUHINSTANCE__@@IGPEAPEBGPEAG@Z
+ *     ?GetDialogParams@ItemsUnavailableDialog@@AEAA?AUDialogParams@1@XZ
+ *     ?InitializeResMessage@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@QEAAJPEAUHINSTANCE__@@HZZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ *     _Init_thread_footer
+ *     _Init_thread_header
+ *     memset_0
+ *     MessageBoxHelper::TaskDialogIndirectScaled
+ *     TaskDialogIndirect
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall ItemsUnavailableDialog::DoDisplayDialogSync(ItemsUnavailableDialog *this, bool *a2)
+{
+  __int64 v4; // r8
+  int v5; // eax
+  int v6; // ebx
+  __int64 v7; // rdx
+  unsigned __int64 v8; // r9
+  int v9; // edi
+  __int64 v10; // r8
+  TASKDIALOG_FLAGS v11; // ebx
+  __int64 v12; // rdx
+  bool v13; // bl
+  _QWORD *ThreadLocalStoragePointer; // rax
+  __int64 v15; // rdx
+  const TASKDIALOG_BUTTON *v16; // rax
+  __int64 v17; // rdx
+  unsigned __int16 v19; // [rsp+30h] [rbp-D0h] BYREF
+  _BYTE v20[4]; // [rsp+38h] [rbp-C8h] BYREF
+  unsigned int v21; // [rsp+3Ch] [rbp-C4h]
+  unsigned int v22; // [rsp+40h] [rbp-C0h]
+  unsigned __int16 v23; // [rsp+44h] [rbp-BCh]
+  unsigned __int16 v24; // [rsp+48h] [rbp-B8h]
+  unsigned __int16 *v25[2]; // [rsp+50h] [rbp-B0h] BYREF
+  TASKDIALOGCONFIG pTaskConfig; // [rsp+60h] [rbp-A0h] BYREF
+  int pnButton; // [rsp+100h] [rbp+0h] BYREF
+  _QWORD v28[3]; // [rsp+108h] [rbp+8h] BYREF
+  _QWORD v29[3]; // [rsp+120h] [rbp+20h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+158h] [rbp+58h]
+
+  ItemsUnavailableDialog::GetDialogParams((__int64)this, (__int64)v20);
+  memset(v29, 0, sizeof(v29));
+  memset(v28, 0, sizeof(v28));
+  if ( v20[2] )
+  {
+    v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
+           (__int64)v29,
+           g_hinst,
+           v21,
+           *((_QWORD *)this + 3));
+    v6 = v5;
+    if ( v5 < 0 )
+    {
+      v7 = 629LL;
+LABEL_6:
+      v8 = (unsigned int)v5;
+LABEL_7:
+      wil::details::in1diag3::Return_Hr(retaddr, v7, (__int64)"shell\\shell32\\itemhelp.cpp", (const char *)v8);
+      goto LABEL_41;
+    }
+    v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
+           (__int64)v28,
+           g_hinst,
+           v22,
+           *((_QWORD *)this + 3));
+    v6 = v5;
+    if ( v5 < 0 )
+    {
+      v7 = 630LL;
+      goto LABEL_6;
+    }
+  }
+  else
+  {
+    v6 = -2147467259;
+    if ( v20[1] )
+    {
+      if ( !Windows::Internal::ResourceString::FindAndSize(g_hinst, v21, v4, (const unsigned __int16 **)v25, &v19)
+        || (v6 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
+                   (__int64)v29,
+                   v25[0],
+                   v19),
+            v6 < 0) )
+      {
+        v8 = (unsigned int)v6;
+        v7 = 635LL;
+        goto LABEL_7;
+      }
+      v5 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
+             (__int64)v28,
+             g_hinst,
+             v22,
+             *((_QWORD *)this + 4));
+      v6 = v5;
+      if ( v5 < 0 )
+      {
+        v7 = 636LL;
+        goto LABEL_6;
+      }
+    }
+    else
+    {
+      v9 = -2147467259;
+      if ( !Windows::Internal::ResourceString::FindAndSize(g_hinst, v21, v4, (const unsigned __int16 **)v25, &v19)
+        || (v9 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
+                   (__int64)v29,
+                   v25[0],
+                   v19),
+            v9 < 0) )
+      {
+        v17 = 640LL;
+        goto LABEL_40;
+      }
+      if ( !Windows::Internal::ResourceString::FindAndSize(g_hinst, v22, v10, (const unsigned __int16 **)v25, &v19)
+        || (v6 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
+                   (__int64)v28,
+                   v25[0],
+                   v19),
+            v6 < 0) )
+      {
+        v8 = (unsigned int)v6;
+        v7 = 641LL;
+        goto LABEL_7;
+      }
+    }
+  }
+  v11 = 16781312;
+  if ( v20[0] )
+  {
+    v11 = 16781328;
+  }
+  memset_0(&pTaskConfig, 0, sizeof(pTaskConfig));
+  pTaskConfig.cbSize = 160;
+  pTaskConfig.hwndParent = (HWND)*((_QWORD *)this + 1);
+  pTaskConfig.hInstance = g_hinst;
+  pTaskConfig.dwFlags = v11;
+  v13 = 1;
+  pTaskConfig.nDefaultButton = 1;
+  pTaskConfig.pszWindowTitle = (PCWSTR)v29[0];
+  pTaskConfig.pszContent = (PCWSTR)v28[0];
+  pTaskConfig.hMainIcon = (HICON)(unsigned __int16)-(v20[0] != 0);
+  pnButton = 1;
+  ThreadLocalStoragePointer = NtCurrentTeb()->ThreadLocalStoragePointer;
+  if ( v20[0] )
+  {
+    v15 = ThreadLocalStoragePointer[tls_index];
+    if ( __TSS0__DL___DoDisplayDialogSync_ItemsUnavailableDialog__QEAAJAEA_N_Z_4HA > *(_DWORD *)(v15 + 4) )
+    {
+      Init_thread_header(&__TSS0__DL___DoDisplayDialogSync_ItemsUnavailableDialog__QEAAJAEA_N_Z_4HA, v15, 4LL);
+      if ( __TSS0__DL___DoDisplayDialogSync_ItemsUnavailableDialog__QEAAJAEA_N_Z_4HA == -1 )
+      {
+        qword_180824674 = v23;
+        dword_18082467C = 2;
+        qword_180824680 = v24;
+        Init_thread_footer(&__TSS0__DL___DoDisplayDialogSync_ItemsUnavailableDialog__QEAAJAEA_N_Z_4HA);
+      }
+    }
+    pTaskConfig.cButtons = 2;
+    v16 = (const TASKDIALOG_BUTTON *)&`ItemsUnavailableDialog::DoDisplayDialogSync'::`59'::buttons;
+    pnButton = 2;
+  }
+  else
+  {
+    if ( __TSS1__DN___DoDisplayDialogSync_ItemsUnavailableDialog__QEAAJAEA_N_Z_4HA > *(_DWORD *)(ThreadLocalStoragePointer[tls_index]
+                                                                                               + 4LL) )
+    {
+      Init_thread_header(&__TSS1__DN___DoDisplayDialogSync_ItemsUnavailableDialog__QEAAJAEA_N_Z_4HA, v12, 4LL);
+      if ( __TSS1__DN___DoDisplayDialogSync_ItemsUnavailableDialog__QEAAJAEA_N_Z_4HA == -1 )
+      {
+        qword_180824664 = v23;
+        Init_thread_footer(&__TSS1__DN___DoDisplayDialogSync_ItemsUnavailableDialog__QEAAJAEA_N_Z_4HA);
+      }
+    }
+    pTaskConfig.cButtons = 1;
+    v16 = (const TASKDIALOG_BUTTON *)&`ItemsUnavailableDialog::DoDisplayDialogSync'::`61'::buttons;
+  }
+  pTaskConfig.pButtons = v16;
+  if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_ID53375151>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ID53375151>::GetImpl'::`2'::impl) )
+  {
+    v9 = MessageBoxHelper::TaskDialogIndirectScaled(&pTaskConfig, &pnButton);
+    if ( v9 < 0 )
+    {
+      v17 = 686LL;
+LABEL_40:
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        v17,
+        (__int64)"shell\\shell32\\itemhelp.cpp",
+        (const char *)(unsigned int)v9);
+      v6 = v9;
+      goto LABEL_41;
+    }
+  }
+  else
+  {
+    v9 = TaskDialogIndirect(&pTaskConfig, &pnButton, 0LL, 0LL);
+    if ( v9 < 0 )
+    {
+      v17 = 690LL;
+      goto LABEL_40;
+    }
+  }
+  if ( !v20[0] || pnButton != 1 )
+  {
+    v13 = 0;
+  }
+  *a2 = v13;
+  v6 = 0;
+LABEL_41:
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::~NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>((__int64)v28);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::~NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>((__int64)v29);
+  return (unsigned int)v6;
+}

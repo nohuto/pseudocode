@@ -1,0 +1,72 @@
+/*
+ * XREFs of MiComparePteProtections
+ * Callers:
+ *     MiCheckSecuredVad
+ *     MiSecureVad
+ * Callees:
+ *     MiLockWorkingSetShared
+ *     MiQueryAddressState
+ *     MiUnlockWorkingSetShared
+ */
+
+__int64 __fastcall MiComparePteProtections(ULONG_PTR a1, unsigned __int64 a2, unsigned __int64 a3, int a4, int a5)
+{
+  unsigned int v5; // ebx
+  _KPROCESS *Process; // rsi
+  __int64 v11; // rdx
+  unsigned __int8 v12; // r12
+  int v13; // ecx
+  bool v14; // zf
+  int v16; // [rsp+50h] [rbp-10h] BYREF
+  int v17; // [rsp+54h] [rbp-Ch] BYREF
+  unsigned __int64 v18; // [rsp+58h] [rbp-8h] BYREF
+  __int16 v19; // [rsp+A8h] [rbp+48h] BYREF
+  int v20; // [rsp+B0h] [rbp+50h] BYREF
+
+  v5 = 0;
+  v18 = 0LL;
+  v16 = 0;
+  v20 = 0;
+  v17 = 0;
+  v19 = 0;
+  Process = KeGetCurrentThread()->ApcState.Process;
+  v12 = MiLockWorkingSetShared((__int64)&Process[1].ActiveProcessors.StaticBitmap[26]);
+  while ( a2 <= a3 )
+  {
+    MiQueryAddressState(a2, a3, v12, a1, 0LL, &v20, &v17, &v19, &v18, &v16);
+    v13 = v20;
+    if ( !v20 )
+    {
+      if ( v16 )
+      {
+        goto LABEL_14;
+      }
+      v14 = ((*(_DWORD *)(a1 + 48) >> 7) & 0x1F) == 0;
+      v13 = (*(_DWORD *)(a1 + 48) >> 7) & 0x1F;
+      v20 = v13;
+      if ( v14 )
+      {
+        goto LABEL_14;
+      }
+    }
+    if ( a5 )
+    {
+      if ( v13 != a4 )
+      {
+        goto LABEL_14;
+      }
+    }
+    else if ( v13 == -1
+           || (v13 & 0xFFFFFFF8) == 0x10
+           || (a4 != 1 ? (v14 = (v13 & 4) == 0) : (v14 = (v13 & 7) == 0), v14) )
+    {
+LABEL_14:
+      v5 = -1073741755;
+      break;
+    }
+    a2 = v18;
+  }
+  LOBYTE(v11) = v12;
+  MiUnlockWorkingSetShared(&Process[1].ActiveProcessors.StaticBitmap[26], v11);
+  return v5;
+}

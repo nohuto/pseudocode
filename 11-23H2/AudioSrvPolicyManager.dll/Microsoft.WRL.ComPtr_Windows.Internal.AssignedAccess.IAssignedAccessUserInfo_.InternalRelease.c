@@ -1,0 +1,24 @@
+/*
+ * XREFs of ?InternalRelease@?$ComPtr@UIAssignedAccessUserInfo@AssignedAccess@Internal@Windows@@@WRL@Microsoft@@IEAAKXZ
+ * Callers:
+ *     ?get_at_current@?$vector_range_nothrow@U?$IVectorView@PEAVAssignedAccessUserInfo@AssignedAccess@Internal@Windows@@@Collections@Foundation@Windows@@@wil@@QEAAXI@Z
+ *     Windows::Internal::AssignedAccess::AssignedAccessConfigurationHelper::FindUserInfoIf__lambda_661bc23c674c805837064d315685ee67___
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall Microsoft::WRL::ComPtr<Windows::Internal::AssignedAccess::IAssignedAccessUserInfo>::InternalRelease(
+        __int64 *a1)
+{
+  __int64 result; // rax
+  __int64 v3; // rcx
+
+  result = 0LL;
+  v3 = *a1;
+  if ( v3 )
+  {
+    *a1 = 0LL;
+    return (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v3 + 16LL))(v3);
+  }
+  return result;
+}

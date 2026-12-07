@@ -1,0 +1,12 @@
+/*
+ * XREFs of __dynamic_initializer_for__c_retailDemoHotspot___::_1_::dtor$0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAA@XZ
+ */
+
+void _dynamic_initializer_for__c_retailDemoHotspot___::_1_::dtor_0()
+{
+  std::wstring::~wstring((char **)&qword_180726CF0);
+}

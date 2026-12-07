@@ -1,0 +1,15 @@
+/*
+ * XREFs of _DragTrayShellHostHandler::InvokeDragTrayViaConversation$_ResumeCoro$1_::_1_::dtor$14
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$shared_ptr@UAsyncTranscodeResult@CTranscodedImage@@@std@@QEAA@XZ
+ */
+
+void __fastcall DragTrayShellHostHandler::InvokeDragTrayViaConversation__ResumeCoro_1_::_1_::dtor_14(
+        __int64 a1,
+        __int64 a2)
+{
+  *(_QWORD *)(a2 + 272) = *(_QWORD *)(a2 + 80) + 488LL;
+  std::shared_ptr<CTranscodedImage::AsyncTranscodeResult>::~shared_ptr<CTranscodedImage::AsyncTranscodeResult>(*(_QWORD *)(a2 + 272));
+}

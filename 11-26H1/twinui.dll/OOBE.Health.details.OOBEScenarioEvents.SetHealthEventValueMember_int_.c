@@ -1,0 +1,38 @@
+/*
+ * XREFs of ??$SetHealthEventValueMember@H@OOBEScenarioEvents@details@Health@OOBE@@AEAAXAEAHAEBH@Z
+ * Callers:
+ *     ??$HandleEvent@$0BC@_N@OOBEHealthTracker@details@Health@OOBE@@SAX_N@Z
+ *     ??$HandleEvent@$0P@J@OOBEHealthTracker@details@Health@OOBE@@SAXJ@Z
+ *     ??$SetEventValue@$0BD@J@OOBEScenarioEvents@details@Health@OOBE@@QEAAXJ@Z
+ * Callees:
+ *     ??$WriteInfo@UHealthTrackingInfo@details@Health@OOBE@@@OOBEScenarioEvents@details@Health@OOBE@@AEAAXAEAUHealthInfoHeader@123@AEAUHealthTrackingInfo@123@AEA_N2PEBG@Z
+ *     ?ReadInfo@OOBEScenarioEvents@details@Health@OOBE@@AEAAXAEAUHealthInfoHeader@234@HAEA_N1PEBG@Z
+ */
+
+void __fastcall OOBE::Health::details::OOBEScenarioEvents::SetHealthEventValueMember<int>(
+        OOBE::Health::details::OOBEScenarioEvents *a1,
+        _DWORD *a2,
+        _DWORD *a3)
+{
+  HKEY v5; // rcx
+  const WCHAR *v6; // r8
+
+  OOBE::Health::details::OOBEScenarioEvents::ReadInfo(
+    a1,
+    (struct OOBE::Health::details::HealthInfoHeader *)&byte_1804DD170,
+    168,
+    &dword_1804DD238,
+    (WCHAR *)(&dword_1804DD238 + 1),
+    L"Health");
+  if ( *a3 != *a2 )
+  {
+    *a2 = *a3;
+    dword_1804DD238 = 1;
+    OOBE::Health::details::OOBEScenarioEvents::WriteInfo<OOBE::Health::details::HealthTrackingInfo>(
+      v5,
+      (const BYTE *)&byte_1804DD170,
+      v6,
+      &dword_1804DD238,
+      &dword_1804DD238 + 1);
+  }
+}

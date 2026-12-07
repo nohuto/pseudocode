@@ -1,0 +1,17 @@
+/*
+ * XREFs of TcpNsiReloadRegistryConfig
+ * Callers:
+ *     <none>
+ * Callees:
+ *     TcpReloadRegistryConfig
+ */
+
+__int64 __fastcall TcpNsiReloadRegistryConfig(__int64 a1)
+{
+  if ( *(_DWORD *)(a1 + 56) || *(_DWORD *)(a1 + 60) )
+  {
+    return 3221225485LL;
+  }
+  TcpReloadRegistryConfig();
+  return 0LL;
+}

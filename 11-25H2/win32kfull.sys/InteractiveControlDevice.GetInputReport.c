@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?GetInputReport@InteractiveControlDevice@@QEAAHKPEAPEAVInteractiveControlInput@@@Z
+ * Callers:
+ *     ?GetReportExtendedUsage@InteractiveControlManager@@QEAAJKKGGGPEAJ@Z
+ *     ?GetReportInfo@InteractiveControlManager@@QEAAJKKPEAUtagINTERACTIVECTRL_INFO@@@Z
+ *     ?xxxRetrieveInteractiveControlInputMessage@@YA?AW4tagINPUTMESSAGE_RETRIEVE_RETVAL@@KK@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall InteractiveControlDevice::GetInputReport(
+        InteractiveControlDevice *this,
+        int a2,
+        struct InteractiveControlInput **a3)
+{
+  struct InteractiveControlInput **v3; // rcx
+  struct InteractiveControlInput *i; // rax
+
+  v3 = (struct InteractiveControlInput **)((char *)this + 16);
+  for ( i = *v3; i != (struct InteractiveControlInput *)v3; i = *(struct InteractiveControlInput **)i )
+  {
+    if ( *((_DWORD *)i + 8) == a2 )
+    {
+      *a3 = i;
+      return 1LL;
+    }
+  }
+  *a3 = 0LL;
+  return 0LL;
+}

@@ -1,0 +1,97 @@
+/*
+ * XREFs of KeRcuReadUnlock
+ * Callers:
+ *     CcCanIWrite
+ *     CcDeferWrite
+ *     CcFlushCachePreProcess
+ *     CcGetFlushedValidData
+ *     CcInitializeVolumeCacheMap
+ *     CcIsFileObjectDirectMapped
+ *     CcPerfLogLoggedStreamsStats
+ *     CcPostVolumeTelemetry
+ *     CcScanLogHandleList
+ *     CcUpdateTimeOnLogHandles
+ *     CcZeroData
+ * Callees:
+ *     KeDisableInterrupts
+ *     KiLowerIrqlProcessIrqlFlags
+ *     KiRcuCheckQuiescent
+ *     KiRemoveSystemWorkPriorityKick
+ */
+
+void KeRcuReadUnlock(void)
+{
+  struct _KPRCB *CurrentPrcb; // rbx
+  unsigned __int64 DispatchPin; // rdi
+  bool v2; // r8
+  unsigned int NestingLevel; // eax
+  int v4; // esi
+  unsigned int v5; // eax
+  struct _KPRCB *v6; // rcx
+  signed __int32 *SchedulerAssist; // r8
+  signed __int32 v8; // eax
+  signed __int32 v9; // ett
+  signed __int32 v10[10]; // [rsp+0h] [rbp-28h] BYREF
+
+  CurrentPrcb = KeGetCurrentPrcb();
+  DispatchPin = CurrentPrcb->RcuData.DispatchPin;
+  v2 = KeDisableInterrupts();
+  NestingLevel = CurrentPrcb->RcuData.NestingLevel;
+  if ( !NestingLevel )
+  {
+    __fastfail(0xEu);
+  }
+  v4 = 0;
+  v5 = NestingLevel - 1;
+  CurrentPrcb->RcuData.NestingLevel = v5;
+  if ( !v5 )
+  {
+    if ( CurrentPrcb->RcuData.IdleState < 0 )
+    {
+      _InterlockedAnd8(&CurrentPrcb->RcuData.IdleState, 0x7Fu);
+      if ( CurrentPrcb->RcuData.GracePeriodNeeded )
+      {
+        CurrentPrcb->RcuData.GracePeriodNeeded = 0;
+        _InterlockedOr(v10, 0);
+        CurrentPrcb->RcuData.GraceSequenceQuiescent = qword_140F16428;
+      }
+    }
+    v4 = 1;
+  }
+  if ( v2 )
+  {
+    v6 = KeGetCurrentPrcb();
+    SchedulerAssist = (signed __int32 *)v6->SchedulerAssist;
+    if ( SchedulerAssist )
+    {
+      _m_prefetchw(SchedulerAssist);
+      v8 = *SchedulerAssist;
+      do
+      {
+        v9 = v8;
+        v8 = _InterlockedCompareExchange(SchedulerAssist, v8 & 0xFFDFFFFF, v8);
+      }
+      while ( v9 != v8 );
+      if ( (v8 & 0x200000) != 0 )
+      {
+        KiRemoveSystemWorkPriorityKick(v6);
+      }
+    }
+    _enable();
+  }
+  if ( v4 )
+  {
+    if ( CurrentPrcb->RcuData.ExpediteReporting )
+    {
+      KiRcuCheckQuiescent((__int64)KeGetCurrentPrcb());
+    }
+    if ( (unsigned __int8)DispatchPin < 2u )
+    {
+      if ( KiIrqlFlags )
+      {
+        KiLowerIrqlProcessIrqlFlags(KeGetCurrentIrql(), (unsigned __int8)DispatchPin);
+      }
+      __writecr8(DispatchPin);
+    }
+  }
+}

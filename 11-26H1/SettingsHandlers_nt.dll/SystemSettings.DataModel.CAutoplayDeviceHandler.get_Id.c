@@ -1,0 +1,54 @@
+/*
+ * XREFs of ?get_Id@CAutoplayDeviceHandler@DataModel@SystemSettings@@UEAAJPEAPEAUHSTRING__@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1String@Internal@Windows@@QEAA@XZ
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ
+ *     ?_InitializeHelper@String@Internal@Windows@@AEAAJPEBG@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall SystemSettings::DataModel::CAutoplayDeviceHandler::get_Id(
+        SystemSettings::DataModel::CAutoplayDeviceHandler *this,
+        HSTRING *a2)
+{
+  __int64 v3; // rdi
+  __int64 (__fastcall *v4)(__int64, PCNZWCH *); // rbx
+  HRESULT v5; // ebx
+  HSTRING v6; // rax
+  PCNZWCH sourceString; // [rsp+20h] [rbp-20h] BYREF
+  __int64 v9; // [rsp+28h] [rbp-18h]
+  __int64 v10; // [rsp+30h] [rbp-10h]
+  HSTRING v11; // [rsp+50h] [rbp+10h] BYREF
+
+  sourceString = 0LL;
+  v9 = 0LL;
+  v10 = 0LL;
+  v3 = *((_QWORD *)this + 27);
+  v4 = *(__int64 (__fastcall **)(__int64, PCNZWCH *))(*(_QWORD *)v3 + 48LL);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&sourceString);
+  v9 = -1LL;
+  v10 = -1LL;
+  v5 = v4(v3, &sourceString);
+  if ( v5 >= 0 )
+  {
+    v6 = 0LL;
+    v11 = 0LL;
+    if ( sourceString )
+    {
+      v5 = Windows::Internal::String::_InitializeHelper(&v11, sourceString);
+      v6 = v11;
+    }
+    else
+    {
+      v5 = -2147467261;
+    }
+    *a2 = v6;
+    v11 = 0LL;
+    Windows::Internal::String::~String(&v11);
+  }
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&sourceString);
+  return (unsigned int)v5;
+}

@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?Cleanup@CursorApiRouter@@SAXXZ
+ * Callers:
+ *     EditionDriverUninitialize
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CursorApiRouter::Cleanup(__int64 a1, __int64 a2)
+{
+  __int64 v2; // rdx
+  __int64 v3; // rcx
+  __int64 v4; // rdx
+  __int64 v5; // rcx
+  __int64 v6; // rbx
+
+  if ( *(_QWORD *)(W32GetUserSessionState(a1, a2) + 37496) )
+  {
+    v6 = *(_QWORD *)(W32GetUserSessionState(v3, v2) + 37496);
+    if ( v6 )
+    {
+      Win32FreePool(*(void **)(v6 + 64));
+      *(_QWORD *)(v6 + 64) = 0LL;
+      *(_DWORD *)(v6 + 72) = 0;
+      Win32FreePool((void *)v6);
+    }
+    *(_QWORD *)(W32GetUserSessionState(v5, v4) + 37496) = 0LL;
+  }
+}

@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?HampRmContextCreate@@YAJPEAU_HAM_ACTIVITY@@PEAPEAX@Z
+ * Callers:
+ *     ?HampActAllocateState@@YAJPEAU_HAM_ACTIVITY@@K@Z
+ * Callees:
+ *     ??2@YAPEAX_K@Z
+ */
+
+__int64 __fastcall HampRmContextCreate(struct _HAM_ACTIVITY *a1, void **a2)
+{
+  _QWORD *v4; // r8
+  __int64 result; // rax
+
+  v4 = operator new(0x20uLL);
+  result = 0LL;
+  if ( !v4 )
+  {
+    return 3221225495LL;
+  }
+  v4[2] = -1LL;
+  *v4 = &HAM_ACTIVITY_RM_CONTEXT::`vftable';
+  v4[1] = a1;
+  *((_DWORD *)v4 + 6) = 1;
+  *a2 = v4;
+  return result;
+}

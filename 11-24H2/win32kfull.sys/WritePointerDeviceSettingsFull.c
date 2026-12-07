@@ -1,0 +1,109 @@
+/*
+ * XREFs of WritePointerDeviceSettingsFull
+ * Callers:
+ *     xxxSystemParametersInfoWorker
+ * Callees:
+ *     ?SetCustomFlick@@YAHPEAUtagCUSTOM_FLICK@@@Z
+ *     ?SetFlickMap@@YAHPEAUtagFLICK_MAP@@H@Z
+ *     ?WritePredictionSettings@@YAHPEAUtagDEVICECONFIG_SETTING@@KPEBGK@Z
+ */
+
+__int64 __fastcall WritePointerDeviceSettingsFull(__int64 a1, __int64 a2, int a3)
+{
+  int v5; // edi
+  unsigned int v6; // esi
+  const unsigned __int16 **UserSessionState; // rax
+  __int64 v8; // rcx
+  const unsigned __int16 **v9; // rbp
+  int v10; // edi
+  int v11; // edi
+  int v12; // edi
+  int v13; // edi
+  unsigned int v14; // edi
+  unsigned int v15; // edi
+  int v16; // ebx
+  const unsigned __int16 *v17; // rdx
+  const unsigned __int16 *v18; // r8
+
+  v5 = a1;
+  v6 = 0;
+  UserSessionState = (const unsigned __int16 **)W32GetUserSessionState(a1);
+  v9 = UserSessionState;
+  v10 = v5 - 149;
+  if ( v10 )
+  {
+    v11 = v10 - 2;
+    if ( v11 )
+    {
+      v12 = v11 - 2;
+      if ( !v12 )
+      {
+        return SetFlickMap((struct tagFLICK_MAP *)a2, a3);
+      }
+      v13 = v12 - 2;
+      if ( !v13 )
+      {
+        return SetCustomFlick((struct tagCUSTOM_FLICK *)a2);
+      }
+      if ( v13 == 2 )
+      {
+        v14 = *(_DWORD *)(a2 + 4);
+        if ( v14 <= 0x3C )
+        {
+          *((_DWORD *)UserSessionState + 4907) = v14;
+          *(_DWORD *)(W32GetUserSessionState(v8) + 20104) = v14;
+        }
+        v15 = *(_DWORD *)(a2 + 8);
+        if ( v15 <= 0x3C )
+        {
+          *((_DWORD *)v9 + 4911) = v15;
+          *(_DWORD *)(W32GetUserSessionState(v8) + 20108) = v15;
+        }
+        v16 = *(_DWORD *)(a2 + 12);
+        *((_DWORD *)v9 + 4915) = v16;
+        v6 = 1;
+        *(_DWORD *)(W32GetUserSessionState(v8) + 20112) = v16;
+        if ( a3 )
+        {
+          return WritePredictionSettings(v9 + 2452, v17, v18);
+        }
+      }
+    }
+    else
+    {
+      *((_DWORD *)UserSessionState + 4779) = *(_DWORD *)a2;
+      v6 = 1;
+      *((_DWORD *)UserSessionState + 4783) = *(_DWORD *)(a2 + 4);
+      *((_DWORD *)UserSessionState + 4787) = *(_DWORD *)(a2 + 8);
+      *((_DWORD *)UserSessionState + 4791) = *(_DWORD *)(a2 + 12);
+      *((_DWORD *)UserSessionState + 4795) = *(_DWORD *)(a2 + 16);
+      *((_DWORD *)UserSessionState + 4799) = *(_DWORD *)(a2 + 20);
+      *((_DWORD *)UserSessionState + 4803) = *(_DWORD *)(a2 + 24);
+      if ( (!a3 || (v6 = WriteSettingValues(7LL, (__int64)(UserSessionState + 2388), 7LL)) != 0)
+        && !*((_DWORD *)v9 + 4804) )
+      {
+        *((_DWORD *)v9 + 4804) = 1;
+      }
+    }
+  }
+  else
+  {
+    *((_DWORD *)UserSessionState + 4811) = *(_DWORD *)a2;
+    v6 = 1;
+    *((_DWORD *)UserSessionState + 4815) = *(_DWORD *)(a2 + 4);
+    *((_DWORD *)UserSessionState + 4819) = *(_DWORD *)(a2 + 8);
+    *((_DWORD *)UserSessionState + 4823) = *(_DWORD *)(a2 + 12);
+    *((_DWORD *)UserSessionState + 4827) = *(_DWORD *)(a2 + 16);
+    *((_DWORD *)UserSessionState + 4831) = *(_DWORD *)(a2 + 20);
+    *((_DWORD *)UserSessionState + 4835) = *(_DWORD *)(a2 + 24);
+    *((_DWORD *)UserSessionState + 4839) = *(_DWORD *)(a2 + 28);
+    *((_DWORD *)UserSessionState + 4843) = *(_DWORD *)(a2 + 32);
+    *((_DWORD *)UserSessionState + 4847) = *(_DWORD *)(a2 + 36);
+    if ( (!a3 || (v6 = WriteSettingValues(4LL, (__int64)(UserSessionState + 2404), 10LL)) != 0)
+      && !*((_DWORD *)v9 + 4848) )
+    {
+      *((_DWORD *)v9 + 4848) = 1;
+    }
+  }
+  return v6;
+}

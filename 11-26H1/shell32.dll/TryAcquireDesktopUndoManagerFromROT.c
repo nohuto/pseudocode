@@ -1,0 +1,65 @@
+/*
+ * XREFs of TryAcquireDesktopUndoManagerFromROT
+ * Callers:
+ *     SHGetThreadUndoManager
+ * Callees:
+ *     ??1?$com_ptr_t@UIFrameTelemetry@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=6
+__int64 __fastcall TryAcquireDesktopUndoManagerFromROT(_QWORD *a1)
+{
+  HRESULT RunningObjectTable; // eax
+  int v3; // ebx
+  HRESULT v4; // eax
+  struct IRunningObjectTableVtbl *lpVtbl; // rax
+  __int64 (__fastcall ***v7)(_QWORD, GUID *, _QWORD *); // [rsp+20h] [rbp-20h] BYREF
+  LPMONIKER ppmk; // [rsp+28h] [rbp-18h] BYREF
+  LPRUNNINGOBJECTTABLE pprot; // [rsp+30h] [rbp-10h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+8h]
+
+  *a1 = 0LL;
+  pprot = 0LL;
+  RunningObjectTable = GetRunningObjectTable(0, &pprot);
+  v3 = RunningObjectTable;
+  if ( RunningObjectTable >= 0 )
+  {
+    ppmk = 0LL;
+    v4 = CreateClassMoniker(&CLSID_DesktopUndoManager, &ppmk);
+    v3 = v4;
+    if ( v4 >= 0 )
+    {
+      v7 = 0LL;
+      lpVtbl = pprot->lpVtbl;
+      v7 = 0LL;
+      v3 = ((__int64 (__fastcall *)(LPRUNNINGOBJECTTABLE, LPMONIKER, _QWORD))lpVtbl->GetObjectA)(pprot, ppmk, &v7);
+      if ( v3 >= 0 )
+      {
+        v3 = (**v7)(v7, &GUID_9c4960d4_7626_4e13_beec_1adad82ff5a0, a1);
+      }
+      wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)&v7);
+    }
+    else
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        2297LL,
+        (__int64)"shell\\shell32\\undomgr.cpp",
+        (const char *)(unsigned int)v4);
+    }
+    wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)&ppmk);
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      2294LL,
+      (__int64)"shell\\shell32\\undomgr.cpp",
+      (const char *)(unsigned int)RunningObjectTable);
+  }
+  wil::com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>::~com_ptr_t<IFrameTelemetry,wil::err_returncode_policy>((__int64 *)&pprot);
+  return (unsigned int)v3;
+}

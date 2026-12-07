@@ -1,0 +1,54 @@
+/*
+ * XREFs of MiInitializeCfg
+ * Callers:
+ *     MiInitSystem
+ * Callees:
+ *     Feature_XFG_User__private_ReportDeviceUsage
+ *     MiSectionControlArea
+ *     MmCreateSection
+ */
+
+__int64 MiInitializeCfg()
+{
+  __int64 result; // rax
+  unsigned __int64 *v1; // rbx
+  int v2; // edi
+  __int64 v3; // rcx
+  __int64 v4; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v5; // [rsp+58h] [rbp+10h] BYREF
+
+  v4 = 0LL;
+  Feature_XFG_User__private_ReportDeviceUsage();
+  if ( !MmDisableControlFlowGuardXfgOverride )
+  {
+    MmEnableControlFlowGuardXfg = 1;
+  }
+  v5 = 0x20000000000LL;
+  result = MmCreateSection(&v4, 983071LL, 0LL, &v5, 4u, 0x4000000, 0LL, 0LL);
+  if ( (int)result >= 0 )
+  {
+    qword_140C658D8 = v4;
+    qword_140C658E0 = MiSectionControlArea(v4);
+    v1 = (unsigned __int64 *)&unk_140C65878;
+    v2 = 0;
+    v5 = 0x4000000LL;
+    while ( 1 )
+    {
+      result = MmCreateSection(&v4, 983071LL, 0LL, &v5, 4u, 0x4000000, 0LL, 0LL);
+      if ( (int)result < 0 )
+      {
+        break;
+      }
+      v3 = v4;
+      *(v1 - 1) = v4;
+      *v1 = MiSectionControlArea(v3);
+      ++v2;
+      v1 += 8;
+      if ( v2 )
+      {
+        return 0LL;
+      }
+    }
+  }
+  return result;
+}

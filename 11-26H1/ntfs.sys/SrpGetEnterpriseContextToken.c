@@ -1,0 +1,25 @@
+/*
+ * XREFs of SrpGetEnterpriseContextToken
+ * Callers:
+ *     EEL_GetProcessInfo
+ * Callees:
+ *     GetEnterpriseContext
+ */
+
+__int64 __fastcall SrpGetEnterpriseContextToken(__int64 a1, _QWORD *a2)
+{
+  __int64 v2; // rax
+  __int128 v4; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v5; // [rsp+30h] [rbp-18h]
+  __int64 v6; // [rsp+38h] [rbp-10h]
+
+  v5 = 0LL;
+  v2 = -6LL;
+  if ( a1 )
+  {
+    v2 = a1;
+  }
+  v6 = v2;
+  v4 = 0LL;
+  return GetEnterpriseContext((__int64 *)&v4, a2);
+}

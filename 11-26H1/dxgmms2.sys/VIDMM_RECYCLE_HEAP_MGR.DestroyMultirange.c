@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?DestroyMultirange@VIDMM_RECYCLE_HEAP_MGR@@QEAAXPEAVVIDMM_RECYCLE_MULTIRANGE@@@Z
+ * Callers:
+ *     ?Allocate@VIDMM_RECYCLE_HEAP@@QEAAJ_KIPEAPEAUVIDMM_HEAP_ALLOC@@PEAPEAXPEAEKW4VIDMM_HEAP_ALLOCATE_FLAGS@@@Z
+ *     ?BuildIdleCommittedMultirangeForRange@VIDMM_RECYCLE_HEAP@@AEAAPEAVVIDMM_RECYCLE_MULTIRANGE@@PEAVVIDMM_RECYCLE_RANGE@@@Z
+ *     ?BuildIdleLockedMultirangeForRange@VIDMM_RECYCLE_HEAP@@AEAAPEAVVIDMM_RECYCLE_MULTIRANGE@@PEAVVIDMM_RECYCLE_RANGE@@@Z
+ *     ?CleanupFreeBlock@VIDMM_RECYCLE_BLOCK@@QEAA_NPEAVVIDMM_RECYCLE_RANGE@@@Z
+ *     ?CombineFreedRanges@VIDMM_RECYCLE_BLOCK@@QEAAXPEAVVIDMM_RECYCLE_RANGE@@00@Z
+ *     ?IntegrateMultirangeIntoTrees@VIDMM_RECYCLE_HEAP@@QEAAXPEAVVIDMM_RECYCLE_MULTIRANGE@@@Z
+ *     ?MergeSubrangesWherePossible@VIDMM_RECYCLE_MULTIRANGE@@QEAAEE@Z
+ *     ?MergeWithNeighborsIfPossible@VIDMM_RECYCLE_MULTIRANGE@@QEAAPEAV1@XZ
+ *     ?ShrinkOnTailRangeFree@VIDMM_RECYCLE_BLOCK@@QEAA?AW4VIDMM_RECYCLE_BLOCK_SHRINK_RESULT@@PEAVVIDMM_RECYCLE_RANGE@@@Z
+ * Callees:
+ *     ?Destroy@VIDMM_RECYCLE_MULTIRANGE@@QEAAXXZ
+ */
+
+void __fastcall VIDMM_RECYCLE_HEAP_MGR::DestroyMultirange(
+        PLOOKASIDE_LIST_EX *this,
+        struct VIDMM_RECYCLE_MULTIRANGE *a2)
+{
+  __int64 v4; // rax
+
+  VIDMM_RECYCLE_MULTIRANGE::Destroy(a2);
+  v4 = *((unsigned int *)this + 405);
+  if ( (unsigned int)v4 >= 4 )
+  {
+    ExFreeToLookasideListEx(this[165], a2);
+  }
+  else
+  {
+    this[v4 + 207] = (PLOOKASIDE_LIST_EX)a2;
+    ++*((_DWORD *)this + 405);
+  }
+  --*((_DWORD *)this + 422);
+}

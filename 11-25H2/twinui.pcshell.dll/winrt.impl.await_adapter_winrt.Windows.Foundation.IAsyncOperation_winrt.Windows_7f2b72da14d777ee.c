@@ -1,0 +1,46 @@
+/*
+ * XREFs of ?register_completed_callback@?$await_adapter@U?$IAsyncOperation@ULogoCandidateWithStream@StartScreen@UI@WindowsUdk@winrt@@@Foundation@Windows@winrt@@$00@impl@winrt@@AEAA_NU?$coroutine_handle@X@experimental@std@@@Z
+ * Callers:
+ *     ??$await_suspend@Upromise_type@?$coroutine_traits@Ufire_and_forget@winrt@@PEAVJointResize@@AEBUSecondaryViewInfo@3@W4DWMTRANSITION_TARGET@@@experimental@std@@@?$await_adapter@U?$IAsyncOperation@ULogoCandidateWithStream@StartScreen@UI@WindowsUdk@winrt@@@Foundation@Windows@winrt@@$00@impl@winrt@@QEAA_NU?$coroutine_handle@Upromise_type@?$coroutine_traits@Ufire_and_forget@winrt@@PEAVJointResize@@AEBUSecondaryViewInfo@3@W4DWMTRANSITION_TARGET@@@experimental@std@@@experimental@std@@@Z
+ * Callees:
+ *     ??$?0U?$disconnect_aware_handler@$00U?$await_adapter@U?$IAsyncOperation@ULogoCandidateWithStream@StartScreen@UI@WindowsUdk@winrt@@@Foundation@Windows@winrt@@$00@impl@winrt@@@impl@winrt@@@?$AsyncOperationCompletedHandler@ULogoCandidateWithStream@StartScreen@UI@WindowsUdk@winrt@@@Foundation@Windows@winrt@@QEAA@U?$disconnect_aware_handler@$00U?$await_adapter@U?$IAsyncOperation@ULogoCandidateWithStream@StartScreen@UI@WindowsUdk@winrt@@@Foundation@Windows@winrt@@$00@impl@winrt@@@impl@3@@Z
+ *     ??0resume_apartment_context@impl@winrt@@QEAA@XZ
+ *     ?check_hresult@winrt@@YA?AUhresult@1@U21@AEBUslim_source_location@impl@1@@Z
+ *     ?unconditional_release_ref@?$com_ptr@UAppBackupListener@implementation@Shell@Internal@Windows@winrt@@@winrt@@AEAAXXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+char __fastcall winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<winrt::WindowsUdk::UI::StartScreen::LogoCandidateWithStream>,1>::register_completed_callback(
+        __int64 a1,
+        void *a2)
+{
+  __int64 *v4; // rdi
+  __int64 v5; // rcx
+  signed int v6; // eax
+  char v7; // bl
+  __int64 v9; // [rsp+20h] [rbp-50h] BYREF
+  signed int v10; // [rsp+28h] [rbp-48h] BYREF
+  LPVOID v11[4]; // [rsp+30h] [rbp-40h] BYREF
+  unsigned int v12; // [rsp+50h] [rbp-20h] BYREF
+  __int128 v13; // [rsp+58h] [rbp-18h]
+
+  v4 = *(__int64 **)(a1 + 8);
+  winrt::impl::resume_apartment_context::resume_apartment_context(v11);
+  v11[2] = (LPVOID)a1;
+  v11[3] = a2;
+  winrt::Windows::Foundation::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::LogoCandidateWithStream>::AsyncOperationCompletedHandler<winrt::WindowsUdk::UI::StartScreen::LogoCandidateWithStream>(
+    &v9,
+    (__int64)v11);
+  v5 = *v4;
+  v12 = 0;
+  v13 = 0LL;
+  v6 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v5 + 48LL))(v5, v9);
+  winrt::check_hresult(&v10, v6, &v12);
+  if ( v9 )
+  {
+    winrt::com_ptr<winrt::Windows::Internal::Shell::implementation::AppBackupListener>::unconditional_release_ref(&v9);
+  }
+  v7 = *(_BYTE *)(a1 + 24);
+  *(_BYTE *)(a1 + 24) = 0;
+  return v7;
+}

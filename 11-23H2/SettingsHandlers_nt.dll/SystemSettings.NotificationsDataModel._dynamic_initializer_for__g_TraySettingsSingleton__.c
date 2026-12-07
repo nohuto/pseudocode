@@ -1,0 +1,20 @@
+/*
+ * XREFs of SystemSettings::NotificationsDataModel::_dynamic_initializer_for__g_TraySettingsSingleton__
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0?$CSingletonHelper@_N@DataModel@SystemSettings@@QEAA@XZ
+ *     atexit
+ */
+
+int SystemSettings::NotificationsDataModel::_dynamic_initializer_for__g_TraySettingsSingleton__()
+{
+  SystemSettings::DataModel::CSingletonHelper<bool>::CSingletonHelper<bool>((__int64)&SystemSettings::NotificationsDataModel::g_TraySettingsSingleton);
+  dword_180386838 = 2;
+  SystemSettings::NotificationsDataModel::g_TraySettingsSingleton = &SystemSettings::NotificationsDataModel::CTraySettingsSingleton::`vftable';
+  qword_1803868D8 = 0LL;
+  word_1803868E0 = 0;
+  qword_1803868E8 = 0LL;
+  qword_1803868F0 = 0LL;
+  return atexit((void (__cdecl *)())SystemSettings::NotificationsDataModel::_dynamic_atexit_destructor_for__g_TraySettingsSingleton__);
+}

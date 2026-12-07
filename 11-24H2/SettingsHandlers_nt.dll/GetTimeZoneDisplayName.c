@@ -1,0 +1,43 @@
+/*
+ * XREFs of GetTimeZoneDisplayName
+ * Callers:
+ *     ?s_EnumCallBack@CTimeZoneLogicSingleton@@CAHPEBGPEAX@Z
+ * Callees:
+ *     __security_check_cookie
+ *     ExtractTimeZoneId
+ *     GetMUIString
+ *     memset_0
+ *     StringCchCopyW
+ *     StringCchLengthW
+ */
+
+__int64 __fastcall GetTimeZoneDisplayName(STRSAFE_LPCWSTR pszSrc, size_t a2, wchar_t *a3)
+{
+  int TimeZoneId; // r11d
+  int v6; // r8d
+  __int64 v7; // rdx
+  __int64 v8; // r8
+  HKEY v9; // r9
+  WCHAR pszDest[128]; // [rsp+30h] [rbp-218h] BYREF
+  wchar_t pszSrca[128]; // [rsp+130h] [rbp-118h] BYREF
+
+  TimeZoneId = -2147024809;
+  if ( a3 )
+  {
+    *a3 = 0;
+    if ( StringCchLengthW(pszSrc, a2, (size_t *)a3) >= 0 )
+    {
+      memset_0(pszDest, 0, sizeof(pszDest));
+      TimeZoneId = ExtractTimeZoneId(pszSrc, pszDest, v6, 0LL);
+      if ( TimeZoneId >= 0 )
+      {
+        TimeZoneId = GetMUIString(pszDest, v7, v8, v9, pszSrca);
+        if ( TimeZoneId >= 0 )
+        {
+          StringCchCopyW(a3, 0x80uLL, pszSrca);
+        }
+      }
+    }
+  }
+  return (unsigned int)TimeZoneId;
+}

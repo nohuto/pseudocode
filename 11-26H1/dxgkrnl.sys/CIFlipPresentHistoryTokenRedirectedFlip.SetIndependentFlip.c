@@ -1,0 +1,14 @@
+/*
+ * XREFs of ?SetIndependentFlip@CIFlipPresentHistoryTokenRedirectedFlip@@UEAAX_N@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CIFlipPresentHistoryTokenRedirectedFlip::SetIndependentFlip(
+        CIFlipPresentHistoryTokenRedirectedFlip *this,
+        unsigned __int8 a2)
+{
+  *(_DWORD *)(*((_QWORD *)this + 1) + 44LL) = (a2 << 13) | *(_DWORD *)(*((_QWORD *)this + 1) + 44LL) & 0xFFFFDFFF;
+}

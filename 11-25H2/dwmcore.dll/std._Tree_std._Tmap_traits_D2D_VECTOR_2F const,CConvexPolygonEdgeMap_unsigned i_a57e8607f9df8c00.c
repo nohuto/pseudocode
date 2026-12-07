@@ -1,0 +1,142 @@
+/*
+ * XREFs of ??$_Find_hint@UD2D_VECTOR_2F@@@?$_Tree@V?$_Tmap_traits@$$CBUD2D_VECTOR_2F@@UEdgeData@?$CConvexPolygonEdgeMap@I@@UCompareEdgeDirection@3@V?$allocator@U?$pair@$$CBUD2D_VECTOR_2F@@UEdgeData@?$CConvexPolygonEdgeMap@I@@@std@@@std@@$0A@@std@@@std@@IEBA?AU?$_Tree_find_hint_result@PEAU?$_Tree_node@U?$pair@$$CBUD2D_VECTOR_2F@@UEdgeData@?$CConvexPolygonEdgeMap@I@@@std@@PEAX@std@@@1@QEAU?$_Tree_node@U?$pair@$$CBUD2D_VECTOR_2F@@UEdgeData@?$CConvexPolygonEdgeMap@I@@@std@@PEAX@1@AEBUD2D_VECTOR_2F@@@Z
+ * Callers:
+ *     ??$_Emplace_hint@UD2D_VECTOR_2F@@AEAUEdgeData@?$CConvexPolygonEdgeMap@I@@@?$_Tree@V?$_Tmap_traits@$$CBUD2D_VECTOR_2F@@UEdgeData@?$CConvexPolygonEdgeMap@I@@UCompareEdgeDirection@3@V?$allocator@U?$pair@$$CBUD2D_VECTOR_2F@@UEdgeData@?$CConvexPolygonEdgeMap@I@@@std@@@std@@$0A@@std@@@std@@IEAAPEAU?$_Tree_node@U?$pair@$$CBUD2D_VECTOR_2F@@UEdgeData@?$CConvexPolygonEdgeMap@I@@@std@@PEAX@1@QEAU21@$$QEAUD2D_VECTOR_2F@@AEAUEdgeData@?$CConvexPolygonEdgeMap@I@@@Z
+ * Callees:
+ *     ??E?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@QEAVCProjectedShadowCaster@@V?$com_ptr_t@VCProjectedShadow@@Uerr_returncode_policy@wil@@@wil@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QEAAAEAV01@XZ
+ *     ??F?$_Tree_unchecked_const_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUD2D_VECTOR_2F@@UEdgeData@?$CConvexPolygonEdgeMap@I@@@std@@@std@@@std@@U_Iterator_base0@2@@std@@QEAAAEAV01@XZ
+ *     ??RCompareEdgeDirection@?$CConvexPolygonEdgeMap@I@@QEBA_NAEBUD2D_VECTOR_2F@@0@Z
+ */
+
+__int64 __fastcall std::_Tree<std::_Tmap_traits<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<unsigned int>::EdgeData,CConvexPolygonEdgeMap<unsigned int>::CompareEdgeDirection,std::allocator<std::pair<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<unsigned int>::EdgeData>>,0>>::_Find_hint<D2D_VECTOR_2F>(
+        float **a1,
+        __int64 a2,
+        __int64 a3,
+        float *a4)
+{
+  float *v4; // rsi
+  __int64 v8; // rcx
+  float *v9; // r14
+  bool v10; // al
+  __int64 v11; // r14
+  __int64 v12; // rcx
+  bool v13; // zf
+  _QWORD *v14; // rax
+  __int64 v15; // rcx
+  __int64 v16; // r14
+  float *v17; // rdi
+  char v18; // al
+  __int128 v20; // [rsp+20h] [rbp-38h]
+  __int64 v21; // [rsp+60h] [rbp+8h] BYREF
+
+  v4 = *a1;
+  if ( *(_BYTE *)(a3 + 25) )
+  {
+    if ( *(_BYTE *)(*((_QWORD *)v4 + 1) + 25LL)
+      || CConvexPolygonEdgeMap<unsigned int>::CompareEdgeDirection::operator()(
+           (__int64)a1,
+           (float *)(*((_QWORD *)v4 + 2) + 28LL),
+           a4) )
+    {
+      *(_QWORD *)a2 = *((_QWORD *)v4 + 2);
+      *(_BYTE *)(a2 + 16) = 0;
+LABEL_33:
+      *(_QWORD *)(a2 + 8) = 0LL;
+      goto LABEL_34;
+    }
+    goto LABEL_18;
+  }
+  v9 = (float *)(a3 + 28);
+  v10 = CConvexPolygonEdgeMap<unsigned int>::CompareEdgeDirection::operator()((__int64)a1, a4, (float *)(a3 + 28));
+  if ( a3 != *(_QWORD *)v4 )
+  {
+    if ( v10 )
+    {
+      v21 = a3;
+      v11 = *std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<D2D_VECTOR_2F const,CConvexPolygonEdgeMap<unsigned int>::EdgeData>>>,std::_Iterator_base0>::operator--(&v21);
+      if ( !CConvexPolygonEdgeMap<unsigned int>::CompareEdgeDirection::operator()(v12, (float *)(v11 + 28), a4) )
+      {
+LABEL_18:
+        v17 = (float *)*((_QWORD *)v4 + 1);
+        v20 = (unsigned __int64)v17;
+        while ( !*((_BYTE *)v17 + 25) )
+        {
+          *(_QWORD *)&v20 = v17;
+          if ( CConvexPolygonEdgeMap<unsigned int>::CompareEdgeDirection::operator()(v8, v17 + 7, a4) )
+          {
+            v17 = (float *)*((_QWORD *)v17 + 2);
+            DWORD2(v20) = 0;
+          }
+          else
+          {
+            v4 = v17;
+            DWORD2(v20) = 1;
+            v17 = *(float **)v17;
+          }
+        }
+        if ( *((_BYTE *)v4 + 25)
+          || (v13 = !CConvexPolygonEdgeMap<unsigned int>::CompareEdgeDirection::operator()(v8, a4, v4 + 7), v18 = 1, !v13) )
+        {
+          v18 = 0;
+        }
+        if ( v18 )
+        {
+          *(_QWORD *)a2 = v4;
+          *(_QWORD *)(a2 + 8) = 2LL;
+          *(_BYTE *)(a2 + 16) = 1;
+          goto LABEL_34;
+        }
+        *(_OWORD *)a2 = v20;
+        goto LABEL_8;
+      }
+      v13 = *(_BYTE *)(*(_QWORD *)(v11 + 16) + 25LL) == 0;
+      *(_BYTE *)(a2 + 16) = 0;
+      if ( !v13 )
+      {
+        *(_QWORD *)a2 = v11;
+        goto LABEL_33;
+      }
+      *(_QWORD *)a2 = a3;
+LABEL_14:
+      *(_QWORD *)(a2 + 8) = 1LL;
+      goto LABEL_34;
+    }
+    if ( CConvexPolygonEdgeMap<unsigned int>::CompareEdgeDirection::operator()(v8, v9, a4) )
+    {
+      v21 = a3;
+      v14 = std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<CProjectedShadowCaster * const,wil::com_ptr_t<CProjectedShadow,wil::err_returncode_policy>>>>,std::_Iterator_base0>::operator++(&v21);
+      v16 = *v14;
+      if ( !*(_BYTE *)(*v14 + 25LL)
+        && !CConvexPolygonEdgeMap<unsigned int>::CompareEdgeDirection::operator()(v15, a4, (float *)(v16 + 28)) )
+      {
+        goto LABEL_18;
+      }
+      v13 = *(_BYTE *)(*(_QWORD *)(a3 + 16) + 25LL) == 0;
+      *(_BYTE *)(a2 + 16) = 0;
+      if ( v13 )
+      {
+        *(_QWORD *)a2 = v16;
+        goto LABEL_14;
+      }
+    }
+    else
+    {
+      *(_BYTE *)(a2 + 16) = 1;
+    }
+    *(_QWORD *)a2 = a3;
+    goto LABEL_33;
+  }
+  if ( !v10 )
+  {
+    goto LABEL_18;
+  }
+  *(_QWORD *)a2 = a3;
+  *(_QWORD *)(a2 + 8) = 1LL;
+LABEL_8:
+  *(_BYTE *)(a2 + 16) = 0;
+LABEL_34:
+  *(_DWORD *)(a2 + 17) = 0;
+  *(_WORD *)(a2 + 21) = 0;
+  *(_BYTE *)(a2 + 23) = 0;
+  return a2;
+}

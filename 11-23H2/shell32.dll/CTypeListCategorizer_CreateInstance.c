@@ -1,0 +1,43 @@
+/*
+ * XREFs of CTypeListCategorizer_CreateInstance
+ * Callers:
+ *     ?GetCategorizerForPropertyKey@@YAJAEBU_tagpropertykey@@HPEAUIUnknown@@AEBU_GUID@@PEAPEAX@Z
+ *     CTimeCategorizer_CreateInstance
+ * Callees:
+ *     ??0CTypeListCategorizer@@QEAA@AEBU_tagpropertykey@@HPEAUIUnknown@@@Z
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ?OnCreateStaticCategories@CTypeListCategorizer@@MEAAJXZ
+ *     ?Release@CBaseCategorizer@@UEAAKXZ
+ */
+
+__int64 __fastcall CTypeListCategorizer_CreateInstance(
+        struct _tagpropertykey *a1,
+        int a2,
+        int a3,
+        struct IUnknown *a4,
+        IID *riid,
+        void **ppv)
+{
+  HRESULT StaticCategories; // ebx
+  CTypeListCategorizer *v11; // rax
+  CTypeListCategorizer *v12; // rax
+  CTypeListCategorizer *v13; // rdi
+
+  StaticCategories = -2147024882;
+  *ppv = 0LL;
+  v11 = (CTypeListCategorizer *)operator new(0xB0uLL, (const struct std::nothrow_t *)&std::nothrow);
+  if ( v11 )
+  {
+    v12 = CTypeListCategorizer::CTypeListCategorizer(v11, a1, a2, a4);
+    v13 = v12;
+    if ( v12 )
+    {
+      if ( !a3 || (StaticCategories = CTypeListCategorizer::OnCreateStaticCategories(v12), StaticCategories >= 0) )
+      {
+        StaticCategories = QISearch(v13, &`CBaseCategorizer::QueryInterface'::`2'::qit, riid, ppv);
+      }
+      CBaseCategorizer::Release(v13);
+    }
+  }
+  return (unsigned int)StaticCategories;
+}

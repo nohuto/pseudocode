@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?_SetCacheMenuPopup@CISFBand@@IEAAXPEAUIMenuPopup@@@Z
+ * Callers:
+ *     ?CloseDW@CISFBand@@UEAAJK@Z
+ *     ?Exec@CISFBand@@UEAAJPEBU_GUID@@KKPEAUtagVARIANT@@1@Z
+ * Callees:
+ *     ?_ReleaseMenuPopup@CISFBand@@IEAAXPEAPEAUIMenuPopup@@@Z
+ *     ?SHIsSameObject@@YAHPEAUIUnknown@@0@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+void __fastcall CISFBand::_SetCacheMenuPopup(struct IUnknown **this, struct IUnknown *a2)
+{
+  struct IMenuPopup **v3; // rdi
+  CISFBand *v4; // rcx
+
+  v3 = (struct IMenuPopup **)(this + 62);
+  if ( !SHIsSameObject(a2, this[62]) )
+  {
+    CISFBand::_ReleaseMenuPopup(v4, v3);
+    *v3 = (struct IMenuPopup *)a2;
+    if ( a2 )
+    {
+      ((void (__fastcall *)(struct IUnknown *))a2->lpVtbl->AddRef)(a2);
+    }
+  }
+}

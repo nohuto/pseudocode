@@ -1,0 +1,22 @@
+/*
+ * XREFs of RtlIsValidIndexHandle
+ * Callers:
+ *     RtlpAtomMapAtomToHandleEntry
+ *     RtlpFreeHandleForAtom
+ * Callees:
+ *     RtlIsValidHandle
+ */
+
+BOOLEAN RtlIsValidIndexHandle(PRTL_HANDLE_TABLE HandleTable, ULONG HandleIndex, PRTL_HANDLE_TABLE_ENTRY *Handle)
+{
+  _RTL_HANDLE_TABLE_ENTRY *v4; // rbx
+
+  v4 = (PRTL_HANDLE_TABLE_ENTRY)((char *)HandleTable->CommittedHandles
+                               + HandleTable->SizeOfHandleTableEntry * HandleIndex);
+  if ( !RtlIsValidHandle(HandleTable, v4) )
+  {
+    return 0;
+  }
+  *Handle = v4;
+  return 1;
+}

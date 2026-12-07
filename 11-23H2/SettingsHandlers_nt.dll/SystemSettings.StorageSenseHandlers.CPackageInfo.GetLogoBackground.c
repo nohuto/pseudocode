@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?GetLogoBackground@CPackageInfo@StorageSenseHandlers@SystemSettings@@UEAAJPEAI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall SystemSettings::StorageSenseHandlers::CPackageInfo::GetLogoBackground(
+        SystemSettings::StorageSenseHandlers::CPackageInfo *this,
+        unsigned int *a2)
+{
+  __int64 v3; // rdi
+  __int64 (__fastcall *v4)(__int64, _QWORD, __int64 *); // rbx
+  int v5; // ebx
+  __int64 v7; // [rsp+30h] [rbp+8h] BYREF
+
+  v7 = 0LL;
+  v3 = *((_QWORD *)this + 4);
+  v4 = *(__int64 (__fastcall **)(__int64, _QWORD, __int64 *))(*(_QWORD *)v3 + 48LL);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v7);
+  v5 = v4(v3, 0LL, &v7);
+  if ( v5 >= 0 )
+  {
+    v5 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v7 + 64LL))(v7, a2);
+  }
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v7);
+  return (unsigned int)v5;
+}

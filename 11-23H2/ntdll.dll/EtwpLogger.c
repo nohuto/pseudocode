@@ -1,0 +1,120 @@
+/*
+ * XREFs of EtwpLogger
+ * Callers:
+ *     <none>
+ * Callees:
+ *     EtwpAddLogHeaderToLogFile
+ *     EtwpFinalizeLogFileHeader
+ *     EtwpFlushActiveBuffers
+ *     EtwpFreeLoggerContext
+ *     EtwpSendSessionNotification
+ *     EtwpStopLoggerInstance
+ *     NtClose
+ *     NtSetInformationThread
+ *     NtWaitForSingleObject
+ *     RtlExitUserThread
+ *     ZwSetEvent
+ */
+
+void __fastcall __noreturn EtwpLogger(char *BaseAddress)
+{
+  void *UniqueThread; // rdx
+  LARGE_INTEGER *v3; // r8
+  NTSTATUS v4; // eax
+  BOOL v5; // edi
+  int active; // eax
+  int v7; // esi
+  int v8; // eax
+  int v9; // eax
+  int v10; // edi
+  void *v11; // rcx
+  void *v12; // rcx
+  void *v13; // rdi
+  int v14; // eax
+  bool v15; // zf
+  int ThreadInformation; // [rsp+40h] [rbp+8h] BYREF
+
+  UniqueThread = NtCurrentTeb()->ClientId.UniqueThread;
+  *((_DWORD *)BaseAddress + 10) = 0;
+  *((_QWORD *)BaseAddress + 3) = UniqueThread;
+  ThreadInformation = 2;
+  NtSetInformationThread((HANDLE)0xFFFFFFFFFFFFFFFELL, ThreadBasePriority, &ThreadInformation, 4u);
+  while ( *((_DWORD *)BaseAddress + 78) )
+  {
+    v3 = 0LL;
+    if ( *((_QWORD *)BaseAddress + 41) )
+    {
+      v3 = (LARGE_INTEGER *)(BaseAddress + 328);
+    }
+    v4 = NtWaitForSingleObject(*((HANDLE *)BaseAddress + 14), 0, v3);
+    v5 = v4 == STATUS_TIMEOUT || !v4 && (BaseAddress[316] & 2) != 0;
+    active = EtwpFlushActiveBuffers((__int64)BaseAddress, v5);
+    v7 = active;
+    if ( (BaseAddress[316] & 1) != 0 && active >= 0 && !v5 )
+    {
+      v7 = EtwpFlushActiveBuffers((__int64)BaseAddress, 1);
+    }
+    v8 = *((_DWORD *)BaseAddress + 79);
+    if ( (v8 & 4) != 0 || (v8 & 1) != 0 )
+    {
+      EtwpFinalizeLogFileHeader((__int64)BaseAddress, 0);
+      v13 = (void *)*((_QWORD *)BaseAddress + 16);
+      *((_QWORD *)BaseAddress + 16) = 0LL;
+      v14 = EtwpAddLogHeaderToLogFile((__int64)BaseAddress, 0LL, 0, 0);
+      *((_DWORD *)BaseAddress + 10) = v14;
+      v7 = v14;
+      if ( v14 < 0 )
+      {
+        v15 = (BaseAddress[316] & 4) == 0;
+        *((_QWORD *)BaseAddress + 16) = v13;
+        if ( !v15 )
+        {
+          v7 = 0;
+        }
+      }
+      else
+      {
+        NtClose(v13);
+        if ( (BaseAddress[316] & 1) != 0 )
+        {
+          EtwpSendSessionNotification((__int64)BaseAddress, 1, 0);
+        }
+      }
+      *((_DWORD *)BaseAddress + 79) &= ~1u;
+      v8 = *((_DWORD *)BaseAddress + 79);
+    }
+    if ( (v8 & 0x10) != 0 )
+    {
+      v15 = *((_QWORD *)BaseAddress + 16) == 0LL;
+      *((_DWORD *)BaseAddress + 79) = v8 & 0xFFFFFFEF;
+      if ( !v15 )
+      {
+        EtwpFinalizeLogFileHeader((__int64)BaseAddress, 1);
+      }
+    }
+    v9 = *((_DWORD *)BaseAddress + 79);
+    if ( (v9 & 6) != 0 )
+    {
+      v12 = (void *)*((_QWORD *)BaseAddress + 15);
+      *((_DWORD *)BaseAddress + 79) = v9 & 0xFFFFFFF9;
+      ZwSetEvent(v12, 0LL);
+    }
+    if ( v7 < 0 )
+    {
+      EtwpStopLoggerInstance((__int64)BaseAddress);
+    }
+  }
+  EtwpFlushActiveBuffers((__int64)BaseAddress, 1);
+  v10 = EtwpFinalizeLogFileHeader((__int64)BaseAddress, 0);
+  NtClose(*((HANDLE *)BaseAddress + 16));
+  *((_QWORD *)BaseAddress + 16) = 0LL;
+  if ( v10 > 0 )
+  {
+    v10 = (unsigned __int16)v10 | 0xC0070000;
+  }
+  v11 = (void *)*((_QWORD *)BaseAddress + 15);
+  *((_DWORD *)BaseAddress + 10) = v10;
+  ZwSetEvent(v11, 0LL);
+  EtwpFreeLoggerContext((unsigned int *)BaseAddress);
+  RtlExitUserThread(0);
+}

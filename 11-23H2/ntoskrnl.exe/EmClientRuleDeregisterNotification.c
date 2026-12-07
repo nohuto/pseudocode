@@ -1,0 +1,47 @@
+/*
+ * XREFs of EmClientRuleDeregisterNotification
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ExAcquirePushLockExclusiveEx
+ *     ExFreePoolWithTag
+ *     ExfTryToWakePushLock
+ *     KeAbPostRelease
+ *     ObfDereferenceObject
+ */
+
+void __fastcall EmClientRuleDeregisterNotification(PVOID P)
+{
+  __int64 i; // r8
+  _QWORD *v3; // rcx
+  __int64 v4; // rdx
+  _QWORD *v5; // rax
+
+  if ( P )
+  {
+    ExAcquirePushLockExclusiveEx(&EmpDatabaseLock, 0);
+    for ( i = 0LL; (unsigned int)i < *((_DWORD *)P + 4); *(_QWORD *)(v4 + 8) = v5 )
+    {
+      _InterlockedAdd(*(volatile signed __int32 **)(*((_QWORD *)P + 1) + 40 * i), 0xFFFFFFFF);
+      v3 = (_QWORD *)(*((_QWORD *)P + 1) + 8 * (5 * i + 3));
+      v4 = *v3;
+      if ( *(_QWORD **)(*v3 + 8LL) != v3 || (v5 = (_QWORD *)v3[1], (_QWORD *)*v5 != v3) )
+      {
+        __fastfail(3u);
+      }
+      *v5 = v4;
+      i = (unsigned int)(i + 1);
+    }
+    if ( *(_QWORD *)P )
+    {
+      ObfDereferenceObject(*(PVOID *)P);
+    }
+    ExFreePoolWithTag(*((PVOID *)P + 1), 'lcME');
+    ExFreePoolWithTag(P, 'lcME');
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&EmpDatabaseLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    {
+      ExfTryToWakePushLock((volatile signed __int64 *)&EmpDatabaseLock);
+    }
+    KeAbPostRelease((ULONG_PTR)&EmpDatabaseLock);
+  }
+}

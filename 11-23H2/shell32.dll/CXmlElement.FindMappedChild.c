@@ -1,0 +1,56 @@
+/*
+ * XREFs of ?FindMappedChild@CXmlElement@@QEAAPEAVCMappedXmlElement@@PEBUXMLPROP_ITEM@@PEBGPEAH@Z
+ * Callers:
+ *     ?_WriteSubNodes@PropsToXmlEngine@@IEAAJPEBUXMLPROP_ITEM@@@Z
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop
+ *     DPA_GetPtr
+ */
+
+struct CMappedXmlElement *__fastcall CXmlElement::FindMappedChild(
+        CXmlElement *this,
+        const struct XMLPROP_ITEM *a2,
+        const unsigned __int16 *a3,
+        int *a4)
+{
+  int i; // edi
+  struct _DPA *v7; // rcx
+  int v8; // eax
+  PVOID Ptr; // rbx
+  const WCHAR *v10; // rdx
+
+  for ( i = 0; ; ++i )
+  {
+    v7 = (struct _DPA *)*((_QWORD *)this + 3);
+    if ( v7 )
+    {
+      v8 = *(_DWORD *)v7;
+    }
+    else
+    {
+      v8 = 0;
+      v7 = 0LL;
+    }
+    Ptr = 0LL;
+    if ( i >= v8 )
+    {
+      break;
+    }
+    Ptr = DPA_GetPtr(v7, i);
+    if ( (*(unsigned int (__fastcall **)(PVOID))(*(_QWORD *)Ptr + 8LL))(Ptr) == 5 )
+    {
+      if ( *((_QWORD *)Ptr + 4) )
+      {
+        if ( *((const struct XMLPROP_ITEM **)Ptr + 4) == a2 )
+        {
+          v10 = (const WCHAR *)*((_QWORD *)Ptr + 5);
+          if ( !v10 || !StrCmpIW(0LL, v10) )
+          {
+            break;
+          }
+        }
+      }
+    }
+  }
+  return (struct CMappedXmlElement *)Ptr;
+}

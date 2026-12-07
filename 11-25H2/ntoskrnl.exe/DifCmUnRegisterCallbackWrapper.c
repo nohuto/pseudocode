@@ -1,0 +1,82 @@
+/*
+ * XREFs of DifCmUnRegisterCallbackWrapper
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall_no_overrides
+ *     CmUnRegisterCallback
+ *     DifGetAPIThunkContextById
+ *     DifGetReturnAddressForWrappers
+ *     ExAcquireRundownProtection_0
+ *     ExReleaseRundownProtection_0
+ */
+
+__int64 __fastcall DifCmUnRegisterCallbackWrapper(LARGE_INTEGER Cookie)
+{
+  __int64 *APIThunkContextById; // rax
+  __int64 *v3; // rsi
+  int v4; // eax
+  BOOLEAN v5; // bp
+  __int64 *i; // rdi
+  BOOLEAN v7; // di
+  _QWORD **v8; // rsi
+  _QWORD *j; // rbx
+  __int128 v11; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v12; // [rsp+30h] [rbp-18h]
+  _UNKNOWN *retaddr; // [rsp+48h] [rbp+0h]
+
+  v11 = 0LL;
+  v12 = 0LL;
+  APIThunkContextById = DifGetAPIThunkContextById(428);
+  v3 = APIThunkContextById;
+  if ( APIThunkContextById )
+  {
+    v4 = *((_DWORD *)APIThunkContextById + 3);
+    if ( (v4 & 0x18) != 0 )
+    {
+      *(_QWORD *)&v11 = retaddr;
+    }
+    else if ( (v4 & 4) != 0 )
+    {
+      *(_QWORD *)&v11 = DifGetReturnAddressForWrappers();
+    }
+    v5 = 0;
+    *((LARGE_INTEGER *)&v11 + 1) = Cookie;
+    if ( !VfDifRunningWithoutReboot && (VfOptionFlags & 0x800) == 0
+      || (v5 = ExAcquireRundownProtection_0(&DifRebootlessRundown)) != 0 )
+    {
+      for ( i = (__int64 *)v3[4]; i != v3 + 4; i = (__int64 *)*i )
+      {
+        if ( i != (__int64 *)16 )
+        {
+          guard_dispatch_icall_no_overrides((__int64)&v11);
+        }
+      }
+      if ( v5 )
+      {
+        ExReleaseRundownProtection_0(&DifRebootlessRundown);
+      }
+    }
+  }
+  LODWORD(v12) = CmUnRegisterCallback(Cookie);
+  if ( v3 )
+  {
+    if ( (v7 = 0, !VfDifRunningWithoutReboot) && (VfOptionFlags & 0x800) == 0
+      || (v7 = ExAcquireRundownProtection_0(&DifRebootlessRundown)) != 0 )
+    {
+      v8 = (_QWORD **)(v3 + 6);
+      for ( j = *v8; j != v8; j = (_QWORD *)*j )
+      {
+        if ( j != (_QWORD *)16 )
+        {
+          guard_dispatch_icall_no_overrides((__int64)&v11);
+        }
+      }
+      if ( v7 )
+      {
+        ExReleaseRundownProtection_0(&DifRebootlessRundown);
+      }
+    }
+  }
+  return (unsigned int)v12;
+}

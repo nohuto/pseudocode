@@ -1,0 +1,33 @@
+/*
+ * XREFs of TtmiLogCleanupCurrentSessionStop
+ * Callers:
+ *     TtmCleanupCurrentSession
+ * Callees:
+ *     __security_check_cookie
+ *     _tlgKeywordOn
+ *     _tlgWriteTransfer_EtwWriteTransfer
+ *     PsGetProcessSessionIdEx
+ */
+
+void TtmiLogCleanupCurrentSessionStop()
+{
+  int ProcessSessionId; // eax
+  int v1; // [rsp+30h] [rbp-48h] BYREF
+  _BYTE v2[32]; // [rsp+38h] [rbp-40h] BYREF
+  int *v3; // [rsp+58h] [rbp-20h]
+  int v4; // [rsp+60h] [rbp-18h]
+  int v5; // [rsp+64h] [rbp-14h]
+
+  if ( (unsigned int)dword_140D53918 > 5 )
+  {
+    if ( tlgKeywordOn((__int64)&dword_140D53918, 1LL) )
+    {
+      ProcessSessionId = PsGetProcessSessionIdEx((__int64)KeGetCurrentThread()->ApcState.Process);
+      v5 = 0;
+      v1 = ProcessSessionId;
+      v4 = 4;
+      v3 = &v1;
+      tlgWriteTransfer_EtwWriteTransfer(&dword_140D53918, byte_140033FBB, 0LL, 0LL, 3, v2);
+    }
+  }
+}

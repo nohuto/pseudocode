@@ -1,0 +1,113 @@
+/*
+ * XREFs of ?Complete@TransitionState@implementation@Transitions@Udwm@winrt@@QEAAXXZ
+ * Callers:
+ *     ??1TransitionState@implementation@Transitions@Udwm@winrt@@UEAA@XZ
+ *     ?Complete@?$produce@UTransitionState@implementation@Transitions@Udwm@winrt@@UITransitionState@345@@impl@winrt@@UEAAHXZ
+ *     wil::details::lambda_call__lambda_e5362848fe0381a2024b7815ced62145___::_lambda_call__lambda_e5362848fe0381a2024b7815ced62145___
+ * Callees:
+ *     ??$_Destroy_range@V?$allocator@UIInspectable@Foundation@Windows@winrt@@@std@@@std@@YAXPEAUIInspectable@Foundation@Windows@winrt@@QEAU1234@AEAV?$allocator@UIInspectable@Foundation@Windows@winrt@@@0@@Z
+ *     ??$_Destroy_range@V?$allocator@V?$com_ptr_t@VCVisual@@Uerr_returncode_policy@wil@@@wil@@@std@@@std@@YAXPEAV?$com_ptr_t@VCVisual@@Uerr_returncode_policy@wil@@@wil@@QEAV12@AEAV?$allocator@V?$com_ptr_t@VCVisual@@Uerr_returncode_policy@wil@@@wil@@@0@@Z
+ *     ?ClearInstructions@CRenderDataVisual@@QEAAJXZ
+ *     ?Release@CBaseObject@@QEAAKXZ
+ *     ?Remove@VisualCollection@@QEAAJPEAVCVisual@@@Z
+ *     ?RemoveAll@VisualCollection@@QEAAJXZ
+ *     ?reset@?$com_ptr_t@VCImage@@Uerr_exception_policy@wil@@@wil@@QEAAXXZ
+ *     ?Throw_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?unconditional_release_ref@IUnknown@Foundation@Windows@winrt@@AEAAXXZ
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall winrt::Udwm::Transitions::implementation::TransitionState::Complete(
+        winrt::Udwm::Transitions::implementation::TransitionState *this)
+{
+  CRenderDataVisual **v2; // rsi
+  __int64 v3; // rcx
+  int v4; // eax
+  int v5; // eax
+  volatile signed __int32 *v6; // rbx
+  int v7; // eax
+  _QWORD *v8; // rbx
+  _QWORD *v9; // rbx
+  int v10; // [rsp+20h] [rbp-8h]
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  volatile signed __int32 *v12; // [rsp+30h] [rbp+8h] BYREF
+
+  v2 = (CRenderDataVisual **)((char *)this + 48);
+  v3 = *((_QWORD *)this + 6);
+  if ( v3 )
+  {
+    v4 = VisualCollection::RemoveAll((VisualCollection *)(v3 + 32));
+    if ( v4 < 0 )
+    {
+      wil::details::in1diag3::Throw_Hr(
+        retaddr,
+        71LL,
+        (__int64)"clientcore\\windows\\dwm\\udwm\\udwm.transitions.transitionstate.cpp",
+        (const char *)(unsigned int)v4,
+        v10);
+    }
+    v5 = CRenderDataVisual::ClearInstructions(*v2);
+    if ( v5 < 0 )
+    {
+      wil::details::in1diag3::Throw_Hr(
+        retaddr,
+        72LL,
+        (__int64)"clientcore\\windows\\dwm\\udwm\\udwm.transitions.transitionstate.cpp",
+        (const char *)(unsigned int)v5,
+        v10);
+    }
+    v6 = (volatile signed __int32 *)*((_QWORD *)*v2 + 3);
+    v12 = v6;
+    if ( v6 )
+    {
+      _InterlockedIncrement(v6 + 2);
+      v6 = v12;
+    }
+    if ( v6 )
+    {
+      v7 = VisualCollection::Remove((VisualCollection *)(v6 + 8), *v2);
+      if ( v7 < 0 )
+      {
+        wil::details::in1diag3::Throw_Hr(
+          retaddr,
+          76LL,
+          (__int64)"clientcore\\windows\\dwm\\udwm\\udwm.transitions.transitionstate.cpp",
+          (const char *)(unsigned int)v7,
+          v10);
+      }
+    }
+    wil::com_ptr_t<CImage,wil::err_exception_policy>::reset(v2);
+    if ( v6 )
+    {
+      CBaseObject::Release((CBaseObject *)v6);
+    }
+  }
+  std::_Destroy_range<std::allocator<wil::com_ptr_t<CVisual,wil::err_returncode_policy>>>(
+    *((CBaseObject ***)this + 7),
+    *((CBaseObject ***)this + 8));
+  *((_QWORD *)this + 8) = *((_QWORD *)this + 7);
+  std::_Destroy_range<std::allocator<winrt::Windows::Foundation::IInspectable>>(
+    *((winrt::Windows::Foundation::IUnknown **)this + 10),
+    *((winrt::Windows::Foundation::IUnknown **)this + 11));
+  *((_QWORD *)this + 11) = *((_QWORD *)this + 10);
+  v8 = (_QWORD *)((char *)this + 104);
+  if ( (volatile signed __int32 **)((char *)this + 104) != &v12 )
+  {
+    if ( *v8 )
+    {
+      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Udwm::Transitions::implementation::TransitionState *)((char *)this + 104));
+    }
+    *v8 = 0LL;
+  }
+  v9 = (_QWORD *)((char *)this + 112);
+  if ( (volatile signed __int32 **)((char *)this + 112) != &v12 )
+  {
+    if ( *v9 )
+    {
+      winrt::Windows::Foundation::IUnknown::unconditional_release_ref((winrt::Udwm::Transitions::implementation::TransitionState *)((char *)this + 112));
+    }
+    *v9 = 0LL;
+  }
+  *(_BYTE *)(*((_QWORD *)CDesktopManager::s_pDesktopManagerInstance + 54) + 680LL) = 0;
+  *((_BYTE *)this + 120) = 1;
+}

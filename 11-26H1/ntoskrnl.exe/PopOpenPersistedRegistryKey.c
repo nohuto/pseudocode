@@ -1,0 +1,48 @@
+/*
+ * XREFs of PopOpenPersistedRegistryKey
+ * Callers:
+ *     PopLidReliabilityInit
+ *     PopSaveLidReliabilityState
+ * Callees:
+ *     __security_check_cookie
+ *     RtlGetPersistedStateLocation
+ *     RtlInitUnicodeString
+ *     ZwCreateKey
+ */
+
+__int64 __fastcall PopOpenPersistedRegistryKey(__int64 a1, HANDLE *a2)
+{
+  NTSTATUS PersistedStateLocation; // ecx
+  HANDLE KeyHandle; // [rsp+40h] [rbp-C0h] BYREF
+  ULONG BufferLengthOut; // [rsp+48h] [rbp-B8h] BYREF
+  OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+50h] [rbp-B0h] BYREF
+  UNICODE_STRING DestinationString; // [rsp+80h] [rbp-80h] BYREF
+  WCHAR SourceString[264]; // [rsp+90h] [rbp-70h] BYREF
+
+  KeyHandle = 0LL;
+  DestinationString = 0LL;
+  memset(&ObjectAttributes, 0, 44);
+  PersistedStateLocation = RtlGetPersistedStateLocation(
+                             L"Power",
+                             0LL,
+                             L"\\REGISTRY\\MACHINE\\SYSTEM\\CURRENTCONTROLSET\\CONTROL\\POWER",
+                             LocationTypeRegistry,
+                             SourceString,
+                             0x208u,
+                             &BufferLengthOut);
+  if ( PersistedStateLocation >= 0 )
+  {
+    RtlInitUnicodeString(&DestinationString, SourceString);
+    ObjectAttributes.ObjectName = &DestinationString;
+    ObjectAttributes.Length = 48;
+    ObjectAttributes.RootDirectory = 0LL;
+    ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE;
+    *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+    PersistedStateLocation = ZwCreateKey(&KeyHandle, 0x2001Fu, &ObjectAttributes, 0, 0LL, 0, 0LL);
+    if ( PersistedStateLocation >= 0 )
+    {
+      *a2 = KeyHandle;
+    }
+  }
+  return (unsigned int)PersistedStateLocation;
+}

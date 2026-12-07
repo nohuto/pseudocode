@@ -1,0 +1,20 @@
+/*
+ * XREFs of PciD3ColdSupportInterface_GetLastTransitionStatus
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall_nop
+ */
+
+__int64 (__fastcall *__fastcall PciD3ColdSupportInterface_GetLastTransitionStatus(__int64 a1, _DWORD *a2))(_QWORD)
+{
+  __int64 (__fastcall *result)(_QWORD); // rax
+
+  result = *(__int64 (__fastcall **)(_QWORD))(a1 + 1352);
+  if ( result )
+  {
+    return (__int64 (__fastcall *)(_QWORD))result(*(_QWORD *)(a1 + 1296));
+  }
+  *a2 = 0;
+  return result;
+}

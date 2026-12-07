@@ -1,0 +1,44 @@
+/*
+ * XREFs of ?_Cleanup@CCD_SET_STRING_ID@@AEAAXXZ
+ * Callers:
+ *     ??$_ForEachSetSubkey@VTOPOLOGY_SET_DESCRIPTOR@CCD_STORE@@@CCD_STORE@@CAJPEAGP6AJPEAVTOPOLOGY_SET_DESCRIPTOR@0@PEAX@Z2@Z
+ *     ??$_ForSetSubkey@VTOPOLOGY_SET_DESCRIPTOR@CCD_STORE@@@CCD_STORE@@CAJPEAGAEBU_STRING@@P6AJPEAVTOPOLOGY_SET_DESCRIPTOR@0@PEAX@Z3_N@Z
+ *     ??0CONNECTED_SET_DESCRIPTOR@CCD_STORE@@AEAA@PEAXPEBU_STRING@@@Z
+ *     ??0TOPOLOGY_SET_DESCRIPTOR@CCD_STORE@@AEAA@PEAXPEBU_STRING@@@Z
+ *     ??1CCD_RECENT_TOPOLOGY_RETRIEVER@@QEAA@XZ
+ *     ??1CCD_SET_STRING_ID@@QEAA@XZ
+ *     ??1CCD_TOPOLOGY@@QEAA@XZ
+ *     ??1CONNECTED_SET_DESCRIPTOR@CCD_STORE@@AEAA@XZ
+ *     ??4CCD_SET_STRING_ID@@QEAAAEAV0@AEBV0@@Z
+ *     ??RCCD_BTL_CONNECTIVITY_COLLECTOR@@QEAAJXZ
+ *     ?_ConstructFromFirmwareRecommendedVidPn@BTL_TOPOLOGY_CONSTRUCTOR@@AEAAJXZ
+ *     ?ClearModalitySetId@CCD_TOPOLOGY@@QEBAXXZ
+ *     ?CopyRenewScope@CCD_TOPOLOGY@@QEAAJAEBV1@@Z
+ *     ?GetModalitySetId@CCD_TOPOLOGY@@QEBAAEBVCCD_SET_STRING_ID@@XZ
+ *     ?GetRecentTopologySetId@CONNECTED_SET_DESCRIPTOR@CCD_STORE@@QEAAPEBVCCD_SET_STRING_ID@@W4CCD_TOPOLOGY_CLASS@@@Z
+ *     ?Persist@CCD_TOPOLOGY@@QEAAJI@Z
+ *     ?RetrieveActiveTopology@CCD_BTL@@QEAAJ_N0PEAVCCD_TOPOLOGY@@PEAG@Z
+ *     ?RetrieveAllPaths@CCD_BTL@@QEAAJPEAVCCD_TOPOLOGY@@PEAG@Z
+ *     ?RetrievePersisted@CCD_TOPOLOGY@@QEAAJIPEAG@Z
+ *     _CcdRetrieveSetIdFromRegistry
+ * Callees:
+ *     ??3?$DXGQUOTAALLOCATOR@$0BAA@$0GNGCEDEG@@@SAXPEAX@Z
+ */
+
+void __fastcall CCD_SET_STRING_ID::_Cleanup(CCD_SET_STRING_ID *this)
+{
+  void *v2; // rcx
+  void *v3; // rcx
+
+  *((_WORD *)this + 16) = 0;
+  DXGQUOTAALLOCATOR<256,1835156294>::operator delete(*((void **)this + 3));
+  *((_QWORD *)this + 3) = 0LL;
+  v2 = (void *)*((_QWORD *)this + 6);
+  *((_DWORD *)this + 10) = 0;
+  DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v2);
+  *((_QWORD *)this + 6) = 0LL;
+  v3 = (void *)*((_QWORD *)this + 2);
+  *((_DWORD *)this + 2) = 0;
+  DXGQUOTAALLOCATOR<256,1835156294>::operator delete(v3);
+  *((_QWORD *)this + 2) = 0LL;
+}

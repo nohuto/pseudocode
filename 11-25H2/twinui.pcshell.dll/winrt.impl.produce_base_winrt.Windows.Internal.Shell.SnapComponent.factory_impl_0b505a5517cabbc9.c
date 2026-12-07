@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?Release@?$produce_base@UDesktopSnapLayoutManager@factory_implementation@SnapComponent@Shell@Internal@Windows@winrt@@UISnapLayoutManagerExtensionStatics@PlatformExtensions@4567@X@impl@winrt@@UEAAIXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?subtract_final_reference@?$root_implements@URemoteSystemWindowAddedEventArgs@implementation@Shell@Internal@Windows@winrt@@U13456@@impl@winrt@@IEAAIXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall winrt::impl::produce_base<winrt::Windows::Internal::Shell::SnapComponent::factory_implementation::DesktopSnapLayoutManager,winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtensionStatics,void>::Release(
+        unsigned __int64 a1)
+{
+  _QWORD *v1; // rbx
+  unsigned int v2; // edi
+
+  v1 = (_QWORD *)((a1 - 48) & ((unsigned __int128)-(__int128)a1 >> 64));
+  v2 = winrt::impl::root_implements<winrt::Windows::Internal::Shell::implementation::RemoteSystemWindowAddedEventArgs,winrt::Windows::Internal::Shell::RemoteSystemWindowAddedEventArgs>::subtract_final_reference((__int64)v1);
+  if ( !v2 )
+  {
+    v1[1] = 1LL;
+    if ( v1 )
+    {
+      (*(void (__fastcall **)(_QWORD *))(*v1 + 8LL))(v1);
+    }
+  }
+  return v2;
+}

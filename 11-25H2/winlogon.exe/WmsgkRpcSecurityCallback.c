@@ -1,0 +1,25 @@
+/*
+ * XREFs of WmsgkRpcSecurityCallback
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie
+ *     memset_0
+ */
+
+__int64 __fastcall WmsgkRpcSecurityCallback(RPC_IF_HANDLE InterfaceUuid, void *Context)
+{
+  _DWORD RpcCallAttributes[28]; // [rsp+20h] [rbp-88h] BYREF
+
+  memset_0(RpcCallAttributes, 0, sizeof(RpcCallAttributes));
+  RpcCallAttributes[0] = 2;
+  RpcCallAttributes[1] = 0;
+  if ( RpcServerInqCallAttributesW(Context, RpcCallAttributes) )
+  {
+    return 5LL;
+  }
+  else
+  {
+    return RpcCallAttributes[13] == 0 ? 5 : 0;
+  }
+}

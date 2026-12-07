@@ -1,0 +1,25 @@
+/*
+ * XREFs of ??0?$CComAggObject@VCTaskbandPin@@@ATL@@QEAA@PEAX@Z
+ * Callers:
+ *     ?CreateInstance@?$CComCreator@V?$CComAggObject@VCTaskbandPin@@@ATL@@@ATL@@SAJPEAXAEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     ??0CTaskbandPin@@QEAA@XZ
+ */
+
+__int64 __fastcall ATL::CComAggObject<CTaskbandPin>::CComAggObject<CTaskbandPin>(__int64 a1, __int64 a2)
+{
+  *(_DWORD *)(a1 + 8) = 0;
+  *(_QWORD *)a1 = &ATL::CComAggObject<CTaskbandPin>::`vftable';
+  CTaskbandPin::CTaskbandPin((CTaskbandPin *)(a1 + 16));
+  *(_QWORD *)(a1 + 80) = a2;
+  *(_QWORD *)(a1 + 16) = &ATL::CComContainedObject<CTaskbandPin>::`vftable'{for `IShellExtInit'};
+  *(_QWORD *)(a1 + 24) = &ATL::CComContainedObject<CTaskbandPin>::`vftable'{for `IContextMenu'};
+  *(_QWORD *)(a1 + 32) = &ATL::CComContainedObject<CTaskbandPin>::`vftable'{for `IFlexibleTaskbarPinnedList'};
+  *(_QWORD *)(a1 + 40) = &ATL::CComContainedObject<CTaskbandPin>::`vftable'{for `IPinnedList3'};
+  *(_QWORD *)(a1 + 48) = &ATL::CComContainedObject<CTaskbandPin>::`vftable'{for `IPinnedListTombstones'};
+  *(_QWORD *)(a1 + 56) = &ATL::CComContainedObject<CTaskbandPin>::`vftable'{for `IExplorerCommand'};
+  *(_QWORD *)(a1 + 64) = &ATL::CComContainedObject<CTaskbandPin>::`vftable'{for `CObjectWithSite'};
+  *(_QWORD *)(a1 + 120) = &ATL::CComContainedObject<CTaskbandPin>::`vftable';
+  _InterlockedIncrement(&dword_18075FF48);
+  return a1;
+}

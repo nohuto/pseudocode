@@ -1,0 +1,100 @@
+/*
+ * XREFs of HUBDTX_ValidateInterfaceStatusForRemoteWakeCapability
+ * Callers:
+ *     HUBDSM_ValidatingInterfaceStatusForRemoteWake
+ * Callees:
+ *     HUBMISC_VerifierDbgBreak
+ *     McTemplateK0pqqh_EtwWriteTransfer
+ *     WPP_RECORDER_SF_d
+ *     WPP_RECORDER_SF_q
+ */
+
+__int64 __fastcall HUBDTX_ValidateInterfaceStatusForRemoteWakeCapability(__int64 a1)
+{
+  unsigned int v2; // edi
+  int v3; // edx
+  __int64 v4; // rcx
+  LPGUID MessageGuid; // [rsp+20h] [rbp-28h]
+  char v7[8]; // [rsp+28h] [rbp-20h]
+  __int16 v8; // [rsp+30h] [rbp-18h]
+
+  v2 = 4077;
+  if ( *(_DWORD *)(a1 + 264) != 2 )
+  {
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      WPP_RECORDER_SF_d(
+        *(PVOID *)(*(_QWORD *)(a1 + 8) + 1432LL),
+        2u,
+        5u,
+        0x1Fu,
+        &WPP_8d942a446ee73fbe0ddbce9c983ce144_Traceguids,
+        *(_DWORD *)(a1 + 264));
+    }
+    return 4065;
+  }
+  v3 = *(_DWORD *)(a1 + 1640);
+  if ( (v3 & 0x100) != 0 || (*(_BYTE *)(a1 + 1740) & 1) == 0 )
+  {
+    if ( (v3 & 4) == 0 && (v3 & 0x100) != 0 && (*(_BYTE *)(a1 + 1740) & 1) == 0 )
+    {
+      if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      {
+        WPP_RECORDER_SF_q(
+          *(PVOID *)(*(_QWORD *)(a1 + 8) + 1432LL),
+          3u,
+          5u,
+          0x21u,
+          &WPP_8d942a446ee73fbe0ddbce9c983ce144_Traceguids,
+          a1);
+      }
+      if ( (*(_DWORD *)(a1 + 2444) & 0x10) != 0 )
+      {
+        HUBMISC_VerifierDbgBreak("DeviceHwVerifierInterfaceWakeCapabilityMismatch", a1 + 512);
+      }
+      if ( (unk_14006FE59 & 2) != 0 )
+      {
+        v4 = (*(_DWORD *)(a1 + 1640) >> 8) & 1;
+        v8 = *(_WORD *)(a1 + 1740) & 1;
+        *(_DWORD *)v7 = (*(_DWORD *)(a1 + 1640) >> 8) & 1;
+        LODWORD(MessageGuid) = (*(_DWORD *)(a1 + 1640) >> 2) & 1;
+        goto LABEL_22;
+      }
+    }
+  }
+  else
+  {
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      WPP_RECORDER_SF_q(
+        *(PVOID *)(*(_QWORD *)(a1 + 8) + 1432LL),
+        3u,
+        5u,
+        0x20u,
+        &WPP_8d942a446ee73fbe0ddbce9c983ce144_Traceguids,
+        a1);
+    }
+    if ( (*(_DWORD *)(a1 + 2444) & 0x10) != 0 )
+    {
+      HUBMISC_VerifierDbgBreak("DeviceHwVerifierInterfaceWakeCapabilityMismatch", a1 + 512);
+    }
+    if ( (unk_14006FE59 & 2) != 0 )
+    {
+      v4 = *(unsigned __int16 *)(a1 + 1740);
+      LOWORD(v4) = *(_WORD *)(a1 + 1740) & 1;
+      v8 = v4;
+      *(_DWORD *)v7 = (*(_DWORD *)(a1 + 1640) >> 8) & 1;
+      LODWORD(MessageGuid) = (*(_DWORD *)(a1 + 1640) >> 2) & 1;
+LABEL_22:
+      McTemplateK0pqqh_EtwWriteTransfer(
+        v4,
+        &USBHUB3_ETW_EVENT_INTERFACE_WAKE_CAPABILITY_MISMATCH,
+        (const GUID *)(a1 + 1524),
+        *(_QWORD *)(a1 + 24),
+        MessageGuid,
+        *(_QWORD *)v7,
+        v8);
+    }
+  }
+  return v2;
+}

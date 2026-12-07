@@ -1,0 +1,60 @@
+/*
+ * XREFs of ?DragEnter@CExeDropTarget@@UEAAJPEAUIDataObject@@KU_POINTL@@PEAK@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_AddDescriptionToDataObject@CExeDropTarget@@AEAAXK@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ *     IDLData_InitializeClipboardFormats
+ */
+
+__int64 __fastcall CExeDropTarget::DragEnter(
+        CExeDropTarget *this,
+        IUnknown *a2,
+        int a3,
+        struct _POINTL a4,
+        unsigned int *a5)
+{
+  int v8; // edi
+  struct IDataObjectVtbl *lpVtbl; // rax
+  __int16 v11; // [rsp+20h] [rbp-50h] BYREF
+  __int64 v12; // [rsp+28h] [rbp-48h]
+  int v13; // [rsp+30h] [rbp-40h]
+  int v14; // [rsp+34h] [rbp-3Ch]
+  int v15; // [rsp+38h] [rbp-38h]
+  __int16 v16; // [rsp+40h] [rbp-30h] BYREF
+  __int64 v17; // [rsp+48h] [rbp-28h]
+  int v18; // [rsp+50h] [rbp-20h]
+  int v19; // [rsp+54h] [rbp-1Ch]
+  int v20; // [rsp+58h] [rbp-18h]
+
+  IDLData_InitializeClipboardFormats();
+  v8 = 0;
+  v11 = 15;
+  v12 = 0LL;
+  v14 = -1;
+  v17 = 0LL;
+  v16 = word_18082463C;
+  lpVtbl = (struct IDataObjectVtbl *)a2->lpVtbl;
+  v13 = 1;
+  v15 = 1;
+  v18 = 1;
+  v19 = -1;
+  v20 = 1;
+  if ( ((unsigned int (__fastcall *)(IUnknown *, __int16 *))lpVtbl->QueryGetData)(a2, &v11)
+    && ((unsigned int (__fastcall *)(IUnknown *, __int16 *))a2->lpVtbl[1].Release)(a2, &v16) )
+  {
+    *a5 = 0;
+  }
+  else
+  {
+    *a5 &= 5u;
+    v8 = *a5;
+  }
+  *((_DWORD *)this + 9) = v8;
+  *((_DWORD *)this + 10) = a3;
+  IUnknown_Set((IUnknown **)this + 71, a2);
+  CExeDropTarget::_AddDescriptionToDataObject(this, *a5);
+  return 0LL;
+}

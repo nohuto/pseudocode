@@ -1,0 +1,44 @@
+/*
+ * XREFs of ?Clear@?$DoublyLinkedList@VDMMVIDPNSOURCE@@U?$DoubleLinkedListElementDeleter@VDMMVIDPNSOURCE@@@@@@QEAAXXZ
+ * Callers:
+ *     ??1DMMVIDPNSOURCESET@@UEAA@XZ
+ *     ??_E?$IndexedSet@VDMMVIDPNSOURCE@@@@UEAAPEAXI@Z
+ *     ??_G?$DoublyLinkedList@VDMMVIDPNSOURCE@@U?$DoubleLinkedListElementDeleter@VDMMVIDPNSOURCE@@@@@@UEAAPEAXI@Z
+ *     ?Clear@?$Set@VDMMVIDPNSOURCE@@@@UEAAXXZ
+ * Callees:
+ *     ?Release@NonReferenceCounted@@QEAA_KXZ
+ *     DxgkLogInternalTriageEvent
+ */
+
+void __fastcall DoublyLinkedList<DMMVIDPNSOURCE,DoubleLinkedListElementDeleter<DMMVIDPNSOURCE>>::Clear(__int64 a1)
+{
+  _QWORD **v2; // rbx
+  _QWORD *v3; // rcx
+  _QWORD *v4; // rax
+
+  v2 = (_QWORD **)(a1 + 16);
+  while ( 1 )
+  {
+    v3 = *v2;
+    if ( *v2 == v2 )
+    {
+      break;
+    }
+    if ( (_QWORD **)v3[1] != v2 || (v4 = (_QWORD *)*v3, *(_QWORD **)(*v3 + 8LL) != v3) )
+    {
+      __fastfail(3u);
+    }
+    *v2 = v4;
+    v4[1] = v2;
+    --*(_QWORD *)(a1 + 32);
+    *v3 = 0LL;
+    v3[1] = 0LL;
+    NonReferenceCounted::Release((NonReferenceCounted *)(v3 + 9));
+  }
+  if ( *(_QWORD *)(a1 + 32) )
+  {
+    WdLogSingleEntry0(1LL);
+    WdLogGlobalForLineNumber = 394;
+    DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"this->GetNumElements() == 0", 394LL, 0LL, 0LL, 0LL, 0LL);
+  }
+}

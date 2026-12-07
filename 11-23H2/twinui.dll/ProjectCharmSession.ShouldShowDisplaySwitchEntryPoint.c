@@ -1,0 +1,48 @@
+/*
+ * XREFs of ?ShouldShowDisplaySwitchEntryPoint@ProjectCharmSession@@UEAA_NXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_xfg_dispatch_icall_nop
+ *     WPP_SF_ldlll
+ */
+
+unsigned __int8 __fastcall ProjectCharmSession::ShouldShowDisplaySwitchEntryPoint(ProjectCharmSession *this)
+{
+  __int64 v1; // rdi
+  unsigned __int8 v3; // si
+  __int64 (__fastcall *v4)(__int64, char *, unsigned __int8 *, char *, __int64 *); // rbx
+  int v5; // eax
+  __int64 v7; // [rsp+20h] [rbp-48h]
+  int v8; // [rsp+28h] [rbp-40h]
+  int v9; // [rsp+30h] [rbp-38h]
+  int v10; // [rsp+38h] [rbp-30h]
+  unsigned __int8 v11; // [rsp+70h] [rbp+8h] BYREF
+  char v12; // [rsp+78h] [rbp+10h] BYREF
+  char v13; // [rsp+80h] [rbp+18h] BYREF
+  __int64 v14; // [rsp+88h] [rbp+20h] BYREF
+
+  v1 = *((_QWORD *)this + 15);
+  v3 = 0;
+  v14 = 0LL;
+  v4 = *(__int64 (__fastcall **)(__int64, char *, unsigned __int8 *, char *, __int64 *))(*(_QWORD *)v1 + 88LL);
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v14);
+  v5 = v4(v1, &v12, &v11, &v13, &v14);
+  if ( v5 < 0 || *((_BYTE *)this + 112) && v12 || v11 )
+  {
+    v3 = 1;
+  }
+  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
+    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
+    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  {
+    v10 = v11;
+    v9 = v11;
+    v8 = *((unsigned __int8 *)this + 112);
+    LODWORD(v7) = v5;
+    WPP_SF_ldlll(*((_QWORD *)WPP_GLOBAL_Control + 12), v11, *((unsigned __int8 *)this + 112), v3, v7, v8, v9, v10);
+  }
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v14);
+  return v3;
+}

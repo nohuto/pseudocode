@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?DUI_TrackPopupMenu@@YAHPEAUHMENU__@@IHHHPEAUHWND__@@PEBUtagRECT@@H@Z
+ * Callers:
+ *     ?_LaunchContextMenu@CPreviewBackground@@AEAAXPEBUMouseEvent@DirectUI@@@Z
+ *     ?OnVisibleColumnMenu@CDefView@@UEAAJU_tagpropertykey@@PEBUtagPOINT@@@Z
+ * Callees:
+ *     <none>
+ */
+
+BOOL __fastcall DUI_TrackPopupMenu(
+        HMENU hMenu,
+        int a2,
+        int a3,
+        int a4,
+        int a5,
+        HWND hWnd,
+        const struct tagRECT *a7,
+        int a8)
+{
+  unsigned int v9; // ebx
+  int SystemMetrics; // eax
+  UINT v13; // ebx
+
+  v9 = a2 & 0xFFFF7FF7;
+  SystemMetrics = GetSystemMetrics(40);
+  if ( a8 )
+  {
+    v13 = (SystemMetrics == 0 ? 8 : 0) | 0x8000 | v9;
+  }
+  else
+  {
+    v13 = (SystemMetrics != 0 ? 8 : 0) | v9;
+  }
+  return TrackPopupMenu(hMenu, v13, a3, a4, 0, hWnd, 0LL);
+}

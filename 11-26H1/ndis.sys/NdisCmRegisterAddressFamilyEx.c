@@ -1,0 +1,159 @@
+/*
+ * XREFs of NdisCmRegisterAddressFamilyEx
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?NDIS_ACQUIRE_MINIPORT_SPIN_LOCK@@YAXPEAU_NDIS_MINIPORT_BLOCK@@PEAE@Z
+ *     ?ndisCreateNotifyQueue@@YAHPEAU_NDIS_MINIPORT_BLOCK@@PEAU_NDIS_OPEN_BLOCK@@PEAUCO_ADDRESS_FAMILY@@PEAPEAU_NDIS_AF_NOTIFY@@@Z
+ *     ?ndisDereferencePackage@@YAXPEAU_PKG_REF@@@Z
+ *     ?ndisMDereferenceOpenLocked@@YAXPEAU_NDIS_OPEN_BLOCK@@W4_NDIS_OPEN_REFTAG@@@Z
+ *     ?ndisMReferenceOpen@@YAXPEAU_NDIS_OPEN_BLOCK@@W4_NDIS_OPEN_REFTAG@@@Z
+ *     ?ndisReferencePackage@@YAXPEAU_PKG_REF@@@Z
+ *     WPP_RECORDER_SF_qqq
+ *     WPP_RECORDER_SF_qqqd
+ */
+
+NDIS_STATUS __stdcall NdisCmRegisterAddressFamilyEx(NDIS_HANDLE NdisBindingHandle, PCO_ADDRESS_FAMILY AddressFamily)
+{
+  struct _NDIS_MINIPORT_BLOCK *v2; // rsi
+  __int64 v4; // rbp
+  NDIS_STATUS v6; // ebx
+  _NDIS_AF_LIST *i; // rdx
+  unsigned __int64 v8; // rcx
+  _QWORD *Pool2; // r14
+  __int128 v10; // xmm1
+  struct _NDIS_AF_NOTIFY *v11; // rcx
+  KIRQL v12; // dl
+  __int64 v13; // rdx
+  KIRQL NewIrql; // [rsp+80h] [rbp+8h] BYREF
+  struct _NDIS_AF_NOTIFY *v16; // [rsp+90h] [rbp+18h] BYREF
+
+  v2 = (struct _NDIS_MINIPORT_BLOCK *)*((_QWORD *)NdisBindingHandle + 2);
+  v4 = *((_QWORD *)NdisBindingHandle + 3);
+  NewIrql = 0;
+  v16 = 0LL;
+  if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  {
+    WPP_RECORDER_SF_qqq(
+      WPP_GLOBAL_Control->AutoLogContext,
+      4u,
+      0x13u,
+      0x12u,
+      (LPGUID)&WPP_1ba601ee69d03855ff220f07563e78fc_Traceguids,
+      v2,
+      v4,
+      NdisBindingHandle);
+  }
+  ndisReferencePackage((struct _PKG_REF *)&ndisPkgs);
+  NDIS_ACQUIRE_MINIPORT_SPIN_LOCK(v2, &NewIrql);
+  KeAcquireSpinLockAtDpcLevel((PKSPIN_LOCK)NdisBindingHandle + 29);
+  *((_DWORD *)NdisBindingHandle + 56) |= 0x20000u;
+  if ( *(_BYTE *)(v4 + 632) == 0xA5 )
+  {
+    if ( (*((_DWORD *)NdisBindingHandle + 56) & 0x18000) != 0 )
+    {
+      KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)NdisBindingHandle + 29);
+      v6 = -1073676286;
+    }
+    else
+    {
+      ndisMReferenceOpen((__int64)NdisBindingHandle, 0xDu);
+      KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)NdisBindingHandle + 29);
+      if ( (v2->Flags & 0x20000) != 0 )
+      {
+        if ( *(_BYTE *)(v4 + 56) >= 5u )
+        {
+          for ( i = v2->CallMgrAfList; i; i = i->NextAf )
+          {
+            v8 = *(_QWORD *)&i->AddressFamily.AddressFamily - *(_QWORD *)&AddressFamily->AddressFamily;
+            if ( !v8 )
+            {
+              v8 = i->AddressFamily.MinorVersion - (unsigned __int64)AddressFamily->MinorVersion;
+            }
+            if ( !v8 )
+            {
+              v6 = -1073741823;
+              goto LABEL_24;
+            }
+          }
+          Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x140uLL, 'ocDN');
+          if ( Pool2 )
+          {
+            v6 = ndisCreateNotifyQueue(v2, 0LL, AddressFamily, &v16);
+            if ( v6 )
+            {
+              ExFreePoolWithTag(Pool2, 0);
+            }
+            else
+            {
+              Pool2[2] = *(_QWORD *)&AddressFamily->AddressFamily;
+              *((_DWORD *)Pool2 + 6) = AddressFamily->MinorVersion;
+              *(_OWORD *)(Pool2 + 21) = *(_OWORD *)(v4 + 632);
+              *(_OWORD *)(Pool2 + 23) = *(_OWORD *)(v4 + 648);
+              *(_OWORD *)(Pool2 + 25) = *(_OWORD *)(v4 + 664);
+              *(_OWORD *)(Pool2 + 27) = *(_OWORD *)(v4 + 680);
+              *(_OWORD *)(Pool2 + 29) = *(_OWORD *)(v4 + 696);
+              *(_OWORD *)(Pool2 + 31) = *(_OWORD *)(v4 + 712);
+              *(_OWORD *)(Pool2 + 33) = *(_OWORD *)(v4 + 728);
+              *(_OWORD *)(Pool2 + 35) = *(_OWORD *)(v4 + 744);
+              v10 = *(_OWORD *)(v4 + 760);
+              Pool2[1] = NdisBindingHandle;
+              *(_OWORD *)(Pool2 + 37) = v10;
+              v11 = v16;
+              *Pool2 = v2->CallMgrAfList;
+              *((_DWORD *)Pool2 + 78) = 6;
+              v2->CallMgrAfList = (_NDIS_AF_LIST *)Pool2;
+              *((_QWORD *)NdisBindingHandle + 132) = *(_QWORD *)(v4 + 640);
+              *((_QWORD *)NdisBindingHandle + 133) = *(_QWORD *)(v4 + 648);
+              *((_QWORD *)NdisBindingHandle + 134) = *(_QWORD *)(v4 + 728);
+              *((_QWORD *)NdisBindingHandle + 135) = *(_QWORD *)(v4 + 736);
+              *((_QWORD *)NdisBindingHandle + 145) = *(_QWORD *)(v4 + 760);
+              *((_QWORD *)NdisBindingHandle + 146) = *(_QWORD *)(v4 + 752);
+              if ( v11 )
+              {
+                ExQueueWorkItem((PWORK_QUEUE_ITEM)((char *)v11 + 8), (WORK_QUEUE_TYPE)40);
+              }
+            }
+          }
+          else
+          {
+            v6 = -1073741670;
+          }
+        }
+        else
+        {
+          v6 = -1073676284;
+        }
+      }
+      else
+      {
+        v6 = -1073676283;
+      }
+LABEL_24:
+      ndisMDereferenceOpenLocked((__int64)NdisBindingHandle, 0xDu);
+    }
+  }
+  else
+  {
+    KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)NdisBindingHandle + 29);
+    v6 = -1073676283;
+  }
+  v12 = NewIrql;
+  v2->MiniportThread = 0LL;
+  KeReleaseSpinLock(&v2->Lock, v12);
+  ndisDereferencePackage((PVOID *)&ndisPkgs);
+  if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  {
+    WPP_RECORDER_SF_qqqd(
+      WPP_GLOBAL_Control->AutoLogContext,
+      v13,
+      0x13u,
+      0x13u,
+      (LPGUID)&WPP_1ba601ee69d03855ff220f07563e78fc_Traceguids,
+      v2,
+      v4,
+      NdisBindingHandle,
+      v6);
+  }
+  return v6;
+}

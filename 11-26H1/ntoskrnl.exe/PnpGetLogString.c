@@ -1,0 +1,24 @@
+/*
+ * XREFs of PnpGetLogString
+ * Callers:
+ *     PiDevCfgLogDeviceConfigured
+ *     PiDevCfgLogDeviceStarted
+ * Callees:
+ *     <none>
+ */
+
+int *__fastcall PnpGetLogString(__int64 a1)
+{
+  int *result; // rax
+
+  if ( !a1 )
+  {
+    return &dword_140BEDD94;
+  }
+  result = *(int **)(a1 + 8);
+  if ( !result )
+  {
+    return &dword_140BEDD94;
+  }
+  return result;
+}

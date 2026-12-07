@@ -1,0 +1,121 @@
+/*
+ * XREFs of ?_DdiCollectDbgInfoNoLocks@DXGADAPTER@@QEAAJPEAU_DXGKARG_COLLECTDBGINFO2@@@Z
+ * Callers:
+ *     ?TdrCollectDbgInfoStage1@@YAXPEAU_TDR_RECOVERY_CONTEXT@@_NIPEAX@Z
+ * Callees:
+ *     ??0DXGVALIDATIONPROCESSATTACH@@QEAA@PEAVDXGADAPTER@@@Z
+ *     ??1DXGVALIDATIONPROCESSATTACH@@QEAA@XZ
+ *     ?GetCurrent@DXGTHREAD@@SAPEAV1@XZ
+ *     ?PopProfilerEntry@DXGETWPROFILER_BASE@@QEAAXXZ
+ *     __security_check_cookie
+ *     _guard_dispatch_icall
+ *     DXGETWPROFILER_BASE_PushProfilerEntry
+ *     DxgkLogInternalTriageEvent
+ *     McTemplateK0q_EtwWriteTransfer
+ */
+
+__int64 __fastcall DXGADAPTER::_DdiCollectDbgInfoNoLocks(
+        DXGADAPTER *this,
+        struct _DXGKARG_COLLECTDBGINFO2 *a2,
+        __int64 a3)
+{
+  KIRQL CurrentIrql; // al
+  __int64 v7; // r15
+  struct DXGTHREAD *v8; // rsi
+  struct DXGTHREAD *Current; // rax
+  int v10; // ebp
+  __int64 (__fastcall *v11)(_QWORD, struct _DXGKARG_COLLECTDBGINFO2 *); // rax
+  unsigned int v12; // edi
+  KIRQL v13; // al
+  __int64 v14; // rcx
+  __int64 v15; // r8
+  int v16; // [rsp+50h] [rbp-88h] BYREF
+  __int64 v17; // [rsp+58h] [rbp-80h]
+  char v18; // [rsp+60h] [rbp-78h]
+  _BYTE v19[56]; // [rsp+68h] [rbp-70h] BYREF
+
+  if ( !*((_QWORD *)this + 75) && !*((_QWORD *)this + 214) )
+  {
+    return 3221225474LL;
+  }
+  v16 = -1;
+  v17 = 0LL;
+  if ( (qword_1401684C0 & 2) != 0 )
+  {
+    v18 = 1;
+    v16 = 5023;
+    if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+    {
+      McTemplateK0q_EtwWriteTransfer((__int64)this, &EventProfilerEnter, a3, 5023);
+    }
+  }
+  else
+  {
+    v18 = 0;
+  }
+  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v16, 5023);
+  _InterlockedIncrement((volatile signed __int32 *)this + 1229);
+  CurrentIrql = KeGetCurrentIrql();
+  v7 = CurrentIrql;
+  v8 = 0LL;
+  if ( CurrentIrql < 2u && (Current = DXGTHREAD::GetCurrent(), (v8 = Current) != 0LL) )
+  {
+    v10 = *((_DWORD *)Current + 12);
+  }
+  else
+  {
+    v10 = 0;
+  }
+  DXGVALIDATIONPROCESSATTACH::DXGVALIDATIONPROCESSATTACH((DXGVALIDATIONPROCESSATTACH *)v19, this);
+  v11 = (__int64 (__fastcall *)(_QWORD, struct _DXGKARG_COLLECTDBGINFO2 *))*((_QWORD *)this + 214);
+  if ( !v11 )
+  {
+    v11 = (__int64 (__fastcall *)(_QWORD, struct _DXGKARG_COLLECTDBGINFO2 *))*((_QWORD *)this + 75);
+  }
+  v12 = v11(*((_QWORD *)this + 36), a2);
+  DXGVALIDATIONPROCESSATTACH::~DXGVALIDATIONPROCESSATTACH((DXGVALIDATIONPROCESSATTACH *)v19);
+  if ( (_BYTE)v7 != KeGetCurrentIrql() )
+  {
+    v13 = KeGetCurrentIrql();
+    WdLogSingleEntry5(0LL, 275LL, 16LL, (__int64)this, v7, v13);
+    WdLogGlobalForLineNumber = 2718;
+  }
+  if ( v8 && *((_DWORD *)v8 + 12) != v10 )
+  {
+    WdLogSingleEntry5(0LL, 275LL, 38LL, *((int *)v8 + 12), v10, 0LL);
+    WdLogGlobalForLineNumber = 73;
+  }
+  _InterlockedDecrement((volatile signed __int32 *)this + 1229);
+  WdLogSingleEntry5(
+    4LL,
+    (int)v12,
+    *((_QWORD *)this + 36),
+    *(unsigned int *)a2,
+    *((_QWORD *)a2 + 1),
+    *((_QWORD *)a2 + 2));
+  WdLogGlobalForLineNumber = 2725;
+  if ( v12 != -1073741823 && v12 != -1073741801 && v12 )
+  {
+    WdLogSingleEntry1(2LL, (int)v12);
+    WdLogGlobalForLineNumber = 2727;
+    DxgkLogInternalTriageEvent(
+      0LL,
+      0x40000LL,
+      0xFFFFFFFFLL,
+      L"Driver returned an invalid NTSTATUS code: 0x%I64x",
+      (int)v12,
+      0LL,
+      0LL,
+      0LL,
+      0LL);
+  }
+  DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v16);
+  if ( v18 )
+  {
+    if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+    {
+      McTemplateK0q_EtwWriteTransfer(v14, &EventProfilerExit, v15, v16);
+    }
+  }
+  return v12;
+}

@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?_IsOneLocationAction@CProgressDialogUI@@AEAAHW4_SPACTION@@@Z
+ * Callers:
+ *     ?_ChangeFromToFields@CProgressDialogUI@@AEAAXXZ
+ *     ?_SetExpandedState@CProgressDialogUI@@AEAAJHH@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CProgressDialogUI::_IsOneLocationAction(CProgressDialogUI *this, enum _SPACTION a2)
+{
+  unsigned int v2; // ecx
+
+  v2 = 1;
+  if ( (unsigned int)(a2 - 9) > 2 )
+  {
+    return (unsigned int)(a2 - 3) <= 1;
+  }
+  return v2;
+}

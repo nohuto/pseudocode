@@ -1,0 +1,13 @@
+/*
+ * XREFs of HUBDSM_WaitingForUCXIoctlOnStopSuspend
+ * Callers:
+ *     <none>
+ * Callees:
+ *     HUBUCX_CancelUCXIoctl
+ */
+
+__int64 __fastcall HUBDSM_WaitingForUCXIoctlOnStopSuspend(__int64 a1)
+{
+  HUBUCX_CancelUCXIoctl(*(_QWORD *)(a1 + 960));
+  return 1000LL;
+}

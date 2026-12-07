@@ -1,0 +1,77 @@
+/*
+ * XREFs of WPP_SF_sSdS
+ * Callers:
+ *     ?EnsureRunning@CPenProcess@@QEAAHPEBUCPenProcessStartInfo@@HH@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall WPP_SF_sSdS(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4,
+        const wchar_t *a5,
+        char a6,
+        const wchar_t *a7)
+{
+  const wchar_t *v7; // r8
+  __int64 v8; // rax
+  const wchar_t *v9; // r9
+  __int64 v10; // r10
+  __int64 v11; // rdx
+  __int64 v12; // rdx
+  bool v13; // zf
+
+  v7 = a7;
+  v8 = -1LL;
+  v9 = a5;
+  v10 = 10LL;
+  if ( a7 )
+  {
+    v11 = -1LL;
+    do
+    {
+      ++v11;
+    }
+    while ( a7[v11] );
+    v12 = 2 * v11 + 2;
+  }
+  else
+  {
+    v12 = 10LL;
+  }
+  if ( !a7 )
+  {
+    v7 = L"NULL";
+  }
+  v13 = a5 == 0LL;
+  if ( a5 )
+  {
+    do
+    {
+      ++v8;
+    }
+    while ( a5[v8] );
+    v10 = 2 * v8 + 2;
+    v13 = a5 == 0LL;
+  }
+  if ( v13 )
+  {
+    v9 = L"NULL";
+  }
+  return EtwTraceMessage(
+           a1,
+           43LL,
+           (__int64)ATL::Sids::SecurityNTAuthority.SubAuthority,
+           24LL,
+           (__int64)"PENSERVICE_CPenProcess::EnsureRunning",
+           38LL,
+           (__int64)v9,
+           v10,
+           (__int64)&a6,
+           4LL,
+           v7,
+           v12,
+           0LL);
+}

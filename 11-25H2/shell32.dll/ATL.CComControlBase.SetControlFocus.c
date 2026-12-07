@@ -1,0 +1,45 @@
+/*
+ * XREFs of ?SetControlFocus@CComControlBase@ATL@@QEAAHH@Z
+ * Callers:
+ *     ?InPlaceActivate@CComControlBase@ATL@@QEAAJJPEBUtagRECT@@@Z
+ * Callees:
+ *     ?InPlaceActivate@CComControlBase@ATL@@QEAAJJPEBUtagRECT@@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall ATL::CComControlBase::SetControlFocus(ATL::CComControlBase *this)
+{
+  int v1; // edx
+  unsigned int v3; // edi
+  HWND v5; // rsi
+  HWND Focus; // rax
+
+  v1 = *((_DWORD *)this + 26);
+  if ( (v1 & 2) != 0 )
+  {
+    v3 = 0;
+    if ( (v1 & 8) != 0 || (int)ATL::CComControlBase::InPlaceActivate(this, -4, 0LL) >= 0 )
+    {
+      LOBYTE(v3) = (*(unsigned int (__fastcall **)(_QWORD, __int64))(**((_QWORD **)this + 1) + 176LL))(
+                     *((_QWORD *)this + 1),
+                     1LL) == 0;
+      return v3;
+    }
+    return 0LL;
+  }
+  if ( (v1 & 4) == 0 )
+  {
+    return 0LL;
+  }
+  v5 = (HWND)**((_QWORD **)this + 11);
+  if ( (v1 & 8) == 0 )
+  {
+    return (int)ATL::CComControlBase::InPlaceActivate(this, -4, 0LL) >= 0;
+  }
+  Focus = GetFocus();
+  if ( !IsChild(v5, Focus) )
+  {
+    SetFocus(v5);
+  }
+  return 1LL;
+}

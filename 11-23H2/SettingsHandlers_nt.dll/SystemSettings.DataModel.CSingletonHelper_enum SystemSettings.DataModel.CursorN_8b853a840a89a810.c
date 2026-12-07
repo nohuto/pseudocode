@@ -1,0 +1,54 @@
+/*
+ * XREFs of ?_GetAndLockNextNotificationCallback@?$CSingletonHelper@W4CursorNotification@DataModel@SystemSettings@@@DataModel@SystemSettings@@AEAA_NAEBV?$CCoSimpleArray@PEAVCCallback@?$CSingletonHelper@W4CursorNotification@DataModel@SystemSettings@@@DataModel@SystemSettings@@$0PPPPPPPO@V?$CSimpleArrayStandardCompareHelper@PEAVCCallback@?$CSingletonHelper@W4CursorNotification@DataModel@SystemSettings@@@DataModel@SystemSettings@@@@@@AEAULockedCallback@123@@Z
+ * Callers:
+ *     ??$_Notify@V_lambda_3425c5e4ad3e9ede90a2b1e9447f268a_@@@?$CSingletonHelper@W4CursorNotification@DataModel@SystemSettings@@@DataModel@SystemSettings@@AEAAXAEBV_lambda_3425c5e4ad3e9ede90a2b1e9447f268a_@@@Z
+ * Callees:
+ *     ??1?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockShared@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@IEAA@XZ
+ *     ??4?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockShared@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@wil@@QEAAAEAV01@$$QEAV01@@Z
+ *     ?AcquireSRWLockShared@wil@@YA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockShared@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@1@PEAU_RTL_SRWLOCK@@@Z
+ *     ?InternalUnlock@SyncLockCriticalSection@Details@Wrappers@WRL@Microsoft@@AEAAXXZ
+ */
+
+char __fastcall SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::DataModel::CursorNotification>::_GetAndLockNextNotificationCallback(
+        RTL_SRWLOCK *a1,
+        _QWORD *a2,
+        __int64 a3)
+{
+  __int64 *v5; // rcx
+  char v6; // bl
+  RTL_SRWLOCK *v7; // r8
+  unsigned __int64 i; // rdx
+  RTL_SRWLOCK *v10; // [rsp+30h] [rbp+8h] BYREF
+  _RTL_CRITICAL_SECTION *v11; // [rsp+48h] [rbp+20h] BYREF
+
+  v10 = a1;
+  EnterCriticalSection(&stru_1803840D0);
+  v5 = (__int64 *)qword_180384088;
+  v11 = &stru_1803840D0;
+  v6 = 1;
+LABEL_2:
+  if ( v5 == &qword_180384088 )
+  {
+    v6 = 0;
+  }
+  else
+  {
+    v7 = (RTL_SRWLOCK *)(v5 - 1);
+    for ( i = 0LL; i < a2[1]; ++i )
+    {
+      if ( *(RTL_SRWLOCK **)(*a2 + 8 * i) == v7 )
+      {
+        v5 = (__int64 *)*v5;
+        goto LABEL_2;
+      }
+    }
+    *(_QWORD *)a3 = v7;
+    wil::AcquireSRWLockShared(&v10, v7 + 3);
+    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::operator=(
+      (RTL_SRWLOCK **)(a3 + 8),
+      &v10);
+    wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v10);
+  }
+  Microsoft::WRL::Wrappers::Details::SyncLockCriticalSection::InternalUnlock(&v11);
+  return v6;
+}

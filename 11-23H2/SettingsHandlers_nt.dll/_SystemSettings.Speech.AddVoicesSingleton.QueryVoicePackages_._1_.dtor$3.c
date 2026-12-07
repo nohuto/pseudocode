@@ -1,0 +1,12 @@
+/*
+ * XREFs of _SystemSettings::Speech::AddVoicesSingleton::QueryVoicePackages_::_1_::dtor$3
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$unordered_map@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@VCbsLanguageFeature@@U?$hash@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@2@U?$equal_to@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@VCbsLanguageFeature@@@std@@@2@@std@@QEAA@XZ
+ */
+
+void __fastcall SystemSettings::Speech::AddVoicesSingleton::QueryVoicePackages_::_1_::dtor_3(__int64 a1, __int64 a2)
+{
+  std::unordered_map<std::wstring,CbsLanguageFeature>::~unordered_map<std::wstring,CbsLanguageFeature>(a2 + 304);
+}

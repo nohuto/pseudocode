@@ -1,0 +1,24 @@
+/*
+ * XREFs of _lambda_d6b4118795ae303e935bbd5b6ca0014f_::operator()
+ * Callers:
+ *     winrt::impl::delegate_winrt::Windows::Foundation::TypedEventHandler_winrt::WindowsUdk::UI::MenuItem_winrt::WindowsUdk::UI::MenuItemInvokedArgs___lambda_d6b4118795ae303e935bbd5b6ca0014f___::Invoke
+ * Callees:
+ *     ??2@YAPEAX_K@Z
+ *     _lambda_d6b4118795ae303e935bbd5b6ca0014f_$_ResumeCoro$1::operator()
+ */
+
+_BYTE *__fastcall lambda_d6b4118795ae303e935bbd5b6ca0014f_::operator()(__int64 a1, _BYTE *a2, __int64 a3, __int64 a4)
+{
+  _QWORD *v9; // [rsp+50h] [rbp+8h]
+
+  v9 = operator new(80LL);
+  v9[7] = a1;
+  v9[8] = a3;
+  v9[9] = a4;
+  *v9 = lambda_d6b4118795ae303e935bbd5b6ca0014f___ResumeCoro_1::operator();
+  *((_DWORD *)v9 + 2) = 65538;
+  *a2 = 0;
+  *((_BYTE *)v9 + 48) = 0;
+  lambda_d6b4118795ae303e935bbd5b6ca0014f___ResumeCoro_1::operator()((__int64)v9);
+  return a2;
+}

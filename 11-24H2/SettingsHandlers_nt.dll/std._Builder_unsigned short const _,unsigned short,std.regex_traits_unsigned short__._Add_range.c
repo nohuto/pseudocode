@@ -1,0 +1,67 @@
+/*
+ * XREFs of ?_Add_range@?$_Builder@PEBGGV?$regex_traits@G@std@@@std@@QEAAXGG@Z
+ * Callers:
+ *     ?_ClassRanges@?$_Parser@PEBGGV?$regex_traits@G@std@@@std@@AEAAXXZ
+ * Callees:
+ *     ??2@YAPEAX_K@Z
+ *     ?_Add_char_to_array@?$_Builder@PEBGGV?$regex_traits@G@std@@@std@@AEAAXG@Z
+ *     ?_Insert@?$_Buf@G@std@@QEAAXG@Z
+ */
+
+void __fastcall std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Add_range(
+        __int64 a1,
+        __int64 a2,
+        unsigned __int16 a3)
+{
+  unsigned int i; // ebx
+  __int64 v6; // rbp
+  _OWORD *v7; // r8
+  _DWORD *v8; // rax
+
+  LOWORD(i) = a2;
+  if ( (*(_DWORD *)(a1 + 16) & 0x100) != 0 )
+  {
+    LOWORD(i) = std::ctype<unsigned short>::tolower(*(_QWORD *)(*(_QWORD *)(a1 + 24) + 8LL), a2);
+    a3 = std::ctype<unsigned short>::tolower(*(_QWORD *)(*(_QWORD *)(a1 + 24) + 8LL), a3);
+  }
+  v6 = *(_QWORD *)(a1 + 8);
+  for ( i = (unsigned __int16)i; i <= a3 && (unsigned int)a3 < *(_DWORD *)(a1 + 32); ++i )
+  {
+    v7 = *(_OWORD **)(v6 + 40);
+    if ( !v7 )
+    {
+      v7 = operator new(32LL);
+      *v7 = 0LL;
+      v7[1] = 0LL;
+      *(_QWORD *)(v6 + 40) = v7;
+    }
+    *((_BYTE *)v7 + ((unsigned __int64)i >> 3)) |= 1 << (i & 7);
+  }
+  if ( a3 >= i )
+  {
+    if ( a3 - i >= *(_DWORD *)(a1 + 36) )
+    {
+      v8 = *(_DWORD **)(v6 + 56);
+      if ( !v8 )
+      {
+        v8 = operator new(16LL);
+        *v8 = 0;
+        v8[1] = 0;
+        *((_QWORD *)v8 + 1) = 0LL;
+        *(_QWORD *)(v6 + 56) = v8;
+      }
+      std::_Buf<unsigned short>::_Insert(v8, i);
+      std::_Buf<unsigned short>::_Insert(*(unsigned int **)(v6 + 56), a3);
+    }
+    else
+    {
+      do
+      {
+        std::_Builder<unsigned short const *,unsigned short,std::regex_traits<unsigned short>>::_Add_char_to_array(
+          a1,
+          (unsigned __int16)i++);
+      }
+      while ( i <= a3 );
+    }
+  }
+}

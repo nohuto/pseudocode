@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?IsNonEmptyLibrary@@YAHPEAUIShellItem@@@Z
+ * Callers:
+ *     ?IsValidLibraryLocation@@YAHPEAUIShellItem@@@Z
+ * Callees:
+ *     ?GetAccessibleLibraryLocationCount@@YAJPEAUILibraryDescription@@PEAK@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+_BOOL8 __fastcall IsNonEmptyLibrary(struct IShellItem *a1)
+{
+  struct IShellItemVtbl *lpVtbl; // rax
+  BOOL v2; // ebx
+  struct ILibraryDescription *v4; // [rsp+30h] [rbp-28h] BYREF
+  unsigned int v5; // [rsp+38h] [rbp-20h] BYREF
+
+  lpVtbl = a1->lpVtbl;
+  v2 = 0;
+  v4 = 0LL;
+  if ( ((int (__fastcall *)(struct IShellItem *, _QWORD, const GUID *, GUID *, struct ILibraryDescription **))lpVtbl->BindToHandler)(
+         a1,
+         0LL,
+         &BHID_SFObject,
+         &GUID_86187c37_e662_4d1e_a122_7478676d7e6e,
+         &v4) >= 0 )
+  {
+    v5 = 0;
+    if ( (int)GetAccessibleLibraryLocationCount(v4, &v5) >= 0 )
+    {
+      v2 = v5 != 0;
+    }
+    (*(void (__fastcall **)(struct ILibraryDescription *))(*(_QWORD *)v4 + 16LL))(v4);
+  }
+  return v2;
+}

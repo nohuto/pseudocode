@@ -1,0 +1,38 @@
+/*
+ * XREFs of _Getdateorder
+ * Callers:
+ *     ?_Init@?$time_get@_WV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@IEAAXAEBV_Locinfo@2@@Z
+ *     ?_Init@?$time_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@IEAAXAEBV_Locinfo@2@@Z
+ *     ?_Init@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@IEAAXAEBV_Locinfo@2@@Z
+ * Callees:
+ *     __crtGetLocaleInfoEx_Stub
+ *     _GetLocaleHandleById
+ */
+
+__int64 Getdateorder()
+{
+  LCID LocaleHandleById; // eax
+  unsigned int v1; // ebx
+  int LCData; // [rsp+30h] [rbp+8h] BYREF
+
+  LCData = 0;
+  LocaleHandleById = GetLocaleHandleById(5);
+  v1 = 2;
+  _crtGetLocaleInfoEx_Stub(LocaleHandleById, 0x22u, (LPWSTR)&LCData, 2);
+  if ( (_WORD)LCData != 48 )
+  {
+    if ( (_WORD)LCData == 49 )
+    {
+      return 1;
+    }
+    else
+    {
+      v1 = 0;
+      if ( (_WORD)LCData == 50 )
+      {
+        return 3;
+      }
+    }
+  }
+  return v1;
+}

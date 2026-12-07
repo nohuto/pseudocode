@@ -1,0 +1,38 @@
+/*
+ * XREFs of _strset_s
+ * Callers:
+ *     <none>
+ * Callees:
+ *     xHalTimerWatchdogStop
+ */
+
+errno_t __cdecl strset_s(char *a1, size_t DstSize, int Value)
+{
+  char *v3; // rax
+
+  if ( !a1 || !DstSize )
+  {
+    goto LABEL_8;
+  }
+  v3 = a1;
+  if ( *a1 )
+  {
+    do
+    {
+      if ( !--DstSize )
+      {
+        break;
+      }
+      *v3++ = Value;
+    }
+    while ( *v3 );
+    if ( !DstSize )
+    {
+      *a1 = 0;
+LABEL_8:
+      xHalTimerWatchdogStop(0LL, 0LL, 0LL, 0LL, 0LL);
+      return 22;
+    }
+  }
+  return 0;
+}

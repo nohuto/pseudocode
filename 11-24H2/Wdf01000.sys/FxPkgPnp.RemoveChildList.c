@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?RemoveChildList@FxPkgPnp@@QEAAXPEAVFxChildList@@@Z
+ * Callers:
+ *     ?RemoveChildList@FxDevice@@UEAAXPEAVFxChildList@@@Z
+ * Callees:
+ *     ?Remove@FxTransactionedList@@QEAAXPEAU_FX_DRIVER_GLOBALS@@PEAUFxTransactionedEntry@@@Z
+ *     WPP_IFR_SF_qq
+ */
+
+void __fastcall FxPkgPnp::RemoveChildList(FxPkgPnp *this, unsigned __int64 List)
+{
+  _FX_DRIVER_GLOBALS *m_Globals; // rcx
+  const void *_a2; // r8
+
+  m_Globals = this->m_Globals;
+  if ( m_Globals->FxVerboseOn )
+  {
+    _a2 = (const void *)(List ^ 0xFFFFFFFFFFFFFFF8uLL);
+    if ( !*(_WORD *)(List + 10) )
+    {
+      _a2 = 0LL;
+    }
+    WPP_IFR_SF_qq(m_Globals, 5u, 0xCu, 0x4Fu, (_GUID *)WPP_FxPkgPnp_cpp_Traceguids, (const void *)List, _a2);
+  }
+  FxTransactionedList::Remove(&this->m_EnumInfo->m_ChildListList, this->m_Globals, (FxTransactionedEntry *)(List + 120));
+}

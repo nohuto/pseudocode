@@ -1,0 +1,43 @@
+/*
+ * XREFs of Microsoft::WRL::Details::Make_DCompThumbnailHelpers::CAnimationCallbackHandler__lambda_7bba5397718b556fa4d56bb755ea96c8___lambda_3f2017e679634d121ef035a0678ae2ba_____lambda_7bba5397718b556fa4d56bb755ea96c8__&__lambda_3f2017e679634d121ef035a0678ae2ba__&_IDCompBatchAnimationCallback___&_
+ * Callers:
+ *     DCompThumbnailHelpers::DCompThumbnail_MakeAnimationHandler__lambda_7bba5397718b556fa4d56bb755ea96c8___lambda_3f2017e679634d121ef035a0678ae2ba___
+ * Callees:
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     _guard_xfg_dispatch_icall_nop
+ *     DCompThumbnailHelpers::CAnimationCallbackHandler__lambda_7bba5397718b556fa4d56bb755ea96c8___lambda_3f2017e679634d121ef035a0678ae2ba___::CAnimationCallbackHandler__lambda_7bba5397718b556fa4d56bb755ea96c8___lambda_3f2017e679634d121ef035a0678ae2ba___
+ *     Microsoft::WRL::Details::MakeAllocator_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_b77313e954014d84b78f3886c1783ac6_____::_MakeAllocator_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_b77313e954014d84b78f3886c1783ac6_____
+ */
+
+__int64 *__fastcall Microsoft::WRL::Details::Make_DCompThumbnailHelpers::CAnimationCallbackHandler__lambda_7bba5397718b556fa4d56bb755ea96c8___lambda_3f2017e679634d121ef035a0678ae2ba_____lambda_7bba5397718b556fa4d56bb755ea96c8_____lambda_3f2017e679634d121ef035a0678ae2ba____IDCompBatchAnimationCallback_____(
+        __int64 *a1,
+        void *a2,
+        __int64 a3,
+        __int64 *a4)
+{
+  void *v7; // rax
+  __int64 v8; // rdx
+  __int64 v9; // rdi
+  void *v11; // [rsp+38h] [rbp+10h] BYREF
+
+  v11 = a2;
+  *a1 = 0LL;
+  v7 = operator new(48LL, (const struct std::nothrow_t *)&std::nothrow);
+  v11 = v7;
+  if ( v7 )
+  {
+    v9 = DCompThumbnailHelpers::CAnimationCallbackHandler__lambda_7bba5397718b556fa4d56bb755ea96c8___lambda_3f2017e679634d121ef035a0678ae2ba___::CAnimationCallbackHandler__lambda_7bba5397718b556fa4d56bb755ea96c8___lambda_3f2017e679634d121ef035a0678ae2ba___(
+           (__int64)v7,
+           v8,
+           a3,
+           *a4);
+    if ( *a1 )
+    {
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)*a1 + 16LL))(*a1);
+    }
+    *a1 = v9;
+    v11 = 0LL;
+  }
+  Microsoft::WRL::Details::MakeAllocator_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_b77313e954014d84b78f3886c1783ac6_____::_MakeAllocator_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_b77313e954014d84b78f3886c1783ac6_____(&v11);
+  return a1;
+}

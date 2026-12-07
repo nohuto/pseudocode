@@ -1,0 +1,57 @@
+/*
+ * XREFs of ?GenerateAppID@CPinnedList@@SAJPEBG00PEAPEAG@Z
+ * Callers:
+ *     ?_GetAppIDFromIDList@@YAJPEAUIApplicationResolver@@PEFBU_ITEMIDLIST@@PEAPEAGPEAH@Z
+ *     ?_GetApplication@CTaskbandPin@@IEAAJPEAUIApplicationResolver@@PEBGPEAPEAUIShellItem@@PEAPEAG3@Z
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CPinnedList::GenerateAppID(
+        const unsigned __int16 *a1,
+        const unsigned __int16 *a2,
+        const unsigned __int16 *a3,
+        unsigned __int16 **a4)
+{
+  HRESULT v6; // eax
+  unsigned __int32 v7; // ebx
+  __int64 v8; // rdx
+  LPVOID ppv; // [rsp+30h] [rbp-18h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+
+  *a4 = 0LL;
+  ppv = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppv);
+  v6 = CoCreateInstance(&stru_18081D9E0, 0LL, 3u, &GUID_6c6c33ee_f1d4_1bdd_601d_0fa334303bc2, &ppv);
+  v7 = v6;
+  if ( v6 < 0 )
+  {
+    v8 = 4202LL;
+LABEL_5:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      v8,
+      (__int64)"pcshell\\shell\\pinninglib\\lib\\PinnedList.cpp",
+      (const char *)(unsigned int)v6);
+    goto LABEL_6;
+  }
+  v6 = (*(__int64 (__fastcall **)(LPVOID, const unsigned __int16 *, _QWORD, _QWORD, unsigned __int16 **))(*(_QWORD *)ppv + 24LL))(
+         ppv,
+         a1,
+         0LL,
+         0LL,
+         a4);
+  v7 = v6;
+  if ( v6 < 0 )
+  {
+    v8 = 4203LL;
+    goto LABEL_5;
+  }
+LABEL_6:
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppv);
+  return v7;
+}

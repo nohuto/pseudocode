@@ -1,0 +1,37 @@
+/*
+ * XREFs of IopConstructInMemoryDumpHeader
+ * Callers:
+ *     IopInitializeOfflineCrashDump
+ *     IoUpdateDumpPhysicalRanges
+ * Callees:
+ *     IoFillDumpHeader
+ */
+
+__int64 IopConstructInMemoryDumpHeader()
+{
+  __int64 result; // rax
+  _DWORD *v1; // rdi
+  __int64 v2; // rbx
+
+  result = (unsigned int)_InterlockedExchange(InMemData, 1);
+  if ( (_DWORD)result != 1 )
+  {
+    dword_140E66288 = 0;
+    if ( dword_140E66254
+      && (v1 = *(_DWORD **)&InMemData[2 * (dword_140E66270 & 1) + 2]) != 0LL
+      && (v2 = *(_QWORD *)&InMemData[2 * (((_BYTE)dword_140E66270 - 1) & 1) + 2]) != 0 )
+    {
+      IoFillDumpHeader((_DWORD *)(v2 + 24), 1, 332, 0LL, 0LL, 0LL, 0LL, (__int64)KeGetCurrentThread());
+      *(_QWORD *)(v2 + 4040) = qword_140E66278;
+      *(_QWORD *)(v2 + 40) = PsInitialSystemProcess->DirectoryTableBase & 0xFFFFFFFFFFFFF000uLL;
+      *v1 = _InterlockedExchange((volatile __int32 *)v2, 1397967163);
+      ++dword_140E66270;
+    }
+    else
+    {
+      dword_140E66288 = -1073741823;
+    }
+    return (unsigned int)_InterlockedExchange(InMemData, 0);
+  }
+  return result;
+}

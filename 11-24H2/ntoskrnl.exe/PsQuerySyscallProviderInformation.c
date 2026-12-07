@@ -1,0 +1,29 @@
+/*
+ * XREFs of PsQuerySyscallProviderInformation
+ * Callers:
+ *     <none>
+ * Callees:
+ *     PspQuerySyscallProviderProcessList
+ */
+
+__int64 __fastcall PsQuerySyscallProviderInformation(__int64 a1, int a2, __int64 a3, unsigned __int64 a4, _QWORD *a5)
+{
+  unsigned int v5; // r10d
+  unsigned int SyscallProviderProcessList; // eax
+  unsigned __int64 v8[3]; // [rsp+20h] [rbp-18h] BYREF
+
+  v5 = -1073741821;
+  if ( !a2 )
+  {
+    SyscallProviderProcessList = PspQuerySyscallProviderProcessList(a1, v8, a3, a4 >> 3, a4 >> 3);
+    v5 = SyscallProviderProcessList;
+    if ( a5 )
+    {
+      if ( (int)(SyscallProviderProcessList + 0x80000000) < 0 || SyscallProviderProcessList == -2147483643 )
+      {
+        *a5 = 8 * v8[0];
+      }
+    }
+  }
+  return v5;
+}

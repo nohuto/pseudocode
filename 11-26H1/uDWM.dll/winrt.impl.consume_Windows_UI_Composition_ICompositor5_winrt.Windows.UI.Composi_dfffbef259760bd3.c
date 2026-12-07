@@ -1,0 +1,44 @@
+/*
+ * XREFs of ?CreateContainerShape@?$consume_Windows_UI_Composition_ICompositor5@UCompositor@Composition@UI@Windows@winrt@@@impl@winrt@@QEBA@XZ
+ * Callers:
+ *     ?Initialize@CFindMyMouseVisual@@EEAAJXZ
+ * Callees:
+ *     ??$try_as_with_reason@UICompositor5@Composition@UI@Windows@winrt@@Utype@?$abi@UIUnknown@Foundation@Windows@winrt@@X@impl@5@$0A@@impl@winrt@@YA?AUICompositor5@Composition@UI@Windows@1@PEAUtype@?$abi@UIUnknown@Foundation@Windows@winrt@@X@01@AEAUhresult@1@@Z
+ *     ??1ICompositionEffectFactory@Composition@UI@Windows@winrt@@QEAA@XZ
+ *     ?check_hresult@winrt@@YA?AUhresult@1@U21@AEBUslim_source_location@impl@1@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+_QWORD *__fastcall winrt::impl::consume_Windows_UI_Composition_ICompositor5<winrt::Windows::UI::Composition::Compositor>::CreateContainerShape(
+        __int64 (__fastcall ****a1)(_QWORD, void *, __int64 *),
+        _QWORD *a2)
+{
+  signed int v3; // eax
+  unsigned int v5; // [rsp+28h] [rbp-18h] BYREF
+  const char *v6; // [rsp+30h] [rbp-10h]
+  __int64 v7; // [rsp+38h] [rbp-8h]
+  __int64 v8; // [rsp+60h] [rbp+20h] BYREF
+  signed int v9; // [rsp+68h] [rbp+28h] BYREF
+  int v10; // [rsp+6Ch] [rbp+2Ch]
+  __int64 v11; // [rsp+70h] [rbp+30h] BYREF
+
+  v10 = HIDWORD(a2);
+  v11 = 0LL;
+  v9 = 0;
+  winrt::impl::try_as_with_reason<winrt::Windows::UI::Composition::ICompositor5,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
+    &v8,
+    *a1,
+    &v9);
+  v5 = 8208;
+  v6 = "OneCoreUap\\Internal\\BuildMetadata\\internal\\cppwinrt\\winrt\\Windows.UI.Composition.h";
+  v7 = 0LL;
+  winrt::check_hresult(&v9, v9, &v5);
+  v5 = 8210;
+  v6 = "OneCoreUap\\Internal\\BuildMetadata\\internal\\cppwinrt\\winrt\\Windows.UI.Composition.h";
+  v7 = 0LL;
+  v3 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v8 + 104LL))(v8, &v11);
+  winrt::check_hresult(&v9, v3, &v5);
+  winrt::Windows::UI::Composition::ICompositionEffectFactory::~ICompositionEffectFactory((winrt::Windows::UI::Composition::ICompositionEffectFactory *)&v8);
+  *a2 = v11;
+  return a2;
+}

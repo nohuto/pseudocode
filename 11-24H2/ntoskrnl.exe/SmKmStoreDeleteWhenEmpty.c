@@ -1,0 +1,69 @@
+/*
+ * XREFs of SmKmStoreDeleteWhenEmpty
+ * Callers:
+ *     SmpKeyedStoreCreate
+ *     SmProcessDeleteNotification
+ * Callees:
+ *     _guard_dispatch_icall_no_overrides
+ *     ExQueueWorkItem
+ *     ExQueueWorkItemToPartition
+ *     KeWaitForSingleObject
+ */
+
+__int64 __fastcall SmKmStoreDeleteWhenEmpty(__int64 a1, __int64 a2, int a3)
+{
+  unsigned int v3; // ebx
+  unsigned int v4; // esi
+  __int64 v7; // rdx
+  __int64 v8; // rdx
+  _WORK_QUEUE_ITEM WorkItem; // [rsp+30h] [rbp-50h] BYREF
+  __int64 Object; // [rsp+50h] [rbp-30h] BYREF
+  _QWORD v12[3]; // [rsp+58h] [rbp-28h] BYREF
+  unsigned int v13; // [rsp+70h] [rbp-10h]
+  int v14; // [rsp+74h] [rbp-Ch]
+
+  v3 = 0;
+  v4 = *(_DWORD *)(a2 + 6816) & 0x3FF;
+  WorkItem.List.Blink = 0LL;
+  BYTE3(Object) = 0;
+  v14 = 0;
+  v7 = *(_QWORD *)(a1 + 8 * ((unsigned __int64)v4 >> 5));
+  if ( v7 )
+  {
+    v8 = v7 + 40LL * (v4 & 0x1F);
+  }
+  else
+  {
+    v8 = 0LL;
+  }
+  if ( a3 )
+  {
+    _InterlockedOr8((volatile signed __int8 *)(v8 + 34), 1u);
+  }
+  else if ( (*(_BYTE *)(v8 + 34) & 1) == 0 )
+  {
+    return v3;
+  }
+  if ( !*(_QWORD *)(a2 + 88) )
+  {
+    _m_prefetchw((const void *)(v8 + 34));
+    if ( (_InterlockedOr8((volatile signed __int8 *)(v8 + 34), 2u) & 2) == 0
+      && (int)guard_dispatch_icall_no_overrides(a1) >= 0 )
+    {
+      v12[1] = v12;
+      v12[0] = v12;
+      WorkItem.WorkerRoutine = (void (__fastcall *)(void *))SmKmStoreDeleteWhenEmptyWorker;
+      WorkItem.Parameter = &WorkItem;
+      WorkItem.List.Blink = 0LL;
+      Object = 393216LL;
+      v14 = 0;
+      v12[2] = a1;
+      v13 = v4;
+      WorkItem.List.Flink = 0LL;
+      ExQueueWorkItem(&WorkItem, DelayedWorkQueue);
+      KeWaitForSingleObject(&Object, WrKernel, 0, 0, 0LL);
+      return 1;
+    }
+  }
+  return v3;
+}

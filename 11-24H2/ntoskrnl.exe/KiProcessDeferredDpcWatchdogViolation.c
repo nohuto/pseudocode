@@ -1,0 +1,37 @@
+/*
+ * XREFs of KiProcessDeferredDpcWatchdogViolation
+ * Callers:
+ *     KiCallInterruptServiceRoutine
+ * Callees:
+ *     VslKernelShadowStackAssist
+ */
+
+void (__fastcall __noreturn *__fastcall KiProcessDeferredDpcWatchdogViolation(__int64 a1))()
+{
+  void (__fastcall __noreturn *result)(); // rax
+
+  KiDeferredDpcWatchdogActivePrcb = 1LL;
+  KiInjectedMachineFrame = 0LL;
+  xmmword_140F10C50 = 0LL;
+  xmmword_140F10C60 = 0LL;
+  LOWORD(xmmword_140F10C60) = *(_WORD *)(a1 + 392);
+  *((_QWORD *)&xmmword_140F10C50 + 1) = *(_QWORD *)(a1 + 384);
+  LODWORD(xmmword_140F10C50) = *(_DWORD *)(a1 + 376);
+  WORD4(KiInjectedMachineFrame) = *(_WORD *)(a1 + 368);
+  *(_QWORD *)&KiInjectedMachineFrame = *(_QWORD *)(a1 + 360);
+  *((_QWORD *)&xmmword_140F10C60 + 1) = *(_QWORD *)(a1 + 56);
+  *(_QWORD *)(a1 + 56) = &KiInjectedMachineFrame;
+  result = KiDeferredDpcWatchdogViolation;
+  *(_QWORD *)(a1 + 360) = KiDeferredDpcWatchdogViolation;
+  if ( (_BYTE)KiKernelCetEnabled )
+  {
+    return (void (__fastcall __noreturn *)())VslKernelShadowStackAssist(
+                                               3,
+                                               *(_QWORD *)(a1 + 216),
+                                               0LL,
+                                               0LL,
+                                               (__int64)KiDeferredDpcWatchdogViolation,
+                                               4);
+  }
+  return result;
+}

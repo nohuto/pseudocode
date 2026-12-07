@@ -1,0 +1,69 @@
+/*
+ * XREFs of ?RemoveRemoteDesktop@CVirtualDesktopCollection@@AEAAJPEAUIVirtualDesktop@@@Z
+ * Callers:
+ *     ?RemoveVirtualDesktop@CVirtualDesktopCollection@@UEAAJPEAUIVirtualDesktop@@@Z
+ * Callees:
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?InternalAddRef@?$ComPtr@UIWindowingEnvironmentConfig@@@WRL@Microsoft@@IEBAXXZ
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?IsRemote@CVirtualDesktopCollection@@AEAAJPEAUIVirtualDesktop@@PEAH@Z
+ *     ?Remove@?$CTSimpleArray@V?$ComPtr@UIVirtualDesktop@@@WRL@Microsoft@@$0PPPPPPPO@V?$CTPolicyCoTaskMem@V?$ComPtr@UIVirtualDesktop@@@WRL@Microsoft@@@@VComPtrCompareHelper@@V?$CSimpleArrayStandardMergeHelper@V?$ComPtr@UIVirtualDesktop@@@WRL@Microsoft@@@@@@QEAAJAEBV?$ComPtr@UIVirtualDesktop@@@WRL@Microsoft@@PEA_K@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CVirtualDesktopCollection::RemoveRemoteDesktop(
+        CVirtualDesktopCollection *this,
+        __int64 (__fastcall ***a2)(struct IVirtualDesktop *, GUID *, CVirtualDesktopCollection **))
+{
+  int IsRemote; // ebx
+  __int64 v5; // rdx
+  int v7; // eax
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  int v9; // [rsp+40h] [rbp+18h] BYREF
+  __int64 (__fastcall ***v10)(struct IVirtualDesktop *, GUID *, CVirtualDesktopCollection **); // [rsp+48h] [rbp+20h] BYREF
+
+  v9 = 0;
+  IsRemote = CVirtualDesktopCollection::IsRemote(this, a2, &v9);
+  if ( IsRemote < 0 )
+  {
+    v5 = 116LL;
+LABEL_3:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      v5,
+      (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\virtualdesktopcollection.cpp",
+      (const char *)(unsigned int)IsRemote);
+    return (unsigned int)IsRemote;
+  }
+  if ( !v9 )
+  {
+    return 2147942487LL;
+  }
+  v10 = a2;
+  Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v10);
+  IsRemote = CTSimpleArray<Microsoft::WRL::ComPtr<IVirtualDesktop>,4294967294,CTPolicyCoTaskMem<Microsoft::WRL::ComPtr<IVirtualDesktop>>,ComPtrCompareHelper,CSimpleArrayStandardMergeHelper<Microsoft::WRL::ComPtr<IVirtualDesktop>>>::Remove(
+               (__int64 *)this + 10,
+               (CWin32ApplicationView *)&v10);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v10);
+  if ( IsRemote < 0 )
+  {
+    v5 = 121LL;
+    goto LABEL_3;
+  }
+  v10 = a2;
+  Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v10);
+  v7 = CTSimpleArray<Microsoft::WRL::ComPtr<IVirtualDesktop>,4294967294,CTPolicyCoTaskMem<Microsoft::WRL::ComPtr<IVirtualDesktop>>,ComPtrCompareHelper,CSimpleArrayStandardMergeHelper<Microsoft::WRL::ComPtr<IVirtualDesktop>>>::Remove(
+         (__int64 *)this + 14,
+         (CWin32ApplicationView *)&v10);
+  if ( v7 < 0 )
+  {
+    wil::details::in1diag3::_Log_Hr(
+      retaddr,
+      122LL,
+      (__int64)"pcshell\\twinui\\virtualdesktops\\lib\\virtualdesktopcollection.cpp",
+      (const char *)(unsigned int)v7);
+  }
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v10);
+  return 0LL;
+}

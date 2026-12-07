@@ -1,0 +1,53 @@
+/*
+ * XREFs of ?ProcessAddTexture@CHolographicClient@@AEAAXPEAUIUnknown@@@Z
+ * Callers:
+ *     ?ProcessMessage@CHolographicClient@@AEAAXIPEAUIUnknown@@PEAX111@Z
+ * Callees:
+ *     ??$ReleaseInterfaceNoNULL@UIHolographicExclusivePresentData@@@@YAXPEAUIHolographicExclusivePresentData@@@Z
+ *     ?AddMultipleAndSet@?$DynArrayImpl@$0A@@@IEAAJIIPEBX@Z
+ *     ?MilInstrumentationCheckHR_MaybeFailFast@@YAXKQEBJIJIPEAX@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+void __fastcall CHolographicClient::ProcessAddTexture(CHolographicClient *this, struct IUnknown *a2)
+{
+  IUnknownVtbl *lpVtbl; // rax
+  unsigned int v4; // eax
+  unsigned int v5; // r8d
+  signed __int32 v6; // eax
+  __int64 v7; // [rsp+48h] [rbp+10h] BYREF
+
+  lpVtbl = a2->lpVtbl;
+  v7 = 0LL;
+  if ( ((int (__fastcall *)(struct IUnknown *, GUID *, __int64 *))lpVtbl->QueryInterface)(
+         a2,
+         &GUID_6ea01fc5_ef58_46aa_b361_da5050ef3873,
+         &v7) >= 0 )
+  {
+    (*(void (__fastcall **)(_QWORD, __int64))(**((_QWORD **)this + 3) + 24LL))(*((_QWORD *)this + 3), v7);
+    v4 = *((_DWORD *)this + 16);
+    v5 = v4 + 1;
+    if ( v4 + 1 < v4 )
+    {
+      MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, 0x80070216, 0xB5u, 0LL);
+      goto LABEL_9;
+    }
+    if ( v5 > *((_DWORD *)this + 15) )
+    {
+      v6 = DynArrayImpl<0>::AddMultipleAndSet((__int64)this + 40, 8u, 1, &v7);
+      if ( v6 < 0 )
+      {
+        MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v6, 0xC0u, 0LL);
+        goto LABEL_9;
+      }
+    }
+    else
+    {
+      *(_QWORD *)(*((_QWORD *)this + 5) + 8LL * v4) = v7;
+      *((_DWORD *)this + 16) = v5;
+    }
+    v7 = 0LL;
+LABEL_9:
+    ReleaseInterfaceNoNULL<IHolographicExclusivePresentData>(v7);
+  }
+}

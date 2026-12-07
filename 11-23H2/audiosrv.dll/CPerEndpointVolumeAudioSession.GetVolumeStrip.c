@@ -1,0 +1,122 @@
+/*
+ * XREFs of ?GetVolumeStrip@CPerEndpointVolumeAudioSession@@AEAAJPEAPEAUIVolumeStrip@@@Z
+ * Callers:
+ *     ?CompleteConstruction@CPerEndpointVolumeAudioSession@@EEAAJK@Z
+ *     ?NewState@CPerEndpointVolumeAudioSession@@EEAAXW4_AudioSessionState@@@Z
+ *     ?Reused@CPerEndpointVolumeAudioSession@@EEAAJXZ
+ *     ?UpdateAudioVolume@CPerEndpointVolumeAudioSession@@EEAAJW4AudioVolumeChangeType@@_NMIPEAM_J@Z
+ * Callees:
+ *     ??1?$com_ptr_t@UIAudioChannelConfig@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ
+ *     ?AtlComPtrAssign@ATL@@YAPEAUIUnknown@@PEAPEAU2@PEAU2@@Z
+ *     ?AudSrvTraceLoggingErrorHelper@@YAXPEBDIJ@Z
+ *     ?GetBuffer@CAudioEndpointId@@QEAAPEBGXZ
+ *     ?LoadEndpointVolumeInformation@CPerEndpointVolumeAudioSession@@AEAAJPEBGPEAUIVolumeStrip@@@Z
+ *     _guard_xfg_dispatch_icall_nop
+ *     WPP_SF_q
+ *     WPP_SF_qqq
+ */
+
+// Hidden C++ exception states: #wind=3
+__int64 __fastcall CPerEndpointVolumeAudioSession::GetVolumeStrip(const void **this, struct IVolumeStrip **a2)
+{
+  int EndpointVolumeInformation; // ebx
+  _RTL_CRITICAL_SECTION *v5; // rbp
+  _QWORD *v6; // r14
+  struct IVolumeProvider *v7; // rdi
+  __int64 (__fastcall *v8)(struct IVolumeProvider *, const unsigned __int16 *, struct IUnknown **); // rbx
+  const unsigned __int16 *Buffer; // rax
+  struct IUnknown *v10; // rbx
+  const unsigned __int16 *v11; // rdx
+  struct IUnknown *v13; // [rsp+60h] [rbp+8h] BYREF
+  _RTL_CRITICAL_SECTION *v14; // [rsp+70h] [rbp+18h]
+
+  EndpointVolumeInformation = 0;
+  v5 = (_RTL_CRITICAL_SECTION *)(this + 116);
+  EnterCriticalSection((LPCRITICAL_SECTION)(this + 116));
+  v14 = v5;
+  v6 = this + 121;
+  if ( !this[121] )
+  {
+    v13 = 0LL;
+    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
+      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200000) != 0
+      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    {
+      WPP_SF_q(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x20u,
+        (__int64)&WPP_01ce6cd74873363f9ce517297bff141c_Traceguids,
+        this);
+    }
+    v7 = g_pVolumeProvider;
+    v8 = *(__int64 (__fastcall **)(struct IVolumeProvider *, const unsigned __int16 *, struct IUnknown **))(*(_QWORD *)g_pVolumeProvider + 40LL);
+    Buffer = CAudioEndpointId::GetBuffer(this + 73);
+    EndpointVolumeInformation = v8(v7, Buffer, &v13);
+    if ( EndpointVolumeInformation < 0 )
+    {
+      goto LABEL_13;
+    }
+    v10 = v13;
+    CAudioEndpointId::GetBuffer(this + 73);
+    EndpointVolumeInformation = CPerEndpointVolumeAudioSession::LoadEndpointVolumeInformation(
+                                  (CPerEndpointVolumeAudioSession *)this,
+                                  v11,
+                                  (struct IVolumeStrip *)v10);
+    if ( EndpointVolumeInformation < 0 )
+    {
+      goto LABEL_13;
+    }
+    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
+      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200000) != 0
+      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    {
+      WPP_SF_q(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x21u,
+        (__int64)&WPP_01ce6cd74873363f9ce517297bff141c_Traceguids,
+        this);
+    }
+    EndpointVolumeInformation = ((__int64 (__fastcall *)(struct IUnknown *, unsigned __int64))v13->lpVtbl[9].Release)(
+                                  v13,
+                                  (unsigned __int64)(this + 115) & -(__int64)(this != 0LL));
+    if ( EndpointVolumeInformation < 0 )
+    {
+LABEL_13:
+      wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v13);
+      AudSrvTraceLoggingErrorHelper("CPerEndpointVolumeAudioSession::GetVolumeStrip", 1667, EndpointVolumeInformation);
+      goto LABEL_25;
+    }
+    if ( (struct IUnknown *)*v6 != v13 )
+    {
+      ATL::AtlComPtrAssign((struct IUnknown **)this + 121, v13);
+    }
+    wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>((__int64 *)&v13);
+  }
+  if ( a2 )
+  {
+    if ( WPP_GLOBAL_Control != (CAudioSessionManager *)&WPP_GLOBAL_Control
+      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200000) != 0
+      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    {
+      WPP_SF_qqq(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x22u,
+        (__int64)&WPP_01ce6cd74873363f9ce517297bff141c_Traceguids,
+        this,
+        *v6,
+        a2);
+    }
+    *a2 = (struct IVolumeStrip *)*v6;
+    if ( *v6 )
+    {
+      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*v6 + 8LL))(*v6);
+    }
+    EndpointVolumeInformation = 0;
+  }
+LABEL_25:
+  if ( v5 )
+  {
+    LeaveCriticalSection(v5);
+  }
+  return (unsigned int)EndpointVolumeInformation;
+}

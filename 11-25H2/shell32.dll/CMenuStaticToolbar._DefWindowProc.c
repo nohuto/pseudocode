@@ -1,0 +1,73 @@
+/*
+ * XREFs of ?_DefWindowProc@CMenuStaticToolbar@@MEAA_JPEAUHWND__@@I_K_J@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0CAccessible@@QEAA@PEAUIMenuBand@@@Z
+ *     ??2@YAPEAX_K@Z
+ *     ?_OnTimer@CMenuToolbarBase@@MEAA_J_K@Z
+ *     ?InitAcc@CAccessible@@QEAAJXZ
+ *     ?Release@CAccessible@@UEAAKXZ
+ *     _GetProcFromComCtl32
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=1
+LONG_PTR __fastcall CMenuStaticToolbar::_DefWindowProc(
+        CMenuStaticToolbar *this,
+        HWND a2,
+        unsigned int a3,
+        WPARAM a4,
+        __int64 a5)
+{
+  __int64 v9; // rbx
+  __int64 (__fastcall *v10)(HWND, _QWORD, WPARAM, __int64); // rax
+  LONG_PTR v12; // rsi
+  CAccessible *v13; // rax
+  CAccessible *v14; // rdi
+  int inited; // eax
+
+  v9 = 0LL;
+  if ( a3 == 61 )
+  {
+    v12 = 0LL;
+    if ( (_DWORD)a5 == -4 )
+    {
+      v13 = (CAccessible *)operator new(0x88uLL);
+      v14 = v13
+          ? CAccessible::CAccessible(
+              v13,
+              (struct IMenuBand *)((*((_QWORD *)this - 29) + 104LL) & -(__int64)(*((_QWORD *)this - 29) != 0LL)))
+          : 0LL;
+      if ( v14 )
+      {
+        inited = CAccessible::InitAcc(v14);
+        v12 = inited;
+        if ( inited >= 0 )
+        {
+          v12 = LresultFromObject(&IID_IAccessible, a4, (LPUNKNOWN)v14);
+        }
+        CAccessible::Release(v14);
+      }
+    }
+    return v12;
+  }
+  else if ( a3 == 275 && CMenuToolbarBase::_OnTimer((CMenuStaticToolbar *)((char *)this - 272), a4) )
+  {
+    return 1LL;
+  }
+  else
+  {
+    v10 = (__int64 (__fastcall *)(HWND, _QWORD, WPARAM, __int64))qword_18075DAF0;
+    if ( qword_18075DAF0 == -1 )
+    {
+      GetProcFromComCtl32(&qword_18075DAF0, (const CHAR *)0x19D);
+      v10 = (__int64 (__fastcall *)(HWND, _QWORD, WPARAM, __int64))qword_18075DAF0;
+    }
+    if ( v10 )
+    {
+      return v10(a2, a3, a4, a5);
+    }
+    return v9;
+  }
+}

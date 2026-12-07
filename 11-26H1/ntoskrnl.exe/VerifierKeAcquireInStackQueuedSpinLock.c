@@ -1,0 +1,14 @@
+/*
+ * XREFs of VerifierKeAcquireInStackQueuedSpinLock
+ * Callers:
+ *     <none>
+ * Callees:
+ *     VerifierKeAcquireInStackQueuedSpinLockCommon
+ */
+
+int __fastcall VerifierKeAcquireInStackQueuedSpinLock(__int64 a1, __int64 a2)
+{
+  __int64 retaddr; // [rsp+28h] [rbp+0h]
+
+  return VerifierKeAcquireInStackQueuedSpinLockCommon(a1, retaddr, a2);
+}

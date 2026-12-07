@@ -1,0 +1,12 @@
+/*
+ * XREFs of RtlAddAccessDeniedAceEx
+ * Callers:
+ *     <none>
+ * Callees:
+ *     RtlpAddKnownAce
+ */
+
+NTSTATUS RtlAddAccessDeniedAceEx(PACL Acl, ULONG AceRevision, ULONG AceFlags, ACCESS_MASK AccessMask, PSID Sid)
+{
+  return RtlpAddKnownAce(Acl, AceRevision, AceFlags, AccessMask, (unsigned __int8 *)Sid, 1);
+}

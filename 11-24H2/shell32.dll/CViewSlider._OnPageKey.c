@@ -1,0 +1,65 @@
+/*
+ * XREFs of ?_OnPageKey@CViewSlider@@AEAA_JH@Z
+ * Callers:
+ *     ?SliderWndProc@CViewSlider@@AEAA_JPEAUHWND__@@I_K_J@Z
+ * Callees:
+ *     ?_UpdatePosition@CViewSlider@@AEAA_JHHPEAH@Z
+ */
+
+__int64 __fastcall CViewSlider::_OnPageKey(HWND *this, int a2)
+{
+  int v4; // eax
+  unsigned int near **v5; // rdx
+  unsigned int v6; // r9d
+  int v7; // r8d
+  unsigned int v8; // ecx
+  int v9; // ebx
+
+  v4 = SendMessageW(this[7], 0x400u, 0LL, 0LL);
+  v5 = &g_rguSnapSpots;
+  v6 = 160 - v4;
+  v7 = -1;
+  v8 = 1;
+  while ( v7 == -1 )
+  {
+    if ( v6 < *(_DWORD *)v5 && v6 > *((_DWORD *)&g_rguSnapSpots + v8) )
+    {
+LABEL_9:
+      if ( a2 )
+      {
+        v7 = *(_DWORD *)v5;
+      }
+      else
+      {
+        v7 = *((_DWORD *)&g_rguSnapSpots + v8);
+      }
+      goto LABEL_12;
+    }
+    if ( a2 )
+    {
+      if ( v6 == *((_DWORD *)&g_rguSnapSpots + v8) )
+      {
+        goto LABEL_9;
+      }
+    }
+    else if ( v6 == *(_DWORD *)v5 )
+    {
+      goto LABEL_9;
+    }
+LABEL_12:
+    ++v8;
+    v5 = (unsigned int near **)((char *)v5 + 4);
+    if ( v8 - 1 >= 7 )
+    {
+      if ( v7 == -1 )
+      {
+        return 0LL;
+      }
+      break;
+    }
+  }
+  v9 = 160 - v7;
+  SendMessageW(this[7], 0x405u, 1uLL, 160 - v7);
+  CViewSlider::_UpdatePosition((CViewSlider *)this, v9, 0, 0LL);
+  return 0LL;
+}

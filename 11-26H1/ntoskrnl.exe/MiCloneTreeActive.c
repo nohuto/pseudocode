@@ -1,0 +1,13 @@
+/*
+ * XREFs of MiCloneTreeActive
+ * Callers:
+ *     MiCopyVmReadBytes
+ *     MiDeleteVadBitmap
+ * Callees:
+ *     <none>
+ */
+
+_BOOL8 __fastcall MiCloneTreeActive(__int64 a1)
+{
+  return *(_QWORD *)(a1 + 640) != 0LL;
+}

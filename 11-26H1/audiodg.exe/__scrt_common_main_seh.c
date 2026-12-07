@@ -1,0 +1,93 @@
+/*
+ * XREFs of __scrt_common_main_seh
+ * Callers:
+ *     wWinMainCRTStartup
+ * Callees:
+ *     __scrt_acquire_startup_lock
+ *     __scrt_fastfail
+ *     __scrt_get_dyn_tls_dtor_callback
+ *     __scrt_get_dyn_tls_init_callback
+ *     __scrt_get_show_window_mode
+ *     __scrt_initialize_crt
+ *     __scrt_is_managed_app
+ *     __scrt_is_nonwritable_in_current_image
+ *     __scrt_release_startup_lock
+ *     __scrt_uninitialize_crt
+ *     _c_exit_0
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     _initterm_0
+ *     _initterm_e_0
+ *     _o__cexit_0
+ *     _o__exit_0
+ *     _o__get_wide_winmain_command_line_0
+ *     _o_exit_0
+ *     _register_thread_local_exe_atexit_callback_0
+ *     _seh_filter_exe
+ *     wWinMain
+ */
+
+__int64 _scrt_common_main_seh()
+{
+  char v0; // di
+  char v1; // bl
+  _QWORD *dyn_tls_init_callback; // rax
+  void (__fastcall **v4)(_QWORD, __int64); // rbx
+  _tls_callback_type *dyn_tls_dtor_callback; // rax
+  _tls_callback_type *v6; // rbx
+  int show_window_mode; // ebx
+  WCHAR *wide_winmain_command_line_0; // rax
+  unsigned int v9; // ebx
+  __int64 v10; // rcx
+
+  if ( !_scrt_initialize_crt(1) )
+  {
+    _scrt_fastfail(7u);
+  }
+  v0 = 0;
+  v1 = _scrt_acquire_startup_lock();
+  if ( _scrt_current_native_startup_state == 1 )
+  {
+    _scrt_fastfail(7u);
+  }
+  if ( _scrt_current_native_startup_state )
+  {
+    v0 = 1;
+  }
+  else
+  {
+    _scrt_current_native_startup_state = 1;
+    if ( initterm_e_0((_PIFV *)&_xi_a, (_PIFV *)&_xi_z) )
+    {
+      return 255LL;
+    }
+    initterm_0((_PVFV *)&_xc_a, (_PVFV *)&_xc_z);
+    _scrt_current_native_startup_state = 2;
+  }
+  _scrt_release_startup_lock(v1);
+  dyn_tls_init_callback = _scrt_get_dyn_tls_init_callback();
+  v4 = (void (__fastcall **)(_QWORD, __int64))dyn_tls_init_callback;
+  if ( *dyn_tls_init_callback && _scrt_is_nonwritable_in_current_image((__int64)dyn_tls_init_callback) )
+  {
+    (*v4)(0LL, 2LL);
+  }
+  dyn_tls_dtor_callback = (_tls_callback_type *)_scrt_get_dyn_tls_dtor_callback();
+  v6 = dyn_tls_dtor_callback;
+  if ( *dyn_tls_dtor_callback && _scrt_is_nonwritable_in_current_image((__int64)dyn_tls_dtor_callback) )
+  {
+    register_thread_local_exe_atexit_callback_0(*v6);
+  }
+  show_window_mode = _scrt_get_show_window_mode();
+  wide_winmain_command_line_0 = (WCHAR *)o__get_wide_winmain_command_line_0();
+  v9 = wWinMain(&_ImageBase, 0LL, wide_winmain_command_line_0, show_window_mode);
+  if ( !_scrt_is_managed_app() )
+  {
+    o_exit_0(v9);
+  }
+  if ( !v0 )
+  {
+    o__cexit_0();
+  }
+  LOBYTE(v10) = 1;
+  _scrt_uninitialize_crt(v10, 0);
+  return v9;
+}

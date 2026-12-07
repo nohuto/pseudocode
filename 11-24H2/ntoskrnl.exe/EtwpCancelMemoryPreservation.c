@@ -1,0 +1,29 @@
+/*
+ * XREFs of EtwpCancelMemoryPreservation
+ * Callers:
+ *     EtwpFreeSoftRestartContext
+ *     EtwpKsrCallback
+ *     EtwpSetSoftRestartInformation
+ * Callees:
+ *     EtwpFreeTraceBuffer
+ */
+
+void __fastcall EtwpCancelMemoryPreservation(__int64 a1)
+{
+  __int64 v1; // rbx
+  char *v3; // rdx
+
+  v1 = *(_QWORD *)(a1 + 1352);
+  if ( *(_BYTE *)(v1 + 33) )
+  {
+    KsrFreePersistedMemoryBlock((__int64)EtwpKsrGuid, *(_QWORD *)v1, 0LL);
+    v3 = *(char **)(v1 + 8);
+    *(_QWORD *)v1 = 0LL;
+    if ( v3 )
+    {
+      EtwpFreeTraceBuffer(a1, v3);
+      *(_QWORD *)(v1 + 8) = 0LL;
+    }
+    *(_BYTE *)(v1 + 33) = 0;
+  }
+}

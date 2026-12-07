@@ -1,0 +1,258 @@
+/*
+ * XREFs of CmpMoveBiosAliasTable
+ * Callers:
+ *     CmSetAcpiHwProfile
+ * Callees:
+ *     __security_check_cookie
+ *     CmDeleteKeyRecursive
+ *     CmpOpenDevicesControlSet
+ *     RtlInitUnicodeString
+ *     swprintf_s
+ *     ZwClose
+ *     ZwDeleteKey
+ *     ZwEnumerateKey
+ *     ZwOpenKey
+ *     ZwQueryKey
+ *     ZwQueryValueKey
+ *     ZwSetValueKey
+ */
+
+__int64 __fastcall CmpMoveBiosAliasTable(
+        void *a1,
+        void *a2,
+        unsigned int a3,
+        int a4,
+        wchar_t *Dst,
+        __int64 a6,
+        unsigned __int16 *KeyValueInformation)
+{
+  int v10; // r13d
+  int v11; // r12d
+  NTSTATUS v12; // ebx
+  ULONG i; // esi
+  __int64 v14; // rcx
+  NTSTATUS v15; // ebx
+  ULONG Length; // [rsp+20h] [rbp-C1h]
+  HANDLE Handle; // [rsp+30h] [rbp-B1h] BYREF
+  ULONG ResultLength; // [rsp+38h] [rbp-A9h] BYREF
+  HANDLE v20; // [rsp+40h] [rbp-A1h] BYREF
+  UNICODE_STRING DestinationString; // [rsp+48h] [rbp-99h] BYREF
+  HANDLE KeyHandle; // [rsp+58h] [rbp-89h] BYREF
+  OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+60h] [rbp-81h] BYREF
+  int Data; // [rsp+90h] [rbp-51h] BYREF
+  void *v25; // [rsp+98h] [rbp-49h]
+  __int128 KeyInformation; // [rsp+A0h] [rbp-41h] BYREF
+  __int128 v27; // [rsp+B0h] [rbp-31h]
+  __int128 v28; // [rsp+C0h] [rbp-21h]
+
+  v25 = a1;
+  Data = a4;
+  KeyHandle = 0LL;
+  Handle = 0LL;
+  v20 = 0LL;
+  DestinationString = 0LL;
+  ResultLength = 0;
+  memset(&ObjectAttributes, 0, 44);
+  KeyInformation = 0LL;
+  v27 = 0LL;
+  v28 = 0LL;
+  RtlInitUnicodeString(&DestinationString, L"SerialNumber");
+  if ( ZwQueryValueKey(a2, &DestinationString, KeyValueFullInformation, KeyValueInformation, 0x100u, &ResultLength) >= 0
+    && *((_DWORD *)KeyValueInformation + 1) == 4
+    && (v10 = *(_DWORD *)((char *)KeyValueInformation + *((unsigned int *)KeyValueInformation + 2)),
+        RtlInitUnicodeString(&DestinationString, L"DockID"),
+        ZwQueryValueKey(a2, &DestinationString, KeyValueFullInformation, KeyValueInformation, 0x100u, &ResultLength) >= 0)
+    && *((_DWORD *)KeyValueInformation + 1) == 4 )
+  {
+    v11 = *(_DWORD *)((char *)KeyValueInformation + *((unsigned int *)KeyValueInformation + 2));
+    RtlInitUnicodeString(&DestinationString, L"Alias");
+    ObjectAttributes.RootDirectory = a1;
+    ObjectAttributes.ObjectName = &DestinationString;
+    ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE;
+    ObjectAttributes.Length = 48;
+    *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+    if ( ZwOpenKey(&KeyHandle, KEY_READ, &ObjectAttributes) < 0 )
+    {
+      v12 = 0;
+      KeyHandle = 0LL;
+      goto LABEL_39;
+    }
+    v12 = ZwQueryKey(KeyHandle, KeyFullInformation, &KeyInformation, 0x30u, &ResultLength);
+    if ( v12 >= 0 )
+    {
+      for ( i = 0; ; ++i )
+      {
+        if ( i >= DWORD1(v27) )
+        {
+          goto LABEL_37;
+        }
+        v12 = ZwEnumerateKey(KeyHandle, i, KeyBasicInformation, KeyValueInformation, 0xFEu, &ResultLength);
+        if ( v12 < 0 )
+        {
+          goto LABEL_37;
+        }
+        KeyValueInformation[((unsigned __int64)*((unsigned int *)KeyValueInformation + 3) >> 1) + 8] = 0;
+        DestinationString.Length = KeyValueInformation[6];
+        DestinationString.MaximumLength = DestinationString.Length + 2;
+        DestinationString.Buffer = KeyValueInformation + 8;
+        ObjectAttributes.RootDirectory = KeyHandle;
+        ObjectAttributes.ObjectName = &DestinationString;
+        ObjectAttributes.Length = 48;
+        ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE;
+        *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+        v12 = ZwOpenKey(&Handle, 0x2001Fu, &ObjectAttributes);
+        if ( v12 < 0 )
+        {
+          goto LABEL_37;
+        }
+        RtlInitUnicodeString(&DestinationString, L"ProfileNumber");
+        v12 = ZwQueryValueKey(
+                Handle,
+                &DestinationString,
+                KeyValueFullInformation,
+                KeyValueInformation,
+                0x100u,
+                &ResultLength);
+        if ( v12 < 0 || *((_DWORD *)KeyValueInformation + 1) != 4 )
+        {
+          goto LABEL_36;
+        }
+        if ( a3 != *(_DWORD *)((char *)KeyValueInformation + *((unsigned int *)KeyValueInformation + 2)) )
+        {
+          break;
+        }
+        RtlInitUnicodeString(&DestinationString, L"DockID");
+        v12 = ZwQueryValueKey(
+                Handle,
+                &DestinationString,
+                KeyValueFullInformation,
+                KeyValueInformation,
+                0x100u,
+                &ResultLength);
+        if ( v12 < 0 || *((_DWORD *)KeyValueInformation + 1) != 4 )
+        {
+          goto LABEL_36;
+        }
+        if ( v11 != *(_DWORD *)((char *)KeyValueInformation + *((unsigned int *)KeyValueInformation + 2)) )
+        {
+          break;
+        }
+        RtlInitUnicodeString(&DestinationString, L"SerialNumber");
+        v12 = ZwQueryValueKey(
+                Handle,
+                &DestinationString,
+                KeyValueFullInformation,
+                KeyValueInformation,
+                0x100u,
+                &ResultLength);
+        if ( v12 < 0 || *((_DWORD *)KeyValueInformation + 1) != 4 )
+        {
+          goto LABEL_36;
+        }
+        if ( v10 != *(_DWORD *)((char *)KeyValueInformation + *((unsigned int *)KeyValueInformation + 2)) )
+        {
+          break;
+        }
+        RtlInitUnicodeString(&DestinationString, L"ProfileNumber");
+        ZwSetValueKey(Handle, &DestinationString, 0, 4u, &Data, 4u);
+        ZwClose(Handle);
+        Handle = 0LL;
+        RtlInitUnicodeString(&DestinationString, L"Hardware Profiles");
+        ObjectAttributes.RootDirectory = v25;
+        ObjectAttributes.Length = 48;
+        ObjectAttributes.ObjectName = &DestinationString;
+        ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE;
+        *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+        if ( ZwOpenKey(&v20, 0x2001Fu, &ObjectAttributes) < 0 )
+        {
+          v20 = 0LL;
+          goto LABEL_36;
+        }
+        swprintf_s(Dst, 0x80uLL, L"%04d", a3);
+        RtlInitUnicodeString(&DestinationString, Dst);
+        ObjectAttributes.RootDirectory = v20;
+        ObjectAttributes.Length = 48;
+        ObjectAttributes.ObjectName = &DestinationString;
+        ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE;
+        *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+        if ( ZwOpenKey(&Handle, KEY_ALL_ACCESS, &ObjectAttributes) < 0 )
+        {
+          Handle = 0LL;
+          goto LABEL_36;
+        }
+        RtlInitUnicodeString(&DestinationString, L"Cloned");
+        v12 = ZwQueryValueKey(
+                Handle,
+                &DestinationString,
+                KeyValueFullInformation,
+                KeyValueInformation,
+                0x100u,
+                &ResultLength);
+        if ( v12 < 0 || *((_DWORD *)KeyValueInformation + 1) != 4 )
+        {
+          goto LABEL_36;
+        }
+        if ( !*(_DWORD *)((char *)KeyValueInformation + *((unsigned int *)KeyValueInformation + 2)) )
+        {
+          ZwClose(Handle);
+          ZwClose(v20);
+          v20 = 0LL;
+          goto LABEL_31;
+        }
+        ZwDeleteKey(Handle);
+        ZwClose(Handle);
+        ZwClose(v20);
+        v20 = 0LL;
+        Handle = 0LL;
+        if ( (int)CmpOpenDevicesControlSet(v14, &Handle, 0LL) < 0 )
+        {
+          goto LABEL_33;
+        }
+        ObjectAttributes.RootDirectory = Handle;
+        ObjectAttributes.Length = 48;
+        ObjectAttributes.ObjectName = (PUNICODE_STRING)L"\"$";
+        ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE;
+        *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+        v15 = ZwOpenKey(&v20, 0x2001Fu, &ObjectAttributes);
+        ZwClose(Handle);
+        Handle = 0LL;
+        if ( v15 < 0 )
+        {
+LABEL_33:
+          v20 = 0LL;
+          goto LABEL_36;
+        }
+        swprintf_s(Dst, 0x80uLL, L"%04d", a3);
+        v12 = CmDeleteKeyRecursive(v20, Dst, (__int64)KeyValueInformation, 256, Length);
+        ZwClose(v20);
+        v20 = 0LL;
+LABEL_32:
+        ;
+      }
+      ZwClose(Handle);
+LABEL_31:
+      Handle = 0LL;
+      goto LABEL_32;
+    }
+  }
+  else
+  {
+LABEL_36:
+    v12 = STATUS_REGISTRY_CORRUPT;
+  }
+LABEL_37:
+  if ( KeyHandle )
+  {
+    ZwClose(KeyHandle);
+  }
+LABEL_39:
+  if ( Handle )
+  {
+    ZwClose(Handle);
+  }
+  if ( v20 )
+  {
+    ZwClose(v20);
+  }
+  return (unsigned int)v12;
+}

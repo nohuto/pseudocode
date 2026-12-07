@@ -1,0 +1,21 @@
+/*
+ * XREFs of imp_WdfIoQueueReadyNotify
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?FxObjectHandleGetPtr@@YAXPEAU_FX_DRIVER_GLOBALS@@PEAXGPEAPEAX@Z
+ *     ?ReadyNotify@FxIoQueue@@QEAAJP6AXPEAUWDFQUEUE__@@PEAX@Z1@Z
+ */
+
+__int64 __fastcall imp_WdfIoQueueReadyNotify(
+        _WDF_DRIVER_GLOBALS *DriverGlobals,
+        WDFQUEUE__ *Queue,
+        void (__fastcall *QueueReady)(WDFQUEUE__ *, void *),
+        void *Context)
+{
+  FxIoQueue *pQueue; // [rsp+30h] [rbp+8h] BYREF
+
+  pQueue = 0LL;
+  FxObjectHandleGetPtr((_FX_DRIVER_GLOBALS *)&DriverGlobals[-8], (unsigned __int64)Queue, 0x1003u, (void **)&pQueue);
+  return FxIoQueue::ReadyNotify(pQueue, QueueReady, Context);
+}

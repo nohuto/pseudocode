@@ -1,0 +1,31 @@
+/*
+ * XREFs of TcpCleanupAf
+ * Callers:
+ *     <none>
+ * Callees:
+ *     McTemplateK0qq_EtwWriteTransfer
+ *     TcpCleanupIsnGenerator
+ */
+
+void __fastcall TcpCleanupAf(__int64 a1)
+{
+  _QWORD *v2; // rcx
+  void *v3; // rcx
+  __int64 v4; // [rsp+20h] [rbp-18h]
+
+  v2 = *(_QWORD **)(a1 + 80);
+  if ( v2 )
+  {
+    TcpCleanupIsnGenerator(v2);
+  }
+  v3 = *(void **)(a1 + 128);
+  if ( v3 )
+  {
+    ExFreePoolWithTag(v3, 0);
+  }
+  if ( (unk_140236822 & 4) != 0 )
+  {
+    LODWORD(v4) = *(unsigned __int16 *)(a1 + 24);
+    McTemplateK0qq_EtwWriteTransfer(MICROSOFT_TCPIP_PROVIDER_Context, &TCP_DETACH_AF, &MICROSOFT_TCPIP_PROVIDER, 0, v4);
+  }
+}

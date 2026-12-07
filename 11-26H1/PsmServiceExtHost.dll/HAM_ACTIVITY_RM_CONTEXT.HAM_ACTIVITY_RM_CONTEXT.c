@@ -1,0 +1,23 @@
+/*
+ * XREFs of ??0HAM_ACTIVITY_RM_CONTEXT@@QEAA@PEAU_HAM_ACTIVITY@@@Z
+ * Callers:
+ *     ?HampActCreate@@YAJPEAU_HAM_CLIENT_CONTEXT@@PEAU_HOST_ACTIVITY_MANAGER@@PEAU_RM_HAM_ACTIVITY_HOST@@PEAU_HAM_ACTIVITY_PROPERTIES@@K_KPEAPEAU_HAM_ACTIVITY@@@Z
+ *     ?HamSrvCreateActivity@@YAJPEAU_HAM_CLIENT_CONTEXT@@PEBGPEAEKKK_KPEAU_HAM_ACTIVITY_PROPERTIES@@PEAXPEA_K@Z
+ *     ?HamSrvCreateActivityForProcess@@YAJPEAU_HAM_CLIENT_CONTEXT@@PEAXPEAU_HAM_ACTIVITY_PROPERTIES@@PEA_K@Z
+ * Callees:
+ *     <none>
+ */
+
+HAM_ACTIVITY_RM_CONTEXT *__fastcall HAM_ACTIVITY_RM_CONTEXT::HAM_ACTIVITY_RM_CONTEXT(
+        HAM_ACTIVITY_RM_CONTEXT *this,
+        struct _HAM_ACTIVITY *a2)
+{
+  HAM_ACTIVITY_RM_CONTEXT *result; // rax
+
+  *((_QWORD *)this + 1) = a2;
+  *(_QWORD *)this = &HAM_ACTIVITY_RM_CONTEXT::`vftable';
+  result = this;
+  *((_DWORD *)this + 6) = 1;
+  *((_QWORD *)this + 2) = -1LL;
+  return result;
+}

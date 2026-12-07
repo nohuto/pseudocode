@@ -1,0 +1,42 @@
+/*
+ * XREFs of ?GetTargetViewSizePreferenceFromPropertySet@ViewSizePreferenceHelpers@@YAJPEAUIPropertySet@Collections@Foundation@Windows@@PEAW4APPLICATION_VIEW_SIZE_PREFERENCE@@@Z
+ * Callers:
+ *     ?GetDetailsForActivation@PositionerPropertySetHelpers@@YAJPEAUIApplicationView@@PEAUIUnknown@@PEAW4ActivationPropertyFlags@1@PEAUViewSizePreferences@1@@Z
+ * Callees:
+ *     ??$?0PEBG@HStringReference@Wrappers@WRL@Microsoft@@QEAA@AEBQEBGUDummy@Details@23@@Z
+ *     ??$GetValue@I@PropertySetHelper@ShellHelpers@Internal@Windows@@AEAAJPEAUHSTRING__@@P8IPropertyValue@Foundation@3@EAAJPEAI@Z1@Z
+ *     ?InternalAddRef@?$ComPtr@UIWindowingEnvironmentConfig@@@WRL@Microsoft@@IEBAXXZ
+ *     ?InternalRelease@?$ComPtr@UIDCompositionTarget@@@WRL@Microsoft@@IEAAKXZ
+ *     __security_check_cookie
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall ViewSizePreferenceHelpers::GetTargetViewSizePreferenceFromPropertySet(
+        ViewSizePreferenceHelpers *this,
+        struct Windows::Foundation::Collections::IPropertySet *a2,
+        enum APPLICATION_VIEW_SIZE_PREFERENCE *a3)
+{
+  HSTRING_HEADER *v4; // rax
+  __int64 v5; // r8
+  int v6; // ebx
+  int v8; // [rsp+20h] [rbp-48h] BYREF
+  ViewSizePreferenceHelpers *v9; // [rsp+28h] [rbp-40h] BYREF
+  HSTRING_HEADER v10; // [rsp+30h] [rbp-38h] BYREF
+
+  *(_DWORD *)a2 = 0;
+  v9 = this;
+  Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v9);
+  v4 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v10, (const WCHAR **)&off_1807F4210);
+  v6 = Windows::Internal::ShellHelpers::PropertySetHelper::GetValue<unsigned int>(
+         (Windows::Internal::ShellHelpers::PropertySetHelper *)&v9,
+         (HSTRING)v4[1].Reserved.Reserved1,
+         v5,
+         &v8);
+  if ( v6 >= 0 )
+  {
+    *(_DWORD *)a2 = v8;
+    v6 = 0;
+  }
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v9);
+  return (unsigned int)v6;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?Commit@CApplicationTileInformation@@UEAAJXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CApplicationTileInformation::Commit(CApplicationTileInformation *this)
+{
+  return 0LL;
+}

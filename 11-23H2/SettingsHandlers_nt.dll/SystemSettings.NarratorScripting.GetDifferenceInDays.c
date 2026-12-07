@@ -1,0 +1,104 @@
+/*
+ * XREFs of ?GetDifferenceInDays@NarratorScripting@SystemSettings@@YAJU_FILETIME@@0PEAK@Z
+ * Callers:
+ *     ?get_Description@CNarratorScriptCheckDisplaySetting@DataModel@SystemSettings@@UEAAJPEAPEAUHSTRING__@@@Z
+ * Callees:
+ *     ?Return_GetLastError@in1diag3@details@wil@@YAJPEAXIPEBD@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall SystemSettings::NarratorScripting::GetDifferenceInDays(
+        SystemSettings::NarratorScripting *this,
+        FILETIME a2,
+        struct _FILETIME a3,
+        unsigned int *a4)
+{
+  const char *v5; // r9
+  __int64 v6; // rdx
+  _FILETIME FileTime1; // [rsp+20h] [rbp-60h] BYREF
+  _FILETIME FileTime2; // [rsp+28h] [rbp-58h] BYREF
+  FILETIME FileTime; // [rsp+30h] [rbp-50h] BYREF
+  FILETIME v11; // [rsp+38h] [rbp-48h] BYREF
+  _FILETIME LocalFileTime; // [rsp+40h] [rbp-40h] BYREF
+  _FILETIME v13; // [rsp+48h] [rbp-38h] BYREF
+  _SYSTEMTIME SystemTime; // [rsp+50h] [rbp-30h] BYREF
+  _SYSTEMTIME v15; // [rsp+60h] [rbp-20h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+18h]
+
+  FileTime = (FILETIME)this;
+  v11 = a2;
+  if ( !FileTimeToLocalFileTime(&FileTime, &LocalFileTime) )
+  {
+    v6 = 35LL;
+    return wil::details::in1diag3::Return_GetLastError(
+             retaddr,
+             (void *)v6,
+             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\scripthandlerhelpers.cpp",
+             v5);
+  }
+  if ( !FileTimeToLocalFileTime(&v11, &v13) )
+  {
+    v6 = 36LL;
+    return wil::details::in1diag3::Return_GetLastError(
+             retaddr,
+             (void *)v6,
+             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\scripthandlerhelpers.cpp",
+             v5);
+  }
+  if ( !FileTimeToSystemTime(&LocalFileTime, &SystemTime) )
+  {
+    v6 = 40LL;
+    return wil::details::in1diag3::Return_GetLastError(
+             retaddr,
+             (void *)v6,
+             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\scripthandlerhelpers.cpp",
+             v5);
+  }
+  if ( !FileTimeToSystemTime(&v13, &v15) )
+  {
+    v6 = 41LL;
+    return wil::details::in1diag3::Return_GetLastError(
+             retaddr,
+             (void *)v6,
+             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\scripthandlerhelpers.cpp",
+             v5);
+  }
+  *(_QWORD *)&SystemTime.wHour = 0LL;
+  *(_QWORD *)&v15.wHour = 0LL;
+  if ( !SystemTimeToFileTime(&SystemTime, &FileTime1) )
+  {
+    v6 = 51LL;
+    return wil::details::in1diag3::Return_GetLastError(
+             retaddr,
+             (void *)v6,
+             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\scripthandlerhelpers.cpp",
+             v5);
+  }
+  if ( !SystemTimeToFileTime(&v15, &FileTime2) )
+  {
+    v6 = 52LL;
+    return wil::details::in1diag3::Return_GetLastError(
+             retaddr,
+             (void *)v6,
+             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\scripthandlerhelpers.cpp",
+             v5);
+  }
+  if ( CompareFileTime(&FileTime1, &FileTime2) <= 0 )
+  {
+    *(_DWORD *)a3.dwLowDateTime = (FileTime2.dwLowDateTime
+                                 + ((FileTime2.dwHighDateTime - (unsigned __int64)FileTime1.dwHighDateTime) << 32)
+                                 - FileTime1.dwLowDateTime)
+                                / 0xC92A69C000LL;
+    return 0LL;
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      54LL,
+      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\scripthandlerhelpers.cpp",
+      (const char *)0x80070057LL);
+    return 2147942487LL;
+  }
+}

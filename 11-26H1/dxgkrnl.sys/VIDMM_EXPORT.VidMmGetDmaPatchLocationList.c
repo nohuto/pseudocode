@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?VidMmGetDmaPatchLocationList@VIDMM_EXPORT@@QEAAPEAU_D3DDDI_PATCHLOCATIONLIST@@PEAUVIDMM_DMA_BUFFER@@@Z
+ * Callers:
+ *     ?Render@DXGCONTEXT@@QEAAJPEAU_D3DKMT_RENDER@@PEAVCOREDEVICEACCESS@@PEAVDXGADAPTERSTOPRESETLOCKSHARED@@PEAPEAV1@PEAPEAVDXGALLOCATION@@PEAPEAVDXGHWQUEUE@@@Z
+ *     ?SubmitPresentWithDmaBuffer@DXGCONTEXT@@QEAAJPEBU_D3DKMT_PRESENT@@PEAVDXGHWQUEUE@@PEAVDXGALLOCATION@@2PEAU_DXGKARG_PRESENT@@PEAUVIDMM_DMA_BUFFER@@PEAUVIDSCH_SUBMIT_DATA_BASE@@PEAVCOREDEVICEACCESS@@@Z
+ * Callees:
+ *     _guard_dispatch_icall
+ */
+
+struct _D3DDDI_PATCHLOCATIONLIST *__fastcall VIDMM_EXPORT::VidMmGetDmaPatchLocationList(
+        VIDMM_EXPORT *this,
+        struct VIDMM_DMA_BUFFER *a2)
+{
+  return (struct _D3DDDI_PATCHLOCATIONLIST *)(*(__int64 (__fastcall **)(struct VIDMM_DMA_BUFFER *))(*((_QWORD *)this + 1)
+                                                                                                  + 520LL))(a2);
+}

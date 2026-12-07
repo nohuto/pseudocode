@@ -1,0 +1,49 @@
+/*
+ * XREFs of ?Thunk_MarkProxyReady_5@?$IBamoPeer_dataprovider_AutoBamos_Receive@VBamoPeerImpl@dataprovider_AutoBamos@BamoImpl@@@@SAJPEAXPEAPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?TrackError@BaseBamoConnectionImpl@BamoImpl@Microsoft@@QEAAJJI@Z
+ *     ?TryGetProxy@BaseBamoConnectionImpl@BamoImpl@Microsoft@@QEAAPEAVBamoProxyImpl@23@II@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall IBamoPeer_dataprovider_AutoBamos_Receive<BamoImpl::dataprovider_AutoBamos::BamoPeerImpl>::Thunk_MarkProxyReady_5(
+        __int64 a1,
+        unsigned int **a2)
+{
+  Microsoft::BamoImpl::BaseBamoConnectionImpl *v2; // rbx
+  struct Microsoft::BamoImpl::BamoProxyImpl *Proxy; // rax
+  __int64 v4; // rax
+  unsigned int v5; // ebx
+  int v7; // eax
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  v2 = *(Microsoft::BamoImpl::BaseBamoConnectionImpl **)(*(_QWORD *)(a1 + 24) + 32LL);
+  Proxy = Microsoft::BamoImpl::BaseBamoConnectionImpl::TryGetProxy(v2, *(unsigned int *)(a1 + 36), **a2);
+  if ( Proxy )
+  {
+    *((_BYTE *)Proxy + 28) = 1;
+    v4 = (*(__int64 (__fastcall **)(struct Microsoft::BamoImpl::BamoProxyImpl *))(*(_QWORD *)Proxy + 56LL))(Proxy);
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 64LL))(v4);
+    return 0;
+  }
+  else
+  {
+    v7 = Microsoft::BamoImpl::BaseBamoConnectionImpl::TrackError(
+           (struct Microsoft::BamoImpl::ConnectionIndirector **)v2,
+           0x87B2080C,
+           0);
+    v5 = v7;
+    if ( v7 < 0 )
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        1447LL,
+        (__int64)"g:\\os\\tools\\BamoCodegen\\Inc\\BamoConnection.inl",
+        (const char *)(unsigned int)v7);
+    }
+  }
+  return v5;
+}

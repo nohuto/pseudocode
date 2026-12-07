@@ -1,0 +1,171 @@
+/*
+ * XREFs of RtlGuardRestoreContext
+ * Callers:
+ *     KiUserExceptionDispatcher
+ * Callees:
+ *     bsearch
+ *     bsearch_s
+ *     LdrControlFlowGuardEnforced
+ *     LdrControlFlowGuardEnforcedWithExportSuppression
+ *     LdrImageDirectoryEntryToLoadConfigEx
+ *     LdrpValidateUserCallTarget
+ *     LdrpValidateUserCallTargetES
+ *     RtlAcquireSRWLockShared
+ *     RtlFailFast2
+ *     RtlGuardCheckExceptionHandler
+ *     RtlGuardIsValidStackPointer
+ *     RtlpxLookupFunctionTable
+ *     RtlReleaseSRWLockShared
+ *     RtlRestoreContext
+ */
+
+void __cdecl RtlGuardRestoreContext(PCONTEXT ContextRecord, struct _EXCEPTION_RECORD *ExceptionRecord)
+{
+  int ExceptionCode; // eax
+  unsigned __int64 v5; // rdi
+  __int64 v6; // rdx
+  void *v7; // rbp
+  int v8; // edi
+  _DWORD *Config; // rax
+  rsize_t v10; // r8
+  unsigned __int64 v11; // rdi
+  __int64 v12; // rdx
+  __int64 v13; // rcx
+  __int64 v14; // r8
+  __int64 v15; // rdx
+  __int64 v16; // r8
+  _QWORD *v17; // rax
+  __int64 v18; // rdi
+  PVOID BaseOfImage[2]; // [rsp+30h] [rbp-38h] BYREF
+  __int64 v20; // [rsp+40h] [rbp-28h]
+  int Key; // [rsp+78h] [rbp+10h] BYREF
+
+  if ( !ExceptionRecord )
+  {
+LABEL_23:
+    if ( !qword_1801EF508 || (dword_1801EF4EC & 1) != 0 || RtlGuardIsValidStackPointer(ContextRecord->Rsp) )
+    {
+      goto LABEL_26;
+    }
+    goto LABEL_33;
+  }
+  ExceptionCode = ExceptionRecord->ExceptionCode;
+  if ( ExceptionRecord->ExceptionCode != -2147483610 )
+  {
+    if ( ExceptionCode == -2147483607 )
+    {
+      if ( ExceptionRecord->NumberParameters )
+      {
+        v11 = ExceptionRecord->ExceptionInformation[0];
+        if ( LdrControlFlowGuardEnforced() )
+        {
+          if ( (unsigned int)LdrControlFlowGuardEnforcedWithExportSuppression(v13, v12, v14) )
+          {
+            LdrpValidateUserCallTargetES(v11, v15, v16);
+          }
+          else
+          {
+            LdrpValidateUserCallTarget(v11, v15, v16);
+          }
+        }
+      }
+    }
+    else if ( ExceptionCode == -1073741785 )
+    {
+      if ( ((*((_QWORD *)&xmmword_1801EF4F0 + 1) >> 60) & 3) != 1 )
+      {
+        RtlGuardCheckExceptionHandler((PVOID)ContextRecord->Rip, 0, 0LL);
+      }
+      goto LABEL_26;
+    }
+    goto LABEL_23;
+  }
+  v5 = ExceptionRecord->ExceptionInformation[0];
+  v6 = qword_1801EF508;
+  if ( qword_1801EF508 && (dword_1801EF4EC & 1) == 0 )
+  {
+    if ( RtlGuardIsValidStackPointer(*(_QWORD *)(v5 + 16)) )
+    {
+      v6 = qword_1801EF508;
+      goto LABEL_7;
+    }
+LABEL_33:
+    __fastfail(0xDu);
+  }
+LABEL_7:
+  if ( ((*((_QWORD *)&xmmword_1801EF4F0 + 1) >> 60) & 3) != 1 )
+  {
+    v7 = *(void **)(v5 + 80);
+    Key = 0;
+    if ( v6 )
+    {
+      if ( (dword_1801EF4EC & 1) == 0 )
+      {
+        v20 = 0LL;
+        *(_OWORD *)BaseOfImage = 0LL;
+        if ( (unsigned __int64)v7 < *((_QWORD *)&xmmword_1801EC440 + 1)
+          || (unsigned __int64)v7 >= *((_QWORD *)&xmmword_1801EC440 + 1)
+                                   + (unsigned __int64)(unsigned int)qword_1801EC450 )
+        {
+          RtlpxLookupFunctionTable(v7, (char **)BaseOfImage);
+        }
+        else
+        {
+          *(_OWORD *)BaseOfImage = xmmword_1801EC440;
+        }
+        v8 = (int)BaseOfImage[1];
+        if ( BaseOfImage[1] )
+        {
+          Config = LdrImageDirectoryEntryToLoadConfigEx(BaseOfImage[1]);
+          if ( Config )
+          {
+            if ( *Config >= 0xC0u && (Config[36] & 0x10000) != 0 )
+            {
+              Key = (_DWORD)v7 - v8;
+              v10 = *((_QWORD *)Config + 23);
+              if ( !v10
+                || !bsearch_s(
+                      &Key,
+                      *((const void **)Config + 22),
+                      v10,
+                      (unsigned int)((Config[36] >> 28) + 4),
+                      RtlpTargetCompare,
+                      0LL) )
+              {
+                goto LABEL_36;
+              }
+            }
+          }
+        }
+        else
+        {
+          if ( !RtlpProtectedPolicies )
+          {
+            goto LABEL_36;
+          }
+          RtlAcquireSRWLockShared(&RtlpProtectedPoliciesSRWLock);
+          v17 = bsearch(
+                  &unk_180185238,
+                  RtlpProtectedPolicies,
+                  (unsigned int)RtlpProtectedPoliciesActiveCount,
+                  0x18uLL,
+                  RtlpCompareProtectedPolicyEntry);
+          if ( !v17 )
+          {
+            RtlReleaseSRWLockShared(&RtlpProtectedPoliciesSRWLock);
+            goto LABEL_36;
+          }
+          v18 = v17[2];
+          RtlReleaseSRWLockShared(&RtlpProtectedPoliciesSRWLock);
+          if ( !v18 )
+          {
+LABEL_36:
+            RtlFailFast2(0x26u, (__int64)v7);
+          }
+        }
+      }
+    }
+  }
+LABEL_26:
+  RtlRestoreContext(ContextRecord, ExceptionRecord);
+}

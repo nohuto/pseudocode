@@ -1,0 +1,58 @@
+/*
+ * XREFs of TcglibpSetBandMetadata
+ * Callers:
+ *     TcglibSetBandMetadata
+ * Callees:
+ *     TcglibEalLogCommand
+ *     TcglibpCallMethod
+ */
+
+__int64 __fastcall TcglibpSetBandMetadata(
+        int **a1,
+        __int64 a2,
+        unsigned int a3,
+        __int64 a4,
+        unsigned int a5,
+        __int64 a6)
+{
+  __int64 result; // rax
+  unsigned int v8; // esi
+  __int64 v12; // r15
+  int *v13; // rcx
+  _QWORD v14[3]; // [rsp+50h] [rbp-38h] BYREF
+  unsigned int v15; // [rsp+68h] [rbp-20h]
+  int v16; // [rsp+6Ch] [rbp-1Ch]
+
+  result = 0LL;
+  v14[1] = 0LL;
+  v8 = 0;
+  v16 = 0;
+  v12 = a3;
+  while ( a5 )
+  {
+    v14[0] = v8;
+    v13 = *a1;
+    v14[2] = a6;
+    v15 = a5;
+    TcglibEalLogCommand(v13, "SetBandMetadata", 0, 23, v8, a5);
+    result = TcglibpCallMethod(
+               (__int64)a1,
+               a2,
+               (v12 + 4097) << 32,
+               0x600000017LL,
+               (__int64 (__fastcall *)(__int64, __int64, __int64 *, __int64))GenSetBandMetadataParams,
+               (__int64)v14,
+               0LL,
+               0LL,
+               0LL,
+               0LL);
+    if ( (int)result < 0 )
+    {
+      break;
+    }
+    a6 += v15;
+    v8 += v15;
+    a5 -= v15;
+  }
+  return result;
+}

@@ -1,0 +1,46 @@
+/*
+ * XREFs of ?v_CommitDrag@CTitleBarInvoker@@MEAAJUtagPOINT@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalAddRef@?$ComPtr@UIInspectable@@@WRL@Microsoft@@IEBAXXZ
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CTitleBarInvoker::v_CommitDrag(CTitleBarInvoker *this, struct tagPOINT a2)
+{
+  __int64 *v3; // rdi
+  __int64 v4; // rsi
+  int v5; // eax
+  unsigned int v6; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  __int64 v9; // [rsp+30h] [rbp+8h] BYREF
+
+  v3 = (__int64 *)((char *)this + 272);
+  v9 = *((_QWORD *)this + 34);
+  v4 = v9;
+  Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef(&v9);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v3);
+  if ( v4 )
+  {
+    v5 = (*(__int64 (__fastcall **)(__int64, struct tagPOINT))(*(_QWORD *)v4 + 88LL))(v4, a2);
+    v6 = v5;
+    if ( v5 < 0 )
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        441LL,
+        (__int64)"shell\\twinui\\edgeui\\lib\\desktopedgeinvoker.cpp",
+        (const char *)(unsigned int)v5);
+    }
+  }
+  else
+  {
+    v6 = 0;
+  }
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v9);
+  return v6;
+}

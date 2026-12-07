@@ -1,0 +1,49 @@
+/*
+ * XREFs of KiGetCpuVendor
+ * Callers:
+ *     EtwpAddMicroarchitecturalPmcToPmcGroup
+ *     EtwpAddMicroarchitecturalPmcToRegistry
+ *     EtwpLoadMicroarchitecturalProfileGroup
+ *     EtwpLoadMicroarchitecturalProfileSource
+ *     EtwpRemoveMicroarchitecturalPmcFromRegistry
+ *     EtwSetPerformanceTraceInformation
+ *     HvlpProcessIommu
+ *     KiGetIptInfo
+ *     KiInitializeNxSupportDiscard
+ *     KiIsNXSupported
+ *     PopSaveHiberContext
+ * Callees:
+ *     __security_check_cookie
+ *     strncmp
+ */
+
+__int64 KiGetCpuVendor()
+{
+  struct _KPRCB *CurrentPrcb; // r8
+  char Str1[16]; // [rsp+20h] [rbp-28h] BYREF
+
+  CurrentPrcb = KeGetCurrentPrcb();
+  _RAX = 0LL;
+  __asm { cpuid }
+  *(_QWORD *)&Str1[4] = __PAIR64__(_RDX, _RBX);
+  *(_QWORD *)CurrentPrcb->VendorString = __PAIR64__(_RDX, _RBX);
+  *(_DWORD *)&CurrentPrcb->VendorString[8] = _RCX;
+  *(_DWORD *)&Str1[12] = _RCX;
+  CurrentPrcb->VendorString[12] = 0;
+  if ( strncmp(&Str1[4], "AuthenticAMD", 0xCuLL) )
+  {
+    if ( !strncmp(&Str1[4], "GenuineIntel", 0xCuLL) )
+    {
+      return 2LL;
+    }
+    if ( !strncmp(&Str1[4], "CentaurHauls", 0xCuLL) )
+    {
+      return 3LL;
+    }
+    if ( strncmp(&Str1[4], "HygonGenuine", 0xCuLL) )
+    {
+      return strncmp(&Str1[4], "  Shanghai  ", 0xCuLL) == 0 ? 3 : 0;
+    }
+  }
+  return 1LL;
+}

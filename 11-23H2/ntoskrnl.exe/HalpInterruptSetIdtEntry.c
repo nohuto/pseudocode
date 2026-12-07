@@ -1,0 +1,31 @@
+/*
+ * XREFs of HalpInterruptSetIdtEntry
+ * Callers:
+ *     HalpConnectThermalInterrupt
+ *     HalpInitializeInterrupts
+ *     HalpInitializeInterruptsPn
+ *     HalpIommuInitInterrupts
+ *     HalpTimerClockActivate
+ *     HalpTimerConfigureInterrupt
+ *     HalpTimerInitializeClock
+ *     HalpTimerInitializeClockPn
+ *     HalpTimerInitializeProfiling
+ *     HalpTimerTestHypervisorTimer
+ *     IommupHvInitializeLibrary
+ * Callees:
+ *     HalpCreateInterrupt
+ */
+
+char *__fastcall HalpInterruptSetIdtEntry(
+        unsigned __int8 a1,
+        __int64 (__fastcall *a2)(),
+        char a3,
+        __int64 a4,
+        __int64 a5)
+{
+  if ( !a3 )
+  {
+    a3 = a1 >> 4;
+  }
+  return HalpCreateInterrupt(a2, a1, a3, (__int64)a2, a5);
+}

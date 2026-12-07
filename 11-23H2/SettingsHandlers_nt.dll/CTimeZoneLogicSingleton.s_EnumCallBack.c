@@ -1,0 +1,49 @@
+/*
+ * XREFs of ?s_EnumCallBack@CTimeZoneLogicSingleton@@CAHPEBGPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ??3@YAXPEAX_K@Z
+ *     ?_InsertTimeZone@CTimeZoneLogicSingleton@@AEAAJPEAUTIME_ZONE_INFORMATION_EX@@@Z
+ *     ?StringCchCopyW@@YAJPEAG_KPEBG@Z
+ *     GetTimeZoneDisplayName
+ *     GetTimeZoneInfo
+ */
+
+__int64 __fastcall CTimeZoneLogicSingleton::s_EnumCallBack(wchar_t *a1, void *a2, size_t *a3)
+{
+  unsigned int v4; // edi
+  unsigned __int16 *v5; // rax
+  unsigned __int16 *v6; // rbx
+  size_t v7; // rdx
+  CTimeZoneLogicSingleton *v8; // rcx
+  void *v9; // r8
+  _DWORD v11[6]; // [rsp+20h] [rbp-18h] BYREF
+
+  v4 = 1;
+  if ( (int)GetTimeZoneInfo(a1, (size_t)v11, a3) >= 0 && !v11[1] )
+  {
+    v5 = (unsigned __int16 *)operator new(516LL, (const struct std::nothrow_t *)&std::nothrow);
+    v6 = v5;
+    if ( v5 )
+    {
+      if ( StringCchCopyW(v5 + 128, 0x80uLL, (size_t *)a1) >= 0 )
+      {
+        *((_DWORD *)v6 + 128) = v11[0];
+        if ( (int)GetTimeZoneDisplayName(a1, v7, v6) >= 0 )
+        {
+          if ( (int)CTimeZoneLogicSingleton::_InsertTimeZone(v8, (struct TIME_ZONE_INFORMATION_EX *)v6, v9) >= 0 )
+          {
+            return v4;
+          }
+          v4 = 0;
+        }
+      }
+      operator delete(v6);
+      return v4;
+    }
+    return 0;
+  }
+  return v4;
+}

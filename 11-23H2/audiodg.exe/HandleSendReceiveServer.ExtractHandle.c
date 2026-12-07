@@ -1,0 +1,53 @@
+/*
+ * XREFs of ?ExtractHandle@HandleSendReceiveServer@@AEAAJAEBQEAU_AE_API_MSG@@PEAU_ALPC_MESSAGE_ATTRIBUTES@@PEAPEAX@Z
+ * Callers:
+ *     ?AeServerApiLoop@HandleSendReceiveServer@@AEAAJXZ
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall HandleSendReceiveServer::ExtractHandle(
+        HandleSendReceiveServer *this,
+        struct _AE_API_MSG *const *a2,
+        struct _ALPC_MESSAGE_ATTRIBUTES *a3,
+        void **a4)
+{
+  __int64 v4; // rbp
+  int v5; // ebx
+  void *v6; // rdi
+  _QWORD *MessageAttribute; // rax
+
+  v4 = (__int64)*a2;
+  v5 = 0;
+  v6 = 0LL;
+  if ( (a3->ValidAttributes & 0x10000000) != 0 )
+  {
+    MessageAttribute = AlpcGetMessageAttribute(a3, 0x10000000u);
+    if ( MessageAttribute )
+    {
+      v6 = (void *)MessageAttribute[1];
+    }
+    else
+    {
+      v5 = -1073741816;
+      *(_DWORD *)(v4 + 44) = -1073741816;
+    }
+    if ( v5 >= 0 )
+    {
+      if ( a4 )
+      {
+        _InterlockedExchange64((volatile __int64 *)a4, (__int64)v6);
+      }
+      else
+      {
+        NtClose(v6);
+      }
+    }
+  }
+  else
+  {
+    v5 = -1073741649;
+    *(_DWORD *)(v4 + 44) = -1073741649;
+  }
+  return (unsigned int)v5;
+}

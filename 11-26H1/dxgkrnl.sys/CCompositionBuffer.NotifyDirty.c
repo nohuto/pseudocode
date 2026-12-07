@@ -1,0 +1,45 @@
+/*
+ * XREFs of ?NotifyDirty@CCompositionBuffer@@QEAAXAEBUIRegion@@PEBUScrollOptimization@@@Z
+ * Callers:
+ *     ?NotifyFlipContentTokenInFrame@CCompositionSwapchainBuffer@@IEAAJPEBVCFlipContentToken@@PEA_N@Z
+ *     ?NotifyTokenInFrame@CFlipExBuffer@@UEAAJAEBVCToken@@PEA_N_K@Z
+ * Callees:
+ *     ?AddScrollAsDirty@CCompositionBuffer@@IEAAXAEBUScrollOptimization@@@Z
+ *     _guard_dispatch_icall
+ */
+
+void __fastcall CCompositionBuffer::NotifyDirty(
+        CCompositionBuffer *this,
+        const struct IRegion *a2,
+        const struct ScrollOptimization *a3)
+{
+  char *v3; // rsi
+
+  v3 = (char *)this + 304;
+  if ( *((_DWORD *)this + 76) )
+  {
+    CCompositionBuffer::AddScrollAsDirty(this, (CCompositionBuffer *)((char *)this + 304));
+    *(_DWORD *)v3 = 0;
+    *((_BYTE *)this + 43) = 1;
+  }
+  if ( a3 && *(_DWORD *)a3 )
+  {
+    if ( *((_BYTE *)this + 43) )
+    {
+      CCompositionBuffer::AddScrollAsDirty(this, a3);
+    }
+    else
+    {
+      *(_OWORD *)v3 = *(_OWORD *)a3;
+      *(_OWORD *)(v3 + 12) = *(_OWORD *)((char *)a3 + 12);
+    }
+  }
+  if ( !(*(unsigned __int8 (__fastcall **)(const struct IRegion *))(*(_QWORD *)a2 + 8LL))(a2) )
+  {
+    (*(void (__fastcall **)(_QWORD, const struct IRegion *, __int64))(**((_QWORD **)this + 37) + 48LL))(
+      *((_QWORD *)this + 37),
+      a2,
+      2LL);
+    *((_BYTE *)this + 43) = 1;
+  }
+}

@@ -1,0 +1,17 @@
+/*
+ * XREFs of ?GenerateDrawList@CSurfaceRenderStrategy@CSurfaceBrush@@UEAAJPEAV2@PEAVCDrawingContext@@AEBUD2D_SIZE_F@@PEAVCDrawListCache@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GenerateDrawList@CBrush@@UEAAJPEAVCDrawingContext@@AEBUD2D_SIZE_F@@PEAVCDrawListCache@@@Z
+ */
+
+__int64 __fastcall CSurfaceBrush::CSurfaceRenderStrategy::GenerateDrawList(
+        CSurfaceBrush::CSurfaceRenderStrategy *this,
+        struct CSurfaceBrush *a2,
+        struct CDrawingContext *a3,
+        struct D2D_SIZE_F *a4,
+        struct CDrawListCache *a5)
+{
+  return CBrush::GenerateDrawList(a2, a3, a4, a5);
+}

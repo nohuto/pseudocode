@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?GetDaysDiffFromLastNotified@DiscoverabilityManager@implementation@Shell@Internal@Windows@winrt@@AEAA_JAEAU_SYSTEMTIME@@@Z
+ * Callers:
+ *     winrt::Windows::Internal::Shell::implementation::DiscoverabilityManager::InitializeAsync$_ResumeCoro$1
+ * Callees:
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall winrt::Windows::Internal::Shell::implementation::DiscoverabilityManager::GetDaysDiffFromLastNotified(
+        winrt::Windows::Internal::Shell::implementation::DiscoverabilityManager *this,
+        struct _SYSTEMTIME *a2)
+{
+  _FILETIME FileTime; // [rsp+20h] [rbp-38h] BYREF
+  _FILETIME v5; // [rsp+28h] [rbp-30h] BYREF
+  _SYSTEMTIME SystemTime; // [rsp+30h] [rbp-28h] BYREF
+
+  GetSystemTime(&SystemTime);
+  SystemTimeToFileTime(&SystemTime, &FileTime);
+  SystemTimeToFileTime(a2, &v5);
+  return (*(_QWORD *)&FileTime - *(_QWORD *)&v5) / 864000000000LL;
+}

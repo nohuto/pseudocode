@@ -1,0 +1,19 @@
+/*
+ * XREFs of HsaIommuWaitCommand
+ * Callers:
+ *     HsaFlushDeviceTbOnly
+ *     HsaFlushTbInternal
+ *     HsaInvalidateRemappingTableEntries
+ *     HsaUpdateDeviceTableEntry
+ * Callees:
+ *     HsaIommuSendCommand
+ */
+
+unsigned __int64 __fastcall HsaIommuWaitCommand(unsigned __int64 *a1, int a2)
+{
+  unsigned __int64 v3[3]; // [rsp+20h] [rbp-18h] BYREF
+
+  v3[1] = 0LL;
+  v3[0] = 0x1000000000000000LL;
+  return HsaIommuSendCommand(a1, v3, a2);
+}

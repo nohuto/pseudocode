@@ -1,0 +1,22 @@
+/*
+ * XREFs of DxgkFreePagesFromMdlCB
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?SysMmClosePhysicalObjectByAdapter@@YAXPEAUSYSMM_PHYSICAL_OBJECT@@PEAUSYSMM_ADAPTER@@@Z
+ *     ?SysMmUnreferencePhysicalObject@@YAXPEAUSYSMM_PHYSICAL_OBJECT@@@Z
+ *     DpiGetSysMmAdapterFromDevice
+ */
+
+__int64 __fastcall DxgkFreePagesFromMdlCB(__int64 a1, struct SYSMM_PHYSICAL_OBJECT **a2)
+{
+  struct SYSMM_ADAPTER *SysMmAdapterFromDevice; // rax
+  struct SYSMM_PHYSICAL_OBJECT *v4; // rbx
+  __int64 v5; // r8
+
+  SysMmAdapterFromDevice = (struct SYSMM_ADAPTER *)DpiGetSysMmAdapterFromDevice(a1);
+  v4 = *a2;
+  SysMmClosePhysicalObjectByAdapter(v4, SysMmAdapterFromDevice, v5);
+  SysMmUnreferencePhysicalObject(v4);
+  return 0LL;
+}

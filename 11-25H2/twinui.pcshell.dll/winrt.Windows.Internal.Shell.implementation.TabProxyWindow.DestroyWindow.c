@@ -1,0 +1,50 @@
+/*
+ * XREFs of ?DestroyWindow@TabProxyWindow@implementation@Shell@Internal@Windows@winrt@@QEAAXXZ
+ * Callers:
+ *     ?CreateWindow@TabProxyWindow@implementation@Shell@Internal@Windows@winrt@@QEAAJXZ
+ *     ?DestroyWindowInternal@TabProxyWindow@implementation@Shell@Internal@Windows@winrt@@UEAAJXZ
+ *     CAsyncCallbackWithLambda__lambda_3333870f0a6df31e96efe5437eaf05f9___::Invoke
+ *     wil::details::ScopeExitFn__lambda_7e18fbc32ccf02786ed85ea49ff66772___::_ScopeExitFn__lambda_7e18fbc32ccf02786ed85ea49ff66772___
+ * Callees:
+ *     ?_Log_GetLastError@in1diag3@details@wil@@YAXPEAXIPEBD@Z
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+void __fastcall winrt::Windows::Internal::Shell::implementation::TabProxyWindow::DestroyWindow(
+        winrt::Windows::Internal::Shell::implementation::TabProxyWindow *this)
+{
+  const char *v2; // r9
+  __int64 v3; // rcx
+  int v4; // eax
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  if ( *((_BYTE *)this + 185) )
+  {
+    v4 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**((_QWORD **)this + 14) + 96LL))(
+           *((_QWORD *)this + 14),
+           *((_QWORD *)this + 4));
+    if ( v4 < 0 )
+    {
+      wil::details::in1diag3::_Log_Hr(
+        retaddr,
+        321LL,
+        (__int64)"pcshell\\twinui\\windowtabhost\\lib\\tabproxywindow.cpp",
+        (const char *)(unsigned int)v4);
+    }
+  }
+  if ( !DestroyWindow(*((HWND *)this + 4)) )
+  {
+    wil::details::in1diag3::_Log_GetLastError(
+      retaddr,
+      (void *)0x144,
+      (__int64)"pcshell\\twinui\\windowtabhost\\lib\\tabproxywindow.cpp",
+      v2);
+  }
+  *((_QWORD *)this + 4) = 0LL;
+  v3 = *((_QWORD *)this + 6);
+  if ( v3 )
+  {
+    (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v3 + 152LL))(v3, *((_QWORD *)this + 19));
+  }
+}

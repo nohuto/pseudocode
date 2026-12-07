@@ -1,0 +1,69 @@
+/*
+ * XREFs of ?PutOnComplete@?$AsyncBaseFTM@U?$IAsyncOperationCompletedHandler@W4AppRequestHandledResult@ViewManagerInterop@Shell@Internal@Windows@@@Foundation@Windows@@$00U?$AsyncOptions@$0?0$0A@$1?GUID_CAUSALITY_WINDOWS_PLATFORM_ID@@3U_GUID@@B$01@WRL@Microsoft@@@Internal@Windows@@UEAAJPEAU?$IAsyncOperationCompletedHandler@W4AppRequestHandledResult@ViewManagerInterop@Shell@Internal@Windows@@@Foundation@3@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??B?$ComPtrRef@VWeakRef@WRL@Microsoft@@@Details@WRL@Microsoft@@QEAAPEAVWeakRef@23@XZ
+ *     ?CheckValidStateForDelegateCall@?$AsyncBase@U?$IAsyncOperationCompletedHandler@PEAU?$IVectorView@PEAVGetCurrentActivityForViewOperationResults@Activities@Data@Internal@Windows@@@Collections@Foundation@Windows@@@Foundation@Windows@@VNil@Details@WRL@Microsoft@@$00U?$AsyncOptions@$0?0$0A@$1?GUID_CAUSALITY_WINDOWS_PLATFORM_ID@@3U_GUID@@B$01@67@@WRL@Microsoft@@IEAAJXZ
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?TraceDelegateAssigned@?$AsyncBase@UIAsyncActionCompletedHandler@Foundation@Windows@@VNil@Details@WRL@Microsoft@@$00U?$AsyncCausalityOptions@$1?c_gammaFlashAsyncOperationName@@3QBGB$1?GUID_CAUSALITY_WINDOWS_PLATFORM_ID@@3U_GUID@@B$01@67@@WRL@Microsoft@@IEAAXXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall Windows::Internal::AsyncBaseFTM<Windows::Foundation::IAsyncOperationCompletedHandler<enum Windows::Internal::Shell::ViewManagerInterop::AppRequestHandledResult>,1,Microsoft::WRL::AsyncOptions<-1,0,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::PutOnComplete(
+        __int64 a1,
+        IUnknown *a2)
+{
+  int AgileReference; // edi
+  __int64 *v5; // rax
+  IAgileReference **v6; // rdi
+  signed __int32 v7; // ecx
+  signed __int32 v9[10]; // [rsp+0h] [rbp-28h] BYREF
+  __int64 *v10; // [rsp+40h] [rbp+18h] BYREF
+  __int64 v11; // [rsp+48h] [rbp+20h] BYREF
+
+  AgileReference = Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncOperationCompletedHandler<Windows::Foundation::Collections::IVectorView<Windows::Internal::Data::Activities::GetCurrentActivityForViewOperationResults *> *>,Microsoft::WRL::Details::Nil,1,Microsoft::WRL::AsyncOptions<-1,0,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::CheckValidStateForDelegateCall(a1);
+  if ( AgileReference >= 0 )
+  {
+    if ( _InterlockedIncrement((volatile signed __int32 *)(a1 + 20)) != 1 )
+    {
+      return (unsigned int)-2147483624;
+    }
+    v10 = (__int64 *)(a1 + 120);
+    v5 = Microsoft::WRL::Details::ComPtrRef<Microsoft::WRL::WeakRef>::operator Microsoft::WRL::WeakRef *(&v10);
+    v6 = (IAgileReference **)v5;
+    if ( a2 )
+    {
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v5);
+      AgileReference = RoGetAgileReference(AGILEREFERENCE_DEFAULT, &GUID_10e84b15_acbe_5d0c_b7e4_204bf733bbe5, a2, v6);
+      if ( AgileReference < 0 )
+      {
+        return (unsigned int)AgileReference;
+      }
+    }
+    else
+    {
+      v10 = (__int64 *)*v5;
+      v11 = 0LL;
+      *v5 = 0LL;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v10);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v11);
+      AgileReference = 0;
+    }
+    Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncActionCompletedHandler,Microsoft::WRL::Details::Nil,1,Microsoft::WRL::AsyncCausalityOptions<&unsigned short const near * const c_gammaFlashAsyncOperationName,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::TraceDelegateAssigned(a1);
+    if ( a2 )
+    {
+      *(_QWORD *)(a1 + 128) = a2->lpVtbl[1].QueryInterface;
+      _InterlockedIncrement((volatile signed __int32 *)(a1 + 136));
+    }
+    _InterlockedOr(v9, 0);
+    v7 = *(_DWORD *)(a1 + 56);
+    LODWORD(v10) = -2;
+    _InterlockedCompareExchange((volatile signed __int32 *)&v10, v7, -2);
+    if ( (unsigned int)((_DWORD)v10 - 1) <= 3 )
+    {
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)a1 + 128LL))(a1);
+    }
+  }
+  return (unsigned int)AgileReference;
+}

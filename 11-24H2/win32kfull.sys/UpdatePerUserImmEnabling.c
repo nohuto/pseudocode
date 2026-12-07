@@ -1,0 +1,22 @@
+/*
+ * XREFs of UpdatePerUserImmEnabling
+ * Callers:
+ *     NtUserUpdatePerUserImmEnabling
+ * Callees:
+ *     <none>
+ */
+
+__int64 UpdatePerUserImmEnabling()
+{
+  __int64 v0; // rcx
+
+  if ( (unsigned int)IsIMMEnabledSystem() )
+  {
+    _InterlockedOr(*(volatile signed __int32 **)(W32GetUserSessionState(v0) + 21056), 4u);
+  }
+  else
+  {
+    _InterlockedAnd(*(volatile signed __int32 **)(W32GetUserSessionState(v0) + 21056), 0xFFFFFFFB);
+  }
+  return 1LL;
+}

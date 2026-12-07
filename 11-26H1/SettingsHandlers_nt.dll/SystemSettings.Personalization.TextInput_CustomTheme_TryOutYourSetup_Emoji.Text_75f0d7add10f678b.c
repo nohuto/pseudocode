@@ -1,0 +1,20 @@
+/*
+ * XREFs of ??0TextInput_CustomTheme_TryOutYourSetup_Emoji@Personalization@SystemSettings@@QEAA@XZ
+ * Callers:
+ *     ??$Make@VTextInput_CustomTheme_TryOutYourSetup_Emoji@Personalization@SystemSettings@@$$V@Details@WRL@Microsoft@@YA?AV?$ComPtr@VTextInput_CustomTheme_TryOutYourSetup_Emoji@Personalization@SystemSettings@@@12@XZ
+ * Callees:
+ *     ??0CActionSetting@DataModel@SystemSettings@@QEAA@XZ
+ */
+
+SystemSettings::Personalization::TextInput_CustomTheme_TryOutYourSetup_Emoji *__fastcall SystemSettings::Personalization::TextInput_CustomTheme_TryOutYourSetup_Emoji::TextInput_CustomTheme_TryOutYourSetup_Emoji(
+        SystemSettings::Personalization::TextInput_CustomTheme_TryOutYourSetup_Emoji *this)
+{
+  SystemSettings::DataModel::CActionSetting::CActionSetting(this);
+  *(_QWORD *)this = &SystemSettings::Personalization::TextInput_CustomTheme_TryOutYourSetup_Emoji::`vftable'{for `SystemSettings::DataModel::ISettingItem'};
+  *((_QWORD *)this + 1) = &SystemSettings::Personalization::ThemePreviewItem::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,IWeakReferenceSource,SystemSettings::DataModel::ISettingItemTelemetry,SystemSettings::DataModel::ISettingsAppNotification,SystemSettings::DataModel::ISettingItem2,Microsoft::WRL::FtmBase>'};
+  *((_QWORD *)this + 2) = &SystemSettings::DataModel::CLanguageKORIMELinkSetting::`vftable'{for `SystemSettings::DataModel::ISettingItemTelemetry'};
+  *((_QWORD *)this + 3) = &SystemSettings::Speech::InstalledVoicesDescription::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,SystemSettings::DataModel::ISettingsAppNotification,SystemSettings::DataModel::ISettingItem2,Microsoft::WRL::FtmBase>'};
+  *((_QWORD *)this + 4) = &SystemSettings::Personalization::TextInput_CustomTheme_TouchKeyboard_Preview_Button::`vftable'{for `SystemSettings::DataModel::ISettingItem2'};
+  *((_QWORD *)this + 5) = &SystemSettings::RadialControllerSettings::CDevicesRadialControllerGlobalToolSlot::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>>'};
+  return this;
+}

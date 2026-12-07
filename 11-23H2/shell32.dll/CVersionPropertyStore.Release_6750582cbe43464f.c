@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?Release@CVersionPropertyStore@@UEAAKXZ
+ * Callers:
+ *     ?Release@CVersionPropertyStore@@W7EAAKXZ
+ *     ?Release@CVersionPropertyStore@@WBA@EAAKXZ
+ *     ?Release@CVersionPropertyStore@@WBI@EAAKXZ
+ * Callees:
+ *     ??3@YAXPEAX_K@Z
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CVersionPropertyStore::Release(CVersionPropertyStore *this)
+{
+  unsigned __int32 v2; // edi
+
+  v2 = _InterlockedDecrement((volatile signed __int32 *)this + 8);
+  if ( !v2 && this )
+  {
+    *(_QWORD *)this = &CVersionPropertyStore::`vftable'{for `IInitializeWithFile'};
+    *((_QWORD *)this + 1) = &CVersionPropertyStore::`vftable'{for `IPropertyStore'};
+    *((_QWORD *)this + 2) = &CVersionPropertyStore::`vftable'{for `IObjectWithClassIdentity'};
+    *((_QWORD *)this + 3) = &CVersionPropertyStore::`vftable'{for `IPropertyStoreCapabilities'};
+    LocalFree(*((HLOCAL *)this + 5));
+    *((_QWORD *)this + 5) = 0LL;
+    LocalFree(*((HLOCAL *)this + 6));
+    *((_QWORD *)this + 6) = 0LL;
+    operator delete(this);
+  }
+  return v2;
+}

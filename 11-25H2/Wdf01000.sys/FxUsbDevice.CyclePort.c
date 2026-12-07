@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?CyclePort@FxUsbDevice@@QEAAJXZ
+ * Callers:
+ *     imp_WdfUsbTargetDeviceCyclePortSynchronously
+ * Callees:
+ *     ??0FxIoContext@@QEAA@XZ
+ *     ??0FxSyncRequest@@QEAA@PEAU_FX_DRIVER_GLOBALS@@PEAUFxRequestContext@@PEAUWDFREQUEST__@@@Z
+ *     ??1FxIoContext@@UEAA@XZ
+ *     ??1FxSyncRequest@@UEAA@XZ
+ *     ?CancelSentIo@FxUsbDevice@@QEAAXXZ
+ *     ?FormatCycleRequest@FxUsbDevice@@QEAAJPEAVFxRequestBase@@@Z
+ *     ?SubmitSyncRequestIgnoreTargetState@FxIoTarget@@QEAAJPEAVFxRequestBase@@PEAU_WDF_REQUEST_SEND_OPTIONS@@@Z
+ */
+
+__int64 __fastcall FxUsbDevice::CyclePort(FxUsbDevice *this)
+{
+  __int64 v2; // rdx
+  int v3; // edi
+  unsigned __int8 v4; // r8
+  FxIoContext context; // [rsp+20h] [rbp-1E8h] BYREF
+  FxSyncRequest request; // [rsp+D0h] [rbp-138h] BYREF
+
+  FxIoContext::FxIoContext(&context);
+  FxSyncRequest::FxSyncRequest(&request, this->m_Globals, &context, 0LL);
+  v3 = FxUsbDevice::FormatCycleRequest(this, request.m_TrueRequest);
+  if ( v3 >= 0 )
+  {
+    FxUsbDevice::CancelSentIo(this, v2, v4);
+    v3 = FxIoTarget::SubmitSyncRequestIgnoreTargetState(this, request.m_TrueRequest, 0LL);
+  }
+  FxSyncRequest::~FxSyncRequest(&request);
+  FxIoContext::~FxIoContext(&context);
+  return (unsigned int)v3;
+}

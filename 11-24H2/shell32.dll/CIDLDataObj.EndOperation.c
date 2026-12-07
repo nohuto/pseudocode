@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?EndOperation@CIDLDataObj@@UEAAJJPEAUIBindCtx@@K@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CIDLDataObj::EndOperation(CIDLDataObj *this, __int64 a2, struct IBindCtx *a3)
+{
+  *((_BYTE *)this + 57) = 0;
+  return 0LL;
+}

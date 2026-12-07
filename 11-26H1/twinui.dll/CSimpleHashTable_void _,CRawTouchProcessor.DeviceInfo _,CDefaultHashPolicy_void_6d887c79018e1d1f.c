@@ -1,0 +1,57 @@
+/*
+ * XREFs of ?s_LookupEntry@?$CSimpleHashTable@PEAXPEAUDeviceInfo@CRawTouchProcessor@@V?$CDefaultHashPolicy@PEAX@@V?$CDefaultKeyCompare@PEAX@@VCDefaultResizePolicy@@VCDefaultRehashPolicy@@@@CAAEAVHashBucket@1@PEAV21@IAEBQEAX@Z
+ * Callers:
+ *     ?_AddUpdateItem@?$CSimpleHashTable@PEAXPEAUDeviceInfo@CRawTouchProcessor@@V?$CDefaultHashPolicy@PEAX@@V?$CDefaultKeyCompare@PEAX@@VCDefaultResizePolicy@@VCDefaultRehashPolicy@@@@AEAAJHAEBQEAXAEBQEAUDeviceInfo@CRawTouchProcessor@@PEAPEAU23@@Z
+ *     ?_RehashTable@?$CSimpleHashTable@PEAXPEAUDeviceInfo@CRawTouchProcessor@@V?$CDefaultHashPolicy@PEAX@@V?$CDefaultKeyCompare@PEAX@@VCDefaultResizePolicy@@VCDefaultRehashPolicy@@@@AEAAJI@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CSimpleHashTable<void *,CRawTouchProcessor::DeviceInfo *,CDefaultHashPolicy<void *>,CDefaultKeyCompare<void *>,CDefaultResizePolicy,CDefaultRehashPolicy>::s_LookupEntry(
+        __int64 a1,
+        unsigned int a2,
+        _QWORD *a3)
+{
+  unsigned int v5; // eax
+  unsigned __int64 i; // r11
+  int v7; // r10d
+  __int64 v8; // rdx
+  unsigned int v9; // ecx
+  int v10; // eax
+
+  v5 = 314159269;
+  for ( i = 0LL; i < 8; ++i )
+  {
+    v7 = *((unsigned __int8 *)a3 + i);
+    v5 ^= (v5 >> 2) + 2080 * v5 + v7;
+  }
+  v8 = (v5 & 0x7FFFFFFF) % a2;
+  v9 = -1;
+  while ( 1 )
+  {
+    v10 = *(_DWORD *)(a1 + 24 * v8);
+    if ( v10 == 2 )
+    {
+      if ( v9 == -1 )
+      {
+        v9 = v8;
+      }
+      goto LABEL_14;
+    }
+    if ( !v10 )
+    {
+      break;
+    }
+    if ( v10 == 1 && *(_QWORD *)(a1 + 24 * v8 + 8) == *a3 )
+    {
+      return a1 + 24 * v8;
+    }
+LABEL_14:
+    v8 = ((int)v8 + 1) % a2;
+  }
+  if ( v9 != -1 )
+  {
+    v8 = v9;
+  }
+  return a1 + 24 * v8;
+}

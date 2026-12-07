@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??0logic_error@std@@QEAA@AEBV01@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0exception@std@@QEAA@AEBV01@@Z
+ */
+
+std::logic_error *__fastcall std::logic_error::logic_error(
+        std::logic_error *this,
+        const struct std::logic_error *a2,
+        __int64 a3)
+{
+  std::exception::exception(this, a2, a3);
+  *(_QWORD *)this = &std::bad_alloc::`vftable';
+  return this;
+}

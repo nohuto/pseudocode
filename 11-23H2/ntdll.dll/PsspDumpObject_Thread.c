@@ -1,0 +1,39 @@
+/*
+ * XREFs of PsspDumpObject_Thread
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ZwQueryInformationThread
+ */
+
+NTSTATUS __fastcall PsspDumpObject_Thread(
+        HANDLE ThreadHandle,
+        char *ThreadInformation,
+        unsigned int a3,
+        ULONG *ReturnLength)
+{
+  NTSTATUS result; // eax
+
+  *ReturnLength = 0;
+  if ( a3 < 0x38 )
+  {
+    return STATUS_BUFFER_TOO_SMALL;
+  }
+  result = ZwQueryInformationThread(ThreadHandle, ThreadBasicInformation, ThreadInformation, 0x30u, ReturnLength);
+  if ( result < 0
+    || (result = ZwQueryInformationThread(
+                   ThreadHandle,
+                   ThreadQuerySetWin32StartAddress,
+                   ThreadInformation + 48,
+                   8u,
+                   0LL),
+        result < 0) )
+  {
+    *ReturnLength = 0;
+  }
+  else
+  {
+    *ReturnLength += 8;
+  }
+  return result;
+}

@@ -1,0 +1,62 @@
+/*
+ * XREFs of NtDeleteBootEntry
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie
+ *     ExAcquireFastMutexUnsafe
+ *     ExReleaseFastMutexUnsafe
+ *     IoGetEnvironmentVariableEx
+ *     IoSetEnvironmentVariableEx
+ *     KeLeaveCriticalRegion
+ *     PsIsCurrentThreadInServerSilo
+ *     SeSinglePrivilegeCheck
+ *     swprintf_s
+ */
+
+NTSTATUS NtDeleteBootEntry(ULONG Id)
+{
+  KPROCESSOR_MODE PreviousMode; // dl
+  struct _KTHREAD *CurrentThread; // rax
+  NTSTATUS EnvironmentVariable; // edi
+  int v6; // [rsp+30h] [rbp-38h] BYREF
+  wchar_t Dst[12]; // [rsp+38h] [rbp-30h] BYREF
+
+  if ( dword_140EFF310 == 2 && !PsIsCurrentThreadInServerSilo() )
+  {
+    if ( Id > 0xFFFF )
+    {
+      return STATUS_INVALID_PARAMETER;
+    }
+    PreviousMode = KeGetCurrentThread()->PreviousMode;
+    if ( PreviousMode && !SeSinglePrivilegeCheck(SeSystemEnvironmentPrivilege, PreviousMode) )
+    {
+      return STATUS_PRIVILEGE_NOT_HELD;
+    }
+    CurrentThread = KeGetCurrentThread();
+    --CurrentThread->KernelApcDisable;
+    ExAcquireFastMutexUnsafe(&ExpEnvironmentLock);
+    swprintf_s(Dst, 9uLL, L"Boot%04X", Id);
+    v6 = 0;
+    EnvironmentVariable = IoGetEnvironmentVariableEx(Dst, (__int64)&EfiBootVariablesGuid, 0LL, &v6, 0LL);
+    if ( EnvironmentVariable == STATUS_VARIABLE_NOT_FOUND )
+    {
+      if ( ((2 * ((Id | (2 * Id)) & 0xC4444444)) & Id) == 0 )
+      {
+LABEL_14:
+        ExReleaseFastMutexUnsafe(&ExpEnvironmentLock);
+        KeLeaveCriticalRegion();
+        return EnvironmentVariable;
+      }
+      swprintf_s(Dst, 9uLL, L"Boot%04x", Id);
+      v6 = 0;
+      EnvironmentVariable = IoGetEnvironmentVariableEx(Dst, (__int64)&EfiBootVariablesGuid, 0LL, &v6, 0LL);
+    }
+    if ( !EnvironmentVariable || EnvironmentVariable == STATUS_BUFFER_TOO_SMALL )
+    {
+      EnvironmentVariable = IoSetEnvironmentVariableEx(Dst, (__int64)&EfiBootVariablesGuid, 0LL, 0, 1);
+    }
+    goto LABEL_14;
+  }
+  return STATUS_NOT_IMPLEMENTED;
+}

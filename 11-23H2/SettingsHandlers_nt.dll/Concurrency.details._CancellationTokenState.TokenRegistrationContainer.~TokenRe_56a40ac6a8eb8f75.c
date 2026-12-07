@@ -1,0 +1,24 @@
+/*
+ * XREFs of ??1TokenRegistrationContainer@_CancellationTokenState@details@Concurrency@@QEAA@XZ
+ * Callers:
+ *     ??1_CancellationTokenState@details@Concurrency@@UEAA@XZ
+ *     ?_Cancel@_CancellationTokenState@details@Concurrency@@QEAAXXZ
+ *     _Concurrency::details::_CancellationTokenState::_Cancel_::_1_::dtor$0
+ * Callees:
+ *     ??3@YAXPEAX_K@Z
+ */
+
+void __fastcall Concurrency::details::_CancellationTokenState::TokenRegistrationContainer::~TokenRegistrationContainer(
+        Concurrency::details::_CancellationTokenState::TokenRegistrationContainer *this)
+{
+  _QWORD *v1; // rbx
+  void *v2; // rcx
+
+  v1 = *(_QWORD **)this;
+  while ( v1 )
+  {
+    v2 = v1;
+    v1 = (_QWORD *)v1[1];
+    operator delete(v2);
+  }
+}

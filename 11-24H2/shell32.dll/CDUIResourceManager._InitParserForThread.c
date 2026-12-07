@@ -1,0 +1,66 @@
+/*
+ * XREFs of ?_InitParserForThread@CDUIResourceManager@@AEAAJXZ
+ * Callers:
+ *     ?InitThread@CDUIResourceManager@@QEAAJIW4DUI_RESOURCE_MANAGER_INIT_FLAGS@@@Z
+ * Callees:
+ *     ??3CZeroInitNew@@SAXPEAX@Z
+ *     ?allocate@heap_allocator@details@wil@@SAPEAX_K@Z
+ *     ?DUI_CreateParserFromResource@@YAJPEAUHINSTANCE__@@IW4DUI_PARSER_LOAD_FLAGS@@W4DEVICE_SCALE_FACTOR@@PEAUHWND__@@PEAPEAVDUIXmlParser@DirectUI@@@Z
+ *     ?GetResourceId@CDUIResourceManager@@AEAAIXZ
+ */
+
+__int64 __fastcall CDUIResourceManager::_InitParserForThread(CDUIResourceManager *this)
+{
+  DWORD v2; // ecx
+  int v3; // ebx
+  _DWORD *Value; // rax
+  _DWORD *v5; // rsi
+  HWND v6; // rbx
+  enum DEVICE_SCALE_FACTOR v7; // edi
+  __int16 ResourceId; // ax
+  __int64 v9; // r9
+  struct DirectUI::DUIXmlParser *v11; // [rsp+40h] [rbp+8h] BYREF
+
+  v2 = *((_DWORD *)this + 4);
+  if ( v2 == -1 )
+  {
+    return (unsigned int)-2147467259;
+  }
+  else
+  {
+    v3 = 0;
+    Value = TlsGetValue(v2);
+    if ( Value )
+    {
+      ++Value[2];
+    }
+    else
+    {
+      v5 = wil::details::heap_allocator::allocate(0x10uLL);
+      if ( v5 )
+      {
+        v11 = 0LL;
+        v6 = (HWND)*((_QWORD *)this + 9);
+        v7 = *((_DWORD *)this + 2);
+        ResourceId = CDUIResourceManager::GetResourceId(this);
+        v3 = DUI_CreateParserFromResource((__int64)&_ImageBase, ResourceId, v7, v9, v6, &v11);
+        if ( v3 >= 0 )
+        {
+          *(_QWORD *)v5 = v11;
+          v5[2] = 1;
+          if ( TlsSetValue(*((_DWORD *)this + 4), v5) )
+          {
+            return 0;
+          }
+          v3 = -2147467259;
+          DirectUI::DUIXmlParser::Destroy((__int64)v11);
+        }
+        CZeroInitNew::operator delete(v5);
+        TlsSetValue(*((_DWORD *)this + 4), 0LL);
+        return (unsigned int)v3;
+      }
+      return (unsigned int)-2147024882;
+    }
+  }
+  return (unsigned int)v3;
+}

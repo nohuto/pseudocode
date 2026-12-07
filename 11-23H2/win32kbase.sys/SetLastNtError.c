@@ -1,0 +1,20 @@
+/*
+ * XREFs of SetLastNtError
+ * Callers:
+ *     NtUserEnumDisplayMonitors
+ *     NtUserGetAsyncKeyState
+ *     NtUserGetInputContainerId
+ *     NtUserInitializeInputDeviceInjection
+ *     NtUserSetAdditionalForegroundBoostProcesses
+ *     NtUserSystemParametersInfo
+ * Callees:
+ *     UserSetLastError
+ */
+
+_NT_TIB *__fastcall SetLastNtError(NTSTATUS a1)
+{
+  ULONG v1; // eax
+
+  v1 = RtlNtStatusToDosError(a1);
+  return UserSetLastError(v1);
+}

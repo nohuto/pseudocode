@@ -1,0 +1,68 @@
+/*
+ * XREFs of ?SetAllChannelVolumeLevelScalar@CBluetoothVolumeInterceptor@BluetoothControls@@UEAAJIPEBMPEBU_GUID@@PEAH@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$com_ptr_t@UIHolographicDisplay@Holographic@Graphics@Windows@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ
+ *     ??1?$com_ptr_t@VCAudioPumpDspResourceTracker@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?TryGetOwner@CBluetoothVolumeInterceptor@BluetoothControls@@AEBAJAEAV?$com_ptr_t@VBluetoothVolumeAndMute@BluetoothControls@@Uerr_exception_policy@wil@@@wil@@@Z
+ *     ?TryGetTargetedVolumeControl@BluetoothVolumeAndMute@BluetoothControls@@QEAAJAEAV?$com_ptr_t@VIVolumeControlHandler@@Uerr_exception_policy@wil@@@wil@@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall BluetoothControls::CBluetoothVolumeInterceptor::SetAllChannelVolumeLevelScalar(
+        BluetoothControls::CBluetoothVolumeInterceptor *this,
+        unsigned int a2,
+        const float *a3,
+        const struct _GUID *a4,
+        int *a5)
+{
+  int Owner; // eax
+  unsigned int v9; // ebx
+  int TargetedVolumeControl; // eax
+  __int64 v12; // [rsp+30h] [rbp-18h] BYREF
+  volatile signed __int32 *v13[2]; // [rsp+38h] [rbp-10h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+
+  v13[0] = 0LL;
+  Owner = BluetoothControls::CBluetoothVolumeInterceptor::TryGetOwner((__int64)this, v13);
+  v9 = Owner;
+  if ( Owner >= 0 )
+  {
+    v12 = 0LL;
+    TargetedVolumeControl = BluetoothControls::BluetoothVolumeAndMute::TryGetTargetedVolumeControl(
+                              (__int64)v13[0],
+                              &v12);
+    v9 = TargetedVolumeControl;
+    if ( TargetedVolumeControl >= 0 )
+    {
+      v9 = (*(__int64 (__fastcall **)(__int64, _QWORD, const float *, const struct _GUID *, int *))(*(_QWORD *)v12
+                                                                                                  + 208LL))(
+             v12,
+             a2,
+             a3,
+             a4,
+             a5);
+    }
+    else
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        1232LL,
+        (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\bluetoothcontrols.cpp",
+        (const char *)(unsigned int)TargetedVolumeControl);
+    }
+    wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>(&v12);
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      1229LL,
+      (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\bluetoothcontrols.cpp",
+      (const char *)(unsigned int)Owner);
+  }
+  wil::com_ptr_t<CAudioPumpDspResourceTracker,wil::err_returncode_policy>::~com_ptr_t<CAudioPumpDspResourceTracker,wil::err_returncode_policy>(v13);
+  return v9;
+}

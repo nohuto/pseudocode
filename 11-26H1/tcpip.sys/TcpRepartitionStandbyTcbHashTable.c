@@ -1,0 +1,56 @@
+/*
+ * XREFs of TcpRepartitionStandbyTcbHashTable
+ * Callers:
+ *     TcpRepartitionHashTables
+ * Callees:
+ *     TcpGetPartitionFromKey
+ */
+
+void __fastcall TcpRepartitionStandbyTcbHashTable(unsigned __int16 a1, char a2)
+{
+  __int64 v3; // rdi
+  _RTL_DYNAMIC_HASH_TABLE *v4; // rsi
+  _RTL_DYNAMIC_HASH_TABLE *v5; // rsi
+  PRTL_DYNAMIC_HASH_TABLE_ENTRY v6; // rax
+  _RTL_DYNAMIC_HASH_TABLE_ENTRY *v7; // rbx
+  char *PartitionFromKey; // rbp
+  _RTL_DYNAMIC_HASH_TABLE *v9; // rcx
+  _RTL_DYNAMIC_HASH_TABLE_ENUMERATOR Enumerator; // [rsp+20h] [rbp-58h] BYREF
+
+  memset(&Enumerator, 0, sizeof(Enumerator));
+  v3 = 192LL * a1;
+  if ( a2 )
+  {
+    v4 = *(_RTL_DYNAMIC_HASH_TABLE **)((char *)PartitionTable + v3 + 16);
+  }
+  else
+  {
+    v4 = *(_RTL_DYNAMIC_HASH_TABLE **)((char *)PartitionTable + v3 + 8);
+  }
+  v5 = v4 + 2;
+  RtlInitEnumerationHashTable(v5, &Enumerator);
+  while ( 1 )
+  {
+    v6 = RtlEnumerateEntryHashTable(v5, &Enumerator);
+    v7 = v6;
+    if ( !v6 )
+    {
+      break;
+    }
+    PartitionFromKey = TcpGetPartitionFromKey(v6->Signature);
+    if ( PartitionFromKey != (char *)PartitionTable + v3 )
+    {
+      RtlRemoveEntryHashTable(v5, v7, 0LL);
+      if ( a2 )
+      {
+        v9 = (_RTL_DYNAMIC_HASH_TABLE *)*((_QWORD *)PartitionFromKey + 2);
+      }
+      else
+      {
+        v9 = (_RTL_DYNAMIC_HASH_TABLE *)*((_QWORD *)PartitionFromKey + 1);
+      }
+      RtlInsertEntryHashTable(v9 + 2, v7, v7->Signature, 0LL);
+    }
+  }
+  RtlEndEnumerationHashTable(v5, &Enumerator);
+}

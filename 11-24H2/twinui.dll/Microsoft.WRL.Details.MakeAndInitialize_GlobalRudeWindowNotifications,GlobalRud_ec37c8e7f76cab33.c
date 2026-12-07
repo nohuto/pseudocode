@@ -1,0 +1,44 @@
+/*
+ * XREFs of ??$MakeAndInitialize@VGlobalRudeWindowNotifications@@V1@AEAK@Details@WRL@Microsoft@@YAJPEAPEAVGlobalRudeWindowNotifications@@AEAK@Z
+ * Callers:
+ *     ?GlobalRudeWindowNotifications_CreateInstance@@YAJKAEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     ??0GlobalRudeWindowNotifications@@QEAA@XZ
+ *     ??1?$MakeAllocator@VSttExperienceManagerFactory@@@Details@WRL@Microsoft@@QEAA@XZ
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ?InternalRelease@?$ComPtr@VGlobalRudeWindowNotifications@@@WRL@Microsoft@@IEAAKXZ
+ *     ?SafeUnknownIncrementReference@Details@WRL@Microsoft@@YAKAECJ@Z
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<GlobalRudeWindowNotifications,GlobalRudeWindowNotifications,unsigned long &>(
+        _QWORD *a1,
+        _DWORD *a2)
+{
+  void *v4; // rax
+  GlobalRudeWindowNotifications *v6; // rax
+  volatile int *v7; // rdx
+  __int64 v8; // r8
+  void *v9; // [rsp+30h] [rbp+8h] BYREF
+  GlobalRudeWindowNotifications *v10; // [rsp+40h] [rbp+18h] BYREF
+  void *v11; // [rsp+48h] [rbp+20h]
+
+  *a1 = 0LL;
+  v4 = operator new(112LL, (const struct std::nothrow_t *)&std::nothrow);
+  v9 = v4;
+  v10 = (GlobalRudeWindowNotifications *)v4;
+  if ( !v4 )
+  {
+    return 2147942414LL;
+  }
+  v11 = v4;
+  v6 = GlobalRudeWindowNotifications::GlobalRudeWindowNotifications((GlobalRudeWindowNotifications *)v4);
+  v10 = v6;
+  v9 = 0LL;
+  *((_DWORD *)v6 + 26) = *a2;
+  Microsoft::WRL::Details::SafeUnknownIncrementReference((GlobalRudeWindowNotifications *)((char *)v6 + 52), v7);
+  *a1 = v8;
+  Microsoft::WRL::ComPtr<GlobalRudeWindowNotifications>::InternalRelease((volatile int **)&v10);
+  Microsoft::WRL::Details::MakeAllocator<SttExperienceManagerFactory>::~MakeAllocator<SttExperienceManagerFactory>(&v9);
+  return 0LL;
+}

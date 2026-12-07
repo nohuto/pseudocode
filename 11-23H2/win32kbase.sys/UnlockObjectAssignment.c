@@ -1,0 +1,23 @@
+/*
+ * XREFs of UnlockObjectAssignment
+ * Callers:
+ *     DestroyProcessInfo
+ *     HMFreeObject
+ *     UserDeleteW32Thread
+ *     xxxDestroyThreadInfo
+ * Callees:
+ *     <none>
+ */
+
+void *__fastcall UnlockObjectAssignment(void **a1)
+{
+  void *result; // rax
+
+  result = *a1;
+  if ( *a1 )
+  {
+    *a1 = 0LL;
+    return (void *)ObfDereferenceObject(result);
+  }
+  return result;
+}

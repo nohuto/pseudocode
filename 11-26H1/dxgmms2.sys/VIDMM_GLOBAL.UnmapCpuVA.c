@@ -1,0 +1,18 @@
+/*
+ * XREFs of ?UnmapCpuVA@VIDMM_GLOBAL@@SAXPEAVVIDMM_DEVICE@@PEAUVIDMM_MONITORED_FENCE_STORAGE@@@Z
+ * Callers:
+ *     VidMmUnmapCpuVA
+ * Callees:
+ *     ?UnmapCpuVA@VIDMM_FENCE_STORAGE_PAGE@@QEAAXPEAVVIDMM_DEVICE@@PEAUVIDMM_MONITORED_FENCE_STORAGE@@@Z
+ */
+
+void __fastcall VIDMM_GLOBAL::UnmapCpuVA(
+        struct VIDMM_DEVICE *a1,
+        VIDMM_FENCE_STORAGE_PAGE **a2,
+        struct VIDMM_MONITORED_FENCE_STORAGE *a3)
+{
+  if ( *a2 )
+  {
+    VIDMM_FENCE_STORAGE_PAGE::UnmapCpuVA(*a2, a1, a3);
+  }
+}

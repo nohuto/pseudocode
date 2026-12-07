@@ -1,0 +1,477 @@
+/*
+ * XREFs of ExAcquireSpinLockExclusive
+ * Callers:
+ *     ?SmCompressCtxBalancerThread@?$SMKM_STORE_MGR@USM_TRAITS@@@@SAXPEAX@Z
+ *     ?SmCompressCtxCompleteEntry@?$SMKM_STORE_MGR@USM_TRAITS@@@@SAXPEAU_SM_COMPRESS_THREAD_CTX@1@PEAU_SM_WORK_ITEM@1@KKJ@Z
+ *     ?SmCompressCtxProcessEntry@?$SMKM_STORE_MGR@USM_TRAITS@@@@SAXPEAU_SM_COMPRESS_THREAD_CTX@1@PEAU_SM_COMPRESS_ENTRY@1@@Z
+ *     ?SmCompressCtxProcessReadyQueue@?$SMKM_STORE_MGR@USM_TRAITS@@@@SAXPEAU_SM_COMPRESS_CONTEXT@1@PEAU1@E@Z
+ *     ?SmCompressCtxQueueEntries@?$SMKM_STORE_MGR@USM_TRAITS@@@@SAXPEAU_SM_COMPRESS_CONTEXT@1@PEAU_PF_QUEUE@@@Z
+ *     ?SmCompressCtxUpdatePriority@?$SMKM_STORE_MGR@USM_TRAITS@@@@SAXPEAU_SM_COMPRESS_CONTEXT@1@J@Z
+ *     ?SmCompressCtxWorkerThread@?$SMKM_STORE_MGR@USM_TRAITS@@@@SAXPEAX@Z
+ *     ?SmpPageEvict@?$SMKM_STORE_MGR@USM_TRAITS@@@@SAKPEAU1@PEAT_SM_PAGE_KEY@@KPEAX@Z
+ *     ?SmStUnmapVirtualRegion@?$SMKM_STORE@USM_TRAITS@@@@SAXPEAU1@KKKPEAXK@Z
+ *     EtwpRegisterPartitionPages
+ *     EtwpUnregisterPartitionPages
+ *     ExCompareExchangeCallBack
+ *     ExDeleteResourceLite
+ *     ExGetBigPoolInfo
+ *     ExpAddResourceToSystemResourceList
+ *     FlushLookUpTableBucket
+ *     HalpBuddyAllocatorAllocateLogicalAddress
+ *     HalpNumaAddRangeProximity
+ *     HalpUpdateCoolingPacket
+ *     IommupDomainAttachPasidDevice
+ *     IommupDomainDetachPasidDevice
+ *     IopMcAddMdlPagesToTable
+ *     IopMcRemoveMdlPagesFromTable
+ *     IoSetDiskIoAttributionOnProcess
+ *     IoStartDiskIoAttributionForContext
+ *     IoStopDiskIoAttributionForContext
+ *     MiAddMdlTracker
+ *     MiAddPageToInsertList
+ *     MiAddPartitionHugeRange
+ *     MiAddPrivateFixupEntryForSystemImage
+ *     MiAddViewsForSection
+ *     MiAdjustModifiedPageLoad
+ *     MiAllocateBadPagesForMdl
+ *     MiAllocateCombineBlock
+ *     MiAllocateEngineDescriptor
+ *     MiAllocateLargeProcessPagesFromCache
+ *     MiAllocatePartitionId
+ *     MiAllowWorkingSetExpansion
+ *     MiAppendSubsectionChain
+ *     MiApplyCommitDelay
+ *     MiAskKeToOutswapProcess
+ *     MiAsyncSlabReplenish
+ *     MiAttachThreadDone
+ *     MiAttemptPageFileReduction
+ *     MiBackgroundZeroComplete
+ *     MiBackgroundZeroNodePages
+ *     MiBackgroundZeroTimerExpired
+ *     MiBadPageSignaler
+ *     MiBroadcastPeriodicEventToChildPartitions
+ *     MiBuildReservationCluster
+ *     MiCanFileBeTruncatedInternal
+ *     MiChangePagingFileMaximum
+ *     MiChangingSubsectionProtos
+ *     MiCheckAndUpdatePagingFileMinimum
+ *     MiCheckControlArea
+ *     MiCheckFreeModifiedReservations
+ *     MiCheckLostBadPageNode
+ *     MiCheckPageFileMapping
+ *     MiCheckProcessorPteCache
+ *     MiCheckPurgeAndUpMapCount
+ *     MiCheckZeroFreeRebalance
+ *     MiCleanSection
+ *     MiClearPartitionPageBitMap
+ *     MiClearVadTrimBehind
+ *     MiClearZeroContextForceCalibration
+ *     MiCombiningInProgress
+ *     MiComputeAgingNeed
+ *     MiComputeCacheAttributeSpeeds
+ *     MiComputeCommitThresholds
+ *     MiComputeFlushRange
+ *     MiComputeNodeMemory
+ *     MiComputeSystemTrimCriteria
+ *     MiComputeUnusedSegmentReduction
+ *     MiConsumeOverCommit
+ *     MiContractPagingFiles
+ *     MiCreateFileOnlyImageFixupExtents
+ *     MiCreateKernelStackNode
+ *     MiCreateNewProcessTopLevelMappings
+ *     MiCreateProcessLargePageCacheAnchor
+ *     MiCreatePrototypePtes
+ *     MiDbgCompactPatchTable
+ *     MiDecrementLargeSubsections
+ *     MiDecrementModifiedWriteCount
+ *     MiDecrementSubsection
+ *     MiDeleteActiveTrimView
+ *     MiDeleteCachedEntries
+ *     MiDeleteCachedSubsection
+ *     MiDeleteCachedSubsections
+ *     MiDeleteControlArea
+ *     MiDeleteControlAreaList
+ *     MiDeleteDeleteOnCloseSubsections
+ *     MiDeleteFinalPageTables
+ *     MiDeleteFixupExtents
+ *     MiDeleteHardwareAccelerators
+ *     MiDeleteKernelStackNode
+ *     MiDeletePendingBadPageNodesAwaitingDeleteList
+ *     MiDeleteProcessLargePageCache
+ *     MiDeleteSegmentPages
+ *     MiDeleteSlabEntriesForIdentity
+ *     MiDeleteStaleCacheMaps
+ *     MiDeleteSubsectionPages
+ *     MiDeleteThreadContext
+ *     MiDeleteUnmappedSystemCacheViews
+ *     MiDereferenceAccelerator
+ *     MiDereferenceAnyActiveHugeContext
+ *     MiDereferenceControlArea
+ *     MiDereferenceControlAreaBySection
+ *     MiDereferenceControlAreaPfnList
+ *     MiDereferencePageRuns
+ *     MiDereferenceSegmentThread
+ *     MiDerefPageFileSpaceBitmaps
+ *     MiDrainControlAreaWrites
+ *     MiDrainCrossPartitionUsage
+ *     MiEmptyAccessLogs
+ *     MiEmptyThisWorkingSet
+ *     MiEnableImageDirectMap
+ *     MiEnforcePartitionAffinity
+ *     MiEnumeratePartitionBadPages
+ *     MiExpandPtes
+ *     MiFindFreePageFileSpace
+ *     MiFindPageFileWriteCluster
+ *     MiFinishPageFileExtension
+ *     MiFlushAcquire
+ *     MiFlushRelease
+ *     MiFlushSection
+ *     MiFreeCombineBlock
+ *     MiFreeCombinePool
+ *     MiFreeDanglingProtos
+ *     MiFreeDeferredAcceleratorPool
+ *     MiFreeHardwareDescriptor
+ *     MiFreeLargeProcessPagesToCache
+ *     MiFreePartitionId
+ *     MiFreePrivateFixupEntryForSystemImage
+ *     MiFreeProcessLargePageCache
+ *     MiFreeSlabEntries
+ *     MiFreeUltraMapping
+ *     MiGatherMappedPages
+ *     MiGetAllSubsectionCharges
+ *     MiGetBackgroundHugePageToZero
+ *     MiGetCachedPoolPages
+ *     MiGetCrossPartitionCharges
+ *     MiGetFileOnlyPagesToReap
+ *     MiGetSubsectionContents
+ *     MiGetUltraMdlContext
+ *     MiHandlePageFileSizeChanges
+ *     MiHotRemoveHugeRange
+ *     MiImageUnused
+ *     MiIncreaseCommitLimits
+ *     MiIncrementLargeSubsections
+ *     MiInitializeBootProcess
+ *     MiInitializeHugePfnDatabase
+ *     MiInitializeNonPagedPoolThresholds
+ *     MiInitializeSlabAllocator
+ *     MiInitializeWorkingSetManagerParameters
+ *     MiInsertDanglingProtos
+ *     MiInsertInSystemSpace
+ *     MiInsertMappingNode
+ *     MiInsertNewCombineBlocks
+ *     MiInsertNewProcess
+ *     MiInsertNewZeroThread
+ *     MiInsertPageFileMemoryExtents
+ *     MiInsertPteTracker
+ *     MiInsertSlabEntry
+ *     MiInsertSubsectionNode
+ *     MiInsertVad
+ *     MiInsertVadEvent
+ *     MiIssuePageExtendRequest
+ *     MiIssueSegmentDereferenceWork
+ *     MiLateInitializeSystemCache
+ *     MiLockCloneDescriptorTreeExclusive
+ *     MiLockControlAreaSectionExtend
+ *     MiLockPageToZero
+ *     MiLockPartitionPair
+ *     MiLockVadTree
+ *     MiMakePartitionActive
+ *     MiMakeSystemRangeAvailable
+ *     MiMakeUnusedSegmentDeleteOnClose
+ *     MiManagePartitionCharges
+ *     MiManageUltraSpacePageTable
+ *     MiMapMdlWithLargePages
+ *     MiMapPageFileHash
+ *     MiMarkPxeAsShadowed
+ *     MiMarkSystemVaAllocated
+ *     MiMergeCalibrationResults
+ *     MiMergeCopyExtents
+ *     MiMergeNewProcessAffinity
+ *     MiMergePageNodes
+ *     MiModwriterConfigureMode
+ *     MiModwriterConfirmMdl
+ *     MiNotifyUserOfLostData
+ *     MiObtainDynamicVa
+ *     MiObtainSystemCacheView
+ *     MiOutlawInswaps
+ *     MiPageFileNoFreeSpace
+ *     MiPartitionDeleteMemoryNode
+ *     MiPartitionTrimmedEnough
+ *     MiPartitionUpdateFlags
+ *     MiPerformMemoryChange
+ *     MiPostInsertVad
+ *     MiPrepareDataFileSubsectionForDeletion
+ *     MiPrepareEnclaveMetadataPage
+ *     MiPrepareSegmentForDeletion
+ *     MiPrepareToFlushSubsection
+ *     MiPreserveBootDecisions
+ *     MiProcessDeleteOnClose
+ *     MiProcessingPageExtendComplete
+ *     MiProtectPageListLocks
+ *     MiPruneProcessLargePageCaches
+ *     MiPruneUnusedList
+ *     MiPulseCommitSignal
+ *     MiPurgeSubsection
+ *     MiQueueControlAreaDelete
+ *     MiQueuePageFileExtension
+ *     MiReapFileOnlyPfns
+ *     MiRebalanceZeroFreeLists
+ *     MiReclaimUnusedUltraMdlMaps
+ *     MiReduceCommitLimits
+ *     MiReferenceAccelerator
+ *     MiReferenceActiveSubsection
+ *     MiReferenceControlArea
+ *     MiReferenceMappedControlArea
+ *     MiReferencePageRuns
+ *     MiRefPageFileSpaceBitmaps
+ *     MiRefreshBackgroundZeroingAffinity
+ *     MiReleaseControlAreaCharges
+ *     MiReleaseFaultCharges
+ *     MiReleaseFaultPte
+ *     MiReleaseImageSectionWaiters
+ *     MiReleaseNoFlushSystemCacheView
+ *     MiReleaseNonPagedResources
+ *     MiReleasePageFileInfo
+ *     MiReleaseSystemCacheView
+ *     MiReleaseWriteInProgressCharges
+ *     MiRemoveFromSystemSpace
+ *     MiRemoveLockedPageCharge
+ *     MiRemoveLockedPageChargeAndDecRef
+ *     MiRemoveMappedPtes
+ *     MiRemoveMappingNode
+ *     MiRemovePteTracker
+ *     MiRemoveSecureEntry
+ *     MiRemoveSystemCacheReferences
+ *     MiRemoveUserPhysicalPagesView
+ *     MiRemoveVadEvent
+ *     MiRemoveViewsFromSectionWithPfn
+ *     MiReplacePartitionIdBitmap
+ *     MiReplaceSystemProtoPtesNode
+ *     MiReplenishSlabAllocatorByIdentity
+ *     MiReplenishSlabAllocatorWorker
+ *     MiReplenishUltraPageTables
+ *     MiReplicatePteChange
+ *     MiReserveFaultPte
+ *     MiResumeBackgroundZeroing
+ *     MiRetryFileOnlyFailedReapPages
+ *     MiRetryNonPagedAllocation
+ *     MiReturnCommit
+ *     MiReturnCrossPartitionCharges
+ *     MiReturnCrossPartitionControlAreaCharges
+ *     MiReturnPhysicalPoolPages
+ *     MiScanPagefiles
+ *     MiScheduleZeroPageThreads
+ *     MiSectionCreated
+ *     MiSendParkedCoreUpdateToAllChildPartitions
+ *     MiSetControlAreaImageRange
+ *     MiSetControlAreaSystemVa
+ *     MiSetDeleteOnClose
+ *     MiSetDeleteOnCloseTimer
+ *     MiSetMinimumAgeRate
+ *     MiSetSubsectionBase
+ *     MiSetTrimWhileAgingState
+ *     MiSetZeroPageThreadPriority
+ *     MiSharePageAttach
+ *     MiSignalCommitSignals
+ *     MiSignalNewAcceleratorsAvailable
+ *     MiSignalNonPagedPoolWatchers
+ *     MiStoreChargeReservedPages
+ *     MiStoreCheckCompleteWriteBatch
+ *     MiStoreContractVirtualPagefileApc
+ *     MiStoreDeletePartition
+ *     MiStoreEvictPageFile
+ *     MiStoreEvictThread
+ *     MiStoreReleaseReservedPageCharges
+ *     MiStoreUpdateMemoryConditions
+ *     MiStoreWriteModifiedPagePrepare
+ *     MiStoreWriteModifiedPages
+ *     MiStrongCodeImage
+ *     MiSubsectionNeedsExtents
+ *     MiSubsectionProtosCreated
+ *     MiSyncCommitSignals
+ *     MiSystemPeriodicTick
+ *     MiTargetedPageFileReductionApc
+ *     MiTrimAllWorkingSets
+ *     MiTrimSection
+ *     MiTrimSharedPage
+ *     MiTrimViewPrepare
+ *     MiUnlinkSubsectionWaitBlock
+ *     MiUnlinkWorkingSet
+ *     MiUnlockControlAreaSectionExtend
+ *     MiUnlockFlushMdl
+ *     MiUnlockStealVm
+ *     MiUnmapMdlCommon
+ *     MiUpControlAreaRefs
+ *     MiUpdateActiveSubsection
+ *     MiUpdateAgeDistribution
+ *     MiUpdateCommitCounts
+ *     MiUpdateControlAreaCommitCount
+ *     MiUpdateEngineConfiguration
+ *     MiUpdateLargePageBitMap
+ *     MiUpdateLastSubsectionSize
+ *     MiUpdatePageFileList
+ *     MiUpdatePagingFileMinimum
+ *     MiUpdatePartitionAgeTrimConfiguration
+ *     MiUpdatePartitionMemory
+ *     MiUpdatePartitionMemoryUsage
+ *     MiUpdatePerSessionProto
+ *     MiUpdatePhysicalPages
+ *     MiUpdateSubsectionCrossPartitionRefs
+ *     MiUpdateSystemProtoPtesTree
+ *     MiWaitForAvailablePages
+ *     MiWaitForFreePage
+ *     MiWaitForInFlightAcceleratorDeletions
+ *     MiWakeAllZeroConductors
+ *     MiWakeBackgroundZeroAffinityConductors
+ *     MiWakeCommitRequest
+ *     MiWalkAllHardLimitWorkingSets
+ *     MiWalkAllWorkingSets
+ *     MiWriteComplete
+ *     MiWriteControlAreaFlags2
+ *     MiWritePageFileHash
+ *     MiWriteVadFlags2
+ *     MiZeroBootCalibratorStarted
+ *     MiZeroEngineSetOptimalCount
+ *     MiZeroNodeExiting
+ *     MiZeroPageFile
+ *     MiZeroSectionObjectPointer
+ *     MiZeroThreadEnterWaitState
+ *     MiZeroThreadStopZeroing
+ *     MmAccessFault
+ *     MmFlushImageSection
+ *     MmGetControlAreaPartition
+ *     MmInSwapWorkingSet
+ *     MmManageFaultRange
+ *     MmManagePartitionSetMemoryThresholds
+ *     MmOutSwapProcess
+ *     MmOutSwapWorkingSet
+ *     MmPurgeSection
+ *     MmQueryCommitReleaseState
+ *     MmQueryProcessWorkingSetSwapPages
+ *     MmReleaseCommitForMemResetPages
+ *     MmResourcesAvailable
+ *     MmSetAccessLogging
+ *     MmSetMemoryPriorityProcess
+ *     MmStoreFlushOutstandingEvictions
+ *     MmUnlockPages
+ *     MmUnmapViewInSystemCache
+ *     MmUpdateMdlTracker
+ *     MmUpdateMdlTrackerForMdlSwitch
+ *     MmUpdateSlabRangeType
+ *     PfSnGetFileInformation
+ *     PfSnNameQueryWorker
+ *     PfSnNameRemove
+ *     PoFxAddComponentRelation
+ *     PoFxAddDeviceRelation
+ *     PoFxIdleDevice
+ *     PoFxRegisterDripsWatchdogCallback
+ *     PoFxRemoveComponentRelation
+ *     PoFxRemoveDeviceRelation
+ *     PoFxSetComponentLatency
+ *     PoFxStartDevicePowerManagement
+ *     PopFxActivateDevice
+ *     PopFxAllocatePowerIrp
+ *     PopFxArmResidentTimer
+ *     PopFxAssignDeviceToDevNode
+ *     PopFxGetParentFxDevice
+ *     PopFxHandleReportDevicePoweredOn
+ *     PopFxIncrementDeviceSleepCount
+ *     PopFxIsDevicePotentialDripsConstraint
+ *     PopFxReleasePowerIrp
+ *     PopPepArmIdleTimer
+ *     PopPepDeviceStarted
+ *     PopPepIdleTimeoutRoutine
+ *     PopPepInitializeVetoMasks
+ *     PopPepUpdateDripsDeviceVetoMask
+ *     PopPepWaitForDeviceRelease
+ *     PsIoRateControlOverQuotaNotify
+ *     PspAddPartitionToGlobalList
+ *     PspIumFreePartitionPages
+ *     PspJobIoRateQueryHistory
+ *     PspJobIoRateVolumeEntryInsert
+ *     PspJobIoRateVolumeEntryRemove
+ *     PspJobIoRateVolumeEntryRemoveAll
+ *     PspRemovePartitionFromGlobalList
+ *     RtlpCSparseBitmapPageDecommit
+ *     RtlpHpAcquireReleaseLockExclusive
+ *     RtlpHpLfhOwnerCompact
+ *     RtlpHpLfhSlotAllocateSlow
+ *     RtlpHpSegMgrCommitInitiate
+ *     RtlpHpVsContextAllocate
+ *     RtlpHpVsSlotAllocate
+ *     RtlpHpVsSlotCompactChunks
+ *     RtlpHpVsSlotFreeList
+ *     SepCleanupMarkedForDeletionEntries
+ *     SepExpandSingletonArrays
+ *     SepInitSingletonEntry
+ *     SepSetSingletonEntry
+ *     SmAcquireReleaseCharges
+ *     SmEvictComplete
+ *     SmFpPreAllocate
+ *     SmpFpReleaseResource
+ *     SmpFpWaitForResource
+ *     SmRecordDecompressionFailureDumpPayload
+ *     ViIrpDatabaseAcquireLockExclusive
+ *     VmpFaultEntryInsert
+ *     VmpFaultEntryRemove
+ *     VmpInsertMemoryRange
+ *     VmpInvalidateSlatBatched
+ *     VmpMergeMemoryRanges
+ *     VmpPinMemoryRanges
+ *     VmpRemoveMemoryRange
+ *     VmpSplitMemoryRange
+ *     VmpUnpinMemoryRangeHelper
+ * Callees:
+ *     ExpAcquireSpinLockExclusiveAtDpcLevelInstrumented
+ *     ExpWaitForSpinLockExclusiveAndAcquire
+ *     HvlNotifyLongSpinWait
+ *     KiCheckVpBackingLongSpinWaitHypercall
+ *     KiRaiseIrqlProcessIrqlFlags
+ */
+
+KIRQL __stdcall ExAcquireSpinLockExclusive(PEX_SPIN_LOCK SpinLock)
+{
+  unsigned __int8 CurrentIrql; // di
+  unsigned int v3; // esi
+  LONG i; // edx
+
+  CurrentIrql = KeGetCurrentIrql();
+  if ( CurrentIrql != 2 )
+  {
+    __writecr8(2uLL);
+  }
+  if ( KiIrqlFlags )
+  {
+    KiRaiseIrqlProcessIrqlFlags(CurrentIrql, 2);
+  }
+  if ( (BYTE6(PerfGlobalGroupMask) & 0x21) == 0 || PopHibernateInProgress )
+  {
+    v3 = 0;
+    if ( _interlockedbittestandset(SpinLock, 0x1Fu) )
+    {
+      v3 = ExpWaitForSpinLockExclusiveAndAcquire(SpinLock, CurrentIrql);
+    }
+    for ( i = *SpinLock; (*SpinLock & 0xBFFFFFFF) != 0x80000000; i = *SpinLock )
+    {
+      if ( (i & 0x40000000) == 0 )
+      {
+        _InterlockedOr(SpinLock, 0x40000000u);
+      }
+      if ( (++v3 & HvlLongSpinCountMask) == 0
+        && (HvlEnlightenments & 0x40) != 0
+        && KiCheckVpBackingLongSpinWaitHypercall() )
+      {
+        HvlNotifyLongSpinWait(v3);
+      }
+      else
+      {
+        _mm_pause();
+      }
+    }
+  }
+  else
+  {
+    ExpAcquireSpinLockExclusiveAtDpcLevelInstrumented(SpinLock, CurrentIrql);
+  }
+  return CurrentIrql;
+}

@@ -1,0 +1,56 @@
+/*
+ * XREFs of WPP_RECORDER_AND_TRACE_SF_HL
+ * Callers:
+ *     ?DelegateDiscardMessages@@YAXPEAUtagQ@@HPEAUtagDELEGATEPOINTERMAP@@@Z
+ * Callees:
+ *     _guard_dispatch_icall
+ */
+
+NTSTATUS WPP_RECORDER_AND_TRACE_SF_HL(
+        __int64 a1,
+        char a2,
+        char a3,
+        void *a4,
+        __int64 a5,
+        __int64 a6,
+        __int64 a7,
+        __int64 a8,
+        ...)
+{
+  NTSTATUS result; // eax
+  __int64 v11; // [rsp+A0h] [rbp+48h] BYREF
+  va_list va; // [rsp+A0h] [rbp+48h]
+  va_list va1; // [rsp+A8h] [rbp+50h] BYREF
+
+  va_start(va1, a8);
+  va_start(va, a8);
+  v11 = va_arg(va1, _QWORD);
+  if ( a2 )
+  {
+    result = ((__int64 (__fastcall *)(__int64, __int64, const GUID *, __int64, __int64 *, __int64, char *, __int64, _QWORD))pfnWppTraceMessage)(
+               a1,
+               43LL,
+               &WPP_0d9e21e07fe732758cfd3f01a2f65b5a_Traceguids,
+               25LL,
+               (__int64 *)va,
+               2LL,
+               va1,
+               4LL,
+               0LL);
+  }
+  if ( a3 )
+  {
+    return WppAutoLogTrace(
+             a4,
+             4u,
+             0xAu,
+             (LPGUID)&WPP_0d9e21e07fe732758cfd3f01a2f65b5a_Traceguids,
+             0x19u,
+             va,
+             2LL,
+             va1,
+             4LL,
+             0LL);
+  }
+  return result;
+}

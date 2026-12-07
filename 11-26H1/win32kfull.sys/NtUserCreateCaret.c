@@ -1,0 +1,34 @@
+/*
+ * XREFs of NtUserCreateCaret
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$Win32HM_LockIntoThread@$0A@@@YAXPEAUtagTHREADINFO@@PEAU_HEAD@@PEAU_Win32HMThreadLockItem@@@Z
+ *     ??1?$Win32HMThreadLockAlways@UtagWND@@@@QEAA@XZ
+ *     xxxCreateCaret
+ */
+
+__int64 __fastcall NtUserCreateCaret(__int64 a1, Gre::Base *a2, int a3, int a4)
+{
+  __int64 v8; // rbx
+  __int64 v9; // rax
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  unsigned int Caret; // edi
+  __int64 *v13; // rsi
+  __int64 v14; // rdx
+  ULONG_PTR BugCheckParameter3[5]; // [rsp+20h] [rbp-28h] BYREF
+
+  v8 = EnterCrit(0LL, 0LL);
+  v9 = ValidateHwnd(a1);
+  Caret = 0;
+  v13 = (__int64 *)v9;
+  if ( v9 )
+  {
+    Win32HM_LockIntoThread<0>(v8, v9, BugCheckParameter3);
+    Caret = xxxCreateCaret(v13, a2, a3, a4);
+    Win32HMThreadLockAlways<tagWND>::~Win32HMThreadLockAlways<tagWND>(BugCheckParameter3, v14);
+  }
+  UserSessionSwitchLeaveCrit(v11, v10);
+  return Caret;
+}

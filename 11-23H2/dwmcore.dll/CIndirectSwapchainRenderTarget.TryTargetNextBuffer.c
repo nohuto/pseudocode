@@ -1,0 +1,62 @@
+/*
+ * XREFs of ?TryTargetNextBuffer@CIndirectSwapchainRenderTarget@@AEAAJXZ
+ * Callers:
+ *     ?Present@CIndirectSwapchainRenderTarget@@UEAAJ_N@Z
+ *     ?Render@CIndirectSwapchainRenderTarget@@UEAAJPEAVCDrawingContext@@_NPEA_N@Z
+ * Callees:
+ *     ?CreateRenderTargetForAcquiredBuffer@CIndirectSwapchainRenderTarget@@AEAAJXZ
+ *     ?MilInstrumentationCheckHR_MaybeFailFast@@YAXKQEBJIJIPEAX@Z
+ *     ?TranslateDXGIorD3DErrorInContext@@YA_NJW4Enum@DXGIFunctionContext@@PEAJ@Z
+ *     ?Unregister@CIndirectSwapchainRenderTarget@@AEAAXXZ
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CIndirectSwapchainRenderTarget::TryTargetNextBuffer(CIndirectSwapchainRenderTarget *this)
+{
+  unsigned __int32 v2; // ebx
+  __int64 v3; // rcx
+  int v4; // eax
+  signed __int32 RenderTargetForAcquiredBuffer; // eax
+  __int64 v6; // rcx
+  int v8; // [rsp+40h] [rbp+8h] BYREF
+
+  v2 = 0;
+  v3 = *((_QWORD *)this + 242);
+  if ( v3 && !*((_QWORD *)this + 243) )
+  {
+    v4 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v3 + 56LL))(v3, 0LL);
+    v8 = v4;
+    if ( v4 >= 0 )
+    {
+      RenderTargetForAcquiredBuffer = CIndirectSwapchainRenderTarget::CreateRenderTargetForAcquiredBuffer(this);
+      v2 = RenderTargetForAcquiredBuffer;
+      if ( RenderTargetForAcquiredBuffer < 0 )
+      {
+        MilInstrumentationCheckHR_MaybeFailFast(v6, 0LL, 0, RenderTargetForAcquiredBuffer, 0x167u, 0LL);
+      }
+    }
+    else
+    {
+      TranslateDXGIorD3DErrorInContext(v4, 0, &v8);
+      v2 = v8;
+      if ( v8 == -2005270490 )
+      {
+        CIndirectSwapchainRenderTarget::Unregister(this);
+        return 0;
+      }
+      if ( v8 == -2147483638 )
+      {
+        (*(void (__fastcall **)(_QWORD, _QWORD, __int64))(**(_QWORD **)(*((_QWORD *)this + 2) + 656LL) + 32LL))(
+          *(_QWORD *)(*((_QWORD *)this + 2) + 656LL),
+          0LL,
+          4096LL);
+        v2 = 0;
+      }
+    }
+    if ( v2 == -2003304307 )
+    {
+      CIndirectSwapchainRenderTarget::Unregister(this);
+    }
+  }
+  return v2;
+}

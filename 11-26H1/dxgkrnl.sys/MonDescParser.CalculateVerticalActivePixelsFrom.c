@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?CalculateVerticalActivePixelsFrom@MonDescParser@@YAJGGGPEAG@Z
+ * Callers:
+ *     ?ModeFromStandardTimingBlock@EDID_MODES@MonDescParser@@QEAAJAEAVEDID_PARSER_STANDARD_TIMING@2@EPEAU_VideoModeDescriptor@@@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall MonDescParser::CalculateVerticalActivePixelsFrom(
+        MonDescParser *this,
+        unsigned __int16 a2,
+        unsigned __int16 a3,
+        _WORD *a4)
+{
+  *a4 = 0;
+  if ( a3 * (unsigned __int16)this % a2 )
+  {
+    return 3223126020LL;
+  }
+  *a4 = a3 * (unsigned __int16)this / a2;
+  return 0LL;
+}

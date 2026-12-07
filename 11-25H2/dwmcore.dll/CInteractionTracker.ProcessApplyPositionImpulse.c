@@ -1,0 +1,45 @@
+/*
+ * XREFs of ?ProcessApplyPositionImpulse@CInteractionTracker@@QEAAJPEAVCResourceTable@@PEBUtagMILCMD_INTERACTIONTRACKER_APPLYPOSITIONIMPULSE@@@Z
+ * Callers:
+ *     ?ProcessMessage@CGlobalComposition@@EEAAJW4MILCMD@@PEBXIPEAVCChannelContext@@PEAVCResourceTable@@@Z
+ * Callees:
+ *     ?ApplyPositionImpulse@CInteractionTracker@@AEAA_NAEBUD2DVector3@@@Z
+ *     ?NotifyRequestIgnored@CInteractionTracker@@AEAAXH@Z
+ */
+
+__int64 __fastcall CInteractionTracker::ProcessApplyPositionImpulse(
+        CInteractionTracker *this,
+        struct CResourceTable *a2,
+        const struct tagMILCMD_INTERACTIONTRACKER_APPLYPOSITIONIMPULSE *a3)
+{
+  int v3; // xmm0_4
+  int v5; // xmm1_4
+  char v7; // al
+  int v8; // edx
+  int v9; // eax
+  _DWORD v11[6]; // [rsp+20h] [rbp-18h] BYREF
+
+  *((_BYTE *)this + 540) |= 0x10u;
+  v3 = *((_DWORD *)a3 + 2);
+  v5 = *((_DWORD *)a3 + 3);
+  v11[2] = 0;
+  v11[0] = v3;
+  v11[1] = v5;
+  v7 = CInteractionTracker::ApplyPositionImpulse(this, (const struct D2DVector3 *)v11);
+  v8 = *((_DWORD *)a3 + 4);
+  if ( v7 )
+  {
+    v9 = *((_DWORD *)this + 49);
+    if ( v9 <= v8 )
+    {
+      v9 = *((_DWORD *)a3 + 4);
+    }
+    *((_DWORD *)this + 49) = v9;
+  }
+  else
+  {
+    CInteractionTracker::NotifyRequestIgnored(this, v8);
+  }
+  *((_BYTE *)this + 540) &= ~0x10u;
+  return 0LL;
+}

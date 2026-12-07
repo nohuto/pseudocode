@@ -1,0 +1,58 @@
+/*
+ * XREFs of ?IsEqual@CTrayAppInfo@NotificationsDataModel@SystemSettings@@QEAA_NPEBUtagNOTIFYITEM@@@Z
+ * Callers:
+ *     ?FindTrayItem@CTrayNotifyImpl@NotificationsDataModel@SystemSettings@@AEAA?AV?$ComPtr@VCTrayAppInfo@NotificationsDataModel@SystemSettings@@@WRL@Microsoft@@PEAUtagNOTIFYITEM@@@Z
+ * Callees:
+ *     ?IsIconTextEqual@CTrayAppInfo@NotificationsDataModel@SystemSettings@@QEAA_NPEBUtagNOTIFYITEM@@@Z
+ */
+
+char __fastcall SystemSettings::NotificationsDataModel::CTrayAppInfo::IsEqual(
+        SystemSettings::NotificationsDataModel::CTrayAppInfo *this,
+        const struct tagNOTIFYITEM *a2)
+{
+  char v3; // bl
+  __int64 v5; // rax
+  __int64 v6; // rax
+  __int64 v7; // rax
+  const WCHAR *v8; // rcx
+
+  v3 = 0;
+  v5 = *((_QWORD *)this + 9) - *(_QWORD *)&GUID_NULL.Data1;
+  if ( !v5 )
+  {
+    v5 = *((_QWORD *)this + 10) - *(_QWORD *)GUID_NULL.Data4;
+  }
+  if ( v5 )
+  {
+    goto LABEL_7;
+  }
+  v6 = *((_QWORD *)a2 + 5) - *(_QWORD *)&GUID_NULL.Data1;
+  if ( !v6 )
+  {
+    v6 = *((_QWORD *)a2 + 6) - *(_QWORD *)GUID_NULL.Data4;
+  }
+  if ( v6 )
+  {
+LABEL_7:
+    v7 = *((_QWORD *)a2 + 5) - *((_QWORD *)this + 9);
+    if ( !v7 )
+    {
+      v7 = *((_QWORD *)a2 + 6) - *((_QWORD *)this + 10);
+    }
+    return v7 == 0;
+  }
+  else
+  {
+    v8 = (const WCHAR *)*((_QWORD *)this + 4);
+    if ( *v8
+      && *(_QWORD *)a2
+      && CompareStringOrdinal(v8, -1, *(LPCWCH *)a2, -1, 1) == 2
+      && (*((_DWORD *)a2 + 9) == *((_DWORD *)this + 17)
+       || (unsigned int)SHAreIconsEqual(*((_QWORD *)this + 6), *((_QWORD *)a2 + 2))
+       || SystemSettings::NotificationsDataModel::CTrayAppInfo::IsIconTextEqual(this, (PCWSTR *)a2)) )
+    {
+      return 1;
+    }
+  }
+  return v3;
+}

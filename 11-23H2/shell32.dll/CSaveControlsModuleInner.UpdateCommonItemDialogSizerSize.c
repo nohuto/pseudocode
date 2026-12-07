@@ -1,0 +1,77 @@
+/*
+ * XREFs of ?UpdateCommonItemDialogSizerSize@CSaveControlsModuleInner@@AEAAXXZ
+ * Callers:
+ *     ?SetSite@CSaveControlsModuleInner@@QEAAJPEAUIUnknown@@@Z
+ * Callees:
+ *     ??1?$CComPtr@UIWICBitmap@@@ATL@@QEAA@XZ
+ *     ?DUI_GetElementRootHWND@@YAJPEAVElement@DirectUI@@PEAPEAUHWND__@@@Z
+ *     ?GetContentSize@CAppControlHost@@UEAA?AUtagSIZE@@HHPEAVSurface@DirectUI@@@Z
+ *     ?GetMinSize@CDUISizerElement@@QEAAHXZ
+ *     ?SetInitialSize@CDUISizerElement@@QEAAJH@Z
+ *     ?SetMinSize@CDUISizerElement@@QEAAJH@Z
+ *     ?SHPhysicalToLogicalDPI@@YAXPEAUHWND__@@PEAH1@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=2
+void __fastcall CSaveControlsModuleInner::UpdateCommonItemDialogSizerSize(CSaveControlsModuleInner *this)
+{
+  __int64 Root; // rbx
+  unsigned __int16 v3; // ax
+  CDUISizerElement *Descendent; // rdi
+  signed int v5; // ebx
+  HWND v6; // [rsp+30h] [rbp-30h] BYREF
+  int v7; // [rsp+38h] [rbp-28h] BYREF
+  int v8; // [rsp+40h] [rbp-20h] BYREF
+  void *ppvOut; // [rsp+48h] [rbp-18h] BYREF
+  int v10[2]; // [rsp+50h] [rbp-10h] BYREF
+
+  if ( *((_QWORD *)this + 26) )
+  {
+    ppvOut = 0LL;
+    if ( IUnknown_QueryService(
+           *((IUnknown **)this + 25),
+           &GUID_9ea5491c_89c8_4bef_93d3_7f665fb82a33,
+           &GUID_9ea5491c_89c8_4bef_93d3_7f665fb82a33,
+           &ppvOut) < 0 )
+    {
+      goto LABEL_10;
+    }
+    Root = DirectUI::Element::GetRoot((__int64)this);
+    v3 = StrToID((__int64)L"CommonItemDialogSizer");
+    Descendent = (CDUISizerElement *)DirectUI::Element::FindDescendent(Root, v3);
+    if ( !Descendent )
+    {
+      goto LABEL_10;
+    }
+    DUI_GetElementRootHWND(this, &v6);
+    CAppControlHost::GetContentSize(
+      *((CAppControlHost **)this + 26),
+      (__int64)v10,
+      0x7FFF,
+      (struct DirectUI::Surface *)0x7FFF);
+    v7 = v10[1];
+    SHPhysicalToLogicalDPI(v6, &v7, 0LL);
+    if ( (*(int (__fastcall **)(void *, int *))(*(_QWORD *)ppvOut + 40LL))(ppvOut, &v8) < 0 || (v8 & 0x800) != 0 )
+    {
+      v5 = v7 + 2 * v7 + 25;
+      if ( (int)CDUISizerElement::GetMinSize(Descendent) >= v5 )
+      {
+LABEL_10:
+        ATL::CComPtr<IWICBitmap>::~CComPtr<IWICBitmap>((__int64 *)&ppvOut);
+        return;
+      }
+    }
+    else
+    {
+      v5 = 2 * v7 + 20;
+    }
+    if ( v5 > 0 )
+    {
+      CDUISizerElement::SetInitialSize(Descendent, v5);
+      CDUISizerElement::SetMinSize(Descendent, v5);
+    }
+    goto LABEL_10;
+  }
+}

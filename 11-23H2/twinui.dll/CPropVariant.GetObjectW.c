@@ -1,0 +1,24 @@
+/*
+ * XREFs of ?GetObjectW@CPropVariant@@QEBAJAEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     ??$GetAsShellItem@U_tagpropertykey@@@?$CPropertyStoreHelperBase@UIPropertyStore@@@@QEBAJU_tagpropertykey@@AEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CPropVariant::GetObjectW(CPropVariant *this, const struct _GUID *a2, void **a3)
+{
+  __int64 result; // rax
+
+  *a3 = 0LL;
+  result = 2147500034LL;
+  if ( *(_WORD *)this == 13 )
+  {
+    return (***((__int64 (__fastcall ****)(_QWORD, const struct _GUID *))this + 1))(*((_QWORD *)this + 1), a2);
+  }
+  if ( *(_WORD *)this == 66 )
+  {
+    return (***((__int64 (__fastcall ****)(_QWORD, const struct _GUID *))this + 1))(*((_QWORD *)this + 1), a2);
+  }
+  return result;
+}

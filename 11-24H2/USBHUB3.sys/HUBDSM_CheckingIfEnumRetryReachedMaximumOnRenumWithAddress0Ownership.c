@@ -1,0 +1,12 @@
+/*
+ * XREFs of HUBDSM_CheckingIfEnumRetryReachedMaximumOnRenumWithAddress0Ownership
+ * Callers:
+ *     <none>
+ * Callees:
+ *     HUBMISC_IncrementEnumRetryCountAndCheckIfReachedMax
+ */
+
+__int64 __fastcall HUBDSM_CheckingIfEnumRetryReachedMaximumOnRenumWithAddress0Ownership(__int64 a1)
+{
+  return HUBMISC_IncrementEnumRetryCountAndCheckIfReachedMax(*(_QWORD *)(a1 + 960));
+}

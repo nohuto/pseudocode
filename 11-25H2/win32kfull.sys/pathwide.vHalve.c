@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?vHalve@pathwide@@YAXAEAVEVECTORFX@@@Z
+ * Callers:
+ *     ?bPolygonizePen@WIDEPENOBJ@pathwide@@QEAAHAEBVEXFORMOBJ@@J@Z
+ *     ?bThicken@WIDEPENOBJ@pathwide@@AEAAHPEAU_POINTFIX@@@Z
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall pathwide::vHalve(pathwide *this, struct EVECTORFX *a2)
+{
+  int v2; // eax
+  int v3; // edx
+
+  v2 = *(_DWORD *)this;
+  if ( *(int *)this >= 0 )
+  {
+    ++v2;
+  }
+  v3 = *((_DWORD *)this + 1);
+  if ( v3 >= 0 )
+  {
+    ++v3;
+  }
+  *(_DWORD *)this = v2 >> 1;
+  *((_DWORD *)this + 1) = v3 >> 1;
+}

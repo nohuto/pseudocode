@@ -1,0 +1,116 @@
+/*
+ * XREFs of HwDebugDiagnosticRegistryHandler
+ * Callers:
+ *     HwDebugRegistryHandlerWrapper
+ * Callees:
+ *     __security_check_cookie
+ *     _guard_dispatch_icall
+ *     HwDebugInitializeProcessorSupport
+ *     HwDebugInitializeRegistryDebugRegisters
+ *     ProcLibTraceRegisterGroupEvents
+ */
+
+__int64 HwDebugDiagnosticRegistryHandler()
+{
+  __int64 v0; // rdx
+  __int64 v1; // rbx
+  KIRQL v2; // al
+  __int64 v3; // rcx
+  PVOID v4; // rbx
+  PVOID *v5; // rax
+  __int64 v6; // rsi
+  _QWORD *v7; // rdi
+  unsigned int v8; // r14d
+  __int64 v9; // rcx
+  __int64 v10; // rdx
+  unsigned int v12; // [rsp+20h] [rbp-58h] BYREF
+  __int128 v13; // [rsp+28h] [rbp-50h] BYREF
+  __int64 v14; // [rsp+38h] [rbp-40h]
+  LARGE_INTEGER Interval; // [rsp+40h] [rbp-38h] BYREF
+  _GROUP_AFFINITY Affinity; // [rsp+48h] [rbp-30h] BYREF
+  _GROUP_AFFINITY PreviousAffinity; // [rsp+58h] [rbp-20h] BYREF
+
+  Interval.QuadPart = -1000000LL;
+  v14 = 0LL;
+  v12 = 0;
+  Affinity = 0LL;
+  v13 = 0LL;
+  PreviousAffinity = 0LL;
+  KeDelayExecutionThread(0, 0, &Interval);
+  (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, _QWORD))(WdfFunctions_01015 + 2504))(
+    WdfDriverGlobals,
+    qword_140019320,
+    0LL);
+  KeInitializeEnumerationContext((__int64)&v13, (__int64)&unk_140019748);
+  while ( !(unsigned int)KeEnumerateNextProcessor((__int64)&v12, (__int64)&v13) )
+  {
+    v0 = *(_QWORD *)(DevExts + 8LL * v12);
+    v1 = *(_QWORD *)(v0 + 216);
+    if ( v1 )
+    {
+      KeProcessorGroupAffinity((__int64)&Affinity, *(unsigned int *)(v0 + 56));
+      KeSetSystemGroupAffinityThread(&Affinity, &PreviousAffinity);
+      v2 = KfRaiseIrql(2u);
+      v3 = 0LL;
+      v12 = 0;
+      do
+      {
+        *(_QWORD *)(v1 + 8 * v3 + 24) = 0LL;
+        v3 = v12 + 1;
+        v12 = v3;
+      }
+      while ( (unsigned int)v3 < 2 );
+      KeLowerIrql(v2);
+      KeRevertToUserGroupAffinityThread(&PreviousAffinity);
+    }
+  }
+  while ( (__int64 *)qword_140019338 != &qword_140019338 )
+  {
+    v4 = P;
+    if ( *(__int64 **)P != &qword_140019338 || (v5 = (PVOID *)*((_QWORD *)P + 1), *v5 != P) )
+    {
+      __fastfail(3u);
+    }
+    P = (PVOID)*((_QWORD *)P + 1);
+    *v5 = &qword_140019338;
+    ProcLibTraceRegisterGroupEvents((__int64)v4, 1);
+    ExFreePoolWithTag(v4, (ULONG)1919119952);
+  }
+  if ( byte_140019C48 )
+  {
+    v6 = 0LL;
+    do
+    {
+      v7 = qword_140019C50;
+      v8 = 0;
+      if ( *((_BYTE *)qword_140019C50 + 40 * v6 + 16) )
+      {
+        do
+        {
+          ExFreePoolWithTag(*(PVOID *)(v7[5 * v6 + 3] + 16LL * v8++), (ULONG)1919119952);
+        }
+        while ( v8 < LOBYTE(v7[5 * v6 + 2]) );
+      }
+      ExFreePoolWithTag((PVOID)v7[5 * v6 + 3], (ULONG)1919119952);
+      ExFreePoolWithTag((PVOID)v7[5 * v6], (ULONG)1919119952);
+      v6 = (unsigned int)(v6 + 1);
+    }
+    while ( (unsigned int)v6 < (unsigned __int8)byte_140019C48 );
+    ExFreePoolWithTag(qword_140019C50, (ULONG)1919119952);
+    byte_140019C48 = 0;
+  }
+  HwDebugInitializeRegistryDebugRegisters(1);
+  KeInitializeEnumerationContext((__int64)&v13, (__int64)&unk_140019748);
+  while ( !(unsigned int)KeEnumerateNextProcessor((__int64)&v12, (__int64)&v13) )
+  {
+    v9 = *(_QWORD *)(DevExts + 8LL * v12);
+    v10 = *(_QWORD *)(v9 + 216);
+    if ( v10 )
+    {
+      HwDebugInitializeProcessorSupport(v9, v10, 1LL);
+    }
+  }
+  return (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64))(WdfFunctions_01015 + 2512))(
+           WdfDriverGlobals,
+           qword_140019320);
+}

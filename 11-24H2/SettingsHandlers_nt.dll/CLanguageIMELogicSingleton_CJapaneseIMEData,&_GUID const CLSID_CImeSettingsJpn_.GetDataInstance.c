@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?GetDataInstance@?$CLanguageIMELogicSingleton@VCJapaneseIMEData@@$1?CLSID_CImeSettingsJpn@@3U_GUID@@B@@QEAAJPEAPEAVCJapaneseIMEData@@@Z
+ * Callers:
+ *     ?CreateInstance@JapaneseIme_NewImeSettingDescription@DataModel@SystemSettings@@SAJPEBGPEAPEAUISettingItem@23@@Z
+ * Callees:
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ */
+
+__int64 __fastcall CLanguageIMELogicSingleton<CJapaneseIMEData,&_GUID const CLSID_CImeSettingsJpn>::GetDataInstance(
+        __int64 a1,
+        _QWORD *a2)
+{
+  unsigned int v2; // ebx
+  void *v4; // rax
+
+  v2 = 0;
+  *a2 = 0LL;
+  v4 = qword_1803F9A78;
+  if ( !qword_1803F9A78 )
+  {
+    qword_1803F9A78 = 0LL;
+    v4 = operator new(1LL, (const struct std::nothrow_t *)&std::nothrow);
+    if ( !v4 )
+    {
+      return (unsigned int)-2147024882;
+    }
+    qword_1803F9A78 = v4;
+  }
+  *a2 = v4;
+  return v2;
+}

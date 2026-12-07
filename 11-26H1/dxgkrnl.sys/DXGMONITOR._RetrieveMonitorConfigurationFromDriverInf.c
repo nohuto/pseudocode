@@ -1,0 +1,53 @@
+/*
+ * XREFs of ?_RetrieveMonitorConfigurationFromDriverInf@DXGMONITOR@@AEAAJXZ
+ * Callers:
+ *     ?_OnMonitorDeviceNodeReady@DXGMONITOR@@QEAAJAEAVIMonitorDeferredEventSource@DxgMonitor@@@Z
+ *     ?_OnMonitorFunctionDriverArrival@DXGMONITOR@@QEAAJPEAU_UNICODE_STRING@@AEAVIMonitorDeferredEventSource@DxgMonitor@@PEAU_DXGK_DISPLAY_SCENARIO_CONTEXT@@@Z
+ * Callees:
+ *     ??1?$unique_storage@U?$resource_policy@PEAXP6AJPEAX@Z$1?ZwClose@@YAJ0@ZU?$integral_constant@_K$0A@@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@QEAA@XZ
+ *     ?_RetrieveMonitorConfigurationFromRegistry@DXGMONITOR@@AEAAJPEAXE@Z
+ *     ?_RetrieveMonitorOrientationFromAcpi@DXGMONITOR@@AEAAJXZ
+ */
+
+__int64 __fastcall DXGMONITOR::_RetrieveMonitorConfigurationFromDriverInf(DXGMONITOR *this)
+{
+  __int64 v1; // rax
+  _DEVICE_OBJECT *v4; // rcx
+  int MonitorConfigurationFromRegistry; // ebx
+  HANDLE DeviceRegKey; // [rsp+30h] [rbp+8h] BYREF
+
+  v1 = *((_QWORD *)this + 25);
+  DeviceRegKey = 0LL;
+  if ( !*(_BYTE *)(v1 + 16) )
+  {
+    return 3221226021LL;
+  }
+  v4 = *(_DEVICE_OBJECT **)(v1 + 8);
+  if ( !v4 )
+  {
+    MonitorConfigurationFromRegistry = -1073741661;
+LABEL_9:
+    WdLogSingleEntry1(2LL, MonitorConfigurationFromRegistry);
+    WdLogGlobalForLineNumber = 1639;
+    if ( DeviceRegKey )
+    {
+      ZwClose(DeviceRegKey);
+    }
+    return (unsigned int)MonitorConfigurationFromRegistry;
+  }
+  MonitorConfigurationFromRegistry = IoOpenDeviceRegistryKey(v4, 2u, 0x20019u, &DeviceRegKey);
+  if ( MonitorConfigurationFromRegistry < 0 )
+  {
+    goto LABEL_9;
+  }
+  MonitorConfigurationFromRegistry = DXGMONITOR::_RetrieveMonitorConfigurationFromRegistry(
+                                       this,
+                                       (PCWSTR)DeviceRegKey,
+                                       1);
+  if ( MonitorConfigurationFromRegistry >= 0 )
+  {
+    MonitorConfigurationFromRegistry = DXGMONITOR::_RetrieveMonitorOrientationFromAcpi(this);
+  }
+  wil::details::unique_storage<wil::details::resource_policy<void *,long (*)(void *),&long ZwClose(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,long (*)(void *),&long ZwClose(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>(&DeviceRegKey);
+  return (unsigned int)MonitorConfigurationFromRegistry;
+}

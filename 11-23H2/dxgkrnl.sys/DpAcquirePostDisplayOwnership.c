@@ -1,0 +1,12 @@
+/*
+ * XREFs of DpAcquirePostDisplayOwnership
+ * Callers:
+ *     <none>
+ * Callees:
+ *     DpiAcquirePostDisplayOwnership
+ */
+
+__int64 __fastcall DpAcquirePostDisplayOwnership(__int64 a1, _OWORD *a2)
+{
+  return DpiAcquirePostDisplayOwnership(a1, a2, 0LL);
+}

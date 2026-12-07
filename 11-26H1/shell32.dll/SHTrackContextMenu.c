@@ -1,0 +1,103 @@
+/*
+ * XREFs of ?SHTrackContextMenu@@YAJPEAUIContextMenu@@PEAUHWND__@@IHHPEAUtagTPMPARAMS@@I@Z
+ * Callers:
+ *     ?_ShowContextMenu@ConflictItemElement@@AEAA_NXZ
+ *     ?OnContextMenu@CItemTile@@QEAAJPEAUHWND__@@@Z
+ *     ?ShowFolderMenu@@YAJPEAUIShellFolder@@PEAUIUnknown@@PEBUtagRECT@@IH@Z
+ * Callees:
+ *     ?_CreateWindowForContextMenu@@YAPEAUHWND__@@PEAUIContextMenu@@@Z
+ *     ?_SHPrettyMenu@@YAXPEAUHMENU__@@@Z
+ *     ?IsBiDiLocalizedSystemEx@@YAHPEAG@Z
+ *     ?SetICIKeyModifiers@@YAXPEAK@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     memset_0
+ *     ResultFromKnownLastError
+ */
+
+__int64 __fastcall SHTrackContextMenu(
+        struct IContextMenu *a1,
+        HWND a2,
+        int a3,
+        int a4,
+        int y,
+        struct tagTPMPARAMS *lptpm)
+{
+  HMENU PopupMenu; // rbp
+  signed int Error; // ebx
+  unsigned __int16 *v12; // rcx
+  HWND hwnd; // rdi
+  UINT v14; // r15d
+  BOOL v15; // eax
+  __int16 v16; // r15
+  int v18; // [rsp+40h] [rbp-C8h] BYREF
+  unsigned int v19; // [rsp+44h] [rbp-C4h] BYREF
+  HWND v20; // [rsp+48h] [rbp-C0h]
+  __int64 v21; // [rsp+50h] [rbp-B8h]
+  int v22; // [rsp+68h] [rbp-A0h]
+
+  PopupMenu = CreatePopupMenu();
+  if ( PopupMenu || (Error = ResultFromKnownLastError(), Error >= 0) )
+  {
+    Error = ((__int64 (__fastcall *)(struct IContextMenu *, HMENU, _QWORD, __int64, int, _DWORD))a1->lpVtbl->QueryContextMenu)(
+              a1,
+              PopupMenu,
+              0LL,
+              1LL,
+              0x7FFF,
+              0);
+    if ( Error < 0 )
+    {
+LABEL_15:
+      DestroyMenu(PopupMenu);
+      return (unsigned int)Error;
+    }
+    if ( a2 )
+    {
+      hwnd = a2;
+    }
+    else
+    {
+      hwnd = _CreateWindowForContextMenu(a1);
+      if ( !hwnd )
+      {
+        Error = ResultFromKnownLastError();
+        if ( Error < 0 )
+        {
+          goto LABEL_15;
+        }
+      }
+    }
+    v14 = (IsBiDiLocalizedSystemEx(v12) ? 33024 : 256) | a3 & 0xFFFFFF7F;
+    _SHPrettyMenu(PopupMenu);
+    v15 = TrackPopupMenuEx(PopupMenu, v14, a4, y, hwnd, lptpm);
+    v16 = v15;
+    if ( v15 )
+    {
+      Error = 0;
+    }
+    else
+    {
+      Error = ResultFromKnownLastError();
+      if ( Error < 0 )
+      {
+        goto LABEL_13;
+      }
+    }
+    memset_0(&v18, 0, 0x68uLL);
+    v18 = 104;
+    v22 = 1;
+    v21 = (unsigned __int16)(v16 - 1);
+    v20 = hwnd;
+    v19 = 0x4000000;
+    SetICIKeyModifiers(&v19);
+    ((void (__fastcall *)(struct IContextMenu *, int *))a1->lpVtbl->InvokeCommand)(a1, &v18);
+LABEL_13:
+    if ( !a2 )
+    {
+      DestroyWindow(hwnd);
+    }
+    goto LABEL_15;
+  }
+  return (unsigned int)Error;
+}

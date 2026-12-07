@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?GetDisplayOnlyDriverPrecisePresentRegionPreference@ADAPTER_DISPLAY@@QEBAHXZ
+ * Callers:
+ *     ?EnumAdaptersCallback@@YAJPEAVDXGADAPTER@@PEAX@Z
+ * Callees:
+ *     DxgkLogInternalTriageEvent
+ */
+
+__int64 __fastcall ADAPTER_DISPLAY::GetDisplayOnlyDriverPrecisePresentRegionPreference(ADAPTER_DISPLAY *this)
+{
+  if ( *(_QWORD *)(*((_QWORD *)this + 2) + 3176LL) )
+  {
+    WdLogSingleEntry0(1LL);
+    WdLogGlobalForLineNumber = 7079;
+    DxgkLogInternalTriageEvent(
+      0LL,
+      262146LL,
+      0xFFFFFFFFLL,
+      L"GetAdapter()->IsDisplayOnlyAdapter()",
+      7079LL,
+      0LL,
+      0LL,
+      0LL,
+      0LL);
+  }
+  return *((unsigned int *)this + 110);
+}

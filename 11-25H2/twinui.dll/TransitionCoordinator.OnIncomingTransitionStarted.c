@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?OnIncomingTransitionStarted@TransitionCoordinator@@UEAAJXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?CancelFacadeTimeoutTimer@TransitionCoordinator@@AEAAJXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?StopCoordination@TransitionCoordinator@@AEAAJW4StopCoordinationReason@TransitionCoordinatorTelemetry@@@Z
+ */
+
+__int64 __fastcall TransitionCoordinator::OnIncomingTransitionStarted(TransitionCoordinator *this)
+{
+  char *v1; // rbx
+  int v2; // eax
+  unsigned int v3; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  if ( !*((_BYTE *)this + 64) )
+  {
+    return 0LL;
+  }
+  v1 = (char *)this - 88;
+  TransitionCoordinator::CancelFacadeTimeoutTimer((TransitionCoordinator *)((char *)this - 88));
+  v2 = TransitionCoordinator::StopCoordination((__int64)v1, 0);
+  v3 = v2;
+  if ( v2 >= 0 )
+  {
+    return 0LL;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    270LL,
+    (__int64)"shell\\twinui\\transitioncoordinator\\lib\\transitioncoordinator.cpp",
+    (const char *)(unsigned int)v2);
+  return v3;
+}

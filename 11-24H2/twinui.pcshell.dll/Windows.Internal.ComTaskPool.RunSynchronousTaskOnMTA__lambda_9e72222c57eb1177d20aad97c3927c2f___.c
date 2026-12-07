@@ -1,0 +1,59 @@
+/*
+ * XREFs of Windows::Internal::ComTaskPool::RunSynchronousTaskOnMTA__lambda_9e72222c57eb1177d20aad97c3927c2f___
+ * Callers:
+ *     ?OnUwpWindowUniversalPropertyChanged@UwpWindowManagerBridge@@AEAAJPEAUIUniversalAppModelWatcher@WindowManagement@ApplicationModel@Internal@Windows@@PEAUIUniversalPropertyChangedEventArgs@3456@@Z
+ * Callees:
+ *     ??0?$RuntimeClass@U?$RuntimeClassFlags@$01@WRL@Microsoft@@UIComPoolTask@Internal@Windows@@@WRL@Microsoft@@QEAA@XZ
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall Windows::Internal::ComTaskPool::RunSynchronousTaskOnMTA__lambda_9e72222c57eb1177d20aad97c3927c2f___(
+        _OWORD *a1)
+{
+  DWORD CurrentThreadId; // ebp
+  unsigned int v3; // edi
+  _QWORD *v4; // rax
+  __int64 v5; // rbx
+  int v6; // edi
+  APTTYPE pAptType; // [rsp+50h] [rbp+8h] BYREF
+  unsigned int v9; // [rsp+58h] [rbp+10h] BYREF
+  APTTYPEQUALIFIER pAptQualifier; // [rsp+60h] [rbp+18h] BYREF
+
+  CurrentThreadId = GetCurrentThreadId();
+  pAptType = APTTYPE_STA;
+  pAptQualifier = APTTYPEQUALIFIER_NONE;
+  if ( CoGetApartmentType(&pAptType, &pAptQualifier) < 0 || pAptType == APTTYPE_STA || pAptType == APTTYPE_MAINSTA )
+  {
+    v3 = 0;
+  }
+  else
+  {
+    v3 = 4;
+  }
+  v9 = 0;
+  v4 = operator new(40LL, (const struct std::nothrow_t *)&std::nothrow);
+  v5 = (__int64)v4;
+  if ( v4 )
+  {
+    Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>(v4);
+    *(_OWORD *)(v5 + 16) = *a1;
+    *(_QWORD *)v5 = &off_180780070;
+    *(_QWORD *)(v5 + 32) = &v9;
+  }
+  else
+  {
+    v5 = 0LL;
+  }
+  v6 = SHTaskPoolQueueTask(v3, 32LL, CurrentThreadId, 0LL, v5, 0LL);
+  if ( v5 )
+  {
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
+  }
+  if ( v6 >= 0 )
+  {
+    return v9;
+  }
+  return (unsigned int)v6;
+}

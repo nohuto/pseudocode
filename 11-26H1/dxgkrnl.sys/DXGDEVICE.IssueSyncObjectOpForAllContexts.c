@@ -1,0 +1,225 @@
+/*
+ * XREFs of ?IssueSyncObjectOpForAllContexts@DXGDEVICE@@QEAAJPEAVDXGPROCESS@@I_KH@Z
+ * Callers:
+ *     ?DxgkCddIssueSyncObjectOpForDevice@@YAJII_KH@Z
+ * Callees:
+ *     ?AllocateElements@?$PagedPoolZeroedArray@I$0BA@@@QEAAPEAII@Z
+ *     ?GetRenderHwQueueCount@DXGCONTEXT@@QEAAIXZ
+ *     ?SignalSynchronizationObjectInternal@@YAJIPEBIU_D3DDDICB_SIGNALFLAGS@@K0PEB_K_KPEBQEAXPEAVDXGPROCESS@@USIGNAL_SYNC_OBJ_FLAGS@@@Z
+ *     ?SubmitSignalSyncObjectsToHwQueue@@YAJIPEBIU_D3DDDICB_SIGNALFLAGS@@K0PEB_KPEAVDXGPROCESS@@_N4@Z
+ *     ?SubmitWaitForSyncObjectsFromGpu@@YAJIPEBIPEB_KIPEAVDXGPROCESS@@_N3@Z
+ *     ?WaitForSynchronizationObjectFromGpu@@YAJIPEBIPEB_K_KIPEAVDXGPROCESS@@_N4444@Z
+ *     __security_check_cookie
+ *     DxgkLogInternalTriageEvent
+ */
+
+__int64 __fastcall DXGDEVICE::IssueSyncObjectOpForAllContexts(
+        DXGDEVICE *this,
+        struct DXGPROCESS *a2,
+        unsigned int a3,
+        unsigned __int64 a4,
+        int a5)
+{
+  __int64 *v5; // r15
+  __int64 *v6; // rbx
+  DXGDEVICE *v8; // r12
+  unsigned int v9; // edi
+  int v10; // r9d
+  unsigned int v11; // r14d
+  unsigned int *v12; // rbx
+  __int64 *v13; // rdx
+  unsigned int v14; // r8d
+  __int64 v15; // rcx
+  unsigned int v16; // edi
+  int v17; // eax
+  int v18; // eax
+  int v19; // eax
+  _BYTE *v20; // rcx
+  _BYTE *v21; // rax
+  __int64 *v23; // r14
+  int v24; // eax
+  unsigned int *Elements; // r13
+  __int64 *v26; // rbx
+  unsigned int v27; // r12d
+  __int64 *i; // rdi
+  __int64 v29; // rcx
+  int v30; // eax
+  _BYTE *v31; // rcx
+  _BYTE *v32; // rax
+  unsigned int v33; // [rsp+60h] [rbp-A0h] BYREF
+  struct DXGPROCESS *v34; // [rsp+68h] [rbp-98h]
+  DXGDEVICE *v35; // [rsp+70h] [rbp-90h]
+  unsigned __int64 v36; // [rsp+78h] [rbp-88h] BYREF
+  char *v37; // [rsp+80h] [rbp-80h]
+  _BYTE *v38; // [rsp+90h] [rbp-70h] BYREF
+  _BYTE v39[64]; // [rsp+98h] [rbp-68h] BYREF
+  int v40; // [rsp+D8h] [rbp-28h]
+  PVOID P; // [rsp+E0h] [rbp-20h] BYREF
+  _BYTE v42[64]; // [rsp+E8h] [rbp-18h] BYREF
+  int v43; // [rsp+128h] [rbp+28h]
+
+  v5 = (__int64 *)((char *)this + 496);
+  v6 = (__int64 *)*((_QWORD *)this + 62);
+  v37 = (char *)this + 496;
+  v8 = this;
+  v34 = a2;
+  v35 = this;
+  v36 = a4;
+  if ( !a5 )
+  {
+    v16 = -1073741823;
+    while ( v6 != v5 && v6 )
+    {
+      v17 = *((_DWORD *)v6 + 98);
+      v33 = a3;
+      if ( (v17 & 0x10) != 0 )
+      {
+        v23 = (__int64 *)v6[50];
+        while ( 1 )
+        {
+          if ( v23 == v6 + 50 || !v23 )
+          {
+            v8 = v35;
+            goto LABEL_20;
+          }
+          v24 = SubmitWaitForSyncObjectsFromGpu(1u, &v33, &v36, *((_DWORD *)v23 + 6), a2, 0, 1);
+          v16 = v24;
+          if ( v24 < 0 )
+          {
+            break;
+          }
+          v23 = (__int64 *)*v23;
+          a2 = v34;
+        }
+        v8 = v35;
+        WdLogSingleEntry2(4LL, (__int64)v35, v24);
+        WdLogGlobalForLineNumber = 6357;
+      }
+      else
+      {
+        v18 = WaitForSynchronizationObjectFromGpu(1u, &v33, 0LL, a4, *((_DWORD *)v6 + 6), a2, 0, 1, 0, 0, 1);
+        v16 = v18;
+        if ( v18 < 0 )
+        {
+          WdLogSingleEntry2(4LL, (__int64)v8, v18);
+          WdLogGlobalForLineNumber = 6381;
+          return v16;
+        }
+      }
+      a2 = v34;
+LABEL_20:
+      v6 = (__int64 *)*v6;
+      a4 = v36;
+    }
+    return v16;
+  }
+  v33 = a3;
+  v9 = 0;
+  v10 = 0;
+  v11 = 0;
+  while ( v6 != v5 && v6 )
+  {
+    if ( (v6[49] & 0x10) != 0 )
+    {
+      v11 += DXGCONTEXT::GetRenderHwQueueCount((DXGCONTEXT *)v6);
+    }
+    else
+    {
+      ++v9;
+    }
+    v6 = (__int64 *)*v6;
+  }
+  if ( v10 )
+  {
+    v38 = 0LL;
+    v40 = 0;
+    Elements = (unsigned int *)PagedPoolZeroedArray<unsigned int,16>::AllocateElements((__int64)&v38, v11);
+    if ( Elements )
+    {
+      v26 = (__int64 *)*v5;
+      v27 = 0;
+      while ( v26 != v5 && v26 )
+      {
+        if ( (v26[49] & 0x10) != 0 )
+        {
+          for ( i = (__int64 *)v26[50]; i != v26 + 50 && i; i = (__int64 *)*i )
+          {
+            if ( v27 >= v11 )
+            {
+              WdLogSingleEntry0(1LL);
+              WdLogGlobalForLineNumber = 6249;
+              DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"i < NumHwQueues", 6249LL, 0LL, 0LL, 0LL, 0LL);
+            }
+            v29 = v27++;
+            Elements[v29] = *((_DWORD *)i + 6);
+          }
+          v5 = (__int64 *)v37;
+        }
+        v26 = (__int64 *)*v26;
+      }
+      if ( v11 != v27 )
+      {
+        WdLogSingleEntry0(1LL);
+        WdLogGlobalForLineNumber = 6258;
+        DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"NumHwQueues == i", 6258LL, 0LL, 0LL, 0LL, 0LL);
+      }
+      v30 = SubmitSignalSyncObjectsToHwQueue(1u, &v33, 0, v11, Elements, &v36, v34, 0, 1);
+      v16 = v30;
+      if ( v30 < 0 )
+      {
+        WdLogSingleEntry2(4LL, (__int64)v35, v30);
+        WdLogGlobalForLineNumber = 6276;
+      }
+      v20 = v38;
+      v21 = v39;
+      goto LABEL_26;
+    }
+    v31 = v38;
+    v32 = v39;
+  }
+  else
+  {
+    P = 0LL;
+    v43 = 0;
+    v12 = (unsigned int *)PagedPoolZeroedArray<unsigned int,16>::AllocateElements((__int64)&P, v9);
+    if ( v12 )
+    {
+      v13 = (__int64 *)*v5;
+      v14 = 0;
+      while ( v13 != v5 && v13 )
+      {
+        v15 = v14++;
+        v12[v15] = *((_DWORD *)v13 + 6);
+        v13 = (__int64 *)*v13;
+      }
+      if ( v9 != v14 )
+      {
+        WdLogSingleEntry0(1LL);
+        WdLogGlobalForLineNumber = 6298;
+        DxgkLogInternalTriageEvent(0LL, 262146LL, 0xFFFFFFFFLL, L"NumContexts == i", 6298LL, 0LL, 0LL, 0LL, 0LL);
+      }
+      v19 = SignalSynchronizationObjectInternal(1u, &v33, 0, v9, v12, 0LL, v36, 0LL, v34, 6);
+      v16 = v19;
+      if ( v19 < 0 )
+      {
+        WdLogSingleEntry2(4LL, (__int64)v8, v19);
+        WdLogGlobalForLineNumber = 6324;
+      }
+      v20 = P;
+      v21 = v42;
+LABEL_26:
+      if ( v20 != v21 && v20 )
+      {
+        ExFreePoolWithTag(v20, 0);
+      }
+      return v16;
+    }
+    v31 = P;
+    v32 = v42;
+  }
+  if ( v31 != v32 && v31 )
+  {
+    ExFreePoolWithTag(v31, 0);
+  }
+  return 3221225495LL;
+}

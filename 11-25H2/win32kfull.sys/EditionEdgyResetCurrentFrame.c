@@ -1,0 +1,19 @@
+/*
+ * XREFs of EditionEdgyResetCurrentFrame
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall EditionEdgyResetCurrentFrame(__int64 a1, __int64 a2)
+{
+  __int64 result; // rax
+
+  result = *(_QWORD *)(*(_QWORD *)(W32GetUserSessionState(a1, a2) + 20328) + 5400LL);
+  if ( result )
+  {
+    *(_QWORD *)(result + 232) = 0LL;
+  }
+  return result;
+}

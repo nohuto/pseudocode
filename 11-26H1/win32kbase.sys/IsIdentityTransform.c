@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?IsIdentityTransform@@YA_NAEBUtagINPUT_TRANSFORM@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie
+ *     memset
+ */
+
+bool __fastcall IsIdentityTransform(const struct tagINPUT_TRANSFORM *Source1)
+{
+  _DWORD Source2[16]; // [rsp+20h] [rbp-58h] BYREF
+
+  memset(Source2, 0, sizeof(Source2));
+  Source2[15] = 1065353216;
+  Source2[10] = 1065353216;
+  Source2[5] = 1065353216;
+  Source2[0] = 1065353216;
+  return RtlCompareMemory(Source1, Source2, 0x40uLL) == 64;
+}

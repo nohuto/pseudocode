@@ -1,0 +1,31 @@
+/*
+ * XREFs of ExpressProcessSerialNumberCapability
+ * Callers:
+ *     ExpressProcessExtendedPortCapabilities
+ * Callees:
+ *     __security_check_cookie
+ *     PciReadDeviceConfig
+ */
+
+__int64 __fastcall ExpressProcessSerialNumberCapability(__int64 a1)
+{
+  unsigned int v1; // r8d
+  __int64 v3; // rcx
+  __int64 v4; // rcx
+  __int64 v5; // rax
+  _QWORD v7[2]; // [rsp+20h] [rbp-28h] BYREF
+
+  v1 = *(unsigned __int16 *)(a1 + 100);
+  v3 = *(_QWORD *)(a1 + 8);
+  v7[0] = 0LL;
+  LODWORD(v7[1]) = 0;
+  PciReadDeviceConfig(v3, (unsigned __int8 *)v7, v1, 0xCu);
+  v4 = *(_QWORD *)((char *)v7 + 4);
+  v5 = *(_QWORD *)(a1 + 8);
+  *(_QWORD *)(a1 + 104) = *(_QWORD *)((char *)v7 + 4);
+  if ( !*(_QWORD *)(v5 + 216) )
+  {
+    *(_QWORD *)(v5 + 216) = v4;
+  }
+  return 0LL;
+}

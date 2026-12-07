@@ -1,0 +1,30 @@
+/*
+ * XREFs of ??$try_as@UIUnknown@Foundation@Windows@winrt@@Utype@?$abi@UIUnknown@Foundation@Windows@winrt@@X@impl@4@$0A@@impl@winrt@@YA?AUIUnknown@Foundation@Windows@1@PEAUtype@?$abi@UIUnknown@Foundation@Windows@winrt@@X@01@@Z
+ * Callers:
+ *     ??8Foundation@Windows@winrt@@YA_NAEBUIUnknown@012@0@Z
+ *     ??9Foundation@Windows@winrt@@YA_NAEBUIUnknown@012@0@Z
+ * Callees:
+ *     ??$wrap_as_result@UIDXGISurface@@$0A@@impl@winrt@@YA?AU?$com_ptr@UIDXGISurface@@@1@PEAX@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+_QWORD *__fastcall winrt::impl::try_as<winrt::Windows::Foundation::IUnknown,winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type,0>(
+        _QWORD *a1,
+        void (__fastcall ***a2)(_QWORD, __int64 *, __int64 *))
+{
+  void (__fastcall **v3)(_QWORD, __int64 *, __int64 *); // rax
+  __int64 v5; // [rsp+38h] [rbp+10h] BYREF
+
+  if ( a2 )
+  {
+    v3 = *a2;
+    v5 = 0LL;
+    (*v3)(a2, &winrt::impl::guid_v<winrt::Windows::Foundation::IUnknown>, &v5);
+    winrt::impl::wrap_as_result<IDXGISurface,0>(a1, v5);
+  }
+  else
+  {
+    *a1 = 0LL;
+  }
+  return a1;
+}

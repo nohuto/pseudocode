@@ -1,0 +1,89 @@
+/*
+ * XREFs of ??$parse_type@_J@callback_parser@fc_tson@@AEAAJPEBDAEAVread_buffer@1@@Z
+ * Callers:
+ *     ?parse@callback_parser@fc_tson@@AEAAJAEAW4archive_marker@details@2@PEBD@Z
+ * Callees:
+ *     ?consume_n@read_buffer@tson@@QEAA_NPEAX_K@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall fc_tson::callback_parser::parse_type<__int64>(__int64 a1, __int64 a2, tson::read_buffer *a3)
+{
+  bool v3; // zf
+  unsigned int v5; // r14d
+  char v7; // r13
+  __int64 v8; // r12
+  __int64 v9; // r15
+  __int64 result; // rax
+  __int64 v11; // rdi
+  __int64 v12; // [rsp+70h] [rbp+40h] BYREF
+  __int64 v13; // [rsp+78h] [rbp+48h]
+  __int64 v14; // [rsp+88h] [rbp+58h] BYREF
+
+  v13 = a2;
+  v3 = (*(_BYTE *)(a1 + 52) & 8) == 0;
+  v5 = *(_DWORD *)(a1 + 56);
+  LODWORD(v12) = v5;
+  if ( !v3 )
+  {
+    tson::read_buffer::consume_n(a3, &v12, 4uLL);
+    v5 = v12;
+  }
+  v7 = *(_BYTE *)(a1 + 60);
+  v8 = 0LL;
+  v9 = 0LL;
+  v14 = 0LL;
+  v12 = 0LL;
+  *(_BYTE *)(a1 + 60) = 0;
+  if ( v7 )
+  {
+    tson::read_buffer::consume_n(a3, &v12, 8uLL);
+    tson::read_buffer::consume_n(a3, &v14, 8uLL);
+    if ( *((_BYTE *)a3 + 24) )
+    {
+      *(_DWORD *)a1 = 2320;
+      return 2147748112LL;
+    }
+    v9 = v12;
+    v8 = v14;
+  }
+  v12 = 0LL;
+  tson::read_buffer::consume_n(a3, &v12, 8uLL);
+  if ( *((_BYTE *)a3 + 24) )
+  {
+    *(_DWORD *)a1 = 2321;
+    return 2147748113LL;
+  }
+  else
+  {
+    v11 = v13;
+    if ( v7
+      && (*(_BYTE *)(a1 + 48) & 1) != 0
+      && (result = (*(__int64 (__fastcall **)(_QWORD, __int64, __int64, __int64))(**(_QWORD **)(a1 + 8) + 176LL))(
+                     *(_QWORD *)(a1 + 8),
+                     v13,
+                     v9,
+                     v8),
+          (int)result < 0) )
+    {
+      *(_DWORD *)a1 = 2304;
+    }
+    else
+    {
+      result = (*(__int64 (__fastcall **)(_QWORD, __int64, _QWORD, __int64))(**(_QWORD **)(a1 + 8) + 88LL))(
+                 *(_QWORD *)(a1 + 8),
+                 v11,
+                 v5,
+                 v12);
+      if ( (int)result >= 0 )
+      {
+        return 0LL;
+      }
+      else
+      {
+        *(_DWORD *)a1 = 2301;
+      }
+    }
+  }
+  return result;
+}

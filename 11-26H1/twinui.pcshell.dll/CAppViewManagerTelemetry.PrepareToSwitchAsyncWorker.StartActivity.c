@@ -1,0 +1,42 @@
+/*
+ * XREFs of ?StartActivity@PrepareToSwitchAsyncWorker@CAppViewManagerTelemetry@@QEAAXXZ
+ * Callers:
+ *     ?_PrepareToSwitchAsyncWorker@CAppViewManager@@AEAAJPEAUHWND__@@0W4VIEW_SWITCH_PREFERENCES@@PEAUIAsyncCallback@@@Z
+ * Callees:
+ *     ??$Write@U?$_tlgWrapperByVal@$07@@U?$_tlgWrapperByVal@$03@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$07@@AEBU?$_tlgWrapperByVal@$03@@@Z
+ *     ?_tlgGuidIsZero@@YA_NAEBU_GUID@@@Z
+ *     ?EnsureWatchingCurrentThread@?$ActivityBase@VWindowManagementLogging@@$00$0EAAAAAAAAAAA@$04$0IDAAAAAA@U_TlgReflectorTag_Param0IsProviderType@@@wil@@IEAAXXZ
+ *     ?Provider@CAppManagerLogging@@SAPEBU_tlgProvider_t@@XZ
+ *     ?zInternalStart@?$ActivityBase@VCAppManagerLogging@@$0A@$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAAXXZ
+ */
+
+void __fastcall CAppViewManagerTelemetry::PrepareToSwitchAsyncWorker::StartActivity(
+        CAppViewManagerTelemetry::PrepareToSwitchAsyncWorker *this)
+{
+  const struct _tlgProvider_t *v2; // rdi
+  __int64 v3; // r8
+  const GUID *v4; // rcx
+  DWORD CurrentThreadId; // [rsp+40h] [rbp+8h] BYREF
+  __int64 v6; // [rsp+48h] [rbp+10h] BYREF
+
+  wil::ActivityBase<CAppManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::zInternalStart((__int64)this);
+  v2 = CAppManagerLogging::Provider();
+  if ( *(_DWORD *)v2 > 5u )
+  {
+    CurrentThreadId = GetCurrentThreadId();
+    v6 = 0LL;
+    v3 = *((_QWORD *)this + 34);
+    if ( !*(_BYTE *)(v3 + 4) || _tlgGuidIsZero((const struct _GUID *)(v3 + 24)) )
+    {
+      v4 = 0LL;
+    }
+    _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>>(
+      (__int64)v2,
+      byte_18082CBD7,
+      (const GUID *)(v3 + 8),
+      v4,
+      (__int64)&v6,
+      (__int64)&CurrentThreadId);
+  }
+  wil::ActivityBase<WindowManagementLogging,1,70368744177664,5,2197815296,_TlgReflectorTag_Param0IsProviderType>::EnsureWatchingCurrentThread((__int64)this);
+}

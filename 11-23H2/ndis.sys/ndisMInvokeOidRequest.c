@@ -1,0 +1,275 @@
+/*
+ * XREFs of ?ndisMInvokeOidRequest@@YAHPEAU_NDIS_MINIPORT_BLOCK@@PEAU_NDIS_OID_REQUEST@@@Z
+ * Callers:
+ *     ?ndisAddWoLDirectedMAC@@YAHPEAU_NDIS_MINIPORT_BLOCK@@@Z
+ *     ?ndisMDoOidRequest@@YAXPEAU_NDIS_MINIPORT_BLOCK@@@Z
+ *     ?ndisMInvokeBlockingOidRequest@@YAHPEAU_NDIS_MINIPORT_BLOCK@@PEAU_NDIS_OID_REQUEST@@@Z
+ *     ?ndisRemoveWoLDirectedMAC@@YAHPEAU_NDIS_MINIPORT_BLOCK@@@Z
+ *     ?ndisSetPowerResumeCompleteWorkItem@@YAXPEAX@Z
+ *     ?ndisWdmSendPmOidsForSuspend@@YAHPEAU_NDIS_MINIPORT_BLOCK@@W4_DEVICE_POWER_STATE@@@Z
+ *     ndisMSendPmParametersOidForSuspend
+ * Callees:
+ *     ??$ndisAzTelemetryOidDelivered@U_NDIS_MINIPORT_BLOCK@@@@YAXPEBU_NDIS_MINIPORT_BLOCK@@PEBU_NDIS_OID_REQUEST@@@Z
+ *     ?ndisDisarmWatchdogAsync@@YAXPEAUNDISWATCHDOG__@@@Z
+ *     ?ndisIsMiniportVerified@@YAEPEAU_NDIS_M_DRIVER_BLOCK@@@Z
+ *     ?ndisOidCloneForCompatibility@@YAHPEAU_NDIS_OBJECT_HEADER@@PEAU_NDIS_OID_REQUEST@@EPEAPEAU2@@Z
+ *     ?ndisOidFreeInternalCloneRequest@@YAXPEAU_NDIS_OBJECT_HEADER@@PEAU_NDIS_OID_REQUEST@@EPEAPEAU2@@Z
+ *     ?ndisOidNeedArmWatchDog@@YAEPEAU_NDIS_OID_REQUEST@@PEAU_NDIS_MINIPORT_BLOCK@@@Z
+ *     ?ndisWaitForKernelObject@@YAXPEAX@Z
+ *     ?WatchdogFromHandle@@YAPEAUNdisWatchdogState@@PEAUNDISWATCHDOG__@@@Z
+ *     _guard_dispatch_icall_nop
+ *     WPP_RECORDER_SF_qDq
+ *     WPP_RECORDER_SF_qDqd
+ */
+
+NDIS_STATUS __fastcall ndisMInvokeOidRequest(struct _NDIS_MINIPORT_BLOCK *a1, struct _NDIS_OID_REQUEST *a2)
+{
+  _NDIS_M_DRIVER_BLOCK *DriverHandle; // r15
+  __int64 Oid; // r12
+  NDIS_STATUS result; // eax
+  NDIS_STATUS v7; // ebx
+  struct _NDIS_OID_REQUEST *v8; // rsi
+  _NDIS_M_DRIVER_BLOCK *v9; // rax
+  struct _NDIS_OID_REQUEST *v10; // rbp
+  _NDIS_MINIPORT_DRIVER_CHARACTERISTICS *value; // rcx
+  NDISWATCHDOG__ *m_ptr; // r13
+  struct NDISWATCHDOG__ *v13; // rax
+  int (__fastcall *OidRequestHandler)(void *, _NDIS_OID_REQUEST *); // rbx
+  struct NDISWATCHDOG__ *v15; // rsi
+  UCHAR Type; // al
+  _NDIS_MINIPORT_BLOCK *BaseMiniport; // rcx
+  int v18; // edx
+  _DEVICE_OBJECT *PhysicalDeviceObject; // rcx
+  BOOLEAN v20; // al
+  unsigned int v21; // eax
+  __int64 v22; // rbx
+  __int64 v23; // r8
+  _NDIS_M_DRIVER_BLOCK *v24; // rax
+  _NDIS_MINIPORT_DRIVER_CHARACTERISTICS *v25; // rcx
+  __int64 v26; // r8
+  NDIS_STATUS v27; // eax
+  __int64 v28; // rdx
+  __int64 v29; // r8
+  unsigned __int16 v30; // r9
+  ULONG v31; // eax
+  __int64 v32; // [rsp+30h] [rbp-68h]
+  ULONG SecondsRemaining; // [rsp+A8h] [rbp+10h] BYREF
+  struct _NDIS_OID_REQUEST *v34; // [rsp+B0h] [rbp+18h] BYREF
+  _NDIS_M_DRIVER_BLOCK *v35; // [rsp+B8h] [rbp+20h]
+
+  DriverHandle = a1->DriverHandle;
+  Oid = a2->DATA.QUERY_INFORMATION.Oid;
+  v35 = DriverHandle;
+  v34 = 0LL;
+  result = ndisOidCloneForCompatibility(&a1->Header, a2, 1, &v34);
+  v7 = result;
+  if ( !result )
+  {
+    v8 = v34;
+    v9 = a1->DriverHandle;
+    v10 = a2;
+    if ( v34 )
+    {
+      v10 = v34;
+    }
+    value = v9->UnhookedCharacteristics.__ptr_.__value_;
+    if ( !value || value->OidRequestHandler == v9->MiniportDriverCharacteristics.OidRequestHandler )
+    {
+      m_ptr = a1->PendingOidWatchdog.m_ptr;
+    }
+    else
+    {
+      m_ptr = a1->HookedOidWatchdog.m_ptr;
+    }
+    if ( !ndisOidNeedArmWatchDog(a2, a1) || m_ptr == (NDISWATCHDOG__ *)-1LL )
+    {
+LABEL_16:
+      ndisAzTelemetryOidDelivered<_NDIS_MINIPORT_BLOCK>((__int64)a1, (__int64)v10);
+      v24 = a1->DriverHandle;
+      v25 = v24->UnhookedCharacteristics.__ptr_.__value_;
+      if ( !v25 || v25->OidRequestHandler == v24->MiniportDriverCharacteristics.OidRequestHandler )
+      {
+        if ( ndisIsMiniportVerified(DriverHandle) )
+        {
+          if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+          {
+            WPP_RECORDER_SF_qDq(
+              WPP_GLOBAL_Control->AutoLogContext,
+              4u,
+              v26,
+              0xE6u,
+              (LPGUID)&WPP_f915f1d438c0363afc6d1acaf4431aa7_Traceguids,
+              a1,
+              Oid,
+              v10);
+          }
+          v27 = (*((__int64 (__fastcall **)(void *, struct _NDIS_OID_REQUEST *, struct _NDIS_MINIPORT_BLOCK *, void *, int (__fastcall *)(void *, _NDIS_OID_REQUEST *)))ndisVerifierNdisDispatch
+                 + 3))(
+                  a1->MiniportAdapterContext,
+                  v10,
+                  a1,
+                  a1->VerifierContext,
+                  v35->MiniportDriverCharacteristics.OidRequestHandler);
+          v7 = v27;
+          if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED )
+          {
+            goto LABEL_23;
+          }
+          v30 = 231;
+        }
+        else
+        {
+          if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+          {
+            WPP_RECORDER_SF_qDq(
+              WPP_GLOBAL_Control->AutoLogContext,
+              4u,
+              v26,
+              0xE8u,
+              (LPGUID)&WPP_f915f1d438c0363afc6d1acaf4431aa7_Traceguids,
+              a1,
+              Oid,
+              v10);
+          }
+          v27 = v35->MiniportDriverCharacteristics.OidRequestHandler(a1->MiniportAdapterContext, v10);
+          v7 = v27;
+          if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED )
+          {
+            goto LABEL_23;
+          }
+          v30 = 233;
+        }
+      }
+      else
+      {
+        if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+        {
+          WPP_RECORDER_SF_qDq(
+            WPP_GLOBAL_Control->AutoLogContext,
+            4u,
+            v23,
+            0xE4u,
+            (LPGUID)&WPP_f915f1d438c0363afc6d1acaf4431aa7_Traceguids,
+            a1,
+            Oid,
+            v10);
+        }
+        v27 = v35->MiniportDriverCharacteristics.OidRequestHandler(a1->MiniportAdapterContext, v10);
+        v7 = v27;
+        if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED )
+        {
+          goto LABEL_23;
+        }
+        v30 = 229;
+      }
+      LODWORD(v32) = Oid;
+      WPP_RECORDER_SF_qDqd(
+        WPP_GLOBAL_Control->AutoLogContext,
+        v28,
+        v29,
+        v30,
+        (LPGUID)&WPP_f915f1d438c0363afc6d1acaf4431aa7_Traceguids,
+        a1,
+        v32,
+        v10,
+        v27);
+LABEL_23:
+      if ( v7 == 259 )
+      {
+        return v7;
+      }
+      if ( ndisOidNeedArmWatchDog(a2, a1) )
+      {
+        ndisDisarmWatchdogAsync(m_ptr);
+      }
+LABEL_26:
+      if ( v8 )
+      {
+        ndisOidFreeInternalCloneRequest((struct _NDIS_FILTER_BLOCK *)a1, v8, 1, 0LL);
+      }
+      return v7;
+    }
+    v13 = WatchdogFromHandle(m_ptr);
+    ndisWaitForKernelObject(v13 + 42);
+    OidRequestHandler = DriverHandle->MiniportDriverCharacteristics.OidRequestHandler;
+    v15 = WatchdogFromHandle(m_ptr);
+    *((_DWORD *)v15 + 50) = 846677070;
+    Type = a1->Header.Type;
+    if ( a1->Header.Type == 17 )
+    {
+      BaseMiniport = a1;
+    }
+    else if ( Type == 5 )
+    {
+      BaseMiniport = *(_NDIS_MINIPORT_BLOCK **)&a1->Reserved4.Length;
+    }
+    else
+    {
+      if ( Type != 18 )
+      {
+        v18 = 35000;
+        goto LABEL_15;
+      }
+      BaseMiniport = a1->BaseMiniport;
+    }
+    v18 = 35000;
+    if ( !BaseMiniport )
+    {
+LABEL_15:
+      *((_DWORD *)v15 + 51) = v18;
+      *((_QWORD *)v15 + 26) = &ndisGlobalTriageBlock;
+      *((_QWORD *)v15 + 27) = a1;
+      *((_QWORD *)v15 + 28) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
+      *((_QWORD *)v15 + 29) = KeGetCurrentThread();
+      v21 = g_ndisWatchdogSequenceNumber;
+      *((_QWORD *)v15 + 32) = OidRequestHandler;
+      *((_QWORD *)v15 + 30) = Oid;
+      g_ndisWatchdogSequenceNumber = v21 + 1;
+      *((_DWORD *)v15 + 41) = v21 + 1;
+      v22 = -10000LL * *((unsigned int *)v15 + 51);
+      *((_DWORD *)v15 + 48) = 35;
+      *((_DWORD *)v15 + 40) = 1;
+      KeClearEvent((PRKEVENT)v15 + 7);
+      KeSetTimerEx((PKTIMER)v15 + 1, (LARGE_INTEGER)v22, 0, (PKDPC)v15);
+      v8 = v34;
+      goto LABEL_16;
+    }
+    if ( (BaseMiniport->Flags & 0x100) != 0 )
+    {
+      v20 = 0;
+      goto LABEL_14;
+    }
+    PhysicalDeviceObject = BaseMiniport->PhysicalDeviceObject;
+    SecondsRemaining = 0;
+    v20 = PoQueryWatchdogTime(PhysicalDeviceObject, &SecondsRemaining);
+    if ( !v20 )
+    {
+      v18 = 35000;
+LABEL_14:
+      *((_BYTE *)v15 + 248) = v20;
+      goto LABEL_15;
+    }
+    if ( SecondsRemaining < 3 || (v31 = 1000 * SecondsRemaining - 3000, v31 < 0xBB8) )
+    {
+      v31 = 3000;
+    }
+    else
+    {
+      v18 = 35000;
+      if ( v31 >= 0x88B8 )
+      {
+LABEL_33:
+        v20 = 1;
+        goto LABEL_14;
+      }
+    }
+    v18 = v31;
+    goto LABEL_33;
+  }
+  if ( result != 259 )
+  {
+    v8 = v34;
+    goto LABEL_26;
+  }
+  return result;
+}

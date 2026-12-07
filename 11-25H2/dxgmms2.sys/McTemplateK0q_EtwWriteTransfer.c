@@ -1,0 +1,77 @@
+/*
+ * XREFs of McTemplateK0q_EtwWriteTransfer
+ * Callers:
+ *     ??0DXGAUTOPUSHLOCKSHARED@@QEAA@QEAVDXGPUSHLOCK@@@Z
+ *     ?Acquire@DXGAUTOMUTEX@@QEAAXXZ
+ *     ?Acquire@DXGFASTMUTEX@@QEAAXXZ
+ *     ?AcquireShared@DXGAUTOPUSHLOCK@@QEAAXXZ
+ *     ?AcquireShared@DXGPUSHLOCK@@QEAAXXZ
+ *     ?Allocate@VIDMM_PROCESS_HEAP@@UEAAJ_KIW4VIDMM_PROCESS_HEAP_MAPPING@@PEAPEAUVIDMM_HEAP_ALLOC@@PEAPEAX3PEAEEE@Z
+ *     ?Allocate@VIDMM_RECYCLE_HEAP@@QEAAJ_KIPEAPEAUVIDMM_HEAP_ALLOC@@PEAPEAX2PEAEE@Z
+ *     ?BeginVirtualCopyExclusiveAccess@VIDMM_GLOBAL@@QEAAXPEAU_LIST_ENTRY@@@Z
+ *     ?CheckBudgetRefreshConditionOnProcessMemoryChange@VIDMM_PROCESS_ADAPTER_INFO@@QEAAXXZ
+ *     ?DebouncedUnlock@VIDMM_RECYCLE_RANGE@@QEAAJAEA_N@Z
+ *     ?EndVirtualCopyExclusiveAccess@VIDMM_GLOBAL@@QEAAXPEAU_LIST_ENTRY@@@Z
+ *     ?ETWAllocationHandle@VIDMM_GLOBAL@@QEAAPEAXI@Z
+ *     ?FlushGpuVaTlb@VIDMM_GLOBAL@@QEAAXIU_D3DGPU_PHYSICAL_ADDRESS@@PEAVVIDMM_PROCESS@@PEAX_K3@Z
+ *     ?HandleTrimWnf@VIDMM_GLOBAL@@QEAAX_N@Z
+ *     ?IsPenaltyBoxEmpty@VIDMM_GLOBAL@@QEAA_NW4VIDMM_PENALTY_BOX_BAND@@@Z
+ *     ?Lock@VIDMM_MDL_RANGE@@QEAAJPEAXW4_LOCK_OPERATION@@PEAVVIDMM_SEGMENT@@PEBUVIDMM_GLOBAL_ALLOC@@@Z
+ *     ?Lock@VIDMM_RECYCLE_RANGE@@QEAAJPEBUVIDMM_GLOBAL_ALLOC@@W4_LOCK_OPERATION@@PEAVVIDMM_SEGMENT@@@Z
+ *     ?LockInternal@VIDMM_GLOBAL@@QEAAJPEAUVIDMM_ALLOC@@_N1KPEAPEAXPEA_N@Z
+ *     ?LockUnlock@VIDMM_MDL_RANGE@@QEAAJPEAX_K1@Z
+ *     ?LogEvent@DXGPUSHLOCK@@IEAAXXZ
+ *     ?NotifyOnFlip@VIDMM_GLOBAL@@QEAAXXZ
+ *     ?OnReset@VIDSCH_VSYNC_SMOOTHER@@UEAAXXZ
+ *     ?ProcessPendingMoves@VIDMM_SEGMENT@@QEAAXXZ
+ *     ?ProcessPendingOfferList@VIDMM_GLOBAL@@QEAAXXZ
+ *     ?ProcessSystemMemoryOfferList@VIDMM_GLOBAL@@QEAAXXZ
+ *     ?ReserveResource@VIDMM_SEGMENT@@UEAAJPEAUVIDMM_PHYSICAL_ALLOC@@EEEW4VIDMM_PLACEMENT_RESTRICTION@@_K@Z
+ *     ?Reset@VIDMM_PROCESS_HEAP@@UEAAJPEAUVIDMM_HEAP_ALLOC@@W4VIDMM_PAGE_PRIORITY@@_N@Z
+ *     ?Reset@VIDMM_RECYCLE_MULTIRANGE@@QEAAJW4VIDMM_PAGE_PRIORITY@@_N@Z
+ *     ?ResetUndo@VIDMM_PROCESS_HEAP@@UEAAJPEAUVIDMM_HEAP_ALLOC@@@Z
+ *     ?ResetUndo@VIDMM_RECYCLE_MULTIRANGE@@QEAAJXZ
+ *     ?Rotate@VIDMM_PROCESS_HEAP@@UEAAJPEAVVIDMM_GLOBAL@@PEAUVIDMM_HEAP_ALLOC@@W4_MM_ROTATE_DIRECTION@@PEAU_MDL@@_KP6AJ33PEAX@Z5TVIDMM_ROTATE_FLAGS@@@Z
+ *     ?Rotate@VIDMM_RECYCLE_HEAP_MGR@@UEAAJPEAVVIDMM_GLOBAL@@PEAUVIDMM_HEAP_ALLOC@@W4_MM_ROTATE_DIRECTION@@PEAU_MDL@@_KP6AJ33PEAX@Z5TVIDMM_ROTATE_FLAGS@@@Z
+ *     ?Rotate@VIDMM_RECYCLE_MULTIRANGE@@QEAAJPEAVVIDMM_GLOBAL@@W4_MM_ROTATE_DIRECTION@@PEAU_MDL@@_KP6AJ22PEAX@Z4TVIDMM_ROTATE_FLAGS@@@Z
+ *     ?TransferToSegment@VIDMM_MEMORY_SEGMENT@@QEAAJPEAUVIDMM_GLOBAL_ALLOC@@PEAU_MDL@@_N@Z
+ *     ?TransferToSystem@VIDMM_MEMORY_SEGMENT@@QEAAXPEAUVIDMM_GLOBAL_ALLOC@@EPEAUVIDMM_LOCAL_ALLOC@@_N@Z
+ *     ?UpdateActiveVPRAfterMove@VIDMM_SEGMENT@@QEAAJXZ
+ *     ?UpdateGpuVirtualAddressSystemCommand@VIDMM_GLOBAL@@QEAAJPEAUVIDSCH_DEVICE_COMMAND_UPDATEGPUVA@@PEAPEAUVIDMM_ALLOC@@@Z
+ *     ?VidMmiProbeAndLockAllocation@@YAPEAU_MDL@@PEAUVIDMM_GLOBAL_ALLOC@@_K1W4_LOCK_OPERATION@@PEAVVIDMM_SEGMENT@@PEAUVIDMM_LOCAL_ALLOC@@@Z
+ *     ?VidMmiUnlockAllocation@@YAXPEAU_MDL@@@Z
+ *     ?VidMmMapViewOfAllocation@@YAPEAXPEAUVIDMM_LOCAL_ALLOC@@_K1PEAPEAXH@Z
+ *     ?VidMmReferenceWrittenPrimaries@VIDMM_GLOBAL@@QEAAJPEAVDXGDEVICE@@IQEBIIPEAUVIDMM_PRIMARIES_REFERENCES@@@Z
+ *     ?VidMmUnmapViewOfAllocation@@YAXPEAUVIDMM_LOCAL_ALLOC@@PEAX@Z
+ *     ?VidSchiCallNotifyInterruptAtISR@@YAEPEAX@Z
+ *     ?VidSchPeriodicMonitoredFenceTimerCallback@@YAXPEAU_EX_TIMER@@PEAX@Z
+ *     VidMmFlushCpuCacheWorker
+ *     VidMmSelectPagingOperation
+ *     VidMmWorkerThreadProc
+ *     VidSchCreatePeriodicFrameNotification
+ *     VidSchDdiNotifyDpc
+ *     VidSchDdiNotifyInterrupt
+ *     VidSchiDeferredVisibilityThread
+ *     VidSchiProcessPeriodicNotificationCookie
+ *     VidSchiProfilePerformanceTick
+ *     VidSchiUnblockUnorderedWaitQueuePacket
+ *     VidSchWaitForCompletionEvent
+ * Callees:
+ *     __security_check_cookie
+ *     McGenEventWrite_EtwWriteTransfer
+ */
+
+NTSTATUS __fastcall McTemplateK0q_EtwWriteTransfer(__int64 a1, const EVENT_DESCRIPTOR *a2, __int64 a3, int a4)
+{
+  _EVENT_DATA_DESCRIPTOR v5; // [rsp+30h] [rbp-38h] BYREF
+  int *v6; // [rsp+40h] [rbp-28h]
+  int v7; // [rsp+48h] [rbp-20h]
+  int v8; // [rsp+4Ch] [rbp-1Ch]
+  int v9; // [rsp+88h] [rbp+20h] BYREF
+
+  v9 = a4;
+  v6 = &v9;
+  v8 = 0;
+  v7 = 4;
+  return McGenEventWrite_EtwWriteTransfer(&DxgkControlGuid_Context, a2, a3, 2u, &v5);
+}

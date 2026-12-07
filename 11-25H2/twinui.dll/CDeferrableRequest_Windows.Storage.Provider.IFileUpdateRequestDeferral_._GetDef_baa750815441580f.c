@@ -1,0 +1,99 @@
+/*
+ * XREFs of ??$_GetDeferral@VCFileUpdateRequestDeferral@@@?$CDeferrableRequest@UIFileUpdateRequestDeferral@Provider@Storage@Windows@@@@IEAAJPEAPEAUIFileUpdateRequestDeferral@Provider@Storage@Windows@@@Z
+ * Callers:
+ *     ?GetDeferral@CFileUpdateRequest@@UEAAJPEAPEAUIFileUpdateRequestDeferral@Provider@Storage@Windows@@@Z
+ * Callees:
+ *     ??$As@UIInspectable@@@WeakRef@WRL@Microsoft@@QEBAJV?$ComPtrRef@V?$ComPtr@UIInspectable@@@WRL@Microsoft@@@Details@12@@Z
+ *     ??$AsWeak@UIFileSavePickerEventSink@@@WRL@Microsoft@@YAJPEAUIFileSavePickerEventSink@@PEAVWeakRef@01@@Z
+ *     ??0CFileUpdateRequestDeferral@@QEAA@PEAV?$CDeferrableRequest@UIFileUpdateRequestDeferral@Provider@Storage@Windows@@@@@Z
+ *     ??1?$MakeAllocator@VSttExperienceManagerFactory@@@Details@WRL@Microsoft@@QEAA@XZ
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ??B?$ComPtrRef@VWeakRef@WRL@Microsoft@@@Details@WRL@Microsoft@@QEAAPEAVWeakRef@23@XZ
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CDeferrableRequest<Windows::Storage::Provider::IFileUpdateRequestDeferral>::_GetDeferral<CFileUpdateRequestDeferral>(
+        __int64 a1,
+        _QWORD *a2)
+{
+  __int64 (__fastcall ***v4)(_QWORD, GUID *, _QWORD); // rsi
+  int v5; // ebx
+  __int64 (__fastcall ***v6)(_QWORD, _QWORD, _QWORD); // rbx
+  __int64 (__fastcall *v7)(_QWORD, GUID *, _QWORD); // rdi
+  __int64 (__fastcall ***updated)(_QWORD, GUID *, __int64 *); // rbx
+  void *v9; // rax
+  __int64 *v10; // rax
+  int v11; // ebx
+  __int64 (__fastcall ***v12)(_QWORD, GUID *, __int64 *); // rcx
+  __int64 (__fastcall ***v14)(_QWORD, GUID *, __int64 *); // [rsp+50h] [rbp+30h] BYREF
+  __int64 (__fastcall ***v15)(_QWORD, GUID *, _QWORD); // [rsp+58h] [rbp+38h] BYREF
+
+  *a2 = 0LL;
+  v14 = 0LL;
+  v4 = (__int64 (__fastcall ***)(_QWORD, GUID *, _QWORD))(a1 + 24);
+  if ( *(_QWORD *)(a1 + 24) )
+  {
+    v15 = 0LL;
+    v5 = Microsoft::WRL::WeakRef::As<IInspectable>(
+           (Microsoft::WRL::Details::WeakReferenceImpl **)(a1 + 24),
+           (struct IInspectable **)&v15);
+    if ( v5 >= 0 )
+    {
+      v6 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))v15;
+      if ( v15 )
+      {
+        v7 = **v15;
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v14);
+        v5 = v7(v6, &GUID_ffcedb2b_8ade_44a5_bb00_164c4e72f13a, &v14);
+      }
+      else
+      {
+        v5 = -2147467259;
+      }
+    }
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v15);
+    if ( v5 >= 0 )
+    {
+      goto LABEL_11;
+    }
+  }
+  updated = 0LL;
+  v9 = operator new(56LL, (const struct std::nothrow_t *)&std::nothrow);
+  v15 = (__int64 (__fastcall ***)(_QWORD, GUID *, _QWORD))v9;
+  if ( v9 )
+  {
+    updated = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))CFileUpdateRequestDeferral::CFileUpdateRequestDeferral(
+                                                                     (__int64)v9,
+                                                                     a1);
+    v15 = 0LL;
+  }
+  Microsoft::WRL::Details::MakeAllocator<SttExperienceManagerFactory>::~MakeAllocator<SttExperienceManagerFactory>((void **)&v15);
+  v15 = (__int64 (__fastcall ***)(_QWORD, GUID *, _QWORD))v14;
+  v14 = updated;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v15);
+  if ( !v14 )
+  {
+    v11 = -2147024882;
+    goto LABEL_15;
+  }
+  v15 = v4;
+  v10 = Microsoft::WRL::Details::ComPtrRef<Microsoft::WRL::WeakRef>::operator Microsoft::WRL::WeakRef *((__int64 **)&v15);
+  v11 = Microsoft::WRL::AsWeak<IFileSavePickerEventSink>(v14, v10);
+  if ( v11 >= 0 )
+  {
+LABEL_11:
+    v12 = v14;
+    if ( v14 )
+    {
+      ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *)))(*v14)[1])(v14);
+      v12 = v14;
+    }
+    *a2 = v12;
+    v11 = 0;
+  }
+LABEL_15:
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v14);
+  return (unsigned int)v11;
+}

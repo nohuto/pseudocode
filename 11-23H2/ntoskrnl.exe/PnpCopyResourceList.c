@@ -1,0 +1,32 @@
+/*
+ * XREFs of PnpCopyResourceList
+ * Callers:
+ *     PiUpdateDeviceResourceLists
+ * Callees:
+ *     ExAllocatePool2
+ *     memmove
+ *     PnpDetermineResourceListSize
+ */
+
+PVOID __fastcall PnpCopyResourceList(_DWORD *Src)
+{
+  unsigned int v2; // eax
+  unsigned int v3; // esi
+  PVOID Pool2; // rax
+  PVOID v5; // rbx
+
+  v2 = PnpDetermineResourceListSize(Src);
+  if ( !v2 )
+  {
+    return 0LL;
+  }
+  v3 = v2;
+  Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, v2, 'uspP');
+  v5 = Pool2;
+  if ( !Pool2 )
+  {
+    return 0LL;
+  }
+  memmove(Pool2, Src, v3);
+  return v5;
+}

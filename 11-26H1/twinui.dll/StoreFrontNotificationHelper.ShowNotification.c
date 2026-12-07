@@ -1,0 +1,124 @@
+/*
+ * XREFs of ?ShowNotification@StoreFrontNotificationHelper@@QEAAJW4NotificationType@@PEAUHSTRING__@@1I@Z
+ * Callers:
+ *     ?HandleWnf@StoreFrontHelper@@AEAAJJPEBG_NI@Z
+ * Callees:
+ *     ??$?0$0BAA@@HStringReference@Wrappers@WRL@Microsoft@@QEAA@AEAY0BAA@G@Z
+ *     ??$GetActivationFactory@V?$ComPtr@UIUriRuntimeClassFactory@Foundation@Windows@@@WRL@Microsoft@@@Foundation@Windows@@YAJPEAUHSTRING__@@V?$ComPtrRef@V?$ComPtr@UIUriRuntimeClassFactory@Foundation@Windows@@@WRL@Microsoft@@@Details@WRL@Microsoft@@@Z
+ *     ?_ShowNotificationWorker@StoreFrontNotificationHelper@@AEAAJPEAUNotificationData@@@Z
+ *     ?Alloc@CTLocalAllocPolicy@@SAJPEAXK_KPEAPEAX@Z
+ *     ?CreateReference@HStringReference@Wrappers@WRL@Microsoft@@AEAAXPEBGII@Z
+ *     ?GetTimeStringFromMinutes@StoreFrontHelperUtils@@YAJIAEAVHString@Wrappers@WRL@Microsoft@@@Z
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?Set@HString@Wrappers@WRL@Microsoft@@QEAAJAEBQEAUHSTRING__@@@Z
+ *     ?StringCchPrintfW@@YAJPEAG_KPEBGZZ
+ *     ?TraceLoggingInfo@StoreFrontHelperTelemetry@@SAXPEBDZZ
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall StoreFrontNotificationHelper::ShowNotification(
+        void *a1,
+        int a2,
+        HSTRING a3,
+        HSTRING a4,
+        unsigned int a5)
+{
+  int v6; // ebx
+  HSTRING *v7; // rdi
+  HSTRING *v8; // rcx
+  struct Microsoft::WRL::Wrappers::HString *v9; // r8
+  int TimeStringFromMinutes; // eax
+  int v11; // eax
+  __int64 v12; // rdx
+  PCWSTR StringRawBuffer; // rax
+  StoreFrontNotificationHelper *v15; // rcx
+  HLOCAL hMem; // [rsp+20h] [rbp-E0h] BYREF
+  HSTRING Reserved1; // [rsp+28h] [rbp-D8h] BYREF
+  __int64 v18; // [rsp+30h] [rbp-D0h] BYREF
+  HSTRING string; // [rsp+38h] [rbp-C8h] BYREF
+  HSTRING v20; // [rsp+40h] [rbp-C0h] BYREF
+  HSTRING_HEADER hstringHeader; // [rsp+48h] [rbp-B8h] BYREF
+  __int64 v22; // [rsp+60h] [rbp-A0h]
+  WCHAR sourceString[120]; // [rsp+70h] [rbp-90h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+188h] [rbp+88h]
+
+  v20 = a3;
+  Reserved1 = a4;
+  if ( a3 && a4 )
+  {
+    hMem = 0LL;
+    v6 = CTLocalAllocPolicy::Alloc(a1, 64, 0x28uLL, &hMem);
+    if ( v6 >= 0 )
+    {
+      v7 = (HSTRING *)hMem;
+      v8 = (HSTRING *)((char *)hMem + 16);
+      *(_DWORD *)hMem = a2;
+      Microsoft::WRL::Wrappers::HString::Set(v8, &v20);
+      Microsoft::WRL::Wrappers::HString::Set(v7 + 3, &Reserved1);
+      string = 0LL;
+      TimeStringFromMinutes = StoreFrontHelperUtils::GetTimeStringFromMinutes((StoreFrontHelperUtils *)a5, &string, v9);
+      v6 = TimeStringFromMinutes;
+      if ( TimeStringFromMinutes < 0 )
+      {
+        wil::details::in1diag3::Return_Hr(
+          retaddr,
+          26LL,
+          (__int64)"shell\\twinui\\storefronthelper\\lib\\storefrontnotificationhelper.cpp",
+          (const char *)(unsigned int)TimeStringFromMinutes);
+LABEL_11:
+        WindowsDeleteString(string);
+        return (unsigned int)v6;
+      }
+      Reserved1 = string;
+      Microsoft::WRL::Wrappers::HString::Set(v7 + 1, &Reserved1);
+      v18 = 0LL;
+      hMem = 0LL;
+      v22 = 0LL;
+      Microsoft::WRL::Wrappers::HStringReference::CreateReference(
+        &hstringHeader,
+        L"Windows.Foundation.Uri",
+        0x17u,
+        0x16u);
+      v11 = Windows::Foundation::GetActivationFactory<Microsoft::WRL::ComPtr<Windows::Foundation::IUriRuntimeClassFactory>>(
+              v22,
+              &v18);
+      v6 = v11;
+      if ( v11 < 0 )
+      {
+        v12 = 34LL;
+LABEL_10:
+        wil::details::in1diag3::Return_Hr(
+          retaddr,
+          v12,
+          (__int64)"shell\\twinui\\storefronthelper\\lib\\storefrontnotificationhelper.cpp",
+          (const char *)(unsigned int)v11);
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&hMem);
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v18);
+        goto LABEL_11;
+      }
+      StringRawBuffer = WindowsGetStringRawBuffer(v7[2], 0LL);
+      v11 = StringCchPrintfW(sourceString, 114LL, L"ms-windows-store://pdp/?PFN=%s", StringRawBuffer);
+      v6 = v11;
+      if ( v11 < 0 )
+      {
+        v12 = 38LL;
+        goto LABEL_10;
+      }
+      Reserved1 = (HSTRING)Microsoft::WRL::Wrappers::HStringReference::HStringReference(&hstringHeader, sourceString)[1].Reserved.Reserved1;
+      Microsoft::WRL::Wrappers::HString::Set(v7 + 4, &Reserved1);
+      v6 = StoreFrontNotificationHelper::_ShowNotificationWorker(v15, (struct NotificationData *)v7);
+      LocalFree(v7);
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&hMem);
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v18);
+      WindowsDeleteString(string);
+      if ( v6 >= 0 )
+      {
+        return (unsigned int)v6;
+      }
+    }
+    StoreFrontHelperTelemetry::TraceLoggingInfo("ShowNotification failed! with 0x%x", v6);
+    return (unsigned int)v6;
+  }
+  return 2147942487LL;
+}

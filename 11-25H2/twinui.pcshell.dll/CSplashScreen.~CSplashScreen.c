@@ -1,0 +1,34 @@
+/*
+ * XREFs of ??1CSplashScreen@@UEAA@XZ
+ * Callers:
+ *     ??_ECSplashScreen@@UEAAPEAXI@Z
+ * Callees:
+ *     ??$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z
+ *     ??$_Destroy_range@V?$allocator@V?$ComPtr@UIViewWrapper@ViewManagerInterop@Shell@Internal@Windows@@@WRL@Microsoft@@@std@@@std@@YAXPEAV?$ComPtr@UIViewWrapper@ViewManagerInterop@Shell@Internal@Windows@@@WRL@Microsoft@@QEAV123@AEAV?$allocator@V?$ComPtr@UIViewWrapper@ViewManagerInterop@Shell@Internal@Windows@@@WRL@Microsoft@@@0@@Z
+ *     ??1?$RuntimeClassImpl@U?$RuntimeClassFlags@$02@WRL@Microsoft@@$00$00$0A@UIApplicationStateChangeHandler@@VFtmBase@23@@Details@WRL@Microsoft@@UEAA@XZ
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?InternalRelease@?$ComPtr@VEventTargetArray@Details@WRL@Microsoft@@@WRL@Microsoft@@IEAAKXZ
+ */
+
+void __fastcall CSplashScreen::~CSplashScreen(CSplashScreen *this)
+{
+  __int64 *v2; // rcx
+
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 20);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 15);
+  v2 = (__int64 *)*((_QWORD *)this + 12);
+  if ( v2 )
+  {
+    std::_Destroy_range<std::allocator<Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewWrapper>>>(
+      v2,
+      *((__int64 **)this + 13));
+    std::_Deallocate<16,0>(
+      *((void **)this + 12),
+      (const struct std::nothrow_t *)((*((_QWORD *)this + 14) - *((_QWORD *)this + 12)) & 0xFFFFFFFFFFFFFFF8uLL));
+    *((_QWORD *)this + 12) = 0LL;
+    *((_QWORD *)this + 13) = 0LL;
+    *((_QWORD *)this + 14) = 0LL;
+  }
+  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease((volatile signed __int32 **)this + 9);
+  Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,IApplicationStateChangeHandler,Microsoft::WRL::FtmBase>::~RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,IApplicationStateChangeHandler,Microsoft::WRL::FtmBase>((__int64)this);
+}

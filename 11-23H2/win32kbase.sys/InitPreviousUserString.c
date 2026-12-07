@@ -1,0 +1,32 @@
+/*
+ * XREFs of ?InitPreviousUserString@@YAXXZ
+ * Callers:
+ *     CreateProfileUserName
+ *     OpenCacheKeyEx
+ * Callees:
+ *     GetProcessLuid
+ */
+
+void InitPreviousUserString(void)
+{
+  UNICODE_STRING KeyPath; // [rsp+20h] [rbp-18h] BYREF
+  _LUID AuthenticationId; // [rsp+40h] [rbp+8h] BYREF
+
+  AuthenticationId = 0LL;
+  KeyPath = 0LL;
+  GetProcessLuid(0LL, &AuthenticationId);
+  if ( AuthenticationId != luidPrevious )
+  {
+    luidPrevious = AuthenticationId;
+    if ( AuthenticationId.LowPart == 999 && !AuthenticationId.HighPart || RtlFormatCurrentUserKeyPath(&KeyPath) < 0 )
+    {
+      RtlCopyUnicodeString(&PreviousUserString, &DefaultUserString);
+    }
+    else
+    {
+      RtlCopyUnicodeString(&PreviousUserString, &KeyPath);
+      RtlFreeUnicodeString(&KeyPath);
+    }
+    RtlAppendUnicodeToString(&PreviousUserString, L"\\");
+  }
+}

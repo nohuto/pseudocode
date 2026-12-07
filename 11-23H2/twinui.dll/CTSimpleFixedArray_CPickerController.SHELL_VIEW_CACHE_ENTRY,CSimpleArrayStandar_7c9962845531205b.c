@@ -1,0 +1,43 @@
+/*
+ * XREFs of ??$FindEx@V?$CSimpleArrayStandardCompareHelper@USHELL_VIEW_CACHE_ENTRY@CPickerController@@@@@?$CTSimpleFixedArray@USHELL_VIEW_CACHE_ENTRY@CPickerController@@V?$CSimpleArrayStandardCompareHelper@USHELL_VIEW_CACHE_ENTRY@CPickerController@@@@@@QEBAJAEBV?$CSimpleArrayStandardCompareHelper@USHELL_VIEW_CACHE_ENTRY@CPickerController@@@@AEBUSHELL_VIEW_CACHE_ENTRY@CPickerController@@PEA_K_K@Z
+ * Callers:
+ *     ?GetCachedView@CPickerController@@UEAAJPEAUIShellItem@@PEAPEAUIShellView@@@Z
+ *     ?InvalidateLocation@CPickerController@@UEAAJPEAUIShellItem@@@Z
+ *     ?SetCachedView@CPickerController@@UEAAJPEAUIShellItem@@PEAUIShellView@@@Z
+ *     ?v_GetCorrespondingShellView@CPickerController@@MEAAJPEAUIShellItem@@PEBU_ITEMIDLIST_ABSOLUTE@@PEA_NPEAPEAUIShellView@@@Z
+ * Callees:
+ *     ?_Compare@SHELL_VIEW_CACHE_ENTRY@CPickerController@@AEBAHAEBU12@@Z
+ */
+
+__int64 __fastcall CTSimpleFixedArray<CPickerController::SHELL_VIEW_CACHE_ENTRY,CSimpleArrayStandardCompareHelper<CPickerController::SHELL_VIEW_CACHE_ENTRY>>::FindEx<CSimpleArrayStandardCompareHelper<CPickerController::SHELL_VIEW_CACHE_ENTRY>>(
+        _QWORD *a1,
+        __int64 a2,
+        const struct CPickerController::SHELL_VIEW_CACHE_ENTRY *a3,
+        _QWORD *a4)
+{
+  __int64 v4; // rbx
+  __int64 i; // rdi
+  CPickerController::SHELL_VIEW_CACHE_ENTRY *v9; // rbp
+
+  *a4 = 0LL;
+  v4 = 0LL;
+  if ( !a1[1] )
+  {
+    return 2147647531LL;
+  }
+  for ( i = 0LL; ; i += 24LL )
+  {
+    v9 = (CPickerController::SHELL_VIEW_CACHE_ENTRY *)(i + *a1);
+    if ( !(unsigned int)CPickerController::SHELL_VIEW_CACHE_ENTRY::_Compare(v9, a3) )
+    {
+      break;
+    }
+    CPickerController::SHELL_VIEW_CACHE_ENTRY::_Compare(v9, a3);
+    if ( (unsigned __int64)++v4 >= a1[1] )
+    {
+      return 2147647531LL;
+    }
+  }
+  *a4 = v4;
+  return 0LL;
+}

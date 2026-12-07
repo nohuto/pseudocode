@@ -1,0 +1,80 @@
+/*
+ * XREFs of ReadIoMemRawEx
+ * Callers:
+ *     GetCpcDifferentialFeedback
+ *     PerfControlCpc
+ *     PerfControlCpcSingleRegister
+ *     ReadGenAddrEx
+ *     WriteGenAddrEx
+ * Callees:
+ *     ReadIoMemRaw
+ */
+
+unsigned __int64 __fastcall ReadIoMemRawEx(__int64 a1)
+{
+  unsigned int v3; // r8d
+  int v4; // ecx
+  __int64 v5; // r8
+  __int64 v6; // rax
+  unsigned __int8 *v7; // rax
+  char v8; // cl
+
+  if ( *(_BYTE *)a1 )
+  {
+    if ( *(_BYTE *)a1 == 10 )
+    {
+      v3 = *(unsigned __int8 *)(a1 + 1) + *(unsigned __int8 *)(a1 + 2);
+      if ( v3 <= 8 )
+      {
+        v4 = 8;
+      }
+      else if ( v3 <= 0x10 )
+      {
+        v4 = 16;
+      }
+      else
+      {
+        v4 = 64;
+        if ( v3 <= 0x20 )
+        {
+          v4 = 32;
+        }
+      }
+      v5 = *(_QWORD *)(a1 + 4);
+      v6 = *(_QWORD *)(*(_QWORD *)(a1 + 16) + 88LL);
+      switch ( v4 )
+      {
+        case 8:
+          return *(unsigned __int8 *)(v6 + v5);
+        case 16:
+          return *(unsigned __int16 *)(v6 + v5);
+        case 32:
+          return *(unsigned int *)(v6 + v5);
+        default:
+          return *(_QWORD *)(v6 + v5);
+      }
+    }
+    else
+    {
+      return ReadIoMemRaw(a1, a1);
+    }
+  }
+  else
+  {
+    v7 = *(unsigned __int8 **)(a1 + 16);
+    v8 = *(_BYTE *)(a1 + 3);
+    switch ( v8 )
+    {
+      case 8:
+        return *v7;
+      case 16:
+        return *(unsigned __int16 *)v7;
+      case 32:
+        return *(unsigned int *)v7;
+      case 64:
+        return *(_QWORD *)v7;
+      default:
+        return 0LL;
+    }
+  }
+}

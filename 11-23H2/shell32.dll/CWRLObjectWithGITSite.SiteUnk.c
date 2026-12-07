@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?SiteUnk@CWRLObjectWithGITSite@@IEAA?AV?$ComPtr@UIUnknown@@@WRL@Microsoft@@XZ
+ * Callers:
+ *     ?QueryService@CSourceViewSizePreference@@UEAAJAEBU_GUID@@0PEAPEAX@Z
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 *__fastcall CWRLObjectWithGITSite::SiteUnk(__int64 a1, __int64 *a2)
+{
+  void (__fastcall *v4)(__int64, GUID *, __int64 *); // rbx
+
+  *a2 = 0LL;
+  v4 = *(void (__fastcall **)(__int64, GUID *, __int64 *))(*(_QWORD *)a1 + 32LL);
+  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(a2);
+  v4(a1, &GUID_00000000_0000_0000_c000_000000000046, a2);
+  return a2;
+}

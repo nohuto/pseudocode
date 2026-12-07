@@ -1,0 +1,59 @@
+/*
+ * XREFs of ?_Reallocate@?$vector@UInputDialMenuItem@@V?$allocator@UInputDialMenuItem@@@std@@@std@@IEAAX_K@Z
+ * Callers:
+ *     ?_Reserve@?$vector@UInputDialMenuItem@@V?$allocator@UInputDialMenuItem@@@std@@@std@@IEAAX_K@Z
+ * Callees:
+ *     ??$_Uninit_move@PEAUInputDialMenuItem@@PEAU1@V?$allocator@UInputDialMenuItem@@@std@@U1@@std@@YAPEAUInputDialMenuItem@@PEAU1@00AEAU?$_Wrap_alloc@V?$allocator@UInputDialMenuItem@@@std@@@0@0U_Nonscalar_ptr_iterator_tag@0@@Z
+ *     ??1InputDialMenuItem@@QEAA@XZ
+ *     ??2@YAPEAX_K@Z
+ *     ?_Xbad_alloc@std@@YAXXZ
+ */
+
+char *__fastcall std::vector<InputDialMenuItem>::_Reallocate(__int64 *a1, unsigned __int64 a2)
+{
+  char *v4; // rbx
+  InputDialMenuItem *v5; // r12
+  InputDialMenuItem *v6; // rsi
+  unsigned __int64 v7; // r15
+  char *result; // rax
+  __int64 v9; // [rsp+58h] [rbp+10h]
+
+  v4 = 0LL;
+  v9 = 0LL;
+  if ( a2 )
+  {
+    if ( a2 > 0x186186186186186LL || (v4 = (char *)operator new(168 * a2), (v9 = (__int64)v4) == 0) )
+    {
+      std::_Xbad_alloc();
+    }
+  }
+  try
+  {
+    std::_Uninit_move<InputDialMenuItem *,InputDialMenuItem *,std::allocator<InputDialMenuItem>,InputDialMenuItem>(
+      *a1,
+      a1[1],
+      (__int64)v4);
+  }
+  catch ( ... )
+  {
+    operator delete(v9);
+    throw;
+  }
+  v5 = (InputDialMenuItem *)a1[1];
+  v6 = (InputDialMenuItem *)*a1;
+  v7 = 0xCF3CF3CF3CF3CF3DuLL * (((__int64)v5 - *a1) >> 3);
+  if ( *a1 )
+  {
+    while ( v6 != v5 )
+    {
+      InputDialMenuItem::~InputDialMenuItem(v6);
+      v6 = (InputDialMenuItem *)((char *)v6 + 168);
+    }
+    operator delete(*a1);
+  }
+  a1[2] = (__int64)&v4[168 * a2];
+  result = &v4[168 * v7];
+  a1[1] = (__int64)result;
+  *a1 = (__int64)v4;
+  return result;
+}

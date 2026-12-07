@@ -1,0 +1,132 @@
+/*
+ * XREFs of ?SHGetParsingNameFromPropertyStore@@YAJPEBGPEAUINamedPropertyStore@@PEAPEAG@Z
+ * Callers:
+ *     ?_CreateScopeItemForLocation@@YAJPEAUIShellItem@@PEAUILocationDescription@@PEAPEAU1@@Z
+ *     ?_GetInFolderParsingName@CDelegateFolderBaseNoUI@@MEAAJPEFBU_ITEMID_CHILD@@PEAPEAG@Z
+ * Callees:
+ *     ?_EscapeField@@YAJPEBGPEAPEAG@Z
+ *     ?Append@ShStrW@@QEAAJPEBGK@Z
+ *     ?Printf@ShStrW@@QEAAJPEBGZZ
+ *     ?PropVariantGetStringElemCast@@YAJAEBUtagPROPVARIANT@@KPEAPEBG@Z
+ *     ?Reset@ShStrW@@QEAAXXZ
+ *     ?StringCchPrintfExW@@YAJPEAG_KPEAPEAGPEA_KKPEBGZZ
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=4
+__int64 __fastcall SHGetParsingNameFromPropertyStore(WCHAR *a1, struct INamedPropertyStore *a2, unsigned __int16 **a3)
+{
+  int v6; // ebx
+  unsigned int v7; // edi
+  __int64 v8; // rdx
+  int StringElemCast; // eax
+  unsigned __int16 *v10; // rcx
+  __int64 v12; // [rsp+30h] [rbp-D0h]
+  BSTR bstrString; // [rsp+40h] [rbp-C0h] BYREF
+  unsigned __int16 *v14; // [rsp+48h] [rbp-B8h] BYREF
+  LPVOID pv; // [rsp+50h] [rbp-B0h] BYREF
+  PWSTR ppszOut; // [rsp+58h] [rbp-A8h] BYREF
+  unsigned int v17; // [rsp+60h] [rbp-A0h] BYREF
+  PROPVARIANT propvar; // [rsp+68h] [rbp-98h] BYREF
+  _WORD v19[68]; // [rsp+80h] [rbp-80h] BYREF
+  LPCWSTR psz; // [rsp+108h] [rbp+8h]
+  int v21; // [rsp+110h] [rbp+10h]
+  unsigned __int16 *v22[17]; // [rsp+120h] [rbp+20h] BYREF
+  unsigned __int16 *v23; // [rsp+1A8h] [rbp+A8h]
+  int v24; // [rsp+1B0h] [rbp+B0h]
+  wchar_t Buffer; // [rsp+1C0h] [rbp+C0h] BYREF
+  __int64 v26; // [rsp+1C2h] [rbp+C2h]
+  __int16 v27; // [rsp+1CAh] [rbp+CAh]
+
+  v17 = 0;
+  v6 = ((__int64 (__fastcall *)(struct INamedPropertyStore *, unsigned int *))a2->lpVtbl->GetNameCount)(a2, &v17);
+  if ( v6 >= 0 )
+  {
+    v19[0] = 0;
+    psz = v19;
+    v21 = 65;
+    if ( a1 )
+    {
+      ShStrW::Append((ShStrW *)v19, a1, 0xFFFFFFFF);
+    }
+    v7 = 0;
+    if ( v17 )
+    {
+      while ( v6 >= 0 )
+      {
+        bstrString = 0LL;
+        v6 = ((__int64 (__fastcall *)(struct INamedPropertyStore *, _QWORD, BSTR *))a2->lpVtbl->GetNameAt)(
+               a2,
+               v7,
+               &bstrString);
+        if ( v6 >= 0 )
+        {
+          memset(&propvar, 0, sizeof(propvar));
+          v6 = ((__int64 (__fastcall *)(struct INamedPropertyStore *, BSTR, PROPVARIANT *))a2->lpVtbl->GetNamedValue)(
+                 a2,
+                 bstrString,
+                 &propvar);
+          if ( v6 >= 0 )
+          {
+            Buffer = 0;
+            v26 = 0LL;
+            v27 = 0;
+            v14 = 0LL;
+            ppszOut = 0LL;
+            if ( propvar.vt == 31 || propvar.vt == 8 )
+            {
+              StringElemCast = PropVariantGetStringElemCast(&propvar, v8, &v14);
+              v10 = v14;
+            }
+            else
+            {
+              LODWORD(v12) = propvar.vt;
+              StringCchPrintfExW(&Buffer, 6uLL, 0LL, 0LL, 0x800u, L":%04x", v12);
+              StringElemCast = PropVariantToStringAlloc(&propvar, &ppszOut);
+              v10 = ppszOut;
+              v14 = ppszOut;
+            }
+            v6 = StringElemCast;
+            if ( StringElemCast >= 0 )
+            {
+              pv = 0LL;
+              v6 = _EscapeField(v10, (LPWSTR *)&pv);
+              if ( v6 >= 0 )
+              {
+                LOWORD(v22[0]) = 0;
+                v23 = (unsigned __int16 *)v22;
+                v24 = 65;
+                v6 = ShStrW::Printf(v22, L"%s%s=%s&", bstrString, &Buffer, pv);
+                if ( v6 >= 0 )
+                {
+                  v6 = ShStrW::Append((ShStrW *)v19, v23, 0xFFFFFFFF);
+                }
+                CoTaskMemFree(pv);
+                ShStrW::Reset((ShStrW *)v22);
+              }
+              CoTaskMemFree(ppszOut);
+            }
+            PropVariantClear(&propvar);
+          }
+          SysFreeString(bstrString);
+        }
+        if ( ++v7 >= v17 )
+        {
+          if ( v6 < 0 )
+          {
+            break;
+          }
+          goto LABEL_22;
+        }
+      }
+    }
+    else
+    {
+LABEL_22:
+      v6 = SHStrDupW(psz, a3);
+    }
+    ShStrW::Reset((ShStrW *)v19);
+  }
+  return (unsigned int)v6;
+}

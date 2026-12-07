@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?IsSupported@CDeviceSettingsProvider@@UEAAJKPEBGPEAH@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Initialize@CDeviceSettingsProvider@@AEAAJK@Z
+ */
+
+int __fastcall CDeviceSettingsProvider::IsSupported(
+        CDeviceSettingsProvider *this,
+        DWORD a2,
+        const unsigned __int16 *a3,
+        int *a4)
+{
+  int v4; // ebx
+  int result; // eax
+
+  v4 = 0;
+  *a4 = 0;
+  if ( !a3 )
+  {
+    return -2147024809;
+  }
+  result = CDeviceSettingsProvider::Initialize(this, a2);
+  if ( result >= 0 )
+  {
+    LOBYTE(v4) = *((_DWORD *)this + 14) != 0;
+    *a4 = v4;
+  }
+  return result;
+}

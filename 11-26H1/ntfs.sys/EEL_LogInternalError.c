@@ -1,0 +1,30 @@
+/*
+ * XREFs of EEL_LogInternalError
+ * Callers:
+ *     EEL_DplStateChange_WriteEvent
+ * Callees:
+ *     __security_check_cookie
+ *     _tlgCreate1Sz_wchar_t
+ *     _tlgWriteTransfer_EtwWriteTransfer
+ */
+
+NTSTATUS EEL_LogInternalError()
+{
+  ULONG v0; // r9d
+  NTSTATUS result; // eax
+  int v2; // [rsp+30h] [rbp-68h] BYREF
+  _EVENT_DATA_DESCRIPTOR v3; // [rsp+40h] [rbp-58h] BYREF
+  int *v4; // [rsp+60h] [rbp-38h]
+  __int64 v5; // [rsp+68h] [rbp-30h]
+  __int64 v6; // [rsp+70h] [rbp-28h] BYREF
+
+  if ( (unsigned int)dword_1400962F8 > 5 )
+  {
+    v2 = -2147418113;
+    v4 = &v2;
+    v5 = 4LL;
+    tlgCreate1Sz_wchar_t((__int64)&v6, L"Invalid value for Dpl State");
+    return tlgWriteTransfer_EtwWriteTransfer((__int64)&dword_1400962F8, byte_140076631, 0LL, 0LL, v0, &v3);
+  }
+  return result;
+}

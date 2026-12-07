@@ -1,0 +1,42 @@
+/*
+ * XREFs of WPP_RECORDER_SF_Dq
+ * Callers:
+ *     HUBMISC_PrepareEndpointAndInterfaceListsForConfiguringDeviceOnSelectConfiguration
+ * Callees:
+ *     _guard_dispatch_icall
+ */
+
+NTSTATUS WPP_RECORDER_SF_Dq(PVOID AutoLogContext, __int64 a2, __int64 a3, __int64 a4, int a5, ...)
+{
+  __int64 v7; // [rsp+88h] [rbp+30h] BYREF
+  va_list va; // [rsp+88h] [rbp+30h]
+  va_list va1; // [rsp+90h] [rbp+38h] BYREF
+
+  va_start(va1, a5);
+  va_start(va, a5);
+  v7 = va_arg(va1, _QWORD);
+  if ( (WPP_GLOBAL_Control->Flags[0] & 0x10) != 0 && WPP_GLOBAL_Control->Level >= 2u )
+  {
+    pfnWppTraceMessage(
+      WPP_GLOBAL_Control->Logger,
+      43LL,
+      &WPP_7638781a402e3f9d409610ffad8a7c6b_Traceguids,
+      21LL,
+      (__int64 *)va,
+      4LL,
+      va1,
+      8LL,
+      0LL);
+  }
+  return WppAutoLogTrace(
+           AutoLogContext,
+           2u,
+           5u,
+           &WPP_7638781a402e3f9d409610ffad8a7c6b_Traceguids,
+           0x15u,
+           va,
+           4LL,
+           va1,
+           8LL,
+           0LL);
+}

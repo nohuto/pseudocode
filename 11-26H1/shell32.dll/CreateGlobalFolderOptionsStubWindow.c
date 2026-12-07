@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?CreateGlobalFolderOptionsStubWindow@@YAPEAUHWND__@@XZ
+ * Callers:
+ *     ?SetupAndRunPropertySheet@@YAII@Z
+ * Callees:
+ *     ?IsBiDiLocalizedSystemEx@@YAHPEAG@Z
+ *     __security_check_cookie
+ *     LoadIconMetric
+ *     memset_0
+ *     SHFusionCreateWindowEx
+ */
+
+HWND CreateGlobalFolderOptionsStubWindow(void)
+{
+  HINSTANCE v0; // rcx
+  unsigned __int16 *v1; // rcx
+  BOOL v2; // eax
+  WNDCLASSW WndClass; // [rsp+60h] [rbp-68h] BYREF
+
+  memset_0(&WndClass, 0, sizeof(WndClass));
+  WndClass.lpfnWndProc = (WNDPROC)GlobalFolderOptionStubWndProc;
+  WndClass.hInstance = g_hinst;
+  WndClass.lpszClassName = L"MSGlobalFolderOptionsStub";
+  LoadIconMetric(v0, (PCWSTR)0xA6, 1, &WndClass.hIcon);
+  RegisterClassW(&WndClass);
+  v2 = IsBiDiLocalizedSystemEx(v1);
+  return SHFusionCreateWindowEx(
+           v2 ? 4194432 : 128,
+           L"MSGlobalFolderOptionsStub",
+           &c_szNULL,
+           0,
+           0x80000000,
+           0x80000000,
+           0,
+           0,
+           0LL,
+           0LL,
+           g_hinst,
+           0LL);
+}

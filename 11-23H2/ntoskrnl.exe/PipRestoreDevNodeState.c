@@ -1,0 +1,77 @@
+/*
+ * XREFs of PipRestoreDevNodeState
+ * Callers:
+ *     PnpCancelRemoveLockedDeviceNode
+ *     PnpCancelStopDeviceNode
+ *     PnpRemoveLockedDeviceNode
+ *     PnpRequestDeviceRemovalWorker
+ *     PnpSurpriseRemoveLockedDeviceNode
+ * Callees:
+ *     _PnpRaiseNtPlugPlayDevicePropertyChangeEvent
+ *     KeAcquireSpinLockRaiseToDpc
+ *     KiRemoveSystemWorkPriorityKick
+ *     KxReleaseSpinLock
+ *     PipAreDriversLoadedWorker
+ *     PipIsDevNodeDNStarted
+ */
+
+char __fastcall PipRestoreDevNodeState(__int64 a1)
+{
+  unsigned __int64 v2; // rdi
+  int v3; // ebp
+  int IsDevNodeDNStarted; // esi
+  int v5; // r9d
+  __int64 v6; // rcx
+  int v7; // r10d
+  int v8; // eax
+  __int64 v9; // rcx
+  __int64 v10; // r9
+  __int64 v11; // rcx
+  struct _KPRCB *CurrentPrcb; // r10
+  _DWORD *SchedulerAssist; // r9
+  bool v14; // zf
+
+  v2 = KeAcquireSpinLockRaiseToDpc(&PnpSpinLock);
+  v3 = PipAreDriversLoadedWorker(*(_DWORD *)(a1 + 300), *(_DWORD *)(a1 + 304));
+  IsDevNodeDNStarted = PipIsDevNodeDNStarted(a1);
+  *(_DWORD *)(a1 + 300) = v5;
+  v6 = *(unsigned int *)(a1 + 388);
+  *(_QWORD *)(a1 + 888) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
+  *(_DWORD *)(a1 + 4 * v6 + 308) = v7;
+  *(_DWORD *)(a1 + 388) = (*(_DWORD *)(a1 + 388) + 1) % 0x14u;
+  LOBYTE(v8) = KxReleaseSpinLock((volatile signed __int64 *)&PnpSpinLock);
+  if ( (_DWORD)KiIrqlFlags )
+  {
+    LOBYTE(v8) = KeGetCurrentIrql();
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0
+      && (unsigned __int8)v8 <= 0xFu
+      && (unsigned __int8)v2 <= 0xFu
+      && (unsigned __int8)v8 >= 2u )
+    {
+      CurrentPrcb = KeGetCurrentPrcb();
+      SchedulerAssist = CurrentPrcb->SchedulerAssist;
+      v8 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v2 + 1));
+      v14 = (v8 & SchedulerAssist[5]) == 0;
+      SchedulerAssist[5] &= v8;
+      if ( v14 )
+      {
+        LOBYTE(v8) = KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+      }
+    }
+  }
+  __writecr8(v2);
+  if ( *(_QWORD *)(a1 + 48) )
+  {
+    if ( (unsigned int)PipAreDriversLoadedWorker(*(_DWORD *)(a1 + 300), *(_DWORD *)(a1 + 304)) != v3
+      || (v8 = PipIsDevNodeDNStarted(a1), v8 != IsDevNodeDNStarted) )
+    {
+      PnpRaiseNtPlugPlayDevicePropertyChangeEvent(v9, v10, 11);
+      v8 = PipIsDevNodeDNStarted(a1);
+      if ( v8 != IsDevNodeDNStarted )
+      {
+        LOBYTE(v8) = PnpRaiseNtPlugPlayDevicePropertyChangeEvent(v11, *(_QWORD *)(a1 + 48), 26);
+      }
+    }
+  }
+  return v8;
+}

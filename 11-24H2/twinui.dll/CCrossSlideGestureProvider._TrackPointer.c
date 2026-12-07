@@ -1,0 +1,49 @@
+/*
+ * XREFs of ?_TrackPointer@CCrossSlideGestureProvider@@AEAAXI_N@Z
+ * Callers:
+ *     ?_HandlePointerInput@CCrossSlideGestureProvider@@AEAAJPEAUPointerEvent@DirectUI@@@Z
+ *     ?_OnPointerDown@CCrossSlideGestureProvider@@AEAAJPEAUPointerEvent@DirectUI@@@Z
+ *     ?_OnPointerUp@CCrossSlideGestureProvider@@AEAAJPEAUPointerEvent@DirectUI@@@Z
+ * Callees:
+ *     ?_AddUpdateItem@?$CSimpleHashTable@IUCPoint@Geometry@@V?$CDefaultHashPolicy@I@@V?$CDefaultKeyCompare@I@@VCDefaultResizePolicy@@VCDefaultRehashPolicy@@@@AEAAJHAEBIAEBUCPoint@Geometry@@PEAU23@@Z
+ *     ?_EnsureSet@?$CSimpleHashTable@IUCPoint@Geometry@@V?$CDefaultHashPolicy@I@@V?$CDefaultKeyCompare@I@@VCDefaultResizePolicy@@VCDefaultRehashPolicy@@@@AEAAJXZ
+ *     ?s_LookupEntry@?$CSimpleHashTable@IUCPoint@Geometry@@V?$CDefaultHashPolicy@I@@V?$CDefaultKeyCompare@I@@VCDefaultResizePolicy@@VCDefaultRehashPolicy@@@@CAAEAVHashBucket@1@PEAV21@IAEBI@Z
+ */
+
+void __fastcall CCrossSlideGestureProvider::_TrackPointer(CCrossSlideGestureProvider *this, __int64 a2, char a3)
+{
+  char *v3; // rbx
+  char *v4; // rcx
+  _DWORD *v5; // rax
+  int v6; // [rsp+48h] [rbp+10h] BYREF
+  __int64 v7; // [rsp+58h] [rbp+20h] BYREF
+
+  v6 = a2;
+  v3 = (char *)this + 200;
+  v4 = (char *)this + 200;
+  if ( a3 )
+  {
+    if ( (int)CSimpleHashTable<unsigned int,Geometry::CPoint,CDefaultHashPolicy<unsigned int>,CDefaultKeyCompare<unsigned int>,CDefaultResizePolicy,CDefaultRehashPolicy>::_EnsureSet((__int64)v4) >= 0 )
+    {
+      v5 = (_DWORD *)CSimpleHashTable<unsigned int,Geometry::CPoint,CDefaultHashPolicy<unsigned int>,CDefaultKeyCompare<unsigned int>,CDefaultResizePolicy,CDefaultRehashPolicy>::s_LookupEntry(
+                       *((_QWORD *)v3 + 2),
+                       *((_DWORD *)v3 + 1),
+                       (unsigned __int8 *)&v6);
+      if ( *v5 == 1 )
+      {
+        *v5 = 2;
+        ++*((_DWORD *)v3 + 2);
+        --*(_DWORD *)v3;
+      }
+    }
+  }
+  else
+  {
+    v7 = 0LL;
+    CSimpleHashTable<unsigned int,Geometry::CPoint,CDefaultHashPolicy<unsigned int>,CDefaultKeyCompare<unsigned int>,CDefaultResizePolicy,CDefaultRehashPolicy>::_AddUpdateItem(
+      (__int64)v4,
+      a2,
+      (unsigned __int8 *)&v6,
+      &v7);
+  }
+}

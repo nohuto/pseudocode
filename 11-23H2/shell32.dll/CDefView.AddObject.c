@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?AddObject@CDefView@@UEAAJPEFAU_ITEMID_CHILD@@PEAI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$CComPtr@UIUICommandWithBackgroundColor@@@ATL@@QEAA@XZ
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CDefView::AddObject(CDefView *this, struct _ITEMID_CHILD *a2, unsigned int *a3)
+{
+  __int64 (__fastcall ***v5)(_QWORD, GUID *, __int64 *); // rcx
+  int v6; // ebx
+  __int64 v8; // [rsp+30h] [rbp-28h] BYREF
+
+  *a3 = -1;
+  v8 = 0LL;
+  v5 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))*((_QWORD *)this + 157);
+  if ( v5 )
+  {
+    v6 = (**v5)(v5, &GUID_ee357d91_b2ac_47d1_a89d_14e35ab60fac, &v8);
+    if ( v6 >= 0 )
+    {
+      (*(void (__fastcall **)(__int64, struct _ITEMID_CHILD *, __int64, unsigned int *))(*(_QWORD *)v8 + 56LL))(
+        v8,
+        a2,
+        1LL,
+        a3);
+    }
+  }
+  else
+  {
+    v6 = -2147467259;
+  }
+  ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>(&v8);
+  return (unsigned int)v6;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?IsBlackLight@CPointLight@@UEBA_NXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?IsBlackColor@CLight@@IEBA_NAEBU_D3DCOLORVALUE@@M@Z
+ */
+
+bool __fastcall CPointLight::IsBlackLight(struct _D3DCOLORVALUE *this)
+{
+  return CLight::IsBlackColor((CLight *)this, this + 15, this[16].g);
+}

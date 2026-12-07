@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?remove_CaptureProcessing@PublicShellFeedbackBroker@@UEAAJK@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??C?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@UViewSizePair@@@std@@@std@@@std@@QEBAPEAUViewSizePair@@XZ
+ *     ?GetOrCreateStringFeedbackEngine@PublicShellFeedbackBroker@@AEAAAEBV?$unique_ptr@VIStringFeedbackEngineExternal@Feedback@Internal@Windows@@U?$default_delete@VIStringFeedbackEngineExternal@Feedback@Internal@Windows@@@std@@@std@@XZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall PublicShellFeedbackBroker::remove_CaptureProcessing(
+        PublicShellFeedbackBroker *this,
+        unsigned int a2)
+{
+  char *v3; // rcx
+  _QWORD *StringFeedbackEngine; // rax
+  __int64 v5; // rax
+  const char *v6; // r9
+  __int64 result; // rax
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  v3 = (char *)this - 16;
+  try
+  {
+    StringFeedbackEngine = PublicShellFeedbackBroker::GetOrCreateStringFeedbackEngine((__int64)v3);
+    v5 = std::_Vector_iterator<std::_Vector_val<std::_Simple_types<ViewSizePair>>>::operator->((__int64)StringFeedbackEngine);
+    (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v5 + 56LL))(v5, a2);
+    result = 0LL;
+  }
+  catch ( ... )
+  {
+    return (unsigned int)wil::details::in1diag3::Return_CaughtException(
+                           retaddr,
+                           (void *)0x1A6,
+                           (__int64)"shell\\twinui\\feedback\\lib\\publicfeedbackbroker.cpp",
+                           v6);
+  }
+  return result;
+}

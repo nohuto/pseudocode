@@ -1,0 +1,52 @@
+/*
+ * XREFs of ?WLGeneric_Locked_Execute@@YAKPEAU_StateMachineCallContext@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?FreeCredentials@CGlobalStore@@QEAAXXZ
+ *     ?RecordBlackboxInfo@@YAXPEBGHPEAU_WLSM_GLOBAL_CONTEXT@@@Z
+ *     ?WlStateMachineSetSignal@@YAKKPEAU_StateMachineSignalData@@@Z
+ *     WluiReleaseContext
+ *     WPP_SF_
+ */
+
+__int64 __fastcall WLGeneric_Locked_Execute(struct _StateMachineCallContext *a1)
+{
+  __int64 v1; // rbx
+
+  v1 = *((_QWORD *)a1 + 1);
+  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
+    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
+    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  {
+    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x13u, (__int64)&WPP_6ed7f9b83b5d384aed8ef2cb4f6d7fd0_Traceguids);
+  }
+  WluiReleaseContext();
+  CGlobalStore::FreeCredentials(*(CGlobalStore **)v1);
+  if ( *(_DWORD *)(*(_QWORD *)(v1 + 16) + 244LL) )
+  {
+    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
+      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
+      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    {
+      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x14u, (__int64)&WPP_6ed7f9b83b5d384aed8ef2cb4f6d7fd0_Traceguids);
+    }
+    RecordBlackboxInfo(L"WaitForLsmSyncEventOnCacheTerminalSession", 1, (struct _WLSM_GLOBAL_CONTEXT *)v1);
+    WaitForSingleObject(*(HANDLE *)(*(_QWORD *)(v1 + 16) + 296LL), 0xFFFFFFFF);
+    RecordBlackboxInfo(L"WaitForLsmSyncEventOnCacheTerminalSession", 0, (struct _WLSM_GLOBAL_CONTEXT *)v1);
+    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
+      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
+      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    {
+      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x15u, (__int64)&WPP_6ed7f9b83b5d384aed8ef2cb4f6d7fd0_Traceguids);
+    }
+    *((_DWORD *)qword_1400E4520 + 61) = 0;
+    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
+      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
+      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    {
+      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x16u, (__int64)&WPP_6ed7f9b83b5d384aed8ef2cb4f6d7fd0_Traceguids);
+    }
+  }
+  return WlStateMachineSetSignal(0, 0LL);
+}

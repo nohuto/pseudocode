@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?GetClassInfoW@AppCrashUI@@UEAAPEAUIClassInfo@DirectUI@@XZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+struct DirectUI::IClassInfo *__fastcall AppCrashUI::GetClassInfoW(AppCrashUI *this)
+{
+  return AppCrashUI::s_pClassInfo;
+}

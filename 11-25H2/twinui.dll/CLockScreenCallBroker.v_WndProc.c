@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?v_WndProc@CLockScreenCallBroker@@EEAA_JPEAUHWND__@@I_K_J@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_ResetCallState@CLockScreenCallBroker@@AEAAXW4ResetCallStateFlags@@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+LRESULT __fastcall CLockScreenCallBroker::v_WndProc(HWND *this, HWND a2, UINT a3, WPARAM a4, LPARAM a5)
+{
+  HWND v9; // rcx
+
+  if ( a3 == 275 )
+  {
+    if ( (_DWORD)a4 == 1 )
+    {
+      CLockScreenCallBroker::_ResetCallState((__int64)(this - 10), 3);
+    }
+    else if ( (_DWORD)a4 == 2 )
+    {
+      KillTimer(this[1], 2uLL);
+      v9 = this[33];
+      if ( v9 )
+      {
+        (*(void (__fastcall **)(HWND, __int64))(*(_QWORD *)v9 + 296LL))(v9, 1LL);
+      }
+    }
+  }
+  return DefWindowProcW(a2, a3, a4, a5);
+}

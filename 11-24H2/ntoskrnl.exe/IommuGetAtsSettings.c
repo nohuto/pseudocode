@@ -1,0 +1,40 @@
+/*
+ * XREFs of IommuGetAtsSettings
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie
+ *     _guard_dispatch_icall_no_overrides
+ */
+
+__int64 __fastcall IommuGetAtsSettings(__int64 a1, _BYTE *a2)
+{
+  unsigned int v2; // ebx
+  __int64 result; // rax
+  __int64 i; // rcx
+
+  v2 = 0;
+  if ( *(_DWORD *)a1 != 1 || (*(_BYTE *)(a1 + 4) & 1) != 0 || (*(_BYTE *)(a1 + 10) & 3) != 0 )
+  {
+    return 3221225659LL;
+  }
+  if ( HalpHvIommu )
+  {
+    result = guard_dispatch_icall_no_overrides(a1);
+    if ( (int)result < 0 )
+    {
+      return result;
+    }
+    return 3221225659LL;
+  }
+  for ( i = HalpIommuAtsDeviceList; (__int64 *)i != &HalpIommuAtsDeviceList; i = *(_QWORD *)i )
+  {
+    if ( *(_WORD *)(i + 24) == *(_WORD *)(a1 + 8) && *(_WORD *)(i + 28) == *(_WORD *)(a1 + 12) )
+    {
+      *a2 |= 1u;
+      *a2 = *a2 & 0xFD | (2 * (*(_BYTE *)(i + 40) & 1));
+      return v2;
+    }
+  }
+  return (unsigned int)-1073741275;
+}

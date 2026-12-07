@@ -1,0 +1,48 @@
+/*
+ * XREFs of ?GetSyncRootManagerRegistryLocation@SyncRootHelpers@Internal@Windows@@YAJPEAPEBG@Z
+ * Callers:
+ *     ??R_lambda_ea9c6a719f4a9bb818bf1c421ccbcdfc_@@QEBA@XZ
+ * Callees:
+ *     ??1CAutoSRWExclusiveLock@@QEAA@XZ
+ *     ?AcquireSRWLockExclusive@wil@@YA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@1@PEAU_RTL_SRWLOCK@@@Z
+ *     ?GetPersistedRegistryLocationAlloc@@YAJPEBG0AEAV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@wil@@@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall Windows::Internal::SyncRootHelpers::GetSyncRootManagerRegistryLocation(
+        Windows::Internal::SyncRootHelpers *this,
+        const unsigned __int16 **a2)
+{
+  LPVOID v3; // rax
+  int PersistedRegistryLocationAlloc; // eax
+  unsigned int v5; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  RTL_SRWLOCK *v8; // [rsp+30h] [rbp+8h] BYREF
+
+  *(_QWORD *)this = 0LL;
+  v3 = qword_180946390;
+  if ( !qword_180946390 )
+  {
+    wil::AcquireSRWLockExclusive(&v8, &stru_18094A050);
+    if ( !qword_180946390 )
+    {
+      PersistedRegistryLocationAlloc = GetPersistedRegistryLocationAlloc();
+      v5 = PersistedRegistryLocationAlloc;
+      if ( PersistedRegistryLocationAlloc < 0 )
+      {
+        wil::details::in1diag3::Return_Hr(
+          retaddr,
+          43LL,
+          (__int64)"onecoreuap\\internal\\shell\\inc\\private\\StateSepUtil.h",
+          (const char *)(unsigned int)PersistedRegistryLocationAlloc);
+        CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v8);
+        return v5;
+      }
+    }
+    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v8);
+    v3 = qword_180946390;
+  }
+  *(_QWORD *)this = v3;
+  return 0LL;
+}

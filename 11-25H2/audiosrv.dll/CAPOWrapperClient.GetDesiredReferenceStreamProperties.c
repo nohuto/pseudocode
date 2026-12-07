@@ -1,0 +1,60 @@
+/*
+ * XREFs of ?GetDesiredReferenceStreamProperties@CAPOWrapperClient@@UEAAJPEAW4APO_REFERENCE_STREAM_PROPERTIES@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0CPerfTracker@@QEAA@PEBU_tlgProvider_t@@QEBD1@Z
+ *     ??1CPerfTracker@@QEAA@XZ
+ *     ?Instance@AudioSrvTelemetryProvider@@KAPEAV1@XZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CAPOWrapperClient::GetDesiredReferenceStreamProperties(
+        CAPOWrapperClient *this,
+        enum APO_REFERENCE_STREAM_PROPERTIES *a2)
+{
+  struct AudioSrvTelemetryProvider *v4; // rax
+  int v5; // eax
+  unsigned int v6; // ebx
+  LARGE_INTEGER PerformanceCount; // [rsp+20h] [rbp-108h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+128h] [rbp+0h]
+
+  if ( *((_QWORD *)this + 4) && g_ADGProcess )
+  {
+    v4 = AudioSrvTelemetryProvider::Instance();
+    CPerfTracker::CPerfTracker(
+      &PerformanceCount,
+      *((const struct _tlgProvider_t **)v4 + 1),
+      "SystemEffect_GetDesiredReferenceStreamProperties",
+      (const char *const)this + 76);
+    v5 = (*(__int64 (__fastcall **)(_QWORD, enum APO_REFERENCE_STREAM_PROPERTIES *))(**((_QWORD **)this + 4) + 112LL))(
+           *((_QWORD *)this + 4),
+           a2);
+    v6 = v5;
+    if ( v5 >= 0 )
+    {
+      v6 = 0;
+    }
+    else
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        295LL,
+        (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\apowrapperclient.cpp",
+        (const char *)(unsigned int)v5);
+    }
+    CPerfTracker::~CPerfTracker((CPerfTracker *)&PerformanceCount);
+  }
+  else
+  {
+    v6 = -2147024809;
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      292LL,
+      (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\apowrapperclient.cpp",
+      (const char *)0x80070057LL);
+  }
+  return v6;
+}

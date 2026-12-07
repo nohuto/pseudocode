@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?_ArrangeByCommandId@CDefView@@AEAAXI@Z
+ * Callers:
+ *     ?_OnCommand@CDefView@@AEAA_J_K_J@Z
+ * Callees:
+ *     ?ArrangeByColumn@CDefView@@UEAAXW4ARRANGEMENT_TYPE@@AEBU_tagpropertykey@@@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+void __fastcall CDefView::_ArrangeByCommandId(CDefView *this, int a2)
+{
+  unsigned int v2; // edi
+  __int64 v4; // rcx
+  int v5; // r8d
+  int v6; // eax
+  int v7; // edx
+  struct _tagpropertykey v8; // [rsp+30h] [rbp-28h] BYREF
+
+  v2 = a2 - 31492;
+  v4 = *((_QWORD *)this + 169);
+  v5 = 31492;
+  if ( (unsigned int)(a2 - 31492) > 0xFB )
+  {
+    v5 = 30211;
+  }
+  v6 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD, struct _tagpropertykey *))(*(_QWORD *)v4 + 208LL))(
+         v4,
+         1LL,
+         (unsigned int)(a2 - v5),
+         &v8);
+  v7 = 0;
+  if ( v6 >= 0 )
+  {
+    LOBYTE(v7) = v2 > 0xFB;
+    CDefView::ArrangeByColumn((CDefView *)((char *)this + 400), v7, &v8);
+  }
+}

@@ -1,0 +1,45 @@
+/*
+ * XREFs of ?CLayoutFolderCB_CreateInstance@@YAJPEAVCLayoutFolder@@PEBU_ITEMIDLIST_ABSOLUTE@@AEBU_GUID@@PEBGPEAPEAUIShellFolderViewCB@@@Z
+ * Callers:
+ *     ?CreateViewObject@CLayoutFolder@@UEAAJPEAUHWND__@@AEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     ??0CLayoutFolderCB@@QEAA@PEAVCLayoutFolder@@PEBU_ITEMIDLIST_ABSOLUTE@@AEBU_GUID@@@Z
+ *     ??2@YAPEAX_K@Z
+ *     ?SHSysAllocString@@YAJPEBGPEAPEAG@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CLayoutFolderCB_CreateInstance(
+        struct CLayoutFolder *a1,
+        const struct _ITEMIDLIST_ABSOLUTE *a2,
+        const struct _GUID *a3,
+        const unsigned __int16 *a4,
+        struct IShellFolderViewCB **a5)
+{
+  int v9; // edi
+  CLayoutFolderCB *v10; // rax
+  CLayoutFolderCB *v11; // rax
+  CLayoutFolderCB *v12; // rbx
+
+  v9 = -2147024882;
+  *a5 = 0LL;
+  v10 = (CLayoutFolderCB *)operator new(0x78uLL);
+  if ( v10 )
+  {
+    v11 = CLayoutFolderCB::CLayoutFolderCB(v10, a1, a2, a3);
+    v12 = v11;
+    if ( v11 )
+    {
+      v9 = SHSysAllocString(a4, (unsigned __int16 **)v11 + 13);
+      if ( v9 >= 0 )
+      {
+        v9 = (**(__int64 (__fastcall ***)(CLayoutFolderCB *, GUID *, struct IShellFolderViewCB **))v12)(
+               v12,
+               &GUID_2047e320_f2a9_11ce_ae65_08002b2e1262,
+               a5);
+      }
+      (*(void (__fastcall **)(CLayoutFolderCB *))(*(_QWORD *)v12 + 16LL))(v12);
+    }
+  }
+  return (unsigned int)v9;
+}

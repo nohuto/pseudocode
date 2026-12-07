@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?_BuildCacheIfNecessary@@YAJAEBU_GUID@@H@Z
+ * Callers:
+ *     SHReadRequiringClassesOfCategory
+ * Callees:
+ *     ?_WriteClassesOfCategory@@YAJAEBU_GUID@@H@Z
+ *     SHDoesComCatCacheExist
+ */
+
+__int64 __fastcall _BuildCacheIfNecessary(const struct _GUID *a1, int a2)
+{
+  unsigned int v4; // ebx
+
+  v4 = 0;
+  if ( (unsigned int)SHDoesComCatCacheExist(a1, a2) )
+  {
+    return (unsigned int)_WriteClassesOfCategory(a1, a2 != 0);
+  }
+  return v4;
+}

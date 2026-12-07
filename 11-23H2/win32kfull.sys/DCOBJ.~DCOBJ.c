@@ -1,0 +1,129 @@
+/*
+ * XREFs of ??1DCOBJ@@QEAA@XZ
+ * Callers:
+ *     ?bEndDocInternal@@YAHPEAUHDC__@@KG@Z
+ *     ?bSaveRegion@@YAHAEAVXDCOBJ@@J@Z
+ *     ?bSpUpdateShape@@YAHPEAVSPRITE@@KPEAUHDC__@@1KPEAU_BLENDFUNCTION@@PEAU_POINTL@@PEAUtagSIZE@@PEAU_RECTL@@@Z
+ *     ?GreCreateDIBitmapReal@@YAPEAUHBITMAP__@@PEAUHDC__@@KAEAV?$umptr_r@E@@PEAUtagBITMAPINFO@@KIPEAXK3K_KPEAPEAX@Z
+ *     ?GreDoBanding@@YAHPEAUHDC__@@HPEAU_POINTL@@PEAUtagSIZE@@@Z
+ *     ?GreDrawEscape@@YAHPEAUHDC__@@HAEBV?$umptr_r@D@@@Z
+ *     ?GreGetCharABCWidthsW@@YAHPEAUHDC__@@IKPEAGKPEAXW4EntryPoint@RFONTOBJ@@@Z
+ *     ?GreGetCharWidthW@@YAHPEAUHDC__@@IIPEAGKPEAXW4EntryPoint@RFONTOBJ@@@Z
+ *     ?GreGetDIBitsInternalImpl@@YAHPEAUHDC__@@PEAUHBITMAP__@@IIAEAV?$umptr_w@E@@PEAUtagBITMAPINFO@@III@Z
+ *     ?GreGetFontUnicodeRanges@@YAKPEAUHDC__@@PEAUtagGLYPHSET@@W4EntryPoint@RFONTOBJ@@@Z
+ *     ?GreGetKerningPairs@@YAKPEAUHDC__@@KPEAUtagKERNINGPAIR@@W4EntryPoint@RFONTOBJ@@@Z
+ *     ?GreGetOutlineTextMetricsInternalW@@YAKPEAUHDC__@@KPEAU_OUTLINETEXTMETRICW@@PEAU_TMDIFF@@W4EntryPoint@RFONTOBJ@@@Z
+ *     ?GreGetStringBitmapW@@YAIPEAUHDC__@@PEAGIPEAUSTRINGBITMAP@@IW4EntryPoint@RFONTOBJ@@@Z
+ *     ?GreLineTo@@YAHPEAUHDC__@@HH@Z
+ *     ?GrePolyBezierInternal@@YAHPEAUHDC__@@PEAUtagPOINT@@K@Z
+ *     ?GrePolyDraw@@YAHPEAUHDC__@@AEAV?$umptr_r@UtagPOINT@@@@AEAV?$umptr_r@E@@K@Z
+ *     ?GreSetDIBitsToDeviceInternalImpl@@YAHPEAUHDC__@@HHKKHHKKAEAV?$umptr_r@E@@PEAUtagBITMAPINFO@@KIHPEAX@Z
+ *     ?GreSetICMMode@@YAHPEAUHDC__@@KK@Z
+ *     ?GreStartDocInternal@@YAHPEAUHDC__@@PEAU_DOCINFOW@@PEAHHW4EntryPoint@RFONTOBJ@@@Z
+ *     ?GreStretchDIBitsInternalImpl@@YAHPEAUHDC__@@HHHHHHHHAEAV?$umptr_r@E@@PEAUtagBITMAPINFO@@KKIPEAX@Z
+ *     ?NtGdiFlushUserBatchInternal@@YAXPEAX@Z
+ *     ?NtGdiInvertRgnInternal@@YAHPEAUHDC__@@PEAUHRGN__@@@Z
+ *     ?SpDdCreateFullscreenSprite@@YAJPEAUHDC__@@KPEAPEAXPEAPEAU1@@Z
+ *     ?SpDdDestroyFullscreenSprite@@YAJPEAUHDC__@@PEAX@Z
+ *     ?SpDdNotifyFullscreenSpriteUpdate@@YAJPEAUHDC__@@PEAX@Z
+ *     ?ulGetFontData@@YAKPEAUHDC__@@KKPEAXKW4EntryPoint@RFONTOBJ@@@Z
+ *     GreAngleArc
+ *     GreCreateBitmapFromDxSurface
+ *     GreCreateCompatibleBitmapInternal
+ *     GreCreateHalftonePalette
+ *     GreDescribePixelFormat
+ *     GreEnumFonts
+ *     GreExcludeClipRect
+ *     GreForceUFIMapping
+ *     GreGetAppClipBox
+ *     GreGetAspectRatioFilter
+ *     GreGetBrushOrg
+ *     GreGetCharSet
+ *     GreGetDCDpiScaleValue
+ *     GreGetDIBColorTable
+ *     GreGetMiterLimit
+ *     GreGetRandomRgn
+ *     GreGetTextAlign
+ *     GreGetTextFaceW
+ *     GreGradientFill
+ *     GreMaskBlt
+ *     GreMoveTo
+ *     GrePlgBlt
+ *     GrePolyBezierTo
+ *     GrePolylineTo
+ *     GrePolyPolylineInternal
+ *     GreRectangle
+ *     GreRectVisible
+ *     GreScaleRgn
+ *     GreScaleValues
+ *     GreSetBrushOrg
+ *     GreSetMiterLimit
+ *     GreSetViewportOrg
+ *     GreSetWindowOrg
+ *     GreSpDwmSyncCaptureSurfaceBits
+ *     GreStretchBltInternal
+ *     NtGdiAbortPath
+ *     NtGdiAddEmbFontToDC
+ *     NtGdiAddRemoteFontToDC
+ *     NtGdiAddRemoteMMInstanceToDC
+ *     NtGdiAlphaBlend
+ *     NtGdiArcInternal
+ *     NtGdiBeginPath
+ *     NtGdiBitBltInternal
+ *     NtGdiCloseFigure
+ *     NtGdiColorCorrectPalette
+ *     NtGdiConvertMetafileRect
+ *     NtGdiEllipse
+ *     NtGdiEndPath
+ *     NtGdiEnumObjects
+ *     NtGdiExtFloodFill
+ *     NtGdiFastPolyPolyline
+ *     NtGdiFillPath
+ *     NtGdiFillRgn
+ *     NtGdiFlattenPath
+ *     NtGdiFrameRgn
+ *     NtGdiGetAndSetDCDword
+ *     NtGdiGetDCDword
+ *     NtGdiGetDeviceWidth
+ *     NtGdiGetETM
+ *     NtGdiGetLinkedUFIs
+ *     NtGdiGetMonitorID
+ *     NtGdiGetPath
+ *     NtGdiGetWidthTable
+ *     NtGdiInvertRgn
+ *     NtGdiMakeObjectUnXferable
+ *     NtGdiMirrorWindowOrg
+ *     NtGdiOffsetClipRgn
+ *     NtGdiPathToRegion
+ *     NtGdiPolyPatBlt
+ *     NtGdiPtVisible
+ *     NtGdiQueryFontAssocInfo
+ *     NtGdiRemoveMergeFont
+ *     NtGdiRoundRect
+ *     NtGdiScaleViewportExtEx
+ *     NtGdiSelectBrush
+ *     NtGdiSelectClipPath
+ *     NtGdiSelectPen
+ *     NtGdiSetLinkedUFIs
+ *     NtGdiSetMetaRgn
+ *     NtGdiSetPixel
+ *     NtGdiSetPixelFormat
+ *     NtGdiStrokeAndFillPath
+ *     NtGdiStrokePath
+ *     NtGdiSwapBuffers
+ *     NtGdiTransparentBlt
+ *     NtGdiUpdateColors
+ *     NtGdiWidenPath
+ * Callees:
+ *     ??1?$UnexpectedThreadTerminationHandler@VDLODCOBJ@@@@QEAA@XZ
+ *     ?vUnlockFast@XDCOBJ@@IEAAXXZ
+ */
+
+void __fastcall DCOBJ::~DCOBJ(DCOBJ *this)
+{
+  if ( *(_QWORD *)this )
+  {
+    XDCOBJ::vUnlockFast(this);
+  }
+  UnexpectedThreadTerminationHandler<DLODCOBJ>::~UnexpectedThreadTerminationHandler<DLODCOBJ>((__int64)this + 32);
+}

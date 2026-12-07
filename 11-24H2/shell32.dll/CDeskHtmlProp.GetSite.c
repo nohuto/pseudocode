@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?GetSite@CDeskHtmlProp@@UEAAJAEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_InitBackgroundTab@CDeskHtmlProp@@AEAAJXZ
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CDeskHtmlProp::GetSite(CDeskHtmlProp *this, const struct _GUID *a2, void **a3)
+{
+  int inited; // ebx
+  __int64 (__fastcall ***v7)(_QWORD, GUID *, __int64 *); // rcx
+  __int64 v9; // [rsp+20h] [rbp-28h] BYREF
+
+  *a3 = 0LL;
+  inited = CDeskHtmlProp::_InitBackgroundTab((CDeskHtmlProp *)((char *)this - 24));
+  if ( inited >= 0 )
+  {
+    v7 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))*((_QWORD *)this + 5);
+    v9 = 0LL;
+    inited = (**v7)(v7, &GUID_fc4801a3_2ba9_11cf_a229_00aa003d7352, &v9);
+    if ( inited >= 0 )
+    {
+      inited = (*(__int64 (__fastcall **)(__int64, const struct _GUID *, void **))(*(_QWORD *)v9 + 32LL))(v9, a2, a3);
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 16LL))(v9);
+    }
+  }
+  return (unsigned int)inited;
+}

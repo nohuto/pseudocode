@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?_LinkNotifyHandler@CInfoPaneInner@@CAHI_K_JPEA_JPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CInfoPaneInner::_LinkNotifyHandler(int a1, __int64 a2, __int64 a3, __int64 *a4, _QWORD *a5)
+{
+  unsigned int v5; // ebx
+  IUnknown *v6; // rcx
+  __int64 v8; // [rsp+20h] [rbp-28h] BYREF
+  void *ppvOut; // [rsp+28h] [rbp-20h] BYREF
+
+  v5 = 0;
+  if ( a1 == 78 && (*(_DWORD *)(a3 + 16) == -4 || *(_DWORD *)(a3 + 16) == -2) )
+  {
+    v6 = (IUnknown *)a5[27];
+    ppvOut = 0LL;
+    if ( IUnknown_QueryService(v6, &IID_IFolderView, &GUID_cde725b0_ccc9_4519_917e_325d72fab4ce, &ppvOut) >= 0 )
+    {
+      v8 = 0LL;
+      if ( (*(int (__fastcall **)(void *, GUID *, __int64 *))(*(_QWORD *)ppvOut + 40LL))(
+             ppvOut,
+             &GUID_38698b65_1ca7_458c_b4d6_e0a51379c1d2,
+             &v8) >= 0 )
+      {
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 40LL))(v8);
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v8 + 16LL))(v8);
+      }
+      (*(void (__fastcall **)(void *))(*(_QWORD *)ppvOut + 16LL))(ppvOut);
+    }
+    return 1;
+  }
+  return v5;
+}

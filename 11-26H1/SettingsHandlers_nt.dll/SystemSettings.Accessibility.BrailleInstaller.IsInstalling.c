@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?IsInstalling@BrailleInstaller@Accessibility@SystemSettings@@QEBA_NXZ
+ * Callers:
+ *     ?OnSingletonInit@CBrailleLogicSingleton@Accessibility@SystemSettings@@MEAAJXZ
+ * Callees:
+ *     ?Throw_GetLastError@in1diag3@details@wil@@YAXPEAXIPEBD@Z
+ */
+
+char __fastcall SystemSettings::Accessibility::BrailleInstaller::IsInstalling(void **this)
+{
+  void *v1; // rcx
+  DWORD v2; // eax
+  const char *v3; // r9
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  v1 = *this;
+  if ( v1 && v1 != (void *)-1LL )
+  {
+    v2 = WaitForSingleObject(v1, 0);
+    if ( v2 == 258 )
+    {
+      return 1;
+    }
+    if ( v2 )
+    {
+      wil::details::in1diag3::Throw_GetLastError(
+        retaddr,
+        (void *)0x2CB,
+        (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\brailleinstaller.cpp",
+        v3);
+    }
+  }
+  return 0;
+}

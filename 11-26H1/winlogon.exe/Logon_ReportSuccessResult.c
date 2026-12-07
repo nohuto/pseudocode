@@ -1,0 +1,112 @@
+/*
+ * XREFs of ?Logon_ReportSuccessResult@@YAKPEAU_StateMachineCallContext@@H@Z
+ * Callers:
+ *     ?WLGeneric_Logon_ReportSuccessResult_Execute@@YAKPEAU_StateMachineCallContext@@@Z
+ *     ?WLGeneric_Logon_ReportSuccessResult_Unlock_Execute@@YAKPEAU_StateMachineCallContext@@@Z
+ * Callees:
+ *     ?AllocAndLoadString@@YAPEAGIPEAVCUser@@@Z
+ *     ?ReleaseUIContext@@YAXPEAU_WLSM_GLOBAL_CONTEXT@@@Z
+ *     ?ReportResult@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@W4_WLUI_REQUEST_REASON@@HPEAPEAGPEAW4_WLUI_CREDPROV_RESPONSE@@@Z
+ *     ?ToResetTimeout@@YAKXZ
+ *     ?ToSetTimeout@@YAKKU_StateMachineSignalData@@@Z
+ *     ?WlDisplayMessage@@YAKPEBG0IPEAI@Z
+ *     SignalManagerSetSignal
+ *     UHHeapFree
+ *     WPP_SF_
+ */
+
+__int64 __fastcall Logon_ReportSuccessResult(struct _StateMachineCallContext *a1, int a2)
+{
+  __int64 v3; // rbx
+  __int64 v4; // rax
+  struct CUser *v5; // rsi
+  int v6; // ecx
+  unsigned __int16 *String; // rdi
+  unsigned __int16 *v8; // rbx
+  const char *v9; // rcx
+  void *v10; // rbx
+  __int64 result; // rax
+  HANDLE ProcessHeap; // rax
+  unsigned __int16 *v13; // [rsp+30h] [rbp-78h] BYREF
+  __int128 v14; // [rsp+40h] [rbp-68h] BYREF
+  __int64 v15; // [rsp+50h] [rbp-58h]
+  __int128 v16; // [rsp+60h] [rbp-48h] BYREF
+  __int64 v17; // [rsp+70h] [rbp-38h]
+  unsigned int v18; // [rsp+B0h] [rbp+8h] BYREF
+  int v19; // [rsp+B8h] [rbp+10h] BYREF
+  LPVOID lpMem; // [rsp+C0h] [rbp+18h] BYREF
+  unsigned __int16 *v21; // [rsp+C8h] [rbp+20h] BYREF
+
+  v3 = *((_QWORD *)a1 + 1);
+  lpMem = 0LL;
+  v19 = 0;
+  v4 = 40LL;
+  if ( !a2 )
+  {
+    v4 = 32LL;
+  }
+  v5 = *(struct CUser **)(v3 + v4);
+  s_xLockoutData = 0;
+  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
+    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
+    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  {
+    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x4Eu, (__int64)&WPP_b14e7882924d357e3efb9812016947b9_Traceguids);
+  }
+  v14 = 0LL;
+  v15 = 0LL;
+  ToSetTimeout(120000, (__int64)&v14);
+  ReportResult(v3, a2 != 0, a2, &lpMem, &v19);
+  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
+    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0
+    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+  {
+    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x4Fu, (__int64)&WPP_b14e7882924d357e3efb9812016947b9_Traceguids);
+  }
+  ToResetTimeout();
+  ReleaseUIContext((struct _WLSM_GLOBAL_CONTEXT *)v3);
+  v6 = *(_DWORD *)(v3 + 60);
+  if ( v6 )
+  {
+    v18 = 0;
+    v21 = 0LL;
+    String = AllocAndLoadString(v6, v5);
+    v13 = String;
+    if ( String )
+    {
+      v8 = AllocAndLoadString(0x3E8u, v5);
+      v21 = v8;
+      v16 = 0LL;
+      v17 = 0LL;
+      ToSetTimeout(120000, (__int64)&v16);
+      v9 = (const char *)&pPassword;
+      if ( v8 )
+      {
+        v9 = (const char *)v8;
+      }
+      WlDisplayMessage(v9, (const char *)String, 0, &v18);
+      ToResetTimeout();
+      if ( v8 )
+      {
+        UHHeapFree((void **)&v21);
+      }
+      UHHeapFree((void **)&v13);
+    }
+  }
+  v10 = lpMem;
+  if ( lpMem )
+  {
+    ProcessHeap = GetProcessHeap();
+    HeapFree(ProcessHeap, 0, v10);
+  }
+  result = 13LL;
+  if ( qword_1400E1430 )
+  {
+    return SignalManagerSetSignal(
+             *(PRTL_CRITICAL_SECTION *)qword_1400E1430,
+             0,
+             **(_QWORD **)(qword_1400E1430 + 32),
+             0LL);
+  }
+  return result;
+}

@@ -1,0 +1,96 @@
+/*
+ * XREFs of ?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_61110674@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ
+ * Callers:
+ *     ?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_61110674@@@details@wil@@QEAA_NXZ
+ *     ?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_61110674@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z
+ * Callees:
+ *     ??1CAutoSRWExclusiveLock@@QEAA@XZ
+ *     ?AcquireSRWLockExclusive@wil@@YA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@1@PEAU_RTL_SRWLOCK@@@Z
+ *     ?EnsureSubscribedToFeatureConfigurationChanges@details@wil@@YAIXZ
+ *     ?GetCurrentFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_61110674@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@PEAH@Z
+ *     ?push_back@heap_buffer@details_abi@wil@@QEAA_NPEBX_K@Z
+ */
+
+_QWORD *__fastcall wil::details::FeatureImpl<__WilFeatureTraits_Feature_61110674>::GetCachedFeatureEnabledState(
+        wil::details *a1,
+        _QWORD *a2)
+{
+  int v3; // eax
+  int v4; // eax
+  int v5; // r14d
+  __int64 v6; // rcx
+  int *v7; // r9
+  signed __int32 v8; // edx
+  signed __int32 v9; // eax
+  __int16 v10; // bx
+  int v11; // eax
+  bool v12; // zf
+  unsigned int v13; // ecx
+  _QWORD Source[2]; // [rsp+20h] [rbp-10h] BYREF
+  wil::details *v16; // [rsp+50h] [rbp+20h] BYREF
+  RTL_SRWLOCK *v17; // [rsp+58h] [rbp+28h] BYREF
+
+  v16 = a1;
+  *a2 = 0LL;
+  v3 = *(_DWORD *)Feature_61110674__descriptor;
+  *(_DWORD *)a2 = *(_DWORD *)Feature_61110674__descriptor;
+  if ( (v3 & 6) != 6 )
+  {
+    v4 = wil::details::EnsureSubscribedToFeatureConfigurationChanges(a1);
+    LODWORD(v16) = 0;
+    v5 = v4;
+    wil::details::FeatureImpl<__WilFeatureTraits_Feature_61110674>::GetCurrentFeatureEnabledState(
+      v6,
+      &v17,
+      (__int64)&v16,
+      v7);
+    if ( !v5 )
+    {
+      LODWORD(v16) = 0;
+    }
+    v8 = *(_DWORD *)a2;
+    v9 = *(_DWORD *)a2;
+    v10 = (__int16)v17;
+    while ( 1 )
+    {
+      v11 = v9 | 0x40000;
+      v12 = (_DWORD)v16 == 0;
+      v13 = v11;
+      *(_DWORD *)a2 = v11;
+      if ( !v12 && (v11 & 2) == 0 )
+      {
+        v13 = v10 & 0x9C1 | v11 & 0xFFFFF63E | 2;
+        *(_DWORD *)a2 = v13;
+      }
+      if ( (v8 & 4) == 0 )
+      {
+        v13 = v10 & 0x400 | v13 & 0xFFFFFBFF | 4;
+        *(_DWORD *)a2 = v13;
+      }
+      v9 = _InterlockedCompareExchange((volatile signed __int32 *)Feature_61110674__descriptor, v13, v8);
+      if ( v8 == v9 )
+      {
+        break;
+      }
+      v8 = v9;
+    }
+    if ( (v8 & 4) == 0 && wil::details::g_enabledStateManager )
+    {
+      wil::AcquireSRWLockExclusive(&v17, (RTL_SRWLOCK *)&unk_1804E0C70);
+      if ( !v5
+        || v5 != dword_1804E0C84
+        || (Source[0] = 0LL,
+            Source[1] = Feature_61110674__descriptor,
+            !wil::details_abi::heap_buffer::push_back((wil::details_abi::heap_buffer *)&unk_1804E0CA8, Source, 0x10uLL)) )
+      {
+        _InterlockedAnd((volatile signed __int32 *)Feature_61110674__descriptor, 0xFFFFF7C1);
+      }
+      CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v17);
+    }
+    if ( (*(_DWORD *)a2 & 2) == 0 )
+    {
+      *(_DWORD *)a2 = v10 & 0x9C1 | *(_DWORD *)a2 & 0xFFFFF63E;
+    }
+  }
+  return a2;
+}

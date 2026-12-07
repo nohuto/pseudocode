@@ -1,0 +1,69 @@
+/*
+ * XREFs of ?HamSrvClosePackageHandle@@YAJPEAU_HAM_CLIENT_CONTEXT@@_K@Z
+ * Callers:
+ *     HamRpcSrvDebugClosePackageHandle
+ * Callees:
+ *     ??$Write@U?$_tlgWrapperByVal@$03@@U?$_tlgWrapperByVal@$07@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$03@@AEBU?$_tlgWrapperByVal@$07@@@Z
+ *     ?HampClientPkgClose@@YAJPEAU_HAM_CLIENT_PACKAGE_CONTEXT@@@Z
+ *     ?HampClientPkgFindByPackageHandle@@YAPEAU_HAM_CLIENT_PACKAGE_CONTEXT@@PEAU_HAM_CLIENT_CONTEXT@@_K@Z
+ *     ?HampUtilStartLockTracking@@YAXPEAU_CEM_LOCK_TRACKER@@@Z
+ *     __security_check_cookie
+ *     _tlgKeywordOn
+ *     _tlgWriteTransfer_EventWriteTransfer
+ *     CempLockTrackerClearForThread
+ *     CemRcObjectDereference
+ */
+
+__int64 __fastcall HamSrvClosePackageHandle(struct _HAM_CLIENT_CONTEXT *a1, __int64 a2)
+{
+  _RTL_SRWLOCK **v4; // rax
+  _RTL_SRWLOCK **v5; // rdi
+  int v6; // ebx
+  __int64 v7; // r8
+  __int64 v8; // r9
+  int v10; // [rsp+30h] [rbp-E8h] BYREF
+  __int64 v11; // [rsp+38h] [rbp-E0h] BYREF
+  _BYTE v12[144]; // [rsp+40h] [rbp-D8h] BYREF
+  _EVENT_DATA_DESCRIPTOR v13; // [rsp+D0h] [rbp-48h] BYREF
+
+  if ( (unsigned int)dword_1800DB218 > 4 && tlgKeywordOn((__int64)&dword_1800DB218, 64LL) )
+  {
+    tlgWriteTransfer_EventWriteTransfer(
+      (__int64)&dword_1800DB218,
+      (unsigned __int8 *)dword_1800C1AD9,
+      0LL,
+      0LL,
+      2u,
+      &v13);
+  }
+  HampUtilStartLockTracking((struct _CEM_LOCK_TRACKER *)v12);
+  v4 = (_RTL_SRWLOCK **)HampClientPkgFindByPackageHandle(a1, a2);
+  v5 = v4;
+  if ( v4 )
+  {
+    v6 = HampClientPkgClose(v4);
+    if ( v6 >= 0 )
+    {
+      v6 = 0;
+    }
+    CemRcObjectDereference(v5);
+  }
+  else
+  {
+    v6 = -1073741275;
+  }
+  CempLockTrackerClearForThread(HampLockTrackerId);
+  if ( (unsigned int)dword_1800DB218 > 4 && tlgKeywordOn((__int64)&dword_1800DB218, 8LL) )
+  {
+    v11 = a2;
+    v10 = v6;
+    _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<8>>(
+      (__int64)&dword_1800DB218,
+      byte_1800C1345,
+      v7,
+      v8,
+      (__int64)&v10,
+      (__int64)&v11);
+  }
+  return (unsigned int)v6;
+}

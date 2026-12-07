@@ -1,0 +1,90 @@
+/*
+ * XREFs of HalpDmaInitMemory
+ * Callers:
+ *     HalpDmaInitDiscard
+ * Callees:
+ *     HalpAllocPhysicalMemoryEx
+ */
+
+unsigned __int64 __fastcall HalpDmaInitMemory(__int64 a1)
+{
+  unsigned int v2; // edx
+  unsigned int v3; // ebx
+  unsigned int v4; // ebp
+  unsigned int v5; // edi
+  unsigned __int64 v6; // rax
+  unsigned int v7; // ecx
+  unsigned int v8; // edi
+  unsigned __int64 result; // rax
+  __int64 v10; // [rsp+58h] [rbp+10h] BYREF
+
+  HalpDmaAdapterListLock = 0LL;
+  qword_140FC4268 = (__int64)&HalpDmaAdapterList;
+  HalpDmaAdapterList = (__int64)&HalpDmaAdapterList;
+  LOWORD(HalpNewAdapter.Header.Lock) = 1;
+  HalpNewAdapter.Header.Size = 6;
+  HalpNewAdapter.Header.SignalState = 1;
+  HalpNewAdapter.Header.WaitListHead.Blink = &HalpNewAdapter.Header.WaitListHead;
+  HalpNewAdapter.Header.WaitListHead.Flink = &HalpNewAdapter.Header.WaitListHead;
+  v10 = 0x1000000LL;
+  qword_140FC3E30 = HalpAllocPhysicalMemoryEx(a1, &v10, 0x10u, 0x10000u, 0LL);
+  dword_140FC3E28 = qword_140FC3E30 != 0 ? 0x10000 : 0;
+  qword_140FC4030 = HalpAllocPhysicalMemoryEx(a1, &v10, 0x10u, 0x10000u, 0LL);
+  v2 = 32;
+  dword_140FC4028 = qword_140FC4030 != 0 ? 0x10000 : 0;
+  v3 = (unsigned __int64)HalpMaximumPhysicalMemoryAddress < 0x100000000LL ? 0x10000 : 196608;
+  v4 = v3 >> 12;
+  do
+  {
+    v5 = v2;
+    v10 = (1LL << v2) - 1;
+    v6 = HalpAllocPhysicalMemoryEx(a1, &v10, v4, 0x10000u, 0LL);
+    v2 = v5;
+    if ( v6 )
+    {
+      break;
+    }
+    v2 = v5 + 1;
+  }
+  while ( v5 + 1 <= 0x20 );
+  qword_140FC3F30 = v6;
+  dword_140FC3F28 = v6 != 0 ? v3 : 0;
+  if ( v2 < 0x40 )
+  {
+    qword_140FC3EF0 = (1LL << v2) - 1;
+  }
+  else
+  {
+    qword_140FC3EF0 = -1LL;
+  }
+  v7 = 32;
+  while ( 1 )
+  {
+    v8 = v7;
+    v10 = (1LL << v7) - 1;
+    result = HalpAllocPhysicalMemoryEx(a1, &v10, v4, 0x10000u, 0LL);
+    v7 = v8;
+    if ( result )
+    {
+      break;
+    }
+    v7 = v8 + 1;
+    if ( v8 + 1 > 0x20 )
+    {
+      v3 = 0;
+      break;
+    }
+  }
+  qword_140FC4130 = result;
+  dword_140FC4128 = v3;
+  if ( v7 < 0x40 )
+  {
+    result = (1LL << v7) - 1;
+    qword_140FC40F0 = result;
+  }
+  else
+  {
+    qword_140FC40F0 = -1LL;
+  }
+  return result;
+}

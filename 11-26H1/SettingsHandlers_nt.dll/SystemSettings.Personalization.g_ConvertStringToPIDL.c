@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?g_ConvertStringToPIDL@Personalization@SystemSettings@@YAJPEBGPEAPEFAU_ITEMIDLIST@@@Z
+ * Callers:
+ *     ?_LoadSourceDirectoriesFromRegistry@CSlideshowFolderHelper@Personalization@SystemSettings@@AEAAJPEAV?$CCoSimpleArray@PEAUINDEX_PIDL_PAIR@Personalization@SystemSettings@@$0PPPPPPPO@V?$CSimpleArrayStandardCompareHelper@PEAUINDEX_PIDL_PAIR@Personalization@SystemSettings@@@@@@@Z
+ *     ?AddFolder@CSlideshowFolderHelper@Personalization@SystemSettings@@QEAAJPEFBU_ITEMIDLIST@@PEAVISlideshowSingleton@23@_N2@Z
+ * Callees:
+ *     InitPropVariantFromStringEx
+ */
+
+__int64 __fastcall SystemSettings::Personalization::g_ConvertStringToPIDL(
+        SystemSettings::Personalization *this,
+        unsigned __int16 *a2,
+        struct _ITEMIDLIST **a3)
+{
+  int inited; // ebx
+  PROPVARIANT pstm; // [rsp+20h] [rbp-28h] BYREF
+  LPITEMIDLIST pidl; // [rsp+58h] [rbp+10h] BYREF
+
+  *(_QWORD *)a2 = 0LL;
+  memset(&pstm, 0, sizeof(pstm));
+  inited = InitPropVariantFromStringEx((__int16 *)this, (__int64)a2, (__int64)&pstm);
+  if ( inited >= 0 )
+  {
+    pidl = 0LL;
+    inited = ILLoadFromStreamEx(pstm.pStream, &pidl);
+    if ( inited >= 0 )
+    {
+      *(_QWORD *)a2 = pidl;
+    }
+    PropVariantClear(&pstm);
+  }
+  return (unsigned int)inited;
+}

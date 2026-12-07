@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?DxgkPowerRuntimeDevicePowerRequiredCallback@@YAXPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?PowerRuntimeDevicePowerRequiredCallback@DXGADAPTER@@QEAAXE@Z
+ *     McTemplateK0pqq_EtwWriteTransfer
+ */
+
+void __fastcall DxgkPowerRuntimeDevicePowerRequiredCallback(DXGADAPTER *this, __int64 a2, __int64 a3)
+{
+  int v4; // [rsp+20h] [rbp-18h]
+  int v5; // [rsp+28h] [rbp-10h]
+
+  if ( bTracingEnabled && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+  {
+    v5 = 1;
+    v4 = 0;
+    McTemplateK0pqq_EtwWriteTransfer((__int64)this, &Dxgk_PowerRuntimeDevicePowerRequiredCallback, a3, this, v4, v5);
+  }
+  DXGADAPTER::PowerRuntimeDevicePowerRequiredCallback(this, 1);
+}

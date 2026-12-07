@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?_OnTimer@CMenuSFToolbar@@MEAA_J_K@Z
+ * Callers:
+ *     ?_OnTimer@CMenuSFToolbar@@OBHI@EAA_J_K@Z
+ * Callees:
+ *     ?_OnTimer@CMenuToolbarBase@@MEAA_J_K@Z
+ */
+
+__int64 __fastcall CMenuSFToolbar::_OnTimer(HWND *this, __int64 a2)
+{
+  if ( a2 == 32772 )
+  {
+    KillTimer(this[30], 0x8004uLL);
+    *((_DWORD *)this + 124) &= ~0x20u;
+  }
+  else
+  {
+    if ( a2 != 32774 )
+    {
+      return CMenuToolbarBase::_OnTimer((CMenuToolbarBase *)(this + 47), a2);
+    }
+    KillTimer(this[30], 0x8006uLL);
+    *((_DWORD *)this + 124) &= ~0x40u;
+  }
+  return 1LL;
+}

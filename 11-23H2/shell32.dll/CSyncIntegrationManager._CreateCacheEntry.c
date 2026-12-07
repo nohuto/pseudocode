@@ -1,0 +1,68 @@
+/*
+ * XREFs of ?_CreateCacheEntry@CSyncIntegrationManager@@AEAAJPEBU_ITEMIDLIST_ABSOLUTE@@@Z
+ * Callers:
+ *     ?_GetValueAndStateFromCache@CSyncIntegrationManager@@AEAAJPEBU_ITEMIDLIST_ABSOLUTE@@AEBU_tagpropertykey@@PEAUtagPROPVARIANT@@PEAW4PSC_STATE@@PEAPEAUISyncStatusCacheEntry@@@Z
+ * Callees:
+ *     ??$MakeAndInitialize@VCCacheEntry@SyncStatus@Shell@Windows@@UISyncStatusCacheEntry@@AEAPEAUIShellItem@@AEAPEAUIPropertyStore@@@Details@WRL@Microsoft@@YAJPEAPEAUISyncStatusCacheEntry@@AEAPEAUIShellItem@@AEAPEAUIPropertyStore@@@Z
+ *     ??I?$ComPtr@UIPropertyValueStatics@Foundation@Windows@@@WRL@Microsoft@@QEAA?AV?$ComPtrRef@V?$ComPtr@UIPropertyValueStatics@Foundation@Windows@@@WRL@Microsoft@@@Details@12@XZ
+ *     ?InternalRelease@?$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ
+ *     ?InternalRelease@?$ComPtr@UITileActivatedInfo@Activation@ApplicationModel@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?IsLocked@?$SyncLockWithStatusT@UMutexTraits@HandleTraits@Wrappers@WRL@Microsoft@@@Details@Wrappers@WRL@Microsoft@@QEBA_NXZ
+ *     ?RaiseException@Details@WRL@Microsoft@@YAXJK@Z
+ *     _AddEntryToArray
+ *     SHCreateItemFromIDList
+ */
+
+__int64 __fastcall CSyncIntegrationManager::_CreateCacheEntry(CSyncIntegrationManager *this, const ITEMIDLIST *a2)
+{
+  __int64 *v4; // rbx
+  int v5; // ebx
+  struct IShellItem *v6; // rdi
+  DWORD v7; // eax
+  signed int LastError; // eax
+  __int64 (__fastcall ***v10)(_QWORD, GUID *, __int64 *); // [rsp+20h] [rbp-30h] BYREF
+  struct IShellItem *v11; // [rsp+28h] [rbp-28h] BYREF
+  struct IShellItem *v12[2]; // [rsp+30h] [rbp-20h] BYREF
+  struct IPropertyStore *v13; // [rsp+40h] [rbp-10h] BYREF
+
+  v11 = 0LL;
+  v4 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&((__int64)&v11, v12);
+  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(v4);
+  v5 = SHCreateItemFromIDList(a2, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, (void **)v4);
+  if ( v5 >= 0 )
+  {
+    v10 = 0LL;
+    Microsoft::WRL::ComPtr<Windows::ApplicationModel::Activation::ITileActivatedInfo>::InternalRelease((__int64 *)&v10);
+    v13 = 0LL;
+    v12[0] = v11;
+    v5 = Microsoft::WRL::Details::MakeAndInitialize<Windows::Shell::SyncStatus::CCacheEntry,ISyncStatusCacheEntry,IShellItem * &,IPropertyStore * &>(
+           (__int64 *)&v10,
+           v12,
+           &v13);
+    if ( v5 >= 0 )
+    {
+      v6 = (struct IShellItem *)*((_QWORD *)this + 22);
+      v5 = -2147023436;
+      v7 = WaitForSingleObjectEx(v6, 0x1F4u, 0);
+      v12[1] = v6;
+      LODWORD(v12[0]) = v7;
+      if ( Microsoft::WRL::Wrappers::Details::SyncLockWithStatusT<Microsoft::WRL::Wrappers::HandleTraits::MutexTraits>::IsLocked((__int64)v12) )
+      {
+        v5 = AddEntryToArray((_QWORD *)this + 12, &v10);
+        if ( !ReleaseMutex(v6) )
+        {
+          LastError = GetLastError();
+          if ( LastError > 0 )
+          {
+            LastError = (unsigned __int16)LastError | 0x80070000;
+          }
+          Microsoft::WRL::Details::RaiseException((Microsoft::WRL::Details *)(unsigned int)LastError);
+          __debugbreak();
+        }
+      }
+    }
+    Microsoft::WRL::ComPtr<Windows::ApplicationModel::Activation::ITileActivatedInfo>::InternalRelease((__int64 *)&v10);
+  }
+  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease((__int64 *)&v11);
+  return (unsigned int)v5;
+}

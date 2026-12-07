@@ -1,0 +1,45 @@
+/*
+ * XREFs of ProcessorGetMsiConnectionData
+ * Callers:
+ *     IrqArbAddAllocation
+ * Callees:
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall ProcessorGetMsiConnectionData(__int64 *a1, int a2, __int64 a3, __int64 a4)
+{
+  __int64 v5; // rcx
+  int v6; // eax
+  __int128 v7; // xmm0
+  int MessageRoutingInfo; // eax
+  unsigned int v9; // ecx
+  __int128 v11; // [rsp+20h] [rbp-48h] BYREF
+  __int128 v12; // [rsp+30h] [rbp-38h]
+  __int128 v13; // [rsp+40h] [rbp-28h]
+  int v14; // [rsp+50h] [rbp-18h]
+
+  v14 = 0;
+  v5 = *a1;
+  v11 = 0LL;
+  v12 = 0LL;
+  v13 = 0LL;
+  if ( v5 && (v5 & (v5 ^ (v5 - 1))) == v5 )
+  {
+    v6 = 1;
+  }
+  else
+  {
+    v6 = *(_DWORD *)(*(_QWORD *)(ProcessorGroupByNumber + 8LL * *((unsigned __int16 *)a1 + 4)) + 36LL);
+  }
+  v7 = *(_OWORD *)a1;
+  DWORD2(v11) = a2;
+  LODWORD(v13) = v6;
+  v12 = v7;
+  MessageRoutingInfo = HalGetMessageRoutingInfo((__int64)&v11, a4);
+  v9 = 0;
+  if ( MessageRoutingInfo < 0 )
+  {
+    return (unsigned int)MessageRoutingInfo;
+  }
+  return v9;
+}

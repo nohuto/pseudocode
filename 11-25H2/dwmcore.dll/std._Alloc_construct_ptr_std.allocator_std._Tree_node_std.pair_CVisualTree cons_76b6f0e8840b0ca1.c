@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??1?$_Alloc_construct_ptr@V?$allocator@U?$_Tree_node@U?$pair@QEBVCVisualTree@@UVisualPropertyData@CProjectedShadowCaster@@@std@@PEAX@std@@@std@@@std@@QEAA@XZ
+ * Callers:
+ *     ??1?$_Tree_temp_node@V?$allocator@U?$_Tree_node@U?$pair@QEBVCVisualTree@@UVisualPropertyData@CProjectedShadowCaster@@@std@@PEAX@std@@@std@@@std@@QEAA@XZ
+ * Callees:
+ *     ??$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z
+ */
+
+void __fastcall std::_Alloc_construct_ptr<std::allocator<std::_Tree_node<std::pair<CVisualTree const * const,CProjectedShadowCaster::VisualPropertyData>,void *>>>::~_Alloc_construct_ptr<std::allocator<std::_Tree_node<std::pair<CVisualTree const * const,CProjectedShadowCaster::VisualPropertyData>,void *>>>(
+        __int64 a1)
+{
+  _QWORD *v1; // rcx
+
+  v1 = *(_QWORD **)(a1 + 8);
+  if ( v1 )
+  {
+    std::_Deallocate<16,0>(v1, 0x58uLL);
+  }
+}

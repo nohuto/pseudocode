@@ -1,0 +1,63 @@
+/*
+ * XREFs of ?s_BuildRundll32Commandline@CRunAsNewUser@@CAJPEBG0PEAPEAG@Z
+ * Callers:
+ *     ?s_ShellExecuteWithCreds@CRunAsNewUser@@CAJPEAXPEBG0K@Z
+ * Callees:
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ
+ *     ?ConcatFormat@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@QEAAJPEBGZZ
+ *     ?DetachInitializeIfEmpty@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@QEAAJPEAPEAG@Z
+ *     __security_check_cookie
+ *     ResultFromKnownLastError
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CRunAsNewUser::s_BuildRundll32Commandline(
+        const unsigned __int16 *a1,
+        const unsigned __int16 *a2,
+        unsigned __int16 **a3)
+{
+  DWORD ModuleFileNameW; // eax
+  int Error; // ebx
+  LPVOID v8[4]; // [rsp+30h] [rbp-D0h] BYREF
+  WCHAR Filename[264]; // [rsp+50h] [rbp-B0h] BYREF
+  WCHAR Dest[264]; // [rsp+260h] [rbp+160h] BYREF
+
+  *a3 = 0LL;
+  ModuleFileNameW = GetModuleFileNameW(g_hinst, Filename, 0x104u);
+  if ( ModuleFileNameW - 1 > 0x102 )
+  {
+    Filename[0] = 0;
+    Error = ResultFromKnownLastError();
+    if ( Error < 0 )
+    {
+      return (unsigned int)Error;
+    }
+  }
+  else
+  {
+    Filename[ModuleFileNameW] = 0;
+  }
+  if ( ExpandEnvironmentStringsForUserW(0LL, L"%systemroot%\\system32\\RunDll32.exe", Dest, 0x104u) )
+  {
+    memset(v8, 0, 24);
+    Error = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::ConcatFormat(
+              v8,
+              (__int64)L"\"%s\" %s,%s %s",
+              Dest,
+              Filename,
+              L"RunAsNewUser_RunDLL",
+              a2);
+    if ( Error >= 0 )
+    {
+      Error = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::DetachInitializeIfEmpty(
+                (__int64 *)v8,
+                a3);
+    }
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(v8);
+  }
+  else
+  {
+    return (unsigned int)ResultFromKnownLastError();
+  }
+  return (unsigned int)Error;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?IsDisplayOnlyAdapter@DXGADAPTER@@QEBAEXZ
+ * Callers:
+ *     ?Present@DXGCONTEXT@@QEAAJPEBUDXGK_PRESENT_PARAMS@@PEAVCOREDEVICEACCESS@@PEAVDXGADAPTERSTOPRESETLOCKSHARED@@PEAVCWin32kLocks@@PEAPEAV1@PEAUVIDSCH_SUBMIT_DATA_BASE@@@Z
+ * Callees:
+ *     <none>
+ */
+
+bool __fastcall DXGADAPTER::IsDisplayOnlyAdapter(DXGADAPTER *this)
+{
+  return *((_QWORD *)this + 405) == 0LL;
+}

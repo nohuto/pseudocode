@@ -1,0 +1,68 @@
+/*
+ * XREFs of ?QueryDynamicInfo@CAutoplayHandler@@UEAAJPEBGKPEAPEAGPEAH@Z
+ * Callers:
+ *     ?InitializeDynamic@CAutoplayHandler@@UEAAJPEBG0K@Z
+ * Callees:
+ *     ??1?$CComPtr@UIShellItem@@@ATL@@QEAA@XZ
+ *     ??1?$CComPtr@UIUICommandWithBackgroundColor@@@ATL@@QEAA@XZ
+ *     ?_GetHandlerQuerySource@CAutoplayHandler@@AEAAJPEAPEAUIQuerySource@@PEAPEAUHKEY__@@@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall CAutoplayHandler::QueryDynamicInfo(
+        CAutoplayHandler *this,
+        const unsigned __int16 *a2,
+        unsigned int a3,
+        unsigned __int16 **a4,
+        int *a5)
+{
+  HRESULT HandlerQuerySource; // ebx
+  struct IQuerySource *v11; // [rsp+30h] [rbp-30h] BYREF
+  LPCOLESTR lpsz; // [rsp+38h] [rbp-28h] BYREF
+  LPVOID ppv; // [rsp+40h] [rbp-20h] BYREF
+  CLSID pclsid; // [rsp+48h] [rbp-18h] BYREF
+
+  *a4 = 0LL;
+  *a5 = 0;
+  v11 = 0LL;
+  HandlerQuerySource = CAutoplayHandler::_GetHandlerQuerySource(this, &v11, 0LL);
+  if ( HandlerQuerySource >= 0 )
+  {
+    HandlerQuerySource = (*(__int64 (__fastcall **)(struct IQuerySource *, _QWORD, const wchar_t *, LPCOLESTR *))(*(_QWORD *)v11 + 32LL))(
+                           v11,
+                           *((_QWORD *)this + 2),
+                           L"DynamicHWHandlerCLSID",
+                           &lpsz);
+    if ( HandlerQuerySource < 0 )
+    {
+      HandlerQuerySource = 0;
+    }
+    else
+    {
+      *a5 = 1;
+      if ( a2 )
+      {
+        HandlerQuerySource = CLSIDFromString(lpsz, &pclsid);
+        if ( HandlerQuerySource >= 0 )
+        {
+          ppv = 0LL;
+          HandlerQuerySource = CoCreateInstance(&pclsid, 0LL, 5u, &GUID_dc2601d7_059e_42fc_a09d_2afd21b6d5f7, &ppv);
+          if ( HandlerQuerySource >= 0 )
+          {
+            HandlerQuerySource = (*(__int64 (__fastcall **)(LPVOID, const unsigned __int16 *, _QWORD, unsigned __int16 **))(*(_QWORD *)ppv + 24LL))(
+                                   ppv,
+                                   a2,
+                                   a3,
+                                   a4);
+          }
+          ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>((__int64 *)&ppv);
+        }
+      }
+      CoTaskMemFree((LPVOID)lpsz);
+    }
+  }
+  ATL::CComPtr<IShellItem>::~CComPtr<IShellItem>((__int64 *)&v11);
+  return (unsigned int)HandlerQuerySource;
+}

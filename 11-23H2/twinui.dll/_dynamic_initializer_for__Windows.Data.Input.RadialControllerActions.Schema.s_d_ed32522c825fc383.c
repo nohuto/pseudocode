@@ -1,0 +1,30 @@
+/*
+ * XREFs of _dynamic_initializer_for__Windows::Data::Input::RadialControllerActions::Schema::s_defaultActionId_metadata__
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$MetadataInit@H@reflection@bond@@YA?AUMetadata@1@AEBHPEBDW4Modifier@3_bond_enumerators@1@AEBV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@std@@@Z
+ *     ??0?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@std@@QEAA@XZ
+ *     ??1?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@@std@@QEAA@XZ
+ *     atexit
+ */
+
+// Hidden C++ exception states: #wind=1
+int dynamic_initializer_for__Windows::Data::Input::RadialControllerActions::Schema::s_defaultActionId_metadata__()
+{
+  __int64 *v0; // rax
+  __int64 v1; // r9
+  __int64 v3[3]; // [rsp+30h] [rbp-18h] BYREF
+  int v4; // [rsp+50h] [rbp+8h] BYREF
+
+  v0 = std::map<std::string,std::string>::map<std::string,std::string>(v3);
+  v4 = -1;
+  bond::reflection::MetadataInit<int>(
+    Windows::Data::Input::RadialControllerActions::Schema::s_defaultActionId_metadata,
+    &v4,
+    "defaultActionId",
+    v1,
+    v0);
+  std::map<std::string,std::string>::~map<std::string,std::string>(v3);
+  return atexit((void (__cdecl *)())dynamic_atexit_destructor_for__Windows::Data::Input::RadialControllerActions::Schema::s_defaultActionId_metadata__);
+}

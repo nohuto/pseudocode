@@ -1,0 +1,39 @@
+/*
+ * XREFs of WdtpCancelTimer
+ * Callers:
+ *     PnpCallAddDevice
+ *     PnpCallDriverEntry
+ *     PnpDelayedRemoveWorker
+ *     PnpDisableAndFreeEventWatchdog
+ *     PnpDisableWatchdog
+ *     PnpWatchdogTimerPause
+ * Callees:
+ *     ExCancelTimer
+ *     ExDeleteTimer
+ *     KeWaitForSingleObject
+ */
+
+NTSTATUS __fastcall WdtpCancelTimer(__int64 a1, char a2)
+{
+  _EX_TIMER *v3; // rcx
+  NTSTATUS result; // eax
+
+  v3 = *(_EX_TIMER **)(a1 + 48);
+  if ( a2 )
+  {
+    ExDeleteTimer(v3, 1u, 1u, 0LL);
+    *(_QWORD *)(a1 + 48) = 0LL;
+  }
+  else
+  {
+    ExCancelTimer(v3, 0LL);
+  }
+  *(_QWORD *)(a1 + 120) = 0LL;
+  *(_DWORD *)(a1 + 128) = 0;
+  result = *(_DWORD *)(a1 + 88);
+  if ( result > 0 )
+  {
+    return KeWaitForSingleObject((PVOID)(a1 + 96), Executive, 0, 0, 0LL);
+  }
+  return result;
+}

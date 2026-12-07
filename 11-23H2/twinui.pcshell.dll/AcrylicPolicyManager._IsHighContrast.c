@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?_IsHighContrast@AcrylicPolicyManager@@CA_NXZ
+ * Callers:
+ *     ?OnMessage@AcrylicPolicyManager@@UEAAJI_K_J@Z
+ *     ?SubscribeToServices@AcrylicPolicyManager@@UEAAJPEAUIServiceProvider@@@Z
+ * Callees:
+ *     <none>
+ */
+
+bool AcrylicPolicyManager::_IsHighContrast(void)
+{
+  int pvParam; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v2; // [rsp+24h] [rbp-14h]
+  int v3; // [rsp+2Ch] [rbp-Ch]
+
+  pvParam = 16;
+  v2 = 0LL;
+  v3 = 0;
+  if ( SystemParametersInfoW(0x42u, 0x10u, &pvParam, 0) )
+  {
+    return v2 & 1;
+  }
+  else
+  {
+    return 0;
+  }
+}

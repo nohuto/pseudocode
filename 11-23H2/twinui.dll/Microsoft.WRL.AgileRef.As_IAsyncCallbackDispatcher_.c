@@ -1,0 +1,36 @@
+/*
+ * XREFs of ??$As@UIAsyncCallbackDispatcher@@@AgileRef@WRL@Microsoft@@QEBAJV?$ComPtrRef@V?$ComPtr@UIAsyncCallbackDispatcher@@@WRL@Microsoft@@@Details@12@@Z
+ * Callers:
+ *     ??$RunSync@V_lambda_687bf46ea48d8f11418f7934e6d9a53d_@@@CreationThreadDispatcher@@QEAAJ$$QEAV_lambda_687bf46ea48d8f11418f7934e6d9a53d_@@@Z
+ *     CreationThreadDispatcher::RunSync__lambda_2af603d0a1e9ddcdda021fedadba6951___
+ *     CreationThreadDispatcher::RunSync__lambda_47e0a4637c685b9a2b9e1afe66a1c66d___
+ *     CreationThreadDispatcher::RunSync__lambda_7878b0204590a6c62e0dd0dd27fd1016___
+ *     CreationThreadDispatcher::RunSync__lambda_844dd54d0702f40232de5d375be77876___
+ *     CreationThreadDispatcher::RunSync__lambda_b97c929777d659120d2d19f01043edc3__&_
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall Microsoft::WRL::AgileRef::As<IAsyncCallbackDispatcher>(_QWORD *a1, __int64 *a2)
+{
+  __int64 v4; // rcx
+  unsigned int v5; // edi
+
+  v4 = *a2;
+  v5 = 0;
+  if ( *a2 )
+  {
+    *a2 = 0LL;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 16LL))(v4);
+  }
+  *a2 = 0LL;
+  if ( *a1 )
+  {
+    return (*(unsigned int (__fastcall **)(_QWORD, GUID *, __int64 *))(*(_QWORD *)*a1 + 24LL))(
+             *a1,
+             &GUID_7702e77c_66f6_479b_af2b_e316cff5f814,
+             a2);
+  }
+  return v5;
+}

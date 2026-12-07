@@ -1,0 +1,169 @@
+/*
+ * XREFs of _PnpDispatchInstallerClass
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _CmCreateInstallerClass
+ *     _CmDeleteInstallerClass
+ *     _CmGetInstallerClassMappedProperty
+ *     _CmGetInstallerClassMappedPropertyKeys
+ *     _CmGetInstallerClassMappedPropertyLocales
+ *     _CmGetMatchingCommonClassList
+ *     _CmOpenInstallerClassRegKey
+ *     _CmSetInstallerClassMappedProperty
+ *     _CmValidateInstallerClassName
+ *     _PnpMapCmStatusToDispatchStatus
+ */
+
+__int64 __fastcall PnpDispatchInstallerClass(_QWORD *a1, WCHAR *a2, __int64 a3, int a4, __int64 a5)
+{
+  __int64 (__fastcall *v5)(__int64, __int64, int); // r8
+  __int128 *v6; // rbx
+  int v7; // r9d
+  __int64 v8; // r9
+  int v9; // r9d
+  int v10; // r9d
+  int v11; // r9d
+  int v12; // r9d
+  int v13; // r9d
+  int v14; // r9d
+  unsigned int InstallerClassMappedProperty; // eax
+  __int128 v17; // [rsp+50h] [rbp-18h] BYREF
+
+  v5 = 0LL;
+  v6 = 0LL;
+  v17 = 0LL;
+  v7 = a4 - 1;
+  if ( v7 )
+  {
+    v8 = (unsigned int)(v7 - 1);
+    if ( (_DWORD)v8 )
+    {
+      v9 = v8 - 1;
+      if ( v9 )
+      {
+        v10 = v9 - 1;
+        if ( v10 )
+        {
+          v11 = v10 - 1;
+          if ( v11 )
+          {
+            v12 = v11 - 1;
+            if ( v12 )
+            {
+              v13 = v12 - 1;
+              if ( v13 )
+              {
+                v14 = v13 - 1;
+                if ( v14 )
+                {
+                  if ( v14 == 1 )
+                  {
+                    InstallerClassMappedProperty = CmSetInstallerClassMappedProperty(
+                                                     (__int64)a1,
+                                                     a2,
+                                                     *(void **)a5,
+                                                     *(_QWORD *)(a5 + 8),
+                                                     *(_QWORD *)(a5 + 16),
+                                                     *(_DWORD *)(a5 + 24),
+                                                     *(_BYTE **)(a5 + 32),
+                                                     *(_DWORD *)(a5 + 40));
+                  }
+                  else
+                  {
+                    InstallerClassMappedProperty = -1073741811;
+                  }
+                }
+                else
+                {
+                  InstallerClassMappedProperty = CmGetInstallerClassMappedProperty(
+                                                   a1,
+                                                   a2,
+                                                   *(void **)a5,
+                                                   *(_QWORD *)(a5 + 8),
+                                                   *(_QWORD *)(a5 + 16),
+                                                   *(_DWORD **)(a5 + 24),
+                                                   *(_QWORD *)(a5 + 32),
+                                                   *(_DWORD *)(a5 + 40),
+                                                   *(int **)(a5 + 48));
+                }
+              }
+              else
+              {
+                InstallerClassMappedProperty = CmGetInstallerClassMappedPropertyLocales(
+                                                 (__int64)a1,
+                                                 (__int64)a2,
+                                                 0LL,
+                                                 *(_QWORD *)(a5 + 8),
+                                                 *(_WORD **)(a5 + 16),
+                                                 *(_DWORD *)(a5 + 24),
+                                                 *(_DWORD **)(a5 + 32));
+              }
+            }
+            else
+            {
+              InstallerClassMappedProperty = CmGetInstallerClassMappedPropertyKeys(
+                                               a1,
+                                               a2,
+                                               *(void **)a5,
+                                               0,
+                                               *(_QWORD *)(a5 + 24),
+                                               *(_DWORD *)(a5 + 32),
+                                               *(unsigned int **)(a5 + 40));
+            }
+          }
+          else
+          {
+            if ( *(_QWORD *)a5 )
+            {
+              *(_QWORD *)&v17 = *(_QWORD *)a5;
+              v5 = PnpCmMatchCallbackRoutine;
+              v6 = &v17;
+              *((_QWORD *)&v17 + 1) = *(_QWORD *)(a5 + 8);
+            }
+            InstallerClassMappedProperty = CmGetMatchingCommonClassList(
+                                             (__int64)a1,
+                                             2u,
+                                             (__int64)v5,
+                                             (__int64)v6,
+                                             *(_WORD **)(a5 + 16),
+                                             *(_DWORD *)(a5 + 24),
+                                             *(_DWORD **)(a5 + 32),
+                                             *(_DWORD *)(a5 + 40) & 0xFFFF0000);
+          }
+        }
+        else
+        {
+          InstallerClassMappedProperty = CmDeleteInstallerClass(a1, a2, *(_DWORD *)a5 & 0xFFFF0000);
+        }
+      }
+      else
+      {
+        InstallerClassMappedProperty = CmCreateInstallerClass(
+                                         (__int64)a1,
+                                         a2,
+                                         *(_DWORD *)a5,
+                                         (HANDLE *)(a5 + 8),
+                                         (_BYTE *)(a5 + 16),
+                                         *(_DWORD *)(a5 + 20) & 0xFFFF0000);
+      }
+    }
+    else
+    {
+      InstallerClassMappedProperty = CmOpenInstallerClassRegKey(
+                                       (__int64)a1,
+                                       a2,
+                                       0LL,
+                                       v8,
+                                       *(_DWORD *)a5,
+                                       *(_BYTE *)(a5 + 4),
+                                       *(HANDLE **)(a5 + 8),
+                                       (_DWORD *)(a5 + 16));
+    }
+  }
+  else
+  {
+    InstallerClassMappedProperty = CmValidateInstallerClassName((__int64)a1, a2);
+  }
+  return PnpMapCmStatusToDispatchStatus(InstallerClassMappedProperty);
+}

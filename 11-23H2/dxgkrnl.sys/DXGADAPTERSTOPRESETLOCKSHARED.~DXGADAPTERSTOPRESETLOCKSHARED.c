@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??1DXGADAPTERSTOPRESETLOCKSHARED@@QEAA@XZ
+ * Callers:
+ *     ?EnumAdaptersCallback@@YAJPEAVDXGADAPTER@@PEAX@Z
+ *     DxgkDisplayConfigDeviceInfo
+ *     DxgkSubmitPresentToHwQueue
+ * Callees:
+ *     ?Release@DXGADAPTERSTOPRESETLOCKSHARED@@QEAAXXZ
+ */
+
+void __fastcall DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED(DXGADAPTERSTOPRESETLOCKSHARED *this)
+{
+  if ( *((_BYTE *)this + 16) )
+  {
+    DXGADAPTERSTOPRESETLOCKSHARED::Release(this);
+  }
+}

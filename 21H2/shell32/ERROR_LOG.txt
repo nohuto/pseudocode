@@ -1,6 +1,0 @@
-[EXCEPTION] sub_180031680 @ 0x180031680: Hex-Rays returned no pseudocode for 0x180031680
-[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x180031680'), <traceback object at 0x000001EE2D04F940>)
-
-[EXCEPTION] sub_18046A930 @ 0x18046A930: Hex-Rays returned no pseudocode for 0x18046A930
-[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x18046A930'), <traceback object at 0x000001EE41C90BC0>)
-

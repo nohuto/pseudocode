@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?_ShowWindowAsync@@YAHPEAUtagWND@@W4QEVENT_SHOWINDOW_MESSAGE_ID@@H_K@Z
+ * Callers:
+ *     ?xxxSetWindowShowState@@YA_NPEAUtagWND@@EPEAUtagRECT@@@Z
+ *     NtUserShowWindowAsync
+ *     xxxSetWindowPlacement
+ * Callees:
+ *     ?PostEventMessageEx@@YAHPEAUtagTHREADINFO@@PEAUtagQ@@KPEAUtagWND@@I_K_JPEAUtagINPUT_MESSAGE_SOURCE@@@Z
+ */
+
+__int64 __fastcall _ShowWindowAsync(struct tagWND *a1, unsigned int a2, unsigned int a3, unsigned __int64 a4)
+{
+  struct tagQ **v4; // r14
+  __int64 v6; // rbx
+  __int64 UserSessionState; // rax
+
+  v4 = (struct tagQ **)*((_QWORD *)a1 + 2);
+  v6 = a3;
+  UserSessionState = W32GetUserSessionState(a1);
+  return PostEventMessageEx(
+           (struct tagTHREADINFO *)v4,
+           v4[59],
+           1u,
+           a1,
+           a2,
+           a4,
+           v6 | *(_DWORD *)(UserSessionState + 54352) & 0x10000,
+           0LL);
+}

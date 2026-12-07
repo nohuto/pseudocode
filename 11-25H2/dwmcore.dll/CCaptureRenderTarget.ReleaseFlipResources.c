@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?ReleaseFlipResources@CCaptureRenderTarget@@IEAAXXZ
+ * Callers:
+ *     ??1CCaptureRenderTarget@@MEAA@XZ
+ *     ?ProcessSetFlipManager@CCaptureRenderTarget@@QEAAJPEAVCResourceTable@@PEBUtagMILCMD_CAPTURERENDERTARGET_SETFLIPMANAGER@@@Z
+ * Callees:
+ *     ?ReleaseRenderingResources@CCaptureRenderTarget@@IEAAXXZ
+ *     ?reset@?$com_ptr_t@UIDXGISwapChain1@@Uerr_returncode_policy@wil@@@wil@@QEAAXXZ
+ *     ?reset@?$unique_storage@U?$handle_null_resource_policy@P6AHPEAX@Z$1?CloseHandle@@YAH0@Z@details@wil@@@details@wil@@QEAAXPEAX@Z
+ */
+
+void __fastcall CCaptureRenderTarget::ReleaseFlipResources(CCaptureRenderTarget *this)
+{
+  wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>::reset(
+    (void **)this + 372,
+    0LL);
+  wil::com_ptr_t<IDXGISwapChain1,wil::err_returncode_policy>::reset((__int64 *)this + 373);
+  wil::com_ptr_t<IDXGISwapChain1,wil::err_returncode_policy>::reset((__int64 *)this + 374);
+  wil::details::unique_storage<wil::details::handle_null_resource_policy<int (*)(void *),&int CloseHandle(void *)>>::reset(
+    (void **)this + 375,
+    0LL);
+  CCaptureRenderTarget::ReleaseRenderingResources((void ***)this);
+}

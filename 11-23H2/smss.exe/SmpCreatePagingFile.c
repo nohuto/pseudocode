@@ -1,0 +1,29 @@
+/*
+ * XREFs of SmpCreatePagingFile
+ * Callers:
+ *     SmpCreatePagefileOnVolume
+ *     SmpEnableSwapOnPagingFiles
+ * Callees:
+ *     SmpRecordNewPageFile
+ */
+
+__int64 __fastcall SmpCreatePagingFile(UNICODE_STRING *String2, LARGE_INTEGER a2, LARGE_INTEGER a3, ULONG a4)
+{
+  NTSTATUS v5; // ebx
+  __int64 v6; // rcx
+  LARGE_INTEGER v8; // [rsp+30h] [rbp+8h] BYREF
+  LARGE_INTEGER v9; // [rsp+38h] [rbp+10h] BYREF
+
+  v9 = a2;
+  v8 = a3;
+  v5 = NtCreatePagingFile(String2, &v9, &v8, a4);
+  v6 = 2LL * (_InterlockedIncrement(SmpGlobalLog) % 64);
+  SmpGlobalLog[2 * v6 + 2] = 2109;
+  SmpGlobalLog[2 * v6 + 3] = v5;
+  *(_QWORD *)&SmpGlobalLog[2 * v6 + 4] = String2;
+  if ( v5 >= 0 )
+  {
+    SmpRecordNewPageFile(String2);
+  }
+  return (unsigned int)v5;
+}

@@ -1,0 +1,116 @@
+/*
+ * XREFs of PiDevCfgConfigureDeviceKeys
+ * Callers:
+ *     PiDevCfgConfigureDevice
+ *     PiDevCfgConfigureDeviceDriver
+ *     PiDevCfgConfigureDeviceDriverConfiguration
+ *     PiDevCfgConfigureDeviceLocation
+ *     PpDevCfgProcessDeviceClass
+ *     PpDevCfgProcessDeviceOperations
+ * Callees:
+ *     ExFreePoolWithTag
+ *     PiDevCfgConfigureDeviceFilters
+ *     PiDevCfgConfigureDeviceInterfaces
+ *     PiDevCfgConfigureSoftwareDevices
+ *     PiDevCfgEnumDeviceKeys
+ *     PiDevCfgFreeResolveContext
+ *     PiDevCfgInitResolveContext
+ *     PiDevCfgQueryResolveValue
+ *     PnpValidateRegistryDword
+ *     ZwClose
+ *     ZwOpenKey
+ */
+
+__int64 __fastcall PiDevCfgConfigureDeviceKeys(
+        __int64 a1,
+        __int64 a2,
+        void *a3,
+        unsigned int a4,
+        _DWORD *a5,
+        _DWORD *a6)
+{
+  int inited; // edi
+  unsigned int *v12; // rcx
+  unsigned int *v13; // rcx
+  unsigned int *v14; // rcx
+  __int64 v15; // [rsp+40h] [rbp-69h] BYREF
+  HANDLE KeyHandle; // [rsp+48h] [rbp-61h] BYREF
+  __int128 v17; // [rsp+50h] [rbp-59h] BYREF
+  _OWORD v18[2]; // [rsp+60h] [rbp-49h] BYREF
+  OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+80h] [rbp-29h] BYREF
+
+  KeyHandle = 0LL;
+  v15 = 0LL;
+  v17 = 0LL;
+  memset(v18, 0, sizeof(v18));
+  if ( a5 )
+  {
+    *a5 = 0;
+  }
+  if ( a6 )
+  {
+    *a6 = 0;
+  }
+  inited = PiDevCfgInitResolveContext(a1, a3, (__int64)v18);
+  if ( inited >= 0 )
+  {
+    inited = PiDevCfgEnumDeviceKeys(a1, a2, a3, a4, 1, (__int64)PiDevCfgConfigureDeviceKeyCallback, (__int64)v18);
+    if ( inited >= 0 )
+    {
+      if ( (a4 & 8) == 0
+        || (inited = PiDevCfgConfigureDeviceInterfaces(*(const wchar_t **)(a2 + 8), a3, (__int64)v18), inited >= 0) )
+      {
+        if ( (a4 & 0x10) == 0 || (inited = PiDevCfgConfigureSoftwareDevices(*(void **)(a2 + 16), a3), inited >= 0) )
+        {
+          if ( (a4 & 0x200) == 0 || (inited = PiDevCfgConfigureDeviceFilters(*(_QWORD *)(a2 + 16), a3), inited >= 0) )
+          {
+            LODWORD(v17) = 917516;
+            *((_QWORD *)&v17 + 1) = L"Status";
+            *(_QWORD *)&ObjectAttributes.Length = 48LL;
+            ObjectAttributes.ObjectName = (PUNICODE_STRING)&v17;
+            *(_QWORD *)&ObjectAttributes.Attributes = 576LL;
+            KeyHandle = 0LL;
+            ObjectAttributes.RootDirectory = a3;
+            *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+            if ( ZwOpenKey(&KeyHandle, KEY_READ, &ObjectAttributes) >= 0 )
+            {
+              if ( a6 )
+              {
+                if ( (int)PiDevCfgQueryResolveValue((__int64)v18, KeyHandle, L"Reboot", &v15) >= 0 )
+                {
+                  if ( PnpValidateRegistryDword(v15) && *(unsigned int *)((char *)v12 + v12[2]) )
+                  {
+                    *a6 |= 0x40u;
+                  }
+                  ExFreePoolWithTag(v12, 0);
+                }
+                if ( (int)PiDevCfgQueryResolveValue((__int64)v18, KeyHandle, L"ClassConfigured", &v15) >= 0 )
+                {
+                  if ( PnpValidateRegistryDword(v15) && *(unsigned int *)((char *)v13 + v13[2]) )
+                  {
+                    *a6 |= 2u;
+                  }
+                  ExFreePoolWithTag(v13, 0);
+                }
+              }
+              if ( a5 && (int)PiDevCfgQueryResolveValue((__int64)v18, KeyHandle, L"ConfigFlags", &v15) >= 0 )
+              {
+                if ( PnpValidateRegistryDword(v15) )
+                {
+                  *a5 |= *(unsigned int *)((char *)v14 + v14[2]);
+                }
+                ExFreePoolWithTag(v14, 0);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  PiDevCfgFreeResolveContext((__int64)v18);
+  if ( KeyHandle )
+  {
+    ZwClose(KeyHandle);
+  }
+  return (unsigned int)inited;
+}

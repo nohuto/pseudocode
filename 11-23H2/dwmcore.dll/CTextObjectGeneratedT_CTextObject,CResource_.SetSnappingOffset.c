@@ -1,0 +1,17 @@
+/*
+ * XREFs of ?SetSnappingOffset@?$CTextObjectGeneratedT@VCTextObject@@VCResource@@@@QEAAJUD2D_VECTOR_2F@@@Z
+ * Callers:
+ *     ?ProcessMessage@CComposition@@AEAAJW4MILCMD@@PEBXIPEAVCChannelContext@@PEAVCResourceTable@@@Z
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CTextObjectGeneratedT<CTextObject,CResource>::SetSnappingOffset(__int64 *a1, __int64 a2)
+{
+  __int64 v2; // rax
+
+  v2 = *a1;
+  a1[9] = a2;
+  (*(void (__fastcall **)(__int64 *, _QWORD, _QWORD))(v2 + 72))(a1, 0LL, 0LL);
+  return 0LL;
+}

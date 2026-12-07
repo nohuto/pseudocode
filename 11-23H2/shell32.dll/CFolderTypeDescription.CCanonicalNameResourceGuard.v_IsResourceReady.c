@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?v_IsResourceReady@CCanonicalNameResourceGuard@CFolderTypeDescription@@MEAA_NXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+bool __fastcall CFolderTypeDescription::CCanonicalNameResourceGuard::v_IsResourceReady(
+        CFolderTypeDescription::CCanonicalNameResourceGuard *this)
+{
+  return *(_WORD *)(*((_QWORD *)this + 2) + 96LL) != 0;
+}

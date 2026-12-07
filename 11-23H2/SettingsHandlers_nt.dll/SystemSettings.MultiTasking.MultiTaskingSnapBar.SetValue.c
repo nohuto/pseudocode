@@ -1,0 +1,47 @@
+/*
+ * XREFs of ?SetValue@MultiTaskingSnapBar@MultiTasking@SystemSettings@@UEAAJ_N@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$SnapBarSettingChanged@AEA_N@MultitaskingSettingsTelemetry@@SAXAEA_N@Z
+ *     ?NotifySettingChanged@AeroSnapSingleton@MultiTasking@SystemSettings@@QEAAJW4SETTING_IDENTIFIER@@@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?SHRegSetDWORD@@YAJPEAUHKEY__@@PEBG1K@Z
+ */
+
+__int64 __fastcall SystemSettings::MultiTasking::MultiTaskingSnapBar::SetValue(
+        SystemSettings::MultiTasking::MultiTaskingSnapBar *this,
+        unsigned __int8 a2)
+{
+  SystemSettings::MultiTasking::AeroSnapSingleton *v2; // rcx
+  int v3; // ebx
+  __int64 v4; // rdx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  unsigned __int8 v7; // [rsp+38h] [rbp+10h] BYREF
+
+  v7 = a2;
+  v3 = SHRegSetDWORD(
+         HKEY_CURRENT_USER,
+         L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+         L"EnableSnapBar",
+         a2);
+  if ( v3 < 0 )
+  {
+    v4 = 1078LL;
+LABEL_3:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      v4,
+      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\multitasking\\lib\\multitasking.cpp",
+      (const char *)(unsigned int)v3);
+    return (unsigned int)v3;
+  }
+  v3 = SystemSettings::MultiTasking::AeroSnapSingleton::NotifySettingChanged(v2, 0xCu);
+  if ( v3 < 0 )
+  {
+    v4 = 1079LL;
+    goto LABEL_3;
+  }
+  MultitaskingSettingsTelemetry::SnapBarSettingChanged<bool &>((char *)&v7);
+  return 0LL;
+}

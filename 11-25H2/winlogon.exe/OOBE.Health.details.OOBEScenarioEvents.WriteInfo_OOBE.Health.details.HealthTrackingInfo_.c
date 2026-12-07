@@ -1,0 +1,82 @@
+/*
+ * XREFs of ??$WriteInfo@UHealthTrackingInfo@details@Health@OOBE@@@OOBEScenarioEvents@details@Health@OOBE@@AEAAXAEAUHealthInfoHeader@123@AEAUHealthTrackingInfo@123@AEA_N2PEBG@Z
+ * Callers:
+ *     ??$SetEventValue@$0O@J@OOBEScenarioEvents@details@Health@OOBE@@QEAAXJ@Z
+ *     ??$SetHealthEventValueMember@_N@OOBEScenarioEvents@details@Health@OOBE@@AEAAXAEA_NAEB_N@Z
+ *     ??1OOBEScenarioEvents@details@Health@OOBE@@QEAA@XZ
+ * Callees:
+ *     ??1?$unique_storage@U?$resource_policy@PEAUHKEY__@@P6AJPEAU1@@Z$1?RegCloseKey@@YAJ0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAA@XZ
+ *     ??1?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@QEAA@XZ
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?_Log_Win32@in1diag3@details@wil@@YAXPEAXIPEBDK@Z
+ *     ?GetRedirectionKeyPath@@YAJPEBG0PEAPEAG@Z
+ *     ?reset@?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@QEAAXPEAG@Z
+ *     ?reset@?$unique_storage@U?$resource_policy@PEAUHKEY__@@P6AJPEAU1@@Z$1?RegCloseKey@@YAJ0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAAXPEAUHKEY__@@@Z
+ */
+
+void __fastcall OOBE::Health::details::OOBEScenarioEvents::WriteInfo<OOBE::Health::details::HealthTrackingInfo>(
+        const WCHAR *a1,
+        const BYTE *a2,
+        HKEY a3,
+        _BYTE *a4,
+        _BYTE *a5)
+{
+  int RedirectionKeyPath; // eax
+  unsigned __int32 v8; // eax
+  __int64 v9; // rdx
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+  LPCWSTR lpSubKey; // [rsp+40h] [rbp+8h] BYREF
+  HKEY hKey; // [rsp+50h] [rbp+18h] BYREF
+
+  hKey = a3;
+  lpSubKey = a1;
+  if ( *a5 && *a4 )
+  {
+    lpSubKey = 0LL;
+    wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::reset(
+      (void **)&lpSubKey,
+      0LL);
+    RedirectionKeyPath = GetRedirectionKeyPath(
+                           L"OOBEHealth",
+                           L"Software\\Microsoft\\Windows\\CurrentVersion\\OOBE\\Health",
+                           (unsigned __int16 **)&lpSubKey);
+    if ( RedirectionKeyPath < 0 )
+    {
+      wil::details::in1diag3::_Log_Hr(
+        retaddr,
+        1071LL,
+        (__int64)"onecoreuap\\internal\\shell\\inc\\OOBEHealthTracker.h",
+        (const char *)(unsigned int)RedirectionKeyPath);
+LABEL_11:
+      *a4 = 0;
+      wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>((void **)&lpSubKey);
+      return;
+    }
+    hKey = 0LL;
+    wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::reset(
+      &hKey,
+      0LL);
+    v8 = RegOpenKeyExW(HKEY_LOCAL_MACHINE, lpSubKey, 0, 0xF003Fu, &hKey);
+    if ( v8 )
+    {
+      v9 = 1074LL;
+    }
+    else
+    {
+      v8 = RegSetValueExW(hKey, L"Health", 0, 3u, a2, 0xACu);
+      if ( !v8 )
+      {
+LABEL_10:
+        wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&hKey);
+        goto LABEL_11;
+      }
+      v9 = 1077LL;
+    }
+    wil::details::in1diag3::_Log_Win32(
+      retaddr,
+      v9,
+      (__int64)"onecoreuap\\internal\\shell\\inc\\OOBEHealthTracker.h",
+      (const char *)v8);
+    goto LABEL_10;
+  }
+}

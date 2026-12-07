@@ -1,0 +1,46 @@
+/*
+ * XREFs of ?_GetNextWrapper@CACLIShellFolder@@AEAAJPEAGK@Z
+ * Callers:
+ *     ?Next@CACLIShellFolder@@UEAAJKPEAPEAGPEAK@Z
+ * Callees:
+ *     ?_GetPidlName@CACLIShellFolder@@AEAAJPEFBU_ITEMID_CHILD@@PEAGK@Z
+ *     ?_PassesFilter@CACLIShellFolder@@AEAAJPEFBU_ITEMID_CHILD@@@Z
+ *     ?_TryNextPath@CACLIShellFolder@@AEAAJXZ
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CACLIShellFolder::_GetNextWrapper(CACLIShellFolder *this, unsigned __int16 *a2)
+{
+  __int64 v4; // rcx
+  int PidlName; // ebx
+  LPVOID pv; // [rsp+30h] [rbp-28h] BYREF
+  int v8; // [rsp+38h] [rbp-20h] BYREF
+
+  do
+  {
+    do
+    {
+      v4 = *((_QWORD *)this + 8);
+      v8 = 0;
+      PidlName = (*(__int64 (__fastcall **)(__int64, __int64, LPVOID *, int *))(*(_QWORD *)v4 + 24LL))(
+                   v4,
+                   1LL,
+                   &pv,
+                   &v8);
+      if ( PidlName )
+      {
+        break;
+      }
+      PidlName = CACLIShellFolder::_GetPidlName((struct IShellFolder **)this, (const ITEMIDLIST *)pv, a2);
+      if ( PidlName >= 0 )
+      {
+        PidlName = CACLIShellFolder::_PassesFilter(this, (const struct _ITEMID_CHILD *)pv);
+      }
+      CoTaskMemFree(pv);
+    }
+    while ( PidlName < 0 );
+  }
+  while ( PidlName && !(unsigned int)CACLIShellFolder::_TryNextPath(this) );
+  return (unsigned int)PidlName;
+}

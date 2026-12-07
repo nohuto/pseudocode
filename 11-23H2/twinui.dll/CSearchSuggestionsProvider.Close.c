@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?Close@CSearchSuggestionsProvider@@UEAAJXZ
+ * Callers:
+ *     ?RuntimeClassInitialize@CSearchSuggestionsProvider@@QEAAJXZ
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CSearchSuggestionsProvider::Close(CSearchSuggestionsProvider *this)
+{
+  IUnknown **v1; // rbx
+
+  v1 = (IUnknown **)((char *)this + 24);
+  if ( *((_DWORD *)this + 8) )
+  {
+    ((void (__fastcall *)(IUnknown *))(*v1)->lpVtbl[4].QueryInterface)(*v1);
+    *((_DWORD *)this + 8) = 0;
+  }
+  if ( *v1 )
+  {
+    IUnknown_SetSite(*v1, 0LL);
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)v1);
+  }
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)this + 13);
+  return 0LL;
+}

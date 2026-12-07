@@ -1,0 +1,12 @@
+/*
+ * XREFs of ??IRedirectedRecttagWNDrcWindow@tagWND@@QEAAPEAUtagRECT@@XZ
+ * Callers:
+ *     xxxDestroyWindow
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall tagWND::RedirectedRecttagWNDrcWindow::operator&(__int64 a1)
+{
+  return *(_QWORD *)(a1 - 88) + 88LL;
+}

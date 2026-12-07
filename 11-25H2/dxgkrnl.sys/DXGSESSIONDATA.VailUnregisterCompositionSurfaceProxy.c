@@ -1,0 +1,72 @@
+/*
+ * XREFs of ?VailUnregisterCompositionSurfaceProxy@DXGSESSIONDATA@@QEAAJPEAVDXGCOMPOSITIONSURFACEPROXY@@@Z
+ * Callers:
+ *     ?CloseSelfHandle@DXGCOMPOSITIONSURFACEPROXY@@IEAAJXZ
+ * Callees:
+ *     ??0DXGAUTOMUTEX@@QEAA@QEAVDXGFASTMUTEX@@E@Z
+ *     ??1DXGPROCESSCOPYPROTECTIONMUTEX@@QEAA@XZ
+ *     ?Acquire@DXGAUTOMUTEX@@QEAAXXZ
+ *     ?Release@DXGCOMPOSITIONSURFACEPROXY@@QEAAJXZ
+ *     ?ReleaseVailGuestReference@DXGSESSIONDATA@@QEAAXXZ
+ *     _guard_dispatch_icall
+ */
+
+__int64 __fastcall DXGSESSIONDATA::VailUnregisterCompositionSurfaceProxy(
+        DXGSESSIONDATA *this,
+        struct DXGCOMPOSITIONSURFACEPROXY *a2)
+{
+  unsigned int v4; // edi
+  _EX_RUNDOWN_REF *v5; // rcx
+  __int64 v6; // rdx
+  __int64 v7; // rcx
+  _BYTE v9[24]; // [rsp+20h] [rbp-18h] BYREF
+
+  v4 = 0;
+  DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v9, (DXGSESSIONDATA *)((char *)this + 19048), 0);
+  DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v9);
+  if ( *((_QWORD *)this + 2388) )
+  {
+    ++*((_DWORD *)this + 4774);
+  }
+  DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v9);
+  v5 = (_EX_RUNDOWN_REF *)*((_QWORD *)this + 2388);
+  if ( v5 && ExAcquireRundownProtection(v5 + 8) )
+  {
+    if ( ExAcquireRundownProtection((PEX_RUNDOWN_REF)(*(_QWORD *)(*((_QWORD *)this + 2388) + 72LL) + 64LL)) )
+    {
+      DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v9, (struct DXGFASTMUTEX *const)(*((_QWORD *)this + 2388) + 16LL), 0);
+      DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v9);
+      v6 = *((unsigned int *)a2 + 4);
+      v7 = *(_QWORD *)(*((_QWORD *)this + 2388) + 88LL);
+      *((_DWORD *)a2 + 4) = 0;
+      if ( (_DWORD)v6 )
+      {
+        (*(void (__fastcall **)(_QWORD, __int64, __int64))(**(_QWORD **)(v7 + 8) + 64LL))(*(_QWORD *)(v7 + 8), v6, 18LL);
+        DXGCOMPOSITIONSURFACEPROXY::Release(a2);
+      }
+      DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v9);
+      ExReleaseRundownProtection((PEX_RUNDOWN_REF)(*(_QWORD *)(*((_QWORD *)this + 2388) + 72LL) + 64LL));
+    }
+    else
+    {
+      v4 = -2147483611;
+      WdLogSingleEntry2(3LL, 2LL, -2147483611LL);
+      WdLogGlobalForLineNumber = 2674;
+    }
+    ExReleaseRundownProtection((PEX_RUNDOWN_REF)(*((_QWORD *)this + 2388) + 64LL));
+  }
+  else
+  {
+    v4 = -2147483611;
+    WdLogSingleEntry2(3LL, 1LL, -2147483611LL);
+    WdLogGlobalForLineNumber = 2674;
+  }
+  if ( *((_QWORD *)this + 2388) )
+  {
+    DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v9, (DXGSESSIONDATA *)((char *)this + 19048), 0);
+    DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v9);
+    DXGSESSIONDATA::ReleaseVailGuestReference(this);
+    DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v9);
+  }
+  return v4;
+}

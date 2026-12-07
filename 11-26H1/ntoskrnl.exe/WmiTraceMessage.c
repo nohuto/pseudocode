@@ -1,0 +1,15 @@
+/*
+ * XREFs of WmiTraceMessage
+ * Callers:
+ *     <none>
+ * Callees:
+ *     EtwpTraceMessageVa
+ */
+
+__int64 WmiTraceMessage(unsigned __int64 a1, char a2, int *a3, __int16 a4, ...)
+{
+  va_list va; // [rsp+70h] [rbp+28h] BYREF
+
+  va_start(va, a4);
+  return EtwpTraceMessageVa(a1, a2, a3, a4, (__int64)va, 0);
+}

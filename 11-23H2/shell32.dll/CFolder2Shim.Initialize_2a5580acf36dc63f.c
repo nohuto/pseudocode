@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?Initialize@CFolder2Shim@@UEAAJPEBU_ITEMIDLIST_ABSOLUTE@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CFolder2Shim::Initialize(CFolder2Shim *this, const struct _ITEMIDLIST_ABSOLUTE *a2)
+{
+  __int64 v2; // rcx
+
+  v2 = *((_QWORD *)this + 3);
+  if ( v2 )
+  {
+    return (*(__int64 (__fastcall **)(__int64, const struct _ITEMIDLIST_ABSOLUTE *))(*(_QWORD *)v2 + 32LL))(v2, a2);
+  }
+  else
+  {
+    return 2147500033LL;
+  }
+}

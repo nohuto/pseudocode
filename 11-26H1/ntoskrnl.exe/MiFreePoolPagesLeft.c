@@ -1,0 +1,26 @@
+/*
+ * XREFs of MiFreePoolPagesLeft
+ * Callers:
+ *     ExpQuerySystemPerformanceInformation
+ *     MiInitializePagedPoolEvents
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall MiFreePoolPagesLeft(int a1)
+{
+  __int64 v1; // rcx
+  __int64 v2; // rax
+
+  if ( a1 == 4 )
+  {
+    v1 = qword_140E2C948;
+    v2 = *(_QWORD *)&MiState;
+  }
+  else
+  {
+    v1 = qword_140E369D0;
+    v2 = qword_140E369E0;
+  }
+  return v2 - v1;
+}

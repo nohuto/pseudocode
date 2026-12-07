@@ -1,0 +1,55 @@
+/*
+ * XREFs of ?SetValue@CNarratorPitchSetting@DataModel@SystemSettings@@MEAAJK@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?IsCurrentVoiceNeural@CNarratorVoicesSingleton@DataModel@SystemSettings@@QEAA_NXZ
+ *     ?OnValueChanged@CSettingBase@DataModel@SystemSettings@@QEAAXPEBG@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CNarratorPitchSetting::SetValue(
+        SystemSettings::DataModel::CNarratorPitchSetting *this,
+        __int64 a2,
+        __int64 a3)
+{
+  unsigned int v4; // ebx
+  __int64 v5; // rbx
+  bool IsCurrentVoiceNeural; // al
+  const WCHAR *v7; // r8
+  LSTATUS v8; // eax
+  unsigned int pvData; // [rsp+48h] [rbp+10h] BYREF
+
+  pvData = a2;
+  v4 = 1;
+  if ( !*((_BYTE *)this + 276) )
+  {
+    (*(void (__fastcall **)(SystemSettings::DataModel::CNarratorPitchSetting *))(*(_QWORD *)this + 264LL))(this);
+    a2 = pvData;
+  }
+  if ( *((_DWORD *)this + 68) != (_DWORD)a2 )
+  {
+    v5 = *((_QWORD *)this + 11);
+    IsCurrentVoiceNeural = SystemSettings::DataModel::CNarratorVoicesSingleton::IsCurrentVoiceNeural(this, a2, a3);
+    v7 = L"NeuralSpeechPitch";
+    if ( !IsCurrentVoiceNeural )
+    {
+      v7 = L"SpeechPitch";
+    }
+    v8 = SHSetValueW(*(HKEY *)(v5 + 40), *(LPCWSTR *)(v5 + 48), v7, 4u, &pvData, 4u);
+    v4 = v8;
+    if ( v8 )
+    {
+      if ( v8 > 0 )
+      {
+        return (unsigned __int16)v8 | 0x80070000;
+      }
+    }
+    else
+    {
+      *((_DWORD *)this + 68) = pvData;
+      SystemSettings::DataModel::CSettingBase::OnValueChanged(this, L"Value");
+    }
+  }
+  return v4;
+}

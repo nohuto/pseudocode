@@ -1,0 +1,14 @@
+/*
+ * XREFs of _SystemSettings::Personalization::CSlideshowSourceManager::_GetValue_PossibleFeedValues_::_1_::dtor$0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$ComPtr@V?$AgileObservableVector@PEAUIInspectable@@U?$DefaultEqualityPredicate@PEAUIInspectable@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUIInspectable@@@3456@@Internal@Collections@Foundation@Windows@@@WRL@Microsoft@@QEAA@XZ
+ */
+
+volatile signed __int64 *__fastcall SystemSettings::Personalization::CSlideshowSourceManager::_GetValue_PossibleFeedValues_::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2)
+{
+  return Microsoft::WRL::ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>::~ComPtr<Windows::Foundation::Collections::Internal::AgileObservableVector<IInspectable *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IInspectable *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IInspectable *>>>((volatile signed __int64 **)(a2 + 160));
+}

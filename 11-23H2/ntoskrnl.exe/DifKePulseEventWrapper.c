@@ -1,0 +1,92 @@
+/*
+ * XREFs of DifKePulseEventWrapper
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall
+ *     DifGetAPIThunkContextById
+ *     DifGetReturnAddressForWrappers
+ *     KePulseEvent
+ */
+
+LONG __fastcall DifKePulseEventWrapper(PRKEVENT Event, KPRIORITY Increment, BOOLEAN Wait)
+{
+  __int64 *APIThunkContextById; // rax
+  __int64 *v7; // rdi
+  int v8; // eax
+  PVOID ReturnAddressForWrappers; // rax
+  __int64 *i; // rbx
+  LONG result; // eax
+  _QWORD **v12; // rdi
+  _QWORD *v13; // rbx
+  __int128 v14; // [rsp+20h] [rbp-20h] BYREF
+  __int128 v15; // [rsp+30h] [rbp-10h]
+  void *retaddr; // [rsp+58h] [rbp+18h]
+
+  v14 = 0LL;
+  v15 = 0LL;
+  APIThunkContextById = DifGetAPIThunkContextById(276);
+  v7 = APIThunkContextById;
+  if ( !APIThunkContextById )
+  {
+    goto LABEL_17;
+  }
+  if ( ViVerifierEnabled && (VfRuleClasses & 0xFF217644) != 0 || (VfRuleClasses & 0x800000000LL) == 0 )
+  {
+    if ( (*((_DWORD *)APIThunkContextById + 3) & 0x20) == 0 )
+    {
+      goto LABEL_8;
+    }
+  }
+  else
+  {
+    v8 = *((_DWORD *)APIThunkContextById + 3);
+    if ( (v8 & 0x18) != 0 )
+    {
+      ReturnAddressForWrappers = retaddr;
+LABEL_9:
+      *(_QWORD *)&v14 = ReturnAddressForWrappers;
+      goto LABEL_10;
+    }
+    if ( (v8 & 4) != 0 )
+    {
+LABEL_8:
+      ReturnAddressForWrappers = DifGetReturnAddressForWrappers();
+      goto LABEL_9;
+    }
+  }
+  *(_QWORD *)&v14 = 0LL;
+LABEL_10:
+  *(_QWORD *)&v15 = Event;
+  HIDWORD(v14) = Increment;
+  BYTE8(v14) = Wait;
+  for ( i = (__int64 *)v7[4]; i != v7 + 4; i = (__int64 *)*i )
+  {
+    if ( i != (__int64 *)16 )
+    {
+      ((void (__fastcall *)(__int128 *))*(i - 1))(&v14);
+    }
+  }
+LABEL_17:
+  result = KePulseEvent(Event, Increment, Wait);
+  DWORD2(v15) = result;
+  if ( v7 )
+  {
+    v12 = (_QWORD **)(v7 + 6);
+    v13 = *v12;
+    if ( *v12 != v12 )
+    {
+      do
+      {
+        if ( v13 != (_QWORD *)16 )
+        {
+          ((void (__fastcall *)(__int128 *))*(v13 - 1))(&v14);
+        }
+        v13 = (_QWORD *)*v13;
+      }
+      while ( v13 != v12 );
+      return DWORD2(v15);
+    }
+  }
+  return result;
+}

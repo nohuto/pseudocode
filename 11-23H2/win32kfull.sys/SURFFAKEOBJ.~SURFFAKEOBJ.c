@@ -1,0 +1,57 @@
+/*
+ * XREFs of ??1SURFFAKEOBJ@@QEAA@XZ
+ * Callers:
+ *     ?DoFontManagement@@YAKAEAVDCOBJ@@KKPEAXK1AEBUTag@RFONTOBJ@@@Z
+ *     ?GreExtEscapeInternal@@YAHAEAVDCOBJ@@HHPEADH1AEBUTag@RFONTOBJ@@@Z
+ *     ?iCheckPassthroughImage@@YAHAEAVDCOBJ@@AEAVPDEVOBJ@@HHPEAXH2@Z
+ *     NtGdiGetETM
+ * Callees:
+ *     ??1SURFREF@@QEAA@XZ
+ *     ?Cleanup@SURFFAKEOBJ@@SAXPEAX@Z
+ *     ?vUnguard@CAutoTGO@@QEAAXXZ
+ *     Feature_1245947195__private_IsEnabledDeviceUsage
+ */
+
+void __fastcall SURFFAKEOBJ::~SURFFAKEOBJ(SURFFAKEOBJ *this)
+{
+  __int64 v2; // rax
+  __int64 v3; // rcx
+  __int64 v4; // rax
+  __int64 v5; // rcx
+  __int64 v6; // rax
+  __int64 v7; // rcx
+
+  if ( (unsigned int)Feature_1245947195__private_IsEnabledDeviceUsage() )
+  {
+    CAutoTGO::vUnguard((SURFFAKEOBJ *)((char *)this + 40));
+    SURFFAKEOBJ::Cleanup(this);
+  }
+  else if ( *((_QWORD *)this + 4) )
+  {
+    CAutoTGO::vUnguard((SURFFAKEOBJ *)((char *)this + 40));
+    v2 = *((_QWORD *)this + 4);
+    v3 = v2 + 40;
+    if ( !v2 )
+    {
+      v3 = 16LL;
+    }
+    *(_QWORD *)v3 = *((_QWORD *)this + 12);
+    v4 = *((_QWORD *)this + 4);
+    v5 = v4 + 48;
+    if ( !v4 )
+    {
+      v5 = 24LL;
+    }
+    *(_QWORD *)v5 = *((_QWORD *)this + 13);
+    v6 = *((_QWORD *)this + 4);
+    v7 = v6 + 100;
+    if ( !v6 )
+    {
+      v7 = 76LL;
+    }
+    *(_WORD *)v7 = *((_WORD *)this + 78);
+    SURFREF::vTryDeleteSurface((__int64)this, 76LL);
+  }
+  CAutoTGO::vUnguard((SURFFAKEOBJ *)((char *)this + 40));
+  SURFREF::~SURFREF(this);
+}

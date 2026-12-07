@@ -1,0 +1,155 @@
+/*
+ * XREFs of ?ReadWorkspaces@DesktopData@@AEAAJPEAUIStream@@@Z
+ * Callers:
+ *     ?Deserialize@DesktopData@@UEAAJPEAUIStream@@@Z
+ * Callees:
+ *     ??$make_unique_nothrow@$$BY0A@H@wil@@YA?AV?$unique_ptr@$$BY0A@HU?$default_delete@$$BY0A@H@wistd@@@wistd@@_K@Z
+ *     ??$StreamHelper_Read@_K@@YAJPEA_KPEAUIStream@@@Z
+ *     ??$StreamHelper_Read@H@@YAJPEAHPEAUIStream@@@Z
+ *     ??3CZeroInitNew@@SAXPEAX@Z
+ *     ?Alloc@?$SimpleList@VWorkspaceData@@@@QEAAJ_K@Z
+ *     ?GetPtrAt@?$SimpleList@VWorkspaceData@@@@QEBAJ_KPEAPEAVWorkspaceData@@@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall DesktopData::ReadWorkspaces(DesktopData *this, struct IStream *a2)
+{
+  int v4; // edi
+  unsigned __int64 v5; // rdi
+  unsigned __int64 v6; // rdx
+  int PtrAt; // esi
+  void *v8; // rcx
+  __int64 v10; // rdx
+  __int64 v11; // rdx
+  __int64 *unique; // rax
+  __int64 v13; // rdx
+  void *v14; // rcx
+  void *v15; // rcx
+  unsigned __int64 v16; // rdi
+  int v17; // eax
+  void *v18; // rcx
+  unsigned __int64 v19; // [rsp+30h] [rbp-20h] BYREF
+  void *lpMem; // [rsp+38h] [rbp-18h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+28h]
+
+  v4 = StreamHelper_Read<unsigned __int64>((__int64)&v19, (__int64)a2);
+  if ( v4 < 0 )
+  {
+    v10 = 967LL;
+LABEL_13:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      v10,
+      (__int64)"shell\\shell32\\iconlayoutengine\\datamodel\\desktopdata.cpp",
+      (const char *)(unsigned int)v4);
+    return (unsigned int)v4;
+  }
+  if ( v19 > 0x10 )
+  {
+    return 2147942487LL;
+  }
+  v4 = SimpleList<WorkspaceData>::Alloc((_QWORD *)this + 4, v19);
+  if ( v4 < 0 )
+  {
+    v10 = 969LL;
+    goto LABEL_13;
+  }
+  v5 = 0LL;
+  v6 = v19;
+  if ( v19 )
+  {
+    while ( 1 )
+    {
+      PtrAt = SimpleList<WorkspaceData>::GetPtrAt((_QWORD *)this + 4, v5, &lpMem);
+      if ( PtrAt < 0 )
+      {
+        break;
+      }
+      v8 = lpMem;
+      *((_QWORD *)lpMem + 1) = *((_QWORD *)this + 1);
+      PtrAt = (*(__int64 (__fastcall **)(void *, struct IStream *))(*(_QWORD *)v8 + 8LL))(v8, a2);
+      if ( PtrAt < 0 )
+      {
+        v11 = 977LL;
+        goto LABEL_17;
+      }
+      ++v5;
+      v6 = v19;
+      if ( v5 >= v19 )
+      {
+        goto LABEL_8;
+      }
+    }
+    v11 = 973LL;
+LABEL_17:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      v11,
+      (__int64)"shell\\shell32\\iconlayoutengine\\datamodel\\desktopdata.cpp",
+      (const char *)(unsigned int)PtrAt);
+    return (unsigned int)PtrAt;
+  }
+LABEL_8:
+  if ( *((int *)this + 24) < 65538 || !*((_QWORD *)this + 2) )
+  {
+    return 0LL;
+  }
+  unique = wil::make_unique_nothrow<int [0]>(&lpMem, v6);
+  v13 = *unique;
+  *unique = 0LL;
+  v14 = (void *)*((_QWORD *)this + 8);
+  *((_QWORD *)this + 8) = v13;
+  if ( v14 )
+  {
+    CZeroInitNew::operator delete(v14);
+  }
+  v15 = lpMem;
+  lpMem = 0LL;
+  if ( v15 )
+  {
+    CZeroInitNew::operator delete(v15);
+  }
+  if ( *((_QWORD *)this + 8) )
+  {
+    v16 = 0LL;
+    if ( v19 )
+    {
+      while ( 1 )
+      {
+        v17 = StreamHelper_Read<int>((__int64)&lpMem, (__int64)a2);
+        PtrAt = v17;
+        if ( v17 < 0 )
+        {
+          break;
+        }
+        *(_DWORD *)(*((_QWORD *)this + 8) + 4 * v16++) = (_DWORD)lpMem;
+        if ( v16 >= v19 )
+        {
+          return 0LL;
+        }
+      }
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        992LL,
+        (__int64)"shell\\shell32\\iconlayoutengine\\datamodel\\desktopdata.cpp",
+        (const char *)(unsigned int)v17);
+      v18 = (void *)*((_QWORD *)this + 8);
+      *((_QWORD *)this + 8) = 0LL;
+      if ( v18 )
+      {
+        CZeroInitNew::operator delete(v18);
+      }
+      return (unsigned int)PtrAt;
+    }
+    return 0LL;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    984LL,
+    (__int64)"shell\\shell32\\iconlayoutengine\\datamodel\\desktopdata.cpp",
+    (const char *)0x8007000ELL);
+  return 2147942414LL;
+}

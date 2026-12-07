@@ -1,0 +1,56 @@
+/*
+ * XREFs of SeShutdownServerSilo
+ * Callers:
+ *     PspDeleteExternalServerSiloState
+ * Callees:
+ *     ExFreePoolWithTag
+ *     ObfDereferenceObject
+ *     SepDeleteUnreferencedLogonSessionsInSilo
+ *     SepDeReferenceLogonSessionDirect
+ */
+
+void __fastcall SeShutdownServerSilo(_EJOB *a1, __int64 a2)
+{
+  void *v4; // rcx
+  void *v5; // rcx
+  _QWORD *v6; // rcx
+  void *v7; // rcx
+  void *v8; // rcx
+
+  v4 = *(void **)(a2 + 16);
+  if ( v4 )
+  {
+    ObfDereferenceObject(v4);
+    *(_QWORD *)(a2 + 16) = 0LL;
+  }
+  v5 = *(void **)(a2 + 24);
+  if ( v5 )
+  {
+    ObfDereferenceObject(v5);
+    *(_QWORD *)(a2 + 24) = 0LL;
+  }
+  if ( *(_QWORD *)a2 )
+  {
+    SepDeReferenceLogonSessionDirect(*(_QWORD **)a2);
+    *(_QWORD *)a2 = 0LL;
+  }
+  v6 = *(_QWORD **)(a2 + 8);
+  if ( v6 )
+  {
+    SepDeReferenceLogonSessionDirect(v6);
+    *(_QWORD *)(a2 + 8) = 0LL;
+  }
+  v7 = *(void **)(a2 + 40);
+  if ( v7 )
+  {
+    ExFreePoolWithTag(v7, 'csIC');
+    *(_QWORD *)(a2 + 40) = 0LL;
+  }
+  v8 = *(void **)(a2 + 32);
+  if ( v8 )
+  {
+    ExFreePoolWithTag(v8, 'csIC');
+    *(_QWORD *)(a2 + 32) = 0LL;
+  }
+  SepDeleteUnreferencedLogonSessionsInSilo(a1);
+}

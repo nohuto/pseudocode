@@ -1,0 +1,49 @@
+/*
+ * XREFs of ?_Navigate@CNavigateButton@@AEAAXXZ
+ * Callers:
+ *     ?OnEvent@CNavigateButton@@UEAAXPEAUEvent@DirectUI@@@Z
+ * Callees:
+ *     ?Navigate@CNavigateButton@@SAXPEBG0PEAUIUnknown@@_N@Z
+ */
+
+void __fastcall CNavigateButton::_Navigate(struct IUnknown **this)
+{
+  unsigned __int8 v2; // bl
+  __int64 Value; // r14
+  unsigned __int16 *String; // rsi
+  __int64 v5; // r15
+  const unsigned __int16 *v6; // rbp
+  __int64 v7; // r12
+  const WCHAR *v8; // rax
+
+  v2 = 1;
+  Value = DirectUI::Element::GetValue((__int64)this, (__int64)&off_180723910, 1LL, 0LL);
+  if ( Value == DirectUI::Value::GetUnset() )
+  {
+    String = 0LL;
+  }
+  else
+  {
+    String = (unsigned __int16 *)DirectUI::Value::GetString(Value);
+  }
+  v5 = DirectUI::Element::GetValue((__int64)this, (__int64)&off_180723940, 1LL, 0LL);
+  if ( v5 == DirectUI::Value::GetUnset() )
+  {
+    v6 = 0LL;
+  }
+  else
+  {
+    v6 = (const unsigned __int16 *)DirectUI::Value::GetString(v5);
+  }
+  v7 = DirectUI::Element::GetValue((__int64)this, (__int64)&off_180723970, 1LL, 0LL);
+  if ( v7 == DirectUI::Value::GetUnset()
+    || (v8 = (const WCHAR *)DirectUI::Value::GetString(v7)) == 0LL
+    || StrCmpICW(v8, L"true") )
+  {
+    v2 = 0;
+  }
+  CNavigateButton::Navigate(String, v6, this[27], v2);
+  DirectUI::Value::Release(Value);
+  DirectUI::Value::Release(v5);
+  DirectUI::Value::Release(v7);
+}

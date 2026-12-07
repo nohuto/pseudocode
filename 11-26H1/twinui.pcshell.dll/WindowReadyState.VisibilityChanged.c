@@ -1,0 +1,65 @@
+/*
+ * XREFs of ?VisibilityChanged@WindowReadyState@@QEAAXW4EventPhase@@W4Visibility@@@Z
+ * Callers:
+ *     ?SendVisibilityToWindow@LegacyWindowWrapper@@AEAAXW4Visibility@@@Z
+ *     ?SetRegistration@WindowWrapperBase@@UEAAXV?$shared_ptr@UViewEventRegistration@@@std@@W4ViewInitializationScenario@@@Z
+ *     ?v_OnViewVisibilityChanged@WindowWrapper@@EEAAXW4EventPhase@@W4Visibility@@@Z
+ * Callees:
+ *     ??R?$_Func_class@X_N@std@@QEBAX_N@Z
+ *     ?_WaitForUnfreezeIfNecessary@WindowReadyState@@AEAAXXZ
+ *     ?Clear@WaitFlags@WindowReadyState@@QEAAXPEBV2@W4WindowReadinessWaitFlags@@@Z
+ *     ?IsReadyForPresentation@WindowReadyState@@QEAA_NXZ
+ *     ?Set@WaitFlags@WindowReadyState@@QEAAXPEBV2@W4WindowReadinessWaitFlags@@@Z
+ */
+
+char __fastcall WindowReadyState::VisibilityChanged(WindowReadyState *a1)
+{
+  int v2; // edx
+  __int64 v3; // rcx
+  char IsReadyForPresentation; // di
+  int v5; // r8d
+  int *v6; // rcx
+  int v7; // r8d
+  WindowReadyState *v8; // rcx
+  char result; // al
+
+  IsReadyForPresentation = WindowReadyState::IsReadyForPresentation(a1);
+  if ( v5 != 1 )
+  {
+    if ( !v2 )
+    {
+      goto LABEL_11;
+    }
+    v6 = (int *)(v3 + 8);
+    v7 = 1;
+    goto LABEL_10;
+  }
+  if ( !v2 )
+  {
+    if ( !*(_BYTE *)(v3 + 12) )
+    {
+      goto LABEL_11;
+    }
+    v6 = (int *)(v3 + 8);
+    if ( (*(_BYTE *)v6 & 1) == 0 )
+    {
+      goto LABEL_11;
+    }
+    v7 = 2;
+LABEL_10:
+    WindowReadyState::WaitFlags::Set(v6, (__int64 *)a1, v7);
+    goto LABEL_11;
+  }
+  WindowReadyState::WaitFlags::Clear((int *)(v3 + 8), (__int64 *)a1, 1);
+  if ( WindowReadyState::IsReadyForPresentation(a1) )
+  {
+    WindowReadyState::_WaitForUnfreezeIfNecessary(v8);
+  }
+LABEL_11:
+  result = WindowReadyState::IsReadyForPresentation(a1);
+  if ( IsReadyForPresentation != result )
+  {
+    return std::_Func_class<void,bool>::operator()((__int64)a1 + 24, result);
+  }
+  return result;
+}

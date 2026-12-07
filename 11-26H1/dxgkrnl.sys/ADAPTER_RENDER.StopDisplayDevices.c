@@ -1,0 +1,66 @@
+/*
+ * XREFs of ?StopDisplayDevices@ADAPTER_RENDER@@QEAAXW4DXGADAPTER_DEVICELISTTYPE@@PEAVDXGADAPTER@@E@Z
+ * Callers:
+ *     ?DisconnectFromDisplayAdapters@ADAPTER_RENDER@@QEAAXPEAVDXGADAPTER@@_N@Z
+ *     ?DisconnectFromDisplayAdapters@ADAPTER_RENDER@@QEAAXPEAVDXGADAPTER@@PEAPEAV2@@Z
+ * Callees:
+ *     ??0COREDEVICEACCESS@@QEAA@QEAVDXGDEVICE@@W4_DXGDEVICEACCESS_TYPE@@I_N@Z
+ *     ??1COREDEVICEACCESS@@QEAA@XZ
+ *     ?AcquireExclusive@COREDEVICEACCESS@@QEAAJW4DXGADAPTER_EXCLUSIVEACCESS_REASON@@PEBD@Z
+ *     ?GetVidPnSourceOwner@ADAPTER_DISPLAY@@QEBAPEAVDXGDEVICE@@I@Z
+ *     ?ReleaseVidPnSourceOwner@ADAPTER_DISPLAY@@QEAAEPEAVDXGDEVICE@@@Z
+ *     ?Reset@DXGDEVICE@@QEAAXE@Z
+ *     __security_check_cookie
+ */
+
+void __fastcall ADAPTER_RENDER::StopDisplayDevices(__int64 a1, int a2, __int64 a3, __int64 a4)
+{
+  __int64 v4; // r15
+  char v6; // r12
+  struct DXGDEVICE **v7; // r15
+  struct DXGDEVICE *i; // rbx
+  __int64 v9; // rax
+  __int64 v10; // rsi
+  unsigned int v11; // edi
+  unsigned int v12; // ebp
+  _BYTE v13[160]; // [rsp+30h] [rbp-E8h] BYREF
+
+  v4 = 160LL;
+  v6 = a4;
+  if ( a2 != 1 )
+  {
+    v4 = 144LL;
+  }
+  v7 = (struct DXGDEVICE **)(a1 + v4);
+  for ( i = *v7; i != (struct DXGDEVICE *)v7 && i; i = *(struct DXGDEVICE **)i )
+  {
+    if ( !a3 || a3 == *((_QWORD *)i + 237) )
+    {
+      COREDEVICEACCESS::COREDEVICEACCESS((__int64)v13, (__int64)i, 2, a4, 0);
+      if ( v6 || (int)COREDEVICEACCESS::AcquireExclusive((__int64)v13, 1) >= 0 )
+      {
+        v9 = *((_QWORD *)i + 237);
+        if ( v9 )
+        {
+          v10 = *(_QWORD *)(v9 + 3232);
+          v11 = 0;
+          v12 = *(_DWORD *)(v10 + 96);
+          if ( v12 )
+          {
+            do
+            {
+              if ( i == ADAPTER_DISPLAY::GetVidPnSourceOwner((ADAPTER_DISPLAY *)v10, v11) )
+              {
+                ADAPTER_DISPLAY::ReleaseVidPnSourceOwner((PERESOURCE **)v10, i);
+              }
+              ++v11;
+            }
+            while ( v11 < v12 );
+          }
+        }
+        DXGDEVICE::Reset(i, 0);
+      }
+      COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v13);
+    }
+  }
+}

@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?_GetSelectedCount@CPreviewMetadataInner@@AEAAJPEAI@Z
+ * Callers:
+ *     ?_EnsureNullSelectCache@CPreviewMetadataInner@@AEAAHPEAUIFrameTaskManager@@@Z
+ *     ?_HasSelection@CPreviewThumbnailInner@@AEAAHXZ
+ *     ?OnContentsChanged@CPreviewMetadataInner@@UEAAJXZ
+ * Callees:
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CPreviewMetadataInner::_GetSelectedCount(CPreviewMetadataInner *this, unsigned int *a2)
+{
+  IUnknown *v2; // rcx
+  int v4; // ebx
+  unsigned int v5; // eax
+  void *ppvOut; // [rsp+20h] [rbp-28h] BYREF
+  int v8; // [rsp+28h] [rbp-20h] BYREF
+
+  v2 = (IUnknown *)*((_QWORD *)this + 27);
+  ppvOut = 0LL;
+  v4 = IUnknown_QueryService(v2, &IID_IFolderView, &GUID_cde725b0_ccc9_4519_917e_325d72fab4ce, &ppvOut);
+  if ( v4 >= 0 )
+  {
+    v4 = (*(__int64 (__fastcall **)(void *, __int64, int *))(*(_QWORD *)ppvOut + 56LL))(ppvOut, 2147483649LL, &v8);
+    if ( v4 >= 0 )
+    {
+      v5 = -1;
+      if ( v8 >= 0 )
+      {
+        v5 = v8;
+      }
+      v4 = (v8 >> 31) & 0x80070216;
+      *a2 = v5;
+    }
+    (*(void (__fastcall **)(void *))(*(_QWORD *)ppvOut + 16LL))(ppvOut);
+  }
+  return (unsigned int)v4;
+}

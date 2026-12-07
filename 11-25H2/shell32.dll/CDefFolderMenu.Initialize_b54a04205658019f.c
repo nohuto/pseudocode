@@ -1,0 +1,206 @@
+/*
+ * XREFs of ?Initialize@CDefFolderMenu@@QEAAJPEBUDEFCONTEXTMENU@@@Z
+ * Callers:
+ *     ?Initialize@CDefFolderMenu@@UEAAJPEAUHWND__@@PEAUIContextMenuCB@@PEBU_ITEMIDLIST_ABSOLUTE@@PEAUIShellFolder@@IPEBQEFBU_ITEMID_CHILD@@PEAUIUnknown@@IPEBQEAUHKEY__@@@Z
+ *     SHCreateDefaultContextMenu
+ * Callees:
+ *     ??0CDefFolderMenuCallback@@QEAA@XZ
+ *     ??2@YAPEAX_K@Z
+ *     ?SHILClone@@YAJPEFBU_ITEMIDLIST_RELATIVE@@PEAPEAU1@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     CloneIDListArray
+ *     DSA_Create
+ *     SHRegDuplicateKey
+ */
+
+__int64 __fastcall CDefFolderMenu::Initialize(CDefFolderMenu *this, const struct DEFCONTEXTMENU *a2)
+{
+  IShellFolder *psf; // rcx
+  IContextMenuCB *pcmcb; // rcx
+  IUnknown *punkAssociationInfo; // rcx
+  LPCITEMIDLIST **v7; // r15
+  UINT *v8; // r14
+  int v9; // ebx
+  __int64 v11; // rcx
+  HDSA v12; // rax
+  const ITEMIDLIST *pidlFolder; // rcx
+  int v14; // eax
+  __int64 v15; // r8
+  __int64 v16; // rcx
+  UINT cKeys; // eax
+  __int64 v18; // r14
+  __int64 v19; // r15
+  HKEY v20; // rcx
+  HDSA v21; // rax
+  HDSA v22; // rax
+  CDefFolderMenuCallback *v23; // rax
+  CDefFolderMenuCallback *v24; // rax
+  IUnknown *v25; // rcx
+
+  *((_QWORD *)this + 20) = a2->hwnd;
+  psf = a2->psf;
+  *((_QWORD *)this + 19) = psf;
+  if ( psf )
+  {
+    ((void (__fastcall *)(IShellFolder *))psf->lpVtbl->AddRef)(psf);
+  }
+  pcmcb = a2->pcmcb;
+  *((_QWORD *)this + 15) = pcmcb;
+  if ( a2->pcmcb )
+  {
+    ((void (__fastcall *)(IContextMenuCB *))pcmcb->lpVtbl->AddRef)(pcmcb);
+  }
+  else
+  {
+    v23 = (CDefFolderMenuCallback *)operator new(0x10uLL);
+    if ( !v23 )
+    {
+      *((_QWORD *)this + 15) = 0LL;
+      return (unsigned int)-2147024882;
+    }
+    v24 = CDefFolderMenuCallback::CDefFolderMenuCallback(v23);
+    *((_QWORD *)this + 15) = v24;
+    if ( !v24 )
+    {
+      return (unsigned int)-2147024882;
+    }
+  }
+  IUnknown_SetSite(*((IUnknown **)this + 15), *((IUnknown **)this + 32));
+  (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD, _QWORD, int, _QWORD, _QWORD))(**((_QWORD **)this + 15) + 24LL))(
+    *((_QWORD *)this + 15),
+    *((_QWORD *)this + 19),
+    *((_QWORD *)this + 20),
+    0LL,
+    3,
+    0LL,
+    0LL);
+  punkAssociationInfo = a2->punkAssociationInfo;
+  if ( punkAssociationInfo )
+  {
+    ((void (__fastcall *)(IUnknown *, GUID *, char *))punkAssociationInfo->lpVtbl->QueryInterface)(
+      punkAssociationInfo,
+      &GUID_c46ca590_3c3f_11d2_bee6_0000f805ca57,
+      (char *)this + 248);
+  }
+  else if ( !a2->cKeys )
+  {
+    v11 = *((_QWORD *)this + 19);
+    if ( v11 )
+    {
+      if ( a2->cidl )
+      {
+        SHGetUIObjectOfItem(
+          v11,
+          (__int64)*a2->apidl,
+          0LL,
+          (__int64)&GUID_c46ca590_3c3f_11d2_bee6_0000f805ca57,
+          (__int64)this + 248);
+      }
+    }
+  }
+  v7 = (LPCITEMIDLIST **)((char *)this + 232);
+  v8 = (UINT *)((char *)this + 240);
+  v9 = CloneIDListArray((void *)a2->cidl, a2->apidl, (unsigned int *)this + 60, (LPVOID **)this + 29);
+  if ( v9 < 0 )
+  {
+    return (unsigned int)v9;
+  }
+  pidlFolder = a2->pidlFolder;
+  if ( pidlFolder )
+  {
+    v14 = SHILClone(pidlFolder, (struct _ITEMIDLIST_RELATIVE **)this + 28);
+  }
+  else
+  {
+    v25 = (IUnknown *)*((_QWORD *)this + 19);
+    if ( !v25 )
+    {
+      goto LABEL_18;
+    }
+    v14 = SHGetIDListFromObject(v25, (LPITEMIDLIST *)this + 28);
+  }
+  v9 = v14;
+  if ( v14 < 0 )
+  {
+    return (unsigned int)v9;
+  }
+LABEL_18:
+  v15 = *v8;
+  if ( (_DWORD)v15 )
+  {
+    v16 = *((_QWORD *)this + 19);
+    if ( v16 )
+    {
+      v9 = (*(__int64 (__fastcall **)(__int64, _QWORD, __int64, LPCITEMIDLIST *, GUID *, _QWORD, char *))(*(_QWORD *)v16 + 80LL))(
+             v16,
+             *((_QWORD *)this + 20),
+             v15,
+             *v7,
+             &GUID_0000010e_0000_0000_c000_000000000046,
+             0LL,
+             (char *)this + 128);
+      if ( (unsigned int)(v9 + 2147467263) <= 1 )
+      {
+        v9 = SHCreateDataObject(
+               *((LPCITEMIDLIST *)this + 28),
+               *v8,
+               *v7,
+               0LL,
+               &GUID_0000010e_0000_0000_c000_000000000046,
+               (void **)this + 16);
+      }
+      if ( v9 < 0 )
+      {
+        return (unsigned int)v9;
+      }
+    }
+  }
+  v12 = DSA_Create(40, 4);
+  *((_QWORD *)this + 25) = v12;
+  if ( !v12 )
+  {
+    return (unsigned int)-2147024882;
+  }
+  v22 = DSA_Create(16, 4);
+  *((_QWORD *)this + 26) = v22;
+  if ( !v22 )
+  {
+    return (unsigned int)-2147024882;
+  }
+  v21 = DSA_Create(16, 4);
+  *((_QWORD *)this + 27) = v21;
+  if ( !v21 )
+  {
+    return (unsigned int)-2147024882;
+  }
+  if ( a2->aKeys )
+  {
+    cKeys = a2->cKeys;
+    if ( cKeys >= 0x40 )
+    {
+      cKeys = 64;
+    }
+    else if ( !cKeys )
+    {
+      return (unsigned int)v9;
+    }
+    v18 = 0LL;
+    v19 = cKeys;
+    do
+    {
+      v20 = a2->aKeys[v18];
+      if ( v20 )
+      {
+        v9 = SHRegDuplicateKey(v20, 0x20019u, (HKEY *)this + *((unsigned int *)this + 66) + 34);
+        if ( v9 >= 0 )
+        {
+          ++*((_DWORD *)this + 66);
+        }
+      }
+      ++v18;
+      --v19;
+    }
+    while ( v19 );
+  }
+  return (unsigned int)v9;
+}

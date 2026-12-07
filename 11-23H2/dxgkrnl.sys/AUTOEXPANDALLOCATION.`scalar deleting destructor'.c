@@ -1,0 +1,21 @@
+/*
+ * XREFs of ??_GAUTOEXPANDALLOCATION@@QEAAPEAXI@Z
+ * Callers:
+ *     ??1DDAMetaData@@QEAA@XZ
+ *     ??1OUTPUTDUPL_CONTEXT@@QEAA@XZ
+ *     ??1OUTPUTDUPL_SESSION_MGR@@QEAA@XZ
+ *     ?DestroySourceContextLists@OUTPUTDUPL_MGR@@AEAAXXZ
+ *     ?DestroySurfacesResourcesGlobal@DXGSWAPCHAIN@@AEAAXPEAUSWAPCHAIN_SURF_INFO@1@@Z
+ * Callees:
+ *     ??1AUTOEXPANDALLOCATION@@QEAA@XZ
+ */
+
+AUTOEXPANDALLOCATION *__fastcall AUTOEXPANDALLOCATION::`scalar deleting destructor'(AUTOEXPANDALLOCATION *P)
+{
+  AUTOEXPANDALLOCATION::~AUTOEXPANDALLOCATION(P);
+  if ( P )
+  {
+    ExFreePoolWithTag(P, 0);
+  }
+  return P;
+}

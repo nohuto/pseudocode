@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??_ECConfirmationCommandBase@@MEAAPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAX_K@Z
+ */
+
+CConfirmationCommandBase *__fastcall CConfirmationCommandBase::`vector deleting destructor'(
+        CConfirmationCommandBase *this,
+        char a2)
+{
+  *(_QWORD *)this = &CConfirmationCommandBase::`vftable';
+  if ( (a2 & 1) != 0 )
+  {
+    operator delete(this);
+  }
+  return this;
+}

@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?Play@SharedDesktopBackgroundVisualHost@@QEAAXXZ
+ * Callers:
+ *     ?Play@?$produce@USharedDesktopBackgroundVisualHost@@UISharedDesktopBackgroundVisual@Themes@UI@Internal@Windows@winrt@@@impl@winrt@@UEAAHXZ
+ * Callees:
+ *     ??0?$ActivityBase@VSharedVisualHostProvider@@$00$0EAAAAAAAAAAA@$04$0BAAAAAA@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA@PEBD_N@Z
+ *     ??1Play@SharedVisualHostProvider@@QEAA@XZ
+ *     ?StartActivity@Play@SharedVisualHostProvider@@QEAAXXZ
+ *     ?Stop@?$ActivityBase@VSharedVisualHostProvider@@$00$0EAAAAAAAAAAA@$04$0BAAAAAA@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAAXJ@Z
+ *     ?SyncState@SharedDesktopBackgroundVisualHost@@AEAAXW4BackgroundVisualStateRequest@implementation@Themes@UI@Internal@Windows@winrt@@W4DesktopVisualStartHint@Shell@5WindowsUdk@8@@Z
+ *     __security_check_cookie
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall SharedDesktopBackgroundVisualHost::Play(SharedDesktopBackgroundVisualHost *this)
+{
+  volatile signed __int32 *v2[42]; // [rsp+20h] [rbp-168h] BYREF
+
+  wil::ActivityBase<SharedVisualHostProvider,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<SharedVisualHostProvider,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>(
+    (struct wil::details::IFailureCallback *)v2,
+    (__int64)"Play");
+  v2[0] = (volatile signed __int32 *)&SharedVisualHostProvider::Play::`vftable';
+  SharedVisualHostProvider::Play::StartActivity((SharedVisualHostProvider::Play *)v2);
+  SharedDesktopBackgroundVisualHost::SyncState((__int64)this, 4, 0);
+  wil::ActivityBase<SharedVisualHostProvider,1,70368744177664,5,16777216,_TlgReflectorTag_Param0IsProviderType>::Stop((__int64 *)v2);
+  SharedVisualHostProvider::Play::~Play(v2);
+}

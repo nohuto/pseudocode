@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?bInPathBracket@DWMSCREENREADMODIFYWRITEASSIST@@QEBAHXZ
+ * Callers:
+ *     GrePolyBezier
+ *     GrePolyPolygon
+ *     GrePolyPolyline
+ *     NtGdiInvertRgn
+ *     NtGdiLineTo
+ *     NtGdiRectangle
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall DWMSCREENREADMODIFYWRITEASSIST::bInPathBracket(DWMSCREENREADMODIFYWRITEASSIST *this)
+{
+  __int64 v1; // rax
+  unsigned int v2; // ecx
+
+  v1 = **((_QWORD **)this + 3);
+  if ( !v1 )
+  {
+    return 0;
+  }
+  v2 = 1;
+  if ( (*(_DWORD *)(v1 + 248) & 1) == 0 )
+  {
+    return 0;
+  }
+  return v2;
+}

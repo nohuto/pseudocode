@@ -1,0 +1,163 @@
+/*
+ * XREFs of MiPteHasShadow
+ * Callers:
+ *     MI_IS_PTE_IN_WS_SWAP_SET
+ *     MI_WSLE_LOG_ACCESS
+ *     MiAcquireCachedPageLocks
+ *     MiActOnPte
+ *     MiAddPageToInsertList
+ *     MiAddWorkingSetEntries
+ *     MiAgePte
+ *     MiAgePteWorker
+ *     MiApplyLazyStampToAwePtes
+ *     MiCaptureDeleteHierarchy
+ *     MiCheckCommitReleaseFromVad
+ *     MiCheckProcessShadow
+ *     MiCheckProtoAccess
+ *     MiCleanupLazyStampedPageTable
+ *     MiClearPteAccessed
+ *     MiCommitVadFillPageTables
+ *     MiCompletePrivateZeroFault
+ *     MiCompleteRestrictedImageFault
+ *     MiCompleteTransitionPfnFault
+ *     MiComputeHardFaultCluster
+ *     MiComputePageFileReadPteCluster
+ *     MiCopyOnWriteUpdatePte
+ *     MiCopyPageTablePageContents
+ *     MiCopyPageTablePageValidPtes
+ *     MiCountSharedPages
+ *     MiCreateSharedZeroPages
+ *     MiDecommitAddToList
+ *     MiDecommitHandleZeroPte
+ *     MiDeleteBootRange
+ *     MiDeleteProcessShadow
+ *     MiDeleteTransitionPte
+ *     MiDeleteVa
+ *     MiDeleteVaDirect
+ *     MiDemoteCombinedPte
+ *     MiDemoteValidLargePageOneLevel
+ *     MiDiscardPte
+ *     MiDuplicateCloneLeaf
+ *     MiEmptyPte
+ *     MiEnqueuePageList
+ *     MiEvictPageTableLock
+ *     MiFastLockLeafPageTable
+ *     MiFastTrimWorkingSet
+ *     MiFillPageFileReadMdl
+ *     MiFilterCrashDumpPte
+ *     MiFindActualFaultingPte
+ *     MiFinishHardFault
+ *     MiFinishPteChangesInPageTable
+ *     MiGetContainingPageTable
+ *     MiGetNextPageTablePte
+ *     MiGetVaAge
+ *     MiGetVirtualAddressState
+ *     MiGetWorkingSetInfoList
+ *     MiHandleForkDemandZeroPte
+ *     MiHandleForkPagefilePte
+ *     MiInitializeBootShadowStackPage
+ *     MiInitializeNewPfns
+ *     MiInitializeTopLevelBitmap
+ *     MiInitMachineDependent
+ *     MiInPagePageTable
+ *     MiIsFaultPteIntact
+ *     MiIsPageTableLocked
+ *     MiIsPdeOrAboveAccessible
+ *     MiKernelWriteToExecutableMemory
+ *     MiLockLowestValidPageTableEx
+ *     MiLockPageLeafPageTable
+ *     MiLockTargetPageForTrade
+ *     MiLockTransitionLeafPageEx
+ *     MiLogPageAccess
+ *     MiMakePteClean
+ *     MiMakeSystemAddressValid
+ *     MiMakeTransitionHeatBatch
+ *     MiNoTradePageClaimCandidate
+ *     MiOutSwapWorkingSetPte
+ *     MiPageBootRegistry
+ *     MiPageTableStillExists
+ *     MiPerformSafePdeWrite
+ *     MiPfnReferenceCountIsZero
+ *     MiProtectAweRegion
+ *     MiProtectEnclavePages
+ *     MiPteForTrimmedProto
+ *     MiQueryPteAttributes
+ *     MiReacquireWalkLocks
+ *     MiRebuildPageTableAges
+ *     MiRecheckVpabAccessedVa
+ *     MiReducePteUseCount
+ *     MiRemoveLockedPageChargeAndDecRef
+ *     MiRemoveWsleList
+ *     MiReplaceTransitionPageFinish
+ *     MiReplicatePteChangeToProcess
+ *     MiResetAccessBitPte
+ *     MiResolveDemandZeroFault
+ *     MiResolvePageTablePage
+ *     MiResolveSharedZeroFault
+ *     MiResolveTransitionFault
+ *     MiRestoreTransitionPte
+ *     MiRevertValidPte
+ *     MiRewritePteWithLockBit
+ *     MiRewriteTrimPteAsDemandZero
+ *     MiSanitizeShadowPxe
+ *     MiSectionProtectZeroPte
+ *     MiSetPagesModified
+ *     MiSetReadOnlyOnSectionView
+ *     MiSetVaAgeListEx
+ *     MiSetWsleProtection
+ *     MiSmallVaStillMapsFrame
+ *     MiStoreWriteModifiedPagePostIssue
+ *     MiSynchronizeSystemVa
+ *     MiTerminateWsle
+ *     MiTradePageWritePte
+ *     MiTrimPoisonedPage
+ *     MiTrimPte
+ *     MiTrimPteWorker
+ *     MiTrimThisWsle
+ *     MiTrimUnlockedVirtualAddreses
+ *     MiTryDeleteTransitionPte
+ *     MiUnlockNestedPageTableWritePte
+ *     MiUnlockPhysicalPageByVa
+ *     MiUnlockWsle
+ *     MiUpdateOldPte
+ *     MiUpdatePfnForPrefetchByPte
+ *     MiUserFault
+ *     MiValidVirtualizationFault
+ *     MiVaToPfnEx
+ *     MiWaitForInPageComplete
+ *     MiWalkImageReleasePage
+ *     MiWalkLevelCompleted
+ *     MiWalkPageTablesPrepareToDescend
+ *     MiWalkPageTablesRecursively
+ *     MiWalkPageTablesRecursivelyNoSynch
+ *     MiWalkVaCheckCommon
+ *     MiWalkVaRange
+ *     MiWriteCompletePfn
+ *     MiWritePteHighLevel
+ *     MiWritePteShadow
+ *     MiWriteValidPteNewProtection
+ *     MiWsleFlush
+ *     MmCheckCachedPageStates
+ *     MmIsAddressValid
+ *     MmMapViewInSystemCache
+ *     MmUnmapViewInSystemCache
+ *     MxZeroBootMappings
+ * Callees:
+ *     <none>
+ */
+
+_KPROCESS *MiPteHasShadow()
+{
+  _KPROCESS *result; // rax
+
+  if ( (((unsigned __int64)MiFlags >> 23) & 3) == 0 )
+  {
+    return 0LL;
+  }
+  result = KeGetCurrentThread()->ApcState.Process;
+  if ( result->AddressPolicy == 1 )
+  {
+    return 0LL;
+  }
+  return result;
+}

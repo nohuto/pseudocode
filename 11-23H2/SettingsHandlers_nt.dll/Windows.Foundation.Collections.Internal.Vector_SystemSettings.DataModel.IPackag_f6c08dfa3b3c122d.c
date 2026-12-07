@@ -1,0 +1,156 @@
+/*
+ * XREFs of ?GetMany@?$Vector@PEAUIPackageInfo@DataModel@SystemSettings@@U?$DefaultEqualityPredicate@PEAUIPackageInfo@DataModel@SystemSettings@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUIPackageInfo@DataModel@SystemSettings@@@5678@U?$DefaultVectorOptions@PEAUIPackageInfo@DataModel@SystemSettings@@@5678@@Internal@Collections@Foundation@Windows@@UEAAJIIPEAPEAUIPackageInfo@DataModel@SystemSettings@@PEAI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$Construct@UIPackageInfo@DataModel@SystemSettings@@@InterfaceLifetimeTraits@XWinRT@@SAJPEAPEAUIPackageInfo@DataModel@SystemSettings@@PEAU234@@Z
+ *     ??$Destroy@UIPackageInfo@DataModel@SystemSettings@@@InterfaceLifetimeTraits@XWinRT@@SAXPEAPEAUIPackageInfo@DataModel@SystemSettings@@@Z
+ *     ??_U@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ??_V@YAXPEAX@Z
+ *     ?Read@SerializingLockPolicy@XWinRT@@SA?AV?$LockHolder@VComLock@XWinRT@@UAcquireRead@detail@2@@detail@2@AEAVComLock@2@PEAJ@Z
+ *     memset_0
+ */
+
+__int64 __fastcall Windows::Foundation::Collections::Internal::Vector<SystemSettings::DataModel::IPackageInfo *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<SystemSettings::DataModel::IPackageInfo *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<SystemSettings::DataModel::IPackageInfo *>,Windows::Foundation::Collections::Internal::DefaultVectorOptions<SystemSettings::DataModel::IPackageInfo *>>::GetMany(
+        __int64 a1,
+        unsigned int a2,
+        unsigned int a3,
+        __int64 *a4,
+        _DWORD *a5)
+{
+  __int64 *v5; // r15
+  __int64 v6; // rsi
+  __int64 v8; // rdi
+  unsigned int v9; // r14d
+  unsigned int v10; // r13d
+  int v11; // ebx
+  unsigned int v12; // eax
+  unsigned int v13; // eax
+  __int64 v14; // rax
+  RTL_SRWLOCK *v15; // rcx
+  unsigned int i; // ecx
+  RTL_SRWLOCK *v18; // [rsp+20h] [rbp-48h] BYREF
+  void *Block; // [rsp+70h] [rbp+8h]
+  int v21; // [rsp+80h] [rbp+18h] BYREF
+
+  v5 = a4;
+  v6 = a3;
+  v8 = 0LL;
+  v9 = 0;
+  v10 = 0;
+  v21 = 0;
+  if ( a3 )
+  {
+    memset_0(a4, 0, 8LL * a3);
+  }
+  *a5 = 0;
+  Block = 0LL;
+  XWinRT::SerializingLockPolicy::Read(&v18, (RTL_SRWLOCK *)(a1 + 72), &v21);
+  if ( !*(_DWORD *)(a1 + 48) || (Block = operator new[](v6, (const struct std::nothrow_t *)&std::nothrow)) != 0LL )
+  {
+    v11 = v21;
+  }
+  else
+  {
+    v11 = -2147024882;
+    RoOriginateError(2147942414LL, 0LL);
+  }
+  if ( v11 >= 0 )
+  {
+    v10 = *(_DWORD *)(a1 + 40);
+    v12 = a2;
+    if ( a2 > v10 )
+    {
+      v11 = -2147483637;
+      RoOriginateError(2147483659LL, 0LL);
+      v12 = a2;
+    }
+    if ( v11 >= 0 && (_DWORD)v6 )
+    {
+      if ( *(_DWORD *)(a1 + 48) )
+      {
+        do
+        {
+          v13 = v9 + v12;
+          if ( v13 >= v10 )
+          {
+            break;
+          }
+          v11 = XWinRT::InterfaceLifetimeTraits::Construct<SystemSettings::DataModel::IPackageInfo>(
+                  &v5[v9],
+                  *(_QWORD *)(*(_QWORD *)(a1 + 56) + 8LL * v13));
+          if ( v11 < 0 )
+          {
+            break;
+          }
+          ++v9;
+          v12 = a2;
+        }
+        while ( v9 < (unsigned int)v6 );
+      }
+      else
+      {
+        do
+        {
+          v14 = (unsigned int)v8 + v12;
+          if ( (unsigned int)v14 >= v10 )
+          {
+            break;
+          }
+          v11 = XWinRT::InterfaceLifetimeTraits::Construct<SystemSettings::DataModel::IPackageInfo>(
+                  &v5[v8],
+                  *(_QWORD *)(*(_QWORD *)(a1 + 56) + 8 * v14));
+          if ( v11 < 0 )
+          {
+            break;
+          }
+          v8 = (unsigned int)(v8 + 1);
+          v12 = a2;
+        }
+        while ( (unsigned int)v8 < (unsigned int)v6 );
+      }
+    }
+  }
+  if ( v18 )
+  {
+    v15 = v18 + 1;
+    if ( LODWORD(v18->Ptr) == 1 )
+    {
+      --LODWORD(v15->Ptr);
+    }
+    else
+    {
+      ReleaseSRWLockShared(v15);
+    }
+  }
+  if ( v11 < 0 )
+  {
+    if ( (_DWORD)v8 )
+    {
+      do
+      {
+        XWinRT::InterfaceLifetimeTraits::Destroy<SystemSettings::DataModel::IPackageInfo>(v5++);
+        --v8;
+      }
+      while ( v8 );
+    }
+  }
+  else
+  {
+    if ( v9 )
+    {
+      for ( i = 0; i < (unsigned int)v6; ++i )
+      {
+        if ( i + a2 >= v10 )
+        {
+          break;
+        }
+        v11 = 0;
+        LODWORD(v8) = v8 + 1;
+      }
+    }
+    *a5 = v8;
+  }
+  operator delete[](Block);
+  return (unsigned int)v11;
+}

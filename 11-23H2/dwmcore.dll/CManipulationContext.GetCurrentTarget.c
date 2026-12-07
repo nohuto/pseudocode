@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?GetCurrentTarget@CManipulationContext@@UEBA?AUTargetingInfo@@XZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0TargetingInfo@@QEAA@AEBU0@@Z
+ */
+
+TargetingInfo *__fastcall CManipulationContext::GetCurrentTarget(__int64 a1, TargetingInfo *a2)
+{
+  TargetingInfo::TargetingInfo(a2, (const struct TargetingInfo *)(a1 + 104));
+  return a2;
+}

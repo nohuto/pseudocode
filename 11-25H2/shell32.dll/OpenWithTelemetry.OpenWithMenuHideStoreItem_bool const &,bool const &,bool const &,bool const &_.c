@@ -1,0 +1,64 @@
+/*
+ * XREFs of ??$OpenWithMenuHideStoreItem@AEB_NAEB_NAEB_NAEB_N@OpenWithTelemetry@@SAXAEB_N000@Z
+ * Callers:
+ *     ?IsStoreAvailable@@YA_NXZ
+ * Callees:
+ *     ?Provider@OpenWithLogging@@SAPEBU_tlgProvider_t@@XZ
+ *     __security_check_cookie
+ *     _tlgKeywordOn
+ *     _tlgWriteTransfer_EtwEventWriteTransfer
+ */
+
+char __fastcall OpenWithTelemetry::OpenWithMenuHideStoreItem<bool const &,bool const &,bool const &,bool const &>(
+        char *a1,
+        char *a2,
+        char *a3,
+        char *a4)
+{
+  const struct _tlgProvider_t *v8; // rax
+  __int64 v9; // r10
+  char v10; // cl
+  char v12; // [rsp+38h] [rbp-39h] BYREF
+  char v13; // [rsp+39h] [rbp-38h] BYREF
+  char v14; // [rsp+3Ah] [rbp-37h] BYREF
+  char v15; // [rsp+3Bh] [rbp-36h] BYREF
+  __int64 v16; // [rsp+40h] [rbp-31h] BYREF
+  _EVENT_DATA_DESCRIPTOR v17; // [rsp+48h] [rbp-29h] BYREF
+  char *v18; // [rsp+68h] [rbp-9h]
+  __int64 v19; // [rsp+70h] [rbp-1h]
+  char *v20; // [rsp+78h] [rbp+7h]
+  __int64 v21; // [rsp+80h] [rbp+Fh]
+  char *v22; // [rsp+88h] [rbp+17h]
+  __int64 v23; // [rsp+90h] [rbp+1Fh]
+  char *v24; // [rsp+98h] [rbp+27h]
+  __int64 v25; // [rsp+A0h] [rbp+2Fh]
+  __int64 *v26; // [rsp+A8h] [rbp+37h]
+  __int64 v27; // [rsp+B0h] [rbp+3Fh]
+
+  v8 = OpenWithLogging::Provider((__int64)a1);
+  if ( *(_DWORD *)v8 > 5u )
+  {
+    LOBYTE(v8) = tlgKeywordOn((__int64)v8, 0x400000000000LL);
+    if ( (_BYTE)v8 )
+    {
+      v10 = *a4;
+      v13 = *a3;
+      v14 = *a2;
+      v15 = *a1;
+      v26 = &v16;
+      v24 = &v12;
+      v22 = &v13;
+      v20 = &v14;
+      v18 = &v15;
+      v12 = v10;
+      v16 = 0x1000000LL;
+      v27 = 8LL;
+      v25 = 1LL;
+      v23 = 1LL;
+      v21 = 1LL;
+      v19 = 1LL;
+      LOBYTE(v8) = tlgWriteTransfer_EtwEventWriteTransfer(v9, (unsigned __int8 *)dword_1806D41ED, 0LL, 0LL, 7u, &v17);
+    }
+  }
+  return (char)v8;
+}

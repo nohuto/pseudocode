@@ -1,0 +1,55 @@
+/*
+ * XREFs of ?Clear@?$map_base@U?$map_impl@W4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@Uhstring@6@V?$map@W4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@Uhstring@6@U?$less@W4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@@std@@V?$allocator@U?$pair@$$CBW4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@Uhstring@6@@std@@@9@@std@@Usingle_threaded_collection_base@impl@6@@impl@winrt@@W4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@3@Uhstring@3@@winrt@@QEAAXXZ
+ * Callers:
+ *     ?Clear@?$produce@U?$map_impl@W4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@Uhstring@6@V?$map@W4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@Uhstring@6@U?$less@W4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@@std@@V?$allocator@U?$pair@$$CBW4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@Uhstring@6@@std@@@9@@std@@Usingle_threaded_collection_base@impl@6@@impl@winrt@@U?$IMap@W4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@Uhstring@6@@Collections@Foundation@Windows@3@@impl@winrt@@UEAAHXZ
+ * Callees:
+ *     ??$_Allocate@$0BA@U_Default_allocate_traits@std@@$0A@@std@@YAPEAX_K@Z
+ *     ??$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z
+ *     ??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBW4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@Uhstring@6@@std@@PEAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBW4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@Uhstring@6@@std@@@std@@@std@@QEAAXAEAV?$allocator@U?$_Tree_node@U?$pair@$$CBW4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@Uhstring@6@@std@@PEAX@std@@@1@PEAU?$_Tree_node@U?$pair@$$CBW4WallpaperAttribute@DesktopSpotlight@Shell@UI@WindowsUdk@winrt@@Uhstring@6@@std@@PEAX@1@@Z
+ *     __security_check_cookie
+ */
+
+void __fastcall winrt::map_base<winrt::impl::map_impl<enum winrt::WindowsUdk::UI::Shell::DesktopSpotlight::WallpaperAttribute,winrt::hstring,std::map<enum winrt::WindowsUdk::UI::Shell::DesktopSpotlight::WallpaperAttribute,winrt::hstring>,winrt::impl::single_threaded_collection_base>,enum winrt::WindowsUdk::UI::Shell::DesktopSpotlight::WallpaperAttribute,winrt::hstring>::Clear(
+        volatile signed __int32 *a1)
+{
+  _QWORD *v2; // rax
+  __int64 v3; // rdx
+  void *v4; // rax
+  _QWORD *v5; // r8
+  __int64 v6; // rcx
+  _QWORD *v7; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v8; // [rsp+28h] [rbp-20h]
+
+  v8 = 0LL;
+  v2 = std::_Allocate<16,std::_Default_allocate_traits,0>(0x30uLL);
+  *v2 = v2;
+  v2[1] = v2;
+  v2[2] = v2;
+  *((_WORD *)v2 + 12) = 257;
+  v7 = v2;
+  _InterlockedIncrement(a1);
+  v3 = (__int64)(a1 + 2);
+  if ( !a1 )
+  {
+    v3 = 48LL;
+  }
+  if ( &v7 == (_QWORD **)v3 )
+  {
+    v5 = v7;
+  }
+  else
+  {
+    v4 = v7;
+    v5 = *(_QWORD **)v3;
+    v7 = *(_QWORD **)v3;
+    *(_QWORD *)v3 = v4;
+    v6 = v8;
+    v8 = *(_QWORD *)(v3 + 8);
+    *(_QWORD *)(v3 + 8) = v6;
+  }
+  std::_Tree_val<std::_Tree_simple_types<std::pair<enum winrt::WindowsUdk::UI::Shell::DesktopSpotlight::WallpaperAttribute const,winrt::hstring>>>::_Erase_tree<std::allocator<std::_Tree_node<std::pair<enum winrt::WindowsUdk::UI::Shell::DesktopSpotlight::WallpaperAttribute const,winrt::hstring>,void *>>>(
+    (__int64)&v7,
+    (__int64)&v7,
+    v5[1]);
+  std::_Deallocate<16,0>(v7, 0x30uLL);
+}

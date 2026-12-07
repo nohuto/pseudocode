@@ -1,0 +1,15 @@
+/*
+ * XREFs of ?GetRuntimeClassName@InternalFeedbackItem@Feedback@Internal@Windows@@UEAAJPEAPEAUHSTRING__@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __fastcall Windows::Internal::Feedback::InternalFeedbackItem::GetRuntimeClassName(
+        Windows::Internal::Feedback::InternalFeedbackItem *this,
+        HSTRING *a2)
+{
+  *a2 = 0LL;
+  return WindowsCreateString(L"Windows.Internal.Feedback.FeedbackItem", 0x26u, a2);
+}

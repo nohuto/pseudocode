@@ -1,0 +1,12 @@
+/*
+ * XREFs of _bond::reflection::MetadataInit_::_1_::dtor$2
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_Tidy_deallocate@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAAXXZ
+ */
+
+void __fastcall bond::reflection::MetadataInit_::_1_::dtor_2(__int64 a1, __int64 a2)
+{
+  std::string::_Tidy_deallocate(*(_QWORD *)(a2 + 96) + 32LL);
+}

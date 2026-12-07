@@ -1,0 +1,139 @@
+/*
+ * XREFs of ?v_DrawContent@CDropListControlBase@@MEAAJPEAUHDC__@@PEAUtagRECT@@HH@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_GetCompositeMismatch@CDropListControlBase@@KAJPEAPEAG@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CDropListControlBase::v_DrawContent(
+        CDropListControlBase *this,
+        HDC a2,
+        struct tagRECT *a3,
+        char a4,
+        int a5)
+{
+  int v9; // r13d
+  DWORD Layout; // eax
+  int v11; // ebx
+  int v12; // ebx
+  HRESULT ThemePartSize; // esi
+  __int64 v14; // rcx
+  HRESULT CompositeMismatch; // eax
+  int SystemMetrics; // eax
+  LONG right; // ecx
+  UINT v18; // ebx
+  LPCRECT pRect; // [rsp+20h] [rbp-60h]
+  DTBGOPTS *pOptions; // [rsp+28h] [rbp-58h]
+  SIZE psz; // [rsp+48h] [rbp-38h] BYREF
+  tagRECT rc; // [rsp+50h] [rbp-30h] BYREF
+  DTBGOPTS v25; // [rsp+60h] [rbp-20h] BYREF
+
+  memset(&v25, 0, sizeof(v25));
+  v25.dwSize = 24;
+  v9 = 0;
+  Layout = GetLayout(a2);
+  if ( (*((_DWORD *)this + 36) & 0x200) != 0 && (Layout == -1 || (Layout & 1) == 0) )
+  {
+    v9 = 1;
+    v25.dwFlags = 32;
+  }
+  v11 = 0;
+  if ( !a5 && (a4 & 0x10) == 0 )
+  {
+    psz = 0LL;
+    v12 = ((a4 & 2) != 0) + 1;
+    DrawThemeBackgroundEx(*((HTHEME *)this + 43), a2, 1, v12, a3, &v25);
+    ThemePartSize = GetThemePartSize(*((HTHEME *)this + 43), a2, 1, v12, 0LL, TS_TRUE, &psz);
+    if ( ThemePartSize < 0 )
+    {
+      return (unsigned int)ThemePartSize;
+    }
+    v11 = psz.cx + 6;
+  }
+  psz = 0LL;
+  ThemePartSize = -2147467259;
+  if ( *((_DWORD *)this + 89) )
+  {
+    ThemePartSize = (*(__int64 (__fastcall **)(CDropListControlBase *, _QWORD, SIZE *))(*(_QWORD *)this + 248LL))(
+                      this,
+                      *((unsigned int *)this + 88),
+                      &psz);
+    if ( ThemePartSize >= 0 )
+    {
+      goto LABEL_18;
+    }
+  }
+  v14 = *((_QWORD *)this + 11);
+  if ( v14 )
+  {
+    if ( (*((_BYTE *)this + 144) & 8) != 0 )
+    {
+      if ( *((_DWORD *)this + 90) )
+      {
+        CompositeMismatch = CDropListControlBase::_GetCompositeMismatch((char **)&psz);
+      }
+      else
+      {
+        CompositeMismatch = (*(__int64 (__fastcall **)(__int64, SIZE *))(*(_QWORD *)v14 + 56LL))(v14, &psz);
+      }
+      ThemePartSize = CompositeMismatch;
+    }
+    if ( ThemePartSize >= 0 )
+    {
+LABEL_18:
+      rc = *a3;
+      if ( (a4 & 6) != 0 )
+      {
+        SystemMetrics = GetSystemMetrics(7);
+        if ( v9 )
+        {
+          right = rc.right - SystemMetrics;
+LABEL_24:
+          rc.right = right - v11;
+          v18 = ((a4 & 0x10) != 0 ? 2576 : 34852) | 0x20002;
+          if ( !v9 )
+          {
+            v18 = (a4 & 0x10) != 0 ? 2576 : 34852;
+          }
+          if ( a5 )
+          {
+            v18 = v18 & 0xFFFB7BFF | 0x400;
+          }
+          if ( (*((_DWORD *)this + 36) & 0x100) != 0 )
+          {
+            LODWORD(pOptions) = GetTextColor(a2);
+            LODWORD(pRect) = v18;
+            DUIDrawShadowText(
+              (__int64)a2,
+              *(_QWORD *)&psz,
+              0xFFFFFFFFLL,
+              (__int64)&rc,
+              (__int64)pRect,
+              (__int64)pOptions);
+          }
+          else
+          {
+            DrawTextW(a2, *(LPCWSTR *)&psz, -1, &rc, v18);
+          }
+          if ( a5 )
+          {
+            *a3 = rc;
+          }
+          CoTaskMemFree(*(LPVOID *)&psz);
+          return (unsigned int)ThemePartSize;
+        }
+        rc.left += SystemMetrics;
+      }
+      else
+      {
+        rc.top += 3;
+      }
+      right = rc.right;
+      goto LABEL_24;
+    }
+  }
+  return (unsigned int)ThemePartSize;
+}

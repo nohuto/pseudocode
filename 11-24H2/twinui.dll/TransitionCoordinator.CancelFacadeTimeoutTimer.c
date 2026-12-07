@@ -1,0 +1,48 @@
+/*
+ * XREFs of ?CancelFacadeTimeoutTimer@TransitionCoordinator@@AEAAJXZ
+ * Callers:
+ *     ?OnIncomingTransitionStarted@TransitionCoordinator@@UEAAJXZ
+ *     ?TabletModeChanged@TransitionCoordinator@@UEAAJW4_TABLETMODESTATE@@@Z
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall TransitionCoordinator::CancelFacadeTimeoutTimer(TransitionCoordinator *this)
+{
+  _RTL_CRITICAL_SECTION *v1; // rdi
+  __int64 v3; // rcx
+  int v4; // eax
+  unsigned int v5; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  v1 = (_RTL_CRITICAL_SECTION *)((char *)this + 208);
+  EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 208));
+  v3 = *((_QWORD *)this + 25);
+  if ( v3 )
+  {
+    v4 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v3 + 32LL))(v3);
+    v5 = v4;
+    if ( v4 < 0 )
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        306LL,
+        (__int64)"shell\\twinui\\transitioncoordinator\\lib\\transitioncoordinator.cpp",
+        (const char *)(unsigned int)v4);
+    }
+    if ( v1 )
+    {
+      LeaveCriticalSection(v1);
+    }
+    return v5;
+  }
+  else
+  {
+    if ( v1 )
+    {
+      LeaveCriticalSection(v1);
+    }
+    return 0LL;
+  }
+}

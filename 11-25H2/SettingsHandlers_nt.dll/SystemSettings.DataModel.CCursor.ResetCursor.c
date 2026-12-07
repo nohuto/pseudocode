@@ -1,0 +1,85 @@
+/*
+ * XREFs of ?ResetCursor@CCursor@DataModel@SystemSettings@@AEAAJXZ
+ * Callers:
+ *     std::_Func_impl_no_alloc__lambda_cdd6df7cce7c4e1bcd6266cb18e5fe56__long_::_Do_call
+ * Callees:
+ *     ??$get_value_with_type@V?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@wil@@Uerr_returncode_policy@2@@?$reg_view_t@Uerr_returncode_policy@wil@@@reg_view_details@reg@wil@@AEBAJPEBG0AEAV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@3@K@Z
+ *     ??1?$unique_storage@U?$resource_policy@PEAUHKEY__@@P6AJPEAU1@@Z$1?RegCloseKey@@YAJ0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAA@XZ
+ *     ??1?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@QEAA@XZ
+ *     ?_ApplyCursorScheme@CMouseCursorHelper@DataModel@SystemSettings@@AEAAJPEBUSMouseCursorScheme@123@@Z
+ *     ?OnCursorFileUpdated@CCursor@DataModel@SystemSettings@@QEAAXPEBG@Z
+ *     ?OnValueChanged@CSettingBase@DataModel@SystemSettings@@QEAAXPEBG@Z
+ *     ?open_unique_key_nothrow@reg@wil@@YAJPEAUHKEY__@@PEBGAEAV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAUHKEY__@@P6AJPEAU1@@Z$1?RegCloseKey@@YAJ0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@2@W4key_access@12@@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?SetCursorCustomizedStatus@CMouseCursorHelper@DataModel@SystemSettings@@AEAAJK_NPEBG@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CCursor::ResetCursor(SystemSettings::DataModel::CCursor *this)
+{
+  int v2; // eax
+  SystemSettings::DataModel::CMouseCursorHelper *v3; // rcx
+  unsigned int v4; // ebx
+  __int64 v5; // rcx
+  LSTATUS v6; // eax
+  __int64 v7; // r8
+  wil::reg::reg_view_details *v9; // [rsp+20h] [rbp-18h]
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+  unsigned __int16 *v11; // [rsp+40h] [rbp+8h] BYREF
+  HKEY v12; // [rsp+48h] [rbp+10h] BYREF
+  HKEY v13; // [rsp+50h] [rbp+18h] BYREF
+
+  v2 = SystemSettings::DataModel::CMouseCursorHelper::SetCursorCustomizedStatus(this, *((_DWORD *)this + 54), 0, 0LL);
+  v4 = v2;
+  if ( v2 < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      524LL,
+      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\mouseaid.cpp",
+      (const char *)(unsigned int)v2);
+LABEL_5:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      1927LL,
+      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\mouseaid.cpp",
+      (const char *)v4);
+    return v4;
+  }
+  v4 = SystemSettings::DataModel::CMouseCursorHelper::_ApplyCursorScheme(v3, qword_18041AA88);
+  if ( (v4 & 0x80000000) != 0 )
+  {
+    goto LABEL_5;
+  }
+  (*(void (__fastcall **)(__int64))(*(_QWORD *)qword_18041AAA0 + 208LL))(qword_18041AAA0);
+  v12 = 0LL;
+  v6 = wil::reg::open_unique_key_nothrow(v5, L"Control Panel\\Cursors", &v12, 0);
+  v4 = v6;
+  if ( v6 >= 0 )
+  {
+    v7 = *((unsigned int *)this + 54);
+    v11 = 0LL;
+    v13 = v12;
+    LODWORD(v9) = 2;
+    wil::reg::reg_view_details::reg_view_t<wil::err_returncode_policy>::get_value_with_type<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>,wil::err_returncode_policy>(
+      &v13,
+      0LL,
+      (&off_18032D220)[2 * v7],
+      (char **)&v11,
+      v9);
+    SystemSettings::DataModel::CCursor::OnCursorFileUpdated((HCURSOR *)this, v11);
+    SystemSettings::DataModel::CSettingBase::OnValueChanged(this, (const unsigned __int16 *)&stru_180375460);
+    wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>((void **)&v11);
+    v4 = 0;
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      1932LL,
+      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\mouseaid.cpp",
+      (const char *)(unsigned int)v6);
+  }
+  wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&v12);
+  return v4;
+}

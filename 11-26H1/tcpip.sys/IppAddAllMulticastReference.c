@@ -1,0 +1,30 @@
+/*
+ * XREFs of IppAddAllMulticastReference
+ * Callers:
+ *     IpNlpInheritSessionInfo
+ *     IpNlpSetSessionInfo
+ * Callees:
+ *     IppAddFlAllMulticastReferenceUnderLock
+ *     RtlAcquireWriteLock
+ */
+
+__int64 __fastcall IppAddAllMulticastReference(__int64 a1, int a2, __int64 a3, __int64 a4)
+{
+  unsigned int v7; // edi
+  _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-48h] BYREF
+
+  if ( (a2 & 0xFFFFFFFD) == 0 )
+  {
+    return 0LL;
+  }
+  v7 = 0;
+  _InterlockedIncrement((volatile signed __int32 *)(a1 + 424));
+  if ( a2 == 1 )
+  {
+    memset(&LockHandle, 0, sizeof(LockHandle));
+    RtlAcquireWriteLock(a1 + 376, &LockHandle);
+    v7 = IppAddFlAllMulticastReferenceUnderLock(a1, a3, a4);
+    KeReleaseInStackQueuedSpinLock(&LockHandle);
+  }
+  return v7;
+}

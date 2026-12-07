@@ -1,0 +1,22 @@
+/*
+ * XREFs of ??1?$CAutoMemPtr@UIHM_PER_WINDOW_NOTIFICATION_CONTEXT@@@@QEAA@XZ
+ * Callers:
+ *     shell::TaskScheduler::CSimpleRunnableTaskParam__lambda_fec1b65d3ec739f8d6997c1c4683626f__CAutoMemPtr_IHM_PER_WINDOW_NOTIFICATION_CONTEXT___::_CSimpleRunnableTaskParam__lambda_fec1b65d3ec739f8d6997c1c4683626f__CAutoMemPtr_IHM_PER_WINDOW_NOTIFICATION_CONTEXT___
+ * Callees:
+ *     ??1IHM_PER_WINDOW_NOTIFICATION_CONTEXT@@QEAA@XZ
+ *     ??3@YAXPEAX@Z
+ */
+
+void __fastcall CAutoMemPtr<IHM_PER_WINDOW_NOTIFICATION_CONTEXT>::~CAutoMemPtr<IHM_PER_WINDOW_NOTIFICATION_CONTEXT>(
+        IHM_PER_WINDOW_NOTIFICATION_CONTEXT **a1)
+{
+  IHM_PER_WINDOW_NOTIFICATION_CONTEXT *v1; // rbx
+
+  v1 = *a1;
+  *a1 = 0LL;
+  if ( v1 )
+  {
+    IHM_PER_WINDOW_NOTIFICATION_CONTEXT::~IHM_PER_WINDOW_NOTIFICATION_CONTEXT(v1);
+    operator delete(v1);
+  }
+}

@@ -1,0 +1,101 @@
+/*
+ * XREFs of DwmSyncMagnUpdateWindowSharedTextures
+ * Callers:
+ *     MagGetLensContextInformation
+ * Callees:
+ *     ?DwmSyncLPCAllowed@@YAJXZ
+ *     ?SyncLpcCheckNtStatus@@YAJJPEAU_PORT_MESSAGE@@@Z
+ *     memset_0
+ */
+
+__int64 __fastcall DwmSyncMagnUpdateWindowSharedTextures(
+        PVOID Object,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4,
+        __int128 *a5,
+        __int64 a6,
+        int a7,
+        __int64 a8)
+{
+  int v12; // edi
+  __int128 v13; // xmm1
+  int v14; // eax
+  int v15; // eax
+  int v16; // ecx
+  __int64 v17; // rdx
+  PVOID v19; // [rsp+48h] [rbp-59h] BYREF
+  __int64 v20; // [rsp+50h] [rbp-51h] BYREF
+  struct _PORT_MESSAGE v21; // [rsp+58h] [rbp-49h] BYREF
+  int v22; // [rsp+80h] [rbp-21h]
+  int v23; // [rsp+84h] [rbp-1Dh]
+  __int128 v24; // [rsp+88h] [rbp-19h]
+  __int128 v25; // [rsp+98h] [rbp-9h]
+  __int64 v26; // [rsp+A8h] [rbp+7h]
+  __int64 v27; // [rsp+B0h] [rbp+Fh]
+  __int64 v28; // [rsp+B8h] [rbp+17h]
+  __int64 v29; // [rsp+C0h] [rbp+1Fh]
+
+  v12 = -1073741823;
+  if ( Object )
+  {
+    v12 = DwmSyncLPCAllowed();
+    if ( v12 >= 0 )
+    {
+      memset_0(&v21, 0, 0x70uLL);
+      v21.u1.Length = 7340104;
+      v21.u2.s2.Type = 0x8000;
+      v23 = a7;
+      v29 = a6;
+      v22 = 1073741928;
+      v27 = a3;
+      v28 = a4;
+      v13 = a5[1];
+      v24 = *a5;
+      v26 = *((_QWORD *)a5 + 4);
+      v25 = v13;
+      EtwUpdateEvent(0LL, 1073741928LL);
+      v20 = 112LL;
+      v14 = LpcSendWaitReceivePort((__int64)Object, 0x20000LL, (__int64)&v21, (__int64)&v21, (__int64)&v20, 0LL);
+      v12 = SyncLpcCheckNtStatus(v14, &v21);
+      if ( v12 >= 0 )
+      {
+        v15 = v23;
+        *(_DWORD *)a8 = v23;
+        if ( v15 < 0 )
+        {
+          *(_DWORD *)(a8 + 4) = 0;
+          *(_DWORD *)(a8 + 8) = 0;
+        }
+        else
+        {
+          v16 = v24;
+          *(_DWORD *)(a8 + 4) = v25;
+          *(_QWORD *)(a8 + 12) = *(_QWORD *)((char *)&v25 + 4);
+          *(_DWORD *)(a8 + 20) = HIDWORD(v25);
+          *(_DWORD *)(a8 + 8) = v16;
+          if ( v16 )
+          {
+            v17 = *(_QWORD *)((char *)&v24 + 4);
+            *(_DWORD *)(a8 + 36) = HIDWORD(v24);
+            if ( (int)ObDuplicateObject(a2, v17, 0LL) >= 0 )
+            {
+              v19 = 0LL;
+              ObReferenceObjectByHandle(0LL, 4u, MmSectionObjectType, 0, &v19, 0LL);
+              *(_QWORD *)(a8 + 40) = v19;
+              ZwClose(0LL);
+            }
+          }
+          else
+          {
+            *(_QWORD *)(a8 + 40) = 0LL;
+            *(_DWORD *)(a8 + 36) = 0;
+          }
+          v12 = 0;
+        }
+      }
+    }
+    ObfDereferenceObject(Object);
+  }
+  return (unsigned int)v12;
+}

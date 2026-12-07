@@ -1,0 +1,102 @@
+/*
+ * XREFs of ViXdvDriverLoadImage
+ * Callers:
+ *     VfDriverLoadSucceeded
+ *     ViLogAndLoadXdv
+ * Callees:
+ *     _guard_dispatch_icall_no_overrides
+ *     RtlImageDirectoryEntryToData
+ *     strcmp
+ *     VfUtilDbgPrint
+ *     ViXdvGetFuncAddress
+ *     ViXdvSetXdvKernelUtilities
+ */
+
+char __fastcall ViXdvDriverLoadImage(__int64 a1)
+{
+  char *v1; // r14
+  _DWORD *v2; // rax
+  _DWORD *v3; // rdi
+  __int64 v4; // rsi
+  char *v5; // r15
+  char v6; // bl
+  const char *v7; // rbp
+  __int64 FuncAddress; // rax
+  __int64 v9; // rdx
+  __int64 v10; // r8
+  __int64 v11; // rcx
+  ULONG v13; // [rsp+40h] [rbp+8h] BYREF
+
+  v1 = *(char **)(a1 + 48);
+  v2 = RtlImageDirectoryEntryToData(v1, 1u, 0, &v13);
+  v3 = v2;
+  if ( v2 && v2[6] )
+  {
+    v4 = 0LL;
+    v5 = &v1[v2[8]];
+    v6 = 1;
+    while ( 1 )
+    {
+      v7 = &v1[*(unsigned int *)&v5[4 * v4]];
+      if ( !strcmp("SetXdvKernelUtilities", v7) )
+      {
+        FuncAddress = ViXdvGetFuncAddress((__int64)v1, v3, v4);
+        if ( !FuncAddress )
+        {
+          VfUtilDbgPrint("Error on getting XDV utility routine.\n");
+          goto LABEL_19;
+        }
+        if ( !ViXdvSetXdvKernelUtilities(FuncAddress, v9, v10) )
+        {
+          VfUtilDbgPrint("Error on binding utility functions.\n");
+LABEL_19:
+          v6 = 0;
+        }
+      }
+      else if ( !strcmp("XdvHibernationNotification", v7) )
+      {
+        ViFnExtensionHiberFunc = (PVOID)ViXdvGetFuncAddress((__int64)v1, v3, v4);
+        if ( !ViFnExtensionHiberFunc )
+        {
+          VfUtilDbgPrint("Error on binding XdvHibernationNotification.\n");
+          goto LABEL_19;
+        }
+      }
+      else if ( !strcmp("XdvQueryDispatchTable", v7) )
+      {
+        ViFnXdvQueryDispatchTable = ViXdvGetFuncAddress((__int64)v1, v3, v4);
+        if ( !ViFnXdvQueryDispatchTable )
+        {
+          VfUtilDbgPrint("Error on binding XdvQueryDispatchTable.\n");
+          goto LABEL_19;
+        }
+      }
+      else
+      {
+        if ( strcmp("XdvLoadDifPlugins", v7) )
+        {
+          if ( !strcmp("AutoFailInject", v7) )
+          {
+            ViFnAutoFailInject = ViXdvGetFuncAddress((__int64)v1, v3, v4);
+            v6 = ViFnAutoFailInject != 0 ? v6 : 0;
+          }
+          goto LABEL_22;
+        }
+        ViFnXdvLoadDifPlugins = ViXdvGetFuncAddress((__int64)v1, v3, v4);
+        if ( !ViFnXdvLoadDifPlugins )
+        {
+          VfUtilDbgPrint("Error on calling XDV DIF plugins.\n");
+          goto LABEL_19;
+        }
+        guard_dispatch_icall_no_overrides(v11);
+      }
+LABEL_22:
+      v4 = (unsigned int)(v4 + 1);
+      if ( (unsigned int)v4 >= v3[6] )
+      {
+        return v6;
+      }
+    }
+  }
+  return 0;
+}

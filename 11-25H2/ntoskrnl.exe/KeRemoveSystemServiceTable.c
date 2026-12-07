@@ -1,0 +1,35 @@
+/*
+ * XREFs of KeRemoveSystemServiceTable
+ * Callers:
+ *     <none>
+ * Callees:
+ *     PsGetSessionIdEx
+ */
+
+char __fastcall KeRemoveSystemServiceTable(int a1)
+{
+  __int64 v3; // rcx
+
+  if ( (unsigned int)PsGetSessionIdEx((__int64)KeGetCurrentThread()->ApcState.Process) )
+  {
+    return 1;
+  }
+  if ( (unsigned int)(a1 - 1) <= 1 && ((_QWORD)xmmword_1412018E0 || AddressWithinSection || (_QWORD)xmmword_140FC83E0) )
+  {
+    if ( a1 == 1 )
+    {
+      AddressWithinSection = 0LL;
+      LODWORD(xmmword_140FC82F0) = 0;
+      *((_QWORD *)&xmmword_140FC82F0 + 1) = 0LL;
+    }
+    else
+    {
+      v3 = 2LL * (unsigned int)(a1 - 1);
+      *(_QWORD *)&KeServiceDescriptorTableFilter[v3] = 0LL;
+      LODWORD(KeServiceDescriptorTableFilter[v3 + 1]) = 0;
+      *((_QWORD *)&KeServiceDescriptorTableFilter[v3 + 1] + 1) = 0LL;
+    }
+    return 1;
+  }
+  return 0;
+}

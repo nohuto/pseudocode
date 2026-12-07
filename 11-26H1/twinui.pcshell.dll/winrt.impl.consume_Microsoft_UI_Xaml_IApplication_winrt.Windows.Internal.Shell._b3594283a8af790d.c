@@ -1,0 +1,48 @@
+/*
+ * XREFs of ?FocusVisualKind@?$consume_Microsoft_UI_Xaml_IApplication@UXamlApplication_WASDK@implementation@WASDK@XamlExplorerHost@Shell@Internal@Windows@winrt@@@impl@winrt@@QEBA@AEBW40Xaml@UI@Microsoft@3@@Z
+ * Callers:
+ *     ?OnLaunched@XamlApplication_WASDK@implementation@WASDK@XamlExplorerHost@Shell@Internal@Windows@winrt@@QEAAXULaunchActivatedEventArgs@Xaml@UI@Microsoft@8@@Z
+ * Callees:
+ *     ??1ISnapLayoutManagerExtension@PlatformExtensions@Shell@Internal@Windows@winrt@@QEAA@XZ
+ *     ?check_hresult@winrt@@YA?AUhresult@1@U21@AEBUslim_source_location@impl@1@@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall winrt::impl::consume_Microsoft_UI_Xaml_IApplication<winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK>::FocusVisualKind(
+        __int64 a1,
+        unsigned int *a2)
+{
+  __int64 (__fastcall ***v3)(_QWORD, void *, __int64 *); // rcx
+  signed int v4; // eax
+  __int64 v5; // rbx
+  signed int v6; // eax
+  __int64 v7; // [rsp+20h] [rbp-30h] BYREF
+  unsigned int v8; // [rsp+28h] [rbp-28h] BYREF
+  __int128 v9; // [rsp+30h] [rbp-20h]
+  __int64 v10; // [rsp+40h] [rbp-10h] BYREF
+
+  v3 = *(__int64 (__fastcall ****)(_QWORD, void *, __int64 *))(a1 + 8);
+  if ( v3 )
+  {
+    v10 = 0LL;
+    v4 = (**v3)(v3, &winrt::impl::guid_v<winrt::Microsoft::UI::Xaml::IApplication>, &v10);
+    v5 = v10;
+    v7 = v10;
+  }
+  else
+  {
+    v4 = 0;
+    v7 = 0LL;
+    v5 = 0LL;
+  }
+  v8 = 0;
+  v9 = 0LL;
+  winrt::check_hresult((signed int *)&v10, v4, &v8);
+  v8 = 0;
+  v9 = 0LL;
+  v6 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v5 + 96LL))(v5, *a2);
+  winrt::check_hresult((signed int *)&v10, v6, &v8);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v7);
+}

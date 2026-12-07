@@ -1,0 +1,77 @@
+/*
+ * XREFs of ?Rehash@?$CAtlMap@PEAUISaDeviceProxy@@VCEndpointResourcePool@Sarm@@V?$CElementTraits@PEAUISaDeviceProxy@@@ATL@@V?$CElementTraits@VCEndpointResourcePool@Sarm@@@5@@ATL@@QEAAXI@Z
+ * Callers:
+ *     ?FreeNode@?$CAtlMap@PEAUISaDeviceProxy@@VCEndpointResourcePool@Sarm@@V?$CElementTraits@PEAUISaDeviceProxy@@@ATL@@V?$CElementTraits@VCEndpointResourcePool@Sarm@@@5@@ATL@@AEAAXPEAVCNode@12@@Z
+ *     ?NewNode@?$CAtlMap@PEAUISaDeviceProxy@@VCEndpointResourcePool@Sarm@@V?$CElementTraits@PEAUISaDeviceProxy@@@ATL@@V?$CElementTraits@VCEndpointResourcePool@Sarm@@@5@@ATL@@AEAAPEAVCNode@12@AEBQEAUISaDeviceProxy@@II@Z
+ * Callees:
+ *     ??2@YAPEAX_K@Z
+ *     ??3@YAXPEAX@Z
+ *     ?AtlThrowImpl@ATL@@YAXJ@Z
+ *     ?InitHashTable@?$CAtlMap@PEAUIAudioStreamInfo@@VCStreamResource@Sarm@@V?$CElementTraits@PEAUIAudioStreamInfo@@@ATL@@V?$CElementTraits@VCStreamResource@Sarm@@@5@@ATL@@QEAA_NI_N@Z
+ *     ?PickSize@?$CAtlMap@PEAUIAudioStreamInfo@@VCStreamResource@Sarm@@V?$CElementTraits@PEAUIAudioStreamInfo@@@ATL@@V?$CElementTraits@VCStreamResource@Sarm@@@5@@ATL@@AEBAI_K@Z
+ *     ?UpdateRehashThresholds@?$CAtlMap@PEAVResourceConsumer@@PEAV?$CAtlList@U_ResourceInfo@@VResourceInfoTraits@@@ATL@@VResourceConsumerTraits@@V?$CElementTraits@PEAV?$CAtlList@U_ResourceInfo@@VResourceInfoTraits@@@ATL@@@3@@ATL@@AEAAXXZ
+ *     memset_0
+ */
+
+void __fastcall ATL::CAtlMap<ISaDeviceProxy *,Sarm::CEndpointResourcePool,ATL::CElementTraits<ISaDeviceProxy *>,ATL::CElementTraits<Sarm::CEndpointResourcePool>>::Rehash(
+        __int64 a1,
+        unsigned int a2)
+{
+  unsigned int v2; // edi
+  _DWORD *v4; // rsi
+  _QWORD *v5; // rax
+  _QWORD *v6; // r14
+  __int64 i; // r9
+  __int64 v8; // r10
+  __int64 v9; // r8
+  __int64 v10; // rdx
+
+  v2 = a2;
+  if ( !a2 )
+  {
+    v2 = ATL::CAtlMap<IAudioStreamInfo *,Sarm::CStreamResource,ATL::CElementTraits<IAudioStreamInfo *>,ATL::CElementTraits<Sarm::CStreamResource>>::PickSize(
+           a1,
+           *(_QWORD *)(a1 + 8));
+  }
+  v4 = (_DWORD *)(a1 + 16);
+  if ( v2 != *(_DWORD *)(a1 + 16) )
+  {
+    if ( *(_QWORD *)a1 )
+    {
+      v5 = operator new(saturated_mul(v2, 8uLL));
+      v6 = v5;
+      if ( !v5 )
+      {
+        ATL::AtlThrowImpl(-2147024882);
+      }
+      memset_0(v5, 0, 8LL * v2);
+      for ( i = 0LL; (unsigned int)i < *v4; i = (unsigned int)(i + 1) )
+      {
+        v8 = *(_QWORD *)(*(_QWORD *)a1 + 8 * i);
+        if ( v8 )
+        {
+          do
+          {
+            v9 = *(_QWORD *)(v8 + 40);
+            v10 = *(_DWORD *)(v8 + 48) % v2;
+            *(_QWORD *)(v8 + 40) = v6[v10];
+            v6[(unsigned int)v10] = v8;
+            v8 = v9;
+          }
+          while ( v9 );
+        }
+      }
+      operator delete(*(void **)a1);
+      *(_QWORD *)a1 = v6;
+      *(_DWORD *)(a1 + 16) = v2;
+      ATL::CAtlMap<ResourceConsumer *,ATL::CAtlList<_ResourceInfo,ResourceInfoTraits> *,ResourceConsumerTraits,ATL::CElementTraits<ATL::CAtlList<_ResourceInfo,ResourceInfoTraits> *>>::UpdateRehashThresholds(a1);
+    }
+    else
+    {
+      ATL::CAtlMap<IAudioStreamInfo *,Sarm::CStreamResource,ATL::CElementTraits<IAudioStreamInfo *>,ATL::CElementTraits<Sarm::CStreamResource>>::InitHashTable(
+        a1,
+        v2,
+        0);
+    }
+  }
+}

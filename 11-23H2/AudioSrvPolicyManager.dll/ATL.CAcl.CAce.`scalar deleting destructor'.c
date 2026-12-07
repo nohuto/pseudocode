@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??_GCAce@CAcl@ATL@@UEAAPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1CAce@CAcl@ATL@@UEAA@XZ
+ *     ??3@YAXPEAX_K@Z
+ */
+
+void **__fastcall ATL::CAcl::CAce::`scalar deleting destructor'(void **this, char a2)
+{
+  ATL::CAcl::CAce::~CAce(this);
+  if ( (a2 & 1) != 0 )
+  {
+    operator delete(this);
+  }
+  return this;
+}

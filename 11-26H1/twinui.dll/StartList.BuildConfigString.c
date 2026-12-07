@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?BuildConfigString@StartList@@SAXAEAV?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@AEBV?$CAtlList@V?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@V?$CElementTraits@V?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@@2@@3@@Z
+ * Callers:
+ *     ?HandleFirstTime@StartList@@AEAAJAEBV?$CAtlList@V?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@V?$CElementTraits@V?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@@2@@ATL@@AEAV?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@3@AEAVCRegKey@3@@Z
+ *     ?SaveSessionKey@StartList@@AEAAXXZ
+ *     ?SaveSettings@StartList@@AEAAJXZ
+ * Callees:
+ *     ?Append@?$CSimpleStringT@G$0A@@ATL@@QEAAXPEBGH@Z
+ *     ?GetNext@?$CAtlList@V?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@V?$CElementTraits@V?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@@2@@ATL@@QEBAAEBV?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@2@AEAPEAU__POSITION@@@Z
+ *     ?SetString@?$CSimpleStringT@G$0A@@ATL@@QEAAXPEBGH@Z
+ */
+
+_QWORD *__fastcall StartList::BuildConfigString(__int64 *a1, _QWORD **a2)
+{
+  __int64 v4; // rcx
+  _QWORD *result; // rax
+  const void **Next; // rax
+  _QWORD *i; // [rsp+38h] [rbp+10h] BYREF
+
+  ATL::CSimpleStringT<unsigned short,0>::SetString(a1, &pszDefault, 0);
+  result = *a2;
+  for ( i = result;
+        i;
+        result = (_QWORD *)ATL::CSimpleStringT<unsigned short,0>::Append(a1, *Next, *((unsigned int *)*Next - 4)) )
+  {
+    if ( *(_DWORD *)(*a1 - 16) )
+    {
+      ATL::CSimpleStringT<unsigned short,0>::Append(a1, L",", 1LL);
+    }
+    Next = (const void **)ATL::CAtlList<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>,ATL::CElementTraits<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>>>::GetNext(
+                            v4,
+                            &i);
+  }
+  return result;
+}

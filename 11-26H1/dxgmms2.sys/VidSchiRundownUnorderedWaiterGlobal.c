@@ -1,0 +1,19 @@
+/*
+ * XREFs of VidSchiRundownUnorderedWaiterGlobal
+ * Callers:
+ *     ??$VidSchRundownUnorderedWaiter@U_VIDSCH_GLOBAL@@@@YAJPEAU_VIDSCH_GLOBAL@@0W4_VIDSCH_FLUSH_STAGE@@_NP6AXPEAVHwQueueStagingList@@0@Z@Z
+ * Callees:
+ *     VidSchiRundownUnorderedWaiterDevice
+ */
+
+void __fastcall VidSchiRundownUnorderedWaiterGlobal(struct HwQueueStagingList *a1, __int64 a2, __int64 a3)
+{
+  _QWORD *v3; // rdi
+  _QWORD *i; // rbx
+
+  v3 = (_QWORD *)(a2 + 360);
+  for ( i = *(_QWORD **)(a2 + 360); i != v3; i = (_QWORD *)*i )
+  {
+    VidSchiRundownUnorderedWaiterDevice(a1, (__int64)(i - 14), a3);
+  }
+}

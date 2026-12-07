@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?EnsureAllocated@ThreadLocalData@details_abi@wil@@QEAA_N_N@Z
+ * Callers:
+ *     ?SetLastError@ThreadLocalData@details_abi@wil@@QEAAXAEBUFailureInfo@3@@Z
+ * Callees:
+ *     ?ProcessHeapAlloc@details@wil@@YAPEAXK_K@Z
+ */
+
+bool __fastcall wil::details_abi::ThreadLocalData::EnsureAllocated(wil::details_abi::ThreadLocalData *this, char a2)
+{
+  _WORD *v3; // rax
+  _WORD *v4; // rcx
+
+  if ( !*((_QWORD *)this + 3) )
+  {
+    if ( a2 )
+    {
+      v3 = wil::details::ProcessHeapAlloc(8u, 0x190uLL);
+      *((_QWORD *)this + 3) = v3;
+      if ( v3 )
+      {
+        v4 = v3 + 200;
+        *((_DWORD *)this + 8) = 5;
+        do
+        {
+          *v3 = 80;
+          v3 += 40;
+        }
+        while ( v3 != v4 );
+      }
+    }
+  }
+  return *((_QWORD *)this + 3) != 0LL;
+}

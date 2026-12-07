@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?GetNotifiedWorldRenderingScale@CVisual@@QEBAMXZ
+ * Callers:
+ *     ?IssueContextUpdateNotification@CVisual@@IEAAXMAEBUD2D_VECTOR_2F@@@Z
+ * Callees:
+ *     ?FindSlot@AllocatedStorage@CSparseStorage@@AEBAPEAVDataInfo@2@I@Z
+ */
+
+float __fastcall CVisual::GetNotifiedWorldRenderingScale(CVisual *this)
+{
+  CSparseStorage::AllocatedStorage *v1; // rcx
+
+  v1 = (CSparseStorage::AllocatedStorage *)*((_QWORD *)this + 28);
+  if ( (*((_DWORD *)v1 + 1) & 0x1000000) != 0 )
+  {
+    return *((float *)CSparseStorage::AllocatedStorage::FindSlot(v1, 8) + 1);
+  }
+  else
+  {
+    return 0.0;
+  }
+}

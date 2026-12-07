@@ -1,0 +1,38 @@
+/*
+ * XREFs of TxfFloatNonpagedScb
+ * Callers:
+ *     TxfActOnFile
+ *     TxfPurgeDataStream
+ *     TxfTransSetAttrSizes
+ * Callees:
+ *     memset
+ *     NtfsDeleteInternalAttributeStream
+ */
+
+void __fastcall TxfFloatNonpagedScb(__int64 a1, _QWORD *a2)
+{
+  _QWORD *PoolWithTag; // rdi
+  _DWORD *v5; // rdx
+
+  PoolWithTag = ExAllocatePoolWithTag((POOL_TYPE)528, 0x48uLL, '0ftN');
+  NtfsDeleteInternalAttributeStream(a1, (__int64)a2, 1, 0);
+  ExAcquireResourceExclusiveLite(*(PERESOURCE *)(*(_QWORD *)(a2[23] + 328LL) + 136LL), 1u);
+  v5 = (_DWORD *)a2[36];
+  if ( !v5[16] )
+  {
+    if ( (v5[17] & 1) != 0 )
+    {
+      *(_WORD *)v5 = 0;
+    }
+    else
+    {
+      ExFreeToLookasideListEx(&NtfsScbNonpagedLookasideList, v5);
+    }
+    a2[36] = 0LL;
+  }
+  memset(PoolWithTag, 0, 0x48uLL);
+  *(_DWORD *)PoolWithTag = 4720391;
+  PoolWithTag[5] = a2[24];
+  a2[36] = PoolWithTag;
+  ExReleaseResourceLite(*(PERESOURCE *)(*(_QWORD *)(a2[23] + 328LL) + 136LL));
+}

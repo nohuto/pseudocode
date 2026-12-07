@@ -1,0 +1,25 @@
+/*
+ * XREFs of ??1CDCompWindowThumbnail@@UEAA@XZ
+ * Callers:
+ *     ??_ECDCompWindowThumbnail@@UEAAPEAXI@Z
+ * Callees:
+ *     ??1CDCompAbstractThumbnail@@IEAA@XZ
+ *     ?InternalRelease@?$ComPtr@UIDCompositionTarget@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+void __fastcall CDCompWindowThumbnail::~CDCompWindowThumbnail(CDCompWindowThumbnail *this)
+{
+  *(_QWORD *)this = &CDCompWindowThumbnail::`vftable'{for `Microsoft::WRL::Details::Selector<CDCompAbstractThumbnail,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<CDCompAbstractThumbnail>,IWindowThumbnail>>'};
+  *((_QWORD *)this + 3) = &CDCompWindowThumbnail::`vftable'{for `IDCompThumbnail'};
+  *((_QWORD *)this + 4) = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CDCompAbstractThumbnail,IWindowThumbnail>::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IDCompThumbnailChild>'};
+  *((_QWORD *)this + 73) = &CDCompWindowThumbnail::`vftable'{for `Microsoft::WRL::Details::Selector<Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IWindowThumbnail>,Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,0,Microsoft::WRL::Details::ImplementsMarker<CDCompAbstractThumbnail>,IWindowThumbnail>>'};
+  if ( *((_QWORD *)this + 77) )
+  {
+    (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 57) + 136LL))(*((_QWORD *)this + 57));
+    *((_QWORD *)this + 77) = 0LL;
+  }
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 79);
+  *((_DWORD *)this + 149) = -1073741823;
+  CDCompAbstractThumbnail::~CDCompAbstractThumbnail(this);
+}

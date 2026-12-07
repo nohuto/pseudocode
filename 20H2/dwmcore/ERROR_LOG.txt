@@ -1,3 +1,0 @@
-[EXCEPTION] ??_GCDrawListCache@@EEAAPEAXI@Z @ 0x18009DB00: Hex-Rays returned no pseudocode for 0x18009DB00
-[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x18009DB00'), <traceback object at 0x00000256AEFD5280>)
-

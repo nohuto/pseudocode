@@ -1,0 +1,47 @@
+/*
+ * XREFs of ?_CreateNewStreamItem@CFilePickerController@@AEAAJPEAUIShellItem@@PEBG@Z
+ * Callers:
+ *     ?GetSaveDialogResults@CFilePickerController@@AEAAJPEAUIObjectCollection@@@Z
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall CFilePickerController::_CreateNewStreamItem(
+        CFilePickerController *this,
+        struct IShellItem *a2,
+        const unsigned __int16 *a3)
+{
+  HRESULT (__stdcall *BindToHandler)(IShellItem *, IBindCtx *, const GUID *const, const IID *const, void **); // rbx
+  int v6; // ebx
+  __int64 v7; // rbx
+  __int64 (__fastcall *v8)(__int64, const unsigned __int16 *, __int64); // rdi
+  __int64 v10; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v11; // [rsp+58h] [rbp+10h] BYREF
+
+  v10 = 0LL;
+  BindToHandler = a2->lpVtbl->BindToHandler;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v10);
+  v6 = ((__int64 (__fastcall *)(struct IShellItem *, _QWORD, const GUID *, GUID *, __int64 *))BindToHandler)(
+         a2,
+         0LL,
+         &BHID_Storage,
+         &GUID_0000000b_0000_0000_c000_000000000046,
+         &v10);
+  if ( v6 >= 0 )
+  {
+    v11 = 0LL;
+    v7 = v10;
+    v8 = *(__int64 (__fastcall **)(__int64, const unsigned __int16 *, __int64))(*(_QWORD *)v10 + 24LL);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v11);
+    v6 = v8(v7, a3, 18LL);
+    if ( v6 >= 0 )
+    {
+      v6 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v10 + 72LL))(v10, 0LL);
+    }
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v11);
+  }
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v10);
+  return (unsigned int)v6;
+}

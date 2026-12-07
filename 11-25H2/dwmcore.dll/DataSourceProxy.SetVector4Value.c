@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?SetVector4Value@DataSourceProxy@@MEAAJIMMMM@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$SetProperty@UD2DVector4@@@DataSourcePropertySet@@QEAAJIPEBUD2DVector4@@W4DCOMPOSITION_EXPRESSION_TYPE@@@Z
+ *     ?CheckAndReportError@DataSourceProxy@@AEAAJJ@Z
+ *     ?InvalidateReadersAnimationSources@DataSourceProxy@@AEAAXI@Z
+ */
+
+__int64 __fastcall DataSourceProxy::SetVector4Value(
+        DataSourceProxy *this,
+        int a2,
+        float a3,
+        float a4,
+        unsigned int a5,
+        __int32 a6)
+{
+  int v8; // eax
+  __m128i v10; // [rsp+20h] [rbp-18h] BYREF
+
+  v10.m128i_i32[3] = a6;
+  *(float *)v10.m128i_i32 = a3;
+  *(__int64 *)((char *)v10.m128i_i64 + 4) = __PAIR64__(a5, LODWORD(a4));
+  v8 = DataSourcePropertySet::SetProperty<D2DVector4>((__int64)this + 64, a2, &v10);
+  if ( (int)DataSourceProxy::CheckAndReportError(this, v8) >= 0 )
+  {
+    DataSourceProxy::InvalidateReadersAnimationSources(this, a2);
+  }
+  return 0LL;
+}

@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??1DXGSWAPCHAIN@@QEAA@XZ
+ * Callers:
+ *     ??_GDXGSWAPCHAIN@@QEAAPEAXI@Z
+ * Callees:
+ *     ??1AUTOEXPANDALLOCATION@@QEAA@XZ
+ *     ??1DXGFASTMUTEX@@QEAA@XZ
+ *     ?DestroySwapchainGlobal@DXGSWAPCHAIN@@QEAAXXZ
+ */
+
+void __fastcall DXGSWAPCHAIN::~DXGSWAPCHAIN(DXGSWAPCHAIN *this, __int64 a2)
+{
+  DXGSWAPCHAIN::DestroySwapchainGlobal(this, a2);
+  AUTOEXPANDALLOCATION::~AUTOEXPANDALLOCATION((DXGSWAPCHAIN *)((char *)this + 80));
+  DXGFASTMUTEX::~DXGFASTMUTEX(this);
+}

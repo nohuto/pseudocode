@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?Destroy@CFilterControl@@UEAAJXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CFilterControl::Destroy(CFilterControl *this)
+{
+  __int64 v1; // rcx
+
+  v1 = *((_QWORD *)this + 8);
+  if ( v1 )
+  {
+    return (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v1 + 152LL))(v1, 0LL);
+  }
+  else
+  {
+    return 0LL;
+  }
+}

@@ -1,0 +1,42 @@
+/*
+ * XREFs of VslIumEtwEnableCallback
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie
+ *     memset_0
+ *     VslpEnterIumSecureMode
+ */
+
+void __fastcall VslIumEtwEnableCallback(
+        __int128 *SourceId,
+        ULONG ControlCode,
+        UCHAR Level,
+        ULONGLONG MatchAnyKeyword,
+        ULONGLONG MatchAllKeyword,
+        PEVENT_FILTER_DESCRIPTOR FilterData,
+        PVOID CallbackContext)
+{
+  __int64 v7; // rdi
+  __int64 v9; // rsi
+  __int128 v11; // xmm0
+  _BYTE v12[8]; // [rsp+20h] [rbp-A8h] BYREF
+  __int128 v13; // [rsp+28h] [rbp-A0h]
+  __int64 v14; // [rsp+38h] [rbp-90h]
+  __int64 v15; // [rsp+40h] [rbp-88h]
+  ULONGLONG v16; // [rsp+48h] [rbp-80h]
+  ULONGLONG v17; // [rsp+50h] [rbp-78h]
+  PVOID v18; // [rsp+58h] [rbp-70h]
+
+  v7 = ControlCode;
+  v9 = Level;
+  memset_0(v12, 0, 0x68uLL);
+  v11 = *SourceId;
+  v17 = MatchAllKeyword;
+  v18 = CallbackContext;
+  v13 = v11;
+  v14 = v7;
+  v15 = v9;
+  v16 = MatchAnyKeyword;
+  VslpEnterIumSecureMode(2u, 213, 0, (__int64)v12);
+}

@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?_Change_array@?$vector@V?$unique_ptr@VCDisplay@@U?$default_delete@VCDisplay@@@std@@@std@@V?$allocator@V?$unique_ptr@VCDisplay@@U?$default_delete@VCDisplay@@@std@@@std@@@2@@std@@AEAAXQEAV?$unique_ptr@VCDisplay@@U?$default_delete@VCDisplay@@@std@@@2@_K1@Z
+ * Callers:
+ *     ??$_Emplace_reallocate@V?$unique_ptr@VCDisplay@@U?$default_delete@VCDisplay@@@std@@@std@@@?$vector@V?$unique_ptr@VCDisplay@@U?$default_delete@VCDisplay@@@std@@@std@@V?$allocator@V?$unique_ptr@VCDisplay@@U?$default_delete@VCDisplay@@@std@@@std@@@2@@std@@AEAAPEAV?$unique_ptr@VCDisplay@@U?$default_delete@VCDisplay@@@std@@@1@QEAV21@$$QEAV21@@Z
+ *     ??$_Reallocate@$0A@@?$vector@V?$unique_ptr@VCDisplay@@U?$default_delete@VCDisplay@@@std@@@std@@V?$allocator@V?$unique_ptr@VCDisplay@@U?$default_delete@VCDisplay@@@std@@@std@@@2@@std@@AEAAXAEA_K@Z
+ * Callees:
+ *     ??$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z
+ *     ??$_Destroy_range@V?$allocator@V?$unique_ptr@VCDisplay@@U?$default_delete@VCDisplay@@@std@@@std@@@std@@@std@@YAXPEAV?$unique_ptr@VCDisplay@@U?$default_delete@VCDisplay@@@std@@@0@QEAV10@AEAV?$allocator@V?$unique_ptr@VCDisplay@@U?$default_delete@VCDisplay@@@std@@@std@@@0@@Z
+ */
+
+__int64 __fastcall std::vector<std::unique_ptr<CDisplay>>::_Change_array(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4)
+{
+  void **v6; // rcx
+  __int64 result; // rax
+
+  v6 = *(void ***)a1;
+  if ( v6 )
+  {
+    std::_Destroy_range<std::allocator<std::unique_ptr<CDisplay>>>(v6, *(const struct std::nothrow_t **)(a1 + 8));
+    std::_Deallocate<16,0>(
+      *(void **)a1,
+      (const struct std::nothrow_t *)((*(_QWORD *)(a1 + 16) - *(_QWORD *)a1) & 0xFFFFFFFFFFFFFFF8uLL));
+  }
+  *(_QWORD *)a1 = a2;
+  *(_QWORD *)(a1 + 8) = a2 + 8 * a3;
+  result = a2 + 8 * a4;
+  *(_QWORD *)(a1 + 16) = result;
+  return result;
+}

@@ -1,0 +1,89 @@
+/*
+ * XREFs of ?UpdateHistoryWithTarget@CTouchProcessor@@AEAAXPEBUCPointerInputFrame@@PEBUCPointerInfoNode@@AEBVCInputDest@@HPEBUtagPOINT@@HHH@Z
+ * Callers:
+ *     ?SetPointerInfoNodeTarget@CTouchProcessor@@AEAAXPEBUCPointerInputFrame@@KAEBVCInputDest@@HPEBUtagPOINT@@HHHH@Z
+ *     ?UpdatePointerInfoTarget@CTouchProcessor@@QEAAH_KUtagINPUTDEST@@HHPEAUtagPOINT@@2@Z
+ * Callees:
+ *     ?GetHistoryCount@CPointerInfoNode@@QEBAKXZ
+ *     ?IsFrameReferenced@CTouchProcessor@@AEAAHPEBUCPointerInputFrame@@W4CPointerInputFramePhase@@@Z
+ *     ?IsValid@CPointerInfoNode@@QEBAHXZ
+ *     ?SetPointerInfoNodeTargetInt@CTouchProcessor@@AEAAXPEAUCPointerInfoNode@@AEBVCInputDest@@HPEBUtagPOINT@@HHHH@Z
+ *     MicrosoftTelemetryAssertTriggeredArgsKM
+ */
+
+void __fastcall CTouchProcessor::UpdateHistoryWithTarget(
+        CTouchProcessor *this,
+        const struct CPointerInputFrame *a2,
+        const struct CPointerInfoNode *a3,
+        const struct CInputDest *a4,
+        int a5,
+        const struct tagPOINT *a6,
+        int a7,
+        int a8,
+        int a9)
+{
+  unsigned int HistoryCount; // edi
+  unsigned int v13; // r15d
+  char *v14; // r12
+  char *v15; // rsi
+  char *v16; // rbp
+  bool v17; // zf
+  __int64 v18; // rbx
+  CTouchProcessor *v19; // rcx
+
+  if ( !(unsigned int)CTouchProcessor::IsFrameReferenced((__int64)this, (__int64)a2) )
+  {
+    MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 12064);
+  }
+  HistoryCount = CPointerInfoNode::GetHistoryCount(a3);
+  if ( HistoryCount <= 1 )
+  {
+    MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 12067);
+  }
+  v13 = *((_DWORD *)a3 + 96);
+  v14 = (char *)this + 48;
+  v15 = (char *)*((_QWORD *)a2 + 1);
+  while ( v15 != v14 )
+  {
+    v16 = v15;
+    v17 = HistoryCount == 1;
+    if ( HistoryCount <= 1 )
+    {
+      goto LABEL_21;
+    }
+    v15 = *(char **)v15;
+    if ( *((_QWORD *)v16 + 7) == *((_QWORD *)a2 + 8) )
+    {
+      if ( v13 >= *((_DWORD *)v16 + 10) )
+      {
+        MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 12087);
+      }
+      v18 = *((_QWORD *)v16 + 29) + 520LL * v13;
+      if ( !(unsigned int)CPointerInfoNode::IsValid((CPointerInfoNode *)v18) )
+      {
+        MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 12089);
+      }
+      if ( *(_WORD *)(v18 + 172) != *((_WORD *)a3 + 86) )
+      {
+        MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 12091);
+      }
+      if ( *(_QWORD *)(v18 + 16) != *((_QWORD *)a3 + 2) )
+      {
+        MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 12092);
+      }
+      if ( (*(_DWORD *)v18 & 2) == 0 )
+      {
+        MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 12093);
+      }
+      CTouchProcessor::SetPointerInfoNodeTargetInt(v19, (struct CPointerInfoNode *)v18, a4, a5, a6, a7, 0, a8, a9);
+      v13 = *(_DWORD *)(v18 + 384);
+      --HistoryCount;
+    }
+  }
+  v17 = HistoryCount == 1;
+LABEL_21:
+  if ( !v17 )
+  {
+    MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 12115);
+  }
+}

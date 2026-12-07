@@ -1,0 +1,29 @@
+/*
+ * XREFs of ??$TaskflowImmersiveShellBroker_StartupTaskExecuted@AEBG@TaskFlowDataEngineTelemetry@@SAXAEBG@Z
+ * Callers:
+ *     _lambda_328cf9fe8e40f62dbe0573cdd1213578_::operator()
+ * Callees:
+ *     ??$Write@U?$_tlgWrapperByVal@$03@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$03@@@Z
+ *     ?Provider@TaskFlowDataEngineTelemetry@@SAPEBU_tlgProvider_t@@XZ
+ */
+
+int __fastcall TaskFlowDataEngineTelemetry::TaskflowImmersiveShellBroker_StartupTaskExecuted<unsigned short const &>(
+        unsigned __int16 *a1)
+{
+  const struct _tlgProvider_t *v2; // rax
+  __int64 v3; // r9
+  int v5; // [rsp+48h] [rbp+10h] BYREF
+
+  v2 = TaskFlowDataEngineTelemetry::Provider((__int64)a1);
+  if ( *(_DWORD *)v2 > 5u )
+  {
+    v5 = *a1;
+    LODWORD(v2) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>>(
+                    (__int64)v2,
+                    byte_18084AB5D,
+                    0LL,
+                    v3,
+                    (__int64)&v5);
+  }
+  return (int)v2;
+}

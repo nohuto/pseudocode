@@ -1,0 +1,39 @@
+/*
+ * XREFs of RtlpMuiRegResizeLanguageConfigList
+ * Callers:
+ *     RtlpMuiRegConfigListAddLanguage
+ * Callees:
+ *     _SafeReallocBlob
+ */
+
+_QWORD *__fastcall RtlpMuiRegResizeLanguageConfigList(unsigned __int16 *a1, int a2)
+{
+  signed int v2; // ebx
+  _QWORD *v3; // rdx
+  _QWORD *v4; // rax
+  int v6; // [rsp+20h] [rbp-28h]
+  int v7; // [rsp+28h] [rbp-20h]
+  unsigned int v8; // [rsp+58h] [rbp+10h] BYREF
+
+  v2 = 4;
+  if ( a2 >= 1 )
+  {
+    v2 = a2;
+  }
+  v3 = 0LL;
+  if ( a1 )
+  {
+    if ( v2 >= a1[2] )
+    {
+      v4 = SafeReallocBlob(a1, 0x10u, v2, 0xCu, v6, v7, &v8);
+      v3 = v4;
+      if ( v4 )
+      {
+        *(_DWORD *)v4 = v8;
+        v4[1] = v4 + 2;
+        *((_WORD *)v4 + 3) = v2;
+      }
+    }
+  }
+  return v3;
+}

@@ -1,0 +1,26 @@
+/*
+ * XREFs of PnpQueryWatchdogTimeoutConfiguration
+ * Callers:
+ *     IopInitializePlugPlayServices
+ * Callees:
+ *     PnpGetRegistryDword
+ */
+
+__int64 __fastcall PnpQueryWatchdogTimeoutConfiguration(void *a1)
+{
+  __int64 result; // rax
+  unsigned int v3; // [rsp+38h] [rbp+10h] BYREF
+
+  v3 = 0;
+  if ( (int)PnpGetRegistryDword(a1, L"WatchdogFirstChanceInMs", &v3) < 0
+    || (PnpWatchdogTimeoutFirstChance = v3, v3 - 1 > 0xFFFFFFFD) )
+  {
+    PnpWatchdogTimeoutFirstChance = 3000;
+  }
+  result = PnpGetRegistryDword(a1, L"WatchdogSecondChanceInMs", &v3);
+  if ( (int)result < 0 || (result = v3, PnpWatchdogTimeoutSecondChance = v3, PnpWatchdogTimeoutFirstChance >= v3) )
+  {
+    PnpWatchdogTimeoutSecondChance = 360000;
+  }
+  return result;
+}

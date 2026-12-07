@@ -1,0 +1,31 @@
+/*
+ * XREFs of Microsoft::WRL::Details::DelegateArgTraits_long_(__cdecl_IAsyncCallback::_)(long)_::DelegateInvokeHelper_IAsyncCallback__lambda_e8510bf5f3c3fdd20a56d4d8f2422311___1_long_::Invoke
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?EnsureStackSnapshot@?$DelegateTraits@$0?0@WRL@Microsoft@@SAXJ@Z
+ *     ?TransformApplicationViewError@@YAXPEAJ@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::DelegateArgTraits_long____cdecl_IAsyncCallback::___long__::DelegateInvokeHelper_IAsyncCallback__lambda_e8510bf5f3c3fdd20a56d4d8f2422311___1_long_::Invoke(
+        __int64 a1,
+        int a2)
+{
+  __int64 v2; // rax
+  signed int v3; // eax
+  unsigned int v4; // ebx
+  int v6; // [rsp+38h] [rbp+10h] BYREF
+
+  v6 = a2;
+  TransformApplicationViewError(&v6);
+  v3 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(v2 + 16) + 96LL))(
+         *(_QWORD *)(v2 + 16),
+         (unsigned int)v6);
+  v4 = v3;
+  if ( v3 < 0 )
+  {
+    Microsoft::WRL::DelegateTraits<-1>::EnsureStackSnapshot(v3);
+  }
+  return v4;
+}

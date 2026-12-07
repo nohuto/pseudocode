@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?VailGuestDisconnect@DXGSESSIONDATA@@QEAAJXZ
+ * Callers:
+ *     ?Destroy@DXGPROCESS@@QEAAXPEAU_DXGK_DISPLAY_SCENARIO_CONTEXT@@E@Z
+ *     NtDxgkVailDisconnect
+ * Callees:
+ *     ??0DXGAUTOMUTEX@@QEAA@QEAVDXGFASTMUTEX@@E@Z
+ *     ??1DXGPROCESSCOPYPROTECTIONMUTEX@@QEAA@XZ
+ *     ?Acquire@DXGAUTOMUTEX@@QEAAXXZ
+ *     ?ReleaseVailGuestReference@DXGSESSIONDATA@@QEAAXXZ
+ */
+
+__int64 __fastcall DXGSESSIONDATA::VailGuestDisconnect(DXGSESSIONDATA *this)
+{
+  _BYTE v3[24]; // [rsp+20h] [rbp-18h] BYREF
+
+  DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v3, (DXGSESSIONDATA *)((char *)this + 19048), 0);
+  DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v3);
+  if ( *((_QWORD *)this + 2388) )
+  {
+    DXGSESSIONDATA::ReleaseVailGuestReference(this);
+  }
+  DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v3);
+  return 0LL;
+}

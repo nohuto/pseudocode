@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??_GCAudioSessionStore@@EEAAPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1CAudioSessionStore@@EEAA@XZ
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z
+ */
+
+CAudioSessionStore *__fastcall CAudioSessionStore::`scalar deleting destructor'(CAudioSessionStore *this, char a2)
+{
+  CAudioSessionStore::~CAudioSessionStore(this);
+  if ( (a2 & 1) != 0 )
+  {
+    operator delete(this, (const struct std::nothrow_t *)0x40);
+  }
+  return this;
+}

@@ -1,0 +1,23 @@
+/*
+ * XREFs of Ipv6pDeferredAuthenticateRoutingHeader
+ * Callers:
+ *     <none>
+ * Callees:
+ *     IpSecAhProcessData
+ */
+
+__int64 __fastcall Ipv6pDeferredAuthenticateRoutingHeader(__int64 a1, __int64 a2, UCHAR a3)
+{
+  __int64 v3; // rbx
+  __int64 result; // rax
+  UCHAR v6; // [rsp+40h] [rbp+18h] BYREF
+
+  v6 = a3;
+  v3 = *(_QWORD *)(a1 + 8);
+  result = IpSecAhProcessData(v3, &v6, 1u);
+  if ( (int)result >= 0 )
+  {
+    return IpSecAhProcessData(v3, (UCHAR *)(a2 + 1), (8 * *(unsigned __int8 *)(a2 + 1)) | 7u);
+  }
+  return result;
+}

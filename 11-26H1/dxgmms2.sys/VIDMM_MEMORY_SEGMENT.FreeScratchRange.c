@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?FreeScratchRange@VIDMM_MEMORY_SEGMENT@@UEAAXPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Free@VIDMM_LINEAR_POOL@@QEAAXPEAX@Z
+ */
+
+void __fastcall VIDMM_MEMORY_SEGMENT::FreeScratchRange(VIDMM_LINEAR_POOL **this, _QWORD *a2)
+{
+  VIDMM_LINEAR_POOL::Free(this[32], a2);
+}

@@ -1,0 +1,76 @@
+/*
+ * XREFs of IoSetSystemPartition
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie
+ *     IopCreateRegistryKeyEx
+ *     IopOpenRegistryKeyEx
+ *     RtlInitUnicodeString
+ *     ZwClose
+ *     ZwSetValueKey
+ */
+
+NTSTATUS __stdcall IoSetSystemPartition(PUNICODE_STRING VolumeNameString)
+{
+  HANDLE v2; // rbx
+  int v3; // edi
+  int v4; // eax
+  ULONG DataSize; // eax
+  wchar_t *Data; // [rsp+20h] [rbp-49h]
+  HANDLE KeyHandle; // [rsp+30h] [rbp-39h] BYREF
+  HANDLE Handle; // [rsp+38h] [rbp-31h] BYREF
+  UNICODE_STRING ValueName; // [rsp+40h] [rbp-29h] BYREF
+  UNICODE_STRING DestinationString; // [rsp+50h] [rbp-19h] BYREF
+  int v12; // [rsp+60h] [rbp-9h] BYREF
+  int v13; // [rsp+64h] [rbp-5h]
+  int v14; // [rsp+68h] [rbp-1h]
+  int v15; // [rsp+6Ch] [rbp+3h]
+  int v16; // [rsp+70h] [rbp+7h]
+  int v17; // [rsp+74h] [rbp+Bh]
+  int v18; // [rsp+78h] [rbp+Fh]
+  int v19; // [rsp+7Ch] [rbp+13h]
+
+  Handle = 0LL;
+  v2 = 0LL;
+  ValueName = 0LL;
+  KeyHandle = 0LL;
+  DestinationString = 0LL;
+  RtlInitUnicodeString(&DestinationString, L"\\REGISTRY\\MACHINE\\SYSTEM");
+  v3 = IopOpenRegistryKeyEx(&Handle, 0LL, &DestinationString, 0xF003Fu);
+  if ( v3 >= 0 )
+  {
+    ValueName.Buffer = (wchar_t *)&v12;
+    v12 = 6619219;
+    v13 = 7667828;
+    v14 = 112;
+    *(_DWORD *)&ValueName.Length = 786442;
+    v4 = IopCreateRegistryKeyEx(&KeyHandle, Handle, &ValueName, 0xF003Fu, 0, 0LL);
+    v2 = KeyHandle;
+    v3 = v4;
+    if ( v4 >= 0 )
+    {
+      DataSize = VolumeNameString->Length + 2;
+      v12 = 7929939;
+      Data = VolumeNameString->Buffer;
+      v13 = 7602291;
+      v14 = 7143525;
+      v15 = 6357072;
+      v16 = 7602290;
+      v17 = 7602281;
+      v18 = 7274601;
+      v19 = 110;
+      *(_DWORD *)&ValueName.Length = 2097182;
+      v3 = ZwSetValueKey(KeyHandle, &ValueName, 0, 1u, Data, DataSize);
+    }
+  }
+  if ( Handle )
+  {
+    ZwClose(Handle);
+  }
+  if ( v2 )
+  {
+    ZwClose(v2);
+  }
+  return v3;
+}

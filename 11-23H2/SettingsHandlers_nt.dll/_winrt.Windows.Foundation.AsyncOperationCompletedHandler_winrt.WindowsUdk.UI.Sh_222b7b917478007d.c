@@ -1,0 +1,14 @@
+/*
+ * XREFs of _winrt::Windows::Foundation::AsyncOperationCompletedHandler_winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance_::AsyncOperationCompletedHandler_winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance__winrt::impl::disconnect_aware_handler_winrt::impl::await_adapter_winrt::Windows::Foundation::IAsyncOperation_winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance________::_1_::dtor$0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$disconnect_aware_handler@U?$await_adapter@U?$IAsyncOperationWithProgress@UDeploymentResult@Deployment@Management@Windows@winrt@@UDeploymentProgress@2345@@Foundation@Windows@winrt@@@impl@winrt@@@impl@winrt@@QEAA@XZ
+ */
+
+void __fastcall winrt::Windows::Foundation::AsyncOperationCompletedHandler_winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance_::AsyncOperationCompletedHandler_winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance__winrt::impl::disconnect_aware_handler_winrt::impl::await_adapter_winrt::Windows::Foundation::IAsyncOperation_winrt::WindowsUdk::UI::Shell::Widgets::WidgetInstance________::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2)
+{
+  winrt::impl::disconnect_aware_handler<winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>>::~disconnect_aware_handler<winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>>(*(__int64 **)(a2 + 56));
+}

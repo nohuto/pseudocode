@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?ReleaseEntryLock@GdiHandleEntryTable@@QEAAXI@Z
+ * Callers:
+ *     ?ReleaseEntryLock@GdiHandleManager@@QEAAXPEAVOBJECT@@@Z
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall GdiHandleEntryTable::ReleaseEntryLock(GdiHandleEntryTable *this, unsigned int a2)
+{
+  *(_DWORD *)(*(_QWORD *)this + 24LL * a2 + 8) &= ~1u;
+  ExReleasePushLockExclusiveEx(
+    (PULONG_PTR)(*(_QWORD *)(**((_QWORD **)this + 3) + 8 * ((unsigned __int64)a2 >> 8)) + 16LL * (unsigned __int8)a2),
+    0);
+  KeLeaveCriticalRegion();
+}

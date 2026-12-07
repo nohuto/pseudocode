@@ -1,0 +1,41 @@
+/*
+ * XREFs of ?OnPositionChanged@CSharePickerExperienceManager@@UEAAJPEAUIApplicationFrame@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?UpdateHostedViewPosition@CSharePickerExperienceManager@@AEAAJXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CSharePickerExperienceManager::OnPositionChanged(
+        CSharePickerExperienceManager *this,
+        struct IApplicationFrame *a2)
+{
+  __int64 v3; // rcx
+  int updated; // eax
+  unsigned int v5; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  v3 = *((_QWORD *)this + 79);
+  if ( !v3 )
+  {
+    return 0LL;
+  }
+  if ( !(*(unsigned int (__fastcall **)(__int64, struct IApplicationFrame *))(*(_QWORD *)v3 + 24LL))(v3, a2) )
+  {
+    return 0LL;
+  }
+  updated = CSharePickerExperienceManager::UpdateHostedViewPosition((CSharePickerExperienceManager *)((char *)this - 32));
+  v5 = updated;
+  if ( updated >= 0 )
+  {
+    return 0LL;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    1443LL,
+    (__int64)"shell\\twinui\\experiencemanagers\\lib\\sharepickerexperiencemanager.cpp",
+    (const char *)(unsigned int)updated);
+  return v5;
+}

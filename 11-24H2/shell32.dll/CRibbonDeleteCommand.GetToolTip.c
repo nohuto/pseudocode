@@ -1,0 +1,50 @@
+/*
+ * XREFs of ?GetToolTip@CRibbonDeleteCommand@@UEAAJPEAUIShellItemArray@@PEAPEAG@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$TResourceStringAllocCopyEx@PEAG@@YAJPEAUHINSTANCE__@@IGP6AJPEAX_KPEAPEAG@Z13@Z
+ */
+
+__int64 __fastcall CRibbonDeleteCommand::GetToolTip(
+        CRibbonDeleteCommand *this,
+        struct IShellItemArray *a2,
+        unsigned __int16 **a3)
+{
+  unsigned int v3; // r9d
+  int v4; // edx
+  unsigned int v5; // edx
+  int v7; // edx
+  int v8; // [rsp+20h] [rbp-18h]
+
+  *a3 = 0LL;
+  v3 = -2147418113;
+  v4 = *((_DWORD *)this + 3);
+  if ( v4 )
+  {
+    v7 = v4 - 1;
+    if ( v7 )
+    {
+      if ( v7 != 1 )
+      {
+        return v3;
+      }
+      v5 = 37395;
+    }
+    else
+    {
+      v5 = 37385;
+    }
+  }
+  else
+  {
+    v5 = 37393;
+  }
+  return (unsigned int)TResourceStringAllocCopyEx<unsigned short *>(
+                         g_hinst,
+                         v5,
+                         (__int64)a3,
+                         (__int64 (__fastcall *)(__int64, SIZE_T, char **))ResourceStringAllocCopyExCoAlloc,
+                         v8,
+                         (char *)a3);
+}

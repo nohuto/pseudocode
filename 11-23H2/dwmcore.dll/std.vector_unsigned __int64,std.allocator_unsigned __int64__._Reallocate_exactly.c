@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?_Reallocate_exactly@?$vector@_KV?$allocator@_K@std@@@std@@AEAAX_K@Z
+ * Callers:
+ *     ?RemoveSourceEntry@DataProviderProxy@@QEAAJPEAVBamoDataSourceProxy@@@Z
+ * Callees:
+ *     ??$_Allocate@$0BA@U_Default_allocate_traits@std@@$0A@@std@@YAPEAX_K@Z
+ *     ??$_Get_size_of_n@$07@std@@YA_K_K@Z
+ *     ?_Change_array@?$vector@_KV?$allocator@_K@std@@@std@@AEAAXQEA_K_K1@Z
+ *     memmove_0
+ */
+
+__int64 __fastcall std::vector<unsigned __int64>::_Reallocate_exactly(__int64 a1, unsigned __int64 a2)
+{
+  __int64 v4; // rdi
+  SIZE_T size_of; // rax
+  void *v6; // rbx
+
+  v4 = (__int64)(*(_QWORD *)(a1 + 8) - *(_QWORD *)a1) >> 3;
+  size_of = std::_Get_size_of_n<8>(a2);
+  v6 = (void *)std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
+  memmove_0(v6, *(const void **)a1, *(_QWORD *)(a1 + 8) - *(_QWORD *)a1);
+  return std::vector<unsigned __int64>::_Change_array(a1, (__int64)v6, v4, a2);
+}

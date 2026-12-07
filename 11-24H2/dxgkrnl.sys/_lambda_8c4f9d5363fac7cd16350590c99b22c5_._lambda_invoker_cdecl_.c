@@ -1,0 +1,13 @@
+/*
+ * XREFs of _lambda_8c4f9d5363fac7cd16350590c99b22c5_::_lambda_invoker_cdecl_
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?ProcessAdapterReset@OUTPUTDUPL_MGR@@QEAAXXZ
+ */
+
+__int64 __fastcall lambda_8c4f9d5363fac7cd16350590c99b22c5_::_lambda_invoker_cdecl_(ADAPTER_DISPLAY **a1, void *a2)
+{
+  OUTPUTDUPL_MGR::ProcessAdapterReset(a1);
+  return 0LL;
+}

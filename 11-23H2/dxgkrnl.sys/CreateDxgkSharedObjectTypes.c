@@ -1,0 +1,137 @@
+/*
+ * XREFs of CreateDxgkSharedObjectTypes
+ * Callers:
+ *     ?Initialize@DXGGLOBAL@@QEAAJXZ
+ * Callees:
+ *     ?CreateSharedObject@@YAJPEBG_NU_GENERIC_MAPPING@@P6AJW4_OB_OPEN_REASON@@DPEAU_EPROCESS@@PEAXPEAKK@ZP6AX45_K8@ZP6AX5@ZP6AE455D@ZPEAPEAU_OBJECT_TYPE@@KW4_POOL_TYPE@@@Z
+ *     ?GenericMapping@DxgkCompositionObject@@SA?AU_GENERIC_MAPPING@@XZ
+ */
+
+__int64 CreateDxgkSharedObjectTypes()
+{
+  __int64 result; // rax
+  struct _GENERIC_MAPPING v1; // [rsp+50h] [rbp-20h] BYREF
+  struct _GENERIC_MAPPING v2; // [rsp+60h] [rbp-10h] BYREF
+
+  result = 0LL;
+  if ( g_pDxgkSharedAllocationObjectType
+    || (v1 = (struct _GENERIC_MAPPING)xmmword_1C00A46E0,
+        result = CreateSharedObject(
+                   L"DxgkSharedResource",
+                   0,
+                   (__m128i *)&v1,
+                   (int (__high *)(enum _OB_OPEN_REASON, char, struct _EPROCESS *, void *, unsigned int *, unsigned int))W32kStub_UserRemoveWindowedSwapChain,
+                   0LL,
+                   (void (*)(void *))DxgkSharedAllocationObDeleteProcedure,
+                   0LL,
+                   &g_pDxgkSharedAllocationObjectType,
+                   0),
+        (int)result >= 0) )
+  {
+    if ( g_pDxgkSharedKeyedMutexObjectType
+      || (v1 = (struct _GENERIC_MAPPING)xmmword_1C00A46F0,
+          result = CreateSharedObject(
+                     L"DxgkSharedKeyedMutexObject",
+                     0,
+                     (__m128i *)&v1,
+                     (int (__high *)(enum _OB_OPEN_REASON, char, struct _EPROCESS *, void *, unsigned int *, unsigned int))W32kStub_UserRemoveWindowedSwapChain,
+                     0LL,
+                     (void (*)(void *))DxgkSharedKeyedMutexObjectObDeleteProcedure,
+                     0LL,
+                     &g_pDxgkSharedKeyedMutexObjectType,
+                     0),
+          (int)result >= 0) )
+    {
+      if ( g_pDxgkSharedSyncObjectType
+        || (v1 = (struct _GENERIC_MAPPING)xmmword_1C00A4700,
+            result = CreateSharedObject(
+                       L"DxgkSharedSyncObject",
+                       0,
+                       (__m128i *)&v1,
+                       (int (__high *)(enum _OB_OPEN_REASON, char, struct _EPROCESS *, void *, unsigned int *, unsigned int))W32kStub_UserRemoveWindowedSwapChain,
+                       0LL,
+                       (void (*)(void *))DxgkSharedSyncObjectObDeleteProcedure,
+                       0LL,
+                       &g_pDxgkSharedSyncObjectType,
+                       0),
+            (int)result >= 0) )
+      {
+        if ( g_pDxgkSharedSwapChainObjectType
+          || (v1 = (struct _GENERIC_MAPPING)xmmword_1C00A46F0,
+              result = CreateSharedObject(
+                         L"DxgkSharedSwapChainObject",
+                         0,
+                         (__m128i *)&v1,
+                         (int (__high *)(enum _OB_OPEN_REASON, char, struct _EPROCESS *, void *, unsigned int *, unsigned int))W32kStub_UserRemoveWindowedSwapChain,
+                         (void (*)(struct _EPROCESS *, void *, unsigned __int64, unsigned __int64))SwapChainObCloseProcedure,
+                         (void (*)(void *))SwapChainObDeleteProcedure,
+                         0LL,
+                         &g_pDxgkSharedSwapChainObjectType,
+                         0),
+              (int)result >= 0) )
+        {
+          if ( g_pDxgkDisplayManagerObjectType
+            || (v1 = (struct _GENERIC_MAPPING)xmmword_1C00A46F0,
+                result = CreateSharedObject(
+                           L"DxgkDisplayManagerObject",
+                           0,
+                           (__m128i *)&v1,
+                           (int (__high *)(enum _OB_OPEN_REASON, char, struct _EPROCESS *, void *, unsigned int *, unsigned int))W32kStub_UserRemoveWindowedSwapChain,
+                           0LL,
+                           (void (*)(void *))DxgkDisplayManagerDeleteProcedure,
+                           0LL,
+                           &g_pDxgkDisplayManagerObjectType,
+                           0),
+                (int)result >= 0) )
+          {
+            if ( g_pDxgkSharedProtectedSessionObjectType
+              || (v1 = (struct _GENERIC_MAPPING)xmmword_1C00A46F0,
+                  result = CreateSharedObject(
+                             L"DxgkSharedProtectedSessionObject",
+                             0,
+                             (__m128i *)&v1,
+                             (int (__high *)(enum _OB_OPEN_REASON, char, struct _EPROCESS *, void *, unsigned int *, unsigned int))W32kStub_UserRemoveWindowedSwapChain,
+                             0LL,
+                             (void (*)(void *))DxgkSharedProtectedSessionObDeleteProcedure,
+                             0LL,
+                             &g_pDxgkSharedProtectedSessionObjectType,
+                             0),
+                  (int)result >= 0) )
+            {
+              if ( g_pDxgkSharedBundleObjectType
+                || (v1 = (struct _GENERIC_MAPPING)xmmword_1C00A4710,
+                    result = CreateSharedObject(
+                               L"DxgkSharedBundleObject",
+                               0,
+                               (__m128i *)&v1,
+                               (int (__high *)(enum _OB_OPEN_REASON, char, struct _EPROCESS *, void *, unsigned int *, unsigned int))W32kStub_UserRemoveWindowedSwapChain,
+                               0LL,
+                               (void (*)(void *))DxgkSharedBundleObjectObDeleteProcedure,
+                               0LL,
+                               &g_pDxgkSharedBundleObjectType,
+                               0),
+                    (int)result >= 0) )
+              {
+                if ( !g_pDxgkCompositionObjectType )
+                {
+                  v1 = *DxgkCompositionObject::GenericMapping(&v2);
+                  return CreateSharedObject(
+                           L"DxgkCompositionObject",
+                           1,
+                           (__m128i *)&v1,
+                           (int (__high *)(enum _OB_OPEN_REASON, char, struct _EPROCESS *, void *, unsigned int *, unsigned int))DxgkCompositionObject::Open,
+                           (void (*)(struct _EPROCESS *, void *, unsigned __int64, unsigned __int64))DxgkCompositionObject::Close,
+                           (void (*)(void *))DxgkCompositionObject::Delete,
+                           (unsigned __int8 (*)(struct _EPROCESS *, void *, void *, char))DxgkCompositionObject::OkToClose,
+                           &g_pDxgkCompositionObjectType,
+                           0x400u);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  return result;
+}

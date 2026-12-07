@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?AERTUnlockHeap@@YAJPEAX@Z
+ * Callers:
+ *     ??1CCpuMemoryBufferFactory@@UEAA@XZ
+ *     ?Stop@CAudioPump@@UEAAJXZ
+ * Callees:
+ *     McTemplateU0pqpqqqqqq_EventWriteTransfer
+ */
+
+__int64 __fastcall AERTUnlockHeap(void *a1, __int64 a2, __int64 a3)
+{
+  char v3; // di
+  NTSTATUS v4; // ebx
+  int v6; // [rsp+40h] [rbp-28h]
+
+  v3 = (char)a1;
+  if ( a1 )
+  {
+    v4 = RtlUnlockMemoryBlockLookaside(a1);
+  }
+  else
+  {
+    v4 = 0;
+  }
+  if ( (byte_1400C4641 & 4) != 0 )
+  {
+    McTemplateU0pqpqqqqqq_EventWriteTransfer((__int64)a1, a2, a3, 9, v3, 0, 0, 0, v6, 0, v4);
+  }
+  return v4 | 0x10000000u;
+}

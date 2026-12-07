@@ -1,0 +1,135 @@
+/*
+ * XREFs of ?GetPointerTouchInfo@Pointer@InputTraceLogging@@SAXPEBUtagPOINTER_TOUCH_INFO@@@Z
+ * Callers:
+ *     ?PointerInfoCopyOutHelper@CTouchProcessor@@AEAAHPEAUCPointerInfoNode@@PEAUtagHID_POINTER_DEVICE_INFO@@KIPEAUtagPOINTER_INFO@@@Z
+ * Callees:
+ *     ??$Write@U?$_tlgWrapperByVal@$07@@U?$_tlgWrapperByVal@$03@@U2@U?$_tlgWrapSz@D@@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U1@U1@U2@U1@U2@U2@U3@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@U2@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$07@@AEBU?$_tlgWrapperByVal@$03@@4AEBU?$_tlgWrapSz@D@@44444444443343445444444444444@Z
+ *     ?ButtonChangeTypeToString@InputTraceLogging@@CAPEBDW4tagPOINTER_BUTTON_CHANGE_TYPE@@@Z
+ *     ?PointerTypeToString@InputTraceLogging@@CAPEBDK@Z
+ */
+
+void __fastcall InputTraceLogging::Pointer::GetPointerTouchInfo(const struct tagPOINTER_TOUCH_INFO *a1)
+{
+  TOUCH_FLAGS touchFlags; // eax
+  POINTER_BUTTON_CHANGE_TYPE ButtonChangeType; // ecx
+  const char *v3; // rax
+  __int64 v4; // r8
+  __int64 v5; // rdx
+  int v6; // ecx
+  __int64 v7; // r8
+  __int64 v8; // rdx
+  __int64 v9; // r9
+  LONG right; // [rsp+130h] [rbp-80h] BYREF
+  LONG top; // [rsp+134h] [rbp-7Ch] BYREF
+  LONG left; // [rsp+138h] [rbp-78h] BYREF
+  LONG v13; // [rsp+13Ch] [rbp-74h] BYREF
+  LONG v14; // [rsp+140h] [rbp-70h] BYREF
+  LONG v15; // [rsp+144h] [rbp-6Ch] BYREF
+  LONG v16; // [rsp+148h] [rbp-68h] BYREF
+  TOUCH_MASK touchMask; // [rsp+14Ch] [rbp-64h] BYREF
+  TOUCH_FLAGS v18; // [rsp+150h] [rbp-60h] BYREF
+  int v19; // [rsp+154h] [rbp-5Ch] BYREF
+  int v20; // [rsp+158h] [rbp-58h] BYREF
+  int v21; // [rsp+15Ch] [rbp-54h] BYREF
+  int v22; // [rsp+160h] [rbp-50h] BYREF
+  int v23; // [rsp+164h] [rbp-4Ch] BYREF
+  int v24; // [rsp+168h] [rbp-48h] BYREF
+  int v25; // [rsp+16Ch] [rbp-44h] BYREF
+  int v26; // [rsp+170h] [rbp-40h] BYREF
+  int v27; // [rsp+174h] [rbp-3Ch] BYREF
+  int v28; // [rsp+178h] [rbp-38h] BYREF
+  int v29; // [rsp+17Ch] [rbp-34h] BYREF
+  int v30; // [rsp+180h] [rbp-30h] BYREF
+  int v31; // [rsp+184h] [rbp-2Ch] BYREF
+  int v32; // [rsp+188h] [rbp-28h] BYREF
+  int v33; // [rsp+18Ch] [rbp-24h] BYREF
+  const char *v34; // [rsp+190h] [rbp-20h] BYREF
+  __int64 v35; // [rsp+198h] [rbp-18h] BYREF
+  __int64 v36; // [rsp+1A0h] [rbp-10h] BYREF
+  __int64 v37; // [rsp+1A8h] [rbp-8h] BYREF
+  const char *v38; // [rsp+1B0h] [rbp+0h] BYREF
+  __int64 v39; // [rsp+1B8h] [rbp+8h] BYREF
+  UINT32 pressure; // [rsp+1D8h] [rbp+28h] BYREF
+  UINT32 orientation; // [rsp+1E0h] [rbp+30h] BYREF
+  LONG bottom; // [rsp+1E8h] [rbp+38h] BYREF
+
+  if ( (unsigned int)dword_1402ACF00 > 5 && (qword_1402ACF10 & 0x20) != 0 && (qword_1402ACF18 & 0x20) == qword_1402ACF18 )
+  {
+    pressure = a1->pressure;
+    orientation = a1->orientation;
+    bottom = a1->rcContactRaw.bottom;
+    right = a1->rcContactRaw.right;
+    top = a1->rcContactRaw.top;
+    left = a1->rcContactRaw.left;
+    v13 = a1->rcContact.bottom;
+    v14 = a1->rcContact.right;
+    v15 = a1->rcContact.top;
+    v16 = a1->rcContact.left;
+    touchMask = a1->touchMask;
+    touchFlags = a1->touchFlags;
+    ButtonChangeType = a1->pointerInfo.ButtonChangeType;
+    v18 = touchFlags;
+    v3 = InputTraceLogging::ButtonChangeTypeToString(ButtonChangeType);
+    v5 = *(_QWORD *)(v4 + 80);
+    v6 = *(_DWORD *)v4;
+    v34 = v3;
+    v19 = *(_DWORD *)(v4 + 76);
+    v20 = *(_DWORD *)(v4 + 68);
+    v21 = *(_DWORD *)(v4 + 64);
+    v36 = *(_QWORD *)(v4 + 24);
+    v37 = *(_QWORD *)(v4 + 16);
+    v22 = *(_DWORD *)(v4 + 72);
+    v23 = *(_DWORD *)(v4 + 60);
+    v24 = *(_DWORD *)(v4 + 56);
+    v25 = *(_DWORD *)(v4 + 44);
+    v26 = *(_DWORD *)(v4 + 40);
+    v27 = *(_DWORD *)(v4 + 52);
+    v28 = *(_DWORD *)(v4 + 48);
+    v29 = *(_DWORD *)(v4 + 36);
+    v30 = *(_DWORD *)(v4 + 32);
+    v31 = *(_DWORD *)(v4 + 12);
+    v35 = v5;
+    v38 = InputTraceLogging::PointerTypeToString(v6);
+    v32 = *(_DWORD *)(v7 + 8);
+    v33 = *(_DWORD *)(v7 + 4);
+    v39 = v8;
+    _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
+      (__int64)&dword_1402ACF00,
+      byte_14028AE9A,
+      v7,
+      v9,
+      (__int64)&v39,
+      (__int64)&v33,
+      (__int64)&v32,
+      (void **)&v38,
+      (__int64)&v31,
+      (__int64)&v30,
+      (__int64)&v29,
+      (__int64)&v28,
+      (__int64)&v27,
+      (__int64)&v26,
+      (__int64)&v25,
+      (__int64)&v24,
+      (__int64)&v23,
+      (__int64)&v22,
+      (__int64)&v37,
+      (__int64)&v36,
+      (__int64)&v21,
+      (__int64)&v35,
+      (__int64)&v20,
+      (__int64)&v19,
+      (void **)&v34,
+      (__int64)&v18,
+      (__int64)&touchMask,
+      (__int64)&v16,
+      (__int64)&v15,
+      (__int64)&v14,
+      (__int64)&v13,
+      (__int64)&left,
+      (__int64)&top,
+      (__int64)&right,
+      (__int64)&bottom,
+      (__int64)&orientation,
+      (__int64)&pressure);
+  }
+}

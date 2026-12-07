@@ -1,0 +1,67 @@
+/*
+ * XREFs of ?Create@CConnection@DirectComposition@@SAJ_NPEAXPEAPEAUHDCOMPOSITIONCONNECTION__@@@Z
+ * Callers:
+ *     NtDCompositionCreateConnection
+ * Callees:
+ *     ?AcquireExclusive@CCriticalSection@DirectComposition@@QEAAXXZ
+ *     ?Connect@CConnection@DirectComposition@@QEAAJ_NPEAX@Z
+ *     ?Current@CProcessData@DirectComposition@@SAPEAV12@XZ
+ *     ?ReclaimSessionGlobalConnection@CConnection@DirectComposition@@SAJPEAPEAV12@@Z
+ *     ?Release@CConnection@DirectComposition@@QEAAKXZ
+ *     UserIsCurrentProcessDwm
+ */
+
+__int64 __fastcall DirectComposition::CConnection::Create(__int64 a1, void *a2, struct HDCOMPOSITIONCONNECTION__ **a3)
+{
+  char v5; // r15
+  struct DirectComposition::CProcessData *v6; // rax
+  struct DirectComposition::CProcessData *v7; // rbx
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  __int64 v10; // r8
+  int v11; // eax
+  DirectComposition::CConnection *v12; // rsi
+  int v13; // edi
+  struct HDCOMPOSITIONCONNECTION__ *v14; // rax
+  struct DirectComposition::CConnection *v16; // [rsp+58h] [rbp+20h] BYREF
+
+  v16 = 0LL;
+  v5 = a1;
+  v6 = DirectComposition::CProcessData::Current(a1);
+  v7 = v6;
+  if ( v6 )
+  {
+    DirectComposition::CCriticalSection::AcquireExclusive(*((PERESOURCE *)v6 + 4));
+    if ( *((_QWORD *)v7 + 3) || !UserIsCurrentProcessDwm(v9, v8, v10) )
+    {
+      v13 = -1073741790;
+    }
+    else
+    {
+      v11 = DirectComposition::CConnection::ReclaimSessionGlobalConnection(&v16);
+      v12 = v16;
+      v13 = v11;
+      if ( v11 < 0 || (v13 = DirectComposition::CConnection::Connect(v16, v5, a2), v13 < 0) )
+      {
+        if ( v12 )
+        {
+          DirectComposition::CConnection::Release(v12);
+        }
+      }
+      else
+      {
+        *((_QWORD *)v7 + 2) += 4LL;
+        v14 = (struct HDCOMPOSITIONCONNECTION__ *)*((_QWORD *)v7 + 2);
+        *((_QWORD *)v7 + 3) = v12;
+        *a3 = v14;
+      }
+    }
+    ExReleaseResourceLite(*((PERESOURCE *)v7 + 4));
+    KeLeaveCriticalRegion();
+  }
+  else
+  {
+    return (unsigned int)-1073741823;
+  }
+  return (unsigned int)v13;
+}

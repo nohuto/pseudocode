@@ -1,0 +1,13 @@
+/*
+ * XREFs of ??1VIDMM_RESOURCE_POOL_ADAPTER_INFO@@QEAA@XZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Clear@?$NonPagedPoolZeroedArray@UVIDMM_SEGMENT_GROUP_STATE@@$00$0GCDBGJFG@@@QEAAXXZ
+ */
+
+void __fastcall VIDMM_RESOURCE_POOL_ADAPTER_INFO::~VIDMM_RESOURCE_POOL_ADAPTER_INFO(
+        VIDMM_RESOURCE_POOL_ADAPTER_INFO *this)
+{
+  NonPagedPoolZeroedArray<VIDMM_SEGMENT_GROUP_STATE,1,1647405398>::Clear((__int64)this + 24);
+}

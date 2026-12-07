@@ -1,0 +1,20 @@
+/*
+ * XREFs of ??_GVIDMM_LINEAR_POOL@@QEAAPEAXI@Z
+ * Callers:
+ *     ??1VIDMM_SEGMENT@@UEAA@XZ
+ *     ?AllocateBlock@VIDMM_PROCESS_HEAP@@AEAAJ_KKW4_VIDMM_PROCESS_HEAP_MAPPING@@PEAPEAU_VIDMM_PROCESS_HEAP_BLOCK@@E@Z
+ *     ?DeInitPhysicalHeap@VIDMM_GLOBAL@@CAXXZ
+ *     ?FreeBlock@VIDMM_PROCESS_HEAP@@AEAAXPEAU_VIDMM_PROCESS_HEAP_BLOCK@@@Z
+ * Callees:
+ *     ??1VIDMM_LINEAR_POOL@@QEAA@XZ
+ */
+
+VIDMM_LINEAR_POOL *__fastcall VIDMM_LINEAR_POOL::`scalar deleting destructor'(VIDMM_LINEAR_POOL *P)
+{
+  VIDMM_LINEAR_POOL::~VIDMM_LINEAR_POOL(P);
+  if ( P )
+  {
+    ExFreePoolWithTag(P, 0);
+  }
+  return P;
+}

@@ -1,0 +1,78 @@
+/*
+ * XREFs of _dynamic_atexit_destructor_for__Windows::Data::Input::RadialControllerTool::Schema::s_toolId_metadata__
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z
+ *     ??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PEAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@std@@@std@@QEAAXAEAV?$allocator@U?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PEAX@std@@@1@PEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PEAX@1@@Z
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z
+ *     ?_Adjust_manually_vector_aligned@std@@YAXAEAPEAXAEA_K@Z
+ *     ?OnAsyncInitComplete@?$CSingletonHelper@W4PenCommandsSyncShellArgs@PenSettings@SystemSettings@@@DataModel@SystemSettings@@MEAAXXZ
+ */
+
+void dynamic_atexit_destructor_for__Windows::Data::Input::RadialControllerTool::Schema::s_toolId_metadata__()
+{
+  void *v0; // rcx
+  void *v1; // rcx
+  void *v2; // rcx
+  unsigned __int64 v3; // [rsp+30h] [rbp+10h] BYREF
+  void *Block; // [rsp+38h] [rbp+18h] BYREF
+
+  if ( (unsigned __int64)qword_180430F08 > 7 )
+  {
+    std::_Deallocate<16,0>((void *)qword_180430EF0, 2 * qword_180430F08 + 2);
+  }
+  unk_180430F00 = _mm_load_si128((const __m128i *)&_xmm);
+  LOWORD(qword_180430EF0) = 0;
+  SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::PenSettings::PenCommandsSyncShellArgs>::OnAsyncInitComplete(&qword_180430EF0);
+  if ( (unsigned __int64)qword_180430EE8 > 0xF )
+  {
+    v0 = (void *)qword_180430ED0;
+    v3 = qword_180430EE8 + 1;
+    Block = (void *)qword_180430ED0;
+    if ( (unsigned __int64)(qword_180430EE8 + 1) >= 0x1000 )
+    {
+      std::_Adjust_manually_vector_aligned(&Block, &v3);
+      v0 = Block;
+    }
+    operator delete(v0);
+  }
+  unk_180430EE0 = _mm_load_si128((const __m128i *)&_xmm);
+  LOBYTE(qword_180430ED0) = 0;
+  SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::PenSettings::PenCommandsSyncShellArgs>::OnAsyncInitComplete(&qword_180430ED0);
+  std::_Tree_val<std::_Tree_simple_types<std::pair<std::string const,std::string>>>::_Erase_tree<std::allocator<std::_Tree_node<std::pair<std::string const,std::string>,void *>>>(
+    (__int64)&qword_180430EA0,
+    (__int64)&qword_180430EA0,
+    *((__int64 **)qword_180430EA0 + 1));
+  operator delete(qword_180430EA0);
+  if ( (unsigned __int64)qword_180430E98 > 0xF )
+  {
+    v1 = (void *)qword_180430E80;
+    v3 = qword_180430E98 + 1;
+    Block = (void *)qword_180430E80;
+    if ( (unsigned __int64)(qword_180430E98 + 1) >= 0x1000 )
+    {
+      std::_Adjust_manually_vector_aligned(&Block, &v3);
+      v1 = Block;
+    }
+    operator delete(v1);
+  }
+  unk_180430E90 = _mm_load_si128((const __m128i *)&_xmm);
+  LOBYTE(qword_180430E80) = 0;
+  SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::PenSettings::PenCommandsSyncShellArgs>::OnAsyncInitComplete(&qword_180430E80);
+  if ( (unsigned __int64)qword_180430E78 > 0xF )
+  {
+    v2 = (void *)Windows::Data::Input::RadialControllerTool::Schema::s_toolId_metadata;
+    v3 = qword_180430E78 + 1;
+    Block = (void *)Windows::Data::Input::RadialControllerTool::Schema::s_toolId_metadata;
+    if ( (unsigned __int64)(qword_180430E78 + 1) >= 0x1000 )
+    {
+      std::_Adjust_manually_vector_aligned(&Block, &v3);
+      v2 = Block;
+    }
+    operator delete(v2);
+  }
+  unk_180430E70 = _mm_load_si128((const __m128i *)&_xmm);
+  LOBYTE(Windows::Data::Input::RadialControllerTool::Schema::s_toolId_metadata) = 0;
+  SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::PenSettings::PenCommandsSyncShellArgs>::OnAsyncInitComplete(&Windows::Data::Input::RadialControllerTool::Schema::s_toolId_metadata);
+}

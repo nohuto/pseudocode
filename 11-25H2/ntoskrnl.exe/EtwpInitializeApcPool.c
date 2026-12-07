@@ -1,0 +1,28 @@
+/*
+ * XREFs of EtwpInitializeApcPool
+ * Callers:
+ *     EtwpInitLoggerContext
+ *     EtwpUpdateContextRegisterTraceEvents
+ * Callees:
+ *     InitializeSListHead
+ */
+
+void *__fastcall EtwpInitializeApcPool(__int64 a1, __int64 a2, int a3, int a4)
+{
+  void *result; // rax
+
+  *(_QWORD *)(a1 + 8) = 0LL;
+  InitializeSListHead((PSLIST_HEADER)(a1 + 16));
+  InitializeSListHead((PSLIST_HEADER)(a1 + 32));
+  *(_DWORD *)(a1 + 168) = a3;
+  result = &EtwpApcPoolDpc;
+  *(_DWORD *)(a1 + 172) = a4;
+  *(_QWORD *)(a1 + 120) = &EtwpApcPoolDpc;
+  *(_DWORD *)(a1 + 96) = 275;
+  *(_QWORD *)(a1 + 128) = 0LL;
+  *(_QWORD *)(a1 + 152) = 0LL;
+  *(_QWORD *)(a1 + 112) = 0LL;
+  *(_QWORD *)a1 = a2;
+  *(_BYTE *)(a1 + 97) = 2;
+  return result;
+}

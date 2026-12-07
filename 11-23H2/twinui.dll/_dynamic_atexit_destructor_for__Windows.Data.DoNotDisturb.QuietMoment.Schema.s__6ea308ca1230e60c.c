@@ -1,0 +1,12 @@
+/*
+ * XREFs of _dynamic_atexit_destructor_for__Windows::Data::DoNotDisturb::QuietMoment::Schema::s_shouldShowActiveToast_metadata__
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1Metadata@bond@@QEAA@XZ
+ */
+
+void dynamic_atexit_destructor_for__Windows::Data::DoNotDisturb::QuietMoment::Schema::s_shouldShowActiveToast_metadata__()
+{
+  bond::Metadata::~Metadata((bond::Metadata *)Windows::Data::DoNotDisturb::QuietMoment::Schema::s_shouldShowActiveToast_metadata);
+}

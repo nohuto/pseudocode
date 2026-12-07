@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?OnKeyDown@CDefView@@UEAAJI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CDefView::OnKeyDown(CDefView *this, int a2)
+{
+  if ( a2 == 27 && (*((_BYTE *)this + 536) & 4) != 0 )
+  {
+    OleSetClipboard(0LL);
+  }
+  return 1LL;
+}

@@ -1,0 +1,43 @@
+/*
+ * XREFs of ?RuntimeClassInitialize@CTrayBatteryFlyoutExperienceManager@@QEAAJPEAUIServiceProvider@@@Z
+ * Callers:
+ *     ??$MakeAndInitialize@VCTrayBatteryFlyoutExperienceManager@@UIInspectable@@AEAPEAUIServiceProvider@@@Details@WRL@Microsoft@@YAJPEAPEAUIInspectable@@AEAPEAUIServiceProvider@@@Z
+ * Callees:
+ *     ??4?$ComPtr@UIUnknown@@@WRL@Microsoft@@QEAAAEAV012@PEAUIUnknown@@@Z
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     BaseTrayFlyoutExperienceManager_CreateInstance
+ */
+
+__int64 __fastcall CTrayBatteryFlyoutExperienceManager::RuntimeClassInitialize(
+        CTrayBatteryFlyoutExperienceManager *this,
+        struct IServiceProvider *a2)
+{
+  _QWORD *v2; // rsi
+  int Instance; // eax
+  unsigned int v6; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  v2 = (_QWORD *)((char *)this + 48);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 6);
+  Instance = BaseTrayFlyoutExperienceManager_CreateInstance(
+               (__int64)a2,
+               (__int64)L"Windows.Internal.ShellExperience.TrayBatteryFlyout",
+               v2);
+  v6 = Instance;
+  if ( Instance >= 0 )
+  {
+    *(_BYTE *)(*v2 + 465LL) = 1;
+    Microsoft::WRL::ComPtr<IUnknown>::operator=((__int64 *)this + 7, (__int64)this);
+    return 0LL;
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      47LL,
+      (__int64)"shell\\twinui\\experiencemanagers\\lib\\traybatteryflyoutexperience.cpp",
+      (const char *)(unsigned int)Instance);
+    return v6;
+  }
+}

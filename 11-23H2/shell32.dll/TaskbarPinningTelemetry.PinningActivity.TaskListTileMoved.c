@@ -1,0 +1,90 @@
+/*
+ * XREFs of ?TaskListTileMoved@PinningActivity@TaskbarPinningTelemetry@@QEAAXPEBGW4PINNEDLISTMODIFYCALLER@@@Z
+ * Callers:
+ *     ?InternalModify@CPinnedList@@IEAAJPEBU_ITEMIDLIST_ABSOLUTE@@0W4PINNEDLISTMODIFYCALLER@@W4PinnedListModifyFlags@@@Z
+ * Callees:
+ *     ??$Write@U?$_tlgWrapSz@G@@U1@U1@U?$_tlgWrapperByVal@$03@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwEventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapSz@G@@33AEBU?$_tlgWrapperByVal@$03@@@Z
+ *     ??1?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@wil@@QEAA@XZ
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ
+ *     ?CensorAppIdBuffer@AppIdCensorUtility@LoggingUtil@@SAJPEBGPEAPEAG@Z
+ *     ?CensorUnescapedUrl@AppIdCensorUtility@LoggingUtil@@SAXPEBG0PEAPEAG@Z
+ *     ?get@?$static_lazy@VTaskbarLogging@@@details@wil@@QEAAPEAVTaskbarLogging@@P6AXXZ@Z
+ *     ?GetSecondaryTileLaunchArguments@TaskbarTelemetryHelper@@YAJPEBGPEAPEAG11@Z
+ *     __security_check_cookie
+ *     _tlgKeywordOn
+ */
+
+// Hidden C++ exception states: #wind=7
+void __fastcall TaskbarPinningTelemetry::PinningActivity::TaskListTileMoved(__int64 a1, WCHAR *a2, int a3)
+{
+  const unsigned __int16 *v6; // rcx
+  __int64 v7; // rcx
+  _DWORD *v8; // rcx
+  __int64 v9; // rcx
+  __int64 v10; // r9
+  __int64 v11; // [rsp+40h] [rbp-49h] BYREF
+  __int64 v12; // [rsp+48h] [rbp-41h] BYREF
+  __int64 v13; // [rsp+50h] [rbp-39h] BYREF
+  __int64 v14; // [rsp+58h] [rbp-31h] BYREF
+  unsigned __int16 *v15; // [rsp+60h] [rbp-29h] BYREF
+  unsigned __int16 *v16; // [rsp+68h] [rbp-21h] BYREF
+  __int64 v17; // [rsp+70h] [rbp-19h]
+  __int64 v18; // [rsp+78h] [rbp-11h]
+  unsigned __int16 *v19; // [rsp+80h] [rbp-9h] BYREF
+  __int64 v20; // [rsp+88h] [rbp-1h]
+  __int64 v21; // [rsp+90h] [rbp+7h]
+  unsigned __int16 *v22; // [rsp+98h] [rbp+Fh] BYREF
+  __int64 v23; // [rsp+A0h] [rbp+17h]
+  __int64 v24; // [rsp+A8h] [rbp+1Fh]
+
+  v22 = 0LL;
+  v23 = 0LL;
+  v24 = 0LL;
+  v19 = 0LL;
+  v20 = 0LL;
+  v21 = 0LL;
+  v16 = 0LL;
+  v17 = 0LL;
+  v18 = 0LL;
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v16);
+  v17 = -1LL;
+  v18 = -1LL;
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v19);
+  v20 = -1LL;
+  v21 = -1LL;
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v22);
+  v23 = -1LL;
+  v24 = -1LL;
+  v15 = 0LL;
+  if ( (int)TaskbarTelemetryHelper::GetSecondaryTileLaunchArguments(a2, (unsigned __int16 *)&v22, &v19, &v16) < 0 )
+  {
+    LoggingUtil::AppIdCensorUtility::CensorAppIdBuffer(a2, &v15);
+  }
+  else
+  {
+    LoggingUtil::AppIdCensorUtility::CensorUnescapedUrl(v6, v22, &v15);
+  }
+  v8 = (_DWORD *)wil::details::static_lazy<TaskbarLogging>::get(
+                   v7,
+                   (void (__cdecl *)())_lambda_fb11ae61ca52cbbca3d237d126ab4bed_::_lambda_invoker_cdecl_)[1];
+  if ( *v8 > 5u && tlgKeywordOn((__int64)v8, 0x200000000000LL) )
+  {
+    LODWORD(v11) = a3;
+    v12 = (__int64)v16;
+    v13 = (__int64)v19;
+    v14 = (__int64)v15;
+    _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwEventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>>(
+      v9,
+      (unsigned __int8 *)dword_18075E237,
+      (const GUID *)(*(_QWORD *)(a1 + 48) + 8LL),
+      v10,
+      (const WCHAR **)&v14,
+      (const WCHAR **)&v13,
+      (const WCHAR **)&v12,
+      (__int64)&v11);
+  }
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)&v15);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v16);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v19);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v22);
+}

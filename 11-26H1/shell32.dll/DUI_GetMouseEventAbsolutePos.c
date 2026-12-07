@@ -1,0 +1,44 @@
+/*
+ * XREFs of ?DUI_GetMouseEventAbsolutePos@@YAJPEAVElement@DirectUI@@PEBUtagPOINT@@PEAU3@@Z
+ * Callers:
+ *     ?_LaunchContextMenu@CPreviewBackground@@AEAAXPEBUMouseEvent@DirectUI@@@Z
+ *     ?_LaunchContextMenu@CPreviewThumbnailInner@@AEAAJPEBUMouseEvent@DirectUI@@@Z
+ *     ?OnEvent@CControlPanelCategoryModuleInner@@UEAAXPEAUEvent@DirectUI@@@Z
+ * Callees:
+ *     ?DUI_GetElementRootHWND@@YAJPEAVElement@DirectUI@@PEAPEAUHWND__@@@Z
+ *     __security_check_cookie
+ *     ResultFromLastError
+ */
+
+__int64 __fastcall DUI_GetMouseEventAbsolutePos(
+        struct DirectUI::Element *a1,
+        const struct tagPOINT *a2,
+        struct tagPOINT *a3)
+{
+  int ElementRootHWND; // edx
+  HWND hWnd[2]; // [rsp+20h] [rbp-38h] BYREF
+  tagRECT Rect; // [rsp+30h] [rbp-28h] BYREF
+
+  *a3 = 0LL;
+  hWnd[0] = 0LL;
+  ElementRootHWND = DUI_GetElementRootHWND(a1, hWnd);
+  if ( ElementRootHWND >= 0 )
+  {
+    Rect = 0LL;
+    if ( GetWindowRect(hWnd[0], &Rect) )
+    {
+      *(_OWORD *)hWnd = 0LL;
+      ElementRootHWND = DirectUI::Element::GetRootRelativeBounds((__int64)a1, (__int64)hWnd);
+      if ( ElementRootHWND >= 0 )
+      {
+        a3->x = Rect.left + LODWORD(hWnd[0]) + a2->x;
+        a3->y = Rect.top + HIDWORD(hWnd[0]) + a2->y;
+      }
+    }
+    else
+    {
+      return (unsigned int)ResultFromLastError();
+    }
+  }
+  return (unsigned int)ElementRootHWND;
+}

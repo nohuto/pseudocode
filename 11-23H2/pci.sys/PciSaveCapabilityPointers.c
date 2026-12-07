@@ -1,0 +1,196 @@
+/*
+ * XREFs of PciSaveCapabilityPointers
+ * Callers:
+ *     PciProcessNewDevice
+ * Callees:
+ *     __security_check_cookie
+ *     _guard_dispatch_icall_nop
+ *     Feature_629039417__private_IsEnabledDeviceUsage
+ *     PciReadDeviceConfig
+ */
+
+__int64 __fastcall PciSaveCapabilityPointers(__int64 a1, RTL_BITMAP *a2)
+{
+  unsigned __int8 v5; // r15
+  unsigned int v6; // r8d
+  unsigned __int8 v7; // al
+  unsigned __int8 v8; // al
+  unsigned int v9; // eax
+  ULONG v10; // edi
+  unsigned int v11; // ecx
+  _WORD *v12; // rax
+  int v13; // eax
+  ULONG v14; // edx
+  ULONG v15; // r8d
+  unsigned __int16 v16; // bx
+  __int64 (__fastcall *v17)(__int64, _QWORD); // rax
+  int IsEnabledDeviceUsage; // eax
+  unsigned __int8 v19[4]; // [rsp+20h] [rbp-30h] BYREF
+  unsigned __int8 v20[4]; // [rsp+24h] [rbp-2Ch] BYREF
+  unsigned __int8 v21[4]; // [rsp+28h] [rbp-28h] BYREF
+  int v22; // [rsp+2Ch] [rbp-24h] BYREF
+  __int64 v23; // [rsp+30h] [rbp-20h] BYREF
+  int v24; // [rsp+38h] [rbp-18h]
+
+  v19[0] = 0;
+  *(_WORD *)v20 = 0;
+  v23 = 0LL;
+  v24 = 0;
+  v22 = 0;
+  *(_WORD *)v21 = 0;
+  PciReadDeviceConfig(a1, v21, 6u, 2u);
+  if ( (v21[0] & 0x10) == 0 )
+  {
+    return 0LL;
+  }
+  if ( !*(_BYTE *)(a1 + 48) || *(_BYTE *)(a1 + 48) == 1 )
+  {
+    v6 = 52;
+    v5 = 64;
+  }
+  else
+  {
+    if ( *(_BYTE *)(a1 + 48) != 2 )
+    {
+      return 3221225485LL;
+    }
+    v5 = 72;
+    v6 = 20;
+  }
+  PciReadDeviceConfig(a1, v19, v6, 1u);
+  v7 = v19[0];
+  *(_BYTE *)(a1 + 50) = v19[0];
+  if ( !v7 )
+  {
+    return 0LL;
+  }
+  while ( 1 )
+  {
+    if ( v7 < v5 || (v7 & 3) != 0 || v7 == 0xFF )
+    {
+      return 3221225862LL;
+    }
+    PciReadDeviceConfig(a1, v20, v7, 2u);
+    if ( v20[0] == 1 )
+    {
+      *(_BYTE *)(a1 + 51) = v19[0];
+    }
+    else if ( v20[0] == 5 )
+    {
+      *(_BYTE *)(a1 + 56) = v19[0];
+    }
+    else if ( (unsigned int)v20[0] - 9 > 3 )
+    {
+      switch ( v20[0] )
+      {
+        case 2u:
+        case 0xEu:
+          *(_BYTE *)(a1 + 53) = v19[0];
+          break;
+        case 7u:
+          *(_BYTE *)(a1 + 54) = v19[0];
+          break;
+        case 8u:
+          if ( (int)EmClientQueryRuleState((__int64)&GUID_EM_CPU_TYPE_AMD, (__int64)&v22) >= 0 && v22 == 2 )
+          {
+            v9 = v19[0];
+            if ( !*(_BYTE *)(a1 + 58) )
+            {
+              *(_BYTE *)(a1 + 58) = v19[0];
+            }
+            PciReadDeviceConfig(a1, (unsigned __int8 *)&v23, v9, 4u);
+            if ( (WORD1(v23) & 0xF800) == 0xA800 )
+            {
+              *(_BYTE *)(a1 + 59) = v19[0];
+            }
+          }
+          break;
+        case 0xDu:
+          if ( *(_BYTE *)(a1 + 48) == 1 )
+          {
+            *(_BYTE *)(a1 + 52) = v19[0];
+          }
+          break;
+        case 0x10u:
+          *(_BYTE *)(a1 + 60) = v19[0];
+          break;
+        case 0x11u:
+          v8 = v19[0];
+          if ( (*(_QWORD *)(a1 + 1408) & 0x2000000000LL) != 0 )
+          {
+            v8 = 0;
+          }
+          *(_BYTE *)(a1 + 57) = v8;
+          break;
+        case 0x13u:
+          *(_BYTE *)(a1 + 55) = v19[0];
+          break;
+        case 0x15u:
+          *(_BYTE *)(a1 + 61) = v19[0];
+          break;
+        default:
+          break;
+      }
+    }
+    v10 = v19[0];
+    if ( !PciCfgManagedBySecurePci )
+    {
+      break;
+    }
+LABEL_44:
+    v7 = v20[1];
+    v19[0] = v20[1];
+    if ( !v20[1] )
+    {
+      return 0LL;
+    }
+  }
+  if ( (v19[0] & 3) == 0 )
+  {
+    v11 = 0;
+    v12 = &PciStandardCapabilityRegisters;
+    while ( *v12 != v20[0] )
+    {
+      ++v11;
+      v12 += 8;
+      if ( v11 >= 0xA )
+      {
+        goto LABEL_39;
+      }
+    }
+    v16 = v12[1];
+    if ( v16
+      || (v17 = (__int64 (__fastcall *)(__int64, _QWORD))*((_QWORD *)v12 + 1)) != 0LL && (v16 = v17(a1, v19[0])) != 0 )
+    {
+      IsEnabledDeviceUsage = Feature_629039417__private_IsEnabledDeviceUsage();
+      v14 = v10;
+      if ( !IsEnabledDeviceUsage )
+      {
+        v15 = v16;
+        goto LABEL_43;
+      }
+      if ( v10 < a2->SizeOfBitMap )
+      {
+        v15 = v16;
+        if ( v16 <= a2->SizeOfBitMap - v10 )
+        {
+          goto LABEL_43;
+        }
+      }
+    }
+    else
+    {
+LABEL_39:
+      v13 = Feature_629039417__private_IsEnabledDeviceUsage();
+      v14 = v10;
+      if ( !v13 || v10 < a2->SizeOfBitMap && a2->SizeOfBitMap - v10 >= 2 )
+      {
+        v15 = 2;
+LABEL_43:
+        RtlClearBits(a2, v14, v15);
+        goto LABEL_44;
+      }
+    }
+  }
+  return 3221225858LL;
+}

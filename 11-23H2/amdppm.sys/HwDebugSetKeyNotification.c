@@ -1,0 +1,65 @@
+/*
+ * XREFs of HwDebugSetKeyNotification
+ * Callers:
+ *     HwDebugInitializeRegistryDebugRegisters
+ * Callees:
+ *     WPP_RECORDER_SF_d
+ */
+
+__int64 __fastcall HwDebugSetKeyNotification(POBJECT_ATTRIBUTES ObjectAttributes)
+{
+  NTSTATUS v1; // eax
+  unsigned __int32 v2; // ebx
+  USHORT v3; // r9
+  __int64 CompletionFilter; // [rsp+28h] [rbp-30h]
+  ULONG Disposition; // [rsp+68h] [rbp+10h] BYREF
+
+  Disposition = 0;
+  if ( HwDiagnosticMonitor
+    || (unk_1C001AF40 = 0LL,
+        qword_1C001AF28[0] = 0LL,
+        unk_1C001AF38 = HwDebugRegistryHandlerWrapper,
+        v1 = ZwCreateKey(
+               &HwDiagnosticMonitor,
+               (ACCESS_MASK)KEY_ALL_ACCESS,
+               ObjectAttributes,
+               (ULONG)0,
+               0LL,
+               (ULONG)0,
+               &Disposition),
+        v2 = v1,
+        v1 >= 0) )
+  {
+    v1 = ZwNotifyChangeKey(
+           HwDiagnosticMonitor,
+           0LL,
+           (PIO_APC_ROUTINE)qword_1C001AF28,
+           (PVOID)1,
+           &stru_1C001AF48,
+           (ULONG)5,
+           1u,
+           0LL,
+           (ULONG)0,
+           1u);
+    v2 = v1;
+    if ( v1 < 0 && WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      v3 = 11;
+      goto LABEL_8;
+    }
+  }
+  else if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  {
+    v3 = 10;
+LABEL_8:
+    LODWORD(CompletionFilter) = v1;
+    WPP_RECORDER_SF_d(
+      WPP_GLOBAL_Control->AutoLogContext,
+      2u,
+      (ULONG)4,
+      v3,
+      (LPGUID)&WPP_b952c7c2e916330752044d57dc17ed95_Traceguids,
+      CompletionFilter);
+  }
+  return v2;
+}

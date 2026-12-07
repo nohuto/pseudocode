@@ -1,0 +1,29 @@
+/*
+ * XREFs of WPP_SF_D_IPV4_D
+ * Callers:
+ *     Ipv4pAddressInterface
+ *     Ipv4pUpdateDefaultGateway
+ * Callees:
+ *     _guard_dispatch_icall
+ */
+
+__int64 WPP_SF_D_IPV4_D(__int64 a1, unsigned __int16 a2, __int64 a3, int a4, __int64 a5, ...)
+{
+  int v6; // [rsp+88h] [rbp+20h] BYREF
+  va_list va; // [rsp+98h] [rbp+30h] BYREF
+
+  va_start(va, a5);
+  v6 = a4;
+  return pfnWppTraceMessage(
+           a1,
+           43LL,
+           &WPP_c47043a8b2f7325d7a0d993708d01039_Traceguids,
+           a2,
+           &v6,
+           4LL,
+           a5,
+           4LL,
+           (__int64 *)va,
+           4LL,
+           0LL);
+}

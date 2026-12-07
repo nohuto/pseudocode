@@ -1,0 +1,19 @@
+/*
+ * XREFs of AleProxiedEndpointRegisterForExitingEndpoint
+ * Callers:
+ *     <none>
+ * Callees:
+ *     AleAcquireEndpointLockEx
+ *     AleReleaseEndpointLock
+ */
+
+__int64 __fastcall AleProxiedEndpointRegisterForExitingEndpoint(KSPIN_LOCK *a1, __int64 a2)
+{
+  _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-28h] BYREF
+
+  memset(&LockHandle, 0, sizeof(LockHandle));
+  AleAcquireEndpointLockEx(a1, &LockHandle, "AleProxiedEndpointRegisterForExitingEndpoint");
+  *(_QWORD *)(a1[56] + 536) = a2;
+  AleReleaseEndpointLock((__int64)a1, &LockHandle);
+  return 0LL;
+}

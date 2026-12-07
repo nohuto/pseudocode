@@ -1,0 +1,127 @@
+/*
+ * XREFs of ?SetSpotlightSessionContextParameters@Personalization@SystemSettings@@YAJPEBG@Z
+ * Callers:
+ *     ?DoGenericAsyncWork@LockScreenOverlayEnabled@Personalization@SystemSettings@@EEAAXXZ
+ *     ?EnableLockScreenRotatingImages@LockScreenChooseBackgroundType@Personalization@SystemSettings@@AEAAJ_N@Z
+ * Callees:
+ *     ??$?0PEBG@HStringReference@Wrappers@WRL@Microsoft@@QEAA@AEBQEBGUDummy@Details@23@@Z
+ *     ??1?$com_ptr_t@VRadialControllerAvailableAppSetting@RadialControllerSettings@SystemSettings@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ
+ *     ?CreateReference@HStringReference@Wrappers@WRL@Microsoft@@AEAAXPEBGII@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=9
+__int64 __fastcall SystemSettings::Personalization::SetSpotlightSessionContextParameters(
+        const WCHAR *this,
+        const unsigned __int16 *a2)
+{
+  int ActivationFactory; // eax
+  unsigned int v3; // ebx
+  __int64 v4; // rbx
+  __int64 (__fastcall *v5)(__int64, __int64, __int64 **); // rdi
+  int v6; // eax
+  __int64 v7; // rax
+  int v8; // eax
+  __int64 v9; // rdx
+  __int64 v10; // rbx
+  __int64 (__fastcall *v11)(__int64, __int64, PVOID, _BYTE *); // rsi
+  PVOID Reserved1; // rdi
+  __int64 *v14; // [rsp+38h] [rbp-19h] BYREF
+  _BYTE v15[8]; // [rsp+40h] [rbp-11h] BYREF
+  __int64 v16; // [rsp+48h] [rbp-9h] BYREF
+  __int64 v17; // [rsp+50h] [rbp-1h] BYREF
+  const WCHAR *v18; // [rsp+58h] [rbp+7h] BYREF
+  HSTRING_HEADER hstringHeader; // [rsp+60h] [rbp+Fh] BYREF
+  __int64 v20; // [rsp+78h] [rbp+27h]
+  HSTRING_HEADER v21; // [rsp+80h] [rbp+2Fh] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+B0h] [rbp+5Fh]
+
+  v18 = this;
+  v17 = 0LL;
+  v20 = 0LL;
+  Microsoft::WRL::Wrappers::HStringReference::CreateReference(
+    &hstringHeader,
+    L"Windows.Services.TargetedContent.TargetedContentSubscription",
+    0x3Du,
+    0x3Cu);
+  ActivationFactory = RoGetActivationFactory(v20, (__int64)&GUID_faddfe80_360d_4916_b53c_7ea27090d02a, (__int64)&v17);
+  v3 = ActivationFactory;
+  if ( ActivationFactory >= 0 )
+  {
+    v14 = 0LL;
+    v4 = v17;
+    v5 = *(__int64 (__fastcall **)(__int64, __int64, __int64 **))(*(_QWORD *)v17 + 56LL);
+    v14 = 0LL;
+    v20 = 0LL;
+    Microsoft::WRL::Wrappers::HStringReference::CreateReference(&hstringHeader, L"LockScreen", 0xBu, 0xAu);
+    v6 = v5(v4, v20, &v14);
+    v3 = v6;
+    if ( v6 >= 0 )
+    {
+      v16 = 0LL;
+      v7 = *v14;
+      v16 = 0LL;
+      v8 = (*(__int64 (__fastcall **)(__int64 *, __int64 *))(v7 + 72))(v14, &v16);
+      v3 = v8;
+      if ( v8 >= 0 )
+      {
+        v10 = v16;
+        v11 = *(__int64 (__fastcall **)(__int64, __int64, PVOID, _BYTE *))(*(_QWORD *)v16 + 80LL);
+        Reserved1 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v21, &v18)[1].Reserved.Reserved1;
+        v20 = 0LL;
+        Microsoft::WRL::Wrappers::HStringReference::CreateReference(&hstringHeader, L"mode", 5u, 4u);
+        v8 = v11(v10, v20, Reserved1, v15);
+        v3 = v8;
+        if ( v8 >= 0 )
+        {
+          v8 = (*(__int64 (__fastcall **)(__int64 *))(*v14 + 88))(v14);
+          v3 = v8;
+          if ( v8 >= 0 )
+          {
+            wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>(&v16);
+            wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)&v14);
+            v3 = 0;
+            goto LABEL_14;
+          }
+          v9 = 154LL;
+        }
+        else
+        {
+          v9 = 153LL;
+        }
+      }
+      else
+      {
+        v9 = 151LL;
+      }
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        v9,
+        (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\lockscreencommon.cpp",
+        (const char *)(unsigned int)v8);
+      wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>(&v16);
+    }
+    else
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        149LL,
+        (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\lockscreencommon.cpp",
+        (const char *)(unsigned int)v6);
+    }
+    wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)&v14);
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      147LL,
+      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\lockscreencommon.cpp",
+      (const char *)(unsigned int)ActivationFactory);
+  }
+LABEL_14:
+  wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>(&v17);
+  return v3;
+}

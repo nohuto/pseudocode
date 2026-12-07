@@ -1,0 +1,14 @@
+/*
+ * XREFs of ?GetCurrentValue@CDefView@@UEAAJPEAUtagPROPVARIANT@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CDefView::GetCurrentValue(CDefView *this, struct tagPROPVARIANT *a2)
+{
+  *(_OWORD *)&a2->vt = 0LL;
+  a2->bstrblobVal.pData = 0LL;
+  return 1LL;
+}

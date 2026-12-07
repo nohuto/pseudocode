@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?_CreateButton@CCommandModuleInner@@AEAAJPEAUIShellFolder@@PEFBU_ITEMID_CHILD@@PEBUExplorerCommandItem@@PEAVElement@DirectUI@@PEAKPEAPEAV56@@Z
+ * Callers:
+ *     ?_InsertBackgroundTaskButton@CCommandModuleInner@@AEAAXPEBUExplorerCommandItem@@I@Z
+ * Callees:
+ *     ?_CreateCustomElement@CCommandModuleInner@@AEAAJIPEAVElement@DirectUI@@PEAKPEAPEAV23@@Z
+ *     ?_CreateSplitButton@CCommandModuleInner@@AEAAJPEAUIShellFolder@@PEFBU_ITEMID_CHILD@@PEBUExplorerCommandItem@@PEAVElement@DirectUI@@PEAKPEAPEAV56@@Z
+ */
+
+__int64 __fastcall CCommandModuleInner::_CreateButton(
+        IUnknown **this,
+        IUnknown *a2,
+        const struct _ITEMID_CHILD *a3,
+        const struct ExplorerCommandItem *a4,
+        struct DirectUI::Element **a5,
+        unsigned int *a6,
+        struct DirectUI::Element **a7)
+{
+  __int64 v7; // rax
+
+  v7 = *(_QWORD *)a4 - UICID_ViewControl;
+  if ( *(_QWORD *)a4 == UICID_ViewControl )
+  {
+    v7 = *((_QWORD *)a4 + 1) - 0x5DF50B99758F1D83LL;
+  }
+  if ( v7 )
+  {
+    return CCommandModuleInner::_CreateSplitButton(this, a2, a3, a4, (struct DirectUI::Element *)a5, a6, a7);
+  }
+  else
+  {
+    return CCommandModuleInner::_CreateCustomElement(
+             this,
+             (__int64)a2,
+             (struct DirectUI::Element *)a5,
+             (unsigned int *)a4,
+             a7);
+  }
+}

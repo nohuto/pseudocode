@@ -1,0 +1,96 @@
+/*
+ * XREFs of KRegKey::QueryValueBlob__lambda_bc7a44a56f15b2257a2340eb3a455b3d___
+ * Callers:
+ *     ?ReadBoolean@NetSetupPropertyBag@@QEAAJAEBU_NETSETUPPROPKEY@@AEA_N@Z
+ * Callees:
+ *     ??$reset@PEAE@?$unique_ptr@$$BY0A@EU?$default_delete@$$BY0A@E@wistd@@@wistd@@QEAAXPEAE@Z
+ *     ??_V@YAXPEAX@Z
+ *     __security_check_cookie
+ *     memset
+ */
+
+NTSTATUS __fastcall KRegKey::QueryValueBlob__lambda_bc7a44a56f15b2257a2340eb3a455b3d___(
+        HANDLE *a1,
+        UNICODE_STRING *a2,
+        char *a3)
+{
+  HANDLE v6; // rcx
+  PVOID v7; // rbx
+  _BYTE *v8; // rsi
+  NTSTATUS result; // eax
+  PVOID Pool2; // rax
+  NTSTATUS v11; // esi
+  void *v12; // rcx
+  char v13; // dl
+  int v14; // edi
+  ULONG ResultLength; // [rsp+30h] [rbp-138h] BYREF
+  PVOID v16; // [rsp+38h] [rbp-130h] BYREF
+  _BYTE KeyValueInformation[256]; // [rsp+40h] [rbp-128h] BYREF
+
+  memset(KeyValueInformation, 0, sizeof(KeyValueInformation));
+  v6 = *a1;
+  v7 = 0LL;
+  v16 = 0LL;
+  ResultLength = 0;
+  v8 = KeyValueInformation;
+  result = ZwQueryValueKey(v6, a2, KeyValuePartialInformation, KeyValueInformation, 0x100u, &ResultLength);
+  if ( result == STATUS_BUFFER_OVERFLOW )
+  {
+    Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, ResultLength, 'niBR');
+    wistd::unique_ptr<unsigned char [0],wistd::default_delete<unsigned char [0]>>::reset<unsigned char *>(&v16, Pool2);
+    v7 = v16;
+    if ( !v16 )
+    {
+      return STATUS_INSUFFICIENT_RESOURCES;
+    }
+    v11 = ZwQueryValueKey(*a1, a2, KeyValuePartialInformation, v16, ResultLength, &ResultLength);
+    v12 = v7;
+    if ( v11 < 0 )
+    {
+      operator delete[](v7);
+      return v11;
+    }
+    v8 = v7;
+  }
+  else
+  {
+    v12 = 0LL;
+    if ( result < 0 )
+    {
+      return result;
+    }
+  }
+  if ( *((_DWORD *)v8 + 1) != -65519 )
+  {
+    if ( v12 )
+    {
+      operator delete[](v12);
+    }
+    return STATUS_OBJECT_TYPE_MISMATCH;
+  }
+  v13 = 1;
+  if ( *((_DWORD *)v8 + 2) != 1 )
+  {
+    goto LABEL_13;
+  }
+  if ( !v8[12] )
+  {
+    v13 = 0;
+    goto LABEL_18;
+  }
+  if ( v8[12] == 1 )
+  {
+LABEL_18:
+    *a3 = v13;
+    v14 = 0;
+    goto LABEL_19;
+  }
+LABEL_13:
+  v14 = -1073741762;
+LABEL_19:
+  if ( v7 )
+  {
+    operator delete[](v7);
+  }
+  return v14;
+}

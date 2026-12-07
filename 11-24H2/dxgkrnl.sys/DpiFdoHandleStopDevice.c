@@ -1,0 +1,195 @@
+/*
+ * XREFs of DpiFdoHandleStopDevice
+ * Callers:
+ *     DpiFdoHandleRemoveDevice
+ *     DpiFdoHandleSurpriseRemoval
+ * Callees:
+ *     ??1CDisplayScenarioContextScope@@QEAA@XZ
+ *     ?AcquireMiniportListMutex@@YAXXZ
+ *     ?ContextScopeConstructor@CDisplayScenarioContextScope@@QEAAXPEBU_GUID@@II@Z
+ *     ?ReleaseMiniportListMutex@@YAXXZ
+ *     DpiCheckForOutstandingD3Requests
+ *     DpiEnableD3Requests
+ *     DpiEnableMsBddFallbackDriver
+ *     DpiFdoCloseDeviceFileObject
+ *     DpiFdoIsMsBddAnchoredDevice
+ *     DpiFdoIsPostDevice
+ *     DpiFdoStopAdapter
+ *     DpiFdoStopMiracastSession
+ *     DpiLdaStopAllAdaptersInChain
+ *     DpiPnpEnableVga
+ *     DpiRemoveAdapter
+ *     DpiRequestIoPowerState
+ *     DxgkCompletePnPTransition
+ *     DxgkLogInternalTriageEvent
+ *     DxgkMiracastQueryMiracastSupportInternal
+ *     DxgkStartPnPTransition
+ */
+
+__int64 __fastcall DpiFdoHandleStopDevice(struct _DEVICE_OBJECT *a1, _IRP *a2)
+{
+  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v4; // r15
+  __int64 DeviceExtension; // rbx
+  __int64 v6; // rdi
+  NTSTATUS v7; // r12d
+  struct _PNP_TRANS_TOKEN *started; // r14
+  char v9; // r13
+  __int64 v10; // r8
+  __int64 v11; // rax
+  void *v12; // rcx
+  int v13; // eax
+  __int64 v14; // rcx
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
+  __int64 v16; // rcx
+  _BYTE v18[8]; // [rsp+50h] [rbp-38h] BYREF
+  struct _DXGK_DISPLAY_SCENARIO_CONTEXT *v19; // [rsp+58h] [rbp-30h]
+  LARGE_INTEGER v20; // [rsp+90h] [rbp+8h] BYREF
+
+  v18[0] = 0;
+  CDisplayScenarioContextScope::ContextScopeConstructor((CDisplayScenarioContextScope *)v18, 0LL, 5u, 0);
+  v4 = v19;
+  DeviceExtension = (__int64)a1->DeviceExtension;
+  v20.QuadPart = -300000000LL;
+  v6 = 0LL;
+  v7 = 0;
+  started = 0LL;
+  v9 = 0;
+  DpiFdoStopMiracastSession((__int64)a1, 1, &v20, 0x82u);
+  AcquireMiniportListMutex();
+  KeEnterCriticalRegion();
+  if ( *(_BYTE *)(DeviceExtension + 484) )
+  {
+    DpiCheckForOutstandingD3Requests(DeviceExtension);
+  }
+  ExAcquireResourceExclusiveLite(*(PERESOURCE *)(DeviceExtension + 168), 1u);
+  if ( !*(_DWORD *)(DeviceExtension + 504) || *(_BYTE *)(DeviceExtension + 508) )
+  {
+    if ( *(_DWORD *)(DeviceExtension + 16) == 1953656900 && *(_DWORD *)(DeviceExtension + 20) == 2 )
+    {
+      v6 = DeviceExtension;
+    }
+  }
+  else
+  {
+    v11 = *(_QWORD *)(DeviceExtension + 2832);
+    if ( v11 )
+    {
+      v6 = *(_QWORD *)(v11 + 64);
+    }
+  }
+  if ( *(_DWORD *)(DeviceExtension + 240) == 2 )
+  {
+    v9 = 1;
+    if ( (unsigned int)(*(_DWORD *)(DeviceExtension + 236) - 5) <= 1 )
+    {
+      started = (struct _PNP_TRANS_TOKEN *)DxgkStartPnPTransition(0LL, 0x200000000LL);
+      if ( !started )
+      {
+        WdLogSingleEntry1(6LL, -1073741670LL);
+        WdLogGlobalForLineNumber = 8031;
+      }
+    }
+  }
+  if ( *(_DWORD *)(DeviceExtension + 236) == 6 && v6 )
+  {
+    if ( *(_BYTE *)(v6 + 480) )
+    {
+      if ( *(_DWORD *)(v6 + 4120) != 3 && *(_QWORD *)(v6 + 4032) )
+      {
+        DpiRemoveAdapter(v6, 0, 0, 1);
+        *(_DWORD *)(v6 + 4120) = 3;
+      }
+    }
+    else
+    {
+      DpiRequestIoPowerState(*(_QWORD *)(v6 + 24), 3, v10, 0);
+    }
+  }
+  if ( *(_DWORD *)(DeviceExtension + 504) )
+  {
+    DpiLdaStopAllAdaptersInChain(a1, v4);
+  }
+  else if ( *(_DWORD *)(DeviceExtension + 240) == 2 )
+  {
+    DpiFdoStopAdapter(a1, v4);
+  }
+  DpiFdoCloseDeviceFileObject(DeviceExtension);
+  v12 = *(void **)(DeviceExtension + 1312);
+  if ( v12 )
+  {
+    ExFreePoolWithTag(v12, 0);
+    *(_QWORD *)(DeviceExtension + 1312) = 0LL;
+  }
+  if ( *(_DWORD *)(DeviceExtension + 236) != 4 )
+  {
+    *(_DWORD *)(DeviceExtension + 4LL * (*(_DWORD *)(DeviceExtension + 276) & 7) + 244) = *(_DWORD *)(DeviceExtension + 240);
+    v13 = *(_DWORD *)(DeviceExtension + 236);
+    ++*(_DWORD *)(DeviceExtension + 276);
+    *(_DWORD *)(DeviceExtension + 240) = v13;
+    *(_DWORD *)(DeviceExtension + 236) = 4;
+  }
+  WdLogSingleEntry1(4LL, (__int64)a1);
+  WdLogGlobalForLineNumber = 8128;
+  if ( *(_BYTE *)(DeviceExtension + 484) )
+  {
+    DpiEnableD3Requests(*(_QWORD *)(DeviceExtension + 24));
+  }
+  ExReleaseResourceLite(*(PERESOURCE *)(DeviceExtension + 168));
+  KeLeaveCriticalRegion();
+  if ( (unsigned int)(*(_DWORD *)(DeviceExtension + 240) - 5) <= 1 )
+  {
+    if ( v9 )
+    {
+      if ( DpiFdoIsMsBddAnchoredDevice((__int64)a1) && dword_14016C320 == 2 )
+      {
+        DpiEnableMsBddFallbackDriver(started, v4);
+      }
+      if ( v6 && *(_BYTE *)(v6 + 2847) )
+      {
+        DxgkCompletePnPTransition(started);
+      }
+      else
+      {
+        DpiPnpEnableVga(1u, 0, (__int64)started, (__int64)v4);
+      }
+    }
+    if ( DpiFdoIsPostDevice((__int64)a1) )
+    {
+      qword_14016C1D0 = 0LL;
+    }
+    if ( DpiFdoIsMsBddAnchoredDevice(v14) )
+    {
+      qword_14016C278 = 0LL;
+    }
+  }
+  ReleaseMiniportListMutex();
+  DxgkMiracastQueryMiracastSupportInternal(0LL);
+  CurrentStackLocation = a2->Tail.Overlay.CurrentStackLocation;
+  if ( CurrentStackLocation->MinorFunction == 4 )
+  {
+    ++a2->CurrentLocation;
+    a2->Tail.Overlay.CurrentStackLocation = CurrentStackLocation + 1;
+    a2->IoStatus.Status = 0;
+    v7 = IofCallDriver(*(PDEVICE_OBJECT *)(DeviceExtension + 160), a2);
+  }
+  if ( v6 )
+  {
+    v16 = *(_QWORD *)(v6 + 4032);
+  }
+  else
+  {
+    v16 = 0LL;
+  }
+  DxgkLogInternalTriageEvent(
+    v16,
+    131078LL,
+    0xFFFFFFFFLL,
+    L"Adapter StopDevice has completed with status %1",
+    v7,
+    0LL,
+    0LL,
+    0LL,
+    0LL);
+  CDisplayScenarioContextScope::~CDisplayScenarioContextScope((CDisplayScenarioContextScope *)v18);
+  return (unsigned int)v7;
+}

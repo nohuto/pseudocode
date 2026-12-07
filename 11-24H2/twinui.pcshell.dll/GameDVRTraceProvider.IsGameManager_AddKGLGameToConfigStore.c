@@ -1,0 +1,42 @@
+/*
+ * XREFs of ?IsGameManager_AddKGLGameToConfigStore@GameDVRTraceProvider@@SAXPEBG000@Z
+ * Callers:
+ *     ?SendAddGameToConfigStoreTelemetry@IsGameManager@@AEAAXK@Z
+ * Callees:
+ *     ??$Shell_IsGameManager_AddKGLGameToConfigStore@AEAPEBGAEAPEBGAEAPEBGAEAPEBG@GameDVRTraceProvider@@SAXAEAPEBG000@Z
+ *     ??0GameDVR_OutputDebug@@QEAA@PEBD@Z
+ *     ?OutputString@GameDVR_OutputDebug@@QEAAXXZ
+ *     ?StringCchPrintfExW@@YAJPEAG_KPEAPEAGPEA_KKPEBGZZ
+ *     __security_check_cookie
+ */
+
+void __fastcall GameDVRTraceProvider::IsGameManager_AddKGLGameToConfigStore(
+        const unsigned __int16 *a1,
+        const unsigned __int16 *a2,
+        const unsigned __int16 *a3,
+        const unsigned __int16 *a4)
+{
+  const WCHAR *v7; // [rsp+40h] [rbp-C0h] BYREF
+  const WCHAR *v8; // [rsp+50h] [rbp-B0h] BYREF
+  const WCHAR *v9; // [rsp+60h] [rbp-A0h] BYREF
+  const WCHAR *v10; // [rsp+70h] [rbp-90h] BYREF
+  wchar_t OutputString[1024]; // [rsp+80h] [rbp-80h] BYREF
+  STRSAFE_LPWSTR pszDest; // [rsp+880h] [rbp+780h] BYREF
+  unsigned __int64 v13; // [rsp+888h] [rbp+788h] BYREF
+
+  v9 = 0LL;
+  v10 = a1;
+  v8 = a3;
+  v7 = a4;
+  GameDVR_OutputDebug::GameDVR_OutputDebug(OutputString, "IsGameManager_AddKGLGameToConfigStore");
+  StringCchPrintfExW(pszDest, v13, &pszDest, &v13, 0, (wchar_t *)L"%S=\"%s\" ", "processName", a1, v7);
+  StringCchPrintfExW(pszDest, v13, &pszDest, &v13, 0, (wchar_t *)L"%S=\"%s\" ", "processArgs", 0LL);
+  StringCchPrintfExW(pszDest, v13, &pszDest, &v13, 0, (wchar_t *)L"%S=\"%s\" ", "processParentDir", a3);
+  StringCchPrintfExW(pszDest, v13, &pszDest, &v13, 0, (wchar_t *)L"%S=\"%s\" ", "processWorkingDir", a4);
+  GameDVR_OutputDebug::OutputString(OutputString);
+  GameDVRTraceProvider::Shell_IsGameManager_AddKGLGameToConfigStore<unsigned short const * &,unsigned short const * &,unsigned short const * &,unsigned short const * &>(
+    &v10,
+    &v9,
+    &v8,
+    &v7);
+}

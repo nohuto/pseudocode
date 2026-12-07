@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??1ECLIPOBJTMPIFNEEDED@@QEAA@XZ
+ * Callers:
+ *     ?vSpComposite@@YAXPEAVSPRITE@@PEAU_POINTL@@PEAU_SURFOBJ@@PEAU_RECTL@@@Z
+ *     ?vSpReadFromScreen@@YAXPEAU_SPRITESTATE@@PEAU_POINTL@@PEAU_SURFOBJ@@PEAU_RECTL@@@Z
+ *     ?vSpRedrawAreaExMirror@@YAXPEAU_SPRITESTATE@@PEAU_RECTL@@@Z
+ *     ?vSpWriteToExMirror@@YAXPEAU_SPRITESTATE@@PEAU_POINTL@@PEAU_SURFOBJ@@PEAU_RECTL@@@Z
+ *     ?vSpWriteToScreen@@YAXPEAU_SPRITESTATE@@PEAU_POINTL@@PEAU_SURFOBJ@@PEAU_RECTL@@@Z
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall ECLIPOBJTMPIFNEEDED::~ECLIPOBJTMPIFNEEDED(ECLIPOBJTMPIFNEEDED *this)
+{
+  if ( *((_DWORD *)this + 38) )
+  {
+    RGNOBJ::vDeleteRGNOBJ((__int64)this + 56);
+  }
+}

@@ -1,0 +1,18 @@
+/*
+ * XREFs of ?IconIsOnScreen@WorkspaceData@@QEBA_NUIconGridPosition@@W4SetIconFlags@@@Z
+ * Callers:
+ *     ?FixupShiftedLinkProblems@DesktopData@@QEAAJXZ
+ * Callees:
+ *     <none>
+ */
+
+bool __fastcall WorkspaceData::IconIsOnScreen(__int64 a1, float *a2)
+{
+  float v2; // xmm3_4
+
+  v2 = a2[1];
+  return *a2 >= 0.0
+      && (float)((float)((float)*(int *)(a1 + 24) + *(float *)(a1 + 32)) - 1.0) >= *a2
+      && v2 >= 0.0
+      && (float)((float)((float)*(int *)(a1 + 28) + *(float *)(a1 + 36)) - 1.0) >= v2;
+}

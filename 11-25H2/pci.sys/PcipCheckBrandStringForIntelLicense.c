@@ -1,0 +1,41 @@
+/*
+ * XREFs of PcipCheckBrandStringForIntelLicense
+ * Callers:
+ *     PcipInitializeIntelAzureLicenseStructures
+ * Callees:
+ *     <none>
+ */
+
+__int64 PcipCheckBrandStringForIntelLicense()
+{
+  PVOID Pool2; // rax
+  NTSTATUS v1; // ebx
+  ULONG ReturnLength; // [rsp+30h] [rbp+8h] BYREF
+
+  ReturnLength = 0;
+  PciCpuBrandString = 0LL;
+  if ( ZwQuerySystemInformation(SystemProcessorBrandString, 0LL, 0, &ReturnLength) == STATUS_INFO_LENGTH_MISMATCH
+    && ReturnLength )
+  {
+    Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, ReturnLength, 'BicP');
+    PciCpuBrandString = Pool2;
+    if ( Pool2 )
+    {
+      v1 = ZwQuerySystemInformation(SystemProcessorBrandString, Pool2, ReturnLength, &ReturnLength);
+      if ( v1 >= 0
+        && (ReturnLength < 0x19 || RtlCompareMemory("Intel(R) Xeon(R) Platinum", PciCpuBrandString, 0x19uLL) != 25) )
+      {
+        PciSkipIntelLicenseCheck = 1;
+      }
+    }
+    else
+    {
+      return (unsigned int)-1073741670;
+    }
+  }
+  else
+  {
+    return (unsigned int)-1073741823;
+  }
+  return (unsigned int)v1;
+}

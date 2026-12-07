@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?CloneLogicalCollection@@YAHPEAEKPEAKK@Z
+ * Callers:
+ *     ?BuildReportDescriptor@@YAHGGPEAUtagUSAGE_PROPERTIES@@KKPEAU_HIDP_DEVICE_DESC@@@Z
+ * Callees:
+ *     memmove
+ */
+
+__int64 __fastcall CloneLogicalCollection(unsigned __int8 *a1, __int64 a2, unsigned int *a3, unsigned int a4)
+{
+  int v6; // edi
+  __int64 v8; // rdx
+  __int64 v9; // rcx
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  unsigned int v12; // ebp
+  __int64 UserSessionState; // rax
+  __int64 v14; // rbx
+
+  v6 = a2;
+  if ( a4 <= *(_DWORD *)(W32GetUserSessionState(a1, a2) + 240) )
+  {
+    return 0LL;
+  }
+  v12 = a4 - *(_DWORD *)(W32GetUserSessionState(v9, v8) + 240) + 1;
+  if ( v6 - *a3 <= v12 )
+  {
+    return 0LL;
+  }
+  UserSessionState = W32GetUserSessionState(v11, v10);
+  v14 = *a3;
+  memmove(&a1[v14], &a1[*(unsigned int *)(UserSessionState + 240)], v12);
+  *a3 = v14 + v12;
+  return 1LL;
+}

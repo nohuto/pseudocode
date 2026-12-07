@@ -1,0 +1,95 @@
+/*
+ * XREFs of NvmeFabricControllerQueueSendAuthSuccess
+ * Callers:
+ *     NvmeFabricControllerQueueAuthenticate
+ * Callees:
+ *     memset_0
+ *     NvmeAdapterProcessControllerQueueRequestSync
+ *     NvmeControllerQueueIncrementProcessingCount
+ *     StorEtwNvmeControllerEvent
+ */
+
+__int64 __fastcall NvmeFabricControllerQueueSendAuthSuccess(__int64 a1, __int64 a2)
+{
+  __int64 v2; // r14
+  unsigned int v5; // r8d
+  unsigned int i; // ecx
+  __int64 v7; // rdx
+  __int64 v8; // rsi
+  _WORD *v9; // rbx
+  char v10; // r8
+  __int64 v11; // r9
+  __int64 v12; // rax
+  int v13; // r8d
+
+  v2 = *(_QWORD *)(a1 + 88);
+  if ( *(_BYTE *)(a2 + 2) == 40 )
+  {
+    v5 = *(_DWORD *)(a2 + 56);
+    if ( v5 )
+    {
+      for ( i = 0; i < v5; ++i )
+      {
+        v7 = *(unsigned int *)(a2 + 4LL * i + 120);
+        if ( (unsigned int)v7 >= 0x80 && (unsigned int)v7 < *(_DWORD *)(a2 + 16) )
+        {
+          v8 = a2 + v7;
+          if ( *(_DWORD *)(a2 + v7) == 67 )
+          {
+            goto LABEL_10;
+          }
+        }
+      }
+    }
+  }
+  v8 = 0LL;
+LABEL_10:
+  v9 = *(_WORD **)(a1 + 96);
+  memset_0((char *)v9 + 1577, 0, 0xFFFuLL);
+  v9[788] = 1025;
+  v9[790] = **(_WORD **)(a1 + 96);
+  memset_0((void *)(v8 + 16), 0, 0x40uLL);
+  *(_BYTE *)(v8 + 16) = 127;
+  *(_DWORD *)(v8 + 60) = 16;
+  *(_BYTE *)(v8 + 20) = 5;
+  *(_WORD *)(v8 + 57) = 257;
+  *(_BYTE *)(v8 + 59) = -23;
+  v12 = *(_QWORD *)(a1 + 96);
+  *(_DWORD *)(a2 + 60) = 16;
+  *(_QWORD *)(a2 + 64) = v12 + 1576;
+  *(_DWORD *)(a2 + 24) = 128;
+  *(_BYTE *)(v8 + 80) = 2;
+  *(_WORD *)(v8 + 82) = 2;
+  *(_WORD *)(v8 + 106) = *(_WORD *)(a1 + 136);
+  if ( *(_WORD *)(a1 + 136) )
+  {
+    NvmeControllerQueueIncrementProcessingCount(a1);
+  }
+  v13 = NvmeAdapterProcessControllerQueueRequestSync(a1, a2, v10, v11, 1, 0LL, 0LL, 0);
+  if ( v13 < 0 || *(_BYTE *)(a2 + 3) != 1 || (*(_WORD *)(v8 + 86) & 0xE00) != 0 || (*(_WORD *)(v8 + 86) & 0x1FE) != 0 )
+  {
+    StorEtwNvmeControllerEvent(
+      v2,
+      1,
+      2,
+      (__int64)L"Authentication send - success failed",
+      L"Status",
+      v13,
+      L"SrbStatus",
+      *(_BYTE *)(a2 + 3),
+      L"SCT",
+      ((unsigned __int64)*(unsigned __int16 *)(v8 + 86) >> 9) & 7,
+      L"SC",
+      (unsigned __int64)*(unsigned __int16 *)(v8 + 86) >> 1,
+      (void *)&word_140155058,
+      0,
+      (void *)&word_140155058,
+      0,
+      (void *)&word_140155058,
+      0,
+      (void *)&word_140155058,
+      0);
+    return (unsigned int)-1073741823;
+  }
+  return (unsigned int)v13;
+}

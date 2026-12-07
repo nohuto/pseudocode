@@ -1,0 +1,19 @@
+/*
+ * XREFs of McGenEventRegister_EtwEventRegister
+ * Callers:
+ *     wWinMain
+ * Callees:
+ *     <none>
+ */
+
+NTSTATUS __fastcall McGenEventRegister_EtwEventRegister(const GUID *a1, __int64 a2, void *a3, ULONGLONG *a4)
+{
+  NTSTATUS result; // eax
+
+  result = 0;
+  if ( !*a4 )
+  {
+    return EtwEventRegister(a1, McGenControlCallbackV2, a3, a4);
+  }
+  return result;
+}

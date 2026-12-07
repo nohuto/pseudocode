@@ -1,0 +1,84 @@
+/*
+ * XREFs of KRegKey::QueryValueBlob__lambda_e39947f20d62f6dadaee29d84cf27eb0___
+ * Callers:
+ *     ?ndisBindReadProtocolDriverFromV3Registry@@YA_NPEAUNDIS_BIND_PROTOCOL_DRIVER@@@Z
+ * Callees:
+ *     ??$reset@PEAE@?$unique_ptr@$$BY0A@EU?$default_delete@$$BY0A@E@wistd@@@wistd@@QEAAXPEAE@Z
+ *     ??_V@YAXPEAX@Z
+ *     __security_check_cookie
+ *     memset
+ */
+
+NTSTATUS __fastcall KRegKey::QueryValueBlob__lambda_e39947f20d62f6dadaee29d84cf27eb0___(
+        HANDLE *a1,
+        UNICODE_STRING *a2,
+        _OWORD *a3)
+{
+  HANDLE v6; // rcx
+  int v7; // edi
+  _BYTE *v8; // r14
+  NTSTATUS result; // eax
+  PVOID Pool2; // rax
+  NTSTATUS v11; // esi
+  void *v12; // rcx
+  ULONG ResultLength; // [rsp+30h] [rbp-138h] BYREF
+  PVOID v14; // [rsp+38h] [rbp-130h] BYREF
+  _BYTE KeyValueInformation[256]; // [rsp+40h] [rbp-128h] BYREF
+
+  memset(KeyValueInformation, 0, sizeof(KeyValueInformation));
+  v6 = *a1;
+  v7 = 0;
+  v14 = 0LL;
+  ResultLength = 0;
+  v8 = KeyValueInformation;
+  result = ZwQueryValueKey(v6, a2, KeyValuePartialInformation, KeyValueInformation, 0x100u, &ResultLength);
+  if ( result == STATUS_BUFFER_OVERFLOW )
+  {
+    Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, ResultLength, 'niBR');
+    wistd::unique_ptr<unsigned char [0],wistd::default_delete<unsigned char [0]>>::reset<unsigned char *>(&v14, Pool2);
+    v8 = v14;
+    if ( !v14 )
+    {
+      return STATUS_INSUFFICIENT_RESOURCES;
+    }
+    v11 = ZwQueryValueKey(*a1, a2, KeyValuePartialInformation, v14, ResultLength, &ResultLength);
+    v12 = v8;
+    if ( v11 < 0 )
+    {
+      operator delete[](v8);
+      return v11;
+    }
+  }
+  else
+  {
+    v12 = 0LL;
+    if ( result < 0 )
+    {
+      return result;
+    }
+  }
+  if ( *((_DWORD *)v8 + 1) == 3 )
+  {
+    if ( *((_DWORD *)v8 + 2) == 16 )
+    {
+      *a3 = *(_OWORD *)(v8 + 12);
+    }
+    else
+    {
+      v7 = -1073741811;
+    }
+    if ( v12 )
+    {
+      operator delete[](v12);
+    }
+    return v7;
+  }
+  else
+  {
+    if ( v12 )
+    {
+      operator delete[](v12);
+    }
+    return STATUS_OBJECT_TYPE_MISMATCH;
+  }
+}

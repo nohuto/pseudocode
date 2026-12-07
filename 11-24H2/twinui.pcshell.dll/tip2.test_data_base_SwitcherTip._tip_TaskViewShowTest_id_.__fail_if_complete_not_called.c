@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?__fail_if_complete_not_called@?$test_data_base@U_tip_TaskViewShowTest_id@SwitcherTip@@@tip2@@IEBA_NXZ
+ * Callers:
+ *     ?evaluate@_tip_TaskViewShowTest@SwitcherTip@@QEAAXXZ
+ * Callees:
+ *     <none>
+ */
+
+char __fastcall tip2::test_data_base<SwitcherTip::_tip_TaskViewShowTest_id>::__fail_if_complete_not_called(__int64 a1)
+{
+  __int64 v1; // rax
+
+  v1 = *(_QWORD *)(a1 + 8);
+  if ( (*(_DWORD *)(v1 + 56) & 0x200) != 0 )
+  {
+    return 0;
+  }
+  if ( !*(_BYTE *)(v1 + 152) )
+  {
+    *(_QWORD *)(v1 + 160) = 0LL;
+    *(_BYTE *)(v1 + 152) = 3;
+    *(_WORD *)(v1 + 154) = 16385;
+  }
+  return 1;
+}

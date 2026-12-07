@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?reset@?$unique_ptr@VITODScheduler@@U?$default_delete@VITODScheduler@@@std@@@std@@QEAAXPEAVITODScheduler@@@Z
+ * Callers:
+ *     ?CreateTODSolarScheduler@@YAJAEBUTODSolarConfiguration@@AEAV?$unique_ptr@VITODScheduler@@U?$default_delete@VITODScheduler@@@std@@@std@@@Z
+ *     ?SetTimeOfDayWallpaper@CModifiedState@@QEAAJ$$QEAV?$unique_ptr@VITODScheduler@@U?$default_delete@VITODScheduler@@@std@@@std@@@Z
+ * Callees:
+ *     ??R?$default_delete@VITODScheduler@@@std@@QEBAXPEAVITODScheduler@@@Z
+ */
+
+__int64 (__fastcall ***__fastcall std::unique_ptr<ITODScheduler>::reset(_QWORD *a1, __int64 a2))(_QWORD, __int64)
+{
+  __int64 (__fastcall ***result)(_QWORD, __int64); // rax
+
+  result = (__int64 (__fastcall ***)(_QWORD, __int64))*a1;
+  *a1 = a2;
+  if ( result )
+  {
+    return (__int64 (__fastcall ***)(_QWORD, __int64))std::default_delete<ITODScheduler>::operator()(
+                                                        (__int64)a1,
+                                                        result);
+  }
+  return result;
+}

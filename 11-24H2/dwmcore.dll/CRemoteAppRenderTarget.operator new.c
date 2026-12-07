@@ -1,0 +1,21 @@
+/*
+ * XREFs of ??2CRemoteAppRenderTarget@@KAPEAX_K@Z
+ * Callers:
+ *     ?Create@CResourceFactory@@SAJPEAVCComposition@@PEAVCChannelContext@@W4MIL_RESOURCE_TYPE@@PEAPEAVCResource@@@Z
+ * Callees:
+ *     ?AllocClear@DefaultHeap@@SAPEAX_K@Z
+ *     ModuleFailFastForHRESULT
+ */
+
+LPVOID __fastcall CRemoteAppRenderTarget::operator new()
+{
+  LPVOID result; // rax
+  void *retaddr; // [rsp+28h] [rbp+0h]
+
+  result = DefaultHeap::AllocClear(0xA20uLL);
+  if ( !result )
+  {
+    ModuleFailFastForHRESULT(0x8007000E, retaddr);
+  }
+  return result;
+}

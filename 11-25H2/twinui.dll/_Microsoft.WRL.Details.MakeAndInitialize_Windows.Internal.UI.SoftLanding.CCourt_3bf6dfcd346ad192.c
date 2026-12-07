@@ -1,0 +1,16 @@
+/*
+ * XREFs of _Microsoft::WRL::Details::MakeAndInitialize_Windows::Internal::UI::SoftLanding::CCourtesyEngineLogic_Windows::Internal::UI::SoftLanding::ICourtesyEngine__::_1_::dtor$2
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$ComPtr@VCCourtesyEngineLogic@SoftLanding@UI@Internal@Windows@@@WRL@Microsoft@@QEAA@XZ
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize_Windows::Internal::UI::SoftLanding::CCourtesyEngineLogic_Windows::Internal::UI::SoftLanding::ICourtesyEngine__::_1_::dtor_2(
+        __int64 a1,
+        __int64 a2)
+{
+  return Microsoft::WRL::ComPtr<Windows::Internal::UI::SoftLanding::CCourtesyEngineLogic>::~ComPtr<Windows::Internal::UI::SoftLanding::CCourtesyEngineLogic>(
+           (__int64 *)(a2 + 56),
+           (volatile int *)a2);
+}

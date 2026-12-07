@@ -1,0 +1,62 @@
+/*
+ * XREFs of WPP_IFR_SF_qddd
+ * Callers:
+ *     ?_QueryAllData@FxWmiIrpHandler@@CAJPEAV1@PEAU_IRP@@PEAVFxWmiProvider@@PEAVFxWmiInstance@@@Z
+ *     ?CreateSymbolicLink@FxDevice@@QEAAJPEAU_FX_DRIVER_GLOBALS@@PEBU_UNICODE_STRING@@@Z
+ *     ?FxValidateObjectAttributes@@YAJPEAU_FX_DRIVER_GLOBALS@@PEAU_WDF_OBJECT_ATTRIBUTES@@K@Z
+ *     ?FxValidateObjectAttributesForParentHandle@@YAJPEAU_FX_DRIVER_GLOBALS@@PEAU_WDF_OBJECT_ATTRIBUTES@@K@Z
+ *     ?FxValidateUnicodeString@@YAJPEAU_FX_DRIVER_GLOBALS@@PEBU_UNICODE_STRING@@@Z
+ *     ?PnpDeviceUsageNotification@FxPkgPnp@@IEAAJPEAVFxIrp@@@Z
+ *     ?QueryInstance@FxWmiInstanceExternal@@MEAAJKPEAXPEAK@Z
+ *     ?SelectConfigMulti@FxUsbDevice@@QEAAJPEAU_WDF_OBJECT_ATTRIBUTES@@PEAU_WDF_USB_DEVICE_SELECT_CONFIG_PARAMS@@@Z
+ *     ?SelectSettingByDescriptor@FxUsbInterface@@QEAAJPEAU_WDF_OBJECT_ATTRIBUTES@@PEAU_USB_INTERFACE_DESCRIPTOR@@@Z
+ *     imp_WdfDeviceAddQueryInterface
+ *     imp_WdfDeviceWdmAssignPowerFrameworkSettings
+ *     imp_WdfDmaTransactionInitializeUsingRequest
+ *     imp_WdfRegistryQueryString
+ *     imp_WdfRequestForwardToParentDeviceIoQueue
+ *     imp_WdfUsbTargetDeviceSelectConfig
+ *     imp_WdfUsbTargetPipeConfigContinuousReader
+ * Callees:
+ *     FxIFR
+ *     FxWmiTraceMessage
+ */
+
+void __fastcall WPP_IFR_SF_qddd(
+        _FX_DRIVER_GLOBALS *globals,
+        unsigned __int8 flags,
+        unsigned int id,
+        unsigned __int16 traceGuid,
+        const _GUID *_a1,
+        const void *_a2,
+        int _a3,
+        int _a4,
+        int globals_0)
+{
+  int v12; // eax
+  unsigned __int64 v13; // r11
+
+  v12 = *(&WPP_GLOBAL_WDF_Control.Characteristics + 16 * ((unsigned __int64)id >> 16) + (((id - 1) >> 5) & 0x7FF));
+  if ( _bittest(&v12, ((_BYTE)id - 1) & 0x1F) )
+  {
+    v13 = (unsigned __int64)id >> 16 << 6;
+    if ( *((_BYTE *)&WPP_GLOBAL_WDF_Control.Flags + v13 + 1) >= 2u )
+    {
+      FxWmiTraceMessage(
+        *(unsigned __int64 *)((char *)&WPP_GLOBAL_WDF_Control.CurrentIrp + v13),
+        43LL,
+        _a1,
+        traceGuid,
+        &_a2,
+        8LL,
+        &_a3,
+        4LL,
+        &_a4,
+        4LL,
+        &globals_0,
+        4LL,
+        0LL);
+    }
+  }
+  FxIFR(globals, 2u, id, _a1, traceGuid, &_a2, 8LL, &_a3, 4LL, &_a4, 4LL, &globals_0, 4LL, 0LL);
+}

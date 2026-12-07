@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?get_IsSizeRealized@CObservableItemCollection@@UEAAJPEAE@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CObservableItemCollection::get_IsSizeRealized(CObservableItemCollection *this, bool *a2)
+{
+  *a2 = *((_DWORD *)this + 56) != -2147483638;
+  return 0LL;
+}

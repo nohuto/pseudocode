@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?GetCredentialContextStartPointerIfContiguous@CGlobalStore@@CAPEAGPEAU_SWITCH_USER_LOGON_INFO@1@@Z
+ * Callers:
+ *     ?CopySwitchUserLogonInfoIntoContiguousBuffer@CGlobalStore@@CAKPEAU_SWITCH_USER_LOGON_INFO@1@PEBG1PEAU_MSV1_0_INTERACTIVE_PROFILE@@_K1PEAU_CRED_PROV_CREDENTIAL@@PEAXPEAPEAU21@PEAK@Z
+ *     ?DeserializeSwitchUserLogonInfo@CGlobalStore@@SAKPEAEKPEAPEAU_SWITCH_USER_LOGON_INFO@1@@Z
+ *     ?GetCredentialBufferStartPointerIfContiguous@CGlobalStore@@CAPEAU_CRED_PROV_CREDENTIAL@@PEAU_SWITCH_USER_LOGON_INFO@1@@Z
+ * Callees:
+ *     ?GetProfileBufferStartPointerIfContiguous@CGlobalStore@@CAPEAU_MSV1_0_INTERACTIVE_PROFILE@@PEAU_SWITCH_USER_LOGON_INFO@1@@Z
+ *     ?roundUpAddress@@YA_K_K@Z
+ */
+
+unsigned __int16 *__fastcall CGlobalStore::GetCredentialContextStartPointerIfContiguous(
+        struct CGlobalStore::_SWITCH_USER_LOGON_INFO *a1)
+{
+  struct _MSV1_0_INTERACTIVE_PROFILE *ProfileBufferStartPointerIfContiguous; // rax
+
+  ProfileBufferStartPointerIfContiguous = CGlobalStore::GetProfileBufferStartPointerIfContiguous(a1);
+  return (unsigned __int16 *)roundUpAddress((unsigned __int64)ProfileBufferStartPointerIfContiguous + *((unsigned int *)a1 + 28));
+}

@@ -1,0 +1,19 @@
+/*
+ * XREFs of SHRegSetBinaryData
+ * Callers:
+ *     ?SaveFramePosition@CVirtualTouchpadExperienceManager@@AEAAJXZ
+ * Callees:
+ *     ?_RegSetKeyValueWithSDDL@@YAKPEAUHKEY__@@PEBG1KPEBXKPEAU_SECURITY_ATTRIBUTES@@@Z
+ */
+
+__int64 __fastcall SHRegSetBinaryData(__int64 a1, __int64 a2, __int64 a3, BYTE *a4)
+{
+  __int64 result; // rax
+
+  result = _RegSetKeyValueWithSDDL(HKEY_CURRENT_USER, L"SOFTWARE\\Microsoft\\Touchpad\\", L"Anchor", 3u, a4, 0x4Cu);
+  if ( (int)result > 0 )
+  {
+    return (unsigned __int16)result | 0x80070000;
+  }
+  return result;
+}

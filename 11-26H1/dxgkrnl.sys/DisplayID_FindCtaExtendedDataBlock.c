@@ -1,0 +1,73 @@
+/*
+ * XREFs of DisplayID_FindCtaExtendedDataBlock
+ * Callers:
+ *     ?DisplayID_GetCtaColorimetryData@@YAJPEBUDisplayIDObj@@PEAUDISPLAY_COLORIMETRY_DATA@@@Z
+ *     ?DisplayID_GetCtaHdrCaps@@YAJPEBUDisplayIDObj@@PEAUDISPLAY_HDR_CAPS@@@Z
+ * Callees:
+ *     ?DisplayID_GetBlock@@YAJAEBUDisplayIDObj@@W4_DISPLAYID_DATA_BLOCK_TYPE@@AEAPEBU_DISPLAYID_BLOCK_HEADER@@@Z
+ */
+
+__int64 __fastcall DisplayID_FindCtaExtendedDataBlock(__int64 *a1, char a2, _QWORD *a3, _BYTE *a4)
+{
+  __int64 result; // rax
+  __int64 v8; // rdx
+  unsigned __int8 *v9; // rcx
+  unsigned __int8 *v10; // r8
+  char v11; // dl
+  unsigned __int8 *v12; // r10
+  _BYTE *v13; // r9
+  unsigned __int8 *v14; // [rsp+40h] [rbp+18h] BYREF
+
+  *a3 = 0LL;
+  *a4 = 0;
+  v14 = 0LL;
+  result = DisplayID_GetBlock(a1, 129, &v14);
+  if ( (int)result >= 0 )
+  {
+    if ( *v14 == 0x81 && (v8 = v14[2], (unsigned __int8)v8 <= 0xF8u) )
+    {
+      if ( (unsigned __int8)v8 < 0xFDu && (_BYTE)v8 != 0 )
+      {
+        if ( (_BYTE)v8 )
+        {
+          v9 = v14 + 3;
+          v10 = &v14[v8 + 3];
+          if ( v14 + 3 < v10 )
+          {
+            do
+            {
+              v11 = *v9 & 0x1F;
+              v12 = &v9[(unsigned __int8)(v11 + 1)];
+              if ( v12 > v10 )
+              {
+                break;
+              }
+              if ( *v9 >> 5 == 7 )
+              {
+                v13 = (_BYTE *)((unsigned __int64)(v9 + 1) & -(__int64)(v11 != 0));
+                if ( v13 )
+                {
+                  if ( v11 && *v13 == a2 )
+                  {
+                    *a3 = v13;
+                    result = 0LL;
+                    *a4 = v11;
+                    return result;
+                  }
+                }
+              }
+              v9 += (unsigned __int8)(v11 + 1);
+            }
+            while ( v12 < v10 );
+          }
+        }
+      }
+      return 3221226021LL;
+    }
+    else
+    {
+      return 3221225485LL;
+    }
+  }
+  return result;
+}

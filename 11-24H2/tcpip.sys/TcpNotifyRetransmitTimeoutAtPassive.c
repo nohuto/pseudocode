@@ -1,0 +1,40 @@
+/*
+ * XREFs of TcpNotifyRetransmitTimeoutAtPassive
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall
+ *     _InetDereferenceCompartmentAf
+ *     InetDereferenceTransport
+ *     InetTransportDereferenceNsiClientContext
+ *     memset
+ */
+
+void __fastcall TcpNotifyRetransmitTimeoutAtPassive(_QWORD *P)
+{
+  volatile signed __int64 **v1; // rbx
+  volatile signed __int64 *v3; // rbp
+  volatile signed __int64 *v4; // rsi
+  __int64 *v5; // rdi
+  __int64 v6; // rax
+  _QWORD v7[8]; // [rsp+20h] [rbp-48h] BYREF
+
+  v1 = (volatile signed __int64 **)P[2];
+  v3 = *v1;
+  v4 = v1[1];
+  v5 = (__int64 *)*((_QWORD *)*v1 + 100);
+  memset(v7, 0, sizeof(v7));
+  v6 = *v5;
+  HIDWORD(v7[1]) = 0;
+  v1 += 2;
+  v7[0] = v6;
+  LOWORD(v7[1]) = 32;
+  v7[2] = v1;
+  LODWORD(v7[3]) = 56;
+  LODWORD(v7[7]) = *(_DWORD *)v4;
+  (*(void (__fastcall **)(_QWORD *))(v5[1] + 8))(v7);
+  InetTransportDereferenceNsiClientContext((__int64)v3);
+  InetDereferenceCompartmentAf(v3[*(unsigned __int16 *)v1 + 59], (__int64)v4);
+  InetDereferenceTransport(v3);
+  ExFreePoolWithTag(P, 0);
+}

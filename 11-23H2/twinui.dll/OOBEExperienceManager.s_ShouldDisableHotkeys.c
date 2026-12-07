@@ -1,0 +1,87 @@
+/*
+ * XREFs of ?s_ShouldDisableHotkeys@OOBEExperienceManager@@CA_NXZ
+ * Callers:
+ *     ?v_OnViewCreated@OOBEExperienceManager@@MEAAJXZ
+ * Callees:
+ *     ??$make_unique_string_nothrow@V?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@wil@@@wil@@YA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@0@PEBG_K@Z
+ *     ?_Throw_NullAlloc@in1diag3@details@wil@@YAXPEAXIPEBD@Z
+ *     ?Throw_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+// Hidden C++ exception states: #wind=2
+bool OOBEExperienceManager::s_ShouldDisableHotkeys(void)
+{
+  HRESULT v0; // eax
+  const char *v1; // r9
+  __int64 v2; // rdi
+  const char *v3; // r9
+  HRESULT v4; // eax
+  bool v5; // di
+  const char *v6; // r9
+  int v8; // [rsp+20h] [rbp-8h]
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  bool v10; // [rsp+30h] [rbp+8h]
+  PWSTR pszPathOut; // [rsp+38h] [rbp+10h] BYREF
+  PWSTR ppszPath; // [rsp+40h] [rbp+18h] BYREF
+
+  try
+  {
+    ppszPath = 0LL;
+    v0 = SHGetKnownFolderPath(&FOLDERID_Windows, 0x5000u, 0LL, &ppszPath);
+    if ( v0 < 0 )
+    {
+      wil::details::in1diag3::Throw_Hr(
+        retaddr,
+        280LL,
+        (__int64)"shell\\twinui\\oobeexperiencemanager\\lib\\oobeexperiencemanager.cpp",
+        (const char *)(unsigned int)v0,
+        v8);
+    }
+    v2 = -1LL;
+    do
+    {
+      ++v2;
+    }
+    while ( ppszPath[v2] );
+    wil::make_unique_string_nothrow<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
+      &pszPathOut,
+      (char *)ppszPath,
+      v2 + 37,
+      v1);
+    if ( !pszPathOut )
+    {
+      wil::details::in1diag3::_Throw_NullAlloc(
+        retaddr,
+        284LL,
+        (__int64)"shell\\twinui\\oobeexperiencemanager\\lib\\oobeexperiencemanager.cpp",
+        v3);
+    }
+    v4 = PathCchCombine(pszPathOut, v2 + 37, ppszPath, L"setup\\scripts\\DisableCMDRequest.TAG");
+    if ( v4 < 0 )
+    {
+      wil::details::in1diag3::Throw_Hr(
+        retaddr,
+        285LL,
+        (__int64)"shell\\twinui\\oobeexperiencemanager\\lib\\oobeexperiencemanager.cpp",
+        (const char *)(unsigned int)v4,
+        v8);
+    }
+    v5 = PathFileExistsW(pszPathOut);
+    v10 = v5;
+    CoTaskMemFree(pszPathOut);
+    if ( ppszPath )
+    {
+      CoTaskMemFree(ppszPath);
+    }
+  }
+  catch ( ... )
+  {
+    wil::details::in1diag3::Log_CaughtException(
+      retaddr,
+      (void *)0x120,
+      (__int64)"shell\\twinui\\oobeexperiencemanager\\lib\\oobeexperiencemanager.cpp",
+      v6);
+    return v10;
+  }
+  return v5;
+}

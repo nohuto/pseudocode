@@ -1,0 +1,45 @@
+/*
+ * XREFs of ?StartDeviceUninstall@ProjectCharmSession@@UEAAJPEBG@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$MakeAndInitialize@VDeviceUninstaller@@UIDeviceUninstaller@@PEBGPEAVProjectCharmSession@@@Details@WRL@Microsoft@@YAJPEAPEAUIDeviceUninstaller@@$$QEAPEBG$$QEAPEAVProjectCharmSession@@@Z
+ *     ?_Free@?$NativeString@V?$LocalMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ
+ *     ?GetDeviceContainerIDFromInterfaceID@@YAJPEBGPEAPEAG@Z
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall ProjectCharmSession::StartDeviceUninstall(ProjectCharmSession *this, const unsigned __int16 *a2)
+{
+  int DeviceContainerIDFromInterfaceID; // ebx
+  unsigned __int16 *v6; // [rsp+20h] [rbp-20h] BYREF
+  __int64 v7; // [rsp+28h] [rbp-18h]
+  __int64 v8; // [rsp+30h] [rbp-10h]
+  ProjectCharmSession *v9; // [rsp+60h] [rbp+20h] BYREF
+  char *v10; // [rsp+68h] [rbp+28h] BYREF
+
+  v6 = 0LL;
+  v7 = 0LL;
+  v8 = 0LL;
+  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)&v6);
+  v7 = -1LL;
+  v8 = -1LL;
+  DeviceContainerIDFromInterfaceID = GetDeviceContainerIDFromInterfaceID(a2, &v6);
+  if ( DeviceContainerIDFromInterfaceID >= 0 )
+  {
+    v10 = (char *)v6;
+    v9 = this;
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)this + 25);
+    DeviceContainerIDFromInterfaceID = Microsoft::WRL::Details::MakeAndInitialize<DeviceUninstaller,IDeviceUninstaller,unsigned short const *,ProjectCharmSession *>(
+                                         (_QWORD *)this + 25,
+                                         &v10,
+                                         (__int64 *)&v9);
+    if ( DeviceContainerIDFromInterfaceID >= 0 )
+    {
+      DeviceContainerIDFromInterfaceID = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 25) + 32LL))(*((_QWORD *)this + 25));
+    }
+  }
+  Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Free((__int64)&v6);
+  return (unsigned int)DeviceContainerIDFromInterfaceID;
+}

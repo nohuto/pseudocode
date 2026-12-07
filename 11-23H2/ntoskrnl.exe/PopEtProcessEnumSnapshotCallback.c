@@ -1,0 +1,49 @@
+/*
+ * XREFs of PopEtProcessEnumSnapshotCallback
+ * Callers:
+ *     PopEtProcessEnumSnapshotCallback
+ * Callees:
+ *     __security_check_cookie
+ *     ExAcquirePushLockSharedEx
+ *     memset
+ *     PopEtIsrDpcQuery
+ *     PopEtProcessEnumSnapshotCallback
+ *     PopEtProcessSnapshotUpdate
+ *     PopReleaseRwLock
+ *     PsQueryProcessEnergyValues
+ */
+
+__int64 __fastcall PopEtProcessEnumSnapshotCallback(_QWORD *a1, __int64 a2)
+{
+  struct _KTHREAD *CurrentThread; // rax
+  unsigned __int64 *v5; // rcx
+  _OWORD v7[27]; // [rsp+20h] [rbp-1C8h] BYREF
+
+  memset(v7, 0, sizeof(v7));
+  if ( !*(_DWORD *)(a2 + 4) && a1 != PsIdleProcess )
+  {
+    PopEtProcessEnumSnapshotCallback(PsIdleProcess, a2);
+  }
+  if ( a1[285] )
+  {
+    *(_QWORD *)(a2 + 8) = a1;
+    *(_QWORD *)(a2 + 24) = v7;
+    CurrentThread = KeGetCurrentThread();
+    v5 = (unsigned __int64 *)(a1[285] + 432LL);
+    --CurrentThread->KernelApcDisable;
+    ExAcquirePushLockSharedEx(v5, 0);
+    if ( a1 == PsIdleProcess )
+    {
+      PopEtIsrDpcQuery((__int64)a1, v7);
+    }
+    else
+    {
+      PsQueryProcessEnergyValues(a1, v7);
+    }
+    PopEtProcessSnapshotUpdate(a2);
+    PopReleaseRwLock((_QWORD *)(a1[285] + 432LL));
+    *(_QWORD *)(a2 + 8) = 0LL;
+    ++*(_DWORD *)(a2 + 4);
+  }
+  return 0LL;
+}

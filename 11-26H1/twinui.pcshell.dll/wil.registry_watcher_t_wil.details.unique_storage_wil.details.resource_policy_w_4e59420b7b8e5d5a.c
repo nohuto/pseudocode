@@ -1,0 +1,116 @@
+/*
+ * XREFs of ?create_common@?$registry_watcher_t@V?$unique_storage@U?$resource_policy@PEAUregistry_watcher_state@details@wil@@P6AXPEAU123@@Z$1?delete_registry_watcher_state@23@YAX0@ZU?$integral_constant@_K$01@wistd@@PEAU123@PEAU123@$0A@$$T@details@wil@@@details@wil@@Uerr_exception_policy@3@@wil@@AEAAJ$$QEAV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAUHKEY__@@P6AJPEAU1@@Z$1?RegCloseKey@@YAJ0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@2@_N$$QEAV?$function@$$A6AXW4RegistryChangeKind@wil@@@Z@wistd@@@Z
+ * Callers:
+ *     ?create@?$registry_watcher_t@V?$unique_storage@U?$resource_policy@PEAUregistry_watcher_state@details@wil@@P6AXPEAU123@@Z$1?delete_registry_watcher_state@23@YAX0@ZU?$integral_constant@_K$01@wistd@@PEAU123@PEAU123@$0A@$$T@details@wil@@@details@wil@@Uerr_exception_policy@3@@wil@@QEAAXPEAUHKEY__@@PEBG_N$$QEAV?$function@$$A6AXW4RegistryChangeKind@wil@@@Z@wistd@@@Z
+ * Callees:
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ??_Gregistry_watcher_state@details@wil@@QEAAPEAXI@Z
+ *     ?create@?$event_t@V?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@_E$1?CloseHandle@details@wil@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@Uerr_returncode_policy@3@@wil@@QEAAJW4EventOptions@2@PEBGPEAU_SECURITY_ATTRIBUTES@@PEA_N@Z
+ *     ?reset@?$unique_storage@U?$resource_policy@PEAU_TP_WAIT@@P6AXPEAU1@@Z$1?Destroy@?$DestroyThreadPoolWait@$0A@@details@wil@@SAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAAXPEAU_TP_WAIT@@@Z
+ *     ?reset@?$unique_storage@U?$resource_policy@PEAUregistry_watcher_state@details@wil@@P6AXPEAU123@@Z$1?delete_registry_watcher_state@23@YAX0@ZU?$integral_constant@_K$01@wistd@@PEAU123@PEAU123@$0A@$$T@details@wil@@@details@wil@@QEAAXPEAUregistry_watcher_state@23@@Z
+ *     ?Return_GetLastError@in1diag3@details@wil@@YAJPEAXIPEBD@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?Return_Win32@in1diag3@details@wil@@YAJPEAXIPEBDK@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall wil::registry_watcher_t<wil::details::unique_storage<wil::details::resource_policy<wil::details::registry_watcher_state *,void (*)(wil::details::registry_watcher_state *),&void wil::details::delete_registry_watcher_state(wil::details::registry_watcher_state *),wistd::integral_constant<unsigned __int64,2>,wil::details::registry_watcher_state *,wil::details::registry_watcher_state *,0,std::nullptr_t>>,wil::err_exception_policy>::create_common(
+        wil::details::registry_watcher_state **a1,
+        _QWORD *a2,
+        unsigned __int8 a3,
+        __int64 a4)
+{
+  unsigned __int8 *v8; // rax
+  unsigned __int8 *v9; // rdi
+  unsigned int v10; // ebx
+  int event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_returncode_policy_3__wil__QEAAJW4EventOptions_2_PEBGPEAU_SECURITY_ATTRIBUTES__PEA_N_Z; // eax
+  unsigned __int32 v13; // eax
+  _TP_WAIT *ThreadpoolWait; // rax
+  const char *v15; // r9
+  unsigned int LastError; // eax
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+
+  v8 = (unsigned __int8 *)operator new(160LL, (const struct std::nothrow_t *)&std::nothrow);
+  v9 = v8;
+  if ( v8 )
+  {
+    if ( *(_QWORD *)(a4 + 112) )
+    {
+      *((_QWORD *)v8 + 14) = v8 + 8;
+      (*(void (__fastcall **)(_QWORD))(**(_QWORD **)(a4 + 112) + 16LL))(*(_QWORD *)(a4 + 112));
+      (*(void (__fastcall **)(_QWORD))(**(_QWORD **)(a4 + 112) + 24LL))(*(_QWORD *)(a4 + 112));
+      *(_QWORD *)(a4 + 112) = 0LL;
+    }
+    else
+    {
+      *((_QWORD *)v8 + 14) = 0LL;
+    }
+    *((_QWORD *)v9 + 15) = *a2;
+    *a2 = 0LL;
+    *((_QWORD *)v9 + 16) = 0LL;
+    *((_QWORD *)v9 + 17) = 0LL;
+    v9[144] = a3;
+    *((_DWORD *)v9 + 37) = 1;
+    *((_QWORD *)v9 + 19) = 0LL;
+  }
+  else
+  {
+    v9 = 0LL;
+  }
+  if ( !v9 )
+  {
+    v10 = -2147024882;
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      3259LL,
+      (__int64)"onecore\\internal\\sdk\\inc\\wil\\opensource\\wil\\registry.h",
+      (const char *)0x8007000ELL);
+    return v10;
+  }
+  event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_returncode_policy_3__wil__QEAAJW4EventOptions_2_PEBGPEAU_SECURITY_ATTRIBUTES__PEA_N_Z = _create___event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_returncode_policy_3__wil__QEAAJW4EventOptions_2_PEBGPEAU_SECURITY_ATTRIBUTES__PEA_N_Z((wil::details **)v9 + 16, 0, 0LL);
+  v10 = event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_returncode_policy_3__wil__QEAAJW4EventOptions_2_PEBGPEAU_SECURITY_ATTRIBUTES__PEA_N_Z;
+  if ( event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_returncode_policy_3__wil__QEAAJW4EventOptions_2_PEBGPEAU_SECURITY_ATTRIBUTES__PEA_N_Z < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      3260LL,
+      (__int64)"onecore\\internal\\sdk\\inc\\wil\\opensource\\wil\\registry.h",
+      (const char *)(unsigned int)event_t_V__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__Uerr_returncode_policy_3__wil__QEAAJW4EventOptions_2_PEBGPEAU_SECURITY_ATTRIBUTES__PEA_N_Z);
+    goto LABEL_13;
+  }
+  v13 = RegNotifyChangeKeyValue(*((HKEY *)v9 + 15), v9[144], 0x10000005u, *((HANDLE *)v9 + 16), 1);
+  if ( v13 )
+  {
+    LastError = wil::details::in1diag3::Return_Win32(
+                  retaddr,
+                  3266LL,
+                  (__int64)"onecore\\internal\\sdk\\inc\\wil\\opensource\\wil\\registry.h",
+                  (const char *)v13);
+    goto LABEL_12;
+  }
+  ThreadpoolWait = CreateThreadpoolWait(
+                     wil::registry_watcher_t<wil::details::unique_storage<wil::details::resource_policy<wil::details::registry_watcher_state *,void (*)(wil::details::registry_watcher_state *),&void wil::details::delete_registry_watcher_state(wil::details::registry_watcher_state *),wistd::integral_constant<unsigned __int64,2>,wil::details::registry_watcher_state *,wil::details::registry_watcher_state *,0,std::nullptr_t>>,wil::err_exception_policy>::callback,
+                     v9,
+                     0LL);
+  wil::details::unique_storage<wil::details::resource_policy<_TP_WAIT *,void (*)(_TP_WAIT *),&public: static void wil::details::DestroyThreadPoolWait<0>::Destroy(_TP_WAIT *),wistd::integral_constant<unsigned __int64,0>,_TP_WAIT *,_TP_WAIT *,0,std::nullptr_t>>::reset(
+    (_TP_WAIT **)v9 + 17,
+    ThreadpoolWait);
+  if ( !*((_QWORD *)v9 + 17) )
+  {
+    LastError = wil::details::in1diag3::Return_GetLastError(
+                  retaddr,
+                  (void *)0xCC5,
+                  (__int64)"onecore\\internal\\sdk\\inc\\wil\\opensource\\wil\\registry.h",
+                  v15);
+LABEL_12:
+    v10 = LastError;
+LABEL_13:
+    wil::details::registry_watcher_state::`scalar deleting destructor'((wil::details::registry_watcher_state *)v9);
+    return v10;
+  }
+  wil::details::unique_storage<wil::details::resource_policy<wil::details::registry_watcher_state *,void (*)(wil::details::registry_watcher_state *),&void wil::details::delete_registry_watcher_state(wil::details::registry_watcher_state *),wistd::integral_constant<unsigned __int64,2>,wil::details::registry_watcher_state *,wil::details::registry_watcher_state *,0,std::nullptr_t>>::reset(
+    a1,
+    (wil::details::registry_watcher_state *)v9);
+  SetThreadpoolWait(*((PTP_WAIT *)*a1 + 17), *((HANDLE *)*a1 + 16), 0LL);
+  return 0LL;
+}

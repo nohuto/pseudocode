@@ -1,0 +1,16 @@
+/*
+ * XREFs of CmpWorkItemRundown
+ * Callers:
+ *     CmFcManagerUnregisterFeatureUsageProvider
+ * Callees:
+ *     ExWaitForRundownProtectionRelease
+ */
+
+__int64 __fastcall CmpWorkItemRundown(_EX_RUNDOWN_REF *a1)
+{
+  volatile __int64 *v1; // rbx
+
+  v1 = (volatile __int64 *)&a1[4];
+  ExWaitForRundownProtectionRelease(a1 + 4);
+  return _InterlockedExchange64(v1, 1LL);
+}

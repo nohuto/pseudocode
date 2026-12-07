@@ -1,0 +1,52 @@
+/*
+ * XREFs of ??R_lambda_37af402d67088c3b331ffa5ae7b1e589_@@QEBA@PEBVExtensionRegistration@Details@PlatformExtensions@Internal@Windows@@_NPEA_N@Z
+ * Callers:
+ *     ??R?$__func@V_lambda_37af402d67088c3b331ffa5ae7b1e589_@@$$A6AJPEBVExtensionRegistration@Details@PlatformExtensions@Internal@Windows@@_NPEA_N@Z@__function@wistd@@UEAAJ$$QEAPEBVExtensionRegistration@Details@PlatformExtensions@Internal@Windows@@$$QEA_N$$QEAPEA_N@Z
+ * Callees:
+ *     ??$EvaluatedRegistration@AEAY0IA@GAEAPEAG@TryLookupExtensionAcidWithExtensionClass@PlatformExtensionsTelemetry@Details@PlatformExtensions@Internal@Windows@@QEAAXAEAY0IA@GAEAPEAG@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall _lambda_37af402d67088c3b331ffa5ae7b1e589_::operator()(__int64 a1, __int64 a2, char a3, _BYTE *a4)
+{
+  int v8; // edi
+  const WCHAR *StringRawBuffer; // rax
+  WCHAR String1[128]; // [rsp+30h] [rbp-138h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+168h] [rbp+0h]
+
+  *a4 = 1;
+  v8 = (*(__int64 (__fastcall **)(__int64, WCHAR *, __int64))(*(_QWORD *)a2 + 24LL))(a2, String1, 128LL);
+  if ( v8 < 0 )
+  {
+    goto LABEL_2;
+  }
+  StringRawBuffer = WindowsGetStringRawBuffer(**(HSTRING **)a1, 0LL);
+  if ( CompareStringOrdinal(String1, -1, StringRawBuffer, -1, 0) == 2 )
+  {
+    v8 = (*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD))(*(_QWORD *)a2 + 32LL))(
+           a2,
+           **(_QWORD **)(a1 + 8),
+           **(_QWORD **)(a1 + 16));
+    if ( v8 < 0 )
+    {
+LABEL_2:
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        480LL,
+        (__int64)"onecoreuap\\internal\\shell\\inc\\platformextensiontools.h",
+        (const char *)(unsigned int)v8);
+      return (unsigned int)v8;
+    }
+    if ( a3 )
+    {
+      *a4 = 0;
+    }
+  }
+  Windows::Internal::PlatformExtensions::Details::PlatformExtensionsTelemetry::TryLookupExtensionAcidWithExtensionClass::EvaluatedRegistration<unsigned short (&)[128],unsigned short * &>(
+    *(_QWORD *)(a1 + 24),
+    (__int64)String1,
+    *(__int64 **)(a1 + 8));
+  return 0LL;
+}

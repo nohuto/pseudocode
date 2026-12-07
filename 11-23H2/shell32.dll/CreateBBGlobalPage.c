@@ -1,0 +1,61 @@
+/*
+ * XREFs of ?CreateBBGlobalPage@@YAJPEAUIRecycleBinManager@@PEAPEAU_PSP@@@Z
+ * Callers:
+ *     ?AddPages@CBitBucket@@UEAAJP6AHPEAU_PSP@@_J@Z1@Z
+ * Callees:
+ *     ??0CLocalRecycleBinPropDlg@@QEAA@PEAUIRecycleBinManager@@@Z
+ *     ??2@YAPEAX_K@Z
+ *     ?Release@CBaseDlg@@QEAAKXZ
+ *     __security_check_cookie
+ *     CreatePropertySheetPageW
+ *     memset_0
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CreateBBGlobalPage(struct IRecycleBinManager *a1, struct _PSP **a2)
+{
+  unsigned int v4; // ebx
+  CLocalRecycleBinPropDlg *v5; // rax
+  volatile signed __int32 *v6; // rdi
+  struct _PSP *v7; // rax
+  PROPSHEETPAGEW_V4 constPropSheetPagePointer; // [rsp+30h] [rbp-88h] BYREF
+
+  v4 = 0;
+  *a2 = 0LL;
+  v5 = (CLocalRecycleBinPropDlg *)operator new(0x40uLL);
+  if ( v5 )
+  {
+    v6 = (volatile signed __int32 *)CLocalRecycleBinPropDlg::CLocalRecycleBinPropDlg(v5, a1);
+  }
+  else
+  {
+    v6 = 0LL;
+  }
+  if ( v6 )
+  {
+    memset_0(&constPropSheetPagePointer, 0, sizeof(constPropSheetPagePointer));
+    constPropSheetPagePointer.dwSize = 104;
+    constPropSheetPagePointer.dwFlags = 128;
+    constPropSheetPagePointer.hInstance = g_hinst;
+    constPropSheetPagePointer.pszTemplate = (LPCWSTR)1045;
+    constPropSheetPagePointer.pfnDlgProc = (DLGPROC)CBaseDlg::BaseDlgWndProc;
+    constPropSheetPagePointer.pfnCallback = (LPFNPSPCALLBACKW)CBaseDlg::BaseDlgPropSheetCallback;
+    constPropSheetPagePointer.lParam = (LPARAM)v6;
+    v7 = CreatePropertySheetPageW(&constPropSheetPagePointer);
+    *a2 = v7;
+    if ( v7 )
+    {
+      _InterlockedIncrement(v6 + 11);
+    }
+    else
+    {
+      v4 = -2147024882;
+    }
+    CBaseDlg::Release((CBaseDlg *)v6);
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return v4;
+}

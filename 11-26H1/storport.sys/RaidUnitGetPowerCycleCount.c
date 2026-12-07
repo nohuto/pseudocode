@@ -1,0 +1,54 @@
+/*
+ * XREFs of RaidUnitGetPowerCycleCount
+ * Callers:
+ *     RaUnitStartDeviceIrp
+ * Callees:
+ *     PortRegistryReadDeviceKey
+ */
+
+__int64 __fastcall RaidUnitGetPowerCycleCount(__int64 a1)
+{
+  __int64 result; // rax
+  int v3; // ebx
+  UNICODE_STRING v4; // [rsp+30h] [rbp-20h] BYREF
+  UNICODE_STRING DestinationString; // [rsp+40h] [rbp-10h] BYREF
+  int KeyHandle; // [rsp+70h] [rbp+20h] BYREF
+  int v7; // [rsp+78h] [rbp+28h] BYREF
+  __int64 v8; // [rsp+80h] [rbp+30h] BYREF
+
+  KeyHandle = 4;
+  v8 = (__int64)&v7;
+  DestinationString = 0LL;
+  v4 = 0LL;
+  RtlInitUnicodeString(&DestinationString, L"Storport");
+  RtlInitUnicodeString(&v4, L"PowerCycleCountOverride");
+  result = PortRegistryReadDeviceKey(
+             *(_DEVICE_OBJECT **)(a1 + 8),
+             &DestinationString,
+             (__int64)&v4,
+             4u,
+             &v8,
+             &KeyHandle);
+  v3 = 0;
+  if ( (int)result < 0 )
+  {
+    RtlInitUnicodeString(&v4, L"PowerCycleCount");
+    result = PortRegistryReadDeviceKey(
+               *(_DEVICE_OBJECT **)(a1 + 8),
+               &DestinationString,
+               (__int64)&v4,
+               4u,
+               &v8,
+               &KeyHandle);
+    if ( (int)result >= 0 )
+    {
+      v3 = v7;
+    }
+  }
+  else
+  {
+    v3 = v7;
+  }
+  *(_DWORD *)(a1 + 3352) = v3;
+  return result;
+}

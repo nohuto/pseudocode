@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?GetToolTip@CExplorerCommandBase@@UEAAJPEAUIShellItemArray@@PEAPEAG@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$TResourceStringAllocCopyEx@PEAG@@YAJPEAUHINSTANCE__@@IGP6AJPEAX_KPEAPEAG@Z13@Z
+ */
+
+__int64 __fastcall CExplorerCommandBase::GetToolTip(
+        CExplorerCommandBase *this,
+        struct IShellItemArray *a2,
+        unsigned __int16 **a3)
+{
+  unsigned int v3; // edx
+  int v5; // [rsp+20h] [rbp-18h]
+
+  *a3 = 0LL;
+  v3 = *((_DWORD *)this + 8);
+  if ( v3 )
+  {
+    return TResourceStringAllocCopyEx<unsigned short *>(
+             &_ImageBase,
+             v3,
+             (__int64)a3,
+             (__int64 (__fastcall *)(_QWORD, size_t, char **))ResourceStringAllocCopyExCoAlloc,
+             v5,
+             (char *)a3);
+  }
+  else
+  {
+    return 2147500033LL;
+  }
+}

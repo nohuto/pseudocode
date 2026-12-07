@@ -1,0 +1,13 @@
+/*
+ * XREFs of ??1VIDMM_FENCE_STORAGE_PAGE@@MEAA@XZ
+ * Callers:
+ *     ??_EVIDMM_FENCE_STORAGE_PAGE@@MEAAPEAXI@Z
+ * Callees:
+ *     ?FreeStorage@VIDMM_FENCE_STORAGE_PAGE@@QEAAXXZ
+ */
+
+void __fastcall VIDMM_FENCE_STORAGE_PAGE::~VIDMM_FENCE_STORAGE_PAGE(PVOID *this)
+{
+  *this = &VIDMM_FENCE_STORAGE_PAGE::`vftable';
+  VIDMM_FENCE_STORAGE_PAGE::FreeStorage(this);
+}

@@ -1,0 +1,63 @@
+/*
+ * XREFs of ?AddMNEnumTask@@YAJPEAUIShellTaskScheduler@@PEAVCMNLock@@PEAUMNITEM@@@Z
+ * Callers:
+ *     ?_FillDPA@CSFToolbar@@MEAAXK@Z
+ * Callees:
+ *     ??2@YAPEAX_K@Z
+ *     ?Marshal@CMarshaledInterface@@QEAAJAEBU_GUID@@PEAUIUnknown@@W4MARSHAL_KIND@@@Z
+ *     ?SHILClone@@YAJPEFBU_ITEMIDLIST_RELATIVE@@PEAPEAU1@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall AddMNEnumTask(struct IShellTaskScheduler *a1, struct CMNLock *a2, struct MNITEM *a3)
+{
+  LPVOID v6; // rax
+  struct _ITEMIDLIST_RELATIVE **v7; // rbx
+  struct IUnknown *v8; // r8
+  const ITEMIDLIST *v9; // rdi
+  int v10; // edi
+
+  v6 = operator new(0x70uLL);
+  v7 = (struct _ITEMIDLIST_RELATIVE **)v6;
+  if ( v6 )
+  {
+    *((_DWORD *)v6 + 11) = 0;
+    *((_QWORD *)v6 + 7) = 0LL;
+    *((_DWORD *)v6 + 16) = 0;
+    *((_DWORD *)v6 + 10) = 1;
+    *((_DWORD *)v6 + 12) = 3;
+    *(_QWORD *)v6 = &CMNEnumTask::`vftable'{for `IRunnableTask'};
+    *((_QWORD *)v6 + 1) = &CSearchHistorySuggestionsTask::`vftable'{for `IServiceProvider'};
+    *((_QWORD *)v6 + 2) = &CRebuildSessionTask::`vftable'{for `IQueryContinue'};
+    *((_QWORD *)v6 + 3) = &CRebuildSessionTask::`vftable'{for `IObjectWithCancelEvent'};
+    *((_QWORD *)v6 + 4) = &CFrameTask::`vftable'{for `ITestRunnableTask'};
+    *((_QWORD *)v6 + 10) = 0LL;
+    *((_QWORD *)v6 + 12) = 0LL;
+    *((_DWORD *)v6 + 26) = *(_DWORD *)a3;
+    *((_DWORD *)v6 + 27) = *((_DWORD *)a3 + 1);
+    *((_QWORD *)v6 + 9) = a2;
+    _InterlockedAdd((volatile signed __int32 *)a2 + 26, 1u);
+    v8 = (struct IUnknown *)*((_QWORD *)a3 + 2);
+    v9 = (const ITEMIDLIST *)*((_QWORD *)a3 + 1);
+    if ( v8 )
+    {
+      CMarshaledInterface::Marshal((__int64 *)v6 + 12, &GUID_00000000_0000_0000_c000_000000000046, v8, 1);
+    }
+    v10 = SHILClone(v9, v7 + 11);
+    if ( v10 >= 0 )
+    {
+      v10 = ((__int64 (__fastcall *)(struct IShellTaskScheduler *, struct _ITEMIDLIST_RELATIVE **, void *, __int64, int))a1->lpVtbl->AddTask)(
+              a1,
+              v7,
+              &TASKID_BackgroundMNEnum,
+              -1LL,
+              0x10000000);
+    }
+    (*((void (__fastcall **)(struct _ITEMIDLIST_RELATIVE **))*v7 + 2))(v7);
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return (unsigned int)v10;
+}

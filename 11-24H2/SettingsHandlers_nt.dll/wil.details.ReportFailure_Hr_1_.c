@@ -1,0 +1,29 @@
+/*
+ * XREFs of ??$ReportFailure_Hr@$00@details@wil@@YAXPEAXIPEBD110J@Z
+ * Callers:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ * Callees:
+ *     ??$ReportFailure_Base@$00$0A@@details@wil@@YAXPEAXIPEBD110AEBUResultStatus@01@PEBGW4ReportFailureOptions@01@@Z
+ *     ?HrToNtStatus@details@wil@@YAJJ@Z
+ */
+
+void __fastcall wil::details::ReportFailure_Hr<1>(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4,
+        int a5,
+        __int64 a6,
+        wil::details *a7)
+{
+  unsigned int v7; // r10d
+  __int64 v8; // r9
+  __int64 v9; // r11
+  int v10; // [rsp+20h] [rbp-48h]
+  unsigned int v11[6]; // [rsp+50h] [rbp-18h] BYREF
+
+  v11[0] = (unsigned int)a7;
+  v11[2] = 0;
+  v11[1] = wil::details::HrToNtStatus((wil::details *)(unsigned int)a7);
+  wil::details::ReportFailure_Base<1,0>(v9, v7, v8, v8, v10, a6, v11, 0LL);
+}

@@ -1,0 +1,17 @@
+/*
+ * XREFs of VidMmMapGpuVA
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?MapGpuVA@VIDMM_GLOBAL@@QEAAJPEAVVIDMM_DEVICE@@PEAVVIDMM_PROCESS@@PEAUVIDMM_MONITORED_FENCE_STORAGE@@PEA_KI_N@Z
+ */
+
+__int64 __fastcall VidMmMapGpuVA(
+        struct VIDMM_DEVICE **a1,
+        struct VIDMM_DEVICE *a2,
+        VIDMM_FENCE_STORAGE_PAGE **a3,
+        unsigned __int64 *a4,
+        unsigned int a5)
+{
+  return VIDMM_GLOBAL::MapGpuVA(a1, a2, 0LL, a3, a4, a5, 0);
+}

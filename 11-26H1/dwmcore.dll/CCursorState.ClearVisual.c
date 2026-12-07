@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?ClearVisual@CCursorState@@QEAAXXZ
+ * Callers:
+ *     ??1CCursorVisual@@MEAA@XZ
+ * Callees:
+ *     ??$_Destroy_range@V?$allocator@VMonitorData@CCursorState@@@std@@@std@@YAXPEAVMonitorData@CCursorState@@QEAV12@AEAV?$allocator@VMonitorData@CCursorState@@@0@@Z
+ *     ?HideHardwareShape@CCursorState@@AEAAXPEAVMonitorData@1@@Z
+ *     ?reset@?$com_ptr_t@UIDXGISwapChain1@@Uerr_returncode_policy@wil@@@wil@@QEAAXXZ
+ */
+
+void __fastcall CCursorState::ClearVisual(CCursorState *this)
+{
+  CCursorState *v2; // rcx
+  struct CCursorState::MonitorData *v3; // rsi
+  struct CCursorState::MonitorData *i; // rdi
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+
+  wil::com_ptr_t<IDXGISwapChain1,wil::err_returncode_policy>::reset((__int64 *)this + 16);
+  *((_BYTE *)this + 123) = 0;
+  EnterCriticalSection(&g_CursorManager);
+  *((_QWORD *)this + 9) = 0LL;
+  *((_QWORD *)this + 10) = 0LL;
+  *((_BYTE *)this + 90) = 0;
+  v3 = (struct CCursorState::MonitorData *)*((_QWORD *)this + 13);
+  for ( i = (struct CCursorState::MonitorData *)*((_QWORD *)this + 12);
+        i != v3;
+        i = (struct CCursorState::MonitorData *)((char *)i + 160) )
+  {
+    CCursorState::HideHardwareShape(v2, i);
+  }
+  v5 = *((_QWORD *)this + 13);
+  v6 = *((_QWORD *)this + 12);
+  if ( v6 != v5 )
+  {
+    std::_Destroy_range<std::allocator<CCursorState::MonitorData>>(v6, v5);
+    *((_QWORD *)this + 13) = *((_QWORD *)this + 12);
+  }
+  LeaveCriticalSection(&g_CursorManager);
+}

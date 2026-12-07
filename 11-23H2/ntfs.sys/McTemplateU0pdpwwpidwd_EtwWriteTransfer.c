@@ -1,0 +1,89 @@
+/*
+ * XREFs of McTemplateU0pdpwwpidwd_EtwWriteTransfer
+ * Callers:
+ *     NtfsQueryFileMetadataOptimization
+ * Callees:
+ *     __security_check_cookie
+ *     McGenEventWrite_EtwWriteTransfer
+ */
+
+NTSTATUS __fastcall McTemplateU0pdpwwpidwd_EtwWriteTransfer(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        int a4,
+        char a5,
+        __int16 a6,
+        __int64 a7,
+        __int16 a8,
+        __int64 a9,
+        char a10,
+        char a11,
+        char a12,
+        __int16 a13,
+        __int64 a14,
+        char a15)
+{
+  _EVENT_DATA_DESCRIPTOR v16; // [rsp+30h] [rbp-D0h] BYREF
+  __int64 *v17; // [rsp+40h] [rbp-C0h]
+  __int64 v18; // [rsp+48h] [rbp-B8h]
+  int *v19; // [rsp+50h] [rbp-B0h]
+  __int64 v20; // [rsp+58h] [rbp-A8h]
+  char *v21; // [rsp+60h] [rbp-A0h]
+  __int64 v22; // [rsp+68h] [rbp-98h]
+  _DWORD *v23; // [rsp+70h] [rbp-90h]
+  __int64 v24; // [rsp+78h] [rbp-88h]
+  __int64 v25; // [rsp+80h] [rbp-80h]
+  _DWORD v26[2]; // [rsp+88h] [rbp-78h] BYREF
+  _DWORD *v27; // [rsp+90h] [rbp-70h]
+  __int64 v28; // [rsp+98h] [rbp-68h]
+  __int64 v29; // [rsp+A0h] [rbp-60h]
+  _DWORD v30[2]; // [rsp+A8h] [rbp-58h] BYREF
+  char *v31; // [rsp+B0h] [rbp-50h]
+  __int64 v32; // [rsp+B8h] [rbp-48h]
+  char *v33; // [rsp+C0h] [rbp-40h]
+  __int64 v34; // [rsp+C8h] [rbp-38h]
+  char *v35; // [rsp+D0h] [rbp-30h]
+  __int64 v36; // [rsp+D8h] [rbp-28h]
+  _DWORD *v37; // [rsp+E0h] [rbp-20h]
+  __int64 v38; // [rsp+E8h] [rbp-18h]
+  __int64 v39; // [rsp+F0h] [rbp-10h]
+  _DWORD v40[2]; // [rsp+F8h] [rbp-8h] BYREF
+  char *v41; // [rsp+100h] [rbp+0h]
+  __int64 v42; // [rsp+108h] [rbp+8h]
+  __int64 v43; // [rsp+140h] [rbp+40h] BYREF
+  int v44; // [rsp+148h] [rbp+48h] BYREF
+
+  v44 = a4;
+  v43 = a3;
+  v18 = 8LL;
+  v26[1] = 0;
+  v17 = &v43;
+  v30[1] = 0;
+  v19 = &v44;
+  v40[1] = 0;
+  v21 = &a5;
+  v20 = 4LL;
+  v23 = v26;
+  v25 = a7;
+  v22 = 8LL;
+  v26[0] = (unsigned __int16)(2 * a6);
+  v27 = v30;
+  v29 = a9;
+  v24 = 2LL;
+  v30[0] = (unsigned __int16)(2 * a8);
+  v31 = &a10;
+  v33 = &a11;
+  v35 = &a12;
+  v37 = v40;
+  v39 = a14;
+  v28 = 2LL;
+  v40[0] = (unsigned __int16)(2 * a13);
+  v41 = &a15;
+  v32 = 8LL;
+  v34 = 8LL;
+  v36 = 4LL;
+  v38 = 2LL;
+  v42 = 4LL;
+  return McGenEventWrite_EtwWriteTransfer(&NtfsLog_Context, &fsctrl_c43298, 0LL, 0xEu, &v16);
+}

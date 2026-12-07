@@ -1,0 +1,62 @@
+/*
+ * XREFs of RtlGetExtendedContextLength2
+ * Callers:
+ *     KiDispatchException
+ *     NtCreateThreadEx
+ *     NtCreateUserProcess
+ *     PspInitializeThunkContext
+ *     RtlDispatchException
+ *     RtlGetExtendedContextLength
+ *     RtlpWalkFrameChain
+ *     RtlRaiseException
+ *     RtlUnwind
+ *     RtlUnwindEx
+ * Callees:
+ *     RtlpGetEntireXStateAreaLength
+ *     RtlpGetLegacyContextLength
+ *     RtlpRemoveArchDisallowedXStateFeatures
+ *     RtlpValidateContextFlags
+ */
+
+NTSTATUS RtlGetExtendedContextLength2(ULONG ContextFlags, PULONG ContextLength, ULONG64 EnabledExtendedFeatures)
+{
+  NTSTATUS result; // eax
+  int v7; // edi
+  int v8; // ecx
+  int v9; // eax
+  int v10; // ebx
+  int v11; // [rsp+20h] [rbp-10h] BYREF
+  _DWORD v12[3]; // [rsp+24h] [rbp-Ch] BYREF
+  ULONG64 v13; // [rsp+70h] [rbp+40h] BYREF
+  int v14; // [rsp+78h] [rbp+48h] BYREF
+
+  v14 = 0;
+  v12[0] = 0;
+  v11 = 0;
+  result = RtlpValidateContextFlags(ContextFlags, &v14);
+  if ( result >= 0 )
+  {
+    RtlpGetLegacyContextLength(ContextFlags, &v11, v12);
+    v7 = v12[0];
+    v8 = v11 + 32;
+    if ( (v14 & 2) != 0 )
+    {
+      v10 = ~(v12[0] - 1) & (v8 + v12[0] - 1);
+      if ( (SharedUserData.XState.ControlFlags & 2) != 0 )
+      {
+        v13 = (SharedUserData.XState.EnabledFeatures | SharedUserData.XState.EnabledUserVisibleSupervisorFeatures | 0x8000000000000000uLL) & EnabledExtendedFeatures;
+        RtlpRemoveArchDisallowedXStateFeatures(ContextFlags, &v13);
+        EnabledExtendedFeatures = v13;
+      }
+      v8 = RtlpGetEntireXStateAreaLength(EnabledExtendedFeatures) + v10 - v7 - 448;
+    }
+    v9 = v8 + 32;
+    if ( (v14 & 4) == 0 )
+    {
+      v9 = v8;
+    }
+    *ContextLength = v7 + v9 - 1;
+    return 0;
+  }
+  return result;
+}

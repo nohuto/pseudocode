@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?SetResolution@CBitmap@@UEAAJNN@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$CGuard@VCCriticalSection@@@@QEAA@XZ
+ */
+
+__int64 __fastcall CBitmap::SetResolution(CBitmap *this, double a2, double a3)
+{
+  float v4; // xmm0_4
+  float v5; // xmm1_4
+  _RTL_CRITICAL_SECTION *v7; // [rsp+50h] [rbp+8h] BYREF
+
+  v7 = (_RTL_CRITICAL_SECTION *)((char *)this + 8);
+  EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 8));
+  v4 = a2;
+  v5 = a3;
+  *((float *)this + 16) = v4;
+  *((float *)this + 17) = v5;
+  CGuard<CCriticalSection>::~CGuard<CCriticalSection>(&v7);
+  return 0LL;
+}

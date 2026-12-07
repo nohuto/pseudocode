@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?Initialize@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@QEAAJPEAUHINSTANCE__@@IG@Z
+ * Callers:
+ *     ?_AddLinkToCommands@CLauncherTipContextMenu@@AEAAXPEAUIShellItem2@@_NI@Z
+ *     CLauncherTipContextMenu::GetMenuItemsAsyncHelper$_ResumeCoro$1
+ * Callees:
+ *     ?_Initialize@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAJPEBG_K@Z
+ *     ?FindAndSize@ResourceString@Internal@Windows@@SA_NPEAUHINSTANCE__@@IGPEAPEBGPEAG@Z
+ */
+
+__int64 __fastcall Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::Initialize(
+        __int64 a1,
+        HINSTANCE a2,
+        __int64 a3,
+        unsigned __int16 a4)
+{
+  unsigned int v5; // ebx
+  char *v7; // [rsp+30h] [rbp-18h] BYREF
+  unsigned __int16 v8; // [rsp+68h] [rbp+20h] BYREF
+
+  v8 = a4;
+  v5 = -2147467259;
+  if ( Windows::Internal::ResourceString::FindAndSize(a2, a3, a3, (const unsigned __int16 **)&v7, &v8) )
+  {
+    return (unsigned int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
+                           a1,
+                           v7,
+                           v8);
+  }
+  return v5;
+}

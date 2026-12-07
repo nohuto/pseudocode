@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?TakeKeyboardFocus@UndockedSearchAppExperienceManager@@UEAAJXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?BringToForeground@UndockedSearchAppExperienceManager@@AEAAJXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+__int64 __fastcall UndockedSearchAppExperienceManager::TakeKeyboardFocus(UndockedSearchAppExperienceManager *this)
+{
+  int v1; // eax
+  unsigned int v2; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  v1 = UndockedSearchAppExperienceManager::BringToForeground(this);
+  v2 = v1;
+  if ( v1 >= 0 )
+  {
+    return 0LL;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    1503LL,
+    (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\undockedsearchappexperiencemanager.cpp",
+    (const char *)(unsigned int)v1);
+  return v2;
+}

@@ -1,0 +1,24 @@
+/*
+ * XREFs of InetIsCompartmentAvailable
+ * Callers:
+ *     TcpNlClientDeleteCompartment
+ *     UdpNlClientDeleteCompartment
+ * Callees:
+ *     InetGetCompartmentUnderLock
+ *     RtlAcquireScalableReadLock
+ *     RtlReleaseScalableReadLock
+ */
+
+bool __fastcall InetIsCompartmentAvailable(KSPIN_LOCK *a1, int a2)
+{
+  volatile signed __int32 *CompartmentUnderLock; // rbx
+  KIRQL v6; // [rsp+30h] [rbp+8h] BYREF
+  unsigned int v7; // [rsp+40h] [rbp+18h] BYREF
+
+  v7 = 0;
+  v6 = 0;
+  RtlAcquireScalableReadLock(a1, &v7, &v6);
+  CompartmentUnderLock = InetGetCompartmentUnderLock((__int64)a1, a2, 0);
+  RtlReleaseScalableReadLock((__int64)a1, v7, v6);
+  return CompartmentUnderLock != 0LL;
+}

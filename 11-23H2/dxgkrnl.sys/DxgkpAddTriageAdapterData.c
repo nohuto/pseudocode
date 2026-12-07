@@ -1,0 +1,155 @@
+/*
+ * XREFs of DxgkpAddTriageAdapterData
+ * Callers:
+ *     DxgDbgTriageDumpCallback
+ * Callees:
+ *     ?GetGlobal@DXGGLOBAL@@SAPEAV1@XZ
+ *     DpiAddTriageAdapterData
+ */
+
+void __fastcall DxgkpAddTriageAdapterData(__int64 a1, __int64 a2, __int64 a3, SIZE_T a4)
+{
+  _KTRIAGE_DUMP_DATA_ARRAY *v4; // rsi
+  NTSTATUS v6; // eax
+  struct DXGGLOBAL *Global; // rax
+  __int64 v8; // rbx
+  SIZE_T v9; // r9
+  NTSTATUS v10; // eax
+  int v11; // r15d
+  _QWORD **v12; // r14
+  _QWORD *i; // rbx
+  SIZE_T v14; // r9
+  NTSTATUS v15; // eax
+  SIZE_T v16; // r9
+  int v17; // eax
+  __int64 v18; // rdi
+  NTSTATUS v19; // eax
+  __int64 v20; // rdi
+  NTSTATUS v21; // eax
+  __int64 v22; // rdi
+  SIZE_T v23; // r9
+  NTSTATUS v24; // eax
+  __int64 v25; // rdx
+  __int64 v26; // rbx
+  SIZE_T v27; // r9
+  NTSTATUS v28; // eax
+  _QWORD *v29; // rbx
+  SIZE_T v30; // r9
+  NTSTATUS v31; // eax
+  _QWORD *v32; // rbx
+  SIZE_T v33; // r9
+  NTSTATUS v34; // eax
+  SIZE_T v35; // r9
+  __int64 v36; // rbx
+  NTSTATUS v37; // eax
+
+  v4 = KtriageDumpDataArray;
+  v6 = KeAddTriageDumpDataBlock(KtriageDumpDataArray, (ULONG)&DXGGLOBAL::m_pGlobal, (PVOID)8, a4);
+  if ( v6 < 0 )
+  {
+    WdLogSingleEntry3(3LL, (__int64)&DXGGLOBAL::m_pGlobal, 8LL, v6);
+  }
+  Global = DXGGLOBAL::GetGlobal();
+  v8 = (__int64)Global;
+  if ( Global && MmIsAddressValid(Global) )
+  {
+    v10 = KeAddTriageDumpDataBlock(v4, v8, (PVOID)0x4A8C0, v9);
+    if ( v10 < 0 )
+    {
+      WdLogSingleEntry3(3LL, v8, 305344LL, v10);
+    }
+    v11 = 4;
+    v12 = (_QWORD **)((char *)DXGGLOBAL::GetGlobal() + 768);
+    for ( i = *v12; i != v12 && i; i = (_QWORD *)*i )
+    {
+      if ( !MmIsAddressValid(i) )
+      {
+        return;
+      }
+      v15 = KeAddTriageDumpDataBlock(v4, (ULONG)i, (PVOID)0x12C0, v14);
+      if ( v15 < 0 )
+      {
+        WdLogSingleEntry3(3LL, (__int64)i, 4800LL, v15);
+      }
+      v17 = *((_DWORD *)i + 109);
+      if ( (v17 & 8) == 0 && (v17 & 0x10) == 0 && (v17 & 4) == 0 && (v17 & 0x20) == 0 )
+      {
+        v18 = i[366];
+        if ( v18 )
+        {
+          v19 = KeAddTriageDumpDataBlock(v4, i[366], (PVOID)0x780, v16);
+          if ( v19 < 0 )
+          {
+            WdLogSingleEntry3(3LL, v18, 1920LL, v19);
+          }
+        }
+        v20 = i[365];
+        if ( v20 )
+        {
+          v21 = KeAddTriageDumpDataBlock(v4, i[365], (PVOID)0x400, v16);
+          if ( v21 < 0 )
+          {
+            WdLogSingleEntry3(3LL, v20, 1024LL, v21);
+          }
+        }
+        v22 = i[27];
+        if ( !v22 || !MmIsAddressValid((PVOID)i[27]) )
+        {
+          return;
+        }
+        v24 = KeAddTriageDumpDataBlock(v4, v22, (PVOID)0x150, v23);
+        if ( v24 < 0 )
+        {
+          WdLogSingleEntry3(3LL, v22, 336LL, v24);
+        }
+        DpiAddTriageAdapterData(v22, v25, v4);
+        if ( !--v11 )
+        {
+          break;
+        }
+      }
+    }
+    if ( *(_DWORD *)(a1 + 16) == 275 && *(_QWORD *)(a1 + 24) == 43LL )
+    {
+      v26 = *(_QWORD *)(a1 + 32);
+      if ( v26 )
+      {
+        if ( MmIsAddressValid(*(PVOID *)(a1 + 32)) )
+        {
+          v28 = KeAddTriageDumpDataBlock(KtriageDumpDataArray, v26, (PVOID)0x7A0, v27);
+          if ( v28 < 0 )
+          {
+            WdLogSingleEntry3(3LL, v26, 1952LL, v28);
+          }
+          v29 = *(_QWORD **)(v26 + 16);
+          if ( v29 && MmIsAddressValid(v29) )
+          {
+            v31 = KeAddTriageDumpDataBlock(KtriageDumpDataArray, (ULONG)v29, (PVOID)0x780, v30);
+            if ( v31 < 0 )
+            {
+              WdLogSingleEntry3(3LL, (__int64)v29, 1920LL, v31);
+            }
+            v32 = (_QWORD *)v29[2];
+            if ( v32 && MmIsAddressValid(v32) )
+            {
+              v34 = KeAddTriageDumpDataBlock(KtriageDumpDataArray, (ULONG)v32, (PVOID)0x12C0, v33);
+              if ( v34 < 0 )
+              {
+                WdLogSingleEntry3(3LL, (__int64)v32, 4800LL, v34);
+              }
+              v36 = v32[88];
+              if ( v36 )
+              {
+                v37 = KeAddTriageDumpDataBlock(KtriageDumpDataArray, v36, (PVOID)8, v35);
+                if ( v37 < 0 )
+                {
+                  WdLogSingleEntry3(3LL, v36, 8LL, v37);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

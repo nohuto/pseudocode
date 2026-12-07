@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?v_OnGetName@CRatingsControl@@UEAAJPEAPEAG@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?SHSysAllocString@@YAJPEBGPEAPEAG@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ *     ShellConstructMessageStringW
+ */
+
+__int64 __fastcall CRatingsControl::v_OnGetName(CRatingsControl *this, unsigned __int16 **a2)
+{
+  int v3; // ebx
+  const unsigned __int16 *v4; // rax
+  unsigned __int16 *v5; // rdi
+  LPVOID pv; // [rsp+20h] [rbp-18h] BYREF
+
+  *a2 = 0LL;
+  v3 = -2147418113;
+  if ( *((_QWORD *)this + 12) )
+  {
+    v3 = (*(__int64 (__fastcall **)(_QWORD, LPVOID *))(**((_QWORD **)this + 12) + 48LL))(*((_QWORD *)this + 12), &pv);
+    if ( v3 >= 0 )
+    {
+      v3 = -2147024882;
+      v4 = ShellConstructMessageStringW(g_hinst, (const WCHAR *)0x421D, pv);
+      v5 = (unsigned __int16 *)v4;
+      if ( v4 )
+      {
+        v3 = SHSysAllocString(v4, a2);
+        LocalFree(v5);
+      }
+      CoTaskMemFree(pv);
+    }
+  }
+  return (unsigned int)v3;
+}

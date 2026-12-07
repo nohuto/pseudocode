@@ -1,0 +1,39 @@
+/*
+ * XREFs of FWUPDATE_EvtDeviceReportedMissing
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall
+ *     FWUPDATE_CreateFirmwareUpdateDevice
+ *     WPP_RECORDER_SF_d
+ */
+
+int __fastcall FWUPDATE_EvtDeviceReportedMissing(__int64 a1)
+{
+  _BYTE *v2; // rax
+  __int64 v3; // rdi
+  char v5[4]; // [rsp+28h] [rbp-10h]
+
+  v2 = (_BYTE *)(*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, void *))(WdfFunctions_01015 + 1616))(
+                  WdfDriverGlobals,
+                  a1,
+                  off_14006D170);
+  v3 = *(_QWORD *)v2;
+  if ( *(_QWORD *)(*(_QWORD *)v2 + 2672LL) == a1 && v2[24] == 1 )
+  {
+    *(_QWORD *)(v3 + 2672) = 0LL;
+    LODWORD(v2) = FWUPDATE_CreateFirmwareUpdateDevice(v3);
+    if ( (int)v2 < 0 && WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      *(_DWORD *)v5 = (_DWORD)v2;
+      LODWORD(v2) = WPP_RECORDER_SF_d(
+                      *(PVOID *)(v3 + 2536),
+                      2u,
+                      2u,
+                      0xAu,
+                      &WPP_07c66d653d4d3f7a1d0ddd69f9a5c239_Traceguids,
+                      *(_DWORD *)v5);
+    }
+  }
+  return (int)v2;
+}

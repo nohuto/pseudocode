@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?_s_RegistryChangeCallback_ContentDeliveryManager@CSlideshowSingleton@Personalization@SystemSettings@@CAXPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$_Notify@V_lambda_dc161c2385f253b892df8be3f78e6a7d_@@@?$CSingletonHelper@W4EThemeOperation@DataModel@SystemSettings@@@DataModel@SystemSettings@@AEAAXAEBV_lambda_dc161c2385f253b892df8be3f78e6a7d_@@@Z
+ */
+
+void __fastcall SystemSettings::Personalization::CSlideshowSingleton::_s_RegistryChangeCallback_ContentDeliveryManager(
+        __int64 a1)
+{
+  int v1; // [rsp+30h] [rbp+8h] BYREF
+  unsigned int *v2; // [rsp+38h] [rbp+10h] BYREF
+
+  v1 = 6;
+  v2 = (unsigned int *)&v1;
+  SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::DataModel::EThemeOperation>::_Notify<_lambda_dc161c2385f253b892df8be3f78e6a7d_>(
+    a1,
+    &v2);
+}

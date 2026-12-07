@@ -1,0 +1,100 @@
+/*
+ * XREFs of ??1CopyableHString@ExperienceManagerUtils@@QEAA@XZ
+ * Callers:
+ *     ?Launch@CSingleViewShellExperience@@QEAAJXZ
+ *     ?OnEventQueued@CStartExperienceManager@@MEAAJPEAVCSingleViewShellExperience@@PEAUHSTRING__@@PEAUIPropertySet@Collections@Foundation@Windows@@@Z
+ *     ?OnInputAppPropertiesChanged@TabTipAdapter@KeyboardHosting@@AEAAJPEAUICoreTextPropertyBag@Core@Text@Internal@UI@Windows@@PEAUICoreTextPropertyBagPropertyValueChangedEventArgs@45678@@Z
+ *     __anonymous_namespace_::GetFriendlyNameForExe_::_1_::dtor$0
+ *     __anonymous_namespace_::GetFriendlyNameForTaskbarSpecialCases_::_1_::dtor$1
+ *     __lambda_873da902577de7b1e240af1da8b9a9bc_::operator()_::_1_::dtor$5
+ *     __lambda_aa99c597e8a4a7ee3c1807cb535a4e9f_::operator()_::_1_::dtor$5
+ *     __lambda_e7bc64b627cbb54866febc88068197a7_::operator()_::_1_::dtor$1
+ *     __lambda_fd28b8cfd5332ad6b2a822ae0574fab8_::operator()_::_1_::dtor$0
+ *     __lambda_fd28b8cfd5332ad6b2a822ae0574fab8_::operator()_::_1_::dtor$1
+ *     _AllUpViewUriHandler::ParseFlagsFromUriPath_::_1_::dtor$4
+ *     _AppViewDataSourceAdapterBase::UpdateAppId_::_1_::dtor$1
+ *     _AppViewDataSourceAdapterBase::UpdateDisplayName_::_1_::dtor$1
+ *     _CActionCenterExperienceManager::CActionCenterExperienceManager_::_1_::dtor$8
+ *     _CAppViewManager::_ShowAsViewModeWorker_::_1_::dtor$12
+ *     _CBaseTrayFlyoutExperienceManager::OnEventQueued_::_1_::dtor$2
+ *     _CControlCenterExperienceManager::CControlCenterExperienceManager_::_1_::dtor$9
+ *     _CControlCenterExperienceManager::OnEventQueued_::_1_::dtor$3
+ *     _CInsightsExperienceManager::HandleNotifyWindowName_::_1_::dtor$1
+ *     _CJumpViewExperienceManager::BeginTelemetryActivity_::_1_::dtor$0
+ *     _CJumpViewExperienceManager::BeginTelemetryActivity_::_1_::dtor$1
+ *     _CJumpViewExperienceManager::EnsureActivationArgs_::_1_::dtor$1
+ *     _CortanaDesktopExperienceView::BuildAdditionalArgsString_::_1_::dtor$0
+ *     _CortanaDesktopExperienceView::BuildAdditionalArgsString_::_1_::dtor$10
+ *     _CortanaDesktopExperienceView::BuildAdditionalArgsString_::_1_::dtor$11
+ *     _CortanaDesktopExperienceView::BuildAdditionalArgsString_::_1_::dtor$13
+ *     _CortanaDesktopExperienceView::BuildAdditionalArgsString_::_1_::dtor$3
+ *     _CortanaDesktopExperienceView::BuildAdditionalArgsString_::_1_::dtor$5
+ *     _CortanaDesktopExperienceView::BuildAdditionalArgsString_::_1_::dtor$7
+ *     _CortanaDesktopExperienceView::GetActivateArgs_::_1_::dtor$0
+ *     _CortanaDesktopExperienceView::GetActivateArgs_::_1_::dtor$1
+ *     _CortanaDesktopExperienceView::MinimizeToBoxMode_::_1_::dtor$1
+ *     _CortanaDesktopExperienceView::OnViewEvent_::_1_::dtor$0
+ *     _CortanaDesktopExperienceView::Show_::_1_::dtor$0
+ *     _CortanaDesktopExperienceView::ShowWithStart_::_1_::dtor$1
+ *     _CortanaSharedExperienceManager::_NormalizeAndAddPositionerArgs_::_1_::dtor$0
+ *     _CortanaSharedExperienceManager::_OnViewEvent_::_1_::dtor$8
+ *     _CortanaSharedExperienceManager::_OnViewEventHandler_::_1_::dtor$0
+ *     _CPeopleBarFlyoutExperienceManager::OnEventQueued_::_1_::dtor$2
+ *     _CQuickConnectExperienceManager::OnViewPropertiesChanging_::_1_::dtor$11
+ *     _CScreenClippingExperienceManager::HandleNotifyWindowName_::_1_::dtor$1
+ *     _CSingleViewShellExperience::Launch_::_1_::dtor$2
+ *     _CSingleViewShellExperience::OnEventQueued_::_1_::dtor$1
+ *     _CToastCenterExperienceManager::OnEventQueued_::_1_::dtor$3
+ *     _ExperienceManagerUtils::RaiseReactivatedEvent_::_1_::dtor$1
+ *     _GamingOverlayExperienceManager::LaunchUriWithForeground_::_1_::dtor$0
+ *     _HolographicPositioner::_IsPropertySetActivationSourceAumidForeground_::_1_::dtor$1
+ *     _KeyboardHosting::TabTipAdapter::OnInputAppPropertiesChanged_::_1_::dtor$1
+ *     _KeyboardHosting::TabTipAdapter::OnInputAppPropertiesChanged_::_1_::dtor$2
+ *     _PenWorkspace::Discover::RecentAppsCache::LoadJsonDataFromDisk_::_1_::dtor$5
+ *     _PenWorkspace::Discover::RecentAppsCache::LoadOEMApps_::_1_::dtor$8
+ *     _PenWorkspace::Discover::RecentAppsCache::SaveDataToDisk_::_1_::dtor$2
+ *     _PenWorkspace::Discover::UTMRecentItem::GetIdentifier_::_1_::dtor$1
+ *     _PenWorkspace::Discover::UTMRecentItem::GetTitle_::_1_::dtor$1
+ *     _PenWorkspaceDiscoverBroker::GetAumid_::_1_::dtor$10
+ *     _PenWorkspaceDiscoverBroker::GetAumid_::_1_::dtor$13
+ *     _PeoplePaneViewManager::IsWindowVisibleInContactPanel_::_1_::dtor$8
+ *     _PropertySetAssembler::Insert_::_1_::dtor$0
+ *     _SearchAppDesktopExperienceView::BuildAdditionalArgsString_::_1_::dtor$0
+ *     _SearchAppDesktopExperienceView::BuildAdditionalArgsString_::_1_::dtor$11
+ *     _SearchAppDesktopExperienceView::BuildAdditionalArgsString_::_1_::dtor$3
+ *     _SearchAppDesktopExperienceView::BuildAdditionalArgsString_::_1_::dtor$5
+ *     _SearchAppDesktopExperienceView::BuildAdditionalArgsString_::_1_::dtor$8
+ *     _SearchAppDesktopExperienceView::BuildAdditionalArgsString_::_1_::dtor$9
+ *     _SearchAppDesktopExperienceView::GetActivateArgs_::_1_::dtor$0
+ *     _SearchAppDesktopExperienceView::MinimizeToBoxMode_::_1_::dtor$1
+ *     _SearchAppDesktopExperienceView::OnViewEvent_::_1_::dtor$0
+ *     _SearchAppDesktopExperienceView::Show_::_1_::dtor$0
+ *     _SearchAppDesktopExperienceView::ShowWithStart_::_1_::dtor$1
+ *     _SearchAppExperienceManager::_OnViewEvent_::_1_::dtor$8
+ *     _SearchAppExperienceManager::_OnViewEventHandler_::_1_::dtor$0
+ *     _UwpWindowEventDispatcher::EnsureDuplicateViewDestroyed_::_1_::dtor$1
+ *     _UwpWindowEventDispatcher::EnsureDuplicateViewDestroyed_::_1_::dtor$5
+ *     _UwpWindowEventDispatcher::TerminateActivityHost_::_1_::dtor$1
+ *     _UwpWindowEventDispatcher::UwpWindowActivating_::_1_::dtor$5
+ *     _UwpWindowEventDispatcher::UwpWindowClearPersistedStateRequested_::_1_::dtor$4
+ *     _UwpWindowEventDispatcher::UwpWindowClearPersistedStateRequested_::_1_::dtor$5
+ *     _VirtualDesktop::get_Wallpaper_::_1_::dtor$0
+ *     _VirtualDesktop::UpdateDesktopIndex_::_1_::dtor$0
+ *     _WindowEventDispatcher::AppViewClearPersistedStateRequested_::_1_::dtor$3
+ *     _WindowEventDispatcher::AppViewClearPersistedStateRequested_::_1_::dtor$4
+ *     _WindowEventDispatcher::EnsureDuplicateViewDestroyed_::_1_::dtor$1
+ *     _WindowEventDispatcher::EnsureDuplicateViewDestroyed_::_1_::dtor$5
+ *     _WindowEventDispatcher::UpdateAudioState_::_1_::dtor$1
+ *     _Windows::Internal::Shell::TaskFlow::DataEngine::AppViewTitleChangeListener::GetAppViewTitle_::_1_::dtor$0_0
+ *     _Windows::Internal::Shell::TaskFlow::DataEngine::AppViewTitleChangeListener::ReportTitleChange_::_1_::dtor$3
+ *     _Windows::Internal::ShellHelpers::PropertySetHelper::GetStringWithDefault_::_1_::dtor$0
+ *     _WindowsInternal::Shell::UnifiedTile::CuratedTileCollections::RegionHelpers::GetCurrentRegionCode_::_1_::dtor$2
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall ExperienceManagerUtils::CopyableHString::~CopyableHString(HSTRING *this)
+{
+  WindowsDeleteString(*this);
+  *this = 0LL;
+}

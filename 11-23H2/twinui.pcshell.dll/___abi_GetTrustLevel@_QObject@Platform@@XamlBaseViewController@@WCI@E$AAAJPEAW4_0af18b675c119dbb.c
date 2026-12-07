@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?__abi_GetTrustLevel@?QObject@Platform@@XamlBaseViewController@@WCI@E$AAAJPEAW4__abi_TrustLevel@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?__abi_GetTrustLevel@?QObject@Platform@@?$Vector@PE$AAUISwitchItemContextMenuMetadata@Switcher@Experiences@ComposableShell@WindowsInternal@@U?$equal_to@PE$AAUISwitchItemContextMenuMetadata@Switcher@Experiences@ComposableShell@WindowsInternal@@@std@@$00@Collections@2@UE$AAAJPEAW4__abi_TrustLevel@@@Z
+ */
+
+__int64 __fastcall ___abi_GetTrustLevel__QObject_Platform__XamlBaseViewController__WCI_E_AAAJPEAW4__abi_TrustLevel___Z(
+        __int64 a1,
+        _DWORD *a2)
+{
+  return ___abi_GetTrustLevel__QObject_Platform____Vector_PE_AAUISwitchItemContextMenuMetadata_Switcher_Experiences_ComposableShell_WindowsInternal__U__equal_to_PE_AAUISwitchItemContextMenuMetadata_Switcher_Experiences_ComposableShell_WindowsInternal___std___00_Collections_2_UE_AAAJPEAW4__abi_TrustLevel___Z(
+           a1 - 40,
+           a2);
+}

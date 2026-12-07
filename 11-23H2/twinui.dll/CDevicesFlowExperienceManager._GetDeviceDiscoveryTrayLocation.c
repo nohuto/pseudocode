@@ -1,0 +1,65 @@
+/*
+ * XREFs of ?_GetDeviceDiscoveryTrayLocation@CDevicesFlowExperienceManager@@AEAAJAEAURect@Foundation@Windows@@@Z
+ * Callers:
+ *     ?DisplaySettingsChange@CDevicesFlowExperienceManager@@UEAAJPEAUIImmersiveMonitor@@W4IMMERSIVE_MONITOR_DISPLAY_CHANGE_FLAGS@@@Z
+ *     ?ShowFlyout@CDevicesFlowExperienceManager@@UEAAJXZ
+ * Callees:
+ *     ?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_CPRTest@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z
+ *     ?Return_GetLastError@in1diag3@details@wil@@YAJPEAXIPEBD@Z
+ *     ?ScaleByPerMonitorDPI@ExperienceManagerUtils@@YAHHPEAUHMONITOR__@@@Z
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall CDevicesFlowExperienceManager::_GetDeviceDiscoveryTrayLocation(
+        CDevicesFlowExperienceManager *this,
+        struct Windows::Foundation::Rect *a2)
+{
+  HMONITOR v3; // rdi
+  char *v4; // r9
+  __int64 v5; // rdx
+  __int64 result; // rax
+  __int64 v7; // r8
+  RECT rcWork; // xmm6
+  HMONITOR v9; // r8
+  int v10; // ebx
+  HMONITOR v11; // r8
+  int v12; // ecx
+  tagMONITORINFO mi; // [rsp+20h] [rbp-48h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
+
+  v3 = MonitorFromPoint(0LL, 0);
+  if ( v3 == (HMONITOR)-1LL )
+  {
+    v5 = 136LL;
+    return wil::details::in1diag3::Return_GetLastError(
+             retaddr,
+             (void *)v5,
+             (__int64)"shell\\twinui\\experiencemanagers\\lib\\devicediscoveryexperiencemanager.cpp",
+             v4);
+  }
+  mi.cbSize = 40;
+  memset(&mi.rcMonitor, 0, 36);
+  if ( !GetMonitorInfoW(v3, &mi) )
+  {
+    v5 = 138LL;
+    return wil::details::in1diag3::Return_GetLastError(
+             retaddr,
+             (void *)v5,
+             (__int64)"shell\\twinui\\experiencemanagers\\lib\\devicediscoveryexperiencemanager.cpp",
+             v4);
+  }
+  rcWork = mi.rcWork;
+  wil::details::FeatureImpl<__WilFeatureTraits_Feature_CPRTest>::ReportUsage(
+    `wil::Feature<__WilFeatureTraits_Feature_CPRTest>::GetImpl'::`2'::impl,
+    1u,
+    v7,
+    (int *)v4);
+  v10 = ExperienceManagerUtils::ScaleByPerMonitorDPI((ExperienceManagerUtils *)0x180, (__int64)v3, v9);
+  v12 = ExperienceManagerUtils::ScaleByPerMonitorDPI((ExperienceManagerUtils *)0x199, (__int64)v3, v11);
+  result = 0LL;
+  *(float *)a2 = (float)(_mm_cvtsi128_si32(_mm_srli_si128((__m128i)rcWork, 8)) - v10);
+  *((float *)a2 + 1) = (float)_mm_cvtsi128_si32(_mm_srli_si128((__m128i)rcWork, 4));
+  *((float *)a2 + 2) = (float)v10;
+  *((float *)a2 + 3) = (float)v12;
+  return result;
+}

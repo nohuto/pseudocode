@@ -1,0 +1,14 @@
+/*
+ * XREFs of imp_VfWdfCommonBufferGetAlignedVirtualAddress
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall_nop
+ */
+
+void *__fastcall imp_VfWdfCommonBufferGetAlignedVirtualAddress(
+        _WDF_DRIVER_GLOBALS *DriverGlobals,
+        WDFCOMMONBUFFER__ *CommonBuffer)
+{
+  return WdfVersion.Functions.pfnWdfCommonBufferGetAlignedVirtualAddress(DriverGlobals, CommonBuffer);
+}

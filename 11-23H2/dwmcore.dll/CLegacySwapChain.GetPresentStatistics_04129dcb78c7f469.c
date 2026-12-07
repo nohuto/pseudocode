@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?GetPresentStatistics@CLegacySwapChain@@$4PPPPPPPM@DFI@EAAJPEAUDXGI_FRAME_STATISTICS@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GetPresentStatistics@CLegacySwapChain@@UEAAJPEAUDXGI_FRAME_STATISTICS@@@Z
+ */
+
+__int64 __fastcall CLegacySwapChain::GetPresentStatistics(__int64 a1, struct DXGI_FRAME_STATISTICS *a2)
+{
+  return CLegacySwapChain::GetPresentStatistics((CLegacySwapChain *)(a1 - *(int *)(a1 - 4) - 856), a2);
+}

@@ -1,0 +1,17 @@
+/*
+ * XREFs of ?Delete@DXG_GUEST_COMPOSITIONOBJECTCHANNEL@@UEAAXXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1DXG_GUEST_COMPOSITIONOBJECTCHANNEL@@IEAA@XZ
+ *     ??3@YAXPEAX@Z
+ */
+
+void __fastcall DXG_GUEST_COMPOSITIONOBJECTCHANNEL::Delete(DXG_GUEST_COMPOSITIONOBJECTCHANNEL *this)
+{
+  if ( this )
+  {
+    DXG_GUEST_COMPOSITIONOBJECTCHANNEL::~DXG_GUEST_COMPOSITIONOBJECTCHANNEL(this);
+    operator delete(this);
+  }
+}

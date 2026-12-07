@@ -1,0 +1,28 @@
+/*
+ * XREFs of ??0CFilterDispatchEvent@@QEAA@PEAUIFilterCreationCallback@@PEAUIObjectCollection@@AEBU_tagpropertykey@@@Z
+ * Callers:
+ *     ?OnFiltersCreated@CFilterEventSink@@UEAAJPEAUIObjectCollection@@AEBU_tagpropertykey@@@Z
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+CFilterDispatchEvent *__fastcall CFilterDispatchEvent::CFilterDispatchEvent(
+        CFilterDispatchEvent *this,
+        struct IFilterCreationCallback *a2,
+        struct IObjectCollection *a3,
+        const struct _tagpropertykey *a4)
+{
+  __int64 v5; // rcx
+
+  *((_QWORD *)this + 1) = a2;
+  *(_QWORD *)this = &CFilterDispatchEvent::`vftable';
+  *((_QWORD *)this + 2) = a3;
+  *(struct _tagpropertykey *)((char *)this + 24) = *a4;
+  (*(void (__fastcall **)(struct IFilterCreationCallback *))(*(_QWORD *)a2 + 8LL))(a2);
+  v5 = *((_QWORD *)this + 2);
+  if ( v5 )
+  {
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 8LL))(v5);
+  }
+  return this;
+}

@@ -1,0 +1,22 @@
+/*
+ * XREFs of McTemplateU0q_EventWriteTransfer
+ * Callers:
+ *     ?RuntimeClassInitialize@StartExperienceWallpaperBackground@@QEAAJPEAUHWND__@@PEAUIDCompositionDevice@@@Z
+ *     _lambda_6b79eb4b576a38d0be641e968c7b0b59_::operator()
+ * Callees:
+ *     __security_check_cookie
+ *     McGenEventWrite_EventWriteTransfer
+ */
+
+ULONG __fastcall McTemplateU0q_EventWriteTransfer(__int64 a1, const EVENT_DESCRIPTOR *a2, __int64 a3)
+{
+  _EVENT_DATA_DESCRIPTOR v4; // [rsp+30h] [rbp-38h] BYREF
+  int *v5; // [rsp+40h] [rbp-28h]
+  __int64 v6; // [rsp+48h] [rbp-20h]
+  int v7; // [rsp+80h] [rbp+18h] BYREF
+
+  v7 = a3;
+  v6 = 4LL;
+  v5 = &v7;
+  return McGenEventWrite_EventWriteTransfer(MICROSOFT_TWINUI_PUBLISHER_Context, a2, a3, 2u, &v4);
+}

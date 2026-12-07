@@ -1,0 +1,17 @@
+/*
+ * XREFs of _CConstraintModel::Initialize_::_1_::catch$21
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_CaughtException@in1diag3@details@wil@@YAJPEAXIPEBD@Z
+ */
+
+__int64 __fastcall CConstraintModel::Initialize_::_1_::catch_21(__int64 a1, __int64 a2, __int64 a3, const char *a4)
+{
+  *(_DWORD *)(a2 + 68) = wil::details::in1diag3::Return_CaughtException(
+                           *(wil::details::in1diag3 **)(a2 + 2056),
+                           (void *)0x140,
+                           (__int64)"avcore\\audiocore\\server\\audiosrv\\constraintmodel\\lib\\constraintmodel.cpp",
+                           a4);
+  return 0LL;
+}

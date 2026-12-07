@@ -1,0 +1,107 @@
+/*
+ * XREFs of ACPIInternalEvaluateOST
+ * Callers:
+ *     ACPIBusIrpStartDeviceWorker
+ *     ACPICheckModuleStarted
+ *     ACPIInitShutdownInProgress
+ *     ACPINotifyOsShutdownWorker
+ *     ACPIProcessorStartDeviceWorker
+ *     ACPIRootEvent
+ *     AcpiShutdownNotificationTimerWorkItem
+ * Callees:
+ *     __security_check_cookie
+ *     AMLIAsyncEvalObject
+ *     AMLIDereferenceHandleEx
+ *     AMLIGetNamedChild
+ *     memset
+ *     WPP_RECORDER_SF_Dqss
+ *     WPP_RECORDER_SF_qss
+ */
+
+__int64 __fastcall ACPIInternalEvaluateOST(__int64 a1, int a2, int a3)
+{
+  int v6; // esi
+  __int64 *v7; // rbp
+  int v8; // ebx
+  __int64 v9; // rdx
+  const char *v10; // rax
+  const char *v11; // r8
+  __int64 v12; // rdx
+  const char *v13; // rax
+  const char *v14; // r8
+  _QWORD v16[16]; // [rsp+50h] [rbp-A8h] BYREF
+
+  v6 = -1073741823;
+  v7 = AMLIGetNamedChild(*(__int64 **)(a1 + 760), 1414745951);
+  if ( v7 )
+  {
+    memset(v16, 0, 0x78uLL);
+    v16[14] = 0LL;
+    LODWORD(v16[2]) = a2;
+    WORD1(v16[0]) = 1;
+    WORD1(v16[5]) = 1;
+    WORD1(v16[10]) = 2;
+    LODWORD(v16[7]) = a3;
+    v8 = AMLIAsyncEvalObject(v7, 0LL, 3, (__int64)v16, 0LL, 0LL);
+    AMLIDereferenceHandleEx((volatile signed __int32 *)v7);
+    v6 = 0;
+    if ( v8 != 259 )
+    {
+      v6 = v8;
+    }
+    if ( v6 < 0 )
+    {
+      v9 = *(_QWORD *)(a1 + 8);
+      v10 = byte_1400753D8;
+      v11 = byte_1400753D8;
+      if ( (v9 & 0x200000000000LL) != 0 )
+      {
+        v10 = *(const char **)(a1 + 608);
+        if ( (v9 & 0x400000000000LL) != 0 )
+        {
+          v11 = *(const char **)(a1 + 616);
+        }
+      }
+      if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      {
+        WPP_RECORDER_SF_Dqss(
+          WPP_GLOBAL_Control->AutoLogContext,
+          2u,
+          6u,
+          0xFu,
+          (LPGUID)&WPP_9e686de552473f0b161fad9208bd891d_Traceguids,
+          v6,
+          a1,
+          v10,
+          v11);
+      }
+    }
+  }
+  else
+  {
+    v12 = *(_QWORD *)(a1 + 8);
+    v13 = byte_1400753D8;
+    v14 = byte_1400753D8;
+    if ( (v12 & 0x200000000000LL) != 0 )
+    {
+      v13 = *(const char **)(a1 + 608);
+      if ( (v12 & 0x400000000000LL) != 0 )
+      {
+        v14 = *(const char **)(a1 + 616);
+      }
+    }
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      WPP_RECORDER_SF_qss(
+        WPP_GLOBAL_Control->AutoLogContext,
+        4u,
+        6u,
+        0x10u,
+        (LPGUID)&WPP_9e686de552473f0b161fad9208bd891d_Traceguids,
+        a1,
+        v13,
+        v14);
+    }
+  }
+  return (unsigned int)v6;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?AddRef@StartupTaskActivatedEventArgsImpl@@WJI@EAAKXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?AddRef@?$RuntimeClassImpl@U?$RuntimeClassFlags@$00@WRL@Microsoft@@$00$00$0A@VCActivatedEventArgsBase@@UIStartupTaskActivatedEventArgs@Activation@ApplicationModel@Windows@@@Details@WRL@Microsoft@@UEAAKXZ
+ */
+
+__int64 __fastcall StartupTaskActivatedEventArgsImpl::AddRef(__int64 a1)
+{
+  return Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,CActivatedEventArgsBase,Windows::ApplicationModel::Activation::IStartupTaskActivatedEventArgs>::AddRef(a1 - 152);
+}

@@ -1,0 +1,32 @@
+/*
+ * XREFs of ?SetInterfaceSafetyOptions@?$IObjectSafetyImpl@VCShellFolderViewOC@@$00@ATL@@UEAAJAEBU_GUID@@KK@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall ATL::IObjectSafetyImpl<CShellFolderViewOC,1>::SetInterfaceSafetyOptions(
+        __int64 a1,
+        __int64 a2,
+        int a3,
+        int a4)
+{
+  int (__fastcall ***v7)(_QWORD, __int64, __int64 *); // rcx
+  __int64 v9; // [rsp+20h] [rbp-18h] BYREF
+
+  v9 = 0LL;
+  v7 = (int (__fastcall ***)(_QWORD, __int64, __int64 *))((a1 - 16) & -(__int64)(a1 != 0));
+  if ( (**v7)(v7, a2, &v9) < 0 )
+  {
+    return 2147500034LL;
+  }
+  (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 16LL))(v9);
+  if ( (a3 & 0xFFFFFFFE) != 0 )
+  {
+    return 2147500037LL;
+  }
+  *(_DWORD *)(a1 + 8) = a4 & a3 | *(_DWORD *)(a1 + 8) & ~a3;
+  return 0LL;
+}

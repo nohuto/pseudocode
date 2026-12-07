@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??0CProperTreeModuleInner@@QEAA@XZ
+ * Callers:
+ *     ??$FrameModule_CreateImpl@VCProperTreeModuleInner@@$0A@$0A@$00@@YAJPEAVElement@DirectUI@@PEAKPEAPEAV01@@Z
+ * Callees:
+ *     ??0CElementWithSite@@QEAA@XZ
+ */
+
+CProperTreeModuleInner *__fastcall CProperTreeModuleInner::CProperTreeModuleInner(CProperTreeModuleInner *this)
+{
+  CElementWithSite::CElementWithSite(this);
+  *(_QWORD *)this = &CProperTreeModuleInner::`vftable'{for `DirectUI::Element'};
+  *((_QWORD *)this + 25) = &CProperTreeModuleInner::`vftable'{for `IUnknown'};
+  *((_QWORD *)this + 26) = &CProperTreeModuleInner::`vftable'{for `CElementWithSite'};
+  *((_QWORD *)this + 28) = &CProperTreeModuleInner::`vftable'{for `IFrameNotificationClient'};
+  *((_QWORD *)this + 29) = &CProperTreeModuleInner::`vftable'{for `DirectUI::IElementListener'};
+  *((_QWORD *)this + 30) = &CProperTreeModuleInner::`vftable'{for `IInputObject'};
+  return this;
+}

@@ -1,0 +1,43 @@
+/*
+ * XREFs of ?QueryAutoRotationRegistrySetting@@YAKPEBGK0@Z
+ * Callers:
+ *     ?xxxUserReinitializeAutoRotation@CRotationMgr@@UEAAXXZ
+ * Callees:
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall QueryAutoRotationRegistrySetting(PCWSTR SourceString, unsigned int a2, const unsigned __int16 *a3)
+{
+  ULONG ResultLength; // [rsp+30h] [rbp-29h] BYREF
+  HANDLE KeyHandle; // [rsp+38h] [rbp-21h] BYREF
+  UNICODE_STRING DestinationString; // [rsp+40h] [rbp-19h] BYREF
+  UNICODE_STRING ValueName; // [rsp+50h] [rbp-9h] BYREF
+  OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+60h] [rbp+7h] BYREF
+  _BYTE KeyValueInformation[4]; // [rsp+90h] [rbp+37h] BYREF
+  int v12; // [rsp+94h] [rbp+3Bh]
+  unsigned int v13; // [rsp+9Ch] [rbp+43h]
+
+  KeyHandle = 0LL;
+  *(&ObjectAttributes.Length + 1) = 0;
+  *(&ObjectAttributes.Attributes + 1) = 0;
+  DestinationString = 0LL;
+  ValueName = 0LL;
+  RtlInitUnicodeString(&DestinationString, a3);
+  ObjectAttributes.Length = 48;
+  ObjectAttributes.ObjectName = &DestinationString;
+  ObjectAttributes.RootDirectory = 0LL;
+  ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE;
+  *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+  if ( ZwOpenKey(&KeyHandle, 0x80000000, &ObjectAttributes) >= 0 )
+  {
+    RtlInitUnicodeString(&ValueName, SourceString);
+    ResultLength = 20;
+    if ( ZwQueryValueKey(KeyHandle, &ValueName, KeyValuePartialInformation, KeyValueInformation, 0x14u, &ResultLength) >= 0
+      && v12 == 4 )
+    {
+      a2 = v13;
+    }
+    ZwClose(KeyHandle);
+  }
+  return a2;
+}

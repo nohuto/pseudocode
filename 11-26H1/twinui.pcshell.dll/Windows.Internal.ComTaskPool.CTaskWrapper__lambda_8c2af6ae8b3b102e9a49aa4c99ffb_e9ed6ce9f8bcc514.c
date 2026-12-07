@@ -1,0 +1,14 @@
+/*
+ * XREFs of Windows::Internal::ComTaskPool::CTaskWrapper__lambda_8c2af6ae8b3b102e9a49aa4c99ffbc73___::_CTaskWrapper__lambda_8c2af6ae8b3b102e9a49aa4c99ffbc73___
+ * Callers:
+ *     Windows::Internal::ComTaskPool::CTaskWrapper__lambda_8c2af6ae8b3b102e9a49aa4c99ffbc73___::_scalar_deleting_destructor_
+ * Callees:
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ
+ */
+
+void __fastcall Windows::Internal::ComTaskPool::CTaskWrapper__lambda_8c2af6ae8b3b102e9a49aa4c99ffbc73___::_CTaskWrapper__lambda_8c2af6ae8b3b102e9a49aa4c99ffbc73___(
+        __int64 a1)
+{
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free(a1 + 16);
+  *(_DWORD *)(a1 + 12) = -1073741823;
+}

@@ -1,0 +1,43 @@
+/*
+ * XREFs of ?_UpdateTravelLog@CExplorerBrowser@@AEAAJHH@Z
+ * Callers:
+ *     ?_BrowseInViewFromTL@CExplorerBrowser@@AEAAJKPEAUIStream@@PEAUIBindCtx@@@Z
+ *     ?_SwitchView@CExplorerBrowser@@AEAAJPEAUIShellFolder@@PEBU_ITEMIDLIST_ABSOLUTE@@HPEAVTelemetryCorrelationVectorServiceProvider@@@Z
+ *     ?_TryBrowseToSameView@CExplorerBrowser@@AEAAJPEBU_ITEMIDLIST_ABSOLUTE@@H@Z
+ * Callees:
+ *     ?GetTravelLog@CExplorerBrowser@@UEAAJPEAPEAUITravelLog@@@Z
+ *     ?MarkCurrentTravelEntryAutoNavigated@@YAXPEAUIUnknown@@@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CExplorerBrowser::_UpdateTravelLog(LPVOID *this, unsigned int a2, int a3)
+{
+  unsigned __int64 v3; // rbp
+  HRESULT TravelLog; // edi
+  struct ITravelLog *v9; // [rsp+20h] [rbp-38h] BYREF
+
+  v3 = (unsigned __int64)(this + 17);
+  TravelLog = CExplorerBrowser::GetTravelLog(this + 17, &v9);
+  if ( TravelLog >= 0 )
+  {
+    ((void (__fastcall *)(struct ITravelLog *, unsigned __int64, _QWORD))v9->lpVtbl->UpdateEntry)(
+      v9,
+      v3 & -(__int64)(this != 0LL),
+      a2);
+    if ( a3 )
+    {
+      ((void (__fastcall *)(struct ITravelLog *, unsigned __int64, _QWORD))v9->lpVtbl->AddEntry)(
+        v9,
+        v3 & -(__int64)(this != 0LL),
+        a2);
+      if ( *((_DWORD *)this + 164) )
+      {
+        MarkCurrentTravelEntryAutoNavigated((IUnknown *)((unsigned __int64)(this + 2) & -(__int64)(this != 0LL)));
+        *((_DWORD *)this + 164) = 0;
+      }
+    }
+    ((void (__fastcall *)(struct ITravelLog *))v9->lpVtbl->Release)(v9);
+  }
+  return (unsigned int)TravelLog;
+}

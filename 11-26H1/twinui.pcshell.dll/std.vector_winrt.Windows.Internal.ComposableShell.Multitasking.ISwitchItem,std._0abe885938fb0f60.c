@@ -1,0 +1,51 @@
+/*
+ * XREFs of ??$_Construct_n@AEBQEAUISwitchItem@Multitasking@ComposableShell@Internal@Windows@winrt@@AEBQEAU123456@@?$vector@UISwitchItem@Multitasking@ComposableShell@Internal@Windows@winrt@@V?$allocator@UISwitchItem@Multitasking@ComposableShell@Internal@Windows@winrt@@@std@@@std@@AEAAX_KAEBQEAUISwitchItem@Multitasking@ComposableShell@Internal@Windows@winrt@@1@Z
+ * Callers:
+ *     ??0?$vector@UISwitchItem@Multitasking@ComposableShell@Internal@Windows@winrt@@V?$allocator@UISwitchItem@Multitasking@ComposableShell@Internal@Windows@winrt@@@std@@@std@@QEAA@AEBV01@@Z
+ * Callees:
+ *     ??$_Allocate@$0BA@U_Default_allocate_traits@std@@@std@@YAPEAX_K@Z
+ *     ??$_Destroy_range@V?$allocator@UMenuItem@UI@WindowsUdk@winrt@@@std@@@std@@YAXPEAUMenuItem@UI@WindowsUdk@winrt@@QEAU1234@AEAV?$allocator@UMenuItem@UI@WindowsUdk@winrt@@@0@@Z
+ *     ??$_Get_size_of_n@$07@std@@YA_K_K@Z
+ *     ??1?$_Tidy_guard@V?$vector@UISwitchItem@Multitasking@ComposableShell@Internal@Windows@winrt@@V?$allocator@UISwitchItem@Multitasking@ComposableShell@Internal@Windows@winrt@@@std@@@std@@@std@@QEAA@XZ
+ *     ?InternalAddRef@?$ComPtr@UIAppLayoutOperationItem@@@WRL@Microsoft@@IEBAXXZ
+ */
+
+void __fastcall std::vector<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem>::_Construct_n<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem * const &,winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem * const &>(
+        __int64 **a1,
+        unsigned __int64 a2,
+        __int64 **a3,
+        __int64 **a4)
+{
+  __int64 size_of; // rax
+  __int64 *v9; // rax
+  __int64 *v10; // rbx
+  __int64 *v11; // rbp
+  __int64 *i; // rdi
+  __int64 v13; // [rsp+40h] [rbp+8h] BYREF
+
+  if ( a2 )
+  {
+    if ( a2 > 0x1FFFFFFFFFFFFFFFLL )
+    {
+      std::_Xlength_error((__int64)"vector too long");
+    }
+    size_of = std::_Get_size_of_n<8>(a2);
+    v9 = (__int64 *)std::_Allocate<16,std::_Default_allocate_traits>(size_of);
+    *a1 = v9;
+    v10 = v9;
+    a1[1] = v9;
+    a1[2] = &v9[a2];
+    v11 = *a4;
+    for ( i = *a3; i != v11; ++i )
+    {
+      *v10 = *i;
+      Microsoft::WRL::ComPtr<IAppLayoutOperationItem>::InternalAddRef(v10++);
+    }
+    std::_Destroy_range<std::allocator<winrt::WindowsUdk::UI::MenuItem>>(
+      (winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v10,
+      (winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v10);
+    a1[1] = v10;
+    v13 = 0LL;
+    std::_Tidy_guard<std::vector<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem>>::~_Tidy_guard<std::vector<winrt::Windows::Internal::ComposableShell::Multitasking::ISwitchItem>>(&v13);
+  }
+}

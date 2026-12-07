@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?HandleMenuMsg@CNewMenu@@UEAAJI_K_J@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?HandleMenuMsg2@CNewMenu@@UEAAJI_K_JPEA_J@Z
+ */
+
+__int64 __fastcall CNewMenu::HandleMenuMsg(CNewMenu *this, int a2, HMENU a3, __int64 a4)
+{
+  return CNewMenu::HandleMenuMsg2(this, a2, a3, a4, 0LL);
+}

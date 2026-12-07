@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?DisplaySettingsChange@CImmersiveShellNotifier@@EEAAJPEAUIImmersiveMonitor@@W4IMMERSIVE_MONITOR_DISPLAY_CHANGE_FLAGS@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_PublishCurrentImmersiveMonitorState@CImmersiveShellNotifier@@AEAAXXZ
+ *     ?_PublishWNFMonitorModeState@CImmersiveShellNotifier@@AEAAXXZ
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CImmersiveShellNotifier::DisplaySettingsChange(__int64 a1, __int64 a2, char a3)
+{
+  CImmersiveShellNotifier *v3; // rbx
+  int v6; // [rsp+40h] [rbp+18h] BYREF
+
+  v3 = (CImmersiveShellNotifier *)(a1 - 88);
+  if ( (a3 & 0x68) != 0 )
+  {
+    CImmersiveShellNotifier::_PublishWNFMonitorModeState((CImmersiveShellNotifier *)(a1 - 88));
+  }
+  if ( (*(int (__fastcall **)(__int64, int *))(*(_QWORD *)a2 + 56LL))(a2, &v6) >= 0 && v6 )
+  {
+    CImmersiveShellNotifier::_PublishCurrentImmersiveMonitorState(v3);
+  }
+  return 0LL;
+}

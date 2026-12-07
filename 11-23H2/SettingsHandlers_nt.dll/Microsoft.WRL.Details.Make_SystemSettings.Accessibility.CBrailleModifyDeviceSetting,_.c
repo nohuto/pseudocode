@@ -1,0 +1,40 @@
+/*
+ * XREFs of ??$Make@VCBrailleModifyDeviceSetting@Accessibility@SystemSettings@@$$V@Details@WRL@Microsoft@@YA?AV?$ComPtr@VCBrailleModifyDeviceSetting@Accessibility@SystemSettings@@@12@XZ
+ * Callers:
+ *     ?CreateInstance@CBrailleModifyDeviceSetting@Accessibility@SystemSettings@@SAJAEBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@PEAPEAV123@@Z
+ * Callees:
+ *     ??0CBrailleModifyDeviceSetting@Accessibility@SystemSettings@@QEAA@XZ
+ *     ??1?$MakeAllocator@VCBrailleTableLanguageOutputSetting@Accessibility@SystemSettings@@@Details@WRL@Microsoft@@QEAA@XZ
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     _guard_xfg_dispatch_icall_nop
+ *     memset_0
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::Make<SystemSettings::Accessibility::CBrailleModifyDeviceSetting,>(
+        __int64 a1)
+{
+  SystemSettings::Accessibility::CBrailleModifyDeviceSetting *v2; // rax
+  SystemSettings::Accessibility::CBrailleModifyDeviceSetting *v3; // rdi
+  SystemSettings::Accessibility::CBrailleModifyDeviceSetting *v4; // rdi
+  SystemSettings::Accessibility::CBrailleModifyDeviceSetting *v6; // [rsp+30h] [rbp+8h] BYREF
+
+  *(_QWORD *)a1 = 0LL;
+  v2 = (SystemSettings::Accessibility::CBrailleModifyDeviceSetting *)operator new(
+                                                                       320LL,
+                                                                       (const struct std::nothrow_t *)&std::nothrow);
+  v3 = v2;
+  v6 = v2;
+  if ( v2 )
+  {
+    memset_0(v2, 0, 0x140uLL);
+    v4 = SystemSettings::Accessibility::CBrailleModifyDeviceSetting::CBrailleModifyDeviceSetting(v3);
+    if ( *(_QWORD *)a1 )
+    {
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)(*(_QWORD *)a1 + 32LL) + 16LL))(*(_QWORD *)a1 + 32LL);
+    }
+    *(_QWORD *)a1 = v4;
+    v6 = 0LL;
+  }
+  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v6);
+  return a1;
+}

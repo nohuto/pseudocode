@@ -1,0 +1,15 @@
+/*
+ * XREFs of ??0?$IVector@PEAUIContactActionControl@Internal@Contacts@ApplicationModel@Windows@@@Collections@Foundation@Windows@@QEAA@XZ
+ * Callers:
+ *     ??0?$RuntimeClass@U?$RuntimeClassFlags@$02@WRL@Microsoft@@U?$IObservableVector@PEAUIContactActionControl@Internal@Contacts@ApplicationModel@Windows@@@Collections@Foundation@Windows@@U?$IVector@PEAUIContactActionControl@Internal@Contacts@ApplicationModel@Windows@@@567@U?$IIterable@PEAUIContactActionControl@Internal@Contacts@ApplicationModel@Windows@@@567@U?$CloakedIid@UIBindableObservableVector@Interop@Xaml@UI@Windows@@@23@U?$CloakedIid@U?$IIterable@PEAUIInspectable@@@Collections@Foundation@Windows@@@23@U?$CloakedIid@U?$IVector@PEAUIInspectable@@@Collections@Foundation@Windows@@@23@U?$CloakedIid@U?$IObservableVector@PEAUIInspectable@@@Collections@Foundation@Windows@@@23@V?$FtmBaseEnableIfAgile@$00@@@WRL@Microsoft@@QEAA@XZ
+ * Callees:
+ *     ??0IImmersiveRawInputTouchNotification@@QEAA@XZ
+ */
+
+IImmersiveRawInputTouchNotification *__fastcall Windows::Foundation::Collections::IVector<Windows::ApplicationModel::Contacts::Internal::IContactActionControl *>::IVector<Windows::ApplicationModel::Contacts::Internal::IContactActionControl *>(
+        IImmersiveRawInputTouchNotification *a1)
+{
+  IImmersiveRawInputTouchNotification::IImmersiveRawInputTouchNotification(a1);
+  *(_QWORD *)a1 = &Windows::Foundation::Collections::IVector<Windows::ApplicationModel::Contacts::Internal::IContactActionControl *>::`vftable';
+  return a1;
+}

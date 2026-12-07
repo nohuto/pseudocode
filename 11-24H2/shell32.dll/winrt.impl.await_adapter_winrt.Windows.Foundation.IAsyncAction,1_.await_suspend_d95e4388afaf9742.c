@@ -1,0 +1,56 @@
+/*
+ * XREFs of ??$await_suspend@Upromise_type@?$coroutine_traits@UIAsyncAction@Foundation@Windows@winrt@@PEAVDragTrayShellHostHandler@@@experimental@std@@@?$await_adapter@UIAsyncAction@Foundation@Windows@winrt@@$00@impl@winrt@@QEAA_NU?$coroutine_handle@Upromise_type@?$coroutine_traits@UIAsyncAction@Foundation@Windows@winrt@@PEAVDragTrayShellHostHandler@@@experimental@std@@@experimental@std@@@Z
+ * Callers:
+ *     DragTrayShellHostHandler::ProcessDropEventAsync$_ResumeCoro$1
+ * Callees:
+ *     ??$make_delegate@UAsyncActionCompletedHandler@Foundation@Windows@winrt@@U?$disconnect_aware_handler@$00U?$await_adapter@UIAsyncAction@Foundation@Windows@winrt@@$00@impl@winrt@@@impl@4@@impl@winrt@@YA?AUAsyncActionCompletedHandler@Foundation@Windows@1@$$QEAU?$disconnect_aware_handler@$00U?$await_adapter@UIAsyncAction@Foundation@Windows@winrt@@$00@impl@winrt@@@01@@Z
+ *     ??0resume_apartment_context@impl@winrt@@QEAA@XZ
+ *     ??1?$disconnect_aware_handler@$00U?$await_adapter@U?$IAsyncOperation@_N@Foundation@Windows@winrt@@$00@impl@winrt@@@impl@winrt@@QEAA@XZ
+ *     ?Completed@?$consume_Windows_Foundation_IAsyncOperation@U?$IAsyncOperation@_N@Foundation@Windows@winrt@@_N@impl@winrt@@QEBA@AEBU?$AsyncOperationCompletedHandler@_N@Foundation@Windows@3@@Z
+ *     ?unconditional_release_ref@?$com_ptr@VCDesktopSpotlightNextContextMenuVerb@@@winrt@@AEAAXXZ
+ */
+
+// Hidden C++ exception states: #wind=3
+char __fastcall winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncAction,1>::await_suspend<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncAction,DragTrayShellHostHandler *>::promise_type>(
+        _BYTE *a1,
+        char *a2)
+{
+  char *v4; // rax
+  __int64 v5; // rdx
+  __int64 v6; // rax
+  __int64 v7; // r8
+  __int64 *v8; // rdi
+  char v9; // r14
+  __int64 v11[2]; // [rsp+20h] [rbp-30h] BYREF
+  LPVOID v12[4]; // [rsp+30h] [rbp-20h] BYREF
+
+  v4 = a2 - 112;
+  v5 = (__int64)(a2 - 80);
+  v6 = -(__int64)v4;
+  v7 = v5 & -(__int64)(v6 != 0);
+  if ( *(_BYTE *)(v7 + 0x10) )
+  {
+    *(_QWORD *)a1 = v7;
+    *(_QWORD *)((v5 & -(__int64)(v6 != 0)) + 8) = a1;
+    *(_QWORD *)v7 = _lambda_f7ae455886475ccd2b24c8f809fb2637_::_lambda_invoker_cdecl_;
+  }
+  v8 = (__int64 *)*((_QWORD *)a1 + 1);
+  winrt::impl::resume_apartment_context::resume_apartment_context(v12);
+  v12[2] = a1;
+  v12[3] = a2;
+  v11[1] = (__int64)v12;
+  winrt::impl::make_delegate<winrt::Windows::Foundation::AsyncActionCompletedHandler,winrt::impl::disconnect_aware_handler<1,winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncAction,1>>>(
+    v11,
+    (__int64 *)v12);
+  winrt::impl::disconnect_aware_handler<1,winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<bool>,1>>::~disconnect_aware_handler<1,winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncOperation<bool>,1>>((__int64 *)v12);
+  winrt::impl::consume_Windows_Foundation_IAsyncOperation<winrt::Windows::Foundation::IAsyncOperation<bool>,bool>::Completed(
+    v8,
+    v11);
+  if ( v11[0] )
+  {
+    winrt::com_ptr<CDesktopSpotlightNextContextMenuVerb>::unconditional_release_ref(v11);
+  }
+  v9 = a1[24];
+  a1[24] = 0;
+  return v9;
+}

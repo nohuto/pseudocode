@@ -1,0 +1,114 @@
+/*
+ * XREFs of ?do_get@?$money_get@_WV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@2@V32@0_NAEAVios_base@2@AEAHAEAV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@2@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAX@Z_0
+ *     ?_Getmfld@?$money_get@_WV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@AEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@AEAV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@2@0_NAEAVios_base@2@PEA_W@Z
+ *     ?append@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEAAAEAV12@_K_W@Z
+ *     ?equal@?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@QEBA_NAEBV12@@Z
+ *     __security_check_cookie
+ */
+
+// Hidden C++ exception states: #wind=1
+_OWORD *__fastcall std::money_get<wchar_t,std::istreambuf_iterator<wchar_t>>::do_get(
+        __int64 a1,
+        _OWORD *a2,
+        _OWORD *a3,
+        __int64 a4,
+        char a5,
+        __int64 a6,
+        _DWORD *a7,
+        _QWORD *a8)
+{
+  void *v11; // rsi
+  char v12; // al
+  unsigned __int64 v13; // rbx
+  _QWORD *v14; // rax
+  void **v15; // rax
+  _WORD *v16; // rcx
+  void **v17; // rax
+  __int16 v18; // cx
+  _QWORD *v19; // rax
+  _WORD v21[12]; // [rsp+8h] [rbp-81h]
+  __int64 v22; // [rsp+40h] [rbp-49h]
+  void *v23[3]; // [rsp+48h] [rbp-41h] BYREF
+  unsigned __int64 v24; // [rsp+60h] [rbp-29h]
+  __int16 v25[12]; // [rsp+68h] [rbp-21h] BYREF
+
+  v22 = -2LL;
+  std::money_get<wchar_t,std::istreambuf_iterator<wchar_t>>::_Getmfld(a1, (__int64)v23, (__int64)a3, a4, a5, a6, v25);
+  v11 = v23[2];
+  v12 = std::istreambuf_iterator<wchar_t>::equal((__int64)a3, a4);
+  v13 = 0LL;
+  if ( v12 )
+  {
+    *a7 |= 1u;
+  }
+  if ( v11 )
+  {
+    if ( (unsigned __int64)v11 > a8[2] )
+    {
+      std::wstring::append(a8, (size_t)v11 - a8[2], 0);
+    }
+    else
+    {
+      if ( a8[3] < 8uLL )
+      {
+        v14 = a8;
+      }
+      else
+      {
+        v14 = (_QWORD *)*a8;
+      }
+      a8[2] = v11;
+      *((_WORD *)v14 + (_QWORD)v11) = 0;
+    }
+    v15 = v23;
+    if ( v24 >= 0x10 )
+    {
+      v15 = (void **)v23[0];
+    }
+    if ( *(_BYTE *)v15 == 45 )
+    {
+      if ( a8[3] < 8uLL )
+      {
+        v16 = a8;
+      }
+      else
+      {
+        v16 = (_WORD *)*a8;
+      }
+      *v16 = v25[10];
+      v13 = 1LL;
+    }
+    while ( v13 < (unsigned __int64)v11 )
+    {
+      v17 = v23;
+      if ( v24 >= 0x10 )
+      {
+        v17 = (void **)v23[0];
+      }
+      v18 = v21[*((char *)v17 + v13)];
+      if ( a8[3] < 8uLL )
+      {
+        v19 = a8;
+      }
+      else
+      {
+        v19 = (_QWORD *)*a8;
+      }
+      *((_WORD *)v19 + v13++) = v18;
+    }
+  }
+  else
+  {
+    *a7 |= 2u;
+  }
+  *a2 = *a3;
+  if ( v24 >= 0x10 )
+  {
+    operator delete((__int64)v23[0]);
+  }
+  return a2;
+}

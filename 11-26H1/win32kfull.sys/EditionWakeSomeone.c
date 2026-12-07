@@ -1,0 +1,12 @@
+/*
+ * XREFs of EditionWakeSomeone
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?WakeSomeone@@YAXPEAUtagQ@@PEAUtagTHREADINFO@@IPEAUtagQMSG@@@Z
+ */
+
+void __fastcall EditionWakeSomeone(struct tagQ *a1, struct tagTHREADINFO *a2, __int64 a3, struct tagQMSG *a4)
+{
+  WakeSomeone(a1, a2, a3, a4);
+}

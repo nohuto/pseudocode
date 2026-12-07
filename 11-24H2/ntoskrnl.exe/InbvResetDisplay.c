@@ -1,0 +1,19 @@
+/*
+ * XREFs of InbvResetDisplay
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall_no_overrides
+ */
+
+char __fastcall InbvResetDisplay(__int64 a1)
+{
+  if ( qword_140E65F20 && *(_QWORD *)(qword_140E65F20 + 24) )
+  {
+    return guard_dispatch_icall_no_overrides(a1);
+  }
+  else
+  {
+    return 0;
+  }
+}

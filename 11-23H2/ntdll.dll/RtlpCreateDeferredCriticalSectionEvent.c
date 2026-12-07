@@ -1,0 +1,81 @@
+/*
+ * XREFs of RtlpCreateDeferredCriticalSectionEvent
+ * Callers:
+ *     RtlCompactHeap
+ *     RtlCreateTagHeap
+ *     RtlDebugAllocateHeap
+ *     RtlDebugCompactHeap
+ *     RtlDebugCreateTagHeap
+ *     RtlDebugFreeHeap
+ *     RtlDebugGetUserInfoHeap
+ *     RtlDebugQueryTagHeap
+ *     RtlDebugReAllocateHeap
+ *     RtlDebugSetUserFlagsHeap
+ *     RtlDebugSetUserValueHeap
+ *     RtlDebugSizeHeap
+ *     RtlDebugZeroHeap
+ *     RtlGetUserInfoHeap
+ *     RtlLeaveCriticalSection
+ *     RtlpActivateLowFragmentationHeap
+ *     RtlpAffinitizeSegmentInfoForBucket
+ *     RtlpAllocateHeap
+ *     RtlpAllocateUserBlockFromHeap
+ *     RtlpEnumProcessHeaps
+ *     RtlpFlushHeap
+ *     RtlpFreeHeap
+ *     RtlpFreeUserBlock
+ *     RtlpMoveHeapBetweenLists
+ *     RtlpReAllocateHeap
+ *     RtlpReAllocateHeapInternal
+ *     RtlProtectHeap
+ *     RtlpSetRequestedFrontEndHeap
+ *     RtlpSetupExtendedBlock
+ *     RtlpUnlockHeapManagerForCloning
+ *     RtlpUnWaitCriticalSection
+ *     RtlpWaitOnCriticalSection
+ *     RtlQueryProcessHeapInformation
+ *     RtlQueryTagHeap
+ *     RtlSetHeapDebuggingInformation
+ *     RtlSetHeapInformation
+ *     RtlSetUserFlagsHeap
+ *     RtlSetUserValueHeap
+ *     RtlUnlockHeap
+ *     RtlValidateHeap
+ *     RtlZeroHeap
+ * Callees:
+ *     NtClose
+ *     ZwCreateEvent
+ */
+
+HANDLE __fastcall RtlpCreateDeferredCriticalSectionEvent(__int64 a1)
+{
+  signed __int64 v1; // rdi
+  signed __int64 v3; // rbx
+  NTSTATUS v5; // eax
+  __int64 v6; // rcx
+  HANDLE Handle; // [rsp+40h] [rbp+8h] BYREF
+
+  v1 = -1LL;
+  Handle = (HANDLE)-1LL;
+  if ( RtlpForceCSToUseEvents )
+  {
+    v5 = ZwCreateEvent(&Handle, 0x100003u, 0LL, SynchronizationEvent, 0);
+    v6 = (__int64)Handle;
+    if ( v5 < 0 )
+    {
+      v6 = -1LL;
+    }
+    v1 = v6;
+    Handle = (HANDLE)v6;
+  }
+  v3 = _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 24), v1, 0LL);
+  if ( !v3 )
+  {
+    return Handle;
+  }
+  if ( Handle != (HANDLE)-1LL )
+  {
+    NtClose(Handle);
+  }
+  return (HANDLE)v3;
+}

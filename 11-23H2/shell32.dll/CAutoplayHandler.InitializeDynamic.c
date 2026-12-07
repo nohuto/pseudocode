@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?InitializeDynamic@CAutoplayHandler@@UEAAJPEBG0K@Z
+ * Callers:
+ *     ?_AddHandlerToList@@YAJPEAVCAutoplayHandlerList@@PEBG1KHPEBU_FILETIME@@1@Z
+ * Callees:
+ *     ?InitializeStatic@CAutoplayHandler@@UEAAJPEBG@Z
+ *     ?QueryDynamicInfo@CAutoplayHandler@@UEAAJPEBGKPEAPEAGPEAH@Z
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall CAutoplayHandler::InitializeDynamic(
+        CAutoplayHandler *this,
+        const unsigned __int16 *a2,
+        const unsigned __int16 *a3,
+        unsigned int a4)
+{
+  int v7; // esi
+  int v8; // eax
+  bool v9; // zf
+  unsigned __int16 *v11; // [rsp+30h] [rbp-38h] BYREF
+
+  v7 = CAutoplayHandler::InitializeStatic(this, a2);
+  if ( v7 >= 0 )
+  {
+    v7 = CAutoplayHandler::QueryDynamicInfo(this, a3, a4, &v11, (int *)this + 50);
+    if ( !*((_DWORD *)this + 50) || (v8 = 1, v7 != 1) )
+    {
+      v8 = 0;
+    }
+    v9 = *((_DWORD *)this + 50) == 0;
+    *((_DWORD *)this + 51) = v8;
+    if ( !v9 && !v7 && v11 )
+    {
+      CoTaskMemFree(*((LPVOID *)this + 3));
+      *((_QWORD *)this + 3) = v11;
+    }
+  }
+  return (unsigned int)v7;
+}

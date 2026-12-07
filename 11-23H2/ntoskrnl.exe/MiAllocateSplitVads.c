@@ -1,0 +1,84 @@
+/*
+ * XREFs of MiAllocateSplitVads
+ * Callers:
+ *     MiDeletePartialVad
+ * Callees:
+ *     MiAllocatePool
+ *     MiDeleteNewlyCreatedPartialVads
+ *     MiInitializePartialVad
+ *     MiInsertSharedCommitNode
+ *     MiInsertVadCharges
+ *     MiUpControlAreaRefs
+ *     ObfReferenceObject
+ */
+
+__int64 __fastcall MiAllocateSplitVads(__int64 a1)
+{
+  __int64 v2; // r14
+  struct _KPROCESS *Process; // r13
+  unsigned int v4; // r12d
+  unsigned __int64 v5; // rbp
+  int v6; // r15d
+  volatile signed __int64 *Pool; // rax
+  __int64 v8; // rsi
+  int inserted; // ebx
+  void *v11; // rcx
+
+  v2 = *(_QWORD *)(a1 + 8);
+  Process = KeGetCurrentThread()->ApcState.Process;
+  v4 = (*(_DWORD *)(a1 + 16) == 3) + 1;
+  v5 = -(__int64)((*(_DWORD *)(v2 + 48) & 0x200000) != 0) & 0xFFFFFFFFFFFFFFB8uLL;
+  v6 = 0;
+  while ( 1 )
+  {
+    Pool = (volatile signed __int64 *)MiAllocatePool(64LL, v5 + 136, 0x46646156u);
+    v8 = (__int64)Pool;
+    if ( !Pool )
+    {
+      break;
+    }
+    inserted = MiInitializePartialVad(Pool, a1);
+    if ( inserted < 0 )
+    {
+      goto LABEL_9;
+    }
+    *(_DWORD *)(a1 + 40) = 0;
+    if ( (*(_DWORD *)(v2 + 48) & 0x200000) == 0 )
+    {
+      inserted = MiInsertSharedCommitNode(**(_QWORD ***)(v2 + 72), (unsigned __int64)Process, 0);
+      if ( inserted < 0 )
+      {
+        goto LABEL_9;
+      }
+      *(_DWORD *)(a1 + 40) |= 1u;
+    }
+    inserted = MiInsertVadCharges(v8, Process);
+    if ( inserted < 0 )
+    {
+      goto LABEL_9;
+    }
+    *(_DWORD *)(a1 + 40) |= 2u;
+    if ( (*(_DWORD *)(v2 + 48) & 0x200000) == 0 )
+    {
+      v11 = *(void **)(v8 + 128);
+      if ( v11 )
+      {
+        ObfReferenceObject(v11);
+      }
+      inserted = MiUpControlAreaRefs(v8, 1);
+      if ( inserted < 0 )
+      {
+        goto LABEL_9;
+      }
+      *(_DWORD *)(a1 + 40) |= 4u;
+    }
+    if ( ++v6 >= v4 )
+    {
+      return (unsigned int)inserted;
+    }
+  }
+  inserted = -1073741670;
+LABEL_9:
+  MiDeleteNewlyCreatedPartialVads(a1);
+  return (unsigned int)inserted;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?QueryInterface@CInputHostLayout@@WFA@EAAJAEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?QueryInterface@CInputHostLayout@@UEAAJAEBU_GUID@@PEAPEAX@Z
+ */
+
+__int64 __fastcall CInputHostLayout::QueryInterface(__int64 a1, const struct _GUID *a2, void **a3)
+{
+  return CInputHostLayout::QueryInterface((CInputHostLayout *)(a1 - 80), a2, a3);
+}

@@ -1,0 +1,88 @@
+/*
+ * XREFs of RtlEnumerateGenericTableLikeADirectory
+ * Callers:
+ *     PiDmEnumObjectsWithCallback
+ * Callees:
+ *     _guard_dispatch_icall_no_overrides
+ *     FindNodeOrParent
+ *     RealSuccessor
+ */
+
+PVOID __stdcall RtlEnumerateGenericTableLikeADirectory(
+        PRTL_AVL_TABLE Table,
+        PRTL_AVL_MATCH_FUNCTION MatchFunction,
+        PVOID MatchData,
+        ULONG NextFlag,
+        PVOID *RestartKey,
+        PULONG DeleteCount,
+        PVOID Buffer)
+{
+  bool v7; // zf
+  PVOID *v9; // rsi
+  PVOID *v12; // rdi
+  PULONG v13; // r12
+  void *v14; // rbx
+  PVOID *v15; // rcx
+  int v16; // ecx
+  int NodeOrParent; // eax
+
+  v7 = Table->NumberGenericTableElements == 0;
+  v9 = RestartKey;
+  v12 = (PVOID *)*RestartKey;
+  RestartKey = (PVOID *)*RestartKey;
+  if ( v7 )
+  {
+    *v9 = 0LL;
+    return 0LL;
+  }
+  v13 = DeleteCount;
+  v14 = 0LL;
+  if ( *DeleteCount == Table->DeleteCount )
+  {
+    if ( v12 )
+    {
+      goto LABEL_4;
+    }
+  }
+  else
+  {
+    RestartKey = 0LL;
+  }
+  NodeOrParent = FindNodeOrParent((__int64)Table, (__int64)Buffer, &RestartKey);
+  if ( NodeOrParent != 1 )
+  {
+    if ( NodeOrParent != 3 )
+    {
+      v12 = RestartKey;
+      goto LABEL_7;
+    }
+    v15 = RestartKey;
+    goto LABEL_6;
+  }
+  v12 = RestartKey;
+LABEL_4:
+  if ( !NextFlag )
+  {
+    goto LABEL_7;
+  }
+  do
+  {
+    v15 = v12;
+LABEL_6:
+    v12 = (PVOID *)RealSuccessor(v15);
+LABEL_7:
+    if ( !v12 )
+    {
+      return 0LL;
+    }
+    v16 = guard_dispatch_icall_no_overrides((__int64)Table, v12 + 4, MatchData);
+  }
+  while ( v16 == -1073741198 );
+  *v9 = v12;
+  if ( !v16 )
+  {
+    v14 = v12 + 4;
+  }
+  *v13 = Table->DeleteCount;
+  return v14;
+}

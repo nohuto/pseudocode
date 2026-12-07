@@ -1,0 +1,70 @@
+/*
+ * XREFs of ?GetPosition@KioskPositioner@@UEAAJPEAUHWND__@@AEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$MakeAndInitialize@VCCommonApplicationViewArrangePositionSnapshot@@UIApplicationViewArrangePosition@@AEAPEAUHWND__@@@Details@WRL@Microsoft@@YAJPEAPEAUIApplicationViewArrangePosition@@AEAPEAUHWND__@@@Z
+ *     ??1?$com_ptr_t@UIDataObject@@Uerr_exception_policy@wil@@@wil@@QEAA@XZ
+ *     ?copy_to@?$com_ptr_t@UIApplicationViewArrangePosition@@Uerr_exception_policy@wil@@@wil@@QEBAXAEBU_GUID@@PEAPEAX@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall KioskPositioner::GetPosition(KioskPositioner *this, HWND a2, const struct _GUID *a3, void **a4)
+{
+  __int64 result; // rax
+  int v7; // eax
+  unsigned int v8; // edi
+  const char *v9; // r9
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  __int64 (__fastcall ***v11)(_QWORD); // [rsp+30h] [rbp+8h] BYREF
+  HWND v12; // [rsp+38h] [rbp+10h] BYREF
+
+  v12 = a2;
+  *a4 = 0LL;
+  if ( *((_BYTE *)this + 528) )
+  {
+    v11 = 0LL;
+    v7 = Microsoft::WRL::Details::MakeAndInitialize<CCommonApplicationViewArrangePositionSnapshot,IApplicationViewArrangePosition,HWND__ * &>(
+           (volatile signed __int32 **)&v11,
+           &v12);
+    v8 = v7;
+    if ( v7 >= 0 )
+    {
+      try
+      {
+        wil::com_ptr_t<IApplicationViewArrangePosition,wil::err_exception_policy>::copy_to(&v11, (__int64)a3, a4);
+        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v11);
+        result = 0LL;
+      }
+      catch ( ... )
+      {
+        return (unsigned int)wil::details::in1diag3::Return_CaughtException(
+                               retaddr,
+                               (void *)0x256,
+                               (__int64)"pcshell\\twinui\\shellpositioners\\lib\\kioskpositioner.cpp",
+                               v9);
+      }
+    }
+    else
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        594LL,
+        (__int64)"pcshell\\twinui\\shellpositioners\\lib\\kioskpositioner.cpp",
+        (const char *)(unsigned int)v7);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v11);
+      return v8;
+    }
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      592LL,
+      (__int64)"pcshell\\twinui\\shellpositioners\\lib\\kioskpositioner.cpp",
+      (const char *)0x8000FFFFLL);
+    return 2147549183LL;
+  }
+  return result;
+}

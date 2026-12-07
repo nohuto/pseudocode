@@ -1,0 +1,31 @@
+/*
+ * XREFs of SymCryptFdefBitsizeOfUint32
+ * Callers:
+ *     SymCryptFdefIntBitsizeOfValue
+ * Callees:
+ *     <none>
+ */
+
+unsigned __int64 __fastcall SymCryptFdefBitsizeOfUint32(int a1)
+{
+  unsigned __int64 v1; // rbx
+  unsigned int v2; // edx
+  unsigned int v3; // r11d
+  int v4; // ecx
+  unsigned int v5; // r8d
+  unsigned int v6; // r10d
+  unsigned int v7; // r8d
+  unsigned int v8; // r9d
+  unsigned int v9; // r8d
+
+  v1 = (unsigned __int64)-(__int64)(a1 & 0xFFFF0000) >> 32;
+  v2 = (unsigned __int16)(a1 & ~(unsigned __int16)((unsigned __int64)-(__int64)(a1 & 0xFFFF0000) >> 32)) | v1 & ((a1 & 0xFFFF0000) >> 16);
+  v3 = -(v2 & 0xFF00) >> 16;
+  v4 = v3 & (v2 >> 8);
+  v5 = v4 | v2 & (unsigned __int8)~(unsigned __int8)(-(v2 & 0xFF00) >> 16);
+  v6 = -(((unsigned __int8)v4 | v2 & (unsigned __int8)~(unsigned __int8)(-(v2 & 0xFF00) >> 16)) & 0xF0) >> 16;
+  v7 = v5 & ~v6 | v6 & (v5 >> 4);
+  v8 = -(v7 & 0xC) >> 16;
+  v9 = (unsigned __int8)v7 & (unsigned __int8)~(unsigned __int8)(-(v7 & 0xC) >> 16) & 3 | v8 & (v7 >> 2);
+  return (v1 & 0x10 | v3 & 8 | v6 & 4 | (v9 >> 1) & 1 | v8 & 2) + ((unsigned __int8)v9 & 1u | ((v9 & 2) != 0));
+}

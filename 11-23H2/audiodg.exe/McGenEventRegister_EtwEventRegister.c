@@ -1,0 +1,23 @@
+/*
+ * XREFs of McGenEventRegister_EtwEventRegister
+ * Callers:
+ *     wWinMain
+ * Callees:
+ *     <none>
+ */
+
+NTSTATUS McGenEventRegister_EtwEventRegister()
+{
+  NTSTATUS result; // eax
+
+  result = 0;
+  if ( !AUDIO_EVENT_PROVIDER_Context )
+  {
+    return EtwEventRegister(
+             &AUDIO_EVENT_PROVIDER,
+             McGenControlCallbackV2,
+             &AUDIO_EVENT_PROVIDER_Context,
+             &AUDIO_EVENT_PROVIDER_Context);
+  }
+  return result;
+}

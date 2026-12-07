@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?_DupWideToAnsi@@YAJPEBGPEAPEAD@Z
+ * Callers:
+ *     InitPropVariantFromStringEx
+ * Callees:
+ *     ?Alloc@CTCoAllocPolicy@@SAJPEAXK_KPEAPEAX@Z
+ *     ?ULongLongMult@@YAJ_K0PEA_K@Z
+ */
+
+__int64 __fastcall _DupWideToAnsi(PCWSTR pwszSrc, char **a2)
+{
+  int v4; // eax
+  int v5; // esi
+  void *v6; // rcx
+  int v7; // ebx
+  char v8; // r10
+  unsigned __int64 v10; // [rsp+58h] [rbp+10h] BYREF
+
+  v4 = WideCharToMultiByte(0, 0, pwszSrc, -1, 0LL, 0, 0LL, 0LL);
+  *a2 = 0LL;
+  v10 = 0LL;
+  v5 = v4 + 1;
+  v7 = ULongLongMult((unsigned int)(v4 + 1), 1uLL, &v10);
+  if ( v7 >= 0 )
+  {
+    v7 = CTCoAllocPolicy::Alloc(v6, v8, v10, (void **)a2);
+  }
+  if ( v7 >= 0 )
+  {
+    SHUnicodeToAnsi(pwszSrc, *a2, v5);
+  }
+  return (unsigned int)v7;
+}

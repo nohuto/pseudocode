@@ -1,0 +1,56 @@
+/*
+ * XREFs of ?FillItemFromIndex@IconNameTable@@QEBAJFAEAUIconGridItem@@@Z
+ * Callers:
+ *     ?Deserialize@IconGridItemWorker@@UEAAJPEAUIStream@@@Z
+ * Callees:
+ *     ??$make_unique_string_nothrow@V?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@wil@@@wil@@YA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@0@PEBG_K@Z
+ *     ??1?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@wil@@QEAA@XZ
+ *     ?reset@?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@QEAAXPEAG@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+__int64 __fastcall IconNameTable::FillItemFromIndex(IconNameTable *this, __int16 a2, void **a3, const char *a4)
+{
+  __int64 v6; // rbp
+  unsigned int v7; // ebx
+  __int64 v8; // rdx
+  __int64 result; // rax
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+  void *v11; // [rsp+58h] [rbp+20h] BYREF
+
+  if ( a2 < 0 || a2 >= *((__int16 *)this + 8) )
+  {
+    v7 = -2147023728;
+    v8 = 198LL;
+    goto LABEL_7;
+  }
+  v6 = a2;
+  wil::make_unique_string_nothrow<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
+    &v11,
+    *(char **)(*((_QWORD *)this + 3) + 8LL * a2),
+    0xFFFFFFFFFFFFFFFFuLL,
+    a4);
+  if ( a3 + 2 != &v11 )
+  {
+    wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::reset(
+      a3 + 2,
+      v11);
+    v11 = 0LL;
+  }
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>(&v11);
+  if ( !a3[2] )
+  {
+    v7 = -2147024882;
+    v8 = 194LL;
+LABEL_7:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      v8,
+      (__int64)"shell\\shell32\\iconlayoutengine\\datamodel\\iconnametable.cpp",
+      (const char *)v7);
+    return v7;
+  }
+  result = 0LL;
+  *((_DWORD *)a3 + 6) = *(_DWORD *)(*((_QWORD *)this + 4) + 4 * v6);
+  return result;
+}

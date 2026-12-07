@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?_AddDialogButtons@CLockScreenConsentDialog@@AEAAJXZ
+ * Callers:
+ *     ?CreateAndShow@CLockScreenConsentDialog@@QEAAJXZ
+ * Callees:
+ *     ?AddButton@CMessageDialogHelper@@QEAAJIPEBGW4MessageDialogButtonOptions@@@Z
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall CLockScreenConsentDialog::_AddDialogButtons(CLockScreenConsentDialog *this)
+{
+  int v2; // ebx
+  __int64 result; // rax
+  WCHAR Buffer[128]; // [rsp+20h] [rbp-218h] BYREF
+  WCHAR v5[128]; // [rsp+120h] [rbp-118h] BYREF
+
+  v2 = *((_DWORD *)this + 10) != 0 ? 0x15 : 0;
+  if ( (unsigned int)(LoadStringW(&_ImageBase, *((_DWORD *)this + 10) != 0 ? 10530 : 10511, Buffer, 128) - 1) > 0x7F )
+  {
+    return 2147942522LL;
+  }
+  result = CMessageDialogHelper::AddButton(*((_QWORD *)this + 3), 1, Buffer, 1);
+  if ( (int)result < 0 )
+  {
+    return result;
+  }
+  if ( (unsigned int)(LoadStringW(&_ImageBase, v2 + 10510, v5, 128) - 1) <= 0x7F )
+  {
+    return CMessageDialogHelper::AddButton(*((_QWORD *)this + 3), 0, v5, 2);
+  }
+  else
+  {
+    return 2147942522LL;
+  }
+}

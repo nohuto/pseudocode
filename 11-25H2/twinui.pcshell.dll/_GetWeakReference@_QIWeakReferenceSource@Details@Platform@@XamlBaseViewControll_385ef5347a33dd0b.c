@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?GetWeakReference@?QIWeakReferenceSource@Details@Platform@@XamlBaseViewController@@UE$AAAPE$AAUIWeakReference@23@XZ
+ * Callers:
+ *     ?GetWeakReference@?QIWeakReferenceSource@Details@Platform@@XamlBaseViewController@@WCA@E$AAAPE$AAUIWeakReference@23@XZ
+ * Callees:
+ *     ?__abi_winrt_ptr_ctor@@YAPEAXQE$ADVObject@Platform@@@Z
+ *     ?__abi_winrt_ptr_dtor@@YAXQE$ADVObject@Platform@@@Z
+ */
+
+__int64 __fastcall _GetWeakReference__QIWeakReferenceSource_Details_Platform__XamlBaseViewController__UE_AAAPE_AAUIWeakReference_23_XZ(
+        __int64 a1)
+{
+  __int64 v1; // rbx
+  CWin32ApplicationView *v3; // [rsp+30h] [rbp+8h]
+
+  v3 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor(*(_QWORD *)(a1 + 120));
+  v1 = __abi_winrt_ptr_ctor((__int64)v3);
+  __abi_winrt_ptr_dtor(v3);
+  return v1;
+}

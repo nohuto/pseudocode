@@ -1,0 +1,50 @@
+/*
+ * XREFs of IntersectWithParents
+ * Callers:
+ *     ?SpbTransfer@@YAHPEAUtagSPB@@PEAUtagWND@@H@Z
+ *     ?ValidateParents@@YAHPEAUtagWND@@H@Z
+ *     xxxGetUpdateRect
+ *     xxxGetUpdateRgn
+ * Callees:
+ *     IntersectRect
+ *     PhysicalToLogicalInPlaceRect
+ */
+
+__int64 __fastcall IntersectWithParents(__int64 a1, RECT *a2)
+{
+  __int64 v3; // r8
+  __int64 i; // rbx
+  __int64 v5; // rcx
+  char v6; // al
+  RECT rcSrc2; // [rsp+20h] [rbp-18h] BYREF
+
+  v3 = a1;
+  if ( (*(_BYTE *)(*(_QWORD *)(a1 + 40) + 27LL) & 0x20) == 0 )
+  {
+    for ( i = *(_QWORD *)(a1 + 104); i; i = *(_QWORD *)(i + 104) )
+    {
+      v5 = *(_QWORD *)(i + 40);
+      v6 = *(_BYTE *)(v5 + 31);
+      if ( (v6 & 0x10) == 0 )
+      {
+        return 0LL;
+      }
+      if ( (v6 & 0x20) != 0 )
+      {
+        return 0LL;
+      }
+      rcSrc2 = *(RECT *)(v5 + 104);
+      PhysicalToLogicalInPlaceRect(v3, (unsigned int *)&rcSrc2);
+      if ( !IntersectRect(a2, a2, &rcSrc2) )
+      {
+        return 0LL;
+      }
+      if ( (*(_BYTE *)(*(_QWORD *)(i + 40) + 27LL) & 0x20) != 0 )
+      {
+        return 1LL;
+      }
+      v3 = i;
+    }
+  }
+  return 1LL;
+}

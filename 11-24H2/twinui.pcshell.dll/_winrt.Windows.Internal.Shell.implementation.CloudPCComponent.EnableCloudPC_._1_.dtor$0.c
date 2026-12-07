@@ -1,0 +1,14 @@
+/*
+ * XREFs of _winrt::Windows::Internal::Shell::implementation::CloudPCComponent::EnableCloudPC_::_1_::dtor$0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$test_watcher@V?$merged_data@U_tip_AppThumbnailTest@@U1@@details@tip2@@@tip2@@QEAA@XZ
+ */
+
+void __fastcall winrt::Windows::Internal::Shell::implementation::CloudPCComponent::EnableCloudPC_::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2)
+{
+  tip2::test_watcher<tip2::details::merged_data<_tip_AppThumbnailTest,_tip_AppThumbnailTest>>::~test_watcher<tip2::details::merged_data<_tip_AppThumbnailTest,_tip_AppThumbnailTest>>(a2 + 176);
+}

@@ -1,0 +1,14 @@
+/*
+ * XREFs of ?Release@CCortanaShownEventArgs@@UEAAKXZ
+ * Callers:
+ *     ?Release@CCortanaShownEventArgs@@W7EAAKXZ
+ *     sub_1803B1F50
+ * Callees:
+ *     ?Release@?$RuntimeClassImpl@U?$RuntimeClassFlags@$00@WRL@Microsoft@@$00$00$0A@UICortanaShownEventArgs@Experience@Shell@Internal@Windows@@@Details@WRL@Microsoft@@UEAAKXZ
+ */
+
+// attributes: thunk
+__int64 __fastcall CCortanaShownEventArgs::Release(__int64 this)
+{
+  return Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Internal::Shell::Experience::ICortanaShownEventArgs>::Release(this);
+}

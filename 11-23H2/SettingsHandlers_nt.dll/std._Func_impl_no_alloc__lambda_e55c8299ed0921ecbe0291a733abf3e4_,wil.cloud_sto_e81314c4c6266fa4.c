@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?_Copy@?$_Func_impl_no_alloc@V_lambda_e55c8299ed0921ecbe0291a733abf3e4_@@Vcloud_store_save_result@wil@@$$V@std@@EEBAPEAV?$_Func_base@Vcloud_store_save_result@wil@@$$V@2@PEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0_lambda_e55c8299ed0921ecbe0291a733abf3e4_@@QEAA@AEBV0@@Z
+ *     ??1_Guard_type@?1???$_Global_new@V?$_Func_impl_no_alloc@V_lambda_e55c8299ed0921ecbe0291a733abf3e4_@@Vcloud_store_save_result@wil@@$$V@std@@AEBV_lambda_e55c8299ed0921ecbe0291a733abf3e4_@@@std@@YAPEAV?$_Func_impl_no_alloc@V_lambda_e55c8299ed0921ecbe0291a733abf3e4_@@Vcloud_store_save_result@wil@@$$V@1@AEBV_lambda_e55c8299ed0921ecbe0291a733abf3e4_@@@Z@QEAA@XZ
+ *     ??2@YAPEAX_K@Z
+ */
+
+_QWORD *__fastcall std::_Func_impl_no_alloc<_lambda_e55c8299ed0921ecbe0291a733abf3e4_,wil::cloud_store_save_result,>::_Copy(
+        __int64 a1)
+{
+  _QWORD *v2; // rbx
+  void *v4; // [rsp+30h] [rbp+8h] BYREF
+
+  v2 = operator new(272LL);
+  v4 = v2;
+  *v2 = &std::_Func_impl_no_alloc<_lambda_e55c8299ed0921ecbe0291a733abf3e4_,wil::cloud_store_save_result,>::`vftable';
+  _lambda_e55c8299ed0921ecbe0291a733abf3e4_::_lambda_e55c8299ed0921ecbe0291a733abf3e4_(
+    (_lambda_e55c8299ed0921ecbe0291a733abf3e4_ *)(v2 + 1),
+    (const struct _lambda_e55c8299ed0921ecbe0291a733abf3e4_ *)(a1 + 8));
+  v4 = 0LL;
+  `std::_Global_new<std::_Func_impl_no_alloc<_lambda_e55c8299ed0921ecbe0291a733abf3e4_,wil::cloud_store_save_result,>,_lambda_e55c8299ed0921ecbe0291a733abf3e4_ const &>'::`2'::_Guard_type::~_Guard_type(&v4);
+  return v2;
+}

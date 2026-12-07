@@ -1,0 +1,32 @@
+/*
+ * XREFs of BindCtx_AddObjectParam_3
+ * Callers:
+ *     ?GetPickerOverrideFolder@CFilePickerController@@AEAAJPEAPEAUIShellItem@@@Z
+ *     BindCtx_CreateWithObjectParam_3
+ * Callees:
+ *     ??$SafeRelease@VCDummyUnknown@@@@YAXPEAPEAVCDummyUnknown@@@Z
+ *     ??0CDummyUnknown@@QEAA@XZ
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall BindCtx_AddObjectParam_3(__int64 a1, __int64 a2, CDummyUnknown *a3)
+{
+  CDummyUnknown *v5; // rax
+  unsigned int v6; // ebx
+  CDummyUnknown *v8; // [rsp+40h] [rbp+18h] BYREF
+
+  v8 = a3;
+  v5 = (CDummyUnknown *)operator new(0x40uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v8 = v5;
+  if ( v5 && (v8 = CDummyUnknown::CDummyUnknown(v5)) != 0LL )
+  {
+    v6 = (*(__int64 (__fastcall **)(__int64, __int64, CDummyUnknown *))(*(_QWORD *)a1 + 72LL))(a1, a2, v8);
+    SafeRelease<CDummyUnknown>(&v8);
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return v6;
+}

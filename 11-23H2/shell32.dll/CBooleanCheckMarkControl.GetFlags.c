@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?GetFlags@CBooleanCheckMarkControl@@UEAAJPEAH@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CBooleanCheckMarkControl::GetFlags(CBooleanCheckMarkControl *this, int *a2)
+{
+  *a2 = *((_DWORD *)this + 5);
+  return 0LL;
+}

@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?IsSessionHpdHandlingEnabled@DXGSESSIONMGR@@QEAA_N_K@Z
+ * Callers:
+ *     ?OnPathFailedOrInvalidate@ADAPTER_DISPLAY@@QEAAJPEAU_DXGK_DISPLAY_SCENARIO_CONTEXT@@@Z
+ * Callees:
+ *     ??0DXGAUTOMUTEX@@QEAA@QEAVDXGFASTMUTEX@@E@Z
+ *     ??1DXGPROCESSCOPYPROTECTIONMUTEX@@QEAA@XZ
+ *     ?Acquire@DXGAUTOMUTEX@@QEAAXXZ
+ */
+
+bool __fastcall DXGSESSIONMGR::IsSessionHpdHandlingEnabled(DXGSESSIONMGR *this, __int64 a2)
+{
+  __int64 v4; // rax
+  bool v5; // bl
+  _BYTE v7[24]; // [rsp+20h] [rbp-18h] BYREF
+
+  DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v7, (DXGSESSIONMGR *)((char *)this + 88), 0);
+  DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v7);
+  v5 = a2 == 0x200000000LL && (v4 = *((_QWORD *)this + 17)) != 0 && *(_BYTE *)(v4 + 18499) == 0;
+  DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v7);
+  return v5;
+}

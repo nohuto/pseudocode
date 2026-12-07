@@ -1,0 +1,105 @@
+/*
+ * XREFs of ExpSaAllocatorFree
+ * Callers:
+ *     ExpCleanupAutoExpandPushLock
+ *     ExSaFree
+ * Callees:
+ *     ExfAcquirePushLockExclusiveEx
+ *     ExfAcquirePushLockSharedEx
+ *     ExfReleasePushLockShared
+ *     ExfTryToWakePushLock
+ *     ExpSaAllocatorOptimizeList
+ *     ExpSaPageGroupFreeMemory
+ *     KeAbPostRelease
+ *     KeAbPreAcquire
+ */
+
+__int64 __fastcall ExpSaAllocatorFree(
+        unsigned __int64 *BugCheckParameter2,
+        __int64 a2,
+        unsigned __int64 a3,
+        unsigned int a4)
+{
+  char v8; // r15
+  __int64 *v9; // r14
+  int v10; // eax
+  __int64 *v12; // rax
+  __int64 *v13; // r14
+  __int64 v14; // rax
+  _QWORD *v15; // rcx
+  __int64 *v16; // rcx
+
+  if ( *(_DWORD *)(a2 + 40) == 1 )
+  {
+    v8 = 1;
+    v12 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL, 0LL);
+    v13 = v12;
+    if ( _interlockedbittestandset64((volatile signed __int32 *)BugCheckParameter2, 0LL) )
+    {
+      ExfAcquirePushLockExclusiveEx(BugCheckParameter2, (char *)v12, (__int64)BugCheckParameter2);
+    }
+    if ( v13 )
+    {
+      *((_BYTE *)v13 + 10) = 1;
+    }
+    *(_DWORD *)(a2 + 40) = 0;
+    v14 = *(_QWORD *)a2;
+    if ( *(_QWORD *)(*(_QWORD *)a2 + 8LL) != a2
+      || (v15 = *(_QWORD **)(a2 + 8), *v15 != a2)
+      || (*v15 = v14,
+          *(_QWORD *)(v14 + 8) = v15,
+          v16 = (__int64 *)BugCheckParameter2[2],
+          (unsigned __int64 *)*v16 != BugCheckParameter2 + 1) )
+    {
+      __fastfail(3u);
+    }
+    *(_QWORD *)a2 = BugCheckParameter2 + 1;
+    *(_QWORD *)(a2 + 8) = v16;
+    *v16 = a2;
+    BugCheckParameter2[2] = a2;
+  }
+  else
+  {
+    v8 = 0;
+    v9 = KeAbPreAcquire((__int64)BugCheckParameter2, 0LL, 0LL);
+    if ( _InterlockedCompareExchange64((volatile signed __int64 *)BugCheckParameter2, 17LL, 0LL) )
+    {
+      ExfAcquirePushLockSharedEx((signed __int64 *)BugCheckParameter2, 0, v9, (__int64)BugCheckParameter2);
+    }
+    if ( v9 )
+    {
+      *((_BYTE *)v9 + 10) = 1;
+    }
+  }
+  if ( ExpSaPageGroupFreeMemory(a2, a3, a4) )
+  {
+    _m_prefetchw(BugCheckParameter2 + 8);
+    LOBYTE(v10) = _InterlockedOr((volatile signed __int32 *)BugCheckParameter2 + 16, 2u) | 2;
+  }
+  else
+  {
+    v10 = *((_DWORD *)BugCheckParameter2 + 16);
+  }
+  if ( (v10 & 2) != 0 )
+  {
+    if ( !v8 && _InterlockedCompareExchange64((volatile signed __int64 *)BugCheckParameter2, 1LL, 17LL) != 17 )
+    {
+LABEL_10:
+      if ( _InterlockedCompareExchange64((volatile signed __int64 *)BugCheckParameter2, 0LL, 17LL) != 17 )
+      {
+        ExfReleasePushLockShared(BugCheckParameter2);
+      }
+      return KeAbPostRelease((ULONG_PTR)BugCheckParameter2);
+    }
+  }
+  else if ( !v8 )
+  {
+    goto LABEL_10;
+  }
+  ExpSaAllocatorOptimizeList((__int64)BugCheckParameter2);
+  if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)BugCheckParameter2, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+  {
+    ExfTryToWakePushLock((volatile signed __int64 *)BugCheckParameter2);
+  }
+  return KeAbPostRelease((ULONG_PTR)BugCheckParameter2);
+}

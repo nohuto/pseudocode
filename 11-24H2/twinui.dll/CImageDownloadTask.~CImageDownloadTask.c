@@ -1,0 +1,36 @@
+/*
+ * XREFs of ??1CImageDownloadTask@@EEAA@XZ
+ * Callers:
+ *     ??_ECImageDownloadTask@@EEAAPEAXI@Z
+ * Callees:
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ
+ *     ?InternalRelease@?$ComPtr@UIMarshal@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=3
+void __fastcall CImageDownloadTask::~CImageDownloadTask(CImageDownloadTask *this)
+{
+  __int64 v2; // rcx
+  __int64 v3; // rcx
+  volatile int *v4; // rdx
+
+  *(_QWORD *)this = &CImageDownloadTask::`vftable';
+  *((_QWORD *)this + 1) = &CImageDownloadTask::`vftable'{for `IImageDownloadTask'};
+  *((_QWORD *)this + 2) = &CImageDownloadTask::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,Microsoft::WRL::Details::ImplementsMarker<Microsoft::WRL::FtmBase>>'};
+  v2 = *((_QWORD *)this + 14);
+  if ( v2 )
+  {
+    *((_QWORD *)this + 14) = 0LL;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
+  }
+  v3 = *((_QWORD *)this + 13);
+  if ( v3 )
+  {
+    *((_QWORD *)this + 13) = 0LL;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v3 + 16LL))(v3);
+  }
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)this + 64);
+  *((_DWORD *)this + 13) = -1073741823;
+  Microsoft::WRL::ComPtr<IMarshal>::InternalRelease((_QWORD **)this + 5, v4);
+}

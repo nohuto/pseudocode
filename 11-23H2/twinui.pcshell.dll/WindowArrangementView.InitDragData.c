@@ -1,0 +1,50 @@
+/*
+ * XREFs of ?InitDragData@WindowArrangementView@@AEAAJXZ
+ * Callers:
+ *     ?InitView@WindowArrangementView@@AEAAJXZ
+ * Callees:
+ *     ?ComputeLayoutEnvMaxApps@ImmersiveApplicationLayout@@YAIPEBULAYOUT_ENVIRONMENT_DETAILS@@@Z
+ *     ?DragData_CreateInstance@@YAJPEAUIUnknown@@PEAUIAppLayout@@PEAUIApplicationView@@W4DragDataFlags@WindowArrangementViewDragData@@AEBU_GUID@@PEAPEAX@Z
+ *     ?InternalRelease@?$ComPtr@UIDCompositionTarget@@@WRL@Microsoft@@IEAAKXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall WindowArrangementView::InitDragData(WindowArrangementView *this)
+{
+  int v2; // edi
+  const struct LAYOUT_ENVIRONMENT_DETAILS *v3; // rdx
+  int Instance; // eax
+  unsigned int v5; // ebx
+  int pvParam; // [rsp+30h] [rbp-48h] BYREF
+  _BYTE v8[40]; // [rsp+38h] [rbp-40h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
+
+  v2 = (*(unsigned int (__fastcall **)(_QWORD, __int64))(**((_QWORD **)this + 15) + 80LL))(*((_QWORD *)this + 15), 1LL) < 2;
+  if ( SystemParametersInfoW(0x82u, 0, &pvParam, 0) && !pvParam
+    || *((_DWORD *)this + 72) == 1
+    || ((*(void (__fastcall **)(_QWORD, _BYTE *))(**((_QWORD **)this + 15) + 24LL))(*((_QWORD *)this + 15), v8),
+        (unsigned int)ImmersiveApplicationLayout::ComputeLayoutEnvMaxApps((ImmersiveApplicationLayout *)v8, v3) == 1) )
+  {
+    v2 |= 4u;
+  }
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 12);
+  Instance = DragData_CreateInstance(
+               *((IUnknown **)this + 2),
+               *((_QWORD *)this + 15),
+               *((_QWORD *)this + 11),
+               v2,
+               &GUID_37174fc0_9131_4a7e_a52f_f91d0258105f,
+               (volatile int *)this + 24);
+  v5 = Instance;
+  if ( Instance < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      1005LL,
+      (__int64)"pcshell\\twinui\\tabletmode\\lib\\windowarrangementview.cpp",
+      (const char *)(unsigned int)Instance);
+  }
+  return v5;
+}

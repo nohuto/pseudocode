@@ -1,0 +1,54 @@
+/*
+ * XREFs of ??$StoreSACDialogFailed@PEBGAEBJAEAY0O@$$CBGJ@ActivationErrorTelemetry@@SAX$$QEAPEBGAEBJAEAY0O@$$CBG$$QEAJ@Z
+ * Callers:
+ *     _CActivationErrorPopup::CreateAndShowStoreSACDialog_::_1_::catch$13
+ * Callees:
+ *     ??$Write@U?$_tlgWrapSz@G@@U?$_tlgWrapperByVal@$03@@U1@U2@U?$_tlgWrapperByVal@$07@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapSz@G@@AEBU?$_tlgWrapperByVal@$03@@34AEBU?$_tlgWrapperByVal@$07@@@Z
+ *     ?Provider@ActivationErrorLogging@@SAPEBU_tlgProvider_t@@XZ
+ *     _tlgKeywordOn
+ */
+
+char __fastcall ActivationErrorTelemetry::StoreSACDialogFailed<unsigned short const *,long const &,unsigned short const (&)[14],long>(
+        const WCHAR **a1,
+        int *a2,
+        __int64 a3,
+        int *a4)
+{
+  const struct _tlgProvider_t *v7; // rax
+  __int64 v8; // r8
+  __int64 v9; // r9
+  __int64 v10; // r10
+  int v11; // ecx
+  int v13; // [rsp+50h] [rbp-28h] BYREF
+  __int64 v14; // [rsp+58h] [rbp-20h] BYREF
+  const WCHAR *v15; // [rsp+60h] [rbp-18h] BYREF
+  const WCHAR *v16; // [rsp+68h] [rbp-10h] BYREF
+  __int64 v17; // [rsp+90h] [rbp+18h] BYREF
+
+  v17 = a3;
+  v7 = ActivationErrorLogging::Provider((__int64)a1);
+  if ( *(_DWORD *)v7 > 5u )
+  {
+    LOBYTE(v7) = tlgKeywordOn((__int64)v7, 0x800000000000LL);
+    if ( (_BYTE)v7 )
+    {
+      v11 = *a4;
+      v15 = L"UNKNOWN_ERROR";
+      v13 = *a2;
+      v16 = *a1;
+      LODWORD(v17) = v11;
+      v14 = 0x2000000LL;
+      LOBYTE(v7) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>>(
+                     v10,
+                     byte_1804637E9,
+                     v8,
+                     v9,
+                     &v16,
+                     (__int64)&v13,
+                     &v15,
+                     (__int64)&v17,
+                     (__int64)&v14);
+    }
+  }
+  return (char)v7;
+}

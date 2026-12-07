@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?IsOfType@CRenderData@@UEBA_NW4MIL_RESOURCE_TYPE@@@Z
+ * Callers:
+ *     ?SetContent@CVisual@@MEAAJPEAVCContent@@@Z
+ * Callees:
+ *     <none>
+ */
+
+bool __fastcall CRenderData::IsOfType(__int64 a1, int a2)
+{
+  return a2 == 131 || a2 == 45;
+}

@@ -1,0 +1,53 @@
+/*
+ * XREFs of ?_HDFullDlgProc@CCDBurn@@AEAA_JPEAUHWND__@@I_K_J@Z
+ * Callers:
+ *     ?s_HDFullDlgProc@CCDBurn@@SA_JPEAUHWND__@@I_K_J@Z
+ * Callees:
+ *     ?_GetCurrentStashDrive@CCDBurn@@CAJPEAGIH@Z
+ *     ?_HDFullSetText@CCDBurn@@AEAAXPEAUHWND__@@@Z
+ *     __security_check_cookie
+ *     LaunchDiskCleanup
+ */
+
+_BOOL8 __fastcall CCDBurn::_HDFullDlgProc(CCDBurn *this, HWND a2, int a3, __int64 a4, __int64 a5)
+{
+  __int64 v7; // rcx
+  HWND Parent; // rax
+  HWND DlgItem; // rax
+  HWND v10; // rax
+  HWND v11; // rax
+  int DriveNumberW; // eax
+  __int64 v13; // rcx
+  WCHAR pszPath; // [rsp+20h] [rbp-18h] BYREF
+
+  if ( a3 == 78 )
+  {
+    if ( *(_DWORD *)(a5 + 16) == -208 )
+    {
+      if ( IsDlgButtonChecked(a2, 14679) == 1 && (int)CCDBurn::_GetCurrentStashDrive(&pszPath, 4LL) >= 0 )
+      {
+        DriveNumberW = PathGetDriveNumberW(&pszPath);
+        LaunchDiskCleanup(v13, DriveNumberW);
+      }
+    }
+    else
+    {
+      v7 = 0LL;
+      if ( *(_DWORD *)(a5 + 16) != -200 )
+      {
+        return v7;
+      }
+      Parent = GetParent(a2);
+      DlgItem = GetDlgItem(Parent, 2);
+      EnableWindow(DlgItem, 0);
+      PostMessageW(*(HWND *)a5, 0x470u, 0LL, 4LL);
+      v10 = GetDlgItem(a2, 14679);
+      SendMessageW(v10, 0xF1u, 0LL, 0LL);
+      v11 = GetDlgItem(a2, 14682);
+      SendMessageW(v11, 0xF1u, 1uLL, 0LL);
+      CCDBurn::_HDFullSetText(this, a2);
+    }
+    return 1LL;
+  }
+  return a3 == 272;
+}

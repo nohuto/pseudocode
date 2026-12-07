@@ -1,0 +1,87 @@
+/*
+ * XREFs of IppStartRouterDiscovery
+ * Callers:
+ *     IppCommitSetAllInterfaceParameters
+ *     IppCreateSubInterface
+ *     IppHandlePrefixSharingChanged
+ *     IppReconnectSubInterface
+ *     IppRegenerateLinkLayerSuffixAddresses
+ *     IppRouteTimeout
+ *     IppSetSubInterfaceLinkStatusUnderLock
+ *     IpSetAllInterfaceUnprivilegedParameters
+ *     Ipv6pRemovePotentialRouter
+ *     Ipv6pStartAdvertising
+ *     Ipv6pStopAdvertising
+ * Callees:
+ *     IppScheduleActiveReferenceProcessing
+ *     IppTimerUpdateNextExpirationTick
+ */
+
+void __fastcall IppStartRouterDiscovery(__int64 a1)
+{
+  unsigned __int64 v2; // rsi
+  unsigned int v3; // edi
+  unsigned int v4; // edi
+  unsigned int v5; // edx
+  __int64 *i; // r14
+
+  v2 = *(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL / 0x1F4;
+  if ( (*(_BYTE *)(a1 + 392) & 2) != 0 )
+  {
+    if ( (*(_DWORD *)(*(_QWORD *)(a1 + 48) + 28LL) & 2) != 0 )
+    {
+      v4 = v2 + 1;
+      *(_DWORD *)(a1 + 476) = v2 + 1;
+      if ( (_DWORD)v2 == -1 )
+      {
+        v4 = 1;
+        *(_DWORD *)(a1 + 476) = 1;
+      }
+      *(_DWORD *)(a1 + 472) = 3;
+      IppTimerUpdateNextExpirationTick(v2, v4);
+    }
+    else
+    {
+      *(_QWORD *)(a1 + 472) = 0LL;
+    }
+    *(_DWORD *)(a1 + 480) = v2 - 6;
+  }
+  else
+  {
+    v3 = 1;
+    IppScheduleActiveReferenceProcessing(a1, 0LL, 0, 1, 2);
+    if ( (*(_DWORD *)(*(_QWORD *)(a1 + 48) + 28LL) & 2) != 0 )
+    {
+      *(_DWORD *)(a1 + 476) = v2 + 1;
+      if ( (_DWORD)v2 == -1 )
+      {
+        *(_DWORD *)(a1 + 476) = 1;
+      }
+      else
+      {
+        v3 = v2 + 1;
+      }
+      *(_DWORD *)(a1 + 472) = 3;
+      IppTimerUpdateNextExpirationTick(v2, v3);
+    }
+    else
+    {
+      for ( i = *(__int64 **)(a1 + 456); i != (__int64 *)(a1 + 456); i = (__int64 *)*i )
+      {
+        *((_DWORD *)i + 5) = v2 + 1;
+        if ( (_DWORD)v2 == -1 )
+        {
+          *((_DWORD *)i + 5) = 1;
+          v5 = 1;
+        }
+        else
+        {
+          v5 = v2 + 1;
+        }
+        *((_DWORD *)i + 4) = 3;
+        IppTimerUpdateNextExpirationTick(v2, v5);
+      }
+    }
+    *(_BYTE *)(a1 + 480) = 0;
+  }
+}

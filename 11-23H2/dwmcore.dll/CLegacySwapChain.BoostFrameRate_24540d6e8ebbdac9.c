@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?BoostFrameRate@CLegacySwapChain@@$4PPPPPPPM@BLI@EAA_N_N@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?BoostFrameRate@CLegacySwapChain@@UEAA_N_N@Z
+ */
+
+char __fastcall CLegacySwapChain::BoostFrameRate(__int64 a1, char a2)
+{
+  return CLegacySwapChain::BoostFrameRate((CLegacySwapChain *)(a1 - *(int *)(a1 - 4) - 440), a2);
+}

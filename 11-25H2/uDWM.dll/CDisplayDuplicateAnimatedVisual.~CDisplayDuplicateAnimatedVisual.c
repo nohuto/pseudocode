@@ -1,0 +1,51 @@
+/*
+ * XREFs of ??1CDisplayDuplicateAnimatedVisual@@MEAA@XZ
+ * Callers:
+ *     ??_ECDisplayDuplicateAnimatedVisual@@MEAAPEAXI@Z
+ * Callees:
+ *     ??$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z
+ *     ??$_Destroy_range@V?$allocator@V?$com_ptr_t@VCAnimatedTransitionVisual@@Uerr_returncode_policy@wil@@@wil@@@std@@@std@@YAXPEAV?$com_ptr_t@VCAnimatedTransitionVisual@@Uerr_returncode_policy@wil@@@wil@@QEAV12@AEAV?$allocator@V?$com_ptr_t@VCAnimatedTransitionVisual@@Uerr_returncode_policy@wil@@@wil@@@0@@Z
+ *     ??1?$com_ptr_t@V?$CTimeline@M@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ
+ *     ??1?$com_ptr_t@VCAnimatedTransitionVisual@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ
+ *     ??1CDisplayAnimatedVisual@@MEAA@XZ
+ *     ?_FailFast_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?Stop@CDisplayAnimatedVisual@@QEAAJW4StopOption@1@@Z
+ */
+
+void __fastcall CDisplayDuplicateAnimatedVisual::~CDisplayDuplicateAnimatedVisual(
+        CDisplayDuplicateAnimatedVisual *this)
+{
+  int v2; // eax
+  __int64 *v3; // rcx
+  int v4; // [rsp+20h] [rbp-8h]
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  *(_QWORD *)this = &CDisplayDuplicateAnimatedVisual::`vftable'{for `CRenderDataVisual'};
+  *((_QWORD *)this + 30) = &CDisplayExtendToDuplicateAnimatedVisual::`vftable'{for `IAnimationListener'};
+  v2 = CDisplayAnimatedVisual::Stop((__int64 *)this, 0);
+  if ( v2 < 0 )
+  {
+    wil::details::in1diag3::_FailFast_Hr(
+      retaddr,
+      34LL,
+      (__int64)"clientcore\\windows\\dwm\\udwm\\displayduplicateanimatedvisual.cpp",
+      (const char *)(unsigned int)v2,
+      v4);
+  }
+  wil::com_ptr_t<CTimeline<float>,wil::err_returncode_policy>::~com_ptr_t<CTimeline<float>,wil::err_returncode_policy>((CTimelineBase **)this + 54);
+  v3 = (__int64 *)*((_QWORD *)this + 51);
+  if ( v3 )
+  {
+    std::_Destroy_range<std::allocator<wil::com_ptr_t<CAnimatedTransitionVisual,wil::err_returncode_policy>>>(
+      v3,
+      *((__int64 **)this + 52));
+    std::_Deallocate<16,0>(
+      *((void **)this + 51),
+      (const struct std::nothrow_t *)((*((_QWORD *)this + 53) - *((_QWORD *)this + 51)) & 0xFFFFFFFFFFFFFFF8uLL));
+    *((_QWORD *)this + 51) = 0LL;
+    *((_QWORD *)this + 52) = 0LL;
+    *((_QWORD *)this + 53) = 0LL;
+  }
+  wil::com_ptr_t<CAnimatedTransitionVisual,wil::err_returncode_policy>::~com_ptr_t<CAnimatedTransitionVisual,wil::err_returncode_policy>((__int64 *)this + 50);
+  CDisplayAnimatedVisual::~CDisplayAnimatedVisual(this);
+}

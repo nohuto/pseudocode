@@ -1,0 +1,67 @@
+/*
+ * XREFs of ??$call@P6A_NAEBUIIntegratedServicesGeographicRegionPoliciesStatics7@Profile@System@WindowsUdk@winrt@@@Z@?$factory_cache_entry@UIntegratedServicesGeographicRegionPolicies@Profile@System@WindowsUdk@winrt@@UIIntegratedServicesGeographicRegionPoliciesStatics7@2345@@impl@winrt@@QEAA?A_P$$QEAP6A_NAEBUIIntegratedServicesGeographicRegionPoliciesStatics7@Profile@System@WindowsUdk@2@@Z@Z
+ * Callers:
+ *     ??$call_factory_cast@P6A_NAEBUIIntegratedServicesGeographicRegionPoliciesStatics7@Profile@System@WindowsUdk@winrt@@@ZUIntegratedServicesGeographicRegionPolicies@2345@U12345@V_lambda_4e5520e07e2a58037a4a6cdfef71092b_@@@impl@winrt@@YA?A_P$$QEAV_lambda_4e5520e07e2a58037a4a6cdfef71092b_@@@Z
+ * Callees:
+ *     ??$get_runtime_activation_factory_impl@$0A@@impl@winrt@@YA?AUhresult@1@AEBUhstring@param@1@AEBUguid@1@PEAPEAX@Z
+ *     ??0hstring@param@winrt@@QEAA@AEBV?$basic_string_view@GU?$char_traits@G@std@@@std@@@Z
+ *     ??1WidgetCanvasExtension@Widgets@Shell@UI@WindowsUdk@winrt@@QEAA@XZ
+ *     ?check_hresult@winrt@@YA?AUhresult@1@U21@AEBUslim_source_location@impl@1@@Z
+ *     ?unconditional_release_ref@?$com_ptr@Utype@?$abi@UIUnknown@Foundation@Windows@winrt@@X@impl@winrt@@@winrt@@AEAAXXZ
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     WINRT_IMPL_InterlockedPushEntrySList
+ */
+
+char __fastcall winrt::impl::factory_cache_entry<winrt::WindowsUdk::System::Profile::IntegratedServicesGeographicRegionPolicies,winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics7>::call<bool (*)(winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics7 const &)>(
+        __int64 a1,
+        __int64 (__fastcall **a2)(__int64 *))
+{
+  char v3; // bl
+  signed int v5; // [rsp+20h] [rbp-39h] BYREF
+  void (__fastcall ***v6)(_QWORD, _QWORD, _QWORD); // [rsp+28h] [rbp-31h] BYREF
+  void (__fastcall ***v7)(_QWORD, __int64 *, __int64 *); // [rsp+30h] [rbp-29h] BYREF
+  __int64 v8; // [rsp+38h] [rbp-21h] BYREF
+  signed int v9; // [rsp+40h] [rbp-19h] BYREF
+  __int64 v10[3]; // [rsp+48h] [rbp-11h] BYREF
+  unsigned int v11; // [rsp+60h] [rbp+7h] BYREF
+  __int128 v12; // [rsp+68h] [rbp+Fh]
+  __int64 v13[4]; // [rsp+78h] [rbp+1Fh] BYREF
+  __int64 v14; // [rsp+98h] [rbp+3Fh] BYREF
+
+  v10[0] = (__int64)L"WindowsUdk.System.Profile.IntegratedServicesGeographicRegionPolicies";
+  v10[1] = 68LL;
+  winrt::param::hstring::hstring((__int64)v13, v10);
+  v7 = 0LL;
+  v11 = 0;
+  v12 = 0LL;
+  winrt::impl::get_runtime_activation_factory_impl<0>(
+    &v5,
+    v13,
+    (__int64)&winrt::impl::guid_v<winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics7>,
+    (__int64)&v7);
+  winrt::check_hresult(&v9, v5, &v11);
+  v6 = (void (__fastcall ***)(_QWORD, _QWORD, _QWORD))v7;
+  if ( v7 && (v14 = 0LL, (**v7)(v7, &winrt::impl::guid_v<winrt::impl::IAgileObject>, &v14), (v8 = v14) != 0) )
+  {
+    winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref(&v8);
+    v10[2] = (__int64)&qword_1804087A8;
+    _InterlockedIncrement64(&qword_1804087A8);
+    if ( !_InterlockedCompareExchange64(
+            &winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::System::Profile::IntegratedServicesGeographicRegionPolicies,winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics7>,
+            (signed __int64)v6,
+            0LL) )
+    {
+      v6 = 0LL;
+      WINRT_IMPL_InterlockedPushEntrySList(&`winrt::impl::get_factory_cache'::`2'::cache, &stru_1804087B0);
+    }
+    v3 = (*a2)(&winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::System::Profile::IntegratedServicesGeographicRegionPolicies,winrt::WindowsUdk::System::Profile::IIntegratedServicesGeographicRegionPoliciesStatics7>);
+    _InterlockedDecrement64(&qword_1804087A8);
+  }
+  else
+  {
+    v3 = (*a2)((__int64 *)&v6);
+  }
+  winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension::~WidgetCanvasExtension((winrt::WindowsUdk::UI::Shell::Widgets::WidgetCanvasExtension *)&v6);
+  return v3;
+}

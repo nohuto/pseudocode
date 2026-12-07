@@ -1,0 +1,63 @@
+/*
+ * XREFs of ?CacheCallbackForItem@CAppInstanceView@@UEAAJPEFBU_ITEMID_CHILD@@PEAUIStreamedFileDataRequestedCallback@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_AddUpdateItem@CByteHashTable@@AEAAJHPEBEI0IPEAEI@Z
+ *     ?_EnsureCallbackHashTable@CAppInstanceView@@AEAAJXZ
+ *     ?DisplayNameOfAsString@@YAJPEAUIShellFolder@@PEFBU_ITEMIDLIST_RELATIVE@@KPEAPEAG@Z
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall CAppInstanceView::CacheCallbackForItem(
+        struct IShellFolder **this,
+        const ITEMIDLIST *a2,
+        struct IStreamedFileDataRequestedCallback *a3)
+{
+  int updated; // ebx
+  __int64 v7; // r9
+  unsigned int v9; // [rsp+28h] [rbp-40h]
+  size_t v10; // [rsp+38h] [rbp-30h]
+  unsigned __int8 v11[16]; // [rsp+40h] [rbp-28h] BYREF
+  __int64 v12; // [rsp+70h] [rbp+8h] BYREF
+  LPVOID pv; // [rsp+88h] [rbp+20h] BYREF
+
+  updated = CAppInstanceView::_EnsureCallbackHashTable((CAppInstanceView *)(this - 16));
+  if ( updated >= 0 )
+  {
+    pv = 0LL;
+    CoTaskMemFree(0LL);
+    updated = DisplayNameOfAsString(this[19], a2, 0x8001u, (unsigned __int16 **)&pv);
+    if ( updated >= 0 )
+    {
+      v12 = 0LL;
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v12);
+      *(_QWORD *)v11 = a3;
+      v7 = -1LL;
+      do
+      {
+        ++v7;
+      }
+      while ( *((_WORD *)pv + v7) );
+      LODWORD(v10) = 8;
+      updated = CByteHashTable::_AddUpdateItem(
+                  (CByteHashTable *)(this + 35),
+                  0,
+                  (unsigned __int8 *)pv,
+                  2 * (int)v7 + 2,
+                  v11,
+                  v9,
+                  (unsigned __int8 *)&v12,
+                  v10);
+      if ( updated >= 0 )
+      {
+        (*(void (__fastcall **)(struct IStreamedFileDataRequestedCallback *))(*(_QWORD *)a3 + 8LL))(a3);
+      }
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v12);
+    }
+    CoTaskMemFree(pv);
+  }
+  return (unsigned int)updated;
+}

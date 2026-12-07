@@ -1,0 +1,58 @@
+/*
+ * XREFs of xxxHandleWindowPosChanged
+ * Callers:
+ *     xxxRealDefWindowProc
+ * Callees:
+ *     _GetDesktopWindow
+ *     xxxSendSizeMessage
+ *     xxxSendTransformableMessage
+ */
+
+__int64 __fastcall xxxHandleWindowPosChanged(struct tagWND *a1, __int64 a2)
+{
+  __int64 result; // rax
+  char v5; // cl
+  __int64 v6; // rdx
+  __int64 v7; // rax
+  __int64 DesktopWindow; // rax
+  __int64 v9; // rdx
+  int v10; // r8d
+  int v11; // r9d
+  __int64 v12; // rax
+  int v13; // [rsp+48h] [rbp+10h]
+  int v14; // [rsp+4Ch] [rbp+14h]
+
+  if ( (*(_DWORD *)(a2 + 32) & 0x1000) == 0 )
+  {
+    v7 = *((_QWORD *)a1 + 5);
+    v13 = *(_DWORD *)(v7 + 104);
+    v14 = *(_DWORD *)(v7 + 108);
+    DesktopWindow = GetDesktopWindow((__int64)a1);
+    if ( v9 != DesktopWindow )
+    {
+      v12 = *(_QWORD *)(v9 + 40);
+      v14 = v11 - *(_DWORD *)(v12 + 108);
+      v13 = v10 - *(_DWORD *)(v12 + 104);
+    }
+    xxxSendTransformableMessage(a1, 3u, 0LL, (unsigned __int16)v13 | ((unsigned __int16)v14 << 16), 0);
+  }
+  result = *(_DWORD *)(a2 + 32) & 0x8800;
+  if ( (_DWORD)result != 2048 )
+  {
+    v5 = *(_BYTE *)(*((_QWORD *)a1 + 5) + 31LL);
+    if ( (v5 & 0x20) != 0 )
+    {
+      v6 = 1LL;
+    }
+    else if ( (v5 & 1) != 0 )
+    {
+      v6 = 2LL;
+    }
+    else
+    {
+      v6 = 0LL;
+    }
+    return xxxSendSizeMessage(a1, v6);
+  }
+  return result;
+}

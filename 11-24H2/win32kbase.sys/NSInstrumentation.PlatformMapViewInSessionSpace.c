@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?PlatformMapViewInSessionSpace@NSInstrumentation@@YAJPEAXPEAPEAX_K@Z
+ * Callers:
+ *     ?Create@?$CSectionEntry@$0BEAAA@$0BEA@@NSInstrumentation@@SAPEAV12@XZ
+ *     ?Create@?$CSectionEntry@$0MAAA@$0MA@@NSInstrumentation@@SAPEAV12@XZ
+ *     ?Create@?$CSectionEntry@$0NOAAA@$0NOA@@NSInstrumentation@@SAPEAV12@XZ
+ *     ?Initialize@?$CSectionEntry@$0BEAAA@$0KA@@NSInstrumentation@@AEAA_NXZ
+ *     ?Initialize@?$CSectionEntry@$0BLAAA@$0BLA@@NSInstrumentation@@AEAA_NXZ
+ *     ?Initialize@?$CSectionEntry@$0CMAAA@$0CMA@@NSInstrumentation@@AEAA_NXZ
+ *     ?Initialize@?$CSectionEntry@$0FAAA@$0JA@@NSInstrumentation@@AEAA_NXZ
+ *     ?Initialize@?$CSectionEntry@$0GAAA@$0GA@@NSInstrumentation@@AEAA_NXZ
+ *     ?Initialize@?$CSectionEntry@$0HAAA@$0HA@@NSInstrumentation@@AEAA_NXZ
+ *     ?Initialize@?$CSectionEntry@$0JAAA@$0JA@@NSInstrumentation@@AEAA_NXZ
+ *     ?Initialize@?$CSectionEntry@$0KAAA@$0KA@@NSInstrumentation@@AEAA_NXZ
+ * Callees:
+ *     <none>
+ */
+
+NTSTATUS __fastcall NSInstrumentation::PlatformMapViewInSessionSpace(NSInstrumentation *this, PVOID *a2, void **a3)
+{
+  NTSTATUS result; // eax
+  ULONG_PTR ViewSize; // [rsp+48h] [rbp+20h] BYREF
+
+  ViewSize = 0LL;
+  result = MmMapViewInSessionSpace(this, a2, &ViewSize);
+  if ( result >= 0 && (void **)ViewSize != a3 )
+  {
+    MmUnmapViewInSessionSpace(*a2);
+    *a2 = 0LL;
+    return STATUS_INTERNAL_ERROR;
+  }
+  return result;
+}

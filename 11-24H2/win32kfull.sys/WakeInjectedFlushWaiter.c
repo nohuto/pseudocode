@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?WakeInjectedFlushWaiter@@YAXXZ
+ * Callers:
+ *     EditionForegroundQAccessibleToMouseProducer
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall WakeInjectedFlushWaiter(__int64 a1, __int64 a2, __int64 a3)
+{
+  __int64 v3; // rcx
+  __int64 v4; // rcx
+  __int64 UserSessionState; // rax
+
+  if ( (unsigned __int8)IsInputThread(a1, a2, a3) )
+  {
+    if ( *(_BYTE *)(W32GetUserSessionState(v3) + 20416) )
+    {
+      UserSessionState = W32GetUserSessionState(v4);
+      KeSetEvent(*(PRKEVENT *)(UserSessionState + 20440), 1, 0);
+    }
+  }
+}

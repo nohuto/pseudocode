@@ -1,0 +1,272 @@
+/*
+ * XREFs of HUBREG_QueryGlobalHubValues
+ * Callers:
+ *     DriverEntry
+ * Callees:
+ *     _guard_dispatch_icall_nop
+ *     WPP_RECORDER_SF_d
+ */
+
+NTSTATUS __fastcall HUBREG_QueryGlobalHubValues(__int64 a1)
+{
+  NTSTATUS result; // eax
+  char v3; // al
+  USHORT v4; // r9
+  char v5[8]; // [rsp+28h] [rbp-18h]
+  int v6; // [rsp+80h] [rbp+40h] BYREF
+  __int64 v7; // [rsp+88h] [rbp+48h] BYREF
+
+  v6 = 0;
+  v7 = 0LL;
+  _InterlockedOr((volatile signed __int32 *)(a1 + 4), 0x80u);
+  result = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, _QWORD, void *, __int64, _QWORD, __int64 *))(WdfFunctions_01015 + 1832))(
+             WdfDriverGlobals,
+             0LL,
+             &g_HubGlobalKeyName,
+             131097LL,
+             0LL,
+             &v7);
+  if ( result < 0 )
+  {
+    goto LABEL_58;
+  }
+  result = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, const wchar_t *, __int64, int *, _QWORD, _QWORD))(WdfFunctions_01015 + 1880))(
+             WdfDriverGlobals,
+             v7,
+             L"24",
+             4LL,
+             &v6,
+             0LL,
+             0LL);
+  if ( result < 0 )
+  {
+    if ( result != STATUS_OBJECT_NAME_NOT_FOUND )
+    {
+      if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      {
+        goto LABEL_58;
+      }
+      v4 = 42;
+      goto LABEL_57;
+    }
+  }
+  else if ( v6 )
+  {
+    _InterlockedOr((volatile signed __int32 *)(a1 + 4), 2u);
+  }
+  v6 = 0;
+  result = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, const wchar_t *, __int64, int *, _QWORD, _QWORD))(WdfFunctions_01015 + 1880))(
+             WdfDriverGlobals,
+             v7,
+             L"$&",
+             4LL,
+             &v6,
+             0LL,
+             0LL);
+  if ( result < 0 )
+  {
+    if ( result != STATUS_OBJECT_NAME_NOT_FOUND )
+    {
+      if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      {
+        goto LABEL_58;
+      }
+      v4 = 44;
+      goto LABEL_57;
+    }
+  }
+  else if ( v6 && (unsigned int)(v6 - 1) >= 2 )
+  {
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      *(_DWORD *)v5 = v6;
+      WPP_RECORDER_SF_d(
+        *(PVOID *)(a1 + 64),
+        2u,
+        2u,
+        0x2Bu,
+        &WPP_7a0afab5c79d3741c23ff4ee70090e0b_Traceguids,
+        *(_QWORD *)v5);
+    }
+  }
+  else
+  {
+    *(_DWORD *)(a1 + 8) = v6;
+  }
+  v6 = 0;
+  result = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, const wchar_t *, __int64, int *, _QWORD, _QWORD))(WdfFunctions_01015 + 1880))(
+             WdfDriverGlobals,
+             v7,
+             L"(*",
+             4LL,
+             &v6,
+             0LL,
+             0LL);
+  if ( result < 0 )
+  {
+    if ( result != STATUS_OBJECT_NAME_NOT_FOUND )
+    {
+      if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      {
+        goto LABEL_58;
+      }
+      v4 = 45;
+      goto LABEL_57;
+    }
+  }
+  else if ( v6 )
+  {
+    _InterlockedOr((volatile signed __int32 *)(a1 + 4), 8u);
+  }
+  v6 = 0;
+  result = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, const wchar_t *, __int64, int *, _QWORD, _QWORD))(WdfFunctions_01015 + 1880))(
+             WdfDriverGlobals,
+             v7,
+             L"&(",
+             4LL,
+             &v6,
+             0LL,
+             0LL);
+  if ( result < 0 )
+  {
+    if ( result != STATUS_OBJECT_NAME_NOT_FOUND )
+    {
+      if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      {
+        goto LABEL_58;
+      }
+      v4 = 46;
+      goto LABEL_57;
+    }
+  }
+  else if ( !v6 )
+  {
+    _InterlockedAnd((volatile signed __int32 *)(a1 + 4), 0xFFFFFF7F);
+  }
+  v6 = 0;
+  result = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, const wchar_t *, __int64, int *, _QWORD, _QWORD))(WdfFunctions_01015 + 1880))(
+             WdfDriverGlobals,
+             v7,
+             L"\"$",
+             4LL,
+             &v6,
+             0LL,
+             0LL);
+  if ( result < 0 )
+  {
+    if ( result != STATUS_OBJECT_NAME_NOT_FOUND )
+    {
+      if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      {
+        goto LABEL_58;
+      }
+      v4 = 47;
+      goto LABEL_57;
+    }
+  }
+  else if ( v6 )
+  {
+    _InterlockedOr((volatile signed __int32 *)(a1 + 4), 0x10u);
+  }
+  v6 = 0;
+  result = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, const wchar_t *, __int64, int *, _QWORD, _QWORD))(WdfFunctions_01015 + 1880))(
+             WdfDriverGlobals,
+             v7,
+             L"02",
+             4LL,
+             &v6,
+             0LL,
+             0LL);
+  if ( result < 0 )
+  {
+    if ( result != STATUS_OBJECT_NAME_NOT_FOUND )
+    {
+      if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      {
+        goto LABEL_58;
+      }
+      v4 = 48;
+      goto LABEL_57;
+    }
+  }
+  else
+  {
+    v3 = v6;
+    if ( v6 )
+    {
+      _InterlockedOr((volatile signed __int32 *)(a1 + 4), 0x20u);
+      v3 = v6;
+    }
+    if ( (v3 & 8) != 0 )
+    {
+      _InterlockedOr((volatile signed __int32 *)(a1 + 4), 0x2000u);
+      v3 = v6;
+    }
+    if ( (v3 & 4) != 0 )
+    {
+      _InterlockedOr((volatile signed __int32 *)(a1 + 4), 0x4000u);
+    }
+  }
+  v6 = 0;
+  result = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, void *, __int64, int *, _QWORD, _QWORD))(WdfFunctions_01015 + 1880))(
+             WdfDriverGlobals,
+             v7,
+             &g_WakeOnConnectUI,
+             4LL,
+             &v6,
+             0LL,
+             0LL);
+  if ( result < 0 )
+  {
+    if ( result != STATUS_OBJECT_NAME_NOT_FOUND )
+    {
+      if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      {
+        goto LABEL_58;
+      }
+      v4 = 49;
+      goto LABEL_57;
+    }
+  }
+  else if ( v6 )
+  {
+    _InterlockedOr((volatile signed __int32 *)(a1 + 4), 0x40u);
+  }
+  v6 = 0;
+  result = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, const wchar_t *, __int64, int *, _QWORD, _QWORD))(WdfFunctions_01015 + 1880))(
+             WdfDriverGlobals,
+             v7,
+             L"NP",
+             4LL,
+             &v6,
+             0LL,
+             0LL);
+  if ( result < 0 )
+  {
+    if ( result == STATUS_OBJECT_NAME_NOT_FOUND || WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      goto LABEL_58;
+    }
+    v4 = 50;
+LABEL_57:
+    *(_DWORD *)v5 = result;
+    result = WPP_RECORDER_SF_d(
+               *(PVOID *)(a1 + 64),
+               2u,
+               2u,
+               v4,
+               &WPP_7a0afab5c79d3741c23ff4ee70090e0b_Traceguids,
+               *(_QWORD *)v5);
+    goto LABEL_58;
+  }
+  if ( v6 )
+  {
+    _InterlockedOr((volatile signed __int32 *)(a1 + 4), 0x10000u);
+  }
+LABEL_58:
+  if ( v7 )
+  {
+    return (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS))(WdfFunctions_01015 + 1848))(WdfDriverGlobals);
+  }
+  return result;
+}

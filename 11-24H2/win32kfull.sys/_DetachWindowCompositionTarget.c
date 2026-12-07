@@ -1,0 +1,43 @@
+/*
+ * XREFs of ?_DetachWindowCompositionTarget@@YAHPEAUtagWND@@K@Z
+ * Callers:
+ *     ?DetachWindowCompositionTarget@@YAJPEAUHWND__@@K@Z
+ * Callees:
+ *     ?RemoveAndDeleteProp@CWindowProp@@QEAAXXZ
+ *     _GetProp
+ *     RemoveVisRgnTracker
+ */
+
+__int64 __fastcall _DetachWindowCompositionTarget(struct tagWND *a1, unsigned int a2)
+{
+  unsigned int v4; // ebp
+  __int64 UserSessionState; // rax
+  __int64 Prop; // rax
+  CWindowProp *v7; // rdi
+  int v8; // edx
+
+  v4 = 0;
+  UserSessionState = W32GetUserSessionState(a1);
+  Prop = GetProp((__int64)a1, *(unsigned __int16 *)(UserSessionState + 43442), 1u);
+  v7 = (CWindowProp *)Prop;
+  if ( Prop )
+  {
+    v4 = CHwndTargetProp::ClearSystemVisual(Prop, a2);
+    if ( !*((_QWORD *)v7 + 3) && !*((_QWORD *)v7 + 5) && !*((_QWORD *)v7 + 7) )
+    {
+      CWindowProp::RemoveAndDeleteProp(v7);
+    }
+    if ( !a2 )
+    {
+      v8 = 4;
+      goto LABEL_10;
+    }
+    if ( a2 == 1 )
+    {
+      v8 = 8;
+LABEL_10:
+      RemoveVisRgnTracker((__int64)a1, v8);
+    }
+  }
+  return v4;
+}

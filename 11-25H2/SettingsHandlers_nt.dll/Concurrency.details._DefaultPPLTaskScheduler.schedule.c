@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?schedule@_DefaultPPLTaskScheduler@details@Concurrency@@UEAAXP6AXPEAX@Z0@Z
+ * Callers:
+ *     ?_ScheduleFuncWithAutoInline@details@Concurrency@@YAXAEBV?$function@$$A6AXXZ@std@@W4_TaskInliningMode@12@@Z
+ *     ?_ScheduleTask@_Task_impl_base@details@Concurrency@@QEAAXPEAU_TaskProcHandle@23@W4_TaskInliningMode@23@@Z
+ * Callees:
+ *     ??0overflow_error@std@@QEAA@PEBD@Z
+ *     ??2@YAPEAX_K@Z
+ *     ??_G_PPLTaskChore@_DefaultPPLTaskScheduler@details@Concurrency@@QEAAPEAXI@Z
+ *     _CxxThrowException_0
+ */
+
+void __fastcall Concurrency::details::_DefaultPPLTaskScheduler::schedule(
+        Concurrency::details::_DefaultPPLTaskScheduler *this,
+        void (*a2)(void *),
+        void *a3)
+{
+  Concurrency::details::_DefaultPPLTaskScheduler::_PPLTaskChore *v5; // rsi
+  struct Concurrency::details::_Threadpool_chore *v6; // rdx
+  _BYTE pExceptionObject[40]; // [rsp+20h] [rbp-28h] BYREF
+
+  v5 = (Concurrency::details::_DefaultPPLTaskScheduler::_PPLTaskChore *)operator new(40LL);
+  *(_QWORD *)v5 = 0LL;
+  *((_QWORD *)v5 + 1) = Concurrency::details::_DefaultPPLTaskScheduler::_PPLTaskChore::_Callback;
+  *((_QWORD *)v5 + 2) = v5;
+  *((_QWORD *)v5 + 3) = a2;
+  *((_QWORD *)v5 + 4) = a3;
+  if ( (unsigned int)Concurrency::details::_Schedule_chore((__int64)v5) )
+  {
+    Concurrency::details::_DefaultPPLTaskScheduler::_PPLTaskChore::`scalar deleting destructor'(v5, v6);
+    std::overflow_error::overflow_error((std::overflow_error *)pExceptionObject, "Fail to schedule the chore!");
+    throw (std::runtime_error *)pExceptionObject;
+  }
+}

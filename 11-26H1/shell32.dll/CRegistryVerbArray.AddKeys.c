@@ -1,0 +1,52 @@
+/*
+ * XREFs of ?AddKeys@CRegistryVerbArray@@QEAAIPEAUHKEY__@@PEBG@Z
+ * Callers:
+ *     ?GetRegistryVerbs@CRegistryVerbArray@@QEAAJIPEAUIUnknown@@PEAUIAssociationElement@@PEAUHKEY__@@PEBG@Z
+ * Callees:
+ *     ?_AddEnumKeys@CRegistryVerbArray@@AEAAXPEAUHKEY__@@0@Z
+ *     ?_AddOrderedKeys@CRegistryVerbArray@@AEAAXPEAUHKEY__@@0PEBG@Z
+ *     ?AddStateRepoVerbs@CRegistryVerbArray@@AEAAJXZ
+ *     ?put@?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAUHKEY__@@P6AJPEAU1@@Z$1?RegCloseKey@@YAJ0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@wil@@QEAAPEAPEAUHKEY__@@XZ
+ *     __security_check_cookie
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall CRegistryVerbArray::AddKeys(CRegistryVerbArray *this, HKEY a2, WCHAR *a3)
+{
+  _DWORD *v6; // rdi
+  HKEY *phkResult; // rax
+  LSTATUS v8; // ebp
+  _DWORD *v9; // rbx
+  HKEY hKey; // [rsp+30h] [rbp-38h] BYREF
+
+  v6 = *(_DWORD **)this;
+  if ( *(_QWORD *)this )
+  {
+    LODWORD(v6) = *v6;
+  }
+  hKey = 0LL;
+  phkResult = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>>::put(&hKey);
+  v8 = RegOpenKeyExW(a2, L"Shell", 0, 0x20019u, phkResult);
+  if ( !v8 )
+  {
+    CRegistryVerbArray::_AddOrderedKeys(this, hKey, (__int64)a2, a3);
+  }
+  if ( (*((_DWORD *)this + 9) & 0x8001) == 0 )
+  {
+    CRegistryVerbArray::AddStateRepoVerbs(this);
+  }
+  if ( !v8 )
+  {
+    CRegistryVerbArray::_AddEnumKeys(this, hKey, (__int64)a2);
+  }
+  v9 = *(_DWORD **)this;
+  if ( v9 )
+  {
+    LODWORD(v9) = *v9;
+  }
+  if ( hKey )
+  {
+    RegCloseKey(hKey);
+  }
+  return (unsigned int)((_DWORD)v9 - (_DWORD)v6);
+}

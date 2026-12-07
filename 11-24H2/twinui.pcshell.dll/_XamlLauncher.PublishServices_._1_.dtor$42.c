@@ -1,0 +1,12 @@
+/*
+ * XREFs of _XamlLauncher::PublishServices_::_1_::dtor$42
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _lambda_98adf11eaf318faf3b23b3a3a97862cc_::__lambda_98adf11eaf318faf3b23b3a3a97862cc_
+ */
+
+__int64 __fastcall XamlLauncher::PublishServices_::_1_::dtor_42(__int64 a1, __int64 a2)
+{
+  return lambda_98adf11eaf318faf3b23b3a3a97862cc_::__lambda_98adf11eaf318faf3b23b3a3a97862cc_(*(_QWORD *)(a2 + 48));
+}

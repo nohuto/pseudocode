@@ -1,0 +1,109 @@
+/*
+ * XREFs of W32GetCurrentWin32kSessionId
+ * Callers:
+ *     ??$GreAcquirePushLockShared2@$0BA@$0A@@@YAXAEAUGLOBALS@Font@Gre@@@Z
+ *     ??$GreAcquireSemaphoreCommon@$00P6AXPEAUHSEMAPHORE__@@@Z@@YAXP6AXPEAUHSEMAPHORE__@@@Z0@Z
+ *     ??$GreAcquireSemaphoreCommon@$02P6AXPEAUHSEMAPHORE__@@@Z@@YAXP6AXPEAUHSEMAPHORE__@@@Z0@Z
+ *     ??$GreAcquireSemaphoreCommon@$05P6AXPEAUHSEMAPHORE__@@@Z@@YAXP6AXPEAUHSEMAPHORE__@@@Z0@Z
+ *     ??$GreAcquireSemaphoreCommon@$0BB@P6AXPEAUHSEMAPHORE__@@@Z@@YAXP6AXPEAUHSEMAPHORE__@@@Z0@Z
+ *     ??$GreAcquireSemaphoreCommon@$0BC@P6AXPEAUHSEMAPHORE__@@@Z@@YAXP6AXPEAUHSEMAPHORE__@@@Z0@Z
+ *     ??$GreAcquireSemaphoreCommon@$0N@P6AXPEAUHSEMAPHORE__@@@Z@@YAXP6AXPEAUHSEMAPHORE__@@@Z0@Z
+ *     ??$GrepAcquireLockValidate@$04@@YAXXZ
+ *     ??$GrepAcquireLockValidate@$0BA@@@YAXXZ
+ *     ??$GrepAcquireLockValidate@$0BC@@@YAXXZ
+ *     ??$GrepAcquirePushLockCommon@$0BA@$0A@P6AXPEAVW32_PUSH_LOCK@@K@Z@@YAXP6AXPEAVW32_PUSH_LOCK@@K@Z0@Z
+ *     ??$GrepReleaseLockValidate@$00@@YAXXZ
+ *     ??$GrepReleaseLockValidate@$01@@YAXXZ
+ *     ??$GrepReleaseLockValidate@$02@@YAXXZ
+ *     ??$GrepReleaseLockValidate@$03@@YAXXZ
+ *     ??$GrepReleaseLockValidate@$05@@YAXXZ
+ *     ??$GrepReleaseLockValidate@$06@@YAXXZ
+ *     ??$GrepReleaseLockValidate@$0A@@@YAXXZ
+ *     ??$GrepReleaseLockValidate@$0BA@@@YAXXZ
+ *     ??$GrepReleaseLockValidate@$0BE@@@YAXXZ
+ *     ??$GrepReleasePushLockCommon@$0A@$0A@P6AXPEAVW32_PUSH_LOCK@@K@Z@@YAXP6AXPEAVW32_PUSH_LOCK@@K@Z0@Z
+ *     ??$GrepReleasePushLockCommon@$0BA@$0A@P6AXPEAVW32_PUSH_LOCK@@K@Z@@YAXP6AXPEAVW32_PUSH_LOCK@@K@Z0@Z
+ *     ??$GreReleasePushLockShared2@$0BA@$0A@@@YAXAEAUGLOBALS@Font@Gre@@@Z
+ *     ??$GreReleaseSemaphoreCommon@$00P6AXPEAUHSEMAPHORE__@@@Z@@YAXP6AXPEAUHSEMAPHORE__@@@Z0@Z
+ *     ??$GreReleaseSemaphoreCommon@$01P6AXPEAUHSEMAPHORE__@@@Z@@YAXP6AXPEAUHSEMAPHORE__@@@Z0@Z
+ *     ??$GreReleaseSemaphoreCommon@$02P6AXPEAUHSEMAPHORE__@@@Z@@YAXP6AXPEAUHSEMAPHORE__@@@Z0@Z
+ *     ??$GreReleaseSemaphoreCommon@$03P6AXPEAUHSEMAPHORE__@@@Z@@YAXP6AXPEAUHSEMAPHORE__@@@Z0@Z
+ *     ??$GreReleaseSemaphoreCommon@$05P6AXPEAUHSEMAPHORE__@@@Z@@YAXP6AXPEAUHSEMAPHORE__@@@Z0@Z
+ *     ??$GreReleaseSemaphoreCommon@$06P6AXPEAUHSEMAPHORE__@@@Z@@YAXP6AXPEAUHSEMAPHORE__@@@Z0@Z
+ *     ??$GreReleaseSemaphoreCommon@$0BB@P6AXPEAUHSEMAPHORE__@@@Z@@YAXP6AXPEAUHSEMAPHORE__@@@Z0@Z
+ *     ??$GreReleaseSemaphoreCommon@$0BC@P6AXPEAUHSEMAPHORE__@@@Z@@YAXP6AXPEAUHSEMAPHORE__@@@Z0@Z
+ *     ??$GreReleaseSemaphoreCommon@$0O@P6AXPEAUHSEMAPHORE__@@@Z@@YAXP6AXPEAUHSEMAPHORE__@@@Z0@Z
+ *     ??$GreReleaseSemaphoreExclusive@$04PEAVRFONT@@@@YAXPEAVRFONT@@@Z
+ *     ??$GreReleaseSemaphoreShared@$00$$V@@YAXAEAUSESSION_GLOBALS@Base@Gre@@@Z
+ *     ??$GreReleaseSemaphoreShared@$01$$V@@YAXAEAUSESSION_GLOBALS@Base@Gre@@@Z
+ *     ??$GreReleaseSemaphoreShared@$02$$V@@YAXAEAUSESSION_GLOBALS@Base@Gre@@@Z
+ *     ??$GreReleaseSemaphoreShared@$05$$V@@YAXAEAUSESSION_GLOBALS@Base@Gre@@@Z
+ *     ??0CLockProcessByPid@@QEAA@PEAXKKW4LockProcessOptions@@_K@Z
+ *     ??1EUDCCountRegion@@QEAA@XZ
+ *     ?_CheckAllowForeground@CForegroundLaunch@@AEBA_NPEBUtagPROCESSINFO@@@Z
+ *     ?Connect@CUserPlaySound@@AEAAJPEAX@Z
+ *     ?CreateDesktopNotificationEvent@@YAJPEAX@Z
+ *     ?CreatePointerDeviceProcessEvent@@YAHKHEPEAGPEAPEAX@Z
+ *     ?CreateShutdownEvent@@YAJPEBGKPEAPEAX@Z
+ *     ?CreateTopologySnapshot@CMonitorTopology@@SAPEAV1@XZ
+ *     ?DeviceClassCDROMNotifyWorker@@YAJPEAU_DEVICE_INTERFACE_CHANGE_NOTIFICATION@@@Z
+ *     ?GrepDwmCreateComposedEvent@@YAJPEAUDwmState@@@Z
+ *     ?Initialize@InteractiveControlDevice@@QEAAJPEAURawInputManagerDeviceObject@@@Z
+ *     ?IsSameAppContainer@UIPrivilegeIsolation@@YA_NPEBUUIPIAccessor@@0W4AppContainerMatch@1@@Z
+ *     ?LogDesktopHeapAllocFailure@@YA_NXZ
+ *     ?OnDaemonTimer@CForegroundLaunch@@QEAAXXZ
+ *     ?OnDaemonTimerRateChanged@CForegroundLaunch@@QEAAX_N@Z
+ *     ?PlaySync@CUserPlaySound@@AEAAJK@Z
+ *     ?ProcessGetAppSessionGuid@@YA?AU_GUID@@PEAUtagPROCESSINFO@@@Z
+ *     ?ReportPenKey@@YAXIE@Z
+ *     ?RequestLLP@CForegroundLaunch@@QEAAXW4LLP_REQUEST_REASON_INTERNAL@@@Z
+ *     ?TraceTopology@CMonitorTopology@@QEBAXXZ
+ *     ?vDelayedReclaim@RFONTOBJ@@QEAAXXZ
+ *     ?vDeleteRFONTRef@PFFOBJ@@QEAAXXZ
+ *     ?vReleaseCache@RFONTOBJ@@QEAAXXZ
+ *     ?vUnlock@?$SEMOBJ@$04@@QEAAXXZ
+ *     ?vUnlock@?$SEMOBJ@$0BB@@@QEAAXXZ
+ *     ?vUnlock@?$SEMOBJ@$0BC@@@QEAAXXZ
+ *     ?vUnlock@?$SEMOBJ@$0N@@@QEAAXXZ
+ *     ?xxxCreateWindowStation@@YAJPEAU_OBJECT_ATTRIBUTES@@DKPEAXKKPEAUtagKBDTABLE_MULT_INTERNAL@@PEBGIW4tagWINDOWSTATIONFLAGS@@KPEAPEAUHWINSTA__@@@Z
+ *     ?xxxUserNotifyProcessCreate@@YAJKW4_NotifyProcessCreateHints@@@Z
+ *     _lambda_a817e3c7b16d652902ae8ccf3226f9ac_::operator()
+ *     _OpenDesktop
+ *     _OpenThreadDesktop
+ *     bAddAllFlEntry
+ *     EditionCreateWindowStationEntryPoint
+ *     EditionInitializeWppLogging
+ *     EditionParseDesktop
+ *     EditionProcessForegroundPriorityChanged
+ *     IsCurrentSessionHostServiceSession
+ *     IsCurrentSessionServiceSession
+ *     LockThreadByClientId
+ *     NtGdiGetProcessSessionFonts
+ *     NtUserGetGuiResources
+ *     NtUserGetProcessUIContextInformation
+ *     PostPointerEventMessage
+ *     RegisterCDROMNotify
+ *     TraceLoggingUserIsActive
+ *     W32AttachToEverySessionAndExecute__lambda_a70196c1be52c1f14bc2c501e0d73881___
+ *     W32AttachToSessionAndExecute__lambda_65ee24ea5d3e0064f8b894a08a68a71f___
+ *     W32AttachToSessionAndExecute__lambda_82531b96f4d8e0c7a8ac13a418b054fe___
+ *     W32AttachToSessionAndExecute__lambda_adff334027c49673f190de87ea497d6e___
+ *     W32AttachToSessionAndExecute__lambda_e69bc3e064b06eccacaab7fc72a1e15e___
+ *     W32ExecuteUsingSessionGlobal__lambda_d0104e12ad0d8d7f23d87a60d71dbc9f___
+ *     xxxConsoleControl
+ *     xxxCreateDesktopEx
+ *     xxxQueryInformationThread
+ *     xxxRemoteReconnect
+ *     xxxSetProcessWindowStation
+ *     xxxUpdatePerUserSystemParameters
+ * Callees:
+ *     <none>
+ */
+
+__int64 W32GetCurrentWin32kSessionId()
+{
+  __int64 CurrentProcess; // rax
+
+  CurrentProcess = PsGetCurrentProcess();
+  return PsGetProcessSessionIdEx(CurrentProcess);
+}

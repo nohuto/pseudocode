@@ -1,0 +1,57 @@
+/*
+ * XREFs of RtlLookupElementGenericTableAvl
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+PVOID RtlLookupElementGenericTableAvl(PRTL_AVL_TABLE Table, PVOID Buffer)
+{
+  void *v2; // rdi
+  _RTL_BALANCED_LINKS *i; // rbx
+  _RTL_GENERIC_COMPARE_RESULTS v6; // eax
+  _RTL_BALANCED_LINKS *RightChild; // rax
+  int v8; // eax
+  _RTL_BALANCED_LINKS *v10; // [rsp+30h] [rbp+8h]
+
+  v2 = 0LL;
+  if ( Table->NumberGenericTableElements )
+  {
+    for ( i = Table->BalancedRoot.RightChild; ; i = RightChild )
+    {
+      v6 = Table->CompareRoutine(Table, Buffer, &i[1]);
+      if ( v6 )
+      {
+        if ( v6 != GenericGreaterThan )
+        {
+          v8 = 1;
+          goto LABEL_10;
+        }
+        RightChild = i->RightChild;
+        if ( !RightChild )
+        {
+          v8 = 3;
+          goto LABEL_10;
+        }
+      }
+      else
+      {
+        RightChild = i->LeftChild;
+        if ( !RightChild )
+        {
+          v8 = 2;
+          goto LABEL_10;
+        }
+      }
+    }
+  }
+  i = v10;
+  v8 = 0;
+LABEL_10:
+  if ( v8 == 1 )
+  {
+    return &i[1];
+  }
+  return v2;
+}

@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?TraceOperationStart@?$AsyncBase@UIAsyncActionCompletedHandler@Foundation@Windows@@VNil@Details@WRL@Microsoft@@$00U?$AsyncCausalityOptions@$1?AppointmentsManagerShowTimeFrameAsyncOperationName@@3QBGB$1?GUID_CAUSALITY_WINDOWS_PLATFORM_ID@@3U_GUID@@B$01@67@@WRL@Microsoft@@IEAAXXZ
+ * Callers:
+ *     ?Start@?$AsyncBase@UIAsyncActionCompletedHandler@Foundation@Windows@@VNil@Details@WRL@Microsoft@@$00U?$AsyncCausalityOptions@$1?AppointmentsManagerShowTimeFrameAsyncOperationName@@3QBGB$1?GUID_CAUSALITY_WINDOWS_PLATFORM_ID@@3U_GUID@@B$01@67@@WRL@Microsoft@@MEAAJXZ
+ * Callees:
+ *     ??$?0PEBG@HStringReference@Wrappers@WRL@Microsoft@@QEAA@AEBQEBGUDummy@Details@23@@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+struct Windows::Foundation::Diagnostics::IAsyncCausalityTracerStatics *__fastcall Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncActionCompletedHandler,Microsoft::WRL::Details::Nil,1,Microsoft::WRL::AsyncCausalityOptions<&unsigned short const near * const AppointmentsManagerShowTimeFrameAsyncOperationName,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::TraceOperationStart(
+        __int64 a1)
+{
+  struct Windows::Foundation::Diagnostics::IAsyncCausalityTracerStatics *result; // rax
+  __int64 v3; // rbx
+  __int64 (__fastcall *v4)(struct Windows::Foundation::Diagnostics::IAsyncCausalityTracerStatics *, _QWORD, __int64, GUID *, __int64, PVOID, __int64); // rdi
+  HSTRING_HEADER *v5; // rax
+  GUID v6; // [rsp+40h] [rbp-58h] BYREF
+  HSTRING_HEADER v7; // [rsp+50h] [rbp-48h] BYREF
+
+  result = Microsoft::WRL::gCausality;
+  if ( Microsoft::WRL::gCausality )
+  {
+    v3 = *(unsigned int *)(a1 + 56);
+    v4 = *(__int64 (__fastcall **)(struct Windows::Foundation::Diagnostics::IAsyncCausalityTracerStatics *, _QWORD, __int64, GUID *, __int64, PVOID, __int64))(*(_QWORD *)Microsoft::WRL::gCausality + 48LL);
+    *(_QWORD *)&v6.Data1 = L"Windows.Foundation.IAsyncAction Windows.ApplicationModel.Appointments.AppointmentsManager.ShowTimeFrameAsync";
+    v5 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v7, (const WCHAR **)&v6);
+    v6 = GUID_CAUSALITY_WINDOWS_PLATFORM_ID;
+    return (struct Windows::Foundation::Diagnostics::IAsyncCausalityTracerStatics *)v4(
+                                                                                      Microsoft::WRL::gCausality,
+                                                                                      0LL,
+                                                                                      2LL,
+                                                                                      &v6,
+                                                                                      a1,
+                                                                                      v5[1].Reserved.Reserved1,
+                                                                                      v3);
+  }
+  return result;
+}

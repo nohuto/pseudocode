@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??1?$BaseElementProvider@VBannerAccProvider@@VBannerAccProxy@@VElementProvider@DirectUI@@@@UEAA@XZ
+ * Callers:
+ *     ??_EBannerAccProvider@@UEAAPEAXI@Z
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall BaseElementProvider<BannerAccProvider,BannerAccProxy,DirectUI::ElementProvider>::~BaseElementProvider<BannerAccProvider,BannerAccProxy,DirectUI::ElementProvider>(
+        DirectUI::ElementProvider *a1)
+{
+  *(_QWORD *)a1 = &BaseElementProvider<BannerAccProvider,BannerAccProxy,DirectUI::ElementProvider>::`vftable'{for `DirectUI::RefcountBase'};
+  *((_QWORD *)a1 + 2) = &BaseElementProvider<BannerAccProvider,BannerAccProxy,DirectUI::ElementProvider>::`vftable'{for `IRawElementProviderSimple2'};
+  *((_QWORD *)a1 + 3) = &BaseElementProvider<BannerAccProvider,BannerAccProxy,DirectUI::ElementProvider>::`vftable'{for `IRawElementProviderFragment'};
+  *((_QWORD *)a1 + 4) = &BannerAccProvider::`vftable'{for `IRawElementProviderAdviseEvents'};
+  DirectUI::ElementProvider::~ElementProvider(a1);
+}

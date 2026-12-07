@@ -1,0 +1,45 @@
+/*
+ * XREFs of ?_GetTargetUIObjectOf@CMergedFolder@@AEAAJPEAUIShellFolder@@PEAUHWND__@@IPEBQEFBU_ITEMID_CHILD@@AEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     ?_GetContextMenu@CMergedFolder@@AEAAJPEAUHWND__@@IPEBQEFBU_ITEMID_CHILD@@AEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CMergedFolder::_GetTargetUIObjectOf(
+        CMergedFolder *this,
+        struct IShellFolder *a2,
+        HWND a3,
+        unsigned int a4,
+        const struct _ITEMID_CHILD *const *a5,
+        const struct _GUID *a6,
+        void **a7)
+{
+  int FolderTargetIDList; // ebx
+  void *ppv; // [rsp+40h] [rbp-48h] BYREF
+  LPCITEMIDLIST pidl; // [rsp+48h] [rbp-40h] BYREF
+
+  pidl = 0LL;
+  *a7 = 0LL;
+  FolderTargetIDList = IUnknown_GetFolderTargetIDList((__int64)a2, (__int64)&pidl);
+  if ( FolderTargetIDList >= 0 )
+  {
+    ppv = 0LL;
+    FolderTargetIDList = SHBindToObject(0LL, pidl, 0LL, &GUID_000214e6_0000_0000_c000_000000000046, &ppv);
+    if ( FolderTargetIDList >= 0 )
+    {
+      FolderTargetIDList = (*(__int64 (__fastcall **)(void *, HWND, _QWORD, const struct _ITEMID_CHILD *const *, GUID *, _QWORD, void **))(*(_QWORD *)ppv + 80LL))(
+                             ppv,
+                             a3,
+                             a4,
+                             a5,
+                             &GUID_000214e4_0000_0000_c000_000000000046,
+                             0LL,
+                             a7);
+      (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);
+    }
+    ILFree((LPITEMIDLIST)pidl);
+  }
+  return (unsigned int)FolderTargetIDList;
+}

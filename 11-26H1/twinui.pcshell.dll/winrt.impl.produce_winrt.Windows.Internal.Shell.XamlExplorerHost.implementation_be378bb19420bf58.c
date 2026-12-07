@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?add_ActivationChanged@?$produce@UXamlExplorerHostWindow_WASDK@implementation@XamlExplorerHost@Shell@Internal@Windows@winrt@@UIXamlExplorerHostWindow_WASDK@34567@@impl@winrt@@UEAAHPEAXPEAUevent_token@3@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?add@?$event@U?$TypedEventHandler@UXamlExplorerHostWindow_WASDK@XamlExplorerHost@Shell@Internal@Windows@winrt@@UActivationChangedEventArgs@23456@@Foundation@Windows@winrt@@@winrt@@QEAA?AUevent_token@2@AEBU?$TypedEventHandler@UXamlExplorerHostWindow_WASDK@XamlExplorerHost@Shell@Internal@Windows@winrt@@UActivationChangedEventArgs@23456@@Foundation@Windows@2@@Z
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlExplorerHostWindow_WASDK,winrt::Windows::Internal::Shell::XamlExplorerHost::IXamlExplorerHostWindow_WASDK>::add_ActivationChanged(
+        __int64 a1,
+        IUnknown *a2,
+        _QWORD *a3)
+{
+  __int64 v5; // rcx
+  __int64 result; // rax
+  PVOID v7; // [rsp+20h] [rbp-28h] BYREF
+  IUnknown *v8; // [rsp+28h] [rbp-20h] BYREF
+
+  v8 = a2;
+  v5 = a1 + 72;
+  if ( !a1 )
+  {
+    v5 = 80LL;
+  }
+  try
+  {
+    winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::XamlExplorerHost::XamlExplorerHostWindow_WASDK,winrt::Windows::Internal::Shell::XamlExplorerHost::ActivationChangedEventArgs>>::add(
+      (RTL_SRWLOCK *)v5,
+      &v7,
+      &v8);
+    *a3 = v7;
+    result = 0LL;
+  }
+  catch ( ... )
+  {
+    return (unsigned int)*winrt::to_hresult(&v8);
+  }
+  return result;
+}

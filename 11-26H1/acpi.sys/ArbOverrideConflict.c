@@ -1,0 +1,57 @@
+/*
+ * XREFs of ArbOverrideConflict
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+char __fastcall ArbOverrideConflict(__int64 a1, __int64 a2)
+{
+  char v3; // di
+  ULONGLONG v4; // r8
+  ULONGLONG Start; // rax
+  bool v6; // cf
+  struct _RANGE_LIST_ITERATOR Iterator; // [rsp+20h] [rbp-28h] BYREF
+  PRTL_RANGE Range; // [rsp+58h] [rbp+10h] BYREF
+
+  Range = 0LL;
+  memset(&Iterator, 0, sizeof(Iterator));
+  if ( (*(_DWORD *)(*(_QWORD *)(a2 + 40) + 36LL) & 2) != 0 )
+  {
+    v3 = 0;
+    RtlGetFirstRange(*(PRTL_RANGE_LIST *)(a1 + 48), &Iterator, &Range);
+    while ( 1 )
+    {
+      if ( !Range )
+      {
+        return v3;
+      }
+      v4 = *(_QWORD *)(a2 + 16);
+      Start = Range->Start;
+      v6 = v4 < Range->Start;
+      if ( v4 > Range->Start )
+      {
+        if ( Range->End < v4 )
+        {
+          goto LABEL_13;
+        }
+        v6 = v4 < Start;
+      }
+      if ( (!v6 || *(_QWORD *)(a2 + 24) >= Start) && (*(_BYTE *)(a2 + 67) & Range->Attributes) == 0 )
+      {
+        if ( Range->Owner != *(PVOID *)(*(_QWORD *)(a2 + 32) + 32LL)
+          || (*(_DWORD *)(*(_QWORD *)(a2 + 40) + 36LL) & 2) == 0 )
+        {
+          return 0;
+        }
+        v3 = 1;
+        *(_QWORD *)(a2 + 8) = *(_QWORD *)(a2 + 24);
+        *(_QWORD *)a2 = v4;
+      }
+LABEL_13:
+      RtlGetNextRange(&Iterator, &Range, 1u);
+    }
+  }
+  return 0;
+}

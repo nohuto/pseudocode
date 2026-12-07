@@ -1,0 +1,50 @@
+/*
+ * XREFs of RtlStringCbPrintfW
+ * Callers:
+ *     NvmeDumpCreateDumpDriverInfo
+ *     NvmeNativeDumpCreateDumpDriverInfo
+ *     PortMapDeleteAdapterEntry
+ *     PortMapDeleteLunEntry
+ *     PortOpenDeviceKey
+ *     RaidAdapterCreateDriverInfo
+ *     RaUnitScsiGetDumpPointersIoctl
+ * Callees:
+ *     <none>
+ */
+
+NTSTATUS RtlStringCbPrintfW(NTSTRSAFE_PWSTR pszDest, size_t cbDest, NTSTRSAFE_PCWSTR pszFormat, ...)
+{
+  size_t v3; // rdx
+  unsigned __int64 v5; // rsi
+  NTSTATUS v6; // edi
+  int v7; // eax
+  va_list Args; // [rsp+78h] [rbp+20h] BYREF
+
+  va_start(Args, pszFormat);
+  v3 = cbDest >> 1;
+  if ( v3 - 1 > 0x7FFFFFFE )
+  {
+    v6 = STATUS_INVALID_PARAMETER;
+    if ( v3 )
+    {
+      *pszDest = 0;
+    }
+  }
+  else
+  {
+    v5 = v3 - 1;
+    v6 = 0;
+    v7 = _vsnwprintf(pszDest, v3 - 1, pszFormat, Args);
+    if ( v7 < 0 || v7 > v5 )
+    {
+      v6 = STATUS_BUFFER_OVERFLOW;
+      goto LABEL_5;
+    }
+    if ( v7 == v5 )
+    {
+LABEL_5:
+      pszDest[v5] = 0;
+    }
+  }
+  return v6;
+}

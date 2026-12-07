@@ -1,0 +1,54 @@
+/*
+ * XREFs of ?GetBrowserSettingsPropertyBag@@YAJPEBU_ITEMIDLIST_ABSOLUTE@@PEBGKAEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     ?_DetermineInitialViewMode@CExplorerBrowser@@AEAAJPEBU_ITEMIDLIST_ABSOLUTE@@PEBGPEAUFOLDERSETTINGS@@@Z
+ *     ?GetPropertyBag@CExplorerBrowser@@UEAAJKAEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     ?DoesPidlRoam@@YAHPEBU_ITEMIDLIST_ABSOLUTE@@@Z
+ *     ?GetShellFolderType@@YAJPEBU_ITEMIDLIST_ABSOLUTE@@PEAU_GUID@@@Z
+ *     ?GetTopViewSubKey@@YAJPEBU_ITEMIDLIST_ABSOLUTE@@PEAGIPEAH@Z
+ *     ?StringCchPrintfW@@YAJPEAG_KPEBGZZ
+ *     __security_check_cookie
+ */
+
+HRESULT __fastcall GetBrowserSettingsPropertyBag(
+        const ITEMIDLIST *a1,
+        const unsigned __int16 *a2,
+        DWORD a3,
+        const struct _GUID *a4,
+        void **ppv)
+{
+  const ITEMIDLIST *v8; // rdi
+  __int64 v9; // r8
+  HRESULT result; // eax
+  int v11; // [rsp+30h] [rbp-488h] BYREF
+  struct _GUID v12; // [rsp+38h] [rbp-480h] BYREF
+  char v13[528]; // [rsp+50h] [rbp-468h] BYREF
+  WCHAR pszBagName[264]; // [rsp+260h] [rbp-258h] BYREF
+
+  v12 = FOLDERTYPEID_Generic;
+  v8 = a1;
+  GetShellFolderType(a1, &v12);
+  result = GetTopViewSubKey(v8, v13, v9, &v11);
+  if ( result >= 0 )
+  {
+    if ( v11 )
+    {
+      a3 = a3 & 0xFFFFFFF3 | 8;
+    }
+    result = StringCchPrintfW(pszBagName, 260LL, L"%s\\%s", a2, v13);
+    if ( result >= 0 )
+    {
+      if ( DoesPidlRoam(v8) )
+      {
+        a3 |= 0x20u;
+      }
+      if ( (a3 & 8) != 0 )
+      {
+        v8 = 0LL;
+      }
+      return SHGetViewStatePropertyBag(v8, pszBagName, a3, a4, ppv);
+    }
+  }
+  return result;
+}

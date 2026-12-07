@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?QueryInterface@CMergedFolder@@WEA@EAAJAEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?QueryInterface@CMergedFolder@@UEAAJAEBU_GUID@@PEAPEAX@Z
+ */
+
+__int64 __fastcall CMergedFolder::QueryInterface(__int64 a1, struct _GUID *a2, void **a3)
+{
+  return CMergedFolder::QueryInterface((CMergedFolder *)(a1 - 64), a2, a3);
+}

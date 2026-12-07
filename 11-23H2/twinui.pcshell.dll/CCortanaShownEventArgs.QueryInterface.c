@@ -1,0 +1,15 @@
+/*
+ * XREFs of ?QueryInterface@CCortanaShownEventArgs@@W7EAAJAEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?QueryInterface@?$RuntimeClassImpl@U?$RuntimeClassFlags@$00@WRL@Microsoft@@$00$00$0A@UICortanaShownEventArgs@Experience@Shell@Internal@Windows@@@Details@WRL@Microsoft@@UEAAJAEBU_GUID@@PEAPEAX@Z
+ */
+
+__int64 __fastcall CCortanaShownEventArgs::QueryInterface(__int64 a1, _DWORD *a2, _QWORD *a3)
+{
+  return Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<1>,1,1,0,Windows::Internal::Shell::Experience::ICortanaShownEventArgs>::QueryInterface(
+           a1 - 8,
+           a2,
+           a3);
+}

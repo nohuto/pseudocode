@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?WLGeneric_TimeoutHandler_Welcome_Exit@@YAXPEAU_StateMachineCallContext@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?WaitForInactivityExecuteThread@@YAXPEAU_StateMachineCallContext@@@Z
+ *     WPP_SF_
+ */
+
+void __fastcall WLGeneric_TimeoutHandler_Welcome_Exit(HANDLE *a1)
+{
+  if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
+    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
+    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  {
+    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x40u, (__int64)&WPP_e31df871862d39b6632ebd99df26eb06_Traceguids);
+  }
+  WaitForInactivityExecuteThread(a1);
+}

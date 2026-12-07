@@ -1,0 +1,32 @@
+/*
+ * XREFs of TlRdmaProviderCloseNDKAdapter
+ * Callers:
+ *     <none>
+ * Callees:
+ *     McTemplateK0p_EtwWriteTransfer
+ */
+
+void __fastcall TlRdmaProviderCloseNDKAdapter(__int64 a1, __int64 a2)
+{
+  _EX_RUNDOWN_REF *v3; // rdi
+
+  v3 = *(_EX_RUNDOWN_REF **)(a2 + 8);
+  if ( (unk_1C0222707 & 0x10) != 0 )
+  {
+    McTemplateK0p_EtwWriteTransfer(
+      MICROSOFT_TCPIP_PROVIDER_Context,
+      &NDKPI_CLOSE_ADAPTER_ENTER,
+      &MICROSOFT_TCPIP_PROVIDER,
+      a2);
+  }
+  NdisCloseNDKAdapter(v3[130].Count, a2);
+  if ( (unk_1C0222707 & 0x10) != 0 )
+  {
+    McTemplateK0p_EtwWriteTransfer(
+      MICROSOFT_TCPIP_PROVIDER_Context,
+      &NDKPI_CLOSE_ADAPTER_EXIT,
+      &MICROSOFT_TCPIP_PROVIDER,
+      a2);
+  }
+  ExReleaseRundownProtectionEx(v3 + 8, 1u);
+}

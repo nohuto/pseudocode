@@ -1,0 +1,68 @@
+/*
+ * XREFs of ?ndisMQueueWorkItem@@YAHPEAU_NDIS_MINIPORT_BLOCK@@W4_NDIS_WORK_ITEM_TYPE@@PEAX@Z
+ * Callers:
+ *     ?ndisMProcessSGListS@@YAXPEAU_DEVICE_OBJECT@@PEAU_IRP@@PEAU_SCATTER_GATHER_LIST@@PEAX@Z
+ *     ?ndisMReset@@YAHPEAX@Z
+ *     ?ndisMSendCompleteSG@@YAXPEAXPEAU_NDIS_PACKET@@H@Z
+ *     ?ndisMSendPacketsToMiniport@@YAXPEAXPEAPEAU_NDIS_PACKET@@I@Z
+ *     ?ndisMWakeUpDpc@@YAXPEAX000@Z
+ *     ?ndisMWanSend@@YAHPEAX00@Z
+ *     ?ndisReturnPacketToMiniport@@YAXPEAXPEAU_NDIS_PACKET@@@Z
+ *     NdisMSendComplete
+ *     NdisMSendResourcesAvailable
+ * Callees:
+ *     WPP_RECORDER_SF_q
+ *     WPP_RECORDER_SF_qL
+ */
+
+__int64 __fastcall ndisMQueueWorkItem(
+        struct _NDIS_MINIPORT_BLOCK *a1,
+        enum _NDIS_WORK_ITEM_TYPE a2,
+        _SINGLE_LIST_ENTRY *a3)
+{
+  __int64 v4; // rdi
+  _SINGLE_LIST_ENTRY *Next; // rcx
+  unsigned int v7; // edi
+
+  v4 = a2;
+  if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  {
+    WPP_RECORDER_SF_q(
+      WPP_GLOBAL_Control->AutoLogContext,
+      4u,
+      0xCu,
+      0x2Cu,
+      (LPGUID)&WPP_62d423a1877631231abd418d50b8bb49_Traceguids,
+      a1);
+  }
+  Next = a1->SingleWorkItems[v4].Next;
+  if ( Next )
+  {
+    a1->SingleWorkItems[v4] = (_SINGLE_LIST_ENTRY)Next->Next;
+    LODWORD(Next[1].Next) = v4;
+    Next[2].Next = a3;
+    Next->Next = (_SINGLE_LIST_ENTRY *)a1->WorkQueue[v4];
+    a1->WorkQueue[v4].Next = Next;
+    v7 = 0;
+  }
+  else
+  {
+    v7 = 65539;
+  }
+  if ( (a1->Flags & 0x48000) == 0x8000 && !v7 )
+  {
+    KeInsertQueueDpc(&a1->DeferredDpc, 0LL, 0LL);
+  }
+  if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  {
+    WPP_RECORDER_SF_qL(
+      WPP_GLOBAL_Control->AutoLogContext,
+      4u,
+      0xCu,
+      0x2Du,
+      (LPGUID)&WPP_62d423a1877631231abd418d50b8bb49_Traceguids,
+      a1,
+      v7);
+  }
+  return v7;
+}

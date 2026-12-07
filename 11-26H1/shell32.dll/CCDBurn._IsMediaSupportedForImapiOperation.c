@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?_IsMediaSupportedForImapiOperation@CCDBurn@@CAJPEAUIDiscFormat2@@PEAUIDiscRecorder2@@PEAH@Z
+ * Callers:
+ *     ?_DriveAndMediaSupportErase@CCDBurn@@CAJPEAUIDiscRecorder2@@PEAH@Z
+ *     ?_StoreDiscInfoFromIMAPI@CCDBurn@@CAXPEAUHKEY__@@PEAUIDiscRecorder2@@HPEBGPEAHPEAK@Z
+ * Callees:
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CCDBurn::_IsMediaSupportedForImapiOperation(
+        struct IDiscFormat2 *a1,
+        struct IDiscRecorder2 *a2,
+        int *a3)
+{
+  __int64 result; // rax
+  __int16 v5; // [rsp+20h] [rbp-18h] BYREF
+
+  *a3 = 0;
+  v5 = 0;
+  result = ((__int64 (__fastcall *)(struct IDiscFormat2 *, struct IDiscRecorder2 *, __int16 *))a1->lpVtbl->IsCurrentMediaSupported)(
+             a1,
+             a2,
+             &v5);
+  if ( (int)result >= 0 && v5 == -1 )
+  {
+    *a3 = 1;
+  }
+  return result;
+}

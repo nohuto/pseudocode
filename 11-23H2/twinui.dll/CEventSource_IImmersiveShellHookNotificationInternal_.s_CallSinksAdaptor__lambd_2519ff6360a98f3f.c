@@ -1,0 +1,18 @@
+/*
+ * XREFs of CEventSource_IImmersiveShellHookNotificationInternal_::s_CallSinksAdaptor__lambda_2b6d717be300ca913af0614946dcb34b___
+ * Callers:
+ *     ?Unregister@CImmersiveShellHookService@@EEAAJK@Z
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CEventSource_IImmersiveShellHookNotificationInternal_::s_CallSinksAdaptor__lambda_2b6d717be300ca913af0614946dcb34b___(
+        __int64 a1,
+        _QWORD **a2)
+{
+  __int64 result; // rax
+
+  result = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a1 + 32LL))(a1);
+  **a2 |= result;
+  return result;
+}

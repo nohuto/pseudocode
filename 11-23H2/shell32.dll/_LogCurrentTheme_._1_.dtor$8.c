@@ -1,0 +1,12 @@
+/*
+ * XREFs of _LogCurrentTheme_::_1_::dtor$8
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1hstring@winrt@@QEAA@XZ
+ */
+
+void __fastcall LogCurrentTheme_::_1_::dtor_8(__int64 a1, __int64 a2)
+{
+  winrt::hstring::~hstring((volatile signed __int32 **)(a2 + 56));
+}

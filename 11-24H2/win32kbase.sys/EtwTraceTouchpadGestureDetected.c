@@ -1,0 +1,18 @@
+/*
+ * XREFs of EtwTraceTouchpadGestureDetected
+ * Callers:
+ *     ?SetLastAction@Usage@PTPTelemetry@@SAXW4tagPTP_ACTION@@@Z
+ * Callees:
+ *     McTemplateK0_EtwWriteTransfer
+ */
+
+NTSTATUS __fastcall EtwTraceTouchpadGestureDetected(__int64 a1)
+{
+  NTSTATUS result; // eax
+
+  if ( (Microsoft_Windows_Win32kEnableBits & 0x4000) != 0 )
+  {
+    return McTemplateK0_EtwWriteTransfer(a1, &TouchpadGestureDetected, &W32kControlGuid);
+  }
+  return result;
+}

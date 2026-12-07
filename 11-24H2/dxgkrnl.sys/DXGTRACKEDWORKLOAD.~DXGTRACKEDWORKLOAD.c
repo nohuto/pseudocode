@@ -1,0 +1,77 @@
+/*
+ * XREFs of ??1DXGTRACKEDWORKLOAD@@QEAA@XZ
+ * Callers:
+ *     ??_GDXGTRACKEDWORKLOAD@@QEAAPEAXI@Z
+ * Callees:
+ *     ??0COREDEVICEACCESS@@QEAA@QEAVDXGDEVICE@@W4_DXGDEVICEACCESS_TYPE@@I_N@Z
+ *     ??0DXGADAPTERSTOPRESETLOCKSHARED@@QEAA@PEAVDXGADAPTER@@E@Z
+ *     ??0DXGDEVICEACCESSLOCKEXCLUSIVE@@QEAA@PEAVDXGDEVICE@@@Z
+ *     ??0DXGHANDLETABLELOCKEXCLUSIVE@@QEAA@PEAVDXGPROCESS@@@Z
+ *     ??1COREDEVICEACCESS@@QEAA@XZ
+ *     ??1DXGADAPTERSTOPRESETLOCKSHARED@@QEAA@XZ
+ *     ??1DXGAUTOPUSHLOCK@@QEAA@XZ
+ *     ??1DXGDEVICEACCESSLOCKEXCLUSIVE@@QEAA@XZ
+ *     ??3?$DXGQUOTAALLOCATOR@$0BAA@$0GNGCEDEG@@@SAXPEAX@Z
+ *     ?AcquireSharedUncheck@COREDEVICEACCESS@@QEAAXPEBD@Z
+ *     ?DestroyContext@DXGDEVICE@@QEAAXPEAVDXGCONTEXT@@PEAVCOREDEVICEACCESS@@@Z
+ *     ?DestroyDeviceNoLocks@ADAPTER_RENDER@@QEAAXPEAVDXGDEVICE@@@Z
+ *     ?DestroyTrackedWorkload@DXGTRACKEDWORKLOAD@@QEAAXXZ
+ *     ?FreeHandle@HMGRTABLE@@QEAAXI@Z
+ *     ?GetCurrent@DXGPROCESS@@SAPEAV1@XZ
+ *     __security_check_cookie
+ */
+
+void __fastcall DXGTRACKEDWORKLOAD::~DXGTRACKEDWORKLOAD(DXGTRACKEDWORKLOAD *this)
+{
+  struct _KTHREAD **Current; // rbx
+  __int64 i; // rbx
+  __int64 v4; // rbp
+  __int64 v5; // rsi
+  __int64 v6; // r9
+  const char *v7; // rdx
+  _BYTE v8[16]; // [rsp+38h] [rbp-100h] BYREF
+  _BYTE v9[24]; // [rsp+48h] [rbp-F0h] BYREF
+  _BYTE v10[32]; // [rsp+60h] [rbp-D8h] BYREF
+  PERESOURCE *v11[20]; // [rsp+80h] [rbp-B8h] BYREF
+
+  DXGTRACKEDWORKLOAD::DestroyTrackedWorkload(this);
+  if ( *((_DWORD *)this + 20) )
+  {
+    Current = (struct _KTHREAD **)DXGPROCESS::GetCurrent();
+    DXGHANDLETABLELOCKEXCLUSIVE::DXGHANDLETABLELOCKEXCLUSIVE((DXGHANDLETABLELOCKEXCLUSIVE *)v9, Current);
+    HMGRTABLE::FreeHandle((HMGRTABLE *)(Current + 35), *((_DWORD *)this + 20));
+    *((_DWORD *)this + 20) = 0;
+    DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v9);
+  }
+  for ( i = 0LL; (unsigned int)i < *((_DWORD *)this + 270); i = (unsigned int)(i + 1) )
+  {
+    v4 = *((_QWORD *)this + i + 71);
+    if ( _InterlockedExchangeAdd64((volatile signed __int64 *)(v4 + 32), 0xFFFFFFFFFFFFFFFFuLL) == 1 )
+    {
+      v5 = *(_QWORD *)(v4 + 16);
+      DXGDEVICEACCESSLOCKEXCLUSIVE::DXGDEVICEACCESSLOCKEXCLUSIVE(
+        (DXGDEVICEACCESSLOCKEXCLUSIVE *)v8,
+        (struct DXGDEVICE *)v5);
+      DXGADAPTERSTOPRESETLOCKSHARED::DXGADAPTERSTOPRESETLOCKSHARED(
+        (DXGADAPTERSTOPRESETLOCKSHARED *)v10,
+        *(struct DXGADAPTER **)(*(_QWORD *)(*(_QWORD *)(v4 + 16) + 16LL) + 16LL),
+        1);
+      COREDEVICEACCESS::COREDEVICEACCESS((__int64)v11, v5, 2, v6, 0);
+      COREDEVICEACCESS::AcquireSharedUncheck((COREDEVICEACCESS *)v11, v7);
+      if ( *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v5 + 16) + 16LL) + 200LL) != 4 )
+      {
+        DXGDEVICE::DestroyContext((DXGDEVICE *)v5, (struct DXGCONTEXT ***)v4, v11);
+      }
+      COREDEVICEACCESS::~COREDEVICEACCESS((COREDEVICEACCESS *)v11);
+      DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v10);
+      DXGDEVICEACCESSLOCKEXCLUSIVE::~DXGDEVICEACCESSLOCKEXCLUSIVE((DXGDEVICEACCESSLOCKEXCLUSIVE *)v8);
+      if ( _InterlockedExchangeAdd64((volatile signed __int64 *)(v5 + 64), 0xFFFFFFFFFFFFFFFFuLL) == 1 )
+      {
+        ADAPTER_RENDER::DestroyDeviceNoLocks(*(ADAPTER_RENDER **)(v5 + 16), (struct DXGDEVICE *)v5);
+      }
+    }
+  }
+  DXGQUOTAALLOCATOR<256,1835156294>::operator delete(*((void **)this + 29));
+  DXGQUOTAALLOCATOR<256,1835156294>::operator delete(*((void **)this + 15));
+  *((_QWORD *)this + 2) = 0LL;
+}

@@ -1,0 +1,58 @@
+/*
+ * XREFs of ?_OnParseDisplayName@CLibrariesFolderBase@@AEAAJPEAUIShellFolder@@PEAUHWND__@@PEAUIBindCtx@@PEAGPEAPEAU_ITEMIDLIST_RELATIVE@@PEAK@Z
+ * Callers:
+ *     ?OnParseDisplayName@CLibrariesFolderBase@@UEAAJPEAUIShellFolder@@PEAUHWND__@@PEAUIBindCtx@@PEAGPEAPEAU_ITEMIDLIST_RELATIVE@@PEAK@Z
+ *     ?ParseDisplayName@CPublishedItemsFolder@@UEAAJPEAUHWND__@@PEAUIBindCtx@@PEAGPEAKPEAPEAU_ITEMIDLIST_RELATIVE@@3@Z
+ * Callees:
+ *     ?ILIsChild@@YAHPEFBU_ITEMIDLIST_RELATIVE@@@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CLibrariesFolderBase::_OnParseDisplayName(
+        CLibrariesFolderBase *this,
+        struct IShellFolder *a2,
+        HWND a3,
+        struct IBindCtx *a4,
+        unsigned __int16 *a5,
+        struct _ITEMIDLIST_RELATIVE **a6,
+        unsigned int *a7)
+{
+  int v8; // eax
+  unsigned int v9; // esi
+
+  if ( a2 )
+  {
+    v8 = ((__int64 (__fastcall *)(struct IShellFolder *, HWND, struct IBindCtx *, unsigned __int16 *, _QWORD, struct _ITEMIDLIST_RELATIVE **, unsigned int *))a2->lpVtbl->ParseDisplayName)(
+           a2,
+           a3,
+           a4,
+           a5,
+           0LL,
+           a6,
+           a7);
+  }
+  else
+  {
+    v8 = (*(__int64 (__fastcall **)(CLibrariesFolderBase *, HWND, struct IBindCtx *, unsigned __int16 *, _QWORD, struct _ITEMIDLIST_RELATIVE **, unsigned int *))(*(_QWORD *)this + 104LL))(
+           this,
+           a3,
+           a4,
+           a5,
+           0LL,
+           a6,
+           a7);
+  }
+  v9 = v8;
+  if ( v8 >= 0
+    && a6
+    && a7
+    && (unsigned int)ILIsChild(*a6)
+    && (*(unsigned int (__fastcall **)(CLibrariesFolderBase *, _QWORD, _QWORD))(*(_QWORD *)this + 168LL))(
+         this,
+         0LL,
+         *a6) )
+  {
+    *a7 &= 0xB7BFFFFD;
+  }
+  return v9;
+}

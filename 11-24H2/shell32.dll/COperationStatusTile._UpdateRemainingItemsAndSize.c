@@ -1,0 +1,37 @@
+/*
+ * XREFs of ?_UpdateRemainingItemsAndSize@COperationStatusTile@@AEAAJ_K000@Z
+ * Callers:
+ *     ?RefreshStatusElements@COperationStatusTile@@UEAAJXZ
+ * Callees:
+ *     ?_FormatMessageFromId@@YAJHPEAGKZZ
+ *     ?AddCommas64@@YAPEAG_JPEAGI@Z
+ *     __security_check_cookie
+ */
+
+int __fastcall COperationStatusTile::_UpdateRemainingItemsAndSize(
+        COperationStatusTile *this,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4,
+        unsigned __int64 a5)
+{
+  int result; // eax
+  __int64 v8; // rbx
+  unsigned __int16 v9; // ax
+  __int64 Descendent; // rax
+  WCHAR pszBuf[264]; // [rsp+30h] [rbp-658h] BYREF
+  char v12[528]; // [rsp+240h] [rbp-448h] BYREF
+  WCHAR Buffer[264]; // [rsp+450h] [rbp-238h] BYREF
+
+  AddCommas64(a3 - a2, v12, 0x104u);
+  StrFormatByteSizeW(a5 - a4, pszBuf, 0x104u);
+  result = _FormatMessageFromId(0x8085u, Buffer, 0x104u, v12, pszBuf);
+  if ( result >= 0 )
+  {
+    v8 = *((_QWORD *)this + 19);
+    v9 = StrToID((__int64)L"eltItemsRemaining");
+    Descendent = DirectUI::Element::FindDescendent(v8, v9);
+    return DirectUI::Element::SetContentString(Descendent, (__int64)Buffer);
+  }
+  return result;
+}

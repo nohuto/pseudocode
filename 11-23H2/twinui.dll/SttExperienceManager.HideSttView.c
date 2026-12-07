@@ -1,0 +1,42 @@
+/*
+ * XREFs of ?HideSttView@SttExperienceManager@@AEAAJXZ
+ * Callers:
+ *     ?HideWindowTimerCallback@SttExperienceManager@@CAXPEAU_TP_CALLBACK_INSTANCE@@PEAXPEAU_TP_TIMER@@@Z
+ * Callees:
+ *     ?EnterCriticalSection@wil@@YA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_CRITICAL_SECTION@@P6AXPEAU1@@Z$1?LeaveCriticalSection@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@1@PEAU_RTL_CRITICAL_SECTION@@@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall SttExperienceManager::HideSttView(SttExperienceManager *this)
+{
+  __int64 v2; // rcx
+  int v3; // eax
+  unsigned int v4; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  LPCRITICAL_SECTION lpCriticalSection; // [rsp+30h] [rbp+8h] BYREF
+
+  wil::EnterCriticalSection(&lpCriticalSection, (_RTL_CRITICAL_SECTION *)((char *)this + 328));
+  v2 = *((_QWORD *)this + 24);
+  if ( v2 && (v3 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v2 + 40LL))(v2, 1LL), v4 = v3, v3 < 0) )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      219LL,
+      (__int64)"shell\\twinui\\sttexperiencemanager\\lib\\sttexperiencemanager.cpp",
+      (const char *)(unsigned int)v3);
+    if ( lpCriticalSection )
+    {
+      LeaveCriticalSection(lpCriticalSection);
+    }
+    return v4;
+  }
+  else
+  {
+    if ( lpCriticalSection )
+    {
+      LeaveCriticalSection(lpCriticalSection);
+    }
+    return 0LL;
+  }
+}

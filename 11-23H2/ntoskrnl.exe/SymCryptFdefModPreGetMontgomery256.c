@@ -1,0 +1,17 @@
+/*
+ * XREFs of SymCryptFdefModPreGetMontgomery256
+ * Callers:
+ *     <none>
+ * Callees:
+ *     SymCryptFdefMontgomeryReduce256Asm
+ */
+
+_OWORD *__fastcall SymCryptFdefModPreGetMontgomery256(__int64 a1, _OWORD *a2, _OWORD *a3)
+{
+  *a3 = *a2;
+  a3[1] = a2[1];
+  a3[2] = a2[2];
+  a3[3] = a2[3];
+  SymCryptFdefMontgomeryReduce256Asm(a1, (__int64)a3, (__int64)a3);
+  return a3;
+}

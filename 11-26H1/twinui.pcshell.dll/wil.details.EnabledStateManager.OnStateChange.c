@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?OnStateChange@EnabledStateManager@details@wil@@QEAAXXZ
+ * Callers:
+ *     ?_lambda_invoker_cdecl_@_lambda_fee8cea507d2413a58be13acfb66740a_@@CA@PEAX@Z
+ * Callees:
+ *     ??1CAutoSRWExclusiveLock@@QEAA@XZ
+ *     ?AcquireSRWLockExclusive@wil@@YA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@1@PEAU_RTL_SRWLOCK@@@Z
+ */
+
+void __fastcall wil::details::EnabledStateManager::OnStateChange(RTL_SRWLOCK *this)
+{
+  volatile signed __int32 **Ptr; // rax
+  volatile signed __int32 **v3; // rdx
+  int v4; // ecx
+  RTL_SRWLOCK *v5; // [rsp+30h] [rbp+8h] BYREF
+
+  if ( LODWORD(this->Ptr) )
+  {
+    wil::AcquireSRWLockExclusive(&v5, this + 1);
+    Ptr = (volatile signed __int32 **)this[8].Ptr;
+    v3 = (volatile signed __int32 **)this[9].Ptr;
+    while ( Ptr != v3 )
+    {
+      _InterlockedAnd(Ptr[1], *(_DWORD *)Ptr != 0 ? -5 : -2111);
+      Ptr += 2;
+    }
+    v4 = 1;
+    this[9].Ptr = this[8].Ptr;
+    if ( HIDWORD(this[3].Ptr) != -1 )
+    {
+      v4 = HIDWORD(this[3].Ptr) + 1;
+    }
+    HIDWORD(this[3].Ptr) = v4;
+    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v5);
+  }
+}

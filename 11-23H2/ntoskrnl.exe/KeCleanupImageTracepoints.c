@@ -1,0 +1,76 @@
+/*
+ * XREFs of KeCleanupImageTracepoints
+ * Callers:
+ *     MiUnloadSystemImage
+ * Callees:
+ *     _guard_dispatch_icall
+ *     ExAcquirePushLockExclusiveEx
+ *     ExFreePoolWithTag
+ *     ExfTryToWakePushLock
+ *     KeAbPostRelease
+ *     KeLeaveCriticalRegion
+ */
+
+void __fastcall KeCleanupImageTracepoints(__int64 a1)
+{
+  unsigned __int64 v2; // rbp
+  struct _KTHREAD *CurrentThread; // rax
+  unsigned __int64 v4; // r15
+  void **v5; // rdi
+  void **v6; // r14
+  void **v7; // rcx
+  void **v8; // rsi
+  void *v9; // rax
+  signed __int32 v10[14]; // [rsp+0h] [rbp-38h] BYREF
+
+  if ( qword_140D1F2A0 )
+  {
+    qword_140D1F2A0();
+  }
+  if ( KiTpHashTable )
+  {
+    v2 = *(_QWORD *)(a1 + 48);
+    CurrentThread = KeGetCurrentThread();
+    v4 = v2 + *(unsigned int *)(a1 + 64) - 1LL;
+    --CurrentThread->KernelApcDisable;
+    ExAcquirePushLockExclusiveEx(&KiTpStateLock, 0);
+    v5 = (void **)((char *)KiTpHashTable + 8 * ((v2 >> 4) & 0x3FFF));
+    v6 = (void **)((char *)KiTpHashTable + 8 * ((v4 >> 4) & 0x3FFF));
+    while ( v5 <= v6 )
+    {
+      v7 = (void **)*v5;
+      v8 = v5;
+      while ( v7 )
+      {
+        v9 = v7[1];
+        if ( (unsigned __int64)v9 < v2 || (unsigned __int64)v9 > v4 )
+        {
+          v8 = v7;
+        }
+        else
+        {
+          if ( *((_BYTE *)v7 + 48) )
+          {
+            --KiTpEnabledCount;
+          }
+          *v8 = *v7;
+          _InterlockedOr(v10, 0);
+          --KiTpRegisteredCount;
+          while ( KiTpActiveTrapsCount )
+          {
+            _mm_pause();
+          }
+          ExFreePoolWithTag(v7, 'prtF');
+        }
+        v7 = (void **)*v8;
+      }
+      ++v5;
+    }
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&KiTpStateLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    {
+      ExfTryToWakePushLock((volatile signed __int64 *)&KiTpStateLock);
+    }
+    KeAbPostRelease((ULONG_PTR)&KiTpStateLock);
+    KeLeaveCriticalRegion();
+  }
+}

@@ -1,0 +1,129 @@
+/*
+ * XREFs of MmGetPageFileInformation
+ * Callers:
+ *     ExpQuerySystemInformation
+ * Callees:
+ *     memmove
+ *     MiPartitionObjectToPartition
+ *     PsDereferencePartition
+ */
+
+__int64 __fastcall MmGetPageFileInformation(__int64 a1, _DWORD *a2, unsigned int a3, int a4, unsigned int *a5)
+{
+  _DWORD *v5; // r13
+  unsigned int v6; // r15d
+  unsigned int *v7; // r12
+  ULONG *v8; // rax
+  __int64 v9; // r8
+  ULONG *v10; // r14
+  unsigned int v12; // eax
+  __int64 v13; // rdx
+  __int64 v14; // r9
+  unsigned int v15; // ebx
+  _DWORD *v16; // rsi
+  unsigned int v17; // eax
+  int v18; // ecx
+  unsigned __int64 v19; // r13
+  unsigned int v20; // ebx
+  int v21; // [rsp+24h] [rbp-74h]
+  unsigned int v22; // [rsp+2Ch] [rbp-6Ch]
+  int v23; // [rsp+30h] [rbp-68h]
+  int v24; // [rsp+34h] [rbp-64h]
+  unsigned int v25; // [rsp+38h] [rbp-60h]
+  __int64 v27; // [rsp+40h] [rbp-58h]
+  __int128 v28; // [rsp+48h] [rbp-50h]
+  __int64 v29; // [rsp+A0h] [rbp+8h] BYREF
+  _DWORD *v30; // [rsp+A8h] [rbp+10h]
+  unsigned int v31; // [rsp+B0h] [rbp+18h]
+  int v32; // [rsp+B8h] [rbp+20h]
+
+  v32 = a4;
+  v31 = a3;
+  v30 = a2;
+  v29 = a1;
+  v5 = a2;
+  LOBYTE(v29) = 0;
+  v6 = a4 != 0 ? 40 : 32;
+  v7 = a5;
+  *a5 = 0;
+  v8 = MiPartitionObjectToPartition((ULONG **)0xFFFFFFFFFFFFFFFFLL, 0, &v29);
+  v10 = v8;
+  if ( !v8 )
+  {
+    return 3221226656LL;
+  }
+  v12 = v8[4630];
+  v25 = v12;
+  v5[1] = 0;
+  v13 = 0LL;
+  v21 = 0;
+  v14 = 2LL;
+  v15 = 0;
+  v16 = a2;
+  while ( (unsigned int)v13 < v12 )
+  {
+    v9 = (unsigned int)v13;
+    if ( (*(_BYTE *)(*(_QWORD *)&v10[2 * (unsigned int)v13 + 4632] + 172LL) & 0x50) == 0 )
+    {
+      v27 = (__int64)v5 + v15;
+      v17 = v6 + v15;
+      if ( v6 + v15 <= v15 || (v13 = v31, v17 > v31) )
+      {
+        *v7 = v17;
+        v20 = -1073741820;
+        goto LABEL_18;
+      }
+      do
+      {
+        v22 = **(_DWORD **)&v10[2 * v9 + 4632];
+        LODWORD(a5) = *(_DWORD *)(*(_QWORD *)&v10[2 * v9 + 4632] + 12LL);
+        v23 = *(_DWORD *)(*(_QWORD *)&v10[2 * v9 + 4632] + 16LL);
+        v24 = *(_DWORD *)(*(_QWORD *)&v10[2 * v9 + 4632] + 8LL);
+        v18 = *(_DWORD *)(*(_QWORD *)&v10[2 * v9 + 4632] + 4LL);
+      }
+      while ( (unsigned int)a5 >= v22 );
+      v16 = (_DWORD *)((char *)v5 + v15);
+      *(_DWORD *)(v27 + 4) = v22;
+      *(_DWORD *)(v27 + 8) = v22 - (_DWORD)a5 - 2;
+      *(_DWORD *)(v27 + 12) = v23;
+      if ( v32 )
+      {
+        *(_DWORD *)(v27 + 32) = v24;
+        *(_DWORD *)(v27 + 36) = v18;
+      }
+      WORD3(v28) = 0;
+      v19 = *(unsigned __int16 *)(*(_QWORD *)&v10[2 * v9 + 4632] + 64LL);
+      LOWORD(v28) = v19;
+      *(_DWORD *)((char *)&v28 + 2) = (unsigned __int16)(v19 + 2);
+      v14 = v27 + v6;
+      *((_QWORD *)&v28 + 1) = v14;
+      *(_OWORD *)(v27 + 16) = v28;
+      LODWORD(a5) = (*(_DWORD *)((char *)&v28 + 2) + 7) & 0xFFFFFFF8;
+      v15 = (_DWORD)a5 + v17;
+      if ( (unsigned int)a5 + v17 <= v17 || v15 > (unsigned int)v13 )
+      {
+        *v7 = v15;
+        v20 = -1073741820;
+        goto LABEL_18;
+      }
+      memmove((void *)(v27 + v6), *(const void **)(*(_QWORD *)&v10[2 * v9 + 4632] + 72LL), (unsigned int)v19);
+      *(_WORD *)(*((_QWORD *)&v28 + 1) + 2 * (v19 >> 1)) = 0;
+      *(_DWORD *)v27 = v6 + (_DWORD)a5;
+      LODWORD(v13) = v21;
+      v5 = v30;
+      v14 = 2LL;
+    }
+    v13 = (unsigned int)(v13 + 1);
+    v21 = v13;
+    v12 = v25;
+  }
+  *v16 = 0;
+  *v7 = v15;
+  v20 = 0;
+LABEL_18:
+  if ( (_BYTE)v29 )
+  {
+    PsDereferencePartition(*((_QWORD *)v10 + 23), v13, v9, v14);
+  }
+  return v20;
+}

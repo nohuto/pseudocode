@@ -1,0 +1,18 @@
+/*
+ * XREFs of EtwTraceMouseInputCoalesced
+ * Callers:
+ *     ?QueueMouseEvent@CMouseProcessor@@AEAAXPEBVMouseInputDataEx@1@PEBU_SUBPIXELS@@PEBUtagUIPI_INFO_INT@@PEBUtagPOINT@@@Z
+ * Callees:
+ *     McTemplateK0_EtwWriteTransfer
+ */
+
+NTSTATUS __fastcall EtwTraceMouseInputCoalesced(__int64 a1)
+{
+  NTSTATUS result; // eax
+
+  if ( (Microsoft_Windows_Win32kEnableBits & 0x20000000) != 0 )
+  {
+    return McTemplateK0_EtwWriteTransfer(a1, &MouseInputCoalesced, &W32kControlGuid);
+  }
+  return result;
+}

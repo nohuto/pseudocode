@@ -1,0 +1,53 @@
+/*
+ * XREFs of ??$AsIID@V?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@U?$ITypedEventHandler@PEAVAudioDeviceBroker@Internal@Devices@Media@Windows@@PEAVAudioDeviceBrokerChangedEventArgs@2345@@Foundation@Windows@@VFtmBase@23@@Details@WRL@Microsoft@@@?$RuntimeClassBaseT@$01@Details@WRL@Microsoft@@KAJPEAV?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@U?$ITypedEventHandler@PEAVAudioDeviceBroker@Internal@Devices@Media@Windows@@PEAVAudioDeviceBrokerChangedEventArgs@2345@@Foundation@Windows@@VFtmBase@23@@123@AEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     ?QueryInterface@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@U?$ITypedEventHandler@PEAVAudioDeviceBroker@Internal@Devices@Media@Windows@@PEAVAudioDeviceBrokerChangedEventArgs@2345@@Foundation@Windows@@VFtmBase@23@@Details@WRL@Microsoft@@UEAAJAEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     ?CanCastTo@FtmBase@WRL@Microsoft@@IEAAJAEBU_GUID@@PEAPEAX@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<2>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,Windows::Foundation::ITypedEventHandler<Windows::Media::Devices::Internal::AudioDeviceBroker *,Windows::Media::Devices::Internal::AudioDeviceBrokerChangedEventArgs *>,Microsoft::WRL::FtmBase>>(
+        __int64 a1,
+        __int64 a2,
+        void **a3)
+{
+  int CanCastTo; // eax
+  unsigned int v4; // ebx
+
+  *a3 = 0LL;
+  if ( !*(_DWORD *)a2 )
+  {
+    if ( !*(_DWORD *)(a2 + 4) && *(_DWORD *)(a2 + 8) == 192 && *(_DWORD *)(a2 + 12) == 1174405120 )
+    {
+      *a3 = (void *)a1;
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)a1 + 8LL))(a1);
+      return 0LL;
+    }
+LABEL_3:
+    CanCastTo = Microsoft::WRL::FtmBase::CanCastTo((Microsoft::WRL::FtmBase *)(a1 + 8), (const struct _GUID *)a2, a3);
+    v4 = -2147467262;
+    if ( CanCastTo == -2147467262 )
+    {
+      return v4;
+    }
+    v4 = CanCastTo;
+    if ( CanCastTo < 0 )
+    {
+      return v4;
+    }
+    goto LABEL_14;
+  }
+  if ( *(_DWORD *)a2 != 1628200849
+    || *(_DWORD *)(a2 + 4) != 1387321893
+    || *(_DWORD *)(a2 + 8) != 976059822
+    || *(_DWORD *)(a2 + 12) != -269169339 )
+  {
+    goto LABEL_3;
+  }
+  *a3 = (void *)a1;
+  v4 = 0;
+LABEL_14:
+  (*(void (__fastcall **)(void *))(*(_QWORD *)*a3 + 8LL))(*a3);
+  return v4;
+}

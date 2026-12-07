@@ -1,0 +1,53 @@
+/*
+ * XREFs of ??$InvokeDelegates@V_lambda_935b208d2dc4ddd225967dd1ee56400c_@@U?$ITypedEventHandler@PEAVStartExperienceManager@Experience@Shell@Internal@Windows@@PEAUIInspectable@@@Foundation@Windows@@@?$InvokeTraits@$01@WRL@Microsoft@@SAJV_lambda_935b208d2dc4ddd225967dd1ee56400c_@@PEAVEventTargetArray@Details@12@PEAV?$EventSource@U?$ITypedEventHandler@PEAVStartExperienceManager@Experience@Shell@Internal@Windows@@PEAUIInspectable@@@Foundation@Windows@@U?$InvokeModeOptions@$01@WRL@Microsoft@@@12@@Z
+ * Callers:
+ *     ??$DoInvoke@V_lambda_935b208d2dc4ddd225967dd1ee56400c_@@@?$EventSource@U?$ITypedEventHandler@PEAVStartExperienceManager@Experience@Shell@Internal@Windows@@PEAUIInspectable@@@Foundation@Windows@@U?$InvokeModeOptions@$01@WRL@Microsoft@@@WRL@Microsoft@@AEAAJV_lambda_935b208d2dc4ddd225967dd1ee56400c_@@@Z
+ * Callees:
+ *     ??4?$ComPtr@VEventTargetArray@Details@WRL@Microsoft@@@WRL@Microsoft@@QEAAAEAV012@PEAVEventTargetArray@Details@12@@Z
+ *     ?InternalRelease@?$ComPtr@VEventTargetArray@Details@WRL@Microsoft@@@WRL@Microsoft@@IEAAKXZ
+ *     ?Remove@?$EventSource@U?$ITypedEventHandler@PEAVStartExperienceManager@Experience@Shell@Internal@Windows@@PEAUIInspectable@@@Foundation@Windows@@U?$InvokeModeOptions@$01@WRL@Microsoft@@@WRL@Microsoft@@QEAAJUEventRegistrationToken@@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall Microsoft::WRL::InvokeTraits<2>::InvokeDelegates<_lambda_935b208d2dc4ddd225967dd1ee56400c_,Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::Experience::StartExperienceManager *,IInspectable *>>(
+        _QWORD *a1,
+        __int64 a2,
+        __int64 a3)
+{
+  volatile signed __int32 *v5; // rbx
+  volatile signed __int32 **v6; // rdi
+  _QWORD *v7; // r14
+  _QWORD *v8; // r15
+  int v9; // eax
+  int v10; // esi
+  volatile signed __int32 *v12; // [rsp+58h] [rbp+20h] BYREF
+
+  v12 = 0LL;
+  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v12, a2);
+  v5 = v12;
+  v6 = (volatile signed __int32 **)*((_QWORD *)v12 + 2);
+  if ( v6 != *((volatile signed __int32 ***)v12 + 3) )
+  {
+    v7 = (_QWORD *)a1[1];
+    v8 = (_QWORD *)*a1;
+    do
+    {
+      v9 = (*(__int64 (__fastcall **)(volatile signed __int32 *, _QWORD, _QWORD))(*(_QWORD *)*v6 + 24LL))(*v6, *v8, *v7);
+      v10 = v9;
+      if ( v9 < 0 )
+      {
+        RoTransformError((unsigned int)v9, 0LL, 0LL);
+        if ( v10 == -1996357631 || v10 == -2147417848 || v10 == -2147023174 )
+        {
+          Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventHandler<Windows::Internal::Shell::Experience::StartExperienceManager *,IInspectable *>,Microsoft::WRL::InvokeModeOptions<2>>::Remove(
+            a3,
+            *v6);
+        }
+      }
+      ++v6;
+    }
+    while ( v6 != *((volatile signed __int32 ***)v5 + 3) );
+  }
+  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease(&v12);
+  return 0LL;
+}

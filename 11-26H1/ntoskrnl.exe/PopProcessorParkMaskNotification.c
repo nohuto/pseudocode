@@ -1,0 +1,29 @@
+/*
+ * XREFs of PopProcessorParkMaskNotification
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall_no_overrides
+ */
+
+__int64 __fastcall PopProcessorParkMaskNotification(__int64 a1, __int64 a2)
+{
+  __int64 v2; // r11
+  __int64 v3; // rcx
+  unsigned int i; // ebx
+  __int64 v5; // r9
+
+  v2 = *(_QWORD *)(a1 + 64);
+  if ( !v2 || !*(_QWORD *)(v2 + 104) )
+  {
+    return 3221225474LL;
+  }
+  v3 = *(_QWORD *)(a1 + 72);
+  for ( i = 0;
+        i < *(_DWORD *)a2;
+        *(_QWORD *)(*(_QWORD *)(a2 + 16) + 16 * v5) = *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a2 + 16) + 16 * v5) + 72LL) )
+  {
+    v5 = i++;
+  }
+  return (unsigned __int8)guard_dispatch_icall_no_overrides(v3, 32LL, a2) == 0 ? 0xC00000BB : 0;
+}

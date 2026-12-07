@@ -1,0 +1,32 @@
+/*
+ * XREFs of std::_Func_impl_no_alloc__lambda_28eed1e76cd470e63436fb8a3b99a1be__void_HWND_____unsigned_short_const___unsigned_short_const___unsigned_long_::_Do_call
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$EvaluatingShowWindowPolicyForView@AEAPEAUHWND__@@AEAPEBGAEAPEBGAEAKAEBI@GamingPosturePositionerTelemetryProvider@@SAXAEAPEAUHWND__@@AEAPEBG1AEAKAEBI@Z
+ */
+
+int __fastcall std::_Func_impl_no_alloc__lambda_28eed1e76cd470e63436fb8a3b99a1be__void_HWND_____unsigned_short_const___unsigned_short_const___unsigned_long_::_Do_call(
+        __int64 a1,
+        __int64 *a2,
+        const WCHAR **a3,
+        const WCHAR **a4,
+        int *a5)
+{
+  int v5; // r10d
+  const WCHAR *v7; // [rsp+40h] [rbp+8h] BYREF
+  const WCHAR *v8; // [rsp+48h] [rbp+10h] BYREF
+  __int64 v9; // [rsp+50h] [rbp+18h] BYREF
+
+  v5 = *a5;
+  v7 = *a4;
+  v8 = *a3;
+  v9 = *a2;
+  LODWORD(a5) = v5;
+  return GamingPosturePositionerTelemetryProvider::EvaluatingShowWindowPolicyForView<HWND__ * &,unsigned short const * &,unsigned short const * &,unsigned long &,unsigned int const &>(
+           &v9,
+           &v8,
+           &v7,
+           (unsigned int *)&a5,
+           (int *)(a1 + 8));
+}

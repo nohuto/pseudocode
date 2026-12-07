@@ -1,0 +1,24 @@
+/*
+ * XREFs of NtfsQuotaTableCompare
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall NtfsQuotaTableCompare(_RTL_AVL_TABLE *Table, _DWORD *FirstStruct, _DWORD *SecondStruct)
+{
+  unsigned int v3; // eax
+  unsigned int v4; // ecx
+
+  v3 = FirstStruct[1];
+  v4 = SecondStruct[1];
+  if ( v4 <= v3 )
+  {
+    return 2 - (unsigned int)(v4 < v3);
+  }
+  else
+  {
+    return 0LL;
+  }
+}

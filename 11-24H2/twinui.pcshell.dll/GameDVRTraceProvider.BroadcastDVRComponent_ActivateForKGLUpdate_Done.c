@@ -1,0 +1,51 @@
+/*
+ * XREFs of ?BroadcastDVRComponent_ActivateForKGLUpdate_Done@GameDVRTraceProvider@@SAXJK@Z
+ * Callers:
+ *     Windows::Internal::ComTaskPool::CTaskWrapper__lambda_a34c8618806693e8e74fc06704696ec1___::Run
+ * Callees:
+ *     ??$Write@U?$_tlgWrapperByVal@$03@@U1@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$03@@3@Z
+ *     ??0GameDVR_OutputDebug@@QEAA@PEBD@Z
+ *     ?OutputString@GameDVR_OutputDebug@@QEAAXXZ
+ *     ?Provider@GameDVRTraceProvider@@SAPEBU_tlgProvider_t@@XZ
+ *     ?StringCchPrintfExW@@YAJPEAG_KPEAPEAGPEA_KKPEBGZZ
+ *     __security_check_cookie
+ *     _tlgKeywordOn
+ */
+
+void __fastcall GameDVRTraceProvider::BroadcastDVRComponent_ActivateForKGLUpdate_Done(int a1, int a2)
+{
+  __int64 v4; // rcx
+  const struct _tlgProvider_t *v5; // rcx
+  __int64 v6; // rcx
+  __int64 v7; // r9
+  int v8; // [rsp+30h] [rbp-D0h]
+  int v9; // [rsp+38h] [rbp-C8h]
+  int v10; // [rsp+40h] [rbp-C0h] BYREF
+  _DWORD v11[3]; // [rsp+44h] [rbp-BCh] BYREF
+  wchar_t OutputString[1024]; // [rsp+50h] [rbp-B0h] BYREF
+  STRSAFE_LPWSTR pszDest; // [rsp+850h] [rbp+750h] BYREF
+  unsigned __int64 v14; // [rsp+858h] [rbp+758h] BYREF
+
+  GameDVR_OutputDebug::GameDVR_OutputDebug(OutputString, "BroadcastDVRComponent_ActivateForKGLUpdate_Done");
+  v8 = a1;
+  StringCchPrintfExW(pszDest, v14, &pszDest, &v14, 0, (wchar_t *)L"hr=0x%08X ", v8);
+  v9 = a2;
+  StringCchPrintfExW(pszDest, v14, &pszDest, &v14, 0, (wchar_t *)L"%S=%u ", "kglVersion", v9);
+  GameDVR_OutputDebug::OutputString(OutputString);
+  v5 = GameDVRTraceProvider::Provider(v4);
+  if ( *(_DWORD *)v5 > 5u )
+  {
+    if ( tlgKeywordOn((__int64)v5, 0x400000000000LL) )
+    {
+      v10 = a2;
+      v11[0] = a1;
+      _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
+        v6,
+        byte_180852B2E,
+        0LL,
+        v7,
+        (__int64)v11,
+        (__int64)&v10);
+    }
+  }
+}

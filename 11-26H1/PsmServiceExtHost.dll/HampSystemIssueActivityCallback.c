@@ -1,0 +1,112 @@
+/*
+ * XREFs of ?HampSystemIssueActivityCallback@@YAXPEAU_HAM_CLIENT_CONTEXT@@PEAU_HAM_ACTIVITY_CALLBACK_PAYLOAD@@K@Z
+ * Callers:
+ *     ?HampActIssueInvalidatedCallback@@YAXPEAU_HAM_ACTIVITY@@W4_HAM_TERMINATE_REASON@@K@Z
+ *     ?HampActIssueStopRequestCallback@@YAXPEAU_HAM_ACTIVITY@@K@Z
+ *     ?HampActStart@@YAXPEAU_HAM_ACTIVITY@@@Z
+ * Callees:
+ *     ??$Write@U?$_tlgWrapperByVal@$07@@U?$_tlgWrapperByVal@$03@@U1@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$07@@AEBU?$_tlgWrapperByVal@$03@@3@Z
+ *     ?HampClientAcquireLockShared@@YAXPEAU_HAM_CLIENT_CONTEXT@@@Z
+ *     ?HampClientReleaseLockShared@@YAXPEAU_HAM_CLIENT_CONTEXT@@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     _tlgKeywordOn
+ */
+
+void __fastcall HampSystemIssueActivityCallback(
+        struct _HAM_CLIENT_CONTEXT *a1,
+        struct _HAM_ACTIVITY_CALLBACK_PAYLOAD *Buffer,
+        char a3)
+{
+  int v5; // ebp
+  __int64 v6; // rsi
+  _RTL_SRWLOCK *v7; // r15
+  NTSTATUS v8; // esi
+  __int64 v9; // rcx
+  __int64 v10; // r8
+  __int64 v11; // r9
+  char *Heap; // rax
+  _QWORD *v13; // rbx
+  _QWORD *v14; // rax
+  _TP_WORK *v15; // rcx
+  _QWORD v16[7]; // [rsp+40h] [rbp-38h] BYREF
+  int v17; // [rsp+80h] [rbp+8h] BYREF
+  __int64 v18; // [rsp+98h] [rbp+20h] BYREF
+
+  if ( (*((_BYTE *)a1 + 144) & 1) != 0 )
+  {
+    (*((void (__fastcall **)(struct _HAM_ACTIVITY_CALLBACK_PAYLOAD *, _QWORD))a1 + 15))(Buffer, *((_QWORD *)a1 + 17));
+  }
+  else
+  {
+    v5 = a3 & 1;
+    if ( (a3 & 1) == 0 )
+    {
+      HampClientAcquireLockShared((_RTL_SRWLOCK *)a1);
+    }
+    v6 = *((_QWORD *)a1 + 16);
+    if ( v6 )
+    {
+      v7 = (_RTL_SRWLOCK *)(v6 + 24);
+      v17 = 0;
+      RtlAcquireSRWLockExclusive((PRTL_SRWLOCK)(v6 + 24));
+      if ( *(_BYTE *)(v6 + 32)
+        || (int)RtlQueryWnfMetaNotification((__int64)&v17, 2LL, *((_QWORD *)a1 + 15), 0LL) >= 0 && !v17 )
+      {
+        Heap = (char *)RtlAllocateHeap(NtCurrentPeb()->ProcessHeap, 0, 0x5CuLL);
+        v13 = Heap;
+        if ( Heap )
+        {
+          *((_QWORD *)Heap + 2) = *((_QWORD *)a1 + 15);
+          *(_OWORD *)(Heap + 28) = *(_OWORD *)Buffer;
+          *(_OWORD *)(Heap + 44) = *((_OWORD *)Buffer + 1);
+          *(_OWORD *)(Heap + 60) = *((_OWORD *)Buffer + 2);
+          *(_OWORD *)(Heap + 76) = *((_OWORD *)Buffer + 3);
+          *((_DWORD *)Heap + 6) = 64;
+          v14 = *(_QWORD **)(v6 + 8);
+          if ( *v14 != v6 )
+          {
+            __fastfail(3u);
+          }
+          *v13 = v6;
+          v13[1] = v14;
+          *v14 = v13;
+          *(_QWORD *)(v6 + 8) = v13;
+          if ( !*(_BYTE *)(v6 + 32) )
+          {
+            v15 = *(_TP_WORK **)(v6 + 16);
+            *(_BYTE *)(v6 + 32) = 1;
+            TpPostWork(v15);
+          }
+          v8 = 0;
+        }
+        else
+        {
+          v8 = STATUS_NO_MEMORY;
+        }
+      }
+      else
+      {
+        v8 = RtlPublishWnfStateData(*(WNF_STATE_NAME *)((char *)a1 + 120), 0LL, Buffer, 0x40u, 0LL);
+      }
+      RtlReleaseSRWLockExclusive(v7);
+      if ( v8 < 0 && (unsigned int)dword_1800E22B0 > 4 && tlgKeywordOn((__int64)&dword_1800E22B0, 0x400000000008LL) )
+      {
+        v17 = *((_DWORD *)Buffer + 4);
+        v16[0] = *(_QWORD *)Buffer;
+        v18 = 0x1000000LL;
+        _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<8>>(
+          v9,
+          byte_1800D4FBE,
+          v10,
+          v11,
+          (__int64)v16,
+          (__int64)&v17,
+          (__int64)&v18);
+      }
+    }
+    if ( !v5 )
+    {
+      HampClientReleaseLockShared((_RTL_SRWLOCK *)a1);
+    }
+  }
+}

@@ -1,0 +1,76 @@
+/*
+ * XREFs of ?_ParseMSExtensionElement@COpenSearchLocationCreator@@AEAAJPEAUIXmlReader@@@Z
+ * Callers:
+ *     ?_CreateLocationFromStream@COpenSearchLocationCreator@@AEAAJPEAUIStream@@AEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     ?_GetElementText@COpenSearchLocationCreator@@AEAAJPEAUIXmlReader@@PEAPEAG@Z
+ *     ?_ParseMSExtensionResultsProcessingElement@COpenSearchLocationCreator@@AEAAJPEAUIXmlReader@@@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall COpenSearchLocationCreator::_ParseMSExtensionElement(HDPA *this, struct IXmlReader *a2)
+{
+  int v4; // edi
+  COpenSearchLocationCreator *v5; // rcx
+  int v6; // eax
+  HDPA v7; // rcx
+  void *v8; // rcx
+  COpenSearchLocationCreator *v9; // rcx
+  void *v10; // rcx
+  __int128 v12; // [rsp+20h] [rbp-40h] BYREF
+  __int64 v13; // [rsp+30h] [rbp-30h]
+  LPCWSTR pszStr1; // [rsp+38h] [rbp-28h] BYREF
+  LPVOID pv; // [rsp+40h] [rbp-20h] BYREF
+  VARIANT_BOOL pboolOut; // [rsp+48h] [rbp-18h] BYREF
+
+  v4 = ((__int64 (__fastcall *)(struct IXmlReader *, LPCWSTR *, _QWORD))a2->lpVtbl->GetLocalName)(a2, &pszStr1, 0LL);
+  if ( v4 >= 0 )
+  {
+    if ( StrCmpCW(pszStr1, L"MaximumResultCount") )
+    {
+      if ( StrCmpCW(pszStr1, L"SupportsAdvancedQuerySyntax") )
+      {
+        if ( !StrCmpCW(pszStr1, L"ResultsProcessing") )
+        {
+          return (unsigned int)COpenSearchLocationCreator::_ParseMSExtensionResultsProcessingElement(this, a2);
+        }
+      }
+      else
+      {
+        pv = 0LL;
+        if ( (int)COpenSearchLocationCreator::_GetElementText(v9, a2, (unsigned __int16 **)&pv) >= 0
+          && VarBoolFromStr((LPCOLESTR)pv, 0x7Fu, 0, &pboolOut) >= 0
+          && pboolOut )
+        {
+          v4 = (*(__int64 (__fastcall **)(HDPA, __int64, __int64))(*(_QWORD *)this[3] + 136LL))(this[3], 1LL, 1LL);
+        }
+        v10 = pv;
+        pv = 0LL;
+        CoTaskMemFree(v10);
+      }
+    }
+    else
+    {
+      pv = 0LL;
+      if ( (int)COpenSearchLocationCreator::_GetElementText(v5, a2, (unsigned __int16 **)&pv) >= 0 )
+      {
+        v6 = _o__wtoi((__int64)pv);
+        v7 = this[4];
+        v12 = 0LL;
+        v13 = 0LL;
+        LOWORD(v12) = 19;
+        DWORD2(v12) = v6;
+        v4 = (*(__int64 (__fastcall **)(HDPA, const WCHAR *, __int128 *))(*(_QWORD *)v7 + 32LL))(
+               v7,
+               L"MaximumResultCount",
+               &v12);
+      }
+      v8 = pv;
+      pv = 0LL;
+      CoTaskMemFree(v8);
+    }
+  }
+  return (unsigned int)v4;
+}

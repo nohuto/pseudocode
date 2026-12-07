@@ -1,0 +1,55 @@
+/*
+ * XREFs of ?CreateSystemOwnerSecurityDescriptor@@YAPEAXXZ
+ * Callers:
+ *     InitializeGre
+ * Callees:
+ *     ??0MALLOCOBJ@@QEAA@K@Z
+ *     ??1?$AutoResource@$1?Win32FreePool@@YAXPEAX@Z@@QEAA@XZ
+ */
+
+PSECURITY_DESCRIPTOR CreateSystemOwnerSecurityDescriptor(void)
+{
+  PSECURITY_DESCRIPTOR v0; // rbx
+  PSECURITY_DESCRIPTOR v2; // rdi
+  _QWORD v3[2]; // [rsp+30h] [rbp-40h] BYREF
+  OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+40h] [rbp-30h] BYREF
+  ULONG Length; // [rsp+90h] [rbp+20h] BYREF
+  HANDLE KeyHandle; // [rsp+98h] [rbp+28h] BYREF
+  PSECURITY_DESCRIPTOR SecurityDescriptor; // [rsp+A0h] [rbp+30h] BYREF
+
+  v0 = 0LL;
+  *(_QWORD *)&ObjectAttributes.Length = 48LL;
+  *(_QWORD *)&ObjectAttributes.Attributes = 576LL;
+  v3[1] = L"\\Registry\\Machine\\System\\CurrentControlSet\\";
+  Length = 0;
+  ObjectAttributes.ObjectName = (PUNICODE_STRING)v3;
+  KeyHandle = 0LL;
+  v3[0] = 5767254LL;
+  ObjectAttributes.RootDirectory = 0LL;
+  *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+  if ( ZwOpenKey(&KeyHandle, KEY_READ, &ObjectAttributes) < 0 )
+  {
+    return 0LL;
+  }
+  if ( ZwQuerySecurityObject(KeyHandle, 1u, 0LL, 0, &Length) != STATUS_BUFFER_TOO_SMALL )
+  {
+LABEL_4:
+    ZwClose(KeyHandle);
+    return 0LL;
+  }
+  MALLOCOBJ::MALLOCOBJ((MALLOCOBJ *)&SecurityDescriptor, Length);
+  v2 = SecurityDescriptor;
+  if ( !SecurityDescriptor )
+  {
+    AutoResource<&void Win32FreePool(void *)>::~AutoResource<&void Win32FreePool(void *)>((char **)&SecurityDescriptor);
+    goto LABEL_4;
+  }
+  if ( ZwQuerySecurityObject(KeyHandle, 1u, SecurityDescriptor, Length, &Length) >= 0 )
+  {
+    SecurityDescriptor = 0LL;
+    v0 = v2;
+  }
+  AutoResource<&void Win32FreePool(void *)>::~AutoResource<&void Win32FreePool(void *)>((char **)&SecurityDescriptor);
+  ZwClose(KeyHandle);
+  return v0;
+}

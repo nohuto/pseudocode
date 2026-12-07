@@ -1,0 +1,128 @@
+/*
+ * XREFs of ?s_DoContentTransition@SettingsController@@SAXPEAVElement@DirectUI@@0@Z
+ * Callers:
+ *     ?_TransitionApplicationPaneContent@AccountsSettingsController@@AEAAXPEAVElement@DirectUI@@W4TRANSITION_CONTENT_TYPE@@@Z
+ *     ?_TransitionApplicationPaneContent@SettingsController@@AEAAXPEAVElement@DirectUI@@W4TRANSITION_CONTENT_TYPE@@@Z
+ * Callees:
+ *     ??$SafeRelease@VValue@DirectUI@@@@YAXPEAPEAVValue@DirectUI@@@Z
+ *     ??1DuiPVLTrigger@DirectUI@@QEAA@XZ
+ *     ?Create@?$DynamicArray@PEAVElement@DirectUI@@$0A@@DirectUI@@SAJI_NPEAPEAV12@@Z
+ *     ?HFree@DirectUI@@YAXPEAX@Z
+ *     ?InsertPtr@?$DynamicArrayBase@PEAVElement@DirectUI@@V?$DoubleAllocationPolicy@PEAVElement@DirectUI@@@2@$00$0A@@DirectUI@@QEAAJIPEAPEAPEAVElement@2@@Z
+ *     ?RelPixToPixel@DirectUI@@YAHH@Z
+ *     ?TriggerContentTransition@DuiPVLTrigger@DirectUI@@QEAAJPEAV?$DynamicArray@PEAVElement@DirectUI@@$0A@@2@0PEAVElement@2@UtagPOINT@@HPEAK@Z
+ */
+
+void __fastcall SettingsController::s_DoContentTransition(struct DirectUI::Element *a1, struct DirectUI::Element *a2)
+{
+  DirectUI *v3; // rdi
+  int v5; // eax
+  __int64 v6; // rcx
+  DirectUI *v7; // rsi
+  DirectUI *v8; // rcx
+  unsigned int *Extent; // rax
+  unsigned int *v10; // rbx
+  unsigned int v11; // eax
+  __int64 v12; // rcx
+  __int64 Parent; // rax
+  int v14; // ebx
+  void *v15; // rdx
+  int v16; // eax
+  DirectUI *v17; // rcx
+  int v18; // eax
+  DirectUI *v19; // rcx
+  __int64 v20; // [rsp+40h] [rbp-10h]
+  void *v21; // [rsp+48h] [rbp-8h] BYREF
+  DirectUI *v22; // [rsp+90h] [rbp+40h] BYREF
+  DirectUI *v23; // [rsp+98h] [rbp+48h] BYREF
+
+  v21 = 0LL;
+  v23 = 0LL;
+  v3 = 0LL;
+  v22 = 0LL;
+  v5 = DirectUI::DynamicArray<DirectUI::Element *,0>::Create((__int64)a1, 0, (unsigned int **)&v23);
+  v7 = v23;
+  if ( v5 < 0 )
+  {
+    goto LABEL_10;
+  }
+  if ( (int)DirectUI::DynamicArray<DirectUI::Element *,0>::Create(v6, 0, (unsigned int **)&v22) < 0
+    || (int)DirectUI::DynamicArrayBase<DirectUI::Element *,DirectUI::DoubleAllocationPolicy<DirectUI::Element *>,1,0>::InsertPtr(
+              v7,
+              *(_DWORD *)v7 & 0xFFFFFFF,
+              &v23) < 0 )
+  {
+    v3 = v22;
+LABEL_10:
+    DirectUI::Element::SetLayoutPos((__int64)a2, 4LL);
+    DirectUI::Element::SetLayoutPos((__int64)a1, 4294967293LL);
+    goto LABEL_11;
+  }
+  v3 = v22;
+  v8 = v22;
+  *(_QWORD *)v23 = a1;
+  if ( (int)DirectUI::DynamicArrayBase<DirectUI::Element *,DirectUI::DoubleAllocationPolicy<DirectUI::Element *>,1,0>::InsertPtr(
+              v8,
+              *(_DWORD *)v8 & 0xFFFFFFF,
+              &v22) < 0 )
+  {
+    goto LABEL_10;
+  }
+  v23 = 0LL;
+  *(_QWORD *)v22 = a2;
+  Extent = (unsigned int *)DirectUI::Element::GetExtent((__int64)a1, (__int64)&v23);
+  v10 = Extent;
+  if ( Extent )
+  {
+    DirectUI::Element::SetWidth((__int64)a1, *Extent);
+    DirectUI::Element::SetHeight((__int64)a1, v10[1]);
+  }
+  SafeRelease<DirectUI::Value>((__int64 *)&v23);
+  v11 = DirectUI::RelPixToPixel((DirectUI *)0x28);
+  LOBYTE(v12) = 1;
+  v20 = v11;
+  ChangeCurrentAnimationScenario(v12, (__int64)&unk_1804A6B68);
+  Parent = DirectUI::Element::GetParent((__int64)a1);
+  v14 = DirectUI::DuiPVLTrigger::TriggerContentTransition(&v21, (__int64)v7, (__int64)v3, Parent, v20, 4, (__int64)&v22);
+  ChangeCurrentAnimationScenario(0LL, (__int64)&unk_1804A6B68);
+  if ( v14 < 0 )
+  {
+    goto LABEL_10;
+  }
+LABEL_11:
+  if ( v3 )
+  {
+    v16 = *(_DWORD *)v3;
+    if ( (*(_DWORD *)v3 & 0x10000000) != 0 )
+    {
+      v17 = (DirectUI *)*((_QWORD *)v3 + 1);
+      if ( v17 )
+      {
+        DirectUI::HFree(v17, v15);
+        *((_QWORD *)v3 + 1) = 0LL;
+        v16 = *(_DWORD *)v3;
+      }
+      *((_DWORD *)v3 + 4) = 0;
+    }
+    *(_DWORD *)v3 = v16 & 0xE0000000;
+    DirectUI::HFree(v3, v15);
+  }
+  if ( v7 )
+  {
+    v18 = *(_DWORD *)v7;
+    if ( (*(_DWORD *)v7 & 0x10000000) != 0 )
+    {
+      v19 = (DirectUI *)*((_QWORD *)v7 + 1);
+      if ( v19 )
+      {
+        DirectUI::HFree(v19, v15);
+        *((_QWORD *)v7 + 1) = 0LL;
+        v18 = *(_DWORD *)v7;
+      }
+      *((_DWORD *)v7 + 4) = 0;
+    }
+    *(_DWORD *)v7 = v18 & 0xE0000000;
+    DirectUI::HFree(v7, v15);
+  }
+  DirectUI::DuiPVLTrigger::~DuiPVLTrigger((DirectUI::DuiPVLTrigger *)&v21);
+}

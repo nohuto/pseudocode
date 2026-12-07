@@ -1,0 +1,59 @@
+/*
+ * XREFs of ?_AddGlobalTool@InputDialMenuStateModel@@AEAAJW4InputDialMenuGlobalTool@InputDialCommon@@IPEBGPEAV?$vector@UInputDialMenuItem@@V?$allocator@UInputDialMenuItem@@@std@@@std@@@Z
+ * Callers:
+ *     ?SetDefaultMenuItems@InputDialMenuStateModel@@QEAAJPEAUHWND__@@PEAU?$IIterable@W4RadialControllerSystemMenuItemKind@Input@UI@Windows@@@Collections@Foundation@Windows@@@Z
+ * Callees:
+ *     ??0?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAA@QEBG@Z
+ *     ??0InputDialMenuItem@@QEAA@AEBUInputDialToolInfo@@@Z
+ *     ??1InputDialMenuItem@@QEAA@XZ
+ *     ??1InputDialToolInfo@@QEAA@XZ
+ *     ?push_back@?$vector@UInputDialMenuItem@@V?$allocator@UInputDialMenuItem@@@std@@@std@@QEAAX$$QEAUInputDialMenuItem@@@Z
+ *     ?Return_GetLastError@in1diag3@details@wil@@YAJPEAXIPEBD@Z
+ *     __security_check_cookie
+ *     memset_0
+ */
+
+// Hidden C++ exception states: #wind=3
+__int64 __fastcall InputDialMenuStateModel::_AddGlobalTool(__int64 a1, int a2, UINT a3, _WORD *a4, __int64 a5)
+{
+  const char *v9; // r9
+  __int64 result; // rax
+  const char *v11; // r9
+  _DWORD v12[2]; // [rsp+30h] [rbp-338h] BYREF
+  _BYTE v13[32]; // [rsp+38h] [rbp-330h] BYREF
+  _BYTE v14[40]; // [rsp+58h] [rbp-310h] BYREF
+  _DWORD v15[44]; // [rsp+80h] [rbp-2E8h] BYREF
+  WCHAR Buffer[264]; // [rsp+130h] [rbp-238h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+368h] [rbp+0h]
+
+  memset_0(Buffer, 0, 0x208uLL);
+  if ( !LoadStringW(&_ImageBase, a3, Buffer, 260) )
+  {
+    return wil::details::in1diag3::Return_GetLastError(
+             retaddr,
+             (void *)0x5C,
+             (__int64)"shell\\twinui\\inputdial\\experiencemanager\\inputdialstatemachine.cpp",
+             v9);
+  }
+  try
+  {
+    v12[0] = a2;
+    v12[1] = 0;
+    std::wstring::wstring((__int64)v13, a4);
+    std::wstring::wstring((__int64)v14, Buffer);
+    InputDialMenuItem::InputDialMenuItem((InputDialMenuItem *)v15, (const struct InputDialToolInfo *)v12);
+    std::vector<InputDialMenuItem>::push_back(a5, v15);
+    InputDialMenuItem::~InputDialMenuItem((InputDialMenuItem *)v15);
+    InputDialToolInfo::~InputDialToolInfo((InputDialToolInfo *)v12);
+    result = 0LL;
+  }
+  catch ( ... )
+  {
+    return (unsigned int)wil::details::in1diag3::Return_CaughtException(
+                           retaddr,
+                           (void *)0x64,
+                           (__int64)"shell\\twinui\\inputdial\\experiencemanager\\inputdialstatemachine.cpp",
+                           v11);
+  }
+  return result;
+}

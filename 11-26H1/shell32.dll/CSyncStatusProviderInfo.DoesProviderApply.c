@@ -1,0 +1,91 @@
+/*
+ * XREFs of ?DoesProviderApply@CSyncStatusProviderInfo@@UEAAJPEAUIShellItem@@PEAH@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GrepDoesItemMatchCondition@@YAJPEBUCONDITIONEVALINFO@@PEAHPEAUCONDITIONEVALPROPS@@@Z
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     memset_0
+ */
+
+__int64 __fastcall CSyncStatusProviderInfo::DoesProviderApply(
+        CSyncStatusProviderInfo *this,
+        struct IShellItem *a2,
+        int *a3)
+{
+  char *v3; // rdi
+  int DoesItemMatchCondition; // ebx
+  __int64 v7; // rdi
+  __int64 (__fastcall *v8)(__int64, __int64 *); // rbx
+  struct IShellItemVtbl *lpVtbl; // rax
+  HRESULT (__stdcall *QueryInterface)(IShellItem *, const IID *const, void **); // rbx
+  __int64 v11; // rdi
+  __int64 (__fastcall *v12)(__int64, __int64, GUID *, __int64 *); // rbx
+  struct CONDITIONEVALPROPS *v13; // r8
+  __int64 v15; // [rsp+30h] [rbp-39h] BYREF
+  __int64 v16; // [rsp+38h] [rbp-31h] BYREF
+  __int64 v17; // [rsp+40h] [rbp-29h] BYREF
+  __int64 v18; // [rsp+48h] [rbp-21h] BYREF
+  _QWORD v19[2]; // [rsp+50h] [rbp-19h] BYREF
+  int v20; // [rsp+60h] [rbp-9h]
+  __int64 v21; // [rsp+70h] [rbp+7h]
+  int v22; // [rsp+88h] [rbp+1Fh]
+
+  *a3 = 1;
+  v3 = (char *)this + 1112;
+  DoesItemMatchCondition = 0;
+  if ( *((_WORD *)this + 556) )
+  {
+    v18 = 0LL;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v18);
+    DoesItemMatchCondition = SHCreateFilterFromFullText(
+                               (__int64)&PKEY_FullText,
+                               (__int64)v3,
+                               (__int64)v3,
+                               (__int64)&GUID_fca2857d_1760_4ad3_8c63_c9b602fcbaea,
+                               (__int64)&v18);
+    if ( DoesItemMatchCondition >= 0 )
+    {
+      v7 = v18;
+      v17 = 0LL;
+      v8 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v18 + 88LL);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v17);
+      DoesItemMatchCondition = v8(v7, &v17);
+      if ( DoesItemMatchCondition >= 0 )
+      {
+        lpVtbl = a2->lpVtbl;
+        v15 = 0LL;
+        QueryInterface = lpVtbl->QueryInterface;
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v15);
+        DoesItemMatchCondition = ((__int64 (__fastcall *)(struct IShellItem *, GUID *, __int64 *))QueryInterface)(
+                                   a2,
+                                   &GUID_7e9fb0d3_919f_4307_ab2e_9b1860310c93,
+                                   &v15);
+        if ( DoesItemMatchCondition >= 0 )
+        {
+          v11 = v15;
+          v16 = 0LL;
+          v12 = *(__int64 (__fastcall **)(__int64, __int64, GUID *, __int64 *))(*(_QWORD *)v15 + 64LL);
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
+          DoesItemMatchCondition = v12(v11, 8LL, &GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99, &v16);
+          if ( DoesItemMatchCondition >= 0 )
+          {
+            memset_0(v19, 0, 0x48uLL);
+            v19[0] = v16;
+            v19[1] = v17;
+            v21 = v15;
+            v20 = 1;
+            v22 = 1;
+            DoesItemMatchCondition = GrepDoesItemMatchCondition((const struct CONDITIONEVALINFO *)v19, a3, v13);
+          }
+          Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
+        }
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v15);
+      }
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v17);
+    }
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v18);
+  }
+  return (unsigned int)DoesItemMatchCondition;
+}

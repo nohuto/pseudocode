@@ -1,0 +1,73 @@
+/*
+ * XREFs of ??$MakeAndInitialize@VMiracastDeviceChallenge@@UIMiracastDeviceChallenge@@AEAY0BAE@GPEAVAvailableMiracastDeviceEnumerator@@@Details@WRL@Microsoft@@YAJPEAPEAUIMiracastDeviceChallenge@@AEAY0BAE@G$$QEAPEAVAvailableMiracastDeviceEnumerator@@@Z
+ * Callers:
+ *     ?HandlePairedMiracastDeviceAdded@AvailableMiracastDeviceEnumerator@@AEAAXPEAUDeviceDisplayItem@@@Z
+ * Callees:
+ *     ??0MiracastDeviceChallenge@@QEAA@XZ
+ *     ??1?$MakeAllocator@VSttExperienceManagerFactory@@@Details@WRL@Microsoft@@QEAA@XZ
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ?_Initialize@?$NativeString@V?$LocalMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAJPEBG_K@Z
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<MiracastDeviceChallenge,IMiracastDeviceChallenge,unsigned short (&)[260],AvailableMiracastDeviceEnumerator *>(
+        _QWORD *a1,
+        char *a2,
+        unsigned __int64 *a3)
+{
+  void *v6; // rax
+  int v7; // ebx
+  MiracastDeviceChallenge *v8; // rax
+  unsigned __int64 v9; // rcx
+  MiracastDeviceChallenge *v10; // rdi
+  __int64 v11; // rbx
+  __int64 v12; // rax
+  void *v14; // [rsp+40h] [rbp+8h] BYREF
+  __int64 v15; // [rsp+58h] [rbp+20h] BYREF
+
+  *a1 = 0LL;
+  v6 = operator new(136LL, (const struct std::nothrow_t *)&std::nothrow);
+  v14 = v6;
+  if ( v6 )
+  {
+    v8 = MiracastDeviceChallenge::MiracastDeviceChallenge((MiracastDeviceChallenge *)v6);
+    v9 = *a3;
+    v10 = v8;
+    v14 = 0LL;
+    v11 = (v9 + 16) & ((unsigned __int128)-(__int128)v9 >> 64);
+    if ( *((_QWORD *)v8 + 9) != v11 )
+    {
+      if ( v11 )
+      {
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v11 + 8LL))(v11);
+      }
+      v15 = *((_QWORD *)v10 + 9);
+      *((_QWORD *)v10 + 9) = v11;
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v15);
+    }
+    v7 = Windows::Internal::NativeString<Windows::Internal::LocalMemPolicy<unsigned short>>::_Initialize(
+           (__int64)v10 + 48,
+           a2,
+           0xFFFFFFFFFFFFFFFFuLL);
+    v12 = *(_QWORD *)v10;
+    if ( v7 >= 0 )
+    {
+      v7 = (*(__int64 (__fastcall **)(MiracastDeviceChallenge *, GUID *, _QWORD *))v12)(
+             v10,
+             &GUID_d48b69c0_e3c8_46de_a04d_33f95bf5426d,
+             a1);
+    }
+    else
+    {
+      (*(void (__fastcall **)(MiracastDeviceChallenge *))(v12 + 24))(v10);
+    }
+    (*(void (__fastcall **)(MiracastDeviceChallenge *))(*(_QWORD *)v10 + 16LL))(v10);
+  }
+  else
+  {
+    v7 = -2147024882;
+  }
+  Microsoft::WRL::Details::MakeAllocator<SttExperienceManagerFactory>::~MakeAllocator<SttExperienceManagerFactory>(&v14);
+  return (unsigned int)v7;
+}

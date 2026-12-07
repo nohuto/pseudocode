@@ -1,0 +1,25 @@
+/*
+ * XREFs of AcpiRootIsFeatureSupported
+ * Callers:
+ *     <none>
+ * Callees:
+ *     HviIsAnyHypervisorPresent
+ *     IsHypervisorLpiCapable
+ */
+
+__int64 __fastcall AcpiRootIsFeatureSupported(char *Str1)
+{
+  unsigned int v2; // ebx
+
+  v2 = -1073741637;
+  if ( !HviIsAnyHypervisorPresent() || IsHypervisorLpiCapable() )
+  {
+    v2 = _stricmp(Str1, "Processor Aggregator Device") != 0 ? 0xC00000BB : 0;
+  }
+  if ( !HviIsAnyHypervisorPresent() && !_stricmp(Str1, "Resource Appending") )
+  {
+    _InterlockedOr64(&AcpiGlobalFlags, 2uLL);
+    return 0;
+  }
+  return v2;
+}

@@ -1,0 +1,44 @@
+/*
+ * XREFs of ??0DISPMODECHANGEREQUEST@VIDPN_MGR@@QEAA@IAEBU_D3DKMT_DISPLAYMODE@@W4_DMM_CLIENT_TYPE@@JKW4_DMM_DISPMODECHANGE_TYPE@@QEBE@Z
+ * Callers:
+ *     ?CacheDisplayModeChangeRequest@VIDPN_MGR@@QEAAXIPEBU_D3DKMT_DISPLAYMODE@@W4_DMM_CLIENT_TYPE@@JW4_DMM_DISPMODECHANGE_TYPE@@IQEBE@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall VIDPN_MGR::DISPMODECHANGEREQUEST::DISPMODECHANGEREQUEST(
+        __int64 a1,
+        int a2,
+        _OWORD *a3,
+        int a4,
+        int a5,
+        int a6,
+        int a7,
+        __int128 *a8)
+{
+  __int128 v9; // xmm0
+  __int128 v10; // xmm0
+  __int64 result; // rax
+
+  *(_QWORD *)(a1 + 8) = 0LL;
+  *(_QWORD *)(a1 + 16) = 0LL;
+  *(_DWORD *)(a1 + 40) = 1833173017;
+  *(_QWORD *)a1 = &VIDPN_MGR::DISPMODECHANGEREQUEST::`vftable'{for `QueueElement'};
+  *(_QWORD *)(a1 + 24) = &VIDPN_MGR::DISPMODECHANGEREQUEST::`vftable'{for `NonReferenceCounted'};
+  *(_QWORD *)(a1 + 32) = &VIDPN_MGR::DISPMODECHANGEREQUEST::`vftable'{for `SignedWithClassSignature<VIDPN_MGR::DISPMODECHANGEREQUEST>'};
+  *(_DWORD *)(a1 + 48) = a2;
+  *(_OWORD *)(a1 + 52) = *a3;
+  *(_OWORD *)(a1 + 68) = a3[1];
+  v9 = *(_OWORD *)((char *)a3 + 28);
+  *(_DWORD *)(a1 + 100) = a5;
+  *(_OWORD *)(a1 + 80) = v9;
+  *(_DWORD *)(a1 + 96) = a4;
+  *(_DWORD *)(a1 + 104) = a6;
+  *(_QWORD *)(a1 + 112) = SharedUserData.TickCountQuad * KeQueryTimeIncrement();
+  v10 = *a8;
+  *(_DWORD *)(a1 + 136) = a7;
+  result = a1;
+  *(_OWORD *)(a1 + 120) = v10;
+  *(_DWORD *)(a1 + 140) = 0;
+  return result;
+}

@@ -1,0 +1,14 @@
+/*
+ * XREFs of ?DxgkUnreferenceDxgAllocation@@YAXPEAVDXGALLOCATION@@@Z
+ * Callers:
+ *     ?DestroyAllocations@DXGDEVICE@@QEAAXPEAVDXGRESOURCE@@HPEAVDXGALLOCATION@@PEAVCOREDEVICEACCESS@@U_D3DDDICB_DESTROYALLOCATION2FLAGS@@@Z
+ *     ?FreeAllocationHandleAndWaitForZeroReferences@ADAPTER_RENDER@@QEAAXPEAVDXGALLOCATION@@PEAVCOREDEVICEACCESS@@@Z
+ *     ?TerminateAllocations@DXGDEVICE@@QEAAXPEAVDXGRESOURCE@@HPEAVDXGALLOCATION@@PEAVCOREDEVICEACCESS@@U_D3DDDICB_DESTROYALLOCATION2FLAGS@@@Z
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall DxgkUnreferenceDxgAllocation(_EX_RUNDOWN_REF *a1)
+{
+  ExReleaseRundownProtection(a1 + 11);
+}

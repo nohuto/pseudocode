@@ -1,0 +1,32 @@
+/*
+ * XREFs of ?efWorldLength@STYLER@@IEAA?AVEFLOAT@@VEVECTORFX@@@Z
+ * Callers:
+ *     ?vNextStyleEvent@STYLER@@QEAAXXZ
+ *     ?vVecSquareCompute@WIDENER@@AEAAXAEAVLINEDATA@@@Z
+ * Callees:
+ *     ?vSqrt@EFLOAT@@QEAAXXZ
+ */
+
+EFLOAT *__fastcall STYLER::efWorldLength(__int64 a1, EFLOAT *a2, __int64 a3)
+{
+  int v4; // ecx
+  float v5; // xmm2_4
+  __int64 v7; // [rsp+40h] [rbp+18h] BYREF
+
+  v7 = a3;
+  EXFORMOBJ::bXform(a1 + 808, (__int64)&v7, (__int64)&v7, 1LL);
+  v4 = HIDWORD(v7);
+  *(_DWORD *)a2 = 0;
+  if ( __PAIR64__(v4, v7) )
+  {
+    v5 = (float)(int)v7;
+    *(float *)a2 = (float)(int)v7;
+    *(float *)a2 = (float)((float)v4 * (float)v4) + (float)(v5 * *(float *)a2);
+    EFLOAT::vSqrt(a2);
+  }
+  else
+  {
+    *(_DWORD *)a2 = FP_0_0;
+  }
+  return a2;
+}

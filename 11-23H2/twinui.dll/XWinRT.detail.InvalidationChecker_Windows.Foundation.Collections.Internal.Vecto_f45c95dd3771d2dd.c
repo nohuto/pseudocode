@@ -1,0 +1,60 @@
+/*
+ * XREFs of ??$Do@V_lambda_27e95974efc0885216481d3b75afcc24_@@V_lambda_741a680451304bec29dc70609604352a_@@@?$InvalidationChecker@V?$Vector@PEAUIUnknown@@U?$DefaultEqualityPredicate@PEAUIUnknown@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUIUnknown@@@3456@U?$VectorOptions@PEAUIUnknown@@$0A@$00$0A@@3456@@Internal@Collections@Foundation@Windows@@UIntVersionTag@XWinRT@@@detail@XWinRT@@QEAAJPEAV?$Vector@PEAUIUnknown@@U?$DefaultEqualityPredicate@PEAUIUnknown@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUIUnknown@@@3456@U?$VectorOptions@PEAUIUnknown@@$0A@$00$0A@@3456@@Internal@Collections@Foundation@Windows@@AEBV_lambda_27e95974efc0885216481d3b75afcc24_@@AEBV_lambda_741a680451304bec29dc70609604352a_@@@Z
+ * Callers:
+ *     ?GetMany@?$SimpleVectorIterator@PEAUIUnknown@@V?$Vector@PEAUIUnknown@@U?$DefaultEqualityPredicate@PEAUIUnknown@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUIUnknown@@@3456@U?$VectorOptions@PEAUIUnknown@@$0A@$00$0A@@3456@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUIUnknown@@@3456@UIntVersionTag@XWinRT@@$00@Internal@Collections@Foundation@Windows@@UEAAJIPEAPEAUIUnknown@@PEAI@Z
+ * Callees:
+ *     ??$AtomicUpdate@V_lambda_10b41875233deb4ac14fe791d3fb68bb_@@V_lambda_741a680451304bec29dc70609604352a_@@@AtomicUpdates@detail@XWinRT@@SAJPEAIAEBV_lambda_10b41875233deb4ac14fe791d3fb68bb_@@AEBV_lambda_741a680451304bec29dc70609604352a_@@@Z
+ *     ??R_lambda_1c843a226581ef40e7941feac8366515_@@QEBA@XZ
+ */
+
+__int64 __fastcall XWinRT::detail::InvalidationChecker<Windows::Foundation::Collections::Internal::Vector<IUnknown *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<IUnknown *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<IUnknown *>,Windows::Foundation::Collections::Internal::VectorOptions<IUnknown *,0,1,0>>,XWinRT::IntVersionTag>::Do<_lambda_27e95974efc0885216481d3b75afcc24_,_lambda_741a680451304bec29dc70609604352a_>(
+        unsigned int *a1,
+        __int64 a2,
+        __int64 *a3,
+        _QWORD **a4)
+{
+  unsigned int v4; // ebx
+  __int64 v8; // rcx
+  __int64 v9; // rax
+  _QWORD **v10; // r8
+  int v11; // eax
+  _QWORD v13[5]; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v14; // [rsp+50h] [rbp+8h] BYREF
+
+  v4 = *a1;
+  if ( (*a1 & 0x80000000) == 0 )
+  {
+    v8 = *a3;
+    v13[0] = &v14;
+    v13[1] = a3[1];
+    v13[2] = a3[2];
+    v9 = a3[3];
+    v10 = (_QWORD **)a3[4];
+    v14 = v8;
+    v13[3] = v9;
+    v11 = XWinRT::detail::AtomicUpdates::AtomicUpdate<_lambda_10b41875233deb4ac14fe791d3fb68bb_,_lambda_741a680451304bec29dc70609604352a_>(
+            (volatile signed __int32 *)(v8 + 72),
+            (__int64)v13,
+            v10);
+    v4 = v11;
+    if ( a1[1] != *(_DWORD *)(a2 + 120) )
+    {
+      *a1 = -2147483636;
+      if ( v11 < 0 )
+      {
+        RoTransformError((unsigned int)v11, 2147483660LL, 0LL);
+      }
+      else
+      {
+        RoOriginateError(2147483660LL, 0LL);
+        _lambda_1c843a226581ef40e7941feac8366515_::operator()(a4);
+      }
+      return (unsigned int)-2147483636;
+    }
+  }
+  else
+  {
+    RoOriginateError(v4, 0LL);
+  }
+  return v4;
+}

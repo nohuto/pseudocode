@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?AddPositionerForView@ShellPositionerManager@@UEAAJPEAUIApplicationView@@W4SHELL_POSITIONER_TYPE@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?ChangePositionerForView@ShellPositionerManager@@AEAAJPEAUIApplicationView@@W4SHELL_POSITIONER_TYPE@@_N@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+__int64 __fastcall ShellPositionerManager::AddPositionerForView(
+        __int64 a1,
+        __int64 (__fastcall ***a2)(ApplicationViewHelpers *, GUID *, __int64 *),
+        unsigned int a3)
+{
+  int v3; // eax
+  unsigned int v4; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  v3 = ShellPositionerManager::ChangePositionerForView(a1 - 88, a2, a3, 0);
+  v4 = v3;
+  if ( v3 < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      287LL,
+      (__int64)"pcshell\\twinui\\shellpositioners\\lib\\shellpositionermanager.cpp",
+      (const char *)(unsigned int)v3);
+  }
+  return v4;
+}

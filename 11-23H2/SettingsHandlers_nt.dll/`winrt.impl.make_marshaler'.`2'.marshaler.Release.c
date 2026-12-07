@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?Release@marshaler@?1??make_marshaler@impl@winrt@@YAHPEAUtype@?$abi@UIUnknown@Foundation@Windows@winrt@@X@34@PEAPEAX@Z@UEAAIXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1marshaler@?1??make_marshaler@impl@winrt@@YAHPEAUtype@?$abi@UIUnknown@Foundation@Windows@winrt@@X@23@PEAPEAX@Z@QEAA@XZ
+ *     ??3@YAXPEAX_K@Z
+ *     ??Fatomic_ref_count@impl@winrt@@QEAAIXZ
+ */
+
+__int64 __fastcall `winrt::impl::make_marshaler'::`2'::marshaler::Release(volatile signed __int32 *Block)
+{
+  unsigned int v2; // edi
+
+  v2 = winrt::impl::atomic_ref_count::operator--(Block + 6);
+  if ( !v2 && Block )
+  {
+    `winrt::impl::make_marshaler'::`2'::marshaler::~marshaler((__int64)Block);
+    operator delete((void *)Block);
+  }
+  return v2;
+}

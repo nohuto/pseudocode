@@ -1,0 +1,43 @@
+/*
+ * XREFs of ?_OnInfoTipReady@CListViewHost@@AEAAXPEAUIItem@@PEBG@Z
+ * Callers:
+ *     ?OnItemChanged@CListViewHost@@UEAAJW4ITEM_CHANGED_TYPE@@PEAUIItem@@PEAUIPropertyKeyStore@@@Z
+ * Callees:
+ *     ?_GetInfoTipText@CListViewHost@@AEAAJPEAUIItem@@PEBGPEAPEAG@Z
+ *     ?_Initialize@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAJPEBG_K@Z
+ *     ?ItemToListViewIndex@CListViewHost@@QEAAHPEAUIItem@@@Z
+ *     __security_check_cookie
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall CListViewHost::_OnInfoTipReady(HWND *this, struct IItem *a2, const unsigned __int16 *a3)
+{
+  int InfoTipText; // eax
+  WCHAR *v6; // rbx
+  const WCHAR *v7; // rcx
+  LPCWCH lpString2; // [rsp+30h] [rbp-58h] BYREF
+  LPARAM lParam[2]; // [rsp+38h] [rbp-50h] BYREF
+  int v10; // [rsp+48h] [rbp-40h]
+  int v11; // [rsp+4Ch] [rbp-3Ch]
+
+  lpString2 = 0LL;
+  InfoTipText = CListViewHost::_GetInfoTipText((CListViewHost *)this, a2, a3, (unsigned __int16 **)&lpString2);
+  v6 = (WCHAR *)lpString2;
+  if ( InfoTipText >= 0 )
+  {
+    v7 = (const WCHAR *)this[101];
+    if ( !v7 || !*v7 || CompareStringOrdinal(v7, -1, lpString2, -1, 1) != 2 )
+    {
+      lParam[0] = 24LL;
+      v11 = 0;
+      v10 = CListViewHost::ItemToListViewIndex((CListViewHost *)this, a2);
+      lParam[1] = (LPARAM)v6;
+      SendMessageW(this[109], 0x10ADu, 0LL, (LPARAM)lParam);
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
+        (__int64)(this + 101),
+        (__int64)v6,
+        0xFFFFFFFFFFFFFFFFuLL);
+    }
+  }
+  CoTaskMemFree(v6);
+}

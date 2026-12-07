@@ -1,0 +1,27 @@
+/*
+ * XREFs of _PnpValidateObjectNameDispatch
+ * Callers:
+ *     _PnpValidateObjectName
+ * Callees:
+ *     _guard_dispatch_icall_no_overrides
+ *     memset_0
+ */
+
+__int64 __fastcall PnpValidateObjectNameDispatch(__int64 a1, __int64 a2, int a3, int a4)
+{
+  __int64 v5; // rbx
+  _DWORD v9[26]; // [rsp+30h] [rbp-68h] BYREF
+
+  v5 = a3;
+  memset_0(v9, 0, 0x40uLL);
+  if ( (_WORD)a4 || (unsigned int)(v5 - 1) > 0xA )
+  {
+    return 3221225485LL;
+  }
+  if ( !*(_QWORD *)(a1 + 8 * v5 + 296) )
+  {
+    return 3221225474LL;
+  }
+  v9[0] = a4;
+  return guard_dispatch_icall_no_overrides(a1, a2, (unsigned int)v5, 1LL, v9);
+}

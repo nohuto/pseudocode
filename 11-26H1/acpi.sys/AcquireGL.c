@@ -1,0 +1,41 @@
+/*
+ * XREFs of AcquireGL
+ * Callers:
+ *     AccFieldUnit
+ *     ParseAcquire
+ * Callees:
+ *     _guard_dispatch_icall
+ *     AcpiDiagTraceAmlError
+ *     LogError
+ *     PrintDebugMessage
+ */
+
+__int64 __fastcall AcquireGL(__int64 a1)
+{
+  unsigned int v1; // ebx
+  unsigned int v3; // eax
+
+  v1 = 0;
+  if ( ghGlobalLock )
+  {
+    v3 = ((__int64 (__fastcall *)(__int64, _QWORD, __int64, __int64 (__fastcall *)(), __int64))ghGlobalLock)(
+           5LL,
+           0LL,
+           qword_14008BAE0,
+           RestartCtxtCallback,
+           a1 + 328);
+    v1 = v3;
+    if ( v3 == 259 )
+    {
+      return 32772;
+    }
+    else if ( v3 )
+    {
+      v1 = -1072431086;
+      LogError(-1072431086);
+      AcpiDiagTraceAmlError(a1, -1072431086);
+      PrintDebugMessage(6u, 0LL, 0LL, 0LL, 0LL);
+    }
+  }
+  return v1;
+}

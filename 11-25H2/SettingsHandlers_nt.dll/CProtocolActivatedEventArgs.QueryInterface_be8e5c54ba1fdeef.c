@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?QueryInterface@CProtocolActivatedEventArgs@@WGA@EAAJAEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?QueryInterface@CProtocolActivatedEventArgs@@UEAAJAEBU_GUID@@PEAPEAX@Z
+ */
+
+__int64 __fastcall CProtocolActivatedEventArgs::QueryInterface(__int64 a1, struct _GUID *a2, void **a3)
+{
+  return CProtocolActivatedEventArgs::QueryInterface((CProtocolActivatedEventArgs *)(a1 - 96), a2, a3);
+}

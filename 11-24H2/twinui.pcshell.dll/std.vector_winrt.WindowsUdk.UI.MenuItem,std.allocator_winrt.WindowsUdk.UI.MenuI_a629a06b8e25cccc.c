@@ -1,0 +1,61 @@
+/*
+ * XREFs of ??$emplace@AEBUMenuItem@UI@WindowsUdk@winrt@@@?$vector@UMenuItem@UI@WindowsUdk@winrt@@V?$allocator@UMenuItem@UI@WindowsUdk@winrt@@@std@@@std@@QEAA?AV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@UMenuItem@UI@WindowsUdk@winrt@@@std@@@std@@@1@V?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@UMenuItem@UI@WindowsUdk@winrt@@@std@@@std@@@1@AEBUMenuItem@UI@WindowsUdk@winrt@@@Z
+ * Callers:
+ *     ?InsertAt@?$vector_base@U?$vector_impl@UMenuItem@UI@WindowsUdk@winrt@@V?$vector@UMenuItem@UI@WindowsUdk@winrt@@V?$allocator@UMenuItem@UI@WindowsUdk@winrt@@@std@@@std@@Usingle_threaded_collection_base@impl@4@@impl@winrt@@UMenuItem@UI@WindowsUdk@3@@winrt@@QEAAXIAEBUMenuItem@UI@WindowsUdk@2@@Z
+ * Callees:
+ *     ??$_Emplace_back_with_unused_capacity@AEBUMenuItem@UI@WindowsUdk@winrt@@@?$vector@UMenuItem@UI@WindowsUdk@winrt@@V?$allocator@UMenuItem@UI@WindowsUdk@winrt@@@std@@@std@@AEAAAEAUMenuItem@UI@WindowsUdk@winrt@@AEBU2345@@Z
+ *     ??$_Emplace_reallocate@AEBUMenuItem@UI@WindowsUdk@winrt@@@?$vector@UMenuItem@UI@WindowsUdk@winrt@@V?$allocator@UMenuItem@UI@WindowsUdk@winrt@@@std@@@std@@AEAAPEAUMenuItem@UI@WindowsUdk@winrt@@QEAU2345@AEBU2345@@Z
+ *     ??1ISnapLayoutManagerExtension@PlatformExtensions@Shell@Internal@Windows@winrt@@QEAA@XZ
+ *     ??4ShellViewCoordinator@Shell@UI@WindowsUdk@winrt@@QEAAAEAU01234@$$QEAU01234@@Z
+ *     ?add_ref@IUnknown@Foundation@Windows@winrt@@AEBAXXZ
+ */
+
+_QWORD *__fastcall std::vector<winrt::WindowsUdk::UI::MenuItem>::emplace<winrt::WindowsUdk::UI::MenuItem const &>(
+        __int64 a1,
+        _QWORD *a2,
+        __int64 *a3,
+        winrt::impl::implements_delegate_base **a4)
+{
+  __int64 *v4; // r15
+  __int64 *v8; // rdi
+  __int64 v9; // rax
+  __int64 *v10; // rcx
+  winrt::impl::implements_delegate_base *v12[2]; // [rsp+28h] [rbp-10h] BYREF
+
+  v4 = *(__int64 **)(a1 + 8);
+  if ( v4 == *(__int64 **)(a1 + 16) )
+  {
+    *a2 = std::vector<winrt::WindowsUdk::UI::MenuItem>::_Emplace_reallocate<winrt::WindowsUdk::UI::MenuItem const &>(
+            (__int64 **)a1,
+            a3,
+            a4);
+  }
+  else
+  {
+    if ( a3 == v4 )
+    {
+      std::vector<winrt::WindowsUdk::UI::MenuItem>::_Emplace_back_with_unused_capacity<winrt::WindowsUdk::UI::MenuItem const &>(
+        a1,
+        a4);
+    }
+    else
+    {
+      v12[0] = *a4;
+      winrt::Windows::Foundation::IUnknown::add_ref(v12);
+      v8 = v4 - 1;
+      v9 = *(v4 - 1);
+      *(v4 - 1) = 0LL;
+      *v4 = v9;
+      *(_QWORD *)(a1 + 8) += 8LL;
+      while ( v8 != a3 )
+      {
+        v10 = v8--;
+        winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(v10, v8);
+      }
+      winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=(a3, (__int64 *)v12);
+      winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)v12);
+    }
+    *a2 = a3;
+  }
+  return a2;
+}

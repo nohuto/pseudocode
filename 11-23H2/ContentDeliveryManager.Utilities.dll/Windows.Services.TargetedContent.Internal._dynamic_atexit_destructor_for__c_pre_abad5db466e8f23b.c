@@ -1,0 +1,16 @@
+/*
+ * XREFs of Windows::Services::TargetedContent::Internal::_dynamic_atexit_destructor_for__c_predicateKindHandlerMap__
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??_M@YAXPEAX_K1P6AX0@Z@Z
+ */
+
+void Windows::Services::TargetedContent::Internal::_dynamic_atexit_destructor_for__c_predicateKindHandlerMap__()
+{
+  `eh vector destructor iterator'(
+    byte_180194560,
+    40LL,
+    4,
+    (void (*)(void *))Windows::Services::TargetedContent::Internal::RegisterTaskHandlerMapping::~RegisterTaskHandlerMapping);
+}

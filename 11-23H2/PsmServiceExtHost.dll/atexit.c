@@ -1,0 +1,15 @@
+/*
+ * XREFs of atexit
+ * Callers:
+ *     wil::details::_dynamic_atexit_destructor_for__g_threadFailureCallbacks__
+ *     wil::details::_dynamic_initializer_for__g_enabledStateManager__
+ *     wil::details::_dynamic_initializer_for__g_featureStateManager__
+ *     wil::details::_dynamic_initializer_for__g_processLocalData__
+ * Callees:
+ *     _onexit_0
+ */
+
+int __cdecl atexit(void (__cdecl *a1)())
+{
+  return (onexit_0((_onexit_t)a1) != 0LL) - 1;
+}

@@ -1,0 +1,14 @@
+/*
+ * XREFs of sub_14073E2C0
+ * Callers:
+ *     sub_14073E2C9
+ * Callees:
+ *     sub_14073E2B7
+ */
+
+// positive sp value has been detected, the output may be wrong!
+__int64 sub_14073E2C0()
+{
+  sub_14073E2B7();
+  return sub_14073E2C9();
+}

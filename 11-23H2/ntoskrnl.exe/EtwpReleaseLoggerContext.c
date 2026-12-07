@@ -1,0 +1,61 @@
+/*
+ * XREFs of EtwpReleaseLoggerContext
+ * Callers:
+ *     AddDecodeGuidToSessions
+ *     EtwpAcquireLoggerContextByLoggerId
+ *     EtwpAcquireLoggerContextByLoggerName
+ *     EtwpAddRegEntryToGroup
+ *     EtwpAdjustSiloTraceBuffers
+ *     EtwpCheckLoggerAccessAndDoRundown
+ *     EtwpEnableBootLoggerRegistryProviders
+ *     EtwpEnableGuid
+ *     EtwpEventTracingCounterSetCallback
+ *     EtwpFixBootLoggers
+ *     EtwpFlushTrace
+ *     EtwpGetCompressionSettings
+ *     EtwpGetDisallowList
+ *     EtwpGetPmcSessions
+ *     EtwpGetSoftRestartInformation
+ *     EtwpGetTraceGuidInfo
+ *     EtwpIncrementTraceFile
+ *     EtwpKsrCallback
+ *     EtwpLookupLoggerIdByName
+ *     EtwpQueryReferenceTime
+ *     EtwpQueryTrace
+ *     EtwpRealtimeConnect
+ *     EtwpRealtimeDisconnectConsumer
+ *     EtwpSetCompressionSettings
+ *     EtwpSetProviderBinaryTracking
+ *     EtwpSetSoftRestartInformation
+ *     EtwpStartLogger
+ *     EtwpStopTrace
+ *     EtwpTracingProvEnableCallback
+ *     EtwpTrackProviderBinary
+ *     EtwpTrackProviderRegistration
+ *     EtwpTransitionToRealtime
+ *     EtwpUpdateDisallowList
+ *     EtwpUpdatePeriodicCaptureState
+ *     EtwpUpdateTrace
+ *     EtwQueryPerformanceTraceInformation
+ *     EtwQueryTraceHandleByLoggerName
+ *     EtwRegisterEventCallback
+ *     EtwSetPerformanceTraceInformation
+ *     EtwShutdown
+ *     NtTraceControl
+ *     SendCaptureStateNotificationsWorker
+ *     WmiQueryTraceInformation
+ * Callees:
+ *     ExReleaseRundownProtectionCacheAwareEx
+ *     KeReleaseMutex
+ */
+
+void __fastcall EtwpReleaseLoggerContext(unsigned int *a1, char a2)
+{
+  if ( a2 )
+  {
+    KeReleaseMutex((PRKMUTEX)(a1 + 158), 0);
+  }
+  ExReleaseRundownProtectionCacheAwareEx(
+    *(PEX_RUNDOWN_REF_CACHE_AWARE *)(*(_QWORD *)(*((_QWORD *)a1 + 137) + 448LL) + 8LL * *a1),
+    1u);
+}

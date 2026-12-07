@@ -1,0 +1,63 @@
+/*
+ * XREFs of AcpiPortarbFindSuitableRange
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall
+ *     AcpiArblibIsAliasedRangeAvailable
+ */
+
+char __fastcall AcpiPortarbFindSuitableRange(__int64 a1, ULONGLONG *a2)
+{
+  ULONGLONG v4; // rdx
+  ULONGLONG v6; // rcx
+  UCHAR AttributeAvailableMask; // bp
+  ULONG Flags; // esi
+  ULONGLONG v9; // r8
+  ULONGLONG v10; // rcx
+
+  v4 = a2[5];
+  if ( *(_QWORD *)(v4 + 16) )
+  {
+    v6 = a2[4];
+    if ( (*(_DWORD *)(v6 + 40) & 0xFFFFFFFD) == 0 || (AttributeAvailableMask = 0, (*(_DWORD *)(v6 + 44) & 1) != 0) )
+    {
+      AttributeAvailableMask = 1;
+    }
+    Flags = *(_DWORD *)(v4 + 36) & 1;
+    while ( 1 )
+    {
+      v9 = a2[3];
+      v10 = a2[2];
+      if ( v10 > v9
+        || RtlFindRange(
+             *(PRTL_RANGE_LIST *)(a1 + 48),
+             v10,
+             v9,
+             *(_QWORD *)(v4 + 16),
+             *(_QWORD *)(v4 + 24),
+             Flags,
+             AttributeAvailableMask,
+             *(PVOID *)(a1 + 328),
+             *(PRTL_CONFLICT_RANGE_CALLBACK *)(a1 + 336),
+             a2) < 0
+        && !(*(unsigned __int8 (__fastcall **)(__int64, ULONGLONG *))(a1 + 272))(a1, a2) )
+      {
+        break;
+      }
+      a2[1] = *a2 - 1 + *(_QWORD *)(a2[5] + 16);
+      if ( AcpiArblibIsAliasedRangeAvailable(a1, (__int128 *)a2) )
+      {
+        return 1;
+      }
+      v4 = a2[5];
+      *a2 += *(_QWORD *)(v4 + 16);
+    }
+    return 0;
+  }
+  else
+  {
+    a2[1] = *a2;
+    return 1;
+  }
+}

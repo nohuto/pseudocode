@@ -1,0 +1,39 @@
+/*
+ * XREFs of ??0_Locinfo@std@@QEAA@PEBD@Z
+ * Callers:
+ *     ?_Getcat@?$ctype@G@std@@SA_KPEAPEBVfacet@locale@2@PEBV42@@Z
+ *     ?_Getcat@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@SA_KPEAPEBVfacet@locale@2@PEBV42@@Z
+ *     ?_Getcat@?$numpunct@G@std@@SA_KPEAPEBVfacet@locale@2@PEBV42@@Z
+ * Callees:
+ *     ??0_Lockit@std@@QEAA@H@Z
+ *     ??0runtime_error@std@@QEAA@PEBD@Z
+ *     ?_Locinfo_ctor@_Locinfo@std@@SAXPEAV12@PEBD@Z
+ *     _CxxThrowException_0
+ */
+
+// Hidden C++ exception states: #wind=7
+std::_Locinfo *__fastcall std::_Locinfo::_Locinfo(std::_Locinfo *this, char *a2)
+{
+  _BYTE pExceptionObject[40]; // [rsp+20h] [rbp-28h] BYREF
+
+  std::_Lockit::_Lockit(this, 0);
+  *((_QWORD *)this + 1) = 0LL;
+  *((_BYTE *)this + 16) = 0;
+  *((_QWORD *)this + 3) = 0LL;
+  *((_BYTE *)this + 32) = 0;
+  *((_QWORD *)this + 5) = 0LL;
+  *((_WORD *)this + 24) = 0;
+  *((_QWORD *)this + 7) = 0LL;
+  *((_WORD *)this + 32) = 0;
+  *((_QWORD *)this + 9) = 0LL;
+  *((_BYTE *)this + 80) = 0;
+  *((_QWORD *)this + 11) = 0LL;
+  *((_BYTE *)this + 96) = 0;
+  if ( !a2 )
+  {
+    std::runtime_error::runtime_error((std::runtime_error *)pExceptionObject, "bad locale name");
+    throw (std::runtime_error *)pExceptionObject;
+  }
+  std::_Locinfo::_Locinfo_ctor((void **)this, a2);
+  return this;
+}

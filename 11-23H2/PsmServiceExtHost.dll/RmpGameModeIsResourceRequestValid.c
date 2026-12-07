@@ -1,0 +1,51 @@
+/*
+ * XREFs of ?RmpGameModeIsResourceRequestValid@@YAEPEAU_RM_SERVICE_GLOBALS@@PEAU_RM_GAME_MODE_RESOURCE_REQUEST@@@Z
+ * Callers:
+ *     ?RmSrvGameModeRegisterPairedAuxiliaryProcess@@YAJPEAU_RM_SERVICE_GLOBALS@@PEAXPEAU_RM_GAME_MODE_RESOURCE_REQUEST@@1K@Z
+ *     ?RmSrvGameModeRegisterProcess@@YAJPEAU_RM_SERVICE_GLOBALS@@PEAXPEAU_RM_GAME_MODE_RESOURCE_REQUEST@@K@Z
+ * Callees:
+ *     ?RmpCpuSetManagerIsGameModeRequestSatisfiable@@YAEPEAU_RM_CPU_SET_MANAGER@@KK_K@Z
+ */
+
+bool __fastcall RmpGameModeIsResourceRequestValid(
+        struct _RM_SERVICE_GLOBALS *a1,
+        struct _RM_GAME_MODE_RESOURCE_REQUEST *a2)
+{
+  int v4; // eax
+  ULONG v5; // eax
+  unsigned int v6; // r8d
+  bool result; // al
+
+  result = 0;
+  if ( *(_DWORD *)a2 == 6 )
+  {
+    v4 = *((_DWORD *)a2 + 8) & 5;
+    if ( v4 != 4
+      && (v4 != 1
+       || !*((_DWORD *)a2 + 1)
+       && !*((_QWORD *)a2 + 1)
+       && *((_DWORD *)a2 + 4) == 10
+       && *((_DWORD *)a2 + 5) == 50
+       && *((_DWORD *)a2 + 6) == 30
+       && (*((_BYTE *)a2 + 32) & 8) == 0) )
+    {
+      v5 = RtlNumberOfSetBitsUlongPtr(*((_QWORD *)a2 + 1));
+      v6 = *((_DWORD *)a2 + 1);
+      if ( v6 >= v5
+        && v6 <= 0x40
+        && RmpCpuSetManagerIsGameModeRequestSatisfiable(
+             (struct _RM_SERVICE_GLOBALS *)((char *)a1 + 680),
+             (*((_DWORD *)a2 + 7) & 0x40) != 0,
+             v6,
+             *((_QWORD *)a2 + 1))
+        && (!*((_BYTE *)a2 + 36) || *((_BYTE *)a2 + 36) == 2 || *((_BYTE *)a2 + 36) == 3 || *((_BYTE *)a2 + 36) == 6)
+        && (unsigned int)(*((_DWORD *)a2 + 4) - 2) <= 8
+        && (unsigned int)(*((_DWORD *)a2 + 5) + *((_DWORD *)a2 + 6)) <= 0x64
+        && (*((_BYTE *)a2 + 28) & 0x18) != 0x18 )
+      {
+        return 1;
+      }
+    }
+  }
+  return result;
+}

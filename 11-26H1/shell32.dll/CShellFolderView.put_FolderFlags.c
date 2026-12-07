@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?put_FolderFlags@CShellFolderView@@UEAAJK@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_CheckState@CShellFolderView@@AEAAJXZ
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CShellFolderView::put_FolderFlags(CShellFolderView *this, unsigned int a2)
+{
+  __int64 v3; // rcx
+  int v4; // ebx
+  __int64 (__fastcall ***v5)(_QWORD, GUID *, __int64 *); // rcx
+  __int64 v7; // [rsp+20h] [rbp-18h] BYREF
+
+  v4 = CShellFolderView::_CheckState(this);
+  if ( v4 >= 0 )
+  {
+    v5 = *(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))(v3 + 120);
+    v7 = 0LL;
+    v4 = (**v5)(v5, &GUID_1af3a467_214f_4298_908e_06b03e0b39f9, &v7);
+    if ( v4 >= 0 )
+    {
+      v4 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD))(*(_QWORD *)v7 + 192LL))(v7, 0xFFFFFFFFLL, a2);
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 16LL))(v7);
+    }
+  }
+  return (unsigned int)v4;
+}

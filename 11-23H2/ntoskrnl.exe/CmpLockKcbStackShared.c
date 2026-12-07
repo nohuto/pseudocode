@@ -1,0 +1,30 @@
+/*
+ * XREFs of CmpLockKcbStackShared
+ * Callers:
+ *     CmCallbackGetKeyObjectID
+ *     CmCallbackGetKeyObjectIDEx
+ *     CmEnumerateValueFromLayeredKey
+ *     CmpEnumerateLayeredKey
+ *     CmpGetSymbolicLinkTarget
+ *     CmpQueryKeySecurity
+ *     CmQueryLayeredKey
+ *     CmQueryMultipleValueForLayeredKey
+ *     CmQueryValueKey
+ *     CmSaveKey
+ *     CmSetValueKey
+ * Callees:
+ *     CmpGetKcbAtLayerHeight
+ *     CmpLockKcbShared
+ */
+
+void __fastcall CmpLockKcbStackShared(__int64 a1)
+{
+  __int16 i; // bx
+  __int64 KcbAtLayerHeight; // rax
+
+  for ( i = 0; i <= *(__int16 *)(a1 + 2); ++i )
+  {
+    KcbAtLayerHeight = CmpGetKcbAtLayerHeight(a1, i);
+    CmpLockKcbShared(KcbAtLayerHeight);
+  }
+}

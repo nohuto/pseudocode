@@ -1,0 +1,153 @@
+/*
+ * XREFs of KxMcheckAlternateReturnDispatchTrap
+ * Callers:
+ *     sub_1407512A0
+ * Callees:
+ *     KiCopyCounters
+ *     KiKernelExit
+ *     KiMcheckAlternateReturn
+ *     KiRestoreDebugRegisterState
+ *     KiSynchronizeUserIsolationDomainEntry
+ *     KiUpdateStibpPairing
+ *     sub_140751644
+ */
+
+// positive sp value has been detected, the output may be wrong!
+void __fastcall KxMcheckAlternateReturnDispatchTrap(__int64 a1, __int64 a2, __int64 a3, __int64 a4, char a5)
+{
+  __int64 v5; // rbp
+  __m128i si128; // xmm0
+  __int64 v8; // rdx
+  struct _KTHREAD *CurrentThread; // rcx
+  struct _KTHREAD *v10; // rcx
+  unsigned __int16 BpbUserSpecCtrl; // ax
+  unsigned __int8 v14; // cf
+  __m128i v17; // [rsp-E8h] [rbp-F8h] BYREF
+
+  *(_BYTE *)(v5 - 85) = 1;
+  if ( (KiTrapFeatures & 8) != 0
+    && ((*(_BYTE *)(v5 + 240) & 1) != 0 || (KiTrapFeatures & 2) != 0 && (*(_DWORD *)(v5 + 248) & 0x40000) != 0) )
+  {
+    __asm { stac }
+  }
+  si128 = _mm_load_si128(MK_FP(__GS__, 35040LL));
+  v17 = si128;
+  MEMORY[0x8B90] = 0LL;
+  if ( _bittest((const signed __int32 *)(v5 + 248), 9u) )
+  {
+    _enable();
+  }
+  KiMcheckAlternateReturn((__int64)&v17);
+  _disable();
+  if ( (KiTrapFeatures & 2) != 0 )
+  {
+    if ( (*(_DWORD *)(v5 + 268) & 0xF00FF) == 0x70001 )
+    {
+      *(_BYTE *)(v5 + 270) &= 0xF0u;
+      *(_BYTE *)(v5 + 270) |= 6u;
+    }
+    *(_DWORD *)(v5 + 264) &= ~0x20000u;
+  }
+  else
+  {
+    if ( (*(_BYTE *)(v5 + 240) & 1) == 0 )
+    {
+      _mm_setcsr(*(_DWORD *)(v5 - 84));
+      if ( (KiTrapFeatures & 0x20) != 0 )
+      {
+        JUMPOUT(0x140751783LL);
+      }
+      __asm { iretq }
+    }
+    if ( (KiTrapFeatures & 8) != 0 )
+    {
+      __asm { stac }
+    }
+    do
+    {
+      while ( 1 )
+      {
+        CurrentThread = KeGetCurrentThread();
+        if ( (CurrentThread->ApcState.UserApcPendingAll & 3) == 0 )
+        {
+          break;
+        }
+        __writecr8(1uLL);
+        _enable();
+        ((void (*)(void))KiInitiateUserApc)();
+        _disable();
+        __writecr8(0LL);
+      }
+    }
+    while ( (CurrentThread->Header.Reserved1 & 0x80u) != 0 && (unsigned int)KiSynchronizeUserIsolationDomainEntry() );
+    if ( (KeGetPcr()->Prcb.PrcbPad12a[2] & 2) != 0 )
+    {
+      KiUpdateStibpPairing(0LL, v8);
+    }
+    if ( (KeGetCurrentThread()->Header.LockNV & 0x8000000) != 0 )
+    {
+      ((void (*)(void))KiRestoreSetContextState)();
+    }
+    v10 = KeGetCurrentThread();
+    if ( (v10->Header.Size & 1) != 0 )
+    {
+      KiCopyCounters((__int64)v10);
+    }
+    if ( *(_WORD *)(v5 + 128) )
+    {
+      KiRestoreDebugRegisterState();
+    }
+    if ( _bittest((const signed __int32 *)&KeGetCurrentThread()->116, 0x16u) )
+    {
+      __asm { rdsspq  rcx }
+      if ( _RCX == KeGetPcr()->Prcb.KernelShadowStackInitial + 8 )
+      {
+        _RCX = KeGetPcr()->Prcb.TransitionShadowStack;
+        __asm
+        {
+          rstorssp qword ptr [rcx]
+          saveprevssp
+        }
+      }
+    }
+    __writegsbyte(0x91Eu, 0);
+    BpbUserSpecCtrl = KeGetPcr()->Prcb.BpbUserSpecCtrl;
+    if ( KeGetPcr()->Prcb.BpbCurrentSpecCtrl != BpbUserSpecCtrl )
+    {
+      __writegsword(0x926u, BpbUserSpecCtrl);
+      __writemsr(0x48u, BpbUserSpecCtrl);
+    }
+    v14 = _bittestandreset16(MK_FP(__GS__, 2328LL), 2u);
+    if ( v14 )
+    {
+      __writemsr(0x49u, 1uLL);
+    }
+    v14 = _bittestandreset16(MK_FP(__GS__, 2328LL), 5u);
+    if ( v14 )
+    {
+      sub_140751644();
+      sub_140751536();
+    }
+    else
+    {
+      _mm_setcsr(*(_DWORD *)(v5 - 84));
+      if ( (KiTrapFeatures & 0x20) != 0 )
+      {
+        JUMPOUT(0x1407516ADLL);
+      }
+      if ( (KiTrapFeatures & 1) == 0 )
+      {
+        if ( (KeGetPcr()->Prcb.BpbState.AllFlags & 0x200) != 0 )
+        {
+          __asm { verw    [rsp-0E8h+arg_100] }
+        }
+        __asm
+        {
+          swapgs
+          iretq
+        }
+      }
+      KiKernelExit(*(_QWORD *)(v5 - 72), *(_QWORD *)(v5 - 64), *(_QWORD *)(v5 - 56), *(_QWORD *)(v5 - 48), a5);
+    }
+  }
+}

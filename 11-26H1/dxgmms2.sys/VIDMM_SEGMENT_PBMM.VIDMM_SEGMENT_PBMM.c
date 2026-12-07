@@ -1,0 +1,22 @@
+/*
+ * XREFs of ??0VIDMM_SEGMENT_PBMM@@QEAA@PEAUVIDMM_PHYSICAL_ADAPTER_PBMM@@GPEBU_DXGK_SEGMENTDESCRIPTOR5@@@Z
+ * Callers:
+ *     InitializePhysicalAdapterSegments
+ * Callees:
+ *     ??0VIDMM_SEGMENT_BASE@@QEAA@PEAUVIDMM_PHYSICAL_ADAPTER@@GPEBU_DXGK_SEGMENTDESCRIPTOR5@@@Z
+ */
+
+VIDMM_SEGMENT_PBMM *__fastcall VIDMM_SEGMENT_PBMM::VIDMM_SEGMENT_PBMM(
+        VIDMM_SEGMENT_PBMM *this,
+        struct VIDMM_PHYSICAL_ADAPTER_PBMM *a2,
+        __int16 a3,
+        const struct _DXGK_SEGMENTDESCRIPTOR5 *a4)
+{
+  VIDMM_SEGMENT_PBMM *v4; // r11
+  VIDMM_SEGMENT_PBMM *result; // rax
+
+  VIDMM_SEGMENT_BASE::VIDMM_SEGMENT_BASE((VIDMM_SEGMENT_PBMM *)((char *)this + 8), a2, a3, a4);
+  result = v4;
+  *(_QWORD *)v4 = &VIDMM_SEGMENT_PBMM::`vftable';
+  return result;
+}

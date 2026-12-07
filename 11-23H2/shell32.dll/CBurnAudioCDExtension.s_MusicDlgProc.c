@@ -1,0 +1,24 @@
+/*
+ * XREFs of ?s_MusicDlgProc@CBurnAudioCDExtension@@CA_JPEAUHWND__@@I_K_J@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_MusicDlgProc@CBurnAudioCDExtension@@AEAA_JPEAUHWND__@@I_K_J@Z
+ */
+
+WPARAM __fastcall CBurnAudioCDExtension::s_MusicDlgProc(HWND hWnd, int a2, __int64 a3, __int64 a4)
+{
+  __int64 v7; // r9
+  IUnknown **WindowLongPtrW; // rax
+
+  if ( a2 == 272 )
+  {
+    SetWindowLongPtrW(hWnd, -21, *(_QWORD *)(a4 + 48));
+    WindowLongPtrW = *(IUnknown ***)(a4 + 48);
+  }
+  else
+  {
+    WindowLongPtrW = (IUnknown **)GetWindowLongPtrW(hWnd, -21);
+  }
+  return CBurnAudioCDExtension::_MusicDlgProc(WindowLongPtrW, hWnd, a2, v7, a4);
+}

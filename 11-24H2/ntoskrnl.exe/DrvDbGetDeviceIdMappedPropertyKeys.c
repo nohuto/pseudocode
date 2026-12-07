@@ -1,0 +1,62 @@
+/*
+ * XREFs of DrvDbGetDeviceIdMappedPropertyKeys
+ * Callers:
+ *     DrvDbDispatchDeviceId
+ * Callees:
+ *     _PnpCtxRegQueryInfoKey
+ *     DrvDbGetCompositeMappedPropertyKeys
+ *     DrvDbOpenDeviceIdRegKey
+ *     ZwClose
+ */
+
+__int64 __fastcall DrvDbGetDeviceIdMappedPropertyKeys(
+        __int64 *a1,
+        __int64 a2,
+        void *a3,
+        __int64 a4,
+        unsigned int a5,
+        unsigned int *a6)
+{
+  unsigned int *v6; // rsi
+  HANDLE v8; // rax
+  int CompositeMappedPropertyKeys; // ebx
+  __int64 v10; // rcx
+  unsigned int v11; // edi
+  HANDLE Handle; // [rsp+40h] [rbp-18h] BYREF
+  int v14; // [rsp+70h] [rbp+18h] BYREF
+
+  v6 = a6;
+  Handle = 0LL;
+  v8 = a3;
+  v14 = 0;
+  *a6 = 0;
+  if ( !a3 )
+  {
+    CompositeMappedPropertyKeys = DrvDbOpenDeviceIdRegKey(a1, a2, 1u, 0, &Handle, 0LL);
+    if ( CompositeMappedPropertyKeys < 0 )
+    {
+      goto LABEL_9;
+    }
+    v8 = Handle;
+  }
+  CompositeMappedPropertyKeys = PnpCtxRegQueryInfoKey((__int64)&v14, v8, 0LL, 0LL, &v14, 0LL, 0LL);
+  if ( CompositeMappedPropertyKeys >= 0 )
+  {
+    v11 = a5;
+    if ( !v14
+      || (CompositeMappedPropertyKeys = DrvDbGetCompositeMappedPropertyKeys(v10, (__int64)off_140E0A440, 3u, a4, a5, v6),
+          CompositeMappedPropertyKeys >= 0) )
+    {
+      if ( v11 < *v6 )
+      {
+        CompositeMappedPropertyKeys = -1073741789;
+      }
+    }
+  }
+LABEL_9:
+  if ( Handle )
+  {
+    ZwClose(Handle);
+  }
+  return (unsigned int)CompositeMappedPropertyKeys;
+}

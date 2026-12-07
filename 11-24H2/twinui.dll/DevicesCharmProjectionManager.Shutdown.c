@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?Shutdown@DevicesCharmProjectionManager@@UEAAXXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1SyncLockCriticalSection@Details@Wrappers@WRL@Microsoft@@QEAA@XZ
+ *     ?CheckAndUnregisterForWnfNotificationsIfNecessaryUnderLock@DevicesCharmProjectionManager@@AEAAXXZ
+ *     WPP_SF_d
+ */
+
+void __fastcall DevicesCharmProjectionManager::Shutdown(DevicesCharmProjectionManager *this)
+{
+  int v2; // r9d
+  _RTL_CRITICAL_SECTION *v3; // [rsp+30h] [rbp+8h] BYREF
+
+  EnterCriticalSection(&DevicesCharmProjectionManager::s_csDevicesCharmProjectionManagerLock);
+  v3 = &DevicesCharmProjectionManager::s_csDevicesCharmProjectionManagerLock;
+  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
+    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
+    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  {
+    WPP_SF_d(
+      *((_QWORD *)WPP_GLOBAL_Control + 12),
+      0x27u,
+      (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids,
+      *((_DWORD *)this + 12));
+  }
+  v2 = *((_DWORD *)this + 12) - 1;
+  *((_DWORD *)this + 12) = v2;
+  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
+    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
+    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  {
+    WPP_SF_d(*((_QWORD *)WPP_GLOBAL_Control + 12), 0x28u, (__int64)&WPP_239ccf8195023ab7a93406cf44abe986_Traceguids, v2);
+  }
+  DevicesCharmProjectionManager::CheckAndUnregisterForWnfNotificationsIfNecessaryUnderLock(this);
+  Microsoft::WRL::Wrappers::Details::SyncLockCriticalSection::~SyncLockCriticalSection(&v3);
+}

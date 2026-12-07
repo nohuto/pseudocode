@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??_GDISPLAY_CALLOUT_ENTRY@@QEAAPEAXI@Z
+ * Callers:
+ *     ?RequestSyncCallout@DXGDISPLAYCALLOUTQUEUE@@QEAAJPEAUDISPLAY_CALLOUT_ENTRY@@_K@Z
+ *     DxgkProcessDisplayCalloutBatch
+ * Callees:
+ *     ??1DISPLAY_CALLOUT_ENTRY@@QEAA@XZ
+ *     ??3?$DXGQUOTAALLOCATOR@$0BAA@$0GNGCEDEG@@@SAXPEAX@Z
+ */
+
+DISPLAY_CALLOUT_ENTRY *__fastcall DISPLAY_CALLOUT_ENTRY::`scalar deleting destructor'(DISPLAY_CALLOUT_ENTRY *this)
+{
+  DISPLAY_CALLOUT_ENTRY::~DISPLAY_CALLOUT_ENTRY(this);
+  DXGQUOTAALLOCATOR<256,1835156294>::operator delete(this);
+  return this;
+}

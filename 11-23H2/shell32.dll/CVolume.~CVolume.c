@@ -1,0 +1,26 @@
+/*
+ * XREFs of ??1CVolume@@QEAA@XZ
+ * Callers:
+ *     ??_GCVolume@@QEAAPEAXI@Z
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CVolume::~CVolume(CVolume *this)
+{
+  __int64 v2; // rax
+
+  DeleteCriticalSection((LPCRITICAL_SECTION)((char *)this + 192));
+  LocalFree(*((HLOCAL *)this + 14));
+  LocalFree(*((HLOCAL *)this + 1));
+  LocalFree(*((HLOCAL *)this + 15));
+  LocalFree(*((HLOCAL *)this + 18));
+  LocalFree(*((HLOCAL *)this + 19));
+  LocalFree(*((HLOCAL *)this + 20));
+  LocalFree(*((HLOCAL *)this + 21));
+  LocalFree(*((HLOCAL *)this + 22));
+  LocalFree(*((HLOCAL *)this + 16));
+  LocalFree(*((HLOCAL *)this + 29));
+  v2 = Global_WindowsStorage_Untyped_MountPoint();
+  --*(_DWORD *)(v2 + 1464);
+}

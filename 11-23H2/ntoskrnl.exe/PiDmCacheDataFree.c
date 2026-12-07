@@ -1,0 +1,33 @@
+/*
+ * XREFs of PiDmCacheDataFree
+ * Callers:
+ *     PiDmObjectProcessPropertyChange
+ *     PiDmObjectRelease
+ *     PiDmObjectUpdateCachedObjectProperty
+ * Callees:
+ *     ExFreePoolWithTag
+ *     PiDmObjectRelease
+ */
+
+__int64 __fastcall PiDmCacheDataFree(__int64 a1)
+{
+  int v2; // ecx
+  __int64 result; // rax
+
+  v2 = *(_DWORD *)a1 - 5;
+  if ( v2 )
+  {
+    if ( v2 == 1 )
+    {
+      PiDmObjectRelease(*(PVOID *)(a1 + 16));
+    }
+  }
+  else
+  {
+    ExFreePoolWithTag(*(PVOID *)(a1 + 16), 'ZpnP');
+  }
+  result = 0LL;
+  *(_OWORD *)a1 = 0LL;
+  *(_QWORD *)(a1 + 16) = 0LL;
+  return result;
+}

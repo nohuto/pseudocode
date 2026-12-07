@@ -1,0 +1,49 @@
+/*
+ * XREFs of BfeWstrValidate
+ * Callers:
+ *     BfeIPsecIdValidate
+ * Callees:
+ *     StringCchLengthW
+ *     WfpReportError
+ *     WfpReportSysErrorAsNtStatus
+ */
+
+__int64 __fastcall BfeWstrValidate(const wchar_t *a1)
+{
+  __int64 v1; // rbx
+  __int64 v2; // rcx
+  __int64 v3; // r11
+  size_t i; // rdx
+  int v5; // r8d
+  __int64 v6; // rax
+  size_t pcchLength; // [rsp+38h] [rbp+10h] BYREF
+
+  v1 = 0LL;
+  pcchLength = 0LL;
+  if ( StringCchLengthW(a1, 0x100000uLL, &pcchLength) < 0 )
+  {
+LABEL_9:
+    v6 = WfpReportSysErrorAsNtStatus(v2, "BfeWstrValidate", -1071513547);
+    v1 = v6;
+    if ( v6 )
+    {
+      WfpReportError(v6, "BfeWstrValidate");
+    }
+  }
+  else
+  {
+    for ( i = 0LL; i < pcchLength; ++i )
+    {
+      v2 = *(unsigned __int16 *)(v3 + 2 * i);
+      if ( (unsigned int)v2 <= 0x1F && (v5 = -9729, _bittest(&v5, v2)) || (unsigned __int16)v2 >= 0xD800u )
+      {
+        LOWORD(v2) = v2 + 0x2000;
+        if ( (unsigned __int16)v2 > 0x1FFDu )
+        {
+          goto LABEL_9;
+        }
+      }
+    }
+  }
+  return v1;
+}

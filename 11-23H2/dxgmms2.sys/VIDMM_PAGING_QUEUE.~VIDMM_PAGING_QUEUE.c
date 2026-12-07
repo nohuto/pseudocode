@@ -1,0 +1,13 @@
+/*
+ * XREFs of ??1VIDMM_PAGING_QUEUE@@QEAA@XZ
+ * Callers:
+ *     ??1VIDMM_DEVICE_PAGING_QUEUE@@QEAA@XZ
+ *     ??_GVIDMM_PAGING_QUEUE@@QEAAPEAXI@Z
+ * Callees:
+ *     ?Destroy@VIDMM_PAGING_QUEUE@@QEAAXXZ
+ */
+
+void __fastcall VIDMM_PAGING_QUEUE::~VIDMM_PAGING_QUEUE(struct _LIST_ENTRY *this)
+{
+  VIDMM_PAGING_QUEUE::Destroy(this);
+}

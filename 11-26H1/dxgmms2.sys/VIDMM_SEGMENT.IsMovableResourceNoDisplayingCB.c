@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?IsMovableResourceNoDisplayingCB@VIDMM_SEGMENT@@SA_NPEBUVIDMM_PHYSICAL_ALLOC_LEGACY@@@Z
+ * Callers:
+ *     ?ReserveOutsideRangeNoDisplayingCB@VIDMM_SEGMENT@@QEAAJPEAUVIDMM_PHYSICAL_ALLOC_LEGACY@@PEA_NPEAX@Z
+ *     ?RestoreResourceCB@VIDMM_SEGMENT@@QEAAJPEAUVIDMM_PHYSICAL_ALLOC_LEGACY@@PEA_NPEAX@Z
+ *     ?SaveResourceCB@VIDMM_SEGMENT@@QEAAJPEAUVIDMM_PHYSICAL_ALLOC_LEGACY@@PEA_NPEAX@Z
+ *     ?VidMmiIsSaveableResource@@YA_NPEBUVIDMM_PHYSICAL_ALLOC_LEGACY@@@Z
+ * Callees:
+ *     ?HasOutstandingPresentReferences@VIDMM_GLOBAL_ALLOC_NONPAGED@@QEBA_NXZ
+ *     ?IsMovableResourceCB@VIDMM_SEGMENT@@SA_NPEBUVIDMM_PHYSICAL_ALLOC_LEGACY@@@Z
+ */
+
+bool __fastcall VIDMM_SEGMENT::IsMovableResourceNoDisplayingCB(const struct VIDMM_PHYSICAL_ALLOC_LEGACY *a1)
+{
+  const struct VIDMM_PHYSICAL_ALLOC_LEGACY *v1; // r9
+
+  return !VIDMM_GLOBAL_ALLOC_NONPAGED::HasOutstandingPresentReferences(*(VIDMM_GLOBAL_ALLOC_NONPAGED **)(*(_QWORD *)a1 + 392LL))
+      && VIDMM_SEGMENT::IsMovableResourceCB(v1);
+}

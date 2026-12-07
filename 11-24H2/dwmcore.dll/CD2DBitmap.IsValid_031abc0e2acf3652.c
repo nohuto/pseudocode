@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?IsValid@CD2DBitmap@@WEI@EBAJXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?IsValid@CD2DBitmap@@UEBAJXZ
+ */
+
+__int64 __fastcall CD2DBitmap::IsValid(__int64 a1)
+{
+  return CD2DBitmap::IsValid((CD2DBitmap *)(a1 - 72));
+}

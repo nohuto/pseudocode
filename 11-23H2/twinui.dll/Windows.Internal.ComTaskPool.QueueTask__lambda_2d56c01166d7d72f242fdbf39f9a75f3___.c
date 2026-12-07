@@ -1,0 +1,42 @@
+/*
+ * XREFs of Windows::Internal::ComTaskPool::QueueTask__lambda_2d56c01166d7d72f242fdbf39f9a75f3___
+ * Callers:
+ *     ?UnAuthenticate@CAuthenticationManager@@QEAAJXZ
+ * Callees:
+ *     ??0?$RuntimeClass@U?$RuntimeClassFlags@$01@WRL@Microsoft@@UIComPoolTask@Internal@Windows@@@WRL@Microsoft@@QEAA@XZ
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ?InternalRelease@?$ComPtr@UIComPoolTask@Internal@Windows@@@WRL@Microsoft@@IEAAKXZ
+ */
+
+__int64 __fastcall Windows::Internal::ComTaskPool::QueueTask__lambda_2d56c01166d7d72f242fdbf39f9a75f3___(
+        __int64 a1,
+        __int64 a2,
+        unsigned int a3,
+        _QWORD *a4)
+{
+  _QWORD *v6; // rax
+  _QWORD *v7; // rbx
+  unsigned int v8; // ebx
+  __int64 v10[3]; // [rsp+30h] [rbp-18h] BYREF
+
+  v6 = operator new(0x18uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v7 = v6;
+  if ( v6 )
+  {
+    Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>((__int64)v6);
+    v7[2] = 0LL;
+    if ( v7 + 2 != a4 )
+    {
+      v7[2] = *a4;
+      *a4 = 0LL;
+    }
+    *v7 = off_18045F5A8;
+  }
+  else
+  {
+    v7 = 0LL;
+  }
+  v8 = SHTaskPoolQueueTask(3LL, 2LL, a3, 0LL, (__int64)v7, 0LL, v7);
+  Microsoft::WRL::ComPtr<Windows::Internal::IComPoolTask>::InternalRelease(v10);
+  return v8;
+}

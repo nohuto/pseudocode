@@ -1,0 +1,54 @@
+/*
+ * XREFs of ?Init@CAutoComplete@@UEAAJPEAUHWND__@@PEAUIUnknown@@PEBG2@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$SafeRelease@VCACJobManager@@@@YAXPEAPEAVCACJobManager@@@Z
+ *     ?_CommonInit@CAutoComplete@@IEAAJPEAUHWND__@@PEBG1@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CAutoComplete::Init(CACJobManager **this, HWND a2, struct IUnknown *a3, char *a4, char *a5)
+{
+  int v7; // edi
+  CACJobManager *v8; // rbx
+  HANDLE MutexW; // rax
+
+  v7 = -2147024809;
+  if ( a2 )
+  {
+    if ( a3 )
+    {
+      v7 = CAutoComplete::_CommonInit((CAutoComplete *)this, a2, a4, a5);
+      if ( v7 >= 0 )
+      {
+        if ( this[147] )
+        {
+          return (unsigned int)-2147418113;
+        }
+        else
+        {
+          v7 = ((__int64 (__fastcall *)(struct IUnknown *, GUID *))a3->lpVtbl->QueryInterface)(
+                 a3,
+                 &GUID_00000101_0000_0000_c000_000000000046);
+          if ( v7 >= 0 )
+          {
+            ((void (__fastcall *)(struct IUnknown *, GUID *, CACJobManager **))a3->lpVtbl->QueryInterface)(
+              a3,
+              &GUID_77a130b0_94fd_11d0_a544_00c04fd7d062,
+              this + 148);
+            v8 = this[9];
+            MutexW = CreateMutexW(0LL, 0, 0LL);
+            *((_QWORD *)v8 + 5) = MutexW;
+            if ( !MutexW )
+            {
+              SafeRelease<CACJobManager>(this + 9);
+              return (unsigned int)-2147467259;
+            }
+          }
+        }
+      }
+    }
+  }
+  return (unsigned int)v7;
+}

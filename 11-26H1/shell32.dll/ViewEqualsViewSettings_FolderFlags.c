@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?ViewEqualsViewSettings_FolderFlags@@YAHPEAUIFolderView2@@PEAUITopViewDescription@@@Z
+ * Callers:
+ *     ?ViewEqualsViewSettings@@YAHPEAUIFolderView2@@PEAUITopViewDescription@@@Z
+ * Callees:
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall ViewEqualsViewSettings_FolderFlags(struct IFolderView2 *a1, struct ITopViewDescription *a2)
+{
+  struct IFolderView2Vtbl *lpVtbl; // rax
+  unsigned int v4; // ebx
+  int v6; // [rsp+20h] [rbp-28h] BYREF
+  int v7; // [rsp+24h] [rbp-24h] BYREF
+  int v8; // [rsp+28h] [rbp-20h] BYREF
+
+  lpVtbl = a1->lpVtbl;
+  v7 = 0;
+  v4 = 1;
+  v8 = 0;
+  v6 = 0;
+  if ( ((int (__fastcall *)(struct IFolderView2 *, int *))lpVtbl->GetCurrentFolderFlags)(a1, &v7) >= 0
+    && (*(int (__fastcall **)(struct ITopViewDescription *, int *, int *))(*(_QWORD *)a2 + 56LL))(a2, &v8, &v6) >= 0 )
+  {
+    return (v7 & 0x20000) == (v6 & 0x20000);
+  }
+  return v4;
+}

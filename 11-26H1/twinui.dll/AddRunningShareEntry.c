@@ -1,0 +1,87 @@
+/*
+ * XREFs of ?AddRunningShareEntry@@YAJAEBU_GUID@@PEAUSHARING_ACTIVATION_INFO@@KKPEAUHWND__@@$$QEAVAgileGitPtr@@33@Z
+ * Callers:
+ *     ?InvokeProximitySharing@CProximityShareOperation@@QEAAJKPEAUSHARING_ACTIVATION_INFO@@PEAUIPopupBase@@PEAK@Z
+ *     ?OnWindowHosted@CDataTransferBrokerCallbacks@@UEAAXPEAUHWND__@@@Z
+ * Callees:
+ *     ?CreateRunningShareInfo@@YAJAEBU_GUID@@PEAUSHARING_ACTIVATION_INFO@@KKPEAURUNNING_SHARE_INFO@@@Z
+ *     ?FreeRunningShareInfo@@YAXPEAURUNNING_SHARE_INFO@@@Z
+ *     ?GetRunningShareManager@@YAJPEAPEAUIRunningShareManager@@@Z
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     memset_0
+ */
+
+__int64 __fastcall AddRunningShareEntry(
+        struct _GUID *a1,
+        struct SHARING_ACTIVATION_INFO *a2,
+        int a3,
+        int a4,
+        __int64 a5,
+        __int64 a6,
+        __int64 a7,
+        __int64 a8)
+{
+  int RunningShareInfo; // ebx
+  struct IRunningShareManager *v13; // rbx
+  __int64 (__fastcall *v14)(struct IRunningShareManager *, SID *, GUID *, __int64 *); // rdi
+  __int64 v15; // rbx
+  __int64 (__fastcall *v16)(__int64, LPVOID *, __int64, __int64, __int64, __int64, __int64 *); // rdi
+  struct IRunningShareManager *ppv; // [rsp+40h] [rbp-79h] BYREF
+  __int64 v19; // [rsp+48h] [rbp-71h] BYREF
+  __int64 v20; // [rsp+50h] [rbp-69h] BYREF
+  __int64 v21; // [rsp+58h] [rbp-61h]
+  LPVOID v22[10]; // [rsp+60h] [rbp-59h] BYREF
+
+  v21 = a8;
+  memset_0(v22, 0, 0x48uLL);
+  RunningShareInfo = CreateRunningShareInfo(a1, a2, a3, a4, (struct RUNNING_SHARE_INFO *)v22);
+  if ( RunningShareInfo >= 0 )
+  {
+    v20 = 0LL;
+    ppv = 0LL;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppv);
+    RunningShareInfo = CoCreateInstance(
+                         &CLSID_ImmersiveShell,
+                         0LL,
+                         0x404u,
+                         &GUID_6d5140c1_7436_11ce_8034_00aa006009fa,
+                         (LPVOID *)&ppv);
+    if ( RunningShareInfo >= 0 )
+    {
+      v13 = ppv;
+      v19 = 0LL;
+      v14 = *(__int64 (__fastcall **)(struct IRunningShareManager *, SID *, GUID *, __int64 *))(*(_QWORD *)ppv + 24LL);
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v19);
+      RunningShareInfo = v14(v13, &SID_SharePlatformCore, &GUID_e68c220a_7960_4376_8dcf_52abfdf0df25, &v19);
+      if ( RunningShareInfo >= 0 )
+      {
+        v15 = v19;
+        v16 = *(__int64 (__fastcall **)(__int64, LPVOID *, __int64, __int64, __int64, __int64, __int64 *))(*(_QWORD *)v19 + 32LL);
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v20);
+        RunningShareInfo = v16(v15, v22, a5, a6, a7, v21, &v20);
+      }
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v19);
+    }
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&ppv);
+    if ( RunningShareInfo >= 0 )
+    {
+      ppv = 0LL;
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppv);
+      if ( (int)GetRunningShareManager(&ppv) >= 0 )
+      {
+        (*(void (__fastcall **)(struct IRunningShareManager *, struct _GUID *, _QWORD, __int64))(*(_QWORD *)ppv + 40LL))(
+          ppv,
+          a1,
+          *((unsigned int *)a2 + 2),
+          v20);
+      }
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppv);
+    }
+    FreeRunningShareInfo(v22);
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v20);
+  }
+  return (unsigned int)RunningShareInfo;
+}

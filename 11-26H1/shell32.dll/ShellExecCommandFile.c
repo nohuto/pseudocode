@@ -1,0 +1,42 @@
+/*
+ * XREFs of ShellExecCommandFile
+ * Callers:
+ *     ?DDE_ShellFile@@YAHPEBGPEBIPEAU_DDECONV@@@Z
+ *     ?Execute@CScfFileExecute@@UEAAJXZ
+ * Callees:
+ *     ?SFC_TrayCommand@@YAXPEBG@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     SHGetPrivateProfileInt
+ */
+
+int __fastcall ShellExecCommandFile(const ITEMIDLIST *a1)
+{
+  int result; // eax
+  __int64 v2; // rdx
+  __int64 v3; // rcx
+  __int64 v4; // r8
+  __int64 v5; // r9
+  int v6; // edx
+  int i; // ecx
+  WCHAR pszPath[264]; // [rsp+30h] [rbp-228h] BYREF
+
+  result = SHGetPathFromIDListEx(a1, pszPath, 0x104u, 0);
+  if ( result )
+  {
+    result = SHGetPrivateProfileInt(v3, v2, v4, v5, (__int64)pszPath);
+    v6 = result;
+    if ( result )
+    {
+      for ( i = 0; !i; i = 1 )
+      {
+        result = 0;
+        if ( v6 == unk_18060C908 )
+        {
+          return ((__int64 (__fastcall *)(WCHAR *))funcs_180410578)(pszPath);
+        }
+      }
+    }
+  }
+  return result;
+}

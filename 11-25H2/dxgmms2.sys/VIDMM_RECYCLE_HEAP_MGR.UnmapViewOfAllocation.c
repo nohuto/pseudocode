@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?UnmapViewOfAllocation@VIDMM_RECYCLE_HEAP_MGR@@UEAAXPEAUVIDMM_HEAP_ALLOC@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0DXGAUTOMUTEX@@QEAA@QEAVDXGFASTMUTEX@@E@Z
+ *     ??1DXGAUTOMUTEX@@QEAA@XZ
+ *     ?Acquire@DXGAUTOMUTEX@@QEAAXXZ
+ *     ?Unmap@VIDMM_RECYCLE_MULTIRANGE@@QEAAXXZ
+ */
+
+void __fastcall VIDMM_RECYCLE_HEAP_MGR::UnmapViewOfAllocation(
+        VIDMM_RECYCLE_HEAP_MGR *this,
+        struct VIDMM_HEAP_ALLOC *a2)
+{
+  _BYTE v3[24]; // [rsp+20h] [rbp-18h] BYREF
+
+  DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v3, (VIDMM_RECYCLE_HEAP_MGR *)((char *)this + 1328), 1);
+  DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v3);
+  VIDMM_RECYCLE_MULTIRANGE::Unmap(a2);
+  DXGAUTOMUTEX::~DXGAUTOMUTEX((DXGAUTOMUTEX *)v3);
+}

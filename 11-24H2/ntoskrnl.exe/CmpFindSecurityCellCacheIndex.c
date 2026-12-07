@@ -1,0 +1,60 @@
+/*
+ * XREFs of CmpFindSecurityCellCacheIndex
+ * Callers:
+ *     CmpAddSecurityCellToCache
+ *     CmpAssignSecurityToKcb
+ *     CmpCopyKeyPartial
+ *     CmpCreateChild
+ *     CmpCreateKeyControlBlock
+ *     CmpIncrementCachedSecurityRefcount
+ *     CmpLightWeightCommitAddKeyUoW
+ *     CmpLightWeightCommitSetSecDescUoW
+ *     CmpRebuildKcbCacheFromNode
+ *     CmpRemoveFromSecurityCache
+ *     CmpSetSecurityDescriptorInfo
+ *     CmpSyncKeyValues
+ *     CmpUndoDeleteKeyForTrans
+ *     CmpValidateHiveSecurityDescriptors
+ * Callees:
+ *     RtlFindLowerBoundInSortedArray
+ */
+
+char __fastcall CmpFindSecurityCellCacheIndex(__int64 a1, int a2, _DWORD *a3)
+{
+  unsigned __int64 v3; // r9
+  __int64 v6; // r8
+  char result; // al
+  _DWORD *LowerBoundInSortedArray; // rax
+  unsigned __int64 v9; // rdx
+  int v10; // [rsp+48h] [rbp+10h] BYREF
+
+  v10 = a2;
+  v3 = *(unsigned int *)(a1 + 1872);
+  if ( !(_DWORD)v3 )
+  {
+    *a3 = 0;
+    return 0;
+  }
+  v6 = *(int *)(a1 + 1880);
+  if ( (int)v6 >= 0 && (unsigned int)v6 < (unsigned int)v3 && *(_DWORD *)(*(_QWORD *)(a1 + 1888) + 16 * v6) == a2 )
+  {
+    *a3 = v6;
+    return 1;
+  }
+  LowerBoundInSortedArray = (_DWORD *)RtlFindLowerBoundInSortedArray(
+                                        &v10,
+                                        *(_QWORD *)(a1 + 1888),
+                                        v3,
+                                        16LL,
+                                        CmpSearchSecurityCellCache);
+  v9 = ((unsigned __int64)LowerBoundInSortedArray - *(_QWORD *)(a1 + 1888)) >> 4;
+  if ( (unsigned int)v9 >= *(_DWORD *)(a1 + 1872) || *LowerBoundInSortedArray != v10 )
+  {
+    *a3 = v9;
+    return 0;
+  }
+  *(_DWORD *)(a1 + 1880) = v9;
+  result = 1;
+  *a3 = v9;
+  return result;
+}

@@ -1,0 +1,19 @@
+/*
+ * XREFs of HalpTimerInitializeVpptClockTimer
+ * Callers:
+ *     HalpAcpiPostSleep
+ * Callees:
+ *     HalpVpptInitializePhysicalTimer
+ */
+
+__int64 HalpTimerInitializeVpptClockTimer()
+{
+  __int64 result; // rax
+
+  result = HalpClockTimer;
+  if ( *(_DWORD *)(HalpClockTimer + 228) == 12 )
+  {
+    return HalpVpptInitializePhysicalTimer();
+  }
+  return result;
+}

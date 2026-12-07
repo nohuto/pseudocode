@@ -1,0 +1,20 @@
+/*
+ * XREFs of ??_ECTextSizeSetting@DataModel@SystemSettings@@UEAAPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1CTextSizeSetting@DataModel@SystemSettings@@UEAA@XZ
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z
+ */
+
+SystemSettings::DataModel::CTextSizeSetting *__fastcall SystemSettings::DataModel::CTextSizeSetting::`vector deleting destructor'(
+        SystemSettings::DataModel::CTextSizeSetting *this,
+        char a2)
+{
+  SystemSettings::DataModel::CTextSizeSetting::~CTextSizeSetting(this);
+  if ( (a2 & 1) != 0 )
+  {
+    operator delete(this);
+  }
+  return this;
+}

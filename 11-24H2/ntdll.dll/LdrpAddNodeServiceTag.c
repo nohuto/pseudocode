@@ -1,0 +1,46 @@
+/*
+ * XREFs of LdrpAddNodeServiceTag
+ * Callers:
+ *     LdrpAddNodeServiceTag
+ *     LdrpPrepareModuleForExecution
+ * Callees:
+ *     LdrpAddNodeServiceTag
+ *     RtlAllocateHeap
+ */
+
+void __fastcall LdrpAddNodeServiceTag(__int64 a1, unsigned int a2)
+{
+  __int64 *i; // rax
+  _DWORD *Heap; // rax
+  _QWORD *v6; // rdi
+  _QWORD *v7; // rbx
+
+  if ( *(_DWORD *)(a1 + 24) != -1 && (*(_BYTE *)(*(_QWORD *)a1 - 56LL) & 0x20) == 0 )
+  {
+    for ( i = *(__int64 **)(a1 + 16); i; i = (__int64 *)*i )
+    {
+      if ( *((_DWORD *)i + 2) == a2 )
+      {
+        return;
+      }
+    }
+    Heap = RtlAllocateHeap(LdrpHeap, 0, 0x10uLL);
+    if ( Heap )
+    {
+      Heap[2] = a2;
+      *(_QWORD *)Heap = *(_QWORD *)(a1 + 16);
+      v6 = *(_QWORD **)(a1 + 40);
+      *(_QWORD *)(a1 + 16) = Heap;
+      if ( v6 )
+      {
+        v7 = v6;
+        do
+        {
+          v7 = (_QWORD *)*v7;
+          LdrpAddNodeServiceTag(v7[1], a2);
+        }
+        while ( v7 != v6 );
+      }
+    }
+  }
+}

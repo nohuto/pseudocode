@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?DestroyScreenSaverDesktop@CSession@@QEAAXXZ
+ * Callers:
+ *     ?WLGeneric_TimeoutHandler_Locked_Execute@@YAKPEAU_StateMachineCallContext@@@Z
+ *     ?WLGeneric_TimeoutHandler_Welcome_Execute@@YAKPEAU_StateMachineCallContext@@@Z
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CSession::DestroyScreenSaverDesktop(CSession *this)
+{
+  HDESK v2; // rcx
+
+  v2 = (HDESK)*((_QWORD *)this + 17);
+  if ( v2 )
+  {
+    if ( CloseDesktop(v2) )
+    {
+      *((_QWORD *)this + 17) = 0LL;
+    }
+  }
+}

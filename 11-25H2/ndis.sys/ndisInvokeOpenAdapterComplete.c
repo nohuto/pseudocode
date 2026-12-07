@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?ndisInvokeOpenAdapterComplete@@_Y2PAGE@@AXPEAU_NDIS_OPEN_BLOCK@@H@Z
+ * Callers:
+ *     ?ndisOpenAdapterLegacyProtocol@@YAXPEAH0PEAPEAXPEAIPEAW4_NDIS_MEDIUM@@IPEAX4PEAU_UNICODE_STRING@@IPEAU_STRING@@0@Z
+ * Callees:
+ *     _guard_dispatch_icall
+ *     WPP_RECORDER_SF_qq
+ *     WPP_RECORDER_SF_qql
+ */
+
+void __fastcall ndisInvokeOpenAdapterComplete(struct _NDIS_OPEN_BLOCK *a1, int a2)
+{
+  _NDIS_PROTOCOL_BLOCK *ProtocolHandle; // rdi
+
+  ProtocolHandle = a1->ProtocolHandle;
+  if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  {
+    WPP_RECORDER_SF_qql(
+      WPP_GLOBAL_Control->AutoLogContext,
+      4u,
+      6u,
+      0x64u,
+      (LPGUID)&WPP_9d416d0b372b3a6021f45ff96d953a7d_Traceguids,
+      ProtocolHandle,
+      a1,
+      a2);
+  }
+  ProtocolHandle->OpenAdapterCompleteHandlerEx(a1->ProtocolBindingContext, a2);
+  if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  {
+    WPP_RECORDER_SF_qq(
+      WPP_GLOBAL_Control->AutoLogContext,
+      4u,
+      6u,
+      0x65u,
+      (LPGUID)&WPP_9d416d0b372b3a6021f45ff96d953a7d_Traceguids,
+      ProtocolHandle,
+      a1);
+  }
+}

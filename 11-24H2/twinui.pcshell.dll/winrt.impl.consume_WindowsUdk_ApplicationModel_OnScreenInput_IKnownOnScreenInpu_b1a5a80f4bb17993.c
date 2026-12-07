@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?Other@?$consume_WindowsUdk_ApplicationModel_OnScreenInput_IKnownOnScreenInputUriSchemesStatics@UIKnownOnScreenInputUriSchemesStatics@OnScreenInput@ApplicationModel@WindowsUdk@winrt@@@impl@winrt@@QEBA@XZ
+ * Callers:
+ *     ?GetForLaunchUri@LaunchUriData@implementation@Shell@Internal@Windows@winrt@@SA?AV?$unique_ptr@ULaunchUriData@implementation@Shell@Internal@Windows@winrt@@U?$default_delete@ULaunchUriData@implementation@Shell@Internal@Windows@winrt@@@std@@@std@@AEBUUri@Foundation@56@@Z
+ *     ?GetTargetAppExtensionDetails@CopilotHotkeyManager@@AEAA?AUTargetAppExtensionDetails@@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@Z
+ *     ?Other@KnownOnScreenInputUriSchemes@OnScreenInput@ApplicationModel@WindowsUdk@winrt@@SA@XZ
+ *     ?SchemaNameAreRegisteredProtocol@CopilotHotkeyManager@@AEAA_NAEBUTargetAppExtensionDetails@@@Z
+ * Callees:
+ *     ?throw_hresult@winrt@@YAXUhresult@1@AEBUslim_source_location@impl@1@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+_QWORD *__fastcall winrt::impl::consume_WindowsUdk_ApplicationModel_OnScreenInput_IKnownOnScreenInputUriSchemesStatics<winrt::WindowsUdk::ApplicationModel::OnScreenInput::IKnownOnScreenInputUriSchemesStatics>::Other(
+        __int64 *a1,
+        _QWORD *a2)
+{
+  __int64 v2; // rcx
+  signed int v4; // eax
+  __int64 v5; // r8
+  unsigned int v7; // [rsp+28h] [rbp-20h] BYREF
+  __int128 v8; // [rsp+30h] [rbp-18h]
+  __int64 v9; // [rsp+50h] [rbp+8h] BYREF
+
+  v2 = *a1;
+  v9 = 0LL;
+  v7 = 0;
+  v8 = 0LL;
+  v4 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v2 + 136LL))(v2, &v9);
+  if ( v4 < 0 )
+  {
+    winrt::throw_hresult(v4, &v7, v5);
+  }
+  *a2 = v9;
+  return a2;
+}

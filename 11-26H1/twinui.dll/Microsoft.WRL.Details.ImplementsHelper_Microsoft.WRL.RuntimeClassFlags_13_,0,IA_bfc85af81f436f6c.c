@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?CanCastTo@?$ImplementsHelper@U?$RuntimeClassFlags@$0N@@WRL@Microsoft@@$0A@UIActivationFactory@@UIAlarmApplicationManagerStatics@Background@ApplicationModel@Windows@@VNil@Details@23@V9Details@23@V9Details@23@@Details@WRL@Microsoft@@IEAAJAEBU_GUID@@PEAPEAXPEA_N@Z
+ * Callers:
+ *     ??$CreateActivationFactory@VCAlarmApplicationManagerStatics@@@Details@WRL@Microsoft@@YAJPEAIPEBUCreatorMap@012@AEBU_GUID@@PEAPEAUIUnknown@@@Z
+ *     ?QueryInterface@?$RuntimeClassImpl@U?$RuntimeClassFlags@$0N@@WRL@Microsoft@@$0A@$00$0A@UIActivationFactory@@UIAlarmApplicationManagerStatics@Background@ApplicationModel@Windows@@VNil@Details@23@V9Details@23@V9Details@23@@Details@WRL@Microsoft@@UEAAJAEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     InlineIsEqualGUID
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<13>,0,IActivationFactory,Windows::ApplicationModel::Background::IAlarmApplicationManagerStatics,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil,Microsoft::WRL::Details::Nil>::CanCastTo(
+        __int64 a1,
+        _DWORD *a2)
+{
+  _DWORD *v2; // rcx
+  _QWORD *v3; // r8
+  __int64 v4; // r10
+  _QWORD *v6; // r8
+  unsigned int v7; // r9d
+  __int64 v8; // r10
+
+  if ( InlineIsEqualGUID(a2, &GUID_00000035_0000_0000_c000_000000000046) )
+  {
+    *v3 = v4;
+    return 0LL;
+  }
+  else
+  {
+    if ( InlineIsEqualGUID(v2, &GUID_ca03fa3b_cce6_4de2_b09b_9628bd33bbbe, v3, 0LL) )
+    {
+      *v6 = v8 + 8;
+    }
+    else
+    {
+      return (unsigned int)-2147467262;
+    }
+    return v7;
+  }
+}

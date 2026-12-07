@@ -1,0 +1,32 @@
+/*
+ * XREFs of ?_DoNCPaint@CMenuDeskBar@@IEAAXPEAUHWND__@@PEAUHDC__@@@Z
+ * Callers:
+ *     ?v_WndProc@CMenuDeskBar@@MEAA_JPEAUHWND__@@I_K_J@Z
+ * Callees:
+ *     ?SHOutlineRect@@YAXPEAUHDC__@@PEBUtagRECT@@K@Z
+ *     __security_check_cookie
+ */
+
+void __fastcall CMenuDeskBar::_DoNCPaint(CMenuDeskBar *this, HWND a2, HDC a3)
+{
+  COLORREF SysColor; // eax
+  tagRECT Rect; // [rsp+20h] [rbp-28h] BYREF
+
+  if ( !*((_DWORD *)this + 64) )
+  {
+    GetWindowRect(a2, &Rect);
+    OffsetRect(&Rect, -Rect.left, -Rect.top);
+    if ( a3 )
+    {
+      if ( (*((_BYTE *)this + 252) & 4) != 0 )
+      {
+        SysColor = GetSysColor(16);
+        SHOutlineRect(a3, &Rect, SysColor);
+      }
+      else
+      {
+        DrawEdge(a3, &Rect, 1u, 0xFu);
+      }
+    }
+  }
+}

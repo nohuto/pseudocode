@@ -1,0 +1,52 @@
+/*
+ * XREFs of ?RegisterForAutomationPropertyChanges@CWindowsTipPresenter@WindowsTip@UI@Internal@Windows@@AEAAJPEAUIUIAutomation@@PEAUIUIAutomationElement@@W4TreeScope@@@Z
+ * Callers:
+ *     ?RegisterUIAElement@CWindowsTipPresenter@WindowsTip@UI@Internal@Windows@@AEAAJPEAUHWND__@@PEAUIUIAutomation@@PEAUIUIAutomationElement@@@Z
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall Windows::Internal::UI::WindowsTip::CWindowsTipPresenter::RegisterForAutomationPropertyChanges(
+        Windows::Internal::UI::WindowsTip::CWindowsTipPresenter *this,
+        struct IUIAutomation *a2,
+        struct IUIAutomationElement *a3,
+        unsigned int a4)
+{
+  int v8; // ebx
+  __int64 v9; // rdx
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+
+  v8 = ((__int64 (__fastcall *)(struct IUIAutomation *, struct IUIAutomationElement *, _QWORD, _QWORD, Windows::Internal::UI::WindowsTip::CWindowsTipPresenter *, void *, int))a2->lpVtbl->AddPropertyChangedEventHandlerNativeArray)(
+         a2,
+         a3,
+         a4,
+         0LL,
+         this,
+         &unk_1804CD2F8,
+         7);
+  if ( v8 < 0 )
+  {
+    v9 = 1283LL;
+LABEL_3:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      v9,
+      (__int64)"shell\\twinui\\softlanding\\lib\\windowstippresenter.cpp",
+      (const char *)(unsigned int)v8);
+    return (unsigned int)v8;
+  }
+  v8 = ((__int64 (__fastcall *)(struct IUIAutomation *, struct IUIAutomationElement *, _QWORD, _QWORD, unsigned __int64))a2->lpVtbl->AddStructureChangedEventHandler)(
+         a2,
+         a3,
+         a4,
+         0LL,
+         ((unsigned __int64)this + 8) & -(__int64)(this != 0LL));
+  if ( v8 < 0 )
+  {
+    v9 = 1286LL;
+    goto LABEL_3;
+  }
+  *((_DWORD *)this + 118) = GetCurrentThreadId();
+  return 0LL;
+}

@@ -1,0 +1,26 @@
+/*
+ * XREFs of SepAuditingForSubCategory
+ * Callers:
+ *     ObInitProcess
+ *     PipProcessStartPhase3
+ *     PspInsertProcess
+ *     SeAssignPrimaryToken
+ *     SeAuditingWithTokenForSubcategory
+ * Callees:
+ *     <none>
+ */
+
+char __fastcall SepAuditingForSubCategory(int a1, char a2)
+{
+  __int64 v2; // rcx
+
+  v2 = (unsigned int)(a1 - 100);
+  if ( a2 )
+  {
+    return SeAuditingState[v2];
+  }
+  else
+  {
+    return HIBYTE(SeAuditingState[v2]);
+  }
+}

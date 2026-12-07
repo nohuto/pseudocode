@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??$FreeIsolatedType@V?$CTypeIsolation@$0NOAAA@$0NOA@@NSInstrumentation@@@@YAXPEAX@Z
+ * Callers:
+ *     ?Allocate@PDEV@@SAPEAV1@H@Z
+ *     ?Free@PDEV@@SAXPEAV1@H@Z
+ * Callees:
+ *     ?Free@?$CTypeIsolation@$0NOAAA@$0NOA@@NSInstrumentation@@IEAAXPEAX@Z
+ */
+
+void __fastcall FreeIsolatedType<NSInstrumentation::CTypeIsolation<909312,3552>>(void *a1)
+{
+  __int64 *v2; // rcx
+
+  v2 = *(__int64 **)(*(_QWORD *)(*(_QWORD *)(W32GetSessionState() + 88) + 4384LL) + 48LL);
+  if ( v2 )
+  {
+    NSInstrumentation::CTypeIsolation<909312,3552>::Free(v2, a1);
+  }
+}

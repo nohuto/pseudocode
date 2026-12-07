@@ -1,0 +1,41 @@
+/*
+ * XREFs of Windows::Internal::ComTaskPool::QueueTaskWithDelay__lambda_676f17d1204e97ef4bccb8d314b44d98___
+ * Callers:
+ *     ?RelaunchAfterMilliseconds@InputAppLifecycleController@KeyboardHosting@@AEAAJI@Z
+ * Callees:
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     Microsoft::WRL::Details::MakeAllocator_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_634a8efdf62851cb3d468a5f6e943be4_____::_MakeAllocator_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_634a8efdf62851cb3d468a5f6e943be4_____
+ *     Windows::Internal::ComTaskPool::CTaskWrapper__lambda_676f17d1204e97ef4bccb8d314b44d98___::CTaskWrapper__lambda_676f17d1204e97ef4bccb8d314b44d98_____lambda_676f17d1204e97ef4bccb8d314b44d98___
+ */
+
+__int64 __fastcall Windows::Internal::ComTaskPool::QueueTaskWithDelay__lambda_676f17d1204e97ef4bccb8d314b44d98___(
+        __int64 a1,
+        __int64 a2,
+        unsigned int a3,
+        unsigned int a4,
+        void *a5,
+        __int64 a6)
+{
+  void *v8; // rax
+  __int64 v9; // rbx
+  unsigned int v10; // edi
+
+  v8 = operator new(40LL, (const struct std::nothrow_t *)&std::nothrow);
+  a5 = v8;
+  v9 = 0LL;
+  if ( v8 )
+  {
+    v9 = Windows::Internal::ComTaskPool::CTaskWrapper__lambda_676f17d1204e97ef4bccb8d314b44d98___::CTaskWrapper__lambda_676f17d1204e97ef4bccb8d314b44d98_____lambda_676f17d1204e97ef4bccb8d314b44d98___(
+           (__int64)v8,
+           a6);
+    a5 = 0LL;
+  }
+  Microsoft::WRL::Details::MakeAllocator_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_634a8efdf62851cb3d468a5f6e943be4_____::_MakeAllocator_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_634a8efdf62851cb3d468a5f6e943be4_____(&a5);
+  v10 = SHTaskPoolQueueTask(0LL, 2LL, a3, a4, v9, 0LL);
+  if ( v9 )
+  {
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 16LL))(v9);
+  }
+  return v10;
+}

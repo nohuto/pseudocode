@@ -1,0 +1,119 @@
+/*
+ * XREFs of FindIDListbyFilterFlags
+ * Callers:
+ *     ?_AddTryHarderItemsFromView@CDefView@@AEAAJPEAUIObjectCollection@@@Z
+ *     ?_CreateGroupFolderSearchItem@CDefView@@AEAAJPEAUIItem@@PEAPEAU_ITEMIDLIST_ABSOLUTE@@@Z
+ *     ?_CreateSearchOnAnyFolder@CDefView@@AEAAJPEAUIShellItem@@U_GUID@@AEBU_tagpropertykey@@W4SCOPE_ITEM_DEPTH@@PEAPEAU_ITEMIDLIST_ABSOLUTE@@@Z
+ *     ?_EnsureLocationTextFilter@CDefView@@AEAAXPEAPEAUIFilterCondition@@@Z
+ *     ?_NavigateTextFilter@CDefView@@AEAAJXZ
+ *     ?_SetTextFilter@CDefView@@AEAAJPEBG0W4SET_TEXT_FILTER_FLAGS@@@Z
+ *     ?GetCurrentWordWheelText@@YAJPEAUIUnknown@@PEAPEAG@Z
+ *     ?GetSearchText@CDefView@@UEAAJPEAGI@Z
+ * Callees:
+ *     ?GetMatchedFilterFromIDList@@YAJPEAUIShellFolder3@@PEFBU_ITEMID_CHILD@@W4FC_FLAGS@@PEAPEAUIFilterCondition@@@Z
+ *     ?ILIsEmpty@@YAHPEFBU_ITEMIDLIST_RELATIVE@@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall FindIDListbyFilterFlags(IUnknown *punk, __int64 a2, _DWORD *a3, IUnknown **a4)
+{
+  int v4; // r12d
+  struct IUnknownVtbl *lpVtbl; // rax
+  HRESULT v9; // ebx
+  int v10; // r15d
+  int v11; // r13d
+  LPITEMIDLIST v12; // rcx
+  HRESULT v13; // eax
+  __int64 v14; // r8
+  IUnknown *v16; // r14
+  LPCITEMIDLIST ppidlLast; // [rsp+30h] [rbp-20h] BYREF
+  __int64 v18; // [rsp+38h] [rbp-18h] BYREF
+  IUnknown *punka; // [rsp+40h] [rbp-10h] BYREF
+  void *ppv; // [rsp+90h] [rbp+40h] BYREF
+  LPITEMIDLIST ppidl; // [rsp+A0h] [rbp+50h] BYREF
+  __int64 v22; // [rsp+A8h] [rbp+58h] BYREF
+
+  v4 = 0;
+  if ( a3 )
+  {
+    *a3 = 0;
+  }
+  if ( a4 )
+  {
+    *a4 = 0LL;
+  }
+  lpVtbl = punk->lpVtbl;
+  v18 = 0LL;
+  v9 = ((__int64 (__fastcall *)(IUnknown *, GUID *, __int64 *))lpVtbl->QueryInterface)(
+         punk,
+         &GUID_b3a4b685_b685_4805_99d9_5dead2873236,
+         &v18);
+  if ( v9 >= 0 )
+  {
+    v22 = 0LL;
+    v9 = (*(__int64 (__fastcall **)(__int64, _QWORD, __int64 *, _QWORD))(*(_QWORD *)v18 + 32LL))(v18, 0LL, &v22, 0LL);
+    if ( v9 >= 0 )
+    {
+      ppidl = 0LL;
+      v10 = 0;
+      v9 = SHGetIDListFromObject(punk, &ppidl);
+      if ( v9 >= 0 )
+      {
+        v11 = 1;
+        while ( !(unsigned int)ILIsEmpty((const struct _ITEMIDLIST_RELATIVE *)ppidl) && !v10 )
+        {
+          ppv = 0LL;
+          ppidlLast = 0LL;
+          if ( v11 && v22 )
+          {
+            ppidlLast = ILFindLastID(v12);
+            v13 = (**(__int64 (__fastcall ***)(__int64, GUID *, void **))v22)(
+                    v22,
+                    &GUID_711b2cfd_93d1_422b_bdf4_69be923f2449,
+                    &ppv);
+            v11 = 0;
+          }
+          else
+          {
+            v13 = SHBindToParent(v12, &GUID_711b2cfd_93d1_422b_bdf4_69be923f2449, &ppv, &ppidlLast);
+          }
+          v9 = v13;
+          if ( v13 >= 0 )
+          {
+            punka = 0LL;
+            if ( (int)GetMatchedFilterFromIDList((__int64 *)ppv, (__int64)ppidlLast, v14, &punka) >= 0 )
+            {
+              v10 = 1;
+              if ( a3 )
+              {
+                *a3 = v4;
+              }
+              v16 = punka;
+              if ( a4 )
+              {
+                IUnknown_Set(a4, punka);
+              }
+              ((void (__fastcall *)(IUnknown *))v16->lpVtbl->Release)(v16);
+            }
+            (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);
+          }
+          ILRemoveLastID(ppidl);
+          ++v4;
+          if ( v9 < 0 )
+          {
+            v12 = ppidl;
+            break;
+          }
+        }
+        ILFree(v12);
+      }
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v22 + 16LL))(v22);
+      if ( v9 >= 0 && !v10 )
+      {
+        v9 = -2147467259;
+      }
+    }
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v18 + 16LL))(v18);
+  }
+  return (unsigned int)v9;
+}

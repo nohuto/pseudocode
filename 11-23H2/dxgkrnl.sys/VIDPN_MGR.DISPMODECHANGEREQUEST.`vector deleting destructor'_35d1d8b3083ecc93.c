@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??_EDISPMODECHANGEREQUEST@VIDPN_MGR@@WBI@EAAPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??_GDISPMODECHANGEREQUEST@VIDPN_MGR@@UEAAPEAXI@Z
+ */
+
+VIDPN_MGR::DISPMODECHANGEREQUEST *__fastcall VIDPN_MGR::DISPMODECHANGEREQUEST::`vector deleting destructor'(
+        __int64 a1,
+        char a2)
+{
+  return VIDPN_MGR::DISPMODECHANGEREQUEST::`scalar deleting destructor'(
+           (VIDPN_MGR::DISPMODECHANGEREQUEST *)(a1 - 24),
+           a2);
+}

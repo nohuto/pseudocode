@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?TransferToMember@SendTo@FileExplorerTelemetry@@QEAA?AV12@XZ
+ * Callers:
+ *     ?InvokeCommand@CSendToMenu@@UEAAJPEAU_CMINVOKECOMMANDINFO@@@Z
+ *     _lambda_94d58465ff8166f325ad5a14ed5e623c_::operator()
+ * Callees:
+ *     ??0?$ActivityBase@VFileExplorerLogging@@$00$0EAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA@$$QEAV01@_N@Z
+ */
+
+struct wil::details::IFailureCallback *__fastcall FileExplorerTelemetry::SendTo::TransferToMember(
+        __int64 a1,
+        struct wil::details::IFailureCallback *a2)
+{
+  wil::ActivityBase<FileExplorerLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<FileExplorerLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>(
+    a2,
+    a1,
+    0);
+  *(_QWORD *)a2 = &FileExplorerTelemetry::SendTo::`vftable';
+  return a2;
+}

@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?_GetPlus98ThemesDir@CBackPropSheetPage@@IEAAJPEAGI@Z
+ * Callers:
+ *     ?_SizeCheckerThreadProc@CBackPropSheetPage@@IEAAKXZ
+ * Callees:
+ *     ?SHRegGetStringEx@@YAJPEAUHKEY__@@PEBG1HPEAGK@Z
+ *     __security_check_cookie
+ */
+
+LSTATUS __fastcall CBackPropSheetPage::_GetPlus98ThemesDir(CBackPropSheetPage *this, unsigned __int16 *a2)
+{
+  LSTATUS result; // eax
+  WCHAR Buffer[264]; // [rsp+30h] [rbp-228h] BYREF
+
+  result = SHRegGetStringEx(HKEY_LOCAL_MACHINE, L"Software\\Microsoft\\Plus!98", L"Path", 2u, a2, 0x104u);
+  if ( result >= 0 )
+  {
+    LoadStringW(g_hinst, 0x76A6u, Buffer, 260);
+    return PathCchAppend(a2, 0x104uLL, Buffer);
+  }
+  return result;
+}

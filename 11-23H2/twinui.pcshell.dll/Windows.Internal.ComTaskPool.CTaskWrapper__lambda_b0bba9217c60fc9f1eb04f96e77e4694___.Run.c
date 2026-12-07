@@ -1,0 +1,14 @@
+/*
+ * XREFs of Windows::Internal::ComTaskPool::CTaskWrapper__lambda_b0bba9217c60fc9f1eb04f96e77e4694___::Run
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?RefreshGameListsTask@BroadcastDVRComponent@@AEAAX_N@Z
+ */
+
+void __fastcall Windows::Internal::ComTaskPool::CTaskWrapper__lambda_b0bba9217c60fc9f1eb04f96e77e4694___::Run(
+        __int64 a1,
+        char a2)
+{
+  BroadcastDVRComponent::RefreshGameListsTask(*(BroadcastDVRComponent **)(a1 + 16), a2);
+}

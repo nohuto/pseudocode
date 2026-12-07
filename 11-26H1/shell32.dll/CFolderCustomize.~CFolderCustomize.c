@@ -1,0 +1,33 @@
+/*
+ * XREFs of ??1CFolderCustomize@@AEAA@XZ
+ * Callers:
+ *     ?Release@CFolderCustomize@@UEAAKXZ
+ * Callees:
+ *     ??$SafeRelease@UIUpdatableItemSet@@@@YAXPEAPEAUIUpdatableItemSet@@@Z
+ *     ??1?$com_ptr_t@UIDataObject@@Uerr_exception_policy@wil@@@wil@@QEAA@XZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+void __fastcall CFolderCustomize::~CFolderCustomize(CFolderCustomize *this)
+{
+  __int64 v2; // rcx
+  __int64 v3; // rcx
+
+  *(_QWORD *)this = &CFolderCustomize::`vftable'{for `IShellExtInit'};
+  *((_QWORD *)this + 1) = &CFolderCustomize::`vftable'{for `IShellPropSheetExt'};
+  ILFree(*((LPITEMIDLIST *)this + 3));
+  v2 = *((_QWORD *)this + 139);
+  *((_QWORD *)this + 139) = 0LL;
+  if ( v2 )
+  {
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
+  }
+  SafeRelease<IUpdatableItemSet>((__int64 *)this + 4);
+  v3 = *((_QWORD *)this + 7);
+  *((_QWORD *)this + 7) = 0LL;
+  if ( v3 )
+  {
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v3 + 16LL))(v3);
+  }
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)this + 140);
+}

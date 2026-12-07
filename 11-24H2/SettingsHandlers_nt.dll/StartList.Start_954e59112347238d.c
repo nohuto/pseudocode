@@ -1,0 +1,255 @@
+/*
+ * XREFs of ?Start@StartList@@QEAAJPEAVAccommodation@@PEAXHH@Z
+ * Callers:
+ *     ?Start@StartList@@QEAAJPEAVAccommodation@@HH@Z
+ * Callees:
+ *     ??0?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@QEAA@AEBV01@@Z
+ *     ??0ATManager@@QEAA@H@Z
+ *     ??1ATManager@@QEAA@XZ
+ *     ??9ATL@@YA_NAEBV?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@0@PEBD@Z
+ *     ?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_ScreenTint@@@details@wil@@QEAA_NW4ReportingKind@3@@Z
+ *     ?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_ScreenTint@@@details@wil@@QEAA_NXZ
+ *     ?Add@StartList@@QEAAJPEAVAccommodation@@@Z
+ *     ?AddTail@?$CAtlList@V?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@V?$CElementTraits@V?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@@2@@ATL@@QEAAPEAU__POSITION@@PEBG@Z
+ *     ?Close@CRegKey@ATL@@QEAAJXZ
+ *     ?Create@CRegKey@ATL@@QEAAJPEAUHKEY__@@PEBGPEAGKKPEAU_SECURITY_ATTRIBUTES@@PEAK@Z
+ *     ?CreateATProcess@StartList@@AEAAJPEBGPEAVAccommodation@@H@Z
+ *     ?CreateBreakawayATProcess@StartList@@AEAAJPEAVAccommodation@@H@Z
+ *     ?Find@?$CAtlList@V?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@V?$CElementTraits@V?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@@2@@ATL@@QEBAPEAU__POSITION@@PEBGPEAU3@@Z
+ *     ?InteractiveDesktopCopy@SettingsCopier@@QEAAJXZ
+ *     ?IsColorFiltering@StartList@@AEAA_NPEAVAccommodation@@@Z
+ *     ?IsDesktopOOBERunning@CATUtils@@SA_NXZ
+ *     ?IsDesktopOOBEUserSessionActive@CATUtils@@SA_NXZ
+ *     ?IsInteractiveUser@CATUtils@@SAHXZ
+ *     ?IsProcessInATJob@CATUtils@@SAHPEAX@Z
+ *     ?LoadSettings@StartList@@AEAAJXZ
+ *     ?LogAccomodationToSQM@StartList@@AEAAXPEAVAccommodation@@@Z
+ *     ?Open@Accommodation@@SAPEAV1@PEBG@Z
+ *     ?Release@CStringData@ATL@@QEAAXXZ
+ *     ?SaveSessionKey@StartList@@AEAAXXZ
+ *     ?SendWinkeyPlusU@@YAXXZ
+ *     ?SetDWORDValue@CRegKey@ATL@@QEAAJPEBGK@Z
+ *     ?Start@StartList@@QEAAJPEAVAccommodation@@HH@Z
+ *     ?TurnOn@SystemSettings@@SAJAEBV?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@IPEAXH@Z
+ *     ?UpdateActiveFilter@ColorFilterHelper@ColorFiltering@@SAXXZ
+ *     ?UpdateActiveTint@ScreenTintHelper@ScreenTint@@SAXXZ
+ *     wcscmp_0
+ */
+
+// Hidden C++ exception states: #wind=3
+Start *__fastcall StartList::Start(Start *this, struct Accommodation *a2, void *a3, int a4, int a5)
+{
+  char v8; // r15
+  Start *result; // rax
+  __int64 v10; // rdx
+  unsigned int v11; // esi
+  struct Accommodation *v12; // rax
+  int v13; // eax
+  const unsigned __int16 *v14; // rbx
+  unsigned int v15; // eax
+  __int64 *v16; // rax
+  bool v17; // bl
+  __int64 *v18; // rax
+  _QWORD *v19; // rbx
+  _QWORD *v20; // rax
+  bool v21; // r15
+  StartList *v22; // rcx
+  WCHAR *v23; // rcx
+  unsigned __int16 *v24; // r9
+  int ATProcess; // eax
+  StartList *v26; // rcx
+  __int64 *v27; // rax
+  _QWORD *v28; // rbx
+  _QWORD *v29; // rax
+  HKEY v30; // [rsp+38h] [rbp-D0h]
+  HKEY v31[4]; // [rsp+48h] [rbp-C0h] BYREF
+  _BYTE v32[352]; // [rsp+68h] [rbp-A0h] BYREF
+  _BYTE *v33; // [rsp+208h] [rbp+100h] BYREF
+
+  HIDWORD(v33) = HIDWORD(a3);
+  v8 = 0;
+  LODWORD(v33) = 0;
+  if ( !a2 )
+  {
+    return (Start *)2147942487LL;
+  }
+  result = (Start *)StartList::LoadSettings(this);
+  v11 = (unsigned int)result;
+  if ( (int)result >= 0 )
+  {
+    if ( ATL::operator!=((unsigned __int16 **)a2 + 9, v10) && !(unsigned int)CATUtils::IsInteractiveUser() )
+    {
+      if ( CATUtils::IsDesktopOOBEUserSessionActive() && !wcscmp_0(*((const wchar_t **)a2 + 5), L"SystemSetting") )
+      {
+        StartList::Add(this, (unsigned __int16 **)a2);
+      }
+      v12 = Accommodation::Open(*((unsigned __int16 **)a2 + 9));
+      if ( v12 )
+      {
+        return (Start *)StartList::Start(this, v12, 0, 0);
+      }
+      else
+      {
+        return (Start *)2147942414LL;
+      }
+    }
+    v13 = wcscmp_0(*((const wchar_t **)a2 + 5), L"SystemSetting");
+    v14 = (const unsigned __int16 *)*((_QWORD *)a2 + 3);
+    if ( !v13 )
+    {
+      v15 = _o__wtoi(*((_QWORD *)a2 + 3));
+      if ( v15 < 0x16 )
+      {
+        v11 = SystemSettings::TurnOn(a2, v15, 0LL, *((_DWORD *)this + 73));
+        if ( (v11 & 0x80000000) == 0 )
+        {
+          v17 = 0;
+          if ( (unsigned int)CATUtils::IsInteractiveUser() )
+          {
+            v16 = ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>(
+                    &v33,
+                    a2);
+            v8 = 1;
+            if ( ATL::CAtlList<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>,ATL::CElementTraits<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>>>::Find(
+                   this,
+                   *v16) )
+            {
+              v17 = 1;
+            }
+          }
+          if ( (v8 & 1) != 0 )
+          {
+            ATL::CStringData::Release((ATL::CStringData *)(v33 - 24));
+          }
+          if ( v17 )
+          {
+            v18 = ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>(
+                    &v33,
+                    a2);
+            v19 = ATL::CAtlList<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>,ATL::CElementTraits<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>>>::Find(
+                    (_QWORD *)this + 6,
+                    *v18);
+            ATL::CStringData::Release((ATL::CStringData *)(v33 - 24));
+            if ( !v19 )
+            {
+              v20 = ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>(
+                      &v33,
+                      a2);
+              ATL::CAtlList<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>,ATL::CElementTraits<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>>>::AddTail(
+                (_QWORD *)this + 6,
+                (_WORD *)*v20);
+              ATL::CStringData::Release((ATL::CStringData *)(v33 - 24));
+            }
+            StartList::SaveSessionKey(this);
+          }
+          else if ( CATUtils::IsDesktopOOBEUserSessionActive() )
+          {
+            StartList::Add(this, (unsigned __int16 **)a2);
+          }
+        }
+      }
+      return (Start *)v11;
+    }
+    if ( !v14 )
+    {
+      return (Start *)2147500037LL;
+    }
+    v21 = 0;
+    if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_ScreenTint>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ScreenTint>::GetImpl'::`2'::impl) )
+    {
+      wil::details::FeatureImpl<__WilFeatureTraits_Feature_ScreenTint>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ScreenTint>::GetImpl'::`2'::impl);
+      v21 = wcscmp_0(*(const wchar_t **)a2, L"ScreenTint") == 0;
+    }
+    if ( a5 || StartList::IsColorFiltering(v22, (const wchar_t **)a2) || v21 )
+    {
+      if ( StartList::IsColorFiltering(v22, (const wchar_t **)a2) )
+      {
+        ColorFiltering::ColorFilterHelper::UpdateActiveFilter();
+      }
+      else if ( v21
+             && wil::details::FeatureImpl<__WilFeatureTraits_Feature_ScreenTint>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ScreenTint>::GetImpl'::`2'::impl)
+             && (unsigned int)CATUtils::IsInteractiveUser()
+             && !CATUtils::IsDesktopOOBERunning() )
+      {
+        ScreenTint::ScreenTintHelper::UpdateActiveTint();
+      }
+    }
+    else
+    {
+      if ( (unsigned int)CATUtils::IsInteractiveUser() && !(unsigned int)CATUtils::IsProcessInATJob(v23) )
+      {
+        if ( *((_DWORD *)a2 + 16) )
+        {
+          memset(v31, 0, 24);
+          if ( !(unsigned int)ATL::CRegKey::Create(
+                                v31,
+                                HKEY_CURRENT_USER,
+                                L"Software\\Microsoft\\Windows NT\\CurrentVersion\\AccessibilityTemp",
+                                v24,
+                                1u,
+                                0x2001Fu,
+                                v30,
+                                0LL) )
+          {
+            ATL::CRegKey::SetDWORDValue(v31, *(const unsigned __int16 **)a2, 3);
+          }
+          ATL::CRegKey::Close(v31);
+          SendWinkeyPlusU();
+        }
+        else if ( a4 )
+        {
+          StartList::CreateBreakawayATProcess(v23, a2, 1);
+        }
+        else
+        {
+          StartList::CreateATProcess((StartList *)v23, v14, a2);
+        }
+        return 0LL;
+      }
+      if ( *((_DWORD *)a2 + 16) || !(unsigned int)CATUtils::IsInteractiveUser() )
+      {
+        ATProcess = StartList::CreateATProcess((StartList *)v23, v14, a2);
+      }
+      else
+      {
+        ATProcess = StartList::CreateBreakawayATProcess(v23, a2, 0);
+      }
+      v11 = ATProcess;
+      if ( ATProcess < 0 )
+      {
+        return (Start *)v11;
+      }
+    }
+    StartList::LogAccomodationToSQM(v26, a2);
+    if ( (unsigned int)CATUtils::IsInteractiveUser() )
+    {
+      v27 = ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>(
+              &v33,
+              a2);
+      v28 = ATL::CAtlList<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>,ATL::CElementTraits<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>>>::Find(
+              (_QWORD *)this + 6,
+              *v27);
+      ATL::CStringData::Release((ATL::CStringData *)(v33 - 24));
+      if ( !v28 )
+      {
+        v29 = ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>(
+                &v33,
+                a2);
+        ATL::CAtlList<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>,ATL::CElementTraits<ATL::CStringT<unsigned short,ATL::StrTraitATL<unsigned short,ATL::ChTraitsCRT<unsigned short>>>>>::AddTail(
+          (_QWORD *)this + 6,
+          (_WORD *)*v29);
+        ATL::CStringData::Release((ATL::CStringData *)(v33 - 24));
+      }
+      StartList::SaveSessionKey(this);
+      if ( *((_DWORD *)a2 + 17) || !*((_DWORD *)a2 + 16) )
+      {
+        ATManager::ATManager((ATManager *)v32, 1);
+        v33 = v32;
+        SettingsCopier::InteractiveDesktopCopy((SettingsCopier *)&v33);
+        ATManager::~ATManager((ATManager *)v32);
+      }
+    }
+    return (Start *)v11;
+  }
+  return result;
+}

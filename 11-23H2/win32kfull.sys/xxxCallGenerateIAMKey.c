@@ -1,0 +1,68 @@
+/*
+ * XREFs of ?xxxCallGenerateIAMKey@@YAJPEAUtagIAM_KKEY@@@Z
+ * Callers:
+ *     xxxGenerateIAMKey
+ * Callees:
+ *     __security_check_cookie
+ *     PopAndFreeW32ThreadLock
+ *     PushW32ThreadLock
+ */
+
+NTSTATUS __fastcall xxxCallGenerateIAMKey(LARGE_INTEGER *a1)
+{
+  NTSTATUS result; // eax
+  _IRP *v3; // rax
+  NTSTATUS Status; // ebx
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  __int64 v7; // r8
+  __int64 v8; // r9
+  PDEVICE_OBJECT DeviceObject; // [rsp+50h] [rbp-19h] BYREF
+  PFILE_OBJECT FileObject; // [rsp+58h] [rbp-11h] BYREF
+  _KEVENT Event; // [rsp+60h] [rbp-9h] BYREF
+  UNICODE_STRING DestinationString; // [rsp+78h] [rbp+Fh] BYREF
+  _IO_STATUS_BLOCK IoStatusBlock; // [rsp+88h] [rbp+1Fh] BYREF
+  __int128 v14; // [rsp+98h] [rbp+2Fh] BYREF
+  __int64 v15; // [rsp+A8h] [rbp+3Fh]
+  LARGE_INTEGER Timeout; // [rsp+B0h] [rbp+47h] BYREF
+
+  FileObject = 0LL;
+  DeviceObject = 0LL;
+  v15 = 0LL;
+  DestinationString = 0LL;
+  v14 = 0LL;
+  memset(&Event, 0, sizeof(Event));
+  IoStatusBlock = 0LL;
+  RtlInitUnicodeString(&DestinationString, L"\\Device\\KsecDD");
+  result = IoGetDeviceObjectPointer(&DestinationString, 0x1F01FFu, &FileObject, &DeviceObject);
+  if ( result >= 0 )
+  {
+    ObfReferenceObject(DeviceObject);
+    ObfDereferenceObject(FileObject);
+    PushW32ThreadLock((__int64)DeviceObject, &v14, UserDereferenceObject);
+    KeInitializeEvent(&Event, SynchronizationEvent, 0);
+    v3 = IoBuildDeviceIoControlRequest(0x390004u, DeviceObject, 0LL, 0, &Timeout, 8u, 0, &Event, &IoStatusBlock);
+    if ( v3 )
+    {
+      Status = IofCallDriver(DeviceObject, v3);
+      if ( Status == STATUS_PENDING )
+      {
+        UserSessionSwitchLeaveCrit(v6, v5, v7, v8);
+        KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
+        EnterCrit(1LL, 0LL);
+        Status = IoStatusBlock.Status;
+      }
+      if ( Status >= 0 )
+      {
+        a1[1] = Timeout;
+      }
+    }
+    else
+    {
+      Status = STATUS_UNSUCCESSFUL;
+    }
+    PopAndFreeW32ThreadLock((__int64)&v14);
+    return Status;
+  }
+  return result;
+}

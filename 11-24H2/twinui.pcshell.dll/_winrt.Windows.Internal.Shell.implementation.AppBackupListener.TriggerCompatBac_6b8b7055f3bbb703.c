@@ -1,0 +1,31 @@
+/*
+ * XREFs of _winrt::Windows::Internal::Shell::implementation::AppBackupListener::TriggerCompatBackupIfUserJsonImpacted_::_1_::catch$24
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$TriggerCompatBackupIfUserJsonImpacted_Error@AEAY0EH@$$CBGUhresult@winrt@@PEBGAEA_N@CAppBackupListenerTelemetry@@SAXAEAY0EH@$$CBG$$QEAUhresult@winrt@@$$QEAPEBGAEA_N@Z
+ *     ?to_hresult@winrt@@YA?AUhresult@1@XZ
+ */
+
+__int64 __fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListener::TriggerCompatBackupIfUserJsonImpacted_::_1_::catch_24(
+        __int64 a1,
+        __int64 a2)
+{
+  __int64 v3; // rax
+  int *v4; // rax
+  __int64 v5; // rcx
+
+  v3 = a2 + 112;
+  if ( *(_QWORD *)(a2 + 136) > 7uLL )
+  {
+    v3 = *(_QWORD *)(a2 + 112);
+  }
+  *(_QWORD *)(a2 + 80) = v3;
+  v4 = winrt::to_hresult((_DWORD *)(a2 + 72));
+  CAppBackupListenerTelemetry::TriggerCompatBackupIfUserJsonImpacted_Error<unsigned short const (&)[71],winrt::hresult,unsigned short const *,bool &>(
+    v5,
+    v4,
+    (const WCHAR **)(a2 + 80),
+    (unsigned __int8 *)(a2 + 64));
+  return 0LL;
+}

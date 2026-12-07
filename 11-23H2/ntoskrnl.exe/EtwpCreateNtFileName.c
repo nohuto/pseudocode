@@ -1,0 +1,82 @@
+/*
+ * XREFs of EtwpCreateNtFileName
+ * Callers:
+ *     EtwpDelayCreate
+ * Callees:
+ *     ExAllocatePool2
+ *     ExFreePoolWithTag
+ *     RtlStringCbPrintfW
+ */
+
+NTSTATUS __fastcall EtwpCreateNtFileName(_WORD *a1, wchar_t **a2, _BYTE *a3)
+{
+  __int64 v4; // rax
+  _WORD *v5; // rbx
+  int v6; // eax
+  unsigned int v7; // eax
+  const wchar_t *v8; // rsi
+  int v9; // ecx
+  SIZE_T v10; // rbp
+  wchar_t *Pool2; // rax
+  wchar_t *v12; // rdi
+  NTSTATUS result; // eax
+
+  *a3 = 0;
+  v4 = -1LL;
+  v5 = a1;
+  do
+  {
+    ++v4;
+  }
+  while ( a1[v4] );
+  v6 = 2 * v4;
+  if ( !v6 )
+  {
+    return STATUS_OBJECT_NAME_INVALID;
+  }
+  v7 = v6 + 2;
+  if ( v7 > 0xA )
+  {
+    if ( *a1 != 92 )
+    {
+      goto LABEL_6;
+    }
+    if ( a1[1] == 92 && a1[2] == 63 && a1[3] == 92 )
+    {
+      v7 -= 8;
+      v5 = a1 + 4;
+    }
+  }
+  if ( *v5 == 92 && v5[1] == 92 )
+  {
+    v8 = L"\\??\\UNC\\";
+    *a3 = 1;
+    v5 += 2;
+    v9 = 12;
+    goto LABEL_7;
+  }
+LABEL_6:
+  v8 = L"\\DosDevices\\";
+  v9 = 24;
+LABEL_7:
+  v10 = v9 + v7;
+  Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v10, 'PwtE');
+  v12 = Pool2;
+  if ( Pool2 )
+  {
+    result = RtlStringCbPrintfW(Pool2, (unsigned int)v10, L"%ws%ws", v8, v5);
+    if ( !result )
+    {
+      *a2 = v12;
+      return result;
+    }
+    ExFreePoolWithTag(v12, 0);
+    result = STATUS_INVALID_PARAMETER;
+  }
+  else
+  {
+    result = STATUS_NO_MEMORY;
+  }
+  *a2 = 0LL;
+  return result;
+}

@@ -1,0 +1,60 @@
+/*
+ * XREFs of ?QueryService@CManageLibraryLocationBase@@UEAAJAEBU_GUID@@0PEAPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0CContextMenuExtensionImpl@@QEAA@XZ
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ?QueryInterface@CLibraryPropSheetItemContextMenu@@UEAAJAEBU_GUID@@PEAPEAX@Z
+ *     ?Release@CContextMenuExtensionImpl@@UEAAKXZ
+ *     __
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall CManageLibraryLocationBase::QueryService(
+        unsigned int (__fastcall ***this)(char *, struct _GUID *, void **),
+        struct _GUID *a2,
+        struct _GUID *a3,
+        void **a4)
+{
+  _QWORD *v7; // rcx
+  unsigned int Interface; // ebx
+  CContextMenuExtensionImpl *v9; // rdi
+  int v10; // r9d
+  __int64 v11; // r10
+
+  *a4 = 0LL;
+  if ( _(a2, &IID_ICommDlgBrowser) )
+  {
+    return (**(this - 1))((char *)this - 8, a3, a4);
+  }
+  else
+  {
+    Interface = -2147467262;
+    if ( _(v7, &SID_SShellFolderViewCM) )
+    {
+      v9 = (CContextMenuExtensionImpl *)operator new(0x58uLL, (const struct std::nothrow_t *)&std::nothrow);
+      if ( v9 )
+      {
+        ((void (__fastcall *)(char *))(*(this - 1))[16])((char *)this - 8);
+        CContextMenuExtensionImpl::CContextMenuExtensionImpl(v9);
+        *(_QWORD *)v9 = &CLibraryPropSheetItemContextMenu::`vftable'{for `IContextMenu3'};
+        *((_QWORD *)v9 + 1) = &CLibraryPropSheetItemContextMenu::`vftable'{for `IShellExtInit'};
+        *((_QWORD *)v9 + 2) = &CLibraryPropSheetItemContextMenu::`vftable'{for `CObjectWithSite'};
+        *((_QWORD *)v9 + 7) = &CLibraryPropSheetItemContextMenu::`vftable';
+        *((_QWORD *)v9 + 8) = this - 1;
+        *((_DWORD *)v9 + 18) = v10;
+        *((_QWORD *)v9 + 10) = v11;
+        ((void (__fastcall *)(char *))(*(this - 1))[1])((char *)this - 8);
+        Interface = CLibraryPropSheetItemContextMenu::QueryInterface(v9, a3, a4);
+        CContextMenuExtensionImpl::Release(v9);
+      }
+      else
+      {
+        return (unsigned int)-2147024882;
+      }
+    }
+  }
+  return Interface;
+}

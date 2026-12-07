@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?Search@?$CDSA_Base@U_GUID@@@@QEBAHPEBU_GUID@@HP6AH00_J@Z1I@Z
+ * Callers:
+ *     ?GetOverlayIconInformation@CFSIconOverlayManager@@CAJPEBV?$CDSA@U_GUID@@@@PEAV?$CDSA@UFSIconOverlay@@@@PEAU_DCA@@_N3@Z
+ * Callees:
+ *     ?_s_CompareCLSID@CFSIconOverlayManager@@CAHPEBU_GUID@@0_J@Z
+ *     DSA_GetItemPtr
+ */
+
+__int64 __fastcall CDSA_Base<_GUID>::Search(HDSA *a1, const struct _GUID *a2)
+{
+  HDSA v2; // rdi
+  int i; // ebx
+  const struct _GUID *ItemPtr; // rax
+
+  v2 = *a1;
+  if ( *a1 )
+  {
+    LODWORD(v2) = *(_DWORD *)v2;
+  }
+  for ( i = 0; ; ++i )
+  {
+    if ( i >= (int)v2 )
+    {
+      return 0xFFFFFFFFLL;
+    }
+    ItemPtr = (const struct _GUID *)DSA_GetItemPtr(*a1, i);
+    if ( !CFSIconOverlayManager::_s_CompareCLSID(a2, ItemPtr) )
+    {
+      break;
+    }
+  }
+  return (unsigned int)i;
+}

@@ -1,0 +1,109 @@
+/*
+ * XREFs of CiDispatchCreateTaskIndexClient
+ * Callers:
+ *     <none>
+ * Callees:
+ *     CiLookupTask
+ *     CiTaskIndexCreate
+ *     CiTaskIndexDereference
+ *     CiTaskIndexReference
+ *     WPP_SF_
+ *     WPP_SF_dd
+ */
+
+__int64 __fastcall CiDispatchCreateTaskIndexClient(PIRP Irp, __int64 a2)
+{
+  __int64 v2; // r8
+  char v3; // r15
+  _IRP *MasterIrp; // r9
+  unsigned int v5; // ebp
+  NTSTATUS v8; // ebx
+  __int64 v9; // rdi
+  __int64 v10; // rbx
+  int v11; // eax
+  signed __int64 v13; // rcx
+  __int64 v14; // rax
+  __int64 v15; // [rsp+60h] [rbp+8h] BYREF
+  __int64 v16; // [rsp+68h] [rbp+10h] BYREF
+
+  v2 = *(unsigned int *)(a2 + 32);
+  v3 = 0;
+  MasterIrp = Irp->AssociatedIrp.MasterIrp;
+  v5 = 0;
+  v8 = STATUS_INVALID_PARAMETER;
+  if ( (_DWORD)v2 != 280 )
+  {
+    if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 2u )
+    {
+      WPP_SF_dd(WPP_GLOBAL_Control->Logger, 0xFu, v2, v2, 280);
+    }
+    goto LABEL_12;
+  }
+  v9 = *(_QWORD *)&MasterIrp->Flags;
+  if ( v9 && Irp->RequestorMode )
+  {
+    if ( (WPP_GLOBAL_Control->Flags[0] & 1) != 0 && WPP_GLOBAL_Control->Level >= 2u )
+    {
+      WPP_SF_(WPP_GLOBAL_Control->Logger, 0x10u, (__int64)&WPP_8f5427380d7633b566e62dbddd286985_Traceguids);
+    }
+    goto LABEL_12;
+  }
+  v15 = *(_QWORD *)&MasterIrp->Flags;
+  v10 = 0LL;
+  v16 = 0LL;
+  if ( !v9 )
+  {
+    v8 = CiLookupTask(
+           (wchar_t *)&MasterIrp->AssociatedIrp,
+           (wchar_t *)&MasterIrp->Tail.CompletionKey + 16,
+           v2,
+           BYTE3(MasterIrp->MdlAddress),
+           &v16);
+    if ( v8 < 0 )
+    {
+      goto LABEL_8;
+    }
+    v10 = v16;
+  }
+  v3 = 1;
+  KeEnterCriticalRegion();
+  if ( v9 )
+  {
+    CiTaskIndexReference(v9);
+    goto LABEL_14;
+  }
+  v11 = CiTaskIndexCreate(v10, &v15);
+  v9 = v15;
+  v8 = v11;
+  if ( v11 >= 0 )
+  {
+LABEL_14:
+    v13 = *(_QWORD *)(a2 + 48);
+    if ( !_InterlockedCompareExchange64((volatile signed __int64 *)(v9 + 8), v13, 0LL) )
+    {
+      v14 = v15;
+      v8 = 0;
+      *(_QWORD *)(v13 + 24) = v15;
+      v5 = *(_DWORD *)(v14 + 144);
+LABEL_11:
+      KeLeaveCriticalRegion();
+      goto LABEL_12;
+    }
+    v9 = v15;
+    v8 = STATUS_ALREADY_REGISTERED;
+  }
+LABEL_8:
+  if ( v9 )
+  {
+    CiTaskIndexDereference((_QWORD *)v9);
+  }
+  if ( v3 )
+  {
+    goto LABEL_11;
+  }
+LABEL_12:
+  Irp->IoStatus.Information = v5;
+  Irp->IoStatus.Status = v8;
+  IofCompleteRequest(Irp, 0);
+  return (unsigned int)v8;
+}

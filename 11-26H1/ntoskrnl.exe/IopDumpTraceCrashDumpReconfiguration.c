@@ -1,0 +1,55 @@
+/*
+ * XREFs of IopDumpTraceCrashDumpReconfiguration
+ * Callers:
+ *     IoConfigureCrashDump
+ * Callees:
+ *     __security_check_cookie
+ *     _tlgKeywordOn
+ *     _tlgWriteTransfer_EtwWriteTransfer
+ *     EtwWriteEx
+ *     IopDumpIsTracingEnabled
+ */
+
+char __fastcall IopDumpTraceCrashDumpReconfiguration(int a1)
+{
+  char result; // al
+  int v2; // [rsp+40h] [rbp-19h] BYREF
+  __int64 v3; // [rsp+48h] [rbp-11h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR UserData; // [rsp+50h] [rbp-9h] BYREF
+  struct _EVENT_DATA_DESCRIPTOR v5; // [rsp+60h] [rbp+7h] BYREF
+  __int64 *v6; // [rsp+80h] [rbp+27h]
+  __int64 v7; // [rsp+88h] [rbp+2Fh]
+  int *v8; // [rsp+90h] [rbp+37h]
+  __int64 v9; // [rsp+98h] [rbp+3Fh]
+  int v10; // [rsp+C0h] [rbp+67h] BYREF
+
+  v10 = a1;
+  result = IopDumpIsTracingEnabled();
+  if ( result )
+  {
+    UserData.Ptr = (ULONGLONG)&v10;
+    *(_QWORD *)&UserData.Size = 4LL;
+    result = EtwWriteEx(IopDumpEtwRegHandle, &DUMP_EVENT_CRASHDUMP_RECONFIGURED, 0LL, 0, 0LL, 0LL, 1u, &UserData);
+  }
+  if ( (unsigned int)dword_140E06CC8 > 5 )
+  {
+    result = tlgKeywordOn((__int64)&dword_140E06CC8, 0x400000000000LL);
+    if ( result )
+    {
+      v3 = 0x1000000LL;
+      v6 = &v3;
+      v2 = v10;
+      v7 = 8LL;
+      v8 = &v2;
+      v9 = 4LL;
+      return tlgWriteTransfer_EtwWriteTransfer(
+               (__int64)&dword_140E06CC8,
+               (unsigned __int8 *)&word_14004832E,
+               0LL,
+               0LL,
+               4u,
+               &v5);
+    }
+  }
+  return result;
+}

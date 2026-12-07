@@ -1,0 +1,15 @@
+/*
+ * XREFs of SendWnfNotificationToVmProcess
+ * Callers:
+ *     SendWnfNotificationToProcess
+ * Callees:
+ *     _guard_dispatch_icall
+ */
+
+__int64 __fastcall SendWnfNotificationToVmProcess(__int64 a1)
+{
+  return ((__int64 (__fastcall *)(__int64, const _WNF_STATE_NAME *, __int64))DxgCoreInterface[84])(
+           a1,
+           &WNF_DX_VIDMM_TRIM_NOTIFICATION,
+           24LL);
+}

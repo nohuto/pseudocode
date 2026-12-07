@@ -1,0 +1,46 @@
+/*
+ * XREFs of ?ProcessSetTracingCookie@CBaseExpression@@QEAAJPEAVCResourceTable@@PEBUtagMILCMD_BASEEXPRESSION_SETTRACINGCOOKIE@@@Z
+ * Callers:
+ *     ?ProcessMessage@CComposition@@AEAAJW4MILCMD@@PEBXIPEAVCChannelContext@@PEAVCResourceTable@@@Z
+ * Callees:
+ *     ?GetTracingCookie@CBaseExpression@@QEBAIXZ
+ *     ?SetData@CSparseStorage@@QEAAXIIPEBX@Z
+ */
+
+__int64 __fastcall CBaseExpression::ProcessSetTracingCookie(
+        CBaseExpression *this,
+        struct CResourceTable *a2,
+        const struct tagMILCMD_BASEEXPRESSION_SETTRACINGCOOKIE *a3)
+{
+  __int64 v3; // r10
+  __int64 v4; // r11
+  CSparseStorage *v5; // rcx
+  __int64 v7; // rcx
+  struct CResourceTable *v8; // [rsp+38h] [rbp+10h] BYREF
+
+  v8 = a2;
+  if ( (unsigned int)CBaseExpression::GetTracingCookie(this) )
+  {
+    if ( !*(_DWORD *)(v3 + 8) )
+    {
+      --*(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v4 + 16) + 424LL) + 160LL);
+    }
+  }
+  else if ( *(_DWORD *)(v3 + 8) )
+  {
+    v7 = *(_QWORD *)(*(_QWORD *)(v4 + 16) + 424LL);
+    ++*(_DWORD *)(v7 + 160);
+    *(_BYTE *)(v7 + 448) |= 2u;
+  }
+  v5 = (CSparseStorage *)(v4 + 328);
+  LODWORD(v8) = *(_DWORD *)(v3 + 8);
+  if ( (_DWORD)v8 == `CVisual::SetWorldRenderingScaleOverride'::`2'::sc_defaultValue )
+  {
+    *(_DWORD *)(*(_QWORD *)v5 + 4LL) &= ~0x40000000u;
+  }
+  else
+  {
+    CSparseStorage::SetData(v5, 2, 4u, &v8);
+  }
+  return 0LL;
+}

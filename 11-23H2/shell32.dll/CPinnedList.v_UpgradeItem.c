@@ -1,0 +1,42 @@
+/*
+ * XREFs of ?v_UpgradeItem@CPinnedList@@UEAAJKPEAU_ITEMIDLIST_ABSOLUTE@@PEAPEAU2@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GetPinSourceForPinnedItem@@YAJPEBU_ITEMIDLIST_ABSOLUTE@@PEAW4TaskbarPinningSource@@@Z
+ *     ?ILFindHiddenIDOn@@YAPEFBU_HIDDENITEMID@@PEFBU_ITEMIDLIST_RELATIVE@@W4IDLHID@@H@Z
+ *     ?SetPinSourceForPinnedItem@@YAJPEAU_ITEMIDLIST_ABSOLUTE@@PEAPEAU1@W4TaskbarPinningSource@@@Z
+ *     __security_check_cookie
+ *     _CacheAppIDInIDList
+ *     ILExpungeRemovedHiddenIDs
+ */
+
+__int64 __fastcall CPinnedList::v_UpgradeItem(
+        CPinnedList *this,
+        int a2,
+        struct _ITEMIDLIST_ABSOLUTE *a3,
+        struct _ITEMIDLIST_ABSOLUTE **a4)
+{
+  struct _ITEMIDLIST_ABSOLUTE *v4; // rbx
+  unsigned __int16 *v6; // rax
+  _BYTE v8[8]; // [rsp+20h] [rbp-28h] BYREF
+  struct _ITEMIDLIST_RELATIVE *v9; // [rsp+28h] [rbp-20h] BYREF
+
+  v4 = a3;
+  v9 = a3;
+  if ( a2 )
+  {
+    v6 = ILFindHiddenIDOn((unsigned __int16 *)a3, -1091633123);
+    if ( v6 )
+    {
+      *((_DWORD *)v6 + 1) = -1091633152;
+      ILExpungeRemovedHiddenIDs((const ITEMIDLIST *)v4);
+    }
+    if ( (int)GetPinSourceForPinnedItem(v4, (enum TaskbarPinningSource *)v8) < 0 )
+    {
+      SetPinSourceForPinnedItem((ITEMIDLIST *)v4, &v9, 0);
+      v4 = v9;
+    }
+  }
+  return CacheAppIDInIDList(v4, a4);
+}

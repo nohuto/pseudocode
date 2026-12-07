@@ -1,0 +1,38 @@
+/*
+ * XREFs of VmProxyCheckTearDown
+ * Callers:
+ *     PciScanBus
+ * Callees:
+ *     VmProxyIsProxyDevice
+ */
+
+__int64 __fastcall VmProxyCheckTearDown(__int64 a1, unsigned __int16 **a2, _BYTE *a3)
+{
+  int IsProxyDevice; // r9d
+  char v7; // [rsp+30h] [rbp+8h] BYREF
+
+  IsProxyDevice = 0;
+  v7 = 0;
+  *a3 = 0;
+  if ( !*(_BYTE *)(a1 + 48) )
+  {
+    IsProxyDevice = VmProxyIsProxyDevice(a1, a2, &v7, 0LL);
+    if ( IsProxyDevice >= 0 && (!*(_DWORD *)(a1 + 4) || !v7) )
+    {
+      if ( v7 )
+      {
+        if ( (*(_BYTE *)(a1 + 1408) & 8) == 0 )
+        {
+          return (unsigned int)IsProxyDevice;
+        }
+        goto LABEL_9;
+      }
+      if ( (*(_BYTE *)(a1 + 1408) & 8) == 0 )
+      {
+LABEL_9:
+        *a3 = 1;
+      }
+    }
+  }
+  return (unsigned int)IsProxyDevice;
+}

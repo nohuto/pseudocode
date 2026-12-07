@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?_lambda_invoker_cdecl_@_lambda_103e920f2f8a7257353075347c127b30_@@CA@PEAVOUTPUTDUPL_MGR@@P82@EAAJPEBU_DXGKARG_SETPOINTERPOSITION@@PEBU_DXGKARG_SETPOINTERSHAPE@@II@Z12II@Z
+ * Callers:
+ *     ?RunForAdapter@?$OutputDuplThunks@P8OUTPUTDUPL_MGR@@EAAJPEBU_DXGKARG_SETPOINTERPOSITION@@PEBU_DXGKARG_SETPOINTERSHAPE@@II@ZPEBU2@PEBU3@II@@SAJPEAVDXGADAPTER@@_NIP8OUTPUTDUPL_MGR@@EAAJPEBU_DXGKARG_SETPOINTERPOSITION@@PEBU_DXGKARG_SETPOINTERSHAPE@@II@Z23IIP6AJPEAV3@423II@Z@Z
+ * Callees:
+ *     ?ProcessPointerShapeChange@OUTPUTDUPL_MGR@@QEAAJPEBU_DXGKARG_SETPOINTERPOSITION@@PEBU_DXGKARG_SETPOINTERSHAPE@@II@Z
+ *     _guard_dispatch_icall
+ */
+
+__int64 __fastcall _lambda_103e920f2f8a7257353075347c127b30_::_lambda_invoker_cdecl_(
+        OUTPUTDUPL_MGR *a1,
+        __int64 (__fastcall *a2)(OUTPUTDUPL_MGR *this, const struct _DXGKARG_SETPOINTERPOSITION *a2, const struct _DXGKARG_SETPOINTERSHAPE *a3, UINT a4, UINT a5),
+        const struct _DXGKARG_SETPOINTERPOSITION *a3,
+        const struct _DXGKARG_SETPOINTERSHAPE *a4,
+        UINT a5,
+        UINT a6)
+{
+  if ( a2 == OUTPUTDUPL_MGR::ProcessPointerShapeChange )
+  {
+    return OUTPUTDUPL_MGR::ProcessPointerShapeChange(a1, a3, a4, a5, a6);
+  }
+  else
+  {
+    return a2(a1, a3, a4, a5, a6);
+  }
+}

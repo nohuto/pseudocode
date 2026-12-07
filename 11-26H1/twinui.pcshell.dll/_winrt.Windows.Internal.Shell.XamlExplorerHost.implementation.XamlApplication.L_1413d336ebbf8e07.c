@@ -1,0 +1,18 @@
+/*
+ * XREFs of _winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication::LoadMetadata_::_1_::dtor$11
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1ISnapLayoutManagerExtension@PlatformExtensions@Shell@Internal@Windows@winrt@@QEAA@XZ
+ */
+
+void __fastcall winrt::Windows::Internal::Shell::XamlExplorerHost::implementation::XamlApplication::LoadMetadata_::_1_::dtor_11(
+        __int64 a1,
+        __int64 a2)
+{
+  if ( (*(_DWORD *)(a2 + 48) & 8) != 0 )
+  {
+    *(_DWORD *)(a2 + 48) &= ~8u;
+    winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)(a2 + 160));
+  }
+}

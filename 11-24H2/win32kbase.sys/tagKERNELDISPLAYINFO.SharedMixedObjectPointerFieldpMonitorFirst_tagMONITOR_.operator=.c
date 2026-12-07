@@ -1,0 +1,28 @@
+/*
+ * XREFs of ??4?$SharedMixedObjectPointerFieldpMonitorFirst@UtagMONITOR@@@tagKERNELDISPLAYINFO@@QEAAPEAUtagMONITOR@@PEAU2@@Z
+ * Callers:
+ *     ??4tagKERNELDISPLAYINFO@@QEAAAEAU0@AEAU0@@Z
+ *     ?zzzUpdateUserScreen@@YAJXZ
+ *     DestroyMonitor
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall tagKERNELDISPLAYINFO::SharedMixedObjectPointerFieldpMonitorFirst<tagMONITOR>::operator=(
+        _QWORD *a1,
+        __int64 a2)
+{
+  __int64 v2; // r8
+
+  v2 = *(a1 - 14);
+  if ( a2 )
+  {
+    *(_QWORD *)(v2 + 16) = *(_QWORD *)(a2 + 48);
+  }
+  else
+  {
+    *(_QWORD *)(v2 + 16) = 0LL;
+  }
+  *a1 = a2;
+  return a2;
+}

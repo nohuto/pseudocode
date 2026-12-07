@@ -1,0 +1,105 @@
+/*
+ * XREFs of ?SetInfo@CMetadataExtractorWorkItem@@QEAAJPEAVCPreviewMetadataInner@@HPEBG1PEAUIPropertyStoreCache@@PEAUIShellItemArray@@KKPEAUIUnknown@@HH@Z
+ * Callers:
+ *     ?_QueueUpExtractionWorkItem@CPreviewMetadataInner@@AEAAJPEAUIShellItemArray@@KK@Z
+ * Callees:
+ *     ??1?$com_ptr_t@UIDataObject@@Uerr_exception_policy@wil@@@wil@@QEAA@XZ
+ *     ?IUnknown_GetCurrentBrowserProgressSession@@YAJPEAUIUnknown@@PEAK@Z
+ *     ?Marshal@CMarshaledInterface@@QEAAJAEBU_GUID@@PEAUIUnknown@@W4MARSHAL_KIND@@@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall CMetadataExtractorWorkItem::SetInfo(
+        CMetadataExtractorWorkItem *this,
+        struct CPreviewMetadataInner *a2,
+        int a3,
+        const unsigned __int16 *a4,
+        const unsigned __int16 *psz,
+        struct IPropertyStoreCache *a6,
+        IUnknown *a7,
+        unsigned int a8,
+        unsigned int a9,
+        struct IUnknown *punk,
+        int a11,
+        int a12)
+{
+  int v15; // edi
+  __int64 v16; // rcx
+  IUnknown *v19; // [rsp+38h] [rbp-50h] BYREF
+  void *ppvOut; // [rsp+40h] [rbp-48h] BYREF
+
+  IUnknown_GetCurrentBrowserProgressSession(punk, (unsigned int *)this + 40);
+  v15 = SHStrDupW(a4, (LPWSTR *)this + 16);
+  if ( v15 >= 0 )
+  {
+    v15 = SHStrDupW(psz, (LPWSTR *)this + 17);
+    if ( v15 >= 0 )
+    {
+      *((_DWORD *)this + 29) = a3 != 0;
+      v15 = PSCreatePropertyKeyStore(0LL, 0LL, (__int64)&GUID_75bd59aa_f23b_4963_aba4_0b355752a91b, (__int64)this + 96);
+      if ( v15 >= 0 )
+      {
+        if ( !a6
+          || (v15 = CMarshaledInterface::Marshal(
+                      (__int64 *)this + 8,
+                      &GUID_3017056d_9a91_4e90_937d_746c72abbf4f,
+                      (struct IUnknown *)a6,
+                      1),
+              v15 >= 0) )
+        {
+          ppvOut = 0LL;
+          v15 = IUnknown_QueryService(punk, &IID_IFolderView, &GUID_cde725b0_ccc9_4519_917e_325d72fab4ce, &ppvOut);
+          if ( v15 >= 0 )
+          {
+            if ( !a7
+              || (v15 = CMarshaledInterface::Marshal(
+                          (__int64 *)this + 9,
+                          &GUID_b63ea76d_1f85_456f_a19c_48159efa858b,
+                          a7,
+                          1),
+                  v15 >= 0) )
+            {
+              IUnknown_Set((IUnknown **)this + 21, a7);
+              *((_DWORD *)this + 44) = a8;
+              *((_DWORD *)this + 45) = a9;
+              *((_QWORD *)this + 18) = a2;
+              *((_DWORD *)this + 46) = a11;
+              *((_DWORD *)this + 47) = a12;
+              v19 = 0LL;
+              v15 = (*(__int64 (__fastcall **)(void *, GUID *, IUnknown **))(*(_QWORD *)ppvOut + 40LL))(
+                      ppvOut,
+                      &GUID_000214e6_0000_0000_c000_000000000046,
+                      &v19);
+              if ( v15 >= 0 )
+              {
+                v15 = SHGetIDListFromObject(v19, (LPITEMIDLIST *)this + 19);
+                if ( v15 >= 0 )
+                {
+                  IUnknown_QueryService(
+                    punk,
+                    &IID_ITrackEvents,
+                    &GUID_f002a70d_e74b_4721_9243_5704338cfc2f,
+                    (void **)this + 13);
+                  v16 = *((_QWORD *)this + 13);
+                  if ( v16 )
+                  {
+                    (*(void (__fastcall **)(__int64, const wchar_t *, _QWORD, _QWORD))(*(_QWORD *)v16 + 24LL))(
+                      v16,
+                      L"MetadataExtractorWorkItem",
+                      0LL,
+                      0LL);
+                  }
+                }
+              }
+              wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v19);
+            }
+          }
+          wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&ppvOut);
+        }
+      }
+    }
+  }
+  return (unsigned int)v15;
+}

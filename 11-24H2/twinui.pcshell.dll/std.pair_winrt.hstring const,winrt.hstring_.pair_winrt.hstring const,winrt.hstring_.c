@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??$?0$$CBUhstring@winrt@@U01@$0A@@?$pair@$$CBUhstring@winrt@@U12@@std@@QEAA@AEBUhstring@winrt@@0@Z
+ * Callers:
+ *     ??$_Emplace@AEBUhstring@winrt@@AEBU12@@?$_Tree@V?$_Tmap_traits@Uhstring@winrt@@U12@U?$less@Uhstring@winrt@@@std@@V?$allocator@U?$pair@$$CBUhstring@winrt@@U12@@std@@@4@$0A@@std@@@std@@IEAA?AU?$pair@PEAU?$_Tree_node@U?$pair@$$CBUhstring@winrt@@U12@@std@@PEAX@std@@_N@1@AEBUhstring@winrt@@0@Z
+ *     ??$emplace@AEBUhstring@winrt@@AEBU12@@?$_Hash@V?$_Umap_traits@Uhstring@winrt@@U12@V?$_Uhash_compare@Uhstring@winrt@@U?$hash@Uhstring@winrt@@@std@@U?$equal_to@Uhstring@winrt@@@4@@std@@V?$allocator@U?$pair@$$CBUhstring@winrt@@U12@@std@@@4@$0A@@std@@@std@@QEAA?AU?$pair@V?$_List_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUhstring@winrt@@U12@@std@@@std@@@std@@@std@@_N@1@AEBUhstring@winrt@@0@Z
+ * Callees:
+ *     ??0hstring@winrt@@QEAA@AEBU01@@Z
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall std::pair<winrt::hstring const,winrt::hstring>::pair<winrt::hstring const,winrt::hstring>(
+        __int64 a1,
+        const struct winrt::hstring *a2,
+        const struct winrt::hstring *a3)
+{
+  winrt::hstring::hstring((winrt::hstring *)a1, a2);
+  winrt::hstring::hstring((winrt::hstring *)(a1 + 8), a3);
+  return a1;
+}

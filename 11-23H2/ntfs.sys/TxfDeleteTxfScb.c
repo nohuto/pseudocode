@@ -1,0 +1,103 @@
+/*
+ * XREFs of TxfDeleteTxfScb
+ * Callers:
+ *     TxfDeleteTxfVscb
+ *     TxfDereferenceTxfScb
+ * Callees:
+ *     TxfDeleteTxfFcb
+ *     TxfDereferenceTxfFcb
+ *     TxfPostDeletedLinks
+ */
+
+void __fastcall TxfDeleteTxfScb(PVOID P)
+{
+  __int64 v1; // rdx
+  __int64 v2; // rdi
+  __int64 v4; // rax
+  __int64 v5; // rdx
+  __int16 v6; // ax
+  __int64 v7; // rax
+  CLFS_LSN *v8; // rax
+  void *v9; // rcx
+  void *v10; // rcx
+  __int64 v11; // rcx
+  const CLFS_LSN *v12[3]; // [rsp+20h] [rbp-18h] BYREF
+
+  v1 = *((_QWORD *)P + 10);
+  v2 = *((_QWORD *)P + 8);
+  v4 = *((_QWORD *)P + 9);
+  if ( v1 )
+  {
+    *(_QWORD *)(v1 + 72) = v4;
+  }
+  else
+  {
+    *(_QWORD *)(v2 + 32) = v4;
+  }
+  v5 = *((_QWORD *)P + 9);
+  if ( v5 )
+  {
+    *(_QWORD *)(v5 + 80) = *((_QWORD *)P + 10);
+  }
+  if ( *(_QWORD *)(v2 + 32) )
+  {
+    goto LABEL_9;
+  }
+  v6 = *(_WORD *)(v2 + 16);
+  if ( v6 != 1 )
+  {
+    if ( v6 )
+    {
+      goto LABEL_9;
+    }
+    ExAcquireFastMutexUnsafe((PFAST_MUTEX)(*(_QWORD *)(*(_QWORD *)(v2 + 40) + 16LL) + 6256LL));
+    if ( *(_WORD *)(v2 + 16) )
+    {
+      ExReleaseFastMutexUnsafe((PFAST_MUTEX)(*(_QWORD *)(*(_QWORD *)(v2 + 40) + 16LL) + 6256LL));
+      goto LABEL_9;
+    }
+    TxfDeleteTxfFcb(*((char **)P + 8));
+LABEL_23:
+    *((_QWORD *)P + 8) = 0LL;
+    goto LABEL_11;
+  }
+  v7 = *(_QWORD *)(v2 + 48);
+  if ( v7 )
+  {
+    v8 = *(CLFS_LSN **)(v7 + 32);
+    if ( v8 )
+    {
+      v8->Internal = (ULONGLONG)v12;
+      v8[1].Internal = (ULONGLONG)v12;
+      v12[0] = v8;
+      v12[1] = v8;
+      *(_QWORD *)(*(_QWORD *)(v2 + 48) + 32LL) = 0LL;
+      v11 = *(_QWORD *)(v2 + 40);
+      ++*(_WORD *)(v2 + 16);
+      TxfPostDeletedLinks(v11, v12);
+      TxfDereferenceTxfFcb((_QWORD *)v2, 1);
+      goto LABEL_23;
+    }
+  }
+LABEL_9:
+  *((_QWORD *)P + 8) = 0LL;
+  if ( v2 )
+  {
+    ExReleaseResourceLite(*(PERESOURCE *)(v2 + 136));
+  }
+LABEL_11:
+  v9 = (void *)*((_QWORD *)P + 2);
+  if ( v9 )
+  {
+    ExFreePoolWithTag(v9, 0);
+  }
+  if ( *((_DWORD *)P + 1) == 128 )
+  {
+    v10 = (void *)*((_QWORD *)P + 15);
+    if ( v10 )
+    {
+      ExFreePoolWithTag(v10, 0);
+    }
+  }
+  ExFreePoolWithTag(P, 0);
+}

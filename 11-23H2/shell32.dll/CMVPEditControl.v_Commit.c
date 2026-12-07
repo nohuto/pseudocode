@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?v_Commit@CMVPEditControl@@EEAAXXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+void __fastcall CMVPEditControl::v_Commit(IUnknown **this)
+{
+  IUnknown *punk; // [rsp+20h] [rbp-18h] BYREF
+
+  if ( ((int (__fastcall *)(char *, GUID *, IUnknown **))this[8][16].lpVtbl)(
+         (char *)this + 64,
+         &GUID_24ebb68f_764b_484f_8e96_1be0c78a45e6,
+         &punk) >= 0 )
+  {
+    IUnknown_Set(this + 46, punk);
+    IUnknown_Set(this + 47, punk);
+    ((void (__fastcall *)(IUnknown *))punk->lpVtbl->Release)(punk);
+  }
+}

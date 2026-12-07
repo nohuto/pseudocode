@@ -1,0 +1,38 @@
+/*
+ * XREFs of ??$await_suspend@Upromise_type@?$coroutine_traits@U?$IAsyncOperation@U?$IReference@_N@Foundation@Windows@winrt@@@Foundation@Windows@winrt@@AEBVPinConsentPromptContent@@@experimental@std@@@signal_awaiter@impl@winrt@@QEAAXU?$coroutine_handle@Upromise_type@?$coroutine_traits@U?$IAsyncOperation@U?$IReference@_N@Foundation@Windows@winrt@@@Foundation@Windows@winrt@@AEBVPinConsentPromptContent@@@experimental@std@@@experimental@std@@@Z
+ * Callers:
+ *     _lambda_085fc19b76308d36058908fd9bd3fac3_$_ResumeCoro$1::operator()
+ *     _lambda_6f0ec96f73276b26c622c449cb3cd9b5_$_ResumeCoro$1::operator()
+ *     _lambda_a46c03df8e345f39007d0c0666af0d28_$_ResumeCoro$1::operator()
+ *     _lambda_ad4fdaeda6be1b81b98d00a1be3a64f1_$_ResumeCoro$1::operator()
+ *     _lambda_ca9df4dcfe6d5cd8540c8434d0f06187_$_ResumeCoro$1::operator()
+ *     _lambda_eff292627c2a6db1050739363ba806b1_$_ResumeCoro$1::operator()
+ *     CLauncherTipContextMenu::GetMenuItemsAsyncHelper$_ResumeCoro$1
+ *     RequestNotificationPinConsentAsync$_ResumeCoro$1
+ *     SnapFlyoutHost::CreateSnapFlyoutInstanceAsync$_ResumeCoro$1
+ *     winrt::when_any$_ResumeCoro$1_winrt::Windows::Foundation::IAsyncAction_winrt::Windows::Foundation::IAsyncAction_
+ *     winrt::when_any$_ResumeCoro$1_winrt::Windows::Foundation::IAsyncAction_winrt::Windows::Foundation::IAsyncAction_winrt::Windows::Foundation::IAsyncAction_
+ *     winrt::when_any$_ResumeCoro$1_winrt::Windows::Foundation::IAsyncOperation_winrt::Windows::Storage::Streams::IRandomAccessStreamReference__winrt::Windows::Foundation::IAsyncOperation_winrt::Windows::Storage::Streams::IRandomAccessStreamReference___
+ *     winrt::Windows::Internal::GamingExperiences::Posture::implementation::GamingPostureController::SetGamingPostureStateAsync$_ResumeCoro$1
+ *     winrt::Windows::Internal::GamingExperiences::Posture::implementation::GamingPostureController::WaitForOobeToComplete$_ResumeCoro$1
+ *     winrt::Windows::Internal::Shell::implementation::WaitForShellDesktopSwitchEvent$_ResumeCoro$1
+ * Callees:
+ *     ?create_threadpool_wait@signal_awaiter@impl@winrt@@AEAAXXZ
+ */
+
+void __fastcall winrt::impl::signal_awaiter::await_suspend<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<winrt::Windows::Foundation::IReference<bool>>,PinConsentPromptContent const &>::promise_type>(
+        __int64 *a1,
+        __int64 a2)
+{
+  __int64 v2; // r9
+
+  v2 = (a2 - 80) & -(__int64)(a2 != 112);
+  if ( *(_BYTE *)(v2 + 0x10) )
+  {
+    *a1 = v2;
+    *(_QWORD *)(((a2 - 80) & -(__int64)(a2 != 112)) + 8) = a1;
+    *(_QWORD *)v2 = _lambda_535fe0d4889b9fd58d63caa6da13cd83_::_lambda_invoker_cdecl_;
+  }
+  a1[5] = a2;
+  winrt::impl::signal_awaiter::create_threadpool_wait((winrt::impl::signal_awaiter *)a1);
+}

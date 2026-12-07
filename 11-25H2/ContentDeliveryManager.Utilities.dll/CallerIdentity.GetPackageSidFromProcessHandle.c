@@ -1,0 +1,37 @@
+/*
+ * XREFs of ?GetPackageSidFromProcessHandle@CallerIdentity@@YAJPEAXPEAPEAX@Z
+ * Callers:
+ *     ?GetCallingProcessPackageSidString@CallerIdentity@@YAJPEAPEAG@Z
+ * Callees:
+ *     ?GetPackageSidFromProcessToken@CallerIdentity@@YAJPEAXPEAPEAX@Z
+ *     ?OpenTokenForProcess@SysAppId@ProcessToken@ARI@@YAJPEAXPEAPEAX@Z
+ */
+
+__int64 __fastcall CallerIdentity::GetPackageSidFromProcessHandle(CallerIdentity *this, _QWORD *a2, void **a3)
+{
+  signed __int32 v4; // eax
+  void **v5; // r8
+  int PackageSidFromProcessToken; // ebx
+  char *v7; // rcx
+  HANDLE hObject; // [rsp+38h] [rbp+10h] BYREF
+
+  *a2 = 0LL;
+  hObject = 0LL;
+  v4 = ARI::ProcessToken::SysAppId::OpenTokenForProcess(this, &hObject, a3);
+  PackageSidFromProcessToken = v4;
+  if ( v4 > 0 )
+  {
+    PackageSidFromProcessToken = (unsigned __int16)v4 | 0x80070000;
+  }
+  if ( PackageSidFromProcessToken >= 0 )
+  {
+    PackageSidFromProcessToken = CallerIdentity::GetPackageSidFromProcessToken(hObject, a2, v5);
+  }
+  v7 = (char *)hObject;
+  hObject = 0LL;
+  if ( (unsigned __int64)(v7 - 1) <= 0xFFFFFFFFFFFFFFFDuLL )
+  {
+    CloseHandle(v7);
+  }
+  return (unsigned int)PackageSidFromProcessToken;
+}

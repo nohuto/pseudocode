@@ -1,0 +1,64 @@
+/*
+ * XREFs of ?TryGetAppUserModelForProcess@CopilotHotkeyManager@@SA?AV?$optional@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@std@@K@Z
+ * Callers:
+ *     ?IsTargetAppWindow@CopilotHotkeyManager@@SA_NPEAUHWND__@@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@Z
+ * Callees:
+ *     ??$make_unique_string@V?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@wil@@@wil@@YA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@0@PEBG_K@Z
+ *     ??0?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAA@QEBG@Z
+ *     ??1?$unique_any_t@V?$unique_storage@U?$handle_null_only_resource_policy@P6AHPEAX@Z$1?CloseHandle@@YAH0@Z@details@wil@@@details@wil@@@wil@@QEAA@XZ
+ *     ??1?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@IEAA@XZ
+ *     ?_Tidy_deallocate@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AEAAXXZ
+ *     __security_check_cookie
+ */
+
+// Hidden C++ exception states: #wind=2
+__m128i *__fastcall CopilotHotkeyManager::TryGetAppUserModelForProcess(__m128i *a1, DWORD a2)
+{
+  HANDLE v3; // rax
+  __int64 v4; // r8
+  void *v5; // rbx
+  const char *v6; // r9
+  __int64 v7; // r8
+  UINT32 applicationUserModelIdLength; // [rsp+20h] [rbp-50h] BYREF
+  PWSTR applicationUserModelId; // [rsp+28h] [rbp-48h] BYREF
+  void *v11; // [rsp+30h] [rbp-40h] BYREF
+  __m128i v12; // [rsp+40h] [rbp-30h] BYREF
+  __m128i si128; // [rsp+50h] [rbp-20h]
+
+  v3 = OpenProcess(0x1000u, 0, a2);
+  v5 = v3;
+  v11 = v3;
+  if ( !v3 )
+  {
+    goto LABEL_6;
+  }
+  applicationUserModelIdLength = 0;
+  if ( GetApplicationUserModelId(v3, &applicationUserModelIdLength, 0LL) != 122 )
+  {
+    goto LABEL_6;
+  }
+  wil::make_unique_string<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
+    &applicationUserModelId,
+    0LL,
+    applicationUserModelIdLength,
+    v6);
+  if ( GetApplicationUserModelId(v5, &applicationUserModelIdLength, applicationUserModelId) )
+  {
+    wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>((void **)&applicationUserModelId);
+LABEL_6:
+    std::wstring::wstring(a1, &Buffer, v4);
+    a1[2].m128i_i8[0] = 1;
+    goto LABEL_7;
+  }
+  std::wstring::wstring(&v12, applicationUserModelId, v7);
+  *a1 = v12;
+  a1[1] = si128;
+  si128 = _mm_load_si128((const __m128i *)&_xmm);
+  v12.m128i_i16[0] = 0;
+  a1[2].m128i_i8[0] = 1;
+  std::wstring::_Tidy_deallocate((__int64)&v12);
+  wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>((void **)&applicationUserModelId);
+LABEL_7:
+  wil::unique_any_t<wil::details::unique_storage<wil::details::handle_null_only_resource_policy<int (*)(void *),&int CloseHandle(void *)>>>::~unique_any_t<wil::details::unique_storage<wil::details::handle_null_only_resource_policy<int (*)(void *),&int CloseHandle(void *)>>>(&v11);
+  return a1;
+}

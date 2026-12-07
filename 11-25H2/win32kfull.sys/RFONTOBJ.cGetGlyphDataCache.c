@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?cGetGlyphDataCache@RFONTOBJ@@QEAAKKPEAU_GLYPHPOS@@@Z
+ * Callers:
+ *     ?cGetGlyphData@RFONTOBJ@@QEAAKKPEAU_GLYPHPOS@@@Z
+ * Callees:
+ *     ?bInsertGlyphbits@RFONTOBJ@@QEAAHPEAU_GLYPHDATA@@K@Z
+ */
+
+unsigned __int64 __fastcall RFONTOBJ::cGetGlyphDataCache(struct _FONTOBJ **this, unsigned int a2, struct _GLYPHPOS *a3)
+{
+  struct _GLYPHPOS *v5; // rbx
+  struct _GLYPHPOS *v6; // rbp
+  struct _GLYPHDATA *pgdf; // rdx
+
+  if ( !LODWORD((*this)[1].iFile) )
+  {
+    return a2;
+  }
+  v5 = a3;
+  v6 = &a3[a2];
+  while ( v5 < v6 )
+  {
+    pgdf = (struct _GLYPHDATA *)v5->pgdf;
+    if ( !pgdf->gdf.pgb && !(unsigned int)RFONTOBJ::bInsertGlyphbits(this, pgdf, v5 == a3) )
+    {
+      break;
+    }
+    ++v5;
+  }
+  return 0xAAAAAAAAAAAAAAABuLL * (((char *)v5 - (char *)a3) >> 3);
+}

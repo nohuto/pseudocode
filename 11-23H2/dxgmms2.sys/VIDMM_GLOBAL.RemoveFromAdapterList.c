@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?RemoveFromAdapterList@VIDMM_GLOBAL@@QEAAXXZ
+ * Callers:
+ *     ??1VIDMM_GLOBAL@@QEAA@XZ
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall VIDMM_GLOBAL::RemoveFromAdapterList(VIDMM_GLOBAL *this)
+{
+  _QWORD *v2; // rbx
+  __int64 v3; // rdx
+  _QWORD *v4; // rax
+
+  ExAcquirePushLockExclusiveEx((PULONG_PTR)&VIDMM_GLOBAL::_AdapterListLock, 0);
+  v2 = (_QWORD *)((char *)this + 44768);
+  v3 = *v2;
+  if ( *(_QWORD **)(*v2 + 8LL) != v2 || (v4 = (_QWORD *)v2[1], (_QWORD *)*v4 != v2) )
+  {
+    __fastfail(3u);
+  }
+  *v4 = v3;
+  *(_QWORD *)(v3 + 8) = v4;
+  ExReleasePushLockExclusiveEx((PULONG_PTR)&VIDMM_GLOBAL::_AdapterListLock, 0);
+}

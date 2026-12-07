@@ -1,0 +1,26 @@
+/*
+ * XREFs of PnpQueuePendingEject
+ * Callers:
+ *     IopEjectDevice
+ * Callees:
+ *     PpDevNodeLockTree
+ *     PpDevNodeUnlockTree
+ */
+
+char __fastcall PnpQueuePendingEject(_QWORD *a1)
+{
+  _QWORD *v2; // rax
+
+  PpDevNodeLockTree(1);
+  v2 = (_QWORD *)qword_140F8C7F8;
+  if ( *(__int64 **)qword_140F8C7F8 != &IopPendingEjects )
+  {
+    __fastfail(3u);
+  }
+  *a1 = &IopPendingEjects;
+  a1[1] = v2;
+  *v2 = a1;
+  qword_140F8C7F8 = (__int64)a1;
+  PpDevNodeUnlockTree(1);
+  return 1;
+}

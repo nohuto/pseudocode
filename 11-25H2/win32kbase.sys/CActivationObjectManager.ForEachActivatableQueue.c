@@ -1,0 +1,62 @@
+/*
+ * XREFs of ?ForEachActivatableQueue@CActivationObjectManager@@QEBAXA6AXPEAUtagQ@@PEAX@Z1@Z
+ * Callers:
+ *     MarkQueuesForKeyStateUpdate
+ * Callees:
+ *     ?MarkQueuesForKeyStateUpdateWorker@KeyboardProcessing@@YAXPEAUtagQ@@QEAX@Z
+ *     ?ReleaseLock@CPushLock@@QEBAXXZ
+ *     RIMLockShared
+ */
+
+void __fastcall CActivationObjectManager::ForEachActivatableQueue(
+        CActivationObjectManager *this,
+        void (*a2)(struct tagQ *, void *),
+        struct tagQ *a3)
+{
+  _QWORD *v5; // rsi
+  _QWORD *v6; // rdi
+  __int64 *ThreadWin32Thread; // rax
+  void *v8; // r8
+  __int64 v9; // rax
+  KeyboardProcessing *v10; // rcx
+
+  RIMLockShared((PULONG_PTR)this + 2);
+  v5 = (_QWORD *)*((_QWORD *)this + 1);
+  v6 = v5;
+  while ( v6 )
+  {
+    v6 = (_QWORD *)*v6;
+    if ( ((unsigned __int8)v6 & 1) != 0 )
+    {
+      break;
+    }
+LABEL_8:
+    if ( !v6 )
+    {
+      goto LABEL_13;
+    }
+    ThreadWin32Thread = (__int64 *)PsGetThreadWin32Thread(v6[3]);
+    if ( ThreadWin32Thread )
+    {
+      v9 = *ThreadWin32Thread;
+      if ( v9 )
+      {
+        v10 = *(KeyboardProcessing **)(v9 + 472);
+        if ( v10 )
+        {
+          KeyboardProcessing::MarkQueuesForKeyStateUpdateWorker(v10, a3, v8);
+        }
+      }
+    }
+  }
+  for ( ++v5; (unsigned __int64)v5 < *((_QWORD *)this + 1) + 8 * ((unsigned __int64)*((unsigned int *)this + 1) >> 5); ++v5 )
+  {
+    v6 = (_QWORD *)*v5;
+    if ( (*v5 & 1) == 0 )
+    {
+      goto LABEL_8;
+    }
+  }
+LABEL_13:
+  CPushLock::ReleaseLock((PULONG_PTR)this + 2);
+}

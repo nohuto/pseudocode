@@ -1,0 +1,15 @@
+/*
+ * XREFs of ?GetIdentity@CImmersiveProxyMonitor@@EEAAJPEAK@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GetIdentityNoLock@CImmersiveProxyMonitor@@EEAAJPEAK@Z
+ */
+
+__int64 __fastcall CImmersiveProxyMonitor::GetIdentity(CImmersiveProxyMonitor *this, unsigned int *a2)
+{
+  AcquireSRWLockShared(&SRWLock);
+  LODWORD(a2) = CImmersiveProxyMonitor::GetIdentityNoLock(this, a2);
+  ReleaseSRWLockShared(&SRWLock);
+  return (unsigned int)a2;
+}

@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?FreeThreadPointerHookData@@YAXPEAUtagTHREADPOINTERDATA@@@Z
+ * Callers:
+ *     ?RemoveThreadPointerHookData@@YAXPEAUtagTHREADINPUTPOINTERLIST@@@Z
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall FreeThreadPointerHookData(struct tagTHREADPOINTERDATA *a1)
+{
+  __int64 UserSessionState; // rax
+
+  UserSessionState = W32GetUserSessionState(a1);
+  CTouchProcessor::UnreferenceMsgDataExternal(
+    *(_QWORD *)(UserSessionState + 3256),
+    *((_QWORD *)a1 + 3),
+    5LL,
+    (__int64)a1);
+  Win32FreePool(a1);
+}

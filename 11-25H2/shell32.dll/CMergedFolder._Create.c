@@ -1,0 +1,24 @@
+/*
+ * XREFs of ?_Create@CMergedFolder@@MEAAJPEAPEAV1@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0CMergedFolder@@QEAA@PEAV0@AEBU_GUID@@K@Z
+ *     ??2@YAPEAX_K@Z
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CMergedFolder::_Create(CMergedFolder *this, struct CMergedFolder **a2)
+{
+  CMergedFolder *v4; // rcx
+  struct CMergedFolder *v5; // rax
+
+  v4 = (CMergedFolder *)operator new(0xA8uLL);
+  v5 = 0LL;
+  if ( v4 )
+  {
+    v5 = CMergedFolder::CMergedFolder(v4, this, (const struct _GUID *)((char *)this + 120));
+  }
+  *a2 = v5;
+  return v5 == 0LL ? 0x8007000E : 0;
+}

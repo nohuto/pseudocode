@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?GetClassicWindow@CClassicWindowExternal@@UEAAAEBV?$ComPtr@UIClassicWindow@@@WRL@Microsoft@@XZ
+ * Callers:
+ *     ?GetRootSwitchableOwner@CClassicWindowManager@@UEAAJPEAUIClassicWindowExternal@@PEAPEAUHWND__@@@Z
+ *     ?s_ClassicWindowFromClassicWindowExternal@CClassicWindowManager@@CA?AV?$ComPtr@UIClassicWindow@@@WRL@Microsoft@@PEAUIClassicWindowExternal@@@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CClassicWindowExternal::GetClassicWindow(__int64 a1)
+{
+  return a1 + 48;
+}

@@ -1,0 +1,56 @@
+/*
+ * XREFs of SignalFileOpen
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?SHWaitOp_Create@@YAPEAXKPEBU_ITEMIDLIST_ABSOLUTE@@K@Z
+ *     ?SHWaitOp_OperateInternal@@YAPEAXKPEBU_ITEMIDLIST_ABSOLUTE@@@Z
+ *     __security_check_cookie
+ */
+
+BOOL __stdcall SignalFileOpen(LPCITEMIDLIST pidl)
+{
+  BOOL v2; // edi
+  HWND ShellWindow; // rax
+  HWND v4; // rbx
+  __int64 v5; // rcx
+  void *v6; // rax
+  void *v7; // rsi
+  _DWORD *v8; // rax
+  int v9; // ebx
+  UINT v10; // eax
+  DWORD dwProcessId; // [rsp+30h] [rbp-18h] BYREF
+
+  v2 = 0;
+  ShellWindow = GetShellWindow();
+  v4 = ShellWindow;
+  if ( ShellWindow )
+  {
+    dwProcessId = 0;
+    GetWindowThreadProcessId(ShellWindow, &dwProcessId);
+    if ( dwProcessId )
+    {
+      v6 = SHWaitOp_Create(v5, pidl, dwProcessId);
+      v7 = v6;
+      if ( v6 )
+      {
+        SendMessageW(v4, 0x413u, (WPARAM)v6, dwProcessId);
+        v8 = SHLockShared(v7, dwProcessId);
+        if ( v8 )
+        {
+          v9 = v8[3];
+          SHUnlockShared(v8);
+          LOBYTE(v2) = v9 != 0;
+        }
+        SHFreeShared(v7, dwProcessId);
+      }
+    }
+  }
+  else
+  {
+    LOBYTE(v2) = SHWaitOp_OperateInternal(8u, pidl) == 0LL;
+  }
+  v10 = RegisterWindowMessageW(L"ShellFileOpened");
+  BroadcastSystemMessageW(0x10u, 0LL, v10, 0LL, 0LL);
+  return v2;
+}

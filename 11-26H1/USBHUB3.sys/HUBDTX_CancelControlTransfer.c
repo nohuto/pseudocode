@@ -1,0 +1,31 @@
+/*
+ * XREFs of HUBDTX_CancelControlTransfer
+ * Callers:
+ *     HUBDSM_CancellingControlTransferOnHubStopInRemainingDescriptors
+ * Callees:
+ *     _guard_dispatch_icall
+ *     WPP_RECORDER_SF_
+ */
+
+int __fastcall HUBDTX_CancelControlTransfer(__int64 a1)
+{
+  _UNKNOWN **v2; // rax
+
+  LODWORD(v2) = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, _QWORD))(WdfFunctions_01015 + 2064))(
+                  WdfDriverGlobals,
+                  *(_QWORD *)(a1 + 256));
+  if ( !(_BYTE)v2 )
+  {
+    v2 = &WPP_RECORDER_INITIALIZED;
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      LODWORD(v2) = WPP_RECORDER_SF_(
+                      *(PVOID *)(*(_QWORD *)(a1 + 8) + 1432LL),
+                      3u,
+                      5u,
+                      0x24u,
+                      &WPP_7c6c147431683652fa9b9381cf549126_Traceguids);
+    }
+  }
+  return (int)v2;
+}

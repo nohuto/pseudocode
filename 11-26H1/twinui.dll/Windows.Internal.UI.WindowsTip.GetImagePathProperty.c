@@ -1,0 +1,37 @@
+/*
+ * XREFs of ?GetImagePathProperty@WindowsTip@UI@Internal@Windows@@YA?AUhstring@winrt@@AEBUJsonObject@Json@Data@46@PEBG@Z
+ * Callers:
+ *     ?GetCreativeMetadataAndVisualData@SoftLandingV2Helper@WindowsTip@UI@Internal@Windows@@SA?AU?$pair@UCreativeMetadata@WindowsTip@UI@Internal@Windows@@UCreativeVisualData@2345@@std@@PEBG@Z
+ *     ?GetOptionalImagePathProperty@WindowsTip@UI@Internal@Windows@@YA?AUhstring@winrt@@AEBUJsonObject@Json@Data@46@PEBG@Z
+ *     Windows::Internal::UI::WindowsTip::_anonymous_namespace_::GetCreativeStepVisualDataForSingleStep
+ * Callees:
+ *     ??0hstring@param@winrt@@QEAA@QEBG@Z
+ *     ??1IAsyncAction@Foundation@Windows@winrt@@QEAA@XZ
+ *     ?GetNamedObject@?$consume_Windows_Data_Json_IJsonObject@UIJsonObject@Json@Data@Windows@winrt@@@impl@winrt@@QEBA@AEBUhstring@param@3@@Z
+ *     ?GetNamedString@?$consume_Windows_Data_Json_IJsonObject@UIJsonObject@Json@Data@Windows@winrt@@@impl@winrt@@QEBA@AEBUhstring@param@3@@Z
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 *__fastcall Windows::Internal::UI::WindowsTip::GetImagePathProperty(
+        __int64 *a1,
+        __int64 **a2,
+        const unsigned __int16 *a3)
+{
+  __int64 v6[4]; // [rsp+28h] [rbp-50h] BYREF
+  __int64 v7[6]; // [rsp+48h] [rbp-30h] BYREF
+  __int64 *v8; // [rsp+80h] [rbp+8h] BYREF
+
+  v8 = a1;
+  winrt::param::hstring::hstring((winrt::param::hstring *)v6, a3);
+  winrt::impl::consume_Windows_Data_Json_IJsonObject<winrt::Windows::Data::Json::IJsonObject>::GetNamedObject(
+    a2,
+    &v8,
+    v6);
+  winrt::param::hstring::hstring((winrt::param::hstring *)v7, L"image");
+  winrt::impl::consume_Windows_Data_Json_IJsonObject<winrt::Windows::Data::Json::IJsonObject>::GetNamedString(
+    &v8,
+    a1,
+    v7);
+  winrt::Windows::Foundation::IAsyncAction::~IAsyncAction((winrt::Windows::Foundation::IAsyncAction *)&v8);
+  return a1;
+}

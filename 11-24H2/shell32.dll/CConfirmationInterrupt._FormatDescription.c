@@ -1,0 +1,154 @@
+/*
+ * XREFs of ?_FormatDescription@CConfirmationInterrupt@@AEAAJPEBGPEAPEAG@Z
+ * Callers:
+ *     ?GetDescription@CConfirmationInterrupt@@UEAAJPEAPEAG@Z
+ * Callees:
+ *     ?_GetErrorInformation@CConfirmationInterrupt@@AEAAJPEAPEAG@Z
+ *     ?_GetMergeFolderInfo@CConfirmationInterrupt@@AEAAJPEAPEAG@Z
+ *     ?_GetOwnerInformation@CConfirmationInterrupt@@AEAAJPEAPEAG@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     ShellConstructMessageStringW
+ */
+
+// Hidden C++ exception states: #wind=6
+__int64 __fastcall CConfirmationInterrupt::_FormatDescription(
+        CConfirmationInterrupt *this,
+        const unsigned __int16 *a2,
+        unsigned __int16 **a3)
+{
+  const wchar_t *v4; // r14
+  unsigned __int16 *v5; // r13
+  unsigned __int16 *v6; // r15
+  const wchar_t *v7; // r12
+  __int64 v8; // rdi
+  __int64 (__fastcall *v9)(__int64, __int64, LPVOID *); // rbx
+  int OwnerInformation; // edi
+  __int64 v11; // rdi
+  __int64 (__fastcall *v12)(__int64, __int64, LPVOID *); // rbx
+  unsigned __int16 *v13; // rbx
+  const WCHAR *v14; // rax
+  WCHAR *v15; // rsi
+  unsigned __int16 *v17; // [rsp+50h] [rbp-39h] BYREF
+  unsigned __int16 *v18; // [rsp+58h] [rbp-31h]
+  const wchar_t *v19; // [rsp+60h] [rbp-29h]
+  const wchar_t *v20; // [rsp+68h] [rbp-21h]
+  const WCHAR *v21; // [rsp+70h] [rbp-19h]
+  LPWSTR *ppwsz; // [rsp+78h] [rbp-11h]
+  LPVOID pv; // [rsp+80h] [rbp-9h] BYREF
+  unsigned __int16 *v24; // [rsp+88h] [rbp-1h] BYREF
+  unsigned __int16 *v25; // [rsp+90h] [rbp+7h] BYREF
+  LPVOID v26; // [rsp+98h] [rbp+Fh] BYREF
+  LPVOID v27; // [rsp+A0h] [rbp+17h] BYREF
+
+  ppwsz = a3;
+  v21 = a2;
+  v20 = L"<%1 NULL:NameDest>";
+  v4 = L"<%2 NULL:NameItem>";
+  v19 = L"<%3 NULL:OpText>";
+  v5 = L"<%4 NULL:Owner>";
+  v18 = L"<%5 NULL:Error>";
+  v6 = L"<%6 NULL:CreationDateItem>";
+  v7 = L"<%7 NULL:StorageProviderNameDest>";
+  v27 = 0LL;
+  pv = 0LL;
+  v8 = *((_QWORD *)this + 10);
+  if ( !v8 )
+  {
+LABEL_6:
+    v26 = 0LL;
+    v11 = *((_QWORD *)this + 9);
+    if ( v11 )
+    {
+      v12 = *(__int64 (__fastcall **)(__int64, __int64, LPVOID *))(*(_QWORD *)v11 + 40LL);
+      CoTaskMemFree(0LL);
+      OwnerInformation = v12(v11, 2147684353LL, &v26);
+      if ( OwnerInformation < 0 )
+      {
+LABEL_26:
+        CoTaskMemFree(v26);
+        goto LABEL_27;
+      }
+      v4 = (const wchar_t *)v26;
+    }
+    if ( (*((_BYTE *)this + 48) & 4) != 0 )
+    {
+      v19 = (const wchar_t *)*((_QWORD *)this + 8);
+    }
+    v25 = 0LL;
+    if ( (*((_BYTE *)this + 48) & 8) != 0 )
+    {
+      CoTaskMemFree(0LL);
+      OwnerInformation = CConfirmationInterrupt::_GetOwnerInformation(this, &v25);
+      if ( OwnerInformation < 0 )
+      {
+LABEL_25:
+        CoTaskMemFree(v25);
+        goto LABEL_26;
+      }
+      v5 = v25;
+    }
+    v13 = 0LL;
+    v17 = 0LL;
+    if ( (*((_BYTE *)this + 48) & 0x10) != 0 )
+    {
+      CoTaskMemFree(0LL);
+      OwnerInformation = CConfirmationInterrupt::_GetErrorInformation(this, &v17);
+      v13 = v17;
+      if ( OwnerInformation < 0 )
+      {
+LABEL_24:
+        CoTaskMemFree(v13);
+        goto LABEL_25;
+      }
+      v18 = v17;
+    }
+    v24 = 0LL;
+    if ( (*((_BYTE *)this + 48) & 0x40) != 0 )
+    {
+      CoTaskMemFree(0LL);
+      OwnerInformation = CConfirmationInterrupt::_GetMergeFolderInfo(this, &v24);
+      if ( OwnerInformation < 0 )
+      {
+LABEL_23:
+        CoTaskMemFree(v24);
+        goto LABEL_24;
+      }
+      v6 = v24;
+    }
+    v14 = (const WCHAR *)ShellConstructMessageStringW(g_hinst, v21, v20, v4, v19, v5, v18, v6, v7);
+    v15 = (WCHAR *)v14;
+    if ( v14 )
+    {
+      OwnerInformation = SHStrDupW(v14, ppwsz);
+      LocalFree(v15);
+    }
+    else
+    {
+      OwnerInformation = -2147024882;
+    }
+    goto LABEL_23;
+  }
+  v9 = *(__int64 (__fastcall **)(__int64, __int64, LPVOID *))(*(_QWORD *)v8 + 40LL);
+  CoTaskMemFree(0LL);
+  OwnerInformation = v9(v8, 2147684353LL, &v27);
+  if ( OwnerInformation >= 0 )
+  {
+    v20 = (const wchar_t *)v27;
+    if ( *((char *)this + 48) >= 0 )
+    {
+      goto LABEL_6;
+    }
+    CoTaskMemFree(pv);
+    OwnerInformation = FECommon_GetStorageProviderDisplayName(*((_QWORD *)this + 10), (__int64)&pv);
+    if ( OwnerInformation >= 0 )
+    {
+      v7 = (const wchar_t *)pv;
+      goto LABEL_6;
+    }
+  }
+LABEL_27:
+  CoTaskMemFree(pv);
+  CoTaskMemFree(v27);
+  return (unsigned int)OwnerInformation;
+}

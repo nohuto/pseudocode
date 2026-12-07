@@ -1,0 +1,86 @@
+/*
+ * XREFs of XmExecuteInt1a
+ * Callers:
+ *     XmIntOp
+ * Callees:
+ *     XmInt1aFindPciClassCode
+ *     XmInt1aFindPciDevice
+ *     XmInt1aReadConfigRegister
+ *     XmInt1aWriteConfigRegister
+ */
+
+char __fastcall XmExecuteInt1a(__int64 a1)
+{
+  int v1; // edx
+  int v2; // edx
+  int v3; // edx
+  int v4; // edx
+  int v5; // edx
+  char v7; // al
+  int v8; // edx
+  int v9; // edx
+  int v10; // edx
+
+  if ( !XmPciBiosPresent || *(_BYTE *)(a1 + 25) != 0xB1 )
+  {
+    return 0;
+  }
+  v1 = *(unsigned __int8 *)(a1 + 24);
+  if ( (unsigned __int8)v1 > 0xAu )
+  {
+    v8 = v1 - 11;
+    if ( !v8 || (v9 = v8 - 1) == 0 || (v10 = v9 - 1) == 0 )
+    {
+      XmInt1aWriteConfigRegister(a1);
+      return 1;
+    }
+    if ( (unsigned int)(v10 - 1) > 1 )
+    {
+      return 0;
+    }
+  }
+  else
+  {
+    if ( (_BYTE)v1 == 10 )
+    {
+LABEL_15:
+      XmInt1aReadConfigRegister(a1);
+      return 1;
+    }
+    v2 = v1 - 1;
+    if ( !v2 )
+    {
+      v7 = XmNumberPciBusses;
+      *(_DWORD *)(a1 + 16) &= ~1u;
+      *(_BYTE *)(a1 + 28) = v7;
+      *(_DWORD *)(a1 + 32) = 541672272;
+      *(_WORD *)(a1 + 24) = 0;
+      *(_WORD *)(a1 + 36) = 528;
+      return 1;
+    }
+    v3 = v2 - 1;
+    if ( !v3 )
+    {
+      XmInt1aFindPciDevice(a1);
+      return 1;
+    }
+    v4 = v3 - 1;
+    if ( !v4 )
+    {
+      XmInt1aFindPciClassCode(a1);
+      return 1;
+    }
+    v5 = v4 - 3;
+    if ( v5 )
+    {
+      if ( (unsigned int)(v5 - 2) >= 2 )
+      {
+        return 0;
+      }
+      goto LABEL_15;
+    }
+  }
+  *(_DWORD *)(a1 + 16) |= 1u;
+  *(_BYTE *)(a1 + 25) = -127;
+  return 1;
+}

@@ -1,0 +1,62 @@
+/*
+ * XREFs of ?AddHead@?$CAtlList@PEAVCVADServer@@V?$CElementTraits@PEAVCVADServer@@@ATL@@@ATL@@QEAAPEAU__POSITION@@AEBQEAVCVADServer@@@Z
+ * Callers:
+ *     ?RuntimeClassInitialize@CVADServer@@QEAAJPEAUIAudioProcess@@PEBGW4_AUDCLNT_SHAREMODE@@KPEBUtWAVEFORMATEX@@PEBU_GUID@@PEAUVadServerSettings@@PEAPEAGPEAUIProcessSubmixProxy@@@Z
+ * Callees:
+ *     ?AtlThrowImpl@ATL@@YAXJ@Z
+ *     ?Create@CAtlPlex@ATL@@SAPEAU12@AEAPEAU12@_K1@Z
+ */
+
+__int64 *__fastcall ATL::CAtlList<CVADServer *,ATL::CElementTraits<CVADServer *>>::AddHead(__int64 a1, __int64 *a2)
+{
+  __int64 *v2; // r8
+  __int64 v4; // rdi
+  __int64 v5; // rcx
+  __int64 *result; // rax
+  struct ATL::CAtlPlex *v7; // rax
+  __int64 v8; // rdx
+  __int64 *v9; // rax
+
+  v2 = (__int64 *)qword_1801E8728;
+  v4 = g_VADServerList;
+  if ( !qword_1801E8728 )
+  {
+    v7 = ATL::CAtlPlex::Create(&qword_1801E8720, (unsigned int)dword_1801E8730, 0x18uLL);
+    if ( !v7 )
+    {
+      ATL::AtlThrowImpl(-2147024882);
+    }
+    v8 = (unsigned int)(dword_1801E8730 - 1);
+    v9 = (__int64 *)((char *)v7 + 16 * v8 + 8 * v8 + 8);
+    v2 = (__int64 *)qword_1801E8728;
+    if ( (int)dword_1801E8730 - 1 >= 0 )
+    {
+      do
+      {
+        *v9 = (__int64)v2;
+        v2 = v9;
+        qword_1801E8728 = (__int64)v9;
+        v9 -= 3;
+        LODWORD(v8) = v8 - 1;
+      }
+      while ( (int)v8 >= 0 );
+    }
+  }
+  v5 = *v2;
+  v2[2] = *a2;
+  qword_1801E8728 = v5;
+  v2[1] = 0LL;
+  *v2 = v4;
+  ++qword_1801E8718;
+  if ( g_VADServerList )
+  {
+    *(_QWORD *)(g_VADServerList + 8) = v2;
+  }
+  else
+  {
+    qword_1801E8710 = (__int64)v2;
+  }
+  result = v2;
+  g_VADServerList = (__int64)v2;
+  return result;
+}

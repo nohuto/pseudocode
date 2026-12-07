@@ -1,0 +1,43 @@
+/*
+ * XREFs of ?SetBaseApplicationColor@ColorSingleton@Personalization@SystemSettings@@QEAAJUColor@UI@Windows@@@Z
+ * Callers:
+ *     ?set_AppsUseLightMode@ColorSingleton@Personalization@SystemSettings@@SAJE@Z
+ * Callees:
+ *     ??$_Notify@V_lambda_1666ab8971f367108eaea986ca8b7774_@@@?$CSingletonHelper@W4ColorNotification@Personalization@SystemSettings@@@DataModel@SystemSettings@@AEAAXAEBV_lambda_1666ab8971f367108eaea986ca8b7774_@@@Z
+ *     ?MarkSettingsUpdated@ColorSingleton@Personalization@SystemSettings@@QEAAXXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall SystemSettings::Personalization::ColorSingleton::SetBaseApplicationColor(__int64 a1)
+{
+  int v1; // eax
+  SystemSettings::Personalization::ColorSingleton *v2; // rcx
+  unsigned int v3; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
+  unsigned int *v7; // [rsp+40h] [rbp+18h] BYREF
+
+  v6 = a1;
+  v1 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)qword_180387F78 + 48LL))(qword_180387F78);
+  v3 = v1;
+  if ( v1 >= 0 )
+  {
+    SystemSettings::Personalization::ColorSingleton::MarkSettingsUpdated(v2);
+    LODWORD(v6) = 3;
+    v7 = (unsigned int *)&v6;
+    SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::Personalization::ColorNotification>::_Notify<_lambda_1666ab8971f367108eaea986ca8b7774_>(
+      (__int64)&SystemSettings::Personalization::g_ColorSingleton,
+      &v7);
+    return 0LL;
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      393LL,
+      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\colorsingleton.cpp",
+      (const char *)(unsigned int)v1);
+    return v3;
+  }
+}

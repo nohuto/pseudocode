@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?GetMonitor@DelayedTileActivationCallSite@@UEAAJPEAPEAUHMONITOR__@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIDCompositionTarget@@@WRL@Microsoft@@IEAAKXZ
+ *     ?QueryService@CopyToViewValueSetBase@@UEAAJAEBU_GUID@@0PEAPEAX@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall DelayedTileActivationCallSite::GetMonitor(
+        __int64 (__fastcall ***this)(char *, const struct _GUID *, void **),
+        HMONITOR *a2)
+{
+  unsigned int v4; // ebx
+  void *v6; // [rsp+30h] [rbp+8h] BYREF
+
+  *a2 = 0LL;
+  v6 = 0LL;
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v6);
+  if ( (int)CopyToViewValueSetBase::QueryService(
+              this - 11,
+              &IID_IAppActivationUIInfo,
+              &GUID_abad189d_9fa3_4278_b3ca_8ca448a88dcb,
+              &v6) >= 0 )
+  {
+    v4 = (*(__int64 (__fastcall **)(void *, HMONITOR *))(*(_QWORD *)v6 + 24LL))(v6, a2);
+  }
+  else
+  {
+    v4 = -2147023728;
+  }
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&v6);
+  return v4;
+}

@@ -1,0 +1,27 @@
+/*
+ * XREFs of Endpoint_SetLogIdentifier
+ * Callers:
+ *     UsbDevice_EnableCompletion
+ * Callees:
+ *     __security_check_cookie
+ *     RtlStringCchPrintfA
+ */
+
+void __fastcall Endpoint_SetLogIdentifier(__int64 a1)
+{
+  char pszDest[24]; // [rsp+30h] [rbp-28h] BYREF
+
+  if ( *(_QWORD *)(a1 + 88) )
+  {
+    if ( RtlStringCchPrintfA(
+           pszDest,
+           0x18uLL,
+           "%02d SLT%02d DCI%02d",
+           *(_DWORD *)(*(_QWORD *)a1 + 176LL),
+           *(unsigned __int8 *)(*(_QWORD *)(a1 + 16) + 143LL),
+           *(_DWORD *)(a1 + 160)) >= 0 )
+    {
+      imp_WppRecorderLogSetIdentifier(WPP_GLOBAL_Control, *(RECORDER_LOG *)(a1 + 88), pszDest);
+    }
+  }
+}

@@ -1,0 +1,110 @@
+/*
+ * XREFs of PpmEventHgsHardwareTable
+ * Callers:
+ *     PpmEventTraceControlCallback
+ *     PpmHeteroUpdateHgsConfiguration
+ * Callees:
+ *     __security_check_cookie
+ *     EtwEventEnabled
+ *     EtwWriteEx
+ *     ExAllocatePool2
+ *     ExFreePoolWithTag
+ *     KeGetPrcb
+ *     KeQueryMaximumProcessorCountEx
+ */
+
+void __fastcall PpmEventHgsHardwareTable(char a1)
+{
+  const EVENT_DESCRIPTOR *v2; // rsi
+  _BYTE *Pool2; // rbx
+  unsigned __int64 v4; // r14
+  unsigned __int16 v5; // di
+  unsigned __int64 v6; // rdx
+  unsigned int v7; // r15d
+  __int64 Prcb; // rax
+  unsigned int v9; // r9d
+  __int64 v10; // r10
+  unsigned int i; // eax
+  char v12; // r8
+  __int64 v13; // rcx
+  char v14; // al
+  unsigned int v15; // [rsp+40h] [rbp-59h] BYREF
+  ULONG MaximumProcessorCount; // [rsp+44h] [rbp-55h] BYREF
+  int v17; // [rsp+48h] [rbp-51h] BYREF
+  int v18; // [rsp+4Ch] [rbp-4Dh] BYREF
+  struct _EVENT_DATA_DESCRIPTOR UserData; // [rsp+60h] [rbp-39h] BYREF
+  ULONG *p_MaximumProcessorCount; // [rsp+70h] [rbp-29h]
+  __int64 v21; // [rsp+78h] [rbp-21h]
+  unsigned int *v22; // [rsp+80h] [rbp-19h]
+  __int64 v23; // [rsp+88h] [rbp-11h]
+  int *v24; // [rsp+90h] [rbp-9h]
+  __int64 v25; // [rsp+98h] [rbp-1h]
+  _BYTE *v26; // [rsp+A0h] [rbp+7h]
+  int v27; // [rsp+A8h] [rbp+Fh]
+  int v28; // [rsp+ACh] [rbp+13h]
+
+  v18 = 0;
+  v17 = 0;
+  v15 = 0;
+  MaximumProcessorCount = KeQueryMaximumProcessorCountEx(0xFFFFu);
+  v2 = (const EVENT_DESCRIPTOR *)PPM_ETW_WPS_DYNAMIC_TABLE_RUNDOWN;
+  if ( !a1 )
+  {
+    v2 = &PPM_ETW_WPS_DYNAMIC_TABLE_CHANGED;
+  }
+  v15 = *(_DWORD *)(PpmHeteroCapability + 4);
+  if ( PpmEtwRegistered )
+  {
+    if ( EtwEventEnabled(PpmEtwHandle, v2) )
+    {
+      v17 = MaximumProcessorCount * v15;
+      Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 10 * MaximumProcessorCount * v15, 'eMPP');
+      if ( Pool2 )
+      {
+        v4 = PpmCheckRegistered.Bitmap[0];
+        v5 = 0;
+        UserData.Ptr = (ULONGLONG)&v18;
+        p_MaximumProcessorCount = &MaximumProcessorCount;
+        v22 = &v15;
+        v24 = &v17;
+        v18 = (unsigned __int8)PpmHeteroHgsThreadEnabled;
+        *(_QWORD *)&UserData.Size = 4LL;
+        v21 = 4LL;
+        v23 = 4LL;
+        v25 = 4LL;
+        while ( 1 )
+        {
+          while ( v4 )
+          {
+            _BitScanForward64(&v6, v4);
+            v4 &= ~(1LL << v6);
+            v7 = *((_DWORD *)qword_140F27D28 + 64 * v5 + (unsigned __int8)v6);
+            Prcb = KeGetPrcb(v7);
+            v9 = 0;
+            v10 = *(_QWORD *)(Prcb + 35560);
+            for ( i = v15; v9 < v15; i = v15 )
+            {
+              v12 = *(_BYTE *)(v10 + 4LL * v9 + 7);
+              v13 = 5LL * (v9 + v7 * i);
+              v14 = *(_BYTE *)(v10 + 4LL * v9 + 6);
+              *(_DWORD *)&Pool2[2 * v13 + 4] = v9++;
+              Pool2[2 * v13 + 8] = v14;
+              Pool2[2 * v13 + 9] = v12;
+              *(_DWORD *)&Pool2[2 * v13] = v7;
+            }
+          }
+          if ( ++v5 >= (unsigned int)PpmCheckRegistered.Count )
+          {
+            break;
+          }
+          v4 = PpmCheckRegistered.Bitmap[v5];
+        }
+        v26 = Pool2;
+        v28 = 0;
+        v27 = 10 * v17;
+        EtwWriteEx(PpmEtwHandle, v2, 0LL, 0, 0LL, 0LL, 5u, &UserData);
+        ExFreePoolWithTag(Pool2, 'eMPP');
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+/*
+ * XREFs of EfspClipSpFree
+ * Callers:
+ *     EfsDecryptFek
+ *     EfspConstructNewPfileHeader
+ *     EfspPostCreateImpersonateAndGetData
+ * Callees:
+ *     _guard_dispatch_icall
+ *     EfspEnsureClipSpFunctionTableLoaded
+ */
+
+__int64 __fastcall EfspClipSpFree(__int64 a1)
+{
+  int v3; // eax
+  unsigned int v4; // ebx
+
+  if ( !a1 )
+  {
+    return 0LL;
+  }
+  v3 = EfspEnsureClipSpFunctionTableLoaded();
+  v4 = v3;
+  if ( v3 == -1073741637 )
+  {
+    return (unsigned int)XboxCryptoFree(a1);
+  }
+  else if ( v3 >= 0 )
+  {
+    if ( qword_140098710 )
+    {
+      qword_140098710(a1);
+    }
+    else
+    {
+      return (unsigned int)-1073741637;
+    }
+  }
+  return v4;
+}

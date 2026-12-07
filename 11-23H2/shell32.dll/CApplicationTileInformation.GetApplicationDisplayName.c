@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?GetApplicationDisplayName@CApplicationTileInformation@@UEAAJHPEAPEAG@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$GetString@U_tagpropertykey@@@?$CPropertyStoreHelperBase@UIPropertyStore@@@@QEBAJU_tagpropertykey@@PEAPEAG@Z
+ */
+
+__int64 __fastcall CApplicationTileInformation::GetApplicationDisplayName(
+        CApplicationTileInformation *this,
+        int a2,
+        unsigned __int16 **a3)
+{
+  _QWORD *v3; // rcx
+  const PROPERTYKEY *v5; // rax
+  __int128 fmtid; // xmm0
+  __int128 v7; // [rsp+20h] [rbp-28h] BYREF
+  DWORD pid; // [rsp+30h] [rbp-18h]
+
+  *a3 = 0LL;
+  v3 = (_QWORD *)((char *)this + 72);
+  if ( !*v3 )
+  {
+    return 2147549183LL;
+  }
+  v5 = &PKEY_ItemNameDisplay;
+  if ( !a2 )
+  {
+    v5 = (const PROPERTYKEY *)&PKEY_Tile_LongDisplayName;
+  }
+  fmtid = (__int128)v5->fmtid;
+  pid = v5->pid;
+  v7 = fmtid;
+  return CPropertyStoreHelperBase<IPropertyStore>::GetString<_tagpropertykey>(v3, &v7, a3);
+}

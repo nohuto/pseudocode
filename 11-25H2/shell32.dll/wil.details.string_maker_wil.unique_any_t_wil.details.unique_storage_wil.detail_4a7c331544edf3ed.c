@@ -1,0 +1,117 @@
+/*
+ * XREFs of ?make@?$string_maker@V?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6APEAXPEAX@Z$1?LocalFree@@YAPEAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@wil@@@details@wil@@QEAAJPEBG_K@Z
+ * Callers:
+ *     ??$AdaptFixedSizeToAllocatedResult@V?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6APEAXPEAX@Z$1?LocalFree@@YAPEAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@wil@@$0BAA@@wil@@YAJAEAV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6APEAXPEAX@Z$1?LocalFree@@YAPEAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@0@V?$function@$$A6AJPEAG_KPEA_K@Z@wistd@@@Z
+ * Callees:
+ *     ??0last_error_context@wil@@QEAA@XZ
+ *     ??1last_error_context@wil@@QEAA@XZ
+ *     ?_FailFast_Unexpected@in1diag3@details@wil@@YAXPEAXIPEBD@Z
+ *     _invalid_parameter_noinfo
+ *     memcpy_0
+ *     memset_0
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall wil::details::string_maker<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void * (*)(void *),&void * LocalFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>::make(
+        char *a1,
+        char *a2,
+        unsigned __int64 a3,
+        const char *a4)
+{
+  unsigned __int64 v4; // rsi
+  char v7; // al
+  __int64 v8; // rdi
+  __int64 v9; // rax
+  char *i; // rdi
+  _WORD *v11; // rax
+  _WORD *v12; // rbx
+  size_t v13; // rdi
+  void *v14; // rdi
+  __int64 v16; // rcx
+  char v17; // [rsp+20h] [rbp-38h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
+  char v19; // [rsp+68h] [rbp+10h] BYREF
+
+  v4 = a3;
+  if ( a2 || (v7 = 1, a3 != -1LL) )
+  {
+    v7 = 0;
+  }
+  if ( v7 )
+  {
+    wil::details::in1diag3::_FailFast_Unexpected(
+      retaddr,
+      (void *)0xDBF,
+      (int)"onecore\\internal\\sdk\\inc\\wil\\opensource\\wil\\resource.h",
+      a4);
+  }
+  v8 = a3;
+  if ( a2 )
+  {
+    v9 = a3;
+    if ( a3 >= 0x7FFFFFFF )
+    {
+      v9 = 0x7FFFFFFFLL;
+    }
+    for ( i = a2; v9; --v9 )
+    {
+      if ( !*(_WORD *)i )
+      {
+        break;
+      }
+      i += 2;
+    }
+    v8 = (i - a2) >> 1;
+  }
+  if ( a3 == -1LL )
+  {
+    v4 = v8;
+  }
+  v11 = LocalAlloc(0, 2 * v4 + 2);
+  v12 = v11;
+  if ( v11 )
+  {
+    if ( a2 )
+    {
+      v13 = 2 * v8;
+      if ( v13 )
+      {
+        if ( 2 * v4 + 2 < v13 )
+        {
+          memset_0(v11, 0, 2 * v4 + 2);
+          *(_DWORD *)_o__errno(v16) = 34;
+          invalid_parameter_noinfo();
+        }
+        else
+        {
+          memcpy_0(v11, a2, v13);
+        }
+      }
+      v12[v13 / 2] = 0;
+    }
+    else
+    {
+      *v11 = 0;
+    }
+    v12[v4] = 0;
+  }
+  if ( a1 == &v17 )
+  {
+    if ( v12 )
+    {
+      LocalFree(v12);
+    }
+  }
+  else
+  {
+    v14 = *(void **)a1;
+    if ( *(_QWORD *)a1 )
+    {
+      wil::last_error_context::last_error_context((wil::last_error_context *)&v19);
+      LocalFree(v14);
+      wil::last_error_context::~last_error_context((wil::last_error_context *)&v19);
+    }
+    *(_QWORD *)a1 = v12;
+  }
+  return *(_QWORD *)a1 == 0LL ? 0x8007000E : 0;
+}

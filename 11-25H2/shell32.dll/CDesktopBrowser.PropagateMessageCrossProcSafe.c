@@ -1,0 +1,101 @@
+/*
+ * XREFs of ?PropagateMessageCrossProcSafe@CDesktopBrowser@@IEAAXI_K_J@Z
+ * Callers:
+ *     ?_OnSystemParametersChanged@CDesktopBrowser@@IEAAXI_K_J@Z
+ *     ?_WndProcBS@CDesktopBrowser@@IEAA_JPEAUHWND__@@I_K_J@Z
+ * Callees:
+ *     ??$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z
+ *     ??$_Emplace_reallocate@AEBQEAUHWND__@@@?$vector@PEAUHWND__@@V?$allocator@PEAUHWND__@@@std@@@std@@AEAAPEAPEAUHWND__@@QEAPEAU2@AEBQEAU2@@Z
+ *     ??$_Reallocate@$0A@@?$vector@PEBGV?$allocator@PEBG@std@@@std@@AEAAXAEA_K@Z
+ *     ?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_39071906@@@details@wil@@QEAA_NW4ReportingKind@3@@Z
+ *     ?_Log_GetLastError@in1diag3@details@wil@@YAXPEAXIPEBD@Z
+ *     __security_check_cookie
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall CDesktopBrowser::PropagateMessageCrossProcSafe(HWND *this, UINT a2, WPARAM a3, LPARAM a4)
+{
+  const char *v6; // r9
+  HWND Window; // rax
+  HWND *v8; // rdi
+  HWND *v9; // rbx
+  DWORD CurrentProcessId; // r12d
+  HWND *i; // r14
+  HWND v12; // r15
+  DWORD dwProcessId[2]; // [rsp+30h] [rbp-68h] BYREF
+  __int128 v16; // [rsp+38h] [rbp-60h] BYREF
+  HWND *v17; // [rsp+48h] [rbp-50h]
+  wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+0h]
+
+  try
+  {
+    wil::details::FeatureImpl<__WilFeatureTraits_Feature_39071906>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_39071906>::GetImpl'::`2'::impl);
+    if ( this[18] )
+    {
+      v16 = 0LL;
+      v17 = 0LL;
+      *(_QWORD *)dwProcessId = 4LL;
+      std::vector<unsigned short const *>::_Reallocate<0>((__int64)&v16, (unsigned __int64 *)dwProcessId);
+      Window = GetWindow(this[18], 5u);
+      v8 = v17;
+      v9 = (HWND *)*((_QWORD *)&v16 + 1);
+      while ( 1 )
+      {
+        *(_QWORD *)dwProcessId = Window;
+        if ( !Window )
+        {
+          break;
+        }
+        if ( v9 == v8 )
+        {
+          std::vector<HWND__ *>::_Emplace_reallocate<HWND__ * const &>((const void **)&v16, v9, dwProcessId);
+          v8 = v17;
+          v9 = (HWND *)*((_QWORD *)&v16 + 1);
+          Window = *(HWND *)dwProcessId;
+        }
+        else
+        {
+          *v9++ = Window;
+          *((_QWORD *)&v16 + 1) = v9;
+        }
+        Window = GetWindow(Window, 2u);
+      }
+      CurrentProcessId = GetCurrentProcessId();
+      for ( i = (HWND *)v16; i != v9; ++i )
+      {
+        v12 = *i;
+        if ( IsWindow(*i) )
+        {
+          dwProcessId[0] = 0;
+          if ( GetWindowThreadProcessId(v12, dwProcessId) )
+          {
+            if ( dwProcessId[0] == CurrentProcessId )
+            {
+              SendMessageW(v12, a2, a3, a4);
+            }
+            else if ( !PostMessageW(v12, a2, a3, a4) )
+            {
+              wil::details::in1diag3::_Log_GetLastError(
+                retaddr,
+                (void *)0xE03,
+                (__int64)"shell\\shell32\\unicpp\\desktop.cpp",
+                v6);
+            }
+          }
+        }
+      }
+      if ( (_QWORD)v16 )
+      {
+        std::_Deallocate<16,0>((void *)v16, (const struct std::nothrow_t *)(8 * ((__int64)((__int64)v8 - v16) >> 3)));
+      }
+    }
+  }
+  catch ( ... )
+  {
+    wil::details::in1diag3::Log_CaughtException(
+      retaddr,
+      (void *)0xE07,
+      (unsigned int)"shell\\shell32\\unicpp\\desktop.cpp",
+      v6);
+  }
+}

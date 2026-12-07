@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?GetValue@CSpeechRecognizerRelaxedModeSetting@Speech@SystemSettings@@MEAA_NXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GetValue@?$RegistryStorage@K@Details@Settings@SpeechPlatform@@SAJQEAUHKEY__@@QEBG1AEAK@Z
+ */
+
+char __fastcall SystemSettings::Speech::CSpeechRecognizerRelaxedModeSetting::GetValue(
+        SystemSettings::Speech::CSpeechRecognizerRelaxedModeSetting *this)
+{
+  PWSTR v1; // rax
+  int Value; // eax
+  char v3; // cl
+  int v5; // [rsp+38h] [rbp+10h] BYREF
+
+  v1 = StrChrW(L"CURRENT_USER\\SOFTWARE\\Microsoft\\Speech_OneCore\\Settings\\SpeechRecognizer", 0x5Cu);
+  Value = SpeechPlatform::Settings::Details::RegistryStorage<unsigned long>::GetValue(
+            HKEY_CURRENT_USER,
+            v1 + 1,
+            L"UseRelaxedRecognition",
+            &v5);
+  v3 = 0;
+  if ( Value >= 0 )
+  {
+    return v5 != 0;
+  }
+  return v3;
+}

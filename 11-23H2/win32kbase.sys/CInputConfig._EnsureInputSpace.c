@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?_EnsureInputSpace@CInputConfig@@AEAAXXZ
+ * Callers:
+ *     ?_ConfigureInputSpace@CInputConfig@@AEAAJPEAUCInputSpace@@@Z
+ *     ?CleanupInputSpaces@CInputConfig@@QEAAXPEBUtagPROCESSINFO@@@Z
+ * Callees:
+ *     ?_CreateLegacyInputSpace@CInputConfig@@AEAAJXZ
+ *     MicrosoftTelemetryAssertTriggeredArgsKM
+ */
+
+void __fastcall CInputConfig::_EnsureInputSpace(CInputConfig *this)
+{
+  if ( *(CInputConfig **)this == this )
+  {
+    if ( *((_BYTE *)this + 1504) )
+    {
+      MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 779);
+    }
+    *((_BYTE *)this + 1504) = 1;
+    CInputConfig::_CreateLegacyInputSpace(this);
+  }
+}

@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?OnStreamGroupLazyRequestStatusChanged@CSaDeviceProxy@@UEAAXPEAUIStreamGroupProxy@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?UpdateFormatAndPeriodicitySensitivity@CSaDeviceProxy@@IEAAXHHH@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+void __fastcall CSaDeviceProxy::OnStreamGroupLazyRequestStatusChanged(
+        CSaDeviceProxy *this,
+        struct IStreamGroupProxy *a2)
+{
+  CSaDeviceProxy *v2; // rbx
+  char v3; // al
+
+  v2 = (CSaDeviceProxy *)((char *)this - 8);
+  v3 = (*(__int64 (__fastcall **)(struct IStreamGroupProxy *))(*(_QWORD *)a2 + 264LL))(a2);
+  CSaDeviceProxy::UpdateFormatAndPeriodicitySensitivity(v2, 0, 0, v3 != 0 ? 1 : -1);
+}

@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?Close@CRegKey@ATL@@QEAAJXZ
+ * Callers:
+ *     ??1CRegKey@ATL@@QEAA@XZ
+ *     ?BuildConfigList@StartList@@SAXAEAV?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@AEAV?$CAtlList@V?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@V?$CElementTraits@V?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@@2@@3@@Z
+ *     ?CopyATSettings@SettingsCopier@@AEAAJAEAVCRegKey@ATL@@0@Z
+ *     ?Create@CRegKey@ATL@@QEAAJPEAUHKEY__@@PEBGPEAGKKPEAU_SECURITY_ATTRIBUTES@@PEAK@Z
+ *     ?GetAccommodations@ATManager@@QEAAAEBV?$CAtlList@PEAVAccommodation@@V?$CElementTraits@PEAVAccommodation@@@ATL@@@ATL@@XZ
+ *     ?HandleFirstTime@StartList@@AEAAJAEBV?$CAtlList@V?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@V?$CElementTraits@V?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@@2@@ATL@@AEAV?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@3@AEAVCRegKey@3@@Z
+ *     ?InteractiveDesktopCopy@SettingsCopier@@QEAAJXZ
+ *     ?IsActive@ColorFilterHelper@ColorFiltering@@SA_NXZ
+ *     ?IsActive@ScreenTintHelper@ScreenTint@@SA_NXZ
+ *     ?LoadSettings@StartList@@AEAAJXZ
+ *     ?Open@Accommodation@@SAPEAV1@PEBG@Z
+ *     ?Open@CRegKey@ATL@@QEAAJPEAUHKEY__@@PEBGK@Z
+ *     ?SaveSessionKey@StartList@@AEAAXXZ
+ *     ?Start@StartList@@QEAAJPEAVAccommodation@@PEAXHH@Z
+ *     ?UpdateActiveFilter@ColorFilterHelper@ColorFiltering@@SAXXZ
+ *     ?UpdateActiveTint@ScreenTintHelper@ScreenTint@@SAXXZ
+ *     _anonymous_namespace_::WriteAccessibilityConfigStringListToRegistry
+ *     ScreenTint::IsColorFilteringActive
+ * Callees:
+ *     <none>
+ */
+
+LSTATUS __fastcall ATL::CRegKey::Close(HKEY *this)
+{
+  LSTATUS result; // eax
+  HKEY v3; // rcx
+
+  result = 0;
+  v3 = *this;
+  if ( v3 )
+  {
+    result = RegCloseKey(v3);
+    *this = 0LL;
+  }
+  return result;
+}

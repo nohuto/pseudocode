@@ -1,0 +1,208 @@
+/*
+ * XREFs of ?v_ParseDisplayName@CPublishedItemsFolder@@EEAAJPEAUHWND__@@PEAUIBindCtx@@PEAGPEAKPEAPEAU_ITEMIDLIST_RELATIVE@@3@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$_AllocStringWorker@VCTLocalAllocPolicy@@@@YAJPEAXKPEBG_K2PEAPEAG@Z
+ *     ?_CreateItemId@CPublishedItemsFolder@@AEAAJPEAUIPropertyStore@@W4FOLDER_ENUM_MODE@@PEAPEAU_ITEMID_CHILD@@@Z
+ *     ?_OnBindToObject@CLibrariesFolderBase@@AEAAJPEAUIShellFolder@@PEFBU_ITEMIDLIST_RELATIVE@@PEAUIBindCtx@@AEBU_GUID@@PEAPEAX@Z
+ *     ?_OnGetAttributesOf@CLibrariesFolderBase@@AEAAJPEAUIShellFolder@@IPEBQEFBU_ITEMID_CHILD@@PEAK@Z
+ *     ?BindCtx_ContainsObject@@YAHPEAUIBindCtx@@PEBG@Z
+ *     ?BindCtx_GetFolderEnumMode@@YA?AW4FOLDER_ENUM_MODE@@PEAUIBindCtx@@@Z
+ *     ?CreateItemFromData@CPublishedItemsFolder@@QEAAJPEAUIPublishedItemDescription@@W4FOLDER_ENUM_MODE@@PEAPEAU_ITEMID_CHILD@@@Z
+ *     ?GetPropertyStorageFromIDList@?$CItemIDFactory@UPUBITEMID@@$0BJHGAIAC@@@SAJPEFBU_ITEMIDLIST_RELATIVE@@AEBU_GUID@@PEAPEAX@Z
+ *     ?GetUserFilesDescription@CPublishedItemsFolder@@QEAAJAEBU_GUID@@PEAPEAX@Z
+ *     ?NextSegment@@YAJPEAPEBGPEAG_KH@Z
+ *     ?SHGetOriginalItemFromBindCtx@@YAJPEAUIBindCtx@@PEAPEAU_ITEMIDLIST_ABSOLUTE@@PEAPEAUIShellFolder@@PEAPEAU_ITEMID_CHILD@@@Z
+ *     ?SHILCombine@@YAJPEBU_ITEMIDLIST_ABSOLUTE@@PEFBU_ITEMIDLIST_RELATIVE@@PEAPEAU1@@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CPublishedItemsFolder::v_ParseDisplayName(
+        CPublishedItemsFolder *this,
+        HWND a2,
+        struct IBindCtx *a3,
+        struct _ITEMIDLIST_RELATIVE *a4,
+        unsigned int *a5,
+        struct _ITEMIDLIST_RELATIVE **a6,
+        unsigned int *a7)
+{
+  struct _ITEMIDLIST_ABSOLUTE **v10; // rdx
+  __int64 v11; // rcx
+  struct IShellFolder **v12; // r8
+  int PropertyStorageFromIDList; // ebx
+  enum FOLDER_ENUM_MODE FolderEnumMode; // eax
+  __int64 v15; // rax
+  unsigned int v16; // r12d
+  size_t v17; // r8
+  WCHAR *v18; // r12
+  const struct _GUID *v19; // rdx
+  int v20; // r13d
+  unsigned int v21; // r14d
+  enum FOLDER_ENUM_MODE v22; // eax
+  struct _ITEMIDLIST_RELATIVE *v23; // r14
+  struct _ITEMIDLIST_RELATIVE *v24; // rax
+  LPVOID pv; // [rsp+58h] [rbp-39h] BYREF
+  struct IPropertyStore *v28; // [rsp+60h] [rbp-31h] BYREF
+  LPCWSTR pszStr2; // [rsp+68h] [rbp-29h] BYREF
+  void *v30; // [rsp+70h] [rbp-21h] BYREF
+  struct _ITEMIDLIST_RELATIVE *v31; // [rsp+78h] [rbp-19h] BYREF
+  LPCWSTR pszStr1; // [rsp+80h] [rbp-11h] BYREF
+
+  if ( a6 )
+  {
+    *a6 = 0LL;
+    if ( (unsigned int)BindCtx_ContainsObject(a3, L"ParseOriginalItem") )
+    {
+      PropertyStorageFromIDList = SHGetOriginalItemFromBindCtx(a3, v10, v12, (struct _ITEMID_CHILD **)&pv);
+      if ( PropertyStorageFromIDList >= 0 )
+      {
+        PropertyStorageFromIDList = CItemIDFactory<PUBITEMID,427165698>::GetPropertyStorageFromIDList(
+                                      (unsigned __int16 *)pv,
+                                      (__int64)&GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99,
+                                      &v28);
+        if ( PropertyStorageFromIDList >= 0 )
+        {
+          FolderEnumMode = (unsigned int)BindCtx_GetFolderEnumMode(a3);
+          PropertyStorageFromIDList = CPublishedItemsFolder::_CreateItemId(
+                                        (CPublishedItemsFolder *)((char *)this - 48),
+                                        v28,
+                                        FolderEnumMode,
+                                        (struct _ITEMID_CHILD **)&pszStr2);
+          if ( PropertyStorageFromIDList >= 0 )
+          {
+            *a6 = (struct _ITEMIDLIST_RELATIVE *)pszStr2;
+          }
+          ((void (__fastcall *)(struct IPropertyStore *))v28->lpVtbl->Release)(v28);
+        }
+        CoTaskMemFree(pv);
+      }
+    }
+    else
+    {
+      v15 = -1LL;
+      do
+      {
+        ++v15;
+      }
+      while ( *((_WORD *)a4 + v15) );
+      v16 = v15 + 1;
+      PropertyStorageFromIDList = _AllocStringWorker<CTLocalAllocPolicy>(
+                                    v11,
+                                    (__int64)v10,
+                                    0LL,
+                                    (unsigned int)(v15 + 1),
+                                    1LL,
+                                    (STRSAFE_LPWSTR *)&pszStr2);
+      if ( PropertyStorageFromIDList >= 0 )
+      {
+        v17 = v16;
+        v31 = a4;
+        v18 = (WCHAR *)pszStr2;
+        PropertyStorageFromIDList = NextSegment((const unsigned __int16 **)&v31, (char *)pszStr2, v17, 0);
+        if ( PropertyStorageFromIDList >= 0 )
+        {
+          PropertyStorageFromIDList = CPublishedItemsFolder::GetUserFilesDescription(
+                                        (CPublishedItemsFolder *)((char *)this - 48),
+                                        v19,
+                                        (void **)&pszStr2);
+          if ( PropertyStorageFromIDList >= 0 )
+          {
+            pv = 0LL;
+            v20 = 0;
+            v21 = 0;
+            PropertyStorageFromIDList = -2147467259;
+            do
+            {
+              if ( (*(int (__fastcall **)(LPCWSTR, _QWORD, GUID *, struct IPropertyStore **))(*(_QWORD *)pszStr2 + 80LL))(
+                     pszStr2,
+                     v21,
+                     &GUID_c31d5a4b_88a3_4308_8f8d_e30a64ea46ce,
+                     &v28) < 0 )
+              {
+                break;
+              }
+              if ( ((int (__fastcall *)(struct IPropertyStore *, GUID *, void **))v28->lpVtbl->GetValue)(
+                     v28,
+                     &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
+                     &v30) >= 0 )
+              {
+                if ( (*(int (__fastcall **)(void *, __int64, LPCWSTR *))(*(_QWORD *)v30 + 40LL))(
+                       v30,
+                       2147581953LL,
+                       &pszStr1) >= 0 )
+                {
+                  if ( !StrCmpICW(pszStr1, v18) )
+                  {
+                    v20 = 1;
+                    v22 = (unsigned int)BindCtx_GetFolderEnumMode(a3);
+                    PropertyStorageFromIDList = CPublishedItemsFolder::CreateItemFromData(
+                                                  (CPublishedItemsFolder *)((char *)this - 48),
+                                                  (struct IPublishedItemDescription *)v28,
+                                                  v22,
+                                                  (struct _ITEMID_CHILD **)&pv);
+                  }
+                  CoTaskMemFree((LPVOID)pszStr1);
+                }
+                (*(void (__fastcall **)(void *))(*(_QWORD *)v30 + 16LL))(v30);
+              }
+              ((void (__fastcall *)(struct IPropertyStore *))v28->lpVtbl->Release)(v28);
+              ++v21;
+            }
+            while ( !v20 );
+            if ( PropertyStorageFromIDList >= 0 )
+            {
+              v23 = v31;
+              if ( v31 )
+              {
+                PropertyStorageFromIDList = CLibrariesFolderBase::_OnBindToObject(
+                                              this,
+                                              0LL,
+                                              (const struct _ITEMIDLIST_RELATIVE *)pv,
+                                              0LL,
+                                              &GUID_000214e6_0000_0000_c000_000000000046,
+                                              &v30);
+                if ( PropertyStorageFromIDList >= 0 )
+                {
+                  PropertyStorageFromIDList = (*(__int64 (__fastcall **)(void *, HWND, struct IBindCtx *, struct _ITEMIDLIST_RELATIVE *, _QWORD, struct _ITEMIDLIST_RELATIVE **, unsigned int *))(*(_QWORD *)v30 + 24LL))(
+                                                v30,
+                                                a2,
+                                                a3,
+                                                v23,
+                                                0LL,
+                                                &v31,
+                                                a7);
+                  if ( PropertyStorageFromIDList >= 0 )
+                  {
+                    PropertyStorageFromIDList = SHILCombine((const ITEMIDLIST *)pv, (const ITEMIDLIST *)v31, a6);
+                    CoTaskMemFree(v31);
+                  }
+                  (*(void (__fastcall **)(void *))(*(_QWORD *)v30 + 16LL))(v30);
+                }
+              }
+              else
+              {
+                if ( a7 )
+                {
+                  CLibrariesFolderBase::_OnGetAttributesOf(this, 0LL, 1u, (const struct _ITEMID_CHILD *const *)&pv, a7);
+                }
+                v24 = (struct _ITEMIDLIST_RELATIVE *)pv;
+                pv = 0LL;
+                *a6 = v24;
+              }
+              CoTaskMemFree(pv);
+            }
+            (*(void (__fastcall **)(LPCWSTR))(*(_QWORD *)pszStr2 + 16LL))(pszStr2);
+          }
+        }
+        LocalFree(v18);
+      }
+    }
+  }
+  else
+  {
+    return (unsigned int)-2147467259;
+  }
+  return (unsigned int)PropertyStorageFromIDList;
+}

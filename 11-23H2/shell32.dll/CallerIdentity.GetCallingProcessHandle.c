@@ -1,0 +1,55 @@
+/*
+ * XREFs of ?GetCallingProcessHandle@CallerIdentity@@YAJKW4RUNTIMEBROKER_CALLERIDENTITY_CHECK@@PEAPEAX@Z
+ * Callers:
+ *     ??0CLauncherUIOptions@@QEAA@XZ
+ *     ?CanCallerAccessFileContents@EdpHelpers@@YAJPEAUIShellItem@@@Z
+ *     ?CheckCallerCapability@CallerIdentity@@YAJPEBGPEA_N@Z
+ *     ?GetCoreApplicationForCallingProcess@CallerIdentity@@YAJAEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     ??I?$ComPtr@UIPropertyValueStatics@Foundation@Windows@@@WRL@Microsoft@@QEAA?AV?$ComPtrRef@V?$ComPtr@UIPropertyValueStatics@Foundation@Windows@@@WRL@Microsoft@@@Details@12@XZ
+ *     ?InternalRelease@?$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     _guard_xfg_dispatch_icall_nop
+ *     CoGetCallContext_0
+ */
+
+__int64 __fastcall CallerIdentity::GetCallingProcessHandle(__int64 a1, __int64 a2, HANDLE *a3)
+{
+  __int64 *v4; // rbx
+  HRESULT v5; // eax
+  int v6; // ebx
+  __int64 v8; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v9; // [rsp+28h] [rbp-10h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+
+  *a3 = 0LL;
+  v8 = 0LL;
+  v4 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IPropertyValueStatics>::operator&((__int64)&v8, &v9);
+  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(v4);
+  v5 = CoGetCallContext_0(&GUID_68c6a1b9_de39_42c3_8d28_bf40a5126541, (void **)v4);
+  v6 = v5;
+  if ( v5 >= 0 )
+  {
+    v6 = (*(__int64 (__fastcall **)(__int64, __int64, HANDLE *))(*(_QWORD *)v8 + 24LL))(v8, 4096LL, a3);
+    if ( v6 < 0 )
+    {
+      goto LABEL_8;
+    }
+LABEL_6:
+    Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v8);
+    return 0LL;
+  }
+  if ( v5 == -2147417833 )
+  {
+    *a3 = GetCurrentProcess();
+    goto LABEL_6;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    88LL,
+    (__int64)"onecore\\shell\\lib\\calleridentity\\calleridentity.cpp",
+    (const char *)(unsigned int)v5);
+LABEL_8:
+  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v8);
+  return (unsigned int)v6;
+}

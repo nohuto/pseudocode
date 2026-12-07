@@ -1,0 +1,84 @@
+/*
+ * XREFs of DifExEnterPriorityRegionAndAcquireResourceSharedWrapper
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall_no_overrides
+ *     DifGetAPIThunkContextById
+ *     DifGetReturnAddressForWrappers
+ *     ExAcquireRundownProtection
+ *     ExEnterPriorityRegionAndAcquireResourceShared
+ *     ExReleaseRundownProtection_0
+ */
+
+PVOID __fastcall DifExEnterPriorityRegionAndAcquireResourceSharedWrapper(ULONG_PTR BugCheckParameter2)
+{
+  __int64 *APIThunkContextById; // rax
+  __int64 v3; // rdx
+  unsigned __int64 v4; // r8
+  __int64 *v5; // rsi
+  int v6; // eax
+  BOOLEAN v7; // di
+  __int64 *i; // rbx
+  BOOLEAN v9; // di
+  _QWORD **v10; // rsi
+  _QWORD *j; // rbx
+  __int128 v13; // [rsp+20h] [rbp-28h] BYREF
+  PVOID v14; // [rsp+30h] [rbp-18h]
+  _UNKNOWN *retaddr; // [rsp+48h] [rbp+0h]
+
+  v13 = 0LL;
+  v14 = 0LL;
+  APIThunkContextById = DifGetAPIThunkContextById(402);
+  v5 = APIThunkContextById;
+  if ( APIThunkContextById )
+  {
+    v6 = *((_DWORD *)APIThunkContextById + 3);
+    if ( (v6 & 0x18) != 0 )
+    {
+      *(_QWORD *)&v13 = retaddr;
+    }
+    else if ( (v6 & 4) != 0 )
+    {
+      *(_QWORD *)&v13 = DifGetReturnAddressForWrappers();
+    }
+    v7 = 0;
+    *((_QWORD *)&v13 + 1) = BugCheckParameter2;
+    if ( !VfDifRunningWithoutReboot && (VfOptionFlags & 0x800) == 0
+      || (v7 = ExAcquireRundownProtection(&DifRebootlessRundown)) != 0 )
+    {
+      for ( i = (__int64 *)v5[4]; i != v5 + 4; i = (__int64 *)*i )
+      {
+        if ( i != (__int64 *)16 )
+        {
+          guard_dispatch_icall_no_overrides(&v13);
+        }
+      }
+      if ( v7 )
+      {
+        ExReleaseRundownProtection_0(&DifRebootlessRundown);
+      }
+    }
+  }
+  v14 = ExEnterPriorityRegionAndAcquireResourceShared(BugCheckParameter2, v3, v4);
+  if ( v5 )
+  {
+    if ( (v9 = 0, !VfDifRunningWithoutReboot) && (VfOptionFlags & 0x800) == 0
+      || (v9 = ExAcquireRundownProtection(&DifRebootlessRundown)) != 0 )
+    {
+      v10 = (_QWORD **)(v5 + 6);
+      for ( j = *v10; j != v10; j = (_QWORD *)*j )
+      {
+        if ( j != (_QWORD *)16 )
+        {
+          guard_dispatch_icall_no_overrides(&v13);
+        }
+      }
+      if ( v9 )
+      {
+        ExReleaseRundownProtection_0(&DifRebootlessRundown);
+      }
+    }
+  }
+  return v14;
+}

@@ -1,0 +1,86 @@
+/*
+ * XREFs of ?OnGroupingParamChanged@CServerAudioSessionControl@@UEAAJPEAUIAudioSessionInfo@@U_GUID@@PEBU3@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_CRITICAL_SECTION@@P6AXPEAU1@@Z$1?LeaveCriticalSection@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@wil@@QEAA@XZ
+ *     ??3@YAXPEAX@Z
+ *     ??_U@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ?AudSrvTraceLoggingErrorHelper@@YAXPEBDIJ@Z
+ *     ?StringCbCopyW@@YAJPEAG_KPEBG@Z
+ *     WPP_SF_qd
+ *     WPP_SF_S
+ */
+
+__int64 __fastcall CServerAudioSessionControl::OnGroupingParamChanged(
+        CServerAudioSessionControl *this,
+        struct IAudioSessionInfo *a2,
+        struct _GUID *a3,
+        struct _GUID *a4)
+{
+  int MediaEvent; // edi
+  __int64 v8; // rax
+  __int64 v9; // rax
+  unsigned int v10; // ebp
+  unsigned int v11; // r14d
+  _DWORD *v12; // rax
+  __int64 v13; // rbx
+  char *v14; // rcx
+  GUID *v15; // rax
+  GUID v16; // xmm0
+  _RTL_CRITICAL_SECTION *v18; // [rsp+60h] [rbp+8h] BYREF
+
+  MediaEvent = 0;
+  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
+    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
+    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  {
+    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x16u, (__int64)&WPP_107d044d66f03ac8dbb72b876c94cd4d_Traceguids, 0LL);
+  }
+  EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 32));
+  v8 = *((_QWORD *)this + 9);
+  v18 = (_RTL_CRITICAL_SECTION *)((char *)this + 32);
+  if ( v8 )
+  {
+    v9 = *(_QWORD *)(v8 + 720);
+    v10 = 2 * *(_DWORD *)(v9 - 16) + 2;
+    v11 = 2 * *(_DWORD *)(v9 - 16) + 74;
+    v12 = operator new[](v11, (const struct std::nothrow_t *)&std::nothrow);
+    v13 = (__int64)v12;
+    if ( v12 )
+    {
+      *v12 = v11;
+      v14 = (char *)(v12 + 18);
+      v15 = &GUID_00000000_0000_0000_0000_000000000000;
+      if ( a4 )
+      {
+        v15 = a4;
+      }
+      v16 = *v15;
+      *(_DWORD *)(v13 + 24) = v10;
+      *(_DWORD *)(v13 + 4) = 4;
+      *(GUID *)(v13 + 28) = v16;
+      *(struct _GUID *)(v13 + 48) = *a3;
+      StringCbCopyW(v14, v10, *(char **)(*((_QWORD *)this + 9) + 720LL));
+      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
+        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
+        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+      {
+        WPP_SF_qd(
+          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          0x17u,
+          (__int64)&WPP_107d044d66f03ac8dbb72b876c94cd4d_Traceguids,
+          v13,
+          *((_DWORD *)this + 20));
+      }
+      MediaEvent = GenerateMediaEvent(v13, *((unsigned int *)this + 20));
+      operator delete((void *)v13);
+      if ( MediaEvent < 0 )
+      {
+        AudSrvTraceLoggingErrorHelper("CServerAudioSessionControl::OnGroupingParamChanged", 714, MediaEvent);
+      }
+    }
+  }
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_CRITICAL_SECTION *,void (*)(_RTL_CRITICAL_SECTION *),&void LeaveCriticalSection(_RTL_CRITICAL_SECTION *),wistd::integral_constant<unsigned __int64,1>,_RTL_CRITICAL_SECTION *,_RTL_CRITICAL_SECTION *,0,std::nullptr_t>>>(&v18);
+  return (unsigned int)MediaEvent;
+}

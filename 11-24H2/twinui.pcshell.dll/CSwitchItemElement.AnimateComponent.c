@@ -1,0 +1,17 @@
+/*
+ * XREFs of ?AnimateComponent@CSwitchItemElement@@UEAAJW4SwitchItemComponent@@W4DCompThumbnailAnimation@@PEAUIUIAnimationStoryboardEventHandler2@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$_AnimateComponent@P8IDCompThumbnail@@EAAJW4DCompThumbnailAnimation@@PEAUIUIAnimationStoryboardEventHandler2@@@_EW42@PEAU3@@CSwitchItemElement@@IEAAJW4SwitchItemComponent@@P8IDCompThumbnail@@EAAJW4DCompThumbnailAnimation@@PEAUIUIAnimationStoryboardEventHandler2@@@_E12@Z
+ */
+
+__int64 __fastcall CSwitchItemElement::AnimateComponent(__int64 a1, int a2, __int64 a3, __int64 a4)
+{
+  return ____AnimateComponent_P8IDCompThumbnail__EAAJW4DCompThumbnailAnimation__PEAUIUIAnimationStoryboardEventHandler2____EW42_PEAU3__CSwitchItemElement__IEAAJW4SwitchItemComponent__P8IDCompThumbnail__EAAJW4DCompThumbnailAnimation__PEAUIUIAnimationStoryboardEventHandler2____E12_Z(
+           (_QWORD *)(a1 - 224),
+           a2,
+           a3,
+           a3,
+           a4);
+}

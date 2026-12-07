@@ -1,0 +1,26 @@
+/*
+ * XREFs of ??0CResultsFolderViewCB@@QEAA@PEAVCResultsFolder@@PEBU_ITEMIDLIST_ABSOLUTE@@@Z
+ * Callers:
+ *     ?CreateViewObject@CResultsFolder@@UEAAJPEAUHWND__@@AEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     ??0CBaseShellFolderViewCB@@QEAA@PEFBU_ITEMIDLIST_ABSOLUTE@@J@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=1
+CResultsFolderViewCB *__fastcall CResultsFolderViewCB::CResultsFolderViewCB(
+        CResultsFolderViewCB *this,
+        struct CResultsFolder *a2,
+        const struct _ITEMIDLIST_ABSOLUTE *a3)
+{
+  CBaseShellFolderViewCB::CBaseShellFolderViewCB(this, a3, 0);
+  *(_QWORD *)this = &CResultsFolderViewCB::`vftable'{for `IShellFolderViewCB'};
+  *((_QWORD *)this + 1) = &CCommonPlacesViewCB::`vftable'{for `IObjectProvider'};
+  *((_QWORD *)this + 2) = &CResultsFolderViewCB::`vftable'{for `IFolderViewSettings'};
+  *((_QWORD *)this + 3) = &CWrapOldCallback::`vftable'{for `IFolderViewCapabilities'};
+  *((_QWORD *)this + 4) = &CControlPanelCategoryViewCallback::`vftable'{for `IFolderViewCapabilities2'};
+  *((_QWORD *)this + 5) = &CResultsFolderViewCB::`vftable'{for `CObjectWithSite'};
+  *((_QWORD *)this + 11) = a2;
+  (*(void (__fastcall **)(_QWORD))(**((_QWORD **)a2 + 3) + 8LL))(*((_QWORD *)a2 + 3));
+  return this;
+}

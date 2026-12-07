@@ -1,0 +1,41 @@
+/*
+ * XREFs of CmpLogFailureToGetFileSize
+ * Callers:
+ *     CmpInitializeActualFileSizes
+ *     CmpLoadHiveThread
+ *     CmpMountPreloadedHives
+ * Callees:
+ *     __security_check_cookie
+ *     _tlgKeywordOn
+ *     _tlgWriteTransfer_EtwWriteTransfer
+ */
+
+void CmpLogFailureToGetFileSize()
+{
+  int v0; // r8d
+  char v1; // r9
+  char v2; // [rsp+30h] [rbp-19h] BYREF
+  int v3; // [rsp+34h] [rbp-15h] BYREF
+  __int64 v4; // [rsp+38h] [rbp-11h] BYREF
+  _BYTE v5[32]; // [rsp+40h] [rbp-9h] BYREF
+  char *v6; // [rsp+60h] [rbp+17h]
+  __int64 v7; // [rsp+68h] [rbp+1Fh]
+  int *v8; // [rsp+70h] [rbp+27h]
+  __int64 v9; // [rsp+78h] [rbp+2Fh]
+  __int64 *v10; // [rsp+80h] [rbp+37h]
+  __int64 v11; // [rsp+88h] [rbp+3Fh]
+
+  if ( (unsigned int)dword_140E09F68 > 5 && tlgKeywordOn((__int64)&dword_140E09F68, 0x400000000000LL) )
+  {
+    v2 = v1;
+    v6 = &v2;
+    v3 = v0;
+    v8 = &v3;
+    v7 = 1LL;
+    v10 = &v4;
+    v9 = 4LL;
+    v4 = 0x1000000LL;
+    v11 = 8LL;
+    tlgWriteTransfer_EtwWriteTransfer(&dword_140E09F68, byte_1400575C3, 0LL, 0LL, 5, v5);
+  }
+}

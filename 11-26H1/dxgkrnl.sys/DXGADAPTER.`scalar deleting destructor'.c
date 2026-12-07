@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??_GDXGADAPTER@@QEAAPEAXI@Z
+ * Callers:
+ *     ?CreateAdapter@DXGGLOBAL@@QEAAJPEAU_DEVICE_OBJECT@@PEAPEAVDXGADAPTER@@PEAXPEAU_DXGK_ADAPTER_CAPS@@PEAU_DXGK_DISPLAY_SCENARIO_CONTEXT@@@Z
+ *     ?DelayDestroyAdapterWork@DXGGLOBAL@@SAXPEAX@Z
+ * Callees:
+ *     ??1DXGADAPTER@@QEAA@XZ
+ *     ??3?$DXGQUOTAALLOCATOR@$0BAA@$0GNGCEDEG@@@SAXPEAX@Z
+ */
+
+DXGADAPTER *__fastcall DXGADAPTER::`scalar deleting destructor'(DXGADAPTER *this)
+{
+  DXGADAPTER::~DXGADAPTER(this);
+  DXGQUOTAALLOCATOR<256,1835156294>::operator delete(this);
+  return this;
+}

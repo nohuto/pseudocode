@@ -1,0 +1,20 @@
+/*
+ * XREFs of ??1SubscriptionList@details_abi@wil@@QEAA@XZ
+ * Callers:
+ *     ??1FeatureStateManager@details@wil@@QEAA@XZ
+ * Callees:
+ *     ?MemoryFree@@YAXPEAX@Z
+ */
+
+void __fastcall wil::details_abi::SubscriptionList::~SubscriptionList(_RTL_CRITICAL_SECTION *this)
+{
+  HANDLE LockSemaphore; // rcx
+
+  LockSemaphore = this[1].LockSemaphore;
+  this[1].LockSemaphore = 0LL;
+  if ( LockSemaphore )
+  {
+    MemoryFree(LockSemaphore);
+  }
+  DeleteCriticalSection(this);
+}

@@ -1,0 +1,52 @@
+/*
+ * XREFs of PspStorageMakeSlotReadOnly
+ * Callers:
+ *     PsMakeSiloContextPermanent
+ *     VrpHandleIoctlInitializeJobForVreg
+ * Callees:
+ *     ExAcquirePushLockExclusiveEx
+ *     ExfTryToWakePushLock
+ *     KeAbPostRelease
+ *     KeLeaveCriticalRegionThread
+ *     PspGetStorageArray
+ */
+
+__int64 __fastcall PspStorageMakeSlotReadOnly(__int64 a1, unsigned int a2)
+{
+  __int64 result; // rax
+  unsigned int v3; // edi
+  struct _KTHREAD *CurrentThread; // rax
+  unsigned __int64 *v5; // rbx
+  char v6; // si
+  unsigned int v7; // [rsp+40h] [rbp+18h] BYREF
+  __int64 v8; // [rsp+48h] [rbp+20h] BYREF
+
+  v7 = 0;
+  v8 = 0LL;
+  result = PspGetStorageArray(a1, a2, &v7, &v8);
+  v3 = result;
+  if ( (int)result >= 0 )
+  {
+    CurrentThread = KeGetCurrentThread();
+    v5 = (unsigned __int64 *)(v8 + 16LL * v7);
+    --CurrentThread->KernelApcDisable;
+    ExAcquirePushLockExclusiveEx(v5, 0);
+    if ( (v5[1] & 0xFFFFFFFFFFFFFFFEuLL) != 0 )
+    {
+      v5[1] = v5[1] & 0xFFFFFFFFFFFFFFFEuLL | 1;
+    }
+    else
+    {
+      v3 = -1073741811;
+    }
+    v6 = _InterlockedExchangeAdd64((volatile signed __int64 *)v5, 0xFFFFFFFFFFFFFFFFuLL);
+    if ( (v6 & 2) != 0 && (v6 & 4) == 0 )
+    {
+      ExfTryToWakePushLock((volatile signed __int64 *)v5);
+    }
+    KeAbPostRelease((ULONG_PTR)v5);
+    KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+    return v3;
+  }
+  return result;
+}

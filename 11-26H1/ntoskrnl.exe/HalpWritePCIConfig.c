@@ -1,0 +1,25 @@
+/*
+ * XREFs of HalpWritePCIConfig
+ * Callers:
+ *     HalpSetPCIData
+ *     HalpValidPCISlot
+ * Callees:
+ *     HalpPCIConfig
+ *     HalpValidPCISlot
+ */
+
+__int64 __fastcall HalpWritePCIConfig(
+        unsigned __int16 a1,
+        unsigned __int8 a2,
+        unsigned int a3,
+        char *a4,
+        unsigned int a5,
+        unsigned int a6)
+{
+  if ( !(unsigned __int8)HalpValidPCISlot() )
+  {
+    return 0LL;
+  }
+  HalpPCIConfig(a1, a2, a3, a4, a5, a6, 1);
+  return a6;
+}

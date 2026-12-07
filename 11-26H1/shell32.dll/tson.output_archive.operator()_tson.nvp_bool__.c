@@ -1,0 +1,30 @@
+/*
+ * XREFs of ??$?RV?$nvp@_N@tson@@@output_archive@tson@@QEAAAEAV01@$$QEAV?$nvp@_N@1@@Z
+ * Callers:
+ *     ?save_nothrow@tson@@YAXAEAVoutput_archive@1@AEAUtest_flag@tip2@@@Z
+ * Callees:
+ *     ?reserve@write_buffer@tson@@AEAA_N_K@Z
+ *     ?write_type@output_archive@tson@@AEAA_N_NW4archive_marker@details@2@@Z
+ */
+
+__int64 __fastcall tson::output_archive::operator()<tson::nvp<bool>>(__int64 a1, __int64 *a2)
+{
+  __int64 v2; // rax
+  char v4; // si
+  __int64 v5; // rbx
+
+  v2 = *a2;
+  *(_BYTE *)(a1 + 8) = *((_BYTE *)a2 + 8);
+  *(_QWORD *)a1 = v2;
+  v4 = *((_BYTE *)a2 + 9);
+  if ( tson::output_archive::write_type((tson::write_buffer **)a1, v4 == 0, 10) )
+  {
+    v5 = *(_QWORD *)(a1 + 144);
+    if ( *(_QWORD *)(v5 + 2072) < *(_QWORD *)(v5 + 2080)
+      || tson::write_buffer::reserve(*(tson::write_buffer **)(a1 + 144), 1uLL) )
+    {
+      *(_BYTE *)(*(_QWORD *)(v5 + 2072))++ = v4;
+    }
+  }
+  return a1;
+}

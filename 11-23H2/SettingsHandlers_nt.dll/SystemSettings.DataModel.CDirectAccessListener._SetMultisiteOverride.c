@@ -1,0 +1,141 @@
+/*
+ * XREFs of ?_SetMultisiteOverride@CDirectAccessListener@DataModel@SystemSettings@@AEBAJ_NQEBG@Z
+ * Callers:
+ *     ?SetValue@CDirectAccessSiteOverrideSetting@DataModel@SystemSettings@@EEAAJPEAUHSTRING__@@@Z
+ * Callees:
+ *     ?_GetWmiService@CDirectAccessListener@DataModel@SystemSettings@@AEBAJPEAPEAUIWbemServices@@@Z
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?Release@?$CTSmartObj@PEAGV?$CTSmartPtr_PolicyComplete@VCContainer_PolicySysFree@@@@@@QEAAXXZ
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=8
+__int64 __fastcall SystemSettings::DataModel::CDirectAccessListener::_SetMultisiteOverride(
+        IUnknown *this,
+        char a2,
+        const OLECHAR *a3)
+{
+  int WmiService; // ebx
+  OLECHAR *v6; // r14
+  struct IWbemServices *v7; // rdi
+  HRESULT (__cdecl *GetObjectA)(IWbemServices *, const BSTR, __int32, IWbemContext *, IWbemClassObject **, IWbemCallResult **); // rbx
+  const OLECHAR *v9; // rcx
+  OLECHAR *v10; // r15
+  __int64 v11; // rbx
+  __int64 (__fastcall *v12)(__int64, OLECHAR *, _QWORD, __int64 *, _QWORD); // rsi
+  IUnknown *v13; // rax
+  __int64 v14; // rbx
+  __int64 (__fastcall *v15)(__int64, _QWORD, IUnknown **); // rsi
+  __int64 v17; // [rsp+50h] [rbp-19h] BYREF
+  OLECHAR *v18; // [rsp+58h] [rbp-11h] BYREF
+  OLECHAR *v19; // [rsp+60h] [rbp-9h] BYREF
+  struct IWbemServices *v20; // [rsp+68h] [rbp-1h] BYREF
+  VARIANTARG pvarg; // [rsp+70h] [rbp+7h] BYREF
+  IUnknown *v22; // [rsp+D0h] [rbp+67h] BYREF
+  __int64 v23; // [rsp+E8h] [rbp+7Fh] BYREF
+
+  v22 = this;
+  v20 = 0LL;
+  WmiService = SystemSettings::DataModel::CDirectAccessListener::_GetWmiService(this, (IUnknown **)&v20);
+  if ( WmiService >= 0 )
+  {
+    v19 = 0LL;
+    v6 = SysAllocString(L"MSFT_DASiteTableEntry");
+    CTSmartObj<unsigned short *,CTSmartPtr_PolicyComplete<CContainer_PolicySysFree>>::Release(&v19);
+    v19 = v6;
+    if ( !v6 )
+    {
+      WmiService = -2147024882;
+LABEL_19:
+      CTSmartObj<unsigned short *,CTSmartPtr_PolicyComplete<CContainer_PolicySysFree>>::Release(&v19);
+      goto LABEL_20;
+    }
+    v17 = 0LL;
+    v7 = v20;
+    GetObjectA = v20->lpVtbl->GetObjectA;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v17);
+    WmiService = ((__int64 (__fastcall *)(struct IWbemServices *, OLECHAR *, _QWORD, _QWORD, __int64 *, _QWORD))GetObjectA)(
+                   v7,
+                   v6,
+                   0LL,
+                   0LL,
+                   &v17,
+                   0LL);
+    if ( WmiService < 0 )
+    {
+LABEL_18:
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v17);
+      goto LABEL_19;
+    }
+    v18 = 0LL;
+    v9 = L"Enable";
+    if ( !a2 )
+    {
+      v9 = L"Disable";
+    }
+    v10 = SysAllocString(v9);
+    CTSmartObj<unsigned short *,CTSmartPtr_PolicyComplete<CContainer_PolicySysFree>>::Release(&v18);
+    v18 = v10;
+    if ( !v10 )
+    {
+      WmiService = -2147024882;
+LABEL_17:
+      CTSmartObj<unsigned short *,CTSmartPtr_PolicyComplete<CContainer_PolicySysFree>>::Release(&v18);
+      goto LABEL_18;
+    }
+    v23 = 0LL;
+    v11 = v17;
+    v12 = *(__int64 (__fastcall **)(__int64, OLECHAR *, _QWORD, __int64 *, _QWORD))(*(_QWORD *)v17 + 152LL);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v23);
+    WmiService = v12(v11, v10, 0LL, &v23, 0LL);
+    if ( WmiService < 0 )
+    {
+LABEL_16:
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v23);
+      goto LABEL_17;
+    }
+    v13 = 0LL;
+    v22 = 0LL;
+    if ( a2 )
+    {
+      v14 = v23;
+      v15 = *(__int64 (__fastcall **)(__int64, _QWORD, IUnknown **))(*(_QWORD *)v23 + 120LL);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v22);
+      WmiService = v15(v14, 0LL, &v22);
+      if ( WmiService < 0 )
+      {
+        goto LABEL_15;
+      }
+      VariantInit(&pvarg);
+      pvarg.vt = 8;
+      pvarg.llVal = (LONGLONG)SysAllocString(a3);
+      WmiService = ((__int64 (__fastcall *)(IUnknown *, const wchar_t *, _QWORD, VARIANTARG *, _DWORD))v22->lpVtbl[1].Release)(
+                     v22,
+                     L"EntryPointName",
+                     0LL,
+                     &pvarg,
+                     0);
+      VariantClear(&pvarg);
+      if ( WmiService < 0 )
+      {
+        goto LABEL_15;
+      }
+      v13 = v22;
+    }
+    WmiService = ((__int64 (__fastcall *)(struct IWbemServices *, OLECHAR *, OLECHAR *, _QWORD, _QWORD, IUnknown *, _QWORD, _QWORD))v7->lpVtbl->ExecMethod)(
+                   v7,
+                   v6,
+                   v10,
+                   0LL,
+                   0LL,
+                   v13,
+                   0LL,
+                   0LL);
+LABEL_15:
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v22);
+    goto LABEL_16;
+  }
+LABEL_20:
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v20);
+  return (unsigned int)WmiService;
+}

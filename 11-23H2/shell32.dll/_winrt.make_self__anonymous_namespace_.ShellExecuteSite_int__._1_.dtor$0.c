@@ -1,0 +1,12 @@
+/*
+ * XREFs of _winrt::make_self__anonymous_namespace_::ShellExecuteSite_int__::_1_::dtor$0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAX_K@Z
+ */
+
+void __fastcall winrt::make_self__anonymous_namespace_::ShellExecuteSite_int__::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  operator delete(*(void **)(a2 + 64));
+}

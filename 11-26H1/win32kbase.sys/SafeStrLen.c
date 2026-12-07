@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?SafeStrLen@@YAJPEBGPEAI@Z
+ * Callers:
+ *     ?MarshalStringArray@SendProcessor@Calling@CoreMessaging@@AEAAXPEAHPEBXI@Z
+ *     ?PrepareArray@SendProcessor@Calling@CoreMessaging@@AEAAJPEBXIIIIHPEAI@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall SafeStrLen(const unsigned __int16 *a1, unsigned int *a2)
+{
+  unsigned __int64 v2; // rax
+
+  v2 = -1LL;
+  do
+  {
+    ++v2;
+  }
+  while ( a1[v2] );
+  if ( v2 > 0x3FFFFFFE )
+  {
+    return 2147942934LL;
+  }
+  *a2 = v2;
+  return 0LL;
+}

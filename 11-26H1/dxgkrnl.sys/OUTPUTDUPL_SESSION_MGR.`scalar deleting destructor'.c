@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??_GOUTPUTDUPL_SESSION_MGR@@QEAAPEAXI@Z
+ * Callers:
+ *     ??0DXGSESSIONDATA@@QEAA@K@Z
+ *     ??1DXGSESSIONDATA@@QEAA@XZ
+ * Callees:
+ *     ??1OUTPUTDUPL_SESSION_MGR@@QEAA@XZ
+ *     ??3?$DXGQUOTAALLOCATOR@$0BAA@$0GNGCEDEG@@@SAXPEAX@Z
+ */
+
+OUTPUTDUPL_SESSION_MGR *__fastcall OUTPUTDUPL_SESSION_MGR::`scalar deleting destructor'(
+        OUTPUTDUPL_SESSION_MGR *this,
+        __int64 a2,
+        __int64 a3)
+{
+  OUTPUTDUPL_SESSION_MGR::~OUTPUTDUPL_SESSION_MGR(this, a2, a3);
+  DXGQUOTAALLOCATOR<256,1835156294>::operator delete(this);
+  return this;
+}

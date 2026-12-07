@@ -1,0 +1,23 @@
+/*
+ * XREFs of ExpObCloseCrossVmEvent
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall
+ *     ExpGetExtensionHostForCrossVmObject
+ *     ExReleaseExtensionTable
+ */
+
+void __fastcall ExpObCloseCrossVmEvent(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+{
+  unsigned __int64 ExtensionHostForCrossVmObject; // rax
+  _EX_RUNDOWN_REF *v9; // [rsp+30h] [rbp-18h] BYREF
+
+  v9 = 0LL;
+  ExtensionHostForCrossVmObject = ExpGetExtensionHostForCrossVmObject(a1, (__int64 *)&v9);
+  if ( ExtensionHostForCrossVmObject )
+  {
+    (*(void (__fastcall **)(__int64, __int64, __int64, __int64))(ExtensionHostForCrossVmObject + 48))(a1, a2, a3, a4);
+    ExReleaseExtensionTable(v9);
+  }
+}

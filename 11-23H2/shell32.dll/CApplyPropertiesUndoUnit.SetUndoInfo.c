@@ -1,0 +1,87 @@
+/*
+ * XREFs of ?SetUndoInfo@CApplyPropertiesUndoUnit@@QEAAJPEAUIShellItem@@AEBU_tagpropertykey@@AEBUtagPROPVARIANT@@2H@Z
+ * Callers:
+ *     ?AppliedPropertyToItem@CApplyPropertiesUndo@@QEAAXPEAUIShellItem@@AEBU_tagpropertykey@@AEBUtagPROPVARIANT@@2@Z
+ *     ?Do@CApplyPropertiesUndoUnit@@UEAAJPEAUIOleUndoManager@@@Z
+ * Callees:
+ *     ??$SetShellItemAsIdList@U_tagpropertykey@@@ShellItemPropertyStoreHelper@wil@@QEAAJU_tagpropertykey@@PEAUIShellItem@@@Z
+ *     ??1?$CComPtr@UIUICommandWithBackgroundColor@@@ATL@@QEAA@XZ
+ *     ?Initialize@CPropertyStoreUndoUnit@@QEAAJH@Z
+ *     ?InternalRelease@?$ComPtr@UIPropertyStore@@@WRL@Microsoft@@IEAAKXZ
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=5
+__int64 __fastcall CApplyPropertiesUndoUnit::SetUndoInfo(
+        CApplyPropertiesUndoUnit *this,
+        IUnknown *a2,
+        const struct _tagpropertykey *a3,
+        const struct tagPROPVARIANT *a4,
+        const struct tagPROPVARIANT *a5,
+        int a6)
+{
+  int v10; // ebx
+  __int64 v11; // rcx
+  void *v12; // rcx
+  __int128 v14; // [rsp+20h] [rbp-40h] BYREF
+  int v15; // [rsp+30h] [rbp-30h]
+  LPVOID pv; // [rsp+40h] [rbp-20h] BYREF
+  void *ppv; // [rsp+48h] [rbp-18h] BYREF
+  __int64 v18; // [rsp+50h] [rbp-10h] BYREF
+
+  v10 = CPropertyStoreUndoUnit::Initialize(this, a6);
+  if ( v10 >= 0 )
+  {
+    v11 = *((_QWORD *)this + 7);
+    v18 = v11;
+    if ( v11 )
+    {
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v11 + 8LL))(v11);
+    }
+    v14 = PKEY_PropApply_ItemIDList;
+    v15 = 3;
+    v10 = wil::ShellItemPropertyStoreHelper::SetShellItemAsIdList<_tagpropertykey>(&v18, &v14, a2);
+    if ( v10 >= 0 )
+    {
+      ppv = 0LL;
+      v10 = PSGetPropertyDescription(a3, &GUID_6f79d558_3e96_4549_a1d1_7d75d2288814, &ppv);
+      if ( v10 >= 0 )
+      {
+        pv = 0LL;
+        v10 = (*(__int64 (__fastcall **)(void *, LPVOID *))(*(_QWORD *)ppv + 32LL))(ppv, &pv);
+        if ( v10 >= 0 )
+        {
+          LOWORD(v14) = 31;
+          *((_QWORD *)&v14 + 1) = pv;
+          v10 = (*(__int64 (__fastcall **)(__int64, __int128 *, __int128 *))(*(_QWORD *)v18 + 48LL))(
+                  v18,
+                  &PKEY_PropApply_PropertyName,
+                  &v14);
+          if ( v10 >= 0 )
+          {
+            v10 = (*(__int64 (__fastcall **)(_QWORD, void *, const struct tagPROPVARIANT *))(**((_QWORD **)this + 7)
+                                                                                           + 48LL))(
+                    *((_QWORD *)this + 7),
+                    &PKEY_PropApply_UndoValue,
+                    a4);
+            if ( v10 >= 0 )
+            {
+              v10 = (*(__int64 (__fastcall **)(_QWORD, void *, const struct tagPROPVARIANT *))(**((_QWORD **)this + 7)
+                                                                                             + 48LL))(
+                      *((_QWORD *)this + 7),
+                      &PKEY_PropApply_RedoValue,
+                      a5);
+            }
+          }
+        }
+        v12 = pv;
+        pv = 0LL;
+        CoTaskMemFree(v12);
+      }
+      ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>((__int64 *)&ppv);
+    }
+    Microsoft::WRL::ComPtr<IPropertyStore>::InternalRelease(&v18);
+  }
+  return (unsigned int)v10;
+}

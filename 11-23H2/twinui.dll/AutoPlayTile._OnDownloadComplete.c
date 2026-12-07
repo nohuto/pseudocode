@@ -1,0 +1,78 @@
+/*
+ * XREFs of ?_OnDownloadComplete@AutoPlayTile@@AEAAJXZ
+ * Callers:
+ *     ?OnInvoke@AutoPlayTile@@UEAAXIPEAX@Z
+ * Callees:
+ *     ?_Init@AutoPlayTile@@AEAAJPEAUIAutoplayHandler@@PEBG@Z
+ *     ?_OnDownloadError@AutoPlayTile@@AEAAJH@Z
+ *     ?InternalAddRef@?$ComPtr@UIWindowingEnvironmentConfig@@@WRL@Microsoft@@IEBAXXZ
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     ?SelectTile@CAutoPlayHandlerChooser@@QEAAXPEAVAutoPlayTile@@@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall AutoPlayTile::_OnDownloadComplete(CAutoPlayHandlerChooser **this)
+{
+  int v2; // ebx
+  CAutoPlayHandlerChooser *v3; // rbx
+  unsigned __int16 v4; // ax
+  __int64 Descendent; // rax
+  unsigned __int16 v6; // ax
+  __int64 v7; // rax
+  LPVOID ppv; // [rsp+48h] [rbp+10h] BYREF
+  CAutoPlayHandlerChooser *v10; // [rsp+50h] [rbp+18h] BYREF
+
+  ppv = 0LL;
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppv);
+  v2 = CoCreateInstance(&CLSID_AutoplayHandler, 0LL, 3u, &GUID_d38d6ad9_8a0f_4d03_9a5b_cb3ca657a39f, &ppv);
+  if ( v2 >= 0 )
+  {
+    if ( (*(int (__fastcall **)(LPVOID, CAutoPlayHandlerChooser *))(*(_QWORD *)ppv + 24LL))(ppv, this[53]) < 0 )
+    {
+      v2 = AutoPlayTile::_OnDownloadError(this, 0x26BFu);
+    }
+    else
+    {
+      v2 = (*(__int64 (__fastcall **)(LPVOID, CAutoPlayHandlerChooser *))(*(_QWORD *)ppv + 128LL))(ppv, this[52]);
+      if ( v2 >= 0 )
+      {
+        v3 = (CAutoPlayHandlerChooser *)ppv;
+        if ( this[48] != ppv )
+        {
+          v10 = (CAutoPlayHandlerChooser *)ppv;
+          Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v10);
+          v10 = this[48];
+          this[48] = v3;
+          Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v10);
+        }
+        v2 = AutoPlayTile::_Init((AutoPlayTile *)this, this[48], 0LL);
+        if ( v2 >= 0 )
+        {
+          *((_DWORD *)this + 98) = 0;
+          if ( *((_DWORD *)this + 99) )
+          {
+            CAutoPlayHandlerChooser::SelectTile(this[51], (struct AutoPlayTile *)this);
+          }
+          else
+          {
+            *((_DWORD *)this[51] + 38) = 1;
+            v4 = StrToID((__int64)L"eProgress");
+            Descendent = DirectUI::Element::FindDescendent((__int64)this, v4);
+            if ( Descendent )
+            {
+              DirectUI::Element::SetLayoutPos(Descendent, 4294967293LL);
+            }
+            v6 = StrToID((__int64)L"eProvider");
+            v7 = DirectUI::Element::FindDescendent((__int64)this, v6);
+            if ( v7 )
+            {
+              DirectUI::Element::SetLayoutPos(v7, 1LL);
+            }
+          }
+        }
+      }
+    }
+  }
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppv);
+  return (unsigned int)v2;
+}

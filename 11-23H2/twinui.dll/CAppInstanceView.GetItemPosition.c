@@ -1,0 +1,15 @@
+/*
+ * XREFs of ?GetItemPosition@CAppInstanceView@@UEAAJPEFBU_ITEMID_CHILD@@PEAUtagPOINT@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CAppInstanceView::GetItemPosition(
+        CAppInstanceView *this,
+        const struct _ITEMID_CHILD *a2,
+        struct tagPOINT *a3)
+{
+  return 2147500033LL;
+}

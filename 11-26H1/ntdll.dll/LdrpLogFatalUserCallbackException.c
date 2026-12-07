@@ -1,0 +1,73 @@
+/*
+ * XREFs of LdrpLogFatalUserCallbackException
+ * Callers:
+ *     KiUserCallbackDispatcherHandler
+ * Callees:
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     EtwEventRegister
+ *     EtwNotificationUnregister
+ *     EtwpEventWriteFull
+ *     memset$thunk$772440563353939046
+ *     RtlDecodePointer
+ *     RtlRaiseStatus
+ *     RtlUnhandledExceptionFilter2
+ *     ZwRaiseException
+ */
+
+LONG __fastcall LdrpLogFatalUserCallbackException(_EXCEPTION_RECORD *a1, __int64 a2)
+{
+  __int64 (__fastcall *v4)(_EXCEPTION_POINTERS *); // rax
+  LONG result; // eax
+  _RTL_USER_PROCESS_PARAMETERS *ProcessParameters; // rdx
+  wchar_t *Buffer; // rax
+  unsigned int v8; // eax
+  NTSTATUS v9; // eax
+  __int16 v10; // [rsp+50h] [rbp-B0h] BYREF
+  ULONGLONG RegHandle; // [rsp+58h] [rbp-A8h] BYREF
+  _EXCEPTION_POINTERS ExceptionPointers; // [rsp+60h] [rbp-A0h] BYREF
+  EXCEPTION_RECORD ExceptionRecord; // [rsp+70h] [rbp-90h] BYREF
+  _QWORD v14[3]; // [rsp+110h] [rbp+10h] BYREF
+  int Length; // [rsp+128h] [rbp+28h]
+  int v16; // [rsp+12Ch] [rbp+2Ch]
+
+  memset_thunk_772440563353939046(&ExceptionRecord, 0, 0x98uLL);
+  v10 = 0;
+  RegHandle = 0LL;
+  ExceptionPointers.ExceptionRecord = a1;
+  ExceptionPointers.ContextRecord = (PCONTEXT)a2;
+  v4 = (__int64 (__fastcall *)(_EXCEPTION_POINTERS *))RtlDecodePointer(RtlpUnhandledExceptionFilter);
+  if ( v4 )
+  {
+    result = v4(&ExceptionPointers);
+  }
+  else
+  {
+    result = RtlUnhandledExceptionFilter2(&ExceptionPointers, (ULONG)&Flags);
+  }
+  if ( result != -1 )
+  {
+    if ( !EtwEventRegister(&UserLoaderGuid, 0LL, 0LL, &RegHandle) )
+    {
+      ProcessParameters = NtCurrentPeb()->ProcessParameters;
+      v10 = ProcessParameters->ImagePathName.Length >> 1;
+      v14[0] = &v10;
+      v14[1] = 2LL;
+      Buffer = ProcessParameters->ImagePathName.Buffer;
+      Length = ProcessParameters->ImagePathName.Length;
+      v14[2] = Buffer;
+      v16 = 0;
+      EtwpEventWriteFull(RegHandle, (__int64)&FatalUserCallbackException, 0LL, 0, 0, 0LL, 0LL, 2u, (__int64)v14);
+      EtwNotificationUnregister(RegHandle, 0LL);
+    }
+    ExceptionRecord.ExceptionAddress = *(void **)(a2 + 248);
+    v8 = a1->ExceptionFlags | 1;
+    ExceptionRecord.ExceptionCode = -1073740771;
+    ExceptionRecord.ExceptionFlags = v8;
+    ExceptionRecord.ExceptionRecord = a1;
+    ExceptionRecord.NumberParameters = 0;
+    v9 = ZwRaiseException(&ExceptionRecord, (PCONTEXT)a2, 0);
+    RtlRaiseStatus(v9);
+  }
+  return result;
+}

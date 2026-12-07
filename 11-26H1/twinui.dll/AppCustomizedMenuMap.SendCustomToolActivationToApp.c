@@ -1,0 +1,68 @@
+/*
+ * XREFs of ?SendCustomToolActivationToApp@AppCustomizedMenuMap@@QEAAJPEAUHWND__@@I@Z
+ * Callers:
+ *     ?_ProcessClickDismissMenuEvent@InputDialMenuStateModel@@AEAAJXZ
+ * Callees:
+ *     ??0?$vector@V?$shared_ptr@VMenuSection@@@std@@V?$allocator@V?$shared_ptr@VMenuSection@@@std@@@2@@std@@QEAA@AEBV01@@Z
+ *     ??0SRWSharedLock@@QEAA@AEAVsrwlock@wil@@@Z
+ *     ??1?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockShared@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@wil@@QEAA@XZ
+ *     ?_GetAppInfoForForegroundApp@AppCustomizedMenuMap@@AEAA?AV?$_Tree_iterator@V?$_Tree_val@U?$_Tree_simple_types@U?$pair@QEAUHWND__@@UInputDialCustomizedAppToolsInfo@@@std@@@std@@@std@@@std@@PEAUHWND__@@@Z
+ *     ?_GetSectionAndItemIndexFromViewIndex@AppCustomizedMenuMap@@AEAA_NAEBV?$vector@V?$shared_ptr@VMenuSection@@@std@@V?$allocator@V?$shared_ptr@VMenuSection@@@std@@@2@@std@@IPEAI1@Z
+ *     ?_Tidy@?$vector@V?$shared_ptr@UViewInfoAuto@@@std@@V?$allocator@V?$shared_ptr@UViewInfoAuto@@@std@@@2@@std@@AEAAXXZ
+ *     ?GetAppId@AppCustomizedMenuMap@@QEAA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@XZ
+ *     ?Invoke@MenuSection@@QEAAJIV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall AppCustomizedMenuMap::SendCustomToolActivationToApp(RTL_SRWLOCK *this, __int64 a2, unsigned int a3)
+{
+  __int64 v6; // rcx
+  __int64 v7; // rbx
+  __int64 v8; // rdi
+  RTL_SRWLOCK *AppId; // rax
+  int v10; // eax
+  unsigned int v11; // ebx
+  char **v13; // [rsp+30h] [rbp-50h] BYREF
+  RTL_SRWLOCK *v14; // [rsp+38h] [rbp-48h] BYREF
+  __int64 v15[3]; // [rsp+40h] [rbp-40h] BYREF
+  RTL_SRWLOCK v16; // [rsp+58h] [rbp-28h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+98h] [rbp+18h]
+  unsigned int v18; // [rsp+A0h] [rbp+20h] BYREF
+  int v19; // [rsp+B8h] [rbp+38h] BYREF
+
+  v18 = 0;
+  v19 = 0;
+  SRWSharedLock::SRWSharedLock((SRWSharedLock *)&v14, this);
+  AppCustomizedMenuMap::_GetAppInfoForForegroundApp((__int64)this, &v13, a2);
+  if ( v13 == this[1].Ptr )
+  {
+    goto LABEL_6;
+  }
+  std::vector<std::shared_ptr<MenuSection>>::vector<std::shared_ptr<MenuSection>>(v15, v13 + 5);
+  if ( !AppCustomizedMenuMap::_GetSectionAndItemIndexFromViewIndex(v6, v15, a3, &v18, &v19)
+    || (v7 = 2LL * v18,
+        v8 = *(_QWORD *)(v15[0] + 16LL * v18),
+        AppId = AppCustomizedMenuMap::GetAppId(this, &v16),
+        v10 = MenuSection::Invoke(
+                v8,
+                *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v15[0] + 8 * v7) + 8LL) + 168LL * (unsigned int)v19),
+                (volatile signed __int32 *)AppId),
+        v11 = v10,
+        v10 >= 0) )
+  {
+    std::vector<std::shared_ptr<ViewInfoAuto>>::_Tidy((__int64)v15);
+LABEL_6:
+    v11 = 0;
+    goto LABEL_7;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    1144LL,
+    (__int64)"shell\\twinui\\inputdial\\experiencemanager\\inputdialcustomizedappstate.cpp",
+    (const char *)(unsigned int)v10);
+  std::vector<std::shared_ptr<ViewInfoAuto>>::_Tidy((__int64)v15);
+LABEL_7:
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v14);
+  return v11;
+}

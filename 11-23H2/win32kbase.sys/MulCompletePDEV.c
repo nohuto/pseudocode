@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?MulCompletePDEV@@YAXPEAUDHPDEV__@@PEAUHDEV__@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?vReferencePdev@PDEVOBJ@@QEAAXXZ
+ *     ?vUnreferencePdev@PDEVOBJ@@QEAAXXZ
+ */
+
+void __fastcall MulCompletePDEV(struct DHPDEV__ *a1, HDEV a2)
+{
+  HDEV v2; // rbp
+  struct PDEV **i; // rbx
+
+  v2 = (HDEV)*((_QWORD *)a1 + 4);
+  if ( v2 != a2 )
+  {
+    if ( *((HDEV *)a1 + 5) == a2 )
+    {
+      *((_QWORD *)a1 + 5) = v2;
+    }
+    for ( i = *(struct PDEV ***)a1; i; i = (struct PDEV **)*i )
+    {
+      if ( i[7] == (struct PDEV *)a2 )
+      {
+        PDEVOBJ::vUnreferencePdev(i + 7);
+        i[6] = (struct PDEV *)v2;
+        i[7] = (struct PDEV *)v2;
+        PDEVOBJ::vReferencePdev(i + 7);
+      }
+    }
+    *((_QWORD *)a1 + 4) = a2;
+  }
+}

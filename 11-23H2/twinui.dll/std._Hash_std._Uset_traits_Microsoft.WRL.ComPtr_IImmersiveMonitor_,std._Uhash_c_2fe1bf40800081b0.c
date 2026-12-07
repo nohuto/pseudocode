@@ -1,0 +1,121 @@
+/*
+ * XREFs of ??$_Insert@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@U_Nil@std@@@?$_Hash@V?$_Uset_traits@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@V?$_Uhash_compare@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@U?$hash@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@@std@@U?$equal_to@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@@5@@std@@V?$allocator@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@@5@$0A@@std@@@std@@IEAA?AU?$pair@V?$_List_const_iterator@V?$_List_val@U?$_List_simple_types@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@@std@@@std@@@std@@_N@1@$$QEAV?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@U_Nil@1@@Z
+ * Callers:
+ *     ?SetFullscreenForMonitor@CompactOverlayManager@@QEAAJPEAUIImmersiveMonitor@@_N@Z
+ * Callees:
+ *     ??$_Buynode@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@@?$_List_buy@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@V?$allocator@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@@std@@@std@@QEAAPEAU?$_List_node@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@PEAX@1@PEAU21@0$$QEAV?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@@Z
+ *     ?_Check_size@?$_Hash@V?$_Uset_traits@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@V?$_Uhash_compare@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@U?$hash@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@@std@@U?$equal_to@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@@5@@std@@V?$allocator@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@@5@$0A@@std@@@std@@IEAAXXZ
+ *     ?_End@?$_Hash@V?$_Uset_traits@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@V?$_Uhash_compare@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@U?$hash@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@@std@@U?$equal_to@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@@5@@std@@V?$allocator@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@@5@$0A@@std@@@std@@IEAA?AV?$_List_unchecked_const_iterator@V?$_List_val@U?$_List_simple_types@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@@std@@@std@@U_Iterator_base0@2@@2@_K@Z
+ *     ?_Hashval@?$_Hash@V?$_Uset_traits@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@V?$_Uhash_compare@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@U?$hash@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@@std@@U?$equal_to@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@@5@@std@@V?$allocator@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@@5@$0A@@std@@@std@@IEBA_KAEBV?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@@Z
+ *     ?_Insert_bucket@?$_Hash@V?$_Uset_traits@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@V?$_Uhash_compare@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@U?$hash@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@2@U?$equal_to@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@2@@2@V?$allocator@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@2@$0A@@std@@@std@@IEAAXV?$_List_unchecked_const_iterator@V?$_List_val@U?$_List_simple_types@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@std@@@std@@U_Iterator_base0@2@@2@0_K@Z
+ *     ?_Xlength_error@std@@YAXPEBD@Z
+ *     ?SHIsSameObject@@YAHPEAUIUnknown@@0@Z
+ */
+
+__int64 __fastcall std::_Hash<std::_Uset_traits<Microsoft::WRL::ComPtr<IImmersiveMonitor>,std::_Uhash_compare<Microsoft::WRL::ComPtr<IImmersiveMonitor>,std::hash<Microsoft::WRL::ComPtr<IImmersiveMonitor>>,std::equal_to<Microsoft::WRL::ComPtr<IImmersiveMonitor>>>,std::allocator<Microsoft::WRL::ComPtr<IImmersiveMonitor>>,0>>::_Insert<Microsoft::WRL::ComPtr<IImmersiveMonitor>,std::_Nil>(
+        __int64 **a1,
+        __int64 a2,
+        __int64 *a3)
+{
+  unsigned __int64 v6; // r15
+  __int64 *v7; // rax
+  __int64 v8; // rbx
+  __int64 v9; // rcx
+  int v10; // eax
+  struct IUnknown *v11; // rcx
+  __int64 v13; // r13
+  _QWORD *v14; // rdx
+  __int64 *v15; // rax
+  __int64 v16; // rdi
+  __int64 v17; // rax
+  __int64 v18; // rdx
+  _QWORD v19[4]; // [rsp+28h] [rbp-20h] BYREF
+
+  v6 = std::_Hash<std::_Uset_traits<Microsoft::WRL::ComPtr<IImmersiveMonitor>,std::_Uhash_compare<Microsoft::WRL::ComPtr<IImmersiveMonitor>,std::hash<Microsoft::WRL::ComPtr<IImmersiveMonitor>>,std::equal_to<Microsoft::WRL::ComPtr<IImmersiveMonitor>>>,std::allocator<Microsoft::WRL::ComPtr<IImmersiveMonitor>>,0>>::_Hashval(
+         (__int64)a1,
+         a3);
+  v7 = std::_Hash<std::_Uset_traits<Microsoft::WRL::ComPtr<IImmersiveMonitor>,std::_Uhash_compare<Microsoft::WRL::ComPtr<IImmersiveMonitor>,std::hash<Microsoft::WRL::ComPtr<IImmersiveMonitor>>,std::equal_to<Microsoft::WRL::ComPtr<IImmersiveMonitor>>>,std::allocator<Microsoft::WRL::ComPtr<IImmersiveMonitor>>,0>>::_End(
+         a1,
+         v19,
+         v6);
+  v8 = *v7;
+  while ( 1 )
+  {
+    v9 = (__int64)a1[2];
+    if ( v8 == *(_QWORD *)(v9 + 16 * v6) )
+    {
+      break;
+    }
+    v8 = *(_QWORD *)(v8 + 8);
+    if ( *a3 || *(_QWORD *)(v8 + 16) )
+    {
+      try
+      {
+        v10 = SHIsSameObject((struct IUnknown *)*a3, *(struct IUnknown **)(v8 + 16));
+      }
+      catch ( ... )
+      {
+        throw;
+      }
+      if ( !v10 )
+      {
+        continue;
+      }
+    }
+    v11 = *(struct IUnknown **)(v8 + 16);
+    if ( !v11 && !*a3 || (unsigned int)SHIsSameObject(v11, (struct IUnknown *)*a3) )
+    {
+      *(_QWORD *)a2 = v8;
+      *(_BYTE *)(a2 + 8) = 0;
+      return a2;
+    }
+    v8 = *(_QWORD *)v8;
+    break;
+  }
+  v13 = **a1;
+  v14 = std::_List_buy<Microsoft::WRL::ComPtr<IImmersiveMonitor>>::_Buynode<Microsoft::WRL::ComPtr<IImmersiveMonitor>>(
+          v9,
+          (_QWORD *)v13,
+          *(_QWORD **)(v13 + 8),
+          a3);
+  v15 = a1[1];
+  if ( v15 == (__int64 *)0xAAAAAAAAAAAAAA9LL )
+  {
+    std::_Xlength_error("list<T> too long");
+  }
+  a1[1] = (__int64 *)((char *)v15 + 1);
+  *(_QWORD *)(v13 + 8) = v14;
+  *(_QWORD *)v14[1] = v14;
+  v16 = **a1;
+  v17 = *(_QWORD *)v16;
+  if ( v8 != *(_QWORD *)v16 )
+  {
+    **(_QWORD **)(v16 + 8) = v17;
+    **(_QWORD **)(v17 + 8) = v8;
+    **(_QWORD **)(v8 + 8) = v16;
+    v18 = *(_QWORD *)(v8 + 8);
+    *(_QWORD *)(v8 + 8) = *(_QWORD *)(v17 + 8);
+    *(_QWORD *)(v17 + 8) = *(_QWORD *)(v16 + 8);
+    *(_QWORD *)(v16 + 8) = v18;
+  }
+  std::_Hash<std::_Uset_traits<std::wstring,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::wstring>,0>>::_Insert_bucket(
+    a1,
+    v16,
+    (__int64 *)v8,
+    v6);
+  try
+  {
+    std::_Hash<std::_Uset_traits<Microsoft::WRL::ComPtr<IImmersiveMonitor>,std::_Uhash_compare<Microsoft::WRL::ComPtr<IImmersiveMonitor>,std::hash<Microsoft::WRL::ComPtr<IImmersiveMonitor>>,std::equal_to<Microsoft::WRL::ComPtr<IImmersiveMonitor>>>,std::allocator<Microsoft::WRL::ComPtr<IImmersiveMonitor>>,0>>::_Check_size((__int64)a1);
+  }
+  catch ( ... )
+  {
+    std::_Hash<std::_Uset_traits<Microsoft::WRL::ComPtr<IImmersiveMonitor>,std::_Uhash_compare<Microsoft::WRL::ComPtr<IImmersiveMonitor>,std::hash<Microsoft::WRL::ComPtr<IImmersiveMonitor>>,std::equal_to<Microsoft::WRL::ComPtr<IImmersiveMonitor>>>,std::allocator<Microsoft::WRL::ComPtr<IImmersiveMonitor>>,0>>::erase(
+      a1,
+      v19,
+      (_QWORD *)v16);
+    throw;
+  }
+  *(_QWORD *)a2 = v16;
+  *(_BYTE *)(a2 + 8) = 1;
+  return a2;
+}

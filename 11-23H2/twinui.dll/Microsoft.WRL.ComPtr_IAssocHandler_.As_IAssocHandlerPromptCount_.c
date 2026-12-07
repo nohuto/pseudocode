@@ -1,0 +1,23 @@
+/*
+ * XREFs of ??$As@UIAssocHandlerPromptCount@@@?$ComPtr@UIAssocHandler@@@WRL@Microsoft@@QEBAJV?$ComPtrRef@V?$ComPtr@UIAssocHandlerPromptCount@@@WRL@Microsoft@@@Details@12@@Z
+ * Callers:
+ *     ?AreNewHandlersFound@@YA_NW4AssocType@@PEBGW4ASSOC_FILTER@@PEAPEAUIAssocHandler@@PEAPEAUIEnumAssocHandlers@@@Z
+ *     ?ClearRecentlyInstalledInList@CImmersiveOpenWithUI@@AEAAXPEAVAppItemList@@@Z
+ *     ?s_EnsureUserChosenAssociation@CActionExecutionBroker@@CAJPEBGPEAUHWND__@@0W4IMMERSIVE_OPENWITH_FLAGS@@PEAPEAG@Z
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall Microsoft::WRL::ComPtr<IAssocHandler>::As<IAssocHandlerPromptCount>(
+        __int64 (__fastcall ****a1)(_QWORD, GUID *, __int64 *),
+        __int64 *a2)
+{
+  __int64 (__fastcall ***v2)(_QWORD, GUID *, __int64 *); // rsi
+  __int64 (__fastcall *v4)(_QWORD, GUID *, __int64 *); // rdi
+
+  v2 = *a1;
+  v4 = ***a1;
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(a2);
+  return v4(v2, &GUID_2ad6d87e_5a40_400c_a06f_e25378b17013, a2);
+}

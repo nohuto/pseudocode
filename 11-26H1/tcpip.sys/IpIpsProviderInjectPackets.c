@@ -1,0 +1,47 @@
+/*
+ * XREFs of IpIpsProviderInjectPackets
+ * Callers:
+ *     <none>
+ * Callees:
+ *     IppAllocateIpsPacketChain
+ *     IppIpsProviderDropPackets
+ *     WPP_SF_S
+ */
+
+WPP_TRACE_CONTROL_BLOCK **__fastcall IpIpsProviderInjectPackets(
+        __int64 a1,
+        __int64 a2,
+        int a3,
+        int a4,
+        char a5,
+        __int64 a6)
+{
+  char *IpsPacketChain; // rax
+  WPP_TRACE_CONTROL_BLOCK **result; // rax
+
+  IpsPacketChain = IppAllocateIpsPacketChain(a2);
+  if ( !IpsPacketChain )
+  {
+    return (WPP_TRACE_CONTROL_BLOCK **)IppIpsProviderDropPackets(a1, a2, a6, 3, -536854156);
+  }
+  *IpsPacketChain = 0;
+  *((_QWORD *)IpsPacketChain + 1) = *(_QWORD *)(a6 + 8);
+  *((_QWORD *)IpsPacketChain + 2) = *(_QWORD *)(a6 + 16);
+  *((_QWORD *)IpsPacketChain + 3) = a1;
+  IpsPacketChain[52] = 32 * (a5 & 1);
+  *((_DWORD *)IpsPacketChain + 12) = 3;
+  *((_DWORD *)IpsPacketChain + 8) = a3;
+  *((_DWORD *)IpsPacketChain + 9) = a4;
+  result = &WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    && WPP_GLOBAL_Control->Level >= 5u
+    && (WPP_GLOBAL_Control->Flags[0] & 0x800000) != 0 )
+  {
+    return (WPP_TRACE_CONTROL_BLOCK **)WPP_SF_S(
+                                         WPP_GLOBAL_Control->Logger,
+                                         0x33u,
+                                         (__int64)&WPP_5233970d56413ab48eace6095c9c2fb5_Traceguids,
+                                         (const wchar_t *)(a1 + 28));
+  }
+  return result;
+}

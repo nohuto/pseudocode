@@ -1,0 +1,52 @@
+/*
+ * XREFs of NtReleaseSemaphore
+ * Callers:
+ *     <none>
+ * Callees:
+ *     KeReleaseSemaphoreEx
+ *     ObfDereferenceObject
+ *     ObReferenceObjectByHandle
+ */
+
+NTSTATUS NtReleaseSemaphore(HANDLE SemaphoreHandle, LONG ReleaseCount, PLONG PreviousCount)
+{
+  KPROCESSOR_MODE PreviousMode; // r14
+  __int64 v7; // rcx
+  NTSTATUS v9; // esi
+  LONG v10; // r8d
+  PVOID v11; // rbx
+  PVOID Object; // [rsp+68h] [rbp+20h] BYREF
+
+  PreviousMode = KeGetCurrentThread()->PreviousMode;
+  if ( PreviousCount && PreviousMode )
+  {
+    v7 = 0x7FFFFFFF0000LL;
+    if ( (unsigned __int64)PreviousCount < 0x7FFFFFFF0000LL )
+    {
+      v7 = (__int64)PreviousCount;
+    }
+    *(_DWORD *)v7 = *(_DWORD *)v7;
+  }
+  if ( ReleaseCount <= 0 )
+  {
+    return STATUS_INVALID_PARAMETER;
+  }
+  Object = 0LL;
+  v9 = ObReferenceObjectByHandle(SemaphoreHandle, 2u, (POBJECT_TYPE)ExSemaphoreObjectType, PreviousMode, &Object, 0LL);
+  if ( v9 >= 0 )
+  {
+    v10 = ReleaseCount;
+    v11 = Object;
+    v9 = KeReleaseSemaphoreEx((__int64)Object, 1, v10);
+    LODWORD(Object) = v9;
+    ObfDereferenceObject(v11);
+    if ( v9 >= 0 )
+    {
+      if ( PreviousCount )
+      {
+        *PreviousCount = 0;
+      }
+    }
+  }
+  return v9;
+}

@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?EmitProtection@CVisualMarshaler@DirectComposition@@IEAA_NPEAPEAVCBatch@2@@Z
+ * Callers:
+ *     ?EmitUpdateCommands@CVisualMarshaler@DirectComposition@@MEAA_NPEAPEAVCBatch@2@@Z
+ * Callees:
+ *     ?EnsureBatchBuffer@CBatch@DirectComposition@@SA_NPEAPEAV12@_KPEAPEAX@Z
+ */
+
+char __fastcall DirectComposition::CVisualMarshaler::EmitProtection(
+        DirectComposition::CVisualMarshaler *this,
+        struct DirectComposition::CBatch ***a2)
+{
+  _QWORD *v4; // rdx
+  void *v5; // [rsp+30h] [rbp+8h] BYREF
+
+  if ( (*((_DWORD *)this + 4) & 0x40000) == 0 )
+  {
+    return 1;
+  }
+  v5 = 0LL;
+  if ( DirectComposition::CBatch::EnsureBatchBuffer(a2, 0x10uLL, &v5) )
+  {
+    v4 = v5;
+    *(_DWORD *)v5 = 16;
+    v4[1] = 0LL;
+    *((_DWORD *)v4 + 1) = 298;
+    *((_DWORD *)v4 + 2) = *((_DWORD *)this + 8);
+    *((_BYTE *)v4 + 12) = (*((_BYTE *)this + 324) & 0x20) != 0;
+    *((_DWORD *)this + 4) &= ~0x40000u;
+    return 1;
+  }
+  return 0;
+}

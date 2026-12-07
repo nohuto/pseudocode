@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?IsValid@CD2DEffect@@UEBAJXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CD2DEffect::IsValid(CD2DEffect *this)
+{
+  if ( *((_QWORD *)this + 9) )
+  {
+    return *(_DWORD *)((*(__int64 (__fastcall **)(CD2DEffect *))(*(_QWORD *)this + 40LL))(this) + 1112) != 0
+         ? 0x8898008D
+         : 0;
+  }
+  else
+  {
+    return 2291674892LL;
+  }
+}

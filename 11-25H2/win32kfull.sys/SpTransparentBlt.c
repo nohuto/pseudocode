@@ -1,0 +1,147 @@
+/*
+ * XREFs of ?SpTransparentBlt@@YAHPEAU_SURFOBJ@@0PEAU_CLIPOBJ@@PEAU_XLATEOBJ@@PEAU_RECTL@@3KK@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0ENUMUNDERLAYS@@QEAA@PEAU_SURFOBJ@@PEAU_CLIPOBJ@@PEAU_RECTL@@@Z
+ *     ?bAllowShareAccess@@YAHPEAU_SURFOBJ@@@Z
+ *     ?bEnum@ENUMUNDERLAYS@@QEAAHPEAPEAU_SURFOBJ@@PEAU_POINTL@@PEAPEAU_CLIPOBJ@@@Z
+ *     ?GreGetCurrentThread@@YAPEAU_GRETHREAD@@XZ
+ *     __security_check_cookie
+ *     EngTransparentBlt
+ *     OffTransparentBlt
+ */
+
+BOOL __fastcall SpTransparentBlt(
+        struct _SURFOBJ *a1,
+        struct _SURFOBJ *a2,
+        struct _CLIPOBJ *a3,
+        struct _XLATEOBJ *a4,
+        RECTL *prclDst,
+        RECTL *prclSrc,
+        ULONG iTransColor,
+        ULONG ulReserved)
+{
+  int v8; // r15d
+  HDEV hdev; // rax
+  int v11; // r13d
+  struct _SURFOBJ *v13; // rsi
+  PVOID *p_pvScan0; // rbx
+  int hsurf; // eax
+  int v16; // eax
+  PVOID *v17; // rdi
+  CLIPOBJ *v18; // r12
+  BOOL (__stdcall *v19)(SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, RECTL *, ULONG, ULONG); // rcx
+  struct _POINTL v20; // [rsp+60h] [rbp-A0h] BYREF
+  CLIPOBJ *ppco; // [rsp+68h] [rbp-98h] BYREF
+  struct _SURFOBJ *v22; // [rsp+70h] [rbp-90h] BYREF
+  __int64 v23; // [rsp+78h] [rbp-88h]
+  __int64 v24; // [rsp+80h] [rbp-80h]
+  __int64 v25; // [rsp+88h] [rbp-78h]
+  int v26[4]; // [rsp+90h] [rbp-70h] BYREF
+  _BYTE v27[912]; // [rsp+A0h] [rbp-60h] BYREF
+
+  v8 = 0;
+  v20 = 0LL;
+  v25 = (__int64)a4;
+  hdev = a2->hdev;
+  v11 = 1;
+  v22 = a1;
+  ppco = a3;
+  v24 = (__int64)prclDst;
+  v23 = (__int64)prclSrc;
+  if ( !hdev || *((struct _SURFOBJ **)hdev + 14) != a2 )
+  {
+    ENUMUNDERLAYS::ENUMUNDERLAYS((ENUMUNDERLAYS *)v27, a1, a3, prclDst);
+    *(_QWORD *)v26 = 0LL;
+    while ( 1 )
+    {
+      if ( !(unsigned int)ENUMUNDERLAYS::bEnum((ENUMUNDERLAYS *)v27, &v22, &v20, &ppco) )
+      {
+        return v11;
+      }
+      v13 = v22;
+      p_pvScan0 = 0LL;
+      if ( v22 )
+      {
+        hsurf = (int)v22[1].hsurf;
+        if ( (hsurf & 0x80004000) != 0 && (hsurf & 0x200) == 0 )
+        {
+          p_pvScan0 = &v22[-1].pvScan0;
+          GreLockDisplayDevice((__int64)v22->hdev);
+        }
+      }
+      v16 = (int)a2[1].hsurf;
+      v17 = 0LL;
+      if ( (v16 & 0x80004000) != 0 && (v16 & 0x200) == 0 )
+      {
+        v17 = &a2[-1].pvScan0;
+        GreLockDisplayDevice((__int64)a2->hdev);
+      }
+      if ( p_pvScan0 && *((_WORD *)p_pvScan0 + 50) == 1 && !EngUpdateDeviceSurface((SURFOBJ *)(p_pvScan0 + 3), &ppco) )
+      {
+        if ( v17 )
+        {
+          GreUnlockDisplayDevice((__int64)v17[6]);
+        }
+        goto LABEL_28;
+      }
+      v18 = ppco;
+      if ( v13->iType == 1 )
+      {
+        if ( bAllowShareAccess(v13)
+          && GreGetCurrentThread()
+          && *((_QWORD *)GreGetCurrentThread() + 34)
+          && (*((_DWORD *)GreGetCurrentThread() + 87) || *((_DWORD *)GreGetCurrentThread() + 88))
+          && (*(_DWORD *)(*((_QWORD *)GreGetCurrentThread() + 34) + 20LL) & 0x8000) != 0 )
+        {
+          v19 = *(BOOL (__stdcall **)(SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, RECTL *, ULONG, ULONG))(*((_QWORD *)GreGetCurrentThread() + 34) + 112LL);
+          goto LABEL_18;
+        }
+        if ( v13->iType == 1
+          && bAllowShareAccess(v13)
+          && GreGetCurrentThread()
+          && *((_QWORD *)GreGetCurrentThread() + 34)
+          && (*((_DWORD *)GreGetCurrentThread() + 87) || *((_DWORD *)GreGetCurrentThread() + 88)) )
+        {
+LABEL_42:
+          v19 = EngTransparentBlt;
+          goto LABEL_18;
+        }
+      }
+      if ( ((__int64)v13[1].hsurf & 0x8000) == 0 )
+      {
+        goto LABEL_42;
+      }
+      v8 |= 1u;
+      v19 = (BOOL (__stdcall *)(SURFOBJ *, SURFOBJ *, CLIPOBJ *, XLATEOBJ *, RECTL *, RECTL *, ULONG, ULONG))*((_QWORD *)v13->hdev + 169);
+LABEL_18:
+      v11 &= OffTransparentBlt(
+               (__int64 (__fastcall *)(__int64, __int64, struct _CLIPOBJ *, __int64, __int128 *, __int128 *, int, int))v19,
+               (int *)&v20,
+               (__int64)v13,
+               v26,
+               (__int64)a2,
+               v18,
+               v25,
+               (__int128 *)v24,
+               (__int128 *)v23,
+               iTransColor,
+               ulReserved);
+      if ( (v8 & 1) != 0 )
+      {
+        v8 &= ~1u;
+      }
+      if ( v17 )
+      {
+        GreUnlockDisplayDevice((__int64)v17[6]);
+      }
+      if ( p_pvScan0 )
+      {
+LABEL_28:
+        GreUnlockDisplayDevice((__int64)p_pvScan0[6]);
+      }
+    }
+  }
+  return EngTransparentBlt(a1, a2, a3, a4, prclDst, prclSrc, iTransColor, ulReserved);
+}

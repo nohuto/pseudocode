@@ -1,0 +1,13 @@
+/*
+ * XREFs of MmGetTotalCommitLimit
+ * Callers:
+ *     ExpQuerySystemInformation
+ *     ExpQuerySystemPerformanceInformation
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall MmGetTotalCommitLimit(unsigned __int16 a1)
+{
+  return *(_QWORD *)(*((_QWORD *)qword_140E30208 + a1) + 19608LL);
+}

@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?SetVmBusChannel@DXGVAILOBJECT@@QEAAXPEAVDXGVMBUSCHANNEL@@@Z
+ * Callers:
+ *     ??1DXGVAILOBJECT@@UEAA@XZ
+ *     ?InitializeVmBus@DXGVAILOBJECT@@QEAAJPEAX@Z
+ * Callees:
+ *     ?DestroyVmBusChannel@@YAXPEAVDXGVMBUSCHANNEL@@@Z
+ */
+
+void __fastcall DXGVAILOBJECT::SetVmBusChannel(DXGVAILOBJECT *this, struct DXGVMBUSCHANNEL *a2)
+{
+  struct DXGVMBUSCHANNEL *v4; // rcx
+
+  v4 = (struct DXGVMBUSCHANNEL *)*((_QWORD *)this + 14);
+  if ( v4 )
+  {
+    DestroyVmBusChannel(v4);
+  }
+  *((_QWORD *)this + 14) = a2;
+}

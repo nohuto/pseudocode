@@ -1,0 +1,12 @@
+/*
+ * XREFs of TcpCompareLocalAddressTcb
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+bool __fastcall TcpCompareLocalAddressTcb(__int64 a1, const void *a2, unsigned int a3)
+{
+  return RtlCompareMemory(a2, **(const void ***)(**(_QWORD **)(a1 + 32) + 16LL), a3) == a3;
+}

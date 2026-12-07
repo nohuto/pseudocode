@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?EqualsViewIDList@CDefView@@UEAAHPEBU_ITEMIDLIST_ABSOLUTE@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?ILIsHiddenEqual@@YAHPEFBU_ITEMIDLIST_RELATIVE@@0W4IIEIHE@@@Z
+ */
+
+__int64 __fastcall CDefView::EqualsViewIDList(CDefView *this, const ITEMIDLIST *a2)
+{
+  unsigned int v4; // ebx
+  const ITEMIDLIST *v5; // rsi
+
+  v4 = 0;
+  if ( ILIsEqual(*((LPCITEMIDLIST *)this + 95), a2) )
+  {
+    v5 = (const ITEMIDLIST *)*((_QWORD *)this + 95);
+    v4 = ILIsEqual(v5, a2);
+    if ( v4 )
+    {
+      return ILIsHiddenEqual((__int64)v5, (__int64)a2, -1);
+    }
+  }
+  return v4;
+}

@@ -1,0 +1,19 @@
+/*
+ * XREFs of CCrashDetector::CLambdaHandler__lambda_92e83516b3218b4cf35de230f3d7f6be___::_scalar_deleting_destructor_
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAX_K@Z
+ */
+
+_QWORD *__fastcall CCrashDetector::CLambdaHandler__lambda_92e83516b3218b4cf35de230f3d7f6be___::_scalar_deleting_destructor_(
+        _QWORD *a1,
+        char a2)
+{
+  *a1 = &CCrashDetector::CHandler::`vftable';
+  if ( (a2 & 1) != 0 )
+  {
+    operator delete(a1);
+  }
+  return a1;
+}

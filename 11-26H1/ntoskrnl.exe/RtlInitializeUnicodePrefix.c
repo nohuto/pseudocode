@@ -1,0 +1,14 @@
+/*
+ * XREFs of RtlInitializeUnicodePrefix
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __stdcall RtlInitializeUnicodePrefix(PUNICODE_PREFIX_TABLE PrefixTable)
+{
+  *(_DWORD *)&PrefixTable->NodeTypeCode = 2048;
+  PrefixTable->NextPrefixTree = (PUNICODE_PREFIX_TABLE_ENTRY)PrefixTable;
+  PrefixTable->LastNextEntry = 0LL;
+}

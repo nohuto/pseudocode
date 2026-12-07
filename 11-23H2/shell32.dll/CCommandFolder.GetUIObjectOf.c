@@ -1,0 +1,115 @@
+/*
+ * XREFs of ?GetUIObjectOf@CCommandFolder@@UEAAJPEAUHWND__@@IPEBQEFBU_ITEMID_CHILD@@AEBU_GUID@@PEAIPEAPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$SafeRelease@UIDefaultExtractIconInit@@@@YAXPEAPEAUIDefaultExtractIconInit@@@Z
+ *     ?_GetCommandFromItemID@CCommandFolder@@AEAAJPEFBU_ITEMID_CHILD@@AEBU_GUID@@PEAPEAX@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ *     IsEqualGUID
+ *     SHCreateDataObject
+ *     SHCreateDefaultContextMenu
+ *     SHCreateDefaultExtractIcon
+ */
+
+__int64 __fastcall CCommandFolder::GetUIObjectOf(
+        CCommandFolder *this,
+        HWND a2,
+        __int64 a3,
+        LPCITEMIDLIST *a4,
+        struct _GUID *riid,
+        unsigned int *a6,
+        void **ppv)
+{
+  HRESULT CommandFromItemID; // ebx
+  __int64 v9; // r10
+  UINT v10; // r11d
+  HWND v12; // r8
+  __int64 v13; // r10
+  UINT v14; // r11d
+  CCommandFolder *v15; // r10
+  int v16; // eax
+  unsigned int v17; // edi
+  __int64 (__fastcall *v18)(void *, LPWSTR, _QWORD); // rbx
+  unsigned int v19; // eax
+  DEFCONTEXTMENU pdcm; // [rsp+30h] [rbp-61h] BYREF
+  void *v22; // [rsp+80h] [rbp-11h] BYREF
+  LPWSTR pszIconFile; // [rsp+88h] [rbp-9h] BYREF
+  void *v24; // [rsp+90h] [rbp-1h] BYREF
+  int v25; // [rsp+98h] [rbp+7h] BYREF
+
+  *ppv = 0LL;
+  CommandFromItemID = -2147467263;
+  if ( IsEqualGUID(riid, &IID_IDataObject) )
+  {
+    return (unsigned int)SHCreateDataObject(*(LPCITEMIDLIST *)(v9 + 64), v10, a4, 0LL, riid, ppv);
+  }
+  if ( IsEqualGUID(&IID_IContextMenu, riid) )
+  {
+    pdcm.hwnd = v12;
+    if ( v13 )
+    {
+      pdcm.pcmcb = (IContextMenuCB *)(v13 + 16);
+    }
+    else
+    {
+      pdcm.pcmcb = 0LL;
+    }
+    pdcm.pidlFolder = 0LL;
+    pdcm.punkAssociationInfo = 0LL;
+    pdcm.cKeys = 0;
+    pdcm.aKeys = 0LL;
+    pdcm.psf = (IShellFolder *)v13;
+    pdcm.cidl = v14;
+    pdcm.apidl = a4;
+    return (unsigned int)SHCreateDefaultContextMenu(&pdcm, riid, ppv);
+  }
+  if ( v14 == 1 && (IsEqualGUID(riid, &IID_IExtractIconA) || IsEqualGUID(riid, &IID_IExtractIconW)) )
+  {
+    CommandFromItemID = CCommandFolder::_GetCommandFromItemID(
+                          v15,
+                          (const struct _ITEMID_CHILD *)*a4,
+                          &GUID_a08ce4d0_fa25_44ab_b57c_c7b1c323e0b9,
+                          &v24);
+    if ( CommandFromItemID >= 0 )
+    {
+      v16 = (*(__int64 (__fastcall **)(void *, _QWORD, LPWSTR *))(*(_QWORD *)v24 + 32LL))(v24, 0LL, &pszIconFile);
+      CommandFromItemID = v16;
+      if ( v16 >= 0 )
+      {
+        if ( v16 )
+        {
+          CommandFromItemID = -2147467259;
+        }
+        else
+        {
+          v17 = 2;
+          if ( (*(int (__fastcall **)(void *, int *))(*(_QWORD *)v24 + 72LL))(v24, &v25) >= 0 )
+          {
+            v17 = (v25 & 0x10) != 0 ? 514 : 1026;
+          }
+          CommandFromItemID = SHCreateDefaultExtractIcon(&GUID_41ded17d_d6b3_4261_997d_88c60e4b1d58, &v22);
+          if ( CommandFromItemID >= 0 )
+          {
+            CommandFromItemID = (*(__int64 (__fastcall **)(void *, _QWORD))(*(_QWORD *)v22 + 24LL))(v22, v17);
+            if ( CommandFromItemID >= 0 )
+            {
+              v18 = *(__int64 (__fastcall **)(void *, LPWSTR, _QWORD))(*(_QWORD *)v22 + 40LL);
+              v19 = PathParseIconLocationW(pszIconFile);
+              CommandFromItemID = v18(v22, pszIconFile, v19);
+              if ( CommandFromItemID >= 0 )
+              {
+                CommandFromItemID = (**(__int64 (__fastcall ***)(void *, struct _GUID *, void **))v22)(v22, riid, ppv);
+              }
+            }
+          }
+          SafeRelease<IDefaultExtractIconInit>((__int64 *)&v22);
+        }
+        CoTaskMemFree(pszIconFile);
+      }
+      (*(void (__fastcall **)(void *))(*(_QWORD *)v24 + 16LL))(v24);
+    }
+  }
+  return (unsigned int)CommandFromItemID;
+}

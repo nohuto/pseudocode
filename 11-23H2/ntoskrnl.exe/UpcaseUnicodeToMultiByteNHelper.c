@@ -1,0 +1,91 @@
+/*
+ * XREFs of UpcaseUnicodeToMultiByteNHelper
+ * Callers:
+ *     RtlUpcaseUnicodeToMultiByteN
+ *     RtlUpcaseUnicodeToOemN
+ * Callees:
+ *     NLS_UPCASE
+ *     PsGetCurrentServerSilo
+ */
+
+__int64 __fastcall UpcaseUnicodeToMultiByteNHelper(
+        _BYTE *a1,
+        unsigned int a2,
+        _DWORD *a3,
+        unsigned __int16 *a4,
+        unsigned int a5)
+{
+  _DWORD *v6; // rsi
+  _BYTE *v8; // rbx
+  int v9; // r15d
+  PESILO CurrentServerSilo; // rax
+  unsigned __int64 *ServerSiloGlobals; // r10
+  unsigned int v12; // r11d
+  unsigned __int64 v13; // r12
+  unsigned __int64 v14; // r14
+  unsigned __int64 v15; // r13
+  __int64 v16; // rsi
+  __int64 v17; // rax
+  unsigned __int16 v18; // dx
+  __int64 v19; // rcx
+  unsigned __int16 v20; // dx
+  __int16 v21; // dx
+  unsigned int v22; // eax
+
+  v6 = a3;
+  v8 = a1;
+  v9 = (int)a1;
+  CurrentServerSilo = PsGetCurrentServerSilo();
+  ServerSiloGlobals = (unsigned __int64 *)&PspHostSiloGlobals;
+  if ( CurrentServerSilo )
+  {
+    ServerSiloGlobals = (unsigned __int64 *)CurrentServerSilo->ServerSiloGlobals;
+  }
+  v12 = a5;
+  v13 = ServerSiloGlobals[137];
+  v14 = ServerSiloGlobals[138];
+  v15 = ServerSiloGlobals[151];
+  if ( a5 )
+  {
+    v16 = ServerSiloGlobals[154];
+    do
+    {
+      if ( !a2 )
+      {
+        break;
+      }
+      v17 = *a4++;
+      v18 = *(_WORD *)(v14 + 2 * v17);
+      v19 = *(unsigned __int16 *)(v15 + 2 * ((unsigned __int64)v18 >> 8));
+      if ( (_WORD)v19 )
+      {
+        v20 = *(_WORD *)(ServerSiloGlobals[140] + 2 * ((unsigned __int8)v18 + v19));
+      }
+      else
+      {
+        v20 = *(_WORD *)(v13 + 2LL * (unsigned __int8)v18);
+      }
+      v21 = *(_WORD *)(v14 + 2LL * NLS_UPCASE(v16, v20));
+      if ( HIBYTE(v21) )
+      {
+        v22 = a2--;
+        if ( v22 < 2 )
+        {
+          break;
+        }
+        *v8++ = HIBYTE(v21);
+      }
+      *v8 = v21;
+      --a2;
+      ++v8;
+      --v12;
+    }
+    while ( v12 );
+    v6 = a3;
+  }
+  if ( v6 )
+  {
+    *v6 = (_DWORD)v8 - v9;
+  }
+  return a2 < v12 ? 0x80000005 : 0;
+}

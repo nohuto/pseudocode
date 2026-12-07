@@ -1,0 +1,55 @@
+/*
+ * XREFs of ?SetValue@TextInput_PreviewControl@Personalization@SystemSettings@@UEAAJPEAUHSTRING__@@PEAUIInspectable@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$try_com_copy_nothrow@UIPropertyValue@Foundation@Windows@@AEAPEAUIInspectable@@@wil@@YA?AV?$com_ptr_t@UIPropertyValue@Foundation@Windows@@Uerr_returncode_policy@wil@@@0@AEAPEAUIInspectable@@@Z
+ *     ??1?$com_ptr_t@VRadialControllerAvailableAppSetting@RadialControllerSettings@SystemSettings@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ
+ *     ?IsHstringEqual@DataModel@SystemSettings@@YA_NPEAUHSTRING__@@PEBG@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?UpdatePreviewImageStream@TextInput_PreviewControl@Personalization@SystemSettings@@AEAAXXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall SystemSettings::Personalization::TextInput_PreviewControl::SetValue(
+        SystemSettings::Personalization::TextInput_PreviewControl *this,
+        SystemSettings::DataModel *a2,
+        struct IInspectable *a3)
+{
+  float v4; // xmm7_4
+  float v5; // xmm6_4
+  int v6; // eax
+  unsigned int v7; // edi
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+  void (__fastcall ***v10)(_QWORD, GUID *, _QWORD *); // [rsp+60h] [rbp+18h] BYREF
+  __int64 v11; // [rsp+68h] [rbp+20h] BYREF
+
+  v10 = (void (__fastcall ***)(_QWORD, GUID *, _QWORD *))a3;
+  if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_180395ED0, (const unsigned __int16 *)a3) )
+  {
+    wil::try_com_copy_nothrow<Windows::Foundation::IPropertyValue,IInspectable * &>(&v11, &v10);
+    if ( v11 )
+    {
+      v4 = *((float *)this + 114);
+      v5 = *((float *)this + 115);
+      v6 = (*(__int64 (__fastcall **)(__int64, char *))(*(_QWORD *)v11 + 192LL))(v11, (char *)this + 456);
+      v7 = v6;
+      if ( v6 < 0 )
+      {
+        wil::details::in1diag3::Return_Hr(
+          retaddr,
+          1092LL,
+          (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\touchkeyboard.cpp",
+          (const char *)(unsigned int)v6);
+        wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>(&v11);
+        return v7;
+      }
+      if ( v4 != *((float *)this + 114) || v5 != *((float *)this + 115) )
+      {
+        SystemSettings::Personalization::TextInput_PreviewControl::UpdatePreviewImageStream(this);
+      }
+    }
+    wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>(&v11);
+  }
+  return 0LL;
+}

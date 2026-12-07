@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?QueueLazySystemCommandAndWait@VIDMM_GLOBAL@@QEAAJPEAU_VIDMM_SYSTEM_COMMAND@@_N@Z
+ * Callers:
+ *     ?MapGpuVA@VIDMM_FENCE_STORAGE_PAGE@@QEAAJPEAVVIDMM_GLOBAL@@PEAVVIDMM_DEVICE@@PEAVVIDMM_PROCESS@@PEAUVIDMM_MONITORED_FENCE_STORAGE@@PEA_KI_N@Z
+ *     ?UnmapGpuVA@VIDMM_FENCE_STORAGE_PAGE@@QEAAXPEAVVIDMM_GLOBAL@@PEAVVIDMM_PROCESS@@I_N@Z
+ *     ?VidMmTrimOfferCommitment@VIDMM_GLOBAL@@QEAAXPEAVVIDMM_PROCESS@@PEAUDXGDECOMMITITERATOR@@T_D3DKMT_TRIMPROCESSCOMMITMENT_FLAGS@@_KPEA_K@Z
+ * Callees:
+ *     ?QueueSystemCommandAndWaitInternal@VIDMM_GLOBAL@@QEAAJPEAU_VIDMM_SYSTEM_COMMAND@@AEAUVIDMM_PAGING_QUEUE@@PEAU_VIDSCH_SYNC_OBJECT@@_N@Z
+ */
+
+__int64 __fastcall VIDMM_GLOBAL::QueueLazySystemCommandAndWait(VIDMM_GLOBAL *this, struct _VIDMM_SYSTEM_COMMAND *a2)
+{
+  unsigned int v2; // r9d
+  struct VIDMM_PAGING_QUEUE **v3; // r8
+  struct VIDMM_PAGING_QUEUE *v4; // rax
+
+  v2 = *((_DWORD *)a2 + 1);
+  v3 = *(struct VIDMM_PAGING_QUEUE ***)(*((_QWORD *)this + 5049) + 88LL);
+  if ( v2 == -1 )
+  {
+    v4 = *v3;
+  }
+  else
+  {
+    v4 = v3[4 * v2];
+  }
+  return VIDMM_GLOBAL::QueueSystemCommandAndWaitInternal(
+           this,
+           a2,
+           v4,
+           v3[4 * ((*((_DWORD *)v4 + 28) >> 5) & 0x1F) + 1],
+           1);
+}

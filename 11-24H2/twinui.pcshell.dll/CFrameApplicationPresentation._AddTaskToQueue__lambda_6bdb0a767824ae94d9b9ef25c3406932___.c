@@ -1,0 +1,70 @@
+/*
+ * XREFs of CFrameApplicationPresentation::_AddTaskToQueue__lambda_6bdb0a767824ae94d9b9ef25c3406932___
+ * Callers:
+ *     ?DropForeground@CFrameApplicationPresentation@@UEAAXW4DropForegroundOptions@@@Z
+ * Callees:
+ *     ?InternalAddRef@?$ComPtr@UIWindowingEnvironmentConfig@@@WRL@Microsoft@@IEBAXXZ
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?Release@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UIAsyncCallbackDispatcher@@@Details@WRL@Microsoft@@UEAAKXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_bccacf824c0b35a20e4c1bcfbe66ad1f_____lambda_bccacf824c0b35a20e4c1bcfbe66ad1f___
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CFrameApplicationPresentation::_AddTaskToQueue__lambda_6bdb0a767824ae94d9b9ef25c3406932___(
+        _DWORD *a1,
+        __int128 *a2)
+{
+  unsigned int v5; // esi
+  volatile signed __int32 **v6; // rax
+  __int64 v7; // rbx
+  volatile signed __int32 *v8; // rcx
+  int v9; // esi
+  __int64 v10[2]; // [rsp+30h] [rbp-28h] BYREF
+  __int128 v11; // [rsp+40h] [rbp-18h]
+  wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
+  volatile signed __int32 *v13; // [rsp+60h] [rbp+8h] BYREF
+
+  if ( a1[14] == 2 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      2080LL,
+      (__int64)"pcshell\\twinui\\appmanager\\lib\\frameapppresentation.cpp",
+      (const char *)0x8007139FLL);
+    return 2147947423LL;
+  }
+  else
+  {
+    (*(void (__fastcall **)(_DWORD *))(*(_QWORD *)a1 + 8LL))(a1);
+    v10[0] = (__int64)a1;
+    Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(v10);
+    v10[1] = (__int64)a1;
+    v11 = *a2;
+    v5 = a1[12];
+    v6 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_bccacf824c0b35a20e4c1bcfbe66ad1f_____lambda_bccacf824c0b35a20e4c1bcfbe66ad1f___(
+           &v13,
+           (__int64)v10);
+    v7 = (__int64)*v6;
+    *v6 = 0LL;
+    v8 = v13;
+    if ( v13 )
+    {
+      v13 = 0LL;
+      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IAsyncCallbackDispatcher>::Release(v8);
+    }
+    v9 = SHTaskPoolQueueTask(3LL, 2LL, v5, 0LL, v7, 0LL);
+    if ( v7 )
+    {
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 16LL))(v7);
+    }
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v10);
+    if ( v9 >= 0 )
+    {
+      ++a1[52];
+    }
+    (*(void (__fastcall **)(_DWORD *))(*(_QWORD *)a1 + 16LL))(a1);
+    return (unsigned int)v9;
+  }
+}

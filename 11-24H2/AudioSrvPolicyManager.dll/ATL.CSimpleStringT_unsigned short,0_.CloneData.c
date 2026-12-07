@@ -1,0 +1,54 @@
+/*
+ * XREFs of ?CloneData@?$CSimpleStringT@G$0A@@ATL@@CAPEAUCStringData@2@PEAU32@@Z
+ * Callers:
+ *     ??0?$CStringT@GV?$StrTraitATL@GV?$ChTraitsCRT@G@ATL@@@ATL@@@ATL@@QEAA@AEBV01@@Z
+ *     ??0CAccessAce@CDacl@ATL@@QEAA@AEBVCSid@2@KE_N@Z
+ * Callees:
+ *     ?ThrowMemoryException@?$CSimpleStringT@G$0A@@ATL@@KAXXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     _invalid_parameter_noinfo
+ *     memcpy_0
+ *     memset_0
+ */
+
+volatile signed __int32 *__fastcall ATL::CSimpleStringT<unsigned short,0>::CloneData(volatile signed __int32 *a1)
+{
+  __int64 (__fastcall ***v2)(_QWORD, _QWORD, __int64); // rax
+  __int64 v4; // rax
+  __int64 v5; // rdi
+  const void *v6; // rdx
+  void *v7; // rcx
+  size_t v8; // r8
+
+  v2 = (__int64 (__fastcall ***)(_QWORD, _QWORD, __int64))(*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)a1 + 32LL))(*(_QWORD *)a1);
+  if ( *((int *)a1 + 4) >= 0 && v2 == *(__int64 (__fastcall ****)(_QWORD, _QWORD, __int64))a1 )
+  {
+    _InterlockedIncrement(a1 + 4);
+    return a1;
+  }
+  v4 = (**v2)(v2, *((unsigned int *)a1 + 2), 2LL);
+  v5 = v4;
+  if ( !v4 )
+  {
+    ATL::CSimpleStringT<unsigned short,0>::ThrowMemoryException();
+  }
+  v6 = (const void *)(a1 + 6);
+  *(_DWORD *)(v4 + 8) = *((_DWORD *)a1 + 2);
+  v7 = (void *)(v4 + 24);
+  v8 = 2LL * (*((_DWORD *)a1 + 2) + 1);
+  if ( v8 )
+  {
+    if ( v4 != -24 )
+    {
+      if ( a1 != (volatile signed __int32 *)-24LL )
+      {
+        memcpy_0(v7, v6, v8);
+        return (volatile signed __int32 *)v5;
+      }
+      memset_0(v7, 0, v8);
+    }
+    *(_DWORD *)_o__errno(v7, v6, v8) = 22;
+    invalid_parameter_noinfo();
+  }
+  return (volatile signed __int32 *)v5;
+}

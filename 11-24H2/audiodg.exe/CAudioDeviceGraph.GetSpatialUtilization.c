@@ -1,0 +1,41 @@
+/*
+ * XREFs of ?GetSpatialUtilization@CAudioDeviceGraph@@UEAAJPEAI00@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$CComPtrBase@UIUnknown@@@ATL@@QEAA@XZ
+ *     ??1?$CSAutoLock@$00@@QEAA@XZ
+ *     ?GetAdaptiveSpatialAudioRenderer@CPipeInstance@@QEBAJPEAPEAUIAdaptiveSpatialAudioRenderer@@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CAudioDeviceGraph::GetSpatialUtilization(
+        CAudioDeviceGraph *this,
+        unsigned int *a2,
+        unsigned int *a3,
+        unsigned int *a4)
+{
+  _RTL_CRITICAL_SECTION *v4; // rbx
+  CPipeInstance *v9; // rcx
+  unsigned int v10; // ebx
+  _RTL_CRITICAL_SECTION *v12; // [rsp+30h] [rbp-28h] BYREF
+  struct IAdaptiveSpatialAudioRenderer *v13; // [rsp+60h] [rbp+8h] BYREF
+
+  v4 = (_RTL_CRITICAL_SECTION *)((char *)this + 264);
+  EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 264));
+  v9 = (CPipeInstance *)*((_QWORD *)this + 20);
+  v13 = 0LL;
+  v12 = v4;
+  v10 = -2147467262;
+  if ( (int)CPipeInstance::GetAdaptiveSpatialAudioRenderer(v9, &v13) >= 0 )
+  {
+    v10 = (*(__int64 (__fastcall **)(struct IAdaptiveSpatialAudioRenderer *, unsigned int *, unsigned int *, unsigned int *))(*(_QWORD *)v13 + 72LL))(
+            v13,
+            a2,
+            a3,
+            a4);
+  }
+  ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)&v13);
+  CSAutoLock<1>::~CSAutoLock<1>(&v12);
+  return v10;
+}

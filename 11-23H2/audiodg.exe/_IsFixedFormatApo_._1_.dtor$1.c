@@ -1,0 +1,12 @@
+/*
+ * XREFs of _IsFixedFormatApo_::_1_::dtor$1
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$CComQIPtr@UIAudioDeviceEndpoint2@@$1?_GUID_44b2c783_5fa3_4983_9d74_9207de1f9e63@@3U__s_GUID@@B@ATL@@QEAA@XZ
+ */
+
+__int64 __fastcall IsFixedFormatApo_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  return ATL::CComQIPtr<IAudioDeviceEndpoint2,&__s_GUID const _GUID_44b2c783_5fa3_4983_9d74_9207de1f9e63>::~CComQIPtr<IAudioDeviceEndpoint2,&__s_GUID const _GUID_44b2c783_5fa3_4983_9d74_9207de1f9e63>((__int64 *)(a2 + 64));
+}

@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?AppLayoutChanged@TabletModeCoverWindow@@UEAAJPEAUIAppLayout@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?AcquireSRWLockExclusive@wil@@YA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@1@PEAU_RTL_SRWLOCK@@@Z
+ *     ?InternalUnlock@SyncLockExclusive@Details@Wrappers@WRL@Microsoft@@AEAAXXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?UpdateWindowOrder@TabletModeCoverWindow@@AEAAJXZ
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall TabletModeCoverWindow::AppLayoutChanged(RTL_SRWLOCK *this, struct IAppLayout *a2)
+{
+  int updated; // eax
+  unsigned int v4; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  RTL_SRWLOCK *v7; // [rsp+30h] [rbp+8h] BYREF
+
+  wil::AcquireSRWLockExclusive(&v7, this + 4);
+  updated = TabletModeCoverWindow::UpdateWindowOrder((HWND *)&this[-10]);
+  v4 = updated;
+  if ( updated < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      112LL,
+      (__int64)"pcshell\\twinui\\tabletmode\\lib\\tabletmodecoverwindow.cpp",
+      (const char *)(unsigned int)updated);
+  }
+  Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v7);
+  return v4;
+}

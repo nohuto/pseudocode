@@ -1,0 +1,59 @@
+/*
+ * XREFs of PciRcec_SetPower
+ * Callers:
+ *     <none>
+ * Callees:
+ *     PciRcecDisableInterrupts
+ *     PciRcecHandleSystemPower
+ */
+
+NTSTATUS __fastcall PciRcec_SetPower(PIRP Irp, __int64 a2, __int64 a3)
+{
+  int v5; // ecx
+  int v6; // eax
+  _IO_STACK_LOCATION *CurrentStackLocation; // rax
+  _IO_STACK_LOCATION *v8; // rax
+  _DEVICE_OBJECT *v9; // rcx
+
+  v5 = *(_DWORD *)(a2 + 16);
+  if ( v5 )
+  {
+    if ( v5 != 1 )
+    {
+LABEL_8:
+      ++Irp->CurrentLocation;
+      ++Irp->Tail.Overlay.CurrentStackLocation;
+      v9 = *(_DEVICE_OBJECT **)(a3 + 40);
+      return IofCallDriver(v9, Irp);
+    }
+    v6 = *(_DWORD *)(a2 + 24);
+    if ( *(_DWORD *)(a3 + 1616) != v6 )
+    {
+      if ( *(_DWORD *)(a3 + 1616) > v6 )
+      {
+        CurrentStackLocation = Irp->Tail.Overlay.CurrentStackLocation;
+        *(_OWORD *)&CurrentStackLocation[-1].MajorFunction = *(_OWORD *)&CurrentStackLocation->MajorFunction;
+        *(_OWORD *)&CurrentStackLocation[-1].Parameters.NotifyDirectoryEx.CompletionFilter = *(_OWORD *)&CurrentStackLocation->Parameters.NotifyDirectoryEx.CompletionFilter;
+        *(_OWORD *)&CurrentStackLocation[-1].Parameters.ReadWriteConfig.Length = *(_OWORD *)&CurrentStackLocation->Parameters.ReadWriteConfig.Length;
+        CurrentStackLocation[-1].FileObject = CurrentStackLocation->FileObject;
+        CurrentStackLocation[-1].Control = 0;
+        v8 = Irp->Tail.Overlay.CurrentStackLocation;
+        v8[-1].CompletionRoutine = (int (__fastcall *)(_DEVICE_OBJECT *, _IRP *, void *))PciRcecPowerUpCompletion;
+        v8[-1].Context = (void *)a3;
+        v8[-1].Control = -32;
+        v9 = *(_DEVICE_OBJECT **)(a3 + 40);
+        return IofCallDriver(v9, Irp);
+      }
+      *(_DWORD *)(a3 + 1616) = v6;
+      PciRcecDisableInterrupts(a3);
+    }
+LABEL_7:
+    Irp->IoStatus.Status = 0;
+    goto LABEL_8;
+  }
+  if ( *(_DWORD *)(a3 + 4) != 1 || (*(_DWORD *)(a3 + 88) & 0x2000LL) == 0 && *(_DWORD *)(a2 + 24) == 1 )
+  {
+    goto LABEL_7;
+  }
+  return PciRcecHandleSystemPower((PDEVICE_OBJECT *)a3, Irp);
+}

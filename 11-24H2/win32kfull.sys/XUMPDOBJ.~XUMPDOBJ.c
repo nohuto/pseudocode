@@ -1,0 +1,99 @@
+/*
+ * XREFs of ??1XUMPDOBJ@@QEAA@XZ
+ * Callers:
+ *     ?UMPDDrvAlphaBlend@@YAHPEAU_SURFOBJ@@0PEAU_CLIPOBJ@@PEAU_XLATEOBJ@@PEAU_RECTL@@3PEAU_BLENDOBJ@@@Z
+ *     ?UMPDDrvBitBlt@@YAHPEAU_SURFOBJ@@00PEAU_CLIPOBJ@@PEAU_XLATEOBJ@@PEAU_RECTL@@PEAU_POINTL@@4PEAU_BRUSHOBJ@@4K@Z
+ *     ?UMPDDrvCompletePDEV@@YAXPEAUDHPDEV__@@PEAUHDEV__@@@Z
+ *     ?UMPDDrvCopyBits@@YAHPEAU_SURFOBJ@@0PEAU_CLIPOBJ@@PEAU_XLATEOBJ@@PEAU_RECTL@@PEAU_POINTL@@@Z
+ *     ?UMPDDrvDestroyFont@@YAXPEAU_FONTOBJ@@@Z
+ *     ?UMPDDrvDisablePDEV@@YAXPEAUDHPDEV__@@@Z
+ *     ?UMPDDrvDisableSurface@@YAXPEAUDHPDEV__@@@Z
+ *     ?UMPDDrvDitherColor@@YAKPEAUDHPDEV__@@KKPEAK@Z
+ *     ?UMPDDrvDrawEscape@@YAKPEAU_SURFOBJ@@KPEAU_CLIPOBJ@@PEAU_RECTL@@KPEAX@Z
+ *     ?UMPDDrvDriverFn@@YAH_KPEAH@Z
+ *     ?UMPDDrvEnableDriver@@YAHPEAGPEA_K@Z
+ *     ?UMPDDrvEnablePDEV@@YAPEAUDHPDEV__@@PEAU_devicemodeW@@PEAGKPEAPEAUHSURF__@@KPEAKKPEAUtagDEVINFO@@PEAUHDEV__@@1PEAX@Z
+ *     ?UMPDDrvEnableSurface@@YAPEAUHSURF__@@PEAUDHPDEV__@@@Z
+ *     ?UMPDDrvEndDoc@@YAHPEAU_SURFOBJ@@K@Z
+ *     ?UMPDDrvEscape@@YAKPEAU_SURFOBJ@@KKPEAXK1@Z
+ *     ?UMPDDrvFillPath@@YAHPEAU_SURFOBJ@@PEAU_PATHOBJ@@PEAU_CLIPOBJ@@PEAU_BRUSHOBJ@@PEAU_POINTL@@KK@Z
+ *     ?UMPDDrvFontManagement@@YAKPEAU_SURFOBJ@@PEAU_FONTOBJ@@KKPEAXK2@Z
+ *     ?UMPDDrvGetGlyphMode@@YAKPEAUDHPDEV__@@PEAU_FONTOBJ@@@Z
+ *     ?UMPDDrvGradientFill@@YAHPEAU_SURFOBJ@@PEAU_CLIPOBJ@@PEAU_XLATEOBJ@@PEAU_TRIVERTEX@@KPEAXKPEAU_RECTL@@PEAU_POINTL@@K@Z
+ *     ?UMPDDrvIcmCheckBitmapBits@@YAHPEAUDHPDEV__@@PEAXPEAU_SURFOBJ@@PEAE@Z
+ *     ?UMPDDrvIcmCreateColorTransform@@YAPEAXPEAUDHPDEV__@@PEAUtagLOGCOLORSPACEW@@PEAXK2K2KK@Z
+ *     ?UMPDDrvIcmDeleteColorTransform@@YAHPEAUDHPDEV__@@PEAX@Z
+ *     ?UMPDDrvLineTo@@YAHPEAU_SURFOBJ@@PEAU_CLIPOBJ@@PEAU_BRUSHOBJ@@JJJJPEAU_RECTL@@K@Z
+ *     ?UMPDDrvNextBand@@YAHPEAU_SURFOBJ@@PEAU_POINTL@@@Z
+ *     ?UMPDDrvPaint@@YAHPEAU_SURFOBJ@@PEAU_CLIPOBJ@@PEAU_BRUSHOBJ@@PEAU_POINTL@@K@Z
+ *     ?UMPDDrvPlgBlt@@YAHPEAU_SURFOBJ@@00PEAU_CLIPOBJ@@PEAU_XLATEOBJ@@PEAUtagCOLORADJUSTMENT@@PEAU_POINTL@@PEAU_POINTFIX@@PEAU_RECTL@@4K@Z
+ *     ?UMPDDrvQueryAdvanceWidths@@YAHPEAUDHPDEV__@@PEAU_FONTOBJ@@KPEAKPEAXK@Z
+ *     ?UMPDDrvQueryDeviceSupport@@YAHPEAU_SURFOBJ@@PEAU_XLATEOBJ@@PEAU_XFORMOBJ@@KKPEAXK3@Z
+ *     ?UMPDDrvQueryFont@@YAPEAU_IFIMETRICS@@PEAUDHPDEV__@@_KKPEAK@Z
+ *     ?UMPDDrvQueryFontData@@YAJPEAUDHPDEV__@@PEAU_FONTOBJ@@KKPEAU_GLYPHDATA@@PEAXK@Z
+ *     ?UMPDDrvQueryFontTree@@YAPEAXPEAUDHPDEV__@@_KKKPEAK@Z
+ *     ?UMPDDrvQueryPerBandInfo@@YAKPEAU_SURFOBJ@@PEAU_PERBANDINFO@@@Z
+ *     ?UMPDDrvRealizeBrush@@YAHPEAU_BRUSHOBJ@@PEAU_SURFOBJ@@11PEAU_XLATEOBJ@@K@Z
+ *     ?UMPDDrvResetPDEV@@YAHPEAUDHPDEV__@@0@Z
+ *     ?UMPDDrvSendPage@@YAHPEAU_SURFOBJ@@@Z
+ *     ?UMPDDrvStartBanding@@YAHPEAU_SURFOBJ@@PEAU_POINTL@@@Z
+ *     ?UMPDDrvStartDoc@@YAHPEAU_SURFOBJ@@PEAGK@Z
+ *     ?UMPDDrvStartPage@@YAHPEAU_SURFOBJ@@@Z
+ *     ?UMPDDrvStretchBlt@@YAHPEAU_SURFOBJ@@00PEAU_CLIPOBJ@@PEAU_XLATEOBJ@@PEAUtagCOLORADJUSTMENT@@PEAU_POINTL@@PEAU_RECTL@@54K@Z
+ *     ?UMPDDrvStretchBltROP@@YAHPEAU_SURFOBJ@@00PEAU_CLIPOBJ@@PEAU_XLATEOBJ@@PEAUtagCOLORADJUSTMENT@@PEAU_POINTL@@PEAU_RECTL@@54KPEAU_BRUSHOBJ@@K@Z
+ *     ?UMPDDrvStrokeAndFillPath@@YAHPEAU_SURFOBJ@@PEAU_PATHOBJ@@PEAU_CLIPOBJ@@PEAU_XFORMOBJ@@PEAU_BRUSHOBJ@@PEAU_LINEATTRS@@4PEAU_POINTL@@KK@Z
+ *     ?UMPDDrvStrokePath@@YAHPEAU_SURFOBJ@@PEAU_PATHOBJ@@PEAU_CLIPOBJ@@PEAU_XFORMOBJ@@PEAU_BRUSHOBJ@@PEAU_POINTL@@PEAU_LINEATTRS@@K@Z
+ *     ?UMPDDrvTextOut@@YAHPEAU_SURFOBJ@@PEAU_STROBJ@@PEAU_FONTOBJ@@PEAU_CLIPOBJ@@PEAU_RECTL@@4PEAU_BRUSHOBJ@@5PEAU_POINTL@@K@Z
+ *     ?UMPDDrvTransparentBlt@@YAHPEAU_SURFOBJ@@0PEAU_CLIPOBJ@@PEAU_XLATEOBJ@@PEAU_RECTL@@3KI@Z
+ *     ?UMPDServer@@YAHPEAVSURFACE@@@Z
+ *     UMPDDrvDeleteDeviceBitmap
+ *     UMPDEngFreeUserMem
+ * Callees:
+ *     ?Dereference@UMPDOBJ@@QEAAXXZ
+ *     ?FreeNonCachedUserMem@UMPDOBJ@@QEAAXXZ
+ *     ?GetKernelPtr@UMPDOBJ@@QEAAPEAXPEAX@Z
+ */
+
+void __fastcall XUMPDOBJ::~XUMPDOBJ(char ***this)
+{
+  __int64 v2; // rbx
+  char **v3; // rbx
+  char *v4; // rdx
+  __int64 v5; // rax
+  __int64 v6; // rdx
+  char *v7; // rcx
+
+  if ( *this )
+  {
+    v2 = (__int64)(*this + 3);
+    if ( *this != (char **)-24LL )
+    {
+      GreAcquirePushLockExclusive(v2);
+    }
+    *((_BYTE *)*this + 457) = 1;
+    if ( v2 )
+    {
+      GreReleasePushLockExclusive(v2);
+    }
+    KeWaitForSingleObject((*this)[4], Executive, 0, 0, 0LL);
+    v4 = (*this)[25];
+    if ( v4 )
+    {
+      v3 = *this;
+      *((_QWORD *)v3[24] + 6) = *((_QWORD *)UMPDOBJ::GetKernelPtr(*this, v4) + 6);
+    }
+    if ( !*((_BYTE *)*this + 456) )
+    {
+      v5 = (__int64)(*this + 7);
+      v6 = *(_QWORD *)v5;
+      if ( *(_QWORD *)(*(_QWORD *)v5 + 8LL) != v5 || (v7 = (*this)[8], *(_QWORD *)v7 != v5) )
+      {
+        __fastfail(3u);
+      }
+      *(_QWORD *)v7 = v6;
+      *(_QWORD *)(v6 + 8) = v7;
+    }
+    UMPDOBJ::FreeNonCachedUserMem((UMPDOBJ *)*this);
+    UMPDOBJ::Dereference((UMPDOBJ *)*this);
+  }
+}

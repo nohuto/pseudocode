@@ -1,0 +1,57 @@
+/*
+ * XREFs of ?IsUiLanguageRtl@@YA_NXZ
+ * Callers:
+ *     ?IsPenRightHanded@CDevicesRadialControllerPenLink@RadialControllerSettings@SystemSettings@@AEAAJPEAE@Z
+ * Callees:
+ *     ??1?$unique_ptr@$$BY0A@GU?$default_delete@$$BY0A@G@std@@@std@@QEAA@XZ
+ *     ??_U@YAPEAX_K@Z
+ *     ?_Log_GetLastError@in1diag3@details@wil@@YAXPEAXIPEBD@Z
+ *     ?Throw_GetLastError@in1diag3@details@wil@@YAXPEAXIPEBD@Z
+ */
+
+// Hidden C++ exception states: #wind=1
+bool IsUiLanguageRtl(void)
+{
+  const char *v0; // r9
+  void *v1; // rbx
+  const char *v2; // r9
+  const char *v3; // r9
+  bool v4; // bl
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  ULONG pcchLanguagesBuffer; // [rsp+30h] [rbp+8h] BYREF
+  int LCData; // [rsp+38h] [rbp+10h] BYREF
+  ULONG pulNumLanguages; // [rsp+40h] [rbp+18h] BYREF
+  void *v10; // [rsp+48h] [rbp+20h] BYREF
+
+  pcchLanguagesBuffer = 0;
+  if ( !GetUserPreferredUILanguages(8u, &pulNumLanguages, 0LL, &pcchLanguagesBuffer) )
+  {
+    wil::details::in1diag3::Throw_GetLastError(
+      retaddr,
+      (void *)0x19,
+      (__int64)"onecoreuap\\internal\\shell\\inc\\BidiHelpers.h",
+      v0);
+  }
+  v1 = operator new[](saturated_mul(pcchLanguagesBuffer, 2uLL));
+  v10 = v1;
+  if ( !GetUserPreferredUILanguages(8u, &pulNumLanguages, (PZZWSTR)v1, &pcchLanguagesBuffer) )
+  {
+    wil::details::in1diag3::Throw_GetLastError(
+      retaddr,
+      (void *)0x28,
+      (__int64)"onecoreuap\\internal\\shell\\inc\\BidiHelpers.h",
+      v2);
+  }
+  LCData = 0;
+  if ( !GetLocaleInfoEx((LPCWSTR)v1, 0x20000070u, (LPWSTR)&LCData, 2) )
+  {
+    wil::details::in1diag3::_Log_GetLastError(
+      retaddr,
+      (void *)0x35,
+      (__int64)"onecoreuap\\internal\\shell\\inc\\BidiHelpers.h",
+      v3);
+  }
+  v4 = LCData == 1;
+  std::unique_ptr<unsigned short [0]>::~unique_ptr<unsigned short [0]>(&v10);
+  return v4;
+}

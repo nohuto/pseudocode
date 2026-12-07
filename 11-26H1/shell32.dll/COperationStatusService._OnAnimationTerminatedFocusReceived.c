@@ -1,0 +1,59 @@
+/*
+ * XREFs of ?_OnAnimationTerminatedFocusReceived@COperationStatusService@@AEAAXPEAUIOperationStatusTilePriv@@@Z
+ * Callers:
+ *     ?NotifyAnimationTerminatedFocusReceived@COperationStatusService@@UEAAXPEAUIOperationStatusTilePriv@@@Z
+ * Callees:
+ *     ??$_CopySimpleArray@V?$CCoSimpleArray@V?$CComPtr@UIOperationStatusTilePriv@@@ATL@@$0PPPPPPPO@V?$CSimpleArrayStandardCompareHelper@V?$CComPtr@UIOperationStatusTilePriv@@@ATL@@@@@@@@YAJAEBV?$CCoSimpleArray@V?$CComPtr@UIOperationStatusTilePriv@@@ATL@@$0PPPPPPPO@V?$CSimpleArrayStandardCompareHelper@V?$CComPtr@UIOperationStatusTilePriv@@@ATL@@@@@@PEAV0@@Z
+ *     ?RemoveAll@?$CTSimpleArray@V?$CComPtr@UISearchTypeAheadResult@@@ATL@@$0PPPPPPPO@V?$CTPolicyCoTaskMem@V?$CComPtr@UISearchTypeAheadResult@@@ATL@@@@V?$CSimpleArrayStandardCompareHelper@V?$CComPtr@UISearchTypeAheadResult@@@ATL@@@@V?$CSimpleArrayStandardMergeHelper@V?$CComPtr@UISearchTypeAheadResult@@@ATL@@@@@@QEAAXXZ
+ *     ?SHIsSameObject@@YAHPEAUIUnknown@@0@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall COperationStatusService::_OnAnimationTerminatedFocusReceived(
+        COperationStatusService *this,
+        struct IUnknown *a2)
+{
+  unsigned __int64 v3; // rbx
+  _QWORD *v4; // r14
+  struct IUnknown *v5; // rdi
+  _QWORD *v6; // [rsp+20h] [rbp-48h] BYREF
+  unsigned __int64 v7; // [rsp+28h] [rbp-40h]
+  __int64 v8; // [rsp+30h] [rbp-38h]
+  __int64 v9; // [rsp+38h] [rbp-30h]
+  char v10[8]; // [rsp+40h] [rbp-28h] BYREF
+
+  v6 = 0LL;
+  v7 = 0LL;
+  v8 = 0LL;
+  v9 = 0LL;
+  if ( (int)_CopySimpleArray<CCoSimpleArray<ATL::CComPtr<IOperationStatusTilePriv>,4294967294,CSimpleArrayStandardCompareHelper<ATL::CComPtr<IOperationStatusTilePriv>>>>(
+              (__int64 *)this + 18,
+              (void **)&v6) >= 0 )
+  {
+    v3 = 0LL;
+    if ( v7 )
+    {
+      v4 = v6;
+      do
+      {
+        v5 = (struct IUnknown *)v4[v3];
+        if ( !SHIsSameObject(v5, a2) )
+        {
+          v10[0] = 0;
+          if ( ((int (__fastcall *)(struct IUnknown *, char *))v5->lpVtbl[11].AddRef)(v5, v10) >= 0 )
+          {
+            if ( v10[0] )
+            {
+              ((void (__fastcall *)(struct IUnknown *))v5->lpVtbl[11].Release)(v5);
+            }
+          }
+        }
+        ++v3;
+      }
+      while ( v3 < v7 );
+    }
+  }
+  CTSimpleArray<ATL::CComPtr<ISearchTypeAheadResult>,4294967294,CTPolicyCoTaskMem<ATL::CComPtr<ISearchTypeAheadResult>>,CSimpleArrayStandardCompareHelper<ATL::CComPtr<ISearchTypeAheadResult>>,CSimpleArrayStandardMergeHelper<ATL::CComPtr<ISearchTypeAheadResult>>>::RemoveAll((__int64)&v6);
+}

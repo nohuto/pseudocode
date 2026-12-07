@@ -1,0 +1,69 @@
+/*
+ * XREFs of ?CheckCharsAndReplaceIfNecessary@@YAJPEAUIItemNameLimits@@PEAG@Z
+ * Callers:
+ *     ?_SaveLocationAsSearchConnector@CExecuteOpenSearchDescription@@AEAAJPEAUILocationDescription@@PEBGPEAHPEAPEAUIShellItem@@@Z
+ *     ?CreateForNewLibrary@CLibrarySaveOperation@@SAJPEBGW4CNLIFLAGS@@PEAUIShellItem@@PEAPEAV1@@Z
+ * Callees:
+ *     ?GetValidSubstitute@@YAGPEBG0@Z
+ *     ?IsValidChar@@YAHGPEBG0@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CheckCharsAndReplaceIfNecessary(struct IItemNameLimits *a1, unsigned __int16 *a2)
+{
+  unsigned int v2; // r12d
+  unsigned __int16 ValidSubstitute; // ax
+  WCHAR v5; // cx
+  unsigned __int16 v6; // r15
+  int v7; // edi
+  __int64 v8; // rbp
+  WCHAR *v9; // r14
+  unsigned __int16 *v10; // rbx
+  LPVOID pv; // [rsp+20h] [rbp-58h] BYREF
+  unsigned __int16 *v13; // [rsp+28h] [rbp-50h] BYREF
+
+  v2 = 0;
+  if ( ((int (__fastcall *)(struct IItemNameLimits *, LPVOID *, unsigned __int16 **))a1->lpVtbl->GetValidCharacters)(
+         a1,
+         &pv,
+         &v13) >= 0 )
+  {
+    ValidSubstitute = GetValidSubstitute((const unsigned __int16 *)pv, v13);
+    v5 = *a2;
+    v6 = ValidSubstitute;
+    v7 = 0;
+    if ( *a2 )
+    {
+      v8 = 0LL;
+      v9 = a2;
+      v10 = a2;
+      while ( !(unsigned int)IsValidChar(v5, (const unsigned __int16 *)pv, v13) )
+      {
+        v2 = 1;
+        if ( v6 )
+        {
+          *v10 = v6;
+          goto LABEL_8;
+        }
+LABEL_9:
+        v9 = &a2[++v8];
+        v5 = *v9;
+        if ( !*v9 )
+        {
+          goto LABEL_10;
+        }
+      }
+      *v10 = *v9;
+LABEL_8:
+      ++v7;
+      ++v10;
+      goto LABEL_9;
+    }
+LABEL_10:
+    a2[v7] = 0;
+    CoTaskMemFree(pv);
+    CoTaskMemFree(v13);
+  }
+  return v2;
+}

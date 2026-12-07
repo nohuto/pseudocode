@@ -1,0 +1,43 @@
+/*
+ * XREFs of ?RecordFeatureError@FeatureStateManager@details@wil@@QEAAXIAEBUFEATURE_ERROR@@@Z
+ * Callers:
+ *     ?WilApiImpl_RecordFeatureError@details@wil@@YAXIPEBUFEATURE_ERROR@@@Z
+ * Callees:
+ *     ??$EnsureCoalescedTimer@VFeatureStateManager@details@wil@@@details@wil@@YAXAEAV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_TP_TIMER@@P6AXPEAU1@@Z$1?Destroy@?$DestroyThreadPoolTimer@USystemThreadPoolMethods@details@wil@@$0A@@details@wil@@SAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@1@AEA_NPEAVFeatureStateManager@01@@Z
+ *     ??1?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAA@XZ
+ *     ?AcquireSRWLockExclusive@wil@@YA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@1@PEAU_RTL_SRWLOCK@@@Z
+ *     ?EnsureStateData@FeatureStateManager@details@wil@@AEAA_NXZ
+ *     ?ProcessShutdownInProgress@wil@@YA_NXZ
+ *     ?RecordFeatureError@FeatureStateData@details_abi@wil@@QEAA_NIAEBUFEATURE_ERROR@@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+void __fastcall wil::details::FeatureStateManager::RecordFeatureError(
+        wil::details::FeatureStateManager *this,
+        unsigned int a2,
+        const struct FEATURE_ERROR *a3)
+{
+  wil *v6; // rcx
+  char v7; // [rsp+30h] [rbp-28h]
+  RTL_SRWLOCK *v8; // [rsp+60h] [rbp+8h] BYREF
+
+  if ( *(_BYTE *)this )
+  {
+    if ( g_wil_details_pfnFeatureLoggingHook )
+    {
+      v7 = 0;
+      g_wil_details_pfnFeatureLoggingHook(a2, 0LL, a3, 1LL, 0LL, 0LL, v7, 1LL);
+    }
+    if ( wil::details::FeatureStateManager::EnsureStateData(this)
+      && wil::details_abi::FeatureStateData::RecordFeatureError(*((RTL_SRWLOCK **)this + 3), a2, a3)
+      && !wil::ProcessShutdownInProgress(v6) )
+    {
+      wil::AcquireSRWLockExclusive(&v8, (RTL_SRWLOCK *)this + 4);
+      wil::details::EnsureCoalescedTimer<wil::details::FeatureStateManager>(
+        (_TP_TIMER **)this + 6,
+        (_BYTE *)this + 65,
+        this);
+      wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v8);
+    }
+  }
+}

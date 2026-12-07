@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??1CNewItemSubCommand@@UEAA@XZ
+ * Callers:
+ *     ??_ECNewItemSubCommand@@UEAAPEAXI@Z
+ *     ?Release@CNewItemSubCommand@@UEAAKXZ
+ * Callees:
+ *     ??$SafeRelease@UIViewSettings@@@@YAXPEAPEAUIViewSettings@@@Z
+ *     ??1?$CAutoHandle@PEAUHFONT__@@@@QEAA@XZ
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall CNewItemSubCommand::~CNewItemSubCommand(CNewItemSubCommand *this)
+{
+  CAutoHandle<HFONT__ *>::~CAutoHandle<HFONT__ *>((void **)this + 78);
+  *(_QWORD *)this = &CObjectWithSite::`vftable';
+  SafeRelease<IViewSettings>((__int64 *)this + 1);
+}

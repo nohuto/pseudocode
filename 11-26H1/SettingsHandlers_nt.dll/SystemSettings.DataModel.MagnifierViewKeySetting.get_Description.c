@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?get_Description@MagnifierViewKeySetting@DataModel@SystemSettings@@UEAAJPEAPEAUHSTRING__@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+__int64 __fastcall SystemSettings::DataModel::MagnifierViewKeySetting::get_Description(
+        SystemSettings::DataModel::MagnifierViewKeySetting *this,
+        HSTRING *a2)
+{
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  if ( a2 )
+  {
+    return 0LL;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    2680LL,
+    (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\magnifier.cpp",
+    (const char *)0x80070057LL);
+  return 2147942487LL;
+}

@@ -1,0 +1,40 @@
+/*
+ * XREFs of KvfCommitFeatureStates
+ * Callers:
+ *     CmpAcceptBoot
+ * Callees:
+ *     ZwClose
+ *     ZwCreateKey
+ *     ZwSetValueKey
+ */
+
+int KvfCommitFeatureStates()
+{
+  int result; // eax
+  HANDLE v1; // rbx
+  OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+40h] [rbp-30h] BYREF
+  HANDLE KeyHandle; // [rsp+80h] [rbp+10h] BYREF
+
+  KeyHandle = 0LL;
+  memset(&ObjectAttributes.Attributes + 1, 0, 20);
+  ObjectAttributes.RootDirectory = 0LL;
+  *(_QWORD *)&ObjectAttributes.Length = 48LL;
+  ObjectAttributes.ObjectName = (PUNICODE_STRING)&KvfVelocityKeyName;
+  ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE;
+  result = ZwCreateKey(&KeyHandle, 0xC0000000, &ObjectAttributes, 0, 0LL, 0, 0LL);
+  if ( result >= 0 )
+  {
+    v1 = KeyHandle;
+    result = KvfFeatureStates;
+    if ( (KvfFeatureStates & 2) != 0 )
+    {
+      KvfFeatureStates &= ~2u;
+      result = ZwSetValueKey(KeyHandle, &stru_140C06C48, 0, 4u, &KvfFeatureStates, 4u);
+    }
+    if ( v1 )
+    {
+      return ZwClose(v1);
+    }
+  }
+  return result;
+}

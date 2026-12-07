@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?GetFileFromPathAsync@StorageFile@Storage@Windows@winrt@@SA@AEBUhstring@param@4@@Z
+ * Callers:
+ *     ?AreStickersPresentOnWallpaper@@YA_NUhstring@winrt@@@Z
+ *     ?RemoveStickersFromCurrentWallpaper@@YAXXZ
+ * Callees:
+ *     ??$call@AEAV_lambda_af1ac98131a4ec63c40875776acbbecc_@@@?$factory_cache_entry@UStorageFile@Storage@Windows@winrt@@UIStorageFileStatics@234@@impl@winrt@@QEAA?A_PAEAV_lambda_af1ac98131a4ec63c40875776acbbecc_@@@Z
+ *     ??R_lambda_af1ac98131a4ec63c40875776acbbecc_@@QEBA@AEBUIStorageFileStatics@Storage@Windows@winrt@@@Z
+ */
+
+// Hidden C++ exception states: #wind=1
+const struct winrt::param::hstring *__fastcall winrt::Windows::Storage::StorageFile::GetFileFromPathAsync(
+        const struct winrt::param::hstring *a1,
+        _QWORD *a2)
+{
+  _QWORD *v4; // [rsp+40h] [rbp+8h] BYREF
+  __int64 *v5; // [rsp+48h] [rbp+10h]
+
+  v4 = a2;
+  v5 = &qword_1803829E8;
+  _InterlockedIncrement64(&qword_1803829E8);
+  if ( winrt::impl::factory_cache_entry_v<winrt::Windows::Storage::StorageFile,winrt::Windows::Storage::IStorageFileStatics> )
+  {
+    _lambda_af1ac98131a4ec63c40875776acbbecc_::operator()(
+      &v4,
+      a1,
+      &winrt::impl::factory_cache_entry_v<winrt::Windows::Storage::StorageFile,winrt::Windows::Storage::IStorageFileStatics>);
+    _InterlockedDecrement64(&qword_1803829E8);
+  }
+  else
+  {
+    _InterlockedDecrement64(&qword_1803829E8);
+    winrt::impl::factory_cache_entry<winrt::Windows::Storage::StorageFile,winrt::Windows::Storage::IStorageFileStatics>::call<_lambda_af1ac98131a4ec63c40875776acbbecc_ &>(
+      (__int64)a1,
+      a1,
+      &v4);
+  }
+  return a1;
+}

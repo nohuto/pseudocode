@@ -1,0 +1,25 @@
+/*
+ * XREFs of EditionPostThreadInputEvent
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?PostEventMessageEx@@YAHPEAUtagTHREADINFO@@PEAUtagQ@@KPEAUtagWND@@I_K_JPEAUtagINPUT_MESSAGE_SOURCE@@@Z
+ */
+
+__int64 __fastcall EditionPostThreadInputEvent(
+        ULONG a1,
+        struct tagQ **a2,
+        __int64 a3,
+        unsigned int a4,
+        unsigned __int64 a5,
+        __int64 a6)
+{
+  unsigned int v6; // ebx
+
+  v6 = 0;
+  if ( a1 != 30 )
+  {
+    return (unsigned int)PostEventMessageEx((struct tagTHREADINFO *)a2, a2[59], a1, 0LL, a4, a5, a6, 0LL) != 0;
+  }
+  return v6;
+}

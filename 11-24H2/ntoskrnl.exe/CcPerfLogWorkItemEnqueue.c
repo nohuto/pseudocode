@@ -1,0 +1,140 @@
+/*
+ * XREFs of CcPerfLogWorkItemEnqueue
+ * Callers:
+ *     CcAsyncLazywriteWorker
+ *     CcPostWorkQueueAsyncLazywrite
+ *     CcPostWorkQueueAsyncRead
+ *     CcPostWorkQueueCachemapUninit
+ *     CcPostWorkQueueRegular
+ *     CcPostWorkQueueSpecial
+ *     CcWaitForCurrentLazyWriterActivityOnNode
+ *     CcWorkerThread
+ * Callees:
+ *     __security_check_cookie
+ *     CcReferenceSharedCacheMapFileObject
+ *     EtwTraceKernelEvent
+ *     ObFastDereferenceObjectDeferDelete
+ */
+
+void __fastcall CcPerfLogWorkItemEnqueue(__int64 a1, __int64 a2, char a3, char a4)
+{
+  __int64 v5; // rdx
+  char v7; // bl
+  int v8; // eax
+  unsigned __int64 v9; // rax
+  unsigned __int8 CurrentIrql; // al
+  __int64 v11; // rax
+  __int64 v12; // r8
+  __int64 v13; // rsi
+  ULONG_PTR v14; // rax
+  __int128 v15; // [rsp+30h] [rbp-30h] BYREF
+  __int64 v16; // [rsp+40h] [rbp-20h]
+  __int128 *v17; // [rsp+48h] [rbp-18h] BYREF
+  int v18; // [rsp+50h] [rbp-10h]
+  int v19; // [rsp+54h] [rbp-Ch]
+
+  v5 = *(_QWORD *)(a2 + 152);
+  v16 = 0LL;
+  v15 = 0LL;
+  if ( a1 == v5 + 72 )
+  {
+    v7 = 1;
+  }
+  else if ( a1 == v5 + 120 )
+  {
+    v7 = 7;
+  }
+  else if ( a1 == v5 + 88 )
+  {
+    v7 = 2;
+  }
+  else
+  {
+    if ( a1 == v5 + 104 )
+    {
+      goto LABEL_21;
+    }
+    if ( a1 == *(_QWORD *)(a2 + 136) + 848LL )
+    {
+      v7 = 4;
+      goto LABEL_5;
+    }
+    if ( a1 == v5 + 312 || a1 == v5 + 384 )
+    {
+LABEL_21:
+      v7 = 3;
+    }
+    else
+    {
+      v12 = *(_QWORD *)(v5 + 256);
+      if ( a1 == v12 || a1 == v12 + 16 || a1 == v12 + 32 )
+      {
+        v7 = 5;
+      }
+      else
+      {
+        v7 = a1 == 0 ? 6 : 0;
+      }
+    }
+  }
+LABEL_5:
+  v8 = *(_DWORD *)(a2 + 128);
+  switch ( v8 )
+  {
+    case 2:
+    case 7:
+      BYTE1(v16) = 2;
+      if ( a4 )
+      {
+        if ( v8 == 2 )
+        {
+          v11 = *(_QWORD *)(a2 + 16);
+        }
+        else
+        {
+          v11 = *(_QWORD *)(a2 + 24);
+        }
+        v9 = *(_QWORD *)(v11 + 96) & 0xFFFFFFFFFFFFFFF0uLL;
+        goto LABEL_9;
+      }
+      if ( v8 == 2 )
+      {
+        v13 = *(_QWORD *)(a2 + 16);
+      }
+      else
+      {
+        v13 = *(_QWORD *)(a2 + 24);
+      }
+      v14 = CcReferenceSharedCacheMapFileObject(v13);
+      *((_QWORD *)&v15 + 1) = *(_QWORD *)(v14 + 24);
+      ObFastDereferenceObjectDeferDelete((signed __int64 *)(v13 + 96), v14, 1666409283LL);
+      break;
+    case 1:
+      BYTE1(v16) = 1;
+      v9 = *(_QWORD *)(a2 + 16);
+LABEL_9:
+      *((_QWORD *)&v15 + 1) = *(_QWORD *)(v9 + 24);
+      break;
+    case 3:
+      BYTE1(v16) = 3;
+      break;
+    case 4:
+      BYTE1(v16) = 4;
+      break;
+  }
+  LOBYTE(v16) = v7;
+  *(_QWORD *)&v15 = a2;
+  BYTE2(v16) = a3;
+  CurrentIrql = KeGetCurrentIrql();
+  v19 = 0;
+  v18 = 24;
+  v17 = &v15;
+  if ( CurrentIrql >= 2u )
+  {
+    EtwTraceKernelEvent((char *)&v17, 1u, 0x80020000, 5632, 5243138);
+  }
+  else
+  {
+    EtwTraceKernelEvent((char *)&v17, 1u, 0x80020000, 5632, 5249282);
+  }
+}

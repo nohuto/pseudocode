@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?GetTechnologyLicenseResult@CSpatialAudioDolbyHeadphones@@UEBAJPEBG@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?IsHeadphonesEncoderEnabled@AtmosCheck@@QEAAJPEBG@Z
+ */
+
+__int64 __fastcall CSpatialAudioDolbyHeadphones::GetTechnologyLicenseResult(
+        CSpatialAudioDolbyHeadphones *this,
+        char *a2)
+{
+  __int64 result; // rax
+  AtmosCheck *v3; // rcx
+
+  result = 2147549183LL;
+  if ( !byte_1801D31FA )
+  {
+    return 0LL;
+  }
+  v3 = (AtmosCheck *)*((_QWORD *)this + 1);
+  if ( v3 )
+  {
+    return AtmosCheck::IsHeadphonesEncoderEnabled(v3, a2);
+  }
+  return result;
+}

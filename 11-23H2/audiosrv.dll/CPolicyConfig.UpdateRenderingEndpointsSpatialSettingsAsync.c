@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?UpdateRenderingEndpointsSpatialSettingsAsync@CPolicyConfig@@SAXXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?QueueWorkItem@CSerialWorkQueue@@QEAAJV?$function@$$A6AXXZ@std@@@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+void CPolicyConfig::UpdateRenderingEndpointsSpatialSettingsAsync(void)
+{
+  __int64 v0; // rax
+  int v1; // eax
+  int v2[2]; // [rsp+20h] [rbp-48h] BYREF
+  int *v3; // [rsp+58h] [rbp-10h]
+  wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
+
+  v0 = (*(__int64 (__fastcall **)(struct IAudioService *))(*(_QWORD *)g_AudioService + 136LL))(g_AudioService);
+  *(_QWORD *)v2 = &off_18017AF60;
+  v3 = v2;
+  v1 = CSerialWorkQueue::QueueWorkItem(v0, (__int64)v2);
+  if ( v1 < 0 )
+  {
+    wil::details::in1diag3::_Log_Hr(
+      retaddr,
+      2614LL,
+      (__int64)"avcore\\audiocore\\server\\audiosrv\\dll\\policyconfig.cpp",
+      (const char *)(unsigned int)v1);
+  }
+}

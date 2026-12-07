@@ -1,0 +1,86 @@
+/*
+ * XREFs of NtQueryAttributesFile
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie
+ *     ExRaiseDatatypeMisalignment
+ *     FsRtlpCleanupEcps
+ *     memset
+ *     ObCloseHandle
+ *     ObOpenObjectByNameEx
+ *     PsGetCurrentSilo
+ */
+
+NTSTATUS NtQueryAttributesFile(PCOBJECT_ATTRIBUTES ObjectAttributes, PFILE_BASIC_INFORMATION FileInformation)
+{
+  char PreviousMode; // di
+  __int64 v5; // rax
+  struct _KTHREAD *CurrentThread; // rax
+  NTSTATUS v7; // ebx
+  HANDLE Handle[2]; // [rsp+40h] [rbp-268h] BYREF
+  _OWORD v10[14]; // [rsp+50h] [rbp-258h] BYREF
+  _OWORD v11[3]; // [rsp+130h] [rbp-178h] BYREF
+  __int64 v12; // [rsp+160h] [rbp-148h]
+  _BYTE v13[272]; // [rsp+170h] [rbp-138h] BYREF
+
+  memset(v13, 0, sizeof(v13));
+  Handle[0] = 0LL;
+  PreviousMode = KeGetCurrentThread()->PreviousMode;
+  if ( PreviousMode )
+  {
+    v5 = (__int64)FileInformation;
+    if ( ((unsigned __int8)FileInformation & 7) != 0 )
+    {
+      ExRaiseDatatypeMisalignment();
+    }
+    if ( (unsigned __int64)FileInformation >= 0x7FFFFFFF0000LL )
+    {
+      v5 = 0x7FFFFFFF0000LL;
+    }
+    *(_BYTE *)v5 = *(_BYTE *)v5;
+    *(_BYTE *)(v5 + 39) = *(_BYTE *)(v5 + 39);
+  }
+  memset(v10, 0, sizeof(v10));
+  memset(v11, 0, sizeof(v11));
+  v12 = 0LL;
+  LODWORD(v10[0]) = 14680072;
+  WORD3(v10[4]) = 7;
+  DWORD2(v10[5]) = 1;
+  LODWORD(v10[4]) = 2113536;
+  *(_QWORD *)&v10[6] = FileInformation;
+  *((_QWORD *)&v10[6] + 1) = v11;
+  BYTE9(v10[8]) = 1;
+  *(_QWORD *)&v10[9] = v13;
+  *(_QWORD *)&v10[3] = ObjectAttributes;
+  DWORD2(v10[9]) = 32;
+  memset(&v10[10], 0, 40);
+  LOWORD(v10[10]) = 40;
+  *(_QWORD *)&v10[12] = PsGetCurrentSilo();
+  CurrentThread = KeGetCurrentThread();
+  ++CurrentThread->OtherOperationCount;
+  __incgsdword(0x2EE4u);
+  v7 = ObOpenObjectByNameEx(
+         (__int64)ObjectAttributes,
+         (__int64)IoFileObjectType,
+         PreviousMode,
+         0LL,
+         128,
+         (__int64)v10,
+         *(PESILO *)&v10[12],
+         Handle);
+  if ( *((_QWORD *)&v10[10] + 1) && FsRtlpCleanupEcps(*((_ECP_LIST **)&v10[10] + 1)) )
+  {
+    *((_QWORD *)&v10[10] + 1) = 0LL;
+  }
+  if ( LODWORD(v10[2]) == -1096154543 )
+  {
+    return v10[1];
+  }
+  if ( v7 >= 0 )
+  {
+    ObCloseHandle(Handle[0], PreviousMode);
+    return STATUS_OBJECT_TYPE_MISMATCH;
+  }
+  return v7;
+}

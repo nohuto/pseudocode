@@ -1,0 +1,20 @@
+/*
+ * XREFs of ProcessDelayedSdc
+ * Callers:
+ *     ?xxxUserPowerEventCalloutWorker@@YAJPEAU_WIN32_POWEREVENT_PARAMETERS@@@Z
+ *     ?xxxUserPowerStateCalloutWorker@@YAJXZ
+ * Callees:
+ *     _guard_dispatch_icall
+ */
+
+__int64 (__fastcall *__fastcall ProcessDelayedSdc(__int64 a1))(__int64)
+{
+  __int64 (__fastcall *result)(__int64); // rax
+
+  result = *(__int64 (__fastcall **)(__int64))(*(_QWORD *)(W32GetWin32kBaseApiSetTable(a1) + 48) + 1960LL);
+  if ( result )
+  {
+    return (__int64 (__fastcall *)(__int64))result(a1);
+  }
+  return result;
+}

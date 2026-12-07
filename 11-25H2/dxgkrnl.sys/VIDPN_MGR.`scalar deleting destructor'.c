@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??_GVIDPN_MGR@@UEAAPEAXI@Z
+ * Callers:
+ *     ??_EVIDPN_MGR@@WBA@EAAPEAXI@Z
+ * Callees:
+ *     ??1VIDPN_MGR@@UEAA@XZ
+ *     ??3?$DXGQUOTAALLOCATOR@$0BAA@$0GNGCEDEG@@@SAXPEAX@Z
+ */
+
+VIDPN_MGR *__fastcall VIDPN_MGR::`scalar deleting destructor'(VIDPN_MGR *this, char a2)
+{
+  VIDPN_MGR::~VIDPN_MGR(this);
+  if ( (a2 & 1) != 0 )
+  {
+    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(this);
+  }
+  return this;
+}

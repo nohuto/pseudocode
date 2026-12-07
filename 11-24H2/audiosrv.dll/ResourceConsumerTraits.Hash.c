@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?Hash@ResourceConsumerTraits@@SAKAEBQEAVResourceConsumer@@@Z
+ * Callers:
+ *     ?GetNode@?$CAtlMap@PEAVResourceConsumer@@PEAV?$CAtlList@U_ResourceInfo@@VResourceInfoTraits@@@ATL@@VResourceConsumerTraits@@V?$CElementTraits@PEAV?$CAtlList@U_ResourceInfo@@VResourceInfoTraits@@@ATL@@@3@@ATL@@AEBAPEAVCNode@12@AEBQEAVResourceConsumer@@AEAI1AEAPEAV312@@Z
+ *     ?Lookup@?$CAtlMap@PEAVResourceConsumer@@PEAV?$CAtlList@U_ResourceInfo@@VResourceInfoTraits@@@ATL@@VResourceConsumerTraits@@V?$CElementTraits@PEAV?$CAtlList@U_ResourceInfo@@VResourceInfoTraits@@@ATL@@@3@@ATL@@QEBA_NAEBQEAVResourceConsumer@@AEAPEAV?$CAtlList@U_ResourceInfo@@VResourceInfoTraits@@@2@@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall ResourceConsumerTraits::Hash(struct ResourceConsumer *const *a1)
+{
+  __int64 v1; // rcx
+  __int64 result; // rax
+
+  v1 = (__int64)*a1;
+  result = *(unsigned int *)(v1 + 8);
+  if ( !(_DWORD)result )
+  {
+    return (unsigned int)(4 * *(_DWORD *)(v1 + 160));
+  }
+  return result;
+}

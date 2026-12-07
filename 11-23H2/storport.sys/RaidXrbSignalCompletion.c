@@ -1,0 +1,12 @@
+/*
+ * XREFs of RaidXrbSignalCompletion
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+LONG __fastcall RaidXrbSignalCompletion(__int64 a1)
+{
+  return KeSetEvent((PRKEVENT)(a1 + 664), 0, 0);
+}

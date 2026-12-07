@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?SetSpatialRendererSelectionMode@SpatialAudioDeviceStateWriter@@UEAAJW4SpatialRendererSelectionMode@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Store@SpatialAudioStateIO@@IEAAJXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall SpatialAudioDeviceStateWriter::SetSpatialRendererSelectionMode(__int64 a1, int a2)
+{
+  _RTL_CRITICAL_SECTION *v4; // rbx
+  int v5; // esi
+
+  v4 = (_RTL_CRITICAL_SECTION *)(a1 + 48);
+  EnterCriticalSection((LPCRITICAL_SECTION)(a1 + 48));
+  v5 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)(a1 - 568) + 8LL))(a1 - 568);
+  if ( v5 >= 0 )
+  {
+    *(_DWORD *)(a1 - 24) = a2;
+    if ( !a2 )
+    {
+      *(_DWORD *)(a1 - 20) = 0;
+    }
+    v5 = SpatialAudioStateIO::Store((SpatialAudioStateIO *)(a1 - 568));
+  }
+  if ( v4 )
+  {
+    LeaveCriticalSection(v4);
+  }
+  return (unsigned int)v5;
+}

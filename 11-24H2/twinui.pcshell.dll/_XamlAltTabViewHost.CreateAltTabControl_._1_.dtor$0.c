@@ -1,0 +1,12 @@
+/*
+ * XREFs of _XamlAltTabViewHost::CreateAltTabControl_::_1_::dtor$0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1CreateAltTabControl@XamlSwitcherTelemetry@@QEAA@XZ
+ */
+
+void __fastcall XamlAltTabViewHost::CreateAltTabControl_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  XamlSwitcherTelemetry::CreateAltTabControl::~CreateAltTabControl((volatile signed __int32 **)(a2 + 80));
+}

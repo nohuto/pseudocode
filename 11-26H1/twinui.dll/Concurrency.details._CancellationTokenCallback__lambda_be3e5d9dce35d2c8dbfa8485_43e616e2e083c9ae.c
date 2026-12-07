@@ -1,0 +1,23 @@
+/*
+ * XREFs of ??1?$_CancellationTokenCallback@V_lambda_be3e5d9dce35d2c8dbfa8485373731d5_@@@details@Concurrency@@UEAA@XZ
+ * Callers:
+ *     ??_G?$_CancellationTokenCallback@V_lambda_be3e5d9dce35d2c8dbfa8485373731d5_@@@details@Concurrency@@UEAAPEAXI@Z
+ * Callees:
+ *     ?_Decwref@_Ref_count_base@std@@QEAAXXZ
+ */
+
+void **__fastcall Concurrency::details::_CancellationTokenCallback<_lambda_be3e5d9dce35d2c8dbfa8485373731d5_>::~_CancellationTokenCallback<_lambda_be3e5d9dce35d2c8dbfa8485373731d5_>(
+        _QWORD *a1)
+{
+  std::_Ref_count_base *v2; // rcx
+  void **result; // rax
+
+  v2 = (std::_Ref_count_base *)a1[25];
+  if ( v2 )
+  {
+    std::_Ref_count_base::_Decwref(v2);
+  }
+  result = &Concurrency::details::_RefCounter::`vftable';
+  *a1 = &Concurrency::details::_RefCounter::`vftable';
+  return result;
+}

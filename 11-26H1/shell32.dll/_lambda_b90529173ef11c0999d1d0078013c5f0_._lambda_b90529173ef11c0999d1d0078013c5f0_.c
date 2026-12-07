@@ -1,0 +1,21 @@
+/*
+ * XREFs of _lambda_b90529173ef11c0999d1d0078013c5f0_::_lambda_b90529173ef11c0999d1d0078013c5f0_
+ * Callers:
+ *     ?_InvokeContextMenuVerbOnSelectionWorker@CDefView@@AEAAJPEBDI@Z
+ * Callees:
+ *     <none>
+ */
+
+_QWORD *__fastcall lambda_b90529173ef11c0999d1d0078013c5f0_::_lambda_b90529173ef11c0999d1d0078013c5f0_(
+        _QWORD *a1,
+        __int64 a2,
+        __int64 a3,
+        _QWORD *a4,
+        __int64 a5)
+{
+  *a1 = a2;
+  a1[1] = a3;
+  a1[2] = *a4;
+  a1[3] = a5;
+  return a1;
+}

@@ -1,0 +1,17 @@
+/*
+ * XREFs of ?RemoveClient@CMouseGestureProvider@@UEAAJPEAUIGestureClient@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Remove@?$CTSimpleArray@PEAUIGestureClient@@$0PPPPPPPO@V?$CTPolicyCoTaskMem@PEAUIGestureClient@@@@V?$CSimpleArrayStandardCompareHelper@PEAUIGestureClient@@@@V?$CSimpleArrayStandardMergeHelper@PEAUIGestureClient@@@@@@QEAAJAEBQEAUIGestureClient@@PEA_K@Z
+ */
+
+__int64 __fastcall CMouseGestureProvider::RemoveClient(CMouseGestureProvider *this, struct IGestureClient *a2)
+{
+  struct IGestureClient *v3; // [rsp+38h] [rbp+10h] BYREF
+
+  v3 = a2;
+  return CTSimpleArray<IGestureClient *,4294967294,CTPolicyCoTaskMem<IGestureClient *>,CSimpleArrayStandardCompareHelper<IGestureClient *>,CSimpleArrayStandardMergeHelper<IGestureClient *>>::Remove(
+           (_QWORD *)this + 7,
+           &v3);
+}

@@ -1,0 +1,72 @@
+/*
+ * XREFs of ?SBPosFromPx@@YAHPEAUtagSBCALC@@H@Z
+ * Callers:
+ *     ?xxxMoveThumb@@YAXPEAUtagWND@@PEAUtagSBCALC@@H@Z
+ * Callees:
+ *     WPP_RECORDER_AND_TRACE_SF_ddddddd
+ */
+
+__int64 __fastcall SBPosFromPx(struct tagSBCALC *a1, int a2, __int64 a3)
+{
+  int v3; // r9d
+  unsigned int v4; // r15d
+  int v5; // ebx
+  char v6; // r12
+  char v7; // r13
+  __int64 UserSessionState; // rax
+  __int64 v10; // [rsp+20h] [rbp-88h]
+
+  v3 = *((_DWORD *)a1 + 15);
+  if ( a2 >= v3 )
+  {
+    a3 = *((unsigned int *)a1 + 14);
+    if ( a2 < (int)a3 + v3 )
+    {
+      v5 = *(_DWORD *)a1;
+      if ( (_DWORD)a3 )
+      {
+        v4 = v5
+           + EngMulDiv(*((_DWORD *)a1 + 1) - (*((_DWORD *)a1 + 2) != 0 ? *((_DWORD *)a1 + 2) - 1 : 0) - v5, a2 - v3, a3);
+      }
+      else
+      {
+        v4 = v5 - 1;
+      }
+    }
+    else
+    {
+      a2 = *((_DWORD *)a1 + 2) != 0 ? *((_DWORD *)a1 + 2) - 1 : 0;
+      v4 = *((_DWORD *)a1 + 1) - a2;
+    }
+  }
+  else
+  {
+    v4 = *(_DWORD *)a1;
+  }
+  v6 = 1;
+  if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+    || (WPP_GLOBAL_Control->Flags[0] & 0x100) == 0
+    || (v7 = 1, WPP_GLOBAL_Control->Level < 5u) )
+  {
+    v7 = 0;
+  }
+  if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED == &WPP_RECORDER_INITIALIZED
+    || !WPP_GLOBAL_Control->AutoLogVerboseEnabled )
+  {
+    v6 = 0;
+  }
+  if ( v7 || v6 )
+  {
+    UserSessionState = W32GetUserSessionState((_DWORD)WPP_GLOBAL_Control, a2, a3);
+    WPP_RECORDER_AND_TRACE_SF_ddddddd(
+      WPP_GLOBAL_Control->Logger,
+      v7,
+      v6,
+      *(void **)(UserSessionState + 70528),
+      v10,
+      9u,
+      0x22u,
+      (GUID *)&WPP_1931cd27b98d33c54990430e5bf97a9f_Traceguids);
+  }
+  return v4;
+}

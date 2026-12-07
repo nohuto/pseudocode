@@ -1,0 +1,58 @@
+/*
+ * XREFs of ?ReportInactive@FxInterrupt@@QEAAXE@Z
+ * Callers:
+ *     ?Disconnect@FxInterrupt@@QEAAJK@Z
+ *     imp_WdfInterruptReportInactive
+ * Callees:
+ *     ?FxVerifierDbgBreakPoint@@YAXPEAU_FX_DRIVER_GLOBALS@@@Z
+ *     _guard_dispatch_icall
+ *     WPP_IFR_SF_
+ *     WPP_IFR_SF_q
+ */
+
+void __fastcall FxInterrupt::ReportInactive(FxInterrupt *this, unsigned __int8 Internal)
+{
+  __int64 v3; // rcx
+  _FX_DRIVER_GLOBALS *v4; // rcx
+  unsigned __int16 m_ObjectSize; // ax
+  _FX_DRIVER_GLOBALS **p_m_Globals; // rbx
+  _FX_DRIVER_GLOBALS *m_Globals; // rcx
+  const void *_a1; // rdi
+  _IO_REPORT_INTERRUPT_ACTIVE_STATE_PARAMETERS parameters; // [rsp+30h] [rbp-18h] BYREF
+
+  v3 = *(_QWORD *)&this->m_DeviceBase[3].m_SpinLock.m_DbgFlagIsInitialized;
+  if ( Internal )
+  {
+    goto LABEL_2;
+  }
+  if ( !this->m_Connected || !this->m_Interrupt )
+  {
+    m_ObjectSize = this->m_ObjectSize;
+    p_m_Globals = &this->m_Globals;
+    m_Globals = this->m_Globals;
+    _a1 = (const void *)((unsigned __int64)this ^ 0xFFFFFFFFFFFFFFF8uLL);
+    if ( !m_ObjectSize )
+    {
+      _a1 = 0LL;
+    }
+    WPP_IFR_SF_q(m_Globals, 3u, 0xCu, 0xCu, (_GUID *)WPP_InterruptObjectKm_cpp_Traceguids, _a1);
+    v4 = *p_m_Globals;
+    goto LABEL_12;
+  }
+  if ( !*(_QWORD *)(v3 + 1176) )
+  {
+    WPP_IFR_SF_(this->m_Globals, 3u, 0xCu, 0xDu, (_GUID *)WPP_InterruptObjectKm_cpp_Traceguids);
+    v4 = this->m_Globals;
+LABEL_12:
+    FxVerifierDbgBreakPoint(v4);
+    return;
+  }
+LABEL_2:
+  if ( this->m_Active )
+  {
+    parameters.ConnectionContext.Generic = this->m_Interrupt;
+    *(_QWORD *)&parameters.Version = 4LL;
+    (*(void (__fastcall **)(_IO_REPORT_INTERRUPT_ACTIVE_STATE_PARAMETERS *))(v3 + 1176))(&parameters);
+    this->m_Active = 0;
+  }
+}

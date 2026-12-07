@@ -1,0 +1,61 @@
+/*
+ * XREFs of PopDeepSleepResiliencyPhaseAccountingBegin
+ * Callers:
+ *     PdcPoCurrentPdcPhase
+ *     PopDeepSleepResiliencyPhaseAccountingUpdate
+ * Callees:
+ *     KeAcquireSpinLockRaiseToDpc
+ *     KeQueryPerformanceCounter
+ *     KiRemoveSystemWorkPriorityKick
+ *     KxAcquireSpinLock
+ *     KxReleaseSpinLock
+ */
+
+void __fastcall PopDeepSleepResiliencyPhaseAccountingBegin(unsigned int a1, char a2)
+{
+  KIRQL v2; // di
+  bool i; // zf
+  int v6; // esi
+  unsigned __int8 CurrentIrql; // al
+  struct _KPRCB *CurrentPrcb; // r10
+  _DWORD *SchedulerAssist; // r9
+  int v10; // eax
+
+  v2 = 0;
+  if ( !a2 )
+  {
+    v2 = KeAcquireSpinLockRaiseToDpc(&PopDeepSleepDisengageReasonLock);
+    KxAcquireSpinLock(&PopCsResiliencyStatsLock);
+  }
+  dword_140C3CB7C |= a1;
+  for ( i = !_BitScanForward((unsigned int *)&v6, a1); !i; i = !_BitScanForward((unsigned int *)&v6, a1) )
+  {
+    a1 &= a1 - 1;
+    if ( ((1 << v6) & PopDeepSleepDisengageReasonMask) != 0 )
+    {
+      stru_140C3CB80[v6] = KeQueryPerformanceCounter(0LL);
+    }
+  }
+  if ( !a2 )
+  {
+    KxReleaseSpinLock((volatile signed __int64 *)&PopCsResiliencyStatsLock);
+    KxReleaseSpinLock((volatile signed __int64 *)&PopDeepSleepDisengageReasonLock);
+    if ( (_DWORD)KiIrqlFlags )
+    {
+      CurrentIrql = KeGetCurrentIrql();
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu && v2 <= 0xFu && CurrentIrql >= 2u )
+      {
+        CurrentPrcb = KeGetCurrentPrcb();
+        SchedulerAssist = CurrentPrcb->SchedulerAssist;
+        v10 = ~(unsigned __int16)(-1LL << (v2 + 1));
+        i = (v10 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v10;
+        if ( i )
+        {
+          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        }
+      }
+    }
+    __writecr8(v2);
+  }
+}

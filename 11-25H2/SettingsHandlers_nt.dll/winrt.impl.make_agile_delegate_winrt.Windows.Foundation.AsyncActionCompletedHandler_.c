@@ -1,0 +1,63 @@
+/*
+ * XREFs of ??$make_agile_delegate@UAsyncActionCompletedHandler@Foundation@Windows@winrt@@@impl@winrt@@YA?AUAsyncActionCompletedHandler@Foundation@Windows@1@AEBU2341@@Z
+ * Callers:
+ *     ?Completed@?$promise_base@Upromise_type@?$coroutine_traits@UIAsyncAction@Foundation@Windows@winrt@@PEAVLockScreenWidgetPackageHelperBase@@Uhstring@4@U64@UPackageVersion@ApplicationModel@34@V?$function@$$A6AXAEBUAppInstallItem@InstallControl@Preview@Store@ApplicationModel@Windows@winrt@@@Z@std@@V9std@@@experimental@std@@UIAsyncAction@Foundation@Windows@winrt@@X@impl@winrt@@QEAAXAEBUAsyncActionCompletedHandler@Foundation@Windows@3@@Z
+ * Callees:
+ *     ??$?0V_lambda_16e90beb890bb5a0f3e760349136ba81_@@@AsyncActionCompletedHandler@Foundation@Windows@winrt@@QEAA@V_lambda_16e90beb890bb5a0f3e760349136ba81_@@@Z
+ *     ?InternalAddRef@?$ComPtr@UIExtensionListItem@@@WRL@Microsoft@@IEBAXXZ
+ *     ?unconditional_release_ref@?$com_ptr@Utype@?$abi@UIUnknown@Foundation@Windows@winrt@@X@impl@winrt@@@winrt@@AEAAXXZ
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     WINRT_IMPL_RoGetAgileReference
+ */
+
+__int64 *__fastcall winrt::impl::make_agile_delegate<winrt::Windows::Foundation::AsyncActionCompletedHandler>(
+        __int64 *a1,
+        IUnknown **a2)
+{
+  IUnknown *v4; // rcx
+  IAgileReference *v5; // rax
+  IAgileReference *v7; // [rsp+20h] [rbp-40h] BYREF
+  IID v8; // [rsp+28h] [rbp-38h]
+  __int64 v9; // [rsp+38h] [rbp-28h] BYREF
+  IAgileReference *ppAgileReference; // [rsp+40h] [rbp-20h] BYREF
+  IID riid; // [rsp+48h] [rbp-18h] BYREF
+
+  v4 = *a2;
+  if ( *a2
+    && (v9 = 0LL,
+        ((void (__fastcall *)(IUnknown *, __int64 *, __int64 *))v4->lpVtbl->QueryInterface)(
+          v4,
+          &winrt::impl::guid_v<winrt::impl::IAgileObject>,
+          &v9),
+        v9) )
+  {
+    winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref(&v9);
+    *a1 = (__int64)*a2;
+    Microsoft::WRL::ComPtr<IExtensionListItem>::InternalAddRef(a1);
+  }
+  else
+  {
+    riid = (IID)winrt::impl::guid_v<winrt::Windows::Foundation::AsyncActionCompletedHandler>;
+    ppAgileReference = 0LL;
+    WINRT_IMPL_RoGetAgileReference(AGILEREFERENCE_DEFAULT, &riid, *a2, &ppAgileReference);
+    v5 = ppAgileReference;
+    if ( ppAgileReference )
+    {
+      ppAgileReference = 0LL;
+      v7 = v5;
+      v8 = riid;
+      winrt::Windows::Foundation::AsyncActionCompletedHandler::AsyncActionCompletedHandler(a1, (__int64)&v7);
+    }
+    else
+    {
+      *a1 = (__int64)*a2;
+      Microsoft::WRL::ComPtr<IExtensionListItem>::InternalAddRef(a1);
+    }
+    if ( ppAgileReference )
+    {
+      winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref((__int64 *)&ppAgileReference);
+    }
+  }
+  return a1;
+}

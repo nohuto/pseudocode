@@ -1,0 +1,44 @@
+/*
+ * XREFs of ?PinContentRotation@DMMVIDPNPRESENTPATH@@QEAAJW4_D3DKMDT_VIDPN_PRESENT_PATH_ROTATION@@@Z
+ * Callers:
+ *     ??0DMMVIDPNPRESENTPATH@@QEAA@PEAVDMMVIDPNSOURCE@@PEAVDMMVIDPNTARGET@@AEBU_D3DKMDT_VIDPN_PRESENT_PATH@@@Z
+ *     ?CommitVidPnOnAdapter@VIDPN_MGR@@AEAAJKW4_DMM_CLIENT_TYPE@@QEBVDMMVIDPN@@KPEAU_DXGK_SET_TIMING_PATH_INFO@@PEAIPEAUD3DKMT_VIDPN_SOURCE_MASKS@@AEAK3PEAU_DXGK_SET_TIMING_RESULTS@@PEAVDXGDEVICE@@PEAVCOREDEVICEACCESS@@E@Z
+ *     ?PinPathContentRotation@DXGDMM_VIDPNTOPOLOGY_INTERFACE_V1_IMPL@@YAJPEAUD3DKMDT_HVIDPNTOPOLOGY__@@IIW4_D3DKMDT_VIDPN_PRESENT_PATH_ROTATION@@_N@Z
+ *     ?PinPathContentRotation@VIDPN_MGR@@QEBAJQEAVDMMVIDPNPRESENTPATH@@W4_D3DKMDT_VIDPN_PRESENT_PATH_ROTATION@@_N@Z
+ * Callees:
+ *     ?IsFunctionalContentRotationType@DMMVIDPNPRESENTPATH@@SAEW4_D3DKMDT_VIDPN_PRESENT_PATH_ROTATION@@@Z
+ *     ?IsRotationTransformationSupported@DMMVIDPNPRESENTPATH@@QEBAEW4_D3DKMDT_VIDPN_PRESENT_PATH_ROTATION@@@Z
+ */
+
+__int64 __fastcall DMMVIDPNPRESENTPATH::PinContentRotation(DMMVIDPNPRESENTPATH *this, unsigned int a2)
+{
+  __int64 v2; // rdi
+  __int64 result; // rax
+
+  v2 = (int)a2;
+  if ( !DMMVIDPNPRESENTPATH::IsFunctionalContentRotationType(a2) )
+  {
+    WdLogSingleEntry3(
+      2LL,
+      v2,
+      *(unsigned int *)(*((_QWORD *)this + 11) + 24LL),
+      *(unsigned int *)(*((_QWORD *)this + 12) + 24LL));
+    WdLogGlobalForLineNumber = 780;
+  }
+  if ( DMMVIDPNPRESENTPATH::IsRotationTransformationSupported(this, v2) )
+  {
+    *((_DWORD *)this + 29) = v2;
+    return 0LL;
+  }
+  else
+  {
+    WdLogSingleEntry3(
+      3LL,
+      v2,
+      *(unsigned int *)(*((_QWORD *)this + 11) + 24LL),
+      *(unsigned int *)(*((_QWORD *)this + 12) + 24LL));
+    result = 3223192326LL;
+    WdLogGlobalForLineNumber = 788;
+  }
+  return result;
+}

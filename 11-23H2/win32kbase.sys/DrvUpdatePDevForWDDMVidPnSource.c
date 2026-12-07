@@ -1,0 +1,45 @@
+/*
+ * XREFs of ?DrvUpdatePDevForWDDMVidPnSource@@YAXPEAU_LUID@@I@Z
+ * Callers:
+ *     ?DxgkEngSetDisplayModeCallback@@YAJU_LUID@@I@Z
+ * Callees:
+ *     ??$hdevEnumerate@$00@@YAPEAUHDEV__@@PEAU0@@Z
+ *     ?bLddmDriver@PDEVOBJ@@QEBAHXZ
+ *     ?DrvUpdatePDevForWDDMDevice@@YAXVPDEVOBJ@@@Z
+ *     ?pAdapterLuid@PDEVOBJ@@QEAAPEAU_LUID@@XZ
+ */
+
+void __fastcall DrvUpdatePDevForWDDMVidPnSource(struct _LUID *a1, int a2)
+{
+  struct PDEV **i; // rcx
+  struct PDEV *v5; // rax
+  __int64 v6; // rbx
+  int v7; // r8d
+  struct _LUID *v8; // rax
+  struct PDEV *v9; // [rsp+40h] [rbp+18h] BYREF
+
+  for ( i = 0LL; ; i = (struct PDEV **)v6 )
+  {
+    v5 = hdevEnumerate<1>(i);
+    v6 = (__int64)v5;
+    if ( !v5 )
+    {
+      break;
+    }
+    v7 = *((_DWORD *)v5 + 10) & 0x20401;
+    v9 = v5;
+    if ( v7 == 1 )
+    {
+      if ( (unsigned int)PDEVOBJ::bLddmDriver((PDEVOBJ *)&v9) )
+      {
+        v8 = PDEVOBJ::pAdapterLuid((PDEVOBJ *)&v9);
+        if ( v8->LowPart == a1->LowPart
+          && v8->HighPart == a1->HighPart
+          && *(_DWORD *)(*(_QWORD *)(v6 + 2552) + 248LL) == a2 )
+        {
+          DrvUpdatePDevForWDDMDevice(v6);
+        }
+      }
+    }
+  }
+}

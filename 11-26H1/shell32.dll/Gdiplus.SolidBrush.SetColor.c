@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?SetColor@SolidBrush@Gdiplus@@QEAA?AW4Status@2@AEBVColor@2@@Z
+ * Callers:
+ *     ?_DrawPie@@YAXPEAVGraphics@Gdiplus@@PEBUtagRECT@@IIMPEBK@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall Gdiplus::SolidBrush::SetColor(__int64 a1, unsigned int *a2)
+{
+  __int64 result; // rax
+
+  result = GdipSetSolidFillColor(*(_QWORD *)(a1 + 8), *a2);
+  if ( (_DWORD)result )
+  {
+    *(_DWORD *)(a1 + 16) = result;
+  }
+  return result;
+}

@@ -1,0 +1,169 @@
+/*
+ * XREFs of WfpPoolFree
+ * Callers:
+ *     AleAbortConnectionWorkQueueRoutine
+ *     AleAcceptRedirectRecordFree
+ *     AlepCreateRedirectCallbackContext
+ *     AlepDestroyRedirectCallbackContext
+ *     AlepFreeCloneAcceptRedirectLayerData
+ *     AlepFreeCloneBindRedirectLayerData
+ *     AlepFreeCloneConnectRedirectLayerData
+ *     AlepInitializeProxyMapping
+ *     AlepReleaseBindRequestInspectContext
+ *     AlepReleaseConnectRequestInspectContext
+ *     AlepReleseBindRedirectLayerData
+ *     AlepReleseConnectRedirectLayerData
+ *     AleRedirectRecordFree
+ *     AleReleaseEndpointLock
+ *     AleReleseDeactivateNotifyContext
+ *     AleRequestTcpConnectionAbort
+ *     CheckAcceptBypass
+ *     FindPermittedPorts
+ *     IndicateDropAudit
+ *     InetInspectReceiveTcpDatagram
+ *     InitializeEndpointContextFromParentContext
+ *     IppInspectLocalDatagramsOut
+ *     IPSecAddOutboundSaHndlr
+ *     IPsecDestroyAleDiscardState
+ *     IPSecDestroySa
+ *     IPsecFwAddFlowContext
+ *     IPsecFwDereferenceFlowContext
+ *     IPsecFwFlowEventCallback
+ *     IPSecInitializePacketBatchQueue
+ *     IPsecInitializePerProcPacketQueuesList
+ *     IPSecInitializeSchedulerModule
+ *     IPsecProcessAllBatchingQueuesForCurrentProcessor
+ *     IPSecResponderCreateSPIHndlr
+ *     IPSecShutdownPacketProcessingModule
+ *     IPSecShutdownSchedulerModule
+ *     IPSecUpdateLarvalInboundSaHndlr
+ *     LruCleanupDpcRoutine
+ *     MIDL_user_free
+ *     NlShimCacheMatchedFwLayerFilterList
+ *     NLShimDereferenceFwLayerCache
+ *     NlShimForwardFlowEventCallback
+ *     ReadExemptPortRangeList
+ *     SetFirewallAuditMetadata
+ *     TcpCleanupEndpointWorkQueueRoutine
+ *     TcpCleanupTcbWorkQueueRoutine
+ *     TcpShutdownTcb
+ *     TcpTcbCarefulDatagram
+ *     TlShimCacheMatchedFilterList
+ *     TlShimInjectRedirectedPacket
+ *     TlShimInjectRedirectedPacketComplete
+ *     TlShimOptionalReauthorizeConnection
+ *     TlShimReleaseLayerCache
+ *     UdpCloseEndpoint
+ *     WfpAleAuditEvent
+ *     WfpAleAuthorizeAccept
+ *     WfpAleAuthorizeAcceptComplete
+ *     WfpAleAuthorizeConnect
+ *     WfpAleAuthorizeConnectComplete
+ *     WfpAleAuthorizeListen
+ *     WfpAleAuthorizePromiscuousMode
+ *     WfpAleAuthorizeRAW
+ *     WfpAleAuthorizeReceive
+ *     WfpAleAuthorizeSend
+ *     WfpAleCancelEndpointDeleteNotification
+ *     WfpAleCaptureTokenIdByHandle
+ *     WfpAleCopyPeerTokenInfoToTupleIPsecState
+ *     WfpAleDecrementWaitRef
+ *     WfpAleDestroyTupleEntry
+ *     WfpAleDisableWaitRef
+ *     WfpAleEndpointDeactivationHandler
+ *     WfpAleExtractExplicitCredentials
+ *     WfpAleFastUdpInspection
+ *     WfpAleFree
+ *     WfpAleFreeCredentialInformation
+ *     WfpAleFreeMarshaledFqbnValue
+ *     WfpAleFreeRemoteEndpoint
+ *     WfpAleFreeTokenInformation
+ *     WfpAleInitializeEndpointHandleTable
+ *     WfpAleInitializeProcessNotification
+ *     WfpAleInitializeRemoteEndpointPartition
+ *     WfpAleInsertRemoteEndpoint
+ *     WfpAlepAuthorizeAccept
+ *     WfpAlepAuthorizeConnect
+ *     WfpAlepAuthorizeOrClassifyListen
+ *     WfpAlepAuthorizeOrClassifyPort
+ *     WfpAlepAuthorizeReceive
+ *     WfpAlepAuthorizeSend
+ *     WfpAlepAuthorizeSendSecureCompletion
+ *     WfpAlepCopyCredentialData
+ *     WfpAlepCopyPeerTokenInformation
+ *     WfpAlepDeactivateFilters
+ *     WfpAlepDeleteEntryFromTable
+ *     WfpAlepEndpointCleanup
+ *     WfpAlepFlowEstablishedNotification
+ *     WfpAlepFreePeerTokenInformation
+ *     WfpAlepFreeRemoteEndpointsForEndpointContext
+ *     WfpAlepNotifyEndpointDeletion
+ *     WfpAlepProcessInformationCleanup
+ *     WfpAlepReauthorizeInboundConnection
+ *     WfpAlepSecureSocketAddComplete
+ *     WfpAlepSetSecurity
+ *     WfpAlepTokenInformationCleanup
+ *     WfpAleRequestEndpointDeleteNotification
+ *     WfpAleSetOrClearPeerTokenInformation
+ *     WfpAleStreamLayerChanged
+ *     WfpAleUninitializeEndpointHandleTable
+ *     WfpAleUninitializeRemoteEndpointPartition
+ *     WfpAllowBfeGenericAll
+ *     WfpAppTriggerPerformUpcall
+ *     WfpCreateNrptEventSD
+ *     WfpCreateProcessNotifyRoutine
+ *     WfpDerefOrderEntry
+ *     WfpDestroyAppSidTable
+ *     WfpDestroyFilePathTable
+ *     WfpDestroyNextHopCtxt
+ *     WfpDestroyNexthopIfMap
+ *     WfpFreeAppSidEntry
+ *     WfpFreeFilePathEntry
+ *     WfpFreeRioAppId
+ *     WfpFreeSecurityDescriptorEntry
+ *     WfpFreeTemporaryAleEndpoint
+ *     WfpFreeTriggerTimeEntries
+ *     WfpHistogramCreate
+ *     WfpHistogramDelete
+ *     WfpIncrementTriggerCountAndQ
+ *     WfpIpAddressCheckAndAdd
+ *     WfpIpAddressCheckAndDelete
+ *     WfpLookupFilePathTableAndUpdateCount
+ *     WfpLookupSecurityDescriptorAndUpdateCount
+ *     WfpLookupSidTableAndUpdateCount
+ *     WfpNrptSDFree
+ *     WfpProcessInTransportStackIndication
+ *     WfpProcessOutTransportStackIndication
+ *     WfpRegNotifyDestroy
+ *     WfpRemoveVpnSecurityDescriptorTrigger
+ *     WfpSetVpnTriggerFilePaths
+ *     WfpSetVpnTriggerSecurityDescriptor
+ *     WfpSetVpnTriggerSids
+ *     WfpTlShimInspectRecvTcpDatagram
+ *     WfpTlShimInspectSendTcpDatagram
+ *     WfpVpnCalloutClassifyV4
+ *     WfpVpnCalloutClassifyV6
+ *     WfpVpnHandleFlowDelete
+ *     WfpVpnInitNrptTriggers
+ *     WfpVpnNrptTriggerHandlerThread
+ *     WfpVpnQueueDisconnectWorkItem
+ *     WfpVpnSetStateDisconnected
+ *     WfpVpnUninitNrptTriggerInternal
+ * Callees:
+ *     <none>
+ */
+
+unsigned __int64 __fastcall WfpPoolFree(void **a1)
+{
+  void *v2; // rcx
+  unsigned __int64 result; // rax
+
+  v2 = *a1;
+  if ( v2 )
+  {
+    ExFreePoolWithTag(v2, 0);
+  }
+  result = 0xBADBADFABADBADFAuLL;
+  *a1 = (void *)0xBADBADFABADBADFALL;
+  return result;
+}

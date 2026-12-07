@@ -1,0 +1,30 @@
+/*
+ * XREFs of ??0?$_CancellationTokenCallback@V_lambda_be3e5d9dce35d2c8dbfa8485373731d5_@@@details@Concurrency@@QEAA@AEBV_lambda_be3e5d9dce35d2c8dbfa8485373731d5_@@@Z
+ * Callers:
+ *     ?_RegisterCancellation@_Task_impl_base@details@Concurrency@@QEAAXV?$weak_ptr@U_Task_impl_base@details@Concurrency@@@std@@@Z
+ * Callees:
+ *     ??0?$weak_ptr@VCAppThumbnailWindow@@@std@@QEAA@AEBV01@@Z
+ */
+
+__int64 __fastcall Concurrency::details::_CancellationTokenCallback<_lambda_be3e5d9dce35d2c8dbfa8485373731d5_>::_CancellationTokenCallback<_lambda_be3e5d9dce35d2c8dbfa8485373731d5_>(
+        __int64 a1,
+        _QWORD *a2)
+{
+  *(_QWORD *)a1 = &Concurrency::details::_RefCounter::`vftable';
+  *(_DWORD *)(a1 + 8) = 1;
+  *(_QWORD *)a1 = &Concurrency::details::_CancellationTokenRegistration::`vftable';
+  *(_DWORD *)(a1 + 16) = 3;
+  _Cnd_init_in_situ((_Cnd_t)(a1 + 24));
+  *(_DWORD *)(a1 + 96) = 0;
+  *(_DWORD *)(a1 + 100) = 0;
+  *(_QWORD *)(a1 + 104) = 0LL;
+  *(_QWORD *)(a1 + 112) = 0LL;
+  *(_DWORD *)(a1 + 120) = 0;
+  *(_DWORD *)(a1 + 124) = 0;
+  _Mtx_init_in_situ((_Mtx_t)(a1 + 96), 2);
+  *(_QWORD *)(a1 + 136) = 0LL;
+  *(_QWORD *)a1 = &Concurrency::details::_CancellationTokenCallback<_lambda_be3e5d9dce35d2c8dbfa8485373731d5_>::`vftable';
+  *(_BYTE *)(a1 + 128) = 0;
+  std::weak_ptr<CAppThumbnailWindow>::weak_ptr<CAppThumbnailWindow>((_QWORD *)(a1 + 144), a2);
+  return a1;
+}

@@ -1,0 +1,71 @@
+/*
+ * XREFs of SystemSettings::DataModel::_dynamic_atexit_destructor_for__liveCaptionsStateWatcher__
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z
+ *     ?_Adjust_manually_vector_aligned@std@@YAXAEAPEAXAEA_K@Z
+ */
+
+int SystemSettings::DataModel::_dynamic_atexit_destructor_for__liveCaptionsStateWatcher__()
+{
+  char *v0; // rcx
+  void *v1; // rcx
+  _QWORD **v2; // rcx
+  _QWORD *v3; // rcx
+  _QWORD *v4; // rbx
+  char *v5; // rcx
+  int result; // eax
+  unsigned __int64 v7; // [rsp+30h] [rbp+8h] BYREF
+  void *Block; // [rsp+38h] [rbp+10h] BYREF
+
+  if ( qword_18041A348 )
+  {
+    CoDecrementMTAUsage(qword_18041A348);
+    qword_18041A348 = 0LL;
+  }
+  v0 = (char *)qword_18041A338;
+  qword_18041A338 = 0LL;
+  if ( (unsigned __int64)(v0 - 1) <= 0xFFFFFFFFFFFFFFFDuLL )
+  {
+    CloseHandle(v0);
+  }
+  DeleteCriticalSection(&stru_18041A310);
+  DeleteCriticalSection(&stru_18041A2E0);
+  v1 = (void *)xmmword_18041A2B0;
+  if ( (_QWORD)xmmword_18041A2B0 )
+  {
+    Block = (void *)xmmword_18041A2B0;
+    v7 = (qword_18041A2C0 - xmmword_18041A2B0) & 0xFFFFFFFFFFFFFFF8uLL;
+    if ( v7 >= 0x1000 )
+    {
+      std::_Adjust_manually_vector_aligned(&Block, &v7);
+      v1 = Block;
+    }
+    operator delete(v1);
+    qword_18041A2C0 = 0LL;
+    xmmword_18041A2B0 = 0LL;
+  }
+  v2 = (_QWORD **)qword_18041A2A0;
+  **((_QWORD **)qword_18041A2A0 + 1) = 0LL;
+  v3 = *v2;
+  if ( v3 )
+  {
+    do
+    {
+      v4 = (_QWORD *)*v3;
+      operator delete(v3);
+      v3 = v4;
+    }
+    while ( v4 );
+  }
+  operator delete(qword_18041A2A0);
+  v5 = (char *)qword_18041A280;
+  qword_18041A280 = 0LL;
+  result = (_DWORD)v5 - 1;
+  if ( (unsigned __int64)(v5 - 1) <= 0xFFFFFFFFFFFFFFFDuLL )
+  {
+    return CloseHandle(v5);
+  }
+  return result;
+}

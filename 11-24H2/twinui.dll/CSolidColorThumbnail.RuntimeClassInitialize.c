@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?RuntimeClassInitialize@CSolidColorThumbnail@@QEAAJKAEBUtagSIZE@@PEAUIDCompThumbnailParent@@PEAUISwitchThumbnailDeviceManager@@PEAUISwitchThumbnailFactory@@@Z
+ * Callers:
+ *     ??$MakeAndInitialize@VCSolidColorThumbnail@@V1@AEAKAEBUtagSIZE@@AEAPEAUIDCompThumbnailParent@@AEAPEAUISwitchThumbnailDeviceManager@@AEAPEAUISwitchThumbnailFactory@@@Details@WRL@Microsoft@@YAJPEAPEAVCSolidColorThumbnail@@AEAKAEBUtagSIZE@@AEAPEAUIDCompThumbnailParent@@AEAPEAUISwitchThumbnailDeviceManager@@AEAPEAUISwitchThumbnailFactory@@@Z
+ * Callees:
+ *     ??$?4UIDCompositionDesktopDevicePartner@@@?$ComPtr@UIDCompositionDesktopDevice@@@WRL@Microsoft@@QEAAAEAV012@PEAUIDCompositionDesktopDevicePartner@@@Z
+ *     ?_CreateVisual@CSolidColorThumbnail@@AEAAJKAEBUtagSIZE@@@Z
+ *     ?RuntimeClassInitialize@CDCompAbstractThumbnail@@IEAAJAEBUtagSIZE@@PEAUIDCompThumbnailParent@@PEAUISwitchThumbnailDeviceManager@@PEAUISwitchThumbnailFactory@@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CSolidColorThumbnail::RuntimeClassInitialize(
+        __m128i *this,
+        int a2,
+        const struct tagSIZE *a3,
+        struct IDCompThumbnailParent *a4,
+        struct ISwitchThumbnailDeviceManager *a5,
+        struct ISwitchThumbnailFactory *a6)
+{
+  __int64 v10; // rax
+  __int64 result; // rax
+
+  this[27].m128i_i8[8] = 0;
+  v10 = (*(__int64 (__fastcall **)(struct ISwitchThumbnailDeviceManager *))(*(_QWORD *)a5 + 80LL))(a5);
+  Microsoft::WRL::ComPtr<IDCompositionDesktopDevice>::operator=<IDCompositionDesktopDevicePartner>(
+    &this[29].m128i_i64[1],
+    v10);
+  result = CSolidColorThumbnail::_CreateVisual((CSolidColorThumbnail *)this, a2, a3);
+  if ( (int)result >= 0 )
+  {
+    return CDCompAbstractThumbnail::RuntimeClassInitialize(this, a3, a4, a5, a6);
+  }
+  return result;
+}

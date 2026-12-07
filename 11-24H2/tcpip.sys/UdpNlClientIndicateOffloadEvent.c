@@ -1,0 +1,12 @@
+/*
+ * XREFs of UdpNlClientIndicateOffloadEvent
+ * Callers:
+ *     <none>
+ * Callees:
+ *     UdpOffloadEventInterface
+ */
+
+void __fastcall UdpNlClientIndicateOffloadEvent(__int64 a1, int a2, __int64 a3, unsigned int a4)
+{
+  UdpOffloadEventInterface(*(_QWORD *)(a1 + 8), a2, a3, a4);
+}

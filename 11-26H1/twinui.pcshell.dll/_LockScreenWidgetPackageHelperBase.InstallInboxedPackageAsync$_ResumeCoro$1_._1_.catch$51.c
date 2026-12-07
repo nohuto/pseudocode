@@ -1,0 +1,35 @@
+/*
+ * XREFs of _LockScreenWidgetPackageHelperBase::InstallInboxedPackageAsync$_ResumeCoro$1_::_1_::catch$51
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$test_data_control@V?$merged_data@U_tip_InboxedAppInstallerTest@@U1@@details@tip2@@@tip2@@QEAA@XZ
+ *     ?close@?$test_data_control@V?$merged_data@U_tip_InboxedAppInstallerTest@@U1@@details@tip2@@@tip2@@QEAAXXZ
+ *     ?data@?$tip_test@V?$merged_data@U_tip_InboxedAppInstallerTest@@U1@@details@tip2@@@tip2@@QEAA?AV?$test_data_control@V?$merged_data@U_tip_InboxedAppInstallerTest@@U1@@details@tip2@@@2@XZ
+ *     ?to_hresult@winrt@@YA?AUhresult@1@XZ
+ */
+
+__int64 __fastcall LockScreenWidgetPackageHelperBase::InstallInboxedPackageAsync__ResumeCoro_1_::_1_::catch_51(
+        __int64 a1,
+        __int64 a2)
+{
+  __int64 v3; // rbx
+  _DWORD *v4; // rax
+  __int64 v5; // rcx
+  __int64 v6; // rax
+
+  v3 = *(_QWORD *)(a2 + 48);
+  tip2::tip_test<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>>::data(
+    (volatile signed __int32 **)(v3 + 16),
+    (__int64 *)(v3 + 320));
+  v4 = winrt::to_hresult((_DWORD *)(v3 + 328));
+  v5 = *(_QWORD *)(v3 + 320);
+  *(_QWORD *)(a2 + 64) = v5;
+  *(_DWORD *)(v5 + 280) = *v4;
+  v6 = *(_QWORD *)(v3 + 320);
+  *(_QWORD *)(a2 + 64) = v6;
+  *(_DWORD *)(v6 + 284) = 9;
+  tip2::test_data_control<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>>::close((volatile signed __int32 **)(v3 + 320));
+  tip2::test_data_control<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>>::~test_data_control<tip2::details::merged_data<_tip_InboxedAppInstallerTest,_tip_InboxedAppInstallerTest>>((volatile signed __int32 **)(v3 + 320));
+  return 0LL;
+}

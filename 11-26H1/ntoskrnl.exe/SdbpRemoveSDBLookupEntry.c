@@ -1,0 +1,26 @@
+/*
+ * XREFs of SdbpRemoveSDBLookupEntry
+ * Callers:
+ *     SdbpCleanupUserSDBCache
+ * Callees:
+ *     AslFree
+ */
+
+void __fastcall SdbpRemoveSDBLookupEntry(__int64 a1, __int64 *a2)
+{
+  if ( (__int64 *)a2[1] == a2 )
+  {
+    *(_QWORD *)(a1 + 576) = 0LL;
+  }
+  else
+  {
+    if ( *(__int64 **)(a1 + 576) == a2 )
+    {
+      *(_QWORD *)(a1 + 576) = *a2;
+    }
+    *(_QWORD *)a2[1] = *a2;
+    a1 = *a2;
+    *(_QWORD *)(*a2 + 8) = a2[1];
+  }
+  AslFree(a1, a2);
+}

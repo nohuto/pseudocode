@@ -1,0 +1,22 @@
+/*
+ * XREFs of KiInitializePriorityState
+ * Callers:
+ *     KiAssignSubNodeSharedReadyQueues
+ *     KiStartIdleThread
+ * Callees:
+ *     KiQueryEffectivePriorityThread
+ */
+
+char __fastcall KiInitializePriorityState(_BYTE *a1, struct _KPRCB *a2, __int64 a3)
+{
+  char EffectivePriorityThread; // al
+  char v6; // r9
+  char result; // al
+
+  EffectivePriorityThread = KiQueryEffectivePriorityThread(a3, a2);
+  v6 = EffectivePriorityThread ^ *a1;
+  result = EffectivePriorityThread & 0x7F;
+  *a1 ^= v6 & 0x7F;
+  *a1 = result | ((unsigned __int8)(*(_DWORD *)(a3 + 120) >> 1) << 7);
+  return result;
+}

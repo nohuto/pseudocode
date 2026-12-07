@@ -1,0 +1,45 @@
+/*
+ * XREFs of Concurrency::task_unsigned_char_::_InitialTaskHandle_void__lambda_df74089869ae7ecb512fdcb150aae3e8__Concurrency::details::_TypeSelectorNoAsync_::_Init
+ * Callers:
+ *     Concurrency::details::_PPLTaskHandle_unsigned_char_Concurrency::task_unsigned_char_::_InitialTaskHandle_void__lambda_df74089869ae7ecb512fdcb150aae3e8__Concurrency::details::_TypeSelectorNoAsync__Concurrency::details::_TaskProcHandle_::invoke
+ * Callees:
+ *     ??R?$_Func_class@_N$$V@std@@QEBA_NXZ
+ *     ?_FinalizeAndRunContinuations@?$_Task_impl@E@details@Concurrency@@QEAAXE@Z
+ *     ?_Perform@?$_Init_func_transformer@X@Concurrency@@SA?AV?$function@$$A6AEXZ@std@@V?$function@$$A6AXXZ@4@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     std::_Func_impl_no_alloc__lambda_df74089869ae7ecb512fdcb150aae3e8__void_::_Func_impl_no_alloc__lambda_df74089869ae7ecb512fdcb150aae3e8__void___lambda_df74089869ae7ecb512fdcb150aae3e8__const_&_0_
+ */
+
+// Hidden C++ exception states: #wind=3
+void __fastcall Concurrency::task_unsigned_char_::_InitialTaskHandle_void__lambda_df74089869ae7ecb512fdcb150aae3e8__Concurrency::details::_TypeSelectorNoAsync_::_Init(
+        __int64 a1)
+{
+  Concurrency::details::_Task_impl_base *v2; // rsi
+  _QWORD *v3; // rdi
+  char v4; // bp
+  __int64 v5; // rdx
+  _QWORD *v6; // rcx
+  _QWORD v7[7]; // [rsp+20h] [rbp-98h] BYREF
+  _QWORD *v8; // [rsp+58h] [rbp-60h]
+  _QWORD v9[11]; // [rsp+60h] [rbp-58h] BYREF
+  __int64 v10; // [rsp+D0h] [rbp+18h]
+
+  v2 = *(Concurrency::details::_Task_impl_base **)(a1 + 8);
+  v8 = 0LL;
+  v8 = std::_Func_impl_no_alloc__lambda_df74089869ae7ecb512fdcb150aae3e8__void_::_Func_impl_no_alloc__lambda_df74089869ae7ecb512fdcb150aae3e8__void___lambda_df74089869ae7ecb512fdcb150aae3e8__const___0_(
+         v7,
+         (_QWORD *)(a1 + 24));
+  v3 = Concurrency::_Init_func_transformer<void>::_Perform(v9, (__int64)v7);
+  v10 = *(_QWORD *)(a1 + 8) + 256LL;
+  Concurrency::details::_TaskEventLogger::_LogWorkItemStarted(v10);
+  v4 = std::_Func_class<bool,>::operator()((__int64)v3);
+  Concurrency::details::_TaskEventLogger::_LogWorkItemCompleted(v10);
+  v6 = (_QWORD *)v3[7];
+  if ( v6 )
+  {
+    LOBYTE(v5) = v6 != v3;
+    (*(void (__fastcall **)(_QWORD *, __int64))(*v6 + 32LL))(v6, v5);
+    v3[7] = 0LL;
+  }
+  Concurrency::details::_Task_impl<unsigned char>::_FinalizeAndRunContinuations(v2, v4);
+}

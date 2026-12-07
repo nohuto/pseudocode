@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?CFolderItems_Create@@YAJPEAVCFolder@@HPEAPEAUFolderItems@@@Z
+ * Callers:
+ *     ?Items@CFolder@@UEAAJPEAPEAUFolderItems@@@Z
+ *     ?SelectedItems@CShellFolderView@@UEAAJPEAPEAUFolderItems@@@Z
+ * Callees:
+ *     ??0CFolderItems@@QEAA@PEAVCFolder@@H@Z
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ?Release@CFolderItems@@UEAAKXZ
+ */
+
+__int64 __fastcall CFolderItems_Create(struct CFolder *a1, __int64 a2, struct FolderItems **ppv)
+{
+  unsigned int v5; // ebx
+  CFolderItems *v6; // rax
+  CFolderItems *v7; // rax
+  CFolderItems *v8; // rdi
+
+  *ppv = 0LL;
+  v5 = -2147024882;
+  v6 = (CFolderItems *)operator new(0x80uLL, (const struct std::nothrow_t *)&std::nothrow);
+  if ( v6 )
+  {
+    v7 = CFolderItems::CFolderItems(v6, a1);
+    v8 = v7;
+    if ( v7 )
+    {
+      v5 = QISearch(v7, &stru_180627710, &GUID_744129e0_cbe5_11ce_8350_444553540000, (void **)ppv);
+      CFolderItems::Release(v8);
+    }
+  }
+  return v5;
+}

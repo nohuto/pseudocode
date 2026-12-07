@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?SetActivateOnHoverTimeout@DataModel@SystemSettings@@YAJK@Z
+ * Callers:
+ *     ?SetValue@CWindowTrackingSetting@DataModel@SystemSettings@@UEAAJ_N@Z
+ *     ?SetValue@CWindowTrackingTime@DataModel@SystemSettings@@EEAAJK@Z
+ * Callees:
+ *     ?Return_GetLastError@in1diag3@details@wil@@YAJPEAXIPEBD@Z
+ */
+
+__int64 __fastcall SystemSettings::DataModel::SetActivateOnHoverTimeout(SystemSettings::DataModel *this)
+{
+  const char *v1; // r9
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  if ( SystemParametersInfoW(0x2003u, 0, (PVOID)(unsigned __int16)this, 1u) )
+  {
+    return 0LL;
+  }
+  else
+  {
+    return wil::details::in1diag3::Return_GetLastError(
+             retaddr,
+             (void *)0xB23,
+             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\mouseaid.cpp",
+             v1);
+  }
+}

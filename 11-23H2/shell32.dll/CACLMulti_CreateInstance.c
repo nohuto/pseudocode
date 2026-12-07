@@ -1,0 +1,36 @@
+/*
+ * XREFs of CACLMulti_CreateInstance
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??2@YAPEAX_K@Z
+ *     ?Release@CACLMulti@@UEAAKXZ
+ */
+
+__int64 __fastcall CACLMulti_CreateInstance(__int64 a1, const IID *a2, void **a3)
+{
+  CACLMulti *v5; // rax
+  CACLMulti *v6; // rbx
+  unsigned int v7; // edi
+
+  *a3 = 0LL;
+  v5 = (CACLMulti *)operator new(0x40uLL);
+  v6 = v5;
+  if ( v5 )
+  {
+    *((_QWORD *)v5 + 7) = 0LL;
+    *(_QWORD *)v5 = &CACLMulti::`vftable'{for `IEnumACString'};
+    *((_DWORD *)v5 + 10) = 1;
+    *((_QWORD *)v5 + 1) = &CACLMulti::`vftable'{for `IObjMgr'};
+    *((_QWORD *)v5 + 2) = &CACLMulti::`vftable'{for `IACList'};
+    *((_QWORD *)v5 + 3) = &CACLMulti::`vftable'{for `ISetCancelObject'};
+    *((_QWORD *)v5 + 4) = &CACLMulti::`vftable'{for `IPersistFolder'};
+    v7 = QISearch(v5, &stru_1806E1A90, a2, a3);
+    CACLMulti::Release(v6);
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return v7;
+}

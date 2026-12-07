@@ -1,0 +1,139 @@
+/*
+ * XREFs of std::_Partition_by_median_guess_unchecked_RemoteSystemData::RemoteSystem____lambda_e3fde369f46668a79a17c803abc8f6e1___
+ * Callers:
+ *     std::_Sort_unchecked_RemoteSystemData::RemoteSystem____lambda_e3fde369f46668a79a17c803abc8f6e1___
+ * Callees:
+ *     ??$swap@URemoteSystem@RemoteSystemData@@$0A@@std@@YAXAEAURemoteSystem@RemoteSystemData@@0@Z
+ *     std::_Guess_median_unchecked_RemoteSystemData::RemoteSystem____lambda_e3fde369f46668a79a17c803abc8f6e1___
+ */
+
+unsigned __int64 *__fastcall std::_Partition_by_median_guess_unchecked_RemoteSystemData::RemoteSystem____lambda_e3fde369f46668a79a17c803abc8f6e1___(
+        unsigned __int64 *a1,
+        unsigned __int64 a2,
+        unsigned __int64 a3)
+{
+  unsigned __int64 v5; // rbx
+  unsigned __int64 v6; // rdi
+  unsigned __int64 v7; // rax
+  unsigned __int64 v8; // rax
+  unsigned __int64 v9; // rsi
+  unsigned __int64 v10; // rbp
+  unsigned __int64 v11; // rax
+  __int64 v12; // r12
+  unsigned __int64 v13; // rcx
+  __int64 v14; // r14
+  unsigned __int64 v15; // rax
+  __int64 v16; // r14
+  unsigned __int64 *result; // rax
+
+  v5 = a2 + 32 * ((__int64)(a3 - a2) >> 6);
+  std::_Guess_median_unchecked_RemoteSystemData::RemoteSystem____lambda_e3fde369f46668a79a17c803abc8f6e1___(
+    a2,
+    v5,
+    a3 - 32);
+  v6 = v5 + 32;
+  while ( a2 < v5 )
+  {
+    v7 = *(_QWORD *)(v5 - 16);
+    if ( v7 < *(_QWORD *)(v5 + 16) || v7 > *(_QWORD *)(v5 + 16) )
+    {
+      break;
+    }
+    v5 -= 32LL;
+  }
+  while ( v6 < a3 )
+  {
+    v8 = *(_QWORD *)(v6 + 16);
+    if ( v8 < *(_QWORD *)(v5 + 16) || v8 > *(_QWORD *)(v5 + 16) )
+    {
+      break;
+    }
+    v6 += 32LL;
+  }
+  v9 = v6;
+  v10 = v5;
+  while ( 1 )
+  {
+    while ( v9 < a3 )
+    {
+      v11 = *(_QWORD *)(v5 + 16);
+      if ( v11 >= *(_QWORD *)(v9 + 16) )
+      {
+        if ( v11 > *(_QWORD *)(v9 + 16) )
+        {
+          break;
+        }
+        if ( v6 != v9 )
+        {
+          std::swap<RemoteSystemData::RemoteSystem,0>(v6, v9);
+        }
+        v6 += 32LL;
+      }
+      v9 += 32LL;
+    }
+    v12 = v9;
+    v13 = v10;
+    if ( a2 < v10 )
+    {
+      v14 = v10 - 32;
+      do
+      {
+        v15 = *(_QWORD *)(v14 + 16);
+        if ( v15 >= *(_QWORD *)(v5 + 16) )
+        {
+          if ( v15 > *(_QWORD *)(v5 + 16) )
+          {
+            break;
+          }
+          v5 -= 32LL;
+          if ( v5 != v14 )
+          {
+            std::swap<RemoteSystemData::RemoteSystem,0>(v5, v14);
+          }
+        }
+        v10 -= 32LL;
+        v14 -= 32LL;
+        v13 = v10;
+      }
+      while ( a2 < v10 );
+    }
+    v16 = v5;
+    if ( v10 == a2 )
+    {
+      break;
+    }
+    v10 -= 32LL;
+    if ( v9 != a3 )
+    {
+      v16 = v9;
+      v12 = v10;
+LABEL_36:
+      v9 += 32LL;
+      goto LABEL_37;
+    }
+    v5 -= 32LL;
+    if ( v13 - 32 != v5 )
+    {
+      std::swap<RemoteSystemData::RemoteSystem,0>(v10, v5);
+    }
+    v6 -= 32LL;
+    v16 = v5;
+    v12 = v6;
+LABEL_37:
+    std::swap<RemoteSystemData::RemoteSystem,0>(v16, v12);
+  }
+  if ( v9 != a3 )
+  {
+    if ( v6 != v9 )
+    {
+      std::swap<RemoteSystemData::RemoteSystem,0>(v5, v6);
+    }
+    v6 += 32LL;
+    v5 += 32LL;
+    goto LABEL_36;
+  }
+  result = a1;
+  *a1 = v5;
+  a1[1] = v6;
+  return result;
+}

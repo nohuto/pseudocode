@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?_findByDisplayName@?$CHStringTaggedSpeechPlatformListSetting@UVoice@TextToSpeech@Settings@SpeechPlatform@@@Speech@SystemSettings@@IEBAPEBUSChoice@123@PEAUHSTRING__@@@Z
+ * Callers:
+ *     ?SetValue@?$CHStringTaggedSpeechPlatformListSetting@UVoice@TextToSpeech@Settings@SpeechPlatform@@@Speech@SystemSettings@@MEAAJPEAUHSTRING__@@@Z
+ *     ?SetValue@CTextToSpeechVoiceSetting@Speech@SystemSettings@@MEAAJPEAUHSTRING__@@@Z
+ * Callees:
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall SystemSettings::Speech::CHStringTaggedSpeechPlatformListSetting<SpeechPlatform::Settings::TextToSpeech::Voice>::_findByDisplayName(
+        __int64 a1,
+        HSTRING a2)
+{
+  unsigned __int64 v2; // rsi
+  unsigned __int64 i; // rbx
+  INT32 result; // [rsp+20h] [rbp-28h] BYREF
+
+  v2 = *(_QWORD *)(a1 + 216);
+  for ( i = 0LL; i < v2; ++i )
+  {
+    if ( WindowsCompareStringOrdinal(**(HSTRING **)(*(_QWORD *)(a1 + 208) + 8 * i), a2, &result) >= 0 && !result )
+    {
+      return *(_QWORD *)(*(_QWORD *)(a1 + 208) + 8 * i);
+    }
+  }
+  return 0LL;
+}

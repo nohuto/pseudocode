@@ -1,0 +1,34 @@
+/*
+ * XREFs of DirectComposition::CResourceMarshaler::EmitUpdateCommand__lambda_4608421e3dffebbed1687b8cfdb32f5c___
+ * Callers:
+ *     ?EmitUpdateCommands@CComponentTransform3DMarshaler@DirectComposition@@MEAA_NPEAPEAVCBatch@2@@Z
+ * Callees:
+ *     ?EnsureBatchBuffer@CBatch@DirectComposition@@SA_NPEAPEAV12@_KPEAPEAX@Z
+ */
+
+char __fastcall DirectComposition::CResourceMarshaler::EmitUpdateCommand__lambda_4608421e3dffebbed1687b8cfdb32f5c___(
+        __int64 a1,
+        struct DirectComposition::CBatch ***a2,
+        __int64 a3)
+{
+  _QWORD *v5; // rdx
+  char result; // al
+  void *v7; // [rsp+48h] [rbp+20h] BYREF
+
+  v7 = 0LL;
+  if ( !DirectComposition::CBatch::EnsureBatchBuffer(a2, 0x18uLL, &v7) )
+  {
+    return 0;
+  }
+  v5 = v7;
+  *(_DWORD *)v7 = 24;
+  v5[1] = 0LL;
+  v5[2] = 0LL;
+  *((_DWORD *)v5 + 1) = 58;
+  *((_DWORD *)v5 + 2) = *(_DWORD *)(a1 + 32);
+  *((_DWORD *)v5 + 3) = *(_DWORD *)(*(_QWORD *)a3 + 120LL);
+  *((_DWORD *)v5 + 4) = *(_DWORD *)(*(_QWORD *)a3 + 124LL);
+  result = 1;
+  *((_DWORD *)v5 + 5) = *(_DWORD *)(*(_QWORD *)a3 + 128LL);
+  return result;
+}

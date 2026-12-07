@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?FindTravelEntryWithUrl@CTravelLog@@UEAAJPEAUIUnknown@@IPEAGPEAPEAUITravelEntry@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?FindTravelEntry@CTravelLog@@UEAAJPEAUIUnknown@@PEBU_ITEMIDLIST_ABSOLUTE@@PEAPEAUITravelEntry@@@Z
+ *     __security_check_cookie
+ *     SHParseDisplayName
+ */
+
+__int64 __fastcall CTravelLog::FindTravelEntryWithUrl(
+        CTravelLog *this,
+        struct IUnknown *a2,
+        __int64 a3,
+        unsigned __int16 *a4,
+        struct ITravelEntry **a5)
+{
+  unsigned int TravelEntry; // ebx
+  LPITEMIDLIST ppidl; // [rsp+30h] [rbp-28h] BYREF
+
+  *a5 = 0LL;
+  TravelEntry = -2147467259;
+  if ( SHParseDisplayName(a4, 0LL, &ppidl, 0, 0LL) >= 0 )
+  {
+    TravelEntry = CTravelLog::FindTravelEntry((CTravelLog *)((char *)this - 8), a2, ppidl, a5);
+    CoTaskMemFree(ppidl);
+  }
+  return TravelEntry;
+}

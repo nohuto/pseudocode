@@ -1,0 +1,60 @@
+/*
+ * XREFs of NtUserGetPointerDeviceRects
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0AtomicExecutionCheck@@QEAA@XZ
+ *     ?Disarm@AtomicExecutionCheck@@QEAAXXZ
+ *     __security_check_cookie
+ *     _GetPointerDeviceRects
+ *     UserSetLastError
+ */
+
+__int64 __fastcall NtUserGetPointerDeviceRects(__int64 a1, _OWORD *a2, __m128i *a3)
+{
+  int v6; // ebx
+  _BYTE *v7; // rdx
+  _BYTE *v8; // rdx
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  __int64 v11; // r8
+  __int64 v12; // r9
+  _BYTE v14[16]; // [rsp+20h] [rbp-68h] BYREF
+  int v15; // [rsp+30h] [rbp-58h]
+  __int128 v16; // [rsp+38h] [rbp-50h] BYREF
+  __m128i v17; // [rsp+50h] [rbp-38h] BYREF
+
+  v16 = 0LL;
+  v17 = 0LL;
+  EnterCrit(0LL, 0LL);
+  AtomicExecutionCheck::AtomicExecutionCheck((AtomicExecutionCheck *)v14);
+  v6 = 0;
+  if ( a1 && a2 && a3 && (unsigned int)GetPointerDeviceRects(a1, &v16, &v17) )
+  {
+    v7 = a2;
+    if ( (unsigned __int64)a2 >= MmUserProbeAddress )
+    {
+      v7 = (_BYTE *)MmUserProbeAddress;
+    }
+    *v7 = *v7;
+    v7[15] = v7[15];
+    v8 = a3;
+    if ( (unsigned __int64)a3 >= MmUserProbeAddress )
+    {
+      v8 = (_BYTE *)MmUserProbeAddress;
+    }
+    *v8 = *v8;
+    v8[15] = v8[15];
+    *a2 = v16;
+    *a3 = v17;
+    v6 = 1;
+    v15 = 1;
+  }
+  else
+  {
+    UserSetLastError(87);
+  }
+  AtomicExecutionCheck::Disarm((AtomicExecutionCheck *)v14);
+  UserSessionSwitchLeaveCrit(v10, v9, v11, v12);
+  return v6;
+}

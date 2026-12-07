@@ -1,0 +1,92 @@
+/*
+ * XREFs of DriverCleanup
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall
+ *     McGenEventUnregister_EtwUnregister
+ *     TlgUnregisterAggregateProvider
+ *     WppCleanupKm
+ */
+
+NTSTATUS __fastcall DriverCleanup(__int64 a1)
+{
+  __int64 v2; // rdi
+  _DRIVER_OBJECT *v3; // rax
+  KIRQL v4; // bl
+  __int64 v5; // rcx
+  __int64 v6; // rax
+  REGHANDLE v7; // rcx
+  REGHANDLE v8; // rcx
+  REGHANDLE v9; // rcx
+  NTSTATUS result; // eax
+
+  v2 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, void *))(WdfFunctions_01015 + 1616))(
+         WdfDriverGlobals,
+         a1,
+         off_14006C270);
+  TlgUnregisterAggregateProvider();
+  imp_WppRecorderLogDelete(WPP_GLOBAL_Control, *(RECORDER_LOG *)(v2 + 64));
+  v3 = (_DRIVER_OBJECT *)(*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64))(WdfFunctions_01015 + 944))(
+                           WdfDriverGlobals,
+                           a1);
+  WppCleanupKm(v3);
+  if ( *(_BYTE *)(v2 + 92) )
+  {
+    SleepstudyHelper_Uninitialize(*(_QWORD *)(v2 + 96));
+  }
+  if ( _InterlockedExchangeAdd(&g_AssertsOperational, 0) )
+  {
+    _InterlockedDecrement(&g_AssertsOperational);
+    v4 = KeAcquireSpinLockRaiseToDpc(&g_AssertSpinLock);
+    while ( 1 )
+    {
+      v5 = g_MicrosoftTelemetryAssertsTriggeredList;
+      if ( (__int64 *)g_MicrosoftTelemetryAssertsTriggeredList == &g_MicrosoftTelemetryAssertsTriggeredList )
+      {
+        break;
+      }
+      if ( *(__int64 **)(g_MicrosoftTelemetryAssertsTriggeredList + 8) != &g_MicrosoftTelemetryAssertsTriggeredList
+        || (v6 = *(_QWORD *)g_MicrosoftTelemetryAssertsTriggeredList,
+            *(_QWORD *)(*(_QWORD *)g_MicrosoftTelemetryAssertsTriggeredList + 8LL) != g_MicrosoftTelemetryAssertsTriggeredList) )
+      {
+        __fastfail(3u);
+      }
+      g_MicrosoftTelemetryAssertsTriggeredList = *(_QWORD *)g_MicrosoftTelemetryAssertsTriggeredList;
+      *(_QWORD *)(v6 + 8) = &g_MicrosoftTelemetryAssertsTriggeredList;
+      ExFreePoolWithTag((PVOID)(v5 - 32), 'trsA');
+    }
+    KeReleaseSpinLock(&g_AssertSpinLock, v4);
+    if ( g_ModuleName )
+    {
+      ExFreePoolWithTag(g_ModuleName, 'trsA');
+      g_ModuleName = 0LL;
+    }
+    v7 = RegHandle;
+    RegHandle = 0LL;
+    dword_140076078 = 0;
+    EtwUnregister(v7);
+    v8 = qword_140076028;
+    qword_140076028 = 0LL;
+    dword_140076008 = 0;
+    EtwUnregister(v8);
+    v9 = qword_140076060;
+    qword_140076060 = 0LL;
+    dword_140076040 = 0;
+    EtwUnregister(v9);
+  }
+  result = McGenEventUnregister_EtwUnregister();
+  if ( g_wil_details_featureChangeNotification )
+  {
+    result = RtlUnregisterFeatureConfigurationChangeNotification(g_wil_details_featureChangeNotification);
+    g_wil_details_featureChangeNotification = 0LL;
+  }
+  if ( g_wil_details_featureUsageProvider )
+  {
+    result = RtlUnregisterFeatureUsageProvider();
+    g_wil_details_featureUsageProvider = 0LL;
+  }
+  g_wil_details_isFeatureStagingInitialized = 0;
+  g_Usbhub3DriverObject = 0LL;
+  return result;
+}

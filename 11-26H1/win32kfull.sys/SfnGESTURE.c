@@ -1,0 +1,100 @@
+/*
+ * XREFs of SfnGESTURE
+ * Callers:
+ *     ?xxxReceiveMessage@@YAXPEAUtagTHREADINFO@@@Z
+ *     ?xxxSendMessageToClient@@YAXPEAUtagWND@@I_K_JPEAUtagSMS@@HPEA_J@Z
+ *     ?xxxWrapCallWindowProc@@YA_JPEAUtagWND@@I_K_J1@Z
+ *     xxxDefWindowProc
+ *     xxxDispatchMessage
+ *     xxxHkCallHook
+ *     xxxSendMessageCallback
+ * Callees:
+ *     ??0?$Win32HMThreadLockBase@UtagMENU@@$00$0A@@@QEAA@PEAUtagMENU@@@Z
+ *     ??0LeaveEnterUserCritIfAcquired@@QEAA@XZ
+ *     ??1?$Win32HMThreadLock@UtagCURSOR@@@@QEAA@XZ
+ *     ??1LeaveEnterUserCritIfAcquired@@QEAA@XZ
+ *     ?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ
+ *     HMValidateHandleWithDescriptor
+ *     RtlCopyFromUser
+ *     SetLastNtError
+ */
+
+__int64 __fastcall SfnGESTURE(_QWORD *a1, int a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6)
+{
+  struct tagTHREADINFO *v10; // rax
+  struct tagTHREADINFO *v11; // rdi
+  __int64 v12; // rsi
+  __int64 v13; // rdx
+  __int64 v14; // rax
+  __int64 v15; // rcx
+  __int64 v16; // rcx
+  int v17; // ebx
+  __int64 v18; // rdx
+  __int64 v19; // rcx
+  __int64 result; // rax
+  _QWORD Destination[5]; // [rsp+30h] [rbp-B8h] BYREF
+  volatile void *Source; // [rsp+58h] [rbp-90h] BYREF
+  __int64 v23; // [rsp+60h] [rbp-88h]
+  ULONG_PTR BugCheckParameter3[2]; // [rsp+68h] [rbp-80h] BYREF
+  __int64 v25; // [rsp+78h] [rbp-70h] BYREF
+  int v26; // [rsp+80h] [rbp-68h]
+  int v27; // [rsp+84h] [rbp-64h]
+  __int64 v28; // [rsp+88h] [rbp-60h]
+  __int64 v29; // [rsp+90h] [rbp-58h]
+  __int64 v30; // [rsp+98h] [rbp-50h]
+  __int64 v31; // [rsp+A0h] [rbp-48h]
+  __int64 v32; // [rsp+A8h] [rbp-40h]
+  __int128 v33; // [rsp+B8h] [rbp-30h]
+  int v34; // [rsp+F0h] [rbp+8h] BYREF
+
+  Source = 0LL;
+  v34 = 0;
+  v10 = PtiCurrent();
+  v11 = v10;
+  if ( a1 )
+  {
+    v12 = a1[5] - *((_QWORD *)v10 + 63);
+  }
+  else
+  {
+    v12 = 0LL;
+  }
+  v27 = 0;
+  if ( !HMValidateHandleWithDescriptor(a4, 0x15u, 0) )
+  {
+    return 0LL;
+  }
+  v25 = v12;
+  v26 = a2;
+  v28 = a3;
+  v29 = a4;
+  v30 = a5;
+  v31 = a6;
+  Win32HMThreadLockBase<tagMENU,1,0>::Win32HMThreadLockBase<tagMENU,1,0>(BugCheckParameter3, (__int64)a1);
+  v14 = *((_QWORD *)v11 + 64);
+  v33 = *(_OWORD *)(v14 + 64);
+  v23 = *(_QWORD *)(v14 + 80);
+  *(_QWORD *)(*((_QWORD *)v11 + 64) + 72LL) = v12;
+  v15 = a1 ? *a1 : 0LL;
+  *(_QWORD *)(*((_QWORD *)v11 + 64) + 64LL) = v15;
+  v16 = a1 ? *(_QWORD *)(a1[5] + 224LL) : 0LL;
+  *(_QWORD *)(*((_QWORD *)v11 + 64) + 80LL) = v16;
+  LeaveEnterUserCritIfAcquired::LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)Destination, v13);
+  EtwTraceBeginCallback(113LL);
+  v17 = KeUserModeCallback(113LL, (__int64)&v25, 48LL, (__int64)&Source, (__int64)&v34);
+  EtwTraceEndCallback(113LL);
+  LeaveEnterUserCritIfAcquired::~LeaveEnterUserCritIfAcquired((LeaveEnterUserCritIfAcquired *)Destination);
+  Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v18);
+  v19 = *((_QWORD *)v11 + 64);
+  *(_OWORD *)(v19 + 64) = v33;
+  *(_QWORD *)(v19 + 80) = v23;
+  if ( v17 < 0 || v34 != 24 )
+  {
+    return 0LL;
+  }
+  Destination[0] = 0LL;
+  RtlCopyFromUser(Destination, Source, 8uLL);
+  result = Destination[0];
+  v32 = Destination[0];
+  return result;
+}

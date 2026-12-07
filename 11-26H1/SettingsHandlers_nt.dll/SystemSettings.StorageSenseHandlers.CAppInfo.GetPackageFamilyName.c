@@ -1,0 +1,86 @@
+/*
+ * XREFs of ?GetPackageFamilyName@CAppInfo@StorageSenseHandlers@SystemSettings@@QEAAJPEAPEAUHSTRING__@@@Z
+ * Callers:
+ *     ?GetFamilyName@CPackageInfo@StorageSenseHandlers@SystemSettings@@UEAAJPEAPEAUHSTRING__@@@Z
+ *     ?GetPackageFamilyName@CAppTileData@StorageSenseHandlers@SystemSettings@@QEAAJPEAPEAUHSTRING__@@@Z
+ * Callees:
+ *     ??$CopyLocal@UIShellItem2@@@?$GitPtrImpl@VGitPtr@Internal@Windows@@@Internal@Windows@@QEAAJV?$ComPtrRef@V?$ComPtr@UIShellItem2@@@WRL@Microsoft@@@Details@WRL@Microsoft@@@Z
+ *     ??$GetString@U_tagpropertykey@@@?$CPropertyStoreHelperBase@UIPropertyStore@@@@QEBAJU_tagpropertykey@@PEAPEAG@Z
+ *     ??$Set@PEAG@HString@Wrappers@WRL@Microsoft@@QEAAJAEBQEAGUDummy@Details@23@@Z
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ
+ *     ?ClearPropertyStore@?$CPropertyStoreHelperBase@UIPropertyStore@@@@QEAAXXZ
+ *     ?InitFromItem@?$CPropertyStoreHelperBase@UIPropertyStore@@@@QEAAJPEAUIUnknown@@W4GETPROPERTYSTOREFLAGS@@PEBU_tagpropertykey@@I@Z
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?InternalUnlock@SyncLockCriticalSection@Details@Wrappers@WRL@Microsoft@@AEAAXXZ
+ *     ?Set@HString@Wrappers@WRL@Microsoft@@QEAAJPEBGI@Z
+ */
+
+// Hidden C++ exception states: #wind=5
+__int64 __fastcall SystemSettings::StorageSenseHandlers::CAppInfo::GetPackageFamilyName(
+        SystemSettings::StorageSenseHandlers::CAppInfo *this,
+        HSTRING *a2)
+{
+  HSTRING *v4; // rdi
+  _RTL_CRITICAL_SECTION *v5; // rbx
+  int v6; // ebx
+  _RTL_CRITICAL_SECTION *v8; // [rsp+30h] [rbp-50h] BYREF
+  __int128 v9; // [rsp+40h] [rbp-40h] BYREF
+  int v10; // [rsp+50h] [rbp-30h]
+  unsigned __int16 *v11; // [rsp+60h] [rbp-20h] BYREF
+  __int64 v12; // [rsp+68h] [rbp-18h]
+  __int64 v13; // [rsp+70h] [rbp-10h]
+  __int64 (__fastcall ***v14)(_QWORD, GUID *, __int64 *); // [rsp+B0h] [rbp+30h] BYREF
+  __int64 v15; // [rsp+C0h] [rbp+40h] BYREF
+  const unsigned __int16 *v16; // [rsp+C8h] [rbp+48h] BYREF
+
+  v4 = (HSTRING *)((char *)this + 96);
+  if ( *((_QWORD *)this + 12) )
+  {
+    return (unsigned int)WindowsDuplicateString(*v4, a2);
+  }
+  v5 = (_RTL_CRITICAL_SECTION *)((char *)this + 48);
+  EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 48));
+  v8 = v5;
+  v15 = 0LL;
+  v14 = 0LL;
+  if ( (int)Windows::Internal::GitPtrImpl<Windows::Internal::GitPtr>::CopyLocal<IShellItem2>(
+              (__int64)this + 32,
+              (__int64 *)&v14) < 0
+    || (int)CPropertyStoreHelperBase<IPropertyStore>::InitFromItem(
+              (__int64)&v15,
+              v14,
+              8u,
+              (__int64)&PKEY_AppUserModel_PackageFamilyName,
+              1u) < 0 )
+  {
+    goto LABEL_7;
+  }
+  v11 = 0LL;
+  v12 = 0LL;
+  v13 = 0LL;
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v11);
+  v12 = -1LL;
+  v13 = -1LL;
+  v9 = PKEY_AppUserModel_PackageFamilyName;
+  v10 = 17;
+  v6 = CPropertyStoreHelperBase<IPropertyStore>::GetString<_tagpropertykey>(&v15, &v9, &v11);
+  if ( v6 >= 0 )
+  {
+    v16 = v11;
+    v6 = Microsoft::WRL::Wrappers::HString::Set<unsigned short *>(v4, &v16);
+  }
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&v11);
+  if ( v6 < 0 )
+  {
+LABEL_7:
+    v6 = Microsoft::WRL::Wrappers::HString::Set(v4, L"Inbox", 5u);
+  }
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v14);
+  CPropertyStoreHelperBase<IPropertyStore>::ClearPropertyStore(&v15);
+  Microsoft::WRL::Wrappers::Details::SyncLockCriticalSection::InternalUnlock(&v8);
+  if ( v6 >= 0 )
+  {
+    return (unsigned int)WindowsDuplicateString(*v4, a2);
+  }
+  return (unsigned int)v6;
+}

@@ -1,0 +1,343 @@
+/*
+ * XREFs of HvHiveStartMemoryBacked
+ * Callers:
+ *     CmpCreateHive
+ *     CmpGetSystemControlValues
+ * Callees:
+ *     _guard_dispatch_icall
+ *     HvIsInPlaceBaseBlockValid
+ *     HvpAdjustHiveFreeDisplay
+ *     HvpBuildMapForMemoryBackedHive
+ *     HvpFillFileName
+ *     HvpHeaderCheckSum
+ *     memset
+ *     SetFailureLocation
+ */
+
+__int64 __fastcall HvHiveStartMemoryBacked(
+        ULONG_PTR BugCheckParameter2,
+        __int64 a2,
+        int a3,
+        unsigned int a4,
+        _DWORD *a5,
+        _QWORD *a6,
+        int a7,
+        unsigned __int16 *a8,
+        int a9,
+        _OWORD *a10,
+        _OWORD *a11,
+        _BYTE *a12,
+        int *a13,
+        __int64 a14)
+{
+  __int64 v16; // r13
+  __int64 v17; // rdx
+  char v18; // r9
+  int v19; // ebx
+  __int64 v20; // rax
+  _OWORD *v21; // rax
+  _OWORD *v22; // rcx
+  __int128 v23; // xmm1
+  int v24; // eax
+  int v25; // ebx
+  int v27; // eax
+  _DWORD *v28; // rsi
+  int v29; // eax
+  int v30; // r12d
+  int v31; // eax
+  int v32; // ecx
+  int v33; // eax
+  __int64 v34; // rdx
+  int v35; // r10d
+  int v36; // r11d
+  int v37; // ecx
+  int v38; // eax
+  int v39; // eax
+  __int64 v40; // rdx
+  __int64 v41; // rax
+  int v42; // [rsp+20h] [rbp-38h]
+
+  *(_QWORD *)(BugCheckParameter2 + 56) = a14;
+  if ( (_DWORD)a2 == 2
+    || (unsigned int)a2 >= 5
+    || (a3 & 0xFD617CEC) != 0
+    || a4 > 2
+    || (unsigned int)(a7 - 1) > 7
+    || !a5 && (((_DWORD)a2 - 1) & 0xFFFFFFFC) == 0 )
+  {
+    __fastfail(5u);
+  }
+  if ( a12 )
+  {
+    *a12 = 0;
+  }
+  if ( a6 )
+  {
+    *(_QWORD *)(BugCheckParameter2 + 24) = *a6;
+    *(_QWORD *)(BugCheckParameter2 + 32) = a6[1];
+    *(_QWORD *)(BugCheckParameter2 + 40) = a6[3];
+    *(_QWORD *)(BugCheckParameter2 + 48) = a6[4];
+  }
+  v16 = 4LL;
+  if ( a4 )
+  {
+    v27 = 4;
+    if ( a4 == 1 )
+    {
+      v27 = 1;
+    }
+    *(_DWORD *)(BugCheckParameter2 + 168) = v27;
+  }
+  else
+  {
+    *(_DWORD *)(BugCheckParameter2 + 168) = 0;
+  }
+  *(_DWORD *)(BugCheckParameter2 + 160) = a3;
+  *(_QWORD *)(BugCheckParameter2 + 8) = HvpGetCellPaged;
+  *(_DWORD *)(BugCheckParameter2 + 136) = a7;
+  *(_DWORD *)(BugCheckParameter2 + 216) = 2;
+  *(_QWORD *)(BugCheckParameter2 + 16) = HvpReleaseCellPaged;
+  *(_DWORD *)(BugCheckParameter2 + 132) = 4096;
+  *(_QWORD *)(BugCheckParameter2 + 200) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
+  *(_BYTE *)(BugCheckParameter2 + 194) = 1;
+  if ( !(_DWORD)a2 )
+  {
+    LODWORD(a2) = (a3 & 1) == 0;
+    v28 = (_DWORD *)(*(__int64 (__fastcall **)(_QWORD, __int64, __int64))(BugCheckParameter2 + 24))(
+                      *(unsigned int *)(BugCheckParameter2 + 132),
+                      a2,
+                      825314627LL);
+    if ( v28 )
+    {
+      if ( (((a7 << 9) - 1) & (unsigned int)v28) != 0 )
+      {
+        (*(void (__fastcall **)(_DWORD *, _QWORD))(BugCheckParameter2 + 32))(
+          v28,
+          *(unsigned int *)(BugCheckParameter2 + 132));
+        LOBYTE(v34) = 1;
+        v28 = (_DWORD *)(*(__int64 (__fastcall **)(__int64, __int64, __int64))(BugCheckParameter2 + 24))(
+                          4096LL,
+                          v34,
+                          842091843LL);
+        if ( !v28 )
+        {
+          v42 = 112;
+          goto LABEL_56;
+        }
+        *(_DWORD *)(BugCheckParameter2 + 132) = 4096;
+        if ( a13 )
+        {
+          *a13 = 842091843;
+        }
+      }
+      else if ( a13 )
+      {
+        *a13 = 825314627;
+      }
+      memset(v28, 0, 0x1000uLL);
+      v28[9] = -1;
+      *v28 = 1718052210;
+      v28[1] = 1;
+      v28[2] = 1;
+      v28[8] = 1;
+      v28[11] = 1;
+      HvpFillFileName((__int64)v28, a8);
+      v28[36] = 0;
+      v29 = v28[36];
+      v30 = a3 & 0x80000;
+      if ( v30 )
+      {
+        v29 = 2;
+      }
+      v28[36] = v29;
+      v28[5] = 1;
+      v31 = v30 != 0 ? 6 : 3;
+      v28[6] = v31;
+      *(_DWORD *)(BugCheckParameter2 + 220) = v31;
+      v28[41] = 1836346738;
+      *(_DWORD *)(BugCheckParameter2 + 172) = 1;
+      *(_DWORD *)(BugCheckParameter2 + 184) = 1;
+      *(_DWORD *)(BugCheckParameter2 + 176) = 1;
+      *(_QWORD *)(v28 + 3) = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
+      if ( a10 )
+      {
+        *((_OWORD *)v28 + 7) = *a10;
+        *((_OWORD *)v28 + 8) = *a10;
+      }
+      if ( a11 )
+      {
+        *(_OWORD *)(v28 + 37) = *a11;
+      }
+      *(_QWORD *)(BugCheckParameter2 + 64) = v28;
+      v28[1022] = 0;
+      return 0LL;
+    }
+    v42 = 96;
+LABEL_56:
+    v25 = -1073741670;
+    goto LABEL_58;
+  }
+  if ( (_DWORD)a2 == 4 )
+  {
+    *(_QWORD *)(BugCheckParameter2 + 64) = a5;
+    v32 = a5[5];
+    v33 = a5[6] - 4096;
+    *(_BYTE *)(BugCheckParameter2 + 140) |= 3u;
+    *(_QWORD *)(BugCheckParameter2 + 8) = HvpGetCellFlat;
+    *(_QWORD *)(BugCheckParameter2 + 16) = HvpReleaseCellFlat;
+    *(_DWORD *)(BugCheckParameter2 + 220) = v33 + (v32 << 12);
+    *(_DWORD *)(BugCheckParameter2 + 280) = a5[10];
+    *(_DWORD *)(BugCheckParameter2 + 216) = 1;
+    if ( a13 )
+    {
+      *a13 = 0;
+    }
+    return 0LL;
+  }
+  if ( (_DWORD)a2 != 3 )
+  {
+    if ( *a5 == 1718052210
+      && !a5[7]
+      && a5[8] == 1
+      && a5[5] <= 1u
+      && (unsigned int)(a5[6] - 3) <= 3
+      && a5[10] <= 0x7FFFE000u
+      && (unsigned int)HvpHeaderCheckSum(a5) == a5[127] )
+    {
+      v19 = 858869059;
+      LOBYTE(v17) = v18;
+      v20 = (*(__int64 (__fastcall **)(_QWORD, __int64, __int64))(BugCheckParameter2 + 24))(
+              *(unsigned int *)(BugCheckParameter2 + 132),
+              v17,
+              858869059LL);
+      *(_QWORD *)(BugCheckParameter2 + 64) = v20;
+      if ( v20 )
+      {
+        if ( (((a7 << 9) - 1) & (unsigned int)v20) == 0 )
+        {
+LABEL_25:
+          if ( a13 )
+          {
+            *a13 = v19;
+          }
+          v21 = *(_OWORD **)(BugCheckParameter2 + 64);
+          v22 = a5;
+          do
+          {
+            *v21 = *v22;
+            v21[1] = v22[1];
+            v21[2] = v22[2];
+            v21[3] = v22[3];
+            v21[4] = v22[4];
+            v21[5] = v22[5];
+            v21[6] = v22[6];
+            v21 += 8;
+            v23 = v22[7];
+            v22 += 8;
+            *(v21 - 1) = v23;
+            --v16;
+          }
+          while ( v16 );
+          *(_DWORD *)(*(_QWORD *)(BugCheckParameter2 + 64) + 4092LL) = a5[1023];
+          *(_DWORD *)(*(_QWORD *)(BugCheckParameter2 + 64) + 4088LL) = a5[1022];
+          v24 = a5[1];
+          *(_DWORD *)(BugCheckParameter2 + 172) = v24;
+          *(_DWORD *)(BugCheckParameter2 + 184) = v24;
+          *(_DWORD *)(BugCheckParameter2 + 176) = v24;
+          *(_DWORD *)(BugCheckParameter2 + 220) = *(_DWORD *)(*(_QWORD *)(BugCheckParameter2 + 64) + 24LL)
+                                                - 4096
+                                                + (*(_DWORD *)(*(_QWORD *)(BugCheckParameter2 + 64) + 20LL) << 12);
+          v25 = HvpAdjustHiveFreeDisplay(BugCheckParameter2, a5[10], 0);
+          if ( v25 >= 0 )
+          {
+            if ( (int)HvpBuildMapForMemoryBackedHive(BugCheckParameter2, (__int64)(a5 + 1024), a9) >= 0 )
+            {
+              if ( (*(_DWORD *)(*(_QWORD *)(BugCheckParameter2 + 64) + 144LL) & 1) != 0 )
+              {
+                if ( a12 )
+                {
+                  *a12 = 1;
+                }
+              }
+              *(_DWORD *)(*(_QWORD *)(BugCheckParameter2 + 64) + 144LL) &= ~1u;
+              HvpFillFileName(*(_QWORD *)(BugCheckParameter2 + 64), a8);
+              return 0LL;
+            }
+            v25 = -1073741492;
+            SetFailureLocation(a14, 0, 25, -1073741492, 240);
+            (*(void (__fastcall **)(_QWORD, _QWORD))(BugCheckParameter2 + 32))(
+              *(_QWORD *)(BugCheckParameter2 + 64),
+              *(unsigned int *)(BugCheckParameter2 + 132));
+            *(_QWORD *)(BugCheckParameter2 + 64) = 0LL;
+            return (unsigned int)v25;
+          }
+          (*(void (__fastcall **)(_QWORD, _QWORD))(BugCheckParameter2 + 32))(
+            *(_QWORD *)(BugCheckParameter2 + 64),
+            *(unsigned int *)(BugCheckParameter2 + 132));
+          *(_QWORD *)(BugCheckParameter2 + 64) = 0LL;
+          v42 = 224;
+LABEL_58:
+          SetFailureLocation(a14, 0, 25, v25, v42);
+          return (unsigned int)v25;
+        }
+        (*(void (__fastcall **)(__int64, _QWORD))(BugCheckParameter2 + 32))(
+          v20,
+          *(unsigned int *)(BugCheckParameter2 + 132));
+        v19 = 875646275;
+        LOBYTE(v40) = 1;
+        v41 = (*(__int64 (__fastcall **)(__int64, __int64, __int64))(BugCheckParameter2 + 24))(4096LL, v40, 875646275LL);
+        *(_QWORD *)(BugCheckParameter2 + 64) = v41;
+        if ( v41 )
+        {
+          *(_DWORD *)(BugCheckParameter2 + 132) = 4096;
+          goto LABEL_25;
+        }
+        v42 = 208;
+      }
+      else
+      {
+        v42 = 192;
+      }
+      goto LABEL_56;
+    }
+    v42 = 176;
+LABEL_68:
+    v25 = -1073741492;
+    goto LABEL_58;
+  }
+  if ( !HvIsInPlaceBaseBlockValid(a5) )
+  {
+    v42 = 128;
+    goto LABEL_68;
+  }
+  v37 = a5[5];
+  v38 = a5[6];
+  *(_BYTE *)(BugCheckParameter2 + 140) &= ~2u;
+  *(_QWORD *)(BugCheckParameter2 + 64) = a5;
+  *(_DWORD *)(BugCheckParameter2 + 216) = v36;
+  *(_DWORD *)(BugCheckParameter2 + 220) = v38 - 4096 + (v37 << 12);
+  a5[1022] = v35;
+  v39 = a5[1];
+  *(_DWORD *)(BugCheckParameter2 + 172) = v39;
+  *(_DWORD *)(BugCheckParameter2 + 184) = v39;
+  *(_DWORD *)(BugCheckParameter2 + 176) = v39;
+  v25 = HvpAdjustHiveFreeDisplay(BugCheckParameter2, a5[10], 0);
+  if ( v25 >= 0 )
+  {
+    v25 = HvpBuildMapForMemoryBackedHive(BugCheckParameter2, (__int64)(a5 + 1024), a9);
+    if ( v25 >= 0 )
+    {
+      if ( a13 )
+      {
+        *a13 = 0;
+      }
+      return 0LL;
+    }
+    SetFailureLocation(a14, 0, 25, v25, 160);
+  }
+  else
+  {
+    SetFailureLocation(a14, 0, 25, v25, 144);
+  }
+  return (unsigned int)v25;
+}

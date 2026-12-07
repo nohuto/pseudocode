@@ -1,0 +1,18 @@
+/*
+ * XREFs of PspAdjustKeepAliveCountProcess
+ * Callers:
+ *     IoIncrementKeepAliveCount
+ *     IopDeleteFileObjectExtension
+ *     IopKeepAliveWorker
+ * Callees:
+ *     PspChargeProcessWakeCounter
+ */
+
+__int64 __fastcall PspAdjustKeepAliveCountProcess(__int64 a1, int a2, __int64 a3, char a4)
+{
+  __int64 v5; // [rsp+68h] [rbp+20h] BYREF
+
+  LODWORD(v5) = 0;
+  PspChargeProcessWakeCounter(a1, a4 == 0 ? 2 : 0, 1, a3, a2, 0, (int *)&v5);
+  return (unsigned int)v5;
+}

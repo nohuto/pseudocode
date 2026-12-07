@@ -1,0 +1,42 @@
+/*
+ * XREFs of ?ReleaseAllReferences@CProjectedShadowCasterMarshaler@DirectComposition@@MEAAXPEAVCApplicationChannel@2@@Z
+ * Callers:
+ *     ?ReleaseAllReferences@?$CSharedResourceMarshaler@VCProjectedShadowCasterMarshaler@DirectComposition@@$01@DirectComposition@@UEAAXPEAVCApplicationChannel@2@@Z
+ * Callees:
+ *     ?ReleaseResource@CApplicationChannel@DirectComposition@@QEAA_KPEAVCResourceMarshaler@2@@Z
+ */
+
+void __fastcall DirectComposition::CProjectedShadowCasterMarshaler::ReleaseAllReferences(
+        DirectComposition::CProjectedShadowCasterMarshaler *this,
+        struct DirectComposition::CApplicationChannel *a2)
+{
+  DirectComposition::CResourceMarshaler *v4; // rdx
+  DirectComposition::CResourceMarshaler *v5; // rdx
+  DirectComposition::CResourceMarshaler *v6; // rdx
+  DirectComposition::CResourceMarshaler *v7; // rdx
+
+  v4 = (DirectComposition::CResourceMarshaler *)*((_QWORD *)this + 9);
+  if ( v4 )
+  {
+    DirectComposition::CApplicationChannel::ReleaseResource(a2, v4);
+    *((_QWORD *)this + 9) = 0LL;
+  }
+  v5 = (DirectComposition::CResourceMarshaler *)*((_QWORD *)this + 10);
+  if ( v5 )
+  {
+    DirectComposition::CApplicationChannel::ReleaseResource(a2, v5);
+    *((_QWORD *)this + 10) = 0LL;
+  }
+  v6 = (DirectComposition::CResourceMarshaler *)*((_QWORD *)this + 11);
+  if ( v6 )
+  {
+    DirectComposition::CApplicationChannel::ReleaseResource(a2, v6);
+    *((_QWORD *)this + 11) = 0LL;
+  }
+  v7 = (DirectComposition::CResourceMarshaler *)*((_QWORD *)this + 12);
+  if ( v7 )
+  {
+    DirectComposition::CApplicationChannel::ReleaseResource(a2, v7);
+    *((_QWORD *)this + 12) = 0LL;
+  }
+}

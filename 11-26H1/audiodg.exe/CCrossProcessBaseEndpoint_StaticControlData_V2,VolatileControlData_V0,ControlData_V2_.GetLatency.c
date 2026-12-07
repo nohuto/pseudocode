@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?GetLatency@?$CCrossProcessBaseEndpoint@UStaticControlData_V2@@UVolatileControlData_V0@@UControlData_V2@@@@UEAAJPEA_J@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?AudCPTraceLoggingErrorHelper@@YAXPEBDIJ@Z
+ */
+
+__int64 __fastcall CCrossProcessBaseEndpoint<StaticControlData_V2,VolatileControlData_V0,ControlData_V2>::GetLatency(
+        __int64 a1,
+        _QWORD *a2)
+{
+  unsigned int v2; // ebx
+
+  if ( *(_DWORD *)(a1 + 56) )
+  {
+    if ( a2 )
+    {
+      v2 = 0;
+      *a2 = *(_QWORD *)(a1 + 184);
+      return v2;
+    }
+    v2 = -2147467261;
+  }
+  else
+  {
+    v2 = -2005139437;
+  }
+  AudCPTraceLoggingErrorHelper(
+    "CCrossProcessBaseEndpoint<struct StaticControlData_V2,struct VolatileControlData_V0,struct ControlData_V2>::GetLatency",
+    0x141u,
+    v2);
+  return v2;
+}

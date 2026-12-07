@@ -1,0 +1,125 @@
+/*
+ * XREFs of _dynamic_initializer_for__Windows::Data::BlueLightReduction::ScheduleTime::Schema::s_hour_metadata__
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$_Copy_nodes@$0A@@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@$0A@@std@@@std@@IEAAPEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PEAX@1@PEAU21@0@Z
+ *     ??$_Erase_tree@V?$allocator@U?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PEAX@std@@@std@@@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@std@@@std@@QEAAXAEAV?$allocator@U?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PEAX@std@@@1@PEAU?$_Tree_node@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@PEAX@1@@Z
+ *     ??$_Reallocate_for@V_lambda_66f57f934f28d61049862f64df852ff0_@@PEBD@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEAAAEAV01@_KV_lambda_66f57f934f28d61049862f64df852ff0_@@PEBD@Z
+ *     ??0IMyPeopleSettingsListener@@QEAA@XZ
+ *     ??2@YAPEAX_K@Z
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z
+ *     atexit
+ */
+
+// Hidden C++ exception states: #wind=4
+int dynamic_initializer_for__Windows::Data::BlueLightReduction::ScheduleTime::Schema::s_hour_metadata__()
+{
+  _QWORD *v0; // rax
+  _QWORD *v1; // rax
+  __int64 v2; // r8
+  char *v3; // rcx
+  _QWORD *v4; // rbx
+  char **v5; // rcx
+  __int64 **v6; // r8
+  __int64 *i; // rcx
+  __int64 v8; // rax
+  __int64 j; // rcx
+  void *Block[2]; // [rsp+20h] [rbp-28h] BYREF
+
+  *(_OWORD *)Block = 0LL;
+  v0 = operator new(96LL);
+  *v0 = v0;
+  v0[1] = v0;
+  v0[2] = v0;
+  *((_WORD *)v0 + 12) = 257;
+  Block[0] = v0;
+  Windows::Data::BlueLightReduction::ScheduleTime::Schema::s_hour_metadata = 0LL;
+  *(_QWORD *)&xmmword_180431000 = 0LL;
+  *((_QWORD *)&xmmword_180431000 + 1) = 15LL;
+  Windows::Data::BlueLightReduction::ScheduleTime::Schema::s_hour_metadata = 0;
+  xmmword_180431010 = 0LL;
+  xmmword_180431020 = (__int128)_mm_load_si128((const __m128i *)&_xmm);
+  LOBYTE(xmmword_180431010) = 0;
+  qword_180431030 = 0LL;
+  qword_180431038 = 0LL;
+  v1 = operator new(96LL);
+  *v1 = v1;
+  v1[1] = v1;
+  v1[2] = v1;
+  *((_WORD *)v1 + 12) = 257;
+  qword_180431030 = v1;
+  dword_180431040 = 0;
+  qword_180431048 = 0LL;
+  qword_180431050 = 0LL;
+  qword_180431058 = 0LL;
+  xmmword_180431060 = 0LL;
+  xmmword_180431070 = (__int128)_mm_load_si128((const __m128i *)&_xmm);
+  LOBYTE(xmmword_180431060) = 0;
+  xmmword_180431080 = 0LL;
+  xmmword_180431090 = (__int128)_mm_load_si128((const __m128i *)&_xmm);
+  LOWORD(xmmword_180431080) = 0;
+  byte_1804310A0 = 0;
+  v3 = (char *)&Windows::Data::BlueLightReduction::ScheduleTime::Schema::s_hour_metadata;
+  if ( *((_QWORD *)&xmmword_180431000 + 1) < 4uLL )
+  {
+    std::string::_Reallocate_for<_lambda_66f57f934f28d61049862f64df852ff0_,char const *>(
+      (__int64)&Windows::Data::BlueLightReduction::ScheduleTime::Schema::s_hour_metadata,
+      4uLL,
+      v2,
+      "hour");
+  }
+  else
+  {
+    if ( *((_QWORD *)&xmmword_180431000 + 1) > 0xFuLL )
+    {
+      v3 = (char *)Windows::Data::BlueLightReduction::ScheduleTime::Schema::s_hour_metadata;
+    }
+    *(_QWORD *)&xmmword_180431000 = 4LL;
+    strcpy(v3, "hour");
+  }
+  dword_180431040 = 0;
+  v4 = (_QWORD *)qword_180431030;
+  std::_Tree_val<std::_Tree_simple_types<std::pair<std::string const,std::string>>>::_Erase_tree<std::allocator<std::_Tree_node<std::pair<std::string const,std::string>,void *>>>(
+    (__int64)&qword_180431030,
+    (__int64)&qword_180431030,
+    *(__int64 **)(qword_180431030 + 8LL));
+  v4[1] = v4;
+  *v4 = v4;
+  v4[2] = v4;
+  qword_180431038 = 0LL;
+  IMyPeopleSettingsListener::IMyPeopleSettingsListener((IMyPeopleSettingsListener *)Block);
+  IMyPeopleSettingsListener::IMyPeopleSettingsListener((IMyPeopleSettingsListener *)&qword_180431030);
+  *(_QWORD *)(qword_180431030 + 8LL) = std::_Tree<std::_Tmap_traits<std::string,std::string,std::less<std::string>,std::allocator<std::pair<std::string const,std::string>>,0>>::_Copy_nodes<0>(
+                                         v5,
+                                         *((_QWORD *)Block[0] + 1),
+                                         qword_180431030);
+  qword_180431038 = (__int64)Block[1];
+  v6 = *(__int64 ***)(qword_180431030 + 8LL);
+  if ( *((_BYTE *)v6 + 25) )
+  {
+    *qword_180431030 = qword_180431030;
+    *(_QWORD *)(qword_180431030 + 16LL) = qword_180431030;
+  }
+  else
+  {
+    for ( i = *v6; !*((_BYTE *)i + 25); i = (__int64 *)*i )
+    {
+      v6 = (__int64 **)i;
+    }
+    *qword_180431030 = v6;
+    v8 = *(_QWORD *)(qword_180431030 + 8LL);
+    for ( j = *(_QWORD *)(v8 + 16); !*(_BYTE *)(j + 25); j = *(_QWORD *)(j + 16) )
+    {
+      v8 = j;
+    }
+    *(_QWORD *)(qword_180431030 + 16LL) = v8;
+  }
+  qword_180431050 = 0LL;
+  std::_Tree_val<std::_Tree_simple_types<std::pair<std::string const,std::string>>>::_Erase_tree<std::allocator<std::_Tree_node<std::pair<std::string const,std::string>,void *>>>(
+    (__int64)Block,
+    (__int64)Block,
+    *((__int64 **)Block[0] + 1));
+  operator delete(Block[0]);
+  return atexit((void (__cdecl *)())dynamic_atexit_destructor_for__Windows::Data::BlueLightReduction::ScheduleTime::Schema::s_hour_metadata__);
+}

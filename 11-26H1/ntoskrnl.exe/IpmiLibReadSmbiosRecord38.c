@@ -1,0 +1,83 @@
+/*
+ * XREFs of IpmiLibReadSmbiosRecord38
+ * Callers:
+ *     IpmiHwInitializeContext
+ * Callees:
+ *     ExAllocatePool2
+ *     ExFreePoolWithTag
+ *     ExGetSystemFirmwareTable
+ */
+
+__int64 __fastcall IpmiLibReadSmbiosRecord38(__int64 a1)
+{
+  char *Pool2; // rdi
+  NTSTATUS SystemFirmwareTable; // ebx
+  _WORD *v4; // rcx
+  unsigned __int64 v5; // rdx
+  __int64 v6; // rax
+  _WORD *v7; // rcx
+  _WORD *i; // rax
+  _WORD *v9; // rax
+  ULONG BufferLength; // [rsp+68h] [rbp+10h] BYREF
+
+  BufferLength = 0;
+  Pool2 = 0LL;
+  SystemFirmwareTable = ExGetSystemFirmwareTable(0x52534D42u, 0, 0LL, 0, &BufferLength);
+  if ( SystemFirmwareTable == STATUS_BUFFER_TOO_SMALL )
+  {
+    Pool2 = (char *)ExAllocatePool2(POOL_FLAG_PAGED, BufferLength, 'IMPI');
+    if ( !Pool2 )
+    {
+      return (unsigned int)-1073741801;
+    }
+    SystemFirmwareTable = ExGetSystemFirmwareTable(0x52534D42u, 0, Pool2, BufferLength, &BufferLength);
+  }
+  if ( SystemFirmwareTable >= 0 )
+  {
+    v4 = Pool2 + 8;
+    v5 = (unsigned __int64)&Pool2[BufferLength];
+    while ( (unsigned __int64)v4 < v5 )
+    {
+      if ( (unsigned __int64)(v4 + 2) > v5 )
+      {
+        goto LABEL_20;
+      }
+      if ( *(_BYTE *)v4 == 127 )
+      {
+        break;
+      }
+      v6 = *((unsigned __int8 *)v4 + 1);
+      if ( *(_BYTE *)v4 == 38 )
+      {
+        if ( (unsigned __int8)v6 >= 0x12u && (unsigned __int64)v4 + v6 <= v5 )
+        {
+          SystemFirmwareTable = 0;
+          *(_OWORD *)a1 = *(_OWORD *)v4;
+          *(_WORD *)(a1 + 16) = v4[8];
+          goto LABEL_22;
+        }
+LABEL_20:
+        SystemFirmwareTable = STATUS_DATA_ERROR;
+        goto LABEL_22;
+      }
+      v7 = (_WORD *)((char *)v4 + v6);
+      if ( (unsigned __int64)v7 > v5 )
+      {
+        goto LABEL_20;
+      }
+      for ( i = v7 + 1; (unsigned __int64)i < v5 && *v7; i = (_WORD *)((char *)v9 + 3) )
+      {
+        v9 = v7;
+        v7 = (_WORD *)((char *)v7 + 1);
+      }
+      v4 = v7 + 1;
+    }
+    SystemFirmwareTable = STATUS_NOT_FOUND;
+  }
+LABEL_22:
+  if ( Pool2 )
+  {
+    ExFreePoolWithTag(Pool2, 'IMPI');
+  }
+  return (unsigned int)SystemFirmwareTable;
+}

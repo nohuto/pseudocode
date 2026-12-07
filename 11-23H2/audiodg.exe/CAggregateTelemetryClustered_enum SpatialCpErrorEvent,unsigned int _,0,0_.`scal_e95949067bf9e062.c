@@ -1,0 +1,20 @@
+/*
+ * XREFs of ??_G?$CAggregateTelemetryClustered@W4SpatialCpErrorEvent@@PEAI$0A@$0A@@@UEAAPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$CAggregateTelemetryClustered@W4SpatialCpErrorEvent@@PEAI$0A@$0A@@@UEAA@XZ
+ *     ??3@YAXPEAX_K@Z
+ */
+
+void *__fastcall CAggregateTelemetryClustered<enum SpatialCpErrorEvent,unsigned int *,0,0>::`scalar deleting destructor'(
+        void *Block,
+        char a2)
+{
+  CAggregateTelemetryClustered<enum SpatialCpErrorEvent,unsigned int *,0,0>::~CAggregateTelemetryClustered<enum SpatialCpErrorEvent,unsigned int *,0,0>((__int64)Block);
+  if ( (a2 & 1) != 0 )
+  {
+    operator delete(Block);
+  }
+  return Block;
+}

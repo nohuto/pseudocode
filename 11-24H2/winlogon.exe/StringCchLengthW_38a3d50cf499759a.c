@@ -1,0 +1,31 @@
+/*
+ * XREFs of StringCchLengthW
+ * Callers:
+ *     ?IsContentDeliveryPolicyEnforced@Policy@CreativeFramework@@YA_NXZ
+ *     WlSecureDesktoppCompleteConfirmationRequest
+ * Callees:
+ *     StringLengthWorkerW
+ */
+
+HRESULT __stdcall StringCchLengthW(STRSAFE_PCNZWCH psz, size_t cchMax, size_t *pcchLength)
+{
+  HRESULT result; // eax
+
+  if ( psz )
+  {
+    result = StringLengthWorkerW(psz, cchMax, pcchLength);
+    if ( result >= 0 )
+    {
+      return result;
+    }
+  }
+  else
+  {
+    result = -2147024809;
+  }
+  if ( pcchLength )
+  {
+    *pcchLength = 0LL;
+  }
+  return result;
+}

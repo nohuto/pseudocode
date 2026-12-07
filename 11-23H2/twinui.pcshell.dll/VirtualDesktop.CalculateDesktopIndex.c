@@ -1,0 +1,155 @@
+/*
+ * XREFs of ?CalculateDesktopIndex@VirtualDesktop@@AEAAJXZ
+ * Callers:
+ *     ?RuntimeClassInitialize@VirtualDesktop@@QEAAJPEAUIVirtualDesktop@@PEAUIThumbnailDeviceSource@@PEAUIVirtualDesktopManagerInternal@@PEAUIVirtualDesktopNotificationService@@@Z
+ *     ?UpdateDesktopIndex@VirtualDesktop@@AEAAJXZ
+ * Callees:
+ *     ??0?$ObjectArrayAdapterImpl@UIImmersiveMonitor@@V?$ComPtr@UIImmersiveMonitor@@@WRL@Microsoft@@@details@@QEAA@PEAUIObjectArray@@@Z
+ *     ??0Iterator@?$ObjectArrayAdapterImpl@UIVirtualDesktop@@V?$ComPtr@UIVirtualDesktop@@@WRL@Microsoft@@@details@@QEAA@QEAV12@I@Z
+ *     ??1?$com_ptr_t@UIDataObject@@Uerr_exception_policy@wil@@@wil@@QEAA@XZ
+ *     ??1?$ComPtr@UICreatingProcess@@@WRL@Microsoft@@QEAA@XZ
+ *     ??1?$ComPtr@UIShellRotationManager@@@WRL@Microsoft@@QEAA@XZ
+ *     ??1?$tuple@V?$ComPtr@UIVirtualDesktop@@@WRL@Microsoft@@W4VirtualDesktopSwitchType@@@std@@QEAA@XZ
+ *     ??1SyncLockExclusive@Details@Wrappers@WRL@Microsoft@@QEAA@XZ
+ *     ?GetCurrentObject@Iterator@?$ObjectArrayAdapterImpl@UIVirtualDesktop@@V?$ComPtr@UIVirtualDesktop@@@WRL@Microsoft@@@details@@AEAAXXZ
+ *     ?InternalAddRef@?$ComPtr@UIWindowingEnvironmentConfig@@@WRL@Microsoft@@IEBAXXZ
+ *     ?LockExclusive@SRWLock@Wrappers@WRL@Microsoft@@SA?AVSyncLockExclusive@Details@234@PEAU_RTL_SRWLOCK@@@Z
+ *     ?ReleaseAndGetAddressOf@?$ComPtr@UIObjectArray@@@WRL@Microsoft@@QEAAPEAPEAUIObjectArray@@XZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?SHIsSameObject@@YAHPEAUIUnknown@@0@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=8
+__int64 __fastcall VirtualDesktop::CalculateDesktopIndex(VirtualDesktop *this)
+{
+  __int64 v2; // rdi
+  __int64 (__fastcall *v3)(__int64, __int64 *); // rbx
+  __int64 *AddressOf; // rax
+  int v5; // eax
+  unsigned int v6; // edi
+  char v7; // r14
+  __int64 v8; // rsi
+  struct IUnknown *v9; // rbx
+  IUnknownVtbl *lpVtbl; // rax
+  int v11; // eax
+  __int64 v12; // rdx
+  RTL_SRWLOCK *v14; // [rsp+20h] [rbp-58h] BYREF
+  __int64 v15; // [rsp+28h] [rbp-50h] BYREF
+  int v16; // [rsp+30h] [rbp-48h]
+  __int64 v17; // [rsp+38h] [rbp-40h] BYREF
+  struct IUnknown *v18; // [rsp+40h] [rbp-38h]
+  __int64 v19; // [rsp+48h] [rbp-30h]
+  __int64 v20[5]; // [rsp+50h] [rbp-28h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+30h]
+  int v22; // [rsp+B0h] [rbp+38h] BYREF
+  __int64 v23; // [rsp+B8h] [rbp+40h] BYREF
+  struct IUnknown *v24; // [rsp+C0h] [rbp+48h] BYREF
+  __int64 v25; // [rsp+C8h] [rbp+50h] BYREF
+
+  Microsoft::WRL::Wrappers::SRWLock::LockExclusive(&v14, (RTL_SRWLOCK *)this + 35);
+  v25 = 0LL;
+  v2 = *((_QWORD *)this + 15);
+  v3 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v2 + 56LL);
+  AddressOf = Microsoft::WRL::ComPtr<IObjectArray>::ReleaseAndGetAddressOf(&v25);
+  v5 = v3(v2, AddressOf);
+  v6 = v5;
+  if ( v5 < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      312LL,
+      (__int64)"pcshell\\twinui\\virtualdesktopdatasource\\lib\\virtualdesktop.cpp",
+      (const char *)(unsigned int)v5);
+    goto LABEL_19;
+  }
+  v7 = 0;
+  v8 = 0LL;
+  details::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>::ObjectArrayAdapterImpl<IImmersiveMonitor,Microsoft::WRL::ComPtr<IImmersiveMonitor>>(
+    (__int64)&v15,
+    v25);
+  details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::Iterator::Iterator(
+    (__int64)&v17,
+    (__int64)&v15,
+    0);
+  details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::Iterator::Iterator(
+    (__int64)v20,
+    (__int64)&v15,
+    v16);
+  while ( 1 )
+  {
+    if ( (_DWORD)v17 == LODWORD(v20[0]) && v19 == v20[2] )
+    {
+      goto LABEL_13;
+    }
+    v9 = v18;
+    v24 = v18;
+    Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v24);
+    v22 = 0;
+    v23 = 0LL;
+    lpVtbl = v9->lpVtbl;
+    v23 = 0LL;
+    v11 = ((__int64 (__fastcall *)(struct IUnknown *, GUID *, __int64 *))lpVtbl->QueryInterface)(
+            v9,
+            &GUID_a871910e_6cc0_4e65_8b9b_458ce9115e30,
+            &v23);
+    v6 = v11;
+    if ( v11 < 0 )
+    {
+      v12 = 320LL;
+      goto LABEL_18;
+    }
+    v11 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v23 + 56LL))(v23, &v22);
+    v6 = v11;
+    if ( v11 < 0 )
+    {
+      v12 = 321LL;
+LABEL_18:
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        v12,
+        (__int64)"pcshell\\twinui\\virtualdesktopdatasource\\lib\\virtualdesktop.cpp",
+        (const char *)(unsigned int)v11);
+      wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v23);
+      Microsoft::WRL::ComPtr<IShellRotationManager>::~ComPtr<IShellRotationManager>((__int64 *)&v24);
+      std::tuple<Microsoft::WRL::ComPtr<IVirtualDesktop>,enum VirtualDesktopSwitchType>::~tuple<Microsoft::WRL::ComPtr<IVirtualDesktop>,enum VirtualDesktopSwitchType>(v20);
+      std::tuple<Microsoft::WRL::ComPtr<IVirtualDesktop>,enum VirtualDesktopSwitchType>::~tuple<Microsoft::WRL::ComPtr<IVirtualDesktop>,enum VirtualDesktopSwitchType>(&v17);
+      Microsoft::WRL::ComPtr<ICreatingProcess>::~ComPtr<ICreatingProcess>(&v15);
+      goto LABEL_19;
+    }
+    if ( v22 )
+    {
+      goto LABEL_11;
+    }
+    if ( (unsigned int)SHIsSameObject(v9, *((struct IUnknown **)this + 14)) )
+    {
+      break;
+    }
+    ++v8;
+LABEL_11:
+    wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v23);
+    Microsoft::WRL::ComPtr<IShellRotationManager>::~ComPtr<IShellRotationManager>((__int64 *)&v24);
+    LODWORD(v17) = v17 + 1;
+    details::ObjectArrayAdapterImpl<IVirtualDesktop,Microsoft::WRL::ComPtr<IVirtualDesktop>>::Iterator::GetCurrentObject((unsigned int *)&v17);
+  }
+  v7 = 1;
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>(&v23);
+  Microsoft::WRL::ComPtr<IShellRotationManager>::~ComPtr<IShellRotationManager>((__int64 *)&v24);
+LABEL_13:
+  std::tuple<Microsoft::WRL::ComPtr<IVirtualDesktop>,enum VirtualDesktopSwitchType>::~tuple<Microsoft::WRL::ComPtr<IVirtualDesktop>,enum VirtualDesktopSwitchType>(v20);
+  std::tuple<Microsoft::WRL::ComPtr<IVirtualDesktop>,enum VirtualDesktopSwitchType>::~tuple<Microsoft::WRL::ComPtr<IVirtualDesktop>,enum VirtualDesktopSwitchType>(&v17);
+  Microsoft::WRL::ComPtr<ICreatingProcess>::~ComPtr<ICreatingProcess>(&v15);
+  if ( v7 )
+  {
+    *((_QWORD *)this + 18) = v8;
+    v6 = 0;
+  }
+  else
+  {
+    v6 = -2147319765;
+  }
+LABEL_19:
+  Microsoft::WRL::ComPtr<ICreatingProcess>::~ComPtr<ICreatingProcess>(&v25);
+  Microsoft::WRL::Wrappers::Details::SyncLockExclusive::~SyncLockExclusive(&v14);
+  return v6;
+}

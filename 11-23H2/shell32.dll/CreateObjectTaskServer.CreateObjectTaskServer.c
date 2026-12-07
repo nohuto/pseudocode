@@ -1,0 +1,24 @@
+/*
+ * XREFs of ??0CreateObjectTaskServer@@QEAA@XZ
+ * Callers:
+ *     ??$MakeAndInitialize@VCreateObjectTaskServer@@UIUnknown@@$$V@Details@WRL@Microsoft@@YAJPEAPEAUIUnknown@@@Z
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+CreateObjectTaskServer *__fastcall CreateObjectTaskServer::CreateObjectTaskServer(CreateObjectTaskServer *this)
+{
+  *((_DWORD *)this + 5) = 1;
+  *(_QWORD *)this = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,ITaskHandler,IClassFactory>::`vftable'{for `ITaskHandler'};
+  *((_QWORD *)this + 1) = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,ITaskHandler,IClassFactory>::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IClassFactory>'};
+  if ( Microsoft::WRL::Details::ModuleBase::module_ )
+  {
+    (*(void (__fastcall **)(struct Microsoft::WRL::Details::ModuleBase *))(*(_QWORD *)Microsoft::WRL::Details::ModuleBase::module_
+                                                                         + 8LL))(Microsoft::WRL::Details::ModuleBase::module_);
+  }
+  *(_QWORD *)this = &CreateObjectTaskServer::`vftable'{for `ITaskHandler'};
+  *((_QWORD *)this + 1) = &CreateObjectTaskServer::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IClassFactory>'};
+  *((_DWORD *)this + 6) = 0;
+  *((_QWORD *)this + 4) = 0LL;
+  return this;
+}

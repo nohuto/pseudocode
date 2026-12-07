@@ -1,0 +1,27 @@
+/*
+ * XREFs of HUBPDO_GetHubSymbolicLinkName
+ * Callers:
+ *     HUBPDO_GetHubName
+ * Callees:
+ *     _guard_dispatch_icall_nop
+ */
+
+void __fastcall HUBPDO_GetHubSymbolicLinkName(__int64 a1, UNICODE_STRING *a2)
+{
+  __int64 v4; // rdx
+  __int64 v5; // rdx
+
+  RtlInitUnicodeString(a2, 0LL);
+  v4 = *(_QWORD *)(a1 + 24);
+  if ( v4 )
+  {
+    v5 = *(_QWORD *)(v4 + 2136);
+    if ( v5 )
+    {
+      (*(void (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, UNICODE_STRING *))(WdfFunctions_01015 + 2472))(
+        WdfDriverGlobals,
+        v5,
+        a2);
+    }
+  }
+}

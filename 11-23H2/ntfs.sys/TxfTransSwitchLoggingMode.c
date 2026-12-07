@@ -1,0 +1,213 @@
+/*
+ * XREFs of TxfTransSwitchLoggingMode
+ * Callers:
+ *     TxfFsctlModifyRm
+ * Callees:
+ *     __security_check_cookie
+ *     memset
+ *     NtfsCleanupIrpContext
+ *     NtfsInitializeIrpContextInternal
+ *     NtfsInitializeTopLevelIrp
+ *     NtfsPurgeFileRecordCache
+ *     NtfsSetIrpContextVcb
+ *     NtfsStatusTraceAndDebugInternal
+ *     NtfsUpdateIrpContextWithTopLevel
+ *     TxfDereferenceTransaction
+ *     TxfHardErrorFcn
+ *     TxfTransFreeze
+ *     TxfTransWriteLogArray
+ */
+
+__int64 __fastcall TxfTransSwitchLoggingMode(__int64 a1, int a2)
+{
+  ULONG_PTR v4; // rax
+  int v5; // eax
+  int v6; // edx
+  int v7; // ecx
+  NTSTATUS appended; // ebx
+  unsigned int v9; // r8d
+  int v10; // eax
+  unsigned int v11; // r9d
+  char v13; // [rsp+50h] [rbp-388h]
+  NTSTATUS v14; // [rsp+54h] [rbp-384h] BYREF
+  char v15; // [rsp+58h] [rbp-380h]
+  __int64 v16; // [rsp+60h] [rbp-378h]
+  CLFS_WRITE_ENTRY v17; // [rsp+68h] [rbp-370h] BYREF
+  int v18; // [rsp+78h] [rbp-360h]
+  CLFS_WRITE_ENTRY v19; // [rsp+80h] [rbp-358h] BYREF
+  LONGLONG rgcbReservation[2]; // [rsp+90h] [rbp-348h] BYREF
+  _OWORD v21[2]; // [rsp+A0h] [rbp-338h] BYREF
+  __int64 v22; // [rsp+C0h] [rbp-318h]
+  _DWORD v23[20]; // [rsp+D0h] [rbp-308h] BYREF
+  __int64 v24[82]; // [rsp+120h] [rbp-2B8h] BYREF
+
+  v16 = a1;
+  memset(v21, 0, sizeof(v21));
+  v22 = 0LL;
+  memset(&v24[68], 0, 0x68uLL);
+  v13 = 0;
+  v15 = 0;
+  memset(v23, 0, sizeof(v23));
+  v14 = 0;
+  v17.Buffer = v24;
+  memset(v24, 0, 0x220uLL);
+  if ( !(unsigned int)NtfsInitializeIrpContextInternal(0LL, 1, 0, (__int64 *)&v17) )
+  {
+    *((_WORD *)v17.Buffer + 1) = 648;
+  }
+  NtfsSetIrpContextVcb((__int64)v24, *(_QWORD *)(*(_QWORD *)(a1 + 208) + 16LL));
+  v4 = NtfsInitializeTopLevelIrp((__int64)v21, 3, v24[12]);
+  NtfsUpdateIrpContextWithTopLevel((__int64)v24, v4);
+  HIDWORD(v24[1]) |= 0x10001u;
+  if ( (*(_DWORD *)(a1 + 16) & 0x20) == 0 )
+  {
+    HIDWORD(v24[53]) |= 0x40u;
+  }
+  TxfTransFreeze(a1, 0);
+  v15 = 1;
+  v5 = *(_DWORD *)(a1 + 16);
+  v6 = v5 & 0x40;
+  v18 = v6;
+  v7 = v5 & 1;
+  if ( (v5 & 0xA0) != 0 && ((v5 & 1) == 0 || !a2) )
+  {
+    appended = STATUS_TOO_LATE;
+    if ( NtfsStatusDebugFlags )
+    {
+      v9 = 3216247;
+LABEL_10:
+      NtfsStatusTraceAndDebugInternal(0LL, 0xC0000189, v9);
+      goto LABEL_11;
+    }
+    goto LABEL_11;
+  }
+  v10 = v5 & 0x9000000;
+  if ( !a2 )
+  {
+    if ( v10 )
+    {
+      goto LABEL_20;
+    }
+LABEL_16:
+    if ( !v7 )
+    {
+      appended = 0;
+      goto LABEL_11;
+    }
+    appended = STATUS_TOO_LATE;
+    if ( NtfsStatusDebugFlags )
+    {
+      v9 = 3216267;
+      goto LABEL_10;
+    }
+LABEL_11:
+    v14 = appended;
+    goto LABEL_39;
+  }
+  if ( v10 )
+  {
+    goto LABEL_16;
+  }
+LABEL_20:
+  if ( v7 )
+  {
+    _InterlockedOr((volatile signed __int32 *)(a1 + 16), 0x8000000u);
+    appended = STATUS_TOO_LATE;
+    if ( !NtfsStatusDebugFlags )
+    {
+      goto LABEL_11;
+    }
+    v9 = 3216287;
+    goto LABEL_10;
+  }
+  if ( !v6 )
+  {
+    goto LABEL_29;
+  }
+  *(__m128i *)rgcbReservation = _mm_load_si128((const __m128i *)&_xmm);
+  NtfsPurgeFileRecordCache((__int64)v24);
+  HIDWORD(v24[0]) |= 0x200u;
+  appended = ClfsReserveAndAppendLog(
+               *(PVOID *)(*(_QWORD *)(a1 + 208) + 512LL),
+               0LL,
+               0,
+               0LL,
+               0LL,
+               2u,
+               rgcbReservation,
+               0,
+               0LL);
+  v14 = appended;
+  HIDWORD(v24[0]) &= ~0x200u;
+  if ( appended < 0 )
+  {
+    goto LABEL_39;
+  }
+  LOWORD(v23[0]) = 3;
+  v23[1] = 19;
+  v19.Buffer = v23;
+  v19.ByteLength = 80;
+  TxfTransWriteLogArray(a1, &v19, 1u, 4u, (__int64)v24, 0, 0, 0, &v14);
+  appended = v14;
+  if ( v14 < 0 )
+  {
+    if ( v14 != STATUS_INSUFFICIENT_RESOURCES && v14 != STATUS_NO_MEMORY )
+    {
+      v11 = 3216384;
+LABEL_37:
+      TxfHardErrorFcn((__int64)v24, *(_QWORD *)(a1 + 208), appended, v11);
+LABEL_38:
+      appended = v14;
+    }
+  }
+  else
+  {
+LABEL_29:
+    ExAcquireResourceExclusiveLite((PERESOURCE)(*(_QWORD *)(a1 + 24) + 80LL), 1u);
+    if ( a2 )
+    {
+      _InterlockedOr((volatile signed __int32 *)(a1 + 16), 0x1000000u);
+    }
+    else
+    {
+      _InterlockedAnd((volatile signed __int32 *)(a1 + 16), 0xFEFFFFFF);
+    }
+    ExReleaseResourceLite((PERESOURCE)(*(_QWORD *)(a1 + 24) + 80LL));
+    if ( !v18 )
+    {
+      goto LABEL_38;
+    }
+    v17.Buffer = v23;
+    v17.ByteLength = 80;
+    TxfTransWriteLogArray(a1, &v17, 1u, 4u, (__int64)v24, 0, 0, 0, &v14);
+    appended = v14;
+    if ( v14 < 0 && v14 != STATUS_INSUFFICIENT_RESOURCES && v14 != STATUS_NO_MEMORY )
+    {
+      v11 = 3216444;
+      goto LABEL_37;
+    }
+  }
+LABEL_39:
+  if ( appended < 0 )
+  {
+    ExAcquireResourceExclusiveLite((PERESOURCE)(*(_QWORD *)(a1 + 24) + 80LL), 1u);
+    v13 = 1;
+    if ( (*(_DWORD *)(a1 + 16) & 0x22) != 0 )
+    {
+      if ( NtfsStatusDebugFlags )
+      {
+        NtfsStatusTraceAndDebugInternal(0LL, 0xC0190015, 0x31146Bu);
+      }
+      v14 = STATUS_TRANSACTION_ALREADY_ABORTED;
+    }
+  }
+  if ( v13 )
+  {
+    ExReleaseResourceLite((PERESOURCE)(*(_QWORD *)(a1 + 24) + 80LL));
+  }
+  v17.Buffer = (PVOID)a1;
+  TxfDereferenceTransaction((__int64 *)&v17, 1);
+  HIDWORD(v24[1]) &= ~0x10000u;
+  NtfsCleanupIrpContext((__int64)v24, 0);
+  return (unsigned int)v14;
+}

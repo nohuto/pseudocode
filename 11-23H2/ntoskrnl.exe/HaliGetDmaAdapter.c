@@ -1,0 +1,16 @@
+/*
+ * XREFs of HaliGetDmaAdapter
+ * Callers:
+ *     <none>
+ * Callees:
+ *     HalpDmaFindDeviceObjectByToken
+ *     HalpGetAdapter
+ */
+
+PHYSICAL_ADDRESS *__fastcall HaliGetDmaAdapter(__int64 a1, __int64 a2, ULONG *a3)
+{
+  struct _DEVICE_OBJECT *DeviceObjectByToken; // rax
+
+  DeviceObjectByToken = (struct _DEVICE_OBJECT *)HalpDmaFindDeviceObjectByToken((__int64)KeGetCurrentThread(), 0, 0);
+  return HalpGetAdapter(a2, DeviceObjectByToken, a3);
+}

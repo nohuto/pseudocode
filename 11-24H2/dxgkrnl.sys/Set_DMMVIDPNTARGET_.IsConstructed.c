@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?IsConstructed@?$Set@VDMMVIDPNTARGET@@@@UEBAEXZ
+ * Callers:
+ *     ??0DMMVIDEOPRESENTSOURCESET@@QEAA@QEAVVIDPN_MGR@@@Z
+ *     ??0DMMVIDEOPRESENTTARGETSET@@QEAA@QEAVVIDPN_MGR@@@Z
+ *     ??0DMMVIDPNSOURCEMODESET@@IEAA@PEAVDMMVIDPNSOURCE@@@Z
+ *     ??0DMMVIDPNSOURCESET@@QEAA@QEAVDMMVIDPN@@@Z
+ *     ??0DMMVIDPNTARGETMODESET@@IEAA@PEAVDMMVIDPNTARGET@@@Z
+ *     ??0DMMVIDPNTARGETSET@@QEAA@QEAVDMMVIDPN@@@Z
+ *     ??0DMMVIDPNTOPOLOGY@@QEAA@XZ
+ *     ?IsConstructed@DMMVIDPNTOPOLOGY@@UEBAEXZ
+ * Callees:
+ *     _guard_dispatch_icall
+ */
+
+__int64 __fastcall Set<DMMVIDPNTARGET>::IsConstructed(__int64 a1)
+{
+  return (**(__int64 (__fastcall ***)(__int64))(a1 + 8))(a1 + 8);
+}

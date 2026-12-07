@@ -1,0 +1,127 @@
+/*
+ * XREFs of ?ndisXlateAddWolPatternToPacketPatternOid@@YAHPEAU_NDIS_OID_REQUEST@@PEAE@Z
+ * Callers:
+ *     ?ndisOidPrePMAddWOLPattern@@YAEPEAU_NDIS_REQ_TRACKER@@@Z
+ * Callees:
+ *     ??$MakeExtendedPoolPtr@U_NDIS_PM_PACKET_PATTERN@@@@YA?AV?$unique_ptr@U_NDIS_PM_PACKET_PATTERN@@U?$KFreePool@U_NDIS_PM_PACKET_PATTERN@@@@@wistd@@KKPEAK@Z
+ *     ??$MakePoolPtr@U_NDIS_WOL_XLATION_CONTEXT@@@@YA?AV?$unique_ptr@U_NDIS_WOL_XLATION_CONTEXT@@U?$KFreePool@U_NDIS_WOL_XLATION_CONTEXT@@@@@wistd@@K@Z
+ *     memmove
+ *     WPP_RECORDER_SF_q
+ *     WPP_RECORDER_SF_qD
+ */
+
+__int64 __fastcall ndisXlateAddWolPatternToPacketPatternOid(struct _NDIS_OID_REQUEST *a1, unsigned __int8 *a2)
+{
+  _DWORD *InformationBuffer; // r15
+  unsigned int v3; // esi
+  __int64 v6; // rdx
+  _QWORD *v7; // rbx
+  unsigned int v8; // ecx
+  unsigned int v9; // r8d
+  _DWORD *v10; // rdi
+  char *v11; // rcx
+  int v12; // eax
+  UINT v14; // [rsp+70h] [rbp+8h] BYREF
+  PVOID P; // [rsp+78h] [rbp+10h] BYREF
+
+  InformationBuffer = a1->DATA.QUERY_INFORMATION.InformationBuffer;
+  v3 = 0;
+  v14 = 0;
+  *a2 = 0;
+  if ( InformationBuffer[3] == 1 )
+  {
+    MakePoolPtr<_NDIS_WOL_XLATION_CONTEXT>(&P);
+    v7 = P;
+    if ( P )
+    {
+      *(_DWORD *)P = a1->DATA.QUERY_INFORMATION.Oid;
+      v7[1] = a1->DATA.QUERY_INFORMATION.InformationBuffer;
+      *((_DWORD *)v7 + 4) = a1->DATA.QUERY_INFORMATION.InformationBufferLength;
+      v8 = InformationBuffer[41];
+      v9 = v8 + InformationBuffer[43];
+      if ( v9 < v8 )
+      {
+        if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+        {
+          WPP_RECORDER_SF_q(
+            WPP_GLOBAL_Control->AutoLogContext,
+            4u,
+            0xBu,
+            0x72u,
+            (LPGUID)&WPP_33b5c7f837793d19eb735ddb4a4631dd_Traceguids,
+            a1);
+        }
+        v3 = -1073741811;
+      }
+      else
+      {
+        MakeExtendedPoolPtr<_NDIS_PM_PACKET_PATTERN>(&P, v6, v9, &v14);
+        v10 = P;
+        if ( P )
+        {
+          v11 = (char *)P + 24;
+          *((_DWORD *)P + 1) = InformationBuffer[37];
+          *v10 = InformationBuffer[2];
+          v12 = InformationBuffer[41];
+          v10[2] = v12;
+          v10[3] = v12 + 24;
+          v10[4] = InformationBuffer[43];
+          memmove(v11, (char *)InformationBuffer + (unsigned int)InformationBuffer[40], (unsigned int)v10[2]);
+          memmove(
+            (char *)v10 + (unsigned int)v10[3],
+            (char *)InformationBuffer + (unsigned int)InformationBuffer[42],
+            (unsigned int)v10[4]);
+          a1->DATA.QUERY_INFORMATION.InformationBufferLength = v14;
+          a1->DATA.QUERY_INFORMATION.Oid = -50265853;
+          a1->DATA.QUERY_INFORMATION.InformationBuffer = v10;
+          v7[3] = v10;
+          *(_QWORD *)&a1->NdisReserved[72] = v7;
+          return v3;
+        }
+        if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+        {
+          WPP_RECORDER_SF_q(
+            WPP_GLOBAL_Control->AutoLogContext,
+            4u,
+            (_DWORD)P + 11,
+            (_WORD)P + 115,
+            (LPGUID)&WPP_33b5c7f837793d19eb735ddb4a4631dd_Traceguids,
+            a1);
+        }
+        v3 = -1073741670;
+      }
+      *a2 = 1;
+      ExFreePoolWithTag(v7, 0);
+      return v3;
+    }
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      WPP_RECORDER_SF_q(
+        WPP_GLOBAL_Control->AutoLogContext,
+        4u,
+        (_DWORD)P + 11,
+        (_WORD)P + 113,
+        (LPGUID)&WPP_33b5c7f837793d19eb735ddb4a4631dd_Traceguids,
+        a1);
+    }
+    v3 = -1073741670;
+    *a2 = 1;
+  }
+  else
+  {
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      WPP_RECORDER_SF_qD(
+        WPP_GLOBAL_Control->AutoLogContext,
+        4u,
+        0xBu,
+        0x70u,
+        (LPGUID)&WPP_33b5c7f837793d19eb735ddb4a4631dd_Traceguids,
+        a1,
+        InformationBuffer[3]);
+    }
+    *a2 = 1;
+    return (unsigned int)-1073741637;
+  }
+  return v3;
+}

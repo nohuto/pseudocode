@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?DoesGroupConfigExistInStore@AssignedAccessConfigStoreV1@AssignedAccess@Internal@Windows@@EEAA_NXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _lambda_7a32b90734f372e87ecd5e5e89c702f7_::operator()
+ */
+
+bool __fastcall Windows::Internal::AssignedAccess::AssignedAccessConfigStoreV1::DoesGroupConfigExistInStore(
+        Windows::Internal::AssignedAccess::AssignedAccessConfigStoreV1 *this)
+{
+  char v1; // bl
+  __int64 v3[3]; // [rsp+20h] [rbp-18h] BYREF
+  char v4; // [rsp+40h] [rbp+8h] BYREF
+
+  v3[0] = (__int64)this;
+  v1 = 0;
+  v3[1] = (__int64)&v4;
+  v4 = 0;
+  if ( (int)lambda_7a32b90734f372e87ecd5e5e89c702f7_::operator()(v3) >= 0 )
+  {
+    return v4 != 0;
+  }
+  return v1;
+}

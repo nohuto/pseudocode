@@ -1,0 +1,18 @@
+/*
+ * XREFs of ?put_Name@?$EffectBase@UICrossFadeEffect@Effects@Composition@UI@Internal@Microsoft@@@Effects@Composition@UI@Internal@Microsoft@@UEAAJPEAUHSTRING__@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Set@HString@Wrappers@WRL@Microsoft@@QEAAJAEBQEAUHSTRING__@@@Z
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall Microsoft::Internal::UI::Composition::Effects::EffectBase<Microsoft::Internal::UI::Composition::Effects::ICrossFadeEffect>::put_Name(
+        __int64 a1,
+        HSTRING a2)
+{
+  HSTRING v3; // [rsp+20h] [rbp-18h] BYREF
+
+  v3 = a2;
+  return Microsoft::WRL::Wrappers::HString::Set((HSTRING *)(a1 + 56), &v3);
+}

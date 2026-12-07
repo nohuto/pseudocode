@@ -1,0 +1,49 @@
+/*
+ * XREFs of WPP_RECORDER_SF_DDi
+ * Callers:
+ *     Control_MapTransfer
+ *     Control_ValidateED0TrbPointerOnMismatch
+ *     Control_WdfEvtIoCanceledOnQueue
+ *     Control_WdfEvtRequestCancel
+ *     Control_WdfEvtTimerForTransferTimeout
+ *     Isoch_ProcessTransferEventWithED1
+ *     Isoch_RetrieveNextStage
+ *     Isoch_Stage_Find
+ *     Isoch_TransferData_Initialize
+ *     Isoch_WdfEvtRequestCancel
+ *     TR_ValidateSecureTransferType
+ * Callees:
+ *     _guard_dispatch_icall
+ */
+
+NTSTATUS WPP_RECORDER_SF_DDi(PVOID AutoLogContext, UCHAR a2, __int64 a3, USHORT a4, LPGUID MessageGuid, ...)
+{
+  __int64 v9; // [rsp+98h] [rbp+30h] BYREF
+  va_list va; // [rsp+98h] [rbp+30h]
+  __int64 v11; // [rsp+A0h] [rbp+38h] BYREF
+  va_list va1; // [rsp+A0h] [rbp+38h]
+  va_list va2; // [rsp+A8h] [rbp+40h] BYREF
+
+  va_start(va2, MessageGuid);
+  va_start(va1, MessageGuid);
+  va_start(va, MessageGuid);
+  v9 = va_arg(va1, _QWORD);
+  va_copy(va2, va1);
+  v11 = va_arg(va2, _QWORD);
+  if ( (WPP_GLOBAL_Control->Flags[0] & 0x2000) != 0 && WPP_GLOBAL_Control->Level >= a2 )
+  {
+    pfnWppTraceMessage(
+      WPP_GLOBAL_Control->Logger,
+      43LL,
+      MessageGuid,
+      a4,
+      (__int64 *)va,
+      4LL,
+      (__int64 *)va1,
+      4LL,
+      va2,
+      8LL,
+      0LL);
+  }
+  return WppAutoLogTrace(AutoLogContext, a2, 0xEu, MessageGuid, a4, va, 4LL, va1, 4LL, va2, 8LL, 0LL);
+}

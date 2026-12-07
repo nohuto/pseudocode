@@ -1,0 +1,148 @@
+/*
+ * XREFs of ?ReleaseSourceModeSet@DXGDMM_VIDPN_INTERFACE_V1_IMPL@@YAJQEAUD3DKMDT_HVIDPN__@@QEAUD3DKMDT_HVIDPNSOURCEMODESET__@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0?$EXCLUSIVEACCESS@VVIDPN_MGR@@@@QEAA@QEAVVIDPN_MGR@@@Z
+ *     ?GetContainer@?$ContainedBy@VDMMVIDPN@@@@QEBAPEAVDMMVIDPN@@XZ
+ *     ?GetFromHandle@?$ExposedViaHandle@VDMMVIDPN@@PEAUD3DKMDT_HVIDPN__@@@@SAPEAVDMMVIDPN@@PEAUD3DKMDT_HVIDPN__@@@Z
+ *     ?GetFromHandle@?$ExposedViaHandle@VDMMVIDPNSOURCEMODESET@@PEAUD3DKMDT_HVIDPNSOURCEMODESET__@@@@SAPEAVDMMVIDPNSOURCEMODESET@@PEAUD3DKMDT_HVIDPNSOURCEMODESET__@@@Z
+ *     ?PopProfilerEntry@DXGETWPROFILER_BASE@@QEAAXXZ
+ *     ?Release@DXGFASTMUTEX@@QEAAXXZ
+ *     ?ReleaseModeSet@DMMVIDPNSOURCE@@QEAAJPEAVDMMVIDPNSOURCEMODESET@@@Z
+ *     DXGETWPROFILER_BASE_PushProfilerEntry
+ *     McTemplateK0q_EtwWriteTransfer
+ */
+
+__int64 __fastcall DXGDMM_VIDPN_INTERFACE_V1_IMPL::ReleaseSourceModeSet(
+        DXGDMM_VIDPN_INTERFACE_V1_IMPL *this,
+        struct D3DKMDT_HVIDPN__ *const a2,
+        struct D3DKMDT_HVIDPNSOURCEMODESET__ *const a3)
+{
+  __int64 v5; // rax
+  __int64 v6; // rbx
+  __int64 v7; // rax
+  struct DMMVIDPNSOURCEMODESET *v8; // rsi
+  DMMVIDPNSOURCE *v9; // rdi
+  __int64 v10; // rcx
+  __int64 v11; // r8
+  __int64 v13; // rcx
+  __int64 v14; // r8
+  __int64 v15; // rcx
+  __int64 v16; // r8
+  __int64 v17; // rcx
+  __int64 v18; // r8
+  __int64 Container; // rax
+  __int64 v20; // rcx
+  __int64 v21; // r8
+  int v22; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v23; // [rsp+28h] [rbp-20h]
+  char v24; // [rsp+30h] [rbp-18h]
+  __int64 v25; // [rsp+90h] [rbp+48h] BYREF
+
+  v22 = -1;
+  v23 = 0LL;
+  if ( (qword_1401684C0 & 2) != 0 )
+  {
+    v24 = 1;
+    v22 = 6035;
+    if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+    {
+      McTemplateK0q_EtwWriteTransfer((__int64)this, &EventProfilerEnter, (__int64)a3, 6035);
+    }
+  }
+  else
+  {
+    v24 = 0;
+  }
+  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v22, 6035);
+  v5 = ExposedViaHandle<DMMVIDPN,D3DKMDT_HVIDPN__ *>::GetFromHandle((__int64)this);
+  v6 = v5;
+  if ( v5 )
+  {
+    if ( *(_QWORD *)(*(_QWORD *)(v5 + 48) + 128LL) == v5 )
+    {
+      WdLogSingleEntry1(2LL, v5);
+      WdLogGlobalForLineNumber = 4326;
+      DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v22);
+      if ( v24 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+      {
+        McTemplateK0q_EtwWriteTransfer(v15, &EventProfilerExit, v16, v22);
+      }
+      return 3223192387LL;
+    }
+    else
+    {
+      v7 = ExposedViaHandle<DMMVIDPNSOURCEMODESET,D3DKMDT_HVIDPNSOURCEMODESET__ *>::GetFromHandle((__int64)a2);
+      v8 = (struct DMMVIDPNSOURCEMODESET *)v7;
+      if ( v7 )
+      {
+        v9 = *(DMMVIDPNSOURCE **)(v7 + 112);
+        if ( !v9 )
+        {
+          WdLogSingleEntry0(1LL);
+          WdLogGlobalForLineNumber = 4353;
+        }
+        if ( !*((_QWORD *)v9 + 5) )
+        {
+          WdLogSingleEntry0(1LL);
+          WdLogGlobalForLineNumber = 68;
+        }
+        if ( ContainedBy<DMMVIDPN>::GetContainer(*((_QWORD *)v9 + 5) + 64LL) == v6 )
+        {
+          EXCLUSIVEACCESS<VIDPN_MGR>::EXCLUSIVEACCESS<VIDPN_MGR>(&v25, *(_QWORD *)(v6 + 48));
+          DMMVIDPNSOURCE::ReleaseModeSet(v9, v8);
+          DXGFASTMUTEX::Release((DXGFASTMUTEX *)(v25 + 40));
+          DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v22);
+          if ( v24 )
+          {
+            if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+            {
+              McTemplateK0q_EtwWriteTransfer(v10, &EventProfilerExit, v11, v22);
+            }
+          }
+          return 0LL;
+        }
+        else
+        {
+          if ( !*((_QWORD *)v9 + 5) )
+          {
+            WdLogSingleEntry0(1LL);
+            WdLogGlobalForLineNumber = 68;
+          }
+          Container = ContainedBy<DMMVIDPN>::GetContainer(*((_QWORD *)v9 + 5) + 64LL);
+          WdLogSingleEntry3(2LL, Container, (__int64)v8, v6);
+          WdLogGlobalForLineNumber = 4360;
+          DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v22);
+          if ( v24 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+          {
+            McTemplateK0q_EtwWriteTransfer(v20, &EventProfilerExit, v21, v22);
+          }
+          return 3223192368LL;
+        }
+      }
+      else
+      {
+        WdLogSingleEntry1(2LL, (__int64)a2);
+        WdLogGlobalForLineNumber = 4340;
+        DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v22);
+        if ( v24 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+        {
+          McTemplateK0q_EtwWriteTransfer(v17, &EventProfilerExit, v18, v22);
+        }
+        return 3223192328LL;
+      }
+    }
+  }
+  else
+  {
+    WdLogSingleEntry1(2LL, (__int64)this);
+    WdLogGlobalForLineNumber = 4316;
+    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v22);
+    if ( v24 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+    {
+      McTemplateK0q_EtwWriteTransfer(v13, &EventProfilerExit, v14, v22);
+    }
+    return 3223192323LL;
+  }
+}

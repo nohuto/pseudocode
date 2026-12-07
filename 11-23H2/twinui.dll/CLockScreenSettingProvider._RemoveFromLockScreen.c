@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?_RemoveFromLockScreen@CLockScreenSettingProvider@@AEAAJPEBG@Z
+ * Callers:
+ *     ?ChangedSetting@CLockScreenSettingProvider@@UEAAJPEAUISetting@@@Z
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CLockScreenSettingProvider::_RemoveFromLockScreen(
+        CLockScreenSettingProvider *this,
+        const unsigned __int16 *a2)
+{
+  HRESULT v3; // ebx
+  LPVOID v5; // [rsp+40h] [rbp+8h] BYREF
+
+  v5 = 0LL;
+  v3 = CoCreateInstance(&CLSID_LockScreenApplicationManager, 0LL, 1u, &GUID_b7ef4299_3fd3_4ef4_b75b_6d4fe925691d, &v5);
+  if ( v3 >= 0 )
+  {
+    v3 = (*(__int64 (__fastcall **)(LPVOID, const unsigned __int16 *, _QWORD))(*(_QWORD *)v5 + 48LL))(v5, a2, 0LL);
+  }
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v5);
+  return (unsigned int)v3;
+}

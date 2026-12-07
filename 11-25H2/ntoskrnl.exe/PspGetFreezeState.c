@@ -1,0 +1,12 @@
+/*
+ * XREFs of PspGetFreezeState
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+bool __fastcall PspGetFreezeState(__int64 a1)
+{
+  return (*(_DWORD *)(a1 + 136) & 8) != 0;
+}

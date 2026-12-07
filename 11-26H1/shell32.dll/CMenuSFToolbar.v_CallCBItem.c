@@ -1,0 +1,46 @@
+/*
+ * XREFs of ?v_CallCBItem@CMenuSFToolbar@@MEAAJHI_K_J@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_IDToPibData@CSFToolbar@@IEAAPEAVIBDATA@@IPEAH@Z
+ *     ?CallCB@CMenuSFToolbar@@IEAAJPEFBU_ITEMID_CHILD@@K_K_J@Z
+ *     ?Release@IBDATA@@QEAAKXZ
+ */
+
+__int64 __fastcall CMenuSFToolbar::v_CallCBItem(
+        CMenuSFToolbar *this,
+        unsigned int a2,
+        unsigned int a3,
+        __int64 a4,
+        __int64 a5)
+{
+  ITEMIDLIST *v5; // rbx
+  struct IBDATA *v9; // rax
+  ITEMIDLIST **v10; // rcx
+
+  v5 = 0LL;
+  if ( a3 == 50 )
+  {
+    v9 = 0LL;
+    if ( (*(_DWORD *)(a5 + 24) & 0x10000) != 0 )
+    {
+      v9 = *(struct IBDATA **)(a5 + 72);
+      _InterlockedIncrement((volatile signed __int32 *)v9 + 2);
+    }
+  }
+  else
+  {
+    v9 = CSFToolbar::_IDToPibData((CMenuSFToolbar *)((char *)this - 376), a2, 0LL);
+  }
+  if ( v9 )
+  {
+    v10 = (ITEMIDLIST **)*((_QWORD *)v9 + 3);
+    if ( v10 )
+    {
+      v5 = *v10;
+    }
+    IBDATA::Release(v9);
+  }
+  return CMenuSFToolbar::CallCB((CMenuSFToolbar *)((char *)this - 376), v5, a3, a4, a5);
+}

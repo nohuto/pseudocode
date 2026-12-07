@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?GetRealLocations@CCommonPlaceFolder@@UEAAJPEAPEAUIShellItemArray@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall CCommonPlaceFolder::GetRealLocations(CCommonPlaceFolder *this, struct IShellItemArray **a2)
+{
+  int v3; // ebx
+  LPITEMIDLIST ppidl; // [rsp+20h] [rbp-18h] BYREF
+
+  *a2 = 0LL;
+  v3 = SHGetKnownFolderIDList(&FOLDERID_Links, 0x1000u, 0LL, &ppidl);
+  if ( v3 >= 0 )
+  {
+    v3 = STORAGE_SHCreateShellItemArrayFromIDLists(1LL, (__int64)&ppidl, (__int64)a2);
+    CoTaskMemFree(ppidl);
+  }
+  return (unsigned int)v3;
+}

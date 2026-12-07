@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?ShouldFireIndexerHealthTipTest@LibraryQueryFolder@@AEAA_NXZ
+ * Callers:
+ *     ?CreateViewObject@LibraryQueryFolder@@UEAAJPEAUHWND__@@AEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     ?SHRegGetFILETIME@@YAJPEAUHKEY__@@PEBG1PEAU_FILETIME@@@Z
+ *     ?SHRegSetFILETIME@@YAJPEAUHKEY__@@PEBG1PEBU_FILETIME@@@Z
+ *     __security_check_cookie
+ */
+
+bool __fastcall LibraryQueryFolder::ShouldFireIndexerHealthTipTest(LibraryQueryFolder *this)
+{
+  HKEY v1; // rcx
+  bool result; // al
+  _FILETIME SystemTimeAsFileTime; // [rsp+20h] [rbp-28h] BYREF
+  struct _FILETIME v4; // [rsp+28h] [rbp-20h] BYREF
+
+  SystemTimeAsFileTime = 0LL;
+  GetSystemTimePreciseAsFileTime(&SystemTimeAsFileTime);
+  v4 = 0LL;
+  result = (SHRegGetFILETIME(
+              HKEY_CURRENT_USER,
+              L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Gallery",
+              L"GalleryScopeHealthTimeStamp",
+              &v4) < 0
+         || (v1 = (HKEY)(SystemTimeAsFileTime.dwLowDateTime
+                       + ((unsigned __int64)SystemTimeAsFileTime.dwHighDateTime << 32)),
+             (unsigned __int64)v1 > v4.dwLowDateTime + ((unsigned __int64)v4.dwHighDateTime << 32))
+         && (__int64)(SystemTimeAsFileTime.dwLowDateTime
+                    + ((unsigned __int64)SystemTimeAsFileTime.dwHighDateTime << 32)
+                    - ((unsigned __int64)v4.dwHighDateTime << 32)
+                    - v4.dwLowDateTime) > 432000000000LL)
+        && (int)SHRegSetFILETIME(
+                  v1,
+                  L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Gallery",
+                  L"GalleryScopeHealthTimeStamp",
+                  (BYTE *)&SystemTimeAsFileTime) >= 0;
+  return result;
+}

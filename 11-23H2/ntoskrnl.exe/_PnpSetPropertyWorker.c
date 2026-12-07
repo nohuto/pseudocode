@@ -1,0 +1,154 @@
+/*
+ * XREFs of _PnpSetPropertyWorker
+ * Callers:
+ *     _PnpSetGenericStoreProperty
+ * Callees:
+ *     __security_check_cookie
+ *     _PnpCtxRegCreateKey
+ *     _PnpOpenPropertiesKey
+ *     _RegRtlDeleteTreeInternal
+ *     _RegRtlSetValue
+ *     RtlStringCchPrintfExW
+ *     RtlUnalignedStringCchLengthW
+ *     swprintf_s
+ *     ZwClose
+ */
+
+__int64 __fastcall PnpSetPropertyWorker(
+        __int64 a1,
+        __int64 a2,
+        const wchar_t *a3,
+        __int64 a4,
+        int a5,
+        void *a6,
+        ULONG a7)
+{
+  __int16 v7; // r11
+  int v11; // ebx
+  int v12; // eax
+  int v13; // eax
+  int v14; // eax
+  __int64 v16; // rax
+  __int64 v17; // r8
+  __int64 v18; // rax
+  __int64 v19; // r8
+  NTSTRSAFE_PCWSTR pszFormat; // [rsp+28h] [rbp-E8h]
+  HANDLE v21; // [rsp+90h] [rbp-80h] BYREF
+  HANDLE v22; // [rsp+98h] [rbp-78h] BYREF
+  ULONG v23; // [rsp+A0h] [rbp-70h] BYREF
+  ULONG v24; // [rsp+A4h] [rbp-6Ch] BYREF
+  HANDLE Handle; // [rsp+A8h] [rbp-68h] BYREF
+  __int64 v26; // [rsp+B0h] [rbp-60h]
+  void *v27; // [rsp+B8h] [rbp-58h]
+  size_t pcchLength; // [rsp+C0h] [rbp-50h] BYREF
+  wchar_t Dst[12]; // [rsp+C8h] [rbp-48h] BYREF
+  wchar_t pszDest[40]; // [rsp+E0h] [rbp-30h] BYREF
+
+  v7 = 0;
+  v26 = a2;
+  v27 = a6;
+  v24 = 0;
+  v23 = 0;
+  v22 = 0LL;
+  v21 = 0LL;
+  Handle = 0LL;
+  if ( a7 > 0x7FFFFFFF )
+  {
+    return (unsigned int)-1073741811;
+  }
+  if ( a3 )
+  {
+    v11 = RtlUnalignedStringCchLengthW(a3, 0x55uLL, &pcchLength);
+    if ( v11 < 0 )
+    {
+      return (unsigned int)v11;
+    }
+  }
+  if ( a5 == 25 && a3 && *a3 != v7 )
+  {
+    return (unsigned int)-1073741811;
+  }
+  if ( RtlStringCchPrintfExW(pszDest, 0x27uLL, 0LL, 0LL, 0x800u, L"{%08lx-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x}") < 0 )
+  {
+    goto LABEL_20;
+  }
+  swprintf_s(Dst, 9uLL, L"%04lX", *(unsigned int *)(a4 + 16));
+  v11 = PnpOpenPropertiesKey(a1, v26, 0LL, 4u, 1, (__int64)pszFormat, &v22);
+  if ( v11 < 0 )
+  {
+    v22 = 0LL;
+    goto LABEL_13;
+  }
+  v12 = PnpCtxRegCreateKey(a1, (__int64)v22, pszDest, 0, 4u, 0LL, &v21, &v24);
+  if ( v12 == -1073741444 )
+  {
+    goto LABEL_20;
+  }
+  if ( v12 < 0 )
+  {
+    v21 = 0LL;
+    v11 = v12;
+    goto LABEL_13;
+  }
+  v13 = PnpCtxRegCreateKey(a1, (__int64)v21, Dst, 0, 0x10006u, 0LL, &Handle, &v23);
+  if ( v13 == -1073741444 )
+  {
+LABEL_20:
+    v11 = -1073741595;
+LABEL_13:
+    if ( Handle )
+    {
+      ZwClose(Handle);
+      if ( v11 < 0 && v23 == 1 )
+      {
+        if ( a1 && (v16 = *(_QWORD *)(a1 + 224)) != 0 )
+        {
+          v17 = *(_QWORD *)(v16 + 8);
+        }
+        else
+        {
+          v17 = 0LL;
+        }
+        RegRtlDeleteTreeInternal(v21, Dst, v17, 0);
+      }
+    }
+    goto LABEL_15;
+  }
+  if ( v13 >= 0 )
+  {
+    v14 = RegRtlSetValue(Handle, a3, a5 | 0xFFFF0000, v27, a7);
+    if ( v14 != -1073741444 )
+    {
+      if ( v14 < 0 )
+      {
+        v11 = v14;
+      }
+      goto LABEL_13;
+    }
+    goto LABEL_20;
+  }
+  Handle = 0LL;
+  v11 = v13;
+LABEL_15:
+  if ( v21 )
+  {
+    ZwClose(v21);
+    if ( v11 < 0 && v24 == 1 )
+    {
+      if ( a1 && (v18 = *(_QWORD *)(a1 + 224)) != 0 )
+      {
+        v19 = *(_QWORD *)(v18 + 8);
+      }
+      else
+      {
+        v19 = 0LL;
+      }
+      RegRtlDeleteTreeInternal(v22, pszDest, v19, 0);
+    }
+  }
+  if ( v22 )
+  {
+    ZwClose(v22);
+  }
+  return (unsigned int)v11;
+}

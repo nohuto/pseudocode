@@ -1,0 +1,56 @@
+/*
+ * XREFs of ??$ForEachKey@V_lambda_57cfb88a9168c5b81c3cd8194129e25c_@@@@YAXPEAUHKEY__@@$$QEAV_lambda_57cfb88a9168c5b81c3cd8194129e25c_@@@Z
+ * Callers:
+ *     ??$ForEachKey@V_lambda_57cfb88a9168c5b81c3cd8194129e25c_@@@@YAXPEAUHKEY__@@PEBG$$QEAV_lambda_57cfb88a9168c5b81c3cd8194129e25c_@@@Z
+ * Callees:
+ *     ??$emplace_back@UClassIdAndInfo@ImmersiveShellComponentsConfiguration@@@?$vector@UClassIdAndInfo@ImmersiveShellComponentsConfiguration@@V?$allocator@UClassIdAndInfo@ImmersiveShellComponentsConfiguration@@@std@@@std@@QEAA?A_T$$QEAUClassIdAndInfo@ImmersiveShellComponentsConfiguration@@@Z
+ *     ?GetComponentInfo@@YAAEBUImmersiveComponentInfo@@AEBU_GUID@@@Z
+ *     ?IsClassAvailable@ComponentCreator@@SA_NAEBUImmersiveComponentInfo@@@Z
+ *     __security_check_cookie
+ */
+
+LSTATUS __fastcall ForEachKey<_lambda_57cfb88a9168c5b81c3cd8194129e25c_>(HKEY hKey, __int64 a2)
+{
+  DWORD v2; // esi
+  DWORD v4; // edx
+  HKEY v5; // rbp
+  GUID **ComponentInfo; // rdi
+  const struct _GUID *v7; // rcx
+  struct _GUID v8; // xmm0
+  __int64 *v9; // rcx
+  LSTATUS result; // eax
+  struct _GUID v11; // [rsp+20h] [rbp-248h] BYREF
+  GUID **v12; // [rsp+30h] [rbp-238h]
+  OLECHAR sz[256]; // [rsp+40h] [rbp-228h] BYREF
+
+  v2 = 0;
+  v4 = 0;
+  v5 = hKey;
+  while ( 1 )
+  {
+    result = RegEnumKeyW(hKey, v4, sz, 0xFFu);
+    if ( result )
+    {
+      break;
+    }
+    if ( CLSIDFromString(sz, *(LPCLSID *)a2) >= 0 )
+    {
+      ComponentInfo = GetComponentInfo(*(const struct _GUID **)a2);
+      if ( ComponentCreator::IsClassAvailable((const struct ImmersiveComponentInfo *)ComponentInfo) )
+      {
+        v7 = *(const struct _GUID **)a2;
+        v12 = ComponentInfo;
+        v8 = *v7;
+        v9 = *(__int64 **)(a2 + 8);
+        v11 = v8;
+        std::vector<ImmersiveShellComponentsConfiguration::ClassIdAndInfo>::emplace_back<ImmersiveShellComponentsConfiguration::ClassIdAndInfo>(
+          v9,
+          (__int64)&v11);
+      }
+    }
+    ++v2;
+    hKey = v5;
+    v4 = v2;
+  }
+  return result;
+}

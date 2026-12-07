@@ -1,0 +1,127 @@
+/*
+ * XREFs of TxfProcessTransactionSummaryRecord
+ * Callers:
+ *     TxfRollforwardRedo
+ * Callees:
+ *     TxfDereferenceTransaction
+ *     TxfHandleRecoveryError
+ *     TxfHardErrorFcn
+ *     TxfRmInForcedRecovery
+ *     TxfTransMgrSearchAddTrans
+ */
+
+__int64 __fastcall TxfProcessTransactionSummaryRecord(__int64 a1, __int64 a2, unsigned __int16 *a3, _QWORD *a4)
+{
+  char *v4; // rsi
+  int v8; // ebx
+  unsigned int i; // r12d
+  GUID *v10; // rdx
+  unsigned __int64 v11; // rax
+  __int64 v12; // rcx
+  unsigned __int64 v13; // rax
+  __int64 v14; // rcx
+  int v15; // ecx
+  unsigned __int16 v16; // cx
+  unsigned int v17; // edi
+  GUID *v18; // rcx
+  _QWORD *v19; // rdi
+  unsigned __int8 **v20; // rcx
+  __int64 v21; // rdx
+  unsigned __int8 *Data4; // rax
+  GUID *v24; // [rsp+90h] [rbp+50h] BYREF
+  _QWORD *v25; // [rsp+98h] [rbp+58h]
+
+  v25 = a4;
+  v4 = (char *)a3 + a3[42];
+  v24 = 0LL;
+  v8 = 0;
+  for ( i = 0; i < a3[40]; v4 += a3[41] )
+  {
+    v8 = TxfTransMgrSearchAddTrans(a2, (GUID *)v4 + 1, 0LL, 19, 0LL, &v24);
+    if ( v8 < 0 || (v10 = v24) == 0LL )
+    {
+      if ( TxfRmInForcedRecovery(a2) )
+      {
+        DbgPrintEx(0x82u, 0, "%s:%d -- TxF corruption detected, %s == 0x%x", "TxfRecovery.c", 1103, "Status", v8);
+        if ( v8 == -1073741801
+          || (v11 = (unsigned int)(v8 + 1073741697), (unsigned int)v11 <= 0x22)
+          && (v12 = 0x408000001LL, _bittest64(&v12, v11)) )
+        {
+          ++*((_DWORD *)TxfData + 3);
+        }
+        else if ( v8 == -1072037845
+               || v8 == -1073741202
+               || v8 == -1073741435
+               || v8 == -1073741496
+               || (v13 = (unsigned int)(v8 + 1073741667), (unsigned int)v13 <= 0x23)
+               && (v14 = 0x800000041LL, _bittest64(&v14, v13))
+               || (unsigned int)(v8 + 1073741811) <= 0x15 && (v15 = 2097219, _bittest(&v15, v8 + 1073741811))
+               || v8 == -2147483626
+               || v8 == -1072037841 )
+        {
+          ++*((_DWORD *)TxfData + 4);
+        }
+        TxfHandleRecoveryError(a1, a2, 0x100u, v8, (__int64)a3);
+        v8 = 0;
+        goto LABEL_36;
+      }
+      v10 = v24;
+    }
+    if ( v8 )
+    {
+      TxfHardErrorFcn(a1, a2, v8, 0x30045Du);
+      return (unsigned int)v8;
+    }
+    v16 = *((_WORD *)v4 + 16);
+    v17 = (v16 >> 3) & 1 | ((v16 & 2) << 24) | ((v16 & 1) << 24);
+    if ( (v16 & 0x10) != 0 )
+    {
+      _InterlockedOr((volatile signed __int32 *)&v10[1], 0x40000u);
+      v10 = v24;
+    }
+    if ( ClfsLsnNull((const CLFS_LSN *)v10[2].Data4) )
+    {
+      _InterlockedAnd((volatile signed __int32 *)&v24[1], 0xFCFFFFFF);
+      _InterlockedOr((volatile signed __int32 *)&v24[1], v17);
+      v19 = v25;
+      *(_QWORD *)&v24[3].Data1 = *(_QWORD *)v4;
+      *(_QWORD *)v24[4].Data4 = *((_QWORD *)v4 + 1);
+      *(_QWORD *)v24[3].Data4 = *v19;
+      *(_QWORD *)v24[2].Data4 = *(_QWORD *)v4;
+      *(_QWORD *)&v24[2].Data1 = *v19;
+      KeWaitForSingleObject(*(PVOID *)(a2 + 184), Executive, 0, 0, 0LL);
+      v20 = (unsigned __int8 **)(a2 + 168);
+      v21 = *(_QWORD *)(a2 + 168);
+      Data4 = v24[7].Data4;
+      if ( *(_QWORD *)(v21 + 8) != a2 + 168 )
+      {
+        __fastfail(3u);
+      }
+      *(_QWORD *)Data4 = v21;
+      *((_QWORD *)Data4 + 1) = v20;
+      *(_QWORD *)(v21 + 8) = Data4;
+      *v20 = Data4;
+      _InterlockedIncrement((volatile signed __int32 *)(a2 + 236));
+      KeReleaseMutex(*(PRKMUTEX *)(a2 + 184), 0);
+    }
+    else
+    {
+      v18 = v24;
+      if ( (v24[1].Data1 & 0x3000001) == v17 )
+      {
+        if ( ClfsLsnEqual((const CLFS_LSN *)&v24[3], (const CLFS_LSN *)v4)
+          && !ClfsLsnEqual((const CLFS_LSN *)v24[4].Data4, (const CLFS_LSN *)v4 + 1)
+          && ClfsLsnEqual((const CLFS_LSN *)&v24[3], (const CLFS_LSN *)v24[2].Data4) )
+        {
+          ClfsLsnLess((const CLFS_LSN *)v24[4].Data4, (const CLFS_LSN *)v4 + 1);
+        }
+        v18 = v24;
+      }
+      *(_QWORD *)v18[3].Data4 = *v25;
+    }
+    TxfDereferenceTransaction((__int64 *)&v24, 1);
+LABEL_36:
+    ++i;
+  }
+  return (unsigned int)v8;
+}

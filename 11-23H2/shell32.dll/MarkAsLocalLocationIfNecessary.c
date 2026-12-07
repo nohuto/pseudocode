@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?MarkAsLocalLocationIfNecessary@@YAJPEAUILocationDescription@@@Z
+ * Callers:
+ *     LibraryAddLocations
+ * Callees:
+ *     ?IsProviderLocation@@YAHPEAUILocationDescription@@@Z
+ *     ?TagLocationWithMachineGUID@@YAJW4TLWMGFLAGS@@PEAUILocationDescription@@@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall MarkAsLocalLocationIfNecessary(struct ILocationDescription *a1)
+{
+  int v2; // edi
+  __int64 v3; // rcx
+  LPCWSTR pszPath; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v6; // [rsp+28h] [rbp-20h] BYREF
+
+  v2 = 0;
+  if ( !(unsigned int)IsProviderLocation(a1)
+    && (*(int (__fastcall **)(struct ILocationDescription *, GUID *, __int64 *))(*(_QWORD *)a1 + 112LL))(
+         a1,
+         &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
+         &v6) >= 0 )
+  {
+    v2 = (*(__int64 (__fastcall **)(__int64, __int64, LPCWSTR *))(*(_QWORD *)v6 + 40LL))(v6, 2147844096LL, &pszPath);
+    if ( v2 >= 0 )
+    {
+      if ( !PathIsUNCW(pszPath) )
+      {
+        TagLocationWithMachineGUID(v3, (__int64)a1);
+      }
+      CoTaskMemFree((LPVOID)pszPath);
+    }
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 16LL))(v6);
+  }
+  return (unsigned int)v2;
+}

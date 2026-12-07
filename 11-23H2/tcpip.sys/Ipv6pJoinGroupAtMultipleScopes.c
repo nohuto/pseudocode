@@ -1,0 +1,51 @@
+/*
+ * XREFs of Ipv6pJoinGroupAtMultipleScopes
+ * Callers:
+ *     Ipv6pAddressInterface
+ * Callees:
+ *     __security_check_cookie
+ *     IppFindOrCreateLocalMulticastAddressUnderLock
+ *     Ipv6pLeaveGroupAtMultipleScopes
+ */
+
+__int64 __fastcall Ipv6pJoinGroupAtMultipleScopes(__int64 a1)
+{
+  __int64 v1; // rbx
+  int v3; // ebx
+  __int64 v4; // rdx
+  int v5; // edi
+  __int64 v7; // [rsp+20h] [rbp-48h] BYREF
+  _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+28h] [rbp-40h] BYREF
+  int v9[4]; // [rsp+40h] [rbp-28h] BYREF
+
+  v7 = 0LL;
+  v1 = a1 + 392;
+  *(IN6_ADDR *)v9 = in6addr_allnodesonlink;
+  memset(&LockHandle, 0, sizeof(LockHandle));
+  KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(a1 + 392), &LockHandle);
+  while ( *(_DWORD *)(v1 + 8) )
+  {
+    ;
+  }
+  v3 = 1;
+  while ( 1 )
+  {
+    BYTE1(v9[0]) = v3 | BYTE1(v9[0]) & 0xF0;
+    v5 = IppFindOrCreateLocalMulticastAddressUnderLock((char *)v9, (unsigned int *)a1, 0LL, &v7);
+    if ( v5 < 0 )
+    {
+      break;
+    }
+    if ( ++v3 > 2 )
+    {
+      goto LABEL_6;
+    }
+  }
+  if ( v3 > 1 )
+  {
+    Ipv6pLeaveGroupAtMultipleScopes(a1, v4, v3 - 1);
+  }
+LABEL_6:
+  KeReleaseInStackQueuedSpinLock(&LockHandle);
+  return (unsigned int)v5;
+}

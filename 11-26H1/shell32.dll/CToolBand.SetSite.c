@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?SetSite@CToolBand@@UEAAJPEAUIUnknown@@@Z
+ * Callers:
+ *     ?SetSite@CISFBand@@UEAAJPEAUIUnknown@@@Z
+ *     ?SetSite@CMenuBand@@UEAAJPEAUIUnknown@@@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CToolBand::SetSite(CToolBand *this, struct IUnknown *a2)
+{
+  IUnknown **v2; // rbx
+
+  v2 = (IUnknown **)((char *)this + 8);
+  if ( a2 != *((struct IUnknown **)this + 1) )
+  {
+    IUnknown_Set((IUnknown **)this + 1, a2);
+    IUnknown_GetWindow(*v2, (HWND *)this + 10);
+  }
+  return 0LL;
+}

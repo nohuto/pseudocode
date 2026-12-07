@@ -1,0 +1,41 @@
+/*
+ * XREFs of ?OnPropertyChanged@DetailsPaneHwndHost@@UEAAXPEBUPropertyInfo@DirectUI@@HPEAVValue@3@1@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?IsEqual@PropNotify@DirectUI@@SA_NPEBUPropertyInfo@2@HP6APEBU32@XZ@Z
+ *     ?Release@CValuePtr@@QEAAXXZ
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=2
+void __fastcall DetailsPaneHwndHost::OnPropertyChanged(
+        DetailsPaneHwndHost *this,
+        const struct DirectUI::PropertyInfo *a2,
+        unsigned int a3,
+        struct DirectUI::Value *a4,
+        struct DirectUI::Value *a5)
+{
+  int *Extent; // rax
+  __int64 v10; // [rsp+30h] [rbp-48h] BYREF
+  tagRECT rc; // [rsp+38h] [rbp-40h] BYREF
+
+  if ( *((_QWORD *)this + 41) )
+  {
+    if ( DirectUI::PropNotify::IsEqual(a2, a3, DirectUI::Element::ExtentProp)
+      || DirectUI::PropNotify::IsEqual(a2, a3, DirectUI::Element::VisibleProp) )
+    {
+      v10 = 0LL;
+      Extent = (int *)DirectUI::Element::GetExtent((__int64)this, (__int64)&v10);
+      SetRect(&rc, 0, 0, *Extent, Extent[1]);
+      (*(void (__fastcall **)(_QWORD, tagRECT *))(**((_QWORD **)this + 41) + 48LL))(*((_QWORD *)this + 41), &rc);
+      CValuePtr::Release((CValuePtr *)&v10);
+    }
+    else if ( DirectUI::PropNotify::IsEqual(a2, a3, DirectUI::HWNDHost::ThemeChangedProp) )
+    {
+      (*(void (__fastcall **)(_QWORD))(**((_QWORD **)this + 41) + 56LL))(*((_QWORD *)this + 41));
+    }
+  }
+  DirectUI::HWNDHost::OnPropertyChanged((__int64)this, (__int64)a2, a3, (__int64)a4, (__int64)a5);
+}

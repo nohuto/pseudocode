@@ -1,0 +1,62 @@
+/*
+ * XREFs of ?_OnSysChar@CMenuBand@@AEAAJPEBUtagMSG@@H@Z
+ * Callers:
+ *     ?GetMsgFilterCB@CMenuBand@@QEAA_JPEAUtagMSG@@H@Z
+ *     ?IsMenuMessage@CMenuBand@@UEAAJPEAUtagMSG@@@Z
+ *     ?TranslateMenuMessage@CMenuBand@@UEAAJPEAUtagMSG@@PEA_J@Z
+ * Callees:
+ *     ?_UIActivateIOAndHandleExpand@CMenuBand@@AEAAJHPEAUtagMSG@@H@Z
+ *     ?PostPopup@CMenuToolbarBase@@QEAAXHHH@Z
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall CMenuBand::_OnSysChar(CMenuBand *this, const struct tagMSG *a2, int a3)
+{
+  WPARAM wParam_low; // r8
+  int v6; // eax
+  int v7; // eax
+  __int64 v9; // rcx
+  CMenuBand **v10; // rcx
+  LPARAM lParam; // [rsp+20h] [rbp-18h] BYREF
+
+  wParam_low = LOWORD(a2->wParam);
+  if ( !a3 )
+  {
+    v6 = *((_DWORD *)this + 84);
+    if ( (v6 & 0x2000) != 0 )
+    {
+      *((_DWORD *)this + 84) = v6 & 0xFFFFDFFF;
+      return 1LL;
+    }
+  }
+  v7 = *((_DWORD *)this + 84);
+  if ( (_WORD)wParam_low == 32 )
+  {
+    *((_DWORD *)this + 84) = v7 | 0x20;
+LABEL_6:
+    *((_DWORD *)this + 84) &= ~0x2000u;
+    *((_DWORD *)this + 84) |= a3 != 0 ? 0x2000 : 0;
+    return 1LL;
+  }
+  if ( (v7 & 0x10) != 0 )
+  {
+    goto LABEL_6;
+  }
+  v9 = *((_QWORD *)this + 25);
+  if ( !v9 )
+  {
+    goto LABEL_6;
+  }
+  *((_QWORD *)this + 29) = v9;
+  if ( !(unsigned int)SendMessageW(*(HWND *)(v9 + 16), 0x45Au, wParam_low, (LPARAM)&lParam) )
+  {
+    goto LABEL_6;
+  }
+  CMenuBand::_UIActivateIOAndHandleExpand(this, 1, 0LL, (const struct _GUID *)1);
+  v10 = (CMenuBand **)*((_QWORD *)this + 29);
+  if ( v10 )
+  {
+    CMenuToolbarBase::PostPopup(v10, lParam, 1u, 1u);
+  }
+  return 0LL;
+}

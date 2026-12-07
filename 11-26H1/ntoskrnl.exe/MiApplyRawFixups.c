@@ -1,0 +1,33 @@
+/*
+ * XREFs of MiApplyRawFixups
+ * Callers:
+ *     MiPerformFixups
+ * Callees:
+ *     MiDoSingleFixup
+ */
+
+void __fastcall MiApplyRawFixups(ULONG_PTR BugCheckParameter2, ULONG_PTR a2, __int64 a3, __int64 a4)
+{
+  _DWORD *v4; // r8
+  ULONG_PTR v6; // r9
+  _WORD *v8; // r11
+  unsigned int v9; // edi
+  unsigned int v10; // r10d
+  int v11; // r10d
+  ULONG_PTR BugCheckParameter4; // r11
+
+  v4 = (_DWORD *)(a3 & 0xFFFFFFFFFFFFFFFEuLL);
+  v6 = a2;
+  v8 = v4 + 2;
+  v9 = *v4 & 0xFFF;
+  v10 = (unsigned int)(v4[1] - 8) >> 1;
+  while ( v10 )
+  {
+    if ( !(unsigned int)MiDoSingleFixup((_QWORD *)(v6 + (*v8 & 0xFFF) + v9), *v8 >> 12, a4) )
+    {
+      KeBugCheckEx(0x1Au, 0x30uLL, BugCheckParameter2, v6, BugCheckParameter4);
+    }
+    v10 = v11 - 1;
+    v8 = (_WORD *)(BugCheckParameter4 + 2);
+  }
+}

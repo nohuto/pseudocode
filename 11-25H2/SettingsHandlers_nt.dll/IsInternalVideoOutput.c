@@ -1,0 +1,14 @@
+/*
+ * XREFs of ?IsInternalVideoOutput@@YA_NW4DISPLAYCONFIG_VIDEO_OUTPUT_TECHNOLOGY@@@Z
+ * Callers:
+ *     ?_BuildDisplayIndex@@YAJPEAUDISPLAYCONFIG_PATH_INFO@@0IPEAV?$CDSA@U_AdapterInfo@@@@HI_NPEAH3@Z
+ * Callees:
+ *     <none>
+ */
+
+bool __fastcall IsInternalVideoOutput(enum DISPLAYCONFIG_VIDEO_OUTPUT_TECHNOLOGY a1)
+{
+  return a1 == 0x80000000
+      || a1 == DISPLAYCONFIG_OUTPUT_TECHNOLOGY_DISPLAYPORT_EMBEDDED
+      || a1 == DISPLAYCONFIG_OUTPUT_TECHNOLOGY_UDI_EMBEDDED;
+}

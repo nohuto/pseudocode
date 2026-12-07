@@ -1,0 +1,27 @@
+/*
+ * XREFs of EQoSHkeClientInitialize
+ * Callers:
+ *     EQoSStartModules
+ * Callees:
+ *     <none>
+ */
+
+__int64 EQoSHkeClientInitialize()
+{
+  NTSTATUS v0; // ebx
+
+  ExInitializeNPagedLookasideList(&EQoSHkeAcquireQoSParametersLookaside, 0LL, 0LL, 0x200u, 0x100uLL, 'pHQE', 0);
+  EQoSHkeNmrHandle = 0LL;
+  EQoSHkeBindingContext = 0LL;
+  EQoSHkePushLock = 0LL;
+  v0 = NmrRegisterClient(&EQoSHkeClientNotify, 0LL, &EQoSHkeNmrHandle);
+  if ( v0 < 0 )
+  {
+    ExDeleteNPagedLookasideList(&EQoSHkeAcquireQoSParametersLookaside);
+  }
+  else
+  {
+    EQoSHkeNmrRegistered = 1;
+  }
+  return (unsigned int)v0;
+}

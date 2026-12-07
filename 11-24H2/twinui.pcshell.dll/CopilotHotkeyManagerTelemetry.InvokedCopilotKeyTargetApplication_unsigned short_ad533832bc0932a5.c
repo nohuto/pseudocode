@@ -1,0 +1,46 @@
+/*
+ * XREFs of ??$InvokedCopilotKeyTargetApplication@AEAY09$$CBGPEBG@CopilotHotkeyManagerTelemetry@@SAXAEAY09$$CBG$$QEAPEBG@Z
+ * Callers:
+ *     CopilotHotkeyManager::CancelHoldAsync$_ResumeCoro$1
+ * Callees:
+ *     ??$Write@U?$_tlgWrapSz@G@@U1@U?$_tlgWrapperByVal@$07@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapSz@G@@3AEBU?$_tlgWrapperByVal@$07@@@Z
+ *     ?Provider@CopilotHotkeyManagerTelemetry@@SAPEBU_tlgProvider_t@@XZ
+ *     _tlgKeywordOn
+ */
+
+char __fastcall CopilotHotkeyManagerTelemetry::InvokedCopilotKeyTargetApplication<unsigned short const (&)[10],unsigned short const *>(
+        __int64 a1,
+        const WCHAR **a2)
+{
+  const struct _tlgProvider_t *v3; // rax
+  __int64 v4; // r8
+  __int64 v5; // r8
+  __int64 v6; // r9
+  const WCHAR *v7; // rcx
+  __int64 v9; // [rsp+50h] [rbp+8h] BYREF
+  const WCHAR *v10; // [rsp+60h] [rbp+18h] BYREF
+  const WCHAR *v11; // [rsp+68h] [rbp+20h] BYREF
+
+  v9 = a1;
+  v3 = CopilotHotkeyManagerTelemetry::Provider(a1);
+  if ( *(_DWORD *)v3 > 5u )
+  {
+    LOBYTE(v3) = tlgKeywordOn((__int64)v3, 0x400000000000LL, v4, v3);
+    if ( (_BYTE)v3 )
+    {
+      v7 = *a2;
+      v11 = L"SingleTap";
+      v10 = v7;
+      v9 = 0x2000000LL;
+      LOBYTE(v3) = _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<unsigned short>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<8>>(
+                     v6,
+                     byte_18088C1EF,
+                     v5,
+                     v6,
+                     &v11,
+                     &v10,
+                     (__int64)&v9);
+    }
+  }
+  return (char)v3;
+}

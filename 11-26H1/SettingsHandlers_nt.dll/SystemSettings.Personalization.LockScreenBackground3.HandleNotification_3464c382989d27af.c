@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?HandleNotification@LockScreenBackground3@Personalization@SystemSettings@@UEAAXW4ColorNotification@23@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?OnValueChanged@CSettingBase@DataModel@SystemSettings@@QEAAXPEBG@Z
+ *     ?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_ALB@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z
+ */
+
+void __fastcall SystemSettings::Personalization::LockScreenBackground3::HandleNotification(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3)
+{
+  wil::details::FeatureImpl<__WilFeatureTraits_Feature_ALB>::ReportUsage(
+    (wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ALB>::GetImpl'::`2'::impl,
+    1u,
+    a3);
+  SystemSettings::DataModel::CSettingBase::OnValueChanged(
+    (SystemSettings::DataModel::CSettingBase *)(a1 - 240),
+    (const unsigned __int16 *)&stru_1802F2230);
+}

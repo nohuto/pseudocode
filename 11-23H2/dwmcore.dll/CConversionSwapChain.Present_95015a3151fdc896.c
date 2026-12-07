@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?Present@CConversionSwapChain@@$4PPPPPPPM@DFI@EAAJIIAEBV?$vector@UtagRECT@@V?$allocator@UtagRECT@@@std@@@std@@I@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Present@CConversionSwapChain@@UEAAJIIAEBV?$vector@UtagRECT@@V?$allocator@UtagRECT@@@std@@@std@@I@Z
+ */
+
+__int64 __fastcall CConversionSwapChain::Present(__int64 a1, unsigned int a2, char a3, __int64 a4, unsigned int a5)
+{
+  return CConversionSwapChain::Present((CLegacySwapChain *)(a1 - *(int *)(a1 - 4) - 856), a2, a3, a4, a5);
+}

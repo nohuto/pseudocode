@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?IsGhostWindow@CApplicationManagerUtility@@YA_NPEAUHWND__@@@Z
+ * Callers:
+ *     ?GetVisibleRootOwner@CApplicationManagerUtility@@YAPEAUHWND__@@PEAU2@W4RootOwnerType@1@@Z
+ * Callees:
+ *     _Init_thread_footer
+ *     _Init_thread_header
+ */
+
+bool __fastcall CApplicationManagerUtility::IsGhostWindow(HWND hWnd, HWND a2)
+{
+  if ( dword_18098F328 > *(_DWORD *)(*((_QWORD *)NtCurrentTeb()->ThreadLocalStoragePointer + (unsigned int)tls_index)
+                                   + 16LL) )
+  {
+    Init_thread_header(&dword_18098F328);
+    if ( dword_18098F328 == -1 )
+    {
+      word_18098D8D8 = GetClassInfoW(0LL, L"Ghost", &WndClass);
+      Init_thread_footer(&dword_18098F328);
+    }
+  }
+  return (unsigned __int16)GetClassLongW(hWnd, -32) == (unsigned __int16)word_18098D8D8;
+}

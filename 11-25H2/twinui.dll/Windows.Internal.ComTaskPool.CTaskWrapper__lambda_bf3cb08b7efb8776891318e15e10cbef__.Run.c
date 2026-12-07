@@ -1,0 +1,46 @@
+/*
+ * XREFs of ?Run@?$CTaskWrapper@V_lambda_bf3cb08b7efb8776891318e15e10cbef_@@@ComTaskPool@Internal@Windows@@UEAAXXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??R?$CInvoker@PEAUIFileOpenPickerUI@Provider@Pickers@Storage@Windows@@PEAUIPickerClosingEventArgs@2345@VCFileOpenPickerUIBase@@U?$ITypedEventHandler@PEAVFileOpenPickerUI@Provider@Pickers@Storage@Windows@@PEAVPickerClosingEventArgs@2345@@Foundation@5@@@QEBAXPEAUIPickerClosingEventArgs@Provider@Pickers@Storage@Windows@@@Z
+ *     ?_Unmarshal@CMarshaledInterface@@AEAAJAEBU_GUID@@PEAPEAX_N@Z
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_bf3cb08b7efb8776891318e15e10cbef_>::Run(
+        __int64 a1)
+{
+  __int64 v1; // rbx
+  void *v2; // rdx
+  void *v3; // rcx
+  void *v5; // [rsp+30h] [rbp+8h] BYREF
+
+  v1 = a1 + 16;
+  v2 = 0LL;
+  v5 = 0LL;
+  if ( *(_QWORD *)(a1 + 40) )
+  {
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v5);
+    if ( (int)CMarshaledInterface::_Unmarshal(
+                (CMarshaledInterface *)(v1 + 24),
+                &GUID_13043da7_7fca_4c2b_9eca_6890f9f00185,
+                &v5,
+                0) < 0 )
+    {
+      goto LABEL_5;
+    }
+    v2 = v5;
+  }
+  CInvoker<Windows::Storage::Pickers::Provider::IFileOpenPickerUI *,Windows::Storage::Pickers::Provider::IPickerClosingEventArgs *,CFileOpenPickerUIBase,Windows::Foundation::ITypedEventHandler<Windows::Storage::Pickers::Provider::FileOpenPickerUI *,Windows::Storage::Pickers::Provider::PickerClosingEventArgs *>>::operator()(
+    v1,
+    (__int64)v2);
+LABEL_5:
+  v3 = *(void **)(v1 + 32);
+  if ( v3 )
+  {
+    SetEvent(v3);
+  }
+  return Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v5);
+}

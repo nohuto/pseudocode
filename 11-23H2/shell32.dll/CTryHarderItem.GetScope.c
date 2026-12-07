@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?GetScope@CTryHarderItem@@UEAAJPEAW4TRYHARDERSCOPES@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CTryHarderItem::GetScope(CTryHarderItem *this, enum TRYHARDERSCOPES *a2)
+{
+  *(_DWORD *)a2 = *((_DWORD *)this + 6);
+  return 0LL;
+}

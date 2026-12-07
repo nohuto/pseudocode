@@ -1,0 +1,37 @@
+/*
+ * XREFs of AslpFileVerBlockGetValueOffset
+ * Callers:
+ *     AslpFileMakeStringVersionAttributes
+ *     AslpFileVerQueryBlock
+ *     AslpFileVerStringBlockGetValue
+ * Callees:
+ *     RtlStringCbLengthW
+ */
+
+NTSTATUS __fastcall AslpFileVerBlockGetValueOffset(_QWORD *a1, __int64 a2, __int64 a3)
+{
+  NTSTATUS result; // eax
+  size_t *v4; // r10
+  size_t pcbLength; // [rsp+30h] [rbp+8h] BYREF
+
+  pcbLength = 0LL;
+  *a1 = 0LL;
+  if ( (unsigned __int64)(a3 - 8) > 0x7FF7 )
+  {
+    return STATUS_INVALID_PARAMETER;
+  }
+  result = RtlStringCbLengthW((STRSAFE_PCNZWCH)(a2 + 6), a3 - 6, &pcbLength);
+  if ( result >= 0 )
+  {
+    if ( pcbLength + 8 < pcbLength )
+    {
+      return STATUS_INTEGER_OVERFLOW;
+    }
+    else
+    {
+      *v4 = (pcbLength + 11) & 0xFFFFFFFFFFFFFFFCuLL;
+      return 0;
+    }
+  }
+  return result;
+}

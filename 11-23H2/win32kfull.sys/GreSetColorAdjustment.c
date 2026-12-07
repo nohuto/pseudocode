@@ -1,0 +1,42 @@
+/*
+ * XREFs of GreSetColorAdjustment
+ * Callers:
+ *     NtGdiSetColorAdjustment
+ * Callees:
+ *     ??0DCOBJ@@QEAA@PEAUHDC__@@@Z
+ *     ??1?$UnexpectedThreadTerminationHandler@VDLODCOBJ@@@@QEAA@XZ
+ *     ?vUnlockFast@XDCOBJ@@IEAAXXZ
+ */
+
+__int64 __fastcall GreSetColorAdjustment(__int64 a1, __int128 *a2)
+{
+  __int64 v3; // rax
+  unsigned int v4; // ebx
+  __int128 v5; // xmm2
+  __int64 v6; // xmm0_8
+  _QWORD v8[4]; // [rsp+20h] [rbp-48h] BYREF
+  _BYTE v9[40]; // [rsp+40h] [rbp-28h] BYREF
+
+  DCOBJ::DCOBJ((DCOBJ *)v8, a1);
+  v3 = v8[0];
+  if ( v8[0] )
+  {
+    v5 = *a2;
+    v6 = *((_QWORD *)a2 + 2);
+    v4 = 1;
+    *(_OWORD *)(v8[0] + 176LL) = v5;
+    *(_QWORD *)(v3 + 192) = v6;
+    *(_WORD *)(v8[0] + 178LL) &= 3u;
+  }
+  else
+  {
+    EngSetLastError(6u);
+    v4 = 0;
+  }
+  if ( v8[0] )
+  {
+    XDCOBJ::vUnlockFast((XDCOBJ *)v8);
+  }
+  UnexpectedThreadTerminationHandler<DLODCOBJ>::~UnexpectedThreadTerminationHandler<DLODCOBJ>((__int64)v9);
+  return v4;
+}

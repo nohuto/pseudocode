@@ -1,0 +1,47 @@
+/*
+ * XREFs of CmpMarkKeyUnbacked
+ * Callers:
+ *     CmDeleteKey
+ *     CmDeleteLayeredKey
+ *     CmpCommitDiscardReplacePost
+ *     CmpCompleteUnloadKey
+ *     CmpInvalidateAllHigherLayerKcbsPostCallback
+ *     CmpInvalidateSubtreeWorker
+ *     CmpLightWeightCommitDeleteKeyUoW
+ *     CmpRefreshWorkerRoutine
+ *     CmpRemoveHiveFromNamespace
+ *     CmpTransMgrFreeVolatileData
+ *     CmRenameKey
+ * Callees:
+ *     CmpCleanUpKcbCachedSymlink
+ */
+
+__int64 __fastcall CmpMarkKeyUnbacked(__int64 a1, __int64 a2)
+{
+  char v2; // al
+  __int64 v4; // rcx
+  __int16 v5; // ax
+  __int64 result; // rax
+
+  v2 = 1;
+  *(_DWORD *)(a1 + 40) = -1;
+  ++*(_QWORD *)(a1 + 304);
+  v4 = *(_QWORD *)(a1 + 72);
+  if ( !v4 || *(_BYTE *)(v4 + 65) != 3 )
+  {
+    v2 = 0;
+  }
+  *(_BYTE *)(a1 + 65) = v2;
+  CmpCleanUpKcbCachedSymlink(a1, a2);
+  v5 = HIWORD(*(_DWORD *)(a1 + 184)) & 4;
+  *(_DWORD *)(a1 + 96) = 0;
+  *(_WORD *)(a1 + 186) = v5;
+  result = 0LL;
+  *(_DWORD *)(a1 + 184) &= 0xFFFFFF00;
+  *(_BYTE *)(a1 + 185) = 0;
+  *(_DWORD *)(a1 + 100) = -1;
+  *(_DWORD *)(a1 + 112) = 0;
+  *(_QWORD *)(a1 + 168) = 0LL;
+  *(_QWORD *)(a1 + 176) = 0LL;
+  return result;
+}

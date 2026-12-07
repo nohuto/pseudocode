@@ -1,0 +1,76 @@
+/*
+ * XREFs of ?GetValue@CInputTouchPadSetActivationTimeout@Input@SystemSettings@@UEAAJPEAPEAUIInspectable@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$CopyTo@UIInspectable@@@?$ComPtr@VTextInput_CustomTheme_BackgroundPicture_ChoosePicture_Browse@Personalization@SystemSettings@@@WRL@Microsoft@@QEBAJPEAPEAUIInspectable@@@Z
+ *     ?_InitPossibleValues@CInputTouchPadSetActivationTimeout@Input@SystemSettings@@AEAAJXZ
+ *     ?CreateString@PropValueHelper@DataModel@SystemSettings@@SAJPEBGPEAPEAUIInspectable@@@Z
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+__int64 __fastcall SystemSettings::Input::CInputTouchPadSetActivationTimeout::GetValue(
+        SystemSettings::Input::CInputTouchPadSetActivationTimeout *this,
+        struct IInspectable **a2)
+{
+  unsigned int inited; // ebx
+  __int64 v5; // rdx
+  __int64 v6; // rbx
+  int v7; // eax
+  __int64 v8; // rdx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  struct IInspectable *v11; // [rsp+38h] [rbp+10h] BYREF
+
+  *a2 = 0LL;
+  inited = SystemSettings::Input::CInputTouchPadSetActivationTimeout::_InitPossibleValues(this);
+  if ( (inited & 0x80000000) == 0 )
+  {
+    v6 = dword_180389C8C;
+    if ( dword_180389C8C >= 4 )
+    {
+      inited = -2147467259;
+      v5 = 224LL;
+      goto LABEL_3;
+    }
+    v11 = 0LL;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v11);
+    v7 = SystemSettings::DataModel::PropValueHelper::CreateString(
+           *((const unsigned __int16 **)this + 3 * v6 + 30),
+           &v11);
+    inited = v7;
+    if ( v7 >= 0 )
+    {
+      v7 = Microsoft::WRL::ComPtr<SystemSettings::Personalization::TextInput_CustomTheme_BackgroundPicture_ChoosePicture_Browse>::CopyTo<IInspectable>(
+             &v11,
+             (__int64)a2);
+      inited = v7;
+      if ( v7 >= 0 )
+      {
+        inited = 0;
+        goto LABEL_12;
+      }
+      v8 = 228LL;
+    }
+    else
+    {
+      v8 = 227LL;
+    }
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      v8,
+      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\input\\touchpaddevicehandlers.cpp",
+      (const char *)(unsigned int)v7);
+LABEL_12:
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v11);
+    return inited;
+  }
+  v5 = 222LL;
+LABEL_3:
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    v5,
+    (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\input\\touchpaddevicehandlers.cpp",
+    (const char *)inited);
+  return inited;
+}

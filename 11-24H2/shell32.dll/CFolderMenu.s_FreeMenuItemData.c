@@ -1,0 +1,17 @@
+/*
+ * XREFs of ?s_FreeMenuItemData@CFolderMenu@@CAHPEAUFOLDERMENUITEMDATA@@PEAX@Z
+ * Callers:
+ *     ?_InsertCommandToMenu@CFolderMenu@@AEAAJPEAUIExplorerCommand@@PEAUIShellItemArray@@PEAUHMENU__@@IIIPEAIPEAW4CommandMenuFlags@@W4ICONSTATE@1@3@Z
+ * Callees:
+ *     ??$SafeRelease@UIViewSettings@@@@YAXPEAPEAUIViewSettings@@@Z
+ */
+
+__int64 __fastcall CFolderMenu::s_FreeMenuItemData(void *p, void *pData)
+{
+  SafeRelease<IViewSettings>((__int64 *)p + 2);
+  DeleteObject(*((HGDIOBJ *)p + 3));
+  CoTaskMemFree(*((LPVOID *)p + 5));
+  CoTaskMemFree(*((LPVOID *)p + 6));
+  LocalFree(p);
+  return 1LL;
+}

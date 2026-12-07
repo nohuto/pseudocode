@@ -1,0 +1,49 @@
+/*
+ * XREFs of ?HasBackgroundAudioTask@CApplication@@QEAAHXZ
+ * Callers:
+ *     ?GetApplicationPBMStatus@CApplicationManager@@QEAAJPEAVCApplication@@PEAW4__MIDL___MIDL_itf_audiosrv_0000_0000_0004@@1PEAW4_PLM_EXEMPTION@@@Z
+ *     ?HandleMediaPlaybackRequestForActiveMediaApp@CApplicationManager@@IEAAJPEAVCApplication@@@Z
+ *     ?OnApplicationInteractivityChanged@CApplicationManager@@QEAAXPEAVCApplication@@@Z
+ *     ?OnStreamStarted@CApplicationManager@@QEAAJPEAVCProcess@@PEAUIAudioSessionInfo@@PEAUIAudioStreamInfo@@@Z
+ *     ?OnStreamStopped@CApplicationManager@@QEAAJPEAVCProcess@@PEAUIAudioSessionInfo@@PEAUIAudioStreamInfo@@@Z
+ *     ?SendBackgroundStreamStateChangedNotifiction@CApplicationManager@@QEAAXXZ
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CApplication::HasBackgroundAudioTask(CApplication *this)
+{
+  _RTL_CRITICAL_SECTION *v2; // rdi
+  unsigned int v3; // esi
+  _QWORD *v4; // rax
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+
+  v2 = (_RTL_CRITICAL_SECTION *)((char *)this + 32);
+  EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 32));
+  v3 = 0;
+  v4 = (_QWORD *)*((_QWORD *)this + 9);
+  while ( v4 )
+  {
+    v5 = v4[2];
+    v4 = (_QWORD *)*v4;
+    if ( !*(_DWORD *)(v5 + 416) )
+    {
+      v6 = *(_QWORD *)&GUID_00000000_0000_0000_0000_000000000000.Data1 - *(_QWORD *)(v5 + 520);
+      if ( *(_QWORD *)&GUID_00000000_0000_0000_0000_000000000000.Data1 == *(_QWORD *)(v5 + 520) )
+      {
+        v6 = *(_QWORD *)GUID_00000000_0000_0000_0000_000000000000.Data4 - *(_QWORD *)(v5 + 528);
+      }
+      if ( v6 )
+      {
+        v3 = 1;
+        break;
+      }
+    }
+  }
+  if ( v2 )
+  {
+    LeaveCriticalSection(v2);
+  }
+  return v3;
+}

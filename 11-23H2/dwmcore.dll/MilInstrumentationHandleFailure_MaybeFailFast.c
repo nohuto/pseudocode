@@ -1,0 +1,24 @@
+/*
+ * XREFs of ?MilInstrumentationHandleFailure_MaybeFailFast@@YAXJKIPEAX@Z
+ * Callers:
+ *     ?MilInstrumentationCheckHR_MaybeFailFast@@YAXKQEBJIJIPEAX@Z
+ * Callees:
+ *     ?DoStackCapture@@YAXJIPEAX@Z
+ *     ?IsOOM@@YA_NJ@Z
+ *     ModuleFailFastForHRESULT
+ */
+
+void __fastcall MilInstrumentationHandleFailure_MaybeFailFast(DWORD a1, __int64 a2, int a3, void *a4)
+{
+  if ( a1 == -2003303421
+    || a1 == -2003302654
+    || a1 == -2147024890
+    || IsOOM(a1)
+    || g_dwFailFastForThreadId
+    && g_dwFailFastForThreadId == GetCurrentThreadId()
+    && (g_hrFailFastExpectedError >= 0 || a1 == g_hrFailFastExpectedError) )
+  {
+    ModuleFailFastForHRESULT(a1, a4);
+  }
+  DoStackCapture(a1, a3, a4);
+}

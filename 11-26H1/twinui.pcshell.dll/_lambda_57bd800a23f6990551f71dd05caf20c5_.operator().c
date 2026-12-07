@@ -1,0 +1,118 @@
+/*
+ * XREFs of _lambda_57bd800a23f6990551f71dd05caf20c5_::operator()
+ * Callers:
+ *     Windows::Internal::ComTaskPool::CTaskWrapper__lambda_57bd800a23f6990551f71dd05caf20c5___::Run
+ * Callees:
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     McGenEventWrite_EventWriteTransfer
+ */
+
+// Hidden C++ exception states: #wind=2
+int __fastcall lambda_57bd800a23f6990551f71dd05caf20c5_::operator()(__int64 *a1)
+{
+  __int64 v1; // rax
+  unsigned int *v2; // rdi
+  __int64 v3; // rcx
+  __int64 v4; // r8
+  unsigned int i; // ebx
+  __int64 v6; // rcx
+  unsigned int v8; // [rsp+38h] [rbp-9h] BYREF
+  unsigned int v9; // [rsp+40h] [rbp-1h] BYREF
+  unsigned int v10; // [rsp+48h] [rbp+7h] BYREF
+  __int64 v11; // [rsp+50h] [rbp+Fh] BYREF
+  _EVENT_DATA_DESCRIPTOR v12; // [rsp+58h] [rbp+17h] BYREF
+  unsigned int *v13; // [rsp+68h] [rbp+27h]
+  __int64 v14; // [rsp+70h] [rbp+2Fh]
+  unsigned int *v15; // [rsp+78h] [rbp+37h]
+  __int64 v16; // [rsp+80h] [rbp+3Fh]
+
+  v1 = *a1;
+  v2 = *(unsigned int **)(*a1 + 8);
+  v10 = 0;
+  v3 = *((_QWORD *)v2 + 1);
+  if ( v3 )
+  {
+    LODWORD(v1) = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v3 + 24LL))(v3, &v10);
+    if ( (int)v1 >= 0 )
+    {
+      if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
+      {
+        v8 = *v2;
+        v9 = v2[1];
+        v13 = &v9;
+        v14 = 4LL;
+        v15 = &v8;
+        v16 = 4LL;
+        LODWORD(v1) = McGenEventWrite_EventWriteTransfer(
+                        &MICROSOFT_TWINUI_PUBLISHER_Context,
+                        &ImmersiveShell_AppManager_ZbandChange_Start,
+                        v4,
+                        3u,
+                        &v12);
+      }
+      for ( i = 0; i < v10; ++i )
+      {
+        v11 = 0LL;
+        LODWORD(v1) = (*(__int64 (__fastcall **)(_QWORD, _QWORD, GUID *, __int64 *))(**((_QWORD **)v2 + 1) + 32LL))(
+                        *((_QWORD *)v2 + 1),
+                        i,
+                        &GUID_0c40987c_7026_499e_adad_c164c0ffee84,
+                        &v11);
+        if ( (int)v1 >= 0 )
+        {
+          if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
+          {
+            v8 = i;
+            v13 = &v8;
+            v14 = 4LL;
+            McGenEventWrite_EventWriteTransfer(
+              &MICROSOFT_TWINUI_PUBLISHER_Context,
+              (const EVENT_DESCRIPTOR *)"}",
+              v4,
+              2u,
+              &v12);
+          }
+          LODWORD(v1) = (*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD))(*(_QWORD *)v11 + 24LL))(v11, v2[1], *v2);
+          if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
+          {
+            v9 = v1;
+            v8 = i;
+            v13 = &v8;
+            v14 = 4LL;
+            v15 = &v9;
+            v16 = 4LL;
+            LODWORD(v1) = McGenEventWrite_EventWriteTransfer(
+                            &MICROSOFT_TWINUI_PUBLISHER_Context,
+                            &ImmersiveShell_AppManager_ZbandChanged_Stop,
+                            v4,
+                            3u,
+                            &v12);
+          }
+        }
+        v6 = v11;
+        if ( v11 )
+        {
+          v11 = 0LL;
+          LODWORD(v1) = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v6 + 16LL))(v6);
+        }
+      }
+      if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
+      {
+        v9 = *v2;
+        v8 = v2[1];
+        v13 = &v8;
+        v14 = 4LL;
+        v15 = &v9;
+        v16 = 4LL;
+        LODWORD(v1) = McGenEventWrite_EventWriteTransfer(
+                        &MICROSOFT_TWINUI_PUBLISHER_Context,
+                        &ImmersiveShell_AppManager_ZbandChange_Stop,
+                        v4,
+                        3u,
+                        &v12);
+      }
+    }
+  }
+  return v1;
+}

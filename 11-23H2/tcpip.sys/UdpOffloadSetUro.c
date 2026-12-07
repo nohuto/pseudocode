@@ -1,0 +1,38 @@
+/*
+ * XREFs of UdpOffloadSetUro
+ * Callers:
+ *     UdpInitializeConfig
+ *     UdpUpdateGlobalParameters
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall UdpOffloadSetUro(__int16 a1, char a2)
+{
+  if ( a1 == 2 )
+  {
+    if ( a2 )
+    {
+      _interlockedbittestandreset(&UroDisabledMask, 2u);
+    }
+    else
+    {
+      _interlockedbittestandset(&UroDisabledMask, 2u);
+    }
+LABEL_4:
+    _InterlockedIncrement(&UdpUsoEpoch);
+    return;
+  }
+  if ( a1 == 23 )
+  {
+    if ( a2 )
+    {
+      _interlockedbittestandreset(&UroDisabledMask, 3u);
+    }
+    else
+    {
+      _interlockedbittestandset(&UroDisabledMask, 3u);
+    }
+    goto LABEL_4;
+  }
+}

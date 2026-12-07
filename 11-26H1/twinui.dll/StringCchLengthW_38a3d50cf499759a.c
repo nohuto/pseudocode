@@ -1,0 +1,56 @@
+/*
+ * XREFs of StringCchLengthW
+ * Callers:
+ *     ??R_lambda_472df6ff52501759c6fbda191ba6be37_@@QEBA@XZ
+ *     ?_InvokePenWorkspace@CImmersiveHotkeyNotification@@AEAAJW4PenWorkspaceVerb@Experience@Shell@Internal@Windows@@@Z
+ *     ?IsAppExecutionRestrictedToStore@@YA_NXZ
+ *     ?IsContentDeliveryPolicyEnforced@Policy@CreativeFramework@@YA_NXZ
+ *     ?IsPickerRestricted@CFilePickerController@@AEAA_NXZ
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __stdcall StringCchLengthW(STRSAFE_PCNZWCH psz, size_t cchMax, size_t *pcchLength)
+{
+  __int64 v3; // rdx
+  HRESULT result; // eax
+
+  if ( !psz )
+  {
+    result = -2147024809;
+LABEL_9:
+    if ( pcchLength )
+    {
+      *pcchLength = 0LL;
+    }
+    return result;
+  }
+  v3 = 0x7FFFFFFFLL;
+  do
+  {
+    if ( !*psz )
+    {
+      break;
+    }
+    ++psz;
+    --v3;
+  }
+  while ( v3 );
+  result = v3 == 0 ? 0x80070057 : 0;
+  if ( pcchLength )
+  {
+    if ( v3 )
+    {
+      *pcchLength = 0x7FFFFFFF - v3;
+    }
+    else
+    {
+      *pcchLength = 0LL;
+    }
+  }
+  if ( !v3 )
+  {
+    goto LABEL_9;
+  }
+  return result;
+}

@@ -1,0 +1,21 @@
+/*
+ * XREFs of VfZwOpenTransactionManager_Entry
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ViZwCheckObjectAttributes
+ *     ViZwCheckUnicodeString
+ *     ViZwCheckVirtualAddress
+ *     ViZwShouldCheck
+ */
+
+void __fastcall VfZwOpenTransactionManager_Entry(__int64 a1)
+{
+  if ( ViZwShouldCheck() )
+  {
+    ViZwCheckVirtualAddress(*(_QWORD *)(a1 + 48), *(_QWORD *)a1);
+    ViZwCheckObjectAttributes(*(_QWORD *)(a1 + 32), *(_QWORD *)a1);
+    ViZwCheckUnicodeString(*(unsigned __int16 **)(a1 + 24), *(_QWORD *)a1);
+    ViZwCheckVirtualAddress(*(_QWORD *)(a1 + 16), *(_QWORD *)a1);
+  }
+}

@@ -1,0 +1,117 @@
+/*
+ * XREFs of ?GetNextProcessFromJob@@YAPEAXPEAX@Z
+ * Callers:
+ *     ?JobManagerCallback@@YAXPEAXE@Z
+ *     ?WaitForJob@@YAHPEAU_WINLOGON_JOB@@K@Z
+ * Callees:
+ *     __security_check_cookie
+ *     UHHeapFree
+ *     WPP_SF_d
+ *     WPP_SF_lq
+ *     WPP_SF_ql
+ */
+
+HANDLE __fastcall GetNextProcessFromJob(HANDLE hJob)
+{
+  HANDLE v2; // rdi
+  _DWORD *v3; // rbx
+  __int64 v4; // r8
+  DWORD v5; // r14d
+  HANDLE ProcessHeap; // rax
+  _DWORD *v7; // rax
+  unsigned int i; // r14d
+  _DWORD *v9; // r12
+  __int64 v10; // rdx
+  __int64 v11; // r8
+  DWORD LastError; // eax
+  DWORD v13; // eax
+  CUser *v14; // rcx
+  unsigned __int16 v15; // dx
+  HANDLE v16; // rax
+  LPDWORD lpReturnLength; // [rsp+20h] [rbp-58h]
+  __int128 JobObjectInformation; // [rsp+48h] [rbp-30h] BYREF
+
+  v2 = 0LL;
+  v3 = 0LL;
+  JobObjectInformation = 0LL;
+  if ( QueryInformationJobObject(hJob, JobObjectBasicProcessIdList, &JobObjectInformation, 0x10u, 0LL)
+    || (v13 = GetLastError(), v13 == 234) )
+  {
+    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
+      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
+      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+    {
+      LODWORD(lpReturnLength) = JobObjectInformation;
+      WPP_SF_ql(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x10u, v4, hJob, lpReturnLength);
+    }
+    if ( (_DWORD)JobObjectInformation )
+    {
+      v5 = 8 * JobObjectInformation + 8;
+      ProcessHeap = GetProcessHeap();
+      v7 = HeapAlloc(ProcessHeap, 8u, v5);
+      v3 = v7;
+      if ( v7 )
+      {
+        if ( QueryInformationJobObject(hJob, JobObjectBasicProcessIdList, v7, v5, 0LL)
+          || (v13 = GetLastError(), v13 == 234) )
+        {
+          for ( i = 0; i < v3[1]; ++i )
+          {
+            v9 = &v3[2 * i];
+            v2 = OpenProcess(0x100410u, 0, v9[2]);
+            if ( v2 )
+            {
+              if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
+                && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
+                && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+              {
+                WPP_SF_lq(*((_QWORD *)WPP_GLOBAL_Control + 2), v10, v11, v9[2], hJob);
+              }
+              break;
+            }
+            LastError = GetLastError();
+            if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
+              && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
+              && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+            {
+              WPP_SF_d(
+                *((_QWORD *)WPP_GLOBAL_Control + 2),
+                0x12u,
+                (__int64)&WPP_0dafbddec43b3b8d75685e9f611780a0_Traceguids,
+                LastError);
+            }
+          }
+        }
+        else
+        {
+          v14 = WPP_GLOBAL_Control;
+          if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
+            && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
+            && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+          {
+            v15 = 17;
+            goto LABEL_23;
+          }
+        }
+      }
+    }
+  }
+  else
+  {
+    v14 = WPP_GLOBAL_Control;
+    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
+      && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x200) != 0
+      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    {
+      v15 = 15;
+LABEL_23:
+      WPP_SF_d(*((_QWORD *)v14 + 2), v15, (__int64)&WPP_0dafbddec43b3b8d75685e9f611780a0_Traceguids, v13);
+    }
+  }
+  if ( v3 )
+  {
+    v16 = GetProcessHeap();
+    HeapFree(v16, 0, v3);
+  }
+  return v2;
+}

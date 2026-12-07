@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?AddRef@CSnapAssistController@@WCA@EAAKXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?AddRef@CSnapAssistController@@UEAAKXZ
+ */
+
+__int64 __fastcall CSnapAssistController::AddRef(__int64 a1)
+{
+  return CSnapAssistController::AddRef(a1 - 32);
+}

@@ -1,0 +1,62 @@
+/*
+ * XREFs of SdbpCheckMatchingText
+ * Callers:
+ *     <none>
+ * Callees:
+ *     AslFree
+ *     AslLogCallPrintf
+ *     SdbpCheckMatchingTextEntry
+ *     SdbpGetMatchingTextAttributes
+ */
+
+__int64 __fastcall SdbpCheckMatchingText(
+        _DWORD *a1,
+        __int64 a2,
+        _RTL_RUN_ONCE *a3,
+        __int64 a4,
+        unsigned int a5,
+        __int64 a6)
+{
+  unsigned int v6; // edi
+  __int64 v9; // rbx
+  int v11; // [rsp+50h] [rbp-20h] BYREF
+  unsigned int v12; // [rsp+54h] [rbp-1Ch] BYREF
+  int v13; // [rsp+58h] [rbp-18h] BYREF
+  int v14; // [rsp+5Ch] [rbp-14h] BYREF
+  void *v15; // [rsp+60h] [rbp-10h] BYREF
+  wchar_t *v16; // [rsp+68h] [rbp-8h] BYREF
+  unsigned int v17; // [rsp+90h] [rbp+20h] BYREF
+
+  v6 = 0;
+  v17 = 0x2000;
+  *a1 = 0;
+  v14 = 0;
+  v13 = 0;
+  v16 = 0LL;
+  v15 = 0LL;
+  v12 = 0;
+  v11 = 0;
+  if ( (unsigned int)SdbpGetMatchingTextAttributes(a3, a5, &v16, &v15, &v12, &v11, (int *)&v17) )
+  {
+    v9 = a6;
+    if ( (unsigned int)SdbpCheckMatchingTextEntry(a2, a6, v16, (__int64)v15, v12, v11, v17, &v14, &v13) )
+    {
+      v6 = 1;
+      *(_DWORD *)(v9 + 80) |= v13;
+      *a1 = v14;
+    }
+    else
+    {
+      AslLogCallPrintf(1LL, (__int64)"SdbpCheckMatchingText", 2199LL, (__int64)"Failed to check MATCHING_TEXT entry");
+    }
+  }
+  else
+  {
+    AslLogCallPrintf(1LL, (__int64)"SdbpCheckMatchingText", 2182LL, (__int64)"Failed to read MATCHING_TEXT entry");
+  }
+  if ( v15 )
+  {
+    AslFree(NtCurrentPeb()->ProcessHeap, v15);
+  }
+  return v6;
+}

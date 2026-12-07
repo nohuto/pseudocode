@@ -1,0 +1,26 @@
+/*
+ * XREFs of FreeNVMePrpListBufferEntry
+ * Callers:
+ *     NvmeCompleteSubmissionQueueRequests
+ *     NvmeCompletionDpcRoutine
+ *     NvmeControllerRequeueSQPendingRequests
+ *     NvmeSendSplitIo
+ *     NvmeSubmitIoToSQ
+ * Callees:
+ *     memset_0
+ */
+
+PSLIST_ENTRY __fastcall FreeNVMePrpListBufferEntry(__int64 a1, unsigned int a2, __int64 a3)
+{
+  unsigned int v3; // eax
+  __int64 v5; // rdi
+
+  v3 = *(_DWORD *)(a3 + 32);
+  v5 = a2;
+  if ( v3 )
+  {
+    memset_0(*(void **)(a3 + 16), 0, 8LL * v3);
+    *(_DWORD *)(a3 + 32) = 0;
+  }
+  return ExpInterlockedPushEntrySList(*(PSLIST_HEADER *)(*(_QWORD *)(a1 + 880) + 8 * v5), (PSLIST_ENTRY)a3);
+}

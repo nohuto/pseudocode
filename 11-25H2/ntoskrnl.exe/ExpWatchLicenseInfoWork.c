@@ -1,0 +1,221 @@
+/*
+ * XREFs of ExpWatchLicenseInfoWork
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie
+ *     ExAllocatePool2
+ *     ExFreePoolWithTag
+ *     KeBugCheckEx
+ *     NtClose
+ *     NtEnumerateKey
+ *     NtNotifyChangeMultipleKeys
+ *     NtOpenKeyEx
+ *     NtQueryKey
+ *     NtSetValueKey
+ *     PsCreateSystemThreadEx
+ *     RtlInitUnicodeString
+ *     wcscat_s
+ *     wcscpy_s
+ *     ZwClose
+ */
+
+NTSTATUS __fastcall ExpWatchLicenseInfoWork(PHANDLE KeyHandle)
+{
+  char v2; // si
+  HANDLE v3; // rcx
+  NTSTATUS v4; // eax
+  NTSTATUS v5; // eax
+  ULONG v6; // r15d
+  wchar_t *Pool2; // r14
+  _WORD *v8; // r10
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  unsigned __int16 v11; // cx
+  SIZE_T v12; // r9
+  unsigned __int64 v13; // rax
+  NTSTATUS v14; // eax
+  ULONG i; // edi
+  NTSTATUS v16; // eax
+  __int64 v17; // rax
+  NTSTATUS v18; // eax
+  NTSTATUS v19; // eax
+  NTSTATUS result; // eax
+  UNICODE_STRING DestinationString; // [rsp+60h] [rbp-69h] BYREF
+  ULONG ResultLength; // [rsp+70h] [rbp-59h] BYREF
+  HANDLE KeyHandlea; // [rsp+78h] [rbp-51h] BYREF
+  HANDLE Handle; // [rsp+80h] [rbp-49h] BYREF
+  OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+88h] [rbp-41h] BYREF
+  UNICODE_STRING ValueName; // [rsp+B8h] [rbp-11h] BYREF
+  __int128 KeyInformation; // [rsp+C8h] [rbp-1h] BYREF
+  __int128 v28; // [rsp+D8h] [rbp+Fh]
+  __int128 v29; // [rsp+E8h] [rbp+1Fh]
+
+  Handle = 0LL;
+  KeyInformation = 0LL;
+  ResultLength = 0;
+  v2 = 0;
+  v28 = 0LL;
+  KeyHandlea = 0LL;
+  v29 = 0LL;
+  DestinationString = 0LL;
+  memset(&ObjectAttributes, 0, 44);
+  ValueName = 0LL;
+  if ( !ExpSetupModeDetected )
+  {
+    RtlInitUnicodeString(&DestinationString, (PCWSTR)KeyHandle[2]);
+    v3 = *KeyHandle;
+    ObjectAttributes.ObjectName = &DestinationString;
+    ObjectAttributes.RootDirectory = 0LL;
+    *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+    ObjectAttributes.Length = 48;
+    ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE;
+    NtClose(v3);
+    v4 = NtOpenKeyEx(KeyHandle, 0x2001Fu, &ObjectAttributes, 0);
+    if ( v4 < 0 )
+    {
+      KeBugCheckEx(0x9Au, 0x12uLL, v4, 0LL, 0LL);
+    }
+    v5 = NtQueryKey(*KeyHandle, KeyFullInformation, &KeyInformation, 0x30u, &ResultLength);
+    if ( v5 < 0 )
+    {
+      KeBugCheckEx(0x9Au, 0x13uLL, v5, 0LL, 0LL);
+    }
+    v6 = 2 * DWORD2(v28) + 56;
+    if ( v6 < DWORD2(v28) || v6 < 2 * (unsigned __int64)(unsigned int)(DWORD2(v28) + 16) )
+    {
+      v2 = 1;
+    }
+    Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_NON_PAGED, v6, ' yeK');
+    if ( !Pool2 || v2 )
+    {
+      KeBugCheckEx(0x9Au, 0x14uLL, v6, 0LL, 0LL);
+    }
+    v8 = KeyHandle[2];
+    v9 = -1LL;
+    v10 = -1LL;
+    do
+    {
+      ++v10;
+    }
+    while ( v8[v10 + 16] );
+    v11 = 2 * (WORD4(v28) + v10);
+    DestinationString.Length = v11;
+    if ( (unsigned int)v11 < DWORD2(v28) )
+    {
+      goto LABEL_19;
+    }
+    v12 = v11;
+    v13 = -1LL;
+    do
+    {
+      ++v13;
+    }
+    while ( v8[v13 + 16] );
+    if ( v11 < v13 )
+    {
+      goto LABEL_19;
+    }
+    do
+    {
+      ++v9;
+    }
+    while ( v8[v9 + 16] );
+    if ( v11 < (unsigned __int64)DWORD2(v28) + v9 )
+    {
+LABEL_19:
+      v2 = 1;
+      v12 = v11;
+    }
+    DestinationString.MaximumLength = v11;
+    DestinationString.Buffer = (wchar_t *)ExAllocatePool2(POOL_FLAG_NON_PAGED, v12, ' yeK');
+    if ( !DestinationString.Buffer || v2 )
+    {
+      KeBugCheckEx(0x9Au, 0x14uLL, DestinationString.Length, 1uLL, 0LL);
+    }
+    RtlInitUnicodeString(&ValueName, L"ConcurrentLimit");
+    v14 = NtSetValueKey(*KeyHandle, &ValueName, 0, 4u, KeyHandle + 1, 4u);
+    if ( v14 < 0 )
+    {
+      KeBugCheckEx(0x9Au, 0x15uLL, v14, 0LL, 0LL);
+    }
+    for ( i = 0; ; ++i )
+    {
+      v16 = NtEnumerateKey(*KeyHandle, i, KeyBasicInformation, Pool2, v6, &ResultLength);
+      if ( v16 == STATUS_NO_MORE_ENTRIES )
+      {
+        break;
+      }
+      if ( v16 >= 0 )
+      {
+        Pool2[((unsigned __int64)*((unsigned int *)Pool2 + 3) >> 1) + 8] = 0;
+        wcscpy_s(
+          DestinationString.Buffer,
+          (unsigned __int64)DestinationString.MaximumLength >> 1,
+          (const wchar_t *)KeyHandle[2]);
+        wcscat_s(DestinationString.Buffer, (unsigned __int64)DestinationString.MaximumLength >> 1, L"\\");
+        wcscat_s(DestinationString.Buffer, (unsigned __int64)DestinationString.MaximumLength >> 1, Pool2 + 8);
+        v17 = -1LL;
+        do
+        {
+          ++v17;
+        }
+        while ( DestinationString.Buffer[v17] );
+        ObjectAttributes.Length = 48;
+        DestinationString.Length = 2 * v17;
+        ObjectAttributes.RootDirectory = 0LL;
+        ObjectAttributes.ObjectName = &DestinationString;
+        ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE;
+        *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+        v18 = NtOpenKeyEx(&KeyHandlea, 0x2001Fu, &ObjectAttributes, 0);
+        if ( v18 < 0 )
+        {
+          KeBugCheckEx(0x9Au, 0x16uLL, v18, 0LL, 0LL);
+        }
+        v19 = NtSetValueKey(KeyHandlea, &ValueName, 0, 4u, KeyHandle + 1, 4u);
+        if ( v19 < 0 )
+        {
+          KeBugCheckEx(0x9Au, 0x17uLL, v19, 0LL, 0LL);
+        }
+        NtClose(KeyHandlea);
+      }
+    }
+    ExFreePoolWithTag(Pool2, 0);
+    ExFreePoolWithTag(DestinationString.Buffer, 0);
+  }
+  result = NtNotifyChangeMultipleKeys(
+             *KeyHandle,
+             0,
+             0LL,
+             0LL,
+             (PIO_APC_ROUTINE)(KeyHandle + 3),
+             (PVOID)1,
+             (PIO_STATUS_BLOCK)(KeyHandle + 7),
+             0x10000005u,
+             1u,
+             KeyHandle + 9,
+             4u,
+             1u);
+  if ( result < 0 )
+  {
+    KeBugCheckEx(0x9Au, 0x18uLL, result, 0LL, 0LL);
+  }
+  if ( !ExpSetupModeDetected )
+  {
+    result = PsCreateSystemThreadEx(
+               (__int64)&Handle,
+               0x1FFFFF,
+               0LL,
+               0LL,
+               0LL,
+               (__int64)ExpExpirationThread,
+               3221226090LL,
+               0LL,
+               0LL);
+    if ( result >= 0 )
+    {
+      return ZwClose(Handle);
+    }
+  }
+  return result;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of _winrt::impl::resume_apartment_::_1_::dtor$1
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$unique_ptr@Uthreadpool_resume@impl@winrt@@U?$default_delete@Uthreadpool_resume@impl@winrt@@@std@@@std@@QEAA@XZ
+ */
+
+void __fastcall winrt::impl::resume_apartment_::_1_::dtor_1(__int64 a1, __int64 a2)
+{
+  std::unique_ptr<winrt::impl::threadpool_resume>::~unique_ptr<winrt::impl::threadpool_resume>((__int64 **)(a2 + 48));
+}

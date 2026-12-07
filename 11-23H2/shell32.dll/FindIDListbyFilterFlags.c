@@ -1,0 +1,130 @@
+/*
+ * XREFs of FindIDListbyFilterFlags
+ * Callers:
+ *     ?_AddTryHarderItemsFromView@CDefView@@AEAAJPEAUIObjectCollection@@@Z
+ *     ?_CreateGroupFolderSearchItem@CDefView@@AEAAJPEAUIItem@@PEAPEAU_ITEMIDLIST_ABSOLUTE@@@Z
+ *     ?_CreateSearchOnAnyFolder@CDefView@@AEAAJPEAUIShellItem@@U_GUID@@AEBU_tagpropertykey@@W4SCOPE_ITEM_DEPTH@@PEAPEAU_ITEMIDLIST_ABSOLUTE@@@Z
+ *     ?_EnsureLocationTextFilter@CDefView@@AEAAXPEAPEAUIFilterCondition@@@Z
+ *     ?_NavigateTextFilter@CDefView@@AEAAJXZ
+ *     ?_SetTextFilter@CDefView@@AEAAJPEBG0W4SET_TEXT_FILTER_FLAGS@@@Z
+ *     ?GetCurrentWordWheelText@@YAJPEAUIUnknown@@PEAPEAG@Z
+ *     ?GetSearchText@CDefView@@UEAAJPEAGI@Z
+ * Callees:
+ *     ?GetMatchedFilterFromIDList@@YAJPEAUIShellFolder3@@PEFBU_ITEMID_CHILD@@W4FC_FLAGS@@PEAPEAUIFilterCondition@@@Z
+ *     ?ILIsEmpty@@YAHPEFBU_ITEMIDLIST_RELATIVE@@@Z
+ *     _guard_xfg_dispatch_icall_nop
+ *     ILFindLastID
+ *     ILRemoveLastID
+ *     SHBindToFolderIDListParentEx
+ *     SHGetIDListFromObject
+ */
+
+__int64 __fastcall FindIDListbyFilterFlags(IUnknown *punk, __int64 a2, _DWORD *a3, IUnknown **a4)
+{
+  HRESULT v7; // ebx
+  int v8; // r12d
+  int v9; // r13d
+  int v10; // r15d
+  ITEMIDLIST *v11; // rcx
+  __int64 (__fastcall ***v12)(_QWORD, GUID *, void **); // rbx
+  const ITEMIDLIST *ID; // rax
+  __int64 (__fastcall **v14)(_QWORD, GUID *, void **); // rdx
+  LPCITEMIDLIST v15; // r14
+  HRESULT v16; // eax
+  __int64 v17; // r8
+  IUnknown *v19; // r14
+  __int64 (__fastcall ***v20)(_QWORD, GUID *, void **); // [rsp+30h] [rbp-20h] BYREF
+  __int64 v21; // [rsp+38h] [rbp-18h] BYREF
+  IUnknown *punka; // [rsp+40h] [rbp-10h] BYREF
+  void *ppv; // [rsp+90h] [rbp+40h] BYREF
+  LPITEMIDLIST ppidl; // [rsp+A0h] [rbp+50h] BYREF
+  LPCITEMIDLIST ppidlLast; // [rsp+A8h] [rbp+58h] BYREF
+
+  if ( a3 )
+  {
+    *a3 = 0;
+  }
+  if ( a4 )
+  {
+    *a4 = 0LL;
+  }
+  v7 = ((__int64 (__fastcall *)(IUnknown *, GUID *, __int64 *))punk->lpVtbl->QueryInterface)(
+         punk,
+         &GUID_b3a4b685_b685_4805_99d9_5dead2873236,
+         &v21);
+  if ( v7 >= 0 )
+  {
+    v8 = 0;
+    v7 = (*(__int64 (__fastcall **)(__int64, _QWORD, __int64 (__fastcall ****)(_QWORD, GUID *, void **), _QWORD))(*(_QWORD *)v21 + 32LL))(
+           v21,
+           0LL,
+           &v20,
+           0LL);
+    if ( v7 >= 0 )
+    {
+      v7 = SHGetIDListFromObject(punk, &ppidl);
+      if ( v7 >= 0 )
+      {
+        v9 = 1;
+        v10 = 0;
+        while ( !(unsigned int)ILIsEmpty((const struct _ITEMIDLIST_RELATIVE *)ppidl) && !v8 )
+        {
+          if ( v9 && (v12 = v20) != 0LL )
+          {
+            ID = ILFindLastID(v11);
+            v14 = *v12;
+            v15 = ID;
+            ppidlLast = ID;
+            v16 = (*v14)(v12, &GUID_711b2cfd_93d1_422b_bdf4_69be923f2449, &ppv);
+            v9 = 0;
+          }
+          else
+          {
+            v16 = SHBindToFolderIDListParentEx(
+                    0LL,
+                    v11,
+                    0LL,
+                    &GUID_711b2cfd_93d1_422b_bdf4_69be923f2449,
+                    &ppv,
+                    &ppidlLast);
+            v15 = ppidlLast;
+          }
+          v7 = v16;
+          if ( v16 >= 0 )
+          {
+            if ( (int)GetMatchedFilterFromIDList((__int64)ppv, (__int64)v15, v17, &punka) >= 0 )
+            {
+              v8 = 1;
+              if ( a3 )
+              {
+                *a3 = v10;
+              }
+              v19 = punka;
+              if ( a4 )
+              {
+                IUnknown_Set(a4, punka);
+              }
+              ((void (__fastcall *)(IUnknown *))v19->lpVtbl->Release)(v19);
+            }
+            (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);
+          }
+          ILRemoveLastID(ppidl);
+          ++v10;
+          if ( v7 < 0 )
+          {
+            v11 = ppidl;
+            break;
+          }
+        }
+        CoTaskMemFree(v11);
+      }
+      ((void (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, void **)))(*v20)[2])(v20);
+      if ( v7 >= 0 && !v8 )
+      {
+        v7 = -2147467259;
+      }
+    }
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v21 + 16LL))(v21);
+  }
+  return (unsigned int)v7;
+}

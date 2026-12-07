@@ -1,0 +1,57 @@
+/*
+ * XREFs of CmpHashUnicodeComponent
+ * Callers:
+ *     CmDeleteLayeredKey
+ *     CmInitSystem1
+ *     CmpAddStringToMapping
+ *     CmpAddToLeaf
+ *     CmpCheckLeaf
+ *     CmpCreateRegistryRoot
+ *     CmpDoBuildVirtualStack
+ *     CmpFindSubkeyInHashByChildCell
+ *     CmpGetMappingHiveForString
+ *     CmpGetNameControlBlock
+ *     CmpPartialPromoteSubkeys
+ *     CmpSubtreeEnumeratorAdvance
+ *     CmpWaitForHiveMount
+ *     CmRenameKey
+ * Callees:
+ *     RtlUpcaseUnicodeChar
+ */
+
+__int64 __fastcall CmpHashUnicodeComponent(__m128i *a1)
+{
+  unsigned int v1; // ebx
+  unsigned __int16 v2; // ax
+  WCHAR *v3; // rsi
+  unsigned __int64 v4; // rdi
+  WCHAR v5; // ax
+
+  v1 = 0;
+  v2 = _mm_cvtsi128_si32(*a1);
+  if ( v2 >= 2u )
+  {
+    v3 = (WCHAR *)a1->m128i_i64[1];
+    v4 = (unsigned __int64)v2 >> 1;
+    do
+    {
+      v5 = *v3;
+      if ( *v3 >= 0x61u )
+      {
+        if ( v5 > 0x7Au )
+        {
+          v5 = RtlUpcaseUnicodeChar(v5);
+        }
+        else
+        {
+          v5 -= 32;
+        }
+      }
+      ++v3;
+      v1 = v5 + 37 * v1;
+      --v4;
+    }
+    while ( v4 );
+  }
+  return v1;
+}

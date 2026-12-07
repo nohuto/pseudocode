@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?TraceOperationStart@?$AsyncBase@UIAsyncActionCompletedHandler@Foundation@Windows@@VNil@Details@WRL@Microsoft@@$00U?$AsyncCausalityOptions@$1?c_gammaFlashAsyncOperationName@@3QBGB$1?GUID_CAUSALITY_WINDOWS_PLATFORM_ID@@3U_GUID@@B$01@67@@WRL@Microsoft@@IEAAXXZ
+ * Callers:
+ *     ?Start@?$AsyncBase@UIAsyncActionCompletedHandler@Foundation@Windows@@VNil@Details@WRL@Microsoft@@$00U?$AsyncCausalityOptions@$1?c_gammaFlashAsyncOperationName@@3QBGB$1?GUID_CAUSALITY_WINDOWS_PLATFORM_ID@@3U_GUID@@B$01@67@@WRL@Microsoft@@MEAAJXZ
+ * Callees:
+ *     ??$?0PEBG@HStringReference@Wrappers@WRL@Microsoft@@QEAA@AEBQEBGUDummy@Details@23@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=1
+struct Windows::Foundation::Diagnostics::IAsyncCausalityTracerStatics *__fastcall Microsoft::WRL::AsyncBase<Windows::Foundation::IAsyncActionCompletedHandler,Microsoft::WRL::Details::Nil,1,Microsoft::WRL::AsyncCausalityOptions<&unsigned short const near * const c_gammaFlashAsyncOperationName,&_GUID const GUID_CAUSALITY_WINDOWS_PLATFORM_ID,2>>::TraceOperationStart(
+        __int64 a1)
+{
+  struct Windows::Foundation::Diagnostics::IAsyncCausalityTracerStatics *result; // rax
+  __int64 (__fastcall *v3)(struct Windows::Foundation::Diagnostics::IAsyncCausalityTracerStatics *, _QWORD, __int64, GUID *, __int64, PVOID, __int64); // rdi
+  __int64 v4; // rbx
+  PVOID Reserved1; // rcx
+  GUID v6; // [rsp+40h] [rbp-38h] BYREF
+  HSTRING_HEADER v7; // [rsp+50h] [rbp-28h] BYREF
+  const WCHAR *v8; // [rsp+88h] [rbp+10h] BYREF
+
+  result = Microsoft::WRL::gCausality;
+  if ( Microsoft::WRL::gCausality )
+  {
+    v3 = *(__int64 (__fastcall **)(struct Windows::Foundation::Diagnostics::IAsyncCausalityTracerStatics *, _QWORD, __int64, GUID *, __int64, PVOID, __int64))(*(_QWORD *)Microsoft::WRL::gCausality + 48LL);
+    v4 = *(unsigned int *)(a1 + 64);
+    v8 = L"GammaFlashAsyncOperation";
+    Reserved1 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v7, &v8)[1].Reserved.Reserved1;
+    v6 = GUID_CAUSALITY_WINDOWS_PLATFORM_ID;
+    return (struct Windows::Foundation::Diagnostics::IAsyncCausalityTracerStatics *)v3(
+                                                                                      Microsoft::WRL::gCausality,
+                                                                                      0LL,
+                                                                                      2LL,
+                                                                                      &v6,
+                                                                                      a1,
+                                                                                      Reserved1,
+                                                                                      v4);
+  }
+  return result;
+}

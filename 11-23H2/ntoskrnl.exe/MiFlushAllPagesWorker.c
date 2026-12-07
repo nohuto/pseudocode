@@ -1,0 +1,49 @@
+/*
+ * XREFs of MiFlushAllPagesWorker
+ * Callers:
+ *     MiFlushAllPages
+ * Callees:
+ *     CcNotifyWriteBehindEx
+ *     KeDelayExecutionThread
+ *     KeLeaveCriticalRegionThread
+ *     KeSetEvent
+ *     KiQueryUnbiasedInterruptTime
+ *     MiCanFlushMakeProgress
+ *     MiStoreUpdateMemoryConditions
+ *     MiWakeModifiedPageWriter
+ */
+
+_QWORD *__fastcall MiFlushAllPagesWorker(__int64 a1, __int64 a2, unsigned __int64 a3, __int64 a4)
+{
+  struct _KTHREAD *CurrentThread; // rsi
+  __int64 v9; // rcx
+
+  CurrentThread = KeGetCurrentThread();
+  --CurrentThread->KernelApcDisable;
+  _InterlockedIncrement((volatile signed __int32 *)(a1 + 824));
+  _InterlockedIncrement((volatile signed __int32 *)(a1 + 828));
+  do
+  {
+    if ( !(unsigned int)MiCanFlushMakeProgress(a1, 0) || a4 && *(_DWORD *)(a4 + 4) )
+    {
+      break;
+    }
+    KeSetEvent((PRKEVENT)(a1 + 832), 0, 0);
+    MiWakeModifiedPageWriter(a1, -1LL);
+    CcNotifyWriteBehindEx(2, *(_QWORD *)(a1 + 200));
+    if ( *(_DWORD *)(a1 + 1192) )
+    {
+      MiStoreUpdateMemoryConditions(a1);
+    }
+    KeDelayExecutionThread(0, 0, (PLARGE_INTEGER)&Mi30Milliseconds);
+    LOBYTE(v9) = 1;
+    if ( KiQueryUnbiasedInterruptTime(v9) - a2 > a3 )
+    {
+      break;
+    }
+  }
+  while ( *(_QWORD *)(a1 + 17600) > 0x32uLL );
+  _InterlockedAdd((volatile signed __int32 *)(a1 + 824), 0xFFFFFFFF);
+  _InterlockedAdd((volatile signed __int32 *)(a1 + 828), 0xFFFFFFFF);
+  return KeLeaveCriticalRegionThread((__int64)CurrentThread);
+}

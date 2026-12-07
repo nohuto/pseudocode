@@ -1,0 +1,125 @@
+/*
+ * XREFs of ?SetCurrentSelectingCHSIMETextSizeType@Personalization@SystemSettings@@YAJV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@Z
+ * Callers:
+ *     ?SetCustomThemeToRegKey@Personalization@SystemSettings@@YAJAEBV?$unique_ptr@VTouchKeyboardCustomThemeItemModel@Personalization@SystemSettings@@U?$default_delete@VTouchKeyboardCustomThemeItemModel@Personalization@SystemSettings@@@std@@@std@@@Z
+ *     ?SetValue@TextInput_InputMethodEditor_TextSize@Personalization@SystemSettings@@UEAAJPEAUHSTRING__@@@Z
+ * Callees:
+ *     ??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@AEBV10@0@Z
+ *     ??$?HGU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@AEBV10@QEBG@Z
+ *     ??$_Traits_find_ch@U?$char_traits@G@std@@@std@@YA_KQEBG_K1G@Z
+ *     ??0?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAA@QEBG@Z
+ *     ??4?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAAAEAV01@$$QEAV01@@Z
+ *     ?_Tidy_deallocate@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AEAAXXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?SHRegSetString@@YAJPEAUHKEY__@@PEBG11@Z
+ *     ?substr@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEBA?AV12@_K0@Z
+ *     __security_check_cookie
+ *     memset_0
+ */
+
+// Hidden C++ exception states: #wind=4
+__int64 __fastcall SystemSettings::Personalization::SetCurrentSelectingCHSIMETextSizeType(void **a1)
+{
+  LSTATUS ValueW; // eax
+  bool v3; // sf
+  __int64 v4; // r8
+  _WORD *v5; // rcx
+  unsigned __int64 v6; // rax
+  _QWORD *v7; // rax
+  void **v8; // rcx
+  _QWORD *v9; // rax
+  void **v10; // rcx
+  _QWORD *v11; // rax
+  unsigned __int16 **v12; // r9
+  int v13; // eax
+  unsigned int v14; // ebx
+  DWORD pcbData[2]; // [rsp+48h] [rbp-C0h] BYREF
+  void **v17; // [rsp+50h] [rbp-B8h]
+  unsigned __int16 *v18[4]; // [rsp+58h] [rbp-B0h] BYREF
+  _QWORD v19[4]; // [rsp+78h] [rbp-90h] BYREF
+  void *v20[4]; // [rsp+98h] [rbp-70h] BYREF
+  _QWORD v21[4]; // [rsp+B8h] [rbp-50h] BYREF
+  _WORD pvData[264]; // [rsp+D8h] [rbp-30h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+300h] [rbp+1F8h]
+
+  v17 = a1;
+  memset_0(pvData, 0, 0x208uLL);
+  std::wstring::wstring(v18, &LocaleName);
+  pcbData[0] = 520;
+  ValueW = RegGetValueW(
+             HKEY_CURRENT_USER,
+             L"Software\\Microsoft\\InputMethod\\CandidateWindow\\CHS\\1",
+             L"FontStyleTSF3",
+             2u,
+             0LL,
+             pvData,
+             pcbData);
+  v3 = ValueW < 0;
+  if ( ValueW )
+  {
+    pvData[0] = 0;
+    if ( ValueW > 0 )
+    {
+      v3 = 1;
+    }
+  }
+  if ( v3 )
+  {
+    v11 = std::operator+<unsigned short>(v20, a1, L";;;");
+    std::wstring::operator=((__int64)v18, (__int64)v11);
+    v10 = v20;
+  }
+  else
+  {
+    std::wstring::wstring(v19, pvData);
+    v5 = v19;
+    if ( v19[3] > 7uLL )
+    {
+      v5 = (_WORD *)v19[0];
+    }
+    v6 = std::_Traits_find_ch<std::char_traits<unsigned short>>(v5, v19[2], v4, 59);
+    if ( v6 == -1LL )
+    {
+      v9 = std::operator+<unsigned short>(v20, a1, L";;;");
+      std::wstring::operator=((__int64)v18, (__int64)v9);
+      v8 = v20;
+    }
+    else
+    {
+      std::wstring::substr((__int64)v19, v21, v6, 0xFFFFFFFFFFFFFFFFuLL);
+      v7 = std::operator+<unsigned short>(v20, a1, v21);
+      std::wstring::operator=((__int64)v18, (__int64)v7);
+      std::wstring::_Tidy_deallocate(v20);
+      v8 = (void **)v21;
+    }
+    std::wstring::_Tidy_deallocate(v8);
+    v10 = (void **)v19;
+  }
+  std::wstring::_Tidy_deallocate(v10);
+  v12 = v18;
+  if ( v18[3] > (unsigned __int16 *)7 )
+  {
+    v12 = (unsigned __int16 **)v18[0];
+  }
+  v13 = SHRegSetString(
+          HKEY_CURRENT_USER,
+          L"Software\\Microsoft\\InputMethod\\CandidateWindow\\CHS\\1",
+          L"FontStyleTSF3",
+          (const BYTE *)v12);
+  v14 = v13;
+  if ( v13 >= 0 )
+  {
+    v14 = 0;
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      950LL,
+      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\touchkeyboardpersonalizationdataaccesshelper.cpp",
+      (const char *)(unsigned int)v13);
+  }
+  std::wstring::_Tidy_deallocate((void **)v18);
+  std::wstring::_Tidy_deallocate(a1);
+  return v14;
+}

@@ -1,0 +1,50 @@
+/*
+ * XREFs of SepCopyObjectTypeList
+ * Callers:
+ *     SeAccessCheckByType
+ *     SepAccessCheckAndAuditAlarm
+ * Callees:
+ *     ExAllocatePool2
+ */
+
+__int64 __fastcall SepCopyObjectTypeList(__int64 a1, unsigned int a2, _QWORD *a3)
+{
+  __int64 v6; // r14
+  char *Pool2; // rax
+  char *v9; // rcx
+  __int64 v10; // rdi
+  __int128 v11; // xmm0
+
+  *a3 = 0LL;
+  if ( a2 )
+  {
+    v6 = a2;
+    Pool2 = (char *)ExAllocatePool2(POOL_FLAG_PAGED, 48LL * a2, 'tOeS');
+    if ( !Pool2 )
+    {
+      return 3221225626LL;
+    }
+    if ( a2 )
+    {
+      v9 = Pool2 + 2;
+      v10 = a1 - (_QWORD)Pool2;
+      do
+      {
+        *((_WORD *)v9 - 1) = *(_WORD *)&v9[v10 - 2];
+        *(_WORD *)v9 = *(_WORD *)&v9[v10];
+        *(_DWORD *)(v9 + 18) = *(_DWORD *)&v9[v10 + 18];
+        v11 = *(_OWORD *)&v9[v10 + 2];
+        *(_DWORD *)(v9 + 22) = 0;
+        *(_DWORD *)(v9 + 26) = 0;
+        *(_DWORD *)(v9 + 30) = 0;
+        *(_QWORD *)(v9 + 38) = 0LL;
+        *(_OWORD *)(v9 + 2) = v11;
+        v9 += 48;
+        --v6;
+      }
+      while ( v6 );
+    }
+    *a3 = Pool2;
+  }
+  return 0LL;
+}

@@ -1,0 +1,35 @@
+/*
+ * XREFs of SmpSessionIdToInitialSessionIndex
+ * Callers:
+ *     SmpDestroyControlBlock
+ *     SmpExecPgm
+ *     SmpSetCoreProcessIds
+ *     SmpTerminateCSR
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall SmpSessionIdToInitialSessionIndex(int a1)
+{
+  __int64 result; // rax
+  _DWORD *i; // rdx
+
+  if ( a1 == -1 )
+  {
+    return 0xFFFFFFFFLL;
+  }
+  result = 0LL;
+  if ( !SmpNumberInitialSessions )
+  {
+    return 0xFFFFFFFFLL;
+  }
+  for ( i = (_DWORD *)SmpCoreProcessIds; a1 != *i; i += 10 )
+  {
+    result = (unsigned int)(result + 1);
+    if ( (unsigned int)result >= SmpNumberInitialSessions )
+    {
+      return 0xFFFFFFFFLL;
+    }
+  }
+  return result;
+}

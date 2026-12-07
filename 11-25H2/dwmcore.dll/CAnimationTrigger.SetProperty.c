@@ -1,0 +1,44 @@
+/*
+ * XREFs of ?SetProperty@CAnimationTrigger@@EEAAJIW4DCOMPOSITION_EXPRESSION_TYPE@@PEBX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?MilInstrumentationCheckHR_MaybeFailFast@@YAXKQEBJIJIPEAX@Z
+ *     ?TransitionTrue@CAnimationTrigger@@AEAAXXZ
+ */
+
+__int64 __fastcall CAnimationTrigger::SetProperty(CAnimationTrigger *a1, int a2, int a3, _BYTE *a4)
+{
+  unsigned int v5; // ebx
+  char v6; // cl
+  unsigned int v8; // [rsp+20h] [rbp-18h]
+
+  v5 = 0;
+  if ( a3 != 17 )
+  {
+    v8 = 74;
+LABEL_5:
+    v5 = -2147024809;
+    MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, 0x80070057, v8, 0LL);
+    return v5;
+  }
+  if ( a2 )
+  {
+    v8 = 69;
+    goto LABEL_5;
+  }
+  v6 = *((_BYTE *)a1 + 128);
+  if ( *a4 != (v6 & 1) )
+  {
+    if ( *a4 )
+    {
+      *((_BYTE *)a1 + 128) = v6 | 1;
+      CAnimationTrigger::TransitionTrue(a1);
+    }
+    else
+    {
+      *((_BYTE *)a1 + 128) = v6 & 0xFE;
+    }
+  }
+  return v5;
+}

@@ -1,0 +1,57 @@
+/*
+ * XREFs of StringCopyWorkerW
+ * Callers:
+ *     ?ParseAppUserModelId@@YAJPEBGPEAG_K12@Z
+ *     ?StringCchCatW@@YAJPEAG_KPEBG@Z
+ *     ?TryGetValueInternal@SemaphoreValue@details_abi@wil@@CAJPEBG_NPEA_KPEA_N@Z
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __stdcall StringCopyWorkerW(
+        STRSAFE_LPWSTR pszDest,
+        size_t cchDest,
+        size_t *pcchNewDestLength,
+        STRSAFE_PCNZWCH pszSrc,
+        size_t cchToCopy)
+{
+  size_t v5; // r8
+  __int64 v6; // rax
+  signed __int64 v7; // r9
+  wchar_t v8; // dx
+  STRSAFE_LPWSTR v9; // rdx
+  HRESULT result; // eax
+
+  v5 = cchDest;
+  if ( cchDest )
+  {
+    v6 = 2147483646LL;
+    v7 = (char *)pszSrc - (char *)pszDest;
+    do
+    {
+      if ( !v6 )
+      {
+        break;
+      }
+      v8 = *(STRSAFE_LPWSTR)((char *)pszDest + v7);
+      if ( !v8 )
+      {
+        break;
+      }
+      *pszDest = v8;
+      --v6;
+      ++pszDest;
+      --v5;
+    }
+    while ( v5 );
+  }
+  v9 = pszDest - 1;
+  result = -2147024774;
+  if ( v5 )
+  {
+    v9 = pszDest;
+    result = 0;
+  }
+  *v9 = 0;
+  return result;
+}

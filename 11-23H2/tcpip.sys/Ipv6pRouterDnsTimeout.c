@@ -1,0 +1,87 @@
+/*
+ * XREFs of Ipv6pRouterDnsTimeout
+ * Callers:
+ *     Ipv6pInterfaceSetTimeout
+ * Callees:
+ *     Ipv6pNotifyRouterInformationChange
+ *     Ipv6pRemoveDNSSLEntryUnderLock
+ *     Ipv6pRemoveRDNSSEntryUnderLock
+ *     Ipv6pTraceRaDnsEvent
+ *     RtlAcquireScalableWriteLockAtDpcLevel
+ *     RtlAcquireWriteLockAtDpcLevel
+ *     TtFireTimerEx
+ *     TtInitializeTimer
+ */
+
+void __fastcall Ipv6pRouterDnsTimeout(__int64 *a1, unsigned int a2)
+{
+  __int64 v4; // r14
+  int v5; // edi
+  __int64 v6; // rcx
+  __int64 v7; // rax
+  __int64 v8; // rsi
+  const char *v9; // rax
+  __int64 v10; // r8
+  __int64 v11; // rdx
+  __int128 v12; // [rsp+48h] [rbp-9h] BYREF
+  _QWORD v13[2]; // [rsp+58h] [rbp+7h] BYREF
+  int v14; // [rsp+68h] [rbp+17h]
+  int v15; // [rsp+6Ch] [rbp+1Bh]
+  _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+70h] [rbp+1Fh] BYREF
+  _KLOCK_QUEUE_HANDLE v17; // [rsp+88h] [rbp+37h] BYREF
+
+  memset(&LockHandle, 0, sizeof(LockHandle));
+  memset(&v17, 0, sizeof(v17));
+  v12 = 0LL;
+  RtlAcquireWriteLockAtDpcLevel((__int64)(a1 + 49), &LockHandle);
+  v4 = a1[129];
+  if ( v4 )
+  {
+    RtlAcquireScalableWriteLockAtDpcLevel(a1[129], &v17);
+    v5 = TtFireTimerEx(*(_QWORD *)(v4 + 360), a2, &v12);
+    while ( 1 )
+    {
+      v6 = v12;
+      if ( (__int128 *)v12 == &v12 )
+      {
+        break;
+      }
+      if ( *(__int128 **)(v12 + 8) != &v12 || (v7 = *(_QWORD *)v12, *(_QWORD *)(*(_QWORD *)v12 + 8LL) != (_QWORD)v12) )
+      {
+        __fastfail(3u);
+      }
+      *(_QWORD *)&v12 = *(_QWORD *)v12;
+      *(_QWORD *)(v7 + 8) = &v12;
+      v8 = v6 - 24;
+      TtInitializeTimer(v6);
+      v9 = (const char *)(v8 + 72);
+      v10 = v8 + 48;
+      if ( *(_BYTE *)(v8 + 64) == 25 )
+      {
+        Ipv6pTraceRaDnsEvent(3, (__int64)a1, v10, (__int64)v9, 0LL, 0, 0, 0);
+        Ipv6pRemoveRDNSSEntryUnderLock(v4, (_QWORD *)v8);
+      }
+      else
+      {
+        Ipv6pTraceRaDnsEvent(3, (__int64)a1, v10, 0LL, v9, 0, 0, 0);
+        Ipv6pRemoveDNSSLEntryUnderLock(v4, (_QWORD *)v8);
+      }
+    }
+    KeReleaseInStackQueuedSpinLockFromDpcLevel(&v17);
+    KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
+    if ( v5 )
+    {
+      v13[1] = 0LL;
+      v14 = 0;
+      v15 = 0;
+      v13[0] = 1LL;
+      Ipv6pNotifyRouterInformationChange((__int64)a1, v11, (__int64)v13);
+      *(_DWORD *)(*(_QWORD *)(*a1 + 40) + 22876LL) += v5;
+      IppTimerProtocolTimersProcessed += v5;
+    }
+  }
+  else
+  {
+    KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
+  }
+}

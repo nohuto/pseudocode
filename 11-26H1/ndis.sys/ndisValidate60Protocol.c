@@ -1,0 +1,100 @@
+/*
+ * XREFs of ?ndisValidate60Protocol@@YAHPEAU_NDIS_PROTOCOL_DRIVER_CHARACTERISTICS@@@Z
+ * Callers:
+ *     NdisRegisterProtocolDriver
+ * Callees:
+ *     McTemplateK0zq_EtwWriteTransfer
+ *     WPP_RECORDER_SF_Z
+ *     WPP_RECORDER_SF_ZL
+ */
+
+__int64 __fastcall ndisValidate60Protocol(struct _NDIS_PROTOCOL_DRIVER_CHARACTERISTICS *a1, __int64 a2, __int64 a3)
+{
+  unsigned int v4; // ebx
+  int MessageGuid; // [rsp+20h] [rbp-28h]
+
+  v4 = -1073676283;
+  if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  {
+    WPP_RECORDER_SF_Z(
+      WPP_GLOBAL_Control->AutoLogContext,
+      4u,
+      5u,
+      0x4Bu,
+      (LPGUID)&WPP_9759eb00fb0e3ca862a03343f64781a0_Traceguids,
+      &a1->Name.Length);
+  }
+  if ( a1->BindAdapterHandlerEx
+    && a1->UnbindAdapterHandlerEx
+    && a1->OpenAdapterCompleteHandlerEx
+    && a1->CloseAdapterCompleteHandlerEx
+    && a1->NetPnPEventHandler )
+  {
+    if ( a1->SendNetBufferListsCompleteHandler )
+    {
+      if ( a1->ReceiveNetBufferListsHandler )
+      {
+        if ( a1->OidRequestCompleteHandler )
+        {
+          v4 = 0;
+        }
+        else
+        {
+          if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+          {
+            WPP_RECORDER_SF_Z(
+              WPP_GLOBAL_Control->AutoLogContext,
+              2u,
+              5u,
+              0x4Eu,
+              (LPGUID)&WPP_9759eb00fb0e3ca862a03343f64781a0_Traceguids,
+              &a1->Name.Length);
+          }
+          if ( (byte_140123044 & 0x10) != 0 )
+          {
+            McTemplateK0zq_EtwWriteTransfer((__int64)a1, &Validate60ProtocolFailed, a3, a1->Name.Buffer, 2);
+          }
+        }
+      }
+      else
+      {
+        if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+        {
+          WPP_RECORDER_SF_Z(
+            WPP_GLOBAL_Control->AutoLogContext,
+            2u,
+            5u,
+            0x4Du,
+            (LPGUID)&WPP_9759eb00fb0e3ca862a03343f64781a0_Traceguids,
+            &a1->Name.Length);
+        }
+        if ( (byte_140123044 & 0x10) != 0 )
+        {
+          McTemplateK0zq_EtwWriteTransfer((__int64)a1, &Validate60ProtocolFailed, a3, a1->Name.Buffer, 1);
+        }
+      }
+    }
+    else
+    {
+      if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      {
+        WPP_RECORDER_SF_Z(
+          WPP_GLOBAL_Control->AutoLogContext,
+          2u,
+          5u,
+          0x4Cu,
+          (LPGUID)&WPP_9759eb00fb0e3ca862a03343f64781a0_Traceguids,
+          &a1->Name.Length);
+      }
+      if ( (byte_140123044 & 0x10) != 0 )
+      {
+        McTemplateK0zq_EtwWriteTransfer((__int64)a1, &Validate60ProtocolFailed, a3, a1->Name.Buffer, 0);
+      }
+    }
+  }
+  if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  {
+    WPP_RECORDER_SF_ZL(WPP_GLOBAL_Control->AutoLogContext, a2, a3, 0x4Fu, MessageGuid, &a1->Name.Length);
+  }
+  return v4;
+}

@@ -1,0 +1,240 @@
+/*
+ * XREFs of MiWritePteShadow
+ * Callers:
+ *     KiInSwapProcesses
+ *     MI_INTERLOCKED_EXCHANGE_PTE
+ *     MI_MAKE_PROTECT_WRITE_COPY
+ *     MI_WRITE_INVALID_PTE_TB_FLUSH_NEEDED
+ *     MiAbortCombineScan
+ *     MiAccessCheck
+ *     MiAllocateKernelStackPages
+ *     MiAllocatePerSessionProtos
+ *     MiAllocateTopLevelPage
+ *     MiAllocateWsle
+ *     MiAssignNonPagedPoolPte
+ *     MiAttachSingleProcessThreadToSession
+ *     MiBuildForkPageTable
+ *     MiBuildForkPte
+ *     MiBuildImageControlArea
+ *     MiBuildMdlForMappedFileFault
+ *     MiBuildReservationCluster
+ *     MiClearContainingMapping
+ *     MiClearDriverHotPatchPtes
+ *     MiClearPageFileHash
+ *     MiClearPteAccessed
+ *     MiCombineInitialInstance
+ *     MiCommitHotPatchTable
+ *     MiCompletePrivateZeroFault
+ *     MiComputeCombineHash
+ *     MiConvertHiberPhasePte
+ *     MiCopyMemoryPagefileData
+ *     MiCopyOnWrite
+ *     MiCopyPage
+ *     MiCopyPagesIntoEnclave
+ *     MiCopySinglePage
+ *     MiCopyTopLevelMappings
+ *     MiCreateDescriptorPfns
+ *     MiCreateHardwareEnclave
+ *     MiCreateSharedZeroPages
+ *     MiDbgReleaseAddress
+ *     MiDbgWriteCheck
+ *     MiDecommitLargePoolVa
+ *     MiDecommitLargePte
+ *     MiDecommitPages
+ *     MiDecrementCloneBlock
+ *     MiDeleteClusterPage
+ *     MiDeleteClusterSection
+ *     MiDeleteEmptyPageTable
+ *     MiDeleteEnclavePage
+ *     MiDeleteKernelShadowStack
+ *     MiDeleteLargeUserPde
+ *     MiDeleteNonPagedPoolPte
+ *     MiDeletePhysmemPte
+ *     MiDeletePteList
+ *     MiDeletePteRun
+ *     MiDeleteSystemPagableVm
+ *     MiDeleteSystemPageTable
+ *     MiDeleteTransitionPte
+ *     MiDeleteVa
+ *     MiDeleteValidSystemPage
+ *     MiDemoteValidLargePageOneLevel
+ *     MiDetachProcessFromSession
+ *     MiDuplicateCloneLeaf
+ *     MiFillFileOnlyProtoAsBad
+ *     MiFillGapPtes
+ *     MiFillPageWithImageExtentContents
+ *     MiFillPerSessionProtos
+ *     MiFillPhysicalPages
+ *     MiFillPoolCommitPageTable
+ *     MiFinishLastForkPageTable
+ *     MiFlushTbAsNeeded
+ *     MiFreeBootDriverPages
+ *     MiFreeEmptyBootPageTable
+ *     MiFreeUltraMapping
+ *     MiGatherMappedPages
+ *     MiGetPageChain
+ *     MiGetPteFromCopyList
+ *     MiGetUltraMapping
+ *     MiHandleForkTransitionPte
+ *     MiHugePageOperation
+ *     MiInitializeBootShadowStackPage
+ *     MiInitializeDynamicBitmap
+ *     MiInitializeEnclaveMetadataPage
+ *     MiInitializeGapFrames
+ *     MiInitializeProtoPfn
+ *     MiInitializeSharedUserData
+ *     MiInitializeSlowPte
+ *     MiInitializeSystemPageTable
+ *     MiInitializeTbFlush
+ *     MiInitializeTbFlushStamps
+ *     MiInitializeTransitionPfn
+ *     MiInitNucleus
+ *     MiInsertCachedPte
+ *     MiInsertInSystemSpace
+ *     MiInsertLargeUserMapping
+ *     MiInsertLargeVadMapping
+ *     MiInsertPhysicalPteMapping
+ *     MiInvalidateCollidedIos
+ *     MiIssueHardFault
+ *     MiLinkPoolCommitChain
+ *     MiMakeFaultPfnActive
+ *     MiMakeImageReadOnly
+ *     MiMakeLargePageTable
+ *     MiMakeOutswappedPageResident
+ *     MiMakeProtoLeafValid
+ *     MiMakeProtoReadOnly
+ *     MiMakeSystemLeavesNonZero
+ *     MiMakeVaRangeNoAccess
+ *     MiMapArbitraryPage
+ *     MiMapDummyPages
+ *     MiMapMdlCommon
+ *     MiMapMemoryDumpMdl
+ *     MiMapPageFileHash
+ *     MiMapPatchTable
+ *     MiMapRetpolineStubs
+ *     MiMapSinglePage
+ *     MiMapWithLargePages
+ *     MiMarkBootGuardPage
+ *     MiMigratePfn
+ *     MiOutPageSingleKernelStack
+ *     MiOutSwapWorkingSetPte
+ *     MiParseImageSectionHeaders
+ *     MiPersistMdl
+ *     MiPrivateFixup
+ *     MiProtectAweRegion
+ *     MiProtectSharedUserPage
+ *     MiPurgeImageSection
+ *     MiPurgeSubsection
+ *     MiReadWriteAnyLevelShadowPte
+ *     MiRebaseDynamicRelocationRegions
+ *     MiReleaseArbitraryPage
+ *     MiReleaseFaultPte
+ *     MiReleaseLargePdeMappings
+ *     MiReleaseSmallPteMappings
+ *     MiRelocateImagePfn
+ *     MiRemoveMappedPtes
+ *     MiReplacePageOfProtoPool
+ *     MiReplacePageTablePage
+ *     MiReplacePfnWithGapMapping
+ *     MiReplaceTransitionPage
+ *     MiReplicatePteChange
+ *     MiReplicatePteChangeToProcess
+ *     MiResolveProtoCombine
+ *     MiResolveProtoPteFault
+ *     MiResolveTransitionFault
+ *     MiRestoreTransitionPte
+ *     MiRevertValidPte
+ *     MiRewriteTrimPteAsDemandZero
+ *     MiScrubLargeMappedPage
+ *     MiScrubLargePage
+ *     MiScrubPage
+ *     MiSetPagingOfDriver
+ *     MiSetProtectionOnSection
+ *     MiSetProtectionOnTransitionPte
+ *     MiSetReadOnlyOnSectionView
+ *     MiSetSystemCodeProtection
+ *     MiShadowTopLevelPxes
+ *     MiSlowRotateCopy
+ *     MiSplitDirectMapPage
+ *     MiSplitPrivatePage
+ *     MiStealPage
+ *     MiSwapHardFaultPage
+ *     MiSwapNumaStandbyPage
+ *     MiSwitchToTransition
+ *     MiTerminateWsle
+ *     MiTerminateWsleCluster
+ *     MiTradeActivePage
+ *     MiTransferFileExtent
+ *     MiTrimSystemImagePages
+ *     MiUnlockNestedPageTableWritePte
+ *     MiUnmapFrameBuffer
+ *     MiUnmapLargePages
+ *     MiUnmapLegacyAwePage
+ *     MiUnmapMdlCommon
+ *     MiUnmapRetpolineStubs
+ *     MiUpdateImagePfnImportRelocations
+ *     MiUpdateLargePageSectionPfns
+ *     MiUpdateSystemPdes
+ *     MiUpdateUserMappings
+ *     MiUserFault
+ *     MiValidateImagePfn
+ *     MiValidateInPage
+ *     MiWriteEnclavePte
+ *     MiWriteLargePte
+ *     MiWritePteHighLevelIsr
+ *     MiWriteRepurposedTransitionPte
+ *     MiWriteSharedDemandZeroPte
+ *     MiWriteTopLevelPxe
+ *     MiWriteUselessChildPte
+ *     MiWriteValidPteNewPage
+ *     MiWriteValidPteNewProtection
+ *     MiWsleFlush
+ *     MiZeroCfgSystemWideBitmapWorker
+ *     MiZeroInParallelWorker
+ *     MiZeroLocalPages
+ *     MiZeroPage
+ *     MmAllocateIndependentPagesEx
+ *     MmAllocateMappingAddressEx
+ *     MmAllocateNonCachedMemory
+ *     MmCreateProcessAddressSpace
+ *     MmFreeIndependentPages
+ *     MmFreeLoaderBlock
+ *     MmInvalidateDumpAddresses
+ *     MmMapMdl
+ *     MmMapProtectedKernelPage
+ *     MmOutSwapProcess
+ *     MmProtectMdlSystemAddress
+ *     MmProtectPool
+ *     MmSetAddressRangeModifiedEx
+ *     MmStealTopLevelPage
+ *     MmUnmapIoSpace
+ *     MmUnmapProtectedKernelPageRange
+ *     MxCopyPage
+ *     MxCreateFreePfns
+ *     MxMapVa
+ *     MxSwapPages
+ *     MxZeroBootMappings
+ * Callees:
+ *     MiPteHasShadow
+ */
+
+char MiWritePteShadow()
+{
+  struct _KTHREAD *CurrentThread; // rax
+  __int64 v1; // rdx
+  unsigned __int64 v2; // r9
+  struct _LIST_ENTRY *Flink; // r10
+
+  LODWORD(CurrentThread) = MiPteHasShadow();
+  if ( (_DWORD)CurrentThread )
+  {
+    CurrentThread = KeGetCurrentThread();
+    Flink = CurrentThread->ApcState.Process[1].ProcessListEntry.Flink;
+    if ( Flink )
+    {
+      LOBYTE(CurrentThread) = -(v1 & 1);
+      *((_QWORD *)&Flink->Flink + ((v2 >> 3) & 0x1FF)) = v1 & 0x7FFFFFFFFFFFFFFFLL & -(__int64)((v1 & 1) != 0);
+    }
+  }
+  return (char)CurrentThread;
+}

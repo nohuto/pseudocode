@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?GetSize@CAtlasTexture@@QEBA?AUD2D_SIZE_U@@XZ
+ * Callers:
+ *     ?GetTransform@CAtlasBitmapResource@@UEBA_NPEAVCMILMatrix@@PEAV?$TMilRect_@MUD2D_RECT_F@@UD3D_RECT_F@@UD2D_POINTANDSIZE_F@@UNotNeeded@RectUniqueness@@@@@Z
+ * Callees:
+ *     ?GetSize@CRenderTargetBitmap@@UEBA?AUD2D_SIZE_U@@XZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+struct D2D_SIZE_U __fastcall CAtlasTexture::GetSize(CAtlasTexture *this, _DWORD *a2)
+{
+  CRenderTargetBitmap *v3; // rcx
+  void (*v4)(void); // rax
+
+  v3 = (CRenderTargetBitmap *)(*((_QWORD *)this + 1) + 8LL);
+  v4 = *(void (**)(void))(*(_QWORD *)v3 + 32LL);
+  if ( (char *)v4 == (char *)CRenderTargetBitmap::GetSize )
+  {
+    CRenderTargetBitmap::GetSize(v3, a2);
+  }
+  else
+  {
+    v4();
+  }
+  return (struct D2D_SIZE_U)a2;
+}

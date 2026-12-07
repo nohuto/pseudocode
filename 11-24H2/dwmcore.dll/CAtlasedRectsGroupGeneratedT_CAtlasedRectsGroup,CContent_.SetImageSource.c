@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?SetImageSource@?$CAtlasedRectsGroupGeneratedT@VCAtlasedRectsGroup@@VCContent@@@@QEAAJPEAVCImageSource@@@Z
+ * Callers:
+ *     ?ProcessMessage@CGlobalComposition@@EEAAJW4MILCMD@@PEBXIPEAVCChannelContext@@PEAVCResourceTable@@@Z
+ * Callees:
+ *     ?MilInstrumentationCheckHR_MaybeFailFast@@YAXKQEBJIJIPEAX@Z
+ *     ?OnPropertyChanged@CResource@@IEAAXXZ
+ *     ?RegisterNotifier@CResource@@QEAAJPEAV1@@Z
+ *     ?UnRegisterNotifierInternal@CResource@@AEAAXPEAV1@@Z
+ */
+
+__int64 __fastcall CAtlasedRectsGroupGeneratedT<CAtlasedRectsGroup,CContent>::SetImageSource(
+        struct CResource **this,
+        struct CResource *a2)
+{
+  unsigned __int32 v2; // edi
+  signed __int32 v6; // eax
+
+  v2 = 0;
+  if ( a2 != this[9] )
+  {
+    v6 = CResource::RegisterNotifier((CResource *)this, a2);
+    v2 = v6;
+    if ( v6 < 0 )
+    {
+      MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v6, 0x36Bu, 0LL);
+    }
+    else
+    {
+      CResource::UnRegisterNotifierInternal((CResource *)this, this[9]);
+      this[9] = a2;
+      CResource::OnPropertyChanged((CResource *)this);
+    }
+  }
+  return v2;
+}

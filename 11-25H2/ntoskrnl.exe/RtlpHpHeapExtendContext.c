@@ -1,0 +1,88 @@
+/*
+ * XREFs of RtlpHpHeapExtendContext
+ * Callers:
+ *     RtlpHpSegLfhExtendContext
+ * Callees:
+ *     RtlpHpAcquireLockExclusive
+ *     RtlpHpAcquireReleaseLockExclusive
+ *     RtlpHpAllocVA
+ *     RtlpHpMetadataCommit
+ *     RtlpHpReleaseLockExclusive
+ */
+
+unsigned __int64 __fastcall RtlpHpHeapExtendContext(__int64 a1, __int64 a2)
+{
+  int *v2; // rsi
+  unsigned __int64 v5; // rdi
+  unsigned __int64 v6; // rcx
+  char v7; // bp
+  unsigned __int64 v8; // rax
+  unsigned __int64 v9; // rdi
+  unsigned __int64 v10; // rdx
+  __int128 v11; // xmm0
+  unsigned __int64 v12; // rdi
+  bool v13; // zf
+  int v14; // eax
+  ULONG_PTR v16; // [rsp+20h] [rbp-58h]
+  __int128 v17; // [rsp+30h] [rbp-48h] BYREF
+  __int64 v18[7]; // [rsp+40h] [rbp-38h] BYREF
+  unsigned __int64 v19; // [rsp+80h] [rbp+8h] BYREF
+  unsigned __int64 v20; // [rsp+88h] [rbp+10h] BYREF
+
+  v2 = (int *)(a1 + 232);
+  RtlpHpAcquireReleaseLockExclusive((LONG *)(a1 + 232), *(_DWORD *)a1 & 1);
+  while ( 1 )
+  {
+    v5 = *(_QWORD *)(a1 + 240);
+    v6 = v5 + a2;
+    if ( v5 + a2 < v5 )
+    {
+      return 0LL;
+    }
+    if ( v6 > *(_QWORD *)(a1 + 248) )
+    {
+      v7 = RtlpHpAcquireLockExclusive(v2, *(_DWORD *)a1 & 1);
+      v8 = *(_QWORD *)(a1 + 240);
+      v9 = v8 + a2;
+      if ( v8 + a2 < v8 || v9 > *(_QWORD *)(a1 + 256) )
+      {
+        goto LABEL_15;
+      }
+      v10 = *(_QWORD *)(a1 + 248);
+      if ( v9 > v10 )
+      {
+        v11 = *(_OWORD *)a1;
+        v20 = *(_QWORD *)(a1 + 248);
+        v12 = (v9 - v10 + 4095) & 0xFFFFFFFFFFFFF000uLL;
+        v13 = (*(_BYTE *)(a1 + 30) & 1) == 0;
+        v19 = v12;
+        if ( v13 )
+        {
+          LODWORD(v16) = 4;
+          *(_OWORD *)v18 = v11;
+          v14 = RtlpHpAllocVA(&v20, (__int64 *)&v19, 0LL, 4096, v16, v18);
+          v12 = v19;
+        }
+        else
+        {
+          v17 = v11;
+          v14 = RtlpHpMetadataCommit(a1, v10, v12, &v17, 1);
+        }
+        if ( v14 < 0 )
+        {
+LABEL_15:
+          v5 = 0LL;
+          RtlpHpReleaseLockExclusive((ULONG_PTR)v2, *(_DWORD *)a1 & 1, v7);
+          return v5;
+        }
+        *(_QWORD *)(a1 + 248) += v12;
+        _InterlockedAdd64((volatile signed __int64 *)(a1 + 136), v12 >> 12);
+      }
+      RtlpHpReleaseLockExclusive((ULONG_PTR)v2, *(_DWORD *)a1 & 1, v7);
+    }
+    else if ( v5 == _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 240), v6, v5) )
+    {
+      return v5;
+    }
+  }
+}

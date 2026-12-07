@@ -1,0 +1,441 @@
+/*
+ * XREFs of KiIpiSendRequest
+ * Callers:
+ *     KeFlushProcessWriteBuffers
+ *     KeInvalidateAllCaches
+ *     KeInvalidateRangeAllCaches
+ *     KeIpiGenericCall
+ *     KeQueryTotalCycleTimeThread
+ *     KiIpiSendPacket
+ *     KiIpiSendRequestEx
+ *     KiUpdateSpeculationControl
+ *     KxFlushEntireTb
+ *     KxFlushNonGlobalTb
+ *     MiFlushTbList
+ * Callees:
+ *     ?KiSubtractAffinityEx@@YAKPEAU_KAFFINITY_EX@@00G@Z
+ *     __security_check_cookie
+ *     EtwGetKernelTraceTimestamp
+ *     HalpInterruptSendIpi
+ *     KeBugCheckEx
+ *     KeIsEmptyAffinityEx
+ *     KiIpiEnlightenedGuestPriorityKick
+ *     memset_0
+ *     PerfInfoLogIpiSend
+ */
+
+__int64 __fastcall KiIpiSendRequest(__int64 a1, int a2, char *a3, _OWORD *a4, __int64 a5)
+{
+  unsigned __int16 v5; // bx
+  char *v9; // rdi
+  _QWORD *v10; // r14
+  _WORD *v11; // r13
+  unsigned __int16 v12; // cx
+  unsigned __int16 v13; // dx
+  unsigned __int16 v14; // ax
+  bool v15; // cc
+  unsigned __int16 v16; // cx
+  __int64 v17; // rax
+  __int64 v18; // r12
+  __int64 v19; // rcx
+  int v20; // edx
+  __int64 result; // rax
+  int v22; // r8d
+  int v23; // r9d
+  unsigned int v24; // r11d
+  __int64 v25; // r8
+  __int64 v26; // rdx
+  __int64 v27; // r8
+  unsigned __int64 v28; // rdx
+  _QWORD *v29; // rsi
+  int v30; // r14d
+  unsigned int v31; // r8d
+  unsigned __int64 v32; // r8
+  __int64 v33; // r9
+  __int64 v34; // r10
+  signed __int64 *v35; // rdx
+  _OWORD *v36; // rax
+  signed __int64 v37; // rax
+  signed __int64 v38; // r8
+  unsigned int v39; // edx
+  unsigned int v40; // r9d
+  __int64 v41; // rdx
+  __int64 v42; // r8
+  __int64 v43; // rdx
+  __int64 v44; // rax
+  int v45; // esi
+  unsigned __int16 v46; // cx
+  __int64 v47; // rax
+  __int64 v48; // rcx
+  char *v49; // rdx
+  __int64 v50; // rcx
+  unsigned __int16 i; // cx
+  int v52; // ecx
+  signed __int64 v53; // rsi
+  __int64 v54; // r8
+  int v55; // ecx
+  ULONG *v56; // r8
+  __int64 v57; // r9
+  char v58; // [rsp+30h] [rbp-91h]
+  int v59; // [rsp+34h] [rbp-8Dh]
+  int v60; // [rsp+38h] [rbp-89h]
+  int v61; // [rsp+3Ch] [rbp-85h]
+  int v62; // [rsp+40h] [rbp-81h]
+  unsigned int v63; // [rsp+44h] [rbp-7Dh]
+  __int128 v64; // [rsp+48h] [rbp-79h] BYREF
+  int v65; // [rsp+58h] [rbp-69h]
+  int v66; // [rsp+60h] [rbp-61h]
+  __int128 v67; // [rsp+68h] [rbp-59h]
+  __int64 v68; // [rsp+78h] [rbp-49h]
+  _OWORD *v69; // [rsp+80h] [rbp-41h]
+  __int64 v70; // [rsp+88h] [rbp-39h]
+  __int128 v71; // [rsp+90h] [rbp-31h]
+  _OWORD v72[3]; // [rsp+A0h] [rbp-21h] BYREF
+
+  v69 = a4;
+  v5 = 0;
+  v59 = a2;
+  v68 = 0LL;
+  v70 = 0LL;
+  v67 = 0LL;
+  memset(v72, 0, 32);
+  if ( (DWORD2(PerfGlobalGroupMask) & 0x400000) != 0 )
+  {
+    v58 = 1;
+    EtwGetKernelTraceTimestamp((LARGE_INTEGER *)v72, 0x40400000u);
+  }
+  else
+  {
+    v58 = 0;
+  }
+  v9 = (char *)(a1 + 12232);
+  v10 = (_QWORD *)(a1 + 12240);
+  *(_QWORD *)(a1 + 12232) = 2097153LL;
+  v11 = (_WORD *)(a1 + 12496);
+  memset_0((void *)(a1 + 12240), 0, 0x100uLL);
+  *(_QWORD *)(a1 + 12496) = 2097153LL;
+  memset_0((void *)(a1 + 12504), 0, 0x100uLL);
+  v12 = *(_WORD *)(a1 + 12234);
+  v13 = v12;
+  if ( a2 )
+  {
+    if ( (unsigned __int16)KeActiveProcessors <= v12 )
+    {
+      v13 = KeActiveProcessors;
+    }
+    *(_WORD *)(a1 + 12234) = v12;
+    v46 = 0;
+    *(_WORD *)v9 = v13;
+    *(_DWORD *)(a1 + 12236) = 0;
+    if ( v13 )
+    {
+      v56 = &KeActiveProcessors + 2;
+      v57 = v13;
+      v46 = v13;
+      do
+      {
+        *(_QWORD *)((char *)v56 + v9 - (char *)(&KeActiveProcessors + 2) + 8) = *(_QWORD *)v56;
+        v56 += 2;
+        --v57;
+      }
+      while ( v57 );
+    }
+    for ( ; v46 < *(_WORD *)(a1 + 12234); *(_QWORD *)&v9[8 * v47 + 8] = 0LL )
+    {
+      v47 = v46++;
+    }
+    if ( a2 == 1 )
+    {
+      v48 = *((_DWORD *)KiGlobalState + *(unsigned int *)(a1 + 36)) >> 6;
+      if ( *(unsigned __int16 *)v9 > (unsigned int)v48 )
+      {
+        v49 = &v9[8 * v48];
+        v50 = *((_QWORD *)v49 + 1);
+        _bittestandreset64(&v50, *((_DWORD *)KiGlobalState + *(unsigned int *)(a1 + 36)) & 0x3F);
+        *((_QWORD *)v49 + 1) = v50;
+      }
+    }
+    v18 = a5;
+    if ( (a5 & 0x80000000) != 0 )
+    {
+      LODWORD(v18) = a5 & 0x7FFFFFFF;
+      for ( i = 0; i < KeSleepingProcessors.Count; ++i )
+      {
+        if ( KeSleepingProcessors.Bitmap[i] )
+        {
+          v59 = 0;
+          KiSubtractAffinityEx(
+            (struct _KAFFINITY_EX *)(a1 + 12232),
+            &KeSleepingProcessors,
+            (struct _KAFFINITY_EX *)(a1 + 12232),
+            *(_WORD *)(a1 + 12234));
+          break;
+        }
+      }
+    }
+  }
+  else
+  {
+    v14 = *(_WORD *)a3;
+    v15 = *(_WORD *)a3 <= v12;
+    *(_WORD *)(a1 + 12234) = v12;
+    *(_DWORD *)(a1 + 12236) = 0;
+    v16 = 0;
+    if ( v15 )
+    {
+      v13 = v14;
+    }
+    *(_WORD *)v9 = v13;
+    if ( v13 )
+    {
+      v53 = a3 - v9;
+      v54 = v13;
+      v16 = v13;
+      do
+      {
+        *v10 = *(_QWORD *)((char *)v10 + v53);
+        ++v10;
+        --v54;
+      }
+      while ( v54 );
+    }
+    for ( ; v16 < *(_WORD *)(a1 + 12234); *(_QWORD *)&v9[8 * v17 + 8] = 0LL )
+    {
+      v17 = v16++;
+    }
+    v18 = a5;
+  }
+  v19 = v18 & 0xF | ((_QWORD)v69 << 7);
+  v61 = 0;
+  v63 = *(_DWORD *)(a1 + 36);
+  v20 = 0;
+  result = (unsigned __int16)KiSubNodeCount;
+  v22 = 0;
+  *(_DWORD *)(a1 + 11652) = (unsigned __int16)KiSubNodeCount;
+  v23 = 0;
+  *(_DWORD *)(a1 + 11648) = 1;
+  v24 = 0;
+  v62 = 0;
+  v60 = 0;
+  v71 = 0LL;
+  if ( !(_WORD)KiSubNodeCount )
+  {
+    goto LABEL_36;
+  }
+  do
+  {
+    v25 = *(_QWORD *)(*(_QWORD *)&KiSubNodes + 8LL * v24);
+    if ( !v25 )
+    {
+      v60 = ++v23;
+      goto LABEL_33;
+    }
+    v26 = *(_QWORD *)(v25 + 128);
+    v27 = *(unsigned __int16 *)(v25 + 136);
+    *(_QWORD *)&v71 = 0LL;
+    WORD4(v71) = v27;
+    v72[2] = 0LL;
+    *(_DWORD *)((char *)&v71 + 10) = 0;
+    HIWORD(v71) = 0;
+    if ( *(_WORD *)v9 <= (unsigned __int16)v27 )
+    {
+      *(_QWORD *)&v71 = 0LL;
+LABEL_32:
+      v60 = ++v23;
+      goto LABEL_33;
+    }
+    v28 = *(_QWORD *)&v9[8 * v27 + 8] & v26;
+    *(_QWORD *)&v71 = v28;
+    if ( !v28 )
+    {
+      goto LABEL_32;
+    }
+    v29 = 0LL;
+    LOWORD(v68) = v27;
+    *((_QWORD *)&v67 + 1) = v28;
+    v30 = v27;
+    *(_QWORD *)&v67 = 0LL;
+LABEL_15:
+    v66 = 0;
+    v31 = v30 + 1;
+    while ( 1 )
+    {
+      if ( v28 )
+      {
+        _BitScanForward64(&v32, v28);
+        v66 = v32;
+        *((_QWORD *)&v67 + 1) = v28 & ~(1LL << v32);
+        v33 = *((unsigned int *)qword_140F23608 + 64 * v30 + (unsigned int)(unsigned __int8)v32);
+        v34 = *((_QWORD *)&KiProcessorBlock + v33);
+        _m_prefetchw((const void *)(v34 + 39616));
+        v35 = (signed __int64 *)(v34 + ((v63 + 827LL) << 6));
+        _m_prefetchw(v35);
+        if ( !v29 )
+        {
+          v29 = v35 + 7;
+          *((_DWORD *)v35 + 14) = __popcnt(v71);
+        }
+        v35[6] = (signed __int64)v29;
+        if ( v18 == 5 )
+        {
+          v36 = v69;
+          *((_OWORD *)v35 + 1) = *v69;
+          *((_OWORD *)v35 + 2) = v36[1];
+          v70 = v35[5];
+        }
+        v35[1] = v19;
+        v37 = *(_QWORD *)(v34 + 39616);
+        do
+        {
+          v38 = v37;
+          *v35 = v37;
+          v37 = _InterlockedCompareExchange64((volatile signed __int64 *)(v34 + 39616), (signed __int64)v35, v37);
+        }
+        while ( v37 != v38 );
+        if ( v37 )
+        {
+          v62 = 1;
+        }
+        else
+        {
+          v61 = 1;
+          v39 = *((_DWORD *)KiGlobalState + v33);
+          v40 = v39 & 0x3F;
+          v41 = v39 >> 6;
+          if ( (unsigned __int16)*v11 <= (unsigned int)v41 )
+          {
+            if ( *(unsigned __int16 *)(a1 + 12498) <= (unsigned int)v41 )
+            {
+              goto LABEL_26;
+            }
+            *v11 = v41 + 1;
+          }
+          v42 = 4 * v41;
+          v43 = *(_QWORD *)&v11[4 * v41 + 4];
+          _bittestandset64(&v43, v40);
+          *(_QWORD *)&v11[v42 + 4] = v43;
+        }
+LABEL_26:
+        v44 = *(_QWORD *)(v34 + 36536);
+        if ( v44 )
+        {
+          _InterlockedIncrement((volatile signed __int32 *)(v44 + 32));
+        }
+        v28 = *((_QWORD *)&v67 + 1);
+        goto LABEL_15;
+      }
+      LOWORD(v68) = v68 + 1;
+      v30 = (unsigned __int16)v68;
+      if ( (unsigned __int16)v68 >= v31 )
+      {
+        break;
+      }
+      v28 = *(_QWORD *)(8LL * (unsigned __int16)v68 + 8);
+      *((_QWORD *)&v67 + 1) = v28;
+    }
+    v23 = v60;
+LABEL_33:
+    result = (unsigned __int16)KiSubNodeCount;
+    ++v24;
+  }
+  while ( v24 < (unsigned __int16)KiSubNodeCount );
+  if ( v23 )
+  {
+    result = (unsigned int)(_InterlockedExchangeAdd((volatile signed __int32 *)(a1 + 11652), -v23) - v23);
+    if ( !(_DWORD)result )
+    {
+      *(_DWORD *)(a1 + 11648) = 0;
+      return result;
+    }
+  }
+  v22 = v62;
+  v20 = v61;
+LABEL_36:
+  if ( v18 != 5 && v22 )
+  {
+    if ( v20 )
+    {
+      ++*(_DWORD *)(a1 + 36560);
+      KiIpiEnlightenedGuestPriorityKick(a1 + 12496);
+      DWORD1(v64) = 0;
+      v65 = 0;
+      if ( (unsigned int)KeIsEmptyAffinityEx((unsigned __int16 *)(a1 + 12496)) )
+      {
+        v55 = -1073741811;
+      }
+      else
+      {
+        LODWORD(v64) = 2;
+        *((_QWORD *)&v64 + 1) = a1 + 12496;
+        result = HalpInterruptSendIpi(&v64, 0xE1u);
+        v55 = result;
+        if ( (int)result >= 0 )
+        {
+          goto LABEL_76;
+        }
+      }
+      KeBugCheckEx(0x5Cu, 0x201uLL, HalpInterruptController, v55, 0LL);
+    }
+LABEL_76:
+    v45 = v59;
+    goto LABEL_61;
+  }
+  v45 = v59;
+  if ( (unsigned int)(v59 - 1) <= 1 )
+  {
+    ++*(_DWORD *)(a1 + 36556);
+  }
+  else
+  {
+    ++*(_DWORD *)(a1 + 36560);
+  }
+  KiIpiEnlightenedGuestPriorityKick(a1 + 12232);
+  v65 = 0;
+  v64 = 0LL;
+  if ( v59 )
+  {
+    if ( v59 == 1 || v59 == 2 )
+    {
+      if ( v59 == 1 )
+      {
+        LODWORD(v64) = 4;
+      }
+      else
+      {
+        LODWORD(v64) = 3;
+      }
+      goto LABEL_60;
+    }
+LABEL_57:
+    v52 = -1073741811;
+LABEL_58:
+    KeBugCheckEx(0x5Cu, 0x201uLL, HalpInterruptController, v52, v59);
+  }
+  while ( 1 )
+  {
+    if ( v5 >= *(_WORD *)v9 )
+    {
+      goto LABEL_57;
+    }
+    if ( *(_QWORD *)&v9[8 * v5 + 8] )
+    {
+      break;
+    }
+    ++v5;
+  }
+  LODWORD(v64) = 2;
+  *((_QWORD *)&v64 + 1) = a1 + 12232;
+LABEL_60:
+  result = HalpInterruptSendIpi(&v64, 0xE1u);
+  v52 = result;
+  if ( (int)result < 0 )
+  {
+    goto LABEL_58;
+  }
+LABEL_61:
+  if ( v58 )
+  {
+    return PerfInfoLogIpiSend((__int64)v72, v18, v70, v45, (unsigned __int16 *)(a1 + 12232));
+  }
+  return result;
+}

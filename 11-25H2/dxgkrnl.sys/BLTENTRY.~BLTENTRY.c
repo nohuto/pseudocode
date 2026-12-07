@@ -1,0 +1,14 @@
+/*
+ * XREFs of ??1BLTENTRY@@QEAA@XZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1DXGALLOCATIONREFERENCE@@QEAA@XZ
+ *     ??1PRESENTDODARG@@QEAA@XZ
+ */
+
+void __fastcall BLTENTRY::~BLTENTRY(BLTENTRY *this)
+{
+  PRESENTDODARG::~PRESENTDODARG((void **)this + 9);
+  DXGALLOCATIONREFERENCE::~DXGALLOCATIONREFERENCE((_EX_RUNDOWN_REF **)this + 4);
+}

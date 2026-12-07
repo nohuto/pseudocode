@@ -1,0 +1,15 @@
+/*
+ * XREFs of ??1?$value@_NAEAV?$CompactBinaryReader@VInputBuffer@bond@@@bond@@X@bond@@QEAA@XZ
+ * Callers:
+ *     _bond::detail::BasicTypeField_bond::To_wil::cloud_store_data_Windows::Data::Settings::MultiTasking::SnapWindows__bond::BuiltInProtocols_bond::RequiredFieldValiadator_wil::cloud_store_data_Windows::Data::Settings::MultiTasking::SnapWindows______bond::CompactBinaryReader_bond::InputBuffer____::_1_::dtor$0
+ *     _bond::DynamicParser_bond::CompactBinaryReader_bond::InputBuffer__&_::ReadFields_boost::mpl::l_iter_boost::mpl::l_item_boost::mpl::long__4__Windows::Data::Settings::MultiTasking::SnapWindows::Schema::var::aeroSnapEnabled_type_boost::mpl::l_item_boost::mpl::long__3__Windows::Data::Settings::MultiTasking::SnapWindows::Schema::var::snapAssistEnabled_type_boost::mpl::l_item_boost::mpl::long__2__Windows::Data::Settings::MultiTasking::SnapWindows::Schema::var::snapAssistFlyoutEnabled_type_boost::mpl::l_item_boost::mpl::long__1__Windows::Data::Settings::MultiTasking::SnapWindows::Schema::var::showSnapGroupsInSwitchers_type_boost::mpl::l_end__________bond::To_wil::cloud_store_data_Windows::Data::Settings::MultiTasking::SnapWindows__bond::BuiltInProtocols_bond::RequiredFieldValiadator_wil::cloud_store_data_Windows::Data::Settings::MultiTasking::SnapWindows________::_1_::dtor$0
+ * Callees:
+ *     ??1?$value_common@_NAEAV?$CompactBinaryReader@VInputBuffer@bond@@@bond@@@bond@@QEAA@XZ
+ */
+
+// attributes: thunk
+void __fastcall bond::value<bool,bond::CompactBinaryReader<bond::InputBuffer> &,void>::~value<bool,bond::CompactBinaryReader<bond::InputBuffer> &,void>(
+        __int64 a1)
+{
+  bond::value_common<bool,bond::CompactBinaryReader<bond::InputBuffer> &>::~value_common<bool,bond::CompactBinaryReader<bond::InputBuffer> &>(a1);
+}

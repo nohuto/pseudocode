@@ -1,0 +1,45 @@
+/*
+ * XREFs of SheGetDirW
+ * Callers:
+ *     SheGetDirA
+ *     SheSetCurDrive
+ * Callees:
+ *     ?StringCchCopyW@@YAJPEAG_KPEBG@Z
+ *     __security_check_cookie
+ *     SheGetEnvVarW
+ */
+
+__int64 __fastcall SheGetDirW(int a1, __int64 a2)
+{
+  unsigned int v2; // edi
+  __int16 v5; // si
+  char *EnvVarW; // rax
+  WCHAR v7[2]; // [rsp+20h] [rbp-28h] BYREF
+  int v8; // [rsp+24h] [rbp-24h]
+
+  v2 = 0;
+  if ( !a1 )
+  {
+    GetCurrentDirectoryW(0x104u, (LPWSTR)a2);
+    return 0LL;
+  }
+  v8 = 58;
+  v5 = a1 + 64;
+  v7[0] = 61;
+  v7[1] = a1 + 64;
+  EnvVarW = (char *)SheGetEnvVarW(v7);
+  if ( !EnvVarW )
+  {
+    *(_WORD *)a2 = v5;
+    *(_DWORD *)(a2 + 2) = 6029370;
+    *(_WORD *)(a2 + 6) = 0;
+LABEL_6:
+    LOBYTE(v2) = GetFileAttributesW((LPCWSTR)a2) == -1;
+    return v2;
+  }
+  if ( (int)StringCchCopyW((char *)a2, 260LL, EnvVarW) >= 0 )
+  {
+    goto LABEL_6;
+  }
+  return 1LL;
+}

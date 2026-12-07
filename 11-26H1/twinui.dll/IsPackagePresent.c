@@ -1,0 +1,61 @@
+/*
+ * XREFs of ?IsPackagePresent@@YA_NPEBGPEAPEAUIPackage@StateRepository@Internal@Windows@@@Z
+ * Callers:
+ *     ?IsPurchaseAppCompatibleForStoreSACDialog@@YA_NXZ
+ *     ?ShouldShowStoreSACDialog@@YA_NU_GUID@@PEAPEBG@Z
+ * Callees:
+ *     ??$GetActivationFactory@V?$ComPtr@UIPackageStatics@StateRepository@Internal@Windows@@@WRL@Microsoft@@@Foundation@Windows@@YAJPEAUHSTRING__@@V?$ComPtrRef@V?$ComPtr@UIPackageStatics@StateRepository@Internal@Windows@@@WRL@Microsoft@@@Details@WRL@Microsoft@@@Z
+ *     ?_ConstructorHelper@StringReference@Internal@Windows@@AEAAXPEBG@Z
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=2
+char __fastcall IsPackagePresent(const unsigned __int16 *a1, struct Windows::Internal::StateRepository::IPackage **a2)
+{
+  char v4; // si
+  __int64 v6; // rbx
+  int (__fastcall *v7)(__int64, _QWORD, HSTRING, __int64 *); // rdi
+  int v8; // [rsp+30h] [rbp-40h] BYREF
+  __int64 v9; // [rsp+38h] [rbp-38h] BYREF
+  __int64 v10; // [rsp+40h] [rbp-30h] BYREF
+  HSTRING string; // [rsp+48h] [rbp-28h] BYREF
+  HSTRING_HEADER hstringHeader; // [rsp+50h] [rbp-20h] BYREF
+
+  *a2 = 0LL;
+  v10 = 0LL;
+  v4 = 1;
+  if ( WindowsCreateStringReference(L"Windows.Internal.StateRepository.Package", 0x28u, &hstringHeader, &string) < 0 )
+  {
+    RaiseException(0xC000000D, 1u, 0, 0LL);
+  }
+  if ( (int)Windows::Foundation::GetActivationFactory<Microsoft::WRL::ComPtr<Windows::Internal::StateRepository::IPackageStatics>>(
+              (__int64)string,
+              &v10) >= 0 )
+  {
+    v9 = 0LL;
+    v6 = v10;
+    v7 = *(int (__fastcall **)(__int64, _QWORD, HSTRING, __int64 *))(*(_QWORD *)v10 + 416LL);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v9);
+    Windows::Internal::StringReference::_ConstructorHelper((Windows::Internal::StringReference *)&string, a1);
+    if ( v7(v6, 0LL, string, &v9) < 0
+      || (v8 = 0, (*(int (__fastcall **)(__int64, int *))(*(_QWORD *)v9 + 56LL))(v9, &v8) < 0)
+      || !v8
+      || (*(int (__fastcall **)(__int64, _QWORD, struct Windows::Internal::StateRepository::IPackage **))(*(_QWORD *)v9 + 48LL))(
+           v9,
+           0LL,
+           a2) < 0 )
+    {
+      v4 = 0;
+    }
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v9);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v10);
+    return v4;
+  }
+  else
+  {
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v10);
+    return 0;
+  }
+}

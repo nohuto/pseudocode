@@ -1,0 +1,61 @@
+/*
+ * XREFs of ??$MakeAndInitialize@VBluetoothVolume@BluetoothControls@@VIVolumeControlHandler@@AEAPEAUIMMDevice@@AEAPEAUIControlChangeNotify@@@Details@WRL@Microsoft@@YAJPEAPEAVIVolumeControlHandler@@AEAPEAUIMMDevice@@AEAPEAUIControlChangeNotify@@@Z
+ * Callers:
+ *     ?RuntimeClassInitialize@CVolumeStrip@@QEAAJPEBG@Z
+ * Callees:
+ *     ??0BluetoothVolume@BluetoothControls@@QEAA@XZ
+ *     ??1?$ComPtr@VCAudioStream@@@WRL@Microsoft@@QEAA@XZ
+ *     ??1?$MakeAllocator@VEffectPackConfigurationManager@@@Details@WRL@Microsoft@@QEAA@XZ
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ?Attach@?$ComPtr@VBluetoothVolume@BluetoothControls@@@WRL@Microsoft@@QEAAXPEAVBluetoothVolume@BluetoothControls@@@Z
+ *     ?RuntimeClassInitialize@?$BluetoothControl@VIVolumeControlHandler@@VBluetoothVolume@BluetoothControls@@@BluetoothControls@@QEAAJPEAUIMMDevice@@PEAUIControlChangeNotify@@@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<BluetoothControls::BluetoothVolume,IVolumeControlHandler,IMMDevice * &,IControlChangeNotify * &>(
+        _QWORD *a1,
+        struct IMMDevice **a2,
+        __int64 *a3)
+{
+  struct IControlChangeNotify *v6; // rax
+  int v7; // edi
+  BluetoothControls::BluetoothVolume *v8; // rax
+  __int64 v9; // r8
+  struct IControlChangeNotify *v10; // rbx
+  struct IControlChangeNotify *v12; // [rsp+30h] [rbp+8h] BYREF
+  struct IControlChangeNotify *v13; // [rsp+48h] [rbp+20h] BYREF
+
+  *a1 = 0LL;
+  v6 = (struct IControlChangeNotify *)operator new(0xB8uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v13 = v6;
+  v12 = v6;
+  if ( v6 )
+  {
+    v8 = BluetoothControls::BluetoothVolume::BluetoothVolume((BluetoothControls::BluetoothVolume *)v6);
+    v12 = 0LL;
+    Microsoft::WRL::ComPtr<BluetoothControls::BluetoothVolume>::Attach((__int64 *)&v12, (__int64)v8);
+    v13 = 0LL;
+    v9 = *a3;
+    v10 = v12;
+    v7 = BluetoothControls::BluetoothControl<IVolumeControlHandler,BluetoothControls::BluetoothVolume>::RuntimeClassInitialize(
+           (struct IControlChangeNotifyVtbl *)v12,
+           *a2,
+           v9);
+    if ( v7 >= 0 )
+    {
+      v7 = ((__int64 (__fastcall *)(struct IControlChangeNotify *, GUID *, _QWORD *))v10->lpVtbl->QueryInterface)(
+             v10,
+             &GUID_52b4411a_db00_4d9c_8797_992d2de2cf2d,
+             a1);
+      ((void (__fastcall *)(struct IControlChangeNotify *))v10->lpVtbl->Release)(v10);
+      return (unsigned int)v7;
+    }
+    Microsoft::WRL::ComPtr<CAudioStream>::~ComPtr<CAudioStream>(&v12);
+  }
+  else
+  {
+    v7 = -2147024882;
+  }
+  Microsoft::WRL::Details::MakeAllocator<EffectPackConfigurationManager>::~MakeAllocator<EffectPackConfigurationManager>((void **)&v13);
+  return (unsigned int)v7;
+}

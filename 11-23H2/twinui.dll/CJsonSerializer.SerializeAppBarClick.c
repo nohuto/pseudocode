@@ -1,0 +1,90 @@
+/*
+ * XREFs of ?SerializeAppBarClick@CJsonSerializer@@QEAAJPEBG0_KW4VIEWMODE@@0PEAPEAG@Z
+ * Callers:
+ *     _lambda_2230a1ba8b4785c4a6830156f3b487a5_::operator()
+ *     _lambda_361cfa3d5e5cea750b9169f07fba8378_::operator()
+ * Callees:
+ *     ??$ActivateInstance@V?$ComPtr@UIJsonObject@Json@Data@Windows@@@WRL@Microsoft@@@Foundation@Windows@@YAJPEAUHSTRING__@@V?$ComPtrRef@V?$ComPtr@UIJsonObject@Json@Data@Windows@@@WRL@Microsoft@@@Details@WRL@Microsoft@@@Z
+ *     ?_CreateAndSetObjectValue@CJsonSerializer@@AEAAJPEBGPEAUIJsonObject@Json@Data@Windows@@1@Z
+ *     ?_CreateAndSetStringValue@CJsonSerializer@@AEAAJPEBG0PEAUIJsonObject@Json@Data@Windows@@@Z
+ *     ?_CreateBasePropertiesWithNameTSAndViewmode@CJsonSerializer@@AEAAJPEBG_KW4VIEWMODE@@PEAPEAUIJsonObject@Json@Data@Windows@@@Z
+ *     ?_SetTelemetryId@CJsonSerializer@@AEAAJPEBGPEAUIJsonObject@Json@Data@Windows@@@Z
+ *     ?_StringifyObject@CJsonSerializer@@AEAAJPEAUIJsonObject@Json@Data@Windows@@PEAPEAG@Z
+ *     ?CreateReference@HStringReference@Wrappers@WRL@Microsoft@@AEAAXPEBGII@Z
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     __security_check_cookie
+ *     McTemplateU0z_EventWriteTransfer
+ */
+
+__int64 __fastcall CJsonSerializer::SerializeAppBarClick(
+        CJsonSerializer *a1,
+        const unsigned __int16 *a2,
+        const unsigned __int16 *a3,
+        __int64 a4,
+        int a5,
+        unsigned __int16 *a6,
+        char **a7)
+{
+  int v11; // ebx
+  CJsonSerializer *v12; // rcx
+  CJsonSerializer *v13; // rcx
+  struct Windows::Data::Json::IJsonObject *v15; // [rsp+30h] [rbp-48h] BYREF
+  struct Windows::Data::Json::IJsonObject *v16; // [rsp+38h] [rbp-40h] BYREF
+  HSTRING_HEADER hstringHeader; // [rsp+40h] [rbp-38h] BYREF
+  __int64 v18; // [rsp+58h] [rbp-20h]
+
+  v15 = 0LL;
+  v18 = 0LL;
+  *a7 = 0LL;
+  Microsoft::WRL::Wrappers::HStringReference::CreateReference(
+    &hstringHeader,
+    L"Windows.Data.Json.JsonObject",
+    0x1Du,
+    0x1Cu);
+  v11 = Windows::Foundation::ActivateInstance<Microsoft::WRL::ComPtr<Windows::Data::Json::IJsonObject>>(
+          v18,
+          (__int64 *)&v15);
+  if ( v11 >= 0 )
+  {
+    v11 = CJsonSerializer::_CreateAndSetStringValue(a1, L"T", L"CI.AppEvent", v15);
+    if ( v11 >= 0 )
+    {
+      v11 = CJsonSerializer::_SetTelemetryId(a1, a2, v15);
+      if ( v11 >= 0 )
+      {
+        v16 = 0LL;
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v16);
+        v11 = CJsonSerializer::_CreateBasePropertiesWithNameTSAndViewmode(a1, a3, a4, a5, &v16);
+        if ( v11 >= 0 )
+        {
+          v11 = CJsonSerializer::_CreateAndSetStringValue(a1, L"Scenario", a6, v16);
+          if ( v11 >= 0 )
+          {
+            v11 = CJsonSerializer::_CreateAndSetObjectValue(
+                    v12,
+                    L"Properties",
+                    (__int64 (__fastcall ***)(struct Windows::Data::Json::IJsonObject *, GUID *, __int64 *))v16,
+                    v15);
+            if ( v11 >= 0 )
+            {
+              v11 = CJsonSerializer::_StringifyObject(
+                      v13,
+                      (__int64 (__fastcall ***)(struct Windows::Data::Json::IJsonObject *, GUID *, CJsonSerializer **))v15,
+                      a7);
+              if ( v11 >= 0 && (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
+              {
+                McTemplateU0z_EventWriteTransfer(
+                  &MICROSOFT_TWINUI_PUBLISHER_Context,
+                  &ConnectedSearch_LogAppBarClickJSONPayload,
+                  (const wchar_t *)*a7);
+              }
+            }
+          }
+        }
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v16);
+      }
+    }
+  }
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v15);
+  return (unsigned int)v11;
+}

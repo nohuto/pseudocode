@@ -1,0 +1,54 @@
+/*
+ * XREFs of ?RtlStringCchLengthW@@YAJPEBG_KPEA_K@Z
+ * Callers:
+ *     ?AppendNameToDirPath@DirectoryTreeWalker@Common@@AEAAJPEBG@Z
+ *     ?IsRootValidToWalk@DirectoryTreeWalker@Common@@CAJPEBGPEA_KPEA_N22@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall RtlStringCchLengthW(const unsigned __int16 *a1, __int64 a2, unsigned __int64 *a3)
+{
+  __int64 v3; // rdx
+  __int64 result; // rax
+
+  if ( !a1 )
+  {
+    result = 3221225485LL;
+LABEL_12:
+    if ( a3 )
+    {
+LABEL_13:
+      *a3 = 0LL;
+      return result;
+    }
+    return result;
+  }
+  v3 = 0x8000LL;
+  do
+  {
+    if ( !*a1 )
+    {
+      break;
+    }
+    ++a1;
+    --v3;
+  }
+  while ( v3 );
+  result = v3 == 0 ? 0xC000000D : 0;
+  if ( a3 )
+  {
+    if ( v3 )
+    {
+      *a3 = 0x8000 - v3;
+      return result;
+    }
+    *a3 = 0LL;
+    goto LABEL_13;
+  }
+  if ( !v3 )
+  {
+    goto LABEL_12;
+  }
+  return result;
+}

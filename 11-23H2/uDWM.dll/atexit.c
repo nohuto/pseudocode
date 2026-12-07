@@ -1,0 +1,96 @@
+/*
+ * XREFs of atexit
+ * Callers:
+ *     ??$ScalingCompatCalulationInvoked@AEAW4AppType@ScalingCompatTelemetry@@AEAIAEAI@CScalingCompatTelemetry@ScalingCompatTelemetry@@SAXAEAW4AppType@1@AEAI1@Z
+ *     ?FallbackTelemetryCallback@WindowFrameLoggingTelemetry@@SAX_NAEBUFailureInfo@wil@@@Z
+ *     ?get@?$static_lazy@VAnimationClockLogging@@@details@wil@@QEAAPEAVAnimationClockLogging@@P6AXXZ@Z
+ *     ?get@?$static_lazy@VFeatureLogging@details@wil@@@details@wil@@QEAAPEAVFeatureLogging@23@P6AXXZ@Z
+ *     ?get@?$static_lazy@VScalingCompatLogging@@@details@wil@@QEAAPEAVScalingCompatLogging@@P6AXXZ@Z
+ *     ?get@?$static_lazy@VUDwmTrace@@@details@wil@@QEAAPEAVUDwmTrace@@P6AXXZ@Z
+ *     ?get@?$static_lazy@VWindowFrameLogging@@@details@wil@@QEAAPEAVWindowFrameLogging@@P6AXXZ@Z
+ *     ?GetInstance@CAnalogCompositorManager@@CAPEAV1@XZ
+ *     ?IsEnabled@CScalingCompatTelemetry@ScalingCompatTelemetry@@SA_NE_K@Z
+ *     __scrt_initialize_thread_safe_statics
+ *     _dynamic_initializer_for__CDesktopManager::s_csDwmInstance__
+ *     _dynamic_initializer_for__ColorCache::_cachedColors__
+ *     _dynamic_initializer_for__ColorCache::_lock__
+ *     _dynamic_initializer_for__CTopLevelWindow::s_rgpwfWindowFrames__
+ *     _dynamic_initializer_for__CWindowBorder::CCachedBorderBrush::s_cache__
+ *     _dynamic_initializer_for__CWindowIconic::s_rgpBitmapPendingImages__
+ *     _dynamic_initializer_for__g_ResourceCacheIndexManager__
+ *     _dynamic_initializer_for__winrt::Udwm::Transitions::implementation::TransitionManager::m_instance__
+ *     wil::details::_dynamic_atexit_destructor_for__g_threadFailureCallbacks__
+ *     wil::details::_dynamic_initializer_for__g_enabledStateManager__
+ *     wil::details::_dynamic_initializer_for__g_featureStateManager__
+ *     wil::details::_dynamic_initializer_for__g_processLocalData__
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryBottom__
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryBottom___0
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryBottom___1
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryBottom___2
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryBottom___3
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryBottom___4
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryBottom___5
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryBottom___6
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryBottom___7
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryLeft__
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryLeft___0
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryLeft___1
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryLeft___2
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryLeft___3
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryLeft___4
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryLeft___5
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryLeft___6
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryLeft___7
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryRight__
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryRight___0
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryRight___1
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryRight___2
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryRight___3
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryRight___4
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryRight___5
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryRight___6
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryRight___7
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryTop__
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryTop___0
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryTop___1
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryTop___2
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryTop___3
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryTop___4
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryTop___5
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryTop___6
+ *     winrt::Udwm::Transitions::Private::JointResize::_dynamic_initializer_for__c_primaryTop___7
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_angularDelta__
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_angularDelta___0
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_angularDelta___1
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_angularDelta___2
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_angularDelta___3
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_angularDelta___4
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_angularDelta___5
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_angularDelta___6
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_angularDelta___7
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_rotatedAngle__
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_rotatedAngle___0
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_rotatedAngle___1
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_rotatedAngle___2
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_rotatedAngle___3
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_rotatedAngle___4
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_rotatedAngle___5
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_rotatedAngle___6
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_rotatedAngle___7
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_skipAnimationDelays__
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_skipAnimationDelays___0
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_skipAnimationDelays___1
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_skipAnimationDelays___2
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_skipAnimationDelays___3
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_skipAnimationDelays___4
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_skipAnimationDelays___5
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_skipAnimationDelays___6
+ *     winrt::Udwm::Transitions::Private::Rotation::_dynamic_initializer_for__c_skipAnimationDelays___7
+ * Callees:
+ *     _onexit
+ */
+
+int __cdecl atexit(void (__cdecl *a1)())
+{
+  return (onexit((_onexit_t)a1) != 0LL) - 1;
+}

@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?IsMSRC110351_Enabled@@YAHXZ
+ * Callers:
+ *     ?CapturePresentMultiPlaneOverlayArgs2@@YAJPEBU_D3DKMT_PRESENT_MULTIPLANE_OVERLAY2@@PEAU1@PEAPEAU_D3DKMT_MULTIPLANE_OVERLAY2@@PEAPEAUtagRECT@@@Z
+ *     ?CapturePresentMultiPlaneOverlayArgs3@@YAJPEBU_D3DKMT_PRESENT_MULTIPLANE_OVERLAY3@@PEAU1@PEAPEAPEAU_D3DKMT_MULTIPLANE_OVERLAY3@@PEAPEAU2@PEAPEAU_D3DKMT_MULTIPLANE_OVERLAY_ATTRIBUTES3@@PEAPEAPEAUtagRECT@@PEAPEAI6PEAPEAEPEAPEAU_D3DKMT_MULTIPLANE_OVERLAY_POST_COMPOSITION@@@Z
+ *     ?CapturePresentMultiPlaneOverlayArgs@@YAJPEBUD3DKMT_PRESENT_MULTIPLANE_OVERLAY@@PEAU1@PEAPEAUD3DKMT_MULTIPLANE_OVERLAY@@PEAPEAUtagRECT@@@Z
+ *     DxgkPresentMultiPlaneOverlay3
+ * Callees:
+ *     Feature_3154629947__private_IsEnabledDeviceUsageNoInline
+ */
+
+_BOOL8 IsMSRC110351_Enabled(void)
+{
+  int v0; // ecx
+
+  v0 = dword_1401691DC;
+  if ( dword_1401691DC < 0 )
+  {
+    _InterlockedCompareExchange(&dword_1401691DC, Feature_3154629947__private_IsEnabledDeviceUsageNoInline() != 0, -1);
+    v0 = dword_1401691DC;
+  }
+  return v0 > 0;
+}

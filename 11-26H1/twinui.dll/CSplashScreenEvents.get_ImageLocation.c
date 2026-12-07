@@ -1,0 +1,51 @@
+/*
+ * XREFs of ?get_ImageLocation@CSplashScreenEvents@@UEAAJPEAURect@Foundation@Windows@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GetCoreWindowHandleForCallingThread@CallerIdentity@@YAJPEAPEAUHWND__@@@Z
+ *     ?ResultFromKnownLastError@@YAJXZ
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CSplashScreenEvents::get_ImageLocation(CSplashScreenEvents *this, HWND *a2)
+{
+  signed int CoreWindowHandleForCallingThread; // edi
+  char *v5; // rbx
+  void (__fastcall *v6)(char *, float *); // rax
+  unsigned int v8; // [rsp+20h] [rbp-40h] BYREF
+  HWND hWnd; // [rsp+28h] [rbp-38h] BYREF
+  float v10[2]; // [rsp+30h] [rbp-30h] BYREF
+  tagRECT Rect; // [rsp+38h] [rbp-28h] BYREF
+  _BYTE v12[16]; // [rsp+48h] [rbp-18h] BYREF
+
+  hWnd = 0LL;
+  *(_OWORD *)a2 = 0LL;
+  CoreWindowHandleForCallingThread = CallerIdentity::GetCoreWindowHandleForCallingThread((CallerIdentity *)&hWnd, a2);
+  if ( CoreWindowHandleForCallingThread >= 0 )
+  {
+    Rect = 0LL;
+    if ( GetClientRect(hWnd, &Rect) )
+    {
+      CoreWindowHandleForCallingThread = 0;
+LABEL_5:
+      v8 = 100;
+      GetScaleFactorForWindow((__int64)hWnd, (__int64)&v8);
+      v5 = (char *)this + 88;
+      v10[0] = (float)(Rect.right - Rect.left);
+      v6 = *(void (__fastcall **)(char *, float *))(*(_QWORD *)v5 + 16LL);
+      v10[1] = (float)(Rect.bottom - Rect.top);
+      v6(v5, v10);
+      (*(void (__fastcall **)(char *, _QWORD))(*(_QWORD *)v5 + 8LL))(v5, v8);
+      *(_OWORD *)a2 = *(_OWORD *)(*(__int64 (__fastcall **)(char *, _BYTE *))(*(_QWORD *)v5 + 40LL))(v5, v12);
+      return (unsigned int)CoreWindowHandleForCallingThread;
+    }
+    CoreWindowHandleForCallingThread = ResultFromKnownLastError();
+    if ( CoreWindowHandleForCallingThread >= 0 )
+    {
+      goto LABEL_5;
+    }
+  }
+  return (unsigned int)CoreWindowHandleForCallingThread;
+}

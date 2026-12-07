@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?ItemOperationEnd@CSwitchItemGrid@@UEAAXPEAUIObservableObjectArray@@W4ObservableArrayOperation@@PEAUIObservableItem@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GetRootElement@ElementHelpers@@YA?AV?$ComPtr@UIMultitaskingViewElement@@@WRL@Microsoft@@PEAUIMultitaskingViewElement@@@Z
+ *     ?InternalRelease@?$ComPtr@UIDCompositionTarget@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=2
+void __fastcall CSwitchItemGrid::ItemOperationEnd(__int64 a1, __int64 a2, int a3)
+{
+  _QWORD *v3; // rax
+  __int64 v4; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v5[2]; // [rsp+28h] [rbp-10h] BYREF
+
+  if ( a3 == 1 )
+  {
+    ElementHelpers::GetRootElement(&v4, a1 - 224);
+    v3 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v4 + 384LL))(v4, v5);
+    (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*v3 + 72LL))(*v3);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(v5);
+    (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v4 + 392LL))(v4, 0LL);
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease(&v4);
+  }
+}

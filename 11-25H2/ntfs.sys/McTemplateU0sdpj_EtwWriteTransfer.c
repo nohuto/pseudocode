@@ -1,0 +1,42 @@
+/*
+ * XREFs of McTemplateU0sdpj_EtwWriteTransfer
+ * Callers:
+ *     TxfStartRm
+ * Callees:
+ *     __security_check_cookie
+ *     McGenEventWrite_EtwWriteTransfer
+ */
+
+NTSTATUS __fastcall McTemplateU0sdpj_EtwWriteTransfer(__int64 a1, __int64 a2, __int64 a3, int a4, char a5, __int64 a6)
+{
+  __int64 v6; // rax
+  _EVENT_DATA_DESCRIPTOR v8; // [rsp+30h] [rbp-19h] BYREF
+  const char *v9; // [rsp+40h] [rbp-9h]
+  int v10; // [rsp+48h] [rbp-1h]
+  int v11; // [rsp+4Ch] [rbp+3h]
+  int *v12; // [rsp+50h] [rbp+7h]
+  __int64 v13; // [rsp+58h] [rbp+Fh]
+  char *v14; // [rsp+60h] [rbp+17h]
+  __int64 v15; // [rsp+68h] [rbp+1Fh]
+  __int64 v16; // [rsp+70h] [rbp+27h]
+  __int64 v17; // [rsp+78h] [rbp+2Fh]
+  int v18; // [rsp+B8h] [rbp+6Fh] BYREF
+
+  v18 = a4;
+  v6 = -1LL;
+  do
+  {
+    ++v6;
+  }
+  while ( aTxfstartrm[v6] );
+  v9 = "TxfStartRm";
+  v10 = v6 + 1;
+  v11 = 0;
+  v12 = &v18;
+  v13 = 4LL;
+  v14 = &a5;
+  v16 = a6;
+  v15 = 8LL;
+  v17 = 16LL;
+  return McGenEventWrite_EtwWriteTransfer(&NtfsLog_Context, &txfcallbacks_c28733, 0LL, 5u, &v8);
+}

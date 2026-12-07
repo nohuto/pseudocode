@@ -1,0 +1,80 @@
+/*
+ * XREFs of HUBFDO_EvtDeviceUsageNotification
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie
+ *     _guard_dispatch_icall
+ *     HUBUCX_NotifyForwardProgress
+ *     WPP_RECORDER_SF_d
+ */
+
+int __fastcall HUBFDO_EvtDeviceUsageNotification(__int64 a1, int a2, char a3)
+{
+  __int64 v6; // rax
+  __int64 v7; // rbx
+  int v8; // edi
+  int v9; // edi
+  __int128 v11; // [rsp+30h] [rbp-28h] BYREF
+  int v12; // [rsp+40h] [rbp-18h]
+
+  v12 = 0;
+  v11 = 0LL;
+  v6 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, void *))(WdfFunctions_01015 + 1616))(
+         WdfDriverGlobals,
+         a1,
+         off_14006C220);
+  v7 = v6;
+  v8 = a2 - 1;
+  if ( !v8 )
+  {
+LABEL_4:
+    if ( !a3 )
+    {
+      return v6;
+    }
+    _InterlockedOr((volatile signed __int32 *)(v6 + 40), 0x400000u);
+    *(_QWORD *)&v11 = 0x500000014LL;
+    LOWORD(v12) = 257;
+    *((_QWORD *)&v11 + 1) = 0x100000001LL;
+    LODWORD(v6) = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, __int128 *))(WdfFunctions_01015 + 376))(
+                    WdfDriverGlobals,
+                    a1,
+                    &v11);
+    if ( (int)v6 < 0 && WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      LODWORD(v6) = WPP_RECORDER_SF_d(
+                      *(PVOID *)(v7 + 2536),
+                      2u,
+                      3u,
+                      0x34u,
+                      &WPP_ed2968a336b03e53772a77bd694891a0_Traceguids,
+                      v6);
+    }
+    goto LABEL_8;
+  }
+  v9 = v8 - 1;
+  if ( v9 )
+  {
+    if ( v9 != 2 )
+    {
+      return v6;
+    }
+    goto LABEL_4;
+  }
+  if ( !a3 )
+  {
+    return v6;
+  }
+LABEL_8:
+  if ( !*(_BYTE *)(v7 + 2288) )
+  {
+    *(_BYTE *)(v7 + 2288) = 1;
+    LODWORD(v6) = HUBUCX_NotifyForwardProgress(v7);
+    if ( !*(_BYTE *)(v7 + 240) )
+    {
+      LODWORD(v6) = (unsigned int)MmLockPagableDataSection(HUBFDO_EvtDeviceAdd);
+    }
+  }
+  return v6;
+}

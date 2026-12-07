@@ -1,0 +1,214 @@
+/*
+ * XREFs of ?LoadUserEnvironmentFromRegistry@CUser@@AEAAKPEBGW4_ENV_PASS@1@PEAPEAX@Z
+ * Callers:
+ *     ?CreateUserEnvironment@CUser@@QEAAKHPEAPEAX@Z
+ * Callees:
+ *     ?BuildEnvironmentPath@@YAHPEAPEAXPEBG1@Z
+ *     ?ExpandUserEnvironmentStrings@@YAKPEAXPEBGPEAGK@Z
+ *     ?SetUserEnvironmentVariable@@YAHPEAPEAXPEBG1H@Z
+ *     __security_check_cookie
+ *     WPP_SF_
+ *     WPP_SF_S
+ *     WPP_SF_SD
+ */
+
+__int64 __fastcall CUser::LoadUserEnvironmentFromRegistry(__int64 a1, const WCHAR *a2, int a3, PWSTR *a4)
+{
+  unsigned __int16 *lpData; // rdi
+  WCHAR *v7; // r12
+  DWORD v8; // r14d
+  unsigned __int32 v9; // r15d
+  unsigned __int16 *v10; // rax
+  unsigned __int16 *v11; // rsi
+  int v12; // eax
+  WCHAR *v13; // r13
+  NTSTATUS v14; // eax
+  __int64 v15; // r13
+  unsigned __int16 *v16; // rax
+  PHKEY phkResult; // [rsp+20h] [rbp-2F8h]
+  DWORD Type; // [rsp+40h] [rbp-2D8h] BYREF
+  ULONG Length; // [rsp+44h] [rbp-2D4h] BYREF
+  DWORD cbData; // [rsp+48h] [rbp-2D0h] BYREF
+  DWORD cchValueName; // [rsp+4Ch] [rbp-2CCh] BYREF
+  int v23; // [rsp+50h] [rbp-2C8h]
+  PWSTR *Environment; // [rsp+58h] [rbp-2C0h]
+  HKEY hKey; // [rsp+60h] [rbp-2B8h] BYREF
+  int v26; // [rsp+68h] [rbp-2B0h]
+  WCHAR *v27; // [rsp+70h] [rbp-2A8h]
+  unsigned __int16 *v28; // [rsp+78h] [rbp-2A0h]
+  WCHAR *v29; // [rsp+80h] [rbp-298h]
+  _UNICODE_STRING Destination; // [rsp+88h] [rbp-290h] BYREF
+  DWORD v31; // [rsp+98h] [rbp-280h]
+  __int64 v32; // [rsp+A0h] [rbp-278h]
+  _UNICODE_STRING DestinationString; // [rsp+A8h] [rbp-270h] BYREF
+  WCHAR ValueName[264]; // [rsp+C0h] [rbp-258h] BYREF
+
+  Environment = a4;
+  v23 = a3;
+  v32 = a1;
+  lpData = 0LL;
+  v28 = 0LL;
+  v7 = 0LL;
+  cchValueName = 260;
+  cbData = 0;
+  Type = 0;
+  v8 = 0;
+  hKey = 0LL;
+  v9 = RegOpenKeyExW(*(HKEY *)(a1 + 232), a2, 0, 0x20019u, &hKey);
+  v26 = v9;
+  if ( v9 )
+  {
+    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
+      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
+      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    {
+      LODWORD(phkResult) = v9;
+      WPP_SF_SD(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x3Du,
+        (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids,
+        (const char *)a2,
+        phkResult);
+    }
+  }
+  else
+  {
+    v10 = (unsigned __int16 *)HeapAlloc(*(HANDLE *)(a1 + 8), 8u, 0x2000uLL);
+    lpData = v10;
+    v28 = v10;
+    if ( v10 )
+    {
+      v11 = v10;
+      v29 = v10;
+      cbData = 0x2000;
+      while ( !RegEnumValueW(hKey, v8, ValueName, &cchValueName, 0LL, &Type, (LPBYTE)lpData, &cbData) )
+      {
+        if ( cchValueName )
+        {
+          lpData[4095] = 0;
+          if ( Type != 1 || v23 )
+          {
+            if ( Type != 2 || v23 != 1 )
+            {
+              goto LABEL_19;
+            }
+            v7 = (WCHAR *)HeapAlloc(*(HANDLE *)(a1 + 8), 8u, 0x2000uLL);
+            v27 = v7;
+            if ( v7 )
+            {
+              v13 = *Environment;
+              DestinationString = 0LL;
+              Destination = 0LL;
+              Length = 0;
+              if ( RtlInitUnicodeStringEx(&DestinationString, lpData) >= 0 )
+              {
+                Destination.Buffer = v7;
+                *(_DWORD *)&Destination.Length = 0x20000000;
+                Length = 0;
+                v14 = RtlExpandEnvironmentStrings_U(v13, &DestinationString, &Destination, &Length);
+                if ( (int)(v14 + 0x80000000) < 0 || v14 == STATUS_BUFFER_TOO_SMALL )
+                {
+                  v15 = Length;
+                  if ( Length > 0x1000 )
+                  {
+                    HeapFree(*(HANDLE *)(a1 + 8), 0, v7);
+                    v27 = 0LL;
+                    v16 = (unsigned __int16 *)HeapAlloc(*(HANDLE *)(a1 + 8), 8u, 2 * v15);
+                    v7 = v16;
+                    v27 = v16;
+                    if ( v16 )
+                    {
+                      ExpandUserEnvironmentStrings(*Environment, lpData, v16, v15);
+                    }
+                  }
+                }
+              }
+            }
+            if ( v7 )
+            {
+              Type = 0;
+              v11 = v7;
+              v29 = v7;
+              v12 = 0;
+            }
+            else
+            {
+LABEL_19:
+              v12 = -1;
+              Type = -1;
+            }
+          }
+          else
+          {
+            Type = 0;
+            v12 = 0;
+          }
+          if ( !v12 )
+          {
+            if ( CompareStringW(0x7Fu, 1u, ValueName, -1, L"PATH", -1) == 2
+              || CompareStringW(0x7Fu, 1u, ValueName, -1, L"LibPath", -1) == 2
+              || CompareStringW(0x7Fu, 1u, ValueName, -1, L"Os2LibPath", -1) == 2 )
+            {
+              if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
+                && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
+                && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+              {
+                WPP_SF_S(
+                  *((_QWORD *)WPP_GLOBAL_Control + 2),
+                  0x3Fu,
+                  (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids,
+                  (const char *)ValueName);
+              }
+              BuildEnvironmentPath(Environment, ValueName, v11);
+            }
+            else
+            {
+              if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
+                && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
+                && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 5u )
+              {
+                WPP_SF_S(
+                  *((_QWORD *)WPP_GLOBAL_Control + 2),
+                  0x40u,
+                  (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids,
+                  (const char *)ValueName);
+              }
+              SetUserEnvironmentVariable(Environment, ValueName, v11);
+            }
+          }
+          if ( v7 )
+          {
+            HeapFree(*(HANDLE *)(a1 + 8), 0, v7);
+            v7 = 0LL;
+            v27 = 0LL;
+          }
+        }
+        v31 = ++v8;
+        v11 = lpData;
+        v29 = lpData;
+        cbData = 0x2000;
+        cchValueName = 260;
+      }
+    }
+    else
+    {
+      v9 = 14;
+      v26 = 14;
+      if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
+        && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
+        && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+      {
+        WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x3Eu, (__int64)&WPP_b6df8d0552013343f960c47a91758575_Traceguids);
+      }
+    }
+  }
+  if ( lpData )
+  {
+    HeapFree(*(HANDLE *)(a1 + 8), 0, lpData);
+  }
+  if ( hKey )
+  {
+    RegCloseKey(hKey);
+  }
+  return v9;
+}

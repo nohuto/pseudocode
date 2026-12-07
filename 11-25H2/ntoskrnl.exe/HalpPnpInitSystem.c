@@ -1,0 +1,16 @@
+/*
+ * XREFs of HalpPnpInitSystem
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall HalpPnpInitSystem(int a1)
+{
+  if ( a1 == 7 )
+  {
+    off_140E00760[0] = HaliInitPnpDriver;
+  }
+  return 0LL;
+}

@@ -1,0 +1,32 @@
+/*
+ * XREFs of ?Path@CPenProcessInfo@@QEBAPEBGXZ
+ * Callers:
+ *     ?_CheckLicense@CServiceModule@@IEAAXH@Z
+ * Callees:
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+char *__fastcall CPenProcessInfo::Path(CPenProcessInfo *this)
+{
+  char *v2; // rbx
+  int v4; // eax
+
+  if ( !*((_DWORD *)this + 4) )
+  {
+    return 0LL;
+  }
+  v2 = (char *)this + 20;
+  if ( !*((_WORD *)this + 10) )
+  {
+    v4 = (*(__int64 (__fastcall **)(CPenProcessInfo *, char *, __int64))(*(_QWORD *)this + 88LL))(
+           this,
+           (char *)this + 20,
+           261LL);
+    *((_DWORD *)this + 4) = v4;
+    if ( !v4 )
+    {
+      return 0LL;
+    }
+  }
+  return v2;
+}

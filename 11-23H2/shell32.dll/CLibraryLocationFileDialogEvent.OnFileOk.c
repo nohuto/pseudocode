@@ -1,0 +1,50 @@
+/*
+ * XREFs of ?OnFileOk@CLibraryLocationFileDialogEvent@@UEAAJPEAUIFileDialog@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?AreItemsEqualByPath@@YAHPEAUIShellItem@@0@Z
+ *     ?IsValidLibraryLocation@@YAHPEAUIShellItem@@@Z
+ *     ?LoadCustomMessageForItem@@YAJPEAUHINSTANCE__@@PEAUIShellItem@@W4_SIGDN@@IIPEAG@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CLibraryLocationFileDialogEvent::OnFileOk(
+        CLibraryLocationFileDialogEvent *this,
+        struct IFileDialog *a2)
+{
+  int v4; // ebx
+  struct IShellItem *v5; // rdx
+  UINT fuStyle; // [rsp+20h] [rbp-258h]
+  struct IShellItem *v8; // [rsp+30h] [rbp-248h] BYREF
+  __int64 v9; // [rsp+38h] [rbp-240h] BYREF
+  HWND hWnd[2]; // [rsp+40h] [rbp-238h] BYREF
+  WCHAR cText[264]; // [rsp+50h] [rbp-228h] BYREF
+
+  v4 = ((__int64 (__fastcall *)(struct IFileDialog *, struct IShellItem **))a2->lpVtbl->GetResult)(a2, &v8);
+  if ( v4 >= 0 )
+  {
+    if ( (unsigned int)IsValidLibraryLocation(v8)
+      && (v5 = (struct IShellItem *)*((_QWORD *)this + 2)) != 0LL
+      && !AreItemsEqualByPath(v8, v5) )
+    {
+      v4 = 0;
+    }
+    else
+    {
+      v4 = -2147467259;
+      if ( ((__int64 (__fastcall *)(struct IFileDialog *, GUID *, __int64 *))a2->lpVtbl->QueryInterface)(
+             a2,
+             &GUID_00000114_0000_0000_c000_000000000046,
+             &v9) >= 0
+        && (*(int (__fastcall **)(__int64, HWND *))(*(_QWORD *)v9 + 24LL))(v9, hWnd) >= 0
+        && (int)LoadCustomMessageForItem(g_hinst, v8, 0, 0x8778u, fuStyle, cText) >= 0 )
+      {
+        ShellMessageBoxW(g_hinst, hWnd[0], cText, (LPCWSTR)0x8772, 0x30u);
+      }
+    }
+    ((void (__fastcall *)(struct IShellItem *))v8->lpVtbl->Release)(v8);
+  }
+  return (unsigned int)v4;
+}

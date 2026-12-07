@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??1Info@FxIrpPreprocessInfo@@QEAA@XZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?FxPoolFree@@YAXPEAX@Z
+ */
+
+void __fastcall FxIrpPreprocessInfo::Info::~Info(FxIrpPreprocessInfo::Info *this)
+{
+  unsigned __int8 *MinorFunctions; // rcx
+
+  MinorFunctions = this->MinorFunctions;
+  if ( MinorFunctions )
+  {
+    FxPoolFree(MinorFunctions);
+  }
+}

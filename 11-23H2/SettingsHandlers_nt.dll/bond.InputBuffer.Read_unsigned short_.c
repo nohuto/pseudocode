@@ -1,0 +1,22 @@
+/*
+ * XREFs of ??$Read@G@InputBuffer@bond@@QEAAXAEAG@Z
+ * Callers:
+ *     ?ReadFieldBegin@?$CompactBinaryReader@VInputBuffer@bond@@@bond@@QEAAXAEAW4BondDataType@3_bond_enumerators@2@AEAG@Z
+ *     ?ReadVersion@?$CompactBinaryReader@VInputBuffer@bond@@@bond@@QEAA_NXZ
+ * Callees:
+ *     ?EofException@InputBuffer@bond@@IEBAXI@Z
+ */
+
+__int64 __fastcall bond::InputBuffer::Read<unsigned short>(__int64 a1, _WORD *a2)
+{
+  __int64 result; // rax
+
+  if ( (unsigned int)(*(_DWORD *)(a1 + 24) - *(_DWORD *)(a1 + 32)) < 2 )
+  {
+    bond::InputBuffer::EofException((bond::InputBuffer *)a1, 2);
+  }
+  result = *(_QWORD *)(a1 + 16);
+  *a2 = *(_WORD *)(*(unsigned int *)(a1 + 32) + result);
+  *(_DWORD *)(a1 + 32) += 2;
+  return result;
+}

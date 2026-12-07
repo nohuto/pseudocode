@@ -1,0 +1,50 @@
+/*
+ * XREFs of TcpCleanupTimerSynTcb
+ * Callers:
+ *     TcpCompleteAcceptSynTcb
+ *     TcpShutdownSynTcb
+ * Callees:
+ *     TcpDereferenceSynTcb
+ *     TcpGetAndWriteLockPartition
+ *     TcpPartitionUpdateNextExpirationTick
+ */
+
+void __fastcall TcpCleanupTimerSynTcb(__int64 a1, PKSPIN_LOCK *a2)
+{
+  unsigned __int64 v4; // rcx
+  PKSPIN_LOCK *v5; // rbx
+  int NextExpirationTimerWheelTick; // ebp
+  _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-38h] BYREF
+  char v8; // [rsp+60h] [rbp+8h] BYREF
+
+  if ( (*(_BYTE *)(a1 + 138) & 2) != 0 )
+  {
+    v4 = *(_QWORD *)(a1 + 32);
+    v8 = 0;
+    memset(&LockHandle, 0, sizeof(LockHandle));
+    if ( a2 )
+    {
+      v5 = a2;
+    }
+    else
+    {
+      v5 = TcpGetAndWriteLockPartition(v4, &LockHandle);
+    }
+    *(_BYTE *)(a1 + 138) &= ~2u;
+    RtlCleanupTimerWheelEntry((__int64)(v5[8] + 590), a1 + 184, (__int64)&v8);
+    if ( v8 )
+    {
+      NextExpirationTimerWheelTick = RtlGetNextExpirationTimerWheelTick((__int64)(v5[8] + 590));
+      if ( !NextExpirationTimerWheelTick && !(unsigned __int8)RtlIsTimerWheelSuspended((__int64)(v5[8] + 590)) )
+      {
+        RtlSuspendTimerWheel((__int64)(v5[8] + 590));
+      }
+      TcpPartitionUpdateNextExpirationTick((__int64)v5, NextExpirationTimerWheelTick);
+    }
+    if ( !a2 )
+    {
+      KeReleaseInStackQueuedSpinLock(&LockHandle);
+    }
+    TcpDereferenceSynTcb((volatile signed __int32 *)a1);
+  }
+}

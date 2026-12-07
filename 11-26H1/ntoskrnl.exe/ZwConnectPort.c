@@ -1,0 +1,22 @@
+/*
+ * XREFs of ZwConnectPort
+ * Callers:
+ *     DifZwConnectPortWrapper
+ * Callees:
+ *     KiServiceInternal
+ */
+
+NTSTATUS ZwConnectPort(
+        PHANDLE PortHandle,
+        PCUNICODE_STRING PortName,
+        PSECURITY_QUALITY_OF_SERVICE SecurityQos,
+        PPORT_VIEW ClientView,
+        PREMOTE_PORT_VIEW ServerView,
+        PULONG MaxMessageLength,
+        PVOID ConnectionInformation,
+        PULONG ConnectionInformationLength)
+{
+  _disable();
+  __readeflags();
+  return KiServiceInternal();
+}

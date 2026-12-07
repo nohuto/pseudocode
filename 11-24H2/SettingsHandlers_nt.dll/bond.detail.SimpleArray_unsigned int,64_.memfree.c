@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?memfree@?$SimpleArray@I$0EA@@detail@bond@@AEAAXXZ
+ * Callers:
+ *     ??1?$CompactBinaryWriter@Utype@CompactBinaryCounter@bond@@@bond@@QEAA@XZ
+ *     ?grow@?$SimpleArray@I$0EA@@detail@bond@@AEAAXI@Z
+ * Callees:
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z
+ */
+
+void __fastcall bond::detail::SimpleArray<unsigned int,64>::memfree(__int64 a1)
+{
+  void *v2; // rcx
+
+  v2 = *(void **)(a1 + 264);
+  if ( v2 != (void *)(a1 + 8) )
+  {
+    operator delete(v2);
+    *(_QWORD *)(a1 + 264) = 0LL;
+  }
+}

@@ -1,0 +1,52 @@
+/*
+ * XREFs of ??$MakeAndInitialize@VLanguageIMESettingDBHolder@DataModel@SystemSettings@@UIInspectable@@PEAUISettingsDatabase@23@PEAU523@@Details@WRL@Microsoft@@YAJPEAPEAUIInspectable@@$$QEAPEAUISettingsDatabase@DataModel@SystemSettings@@1@Z
+ * Callers:
+ *     ?CreateInstance@LanguageIMESettingDBHolder@DataModel@SystemSettings@@SAJPEBGPEAPEAUIInspectable@@@Z
+ * Callees:
+ *     ??0?$RuntimeClass@UISettingsDatabase@DataModel@SystemSettings@@@WRL@Microsoft@@QEAA@XZ
+ *     ??1?$MakeAllocator@VCBrailleTableLanguageOutputSetting@Accessibility@SystemSettings@@@Details@WRL@Microsoft@@QEAA@XZ
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ??4?$com_ptr_t@UISettingsDatabase@DataModel@SystemSettings@@Uerr_exception_policy@wil@@@wil@@QEAAAEAV01@PEAUISettingsDatabase@DataModel@SystemSettings@@@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<SystemSettings::DataModel::LanguageIMESettingDBHolder,IInspectable,SystemSettings::DataModel::ISettingsDatabase *,SystemSettings::DataModel::ISettingsDatabase *>(
+        _QWORD *a1,
+        __int64 *a2,
+        __int64 *a3)
+{
+  __int64 *v6; // rax
+  __int64 *v7; // rsi
+  unsigned int v8; // ebx
+  __int64 v9; // rbx
+  __int64 *v11; // [rsp+40h] [rbp+8h] BYREF
+
+  *a1 = 0LL;
+  v6 = (__int64 *)operator new(48LL, (const struct std::nothrow_t *)&std::nothrow);
+  v7 = v6;
+  v11 = v6;
+  if ( v6 )
+  {
+    Microsoft::WRL::RuntimeClass<SystemSettings::DataModel::ISettingsDatabase>::RuntimeClass<SystemSettings::DataModel::ISettingsDatabase>(v6);
+    *v7 = (__int64)&SystemSettings::DataModel::LanguageIMESettingDBHolder::`vftable'{for `SystemSettings::DataModel::ISettingsDatabase'};
+    v7[1] = (__int64)&SystemSettings::DataModel::CLanguageIMESettingsJapaneseDB::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<1>,1,IWeakReferenceSource>'};
+    v7[4] = 0LL;
+    v7[5] = 0LL;
+    v11 = 0LL;
+    v9 = *a3;
+    wil::com_ptr_t<SystemSettings::DataModel::ISettingsDatabase,wil::err_exception_policy>::operator=(v7 + 4, *a2);
+    wil::com_ptr_t<SystemSettings::DataModel::ISettingsDatabase,wil::err_exception_policy>::operator=(v7 + 5, v9);
+    v8 = (*(__int64 (__fastcall **)(__int64 *, GUID *, _QWORD *))*v7)(
+           v7,
+           &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
+           a1);
+    (*(void (__fastcall **)(__int64 *))(*v7 + 16))(v7);
+  }
+  else
+  {
+    v8 = -2147024882;
+  }
+  Microsoft::WRL::Details::MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>::~MakeAllocator<SystemSettings::Accessibility::CBrailleTableLanguageOutputSetting>((void **)&v11);
+  return v8;
+}

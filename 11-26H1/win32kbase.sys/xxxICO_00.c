@@ -1,0 +1,52 @@
+/*
+ * XREFs of ?xxxICO_00@@YAHPEAUtagKE@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     xxxKeyEventEx
+ */
+
+__int64 __fastcall xxxICO_00(struct tagKE *a1)
+{
+  __int16 v2; // cx
+  __int16 v4; // ax
+
+  v2 = *((_WORD *)a1 + 1);
+  if ( (_BYTE)v2 == 0xE4 )
+  {
+    if ( v2 >= 0 )
+    {
+      xxxKeyEventEx(
+        0x30u,
+        *(unsigned __int8 *)a1,
+        *((_DWORD *)a1 + 1),
+        0LL,
+        *((void **)a1 + 1),
+        (__int64)a1 + 16,
+        0,
+        0,
+        0LL,
+        0LL,
+        -1LL);
+      xxxKeyEventEx(
+        0x8030u,
+        *(unsigned __int8 *)a1,
+        *((_DWORD *)a1 + 1),
+        0LL,
+        *((void **)a1 + 1),
+        (__int64)a1 + 16,
+        0,
+        0,
+        0LL,
+        0LL,
+        -1LL);
+      v4 = 304;
+    }
+    else
+    {
+      v4 = -32464;
+    }
+    *((_WORD *)a1 + 1) = v4;
+  }
+  return 1LL;
+}

@@ -1,0 +1,51 @@
+/*
+ * XREFs of ?IsProgIdEnabled@DynamicProgIdManagerWrapper@Details@DynamicProgIdHelpers@@UEAAJPEAUHSTRING__@@PEAE@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?InternalRelease@?$ComPtr@UIKnownFolderProperties@@@WRL@Microsoft@@IEAAKXZ
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall DynamicProgIdHelpers::Details::DynamicProgIdManagerWrapper::IsProgIdEnabled(
+        DynamicProgIdHelpers::Details::DynamicProgIdManagerWrapper *this,
+        HSTRING a2,
+        unsigned __int8 *a3)
+{
+  __int64 v5; // rdi
+  int (__fastcall *v6)(__int64, __int64 *); // rbx
+  int v7; // eax
+  unsigned int v8; // ebx
+  __int64 v10; // [rsp+20h] [rbp-28h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+
+  *a3 = 1;
+  v5 = *((_QWORD *)this + 8);
+  if ( !v5 || !a2 )
+  {
+    return 0LL;
+  }
+  v10 = 0LL;
+  v6 = *(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v5 + 48LL);
+  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v10);
+  if ( v6(v5, &v10) < 0 || !v10 )
+  {
+    Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v10);
+    return 0LL;
+  }
+  v7 = (*(__int64 (__fastcall **)(__int64, HSTRING, unsigned __int8 *))(*(_QWORD *)v10 + 48LL))(v10, a2, a3);
+  v8 = v7;
+  if ( v7 < 0 )
+  {
+    wil::details::in1diag3::_Log_Hr(
+      retaddr,
+      128LL,
+      (__int64)"onecoreuap\\internal\\shell\\inc\\private\\sharedstoragesources\\DynamicProgIdHelpers.h",
+      (const char *)(unsigned int)v7);
+  }
+  Microsoft::WRL::ComPtr<IKnownFolderProperties>::InternalRelease(&v10);
+  return v8;
+}

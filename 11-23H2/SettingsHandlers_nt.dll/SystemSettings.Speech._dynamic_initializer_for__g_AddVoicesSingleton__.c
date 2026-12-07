@@ -1,0 +1,15 @@
+/*
+ * XREFs of SystemSettings::Speech::_dynamic_initializer_for__g_AddVoicesSingleton__
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0AddVoicesSingleton@Speech@SystemSettings@@QEAA@XZ
+ *     atexit
+ */
+
+int __fastcall SystemSettings::Speech::_dynamic_initializer_for__g_AddVoicesSingleton__(
+        SystemSettings::Speech::AddVoicesSingleton *a1)
+{
+  SystemSettings::Speech::AddVoicesSingleton::AddVoicesSingleton(a1);
+  return atexit((void (__cdecl *)())SystemSettings::Speech::_dynamic_atexit_destructor_for__g_AddVoicesSingleton__);
+}

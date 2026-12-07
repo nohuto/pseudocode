@@ -1,0 +1,34 @@
+/*
+ * XREFs of Windows::Internal::ComTaskPool::CTaskWrapper__lambda_5845e6e4604f51f91a2809903abb4c7b___::_scalar_deleting_destructor_
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall Windows::Internal::ComTaskPool::CTaskWrapper__lambda_5845e6e4604f51f91a2809903abb4c7b___::_scalar_deleting_destructor_(
+        __int64 a1,
+        char a2)
+{
+  __int64 v4; // rcx
+  __int64 v5; // rcx
+
+  v4 = *(_QWORD *)(a1 + 32);
+  if ( v4 )
+  {
+    *(_QWORD *)(a1 + 32) = 0LL;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 16LL))(v4);
+  }
+  v5 = *(_QWORD *)(a1 + 16);
+  if ( v5 )
+  {
+    *(_QWORD *)(a1 + 16) = 0LL;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
+  }
+  *(_DWORD *)(a1 + 12) = -1073741823;
+  if ( (a2 & 1) != 0 )
+  {
+    operator delete(a1);
+  }
+  return a1;
+}

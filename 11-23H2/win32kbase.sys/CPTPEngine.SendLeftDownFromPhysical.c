@@ -1,0 +1,48 @@
+/*
+ * XREFs of ?SendLeftDownFromPhysical@CPTPEngine@@AEAAXPEAUPTPInput@@PEAUtagPOINT@@W4tagPTP_ACTION@@@Z
+ * Callers:
+ *     ?DoTPButtonProcessing@CPTPEngine@@AEAAHPEAUPTPInput@@HKPEAH@Z
+ * Callees:
+ *     ?DoTPButtonWarpBack@CPTPEngine@@AEAA?AUtagPOINT@@PEAUPTPInput@@@Z
+ *     ?SendMouseOutput@CBasePTPEngine@@IEAAXW4Action@Mouse@Payload@PTPEngineOutput@@UtagPOINT@@@Z
+ *     ?SendTelemetryOutput@CBasePTPEngine@@IEAAXW4Action@Telemetry@Payload@PTPTelemetryOutput@@TParameters@345@@Z
+ */
+
+int __fastcall CPTPEngine::SendLeftDownFromPhysical(CPTPEngine *a1, __int64 *a2, _QWORD *a3, int a4)
+{
+  int result; // eax
+  __int64 v8; // r8
+  __int128 v9; // [rsp+20h] [rbp-40h]
+  __int128 v10; // [rsp+20h] [rbp-40h]
+  __int128 v11; // [rsp+40h] [rbp-20h] BYREF
+  __int64 v12; // [rsp+50h] [rbp-10h]
+  char v13; // [rsp+70h] [rbp+10h] BYREF
+
+  result = *((_DWORD *)a1 + 984) | 0x80;
+  *((_DWORD *)a1 + 984) = result;
+  if ( (result & 8) == 0 )
+  {
+    v9 = 0LL;
+    LODWORD(v9) = a4;
+    v11 = v9;
+    v12 = 0LL;
+    CBasePTPEngine::SendTelemetryOutput((__int64)a1, 4, (__int64)&v11);
+    if ( a3 )
+    {
+      HIDWORD(v10) = 0;
+      LODWORD(v10) = 0;
+      *(_QWORD *)((char *)&v10 + 4) = *a3;
+      v12 = 0LL;
+      v11 = v10;
+      CBasePTPEngine::SendTelemetryOutput((__int64)a1, 6, (__int64)&v11);
+    }
+    v8 = *(__int64 *)((char *)a2 + 28);
+    if ( (*((_DWORD *)a1 + 67) & 0x200) != 0 )
+    {
+      v8 = **(_QWORD **)&CPTPEngine::DoTPButtonWarpBack(a1, (struct PTPInput *)&v13, a2);
+    }
+    result = (unsigned int)CBasePTPEngine::SendMouseOutput((__int64)a1, 1, v8);
+    *((_DWORD *)a1 + 984) |= 8u;
+  }
+  return result;
+}

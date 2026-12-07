@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?CancelHoldAsync@CopilotHotkeyManager@@AEAA?AUfire_and_forget@winrt@@XZ
+ * Callers:
+ *     ?v_WndProc@CopilotHotkeyManager@@EEAA_JPEAUHWND__@@I_K_J@Z
+ * Callees:
+ *     ??2@YAPEAX_K@Z
+ *     CopilotHotkeyManager::CancelHoldAsync$_InitCoro$2
+ */
+
+_BYTE *__fastcall CopilotHotkeyManager::CancelHoldAsync(__int64 a1, _BYTE *a2)
+{
+  void *v4; // rax
+  int v6; // [rsp+98h] [rbp+10h] BYREF
+
+  v4 = operator new(82LL);
+  v6 = 0;
+  CopilotHotkeyManager::CancelHoldAsync__InitCoro_2(&v6, (__int64)v4, a2, a1);
+  return a2;
+}

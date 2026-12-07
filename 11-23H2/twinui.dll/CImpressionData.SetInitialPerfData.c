@@ -1,0 +1,42 @@
+/*
+ * XREFs of ?SetInitialPerfData@CImpressionData@@QEAAJPEBG_K1111_N22@Z
+ * Callers:
+ *     ?LogPerfResponseParsed@CConnectedSearchShellService@@UEAAJPEBG0@Z
+ * Callees:
+ *     ?_Initialize@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAJPEBG_K@Z
+ *     ?InternalUnlock@SyncLockExclusive@Details@Wrappers@WRL@Microsoft@@AEAAXXZ
+ */
+
+__int64 __fastcall CImpressionData::SetInitialPerfData(
+        RTL_SRWLOCK *this,
+        const unsigned __int16 *a2,
+        void *a3,
+        void *a4,
+        void *a5,
+        void *a6,
+        void *a7,
+        bool a8,
+        bool a9,
+        bool a10)
+{
+  RTL_SRWLOCK *v10; // rbx
+  RTL_SRWLOCK *v16; // [rsp+40h] [rbp+8h] BYREF
+
+  v10 = this + 2;
+  AcquireSRWLockExclusive(this + 2);
+  this[8].Ptr = a5;
+  this[9].Ptr = a6;
+  this[19].Ptr = a7;
+  BYTE4(this[20].Ptr) = a8;
+  BYTE5(this[20].Ptr) = a9;
+  LOBYTE(this[20].Ptr) = a10;
+  v16 = v10;
+  this[6].Ptr = a3;
+  this[7].Ptr = a4;
+  LODWORD(v10) = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
+                   (__int64)&this[21],
+                   (__int64)a2,
+                   0xFFFFFFFFFFFFFFFFuLL);
+  Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v16);
+  return (unsigned int)v10;
+}

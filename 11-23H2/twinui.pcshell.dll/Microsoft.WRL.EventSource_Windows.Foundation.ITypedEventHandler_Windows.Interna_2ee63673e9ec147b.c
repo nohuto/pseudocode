@@ -1,0 +1,102 @@
+/*
+ * XREFs of ?Remove@?$EventSource@U?$ITypedEventHandler@PEAUIVirtualDesktop@Multitasking@ComposableShell@Internal@Windows@@W4VirtualDesktopProperty@2345@@Foundation@Windows@@U?$InvokeModeOptions@$01@WRL@Microsoft@@@WRL@Microsoft@@QEAAJUEventRegistrationToken@@@Z
+ * Callers:
+ *     ??$InvokeDelegates@V_lambda_57dacf7fd65ae5979a4de013971663d7_@@U?$ITypedEventHandler@PEAUIVirtualDesktop@Multitasking@ComposableShell@Internal@Windows@@W4VirtualDesktopProperty@2345@@Foundation@Windows@@@?$InvokeTraits@$01@WRL@Microsoft@@SAJV_lambda_57dacf7fd65ae5979a4de013971663d7_@@PEAVEventTargetArray@Details@12@PEAV?$EventSource@U?$ITypedEventHandler@PEAUIVirtualDesktop@Multitasking@ComposableShell@Internal@Windows@@W4VirtualDesktopProperty@2345@@Foundation@Windows@@U?$InvokeModeOptions@$01@WRL@Microsoft@@@12@@Z
+ *     ?remove_VirtualDesktopChanged@VirtualDesktop@@UEAAJUEventRegistrationToken@@@Z
+ * Callees:
+ *     ??$MakeAndInitialize@VEventTargetArray@Details@WRL@Microsoft@@V1234@AEA_K@Details@WRL@Microsoft@@YAJPEAPEAVEventTargetArray@012@AEA_K@Z
+ *     ??4?$ComPtr@VEventTargetArray@Details@WRL@Microsoft@@@WRL@Microsoft@@QEAAAEAV012@$$QEAV012@@Z
+ *     ?AddTail@EventTargetArray@Details@WRL@Microsoft@@QEAAXPEAUIUnknown@@PEAX@Z
+ *     ?InternalRelease@?$ComPtr@VEventTargetArray@Details@WRL@Microsoft@@@WRL@Microsoft@@IEAAKXZ
+ *     ?InternalUnlock@SyncLockExclusive@Details@Wrappers@WRL@Microsoft@@AEAAXXZ
+ *     ?LockExclusive@SRWLock@Wrappers@WRL@Microsoft@@SA?AVSyncLockExclusive@Details@234@PEAU_RTL_SRWLOCK@@@Z
+ */
+
+__int64 __fastcall Microsoft::WRL::EventSource<Windows::Foundation::ITypedEventHandler<Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop *,enum Windows::Internal::ComposableShell::Multitasking::VirtualDesktopProperty>,Microsoft::WRL::InvokeModeOptions<2>>::Remove(
+        RTL_SRWLOCK *a1,
+        struct IUnknown *a2)
+{
+  unsigned int v4; // edi
+  _QWORD *Ptr; // rax
+  struct IUnknown **v6; // rcx
+  bool v7; // r15
+  __int64 v8; // r12
+  RTL_SRWLOCK *v9; // r12
+  int v10; // r14d
+  struct IUnknown **v11; // r14
+  void **v12; // r13
+  RTL_SRWLOCK *v14[2]; // [rsp+20h] [rbp-10h] BYREF
+  Microsoft::WRL::Details::EventTargetArray *v15; // [rsp+70h] [rbp+40h] BYREF
+  volatile signed __int32 *v16; // [rsp+80h] [rbp+50h] BYREF
+  RTL_SRWLOCK *v17; // [rsp+88h] [rbp+58h] BYREF
+
+  v4 = 0;
+  v16 = 0LL;
+  Microsoft::WRL::Wrappers::SRWLock::LockExclusive(v14, a1 + 2);
+  Ptr = a1->Ptr;
+  if ( a1->Ptr )
+  {
+    v6 = (struct IUnknown **)Ptr[2];
+    v7 = 0;
+    v8 = Ptr[3] - (_QWORD)v6;
+    v15 = 0LL;
+    v9 = (RTL_SRWLOCK *)((v8 >> 3) - 1);
+    v17 = v9;
+    if ( v9 )
+    {
+      v10 = Microsoft::WRL::Details::MakeAndInitialize<Microsoft::WRL::Details::EventTargetArray,Microsoft::WRL::Details::EventTargetArray,unsigned __int64 &>(
+              &v15,
+              (unsigned __int64 *)&v17);
+      if ( v10 < 0 )
+      {
+        Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease((volatile signed __int32 **)&v15);
+        v4 = v10;
+        goto LABEL_12;
+      }
+      v11 = (struct IUnknown **)*((_QWORD *)a1->Ptr + 2);
+      v12 = (void **)*((_QWORD *)a1->Ptr + 4);
+      if ( v11 != *((struct IUnknown ***)a1->Ptr + 3) )
+      {
+        while ( 1 )
+        {
+          if ( v7 || a2 != *v11 )
+          {
+            if ( !v9 )
+            {
+              goto LABEL_9;
+            }
+            Microsoft::WRL::Details::EventTargetArray::AddTail(v15, *v11, *v12++);
+            v9 = (RTL_SRWLOCK *)((char *)v9 - 1);
+          }
+          else
+          {
+            v7 = 1;
+          }
+          if ( ++v11 == *((struct IUnknown ***)a1->Ptr + 3) )
+          {
+            goto LABEL_9;
+          }
+        }
+      }
+    }
+    else
+    {
+      v7 = *v6 == a2;
+LABEL_9:
+      if ( v7 )
+      {
+        Microsoft::WRL::Wrappers::SRWLock::LockExclusive(&v17, a1 + 1);
+        Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v16, (char *)a1);
+        Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(
+          (volatile signed __int32 **)a1,
+          (char *)&v15);
+        Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v17);
+      }
+    }
+    Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease((volatile signed __int32 **)&v15);
+  }
+LABEL_12:
+  Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(v14);
+  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::InternalRelease(&v16);
+  return v4;
+}

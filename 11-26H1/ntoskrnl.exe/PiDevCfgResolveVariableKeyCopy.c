@@ -1,0 +1,70 @@
+/*
+ * XREFs of PiDevCfgResolveVariableKeyCopy
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ExFreePoolWithTag
+ *     IopGetRegistryValue
+ *     PiDevCfgResolveVariableKeyHandle
+ *     PnpValidateRegistryValue
+ *     ZwClose
+ */
+
+__int64 __fastcall PiDevCfgResolveVariableKeyCopy(void *a1, void *a2, __int64 a3)
+{
+  int v5; // ebx
+  int v6; // edi
+  NTSTATUS RegistryValue; // eax
+  unsigned int *v8; // r11
+  HANDLE v9; // rax
+  PVOID P[7]; // [rsp+20h] [rbp-38h] BYREF
+  HANDLE Handle; // [rsp+78h] [rbp+20h] BYREF
+
+  Handle = 0LL;
+  P[0] = 0LL;
+  v5 = PiDevCfgResolveVariableKeyHandle(a1, a2, &Handle);
+  if ( v5 < 0 )
+  {
+    goto LABEL_12;
+  }
+  v6 = 0;
+  RegistryValue = IopGetRegistryValue(a2, L"Delete", 0, P);
+  v8 = (unsigned int *)P[0];
+  v5 = RegistryValue;
+  if ( RegistryValue >= 0 )
+  {
+    if ( !PnpValidateRegistryValue((_DWORD *)P[0]) )
+    {
+      v5 = -1073741823;
+      goto LABEL_10;
+    }
+    if ( *(unsigned int *)((char *)v8 + v8[2]) )
+    {
+      v6 = 0x100000;
+    }
+  }
+  else
+  {
+    if ( RegistryValue != STATUS_OBJECT_NAME_NOT_FOUND )
+    {
+      goto LABEL_10;
+    }
+    v5 = 0;
+  }
+  v9 = Handle;
+  *(_DWORD *)(a3 + 32) = v6 | 0x8000;
+  *(_QWORD *)(a3 + 40) = v9;
+  *(_DWORD *)(a3 + 36) = 0;
+  Handle = 0LL;
+LABEL_10:
+  if ( v8 )
+  {
+    ExFreePoolWithTag(v8, 0);
+  }
+LABEL_12:
+  if ( Handle )
+  {
+    ZwClose(Handle);
+  }
+  return (unsigned int)v5;
+}

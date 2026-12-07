@@ -1,0 +1,43 @@
+/*
+ * XREFs of RtlLCIDToCultureName
+ * Callers:
+ *     _RtlpMuiRegPopulateBaseLanguages
+ *     _RtlpMuiRegValidateAndGetInstallFallbackBase
+ *     _RtlpMuiRegValidateInstalled
+ *     PnpGetDevicePropertyData
+ *     PnpSetDeviceInterfacePropertyData
+ *     PnpSetDevicePropertyData
+ *     RtlpGetNameFromLangInfoNode
+ *     RtlpMuiRegConfigMatchesInstalled
+ *     RtlpMuiRegGetInstalledLanguageIndexByLangId
+ *     RtlpMuiRegLangInfoMatchesSpec
+ * Callees:
+ *     DbgPrint
+ *     DownLevelLangIDToLanguageName
+ *     RtlInitUnicodeString
+ */
+
+BOOLEAN RtlLCIDToCultureName(LCID Lcid, PUNICODE_STRING String)
+{
+  BOOLEAN v2; // bl
+  __int16 v4; // di
+
+  v2 = 0;
+  v4 = Lcid;
+  if ( Lcid )
+  {
+    if ( String )
+    {
+      if ( Lcid != 4096 )
+      {
+        DbgPrint("!!! RTLMUI: Reusing LocaleBuffer !!!");
+        if ( (int)DownLevelLangIDToLanguageName(v4, (char *)word_140E62510, 64, 2) > 0 )
+        {
+          RtlInitUnicodeString(String, word_140E62510);
+          return 1;
+        }
+      }
+    }
+  }
+  return v2;
+}

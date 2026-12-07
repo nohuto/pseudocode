@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?FillPie@Graphics@Gdiplus@@QEAA?AW4Status@2@PEBVBrush@2@HHHHMM@Z
+ * Callers:
+ *     ?_DrawPie@@YAXPEAVGraphics@Gdiplus@@PEBUtagRECT@@IIMPEBK@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall Gdiplus::Graphics::FillPie(__int64 a1, __int64 a2)
+{
+  __int64 result; // rax
+
+  result = GdipFillPieI(*(_QWORD *)a1, *(_QWORD *)(a2 + 8));
+  if ( !(_DWORD)result )
+  {
+    return 0LL;
+  }
+  *(_DWORD *)(a1 + 8) = result;
+  return result;
+}

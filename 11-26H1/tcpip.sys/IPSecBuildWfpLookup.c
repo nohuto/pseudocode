@@ -1,0 +1,58 @@
+/*
+ * XREFs of IPSecBuildWfpLookup
+ * Callers:
+ *     IPSecGetFilterEnumHandle
+ * Callees:
+ *     IPSecBuildWfpLookupCommonFields
+ */
+
+unsigned int *__fastcall IPSecBuildWfpLookup(
+        __int64 a1,
+        __int64 a2,
+        __int16 a3,
+        __int64 a4,
+        __int64 a5,
+        unsigned int *a6,
+        __int64 a7)
+{
+  __int64 v7; // rdx
+  unsigned int v8; // eax
+  unsigned int *result; // rax
+  int v10; // [rsp+28h] [rbp-40h]
+  int v11; // [rsp+30h] [rbp-38h]
+  int v12; // [rsp+38h] [rbp-30h]
+  __int64 v13; // [rsp+40h] [rbp-28h]
+  int v14; // [rsp+48h] [rbp-20h]
+  int v15; // [rsp+50h] [rbp-18h]
+
+  v7 = *(unsigned int *)(a5 + 24);
+  v13 = *(_QWORD *)(a5 + 8) + 16LL;
+  v11 = *(_DWORD *)(a5 + 24);
+  if ( (_WORD)a1 == 16 )
+  {
+    IPSecBuildWfpLookupCommonFields(a1, v7, a3, a4, a4, v10, v11, v12, v13, v14, v15, a7);
+    *(_WORD *)(a7 + 120) = 1;
+    *(_DWORD *)(a7 + 128) = 3;
+    v8 = ***(_DWORD ***)(a5 + 16);
+    *(_DWORD *)(a7 + 124) = 0;
+    *(_DWORD *)(a7 + 136) = _byteswap_ulong(v8);
+    result = a6;
+    *(_WORD *)(a7 + 144) = 3;
+    *(_DWORD *)(a7 + 152) = 3;
+    *(_DWORD *)(a7 + 160) = _byteswap_ulong(*a6);
+  }
+  else
+  {
+    IPSecBuildWfpLookupCommonFields(a1, v7, a3, a4, a4, v10, v11, v12, v13, v14, v15, a7);
+    *(_WORD *)(a7 + 120) = 1;
+    *(_DWORD *)(a7 + 128) = 11;
+    result = a6;
+    *(_QWORD *)(a7 + 136) = **(_QWORD **)(a5 + 16);
+    *(_DWORD *)(a7 + 124) = 0;
+    *(_WORD *)(a7 + 144) = 3;
+    *(_DWORD *)(a7 + 152) = 11;
+    *(_QWORD *)(a7 + 160) = a6;
+  }
+  *(_DWORD *)(a7 + 148) = 0;
+  return result;
+}

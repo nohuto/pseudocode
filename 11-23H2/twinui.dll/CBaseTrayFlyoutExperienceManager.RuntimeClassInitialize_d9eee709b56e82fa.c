@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?RuntimeClassInitialize@CBaseTrayFlyoutExperienceManager@@UEAAJPEAUIServiceProvider@@PEBGW4LIGHT_DISMISS_FLAGS@@1@Z
+ * Callers:
+ *     ?RuntimeClassInitialize@CharmsBarStyleFlyoutExperienceManager@@UEAAJPEAUIServiceProvider@@PEBGW4LIGHT_DISMISS_FLAGS@@1@Z
+ * Callees:
+ *     ?Initialize@CBaseTrayFlyoutExperienceManager@@AEAAJPEAUIServiceProvider@@PEBG1@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+__int64 __fastcall CBaseTrayFlyoutExperienceManager::RuntimeClassInitialize(
+        CBaseTrayFlyoutExperienceManager *a1,
+        struct IServiceProvider *a2,
+        const unsigned __int16 *a3,
+        int a4,
+        unsigned __int16 *a5)
+{
+  int v5; // eax
+  unsigned int v6; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  *((_DWORD *)a1 + 70) = a4;
+  v5 = CBaseTrayFlyoutExperienceManager::Initialize(a1, a2, a3, a5);
+  v6 = v5;
+  if ( v5 < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      87LL,
+      (__int64)"shell\\twinui\\experiencemanagers\\lib\\basetrayflyoutexperience.cpp",
+      (const char *)(unsigned int)v5);
+  }
+  return v6;
+}

@@ -1,0 +1,77 @@
+/*
+ * XREFs of ?AccessCheckTargetPolicy@DXGDISPLAYMANAGEROBJECT@@SAJW4_D3DKMT_DISPLAY_TARGET_USAGE@@_N@Z
+ * Callers:
+ *     ?ExchangeTargetOwnershipDmm@DXGDISPLAYMANAGEROBJECT@@CAJPEBVDXGTARGETENTRY@@PEAV1@1_NW4_D3DKMT_DISPLAY_TARGET_USAGE@@@Z
+ * Callees:
+ *     ?GetCurrent@DXGPROCESS@@SAPEAV1@XZ
+ *     ?GetGlobal@DXGGLOBAL@@SAPEAV1@XZ
+ *     ?GetSessionData@DXGGLOBAL@@QEAAPEAVDXGSESSIONDATA@@XZ
+ *     ?IsCurrentThreadAppContainer@DXGPROCESS@@SA_NXZ
+ *     ?MonitorAreSpecializedDisplaysSupported@@YAHXZ
+ *     _guard_dispatch_icall
+ */
+
+__int64 __fastcall DXGDISPLAYMANAGEROBJECT::AccessCheckTargetPolicy(int a1, char a2)
+{
+  struct DXGPROCESS *Current; // rax
+  struct DXGPROCESS *v5; // rdi
+  DXGGLOBAL *Global; // rax
+  struct DXGSESSIONDATA *SessionData; // rax
+  struct DXGSESSIONDATA *v8; // rsi
+  bool v10; // di
+  UNICODE_STRING DestinationString; // [rsp+20h] [rbp-28h] BYREF
+  BOOLEAN HasCapability; // [rsp+60h] [rbp+18h] BYREF
+
+  Current = DXGPROCESS::GetCurrent();
+  v5 = Current;
+  if ( Current && (*((_DWORD *)Current + 102) & 4) != 0 )
+  {
+    return 0LL;
+  }
+  Global = DXGGLOBAL::GetGlobal();
+  SessionData = DXGGLOBAL::GetSessionData(Global);
+  v8 = SessionData;
+  if ( SessionData )
+  {
+    if ( *((_BYTE *)SessionData + 18500) )
+    {
+      return 0LL;
+    }
+  }
+  if ( !(*(unsigned int (**)(void))(*((_QWORD *)v5 + 11) + 224LL))() )
+  {
+    return 3221225506LL;
+  }
+  if ( !RtlIsMultiSessionSku() )
+  {
+    if ( DXGPROCESS::IsCurrentThreadAppContainer() )
+    {
+      DestinationString = 0LL;
+      RtlInitUnicodeString(&DestinationString, L"shellDisplayManagement");
+      HasCapability = 0;
+      if ( RtlCapabilityCheck(0LL, &DestinationString, &HasCapability) < 0 || !HasCapability )
+      {
+        return 3221225506LL;
+      }
+    }
+    return 0LL;
+  }
+  v10 = g_OSTestSigningEnabled != 0;
+  if ( v8 && *((_BYTE *)v8 + 18501) )
+  {
+    v10 = 0;
+  }
+  if ( DXGPROCESS::IsCurrentThreadAppContainer() || a2 && !v10 )
+  {
+    return 3221225506LL;
+  }
+  if ( a1 == 2 )
+  {
+    if ( !(unsigned int)MonitorAreSpecializedDisplaysSupported() && !v10 )
+    {
+      return 3221225506LL;
+    }
+    return 0LL;
+  }
+  return a1 != 1 ? 0xC0000022 : 0;
+}

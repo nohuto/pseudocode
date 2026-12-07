@@ -1,0 +1,40 @@
+/*
+ * XREFs of ??0ApplicationFlyoutView@@QEAA@PEAUIPrivilegedPresentationOperations@@PEAUIInputHostLayout@@$$QEAV?$unique_ptr@VProtocolLauncher@Utils@@U?$default_delete@VProtocolLauncher@Utils@@@std@@@std@@PEBG@Z
+ * Callers:
+ *     ?MakeApplicationFlyoutView@@YA?AV?$unique_ptr@VFlyoutView@@U?$default_delete@VFlyoutView@@@std@@@std@@PEAUIPrivilegedPresentationOperations@@PEAUIInputHostLayout@@$$QEAV?$unique_ptr@VProtocolLauncher@Utils@@U?$default_delete@VProtocolLauncher@Utils@@@std@@@2@PEBG@Z
+ * Callees:
+ *     ??0?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAA@QEBG@Z
+ *     ??0?$com_ptr_t@UIPrivilegedPresentationOperations@@Uerr_exception_policy@wil@@@wil@@QEAA@PEAUIPrivilegedPresentationOperations@@@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=4
+__int64 __fastcall ApplicationFlyoutView::ApplicationFlyoutView(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 *a4,
+        _WORD *a5)
+{
+  __int64 v8; // r8
+  __int64 v9; // rax
+
+  *(_QWORD *)a1 = &ApplicationFlyoutView::`vftable';
+  wil::com_ptr_t<IPrivilegedPresentationOperations,wil::err_exception_policy>::com_ptr_t<IPrivilegedPresentationOperations,wil::err_exception_policy>(
+    (_QWORD *)(a1 + 8),
+    a2);
+  *(_QWORD *)(a1 + 16) = a3;
+  if ( a3 )
+  {
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)a3 + 8LL))(a3);
+  }
+  v9 = *a4;
+  *a4 = 0LL;
+  *(_QWORD *)(a1 + 24) = v9;
+  std::wstring::wstring((_QWORD *)(a1 + 32), a5, v8);
+  *(_QWORD *)(a1 + 64) = 0LL;
+  *(_OWORD *)(a1 + 72) = 0LL;
+  *(_DWORD *)(a1 + 88) = 3;
+  *(_QWORD *)(a1 + 96) = 0LL;
+  return a1;
+}

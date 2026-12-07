@@ -1,0 +1,23 @@
+/*
+ * XREFs of ??0VirtualDesktopAnimationSyncNotificationInstance@@QEAA@XZ
+ * Callers:
+ *     ??$MakeAndInitialize@VVirtualDesktopAnimationSyncNotificationInstance@@UIVirtualDesktopAnimationNotificationInstance@@AEAPEAUIVirtualDesktop@@AEAPEAU3@PEAUIObjectArray@@AEAK@Details@WRL@Microsoft@@YAJPEAPEAUIVirtualDesktopAnimationNotificationInstance@@AEAPEAUIVirtualDesktop@@1$$QEAPEAUIObjectArray@@AEAK@Z
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+VirtualDesktopAnimationSyncNotificationInstance *__fastcall VirtualDesktopAnimationSyncNotificationInstance::VirtualDesktopAnimationSyncNotificationInstance(
+        VirtualDesktopAnimationSyncNotificationInstance *this)
+{
+  *((_DWORD *)this + 3) = 1;
+  *(_QWORD *)this = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IVirtualDesktopAnimationNotificationInstance>::`vftable';
+  if ( Microsoft::WRL::Details::ModuleBase::module_ )
+  {
+    (*(void (__fastcall **)(struct Microsoft::WRL::Details::ModuleBase *))(*(_QWORD *)Microsoft::WRL::Details::ModuleBase::module_
+                                                                         + 8LL))(Microsoft::WRL::Details::ModuleBase::module_);
+  }
+  *(_QWORD *)this = &VirtualDesktopAnimationSyncNotificationInstance::`vftable';
+  *((_QWORD *)this + 2) = 0LL;
+  *((_QWORD *)this + 3) = 0LL;
+  return this;
+}

@@ -1,0 +1,144 @@
+/*
+ * XREFs of MiInitializeCachedExtentWalker
+ * Callers:
+ *     MiGetCachedExtentWalkerNextPage
+ *     MiTransferFileExtent
+ * Callees:
+ *     ExAcquireSpinLockShared
+ *     ExReleaseSpinLockSharedFromDpcLevel
+ *     KiRemoveSystemWorkPriorityKick
+ *     MiAllocateFileExtents
+ *     MiLocateCachedExtent
+ *     MiStartingOffset
+ */
+
+__int64 __fastcall MiInitializeCachedExtentWalker(__int64 a1, ULONG_PTR a2, __int64 a3, int a4)
+{
+  LONG *v5; // r15
+  unsigned __int64 v7; // rsi
+  unsigned __int64 v8; // rdi
+  __int64 CachedExtent; // rax
+  __int64 v10; // rbx
+  int v11; // r15d
+  int v12; // r13d
+  unsigned __int8 CurrentIrql; // al
+  struct _KPRCB *CurrentPrcb; // r10
+  _DWORD *SchedulerAssist; // r9
+  int v16; // eax
+  bool v17; // zf
+  __int64 result; // rax
+  unsigned __int64 v19; // rdx
+  unsigned __int64 v20; // rax
+  __int64 v21; // r8
+  unsigned __int64 v22; // r12
+  unsigned __int64 v23; // rcx
+  unsigned __int8 v24; // al
+  struct _KPRCB *v25; // r9
+  int v26; // eax
+  _DWORD *v27; // r8
+  LONG *SpinLock; // [rsp+30h] [rbp-48h]
+  int v30; // [rsp+88h] [rbp+10h]
+
+  v5 = (LONG *)(*(_QWORD *)a2 + 72LL);
+  v30 = 1;
+  SpinLock = v5;
+  v7 = 0x8000000000000000uLL;
+  while ( 1 )
+  {
+    v8 = ExAcquireSpinLockShared(v5);
+    CachedExtent = MiLocateCachedExtent(a2, a3);
+    v10 = CachedExtent;
+    if ( CachedExtent )
+    {
+      if ( *(_QWORD *)(CachedExtent + 32) != 0x8000000000000000uLL )
+      {
+        break;
+      }
+    }
+    v11 = *(_DWORD *)(a2 + 52) & 0x3FFFFFFF;
+    v12 = *(_DWORD *)(a2 + 44);
+    ExReleaseSpinLockSharedFromDpcLevel(SpinLock);
+    if ( (_DWORD)KiIrqlFlags )
+    {
+      CurrentIrql = KeGetCurrentIrql();
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0
+        && CurrentIrql <= 0xFu
+        && (unsigned __int8)v8 <= 0xFu
+        && CurrentIrql >= 2u )
+      {
+        CurrentPrcb = KeGetCurrentPrcb();
+        SchedulerAssist = CurrentPrcb->SchedulerAssist;
+        v16 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v8 + 1));
+        v17 = (v16 & SchedulerAssist[5]) == 0;
+        SchedulerAssist[5] &= v16;
+        if ( v17 )
+        {
+          KiRemoveSystemWorkPriorityKick(CurrentPrcb);
+        }
+      }
+    }
+    __writecr8(v8);
+    if ( !a4 || !v30 )
+    {
+      result = 3221225626LL;
+      if ( v10 )
+      {
+        if ( *(_QWORD *)(v10 + 32) == 0x8000000000000000uLL )
+        {
+          return 3221227273LL;
+        }
+      }
+      return result;
+    }
+    result = MiAllocateFileExtents(a2, 0, *(_QWORD *)(a2 + 8), v12 - v11, 2, 0xFFFFFFFF);
+    if ( (int)result < 0 )
+    {
+      if ( (_DWORD)result != -1073741302 )
+      {
+        return result;
+      }
+    }
+    else
+    {
+      v30 = 0;
+    }
+    v5 = SpinLock;
+  }
+  v19 = *(_QWORD *)(a2 + 8);
+  *(_QWORD *)a1 = a2;
+  *(_QWORD *)(a1 + 8) = a3;
+  *(_DWORD *)(a1 + 32) = a4;
+  v20 = MiStartingOffset(a2, v19, 0xFFFFFFFF);
+  v21 = *(_QWORD *)(v10 + 32);
+  v22 = (a3 - v20) >> 12;
+  if ( v21 == 0x8000000000000000uLL )
+  {
+    v23 = 0x8000000000000000uLL;
+  }
+  else
+  {
+    v7 = v21 + *(_QWORD *)(v10 + 40);
+    v23 = v21 + (unsigned int)v22 - (unsigned __int64)*(unsigned int *)(v10 + 24);
+  }
+  *(_QWORD *)(a1 + 16) = v23;
+  *(_QWORD *)(a1 + 24) = v7;
+  ExReleaseSpinLockSharedFromDpcLevel(v5);
+  if ( (_DWORD)KiIrqlFlags )
+  {
+    v24 = KeGetCurrentIrql();
+    if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && v24 <= 0xFu && (unsigned __int8)v8 <= 0xFu && v24 >= 2u )
+    {
+      v25 = KeGetCurrentPrcb();
+      v26 = ~(unsigned __int16)(-1LL << ((unsigned __int8)v8 + 1));
+      v27 = v25->SchedulerAssist;
+      v17 = (v26 & v27[5]) == 0;
+      v27[5] &= v26;
+      if ( v17 )
+      {
+        KiRemoveSystemWorkPriorityKick(v25);
+      }
+    }
+  }
+  __writecr8(v8);
+  return 0LL;
+}

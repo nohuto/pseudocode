@@ -1,0 +1,13 @@
+/*
+ * XREFs of ??1TouchpadGestureHandler@@UEAA@XZ
+ * Callers:
+ *     ??_ETouchpadGestureHandler@@UEAAPEAXI@Z
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ */
+
+void __fastcall TouchpadGestureHandler::~TouchpadGestureHandler(TouchpadGestureHandler *this)
+{
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 7);
+  *((_DWORD *)this + 3) = -1073741823;
+}

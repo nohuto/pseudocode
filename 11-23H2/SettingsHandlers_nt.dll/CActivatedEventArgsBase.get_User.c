@@ -1,0 +1,98 @@
+/*
+ * XREFs of ?get_User@CActivatedEventArgsBase@@UEAAJPEAPEAUIUser@System@Windows@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockShared@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@IEAA@XZ
+ *     ?AcquireSRWLockShared@wil@@YA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockShared@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@1@PEAU_RTL_SRWLOCK@@@Z
+ *     ?CreateReference@HStringReference@Wrappers@WRL@Microsoft@@AEAAXPEBGII@Z
+ *     ?InternalRelease@?$ComPtr@UIAssociationElement@@@WRL@Microsoft@@IEAAKXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CActivatedEventArgsBase::get_User(RTL_SRWLOCK *this, struct Windows::System::IUser **a2)
+{
+  PVOID Ptr; // r14
+  __int64 v6; // rbx
+  int ActivationFactory; // eax
+  unsigned int v8; // ebx
+  __int64 (__fastcall ***v9)(_QWORD, _QWORD, _QWORD); // rbx
+  __int64 (__fastcall *v10)(_QWORD, GUID *, __int64 *); // rdi
+  int v11; // eax
+  __int64 v12; // rdx
+  __int64 v13; // [rsp+20h] [rbp-40h] BYREF
+  __int64 (__fastcall ***v14)(_QWORD, GUID *, __int64 *); // [rsp+28h] [rbp-38h] BYREF
+  RTL_SRWLOCK *v15; // [rsp+30h] [rbp-30h] BYREF
+  HSTRING_HEADER hstringHeader; // [rsp+38h] [rbp-28h] BYREF
+  __int64 v17; // [rsp+50h] [rbp-10h]
+  wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+18h]
+
+  wil::AcquireSRWLockShared(&v15, this + 17);
+  Ptr = this[12].Ptr;
+  wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>(&v15);
+  *a2 = 0LL;
+  if ( !Ptr )
+  {
+    return 0LL;
+  }
+  v14 = 0LL;
+  v17 = 0LL;
+  Microsoft::WRL::Wrappers::HStringReference::CreateReference(
+    &hstringHeader,
+    L"Windows.System.Internal.UserManager",
+    0x24u,
+    0x23u);
+  v6 = v17;
+  Microsoft::WRL::ComPtr<IAssociationElement>::InternalRelease((__int64 *)&v14);
+  ActivationFactory = RoGetActivationFactory(v6, (__int64)&GUID_252e7f79_acfa_4ea2_9a7e_fa27a8a4d3d9, (__int64)&v14);
+  v8 = ActivationFactory;
+  if ( ActivationFactory >= 0 )
+  {
+    v13 = 0LL;
+    v9 = (__int64 (__fastcall ***)(_QWORD, _QWORD, _QWORD))v14;
+    v10 = **v14;
+    Microsoft::WRL::ComPtr<IAssociationElement>::InternalRelease(&v13);
+    v11 = v10(v9, &GUID_100eb64b_b24c_4c38_8964_720d926d05a4, &v13);
+    v8 = v11;
+    if ( v11 >= 0 )
+    {
+      v11 = (*(__int64 (__fastcall **)(__int64, PVOID, struct Windows::System::IUser **))(*(_QWORD *)v13 + 160LL))(
+              v13,
+              Ptr,
+              a2);
+      v8 = v11;
+      if ( v11 >= 0 )
+      {
+        Microsoft::WRL::ComPtr<IAssociationElement>::InternalRelease(&v13);
+        v8 = 0;
+        goto LABEL_11;
+      }
+      v12 = 426LL;
+    }
+    else
+    {
+      v12 = 424LL;
+    }
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      v12,
+      (__int64)"onecoreuap\\shell\\lib\\activationevents\\src\\activatedeventargsbase.cpp",
+      (const char *)(unsigned int)v11);
+    Microsoft::WRL::ComPtr<IAssociationElement>::InternalRelease(&v13);
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      421LL,
+      (__int64)"onecoreuap\\shell\\lib\\activationevents\\src\\activatedeventargsbase.cpp",
+      (const char *)(unsigned int)ActivationFactory);
+  }
+LABEL_11:
+  v17 = 0LL;
+  Microsoft::WRL::ComPtr<IAssociationElement>::InternalRelease((__int64 *)&v14);
+  return v8;
+}

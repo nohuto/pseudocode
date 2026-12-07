@@ -1,0 +1,77 @@
+/*
+ * XREFs of ?_CreateItemsFromContactFields@AddContactActionControl@Internal@Contacts@ApplicationModel@Windows@@MEAAJPEAUIContact2@345@PEAUIContactPreferenceManager@2345@PEAU?$IMapView@PEAUHSTRING__@@PEAUIInspectable@@@Collections@Foundation@5@PEAI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$?0PEBG@HStringReference@Wrappers@WRL@Microsoft@@QEAA@AEBQEBGUDummy@Details@23@@Z
+ *     ?ContactActionControlItem_CreateInstance@Internal@Contacts@ApplicationModel@Windows@@YAJW4ControlType@1234@PEAUIContact2@234@PEAUHSTRING__@@2222PEAUIShellItem@@PEAUIContactPreferenceManager@1234@PEAPEAUIContactActionControlItem@1234@@Z
+ *     ?CreateReference@HStringReference@Wrappers@WRL@Microsoft@@AEAAXPEBGII@Z
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall Windows::ApplicationModel::Contacts::Internal::AddContactActionControl::_CreateItemsFromContactFields(
+        __int64 a1,
+        struct Windows::ApplicationModel::Contacts::IContact2 *a2,
+        __int64 a3,
+        __int64 a4,
+        _DWORD *a5)
+{
+  int v7; // ebx
+  __int64 v8; // r14
+  __int64 v9; // rsi
+  PVOID Reserved1; // rdi
+  __int64 v11; // rbx
+  void *v13; // [rsp+50h] [rbp-71h] BYREF
+  HSTRING_HEADER hstringHeader; // [rsp+58h] [rbp-69h] BYREF
+  __int64 v15; // [rsp+70h] [rbp-51h]
+  HSTRING_HEADER v16; // [rsp+78h] [rbp-49h] BYREF
+  __int64 v17; // [rsp+90h] [rbp-31h]
+  HSTRING_HEADER v18; // [rsp+98h] [rbp-29h] BYREF
+  HSTRING v19; // [rsp+B0h] [rbp-11h]
+  HSTRING_HEADER v20; // [rsp+B8h] [rbp-9h] BYREF
+
+  v7 = 0;
+  *a5 = 0;
+  if ( !a3 )
+  {
+    v13 = 0LL;
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v13);
+    v8 = *(_QWORD *)(a1 + 120);
+    v15 = 0LL;
+    Microsoft::WRL::Wrappers::HStringReference::CreateReference(&hstringHeader, &pszDefault, 1u, 0);
+    v9 = v15;
+    Reserved1 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v20, (const WCHAR **)off_18040ADF0)[1].Reserved.Reserved1;
+    v17 = 0LL;
+    Microsoft::WRL::Wrappers::HStringReference::CreateReference(&v16, &pszDefault, 1u, 0);
+    v11 = v17;
+    v19 = 0LL;
+    Microsoft::WRL::Wrappers::HStringReference::CreateReference(
+      &v18,
+      L"Windows.ContactsProvider.AddContact",
+      0x24u,
+      0x23u);
+    v7 = Windows::ApplicationModel::Contacts::Internal::ContactActionControlItem_CreateInstance(
+           6,
+           a2,
+           *(HSTRING *)(a1 + 72),
+           v19,
+           v11,
+           (__int64)Reserved1,
+           v9,
+           v8,
+           0LL,
+           &v13);
+    if ( v7 >= 0 )
+    {
+      v7 = (*(__int64 (__fastcall **)(_QWORD, void *))(**(_QWORD **)(a1 + 96) + 104LL))(*(_QWORD *)(a1 + 96), v13);
+      if ( v7 >= 0 )
+      {
+        *a5 = 1;
+      }
+    }
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v13);
+  }
+  return (unsigned int)v7;
+}

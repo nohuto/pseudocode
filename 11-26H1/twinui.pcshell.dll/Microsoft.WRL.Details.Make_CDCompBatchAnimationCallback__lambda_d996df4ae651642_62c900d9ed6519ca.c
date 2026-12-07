@@ -1,0 +1,45 @@
+/*
+ * XREFs of Microsoft::WRL::Details::Make_CDCompBatchAnimationCallback__lambda_d996df4ae651642ba189a9f5cbef4ddb_____lambda_d996df4ae651642ba189a9f5cbef4ddb__&_
+ * Callers:
+ *     CDCompBatchAnimationCallback_CreateInstance__lambda_d996df4ae651642ba189a9f5cbef4ddb___
+ * Callees:
+ *     ??0?$RuntimeClass@U?$RuntimeClassFlags@$01@WRL@Microsoft@@UIDCompBatchAnimationCallback@@@WRL@Microsoft@@QEAA@XZ
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ?InternalAddRef@?$ComPtr@VWindowArrangementView@@@WRL@Microsoft@@IEBAXXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     Microsoft::WRL::Details::MakeAllocator_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_634a8efdf62851cb3d468a5f6e943be4_____::_MakeAllocator_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_634a8efdf62851cb3d468a5f6e943be4_____
+ */
+
+_QWORD *__fastcall Microsoft::WRL::Details::Make_CDCompBatchAnimationCallback__lambda_d996df4ae651642ba189a9f5cbef4ddb_____lambda_d996df4ae651642ba189a9f5cbef4ddb____(
+        _QWORD *a1,
+        volatile int **a2)
+{
+  _QWORD *v4; // rax
+  _QWORD *v5; // rbx
+  volatile int *v6; // rdx
+  void *v8; // [rsp+30h] [rbp+8h] BYREF
+
+  *a1 = 0LL;
+  v4 = operator new(48LL, (const struct std::nothrow_t *)&std::nothrow);
+  v5 = v4;
+  v8 = v4;
+  if ( v4 )
+  {
+    Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IDCompBatchAnimationCallback>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IDCompBatchAnimationCallback>(v4);
+    *v5 = &off_180795410;
+    v6 = *a2;
+    v5[2] = *a2;
+    Microsoft::WRL::ComPtr<WindowArrangementView>::InternalAddRef(v5 + 2, v6);
+    v5[3] = 0LL;
+    v5[4] = 0LL;
+    *((_DWORD *)v5 + 10) = 0;
+    if ( *a1 )
+    {
+      (*(void (__fastcall **)(_QWORD))(*(_QWORD *)*a1 + 16LL))(*a1);
+    }
+    *a1 = v5;
+    v8 = 0LL;
+  }
+  Microsoft::WRL::Details::MakeAllocator_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_634a8efdf62851cb3d468a5f6e943be4_____::_MakeAllocator_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_634a8efdf62851cb3d468a5f6e943be4_____(&v8);
+  return a1;
+}

@@ -1,0 +1,104 @@
+/*
+ * XREFs of ExEnumHandleTable
+ * Callers:
+ *     EtwpObjectHandleRundown
+ *     IopQueryProcessIdsUsingFile
+ *     IoRevokeHandlesForProcess
+ *     NtQueryInformationProcess
+ *     ObFindHandleForObject
+ *     ObInitProcess
+ *     ObShutdownSystem
+ *     PnpHandleEnumerateHandlesAgainstDeviceObject
+ * Callees:
+ *     _guard_dispatch_icall_no_overrides
+ *     ExpBlockOnLockedHandleEntry
+ *     ExpLookupHandleTableEntry
+ *     IopIsFileOpenOrSection
+ *     KeLeaveCriticalRegionThread
+ *     ObpEnumFindHandleProcedure
+ *     PnpHandleProcessWalkWorker
+ */
+
+__int64 __fastcall ExEnumHandleTable(
+        unsigned int *a1,
+        char (__fastcall *a2)(__int64 a1, __int64 *a2, __int64 a3, __int64 a4),
+        __int64 *a3,
+        __int64 *a4)
+{
+  struct _KTHREAD *CurrentThread; // r13
+  __int64 v6; // rbx
+  unsigned __int8 v7; // si
+  __int64 *v11; // rdi
+  __int64 v12; // r8
+  unsigned __int8 IsFileOpenOrSection; // al
+  __int64 v14; // r9
+
+  CurrentThread = KeGetCurrentThread();
+  v6 = 4LL;
+  v7 = 0;
+  --CurrentThread->KernelApcDisable;
+  v11 = (__int64 *)ExpLookupHandleTableEntry(a1, 4LL);
+  while ( 2 )
+  {
+    if ( v11 )
+    {
+      do
+      {
+        while ( 1 )
+        {
+          _m_prefetchw(v11);
+          v12 = *v11;
+          if ( (*v11 & 1) != 0 )
+          {
+            break;
+          }
+          if ( !v12 )
+          {
+            goto LABEL_8;
+          }
+          ExpBlockOnLockedHandleEntry((__int64)a1, v11, v12);
+        }
+      }
+      while ( v12 != _InterlockedCompareExchange64(v11, v12 - 1, v12) );
+      if ( (char *)a2 == (char *)IopIsFileOpenOrSection )
+      {
+        IsFileOpenOrSection = IopIsFileOpenOrSection((__int64)a1, v11, v6, a3);
+      }
+      else if ( (char *)a2 == (char *)ObpEnumFindHandleProcedure )
+      {
+        IsFileOpenOrSection = ObpEnumFindHandleProcedure((__int64)a1, v11, v6, a3);
+      }
+      else if ( a2 == PnpHandleProcessWalkWorker )
+      {
+        IsFileOpenOrSection = PnpHandleProcessWalkWorker((__int64)a1, v11, v6, (__int64)a3);
+      }
+      else
+      {
+        IsFileOpenOrSection = guard_dispatch_icall_no_overrides(a1);
+      }
+      v7 = IsFileOpenOrSection;
+      if ( !IsFileOpenOrSection )
+      {
+LABEL_8:
+        v14 = v6 + 4;
+        if ( (v6 ^ (unsigned __int64)(v6 + 4)) >= 0x400 )
+        {
+          v11 = (__int64 *)ExpLookupHandleTableEntry(a1, v6 + 8);
+        }
+        else
+        {
+          v11 += 2;
+        }
+        v6 = v14;
+        continue;
+      }
+      if ( a4 )
+      {
+        *a4 = v6;
+      }
+    }
+    break;
+  }
+  KeLeaveCriticalRegionThread((__int64)CurrentThread);
+  return v7;
+}

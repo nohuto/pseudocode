@@ -1,0 +1,15 @@
+/*
+ * XREFs of _i64tow_s
+ * Callers:
+ *     <none>
+ * Callees:
+ *     x64tow_s
+ */
+
+errno_t __cdecl i64tow_s(__int64 Value, wchar_t *Buffer, size_t BufferCount, int Radix)
+{
+  BOOL v4; // eax
+
+  v4 = Radix == 10 && Value < 0;
+  return x64tow_s(Value, (__int16 *)Buffer, BufferCount, Radix, v4);
+}

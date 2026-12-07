@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??_GDXGDIAGNOSTICS@@QEAAPEAXI@Z
+ * Callers:
+ *     ??1DXGGLOBAL@@EEAA@XZ
+ *     ??1OUTPUTDUPL_MGR@@QEAA@XZ
+ *     ??1VIDPN_MGR@@UEAA@XZ
+ * Callees:
+ *     ??1DXGDIAGNOSTICS@@QEAA@XZ
+ *     ??3?$DXGQUOTAALLOCATOR@$0BAA@$0GNGCEDEG@@@SAXPEAX@Z
+ */
+
+DXGDIAGNOSTICS *__fastcall DXGDIAGNOSTICS::`scalar deleting destructor'(DXGDIAGNOSTICS *this)
+{
+  DXGDIAGNOSTICS::~DXGDIAGNOSTICS(this);
+  DXGQUOTAALLOCATOR<256,1835156294>::operator delete(this);
+  return this;
+}

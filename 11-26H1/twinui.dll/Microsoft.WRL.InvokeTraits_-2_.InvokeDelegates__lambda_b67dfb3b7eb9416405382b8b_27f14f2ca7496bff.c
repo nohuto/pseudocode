@@ -1,0 +1,88 @@
+/*
+ * XREFs of ??$InvokeDelegates@V_lambda_b67dfb3b7eb9416405382b8b79c5a836_@@UISettingChangedEventHandler@@U?$InvokeModeOptions@$0?1@WRL@Microsoft@@@?$InvokeTraits@$0?1@WRL@Microsoft@@SAJV_lambda_b67dfb3b7eb9416405382b8b79c5a836_@@PEAVEventTargetArray@Details@12@PEAV?$EventSource@UISettingChangedEventHandler@@U?$InvokeModeOptions@$0?1@WRL@Microsoft@@@12@@Z
+ * Callers:
+ *     _lambda_030fbe7db36651955e73d30c4f56a899_::operator()
+ * Callees:
+ *     ??4?$ComPtr@VEventTargetArray@Details@WRL@Microsoft@@@WRL@Microsoft@@QEAAAEAV012@PEAVEventTargetArray@Details@12@@Z
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     ?Release@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UIUnknown@@@Details@WRL@Microsoft@@UEAAKXZ
+ *     ?RemoveDelegate@?$EventSource@U?$VectorChangedEventHandler@PEAUIContactActionControlItem@Internal@Contacts@ApplicationModel@Windows@@@Collections@Foundation@Windows@@U?$InvokeModeOptions@$0?1@WRL@Microsoft@@@WRL@Microsoft@@IEAAJPEAUIUnknown@@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall Microsoft::WRL::InvokeTraits<-2>::InvokeDelegates<_lambda_b67dfb3b7eb9416405382b8b79c5a836_,ISettingChangedEventHandler,Microsoft::WRL::InvokeModeOptions<-2>>(
+        unsigned int **a1,
+        volatile signed __int32 *a2,
+        RTL_SRWLOCK *a3)
+{
+  unsigned int v4; // esi
+  unsigned int v5; // edi
+  volatile signed __int32 *v7; // rbx
+  struct IUnknown **v8; // r14
+  __int64 v9; // rbp
+  unsigned int *v10; // r12
+  unsigned int *v11; // r15
+  int v12; // eax
+  int MatchingRestrictedErrorInfo; // ebp
+  volatile signed __int32 *v15; // [rsp+78h] [rbp+20h] BYREF
+
+  v4 = 0;
+  v15 = 0LL;
+  v5 = 0;
+  Microsoft::WRL::ComPtr<Microsoft::WRL::Details::EventTargetArray>::operator=(&v15, a2);
+  v7 = v15;
+  v8 = (struct IUnknown **)*((_QWORD *)v15 + 2);
+  v9 = *((_QWORD *)v15 + 4);
+  if ( v8 == *((struct IUnknown ***)v15 + 3) )
+  {
+    goto LABEL_20;
+  }
+  v10 = a1[1];
+  v11 = *a1;
+  while ( 1 )
+  {
+    v12 = ((__int64 (__fastcall *)(struct IUnknown *, _QWORD, _QWORD))(*v8)->lpVtbl[1].QueryInterface)(*v8, *v11, *v10);
+    v5 = v12;
+    if ( v12 == -2147417848 || v12 == -2147023174 || v12 == -1996357631 || v12 == -2147418105 || v12 == -2147418094 )
+    {
+      RoTransformError((unsigned int)v12, 0LL, 0LL);
+      Microsoft::WRL::EventSource<Windows::Foundation::Collections::VectorChangedEventHandler<Windows::ApplicationModel::Contacts::Internal::IContactActionControlItem *>,Microsoft::WRL::InvokeModeOptions<-2>>::RemoveDelegate(
+        a3,
+        *v8);
+      goto LABEL_12;
+    }
+    if ( v12 < 0 )
+    {
+      break;
+    }
+LABEL_13:
+    v9 += 8LL;
+    if ( ++v8 == *((struct IUnknown ***)v7 + 3) )
+    {
+      goto LABEL_20;
+    }
+  }
+  if ( !(unsigned int)IsErrorPropagationEnabled() )
+  {
+    RoTransformError(v5, 0LL, 0LL);
+LABEL_12:
+    v5 = 0;
+    goto LABEL_13;
+  }
+  v15 = 0LL;
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v15);
+  MatchingRestrictedErrorInfo = RoGetMatchingRestrictedErrorInfo(v5, (__int64)&v15);
+  if ( MatchingRestrictedErrorInfo >= 0 )
+  {
+    MatchingRestrictedErrorInfo = RoReportFailedDelegate((__int64)*v8, (__int64)v15);
+  }
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v15);
+  if ( MatchingRestrictedErrorInfo < 0 )
+  {
+    v4 = v5;
+  }
+  v5 = v4;
+LABEL_20:
+  Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IUnknown>::Release(v7);
+  return v5;
+}

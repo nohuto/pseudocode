@@ -1,0 +1,85 @@
+/*
+ * XREFs of ?GetSystemAppDataKey@@YAJPEBGKPEAPEAUHKEY__@@@Z
+ * Callers:
+ *     ?IsAppAlarmCapable@@YAJPEBG0PEAH@Z
+ * Callees:
+ *     ??1?$CAutoHandle@PEAUHKEY__@@@@QEAA@XZ
+ *     ??1?$CAutoHandle@PEAX@@QEAA@XZ
+ *     ??3@YAXPEAX@Z
+ *     ??_U@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ?ResultFromKnownLastError@@YAJXZ
+ */
+
+__int64 __fastcall GetSystemAppDataKey(const unsigned __int16 *a1, unsigned int a2, HKEY *a3)
+{
+  HANDLE CurrentProcess; // rax
+  int v6; // edi
+  __int64 v7; // rsi
+  signed int Error; // eax
+  __int64 v9; // rax
+  WCHAR *v10; // rax
+  WCHAR *v11; // rbx
+  LSTATUS v12; // eax
+  unsigned int v14; // [rsp+68h] [rbp+38h] BYREF
+  HKEY hKey; // [rsp+70h] [rbp+40h] BYREF
+  HANDLE TokenHandle; // [rsp+78h] [rbp+48h] BYREF
+
+  v14 = a2;
+  *a3 = 0LL;
+  TokenHandle = 0LL;
+  CurrentProcess = GetCurrentProcess();
+  if ( OpenProcessToken(CurrentProcess, 8u, &TokenHandle) || (v6 = ResultFromKnownLastError(), v6 >= 0) )
+  {
+    v7 = OpenStateExplicit((__int64)TokenHandle, (__int64)a1);
+    if ( v7 || (v6 = ResultFromKnownLastError(), v6 >= 0) )
+    {
+      v14 = 0;
+      if ( (unsigned int)GetSystemAppDataKey(v7, 0LL, 0LL, (__int64)&v14) )
+      {
+        goto LABEL_18;
+      }
+      Error = ResultFromKnownLastError();
+      v6 = Error;
+      if ( Error == -2147024774 )
+      {
+        v9 = 2LL * v14;
+        if ( !is_mul_ok(v14, 2uLL) )
+        {
+          v9 = -1LL;
+        }
+        v10 = (WCHAR *)operator new[](v9, (const struct std::nothrow_t *)&std::nothrow);
+        v11 = v10;
+        if ( v10 )
+        {
+          hKey = 0LL;
+          if ( (unsigned int)GetSystemAppDataKey(v7, (__int64)&hKey, (__int64)v10, (__int64)&v14)
+            || (v6 = ResultFromKnownLastError(), v6 >= 0) )
+          {
+            v12 = RegOpenKeyExW(hKey, v11, 0, 0x20019u, a3);
+            v6 = v12;
+            if ( v12 > 0 )
+            {
+              v6 = (unsigned __int16)v12 | 0x80070000;
+            }
+          }
+          CAutoHandle<HKEY__ *>::~CAutoHandle<HKEY__ *>(&hKey);
+        }
+        else
+        {
+          v6 = -2147024882;
+        }
+        operator delete(v11);
+        goto LABEL_19;
+      }
+      if ( Error >= 0 )
+      {
+LABEL_18:
+        v6 = -2147418113;
+      }
+LABEL_19:
+      CloseState(v7);
+    }
+  }
+  CAutoHandle<void *>::~CAutoHandle<void *>(&TokenHandle);
+  return (unsigned int)v6;
+}

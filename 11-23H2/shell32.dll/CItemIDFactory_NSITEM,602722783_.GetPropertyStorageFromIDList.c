@@ -1,0 +1,54 @@
+/*
+ * XREFs of ?GetPropertyStorageFromIDList@?$CItemIDFactory@UNSITEM@@$0CDOMNBNP@@@SAJPEFBU_ITEMIDLIST_RELATIVE@@AEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     ?_CreatePropertyStoreOnIDList@CAppSuggestedLocationsFolder@@AEAAJPEFBU_ITEMIDLIST_RELATIVE@@AEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     ?GetPropertyStorage@?$CItemIDFactory@UNSITEM@@$0CDOMNBNP@@@SAPEFBUtagSERIALIZEDPROPSTORAGE@@PEFBU_ITEMIDLIST_RELATIVE@@PEAK@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CItemIDFactory<NSITEM,602722783>::GetPropertyStorageFromIDList(
+        unsigned __int16 *a1,
+        __int64 a2,
+        _QWORD *a3)
+{
+  HRESULT v4; // ebx
+  unsigned __int16 *PropertyStorage; // rsi
+  unsigned int v7; // [rsp+20h] [rbp-28h] BYREF
+  void *ppv; // [rsp+28h] [rbp-20h] BYREF
+
+  v4 = -2147024809;
+  if ( a1 )
+  {
+    if ( a3 )
+    {
+      *a3 = 0LL;
+      PropertyStorage = CItemIDFactory<NSITEM,602722783>::GetPropertyStorage(a1, &v7);
+      if ( PropertyStorage )
+      {
+        v4 = PSCreateMemoryPropertyStore(&GUID_e318ad57_0aa0_450f_aca5_6fab7103d917, &ppv);
+        if ( v4 >= 0 )
+        {
+          v4 = (*(__int64 (__fastcall **)(void *, unsigned __int16 *, _QWORD))(*(_QWORD *)ppv + 32LL))(
+                 ppv,
+                 PropertyStorage,
+                 v7);
+          if ( v4 >= 0 )
+          {
+            v4 = (*(__int64 (__fastcall **)(void *, __int64))(*(_QWORD *)ppv + 24LL))(ppv, 1LL);
+            if ( v4 >= 0 )
+            {
+              v4 = (**(__int64 (__fastcall ***)(void *, GUID *, _QWORD *))ppv)(
+                     ppv,
+                     &GUID_e318ad57_0aa0_450f_aca5_6fab7103d917,
+                     a3);
+            }
+          }
+          (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);
+        }
+      }
+    }
+  }
+  return (unsigned int)v4;
+}

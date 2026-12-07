@@ -1,0 +1,13 @@
+/*
+ * XREFs of ??1DXGK_VIRTUAL_GPU_GPUP@@UEAA@XZ
+ * Callers:
+ *     ??_EDXGK_VIRTUAL_GPU_GPUP@@UEAAPEAXI@Z
+ * Callees:
+ *     ??1DXGK_VIRTUAL_GPU@@UEAA@XZ
+ */
+
+void __fastcall DXGK_VIRTUAL_GPU_GPUP::~DXGK_VIRTUAL_GPU_GPUP(DXGK_VIRTUAL_GPU_GPUP *this)
+{
+  *(_QWORD *)this = &DXGK_VIRTUAL_GPU_GPUP::`vftable';
+  DXGK_VIRTUAL_GPU::~DXGK_VIRTUAL_GPU(this);
+}

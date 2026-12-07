@@ -1,0 +1,96 @@
+/*
+ * XREFs of GreDeleteSpriteOverlapPresent
+ * Callers:
+ *     ?FreeWindow_Phase3@@YAXPEAUtagWND@@PEAUtagTHREADINFO@@PEAU?$Win32HMOptionalThreadLockAlways@UtagWND@@@@@Z
+ *     ?InternalSpritesCollision@@YAHPEAUHDEV__@@PEAUHWND__@@PEAUHRGN__@@@Z
+ * Callees:
+ *     ?vLockExclusive@SPRITERANGELOCK@@QEAAXXZ
+ *     ?vSpRemovePresent@@YAXPEAUHDEV__@@PEAU_PRESENT@@@Z
+ *     ?vSpUpdateSpriteOverlapPresent@@YAXPEAUHDEV__@@H@Z
+ *     ?vUnlockExclusive@SPRITERANGELOCK@@QEAAXXZ
+ */
+
+void __fastcall GreDeleteSpriteOverlapPresent(_QWORD *a1, __int64 a2)
+{
+  unsigned int v2; // esi
+  int v5; // r14d
+  SPRITERANGELOCK *v6; // rbx
+  __int64 j; // rdx
+  unsigned int v8; // ebx
+  __int64 v9; // r12
+  _QWORD *v10; // rcx
+  __int64 i; // rdx
+  void *v12; // rdx
+  void *v13; // rdx
+  __int64 v14; // rbx
+
+  v2 = 0;
+  v5 = 0;
+  if ( *((_DWORD *)a1 + 35) )
+  {
+    v8 = 0;
+    do
+    {
+      v9 = *(_QWORD *)(a1[18] + 8LL * v8);
+      SPRITERANGELOCK::vLockExclusive((SPRITERANGELOCK *)(v9 + 200));
+      if ( a2 )
+      {
+        v10 = *(_QWORD **)(a1[18] + 8LL * v8);
+        for ( i = v10[20]; i; i = *(_QWORD *)(i + 8) )
+        {
+          if ( *(_QWORD *)i == a2 )
+          {
+            vSpRemovePresent(v10, (struct _PRESENT *)i);
+            Win32FreePool(v12);
+            v5 = 1;
+            break;
+          }
+        }
+      }
+      SPRITERANGELOCK::vUnlockExclusive((SPRITERANGELOCK *)(v9 + 200));
+      ++v8;
+    }
+    while ( v8 < *((_DWORD *)a1 + 35) );
+    v6 = (SPRITERANGELOCK *)(a1 + 25);
+  }
+  else
+  {
+    v6 = (SPRITERANGELOCK *)(a1 + 25);
+    SPRITERANGELOCK::vLockExclusive((SPRITERANGELOCK *)(a1 + 25));
+    if ( a2 )
+    {
+      for ( j = a1[20]; j; j = *(_QWORD *)(j + 8) )
+      {
+        if ( *(_QWORD *)j == a2 )
+        {
+          vSpRemovePresent(a1, (struct _PRESENT *)j);
+          Win32FreePool(v13);
+          v5 = 1;
+          break;
+        }
+      }
+    }
+    SPRITERANGELOCK::vUnlockExclusive(v6);
+  }
+  if ( v5 )
+  {
+    if ( *((_DWORD *)a1 + 35) )
+    {
+      do
+      {
+        v14 = *(_QWORD *)(a1[18] + 8LL * v2);
+        SPRITERANGELOCK::vLockExclusive((SPRITERANGELOCK *)(v14 + 200));
+        vSpUpdateSpriteOverlapPresent(*(__int64 ***)(a1[18] + 8LL * v2), 0);
+        SPRITERANGELOCK::vUnlockExclusive((SPRITERANGELOCK *)(v14 + 200));
+        ++v2;
+      }
+      while ( v2 < *((_DWORD *)a1 + 35) );
+    }
+    else
+    {
+      SPRITERANGELOCK::vLockExclusive(v6);
+      vSpUpdateSpriteOverlapPresent((__int64 **)a1, 0);
+      SPRITERANGELOCK::vUnlockExclusive(v6);
+    }
+  }
+}

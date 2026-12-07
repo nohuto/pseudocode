@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?GetUserNameFromOnlineProvider@@YAJPEBGPEAPEAG@Z
+ * Callers:
+ *     ?DisplayNameFromObjectWithOwner@@YAJPEAUIObjectWithOwner@@PEAPEAG@Z
+ * Callees:
+ *     ??$GetString@U_tagpropertykey@@@?$CPropertyStoreHelperBase@UIPropertyStore@@@@QEBAJU_tagpropertykey@@PEAPEAG@Z
+ *     ??0CPropertyStoreHelper@@QEAA@PEAUIPropertyStore@@@Z
+ *     ??1?$CPropertyStoreHelperBase@UIPropertyStore@@@@QEAA@XZ
+ *     ?ClearPropertyStore@?$CPropertyStoreHelperBase@UINamedPropertyStore@@@@QEAAXXZ
+ *     ?GetPropStoreForConnectedUser@@YAJPEBGAEBU_GUID@@PEAPEAX@Z
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall GetUserNameFromOnlineProvider(LPCWCH lpString2, unsigned __int16 **a2)
+{
+  const struct _GUID *v4; // rdx
+  int PropStoreForConnectedUser; // ebx
+  PROPERTYKEY v7; // [rsp+20h] [rbp-28h] BYREF
+  void *v8; // [rsp+58h] [rbp+10h] BYREF
+
+  *a2 = 0LL;
+  CPropertyStoreHelper::CPropertyStoreHelper((CPropertyStoreHelper *)&v8, 0LL);
+  CPropertyStoreHelperBase<INamedPropertyStore>::ClearPropertyStore((__int64 *)&v8);
+  PropStoreForConnectedUser = GetPropStoreForConnectedUser(lpString2, v4, &v8);
+  if ( PropStoreForConnectedUser >= 0 )
+  {
+    v7 = PKEY_Identity_DisplayName;
+    PropStoreForConnectedUser = CPropertyStoreHelperBase<IPropertyStore>::GetString<_tagpropertykey>(
+                                  &v8,
+                                  (__int128 *)&v7,
+                                  a2);
+  }
+  CPropertyStoreHelperBase<IPropertyStore>::~CPropertyStoreHelperBase<IPropertyStore>((__int64 *)&v8);
+  return (unsigned int)PropStoreForConnectedUser;
+}

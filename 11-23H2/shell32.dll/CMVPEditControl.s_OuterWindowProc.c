@@ -1,0 +1,41 @@
+/*
+ * XREFs of ?s_OuterWindowProc@CMVPEditControl@@CA_JPEAUHWND__@@I_K_J@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0?$CComPtr@VCMVPEditControl@@@ATL@@QEAA@PEAVCMVPEditControl@@@Z
+ *     ??1?$CComPtr@UIUICommandWithBackgroundColor@@@ATL@@QEAA@XZ
+ *     ?_OuterWindowProc@CMVPEditControl@@AEAA_JPEAUHWND__@@I_K_J@Z
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CMVPEditControl::s_OuterWindowProc(HWND hWnd, UINT Msg, WPARAM wParam, LONG_PTR *lParam)
+{
+  LONG_PTR WindowLongPtrW; // rax
+  __int64 v9; // rax
+  __int64 v10; // rbx
+  CMVPEditControl *v12[3]; // [rsp+30h] [rbp-18h] BYREF
+
+  if ( Msg == 1 )
+  {
+    SetWindowLongPtrW(hWnd, 0, *lParam);
+  }
+  WindowLongPtrW = GetWindowLongPtrW(hWnd, 0);
+  ATL::CComPtr<CMVPEditControl>::CComPtr<CMVPEditControl>(v12, WindowLongPtrW);
+  if ( v12[0] )
+  {
+    v9 = CMVPEditControl::_OuterWindowProc(
+           (HWND *)v12[0],
+           hWnd,
+           (const struct tagCREATESTRUCTW *)Msg,
+           wParam,
+           (struct tagNMTTDISPINFOW *)lParam);
+  }
+  else
+  {
+    v9 = DefWindowProcW(hWnd, Msg, wParam, (LPARAM)lParam);
+  }
+  v10 = v9;
+  ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>((__int64 *)v12);
+  return v10;
+}

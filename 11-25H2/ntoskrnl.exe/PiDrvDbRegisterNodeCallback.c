@@ -1,0 +1,61 @@
+/*
+ * XREFs of PiDrvDbRegisterNodeCallback
+ * Callers:
+ *     PiDrvDbEnumDriverStoreNodes
+ * Callees:
+ *     _wcsicmp
+ *     ExAllocatePool2
+ *     ExFreePoolWithTag
+ *     PiDrvDbRegisterNode
+ *     RtlStringCchPrintfW
+ */
+
+bool __fastcall PiDrvDbRegisterNodeCallback(PCWSTR Source, int *a2)
+{
+  int v4; // ebx
+  __int64 v5; // rax
+  SIZE_T v6; // rbx
+  wchar_t *Pool2; // rsi
+
+  if ( wcsicmp(Source, L"SYSTEM") )
+  {
+    v5 = -1LL;
+    do
+    {
+      ++v5;
+    }
+    while ( Source[v5] );
+    v6 = (unsigned int)(2 * v5 + 86);
+    Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, v6, 'bdpP');
+    if ( Pool2 )
+    {
+      v4 = RtlStringCchPrintfW(
+             Pool2,
+             v6 >> 1,
+             L"%ws\\%ws%ws%ws",
+             L"\\DriverStore\\Nodes",
+             Source,
+             L"\\System32\\config\\",
+             L"SYSTEM");
+      if ( v4 >= 0 )
+      {
+        v4 = PiDrvDbRegisterNode(Source, 10, 0LL, 0LL, Pool2);
+        if ( v4 == 0x40000000 )
+        {
+          v4 = 0;
+        }
+      }
+      ExFreePoolWithTag(Pool2, 0);
+    }
+    else
+    {
+      v4 = -1073741670;
+    }
+  }
+  else
+  {
+    v4 = 0;
+  }
+  *a2 = v4;
+  return v4 >= 0;
+}

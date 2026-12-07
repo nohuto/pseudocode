@@ -1,0 +1,55 @@
+/*
+ * XREFs of ??$Make@VLegacyUwpWindowWrapper@@PEAVUwpWindowEventDispatcher@@PEAUIUwpWindowContext@UwpWindowLifecycleManagement@Shell@Internal@Windows@@PEAUHSTRING__@@AEBW4AppModelKind@WindowManagement@ApplicationModel@67@AEAUUwpWindowContextId@4567@PEAUIWindow@WindowManagement@ApplicationModel@67@AEAUWindowId@WindowManagement@ApplicationModel@67@PEBGW4WindowCreatedType@@AEA_K@Details@WRL@Microsoft@@YA?AV?$ComPtr@VLegacyUwpWindowWrapper@@@12@$$QEAPEAVUwpWindowEventDispatcher@@$$QEAPEAUIUwpWindowContext@UwpWindowLifecycleManagement@Shell@Internal@Windows@@$$QEAPEAUHSTRING__@@AEBW4AppModelKind@WindowManagement@ApplicationModel@89@AEAUUwpWindowContextId@6789@$$QEAPEAUIWindow@WindowManagement@ApplicationModel@89@AEAUWindowId@WindowManagement@ApplicationModel@89@$$QEAPEBG$$QEAW4WindowCreatedType@@AEA_K@Z
+ * Callers:
+ *     ??$MakeOrThrow@VLegacyUwpWindowWrapper@@PEAVUwpWindowEventDispatcher@@PEAUIUwpWindowContext@UwpWindowLifecycleManagement@Shell@Internal@Windows@@PEAUHSTRING__@@AEBW4AppModelKind@WindowManagement@ApplicationModel@67@AEAUUwpWindowContextId@4567@PEAUIWindow@WindowManagement@ApplicationModel@67@AEAUWindowId@WindowManagement@ApplicationModel@67@PEBGW4WindowCreatedType@@AEA_K@wil@@YA?AV?$ComPtr@VLegacyUwpWindowWrapper@@@WRL@Microsoft@@$$QEAPEAVUwpWindowEventDispatcher@@$$QEAPEAUIUwpWindowContext@UwpWindowLifecycleManagement@Shell@Internal@Windows@@$$QEAPEAUHSTRING__@@AEBW4AppModelKind@WindowManagement@ApplicationModel@89@AEAUUwpWindowContextId@6789@$$QEAPEAUIWindow@WindowManagement@ApplicationModel@89@AEAUWindowId@WindowManagement@ApplicationModel@89@$$QEAPEBG$$QEAW4WindowCreatedType@@AEA_K@Z
+ * Callees:
+ *     ??0LegacyUwpWindowWrapper@@QEAA@PEAUIUwpWindowEventDispatcherInternal@@PEAUIUwpWindowContext@UwpWindowLifecycleManagement@Shell@Internal@Windows@@PEAUHSTRING__@@W4AppModelKind@WindowManagement@ApplicationModel@56@UUwpWindowContextId@3456@PEAUIWindow@9ApplicationModel@56@UWindowId@9ApplicationModel@56@PEBGW4WindowCreatedType@@_K@Z
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ??3@YAXPEAX_K@Z
+ *     ?Attach@?$ComPtr@VLegacyUwpWindowWrapper@@@WRL@Microsoft@@QEAAXPEAVLegacyUwpWindowWrapper@@@Z
+ */
+
+// Hidden C++ exception states: #wind=3
+__int64 *__fastcall Microsoft::WRL::Details::Make<LegacyUwpWindowWrapper,UwpWindowEventDispatcher *,Windows::Internal::Shell::UwpWindowLifecycleManagement::IUwpWindowContext *,HSTRING__ *,enum Windows::Internal::ApplicationModel::WindowManagement::AppModelKind const &,Windows::Internal::Shell::UwpWindowLifecycleManagement::UwpWindowContextId &,Windows::Internal::ApplicationModel::WindowManagement::IWindow *,Windows::Internal::ApplicationModel::WindowManagement::WindowId &,unsigned short const *,enum WindowCreatedType,unsigned __int64 &>(
+        __int64 *a1,
+        _QWORD *a2,
+        __int64 *a3,
+        __int64 *a4,
+        int *a5,
+        int *a6,
+        __int64 *a7,
+        int *a8,
+        __int64 *a9,
+        int *a10,
+        __int64 *a11)
+{
+  void *v15; // rax
+  void *v16; // rbp
+  __int64 v17; // rax
+
+  *a1 = 0LL;
+  v15 = operator new(664LL, (const struct std::nothrow_t *)&std::nothrow);
+  v16 = v15;
+  if ( v15 )
+  {
+    v17 = LegacyUwpWindowWrapper::LegacyUwpWindowWrapper(
+            (__int64)v15,
+            (*a2 + 16LL) & -(__int64)(*a2 != 0LL),
+            *a3,
+            *a4,
+            *a5,
+            *a6,
+            *a7,
+            *a8,
+            *a9,
+            *a10,
+            *a11);
+    Microsoft::WRL::ComPtr<LegacyUwpWindowWrapper>::Attach(a1, v17);
+    v16 = 0LL;
+  }
+  if ( v16 )
+  {
+    operator delete(v16);
+  }
+  return a1;
+}

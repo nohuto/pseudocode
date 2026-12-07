@@ -1,0 +1,30 @@
+/*
+ * XREFs of VfSpIoSetCompletionRoutineEx_Exit
+ * Callers:
+ *     <none>
+ * Callees:
+ *     VfHandlePoolAlloc
+ *     VfUtilFreePoolCheckIRQL
+ */
+
+void __fastcall VfSpIoSetCompletionRoutineEx_Exit(__int64 a1)
+{
+  _OWORD *v2; // rax
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+  __int64 retaddr; // [rsp+48h] [rbp+0h]
+
+  if ( *(int *)(a1 + 48) >= 0 )
+  {
+    v2 = VfHandlePoolAlloc(NonPagedPool, 576LL, 0x20uLL, 'sUfV', LowPoolPriority, &VfExtendedParameters, 1u, retaddr);
+    if ( v2 )
+    {
+      v3 = *(_QWORD *)(*(_QWORD *)(a1 + 32) + 184LL);
+      v4 = *(_QWORD *)(v3 - 8);
+      *v2 = *(_OWORD *)v4;
+      v2[1] = *(_OWORD *)(v4 + 16);
+      *(_QWORD *)(v3 - 8) = v2;
+      VfUtilFreePoolCheckIRQL((_SLIST_ENTRY *)v4);
+    }
+  }
+}

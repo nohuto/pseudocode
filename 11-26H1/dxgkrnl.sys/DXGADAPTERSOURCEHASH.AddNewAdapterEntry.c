@@ -1,0 +1,32 @@
+/*
+ * XREFs of ?AddNewAdapterEntry@DXGADAPTERSOURCEHASH@@QEAAJPEBU_LUID@@H@Z
+ * Callers:
+ *     ?Initialize@ADAPTER_DISPLAY@@QEAAJXZ
+ * Callees:
+ *     ??0DXGAUTOMUTEX@@QEAA@QEAVDXGFASTMUTEX@@E@Z
+ *     ??1DXGPROCESSCOPYPROTECTIONMUTEX@@QEAA@XZ
+ *     ?Acquire@DXGAUTOMUTEX@@QEAAXXZ
+ *     ?AddEntry@DXGADAPTERSOURCEHASH@@AEAAPEAUADAPTERSOURCEHASH_ENTRY@1@PEBU_LUID@@IH@Z
+ */
+
+__int64 __fastcall DXGADAPTERSOURCEHASH::AddNewAdapterEntry(
+        DXGADAPTERSOURCEHASH *this,
+        const struct _LUID *a2,
+        char a3)
+{
+  unsigned int v6; // ebx
+  _BYTE v8[24]; // [rsp+20h] [rbp-18h] BYREF
+
+  DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v8, this, 0);
+  DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v8);
+  if ( DXGADAPTERSOURCEHASH::AddEntry(this, a2, 0, a3) )
+  {
+    v6 = 0;
+  }
+  else
+  {
+    v6 = -1073741801;
+  }
+  DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v8);
+  return v6;
+}

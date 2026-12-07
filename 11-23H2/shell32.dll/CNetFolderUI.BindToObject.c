@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?BindToObject@CNetFolderUI@@UEAAJPEFBU_ITEMIDLIST_RELATIVE@@PEAUIBindCtx@@AEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CNetFolderUI::BindToObject(
+        CNetFolderUI *this,
+        const struct _ITEMIDLIST_RELATIVE *a2,
+        struct IBindCtx *a3,
+        const struct _GUID *a4)
+{
+  return 2147500033LL;
+}

@@ -1,0 +1,22 @@
+/*
+ * XREFs of SheChangeDirA
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie
+ *     SheChangeDirW
+ */
+
+__int64 __fastcall SheChangeDirA(LPCCH lpMultiByteStr)
+{
+  WCHAR WideCharStr[264]; // [rsp+30h] [rbp-228h] BYREF
+
+  if ( lpMultiByteStr && MultiByteToWideChar(0, 0, lpMultiByteStr, -1, WideCharStr, 260) )
+  {
+    return SheChangeDirW(WideCharStr);
+  }
+  else
+  {
+    return 1LL;
+  }
+}

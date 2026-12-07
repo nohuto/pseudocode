@@ -1,0 +1,29 @@
+/*
+ * XREFs of ??$invoke@USnapFlyoutInstanceShownHandler@SnapComponent@Shell@Internal@Windows@winrt@@USnapFlyoutInstance@implementation@23456@_N@impl@winrt@@YA_NAEBUSnapFlyoutInstanceShownHandler@SnapComponent@Shell@Internal@Windows@1@AEBUSnapFlyoutInstance@implementation@34561@AEB_N@Z
+ * Callers:
+ *     ??$?RUSnapFlyoutInstance@implementation@SnapComponent@Shell@Internal@Windows@winrt@@_N@?$event@USnapFlyoutInstanceShownHandler@SnapComponent@Shell@Internal@Windows@winrt@@@winrt@@QEAAXAEBUSnapFlyoutInstance@implementation@SnapComponent@Shell@Internal@Windows@1@AEB_N@Z
+ * Callees:
+ *     ??RSnapFlyoutInstanceHandler@SnapComponent@Shell@Internal@Windows@winrt@@QEBA@AEBUSnapFlyoutInstance@12345@@Z
+ */
+
+// Hidden C++ exception states: #wind=1
+bool __fastcall winrt::impl::invoke<winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstanceShownHandler,winrt::Windows::Internal::Shell::SnapComponent::implementation::SnapFlyoutInstance,bool>(
+        __int64 *a1,
+        __int64 a2)
+{
+  winrt::impl *v2; // rcx
+  bool result; // al
+  __int64 v4; // [rsp+38h] [rbp+10h] BYREF
+
+  v4 = a2 + 16;
+  try
+  {
+    winrt::Windows::Internal::Shell::SnapComponent::SnapFlyoutInstanceHandler::operator()(a1, &v4);
+    result = 1;
+  }
+  catch ( ... )
+  {
+    return winrt::impl::report_failed_invoke(v2);
+  }
+  return result;
+}

@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?s_CreateInstance@COperationStatusTileProgressTimer@@SAJPEAVElement@DirectUI@@PEAPEAV1@@Z
+ * Callers:
+ *     ?_CreateProgressTimer@COperationStatusTile@@AEAAJPEAVOperationTileElement@@@Z
+ * Callees:
+ *     ??0COperationStatusTileProgressTimer@@AEAA@PEAVElement@DirectUI@@@Z
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z
+ *     ?_Initialize@COperationStatusTileProgressTimer@@AEAAJXZ
+ */
+
+__int64 __fastcall COperationStatusTileProgressTimer::s_CreateInstance(
+        struct DirectUI::Element *a1,
+        struct COperationStatusTileProgressTimer **a2)
+{
+  COperationStatusTileProgressTimer *v4; // rax
+  COperationStatusTileProgressTimer *v5; // rax
+  COperationStatusTileProgressTimer *v6; // rdi
+  int v7; // ebx
+
+  *a2 = 0LL;
+  v4 = (COperationStatusTileProgressTimer *)operator new(0x2A8uLL, (const struct std::nothrow_t *)&std::nothrow);
+  if ( v4 && (v5 = COperationStatusTileProgressTimer::COperationStatusTileProgressTimer(v4, a1), (v6 = v5) != 0LL) )
+  {
+    v7 = COperationStatusTileProgressTimer::_Initialize(v5);
+    if ( v7 < 0 )
+    {
+      operator delete(v6, (const struct std::nothrow_t *)0x2A8);
+    }
+    else
+    {
+      *a2 = v6;
+    }
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return (unsigned int)v7;
+}

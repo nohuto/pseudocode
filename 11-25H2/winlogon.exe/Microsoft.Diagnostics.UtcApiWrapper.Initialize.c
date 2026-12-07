@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?Initialize@UtcApiWrapper@Diagnostics@Microsoft@@QEAAJK@Z
+ * Callers:
+ *     ?Initialize@CTraceCollector@@UEAAKXZ
+ * Callees:
+ *     ?Return_GetLastError@in1diag3@details@wil@@YAJPEAXIPEBD@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+INT_PTR __fastcall Microsoft::Diagnostics::UtcApiWrapper::Initialize(Microsoft::Diagnostics::UtcApiWrapper *this)
+{
+  HMODULE Library; // rax
+  const char *v3; // r9
+  __int64 v4; // rdx
+  FARPROC ProcAddress; // rax
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  Library = LoadLibraryExW(L"utcapi.dll", 0LL, 0x800u);
+  *((_QWORD *)this + 1) = Library;
+  if ( !Library )
+  {
+    v4 = 88LL;
+    return wil::details::in1diag3::Return_GetLastError(
+             retaddr,
+             (void *)v4,
+             (__int64)"onecore\\internal\\base\\inc\\utcapiwrapperex.h",
+             v3);
+  }
+  ProcAddress = GetProcAddress(Library, "UtcCreateSessionHandle");
+  if ( !ProcAddress )
+  {
+    v4 = 91LL;
+    return wil::details::in1diag3::Return_GetLastError(
+             retaddr,
+             (void *)v4,
+             (__int64)"onecore\\internal\\base\\inc\\utcapiwrapperex.h",
+             v3);
+  }
+  return ProcAddress(this);
+}

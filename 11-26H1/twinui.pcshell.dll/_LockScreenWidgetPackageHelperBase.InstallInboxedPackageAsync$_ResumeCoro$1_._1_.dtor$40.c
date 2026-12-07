@@ -1,0 +1,15 @@
+/*
+ * XREFs of _LockScreenWidgetPackageHelperBase::InstallInboxedPackageAsync$_ResumeCoro$1_::_1_::dtor$40
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?close@?$handle_type@Uhstring_traits@impl@winrt@@@winrt@@QEAAXXZ
+ */
+
+void __fastcall LockScreenWidgetPackageHelperBase::InstallInboxedPackageAsync__ResumeCoro_1_::_1_::dtor_40(
+        __int64 a1,
+        __int64 a2)
+{
+  *(_QWORD *)(a2 + 328) = *(_QWORD *)(a2 + 48) + 440LL;
+  winrt::handle_type<winrt::impl::hstring_traits>::close(*(volatile signed __int32 ***)(a2 + 328));
+}

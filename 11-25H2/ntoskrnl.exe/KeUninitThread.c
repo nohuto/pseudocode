@@ -1,0 +1,47 @@
+/*
+ * XREFs of KeUninitThread
+ * Callers:
+ *     KiFreeProcessorStateInitializationParameters
+ *     PspInsertThread
+ * Callees:
+ *     KiDeleteKernelShadowStack
+ *     KiDeleteXStateStack
+ *     MmDeleteKernelStack
+ */
+
+char __fastcall KeUninitThread(__int64 a1)
+{
+  __int64 v2; // rax
+  __int64 v3; // rax
+  _DWORD v5[2]; // [rsp+30h] [rbp-38h] BYREF
+  __int64 v6; // [rsp+38h] [rbp-30h]
+  __int64 v7; // [rsp+40h] [rbp-28h]
+  __int64 v8; // [rsp+48h] [rbp-20h]
+  __int128 v9; // [rsp+50h] [rbp-18h]
+
+  v6 = 0LL;
+  v9 = 0LL;
+  v5[0] = 2;
+  v5[1] = 5;
+  v2 = *(_QWORD *)(a1 + 56);
+  v7 = a1;
+  v8 = v2;
+  MmDeleteKernelStack((__int64)v5);
+  *(_QWORD *)(a1 + 40) = 0LL;
+  if ( (*(_DWORD *)(a1 + 116) & 0x800000) != 0 )
+  {
+    KiDeleteXStateStack(a1);
+  }
+  v3 = *(_QWORD *)(a1 + 1032);
+  if ( v3 )
+  {
+    LOBYTE(v3) = KiDeleteKernelShadowStack(
+                   a1,
+                   *(_QWORD *)(a1 + 1048),
+                   *(_DWORD *)(a1 + 1056) & 7,
+                   0,
+                   *(_QWORD *)(a1 + 1032));
+    *(_QWORD *)(a1 + 1032) = 0LL;
+  }
+  return v3;
+}

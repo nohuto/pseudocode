@@ -1,0 +1,72 @@
+/*
+ * XREFs of ?SetConflictItemThumbnail@IndividualConflictsDialogHWNDElement@@QEAAJW4CONFLICT_FILTER@@KW4CONFLICT_ITEM_DATA_FLAGS@@PEAVValue@DirectUI@@@Z
+ * Callers:
+ *     _lambda_b4f9414eac3a1293372c1ef2ab9252c9_::operator()
+ * Callees:
+ *     ?_GetConflictTileElement@IndividualConflictsDialogHWNDElement@@AEAAPEAVIndividualConflictTileElement@@K@Z
+ *     ?SetConflictItemThumbnail@IndividualConflictTileElement@@QEAAJW4CONFLICT_ITEM_DATA_FLAGS@@PEAVValue@DirectUI@@@Z
+ *     ?UnMap@CMappingData@@QEBAJKPEAK@Z
+ *     WPP_SF_DDDd
+ *     WPP_SF_DDs
+ */
+
+__int64 __fastcall IndividualConflictsDialogHWNDElement::SetConflictItemThumbnail(
+        __int64 a1,
+        int a2,
+        __int64 a3,
+        int a4,
+        __int64 a5)
+{
+  int v6; // edi
+  unsigned int v7; // ebx
+  __int64 v8; // r8
+  int v9; // r9d
+  IndividualConflictsDialogHWNDElement *v10; // r10
+  struct IndividualConflictTileElement *ConflictTileElement; // rdi
+  const char *v12; // rax
+  unsigned int v14; // [rsp+58h] [rbp+10h] BYREF
+
+  v6 = a3;
+  if ( a2 == *(_DWORD *)(a1 + 512) && *(_BYTE *)(a1 + 516) )
+  {
+    v14 = 0;
+    v7 = CMappingData::UnMap((CMappingData *)(a1 + 56LL * a2 + 584), a3, &v14);
+    if ( v7 )
+    {
+      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      {
+        WPP_SF_DDDd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x23u, v8, v6, a4, v9, v7);
+      }
+    }
+    else
+    {
+      ConflictTileElement = IndividualConflictsDialogHWNDElement::_GetConflictTileElement(v10, v14);
+      v7 = ConflictTileElement == 0LL;
+      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+      {
+        v12 = "yes";
+        if ( !ConflictTileElement )
+        {
+          v12 = "no";
+        }
+        WPP_SF_DDs(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x22u, (__int64)WPP_GLOBAL_Control, v14, a4, v12);
+      }
+      if ( ConflictTileElement )
+      {
+        return (unsigned int)IndividualConflictTileElement::SetConflictItemThumbnail(
+                               (__int64)ConflictTileElement,
+                               a4,
+                               a5);
+      }
+    }
+  }
+  else
+  {
+    v7 = 1;
+    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    {
+      WPP_SF_DDDd(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x24u, a3, a3, a4, *(_DWORD *)(a1 + 512), a2);
+    }
+  }
+  return v7;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of _CSerialWorkQueue::QueueWorkItem_::_1_::dtor$7
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAX_K@Z
+ */
+
+void __fastcall CSerialWorkQueue::QueueWorkItem_::_1_::dtor_7(__int64 a1, __int64 a2)
+{
+  operator delete(*(void **)(a2 + 184));
+}

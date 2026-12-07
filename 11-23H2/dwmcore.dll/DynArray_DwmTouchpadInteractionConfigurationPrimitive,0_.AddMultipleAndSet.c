@@ -1,0 +1,50 @@
+/*
+ * XREFs of ?AddMultipleAndSet@?$DynArray@UDwmTouchpadInteractionConfigurationPrimitive@@$0A@@@QEAAJPEFBUDwmTouchpadInteractionConfigurationPrimitive@@I@Z
+ * Callers:
+ *     ?CalculateDetectedInteractions@CInteractionProcessor@@QEAAJPEAUIInteractionContextWrapper@@PEAUInteractionAxisGroup@@PEAH12PEAV?$DynArray@PEAUInteractionConfigurationGroup@@$0A@@@2@Z
+ *     ?Initialize@?$CInputTypeContext@UDwmTouchpadInteractionConfigurationPrimitive@@U?$TMILFlagsEnum@W4FlagsEnum@DwmInteractionTypeTouchpadPrimitiveType@@@@W4FlagsEnum@DwmInteractionTypeTouchpadPrimitiveType@@@@QEAAJPEAUIInteractionContextWrapper@@_N@Z
+ *     _anonymous_namespace_::SetArrayConfiguration_DwmTouchpadInteractionConfigurationPrimitive_
+ * Callees:
+ *     ?AddMultipleAndSet@?$DynArrayImpl@$0A@@@IEAAJIIPEBX@Z
+ *     ?MilInstrumentationCheckHR_MaybeFailFast@@YAXKQEBJIJIPEAX@Z
+ *     memcpy_0
+ */
+
+__int64 __fastcall DynArray<DwmTouchpadInteractionConfigurationPrimitive,0>::AddMultipleAndSet(
+        unsigned __int64 a1,
+        const void *a2,
+        unsigned int a3)
+{
+  __int64 v4; // rcx
+  unsigned int v5; // esi
+  unsigned int v6; // ebx
+  signed __int32 v7; // eax
+  __int64 v8; // rcx
+
+  v4 = *(unsigned int *)(a1 + 24);
+  v5 = v4 + a3;
+  if ( (unsigned int)v4 + a3 < (unsigned int)v4 )
+  {
+    v6 = -2147024362;
+    MilInstrumentationCheckHR_MaybeFailFast(v4, 0LL, 0, 0x80070216, 0xB5u, 0LL);
+  }
+  else
+  {
+    v6 = 0;
+    if ( v5 <= *(_DWORD *)(a1 + 20) )
+    {
+      memcpy_0((void *)(*(_QWORD *)a1 + 12 * v4), a2, 12LL * a3);
+      *(_DWORD *)(a1 + 24) = v5;
+    }
+    else
+    {
+      v7 = DynArrayImpl<0>::AddMultipleAndSet(a1, 0xCu, a3, a2);
+      v6 = v7;
+      if ( v7 < 0 )
+      {
+        MilInstrumentationCheckHR_MaybeFailFast(v8, 0LL, 0, v7, 0xC0u, 0LL);
+      }
+    }
+  }
+  return v6;
+}

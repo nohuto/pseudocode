@@ -1,0 +1,12 @@
+/*
+ * XREFs of ??1VIDMM_DEVICE_PAGING_QUEUE@@QEAA@XZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1VIDMM_PAGING_QUEUE@@QEAA@XZ
+ */
+
+void __fastcall VIDMM_DEVICE_PAGING_QUEUE::~VIDMM_DEVICE_PAGING_QUEUE(struct _LIST_ENTRY *this)
+{
+  VIDMM_PAGING_QUEUE::~VIDMM_PAGING_QUEUE(this);
+}

@@ -1,0 +1,45 @@
+/*
+ * XREFs of ?InitMessageWindow@WindowDragInputProvider@@AEAAXXZ
+ * Callers:
+ *     ?CreateMessageWindow@WindowDragInputProvider@@QEAAXUDispatcherQueue@System@Windows@winrt@@@Z
+ * Callees:
+ *     ?_FailFast_Unexpected@in1diag3@details@wil@@YAXPEAXIPEBD@Z
+ */
+
+void __fastcall WindowDragInputProvider::InitMessageWindow(WindowDragInputProvider *this)
+{
+  HINSTANCE hInstance; // rbx
+  const char *v3; // r9
+  WNDCLASSEXW v4; // [rsp+68h] [rbp+7h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+C0h] [rbp+5Fh]
+
+  *(_QWORD *)&v4.cbClsExtra = 0LL;
+  hInstance = GetModuleHandleW(0LL);
+  memset(&v4.hIcon, 0, 32);
+  v4.lpfnWndProc = (WNDPROC)WindowDragInputProvider::MsgWindowWndProc;
+  v4.hIconSm = 0LL;
+  *(_QWORD *)&v4.cbSize = 80LL;
+  v4.hInstance = hInstance;
+  v4.lpszClassName = L"SnapMessageWindow";
+  RegisterClassExW(&v4);
+  if ( !CreateWindowExW(
+          0,
+          L"SnapMessageWindow",
+          L"Snap Message Window",
+          0,
+          0x80000000,
+          0x80000000,
+          0,
+          0,
+          HWND_MESSAGE,
+          0LL,
+          hInstance,
+          this) )
+  {
+    wil::details::in1diag3::_FailFast_Unexpected(
+      retaddr,
+      142LL,
+      (__int64)"pcshell\\twinui\\snapcomponent\\lib\\windowdraginputprovider.cpp",
+      v3);
+  }
+}

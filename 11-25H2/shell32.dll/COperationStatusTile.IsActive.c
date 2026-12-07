@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?IsActive@COperationStatusTile@@UEAAJPEA_N@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?s_IsActiveState@CUICommandStateMachine@@CA_NW4UI_VISIBLE_STATE@@@Z
+ */
+
+__int64 __fastcall COperationStatusTile::IsActive(COperationStatusTile *this, bool *a2)
+{
+  int v2; // ebx
+  char IsActiveState; // al
+  __int64 v5; // r11
+  int v7; // r11d
+
+  v2 = *((_DWORD *)this + 48);
+  IsActiveState = CUICommandStateMachine::s_IsActiveState(v2);
+  if ( !IsActiveState )
+  {
+    IsActiveState = CUICommandStateMachine::s_IsActiveState(*(_DWORD *)(v5 + 184));
+    if ( !IsActiveState )
+    {
+      IsActiveState = v2 != v7;
+    }
+  }
+  *a2 = IsActiveState;
+  return 0LL;
+}

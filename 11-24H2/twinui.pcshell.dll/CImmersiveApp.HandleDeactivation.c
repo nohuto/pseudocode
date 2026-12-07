@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?HandleDeactivation@CImmersiveApp@@UEAAJW4ZBID@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_ScheduleApplicationNotifications@CImmersiveApp@@AEAAXQEBUAPP_CHANGE_INFO@@_K@Z
+ *     ?_SetApplicationForegroundPriority@CImmersiveApp@@AEAAXW4APP_FOREGROUND_PRIORITY@1@@Z
+ *     ?IsApplicationWindowGhost@CImmersiveWindowCollection@CImmersiveApp@@QEBA_NXZ
+ */
+
+__int64 __fastcall CImmersiveApp::HandleDeactivation(__int64 a1)
+{
+  _QWORD v3[3]; // [rsp+20h] [rbp-18h] BYREF
+
+  GetSystemTimeAsFileTime((LPFILETIME)(a1 + 572));
+  if ( CImmersiveApp::CImmersiveWindowCollection::IsApplicationWindowGhost((CImmersiveApp::CImmersiveWindowCollection *)(a1 + 176)) )
+  {
+    CImmersiveApp::_SetApplicationForegroundPriority(a1 - 112, 1);
+  }
+  *(_DWORD *)(a1 + 456) &= ~2u;
+  v3[1] = 0LL;
+  v3[0] = 3LL;
+  CImmersiveApp::_ScheduleApplicationNotifications(
+    (CImmersiveApp *)(a1 - 112),
+    (const struct APP_CHANGE_INFO *const)v3,
+    1uLL);
+  return 0LL;
+}

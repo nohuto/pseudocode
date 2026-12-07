@@ -1,0 +1,46 @@
+/*
+ * XREFs of ?HandleSessionItemSimpleVolumeChanged@AppList@GamingAudio@@QEAAXH@Z
+ * Callers:
+ *     ?RelaySimpleVolumeChanged@SessionInfoItem@GamingAudio@@QEAAXXZ
+ * Callees:
+ *     ??$As@UIGamingOverlayExperienceManager@GamingOverlay@Internal@Windows@@@WeakRef@WRL@Microsoft@@QEBAJV?$ComPtrRef@V?$ComPtr@UIGamingOverlayExperienceManager@GamingOverlay@Internal@Windows@@@WRL@Microsoft@@@Details@12@@Z
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall GamingAudio::AppList::HandleSessionItemSimpleVolumeChanged(GamingAudio::AppList *this, unsigned int a2)
+{
+  int v3; // eax
+  int v4; // eax
+  struct IInspectable *v5; // [rsp+20h] [rbp-18h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+
+  v5 = 0LL;
+  v3 = Microsoft::WRL::WeakRef::As<Windows::Internal::GamingOverlay::IGamingOverlayExperienceManager>(
+         (GamingAudio::AppList *)((char *)this + 104),
+         &v5);
+  if ( v3 < 0 )
+  {
+    wil::details::in1diag3::_Log_Hr(
+      retaddr,
+      899LL,
+      (__int64)"pcshell\\twinui\\gamingoverlayexperiencemanager\\lib\\Audio.cpp",
+      (const char *)(unsigned int)v3);
+  }
+  if ( v5 )
+  {
+    v4 = ((__int64 (__fastcall *)(struct IInspectable *, _QWORD))v5->lpVtbl[8].AddRef)(v5, a2);
+    if ( v4 < 0 )
+    {
+      wil::details::in1diag3::_Log_Hr(
+        retaddr,
+        902LL,
+        (__int64)"pcshell\\twinui\\gamingoverlayexperiencemanager\\lib\\Audio.cpp",
+        (const char *)(unsigned int)v4);
+    }
+  }
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v5);
+}

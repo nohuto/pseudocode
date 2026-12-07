@@ -1,0 +1,15 @@
+/*
+ * XREFs of _SnapAccessibilityHelpers::HandleWinShiftHotKeyNarratorAnnouncementsAsync$_ResumeCoro$1_::_1_::dtor$3
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$ComPtr@UIPackage@StateRepository@Internal@Windows@@@WRL@Microsoft@@QEAA@XZ
+ */
+
+void __fastcall SnapAccessibilityHelpers::HandleWinShiftHotKeyNarratorAnnouncementsAsync__ResumeCoro_1_::_1_::dtor_3(
+        __int64 a1,
+        __int64 a2)
+{
+  *(_QWORD *)(a2 + 200) = *(_QWORD *)(a2 + 104) + 56LL;
+  Microsoft::WRL::ComPtr<Windows::Internal::StateRepository::IPackage>::~ComPtr<Windows::Internal::StateRepository::IPackage>(*(__int64 **)(a2 + 200));
+}

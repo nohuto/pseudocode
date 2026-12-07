@@ -1,0 +1,233 @@
+/*
+ * XREFs of ?_ReapplyUserAssociationsXml@@YAJPEAUIStream@@W4ASSOC_MAKE_DEFAULT_FLAGS@@H@Z
+ * Callers:
+ *     ?_ExpandFilePathAndReapply@CDefaultAssociationsProfileHandler@@AEAAJH@Z
+ * Callees:
+ *     ??$StopWithResult@KPEBGPEBG@SetDefaultProgramLogOn@OpenWithTelemetry@@QEAAXJ$$QEAK$$QEAPEBG1@Z
+ *     ??0?$ActivityBase@VOpenWithLogging@@$00$0EAAAAAAAAAAA@$04$0IAA@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA@PEBD_N@Z
+ *     ??1?$CSimplePointerArrayCoTaskMem@UAssociationFileElement@@V?$CSimpleArrayStandardCompareHelper@PEAUAssociationFileElement@@@@@@QEAA@XZ
+ *     ??1SetDefaultProgramLogOn@OpenWithTelemetry@@QEAA@XZ
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ
+ *     ?_Initialize@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAJPEBG_K@Z
+ *     ?ConcatFormat@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@QEAAJPEBGZZ
+ *     ?GetUserAssociationChoice@@YAJW4UCTYPE@@PEBGW4UserChoiceFlags@@PEAPEAG@Z
+ *     ?IsFileExtension@@YAHPEBG@Z
+ *     ?IsGeneratedProgId@@YA_NPEBG@Z
+ *     ?IsProgIdInList@@YA_NPEBG0@Z
+ *     ?LoadDefaultAssociationsXml@@YAJPEAUIStream@@AEAV?$CSimplePointerArrayCoTaskMem@UAssociationFileElement@@V?$CSimpleArrayStandardCompareHelper@PEAUAssociationFileElement@@@@@@PEAK@Z
+ *     ?LogAppDefaultInfo@@YAJPEBGZZ
+ *     ?RemoveAll@?$CTSimpleArray@PEAUIImeCompatibleChangedSink@@$0PPPPPPPO@V?$CTPolicyCoTaskMem@PEAUIImeCompatibleChangedSink@@@@V?$CSimpleArrayStandardCompareHelper@PEAUIImeCompatibleChangedSink@@@@V?$CSimpleArrayStandardMergeHelper@PEAUIImeCompatibleChangedSink@@@@@@QEAAXXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?s_AdjustPromptCount@CAssocHandler@@SAXPEBG0W4PromptAdjustment@1@W4ASSOC_FILTER@@@Z
+ *     ?StartActivity@SetDefaultProgramLogOn@OpenWithTelemetry@@QEAAXXZ
+ *     __security_check_cookie
+ *     TestHook_ShouldUseAltProgId
+ *     UserAssocSet
+ */
+
+// Hidden C++ exception states: #wind=10
+__int64 __fastcall _ReapplyUserAssociationsXml(__int64 a1, int a2, int a3)
+{
+  unsigned __int64 v3; // rdi
+  int v4; // eax
+  unsigned int v5; // ebx
+  int v6; // eax
+  int v7; // eax
+  __int64 v8; // rdx
+  __int64 v9; // r15
+  __int64 v10; // r13
+  __int64 v11; // rsi
+  int v12; // ebx
+  int UserAssociationChoice; // eax
+  BYTE *v14; // rbx
+  PCWSTR v15; // rdx
+  __int64 v16; // r8
+  int v17; // eax
+  int v18; // eax
+  char ShouldUseAltProgId; // [rsp+30h] [rbp-D0h]
+  int v21; // [rsp+34h] [rbp-CCh] BYREF
+  const unsigned __int16 *v22; // [rsp+38h] [rbp-C8h] BYREF
+  const unsigned __int16 *v23; // [rsp+40h] [rbp-C0h] BYREF
+  PCWSTR pszSrch; // [rsp+48h] [rbp-B8h] BYREF
+  __int64 v25; // [rsp+50h] [rbp-B0h]
+  __int64 v26; // [rsp+58h] [rbp-A8h]
+  _QWORD v27[3]; // [rsp+60h] [rbp-A0h] BYREF
+  _QWORD v28[3]; // [rsp+78h] [rbp-88h] BYREF
+  __int64 v29; // [rsp+90h] [rbp-70h] BYREF
+  unsigned __int64 v30; // [rsp+98h] [rbp-68h]
+  __int64 v31; // [rsp+A0h] [rbp-60h]
+  __int64 v32; // [rsp+A8h] [rbp-58h]
+  volatile signed __int32 *v33[40]; // [rsp+B0h] [rbp-50h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+228h] [rbp+128h]
+
+  LODWORD(v22) = a3;
+  v21 = a2;
+  v3 = 0LL;
+  v29 = 0LL;
+  v30 = 0LL;
+  v31 = 0LL;
+  v32 = 0LL;
+  v4 = LoadDefaultAssociationsXml(a1, &v29, 0LL);
+  v5 = v4;
+  if ( v4 < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      1045LL,
+      (__int64)"onecoreuap\\internal\\shell\\inc\\private\\SharedStorageSources\\DefaultAssociations.cpp",
+      (const char *)(unsigned int)v4);
+    goto LABEL_29;
+  }
+  wil::ActivityBase<OpenWithLogging,1,70368744177664,5,2048,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<OpenWithLogging,1,70368744177664,5,2048,_TlgReflectorTag_Param0IsProviderType>(
+    (struct wil::details::IFailureCallback *)v33,
+    (__int64)"SetDefaultProgramLogOn");
+  v33[0] = (volatile signed __int32 *)&OpenWithTelemetry::SetDefaultProgramLogOn::`vftable';
+  OpenWithTelemetry::SetDefaultProgramLogOn::StartActivity((OpenWithTelemetry::SetDefaultProgramLogOn *)v33);
+  memset(v27, 0, sizeof(v27));
+  v6 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
+         (__int64)v27,
+         &pszStart,
+         0xFFFFFFFFFFFFFFFFuLL);
+  v5 = v6;
+  if ( v6 < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      1049LL,
+      (__int64)"onecoreuap\\internal\\shell\\inc\\private\\SharedStorageSources\\DefaultAssociations.cpp",
+      (const char *)(unsigned int)v6);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v27);
+    goto LABEL_28;
+  }
+  memset(v28, 0, sizeof(v28));
+  v7 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
+         (__int64)v28,
+         &pszStart,
+         0xFFFFFFFFFFFFFFFFuLL);
+  v5 = v7;
+  if ( v7 < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      1051LL,
+      (__int64)"onecoreuap\\internal\\shell\\inc\\private\\SharedStorageSources\\DefaultAssociations.cpp",
+      (const char *)(unsigned int)v7);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v28);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v27);
+    goto LABEL_28;
+  }
+  ShouldUseAltProgId = TestHook_ShouldUseAltProgId();
+  v9 = 0LL;
+  v10 = v29;
+  if ( !v30 )
+  {
+LABEL_23:
+    v22 = (const unsigned __int16 *)v27[0];
+    v23 = (const unsigned __int16 *)v28[0];
+    v21 = 2;
+    OpenWithTelemetry::SetDefaultProgramLogOn::StopWithResult<unsigned long,unsigned short const *,unsigned short const *>(
+      (OpenWithTelemetry::SetDefaultProgramLogOn *)v33,
+      v8,
+      (RTL_SRWLOCK *)&v21,
+      &v23,
+      &v22);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v28);
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v27);
+    OpenWithTelemetry::SetDefaultProgramLogOn::~SetDefaultProgramLogOn(v33);
+    if ( v30 )
+    {
+      do
+      {
+        CoTaskMemFree(*(LPVOID *)(v10 + 8 * v3++));
+      }
+      while ( v3 < v30 );
+    }
+    CTSimpleArray<IImeCompatibleChangedSink *,4294967294,CTPolicyCoTaskMem<IImeCompatibleChangedSink *>,CSimpleArrayStandardCompareHelper<IImeCompatibleChangedSink *>,CSimpleArrayStandardMergeHelper<IImeCompatibleChangedSink *>>::RemoveAll((__int64)&v29);
+    CTSimpleArray<IImeCompatibleChangedSink *,4294967294,CTPolicyCoTaskMem<IImeCompatibleChangedSink *>,CSimpleArrayStandardCompareHelper<IImeCompatibleChangedSink *>,CSimpleArrayStandardMergeHelper<IImeCompatibleChangedSink *>>::RemoveAll((__int64)&v29);
+    return 0LL;
+  }
+  while ( 1 )
+  {
+    v11 = *(_QWORD *)(v10 + 8 * v9);
+    if ( !IsGeneratedProgId((const unsigned __int16 *)(v11 + 1040)) )
+    {
+      break;
+    }
+LABEL_22:
+    if ( ++v9 >= v30 )
+    {
+      goto LABEL_23;
+    }
+  }
+  pszSrch = 0LL;
+  v25 = 0LL;
+  v26 = 0LL;
+  v12 = IsFileExtension((const unsigned __int16 *)v11);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&pszSrch);
+  v25 = -1LL;
+  v26 = -1LL;
+  UserAssociationChoice = GetUserAssociationChoice(v12 == 0, (const unsigned __int16 *)v11, 1u, (void **)&pszSrch);
+  if ( UserAssociationChoice != -2147023741
+    && UserAssociationChoice != -2147024894
+    && (UserAssociationChoice < 0 || (int)v22 > *(_DWORD *)(v11 + 1120)
+                                  || !IsProgIdInList(pszSrch, (PCWSTR)(v11 + 1124))) )
+  {
+LABEL_21:
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&pszSrch);
+    goto LABEL_22;
+  }
+  v14 = (BYTE *)(v11 + 1906);
+  if ( !*(_WORD *)(v11 + 1906) || !ShouldUseAltProgId )
+  {
+    v14 = (BYTE *)(v11 + 1040);
+  }
+  v15 = &pszStart;
+  if ( pszSrch )
+  {
+    v15 = pszSrch;
+  }
+  LogAppDefaultInfo(L"AppDefaults-Logon-UpgradeDefault: current=%s, new=%s", v15, v14);
+  UserAssocSet(2, (WCHAR *)v11, v14, v21);
+  CAssocHandler::s_AdjustPromptCount((WCHAR *)v11, 0LL, v16, ASSOC_FILTER_NONE);
+  v17 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::ConcatFormat(
+          v27,
+          L"%s%s",
+          v14,
+          L";");
+  v5 = v17;
+  if ( v17 >= 0 )
+  {
+    v18 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::ConcatFormat(
+            v28,
+            L"%s%s",
+            v11,
+            L";");
+    v5 = v18;
+    if ( v18 < 0 )
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        1072LL,
+        (__int64)"onecoreuap\\internal\\shell\\inc\\private\\SharedStorageSources\\DefaultAssociations.cpp",
+        (const char *)(unsigned int)v18);
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&pszSrch);
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v28);
+      Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v27);
+      goto LABEL_28;
+    }
+    goto LABEL_21;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    1071LL,
+    (__int64)"onecoreuap\\internal\\shell\\inc\\private\\SharedStorageSources\\DefaultAssociations.cpp",
+    (const char *)(unsigned int)v17);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)&pszSrch);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v28);
+  Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v27);
+LABEL_28:
+  OpenWithTelemetry::SetDefaultProgramLogOn::~SetDefaultProgramLogOn(v33);
+LABEL_29:
+  CSimplePointerArrayCoTaskMem<AssociationFileElement,CSimpleArrayStandardCompareHelper<AssociationFileElement *>>::~CSimplePointerArrayCoTaskMem<AssociationFileElement,CSimpleArrayStandardCompareHelper<AssociationFileElement *>>(&v29);
+  return v5;
+}

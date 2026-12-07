@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?Exec@CDefView@@UEAAJPEBU_GUID@@KKPEAUtagVARIANT@@1@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_Exec@CDefView@@AEAAJPEBU_GUID@@KKPEAUtagVARIANT@@1@Z
+ *     ?Release@CDefView@@UEAAKXZ
+ */
+
+__int64 __fastcall CDefView::Exec(
+        CDefView *this,
+        struct _GUID *a2,
+        int a3,
+        unsigned int a4,
+        struct tagVARIANT *a5,
+        struct tagVARIANT *a6)
+{
+  CDefView *v6; // rdi
+  unsigned int v7; // ebx
+  struct tagVARIANT *v9; // [rsp+20h] [rbp-18h]
+
+  _InterlockedIncrement((volatile signed __int32 *)this + 115);
+  v6 = (CDefView *)((char *)this - 56);
+  v7 = CDefView::_Exec((CDefView *)((char *)this - 56), a2, a3, a4, v9, a6);
+  CDefView::Release(v6);
+  return v7;
+}

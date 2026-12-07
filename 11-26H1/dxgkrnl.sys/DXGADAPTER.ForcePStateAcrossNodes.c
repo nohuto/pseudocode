@@ -1,0 +1,17 @@
+/*
+ * XREFs of ?ForcePStateAcrossNodes@DXGADAPTER@@QEAAXI@Z
+ * Callers:
+ *     ?DxgkDrtTestEscape@@YAJPEAVDXGADAPTER@@PEAU_D3DKMT_DRT_ESCAPE_HEAD@@PEAVCOREADAPTERACCESS@@@Z
+ * Callees:
+ *     ?ForcePState@DXGPOWERSTATISTICSTRANSITIONENGINE@@QEAAXI@Z
+ */
+
+void __fastcall DXGADAPTER::ForcePStateAcrossNodes(DXGADAPTER *this, unsigned __int32 a2)
+{
+  unsigned int i; // ebx
+
+  for ( i = 0; i < *((_DWORD *)this + 1136); ++i )
+  {
+    DXGPOWERSTATISTICSTRANSITIONENGINE::ForcePState((KSPIN_LOCK *)(*((_QWORD *)this + 567) + 136LL + 248LL * i), a2);
+  }
+}

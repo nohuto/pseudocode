@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?GetAllVolumes@CServerAudioSessionControl@@UEAAJIPEAM@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     WPP_SF_S
+ */
+
+__int64 __fastcall CServerAudioSessionControl::GetAllVolumes(
+        CServerAudioSessionControl *this,
+        unsigned int a2,
+        float *a3)
+{
+  if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control
+    && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
+    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  {
+    WPP_SF_S(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x23u, (__int64)&WPP_107d044d66f03ac8dbb72b876c94cd4d_Traceguids, 0LL);
+  }
+  return (*(__int64 (__fastcall **)(_QWORD, _QWORD, float *))(**((_QWORD **)this + 9) + 336LL))(
+           *((_QWORD *)this + 9),
+           a2,
+           a3);
+}

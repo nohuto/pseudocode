@@ -1,0 +1,63 @@
+/*
+ * XREFs of ?Release@?$ProcessLocalStorageData@UProcessLocalData@details_abi@wil@@@details_abi@wil@@QEAAXXZ
+ * Callers:
+ *     wil::details::_dynamic_atexit_destructor_for__g_processLocalData__
+ * Callees:
+ *     ??1?$ProcessLocalStorageData@UProcessLocalData@details_abi@wil@@@details_abi@wil@@QEAA@XZ
+ *     ?_FailFast_Unexpected@in1diag3@details@wil@@YAXPEAXIPEBD@Z
+ *     ?Destroy@SemaphoreValue@details_abi@wil@@QEAAXXZ
+ *     ?ProcessShutdownInProgress@wil@@YA_NXZ
+ *     ?ReleaseMutex@details@wil@@YAXPEAX@Z
+ *     ?reset@?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@_E$1?ReleaseMutex@details@wil@@YAX0@ZU?$integral_constant@_K$01@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@QEAAXPEAX@Z
+ */
+
+void __fastcall wil::details_abi::ProcessLocalStorageData<wil::details_abi::ProcessLocalData>::Release(__int64 lpMem)
+{
+  void *v2; // rdi
+  DWORD v3; // eax
+  void *v4; // rdx
+  const char *v5; // r9
+  int v6; // eax
+  HANDLE ProcessHeap; // rax
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  wil::details *v9; // [rsp+38h] [rbp+10h] BYREF
+
+  if ( wil::ProcessShutdownInProgress((wil *)lpMem) )
+  {
+    --*(_DWORD *)lpMem;
+  }
+  else
+  {
+    v2 = *(void **)(lpMem + 8);
+    v3 = WaitForSingleObjectEx(v2, 0xFFFFFFFF, 0);
+    if ( v3 == 258 )
+    {
+      v2 = 0LL;
+    }
+    else if ( (v3 & 0xFFFFFF7F) != 0 )
+    {
+      wil::details::in1diag3::_FailFast_Unexpected(
+        retaddr,
+        3127LL,
+        (__int64)"onecore\\internal\\sdk\\inc\\wil\\opensource/wil/resource.h",
+        v5);
+    }
+    v6 = *(_DWORD *)lpMem - 1;
+    v9 = (wil::details *)v2;
+    *(_DWORD *)lpMem = v6;
+    if ( !*(_DWORD *)lpMem )
+    {
+      wil::details_abi::SemaphoreValue::Destroy((wil::details **)(lpMem + 16));
+      _reset___unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_ReleaseMutex_details_wil__YAX0_ZU__integral_constant__K_01_wistd__PEAXPEAX_0A___T_details_wil___details_wil__QEAAXPEAX_Z(
+        &v9,
+        0LL);
+      wil::details_abi::ProcessLocalStorageData<wil::details_abi::ProcessLocalData>::~ProcessLocalStorageData<wil::details_abi::ProcessLocalData>(lpMem);
+      ProcessHeap = GetProcessHeap();
+      HeapFree(ProcessHeap, 0, (LPVOID)lpMem);
+    }
+    if ( v9 )
+    {
+      wil::details::ReleaseMutex(v9, v4);
+    }
+  }
+}

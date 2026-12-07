@@ -1,0 +1,42 @@
+/*
+ * XREFs of ??1MONITOR_REF_LOCK_ACCESSOR@@QEAA@XZ
+ * Callers:
+ *     ?_CreatePhysicalMonitor@MONITOR_MGR@@QEAAJIPEAU_DEVICE_OBJECT@@EEAEAVMONITOR_REF_ACCESSOR@@PEAU_DXGK_CONNECTION_USB4_INFO@@PEAU_DXGK_DISPLAY_SCENARIO_CONTEXT@@@Z
+ *     ?_CreateSimulatedMonitor@MONITOR_MGR@@QEAAJIW4_DMM_VIDPN_MONITOR_TYPE@@AEBVMONITOR_REF_ACCESSOR@@AEAV3@PEAU_DXGK_DISPLAY_SCENARIO_CONTEXT@@@Z
+ *     ?_EnableDisableMonitorInternal@MONITOR_MGR@@QEAAJIEW4MONITOR_EVENT@@_KPEAU_DXGK_DISPLAY_SCENARIO_CONTEXT@@PEA_N@Z
+ *     ?_HandlePowerOnInternal@USB4_POWERON_WORK_QUEUE@@QEAAXPEAUUSB4_POWERON_WORK_CONTEXT@@@Z
+ *     ?MonitorDisableMonitorVirtualModeSupport@@YAJPEAXIEPEAU_DXGK_DISPLAY_SCENARIO_CONTEXT@@@Z
+ *     ?MonitorEnableBoostRefreshRateEnabledByDefault@@YAJPEAXI_N@Z
+ *     ?MonitorEnableDisableHdr@@YAJPEAUHDXGMONITOR__@@_N@Z
+ *     ?MonitorEnableDisableWcg@@YAJPEAUHDXGMONITOR__@@_N@Z
+ *     ?MonitorGetSdrWhiteLevelWnfName@@YAJPEAUHDXGMONITOR__@@PEAK@Z
+ *     ?MonitorNotifyDeviceNodeReady@@YAJPEAXIPEAU_DEVICE_OBJECT@@@Z
+ *     ?MonitorSetAdvancedColorParams@@YAJPEAUHDXGMONITOR__@@PEAI111KKK@Z
+ *     ?MonitorSetAppOverride@@YAJPEAUHDXGMONITOR__@@U_GUID@@1I_K_NPEBU_UNICODE_STRING@@@Z
+ *     ?MonitorSetDefaultAdvancedColorParams@@YAJPEAUHDXGMONITOR__@@@Z
+ *     ?MonitorSetDriverColorimetryOverride@@YAJPEAXIAEBU_DXGK_COLORIMETRY@@@Z
+ *     ?MonitorSetExternalBrightnessPolicy@@YAJPEAUHDXGMONITOR__@@_N1@Z
+ *     ?MonitorSetHdrBrightnessPolicy@@YAJPEAUHDXGMONITOR__@@W4_DISPLAYCONFIG_HDR_BRIGHTNESS_MODE@@@Z
+ *     ?MonitorSetHdrFlavor@@YAJPEAUHDXGMONITOR__@@W4_DISPLAYCONFIG_HDR_FLAVOR@@@Z
+ *     ?MonitorSetLastWireformat@@YAJPEAXIT_D3DKMDT_WIRE_FORMAT_AND_PREFERENCE@@@Z
+ *     ?MonitorSetLastWireformatAndColorspace@@YAJPEAXIT_D3DKMDT_WIRE_FORMAT_AND_PREFERENCE@@W4_D3DDDI_OUTPUT_WIRE_COLOR_SPACE_TYPE@@@Z
+ *     ?MonitorSetPhysicalSizeOverride@@YAJPEAXIII@Z
+ *     ?MonitorSetScaleFactorOverride@@YAJPEAXII@Z
+ *     ?MonitorSetSDRWhiteLevel@@YAJPEAUHDXGMONITOR__@@K@Z
+ *     ?MonitorSetSDRWhiteLevelOverride@@YAJPEAXIK@Z
+ *     ?MonitorSetUsageClass@@YAJPEAXIW4_D3DKMT_DISPLAY_TARGET_USAGE@@PEAU_DXGK_DISPLAY_SCENARIO_CONTEXT@@@Z
+ *     ?RebuildMonitorModeListCacheHelper@@YAJPEAVDXGADAPTER@@IPEAU_DXGK_DISPLAY_SCENARIO_CONTEXT@@@Z
+ *     DpiPdoDispatchInternalIoctl
+ *     DpiPdoDispatchIoctl
+ * Callees:
+ *     ??1?$RESOURCE_LOCK@VDXGMONITOR@@@@QEAA@XZ
+ *     ?Release@?$RESOURCE_LOCK@VDXGMONITOR@@@@IEAAXXZ
+ *     ?Release@MONITOR_REF_ACCESSOR@@QEAAXXZ
+ */
+
+void __fastcall MONITOR_REF_LOCK_ACCESSOR::~MONITOR_REF_LOCK_ACCESSOR(MONITOR_REF_LOCK_ACCESSOR *this)
+{
+  RESOURCE_LOCK<DXGMONITOR>::Release((__int64 *)this);
+  MONITOR_REF_ACCESSOR::Release((MONITOR_REF_LOCK_ACCESSOR *)((char *)this + 8));
+  RESOURCE_LOCK<DXGMONITOR>::~RESOURCE_LOCK<DXGMONITOR>((__int64 *)this);
+}

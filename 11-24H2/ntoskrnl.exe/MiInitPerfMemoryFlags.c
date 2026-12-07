@@ -1,0 +1,13 @@
+/*
+ * XREFs of MiInitPerfMemoryFlags
+ * Callers:
+ *     MiDeleteVad
+ *     MiLogSectionCreate
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall MiInitPerfMemoryFlags(int a1, char a2)
+{
+  return (2 * (a2 & 0xF)) | (unsigned int)(a1 != 0);
+}

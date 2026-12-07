@@ -1,0 +1,182 @@
+/*
+ * XREFs of HUBPDO_ReturnDeviceConfigInfo
+ * Callers:
+ *     HUBPDO_EvtDeviceWdmIrpPreprocess
+ * Callees:
+ *     HUBID_BuildCompatibleID
+ *     HUBID_BuildHardwareID
+ *     HUBID_FreeID
+ *     memmove
+ *     memset
+ *     WPP_RECORDER_SF_
+ *     WPP_RECORDER_SF_d
+ *     WPP_RECORDER_SF_DD
+ */
+
+__int64 __fastcall HUBPDO_ReturnDeviceConfigInfo(__int64 a1, __int64 a2)
+{
+  __int64 v3; // rbx
+  USHORT v4; // r9
+  int v5; // edi
+  __int64 v6; // r9
+  int v7; // edx
+  __int64 v8; // rax
+  __int64 v9; // rsi
+  __int64 v10; // rsi
+  PVOID Pool2; // rax
+
+  v3 = *(_QWORD *)(*(_QWORD *)(a2 + 184) + 8LL);
+  if ( !v3 )
+  {
+    if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      return (unsigned int)-1073741811;
+    }
+    v4 = 19;
+LABEL_4:
+    WPP_RECORDER_SF_(
+      *(PVOID *)(*(_QWORD *)(*(_QWORD *)(a1 + 24) + 8LL) + 1432LL),
+      3u,
+      5u,
+      v4,
+      &WPP_89394142541e3c268d3f106ce98d6cb5_Traceguids);
+    return (unsigned int)-1073741811;
+  }
+  if ( *(_DWORD *)v3 != 1 )
+  {
+    if ( WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      return (unsigned int)-1073741811;
+    }
+    v4 = 20;
+    goto LABEL_4;
+  }
+  if ( *(_DWORD *)(v3 + 4) != 204 )
+  {
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      WPP_RECORDER_SF_DD(
+        *(PVOID *)(*(_QWORD *)(*(_QWORD *)(a1 + 24) + 8LL) + 1432LL),
+        3u,
+        5u,
+        0x15u,
+        &WPP_89394142541e3c268d3f106ce98d6cb5_Traceguids,
+        *(_DWORD *)(v3 + 4),
+        204);
+    }
+    return (unsigned int)-1073741789;
+  }
+  memset((void *)(v3 + 12), 0, 0xC0uLL);
+  *(_DWORD *)(v3 + 8) = 0;
+  v7 = 0;
+  *(_DWORD *)v3 = 1;
+  *(_DWORD *)(v3 + 4) = 204;
+  if ( (*(_DWORD *)(*(_QWORD *)(a1 + 16) + 2496LL) & 2) != 0 )
+  {
+    *(_DWORD *)(v3 + 8) = 1;
+    v7 = 1;
+  }
+  if ( *(_WORD *)(*(_QWORD *)(a1 + 16) + 2458LL) >= 0x200u )
+  {
+    *(_DWORD *)(v3 + 8) = 1;
+    v7 = 1;
+  }
+  if ( (*(_DWORD *)(*(_QWORD *)(a1 + 16) + 40LL) & 2) != 0 )
+  {
+    v7 |= 8u;
+    *(_DWORD *)(v3 + 8) = v7;
+  }
+  if ( (*(_DWORD *)(*(_QWORD *)(a1 + 16) + 40LL) & 2) != 0 )
+  {
+    v7 |= 4u;
+    *(_DWORD *)(v3 + 8) = v7;
+  }
+  if ( *(_DWORD *)(*(_QWORD *)(a1 + 16) + 256LL) == 2 )
+  {
+    v7 |= 2u;
+    *(_DWORD *)(v3 + 8) = v7;
+  }
+  if ( (*(_DWORD *)(*(_QWORD *)(a1 + 16) + 40LL) & 0x100) != 0 )
+  {
+    v7 |= 0x20u;
+    *(_DWORD *)(v3 + 8) = v7;
+  }
+  if ( !*(_BYTE *)(*(_QWORD *)(a1 + 16) + 240LL) )
+  {
+    v7 |= 0x10u;
+    *(_DWORD *)(v3 + 8) = v7;
+  }
+  if ( *(_DWORD *)(*(_QWORD *)(a1 + 16) + 92LL) == 100 )
+  {
+    *(_DWORD *)(v3 + 8) = v7 | 0x40;
+  }
+  if ( (*(_DWORD *)(*(_QWORD *)(a1 + 24) + 1632LL) & 1) != 0 )
+  {
+    *(_DWORD *)(v3 + 132) |= 1u;
+    v8 = *(_QWORD *)(a1 + 24);
+    *(_OWORD *)(v3 + 136) = *(_OWORD *)(v8 + 1664);
+    *(_OWORD *)(v3 + 152) = *(_OWORD *)(v8 + 1680);
+    *(_OWORD *)(v3 + 168) = *(_OWORD *)(v8 + 1696);
+    *(_OWORD *)(v3 + 184) = *(_OWORD *)(v8 + 1712);
+    *(_DWORD *)(v3 + 200) = *(_DWORD *)(v8 + 1728);
+  }
+  v5 = HUBID_BuildCompatibleID(*(_QWORD *)(a1 + 24), 0LL, (_OWORD *)(v3 + 28), v6);
+  if ( v5 < 0 )
+  {
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      WPP_RECORDER_SF_d(
+        *(PVOID *)(*(_QWORD *)(*(_QWORD *)(a1 + 24) + 8LL) + 1432LL),
+        3u,
+        5u,
+        0x16u,
+        &WPP_89394142541e3c268d3f106ce98d6cb5_Traceguids,
+        v5);
+    }
+    v9 = v3 + 12;
+LABEL_45:
+    HUBID_FreeID(v3 + 28);
+    HUBID_FreeID(v9);
+    HUBID_FreeID(v3 + 44);
+    return (unsigned int)v5;
+  }
+  v5 = HUBID_BuildHardwareID(*(_QWORD *)(a1 + 24), 0LL, (_OWORD *)(v3 + 12));
+  if ( v5 < 0 )
+  {
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      WPP_RECORDER_SF_d(
+        *(PVOID *)(*(_QWORD *)(*(_QWORD *)(a1 + 24) + 8LL) + 1432LL),
+        3u,
+        5u,
+        0x17u,
+        &WPP_89394142541e3c268d3f106ce98d6cb5_Traceguids,
+        v5);
+    }
+    v9 = v3 + 12;
+    goto LABEL_45;
+  }
+  v10 = *(_QWORD *)(a1 + 24) + 2160LL;
+  v5 = 0;
+  *(_OWORD *)(v3 + 44) = 0LL;
+  if ( *(_QWORD *)(v10 + 8) && *(_DWORD *)(v10 + 4) )
+  {
+    *(_OWORD *)(v3 + 44) = *(_OWORD *)v10;
+    Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, *(unsigned int *)(v10 + 4), 'd3HU');
+    *(_QWORD *)(v3 + 52) = Pool2;
+    if ( Pool2 )
+    {
+      memmove(Pool2, *(const void **)(v10 + 8), *(unsigned int *)(v10 + 4));
+    }
+    else
+    {
+      v5 = -1073741670;
+    }
+  }
+  v9 = v3 + 12;
+  if ( v5 < 0 )
+  {
+    goto LABEL_45;
+  }
+  return (unsigned int)v5;
+}

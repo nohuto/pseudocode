@@ -1,0 +1,14 @@
+/*
+ * XREFs of _SystemSettings::DataModel::ScreenTintTintTypeSetting::ScreenTintTintTypeSetting_::_1_::dtor$2
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$task@V?$cloud_store_data@USettings@BlueLightReduction@Data@Windows@@@wil@@@Concurrency@@QEAA@XZ
+ */
+
+void __fastcall SystemSettings::DataModel::ScreenTintTintTypeSetting::ScreenTintTintTypeSetting_::_1_::dtor_2(
+        __int64 a1,
+        __int64 a2)
+{
+  Concurrency::task<wil::cloud_store_data<Windows::Data::BlueLightReduction::Settings>>::~task<wil::cloud_store_data<Windows::Data::BlueLightReduction::Settings>>(*(_QWORD *)(a2 + 64) + 280LL);
+}

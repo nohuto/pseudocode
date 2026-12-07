@@ -1,0 +1,23 @@
+/*
+ * XREFs of NormalizationList__InsertTail
+ * Callers:
+ *     RtlpGetNormalization
+ * Callees:
+ *     <none>
+ */
+
+_QWORD *__fastcall NormalizationList__InsertTail(__int64 a1)
+{
+  _QWORD *result; // rax
+
+  result = off_140E08870;
+  if ( *off_140E08870 != (_UNKNOWN *)&NormalizationListHead )
+  {
+    __fastfail(3u);
+  }
+  *(_QWORD *)a1 = &NormalizationListHead;
+  *(_QWORD *)(a1 + 8) = result;
+  *result = a1;
+  off_140E08870 = (_UNKNOWN **)a1;
+  return result;
+}

@@ -1,0 +1,16 @@
+/*
+ * XREFs of pplx::_dynamic_atexit_destructor_for___M_Scheduler__
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_Decref@_Ref_count_base@std@@QEAAXXZ
+ */
+
+// Hidden C++ exception states: #wind=1
+void pplx::_dynamic_atexit_destructor_for___M_Scheduler__()
+{
+  if ( qword_18054B620 )
+  {
+    std::_Ref_count_base::_Decref(qword_18054B620);
+  }
+}

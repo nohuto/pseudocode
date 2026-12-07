@@ -1,0 +1,35 @@
+/*
+ * XREFs of Endpoint_UcxEvtEndpointStart
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall
+ */
+
+__int64 __fastcall Endpoint_UcxEvtEndpointStart(__int64 a1, __int64 a2)
+{
+  __int64 result; // rax
+  __int64 v3; // rbx
+  __int64 v4; // rsi
+  unsigned int i; // edi
+
+  result = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, void *))(WdfFunctions_01033 + 1616))(
+             WdfDriverGlobals,
+             a2,
+             off_140070068);
+  v3 = result;
+  if ( !*(_BYTE *)(result + 41) )
+  {
+    return (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, _QWORD))(WdfFunctions_01033 + 1232))(
+             WdfDriverGlobals,
+             *(_QWORD *)(*(_QWORD *)(result + 96) + 72LL));
+  }
+  v4 = *(_QWORD *)(result + 152);
+  for ( i = 1; i <= *(_DWORD *)(v4 + 8); ++i )
+  {
+    result = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, _QWORD))(WdfFunctions_01033 + 1232))(
+               WdfDriverGlobals,
+               *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v3 + 152) + 104LL * (i - 1) + 48) + 72LL));
+  }
+  return result;
+}

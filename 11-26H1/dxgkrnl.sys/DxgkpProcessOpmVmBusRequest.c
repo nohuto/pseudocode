@@ -1,0 +1,49 @@
+/*
+ * XREFs of ?DxgkpProcessOpmVmBusRequest@@YAJU_LUID@@IKPEAXK1PEAK@Z
+ * Callers:
+ *     ?VmBusOpmRequest@DXG_HOST_GLOBAL_VMBUS@@SAEPEAUDXGADAPTER_VMBUS_PACKET@@@Z
+ * Callees:
+ *     ??0DXGADAPTERSTOPRESETLOCKSHARED@@QEAA@PEAVDXGADAPTER@@E@Z
+ *     ??1DXGADAPTERSTOPRESETLOCKSHARED@@QEAA@XZ
+ *     ?Assign@DXGADAPTER_REFERENCE@@QEAAXPEAVDXGADAPTER@@@Z
+ *     ?AssignByLuid@DXGADAPTER_REFERENCE@@QEAA_NAEBU_LUID@@@Z
+ *     DpiProcessOpmVmBusRequest
+ */
+
+__int64 __fastcall DxgkpProcessOpmVmBusRequest(
+        struct _LUID a1,
+        int a2,
+        int a3,
+        __int64 a4,
+        unsigned int a5,
+        void **a6,
+        unsigned int *a7)
+{
+  ULONG LowPart; // ebx
+  __int64 v11; // rdx
+  unsigned int v12; // ebx
+  struct DXGADAPTER *v13; // rbx
+  struct DXGADAPTER *v15[2]; // [rsp+40h] [rbp-58h] BYREF
+  _BYTE v16[72]; // [rsp+50h] [rbp-48h] BYREF
+  struct _LUID v17; // [rsp+A0h] [rbp+8h] BYREF
+
+  v17 = a1;
+  v15[0] = 0LL;
+  LowPart = a1.LowPart;
+  if ( DXGADAPTER_REFERENCE::AssignByLuid((DXGADAPTER_REFERENCE *)v15, &v17) )
+  {
+    v13 = v15[0];
+    DXGADAPTERSTOPRESETLOCKSHARED::DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v16, v15[0], 1);
+    v12 = DpiProcessOpmVmBusRequest(*((_QWORD *)v13 + 27), a2, a3, a4, a5, a6, a7);
+    DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v16);
+  }
+  else
+  {
+    v11 = LowPart;
+    v12 = -1073741811;
+    WdLogSingleEntry3(3LL, v11, v17.HighPart, -1073741811LL);
+    WdLogGlobalForLineNumber = 1252;
+  }
+  DXGADAPTER_REFERENCE::Assign(v15, 0LL);
+  return v12;
+}

@@ -1,0 +1,123 @@
+/*
+ * XREFs of ?s_IsMachineUnsupported@CDesktopWatermark@@CA_NXZ
+ * Callers:
+ *     ?_CanDesktopUseSolidBackgroundColor@CDefView@@AEAAHXZ
+ *     ?_PaintDesktopWatermarkText@CDesktopBrowser@@IEAAXPEAUHWND__@@PEAUHDC__@@@Z
+ *     ?PaintMonitor@CWallpaperRenderer@@QEAAXIPEAUHWND__@@PEAUHMONITOR__@@1PEAUHDC__@@PEBUtagRECT@@33@Z
+ *     ?s_DesktopBuildPaint@CDesktopWatermark@@CAXPEAUHDC__@@PEBUtagRECT@@PEAUHFONT__@@_N@Z
+ *     ?s_WantWatermark@CDesktopWatermark@@SA_NXZ
+ * Callees:
+ *     ??1?$out_param_t@V?$unique_ptr@U_ITEMID_CHILD@@U?$function_deleter@P6AXPEAX@Z$1?CoTaskMemFree@@YAX0@Z@wil@@@wistd@@@details@wil@@QEAA@XZ
+ *     ?__private_IsEnabledPreCheck@?$FeatureImpl@U__WilFeatureTraits_Feature_UnsupportedHardwareNotification@@@details@wil@@QEAA_NW4ReportingKind@3@@Z
+ *     ?IsOS_OS_ANYSERVER@@YAHXZ
+ *     ?IsUnsupportedHardwareNotificationHiddenByFlightPolicy@Internal@Settings@@YA_NXZ
+ *     ?IsUnsupportedHardwareNotificationHiddenByPolicy@Internal@Settings@@YA_NXZ
+ *     ?reset@?$unique_ptr@U_ITEMID_CHILD@@U?$function_deleter@P6AXPEAX@Z$1?CoTaskMemFree@@YAX0@Z@wil@@@wistd@@QEAAXPEAU_ITEMID_CHILD@@@Z
+ *     ?SetCachedValueWithReason@UnsupportedHardwareNotificationCache@Internal@Settings@@QEAAXPEBG_N0@Z
+ *     ?TryGetValidCachedValue@UnsupportedHardwareNotificationCache@Internal@Settings@@QEAA_NPEBGAEA_N@Z
+ *     __security_check_cookie
+ */
+
+// Hidden C++ exception states: #wind=1 #try_helpers=1
+char CDesktopWatermark::s_IsMachineUnsupported(void)
+{
+  unsigned __int8 v0; // r14
+  const unsigned __int16 *v1; // rdx
+  Settings::Internal::UnsupportedHardwareNotificationCache *v2; // rcx
+  char v3; // si
+  const WCHAR *v5; // r15
+  int v6; // ebx
+  const unsigned __int16 *v7; // rdx
+  Settings::Internal::UnsupportedHardwareNotificationCache *v8; // rcx
+  const unsigned __int16 *v9; // rdx
+  unsigned __int64 v10; // r9
+  char *v11; // r8
+  __int64 v12; // rax
+  BYTE *v13; // r9
+  Settings::Internal *v14; // rcx
+  bool v15; // [rsp+20h] [rbp-D8h] BYREF
+  void **v16; // [rsp+28h] [rbp-D0h] BYREF
+  __int64 v17; // [rsp+30h] [rbp-C8h] BYREF
+  char v18; // [rsp+38h] [rbp-C0h]
+  void *v19[2]; // [rsp+40h] [rbp-B8h] BYREF
+  _OWORD v20[8]; // [rsp+50h] [rbp-A8h] BYREF
+  __int64 v21; // [rsp+D0h] [rbp-28h]
+
+  wil::details::FeatureImpl<__WilFeatureTraits_Feature_UnsupportedHardwareNotification>::__private_IsEnabledPreCheck(
+    (volatile signed __int32 *)&`wil::Feature<__WilFeatureTraits_Feature_UnsupportedHardwareNotification>::GetImpl'::`2'::impl,
+    0);
+  v0 = 0;
+  v15 = 0;
+  if ( (unsigned int)IsOS_OS_ANYSERVER() )
+  {
+    goto LABEL_2;
+  }
+  if ( Settings::Internal::UnsupportedHardwareNotificationCache::TryGetValidCachedValue(v2, v1, &v15) )
+  {
+    v0 = v15;
+LABEL_2:
+    v3 = 1;
+    goto LABEL_3;
+  }
+  v19[0] = 0LL;
+  v5 = &pszStart;
+  v16 = v19;
+  v17 = 0LL;
+  v3 = 1;
+  v18 = 1;
+  v6 = CheckHardwareRequirement((__int64)L"SV2", 0LL, (__int64)&v17);
+  v0 = v6 == 1;
+  v15 = v6 == 1;
+  wil::details::out_param_t<wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>((__int64)&v16);
+  if ( v6 == 1 )
+  {
+    v9 = 0LL;
+    v10 = *((_QWORD *)v19[0] + 17);
+    v11 = (char *)v19[0] + 144;
+    while ( (unsigned __int64)v9 < v10 )
+    {
+      v8 = (Settings::Internal::UnsupportedHardwareNotificationCache *)v20;
+      v20[0] = *(_OWORD *)v11;
+      v20[1] = *((_OWORD *)v11 + 1);
+      v20[2] = *((_OWORD *)v11 + 2);
+      v20[3] = *((_OWORD *)v11 + 3);
+      v20[4] = *((_OWORD *)v11 + 4);
+      v20[5] = *((_OWORD *)v11 + 5);
+      v20[6] = *((_OWORD *)v11 + 6);
+      v20[7] = *((_OWORD *)v11 + 7);
+      v21 = *((_QWORD *)v11 + 16);
+      if ( (_DWORD)v21 != HIDWORD(v21) )
+      {
+        v5 = (const WCHAR *)v20;
+        break;
+      }
+      v9 = (const unsigned __int16 *)((char *)v9 + 1);
+      v11 += 136;
+    }
+    v12 = -1LL;
+    do
+    {
+      ++v12;
+    }
+    while ( v5[v12] );
+    v13 = (BYTE *)v5;
+    if ( !v12 )
+    {
+      v13 = (BYTE *)L"Unknown";
+    }
+    Settings::Internal::UnsupportedHardwareNotificationCache::SetCachedValueWithReason(v8, v9, v0, v13);
+  }
+  else
+  {
+    Settings::Internal::UnsupportedHardwareNotificationCache::SetCachedValueWithReason(v8, v7, 0, (BYTE *)&pszStart);
+  }
+  wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(v19, 0LL);
+LABEL_3:
+  if ( !v0
+    || Settings::Internal::IsUnsupportedHardwareNotificationHiddenByFlightPolicy(v2)
+    || Settings::Internal::IsUnsupportedHardwareNotificationHiddenByPolicy(v14) )
+  {
+    return 0;
+  }
+  return v3;
+}

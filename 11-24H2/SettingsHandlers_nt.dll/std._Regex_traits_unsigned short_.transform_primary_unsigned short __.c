@@ -1,0 +1,54 @@
+/*
+ * XREFs of ??$transform_primary@PEAG@?$_Regex_traits@G@std@@QEBA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@1@PEAG0@Z
+ * Callers:
+ *     ?_Add_equiv@?$_Builder@PEBGGV?$regex_traits@G@std@@@std@@QEAAXPEBG0_J@Z
+ * Callees:
+ *     ??$_Construct_n@PEBGPEBG@?$vector@GV?$allocator@G@std@@@std@@AEAAX_K$$QEAPEBG1@Z
+ *     ??4?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAAAEAV01@$$QEAV01@@Z
+ *     ?_Tidy@?$vector@GV?$allocator@G@std@@@std@@AEAAXXZ
+ *     ?_Tidy_deallocate@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AEAAXXZ
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=2
+_QWORD *__fastcall std::_Regex_traits<unsigned short>::transform_primary<unsigned short *>(
+        __int64 *a1,
+        _QWORD *a2,
+        _BYTE *a3,
+        _BYTE *a4)
+{
+  __int128 v7; // [rsp+38h] [rbp-11h] BYREF
+  __int64 v8; // [rsp+48h] [rbp-1h]
+  _BYTE *v9; // [rsp+50h] [rbp+7h] BYREF
+  const void *v10[2]; // [rsp+58h] [rbp+Fh] BYREF
+  void *v11[4]; // [rsp+68h] [rbp+1Fh] BYREF
+
+  v10[1] = a2;
+  *(_OWORD *)a2 = 0LL;
+  a2[2] = 0LL;
+  a2[3] = 7LL;
+  *(_WORD *)a2 = 0;
+  if ( a3 != a4 )
+  {
+    v7 = 0LL;
+    v8 = 0LL;
+    v10[0] = a3;
+    v9 = a4;
+    std::vector<unsigned short>::_Construct_n<unsigned short const *,unsigned short const *>(
+      (void **)&v7,
+      (a4 - a3) >> 1,
+      v10,
+      &v9);
+    std::ctype<unsigned short>::tolower(a1[1], v7, v7 + 2 * ((__int64)(*((_QWORD *)&v7 + 1) - v7) >> 1));
+    (*(void (__fastcall **)(__int64, void **, _QWORD, __int64))(*(_QWORD *)*a1 + 32LL))(
+      *a1,
+      v11,
+      v7,
+      v7 + 2 * ((__int64)(*((_QWORD *)&v7 + 1) - v7) >> 1));
+    std::wstring::operator=((__int64)a2, (__int64)v11);
+    std::wstring::_Tidy_deallocate(v11);
+    std::vector<unsigned short>::_Tidy((__int64)&v7);
+  }
+  return a2;
+}

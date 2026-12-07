@@ -1,0 +1,16 @@
+/*
+ * XREFs of USBMidiOutStateChangePin
+ * Callers:
+ *     <none>
+ * Callees:
+ *     PinWaitForStarvation
+ */
+
+__int64 __fastcall USBMidiOutStateChangePin(__int64 a1, int a2, int a3)
+{
+  if ( a3 == 2 && a2 == 3 )
+  {
+    PinWaitForStarvation(a1);
+  }
+  return 0LL;
+}

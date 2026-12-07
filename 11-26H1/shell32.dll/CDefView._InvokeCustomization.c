@@ -1,0 +1,46 @@
+/*
+ * XREFs of ?_InvokeCustomization@CDefView@@AEAAHXZ
+ * Callers:
+ *     ?_OnCommand@CDefView@@AEAA_J_K_J@Z
+ * Callees:
+ *     ?_CachedIsCustomizable@CDefView@@AEAAHXZ
+ *     ?SaveViewState@CDefView@@UEAAJXZ
+ *     __security_check_cookie
+ *     LoadDialogTitle
+ */
+
+__int64 __fastcall CDefView::_InvokeCustomization(CDefView *this)
+{
+  unsigned int v3; // edi
+  __int64 v4; // rdx
+  __int64 v5; // rcx
+  SHELLEXECUTEINFOW pExecInfo; // [rsp+30h] [rbp-59h] BYREF
+  unsigned __int16 v7[28]; // [rsp+A0h] [rbp+17h] BYREF
+
+  if ( CDefView::_CachedIsCustomizable(this) )
+  {
+    v3 = 0;
+    CDefView::SaveViewState(this);
+    if ( (int)LoadDialogTitle(v5, v4, v7) >= 0 )
+    {
+      pExecInfo.hwnd = (HWND)*((_QWORD *)this + 89);
+      pExecInfo.cbSize = 112;
+      pExecInfo.lpVerb = L"properties";
+      pExecInfo.lpParameters = v7;
+      pExecInfo.lpIDList = (void *)*((_QWORD *)this + 101);
+      pExecInfo.fMask = 1048588;
+      pExecInfo.lpFile = 0LL;
+      pExecInfo.lpDirectory = 0LL;
+      *(_QWORD *)&pExecInfo.nShow = 1LL;
+      pExecInfo.hInstApp = 0LL;
+      memset(&pExecInfo.lpClass, 0, 40);
+      return ShellExecuteExW(&pExecInfo);
+    }
+    return v3;
+  }
+  else
+  {
+    ShellMessageBoxW(g_hinst, *((HWND *)this + 89), (LPCWSTR)0x194A, 0LL, 0x10030u);
+    return 0LL;
+  }
+}

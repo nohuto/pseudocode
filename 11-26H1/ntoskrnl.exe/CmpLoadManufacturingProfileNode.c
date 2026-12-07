@@ -1,0 +1,72 @@
+/*
+ * XREFs of CmpLoadManufacturingProfileNode
+ * Callers:
+ *     CmpLoadManufacturingProfileServicesNode
+ * Callees:
+ *     CmpFindSubKeyByName
+ *     CmpLoadManufacturingModeNode
+ *     HvpGetCellFlat
+ *     HvpGetCellPaged
+ *     HvpReleaseCellFlat
+ *     HvpReleaseCellPaged
+ *     RtlInitUnicodeStringEx
+ */
+
+bool __fastcall CmpLoadManufacturingProfileNode(
+        ULONG_PTR BugCheckParameter3,
+        unsigned int a2,
+        const WCHAR *a3,
+        unsigned __int64 *a4,
+        unsigned int *a5)
+{
+  unsigned int SubKeyByName; // edi
+  unsigned __int64 CellFlat; // rax
+  __int64 v11; // [rsp+20h] [rbp-28h] BYREF
+  UNICODE_STRING DestinationString; // [rsp+28h] [rbp-20h] BYREF
+  unsigned int v13; // [rsp+80h] [rbp+38h] BYREF
+  int v14; // [rsp+84h] [rbp+3Ch]
+
+  v11 = 0LL;
+  v13 = -1;
+  v14 = 0;
+  DestinationString = 0LL;
+  if ( !a3 || !CmpLoadManufacturingModeNode(BugCheckParameter3, a2, (unsigned __int64 *)&v11, &v13) )
+  {
+    return 0;
+  }
+  if ( RtlInitUnicodeStringEx(&DestinationString, a3) < 0 )
+  {
+    if ( (*(_BYTE *)(BugCheckParameter3 + 140) & 1) != 0 )
+    {
+      HvpReleaseCellFlat(BugCheckParameter3, (__int64)&v13);
+    }
+    else
+    {
+      HvpReleaseCellPaged(BugCheckParameter3, &v13);
+    }
+    return 0;
+  }
+  SubKeyByName = CmpFindSubKeyByName(BugCheckParameter3, v11, &DestinationString.Length);
+  if ( (*(_BYTE *)(BugCheckParameter3 + 140) & 1) != 0 )
+  {
+    HvpReleaseCellFlat(BugCheckParameter3, (__int64)&v13);
+  }
+  else
+  {
+    HvpReleaseCellPaged(BugCheckParameter3, &v13);
+  }
+  if ( SubKeyByName == -1 )
+  {
+    return 0;
+  }
+  if ( (*(_BYTE *)(BugCheckParameter3 + 140) & 1) != 0 )
+  {
+    CellFlat = HvpGetCellFlat(BugCheckParameter3, SubKeyByName, a5);
+  }
+  else
+  {
+    CellFlat = HvpGetCellPaged(BugCheckParameter3, SubKeyByName, a5);
+  }
+  *a4 = CellFlat;
+  return CellFlat != 0;
+}

@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??1CBarrierPage@@MEAA@XZ
+ * Callers:
+ *     ??_ECSearchOnlyLibraryPage@@UEAAPEAXI@Z
+ * Callees:
+ *     ??1CElementWithSite@@MEAA@XZ
+ */
+
+void __fastcall CBarrierPage::~CBarrierPage(CBarrierPage *this)
+{
+  *(_QWORD *)this = &CBarrierPage::`vftable'{for `DirectUI::Element'};
+  *((_QWORD *)this + 25) = &CEmptyLibraryPage::`vftable'{for `IUnknown'};
+  *((_QWORD *)this + 26) = &CBarrierPage::`vftable'{for `CElementWithSite'};
+  *((_QWORD *)this + 28) = &CSearchOnlyLibraryPage::`vftable'{for `IFrameNotificationClient'};
+  *((_QWORD *)this + 29) = &CBarrierPage::`vftable'{for `IFrameFocusHost'};
+  *((_QWORD *)this + 30) = &CEmptyLibraryPage::`vftable'{for `IDispatch'};
+  CElementWithSite::~CElementWithSite(this);
+}

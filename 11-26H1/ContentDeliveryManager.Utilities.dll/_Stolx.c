@@ -1,0 +1,82 @@
+/*
+ * XREFs of _Stolx
+ * Callers:
+ *     ?_Getint@?$time_get@_WV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@AEBAHAEAV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@2@0HHAEAHAEBV?$ctype@_W@2@@Z
+ *     ?_Getint@?$time_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@AEBAHAEAV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@0HHAEAHAEBV?$ctype@D@2@@Z
+ *     ?_Getint@?$time_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@AEBAHAEAV?$istreambuf_iterator@GU?$char_traits@G@std@@@2@0HHAEAHAEBV?$ctype@G@2@@Z
+ *     ?do_get@?$num_get@_WV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@_WU?$char_traits@_W@std@@@2@V32@0AEAVios_base@2@AEAHAEAJ@Z
+ *     ?do_get@?$num_get@DV?$istreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@DU?$char_traits@D@std@@@2@V32@0AEAVios_base@2@AEAHAEAJ@Z
+ *     ?do_get@?$num_get@GV?$istreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$istreambuf_iterator@GU?$char_traits@G@std@@@2@V32@0AEAVios_base@2@AEAHAEAJ@Z
+ * Callees:
+ *     _Stoulx
+ */
+
+__int64 __fastcall Stolx(char *a1, char **a2, unsigned int a3, _DWORD *a4)
+{
+  char **v4; // r14
+  char *v6; // rdi
+  int i; // ecx
+  char v10; // bl
+  unsigned int v11; // eax
+  unsigned int v12; // ecx
+  unsigned int v13; // esi
+  unsigned int v15; // eax
+  __int64 v16; // [rsp+20h] [rbp-28h] BYREF
+
+  v16 = 0LL;
+  v4 = (char **)&v16;
+  v6 = a1;
+  if ( a2 )
+  {
+    v4 = a2;
+  }
+  for ( i = (unsigned __int8)*a1; isspace(i); i = (unsigned __int8)*v6 )
+  {
+    ++v6;
+  }
+  v10 = *v6;
+  if ( *v6 == 45 || v10 == 43 )
+  {
+    ++v6;
+  }
+  else
+  {
+    v10 = 43;
+  }
+  v11 = Stoulx(v6, v4, a3, a4);
+  v12 = v11;
+  v13 = 0x7FFFFFFF;
+  if ( v6 == *v4 )
+  {
+    *v4 = a1;
+  }
+  else if ( a1 != *v4 )
+  {
+    goto LABEL_14;
+  }
+  if ( v11 )
+  {
+LABEL_18:
+    *_errno() = 34;
+    if ( a4 )
+    {
+      *a4 = 1;
+    }
+    if ( v10 == 45 )
+    {
+      return 0x80000000;
+    }
+    return v13;
+  }
+LABEL_14:
+  if ( v10 == 43 && v11 > 0x7FFFFFFF || v10 == 45 && v11 > 0x80000000 )
+  {
+    goto LABEL_18;
+  }
+  v15 = -v11;
+  if ( v10 == 45 )
+  {
+    return v15;
+  }
+  return v12;
+}

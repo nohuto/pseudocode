@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?_IsBadAttributeFile@CFilePropSheetPage@@AEAAHPEBG@Z
+ * Callers:
+ *     ?_ApplyFileAttributesRetainElevatedHelper@CFilePropSheetPage@@IEAAHPEBGPEAUHWND__@@PEAH@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CFilePropSheetPage::_IsBadAttributeFile(CFilePropSheetPage *this, const unsigned __int16 *a2)
+{
+  unsigned int v2; // ebx
+  LPCWSTR *v3; // rdi
+  const WCHAR *FileNameW; // rsi
+
+  v2 = 0;
+  v3 = (LPCWSTR *)off_1806245C0;
+  FileNameW = PathFindFileNameW(a2);
+  while ( v2 < 0xE )
+  {
+    if ( !StrCmpICW(*v3, FileNameW) )
+    {
+      return 1LL;
+    }
+    ++v2;
+    ++v3;
+  }
+  return 0LL;
+}

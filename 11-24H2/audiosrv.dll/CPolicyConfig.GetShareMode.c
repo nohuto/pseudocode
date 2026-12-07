@@ -1,0 +1,53 @@
+/*
+ * XREFs of ?GetShareMode@CPolicyConfig@@UEAAJPEBGPEAW4_DeviceShareMode@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$com_ptr_t@UIHolographicDisplay@Holographic@Graphics@Windows@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ
+ *     ?AudSrvTraceLoggingErrorHelper@@YAXPEBDIJ@Z
+ *     ?GetPropertyStoreProperty@CPolicyConfig@@SAJPEAUIMMDevice@@HAEBU_tagpropertykey@@PEAUtagPROPVARIANT@@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CPolicyConfig::GetShareMode(
+        CPolicyConfig *this,
+        const unsigned __int16 *a2,
+        enum _DeviceShareMode *a3)
+{
+  int PropertyStoreProperty; // ebx
+  PROPVARIANT pvar; // [rsp+20h] [rbp-28h] BYREF
+  struct IMMDevice *v7; // [rsp+58h] [rbp+10h] BYREF
+
+  v7 = 0LL;
+  memset(&pvar, 0, sizeof(pvar));
+  PropertyStoreProperty = ((__int64 (__fastcall *)(struct IMMDeviceEnumerator *, const unsigned __int16 *, struct IMMDevice **))g_DeviceEnumerator->lpVtbl->GetDevice)(
+                            g_DeviceEnumerator,
+                            a2,
+                            &v7);
+  if ( PropertyStoreProperty >= 0 )
+  {
+    PropertyStoreProperty = CPolicyConfig::GetPropertyStoreProperty(v7, 0, &PKEY_AudioEngine_ShareMode, &pvar);
+    if ( PropertyStoreProperty >= 0 )
+    {
+      if ( pvar.vt == 19 )
+      {
+        *(_DWORD *)a3 = pvar.lVal;
+      }
+      else if ( pvar.vt )
+      {
+        PropertyStoreProperty = -2147024809;
+      }
+      else
+      {
+        *(_DWORD *)a3 = 0;
+      }
+    }
+  }
+  PropVariantClear(&pvar);
+  if ( PropertyStoreProperty < 0 )
+  {
+    AudSrvTraceLoggingErrorHelper("CPolicyConfig::GetShareMode", 1258, PropertyStoreProperty);
+  }
+  wil::com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>::~com_ptr_t<Windows::Graphics::Holographic::IHolographicDisplay,wil::err_returncode_policy>((__int64 *)&v7);
+  return (unsigned int)PropertyStoreProperty;
+}

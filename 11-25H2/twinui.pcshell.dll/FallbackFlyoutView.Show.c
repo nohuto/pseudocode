@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?Show@FallbackFlyoutView@@UEAA?AUIAsyncAction@Foundation@Windows@winrt@@AEBURect@345@AEBW4TaskbarLocation@Shell@UI@WindowsUdk@5@_JAEBVCorrelationVector@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??2@YAPEAX_K@Z
+ *     FallbackFlyoutView::Show$_InitCoro$2
+ */
+
+winrt::impl::implements_delegate_base **__fastcall FallbackFlyoutView::Show(
+        __int64 a1,
+        winrt::impl::implements_delegate_base **a2,
+        __int64 a3,
+        __int64 a4,
+        __int64 a5,
+        __int64 a6)
+{
+  void *v10; // rax
+  int v12; // [rsp+138h] [rbp+10h] BYREF
+
+  v10 = operator new(208LL);
+  v12 = 0;
+  FallbackFlyoutView::Show__InitCoro_2(&v12, (__int64)v10 + 112, a2, a3, a4, a5, a6, a1);
+  return a2;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of VerifierIoRegisterDriverReinitialization
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall
+ */
+
+__int64 VerifierIoRegisterDriverReinitialization()
+{
+  return ((__int64 (*)(void))pXdvIoRegisterDriverReinitialization)();
+}

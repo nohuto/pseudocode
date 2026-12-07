@@ -1,0 +1,88 @@
+/*
+ * XREFs of PipLookupGroupName
+ * Callers:
+ *     IopInitializeBootDrivers
+ *     IopInitializeSystemDrivers
+ *     PipCheckDependencies
+ * Callees:
+ *     PipCreateEntry
+ *     RtlEqualUnicodeString
+ */
+
+_WORD *__fastcall PipLookupGroupName(UNICODE_STRING *String1, int a2)
+{
+  __int64 v2; // rbx
+  unsigned __int16 Length; // cx
+  _QWORD *v6; // r14
+  _WORD *result; // rax
+  __int64 v8; // rbp
+
+  v2 = IopGroupListHead;
+  if ( IopGroupListHead )
+  {
+    Length = String1->Length;
+    while ( 1 )
+    {
+      while ( Length >= *(_WORD *)(v2 + 32) )
+      {
+        if ( Length <= *(_WORD *)(v2 + 32) )
+        {
+          if ( RtlEqualUnicodeString(String1, (PCUNICODE_STRING)(v2 + 32), 1u) )
+          {
+            return (_WORD *)v2;
+          }
+          v8 = v2;
+          while ( *(_QWORD *)(v2 + 16) )
+          {
+            v2 = *(_QWORD *)(v2 + 16);
+            if ( RtlEqualUnicodeString(String1, (PCUNICODE_STRING)(v2 + 32), 1u) )
+            {
+              return (_WORD *)v2;
+            }
+            v8 = *(_QWORD *)(v8 + 16);
+          }
+          if ( a2 )
+          {
+            result = PipCreateEntry((const void **)String1);
+            *(_QWORD *)(v8 + 16) = result;
+            return result;
+          }
+          return 0LL;
+        }
+        v6 = (_QWORD *)(v2 + 8);
+        v2 = *(_QWORD *)(v2 + 8);
+        if ( !v2 )
+        {
+          if ( !a2 )
+          {
+            return 0LL;
+          }
+          result = PipCreateEntry((const void **)String1);
+          *v6 = result;
+          return result;
+        }
+      }
+      if ( !*(_QWORD *)v2 )
+      {
+        break;
+      }
+      v2 = *(_QWORD *)v2;
+    }
+    if ( !a2 )
+    {
+      return 0LL;
+    }
+    result = PipCreateEntry((const void **)String1);
+    *(_QWORD *)v2 = result;
+  }
+  else if ( a2 )
+  {
+    result = PipCreateEntry((const void **)String1);
+    IopGroupListHead = (__int64)result;
+  }
+  else
+  {
+    return 0LL;
+  }
+  return result;
+}

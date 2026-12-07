@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?make_string_tag@tson@@YA?AUansistring_tag@1@PEBD@Z
+ * Callers:
+ *     ??$?RAEAV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEADP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEADPEAD$0A@$$T@details@wil@@@details@wil@@@wil@@@output_archive@tson@@QEAAAEAV01@AEAV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEADP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEADPEAD$0A@$$T@details@wil@@@details@wil@@@wil@@@Z
+ *     ?save_nothrow@tson@@YAXAEAVoutput_archive@1@AEAUtest_flag@tip2@@@Z
+ *     ?serialize_data@?$shared_data@$0A@$0A@$00@details@tip2@@AEAAPEBDAEAVwrite_buffer@tson@@W4serialize_options@23@@Z
+ *     ?serialize_data@?$shared_data@$0A@$0A@$0A@@details@tip2@@AEAAPEBDAEAVwrite_buffer@tson@@W4serialize_options@23@@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall tson::make_string_tag(__int64 a1, __int64 a2)
+{
+  __int64 v2; // rax
+
+  *(_QWORD *)a1 = a2;
+  if ( a2 )
+  {
+    v2 = -1LL;
+    do
+    {
+      ++v2;
+    }
+    while ( *(_BYTE *)(a2 + v2) );
+  }
+  else
+  {
+    v2 = 0LL;
+  }
+  *(_QWORD *)(a1 + 8) = v2;
+  *(_BYTE *)(a1 + 16) = 0;
+  *(_DWORD *)(a1 + 17) = 0;
+  *(_WORD *)(a1 + 21) = 0;
+  *(_BYTE *)(a1 + 23) = 0;
+  return a1;
+}

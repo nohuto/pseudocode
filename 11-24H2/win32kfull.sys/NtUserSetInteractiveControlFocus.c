@@ -1,0 +1,64 @@
+/*
+ * XREFs of NtUserSetInteractiveControlFocus
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$Win32HM_LockIntoThread@$00@@YAXPEAUtagTHREADINFO@@PEAU_HEAD@@PEAU_Win32HMThreadLockItem@@@Z
+ *     ??0CDisableILCheckAuto@@QEAA@XZ
+ *     ??1?$Win32HMThreadLock@UtagCURSOR@@@@QEAA@XZ
+ *     ??1CDisableILCheckAuto@@QEAA@XZ
+ *     ?Instance@InteractiveControlManager@@SAPEAV1@XZ
+ *     ?SetDeviceFocus@InteractiveControlManager@@QEAAJKW4tagINTERACTIVECTRL_PROMOTION_TYPE@@PEAUtagWND@@@Z
+ *     IsShellProcess
+ */
+
+unsigned __int64 __fastcall NtUserSetInteractiveControlFocus(unsigned __int16 a1, unsigned int a2, __int64 a3)
+{
+  __int64 v6; // rax
+  struct tagWND *v7; // rbx
+  __int64 v8; // rsi
+  __int64 v9; // rdx
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  __int64 v13; // rcx
+  struct InteractiveControlManager *v14; // rax
+  unsigned __int64 v15; // rbx
+  __int64 v16; // rdx
+  __int64 v17; // rdx
+  __int64 v18; // rcx
+  _BYTE v19[16]; // [rsp+20h] [rbp-28h] BYREF
+  ULONG_PTR BugCheckParameter3[3]; // [rsp+30h] [rbp-18h] BYREF
+
+  v6 = EnterCrit(0LL, 0LL);
+  v7 = 0LL;
+  v8 = v6;
+  if ( !a3 )
+  {
+    goto LABEL_7;
+  }
+  if ( (unsigned int)IsShellProcess(*(_QWORD *)(v6 + 464)) )
+  {
+    CDisableILCheckAuto::CDisableILCheckAuto((CDisableILCheckAuto *)v19, v9);
+    v7 = (struct tagWND *)ValidateHwnd(a3);
+    CDisableILCheckAuto::~CDisableILCheckAuto((CDisableILCheckAuto *)v19);
+  }
+  else
+  {
+    v7 = (struct tagWND *)ValidateHwnd(a3);
+  }
+  if ( v7 )
+  {
+LABEL_7:
+    Win32HM_LockIntoThread<1>(v8, (__int64)v7, (__int64 *)BugCheckParameter3);
+    v14 = InteractiveControlManager::Instance(v13);
+    v15 = (unsigned __int64)(unsigned int)~InteractiveControlManager::SetDeviceFocus((__int64)v14, a1, a2, v7) >> 31;
+    Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>((__int64 *)BugCheckParameter3, v16);
+    UserSessionSwitchLeaveCrit(v18, v17);
+    return v15;
+  }
+  else
+  {
+    UserSessionSwitchLeaveCrit(v11, v10);
+    return 0LL;
+  }
+}

@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?ResetComposeTop@CWindowNode@@AEAAXXZ
+ * Callers:
+ *     ?SetSpriteBitmap@CWindowNode@@AEAAJPEAVCGdiSpriteBitmap@@@Z
+ * Callees:
+ *     ??1CComposeTop@@QEAA@XZ
+ *     ??3@YAXPEAX_K@Z
+ *     ?GetDesktopTree@CVisual@@QEBAPEAVCDesktopTree@@XZ
+ */
+
+void __fastcall CWindowNode::ResetComposeTop(CWindowNode *this)
+{
+  struct CDesktopTree *DesktopTree; // rax
+  CComposeTop *v2; // rbx
+
+  DesktopTree = CVisual::GetDesktopTree(this);
+  if ( DesktopTree )
+  {
+    v2 = (CComposeTop *)*((_QWORD *)DesktopTree + 593);
+    *((_QWORD *)DesktopTree + 593) = 0LL;
+    if ( v2 )
+    {
+      CComposeTop::~CComposeTop(v2);
+      operator delete(v2);
+    }
+  }
+}

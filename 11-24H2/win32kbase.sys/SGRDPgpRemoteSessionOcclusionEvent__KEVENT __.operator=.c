@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??4?$SGRDPgpRemoteSessionOcclusionEvent@PEAU_KEVENT@@@@QEAAAEAPEAU_KEVENT@@AEBQEAU1@@Z
+ * Callers:
+ *     ?Win32kNtUserCleanupInternal@@YAXXZ
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall SGRDPgpRemoteSessionOcclusionEvent<_KEVENT *>::operator=(__int64 a1, __int64 *a2)
+{
+  __int64 v2; // rbx
+  __int64 v3; // rdx
+  __int64 v4; // rcx
+
+  v2 = *a2;
+  *(_QWORD *)(W32GetUserSessionState(a1, a2) + 56008) = v2;
+  return W32GetUserSessionState(v4, v3) + 56008;
+}

@@ -1,0 +1,32 @@
+/*
+ * XREFs of RtlpQueryPhysicalMemoryPolicy
+ * Callers:
+ *     RtlQueryResourcePolicy
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall RtlpQueryPhysicalMemoryPolicy(int *a1)
+{
+  int v2; // edx
+  _NT_PRODUCT_TYPE ProductType; // [rsp+38h] [rbp+10h] BYREF
+
+  if ( (_BYTE)RtlpUserPolicies )
+  {
+    v2 = (unsigned __int8)RtlpUserPolicies;
+  }
+  else if ( RtlGetNtProductType(&ProductType) && ProductType == NtProductWinNt )
+  {
+    v2 = 10;
+    if ( SharedUserData.NumberOfPhysicalPages > 0x83400 )
+    {
+      v2 = 20;
+    }
+  }
+  else
+  {
+    v2 = 20;
+  }
+  *a1 = v2;
+  return 0LL;
+}

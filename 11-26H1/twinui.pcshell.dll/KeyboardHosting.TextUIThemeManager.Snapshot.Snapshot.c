@@ -1,0 +1,162 @@
+/*
+ * XREFs of ??0Snapshot@TextUIThemeManager@KeyboardHosting@@QEAA@XZ
+ * Callers:
+ *     ??0TextUIThemeManager@KeyboardHosting@@QEAA@AEAUIShellPreferenceSink@1@@Z
+ *     ?ReadSnapshotFromRegistry@TextUIThemeManager@KeyboardHosting@@CA?AUSnapshot@12@XZ
+ * Callees:
+ *     <none>
+ */
+
+KeyboardHosting::TextUIThemeManager::Snapshot *__fastcall KeyboardHosting::TextUIThemeManager::Snapshot::Snapshot(
+        KeyboardHosting::TextUIThemeManager::Snapshot *this)
+{
+  KeyboardHosting::TextUIThemeManager::Snapshot *result; // rax
+
+  *((_BYTE *)this + 4) = 0;
+  *((_BYTE *)this + 12) = 0;
+  *((_BYTE *)this + 20) = 0;
+  *((_BYTE *)this + 28) = 0;
+  *((_BYTE *)this + 33) = 0;
+  *(_OWORD *)((char *)this + 40) = 0LL;
+  *((_QWORD *)this + 8) = 7LL;
+  *((_QWORD *)this + 7) = 0LL;
+  *((_WORD *)this + 20) = 0;
+  *(_OWORD *)((char *)this + 72) = 0LL;
+  *((_QWORD *)this + 11) = 0LL;
+  *((_QWORD *)this + 12) = 7LL;
+  *((_WORD *)this + 36) = 0;
+  *(_OWORD *)((char *)this + 104) = 0LL;
+  *((_QWORD *)this + 15) = 0LL;
+  *((_QWORD *)this + 16) = 7LL;
+  *((_WORD *)this + 52) = 0;
+  *(_OWORD *)((char *)this + 136) = 0LL;
+  *((_QWORD *)this + 19) = 0LL;
+  *((_QWORD *)this + 20) = 7LL;
+  *((_WORD *)this + 68) = 0;
+  *(_OWORD *)((char *)this + 168) = 0LL;
+  *((_QWORD *)this + 23) = 0LL;
+  *((_QWORD *)this + 24) = 7LL;
+  *((_WORD *)this + 84) = 0;
+  *(_OWORD *)((char *)this + 200) = 0LL;
+  *((_QWORD *)this + 27) = 0LL;
+  *((_QWORD *)this + 28) = 7LL;
+  *((_WORD *)this + 100) = 0;
+  *(_OWORD *)((char *)this + 232) = 0LL;
+  *((_QWORD *)this + 31) = 0LL;
+  *((_QWORD *)this + 32) = 7LL;
+  *((_WORD *)this + 116) = 0;
+  *(_OWORD *)((char *)this + 264) = 0LL;
+  *((_QWORD *)this + 35) = 0LL;
+  *((_QWORD *)this + 36) = 7LL;
+  *((_WORD *)this + 132) = 0;
+  *(_OWORD *)((char *)this + 296) = 0LL;
+  *((_QWORD *)this + 39) = 0LL;
+  *((_QWORD *)this + 40) = 7LL;
+  *((_WORD *)this + 148) = 0;
+  *(_OWORD *)((char *)this + 328) = 0LL;
+  *((_QWORD *)this + 43) = 0LL;
+  *((_QWORD *)this + 44) = 7LL;
+  *((_WORD *)this + 164) = 0;
+  *(_OWORD *)((char *)this + 360) = 0LL;
+  *((_QWORD *)this + 47) = 0LL;
+  *((_QWORD *)this + 48) = 7LL;
+  *((_WORD *)this + 180) = 0;
+  *(_OWORD *)((char *)this + 392) = 0LL;
+  *((_QWORD *)this + 51) = 0LL;
+  *((_QWORD *)this + 52) = 7LL;
+  *((_WORD *)this + 196) = 0;
+  *(_OWORD *)((char *)this + 424) = 0LL;
+  *((_QWORD *)this + 55) = 0LL;
+  *((_QWORD *)this + 56) = 7LL;
+  *((_WORD *)this + 212) = 0;
+  *(_OWORD *)((char *)this + 456) = 0LL;
+  *((_QWORD *)this + 59) = 0LL;
+  *((_QWORD *)this + 60) = 7LL;
+  *((_WORD *)this + 228) = 0;
+  *(_OWORD *)((char *)this + 488) = 0LL;
+  *((_QWORD *)this + 63) = 0LL;
+  *((_QWORD *)this + 64) = 7LL;
+  *((_WORD *)this + 244) = 0;
+  *(_OWORD *)((char *)this + 520) = 0LL;
+  *((_QWORD *)this + 67) = 0LL;
+  *((_QWORD *)this + 68) = 7LL;
+  *((_WORD *)this + 260) = 0;
+  *(_OWORD *)((char *)this + 552) = 0LL;
+  *((_QWORD *)this + 71) = 0LL;
+  *((_QWORD *)this + 72) = 7LL;
+  *((_WORD *)this + 276) = 0;
+  *(_OWORD *)((char *)this + 584) = 0LL;
+  *((_QWORD *)this + 75) = 0LL;
+  *((_QWORD *)this + 76) = 7LL;
+  *((_WORD *)this + 292) = 0;
+  *(_OWORD *)((char *)this + 616) = 0LL;
+  *((_QWORD *)this + 80) = 7LL;
+  *((_QWORD *)this + 79) = 0LL;
+  *((_WORD *)this + 308) = 0;
+  *(_OWORD *)((char *)this + 648) = 0LL;
+  *((_QWORD *)this + 84) = 7LL;
+  *((_QWORD *)this + 83) = 0LL;
+  *((_WORD *)this + 324) = 0;
+  *(_OWORD *)((char *)this + 680) = 0LL;
+  *((_QWORD *)this + 88) = 7LL;
+  *((_QWORD *)this + 87) = 0LL;
+  *((_WORD *)this + 340) = 0;
+  *(_OWORD *)((char *)this + 712) = 0LL;
+  *((_QWORD *)this + 92) = 7LL;
+  *((_QWORD *)this + 91) = 0LL;
+  *((_WORD *)this + 356) = 0;
+  *(_OWORD *)((char *)this + 744) = 0LL;
+  *((_QWORD *)this + 96) = 7LL;
+  *((_QWORD *)this + 95) = 0LL;
+  *((_WORD *)this + 372) = 0;
+  *(_OWORD *)((char *)this + 776) = 0LL;
+  *((_QWORD *)this + 100) = 7LL;
+  *((_QWORD *)this + 99) = 0LL;
+  *((_WORD *)this + 388) = 0;
+  *(_OWORD *)((char *)this + 808) = 0LL;
+  *((_QWORD *)this + 104) = 7LL;
+  *((_QWORD *)this + 103) = 0LL;
+  *((_WORD *)this + 404) = 0;
+  *(_OWORD *)((char *)this + 840) = 0LL;
+  *((_QWORD *)this + 108) = 7LL;
+  *((_QWORD *)this + 107) = 0LL;
+  *((_WORD *)this + 420) = 0;
+  *(_OWORD *)((char *)this + 872) = 0LL;
+  *((_QWORD *)this + 112) = 7LL;
+  *((_QWORD *)this + 111) = 0LL;
+  *((_WORD *)this + 436) = 0;
+  *(_OWORD *)((char *)this + 904) = 0LL;
+  *((_QWORD *)this + 116) = 7LL;
+  *((_QWORD *)this + 115) = 0LL;
+  *((_WORD *)this + 452) = 0;
+  *(_OWORD *)((char *)this + 936) = 0LL;
+  *((_QWORD *)this + 120) = 7LL;
+  *((_QWORD *)this + 119) = 0LL;
+  *((_WORD *)this + 468) = 0;
+  *(_OWORD *)((char *)this + 968) = 0LL;
+  *((_QWORD *)this + 124) = 7LL;
+  *((_QWORD *)this + 123) = 0LL;
+  *((_WORD *)this + 484) = 0;
+  *(_OWORD *)((char *)this + 1000) = 0LL;
+  *((_QWORD *)this + 128) = 7LL;
+  *((_QWORD *)this + 127) = 0LL;
+  *((_WORD *)this + 500) = 0;
+  *(_OWORD *)((char *)this + 1032) = 0LL;
+  *((_QWORD *)this + 132) = 7LL;
+  *((_QWORD *)this + 131) = 0LL;
+  *((_WORD *)this + 516) = 0;
+  *(_OWORD *)((char *)this + 1064) = 0LL;
+  *((_QWORD *)this + 136) = 7LL;
+  *((_QWORD *)this + 135) = 0LL;
+  *((_WORD *)this + 532) = 0;
+  *(_OWORD *)((char *)this + 1096) = 0LL;
+  *((_QWORD *)this + 140) = 7LL;
+  result = this;
+  *((_QWORD *)this + 139) = 0LL;
+  *((_WORD *)this + 548) = 0;
+  *((_BYTE *)this + 1136) = 0;
+  *((_BYTE *)this + 1148) = 0;
+  *((_BYTE *)this + 1160) = 0;
+  *((_BYTE *)this + 1166) = 0;
+  return result;
+}

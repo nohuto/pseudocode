@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?DxgkInvalidatePairedDeviceForStopCallBack@@YAJPEAVDXGADAPTER@@PEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0DXGADAPTERSTOPRESETLOCKSHARED@@QEAA@PEAVDXGADAPTER@@E@Z
+ *     ??1DXGADAPTERSTOPRESETLOCKSHARED@@QEAA@XZ
+ *     ?InvalidatePairedDeviceForStop@ADAPTER_RENDER@@QEAAXPEAVDXGADAPTER@@@Z
+ */
+
+__int64 __fastcall DxgkInvalidatePairedDeviceForStopCallBack(struct DXGADAPTER *const **a1, struct DXGADAPTER *a2)
+{
+  _BYTE v5[40]; // [rsp+20h] [rbp-28h] BYREF
+
+  DXGADAPTERSTOPRESETLOCKSHARED::DXGADAPTERSTOPRESETLOCKSHARED(
+    (DXGADAPTERSTOPRESETLOCKSHARED *)v5,
+    (struct DXGADAPTER *)a1,
+    1);
+  if ( *((_DWORD *)a1 + 50) == 1 && ((_DWORD)a1[378] & 8) == 0 )
+  {
+    ADAPTER_RENDER::InvalidatePairedDeviceForStop(a1[397], a2);
+  }
+  DXGADAPTERSTOPRESETLOCKSHARED::~DXGADAPTERSTOPRESETLOCKSHARED((DXGADAPTERSTOPRESETLOCKSHARED *)v5);
+  return 0LL;
+}

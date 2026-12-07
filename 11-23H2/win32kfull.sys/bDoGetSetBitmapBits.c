@@ -1,0 +1,149 @@
+/*
+ * XREFs of ?bDoGetSetBitmapBits@@YAHPEAU_SURFOBJ@@0H@Z
+ * Callers:
+ *     ?GreGetBitmapBitsInternal@@YAJPEAUHBITMAP__@@AEAV?$umptr_w@E@@PEAJ@Z
+ *     ?GreSetBitmapBitsInternal@@YAJPEAUHBITMAP__@@AEAV?$umptr_r@E@@PEAJ@Z
+ * Callees:
+ *     memmove
+ */
+
+__int64 __fastcall bDoGetSetBitmapBits(__int64 a1, __int64 a2, int a3)
+{
+  char *v5; // rsi
+  char *v6; // rdi
+  LONG v7; // r8d
+  unsigned int v8; // r12d
+  unsigned int v9; // ecx
+  unsigned int v10; // r9d
+  unsigned int v11; // ebx
+  char *v12; // rdi
+  unsigned int v13; // edx
+  int v14; // r14d
+  unsigned int v15; // ebx
+  char *v18; // rsi
+  LONG v19; // ecx
+  size_t v20; // rbx
+  char *v21; // r14
+  LONG v22; // r12d
+  unsigned int v23; // ecx
+  unsigned int v24; // r8d
+  unsigned int v25; // edi
+  char *v26; // r14
+  __int64 v27; // rdx
+  unsigned int v28; // r15d
+  unsigned int v29; // r15d
+  unsigned int v30; // edi
+  unsigned int v32; // r14d
+  _QWORD v33[3]; // [rsp+48h] [rbp-40h] BYREF
+  LONG v34; // [rsp+A0h] [rbp+18h]
+
+  if ( !a3 )
+  {
+    v33[0] = *(_QWORD *)(a1 + 24);
+    PDEVOBJ::vSync((__int64)v33, a1, 0LL, 0LL);
+    v5 = *(char **)(a2 + 48);
+    v6 = *(char **)(a1 + 56);
+    v7 = *(_DWORD *)(a1 + 64);
+    v34 = v7;
+    v8 = ((unsigned int)(*(_DWORD *)(a1 + 32) * *(_DWORD *)&gaulConvert[2 * *(unsigned int *)(a1 + 72)] + 15) >> 3) & 0x1FFFFFFE;
+    v9 = *(_DWORD *)(a1 + 36) * v8;
+    v10 = *(_DWORD *)(a2 + 64);
+    if ( (v10 & 0x80000000) != 0 || v10 >= v9 )
+    {
+      *(_DWORD *)(a2 + 40) = 0;
+    }
+    else
+    {
+      v11 = v9 - v10;
+      if ( *(_DWORD *)(a2 + 40) + v10 <= v9 )
+      {
+        v11 = *(_DWORD *)(a2 + 40);
+      }
+      *(_DWORD *)(a2 + 40) = v11;
+      v12 = &v6[v7 * (v10 / v8)];
+      v13 = v10 % v8;
+      if ( v10 % v8 )
+      {
+        v32 = v11;
+        if ( v8 - v13 < v11 )
+        {
+          v32 = v8 - v13;
+        }
+        memmove(&v12[v13], v5, v32);
+        v5 += v32;
+        v12 += v34;
+        v11 -= v32;
+      }
+      v14 = v11 / v8;
+      v15 = v11 % v8;
+      while ( 1 )
+      {
+        v33[1] = v8;
+        if ( !v14-- )
+        {
+          break;
+        }
+        memmove(v12, v5, v8);
+        v5 += v8;
+        v12 += v34;
+      }
+      if ( v15 )
+      {
+        memmove(v12, v5, v15);
+      }
+    }
+    return 1LL;
+  }
+  v33[0] = *(_QWORD *)(a2 + 24);
+  PDEVOBJ::vSync((__int64)v33, a2, 0LL, 0LL);
+  v18 = *(char **)(a1 + 48);
+  v19 = *(_DWORD *)(a2 + 36);
+  v20 = ((unsigned int)(*(_DWORD *)&gaulConvert[2 * *(unsigned int *)(a2 + 72)] * *(_DWORD *)(a2 + 32) + 15) >> 3) & 0x1FFFFFFE;
+  if ( !v18 )
+  {
+    *(_DWORD *)(a1 + 40) = v19 * v20;
+    return 1LL;
+  }
+  v21 = *(char **)(a2 + 56);
+  v22 = *(_DWORD *)(a2 + 64);
+  v23 = v20 * v19;
+  v24 = *(_DWORD *)(a1 + 64);
+  if ( (v24 & 0x80000000) == 0 && v24 < v23 )
+  {
+    v25 = v23 - v24;
+    if ( *(_DWORD *)(a1 + 40) + v24 <= v23 )
+    {
+      v25 = *(_DWORD *)(a1 + 40);
+    }
+    *(_DWORD *)(a1 + 40) = v25;
+    v26 = &v21[v22 * (v24 / (unsigned int)v20)];
+    v27 = v24 % (unsigned int)v20;
+    if ( v24 % (unsigned int)v20 )
+    {
+      v28 = v25;
+      if ( (int)v20 - (int)v27 < v25 )
+      {
+        v28 = v20 - v27;
+      }
+      memmove(v18, &v26[v27], v28);
+      v18 += v28;
+      v26 += v22;
+      v25 -= v28;
+    }
+    v29 = v25 / (unsigned int)v20;
+    v30 = v25 % (unsigned int)v20;
+    while ( v29-- )
+    {
+      memmove(v18, v26, v20);
+      v18 += v20;
+      v26 += v22;
+    }
+    if ( v30 )
+    {
+      memmove(v18, v26, v30);
+    }
+    return 1LL;
+  }
+  *(_DWORD *)(a1 + 40) = 0;
+  return 0LL;
+}

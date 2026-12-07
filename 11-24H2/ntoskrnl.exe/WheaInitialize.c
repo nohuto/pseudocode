@@ -1,0 +1,235 @@
+/*
+ * XREFs of WheaInitialize
+ * Callers:
+ *     IoInitSystemPreDrivers
+ * Callees:
+ *     _guard_dispatch_icall_no_overrides
+ *     ExfAcquirePushLockExclusiveEx
+ *     ExfTryToWakePushLock
+ *     ExGetPrmInterface
+ *     IoWMIRegistrationControl
+ *     KeAbPostRelease
+ *     KeAbPreAcquire
+ *     KeBugCheckEx
+ *     KeGetPrcb
+ *     KeLeaveCriticalRegion
+ *     memset_0
+ *     WheaInitializeRegChangeNotify
+ *     WheapCallErrorSourceInitialize
+ *     WheapCheckForAndReportErrorsFromPreviousSession
+ *     WheapCreatePerProcessorInfo
+ *     WheapInitializeErrorSourceTable
+ *     WheapInitializeEventing
+ *     WheapInitWnfCallbacks
+ *     WheapLoadPolicy
+ *     WheapLogInitEvent
+ *     WheapQueryPshedForErrorSources
+ */
+
+__int64 __fastcall WheaInitialize(__int64 a1, unsigned int a2)
+{
+  ULONG_PTR v2; // r12
+  int v4; // eax
+  int PerProcessorInfo; // eax
+  int v6; // eax
+  unsigned int *v7; // rbx
+  unsigned int k; // edi
+  int v9; // eax
+  __int64 v10; // rax
+  int v11; // eax
+  int v12; // eax
+  struct _KTHREAD *CurrentThread; // rax
+  __int64 *v14; // rax
+  __int64 *v15; // rbx
+  int v16; // eax
+  unsigned int i; // ebx
+  __int64 Prcb; // rax
+  __int64 j; // rbx
+  int v20; // eax
+  __int64 v31; // rbx
+  int v32; // r13d
+  bool v33; // zf
+  int v34; // eax
+  ULONG_PTR BugCheckParameter4; // [rsp+20h] [rbp-20h]
+  ULONG_PTR BugCheckParameter4a; // [rsp+20h] [rbp-20h]
+  unsigned int v38; // [rsp+88h] [rbp+48h] BYREF
+  PVOID Address; // [rsp+90h] [rbp+50h] BYREF
+  __int64 v40; // [rsp+98h] [rbp+58h] BYREF
+
+  v2 = a2;
+  Address = 0LL;
+  v40 = 0LL;
+  v38 = 0;
+  if ( a2 )
+  {
+    qword_140EFA1F8 = (__int64)&WheapPrevErrList;
+    WheapPrevErrList = (__int64)&WheapPrevErrList;
+    v11 = PshedInitialize(a1, (__int64)&v40);
+    if ( v11 < 0 )
+    {
+      KeBugCheckEx(0x122u, 3uLL, v11, 0LL, 0LL);
+    }
+    memset_0(&WheapWorkQueue, 0, 0x88uLL);
+    qword_140EFA208 = (__int64)&WheapWorkQueue;
+    qword_140EFA238 = (__int64)WheapWorkQueueDpcRoutine;
+    WheapWorkQueue = (__int64)&WheapWorkQueue;
+    qword_140EFA270 = (__int64)WheapWorkQueueWorkerRoutine;
+    qword_140EFA280 = (__int64)WheapProcessWorkQueueItem;
+    qword_140EFA210 = 0LL;
+    dword_140EFA220 = 275;
+    qword_140EFA240 = (__int64)&WheapWorkQueue;
+    qword_140EFA258 = 0LL;
+    qword_140EFA230 = 0LL;
+    qword_140EFA278 = (__int64)&WheapWorkQueue;
+    qword_140EFA260 = 0LL;
+    WheapInitWnfCallbacks();
+    v12 = WheapQueryPshedForErrorSources(&v38, &Address);
+    if ( v12 < 0 )
+    {
+      KeBugCheckEx(0x122u, 5uLL, v12, v2, 0LL);
+    }
+    CurrentThread = KeGetCurrentThread();
+    --CurrentThread->KernelApcDisable;
+    v14 = KeAbPreAcquire((__int64)&WheapConfigTableLock, 0LL, 0LL);
+    v15 = v14;
+    if ( _interlockedbittestandset64((volatile signed __int32 *)&WheapConfigTableLock, 0LL) )
+    {
+      ExfAcquirePushLockExclusiveEx(&WheapConfigTableLock, (char *)v14, (__int64)&WheapConfigTableLock);
+    }
+    if ( v15 )
+    {
+      *((_BYTE *)v15 + 10) = 1;
+    }
+    v16 = WheapInitializeErrorSourceTable(v38, (unsigned int *)Address);
+    if ( v16 < 0 )
+    {
+      KeBugCheckEx(0x122u, 7uLL, v16, 0LL, 0LL);
+    }
+    PshedFreeMemory(Address);
+    for ( i = 0;
+          i < (unsigned int)KeNumberProcessors_0;
+          *(_QWORD *)(*(_QWORD *)(Prcb + 35744) + 8LL) = &WheapErrorSourceTable )
+    {
+      Prcb = KeGetPrcb(i++);
+      **(_DWORD **)(Prcb + 35744) = v38;
+      *(_QWORD *)(*(_QWORD *)(Prcb + 35744) + 16LL) = &WheapWorkQueue;
+    }
+    for ( j = qword_140EEF120; (__int64 *)j != &qword_140EEF120; j = *(_QWORD *)j )
+    {
+      if ( *(_DWORD *)(j + 104) == 7 )
+      {
+        *(_DWORD *)(j + 108) = 2;
+        v20 = WheapCallErrorSourceInitialize(j, v2);
+        if ( v20 < 0 )
+        {
+          BugCheckParameter4 = *(int *)(j + 104);
+          *(_DWORD *)(j + 108) = 1;
+          KeBugCheckEx(0x122u, 6uLL, v20, v2, BugCheckParameter4);
+        }
+      }
+    }
+    if ( KeGetCurrentPrcb()->CpuVendor == 1 )
+    {
+      _RAX = 0x80000000LL;
+      __asm { cpuid }
+      if ( (unsigned int)_RAX >= 0x80000008 )
+      {
+        _RAX = 2147483656LL;
+        __asm { cpuid }
+        if ( (_RBX & 1) != 0 )
+        {
+          WheapClearPoisonSupported = 1;
+        }
+      }
+    }
+    if ( (*(_BYTE *)(*(_QWORD *)(a1 + 240) + 2648LL) & 4) == 0 && PshedIsSystemWheaEnabled() )
+    {
+      WheapCheckForAndReportErrorsFromPreviousSession();
+    }
+    v31 = qword_140EEF120;
+    v32 = 1;
+    while ( (__int64 *)v31 != &qword_140EEF120 )
+    {
+      v33 = *(_DWORD *)(v31 + 104) == 7;
+      *(_DWORD *)(v31 + 124) = v32;
+      if ( !v33 && !*(_BYTE *)(v31 + 88) && *(_DWORD *)(v31 + 108) == 1 )
+      {
+        *(_DWORD *)(v31 + 108) = 2;
+        v34 = WheapCallErrorSourceInitialize(v31, v2);
+        if ( v34 < 0 )
+        {
+          BugCheckParameter4a = *(int *)(v31 + 104);
+          *(_DWORD *)(v31 + 108) = 1;
+          KeBugCheckEx(0x122u, 6uLL, v34, v2, BugCheckParameter4a);
+        }
+      }
+      v31 = *(_QWORD *)v31;
+      ++v32;
+    }
+    if ( (int)ExGetPrmInterface(1, (__int64)&WheapPrmInterface) >= 0 )
+    {
+      WheapPrmInitialized = 1;
+    }
+    WheapLogInitEvent();
+    *(_QWORD *)&WheapDispatchPtr.Type = WheaWmiDispatch;
+    IoWMIRegistrationControl(&WheapDispatchPtr, 0x80000001);
+    WheaInitializeRegChangeNotify();
+    WheapInitializationComplete = 1;
+    if ( (_InterlockedExchangeAdd64((volatile signed __int64 *)&WheapConfigTableLock, 0xFFFFFFFFFFFFFFFFuLL) & 6) == 2 )
+    {
+      ExfTryToWakePushLock((volatile signed __int64 *)&WheapConfigTableLock);
+    }
+    KeAbPostRelease((ULONG_PTR)&WheapConfigTableLock);
+    KeLeaveCriticalRegion();
+  }
+  else
+  {
+    WheapStatus = 0LL;
+    dword_140EFA298 = 0;
+    WheapErrorRecordId = *(_QWORD *)&SharedUserData.SystemTime.LowPart;
+    WheapLoadPolicy();
+    if ( (*(_DWORD *)(*(_QWORD *)(a1 + 240) + 132LL) & 2) == 0 )
+    {
+      WheapPreviousSessionFailure = 1;
+    }
+    v4 = PshedInitialize(a1, (__int64)&v40);
+    if ( v4 < 0 )
+    {
+      KeBugCheckEx(0x122u, 3uLL, v4, 0LL, 0LL);
+    }
+    PerProcessorInfo = WheapCreatePerProcessorInfo();
+    if ( PerProcessorInfo < 0 )
+    {
+      KeBugCheckEx(0x122u, 4uLL, PerProcessorInfo, 0LL, 0LL);
+    }
+    v6 = WheapQueryPshedForErrorSources(&v38, &Address);
+    if ( v6 < 0 )
+    {
+      KeBugCheckEx(0x122u, 5uLL, v6, 0LL, 0LL);
+    }
+    WheapErrorSourceTable = 1279410516LL;
+    qword_140EEF128 = (__int64)&qword_140EEF120;
+    qword_140EEF120 = (__int64)&qword_140EEF120;
+    dword_140EEF118 = 1;
+    LOWORD(stru_140EEF130.Header.Lock) = 1;
+    stru_140EEF130.Header.Size = 6;
+    stru_140EEF130.Header.SignalState = 1;
+    stru_140EEF130.Header.WaitListHead.Blink = &stru_140EEF130.Header.WaitListHead;
+    stru_140EEF130.Header.WaitListHead.Flink = &stru_140EEF130.Header.WaitListHead;
+    WheapInitializeEventing();
+    v7 = (unsigned int *)Address;
+    for ( k = 0; k < v38; ++k )
+    {
+      v9 = guard_dispatch_icall_no_overrides(0LL);
+      if ( v9 < 0 )
+      {
+        KeBugCheckEx(0x122u, 6uLL, v9, 0LL, (int)v7[2]);
+      }
+      v10 = *v7;
+      v7[3] = 2;
+      v7 = (unsigned int *)((char *)v7 + v10);
+    }
+    PshedFreeMemory(Address);
+  }
+  return 0LL;
+}

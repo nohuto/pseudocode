@@ -1,0 +1,29 @@
+/*
+ * XREFs of ??0CSettingsFlowController@@QEAA@XZ
+ * Callers:
+ *     ?_CreateControllerInUIThread@CSettingsFlow@@AEAAJXZ
+ * Callees:
+ *     ??0?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UIExtensionStateManager@@@Details@WRL@Microsoft@@IEAA@XZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+CSettingsFlowController *__fastcall CSettingsFlowController::CSettingsFlowController(CSettingsFlowController *this)
+{
+  CSettingsFlowController *result; // rax
+
+  Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IExtensionStateManager>::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IExtensionStateManager>((__int64)this);
+  *(_QWORD *)this = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,ISettingsFlowController>::`vftable';
+  if ( Microsoft::WRL::Details::ModuleBase::module_ )
+  {
+    (*(void (__fastcall **)(struct Microsoft::WRL::Details::ModuleBase *))(*(_QWORD *)Microsoft::WRL::Details::ModuleBase::module_
+                                                                         + 8LL))(Microsoft::WRL::Details::ModuleBase::module_);
+  }
+  *(_QWORD *)this = &CSettingsFlowController::`vftable';
+  *((_QWORD *)this + 2) = &CSafeElementPtr<DirectUI::Element>::`vftable';
+  *((_QWORD *)this + 3) = 0LL;
+  *((_QWORD *)this + 4) = &CSafeElementPtr<DirectUI::Element>::`vftable';
+  result = this;
+  *((_QWORD *)this + 5) = 0LL;
+  *((_BYTE *)this + 48) = 0;
+  return result;
+}

@@ -1,0 +1,27 @@
+/*
+ * XREFs of ??1?$merged_data@U_tip_PreviewPaneTest@PreviewPaneTip@@U12@@details@tip2@@QEAA@XZ
+ * Callers:
+ *     ?Release@?$merged_data@U_tip_PreviewPaneTest@PreviewPaneTip@@U12@@details@tip2@@AEAAKXZ
+ * Callees:
+ *     ??1?$shared_data@$0A@$0A@$00@details@tip2@@QEAA@XZ
+ *     ??1_tip_PreviewPaneTest@PreviewPaneTip@@QEAA@XZ
+ *     ??3CZeroInitNew@@SAXPEAX@Z
+ *     ?on_destroy@?$shared_data@$00$0A@$0A@@details@tip2@@IEAAXXZ
+ */
+
+void __fastcall tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>::~merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>(
+        __int64 a1)
+{
+  void *v2; // rcx
+
+  *(_QWORD *)a1 = &tip2::details::merged_data<PreviewPaneTip::_tip_PreviewPaneTest,PreviewPaneTip::_tip_PreviewPaneTest>::`vftable';
+  tip2::details::shared_data<1,0,0>::on_destroy(a1 + 8);
+  v2 = *(void **)(a1 + 368);
+  *(_QWORD *)(a1 + 368) = 0LL;
+  if ( v2 )
+  {
+    CZeroInitNew::operator delete(v2);
+  }
+  PreviewPaneTip::_tip_PreviewPaneTest::~_tip_PreviewPaneTest((char **)(a1 + 256));
+  tip2::details::shared_data<0,0,1>::~shared_data<0,0,1>(a1 + 8);
+}

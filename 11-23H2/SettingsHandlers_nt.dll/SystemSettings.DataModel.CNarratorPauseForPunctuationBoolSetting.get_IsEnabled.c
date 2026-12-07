@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?get_IsEnabled@CNarratorPauseForPunctuationBoolSetting@DataModel@SystemSettings@@UEAAJPEAE@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?IsCurrentVoiceNeural@CNarratorVoicesSingleton@DataModel@SystemSettings@@QEAA_NXZ
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CNarratorPauseForPunctuationBoolSetting::get_IsEnabled(
+        SystemSettings::DataModel::CNarratorPauseForPunctuationBoolSetting *this,
+        bool *a2,
+        HKEY a3)
+{
+  *a2 = !SystemSettings::DataModel::CNarratorVoicesSingleton::IsCurrentVoiceNeural(this, (__int64)a2, a3);
+  return 0LL;
+}

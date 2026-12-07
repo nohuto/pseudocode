@@ -1,0 +1,47 @@
+/*
+ * XREFs of ?SendConsolidated@CTaskWindow@@UEAAXW4WINDOW_CONSOLIDATED_FLAGS@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     _guard_xfg_dispatch_icall_nop
+ *     WPP_SF_qL
+ */
+
+void __fastcall CTaskWindow::SendConsolidated(__int64 a1, int a2)
+{
+  int v4; // eax
+  __int64 v5; // rax
+  __int64 v6; // rax
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+
+  if ( *(_DWORD *)(a1 + 120) )
+  {
+    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    {
+      v6 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a1 + 32LL))(a1);
+      WPP_SF_qL(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xBu, &WPP_b9ee9f95e0a33febf9f86956a7a64e04_Traceguids, v6, a2);
+    }
+    *(_BYTE *)(a1 + 92) = 1;
+    *(_DWORD *)(a1 + 96) = a2;
+  }
+  else
+  {
+    if ( (*((_BYTE *)WPP_GLOBAL_Control + 28) & 1) != 0 && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+    {
+      v5 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a1 + 32LL))(a1);
+      WPP_SF_qL(*((_QWORD *)WPP_GLOBAL_Control + 2), 0xAu, &WPP_b9ee9f95e0a33febf9f86956a7a64e04_Traceguids, v5, a2);
+    }
+    v4 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(a1 + 48) + 472LL))(
+           *(_QWORD *)(a1 + 48),
+           (a2 & 1u) + 1);
+    if ( v4 < 0 )
+    {
+      wil::details::in1diag3::_Log_Hr(
+        retaddr,
+        762LL,
+        (__int64)"pcshell\\twinui\\appmanager\\lib\\taskwindow.cpp",
+        (const char *)(unsigned int)v4);
+    }
+  }
+}

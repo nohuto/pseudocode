@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?UMPDENGCALL_dtor@UMPDENGCALL@UMPDOBJ@@SAXPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1UMPDENGCALL@UMPDOBJ@@QEAA@XZ
+ */
+
+void __fastcall UMPDOBJ::UMPDENGCALL::UMPDENGCALL_dtor(UMPDOBJ::UMPDENGCALL *a1)
+{
+  UMPDOBJ::UMPDENGCALL::~UMPDENGCALL(a1);
+}

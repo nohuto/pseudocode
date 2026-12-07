@@ -1,0 +1,37 @@
+/*
+ * XREFs of ??$_TaskInitWithFunctor@V?$cloud_store_data@UMultiTaskOthers@MultiTasking@Settings@Data@Windows@@@wil@@V_lambda_01f74b10c30e10998a9a3aef24dc8ad5_@@@?$task@V?$cloud_store_data@UMultiTaskOthers@MultiTasking@Settings@Data@Windows@@@wil@@@Concurrency@@AEAAXAEBV_lambda_01f74b10c30e10998a9a3aef24dc8ad5_@@@Z
+ * Callers:
+ *     ??$?0V_lambda_01f74b10c30e10998a9a3aef24dc8ad5_@@@?$task@V?$cloud_store_data@UMultiTaskOthers@MultiTasking@Settings@Data@Windows@@@wil@@@Concurrency@@QEAA@V_lambda_01f74b10c30e10998a9a3aef24dc8ad5_@@@Z
+ * Callees:
+ *     ??0?$shared_ptr@U?$_Task_impl@V?$cloud_store_data@USnapWindows@MultiTasking@Settings@Data@Windows@@@wil@@@details@Concurrency@@@std@@QEAA@AEBV01@@Z
+ *     ??0_lambda_0129554fc0a3e0f717a5f55c516ddcc7_@@QEAA@AEBV0@@Z
+ *     ??2@YAPEAX_K@Z
+ *     ?_ScheduleTask@_Task_impl_base@details@Concurrency@@QEAAXPEAU_TaskProcHandle@23@W4_TaskInliningMode@23@@Z
+ */
+
+// Hidden C++ exception states: #wind=2
+void __fastcall Concurrency::task<wil::cloud_store_data<Windows::Data::Settings::MultiTasking::MultiTaskOthers>>::_TaskInitWithFunctor<wil::cloud_store_data<Windows::Data::Settings::MultiTasking::MultiTaskOthers>,_lambda_01f74b10c30e10998a9a3aef24dc8ad5_>(
+        Concurrency::details::_Task_impl_base **a1,
+        const struct _lambda_0129554fc0a3e0f717a5f55c516ddcc7_ *a2)
+{
+  __int64 i; // r8
+  Concurrency::details::_Task_impl_base *v5; // rdi
+  _QWORD *v6; // rbx
+
+  for ( i = 0LL; i < 2; ++i )
+  {
+    *((_BYTE *)*a1 + i + 12) = 0;
+  }
+  Concurrency::details::_TaskEventLogger::_LogScheduleTask((__int64)*a1 + 352, 0LL);
+  v5 = *a1;
+  v6 = operator new(240LL);
+  *v6 = &Concurrency::details::_PPLTaskHandle<wil::cloud_store_data<Windows::Data::Settings::MultiTasking::MultiTaskOthers>,Concurrency::task<wil::cloud_store_data<Windows::Data::Settings::MultiTasking::MultiTaskOthers>>::_InitialTaskHandle<wil::cloud_store_data<Windows::Data::Settings::MultiTasking::MultiTaskOthers>,_lambda_01f74b10c30e10998a9a3aef24dc8ad5_,Concurrency::details::_TypeSelectorNoAsync>,Concurrency::details::_TaskProcHandle>::`vftable';
+  std::shared_ptr<Concurrency::details::_Task_impl<wil::cloud_store_data<Windows::Data::Settings::MultiTasking::SnapWindows>>>::shared_ptr<Concurrency::details::_Task_impl<wil::cloud_store_data<Windows::Data::Settings::MultiTasking::SnapWindows>>>(
+    v6 + 1,
+    a1);
+  *v6 = &Concurrency::task<wil::cloud_store_data<Windows::Data::Settings::MultiTasking::MultiTaskOthers>>::_InitialTaskHandle<wil::cloud_store_data<Windows::Data::Settings::MultiTasking::MultiTaskOthers>,_lambda_01f74b10c30e10998a9a3aef24dc8ad5_,Concurrency::details::_TypeSelectorNoAsync>::`vftable';
+  _lambda_0129554fc0a3e0f717a5f55c516ddcc7_::_lambda_0129554fc0a3e0f717a5f55c516ddcc7_(
+    (_lambda_0129554fc0a3e0f717a5f55c516ddcc7_ *)(v6 + 3),
+    a2);
+  Concurrency::details::_Task_impl_base::_ScheduleTask(v5, (__int64 (__fastcall ***)(_QWORD, __int64))v6, 0);
+}

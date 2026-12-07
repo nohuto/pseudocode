@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?Append@?$CStringBufferImplT@GV?$CStringBufferPolicyDefaultT@G@@V?$CStringHelperDefaultT@V?$CStringBufferPolicyDefaultT@G@@@@@@QEAAJPEBG@Z
+ * Callers:
+ *     ?Init@CUrlInfo@?$CWinHttpConnectionT@VCEmptyType@@@@QEAAJPEBG@Z
+ * Callees:
+ *     ??$GetStringCchLength@K@?$CGlobalHelpersT@VCEmptyType@@@@SAJPEBGPEAKK@Z
+ *     ?Append@?$CStringBufferImplT@GV?$CStringBufferPolicyDefaultT@G@@V?$CStringHelperDefaultT@V?$CStringBufferPolicyDefaultT@G@@@@@@QEAAJPEBGK@Z
+ *     ?CheckToBreakOnFailure@?$CBreakOnFailureT@VCEmptyType@@@@SAXJ@Z
+ *     ?LogHResultEvent@?$CChkMacroETWLoggerT@VCEmptyType@@@@SAXJ@Z
+ */
+
+__int64 __fastcall CStringBufferImplT<unsigned short,CStringBufferPolicyDefaultT<unsigned short>,CStringHelperDefaultT<CStringBufferPolicyDefaultT<unsigned short>>>::Append(
+        __int64 a1,
+        const unsigned __int16 *a2)
+{
+  unsigned int v2; // ebx
+  int StringCch; // eax
+  unsigned int v7; // [rsp+38h] [rbp+10h] BYREF
+
+  v7 = 0;
+  v2 = 0;
+  if ( a2 )
+  {
+    StringCch = CGlobalHelpersT<CEmptyType>::GetStringCchLength<unsigned long>(a2, &v7);
+    v2 = StringCch;
+    if ( StringCch < 0
+      || (StringCch = CStringBufferImplT<unsigned short,CStringBufferPolicyDefaultT<unsigned short>,CStringHelperDefaultT<CStringBufferPolicyDefaultT<unsigned short>>>::Append(
+                        a1,
+                        a2,
+                        v7),
+          v2 = StringCch,
+          StringCch < 0) )
+    {
+      CBreakOnFailureT<CEmptyType>::CheckToBreakOnFailure(StringCch);
+    }
+  }
+  CChkMacroETWLoggerT<CEmptyType>::LogHResultEvent(v2);
+  return v2;
+}

@@ -1,0 +1,47 @@
+/*
+ * XREFs of NtGdiCloseFigure
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0APIDCOBJ@@QEAA@PEAUHDC__@@@Z
+ *     ??0XEPATHOBJ@@QEAA@AEAVXDCOBJ@@@Z
+ *     ??1APIDCOBJ@@QEAA@XZ
+ *     ?vUnguard@CAutoTGO@@QEAAXXZ
+ */
+
+__int64 __fastcall NtGdiCloseFigure(__int64 a1)
+{
+  ULONG v2; // ecx
+  _QWORD v3[14]; // [rsp+20h] [rbp-E0h] BYREF
+  _BYTE v4[8]; // [rsp+90h] [rbp-70h] BYREF
+  __int64 v5; // [rsp+98h] [rbp-68h]
+  _BYTE v6[48]; // [rsp+E0h] [rbp-20h] BYREF
+
+  APIDCOBJ::APIDCOBJ((APIDCOBJ *)v3, a1);
+  if ( !v3[0] )
+  {
+    v2 = 87;
+LABEL_9:
+    EngSetLastError(v2);
+    goto LABEL_7;
+  }
+  if ( (*(_DWORD *)(v3[0] + 248LL) & 1) == 0 )
+  {
+    v2 = 1003;
+    goto LABEL_9;
+  }
+  XEPATHOBJ::XEPATHOBJ((XEPATHOBJ *)v4, (struct XDCOBJ *)v3);
+  if ( v5 && (unsigned __int8)EPATHOBJ::bCloseFigure((__int64)v4) )
+  {
+    EPATHOBJ::vUnlock((__int64)v4);
+    CAutoTGO::vUnguard((CAutoTGO *)v6);
+    APIDCOBJ::~APIDCOBJ((APIDCOBJ *)v3);
+    return 1LL;
+  }
+  EngSetLastError(8u);
+  EPATHOBJ::vUnlock((__int64)v4);
+  CAutoTGO::vUnguard((CAutoTGO *)v6);
+LABEL_7:
+  APIDCOBJ::~APIDCOBJ((APIDCOBJ *)v3);
+  return 0LL;
+}

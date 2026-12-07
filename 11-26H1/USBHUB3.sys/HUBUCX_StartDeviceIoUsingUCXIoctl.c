@@ -1,0 +1,39 @@
+/*
+ * XREFs of HUBUCX_StartDeviceIoUsingUCXIoctl
+ * Callers:
+ *     HUBDSM_StartingDeviceIoOnDeviceResumeOnHwWake
+ * Callees:
+ *     _guard_dispatch_icall
+ *     HUBUCX_SubmitUcxIoctl
+ *     WPP_RECORDER_SF_d
+ */
+
+NTSTATUS __fastcall HUBUCX_StartDeviceIoUsingUCXIoctl(__int64 *a1)
+{
+  __int64 v2; // rax
+  NTSTATUS result; // eax
+  char v4[4]; // [rsp+28h] [rbp-10h]
+
+  v2 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, _QWORD))(WdfFunctions_01015 + 1552))(
+         WdfDriverGlobals,
+         a1[55],
+         0LL);
+  *(_OWORD *)v2 = 0LL;
+  *(_QWORD *)(v2 + 16) = 0LL;
+  *(_DWORD *)v2 = 24;
+  *(_QWORD *)(v2 + 8) = *(_QWORD *)(*a1 + 248);
+  *(_QWORD *)(v2 + 16) = a1[3];
+  result = HUBUCX_SubmitUcxIoctl(a1, 0x491033u);
+  if ( result < 0 && WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  {
+    *(_DWORD *)v4 = result;
+    return WPP_RECORDER_SF_d(
+             *(PVOID *)(a1[1] + 1432),
+             2u,
+             5u,
+             0x48u,
+             &WPP_036ace0f9b2d345c91a8bb02840d6ef8_Traceguids,
+             *(_DWORD *)v4);
+  }
+  return result;
+}

@@ -1,0 +1,52 @@
+/*
+ * XREFs of ?ExpandWordWheelNotCondition@@YAJPEAU_tagpropertykey@@HPEAUICondition@@PEAUIConditionFactory2@@HAEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     ExpandWordWheelCondition
+ * Callees:
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ *     ExpandWordWheelCondition
+ *     SHCreateNotConditionEx
+ */
+
+__int64 __fastcall ExpandWordWheelNotCondition(
+        struct _tagpropertykey *a1,
+        int a2,
+        struct ICondition *a3,
+        struct IConditionFactory2 *a4,
+        int a5,
+        const struct _GUID *a6,
+        void **a7)
+{
+  void *v7; // rdi
+  struct IConditionVtbl *lpVtbl; // rax
+  int v12; // ebx
+  void *v14; // [rsp+40h] [rbp-68h] BYREF
+  void *v15; // [rsp+48h] [rbp-60h] BYREF
+  struct ICondition *v16; // [rsp+50h] [rbp-58h] BYREF
+
+  v7 = 0LL;
+  lpVtbl = a3->lpVtbl;
+  v14 = 0LL;
+  v12 = ((__int64 (__fastcall *)(struct ICondition *, GUID *, struct ICondition **))lpVtbl->GetSubConditions)(
+          a3,
+          &GUID_0fc988d4_c935_4b97_a973_46282ea175c8,
+          &v16);
+  if ( v12 >= 0 )
+  {
+    v12 = ExpandWordWheelCondition(a1, a2, v16, a4, a5, (int)&GUID_0fc988d4_c935_4b97_a973_46282ea175c8, &v15);
+    if ( !v12 )
+    {
+      v12 = SHCreateNotConditionEx(
+              (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))v15,
+              (__int64)a4,
+              (__int64)a6,
+              &v14);
+      (*(void (__fastcall **)(void *))(*(_QWORD *)v15 + 16LL))(v15);
+      v7 = v14;
+    }
+    ((void (__fastcall *)(struct ICondition *))v16->lpVtbl->Release)(v16);
+  }
+  *a7 = v7;
+  return (unsigned int)v12;
+}

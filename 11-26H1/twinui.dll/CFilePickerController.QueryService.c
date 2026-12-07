@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?QueryService@CFilePickerController@@UEAAJAEBU_GUID@@0PEAPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?QueryService@CPickerController@@UEAAJAEBU_GUID@@0PEAPEAX@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CFilePickerController::QueryService(
+        unsigned int (__fastcall ***this)(char *, struct _GUID *, void **),
+        const struct _GUID *a2,
+        struct _GUID *a3,
+        void **a4)
+{
+  __int64 v6; // rax
+  __int64 result; // rax
+
+  *a4 = 0LL;
+  v6 = *(_QWORD *)&a2->Data1 - *(_QWORD *)&IID_IFilePickerInternal.Data1;
+  if ( *(_QWORD *)&a2->Data1 == *(_QWORD *)&IID_IFilePickerInternal.Data1 )
+  {
+    v6 = *(_QWORD *)a2->Data4 - *(_QWORD *)IID_IFilePickerInternal.Data4;
+  }
+  if ( v6 )
+  {
+    return CPickerController::QueryService(this, a2, a3, a4);
+  }
+  result = ((__int64 (__fastcall *)(char *, struct _GUID *, void **))**(this - 7))((char *)this - 56, a3, a4);
+  if ( (int)result < 0 )
+  {
+    return CPickerController::QueryService(this, a2, a3, a4);
+  }
+  return result;
+}

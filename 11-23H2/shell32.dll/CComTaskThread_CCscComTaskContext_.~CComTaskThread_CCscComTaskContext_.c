@@ -1,0 +1,25 @@
+/*
+ * XREFs of ??1?$CComTaskThread@VCCscComTaskContext@@@@AEAA@XZ
+ * Callers:
+ *     ?Release@?$CComTaskThread@VCCscComTaskContext@@@@QEAAKXZ
+ * Callees:
+ *     ?_CloseEvents@?$CComTaskThread@VCCscUiComTaskContext@@@@AEAAXXZ
+ *     ?TerminateThread@?$CComTaskThread@VCCscComTaskContext@@@@QEAAJXZ
+ */
+
+void __fastcall CComTaskThread<CCscComTaskContext>::~CComTaskThread<CCscComTaskContext>(__int64 a1)
+{
+  void *v2; // rcx
+
+  if ( *(_QWORD *)(a1 + 88) )
+  {
+    CComTaskThread<CCscComTaskContext>::TerminateThread(a1);
+    v2 = *(void **)(a1 + 88);
+    if ( v2 )
+    {
+      CloseHandle(v2);
+    }
+  }
+  CComTaskThread<CCscUiComTaskContext>::_CloseEvents((_QWORD *)a1);
+  DeleteCriticalSection((LPCRITICAL_SECTION)(a1 + 8));
+}

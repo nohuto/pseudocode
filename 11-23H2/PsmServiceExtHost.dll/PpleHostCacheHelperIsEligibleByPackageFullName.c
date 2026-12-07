@@ -1,0 +1,57 @@
+/*
+ * XREFs of ?PpleHostCacheHelperIsEligibleByPackageFullName@@YAJPEAXPEBGPEAE@Z
+ * Callers:
+ *     ?HampSystemPpleIsHostCacheEligible@@YAKPEAU_RM_HAM_ACTIVITY_HOST@@@Z
+ * Callees:
+ *     ?PpleHostCacheHelperIsDisallowListedApp@@YAJPEBGPEAE@Z
+ */
+
+__int64 __fastcall PpleHostCacheHelperIsEligibleByPackageFullName(
+        __int64 a1,
+        const unsigned __int16 *a2,
+        unsigned __int8 *a3)
+{
+  unsigned __int8 v5; // bl
+  int IsEnabledForPackage3; // eax
+  int IsDisallowListedApp; // ecx
+  unsigned int v8; // eax
+  int v10; // [rsp+30h] [rbp-18h]
+  unsigned __int8 v11; // [rsp+68h] [rbp+20h] BYREF
+
+  v5 = 1;
+  IsEnabledForPackage3 = QuirkIsEnabledForPackage3(a1, (__int64)a2, 0LL, 1114113LL);
+  if ( IsEnabledForPackage3 >= 0 )
+  {
+    if ( v10 )
+    {
+      IsDisallowListedApp = 0;
+    }
+    else
+    {
+      IsDisallowListedApp = PpleHostCacheHelperIsDisallowListedApp(a2, (bool *)&v11);
+      if ( IsDisallowListedApp < 0 )
+      {
+        return (unsigned int)IsDisallowListedApp;
+      }
+      if ( !v11 )
+      {
+LABEL_11:
+        *a3 = v5;
+        return (unsigned int)IsDisallowListedApp;
+      }
+    }
+    v5 = 0;
+    goto LABEL_11;
+  }
+  IsDisallowListedApp = (unsigned __int16)IsEnabledForPackage3;
+  v8 = (unsigned __int16)IsEnabledForPackage3 | 0xC0070000;
+  if ( IsDisallowListedApp )
+  {
+    IsDisallowListedApp = v8;
+  }
+  if ( IsDisallowListedApp >= 0 )
+  {
+    goto LABEL_11;
+  }
+  return (unsigned int)IsDisallowListedApp;
+}

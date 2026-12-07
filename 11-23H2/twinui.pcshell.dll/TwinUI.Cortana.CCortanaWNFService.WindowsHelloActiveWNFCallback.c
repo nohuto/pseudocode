@@ -1,0 +1,44 @@
+/*
+ * XREFs of ?WindowsHelloActiveWNFCallback@CCortanaWNFService@Cortana@TwinUI@@CAJU_WNF_STATE_NAME@@KPEAU_WNF_TYPE_ID@@PEAXPEBXK@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GetNotification@CCortanaWNFService@Cortana@TwinUI@@AEAAJPEAPEAVICortanaWNFNotification@23@@Z
+ *     ?InternalRelease@?$ComPtr@UIDCompositionTarget@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_xfg_dispatch_icall_nop
+ *     CortanaHelpers::SetWindowsHelloActive_0
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall TwinUI::Cortana::CCortanaWNFService::WindowsHelloActiveWNFCallback(
+        WNF_STATE_NAME StateName,
+        WNF_CHANGE_STAMP ChangeStamp,
+        PWNF_TYPE_ID TypeId,
+        TwinUI::Cortana::CCortanaWNFService *CallbackContext,
+        int *Buffer,
+        ULONG Length)
+{
+  int v7; // ebx
+  __int64 v8; // rdx
+
+  if ( Buffer && Length == 4 )
+  {
+    v7 = *Buffer;
+    Buffer = 0LL;
+    if ( CallbackContext )
+    {
+      Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&Buffer);
+      if ( (int)TwinUI::Cortana::CCortanaWNFService::GetNotification(CallbackContext, (struct IInspectable **)&Buffer) >= 0 )
+      {
+        if ( v7 )
+        {
+          CortanaHelpers::SetWindowsHelloActive_0(v7 != 0);
+        }
+        LOBYTE(v8) = v7 != 0;
+        (*(void (__fastcall **)(int *, __int64))(*(_QWORD *)Buffer + 80LL))(Buffer, v8);
+      }
+    }
+    Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)&Buffer);
+  }
+  return 0LL;
+}

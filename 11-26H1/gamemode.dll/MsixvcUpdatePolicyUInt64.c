@@ -1,0 +1,28 @@
+/*
+ * XREFs of MsixvcUpdatePolicyUInt64
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     MsixvcUpdatePolicyInternal
+ */
+
+__int64 __fastcall MsixvcUpdatePolicyUInt64(const WCHAR *a1, const WCHAR *a2, unsigned int a3, __int64 a4)
+{
+  int updated; // eax
+  unsigned int v5; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+
+  updated = MsixvcUpdatePolicyInternal(a1, a2, a3, 0LL, a4);
+  v5 = updated;
+  if ( updated >= 0 )
+  {
+    return 0LL;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    128LL,
+    (__int64)"onecoreuap\\xbox\\gamemode\\dll\\exports.cpp",
+    (const char *)(unsigned int)updated);
+  return v5;
+}

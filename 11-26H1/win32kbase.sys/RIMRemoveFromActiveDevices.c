@@ -1,0 +1,134 @@
+/*
+ * XREFs of RIMRemoveFromActiveDevices
+ * Callers:
+ *     RIMFreePointerDevice
+ *     RIMUpdatePointerDeviceStateAfterFrameCompleted
+ * Callees:
+ *     ??0RIMLOCKExclusiveIfNeeded@@QEAA@PEAURIMLOCK@@@Z
+ *     ?GET_USERCRIT_DISPOSITION@@YA?AW4tagUserCritDisposition@@XZ
+ *     ApiSetPostPointerDeviceOutOfRangeMessage
+ *     GreDeleteFastMutex
+ *     MicrosoftTelemetryAssertTriggeredArgsKM
+ *     rimFindLastDeviceFrame
+ *     rimQueueApiSetPostPointerDeviceRangeMessageAsyncWorkItem
+ *     RIMUnlockExclusive
+ *     RIMUpdatePrimaryDevice
+ *     WPP_RECORDER_AND_TRACE_SF_q
+ */
+
+__int64 __fastcall RIMRemoveFromActiveDevices(struct RawInputManagerObject *a1, __int64 a2)
+{
+  __int64 v4; // r8
+  __int64 v5; // rdx
+  struct RawInputManagerObject *v6; // rdi
+  __int64 LastDeviceFrame; // rax
+  __int64 v8; // rbp
+  unsigned int v9; // esi
+  struct RawInputManagerObject *v10; // rsi
+  char *v11; // r15
+  __int64 v12; // rbp
+  char v13; // di
+  char v14; // r12
+  __int64 UserSessionState; // rax
+  __int64 v16; // rdx
+  struct RawInputManagerObject **v17; // rax
+  unsigned __int64 *v19; // [rsp+98h] [rbp+10h] BYREF
+
+  RIMLOCKExclusiveIfNeeded::RIMLOCKExclusiveIfNeeded(
+    (RIMLOCKExclusiveIfNeeded *)&v19,
+    (struct RawInputManagerObject *)((char *)a1 + 760));
+  v5 = *(_QWORD *)(a2 + 16);
+  v6 = (struct RawInputManagerObject *)*((_QWORD *)a1 + 56);
+  if ( v5 )
+  {
+    LastDeviceFrame = rimFindLastDeviceFrame((__int64)a1, v5);
+    v8 = LastDeviceFrame;
+    if ( LastDeviceFrame )
+    {
+      v9 = 0;
+      if ( *(_DWORD *)(LastDeviceFrame + 24) )
+      {
+        do
+        {
+          if ( !gbIgnoreStressedOutStuff && (*(_DWORD *)(192LL * v9 + *(_QWORD *)(v8 + 232) + 28) & 0x2000006) != 0 )
+          {
+            MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 131080, 2726);
+          }
+          ++v9;
+        }
+        while ( v9 != *(_DWORD *)(v8 + 24) );
+      }
+    }
+  }
+  if ( *((_QWORD *)a1 + 60) == a2 )
+  {
+    RIMUpdatePrimaryDevice((__int64)a1, 0LL, v4);
+  }
+  while ( 1 )
+  {
+    v10 = v6;
+    if ( v6 == (struct RawInputManagerObject *)((char *)a1 + 448) )
+    {
+      break;
+    }
+    v11 = (char *)v6 - 8;
+    v6 = *(struct RawInputManagerObject **)v6;
+    if ( *(_QWORD *)v11 == a2 )
+    {
+      v12 = *(_QWORD *)(a2 + 16);
+      *(_DWORD *)(v12 + 172) &= ~0x10u;
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 1) == 0
+        || (v13 = 1, WPP_GLOBAL_Control->Level < 4u) )
+      {
+        v13 = 0;
+      }
+      v14 = WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED;
+      if ( v13 || WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      {
+        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v5, v4);
+        WPP_RECORDER_AND_TRACE_SF_q(
+          WPP_GLOBAL_Control->Logger,
+          v13,
+          v14,
+          *(void **)(UserSessionState + 20504),
+          4u,
+          1u,
+          0x25u,
+          &WPP_0506f230af1236dcb1827f6a44be6f8f_Traceguids,
+          v12);
+      }
+      if ( (*((_DWORD *)v11 + 6) & 1) == 0 )
+      {
+        if ( (unsigned int)GET_USERCRIT_DISPOSITION() )
+        {
+          ApiSetPostPointerDeviceOutOfRangeMessage(a2);
+        }
+        else
+        {
+          rimQueueApiSetPostPointerDeviceRangeMessageAsyncWorkItem(a1, v12, 0);
+        }
+      }
+      v16 = *(_QWORD *)v10;
+      if ( *(struct RawInputManagerObject **)(*(_QWORD *)v10 + 8LL) != v10
+        || (v17 = (struct RawInputManagerObject **)*((_QWORD *)v10 + 1), *v17 != v10) )
+      {
+        __fastfail(3u);
+      }
+      *v17 = (struct RawInputManagerObject *)v16;
+      *(_QWORD *)(v16 + 8) = v17;
+      GreDeleteFastMutex(v11);
+      if ( !*((_DWORD *)a1 + 116) )
+      {
+        MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 2777);
+      }
+      --*((_DWORD *)a1 + 116);
+      break;
+    }
+  }
+  if ( v19 )
+  {
+    RIMUnlockExclusive(v19);
+  }
+  return 1LL;
+}

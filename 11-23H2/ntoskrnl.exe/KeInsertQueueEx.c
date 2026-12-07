@@ -1,0 +1,119 @@
+/*
+ * XREFs of KeInsertQueueEx
+ * Callers:
+ *     IopCompleteRequest
+ *     IoSetIoCompletionEx3
+ * Callees:
+ *     EtwTraceEnqueueWork
+ *     KeIsThreadRunning
+ *     KiAcquireKobjectLockSafe
+ *     KiExitDispatcher
+ *     KiWakeOtherQueueWaiters
+ *     KiWakeQueueWaiter
+ */
+
+__int64 __fastcall KeInsertQueueEx(__int64 a1, _QWORD *a2, int a3, char a4)
+{
+  int v4; // r12d
+  _QWORD *v5; // rsi
+  int v6; // r15d
+  BOOL v7; // r13d
+  unsigned __int8 CurrentIrql; // cl
+  struct _KPRCB *CurrentPrcb; // rbp
+  __int64 CurrentThread; // r14
+  __int64 v13; // rcx
+  bool v14; // r15
+  int v15; // ecx
+  int v16; // eax
+  _QWORD *v17; // rdx
+  _DWORD *SchedulerAssist; // r9
+  __int64 v20; // rdx
+  char IsThreadRunning; // al
+  char v22; // [rsp+70h] [rbp+8h]
+  int v23; // [rsp+80h] [rbp+18h]
+  unsigned int v24; // [rsp+88h] [rbp+20h]
+
+  v23 = a3;
+  v4 = 0;
+  v5 = (_QWORD *)(a1 + 8);
+  v6 = a3;
+  v7 = a4 != 0;
+  CurrentIrql = KeGetCurrentIrql();
+  v22 = CurrentIrql;
+  __writecr8(2uLL);
+  if ( (_DWORD)KiIrqlFlags && ((unsigned __int8)KiIrqlFlags & 1) != 0 && CurrentIrql <= 0xFu )
+  {
+    SchedulerAssist = KeGetCurrentPrcb()->SchedulerAssist;
+    if ( CurrentIrql == 2 )
+    {
+      LODWORD(v20) = 4;
+    }
+    else
+    {
+      v20 = (-1LL << (CurrentIrql + 1)) & 4;
+    }
+    SchedulerAssist[5] |= v20;
+  }
+  CurrentPrcb = KeGetCurrentPrcb();
+  CurrentThread = (__int64)CurrentPrcb->CurrentThread;
+  if ( (DWORD1(PerfGlobalGroupMask) & 0x1000000) != 0 )
+  {
+    IsThreadRunning = KeIsThreadRunning((__int64)CurrentPrcb->CurrentThread);
+    EtwTraceEnqueueWork(CurrentThread, (__int64)a2, IsThreadRunning);
+  }
+  if ( v6 )
+  {
+    if ( (*(_BYTE *)(a1 + 1) & 2) != 0 )
+    {
+      v6 = 0;
+    }
+    v23 = v6;
+  }
+  v13 = CurrentThread;
+  if ( *(_QWORD *)(CurrentThread + 1552) )
+  {
+    v13 = *(_QWORD *)(CurrentThread + 1552);
+  }
+  v14 = v7 && *(_BYTE *)(*(_QWORD *)(v13 + 544) + 1850LL) == 2;
+  KiAcquireKobjectLockSafe((volatile signed __int32 *)a1);
+  v24 = *(_DWORD *)(a1 + 4);
+  if ( (_QWORD *)*v5 == v5 )
+  {
+    v15 = *(_DWORD *)(a1 + 4);
+    v16 = v15 + 1;
+  }
+  else
+  {
+    if ( (*(_DWORD *)(a1 + 40) < *(_DWORD *)(a1 + 44) || v14)
+      && (*(_QWORD *)(CurrentThread + 232) != a1 || *(_BYTE *)(CurrentThread + 643) != 15)
+      && KiWakeQueueWaiter((__int64)CurrentPrcb, a1, (__int64)a2) )
+    {
+      *a2 = 0LL;
+      goto LABEL_15;
+    }
+    v15 = *(_DWORD *)(a1 + 4);
+    v16 = v15 + 1;
+  }
+  *(_DWORD *)(a1 + 4) = v16;
+  v17 = *(_QWORD **)(a1 + 32);
+  if ( *v17 != a1 + 24 )
+  {
+    __fastfail(3u);
+  }
+  *a2 = a1 + 24;
+  a2[1] = v17;
+  *v17 = a2;
+  *(_QWORD *)(a1 + 32) = a2;
+  if ( !v15 && (_QWORD *)*v5 != v5 )
+  {
+    KiWakeOtherQueueWaiters((__int64)CurrentPrcb, a1);
+  }
+LABEL_15:
+  _InterlockedAnd((volatile signed __int32 *)a1, 0xFFFFFF7F);
+  if ( v7 )
+  {
+    v4 = 3;
+  }
+  KiExitDispatcher((_DWORD)CurrentPrcb, v4, 1, v23, v22);
+  return v24;
+}

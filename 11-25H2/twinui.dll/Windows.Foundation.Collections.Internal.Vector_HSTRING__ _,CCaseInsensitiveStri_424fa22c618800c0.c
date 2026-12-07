@@ -1,0 +1,114 @@
+/*
+ * XREFs of ?ReplaceAll@?$Vector@PEAUHSTRING__@@VCCaseInsensitiveStringEqualityPredicate@@U?$DefaultLifetimeTraits@PEAUHSTRING__@@@Internal@Collections@Foundation@Windows@@U?$VectorOptions@PEAUHSTRING__@@$0A@$00$0A@@4567@@Internal@Collections@Foundation@Windows@@UEAAJIPEAPEAUHSTRING__@@@Z
+ * Callers:
+ *     ?ReplaceAll@?$CValidatingVector@PEAUHSTRING__@@VCCaseInsensitiveStringEqualityPredicate@@U?$DefaultLifetimeTraits@PEAUHSTRING__@@@Internal@Collections@Foundation@Windows@@@@UEAAJIPEAPEAUHSTRING__@@@Z
+ * Callees:
+ *     ??0?$ReentrancyGuard@$0A@@detail@XWinRT@@QEAA@ZZ
+ *     ?RaiseEvent@?$VectorOptions@PEAUIStorageFolder@Storage@Windows@@$0A@$0A@$0A@@Internal@Collections@Foundation@Windows@@SAJZZ
+ *     ?Write@SerializingLockPolicy@XWinRT@@SA?AV?$LockHolder@VComLock@XWinRT@@UAcquireWrite@detail@2@@detail@2@AEAVComLock@2@PEAJ@Z
+ */
+
+__int64 __fastcall Windows::Foundation::Collections::Internal::Vector<HSTRING__ *,CCaseInsensitiveStringEqualityPredicate,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,Windows::Foundation::Collections::Internal::VectorOptions<HSTRING__ *,0,1,0>>::ReplaceAll(
+        __int64 a1,
+        unsigned int a2,
+        HSTRING *a3)
+{
+  unsigned int v4; // r14d
+  HSTRING *v6; // rsi
+  int v7; // ebx
+  __int64 v8; // rdi
+  unsigned int v9; // eax
+  HSTRING *v10; // rax
+  RTL_SRWLOCK *v11; // rcx
+  HSTRING *v12; // r14
+  RTL_SRWLOCK *v14; // [rsp+30h] [rbp-28h] BYREF
+  HRESULT v15; // [rsp+78h] [rbp+20h] BYREF
+
+  v15 = 0;
+  v4 = a2;
+  if ( a2 )
+  {
+    v6 = (HSTRING *)malloc(8LL * a2);
+    if ( !v6 )
+    {
+      v7 = -2147024882;
+      goto LABEL_20;
+    }
+    v8 = 0LL;
+    while ( 1 )
+    {
+      v15 = WindowsDuplicateString(*a3, &v6[v8]);
+      v7 = v15;
+      if ( v15 < 0 )
+      {
+        break;
+      }
+      v8 = (unsigned int)(v8 + 1);
+      ++a3;
+      if ( (unsigned int)v8 >= v4 )
+      {
+        goto LABEL_9;
+      }
+    }
+  }
+  else
+  {
+    v8 = 0LL;
+    v6 = 0LL;
+    v4 = 0;
+LABEL_9:
+    XWinRT::SerializingLockPolicy::Write(&v14, (RTL_SRWLOCK *)(a1 + 112), &v15);
+    v7 = v15;
+    if ( v15 >= 0 )
+    {
+      XWinRT::detail::ReentrancyGuard<0>::ReentrancyGuard<0>((__int64)&v15, *(unsigned __int8 *)(a1 + 133), a1 + 136);
+      v9 = *(_DWORD *)(a1 + 80);
+      v7 = 0;
+      *(_DWORD *)(a1 + 80) = v8;
+      v8 = v9;
+      *(_DWORD *)(a1 + 84) = v4;
+      v10 = *(HSTRING **)(a1 + 96);
+      *(_QWORD *)(a1 + 96) = v6;
+      v6 = v10;
+      ++*(_DWORD *)(a1 + 128);
+    }
+    if ( v14 )
+    {
+      v11 = v14 + 1;
+      if ( LODWORD(v14->Ptr) == 1 )
+      {
+        LODWORD(v11->Ptr) += 0x10000000;
+      }
+      else
+      {
+        ReleaseSRWLockExclusive(v11);
+      }
+    }
+  }
+  if ( v6 )
+  {
+    if ( (_DWORD)v8 )
+    {
+      v12 = v6;
+      do
+      {
+        WindowsDeleteString(*v12);
+        *v12++ = 0LL;
+        --v8;
+      }
+      while ( v8 );
+    }
+    free(v6);
+  }
+LABEL_20:
+  if ( v7 >= 0 )
+  {
+    return (unsigned int)Windows::Foundation::Collections::Internal::VectorOptions<Windows::Storage::IStorageFolder *,0,0,0>::RaiseEvent(
+                           (unsigned __int8)v15,
+                           *(unsigned __int8 *)(a1 + 132),
+                           a1,
+                           0LL,
+                           0LL);
+  }
+  return (unsigned int)v7;
+}

@@ -1,0 +1,109 @@
+/*
+ * XREFs of ?GetPathImportance@DXGDMM_VIDPNTOPOLOGY_INTERFACE_V1_IMPL@@YAJPEAUD3DKMDT_HVIDPNTOPOLOGY__@@IIQEAW4_D3DKMDT_VIDPN_PRESENT_PATH_IMPORTANCE@@QEAG@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?FindPath@DMMVIDPNTOPOLOGY@@QEBAPEAVDMMVIDPNPRESENTPATH@@II@Z
+ *     ?GetFromHandle@?$ExposedViaHandle@VDMMVIDPNTOPOLOGY@@PEAUD3DKMDT_HVIDPNTOPOLOGY__@@@@SAPEAVDMMVIDPNTOPOLOGY@@PEAUD3DKMDT_HVIDPNTOPOLOGY__@@@Z
+ *     ?PopProfilerEntry@DXGETWPROFILER_BASE@@QEAAXXZ
+ *     DXGETWPROFILER_BASE_PushProfilerEntry
+ *     McTemplateK0q_EtwWriteTransfer
+ */
+
+__int64 __fastcall DXGDMM_VIDPNTOPOLOGY_INTERFACE_V1_IMPL::GetPathImportance(
+        DXGDMM_VIDPNTOPOLOGY_INTERFACE_V1_IMPL *this,
+        struct D3DKMDT_HVIDPNTOPOLOGY__ *a2,
+        __int64 a3,
+        _DWORD *a4,
+        enum _D3DKMDT_VIDPN_PRESENT_PATH_IMPORTANCE *const a5)
+{
+  __int64 v6; // r14
+  __int64 v8; // r15
+  DMMVIDPNTOPOLOGY *v9; // rax
+  __int64 v10; // rcx
+  __int64 v11; // r8
+  struct DMMVIDPNPRESENTPATH *Path; // rax
+  __int64 v14; // rcx
+  __int64 v15; // r8
+  __int64 v16; // rcx
+  __int64 v17; // r8
+  __int64 v18; // rcx
+  __int64 v19; // r8
+  int v20; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v21; // [rsp+28h] [rbp-20h]
+  char v22; // [rsp+30h] [rbp-18h]
+
+  v6 = (unsigned int)a3;
+  v8 = (unsigned int)a2;
+  v20 = -1;
+  v21 = 0LL;
+  if ( (qword_1401684C0 & 2) != 0 )
+  {
+    v22 = 1;
+    v20 = 6059;
+    if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+    {
+      McTemplateK0q_EtwWriteTransfer((__int64)this, &EventProfilerEnter, a3, 6059);
+    }
+  }
+  else
+  {
+    v22 = 0;
+  }
+  DXGETWPROFILER_BASE_PushProfilerEntry((__int64)&v20, 6059);
+  if ( a4 && a5 )
+  {
+    v9 = (DMMVIDPNTOPOLOGY *)ExposedViaHandle<DMMVIDPNTOPOLOGY,D3DKMDT_HVIDPNTOPOLOGY__ *>::GetFromHandle((__int64)this);
+    if ( v9 )
+    {
+      Path = DMMVIDPNTOPOLOGY::FindPath(v9, v8, v6);
+      if ( Path )
+      {
+        *a4 = *((_DWORD *)Path + 26);
+        *(_WORD *)a5 = *((_WORD *)Path + 54);
+        DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v20);
+        if ( v22 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+        {
+          McTemplateK0q_EtwWriteTransfer(v16, &EventProfilerExit, v17, v20);
+        }
+        return 0LL;
+      }
+      else
+      {
+        WdLogSingleEntry3(3LL, v8, v6, (__int64)this);
+        WdLogGlobalForLineNumber = 3865;
+        DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v20);
+        if ( v22 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+        {
+          McTemplateK0q_EtwWriteTransfer(v14, &EventProfilerExit, v15, v20);
+        }
+        return 3223192359LL;
+      }
+    }
+    else
+    {
+      WdLogSingleEntry1(2LL, (__int64)this);
+      WdLogGlobalForLineNumber = 3851;
+      DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v20);
+      if ( v22 )
+      {
+        if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+        {
+          McTemplateK0q_EtwWriteTransfer(v10, &EventProfilerExit, v11, v20);
+        }
+      }
+      return 3223192320LL;
+    }
+  }
+  else
+  {
+    WdLogSingleEntry0(2LL);
+    WdLogGlobalForLineNumber = 3837;
+    DXGETWPROFILER_BASE::PopProfilerEntry((DXGETWPROFILER_BASE *)&v20);
+    if ( v22 && (Microsoft_Windows_DxgKrnlEnableBits & 0x10000) != 0 )
+    {
+      McTemplateK0q_EtwWriteTransfer(v18, &EventProfilerExit, v19, v20);
+    }
+    return 3221225485LL;
+  }
+}

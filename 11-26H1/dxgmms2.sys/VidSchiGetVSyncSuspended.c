@@ -1,0 +1,21 @@
+/*
+ * XREFs of VidSchiGetVSyncSuspended
+ * Callers:
+ *     ?VidSchiGetVSyncState@@YA?AW4VIDSCH_VSYNC_STATE@@PEAU_VIDSCH_GLOBAL@@I@Z
+ *     VidSchiControlVSync
+ *     VidSchIsVSyncEnabled
+ * Callees:
+ *     <none>
+ */
+
+char __fastcall VidSchiGetVSyncSuspended(__int64 a1, unsigned int a2)
+{
+  if ( *(_BYTE *)(a1 + 2500) )
+  {
+    return *(_BYTE *)(a2 + a1 + 2501);
+  }
+  else
+  {
+    return *(_BYTE *)(a1 + 2501);
+  }
+}

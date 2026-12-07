@@ -1,0 +1,41 @@
+/*
+ * XREFs of ?GetProperty@DefenderSubheader@WindowsDefender@SystemSettings@@UEAAJPEAUHSTRING__@@PEAPEAUIInspectable@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GetResourceStringValue@DataModel@SystemSettings@@YAJPEBGPEAPEAUIInspectable@@@Z
+ *     ?IsHstringEqual@DataModel@SystemSettings@@YA_NPEAUHSTRING__@@PEBG@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+__int64 __fastcall SystemSettings::WindowsDefender::DefenderSubheader::GetProperty(
+        SystemSettings::WindowsDefender::DefenderSubheader *this,
+        SystemSettings::DataModel *a2,
+        struct IInspectable **a3)
+{
+  struct IInspectable **v4; // r8
+  int ResourceStringValue; // eax
+  unsigned int v6; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  *a3 = 0LL;
+  if ( !SystemSettings::DataModel::IsHstringEqual(a2, L"ActionDescription", (const unsigned __int16 *)a3) )
+  {
+    return 0LL;
+  }
+  ResourceStringValue = SystemSettings::DataModel::GetResourceStringValue(
+                          (SystemSettings::DataModel *)L"SystemSettings_WindowsDefender_UseWindowsDefender_ActionDescriptionNormal",
+                          a3,
+                          v4);
+  v6 = ResourceStringValue;
+  if ( ResourceStringValue >= 0 )
+  {
+    return 0LL;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    30LL,
+    (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\defender\\defendersubheader.cpp",
+    (const char *)(unsigned int)ResourceStringValue);
+  return v6;
+}

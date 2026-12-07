@@ -1,0 +1,43 @@
+/*
+ * XREFs of ?_OnInputExpando@CProperTreeModuleInner@@AEAAHPEAUInputEvent@DirectUI@@@Z
+ * Callers:
+ *     ?OnInput@CProperTreeModuleInner@@UEAAXPEAUInputEvent@DirectUI@@@Z
+ * Callees:
+ *     ?_ExpandFolders@CProperTreeModuleInner@@AEAAXH@Z
+ *     ?_IsEventClick@CProperTreeModuleInner@@AEAAHPEAUInputEvent@DirectUI@@PEAH@Z
+ *     ?_ResetButtonPressedState@@YAXPEAVElement@DirectUI@@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CProperTreeModuleInner::_OnInputExpando(
+        struct DirectUI::Element **this,
+        struct DirectUI::InputEvent *a2)
+{
+  char v4; // al
+  __int64 v5; // rdx
+  struct DirectUI::Element *v6; // rcx
+  int v8; // [rsp+40h] [rbp+18h] BYREF
+
+  v8 = 0;
+  if ( (unsigned int)CProperTreeModuleInner::_IsEventClick((CProperTreeModuleInner *)this, a2, &v8) )
+  {
+    CProperTreeModuleInner::_ExpandFolders((CProperTreeModuleInner *)this, *(_QWORD *)a2 == (_QWORD)this[35]);
+    v4 = (*(__int64 (__fastcall **)(struct DirectUI::Element *))(*(_QWORD *)this[35] + 272LL))(this[35]);
+    v5 = *(_QWORD *)this[36];
+    if ( v4 )
+    {
+      (*(void (**)(void))(v5 + 168))();
+      v6 = this[36];
+LABEL_6:
+      _ResetButtonPressedState(v6);
+      return (unsigned int)v8;
+    }
+    if ( (*(unsigned __int8 (**)(void))(v5 + 272))() )
+    {
+      (*(void (__fastcall **)(struct DirectUI::Element *))(*(_QWORD *)this[35] + 168LL))(this[35]);
+      v6 = this[35];
+      goto LABEL_6;
+    }
+  }
+  return (unsigned int)v8;
+}

@@ -1,0 +1,23 @@
+/*
+ * XREFs of RtlpFtSendUsageNotification
+ * Callers:
+ *     RtlNotifyFeatureToggleUsage
+ * Callees:
+ *     RtlNotifyFeatureUsage
+ */
+
+NTSTATUS __fastcall RtlpFtSendUsageNotification(ULONG a1, char a2)
+{
+  USHORT v2; // ax
+  _RTL_FEATURE_USAGE_REPORT FeatureUsageReport; // [rsp+38h] [rbp+10h] BYREF
+
+  FeatureUsageReport.FeatureId = a1;
+  v2 = 2;
+  if ( (a2 & 0x20) == 0 )
+  {
+    v2 = 6;
+  }
+  FeatureUsageReport.ReportingOptions = 1;
+  FeatureUsageReport.ReportingKind = v2;
+  return RtlNotifyFeatureUsage(&FeatureUsageReport);
+}

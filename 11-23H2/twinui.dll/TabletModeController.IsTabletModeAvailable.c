@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?IsTabletModeAvailable@TabletModeController@@UEAAJPEAH@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalUnlock@SyncLockShared@Details@Wrappers@WRL@Microsoft@@AEAAXXZ
+ */
+
+__int64 __fastcall TabletModeController::IsTabletModeAvailable(RTL_SRWLOCK *this, int *a2)
+{
+  RTL_SRWLOCK *v2; // rbx
+  RTL_SRWLOCK *v6; // [rsp+30h] [rbp+8h] BYREF
+
+  v2 = this + 14;
+  AcquireSRWLockShared(this + 14);
+  *a2 = LOBYTE(this[73].Ptr);
+  v6 = v2;
+  Microsoft::WRL::Wrappers::Details::SyncLockShared::InternalUnlock(&v6);
+  return 0LL;
+}

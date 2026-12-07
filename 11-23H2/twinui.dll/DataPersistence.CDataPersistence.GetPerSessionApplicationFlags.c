@@ -1,0 +1,44 @@
+/*
+ * XREFs of ?GetPerSessionApplicationFlags@CDataPersistence@DataPersistence@@UEAAJPEBGPEAW4PERSISTED_APPLICATION_DATA_FLAGS@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalUnlock@SyncLockShared@Details@Wrappers@WRL@Microsoft@@AEAAXXZ
+ *     ?s_LookupEntry@?$CSimpleHashTable@PEBGW4PERSISTED_APPLICATION_DATA_FLAGS@@VCStringHashPolicy@@VCStringCompare@@VCDefaultResizePolicy@@VCDefaultRehashPolicy@@@@CAAEAVHashBucket@1@PEAV21@IAEBQEBG@Z
+ */
+
+__int64 __fastcall DataPersistence::CDataPersistence::GetPerSessionApplicationFlags(
+        DataPersistence::CDataPersistence *this,
+        const unsigned __int16 *a2,
+        enum PERSISTED_APPLICATION_DATA_FLAGS *a3)
+{
+  RTL_SRWLOCK *v3; // rbx
+  unsigned int v5; // edi
+  __int64 v7; // rcx
+  _DWORD *v8; // rax
+  RTL_SRWLOCK *v10; // [rsp+40h] [rbp+8h] BYREF
+  const WCHAR *v11; // [rsp+48h] [rbp+10h] BYREF
+
+  v11 = a2;
+  v3 = (RTL_SRWLOCK *)((char *)this + 64);
+  v5 = 0;
+  *(_DWORD *)a3 = 0;
+  AcquireSRWLockShared((PSRWLOCK)this + 8);
+  v7 = *((_QWORD *)this + 11);
+  v10 = v3;
+  if ( v7
+    && (v8 = (_DWORD *)CSimpleHashTable<unsigned short const *,enum PERSISTED_APPLICATION_DATA_FLAGS,CStringHashPolicy,CStringCompare,CDefaultResizePolicy,CDefaultRehashPolicy>::s_LookupEntry(
+                         v7,
+                         *((_DWORD *)this + 19),
+                         &v11),
+        *v8 == 1) )
+  {
+    *(_DWORD *)a3 = v8[4];
+  }
+  else
+  {
+    v5 = -2147319765;
+  }
+  Microsoft::WRL::Wrappers::Details::SyncLockShared::InternalUnlock(&v10);
+  return v5;
+}

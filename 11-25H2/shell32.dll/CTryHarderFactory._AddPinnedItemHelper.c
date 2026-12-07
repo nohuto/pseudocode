@@ -1,0 +1,101 @@
+/*
+ * XREFs of ?_AddPinnedItemHelper@CTryHarderFactory@@AEAAJPEBG0PEAUIObjectCollection@@PEAH@Z
+ * Callers:
+ *     ?_AddTryHarderPinnedLibrary@CTryHarderFactory@@AEAAJPEAUIObjectCollection@@HPEAH@Z
+ * Callees:
+ *     ?_CreateFileSysBindCtx@@YAJPEAUIBindCtx@@PEBU_WIN32_FIND_DATAW@@PEAPEAU1@@Z
+ *     ?StringCchPrintfW@@YAJPEAG_KPEBGZZ
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     CreateTryHarderPinnedLibrary
+ *     memset_0
+ */
+
+__int64 __fastcall CTryHarderFactory::_AddPinnedItemHelper(
+        CTryHarderFactory *this,
+        const unsigned __int16 *a2,
+        const unsigned __int16 *a3,
+        struct IObjectCollection *a4,
+        int *a5)
+{
+  const struct _GUID *v8; // rcx
+  int v9; // ebx
+  bool v10; // cl
+  int v11; // eax
+  int v13; // [rsp+20h] [rbp-E0h]
+  LPCWSTR pszStr1; // [rsp+30h] [rbp-D0h] BYREF
+  void *ppv; // [rsp+38h] [rbp-C8h] BYREF
+  __int64 v16; // [rsp+40h] [rbp-C0h] BYREF
+  IShellFolder *pshf; // [rsp+48h] [rbp-B8h] BYREF
+  LPCITEMIDLIST pidl; // [rsp+50h] [rbp-B0h] BYREF
+  __int64 v19; // [rsp+58h] [rbp-A8h] BYREF
+  IBindCtx *pbc; // [rsp+60h] [rbp-A0h] BYREF
+  struct _WIN32_FIND_DATAW v21; // [rsp+70h] [rbp-90h] BYREF
+  WCHAR Buffer[264]; // [rsp+2C0h] [rbp+1C0h] BYREF
+  unsigned __int16 v23[264]; // [rsp+4D0h] [rbp+3D0h] BYREF
+
+  memset_0(&v21.ftCreationTime, 0, 0x24CuLL);
+  v21.dwFileAttributes = 128;
+  pbc = 0LL;
+  v9 = _CreateFileSysBindCtx(v8, &v21, &pbc);
+  if ( v9 >= 0 )
+  {
+    ppv = 0LL;
+    v9 = SHCreateItemFromParsingName(a3, pbc, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, &ppv);
+    if ( v9 >= 0 )
+    {
+      pszStr1 = 0LL;
+      v9 = (*(__int64 (__fastcall **)(void *, _QWORD, LPCWSTR *))(*(_QWORD *)ppv + 40LL))(ppv, 0LL, &pszStr1);
+      if ( v9 >= 0 )
+      {
+        v10 = 1;
+        if ( a2 && *a2 )
+        {
+          v10 = StrCmpICW(pszStr1, a2) != 0;
+        }
+        if ( v9 >= 0 && v10 )
+        {
+          LoadStringW(g_hinst, 0x5B32u, Buffer, 260);
+          StringCchPrintfW(v23, 260LL, Buffer, pszStr1);
+          v19 = 0LL;
+          v9 = (**(__int64 (__fastcall ***)(void *, GUID *, __int64 *))ppv)(
+                 ppv,
+                 &GUID_b3a4b685_b685_4805_99d9_5dead2873236,
+                 &v19);
+          if ( v9 >= 0 )
+          {
+            pidl = 0LL;
+            pshf = 0LL;
+            v9 = (*(__int64 (__fastcall **)(__int64, _QWORD, IShellFolder **, LPCITEMIDLIST *))(*(_QWORD *)v19 + 32LL))(
+                   v19,
+                   0LL,
+                   &pshf,
+                   &pidl);
+            if ( v9 >= 0 )
+            {
+              v11 = SHMapPIDLToSystemImageListIndex(pshf, pidl, 0LL);
+              v16 = 0LL;
+              v9 = CreateTryHarderPinnedLibrary((IUnknown *)ppv, v11, (unsigned __int16 *)pszStr1, v23, v13, &v16);
+              if ( v9 >= 0 )
+              {
+                v9 = ((__int64 (__fastcall *)(struct IObjectCollection *, __int64))a4->lpVtbl->AddObject)(a4, v16);
+                if ( v9 >= 0 )
+                {
+                  ++*a5;
+                }
+                (*(void (__fastcall **)(__int64))(*(_QWORD *)v16 + 16LL))(v16);
+              }
+              ((void (__fastcall *)(IShellFolder *))pshf->lpVtbl->Release)(pshf);
+              ILFree((LPITEMIDLIST)pidl);
+            }
+            (*(void (__fastcall **)(__int64))(*(_QWORD *)v19 + 16LL))(v19);
+          }
+        }
+        CoTaskMemFree((LPVOID)pszStr1);
+      }
+      (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);
+    }
+    ((void (__fastcall *)(IBindCtx *))pbc->lpVtbl->Release)(pbc);
+  }
+  return (unsigned int)v9;
+}

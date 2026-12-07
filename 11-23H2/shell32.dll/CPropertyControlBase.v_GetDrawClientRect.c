@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?v_GetDrawClientRect@CPropertyControlBase@@MEAAXPEAUHWND__@@PEAUHDC__@@PEAUtagRECT@@@Z
+ * Callers:
+ *     ?v_GetDrawClientRect@CCalendarControl@@EEAAXPEAUHWND__@@PEAUHDC__@@PEAUtagRECT@@@Z
+ *     ?v_GetDrawClientRect@CStaticPropertyControl@@EEAAXPEAUHWND__@@PEAUHDC__@@PEAUtagRECT@@@Z
+ * Callees:
+ *     ?_GetBorderSize@CPropertyControlBase@@AEAAXPEAU_MARGINS@@PEAUHDC__@@H@Z
+ *     ?_IndentRect@@YAXPEBU_MARGINS@@PEAUtagRECT@@@Z
+ *     __security_check_cookie
+ */
+
+void __fastcall CPropertyControlBase::v_GetDrawClientRect(
+        CPropertyControlBase *this,
+        HWND hWnd,
+        HDC a3,
+        struct tagRECT *a4)
+{
+  struct _MARGINS v7; // [rsp+20h] [rbp-38h] BYREF
+
+  GetClientRect(hWnd, a4);
+  CPropertyControlBase::_GetBorderSize(this, &v7, a3, *((_DWORD *)this + 51));
+  _IndentRect((__m128i *)&v7, (__m128i *)a4);
+}

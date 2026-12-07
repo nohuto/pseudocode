@@ -1,0 +1,22 @@
+/*
+ * XREFs of SystemSettings::DataModel::_dynamic_initializer_for__g_PITRSingleton__
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$?0$$V@?$_Ref_count_obj2@VCPITRSingleton@DataModel@SystemSettings@@@std@@QEAA@XZ
+ *     ??2@YAPEAX_K@Z
+ *     atexit
+ */
+
+// Hidden C++ exception states: #wind=1
+int SystemSettings::DataModel::_dynamic_initializer_for__g_PITRSingleton__()
+{
+  void *v0; // rax
+  std::_Ref_count_base *v1; // rax
+
+  v0 = operator new(288LL);
+  v1 = (std::_Ref_count_base *)std::_Ref_count_obj2<SystemSettings::DataModel::CPITRSingleton>::_Ref_count_obj2<SystemSettings::DataModel::CPITRSingleton>((__int64)v0);
+  SystemSettings::DataModel::g_PITRSingleton = (__int64)v1 + 16;
+  qword_180409E38 = v1;
+  return atexit((void (__cdecl *)())SystemSettings::DataModel::_dynamic_atexit_destructor_for__g_PITRSingleton__);
+}

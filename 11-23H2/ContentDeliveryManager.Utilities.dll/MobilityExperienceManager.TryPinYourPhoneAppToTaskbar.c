@@ -1,0 +1,65 @@
+/*
+ * XREFs of ?TryPinYourPhoneAppToTaskbar@MobilityExperienceManager@@UEAAJPEAE@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$com_ptr_t@UIStorageFolder@Storage@Windows@@Uerr_exception_policy@wil@@@wil@@QEAA@XZ
+ *     ?CreateReference@HStringReference@Wrappers@WRL@Microsoft@@AEAAXPEBGII@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall MobilityExperienceManager::TryPinYourPhoneAppToTaskbar(MobilityExperienceManager *this, bool *a2)
+{
+  unsigned int v3; // edi
+  int ActivationFactory; // eax
+  unsigned int v5; // ebx
+  __int64 v6; // rdx
+  int v8; // [rsp+20h] [rbp-48h] BYREF
+  int v9; // [rsp+24h] [rbp-44h] BYREF
+  __int64 v10; // [rsp+28h] [rbp-40h] BYREF
+  HSTRING_HEADER hstringHeader; // [rsp+30h] [rbp-38h] BYREF
+  __int64 v12; // [rsp+48h] [rbp-20h]
+  wil::details::in1diag3 *retaddr; // [rsp+68h] [rbp+0h]
+
+  *a2 = 0;
+  if ( !(unsigned int)OOBEComplete((__int64)&v8) || (v3 = 4, v8) )
+  {
+    v3 = 5;
+  }
+  v10 = 0LL;
+  v12 = 0LL;
+  Microsoft::WRL::Wrappers::HStringReference::CreateReference(
+    &hstringHeader,
+    L"Windows.Internal.Taskbar.PinnedAuxiliaryItems",
+    0x2Eu,
+    0x2Du);
+  ActivationFactory = RoGetActivationFactory(v12, (__int64)&GUID_a58229bb_aa2f_4643_b94f_4f90309f1f2b, (__int64)&v10);
+  v5 = ActivationFactory;
+  if ( ActivationFactory >= 0 )
+  {
+    ActivationFactory = (*(__int64 (__fastcall **)(__int64, _QWORD, int *))(*(_QWORD *)v10 + 56LL))(v10, v3, &v9);
+    v5 = ActivationFactory;
+    if ( ActivationFactory >= 0 )
+    {
+      *a2 = v9 >= 0;
+      v5 = 0;
+      goto LABEL_10;
+    }
+    v6 = 116LL;
+  }
+  else
+  {
+    v6 = 113LL;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    v6,
+    (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\mobilityexperience\\lib\\mobilityexperience.cpp",
+    (const char *)(unsigned int)ActivationFactory);
+LABEL_10:
+  wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>(&v10);
+  return v5;
+}

@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??_GCOpenWithUICommand@@UEAAPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1COpenWithUICommand@@UEAA@XZ
+ *     ??3@YAXPEAX_K@Z
+ */
+
+void **__fastcall COpenWithUICommand::`scalar deleting destructor'(void **this, char a2)
+{
+  COpenWithUICommand::~COpenWithUICommand(this);
+  if ( (a2 & 1) != 0 )
+  {
+    operator delete(this);
+  }
+  return this;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of _SnapFlyoutHost::SnapFlyoutHost_::_1_::dtor$38
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z
+ */
+
+void __fastcall SnapFlyoutHost::SnapFlyoutHost_::_1_::dtor_38(__int64 a1, __int64 a2)
+{
+  operator delete(*(void **)(a2 + 176), (const struct std::nothrow_t *)0x68);
+}

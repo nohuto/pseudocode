@@ -1,0 +1,37 @@
+/*
+ * XREFs of ??$WaitOnAddressHelper@_N@@YAJPEA_N_NK@Z
+ * Callers:
+ *     ?WaitForReconstitution@CApplicationManager@@UEAAJXZ
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall WaitOnAddressHelper<bool>(char *Address, char a2)
+{
+  __int64 v3; // rdx
+  ULONGLONG v4; // rdx
+  ULONGLONG v6[3]; // [rsp+20h] [rbp-18h] BYREF
+  char CompareAddress; // [rsp+48h] [rbp+10h] BYREF
+  ULONGLONG UnbiasedTime; // [rsp+58h] [rbp+20h] BYREF
+
+  CompareAddress = a2;
+  v6[0] = 0LL;
+  QueryUnbiasedInterruptTime(v6);
+  while ( 1 )
+  {
+    CompareAddress = *Address;
+    if ( CompareAddress == 1 )
+    {
+      break;
+    }
+    UnbiasedTime = 0LL;
+    QueryUnbiasedInterruptTime(&UnbiasedTime);
+    v3 = ((UnbiasedTime - v6[0]) * (unsigned __int128)0x624DD2F1A9FBE77uLL) >> 64;
+    v4 = ((v3 + ((UnbiasedTime - v6[0] - v3) >> 1)) >> 9) / 0x3E8 / 0xA;
+    if ( (unsigned int)v4 >= 0x7530 || !WaitOnAddress(Address, &CompareAddress, 1uLL, 30000 - v4) )
+    {
+      return 2147943860LL;
+    }
+  }
+  return 0LL;
+}

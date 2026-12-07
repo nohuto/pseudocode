@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?_LUAIsTokenAdmin@@YAHPEAX@Z
+ * Callers:
+ *     LUAIsUserUACAdmin
+ *     LUAIsUserUACAdminEx
+ * Callees:
+ *     __security_check_cookie
+ *     CheckTokenMembership_0
+ *     CreateWellKnownSid_0
+ */
+
+_BOOL8 __fastcall _LUAIsTokenAdmin(void *a1)
+{
+  BOOL IsMember; // [rsp+20h] [rbp-78h] BYREF
+  DWORD cbSid; // [rsp+24h] [rbp-74h] BYREF
+  HANDLE DuplicateTokenHandle; // [rsp+28h] [rbp-70h] BYREF
+  _BYTE pSid[80]; // [rsp+30h] [rbp-68h] BYREF
+
+  IsMember = 0;
+  DuplicateTokenHandle = 0LL;
+  if ( DuplicateToken(a1, SecurityIdentification, &DuplicateTokenHandle) )
+  {
+    cbSid = 68;
+    if ( CreateWellKnownSid_0(WinBuiltinAdministratorsSid, 0LL, pSid, &cbSid) )
+    {
+      CheckTokenMembership_0(DuplicateTokenHandle, pSid, &IsMember);
+    }
+    CloseHandle(DuplicateTokenHandle);
+  }
+  return IsMember;
+}

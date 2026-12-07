@@ -1,0 +1,35 @@
+/*
+ * XREFs of EtwpTrackRegBinaryInfo
+ * Callers:
+ *     EtwpTrackProviderBinary
+ * Callees:
+ *     EtwpGetUmProcessImageInfo
+ */
+
+__int64 __fastcall EtwpTrackRegBinaryInfo(__int64 a1)
+{
+  unsigned __int8 i; // bl
+  unsigned int j; // ecx
+  __int64 result; // rax
+
+  if ( *(__int16 *)(a1 + 86) < 0 )
+  {
+    for ( i = 0; i < 0x40u; ++i )
+    {
+      for ( j = 0; j < 4; ++j )
+      {
+        result = j;
+        if ( *(_BYTE *)(a1 + 24LL * j + 140) && *(_BYTE *)(a1 + 24LL * j + 142) == i )
+        {
+          result = a1 + 120 + 24LL * j;
+          if ( result )
+          {
+            result = EtwpGetUmProcessImageInfo(i, a1);
+          }
+          break;
+        }
+      }
+    }
+  }
+  return result;
+}

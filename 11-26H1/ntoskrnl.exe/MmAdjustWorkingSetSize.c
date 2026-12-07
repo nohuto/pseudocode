@@ -1,0 +1,16 @@
+/*
+ * XREFs of MmAdjustWorkingSetSize
+ * Callers:
+ *     PspApplyWorkingSetLimits
+ *     PspApplyWorkingSetLimitsToProcess
+ * Callees:
+ *     MmAdjustWorkingSetSizeEx
+ */
+
+__int64 __fastcall MmAdjustWorkingSetSize(unsigned __int64 a1, unsigned __int64 a2, int a3, char a4)
+{
+  _BYTE v5[24]; // [rsp+30h] [rbp-18h] BYREF
+
+  v5[0] = 0;
+  return MmAdjustWorkingSetSizeEx(a1, a2, a3, a4, 0, v5);
+}

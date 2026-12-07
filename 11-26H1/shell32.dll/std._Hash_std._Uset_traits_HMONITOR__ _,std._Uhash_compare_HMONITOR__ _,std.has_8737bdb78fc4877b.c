@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?_Bump_erased@_Range_eraser@?$_Hash@V?$_Uset_traits@PEAUHMONITOR__@@V?$_Uhash_compare@PEAUHMONITOR__@@U?$hash@PEAUHMONITOR__@@@std@@U?$equal_to@PEAUHMONITOR__@@@3@@std@@V?$allocator@PEAUHMONITOR__@@@3@$0A@@std@@@std@@QEAAXXZ
+ * Callers:
+ *     ?_Unchecked_erase@?$_Hash@V?$_Uset_traits@PEAUHMONITOR__@@V?$_Uhash_compare@PEAUHMONITOR__@@U?$hash@PEAUHMONITOR__@@@std@@U?$equal_to@PEAUHMONITOR__@@@3@@std@@V?$allocator@PEAUHMONITOR__@@@3@$0A@@std@@@std@@AEAAPEAU?$_List_node@PEAUHMONITOR__@@PEAX@2@PEAU32@QEAU32@@Z
+ * Callees:
+ *     ??$_Deallocate@$0BA@@std@@YAXPEAX_K@Z
+ */
+
+__int64 __fastcall std::_Hash<std::_Uset_traits<HMONITOR__ *,std::_Uhash_compare<HMONITOR__ *,std::hash<HMONITOR__ *>,std::equal_to<HMONITOR__ *>>,std::allocator<HMONITOR__ *>,0>>::_Range_eraser::_Bump_erased(
+        _QWORD *a1)
+{
+  _QWORD *v2; // rcx
+  __int64 result; // rax
+
+  v2 = (_QWORD *)a1[2];
+  a1[2] = *v2;
+  std::_Deallocate<16>(v2, (const struct std::nothrow_t *)0x18);
+  result = *a1;
+  --*(_QWORD *)(*a1 + 8LL);
+  return result;
+}

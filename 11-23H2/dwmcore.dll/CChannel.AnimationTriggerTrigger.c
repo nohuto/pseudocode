@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?AnimationTriggerTrigger@CChannel@@UEAAJI_K@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0CChannelLock@CChannel@@QEAA@PEAV1@@Z
+ *     ??1CChannelLock@CChannel@@QEAA@XZ
+ *     ?CheckHandle@CChannel@@AEAAXIW4MIL_RESOURCE_TYPE@@@Z
+ *     ?SendCommand@CChannel@@QEAAJPEAXI@Z
+ */
+
+__int64 __fastcall CChannel::AnimationTriggerTrigger(CChannel *this, unsigned int a2, __int64 a3)
+{
+  unsigned int v6; // ebx
+  _DWORD v8[2]; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v9; // [rsp+28h] [rbp-20h]
+  _BYTE v10[24]; // [rsp+30h] [rbp-18h] BYREF
+
+  CChannel::CChannelLock::CChannelLock((CChannel::CChannelLock *)v10, this);
+  CChannel::CheckHandle((__int64)this, a2, 94);
+  v8[0] = _mm_load_si128((const __m128i *)&_xmm).m128i_u32[0];
+  v8[1] = a2;
+  v9 = a3;
+  v6 = CChannel::SendCommand(this, v8, 0x10u);
+  CChannel::CChannelLock::~CChannelLock((CChannel::CChannelLock *)v10);
+  return v6;
+}

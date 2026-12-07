@@ -1,0 +1,32 @@
+/*
+ * XREFs of ?CUsersLibrariesDropTarget_CreateInstance@@YAJPEAUHWND__@@AEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     ?CreateViewObject@CUsersLibrariesFolderUI@@UEAAJPEAUHWND__@@AEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     ??0CIDLDropTarget@@QEAA@PEAUHWND__@@@Z
+ *     ??2@YAPEAX_K@Z
+ *     ?Release@CAdvancedDlgEventListener@@UEAAKXZ
+ */
+
+__int64 __fastcall CUsersLibrariesDropTarget_CreateInstance(HWND a1, IID *riid, void **ppv)
+{
+  unsigned int v6; // edi
+  CIDLDropTarget *v7; // rax
+  CIDLDropTarget *v8; // rbx
+
+  *ppv = 0LL;
+  v6 = -2147024882;
+  v7 = (CIDLDropTarget *)operator new(0x60uLL);
+  v8 = v7;
+  if ( v7 )
+  {
+    CIDLDropTarget::CIDLDropTarget(v7, a1);
+    *((_QWORD *)v8 + 10) = 0LL;
+    *((_QWORD *)v8 + 11) = 0LL;
+    *((_QWORD *)v8 + 1) = &CUsersLibrariesDropTarget::`vftable'{for `CObjectWithSite'};
+    *(_QWORD *)v8 = &CUsersLibrariesDropTarget::`vftable'{for `IDropTarget'};
+    v6 = QISearch(v8, &stru_180624EF8, riid, ppv);
+    CAdvancedDlgEventListener::Release(v8);
+  }
+  return v6;
+}

@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?SetWindowTheme@CBooleanCheckMarkControl@@UEAAJPEBG0@Z
+ * Callers:
+ *     ?Initialize@CBooleanCheckMarkControl@@UEAAJPEAUIUnknown@@W4tagPROPDESC_CONTROL_TYPE@@@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CBooleanCheckMarkControl::SetWindowTheme(
+        CBooleanCheckMarkControl *this,
+        const unsigned __int16 *a2,
+        const unsigned __int16 *a3)
+{
+  void *v4; // rcx
+
+  v4 = (void *)*((_QWORD *)this + 3);
+  if ( v4 )
+  {
+    CloseThemeData(v4);
+  }
+  *((_QWORD *)this + 3) = OpenThemeData(0LL, L"Header");
+  return 0LL;
+}

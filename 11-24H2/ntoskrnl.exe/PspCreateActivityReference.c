@@ -1,0 +1,49 @@
+/*
+ * XREFs of PspCreateActivityReference
+ * Callers:
+ *     NtAcquireProcessActivityReference
+ * Callees:
+ *     ObCreateObjectEx
+ *     ObInsertObjectEx
+ *     PsChargeProcessWakeCounter
+ */
+
+__int64 __fastcall PspCreateActivityReference(__int64 a1, __int64 a2)
+{
+  char PreviousMode; // r9
+  __int64 result; // rax
+  _QWORD *v6; // rbx
+  int v7; // [rsp+20h] [rbp-60h]
+  _QWORD v8[3]; // [rsp+50h] [rbp-30h] BYREF
+  int v9; // [rsp+68h] [rbp-18h]
+  int v10; // [rsp+6Ch] [rbp-14h]
+  __int128 v11; // [rsp+70h] [rbp-10h]
+  PVOID Object; // [rsp+A0h] [rbp+20h] BYREF
+
+  v10 = 0;
+  Object = 0LL;
+  PreviousMode = KeGetCurrentThread()->PreviousMode;
+  v8[1] = 0LL;
+  v8[2] = 0LL;
+  v8[0] = 48LL;
+  v9 = 32;
+  v11 = 0LL;
+  result = ObCreateObjectEx(
+             0,
+             (_DWORD *)PspActivityReferenceObjectType,
+             (__int64)v8,
+             PreviousMode,
+             v7,
+             8,
+             0,
+             8,
+             &Object,
+             0LL);
+  if ( (int)result >= 0 )
+  {
+    v6 = Object;
+    *v6 = PsChargeProcessWakeCounter(a1, 0, 5, (__int64)Object);
+    return ObInsertObjectEx(v6, 0LL, 983040, 0, 0, 0LL, a2);
+  }
+  return result;
+}

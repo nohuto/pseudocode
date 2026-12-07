@@ -1,0 +1,45 @@
+/*
+ * XREFs of ?GetTargetFromId@DMMVIDPN@@QEAAPEAVDMMVIDPNTARGET@@I@Z
+ * Callers:
+ *     ?AcquirePathInfo@DXGK_VIDPNTOPOLOGY_INTERFACE_V1_IMPL@@YAJQEAUD3DKMDT_HVIDPNTOPOLOGY__@@IIPEAPEBU_D3DKMDT_VIDPN_PRESENT_PATH@@@Z
+ *     ?AcquireTargetModeSet@DXGDMM_VIDPN_INTERFACE_V1_IMPL@@YAJQEAUD3DKMDT_HVIDPN__@@IPEAPEAUD3DKMDT_HVIDPNTARGETMODESET__@@PEAPEBU_DXGDMM_VIDPNTARGETMODESET_INTERFACE@@@Z
+ *     ?AddPathToVidPnTopology@VIDPN_MGR@@QEBAJQEAVDMMVIDPNTOPOLOGY@@IIW4_D3DKMDT_VIDPN_PRESENT_PATH_IMPORTANCE@@GEW4_D3DKMDT_MONITOR_CONNECTIVITY_CHECKS@@@Z
+ *     ?AssignTargetModeSet@DXGK_VIDPN_INTERFACE_V1_IMPL@@YAJQEAUD3DKMDT_HVIDPN__@@IQEAUD3DKMDT_HVIDPNTARGETMODESET__@@@Z
+ *     ?CreateNewPath@DMMVIDPNTOPOLOGY@@QEBAJAEBU_D3DKMDT_VIDPN_PRESENT_PATH@@PEAPEAVDMMVIDPNPRESENTPATH@@@Z
+ *     ?CreateNewTargetModeSetImpl@DXGK_VIDPN_INTERFACE_V1_IMPL@@YAJQEAUD3DKMDT_HVIDPN__@@IW4_DXGK_VIDPN_INTERFACE_VERSION@@PEAPEAUD3DKMDT_HVIDPNTARGETMODESET__@@PEAPEBU_DXGK_VIDPNTARGETMODESET_INTERFACE@@@Z
+ *     ?PinModalityOnPathInVidPnTopology@VIDPN_MGR@@QEAAJQEAVDMMVIDPNTOPOLOGY@@PEBU_D3DKMDT_FUNCTIONAL_VIDPN_PRESENT_PATH@@@Z
+ * Callees:
+ *     <none>
+ */
+
+struct DMMVIDPNTARGET *__fastcall DMMVIDPN::GetTargetFromId(DMMVIDPN *this, int a2)
+{
+  _QWORD *v2; // r8
+  struct DMMVIDPNTARGET *result; // rax
+  _QWORD *v4; // rcx
+
+  v2 = (_QWORD *)(*((_QWORD *)this + 39) + 24LL);
+  if ( (_QWORD *)*v2 == v2 )
+  {
+    return 0LL;
+  }
+  result = (struct DMMVIDPNTARGET *)(*v2 - 8LL);
+  if ( *v2 != 8LL )
+  {
+    do
+    {
+      if ( *((_DWORD *)result + 6) == a2 )
+      {
+        break;
+      }
+      v4 = (_QWORD *)*((_QWORD *)result + 1);
+      result = (struct DMMVIDPNTARGET *)(v4 - 1);
+      if ( v4 == v2 )
+      {
+        result = 0LL;
+      }
+    }
+    while ( result );
+  }
+  return result;
+}

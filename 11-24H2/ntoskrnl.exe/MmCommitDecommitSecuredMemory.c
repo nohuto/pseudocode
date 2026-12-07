@@ -1,0 +1,55 @@
+/*
+ * XREFs of MmCommitDecommitSecuredMemory
+ * Callers:
+ *     VmpUpdateCommitStateMemoryRange
+ * Callees:
+ *     memset_0
+ *     MiAllocateVirtualMemory
+ *     MiFreeVirtualMemory
+ *     MiObtainReferencedSecureVad
+ */
+
+__int64 __fastcall MmCommitDecommitSecuredMemory(__int64 a1, __int64 a2, int a3, __int64 a4)
+{
+  __int64 Process; // r15
+  __int64 v7; // rbx
+  __int64 *v8; // r12
+  __int64 v9; // rsi
+  unsigned __int64 v10; // r14
+  _QWORD v12[5]; // [rsp+60h] [rbp-59h] BYREF
+  int v13; // [rsp+88h] [rbp-31h]
+  int v14; // [rsp+8Ch] [rbp-2Dh]
+  char v15; // [rsp+99h] [rbp-20h]
+  __int64 v16; // [rsp+B8h] [rbp-1h]
+  __int64 v17; // [rsp+C0h] [rbp+7h]
+  __int64 v18; // [rsp+120h] [rbp+67h] BYREF
+  unsigned __int64 v19; // [rsp+138h] [rbp+7Fh] BYREF
+
+  v18 = a1;
+  LODWORD(v19) = 0;
+  Process = (__int64)KeGetCurrentThread()->ApcState.Process;
+  v7 = a4 ^ qword_140E2DC00 ^ Process;
+  v8 = (__int64 *)MiObtainReferencedSecureVad(v7, &v19);
+  if ( !v8 )
+  {
+    return (unsigned int)v19;
+  }
+  v9 = v18;
+  v10 = a2 + v18 - 1;
+  v19 = v10;
+  if ( !a3 )
+  {
+    return MiFreeVirtualMemory(Process, (ULONG_PTR)v8, (unsigned __int64 *)&v18, &v19, a2, 0x4000, 0, 0, 0, 0LL, v7);
+  }
+  memset_0(v12, 0, 0x80uLL);
+  v17 = Process;
+  v12[2] = 4096LL;
+  v13 = 4096;
+  v16 = Process;
+  v12[0] = v9;
+  v12[1] = v10;
+  v12[3] = a2;
+  v14 = a3;
+  v15 = 0;
+  return MiAllocateVirtualMemory((__int64)v12, 0LL, v8, v7, &v18);
+}

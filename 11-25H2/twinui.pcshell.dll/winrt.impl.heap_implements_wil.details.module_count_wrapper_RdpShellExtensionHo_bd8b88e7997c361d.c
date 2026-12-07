@@ -1,0 +1,29 @@
+/*
+ * XREFs of ??0?$heap_implements@V?$module_count_wrapper@VRdpShellExtensionHost@@@details@wil@@@impl@winrt@@QEAA@XZ
+ * Callers:
+ *     ?CreateInstance@?$wrl_factory_for_winrt_com_class@VRdpShellExtensionHost@@@wil@@UEAAJPEAUIUnknown@@AEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     ??0RdpShellExtensionHost@@QEAA@XZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=1
+RdpShellExtensionHost *__fastcall winrt::impl::heap_implements<wil::details::module_count_wrapper<RdpShellExtensionHost>>::heap_implements<wil::details::module_count_wrapper<RdpShellExtensionHost>>(
+        RdpShellExtensionHost *a1)
+{
+  RdpShellExtensionHost::RdpShellExtensionHost(a1);
+  *(_QWORD *)a1 = &wil::details::module_count_wrapper<RdpShellExtensionHost>::`vftable'{for `winrt::impl::producer_convert<winrt::immersive_shell_component,IObjectWithSite,void>'};
+  *((_QWORD *)a1 + 1) = &winrt::impl::heap_implements<wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::DashboardTaskbarButtonSettingsManager>>::`vftable'{for `winrt::impl::producer_convert<winrt::immersive_shell_component,IServiceProvider,void>'};
+  *((_QWORD *)a1 + 2) = &winrt::Windows::Internal::Shell::implementation::CloudPCComponent::`vftable'{for `winrt::impl::producer_convert<winrt::immersive_shell_component,IImmersiveShellComponent,void>'};
+  *((_QWORD *)a1 + 4) = &wil::details::module_count_wrapper<RdpShellExtensionHost>::`vftable';
+  if ( Microsoft::WRL::Details::ModuleBase::module_ )
+  {
+    (*(void (__fastcall **)(struct Microsoft::WRL::Details::ModuleBase *))(*(_QWORD *)Microsoft::WRL::Details::ModuleBase::module_
+                                                                         + 8LL))(Microsoft::WRL::Details::ModuleBase::module_);
+  }
+  *(_QWORD *)a1 = &wil::details::module_count_wrapper<RdpShellExtensionHost>::`vftable'{for `winrt::impl::producer_convert<winrt::immersive_shell_component,IObjectWithSite,void>'};
+  *((_QWORD *)a1 + 1) = &winrt::impl::heap_implements<wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::DashboardTaskbarButtonSettingsManager>>::`vftable'{for `winrt::impl::producer_convert<winrt::immersive_shell_component,IServiceProvider,void>'};
+  *((_QWORD *)a1 + 2) = &winrt::Windows::Internal::Shell::implementation::CloudPCComponent::`vftable'{for `winrt::impl::producer_convert<winrt::immersive_shell_component,IImmersiveShellComponent,void>'};
+  *((_QWORD *)a1 + 4) = &wil::details::module_count_wrapper<RdpShellExtensionHost>::`vftable';
+  return a1;
+}

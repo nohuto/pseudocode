@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?CacheAsyncRefreshOrientation@DXGSESSIONDATA@@QEAAXAEAU?$AlpcDatagram@$04@DispBroker@@@Z
+ * Callers:
+ *     ?SendDisplayBrokerMessage@DispBrokerClient@@QEAAJKPEAU_PORT_MESSAGE@@PEAU_ALPC_MESSAGE_ATTRIBUTES@@0PEA_K1PEAT_LARGE_INTEGER@@@Z
+ * Callees:
+ *     ??0DXGAUTOMUTEX@@QEAA@QEAVDXGFASTMUTEX@@E@Z
+ *     ??1DXGPROCESSCOPYPROTECTIONMUTEX@@QEAA@XZ
+ *     ?Acquire@DXGAUTOMUTEX@@QEAAXXZ
+ */
+
+void __fastcall DXGSESSIONDATA::CacheAsyncRefreshOrientation(__int64 a1, _DWORD *a2)
+{
+  _BYTE v4[24]; // [rsp+20h] [rbp-18h] BYREF
+
+  DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v4, (struct DXGFASTMUTEX *const)(a1 + 19040), 0);
+  DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v4);
+  *(_DWORD *)(a1 + 19108) = a2[20];
+  *(_DWORD *)(a1 + 19112) = a2[21];
+  *(_DWORD *)(a1 + 19116) = a2[22];
+  *(_BYTE *)(a1 + 19104) = 1;
+  DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v4);
+}

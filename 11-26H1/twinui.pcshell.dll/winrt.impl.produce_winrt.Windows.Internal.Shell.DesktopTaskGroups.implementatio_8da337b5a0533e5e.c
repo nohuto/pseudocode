@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?MoveToDesktop@?$produce@UDesktopTaskGroupsSwitchItemController@implementation@DesktopTaskGroups@Shell@Internal@Windows@winrt@@UIPlatformTaskGroupsSwitchItemController@TaskGroups@4567@@impl@winrt@@UEAAHPEAX0@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?MoveToDesktop@DesktopTaskGroupsSwitchItemController@implementation@DesktopTaskGroups@Shell@Internal@Windows@winrt@@QEAAXAEBUISwitchItem@Multitasking@ComposableShell@567@AEBUIVirtualDesktop@9ComposableShell@567@@Z
+ */
+
+__int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::Shell::DesktopTaskGroups::implementation::DesktopTaskGroupsSwitchItemController,winrt::Windows::Internal::Shell::TaskGroups::IPlatformTaskGroupsSwitchItemController>::MoveToDesktop(
+        __int64 a1,
+        __int64 *a2,
+        __int64 a3,
+        const char *a4)
+{
+  winrt::Windows::Internal::Shell::DesktopTaskGroups::implementation::DesktopTaskGroupsSwitchItemController *v4; // rcx
+  __int64 result; // rax
+  int v6; // [rsp+30h] [rbp+8h] BYREF
+  __int64 *v7; // [rsp+38h] [rbp+10h] BYREF
+  __int64 v8; // [rsp+40h] [rbp+18h] BYREF
+
+  v8 = a3;
+  v7 = a2;
+  v4 = (winrt::Windows::Internal::Shell::DesktopTaskGroups::implementation::DesktopTaskGroupsSwitchItemController *)((a1 - 16) & -(__int64)(a1 != 0));
+  try
+  {
+    winrt::Windows::Internal::Shell::DesktopTaskGroups::implementation::DesktopTaskGroupsSwitchItemController::MoveToDesktop(
+      v4,
+      &v7,
+      (const struct winrt::Windows::Internal::ComposableShell::Multitasking::IVirtualDesktop *)&v8,
+      a4);
+    result = 0LL;
+  }
+  catch ( ... )
+  {
+    return (unsigned int)*winrt::to_hresult(&v6);
+  }
+  return result;
+}

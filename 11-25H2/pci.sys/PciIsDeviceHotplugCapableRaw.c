@@ -1,0 +1,27 @@
+/*
+ * XREFs of PciIsDeviceHotplugCapableRaw
+ * Callers:
+ *     PciPreScanAllocateBridgeRaw
+ * Callees:
+ *     PciReadConfigRaw
+ */
+
+bool __fastcall PciIsDeviceHotplugCapableRaw(__int64 a1, unsigned int a2, unsigned int a3, int a4)
+{
+  unsigned __int8 v9[24]; // [rsp+30h] [rbp-18h] BYREF
+  __int16 v10; // [rsp+68h] [rbp+20h] BYREF
+
+  v10 = 0;
+  *(_DWORD *)v9 = 0;
+  if ( !a4 )
+  {
+    return 0;
+  }
+  PciReadConfigRaw(a1, a2, a3, (unsigned __int8 *)&v10, a4 + 2, 2);
+  if ( ((((unsigned __int8)v10 >> 4) - 4) & 0xFFFD) != 0 || (v10 & 0x100) == 0 )
+  {
+    return 0;
+  }
+  PciReadConfigRaw(a1, a2, a3, v9, a4 + 20, 4);
+  return (v9[0] & 0x40) != 0;
+}

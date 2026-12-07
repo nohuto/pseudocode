@@ -1,0 +1,32 @@
+/*
+ * XREFs of ??1LivePreviewResource@@QEAA@XZ
+ * Callers:
+ *     ??$_Destroy_range@V?$allocator@ULivePreviewResource@@@std@@@std@@YAXPEAULivePreviewResource@@QEAU1@AEAV?$allocator@ULivePreviewResource@@@0@@Z
+ *     ?s_UpdateResourcesForMonitor@CLivePreview@@CAHPEAUHMONITOR__@@PEAUHDC__@@PEAUtagRECT@@_J@Z
+ *     _CLivePreview::s_UpdateResourcesForMonitor_::_1_::dtor$0
+ * Callees:
+ *     ??1?$com_ptr_t@VCDisplaySecondaryOnlyToExtendAnimatedVisual@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ
+ *     ??1CVisualBrush@@QEAA@XZ
+ *     ?RemoveSelfFromParent@CVisual@@QEAAJXZ
+ */
+
+void __fastcall LivePreviewResource::~LivePreviewResource(CContainerVisual ***this)
+{
+  CContainerVisual **v2; // rcx
+  CContainerVisual **v3; // rcx
+
+  v2 = *this;
+  if ( v2 )
+  {
+    CVisual::RemoveSelfFromParent(v2);
+  }
+  v3 = this[5];
+  if ( v3 )
+  {
+    CVisual::RemoveSelfFromParent(v3);
+  }
+  CVisualBrush::~CVisualBrush((CVisualBrush *)(this + 6));
+  wil::com_ptr_t<CDisplaySecondaryOnlyToExtendAnimatedVisual,wil::err_returncode_policy>::~com_ptr_t<CDisplaySecondaryOnlyToExtendAnimatedVisual,wil::err_returncode_policy>((CBaseObject **)this + 5);
+  CVisualBrush::~CVisualBrush((CVisualBrush *)(this + 1));
+  wil::com_ptr_t<CDisplaySecondaryOnlyToExtendAnimatedVisual,wil::err_returncode_policy>::~com_ptr_t<CDisplaySecondaryOnlyToExtendAnimatedVisual,wil::err_returncode_policy>((CBaseObject **)this);
+}

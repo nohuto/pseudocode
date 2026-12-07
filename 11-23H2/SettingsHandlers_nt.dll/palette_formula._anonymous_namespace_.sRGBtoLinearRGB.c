@@ -1,0 +1,22 @@
+/*
+ * XREFs of palette_formula::_anonymous_namespace_::sRGBtoLinearRGB
+ * Callers:
+ *     palette_formula::_anonymous_namespace_::rgbToXyz
+ * Callees:
+ *     pow
+ */
+
+double __fastcall palette_formula::_anonymous_namespace_::sRGBtoLinearRGB(unsigned __int8 a1)
+{
+  double v1; // xmm0_8
+
+  v1 = (double)a1 / 255.0;
+  if ( v1 > 0.04045 )
+  {
+    return pow((v1 + 0.055) / 1.055, 2.4);
+  }
+  else
+  {
+    return v1 / 12.92;
+  }
+}

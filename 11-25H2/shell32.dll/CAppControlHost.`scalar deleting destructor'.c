@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??_GCAppControlHost@@UEAAPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1HWNDFloat@@UEAA@XZ
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z
+ */
+
+CAppControlHost *__fastcall CAppControlHost::`scalar deleting destructor'(CAppControlHost *this, char a2)
+{
+  HWNDFloat::~HWNDFloat(this);
+  if ( (a2 & 1) != 0 )
+  {
+    operator delete(this, (const struct std::nothrow_t *)0x170);
+  }
+  return this;
+}

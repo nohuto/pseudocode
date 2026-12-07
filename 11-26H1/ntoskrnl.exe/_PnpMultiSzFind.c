@@ -1,0 +1,37 @@
+/*
+ * XREFs of _PnpMultiSzFind
+ * Callers:
+ *     _CmMergeFilterLists
+ * Callees:
+ *     _wcsicmp
+ */
+
+wchar_t *__fastcall PnpMultiSzFind(wchar_t *Str1, wchar_t *Str2)
+{
+  __int64 v3; // rsi
+  __int64 v4; // rbp
+  __int64 v6; // rdi
+
+  v3 = 0LL;
+  v4 = -1LL;
+  do
+  {
+    ++v4;
+  }
+  while ( Str2[v4] );
+  while ( *Str1 )
+  {
+    v6 = -1LL;
+    do
+    {
+      ++v6;
+    }
+    while ( Str1[v6] );
+    if ( (_DWORD)v6 == (_DWORD)v4 && !wcsicmp(Str1, Str2) )
+    {
+      return Str1;
+    }
+    Str1 += (unsigned int)(v6 + 1);
+  }
+  return (wchar_t *)v3;
+}

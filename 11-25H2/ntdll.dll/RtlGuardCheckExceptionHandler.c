@@ -1,0 +1,85 @@
+/*
+ * XREFs of RtlGuardCheckExceptionHandler
+ * Callers:
+ *     RcFrameConsolidation
+ *     RtlGuardRestoreContext
+ *     RtlUnwindEx
+ * Callees:
+ *     bsearch_s
+ *     RtlFailFast2
+ *     RtlImageDirectoryEntryToData
+ *     RtlImageNtHeaderEx
+ *     RtlpxLookupFunctionTable
+ */
+
+__int64 __fastcall RtlGuardCheckExceptionHandler(PVOID BaseAddress, char a2, char *a3)
+{
+  char v6; // bp
+  PVOID v7; // rsi
+  PVOID v8; // rdx
+  rsize_t v9; // r8
+  int Key; // [rsp+30h] [rbp-48h] BYREF
+  PIMAGE_NT_HEADERS OutHeaders; // [rsp+38h] [rbp-40h] BYREF
+  PVOID BaseOfImage[2]; // [rsp+40h] [rbp-38h] BYREF
+  __int64 v14; // [rsp+50h] [rbp-28h]
+  ULONG Size; // [rsp+98h] [rbp+20h] BYREF
+
+  if ( !qword_1801F0508 || (dword_1801F04EC & 1) != 0 )
+  {
+    if ( a3 )
+    {
+      *a3 = 1;
+    }
+  }
+  else
+  {
+    v6 = 0;
+    v14 = 0LL;
+    *(_OWORD *)BaseOfImage = 0LL;
+    if ( (unsigned __int64)BaseAddress < *((_QWORD *)&xmmword_1801ED440 + 1)
+      || (unsigned __int64)BaseAddress >= *((_QWORD *)&xmmword_1801ED440 + 1)
+                                        + (unsigned __int64)(unsigned int)qword_1801ED450 )
+    {
+      RtlpxLookupFunctionTable(BaseAddress, (char **)BaseOfImage);
+    }
+    else
+    {
+      *(_OWORD *)BaseOfImage = xmmword_1801ED440;
+    }
+    v7 = BaseOfImage[1];
+    if ( BaseOfImage[1]
+      && (Size = 0,
+          OutHeaders = 0LL,
+          RtlImageNtHeaderEx(1u, BaseOfImage[1], 0LL, &OutHeaders),
+          (v8 = RtlImageDirectoryEntryToData(v7, 1u, 0xAu, &Size)) != 0LL)
+      && Size
+      && Size == *(_DWORD *)v8
+      && OutHeaders->FileHeader.Machine == 0x8664
+      && *(_DWORD *)v8 >= 0x118u
+      && (*((_DWORD *)v8 + 36) & 0x400000) != 0
+      && *((_QWORD *)v8 + 33) > (unsigned __int64)v7
+      && ((Key = (_DWORD)BaseAddress - (_DWORD)v7, (v9 = *((_QWORD *)v8 + 34)) == 0)
+       || !bsearch_s(
+             &Key,
+             *((const void **)v8 + 33),
+             v9,
+             (unsigned int)((*((_DWORD *)v8 + 36) >> 28) + 4),
+             RtlpTargetCompare,
+             0LL)) )
+    {
+      if ( !a2 )
+      {
+        RtlFailFast2(0x26u, (__int64)BaseAddress);
+      }
+    }
+    else
+    {
+      v6 = 1;
+    }
+    if ( a3 )
+    {
+      *a3 = v6;
+    }
+  }
+  return 0LL;
+}

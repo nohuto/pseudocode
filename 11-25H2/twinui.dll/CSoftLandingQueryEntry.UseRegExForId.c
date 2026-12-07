@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?UseRegExForId@CSoftLandingQueryEntry@@UEAA_NXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+bool __fastcall CSoftLandingQueryEntry::UseRegExForId(CSoftLandingQueryEntry *this)
+{
+  return *((_BYTE *)this + 18);
+}

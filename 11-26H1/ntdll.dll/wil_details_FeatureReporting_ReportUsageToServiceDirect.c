@@ -1,0 +1,38 @@
+/*
+ * XREFs of wil_details_FeatureReporting_ReportUsageToServiceDirect
+ * Callers:
+ *     wil_details_FeatureReporting_ReportUsageToService
+ * Callees:
+ *     RtlNotifyFeatureUsage
+ *     wil_details_FeatureReporting_RecordUsageInCache
+ */
+
+_BOOL8 __fastcall wil_details_FeatureReporting_ReportUsageToServiceDirect(__int64 a1, __int64 a2, int a3, int a4)
+{
+  __int16 v4; // bx
+  int v7; // ebp
+  ULONG v9; // eax
+  _RTL_FEATURE_USAGE_REPORT FeatureUsageReport; // [rsp+30h] [rbp-48h] BYREF
+  _BYTE v11[64]; // [rsp+38h] [rbp-40h] BYREF
+
+  v4 = a2;
+  v7 = wil_details_FeatureReporting_RecordUsageInCache(
+         (__int64)v11,
+         *(volatile signed __int32 **)(a1 + 8),
+         a3,
+         SHIDWORD(a2),
+         a4)[4];
+  if ( (v4 & 0x400) != 0 && a3 != 254 )
+  {
+    v9 = *(_DWORD *)(a1 + 24);
+    FeatureUsageReport.ReportingOptions = 0;
+    FeatureUsageReport.FeatureId = v9;
+    FeatureUsageReport.ReportingKind = a3;
+    if ( (v4 & 0x800) != 0 )
+    {
+      FeatureUsageReport.ReportingOptions |= 1u;
+    }
+    RtlNotifyFeatureUsage(&FeatureUsageReport);
+  }
+  return v7 == 0;
+}

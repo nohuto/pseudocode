@@ -1,0 +1,60 @@
+/*
+ * XREFs of CmInitializeProcessor
+ * Callers:
+ *     KiStartDynamicProcessor
+ * Callees:
+ *     __security_check_cookie
+ *     CmpAddProcessorConfigurationEntry
+ *     ExAllocatePool2
+ *     ExFreePoolWithTag
+ *     KeRevertToUserGroupAffinityThread
+ *     KeSetSystemGroupAffinityThread
+ *     ZwClose
+ *     ZwCreateKey
+ */
+
+NTSTATUS __fastcall CmInitializeProcessor(__int64 a1)
+{
+  NTSTATUS result; // eax
+  int v3; // ebx
+  unsigned int v4; // ecx
+  HANDLE KeyHandle; // [rsp+40h] [rbp-9h] BYREF
+  _GROUP_AFFINITY Affinity; // [rsp+48h] [rbp-1h] BYREF
+  OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+58h] [rbp+Fh] BYREF
+  _GROUP_AFFINITY PreviousAffinity; // [rsp+88h] [rbp+3Fh] BYREF
+
+  KeyHandle = 0LL;
+  ObjectAttributes.RootDirectory = 0LL;
+  ObjectAttributes.ObjectName = &CmRegistryMachineHardwareDescriptionSystemName;
+  *(_QWORD *)&ObjectAttributes.Length = 48LL;
+  *(_QWORD *)&ObjectAttributes.Attributes = 576LL;
+  Affinity = 0LL;
+  PreviousAffinity = 0LL;
+  *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+  result = ZwCreateKey(&KeyHandle, KEY_READ, &ObjectAttributes, 0, 0LL, 0, 0LL);
+  if ( result >= 0 )
+  {
+    CmpConfigurationData = ExAllocatePool2(POOL_FLAG_PAGED, (unsigned int)CmpConfigurationAreaSize, '  MC');
+    if ( CmpConfigurationData )
+    {
+      v4 = *((_DWORD *)KiGlobalState + *(unsigned int *)(a1 + 36));
+      Affinity.Reserved[1] = 0;
+      Affinity.Reserved[2] = 0;
+      *(_DWORD *)&Affinity.Group = (unsigned __int16)(v4 >> 6);
+      Affinity.Mask = 1LL << v4;
+      KeSetSystemGroupAffinityThread(&Affinity, &PreviousAffinity);
+      CmpAddProcessorConfigurationEntry(a1, *(_DWORD *)(a1 + 36), KeyHandle);
+      KeRevertToUserGroupAffinityThread(&PreviousAffinity);
+      ExFreePoolWithTag(CmpConfigurationData, 0);
+      v3 = 0;
+      CmpConfigurationData = 0LL;
+    }
+    else
+    {
+      v3 = -1073741670;
+    }
+    ZwClose(KeyHandle);
+    return v3;
+  }
+  return result;
+}

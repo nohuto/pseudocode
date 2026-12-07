@@ -1,0 +1,201 @@
+/*
+ * XREFs of ?_GetNewInfoOnInvoke@CNewMenu@@AEAAPEAUNEWOBJECTINFO@@PEAU_CMINVOKECOMMANDINFO@@PEAU2@PEAUNEWFILEINFO@@@Z
+ * Callers:
+ *     ?InvokeCommand@CNewMenu@@UEAAJPEAU_CMINVOKECOMMANDINFO@@@Z
+ * Callees:
+ *     ?_GetItemData@CNewMenu@@AEAAPEAUNEWOBJECTINFO@@PEAUHMENU__@@HI@Z
+ *     ?_GetNewFileInfoForNewObjectInfo@@YAXPEBUNEWOBJECTINFO@@PEAUNEWFILEINFO@@@Z
+ *     ?_GetNewObjectInfoForKey@@YAXPEAUHKEY__@@PEAUNEWOBJECTINFO@@@Z
+ *     ?_HasShellNew@@YAHPEBG_NPEAPEAUHKEY__@@PEAUNEWOBJECTINFO@@@Z
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?BuildNewObjectInfoCache@CNewMenu@@AEAAXAEAV?$CCoSimpleArray@PEAUNewMenuEntry@@$0PPPPPPPO@V?$CSimpleArrayStandardCompareHelper@PEAUNewMenuEntry@@@@@@PEAG@Z
+ *     ?FreeNewMenuEntries@@YAXAEAV?$CCoSimpleArray@PEAUNewMenuEntry@@$0PPPPPPPO@V?$CSimpleArrayStandardCompareHelper@PEAUNewMenuEntry@@@@@@@Z
+ *     ?GetNewFileInfoForStateRepositoryNewObjectInfo@@YAJPEBUNEWOBJECTINFO@@PEAUNEWFILEINFO@@@Z
+ *     ?RemoveAll@?$CTSimpleArray@PEAUIImeCompatibleChangedSink@@$0PPPPPPPO@V?$CTPolicyCoTaskMem@PEAUIImeCompatibleChangedSink@@@@V?$CSimpleArrayStandardCompareHelper@PEAUIImeCompatibleChangedSink@@@@V?$CSimpleArrayStandardMergeHelper@PEAUIImeCompatibleChangedSink@@@@@@QEAAXXZ
+ *     ?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_CentennialShellNew@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z
+ *     ?SHMapICIVerbToCmdID@@YAJPEAU_CMINVOKECOMMANDINFO@@PEBUICIVERBTOIDMAP@@PEAI@Z
+ *     ?SHTraceSQMCount@@YAXPEBU_EVENT_DESCRIPTOR@@K@Z
+ *     ?StringCchCopyW@@YAJPEAG_KPEBG@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     DPA_GetPtr
+ *     StateRepoNewMenuCache_GetNewMenuEntries
+ */
+
+// Hidden C++ exception states: #wind=2
+struct NEWOBJECTINFO *__fastcall CNewMenu::_GetNewInfoOnInvoke(
+        CNewMenu *this,
+        struct _CMINVOKECOMMANDINFO *a2,
+        struct NEWOBJECTINFO *a3,
+        char **a4)
+{
+  char **v4; // rdi
+  struct NEWOBJECTINFO *v5; // r15
+  int v8; // r12d
+  struct NEWOBJECTINFO *ItemData; // rbx
+  WCHAR *hwnd; // rdi
+  int *v11; // rax
+  int i; // r14d
+  PVOID Ptr; // r15
+  HKEY *v14; // r14
+  int v15; // eax
+  char v16; // r14
+  unsigned int v17; // r15d
+  EVENT_DESCRIPTOR **v18; // rdi
+  unsigned int v20; // [rsp+30h] [rbp-D0h] BYREF
+  struct NEWOBJECTINFO *v21; // [rsp+38h] [rbp-C8h]
+  _QWORD *v22; // [rsp+40h] [rbp-C0h]
+  char v23; // [rsp+48h] [rbp-B8h]
+  void *ppvOut; // [rsp+50h] [rbp-B0h] BYREF
+  _QWORD v25[5]; // [rsp+58h] [rbp-A8h] BYREF
+  WCHAR pwszDst[56]; // [rsp+80h] [rbp-80h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+148h] [rbp+48h]
+
+  v4 = a4;
+  ppvOut = a4;
+  v5 = a3;
+  v21 = a3;
+  v8 = 0;
+  ItemData = 0LL;
+  if ( a2->lpVerb < (LPCSTR)0x10000 )
+  {
+    ItemData = CNewMenu::_GetItemData(
+                 this,
+                 *((HMENU *)this + 7),
+                 (__int64)a3,
+                 LODWORD(a2->lpVerb) + *((_DWORD *)this + 16));
+  }
+  else
+  {
+    v20 = 0;
+    if ( (int)SHMapICIVerbToCmdID(a2, (const struct ICIVERBTOIDMAP *)&off_1805FA730, &v20) < 0 )
+    {
+      if ( a2->cbSize < 0x60 || (a2->fMask & 0x4000) == 0 || (hwnd = (WCHAR *)a2[1].hwnd) == 0LL )
+      {
+        if ( !SHAnsiToUnicode(a2->lpVerb, pwszDst, 50) )
+        {
+          return ItemData;
+        }
+        hwnd = pwszDst;
+        if ( !pwszDst )
+        {
+          return ItemData;
+        }
+      }
+    }
+    else if ( v20 == 1 )
+    {
+      hwnd = (WCHAR *)L"Folder";
+    }
+    else
+    {
+      if ( v20 != 2 )
+      {
+        return ItemData;
+      }
+      hwnd = (WCHAR *)L".lnk";
+    }
+    memset(v25, 0, 32);
+    v22 = v25;
+    v23 = 1;
+    if ( (int)StateRepoNewMenuCache_GetNewMenuEntries(v25) >= 0 )
+    {
+      CNewMenu::BuildNewObjectInfoCache((LPCITEMIDLIST *)this, (__int64)v25);
+      v11 = (int *)*((_QWORD *)this + 11);
+      if ( v11 )
+      {
+        v8 = *v11;
+      }
+      for ( i = 0; i < v8; ++i )
+      {
+        Ptr = DPA_GetPtr(*((HDPA *)this + 11), i);
+        if ( CompareStringOrdinal((LPCWCH)Ptr + 1508, -1, hwnd, -1, 1) == 2 )
+        {
+          ItemData = (struct NEWOBJECTINFO *)Ptr;
+          if ( Ptr )
+          {
+            goto LABEL_25;
+          }
+          break;
+        }
+      }
+      v5 = v21;
+    }
+    v14 = (HKEY *)ppvOut;
+    if ( (unsigned int)_HasShellNew(hwnd, 1, (HKEY *)ppvOut + 6, v5) )
+    {
+      v15 = StringCchCopyW((char *)v5 + 3016, 255LL, (char *)hwnd);
+      if ( v15 < 0 )
+      {
+        wil::details::in1diag3::_Log_Hr(
+          retaddr,
+          1487LL,
+          (__int64)"shell\\shell32\\unicpp\\newmenu.cpp",
+          (const char *)(unsigned int)v15);
+      }
+      _GetNewObjectInfoForKey(v14[6], v5);
+      ItemData = v5;
+    }
+LABEL_25:
+    FreeNewMenuEntries(v25);
+    CTSimpleArray<IImeCompatibleChangedSink *,4294967294,CTPolicyCoTaskMem<IImeCompatibleChangedSink *>,CSimpleArrayStandardCompareHelper<IImeCompatibleChangedSink *>,CSimpleArrayStandardMergeHelper<IImeCompatibleChangedSink *>>::RemoveAll((__int64)v25);
+    v4 = (char **)ppvOut;
+  }
+  if ( ItemData )
+  {
+    if ( *((_WORD *)ItemData + 1248) || *((_WORD *)ItemData + 988) )
+    {
+      wil::details::FeatureImpl<__WilFeatureTraits_Feature_CentennialShellNew>::ReportUsage(
+        `wil::Feature<__WilFeatureTraits_Feature_CentennialShellNew>::GetImpl'::`2'::impl,
+        1u,
+        0);
+      wil::details::FeatureImpl<__WilFeatureTraits_Feature_CentennialShellNew>::ReportUsage(
+        `wil::Feature<__WilFeatureTraits_Feature_CentennialShellNew>::GetImpl'::`2'::impl,
+        1u,
+        1u);
+      GetNewFileInfoForStateRepositoryNewObjectInfo((const WCHAR *)ItemData, v4);
+    }
+    else
+    {
+      _GetNewFileInfoForNewObjectInfo((const WCHAR *)ItemData, (struct NEWFILEINFO *)v4);
+    }
+    if ( EtwEventEnabled(Microsoft_Windows_Shell_Core_Provider_Context, &Shell32_NewMenu_Folder_Info) )
+    {
+      ppvOut = 0LL;
+      if ( IUnknown_QueryService(
+             *((IUnknown **)this + 2),
+             &CLSID_ShellDesktop,
+             &GUID_000214e2_0000_0000_c000_000000000046,
+             &ppvOut) >= 0 )
+      {
+        v16 = 0;
+        v17 = 0;
+        v18 = &off_1806428E0;
+        while ( !v16 )
+        {
+          if ( CompareStringOrdinal((LPCWCH)ItemData + 1508, -1, &(*(v18 - 2))->Id, -1, 1) == 2 && *v18 )
+          {
+            SHTraceSQMCount(*v18, *((_DWORD *)v18 + 2));
+            v16 = 1;
+          }
+          ++v17;
+          v18 += 4;
+          if ( v17 >= 3 )
+          {
+            if ( !v16 )
+            {
+              SHTraceSQMCount(&Shell32_NewMenu_Other_Info, 4387);
+            }
+            break;
+          }
+        }
+        (*(void (__fastcall **)(void *))(*(_QWORD *)ppvOut + 16LL))(ppvOut);
+      }
+    }
+    if ( (a2->fMask & 0x20000000) != 0 )
+    {
+      *((_DWORD *)ItemData + 4) |= 0x200u;
+    }
+  }
+  return ItemData;
+}

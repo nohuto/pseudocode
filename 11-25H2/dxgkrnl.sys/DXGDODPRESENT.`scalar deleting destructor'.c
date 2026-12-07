@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??_GDXGDODPRESENT@@QEAAPEAXI@Z
+ * Callers:
+ *     ?Destroy@ADAPTER_DISPLAY@@QEAAXXZ
+ *     ?DxgkpCreateDodPresent@@YAPEAVDXGDODPRESENT@@PEAVADAPTER_DISPLAY@@E@Z
+ * Callees:
+ *     ??1DXGDODPRESENT@@QEAA@XZ
+ *     ??3?$DXGQUOTAALLOCATOR@$0BAA@$0GNGCEDEG@@@SAXPEAX@Z
+ */
+
+DXGDODPRESENT *__fastcall DXGDODPRESENT::`scalar deleting destructor'(DXGDODPRESENT *this)
+{
+  DXGDODPRESENT::~DXGDODPRESENT(this);
+  DXGQUOTAALLOCATOR<256,1835156294>::operator delete(this);
+  return this;
+}

@@ -1,0 +1,51 @@
+/*
+ * XREFs of ??$CreateExternalVector@PEAUHSTRING__@@V?$AgileVector@PEAUHSTRING__@@U?$DefaultEqualityPredicate@PEAUHSTRING__@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUHSTRING__@@@3456@$0A@@Internal@Collections@Foundation@Windows@@@detail@Internal@Collections@Foundation@Windows@@YAJP8IVectorStatics@Detail@234@EAAJPEAPEAU?$IVector@PEAUHSTRING__@@@234@@ZPEAPEAV?$AgileVector@PEAUHSTRING__@@U?$DefaultEqualityPredicate@PEAUHSTRING__@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAUHSTRING__@@@3456@$0A@@1234@@Z
+ * Callers:
+ *     ?InitTree@CRegTreeOptions@@UEAAJPEAUHWND__@@PEAUHKEY__@@PEBD2@Z
+ * Callees:
+ *     ??_9IVectorStatics@Detail@Collections@Foundation@Windows@@$BNI@AA
+ *     ?CreateReference@HStringReference@Wrappers@WRL@Microsoft@@AEAAXPEBGII@Z
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall Windows::Foundation::Collections::Internal::detail::CreateExternalVector<HSTRING__ *,Windows::Foundation::Collections::Internal::AgileVector<HSTRING__ *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<HSTRING__ *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<HSTRING__ *>,0>>(
+        __int64 a1,
+        __int64 *a2)
+{
+  int ActivationFactory; // ebx
+  __int64 v4; // rbx
+  __int64 v5; // rax
+  HSTRING_HEADER hstringHeader; // [rsp+20h] [rbp-40h] BYREF
+  __int64 v8; // [rsp+38h] [rbp-28h]
+  __int64 v9; // [rsp+40h] [rbp-20h] BYREF
+  __int64 v10; // [rsp+48h] [rbp-18h] BYREF
+
+  *a2 = 0LL;
+  v10 = 0LL;
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v10);
+  v8 = 0LL;
+  Microsoft::WRL::Wrappers::HStringReference::CreateReference(
+    &hstringHeader,
+    L"Windows.Foundation.Collections.Detail.Vector",
+    0x2Du,
+    0x2Cu);
+  ActivationFactory = RoGetActivationFactory(v8, (__int64)&GUID_08c77958_89bf_5cf8_a9cd_c72147b9b3a9, (__int64)&v10);
+  if ( ActivationFactory >= 0 )
+  {
+    v9 = 0LL;
+    v4 = v10;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v9);
+    ActivationFactory =  Windows::Foundation::Collections::Detail::IVectorStatics::`vcall'{216,{flat}}(v4, (__int64)&v9);
+    if ( ActivationFactory >= 0 )
+    {
+      v5 = v9;
+      v9 = 0LL;
+      *a2 = v5;
+      ActivationFactory = 0;
+    }
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v9);
+  }
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v10);
+  return (unsigned int)ActivationFactory;
+}

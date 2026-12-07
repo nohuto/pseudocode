@@ -1,0 +1,23 @@
+/*
+ * XREFs of ??0CHolographicExclusiveViewMarshaler@DirectComposition@@QEAA@XZ
+ * Callers:
+ *     ?CreatePrivateMarshaler@CApplicationChannel@DirectComposition@@IEAAJIPEAPEAVCResourceMarshaler@2@@Z
+ * Callees:
+ *     <none>
+ */
+
+DirectComposition::CHolographicExclusiveViewMarshaler *__fastcall DirectComposition::CHolographicExclusiveViewMarshaler::CHolographicExclusiveViewMarshaler(
+        DirectComposition::CHolographicExclusiveViewMarshaler *this)
+{
+  DirectComposition::CHolographicExclusiveViewMarshaler *result; // rax
+
+  *((_DWORD *)this + 8) = 0;
+  *((_QWORD *)this + 6) = 0LL;
+  *((_DWORD *)this + 4) |= 0x20u;
+  *((_DWORD *)this + 5) = ~(_DWORD)this ^ 1;
+  *(_QWORD *)this = &DirectComposition::CHolographicExclusiveViewMarshaler::`vftable';
+  result = this;
+  *((_QWORD *)this + 3) = 1LL;
+  *((_DWORD *)this + 9) = 78;
+  return result;
+}

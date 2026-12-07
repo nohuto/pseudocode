@@ -1,0 +1,14 @@
+/*
+ * XREFs of RestartCtxtPassive
+ * Callers:
+ *     <none>
+ * Callees:
+ *     InsertReadyQueue
+ */
+
+void __fastcall RestartCtxtPassive(__int64 a1)
+{
+  NewIrql = KeAcquireSpinLockRaiseToDpc(&SpinLock);
+  InsertReadyQueue(a1, (*(_DWORD *)(a1 + 64) & 0x100) == 0);
+  KeReleaseSpinLock(&SpinLock, NewIrql);
+}

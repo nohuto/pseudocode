@@ -1,0 +1,37 @@
+/*
+ * XREFs of HalpDmaGetAdapterVersion
+ * Callers:
+ *     HalAllocateAdapterChannel
+ *     HalGetAdapterV2
+ *     HalGetAdapterV3
+ *     HalGetScatterGatherList
+ *     HalJoinDmaDomain
+ *     HalpDmaAllocateContiguousPagesFromContiguousPool
+ *     HalpDmaAllocateContiguousPagesFromContiguousPoolAtHighLevel
+ *     HalpDmaAllocateMapRegistersAtHighLevel
+ *     HalpDmaAllocateScatterPagesFromScatterPoolAtHighLevel
+ *     HalpDmaGetAdapterCacheAlignment
+ *     HalpDmaNextContiguousPiece
+ *     IoFreeMapRegistersThunk
+ *     IoMapTransferInternal
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall HalpDmaGetAdapterVersion(__int64 a1)
+{
+  int v1; // edx
+  __int64 result; // rax
+
+  v1 = *(_DWORD *)(a1 + 156);
+  result = 2LL;
+  if ( v1 != 2 )
+  {
+    result = 0xFFFFFFFFLL;
+    if ( v1 == 3 )
+    {
+      return 3LL;
+    }
+  }
+  return result;
+}

@@ -1,0 +1,88 @@
+/*
+ * XREFs of EtwpCreateDirectoryFile
+ * Callers:
+ *     EtwpDelayCreate
+ * Callees:
+ *     RtlInitUnicodeString
+ *     ZwClose
+ *     ZwCreateFile
+ */
+
+__int64 __fastcall EtwpCreateDirectoryFile(
+        PCWSTR SourceString,
+        char a2,
+        char a3,
+        char a4,
+        HANDLE *a5,
+        PIO_STATUS_BLOCK IoStatusBlock,
+        int a7)
+{
+  ACCESS_MASK v10; // edx
+  ULONG CreateOptions; // ecx
+  ULONG CreateDisposition; // eax
+  NTSTATUS v13; // ebx
+  HANDLE FileHandle; // [rsp+60h] [rbp-31h] BYREF
+  UNICODE_STRING DestinationString; // [rsp+68h] [rbp-29h] BYREF
+  OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+78h] [rbp-19h] BYREF
+
+  FileHandle = 0LL;
+  memset(&ObjectAttributes, 0, 44);
+  DestinationString = 0LL;
+  if ( !a2 && !a5 )
+  {
+    return 3221225485LL;
+  }
+  RtlInitUnicodeString(&DestinationString, SourceString);
+  ObjectAttributes.Length = 48;
+  ObjectAttributes.RootDirectory = 0LL;
+  ObjectAttributes.ObjectName = &DestinationString;
+  ObjectAttributes.Attributes = a4 != 0 ? 576 : 1600;
+  *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+  if ( a2 )
+  {
+    CreateDisposition = 3;
+    v10 = 1180063;
+    CreateOptions = 33;
+  }
+  else
+  {
+    v10 = a4 != 0 ? 1245323 : 1179787;
+    CreateOptions = a3 != 0 ? 40 : 32;
+    CreateDisposition = a7 != 0 ? 3 : 5;
+  }
+  v13 = ZwCreateFile(
+          &FileHandle,
+          v10,
+          &ObjectAttributes,
+          IoStatusBlock,
+          0LL,
+          0x80u,
+          FILE_SHARE_READ|FILE_SHARE_DELETE,
+          CreateDisposition,
+          CreateOptions,
+          0LL,
+          0);
+  if ( v13 >= 0 && a2 && FileHandle )
+  {
+    ZwClose(FileHandle);
+    if ( a5 )
+    {
+      *a5 = 0LL;
+    }
+  }
+  else
+  {
+    if ( a5 )
+    {
+      *a5 = FileHandle;
+    }
+    if ( a2 )
+    {
+      if ( v13 == STATUS_SHARING_VIOLATION )
+      {
+        return 0;
+      }
+    }
+  }
+  return (unsigned int)v13;
+}

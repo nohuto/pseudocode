@@ -1,0 +1,84 @@
+/*
+ * XREFs of ?SetProperty@TextInput_CopilotHWKeyAppPicker@Personalization@SystemSettings@@UEAAJPEAUHSTRING__@@PEAUIInspectable@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$com_ptr_t@VRadialControllerAvailableAppSetting@RadialControllerSettings@SystemSettings@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ
+ *     ?_Decref@_Ref_count_base@std@@QEAAXXZ
+ *     ?GetInstance@CopilotHWKeyAppItemSingleton@DataModel@SystemSettings@@SA?AV?$shared_ptr@VCopilotHWKeyAppItemSingleton@DataModel@SystemSettings@@@std@@XZ
+ *     ?IsHstringEqual@DataModel@SystemSettings@@YA_NPEAUHSTRING__@@PEBG@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?SetSelectedApp@CopilotHWKeyAppItemSingleton@DataModel@SystemSettings@@QEAAXH@Z
+ *     ?TriggerCancel@CopilotHWKeyAppItemSingleton@DataModel@SystemSettings@@QEAAXXZ
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=4
+__int64 __fastcall SystemSettings::Personalization::TextInput_CopilotHWKeyAppPicker::SetProperty(
+        SystemSettings::Personalization::TextInput_CopilotHWKeyAppPicker *this,
+        SystemSettings::DataModel *a2,
+        struct IInspectable *a3)
+{
+  const unsigned __int16 *v5; // r8
+  SystemSettings::DataModel::CopilotHWKeyAppItemSingleton **Instance; // rax
+  struct IInspectableVtbl *lpVtbl; // rax
+  int v8; // eax
+  unsigned int v9; // ebx
+  __int64 v10; // rdx
+  SystemSettings::DataModel::CopilotHWKeyAppItemSingleton **v12; // rax
+  RTL_SRWLOCK v13; // [rsp+20h] [rbp-28h] BYREF
+  std::_Ref_count_base *v14; // [rsp+28h] [rbp-20h]
+  RTL_SRWLOCK v15; // [rsp+30h] [rbp-18h] BYREF
+  std::_Ref_count_base *v16; // [rsp+38h] [rbp-10h]
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+  int v18; // [rsp+68h] [rbp+20h] BYREF
+
+  if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802DAB88, (const unsigned __int16 *)a3) )
+  {
+    Instance = (SystemSettings::DataModel::CopilotHWKeyAppItemSingleton **)SystemSettings::DataModel::CopilotHWKeyAppItemSingleton::GetInstance(&v13);
+    SystemSettings::DataModel::CopilotHWKeyAppItemSingleton::TriggerCancel(*Instance);
+    if ( v14 )
+    {
+      std::_Ref_count_base::_Decref(v14);
+    }
+  }
+  else if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802FF040, v5) )
+  {
+    lpVtbl = a3->lpVtbl;
+    v13.Ptr = 0LL;
+    v8 = ((__int64 (__fastcall *)(struct IInspectable *, GUID *, RTL_SRWLOCK *))lpVtbl->QueryInterface)(
+           a3,
+           &GUID_4bd682dd_7554_40e9_9a9b_82654ede7e62,
+           &v13);
+    v9 = v8;
+    if ( v8 >= 0 )
+    {
+      v8 = (*(__int64 (__fastcall **)(PVOID, int *))(*(_QWORD *)v13.Ptr + 88LL))(v13.Ptr, &v18);
+      v9 = v8;
+      if ( v8 >= 0 )
+      {
+        v12 = (SystemSettings::DataModel::CopilotHWKeyAppItemSingleton **)SystemSettings::DataModel::CopilotHWKeyAppItemSingleton::GetInstance(&v15);
+        SystemSettings::DataModel::CopilotHWKeyAppItemSingleton::SetSelectedApp(*v12, v18);
+        if ( v16 )
+        {
+          std::_Ref_count_base::_Decref(v16);
+        }
+        wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)&v13);
+        return 0LL;
+      }
+      v10 = 2604LL;
+    }
+    else
+    {
+      v10 = 2602LL;
+    }
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      v10,
+      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\touchkeyboard.cpp",
+      (const char *)(unsigned int)v8);
+    wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>((__int64 *)&v13);
+    return v9;
+  }
+  return 0LL;
+}

@@ -1,0 +1,87 @@
+/*
+ * XREFs of ?AllocateStoragePageGpuData@VIDMM_FENCE_STORAGE_PAGE@@QEAAPEAUVIDMM_FENCE_STORAGE_PAGE_GPU_DATA@@PEAVVIDMM_GLOBAL@@@Z
+ * Callers:
+ *     ?MapGpuVA@VIDMM_FENCE_STORAGE_PAGE@@QEAAJPEAVVIDMM_GLOBAL@@PEAVVIDMM_DEVICE@@PEAVVIDMM_PROCESS@@PEAUVIDMM_MONITORED_FENCE_STORAGE@@PEA_KI_N@Z
+ * Callees:
+ *     ?RegisterFenceGpuData@VIDMM_GLOBAL@@QEAAJPEAUVIDMM_FENCE_STORAGE_PAGE_GPU_DATA@@@Z
+ *     ?SysMmAllocateLogicalMemory@@YAJPEAUSYSMM_ADAPTER@@_KPEBXPEAPEAX@Z
+ *     ?SysMmFreeLogicalMemory@@YAXPEAUSYSMM_ADAPTER@@PEAX@Z
+ *     DxgkLogInternalTriageEvent
+ */
+
+struct VIDMM_FENCE_STORAGE_PAGE_GPU_DATA *__fastcall VIDMM_FENCE_STORAGE_PAGE::AllocateStoragePageGpuData(
+        VIDMM_FENCE_STORAGE_PAGE *this,
+        struct VIDMM_GLOBAL *a2)
+{
+  _QWORD *Pool2; // rax
+  _QWORD *v5; // rbx
+  _QWORD *v6; // rax
+  __int64 v7; // rax
+  int LogicalMemory; // eax
+  int v9; // eax
+  VIDMM_FENCE_STORAGE_PAGE **v10; // rcx
+  __int64 v11; // rcx
+  __int64 v12; // r8
+  void *v14; // rdx
+
+  Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x50uLL, 'eaiV');
+  v5 = Pool2;
+  if ( !Pool2 )
+  {
+    _InterlockedIncrement(&dword_140082820);
+    WdLogSingleEntry0(6LL);
+    WdLogGlobalForLineNumber = 776;
+    DxgkLogInternalTriageEvent(
+      v11,
+      262145LL,
+      v12,
+      (__int64)L"Failed to allocate storage page gpu data",
+      776LL,
+      0LL,
+      0LL,
+      0LL);
+    return 0LL;
+  }
+  v6 = Pool2 + 4;
+  v6[1] = v6;
+  *v6 = v6;
+  v7 = *((_QWORD *)this + 15);
+  *((_DWORD *)v5 + 18) = 0;
+  v5[7] = v7;
+  v5[6] = a2;
+  LogicalMemory = SysMmAllocateLogicalMemory(
+                    *(struct SYSMM_ADAPTER **)(*((_QWORD *)a2 + 3) + 224LL),
+                    *(unsigned int *)(v7 + 40),
+                    this,
+                    (void **)v5 + 8);
+  if ( LogicalMemory < 0 )
+  {
+    WdLogSingleEntry1(3LL, LogicalMemory);
+    WdLogGlobalForLineNumber = 794;
+LABEL_11:
+    v14 = (void *)v5[8];
+    if ( v14 )
+    {
+      SysMmFreeLogicalMemory(*(struct SYSMM_ADAPTER **)(*((_QWORD *)a2 + 3) + 224LL), v14);
+    }
+    ExFreePoolWithTag(v5, 0);
+    return 0LL;
+  }
+  v9 = VIDMM_GLOBAL::RegisterFenceGpuData(a2, (struct VIDMM_FENCE_STORAGE_PAGE_GPU_DATA *)v5);
+  if ( v9 < 0 )
+  {
+    WdLogSingleEntry1(3LL, v9);
+    WdLogGlobalForLineNumber = 801;
+    goto LABEL_11;
+  }
+  v10 = (VIDMM_FENCE_STORAGE_PAGE **)*((_QWORD *)this + 8);
+  if ( *v10 != (VIDMM_FENCE_STORAGE_PAGE *)((char *)this + 56) )
+  {
+    __fastfail(3u);
+  }
+  *v5 = (char *)this + 56;
+  v5[1] = v10;
+  *v10 = (VIDMM_FENCE_STORAGE_PAGE *)v5;
+  *((_QWORD *)this + 8) = v5;
+  return (struct VIDMM_FENCE_STORAGE_PAGE_GPU_DATA *)v5;
+}

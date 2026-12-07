@@ -1,0 +1,27 @@
+/*
+ * XREFs of MiCreateRetpolineBitmap
+ * Callers:
+ *     MiInitializeRetpoline
+ * Callees:
+ *     MiInitializeDynamicBitmap
+ *     MiReleasePtes
+ *     MiReservePtes
+ */
+
+__int64 __fastcall MiCreateRetpolineBitmap(__int64 *a1)
+{
+  __int64 v2; // rdi
+
+  v2 = MiReservePtes((__int64)&qword_140C69A00, 0x10000u);
+  if ( !v2 )
+  {
+    return 3221225495LL;
+  }
+  if ( !(unsigned int)MiInitializeDynamicBitmap(&qword_140C65910, v2 << 25 >> 16, 0x80000000LL, 7) )
+  {
+    MiReleasePtes((__int64)&qword_140C69A00, v2, 0x10000u);
+    return 3221225495LL;
+  }
+  *a1 = v2 << 25 >> 16;
+  return 0LL;
+}

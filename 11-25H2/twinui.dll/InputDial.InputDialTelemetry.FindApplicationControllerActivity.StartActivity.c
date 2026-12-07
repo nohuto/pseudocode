@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?StartActivity@FindApplicationControllerActivity@InputDialTelemetry@InputDial@@QEAAXXZ
+ * Callers:
+ *     _lambda_0676b7c7619c529295674955ce9b6082_::operator()
+ * Callees:
+ *     ??$Write@U?$_tlgWrapperByVal@$07@@U?$_tlgWrapperByVal@$03@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$07@@AEBU?$_tlgWrapperByVal@$03@@@Z
+ *     ?EnsureWatchingCurrentThread@?$ActivityBase@VMonitorManagerLogging@@$0A@$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@IEAAXXZ
+ *     ?Provider@InputDialTelemetry@InputDial@@SAPEBU_tlgProvider_t@@XZ
+ *     ?zInternalRelatedId@?$ActivityBase@VDefaultAssocLogging@@$00$0EAAAAAAAAAAA@$04$0CAAAAAA@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEBAPEBU_GUID@@XZ
+ *     ?zInternalStart@?$ActivityBase@VInputDialTelemetry@InputDial@@$00$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAAXXZ
+ */
+
+void __fastcall InputDial::InputDialTelemetry::FindApplicationControllerActivity::StartActivity(
+        InputDial::InputDialTelemetry::FindApplicationControllerActivity *this)
+{
+  __int64 v2; // rcx
+  const struct _tlgProvider_t *v3; // rdi
+  const GUID *v4; // rax
+  DWORD CurrentThreadId; // [rsp+40h] [rbp+8h] BYREF
+  __int64 v6; // [rsp+48h] [rbp+10h] BYREF
+
+  wil::ActivityBase<InputDial::InputDialTelemetry,1,0,5,0,_TlgReflectorTag_Param0IsProviderType>::zInternalStart((__int64)this);
+  v3 = InputDial::InputDialTelemetry::Provider(v2);
+  if ( *(_DWORD *)v3 > 5u )
+  {
+    CurrentThreadId = GetCurrentThreadId();
+    v6 = 0LL;
+    v4 = (const GUID *)wil::ActivityBase<DefaultAssocLogging,1,70368744177664,5,33554432,_TlgReflectorTag_Param0IsProviderType>::zInternalRelatedId((__int64)this);
+    _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>>(
+      (__int64)v3,
+      byte_18046BED3,
+      (const GUID *)(*((_QWORD *)this + 34) + 8LL),
+      v4,
+      (__int64)&v6,
+      (__int64)&CurrentThreadId);
+  }
+  wil::ActivityBase<MonitorManagerLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::EnsureWatchingCurrentThread((__int64)this);
+}

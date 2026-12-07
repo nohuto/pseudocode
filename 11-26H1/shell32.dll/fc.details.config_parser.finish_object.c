@@ -1,0 +1,50 @@
+/*
+ * XREFs of ?finish_object@config_parser@details@fc@@UEAAJXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?error@config_parser@details@fc@@AEAAJJW4__FC_Report_Kind@@IPEBD@Z
+ *     ?in_array@config_parser@details@fc@@AEBA_NXZ
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall fc::details::config_parser::finish_object(fc::details::config_parser *this)
+{
+  __int64 v2; // rdx
+  __int64 v3; // rax
+  DirectUI *v4; // rsi
+  unsigned int v5; // edi
+  signed int v6; // eax
+  __int64 result; // rax
+  unsigned int v8; // [rsp+30h] [rbp-18h] BYREF
+
+  if ( !*((_QWORD *)this + 268) || fc::details::config_parser::in_array(this) )
+  {
+    *((_DWORD *)this + 6) = *((_DWORD *)this + 7);
+    result = 2147942413LL;
+    *((_DWORD *)this + 2) = 2205;
+  }
+  else
+  {
+    v8 = 0;
+    *((_QWORD *)this + 268) = v2 - 1;
+    v3 = 32 * (v2 - 1 + 3);
+    v4 = *(DirectUI **)((char *)this + v3 + 16);
+    v5 = *(_DWORD *)((char *)this + v3 + 24);
+    v6 = (***(__int64 (__fastcall ****)(_QWORD, int *))((char *)this + v3))(*(_QWORD *)((char *)this + v3), (int *)&v8);
+    if ( v6 >= 0 )
+    {
+      return 0LL;
+    }
+    else
+    {
+      if ( v8 )
+      {
+        v5 = v8;
+      }
+      return fc::details::config_parser::error((__int64)this, v6, 1005, (const char *)v5, v4);
+    }
+  }
+  return result;
+}

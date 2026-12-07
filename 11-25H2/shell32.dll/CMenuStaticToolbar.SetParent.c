@@ -1,0 +1,48 @@
+/*
+ * XREFs of ?SetParent@CMenuStaticToolbar@@UEAAXPEAUHWND__@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?CreateToolbar@CMenuStaticToolbar@@UEAAJPEAUHWND__@@@Z
+ *     ?SetWindowPos@CMenuStaticToolbar@@UEAAXPEAUtagSIZE@@PEAUtagRECT@@K@Z
+ */
+
+void __fastcall CMenuStaticToolbar::SetParent(HWND *this, HWND a2)
+{
+  int v4; // esi
+  HWND v5; // rbx
+  struct tagRECT si128; // [rsp+20h] [rbp-18h] BYREF
+
+  v4 = 5;
+  if ( a2 )
+  {
+    if ( !this[2] )
+    {
+      CMenuStaticToolbar::CreateToolbar((CMenuStaticToolbar *)this, a2);
+    }
+  }
+  else
+  {
+    si128 = (struct tagRECT)_mm_load_si128((const __m128i *)&_xmm_ffffffffffffffffffffffffffffffff);
+    CMenuStaticToolbar::SetWindowPos((CMenuStaticToolbar *)this, 0LL, &si128, 0);
+    v4 = 0;
+  }
+  v5 = this[39];
+  if ( !v5 )
+  {
+    v5 = this[2];
+  }
+  if ( IsWindow(v5) )
+  {
+    if ( !v4 )
+    {
+      ShowWindow(v5, 0);
+    }
+    SetParent(v5, a2);
+    SendMessageW(v5, 0x425u, (WPARAM)a2, 0LL);
+    if ( v4 == 5 )
+    {
+      ShowWindow(v5, 5);
+    }
+  }
+}

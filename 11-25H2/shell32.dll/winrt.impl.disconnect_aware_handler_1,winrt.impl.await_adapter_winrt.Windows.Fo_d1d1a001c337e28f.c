@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?Complete@?$disconnect_aware_handler@$00U?$await_adapter@UIAsyncAction@Foundation@Windows@winrt@@$00@impl@winrt@@@impl@winrt@@AEAAXXZ
+ * Callers:
+ *     ??1?$disconnect_aware_handler@$00U?$await_adapter@U?$IAsyncOperation@_N@Foundation@Windows@winrt@@$00@impl@winrt@@@impl@winrt@@QEAA@XZ
+ *     ?Invoke@?$delegate@U?$AsyncOperationCompletedHandler@UImageProperties@FileProperties@Storage@Windows@winrt@@@Foundation@Windows@winrt@@U?$disconnect_aware_handler@$00U?$await_adapter@U?$IAsyncOperation@UImageProperties@FileProperties@Storage@Windows@winrt@@@Foundation@Windows@winrt@@$00@impl@winrt@@@impl@4@@impl@winrt@@UEAAHPEAXH@Z
+ * Callees:
+ *     ?resume_apartment@impl@winrt@@YA@AEBUresume_apartment_context@12@U?$coroutine_handle@X@experimental@std@@PEAH@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+char __fastcall winrt::impl::disconnect_aware_handler<1,winrt::impl::await_adapter<winrt::Windows::Foundation::IAsyncAction,1>>::Complete(
+        __int64 a1)
+{
+  __int64 v2; // rcx
+  char result; // al
+  __int64 (__fastcall **v4)(_QWORD); // rbx
+
+  v2 = *(_QWORD *)(a1 + 16);
+  result = *(_BYTE *)(v2 + 24);
+  *(_BYTE *)(v2 + 24) = 0;
+  if ( result )
+  {
+    *(_QWORD *)(a1 + 24) = 0LL;
+  }
+  else
+  {
+    v4 = *(__int64 (__fastcall ***)(_QWORD))(a1 + 24);
+    *(_QWORD *)(a1 + 24) = 0LL;
+    result = winrt::impl::resume_apartment(a1, v4, (int *)(*(_QWORD *)(a1 + 16) + 20LL));
+    if ( !result )
+    {
+      return (*v4)(v4);
+    }
+  }
+  return result;
+}

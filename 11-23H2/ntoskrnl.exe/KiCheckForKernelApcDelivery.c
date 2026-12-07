@@ -1,0 +1,394 @@
+/*
+ * XREFs of KiCheckForKernelApcDelivery
+ * Callers:
+ *     ?SmFeAddComplete@?$SMKM_STORE_MGR@USM_TRAITS@@@@SAXPEAU1@PEAT_SM_PAGE_KEY@@KKK@Z
+ *     ?SmFeAddInitiate@?$SMKM_STORE_MGR@USM_TRAITS@@@@SAJPEAU1@PEAT_SM_PAGE_KEY@@KKPEAU_SM_WORK_ITEM@1@PEAU_SM_IO_CONTEXT@1@K@Z
+ *     ?SmFeEmpty@?$SMKM_STORE_MGR@USM_TRAITS@@@@SAXPEAU1@@Z
+ *     ?SmFeEvictComplete@?$SMKM_STORE_MGR@USM_TRAITS@@@@SAXPEAU1@PEAT_SM_PAGE_KEY@@KK@Z
+ *     ?SmFeEvictInitiate@?$SMKM_STORE_MGR@USM_TRAITS@@@@SAKPEAU1@PEAT_SM_PAGE_KEY@@PEAK2@Z
+ *     ?SmFeReadInitiate@?$SMKM_STORE_MGR@USM_TRAITS@@@@SAKPEAU1@PEAT_SM_PAGE_KEY@@PEAKPEA_K2@Z
+ *     ?SmFeSetEvictFailed@?$SMKM_STORE_MGR@USM_TRAITS@@@@SAXPEAU1@PEAT_SM_PAGE_KEY@@KK@Z
+ *     ?SmFeStoreDelete@?$SMKM_STORE_MGR@USM_TRAITS@@@@SAXPEAU1@K@Z
+ *     ?SmFeStoreEvictKeys@?$SMKM_STORE_MGR@USM_TRAITS@@@@SAXPEAU1@PEAT_SM_PAGE_KEY@@KK@Z
+ *     ?SmStCleanup@?$SMKM_STORE@USM_TRAITS@@@@SAXPEAU1@@Z
+ *     ?SmStDirectReadIssue@?$SMKM_STORE@USM_TRAITS@@@@SAJPEAU1@PEAU_ST_WORK_ITEM@?$ST_STORE@USM_TRAITS@@@@PEAX@Z
+ *     ?SmStHelperSendCommand@?$SMKM_STORE@USM_TRAITS@@@@SAJPEAU1@W4_SMKM_STORE_HELPER_COMMAND@@PEAU_SMKM_STORE_HELPER_PARAMS@@K@Z
+ *     ?SmStMapVirtualRegion@?$SMKM_STORE@USM_TRAITS@@@@SAPEAXPEAU1@KKKK@Z
+ *     ?SmStOutSwapStore@?$SMKM_STORE@USM_TRAITS@@@@SAJPEAU1@@Z
+ *     ?SmStPrioritizeRegionsStore@?$SMKM_STORE@USM_TRAITS@@@@SAJPEAU1@PEAU_SMST_PRIORITIZE_REGIONS_CTX@@@Z
+ *     ?SmStSwapStore@?$SMKM_STORE@USM_TRAITS@@@@SAJPEAU1@W4_SM_STORE_SWAP_OPERATION@@@Z
+ *     ?SmStTrimWsStore@?$SMKM_STORE@USM_TRAITS@@@@SAJPEAU1@_K@Z
+ *     ?SmStTrimWsStoreBatch@?$SMKM_STORE@USM_TRAITS@@@@SAXPEAU1@PEAKPEAPEAXKKPEA_K@Z
+ *     ?SmStUnmapVirtualRegion@?$SMKM_STORE@USM_TRAITS@@@@SAXPEAU1@KKKPEAXK@Z
+ *     ?SmStWorker@?$SMKM_STORE@USM_TRAITS@@@@SAXPEAX@Z
+ *     ?StDmHandleDecompressionFailure@?$ST_STORE@USM_TRAITS@@@@SAKPEAU_ST_DATA_MGR@1@PEAD1PEAU_ST_PAGE_LOCATION@1@PEAU_STDM_READ_CONTEXT@1@@Z
+ *     ?StDmPageRemove@?$ST_STORE@USM_TRAITS@@@@SAJPEAU_ST_DATA_MGR@1@PEAU_ST_WORK_ITEM@1@@Z
+ *     ?StDmpSinglePageAdd@?$ST_STORE@USM_TRAITS@@@@SAJPEAU_ST_DATA_MGR@1@PEAU_ST_IO_PARAMS@1@PEAU_ST_WORK_ITEM@1@PEAK@Z
+ *     ?StDmSinglePageCopy@?$ST_STORE@USM_TRAITS@@@@SAJPEAU_ST_DATA_MGR@1@PEAXPEAD2PEAU_ST_PAGE_LOCATION@1@PEAU_STDM_READ_CONTEXT@1@@Z
+ *     ?StLockTryAcquireExclusive@@YAKPEAUVLOCK@@PEAK@Z
+ *     CmpDeleteKeyObject
+ *     CmpParseKey
+ *     CreateMiniNtBootKey
+ *     DifKeLeaveGuardedRegionWrapper
+ *     EtwpCoverageSamplerPageFault
+ *     EtwpLogKernelEvent
+ *     EtwpWriteUserEvent
+ *     EtwTracePageFault
+ *     ExpGetNextCallback
+ *     ExpShareAddressSpaceWithDevice
+ *     ExpSvmDereferenceDevice
+ *     ExpUnlockCallbackListExclusive
+ *     ExpWorkerInitialization
+ *     ExReleaseResourceAndLeaveCriticalRegion
+ *     ExSaAllocate
+ *     ExSaFree
+ *     ExSvmBeginDeviceReset
+ *     ExSvmFinalizeDeviceReset
+ *     FsRtlInsertPerStreamContext
+ *     FsRtlLookupPerFileObjectContext
+ *     FsRtlLookupPerStreamContextInternal
+ *     FsRtlTeardownPerStreamContexts
+ *     IopProcessIoTracking
+ *     IoRegisterIoTracking
+ *     IoUnregisterIoTracking
+ *     KeGenericCallDpcEx
+ *     KeLeaveCriticalRegion
+ *     KeLeaveCriticalRegionThread
+ *     KeLeaveGuardedRegion
+ *     KeRestoreExtendedAndSupervisorState
+ *     KeSaveExtendedAndSupervisorState
+ *     KiDispatchException
+ *     KiExecuteDpc
+ *     KiGenericCallDpcInitiatorWorker
+ *     KiSchedulerApc
+ *     MI_UNLOCK_RELOCATIONS_EXCLUSIVE
+ *     MiAddPartitionHugeRange
+ *     MiAddSpecialPurposeMemoryCleanup
+ *     MiAddSpecialPurposeMemoryComplete
+ *     MiAddSpecialPurposeMemoryPrepare
+ *     MiAddViewsForSection
+ *     MiAllocateFromSubAllocatedRegion
+ *     MiAllocatePartitionId
+ *     MiApplyImageHotPatchRequest
+ *     MiAttachSessionGlobal
+ *     MiCaptureRetpolineImportInfo
+ *     MiChargeSegmentCommit
+ *     MiCoalesceFreeLargePages
+ *     MiCommitExistingVad
+ *     MiCommitPageTableRangesForVad
+ *     MiContractWsSwapPageFileWorker
+ *     MiCreateFileOnlyImageFixupList
+ *     MiCreateHardwareEnclave
+ *     MiCreatePagingFile
+ *     MiCreatePagingFileMap
+ *     MiCreatePerSessionProtos
+ *     MiCreatePrototypePtes
+ *     MiDecommitHardwareEnclavePages
+ *     MiDeleteAllHardwareEnclaves
+ *     MiDeleteEmptyPageTables
+ *     MiDeleteEnclavePages
+ *     MiDeleteHotPatchEntry
+ *     MiDeleteHotPatchRecord
+ *     MiDeletePartitionResources
+ *     MiDeprioritizeVad
+ *     MiDereferenceExtendInfo
+ *     MiDereferencePerSessionProtos
+ *     MiDetachSessionGlobal
+ *     MiFindHotPatchRecord
+ *     MiFindProcessImageHotPatchRecord
+ *     MiFindSpecialPurposeMemoryTypeByPartition
+ *     MiFinishCreateSection
+ *     MiFinishHardFault
+ *     MiFinishHoldingDirtyFaults
+ *     MiFinishResume
+ *     MiFinishVadDeletion
+ *     MiFlushAllStoreSwapPages
+ *     MiFreePartitionId
+ *     MiFreePhysicalPages
+ *     MiFreeRetpolineImportInfo
+ *     MiFreeSessionId
+ *     MiFreeUnusedPfnPages
+ *     MiGatherPagefilePages
+ *     MiGetAllRegisteredPatches
+ *     MiGetChannelInformation
+ *     MiGetNewSessionId
+ *     MiGetPartitionNodeInformation
+ *     MiGetSpecialPurposeMemoryPartitionForCaching
+ *     MiInitializePagedPoolEvents
+ *     MiInitializePartition
+ *     MiInitializeSessionGlobals
+ *     MiInsertChildVads
+ *     MiInsertHotPatchRecord
+ *     MiInsertInSystemSpace
+ *     MiInsertPageFileInList
+ *     MiInsertSharedCommitNode
+ *     MiInsertVad
+ *     MiIsExtentDangling
+ *     MiIsRangeFullyCommitted
+ *     MiIssueHardFault
+ *     MiLateInitializeSystemCache
+ *     MiLoadHotPatchForUserSid
+ *     MiLocateSharedPageViews
+ *     MiLockAddressSpaceToo
+ *     MiLogHotPatchRundown
+ *     MiMakeDriverPagesPrivate
+ *     MiManageSubsectionView
+ *     MiMappedPageWriter
+ *     MiMapViewOfDataSection
+ *     MiMarkHugePfnBad
+ *     MiModifiedPageWriter
+ *     MiObtainReferencedSecureVad
+ *     MiObtainReferencedVadEx
+ *     MiObtainRelocationBits
+ *     MiOpenSpecialPurposeMemory
+ *     MiPerformVadSplitting
+ *     MiPersistMdl
+ *     MiPrivateFixup
+ *     MiProcessTransitionHeatBatch
+ *     MiProcessWsInSwapRanges
+ *     MiQueryLoadedPatches
+ *     MiQueryProcessActivePatches
+ *     MiQuerySpecialPurposeMemoryInformation
+ *     MiReferenceRemovePartition
+ *     MiReleaseKernelCfgLock
+ *     MiRelocateImagePfn
+ *     MiRemoveBadPages
+ *     MiRemoveFromSystemSpace
+ *     MiRemoveSharedCommitNode
+ *     MiRemoveVad
+ *     MiReturnImageBase
+ *     MiSectionDelete
+ *     MiSelectOverflowDllBase
+ *     MiSelectRelocationStartHint
+ *     MiSendParkedCoreUpdateToAllChildPartitions
+ *     MiSetPagesModified
+ *     MiSetProtectionOnSection
+ *     MiSetVadDeleted
+ *     MiShutdownSystem
+ *     MiSpecialPurposeMemoryRemoved
+ *     MiSplitPrivatePage
+ *     MiSplitReducedCommitClonePage
+ *     MiStoreRundownWritesApc
+ *     MiStoreWriteModifiedPages
+ *     MiTransferFileExtent
+ *     MiTrimAllSystemPagableMemory
+ *     MiTrimSharedPageFromViews
+ *     MiTrimUnusedPageFileRegionsWorker
+ *     MiUnloadHotPatchForUserSid
+ *     MiUnlockAwePagesExclusive
+ *     MiUnlockAweVadsExclusive
+ *     MiUnlockAweVadsShared
+ *     MiUnlockControlAreaFileObjectShared
+ *     MiUnlockControlAreaSectionExtend
+ *     MiUnlockDriverMappings
+ *     MiUnlockDynamicMemoryExclusive
+ *     MiUnlockDynamicMemoryShared
+ *     MiUnlockFileExtentsExclusive
+ *     MiUnlockLoaderEntry
+ *     MiUnlockPartitionSystemThreads
+ *     MiUnlockVad
+ *     MiUnlockVadShared
+ *     MiUpControlAreaRefs
+ *     MiUpdateImagePfnImportRelocations
+ *     MiUpdateSpecialPurposeMemoryCacheEligibility
+ *     MiWalkEntireImage
+ *     MiZeroAllPageFiles
+ *     MiZeroPage
+ *     MiZeroPageMakeHot
+ *     MmCheckProcessShadow
+ *     MmCommitSessionMappedView
+ *     MmCreateShadowMapping
+ *     MmDecodeExportSection
+ *     MmDeleteShadowMapping
+ *     MmDuplicateMemory
+ *     MmEncodeExportSection
+ *     MmEnumerateBadPages
+ *     MmExtendSection
+ *     MmGetPageFileForCrashDump
+ *     MmLinkJobProcess
+ *     MmMarkPhysicalMemoryAsBad
+ *     MmOutSwapVirtualAddresses
+ *     MmOutSwapWorkingSet
+ *     MmPrefetchForCacheManager
+ *     MmQueryVirtualMemory
+ *     MmResourcesAvailable
+ *     MmSetHardFaultBehavior
+ *     MmSetPfnListInfo
+ *     MmWaitForCacheManagerPrefetch
+ *     NtAlpcQueryInformation
+ *     NtAlpcSendWaitReceivePort
+ *     NtCreateTimer
+ *     NtEnumerateKey
+ *     NtQuerySymbolicLinkObject
+ *     NtSetInformationJobObject
+ *     NtWriteFile
+ *     ObCheckRefTraceProcess
+ *     ObClearProcessDeviceMap
+ *     ObCreateObjectTypeEx
+ *     ObDereferenceDeviceMap
+ *     ObDisableEtwReferenceTrace
+ *     ObEnableEtwReferenceTrace
+ *     ObIsDosDeviceLocallyMapped
+ *     ObpCallPreOperationCallbacks
+ *     ObpCreateSymbolicLinkName
+ *     ObpCreateTypeArray
+ *     ObpDeleteSymbolicLinkName
+ *     ObpDeregisterObject
+ *     ObpFreeObject
+ *     ObpFreeWorkItemBlock
+ *     ObpGetShadowDirectory
+ *     ObpIncrementHandleCountEx
+ *     ObpInsertCallbackByAltitude
+ *     ObpLookupObjectName
+ *     ObpPushRefDerefInfo
+ *     ObpRegisterObject
+ *     ObpSetCurrentProcessDeviceMap
+ *     ObpSetDeviceMap
+ *     ObpSlowReferenceDeviceMap
+ *     ObpStartRuntimeStackTrace
+ *     ObpStopRuntimeStackTrace
+ *     ObQueryDeviceMapInformation
+ *     ObQueryRefTraceInformation
+ *     ObRegisterCallbacks
+ *     ObUnRegisterCallbacks
+ *     ObWaitForMultipleObjects
+ *     PopFxActivateComponent
+ *     PsCallEnclave
+ *     PsGetNextProcess
+ *     PsLookupProcessByProcessId
+ *     PsLookupThreadByThreadId
+ *     PspApplyTimerDelayProcess
+ *     PspApplyWorkingSetLimitsToProcess
+ *     PspChangeJobMemoryUsageByProcess
+ *     PspClearProcessThreadCidRefs
+ *     PspGetContextThreadInternal
+ *     PspGetMemoryPartitionFromJobList
+ *     PsPicoWalkUserStack
+ *     PspInitializeThunkContext
+ *     PspProcessDelete
+ *     PspSetContextThreadInternal
+ *     PspSetQuotaLimits
+ *     PspTlsAlloc
+ *     PspTlsDataCleanup
+ *     PspUnlockJob
+ *     PspUnlockJobAssignment
+ *     PspUnlockJobChain
+ *     PspUnlockJobListExclusive
+ *     PspUnlockJobListShared
+ *     PspUnlockJobMemoryLimitsExclusive
+ *     PspUnlockJobMemoryLimitsShared
+ *     PspUnlockJobsAndProcessExclusive
+ *     PspUnlockProcessListExclusive
+ *     PspUnlockProcessListShared
+ *     PspUnlockQuotaExpansion
+ *     PsRevertToUserPagePriorityThread
+ *     PsSetCurrentThreadPrefetching
+ *     PsSetSystemPagePriorityThread
+ *     PsTlsFree
+ *     PsTlsSetValue
+ *     RtlCSparseBitmapLeaveLockingRegion
+ *     RtlInsertDynamicFunctionTable
+ *     RtlpCSparseBitmapUnlock
+ *     RtlpHpAcquireReleaseLockExclusive
+ *     RtlpHpCustomVaCallbacksRegistrarRegister
+ *     RtlpHpCustomVaCallbacksRegistrarUnregister
+ *     RtlpHpFixedVsAllocate
+ *     RtlpHpFixedVsFree
+ *     RtlpHpHeapExtendContext
+ *     RtlpHpLargeAlloc
+ *     RtlpHpLargeAllocSetExtraPresent
+ *     RtlpHpLargeAllocSize
+ *     RtlpHpLargeFree
+ *     RtlpHpLfhBucketAddSubsegment
+ *     RtlpHpLfhBucketGetSubsegment
+ *     RtlpHpLfhBucketUpdateAffinityMapping
+ *     RtlpHpLfhContextCompact
+ *     RtlpHpLfhOwnerCompact
+ *     RtlpHpLfhSlotAllocate
+ *     RtlpHpLfhSubsegmentCreate
+ *     RtlpHpLfhSubsegmentDecommitPages
+ *     RtlpHpLfhSubsegmentFreeBlock
+ *     RtlpHpLfhSubsegmentIncBlockCounts
+ *     RtlpHpReleaseQueuedLockExclusive
+ *     RtlpHpSegContextCompact
+ *     RtlpHpSegMgrCommitComplete
+ *     RtlpHpSegMgrCommitInitiate
+ *     RtlpHpSegMgrVaCtxAlloc
+ *     RtlpHpSegMgrVaCtxFree
+ *     RtlpHpSegMgrVaCtxInsert
+ *     RtlpHpSegPageRangeAllocate
+ *     RtlpHpSegPageRangeCoalesce
+ *     RtlpHpSegPageRangeShrink
+ *     RtlpHpVaMgrAlloc
+ *     RtlpHpVaMgrCtxFree
+ *     RtlpHpVsChunkSplit
+ *     RtlpHpVsSubsegmentCommitPages
+ *     RtlpLookupDynamicUserFunctionTable
+ *     RtlpSetSecurityObject
+ *     RtlRemoveDynamicFunctionTable
+ *     sub_14070586C
+ *     UNLOCK_ADDRESS_SPACE_SHARED
+ *     UNLOCK_ADDRESS_SPACE_SHARED_UNORDERED
+ *     UNLOCK_ADDRESS_SPACE_UNORDERED
+ *     UNLOCK_PAGE_TABLE_COMMITMENT
+ *     WbAddHeapExecutedBlockToCache
+ *     WbAddHeapExecutedBlockToLRU
+ *     WbAddWarbirdEncryptionSegment
+ *     WbAllocateSlots
+ *     WbAllocateUserMemory
+ *     WbDecryptEncryptionSegment
+ *     WbFreeMemoryBlockRegion
+ *     WbGetHeapExecutedBlock
+ *     WbGetInitializedEncryptionSegment
+ *     WbGetWarbirdEncryptionSegment
+ *     WbGetWarbirdProcess
+ *     WbGetWarbirdThread
+ *     WbHeapExecutionUnloadModule
+ *     WbInPlaceEncryptionUnloadModule
+ *     WbMoveHeapExecutedBlockToBackOfLRU
+ *     WbReEncryptEncryptionSegment
+ *     WbReleaseLeastRecentlyUsedHeapExecutedBlocks
+ *     WbRemoveWarbirdProcess
+ *     WbSetTrapFrame
+ *     WbSetWowTrapFrame
+ * Callees:
+ *     HalRequestSoftwareInterrupt
+ *     KiDeliverApc
+ *     KiRemoveSystemWorkPriorityKick
+ */
+
+void KiCheckForKernelApcDelivery()
+{
+  unsigned __int8 CurrentIrql; // al
+  struct _KPRCB *CurrentPrcb; // rdx
+  _DWORD *SchedulerAssist; // rcx
+  bool v3; // zf
+
+  if ( KeGetCurrentIrql() )
+  {
+    KeGetCurrentThread()->ApcState.KernelApcPending = 1;
+    HalRequestSoftwareInterrupt(1);
+  }
+  else
+  {
+    KeGetCurrentIrql();
+    __writecr8(1uLL);
+    KiDeliverApc(0, 0LL, 0LL);
+    if ( (_DWORD)KiIrqlFlags )
+    {
+      CurrentIrql = KeGetCurrentIrql();
+      if ( ((unsigned __int8)KiIrqlFlags & 1) != 0 && (unsigned __int8)(CurrentIrql - 2) <= 0xDu )
+      {
+        CurrentPrcb = KeGetCurrentPrcb();
+        SchedulerAssist = CurrentPrcb->SchedulerAssist;
+        v3 = (SchedulerAssist[5] & 0xFFFF0001) == 0;
+        SchedulerAssist[5] &= 0xFFFF0001;
+        if ( v3 )
+        {
+          KiRemoveSystemWorkPriorityKick((__int64)CurrentPrcb);
+        }
+      }
+    }
+    __writecr8(0LL);
+  }
+}

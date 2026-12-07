@@ -1,0 +1,20 @@
+/*
+ * XREFs of IsDpiValidPlateau
+ * Callers:
+ *     IsValidKernelDpiAwarenessContext
+ * Callees:
+ *     <none>
+ */
+
+bool __fastcall IsDpiValidPlateau(__int64 a1, __int64 a2, __int64 a3)
+{
+  if ( (unsigned int)a1 >= 0x60
+    && (a2 = (unsigned int)a1 / 0x18, a3 = (unsigned int)(24 * a2), (_DWORD)a1 == (_DWORD)a3) )
+  {
+    return (unsigned int)(a1 - 72) < 0x1B0;
+  }
+  else
+  {
+    return (_DWORD)a1 == *(unsigned __int16 *)(*(_QWORD *)(W32GetUserSessionState(a1, a2, a3) + 21040) + 6998LL);
+  }
+}

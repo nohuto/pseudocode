@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?StringCchCatW@@YAJPEAG_KPEBG@Z
+ * Callers:
+ *     ?CreateFromValueInternal@SemaphoreValue@details_abi@wil@@AEAAJPEBG_N_K@Z
+ *     ?TryGetValueInternal@SemaphoreValue@details_abi@wil@@CAJPEBG_NPEA_KPEA_N@Z
+ * Callees:
+ *     StringCopyWorkerW
+ */
+
+HRESULT __fastcall StringCchCatW(unsigned __int16 *a1, __int64 a2, size_t *a3)
+{
+  unsigned __int16 *v3; // rax
+  size_t v4; // rdx
+  HRESULT result; // eax
+  size_t v6; // [rsp+20h] [rbp-18h]
+
+  v3 = a1;
+  v4 = 260LL;
+  do
+  {
+    if ( !*v3 )
+    {
+      break;
+    }
+    ++v3;
+    --v4;
+  }
+  while ( v4 );
+  result = v4 == 0 ? 0x80070057 : 0;
+  if ( v4 )
+  {
+    return StringCopyWorkerW(&a1[260 - v4], v4, a3, (STRSAFE_PCNZWCH)a3, v6);
+  }
+  return result;
+}

@@ -1,0 +1,15 @@
+/*
+ * XREFs of RtlpFlsInitialize
+ * Callers:
+ *     PspTlsInitialize
+ * Callees:
+ *     <none>
+ */
+
+void RtlpFlsInitialize()
+{
+  *(_OWORD *)&PspTlsContext = 0LL;
+  unk_140D0C4F8 = 0LL;
+  *(_OWORD *)(&PspTlsContext + 1) = 0LL;
+  *(__int128 *)((char *)&xmmword_140D0C4E8 + 8) = 0LL;
+}

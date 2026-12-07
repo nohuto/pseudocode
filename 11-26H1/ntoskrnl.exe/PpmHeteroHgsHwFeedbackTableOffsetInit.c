@@ -1,0 +1,31 @@
+/*
+ * XREFs of PpmHeteroHgsHwFeedbackTableOffsetInit
+ * Callers:
+ *     PpmHeteroHgsProcessorInit
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall PpmHeteroHgsHwFeedbackTableOffsetInit(__int64 a1)
+{
+  __int64 result; // rax
+  bool v7; // zf
+  __int16 v8; // r8
+
+  _RAX = 6LL;
+  __asm { cpuid }
+  v7 = PpmHeteroHgsThreadEnabled == 0;
+  *(_WORD *)(a1 + 35558) = WORD1(_RDX);
+  if ( v7 )
+  {
+    v8 = 8 * WORD1(_RDX) + 16;
+  }
+  else
+  {
+    result = WORD1(_RDX);
+    v8 = ((PpmHeteroHgsCapabilityBits * *(_WORD *)(PpmHeteroCapability + 4) + 15) & 0xFFF8)
+       + WORD1(_RDX) * ((PpmHeteroHgsCapabilityBits * *(_WORD *)(PpmHeteroCapability + 4) + 7) & 0xFFF8);
+  }
+  *(_WORD *)(a1 + 35554) = v8;
+  return result;
+}

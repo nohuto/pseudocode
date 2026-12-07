@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?IsInputFormatSupported@CSystemEffectWrapper@@UEAAJPEAUIAudioMediaType@@PEAPEAU2@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?CollectExceptionData@@YAKPEAU_EXCEPTION_POINTERS@@JPEBGW4APO_TYPE@@U_GUID@@PEBD@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CSystemEffectWrapper::IsInputFormatSupported(
+        CSystemEffectWrapper *this,
+        struct IAudioMediaType *a2,
+        struct IAudioMediaType **a3)
+{
+  return (*(__int64 (__fastcall **)(_QWORD, struct IAudioMediaType *, struct IAudioMediaType **))(**((_QWORD **)this + 23)
+                                                                                                + 40LL))(
+           *((_QWORD *)this + 23),
+           a2,
+           a3);
+}

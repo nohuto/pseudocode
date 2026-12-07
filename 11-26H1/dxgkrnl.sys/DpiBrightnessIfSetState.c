@@ -1,0 +1,59 @@
+/*
+ * XREFs of ?DpiBrightnessIfSetState@@YAJPEAXPEAU_DXGK_BRIGHTNESS_STATE@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall
+ *     DpiAcquireCoreSyncAccessSafe
+ *     DpiReleaseCoreSyncAccessSafe
+ */
+
+__int64 __fastcall DpiBrightnessIfSetState(_QWORD *a1, struct _DXGK_BRIGHTNESS_STATE *a2)
+{
+  __int64 v2; // rdi
+  __int64 v3; // rax
+  __int16 v6; // bp
+  int v8; // ebx
+  __int64 v9; // r14
+  __int64 v10; // rcx
+  __int64 v11; // r8
+
+  v2 = a1[8];
+  v3 = 0LL;
+  v6 = *(_WORD *)(v2 + 4818);
+  if ( v6 == 2 )
+  {
+    v3 = v2 + 4816;
+  }
+  if ( !v3 )
+  {
+    return 3221225659LL;
+  }
+  if ( (**(_QWORD **)(*(_QWORD *)(v2 + 4032) + 3120LL) & 0x200000) != 0 )
+  {
+    return 3221225635LL;
+  }
+  v8 = -1073741661;
+  KeWaitForSingleObject((PVOID)(v2 + 4544), Executive, 0, 0, 0LL);
+  v9 = 64LL;
+  if ( v6 == 2 )
+  {
+    v9 = v2 + 4880;
+  }
+  if ( *(_QWORD *)v9 )
+  {
+    v8 = DpiAcquireCoreSyncAccessSafe((__int64)a1, 0);
+    if ( v8 >= 0 )
+    {
+      v10 = 8LL;
+      if ( v6 == 2 )
+      {
+        v10 = v2 + 4824;
+      }
+      v8 = (*(__int64 (__fastcall **)(_QWORD, struct _DXGK_BRIGHTNESS_STATE *))v9)(*(_QWORD *)v10, a2);
+      DpiReleaseCoreSyncAccessSafe((__int64)a1, 0, v11);
+    }
+  }
+  KeReleaseMutex((PRKMUTEX)(v2 + 4544), 0);
+  return (unsigned int)v8;
+}

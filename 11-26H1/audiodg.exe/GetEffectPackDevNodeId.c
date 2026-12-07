@@ -1,0 +1,96 @@
+/*
+ * XREFs of ?GetEffectPackDevNodeId@@YAJU_GUID@@PEAPEAG@Z
+ * Callers:
+ *     ?GetEffectPackFxPropertyStore@@YAJU_GUID@@PEAPEAUIPropertyStore@@@Z
+ * Callees:
+ *     ??$_AllocString@VCTCoAllocPolicy@@@@YAJPEAXKPEBGPEAPEAG@Z
+ *     ??1?$CComPtrBase@UIUnknown@@@ATL@@QEAA@XZ
+ *     ?GetEffectPackRegistryPath@@YAJU_GUID@@_KPEAG@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=3
+__int64 __fastcall GetEffectPackDevNodeId(struct _GUID *a1, const wchar_t **a2)
+{
+  int EffectPackRegistryPath; // eax
+  unsigned int v4; // ebx
+  int RegistryPropertyStore; // eax
+  int v6; // eax
+  __int64 v7; // rdx
+  size_t v8; // rcx
+  __int64 v9; // rdx
+  __int64 v10; // r9
+  int v12[2]; // [rsp+20h] [rbp-E0h] BYREF
+  PROPVARIANT pvar; // [rsp+28h] [rbp-D8h] BYREF
+  struct _GUID v14; // [rsp+40h] [rbp-C0h] BYREF
+  unsigned __int16 v15[264]; // [rsp+50h] [rbp-B0h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+278h] [rbp+178h]
+
+  *a2 = 0LL;
+  v14 = *a1;
+  EffectPackRegistryPath = GetEffectPackRegistryPath(&v14, (__int64)a2, v15);
+  v4 = EffectPackRegistryPath;
+  if ( EffectPackRegistryPath >= 0 )
+  {
+    *(_QWORD *)v12 = 0LL;
+    RegistryPropertyStore = MMDeviceCreateRegistryPropertyStore((__int64)v15, 131097LL, (__int64)v12);
+    v4 = RegistryPropertyStore;
+    if ( RegistryPropertyStore < 0 )
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        25LL,
+        (__int64)"avcore\\audiocore\\server\\lib\\audioengineutil\\effectpackutil.cpp",
+        (const char *)(unsigned int)RegistryPropertyStore);
+LABEL_14:
+      ATL::CComPtrBase<IUnknown>::~CComPtrBase<IUnknown>((__int64 *)v12);
+      return v4;
+    }
+    memset(&pvar, 0, sizeof(pvar));
+    v6 = (*(__int64 (__fastcall **)(_QWORD, void *, PROPVARIANT *))(**(_QWORD **)v12 + 40LL))(
+           *(_QWORD *)v12,
+           &PKEY_FX_ObjectId,
+           &pvar);
+    v4 = v6;
+    if ( v6 >= 0 )
+    {
+      if ( pvar.vt != 31 )
+      {
+        v4 = -2147467259;
+        v10 = 2147500037LL;
+        v9 = 29LL;
+        goto LABEL_8;
+      }
+      v6 = _AllocString<CTCoAllocPolicy>(v8, v7, pvar.bstrVal, a2);
+      v4 = v6;
+      if ( v6 >= 0 )
+      {
+        PropVariantClear(&pvar);
+        v4 = 0;
+        goto LABEL_14;
+      }
+      v9 = 30LL;
+    }
+    else
+    {
+      v9 = 28LL;
+    }
+    v10 = (unsigned int)v6;
+LABEL_8:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      v9,
+      (__int64)"avcore\\audiocore\\server\\lib\\audioengineutil\\effectpackutil.cpp",
+      (const char *)v10);
+    PropVariantClear(&pvar);
+    goto LABEL_14;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    22LL,
+    (__int64)"avcore\\audiocore\\server\\lib\\audioengineutil\\effectpackutil.cpp",
+    (const char *)(unsigned int)EffectPackRegistryPath);
+  return v4;
+}

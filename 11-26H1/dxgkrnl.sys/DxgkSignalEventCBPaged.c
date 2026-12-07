@@ -1,0 +1,50 @@
+/*
+ * XREFs of ?DxgkSignalEventCBPaged@@YAJPEBU_DXGKARGCB_SIGNALEVENT@@@Z
+ * Callers:
+ *     DxgkSignalEventCB
+ * Callees:
+ *     __security_check_cookie
+ *     DxgkLogInternalTriageEvent
+ */
+
+__int64 __fastcall DxgkSignalEventCBPaged(const struct _DXGKARGCB_SIGNALEVENT *a1)
+{
+  __int64 v2; // rdi
+  HANDLE hEvent; // rcx
+  NTSTATUS v4; // esi
+  PVOID v5; // rbx
+  PVOID *Object; // [rsp+20h] [rbp-78h]
+  PVOID v8; // [rsp+50h] [rbp-48h] BYREF
+  _KAPC_STATE ApcState; // [rsp+58h] [rbp-40h] BYREF
+
+  v2 = *((_QWORD *)a1->hDxgkProcess + 4);
+  memset(&ApcState, 0, sizeof(ApcState));
+  KeStackAttachProcess(*(PRKPROCESS *)(v2 + 56), &ApcState);
+  hEvent = a1->hEvent;
+  v8 = 0LL;
+  v4 = ObReferenceObjectByHandle(hEvent, 0x1F0003u, (POBJECT_TYPE)ExEventObjectType, 1, &v8, 0LL);
+  if ( v4 < 0 )
+  {
+    WdLogSingleEntry2(2LL, (__int64)a1->hEvent, v2);
+    Object = (PVOID *)a1->hEvent;
+    WdLogGlobalForLineNumber = 17178;
+    DxgkLogInternalTriageEvent(
+      0LL,
+      0x40000LL,
+      0xFFFFFFFFLL,
+      L"Invalid event handle: 0x%I64x DXGPROCESS: 0x%I64x",
+      (__int64)Object,
+      v2,
+      0LL,
+      0LL,
+      0LL);
+  }
+  else
+  {
+    v5 = v8;
+    KeSetEvent((PRKEVENT)v8, 0, 0);
+    ObfDereferenceObject(v5);
+  }
+  KeUnstackDetachProcess(&ApcState);
+  return (unsigned int)v4;
+}

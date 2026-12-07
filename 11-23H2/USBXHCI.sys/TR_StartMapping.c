@@ -1,0 +1,12 @@
+/*
+ * XREFs of TR_StartMapping
+ * Callers:
+ *     ESM_StartingMapping
+ * Callees:
+ *     _guard_dispatch_icall_nop
+ */
+
+__int64 __fastcall TR_StartMapping(__int64 a1)
+{
+  return (*(__int64 (**)(void))(*(_QWORD *)(a1 + 32) + 96LL))();
+}

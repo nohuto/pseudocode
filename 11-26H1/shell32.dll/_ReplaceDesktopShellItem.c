@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?_ReplaceDesktopShellItem@@YAJPEAUIShellItem@@PEAPEAU1@@Z
+ * Callers:
+ *     ?GetRealLocation@@YAJPEAUIShellItem@@PEAPEAU1@@Z
+ * Callees:
+ *     ?ILIsEmpty@@YAHPEFBU_ITEMIDLIST_RELATIVE@@@Z
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall _ReplaceDesktopShellItem(IUnknown *a1, struct IShellItem **a2)
+{
+  HRESULT v3; // ebx
+  ITEMIDLIST *v4; // rcx
+  HRESULT v5; // eax
+  LPITEMIDLIST ppidl; // [rsp+30h] [rbp-18h] BYREF
+
+  *a2 = 0LL;
+  ppidl = 0LL;
+  v3 = SHGetIDListFromObject(a1, &ppidl);
+  if ( v3 >= 0 )
+  {
+    if ( (unsigned int)ILIsEmpty((const struct _ITEMIDLIST_RELATIVE *)ppidl) )
+    {
+      v5 = SHGetKnownFolderItem(
+             &FOLDERID_Desktop,
+             KF_FLAG_NO_ALIAS,
+             0LL,
+             &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
+             (void **)a2);
+      v4 = ppidl;
+      v3 = v5;
+    }
+    else
+    {
+      v3 = -2147467259;
+    }
+    ILFree(v4);
+  }
+  return (unsigned int)v3;
+}

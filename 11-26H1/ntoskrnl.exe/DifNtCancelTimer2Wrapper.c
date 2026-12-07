@@ -1,0 +1,80 @@
+/*
+ * XREFs of DifNtCancelTimer2Wrapper
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall_no_overrides
+ *     DifGetAPIThunkContextById
+ *     DifGetReturnAddressForWrappers
+ *     ExAcquireRundownProtection_0
+ *     ExpSetTimer2
+ *     ExReleaseRundownProtection_0
+ */
+
+__int64 __fastcall DifNtCancelTimer2Wrapper(HANDLE Handle, __int64 a2)
+{
+  __int128 *APIThunkContextById; // rax
+  __int128 *v5; // rbp
+  int v6; // eax
+  BOOLEAN v7; // di
+  __int128 *i; // rbx
+  BOOLEAN v9; // di
+  __int128 *j; // rbx
+  __int128 v12; // [rsp+20h] [rbp-48h] BYREF
+  __int128 v13; // [rsp+30h] [rbp-38h]
+  _UNKNOWN *retaddr; // [rsp+68h] [rbp+0h]
+
+  v12 = 0LL;
+  v13 = 0LL;
+  APIThunkContextById = DifGetAPIThunkContextById(705);
+  v5 = APIThunkContextById;
+  if ( APIThunkContextById )
+  {
+    v6 = *((_DWORD *)APIThunkContextById + 3);
+    if ( (v6 & 0x18) != 0 )
+    {
+      *(_QWORD *)&v12 = retaddr;
+    }
+    else if ( (v6 & 4) != 0 )
+    {
+      *(_QWORD *)&v12 = DifGetReturnAddressForWrappers();
+    }
+    *(_QWORD *)&v13 = Handle;
+    *((_QWORD *)&v12 + 1) = a2;
+    if ( !VfDifRunningWithoutReboot && (v7 = 0, (VfOptionFlags & 0x800) == 0)
+      || (v7 = ExAcquireRundownProtection_0(&DifRebootlessRundown)) != 0 )
+    {
+      for ( i = (__int128 *)*((_QWORD *)v5 + 4); i != v5 + 2; i = *(__int128 **)i )
+      {
+        if ( i != (__int128 *)16 )
+        {
+          guard_dispatch_icall_no_overrides((__int64)&v12);
+        }
+      }
+      if ( v7 )
+      {
+        ExReleaseRundownProtection_0(&DifRebootlessRundown);
+      }
+    }
+  }
+  DWORD2(v13) = ExpSetTimer2(Handle, 0LL, 0LL, 0LL);
+  if ( v5 )
+  {
+    if ( !VfDifRunningWithoutReboot && (v9 = 0, (VfOptionFlags & 0x800) == 0)
+      || (v9 = ExAcquireRundownProtection_0(&DifRebootlessRundown)) != 0 )
+    {
+      for ( j = (__int128 *)*((_QWORD *)v5 + 6); j != v5 + 3; j = *(__int128 **)j )
+      {
+        if ( j != (__int128 *)16 )
+        {
+          guard_dispatch_icall_no_overrides((__int64)&v12);
+        }
+      }
+      if ( v9 )
+      {
+        ExReleaseRundownProtection_0(&DifRebootlessRundown);
+      }
+    }
+  }
+  return DWORD2(v13);
+}

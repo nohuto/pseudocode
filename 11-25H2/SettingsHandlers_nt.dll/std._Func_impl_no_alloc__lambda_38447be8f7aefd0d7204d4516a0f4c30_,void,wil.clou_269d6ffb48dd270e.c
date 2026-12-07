@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?_Do_call@?$_Func_impl_no_alloc@V_lambda_38447be8f7aefd0d7204d4516a0f4c30_@@XV?$cloud_store_data@USnapWindows@MultiTasking@Settings@Data@Windows@@@wil@@@std@@EEAAX$$QEAV?$cloud_store_data@USnapWindows@MultiTasking@Settings@Data@Windows@@@wil@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$save_async@USnapWindows@MultiTasking@Settings@Data@Windows@@@cloud_store@wil@@QEAA?AV?$task@Vcloud_store_save_result@wil@@@Concurrency@@AEBV?$cloud_store_data@USnapWindows@MultiTasking@Settings@Data@Windows@@@1@W4cloud_store_save_options@1@_KPEBD@Z
+ *     ?_Decref@_Ref_count_base@std@@QEAAXXZ
+ */
+
+void __fastcall std::_Func_impl_no_alloc<_lambda_38447be8f7aefd0d7204d4516a0f4c30_,void,wil::cloud_store_data<Windows::Data::Settings::MultiTasking::SnapWindows>>::_Do_call(
+        __int64 a1,
+        __int64 a2)
+{
+  __int64 v2; // [rsp+30h] [rbp-18h] BYREF
+  std::_Ref_count_base *v3; // [rsp+38h] [rbp-10h]
+
+  *(_BYTE *)(a2 + 2) = *(_BYTE *)(a1 + 16);
+  wil::cloud_store::save_async<Windows::Data::Settings::MultiTasking::SnapWindows>(
+    (struct wil::cloud_store *)(*(_QWORD *)(a1 + 8) + 240LL),
+    &v2,
+    a2);
+  if ( v3 )
+  {
+    std::_Ref_count_base::_Decref(v3);
+  }
+}

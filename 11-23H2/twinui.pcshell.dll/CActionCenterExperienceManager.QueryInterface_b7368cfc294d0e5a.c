@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?QueryInterface@CActionCenterExperienceManager@@WFA@EAAJAEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?QueryInterface@CActionCenterExperienceManager@@UEAAJAEBU_GUID@@PEAPEAX@Z
+ */
+
+__int64 __fastcall CActionCenterExperienceManager::QueryInterface(__int64 a1, struct _GUID *a2, void **a3)
+{
+  return CActionCenterExperienceManager::QueryInterface((CActionCenterExperienceManager *)(a1 - 80), a2, a3);
+}

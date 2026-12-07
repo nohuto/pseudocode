@@ -1,0 +1,42 @@
+/*
+ * XREFs of ??$MakeAgileCallback@U?$ITypedEventHandler@PEAVPenDockListener@Input@Devices@Windows@ABI@@PEAVPenDockedEventArgs@2345@@Foundation@Windows@ABI@@PEAVPenSignalSourceAdapter@@P85@EAAJPEAUIPenDockListener@Input@Devices@34@PEAUIPenDockedEventArgs@7834@@Z@wil@@YA?AV?$ComPtr@U?$ITypedEventHandler@PEAVPenDockListener@Input@Devices@Windows@ABI@@PEAVPenDockedEventArgs@2345@@Foundation@Windows@ABI@@@WRL@Microsoft@@$$QEAPEAVPenSignalSourceAdapter@@$$QEAP84@EAAJPEAUIPenDockListener@Input@Devices@Windows@ABI@@PEAUIPenDockedEventArgs@6789@@Z@Z
+ * Callers:
+ *     ?RuntimeClassInitialize@PenSignalSourceAdapter@@QEAAJPEAUIPenSignalManager@@@Z
+ * Callees:
+ *     ??0?$DelegateInvokeHelper@U?$Implements@U?$RuntimeClassFlags@$01@WRL@Microsoft@@U?$ITypedEventHandler@PEAVPenDockListener@Input@Devices@Windows@ABI@@PEAVPenDockedEventArgs@2345@@Foundation@Windows@ABI@@VFtmBase@23@@WRL@Microsoft@@V_lambda_6656c9ae4956e8764a8de524a5cd08fe_@@$0?0PEAUIPenDockListener@Input@Devices@Windows@ABI@@PEAUIPenDockedEventArgs@6789@@?$DelegateArgTraits@P8?$ITypedEventHandler_impl@U?$AggregateType@PEAVPenDockListener@Input@Devices@Windows@ABI@@PEAUIPenDockListener@2345@@Internal@Foundation@Windows@ABI@@U?$AggregateType@PEAVPenDockedEventArgs@Input@Devices@Windows@ABI@@PEAUIPenDockedEventArgs@2345@@2345@@Foundation@Windows@ABI@@EAAJPEAUIPenDockListener@Input@Devices@34@PEAUIPenDockedEventArgs@6734@@Z@Details@WRL@Microsoft@@QEAA@$$QEAV_lambda_6656c9ae4956e8764a8de524a5cd08fe_@@@Z
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ?_Throw_NullAlloc@in1diag3@details@wil@@YAXPEAXIPEBD@Z
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 *__fastcall wil::MakeAgileCallback<ABI::Windows::Foundation::ITypedEventHandler<ABI::Windows::Devices::Input::PenDockListener *,ABI::Windows::Devices::Input::PenDockedEventArgs *>,PenSignalSourceAdapter *,long (PenSignalSourceAdapter::*)(ABI::Windows::Devices::Input::IPenDockListener *,ABI::Windows::Devices::Input::IPenDockedEventArgs *)>(
+        __int64 *a1,
+        __int64 *a2,
+        __int128 *a3)
+{
+  __int64 v4; // rax
+  const char *v5; // r9
+  __int64 v7; // [rsp+28h] [rbp-20h] BYREF
+  __int128 v8; // [rsp+30h] [rbp-18h]
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+
+  v7 = *a2;
+  v8 = *a3;
+  v4 = (__int64)operator new(0x58uLL, (const struct std::nothrow_t *)&std::nothrow);
+  if ( v4 )
+  {
+    v4 = Microsoft::WRL::Details::DelegateArgTraits<long (ABI::Windows::Foundation::ITypedEventHandler_impl<ABI::Windows::Foundation::Internal::AggregateType<ABI::Windows::Devices::Input::PenDockListener *,ABI::Windows::Devices::Input::IPenDockListener *>,ABI::Windows::Foundation::Internal::AggregateType<ABI::Windows::Devices::Input::PenDockedEventArgs *,ABI::Windows::Devices::Input::IPenDockedEventArgs *>>::*)(ABI::Windows::Devices::Input::IPenDockListener *,ABI::Windows::Devices::Input::IPenDockedEventArgs *)>::DelegateInvokeHelper<Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,ABI::Windows::Foundation::ITypedEventHandler<ABI::Windows::Devices::Input::PenDockListener *,ABI::Windows::Devices::Input::PenDockedEventArgs *>,Microsoft::WRL::FtmBase>,_lambda_6656c9ae4956e8764a8de524a5cd08fe_,-1,ABI::Windows::Devices::Input::IPenDockListener *,ABI::Windows::Devices::Input::IPenDockedEventArgs *>::DelegateInvokeHelper<Microsoft::WRL::Implements<Microsoft::WRL::RuntimeClassFlags<2>,ABI::Windows::Foundation::ITypedEventHandler<ABI::Windows::Devices::Input::PenDockListener *,ABI::Windows::Devices::Input::PenDockedEventArgs *>,Microsoft::WRL::FtmBase>,_lambda_6656c9ae4956e8764a8de524a5cd08fe_,-1,ABI::Windows::Devices::Input::IPenDockListener *,ABI::Windows::Devices::Input::IPenDockedEventArgs *>(
+           v4,
+           (__int64)&v7);
+  }
+  *a1 = v4;
+  if ( !v4 )
+  {
+    wil::details::in1diag3::_Throw_NullAlloc(
+      retaddr,
+      83LL,
+      (__int64)"onecore\\internal\\sdk\\inc\\wil\\opensource\\wil\\wrl.h",
+      v5);
+  }
+  return a1;
+}

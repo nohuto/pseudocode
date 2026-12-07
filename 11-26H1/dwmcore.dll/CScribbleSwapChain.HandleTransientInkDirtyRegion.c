@@ -1,0 +1,15 @@
+/*
+ * XREFs of ?HandleTransientInkDirtyRegion@CScribbleSwapChain@@UEAAXAEBVCRegion@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+void __fastcall CScribbleSwapChain::HandleTransientInkDirtyRegion(CScribbleSwapChain *this, const struct CRegion *a2)
+{
+  __int64 v3; // rax
+
+  v3 = (*(__int64 (__fastcall **)(char *))(*((_QWORD *)this - 29) + 208LL))((char *)this - 232);
+  (*(void (__fastcall **)(__int64, const struct CRegion *))(*(_QWORD *)v3 + 176LL))(v3, a2);
+}

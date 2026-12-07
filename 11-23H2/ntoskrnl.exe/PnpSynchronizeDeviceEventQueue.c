@@ -1,0 +1,27 @@
+/*
+ * XREFs of PnpSynchronizeDeviceEventQueue
+ * Callers:
+ *     PipProcessDevNodeTree
+ *     PnpSurpriseFailUnsafeDmaDevices
+ * Callees:
+ *     KeInitializeEvent
+ *     KeWaitForSingleObject
+ *     PnpInsertNoopEvent
+ */
+
+NTSTATUS PnpSynchronizeDeviceEventQueue()
+{
+  NTSTATUS result; // eax
+  _KEVENT Event; // [rsp+30h] [rbp-28h] BYREF
+  int v2; // [rsp+60h] [rbp+8h] BYREF
+
+  v2 = 0;
+  memset(&Event, 0, sizeof(Event));
+  KeInitializeEvent(&Event, NotificationEvent, 0);
+  result = PnpInsertNoopEvent((__int64)&Event, (__int64)&v2);
+  if ( result >= 0 )
+  {
+    return KeWaitForSingleObject(&Event, Executive, 0, 0, 0LL);
+  }
+  return result;
+}

@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?GetIndexBrowser@CTravelEntry@@QEBAJPEAUIUnknown@@PEAPEAU2@@Z
+ * Callers:
+ *     ?CanInvoke@CTravelEntry@@QEAAHPEAUIUnknown@@H@Z
+ *     ?Invoke@CTravelEntry@@UEAAJPEAUIUnknown@@@Z
+ * Callees:
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CTravelEntry::GetIndexBrowser(CTravelEntry *this, struct IUnknown *a2, struct IUnknown **a3)
+{
+  int v5; // ebx
+  __int64 v7; // [rsp+30h] [rbp-28h] BYREF
+
+  *a3 = 0LL;
+  v5 = ((__int64 (__fastcall *)(struct IUnknown *, GUID *, __int64 *))a2->lpVtbl->QueryInterface)(
+         a2,
+         &GUID_0ad364ce_adcb_11d3_8269_00805fc732c0,
+         &v7);
+  if ( v5 >= 0 )
+  {
+    v5 = (*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, struct IUnknown **))(*(_QWORD *)v7 + 32LL))(
+           v7,
+           *((unsigned int *)this + 18),
+           *((_QWORD *)this + 5),
+           a3);
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v7 + 16LL))(v7);
+  }
+  return (unsigned int)v5;
+}

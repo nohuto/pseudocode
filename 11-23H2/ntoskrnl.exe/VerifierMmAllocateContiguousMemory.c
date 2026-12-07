@@ -1,0 +1,49 @@
+/*
+ * XREFs of VerifierMmAllocateContiguousMemory
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall
+ *     VerifierBugCheckIfAppropriate
+ *     VfFaultsInjectResourceFailure
+ *     VfFillAllocatedMemory
+ *     ViTargetTrackContiguousMemory
+ */
+
+__int64 __fastcall VerifierMmAllocateContiguousMemory(ULONG_PTR BugCheckParameter3, ULONG_PTR BugCheckParameter2)
+{
+  int v4; // edi
+  void *v5; // rax
+  __int64 v6; // rbx
+  unsigned __int64 retaddr; // [rsp+48h] [rbp+0h]
+
+  if ( (unsigned int)VfFaultsInjectResourceFailure(0)
+    || (VfRuleClasses & 0x40000) != 0
+    && ViFnAutoFailInject
+    && (unsigned __int8)ViFnAutoFailInject("MmAllocateContiguousMemory") )
+  {
+    return 0LL;
+  }
+  v4 = (MmVerifierData & 0x2000000) != 0 ? 4 : 64;
+  if ( (MmVerifierData & 0x4000000) != 0 && BugCheckParameter2 < 0x100000000LL )
+  {
+    VerifierBugCheckIfAppropriate(0xC4u, 0x141uLL, BugCheckParameter2, BugCheckParameter3, 0LL);
+  }
+  v5 = (void *)((__int64 (__fastcall *)(ULONG_PTR, _QWORD, ULONG_PTR, _QWORD, int, unsigned int))pXdvMmAllocateContiguousNodeMemory)(
+                 BugCheckParameter3,
+                 0LL,
+                 BugCheckParameter2,
+                 0LL,
+                 v4,
+                 0x80000000);
+  v6 = (__int64)v5;
+  if ( v5 )
+  {
+    VfFillAllocatedMemory(v5, BugCheckParameter3);
+    if ( (MmVerifierData & 8) != 0 )
+    {
+      ViTargetTrackContiguousMemory(retaddr, v6, BugCheckParameter3);
+    }
+  }
+  return v6;
+}

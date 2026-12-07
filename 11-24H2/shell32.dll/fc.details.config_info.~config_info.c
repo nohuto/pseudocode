@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??1config_info@details@fc@@QEAA@XZ
+ * Callers:
+ *     ?load_payload@?$config_target@UsemanticSearchQueryMinLength_props@@@fc@@IEAAXW4__FC_System_Flags@@@Z
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall fc::details::config_info::~config_info(fc::details::config_info *this)
+{
+  void *v1; // rbx
+  HANDLE ProcessHeap; // rax
+
+  v1 = (void *)*((_QWORD *)this + 1);
+  ProcessHeap = GetProcessHeap();
+  HeapFree(ProcessHeap, 0, v1);
+}

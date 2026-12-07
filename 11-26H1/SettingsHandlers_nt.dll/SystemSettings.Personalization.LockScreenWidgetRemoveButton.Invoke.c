@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?Invoke@LockScreenWidgetRemoveButton@Personalization@SystemSettings@@MEAAJPEAUHWND__@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$_Notify@V_lambda_683a43ecce25c5513b8af4f29c231e3d_@@@?$CSingletonHelper@ULockScreenWidgetsNotification@Personalization@SystemSettings@@@DataModel@SystemSettings@@AEAAXAEBV_lambda_683a43ecce25c5513b8af4f29c231e3d_@@@Z
+ *     ??4hstring@winrt@@QEAAAEAU01@AEBU01@@Z
+ *     ?close@?$handle_type@Uhstring_traits@impl@winrt@@@winrt@@QEAAXXZ
+ *     ?GetInstance@LockScreenWidgetsSingleton@Personalization@SystemSettings@@SAPEAV123@XZ
+ *     ?OnValueChanged@CSettingBase@DataModel@SystemSettings@@QEAAXPEBG@Z
+ */
+
+__int64 __fastcall SystemSettings::Personalization::LockScreenWidgetRemoveButton::Invoke(winrt::impl **this, HWND a2)
+{
+  struct SystemSettings::Personalization::LockScreenWidgetsSingleton *Instance; // rbx
+  __int64 v5; // [rsp+20h] [rbp-18h] BYREF
+  volatile signed __int32 *v6[2]; // [rsp+28h] [rbp-10h] BYREF
+  __int64 *v7; // [rsp+40h] [rbp+8h] BYREF
+
+  Instance = SystemSettings::Personalization::LockScreenWidgetsSingleton::GetInstance();
+  v6[0] = 0LL;
+  v5 = 2LL;
+  winrt::hstring::operator=(v6, this + 31);
+  v7 = &v5;
+  SystemSettings::DataModel::CSingletonHelper<SystemSettings::Personalization::LockScreenWidgetsNotification>::_Notify<_lambda_683a43ecce25c5513b8af4f29c231e3d_>(
+    (__int64)Instance,
+    (int **)&v7);
+  winrt::handle_type<winrt::impl::hstring_traits>::close(v6);
+  ++*((_DWORD *)this + 72);
+  SystemSettings::DataModel::CSettingBase::OnValueChanged(
+    (SystemSettings::DataModel::CSettingBase *)this,
+    (const unsigned __int16 *)&stru_180316E98);
+  return 0LL;
+}

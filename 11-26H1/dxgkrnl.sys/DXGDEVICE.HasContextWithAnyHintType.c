@@ -1,0 +1,53 @@
+/*
+ * XREFs of ?HasContextWithAnyHintType@DXGDEVICE@@QEAAEPEBW4_D3DKMT_CLIENTHINT@@I@Z
+ * Callers:
+ *     ?SetVidPnSourceOwnerInternal@@YAJPEBU_D3DKMT_SETVIDPNSOURCEOWNER@@U_D3DKMT_VIDPNSOURCEOWNER_FLAGS@@PEBQEAXPEAU_DXGK_DISPLAY_SCENARIO_CONTEXT@@@Z
+ * Callees:
+ *     ?IsCoreResourceSharedOwner@ADAPTER_RENDER@@QEBAEXZ
+ *     DxgkLogInternalTriageEvent
+ */
+
+unsigned __int8 __fastcall DXGDEVICE::HasContextWithAnyHintType(
+        ADAPTER_RENDER **this,
+        const enum _D3DKMT_CLIENTHINT *a2)
+{
+  ADAPTER_RENDER **v4; // rcx
+  __int64 v5; // rdx
+
+  if ( !ADAPTER_RENDER::IsCoreResourceSharedOwner(this[2]) )
+  {
+    WdLogSingleEntry0(1LL);
+    WdLogGlobalForLineNumber = 5596;
+    DxgkLogInternalTriageEvent(
+      0LL,
+      262146LL,
+      0xFFFFFFFFLL,
+      L"GetRenderCore()->IsCoreResourceSharedOwner()",
+      5596LL,
+      0LL,
+      0LL,
+      0LL,
+      0LL);
+  }
+  if ( !a2 )
+  {
+    return 0;
+  }
+  v4 = (ADAPTER_RENDER **)this[62];
+LABEL_5:
+  if ( v4 == this + 62 || !v4 )
+  {
+    return 0;
+  }
+  v5 = 0LL;
+  while ( *((_DWORD *)v4 + 36) != a2[v5] )
+  {
+    v5 = (unsigned int)(v5 + 1);
+    if ( (unsigned int)v5 >= 8 )
+    {
+      v4 = (ADAPTER_RENDER **)*v4;
+      goto LABEL_5;
+    }
+  }
+  return 1;
+}

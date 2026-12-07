@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?CreateHWND@DetailsPaneHwndHost@@MEAAPEAUHWND__@@PEAU2@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0_lambda_d149519b8a064852313c1a08d1b4e2cb_@@QEAA@AEAPEAXAEAPEAUHINSTANCE__@@@Z
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?DetachDetailsPaneView@DetailsPaneHwndHost@@QEAAXXZ
+ *     __security_check_cookie
+ *     _lambda_e958b71bc8fba989ba1b4a9fa58ccb0e_::operator()
+ */
+
+HWND __fastcall DetailsPaneHwndHost::CreateHWND(void **this, HINSTANCE a2)
+{
+  HWND **v3; // rax
+  int v4; // eax
+  _BYTE v6[16]; // [rsp+20h] [rbp-28h] BYREF
+  HINSTANCE v7; // [rsp+30h] [rbp-18h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+
+  v7 = a2;
+  v3 = (HWND **)_lambda_d149519b8a064852313c1a08d1b4e2cb_::_lambda_d149519b8a064852313c1a08d1b4e2cb_(
+                  (_lambda_d149519b8a064852313c1a08d1b4e2cb_ *)v6,
+                  this,
+                  &v7);
+  v4 = lambda_e958b71bc8fba989ba1b4a9fa58ccb0e_::operator()(v3);
+  if ( v4 >= 0 )
+  {
+    return (HWND)this[40];
+  }
+  wil::details::in1diag3::_Log_Hr(
+    retaddr,
+    207LL,
+    (__int64)"shell\\shell32\\detailspanehwndhost.cpp",
+    (const char *)(unsigned int)v4);
+  DetailsPaneHwndHost::DetachDetailsPaneView((DetailsPaneHwndHost *)this);
+  return 0LL;
+}

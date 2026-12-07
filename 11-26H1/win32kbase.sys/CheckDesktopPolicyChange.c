@@ -1,0 +1,83 @@
+/*
+ * XREFs of CheckDesktopPolicyChange
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie
+ *     OpenCacheKeyEx
+ */
+
+__int64 __fastcall CheckDesktopPolicyChange(PCUNICODE_STRING Source, __int64 a2)
+{
+  unsigned int v2; // esi
+  __int64 UserSessionState; // rdi
+  __int64 v5; // rdx
+  __int64 v6; // rcx
+  HANDLE v7; // r14
+  NTSTATUS v8; // ebx
+  __int64 v9; // rdx
+  __int64 v10; // rcx
+  __int64 v12; // rax
+  __int64 v13; // rax
+  __int64 v14; // rdx
+  __int64 v15; // rcx
+  HANDLE v16; // rbx
+  __int64 v17; // rdx
+  __int64 v18; // rcx
+  __int64 v19; // rax
+  __int64 v20; // rax
+  int v21; // [rsp+30h] [rbp-30h] BYREF
+  ULONG ResultLength; // [rsp+34h] [rbp-2Ch] BYREF
+  __int64 KeyInformation; // [rsp+38h] [rbp-28h] BYREF
+  __int128 v24; // [rsp+40h] [rbp-20h]
+
+  v2 = 0;
+  v24 = 0LL;
+  ResultLength = 0;
+  v21 = 4;
+  KeyInformation = 0LL;
+  UserSessionState = W32GetUserSessionState(Source, a2);
+  v7 = OpenCacheKeyEx(Source, 4LL, 0x20019u, &v21);
+  if ( v7 )
+  {
+    v8 = ZwQueryKey(v7, KeyBasicInformation, &KeyInformation, 0x18u, &ResultLength);
+    ZwClose(v7);
+    if ( v8 < 0 )
+    {
+      return 0LL;
+    }
+    v12 = W32GetUserSessionState(v10, v9);
+    *(_DWORD *)(v12 + 63912) |= 4u;
+  }
+  else
+  {
+    v13 = W32GetUserSessionState(v6, v5);
+    *(_DWORD *)(v13 + 63912) &= ~4u;
+  }
+  if ( *(_QWORD *)(UserSessionState + 68656) != KeyInformation )
+  {
+    *(_QWORD *)(UserSessionState + 68656) = KeyInformation;
+    v2 = 1;
+  }
+  v21 = 2;
+  KeyInformation = 0LL;
+  v16 = OpenCacheKeyEx(Source, 4LL, 0x20019u, &v21);
+  if ( v16 )
+  {
+    ZwQueryKey(v16, KeyBasicInformation, &KeyInformation, 0x18u, &ResultLength);
+    ZwClose(v16);
+    v19 = W32GetUserSessionState(v18, v17);
+    *(_DWORD *)(v19 + 63912) |= 2u;
+  }
+  else
+  {
+    v20 = W32GetUserSessionState(v15, v14);
+    *(_DWORD *)(v20 + 63912) &= ~2u;
+  }
+  if ( *(_QWORD *)(UserSessionState + 68664) != KeyInformation )
+  {
+    *(_QWORD *)(UserSessionState + 68664) = KeyInformation;
+    return 1;
+  }
+  return v2;
+}

@@ -1,0 +1,85 @@
+/*
+ * XREFs of RtlFindNextForwardRunClearEx
+ * Callers:
+ *     MiDeleteAweInfoPages
+ *     MmQueryMemoryRanges
+ * Callees:
+ *     <none>
+ */
+
+unsigned __int64 __fastcall RtlFindNextForwardRunClearEx(
+        unsigned __int64 *a1,
+        unsigned __int64 a2,
+        unsigned __int64 *a3)
+{
+  unsigned __int64 v3; // r10
+  unsigned __int64 v4; // r9
+  unsigned __int64 v6; // rsi
+  unsigned __int64 v7; // rbx
+  _QWORD *v8; // r8
+  __int64 v9; // r11
+  _QWORD *i; // rax
+  unsigned __int64 v11; // r11
+  __int64 v12; // rcx
+  unsigned __int64 j; // rax
+  unsigned __int64 *v14; // rax
+  __int64 v15; // r9
+  __int64 v16; // r8
+
+  v3 = *a1;
+  v4 = 0LL;
+  if ( *a1 > a2 )
+  {
+    v6 = a1[1];
+    v7 = v6 + 8 * ((v3 - 1) >> 6);
+    v8 = (_QWORD *)(v6 + 8 * (a2 >> 6));
+    v9 = ((1LL << (a2 & 0x3F)) - 1) | *v8;
+    for ( i = v8 + 1; ; ++i )
+    {
+      v11 = ~v9;
+      if ( v11 )
+      {
+        break;
+      }
+      if ( (unsigned __int64)i > v7 )
+      {
+        goto LABEL_17;
+      }
+      v9 = *++v8;
+    }
+    _BitScanForward64((unsigned __int64 *)&v12, v11);
+    a2 = (unsigned int)v12 + ((__int64)((__int64)v8 - v6) >> 3 << 6);
+    if ( a2 > v3 )
+    {
+LABEL_17:
+      a2 = v3;
+      goto LABEL_13;
+    }
+    for ( j = ~(v11 | ((1LL << v12) - 1)); ; j = *v14 )
+    {
+      if ( j )
+      {
+        _BitScanForward64(&j, j);
+        goto LABEL_10;
+      }
+      v14 = v8 + 1;
+      if ( (unsigned __int64)(v8 + 1) > v7 )
+      {
+        break;
+      }
+      ++v8;
+    }
+    LODWORD(j) = 64;
+LABEL_10:
+    v15 = v3;
+    v16 = (__int64)((__int64)v8 - v6) >> 3 << 6;
+    if ( v16 + (unsigned __int64)(unsigned int)j <= v3 )
+    {
+      v15 = v16 + (unsigned int)j;
+    }
+    v4 = v15 - a2;
+  }
+LABEL_13:
+  *a3 = a2;
+  return v4;
+}

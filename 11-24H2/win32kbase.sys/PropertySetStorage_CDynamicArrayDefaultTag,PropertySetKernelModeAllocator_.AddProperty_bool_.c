@@ -1,0 +1,56 @@
+/*
+ * XREFs of ??$AddProperty@_N@?$PropertySetStorage@VCDynamicArrayDefaultTag@@VPropertySetKernelModeAllocator@@@@QEAAJW4DCOMPOSITION_EXPRESSION_TYPE@@PEB_NPEAI@Z
+ * Callers:
+ *     ??$AddProperty@_N@CPropertySetMarshaler@DirectComposition@@AEAAJAEBUPropertySetValue@@PEB_N@Z
+ * Callees:
+ *     ?Grow@?$CDynamicArray@E$0HHHAHDFF@@@IEAAJI@Z
+ *     ?Grow@?$CDynamicArray@UPropertyInfo@?$PropertySetStorage@VCDynamicArrayDefaultTag@@VPropertySetKernelModeAllocator@@@@$0HHHAHDFF@@@IEAAJI@Z
+ *     ?RemoveAt@?$CDynamicArray@UPropertyInfo@?$PropertySetStorage@VCDynamicArrayDefaultTag@@VPropertySetKernelModeAllocator@@@@$0HHHAHDFF@@@QEAAXI@Z
+ */
+
+__int64 __fastcall PropertySetStorage<CDynamicArrayDefaultTag,PropertySetKernelModeAllocator>::AddProperty<bool>(
+        __int64 a1,
+        int a2,
+        char *a3,
+        unsigned int *a4)
+{
+  __int64 v5; // rdi
+  unsigned int v7; // esi
+  __int64 result; // rax
+  char v10; // al
+  __int64 v11; // rcx
+  unsigned int v12; // r11d
+  __int64 v13; // [rsp+40h] [rbp+8h]
+
+  *a4 = -1;
+  v5 = *(unsigned int *)(a1 + 24);
+  v7 = *(_DWORD *)(a1 + 8);
+  if ( (v5 & 0xE0000000) != 0 )
+  {
+    return 2147483659LL;
+  }
+  LODWORD(v13) = a2;
+  result = CDynamicArray<PropertySetStorage<CDynamicArrayDefaultTag,PropertySetKernelModeAllocator>::PropertyInfo,2003858261>::Grow(a1);
+  if ( (int)result >= 0 )
+  {
+    HIDWORD(v13) = v5 & 0x1FFFFFFF;
+    *(_QWORD *)(*(_QWORD *)a1 + 8LL * (unsigned int)(*(_DWORD *)(a1 + 8))++) = v13;
+    if ( (int)CDynamicArray<unsigned char,2003858261>::Grow(a1 + 16, 1u) < 0 )
+    {
+      CDynamicArray<PropertySetStorage<CDynamicArrayDefaultTag,PropertySetKernelModeAllocator>::PropertyInfo,2003858261>::RemoveAt(
+        a1,
+        v7);
+      return v12;
+    }
+    else
+    {
+      ++*(_DWORD *)(a1 + 24);
+      v10 = *a3;
+      v11 = *(_QWORD *)(a1 + 16);
+      *a4 = v7;
+      *(_BYTE *)(v5 + v11) = v10;
+      return 0LL;
+    }
+  }
+  return result;
+}

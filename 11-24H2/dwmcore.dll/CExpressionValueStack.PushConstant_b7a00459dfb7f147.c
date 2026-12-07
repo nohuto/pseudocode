@@ -1,0 +1,75 @@
+/*
+ * XREFs of ?PushConstant@CExpressionValueStack@@QEAAJAEBUD2D_MATRIX_3X2_F@@@Z
+ * Callers:
+ *     ?CalculateValueWorker@CExpression@@MEAAJPEAVCExpressionValueStack@@_KPEA_N@Z
+ * Callees:
+ *     ?AddAndSet@?$DynArray@VCExpressionValue@@$00@@QEAAJIAEBVCExpressionValue@@@Z
+ *     ?InternalRelease@?$ComPtr@VCPathData@@@WRL@Microsoft@@IEAAKXZ
+ *     ?MilInstrumentationCheckHR_MaybeFailFast@@YAXKQEBJIJIPEAX@Z
+ *     memset_0
+ */
+
+__int64 __fastcall CExpressionValueStack::PushConstant(CExpressionValueStack *this, const struct D2D_MATRIX_3X2_F *a2)
+{
+  __int64 v4; // rcx
+  DWORD v5; // edi
+  __int64 v6; // rcx
+  __int64 v8; // rdx
+  __int64 v9; // r9
+  signed __int32 v10; // eax
+  _BYTE v11[64]; // [rsp+30h] [rbp-58h] BYREF
+  CPolygonBuilder *v12; // [rsp+70h] [rbp-18h] BYREF
+  int v13; // [rsp+78h] [rbp-10h]
+
+  if ( (unsigned int)~*((_DWORD *)this + 2) < 5 )
+  {
+    v5 = -2147418113;
+    MilInstrumentationCheckHR_MaybeFailFast(
+      20,
+      &CExpressionValueStack::MILINSTRUMENTATIONHRESULTLIST,
+      1u,
+      0x8000FFFF,
+      0x54u,
+      0LL);
+    goto LABEL_8;
+  }
+  if ( *((_DWORD *)this + 10) == *((_DWORD *)this + 2) )
+  {
+    memset_0(v11, 0, sizeof(v11));
+    v12 = 0LL;
+    v13 = 0;
+    v10 = DynArray<CExpressionValue,1>::AddAndSet((__int64)this + 16, v8, (__int64)v11, v9);
+    v5 = v10;
+    if ( v10 >= 0 )
+    {
+      Microsoft::WRL::ComPtr<CPathData>::InternalRelease(&v12);
+      goto LABEL_3;
+    }
+    MilInstrumentationCheckHR_MaybeFailFast(
+      20,
+      &CExpressionValueStack::MILINSTRUMENTATIONHRESULTLIST,
+      1u,
+      v10,
+      0x5Du,
+      0LL);
+    Microsoft::WRL::ComPtr<CPathData>::InternalRelease(&v12);
+LABEL_8:
+    MilInstrumentationCheckHR_MaybeFailFast(
+      20,
+      &CExpressionValueStack::MILINSTRUMENTATIONHRESULTLIST,
+      1u,
+      v5,
+      0x126u,
+      0LL);
+    return v5;
+  }
+LABEL_3:
+  v4 = *((unsigned int *)this + 2);
+  v5 = 0;
+  *((_DWORD *)this + 2) = v4 + 1;
+  v6 = *((_QWORD *)this + 2) + 80 * v4;
+  *(_DWORD *)(v6 + 72) = 104;
+  *(_OWORD *)v6 = *(_OWORD *)&a2->m11;
+  *(_QWORD *)(v6 + 16) = *(_QWORD *)&a2->m[2][0];
+  return v5;
+}

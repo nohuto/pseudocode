@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?Initialize@CFolderCustomize@@UEAAJPEBU_ITEMIDLIST_ABSOLUTE@@PEAUIDataObject@@PEAUHKEY__@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?DataObj_GetIDList@@YAJPEAUIDataObject@@W4DATAOBJ_GET_ITEM_FLAGS@@PEAPEAU_ITEMIDLIST_ABSOLUTE@@@Z
+ *     Pidl_Set
+ */
+
+HRESULT __fastcall CFolderCustomize::Initialize(
+        CFolderCustomize *this,
+        const ITEMIDLIST *a2,
+        struct IDataObject *a3,
+        HKEY a4)
+{
+  LPCITEMIDLIST *v4; // rbx
+  HRESULT result; // eax
+
+  v4 = (LPCITEMIDLIST *)((char *)this + 24);
+  if ( a2 )
+  {
+    result = !Pidl_Set((volatile __int64 *)this + 3, a2) ? 0x8007000E : 0;
+  }
+  else
+  {
+    result = DataObj_GetIDList(a3, DOGIF_DEFAULT, (LPITEMIDLIST *)this + 3);
+  }
+  if ( result >= 0 )
+  {
+    return SHGetViewStatePropertyBag(*v4, L"Shell", 5u, &GUID_55272a00_42cb_11ce_8135_00aa004bb851, (void **)this + 4);
+  }
+  return result;
+}

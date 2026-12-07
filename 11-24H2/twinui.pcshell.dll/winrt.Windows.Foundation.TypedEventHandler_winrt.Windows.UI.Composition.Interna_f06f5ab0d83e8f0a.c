@@ -1,0 +1,28 @@
+/*
+ * XREFs of ??$?0VCAppThumbnailWindow@@P80@EAAXAEBUCompositionAnimationTriggerPartner@Internal@Composition@UI@Windows@winrt@@AEBUCompositionAnimationTriggerPartnerFiredEventArgs@23456@@Z@?$TypedEventHandler@UCompositionAnimationTriggerPartner@Internal@Composition@UI@Windows@winrt@@UCompositionAnimationTriggerPartnerFiredEventArgs@23456@@Foundation@Windows@winrt@@QEAA@PEAVCAppThumbnailWindow@@P84@EAAXAEBUCompositionAnimationTriggerPartner@Internal@Composition@UI@23@AEBUCompositionAnimationTriggerPartnerFiredEventArgs@67823@@Z@Z
+ * Callers:
+ *     ?DirectionChangeThresholdTriggerFiredHandler@CAppThumbnailWindow@@AEAAXAEBUCompositionAnimationTriggerPartner@Internal@Composition@UI@Windows@winrt@@AEBUCompositionAnimationTriggerPartnerFiredEventArgs@34567@@Z
+ *     ?DirectionChangeTriggerFiredHandler@CAppThumbnailWindow@@AEAAXAEBUCompositionAnimationTriggerPartner@Internal@Composition@UI@Windows@winrt@@AEBUCompositionAnimationTriggerPartnerFiredEventArgs@34567@@Z
+ *     ?SetupTriggersForDragDirectionChange@CAppThumbnailWindow@@AEAAXXZ
+ * Callees:
+ *     ??2@YAPEAX_K@Z
+ */
+
+_QWORD *__fastcall winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerPartner,winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerPartnerFiredEventArgs>::TypedEventHandler<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerPartner,winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerPartnerFiredEventArgs>(
+        _QWORD *a1,
+        __int64 a2,
+        __int64 a3)
+{
+  __int128 v5; // [rsp+20h] [rbp-18h]
+  _DWORD *v6; // [rsp+40h] [rbp+8h]
+
+  *(_QWORD *)&v5 = a2;
+  *((_QWORD *)&v5 + 1) = a3;
+  v6 = operator new(32LL);
+  v6[2] = 1;
+  *((_OWORD *)v6 + 1) = v5;
+  _InterlockedIncrement(&`winrt::get_module_lock'::`2'::s_lock);
+  *(_QWORD *)v6 = &winrt::impl::delegate<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerPartner,winrt::Windows::UI::Composition::Internal::CompositionAnimationTriggerPartnerFiredEventArgs>,_lambda_0ac4787e2428a9d1a43079fa55052335_>::`vftable';
+  *a1 = v6;
+  return a1;
+}

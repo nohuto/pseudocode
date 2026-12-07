@@ -1,0 +1,20 @@
+/*
+ * XREFs of ??_EDMMVIDPNTOPOLOGY@@UEAAPEAXI@Z
+ * Callers:
+ *     ??_EDMMVIDPNTOPOLOGY@@WDI@EAAPEAXI@Z
+ *     ??_EDMMVIDPNTOPOLOGY@@WKA@EAAPEAXI@Z
+ *     ??_EDMMVIDPNTOPOLOGY@@WLA@EAAPEAXI@Z
+ * Callees:
+ *     ??1DMMVIDPNTOPOLOGY@@UEAA@XZ
+ *     ??3?$DXGQUOTAALLOCATOR@$0BAA@$0GNGCEDEG@@@SAXPEAX@Z
+ */
+
+DMMVIDPNTOPOLOGY *__fastcall DMMVIDPNTOPOLOGY::`vector deleting destructor'(DMMVIDPNTOPOLOGY *this, char a2)
+{
+  DMMVIDPNTOPOLOGY::~DMMVIDPNTOPOLOGY(this);
+  if ( (a2 & 1) != 0 )
+  {
+    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(this);
+  }
+  return this;
+}

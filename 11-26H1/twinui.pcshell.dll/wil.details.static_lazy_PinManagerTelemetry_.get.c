@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?get@?$static_lazy@VPinManagerTelemetry@@@details@wil@@QEAAPEAVPinManagerTelemetry@@P6AXXZ@Z
+ * Callers:
+ *     ?Provider@PinManagerTelemetry@@SAPEBU_tlgProvider_t@@XZ
+ * Callees:
+ *     ??1Completer@?$static_lazy@VDelayAllocateTLSLogging@@@details@wil@@QEAA@XZ
+ *     __security_check_cookie
+ *     atexit
+ */
+
+__int64 *__fastcall wil::details::static_lazy<PinManagerTelemetry>::get(__int64 a1, void (__cdecl *a2)())
+{
+  __int64 v3; // rdx
+  void (*v4)(const struct _GUID *, unsigned int, unsigned __int8, unsigned __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, void *); // r8
+  _RTL_RUN_ONCE *v6; // [rsp+20h] [rbp-38h] BYREF
+  int v7; // [rsp+28h] [rbp-30h]
+  __int64 *v8; // [rsp+30h] [rbp-28h] BYREF
+  BOOL v9; // [rsp+38h] [rbp-20h] BYREF
+
+  v8 = 0LL;
+  v9 = 0;
+  if ( __std_init_once_begin_initialize(&`PinManagerTelemetry::Instance'::`2'::wrapper, 0, &v9, (LPVOID *)&v8) && v9 )
+  {
+    v6 = &`PinManagerTelemetry::Instance'::`2'::wrapper;
+    v8 = &qword_180931E08;
+    qword_180931E08 = (__int64)&ImmersiveIconsLogging::`vftable';
+    qword_180931E10 = 0LL;
+    byte_180931E18 = 0;
+    dword_180931E1C = 0;
+    qword_180931E20 = (__int64)&`PinManagerTelemetry::StaticHandle::StaticHandle'::`2'::__hInner;
+    atexit(a2);
+    v7 = 0;
+    wil::details::static_lazy<DelayAllocateTLSLogging>::Completer::~Completer(&v6, v3, v4);
+  }
+  return v8;
+}

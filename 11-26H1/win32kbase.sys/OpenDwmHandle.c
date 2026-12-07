@@ -1,0 +1,65 @@
+/*
+ * XREFs of OpenDwmHandle
+ * Callers:
+ *     ?DesktopCaptureBits@CConnection@DirectComposition@@QEAAJU_LUID@@HHIIW4DXGI_FORMAT@@PEAX2@Z
+ *     ?EmitBuffers@CCaptureRenderTargetMarshaler@DirectComposition@@IEAA_NPEAPEAVCBatch@2@@Z
+ *     ?EmitCreate@CDDisplayRenderTargetMarshaler@DirectComposition@@AEAA_NPEAPEAVCBatch@2@@Z
+ *     ?EmitSetBlurredWallpaperSurface@CConnection@DirectComposition@@AEAAXPEBUResourceObject@2@PEBUtagRECT@@@Z
+ *     ?OpenChannel@CApplicationChannel@DirectComposition@@IEAAXXZ
+ *     ?OpenDwmHandle@CLayoutSynchronizationInfo@DirectComposition@@UEBAJPEAPEAX@Z
+ *     ?OpenDwmHandle@CompositionInputObject@@QEBAJPEAPEAX@Z
+ *     ?OpenDwmHandle@CompositionObject@@QEBAJPEAPEAX@Z
+ *     ?VisualCaptureBits@CApplicationChannel@DirectComposition@@QEAAJIHHIIW4DXGI_FORMAT@@PEAX1@Z
+ *     NtDCompositionCreateSynchronizationObject
+ *     NtDCompositionRegisterThumbnailVisual
+ *     NtDCompositionRegisterVirtualDesktopVisual
+ *     NtDCompositionSetChildRootVisual
+ *     NtDCompositionSyncWait
+ * Callees:
+ *     __security_check_cookie
+ *     CheckOrAcquireDwmStateLock
+ *     GreUnlockDwmState
+ *     ReferenceDwmProcess
+ *     UserDereferenceDwmProcess
+ */
+
+__int64 __fastcall OpenDwmHandle(
+        PVOID Object,
+        POBJECT_TYPE ObjectType,
+        ACCESS_MASK DesiredAccess,
+        __int64 a4,
+        int a5,
+        PHANDLE Handle)
+{
+  char v9; // di
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  __int64 v12; // r8
+  _KPROCESS *v13; // rax
+  __int64 v14; // rcx
+  _KPROCESS *v15; // rsi
+  unsigned __int32 v16; // ebx
+  _KAPC_STATE ApcState; // [rsp+40h] [rbp-68h] BYREF
+
+  v9 = CheckOrAcquireDwmStateLock();
+  *Handle = (HANDLE)-1LL;
+  v13 = (_KPROCESS *)ReferenceDwmProcess(v11, v10, v12);
+  v15 = v13;
+  if ( v13 )
+  {
+    memset(&ApcState, 0, sizeof(ApcState));
+    KeStackAttachProcess(v13, &ApcState);
+    v16 = ObOpenObjectByPointer(Object, 0x40u, 0LL, DesiredAccess, ObjectType, 0, Handle);
+    KeUnstackDetachProcess(&ApcState);
+    UserDereferenceDwmProcess(v15);
+  }
+  else
+  {
+    v16 = -1073741823;
+  }
+  if ( v9 )
+  {
+    GreUnlockDwmState(v14);
+  }
+  return v16;
+}

@@ -1,0 +1,46 @@
+/*
+ * XREFs of Ipv6pGetNextPotentialRouterUnderLock
+ * Callers:
+ *     Ipv6GetAllPotentialRouters
+ * Callees:
+ *     memcmp
+ */
+
+__int64 __fastcall Ipv6pGetNextPotentialRouterUnderLock(__int64 a1, const void *a2, _OWORD *a3, _QWORD *a4)
+{
+  _QWORD *v4; // r14
+  unsigned int v5; // ebx
+  _QWORD *v6; // rsi
+  _QWORD *v10; // rdi
+  __int128 v11; // xmm0
+
+  v4 = (_QWORD *)(a1 + 456);
+  v5 = 0;
+  v6 = *(_QWORD **)(a1 + 456);
+  v10 = 0LL;
+  if ( v6 == (_QWORD *)(a1 + 456) )
+  {
+    return (unsigned int)-2147483622;
+  }
+  do
+  {
+    if ( (!a2 || memcmp((char *)v6 + 30, a2, 0x10uLL) > 0)
+      && (!v10 || memcmp((char *)v6 + 30, (char *)v10 + 30, 0x10uLL) < 0) )
+    {
+      v10 = v6;
+    }
+    v6 = (_QWORD *)*v6;
+  }
+  while ( v6 != v4 );
+  if ( !v10 )
+  {
+    return (unsigned int)-2147483622;
+  }
+  else
+  {
+    v11 = *(_OWORD *)((char *)v10 + 30);
+    *a4 = v10;
+    *a3 = v11;
+  }
+  return v5;
+}

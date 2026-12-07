@@ -1,0 +1,15 @@
+/*
+ * XREFs of ??1DXGSYNCOBJECTLOCK@@QEAA@XZ
+ * Callers:
+ *     ?VmBusSignalSyncObject@DXG_HOST_VIRTUALGPU_VMBUS@@SAEPEAUDXGADAPTER_VMBUS_PACKET@@@Z
+ * Callees:
+ *     ?Release@DXGSYNCOBJECTLOCK@@QEAAXXZ
+ */
+
+void __fastcall DXGSYNCOBJECTLOCK::~DXGSYNCOBJECTLOCK(DXGSYNCOBJECTLOCK *this)
+{
+  if ( *((_BYTE *)this + 8) )
+  {
+    DXGSYNCOBJECTLOCK::Release(this);
+  }
+}

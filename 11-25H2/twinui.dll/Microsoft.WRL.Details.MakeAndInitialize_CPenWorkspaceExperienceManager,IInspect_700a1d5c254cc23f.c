@@ -1,0 +1,59 @@
+/*
+ * XREFs of ??$MakeAndInitialize@VCPenWorkspaceExperienceManager@@UIInspectable@@AEAPEAUIServiceProvider@@@Details@WRL@Microsoft@@YAJPEAPEAUIInspectable@@AEAPEAUIServiceProvider@@@Z
+ * Callers:
+ *     PenWorkspaceExperienceManager_CreateInstance
+ * Callees:
+ *     ??0CPenWorkspaceExperienceManager@@QEAA@XZ
+ *     ??1?$MakeAllocator@VSttExperienceManagerFactory@@@Details@WRL@Microsoft@@QEAA@XZ
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ?QueryInterface@?$RuntimeClassImpl@U?$RuntimeClassFlags@$02@WRL@Microsoft@@$00$00$0A@UIPenWorkspaceExperienceManager@Experience@Shell@Internal@Windows@@UILightDismissNotification@@UIImmersiveSessionIdleNotification@@UIImmersiveWindowMessageNotification@@UIClosable@Foundation@8@UIActiveZBandNotificationForMonitor@@UIImmersiveMonitorNotification@@UINotesManagerCallback@@UIPendingLaunch@Private@System@8@UIPenMenuSystemTrayManagerCallback@@@Details@WRL@Microsoft@@UEAAJAEBU_GUID@@PEAPEAX@Z
+ *     ?Release@?$RuntimeClassImpl@U?$RuntimeClassFlags@$02@WRL@Microsoft@@$00$00$0A@UIPenWorkspaceExperienceManager@Experience@Shell@Internal@Windows@@UILightDismissNotification@@UIImmersiveSessionIdleNotification@@UIImmersiveWindowMessageNotification@@UIClosable@Foundation@8@UIActiveZBandNotificationForMonitor@@UIImmersiveMonitorNotification@@UINotesManagerCallback@@UIPendingLaunch@Private@System@8@UIPenMenuSystemTrayManagerCallback@@@Details@WRL@Microsoft@@UEAAKXZ
+ *     ?RuntimeClassInitialize@CPenWorkspaceExperienceManager@@QEAAJPEAUIServiceProvider@@@Z
+ */
+
+// Hidden C++ exception states: #wind=3
+__int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CPenWorkspaceExperienceManager,IInspectable,IServiceProvider * &>(
+        _QWORD *a1,
+        struct IServiceProvider **a2)
+{
+  void *v4; // rax
+  CPenWorkspaceExperienceManager *v6; // rbx
+  int Interface; // edi
+  void *v8; // [rsp+40h] [rbp+8h] BYREF
+  CPenWorkspaceExperienceManager *v9; // [rsp+50h] [rbp+18h]
+  void *v10; // [rsp+58h] [rbp+20h]
+
+  *a1 = 0LL;
+  v4 = operator new(680LL, (const struct std::nothrow_t *)&std::nothrow);
+  v8 = v4;
+  v9 = (CPenWorkspaceExperienceManager *)v4;
+  if ( !v4 )
+  {
+    return 2147942414LL;
+  }
+  v10 = v4;
+  v6 = CPenWorkspaceExperienceManager::CPenWorkspaceExperienceManager((CPenWorkspaceExperienceManager *)v4);
+  v9 = v6;
+  v8 = 0LL;
+  Interface = CPenWorkspaceExperienceManager::RuntimeClassInitialize(v6, *a2);
+  if ( Interface >= 0 )
+  {
+    Interface = Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Internal::Shell::Experience::IPenWorkspaceExperienceManager,ILightDismissNotification,IImmersiveSessionIdleNotification,IImmersiveWindowMessageNotification,Windows::Foundation::IClosable,IActiveZBandNotificationForMonitor,IImmersiveMonitorNotification,INotesManagerCallback,Windows::System::Private::IPendingLaunch,IPenMenuSystemTrayManagerCallback>::QueryInterface(
+                  (__int64)v6,
+                  &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90,
+                  a1);
+    if ( v6 )
+    {
+      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Internal::Shell::Experience::IPenWorkspaceExperienceManager,ILightDismissNotification,IImmersiveSessionIdleNotification,IImmersiveWindowMessageNotification,Windows::Foundation::IClosable,IActiveZBandNotificationForMonitor,IImmersiveMonitorNotification,INotesManagerCallback,Windows::System::Private::IPendingLaunch,IPenMenuSystemTrayManagerCallback>::Release((volatile signed __int64 *)v6);
+    }
+  }
+  else
+  {
+    if ( v6 )
+    {
+      Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::Internal::Shell::Experience::IPenWorkspaceExperienceManager,ILightDismissNotification,IImmersiveSessionIdleNotification,IImmersiveWindowMessageNotification,Windows::Foundation::IClosable,IActiveZBandNotificationForMonitor,IImmersiveMonitorNotification,INotesManagerCallback,Windows::System::Private::IPendingLaunch,IPenMenuSystemTrayManagerCallback>::Release((volatile signed __int64 *)v6);
+    }
+    Microsoft::WRL::Details::MakeAllocator<SttExperienceManagerFactory>::~MakeAllocator<SttExperienceManagerFactory>(&v8);
+  }
+  return (unsigned int)Interface;
+}

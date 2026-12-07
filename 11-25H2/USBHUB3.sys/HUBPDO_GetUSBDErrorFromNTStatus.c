@@ -1,0 +1,46 @@
+/*
+ * XREFs of HUBPDO_GetUSBDErrorFromNTStatus
+ * Callers:
+ *     HUBMISC_PrepareEndpointAndInterfaceListsForConfiguringDeviceOnSelectConfiguration
+ *     HUBMISC_PrepareEndpointAndInterfaceListsForConfiguringDeviceOnSelectInterface
+ *     HUBPDO_SyncCompletionRoutine
+ *     HUBUCX_SubmitUcxIoctl
+ *     HUBUCX_UCXIoctlComplete
+ * Callees:
+ *     _guard_dispatch_icall
+ *     WPP_RECORDER_SF_d
+ */
+
+__int64 __fastcall HUBPDO_GetUSBDErrorFromNTStatus(int a1)
+{
+  __int64 result; // rax
+  __int64 v3; // rax
+
+  switch ( a1 )
+  {
+    case -1073741667:
+    case -1073741810:
+      return 3221254144LL;
+    case -1073741670:
+      return 3221229568LL;
+    case -1073741637:
+      return 3221229056LL;
+    case -1073741536:
+      return 3221291008LL;
+  }
+  result = 0LL;
+  if ( a1 )
+  {
+    result = 2147484416LL;
+    if ( a1 != -1073741811 && a1 != -1073741823 && WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      v3 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, WDFDRIVER__ *, void *))(WdfFunctions_01015 + 1616))(
+             WdfDriverGlobals,
+             WdfDriverGlobals->Driver,
+             off_14006D1E8);
+      WPP_RECORDER_SF_d(*(PVOID *)(v3 + 64), 2u, 2u, 0xAu, &WPP_1dc337549dc53f1386c4060ffabeb26a_Traceguids, a1);
+      return 2147484416LL;
+    }
+  }
+  return result;
+}

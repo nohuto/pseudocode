@@ -1,0 +1,94 @@
+/*
+ * XREFs of ?GetValue@CPCSystemWindowsSubscriptionStatus@DataModel@SystemSettings@@MEAAJPEAUHSTRING__@@PEAPEAUIInspectable@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?CheckToBreakOnFailure@?$CBreakOnFailureT@VCEmptyType@@@@SAXJ@Z
+ *     ?CreateBoolean@PropValueHelper@DataModel@SystemSettings@@SAJEPEAPEAUIInspectable@@@Z
+ *     ?CreateString@PropValueHelper@DataModel@SystemSettings@@SAJPEBGPEAPEAUIInspectable@@@Z
+ *     ?GetResourceStringById@DataModel@SystemSettings@@YAJPEBGPEAPEAUHSTRING__@@@Z
+ *     ?GetValue@?$CLabeledStringSettingBase@P6AJPEBUSettingDBItem@DataModel@SystemSettings@@PEAPEAUISettingItem@23@@Z@DataModel@SystemSettings@@UEAAJPEAUHSTRING__@@PEAPEAUIInspectable@@@Z
+ *     ?IsHstringEqual@DataModel@SystemSettings@@YA_NPEAUHSTRING__@@PEBG@Z
+ *     ?LogHResultEvent@?$CChkMacroETWLoggerT@VCEmptyType@@@@SAXJ@Z
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CPCSystemWindowsSubscriptionStatus::GetValue(
+        SystemSettings::DataModel::CPCSystemWindowsSubscriptionStatus *this,
+        SystemSettings::DataModel *a2,
+        struct IInspectable **a3)
+{
+  HSTRING v3; // rbx
+  unsigned int v7; // edi
+  int v8; // ecx
+  int Boolean; // eax
+  const unsigned __int16 *v10; // r8
+  const unsigned __int16 *v11; // r8
+  HSTRING *v12; // r8
+  int ResourceStringById; // eax
+  const unsigned __int16 *StringRawBuffer; // rax
+  DWORD pdwValue; // [rsp+50h] [rbp+18h] BYREF
+  HSTRING string; // [rsp+58h] [rbp+20h] BYREF
+
+  v3 = 0LL;
+  string = 0LL;
+  pdwValue = 0;
+  if ( !a3 )
+  {
+    v7 = -2147024809;
+    v8 = -2147024809;
+LABEL_15:
+    CBreakOnFailureT<CEmptyType>::CheckToBreakOnFailure(v8);
+    goto LABEL_16;
+  }
+  Boolean = SLGetWindowsInformationDWORD(L"ConsumeAddonPolicySet", &pdwValue);
+  v7 = Boolean;
+  if ( Boolean < 0 )
+  {
+LABEL_14:
+    v8 = Boolean;
+    goto LABEL_15;
+  }
+  if ( pdwValue && **((_DWORD **)this + 31) )
+  {
+    if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802FCF60, v10) )
+    {
+      Boolean = SystemSettings::DataModel::PropValueHelper::CreateBoolean(
+                  *(_DWORD *)(*((_QWORD *)this + 31) + 8LL) == 2,
+                  a3);
+    }
+    else if ( SystemSettings::DataModel::IsHstringEqual(a2, (const WCHAR *)&stru_1802FBF40, v11) )
+    {
+      WindowsDeleteString(0LL);
+      ResourceStringById = SystemSettings::DataModel::GetResourceStringById(
+                             L"SystemSettings_Language_IME_LearnMoreHyperlinkDescription",
+                             &string,
+                             v12);
+      v7 = ResourceStringById;
+      if ( ResourceStringById < 0 )
+      {
+        CBreakOnFailureT<CEmptyType>::CheckToBreakOnFailure(ResourceStringById);
+        v3 = string;
+        goto LABEL_16;
+      }
+      v3 = string;
+      StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
+      Boolean = SystemSettings::DataModel::PropValueHelper::CreateString(StringRawBuffer, a3);
+    }
+    else
+    {
+      Boolean = SystemSettings::DataModel::CLabeledStringSettingBase<long (*)(SystemSettings::DataModel::SettingDBItem const *,SystemSettings::DataModel::ISettingItem * *)>::GetValue(
+                  (__int64 *)this,
+                  a2,
+                  (unsigned __int16 *)a3);
+    }
+    v7 = Boolean;
+    if ( Boolean < 0 )
+    {
+      goto LABEL_14;
+    }
+  }
+LABEL_16:
+  CChkMacroETWLoggerT<CEmptyType>::LogHResultEvent(v7);
+  WindowsDeleteString(v3);
+  return v7;
+}

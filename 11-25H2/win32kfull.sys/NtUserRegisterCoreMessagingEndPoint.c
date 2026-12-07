@@ -1,0 +1,149 @@
+/*
+ * XREFs of NtUserRegisterCoreMessagingEndPoint
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie
+ *     Feature_691769659__private_IsEnabledDeviceUsageNoInline
+ *     RtlCopyFromUser
+ *     SetLastNtError
+ *     UserSetLastError
+ *     UserSetLastStatus
+ *     WPP_RECORDER_AND_TRACE_SF_DD
+ */
+
+__int64 __fastcall NtUserRegisterCoreMessagingEndPoint(int a1, volatile void *a2)
+{
+  __int64 v4; // rcx
+  int v5; // ebx
+  char v6; // di
+  int v7; // ecx
+  __int64 CurrentProcessWin32Process; // rax
+  __int64 v9; // rsi
+  __int64 v10; // rdx
+  char v11; // si
+  __int64 UserSessionState; // rax
+  int v13; // r15d
+  char v14; // si
+  char v15; // r12
+  __int64 v16; // rax
+  NTSTATUS v17; // ecx
+  int CoreMsgPort; // eax
+  __int128 Destination; // [rsp+60h] [rbp-88h] BYREF
+  __int128 v21; // [rsp+70h] [rbp-78h]
+  __int64 v22; // [rsp+80h] [rbp-68h]
+  __int128 v23; // [rsp+90h] [rbp-58h] BYREF
+  __int128 v24; // [rsp+A0h] [rbp-48h]
+  __int64 v25; // [rsp+B0h] [rbp-38h]
+
+  v5 = 0;
+  if ( !(unsigned int)Feature_691769659__private_IsEnabledDeviceUsageNoInline() )
+  {
+    if ( a1 >= 2 )
+    {
+      goto LABEL_3;
+    }
+    v6 = 1;
+LABEL_7:
+    CurrentProcessWin32Process = PsGetCurrentProcessWin32Process(v4);
+    if ( CurrentProcessWin32Process )
+    {
+      CurrentProcessWin32Process &= -(__int64)(*(_QWORD *)CurrentProcessWin32Process != 0LL);
+    }
+    v9 = *(_QWORD *)(*(_QWORD *)(CurrentProcessWin32Process + 1208) + 59672LL);
+    if ( (unsigned int)Feature_691769659__private_IsEnabledDeviceUsageNoInline() && !v9 )
+    {
+      v7 = 5023;
+      goto LABEL_4;
+    }
+    v23 = 0LL;
+    v24 = 0LL;
+    v25 = 0LL;
+    if ( a2 )
+    {
+      Destination = 0LL;
+      v21 = 0LL;
+      v22 = 0LL;
+      RtlCopyFromUser(&Destination, a2, 0x28uLL);
+      v23 = Destination;
+      v24 = v21;
+      v25 = v22;
+      if ( DWORD1(v23) != (unsigned int)PsGetCurrentThreadId() )
+      {
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 0x80u) == 0
+          || WPP_GLOBAL_Control->Level < 2u )
+        {
+          v6 = 0;
+        }
+        v11 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+        if ( v6 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+        {
+          UserSessionState = W32GetUserSessionState(&WPP_RECORDER_INITIALIZED, v10);
+          WPP_RECORDER_AND_TRACE_SF_DD(
+            WPP_GLOBAL_Control->Logger,
+            v6,
+            v11,
+            *(void **)(UserSessionState + 56744),
+            2u,
+            8u,
+            0x6Fu,
+            (GUID *)&WPP_095162ae67ad3e81f88680e760f4f70c_Traceguids,
+            a1,
+            DWORD1(v23));
+        }
+        goto LABEL_3;
+      }
+      v13 = CoreMessagingKPort::RegisterEndpoint(v9, (unsigned int)a1, (__int64)&v23);
+      if ( v13 < 0 )
+      {
+        if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+          || (WPP_GLOBAL_Control->Flags[0] & 0x80u) == 0
+          || (v14 = 1, WPP_GLOBAL_Control->Level < 2u) )
+        {
+          v14 = 0;
+        }
+        v15 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+        if ( v14 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+        {
+          v16 = W32GetUserSessionState(&WPP_RECORDER_INITIALIZED, WPP_GLOBAL_Control);
+          WPP_RECORDER_AND_TRACE_SF_DD(
+            WPP_GLOBAL_Control->Logger,
+            v14,
+            v15,
+            *(void **)(v16 + 56744),
+            2u,
+            8u,
+            0x70u,
+            (GUID *)&WPP_095162ae67ad3e81f88680e760f4f70c_Traceguids,
+            a1,
+            v13);
+        }
+        v17 = v13;
+        goto LABEL_30;
+      }
+    }
+    else
+    {
+      CoreMsgPort = CoreMessagingKPort::CreateCoreMsgPort(v9);
+      if ( CoreMsgPort < 0 )
+      {
+        v17 = CoreMsgPort;
+LABEL_30:
+        UserSetLastStatus(v17, 1);
+        return v5;
+      }
+    }
+    return 1;
+  }
+  v6 = 1;
+  if ( (unsigned int)a1 <= 1 )
+  {
+    goto LABEL_7;
+  }
+LABEL_3:
+  v7 = 87;
+LABEL_4:
+  UserSetLastError(v7);
+  return v5;
+}

@@ -1,0 +1,23 @@
+/*
+ * XREFs of ??1_lambda_05f3cc7b8d847fd5ad9f7c464deabe87_@@QEAA@XZ
+ * Callers:
+ *     ??1?$COperationLambdaVar@$0A@V_lambda_05f3cc7b8d847fd5ad9f7c464deabe87_@@VCHSTRINGResult@Internal@Windows@@$$V@Internal@Windows@@UEAA@XZ
+ *     ?_ReplaceAppointmentAsyncInternal@CBrokeredAppointmentsManager@@CAJPEAUHSTRING__@@PEAUIAppointment@Appointments@ApplicationModel@Windows@@AEBURect@Foundation@6@W4Placement@Popups@UI@6@PEAUDateTime@86@PEAPEAU?$IAsyncOperation@PEAUHSTRING__@@@86@@Z
+ * Callees:
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+void __fastcall _lambda_05f3cc7b8d847fd5ad9f7c464deabe87_::~_lambda_05f3cc7b8d847fd5ad9f7c464deabe87_(
+        _lambda_05f3cc7b8d847fd5ad9f7c464deabe87_ *this)
+{
+  __int64 v2; // rcx
+
+  v2 = *((_QWORD *)this + 7);
+  if ( v2 )
+  {
+    *((_QWORD *)this + 7) = 0LL;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
+  }
+  CoTaskMemFree(*((LPVOID *)this + 5));
+  CoTaskMemFree(*(LPVOID *)this);
+}

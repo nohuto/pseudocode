@@ -1,3 +1,0 @@
-[EXCEPTION] McGenEventRegister_EtwEventRegister @ 0x140004654: Hex-Rays returned no pseudocode for 0x140004654
-[Exception info] (<class 'RuntimeError'>, RuntimeError('Hex-Rays returned no pseudocode for 0x140004654'), <traceback object at 0x000001D527F04B00>)
-

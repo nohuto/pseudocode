@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??1IconGridItemWorker@@QEAA@XZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall IconGridItemWorker::~IconGridItemWorker(IconGridItemWorker *this)
+{
+  void *v1; // rcx
+
+  *(_QWORD *)this = &IconGridItemWorker::`vftable';
+  v1 = (void *)*((_QWORD *)this + 3);
+  if ( v1 )
+  {
+    CoTaskMemFree(v1);
+  }
+}

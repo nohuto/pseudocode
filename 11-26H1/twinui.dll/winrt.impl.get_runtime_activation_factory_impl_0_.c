@@ -1,0 +1,123 @@
+/*
+ * XREFs of ??$get_runtime_activation_factory_impl@$0A@@impl@winrt@@YA?AUhresult@1@AEBUhstring@param@1@AEBUguid@1@PEAPEAX@Z
+ * Callers:
+ *     ??$call@AEAV_lambda_109c50e3d2f97c8bf633984cc030f960_@@@?$factory_cache_entry@UDisplayMonitorInfoCollectionServer@Shell@UI@WindowsUdk@winrt@@UIDisplayMonitorInfoCollectionServerFactory@2345@@impl@winrt@@QEAA?A_PAEAV_lambda_109c50e3d2f97c8bf633984cc030f960_@@@Z
+ *     ??$call@AEAV_lambda_6572cb39eb053ecf8aa601a8cecd7f9b_@@@?$factory_cache_entry@UJsonObject@Json@Data@Windows@winrt@@UIJsonObjectStatics@2345@@impl@winrt@@QEAA?A_PAEAV_lambda_6572cb39eb053ecf8aa601a8cecd7f9b_@@@Z
+ *     ??$call@AEAV_lambda_e84bcefeb7ed3703767eef0b25e91c21_@@@?$factory_cache_entry@UAppExtension@AppExtensions@ApplicationModel@WindowsUdk@winrt@@UIAppExtensionStatics@2345@@impl@winrt@@QEAA?A_PAEAV_lambda_e84bcefeb7ed3703767eef0b25e91c21_@@@Z
+ *     ??$call@AEAV_lambda_f2d2bd2f21d3b5d0093a056179f012c2_@@@?$factory_cache_entry@UIrisCreative@Iris@Services@WindowsUdk@winrt@@UIIrisCreativeFactory@2345@@impl@winrt@@QEAA?A_PAEAV_lambda_f2d2bd2f21d3b5d0093a056179f012c2_@@@Z
+ *     ??$call@P6A?AU?$IAsyncOperation@UIrisService@Iris@Services@WindowsUdk@winrt@@@Foundation@Windows@winrt@@AEBUIIrisServiceStatics@Iris@Services@WindowsUdk@4@@Z@?$factory_cache_entry@UIrisService@Iris@Services@WindowsUdk@winrt@@UIIrisServiceStatics@2345@@impl@winrt@@QEAA?A_P$$QEAP6A?AU?$IAsyncOperation@UIrisService@Iris@Services@WindowsUdk@winrt@@@Foundation@Windows@2@AEBUIIrisServiceStatics@Iris@Services@WindowsUdk@2@@Z@Z
+ *     ??$call@P6A?AUguid@winrt@@AEBUIGuidHelperStatics@Foundation@Windows@2@@Z@?$factory_cache_entry@UGuidHelper@Foundation@Windows@winrt@@UIGuidHelperStatics@234@@impl@winrt@@QEAA?A_P$$QEAP6A?AUguid@2@AEBUIGuidHelperStatics@Foundation@Windows@2@@Z@Z
+ *     ??$get_activation_factory@UIJsonValueStatics@Json@Data@Windows@winrt@@@winrt@@YA?AUIJsonValueStatics@Json@Data@Windows@0@AEBUhstring@param@0@@Z
+ * Callees:
+ *     ??$?0Uhstring@winrt@@$0A@@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAA@AEBUhstring@winrt@@AEBV?$allocator@G@1@@Z
+ *     ?_Tidy_deallocate@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AEAAXXZ
+ *     ?append@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAAAEAV12@QEBG_K@Z
+ *     ?resize@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAAX_KG@Z
+ *     ?rfind@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEBA_KG_K@Z
+ *     ?unconditional_release_ref@?$com_ptr@Utype@?$abi@UIUnknown@Foundation@Windows@winrt@@X@impl@winrt@@@winrt@@AEAAXXZ
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     GetErrorInfo_0
+ *     LoadLibraryExW_0
+ *     RoGetActivationFactory_0
+ *     SetErrorInfo_0
+ *     WINRT_IMPL_FreeLibrary
+ *     WINRT_IMPL_GetProcAddress
+ */
+
+_DWORD *__fastcall winrt::impl::get_runtime_activation_factory_impl<0>(_DWORD *a1, __int64 *a2, __int64 a3, __int64 a4)
+{
+  __int64 v8; // rcx
+  int ActivationFactory_0; // ebx
+  HMODULE Library; // rax
+  FARPROC ProcAddress; // rax
+  __m128i *p_lpLibFileName; // rcx
+  HMODULE v13; // rdi
+  FARPROC v14; // rax
+  unsigned __int64 v15; // rax
+  unsigned int (__fastcall ***v17)(_QWORD, __int64, __int64); // [rsp+20h] [rbp-40h] BYREF
+  IErrorInfo *pperrinfo; // [rsp+28h] [rbp-38h] BYREF
+  __m128i lpLibFileName; // [rsp+30h] [rbp-30h] BYREF
+  __int64 v20; // [rsp+40h] [rbp-20h]
+  unsigned __int64 v21; // [rsp+48h] [rbp-18h]
+
+  v8 = *a2;
+  if ( winrt_activation_handler )
+  {
+    *a1 = ((__int64 (__fastcall *)(__int64, __int64, __int64))winrt_activation_handler)(v8, a3, a4);
+    return a1;
+  }
+  ActivationFactory_0 = RoGetActivationFactory_0(v8, a3, a4);
+  if ( ActivationFactory_0 == -2147221008 )
+  {
+    Library = LoadLibraryExW_0(L"combase.dll", 0LL, 0x1000u);
+    ProcAddress = WINRT_IMPL_GetProcAddress(Library, "CoIncrementMTAUsage");
+    if ( !ProcAddress )
+    {
+      *a1 = -2147221008;
+      return a1;
+    }
+    v17 = 0LL;
+    ProcAddress(&v17);
+    ActivationFactory_0 = RoGetActivationFactory_0(*a2, a3, a4);
+  }
+  if ( !ActivationFactory_0 )
+  {
+    *a1 = 0;
+    return a1;
+  }
+  pperrinfo = 0LL;
+  GetErrorInfo_0(0, &pperrinfo);
+  std::wstring::wstring((__int64)&lpLibFileName, a2);
+  while ( 1 )
+  {
+    do
+    {
+      v15 = std::wstring::rfind(&lpLibFileName);
+      if ( v15 == -1LL )
+      {
+        SetErrorInfo_0(0, pperrinfo);
+        *a1 = ActivationFactory_0;
+        goto LABEL_21;
+      }
+      std::wstring::resize(&lpLibFileName, v15);
+      std::wstring::append((void **)&lpLibFileName, L".dll", 4uLL);
+      p_lpLibFileName = &lpLibFileName;
+      if ( v21 > 7 )
+      {
+        p_lpLibFileName = (__m128i *)lpLibFileName.m128i_i64[0];
+      }
+      v13 = LoadLibraryExW_0((LPCWSTR)p_lpLibFileName, 0LL, 0x1000u);
+      std::wstring::resize(&lpLibFileName, v20 - 4);
+    }
+    while ( !v13 );
+    v14 = WINRT_IMPL_GetProcAddress(v13, "DllGetActivationFactory");
+    if ( v14 )
+    {
+      break;
+    }
+LABEL_18:
+    WINRT_IMPL_FreeLibrary(v13);
+  }
+  v17 = 0LL;
+  if ( (unsigned int)v14(*a2, &v17) || (**v17)(v17, a3, a4) )
+  {
+    if ( v17 )
+    {
+      winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref((__int64 *)&v17);
+    }
+    goto LABEL_18;
+  }
+  *a1 = 0;
+  if ( v17 )
+  {
+    winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref((__int64 *)&v17);
+  }
+LABEL_21:
+  std::wstring::_Tidy_deallocate((__int64)&lpLibFileName);
+  if ( pperrinfo )
+  {
+    winrt::com_ptr<winrt::impl::abi<winrt::Windows::Foundation::IUnknown,void>::type>::unconditional_release_ref((__int64 *)&pperrinfo);
+  }
+  return a1;
+}

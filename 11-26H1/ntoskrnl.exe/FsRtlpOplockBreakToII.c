@@ -1,0 +1,132 @@
+/*
+ * XREFs of FsRtlpOplockBreakToII
+ * Callers:
+ *     FsRtlCheckOplockEx2
+ *     FsRtlCheckUpperOplock
+ * Callees:
+ *     FsRtlpClearOwner
+ *     FsRtlpModifyThreadPriorities
+ *     FsRtlpOplockKeysEqual
+ *     FsRtlpOplockSendModernAppTermination
+ *     FsRtlpOplockTryStartBreakAckTimeout
+ *     FsRtlpRemoveAndCompleteWaitingIrp
+ *     FsRtlpWaitOnIrp
+ *     IofCompleteRequest
+ *     KeAcquireQueuedSpinLock
+ *     KeReleaseQueuedSpinLock
+ *     ObfDereferenceObjectWithTag
+ */
+
+__int64 __fastcall FsRtlpOplockBreakToII(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        int a4,
+        int a5,
+        __int64 *a6,
+        __int64 *a7,
+        _BYTE *a8,
+        char *a9)
+{
+  unsigned int v12; // edi
+  _QWORD *v13; // rcx
+  __int64 v14; // rsi
+  __int64 v15; // r14
+  int v16; // eax
+  int v17; // eax
+  __int128 v19; // [rsp+40h] [rbp-58h] BYREF
+  __int64 v20; // [rsp+50h] [rbp-48h]
+
+  v19 = 0LL;
+  v20 = 0LL;
+  if ( (*(_DWORD *)(a1 + 144) & 0x40) == 0 || (*(_DWORD *)(a1 + 144) & 0x7000) != 0 )
+  {
+    return 0;
+  }
+  if ( (a4 & 8) != 0 )
+  {
+    v12 = 0;
+  }
+  else
+  {
+    v12 = 0;
+    if ( FsRtlpOplockKeysEqual(*(struct _FILE_OBJECT **)(a2 + 48), *(struct _FILE_OBJECT **)(a1 + 8), 0) )
+    {
+      return v12;
+    }
+  }
+  if ( (a4 & 0x10010000) != 0 )
+  {
+    return (unsigned int)-1073739511;
+  }
+  if ( (*(_DWORD *)(a1 + 144) & 0x1F00F80) != 0 )
+  {
+    if ( (*(_DWORD *)(a1 + 144) & 0x80u) != 0 )
+    {
+      *(_DWORD *)(a1 + 144) = *(_DWORD *)(a1 + 144) & 0x8000020 | 1;
+      *(_QWORD *)(a1 + 8) = 0LL;
+      return v12;
+    }
+    goto LABEL_20;
+  }
+  v14 = *(_QWORD *)a1;
+  v15 = 7LL;
+  *(_BYTE *)(v14 + 69) = KeAcquireQueuedSpinLock(7uLL);
+  _InterlockedExchange64((volatile __int64 *)(v14 + 104), 0LL);
+  KeReleaseQueuedSpinLock(7uLL, *(_BYTE *)(v14 + 69));
+  if ( !*(_BYTE *)(v14 + 68) )
+  {
+    v16 = *(_DWORD *)(a1 + 144);
+    if ( (v16 & 6) != 0 )
+    {
+      v17 = v16 | 0x100;
+    }
+    else
+    {
+      v17 = v16 | 0x200;
+      v15 = 8LL;
+    }
+    *(_DWORD *)(a1 + 144) = v17;
+    *(_QWORD *)(*(_QWORD *)a1 + 56LL) = v15;
+    *(_DWORD *)(*(_QWORD *)a1 + 48LL) = 0;
+    IofCompleteRequest(*(PIRP *)a1, 1);
+    *(_QWORD *)a1 = 0LL;
+LABEL_20:
+    if ( (a4 & 1) != 0 )
+    {
+      return 264;
+    }
+    else
+    {
+      FsRtlpOplockTryStartBreakAckTimeout((LARGE_INTEGER *)(a1 + 168), *(_QWORD *)(a1 + 184));
+      FsRtlpModifyThreadPriorities(a1, 0LL, 1);
+      FsRtlpOplockSendModernAppTermination(a1, 0LL);
+      *a8 = 0;
+      return (unsigned int)FsRtlpWaitOnIrp(a1, a3, a6, a7, &v19, 0, a9);
+    }
+  }
+  *(_QWORD *)(v14 + 56) = 8LL;
+  FsRtlpModifyThreadPriorities(a1, 0LL, 0);
+  FsRtlpClearOwner(a1, 0LL);
+  *(_BYTE *)(a1 + 32) = 0;
+  if ( *(_QWORD *)(*(_QWORD *)a1 + 56LL) == a1 )
+  {
+    *(_QWORD *)(*(_QWORD *)a1 + 56LL) = 0LL;
+  }
+  *(_DWORD *)(*(_QWORD *)a1 + 48LL) = -1073741536;
+  IofCompleteRequest(*(PIRP *)a1, 1);
+  *(_QWORD *)a1 = 0LL;
+  ObfDereferenceObjectWithTag(*(PVOID *)(a1 + 8), 'tlfD');
+  *(_QWORD *)(a1 + 8) = 0LL;
+  *(_DWORD *)(a1 + 144) = *(_DWORD *)(a1 + 144) & 0x8000020 | 1;
+  while ( 1 )
+  {
+    v13 = *(_QWORD **)(a1 + 88);
+    if ( v13 == (_QWORD *)(a1 + 88) )
+    {
+      break;
+    }
+    FsRtlpRemoveAndCompleteWaitingIrp(v13);
+  }
+  return v12;
+}

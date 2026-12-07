@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?SHCombineMultipleConditions@@YAJW4tagCONDITION_TYPE@@PEAPEAUICondition@@IAEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     ?GetImageFileExtensionFilterCondition@@YAJPEAPEAUICondition@@@Z
+ * Callees:
+ *     ?SHCombineMultipleConditionsEx@@YAJW4tagCONDITION_TYPE@@PEAPEAUICondition@@IPEAUIConditionFactory2@@AEBU_GUID@@PEAPEAX@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall SHCombineMultipleConditions(
+        enum tagCONDITION_TYPE a1,
+        struct ICondition **a2,
+        __int64 a3,
+        const struct _GUID *a4,
+        void **a5)
+{
+  int Instance; // ebx
+  struct IObjectArray *v8; // [rsp+20h] [rbp-38h]
+  struct IConditionFactory2 *v9; // [rsp+30h] [rbp-28h] BYREF
+  void *v10; // [rsp+38h] [rbp-20h] BYREF
+
+  v10 = 0LL;
+  v9 = 0LL;
+  Instance = CoCreateInstance(
+               &GUID_934d4698_6a59_48f8_9f29_9fb30670320e,
+               0LL,
+               1u,
+               &GUID_71d222e1_432f_429e_8c13_b6dafde5077a,
+               (LPVOID *)&v9);
+  if ( Instance >= 0 )
+  {
+    Instance = SHCombineMultipleConditionsEx(1LL, a2, 0x17u, v9, v8, &v10);
+    ((void (__fastcall *)(struct IConditionFactory2 *))v9->lpVtbl->Release)(v9);
+  }
+  *a5 = v10;
+  return (unsigned int)Instance;
+}

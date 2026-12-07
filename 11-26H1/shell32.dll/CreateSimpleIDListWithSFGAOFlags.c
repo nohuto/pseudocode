@@ -1,0 +1,37 @@
+/*
+ * XREFs of ?CreateSimpleIDListWithSFGAOFlags@@YAJPEBGKPEAPEAU_ITEMIDLIST_ABSOLUTE@@@Z
+ * Callers:
+ *     ?Eject@CMtPtLocal@@UEAAJPEAUHWND__@@@Z
+ * Callees:
+ *     ?GetFileAttributesFromSFGAOFlags@@YAKK@Z
+ *     ?SHCreateFileSysBindCtxFromAttributes@@YAJPEAUIBindCtx@@KPEAPEAU1@@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CreateSimpleIDListWithSFGAOFlags(const unsigned __int16 *a1, __int64 a2, LPITEMIDLIST *a3)
+{
+  int v4; // ebx
+  DWORD FileAttributesFromSFGAOFlags; // eax
+  struct IBindCtx *v6; // rcx
+  IBindCtx *pbc; // [rsp+30h] [rbp-238h] BYREF
+  WCHAR pszName[264]; // [rsp+40h] [rbp-228h] BYREF
+
+  *a3 = 0LL;
+  if ( (unsigned int)SHExpandEnvironmentStringsW((__int64)a1, (__int64)pszName, 260LL) )
+  {
+    pbc = 0LL;
+    FileAttributesFromSFGAOFlags = GetFileAttributesFromSFGAOFlags(1610612736);
+    v4 = SHCreateFileSysBindCtxFromAttributes(v6, FileAttributesFromSFGAOFlags, &pbc);
+    if ( v4 >= 0 )
+    {
+      v4 = SHParseDisplayName(pszName, pbc, a3, 0, 0LL);
+      ((void (__fastcall *)(IBindCtx *))pbc->lpVtbl->Release)(pbc);
+    }
+  }
+  else
+  {
+    return (unsigned int)-2147467259;
+  }
+  return (unsigned int)v4;
+}

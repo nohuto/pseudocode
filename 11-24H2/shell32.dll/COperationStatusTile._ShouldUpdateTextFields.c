@@ -1,0 +1,24 @@
+/*
+ * XREFs of ?_ShouldUpdateTextFields@COperationStatusTile@@AEAA_NXZ
+ * Callers:
+ *     ?RefreshStatusElements@COperationStatusTile@@UEAAJXZ
+ * Callees:
+ *     <none>
+ */
+
+char __fastcall COperationStatusTile::_ShouldUpdateTextFields(COperationStatusTile *this)
+{
+  ULONGLONG TickCount64; // rax
+  ULONGLONG v3; // rcx
+  char v4; // r8
+
+  TickCount64 = GetTickCount64();
+  v3 = *((_QWORD *)this + 50);
+  v4 = 0;
+  if ( v3 < TickCount64 && TickCount64 - v3 >= 0xFA )
+  {
+    v4 = 1;
+    *((_QWORD *)this + 50) = TickCount64;
+  }
+  return v4;
+}

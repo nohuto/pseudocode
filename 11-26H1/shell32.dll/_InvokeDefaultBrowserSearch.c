@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?_InvokeDefaultBrowserSearch@@YAJPEBG@Z
+ * Callers:
+ *     ?WWMenuCommand@@YAJPEBGKPEAUHWND__@@@Z
+ * Callees:
+ *     ?StringCchPrintfW@@YAJPEAG_KPEBGZZ
+ *     __security_check_cookie
+ *     memset_0
+ */
+
+__int64 __fastcall _InvokeDefaultBrowserSearch(const unsigned __int16 *a1)
+{
+  HRESULT StringW; // ebx
+  DWORD pcchOut[4]; // [rsp+30h] [rbp-D0h] BYREF
+  SHELLEXECUTEINFOW pExecInfo; // [rsp+40h] [rbp-C0h] BYREF
+  WCHAR pszOut[264]; // [rsp+B0h] [rbp-50h] BYREF
+  unsigned __int16 v7[264]; // [rsp+2C0h] [rbp+1C0h] BYREF
+
+  pcchOut[0] = 260;
+  StringW = AssocQueryStringW(0, ASSOCSTR_EXECUTABLE, L"http", L"open", pszOut, pcchOut);
+  if ( StringW >= 0 )
+  {
+    StringCchPrintfW(v7, 0x104uLL, L"\"? %s\"", a1);
+    memset_0(&pExecInfo, 0, sizeof(pExecInfo));
+    pExecInfo.cbSize = 112;
+    pExecInfo.lpFile = pszOut;
+    pExecInfo.nShow = 1;
+    pExecInfo.lpParameters = v7;
+    if ( !ShellExecuteExW(&pExecInfo) )
+    {
+      return (unsigned int)-2147467259;
+    }
+  }
+  return (unsigned int)StringW;
+}

@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?Initialize@?$CInputTypeContext@UDwmPenInteractionConfigurationPrimitive@@U?$TMILFlagsEnum@W4FlagsEnum@DwmInteractionTypePenPrimitiveType@@@@W4FlagsEnum@DwmInteractionTypePenPrimitiveType@@@@QEAAJPEAUIInteractionContextWrapper@@_N@Z
+ * Callers:
+ *     ?Initialize@CInteractionProcessor@@QEAAJPEAUIInteractionContextWrapper@@000_N@Z
+ * Callees:
+ *     ??4?$ComPtr@VCManipulationContext@@@WRL@Microsoft@@QEAAAEAV012@PEAVCManipulationContext@@@Z
+ *     ?AddMultipleAndSet@?$DynArray@UDwmPenInteractionConfigurationPrimitive@@$0A@@@QEAAJPEFBUDwmPenInteractionConfigurationPrimitive@@I@Z
+ *     ?InternalRelease@?$ComPtr@VCRenderingEffect@@@WRL@Microsoft@@IEAAKXZ
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall CInputTypeContext<DwmPenInteractionConfigurationPrimitive,TMILFlagsEnum<enum DwmInteractionTypePenPrimitiveType::FlagsEnum>,enum DwmInteractionTypePenPrimitiveType::FlagsEnum>::Initialize(
+        __int64 a1,
+        void (__fastcall ***a2)(_QWORD),
+        char a3)
+{
+  char v3; // al
+  int v6; // edi
+  _DWORD v8[4]; // [rsp+20h] [rbp-28h] BYREF
+
+  v3 = *(_BYTE *)(a1 + 148);
+  v8[0] = 0;
+  v8[1] = 0;
+  v8[2] = 0;
+  *(_BYTE *)(a1 + 148) = (a3 << 6) | v3 & 0xBF;
+  v6 = DynArray<DwmPenInteractionConfigurationPrimitive,0>::AddMultipleAndSet(a1 + 88, v8, 1u);
+  if ( v6 < 0 )
+  {
+    Microsoft::WRL::ComPtr<CRenderingEffect>::InternalRelease((__int64 *)a1);
+  }
+  else
+  {
+    Microsoft::WRL::ComPtr<CManipulationContext>::operator=((_QWORD *)a1, a2);
+  }
+  return (unsigned int)v6;
+}

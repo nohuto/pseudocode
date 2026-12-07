@@ -1,0 +1,23 @@
+/*
+ * XREFs of VidMmReferenceDmaBuffer
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?ReferenceDmaBuffer@VIDMM_GLOBAL@@QEAAJPEAUVIDMM_DMA_BUFFER@@PEAU_D3DDDI_ALLOCATIONLIST@@IEJPEAIPEAT_LARGE_INTEGER@@PEA_KPEAPEAUVIDMM_ALLOC@@PEAUVIDMM_PRIMARIES_REFERENCES@@PEAPEAVDXGALLOCATION@@@Z
+ */
+
+__int64 __fastcall VidMmReferenceDmaBuffer(
+        VIDMM_GLOBAL ***a1,
+        struct _D3DDDI_ALLOCATIONLIST *a2,
+        unsigned __int32 a3,
+        char a4,
+        int a5,
+        unsigned int *a6,
+        union _LARGE_INTEGER *a7,
+        union _LARGE_INTEGER *a8,
+        struct VIDMM_ALLOC **a9,
+        struct VIDMM_PRIMARIES_REFERENCES *a10,
+        struct DXGALLOCATION **a11)
+{
+  return VIDMM_GLOBAL::ReferenceDmaBuffer(*a1[16], (union _LARGE_INTEGER *)a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+}

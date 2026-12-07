@@ -1,0 +1,88 @@
+/*
+ * XREFs of VerifierIoInitializeRemoveLockEx
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall
+ *     memset
+ *     VerifierBugCheckIfAppropriate
+ *     VfAvlCleanupLockContext
+ *     VfAvlInitializeLockContext
+ *     VfAvlInsertReservedTreeNode
+ *     VfAvlReserveNode
+ *     ViRemLockDeleteFirstTreeNode
+ *     ViRemLockFindSurrogate
+ */
+
+void __fastcall VerifierIoInitializeRemoveLockEx(
+        ULONG_PTR BugCheckParameter3,
+        unsigned int a2,
+        unsigned int a3,
+        unsigned int a4,
+        unsigned int a5)
+{
+  PVOID Surrogate; // rax
+  __int64 v10; // rbp
+  int v11; // r14d
+  char *v12; // rax
+  unsigned __int64 *v13; // rbp
+  void *v14; // rcx
+  __int128 v15; // [rsp+30h] [rbp-38h] BYREF
+
+  v15 = 0LL;
+  if ( !ViRemLockInitialized )
+  {
+    goto LABEL_14;
+  }
+  Surrogate = ViRemLockFindSurrogate(BugCheckParameter3);
+  if ( Surrogate )
+  {
+    if ( (VfRuleClasses & 0x10) != 0 )
+    {
+      VerifierBugCheckIfAppropriate(0xC4u, 0xD7uLL, (ULONG_PTR)Surrogate + 16, BugCheckParameter3, 0LL);
+    }
+    _InterlockedAdd(&ViRemLockReusedCount, 1u);
+    v10 = a5;
+    ViRemLockDeleteFirstTreeNode(BugCheckParameter3, a5);
+  }
+  else
+  {
+    v10 = a5;
+  }
+  v11 = 0;
+  if ( (MmVerifierData & 0x10) == 0 )
+  {
+    goto LABEL_14;
+  }
+  v12 = VfAvlReserveNode((__int64)&ViRemLockAvl, BugCheckParameter3, v10);
+  v13 = (unsigned __int64 *)v12;
+  if ( !v12 )
+  {
+    _InterlockedExchange(&ViRemLockAllocationFailures, 1);
+LABEL_14:
+    ((void (__fastcall *)(ULONG_PTR, _QWORD, _QWORD, _QWORD, unsigned int))pXdvIoInitializeRemoveLockEx)(
+      BugCheckParameter3,
+      a2,
+      a3,
+      a4,
+      a5);
+    return;
+  }
+  v14 = v12 + 16;
+  if ( a5 == 120 )
+  {
+    memset(v14, 0, 0x78uLL);
+  }
+  else
+  {
+    ((void (__fastcall *)(void *, _QWORD, _QWORD, _QWORD, int))pXdvIoInitializeRemoveLockEx)(v14, a2, a3, a4, 120);
+    v11 = 1;
+  }
+  VfAvlInitializeLockContext((__int64)&v15, 0);
+  VfAvlInsertReservedTreeNode((__int64)&ViRemLockAvl, (__int64)&v15, v13);
+  VfAvlCleanupLockContext((__int64)&v15);
+  if ( !v11 )
+  {
+    goto LABEL_14;
+  }
+}

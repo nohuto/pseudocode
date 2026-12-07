@@ -1,0 +1,69 @@
+/*
+ * XREFs of ?SetLayoutType@Settings@TargetedContentLayoutHelpers@CreativeFramework@@YAXPEAUHSTRING__@@PEB_W0@Z
+ * Callers:
+ *     ?SetBoundedLayoutType@Settings@TargetedContentLayoutHelpers@CreativeFramework@@YAJPEAUHSTRING__@@0@Z
+ *     ?SetChosenLayoutType@Settings@TargetedContentLayoutHelpers@CreativeFramework@@YAJPEAUHSTRING__@@0@Z
+ * Callees:
+ *     ??1?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@QEAA@XZ
+ *     ?GetAdUnitIdFromSubscriptionId@TargetedContent@CreativeFramework@@YAPEB_WPEB_W_N@Z
+ *     ?GetSubscriptionRegPath@Details@SubscribedContentStore@CreativeFramework@@YAXPEB_WPEAPEA_W@Z
+ *     ?reset@?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@QEAAXPEAX@Z
+ *     ?SetStringSetting@ContentDeliveryManagerSettings@CreativeFramework@@YAJPEB_W00I@Z
+ *     ?ShouldUseInternal@Policy@CreativeFramework@@YA_NXZ
+ *     ?Throw_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall CreativeFramework::TargetedContentLayoutHelpers::Settings::SetLayoutType(
+        CreativeFramework::Policy *string,
+        const WCHAR *lpValueName,
+        HSTRING a3,
+        HSTRING a4)
+{
+  char ShouldUseInternal; // di
+  const WCHAR *StringRawBuffer; // rax
+  const wchar_t *v9; // rdx
+  __int64 v10; // r8
+  CreativeFramework::SubscribedContentStore::Details *AdUnitIdFromSubscriptionId; // rbx
+  wchar_t **v12; // r8
+  PCWSTR v13; // rax
+  __int64 v14; // r9
+  int v15; // eax
+  int v16; // [rsp+20h] [rbp-8h]
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  const WCHAR *v18; // [rsp+48h] [rbp+20h] BYREF
+
+  ShouldUseInternal = CreativeFramework::Policy::ShouldUseInternal(string);
+  StringRawBuffer = WindowsGetStringRawBuffer((HSTRING)string, 0LL);
+  LOBYTE(v9) = ShouldUseInternal;
+  AdUnitIdFromSubscriptionId = (CreativeFramework::SubscribedContentStore::Details *)CreativeFramework::TargetedContent::GetAdUnitIdFromSubscriptionId(
+                                                                                       StringRawBuffer,
+                                                                                       v9,
+                                                                                       v10);
+  v18 = 0LL;
+  wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::reset(
+    (void **)&v18,
+    0LL);
+  CreativeFramework::SubscribedContentStore::Details::GetSubscriptionRegPath(
+    AdUnitIdFromSubscriptionId,
+    (wchar_t *)&v18,
+    v12);
+  v13 = WindowsGetStringRawBuffer(a3, 0LL);
+  v14 = -1LL;
+  do
+  {
+    ++v14;
+  }
+  while ( v13[v14] );
+  v15 = CreativeFramework::ContentDeliveryManagerSettings::SetStringSetting(v18, lpValueName, v13, (const wchar_t *)v14);
+  if ( v15 < 0 )
+  {
+    wil::details::in1diag3::Throw_Hr(
+      retaddr,
+      47LL,
+      (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\lib\\targetedcontentlayoutresolver\\layoutresolver.cpp",
+      (const char *)(unsigned int)v15,
+      v16);
+  }
+  wil::details::unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<void *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,void *,void *,0,std::nullptr_t>>((void **)&v18);
+}

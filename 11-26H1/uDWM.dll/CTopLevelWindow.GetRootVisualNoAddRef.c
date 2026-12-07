@@ -1,0 +1,32 @@
+/*
+ * XREFs of ?GetRootVisualNoAddRef@CTopLevelWindow@@QEAAPEAVCVisual@@W4TLWRootVisualType@@@Z
+ * Callers:
+ *     ??0AnimatedTransitionVisualWrapper@implementation@Transitions@Udwm@winrt@@QEAA@PEAVCTopLevelWindow3D@@@Z
+ *     ?CreateVisualBrushForAnimation@CSecondaryWindowRepresentation@@QEAA?AVCVisualBrush@@_N@Z
+ *     ?GetSharedVisualBrush@CSecondaryWindowRepresentation@@QEAAJPEAVCVisualBrush@@@Z
+ *     ?NcAdornmentInfoQuery@CTopLevelWindow@@QEAAJPEAUNCADORNMENT_INFO@@@Z
+ *     ?OnModifyWindowFilterList@CMagnifier@@QEAAJPEBUMAGN_FILTERLIST@@@Z
+ *     ?UpdateOwnedWindowVisualTreeRootVisual@CSecondaryWindowRepresentation@@AEAAJXZ
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CTopLevelWindow::GetRootVisualNoAddRef(_QWORD *a1, int a2)
+{
+  int v3; // edx
+
+  if ( !a2 )
+  {
+    return a1[26];
+  }
+  v3 = a2 - 1;
+  if ( !v3 )
+  {
+    return a1[28];
+  }
+  if ( v3 == 1 )
+  {
+    return a1[66];
+  }
+  return 0LL;
+}

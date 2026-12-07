@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?Invoke@SESSION_EVENT@@UEAAXXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     VADServerUserSessionChanged
+ */
+
+void __fastcall SESSION_EVENT::Invoke(SESSION_EVENT *this)
+{
+  VADServerUserSessionChanged(*((_DWORD *)this + 2), *((_QWORD *)this + 2));
+  RtlAcquireResourceExclusive(&PnpInfoResource, 1u);
+  _InterlockedIncrement((volatile signed __int32 *)g_pPnpInfoShared + 1);
+  _InterlockedIncrement((volatile signed __int32 *)g_pPnpInfoActual + 1);
+  RtlReleaseResource(&PnpInfoResource);
+}

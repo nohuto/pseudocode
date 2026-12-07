@@ -1,0 +1,56 @@
+/*
+ * XREFs of ?RemoveTarget@DMMVIDEOPRESENTTARGETSET@@QEAAXPEAVDMMVIDEOPRESENTTARGET@@@Z
+ * Callers:
+ *     ?DestroyDynamicVideoPresentTarget@DMMVIDEOPRESENTTARGETSET@@QEAAJIPEAW4_CONNECTION_CHANGE_FAILURE_REASON@@@Z
+ * Callees:
+ *     ?ContainsByReference@?$DoublyLinkedList@VDMMVIDEOPRESENTTARGET@@U?$DoubleLinkedListElementDeleter@VDMMVIDEOPRESENTTARGET@@@@@@QEAAEQEBVDMMVIDEOPRESENTTARGET@@@Z
+ *     ?FindByValue@?$Set@VDMMVIDEOPRESENTTARGET@@@@QEBAPEAVDMMVIDEOPRESENTTARGET@@QEBV2@@Z
+ *     ?Release@ReferenceCounted@@QEBA_KXZ
+ */
+
+void __fastcall DMMVIDEOPRESENTTARGETSET::RemoveTarget(
+        DMMVIDEOPRESENTTARGETSET *this,
+        struct DMMVIDEOPRESENTTARGET *a2)
+{
+  __int64 v4; // rax
+  __int64 v5; // r11
+  _QWORD *v6; // rcx
+  __int64 v7; // rax
+  _QWORD *v8; // rdx
+  DMMVIDEOPRESENTTARGETSET **v9; // rcx
+
+  if ( !a2 )
+  {
+    WdLogSingleEntry0(1LL);
+    WdLogGlobalForLineNumber = 1084;
+  }
+  v4 = Set<DMMVIDEOPRESENTTARGET>::FindByValue((__int64)this, (__int64)a2);
+  if ( DoublyLinkedList<DMMVIDEOPRESENTTARGET,DoubleLinkedListElementDeleter<DMMVIDEOPRESENTTARGET>>::ContainsByReference(
+         (__int64)this + 8,
+         v4) )
+  {
+    v6 = (_QWORD *)(v5 + 8);
+    v7 = *(_QWORD *)(v5 + 8);
+    if ( *(_QWORD *)(v7 + 8) != v5 + 8 || (v8 = *(_QWORD **)(v5 + 16), (_QWORD *)*v8 != v6) )
+    {
+LABEL_8:
+      __fastfail(3u);
+    }
+    *v8 = v7;
+    *(_QWORD *)(v7 + 8) = v8;
+    *v6 = 0LL;
+    *(_QWORD *)(v5 + 16) = 0LL;
+    --*((_QWORD *)this + 5);
+  }
+  *((_BYTE *)a2 + 420) = 1;
+  v9 = (DMMVIDEOPRESENTTARGETSET **)*((_QWORD *)this + 15);
+  if ( *v9 != (DMMVIDEOPRESENTTARGETSET *)((char *)this + 112) )
+  {
+    goto LABEL_8;
+  }
+  *((_QWORD *)a2 + 65) = v9;
+  *((_QWORD *)a2 + 64) = (char *)this + 112;
+  *v9 = (struct DMMVIDEOPRESENTTARGET *)((char *)a2 + 512);
+  *((_QWORD *)this + 15) = (char *)a2 + 512;
+  ReferenceCounted::Release((struct DMMVIDEOPRESENTTARGET *)((char *)a2 + 64));
+}

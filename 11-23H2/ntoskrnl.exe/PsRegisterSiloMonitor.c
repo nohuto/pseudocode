@@ -1,0 +1,64 @@
+/*
+ * XREFs of PsRegisterSiloMonitor
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ExAllocatePool2
+ *     ExFreePoolWithTag
+ *     PsGetCurrentSilo
+ *     PsIsHostSilo
+ *     PspStorageAllocSlot
+ *     RtlCopyUnicodeString
+ */
+
+NTSTATUS PsRegisterSiloMonitor(PSILO_MONITOR_REGISTRATION Registration, PSILO_MONITOR *ReturnedMonitor)
+{
+  PUNICODE_STRING DriverObjectName; // rax
+  _EJOB *CurrentSilo; // rax
+  __int64 Length; // rbp
+  char *Pool2; // rax
+  ULONG *v8; // rdi
+  NTSTATUS v9; // ebx
+
+  if ( !Registration->Version )
+  {
+    return STATUS_INVALID_PARAMETER;
+  }
+  DriverObjectName = Registration->DriverObjectName;
+  if ( !DriverObjectName
+    || !DriverObjectName->Length
+    || !Registration->CreateCallback && !Registration->TerminateCallback )
+  {
+    return STATUS_INVALID_PARAMETER;
+  }
+  CurrentSilo = PsGetCurrentSilo();
+  if ( !PsIsHostSilo(CurrentSilo) )
+  {
+    return STATUS_PRIVILEGE_NOT_HELD;
+  }
+  Length = Registration->DriverObjectName->Length;
+  Pool2 = (char *)ExAllocatePool2(POOL_FLAG_PAGED, Length + 56, 'MliS');
+  v8 = (ULONG *)Pool2;
+  if ( !Pool2 )
+  {
+    return STATUS_INSUFFICIENT_RESOURCES;
+  }
+  Pool2[16] = Registration->MonitorHost;
+  Pool2[17] = Registration->MonitorExistingSilos;
+  *((_QWORD *)Pool2 + 3) = Registration->CreateCallback;
+  *((_QWORD *)Pool2 + 4) = Registration->TerminateCallback;
+  *((_QWORD *)Pool2 + 6) = Pool2 + 56;
+  *((_WORD *)Pool2 + 21) = Length;
+  RtlCopyUnicodeString((PUNICODE_STRING)(Pool2 + 40), Registration->DriverObjectName);
+  v9 = PspStorageAllocSlot(v8 + 5);
+  if ( v9 < 0 )
+  {
+    ExFreePoolWithTag(v8, 'MliS');
+    return v9;
+  }
+  else
+  {
+    *ReturnedMonitor = (PSILO_MONITOR)v8;
+    return 0;
+  }
+}

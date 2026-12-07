@@ -1,0 +1,19 @@
+/*
+ * XREFs of crc32
+ * Callers:
+ *     RtlComputeCrc32
+ * Callees:
+ *     crc32_z
+ */
+
+__int64 __fastcall crc32(unsigned int a1, __int64 a2, unsigned int a3)
+{
+  if ( a2 )
+  {
+    return crc32_z(a1, a2, a3);
+  }
+  else
+  {
+    return 0LL;
+  }
+}

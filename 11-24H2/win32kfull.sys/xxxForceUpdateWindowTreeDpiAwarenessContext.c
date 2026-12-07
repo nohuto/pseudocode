@@ -1,0 +1,101 @@
+/*
+ * XREFs of ?xxxForceUpdateWindowTreeDpiAwarenessContext@@YAXPEAUtagWND@@KH@Z
+ * Callers:
+ *     ?xxxForceUpdateProcessDpiAwarenessContext@@YAXPEAUtagWND@@K@Z
+ *     ?xxxForceUpdateWindowTreeDpiAwarenessContext@@YAXPEAUtagWND@@KH@Z
+ * Callees:
+ *     ??0?$Win32HMThreadLockBase@UtagWND@@$00$0A@@@QEAA@PEAUtagWND@@@Z
+ *     ??1?$Win32HMThreadLock@UtagCURSOR@@@@QEAA@XZ
+ *     ?GetWindowCompositedDpiContext@@YAKPEBUtagWND@@@Z
+ *     ?PostEventMessageEx@@YAHPEAUtagTHREADINFO@@PEAUtagQ@@KPEAUtagWND@@I_K_JPEAUtagINPUT_MESSAGE_SOURCE@@@Z
+ *     ?xxxForceUpdateWindowTreeDpiAwarenessContext@@YAXPEAUtagWND@@KH@Z
+ *     _PostMessage
+ *     GetMonitorRectForDpi
+ *     UpdateWindowMonitor
+ *     xxxSetWindowPos
+ */
+
+void __fastcall xxxForceUpdateWindowTreeDpiAwarenessContext(struct tagWND *a1, unsigned int a2, int a3)
+{
+  __int64 v3; // rax
+  unsigned __int64 v5; // rbp
+  unsigned int v7; // r14d
+  struct tagMONITOR *v8; // rax
+  struct tagWND *v9; // rsi
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  unsigned int WindowCompositedDpiContext; // eax
+  __int64 v13; // r9
+  __int64 v14; // rcx
+  __int64 UserSessionState; // rax
+  __int64 v16; // rdx
+  __m128i *i; // rcx
+  __m128i v18; // [rsp+40h] [rbp-28h] BYREF
+  ULONG_PTR BugCheckParameter3[2]; // [rsp+50h] [rbp-18h] BYREF
+
+  v3 = *((_QWORD *)a1 + 5);
+  v5 = a2;
+  v7 = *(_DWORD *)(v3 + 288);
+  *(_DWORD *)(v3 + 288) = a2;
+  v8 = (struct tagMONITOR *)ValidateHmonitorNoRip(*(_QWORD *)(*((_QWORD *)a1 + 5) + 256LL));
+  UpdateWindowMonitor(a1, v8);
+  v9 = (struct tagWND *)*((_QWORD *)a1 + 14);
+  if ( !a3 )
+  {
+    goto LABEL_8;
+  }
+  PostEventMessageEx(
+    *((struct tagTHREADINFO **)a1 + 2),
+    *(struct tagQ **)(*((_QWORD *)a1 + 2) + 472LL),
+    0x18u,
+    0LL,
+    0,
+    v5,
+    0LL,
+    0LL);
+  GetDispInfo(v11, v10);
+  WindowCompositedDpiContext = GetWindowCompositedDpiContext(a1);
+  GetMonitorRectForDpi(&v18, v13, (WindowCompositedDpiContext >> 8) & 0x1FF);
+  UserSessionState = W32GetUserSessionState(v14);
+  PostMessage(a1, 126LL, *(unsigned __int16 *)(*(_QWORD *)(UserSessionState + 21056) + 6996LL));
+  if ( (((unsigned __int16)((unsigned int)v5 >> 8) ^ (unsigned __int16)(v7 >> 8)) & 0x1FF) != 0 )
+  {
+    PostEventMessageEx(
+      *((struct tagTHREADINFO **)a1 + 2),
+      *(struct tagQ **)(*((_QWORD *)a1 + 2) + 472LL),
+      9u,
+      a1,
+      0x1Au,
+      0x2AuLL,
+      -1LL,
+      0LL);
+    PostEventMessageEx(
+      *((struct tagTHREADINFO **)a1 + 2),
+      *(struct tagQ **)(*((_QWORD *)a1 + 2) + 472LL),
+      9u,
+      a1,
+      0x1Au,
+      0x2EuLL,
+      -1LL,
+      0LL);
+  }
+  if ( *(_QWORD *)(*((_QWORD *)a1 + 5) + 240LL) )
+  {
+    goto LABEL_8;
+  }
+  Win32HMThreadLockBase<tagWND,1,0>::Win32HMThreadLockBase<tagWND,1,0>(&v18, (__int64)a1);
+  xxxSetWindowPos(a1, 0, 0, 55);
+  v9 = (struct tagWND *)*((_QWORD *)a1 + 14);
+  for ( i = &v18; ; i = (__m128i *)BugCheckParameter3 )
+  {
+    Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>(i->m128i_i64, v16);
+LABEL_8:
+    if ( !v9 )
+    {
+      break;
+    }
+    Win32HMThreadLockBase<tagWND,1,0>::Win32HMThreadLockBase<tagWND,1,0>(BugCheckParameter3, (__int64)v9);
+    xxxForceUpdateWindowTreeDpiAwarenessContext(v9, v5, 0);
+    v9 = (struct tagWND *)*((_QWORD *)v9 + 11);
+  }
+}

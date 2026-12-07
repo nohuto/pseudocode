@@ -1,0 +1,99 @@
+/*
+ * XREFs of ?GetCachedFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_SyncDpapiCredKeyToUserProfile@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ
+ * Callers:
+ *     ?__private_IsEnabledPreCheck@?$FeatureImpl@U__WilFeatureTraits_Feature_SyncDpapiCredKeyToUserProfile@@@details@wil@@QEAA_NW4ReportingKind@3@@Z
+ * Callees:
+ *     ?EnsureSubscribedToFeatureConfigurationChangesImpl@EnabledStateManager@details@wil@@AEAAIXZ
+ *     ?GetCurrentFeatureEnabledState@?$FeatureImpl@U__WilFeatureTraits_Feature_SyncDpapiCredKeyToUserProfile@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@PEAH@Z
+ *     ?SubscribeFeatureStateCacheToConfigurationChanges@EnabledStateManager@details@wil@@QEAAXPEATwil_details_FeatureStateCache@@W4wil_FeatureChangeTime@@I@Z
+ */
+
+_QWORD *__fastcall wil::details::FeatureImpl<__WilFeatureTraits_Feature_SyncDpapiCredKeyToUserProfile>::GetCachedFeatureEnabledState(
+        __int64 a1,
+        _QWORD *a2,
+        __int64 a3,
+        int *a4)
+{
+  int v5; // eax
+  int v6; // edi
+  signed __int32 v7; // edx
+  int v8; // ebp
+  int v9; // r14d
+  int v10; // r15d
+  int v11; // r12d
+  signed __int32 v12; // eax
+  int v13; // ecx
+  bool v14; // zf
+  unsigned int v15; // edx
+  int v16; // r8d
+  signed __int32 v17; // ett
+  __int64 v19; // [rsp+50h] [rbp+8h] BYREF
+  __int64 v20; // [rsp+58h] [rbp+10h] BYREF
+
+  v19 = a1;
+  *a2 = 0LL;
+  v5 = *(_DWORD *)Feature_SyncDpapiCredKeyToUserProfile__descriptor;
+  *(_DWORD *)a2 = *(_DWORD *)Feature_SyncDpapiCredKeyToUserProfile__descriptor;
+  if ( (v5 & 6) != 6 )
+  {
+    v6 = dword_1400E1814;
+    if ( !dword_1400E1814 )
+    {
+      v6 = wil::details::EnabledStateManager::EnsureSubscribedToFeatureConfigurationChangesImpl((RTL_SRWLOCK *)&wil::details::g_enabledStateManager);
+    }
+    LODWORD(v19) = 0;
+    wil::details::FeatureImpl<__WilFeatureTraits_Feature_SyncDpapiCredKeyToUserProfile>::GetCurrentFeatureEnabledState(
+      a1,
+      &v20,
+      (__int64)&v19,
+      a4);
+    if ( !v6 )
+    {
+      LODWORD(v19) = 0;
+    }
+    v7 = *(_DWORD *)a2;
+    v8 = v20 & 0x180;
+    v9 = v20 & 0x40;
+    v10 = v20 & 1;
+    v11 = v20 & 0x800;
+    v12 = *(_DWORD *)a2;
+    v13 = v20 & 0x400;
+    do
+    {
+      v14 = (_DWORD)v19 == 0;
+      *(_DWORD *)a2 = v7;
+      v15 = v12;
+      if ( !v14 && (v12 & 2) == 0 )
+      {
+        v15 = v11 | v10 & 0xFFFFF7FF | v9 & 0xFFFFF7FE | v8 & 0xFFFFF7BE | v12 & 0xFFFBF63E | 0x40000 | 2;
+        *(_DWORD *)a2 = v15;
+      }
+      v16 = v12 & 4;
+      if ( (v12 & 4) == 0 )
+      {
+        v15 = v13 | v15 & 0xFFFFFBFF | 4;
+        *(_DWORD *)a2 = v15;
+      }
+      v17 = v12;
+      v12 = _InterlockedCompareExchange(
+              (volatile signed __int32 *)Feature_SyncDpapiCredKeyToUserProfile__descriptor,
+              v15,
+              v12);
+      v7 = v12;
+    }
+    while ( v17 != v12 );
+    if ( !v16 )
+    {
+      wil::details::EnabledStateManager::SubscribeFeatureStateCacheToConfigurationChanges(
+        (__int64)&wil::details::g_enabledStateManager,
+        (volatile signed __int32 *)Feature_SyncDpapiCredKeyToUserProfile__descriptor,
+        0,
+        v6);
+    }
+    if ( (*(_DWORD *)a2 & 2) == 0 )
+    {
+      *(_DWORD *)a2 = v11 | v10 & 0xFFFFF7FF | v9 & 0xFFFFF7FE | v8 & 0xFFFFF7BE | *(_DWORD *)a2 & 0xFFFFF63E;
+    }
+  }
+  return a2;
+}

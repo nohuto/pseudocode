@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?IsFreeEntryInRow@CAtlasTexture@@QEBA_NI@Z
+ * Callers:
+ *     ?CopyFrom@CAtlasTexture@@QEAAXPEBV1@PEAI@Z
+ * Callees:
+ *     <none>
+ */
+
+char __fastcall CAtlasTexture::IsFreeEntryInRow(CAtlasTexture *this, int a2)
+{
+  char v2; // r8
+  __int64 v3; // rdx
+
+  v2 = 0;
+  if ( !a2 )
+  {
+    return 1;
+  }
+  v3 = (unsigned int)(a2 - 1);
+  if ( (unsigned int)v3 < *((_DWORD *)this + 6) )
+  {
+    return *(_QWORD *)(*((_QWORD *)this + 2) + 8 * v3) == 0LL;
+  }
+  return v2;
+}

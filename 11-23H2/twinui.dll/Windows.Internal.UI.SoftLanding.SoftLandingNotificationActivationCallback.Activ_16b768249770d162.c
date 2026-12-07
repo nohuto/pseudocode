@@ -1,0 +1,237 @@
+/*
+ * XREFs of ?ActivateTemplatesWithXMLLaunchParameters@SoftLandingNotificationActivationCallback@SoftLanding@UI@Internal@Windows@@AEAAJPEBG@Z
+ * Callers:
+ *     ?Activate@SoftLandingNotificationActivationCallback@SoftLanding@UI@Internal@Windows@@UEAAJPEBG0PEBUNOTIFICATION_USER_INPUT_DATA@@K@Z
+ * Callees:
+ *     ??$?0$0BH@@StringReference@Internal@Windows@@QEAA@AEAY0BH@$$CBG@Z
+ *     ??$?0$0BI@@StringReference@Internal@Windows@@QEAA@AEAY0BI@$$CBG@Z
+ *     ??$GetActivationFactory@V?$ComPtr@UILauncherStatics@System@Windows@@@WRL@Microsoft@@@Foundation@Windows@@YAJPEAUHSTRING__@@V?$ComPtrRef@V?$ComPtr@UILauncherStatics@System@Windows@@@WRL@Microsoft@@@Details@WRL@Microsoft@@@Z
+ *     ??$GetActivationFactory@V?$ComPtr@UIUriRuntimeClassFactory@Foundation@Windows@@@WRL@Microsoft@@@Foundation@Windows@@YAJPEAUHSTRING__@@V?$ComPtrRef@V?$ComPtr@UIUriRuntimeClassFactory@Foundation@Windows@@@WRL@Microsoft@@@Details@WRL@Microsoft@@@Z
+ *     ??$WaitForCompletion@U?$IAsyncOperationCompletedHandler@_N@Foundation@Windows@@U?$IAsyncOperation@_N@23@@@YAJPEAU?$IAsyncOperation@_N@Foundation@Windows@@W4tagCOWAIT_FLAGS@@PEAX@Z
+ *     ??0?$ActivityBase@VSoftLandingLogging@@$00$0EAAAAAAAAAAA@$04$0CAAAAAA@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA@PEBD_N@Z
+ *     ??1?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAUHSTRING__@@P6AJPEAU1@@Z$1?WindowsDeleteString@@YAJ0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@wil@@QEAA@XZ
+ *     ??1NotificationInvoke@SoftLandingTelemetry@@QEAA@XZ
+ *     ??I?$ComPtr@U?$IReference@URect@Foundation@Windows@@@Foundation@Windows@@@WRL@Microsoft@@QEAA?AV?$ComPtrRef@V?$ComPtr@U?$IReference@URect@Foundation@Windows@@@Foundation@Windows@@@WRL@Microsoft@@@Details@12@XZ
+ *     ?_ConstructorHelper@StringReference@Internal@Windows@@AEAAXPEBG@Z
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     ?ParseLaunchDetailsXml@SoftLandingNotificationActivationCallback@SoftLanding@UI@Internal@Windows@@AEAAJPEBGPEAPEAUHSTRING__@@11AEA_N@Z
+ *     ?ProcessCreativeEvent@@YAJW4CreativeEventType@ContentManagement@@PEAUHSTRING__@@@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?StartActivity@NotificationInvoke@SoftLandingTelemetry@@QEAAXPEBG_N@Z
+ *     ?Stop@?$ActivityBase@VSoftLandingLogging@@$00$0EAAAAAAAAAAA@$04$0CAAAAAA@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAAXJ@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall Windows::Internal::UI::SoftLanding::SoftLandingNotificationActivationCallback::ActivateTemplatesWithXMLLaunchParameters(
+        Windows::Internal::UI::SoftLanding::SoftLandingNotificationActivationCallback *this,
+        const unsigned __int16 *a2)
+{
+  int v2; // eax
+  int v3; // ebx
+  const unsigned __int16 *StringRawBuffer; // rbx
+  const unsigned __int16 *v5; // rdx
+  int v6; // eax
+  __int64 *v7; // rax
+  int v8; // eax
+  __int64 v9; // rbx
+  __int64 (__fastcall *v10)(__int64, HSTRING, __int64 *); // rdi
+  const unsigned __int16 *v11; // rax
+  int v12; // eax
+  __int64 *v13; // rbx
+  __int64 *v14; // rax
+  int v15; // eax
+  __int64 v16; // rbx
+  __int64 (__fastcall *v17)(__int64, __int64, __int64 *); // rsi
+  __int64 *v18; // rdi
+  int v19; // eax
+  int v20; // edx
+  __int64 v21; // r8
+  unsigned __int64 v22; // r9
+  __int64 v23; // rdx
+  __int64 (__fastcall ***v24)(_QWORD, GUID *, __int64 *); // rdi
+  DWORD v25; // edx
+  char v27; // [rsp+30h] [rbp-D0h] BYREF
+  bool v28; // [rsp+31h] [rbp-CFh] BYREF
+  __int64 v29; // [rsp+38h] [rbp-C8h] BYREF
+  __int64 v30; // [rsp+40h] [rbp-C0h] BYREF
+  __int64 v31; // [rsp+48h] [rbp-B8h] BYREF
+  __int64 (__fastcall ***v32)(_QWORD, GUID *, __int64 *); // [rsp+50h] [rbp-B0h] BYREF
+  HSTRING v33; // [rsp+58h] [rbp-A8h] BYREF
+  HSTRING v34; // [rsp+60h] [rbp-A0h] BYREF
+  HSTRING string; // [rsp+68h] [rbp-98h] BYREF
+  __int64 v36; // [rsp+70h] [rbp-90h] BYREF
+  HSTRING v37[5]; // [rsp+78h] [rbp-88h] BYREF
+  volatile signed __int32 *v38[40]; // [rsp+A0h] [rbp-60h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+208h] [rbp+108h]
+
+  string = 0LL;
+  v34 = 0LL;
+  v33 = 0LL;
+  v2 = Windows::Internal::UI::SoftLanding::SoftLandingNotificationActivationCallback::ParseLaunchDetailsXml(
+         this,
+         a2,
+         &string,
+         &v34,
+         &v33,
+         &v28);
+  v3 = v2;
+  if ( v2 < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      71LL,
+      (__int64)"shell\\twinui\\softlanding\\lib\\softlandingnotificationactivationcallback.cpp",
+      (const char *)(unsigned int)v2);
+LABEL_22:
+    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HSTRING__ *,long (*)(HSTRING__ *),&long WindowsDeleteString(HSTRING__ *),wistd::integral_constant<unsigned __int64,0>,HSTRING__ *,HSTRING__ *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HSTRING__ *,long (*)(HSTRING__ *),&long WindowsDeleteString(HSTRING__ *),wistd::integral_constant<unsigned __int64,0>,HSTRING__ *,HSTRING__ *,0,std::nullptr_t>>>(&v33);
+    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HSTRING__ *,long (*)(HSTRING__ *),&long WindowsDeleteString(HSTRING__ *),wistd::integral_constant<unsigned __int64,0>,HSTRING__ *,HSTRING__ *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HSTRING__ *,long (*)(HSTRING__ *),&long WindowsDeleteString(HSTRING__ *),wistd::integral_constant<unsigned __int64,0>,HSTRING__ *,HSTRING__ *,0,std::nullptr_t>>>(&v34);
+    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HSTRING__ *,long (*)(HSTRING__ *),&long WindowsDeleteString(HSTRING__ *),wistd::integral_constant<unsigned __int64,0>,HSTRING__ *,HSTRING__ *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HSTRING__ *,long (*)(HSTRING__ *),&long WindowsDeleteString(HSTRING__ *),wistd::integral_constant<unsigned __int64,0>,HSTRING__ *,HSTRING__ *,0,std::nullptr_t>>>(&string);
+    return (unsigned int)v3;
+  }
+  StringRawBuffer = WindowsGetStringRawBuffer(string, 0LL);
+  wil::ActivityBase<SoftLandingLogging,1,70368744177664,5,33554432,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<SoftLandingLogging,1,70368744177664,5,33554432,_TlgReflectorTag_Param0IsProviderType>(
+    (struct wil::details::IFailureCallback *)v38,
+    (__int64)"NotificationInvoke");
+  v38[0] = (volatile signed __int32 *)&SoftLandingTelemetry::NotificationInvoke::`vftable';
+  SoftLandingTelemetry::NotificationInvoke::StartActivity(
+    (SoftLandingTelemetry::NotificationInvoke *)v38,
+    StringRawBuffer,
+    v28);
+  if ( !WindowsIsStringEmpty(v33) )
+  {
+    v6 = ProcessCreativeEvent(1, v33);
+    if ( v6 < 0 )
+    {
+      wil::details::in1diag3::_Log_Hr(
+        retaddr,
+        77LL,
+        (__int64)"shell\\twinui\\softlanding\\lib\\softlandingnotificationactivationcallback.cpp",
+        (const char *)(unsigned int)v6);
+    }
+  }
+  v30 = 0LL;
+  v7 = (__int64 *)Windows::Internal::StringReference::StringReference(v37, (const unsigned __int16 (*)[23])v5);
+  v8 = Windows::Foundation::GetActivationFactory<Microsoft::WRL::ComPtr<Windows::Foundation::IUriRuntimeClassFactory>>(
+         *v7,
+         &v30);
+  v3 = v8;
+  if ( v8 < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      82LL,
+      (__int64)"shell\\twinui\\softlanding\\lib\\softlandingnotificationactivationcallback.cpp",
+      (const char *)(unsigned int)v8);
+LABEL_21:
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v30);
+    SoftLandingTelemetry::NotificationInvoke::~NotificationInvoke(v38);
+    goto LABEL_22;
+  }
+  v9 = v30;
+  v29 = 0LL;
+  v10 = *(__int64 (__fastcall **)(__int64, HSTRING, __int64 *))(*(_QWORD *)v30 + 48LL);
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v29);
+  v11 = WindowsGetStringRawBuffer(v34, 0LL);
+  Windows::Internal::StringReference::_ConstructorHelper((Windows::Internal::StringReference *)v37, v11);
+  v12 = v10(v9, v37[0], &v29);
+  v3 = v12;
+  if ( v12 < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      84LL,
+      (__int64)"shell\\twinui\\softlanding\\lib\\softlandingnotificationactivationcallback.cpp",
+      (const char *)(unsigned int)v12);
+LABEL_20:
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v29);
+    goto LABEL_21;
+  }
+  v31 = 0LL;
+  v13 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IReference<Windows::Foundation::Rect>>::operator&(
+                      (__int64)&v31,
+                      &v36);
+  v14 = (__int64 *)Windows::Internal::StringReference::StringReference(v37, L"Windows.System.Launcher");
+  v15 = Windows::Foundation::GetActivationFactory<Microsoft::WRL::ComPtr<Windows::System::ILauncherStatics>>(*v14, v13);
+  v3 = v15;
+  if ( v15 < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      86LL,
+      (__int64)"shell\\twinui\\softlanding\\lib\\softlandingnotificationactivationcallback.cpp",
+      (const char *)(unsigned int)v15);
+LABEL_19:
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v31);
+    goto LABEL_20;
+  }
+  v16 = v31;
+  v32 = 0LL;
+  v17 = *(__int64 (__fastcall **)(__int64, __int64, __int64 *))(*(_QWORD *)v31 + 64LL);
+  v18 = (__int64 *)*Microsoft::WRL::ComPtr<Windows::Foundation::IReference<Windows::Foundation::Rect>>::operator&(
+                      (__int64)&v32,
+                      &v36);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v18);
+  v19 = v17(v16, v29, v18);
+  v3 = v19;
+  if ( v19 < 0 )
+  {
+    v22 = (unsigned int)v19;
+    v23 = 88LL;
+LABEL_18:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      v23,
+      (__int64)"shell\\twinui\\softlanding\\lib\\softlandingnotificationactivationcallback.cpp",
+      (const char *)v22);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v32);
+    goto LABEL_19;
+  }
+  v24 = v32;
+  v27 = 0;
+  v3 = WaitForCompletion<Windows::Foundation::IAsyncOperationCompletedHandler<bool>,Windows::Foundation::IAsyncOperation<bool>>(
+         v32,
+         v20,
+         v21);
+  if ( v3 >= 0 )
+  {
+    v3 = ((__int64 (__fastcall *)(__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *), char *))(*v24)[8])(v24, &v27);
+  }
+  if ( v3 < 0 )
+  {
+    v22 = (unsigned int)v3;
+    v23 = 90LL;
+    goto LABEL_18;
+  }
+  if ( !v27 )
+  {
+    wil::details::in1diag3::_Log_Hr(
+      retaddr,
+      91LL,
+      (__int64)"shell\\twinui\\softlanding\\lib\\softlandingnotificationactivationcallback.cpp",
+      (const char *)0x80004005LL);
+  }
+  wil::ActivityBase<SoftLandingLogging,1,70368744177664,5,33554432,_TlgReflectorTag_Param0IsProviderType>::Stop(
+    (__int64 *)v38,
+    v25);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v32);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v31);
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v29);
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v30);
+  SoftLandingTelemetry::NotificationInvoke::~NotificationInvoke(v38);
+  if ( v33 )
+  {
+    WindowsDeleteString(v33);
+  }
+  if ( v34 )
+  {
+    WindowsDeleteString(v34);
+  }
+  if ( string )
+  {
+    WindowsDeleteString(string);
+  }
+  return 0LL;
+}

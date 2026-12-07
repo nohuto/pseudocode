@@ -1,0 +1,147 @@
+/*
+ * XREFs of ?HandleNotification@CBrailleInstallationSetting@Accessibility@SystemSettings@@UEAAXAEAUBrailleSettingNotificationItem@23@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_BFS@@@details@wil@@QEAA_NXZ
+ *     ?OnValueChanged@CSettingBase@DataModel@SystemSettings@@QEAAXPEBG@Z
+ *     ?SetIsInstalled@CBrailleLogicSingleton@Accessibility@SystemSettings@@QEAAJ_N@Z
+ *     ?Throw_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+void __fastcall SystemSettings::Accessibility::CBrailleInstallationSetting::HandleNotification(
+        SystemSettings::Accessibility::CBrailleInstallationSetting *this,
+        struct SystemSettings::Accessibility::BrailleSettingNotificationItem *a2)
+{
+  int v4; // eax
+  SystemSettings::DataModel::CSettingBase *v5; // rbx
+  const HSTRING__ *v6; // rdx
+  SystemSettings::DataModel::CSettingBase *v7; // rcx
+  SystemSettings::DataModel::CSettingBase *v8; // rdi
+  const HSTRING__ *v9; // rdx
+  int IsInstalled; // eax
+  int v11; // eax
+  int v12; // eax
+  int v13; // [rsp+20h] [rbp-8h]
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  if ( *(_DWORD *)a2 )
+  {
+    if ( *(_DWORD *)a2 == 1 || *(_DWORD *)a2 == 2 )
+    {
+      IsInstalled = SystemSettings::Accessibility::CBrailleLogicSingleton::SetIsInstalled(this, 0);
+      if ( IsInstalled < 0 )
+      {
+        wil::details::in1diag3::Throw_Hr(
+          retaddr,
+          2416LL,
+          (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
+          (const char *)(unsigned int)IsInstalled,
+          v13);
+      }
+      *((_BYTE *)this + 248) = 0;
+      *((_BYTE *)this + 250) = 1;
+      *((_DWORD *)this + 63) = *((_DWORD *)a2 + 10);
+      v11 = *(_DWORD *)a2;
+      v8 = (SystemSettings::Accessibility::CBrailleInstallationSetting *)((char *)this + 32);
+      *((_DWORD *)this + 64) = v11;
+      SystemSettings::DataModel::CSettingBase::OnValueChanged(
+        (SystemSettings::Accessibility::CBrailleInstallationSetting *)((char *)this + 32),
+        (const unsigned __int16 *)&stru_180351168);
+      SystemSettings::DataModel::CSettingBase::OnValueChanged(
+        (SystemSettings::Accessibility::CBrailleInstallationSetting *)((char *)this + 32),
+        (const unsigned __int16 *)&stru_1803510D8);
+      SystemSettings::DataModel::CSettingBase::OnValueChanged(
+        (SystemSettings::Accessibility::CBrailleInstallationSetting *)((char *)this + 32),
+        (const unsigned __int16 *)&stru_1803510A8);
+      SystemSettings::DataModel::CSettingBase::OnValueChanged(
+        (SystemSettings::Accessibility::CBrailleInstallationSetting *)((char *)this + 32),
+        (const unsigned __int16 *)&stru_180347370);
+      v9 = &stru_180351100;
+    }
+    else
+    {
+      if ( *(_DWORD *)a2 != 3 )
+      {
+        if ( *(_DWORD *)a2 == 15 )
+        {
+          v7 = (SystemSettings::Accessibility::CBrailleInstallationSetting *)((char *)this + 32);
+          v6 = &stru_180351100;
+        }
+        else
+        {
+          if ( *(_DWORD *)a2 != 16 )
+          {
+            return;
+          }
+          v4 = SystemSettings::Accessibility::CBrailleLogicSingleton::SetIsInstalled(this, 0);
+          if ( v4 < 0 )
+          {
+            wil::details::in1diag3::Throw_Hr(
+              retaddr,
+              2438LL,
+              (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
+              (const char *)(unsigned int)v4,
+              v13);
+          }
+          *((_WORD *)this + 124) = 256;
+          v5 = (SystemSettings::Accessibility::CBrailleInstallationSetting *)((char *)this + 32);
+          SystemSettings::DataModel::CSettingBase::OnValueChanged(v5, (const unsigned __int16 *)&stru_180351100);
+          SystemSettings::DataModel::CSettingBase::OnValueChanged(v5, (const unsigned __int16 *)&stru_180347370);
+          v6 = &stru_1803510D8;
+          v7 = v5;
+        }
+        goto LABEL_22;
+      }
+      v8 = (SystemSettings::Accessibility::CBrailleInstallationSetting *)((char *)this + 32);
+      *((_BYTE *)this + 250) = 0;
+      *((_BYTE *)this + 248) = 1;
+      SystemSettings::DataModel::CSettingBase::OnValueChanged(
+        (SystemSettings::Accessibility::CBrailleInstallationSetting *)((char *)this + 32),
+        (const unsigned __int16 *)&stru_1803510D8);
+      SystemSettings::DataModel::CSettingBase::OnValueChanged(v8, (const unsigned __int16 *)&stru_1803510A8);
+      v9 = &stru_180347370;
+    }
+    SystemSettings::DataModel::CSettingBase::OnValueChanged(v8, (const unsigned __int16 *)v9);
+    *((_BYTE *)this + 249) = 0;
+    if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_BFS>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_BFS>::GetImpl'::`2'::impl) )
+    {
+      return;
+    }
+LABEL_21:
+    v6 = &stru_180351120;
+    v7 = v8;
+LABEL_22:
+    SystemSettings::DataModel::CSettingBase::OnValueChanged(v7, (const unsigned __int16 *)v6);
+    return;
+  }
+  v12 = SystemSettings::Accessibility::CBrailleLogicSingleton::SetIsInstalled(this, 1);
+  if ( v12 < 0 )
+  {
+    wil::details::in1diag3::Throw_Hr(
+      retaddr,
+      2402LL,
+      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
+      (const char *)(unsigned int)v12,
+      v13);
+  }
+  v8 = (SystemSettings::Accessibility::CBrailleInstallationSetting *)((char *)this + 32);
+  *((_BYTE *)this + 248) = 0;
+  SystemSettings::DataModel::CSettingBase::OnValueChanged(
+    (SystemSettings::Accessibility::CBrailleInstallationSetting *)((char *)this + 32),
+    (const unsigned __int16 *)&stru_1803510D8);
+  SystemSettings::DataModel::CSettingBase::OnValueChanged(
+    (SystemSettings::Accessibility::CBrailleInstallationSetting *)((char *)this + 32),
+    (const unsigned __int16 *)&stru_180347370);
+  SystemSettings::DataModel::CSettingBase::OnValueChanged(
+    (SystemSettings::Accessibility::CBrailleInstallationSetting *)((char *)this + 32),
+    (const unsigned __int16 *)&stru_180351100);
+  *((_BYTE *)this + 249) = 0;
+  if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_BFS>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_BFS>::GetImpl'::`2'::impl) )
+  {
+    SystemSettings::DataModel::CSettingBase::OnValueChanged(
+      (SystemSettings::Accessibility::CBrailleInstallationSetting *)((char *)this + 32),
+      (const unsigned __int16 *)&stru_1803510A8);
+    goto LABEL_21;
+  }
+}

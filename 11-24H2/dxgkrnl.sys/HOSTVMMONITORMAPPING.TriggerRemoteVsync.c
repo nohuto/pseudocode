@@ -1,0 +1,60 @@
+/*
+ * XREFs of ?TriggerRemoteVsync@HOSTVMMONITORMAPPING@@QEAAXU_LUID@@IJ_K@Z
+ * Callers:
+ *     ?NotifyDpc@DXGDODPRESENT@@QEAAXPEAVDXGADAPTER@@@Z
+ *     ?SignalVSyncEvent@BLTQUEUE@@AEAAXXZ
+ * Callees:
+ *     _lambda_0064cf26da968ceea20d1ab240e27164_::operator()
+ */
+
+void __fastcall HOSTVMMONITORMAPPING::TriggerRemoteVsync(KSPIN_LOCK *this, struct _LUID a2, int a3, int a4, char a5)
+{
+  char *v5; // rbx
+  bool v7; // zf
+  HOSTVMMONITORMAPPING *v8; // rbx
+  __int64 v9; // rdx
+  _QWORD v10[5]; // [rsp+20h] [rbp-50h] BYREF
+  char *v11; // [rsp+48h] [rbp-28h]
+  _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+50h] [rbp-20h] BYREF
+  char v13; // [rsp+68h] [rbp-8h]
+  struct _LUID v14; // [rsp+98h] [rbp+28h] BYREF
+  int v15; // [rsp+A0h] [rbp+30h] BYREF
+  int v16; // [rsp+A8h] [rbp+38h] BYREF
+
+  v16 = a4;
+  v15 = a3;
+  v14 = a2;
+  v5 = (char *)(this + 2);
+  v13 = 0;
+  v11 = (char *)(this + 2);
+  KeAcquireInStackQueuedSpinLock(this + 2, &LockHandle);
+  *((_QWORD *)v5 + 1) = KeGetCurrentThread();
+  v7 = *((_BYTE *)this + 32) == 0;
+  v13 = 1;
+  if ( !v7 )
+  {
+    goto LABEL_6;
+  }
+  v8 = (HOSTVMMONITORMAPPING *)*this;
+  v10[0] = &v14;
+  v10[1] = &v15;
+  v10[2] = &v16;
+  v10[3] = &a5;
+  do
+  {
+    if ( v8 == (HOSTVMMONITORMAPPING *)this )
+    {
+      break;
+    }
+    v9 = (__int64)v8;
+    v8 = *(HOSTVMMONITORMAPPING **)v8;
+  }
+  while ( lambda_0064cf26da968ceea20d1ab240e27164_::operator()((__int64)v10, v9) );
+  if ( v13 )
+  {
+LABEL_6:
+    v13 = 0;
+    *((_QWORD *)v11 + 1) = 0LL;
+    KeReleaseInStackQueuedSpinLock(&LockHandle);
+  }
+}

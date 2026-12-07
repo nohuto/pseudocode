@@ -1,0 +1,105 @@
+/*
+ * XREFs of TppJobpExecuteCallback
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     LdrAddRefDll
+ *     RtlGetCurrentServiceSessionId
+ *     RtlpTpETWCallbackStop
+ *     TppBarrierAdjust
+ *     TppCleanupGroupMemberCallbackProlog
+ *     TppCompleteThreadData
+ *     TppETWCallbackStart
+ *     TppStartThreadData
+ */
+
+void __fastcall TppJobpExecuteCallback(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+{
+  volatile signed __int32 *v6; // rdi
+  volatile signed __int64 *v9; // r14
+  signed __int64 v10; // rax
+  __int64 v11; // rbp
+  _BYTE *v12; // rdi
+  _BYTE *v13; // rcx
+  __int64 v14; // rdx
+  __int64 v15; // [rsp+78h] [rbp+10h] BYREF
+
+  v15 = 0LL;
+  v6 = (volatile signed __int32 *)(a2 + 72);
+  _InterlockedIncrement((volatile signed __int32 *)(a2 + 72));
+  v9 = (volatile signed __int64 *)(a2 + 128);
+  TppBarrierAdjust((volatile signed __int64 *)(a2 + 128), 1, 0);
+  v10 = _InterlockedExchangeAdd64((volatile signed __int64 *)(a2 + 280), 2uLL) + 2;
+  if ( (v10 & 1) != 0 )
+  {
+    if ( !(v10 >> 1) && _InterlockedExchangeAdd(v6, 0xFFFFFFFF) == 1 )
+    {
+      (**(void (__fastcall ***)(volatile signed __int32 *))(a2 + 80))(v6);
+    }
+  }
+  else
+  {
+    v11 = *(_QWORD *)(a2 + 208);
+    if ( !v11 )
+    {
+LABEL_3:
+      TppCleanupGroupMemberCallbackProlog(a1, (__int64)v6);
+      v12 = (_BYTE *)(&SharedUserData + 902);
+      if ( RtlGetCurrentServiceSessionId() )
+      {
+        v13 = (char *)NtCurrentPeb()->SharedData + 556;
+      }
+      else
+      {
+        v13 = (_BYTE *)(&SharedUserData + 902);
+      }
+      if ( *v13 )
+      {
+        TppETWCallbackStart(
+          *(_QWORD *)(a2 + 216),
+          a2,
+          *(_QWORD *)(a2 + 152),
+          *(_QWORD *)(a2 + 160),
+          *(_QWORD *)(a2 + 176));
+      }
+      TppStartThreadData(&v15, *(_QWORD *)(a2 + 152), *(_QWORD *)(a2 + 160), *(_QWORD *)(a2 + 176));
+      *(_QWORD *)(a1 + 88) = *(_QWORD *)(a2 + 152);
+      v14 = *(_QWORD *)(a2 + 160);
+      *(_QWORD *)(a1 + 96) = v14;
+      (*(void (__fastcall **)(__int64, __int64, __int64, _QWORD, __int64, _DWORD))(a2 + 152))(
+        a1,
+        v14,
+        a2,
+        *(_QWORD *)(a4 + 8),
+        a3,
+        *(_DWORD *)a4);
+      if ( RtlGetCurrentServiceSessionId() )
+      {
+        v12 = (char *)NtCurrentPeb()->SharedData + 556;
+      }
+      if ( *v12 )
+      {
+        RtlpTpETWCallbackStop(
+          *(_QWORD *)(a2 + 216),
+          a2,
+          *(_QWORD *)(a2 + 152),
+          *(_QWORD *)(a2 + 160),
+          *(_QWORD *)(a2 + 176));
+      }
+      TppCompleteThreadData(v15);
+      return;
+    }
+    if ( LdrAddRefDll(0, *(PVOID *)(a2 + 208)) >= 0 )
+    {
+      *(_DWORD *)(a1 + 144) |= 0x100u;
+      *(_QWORD *)(a1 + 168) = v11;
+      goto LABEL_3;
+    }
+  }
+  TppBarrierAdjust(v9, -1, 0);
+  if ( _InterlockedExchangeAdd(v6, 0xFFFFFFFF) == 1 )
+  {
+    (**(void (__fastcall ***)(volatile signed __int32 *))(a2 + 80))(v6);
+  }
+}

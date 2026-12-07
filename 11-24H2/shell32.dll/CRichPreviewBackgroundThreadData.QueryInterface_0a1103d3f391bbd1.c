@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?QueryInterface@CRichPreviewBackgroundThreadData@@UEAAJAEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     ?QueryInterface@CRichPreviewBackgroundThreadData@@W7EAAJAEBU_GUID@@PEAPEAX@Z
+ *     ?QueryInterface@CRichPreviewBackgroundThreadData@@WBA@EAAJAEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __fastcall CRichPreviewBackgroundThreadData::QueryInterface(
+        CRichPreviewBackgroundThreadData *this,
+        const struct _GUID *a2,
+        void **a3)
+{
+  return QISearch(this, &stru_180641AC0, a2, a3);
+}

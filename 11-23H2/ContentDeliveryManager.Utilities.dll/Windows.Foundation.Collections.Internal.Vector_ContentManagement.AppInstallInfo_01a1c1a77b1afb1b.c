@@ -1,0 +1,130 @@
+/*
+ * XREFs of ?SetAt@?$Vector@PEAVAppInstallInfoRecord@ContentManagement@@U?$DefaultEqualityPredicate@PEAVAppInstallInfoRecord@ContentManagement@@@Internal@Collections@Foundation@Windows@@U?$DefaultLifetimeTraits@PEAVAppInstallInfoRecord@ContentManagement@@@4567@U?$VectorOptions@PEAVAppInstallInfoRecord@ContentManagement@@$0A@$00$0A@@4567@@Internal@Collections@Foundation@Windows@@UEAAJIPEAUIAppInstallInfoRecord@ContentManagement@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$?0PEAUIAppInstallInfoRecord@ContentManagement@@@?$AutoValue@V?$GitStorageType@UIAppInstallInfoRecord@ContentManagement@@@detail@XWinRT@@U?$DefaultLifetimeTraits@PEAVAppInstallInfoRecord@ContentManagement@@@Internal@Collections@Foundation@Windows@@@XWinRT@@QEAA@AEBQEAUIAppInstallInfoRecord@ContentManagement@@PEAJ@Z
+ *     ??0?$ReentrancyGuard@$0A@@detail@XWinRT@@QEAA@ZZ
+ *     ?RaiseEvent@?$VectorOptions@PEAUIInspectable@@$0A@$00$0A@@Internal@Collections@Foundation@Windows@@SAJZZ
+ *     ?Release@ReferencedGitCookie@?$GitStorageType@UITargetedContentTriggerInternal@Internal@TargetedContent@Services@Windows@@@detail@XWinRT@@QEAAKXZ
+ *     ?Write@SerializingLockPolicy@XWinRT@@SA?AV?$LockHolder@VComLock@XWinRT@@UAcquireWrite@detail@2@@detail@2@AEAVComLock@2@PEAJ@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=5
+__int64 __fastcall Windows::Foundation::Collections::Internal::Vector<ContentManagement::AppInstallInfoRecord *,Windows::Foundation::Collections::Internal::DefaultEqualityPredicate<ContentManagement::AppInstallInfoRecord *>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<ContentManagement::AppInstallInfoRecord *>,Windows::Foundation::Collections::Internal::VectorOptions<ContentManagement::AppInstallInfoRecord *,0,1,0>>::SetAt(
+        __int64 a1,
+        unsigned int a2,
+        __int64 (__fastcall ***a3)(_QWORD, GUID *, __int64))
+{
+  __int64 v3; // r15
+  volatile signed __int32 *v5; // r14
+  int v6; // ebx
+  __int64 v7; // r12
+  volatile signed __int32 *v8; // rsi
+  RTL_SRWLOCK *v9; // rcx
+  __int64 v11; // [rsp+20h] [rbp-50h]
+  RTL_SRWLOCK *v12; // [rsp+30h] [rbp-40h] BYREF
+  __int128 v13; // [rsp+38h] [rbp-38h] BYREF
+  __int128 v14; // [rsp+50h] [rbp-20h]
+  __int128 Destination; // [rsp+60h] [rbp-10h] BYREF
+  __int64 (__fastcall ***v16)(_QWORD, GUID *, __int64); // [rsp+B0h] [rbp+40h] BYREF
+  int v17; // [rsp+B8h] [rbp+48h] BYREF
+
+  v16 = a3;
+  v3 = a2;
+  v17 = 0;
+  v5 = 0LL;
+  *(_QWORD *)&v14 = 0LL;
+  BYTE8(v14) = 0;
+  XWinRT::AutoValue<XWinRT::detail::GitStorageType<ContentManagement::IAppInstallInfoRecord>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<ContentManagement::AppInstallInfoRecord *>>::AutoValue<XWinRT::detail::GitStorageType<ContentManagement::IAppInstallInfoRecord>,Windows::Foundation::Collections::Internal::DefaultLifetimeTraits<ContentManagement::AppInstallInfoRecord *>>(
+    (__int64)&v13,
+    &v16,
+    &v17);
+  v6 = v17;
+  if ( v17 < 0 )
+  {
+    v8 = (volatile signed __int32 *)v13;
+    goto LABEL_18;
+  }
+  XWinRT::SerializingLockPolicy::Write(&v12, (_DWORD *)(a1 + 104), &v17);
+  v6 = v17;
+  if ( v17 >= 0 )
+  {
+    if ( (unsigned int)v3 >= *(_DWORD *)(a1 + 72) )
+    {
+      v6 = -2147483637;
+      RoOriginateError(2147483659LL, 0LL);
+    }
+    if ( v6 >= 0 )
+    {
+      XWinRT::detail::ReentrancyGuard<0>::ReentrancyGuard<0>((__int64)&v17, *(unsigned __int8 *)(a1 + 125), a1 + 128);
+      v6 = 0;
+      *(_QWORD *)&Destination = 0LL;
+      BYTE8(Destination) = 0;
+      v7 = 16 * v3;
+      if ( !memmove_s(&Destination, 0x10uLL, (const void *const)(16 * v3 + *(_QWORD *)(a1 + 88)), 0x10uLL) )
+      {
+        *(_OWORD *)(v7 + *(_QWORD *)(a1 + 88)) = v13;
+        v8 = 0LL;
+        BYTE8(v13) = 0;
+        ++*(_DWORD *)(a1 + 120);
+        v14 = Destination;
+        if ( (unsigned __int8)_mm_cvtsi128_si32(_mm_srli_si128(*(__m128i *)(v7 + *(_QWORD *)(a1 + 88)), 8)) )
+        {
+          ++*(_DWORD *)(a1 + 80);
+        }
+        v5 = (volatile signed __int32 *)v14;
+        if ( BYTE8(Destination) )
+        {
+          --*(_DWORD *)(a1 + 80);
+        }
+        goto LABEL_9;
+      }
+      v6 = -2147418113;
+      RoOriginateError(2147549183LL, 0LL);
+    }
+  }
+  v8 = (volatile signed __int32 *)v13;
+LABEL_9:
+  if ( v12 )
+  {
+    v9 = v12 + 1;
+    if ( LODWORD(v12->Ptr) == 1 )
+    {
+      LODWORD(v9->Ptr) += 0x10000000;
+    }
+    else
+    {
+      ReleaseSRWLockExclusive(v9);
+    }
+  }
+LABEL_18:
+  if ( BYTE8(v13) )
+  {
+    XWinRT::detail::GitStorageType<Windows::Services::TargetedContent::Internal::ITargetedContentTriggerInternal>::ReferencedGitCookie::Release(v8);
+  }
+  else if ( v8 )
+  {
+    (*(void (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)v8 + 16LL))(v8);
+  }
+  if ( BYTE8(v14) )
+  {
+    XWinRT::detail::GitStorageType<Windows::Services::TargetedContent::Internal::ITargetedContentTriggerInternal>::ReferencedGitCookie::Release(v5);
+  }
+  else if ( v5 )
+  {
+    (*(void (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)v5 + 16LL))(v5);
+  }
+  if ( v6 >= 0 )
+  {
+    LODWORD(v11) = v3;
+    return (unsigned int)Windows::Foundation::Collections::Internal::VectorOptions<IInspectable *,0,1,0>::RaiseEvent(
+                           (unsigned __int8)v17,
+                           *(unsigned __int8 *)(a1 + 124),
+                           a1,
+                           3LL,
+                           v11);
+  }
+  return (unsigned int)v6;
+}

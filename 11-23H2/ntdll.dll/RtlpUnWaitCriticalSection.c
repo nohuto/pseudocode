@@ -1,0 +1,37 @@
+/*
+ * XREFs of RtlpUnWaitCriticalSection
+ * Callers:
+ *     <none>
+ * Callees:
+ *     RtlpCreateDeferredCriticalSectionEvent
+ *     RtlpWakeByAddress
+ *     RtlRaiseStatus
+ *     ZwSetEvent
+ */
+
+int __fastcall RtlpUnWaitCriticalSection(__int64 a1)
+{
+  HANDLE DeferredCriticalSectionEvent; // rax
+  int result; // eax
+  signed __int32 v4[10]; // [rsp+0h] [rbp-28h] BYREF
+
+  DeferredCriticalSectionEvent = *(HANDLE *)(a1 + 24);
+  if ( !DeferredCriticalSectionEvent )
+  {
+    DeferredCriticalSectionEvent = RtlpCreateDeferredCriticalSectionEvent(a1);
+  }
+  if ( DeferredCriticalSectionEvent == (HANDLE)-1LL )
+  {
+    _InterlockedOr(v4, 0);
+    return RtlpWakeByAddress(a1 + 8, 0);
+  }
+  else
+  {
+    result = ZwSetEvent(DeferredCriticalSectionEvent, 0LL);
+    if ( result < 0 )
+    {
+      RtlRaiseStatus(result);
+    }
+  }
+  return result;
+}

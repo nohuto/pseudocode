@@ -1,0 +1,61 @@
+/*
+ * XREFs of ?StartActivity@TransitionCoordinationActivity@TransitionCoordinatorTelemetry@@QEAAXXZ
+ * Callers:
+ *     ?OnOutgoingTransitionStarting@TransitionCoordinator@@UEAAJXZ
+ * Callees:
+ *     ??$Write@U?$_tlgWrapperByVal@$07@@U?$_tlgWrapperByVal@$03@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$07@@AEBU?$_tlgWrapperByVal@$03@@@Z
+ *     ??1CAutoSRWExclusiveLock@@QEAA@XZ
+ *     ?LockExclusive@?$ActivityBase@VDisplayLogging@@$00$0EAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@AEAA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@2@XZ
+ *     ?Provider@WindowManagementLogging@@SAPEBU_tlgProvider_t@@XZ
+ *     ?StartWatching@ThreadFailureCallbackHolder@details@wil@@QEAAXXZ
+ *     ?zInternalRelatedId@?$ActivityBase@VDefaultAssocLogging@@$00$0EAAAAAAAAAAA@$04$0CAAAAAA@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEBAPEBU_GUID@@XZ
+ *     _tlgKeywordOn
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall TransitionCoordinatorTelemetry::TransitionCoordinationActivity::StartActivity(
+        TransitionCoordinatorTelemetry::TransitionCoordinationActivity *this)
+{
+  __int64 v2; // rdi
+  const struct _tlgProvider_t *v3; // rax
+  const struct _tlgProvider_t *v4; // rax
+  __int64 v5; // rdi
+  const GUID *v6; // rax
+  RTL_SRWLOCK *v7; // [rsp+40h] [rbp+8h] BYREF
+  __int64 v8; // [rsp+48h] [rbp+10h] BYREF
+
+  wil::ActivityBase<DisplayLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::LockExclusive(
+    (__int64)this,
+    &v7);
+  v2 = *((_QWORD *)this + 34);
+  v3 = WindowManagementLogging::Provider();
+  if ( *(_DWORD *)v3 > 5u && tlgKeywordOn((__int64)v3, 0x200000000000LL) )
+  {
+    EventActivityIdControl(3u, (LPGUID)(v2 + 8));
+  }
+  else
+  {
+    *(_OWORD *)(v2 + 8) = 0LL;
+  }
+  *(_DWORD *)v2 = 1;
+  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v7);
+  v4 = WindowManagementLogging::Provider();
+  v5 = (__int64)v4;
+  if ( *(_DWORD *)v4 > 5u && tlgKeywordOn((__int64)v4, 0x200000000000LL) )
+  {
+    LODWORD(v7) = GetCurrentThreadId();
+    v8 = 0x1000000LL;
+    v6 = (const GUID *)wil::ActivityBase<DefaultAssocLogging,1,70368744177664,5,33554432,_TlgReflectorTag_Param0IsProviderType>::zInternalRelatedId((__int64)this);
+    _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>>(
+      v5,
+      byte_1804786FF,
+      (const GUID *)(*((_QWORD *)this + 34) + 8LL),
+      v6,
+      (__int64)&v8,
+      (__int64)&v7);
+  }
+  if ( !*((_DWORD *)this + 78) )
+  {
+    wil::details::ThreadFailureCallbackHolder::StartWatching((TransitionCoordinatorTelemetry::TransitionCoordinationActivity *)((char *)this + 288));
+  }
+}

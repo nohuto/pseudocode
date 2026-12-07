@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?NotifyResourceObjectsD0@FxPkgPnp@@AEAAJK@Z
+ * Callers:
+ *     ?PowerD0StartingConnectInterrupt@FxPkgPnp@@KA?AW4_WDF_DEVICE_POWER_STATE@@PEAV1@@Z
+ *     ?PowerWakingConnectInterrupt@FxPkgPnp@@KA?AW4_WDF_DEVICE_POWER_STATE@@PEAV1@@Z
+ *     ?PowerWakingConnectInterruptNP@FxPkgPnp@@KA?AW4_WDF_DEVICE_POWER_STATE@@PEAV1@@Z
+ * Callees:
+ *     ?Connect@FxInterrupt@@QEAAJK@Z
+ *     ?GetObjectHandleUnchecked@FxObject@@IEAAPEAXXZ
+ *     WPP_IFR_SF_qd
+ */
+
+__int64 __fastcall FxPkgPnp::NotifyResourceObjectsD0(FxPkgPnp *this, char NotifyFlags)
+{
+  _LIST_ENTRY *p_m_InterruptListHead; // rdi
+  _LIST_ENTRY *i; // rbx
+  int _a2; // esi
+  const void *_a1; // rax
+
+  p_m_InterruptListHead = &this->m_InterruptListHead;
+  for ( i = this->m_InterruptListHead.Flink; ; i = i->Flink )
+  {
+    if ( i == p_m_InterruptListHead )
+    {
+      return 0LL;
+    }
+    _a2 = FxInterrupt::Connect((FxInterrupt *)&i[-28].Blink, NotifyFlags);
+    if ( _a2 < 0 )
+    {
+      break;
+    }
+  }
+  _a1 = (const void *)FxObject::GetObjectHandleUnchecked((FxObject *)&i[-28].Blink);
+  WPP_IFR_SF_qd(this->m_Globals, 2u, 0xCu, 0x51u, (const _GUID *)&WPP_FxPkgPnp_cpp_Traceguids, _a1, _a2);
+  return (unsigned int)_a2;
+}

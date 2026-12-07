@@ -1,0 +1,26 @@
+/*
+ * XREFs of ??1FeatureStateData@details_abi@wil@@QEAA@XZ
+ * Callers:
+ *     ??1?$ProcessLocalStorageData@VFeatureStateData@details_abi@wil@@@details_abi@wil@@QEAA@XZ
+ * Callees:
+ *     ??1UsageIndexes@details_abi@wil@@QEAA@XZ
+ *     ?HFree@DirectUI@@YAXPEAX@Z
+ *     ?ProcessShutdown@FeatureStateData@details_abi@wil@@QEAAXXZ
+ */
+
+void __fastcall wil::details_abi::FeatureStateData::~FeatureStateData(_RTL_CRITICAL_SECTION *this)
+{
+  void *v2; // rdx
+  DirectUI *LockSemaphore; // rcx
+  void *v4; // rdx
+
+  wil::details_abi::FeatureStateData::ProcessShutdown((wil::details_abi::FeatureStateData *)this);
+  LockSemaphore = (DirectUI *)this[6].LockSemaphore;
+  this[6].LockSemaphore = 0LL;
+  if ( LockSemaphore )
+  {
+    DirectUI::HFree(LockSemaphore, v2);
+  }
+  DeleteCriticalSection(this + 5);
+  wil::details_abi::UsageIndexes::~UsageIndexes((wil::details_abi::UsageIndexes *)&this->LockCount, v4);
+}

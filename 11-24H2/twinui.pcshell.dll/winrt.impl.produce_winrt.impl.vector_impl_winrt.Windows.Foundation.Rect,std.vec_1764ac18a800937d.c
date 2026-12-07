@@ -1,0 +1,37 @@
+/*
+ * XREFs of ?GetAt@?$produce@U?$vector_impl@URect@Foundation@Windows@winrt@@V?$vector@URect@Foundation@Windows@winrt@@V?$allocator@URect@Foundation@Windows@winrt@@@std@@@std@@Usingle_threaded_collection_base@impl@4@@impl@winrt@@U?$IVector@URect@Foundation@Windows@winrt@@@Collections@Foundation@Windows@3@@impl@winrt@@UEAAHIPEAURect@Foundation@Windows@3@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GetAt@?$vector_view_base@U?$vector_impl@URect@Foundation@Windows@winrt@@V?$vector@URect@Foundation@Windows@winrt@@V?$allocator@URect@Foundation@Windows@winrt@@@std@@@std@@Usingle_threaded_collection_base@impl@4@@impl@winrt@@URect@Foundation@Windows@3@Ucollection_version@23@@winrt@@QEBA?AURect@Foundation@Windows@2@I@Z
+ */
+
+__int64 __fastcall winrt::impl::produce<winrt::impl::vector_impl<winrt::Windows::Foundation::Rect,std::vector<winrt::Windows::Foundation::Rect>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Collections::IVector<winrt::Windows::Foundation::Rect>>::GetAt(
+        __int64 a1,
+        unsigned int a2,
+        __m128i *a3)
+{
+  __int64 v4; // rcx
+  __int64 result; // rax
+  __int128 v6; // [rsp+20h] [rbp-18h] BYREF
+  int v7; // [rsp+40h] [rbp+8h] BYREF
+
+  v4 = a1 + 24;
+  if ( !a1 )
+  {
+    v4 = 40LL;
+  }
+  try
+  {
+    *a3 = _mm_loadu_si128((const __m128i *)winrt::vector_view_base<winrt::impl::vector_impl<winrt::Windows::Foundation::Rect,std::vector<winrt::Windows::Foundation::Rect>,winrt::impl::single_threaded_collection_base>,winrt::Windows::Foundation::Rect,winrt::impl::collection_version>::GetAt(
+                                             v4,
+                                             &v6,
+                                             a2));
+    result = 0LL;
+  }
+  catch ( ... )
+  {
+    return (unsigned int)*winrt::to_hresult(&v7);
+  }
+  return result;
+}

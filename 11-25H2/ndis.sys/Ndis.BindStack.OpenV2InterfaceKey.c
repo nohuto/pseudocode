@@ -1,0 +1,50 @@
+/*
+ * XREFs of ?OpenV2InterfaceKey@BindStack@Ndis@@SAJAEBU_GUID@@KW4NetSetupSubkeyType@@AEAVKRegKey@@@Z
+ * Callers:
+ *     ?ReadV2InterfaceBindings@BindStack@Ndis@@AEAA_NPEBU_GUID@@@Z
+ * Callees:
+ *     ?netsetupBuildObjectPath@@YAXW4_NETSETUP_OBJECT_TYPE@@AEBU_GUID@@W4NetSetupStoreType@@W4NetSetupSubkeyType@@PEA_W@Z
+ *     ?Open@KRegKey@@QEAAJKPEBU_UNICODE_STRING@@PEAX@Z
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall Ndis::BindStack::OpenV2InterfaceKey(
+        struct _GUID *a1,
+        __int64 a2,
+        enum NetSetupSubkeyType a3,
+        struct KRegKey *a4)
+{
+  wchar_t *v5; // rax
+  __int64 v6; // rdx
+  __int64 result; // rax
+  struct _UNICODE_STRING v8; // [rsp+30h] [rbp-228h] BYREF
+  wchar_t v9[256]; // [rsp+40h] [rbp-218h] BYREF
+
+  netsetupBuildObjectPath(2LL, (int *)a1, 0, 2, v9);
+  v5 = v9;
+  v8 = 0LL;
+  v6 = 0x7FFFLL;
+  do
+  {
+    if ( !*v5 )
+    {
+      break;
+    }
+    ++v5;
+    --v6;
+  }
+  while ( v6 );
+  result = 3221225485LL;
+  if ( v6 )
+  {
+    result = 0LL;
+    v8.Length = 2 * (0x7FFF - v6);
+    v8.MaximumLength = v8.Length + 2;
+    v8.Buffer = v9;
+  }
+  if ( (int)result >= 0 )
+  {
+    return KRegKey::Open(a4, 1u, &v8, 0LL);
+  }
+  return result;
+}

@@ -1,0 +1,118 @@
+/*
+ * XREFs of ?SetSourceCheckboxAccessibleName@IndividualConflictTileElement@@AEAAJAEBVCIndividualConflictFastDataHelper@@@Z
+ * Callers:
+ *     ?SetTileContent@IndividualConflictTileElement@@QEAAJPEBUINDIVIDUAL_CONFLICT_FAST_DATA@@PEAUIShellItem@@1PEAVValue@DirectUI@@@Z
+ * Callees:
+ *     ??$TResourceStringAllocCopyEx@PEAG@@YAJPEAUHINSTANCE__@@IGP6AJPEAX_KPEAPEAG@Z13@Z
+ *     ?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_59889821@@@details@wil@@QEAA_NW4ReportingKind@3@@Z
+ *     ?GetSrcDateModifiedOrDefaultAsString@CIndividualConflictFastDataHelper@@QEBAJPEAPEAG@Z
+ *     ?GetSrcSizeOrDefaultAsString@CIndividualConflictFastDataHelper@@QEBAJPEAPEAG@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ *     ResourceStringCoAllocFormatMessage
+ */
+
+__int64 __fastcall IndividualConflictTileElement::SetSourceCheckboxAccessibleName(
+        IndividualConflictTileElement *this,
+        const struct CIndividualConflictFastDataHelper *a2)
+{
+  __int64 v4; // r8
+  __int64 v5; // r8
+  unsigned __int16 *v6; // r15
+  const WCHAR *v7; // r12
+  __int64 v8; // rax
+  const WCHAR *v9; // r14
+  const WCHAR *v10; // rsi
+  int v11; // eax
+  unsigned int v12; // esi
+  __int64 v13; // rdx
+  int v15; // [rsp+20h] [rbp-40h]
+  unsigned __int16 *v16; // [rsp+40h] [rbp-20h] BYREF
+  LPVOID pv; // [rsp+48h] [rbp-18h] BYREF
+  LPVOID v18; // [rsp+50h] [rbp-10h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+28h]
+
+  wil::details::FeatureImpl<__WilFeatureTraits_Feature_59889821>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_59889821>::GetImpl'::`2'::impl);
+  pv = 0LL;
+  CoTaskMemFree(0LL);
+  if ( (int)CIndividualConflictFastDataHelper::GetSrcDateModifiedOrDefaultAsString(a2, (unsigned __int16 **)&pv) < 0 )
+  {
+    CoTaskMemFree(pv);
+    TResourceStringAllocCopyEx<unsigned short *>(
+      g_hinst,
+      0x81ABu,
+      v4,
+      (__int64 (__fastcall *)(__int64, SIZE_T, char **))ResourceStringAllocCopyExCoAlloc,
+      v15,
+      (char *)&pv);
+  }
+  v16 = 0LL;
+  CoTaskMemFree(0LL);
+  if ( (int)CIndividualConflictFastDataHelper::GetSrcSizeOrDefaultAsString(a2, &v16) < 0 )
+  {
+    CoTaskMemFree(v16);
+    TResourceStringAllocCopyEx<unsigned short *>(
+      g_hinst,
+      0x81ACu,
+      v5,
+      (__int64 (__fastcall *)(__int64, SIZE_T, char **))ResourceStringAllocCopyExCoAlloc,
+      v15,
+      (char *)&v16);
+  }
+  v18 = 0LL;
+  v6 = (unsigned __int16 *)&pszStart;
+  if ( v16 )
+  {
+    v6 = v16;
+  }
+  v7 = &pszStart;
+  if ( pv )
+  {
+    v7 = (const WCHAR *)pv;
+  }
+  v8 = *((_QWORD *)a2 + 1);
+  v9 = *(const WCHAR **)(v8 + 24);
+  v10 = *(const WCHAR **)(v8 + 16);
+  if ( !v9 )
+  {
+    v9 = *(const WCHAR **)(v8 + 16);
+    if ( !v10 )
+    {
+      v9 = &pszStart;
+      goto LABEL_14;
+    }
+  }
+  if ( !v10 )
+  {
+LABEL_14:
+    v10 = &pszStart;
+  }
+  CoTaskMemFree(0LL);
+  v11 = ResourceStringCoAllocFormatMessage(g_hinst, 0xCBD0u, &v18, v10, v9, v7, v6);
+  v12 = v11;
+  if ( v11 >= 0 )
+  {
+    v11 = DirectUI::Element::SetAccName(*((_QWORD *)this + 26), (__int64)v18);
+    v12 = v11;
+    if ( v11 >= 0 )
+    {
+      v12 = 0;
+      goto LABEL_21;
+    }
+    v13 = 1261LL;
+  }
+  else
+  {
+    v13 = 1260LL;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    v13,
+    (__int64)"shell\\shell32\\individualconflictsdialog.cpp",
+    (const char *)(unsigned int)v11);
+LABEL_21:
+  CoTaskMemFree(v18);
+  CoTaskMemFree(v16);
+  CoTaskMemFree(pv);
+  return v12;
+}

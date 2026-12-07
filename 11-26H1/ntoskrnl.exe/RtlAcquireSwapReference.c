@@ -1,0 +1,36 @@
+/*
+ * XREFs of RtlAcquireSwapReference
+ * Callers:
+ *     CmFcManagerNotifyFeatureUsage
+ *     CmFcManagerRecordFeatureUsage
+ *     CmFcpManagerPublishFeatureUsageDataIfNearCapacity
+ *     RtlpFcBufferManagerReferenceBuffers
+ *     RtlQueryFeatureConfiguration
+ * Callees:
+ *     RtlBackoff
+ */
+
+unsigned __int64 __fastcall RtlAcquireSwapReference(__int64 *a1)
+{
+  __int64 *v1; // r9
+  unsigned __int64 v2; // rdx
+  __int64 v3; // rtt
+  unsigned int i; // [rsp+30h] [rbp+8h] BYREF
+
+  v1 = a1;
+  for ( i = 0; ; RtlBackoff(&i) )
+  {
+    _m_prefetchw(v1);
+    v2 = *v1 & 1 | ((*v1 & 0xFFFFFFFFFFFFFFFEuLL) + 2);
+    if ( v2 < 2 )
+    {
+      __fastfail(0xEu);
+    }
+    v3 = *v1;
+    if ( v3 == _InterlockedCompareExchange64(v1, v2, *v1) )
+    {
+      break;
+    }
+  }
+  return v2 & 1;
+}

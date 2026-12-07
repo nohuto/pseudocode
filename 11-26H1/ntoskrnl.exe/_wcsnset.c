@@ -1,0 +1,22 @@
+/*
+ * XREFs of _wcsnset
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+wchar_t *__cdecl wcsnset(wchar_t *Str, wchar_t Val, size_t MaxCount)
+{
+  wchar_t *result; // rax
+
+  for ( result = Str; MaxCount; --MaxCount )
+  {
+    if ( !*Str )
+    {
+      break;
+    }
+    *Str++ = Val;
+  }
+  return result;
+}

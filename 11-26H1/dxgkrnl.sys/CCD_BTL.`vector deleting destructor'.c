@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??_ECCD_BTL@@MEAAPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1CCD_BTL@@MEAA@XZ
+ *     ??3?$DXGQUOTAALLOCATOR@$0BAA@$0GNGCEDEG@@@SAXPEAX@Z
+ */
+
+CCD_BTL *__fastcall CCD_BTL::`vector deleting destructor'(CCD_BTL *this, char a2)
+{
+  CCD_BTL::~CCD_BTL(this);
+  if ( (a2 & 1) != 0 )
+  {
+    DXGQUOTAALLOCATOR<256,1835156294>::operator delete(this);
+  }
+  return this;
+}

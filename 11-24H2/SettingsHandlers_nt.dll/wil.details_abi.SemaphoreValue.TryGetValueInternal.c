@@ -1,0 +1,96 @@
+/*
+ * XREFs of ?TryGetValueInternal@SemaphoreValue@details_abi@wil@@CAJPEBG_NPEA_KPEA_N@Z
+ * Callers:
+ *     ?TryGetPointer@SemaphoreValue@details_abi@wil@@SAJPEBGPEAPEAX@Z
+ * Callees:
+ *     ??1?$unique_storage@U?$resource_policy@PEAXP6AXPEAX@_E$1?CloseHandle@details@wil@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAXPEAX$0A@$$T@details@wil@@@details@wil@@QEAA@XZ
+ *     ?GetValueFromSemaphore@SemaphoreValue@details_abi@wil@@CAJPEAXPEAJ@Z
+ *     ?Return_GetLastError@in1diag3@details@wil@@YAJPEAXIPEBD@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?StringCchCatW@@YAJPEAG_KPEBG@Z
+ *     ?StringCchCopyW@@YAJPEAG_KPEBG@Z
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall wil::details_abi::SemaphoreValue::TryGetValueInternal(
+        size_t *a1,
+        __int64 a2,
+        unsigned __int64 *a3,
+        bool *a4)
+{
+  unsigned int LastError; // ebx
+  wil::details *v6; // rax
+  __int64 v7; // rdx
+  const char *v8; // r9
+  int ValueFromSemaphore; // eax
+  int v10; // edi
+  wil::details *v11; // rax
+  const char *v12; // r9
+  void *v13; // rdx
+  int v14; // eax
+  void *v15; // rdx
+  void *v16; // rdx
+  int v18; // [rsp+20h] [rbp-E0h] BYREF
+  int v19; // [rsp+24h] [rbp-DCh] BYREF
+  wil::details *v20; // [rsp+28h] [rbp-D8h] BYREF
+  wil::details *v21; // [rsp+30h] [rbp-D0h] BYREF
+  WCHAR Name[264]; // [rsp+40h] [rbp-C0h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+278h] [rbp+178h]
+
+  LastError = 0;
+  *a3 = 0LL;
+  StringCchCopyW(Name, 0x104uLL, a1);
+  StringCchCatW(Name, 260LL, L"_p0");
+  v6 = (wil::details *)OpenSemaphoreW(0x1F0003u, 0, Name);
+  v21 = v6;
+  if ( v6 )
+  {
+    v19 = 0;
+    v18 = 0;
+    ValueFromSemaphore = wil::details_abi::SemaphoreValue::GetValueFromSemaphore(v6, &v19);
+    v10 = ValueFromSemaphore;
+    if ( ValueFromSemaphore >= 0 )
+    {
+      StringCchCatW(Name, 260LL, L"h");
+      v11 = (wil::details *)OpenSemaphoreW(0x1F0003u, 0, Name);
+      v20 = v11;
+      if ( !v11 )
+      {
+        LastError = wil::details::in1diag3::Return_GetLastError(retaddr, (void *)0xD9, (__int64)"wil", v12);
+        __1__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__QEAA_XZ(
+          &v20,
+          v13);
+        goto LABEL_12;
+      }
+      v14 = wil::details_abi::SemaphoreValue::GetValueFromSemaphore(v11, &v18);
+      v10 = v14;
+      if ( v14 >= 0 )
+      {
+        __1__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__QEAA_XZ(
+          &v20,
+          v15);
+        v7 = (__int64)v18 << 31;
+        *a3 = v7 | v19;
+        goto LABEL_12;
+      }
+      wil::details::in1diag3::Return_Hr(retaddr, 219LL, (__int64)"wil", (const char *)(unsigned int)v14);
+      __1__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__QEAA_XZ(
+        &v20,
+        v16);
+    }
+    else
+    {
+      wil::details::in1diag3::Return_Hr(retaddr, 211LL, (__int64)"wil", (const char *)(unsigned int)ValueFromSemaphore);
+    }
+    LastError = v10;
+  }
+  else if ( GetLastError() != 2 )
+  {
+    LastError = wil::details::in1diag3::Return_GetLastError(retaddr, (void *)0xCD, (__int64)"wil", v8);
+  }
+LABEL_12:
+  __1__unique_storage_U__resource_policy_PEAXP6AXPEAX__E_1_CloseHandle_details_wil__YAX0_ZU__integral_constant__K_0A__wistd__PEAXPEAX_0A___T_details_wil___details_wil__QEAA_XZ(
+    &v21,
+    (void *)v7);
+  return LastError;
+}

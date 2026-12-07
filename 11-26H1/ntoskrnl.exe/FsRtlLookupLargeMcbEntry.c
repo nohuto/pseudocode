@@ -1,0 +1,31 @@
+/*
+ * XREFs of FsRtlLookupLargeMcbEntry
+ * Callers:
+ *     FsRtlLookupMcbEntry
+ * Callees:
+ *     ExAcquireFastMutex
+ *     FsRtlLookupBaseMcbEntry
+ *     KeReleaseGuardedMutex
+ */
+
+BOOLEAN __stdcall FsRtlLookupLargeMcbEntry(
+        PLARGE_MCB Mcb,
+        LONGLONG Vbn,
+        PLONGLONG Lbn,
+        PLONGLONG SectorCountFromLbn,
+        PLONGLONG StartingLbn,
+        PLONGLONG SectorCountFromStartingLbn,
+        PULONG Index)
+{
+  ExAcquireFastMutex(Mcb->GuardedMutex);
+  LOBYTE(SectorCountFromLbn) = FsRtlLookupBaseMcbEntry(
+                                 &Mcb->BaseMcb,
+                                 Vbn,
+                                 Lbn,
+                                 SectorCountFromLbn,
+                                 StartingLbn,
+                                 SectorCountFromStartingLbn,
+                                 Index);
+  KeReleaseGuardedMutex(Mcb->GuardedMutex);
+  return (unsigned __int8)SectorCountFromLbn;
+}

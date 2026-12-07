@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?HampSystemOpenKey@@YAJPEAUHKEY__@@PEBGKPEAPEAU1@@Z
+ * Callers:
+ *     ?HampUtilQueryDesktopWindowCloseTimeout@@YAXPEAK@Z
+ *     ?HampUtilQueryQuiesceTimeouts@@YAXPEAK0@Z
+ *     ?HampUtilQueryTerminateTimeouts@@YAXPEAK00@Z
+ *     ?InitResourcesFromRegisteredDlls@ResourceManager@ExecutionModel@@QEAAJXZ
+ *     ?RmpGetResourceManagerRegistryOverrides@@YAJPEAU_RM_RUNTIME_CONFIGURATION@@0@Z
+ * Callees:
+ *     <none>
+ */
+
+LSTATUS __fastcall HampSystemOpenKey(HKEY a1, const unsigned __int16 *a2, REGSAM a3, HKEY *phkResult)
+{
+  LSTATUS result; // eax
+
+  result = RegOpenKeyExW(a1, a2, 0, a3, phkResult);
+  if ( result > 0 )
+  {
+    return (unsigned __int16)result | 0xC0070000;
+  }
+  return result;
+}

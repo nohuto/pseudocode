@@ -1,0 +1,14 @@
+/*
+ * XREFs of _winrt::Windows::Internal::Shell::implementation::DashboardManager::perform_delayed_initialization_::_1_::dtor$8
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$TypedEventHandler@UIInspectable@Foundation@Windows@winrt@@Uhstring@4@@Foundation@Windows@winrt@@QEAA@XZ
+ */
+
+void __fastcall winrt::Windows::Internal::Shell::implementation::DashboardManager::perform_delayed_initialization_::_1_::dtor_8(
+        __int64 a1,
+        __int64 a2)
+{
+  winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Foundation::IInspectable,winrt::hstring>::~TypedEventHandler<winrt::Windows::Foundation::IInspectable,winrt::hstring>((winrt::Windows::Foundation::IUnknown *)(a2 + 120));
+}

@@ -1,0 +1,64 @@
+/*
+ * XREFs of ??$AsIID@V?$RuntimeClassImpl@U?$RuntimeClassFlags@$02@WRL@Microsoft@@$00$00$0A@UICustomProperty@Data@Xaml@UI@Windows@@UINotifiableProperty@@@Details@WRL@Microsoft@@@?$RuntimeClassBaseT@$02@Details@WRL@Microsoft@@KAJPEAV?$RuntimeClassImpl@U?$RuntimeClassFlags@$02@WRL@Microsoft@@$00$00$0A@UICustomProperty@Data@Xaml@UI@Windows@@UINotifiableProperty@@@123@AEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     ?QueryInterface@?$RuntimeClassImpl@U?$RuntimeClassFlags@$02@WRL@Microsoft@@$00$00$0A@UICustomProperty@Data@Xaml@UI@Windows@@UINotifiableProperty@@@Details@WRL@Microsoft@@UEAAJAEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     InlineIsEqualGUID
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::RuntimeClassBaseT<3>::AsIID<Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,Windows::UI::Xaml::Data::ICustomProperty,INotifiableProperty>>(
+        __int64 a1,
+        _DWORD *a2,
+        _QWORD *a3)
+{
+  _DWORD *v3; // rcx
+  _QWORD *v4; // r8
+  __int64 v5; // r9
+  _DWORD *v6; // rcx
+  _DWORD *v7; // rcx
+  _QWORD *v8; // r8
+  __int64 v9; // r9
+  int v10; // ebx
+  _DWORD *v11; // rcx
+  __int64 v12; // r9
+  _QWORD *v13; // r8
+  __int64 v14; // r9
+
+  *a3 = 0LL;
+  if ( !InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a3, a1)
+    && !InlineIsEqualGUID(v3, &GUID_af86e2e0_b12d_4c6a_9c5a_d7aa65101e90) )
+  {
+    if ( !InlineIsEqualGUID(v6, &GUID_30da92c0_23e8_42a0_ae7c_734a0e5d2782) )
+    {
+      if ( !InlineIsEqualGUID(v7, &GUID_00000038_0000_0000_c000_000000000046) )
+      {
+        if ( InlineIsEqualGUID(v11, &GUID_203fae0d_e1ac_4edd_ac1f_685221e2e178) )
+        {
+          v9 = v14 + 16;
+          *v13 = v9;
+          v10 = 0;
+        }
+        else
+        {
+          v10 = -2147467262;
+          v9 = 0LL;
+        }
+        if ( v10 < 0 )
+        {
+          return (unsigned int)v10;
+        }
+        goto LABEL_11;
+      }
+      v9 = v12 + 8;
+    }
+    *v8 = v9;
+    v10 = 0;
+LABEL_11:
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v9 + 8LL))(v9);
+    return (unsigned int)v10;
+  }
+  *v4 = v5;
+  (*(void (__fastcall **)(__int64))(*(_QWORD *)v5 + 8LL))(v5);
+  return 0LL;
+}

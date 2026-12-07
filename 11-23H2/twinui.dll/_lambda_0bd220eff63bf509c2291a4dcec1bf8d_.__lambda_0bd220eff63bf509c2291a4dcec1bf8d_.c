@@ -1,0 +1,38 @@
+/*
+ * XREFs of _lambda_0bd220eff63bf509c2291a4dcec1bf8d_::__lambda_0bd220eff63bf509c2291a4dcec1bf8d_
+ * Callers:
+ *     ?SetPosition@CDataPersistence@DataPersistence@@UEAAJPEBG0PEAUIOcclusionBasedApplicationViewPosition@@@Z
+ *     Windows::Internal::ComTaskPool::CTaskWrapper__lambda_0bd220eff63bf509c2291a4dcec1bf8d__const_&_::_scalar_deleting_destructor_
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall lambda_0bd220eff63bf509c2291a4dcec1bf8d_::__lambda_0bd220eff63bf509c2291a4dcec1bf8d_(__int64 *a1)
+{
+  __int64 result; // rax
+  __int64 v3; // rcx
+  __int64 v4; // rcx
+  __int64 v5; // rcx
+
+  result = Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(a1 + 3);
+  v3 = a1[2];
+  if ( v3 )
+  {
+    a1[2] = 0LL;
+    result = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v3 + 16LL))(v3);
+  }
+  v4 = a1[1];
+  if ( v4 )
+  {
+    a1[1] = 0LL;
+    result = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v4 + 16LL))(v4);
+  }
+  v5 = *a1;
+  if ( *a1 )
+  {
+    *a1 = 0LL;
+    return (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v5 + 16LL))(v5);
+  }
+  return result;
+}

@@ -1,0 +1,115 @@
+/*
+ * XREFs of HUBPDO_PublishBillboardDetails
+ * Callers:
+ *     HUBPDO_EvtDeviceWdmIrpPnPPowerPreprocess
+ * Callees:
+ *     _guard_dispatch_icall
+ *     HUBFDO_CreateDeviceInterfaceForBillboard
+ *     WPP_RECORDER_SF_d
+ */
+
+void __fastcall HUBPDO_PublishBillboardDetails(__int64 a1)
+{
+  __int64 v2; // rax
+  __int64 v3; // rbx
+  __int64 v4; // r12
+  __int64 v5; // rsi
+  ULONG v6; // r14d
+  _BYTE *Pool2; // rax
+  _WORD *v8; // rdi
+  __int64 i; // r10
+  int DeviceInterfaceForBillboard; // edx
+  USHORT v11; // r9
+  NTSTATUS updated; // r8d
+  WNF_CHANGE_STAMP MatchingChangeStamp[2]; // [rsp+28h] [rbp-48h]
+  RTL_BITMAP BitMapHeader; // [rsp+40h] [rbp-30h] BYREF
+  _QWORD v15[2]; // [rsp+50h] [rbp-20h] BYREF
+  __int64 v16; // [rsp+60h] [rbp-10h]
+
+  LODWORD(BitMapHeader.Buffer) = 0;
+  *(_QWORD *)&BitMapHeader.SizeOfBitMap = 0LL;
+  HIDWORD(v15[0]) = 0;
+  LODWORD(v16) = 0;
+  v2 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64))(WdfFunctions_01015 + 1632))(WdfDriverGlobals, a1);
+  v3 = *(_QWORD *)(a1 + 24);
+  v4 = v2;
+  v5 = **(_QWORD **)(v3 + 2656);
+  v6 = 8 * *(unsigned __int8 *)(v5 + 4) + 4;
+  Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, v6, 'd3HU');
+  v8 = Pool2;
+  if ( Pool2 )
+  {
+    *Pool2 = *(_BYTE *)(v5 + 4);
+    Pool2[1] = *(_BYTE *)(v5 + 5);
+    RtlInitializeBitMap(&BitMapHeader, (PULONG)(v5 + 8), 0x20u);
+    for ( i = 0LL; (unsigned int)i < *(unsigned __int8 *)(v5 + 4); i = (unsigned int)(i + 1) )
+    {
+      v8[4 * i + 2] = *(_WORD *)(v5 + 4 * i + 44);
+      LOBYTE(v8[4 * i + 3]) = *(_BYTE *)(v5 + 4 * i + 46);
+      *(_DWORD *)&v8[4 * i + 4] = _bittest64((const signed __int64 *)BitMapHeader.Buffer, (unsigned int)(2 * i)) | (2 * _bittest64((const signed __int64 *)BitMapHeader.Buffer, (unsigned int)(2 * i + 1)));
+    }
+    v15[1] = &DEVPKEY_Device_UsbBillboardInfo;
+    v15[0] = 24LL;
+    v16 = 0LL;
+    DeviceInterfaceForBillboard = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, __int64, _QWORD *, __int64, ULONG, _WORD *))(WdfFunctions_01015 + 3480))(
+                                    WdfDriverGlobals,
+                                    v4,
+                                    v15,
+                                    4099LL,
+                                    v6,
+                                    v8);
+    if ( DeviceInterfaceForBillboard >= 0 )
+    {
+      DeviceInterfaceForBillboard = HUBFDO_CreateDeviceInterfaceForBillboard(
+                                      *(_QWORD *)v3,
+                                      *(_WORD *)(a1 + 48),
+                                      (_QWORD *)(v3 + 2664),
+                                      (_BYTE *)(v3 + 2672),
+                                      v6,
+                                      v8);
+      if ( DeviceInterfaceForBillboard >= 0 )
+      {
+        updated = ZwUpdateWnfStateData(&WNF_USB_BILLBOARD_CHANGE, 0LL, 0, 0LL, 0LL, 0, 0);
+        if ( updated >= 0 || WPP_RECORDER_INITIALIZED == (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+        {
+          goto LABEL_17;
+        }
+        v11 = 100;
+        MatchingChangeStamp[0] = updated;
+        goto LABEL_16;
+      }
+      if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+      {
+        v11 = 99;
+        goto LABEL_9;
+      }
+    }
+    else if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      v11 = 98;
+LABEL_9:
+      MatchingChangeStamp[0] = DeviceInterfaceForBillboard;
+LABEL_16:
+      WPP_RECORDER_SF_d(
+        *(PVOID *)(*(_QWORD *)(v3 + 8) + 1432LL),
+        2u,
+        2u,
+        v11,
+        &WPP_1dc337549dc53f1386c4060ffabeb26a_Traceguids,
+        *(_QWORD *)MatchingChangeStamp);
+    }
+LABEL_17:
+    ExFreePoolWithTag(v8, 'd3HU');
+    return;
+  }
+  if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  {
+    WPP_RECORDER_SF_d(
+      *(PVOID *)(*(_QWORD *)(v3 + 8) + 1432LL),
+      2u,
+      2u,
+      0x61u,
+      &WPP_1dc337549dc53f1386c4060ffabeb26a_Traceguids,
+      v6);
+  }
+}

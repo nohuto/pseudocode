@@ -1,0 +1,43 @@
+/*
+ * XREFs of wil_details_UpdateFeatureConfiguredStates
+ * Callers:
+ *     wil_details_ReevaluateOnFeatureConfigurationChange
+ * Callees:
+ *     __security_check_cookie
+ *     wil_details_BuildFeatureStateCacheFromQueryResults
+ *     wil_details_FeatureDescriptors_SkipPadding
+ */
+
+const wil_details_FeatureDescriptor *wil_details_UpdateFeatureConfiguredStates()
+{
+  const wil_details_FeatureDescriptor *i; // rcx
+  RTL_FEATURE_ID featureId; // ecx
+  NTSTATUS v2; // eax
+  const wil_details_FeatureDescriptor *result; // rax
+  volatile signed __int32 **v4; // rbx
+  wil_details_FeatureStateCache update; // [rsp+20h] [rbp-38h] BYREF
+  unsigned __int64 changeStamp; // [rsp+28h] [rbp-30h] BYREF
+  _RTL_FEATURE_CONFIGURATION featureConfiguration; // [rsp+30h] [rbp-28h] BYREF
+
+  for ( i = wil_details_featureDescriptors_a; ; i = (const wil_details_FeatureDescriptor *)(v4 + 7) )
+  {
+    result = wil_details_FeatureDescriptors_SkipPadding(i);
+    v4 = (volatile signed __int32 **)result;
+    if ( !result )
+    {
+      break;
+    }
+    if ( !result->isAlwaysDisabled && !result->isAlwaysEnabled && !result->changeTime )
+    {
+      featureId = result->featureId;
+      *(_QWORD *)&featureConfiguration.FeatureId = 0LL;
+      featureConfiguration.VariantPayload = 0;
+      changeStamp = 0LL;
+      v2 = RtlQueryFeatureConfiguration(featureId, RtlFeatureConfigurationRuntime, &changeStamp, &featureConfiguration);
+      update.exchange64 = 0LL;
+      wil_details_BuildFeatureStateCacheFromQueryResults(v2, &featureConfiguration, &update);
+      _InterlockedXor(*v4, (LOWORD(update.exchange64) ^ (unsigned __int16)**v4) & 0xF80);
+    }
+  }
+  return result;
+}

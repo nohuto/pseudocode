@@ -1,0 +1,56 @@
+/*
+ * XREFs of ?_OnMouseUp@CEdgeUiInput@@AEAAXUtagPOINT@@@Z
+ * Callers:
+ *     ?_WndProc@CEdgeUiInput@@AEAA_JI_K_J_N@Z
+ *     ?TouchEdgeGripperPressed@CEdgeUiInput@@UEAAJIUtagPOINT@@@Z
+ * Callees:
+ *     ??$As@UIEdgeUiInputCallback@@@?$ComPtr@UIUnknown@@@WRL@Microsoft@@QEBAJV?$ComPtrRef@V?$ComPtr@UIEdgeUiInputCallback@@@WRL@Microsoft@@@Details@12@@Z
+ *     ?_CancelMouseDrag@CEdgeUiInput@@AEAAJXZ
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     McGenEventWrite_EventWriteTransfer
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall CEdgeUiInput::_OnMouseUp(CEdgeUiInput *this, struct tagPOINT a2)
+{
+  __int64 *v3; // rdi
+  __int64 v4; // r8
+  __int64 v5; // [rsp+30h] [rbp-38h] BYREF
+  tagPOINT Point; // [rsp+38h] [rbp-30h] BYREF
+  _EVENT_DATA_DESCRIPTOR v7; // [rsp+40h] [rbp-28h] BYREF
+
+  if ( *((_BYTE *)this + 152) )
+  {
+    v3 = (__int64 *)((char *)this + 112);
+    if ( *((_QWORD *)this + 14) )
+    {
+      *((_BYTE *)this + 152) = 0;
+      Point = a2;
+      ClientToScreen(*((HWND *)this + 18), &Point);
+      (*(void (__fastcall **)(__int64, tagPOINT))(*(_QWORD *)*v3 + 88LL))(*v3, Point);
+      if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
+      {
+        McGenEventWrite_EventWriteTransfer(
+          &MICROSOFT_TWINUI_PUBLISHER_Context,
+          &EdgeUi_Invoke_Continuous_Commit,
+          v4,
+          1u,
+          &v7);
+      }
+      v5 = 0LL;
+      if ( (int)Microsoft::WRL::ComPtr<IUnknown>::As<IEdgeUiInputCallback>(
+                  (__int64 (__fastcall ****)(__int64, _DWORD *, __int64 *, __int64))this + 2,
+                  &v5) >= 0 )
+      {
+        (*(void (__fastcall **)(__int64, unsigned __int64))(*(_QWORD *)v5 + 96LL))(
+          v5,
+          ((unsigned __int64)this + 24) & -(__int64)(this != 0LL));
+      }
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v3);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v5);
+    }
+    CEdgeUiInput::_CancelMouseDrag(this);
+  }
+}

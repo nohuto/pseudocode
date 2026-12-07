@@ -1,0 +1,125 @@
+/*
+ * XREFs of ?IsValidUserAndMachine@@YAJPEBG0@Z
+ * Callers:
+ *     ?_Validate@CPublishedItemsFolder@@AEAAJXZ
+ * Callees:
+ *     ??$GetString@U_tagpropertykey@@@?$CPropertyStoreHelperBase@UIPropertyStore@@@@QEBAJU_tagpropertykey@@PEAPEAG@Z
+ *     ??$GetUInt32@PEBG@?$CPropertyStoreHelperBase@UINamedPropertyStore@@@@QEBAJPEBGPEAK@Z
+ *     ?_MatchUserInPropertyStore@@YA_NAEAVCPropertyStoreHelper@@PEBG@Z
+ *     ?ClearPropertyStore@?$CPropertyStoreHelperBase@UINamedPropertyStore@@@@QEAAXXZ
+ *     ?GetNamedPropertyStoreForComputer@@YAJPEBGPEAPEAUINamedPropertyStore@@@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=4
+__int64 __fastcall IsValidUserAndMachine(const unsigned __int16 *a1, LPCWCH lpString1)
+{
+  __int64 v4; // rdx
+  HRESULT NamedPropertyStoreForComputer; // ebx
+  bool v6; // di
+  unsigned int v7; // ebx
+  __int64 v9; // [rsp+30h] [rbp-29h] BYREF
+  LPCWCH lpString2; // [rsp+38h] [rbp-21h] BYREF
+  PROPERTYKEY v11; // [rsp+40h] [rbp-19h] BYREF
+  __int64 v12; // [rsp+60h] [rbp+7h] BYREF
+  __int64 v13; // [rsp+68h] [rbp+Fh] BYREF
+  __int64 v14; // [rsp+70h] [rbp+17h] BYREF
+  LPVOID ppv; // [rsp+78h] [rbp+1Fh] BYREF
+  LONG v16; // [rsp+80h] [rbp+27h] BYREF
+  struct INamedPropertyStore *v17; // [rsp+88h] [rbp+2Fh] BYREF
+  unsigned int v18; // [rsp+90h] [rbp+37h] BYREF
+
+  v17 = 0LL;
+  CPropertyStoreHelperBase<INamedPropertyStore>::ClearPropertyStore((__int64 *)&v17);
+  NamedPropertyStoreForComputer = GetNamedPropertyStoreForComputer(lpString1, &v17);
+  if ( NamedPropertyStoreForComputer >= 0
+    && (int)CPropertyStoreHelperBase<INamedPropertyStore>::GetUInt32<unsigned short const *>(&v17, v4, &v16) >= 0
+    && (v16 & 0xFFFF0000) >= 0x6020000 )
+  {
+    NamedPropertyStoreForComputer = CoCreateInstance(
+                                      &CLSID_HomeGroupCollection,
+                                      0LL,
+                                      1u,
+                                      &GUID_c042fb2f_bc74_4636_95b1_2bbe308f7391,
+                                      &ppv);
+    if ( NamedPropertyStoreForComputer >= 0 )
+    {
+      NamedPropertyStoreForComputer = (*(__int64 (__fastcall **)(LPVOID, GUID *, __int64 *))(*(_QWORD *)ppv + 48LL))(
+                                        ppv,
+                                        &GUID_b0a10e19_e52b_4038_bbf7_867e5e6a51fb,
+                                        &v13);
+      if ( NamedPropertyStoreForComputer >= 0 )
+      {
+        NamedPropertyStoreForComputer = (*(__int64 (__fastcall **)(__int64, LONG *))(*(_QWORD *)v13 + 24LL))(v13, &v16);
+        if ( NamedPropertyStoreForComputer >= 0 )
+        {
+          if ( (v16 & 0x80u) == 0 )
+          {
+            NamedPropertyStoreForComputer = -2147467259;
+          }
+          else
+          {
+            NamedPropertyStoreForComputer = (*(__int64 (__fastcall **)(__int64, __int64, __int64 *))(*(_QWORD *)v13 + 88LL))(
+                                              v13,
+                                              0xFFFFFFFFLL,
+                                              &v12);
+            if ( NamedPropertyStoreForComputer >= 0 )
+            {
+              NamedPropertyStoreForComputer = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)v12 + 24LL))(
+                                                v12,
+                                                &v18);
+              if ( NamedPropertyStoreForComputer >= 0 )
+              {
+                v6 = 0;
+                v7 = 0;
+                while ( v7 < v18 )
+                {
+                  if ( (*(int (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v12 + 32LL))(
+                         v12,
+                         v7,
+                         &GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99,
+                         &v14) >= 0 )
+                  {
+                    v9 = v14;
+                    if ( v14 )
+                    {
+                      (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 8LL))(v14);
+                    }
+                    if ( _MatchUserInPropertyStore((struct CPropertyStoreHelper *)&v9, a1) )
+                    {
+                      v11 = PKEY_ComputerName;
+                      if ( (int)CPropertyStoreHelperBase<IPropertyStore>::GetString<_tagpropertykey>(
+                                  &v9,
+                                  (__int128 *)&v11,
+                                  (unsigned __int16 **)&lpString2) >= 0 )
+                      {
+                        v6 = CompareStringOrdinal(lpString1, -1, lpString2, -1, 1) == 2;
+                        CoTaskMemFree((LPVOID)lpString2);
+                      }
+                    }
+                    (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 16LL))(v14);
+                    CPropertyStoreHelperBase<INamedPropertyStore>::ClearPropertyStore(&v9);
+                  }
+                  ++v7;
+                  if ( v6 )
+                  {
+                    NamedPropertyStoreForComputer = 0;
+                    goto LABEL_22;
+                  }
+                }
+                NamedPropertyStoreForComputer = -2147024894;
+              }
+LABEL_22:
+              (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 16LL))(v12);
+            }
+          }
+        }
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v13 + 16LL))(v13);
+      }
+      (*(void (__fastcall **)(LPVOID))(*(_QWORD *)ppv + 16LL))(ppv);
+    }
+  }
+  CPropertyStoreHelperBase<INamedPropertyStore>::ClearPropertyStore((__int64 *)&v17);
+  return (unsigned int)NamedPropertyStoreForComputer;
+}

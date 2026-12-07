@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?GetState@CUndoRedoCommand@@UEAAJPEAUIShellItemArray@@HPEAK@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?CanDo@@YAHH@Z
+ */
+
+__int64 __fastcall CUndoRedoCommand::GetState(CUndoRedoCommand *this, struct IShellItemArray *a2, int a3, BOOL *a4)
+{
+  __int64 result; // rax
+  BOOL v6; // ecx
+
+  if ( a3 )
+  {
+    v6 = CanDo(*((_DWORD *)this + 9)) == 0;
+    result = 0LL;
+    *a4 = v6;
+  }
+  else
+  {
+    *a4 = 2;
+    return 2147483658LL;
+  }
+  return result;
+}

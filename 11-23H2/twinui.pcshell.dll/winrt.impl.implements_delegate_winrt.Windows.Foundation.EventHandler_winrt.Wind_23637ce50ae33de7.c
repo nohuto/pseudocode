@@ -1,0 +1,27 @@
+/*
+ * XREFs of winrt::impl::implements_delegate_winrt::Windows::Foundation::EventHandler_winrt::Windows::UI::WindowId___lambda_e22f66c9943d4383c52f9a8ad3733f3b___::Release
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAX_K@Z
+ *     ??Fatomic_ref_count@impl@winrt@@QEAAIXZ
+ *     ?unconditional_release_ref@?$com_ptr@UIGlobalInterfaceTable@impl@winrt@@@winrt@@AEAAXXZ
+ */
+
+__int64 __fastcall winrt::impl::implements_delegate_winrt::Windows::Foundation::EventHandler_winrt::Windows::UI::WindowId___lambda_e22f66c9943d4383c52f9a8ad3733f3b___::Release(
+        void *a1)
+{
+  unsigned int v2; // edi
+
+  v2 = winrt::impl::atomic_ref_count::operator--((volatile signed __int32 *)a1 + 4);
+  if ( !v2 && a1 )
+  {
+    winrt::impl::atomic_ref_count::operator--(&`winrt::get_module_lock'::`2'::s_lock);
+    if ( *((_QWORD *)a1 + 1) )
+    {
+      winrt::com_ptr<winrt::impl::IGlobalInterfaceTable>::unconditional_release_ref((__int64 *)a1 + 1);
+    }
+    operator delete(a1);
+  }
+  return v2;
+}

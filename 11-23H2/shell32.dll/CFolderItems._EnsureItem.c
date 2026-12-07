@@ -1,0 +1,151 @@
+/*
+ * XREFs of ?_EnsureItem@CFolderItems@@MEAAJIPEAPEAU_ITEMID_CHILD@@@Z
+ * Callers:
+ *     ?_EnsureItem@CFolderItems@@MEAAJIPEAPEAU_ITEMID_CHILD@@@Z
+ *     ?_GetUIObjectOf@CFolderItems@@IEAAJAEBU_GUID@@PEAPEAX@Z
+ *     ?get_Count@CFolderItems@@UEAAJPEAJ@Z
+ *     ?InvokeVerbEx@CFolderItems@@UEAAJUtagVARIANT@@0@Z
+ *     ?Item@CFolderItems@@UEAAJUtagVARIANT@@PEAPEAUFolderItem@@@Z
+ *     ?Next@CEnumFolderItems@@UEAAJKPEAUtagVARIANT@@PEAK@Z
+ * Callees:
+ *     ??$SafeRelease@UIEnumIDList@@@@YAXPEAPEAUIEnumIDList@@@Z
+ *     ?_CopyItem@CFolderItems@@IEAA_JIPEFBU_ITEMID_CHILD@@@Z
+ *     ?_EnsureItem@CFolderItems@@MEAAJIPEAPEAU_ITEMID_CHILD@@@Z
+ *     ?_GetHDPA@CFolderItems@@IEAAPEAU_DPA@@XZ
+ *     ?_IncludeItem@CFolderItems@@IEAAHPEAUIShellFolder@@PEAU_ITEMID_CHILD@@@Z
+ *     ?GetObjectSafely@@YAJPEAUIShellFolderView@@PEAPEAU_ITEMID_CHILD@@I@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ *     DPA_GetPtr
+ *     DPA_InsertPtr
+ */
+
+__int64 __fastcall CFolderItems::_EnsureItem(HDPA *this, unsigned int a2, struct _ITEMID_CHILD **a3)
+{
+  unsigned int v6; // esi
+  unsigned int v7; // ebx
+  struct _ITEMID_CHILD *Ptr; // rax
+  HDPA v9; // rcx
+  const ITEMIDLIST **v10; // rcx
+  _QWORD *v11; // r12
+  HDPA v12; // rcx
+  HDPA v13; // rdx
+  HLOCAL hMem; // [rsp+30h] [rbp-30h] BYREF
+  void *ppvOut; // [rsp+38h] [rbp-28h] BYREF
+  struct _ITEMID_CHILD *v17; // [rsp+40h] [rbp-20h] BYREF
+  unsigned int v18; // [rsp+48h] [rbp-18h] BYREF
+
+  v6 = 1;
+  v7 = 0;
+  if ( !CFolderItems::_GetHDPA((CFolderItems *)this) )
+  {
+    return (unsigned int)-2147024882;
+  }
+  Ptr = (struct _ITEMID_CHILD *)DPA_GetPtr(this[11], a2);
+  v17 = Ptr;
+  if ( Ptr )
+  {
+    if ( a3 )
+    {
+      *a3 = Ptr;
+    }
+    return 0;
+  }
+  if ( *((_DWORD *)this + 25) )
+  {
+    return v6;
+  }
+  v9 = this[10];
+  if ( v9
+    && IUnknown_QueryService(
+         *((IUnknown **)v9 + 19),
+         &IID_IFolderView,
+         &GUID_37a378c0_f82d_11ce_ae65_08002b2e1262,
+         &ppvOut) >= 0 )
+  {
+    if ( *((_DWORD *)this + 24) )
+    {
+      hMem = 0LL;
+      if ( (*(int (__fastcall **)(void *, HLOCAL *, unsigned int *))(*(_QWORD *)ppvOut + 136LL))(ppvOut, &hMem, &v18) >= 0 )
+      {
+        v10 = (const ITEMIDLIST **)hMem;
+        if ( hMem )
+        {
+          if ( v18 )
+          {
+            do
+            {
+              CFolderItems::_CopyItem(this, v7, v10[v7]);
+              v10 = (const ITEMIDLIST **)hMem;
+              ++v7;
+            }
+            while ( v7 < v18 );
+          }
+          LocalFree(v10);
+        }
+      }
+      *((_DWORD *)this + 25) = 1;
+    }
+    else if ( (*(int (__fastcall **)(void *, unsigned int *))(*(_QWORD *)ppvOut + 88LL))(ppvOut, &v18) < 0
+           || a2 >= v18
+           || (int)GetObjectSafely((struct IShellFolderView *)ppvOut, &v17) < 0
+           || !CFolderItems::_CopyItem(this, a2, (const ITEMIDLIST *)v17) )
+    {
+      goto LABEL_21;
+    }
+    v6 = CFolderItems::_EnsureItem((CFolderItems *)this, a2, a3);
+LABEL_21:
+    (*(void (__fastcall **)(void *))(*(_QWORD *)ppvOut + 16LL))(ppvOut);
+    return v6;
+  }
+  v11 = this + 13;
+  if ( this[13] )
+  {
+    goto LABEL_33;
+  }
+  v12 = this[10];
+  if ( v12 )
+  {
+    (*(void (__fastcall **)(_QWORD, _QWORD, _QWORD, char *))(**((_QWORD **)v12 + 13) + 32LL))(
+      *((_QWORD *)v12 + 13),
+      0LL,
+      *((unsigned int *)this + 29),
+      (char *)this + 104);
+  }
+  if ( *v11 )
+  {
+LABEL_33:
+    while ( *((_DWORD *)this + 28) <= a2 )
+    {
+      if ( (*(unsigned int (__fastcall **)(_QWORD, __int64, HLOCAL *, _QWORD))(*(_QWORD *)*v11 + 24LL))(
+             *v11,
+             1LL,
+             &hMem,
+             0LL) )
+      {
+        SafeRelease<IEnumIDList>((__int64 *)this + 13);
+        goto LABEL_36;
+      }
+      v13 = this[10];
+      if ( v13
+        && (unsigned int)CFolderItems::_IncludeItem(
+                           (LPCWSTR *)this,
+                           *((struct IShellFolder **)v13 + 13),
+                           (const ITEMIDLIST *)hMem)
+        && DPA_InsertPtr(this[11], 0x7FFFFFFF, hMem) != -1 )
+      {
+        ++*((_DWORD *)this + 28);
+      }
+      else
+      {
+        CoTaskMemFree(hMem);
+      }
+    }
+  }
+  else
+  {
+LABEL_36:
+    *((_DWORD *)this + 25) = 1;
+  }
+  return (unsigned int)CFolderItems::_EnsureItem((CFolderItems *)this, a2, a3);
+}

@@ -1,0 +1,19 @@
+/*
+ * XREFs of NtfsRestartClearBitsInBitMap
+ * Callers:
+ *     DoAction
+ *     NtfsFreeBitmapRun
+ *     NtfsModifyBitsInBitmap
+ * Callees:
+ *     McTemplateU0ppdd_EtwWriteTransfer
+ */
+
+void __fastcall NtfsRestartClearBitsInBitMap(__int64 a1, RTL_BITMAP *a2, ULONG a3, ULONG a4)
+{
+  if ( (!a1 || (*(_DWORD *)(a1 + 16) & 0x100000) == 0)
+    && (Microsoft_Windows_NtfsLog_d5233b3b23e234c335855731ff196a09EnableBits & 4) != 0 )
+  {
+    McTemplateU0ppdd_EtwWriteTransfer(a1, &bitmpsup_c7580, a1, a2, a3, a4);
+  }
+  RtlClearBits(a2, a3, a4);
+}

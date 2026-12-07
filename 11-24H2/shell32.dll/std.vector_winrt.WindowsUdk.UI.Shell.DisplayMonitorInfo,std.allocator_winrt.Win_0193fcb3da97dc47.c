@@ -1,0 +1,45 @@
+/*
+ * XREFs of ??$_Reallocate@$0A@@?$vector@UDisplayMonitorInfo@Shell@UI@WindowsUdk@winrt@@V?$allocator@UDisplayMonitorInfo@Shell@UI@WindowsUdk@winrt@@@std@@@std@@AEAAXAEA_K@Z
+ * Callers:
+ *     ?GetDisplayMonitorInfoForMonitors@@YA?AV?$vector@UDisplayMonitorInfo@Shell@UI@WindowsUdk@winrt@@V?$allocator@UDisplayMonitorInfo@Shell@UI@WindowsUdk@winrt@@@std@@@std@@AEBV?$unordered_set@PEAUHMONITOR__@@U?$hash@PEAUHMONITOR__@@@std@@U?$equal_to@PEAUHMONITOR__@@@3@V?$allocator@PEAUHMONITOR__@@@3@@2@@Z
+ * Callees:
+ *     ??$_Allocate@$0BA@U_Default_allocate_traits@std@@$0A@@std@@YAPEAX_K@Z
+ *     ??$_Get_size_of_n@$07@std@@YA_K_K@Z
+ *     ??$_Uninitialized_move@PEAUDisplayMonitorInfo@Shell@UI@WindowsUdk@winrt@@V?$allocator@UDisplayMonitorInfo@Shell@UI@WindowsUdk@winrt@@@std@@@std@@YAPEAUDisplayMonitorInfo@Shell@UI@WindowsUdk@winrt@@QEAU12345@0PEAU12345@AEAV?$allocator@UDisplayMonitorInfo@Shell@UI@WindowsUdk@winrt@@@0@@Z
+ *     ?_Change_array@?$vector@UDisplayMonitorInfo@Shell@UI@WindowsUdk@winrt@@V?$allocator@UDisplayMonitorInfo@Shell@UI@WindowsUdk@winrt@@@std@@@std@@AEAAXQEAUDisplayMonitorInfo@Shell@UI@WindowsUdk@winrt@@_K1@Z
+ */
+
+__int64 __fastcall std::vector<winrt::WindowsUdk::UI::Shell::DisplayMonitorInfo>::_Reallocate<0>(
+        __int64 **a1,
+        unsigned __int64 *a2)
+{
+  __int64 v4; // rdi
+  SIZE_T size_of; // rax
+  winrt::Windows::UI::Composition::ICompositionEffectFactory *v6; // rax
+  winrt::Windows::UI::Composition::ICompositionEffectFactory *v7; // rsi
+  __int64 v8; // r9
+  __int64 v9; // r8
+  __int64 v10; // rdx
+  __int64 v11; // rcx
+  char *v13; // [rsp+40h] [rbp+8h]
+
+  v4 = a1[1] - *a1;
+  size_of = std::_Get_size_of_n<8>(*a2);
+  v6 = (winrt::Windows::UI::Composition::ICompositionEffectFactory *)std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
+  v7 = v6;
+  v13 = (char *)v6;
+  try
+  {
+    std::_Uninitialized_move<winrt::WindowsUdk::UI::Shell::DisplayMonitorInfo *>(*a1, a1[1], v6);
+    v8 = *a2;
+    v9 = v4;
+    v10 = (__int64)v7;
+    v11 = (__int64)a1;
+  }
+  catch ( ... )
+  {
+    std::_Deallocate<16,0>(v13, (const struct std::nothrow_t *)(8 * *a2));
+    throw;
+  }
+  return std::vector<winrt::WindowsUdk::UI::Shell::DisplayMonitorInfo>::_Change_array(v11, v10, v9, v8);
+}

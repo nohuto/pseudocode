@@ -1,0 +1,40 @@
+/*
+ * XREFs of XmSegmentOffset
+ * Callers:
+ *     <none>
+ * Callees:
+ *     XmGetLongImmediate
+ *     XmGetOffsetAddress
+ *     XmGetWordImmediate
+ *     XmSetDataType
+ *     XmSetSourceValue
+ */
+
+__int64 __fastcall XmSegmentOffset(__int64 a1)
+{
+  unsigned int LongImmediate; // eax
+  int *OffsetAddress; // rax
+  __int64 v4; // rdx
+  int *v5; // r8
+
+  XmSetDataType(a1);
+  if ( *(_BYTE *)(a1 + 137) )
+  {
+    LongImmediate = XmGetLongImmediate(a1);
+  }
+  else
+  {
+    LongImmediate = (unsigned __int16)XmGetWordImmediate(a1);
+  }
+  OffsetAddress = XmGetOffsetAddress(a1, LongImmediate);
+  v4 = a1 + 24;
+  v5 = OffsetAddress;
+  if ( (*(_DWORD *)(a1 + 112) & 2) != 0 )
+  {
+    OffsetAddress = (int *)(a1 + 24);
+    v4 = (__int64)v5;
+  }
+  *(_QWORD *)(a1 + 88) = v4;
+  XmSetSourceValue(a1, (unsigned __int16 *)OffsetAddress, v5);
+  return 1LL;
+}

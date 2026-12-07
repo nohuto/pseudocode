@@ -1,0 +1,32 @@
+/*
+ * XREFs of ?OnEndAnimationClock@CAnimationClockCoordinator@@QEAAJU_GUID@@@Z
+ * Callers:
+ *     ?_OnEndAnimationClock@CAnimationScheduler@@AEAAJU_GUID@@@Z
+ *     ?ProcessSyncDwmMessage@CWindowList@@UEAAJW4DWMCMD@@PEAXI_NKPEBU_REMOTE_PORT_VIEW@@PEAJPEAI@Z
+ * Callees:
+ *     ?End@CAnimationClock@@QEAAJXZ
+ *     ?GetAnimationClock@CAnimationClockCoordinator@@QEAAJU_GUID@@PEAPEAVCAnimationClock@@@Z
+ *     ?Release@CBaseObject@@QEAAKXZ
+ */
+
+__int64 __fastcall CAnimationClockCoordinator::OnEndAnimationClock(CAnimationClockCoordinator *this, struct _GUID *a2)
+{
+  struct _GUID v2; // xmm0
+  int AnimationClock; // edi
+  struct _GUID v5; // [rsp+20h] [rbp-18h] BYREF
+  CBaseObject *v6; // [rsp+48h] [rbp+10h] BYREF
+
+  v2 = *a2;
+  v6 = 0LL;
+  v5 = v2;
+  AnimationClock = CAnimationClockCoordinator::GetAnimationClock(this, &v5, &v6);
+  if ( AnimationClock >= 0 )
+  {
+    AnimationClock = CAnimationClock::End(v6);
+    if ( v6 )
+    {
+      CBaseObject::Release(v6);
+    }
+  }
+  return (unsigned int)AnimationClock;
+}

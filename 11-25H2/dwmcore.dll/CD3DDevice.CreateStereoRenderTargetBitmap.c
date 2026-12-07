@@ -1,0 +1,46 @@
+/*
+ * XREFs of ?CreateStereoRenderTargetBitmap@CD3DDevice@@QEAAJPEAUID3D11Texture2D@@W4DXGI_ALPHA_MODE@@W4DXGI_COLOR_SPACE_TYPE@@VDisplayId@@MPEAPEAVIStereoRenderTargetBitmap@@@Z
+ * Callers:
+ *     ?CreateRenderTargetForFrameBuffer@CCaptureRenderTarget@@IEAAJXZ
+ * Callees:
+ *     ??1?$com_ptr_t@UID3D11Resource@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ
+ *     ?Create@CStereoRenderTargetBitmap@@SAJPEAVIDeviceTextureTarget@@PEAPEAVIStereoRenderTargetBitmap@@@Z
+ *     ?CreateDeviceTextureTarget@CD3DDevice@@QEAAJPEAUID3D11Texture2D@@W4DXGI_ALPHA_MODE@@W4DXGI_COLOR_SPACE_TYPE@@VDisplayId@@M_NPEAPEAVIDeviceTextureTarget@@@Z
+ *     ?MilInstrumentationCheckHR_MaybeFailFast@@YAXKQEBJIJIPEAX@Z
+ *     ?reset@?$com_ptr_t@UIDXGISwapChain1@@Uerr_returncode_policy@wil@@@wil@@QEAAXXZ
+ */
+
+__int64 __fastcall CD3DDevice::CreateStereoRenderTargetBitmap(
+        __int64 a1,
+        __int64 a2,
+        unsigned int a3,
+        int a4,
+        int a5,
+        int a6,
+        struct IStereoRenderTargetBitmap **a7)
+{
+  signed __int32 DeviceTextureTarget; // eax
+  unsigned __int32 v12; // ebx
+  signed __int32 v13; // eax
+  struct IDeviceTextureTarget *v15[3]; // [rsp+40h] [rbp-18h] BYREF
+
+  v15[0] = 0LL;
+  wil::com_ptr_t<IDXGISwapChain1,wil::err_returncode_policy>::reset((__int64 *)v15);
+  DeviceTextureTarget = CD3DDevice::CreateDeviceTextureTarget(a1, a2, a3, a4, a5, a6, 0, (__int64 *)v15);
+  v12 = DeviceTextureTarget;
+  if ( DeviceTextureTarget < 0 )
+  {
+    MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, DeviceTextureTarget, 0x5CBu, 0LL);
+  }
+  else
+  {
+    v13 = CStereoRenderTargetBitmap::Create(v15[0], a7);
+    v12 = v13;
+    if ( v13 < 0 )
+    {
+      MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v13, 0x5CEu, 0LL);
+    }
+  }
+  wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>((__int64 *)v15);
+  return v12;
+}

@@ -1,0 +1,62 @@
+/*
+ * XREFs of ??0CSurfaceShaderComposer@@IEAA@PEAUID3D11VertexShader@@PEAUID3D11InputLayout@@PEAUID3D11Buffer@@PEAUID3DDeviceContextState@@PEAVCD3DDevice@@PEAVCCompositingShaderCache@@@Z
+ * Callers:
+ *     ?Create@CSurfaceShaderComposer@@SAJPEAVCD3DDevice@@PEAPEAV1@@Z
+ * Callees:
+ *     ??0?$com_ptr_t@UID3D11RasterizerState@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ
+ *     ??0CDirtyRegionAnnotation@@QEAA@XZ
+ *     ??1?$com_ptr_t@UIHolographicFrameProcessor@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+CSurfaceShaderComposer *__fastcall CSurfaceShaderComposer::CSurfaceShaderComposer(
+        CSurfaceShaderComposer *this,
+        struct ID3D11VertexShader *a2,
+        struct ID3D11InputLayout *a3,
+        struct ID3D11Buffer *a4,
+        struct ID3DDeviceContextState *a5,
+        struct CD3DDevice *a6,
+        struct CCompositingShaderCache *a7)
+{
+  CDirtyRegionAnnotation *v11; // rdi
+  __int64 v12; // rbp
+
+  v11 = this;
+  v12 = 7LL;
+  do
+  {
+    --v12;
+    if ( (char *)wil::com_ptr_t<ID3D11RasterizerState,wil::err_returncode_policy>::com_ptr_t<ID3D11RasterizerState,wil::err_returncode_policy> == (char *)CDirtyRegionAnnotation::CDirtyRegionAnnotation )
+    {
+      CDirtyRegionAnnotation::CDirtyRegionAnnotation(v11);
+    }
+    else
+    {
+      wil::com_ptr_t<ID3D11RasterizerState,wil::err_returncode_policy>::com_ptr_t<ID3D11RasterizerState,wil::err_returncode_policy>(v11);
+    }
+    v11 = (CDirtyRegionAnnotation *)((char *)v11 + 8);
+  }
+  while ( v12 );
+  *((_QWORD *)this + 7) = a2;
+  if ( a2 )
+  {
+    ((void (__fastcall *)(struct ID3D11VertexShader *))a2->lpVtbl->AddRef)(a2);
+  }
+  *((_QWORD *)this + 8) = a3;
+  if ( a3 )
+  {
+    ((void (__fastcall *)(struct ID3D11InputLayout *))a3->lpVtbl->AddRef)(a3);
+  }
+  *((_QWORD *)this + 9) = a4;
+  wil::com_ptr_t<IHolographicFrameProcessor,wil::err_returncode_policy>::~com_ptr_t<IHolographicFrameProcessor,wil::err_returncode_policy>((__int64 *)this + 9);
+  *((_QWORD *)this + 10) = a5;
+  if ( a5 )
+  {
+    ((void (__fastcall *)(struct ID3DDeviceContextState *))a5->lpVtbl->AddRef)(a5);
+  }
+  *((_QWORD *)this + 11) = 0LL;
+  *((_DWORD *)this + 24) = 0;
+  *((_QWORD *)this + 13) = a6;
+  *((_QWORD *)this + 14) = a7;
+  return this;
+}

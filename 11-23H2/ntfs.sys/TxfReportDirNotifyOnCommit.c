@@ -1,0 +1,115 @@
+/*
+ * XREFs of TxfReportDirNotifyOnCommit
+ * Callers:
+ *     TxfDeleteIsoNamesForTransaction
+ * Callees:
+ *     NtfsNotifyFilterReportChange
+ *     TxfAllocateFullFilePathForChangeNotify
+ */
+
+void __fastcall TxfReportDirNotifyOnCommit(__int64 a1, __int64 a2, __int64 a3)
+{
+  __int64 v6; // r15
+  __int64 v7; // r8
+  __int16 v8; // r10
+  __int64 v9; // rsi
+  char v10; // cl
+  unsigned __int16 v11; // r14
+  char v12; // dl
+  int v13; // r8d
+  int v14; // edx
+  char v15; // dl
+  int v16; // [rsp+50h] [rbp-48h]
+  __int64 v17; // [rsp+68h] [rbp-30h] BYREF
+  PVOID P; // [rsp+70h] [rbp-28h]
+
+  v6 = *(_QWORD *)(a1 + 48);
+  v7 = *(_QWORD *)(a1 + 64);
+  v8 = *(_WORD *)a3;
+  if ( (*(_WORD *)a3 & 3) == 2 )
+  {
+    v9 = a3;
+  }
+  else if ( (*(_WORD *)a3 & 3) == 1 )
+  {
+    v9 = *(_QWORD *)(a3 + 8);
+  }
+  else
+  {
+    v9 = 0LL;
+  }
+  if ( *(_DWORD *)(*(_QWORD *)(*(_QWORD *)(v7 + 40) + 16LL) + 2436LL) && (v6 || *(_DWORD *)(v7 + 8) == 5) )
+  {
+    v17 = 0LL;
+    P = 0LL;
+    v10 = *(_BYTE *)(a3 + 3) & 7;
+    *(_BYTE *)(a3 + 3) = v10;
+    if ( (*(_DWORD *)(a2 + 16) & 8) != 0 )
+    {
+      *(_BYTE *)(a3 + 3) = v10 & 0xFC;
+      if ( (v8 & 0x20) == 0 )
+      {
+        *(_BYTE *)(a3 + 3) = 0;
+      }
+    }
+    v11 = TxfAllocateFullFilePathForChangeNotify(a1, a3, (__int64)&v17);
+    while ( 1 )
+    {
+      while ( 1 )
+      {
+        v12 = *(_BYTE *)(a3 + 3);
+        if ( !v12 )
+        {
+          if ( P )
+          {
+            ExFreePoolWithTag(P, 0);
+          }
+          return;
+        }
+        v13 = ((*(_DWORD *)(v9 + 92) & 0x10000000) != 0) + 1;
+        if ( (v12 & 1) == 0 )
+        {
+          break;
+        }
+        v15 = v12 & 0xFA;
+        *(_BYTE *)(a3 + 3) = v15;
+        if ( (*(_BYTE *)a3 & 0x20) != 0 )
+        {
+          *(_BYTE *)(a3 + 3) = v15 | 4;
+        }
+        else
+        {
+          v14 = 1;
+LABEL_12:
+          LOBYTE(v16) = 0;
+          NtfsNotifyFilterReportChange(
+            v6,
+            (unsigned __int16 *)&v17,
+            v11,
+            *(_BYTE *)(v9 + 101),
+            v13,
+            v14,
+            0LL,
+            *(_QWORD *)(v6 + 176),
+            a2,
+            (__int64 *)(v9 + 44),
+            v16,
+            (__int64 *)(v9 + 16));
+        }
+      }
+      if ( (v12 & 2) == 0 )
+      {
+        *(_BYTE *)(a3 + 3) = v12 & 0xFB;
+        v14 = 3;
+        v13 = 508;
+        goto LABEL_12;
+      }
+      *(_BYTE *)(a3 + 3) = v12 & 0xF9;
+      if ( (*(_BYTE *)a3 & 0x20) != 0 )
+      {
+        v14 = 2;
+        goto LABEL_12;
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+/*
+ * XREFs of ?AssignPriority@CSpatialAudioTech@@IEBAXW4__MIDL___MIDL_itf_mmdeviceapi_0000_0000_0003@@0IPEAIPEA_N@Z
+ * Callers:
+ *     ?IsTechnologySupported@CSpatialAudioDolbyStereo@@UEBA_NPEAVEffectPack@@PEBUtWAVEFORMATEX@@1KPEAIPEA_NPEAUWAVEFORMATEXTENSIBLE@@@Z
+ *     ?IsTechnologySupported@CSpatialAudioDtsxHeadphones@@UEBA_NPEAVEffectPack@@PEBUtWAVEFORMATEX@@1KPEAIPEA_NPEAUWAVEFORMATEXTENSIBLE@@@Z
+ *     ?IsTechnologySupported@CSpatialAudioMSHRTF@@UEBA_NPEAVEffectPack@@PEBUtWAVEFORMATEX@@1KPEAIPEA_NPEAUWAVEFORMATEXTENSIBLE@@@Z
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop
+ *     IsGetDefaultSpatialRenderingModePresent
+ */
+
+void __fastcall CSpatialAudioTech::AssignPriority(
+        CSpatialAudioTech *this,
+        unsigned int a2,
+        enum __MIDL___MIDL_itf_mmdeviceapi_0000_0000_0003 a3,
+        unsigned int a4,
+        unsigned int *a5,
+        bool *a6)
+{
+  int DefaultSpatialRenderingMode; // ebp
+
+  DefaultSpatialRenderingMode = 0;
+  *a5 = 0;
+  *a6 = 1;
+  if ( IsGetDefaultSpatialRenderingModePresent() )
+  {
+    DefaultSpatialRenderingMode = GetDefaultSpatialRenderingMode(a2);
+  }
+  if ( DefaultSpatialRenderingMode == (*(unsigned int (__fastcall **)(CSpatialAudioTech *))(*(_QWORD *)this + 64LL))(this) )
+  {
+    *a5 = 1;
+  }
+  else if ( DefaultSpatialRenderingMode )
+  {
+    *a6 = 0;
+  }
+  else if ( a2 == a3 || a2 == 5 && a3 == Headphones )
+  {
+    *a5 = a4;
+  }
+}

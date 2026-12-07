@@ -1,0 +1,18 @@
+/*
+ * XREFs of RtlpAbFreeKernelEntry
+ * Callers:
+ *     LdrSetDllDirectory
+ *     RtlpQueueWaitBlockToSRWLock
+ *     RtlTryAcquireSRWLockExclusive
+ * Callees:
+ *     NtSetInformationThread
+ */
+
+NTSTATUS __fastcall RtlpAbFreeKernelEntry(__int64 a1)
+{
+  _QWORD ThreadInformation[3]; // [rsp+20h] [rbp-18h] BYREF
+
+  ThreadInformation[1] = 0LL;
+  ThreadInformation[0] = (signed __int64)(a1 - (unsigned __int64)NtCurrentTeb()->SchedulerSharedDataSlot) >> 3;
+  return NtSetInformationThread((HANDLE)0xFFFFFFFFFFFFFFFELL, ThreadUpdateLockOwnership, ThreadInformation, 0x10u);
+}

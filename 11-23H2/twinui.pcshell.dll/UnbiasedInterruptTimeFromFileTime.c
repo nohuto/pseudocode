@@ -1,0 +1,32 @@
+/*
+ * XREFs of ?UnbiasedInterruptTimeFromFileTime@@YA_KAEBU_FILETIME@@@Z
+ * Callers:
+ *     ?GetLastActivationTimestamp@CWin32ApplicationView@@UEAAJPEA_K@Z
+ *     ?GetLastActivationTimestamp@CWinRTApplicationView@@UEAAJPEA_K@Z
+ * Callees:
+ *     <none>
+ */
+
+ULONGLONG __fastcall UnbiasedInterruptTimeFromFileTime(const struct _FILETIME *a1)
+{
+  unsigned __int64 v1; // rbx
+  ULONGLONG UnbiasedTime; // [rsp+30h] [rbp+8h] BYREF
+  _FILETIME SystemTimeAsFileTime; // [rsp+38h] [rbp+10h] BYREF
+
+  v1 = (unsigned __int64)*a1;
+  GetSystemTimeAsFileTime(&SystemTimeAsFileTime);
+  QueryUnbiasedInterruptTime(&UnbiasedTime);
+  if ( !v1 )
+  {
+    return 0LL;
+  }
+  if ( *(_QWORD *)&SystemTimeAsFileTime < v1 )
+  {
+    return UnbiasedTime;
+  }
+  if ( *(_QWORD *)&SystemTimeAsFileTime - v1 < UnbiasedTime )
+  {
+    return v1 + UnbiasedTime - *(_QWORD *)&SystemTimeAsFileTime;
+  }
+  return 1LL;
+}

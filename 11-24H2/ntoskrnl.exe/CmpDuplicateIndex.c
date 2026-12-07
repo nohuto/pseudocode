@@ -1,0 +1,146 @@
+/*
+ * XREFs of CmpDuplicateIndex
+ * Callers:
+ *     CmpLightWeightDuplicateParentLists
+ *     CmRenameKey
+ * Callees:
+ *     HvDuplicateCell
+ *     HvFreeCell
+ *     HvpGetCellFlat
+ *     HvpGetCellPaged
+ *     HvpReleaseCellFlat
+ *     HvpReleaseCellPaged
+ */
+
+__int64 __fastcall CmpDuplicateIndex(ULONG_PTR BugCheckParameter2, ULONG_PTR a2, int a3, unsigned int *a4)
+{
+  unsigned int v4; // edi
+  unsigned int v7; // esi
+  _DWORD *v8; // r14
+  _WORD *CellFlat; // rax
+  _WORD *v10; // r15
+  int v11; // r13d
+  unsigned int v12; // esi
+  _DWORD *CellPaged; // rax
+  unsigned int i; // r12d
+  _WORD *v15; // rax
+  _WORD *v16; // rsi
+  __int64 v18; // [rsp+30h] [rbp-20h] BYREF
+  unsigned int v19[2]; // [rsp+38h] [rbp-18h] BYREF
+  unsigned int v20[4]; // [rsp+40h] [rbp-10h] BYREF
+  ULONG_PTR BugCheckParameter4; // [rsp+90h] [rbp+40h] BYREF
+  int v22; // [rsp+A0h] [rbp+50h]
+  unsigned int *v23; // [rsp+A8h] [rbp+58h]
+
+  v23 = a4;
+  v22 = a3;
+  v4 = 0;
+  v20[1] = 0;
+  v20[0] = -1;
+  v19[0] = -1;
+  LODWORD(BugCheckParameter4) = -1;
+  v7 = a2;
+  v8 = 0LL;
+  v19[1] = 0;
+  LODWORD(v18) = 0;
+  if ( (*(_BYTE *)(BugCheckParameter2 + 140) & 1) != 0 )
+  {
+    CellFlat = (_WORD *)HvpGetCellFlat(BugCheckParameter2, a2, v20);
+  }
+  else
+  {
+    CellFlat = (_WORD *)HvpGetCellPaged(BugCheckParameter2, a2, (__int64)v20);
+  }
+  v10 = CellFlat;
+  if ( *CellFlat == 26994 )
+  {
+    v11 = HvDuplicateCell(BugCheckParameter2, v7, a3, 0, &BugCheckParameter4);
+    if ( v11 >= 0 )
+    {
+      v12 = BugCheckParameter4;
+      if ( (*(_BYTE *)(BugCheckParameter2 + 140) & 1) != 0 )
+      {
+        CellPaged = (_DWORD *)HvpGetCellFlat(BugCheckParameter2, (unsigned int)BugCheckParameter4, v19);
+      }
+      else
+      {
+        CellPaged = (_DWORD *)HvpGetCellPaged(BugCheckParameter2, BugCheckParameter4, (__int64)v19);
+      }
+      v8 = CellPaged;
+      *CellPaged = 26994;
+      for ( i = 0; i < (unsigned __int16)v10[1]; ++i )
+      {
+        v11 = HvDuplicateCell(BugCheckParameter2, *(unsigned int *)&v10[2 * i + 2], v22, 1, &v18);
+        if ( v11 < 0 )
+        {
+          goto LABEL_16;
+        }
+        v8[i + 1] = v18;
+        ++*((_WORD *)v8 + 1);
+      }
+      goto LABEL_15;
+    }
+LABEL_20:
+    v12 = BugCheckParameter4;
+    goto LABEL_21;
+  }
+  v11 = HvDuplicateCell(BugCheckParameter2, v7, a3, 1, &BugCheckParameter4);
+  if ( v11 < 0 )
+  {
+    goto LABEL_20;
+  }
+  v12 = BugCheckParameter4;
+LABEL_15:
+  *v23 = v12;
+  v12 = -1;
+LABEL_16:
+  if ( v8 )
+  {
+    if ( (*(_BYTE *)(BugCheckParameter2 + 140) & 1) != 0 )
+    {
+      HvpReleaseCellFlat(BugCheckParameter2, (__int64)v19);
+    }
+    else
+    {
+      HvpReleaseCellPaged(BugCheckParameter2, v19);
+    }
+  }
+LABEL_21:
+  if ( (*(_BYTE *)(BugCheckParameter2 + 140) & 1) != 0 )
+  {
+    HvpReleaseCellFlat(BugCheckParameter2, (__int64)v20);
+  }
+  else
+  {
+    HvpReleaseCellPaged(BugCheckParameter2, v20);
+  }
+  if ( v12 != -1 )
+  {
+    if ( (*(_BYTE *)(BugCheckParameter2 + 140) & 1) != 0 )
+    {
+      v15 = (_WORD *)HvpGetCellFlat(BugCheckParameter2, v12, v19);
+    }
+    else
+    {
+      v15 = (_WORD *)HvpGetCellPaged(BugCheckParameter2, v12, (__int64)v19);
+    }
+    v16 = v15;
+    if ( *v15 == 26994 && v15[1] )
+    {
+      do
+      {
+        HvFreeCell(BugCheckParameter2, *(unsigned int *)&v16[2 * v4++ + 2]);
+      }
+      while ( v4 < (unsigned __int16)v16[1] );
+    }
+    if ( (*(_BYTE *)(BugCheckParameter2 + 140) & 1) != 0 )
+    {
+      HvpReleaseCellFlat(BugCheckParameter2, (__int64)v19);
+    }
+    else
+    {
+      HvpReleaseCellPaged(BugCheckParameter2, v19);
+    }
+  }
+  return (unsigned int)v11;
+}

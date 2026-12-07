@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?SetWindowTheme@CStaticPropertyControl@@UEAAJPEBG0@Z
+ * Callers:
+ *     ?SetWindowTheme@CStaticPropertyControl@@W7EAAJPEBG0@Z
+ * Callees:
+ *     ?SetWindowTheme@CPropertyControlBase@@UEAAJPEBG0@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CStaticPropertyControl::SetWindowTheme(HLOCAL *this, char *a2, char *a3)
+{
+  __int64 result; // rax
+  HLOCAL v7; // rcx
+
+  result = CPropertyControlBase::SetWindowTheme(this, a2, a3);
+  if ( (int)result >= 0 )
+  {
+    v7 = this[34];
+    if ( v7 )
+    {
+      return (*(__int64 (__fastcall **)(HLOCAL, char *, char *))(*(_QWORD *)v7 + 40LL))(v7, a2, a3);
+    }
+  }
+  return result;
+}

@@ -1,0 +1,23 @@
+/*
+ * XREFs of ??0?$Win32RawLockedItemNoCleanup@K$0A@@@QEAA@PEAKP6AXPEAX@Z@Z
+ * Callers:
+ *     NtUserSetSysColors
+ * Callees:
+ *     ?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ
+ */
+
+_QWORD *__fastcall Win32RawLockedItemNoCleanup<unsigned long,0>::Win32RawLockedItemNoCleanup<unsigned long,0>(
+        _QWORD *a1,
+        __int64 a2)
+{
+  struct tagTHREADINFO *v4; // rax
+  _QWORD *result; // rax
+
+  v4 = PtiCurrent();
+  *a1 = *((_QWORD *)v4 + 47);
+  *((_QWORD *)v4 + 47) = a1;
+  a1[2] = GreDeleteFastMutex;
+  result = a1;
+  a1[1] = a2;
+  return result;
+}

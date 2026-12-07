@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?IsAnyViewShownInternal@TabTipAdapterPolicy@KeyboardHosting@@AEAA_NXZ
+ * Callers:
+ *     ?HandleEditControlEmbeddedHandwritingViewVisibleSettingChanged@TabTipAdapterPolicy@KeyboardHosting@@UEAAJEPEAW4ShellRequestType@2Shell@Internal@Windows@@@Z
+ *     ?IsAnyViewShown@TabTipAdapterPolicy@KeyboardHosting@@UEAAJPEAE@Z
+ * Callees:
+ *     <none>
+ */
+
+bool __fastcall KeyboardHosting::TabTipAdapterPolicy::IsAnyViewShownInternal(RTL_SRWLOCK *this)
+{
+  RTL_SRWLOCK *v1; // rdi
+  __int64 **Ptr; // rdx
+  __int64 *i; // rax
+  bool v5; // zf
+  bool v6; // bl
+
+  v1 = this + 70;
+  AcquireSRWLockShared(this + 70);
+  Ptr = (__int64 **)this[63].Ptr;
+  for ( i = *Ptr; ; i = (__int64 *)*i )
+  {
+    v5 = Ptr == (__int64 **)i;
+    if ( Ptr == (__int64 **)i )
+    {
+      break;
+    }
+    if ( *((_BYTE *)i + 20) )
+    {
+      v5 = Ptr == (__int64 **)i;
+      break;
+    }
+  }
+  v6 = !v5;
+  if ( v1 )
+  {
+    ReleaseSRWLockShared(v1);
+  }
+  return v6;
+}

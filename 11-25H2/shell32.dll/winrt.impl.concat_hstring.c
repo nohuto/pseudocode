@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?concat_hstring@impl@winrt@@YA?AUhstring@2@AEBV?$basic_string_view@GU?$char_traits@G@std@@@std@@0@Z
+ * Callers:
+ *     ??Hwinrt@@YA?AUhstring@0@AEBU10@0@Z
+ * Callees:
+ *     ?close@?$handle_type@Uhstring_traits@impl@winrt@@@winrt@@QEAAXXZ
+ *     ?precreate_hstring_on_heap@impl@winrt@@YAPEAUshared_hstring_header@12@I@Z
+ *     __security_check_cookie
+ *     memcpy_s_1
+ */
+
+volatile signed __int32 *__fastcall winrt::impl::concat_hstring(volatile signed __int32 *a1, __int64 a2, __int64 a3)
+{
+  winrt::impl *v6; // rcx
+  struct winrt::impl::shared_hstring_header *v7; // rbx
+  volatile signed __int32 *v9; // [rsp+28h] [rbp-30h] BYREF
+
+  v9 = a1;
+  v6 = (winrt::impl *)(unsigned int)(*(_DWORD *)(a3 + 8) + *(_DWORD *)(a2 + 8));
+  if ( (_DWORD)v6 )
+  {
+    v7 = winrt::impl::precreate_hstring_on_heap(v6);
+    memcpy_s_1(*((void *const *)v7 + 2), 2LL * *(_QWORD *)(a2 + 8), *(const void *const *)a2, 2LL * *(_QWORD *)(a2 + 8));
+    memcpy_s_1(
+      (void *const)(*((_QWORD *)v7 + 2) + 2LL * *(_QWORD *)(a2 + 8)),
+      2LL * *(_QWORD *)(a3 + 8),
+      *(const void *const *)a3,
+      2LL * *(_QWORD *)(a3 + 8));
+    v9 = 0LL;
+    *(_QWORD *)a1 = v7;
+    winrt::handle_type<winrt::impl::hstring_traits>::close(&v9);
+  }
+  else
+  {
+    *(_QWORD *)a1 = 0LL;
+    *(_QWORD *)a1 = 0LL;
+  }
+  return a1;
+}

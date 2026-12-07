@@ -1,0 +1,15 @@
+/*
+ * XREFs of WPP_SF_Zq
+ * Callers:
+ *     DriverEntry
+ * Callees:
+ *     _guard_dispatch_icall
+ */
+
+__int64 __fastcall WPP_SF_Zq(__int64 a1)
+{
+  return ((__int64 (__fastcall *)(__int64, __int64, void *))pfnWppTraceMessage)(
+           a1,
+           43LL,
+           &WPP_8f5427380d7633b566e62dbddd286985_Traceguids);
+}

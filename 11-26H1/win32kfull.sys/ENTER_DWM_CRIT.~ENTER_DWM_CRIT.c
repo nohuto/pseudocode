@@ -1,0 +1,12 @@
+/*
+ * XREFs of ??1ENTER_DWM_CRIT@@QEAA@XZ
+ * Callers:
+ *     ?SpDdCreateFullscreenSprite@@YAJAEAVXDCOBJ@@KPEAPEAXPEAPEAUHDC__@@@Z
+ * Callees:
+ *     ??1ENTER_DWM_CRIT_COMMON@@QEAA@XZ
+ */
+
+void __fastcall ENTER_DWM_CRIT::~ENTER_DWM_CRIT(ENTER_DWM_CRIT *this)
+{
+  ENTER_DWM_CRIT_COMMON::~ENTER_DWM_CRIT_COMMON(this);
+}

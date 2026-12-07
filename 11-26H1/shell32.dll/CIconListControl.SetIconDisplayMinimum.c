@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?SetIconDisplayMinimum@CIconListControl@@UEAAXH@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CIconListControl::SetIconDisplayMinimum(CIconListControl *this, int a2)
+{
+  *((_DWORD *)this + 18) = a2;
+  if ( a2 > 0 )
+  {
+    *((_BYTE *)this + 81) = 1;
+  }
+}

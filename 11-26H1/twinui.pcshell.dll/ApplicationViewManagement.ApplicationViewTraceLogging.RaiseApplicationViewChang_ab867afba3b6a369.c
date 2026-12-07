@@ -1,0 +1,132 @@
+/*
+ * XREFs of ??1RaiseApplicationViewChange@ApplicationViewTraceLogging@ApplicationViewManagement@@QEAA@XZ
+ * Callers:
+ *     ?RaiseApplicationViewChanged@CApplicationViewManager@@UEAAJPEAUIApplicationView@@W4APPLICATION_VIEW_CHANGE@@PEAUIUnknown@@@Z
+ *     _CApplicationViewManager::RaiseApplicationViewChanged_::_1_::dtor$0
+ *     CAsyncCallbackWithLambda__lambda_829df63d4f4da6954880c71339f9350f___::_scalar_deleting_destructor_
+ * Callees:
+ *     ??$_tlgWriteActivityAutoStop@$0A@$04@@YAXPEBU_tlgProvider_t@@PEBU_GUID@@@Z
+ *     ??_GRefAndObject@?$shared_object@V?$ActivityData@VApplicationViewManagementLogging@@U_TlgReflectorTag_Param0IsProviderType@@@?$ActivityBase@VApplicationViewManagementLogging@@$0A@$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@@details@wil@@QEAAPEAXI@Z
+ *     ?Provider@ApplicationViewManagementLogging@@SAPEBU_tlgProvider_t@@XZ
+ *     ?SetStopResult@?$ActivityData@VHolographicPositionerProvider@@U_TlgReflectorTag_Param0IsProviderType@@@?$ActivityBase@VHolographicPositionerProvider@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA_NJPEAJ@Z
+ *     ?StopWatching@ThreadFailureCallbackHolder@details@wil@@QEAAXXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall ApplicationViewManagement::ApplicationViewTraceLogging::RaiseApplicationViewChange::~RaiseApplicationViewChange(
+        ApplicationViewManagement::ApplicationViewTraceLogging::RaiseApplicationViewChange *this)
+{
+  char v2; // si
+  RTL_SRWLOCK *v3; // rbx
+  _DWORD *v4; // rcx
+  volatile signed __int32 *v5; // rcx
+  volatile signed __int32 *v6; // rcx
+  RTL_SRWLOCK *v7; // rbx
+  volatile signed __int32 *v8; // rcx
+  void *v9; // rbx
+  HANDLE v10; // rax
+  void *v11; // rcx
+  void *v12; // rcx
+  void *v13; // rbx
+  HANDLE ProcessHeap; // rax
+  int v15; // eax
+  int v16; // edx
+  const struct _tlgProvider_t *v17; // rax
+  int v18; // [rsp+30h] [rbp+8h] BYREF
+
+  *(_QWORD *)this = &ApplicationViewManagement::ApplicationViewTraceLogging::RaiseApplicationViewChange::`vftable';
+  v2 = 1;
+  v3 = (RTL_SRWLOCK *)*((_QWORD *)this + 35);
+  if ( !v3 )
+  {
+    goto LABEL_2;
+  }
+  v7 = v3 + 33;
+  AcquireSRWLockExclusive(v7);
+  v8 = (volatile signed __int32 *)*((_QWORD *)this + 35);
+  if ( !v8 || *v8 != 1 )
+  {
+    v2 = 0;
+    if ( v8 )
+    {
+      if ( _InterlockedExchangeAdd(v8, 0xFFFFFFFF) == 1 )
+      {
+        v12 = (void *)*((_QWORD *)this + 35);
+        if ( v12 )
+        {
+          wil::details::shared_object<wil::ActivityBase<ApplicationViewManagementLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityData<ApplicationViewManagementLogging,_TlgReflectorTag_Param0IsProviderType>>::RefAndObject::`scalar deleting destructor'(v12);
+        }
+      }
+      *((_QWORD *)this + 35) = 0LL;
+    }
+  }
+  if ( v7 )
+  {
+    ReleaseSRWLockExclusive(v7);
+  }
+  if ( v2 )
+  {
+LABEL_2:
+    v4 = (_DWORD *)*((_QWORD *)this + 34);
+    if ( *v4 == 1 )
+    {
+      v15 = v4[22];
+      v18 = v15;
+      v16 = -2147024322;
+      if ( v15 < 0 )
+      {
+        v16 = v15;
+      }
+      wil::ActivityBase<HolographicPositionerProvider,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityData<HolographicPositionerProvider,_TlgReflectorTag_Param0IsProviderType>::SetStopResult(
+        (__int64)v4,
+        v16,
+        &v18);
+      (*(void (__fastcall **)(ApplicationViewManagement::ApplicationViewTraceLogging::RaiseApplicationViewChange *))(*(_QWORD *)this + 8LL))(this);
+    }
+  }
+  if ( *((_DWORD *)this + 78) )
+  {
+    wil::details::ThreadFailureCallbackHolder::StopWatching((ApplicationViewManagement::ApplicationViewTraceLogging::RaiseApplicationViewChange *)((char *)this + 288));
+  }
+  v5 = (volatile signed __int32 *)*((_QWORD *)this + 35);
+  if ( v5 )
+  {
+    if ( _InterlockedExchangeAdd(v5, 0xFFFFFFFF) == 1 )
+    {
+      v11 = (void *)*((_QWORD *)this + 35);
+      if ( v11 )
+      {
+        wil::details::shared_object<wil::ActivityBase<ApplicationViewManagementLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityData<ApplicationViewManagementLogging,_TlgReflectorTag_Param0IsProviderType>>::RefAndObject::`scalar deleting destructor'(v11);
+      }
+    }
+    *((_QWORD *)this + 35) = 0LL;
+  }
+  v6 = (volatile signed __int32 *)*((_QWORD *)this + 30);
+  if ( v6 )
+  {
+    if ( _InterlockedExchangeAdd(v6, 0xFFFFFFFF) == 1 )
+    {
+      v13 = (void *)*((_QWORD *)this + 30);
+      ProcessHeap = GetProcessHeap();
+      HeapFree(ProcessHeap, 0, v13);
+    }
+    *((_QWORD *)this + 30) = 0LL;
+    *((_QWORD *)this + 31) = 0LL;
+  }
+  if ( *((_BYTE *)this + 72) )
+  {
+    v9 = (void *)*((_QWORD *)this + 8);
+    v10 = GetProcessHeap();
+    HeapFree(v10, 0, v9);
+    *((_BYTE *)this + 72) = 0;
+  }
+  *((_QWORD *)this + 8) = 0LL;
+  if ( *((_DWORD *)this + 2) == 1 )
+  {
+    *((_DWORD *)this + 2) = 2;
+    v17 = ApplicationViewManagementLogging::Provider();
+    _tlgWriteActivityAutoStop<0,5>(v17, (const GUID *)this + 1);
+  }
+  *((_DWORD *)this + 2) = 3;
+}

@@ -1,0 +1,61 @@
+/*
+ * XREFs of IpNlpQueryPathInformation
+ * Callers:
+ *     InetQueryPathInfoAf
+ * Callees:
+ *     _guard_dispatch_icall_nop
+ *     IppDereferenceLocalAddress
+ *     IppDereferenceNeighbor
+ *     IppFillPathInformation
+ *     IppGetNextHopFromPath
+ *     IppValidatePath
+ */
+
+__int64 __fastcall IpNlpQueryPathInformation(__int64 a1)
+{
+  _DWORD *v1; // rdi
+  __int64 v3; // rsi
+  _DWORD *v4; // rcx
+  int v5; // ebp
+  __int64 NextHopFromPath; // rax
+  __int64 v7; // rbx
+  __int64 result; // rax
+
+  v1 = *(_DWORD **)a1;
+  v3 = *(_QWORD *)(a1 + 16);
+  IppValidatePath(*(_QWORD *)a1);
+  v4 = *(_DWORD **)(v3 + 112);
+  v5 = v1[7];
+  if ( v4 )
+  {
+    if ( *v4 == 1634496585 )
+    {
+      IppDereferenceLocalAddress((__int64)v4);
+    }
+    else if ( *v4 == 1701736521 )
+    {
+      IppDereferenceNeighbor((__int64)v4);
+    }
+  }
+  NextHopFromPath = IppGetNextHopFromPath((__int64)v1);
+  v7 = NextHopFromPath;
+  if ( NextHopFromPath && *(_DWORD *)NextHopFromPath == 1701736521 )
+  {
+    if ( *(_DWORD *)(*(_QWORD *)(NextHopFromPath + 16) + 88LL) == 1 )
+    {
+      (*(void (__fastcall **)(_DWORD *, _QWORD))(*(_QWORD *)(**(_QWORD **)(NextHopFromPath + 8) + 40LL) + 288LL))(
+        v1,
+        *(_QWORD *)(*(_QWORD *)v1 + 8LL));
+    }
+    else
+    {
+      IppDereferenceNeighbor(NextHopFromPath);
+      v7 = 0LL;
+    }
+  }
+  *(_QWORD *)(v3 + 112) = v7;
+  IppFillPathInformation((__int64)v1, *(_QWORD *)(a1 + 8), v3, (_DWORD *)(a1 + 24));
+  result = 0LL;
+  *(_DWORD *)(v3 + 124) = v5;
+  return result;
+}

@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?ShowSplashScreen@CHostedApplicationActivationManager@@UEAAJXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall CHostedApplicationActivationManager::ShowSplashScreen(CHostedApplicationActivationManager *this)
+{
+  int v2; // ebx
+  __int64 (__fastcall ***v3)(_QWORD, GUID *, __int64 *); // rdi
+  __int64 (__fastcall *v4)(_QWORD, GUID *, __int64 *); // rbx
+  __int64 v6; // [rsp+30h] [rbp+8h] BYREF
+  __int64 v7; // [rsp+38h] [rbp+10h] BYREF
+
+  v2 = 0;
+  if ( !*((_BYTE *)this + 67) )
+  {
+    v6 = 0LL;
+    v3 = (__int64 (__fastcall ***)(_QWORD, GUID *, __int64 *))*((_QWORD *)this + 21);
+    v4 = **v3;
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v6);
+    v2 = v4(v3, &GUID_b53e8611_37c6_47ad_8744_b85076e475d6, &v6);
+    if ( v2 >= 0 )
+    {
+      v2 = (*(__int64 (__fastcall **)(_QWORD, __int64))(**((_QWORD **)this + 18) + 40LL))(*((_QWORD *)this + 18), v6);
+      if ( v2 < 0 && (*(int (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v6 + 24LL))(v6, &v7) >= 0 )
+      {
+        DirectUI::Element::Destroy(v7, 0LL);
+      }
+    }
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v6);
+  }
+  SetEvent(*((HANDLE *)this + 19));
+  return (unsigned int)v2;
+}

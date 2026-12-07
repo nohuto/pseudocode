@@ -1,0 +1,66 @@
+/*
+ * XREFs of ??$_MergeThem@VElementWidthComparer@@@?$CTSimpleArray@PEAVElement@DirectUI@@$0PPPPPPPO@V?$CTPolicyCoTaskMem@PEAVElement@DirectUI@@@@V?$CSimpleArrayStandardCompareHelper@PEAVElement@DirectUI@@@@V?$CSimpleArrayStandardMergeHelper@PEAVElement@DirectUI@@@@@@QEAAXAEBVElementWidthComparer@@_K1@Z
+ * Callers:
+ *     ??$_MergeSort@VElementWidthComparer@@@?$CTSimpleArray@PEAVElement@DirectUI@@$0PPPPPPPO@V?$CTPolicyCoTaskMem@PEAVElement@DirectUI@@@@V?$CSimpleArrayStandardCompareHelper@PEAVElement@DirectUI@@@@V?$CSimpleArrayStandardMergeHelper@PEAVElement@DirectUI@@@@@@QEAAXAEBVElementWidthComparer@@_K1@Z
+ * Callees:
+ *     ?Compare@ElementWidthComparer@@QEBAHAEBQEAVElement@DirectUI@@0@Z
+ *     memcpy_0
+ */
+
+char *__fastcall CTSimpleArray<DirectUI::Element *,4294967294,CTPolicyCoTaskMem<DirectUI::Element *>,CSimpleArrayStandardCompareHelper<DirectUI::Element *>,CSimpleArrayStandardMergeHelper<DirectUI::Element *>>::_MergeThem<ElementWidthComparer>(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        unsigned __int64 a4)
+{
+  unsigned __int64 v4; // rbx
+  char *v6; // rdi
+  ElementWidthComparer *v7; // rcx
+  __int64 v8; // rsi
+  unsigned __int64 v9; // rbp
+  __int64 v10; // rbx
+  struct DirectUI::Element *const *v11; // r13
+  __int64 v12; // r15
+  char *result; // rax
+  unsigned __int64 v14; // [rsp+60h] [rbp+8h]
+  char v15; // [rsp+68h] [rbp+10h]
+
+  v4 = a4 >> 1;
+  v14 = a4 >> 1;
+  v6 = (char *)(*(_QWORD *)a1 + 8 * a3);
+  memcpy_0(*(void **)(a1 + 16), v6, 8 * (a4 >> 1));
+  v8 = 0LL;
+  v9 = v4;
+  v10 = 0LL;
+  v15 = 0;
+  do
+  {
+    v11 = (struct DirectUI::Element *const *)&v6[8 * v9];
+    v12 = 8 * v8;
+    if ( (int)ElementWidthComparer::Compare(v7, (struct DirectUI::Element *const *)(8 * v8 + *(_QWORD *)(a1 + 16)), v11) <= 0 )
+    {
+      result = *(char **)(a1 + 16);
+      ++v8;
+      v7 = *(ElementWidthComparer **)&result[v12];
+      *(_QWORD *)&v6[8 * v10] = v7;
+      if ( v8 == v14 )
+      {
+        return result;
+      }
+    }
+    else
+    {
+      ++v9;
+      *(struct DirectUI::Element **)&v6[8 * v10] = *v11;
+      result = (char *)a4;
+      if ( v9 == a4 )
+      {
+        result = (char *)memcpy_0(&v6[8 * v10 + 8], (const void *)(v12 + *(_QWORD *)(a1 + 16)), 8 * (a4 - (v10 + 1)));
+        v15 = 1;
+      }
+    }
+    ++v10;
+  }
+  while ( !v15 );
+  return result;
+}

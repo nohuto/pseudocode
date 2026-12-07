@@ -1,0 +1,34 @@
+/*
+ * XREFs of ??0FeatureStateManager@details@wil@@QEAA@XZ
+ * Callers:
+ *     wil::details::_dynamic_initializer_for__g_featureStateManager__
+ * Callees:
+ *     ??0SubscriptionList@details_abi@wil@@QEAA@XZ
+ */
+
+wil::details::FeatureStateManager *__fastcall wil::details::FeatureStateManager::FeatureStateManager(
+        wil::details::FeatureStateManager *this)
+{
+  wil::details::FeatureStateManager *result; // rax
+
+  *(_BYTE *)this = 0;
+  *((_QWORD *)this + 1) = "WilStaging_02";
+  *((_QWORD *)this + 2) = 0LL;
+  *((_QWORD *)this + 3) = 0LL;
+  *((_QWORD *)this + 4) = 0LL;
+  *((_QWORD *)this + 5) = 0LL;
+  *((_QWORD *)this + 6) = 0LL;
+  *((_QWORD *)this + 7) = 0LL;
+  *((_WORD *)this + 32) = 0;
+  wil::details_abi::SubscriptionList::SubscriptionList((_RTL_CRITICAL_SECTION *)((char *)this + 72));
+  *((_QWORD *)this + 18) = 0LL;
+  wil::details_abi::SubscriptionList::SubscriptionList((_RTL_CRITICAL_SECTION *)((char *)this + 152));
+  *((_QWORD *)this + 28) = 0LL;
+  result = this;
+  *((_QWORD *)this + 29) = 0LL;
+  *((_QWORD *)this + 30) = 0LL;
+  *((_QWORD *)this + 31) = 0LL;
+  *((_QWORD *)this + 32) = 0LL;
+  *(_BYTE *)this = 1;
+  return result;
+}

@@ -1,0 +1,61 @@
+/*
+ * XREFs of ?Initialize@?$CTypeIsolation@$0BLAAA@$0BLA@@NSInstrumentation@@IEAA_NXZ
+ * Callers:
+ *     ?Initialize@UserTypeIsolationAllocators@@QEAA_NXZ
+ * Callees:
+ *     ?Create@?$CSectionEntry@$0BLAAA@$0BLA@@NSInstrumentation@@SAPEAV12@XZ
+ *     ?PlatformDebugModeEnabled@NSInstrumentation@@YA_NXZ
+ */
+
+char __fastcall NSInstrumentation::CTypeIsolation<110592,432>::Initialize(__int64 a1)
+{
+  _QWORD *Pool2; // rax
+  NSInstrumentation *v3; // rcx
+  _QWORD *v4; // rax
+  _QWORD *v5; // rcx
+  _PAGED_LOOKASIDE_LIST *v6; // rax
+
+  Pool2 = ExAllocatePool2(POOL_FLAG_UNINITIALIZED|POOL_FLAG_PAGED, 8uLL, 'osiU');
+  *(_QWORD *)(a1 + 16) = Pool2;
+  if ( Pool2 )
+  {
+    *Pool2 = 0LL;
+    if ( NSInstrumentation::PlatformDebugModeEnabled(v3) )
+    {
+      *(_BYTE *)(a1 + 36) = 1;
+      v6 = (_PAGED_LOOKASIDE_LIST *)ExAllocatePool2(POOL_FLAG_UNINITIALIZED|POOL_FLAG_NON_PAGED, 0x80uLL, 'osiU');
+      *(_QWORD *)(a1 + 24) = v6;
+      if ( v6 )
+      {
+        ExInitializePagedLookasideList(
+          v6,
+          `NSInstrumentation::CTypeIsolation<909312,3552>::Initialize'::`13'::_lambda_1_::_lambda_invoker_cdecl_<enum _POOL_TYPE,unsigned __int64,unsigned long>,
+          (PFREE_FUNCTION)_lambda_2af9a864ca5eb776d3057466a2e51944_::_lambda_invoker_cdecl_<void *>,
+          0x220u,
+          0x1B0uLL,
+          'osiU',
+          0x100u);
+        return 1;
+      }
+    }
+    else
+    {
+      v4 = NSInstrumentation::CSectionEntry<110592,432>::Create();
+      if ( v4 )
+      {
+        v5 = *(_QWORD **)(a1 + 8);
+        *(_DWORD *)(a1 + 32) = 243;
+        if ( *v5 != a1 )
+        {
+          __fastfail(3u);
+        }
+        *v4 = a1;
+        v4[1] = v5;
+        *v5 = v4;
+        *(_QWORD *)(a1 + 8) = v4;
+        return 1;
+      }
+    }
+  }
+  return 0;
+}

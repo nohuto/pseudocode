@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?_Get_deleter@?$_Ref_count_resource@PEBDVBufferDeleter@cloud_store@wil@@@std@@UEBAPEAXAEBVtype_info@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??8type_info@@QEBA_NAEBV0@@Z
+ */
+
+__int64 __fastcall std::_Ref_count_resource<char const *,wil::cloud_store::BufferDeleter>::_Get_deleter(
+        __int64 a1,
+        __int64 a2)
+{
+  if ( type_info::operator==(a2, (__int64)&wil::cloud_store::BufferDeleter `RTTI Type Descriptor') )
+  {
+    return a1 + 16;
+  }
+  else
+  {
+    return 0LL;
+  }
+}

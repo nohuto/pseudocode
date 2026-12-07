@@ -1,0 +1,12 @@
+/*
+ * XREFs of _UndockedSearchAppExperienceManager::AuditWebSearchExtensions_::_1_::dtor$10
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$value_iterator_data@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@reg@wil@@QEAA@XZ
+ */
+
+void __fastcall UndockedSearchAppExperienceManager::AuditWebSearchExtensions_::_1_::dtor_10(__int64 a1, __int64 a2)
+{
+  wil::reg::value_iterator_data<std::wstring>::~value_iterator_data<std::wstring>(a2 + 240);
+}

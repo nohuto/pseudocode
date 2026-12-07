@@ -1,0 +1,39 @@
+/*
+ * XREFs of xxxDoSyncPaint
+ * Callers:
+ *     xxxEndDeferWindowPosEx
+ *     xxxInternalInvalidate
+ * Callees:
+ *     ?DoQueuedSyncPaint@@YAXPEAUtagWND@@KPEAUtagTHREADINFO@@@Z
+ *     ?PtiCurrent@@YAPEAUtagTHREADINFO@@XZ
+ *     xxxInternalDoSyncPaint
+ */
+
+void __fastcall xxxDoSyncPaint(struct tagWND *a1, unsigned int a2)
+{
+  struct tagWND *v4; // r8
+  __int64 v5; // r9
+  struct tagTHREADINFO *v6; // rax
+
+  v4 = a1;
+  while ( 1 )
+  {
+    v4 = (struct tagWND *)*((_QWORD *)v4 + 13);
+    if ( !v4 )
+    {
+      break;
+    }
+    v5 = *((_QWORD *)v4 + 5);
+    if ( (*(_BYTE *)(v5 + 31) & 2) != 0 )
+    {
+      break;
+    }
+    if ( *(_QWORD *)(v5 + 136) || (*(_BYTE *)(v5 + 17) & 0x10) != 0 )
+    {
+      return;
+    }
+  }
+  v6 = PtiCurrent();
+  DoQueuedSyncPaint(a1, a2, v6);
+  xxxInternalDoSyncPaint(a1, a2);
+}

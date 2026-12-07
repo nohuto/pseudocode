@@ -1,0 +1,48 @@
+/*
+ * XREFs of CActionWidget::Initialize__lambda_be963c1975a55d2891aed7ce4d099891___
+ * Callers:
+ *     ?Initialize@CSettingItemActionWidget@@IEAAJPEAUHWND__@@IPEBG@Z
+ * Callees:
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ?_Initialize@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAJPEBG_K@Z
+ *     ?Attach@?$ComPtr@UICommandInvoker@@@WRL@Microsoft@@QEAAXPEAUICommandInvoker@@@Z
+ */
+
+__int64 __fastcall CActionWidget::Initialize__lambda_be963c1975a55d2891aed7ce4d099891___(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        __int128 *a4)
+{
+  __int64 result; // rax
+  _DWORD *v8; // rax
+  __int128 v9; // xmm0
+
+  if ( !a2 )
+  {
+    return 2147942487LL;
+  }
+  result = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
+             (LPVOID *)(a1 + 8),
+             a2,
+             0xFFFFFFFFFFFFFFFFuLL);
+  if ( (int)result >= 0 )
+  {
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
+      (LPVOID *)(a1 + 32),
+      a3,
+      0xFFFFFFFFFFFFFFFFuLL);
+    v8 = operator new(32LL, (const struct std::nothrow_t *)&std::nothrow);
+    if ( v8 )
+    {
+      v9 = *a4;
+      *(_QWORD *)v8 = &ICommandInvoker::`vftable';
+      *(_QWORD *)v8 = off_1804031D0;
+      v8[2] = 1;
+      *((_OWORD *)v8 + 1) = v9;
+    }
+    Microsoft::WRL::ComPtr<ICommandInvoker>::Attach((ICommandInvoker **)(a1 + 56), (ICommandInvoker *)v8);
+    return *(_QWORD *)(a1 + 56) == 0LL ? 0x8007000E : 0;
+  }
+  return result;
+}

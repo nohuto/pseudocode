@@ -1,0 +1,36 @@
+/*
+ * XREFs of SepAdtOpenRegAndSetupNotification
+ * Callers:
+ *     SepAdtInitializeAuditingOptions
+ * Callees:
+ *     NtNotifyChangeKey
+ *     SepRegOpenKey
+ */
+
+int SepAdtOpenRegAndSetupNotification()
+{
+  int result; // eax
+
+  result = SepRegOpenKey(
+             L"\\Registry\\Machine\\System\\CurrentControlSet\\Control\\Lsa",
+             0x211u,
+             &SepAdtRegNotifyHandle);
+  if ( result >= 0 )
+  {
+    qword_140D16E88 = (__int64)SepAdtRegNotificationCallback;
+    qword_140D16E90 = 0LL;
+    SepAdtLsaRegWatchWorkItem[0] = 0LL;
+    return NtNotifyChangeKey(
+             SepAdtRegNotifyHandle,
+             0LL,
+             (PIO_APC_ROUTINE)SepAdtLsaRegWatchWorkItem,
+             (PVOID)1,
+             &SepAdtIoStatusBlock,
+             5u,
+             0,
+             0LL,
+             0,
+             1u);
+  }
+  return result;
+}

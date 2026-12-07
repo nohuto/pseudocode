@@ -1,0 +1,21 @@
+/*
+ * XREFs of PoDeviceAcquireIrp
+ * Callers:
+ *     IopfCompleteRequest
+ *     PoHandleIrp
+ *     PopIrpWorker
+ * Callees:
+ *     PopDiagTraceDeviceAcquireIrp
+ */
+
+void __fastcall PoDeviceAcquireIrp(__int64 a1, char a2, __int64 a3)
+{
+  if ( (unsigned __int8)(a2 - 2) <= 1u )
+  {
+    if ( a3 )
+    {
+      *(_QWORD *)(*(_QWORD *)(a1 + 72LL * *(char *)(a1 + 66) + 200) + 40LL) = a3;
+      PopDiagTraceDeviceAcquireIrp(a1, a3);
+    }
+  }
+}

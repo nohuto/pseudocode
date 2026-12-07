@@ -1,0 +1,102 @@
+/*
+ * XREFs of DifPoFxPowerControlWrapper
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall_no_overrides
+ *     DifGetAPIThunkContextById
+ *     DifGetReturnAddressForWrappers
+ *     ExAcquireRundownProtection_0
+ *     ExReleaseRundownProtection_0
+ *     memset_0
+ *     PoFxPowerControl
+ */
+
+__int64 __fastcall DifPoFxPowerControlWrapper(
+        POHANDLE a1,
+        const GUID *a2,
+        void *a3,
+        SIZE_T a4,
+        PVOID OutBuffer,
+        SIZE_T OutBufferSize,
+        ULONG_PTR *BytesReturned)
+{
+  __int64 *APIThunkContextById; // rax
+  __int64 *v11; // r14
+  int v12; // ecx
+  PVOID ReturnAddressForWrappers; // rax
+  BOOLEAN v14; // si
+  __int64 *i; // rbx
+  BOOLEAN v16; // di
+  __int64 *j; // rbx
+  _QWORD v19[8]; // [rsp+48h] [rbp-31h] BYREF
+  unsigned int v20; // [rsp+88h] [rbp+Fh]
+  void *retaddr; // [rsp+C0h] [rbp+47h]
+
+  memset_0(v19, 0, 0x48uLL);
+  APIThunkContextById = DifGetAPIThunkContextById(187);
+  v11 = APIThunkContextById;
+  if ( !APIThunkContextById )
+  {
+    goto LABEL_17;
+  }
+  v12 = *((_DWORD *)APIThunkContextById + 3);
+  if ( (v12 & 0x18) != 0 )
+  {
+    ReturnAddressForWrappers = retaddr;
+  }
+  else
+  {
+    if ( (v12 & 4) == 0 )
+    {
+      goto LABEL_7;
+    }
+    ReturnAddressForWrappers = DifGetReturnAddressForWrappers();
+  }
+  v19[0] = ReturnAddressForWrappers;
+LABEL_7:
+  v14 = 0;
+  v19[7] = a1;
+  v19[3] = OutBuffer;
+  v19[2] = OutBufferSize;
+  v19[1] = BytesReturned;
+  v19[6] = a2;
+  v19[5] = a3;
+  v19[4] = a4;
+  if ( !VfDifRunningWithoutReboot && (VfOptionFlags & 0x800) == 0
+    || (v14 = ExAcquireRundownProtection_0(&DifRebootlessRundown)) != 0 )
+  {
+    for ( i = (__int64 *)v11[4]; i != v11 + 4; i = (__int64 *)*i )
+    {
+      if ( i != (__int64 *)16 )
+      {
+        guard_dispatch_icall_no_overrides((__int64)v19);
+      }
+    }
+    if ( v14 )
+    {
+      ExReleaseRundownProtection_0(&DifRebootlessRundown);
+    }
+  }
+LABEL_17:
+  v20 = PoFxPowerControl(a1, a2, a3, a4, OutBuffer, OutBufferSize, BytesReturned);
+  if ( v11 )
+  {
+    if ( (v16 = 0, !VfDifRunningWithoutReboot) && (VfOptionFlags & 0x800) == 0
+      || (v16 = ExAcquireRundownProtection_0(&DifRebootlessRundown)) != 0 )
+    {
+      for ( j = (__int64 *)v11[6]; j != v11 + 6; j = (__int64 *)*j )
+      {
+        if ( j != (__int64 *)16 )
+        {
+          guard_dispatch_icall_no_overrides((__int64)v19);
+        }
+      }
+      if ( v16 )
+      {
+        ExReleaseRundownProtection_0(&DifRebootlessRundown);
+      }
+    }
+  }
+  return v20;
+}

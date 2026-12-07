@@ -1,0 +1,18 @@
+/*
+ * XREFs of ?RequestAddFolderAsync@CStorageLibraryUI@@UEAAJPEAPEAU?$IAsyncOperation@PEAVStorageFolder@Storage@Windows@@@Foundation@Windows@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_StorageLibraryFolderSuggestionsUX@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z
+ */
+
+__int64 __fastcall CStorageLibraryUI::RequestAddFolderAsync(__int64 a1, _QWORD *a2, __int64 a3, int *a4)
+{
+  *a2 = 0LL;
+  wil::details::FeatureImpl<__WilFeatureTraits_Feature_StorageLibraryFolderSuggestionsUX>::ReportUsage(
+    `wil::Feature<__WilFeatureTraits_Feature_StorageLibraryFolderSuggestionsUX>::GetImpl'::`2'::impl,
+    1u,
+    a3,
+    a4);
+  return 2147500033LL;
+}

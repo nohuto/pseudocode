@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?GetValue@CQuickMachineRecoveryAutoRemediation@DataModel@SystemSettings@@UEAA_NXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+bool __fastcall SystemSettings::DataModel::CQuickMachineRecoveryAutoRemediation::GetValue(
+        SystemSettings::DataModel::CQuickMachineRecoveryAutoRemediation *this)
+{
+  return *(_BYTE *)(*(_QWORD *)(*((_QWORD *)this + 11) + 32LL) + 171LL) != 0;
+}

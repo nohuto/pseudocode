@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?s_CreateInstance@CWallpaperCollection@@SAJPEAV?$CRefCountedDPA@V?$CDPAItemIdList@U_ITEMIDLIST_ABSOLUTE@@@@@@PEAPEAV1@@Z
+ * Callers:
+ *     ?GetCandidates@CFileSource@@QEAAJPEBGW4GCF_FLAGS@@PEAHPEAPEAVCWallpaperCollection@@@Z
+ * Callees:
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ */
+
+__int64 __fastcall CWallpaperCollection::s_CreateInstance(__int64 a1, _QWORD *a2)
+{
+  _QWORD *v4; // r8
+  __int64 result; // rax
+
+  v4 = operator new(0x20uLL, (const struct std::nothrow_t *)&std::nothrow);
+  result = 0LL;
+  if ( !v4 )
+  {
+    return 2147942414LL;
+  }
+  *(_DWORD *)v4 = 1;
+  v4[2] = 0LL;
+  *((_DWORD *)v4 + 6) = 0;
+  v4[1] = a1;
+  _InterlockedIncrement((volatile signed __int32 *)(a1 + 8));
+  *a2 = v4;
+  return result;
+}

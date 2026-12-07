@@ -1,0 +1,27 @@
+/*
+ * XREFs of _boost::detail::shared_count::shared_count_char___sfl::detail::array_deleter_char__sfl::detail::allocate_helper_std::allocator_char__char_char____::_1_::catch$2
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _CxxThrowException_0
+ */
+
+void __fastcall __noreturn boost::detail::shared_count::shared_count_char___sfl::detail::array_deleter_char__sfl::detail::allocate_helper_std::allocator_char__char_char____::_1_::catch_2(
+        __int64 a1,
+        __int64 a2)
+{
+  __int64 v2; // rax
+  __int64 *v3; // rcx
+
+  v2 = *(_QWORD *)(a2 + 80);
+  if ( *(_QWORD *)(v2 + 8) )
+  {
+    *(_QWORD *)(v2 + 8) = 0LL;
+  }
+  v3 = *(__int64 **)(a2 + 64);
+  if ( *v3 )
+  {
+    operator delete(*v3);
+  }
+  throw;
+}

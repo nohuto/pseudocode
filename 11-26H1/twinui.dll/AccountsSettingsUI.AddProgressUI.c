@@ -1,0 +1,44 @@
+/*
+ * XREFs of ?AddProgressUI@AccountsSettingsUI@@QEAAJPEBG_N@Z
+ * Callers:
+ *     ?_ShowProgressUI@AccountsSettingsController@@AEAAXXZ
+ * Callees:
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ
+ *     ?DUI_SetDescendentElementText@@YAJPEAVElement@DirectUI@@PEBG1PEAUHINSTANCE__@@@Z
+ *     ?InitializeResMessage@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@QEAAJPEAUHINSTANCE__@@HZZ
+ */
+
+__int64 __fastcall AccountsSettingsUI::AddProgressUI(
+        AccountsSettingsUI *this,
+        const unsigned __int16 *a2,
+        unsigned __int8 a3)
+{
+  int v4; // esi
+  unsigned __int16 v6; // ax
+  struct DirectUI::Element *Descendent; // rdi
+  int v8; // ebx
+  unsigned __int16 *v10[5]; // [rsp+20h] [rbp-28h] BYREF
+
+  v4 = a3;
+  v6 = StrToID((__int64)L"eApplicationPaneProgress");
+  Descendent = (struct DirectUI::Element *)DirectUI::Element::FindDescendent((__int64)this, v6);
+  if ( Descendent )
+  {
+    memset(v10, 0, 24);
+    v8 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::InitializeResMessage(
+           (__int64)v10,
+           &_ImageBase,
+           (unsigned int)(v4 + 11403),
+           a2);
+    if ( v8 >= 0 )
+    {
+      v8 = DUI_SetDescendentElementText(Descendent, L"eApplicationPaneProgressText", v10[0], 0LL);
+    }
+    Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v10);
+  }
+  else
+  {
+    return (unsigned int)-2147467259;
+  }
+  return (unsigned int)v8;
+}

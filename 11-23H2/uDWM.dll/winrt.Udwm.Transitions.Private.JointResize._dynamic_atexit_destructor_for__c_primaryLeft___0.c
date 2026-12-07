@@ -1,0 +1,12 @@
+/*
+ * XREFs of winrt::Udwm::Transitions::Private::JointResize::_dynamic_atexit_destructor_for__c_primaryLeft___0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?close@?$handle_type@Uhstring_traits@impl@winrt@@@winrt@@QEAAXXZ
+ */
+
+void winrt::Udwm::Transitions::Private::JointResize::_dynamic_atexit_destructor_for__c_primaryLeft___0()
+{
+  winrt::handle_type<winrt::impl::hstring_traits>::close(&qword_180148808);
+}

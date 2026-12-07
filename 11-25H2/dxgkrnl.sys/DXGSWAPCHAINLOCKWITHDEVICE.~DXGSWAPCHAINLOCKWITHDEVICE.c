@@ -1,0 +1,21 @@
+/*
+ * XREFs of ??1DXGSWAPCHAINLOCKWITHDEVICE@@QEAA@XZ
+ * Callers:
+ *     DxgkAcquireSwapChain
+ *     DxgkAddSurfaceToSwapChain
+ *     DxgkCreateSwapChain
+ *     DxgkGetSwapChainSurfacePhysicalAddress
+ *     DxgkRemoveSurfaceFromSwapChain
+ *     DxgkUnOrderedPresentSwapChain
+ * Callees:
+ *     ??1COREACCESS@@QEAA@XZ
+ *     ??1DXGPROCESSCOPYPROTECTIONMUTEX@@QEAA@XZ
+ *     ?Release@DXGSWAPCHAINLOCKWITHDEVICE@@QEAAXXZ
+ */
+
+void __fastcall DXGSWAPCHAINLOCKWITHDEVICE::~DXGSWAPCHAINLOCKWITHDEVICE(DXGSWAPCHAINLOCKWITHDEVICE *this)
+{
+  DXGSWAPCHAINLOCKWITHDEVICE::Release(this);
+  COREACCESS::~COREACCESS((DXGSWAPCHAINLOCKWITHDEVICE *)((char *)this + 56));
+  DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGSWAPCHAINLOCKWITHDEVICE *)((char *)this + 24));
+}

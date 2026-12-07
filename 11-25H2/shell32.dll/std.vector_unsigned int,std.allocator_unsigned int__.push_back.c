@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?push_back@?$vector@IV?$allocator@I@std@@@std@@QEAAX$$QEAI@Z
+ * Callers:
+ *     ?GetUnsupportedLogicalViewIdsFromSupportedViewsEnum@@YA?AV?$vector@IV?$allocator@I@std@@@std@@W4SUPPORTS_FOLDER_LOGICAL_VIEW_MODE@@@Z
+ * Callees:
+ *     ??$_Emplace_reallocate@I@?$vector@IV?$allocator@I@std@@@std@@AEAAPEAIQEAI$$QEAI@Z
+ */
+
+char *__fastcall std::vector<unsigned int>::push_back(__int64 a1, _DWORD *a2)
+{
+  _BYTE *v3; // rdx
+  char *result; // rax
+
+  v3 = *(_BYTE **)(a1 + 8);
+  if ( v3 == *(_BYTE **)(a1 + 16) )
+  {
+    return std::vector<unsigned int>::_Emplace_reallocate<unsigned int>(a1, v3, a2);
+  }
+  result = (char *)(unsigned int)*a2;
+  *(_DWORD *)v3 = (_DWORD)result;
+  *(_QWORD *)(a1 + 8) += 4LL;
+  return result;
+}

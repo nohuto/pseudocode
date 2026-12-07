@@ -1,0 +1,107 @@
+/*
+ * XREFs of ?DisconnectFromDisplayAdapters@ADAPTER_RENDER@@QEAAXPEAVDXGADAPTER@@_N@Z
+ * Callers:
+ *     ?DxgkCheckAndUpdatePairingForNewAdapter@@YAXPEAVDXGADAPTER@@PEAE@Z
+ *     DxgkSetIndirectDisplayRenderAdapter
+ * Callees:
+ *     ??0COREADAPTERACCESS@@QEAA@QEAVDXGADAPTER@@0@Z
+ *     ??1COREADAPTERACCESS@@QEAA@XZ
+ *     ?AcquireExclusive@COREADAPTERACCESS@@QEAAJW4DXGADAPTER_EXCLUSIVEACCESS_REASON@@IPEBD@Z
+ *     ?GetGlobal@DXGGLOBAL@@SAPEAV1@XZ
+ *     ?IsAdapterSessionized@DXGADAPTER@@QEBA_NPEAU_LUID@@PEAIPEA_K@Z
+ *     ?IsPartOfDesktop@ADAPTER_DISPLAY@@QEBAEI@Z
+ *     ?StopDisplayDevices@ADAPTER_RENDER@@QEAAXW4DXGADAPTER_DEVICELISTTYPE@@PEAVDXGADAPTER@@E@Z
+ *     __security_check_cookie
+ *     DxgkLogInternalTriageEvent
+ */
+
+void __fastcall ADAPTER_RENDER::DisconnectFromDisplayAdapters(ADAPTER_RENDER *this, struct DXGADAPTER *a2, char a3)
+{
+  unsigned int v3; // esi
+  struct _LUID *v7; // rdx
+  __int64 v8; // r9
+  __int64 v9; // r9
+  ADAPTER_DISPLAY *v10; // rax
+  unsigned int i; // edi
+  unsigned __int64 v12; // rcx
+  _IO_WORKITEM *WorkItem; // rax
+  unsigned __int64 v14; // [rsp+50h] [rbp-C8h] BYREF
+  _BYTE v15[144]; // [rsp+60h] [rbp-B8h] BYREF
+
+  v3 = -1;
+  if ( a2 && *(struct _KTHREAD **)(*((_QWORD *)a2 + 404) + 176LL) != KeGetCurrentThread() )
+  {
+    WdLogSingleEntry0(1LL);
+    WdLogGlobalForLineNumber = 5225;
+    DxgkLogInternalTriageEvent(
+      0LL,
+      262146LL,
+      0xFFFFFFFFLL,
+      L"(pDisplayDevice == NULL) || pDisplayDevice->GetDisplayCore()->GetChangePairedAdapterLock()->IsOwner()",
+      5225LL,
+      0LL,
+      0LL,
+      0LL,
+      0LL);
+  }
+  if ( *((struct _KTHREAD **)this + 4) != KeGetCurrentThread()
+    || *((struct _KTHREAD **)this + 7) != KeGetCurrentThread() )
+  {
+    WdLogSingleEntry0(1LL);
+    WdLogGlobalForLineNumber = 5226;
+    DxgkLogInternalTriageEvent(
+      0LL,
+      262146LL,
+      0xFFFFFFFFLL,
+      L"m_DeviceCreationLock.IsExclusiveOwner() && m_DeviceCreationLockCdd.IsExclusiveOwner()",
+      5226LL,
+      0LL,
+      0LL,
+      0LL,
+      0LL);
+  }
+  COREADAPTERACCESS::COREADAPTERACCESS((COREADAPTERACCESS *)v15, *((struct DXGADAPTER *const *)this + 2), a2);
+  if ( (int)COREADAPTERACCESS::AcquireExclusive((__int64)v15, 1, 0) >= 0 )
+  {
+    LOBYTE(v8) = 1;
+    ADAPTER_RENDER::StopDisplayDevices((__int64)this, 2, (__int64)a2, v8);
+    LOBYTE(v9) = 1;
+    ADAPTER_RENDER::StopDisplayDevices((__int64)this, 1, (__int64)a2, v9);
+    if ( a2 )
+    {
+      *(_BYTE *)(*((_QWORD *)a2 + 404) + 288LL) = 1;
+    }
+  }
+  if ( a3 )
+  {
+    v10 = (ADAPTER_DISPLAY *)*((_QWORD *)a2 + 404);
+    for ( i = 0; i < *((_DWORD *)v10 + 24); ++i )
+    {
+      if ( ADAPTER_DISPLAY::IsPartOfDesktop(v10, i) )
+      {
+        break;
+      }
+      v10 = (ADAPTER_DISPLAY *)*((_QWORD *)a2 + 404);
+    }
+    if ( i < *(_DWORD *)(*((_QWORD *)a2 + 404) + 96LL) )
+    {
+      v14 = 0LL;
+      DXGADAPTER::IsAdapterSessionized(a2, v7, 0LL, &v14);
+      v12 = v14;
+      if ( v14 == 0x200000000LL )
+      {
+        v12 = *(unsigned int *)(*((_QWORD *)DXGGLOBAL::GetGlobal() + 123) + 144LL);
+      }
+      if ( v12 != 0x100000000LL )
+      {
+        v3 = v12;
+      }
+      WorkItem = IoAllocateWorkItem(*((PDEVICE_OBJECT *)a2 + 27));
+      if ( WorkItem )
+      {
+        IoQueueWorkItemEx(WorkItem, DisconnectFromDisplayAdaptersWorkItem, DelayedWorkQueue, (PVOID)v3);
+      }
+    }
+  }
+  COREADAPTERACCESS::~COREADAPTERACCESS((COREADAPTERACCESS *)v15);
+}

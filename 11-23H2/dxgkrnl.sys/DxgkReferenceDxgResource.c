@@ -1,0 +1,18 @@
+/*
+ * XREFs of ?DxgkReferenceDxgResource@@YAXPEAVDXGRESOURCE@@@Z
+ * Callers:
+ *     ?OpenResourceObject@DXGDEVICE@@QEAAJPEAU_D3DKMT_CREATEALLOCATION@@PEAU_D3DDDI_ALLOCATIONINFO2@@EPEAU_EPROCESS@@PEAU_DXGSHAREDALLOCOBJECT@@PEAVDXGRESOURCEREFERENCE@@PEAEPEBU_D3DKM_CREATESTANDARDALLOCATION@@PEAVDXGAUTOMUTEX@@PEAVDXGAUTOPUSHLOCK@@@Z
+ *     ?PopDirectFlipAllocationFromList@DXGDEVICE@@AEAAPEAVDXGALLOCATION@@IPEAIPEAE@Z
+ *     ?UnpinDirectFlipAllocation@DXGDEVICE@@QEAAJIIPEAPEAVDXGALLOCATION@@PEAVCOREDEVICEACCESS@@@Z
+ *     DxgkAcquireHandleDataCB
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall DxgkReferenceDxgResource(_EX_RUNDOWN_REF *a1)
+{
+  if ( !ExAcquireRundownProtection(a1 + 9) )
+  {
+    WdLogSingleEntry5(0LL, 275LL, 38LL, (__int64)a1, 0LL, 0LL);
+  }
+}

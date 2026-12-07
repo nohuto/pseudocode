@@ -1,0 +1,12 @@
+/*
+ * XREFs of ??1_OUTPUTDUPL_CONTEXTLIST@@QEAA@XZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1DXGFASTMUTEX@@QEAA@XZ
+ */
+
+void __fastcall _OUTPUTDUPL_CONTEXTLIST::~_OUTPUTDUPL_CONTEXTLIST(_OUTPUTDUPL_CONTEXTLIST *this)
+{
+  DXGFASTMUTEX::~DXGFASTMUTEX(this);
+}

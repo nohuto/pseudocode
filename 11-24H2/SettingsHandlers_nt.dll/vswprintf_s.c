@@ -1,0 +1,13 @@
+/*
+ * XREFs of vswprintf_s
+ * Callers:
+ *     ??$swprintf_s@$0BAE@@@YAHAEAY0BAE@GPEBGZZ
+ *     ??$swprintf_s@$0IA@@@YAHAEAY0IA@GPEBGZZ
+ * Callees:
+ *     _vswprintf_s_l
+ */
+
+int __cdecl vswprintf_s(wchar_t *const Buffer, const size_t BufferCount, const wchar_t *const Format, va_list ArgList)
+{
+  return vswprintf_s_l(Buffer, BufferCount, Format, 0LL, ArgList);
+}

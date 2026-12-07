@@ -1,0 +1,13 @@
+/*
+ * XREFs of ShipAssertMsgW
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ShipAssert
+ */
+
+// attributes: thunk
+__int64 __fastcall ShipAssertMsgW(int a1, int a2)
+{
+  return ShipAssert(a1, a2);
+}

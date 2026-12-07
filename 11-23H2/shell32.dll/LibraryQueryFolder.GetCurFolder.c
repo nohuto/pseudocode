@@ -1,0 +1,26 @@
+/*
+ * XREFs of ?GetCurFolder@LibraryQueryFolder@@UEAAJPEAPEAU_ITEMIDLIST_ABSOLUTE@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?SHILClone@@YAJPEFBU_ITEMIDLIST_RELATIVE@@PEAPEAU1@@Z
+ */
+
+__int64 __fastcall LibraryQueryFolder::GetCurFolder(LibraryQueryFolder *this, struct _ITEMIDLIST_ABSOLUTE **a2)
+{
+  const struct _ITEMIDLIST_RELATIVE *v2; // rcx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  v2 = (const struct _ITEMIDLIST_RELATIVE *)*((_QWORD *)this + 10);
+  if ( v2 )
+  {
+    return SHILClone(v2, a2);
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    257LL,
+    (__int64)"shell\\shell32\\libraryqueryfolder.h",
+    (const char *)0x80070490LL);
+  return 2147943568LL;
+}

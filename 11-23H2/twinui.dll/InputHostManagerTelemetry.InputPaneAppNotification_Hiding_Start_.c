@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?InputPaneAppNotification_Hiding_Start_@InputHostManagerTelemetry@@QEBAXPEAUHWND__@@@Z
+ * Callers:
+ *     ?_SendWindowNotifications@CInputHostLayout@@AEAAJPEAUHWND__@@W4IHM_DISPLAY_MODE@@@Z
+ * Callees:
+ *     ?get@?$static_lazy@VInputHostManagerLogging@@@details@wil@@QEAAPEAVInputHostManagerLogging@@P6AXXZ@Z
+ *     __security_check_cookie
+ *     _tlgWriteTransfer_EventWriteTransfer
+ */
+
+void __fastcall InputHostManagerTelemetry::InputPaneAppNotification_Hiding_Start_(
+        InputHostManagerTelemetry *this,
+        HWND a2)
+{
+  _DWORD *v3; // rcx
+  HWND v4; // [rsp+30h] [rbp-48h] BYREF
+  _EVENT_DATA_DESCRIPTOR v5; // [rsp+38h] [rbp-40h] BYREF
+  HWND *v6; // [rsp+58h] [rbp-20h]
+  int v7; // [rsp+60h] [rbp-18h]
+  int v8; // [rsp+64h] [rbp-14h]
+
+  v3 = (_DWORD *)*((_QWORD *)wil::details::static_lazy<InputHostManagerLogging>::get(
+                               (__int64)this,
+                               (void (__cdecl *)())_lambda_5d5ce01477171e7ec2fca8ebb4c93934_::_lambda_invoker_cdecl_)
+                 + 1);
+  if ( *v3 > 5u )
+  {
+    v8 = 0;
+    v6 = &v4;
+    v4 = a2;
+    v7 = 8;
+    tlgWriteTransfer_EventWriteTransfer((__int64)v3, (unsigned __int8 *)dword_1804B7653, 0LL, 0LL, 3u, &v5);
+  }
+}

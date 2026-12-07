@@ -1,0 +1,26 @@
+/*
+ * XREFs of ??0?$notify_awaiter@U?$IAsyncOperationWithProgress@UDeploymentResult@Deployment@Management@Windows@winrt@@UDeploymentProgress@2345@@Foundation@Windows@winrt@@@impl@winrt@@QEAA@$$QEAU?$IAsyncOperationWithProgress@UDeploymentResult@Deployment@Management@Windows@winrt@@UDeploymentProgress@2345@@Foundation@Windows@2@PEAUcancellable_promise@2@@Z
+ * Callers:
+ *     LockScreenWidgetPackageHelperBase::InstallInboxedPackageAsync$_ResumeCoro$1
+ *     LockScreenWidgetPackageHelperBase::TryEnableVolumeForPackageInstallAsync$_ResumeCoro$1
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall winrt::impl::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>::notify_awaiter<winrt::Windows::Foundation::IAsyncOperationWithProgress<winrt::Windows::Management::Deployment::DeploymentResult,winrt::Windows::Management::Deployment::DeploymentProgress>>(
+        __int64 a1,
+        __int64 a2,
+        _QWORD *a3)
+{
+  *(_QWORD *)(a1 + 8) = a2;
+  *(_QWORD *)a1 = 0LL;
+  *(_QWORD *)(a1 + 16) = 0LL;
+  *(_BYTE *)(a1 + 24) = 1;
+  if ( a3 )
+  {
+    *(_QWORD *)a1 = a3;
+    a3[1] = a1;
+    *a3 = _lambda_f9dc8761ee54d92b524f30b2e209fb0b_::_lambda_invoker_cdecl_;
+  }
+  return a1;
+}

@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??_EDXGTHREAD@@UEAAPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1ReferenceCounted@@UEAA@XZ
+ */
+
+ReferenceCounted *__fastcall DXGTHREAD::`vector deleting destructor'(ReferenceCounted *Entry, char a2)
+{
+  *((_DWORD *)Entry + 8) = 1409316932;
+  *(_QWORD *)Entry = &DXGTHREAD::`vftable';
+  ReferenceCounted::~ReferenceCounted(Entry);
+  if ( (a2 & 1) != 0 )
+  {
+    ExFreeToLookasideListEx(&g_DxgkThreadLookasideList, Entry);
+  }
+  return Entry;
+}

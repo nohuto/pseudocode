@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?SetState@CEnumLock@@QEAAXW4ENUM_STATE@@@Z
+ * Callers:
+ *     ?_IncrEnumFolder@CEnumTask@@AEAAJPEAUIShellFolder2@@H@Z
+ *     ?InternalResumeRT@CEnumThread@@UEAAJXZ
+ * Callees:
+ *     ?SignalDone@CEventResult@@QEAAXJ@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CEnumLock::SetState(__int64 a1, int a2)
+{
+  (*(void (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 8) + 24LL))(*(_QWORD *)(a1 + 8));
+  if ( (unsigned int)(*(_DWORD *)(a1 + 24) - 1) > 1 )
+  {
+    *(_DWORD *)(a1 + 24) = a2;
+    if ( a2 == 1 )
+    {
+      CEventResult::SignalDone(*(CEventResult **)(a1 + 32), 0);
+    }
+  }
+  return (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 8) + 32LL))(*(_QWORD *)(a1 + 8));
+}

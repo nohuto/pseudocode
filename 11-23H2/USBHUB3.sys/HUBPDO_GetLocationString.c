@@ -1,0 +1,59 @@
+/*
+ * XREFs of HUBPDO_GetLocationString
+ * Callers:
+ *     <none>
+ * Callees:
+ *     RtlStringCchPrintfExW
+ *     WPP_RECORDER_SF_d
+ */
+
+__int64 __fastcall HUBPDO_GetLocationString(__int64 a1, wchar_t **a2)
+{
+  unsigned int v2; // ebx
+  wchar_t *Pool2; // rdi
+  NTSTATUS v6; // edx
+  NTSTRSAFE_PCWSTR pszFormat; // [rsp+28h] [rbp-20h]
+  size_t pcchRemaining; // [rsp+50h] [rbp+8h] BYREF
+
+  v2 = 0;
+  *a2 = 0LL;
+  Pool2 = (wchar_t *)ExAllocatePool2(POOL_FLAG_PAGED, 0x14uLL, 'd3HU');
+  if ( Pool2 )
+  {
+    v6 = RtlStringCchPrintfExW(
+           Pool2,
+           0xAuLL,
+           0LL,
+           &pcchRemaining,
+           0x200u,
+           L"USB(%d)",
+           *(unsigned __int16 *)(*(_QWORD *)(a1 + 8) + 200LL));
+    if ( v6 < 0 && WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      LODWORD(pszFormat) = v6;
+      WPP_RECORDER_SF_d(
+        *(PVOID *)(*(_QWORD *)(a1 + 8) + 1432LL),
+        2u,
+        5u,
+        0x74u,
+        &WPP_89394142541e3c268d3f106ce98d6cb5_Traceguids,
+        pszFormat);
+    }
+    *a2 = Pool2;
+  }
+  else
+  {
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      WPP_RECORDER_SF_d(
+        *(PVOID *)(*(_QWORD *)(a1 + 8) + 1432LL),
+        2u,
+        5u,
+        0x73u,
+        &WPP_89394142541e3c268d3f106ce98d6cb5_Traceguids,
+        0);
+    }
+    return (unsigned int)-1073741670;
+  }
+  return v2;
+}

@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?SignalDone@CEventResult@@QEAAXJ@Z
+ * Callers:
+ *     ?_DestroyView@CDefView@@AEAAJH@Z
+ *     ?_OnPrepareDone@CDefView@@AEAAJJ@Z
+ *     ?_StopCollection@CDefView@@AEAAXXZ
+ *     ?v_RunTask@CCheckLocationIndexedTask@@MEAAXXZ
+ *     ?v_RunTask@CCheckSaveLocationTask@@MEAAXXZ
+ *     ?v_RunTask@CSaveLocationsTask@@MEAAXXZ
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CEventResult::SignalDone(CEventResult *this, int a2)
+{
+  if ( !*((_DWORD *)this + 5)
+    || !*((_DWORD *)this + 6) && _InterlockedIncrement((volatile signed __int32 *)this + 6) == 1 )
+  {
+    *((_DWORD *)this + 4) = a2;
+    SetEvent(*((HANDLE *)this + 1));
+  }
+}

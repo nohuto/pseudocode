@@ -1,0 +1,47 @@
+/*
+ * XREFs of ?GetValue@CPrivacyEnableAppsUseOfAccountInfo@DataModel@SystemSettings@@UEAA_NXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_InitializeValue@CPrivacyEnableAppsUseOfAccountInfo@DataModel@SystemSettings@@AEAAXXZ
+ *     ?SHRegGetBOOLWithREGSAM@@YAJPEAUHKEY__@@PEBG1KPEAH@Z
+ */
+
+char __fastcall SystemSettings::DataModel::CPrivacyEnableAppsUseOfAccountInfo::GetValue(
+        SystemSettings::DataModel::CPrivacyEnableAppsUseOfAccountInfo *this,
+        __int64 a2,
+        __int64 a3,
+        unsigned int a4)
+{
+  char v4; // bl
+  int v6; // eax
+  unsigned int v7; // r9d
+  int v9; // [rsp+40h] [rbp+8h] BYREF
+
+  v4 = 0;
+  if ( !*((_BYTE *)this + 216) )
+  {
+    SystemSettings::DataModel::CPrivacyEnableAppsUseOfAccountInfo::_InitializeValue(this);
+  }
+  v6 = *((_DWORD *)this + 53);
+  if ( v6 )
+  {
+    return v6 == 1;
+  }
+  if ( (int)SHRegGetBOOLWithREGSAM(
+              HKEY_CURRENT_USER,
+              L"Software\\Microsoft\\Windows\\CurrentVersion\\AccountPicture",
+              L"AppsReadAccess",
+              a4,
+              &v9) >= 0
+    || (int)SHRegGetBOOLWithREGSAM(
+              HKEY_LOCAL_MACHINE,
+              L"Software\\Microsoft\\Windows\\CurrentVersion\\AccountPicture",
+              L"AppsReadAccess",
+              v7,
+              &v9) >= 0 )
+  {
+    return v9 != 0;
+  }
+  return v4;
+}

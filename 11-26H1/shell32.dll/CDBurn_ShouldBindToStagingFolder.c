@@ -1,0 +1,32 @@
+/*
+ * XREFs of ?CDBurn_ShouldBindToStagingFolder@@YAHH@Z
+ * Callers:
+ *     ?CreateViewObject@CCDBurnFolder@@UEAAJPEAUHWND__@@AEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     ?_GetCachedDriveInfoForDriveIndex@CCDBurn@@CAJHPEAGKPEAKPEAH2@Z
+ *     ?_IsMediaValidForBurning@CCDBurn@@CAXPEBGPEAH1@Z
+ *     ?_StagingAreaHasFiles@CCDBurn@@CAHPEBG@Z
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall CDBurn_ShouldBindToStagingFolder(__int64 a1, __int64 a2, __int64 a3, unsigned int *a4)
+{
+  unsigned int v4; // ebx
+  int v6; // [rsp+30h] [rbp-238h] BYREF
+  int v7[3]; // [rsp+34h] [rbp-234h] BYREF
+  unsigned __int16 v8[264]; // [rsp+40h] [rbp-228h] BYREF
+
+  v4 = 0;
+  v6 = 0;
+  if ( (int)CCDBurn::_GetCachedDriveInfoForDriveIndex(a1, v8, 0x104u, a4, 0LL, 0LL) >= 0 )
+  {
+    v7[0] = 0;
+    CCDBurn::_IsMediaValidForBurning(v8, &v6, v7);
+    v4 = v6;
+    if ( !v6 && !v7[0] )
+    {
+      return (unsigned int)CCDBurn::_StagingAreaHasFiles(v8);
+    }
+  }
+  return v4;
+}

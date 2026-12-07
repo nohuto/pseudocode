@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?IsFeatureEnabled@CDesktopManager@@SA_NW4DwmFeature@1@@Z
+ * Callers:
+ *     ?GetGlobalState@CWindowList@@AEAAJPEAUMILCMD_DWM_REDIRECTION_GETGLOBALSTATE@@@Z
+ *     ?IsLivePreviewAllowed@CDesktopManager@@SA_NXZ
+ *     ?ShouldShowTransition@CTopLevelWindow3D@@QEAA_NXZ
+ * Callees:
+ *     ?SLGetHelper@@YA_NPEBG@Z
+ */
+
+char __fastcall CDesktopManager::IsFeatureEnabled(int a1)
+{
+  __int64 v1; // rbx
+  char *v3; // rdi
+  const unsigned __int16 **v4; // rsi
+  __int64 v5; // rbp
+
+  v1 = a1;
+  if ( !byte_180148420 )
+  {
+    v3 = byte_1801486E8;
+    v4 = (const unsigned __int16 **)off_180115EE8;
+    v5 = 3LL;
+    do
+    {
+      *v3++ = SLGetHelper(*v4++);
+      --v5;
+    }
+    while ( v5 );
+    byte_180148420 = 1;
+  }
+  if ( (unsigned int)v1 >= 3 )
+  {
+    return SLGetHelper(off_180115EE8[v1]);
+  }
+  else
+  {
+    return byte_1801486E8[v1];
+  }
+}

@@ -1,0 +1,42 @@
+/*
+ * XREFs of Ipv4pConfigureIscsiInterface
+ * Callers:
+ *     Ipv4pAddressInterface
+ * Callees:
+ *     __security_check_cookie
+ *     Ipv4pConfigureIscsiAddress
+ *     Ipv4pConfigureIscsiRoutes
+ *     memmove
+ *     NetioAllocateAndGetIbftTable
+ */
+
+__int64 __fastcall Ipv4pConfigureIscsiInterface(__int64 *a1)
+{
+  __int64 v1; // rbx
+  int v3; // ebx
+  unsigned int v5; // [rsp+30h] [rbp-48h] BYREF
+  PVOID P; // [rsp+38h] [rbp-40h] BYREF
+  _BYTE v7[32]; // [rsp+40h] [rbp-38h] BYREF
+
+  v1 = a1[6];
+  P = 0LL;
+  v5 = 0;
+  memmove(v7, (const void *)(v1 + 324), *(unsigned __int8 *)(v1 + 10));
+  if ( (int)NetioAllocateAndGetIbftTable((__int64)v7, *(unsigned __int8 *)(v1 + 10), &P, &v5, 2) >= 0 )
+  {
+    v3 = Ipv4pConfigureIscsiAddress((__int64)a1, (__int64)P);
+    if ( v3 >= 0 )
+    {
+      v3 = Ipv4pConfigureIscsiRoutes(a1, (__int64)P, v5);
+    }
+  }
+  else
+  {
+    v3 = 0;
+  }
+  if ( P )
+  {
+    ExFreePoolWithTag(P, 0);
+  }
+  return (unsigned int)v3;
+}

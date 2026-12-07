@@ -1,0 +1,168 @@
+/*
+ * XREFs of EtwpRegisterPrivateSession
+ * Callers:
+ *     NtTraceControl
+ * Callees:
+ *     ExAcquirePushLockExclusiveEx
+ *     ExAllocatePool2
+ *     ExFreePoolWithTag
+ *     ExReleasePushLockEx
+ *     KeLeaveCriticalRegionThread
+ *     ObCreateObjectEx
+ *     ObfDereferenceObject
+ *     ObInsertObjectEx
+ *     ObReferenceObjectByPointer
+ *     PidNodeCompare
+ *     PsGetCurrentThreadProcessId
+ *     RtlRbInsertNodeEx
+ *     RtlRbRemoveNode
+ */
+
+__int64 __fastcall EtwpRegisterPrivateSession(__int64 a1, unsigned __int16 a2, _WORD *a3, _DWORD *a4)
+{
+  __int64 v4; // r13
+  bool v6; // zf
+  struct _KTHREAD *CurrentThread; // rax
+  _RTL_BALANCED_NODE *v9; // rdi
+  BOOLEAN v10; // si
+  int v11; // eax
+  _RTL_BALANCED_NODE *v12; // rax
+  _RTL_BALANCED_NODE *Pool2; // rax
+  _RTL_BALANCED_NODE *v14; // rbx
+  unsigned int inserted; // edi
+  _RTL_BALANCED_NODE **v16; // r14
+  _RTL_BALANCED_NODE *i; // rsi
+  char *v18; // r12
+  _RTL_BALANCED_NODE *v19; // rcx
+  _RTL_BALANCED_NODE *v20; // rax
+  __int64 v21; // [rsp+28h] [rbp-69h]
+  unsigned int CurrentThreadProcessId; // [rsp+58h] [rbp-39h] BYREF
+  PVOID Object; // [rsp+60h] [rbp-31h] BYREF
+  __int64 v24; // [rsp+68h] [rbp-29h] BYREF
+  __int64 v25; // [rsp+70h] [rbp-21h] BYREF
+  ULONG_PTR BugCheckParameter2; // [rsp+78h] [rbp-19h]
+  __int128 v27; // [rsp+80h] [rbp-11h] BYREF
+  __int128 v28; // [rsp+90h] [rbp-1h]
+  __int128 v29; // [rsp+A0h] [rbp+Fh]
+
+  v4 = a1 + 4080;
+  *(_QWORD *)&v29 = 0LL;
+  DWORD2(v29) = 0;
+  v24 = 0LL;
+  Object = 0LL;
+  v25 = 0LL;
+  v6 = KeGetCurrentThread()->PreviousMode == 1;
+  v27 = 0LL;
+  v28 = 0LL;
+  if ( !v6 )
+  {
+    return 3221225659LL;
+  }
+  if ( a2 > 8u )
+  {
+    return 3221225485LL;
+  }
+  CurrentThreadProcessId = PsGetCurrentThreadProcessId();
+  CurrentThread = KeGetCurrentThread();
+  --CurrentThread->KernelApcDisable;
+  BugCheckParameter2 = v4 + 16;
+  ExAcquirePushLockExclusiveEx((PULONG_PTR)(v4 + 16), 0);
+  v9 = *(_RTL_BALANCED_NODE **)v4;
+  v10 = 0;
+  if ( *(_QWORD *)v4 )
+  {
+    while ( 1 )
+    {
+      v11 = PidNodeCompare(&CurrentThreadProcessId, (__int64)v9);
+      if ( v11 <= 0 )
+      {
+        if ( v11 >= 0 )
+        {
+          v14 = v9;
+LABEL_15:
+          v16 = &v14[1].Children[1];
+          for ( i = v14[1].Children[1]; i != (_RTL_BALANCED_NODE *)v16; i = i->Children[0] )
+          {
+            if ( *(_WORD *)&i->0 == a2 )
+            {
+              inserted = -1073741811;
+              goto LABEL_24;
+            }
+            if ( *(_WORD *)&i->0 > a2 )
+            {
+              break;
+            }
+          }
+          LODWORD(v27) = 48;
+          *((_QWORD *)&v27 + 1) = 0LL;
+          DWORD2(v28) = 64;
+          *(_QWORD *)&v28 = 0LL;
+          v29 = 0LL;
+          inserted = ObCreateObjectEx(0, EtwpSessionDemuxObjectType, (__int64)&v27, 1u, v21, 32, 0, 0, &Object, 0LL);
+          if ( !inserted )
+          {
+            v18 = (char *)Object;
+            v19 = (_RTL_BALANCED_NODE *)Object;
+            *((_WORD *)Object + 8) = a2;
+            WORD2(v19->ParentValue) = ++*(_WORD *)(a1 + 4104);
+            v19[1].Children[0] = v14;
+            v20 = i->Children[1];
+            i->Children[1] = v19;
+            v20->Children[0] = v19;
+            v19->Children[1] = v20;
+            v19->Children[0] = i;
+            ObReferenceObjectByPointer(v19, 0, EtwpSessionDemuxObjectType, 0);
+            inserted = ObInsertObjectEx(v18, 0LL, 0, 0, 0, (PVOID *)&v25, &v24);
+            if ( !inserted )
+            {
+              *a3 = *((_WORD *)v18 + 10);
+              *a4 = v24;
+              goto LABEL_27;
+            }
+          }
+LABEL_24:
+          if ( v14 && *v16 == (_RTL_BALANCED_NODE *)v16 )
+          {
+            RtlRbRemoveNode((PRTL_RB_TREE)v4, v14);
+            ExFreePoolWithTag(v14, 0);
+          }
+          goto LABEL_27;
+        }
+        v12 = v9->Children[0];
+        if ( !v9->Children[0] )
+        {
+          break;
+        }
+      }
+      else
+      {
+        v12 = v9->Children[1];
+        if ( !v12 )
+        {
+          v10 = 1;
+          break;
+        }
+      }
+      v9 = v12;
+    }
+  }
+  Pool2 = (_RTL_BALANCED_NODE *)ExAllocatePool2(POOL_FLAG_PAGED, 0x30uLL, 'HwtE');
+  v14 = Pool2;
+  if ( Pool2 )
+  {
+    LODWORD(Pool2[1].Children[0]) = CurrentThreadProcessId;
+    Pool2[1].ParentValue = (unsigned __int64)&Pool2[1].Children[1];
+    Pool2[1].Children[1] = (_RTL_BALANCED_NODE *)((char *)Pool2 + 32);
+    RtlRbInsertNodeEx((PRTL_RB_TREE)v4, v9, v10, Pool2);
+    goto LABEL_15;
+  }
+  inserted = -1073741801;
+LABEL_27:
+  ExReleasePushLockEx((_QWORD *)BugCheckParameter2, 0LL);
+  KeLeaveCriticalRegionThread((__int64)KeGetCurrentThread());
+  if ( Object )
+  {
+    ObfDereferenceObject(Object);
+  }
+  return inserted;
+}

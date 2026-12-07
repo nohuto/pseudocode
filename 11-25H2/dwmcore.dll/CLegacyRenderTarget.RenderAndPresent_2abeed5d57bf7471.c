@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?RenderAndPresent@CLegacyRenderTarget@@WFA@EAAJPEAVCDrawingContext@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?RenderAndPresent@CLegacyRenderTarget@@UEAAJPEAVCDrawingContext@@@Z
+ */
+
+__int64 __fastcall CLegacyRenderTarget::RenderAndPresent(__int64 a1, struct CDrawingContext *a2, __int64 a3)
+{
+  return CLegacyRenderTarget::RenderAndPresent((CLegacyRenderTarget *)(a1 - 80), a2, a3);
+}

@@ -1,0 +1,75 @@
+/*
+ * XREFs of ?RpcGetProcess@CWindowsPolicyManager@@UEAAJPEAXPEAPEAUIAudioProcess@@@Z
+ * Callers:
+ *     ?GetAccessibilityAudioMonoMixState@CWindowsPolicyManager@@UEAAHXZ
+ *     ?RpcRegisterAudioStateMonitor@CWindowsPolicyManager@@UEAAJPEAXPEAW4AUDIO_DIRECTION@@PEAW4_AUDIO_STREAM_CATEGORY@@PEBGPEA_K@Z
+ *     ?RpcSetAccessibilityAudioMonoMixState@CWindowsPolicyManager@@UEAAJH@Z
+ *     ?RpcUnregisterAudioStateMonitor@CWindowsPolicyManager@@UEAAJPEAXPEA_K@Z
+ * Callees:
+ *     ??1?$com_ptr_t@VCProcess@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?RpcGetProcess@CApplicationManager@@QEAAJPEAXPEAPEAVCProcess@@@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CWindowsPolicyManager::RpcGetProcess(
+        CWindowsPolicyManager *this,
+        void *a2,
+        struct IAudioProcess **a3)
+{
+  int Process; // eax
+  unsigned int v5; // edi
+  struct CProcess *v7; // rcx
+  volatile signed __int32 *v8; // rcx
+  signed __int32 i; // r8d
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  struct CProcess *v11; // [rsp+48h] [rbp+20h] BYREF
+
+  v11 = 0LL;
+  Process = CApplicationManager::RpcGetProcess(g_ApplicationManager, a2, &v11);
+  v5 = Process;
+  if ( Process >= 0 )
+  {
+    v7 = v11;
+    *a3 = v11;
+    (*(void (__fastcall **)(struct CProcess *))(*(_QWORD *)v7 + 8LL))(v7);
+    v8 = (volatile signed __int32 *)v11;
+    if ( v11 )
+    {
+      for ( i = *((_DWORD *)v11 + 5); i != 0x7FFFFFFF; i = *((_DWORD *)v8 + 5) )
+      {
+        if ( i == _InterlockedCompareExchange(v8 + 5, i - 1, i) )
+        {
+          break;
+        }
+      }
+      if ( i == 1 )
+      {
+        if ( v8 )
+        {
+          (*(void (__fastcall **)(volatile signed __int32 *, __int64))(*(_QWORD *)v8 + 560LL))(v8, 1LL);
+        }
+        if ( Microsoft::WRL::Details::ModuleBase::module_ )
+        {
+          (*(void (__fastcall **)(struct Microsoft::WRL::Details::ModuleBase *))(*(_QWORD *)Microsoft::WRL::Details::ModuleBase::module_
+                                                                               + 16LL))(Microsoft::WRL::Details::ModuleBase::module_);
+        }
+      }
+    }
+    return 0LL;
+  }
+  else
+  {
+    if ( Process != -2147416387 )
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        317LL,
+        (__int64)"clientcore\\multimedia\\audiocore\\server\\audiosrv\\windowspolicymanager\\windowspolicymanager.cpp",
+        (const char *)(unsigned int)Process);
+    }
+    wil::com_ptr_t<CProcess,wil::err_returncode_policy>::~com_ptr_t<CProcess,wil::err_returncode_policy>((volatile signed __int32 **)&v11);
+    return v5;
+  }
+}

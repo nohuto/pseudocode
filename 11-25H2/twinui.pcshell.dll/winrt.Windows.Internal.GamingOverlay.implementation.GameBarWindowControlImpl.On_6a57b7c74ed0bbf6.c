@@ -1,0 +1,71 @@
+/*
+ * XREFs of ?OnClientWindowReadyForPresentationChanged@GameBarWindowControlImpl@implementation@GamingOverlay@Internal@Windows@winrt@@AEAAXUIClientWindowState@ViewManagerInterop@Shell@456@UIClientWindowReadyForPresentationChangedEventArgs@89456@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1CAutoSRWExclusiveLock@@QEAA@XZ
+ *     ??1ISnapLayoutManagerExtension@PlatformExtensions@Shell@Internal@Windows@winrt@@QEAA@XZ
+ *     ?AcquireSRWLockExclusive@wil@@YA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@1@PEAU_RTL_SRWLOCK@@@Z
+ *     ?check_hresult@winrt@@YA?AUhresult@1@U21@AEBUslim_source_location@impl@1@@Z
+ *     ?ShowInternal@GameBarWindowControlImpl@implementation@GamingOverlay@Internal@Windows@winrt@@AEAAXUwrite_lock_required@wil@@@Z
+ *     ?Throw_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=3
+void __fastcall winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl::OnClientWindowReadyForPresentationChanged(
+        __int64 a1,
+        winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *a2,
+        winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *a3)
+{
+  __int64 v6; // rcx
+  signed int v7; // eax
+  __int64 v8; // rcx
+  int v9; // eax
+  __int64 v10; // rdx
+  signed int v11; // [rsp+20h] [rbp-50h] BYREF
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *v12; // [rsp+28h] [rbp-48h]
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *v13; // [rsp+30h] [rbp-40h]
+  unsigned int v14; // [rsp+38h] [rbp-38h] BYREF
+  __int128 v15; // [rsp+40h] [rbp-30h]
+  _BYTE v16[8]; // [rsp+50h] [rbp-20h] BYREF
+  RTL_SRWLOCK *v17; // [rsp+58h] [rbp-18h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+88h] [rbp+18h]
+
+  v12 = a2;
+  v13 = a3;
+  v17 = 0LL;
+  wil::AcquireSRWLockExclusive(&v17, (RTL_SRWLOCK *)(a1 + 176));
+  v16[0] = 0;
+  v6 = *(_QWORD *)a3;
+  v14 = 0;
+  v15 = 0LL;
+  v7 = (*(__int64 (__fastcall **)(__int64, _BYTE *))(*(_QWORD *)v6 + 48LL))(v6, v16);
+  winrt::check_hresult(&v11, v7, &v14);
+  if ( v16[0] )
+  {
+    v8 = *(_QWORD *)(a1 + 40);
+    if ( v8 )
+    {
+      v9 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v8 + 112LL))(v8);
+      if ( v9 < 0 )
+      {
+        wil::details::in1diag3::Throw_Hr(
+          retaddr,
+          939LL,
+          (__int64)"pcshell\\twinui\\gamingoverlayexperiencemanager\\lib\\GameBarWindowControl.cpp",
+          (const char *)(unsigned int)v9,
+          v11);
+      }
+      if ( *(_BYTE *)(a1 + 105) && *(_BYTE *)(a1 + 104) )
+      {
+        LOBYTE(v10) = v16[0];
+        winrt::Windows::Internal::GamingOverlay::implementation::GameBarWindowControlImpl::ShowInternal(a1, v10);
+      }
+    }
+  }
+  CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&v17);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension(a2);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension(a3);
+}

@@ -1,0 +1,29 @@
+/*
+ * XREFs of GenerateRandomBytes
+ * Callers:
+ *     NvmeAdapterCreateAuthenticationKey
+ *     NvmeFabricControllerQueueSendAuthReply
+ * Callees:
+ *     memset_0
+ */
+
+__int64 __fastcall GenerateRandomBytes(unsigned __int16 a1, __int64 a2, void *a3)
+{
+  ULONG v4; // esi
+  NTSTATUS v5; // ebx
+  BCRYPT_ALG_HANDLE phAlgorithm; // [rsp+48h] [rbp+20h] BYREF
+
+  phAlgorithm = 0LL;
+  v4 = a1;
+  memset_0(a3, 0, 0x100uLL);
+  v5 = BCryptOpenAlgorithmProvider(&phAlgorithm, L"RNG", 0LL, 0);
+  if ( v5 >= 0 )
+  {
+    v5 = BCryptGenRandom(phAlgorithm, (PUCHAR)a3, v4, 0);
+  }
+  if ( phAlgorithm )
+  {
+    BCryptCloseAlgorithmProvider(phAlgorithm, 0);
+  }
+  return (unsigned int)v5;
+}

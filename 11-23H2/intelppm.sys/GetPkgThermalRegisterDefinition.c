@@ -1,0 +1,49 @@
+/*
+ * XREFs of GetPkgThermalRegisterDefinition
+ * Callers:
+ *     InitPkgThermalStats
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall GetPkgThermalRegisterDefinition(_QWORD *a1)
+{
+  __int64 v1; // rbx
+  _DWORD *Pool2; // rax
+  unsigned int v4; // r8d
+  __int64 v5; // r11
+  _DWORD *v6; // r10
+  __int64 v7; // rcx
+
+  v1 = (unsigned __int8)byte_1C0016120;
+  Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, 32 * (unsigned int)(unsigned __int8)byte_1C0016120 + 16, (ULONG)1919119952);
+  v4 = 0;
+  if ( Pool2 )
+  {
+    Pool2[2] = v1;
+    if ( (_DWORD)v1 )
+    {
+      v5 = 0LL;
+      v6 = Pool2 + 8;
+      do
+      {
+        *((_QWORD *)v6 - 1) = (unsigned int)dword_1C0016118;
+        v7 = *(_QWORD *)&off_1C0016128[v5];
+        v5 += 8LL;
+        *((_QWORD *)v6 - 2) = v7;
+        *v6 = LOBYTE(off_1C0016128[v5 - 4]);
+        v6 += 8;
+        *(v6 - 7) = *((unsigned __int8 *)&off_1C0016128[v5 - 3] - 1);
+        *(v6 - 6) = *(_DWORD *)&off_1C0016128[v5 - 2];
+        --v1;
+      }
+      while ( v1 );
+    }
+    *a1 = Pool2;
+  }
+  else
+  {
+    return (unsigned int)-1073741670;
+  }
+  return v4;
+}

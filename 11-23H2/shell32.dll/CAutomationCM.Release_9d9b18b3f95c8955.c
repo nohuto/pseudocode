@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?Release@CAutomationCM@@UEAAKXZ
+ * Callers:
+ *     ?Release@CAutomationCM@@W7EAAKXZ
+ *     ?Release@CAutomationCM@@WBA@EAAKXZ
+ *     ?Release@CAutomationCM@@WBI@EAAKXZ
+ *     ?Release@CAutomationCM@@WCA@EAAKXZ
+ *     CAutomationCM_CreateInstance
+ * Callees:
+ *     ??1CAutomationCM@@AEAA@XZ
+ *     ??3@YAXPEAX_K@Z
+ */
+
+__int64 __fastcall CAutomationCM::Release(CAutomationCM *this)
+{
+  unsigned __int32 v2; // edi
+
+  v2 = _InterlockedDecrement((volatile signed __int32 *)this + 10);
+  if ( !v2 && this )
+  {
+    CAutomationCM::~CAutomationCM(this);
+    operator delete(this);
+  }
+  return v2;
+}

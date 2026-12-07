@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?Invoke@CAudioStreamDestroy@@UEAAJV?$CComPtr@UISessionInternalEvents@@@ATL@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$com_ptr_t@UIAudioChannelConfig@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CAudioStreamDestroy::Invoke(__int64 a1, __int64 *a2)
+{
+  unsigned int v3; // ebx
+
+  v3 = (*(__int64 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)*a2 + 96LL))(
+         *a2,
+         (*(_QWORD *)(a1 + 8) + 8LL) & -(__int64)(*(_QWORD *)(a1 + 8) != 0LL),
+         (*(_QWORD *)(a1 + 16) + 8LL) & -(__int64)(*(_QWORD *)(a1 + 16) != 0LL));
+  wil::com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>::~com_ptr_t<IAudioChannelConfig,wil::err_returncode_policy>(a2);
+  return v3;
+}

@@ -1,0 +1,155 @@
+/*
+ * XREFs of WfpAlepEndpointCleanup
+ * Callers:
+ *     WfpAleEndpointCreationHandler
+ * Callees:
+ *     AleAcceptRedirectRecordDereference
+ *     AleAcquireEndpointLockEx
+ *     AleEdgeIFsCleanup
+ *     AleRedirectRecordDereference
+ *     AleReleaseEndpointLock
+ *     IppDereferenceLocalAddress
+ *     IpSecAleDestroyExtensibleContext
+ *     PplFreeToLookasideList
+ *     TlShimPurgeAllLayerCache
+ *     WfpAleDereferenceEndpoint
+ *     WfpAleDereferencePeerInformation
+ *     WfpAleDereferenceSecureSocketPolicy
+ *     WfpAleFreeSecurityInformation
+ *     WfpAlepFreePeerTokenInformation
+ *     WfpAlepNotifyEndpointDeletion
+ *     WfpAleRemoveEndpoint
+ *     WfpHashtableDestroy
+ *     WfpPoolFree
+ */
+
+void __fastcall WfpAlepEndpointCleanup(PKSPIN_LOCK SpinLock)
+{
+  __int64 v2; // rcx
+  __int64 v3; // rcx
+  volatile signed __int32 *v4; // rax
+  __int64 v5; // rcx
+  void *v6; // rcx
+  void *v7; // rcx
+  __int64 v8; // rcx
+  volatile signed __int32 *v9; // rcx
+  __int64 v10; // rcx
+  _KLOCK_QUEUE_HANDLE v11; // [rsp+20h] [rbp-30h] BYREF
+  _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+38h] [rbp-18h] BYREF
+
+  v2 = SpinLock[91];
+  memset(&v11, 0, sizeof(v11));
+  if ( v2 )
+  {
+    NetioNrtDereferenceRecord(v2);
+  }
+  if ( SpinLock[78] )
+  {
+    WfpAlepNotifyEndpointDeletion((__int64)SpinLock);
+  }
+  if ( SpinLock[67] )
+  {
+    WfpAleRemoveEndpoint((__int64)SpinLock);
+  }
+  if ( SpinLock[61] )
+  {
+    WfpAleFreeSecurityInformation(SpinLock);
+  }
+  v3 = SpinLock[68];
+  if ( v3 )
+  {
+    WfpAleDereferenceEndpoint(v3, 2);
+  }
+  if ( *((_DWORD *)SpinLock + 10) == 6 && (SpinLock[6] & 0x10) == 0 )
+  {
+    if ( (SpinLock[25] & 4) != 0 )
+    {
+      _InterlockedDecrement(&gIPSecRequireSecurityConnectionCount);
+    }
+    if ( SpinLock[21] )
+    {
+      IpSecAleDestroyExtensibleContext((__int64 *)SpinLock + 21);
+    }
+    v4 = (volatile signed __int32 *)SpinLock[36];
+    if ( v4 )
+    {
+      _InterlockedDecrement(v4);
+    }
+    if ( SpinLock[31] )
+    {
+      memset(&LockHandle, 0, sizeof(LockHandle));
+      AleAcquireEndpointLockEx(SpinLock, &LockHandle, "WfpAlepEndpointCleanup");
+      WfpAlepFreePeerTokenInformation((void **)SpinLock + 31);
+      AleReleaseEndpointLock((__int64)SpinLock, &LockHandle);
+    }
+    v5 = SpinLock[32];
+    if ( v5 )
+    {
+      WfpAleDereferencePeerInformation(v5);
+    }
+    if ( !SpinLock[44] && (SpinLock[6] & 0x100000) == 0 && (SpinLock[41] & 1) != 0 )
+    {
+      IppDereferenceLocalAddress(SpinLock[59]);
+      SpinLock[59] = 0LL;
+    }
+  }
+  v6 = (void *)SpinLock[20];
+  if ( v6 )
+  {
+    WfpAleDereferenceSecureSocketPolicy(v6);
+  }
+  v7 = (void *)SpinLock[89];
+  if ( v7 )
+  {
+    ExFreePoolWithTag(v7, 0);
+    SpinLock[89] = 0LL;
+  }
+  AleEdgeIFsCleanup((_QWORD *)SpinLock[39]);
+  if ( (*((_DWORD *)SpinLock + 10) != 6 || (SpinLock[6] & 0x10) != 0) && SpinLock[86] )
+  {
+    AleAcquireEndpointLockEx(SpinLock, &v11, "WfpAlepEndpointCleanup");
+    WfpHashtableDestroy(
+      (PRTL_DYNAMIC_HASH_TABLE)SpinLock[86],
+      (void (__fastcall *)(_RTL_DYNAMIC_HASH_TABLE_ENTRY **))AleRedirectRecordFreeHashtableDestroyCallback);
+    WfpPoolFree((void **)SpinLock + 86);
+    AleReleaseEndpointLock((__int64)SpinLock, &v11);
+  }
+  if ( SpinLock[87] )
+  {
+    AleAcquireEndpointLockEx(SpinLock, &v11, "WfpAlepEndpointCleanup");
+    WfpHashtableDestroy(
+      (PRTL_DYNAMIC_HASH_TABLE)SpinLock[87],
+      (void (__fastcall *)(_RTL_DYNAMIC_HASH_TABLE_ENTRY **))AleConnectionPolicyRecordFreeCallback);
+    WfpPoolFree((void **)SpinLock + 87);
+    AleReleaseEndpointLock((__int64)SpinLock, &v11);
+  }
+  if ( *((_DWORD *)SpinLock + 10) == 6 && (SpinLock[6] & 0x10) == 0 )
+  {
+    v8 = SpinLock[56];
+    if ( v8 )
+    {
+      AleRedirectRecordDereference(v8);
+    }
+  }
+  v9 = (volatile signed __int32 *)SpinLock[57];
+  if ( v9 )
+  {
+    AleAcceptRedirectRecordDereference(v9);
+  }
+  v10 = SpinLock[59];
+  if ( v10 && (*((_DWORD *)SpinLock + 13) & 0x10) != 0 )
+  {
+    IppDereferenceLocalAddress(v10);
+  }
+  TlShimPurgeAllLayerCache(SpinLock);
+  if ( *((_DWORD *)SpinLock + 10) != 6 || (SpinLock[6] & 0x10) != 0 )
+  {
+    AleAcquireEndpointLockEx(SpinLock, &v11, "WfpAlepEndpointCleanup");
+    if ( SpinLock[69] )
+    {
+      WfpPoolFree((void **)SpinLock + 69);
+    }
+    AleReleaseEndpointLock((__int64)SpinLock, &v11);
+  }
+  PplFreeToLookasideList((__int64)endpointPPLookasideList, SpinLock);
+}

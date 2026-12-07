@@ -1,0 +1,35 @@
+/*
+ * XREFs of ??1CDCompShellTabThumbnail@@UEAA@XZ
+ * Callers:
+ *     ??_GCDCompShellTabThumbnail@@UEAAPEAXI@Z
+ * Callees:
+ *     ??1CDCompAbstractThumbnail@@IEAA@XZ
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?InternalRelease@?$ComPtr@UIDCompositionTarget@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall CDCompShellTabThumbnail::~CDCompShellTabThumbnail(CDCompShellTabThumbnail *this)
+{
+  __int64 v2; // rcx
+  __int64 v3; // rcx
+
+  v2 = *((_QWORD *)this + 79);
+  if ( v2 )
+  {
+    *((_QWORD *)this + 79) = 0LL;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
+  }
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 78);
+  Microsoft::WRL::ComPtr<IDCompositionTarget>::InternalRelease((__int64 *)this + 77);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 76);
+  v3 = *((_QWORD *)this + 75);
+  if ( v3 )
+  {
+    *((_QWORD *)this + 75) = 0LL;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v3 + 16LL))(v3);
+  }
+  *((_DWORD *)this + 149) = -1073741823;
+  CDCompAbstractThumbnail::~CDCompAbstractThumbnail(this);
+}

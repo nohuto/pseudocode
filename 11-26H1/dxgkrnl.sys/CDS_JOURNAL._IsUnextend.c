@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?_IsUnextend@CDS_JOURNAL@@CA_NAEBU_ENTRY@1@@Z
+ * Callers:
+ *     ?_CommitEntry@CDS_JOURNAL@@CAJAEBU_ENTRY@1@PEAVCCD_TOPOLOGY@@_N@Z
+ *     ?CommitTo@CDS_JOURNAL@@QEBAJPEAVCCD_TOPOLOGY@@_NPEAG@Z
+ * Callees:
+ *     <none>
+ */
+
+bool __fastcall CDS_JOURNAL::_IsUnextend(const struct CDS_JOURNAL::_ENTRY *a1)
+{
+  return (*((_DWORD *)a1 + 11) & 0x180000) == 0x180000 && !*((_DWORD *)a1 + 17) && !*((_DWORD *)a1 + 18);
+}

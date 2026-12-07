@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?ThreadStart@DWM@KST@InputTraceLogging@@SAXK@Z
+ * Callers:
+ *     ?Run@CKstBase@@AEAAKXZ
+ * Callees:
+ *     ?Provider@InputTraceLogging@@SAQEBU_tlgProvider_t@@XZ
+ *     __security_check_cookie
+ *     _tlgWriteTransfer_EventWriteTransfer
+ */
+
+void __fastcall InputTraceLogging::KST::DWM::ThreadStart(int a1)
+{
+  const struct _tlgProvider_t *v2; // rax
+  int v3; // [rsp+30h] [rbp-48h] BYREF
+  _EVENT_DATA_DESCRIPTOR v4; // [rsp+38h] [rbp-40h] BYREF
+  int *v5; // [rsp+58h] [rbp-20h]
+  int v6; // [rsp+60h] [rbp-18h]
+  int v7; // [rsp+64h] [rbp-14h]
+
+  v2 = InputTraceLogging::Provider();
+  if ( *(_DWORD *)v2 > 4u && (*((_BYTE *)v2 + 16) & 2) != 0 && (*((_QWORD *)v2 + 3) & 2LL) == *((_QWORD *)v2 + 3) )
+  {
+    v7 = 0;
+    v5 = &v3;
+    v3 = a1;
+    v6 = 4;
+    tlgWriteTransfer_EventWriteTransfer((__int64)v2, (unsigned __int8 *)dword_1800126AF, 0LL, 0LL, 3u, &v4);
+  }
+}

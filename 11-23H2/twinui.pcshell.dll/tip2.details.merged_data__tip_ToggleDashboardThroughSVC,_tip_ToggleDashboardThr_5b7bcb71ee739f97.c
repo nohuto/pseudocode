@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?deserialize@?$merged_data@U_tip_ToggleDashboardThroughSVC@@U1@@details@tip2@@EEAAXAEAVinput_archive@tson@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$serialize@Vinput_archive@tson@@@_tip_ToggleDashboardThroughSVC@@QEAAXAEAVinput_archive@tson@@@Z
+ *     ?finishNode@input_archive@tson@@QEAAXXZ
+ *     ?startNode@input_archive@tson@@QEAAXXZ
+ */
+
+void __fastcall tip2::details::merged_data<_tip_ToggleDashboardThroughSVC,_tip_ToggleDashboardThroughSVC>::deserialize(
+        __int64 a1,
+        __int64 a2)
+{
+  __int64 v4; // rdx
+
+  *(_BYTE *)(a2 + 24) = 4;
+  *(_QWORD *)(a2 + 16) = "test";
+  tson::input_archive::startNode((tson::input_archive *)a2);
+  _tip_ToggleDashboardThroughSVC::serialize<tson::input_archive>((a1 + 248) & -(__int64)(a1 != 0), a2);
+  tson::input_archive::finishNode((tson::input_archive *)a2, v4);
+}

@@ -1,0 +1,64 @@
+/*
+ * XREFs of KeSetCoalescableTimer
+ * Callers:
+ *     AnFwDisplayBackgroundUpdate
+ *     AnFwDisplayFade
+ *     AnFwDisplayProgressIndicator
+ *     AnFwProgressIndicatorTransition
+ *     CcBcbProfiler
+ *     CcInitializeBcbProfiler
+ *     CcPostPVCMDelayedDelete
+ *     CcProcessDelayedDeletePVCM
+ *     CcRescheduleLazyWriteScan
+ *     CcRescheduleLazyWriteScanOnVolume
+ *     CcSetTelemetryPeriodicTimer
+ *     CcTelemetryPeriodicTimerCallback
+ *     CmpArmLazyWriter
+ *     CmpCompleteLazyWrite
+ *     EtwpRequestFlushTimer
+ *     ExpSetWorkerFactoryDeferredCreateTimer
+ *     ExpTimerAdjust
+ *     ExpTimerDpcRoutine
+ *     ExpTimerResume
+ *     ExpWorkQueueManagerThread
+ *     IopEnableTimer
+ *     IopErrorLogQueueRequest
+ *     PiDrvDbNodeActionCallback
+ *     PopFxArmResidentTimer
+ *     PopFxScheduleDeviceIdleTimer
+ *     PopInitializeSystemIdleDetection
+ *     PopPepArmIdleTimer
+ *     sub_14070FF20
+ * Callees:
+ *     KiEncodeTolerableDelayValue
+ *     KiSetTimerEx
+ */
+
+BOOLEAN __stdcall KeSetCoalescableTimer(
+        PKTIMER Timer,
+        LARGE_INTEGER DueTime,
+        ULONG Period,
+        ULONG TolerableDelay,
+        PKDPC Dpc)
+{
+  __int64 v5; // rax
+  ULONG v6; // r11d
+  unsigned __int8 v7; // r9
+  __int64 QuadPart; // r10
+  unsigned int v11; // ecx
+
+  v5 = TolerableDelay;
+  v6 = Period;
+  v7 = 0;
+  QuadPart = DueTime.QuadPart;
+  if ( (_DWORD)v5 )
+  {
+    v11 = 10000 * v5;
+    if ( (unsigned __int64)(10000 * v5) > 0x927C00 )
+    {
+      v11 = 9600000;
+    }
+    v7 = 4 * KiEncodeTolerableDelayValue(v11);
+  }
+  return KiSetTimerEx((__int64)Timer, QuadPart, v6, v7, (__int64)Dpc);
+}

@@ -1,0 +1,91 @@
+/*
+ * XREFs of _lambda_4a1e629a3f6d640c418a20f257a85959_::operator()
+ * Callers:
+ *     Windows::Internal::ComTaskPool::CTaskWrapper__lambda_4a1e629a3f6d640c418a20f257a85959___::Run
+ * Callees:
+ *     ??$IID_PPV_ARGS_Helper@V?$ComPtr@UIHolographicViewTransitionNotificationService@@@WRL@Microsoft@@@@YAPEAPEAXV?$ComPtrRef@V?$ComPtr@UIHolographicViewTransitionNotificationService@@@WRL@Microsoft@@@Details@WRL@Microsoft@@@Z
+ *     ??1?$CCoTaskMemPtr@E@@QEAA@XZ
+ *     ?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_RLTM@@@details@wil@@QEAA_NXZ
+ *     ?InternalRelease@?$ComPtr@UIUnknown@@@WRL@Microsoft@@IEAAKXZ
+ *     ?QueryTabletMode@TabletModeHelpers@@YAJPEAW4_TABLETMODESTATE@@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     McTemplateU0zqtq_EventWriteTransfer
+ */
+
+// Hidden C++ exception states: #wind=2
+void __fastcall lambda_4a1e629a3f6d640c418a20f257a85959_::operator()(char *a1)
+{
+  unsigned __int64 v2; // r12
+  __int64 v3; // rax
+  __int64 v4; // r14
+  __int64 v5; // r13
+  enum _TABLETMODESTATE *v6; // rdx
+  unsigned int i; // r15d
+  __int64 v8; // rdi
+  int (__fastcall *v9)(__int64, _QWORD, GUID *, __int64 *); // rbx
+  __int64 *v10; // rax
+  unsigned int v11; // [rsp+80h] [rbp+48h] BYREF
+  int CallbackContext; // [rsp+88h] [rbp+50h] BYREF
+  __int64 v13; // [rsp+90h] [rbp+58h] BYREF
+  const wchar_t *v14; // [rsp+98h] [rbp+60h] BYREF
+
+  v14 = 0LL;
+  (*(void (__fastcall **)(_QWORD, const wchar_t **))(**(_QWORD **)(*(_QWORD *)a1 + 24LL) + 32LL))(
+    *(_QWORD *)(*(_QWORD *)a1 + 24LL),
+    &v14);
+  v2 = 0LL;
+  v3 = *(_QWORD *)a1;
+  if ( *(_QWORD *)(*(_QWORD *)a1 + 16LL) )
+  {
+    v4 = 0LL;
+    do
+    {
+      v5 = *(_QWORD *)(v3 + 8);
+      CallbackContext = 0;
+      if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
+      {
+        if ( !wil::details::FeatureImpl<__WilFeatureTraits_Feature_RLTM>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_RLTM>::GetImpl'::`2'::impl) )
+        {
+          TabletModeHelpers::QueryTabletMode(&CallbackContext, v6);
+        }
+        if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
+        {
+          McTemplateU0zqtq_EventWriteTransfer(
+            (unsigned __int8)a1[8],
+            (__int64)v6,
+            v14,
+            *(_DWORD *)(v4 + v5),
+            a1[8],
+            CallbackContext);
+        }
+      }
+      v11 = 0;
+      if ( (*(int (__fastcall **)(_QWORD, unsigned int *))(**(_QWORD **)(*(_QWORD *)a1 + 32LL) + 24LL))(
+             *(_QWORD *)(*(_QWORD *)a1 + 32LL),
+             &v11) >= 0 )
+      {
+        for ( i = 0; i < v11; ++i )
+        {
+          v13 = 0LL;
+          v8 = *(_QWORD *)(*(_QWORD *)a1 + 32LL);
+          v9 = *(int (__fastcall **)(__int64, _QWORD, GUID *, __int64 *))(*(_QWORD *)v8 + 32LL);
+          v10 = IID_PPV_ARGS_Helper<Microsoft::WRL::ComPtr<IHolographicViewTransitionNotificationService>>(&v13);
+          if ( v9(v8, i, &GUID_2ccdcaf2_ca4f_45b0_940b_d5b78a628060, v10) >= 0 )
+          {
+            (*(void (__fastcall **)(__int64, _QWORD, _QWORD, _QWORD))(*(_QWORD *)v13 + 24LL))(
+              v13,
+              *(_QWORD *)(*(_QWORD *)a1 + 24LL),
+              *(unsigned int *)(v4 + v5),
+              *(_QWORD *)(v4 + v5 + 8));
+          }
+          Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(&v13);
+        }
+      }
+      ++v2;
+      v4 += 16LL;
+      v3 = *(_QWORD *)a1;
+    }
+    while ( v2 < *(_QWORD *)(*(_QWORD *)a1 + 16LL) );
+  }
+  CCoTaskMemPtr<unsigned char>::~CCoTaskMemPtr<unsigned char>((void **)&v14);
+}

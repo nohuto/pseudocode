@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?ReferencePort@DispBrokerClient@@AEAA?AVDispBrokerClientReference@@XZ
+ * Callers:
+ *     ?SendDisplayBrokerMessage@DispBrokerClient@@QEAAJKPEAU_PORT_MESSAGE@@PEAU_ALPC_MESSAGE_ATTRIBUTES@@0PEA_K1PEAT_LARGE_INTEGER@@@Z
+ * Callees:
+ *     ??0DXGAUTOPUSHLOCK@@QEAA@QEAVDXGPUSHLOCK@@_N@Z
+ *     ?AcquireShared@DXGPUSHLOCK@@QEAAXXZ
+ *     ?Assign@DispBrokerClientReference@@QEAAXPEAVDispBrokerClientHandle@@@Z
+ *     ?IsClientHandleValid@DispBrokerClient@@AEAA_NXZ
+ *     ?Release@DXGAUTOPUSHLOCK@@QEAAXXZ
+ */
+
+HANDLE **__fastcall DispBrokerClient::ReferencePort(__int64 a1, HANDLE **a2)
+{
+  _BYTE v5[8]; // [rsp+20h] [rbp-28h] BYREF
+  PULONG_PTR PushLock; // [rsp+28h] [rbp-20h]
+  int v7; // [rsp+30h] [rbp-18h]
+
+  *a2 = 0LL;
+  DispBrokerClientReference::Assign(a2, 0LL);
+  DXGAUTOPUSHLOCK::DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v5, (struct _KTHREAD **)(a1 + 16), 0);
+  DXGPUSHLOCK::AcquireShared(PushLock);
+  v7 = 1;
+  if ( DispBrokerClient::IsClientHandleValid((DispBrokerClient *)a1) )
+  {
+    DispBrokerClientReference::Assign(a2, *(HANDLE **)(a1 + 48));
+  }
+  DXGAUTOPUSHLOCK::Release((DXGAUTOPUSHLOCK *)v5);
+  return a2;
+}

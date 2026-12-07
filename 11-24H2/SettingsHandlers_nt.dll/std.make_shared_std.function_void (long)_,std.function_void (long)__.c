@@ -1,0 +1,44 @@
+/*
+ * XREFs of ??$make_shared@V?$function@$$A6AXJ@Z@std@@V12@@std@@YA?AV?$shared_ptr@V?$function@$$A6AXJ@Z@std@@@0@$$QEAV?$function@$$A6AXJ@Z@0@@Z
+ * Callers:
+ *     ?Install@BrailleInstaller@Accessibility@SystemSettings@@QEAAX$$QEAV?$function@$$A6AXW4BrailleInstallationStatus@Accessibility@SystemSettings@@J@Z@std@@@Z
+ *     ?InstallWithProgress@BrailleInstaller@Accessibility@SystemSettings@@QEAAX$$QEAV?$function@$$A6AXW4BrailleInstallationStatus@Accessibility@SystemSettings@@J@Z@std@@$$QEAV?$function@$$A6AXI@Z@5@@Z
+ *     ?SetDriver@BrailleDriverSwitcher@Accessibility@SystemSettings@@QEAAXV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@$$QEAV?$function@$$A6AXJ@Z@5@@Z
+ * Callees:
+ *     ??1?$_Func_class@X$$V@std@@QEAA@XZ
+ *     ??2@YAPEAX_K@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+_QWORD *__fastcall std::make_shared<std::function<void (long)>,std::function<void (long)>>(_QWORD *a1, __int64 a2)
+{
+  _DWORD *v4; // r14
+  __int64 v5; // rcx
+  __int64 v6; // rdx
+  _QWORD *result; // rax
+
+  v4 = operator new(80LL);
+  *(_OWORD *)v4 = 0LL;
+  v4[2] = 1;
+  v4[3] = 1;
+  *(_QWORD *)v4 = &std::_Ref_count_obj2<std::function<void (long)>>::`vftable';
+  *((_QWORD *)v4 + 9) = 0LL;
+  v5 = *(_QWORD *)(a2 + 56);
+  if ( v5 )
+  {
+    if ( v5 == a2 )
+    {
+      *((_QWORD *)v4 + 9) = (*(__int64 (__fastcall **)(__int64, _DWORD *))(*(_QWORD *)v5 + 8LL))(v5, v4 + 4);
+      std::_Func_class<void,>::~_Func_class<void,>(a2, v6);
+    }
+    else
+    {
+      *((_QWORD *)v4 + 9) = v5;
+      *(_QWORD *)(a2 + 56) = 0LL;
+    }
+  }
+  result = a1;
+  *a1 = v4 + 4;
+  a1[1] = v4;
+  return result;
+}

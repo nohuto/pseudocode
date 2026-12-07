@@ -1,0 +1,77 @@
+/*
+ * XREFs of ?HasAppDefaultsCapability@@YA_NW4AppDefaultsCapability@ApplicationDefaults@Internal@Windows@@@Z
+ * Callers:
+ *     QueryUserAssocAndVerifyHash
+ *     TryToResetToRecommendedApp
+ * Callees:
+ *     ?HasAppDefaultsRegVal@@YA_NXZ
+ *     IsSHELL32_SHIsVirtualDevicePresent
+ */
+
+bool __fastcall HasAppDefaultsCapability(int a1)
+{
+  char v1; // bl
+  int v2; // ecx
+  int v3; // ecx
+  int v4; // ecx
+  int v5; // ecx
+  int v6; // ecx
+  int v7; // ecx
+  int v8; // ecx
+
+  v1 = 0;
+  if ( a1 )
+  {
+    v2 = a1 - 1;
+    if ( !v2 )
+    {
+      return IsSHELL32_SHIsVirtualDevicePresent() != 0;
+    }
+    v3 = v2 - 1;
+    if ( !v3 )
+    {
+      return HasAppDefaultsRegVal();
+    }
+    v4 = v3 - 1;
+    if ( !v4 )
+    {
+      return IsSHELL32_SHIsVirtualDevicePresent() != 0;
+    }
+    v5 = v4 - 1;
+    if ( !v5 )
+    {
+      return IsSHELL32_SHIsVirtualDevicePresent() != 0;
+    }
+    v6 = v5 - 1;
+    if ( !v6 )
+    {
+      return IsSHELL32_SHIsVirtualDevicePresent() != 0;
+    }
+    v7 = v6 - 1;
+    if ( !v7 )
+    {
+      return IsSHELL32_SHIsVirtualDevicePresent() != 0;
+    }
+    v8 = v7 - 1;
+    if ( v8 )
+    {
+      if ( v8 == 1 )
+      {
+        return IsSHELL32_SHIsVirtualDevicePresent() != 0;
+      }
+      return 0;
+    }
+    else
+    {
+      return HasAppDefaultsRegVal();
+    }
+  }
+  else
+  {
+    if ( !IsSHELL32_SHIsVirtualDevicePresent() )
+    {
+      return !HasAppDefaultsRegVal();
+    }
+    return v1;
+  }
+}

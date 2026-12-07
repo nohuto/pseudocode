@@ -1,0 +1,54 @@
+/*
+ * XREFs of ?SetElevatedToken@CUser@@AEAAKXZ
+ * Callers:
+ *     ?InitializeLogonData@CUser@@QEAAKPEAXU_LUID@@0PEAU_MSV1_0_INTERACTIVE_PROFILE@@W4ProfileSource@@AEBU_FILETIME@@PEAU_QUOTA_LIMITS@@@Z
+ * Callees:
+ *     WPP_SF_D
+ */
+
+ULONG __fastcall CUser::SetElevatedToken(HANDLE *this)
+{
+  NTSTATUS v2; // eax
+  NTSTATUS v3; // ebx
+  CUser *v5; // rcx
+  unsigned __int16 v6; // dx
+  ULONG ReturnLength; // [rsp+40h] [rbp+8h] BYREF
+  int v8; // [rsp+48h] [rbp+10h] BYREF
+  void *TokenInformation; // [rsp+50h] [rbp+18h] BYREF
+
+  ReturnLength = 0;
+  TokenInformation = 0LL;
+  v2 = NtQueryInformationToken(this[17], TokenElevationType, &v8, 4u, &ReturnLength);
+  v3 = v2;
+  if ( v2 < 0 )
+  {
+    v5 = WPP_GLOBAL_Control;
+    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
+      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
+      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    {
+      v6 = 242;
+LABEL_10:
+      WPP_SF_D(*((_QWORD *)v5 + 2), v6, (__int64)&WPP_32979bee6e5f341cb9c18901cd947489_Traceguids, v2);
+    }
+  }
+  else if ( v8 == 3 )
+  {
+    v2 = NtQueryInformationToken(this[17], TokenLinkedToken, &TokenInformation, 8u, &ReturnLength);
+    v3 = v2;
+    if ( v2 >= 0 )
+    {
+      this[18] = TokenInformation;
+      return RtlNtStatusToDosError(v3);
+    }
+    v5 = WPP_GLOBAL_Control;
+    if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
+      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x20) != 0
+      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    {
+      v6 = 243;
+      goto LABEL_10;
+    }
+  }
+  return RtlNtStatusToDosError(v3);
+}

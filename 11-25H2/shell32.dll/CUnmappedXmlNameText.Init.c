@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?Init@CUnmappedXmlNameText@@UEAAJPEAUIXmlReader@@W4XmlNodeType@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?s_ReadName@CXmlEntity@@SAJPEAUIXmlReader@@PEAPEAG@Z
+ *     ?s_ReadText@CXmlEntity@@SAJPEAUIXmlReader@@PEAPEAG@Z
+ */
+
+__int64 __fastcall CUnmappedXmlNameText::Init(CUnmappedXmlNameText *this, struct IXmlReader *a2, enum XmlNodeType a3)
+{
+  __int64 result; // rax
+
+  *((_DWORD *)this + 2) = a3;
+  result = CXmlEntity::s_ReadName(a2, (char **)this + 2);
+  if ( (int)result >= 0 )
+  {
+    return CXmlEntity::s_ReadText(a2, (char **)this + 3);
+  }
+  return result;
+}

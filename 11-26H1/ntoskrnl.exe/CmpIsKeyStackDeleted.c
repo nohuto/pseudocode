@@ -1,0 +1,84 @@
+/*
+ * XREFs of CmpIsKeyStackDeleted
+ * Callers:
+ *     CmpCreateChild
+ *     CmpCreateKeyBody
+ *     CmpDoParseKey
+ *     CmpEnlistKeyBody
+ *     CmpGetSymbolicLinkTarget
+ *     CmpPromoteKey
+ *     CmRenameKey
+ * Callees:
+ *     CmListGetNextElement
+ *     CmpTransUowIsEqual
+ */
+
+char __fastcall CmpIsKeyStackDeleted(__int64 a1, __int64 a2)
+{
+  __int16 v2; // ax
+  __int64 v4; // rdx
+  __int64 v6; // r9
+  char *NextElement; // rax
+  __int64 v8; // r10
+  __int64 v9; // rcx
+  __int64 v10; // rax
+  __int64 v11; // rdx
+  _QWORD *v12; // [rsp+30h] [rbp+8h] BYREF
+
+  v2 = *(_WORD *)(a1 + 2);
+  v12 = 0LL;
+  while ( 1 )
+  {
+    if ( v2 < 0 )
+    {
+      return 1;
+    }
+    v4 = v2 >= 2 ? *(_QWORD *)(*(_QWORD *)(a1 + 24) + 8LL * v2 - 16) : *(_QWORD *)(a1 + 8LL * v2 + 8);
+    if ( *(_WORD *)(v4 + 66) && *(_BYTE *)(v4 + 65) == 1 )
+    {
+      return 1;
+    }
+    if ( *(_DWORD *)(v4 + 40) != -1 )
+    {
+      break;
+    }
+    --v2;
+  }
+  if ( a2 )
+  {
+    v6 = *(_QWORD *)(a1 + 8);
+    while ( 1 )
+    {
+      NextElement = CmListGetNextElement((_QWORD **)(v6 + 208), &v12, 32);
+      if ( !NextElement )
+      {
+        break;
+      }
+      if ( *((_DWORD *)NextElement + 17) == 2 )
+      {
+        v9 = *((_QWORD *)NextElement + 7);
+        if ( !v9 )
+        {
+          return 0;
+        }
+        if ( v9 != v8 )
+        {
+          v10 = *(_QWORD *)(v9 + 56);
+          if ( v10 && (v11 = *(_QWORD *)(v8 + 56)) != 0 )
+          {
+            if ( v10 != v11 )
+            {
+              return 0;
+            }
+          }
+          else if ( !CmpTransUowIsEqual((const void *)(v9 + 88), (const void *)(v8 + 88)) )
+          {
+            return 0;
+          }
+        }
+        return 1;
+      }
+    }
+  }
+  return 0;
+}

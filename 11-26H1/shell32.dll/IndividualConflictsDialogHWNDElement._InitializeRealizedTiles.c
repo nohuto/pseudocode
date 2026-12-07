@@ -1,0 +1,153 @@
+/*
+ * XREFs of ?_InitializeRealizedTiles@IndividualConflictsDialogHWNDElement@@AEAAJW4CONFLICT_FILTER@@@Z
+ * Callers:
+ *     ?_SetCurrentDataMode@IndividualConflictsDialogHWNDElement@@AEAAJW4CONFLICT_FILTER@@@Z
+ * Callees:
+ *     ?_CreateAndAddTile@IndividualConflictsDialogHWNDElement@@AEAAJKW4CONFLICT_FILTER@@PEAPEAVIndividualConflictTileElement@@@Z
+ *     ?_SetConflictTileVisibility@IndividualConflictsDialogHWNDElement@@AEAAJPEAVElement@DirectUI@@_N@Z
+ *     ?_UpdateSpacerHeights@IndividualConflictsDialogHWNDElement@@AEAAXXZ
+ *     ?Release@CValuePtr@@QEAAXXZ
+ *     ?SHLogicalToPhysicalDPI@@YAXPEAUHWND__@@PEAH1@Z
+ *     __security_check_cookie
+ *     WPP_SF_
+ *     WPP_SF_d
+ *     WPP_SF_Dd
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall IndividualConflictsDialogHWNDElement::_InitializeRealizedTiles(__int64 a1, int a2)
+{
+  int v4; // ebx
+  unsigned int v5; // ecx
+  int v6; // eax
+  IndividualConflictsDialogHWNDElement *v7; // rcx
+  _UNKNOWN **v8; // rcx
+  unsigned int v9; // esi
+  int v10; // eax
+  IndividualConflictsDialogHWNDElement *v11; // rcx
+  unsigned int v12; // eax
+  unsigned int v13; // r9d
+  unsigned int v14; // eax
+  int v16; // [rsp+30h] [rbp-38h] BYREF
+  int v17; // [rsp+34h] [rbp-34h] BYREF
+  __int64 v18; // [rsp+38h] [rbp-30h] BYREF
+
+  v4 = 0;
+  v5 = *(_DWORD *)(a1 + 408);
+  if ( v5 )
+  {
+    v6 = 20;
+    if ( v5 < 0x14 )
+    {
+      v6 = v5;
+    }
+    *(_DWORD *)(a1 + 412) = v6;
+    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    {
+      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x30u, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids);
+    }
+    v4 = IndividualConflictsDialogHWNDElement::_CreateAndAddTile(a1, 0xFFFFFFFF, a2, (__int64 *)(a1 + 344));
+    if ( v4 < 0 )
+    {
+      goto LABEL_29;
+    }
+    v4 = IndividualConflictsDialogHWNDElement::_SetConflictTileVisibility(
+           v7,
+           *(struct DirectUI::Element **)(a1 + 344),
+           0);
+    if ( v4 < 0 )
+    {
+      goto LABEL_29;
+    }
+    v8 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 8) != 0 )
+    {
+      WPP_SF_Dd(
+        *((_QWORD *)WPP_GLOBAL_Control + 2),
+        0x31u,
+        (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids,
+        *(_DWORD *)(a1 + 412),
+        *(_DWORD *)(a1 + 408));
+      v8 = (_UNKNOWN **)WPP_GLOBAL_Control;
+    }
+    v9 = 0;
+    if ( *(_DWORD *)(a1 + 412) )
+    {
+      while ( v4 >= 0 )
+      {
+        v10 = IndividualConflictsDialogHWNDElement::_CreateAndAddTile(a1, v9, a2, 0LL);
+        v4 = v10;
+        if ( ++v9 >= *(_DWORD *)(a1 + 412) )
+        {
+          if ( v10 < 0 )
+          {
+            break;
+          }
+          v8 = (_UNKNOWN **)WPP_GLOBAL_Control;
+          goto LABEL_17;
+        }
+      }
+    }
+    else
+    {
+LABEL_17:
+      if ( v8 != &WPP_GLOBAL_Control && (*((_BYTE *)v8 + 28) & 8) != 0 )
+      {
+        WPP_SF_((__int64)v8[2], 0x32u, (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids);
+      }
+      v4 = IndividualConflictsDialogHWNDElement::_CreateAndAddTile(a1, 0xFFFFFFFF, a2, (__int64 *)(a1 + 360));
+      if ( v4 >= 0 )
+      {
+        v4 = IndividualConflictsDialogHWNDElement::_SetConflictTileVisibility(
+               v11,
+               *(struct DirectUI::Element **)(a1 + 360),
+               0);
+        if ( v4 >= 0 )
+        {
+          *(_DWORD *)(a1 + 436) = 0;
+          *(_DWORD *)(a1 + 428) = 0;
+          *(_BYTE *)(a1 + 432) = 1;
+          *(_DWORD *)(a1 + 420) = 0;
+          *(_DWORD *)(a1 + 416) = *(_DWORD *)(a1 + 412);
+          v16 = 1;
+          v17 = 103;
+          SHLogicalToPhysicalDPI(0LL, 0LL, &v16);
+          SHLogicalToPhysicalDPI(0LL, 0LL, &v17);
+          SHLogicalToPhysicalDPI(*(HWND *)(a1 + 296), 0LL, &v16);
+          SHLogicalToPhysicalDPI(*(HWND *)(a1 + 296), 0LL, &v17);
+          *(_DWORD *)(a1 + 440) = v17 + v16;
+          v18 = 0LL;
+          v12 = *(_DWORD *)(DirectUI::Element::GetExtent(*(_QWORD *)(a1 + 328), (__int64)&v18) + 4);
+          v13 = *(_DWORD *)(a1 + 440);
+          if ( v12 >= *(_DWORD *)(a1 + 412) * v13 )
+          {
+            v12 = *(_DWORD *)(a1 + 412) * *(_DWORD *)(a1 + 440);
+          }
+          *(_DWORD *)(a1 + 444) = v12;
+          v14 = v12 / v13 + 2;
+          if ( v14 >= *(_DWORD *)(a1 + 416) )
+          {
+            v14 = *(_DWORD *)(a1 + 416);
+          }
+          *(_DWORD *)(a1 + 424) = v14;
+          IndividualConflictsDialogHWNDElement::_UpdateSpacerHeights((IndividualConflictsDialogHWNDElement *)a1);
+          CValuePtr::Release((CValuePtr *)&v18);
+        }
+      }
+    }
+    DirectUI::BaseScrollViewer::SetYOffset(*(_QWORD *)(a1 + 328), 0LL);
+    if ( v4 < 0 )
+    {
+LABEL_29:
+      if ( WPP_GLOBAL_Control != (_UNKNOWN *)&WPP_GLOBAL_Control && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 2) != 0 )
+      {
+        WPP_SF_d(
+          *((_QWORD *)WPP_GLOBAL_Control + 2),
+          0x33u,
+          (__int64)&WPP_fedc612f659c3164117db71767d94b12_Traceguids,
+          v4);
+      }
+    }
+  }
+  return (unsigned int)v4;
+}

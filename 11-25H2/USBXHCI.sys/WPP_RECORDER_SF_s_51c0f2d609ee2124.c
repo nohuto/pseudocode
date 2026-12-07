@@ -1,0 +1,81 @@
+/*
+ * XREFs of WPP_RECORDER_SF_s
+ * Callers:
+ *     Controller_HwVerifierBreakIfEnabled
+ * Callees:
+ *     _guard_dispatch_icall
+ */
+
+/*
+ * Hex-Rays decompilation failed for WPP_RECORDER_SF_s
+ * Reason: call analysis failed
+ * Fallback: raw IDA disassembly follows.
+ *
+ * mov     rax, rsp
+ * mov     [rax+8], rbx
+ * mov     [rax+10h], rsi
+ * mov     [rax+18h], rdi
+ * mov     [rax+20h], r12
+ * push    r15
+ * sub     rsp, 40h
+ * mov     rdx, cs:WPP_GLOBAL_Control
+ * lea     r15, aNull; "NULL"
+ * mov     rdi, [rsp+48h+arg_28]
+ * or      rbx, 0FFFFFFFFFFFFFFFFh
+ * mov     rsi, rcx
+ * mov     r12d, 116h
+ * mov     eax, [rdx+2Ch]
+ * test    al, 8
+ * jz      short loc_140035575
+ * cmp     byte ptr [rdx+29h], 2
+ * jb      short loc_140035575
+ * test    rdi, rdi
+ * jz      short loc_140035530
+ * mov     rdx, rbx
+ * inc     rdx
+ * cmp     byte ptr [rdi+rdx], 0
+ * jnz     short loc_140035522
+ * inc     rdx
+ * jmp     short loc_140035535
+ * mov     edx, 5
+ * mov     rax, cs:pfnWppTraceMessage
+ * lea     r8, WPP_718a992ea4b836d485a9fdb068624f6e_Traceguids
+ * test    rdi, rdi
+ * mov     rcx, rdi
+ * mov     r9d, r12d
+ * cmovz   rcx, r15
+ * and     [rsp+48h+var_18], 0
+ * mov     [rsp+48h+var_20], rdx
+ * mov     edx, 2Bh ; '+'
+ * mov     qword ptr [rsp+48h+MessageNumber], rcx
+ * mov     rcx, cs:WPP_GLOBAL_Control
+ * mov     rcx, [rcx+18h]
+ * call    _guard_dispatch_icall
+ * test    rdi, rdi
+ * jz      short loc_140035588
+ * inc     rbx
+ * cmp     byte ptr [rdi+rbx], 0
+ * jnz     short loc_14003557A
+ * inc     rbx
+ * jmp     short loc_14003558D
+ * mov     ebx, 5
+ * test    rdi, rdi
+ * lea     r9, WPP_718a992ea4b836d485a9fdb068624f6e_Traceguids; MessageGuid
+ * mov     edx, 2; MessageLevel
+ * mov     rcx, rsi; AutoLogContext
+ * cmovz   rdi, r15
+ * and     [rsp+48h+var_10], 0
+ * mov     [rsp+48h+var_18], rbx
+ * mov     [rsp+48h+var_20], rdi
+ * lea     r8d, [rdx+2]; MessageFlags
+ * mov     [rsp+48h+MessageNumber], r12w; MessageNumber
+ * call    cs:__imp_WppAutoLogTrace
+ * nop     dword ptr [rax+rax+00h]
+ * mov     rbx, [rsp+48h+arg_0]
+ * mov     rsi, [rsp+48h+arg_8]
+ * mov     rdi, [rsp+48h+arg_10]
+ * mov     r12, [rsp+48h+arg_18]
+ * add     rsp, 40h
+ * pop     r15
+ * retn
+ */

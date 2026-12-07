@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??_GPauseButton@@UEAAPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z
+ */
+
+PauseButton *__fastcall PauseButton::`scalar deleting destructor'(PauseButton *this, char a2)
+{
+  DirectUI::AccessibleButton::~AccessibleButton(this);
+  if ( (a2 & 1) != 0 )
+  {
+    operator delete(this, (const struct std::nothrow_t *)0xE0);
+  }
+  return this;
+}

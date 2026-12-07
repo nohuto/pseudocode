@@ -1,0 +1,52 @@
+/*
+ * XREFs of ?TransformMatrix@?$consume_Windows_UI_Composition_ICompositionSurfaceBrush2@UCompositionSurfaceBrush@Composition@UI@Windows@winrt@@@impl@winrt@@QEBA@AEBUfloat3x2@Numerics@Foundation@Windows@3@@Z
+ * Callers:
+ *     ??0WallpaperVisual@@QEAA@AEBUtagRECT@@V?$shared_ptr@VWallpaperSurface@@@std@@W4CompositionStretch@Composition@UI@Windows@winrt@@MMMMM@Z
+ * Callees:
+ *     ?throw_hresult@winrt@@YAXUhresult@1@@Z
+ *     ?unconditional_release_ref@?$com_ptr@UIGlobalInterfaceTable@impl@winrt@@@winrt@@AEAAXXZ
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall winrt::impl::consume_Windows_UI_Composition_ICompositionSurfaceBrush2<winrt::Windows::UI::Composition::CompositionSurfaceBrush>::TransformMatrix(
+        void (__fastcall ****a1)(_QWORD, void *, _QWORD *),
+        __int128 *a2)
+{
+  void (__fastcall ***v3)(_QWORD, void *, _QWORD *); // rcx
+  void (__fastcall ***v4)(_QWORD, void *, _QWORD *); // rbx
+  void (__fastcall **v5)(_QWORD, void *, _QWORD *); // rax
+  __int64 result; // rax
+  void (__fastcall ***v7)(_QWORD, void *, _QWORD *); // [rsp+20h] [rbp-48h] BYREF
+  __int128 v8; // [rsp+30h] [rbp-38h] BYREF
+  __int64 v9; // [rsp+40h] [rbp-28h]
+  void (__fastcall ***v10)(_QWORD, void *, _QWORD *); // [rsp+50h] [rbp-18h] BYREF
+
+  v3 = *a1;
+  if ( v3 )
+  {
+    v10 = 0LL;
+    (**v3)(v3, &winrt::impl::guid_v<winrt::Windows::UI::Composition::ICompositionSurfaceBrush2>, &v10);
+    v3 = v10;
+    v4 = v10;
+  }
+  else
+  {
+    v4 = 0LL;
+  }
+  v7 = v3;
+  v5 = *v3;
+  v8 = *a2;
+  v9 = *((_QWORD *)a2 + 2);
+  result = ((__int64 (__fastcall *)(void (__fastcall ***)(_QWORD, void *, _QWORD *), __int128 *))v5[19])(v3, &v8);
+  if ( (int)result < 0 )
+  {
+    winrt::throw_hresult(result);
+  }
+  if ( v4 )
+  {
+    return winrt::com_ptr<winrt::impl::IGlobalInterfaceTable>::unconditional_release_ref((__int64 *)&v7);
+  }
+  return result;
+}

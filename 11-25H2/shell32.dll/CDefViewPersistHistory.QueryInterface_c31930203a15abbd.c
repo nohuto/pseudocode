@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?QueryInterface@CDefViewPersistHistory@@UEAAJAEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     ?QueryInterface@CDefViewPersistHistory@@W7EAAJAEBU_GUID@@PEAPEAX@Z
+ *     ?QueryInterface@CDefViewPersistHistory@@WBI@EAAJAEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __fastcall CDefViewPersistHistory::QueryInterface(
+        CDefViewPersistHistory *this,
+        const struct _GUID *a2,
+        void **a3)
+{
+  return QISearch(this, &stru_180626910, a2, a3);
+}

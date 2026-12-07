@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?SHCreateDUIThreadRef@@YAJPEAJPEAPEAUIUnknown@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0CRefThread@@QEAA@PEAJPEAXK@Z
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ */
+
+__int64 __fastcall SHCreateDUIThreadRef(int *a1, struct IUnknown **a2)
+{
+  CRefThread *v4; // rbx
+  DWORD CurrentThreadId; // eax
+  void *v6; // r8
+
+  v4 = (CRefThread *)operator new(56LL, (const struct std::nothrow_t *)&std::nothrow);
+  if ( v4 )
+  {
+    CurrentThreadId = GetCurrentThreadId();
+    CRefThread::CRefThread(v4, a1, v6, CurrentThreadId);
+    *((_WORD *)v4 + 24) = 0;
+    *((_QWORD *)v4 + 5) = &CDuiRefThread::`vftable'{for `IDuiThreadRef'};
+    *(_QWORD *)v4 = &CDuiRefThread::`vftable'{for `CRefThread'};
+  }
+  else
+  {
+    v4 = 0LL;
+  }
+  *a2 = (struct IUnknown *)v4;
+  return v4 == 0LL ? 0x8007000E : 0;
+}

@@ -1,0 +1,46 @@
+/*
+ * XREFs of ?PublishSystemState@ActionHelper@ContentManagement@@UEAAJPEAUHSTRING__@@IPEBE@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GetWellKnownWnfStateByName@Triggers@CreativeFramework@@YAJPEBGPEAPEBU_WNF_STATE_NAME@@@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+__int64 __fastcall ContentManagement::ActionHelper::PublishSystemState(
+        ContentManagement::ActionHelper *this,
+        HSTRING a2,
+        ULONG a3,
+        const unsigned __int8 *a4)
+{
+  const WCHAR *StringRawBuffer; // rax
+  const struct _WNF_STATE_NAME **v7; // r8
+  int WellKnownWnfStateByName; // ebx
+  __int64 v9; // rdx
+  NTSTATUS v11; // eax
+  unsigned __int16 v12[4]; // [rsp+30h] [rbp-18h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+
+  *(_QWORD *)v12 = 0LL;
+  StringRawBuffer = WindowsGetStringRawBuffer(a2, 0LL);
+  WellKnownWnfStateByName = CreativeFramework::Triggers::GetWellKnownWnfStateByName(StringRawBuffer, v12, v7);
+  if ( WellKnownWnfStateByName < 0 )
+  {
+    v9 = 657LL;
+LABEL_3:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      v9,
+      (__int64)"shellcommon\\shell\\contentdeliverymanager\\utils\\dll\\contentmanagementbroker.cpp",
+      (const char *)(unsigned int)WellKnownWnfStateByName);
+    return (unsigned int)WellKnownWnfStateByName;
+  }
+  v11 = RtlPublishWnfStateData((WNF_STATE_NAME)(*(WNF_STATE_NAME **)v12)->Value, 0LL, a4, a3, 0LL);
+  WellKnownWnfStateByName = v11 | 0x10000000;
+  if ( v11 < 0 )
+  {
+    v9 = 658LL;
+    goto LABEL_3;
+  }
+  return 0LL;
+}

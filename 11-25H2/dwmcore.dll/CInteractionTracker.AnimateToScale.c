@@ -1,0 +1,86 @@
+/*
+ * XREFs of ?AnimateToScale@CInteractionTracker@@AEAAJMAEBUD2DVector2@@MH@Z
+ * Callers:
+ *     ?ProcessMousewheelManipulation@CInteractionTracker@@AEAAXXZ
+ * Callees:
+ *     ?CreateAndStartKeyframeAnimation@CInteractionTracker@@AEAAJW4Enum@InteractionTrackerProperty@@W4DCOMPOSITION_EXPRESSION_TYPE@@AEBUD2DVector4@@MPEAPEAVCScrollKeyframeAnimation@@@Z
+ *     ?DestroyDefaultAnimations@CInteractionTracker@@AEAAX_N@Z
+ *     ?RegisterNotifier@CResource@@QEAAJPEAV1@@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?TransitionToInertia@CInteractionTracker@@AEAA_NW4InertiaReason@1@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CInteractionTracker::AnimateToScale(
+        CInteractionTracker *this,
+        float a2,
+        const struct D2DVector2 *a3,
+        float a4)
+{
+  int started; // eax
+  unsigned int v7; // ebx
+  struct CResource *v9; // rbx
+  int v10; // eax
+  unsigned int v11; // esi
+  __int64 v12; // rcx
+  __int64 v13; // xmm0_8
+  struct CResource *v14; // [rsp+30h] [rbp-48h] BYREF
+  char v15[24]; // [rsp+38h] [rbp-40h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
+
+  if ( !CInteractionTracker::TransitionToInertia((__int64)this, 1) )
+  {
+    return 0LL;
+  }
+  *((_DWORD *)this + 49) = 0;
+  CInteractionTracker::DestroyDefaultAnimations(this, 1);
+  started = CInteractionTracker::CreateAndStartKeyframeAnimation(
+              (struct CComposition **)this,
+              2,
+              0x12u,
+              v15,
+              SLODWORD(a4),
+              &v14,
+              0LL,
+              LODWORD(a2),
+              0LL);
+  v7 = started;
+  if ( started < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      6422LL,
+      (__int64)"onecoreuap\\windows\\dwm\\dwmcore\\resources\\interactiontracker.cpp",
+      (const char *)(unsigned int)started);
+    if ( v14 )
+    {
+      (*(void (__fastcall **)(struct CResource *))(*(_QWORD *)v14 + 16LL))(v14);
+    }
+    return v7;
+  }
+  v9 = v14;
+  v10 = CResource::RegisterNotifier(this, v14);
+  v11 = v10;
+  if ( v10 >= 0 )
+  {
+    v12 = *((_QWORD *)this + 59);
+    if ( v12 )
+    {
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 16LL))(v12);
+    }
+    v13 = *(_QWORD *)a3;
+    *((_QWORD *)this + 59) = v9;
+    *((_QWORD *)v9 + 91) = v13;
+    return 0LL;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    6429LL,
+    (__int64)"onecoreuap\\windows\\dwm\\dwmcore\\resources\\interactiontracker.cpp",
+    (const char *)(unsigned int)v10);
+  if ( v9 )
+  {
+    (*(void (__fastcall **)(struct CResource *))(*(_QWORD *)v9 + 16LL))(v9);
+  }
+  return v11;
+}

@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?DrawRectangle@Graphics@Gdiplus@@QEAA?AW4Status@2@PEBVPen@2@HHHH@Z
+ * Callers:
+ *     ?RenderLayer@@YAJPEAUMATRIXDATA@@PEAUHBITMAP__@@PEAVGraphics@Gdiplus@@PEAVPen@4@3PEAUHDC__@@1@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall Gdiplus::Graphics::DrawRectangle(__int64 a1, __int64 *a2)
+{
+  __int64 result; // rax
+
+  result = GdipDrawRectangleI(*(_QWORD *)a1, *a2);
+  if ( (_DWORD)result )
+  {
+    *(_DWORD *)(a1 + 8) = result;
+  }
+  return result;
+}

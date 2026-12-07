@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?get_IsEnabled@CInputTouchPadRightClickZoneEnabled@Input@SystemSettings@@UEAAJPEAE@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?IsRemotedSessionTouchpad@CInputTouchPadSingleton@Input@SystemSettings@@QEAA_NXZ
+ *     ?IsTouchPadEnabled@CInputTouchPadSingleton@Input@SystemSettings@@QEAA_NXZ
+ */
+
+__int64 __fastcall SystemSettings::Input::CInputTouchPadRightClickZoneEnabled::get_IsEnabled(
+        SystemSettings::Input::CInputTouchPadRightClickZoneEnabled *this,
+        unsigned __int8 *a2)
+{
+  bool IsRemotedSessionTouchpad; // al
+  char *v3; // rdx
+  SystemSettings::Input::CInputTouchPadSingleton *v4; // rcx
+  char v5; // r8
+
+  IsRemotedSessionTouchpad = SystemSettings::Input::CInputTouchPadSingleton::IsRemotedSessionTouchpad(this);
+  v5 = 0;
+  if ( !IsRemotedSessionTouchpad
+    && (dword_1804207F0 & 1) != 0
+    && SystemSettings::Input::CInputTouchPadSingleton::IsTouchPadEnabled(v4)
+    && byte_1804207E0 == v5 )
+  {
+    v5 = 1;
+  }
+  *v3 = v5;
+  return 0LL;
+}

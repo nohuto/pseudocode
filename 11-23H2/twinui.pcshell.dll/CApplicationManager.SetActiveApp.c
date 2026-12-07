@@ -1,0 +1,102 @@
+/*
+ * XREFs of ?SetActiveApp@CApplicationManager@@UEAAJW4IAM_APPLICATION_REALM@@PEAUHWND__@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_GetLastActiveModernTimestamp@CApplicationManager@@AEAAJPEAU_FILETIME@@@Z
+ *     ?_GetLastActiveModernWindowForActivation@CApplicationManager@@AEAAJPEAPEAUHWND__@@@Z
+ *     ?CanChangeForeground@@YAJXZ
+ *     ?GetLastActiveVisiblePopupOrSelf@CApplicationManagerUtility@@YAPEAUHWND__@@PEAU2@@Z
+ *     ?SetForegroundWindow@CApplicationManagerUtility@@YAJPEAUHWND__@@@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CApplicationManager::SetActiveApp(__int64 a1, int a2, HWND a3)
+{
+  _QWORD *v6; // rsi
+  int LastActiveModernWindowForActivation; // edi
+  HWND v8; // rdx
+  int v9; // ebx
+  int v10; // ebx
+  CApplicationManagerUtility *LastActiveVisiblePopupOrSelf; // rax
+  FILETIME FileTime1; // [rsp+30h] [rbp-28h] BYREF
+  HWND v15; // [rsp+60h] [rbp+8h] BYREF
+  FILETIME FileTime2; // [rsp+78h] [rbp+20h] BYREF
+
+  v15 = 0LL;
+  AcquireSRWLockExclusive(CApplicationManagerUtility::g_pIAMGlobals);
+  v6 = (_QWORD *)(a1 + 296);
+  if ( *(_DWORD *)(a1 + 720) == 2 )
+  {
+    LastActiveModernWindowForActivation = 0;
+    if ( *v6 )
+    {
+      if ( a2 == 2 )
+      {
+        LastActiveModernWindowForActivation = (*(__int64 (__fastcall **)(_QWORD, __int64, FILETIME *))(*(_QWORD *)*v6 + 96LL))(
+                                                *v6,
+                                                1LL,
+                                                &FileTime1);
+        if ( LastActiveModernWindowForActivation < 0
+          || (int)CApplicationManager::_GetLastActiveModernTimestamp((CApplicationManager *)(a1 - 240), &FileTime2) < 0
+          || CompareFileTime(&FileTime1, &FileTime2) >= 0 )
+        {
+          (*(void (__fastcall **)(_QWORD, _QWORD, __int64, HWND *))(*(_QWORD *)*v6 + 104LL))(*v6, 0LL, 1LL, &v15);
+        }
+        else
+        {
+          CApplicationManager::_GetLastActiveModernWindowForActivation((CApplicationManager *)(a1 - 240), &v15);
+        }
+      }
+      else if ( a2 == 8 )
+      {
+        v15 = a3;
+      }
+      else
+      {
+        LastActiveModernWindowForActivation = CApplicationManager::_GetLastActiveModernWindowForActivation(
+                                                (CApplicationManager *)(a1 - 240),
+                                                &v15);
+      }
+    }
+  }
+  else
+  {
+    LastActiveModernWindowForActivation = -2147024891;
+  }
+  ReleaseSRWLockExclusive(CApplicationManagerUtility::g_pIAMGlobals);
+  if ( LastActiveModernWindowForActivation >= 0 && *v6 )
+  {
+    v9 = a2 - 1;
+    if ( v9 )
+    {
+      v10 = v9 - 1;
+      if ( !v10 )
+      {
+        LastActiveVisiblePopupOrSelf = CApplicationManagerUtility::GetLastActiveVisiblePopupOrSelf(
+                                         (CApplicationManagerUtility *)v15,
+                                         v8);
+        SwitchToThisWindow((HWND)LastActiveVisiblePopupOrSelf, 1);
+        return (unsigned int)LastActiveModernWindowForActivation;
+      }
+      if ( v10 != 6 )
+      {
+        return (unsigned int)LastActiveModernWindowForActivation;
+      }
+    }
+    if ( v15 )
+    {
+      return (unsigned int)CApplicationManagerUtility::SetForegroundWindow((CApplicationManagerUtility *)v15, v8);
+    }
+    else
+    {
+      LastActiveModernWindowForActivation = CanChangeForeground();
+      if ( LastActiveModernWindowForActivation < 0 )
+      {
+        return (unsigned int)LastActiveModernWindowForActivation;
+      }
+      return (unsigned int)(*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 328) + 40LL))(*(_QWORD *)(a1 + 328));
+    }
+  }
+  return (unsigned int)LastActiveModernWindowForActivation;
+}

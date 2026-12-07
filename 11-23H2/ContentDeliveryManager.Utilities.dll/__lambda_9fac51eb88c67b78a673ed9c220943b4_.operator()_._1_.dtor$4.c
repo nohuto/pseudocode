@@ -1,0 +1,12 @@
+/*
+ * XREFs of __lambda_9fac51eb88c67b78a673ed9c220943b4_::operator()_::_1_::dtor$4
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$com_ptr_t@UIStorageFolder@Storage@Windows@@Uerr_exception_policy@wil@@@wil@@QEAA@XZ
+ */
+
+__int64 __fastcall _lambda_9fac51eb88c67b78a673ed9c220943b4_::operator()_::_1_::dtor_4(__int64 a1, __int64 a2)
+{
+  return wil::com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>::~com_ptr_t<Windows::Storage::IStorageFolder,wil::err_exception_policy>((__int64 *)(a2 + 88));
+}

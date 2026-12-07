@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?Initialize@ShellForegroundBoost@@YAJXZ
+ * Callers:
+ *     EditionDriverInitialize
+ * Callees:
+ *     MicrosoftTelemetryAssertTriggeredArgsKM
+ */
+
+__int64 __fastcall ShellForegroundBoost::Initialize(ShellForegroundBoost *this)
+{
+  _QWORD *v1; // rax
+  _QWORD *v2; // rbx
+  struct _tagFOREGROUNDGLOBALS *UserForegroundGlobals; // rdi
+
+  v1 = (_QWORD *)Win32AllocPoolZInit(32LL, 1935831893LL);
+  v2 = v1;
+  if ( v1 )
+  {
+    v1[1] = 0LL;
+    v1[2] = 0LL;
+    v1[3] = 0LL;
+    *v1 = 0LL;
+    UserForegroundGlobals = W32GetUserForegroundGlobals();
+    if ( *((_QWORD *)UserForegroundGlobals + 6) )
+    {
+      MicrosoftTelemetryAssertTriggeredArgsKM((const size_t *)"IXPTelAssert", 0x20000, 196);
+    }
+    *((_QWORD *)UserForegroundGlobals + 6) = v2;
+  }
+  else
+  {
+    v2 = 0LL;
+  }
+  return v2 == 0LL ? 0xC0000017 : 0;
+}

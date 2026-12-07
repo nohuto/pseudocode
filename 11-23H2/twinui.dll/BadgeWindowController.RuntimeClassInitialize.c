@@ -1,0 +1,56 @@
+/*
+ * XREFs of ?RuntimeClassInitialize@BadgeWindowController@@QEAAJPEAUIEnterpriseChromeManagerInternal@@PEAUIBadgeWindow@@@Z
+ * Callers:
+ *     ??$MakeAndInitialize@VBadgeWindowController@@UIBadgeWindowController@@AEAPEAUIEnterpriseChromeManagerInternal@@AEAPEAUIBadgeWindow@@@Details@WRL@Microsoft@@YAJPEAPEAUIBadgeWindowController@@AEAPEAUIEnterpriseChromeManagerInternal@@AEAPEAUIBadgeWindow@@@Z
+ * Callees:
+ *     ?BadgeWindowPositionCache_CreateInstance@@YAJAEBU_GUID@@PEAPEAX@Z
+ *     ?InternalAddRef@?$ComPtr@UIInspectable@@@WRL@Microsoft@@IEBAXXZ
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall BadgeWindowController::RuntimeClassInitialize(
+        BadgeWindowController *this,
+        struct IEnterpriseChromeManagerInternal *a2,
+        struct IBadgeWindow *a3)
+{
+  const struct _GUID *v6; // rcx
+  int Instance; // eax
+  unsigned int v8; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  struct IBadgeWindow *v11; // [rsp+30h] [rbp+8h] BYREF
+
+  if ( *((struct IBadgeWindow **)this + 3) != a3 )
+  {
+    v11 = a3;
+    Microsoft::WRL::ComPtr<IInspectable>::InternalAddRef((__int64 *)&v11);
+    v11 = (struct IBadgeWindow *)*((_QWORD *)this + 3);
+    *((_QWORD *)this + 3) = a3;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v11);
+  }
+  if ( *((struct IEnterpriseChromeManagerInternal **)this + 4) != a2 )
+  {
+    if ( a2 )
+    {
+      (*(void (__fastcall **)(struct IEnterpriseChromeManagerInternal *))(*(_QWORD *)a2 + 8LL))(a2);
+    }
+    v11 = (struct IBadgeWindow *)*((_QWORD *)this + 4);
+    *((_QWORD *)this + 4) = a2;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)&v11);
+  }
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease((__int64 *)this + 6);
+  Instance = BadgeWindowPositionCache_CreateInstance(v6, (void **)this + 6);
+  v8 = Instance;
+  if ( Instance >= 0 )
+  {
+    return 0LL;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    90LL,
+    (__int64)"shell\\twinui\\enterprisechrome\\lib\\badgewindowcontroller.cpp",
+    (const char *)(unsigned int)Instance);
+  return v8;
+}

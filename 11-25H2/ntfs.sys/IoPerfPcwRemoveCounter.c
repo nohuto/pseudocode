@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?IoPerfPcwRemoveCounter@@YAXXZ
+ * Callers:
+ *     IoPerfPcwBucketizedPerfCounterSetCallback
+ * Callees:
+ *     ?IoPerfPcwFreeEntityInstances@@YAXPEAU_IO_PERF_ENTITY_DATA@@@Z
+ */
+
+void IoPerfPcwRemoveCounter(void)
+{
+  __int64 *i; // rbx
+  void *v1; // rcx
+
+  if ( _InterlockedExchangeAdd(&dword_140098B48, 0xFFFFFFFF) == 1 )
+  {
+    ExAcquireResourceExclusiveLite(&stru_140098AA8, 1u);
+    for ( i = (__int64 *)qword_140098B18; i != &qword_140098B18; i = (__int64 *)*i )
+    {
+      IoPerfPcwFreeEntityInstances((struct _IO_PERF_ENTITY_DATA *)(i - 15));
+    }
+    dword_140098B40 = 0;
+    v1 = (void *)_InterlockedExchange64((volatile __int64 *)&Src, 0LL);
+    if ( v1 )
+    {
+      ExFreePoolWithTag(v1, 0);
+    }
+    ExReleaseResourceLite(&stru_140098AA8);
+  }
+}

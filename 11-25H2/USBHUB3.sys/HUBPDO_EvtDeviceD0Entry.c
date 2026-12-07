@@ -1,0 +1,95 @@
+/*
+ * XREFs of HUBPDO_EvtDeviceD0Entry
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie
+ *     _guard_dispatch_icall
+ *     HUBIDLE_AddEvent
+ *     HUBMISC_WaitForSignal
+ *     HUBSM_AddEvent
+ *     McTemplateK0pqq_EtwWriteTransfer
+ *     McTemplateK0pqqh_EtwWriteTransfer
+ *     WPP_RECORDER_SF_
+ */
+
+__int64 __fastcall HUBPDO_EvtDeviceD0Entry(const void *a1)
+{
+  __int64 v2; // rbp
+  __int64 v3; // rdi
+  int v4; // eax
+  int v5; // esi
+  __int64 v6; // rcx
+  __int64 v7; // rcx
+  __int64 v8; // rcx
+  unsigned int v9; // ebx
+  LPGUID MessageGuid; // [rsp+20h] [rbp-58h]
+  __int64 v12; // [rsp+28h] [rbp-50h]
+  GUID v13; // [rsp+40h] [rbp-38h] BYREF
+
+  v2 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, const void *, void *))(WdfFunctions_01015 + 1616))(
+         WdfDriverGlobals,
+         a1,
+         off_14006D0F8);
+  v3 = *(_QWORD *)(v2 + 24);
+  *(_DWORD *)(v2 + 384) = 1;
+  v13 = 0LL;
+  if ( (*(_DWORD *)((*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, WDFDRIVER__ *, void *))(WdfFunctions_01015 + 1616))(
+                      WdfDriverGlobals,
+                      WdfDriverGlobals->Driver,
+                      off_14006D1E8)
+                  + 4) & 0x1000) != 0
+    && EtwActivityIdControl(3u, (LPGUID)(v3 + 2184)) >= 0 )
+  {
+    v13 = *(GUID *)(v3 + 2184);
+    _InterlockedOr((volatile signed __int32 *)(v3 + 1644), 0x80u);
+  }
+  v4 = (*(__int64 (__fastcall **)(PWDF_DRIVER_GLOBALS, const void *))(WdfFunctions_01015 + 3104))(WdfDriverGlobals, a1);
+  v5 = v4;
+  if ( (Microsoft_Windows_USB_USBHUB3EnableBits & 4) != 0 )
+  {
+    v6 = *(_DWORD *)(v2 + 32) >> 3;
+    LOWORD(v6) = (*(_DWORD *)(v2 + 32) & 8) != 0;
+    McTemplateK0pqqh_EtwWriteTransfer(
+      v6,
+      &USBHUB3_ETW_EVENT_DEVICE_D0_ENTRY_START,
+      &v13,
+      *(_QWORD *)(v3 + 24),
+      1,
+      v4,
+      v6);
+  }
+  v7 = *(_QWORD *)(v3 + 8);
+  if ( (*(_DWORD *)(v7 + 204) & 0x800) != 0 && ((*(_DWORD *)(v3 + 2732) - 2) & 0xFFFFFFFD) == 0 )
+  {
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      WPP_RECORDER_SF_(*(PVOID *)(v7 + 1432), 4u, 5u, 0x4Au, &WPP_1dc337549dc53f1386c4060ffabeb26a_Traceguids);
+    }
+    PoFxActivateComponent(*(POHANDLE *)(*(_QWORD *)v3 + 2624LL), 0, 1u);
+  }
+  HUBIDLE_AddEvent(v2 + 72, 6007, 0LL);
+  KeClearEvent((PRKEVENT)(v3 + 1592));
+  HUBSM_AddEvent(v3 + 512, 4067);
+  HUBMISC_WaitForSignal((PVOID)(v3 + 1592), "Device D0Entry", a1);
+  v8 = *(_QWORD *)(v2 + 392);
+  v9 = *(_DWORD *)(v3 + 1584);
+  if ( v8 && qword_140070D40 )
+  {
+    qword_140070D40();
+  }
+  if ( (Microsoft_Windows_USB_USBHUB3EnableBits & 4) != 0 )
+  {
+    LODWORD(v12) = v5;
+    LODWORD(MessageGuid) = v9;
+    McTemplateK0pqq_EtwWriteTransfer(
+      v8,
+      &USBHUB3_ETW_EVENT_DEVICE_D0_ENTRY_COMPLETE,
+      &v13,
+      *(_QWORD *)(v3 + 24),
+      MessageGuid,
+      v12);
+  }
+  _InterlockedAnd((volatile signed __int32 *)(v3 + 1644), 0xFFFFFF7F);
+  return v9;
+}

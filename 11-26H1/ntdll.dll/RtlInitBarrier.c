@@ -1,0 +1,24 @@
+/*
+ * XREFs of RtlInitBarrier
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+NTSTATUS RtlInitBarrier(PRTL_BARRIER Barrier, ULONG TotalThreads, ULONG SpinCount)
+{
+  unsigned __int64 v3; // rcx
+  NTSTATUS result; // eax
+
+  v3 = ((unsigned __int64)&Barrier->Reserved2 + 3) & 0xFFFFFFFFFFFFFFF8uLL;
+  if ( !v3 )
+  {
+    return STATUS_INVALID_PARAMETER;
+  }
+  result = 0;
+  *(_DWORD *)(v3 + 16) = TotalThreads;
+  *(_QWORD *)(v3 + 8) = 0LL;
+  *(_QWORD *)v3 = 0LL;
+  return result;
+}

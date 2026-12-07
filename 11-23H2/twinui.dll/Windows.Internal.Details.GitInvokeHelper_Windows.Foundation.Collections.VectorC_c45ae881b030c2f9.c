@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?Invoke@?$GitInvokeHelper@U?$VectorChangedEventHandler@PEAUIContactActionControl@Internal@Contacts@ApplicationModel@Windows@@@Collections@Foundation@Windows@@VGitPtr@Internal@4@$01@Details@Internal@Windows@@UEAAJPEAU?$IObservableVector@PEAUIContactActionControl@Internal@Contacts@ApplicationModel@Windows@@@Collections@Foundation@4@PEAUIVectorChangedEventArgs@674@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     ?Localize@?$GitPtrImpl@VGitPtr@Internal@Windows@@@Internal@Windows@@IEAAJAEBU_GUID@@PEAPEAX@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall Windows::Internal::Details::GitInvokeHelper<Windows::Foundation::Collections::VectorChangedEventHandler<Windows::ApplicationModel::Contacts::Internal::IContactActionControl *>,Windows::Internal::GitPtr,2>::Invoke(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3)
+{
+  int v6; // ebx
+  __int64 v8; // [rsp+30h] [rbp+8h] BYREF
+
+  v8 = 0LL;
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v8);
+  v6 = Windows::Internal::GitPtrImpl<Windows::Internal::GitPtr>::Localize(
+         a1 + 48,
+         (__int64)&GUID_525019b7_f775_5795_9237_6b23381b30a9,
+         &v8);
+  if ( v6 >= 0 )
+  {
+    v6 = (*(__int64 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v8 + 24LL))(v8, a2, a3);
+  }
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v8);
+  return (unsigned int)v6;
+}

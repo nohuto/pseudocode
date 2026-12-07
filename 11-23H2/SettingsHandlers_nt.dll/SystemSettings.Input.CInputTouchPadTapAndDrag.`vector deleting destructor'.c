@@ -1,0 +1,20 @@
+/*
+ * XREFs of ??_ECInputTouchPadTapAndDrag@Input@SystemSettings@@UEAAPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1CInputTouchPadTapAndDrag@Input@SystemSettings@@UEAA@XZ
+ *     ??3@YAXPEAX_K@Z
+ */
+
+_RTL_CRITICAL_SECTION *__fastcall SystemSettings::Input::CInputTouchPadTapAndDrag::`vector deleting destructor'(
+        _RTL_CRITICAL_SECTION *this,
+        char a2)
+{
+  SystemSettings::Input::CInputTouchPadTapAndDrag::~CInputTouchPadTapAndDrag(this);
+  if ( (a2 & 1) != 0 )
+  {
+    operator delete(this);
+  }
+  return this;
+}

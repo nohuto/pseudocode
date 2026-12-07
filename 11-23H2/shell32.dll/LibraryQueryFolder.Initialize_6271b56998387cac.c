@@ -1,0 +1,43 @@
+/*
+ * XREFs of ?Initialize@LibraryQueryFolder@@QEAAJXZ
+ * Callers:
+ *     LibraryQueryFolder_CreateInstance
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall LibraryQueryFolder::Initialize(LibraryQueryFolder *this)
+{
+  LPVOID *ppv; // rbx
+  __int64 v2; // rcx
+  HRESULT Instance; // eax
+  unsigned int v4; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+
+  ppv = (LPVOID *)((char *)this + 192);
+  v2 = *((_QWORD *)this + 24);
+  *ppv = 0LL;
+  if ( v2 )
+  {
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v2 + 16LL))(v2);
+  }
+  Instance = CoCreateInstance(
+               &GUID_b2952b16_0e07_4e5a_b993_58c52cb94cae,
+               0LL,
+               1u,
+               &GUID_cef04fdf_fe72_11d2_87a5_00c04f6837cf,
+               ppv);
+  v4 = Instance;
+  if ( Instance >= 0 )
+  {
+    return 0LL;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    55LL,
+    (__int64)"shell\\shell32\\libraryqueryfolder.cpp",
+    (const char *)(unsigned int)Instance);
+  return v4;
+}

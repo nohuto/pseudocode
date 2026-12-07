@@ -1,0 +1,30 @@
+/*
+ * XREFs of VmpInvalidateSingleGpaRange
+ * Callers:
+ *     VmpProcessInvalidateList
+ * Callees:
+ *     HvlMapGpaPages
+ *     VmpConvertInvalidateFlagsToMapFlags
+ */
+
+__int64 __fastcall VmpInvalidateSingleGpaRange(__int64 a1, __int64 a2, unsigned __int64 a3, int a4)
+{
+  int v5; // eax
+  __int64 v6; // r10
+  __int64 v7; // r11
+  __int64 result; // rax
+  __int64 v9; // [rsp+50h] [rbp+18h] BYREF
+
+  v9 = 0LL;
+  v5 = VmpConvertInvalidateFlagsToMapFlags(a4);
+  result = HvlMapGpaPages(v7, v6, v5, a3, 0LL, &v9);
+  if ( (int)result < 0 )
+  {
+    NT_ASSERT("(((NTSTATUS)(Status)) >= 0)");
+  }
+  if ( v9 != a3 )
+  {
+    NT_ASSERT("PageCountProcessed == NumberOfPages");
+  }
+  return result;
+}

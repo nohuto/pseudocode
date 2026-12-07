@@ -1,0 +1,92 @@
+/*
+ * XREFs of ?do_put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@MEBA?AV?$ostreambuf_iterator@GU?$char_traits@G@std@@@2@V32@AEAVios_base@2@G_N@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$use_facet@V?$numpunct@G@std@@@std@@YAAEBV?$numpunct@G@0@AEBVlocale@0@@Z
+ *     ??0locale@std@@QEAA@AEBV01@@Z
+ *     ??1locale@std@@QEAA@XZ
+ *     ?_Put@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@AEBA?AV?$ostreambuf_iterator@GU?$char_traits@G@std@@@2@V32@PEBG_K@Z
+ *     ?_Rep@?$num_put@GV?$ostreambuf_iterator@GU?$char_traits@G@std@@@std@@@std@@AEBA?AV?$ostreambuf_iterator@GU?$char_traits@G@std@@@2@V32@G_K@Z
+ *     ?_Tidy@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAAX_N_K@Z
+ *     ?assign@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAAAEAV12@$$QEAV12@@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=2
+_OWORD *__fastcall std::num_put<unsigned short,std::ostreambuf_iterator<unsigned short>>::do_put(
+        __int64 a1,
+        _OWORD *a2,
+        __int128 *a3,
+        __int64 a4,
+        unsigned __int16 a5,
+        char a6)
+{
+  const struct std::locale::facet *v10; // rbx
+  __int64 v11; // rax
+  __int64 v12; // rbx
+  __int64 v13; // rsi
+  __int64 v14; // rbx
+  unsigned __int16 *v15; // r9
+  __int128 v16; // xmm0
+  __int128 v18; // [rsp+40h] [rbp-59h] BYREF
+  const void *v19[2]; // [rsp+50h] [rbp-49h] BYREF
+  unsigned __int64 v20; // [rsp+60h] [rbp-39h]
+  unsigned __int64 v21; // [rsp+68h] [rbp-31h]
+  _OWORD v22[2]; // [rsp+70h] [rbp-29h] BYREF
+
+  if ( (*(_DWORD *)(a4 + 24) & 0x4000) != 0 )
+  {
+    std::locale::locale((std::locale *)&v18, *(const struct std::locale **)(a4 + 64));
+    v10 = std::use_facet<std::numpunct<unsigned short>>((std::locale *)&v18);
+    std::locale::~locale((std::locale *)&v18);
+    v21 = 7LL;
+    v20 = 0LL;
+    LOWORD(v19[0]) = 0;
+    v11 = *(_QWORD *)v10;
+    if ( a6 )
+    {
+      (*(void (__fastcall **)(const struct std::locale::facet *, _OWORD *))(v11 + 56))(v10, v22);
+    }
+    else
+    {
+      (*(void (__fastcall **)(const struct std::locale::facet *, _OWORD *))(v11 + 48))(v10, v22);
+    }
+    std::wstring::assign(v19, (const void **)v22);
+    std::wstring::_Tidy((const void **)v22, 1, 0LL);
+    v12 = *(_QWORD *)(a4 + 40);
+    v13 = v20;
+    if ( v12 <= 0 || v12 <= v20 )
+    {
+      v14 = 0LL;
+    }
+    else
+    {
+      v14 = v12 - v20;
+    }
+    if ( (*(_DWORD *)(a4 + 24) & 0x1C0) != 0x40 )
+    {
+      v18 = *a3;
+      *a3 = *std::num_put<unsigned short,std::ostreambuf_iterator<unsigned short>>::_Rep(a1, v22, &v18, a5, v14);
+      v14 = 0LL;
+    }
+    v15 = (unsigned __int16 *)v19;
+    if ( v21 >= 8 )
+    {
+      v15 = (unsigned __int16 *)v19[0];
+    }
+    v18 = *a3;
+    v16 = *std::num_put<unsigned short,std::ostreambuf_iterator<unsigned short>>::_Put(a1, v22, &v18, v15, v13);
+    *(_QWORD *)(a4 + 40) = 0LL;
+    v18 = v16;
+    std::num_put<unsigned short,std::ostreambuf_iterator<unsigned short>>::_Rep(a1, a2, &v18, a5, v14);
+    std::wstring::_Tidy(v19, 1, 0LL);
+  }
+  else
+  {
+    v18 = *a3;
+    (*(void (__fastcall **)(__int64, _OWORD *, __int128 *))(*(_QWORD *)a1 + 72LL))(a1, a2, &v18);
+  }
+  return a2;
+}

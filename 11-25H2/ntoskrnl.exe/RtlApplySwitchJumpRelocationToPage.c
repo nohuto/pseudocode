@@ -1,0 +1,61 @@
+/*
+ * XREFs of RtlApplySwitchJumpRelocationToPage
+ * Callers:
+ *     MiApplyDynamicRelocationFixups
+ * Callees:
+ *     __security_check_cookie
+ *     RtlpConstructSwitchJumpRelocationFixup
+ */
+
+char __fastcall RtlApplySwitchJumpRelocationToPage(
+        unsigned __int64 a1,
+        int a2,
+        __int64 a3,
+        __int64 a4,
+        _WORD *a5,
+        int a6,
+        int a7)
+{
+  unsigned int v9; // esi
+  int v10; // ebx
+  int v11; // eax
+  _BYTE *v12; // rdx
+  _BYTE *v13; // rcx
+  __int64 v15; // [rsp+30h] [rbp-48h] BYREF
+  __int64 v16; // [rsp+38h] [rbp-40h]
+  __int64 v17; // [rsp+40h] [rbp-38h]
+
+  v15 = 0LL;
+  LODWORD(v16) = 0;
+  WORD2(v16) = 0;
+  v9 = 0;
+  v10 = a2 + (*a5 & 0xFFF) - 4096;
+  if ( !a7 )
+  {
+    v10 = a2 + (*a5 & 0xFFF);
+  }
+  LOBYTE(v11) = RtlpConstructSwitchJumpRelocationFixup(v10, a3, a4, a5, a6, (__int64)&v15, v15, v16, v17);
+  v12 = (char *)&v15 + 2;
+  v13 = (_BYTE *)(a1 + v10 - a2);
+  do
+  {
+    if ( (unsigned __int64)v13 >= a1 )
+    {
+      if ( (unsigned __int64)v13 >= a1 + 4096 )
+      {
+        return v11;
+      }
+      v11 = (unsigned __int16)v15;
+      if ( _bittest(&v11, v9) )
+      {
+        LOBYTE(v11) = *v12;
+        *v13 = *v12;
+      }
+    }
+    ++v9;
+    ++v13;
+    ++v12;
+  }
+  while ( v9 < 0xC );
+  return v11;
+}

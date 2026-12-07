@@ -1,0 +1,15 @@
+/*
+ * XREFs of ?QueryInterface@CCommonLayoutModifier@@UEAAJAEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     ?QueryInterface@CCommonLayoutModifier@@W7EAAJAEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     <none>
+ */
+
+HRESULT __fastcall CCommonLayoutModifier::QueryInterface(
+        CCommonLayoutModifier *this,
+        const struct _GUID *a2,
+        void **a3)
+{
+  return QISearch(this, &stru_1806CD2B0, a2, a3);
+}

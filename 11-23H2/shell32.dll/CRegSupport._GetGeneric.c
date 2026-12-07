@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?_GetGeneric@CRegSupport@@MEAAHPEBG0PEAEPEAK@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_GetSubKey@CRegSupport@@IEAAPEAUHKEY__@@PEBGHK@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+_BOOL8 __fastcall CRegSupport::_GetGeneric(
+        CRegSupport *this,
+        const unsigned __int16 *a2,
+        const unsigned __int16 *a3,
+        unsigned __int8 *a4,
+        unsigned int *pcbData)
+{
+  BOOL v8; // ebx
+  HKEY SubKey; // rsi
+
+  v8 = 0;
+  SubKey = CRegSupport::_GetSubKey(this, a2, 0, 0xFFFFFFFF);
+  if ( SubKey )
+  {
+    v8 = SHQueryValueExW(SubKey, a3, 0LL, 0LL, a4, pcbData) == 0;
+    (*(void (__fastcall **)(CRegSupport *, HKEY))(*(_QWORD *)this + 64LL))(this, SubKey);
+  }
+  return v8;
+}

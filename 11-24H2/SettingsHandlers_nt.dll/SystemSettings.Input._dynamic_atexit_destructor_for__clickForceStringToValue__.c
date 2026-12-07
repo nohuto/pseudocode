@@ -1,0 +1,61 @@
+/*
+ * XREFs of SystemSettings::Input::_dynamic_atexit_destructor_for__clickForceStringToValue__
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z
+ *     ?_Adjust_manually_vector_aligned@std@@YAXAEAPEAXAEA_K@Z
+ *     ?OnAsyncInitComplete@?$CSingletonHelper@W4PenCommandsSyncShellArgs@PenSettings@SystemSettings@@@DataModel@SystemSettings@@MEAAXXZ
+ */
+
+void __fastcall SystemSettings::Input::_dynamic_atexit_destructor_for__clickForceStringToValue__()
+{
+  void *v0; // rcx
+  _QWORD **v1; // rcx
+  _QWORD *v2; // rbx
+  _QWORD *v3; // rsi
+  void **v4; // rdi
+  unsigned __int64 v5; // rdx
+  unsigned __int64 v6; // [rsp+40h] [rbp+8h] BYREF
+  void *Block; // [rsp+48h] [rbp+10h] BYREF
+
+  v0 = (void *)qword_18040AB18;
+  if ( qword_18040AB18 )
+  {
+    Block = (void *)qword_18040AB18;
+    v6 = (*((_QWORD *)&xmmword_18040AB20 + 1) - qword_18040AB18) & 0xFFFFFFFFFFFFFFF8uLL;
+    if ( v6 >= 0x1000 )
+    {
+      std::_Adjust_manually_vector_aligned(&Block, &v6);
+      v0 = Block;
+    }
+    operator delete(v0);
+    qword_18040AB18 = 0LL;
+    xmmword_18040AB20 = 0LL;
+  }
+  v1 = (_QWORD **)qword_18040AB08;
+  **((_QWORD **)qword_18040AB08 + 1) = 0LL;
+  v2 = *v1;
+  if ( *v1 )
+  {
+    do
+    {
+      v3 = (_QWORD *)*v2;
+      v4 = (void **)(v2 + 2);
+      v5 = v2[5];
+      if ( v5 > 7 )
+      {
+        std::_Deallocate<16,0>(*v4, 2 * v5 + 2);
+      }
+      v2[4] = 0LL;
+      v2[5] = 7LL;
+      *(_WORD *)v4 = 0;
+      SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::PenSettings::PenCommandsSyncShellArgs>::OnAsyncInitComplete(v2 + 2);
+      operator delete(v2);
+      v2 = v3;
+    }
+    while ( v3 );
+  }
+  operator delete(qword_18040AB08);
+}

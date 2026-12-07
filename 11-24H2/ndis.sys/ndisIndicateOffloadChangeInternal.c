@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?ndisIndicateOffloadChangeInternal@@YAXPEAU_NDIS_MINIPORT_BLOCK@@PEAXK@Z
+ * Callers:
+ *     ?ndisIndicateStatusInternal@@YAXPEAU_NDIS_MINIPORT_BLOCK@@PEAU_NDIS_STATUS_INDICATION@@E@Z
+ * Callees:
+ *     ?ndisMergeOffloadCapsAndRegistry@@YAXPEAU_NDIS_MINIPORT_BLOCK@@PEAU_NDIS_OFFLOAD@@@Z
+ *     memmove
+ *     memset
+ */
+
+void __fastcall ndisIndicateOffloadChangeInternal(
+        struct _NDIS_MINIPORT_BLOCK *a1,
+        struct _NDIS_OFFLOAD *a2,
+        unsigned int a3)
+{
+  size_t Size; // rsi
+
+  if ( a3 >= 0x70 && a2->Header.Type == 0xA7 && a2->Header.Size >= 0x70u && a2->Header.Revision )
+  {
+    a1->Offload->SupportsTopOffload = 1;
+    ndisMergeOffloadCapsAndRegistry(a1, a2);
+    Size = 220LL;
+    memset(&a1->Offload->TopCapabilities, 0, sizeof(a1->Offload->TopCapabilities));
+    if ( a2->Header.Size < 0xDCu )
+    {
+      Size = a2->Header.Size;
+    }
+    memmove(&a1->Offload->TopCapabilities, a2, Size);
+  }
+}

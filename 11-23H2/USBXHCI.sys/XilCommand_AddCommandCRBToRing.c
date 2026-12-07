@@ -1,0 +1,31 @@
+/*
+ * XREFs of XilCommand_AddCommandCRBToRing
+ * Callers:
+ *     Command_InternalSendCommand
+ * Callees:
+ *     XilCommand_SendAddCommandCRBToRingRequest
+ *     XilCommand_WriteDoorbell
+ *     XilCoreCommand_AddCommandTRBToRing
+ */
+
+__int64 __fastcall XilCommand_AddCommandCRBToRing(__int64 a1, __int64 a2)
+{
+  __int64 v2; // rbx
+  unsigned int v4; // edi
+
+  v2 = a1 + 136;
+  if ( *(_BYTE *)(a1 + 136) )
+  {
+    v4 = XilCommand_SendAddCommandCRBToRingRequest(a1 + 136, a2);
+  }
+  else
+  {
+    XilCoreCommand_AddCommandTRBToRing((__int64 *)(a1 + 168), a2 + 24);
+    v4 = 0;
+  }
+  if ( *(_QWORD *)(v2 + 16) )
+  {
+    XilCommand_WriteDoorbell(a1);
+  }
+  return v4;
+}

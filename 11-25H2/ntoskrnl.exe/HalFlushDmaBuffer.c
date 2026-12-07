@@ -1,0 +1,20 @@
+/*
+ * XREFs of HalFlushDmaBuffer
+ * Callers:
+ *     <none>
+ * Callees:
+ *     KeFlushIoBuffers
+ */
+
+__int64 __fastcall HalFlushDmaBuffer(__int64 a1, struct _MDL *a2, BOOLEAN a3)
+{
+  if ( !a1 || ((HalpCoreDmaAlignment - 1) & a2->ByteCount) != 0 || ((HalpCoreDmaAlignment - 1) & a2->ByteOffset) != 0 )
+  {
+    return 3221225485LL;
+  }
+  if ( !*(_BYTE *)(a1 + 445) )
+  {
+    KeFlushIoBuffers(a2, a3, 1u);
+  }
+  return 0LL;
+}

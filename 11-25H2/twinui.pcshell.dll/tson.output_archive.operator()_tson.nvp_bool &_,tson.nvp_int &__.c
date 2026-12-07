@@ -1,0 +1,21 @@
+/*
+ * XREFs of ??$?RV?$nvp@AEA_N@tson@@V?$nvp@AEAH@1@@output_archive@tson@@QEAAAEAV01@$$QEAV?$nvp@AEA_N@1@$$QEAV?$nvp@AEAH@1@@Z
+ * Callers:
+ *     ??$?RV?$nvp@AEAU_tip_AltTabShowTest@SwitcherTip@@@tson@@@output_archive@tson@@QEAAAEAV01@$$QEAV?$nvp@AEAU_tip_AltTabShowTest@SwitcherTip@@@1@@Z
+ *     ?serialize@?$merged_data@U_tip_SnapAssistShowTest@SwitcherTip@@U12@@details@tip2@@EEAAXAEAVoutput_archive@tson@@W4serialize_options@23@@Z
+ * Callees:
+ *     ??$process@V?$nvp@AEA_N@tson@@@output_archive@tson@@AEAAX$$QEAV?$nvp@AEA_N@1@@Z
+ *     ??$process@V?$nvp@AEAH@tson@@@output_archive@tson@@AEAAX$$QEAV?$nvp@AEAH@1@@Z
+ */
+
+__int64 __fastcall tson::output_archive::operator()<tson::nvp<bool &>,tson::nvp<int &>>(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3)
+{
+  __int64 v5; // r8
+
+  tson::output_archive::process<tson::nvp<bool &>>(a1, a2);
+  tson::output_archive::process<tson::nvp<int &>>(a1, a3, v5);
+  return a1;
+}

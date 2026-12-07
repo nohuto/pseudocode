@@ -1,0 +1,76 @@
+/*
+ * XREFs of ?SendDeviceHapticsOutput@InteractiveControlManager@@QEAAJKAEBU_SIMPLEHAPTICCTRL_FEEDBACK_DATA@@@Z
+ * Callers:
+ *     NtUserSendInteractiveControlHapticsReport
+ * Callees:
+ *     ??$Write@U?$_tlgWrapSz@D@@U?$_tlgWrapperByVal@$03@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapSz@D@@AEBU?$_tlgWrapperByVal@$03@@@Z
+ *     ?SendHapticFeedbackOutput@InteractiveControlDevice@@QEAAJAEBU_SIMPLEHAPTICCTRL_FEEDBACK_DATA@@@Z
+ */
+
+__int64 __fastcall InteractiveControlManager::SendDeviceHapticsOutput(
+        InteractiveControlManager *this,
+        int a2,
+        const struct _SIMPLEHAPTICCTRL_FEEDBACK_DATA *a3,
+        __int64 a4)
+{
+  unsigned int v4; // ebx
+  InteractiveControlDevice **v8; // rdi
+  __int64 v9; // r14
+  InteractiveControlDevice *v10; // rcx
+  int v11; // eax
+  const size_t *v13[2]; // [rsp+30h] [rbp-10h] BYREF
+  int v14; // [rsp+78h] [rbp+38h] BYREF
+
+  v4 = 0;
+  if ( (unsigned int)dword_1403BFD08 > 4 )
+  {
+    v14 = a2;
+    v13[0] = (const size_t *)"InteractiveControlManager::SendDeviceHapticsOutput entry";
+    _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<4>>(
+      (__int64)&dword_1403BFD08,
+      byte_14038D4CC,
+      (__int64)a3,
+      a4,
+      v13,
+      (__int64)&v14);
+  }
+  v8 = (InteractiveControlDevice **)((char *)this + 40);
+  v9 = 5LL;
+  do
+  {
+    v10 = *v8;
+    if ( *v8 && (!a2 || a2 == *((_DWORD *)v10 + 2)) )
+    {
+      v11 = InteractiveControlDevice::SendHapticFeedbackOutput(v10, a3);
+      v4 = v11;
+      if ( v11 < 0 && (unsigned int)dword_1403BFD08 > 2 )
+      {
+        v14 = v11;
+        v13[0] = (const size_t *)"Function failed.";
+        _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<4>>(
+          (__int64)&dword_1403BFD08,
+          byte_14038D53F,
+          (__int64)a3,
+          a4,
+          v13,
+          (__int64)&v14);
+      }
+    }
+    ++v8;
+    --v9;
+  }
+  while ( v9 );
+  if ( (unsigned int)dword_1403BFD08 > 4 )
+  {
+    v14 = v4;
+    v13[0] = (const size_t *)"InteractiveControlManager::SendDeviceHapticsOutput exit";
+    _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<4>>(
+      (__int64)&dword_1403BFD08,
+      byte_14038D506,
+      (__int64)a3,
+      a4,
+      v13,
+      (__int64)&v14);
+  }
+  return v4;
+}

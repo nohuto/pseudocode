@@ -1,0 +1,50 @@
+/*
+ * XREFs of ??0TaskViewTimelineViewModel@Switcher@Experiences@ComposableShell@WindowsInternal@@QE$AAA@PE$AAVSwitchItemListViewModel@1234@PE$AAVVirtualDesktopBarElementViewModel@1234@@Z
+ * Callers:
+ *     ?CreateTaskViewTimelineControl@TaskViewFrame@@AEAAXXZ
+ * Callees:
+ *     ?__abi_ThrowIfFailed@@YAXJ@Z
+ *     ?__abi_winrt_ptr_ctor@@YAPEAXQE$ADVObject@Platform@@@Z
+ *     ?__abi_winrt_ptr_dtor@@YAXQE$ADVObject@Platform@@@Z
+ *     ?__getActivationFactoryByPCWSTR@__winRT@@YAJPEAXAEAVGuid@Platform@@PEAPEAX@Z
+ *     ?CreateInstance@__ITaskViewTimelineViewModelFactory@Switcher@Experiences@ComposableShell@WindowsInternal@@UE$AAAPE$AAVTaskViewTimelineViewModel@2345@PE$AAVSwitchItemListViewModel@2345@PE$AAVVirtualDesktopBarElementViewModel@2345@@Z
+ */
+
+__int64 __fastcall WindowsInternal::ComposableShell::Experiences::Switcher::TaskViewTimelineViewModel::TaskViewTimelineViewModel(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        void **a4)
+{
+  int ActivationFactoryByPCWSTR; // eax
+  CWin32ApplicationView *Instance; // rbx
+  CWin32ApplicationView *v8; // rdi
+  __int64 v9; // rbx
+  _DWORD v11[4]; // [rsp+20h] [rbp-10h] BYREF
+  CWin32ApplicationView *v12; // [rsp+40h] [rbp+10h] BYREF
+  CWin32ApplicationView *v13; // [rsp+58h] [rbp+28h]
+
+  v11[0] = -147706592;
+  v11[1] = 1004406091;
+  v11[2] = -569983063;
+  v11[3] = 865357291;
+  v12 = 0LL;
+  ActivationFactoryByPCWSTR = __winRT::__getActivationFactoryByPCWSTR(
+                                L"WindowsInternal.ComposableShell.Experiences.Switcher.TaskViewTimelineViewModel",
+                                (struct Platform::Guid *)v11,
+                                (void **)&v12,
+                                a4);
+  __abi_ThrowIfFailed(ActivationFactoryByPCWSTR);
+  Instance = (CWin32ApplicationView *)WindowsInternal::ComposableShell::Experiences::Switcher::__ITaskViewTimelineViewModelFactory::CreateInstance(
+                                        (__int64)v12,
+                                        a2,
+                                        a3);
+  v13 = Instance;
+  v8 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)Instance);
+  v13 = v8;
+  __abi_winrt_ptr_dtor(Instance);
+  v9 = __abi_winrt_ptr_ctor((__int64)v8);
+  __abi_winrt_ptr_dtor(v8);
+  __abi_winrt_ptr_dtor(v12);
+  return v9;
+}

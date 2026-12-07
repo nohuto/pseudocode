@@ -1,0 +1,14 @@
+/*
+ * XREFs of ??0CriticalSection@Wrappers@WRL@Microsoft@@QEAA@XZ
+ * Callers:
+ *     _dynamic_initializer_for__CPinnedPeopleList::s_registryLock__
+ * Callees:
+ *     <none>
+ */
+
+_RTL_CRITICAL_SECTION *__fastcall Microsoft::WRL::Wrappers::CriticalSection::CriticalSection(
+        _RTL_CRITICAL_SECTION *this)
+{
+  InitializeCriticalSectionEx(this, 0, 0);
+  return this;
+}

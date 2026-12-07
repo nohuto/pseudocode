@@ -1,0 +1,28 @@
+/*
+ * XREFs of ??1CCscWorkOfflineTaskDialog@@QEAA@XZ
+ * Callers:
+ *     ??_GCCscWorkOfflineTaskDialog@@QEAAPEAXI@Z
+ * Callees:
+ *     ?Release@?$CComTaskThread@VCCscUiComTaskContext@@@@QEAAKXZ
+ *     ?TerminateThread@?$CComTaskThread@VCCscUiComTaskContext@@@@QEAAJXZ
+ */
+
+void __fastcall CCscWorkOfflineTaskDialog::~CCscWorkOfflineTaskDialog(CCscWorkOfflineTaskDialog *this)
+{
+  __int64 i; // rsi
+  __int64 v3; // rcx
+
+  for ( i = 0LL; (unsigned int)i < *((_DWORD *)this + 110); i = (unsigned int)(i + 1) )
+  {
+    LocalFree(**(HLOCAL **)(*((_QWORD *)this + 54) + 8 * i));
+    CoTaskMemFree(*(LPVOID *)(*((_QWORD *)this + 54) + 8 * i));
+  }
+  CoTaskMemFree(*((LPVOID *)this + 54));
+  v3 = *((_QWORD *)this + 53);
+  if ( v3 )
+  {
+    CComTaskThread<CCscUiComTaskContext>::TerminateThread(v3);
+    CComTaskThread<CCscUiComTaskContext>::Release(*((volatile signed __int32 **)this + 53));
+  }
+  *((_QWORD *)this + 49) = &CComTaskContext::`vftable';
+}

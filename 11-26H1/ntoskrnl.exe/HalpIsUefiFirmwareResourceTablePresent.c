@@ -1,0 +1,32 @@
+/*
+ * XREFs of HalpIsUefiFirmwareResourceTablePresent
+ * Callers:
+ *     HalpAddDevice
+ * Callees:
+ *     ZwClose
+ *     ZwOpenKey
+ */
+
+char HalpIsUefiFirmwareResourceTablePresent()
+{
+  char v0; // bl
+  _QWORD v2[2]; // [rsp+20h] [rbp-40h] BYREF
+  OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+30h] [rbp-30h] BYREF
+  HANDLE KeyHandle; // [rsp+70h] [rbp+10h] BYREF
+
+  KeyHandle = 0LL;
+  v2[1] = L"\\REGISTRY\\MACHINE\\HARDWARE\\UEFI";
+  v2[0] = 4194366LL;
+  ObjectAttributes.RootDirectory = 0LL;
+  *(_QWORD *)&ObjectAttributes.Length = 48LL;
+  ObjectAttributes.ObjectName = (PUNICODE_STRING)v2;
+  *(_QWORD *)&ObjectAttributes.Attributes = 64LL;
+  v0 = 0;
+  *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+  if ( ZwOpenKey(&KeyHandle, KEY_READ, &ObjectAttributes) >= 0 )
+  {
+    v0 = 1;
+    ZwClose(KeyHandle);
+  }
+  return v0;
+}

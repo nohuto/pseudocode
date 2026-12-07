@@ -1,0 +1,28 @@
+/*
+ * XREFs of AUDIOSESSIONMANAGER_rundown
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??_GCAudioSessionManagerProxy@@QEAAPEAXI@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+CAudioSessionManagerProxy *__fastcall AUDIOSESSIONMANAGER_rundown(CAudioSessionManagerProxy *this)
+{
+  CAudioSessionManagerProxy *result; // rax
+  __int64 (__fastcall *v3)(struct IAudioDuckingManager *, _QWORD, _QWORD); // rbx
+  unsigned int v4; // eax
+
+  result = g_DuckingManager;
+  if ( g_DuckingManager )
+  {
+    v3 = *(__int64 (__fastcall **)(struct IAudioDuckingManager *, _QWORD, _QWORD))(*(_QWORD *)g_DuckingManager + 40LL);
+    v4 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 1) + 40LL))(*((_QWORD *)this + 1));
+    result = (CAudioSessionManagerProxy *)v3(g_DuckingManager, v4, 0LL);
+  }
+  if ( this )
+  {
+    return CAudioSessionManagerProxy::`scalar deleting destructor'(this);
+  }
+  return result;
+}

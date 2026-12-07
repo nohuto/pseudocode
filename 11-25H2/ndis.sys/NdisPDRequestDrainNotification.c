@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?NdisPDRequestDrainNotification@@YAXPEAUPD_QUEUE_HANDLE__@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     WPP_RECORDER_SF_q
+ */
+
+void __fastcall NdisPDRequestDrainNotification(struct PD_QUEUE_HANDLE__ *a1)
+{
+  if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED && WPP_GLOBAL_Control->AutoLogVerboseEnabled )
+  {
+    WPP_RECORDER_SF_q(
+      WPP_GLOBAL_Control->AutoLogContext,
+      5u,
+      0x1Du,
+      0x66u,
+      (LPGUID)&WPP_b9ee5b65aab23c94daef5003dfe19693_Traceguids,
+      a1);
+  }
+  _InterlockedExchange((volatile __int32 *)a1 + 32, 1);
+}

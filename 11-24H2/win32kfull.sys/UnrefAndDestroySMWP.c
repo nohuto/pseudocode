@@ -1,0 +1,18 @@
+/*
+ * XREFs of ?UnrefAndDestroySMWP@@YAXPEAUtagSMWP@@@Z
+ * Callers:
+ *     xxxEndDeferWindowPosEx
+ * Callees:
+ *     DestroySMWP
+ */
+
+void __fastcall UnrefAndDestroySMWP(struct tagSMWP *a1)
+{
+  __int64 v1; // rax
+
+  v1 = HMUnlockObject((__int64)a1);
+  if ( v1 )
+  {
+    DestroySMWP(v1);
+  }
+}

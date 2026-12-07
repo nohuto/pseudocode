@@ -1,0 +1,42 @@
+/*
+ * XREFs of ??$call_and_wait_for_completion@UIStorageFileStatics@Storage@Windows@@PEAUHSTRING__@@PEAPEAU?$IAsyncOperation@PEAVStorageFile@Storage@Windows@@@Foundation@3@$$ZAEAPEAU4@@wil@@YA?A_PPEAUIStorageFileStatics@Storage@Windows@@P8123@EAAJPEAUHSTRING__@@PEAPEAU?$IAsyncOperation@PEAVStorageFile@Storage@Windows@@@Foundation@3@@ZAEAPEAU4@@Z
+ * Callers:
+ *     ?CopyFaviconToEdge@@YAJPEAUHSTRING__@@PEAPEAU1@@Z
+ * Callees:
+ *     ??$wait_for_completion@PEAVStorageFile@Storage@Windows@@V?$ComPtr@UIStorageFile@Storage@Windows@@@WRL@Microsoft@@@wil@@YA?AV?$ComPtr@UIStorageFile@Storage@Windows@@@WRL@Microsoft@@PEAU?$IAsyncOperation@PEAVStorageFile@Storage@Windows@@@Foundation@Windows@@W4tagCOWAIT_FLAGS@@@Z
+ *     ??_9IStorageFileStatics@Storage@Windows@@$BDA@AA
+ *     ?InternalRelease@?$ComPtr@UIUnknown@@@WRL@Microsoft@@IEAAKXZ
+ *     ?Throw_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+_QWORD *__fastcall ___call_and_wait_for_completion_UIStorageFileStatics_Storage_Windows__PEAUHSTRING____PEAPEAU__IAsyncOperation_PEAVStorageFile_Storage_Windows___Foundation_3___ZAEAPEAU4__wil__YA_A_PPEAUIStorageFileStatics_Storage_Windows__P8123_EAAJPEAUHSTRING____PEAPEAU__IAsyncOperation_PEAVStorageFile_Storage_Windows___Foundation_3__ZAEAPEAU4__Z(
+        _QWORD *a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 *a4)
+{
+  int v7; // eax
+  int v8; // r8d
+  int v10; // [rsp+20h] [rbp-18h]
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+  __int64 (__fastcall ***v12)(_QWORD, GUID *, __int64 *); // [rsp+50h] [rbp+18h] BYREF
+
+  v12 = 0LL;
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v12);
+  v7 =  Windows::Storage::IStorageFileStatics::`vcall'{48,{flat}}(a2, *a4, (__int64)&v12);
+  if ( v7 < 0 )
+  {
+    wil::details::in1diag3::Throw_Hr(
+      retaddr,
+      1845LL,
+      (__int64)"onecore\\internal\\sdk\\inc\\wil\\opensource/wil/winrt.h",
+      (const char *)(unsigned int)v7,
+      v10);
+  }
+  wil::wait_for_completion<Windows::Storage::StorageFile *,Microsoft::WRL::ComPtr<Windows::Storage::IStorageFile>>(
+    a1,
+    v12,
+    v8);
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)&v12);
+  return a1;
+}

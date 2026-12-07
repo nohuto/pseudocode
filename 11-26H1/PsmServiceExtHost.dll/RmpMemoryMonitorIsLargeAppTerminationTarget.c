@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?RmpMemoryMonitorIsLargeAppTerminationTarget@@YAEPEAU_RM_ACTIVITY_HOST@@PEAU_RM_ACTIVITY_HOST_METRICS@@@Z
+ * Callers:
+ *     ?RmpMemoryMonitorEmptyPolicyProcessHostArray@@YAXPEAU_RM_ACTIVITY_HOST_METRICS@@KK@Z
+ * Callees:
+ *     ?RmpActivityHostIsRevocable@@YAKPEAU_RM_ACTIVITY_HOST@@@Z
+ */
+
+unsigned __int8 __fastcall RmpMemoryMonitorIsLargeAppTerminationTarget(
+        struct _RM_ACTIVITY_HOST *a1,
+        struct _RM_ACTIVITY_HOST_METRICS *a2)
+{
+  int v5; // ecx
+
+  if ( !(unsigned int)RmpActivityHostIsRevocable(a1) )
+  {
+    return 0;
+  }
+  if ( !a2 )
+  {
+    return 1;
+  }
+  if ( (*((_BYTE *)a2 + 62) & 1) != 0 )
+  {
+    v5 = *(_DWORD *)(*((_QWORD *)a1 + 6) + 628LL);
+    if ( *((_DWORD *)a2 + 14) <= v5 && *((_DWORD *)a2 + 14) != v5 )
+    {
+      return 0;
+    }
+  }
+  if ( (*((_BYTE *)a2 + 62) & 0x10) == 0 )
+  {
+    return 0;
+  }
+  return *((_BYTE *)a2 + 60) & 1;
+}

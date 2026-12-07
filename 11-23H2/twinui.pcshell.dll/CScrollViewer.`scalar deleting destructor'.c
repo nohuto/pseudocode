@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??_GCScrollViewer@@UEAAPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1CScrollViewer@@UEAA@XZ
+ *     ??3@YAXPEAX_K@Z
+ */
+
+CScrollViewer *__fastcall CScrollViewer::`scalar deleting destructor'(CScrollViewer *this, char a2)
+{
+  CScrollViewer::~CScrollViewer(this);
+  if ( (a2 & 1) != 0 )
+  {
+    operator delete(this);
+  }
+  return this;
+}

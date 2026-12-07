@@ -1,0 +1,12 @@
+/*
+ * XREFs of VidSchGetHwContextRunningTime
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall VidSchGetHwContextRunningTime(__int64 a1)
+{
+  return *(_QWORD *)(a1 + 424);
+}

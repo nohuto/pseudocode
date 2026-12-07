@@ -1,0 +1,57 @@
+/*
+ * XREFs of IppReconnectAddresses
+ * Callers:
+ *     IppReconnectSubInterface
+ * Callees:
+ *     __security_check_cookie
+ *     IppEnumerateAdaptiveTableEntry
+ *     IppReconnectMulticastAddress
+ *     IppRefreshAddressLifetimes
+ *     IppRestartDad
+ *     IppRestartLinkLocalAddressConfiguration
+ */
+
+PVOID *__fastcall IppReconnectAddresses(__int64 a1)
+{
+  PVOID *v2; // rax
+  PVOID *v3; // rbx
+  PVOID *result; // rax
+  __int128 v5; // [rsp+20h] [rbp-48h] BYREF
+  __int128 v6; // [rsp+30h] [rbp-38h]
+
+  IppRestartLinkLocalAddressConfiguration(a1);
+  v5 = 0LL;
+  v6 = 0LL;
+  while ( 1 )
+  {
+    v2 = IppEnumerateAdaptiveTableEntry((PVOID **)(a1 + 592), (ULONG *)&v5);
+    v3 = v2;
+    if ( !v2 )
+    {
+      break;
+    }
+    IppRefreshAddressLifetimes(
+      *(_QWORD *)&SharedUserData.InterruptTime.LowPart / 0x2710uLL / 0x1F4,
+      (_DWORD *)v2 - 18,
+      6);
+    if ( *((_DWORD *)v3 + 8) )
+    {
+      if ( *((_DWORD *)v3 + 25) )
+      {
+        IppRestartDad((__int64)(v3 - 9), 1);
+      }
+    }
+  }
+  v5 = 0LL;
+  v6 = 0LL;
+  while ( 1 )
+  {
+    result = IppEnumerateAdaptiveTableEntry((PVOID **)(a1 + 664), (ULONG *)&v5);
+    if ( !result )
+    {
+      break;
+    }
+    IppReconnectMulticastAddress((__int64)(result - 9));
+  }
+  return result;
+}

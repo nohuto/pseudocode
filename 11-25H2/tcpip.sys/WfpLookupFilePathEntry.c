@@ -1,0 +1,42 @@
+/*
+ * XREFs of WfpLookupFilePathEntry
+ * Callers:
+ *     WfpSetVpnTriggerFilePaths
+ * Callees:
+ *     memcmp
+ *     WfpHashFilePath
+ */
+
+PRTL_DYNAMIC_HASH_TABLE_ENTRY __fastcall WfpLookupFilePathEntry(unsigned int *a1, ULONG_PTR *a2)
+{
+  PRTL_DYNAMIC_HASH_TABLE_ENTRY v4; // rbx
+  ULONG_PTR v5; // rdx
+  ULONG_PTR v6; // rbp
+  PRTL_DYNAMIC_HASH_TABLE_ENTRY i; // rax
+  _RTL_DYNAMIC_HASH_TABLE_CONTEXT Context; // [rsp+20h] [rbp-28h] BYREF
+
+  memset(&Context, 0, sizeof(Context));
+  v4 = 0LL;
+  v5 = WfpHashFilePath(a1);
+  v6 = v5;
+  if ( !v5 )
+  {
+    v5 = -1LL;
+  }
+  for ( i = RtlLookupEntryHashTable(filePathTable, v5, &Context); i; i = RtlGetNextEntryHashTable(
+                                                                           filePathTable,
+                                                                           &Context) )
+  {
+    v4 = i;
+    if ( *a1 == LODWORD(i[1].Signature) && !memcmp(*((const void **)a1 + 1), i[2].Linkage.Flink, *a1) )
+    {
+      break;
+    }
+    v4 = 0LL;
+  }
+  if ( a2 )
+  {
+    *a2 = v6;
+  }
+  return v4;
+}

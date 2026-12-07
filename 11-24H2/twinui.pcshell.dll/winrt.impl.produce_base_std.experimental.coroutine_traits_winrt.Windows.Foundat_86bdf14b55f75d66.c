@@ -1,0 +1,14 @@
+/*
+ * XREFs of ??0?$produce_base@Upromise_type@?$coroutine_traits@U?$IAsyncOperation@_N@Foundation@Windows@winrt@@PEAVUnderlayInstance@@@experimental@std@@UIAsyncInfo@Foundation@Windows@winrt@@X@impl@winrt@@QEAA@XZ
+ * Callers:
+ *     ??0?$produce@Upromise_type@?$coroutine_traits@U?$IAsyncOperation@_N@Foundation@Windows@winrt@@PEAVUnderlayInstance@@@experimental@std@@UIAsyncInfo@Foundation@Windows@winrt@@@impl@winrt@@QEAA@XZ
+ * Callees:
+ *     <none>
+ */
+
+_QWORD *__fastcall winrt::impl::produce_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,UnderlayInstance *>::promise_type,winrt::Windows::Foundation::IAsyncInfo,void>::produce_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,UnderlayInstance *>::promise_type,winrt::Windows::Foundation::IAsyncInfo,void>(
+        _QWORD *a1)
+{
+  *a1 = &winrt::impl::produce_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,UnderlayInstance *>::promise_type,winrt::Windows::Foundation::IAsyncInfo,void>::`vftable';
+  return a1;
+}

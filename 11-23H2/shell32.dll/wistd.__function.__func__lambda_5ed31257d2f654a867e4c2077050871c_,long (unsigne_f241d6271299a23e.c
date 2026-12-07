@@ -1,0 +1,57 @@
+/*
+ * XREFs of ??R?$__func@V_lambda_5ed31257d2f654a867e4c2077050871c_@@$$A6AJPEAG_KPEA_K@Z@__function@wistd@@UEAAJ$$QEAPEAG$$QEA_K$$QEAPEA_K@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+__int64 __fastcall wistd::__function::__func<_lambda_5ed31257d2f654a867e4c2077050871c_,long (unsigned short *,unsigned __int64,unsigned __int64 *)>::operator()(
+        LPCWSTR **a1,
+        LPWSTR *a2,
+        unsigned __int64 *a3,
+        unsigned __int64 **a4)
+{
+  unsigned __int64 v4; // rsi
+  unsigned __int64 *v5; // rdi
+  DWORD v6; // eax
+  __int64 result; // rax
+  signed int LastError; // eax
+  unsigned int v9; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+
+  v4 = *a3;
+  v5 = *a4;
+  v6 = SearchPathW(*a1[1], *a1[2], *a1[3], *a3, *a2, 0LL);
+  *v5 = v6;
+  if ( v6 )
+  {
+LABEL_2:
+    if ( *v5 < v4 )
+    {
+      ++*v5;
+    }
+    return 0LL;
+  }
+  LastError = GetLastError();
+  v9 = LastError;
+  if ( LastError > 0 )
+  {
+    v9 = (unsigned __int16)LastError | 0x80070000;
+  }
+  result = 2147942402LL;
+  if ( v9 != -2147024894 )
+  {
+    if ( (v9 & 0x80000000) != 0 )
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        232LL,
+        (__int64)"onecore\\internal\\sdk\\inc\\wil\\opensource/wil/win32_helpers.h",
+        (const char *)v9);
+      return v9;
+    }
+    goto LABEL_2;
+  }
+  return result;
+}

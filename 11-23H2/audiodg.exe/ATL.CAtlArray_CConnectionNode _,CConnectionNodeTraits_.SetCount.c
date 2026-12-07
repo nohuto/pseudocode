@@ -1,0 +1,107 @@
+/*
+ * XREFs of ?SetCount@?$CAtlArray@PEAVCConnectionNode@@VCConnectionNodeTraits@@@ATL@@QEAA_N_KH@Z
+ * Callers:
+ *     ??4CAPONode@@QEAAXAEAV0@@Z
+ *     ?Copy@?$CAtlArray@PEAVCConnectionNode@@VCConnectionNodeTraits@@@ATL@@QEAAXAEBV12@@Z
+ * Callees:
+ *     ?AtlThrowImpl@ATL@@YAXJ@Z
+ *     ?CallConstructors@?$CAtlArray@PEAVCConnectionNode@@VCConnectionNodeTraits@@@ATL@@CAXPEAPEAVCConnectionNode@@_K@Z
+ *     memmove_s
+ */
+
+char __fastcall ATL::CAtlArray<CConnectionNode *,CConnectionNodeTraits>::SetCount(__int64 a1, unsigned __int64 a2)
+{
+  unsigned __int64 v2; // rdi
+  unsigned __int64 v5; // rdx
+  size_t v6; // rbp
+  void *v7; // rax
+  unsigned __int64 v9; // rcx
+  void *v10; // rax
+  void *v11; // r14
+  errno_t v12; // eax
+
+  v2 = 0LL;
+  if ( !a2 )
+  {
+    if ( *(_QWORD *)a1 )
+    {
+      free(*(void **)a1);
+      *(_QWORD *)a1 = 0LL;
+    }
+    *(_QWORD *)(a1 + 16) = 0LL;
+    goto LABEL_10;
+  }
+  v5 = *(_QWORD *)(a1 + 16);
+  if ( a2 <= v5 )
+  {
+    if ( a2 <= *(_QWORD *)(a1 + 8) )
+    {
+      goto LABEL_9;
+    }
+    goto LABEL_8;
+  }
+  if ( *(_QWORD *)a1 )
+  {
+    v9 = *(int *)(a1 + 24);
+    if ( !v9 )
+    {
+      v9 = v5 >> 1;
+      if ( a2 - v5 > v5 >> 1 )
+      {
+        v9 = a2 - v5;
+      }
+    }
+    v6 = a2;
+    if ( a2 < v5 + v9 )
+    {
+      v6 = v5 + v9;
+    }
+    v10 = calloc(v6, 8uLL);
+    v11 = v10;
+    if ( v10 )
+    {
+      v12 = memmove_s(v10, 8LL * *(_QWORD *)(a1 + 8), *(const void *const *)a1, 8LL * *(_QWORD *)(a1 + 8));
+      if ( v12 )
+      {
+        if ( v12 == 12 )
+        {
+          ATL::AtlThrowImpl(-2147024882);
+        }
+        if ( v12 == 22 || v12 == 34 )
+        {
+          ATL::AtlThrowImpl(-2147024809);
+        }
+        if ( v12 != 80 )
+        {
+          ATL::AtlThrowImpl(-2147467259);
+        }
+      }
+      free(*(void **)a1);
+      *(_QWORD *)a1 = v11;
+      goto LABEL_7;
+    }
+  }
+  else
+  {
+    v6 = a2;
+    if ( *(int *)(a1 + 24) > a2 )
+    {
+      v6 = *(int *)(a1 + 24);
+    }
+    v7 = calloc(v6, 8uLL);
+    *(_QWORD *)a1 = v7;
+    if ( v7 )
+    {
+LABEL_7:
+      *(_QWORD *)(a1 + 16) = v6;
+LABEL_8:
+      ATL::CAtlArray<CConnectionNode *,CConnectionNodeTraits>::CallConstructors();
+LABEL_9:
+      v2 = a2;
+LABEL_10:
+      *(_QWORD *)(a1 + 8) = v2;
+      return 1;
+    }
+  }
+  return 0;
+}

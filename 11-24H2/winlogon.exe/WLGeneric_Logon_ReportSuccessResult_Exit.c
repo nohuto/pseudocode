@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?WLGeneric_Logon_ReportSuccessResult_Exit@@YAXPEAU_StateMachineCallContext@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?AbortBlockedThread@@YAKPEAU_WLSM_GLOBAL_CONTEXT@@PEAX@Z
+ *     WPP_SF_
+ */
+
+void __fastcall WLGeneric_Logon_ReportSuccessResult_Exit(struct _StateMachineCallContext *a1)
+{
+  if ( WPP_GLOBAL_Control != (CUser *)&WPP_GLOBAL_Control
+    && (*((_DWORD *)WPP_GLOBAL_Control + 7) & 0x100) != 0
+    && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 4u )
+  {
+    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x51u, (__int64)&WPP_5e2405cc4c553c47bb07d0527bd630e8_Traceguids);
+  }
+  AbortBlockedThread(*((struct _WLSM_GLOBAL_CONTEXT **)a1 + 1), *((HANDLE *)a1 + 4));
+}

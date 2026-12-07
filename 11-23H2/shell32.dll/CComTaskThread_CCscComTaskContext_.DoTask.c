@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?DoTask@?$CComTaskThread@VCCscComTaskContext@@@@QEAAJPEAV?$CComTask@VCCscComTaskContext@@@@@Z
+ * Callers:
+ *     ?_QueryConnectionAndDisplayStateFromItem@@YAJPEAUIShellItem@@PEAW4tagOFFLINEFILES_CONNECT_STATE@@PEAW4tagOFFLINEFILES_OFFLINE_REASON@@PEAH@Z
+ *     ?_QueryConnectionStateFromItem@@YAJPEAUIShellItem@@PEAW4tagOFFLINEFILES_CONNECT_STATE@@PEAW4tagOFFLINEFILES_OFFLINE_REASON@@@Z
+ *     ?Query@CCscPropHelper@@QEAAJPEBGPEAK1@Z
+ *     SHIsFileAvailableOffline
+ * Callees:
+ *     ?_DoCommand@?$CComTaskThread@VCCscComTaskContext@@@@AEAAJW4COMMANDS@1@@Z
+ *     ?_ReadyToAcceptCommands@?$CComTaskThread@VCCscComTaskContext@@@@AEAAJH@Z
+ */
+
+__int64 __fastcall CComTaskThread<CCscComTaskContext>::DoTask(__int64 a1, __int64 a2)
+{
+  int v4; // esi
+  signed int v5; // eax
+
+  *(_DWORD *)(a2 + 12) = *(_DWORD *)(a1 + 100);
+  EnterCriticalSection((LPCRITICAL_SECTION)(a1 + 8));
+  *(_DWORD *)(a1 + 96) = GetCurrentThreadId();
+  v4 = CComTaskThread<CCscComTaskContext>::_ReadyToAcceptCommands(a1, 1);
+  if ( v4 >= 0 )
+  {
+    *(_QWORD *)(a1 + 48) = a2;
+    v5 = CComTaskThread<CCscComTaskContext>::_DoCommand(a1, 0);
+    *(_QWORD *)(a1 + 48) = 0LL;
+    v4 = v5;
+  }
+  *(_DWORD *)(a1 + 96) = 0;
+  LeaveCriticalSection((LPCRITICAL_SECTION)(a1 + 8));
+  *(_DWORD *)(a2 + 12) = 0;
+  return (unsigned int)v4;
+}

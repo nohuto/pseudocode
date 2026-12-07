@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?Delete@CSwapChainProp@@UEAAXXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?ClearCompositionSurfaceObj@CSwapChainProp@@QEAAHXZ
+ */
+
+void __fastcall CSwapChainProp::Delete(CSwapChainProp *this)
+{
+  CSwapChainProp::ClearCompositionSurfaceObj(this);
+  Win32FreePool(this);
+}

@@ -1,0 +1,37 @@
+/*
+ * XREFs of XmSetDataType
+ * Callers:
+ *     XmAccumImmediate
+ *     XmGroup1General
+ *     XmGroup1Immediate
+ *     XmGroup2By1
+ *     XmGroup2ByByte
+ *     XmGroup2ByCL
+ *     XmGroup3General
+ *     XmGroup45General
+ *     XmMoveGeneral
+ *     XmMoveImmediate
+ *     XmPortDX
+ *     XmPortImmediate
+ *     XmSegmentOffset
+ *     XmStringOperands
+ * Callees:
+ *     <none>
+ */
+
+char __fastcall XmSetDataType(__int64 a1)
+{
+  int v1; // eax
+
+  v1 = *(_DWORD *)(a1 + 112);
+  if ( (v1 & 1) != 0 )
+  {
+    LOBYTE(v1) = -*(_BYTE *)(a1 + 138);
+    *(_DWORD *)(a1 + 120) = *(_BYTE *)(a1 + 138) != 0 ? 3 : 1;
+  }
+  else
+  {
+    *(_DWORD *)(a1 + 120) = 0;
+  }
+  return v1;
+}

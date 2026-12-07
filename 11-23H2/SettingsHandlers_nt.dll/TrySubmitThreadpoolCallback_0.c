@@ -1,0 +1,14 @@
+/*
+ * XREFs of TrySubmitThreadpoolCallback_0
+ * Callers:
+ *     ?resume_apartment_on_threadpool@impl@winrt@@YAXAEBU?$com_ptr@UIContextCallback@impl@winrt@@@2@U?$coroutine_handle@X@experimental@std@@PEAH@Z
+ *     ?resume_background@impl@winrt@@YA@U?$coroutine_handle@X@experimental@std@@@Z
+ * Callees:
+ *     <none>
+ */
+
+// attributes: thunk
+BOOL __stdcall TrySubmitThreadpoolCallback_0(PTP_SIMPLE_CALLBACK pfns, PVOID pv, PTP_CALLBACK_ENVIRON pcbe)
+{
+  return TrySubmitThreadpoolCallback(pfns, pv, pcbe);
+}

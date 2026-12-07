@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?ResetVirtualGpu@DXGVIRTUALMACHINE@@QEAAEXZ
+ * Callers:
+ *     ?ResetVirtualFunction@DXGK_VIRTUAL_GPU_GPUP@@UEAAJPEAPEAVDXGPROCESSVMWP@@E@Z
+ *     ?ResetVirtualFunction@DXGK_VIRTUAL_GPU_PARAV@@UEAAJPEAPEAVDXGPROCESSVMWP@@E@Z
+ * Callees:
+ *     ??0DXGAUTOPUSHLOCKEXCLUSIVE@@QEAA@QEAVDXGPUSHLOCK@@@Z
+ *     ??1DXGAUTOPUSHLOCK@@QEAA@XZ
+ */
+
+bool __fastcall DXGVIRTUALMACHINE::ResetVirtualGpu(struct _KTHREAD **this)
+{
+  int v2; // ebx
+  _BYTE v4[40]; // [rsp+20h] [rbp-28h] BYREF
+
+  DXGAUTOPUSHLOCKEXCLUSIVE::DXGAUTOPUSHLOCKEXCLUSIVE((DXGAUTOPUSHLOCKEXCLUSIVE *)v4, this + 12);
+  v2 = *((_DWORD *)this + 1);
+  *((_DWORD *)this + 1) = v2 - 1;
+  DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v4);
+  return v2 == 1;
+}

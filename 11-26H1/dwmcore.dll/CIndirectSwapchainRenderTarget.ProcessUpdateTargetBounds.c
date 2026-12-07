@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?ProcessUpdateTargetBounds@CIndirectSwapchainRenderTarget@@QEAAJPEAVCResourceTable@@PEBUtagMILCMD_INDIRECTSWAPCHAINRENDERTARGET_UPDATETARGETBOUNDS@@@Z
+ * Callers:
+ *     ?ProcessMessage@CGlobalComposition@@EEAAJW4MILCMD@@PEBXIPEAVCChannelContext@@PEAVCResourceTable@@@Z
+ * Callees:
+ *     ?UpdateTransformAndTreeBounds@COffScreenRenderTarget@@MEAAXXZ
+ */
+
+__int64 __fastcall CIndirectSwapchainRenderTarget::ProcessUpdateTargetBounds(
+        CIndirectSwapchainRenderTarget *this,
+        struct CResourceTable *a2,
+        const struct tagMILCMD_INDIRECTSWAPCHAINRENDERTARGET_UPDATETARGETBOUNDS *a3)
+{
+  _DWORD *v3; // rdx
+
+  v3 = (_DWORD *)((char *)this + 2468);
+  if ( *((_DWORD *)this + 616) != *((_DWORD *)a3 + 4) || *v3 != *((_DWORD *)a3 + 5) )
+  {
+    *((_BYTE *)this + 2433) = 1;
+  }
+  *((_DWORD *)this + 50) = COERCE_UNSIGNED_INT((float)*((int *)a3 + 2)) ^ _xmm;
+  *((_DWORD *)this + 51) = COERCE_UNSIGNED_INT((float)*((int *)a3 + 3)) ^ _xmm;
+  *((_DWORD *)this + 616) = *((_DWORD *)a3 + 4);
+  *v3 = *((_DWORD *)a3 + 5);
+  COffScreenRenderTarget::UpdateTransformAndTreeBounds(this);
+  return 0LL;
+}

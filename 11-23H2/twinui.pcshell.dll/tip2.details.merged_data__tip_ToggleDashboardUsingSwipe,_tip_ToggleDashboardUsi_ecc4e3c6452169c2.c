@@ -1,0 +1,18 @@
+/*
+ * XREFs of ??1?$merged_data@U_tip_ToggleDashboardUsingSwipe@@U1@@details@tip2@@QEAA@XZ
+ * Callers:
+ *     ?Release@?$merged_data@U_tip_ToggleDashboardUsingSwipe@@U1@@details@tip2@@AEAAKXZ
+ * Callees:
+ *     ??1?$shared_data@$0A@$0A@$00@details@tip2@@QEAA@XZ
+ *     ?_Tidy_deallocate@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AEAAXXZ
+ *     ?on_destroy@?$shared_data@$00$0A@$0A@@details@tip2@@IEAAXXZ
+ */
+
+void __fastcall tip2::details::merged_data<_tip_ToggleDashboardUsingSwipe,_tip_ToggleDashboardUsingSwipe>::~merged_data<_tip_ToggleDashboardUsingSwipe,_tip_ToggleDashboardUsingSwipe>(
+        _QWORD *a1)
+{
+  *a1 = &tip2::details::merged_data<_tip_ToggleDashboardUsingSwipe,_tip_ToggleDashboardUsingSwipe>::`vftable';
+  tip2::details::shared_data<1,0,0>::on_destroy((__int64)(a1 + 1));
+  std::wstring::_Tidy_deallocate((__int64)(a1 + 35));
+  tip2::details::shared_data<0,0,1>::~shared_data<0,0,1>((__int64)(a1 + 1));
+}

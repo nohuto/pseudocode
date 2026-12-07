@@ -1,0 +1,32 @@
+/*
+ * XREFs of ?s_AddInterfaceToDXPHandledList@CDeviceEventHandler@@CAJAEBU_GUID@@PEBG@Z
+ * Callers:
+ *     ?s_DeviceAlreadyHandledByDXP@CDeviceEventHandler@@CAHAEBU_GUID@@PEBG@Z
+ *     ?s_LaunchDXP@CDeviceEventHandler@@SAJAEBU_GUID@@PEBG1HPEAH@Z
+ * Callees:
+ *     ??$_Add@AEBUDISPLAY_OBJECT_CONTAINER_DATA@@@?$CTSimpleArray@UDISPLAY_OBJECT_CONTAINER_DATA@@$0PPPPPPPO@V?$CTPolicyCoTaskMem@UDISPLAY_OBJECT_CONTAINER_DATA@@@@V?$CSimpleArrayStandardCompareHelper@UDISPLAY_OBJECT_CONTAINER_DATA@@@@V?$CSimpleArrayStandardMergeHelper@UDISPLAY_OBJECT_CONTAINER_DATA@@@@@@QEAAJAEBUDISPLAY_OBJECT_CONTAINER_DATA@@PEA_K@Z
+ *     ?StringCchCopyW@@YAJPEAG_KPEBG@Z
+ *     __security_check_cookie
+ *     memset_0
+ */
+
+__int64 __fastcall CDeviceEventHandler::s_AddInterfaceToDXPHandledList(const struct _GUID *a1, unsigned __int16 *a2)
+{
+  __int64 result; // rax
+  void *v5; // rcx
+  unsigned __int64 v6; // r8
+  __int128 v7; // [rsp+20h] [rbp-238h] BYREF
+  unsigned __int16 v8[264]; // [rsp+30h] [rbp-228h] BYREF
+
+  memset_0(&v7, 0, 0x218uLL);
+  v7 = (__int128)*a1;
+  result = StringCchCopyW(v8, 0x104uLL, a2);
+  if ( (int)result >= 0 )
+  {
+    return CTSimpleArray<DISPLAY_OBJECT_CONTAINER_DATA,4294967294,CTPolicyCoTaskMem<DISPLAY_OBJECT_CONTAINER_DATA>,CSimpleArrayStandardCompareHelper<DISPLAY_OBJECT_CONTAINER_DATA>,CSimpleArrayStandardMergeHelper<DISPLAY_OBJECT_CONTAINER_DATA>>::_Add<DISPLAY_OBJECT_CONTAINER_DATA const &>(
+             v5,
+             &v7,
+             v6);
+  }
+  return result;
+}

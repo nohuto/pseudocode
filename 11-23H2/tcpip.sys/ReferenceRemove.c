@@ -1,0 +1,15 @@
+/*
+ * XREFs of ReferenceRemove
+ * Callers:
+ *     IPSecDerefNsConnEntry
+ *     IPSecDerefNsConnEntryAleOwnership
+ *     IPSecDeRefOffloadParams
+ *     IPSecDeRefSa
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall ReferenceRemove(__int64 a1, volatile signed __int32 *a2)
+{
+  return (unsigned int)_InterlockedDecrement(a2);
+}

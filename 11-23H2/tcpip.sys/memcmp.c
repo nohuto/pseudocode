@@ -1,0 +1,216 @@
+/*
+ * XREFs of memcmp
+ * Callers:
+ *     EQoSEqualUnicodeString
+ *     EQoSMatchNetPolicy
+ *     EQoSpPolicyMatchUrlPath
+ *     EQoSUpdateActiveStoreNetPolicy
+ *     EQoSUpdateQoSProfile
+ *     EthernetAddressType
+ *     Fl48pReceiveArpPackets
+ *     FlIfpAllocateIsolationInterface
+ *     FlpAcceptPacket
+ *     FlpGetNextInterface
+ *     FlpLookupGroup
+ *     FlpParsePacket
+ *     FlpRestartPnpEvent
+ *     FlpValidateNetBufferListChain
+ *     FlReceiveNetBufferListChain
+ *     FlSetAllInterfaceParameters
+ *     FlSetAllInterfaceRemoteAddressParameters
+ *     IdpQosLookupFlow
+ *     IgmpReceiveDatagrams
+ *     InsertEventEntryInLookUpTable
+ *     IpGetAllInterfaceHopParameters
+ *     IpGetAllRouteParameters
+ *     IpGetAllSubInterfaceParameters
+ *     IpGetAllTunnelPhysicalInterface
+ *     IppAddressCompare
+ *     IppAllocateAndCopyHeaderIncludeHeader
+ *     IppCompareRoutineAvl
+ *     IppCreateInterface
+ *     IppCreatePhysicalInterfaceRequest
+ *     IppDispatchReceivePacketHelper
+ *     IppDispatchSendPacketHelper
+ *     IppEnumerateAllAddresses
+ *     IppEvaluateSortInformation
+ *     IppFillSortingElement
+ *     IppFindAddressOnInterfaceExUnderLock
+ *     IppFindEchoRequest
+ *     IppFindListEntry
+ *     IppFindLocalMulticastSource
+ *     IppFindMfeUnderLock
+ *     IppFindMulticastSessionState
+ *     IppFindNeighborUnderNSLock
+ *     IppFindNextHopAtDpc
+ *     IppFindNextHopInForwardPathSet
+ *     IppFindOrCreateLocalAddressIdentifier
+ *     IppFindOrCreateWolContext
+ *     IppFindPathFromPrimitiveIds
+ *     IppFindPathUnderLock
+ *     IppFindPhysicalInterfaceRequest
+ *     IppFindProxyNeighbor
+ *     IppFindRoute
+ *     IppFindSessionMulticastSource
+ *     IppFindWolContext
+ *     IppFlushPaths
+ *     IppForwardPackets
+ *     IppGetAllUnicastAddressesOnHost
+ *     IppGetForwardInjectionParameters
+ *     IppGetNextAddress
+ *     IppGetNextInterface
+ *     IppGetNextInterfaceForThread
+ *     IppGetNextNeighborOnInterface
+ *     IppGetNextProxyNeighborOnInterface
+ *     IppGetNextSubInterfaceOnInterface
+ *     IppHandleNeighborAdvertisement
+ *     IppHandleNeighborSolicitation
+ *     IppInsertSubInterfaceInSet
+ *     IppNeighborSetTimeout
+ *     IppNeighborSolicitationWorker
+ *     IppReceivePackets
+ *     IppRedirectPath
+ *     IppRemoveWolForAddress
+ *     IppSendRedirect
+ *     IppSetAllRouteState
+ *     IppSetMulticastSessionState
+ *     IppUpdateBestSourceAddress
+ *     IppUpdateNeighbor
+ *     IppUpdateNeighborAddress
+ *     IppValidateSetAllLocalAddressParameters
+ *     IppValidateSetAllRouteParameters
+ *     IPsecArePeerTokensIdentical
+ *     IPsecAreTunnelEndpointsSameAsIPHeader
+ *     IPSecCompareKeyModuleBlobs
+ *     IPsecDoesFwdStateMatchPkt
+ *     IPsecDoPendCtxt5TuplesMatch
+ *     IPsecIsLocalIPAddrLower
+ *     IPSecProcessAsyncUpcallNotifySaNegotiation
+ *     IPsecUpdateFwdStateTokenInfo
+ *     Ipv6pGetNextPotentialRouterUnderLock
+ *     Ipv6pHandleMldQuery
+ *     Ipv6pHandleRouterAdvertisement
+ *     Ipv6pSendNeighborSolicitation
+ *     IsUdpPacketGoingToConnectedPeer
+ *     QSortLocalAddrCompProc
+ *     TcpGetConnectionObject
+ *     UdpDeliverDatagrams
+ *     WfpAleFindPeerInformationForPeerName
+ *     WfpAleFindTupleStateEntry
+ *     WfpAlepLookupPeerInformation
+ *     WfpIsSidTriggerExempt
+ *     WfpLookupFilePathEntry
+ *     WfpLookupSecurityDescriptorAndUpdateCount
+ *     WfpUpdateConnectionContext
+ * Callees:
+ *     <none>
+ */
+
+int __cdecl memcmp(const void *Buf1, const void *Buf2, size_t Size)
+{
+  signed __int64 v3; // rdx
+  bool v4; // cf
+  size_t v6; // r9
+  unsigned __int64 v7; // rax
+  size_t v8; // r9
+
+  v3 = (_BYTE *)Buf2 - (_BYTE *)Buf1;
+  if ( Size < 8 )
+  {
+    goto LABEL_6;
+  }
+  for ( ; ((unsigned __int8)Buf1 & 7) != 0; --Size )
+  {
+    v4 = *(_BYTE *)Buf1 < *((_BYTE *)Buf1 + v3);
+    if ( *(_BYTE *)Buf1 != *((_BYTE *)Buf1 + v3) )
+    {
+      return -v4 - (v4 - 1);
+    }
+    Buf1 = (char *)Buf1 + 1;
+  }
+  if ( !(Size >> 3) )
+  {
+LABEL_6:
+    if ( !Size )
+    {
+      return 0;
+    }
+    while ( 1 )
+    {
+      v4 = *(_BYTE *)Buf1 < *((_BYTE *)Buf1 + v3);
+      if ( *(_BYTE *)Buf1 != *((_BYTE *)Buf1 + v3) )
+      {
+        break;
+      }
+      Buf1 = (char *)Buf1 + 1;
+      if ( !--Size )
+      {
+        return 0;
+      }
+    }
+    return -v4 - (v4 - 1);
+  }
+  v6 = Size >> 5;
+  if ( Size >> 5 )
+  {
+    while ( 1 )
+    {
+      v7 = *(_QWORD *)Buf1;
+      if ( *(_QWORD *)Buf1 != *(_QWORD *)((char *)Buf1 + v3) )
+      {
+        break;
+      }
+      v7 = *((_QWORD *)Buf1 + 1);
+      if ( v7 != *(_QWORD *)((char *)Buf1 + v3 + 8) )
+      {
+        goto LABEL_24;
+      }
+      v7 = *((_QWORD *)Buf1 + 2);
+      if ( v7 != *(_QWORD *)((char *)Buf1 + v3 + 16) )
+      {
+        goto LABEL_23;
+      }
+      v7 = *((_QWORD *)Buf1 + 3);
+      if ( v7 != *(_QWORD *)((char *)Buf1 + v3 + 24) )
+      {
+        Buf1 = (char *)Buf1 + 8;
+LABEL_23:
+        Buf1 = (char *)Buf1 + 8;
+LABEL_24:
+        Buf1 = (char *)Buf1 + 8;
+        break;
+      }
+      Buf1 = (char *)Buf1 + 32;
+      if ( !--v6 )
+      {
+        Size &= 0x1Fu;
+        goto LABEL_18;
+      }
+    }
+  }
+  else
+  {
+LABEL_18:
+    v8 = Size >> 3;
+    if ( !(Size >> 3) )
+    {
+      goto LABEL_6;
+    }
+    while ( 1 )
+    {
+      v7 = *(_QWORD *)Buf1;
+      if ( *(_QWORD *)Buf1 != *(_QWORD *)((char *)Buf1 + v3) )
+      {
+        break;
+      }
+      Buf1 = (char *)Buf1 + 8;
+      if ( !--v8 )
+      {
+        Size &= 7u;
+        goto LABEL_6;
+      }
+    }
+  }
+  v4 = _byteswap_uint64(v7) < _byteswap_uint64(*(_QWORD *)((char *)Buf1 + v3));
+  return -v4 - (v4 - 1);
+}

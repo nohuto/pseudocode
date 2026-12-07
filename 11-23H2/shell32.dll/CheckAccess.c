@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?CheckAccess@@YAJPEBGKPEAK@Z
+ * Callers:
+ *     ?_HasMoveAccess@CFSTransfer@@AEAAHXZ
+ * Callees:
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall CheckAccess(const unsigned __int16 *a1, ACCESS_MASK a2, unsigned int *a3)
+{
+  unsigned int v5; // ebx
+  NTSTATUS v6; // ebx
+  HANDLE FileHandle; // [rsp+30h] [rbp-19h] BYREF
+  _OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+38h] [rbp-11h] BYREF
+  _UNICODE_STRING NtPathName; // [rsp+68h] [rbp+1Fh] BYREF
+  _IO_STATUS_BLOCK IoStatusBlock; // [rsp+78h] [rbp+2Fh] BYREF
+
+  *a3 = 0;
+  v5 = -2147024882;
+  NtPathName = 0LL;
+  if ( RtlDosPathNameToNtPathName_U(a1, &NtPathName, 0LL, 0LL) )
+  {
+    *(&ObjectAttributes.Length + 1) = 0;
+    memset(&ObjectAttributes.Attributes + 1, 0, 20);
+    ObjectAttributes.RootDirectory = 0LL;
+    FileHandle = 0LL;
+    ObjectAttributes.ObjectName = &NtPathName;
+    ObjectAttributes.Length = 48;
+    ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE;
+    v6 = NtOpenFile(&FileHandle, a2, &ObjectAttributes, &IoStatusBlock, FILE_SHARE_READ|FILE_SHARE_WRITE, 0);
+    if ( !v6 )
+    {
+      *a3 |= a2;
+      CloseHandle(FileHandle);
+    }
+    v5 = v6 | 0x10000000;
+    RtlFreeUnicodeString(&NtPathName);
+  }
+  return v5;
+}

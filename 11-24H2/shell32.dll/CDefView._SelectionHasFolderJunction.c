@@ -1,0 +1,65 @@
+/*
+ * XREFs of ?_SelectionHasFolderJunction@CDefView@@AEAAHXZ
+ * Callers:
+ *     ?_GetNeededSecurityAction@CDefView@@AEAAKH@Z
+ * Callees:
+ *     ?_ClearSelectionIfChangePending@CDefView@@AEAAXXZ
+ *     ?_GetSelection@CDefView@@AEAAJHPEAPEAUIShellItemArray@@@Z
+ *     ?IsFolderJunction@@YAHPEAUIShellItem2@@@Z
+ *     ?IShellItemArray_GetEstimatedCount@@YAJPEAUIShellItemArray@@PEAK@Z
+ *     ?IShellItemArray_GetItemAt@@YAJPEAUIShellItemArray@@KAEBU_GUID@@PEAPEAX@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CDefView::_SelectionHasFolderJunction(CDefView *this)
+{
+  unsigned int v2; // edi
+  int Selection; // eax
+  unsigned int v4; // eax
+  unsigned int v5; // ebx
+  struct IShellItem2 *v7; // [rsp+20h] [rbp-20h] BYREF
+  struct IShellItemArray *v8; // [rsp+28h] [rbp-18h] BYREF
+  unsigned int v9; // [rsp+30h] [rbp-10h] BYREF
+
+  v2 = 1;
+  CDefView::_ClearSelectionIfChangePending(this);
+  v8 = 0LL;
+  Selection = CDefView::_GetSelection(this, 1, &v8);
+  if ( Selection < 0 )
+  {
+    return Selection != -2147023728;
+  }
+  else
+  {
+    v9 = 0;
+    if ( (int)IShellItemArray_GetEstimatedCount(v8, &v9) >= 0 )
+    {
+      v4 = v9;
+      if ( v9 <= 0x10 )
+      {
+        v2 = 0;
+        v5 = 0;
+        while ( v5 < v4 )
+        {
+          v7 = 0LL;
+          if ( (int)IShellItemArray_GetItemAt(v8, v5, &GUID_7e9fb0d3_919f_4307_ab2e_9b1860310c93, (void **)&v7) < 0 )
+          {
+            v2 = 1;
+            break;
+          }
+          v2 = IsFolderJunction(v7);
+          ((void (__fastcall *)(struct IShellItem2 *))v7->lpVtbl->Release)(v7);
+          ++v5;
+          if ( v2 )
+          {
+            break;
+          }
+          v4 = v9;
+        }
+      }
+    }
+    ((void (__fastcall *)(struct IShellItemArray *))v8->lpVtbl->Release)(v8);
+  }
+  return v2;
+}

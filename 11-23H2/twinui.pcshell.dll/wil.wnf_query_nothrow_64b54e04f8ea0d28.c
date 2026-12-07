@@ -1,0 +1,73 @@
+/*
+ * XREFs of ?wnf_query_nothrow@wil@@YAJAEBU_WNF_STATE_NAME@@PEA_NPEAUWNF_CHANGE_STAMP_STRUCT@1@@Z
+ * Callers:
+ *     ?SetMDMPolicyLayoutTimestampToCurrent@TaskbarLayoutPolicyManager@@AEAAJXZ
+ *     wil::details::functor_wrapper_other__lambda_203a32cbd1766f67226f85b07542c037__&_int_::Run
+ * Callees:
+ *     ?Log_HrIfMsg@in1diag3@details@wil@@YA_NPEAXIPEBDJ_N1ZZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+__int64 __fastcall wil::wnf_query_nothrow(
+        wil *this,
+        const struct _WNF_STATE_NAME *a2,
+        bool *a3,
+        struct wil::WNF_CHANGE_STAMP_STRUCT *a4)
+{
+  unsigned __int32 v6; // edi
+  char v8; // di
+  char v9; // al
+  ULONG v10; // eax
+  const char *v11; // [rsp+30h] [rbp-8h]
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+  wil *BufferLength; // [rsp+40h] [rbp+8h] BYREF
+  ULONG ChangeStamp; // [rsp+48h] [rbp+10h] BYREF
+
+  BufferLength = this;
+  LOBYTE(a2->Value) = 0;
+  if ( a3 )
+  {
+    *(_DWORD *)a3 = 0;
+  }
+  LODWORD(BufferLength) = 0;
+  v6 = NtQueryWnfStateData(
+         &WNF_SHEL_ENTERPRISE_START_LAYOUT_POLICY_VALUE_CHANGED,
+         0LL,
+         0LL,
+         &ChangeStamp,
+         0LL,
+         (PULONG)&BufferLength) | 0x10000000;
+  if ( (int)(v6 + 0x80000000) < 0 || v6 == -805306333 )
+  {
+    v8 = 1;
+    v9 = ChangeStamp && (_DWORD)BufferLength;
+    wil::details::in1diag3::Log_HrIfMsg(
+      retaddr,
+      684LL,
+      (__int64)"onecore\\internal\\sdk\\inc\\wil\\Resource.h",
+      (const char *)0x8000FFFFLL,
+      v9,
+      (unsigned __int64)"Inconsistent state data size in wnf_query",
+      v11);
+    v10 = ChangeStamp;
+    if ( !ChangeStamp || (_DWORD)BufferLength )
+    {
+      v8 = 0;
+    }
+    LOBYTE(a2->Value) = v8;
+    if ( a3 )
+    {
+      *(_DWORD *)a3 = v10;
+    }
+    return 0LL;
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      682LL,
+      (__int64)"onecore\\internal\\sdk\\inc\\wil\\Resource.h",
+      (const char *)v6);
+    return v6;
+  }
+}

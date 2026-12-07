@@ -1,0 +1,74 @@
+/*
+ * XREFs of ?_MapLegacyName@COpenControlPanel@@AEAA_NPEBGPEAGIPEA_N@Z
+ * Callers:
+ *     ?_GetAppletPathAndPrimaryCategory@COpenControlPanel@@AEAAJPEBG_NPEAUIShellFolder2@@PEAUIEnumIDList@@PEAGI4IPEAW4tagCPCAT@@PEA_N@Z
+ *     ?_GetPathWithLegacyCheck@COpenControlPanel@@AEAAJPEBGPEAGI_NPEA_N3@Z
+ * Callees:
+ *     ?SHRegGetStringEx@@YAJPEAUHKEY__@@PEBG1HPEAGK@Z
+ *     ?StringCchCopyW@@YAJPEAG_KPEBG@Z
+ *     ?StringCchPrintfW@@YAJPEAG_KPEBGZZ
+ *     __security_check_cookie
+ */
+
+char __fastcall COpenControlPanel::_MapLegacyName(
+        COpenControlPanel *this,
+        const unsigned __int16 *a2,
+        char *a3,
+        __int64 a4,
+        bool *a5)
+{
+  wchar_t **v5; // rdi
+  char v8; // bl
+  unsigned int v9; // ebp
+  HKEY phkResult; // [rsp+30h] [rbp-248h] BYREF
+  WCHAR SubKey[256]; // [rsp+40h] [rbp-238h] BYREF
+
+  v5 = &off_18070A668;
+  v8 = 0;
+  v9 = 0;
+  *a5 = 0;
+  *(_WORD *)a3 = 0;
+  do
+  {
+    if ( v8 )
+    {
+      return v8;
+    }
+    if ( CompareStringOrdinal(a2, -1, *(v5 - 1), -1, 1) == 2 )
+    {
+      StringCchCopyW(a3, 260LL, (char *)*v5);
+      v8 = 1;
+      *a5 = *((_BYTE *)v5 + 8);
+    }
+    ++v9;
+    v5 += 3;
+  }
+  while ( v9 < 0x1F );
+  if ( !v8
+    && (int)StringCchPrintfW(
+              SubKey,
+              256LL,
+              L"%s\\%s",
+              L"Software\\Microsoft\\Windows\\CurrentVersion\\Control Panel\\Legacy CPL Map",
+              a2) >= 0
+    && !RegOpenKeyExW(HKEY_LOCAL_MACHINE, SubKey, 0, 1u, &phkResult) )
+  {
+    if ( SHRegGetStringEx(phkResult, 0LL, L"AppletCanonicalName", 2u, (unsigned __int16 *)a3, 0x104u) < 0 )
+    {
+      if ( SHRegGetStringEx(phkResult, 0LL, L"ShellExecute", 0x10000006u, (unsigned __int16 *)a3, 0x104u) < 0 )
+      {
+LABEL_14:
+        RegCloseKey(phkResult);
+        return v8;
+      }
+      *a5 = 1;
+    }
+    else
+    {
+      *a5 = 0;
+    }
+    v8 = 1;
+    goto LABEL_14;
+  }
+  return v8;
+}

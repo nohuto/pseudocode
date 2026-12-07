@@ -1,0 +1,24 @@
+/*
+ * XREFs of ?erase@?$vector@VString@Internal@Windows@@V?$allocator@VString@Internal@Windows@@@std@@@std@@QEAA?AV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@VString@Internal@Windows@@@std@@@std@@@2@V?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@VString@Internal@Windows@@@std@@@std@@@2@0@Z
+ * Callers:
+ *     ?EvaluateAppForGameMode@BroadcastDVRComponent@@AEAAXPEAUIApplicationView@@PEAUBroadcastDVRActiveAppInfo@@@Z
+ * Callees:
+ *     ??$_Destroy_range@V?$allocator@VString@Internal@Windows@@@std@@@std@@YAXPEAVString@Internal@Windows@@QEAV123@AEAV?$allocator@VString@Internal@Windows@@@0@@Z
+ *     ??$_Move_unchecked@PEAVString@Internal@Windows@@PEAV123@@std@@YAPEAVString@Internal@Windows@@PEAV123@00@Z
+ */
+
+HSTRING **__fastcall std::vector<Windows::Internal::String>::erase(__int64 a1, HSTRING **a2, HSTRING *a3, HSTRING *a4)
+{
+  HSTRING *v7; // rdi
+  HSTRING **result; // rax
+
+  if ( a3 != a4 )
+  {
+    v7 = std::_Move_unchecked<Windows::Internal::String *,Windows::Internal::String *>(a4, *(HSTRING **)(a1 + 8), a3);
+    std::_Destroy_range<std::allocator<Windows::Internal::String>>(v7, *(Windows::Internal::String **)(a1 + 8));
+    *(_QWORD *)(a1 + 8) = v7;
+  }
+  result = a2;
+  *a2 = a3;
+  return result;
+}

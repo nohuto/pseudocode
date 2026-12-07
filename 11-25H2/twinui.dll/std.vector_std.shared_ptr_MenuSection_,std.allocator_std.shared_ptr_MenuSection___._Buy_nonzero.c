@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?_Buy_nonzero@?$vector@V?$shared_ptr@VMenuSection@@@std@@V?$allocator@V?$shared_ptr@VMenuSection@@@std@@@2@@std@@AEAAX_K@Z
+ * Callers:
+ *     ??0?$vector@V?$shared_ptr@VMenuSection@@@std@@V?$allocator@V?$shared_ptr@VMenuSection@@@std@@@2@@std@@QEAA@AEBV01@@Z
+ * Callees:
+ *     ??$_Allocate@$0BA@U_Default_allocate_traits@std@@$0A@@std@@YAPEAX_K@Z
+ *     ??$_Get_size_of_n@$0BA@@std@@YA_K_K@Z
+ */
+
+char *__fastcall std::vector<std::shared_ptr<MenuSection>>::_Buy_nonzero(_QWORD *a1, unsigned __int64 a2)
+{
+  unsigned __int64 size_of; // rax
+  char *result; // rax
+
+  if ( a2 > 0xFFFFFFFFFFFFFFFLL )
+  {
+    std::_Xlength_error((__int64)"vector too long");
+  }
+  size_of = std::_Get_size_of_n<16>(a2);
+  result = (char *)std::_Allocate<16,std::_Default_allocate_traits,0>(size_of);
+  *a1 = result;
+  a1[1] = result;
+  a1[2] = &result[16 * a2];
+  return result;
+}

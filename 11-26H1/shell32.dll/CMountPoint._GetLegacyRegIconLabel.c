@@ -1,0 +1,72 @@
+/*
+ * XREFs of ?_GetLegacyRegIconLabel@CMountPoint@@IEAAHPEAGKH@Z
+ * Callers:
+ *     ?GetIcon@CMtPtLocal@@UEAAIPEAGK@Z
+ *     ?GetIcon@CMtPtRemote@@UEAAIPEAGK@Z
+ *     ?GetLabel@CMtPtLocal@@UEAAJPEAGKPEAH@Z
+ * Callees:
+ *     ?StringCchPrintfW@@YAJPEAG_KPEBGZZ
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CMountPoint::_GetLegacyRegIconLabel(CMountPoint *this, unsigned __int16 *a2, int a3, int a4)
+{
+  const wchar_t *v8; // rbp
+  unsigned __int16 v9; // ax
+  unsigned int ValueString; // ecx
+  unsigned __int16 v11; // ax
+  __int64 v13; // [rsp+20h] [rbp-258h]
+  __int64 v14; // [rsp+20h] [rbp-258h]
+  unsigned __int16 v15[264]; // [rsp+30h] [rbp-248h] BYREF
+
+  if ( !(*(unsigned int (__fastcall **)(CMountPoint *))(*(_QWORD *)this + 624LL))(this) )
+  {
+    goto LABEL_12;
+  }
+  v8 = L"DefaultIcon";
+  if ( !a4 )
+  {
+    v8 = L"DefaultLabel";
+  }
+  v9 = (unsigned __int16)CharUpperW((LPWSTR)*((unsigned __int16 *)this + 26));
+  if ( (int)StringCchPrintfW(
+              v15,
+              0x104uLL,
+              L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\DriveIcons\\%c\\%s",
+              v9,
+              v8) < 0 )
+  {
+    goto LABEL_12;
+  }
+  *a2 = 0;
+  if ( !a4 )
+  {
+    LODWORD(v13) = a3;
+    ValueString = RegGetValueString(-2147483647LL, (__int64)v15, 0LL, (__int64)a2, v13);
+    if ( ValueString )
+    {
+      goto LABEL_17;
+    }
+  }
+  LODWORD(v13) = a3;
+  ValueString = RegGetValueString(-2147483646LL, (__int64)v15, 0LL, (__int64)a2, v13);
+  if ( ValueString
+    || (v11 = (unsigned __int16)CharUpperW((LPWSTR)*((unsigned __int16 *)this + 26)),
+        (int)StringCchPrintfW(v15, 0x104uLL, L"Applications\\Explorer.exe\\Drives\\%c\\%s", v11, v8) >= 0)
+    && (LODWORD(v14) = a3,
+        (ValueString = RegGetValueString(0xFFFFFFFF80000000uLL, (__int64)v15, 0LL, (__int64)a2, v14)) != 0) )
+  {
+LABEL_17:
+    if ( *a2 )
+    {
+      return ValueString;
+    }
+  }
+  else
+  {
+LABEL_12:
+    *a2 = 0;
+  }
+  return 0;
+}

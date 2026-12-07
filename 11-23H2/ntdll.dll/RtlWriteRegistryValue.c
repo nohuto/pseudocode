@@ -1,0 +1,38 @@
+/*
+ * XREFs of RtlWriteRegistryValue
+ * Callers:
+ *     RtlpSetTimeZoneInformationWorker
+ *     RtlSetPortableOperatingSystem
+ * Callees:
+ *     NtClose
+ *     RtlInitUnicodeString
+ *     RtlpGetRegistryHandle
+ *     ZwSetValueKey
+ */
+
+NTSTATUS RtlWriteRegistryValue(
+        ULONG RelativeTo,
+        PCWSTR Path,
+        PCWSTR ValueName,
+        ULONG ValueType,
+        PVOID ValueData,
+        ULONG ValueLength)
+{
+  NTSTATUS result; // eax
+  NTSTATUS v10; // ebx
+  HANDLE KeyHandle; // [rsp+30h] [rbp-28h] BYREF
+  _UNICODE_STRING DestinationString; // [rsp+38h] [rbp-20h] BYREF
+
+  result = RtlpGetRegistryHandle(RelativeTo, Path, 1, &KeyHandle);
+  if ( result >= 0 )
+  {
+    RtlInitUnicodeString(&DestinationString, ValueName);
+    v10 = ZwSetValueKey(KeyHandle, &DestinationString, 0, ValueType & 0xFFFFFF, ValueData, ValueLength);
+    if ( (RelativeTo & 0x40000000) == 0 )
+    {
+      NtClose(KeyHandle);
+    }
+    return v10;
+  }
+  return result;
+}

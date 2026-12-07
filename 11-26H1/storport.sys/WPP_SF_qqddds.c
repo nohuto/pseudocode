@@ -1,0 +1,35 @@
+/*
+ * XREFs of WPP_SF_qqddds
+ * Callers:
+ *     RaidBusEnumeratorProcessModifiedNodes
+ * Callees:
+ *     _guard_dispatch_icall
+ */
+
+__int64 __fastcall WPP_SF_qqddds(
+        __int64 a1,
+        __int64 a2,
+        __int64 a3,
+        __int64 a4,
+        char a5,
+        char a6,
+        char a7,
+        char a8,
+        __int64 a9)
+{
+  __int64 v9; // rax
+
+  if ( a9 )
+  {
+    v9 = -1LL;
+    do
+    {
+      ++v9;
+    }
+    while ( *(_BYTE *)(a9 + v9) );
+  }
+  return ((__int64 (__fastcall *)(__int64, __int64, void *))pfnWppTraceMessage)(
+           a1,
+           43LL,
+           &WPP_9217c8b9cc3435ff1c509ce3d16dabe4_Traceguids);
+}

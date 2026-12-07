@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?UnknownDataTypeException@bond@@YAXXZ
+ * Callers:
+ *     ??$SkipType@$$V@?$CompactBinaryReader@VInputBuffer@bond@@@bond@@IEAAXW4BondDataType@2_bond_enumerators@1@@Z
+ *     ??$SkipType@AEAI@?$CompactBinaryReader@VInputBuffer@bond@@@bond@@IEAAXW4BondDataType@2_bond_enumerators@1@AEAI@Z
+ * Callees:
+ *     ??0?$basic_string_stream@$0EAA@V?$allocator@D@std@@@detail@bond@@QEAA@XZ
+ *     ??0CoreException@bond@@QEAA@PEBD@Z
+ *     ??6?$basic_string_stream@$0EAA@V?$allocator@D@std@@@detail@bond@@QEAAAEAV012@PEBD@Z
+ *     _CxxThrowException_0
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall __noreturn bond::UnknownDataTypeException(bond *this)
+{
+  __int64 v1; // rax
+  const char **v2; // rax
+  _BYTE v3[24]; // [rsp+20h] [rbp-58h] BYREF
+  _BYTE pExceptionObject[64]; // [rsp+38h] [rbp-40h] BYREF
+
+  v1 = bond::detail::basic_string_stream<1024,std::allocator<char>>::basic_string_stream<1024,std::allocator<char>>((__int64)v3);
+  v2 = (const char **)bond::detail::basic_string_stream<1024,std::allocator<char>>::operator<<(
+                        v1,
+                        "Unknown data type found");
+  bond::CoreException::CoreException((bond::CoreException *)pExceptionObject, *v2);
+  throw (bond::CoreException *)pExceptionObject;
+}

@@ -1,0 +1,49 @@
+/*
+ * XREFs of ?_TryGetIconPathWithStreamName@CExtractConstIcon@@AEAAJPEAUIShellItem2@@PEAG@Z
+ * Callers:
+ *     ?GetIconLocation@CExtractConstIcon@@UEAAJIPEAGIPEAHPEAI@Z
+ * Callees:
+ *     ??$GetRelatedItem@UIIdentityName@@@@YAJPEAUIShellItem@@PEAUIBindCtx@@_NAEBU_GUID@@PEAPEAX@Z
+ *     ?StringCchPrintfW@@YAJPEAG_KPEBGZZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CExtractConstIcon::_TryGetIconPathWithStreamName(
+        CExtractConstIcon *this,
+        struct IShellItem2 *a2,
+        unsigned __int16 *a3)
+{
+  struct IShellItem2Vtbl *lpVtbl; // rax
+  __int64 v7; // r8
+  int Related; // ebx
+  int v9; // eax
+  void *v10; // rcx
+  LPVOID pv; // [rsp+48h] [rbp+10h] BYREF
+  __int64 v13; // [rsp+58h] [rbp+20h] BYREF
+
+  lpVtbl = a2->lpVtbl;
+  pv = 0LL;
+  if ( ((int (__fastcall *)(struct IShellItem2 *, __int64, LPVOID *))lpVtbl->GetDisplayName)(a2, 2147844096LL, &pv) >= 0
+    || (v13 = 0LL,
+        Related = GetRelatedItem<IIdentityName>(
+                    (__int64)a2,
+                    0LL,
+                    v7,
+                    (__int64)&GUID_7e9fb0d3_919f_4307_ab2e_9b1860310c93,
+                    &v13),
+        Related >= 0)
+    && (Related = (*(__int64 (__fastcall **)(__int64, __int64, LPVOID *))(*(_QWORD *)v13 + 40LL))(
+                    v13,
+                    2147844096LL,
+                    &pv),
+        (*(void (__fastcall **)(__int64))(*(_QWORD *)v13 + 16LL))(v13),
+        Related >= 0) )
+  {
+    v9 = StringCchPrintfW((unsigned __int16 *)this + 286, 260LL, L"%s:%s", pv, a3);
+    v10 = pv;
+    Related = v9;
+    *((_DWORD *)this + 274) = 0;
+    CoTaskMemFree(v10);
+  }
+  return (unsigned int)Related;
+}

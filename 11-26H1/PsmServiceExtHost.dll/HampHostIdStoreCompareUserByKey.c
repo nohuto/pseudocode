@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?HampHostIdStoreCompareUserByKey@@YAJPEAX0@Z
+ * Callers:
+ *     ?HampHostIdStoreFindOrCreateIdForKey@@YAJPEAU_HAM_HOSTID_STORE@@PEAU_HAM_HOSTID_STORE_KEY@@PEA_K@Z
+ * Callees:
+ *     memcmp_0
+ */
+
+int __fastcall HampHostIdStoreCompareUserByKey(void *Buf1, char *a2)
+{
+  ULONG v4; // edi
+  ULONG v5; // eax
+
+  v4 = RtlLengthSid(Buf1);
+  v5 = RtlLengthSid(a2 + 88);
+  if ( v4 < v5 )
+  {
+    return -1;
+  }
+  if ( v4 > v5 )
+  {
+    return 1;
+  }
+  return memcmp_0(Buf1, a2 + 88, v4);
+}

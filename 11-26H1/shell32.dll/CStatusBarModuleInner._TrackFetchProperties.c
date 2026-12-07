@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?_TrackFetchProperties@CStatusBarModuleInner@@AEAAXW4TRACKOPERATIONEVENT@@@Z
+ * Callers:
+ *     ?_CancelOldGetPropertiesWorkItem@CStatusBarModuleInner@@AEAAXXZ
+ *     ?_StartGetPropertiesWorkItem_Old@CStatusBarModuleInner@@AEAAJ_N@Z
+ *     ?StartGetPropertiesWorkItem@CStatusBarModuleInner@@AEAAJ_N0AEBUhstring@winrt@@@Z
+ * Callees:
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=2
+char __fastcall CStatusBarModuleInner::_TrackFetchProperties(__int64 a1, unsigned int a2)
+{
+  HRESULT v4; // eax
+  void *ppvOut; // [rsp+30h] [rbp-18h] BYREF
+
+  ppvOut = 0LL;
+  v4 = IUnknown_QueryService(
+         *(IUnknown **)(a1 + 216),
+         &IID_ITrackEvents,
+         &GUID_f002a70d_e74b_4721_9243_5704338cfc2f,
+         &ppvOut);
+  if ( v4 >= 0 )
+  {
+    (*(void (__fastcall **)(void *, const wchar_t *, _QWORD, _QWORD))(*(_QWORD *)ppvOut + 24LL))(
+      ppvOut,
+      L"StatusBarFetchProperties",
+      0LL,
+      a2);
+    LOBYTE(v4) = a2 == 0;
+    *(_BYTE *)(a1 + 328) = a2 == 0;
+  }
+  if ( ppvOut )
+  {
+    LOBYTE(v4) = (*(__int64 (__fastcall **)(void *))(*(_QWORD *)ppvOut + 16LL))(ppvOut);
+  }
+  return v4;
+}

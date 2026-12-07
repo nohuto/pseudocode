@@ -1,0 +1,32 @@
+/*
+ * XREFs of ?Create@?$CSectionBitmapAllocator@$0JAAA@$0JA@@NSInstrumentation@@SAPEAV12@QEAE@Z
+ * Callers:
+ *     ?Initialize@?$CSectionEntry@$0JAAA@$0JA@@NSInstrumentation@@AEAA_NXZ
+ * Callees:
+ *     ?Destroy@?$CSectionBitmapAllocator@$0BEAAA@$0KA@@NSInstrumentation@@SAXPEAV12@@Z
+ *     ?Initialize@?$CSectionBitmapAllocator@$0JAAA@$0JA@@NSInstrumentation@@AEAA_NPEAE@Z
+ */
+
+void *__fastcall NSInstrumentation::CSectionBitmapAllocator<36864,144>::Create(__int64 a1)
+{
+  _QWORD *Pool2; // rax
+  void *v3; // rbx
+
+  Pool2 = ExAllocatePool2(POOL_FLAG_UNINITIALIZED|POOL_FLAG_PAGED, 0x28uLL, 'osiU');
+  v3 = Pool2;
+  if ( Pool2 )
+  {
+    *Pool2 = 0LL;
+    Pool2[1] = 0LL;
+    Pool2[2] = 0LL;
+    Pool2[3] = 0LL;
+    *((_DWORD *)Pool2 + 8) = 0;
+    *((_DWORD *)Pool2 + 9) = 0;
+    if ( NSInstrumentation::CSectionBitmapAllocator<36864,144>::Initialize(Pool2, a1) )
+    {
+      return v3;
+    }
+    NSInstrumentation::CSectionBitmapAllocator<81920,160>::Destroy(v3);
+  }
+  return 0LL;
+}

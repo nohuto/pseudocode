@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?ErrorCode@?$promise_base@Upromise_type@?$coroutine_traits@U?$IAsyncOperation@_N@Foundation@Windows@winrt@@PEAVLockScreenWidgetPackageHelperBase@@@experimental@std@@U?$IAsyncOperation@_N@Foundation@Windows@winrt@@X@impl@winrt@@QEAA?AUhresult@3@XZ
+ * Callers:
+ *     ?get_ErrorCode@?$produce@Upromise_type@?$coroutine_traits@U?$IAsyncOperation@UPackageVolume@Deployment@Management@Windows@winrt@@@Foundation@Windows@winrt@@PEAVLockScreenWidgetPackageHelperBase@@@experimental@std@@UIAsyncInfo@Foundation@Windows@winrt@@@impl@winrt@@UEAAHPEAUhresult@3@@Z
+ * Callees:
+ *     ?rethrow_if_failed@?$promise_base@Upromise_type@?$coroutine_traits@U?$IAsyncOperation@_N@Foundation@Windows@winrt@@PEAVLockScreenWidgetPackageHelperBase@@@experimental@std@@U?$IAsyncOperation@_N@Foundation@Windows@winrt@@X@impl@winrt@@IEBAXW4AsyncStatus@Foundation@Windows@3@@Z
+ *     ReleaseSRWLockExclusive_0
+ *     WINRT_IMPL_AcquireSRWLockExclusive
+ */
+
+// Hidden C++ exception states: #wind=1
+_DWORD *__fastcall winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,LockScreenWidgetPackageHelperBase *>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::ErrorCode(
+        __int64 a1,
+        _DWORD *a2)
+{
+  RTL_SRWLOCK *v4; // rbx
+  _DWORD *result; // rax
+
+  v4 = (RTL_SRWLOCK *)(a1 + 72);
+  WINRT_IMPL_AcquireSRWLockExclusive((PSRWLOCK)(a1 + 72));
+  try
+  {
+    winrt::impl::promise_base<std::experimental::coroutine_traits<winrt::Windows::Foundation::IAsyncOperation<bool>,LockScreenWidgetPackageHelperBase *>::promise_type,winrt::Windows::Foundation::IAsyncOperation<bool>,void>::rethrow_if_failed(
+      a1,
+      *(_DWORD *)(a1 + 96));
+    *a2 = 0;
+    ReleaseSRWLockExclusive_0(v4);
+    result = a2;
+  }
+  catch ( ... )
+  {
+    winrt::to_hresult(a2);
+    return a2;
+  }
+  return result;
+}

@@ -1,0 +1,41 @@
+/*
+ * XREFs of ?ShouldUseDarkTheme@ImmersiveContextMenuHelper@@YA_NW4ImmersiveContextMenuOptions@@@Z
+ * Callers:
+ *     ?ApplyOwnerDrawToMenu@ImmersiveContextMenuHelper@@YAJPEAUHMENU__@@PEAUHWND__@@PEAUtagPOINT@@W4ImmersiveContextMenuOptions@@AEAV?$CSimplePointerArrayNewMem@UContextMenuRenderingData@@V?$CSimpleArrayStandardCompareHelper@PEAUContextMenuRenderingData@@@@@@@Z
+ * Callees:
+ *     ?SHRegGetBOOLWithREGSAM@@YAJPEAUHKEY__@@PEBG1KPEAH@Z
+ */
+
+bool __fastcall ImmersiveContextMenuHelper::ShouldUseDarkTheme(char a1)
+{
+  const unsigned __int16 *v1; // r8
+  int BOOLWithREGSAM; // eax
+  int v3; // ecx
+  int v5; // [rsp+48h] [rbp+10h] BYREF
+
+  if ( byte_180749C50 )
+  {
+    v1 = L"AppsUseLightTheme";
+  }
+  else
+  {
+    if ( (a1 & 8) == 0 )
+    {
+      return 0;
+    }
+    v1 = L"SystemUsesLightTheme";
+  }
+  v5 = 0;
+  BOOLWithREGSAM = SHRegGetBOOLWithREGSAM(
+                     HKEY_CURRENT_USER,
+                     L"SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+                     v1,
+                     0,
+                     &v5);
+  v3 = v5;
+  if ( BOOLWithREGSAM < 0 )
+  {
+    v3 = 0;
+  }
+  return v3 == 0;
+}

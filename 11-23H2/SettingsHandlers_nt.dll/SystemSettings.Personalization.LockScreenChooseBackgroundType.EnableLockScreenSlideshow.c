@@ -1,0 +1,89 @@
+/*
+ * XREFs of ?EnableLockScreenSlideshow@LockScreenChooseBackgroundType@Personalization@SystemSettings@@AEAAJ_N@Z
+ * Callers:
+ *     ?DoGenericAsyncWork@LockScreenChooseBackgroundType@Personalization@SystemSettings@@UEAAXXZ
+ * Callees:
+ *     ?Return_Win32@in1diag3@details@wil@@YAJPEAXIPEBDK@Z
+ *     ?SHRegGetBOOLWithREGSAM@@YAJPEAUHKEY__@@PEBG1KPEAH@Z
+ *     ?SHRegSetDWORD@@YAJPEAUHKEY__@@PEBG1K@Z
+ *     __security_check_cookie
+ *     memset_0
+ */
+
+__int64 __fastcall SystemSettings::Personalization::LockScreenChooseBackgroundType::EnableLockScreenSlideshow(
+        SystemSettings::Personalization::LockScreenChooseBackgroundType *this,
+        unsigned __int8 a2)
+{
+  unsigned int v2; // ebx
+  unsigned int v3; // r9d
+  int BOOLWithREGSAM; // eax
+  int v5; // ecx
+  unsigned __int32 v6; // eax
+  int v8; // [rsp+30h] [rbp-78h] BYREF
+  unsigned int pvData[3]; // [rsp+34h] [rbp-74h] BYREF
+  SYSTEM_POWER_CAPABILITIES spc; // [rsp+40h] [rbp-68h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+0h]
+
+  v2 = a2;
+  if ( a2 )
+  {
+    RegDeleteKeyValueW(HKEY_CURRENT_USER, L"Control Panel\\Desktop", L"SCRNSAVE.EXE");
+    BOOLWithREGSAM = SHRegGetBOOLWithREGSAM(
+                       HKEY_CURRENT_USER,
+                       L"Software\\Microsoft\\Windows\\CurrentVersion\\Lock Screen",
+                       L"SlideshowAutoLock",
+                       v3,
+                       &v8);
+    v5 = BOOLWithREGSAM;
+    if ( BOOLWithREGSAM < 0 )
+    {
+      if ( (BOOLWithREGSAM & 0x1FFF0000) == 0x70000 )
+      {
+        v5 = (unsigned __int16)BOOLWithREGSAM;
+      }
+      if ( v5 != 2 )
+      {
+        goto LABEL_9;
+      }
+    }
+    else if ( !v8 )
+    {
+LABEL_9:
+      memset_0(&spc, 0, sizeof(spc));
+      if ( GetPwrCapabilities(&spc) && !spc.AoAc )
+      {
+        SHRegSetDWORD(HKEY_CURRENT_USER, L"Control Panel\\Desktop", L"DelayLockInterval", 0);
+      }
+      goto LABEL_15;
+    }
+    SystemParametersInfoW(0xA9u, 1u, 0LL, 1u);
+    goto LABEL_9;
+  }
+  SystemParametersInfoW(0xA9u, 0, 0LL, 1u);
+  memset_0(&spc, 0, sizeof(spc));
+  if ( GetPwrCapabilities(&spc) && !spc.AoAc )
+  {
+    SHDeleteValueW(HKEY_CURRENT_USER, L"Control Panel\\Desktop", L"DelayLockInterval");
+  }
+LABEL_15:
+  pvData[0] = v2;
+  v6 = SHSetValueW(
+         HKEY_CURRENT_USER,
+         L"Software\\Microsoft\\Windows\\CurrentVersion\\Lock Screen",
+         L"SlideshowEnabled",
+         4u,
+         pvData,
+         4u);
+  if ( v6 )
+  {
+    return wil::details::in1diag3::Return_Win32(
+             retaddr,
+             347LL,
+             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\lib\\lockscreen.cpp",
+             (const char *)v6);
+  }
+  else
+  {
+    return 0LL;
+  }
+}

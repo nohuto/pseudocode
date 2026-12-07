@@ -1,0 +1,41 @@
+/*
+ * XREFs of TtmiLogSessionPowerRequestCreated
+ * Callers:
+ *     TtmNotifySessionPowerRequestCreated
+ * Callees:
+ *     __security_check_cookie
+ *     _tlgKeywordOn
+ *     _tlgWriteTransfer_EtwWriteTransfer
+ */
+
+void TtmiLogSessionPowerRequestCreated()
+{
+  __int64 v0; // rdx
+  char v1; // r8
+  int v2; // r9d
+  int v3; // r10d
+  char v4; // [rsp+30h] [rbp-19h] BYREF
+  int v5; // [rsp+34h] [rbp-15h] BYREF
+  int v6; // [rsp+38h] [rbp-11h] BYREF
+  _BYTE v7[32]; // [rsp+40h] [rbp-9h] BYREF
+  int *v8; // [rsp+60h] [rbp+17h]
+  __int64 v9; // [rsp+68h] [rbp+1Fh]
+  int *v10; // [rsp+70h] [rbp+27h]
+  __int64 v11; // [rsp+78h] [rbp+2Fh]
+  char *v12; // [rsp+80h] [rbp+37h]
+  __int64 v13; // [rsp+88h] [rbp+3Fh]
+
+  if ( (unsigned int)dword_140FD98C8 > 5 && tlgKeywordOn((__int64)&dword_140FD98C8, 1LL) )
+  {
+    v6 = v2;
+    v8 = &v5;
+    v4 = v1;
+    v10 = &v6;
+    v13 = v0;
+    v12 = &v4;
+    v5 = v3;
+    v9 = 4LL;
+    v11 = 4LL;
+    tlgWriteTransfer_EtwWriteTransfer(&dword_140FD98C8, byte_140051FDD, 0LL, 0LL, 5, v7);
+  }
+}

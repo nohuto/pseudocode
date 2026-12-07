@@ -1,0 +1,22 @@
+/*
+ * XREFs of _wil::cloud_store::RunWithTelemetry__lambda_1bf4ec55615eb00078a49fcf0f0d4421____::_1_::dtor$5
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$cloud_store_data@UMultiTaskDesktop@MultiTasking@Settings@Data@Windows@@@wil@@QEAA@XZ
+ */
+
+__int64 __fastcall wil::cloud_store::RunWithTelemetry__lambda_1bf4ec55615eb00078a49fcf0f0d4421____::_1_::dtor_5(
+        __int64 a1,
+        __int64 a2)
+{
+  __int64 result; // rax
+
+  result = *(_DWORD *)(a2 + 32) & 8;
+  if ( (_DWORD)result )
+  {
+    *(_DWORD *)(a2 + 32) &= ~8u;
+    return wil::cloud_store_data<Windows::Data::Settings::MultiTasking::MultiTaskDesktop>::~cloud_store_data<Windows::Data::Settings::MultiTasking::MultiTaskDesktop>(*(_QWORD *)(a2 + 64));
+  }
+  return result;
+}

@@ -1,0 +1,282 @@
+/*
+ * XREFs of KiCheckVpBackingLongSpinWaitHypercall
+ * Callers:
+ *     ?KiAbpApplyTargetPriority@AutoBoost@@YAKPEAU_KTHREAD@@PEAU_AB_THREAD_ENTRY@1@U_AB_PRIORITY@1@PEAU_AB_BOOST_CONTEXT@1@PEAT_AB_IO_BOOST@1@@Z
+ *     ?KiAbpThreadInsertList@AutoBoost@@YAKPEAU_KTHREAD@@PEAU_SINGLE_LIST_ENTRY@@1@Z
+ *     ?KiAbpThreadUnboostCpuPriority@AutoBoost@@YAXPEAU_KTHREAD@@KPEAU_SINGLE_LIST_ENTRY@@@Z
+ *     ?KiClearSystemPriority@@YAXPEAU_KTHREAD@@PEAJ@Z
+ *     ?KiSetSystemPriorityThread@@YAXPEAU_KTHREAD@@JK@Z
+ *     AlpcpQueueIoCompletion
+ *     AlpcpQueueIoCompletionPort
+ *     ExAcquireSpinLockExclusive
+ *     ExInterlockedRemoveHeadList
+ *     ExpAcquireSpinLockDisabled
+ *     ExpAcquireSpinLockExclusiveAtDpcLevelInstrumented
+ *     ExpAeThresholdInitWorker
+ *     ExpCommitWakeFastResource
+ *     ExpCommitWakeResourceShared
+ *     ExpGetPoolTagInfoTarget
+ *     ExpLimitInsertDpc
+ *     ExpWaitForSpinLockSharedAndAcquire
+ *     ExReleaseFastMutexUnsafe
+ *     FsRtlReleaseHeaderMutex
+ *     IopCompleteIrpInFileObjectList
+ *     IopReleaseFileObjectLock
+ *     IopResetEvent
+ *     IoSetIoCompletionEx
+ *     IoSetIoCompletionEx2
+ *     IoSetIoCompletionEx3
+ *     KeAlertThreadByThreadIdEx
+ *     KeCancelTimer
+ *     KeClockInterruptNotify
+ *     KeDelayExecutionThread
+ *     KeForceDetachProcess
+ *     KeInsertQueueApc
+ *     KeInsertQueueEx
+ *     KeQueryBasePriorityThread
+ *     KeReleaseGuardedMutex
+ *     KeReleaseMutantEx
+ *     KeReleaseSemaphore
+ *     KeReleaseSemaphoreEx
+ *     KeRemovePriQueue
+ *     KeRemoveQueueEx
+ *     KeResetEvent
+ *     KeSetActualBasePriorityThread
+ *     KeSetEventBoostPriorityEx
+ *     KeSetPriorityBoost
+ *     KeSetThreadChargeOnlySchedulingGroup
+ *     KeSetTimer
+ *     KeSignalCallDpcSynchronize
+ *     KeWaitForAlertByThreadId
+ *     KeWaitForSingleObject
+ *     KeWakeWaitChain
+ *     KeYieldExecution
+ *     KiAcquireKobjectLockSafe
+ *     KiAcquireProcessLockExclusive
+ *     KiAcquireTimer2LockUnlessDisabled
+ *     KiAddThreadToPrcbQueue
+ *     KiAlertSingleThreadByThreadId
+ *     KiAttachProcess
+ *     KiAttemptToStealStandbyThread
+ *     KiCancelTimer
+ *     KiClearPriorityFloor
+ *     KiCommitThreadWait
+ *     KiDeferredReadySingleThread
+ *     KiDeliverApc
+ *     KiDirectSwitchThread
+ *     KiExitThreadWait
+ *     KiExpireTimerTable
+ *     KiFastExitThreadWait
+ *     KiInitializeKernel
+ *     KiInitiateGenericCallDpc
+ *     KiInsertQueue
+ *     KiInsertQueueInternal
+ *     KiInsertTimerTable
+ *     KiInSwapSingleProcess
+ *     KiIpiGenericCallTarget
+ *     KiOptimizeSpecCtrlSettingsWorker
+ *     KiPerformWaitDeferredWork
+ *     KiProcessThreadWaitList
+ *     KiQuantumEnd
+ *     KiQueueReadyThread
+ *     KiReadyOutSwappedThreads
+ *     KiRemoveBoostThread
+ *     KiRemoveCurrentlyEnumeratedThreadFromReadyQueue
+ *     KiRemoveCurrentThreadSharedReadyQueueEnumerator
+ *     KiRemoveEntryTimer
+ *     KiRemoveThreadFromSharedReadyQueue
+ *     KiRequestProcessInSwap
+ *     KiSatisfyThreadWait
+ *     KiSearchForNewThreadsForRescheduleContext
+ *     KiSearchForNewThreadsOnTarget
+ *     KiSearchForNewThreadsWithinL0SearchContext
+ *     KiSetPriorityFloor
+ *     KiSetSystemTimeDpc
+ *     KiSoftParkElectionDpcRoutine
+ *     KiSoftParkElectionUnparkProcessor
+ *     KiStackAttachProcess
+ *     KiSwapDirectoryTableBaseTarget
+ *     KiSwapThread
+ *     KiSynchronizeUserIsolationDomainEntry
+ *     KiSynchronizeUserIsolationDomainExit
+ *     KiTryUnwaitThread
+ *     KiUpdateLocalReadyQueueStatisticsOnInsertion
+ *     KiUpdateLocalReadyQueueStatisticsOnRemoval
+ *     KiUpdateSoftParkElectionStatisticsOnRemoval
+ *     KiUpdateTime
+ *     KiWaitForContextSwap
+ *     KiWakeOtherQueueWaiters
+ *     KiWakePriQueueWaiter
+ *     KiWakeQueueWaiter
+ *     KxSetTimeStampBusy
+ *     KxWaitForLockChainValid
+ *     KxWaitForLockOwnerShipWithIrql
+ *     KxWaitForSpinLockAndAcquire
+ *     MiAcquireCachedPageLocks
+ *     MiAcquirePageListLock
+ *     MiAddMemoryDpcTarget
+ *     MiAddPageToFlushMdl
+ *     MiAddPageToInsertList
+ *     MiAgePteWorker
+ *     MiArePagefileContentsCorrupted
+ *     MiBuildMdlForMappedFileFault
+ *     MiChangePageAttribute
+ *     MiChangeSlabIdentitiesDpc
+ *     MiCheckPurgeAndUpMapCount
+ *     MiCheckVadSequential
+ *     MiClearPteAccessed
+ *     MiClearStackOwners
+ *     MiCompletePrivateZeroFault
+ *     MiCompleteProtoPteFault
+ *     MiCompleteTransitionPfnFault
+ *     MiComputeCombineHash
+ *     MiConvertLargeActivePageToChain
+ *     MiConvertLockedSmallPageToLarge
+ *     MiConvertSmallPageRangeToLarge
+ *     MiCopyPageTablePageValidPtes
+ *     MiCopyProtoPtes
+ *     MiCopyTradePageMetaData
+ *     MiCreateDecayPfn
+ *     MiDbgCopyMemoryTarget
+ *     MiDecommitAddToList
+ *     MiDecommitFreePagesTail
+ *     MiDecommitPrivatePageTail
+ *     MiDecommitSharedPageTail
+ *     MiDecreaseUsedPtes
+ *     MiDeleteTransitionPte
+ *     MiDemoteSlabEntriesDpc
+ *     MiDoubleLockMdlPage
+ *     MiDoubleUnlockMdlPage
+ *     MiDrainZeroLookasides
+ *     MiFinishHardFault
+ *     MiFreeUnusedPfnPagesDpc
+ *     MiGetBaseResidentPage
+ *     MiGetTopLevelPfn
+ *     MiGetUltraMapping
+ *     MiGetVadWakeList
+ *     MiHandleTransitionFault
+ *     MiIdentifyPfnWrapper
+ *     MiIncreaseUsedPtes
+ *     MiInitializePfn
+ *     MiInitializeReadInProgressPfn
+ *     MiInsertDemotedPages
+ *     MiInsertPageInList
+ *     MiJumpStackTarget
+ *     MiLockLeafPage
+ *     MiLockLowestValidPageTableEx
+ *     MiLockNestedPageAtDpcInline
+ *     MiLockNestedPageTable
+ *     MiLockPageListAndLastPage
+ *     MiLockPageTableInternal
+ *     MiLockPageTablePage
+ *     MiLockProtoPoolPage
+ *     MiLockProtoPoolPageForce
+ *     MiLockPte
+ *     MiLockSectionControlArea
+ *     MiLockSetPfnPriority
+ *     MiLockTargetPageForTrade
+ *     MiLockTransitionLeafPageEx
+ *     MiLockWorkingSetCoreExclusive
+ *     MiLockWorkingSetExclusive
+ *     MiMakeIoRangePermanentDpc
+ *     MiMakePageAvoidRead
+ *     MiMakeSystemAddressValid
+ *     MiMakeSystemCachePtesValid
+ *     MiModwriterAssignPageFileAddresses
+ *     MiObtainProtoReference
+ *     MiObtainSystemCacheView
+ *     MiPerformSafePdeWrite
+ *     MiPfPutPagesInTransition
+ *     MiProbeLockFrame
+ *     MiProbeUnlockPage
+ *     MiPruneStandbyPages
+ *     MiPurgePartitionStandby
+ *     MiPurgeSubsection
+ *     MiReacquireWalkLocks
+ *     MiReapplyImportOptimizationIsr
+ *     MiReducePteUseCount
+ *     MiReleaseCachedPageLocks
+ *     MiReleaseControlAreaWaiters
+ *     MiReleaseFreshPage
+ *     MiReleaseFreshPageAtDpc
+ *     MiReleasePageFileInfo
+ *     MiRemoveLowestPriorityStandbyPage
+ *     MiReplaceTransitionPage
+ *     MiResolveDemandZeroFault
+ *     MiResolveSharedZeroFault
+ *     MiRestoreTransitionPte
+ *     MiRevertPfnActivePageTable
+ *     MiSafeLockPage
+ *     MiSafeLockPageAtDpc
+ *     MiSectionProtectValidPte
+ *     MiSectionProtectZeroPte
+ *     MiSetPfnOwnedAndActive
+ *     MiSoftFaultMappedView
+ *     MiSpecialPurposeMemoryCacheUpdateDpc
+ *     MiSpinForProtoPoolLock
+ *     MiStoreEvictPageFile
+ *     MiSynchronizeSystemVa
+ *     MiTerminateWsle
+ *     MiTradeForLeafPage
+ *     MiTradePage
+ *     MiTradePageReleaseLocks
+ *     MiUnlockCodePage
+ *     MiUnlockDataCopyPages
+ *     MiUnlockPageTableCharges
+ *     MiUnlockProtoPoolPage
+ *     MiUnlockStealVm
+ *     MiUnmapViewSubsections
+ *     MiUpdatePageTableUseCount
+ *     MiUpdatePageThresholdsDpc
+ *     MiUpdatePartitionCacheMemoryDpc
+ *     MiUpdatePfnProtection
+ *     MiWalkLevelCompleted
+ *     MiWalkVaRange
+ *     MiWriteComplete
+ *     MiWritePteHighLevelIsr
+ *     MiWsleFree
+ *     MmCheckCachedPageStates
+ *     MmDoesFileHaveUserWritableReferences
+ *     MmMapViewInSystemCache
+ *     MmStoreProbeAndLockPages
+ *     NtReleaseWorkerFactoryWorker
+ *     PopFxActivateComponent
+ *     PopHandleNextState
+ *     PopPepLockActivityLink
+ *     PopPepProcessEvent
+ *     PspRevertContainerImpersonation
+ *     PspUpdateContainerImpersonation
+ *     RtlpHpAcquireLockExclusive
+ *     RtlpHpAcquireQueuedLockExclusive
+ *     RtlpHpSegLockAcquire
+ *     SwapContext
+ * Callees:
+ *     <none>
+ */
+
+char KiCheckVpBackingLongSpinWaitHypercall()
+{
+  char v0; // cl
+  __int64 i; // rdx
+  __int64 v2; // r8
+  __int64 v3; // r8
+
+  v0 = 1;
+  if ( KeGetCurrentIrql() >= 2u && KeGetCurrentPrcb()->SchedulerAssist )
+  {
+    for ( i = 0LL; (unsigned int)i < (unsigned int)KeNumberProcessors_0; i = (unsigned int)(i + 1) )
+    {
+      v2 = KiProcessorBlock[i];
+      if ( (*(_BYTE *)(v2 + 35) & 1) != 0 )
+      {
+        v3 = *(_QWORD *)(v2 + 36728);
+        if ( !v3 || !*(_BYTE *)(v3 + 65) || !*(_BYTE *)(v3 + 64) )
+        {
+          return v0;
+        }
+      }
+    }
+    return 0;
+  }
+  return v0;
+}

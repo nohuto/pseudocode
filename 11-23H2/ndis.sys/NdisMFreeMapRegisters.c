@@ -1,0 +1,62 @@
+/*
+ * XREFs of NdisMFreeMapRegisters
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?ndisDereferenceDmaAdapter@@YAXPEAU_NDIS_SG_DMA_BLOCK@@@Z
+ *     ?ndisDereferencePackage@@YAXPEAU_PKG_REF@@@Z
+ *     ?ndisReferencePackage@@YAXPEAU_PKG_REF@@@Z
+ *     _guard_dispatch_icall_nop
+ *     WPP_RECORDER_SF_q
+ */
+
+void __stdcall NdisMFreeMapRegisters(NDIS_HANDLE MiniportAdapterHandle)
+{
+  struct _NDIS_SG_DMA_BLOCK *v1; // rbx
+  unsigned int v3; // ebp
+  void (__fastcall *FreeMapRegisters)(_DMA_ADAPTER *, void *, unsigned int); // r15
+  unsigned int v5; // r14d
+  KIRQL v6; // si
+
+  v1 = (struct _NDIS_SG_DMA_BLOCK *)*((_QWORD *)MiniportAdapterHandle + 63);
+  if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+  {
+    WPP_RECORDER_SF_q(
+      WPP_GLOBAL_Control->AutoLogContext,
+      4u,
+      1u,
+      0x2Du,
+      (LPGUID)&WPP_9c2ae63cf1b030f77db7d8db8508a9c2_Traceguids,
+      MiniportAdapterHandle);
+  }
+  ndisReferencePackage((struct _PKG_REF *)&ndisPkgs);
+  if ( (*((_DWORD *)MiniportAdapterHandle + 30) & 8) != 0 && v1->MapRegisters )
+  {
+    v3 = (v1->MaximumPhysicalMapping - 2) >> 12;
+    FreeMapRegisters = v1->DmaAdapterObject->DmaOperations->FreeMapRegisters;
+    v5 = 0;
+    v6 = KfRaiseIrql(2u);
+    while ( v5 < v1->BaseMapRegistersNeeded )
+    {
+      FreeMapRegisters(v1->DmaAdapterObject, v1->MapRegisters[v5++].MapRegister, v3 + 2);
+    }
+    if ( v6 != 2 )
+    {
+      KeLowerIrql(v6);
+    }
+    ExFreePoolWithTag(v1->MapRegisters, 0);
+    v1->MapRegisters = 0LL;
+    ndisDereferenceDmaAdapter(v1);
+  }
+  ndisDereferencePackage((PVOID *)&ndisPkgs);
+  if ( *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+  {
+    WPP_RECORDER_SF_q(
+      WPP_GLOBAL_Control->AutoLogContext,
+      4u,
+      1u,
+      0x2Eu,
+      (LPGUID)&WPP_9c2ae63cf1b030f77db7d8db8508a9c2_Traceguids,
+      MiniportAdapterHandle);
+  }
+}

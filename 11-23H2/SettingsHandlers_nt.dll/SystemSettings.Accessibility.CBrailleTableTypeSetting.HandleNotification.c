@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?HandleNotification@CBrailleTableTypeSetting@Accessibility@SystemSettings@@UEAAXAEAUBrailleSettingNotificationItem@23@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?OnValueChanged@CSettingBase@DataModel@SystemSettings@@QEAAXPEBG@Z
+ */
+
+void __fastcall SystemSettings::Accessibility::CBrailleTableTypeSetting::HandleNotification(
+        SystemSettings::Accessibility::CBrailleTableTypeSetting *this,
+        struct SystemSettings::Accessibility::BrailleSettingNotificationItem *a2)
+{
+  SystemSettings::DataModel::CSettingBase *v2; // rcx
+  const unsigned __int16 *v3; // rdx
+  SystemSettings::DataModel::CSettingBase *v4; // rbx
+
+  if ( *(_DWORD *)a2 != 4 )
+  {
+    if ( *(_DWORD *)a2 == 10 )
+    {
+      v4 = (SystemSettings::Accessibility::CBrailleTableTypeSetting *)((char *)this + 32);
+      SystemSettings::DataModel::CSettingBase::OnValueChanged(
+        (SystemSettings::Accessibility::CBrailleTableTypeSetting *)((char *)this + 32),
+        L"PossibleValues");
+      v3 = L"Value";
+      v2 = v4;
+      goto LABEL_5;
+    }
+    if ( *(_DWORD *)a2 != 15 )
+    {
+      return;
+    }
+  }
+  v2 = (SystemSettings::Accessibility::CBrailleTableTypeSetting *)((char *)this + 32);
+  v3 = (const unsigned __int16 *)&stru_1802DA8F8;
+LABEL_5:
+  SystemSettings::DataModel::CSettingBase::OnValueChanged(v2, v3);
+}

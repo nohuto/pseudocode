@@ -1,0 +1,112 @@
+/*
+ * XREFs of KiShouldRearmClockTimer
+ * Callers:
+ *     KePrepareClockTimerForIdle
+ *     KiCancelClockTimer
+ *     KiRestoreClockTickRate
+ * Callees:
+ *     __security_check_cookie
+ *     _tlgWriteTransfer_EtwWriteTransfer
+ *     KiGetClockTimerEarliestDeadline
+ *     RtlGetInterruptTimePrecise
+ */
+
+char __fastcall KiShouldRearmClockTimer(__int64 a1, ULONGLONG InterruptTimePrecise, char a3)
+{
+  unsigned int v6; // ebx
+  LARGE_INTEGER v7; // rsi
+  __int64 v8; // r14
+  LARGE_INTEGER v9; // r12
+  int ClockTimerEarliestDeadline; // eax
+  LARGE_INTEGER v11; // rdx
+  bool v12; // cc
+  char v14; // [rsp+30h] [rbp-D0h] BYREF
+  char v15; // [rsp+31h] [rbp-CFh] BYREF
+  int v16; // [rsp+34h] [rbp-CCh] BYREF
+  LARGE_INTEGER PerformanceCounter; // [rsp+38h] [rbp-C8h] BYREF
+  ULONGLONG v18; // [rsp+40h] [rbp-C0h] BYREF
+  LARGE_INTEGER v19; // [rsp+48h] [rbp-B8h] BYREF
+  LARGE_INTEGER v20; // [rsp+50h] [rbp-B0h] BYREF
+  LONGLONG v21; // [rsp+58h] [rbp-A8h] BYREF
+  char v22[32]; // [rsp+60h] [rbp-A0h] BYREF
+  ULONGLONG *v23; // [rsp+80h] [rbp-80h]
+  __int64 v24; // [rsp+88h] [rbp-78h]
+  char *v25; // [rsp+90h] [rbp-70h]
+  __int64 v26; // [rsp+98h] [rbp-68h]
+  LARGE_INTEGER *v27; // [rsp+A0h] [rbp-60h]
+  __int64 v28; // [rsp+A8h] [rbp-58h]
+  int *v29; // [rsp+B0h] [rbp-50h]
+  __int64 v30; // [rsp+B8h] [rbp-48h]
+  LARGE_INTEGER *v31; // [rsp+C0h] [rbp-40h]
+  __int64 v32; // [rsp+C8h] [rbp-38h]
+  LONGLONG *v33; // [rsp+D0h] [rbp-30h]
+  __int64 v34; // [rsp+D8h] [rbp-28h]
+  LARGE_INTEGER *p_PerformanceCounter; // [rsp+E0h] [rbp-20h]
+  __int64 v36; // [rsp+E8h] [rbp-18h]
+  char *v37; // [rsp+F0h] [rbp-10h]
+  __int64 v38; // [rsp+F8h] [rbp-8h]
+
+  if ( !*(_BYTE *)(a1 + 38600) )
+  {
+    return 1;
+  }
+  if ( !KiClockTimerReducePreciseTimeQueries )
+  {
+    InterruptTimePrecise = RtlGetInterruptTimePrecise(&PerformanceCounter);
+  }
+  v6 = KeMinimumIncrement;
+  v7 = *(LARGE_INTEGER *)(a1 + 38464);
+  v8 = (unsigned int)KeMinimumIncrement;
+  v9.QuadPart = (unsigned int)KeMinimumIncrement + InterruptTimePrecise;
+  ClockTimerEarliestDeadline = KiGetClockTimerEarliestDeadline(a1, a3);
+  v11 = *(LARGE_INTEGER *)(a1 + 16LL * ClockTimerEarliestDeadline + 38488);
+  if ( *(_DWORD *)(a1 + 16LL * ClockTimerEarliestDeadline + 38496) >= v6 )
+  {
+    v8 = *(unsigned int *)(a1 + 16LL * ClockTimerEarliestDeadline + 38496);
+  }
+  if ( v9.QuadPart > (unsigned __int64)(v11.QuadPart + v8) )
+  {
+    v12 = v7.QuadPart <= (unsigned __int64)v9.QuadPart;
+  }
+  else
+  {
+    if ( v7.QuadPart < (unsigned __int64)v11.QuadPart )
+    {
+      return 1;
+    }
+    v12 = v7.QuadPart <= (unsigned __int64)(v11.QuadPart + v8);
+  }
+  if ( !v12 )
+  {
+    return 1;
+  }
+  if ( (unsigned int)dword_140E06F48 > 5 )
+  {
+    v16 = ClockTimerEarliestDeadline;
+    v23 = &v18;
+    v14 = *(_BYTE *)(a1 + 33);
+    v25 = &v14;
+    v27 = &v19;
+    v29 = &v16;
+    v31 = &v20;
+    v33 = &v21;
+    p_PerformanceCounter = &PerformanceCounter;
+    v37 = &v15;
+    v20 = v11;
+    v21 = v11.QuadPart + v8;
+    v18 = InterruptTimePrecise;
+    v24 = 8LL;
+    v26 = 1LL;
+    v19 = v9;
+    v28 = 8LL;
+    v30 = 4LL;
+    v32 = 8LL;
+    v34 = 8LL;
+    PerformanceCounter = v7;
+    v36 = 8LL;
+    v15 = a3;
+    v38 = 1LL;
+    tlgWriteTransfer_EtwWriteTransfer(&dword_140E06F48, &byte_14004A217, 0LL, 0LL, 10, v22);
+  }
+  return 0;
+}

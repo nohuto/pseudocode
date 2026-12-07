@@ -1,0 +1,109 @@
+/*
+ * XREFs of ?GetDeviceInfo@InteractiveControlManager@@QEAAJKPEAUtagINTERACTIVECTRL_DEVICE_INFO@@@Z
+ * Callers:
+ *     NtUserGetInteractiveControlDeviceInfo
+ * Callees:
+ *     ??$Write@U?$_tlgWrapSz@D@@U?$_tlgWrapperByVal@$03@@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EtwWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapSz@D@@AEBU?$_tlgWrapperByVal@$03@@@Z
+ *     ?FindDevice@InteractiveControlManager@@AEAAJKPEAXPEAPEAVInteractiveControlDevice@@PEAK@Z
+ */
+
+__int64 __fastcall InteractiveControlManager::GetDeviceInfo(
+        InteractiveControlManager *this,
+        int a2,
+        struct tagINTERACTIVECTRL_DEVICE_INFO *a3,
+        __int64 a4)
+{
+  int Device; // eax
+  struct InteractiveControlDevice *v8; // r8
+  __int64 v9; // r9
+  unsigned int v10; // edi
+  int v11; // eax
+  __int64 v12; // rcx
+  int v13; // eax
+  __int64 v14; // rcx
+  __int64 v15; // rcx
+  unsigned int v16; // eax
+  __int64 v18; // [rsp+30h] [rbp-20h] BYREF
+  struct InteractiveControlDevice *v19; // [rsp+38h] [rbp-18h] BYREF
+  __int64 v20[2]; // [rsp+40h] [rbp-10h] BYREF
+  int v21; // [rsp+78h] [rbp+28h] BYREF
+  int v22; // [rsp+7Ch] [rbp+2Ch]
+
+  v19 = 0LL;
+  v18 = 0LL;
+  if ( (unsigned int)dword_1C035A0E0 > 4 )
+  {
+    v21 = a2;
+    v20[0] = (__int64)"InteractiveControlManager::GetDeviceInfo entry";
+    _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<4>>(
+      (__int64)&dword_1C035A0E0,
+      byte_1C0322FC6,
+      (__int64)a3,
+      a4,
+      (void **)v20,
+      (__int64)&v21);
+  }
+  Device = InteractiveControlManager::FindDevice(this, a2, 0LL, &v19, 0LL);
+  v10 = Device;
+  if ( Device >= 0 )
+  {
+    v8 = v19;
+    *(_DWORD *)a3 = *((_DWORD *)v19 + 2);
+    *((_DWORD *)a3 + 5) = *((_DWORD *)v8 + 40);
+    *((_DWORD *)a3 + 6) = *((_DWORD *)v8 + 38);
+    v11 = 1;
+    v12 = *((_QWORD *)v8 + 48);
+    if ( v12 )
+    {
+      v11 = *(_DWORD *)(v12 + 76);
+    }
+    *((_DWORD *)a3 + 8) = v11;
+    v13 = 0;
+    v14 = *((_QWORD *)v8 + 48);
+    if ( v14 )
+    {
+      v13 = *(_DWORD *)(v14 + 88);
+    }
+    *((_DWORD *)a3 + 9) = v13;
+    v15 = *((_QWORD *)v8 + 30);
+    if ( v15 )
+    {
+      v21 = *((_DWORD *)v8 + 55) - *((_DWORD *)v8 + 53);
+      v22 = *((_DWORD *)v8 + 56) - *((_DWORD *)v8 + 54);
+      RIMTransformDimensionFromDigitizer(v15, 0LL, (__int64)&v21, (__int64)&v18);
+      v16 = v18;
+      *((_DWORD *)a3 + 1) = 0;
+      *((_DWORD *)a3 + 2) = 0;
+      *(_QWORD *)((char *)a3 + 12) = __PAIR64__(HIDWORD(v18), v16);
+    }
+    else
+    {
+      *(_OWORD *)((char *)a3 + 4) = *(_OWORD *)((char *)v8 + 212);
+    }
+  }
+  else if ( (unsigned int)dword_1C035A0E0 > 2 )
+  {
+    v21 = Device;
+    v20[0] = (__int64)"Function failed.";
+    _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<4>>(
+      (__int64)&dword_1C035A0E0,
+      byte_1C0322F8E,
+      (__int64)v8,
+      v9,
+      (void **)v20,
+      (__int64)&v21);
+  }
+  if ( (unsigned int)dword_1C035A0E0 > 4 )
+  {
+    v21 = v10;
+    v20[0] = (__int64)"InteractiveControlManager::GetDeviceInfo exit";
+    _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EtwWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<4>>(
+      (__int64)&dword_1C035A0E0,
+      byte_1C0322F55,
+      (__int64)v8,
+      v9,
+      (void **)v20,
+      (__int64)&v21);
+  }
+  return v10;
+}

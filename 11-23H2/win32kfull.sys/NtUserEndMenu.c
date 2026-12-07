@@ -1,0 +1,35 @@
+/*
+ * XREFs of NtUserEndMenu
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _PostMessage
+ *     GetMenuStateWindow
+ */
+
+BOOL NtUserEndMenu(void)
+{
+  __int64 v0; // r8
+  __int64 v1; // r9
+  __int64 v2; // rcx
+  __int64 v3; // rdx
+  unsigned __int64 MenuStateWindow; // rax
+
+  EnterCrit(0LL, 0LL);
+  v2 = gptiCurrent;
+  v3 = *(_QWORD *)(gptiCurrent + 616LL);
+  if ( v3 )
+  {
+    MenuStateWindow = GetMenuStateWindow(*(_QWORD **)(gptiCurrent + 616LL));
+    if ( MenuStateWindow )
+    {
+      PostMessage(MenuStateWindow, 499LL, 0LL, 0LL);
+    }
+    else
+    {
+      *(_DWORD *)(v3 + 8) &= ~4u;
+    }
+  }
+  UserSessionSwitchLeaveCrit(v2, v3, v0, v1);
+  return 1;
+}

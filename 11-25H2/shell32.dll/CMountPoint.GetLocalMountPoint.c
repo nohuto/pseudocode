@@ -1,0 +1,32 @@
+/*
+ * XREFs of ?GetLocalMountPoint@CMountPoint@@QEAAJPEAPEAVCMtPtLocal@@@Z
+ * Callers:
+ *     ?_GetIsLocalUnsupportedFileSystem@@YAJPEAVCMountPoint@@PEAHPEAGK@Z
+ *     ?_IsAutoRunApplicationIcon@COpenCommand@@IEAA_NPEAUIShellItem@@PEBG@Z
+ *     ?_IsBitLockerOrDeviceEncryptionSupported@CControlPanelFolder@@CA_NXZ
+ *     ?HandleUnrecognizedFileSystem@@YAJPEAUHWND__@@PEAUIUnknown@@DPEAVCMountPoint@@@Z
+ *     ?IsOSVolumeProvisioned@CDeviceEncryptionBackUpRecoveryKeyVisibilityCondition@@SAJPEA_N@Z
+ *     SHGetDriveMedia
+ * Callees:
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CMountPoint::GetLocalMountPoint(CMountPoint *this, struct CMtPtLocal **a2)
+{
+  int v4; // eax
+  unsigned int v5; // r8d
+
+  v4 = (*(__int64 (__fastcall **)(CMountPoint *))(*(_QWORD *)this + 560LL))(this);
+  v5 = 0;
+  if ( v4 )
+  {
+    *a2 = this;
+    _InterlockedIncrement((volatile signed __int32 *)this + 12);
+  }
+  else
+  {
+    *a2 = 0LL;
+    return (unsigned int)-2147467262;
+  }
+  return v5;
+}

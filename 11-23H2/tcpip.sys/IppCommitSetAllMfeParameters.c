@@ -1,0 +1,253 @@
+/*
+ * XREFs of IppCommitSetAllMfeParameters
+ * Callers:
+ *     IppSetAllMulticastForwardingParameters
+ * Callees:
+ *     IppCreateAndInsertMfeUnderLock
+ *     IppDereferenceCompartment
+ *     IppDereferenceInterface
+ *     IppDereferenceMfe
+ *     IppDereferenceNeighbor
+ *     IppDereferenceSubInterface
+ *     IppDispatchMfeQueuedPackets
+ *     IppFindCompartmentById
+ *     IppFindInterfaceByIndexUnderLock
+ *     IppFindMfeUnderLock
+ *     IppFindOrCreateNeighbor
+ *     IppFindSubInterfaceByIndexUnderLock
+ *     IppGetInterfaceScopeZoneInline
+ *     IppGetScopeId
+ *     IppRemoveMfeUnderLock
+ *     IppStartMfeTimer
+ *     McTemplateK0z_EtwWriteTransfer
+ *     RtlAcquireReadLock
+ */
+
+__int64 __fastcall IppCommitSetAllMfeParameters(
+        int a1,
+        __int64 a2,
+        int a3,
+        const char *a4,
+        const void *a5,
+        KIRQL NewIrql,
+        int *a7,
+        int a8)
+{
+  __int64 v9; // r13
+  unsigned int v11; // ebx
+  volatile signed __int32 *CompartmentById; // rax
+  __int64 v13; // rsi
+  int v14; // edi
+  __int64 v15; // rdi
+  volatile signed __int32 *v16; // rax
+  volatile signed __int32 *v17; // rdi
+  __int64 v18; // rcx
+  __int64 v19; // rdi
+  volatile signed __int32 *MfeUnderLock; // rax
+  __int64 v21; // rbp
+  _QWORD *v22; // rax
+  _QWORD *v23; // rcx
+  SCOPE_ID *inserted; // rdi
+  int *v25; // r14
+  ULONG v26; // eax
+  unsigned int *InterfaceByIndexUnderLock; // rax
+  unsigned int *v28; // r15
+  __int64 v29; // rax
+  volatile signed __int32 *SubInterfaceByIndexUnderLock; // rax
+  _LIST_ENTRY *v31; // r15
+  int InterfaceScopeZoneInline; // eax
+  __int64 v33; // rcx
+  int v34; // r8d
+  _LIST_ENTRY **Neighbor; // r13
+  _DWORD *Pool2; // rax
+  __int64 v37; // r8
+  SCOPE_ID **v38; // rdx
+  int v39; // eax
+  _QWORD *v41; // [rsp+28h] [rbp-50h]
+  _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+30h] [rbp-48h] BYREF
+
+  memset(&LockHandle, 0, sizeof(LockHandle));
+  v9 = 0LL;
+  v41 = 0LL;
+  NewIrql = 0;
+  v11 = 0;
+  CompartmentById = IppFindCompartmentById(a2, a3);
+  v13 = (__int64)CompartmentById;
+  if ( !CompartmentById )
+  {
+    return 3221225485LL;
+  }
+  v14 = a1 - 2;
+  if ( !v14 )
+  {
+    RtlAcquireReadLock(CompartmentById + 36, &NewIrql);
+    v19 = *(_QWORD *)(v13 + 712);
+    KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v19 + 16), &LockHandle);
+    while ( *(_DWORD *)(v19 + 24) )
+    {
+      ;
+    }
+    MfeUnderLock = IppFindMfeUnderLock(v13, a4, a5);
+    v21 = (__int64)MfeUnderLock;
+    if ( MfeUnderLock )
+    {
+      v22 = MfeUnderLock + 30;
+      v23 = (_QWORD *)*v22;
+      *v22 = 0LL;
+      v41 = v23;
+      v22[1] = v22;
+      IppRemoveMfeUnderLock(v21);
+    }
+    inserted = IppCreateAndInsertMfeUnderLock(v13, a4, a5);
+    IppDereferenceCompartment((PVOID)v13);
+    if ( !inserted )
+    {
+      v11 = -1073741670;
+LABEL_41:
+      KeReleaseInStackQueuedSpinLock(&LockHandle);
+      _InterlockedDecrement((volatile signed __int32 *)(v13 + 152));
+      KeLowerIrql(NewIrql);
+      IppDispatchMfeQueuedPackets(v9, v41);
+      if ( inserted )
+      {
+        IppDereferenceMfe((__int64)inserted);
+      }
+      if ( !v21 )
+      {
+        return v11;
+      }
+      v18 = v21;
+      goto LABEL_45;
+    }
+    v25 = a7;
+    v26 = a7[1];
+    if ( v26 != -1 )
+    {
+      inserted[22].Value = v26;
+      IppStartMfeTimer((__int64)inserted);
+    }
+    if ( v25[2] )
+    {
+      InterfaceByIndexUnderLock = (unsigned int *)IppFindInterfaceByIndexUnderLock(v13, *v25);
+      v28 = InterfaceByIndexUnderLock;
+      if ( !InterfaceByIndexUnderLock )
+      {
+LABEL_37:
+        v11 = -1073741811;
+LABEL_38:
+        IppRemoveMfeUnderLock((__int64)inserted);
+        goto LABEL_41;
+      }
+      inserted[10].Value = InterfaceByIndexUnderLock[2];
+      inserted[14].Value = IppGetScopeId(InterfaceByIndexUnderLock, (__int64)a4);
+      IppDereferenceInterface(v28);
+      v29 = 0LL;
+      a8 = 0;
+      if ( v25[2] )
+      {
+        while ( 1 )
+        {
+          SubInterfaceByIndexUnderLock = IppFindSubInterfaceByIndexUnderLock(v13, v25[2 * v29 + 3], v25[2 * v29 + 4]);
+          v31 = (_LIST_ENTRY *)SubInterfaceByIndexUnderLock;
+          if ( !SubInterfaceByIndexUnderLock )
+          {
+            break;
+          }
+          InterfaceScopeZoneInline = IppGetInterfaceScopeZoneInline(
+                                       *((unsigned int **)SubInterfaceByIndexUnderLock + 1),
+                                       inserted[14].Value >> 28);
+          if ( (v34 & 0xFFFFFFF) != InterfaceScopeZoneInline )
+          {
+            v11 = -1073741811;
+            IppDereferenceSubInterface(v31);
+            goto LABEL_35;
+          }
+          Neighbor = IppFindOrCreateNeighbor(v33, v31, a4, 3u);
+          IppDereferenceSubInterface(v31);
+          if ( !Neighbor )
+          {
+            v11 = -1073741670;
+LABEL_35:
+            v9 = 0LL;
+            goto LABEL_38;
+          }
+          Pool2 = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x20uLL, 'fmPI');
+          if ( !Pool2 )
+          {
+            if ( unk_1C0222703 < 0 )
+            {
+              McTemplateK0z_EtwWriteTransfer(
+                MICROSOFT_TCPIP_PROVIDER_Context,
+                &TCPIP_MEMORY_FAILURES,
+                v37,
+                L"Mfe next hop (IPNG)");
+            }
+            v11 = -1073741670;
+            IppDereferenceNeighbor((__int64)Neighbor);
+            goto LABEL_35;
+          }
+          Pool2[6] = 0;
+          *((_QWORD *)Pool2 + 2) = Neighbor;
+          v38 = *(SCOPE_ID ***)&inserted[26].0;
+          if ( *v38 != &inserted[24] )
+          {
+            __fastfail(3u);
+          }
+          *(_QWORD *)Pool2 = inserted + 24;
+          *((_QWORD *)Pool2 + 1) = v38;
+          *v38 = (SCOPE_ID *)Pool2;
+          *(_QWORD *)&inserted[26].0 = Pool2;
+          v39 = a8;
+          ++inserted[23].Value;
+          v29 = (unsigned int)(v39 + 1);
+          a8 = v29;
+          if ( (unsigned int)v29 >= v25[2] )
+          {
+            goto LABEL_40;
+          }
+        }
+        v9 = 0LL;
+        goto LABEL_37;
+      }
+    }
+    else
+    {
+      inserted[23].Value = 0;
+      *(_QWORD *)&inserted[26].0 = inserted + 24;
+      *(_QWORD *)&inserted[24].0 = inserted + 24;
+      inserted[15].Value = 2;
+    }
+LABEL_40:
+    v9 = (__int64)inserted;
+    goto LABEL_41;
+  }
+  if ( v14 == 1 )
+  {
+    v15 = *((_QWORD *)CompartmentById + 89);
+    KeAcquireInStackQueuedSpinLock((PKSPIN_LOCK)(v15 + 16), &LockHandle);
+    while ( *(_DWORD *)(v15 + 24) )
+    {
+      ;
+    }
+    v16 = IppFindMfeUnderLock(v13, a4, a5);
+    v17 = v16;
+    if ( v16 )
+    {
+      IppRemoveMfeUnderLock((__int64)v16);
+    }
+    else
+    {
+      v11 = -1073741275;
+    }
+    KeReleaseInStackQueuedSpinLock(&LockHandle);
+    if ( !v17 )
+    {
+      return v11;
+    }
+    v18 = (__int64)v17;
+LABEL_45:
+    IppDereferenceMfe(v18);
+    return v11;
+  }
+  return 3221225485LL;
+}

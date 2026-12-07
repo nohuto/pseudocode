@@ -1,0 +1,24 @@
+/*
+ * XREFs of FileTimeToVariantTime
+ * Callers:
+ *     ?_AddStreamToJolietImage@CCDBurn@@AEAAJPEAUIFileSystemImage@@PEAUIFsiDirectoryItem@@PEAUIStorage@@UtagSTATSTG@@PEBG@Z
+ * Callees:
+ *     __security_check_cookie
+ *     _ConvertTimeHelper
+ */
+
+__int64 __fastcall FileTimeToVariantTime(const FILETIME *a1, _FILETIME *a2)
+{
+  __int64 result; // rax
+  _FILETIME LocalFileTime; // [rsp+20h] [rbp-18h] BYREF
+
+  FileTimeToLocalFileTime(a1, &LocalFileTime);
+  if ( a1->dwLowDateTime + ((unsigned __int64)a1->dwHighDateTime << 32)
+    && LocalFileTime.dwLowDateTime + ((unsigned __int64)LocalFileTime.dwHighDateTime << 32) != 119600064000000000LL )
+  {
+    return ConvertTimeHelper(a1, 513, a2, 515);
+  }
+  result = 0LL;
+  *a2 = 0LL;
+  return result;
+}

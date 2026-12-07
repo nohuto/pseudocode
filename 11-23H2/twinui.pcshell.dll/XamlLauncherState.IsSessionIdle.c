@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?IsSessionIdle@XamlLauncherState@@AEBA_NXZ
+ * Callers:
+ *     ?IsShowOrToggleBlocked@XamlLauncherState@@AEBA_NXZ
+ *     ?ShowSearchFromOpenStart@XamlLauncherState@@AEAAJPEAUHSTRING__@@W4DismissStartShowSearchOptions@@@Z
+ *     ?ShowStartView@XamlLauncherState@@UEAAJW4IMMERSIVELAUNCHERSHOWMETHOD@@W4IMMERSIVELAUNCHERSHOWFLAGS@@@Z
+ * Callees:
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+char __fastcall XamlLauncherState::IsSessionIdle(XamlLauncherState *this)
+{
+  __int64 v1; // rcx
+  char v2; // bl
+  int v3; // eax
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  int v6; // [rsp+30h] [rbp+8h] BYREF
+
+  v1 = *((_QWORD *)this + 14);
+  v2 = 0;
+  v6 = 0;
+  if ( v1 )
+  {
+    v3 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)v1 + 24LL))(v1, &v6);
+    if ( v3 >= 0 )
+    {
+      return v6 != 0;
+    }
+    else
+    {
+      wil::details::in1diag3::_Log_Hr(
+        retaddr,
+        3440LL,
+        (__int64)"pcshell\\twinui\\xamllauncher\\lib\\xamllauncherstate.cpp",
+        (const char *)(unsigned int)v3);
+    }
+  }
+  return v2;
+}

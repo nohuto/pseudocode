@@ -1,0 +1,32 @@
+/*
+ * XREFs of ?ShouldShowCloudFilesInQuickAccess@HomeFolderSettings@@SA_NXZ
+ * Callers:
+ *     ?FolderOptionsDlgProc@@YA_JPEAUHWND__@@I_K_J@Z
+ *     ?SetShowCloudFilesInQuickAccess@HomeFolderSettings@@SAX_N@Z
+ * Callees:
+ *     __security_check_cookie
+ */
+
+bool HomeFolderSettings::ShouldShowCloudFilesInQuickAccess(void)
+{
+  bool v0; // zf
+  int v1; // eax
+  int v3; // [rsp+30h] [rbp-18h] BYREF
+  DWORD v4; // [rsp+34h] [rbp-14h] BYREF
+
+  v3 = 0;
+  v4 = 4;
+  v0 = SHRegGetValueFromHKCUHKLM(
+         L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+         L"ShowCloudFilesInQuickAccess",
+         24,
+         0LL,
+         &v3,
+         &v4) == 0;
+  v1 = 1;
+  if ( v0 )
+  {
+    v1 = v3;
+  }
+  return v1 != 0;
+}

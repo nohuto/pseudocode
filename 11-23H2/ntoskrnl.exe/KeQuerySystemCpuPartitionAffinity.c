@@ -1,0 +1,12 @@
+/*
+ * XREFs of KeQuerySystemCpuPartitionAffinity
+ * Callers:
+ *     <none>
+ * Callees:
+ *     KeQueryCpuPartitionAffinity
+ */
+
+__int64 __fastcall KeQuerySystemCpuPartitionAffinity(void *a1, unsigned __int16 a2, unsigned __int16 *a3)
+{
+  return KeQueryCpuPartitionAffinity(KiSystemCpuPartition, a1, a2, a3);
+}

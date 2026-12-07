@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?GetActiveVprEnd@VIDMM_SEGMENT@@QEBA_KXZ
+ * Callers:
+ *     ?Defragment@VIDMM_GLOBAL@@QEAAXPEAVVIDMM_SEGMENT@@@Z
+ *     ?MoveResources@VIDMM_GLOBAL@@QEAAJPEAUVIDMM_ALLOC@@W4VIDMM_MOVE_RESOURCES_OPERATION@@I_KW4VIDMM_MOVE_RESOURCES_DEFRAG_STAGE@@22W4VIDMM_DEFRAGMENT_DIRECTION@@PEA_NPEAPEAU_VIDMM_GLOBAL_ALLOC@@@Z
+ *     ?MoveResourcesSysCommandHelper@VIDMM_GLOBAL@@QEAAJIW4VIDMM_MOVE_RESOURCES_OPERATION@@I_KW4VIDMM_MOVE_RESOURCES_DEFRAG_STAGE@@11W4VIDMM_DEFRAGMENT_DIRECTION@@@Z
+ *     ?VerifyIntegrity@VIDMM_LINEAR_POOL@@QEAAJH@Z
+ * Callees:
+ *     <none>
+ */
+
+unsigned __int64 __fastcall VIDMM_SEGMENT::GetActiveVprEnd(VIDMM_SEGMENT *this)
+{
+  if ( *((_DWORD *)this + 103) == 1 )
+  {
+    return *((_QWORD *)this + 53);
+  }
+  else
+  {
+    return *((_QWORD *)this + 48) + *((_QWORD *)this + 49);
+  }
+}

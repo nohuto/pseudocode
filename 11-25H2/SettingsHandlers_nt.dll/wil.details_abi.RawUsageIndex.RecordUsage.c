@@ -1,0 +1,65 @@
+/*
+ * XREFs of ?RecordUsage@RawUsageIndex@details_abi@wil@@QEAA_NPEAX_K01I@Z
+ * Callers:
+ *     ??R?$__func@V_lambda_8db0ce862824541f40dfb767113f1e28_@@$$A6A_NPEAX_K01I@Z@__function@wistd@@UEAA_N$$QEAPEAX$$QEA_K01$$QEAI@Z
+ *     ?RecordFeatureError@FeatureStateData@details_abi@wil@@QEAA_NIAEBUFEATURE_ERROR@@@Z
+ *     ?RecordUsage@?$UsageIndex@W4wil_details_ServiceReportingKind@@I$01@details_abi@wil@@QEAA_NW4wil_details_ServiceReportingKind@@II@Z
+ *     ?RecordUsage@?$UsageIndex@W4wil_details_ServiceReportingKind@@I$0A@@details_abi@wil@@QEAA_NW4wil_details_ServiceReportingKind@@II@Z
+ * Callees:
+ *     ?ensure@heap_buffer@details_abi@wil@@QEAA_N_K@Z
+ *     ?RecordUsageInternal@RawUsageIndex@details_abi@wil@@AEAA_NPEAX_K01I@Z
+ *     ?reset@?$unique_ptr@XUprocess_heap_deleter@wil@@@wistd@@QEAAXPEAX@Z
+ *     ?SetBuffer@RawUsageIndex@details_abi@wil@@QEAAXPEAX_K1@Z
+ */
+
+char __fastcall wil::details_abi::RawUsageIndex::RecordUsage(
+        void **this,
+        void *a2,
+        size_t a3,
+        void *a4,
+        size_t a5,
+        unsigned int a6)
+{
+  unsigned __int64 v11; // rdx
+  void *v12; // rdx
+  void *v13[2]; // [rsp+30h] [rbp-38h] BYREF
+  __int128 v14; // [rsp+40h] [rbp-28h] BYREF
+
+  if ( wil::details_abi::RawUsageIndex::RecordUsageInternal((wil::details_abi::RawUsageIndex *)this, a2, a3, a4, a5, a6) )
+  {
+    return 1;
+  }
+  v11 = a3 + a5 + 32;
+  if ( this[3] )
+  {
+    if ( *((_BYTE *)this + 58) )
+    {
+      wil::details_abi::heap_buffer::ensure((wil::details_abi::heap_buffer *)(this + 3), v11);
+    }
+  }
+  else
+  {
+    *(_OWORD *)v13 = 0LL;
+    v14 = 0LL;
+    if ( wil::details_abi::heap_buffer::ensure((wil::details_abi::heap_buffer *)v13, v11 + 10) )
+    {
+      wil::details_abi::RawUsageIndex::SetBuffer(
+        this,
+        (_WORD *)v13[0],
+        0LL,
+        (const char *)(v14 - (unsigned __int64)v13[0]));
+      v12 = (void *)*((_QWORD *)&v14 + 1);
+      *((_QWORD *)&v14 + 1) = 0LL;
+      wistd::unique_ptr<void,wil::process_heap_deleter>::reset(this + 6, v12);
+      *((_BYTE *)this + 58) = 1;
+    }
+    wistd::unique_ptr<void,wil::process_heap_deleter>::reset((void **)&v14 + 1, 0LL);
+  }
+  return wil::details_abi::RawUsageIndex::RecordUsageInternal(
+           (wil::details_abi::RawUsageIndex *)this,
+           a2,
+           a3,
+           a4,
+           a5,
+           a6);
+}

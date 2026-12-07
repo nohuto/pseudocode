@@ -1,0 +1,54 @@
+/*
+ * XREFs of ?IsIntegratedSpeaker@CEndpointCharacteristics@@UEAA_NXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+bool __fastcall CEndpointCharacteristics::IsIntegratedSpeaker(CEndpointCharacteristics *this)
+{
+  char *v1; // rbx
+  __int64 v3; // rcx
+  __int64 v4; // rax
+  __int64 v5; // rax
+  PROPVARIANT v7; // [rsp+30h] [rbp-30h] BYREF
+  PROPVARIANT pvar; // [rsp+48h] [rbp-18h] BYREF
+
+  v1 = (char *)this + 8224;
+  if ( !*((_BYTE *)this + 8225) )
+  {
+    v3 = *((_QWORD *)this + 8);
+    *v1 = 0;
+    memset(&v7, 0, sizeof(v7));
+    memset(&pvar, 0, sizeof(pvar));
+    if ( (*(int (__fastcall **)(__int64, const PROPERTYKEY *, PROPVARIANT *))(*(_QWORD *)v3 + 40LL))(
+           v3,
+           &PKEY_Device_ContainerId,
+           &v7) >= 0
+      && v7.vt == 72 )
+    {
+      v4 = -(__int64)*v7.pbstrVal;
+      if ( !*v7.pbstrVal )
+      {
+        v4 = -1LL - *(_QWORD *)(v7.hVal.QuadPart + 8);
+      }
+      if ( !v4 )
+      {
+        v5 = *((_QWORD *)this + 52) - *(_QWORD *)&GUID_dff21ce1_f70f_11d0_b917_00a0c9223196.Data1;
+        if ( !v5 )
+        {
+          v5 = *((_QWORD *)this + 53) - *(_QWORD *)GUID_dff21ce1_f70f_11d0_b917_00a0c9223196.Data4;
+        }
+        if ( !v5 )
+        {
+          *v1 = 1;
+        }
+      }
+    }
+    *((_BYTE *)this + 8225) = 1;
+    PropVariantClear(&pvar);
+    PropVariantClear(&v7);
+  }
+  return *v1;
+}

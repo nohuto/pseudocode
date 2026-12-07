@@ -1,0 +1,26 @@
+/*
+ * XREFs of HalpMmAllocatePerProcessorMemory
+ * Callers:
+ *     HalpInitializePmcCounterSetInfo
+ *     HalpTimerInitializeProfiling
+ * Callees:
+ *     HalpMmAllocateMemoryInternal
+ *     HalQueryMaximumProcessorCount
+ *     memset
+ */
+
+void *__fastcall HalpMmAllocatePerProcessorMemory(int a1)
+{
+  unsigned int v1; // edi
+  void *MemoryInternal; // rax
+  void *v3; // rbx
+
+  v1 = HalQueryMaximumProcessorCount() * a1;
+  MemoryInternal = (void *)HalpMmAllocateMemoryInternal(v1, 1u);
+  v3 = MemoryInternal;
+  if ( MemoryInternal )
+  {
+    memset(MemoryInternal, 0, v1);
+  }
+  return v3;
+}

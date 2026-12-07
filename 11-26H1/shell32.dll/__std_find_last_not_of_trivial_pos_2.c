@@ -1,0 +1,116 @@
+/*
+ * XREFs of __std_find_last_not_of_trivial_pos_2
+ * Callers:
+ *     ??$_Traits_find_last_not_of@U?$char_traits@G@std@@@std@@YA_KQEBG_K101@Z
+ * Callees:
+ *     __security_check_cookie
+ *     _anonymous_namespace_::_Find_meow_of::_Bitmap_impl::_Can_fit_256_bits_sse_unsigned_short_
+ *     _anonymous_namespace_::_Find_meow_of::_Bitmap_impl::_Impl_last_avx_unsigned_short_1_
+ *     _anonymous_namespace_::_Find_meow_of::_Bitmap_impl::_Pick_strategy_unsigned_short_
+ *     _anonymous_namespace_::_Find_meow_of::_Last_of::_Impl_unsigned_short_1_
+ *     memset_0
+ */
+
+unsigned __int64 __fastcall _std_find_last_not_of_trivial_pos_2(
+        __m128i *Src,
+        unsigned __int64 a2,
+        __m128i *a3,
+        unsigned __int64 a4)
+{
+  unsigned __int64 v4; // rbp
+  unsigned __int64 v7; // rbx
+  __m128i *v9; // rcx
+  __m128i *v10; // rdx
+  __int64 v11; // rax
+  __m128i *v12; // rax
+  int v13; // eax
+  __int64 v14; // rdx
+  __m128i *v16; // rcx
+  __int64 v17; // rax
+  _BYTE v19[256]; // [rsp+40h] [rbp+0h] BYREF
+
+  v4 = (unsigned __int64)v19 & 0xFFFFFFFFFFFFFFE0uLL;
+  v7 = a2;
+  if ( (_isa_enabled & 4) != 0 )
+  {
+    LOBYTE(v13) = anonymous_namespace_::_Find_meow_of::_Bitmap_impl::_Pick_strategy_unsigned_short_(
+                    a2,
+                    a4,
+                    (_isa_enabled & 0x20) != 0);
+    if ( v13 == 2 )
+    {
+      if ( anonymous_namespace_::_Find_meow_of::_Bitmap_impl::_Can_fit_256_bits_sse_unsigned_short_(a3, v14) )
+      {
+        return anonymous_namespace_::_Find_meow_of::_Bitmap_impl::_Impl_last_avx_unsigned_short_1_(
+                 Src,
+                 v7,
+                 (unsigned __int16 *)a3,
+                 a4);
+      }
+    }
+    else if ( v13 == 1
+           && anonymous_namespace_::_Find_meow_of::_Bitmap_impl::_Can_fit_256_bits_sse_unsigned_short_(a3, v14) )
+    {
+      memset_0((void *)((unsigned __int64)v19 & 0xFFFFFFFFFFFFFFE0uLL), 0, 0x100uLL);
+      v16 = (__m128i *)((char *)a3 + 2 * a4);
+      if ( 2 * a4 )
+      {
+        do
+        {
+          v17 = a3->m128i_u16[0];
+          a3 = (__m128i *)((char *)a3 + 2);
+          *(_BYTE *)(v4 + v17) = 1;
+        }
+        while ( a3 != v16 );
+      }
+      while ( v7 )
+      {
+        if ( Src->m128i_i16[--v7] >= 0x100u || !*(_BYTE *)(v4 + Src->m128i_u16[v7]) )
+        {
+          return v7;
+        }
+      }
+      return -1LL;
+    }
+    return anonymous_namespace_::_Find_meow_of::_Last_of::_Impl_unsigned_short_1_(Src, v7, a3, a4);
+  }
+  memset_0((void *)((unsigned __int64)v19 & 0xFFFFFFFFFFFFFFE0uLL), 0, 0x100uLL);
+  v9 = a3;
+  v10 = (__m128i *)((char *)a3 + 2 * a4);
+  if ( !(2 * a4) )
+  {
+    goto LABEL_14;
+  }
+  while ( v9->m128i_i16[0] < 0x100u )
+  {
+    v11 = v9->m128i_u16[0];
+    v9 = (__m128i *)((char *)v9 + 2);
+    *(_BYTE *)(v4 + v11) = 1;
+    if ( v9 == v10 )
+    {
+LABEL_14:
+      while ( v7 )
+      {
+        if ( Src->m128i_i16[--v7] >= 0x100u || !*(_BYTE *)(v4 + Src->m128i_u16[v7]) )
+        {
+          return v7;
+        }
+      }
+      return -1LL;
+    }
+  }
+  while ( v7 )
+  {
+    --v7;
+    v12 = a3;
+    while ( Src->m128i_i16[v7] != v12->m128i_i16[0] )
+    {
+      v12 = (__m128i *)((char *)v12 + 2);
+      if ( v12 == v10 )
+      {
+        return v7;
+      }
+    }
+  }
+  return -1LL;
+}

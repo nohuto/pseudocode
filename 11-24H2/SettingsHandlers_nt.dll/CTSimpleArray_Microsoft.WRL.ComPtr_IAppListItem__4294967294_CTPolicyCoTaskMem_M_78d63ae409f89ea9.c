@@ -1,0 +1,46 @@
+/*
+ * XREFs of CTSimpleArray_Microsoft::WRL::ComPtr_IAppListItem__4294967294_CTPolicyCoTaskMem_Microsoft::WRL::ComPtr_IAppListItem____CSimpleArrayStandardCompareHelper_Microsoft::WRL::ComPtr_IAppListItem____CSimpleArrayStandardMergeHelper_Microsoft::WRL::ComPtr_IAppListItem_____::SortEx__MapExtensionsToAppItemsSorted_::_8_::AppNameCompare_
+ * Callers:
+ *     ?MapExtensionsToAppItemsSorted@@YAJPEAUIExtensionList@@PEBUSORTCOLUMN@@IPEAPEAUIObjectArray@@@Z
+ * Callees:
+ *     ?Realloc@CTCoAllocPolicy@@SAJPEAXK0_KPEAPEAX@Z
+ *     ?ULongLongMult@@YAJ_K0PEA_K@Z
+ *     CTSimpleArray_Microsoft::WRL::ComPtr_IAppListItem__4294967294_CTPolicyCoTaskMem_Microsoft::WRL::ComPtr_IAppListItem____CSimpleArrayStandardCompareHelper_Microsoft::WRL::ComPtr_IAppListItem____CSimpleArrayStandardMergeHelper_Microsoft::WRL::ComPtr_IAppListItem_____::_MergeSort__MapExtensionsToAppItemsSorted_::_8_::AppNameCompare_
+ */
+
+__int64 __fastcall CTSimpleArray_Microsoft::WRL::ComPtr_IAppListItem__4294967294_CTPolicyCoTaskMem_Microsoft::WRL::ComPtr_IAppListItem____CSimpleArrayStandardCompareHelper_Microsoft::WRL::ComPtr_IAppListItem____CSimpleArrayStandardMergeHelper_Microsoft::WRL::ComPtr_IAppListItem_____::SortEx__MapExtensionsToAppItemsSorted_::_8_::AppNameCompare_(
+        __int64 a1,
+        _DWORD *a2)
+{
+  int v3; // ebx
+  unsigned __int64 v4; // rcx
+  LPVOID *v6; // rsi
+  __int64 v7; // rdx
+  void *v8; // rcx
+  unsigned __int64 v10; // [rsp+40h] [rbp+8h] BYREF
+
+  v3 = 0;
+  v4 = *(_QWORD *)(a1 + 8);
+  if ( v4 > 1 )
+  {
+    v10 = 0LL;
+    v6 = (LPVOID *)(a1 + 16);
+    *(_QWORD *)(a1 + 16) = 0LL;
+    v3 = ULongLongMult(v4 >> 1, 8uLL, &v10);
+    if ( v3 >= 0 )
+    {
+      v3 = CTCoAllocPolicy::Realloc(v8, v7, 0LL, v10, (void **)(a1 + 16));
+    }
+    if ( v3 >= 0 )
+    {
+      CTSimpleArray_Microsoft::WRL::ComPtr_IAppListItem__4294967294_CTPolicyCoTaskMem_Microsoft::WRL::ComPtr_IAppListItem____CSimpleArrayStandardCompareHelper_Microsoft::WRL::ComPtr_IAppListItem____CSimpleArrayStandardMergeHelper_Microsoft::WRL::ComPtr_IAppListItem_____::_MergeSort__MapExtensionsToAppItemsSorted_::_8_::AppNameCompare_(
+        a1,
+        a2,
+        0LL,
+        *(_QWORD *)(a1 + 8));
+      CoTaskMemFree(*v6);
+      *v6 = 0LL;
+    }
+  }
+  return (unsigned int)v3;
+}

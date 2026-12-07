@@ -1,0 +1,20 @@
+/*
+ * XREFs of _Microsoft::WRL::Details::Make_CLauncherUIOptions__::_1_::dtor$2
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?OnListenerAttach@BannerContainer@Banners@FileExplorer@Windows@Microsoft@@UEAAXPEAVElement@DirectUI@@@Z
+ */
+
+void __fastcall Microsoft::WRL::Details::Make_CLauncherUIOptions__::_1_::dtor_2(
+        __int64 a1,
+        __int64 a2,
+        _PROGRESS_INVOKE_SETTING *a3,
+        void *a4)
+{
+  Microsoft::Windows::FileExplorer::Banners::BannerContainer::OnListenerAttach(
+    *(LPWSTR *)(a2 + 104),
+    *(_QWORD *)(a2 + 96),
+    a3,
+    a4);
+}

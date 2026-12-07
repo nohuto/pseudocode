@@ -1,0 +1,36 @@
+/*
+ * XREFs of SmTerminateStoreProcess
+ * Callers:
+ *     ?SmFirstTimeInit@@YAJPEAU_SM_PARTITION@@K@Z
+ *     SmPartitionCleanup
+ * Callees:
+ *     KeResetEvent
+ *     KeWaitForSingleObject
+ *     ObDereferenceObjectDeferDeleteWithTag
+ *     PsTerminateMinimalProcess
+ *     ZwClose
+ */
+
+LONG __fastcall SmTerminateStoreProcess(__int64 a1)
+{
+  LONG result; // eax
+  LARGE_INTEGER Timeout; // [rsp+40h] [rbp+8h] BYREF
+
+  PsTerminateMinimalProcess(*(PRKPROCESS *)(a1 + 2168), 0);
+  Timeout.QuadPart = -3000000000LL;
+  while ( KeWaitForSingleObject(*(PVOID *)(a1 + 2168), WrKernel, 0, 0, &Timeout) )
+  {
+    ;
+  }
+  ZwClose(*(HANDLE *)(a1 + 2160));
+  ObDereferenceObjectDeferDeleteWithTag(*(PVOID *)(a1 + 2168), 'tlfD');
+  Timeout.QuadPart = -6000000000LL;
+  while ( KeWaitForSingleObject((PVOID)(a1 + 2176), WrKernel, 0, 0, &Timeout) )
+  {
+    ;
+  }
+  result = KeResetEvent((PRKEVENT)(a1 + 2176));
+  *(_QWORD *)(a1 + 2168) = 0LL;
+  *(_QWORD *)(a1 + 2160) = 0LL;
+  return result;
+}

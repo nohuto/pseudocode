@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?DestroyElement@CDynamicStorage@@UEAAJPEBG@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CDynamicStorage::DestroyElement(CDynamicStorage *this, const unsigned __int16 *a2)
+{
+  return 2147500033LL;
+}

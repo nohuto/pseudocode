@@ -1,0 +1,12 @@
+/*
+ * XREFs of __lambda_81e0bf097adecc523a638eed3673b419_::operator()_::_1_::dtor$13
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$unique_any_array_ptr@U_GUID@@U?$function_deleter@P6AXPEAX@Z$1?CoTaskMemFree@@YAX0@Z@wil@@Uempty_deleter@3@@wil@@QEAA@XZ
+ */
+
+void __fastcall _lambda_81e0bf097adecc523a638eed3673b419_::operator()_::_1_::dtor_13(__int64 a1, __int64 a2)
+{
+  wil::unique_any_array_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::empty_deleter>::~unique_any_array_ptr<_GUID,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>,wil::empty_deleter>(a2 + 128);
+}

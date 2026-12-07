@@ -1,0 +1,32 @@
+/*
+ * XREFs of ??$_Allocate_manually_vector_aligned@U_Default_allocate_traits@std@@@std@@YAPEAX_K@Z
+ * Callers:
+ *     ??$_Allocate@$0BA@U_Default_allocate_traits@std@@$0A@@std@@YAPEAX_K@Z
+ * Callees:
+ *     ??2@YAPEAX_K@Z
+ *     ?_Throw_bad_array_new_length@std@@YAXXZ
+ */
+
+unsigned __int64 __fastcall std::_Allocate_manually_vector_aligned<std::_Default_allocate_traits>(unsigned __int64 a1)
+{
+  void *v1; // rax
+  __int64 v2; // rdx
+  void *v3; // rcx
+  unsigned __int64 result; // rax
+
+  if ( a1 + 39 < a1 )
+  {
+    std::_Throw_bad_array_new_length();
+  }
+  v1 = operator new(a1 + 39);
+  v3 = v1;
+  if ( !v1 )
+  {
+    _o__invalid_parameter_noinfo_noreturn(0LL, v2);
+    __debugbreak();
+    JUMPOUT(0x14000C52ELL);
+  }
+  result = ((unsigned __int64)v1 + 39) & 0xFFFFFFFFFFFFFFE0uLL;
+  *(_QWORD *)(result - 8) = v3;
+  return result;
+}

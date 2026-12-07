@@ -1,0 +1,61 @@
+/*
+ * XREFs of ??$transform@V?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@VCbsLanguageFeature@@@std@@@std@@@std@@V?$back_insert_iterator@V?$vector@UCbsLanguageFeatureId@@V?$allocator@UCbsLanguageFeatureId@@@std@@@std@@@2@V_lambda_34520660511a5ff99addfd09115d9644_@@@std@@YA?AV?$back_insert_iterator@V?$vector@UCbsLanguageFeatureId@@V?$allocator@UCbsLanguageFeatureId@@@std@@@std@@@0@V?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@VCbsLanguageFeature@@@std@@@std@@@0@0V10@V_lambda_34520660511a5ff99addfd09115d9644_@@@Z
+ * Callers:
+ *     ?GetCbsLanguageFeatureIds@@YA?AV?$vector@UCbsLanguageFeatureId@@V?$allocator@UCbsLanguageFeatureId@@@std@@@std@@V?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@VCbsLanguageFeature@@@std@@@std@@@2@0@Z
+ * Callees:
+ *     ??$_Emplace_reallocate@UCbsLanguageFeatureId@@@?$vector@UCbsLanguageFeatureId@@V?$allocator@UCbsLanguageFeatureId@@@std@@@std@@AEAAPEAUCbsLanguageFeatureId@@QEAU2@$$QEAU2@@Z
+ */
+
+__int64 *__fastcall std::transform<std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<CbsLanguageFeature>>>,std::back_insert_iterator<std::vector<CbsLanguageFeatureId>>,_lambda_34520660511a5ff99addfd09115d9644_>(
+        __int64 *a1,
+        __int64 *a2,
+        __int64 *a3,
+        __int64 a4)
+{
+  __int64 *v7; // rsi
+  __int64 *v8; // rax
+  __int64 *v9; // rax
+  __int64 v10; // rdx
+  __int64 *v11; // xmm1_8
+  __int64 *result; // rax
+  __int128 v13; // [rsp+20h] [rbp-28h] BYREF
+  __int64 *v14; // [rsp+30h] [rbp-18h]
+
+  if ( a2 != a3 )
+  {
+    v7 = a2 + 19;
+    do
+    {
+      v8 = v7;
+      if ( (unsigned __int64)v7[3] > 7 )
+      {
+        v8 = (__int64 *)*v7;
+      }
+      *(_QWORD *)&v13 = v8;
+      *((_QWORD *)&v13 + 1) = *((unsigned int *)v7 + 8);
+      v9 = v7 - 19;
+      if ( (unsigned __int64)*(v7 - 16) > 7 )
+      {
+        v9 = (__int64 *)*v9;
+      }
+      v10 = *(_QWORD *)(a4 + 8);
+      v14 = v9;
+      if ( v10 == *(_QWORD *)(a4 + 16) )
+      {
+        std::vector<CbsLanguageFeatureId>::_Emplace_reallocate<CbsLanguageFeatureId>(a4, (_BYTE *)v10, (__int64)&v13);
+      }
+      else
+      {
+        v11 = v14;
+        *(_OWORD *)v10 = v13;
+        *(_QWORD *)(v10 + 16) = v11;
+        *(_QWORD *)(a4 + 8) += 24LL;
+      }
+      v7 += 24;
+    }
+    while ( v7 - 19 != a3 );
+  }
+  result = a1;
+  *a1 = a4;
+  return result;
+}

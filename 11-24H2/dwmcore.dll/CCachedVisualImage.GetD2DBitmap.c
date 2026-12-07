@@ -1,0 +1,50 @@
+/*
+ * XREFs of ?GetD2DBitmap@CCachedVisualImage@@UEAAJAEBVRenderTargetInfo@@PEAPEAUID2D1Bitmap1@@_N@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$com_ptr_t@UID3D11Resource@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ
+ *     ?EnsureRenderTargetBitmap@CCachedVisualImage@@IEAAJAEBVRenderTargetInfo@@PEAPEAVIRenderTargetBitmap@@@Z
+ *     ?MilInstrumentationCheckHR_MaybeFailFast@@YAXKQEBJIJIPEAX@Z
+ *     ?reset@?$com_ptr_t@VIRenderTargetBitmap@@Uerr_returncode_policy@wil@@@wil@@QEAAXXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CCachedVisualImage::GetD2DBitmap(
+        struct D2D_SIZE_U *this,
+        const struct RenderTargetInfo *a2,
+        struct ID2D1Bitmap1 **a3,
+        char a4)
+{
+  signed __int32 v8; // eax
+  __int64 v9; // r9
+  unsigned __int32 v10; // ebx
+  signed __int32 v11; // eax
+  struct IRenderTargetBitmap *v13; // [rsp+40h] [rbp+8h] BYREF
+
+  v13 = 0LL;
+  *a3 = 0LL;
+  wil::com_ptr_t<IRenderTargetBitmap,wil::err_returncode_policy>::reset(&v13);
+  v8 = CCachedVisualImage::EnsureRenderTargetBitmap(this - 10, a2, &v13);
+  v10 = v8;
+  if ( v8 < 0 )
+  {
+    MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v8, 0x1C1u, 0LL);
+  }
+  else
+  {
+    LOBYTE(v9) = a4;
+    v11 = (*(__int64 (__fastcall **)(char *, const struct RenderTargetInfo *, struct ID2D1Bitmap1 **, __int64))(*((_QWORD *)v13 + 1) + 112LL))(
+            (char *)v13 + 8,
+            a2,
+            a3,
+            v9);
+    v10 = v11;
+    if ( v11 < 0 )
+    {
+      MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, v11, 0x1C5u, 0LL);
+    }
+  }
+  wil::com_ptr_t<ID3D11Resource,wil::err_returncode_policy>::~com_ptr_t<ID3D11Resource,wil::err_returncode_policy>((__int64 *)&v13);
+  return v10;
+}

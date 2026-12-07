@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?CalculateDetectedInteractions@CInteraction@@UEAAJPEAUIInteractionContextWrapper@@PEAUInteractionAxisGroup@@PEAH12PEAV?$DynArray@PEAUInteractionConfigurationGroup@@$0A@@@2@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?CalculateDetectedInteractions@CInteractionProcessor@@QEAAJPEAUIInteractionContextWrapper@@PEAUInteractionAxisGroup@@PEAH12PEAV?$DynArray@PEAUInteractionConfigurationGroup@@$0A@@@2@Z
+ */
+
+__int64 __fastcall CInteraction::CalculateDetectedInteractions(
+        __int64 a1,
+        char *a2,
+        __int64 a3,
+        int *a4,
+        InteractionConfigurationGroup *a5,
+        unsigned int *a6,
+        __int64 a7,
+        _DWORD *a8)
+{
+  return CInteractionProcessor::CalculateDetectedInteractions(
+           (CInteractionProcessor *)(a1 + 288),
+           a2,
+           a3,
+           a4,
+           a5,
+           a6,
+           a7,
+           a8);
+}

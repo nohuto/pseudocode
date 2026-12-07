@@ -1,0 +1,44 @@
+/*
+ * XREFs of ?QueryInterface@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UIPopupCommandHandler@@UIPopupCommand@@@Details@WRL@Microsoft@@UEAAJAEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     ?QueryInterface@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UIPopupCommandHandler@@UIPopupCommand@@@Details@WRL@Microsoft@@W7EAAJAEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     InlineIsEqualGUID
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IPopupCommandHandler,IPopupCommand>::QueryInterface(
+        __int64 a1,
+        _DWORD *a2,
+        _QWORD *a3)
+{
+  unsigned int v3; // ebx
+  _DWORD *v4; // rcx
+  _QWORD *v5; // r8
+  __int64 v6; // r9
+  _DWORD *v7; // rcx
+  _QWORD *v8; // r8
+  __int64 v9; // r9
+
+  v3 = 0;
+  *a3 = 0LL;
+  if ( InlineIsEqualGUID(a2, &GUID_00000000_0000_0000_c000_000000000046, a3, a1) )
+  {
+    *v5 = v6;
+    goto LABEL_8;
+  }
+  if ( InlineIsEqualGUID(v4, &GUID_4da31a12_cc32_49bc_b2cc_060dbcf2bafc) )
+  {
+LABEL_5:
+    *v8 = v6;
+LABEL_8:
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v6 + 8LL))(v6);
+    return v3;
+  }
+  if ( InlineIsEqualGUID(v7, &GUID_4452ce09_0488_4ca7_a896_c4f140907549) )
+  {
+    v6 = v9 + 8;
+    goto LABEL_5;
+  }
+  return (unsigned int)-2147467262;
+}

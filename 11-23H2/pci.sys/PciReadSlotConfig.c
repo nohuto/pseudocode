@@ -1,0 +1,238 @@
+/*
+ * XREFs of PciReadSlotConfig
+ * Callers:
+ *     ExpressBridgeClearSpuriousHotPlugStatus
+ *     ExpressBridgeDisablePcInterrupt
+ *     ExpressBridgeEnableCommonClockConfiguration
+ *     ExpressBridgeEnableDisableControllerInterrupts
+ *     ExpressBridgeEnablePcInterrupt
+ *     ExpressBridgeExecuteHotPlugCommands
+ *     ExpressBridgeExecuteHotPlugCommandsWorker
+ *     ExpressBridgeGetDevicePresenceState
+ *     ExpressBridgeGetLatchState
+ *     ExpressBridgeGetLinkState
+ *     ExpressBridgeHotPlugInterruptRoutine
+ *     ExpressBridgeLinkSpeedTargetMatchesCurrent
+ *     ExpressBridgePowerDown
+ *     ExpressBridgePowerUp
+ *     ExpressBridgeProcessMaxPayloadSize
+ *     ExpressBridgeProcessNewHotPlugController
+ *     ExpressBridgeSaveLinkControlRegisters
+ *     ExpressBridgeSetInitialSlotState
+ *     ExpressBridgeSetTargetLinkSpeed
+ *     ExpressBridgeStallForLinkRetrain
+ *     ExpressBridgeStart
+ *     ExpressBridgeStop
+ *     ExpressBridgeTriggerLinkRetrain
+ *     ExpressBridgeWaitOnLinkRetrain
+ *     ExpressCheckDeviceOnRootPort
+ *     ExpressProcessNewDownstreamSwitchPortBridge
+ *     ExpressProcessNewRootPortBridge
+ *     ExpressProcessNewVirtualBridge
+ *     ExpressRootPortEnableCrsSoftwareVisibility
+ *     ExpressRootPortHandlePmeEventOnPowerUp
+ *     ExpressRootPortPmeInterruptRoutine
+ *     ExpressRootPortUpdateMaxPayloadSize
+ *     PciBridgeAssertSecondaryReset
+ *     PciBridgeDeassertSecondaryReset
+ *     PciBusGetSecondaryInterface
+ *     PciBusWaitForDataLinkSettle
+ *     PciCheckDevicePathBusMasterEnabled
+ *     PciGetCurrentDeviceSpeedAndMode
+ *     PciProcessNewBridgedBus
+ *     PciReadSlotIdData
+ *     PciRpRcecHandleAerInterrupt
+ *     PciRpRcecInitAerAndWheaSupport
+ *     PciScanBus
+ *     PciSetBusDisabledByConsoleLock
+ *     PciSetDeviceAcsScenarios
+ *     PciWaitOnDeviceCrs
+ * Callees:
+ *     _guard_dispatch_icall_nop
+ *     Feature_Servicing_Pci_PreventArmCfgAccessD3Cold__private_IsEnabledDeviceUsage
+ *     memset
+ */
+
+void __fastcall PciReadSlotConfig(__int64 a1, unsigned int a2, unsigned __int8 *a3, unsigned int a4, unsigned int Size)
+{
+  size_t v5; // r12
+  int v6; // esi
+  unsigned int v7; // edi
+  ULONG_PTR v9; // rbx
+  __int64 v10; // r15
+  unsigned int v11; // r13d
+  __int64 v12; // rbp
+  char v13; // r15
+  int v14; // edi
+  __int64 v15; // rcx
+  __int64 v16; // rdi
+  ULONG64 InterruptTimePrecise; // rax
+  unsigned int v18; // edx
+  ULONG64 v19; // rax
+  unsigned int v20; // ecx
+  unsigned int v21; // eax
+  unsigned int v22; // r15d
+  int v23; // edi
+  __int64 v24; // rdx
+  int v25; // eax
+  char v26; // cl
+  KIRQL v27; // r14
+  _DWORD *v28; // r8
+  unsigned __int16 CurrentProcessorNumber; // [rsp+40h] [rbp-58h]
+  unsigned int v30; // [rsp+44h] [rbp-54h]
+  unsigned __int16 CurrentThreadId; // [rsp+48h] [rbp-50h]
+  unsigned __int16 CurrentProcessId; // [rsp+50h] [rbp-48h]
+  unsigned __int64 QpcTimeStamp[8]; // [rsp+58h] [rbp-40h] BYREF
+  void *retaddr; // [rsp+98h] [rbp+0h]
+  KIRQL Sizea; // [rsp+C0h] [rbp+28h]
+  KIRQL Sizeb; // [rsp+C0h] [rbp+28h]
+
+  v5 = Size;
+  v6 = 0;
+  v7 = a4;
+  v9 = a2;
+  v10 = a1;
+  v30 = -1;
+  v11 = 0;
+  v12 = 0LL;
+  if ( (PciSystemWideHackFlags & 0x1000000) == 0 )
+  {
+    v13 = 0;
+    v14 = ((unsigned __int8)a2 >> 5) | (8 * (a2 & 0x1F | (32 * *(_DWORD *)(a1 + 292))));
+    Sizea = KfRaiseIrql(0xFu);
+    KeAcquireSpinLockAtDpcLevel(&PciCfgAccessLogListLock);
+    v15 = PciCfgAccessLogListHead;
+    if ( (__int64 *)PciCfgAccessLogListHead != &PciCfgAccessLogListHead )
+    {
+      while ( 1 )
+      {
+        v12 = v15 - 16;
+        if ( *(_DWORD *)(v15 + 16) == v14 )
+        {
+          break;
+        }
+        v15 = *(_QWORD *)v15;
+        if ( (__int64 *)v15 == &PciCfgAccessLogListHead )
+        {
+          goto LABEL_7;
+        }
+      }
+      v13 = 1;
+    }
+LABEL_7:
+    KeReleaseSpinLockFromDpcLevel(&PciCfgAccessLogListLock);
+    KeLowerIrql(Sizea);
+    QpcTimeStamp[0] = 0LL;
+    if ( !v13 )
+    {
+      v12 = 0LL;
+    }
+    if ( v12 )
+    {
+      CurrentProcessorNumber = KeGetCurrentProcessorNumberEx(0LL);
+      CurrentProcessId = (unsigned __int16)PsGetCurrentProcessId();
+      CurrentThreadId = (unsigned __int16)PsGetCurrentThreadId();
+      Sizeb = KfRaiseIrql(0xFu);
+      KeAcquireSpinLockAtDpcLevel((PKSPIN_LOCK)(v12 + 8));
+      v11 = *(_DWORD *)(v12 + 36);
+      if ( v11
+        && (v30 = (v11 - 1) % PciCfgAccessLogSize, v16 = *(_QWORD *)(v12 + 40) + 48LL * v30, (*(_DWORD *)v16 & 2) != 0)
+        && (*(_DWORD *)v16 & 1) != 0
+        && *(_DWORD *)(v16 + 4) == __PAIR32__(CurrentProcessId, CurrentProcessorNumber)
+        && *(_WORD *)(v16 + 8) == CurrentThreadId
+        && *(void **)(v16 + 40) == retaddr )
+      {
+        InterruptTimePrecise = KeQueryInterruptTimePrecise(QpcTimeStamp);
+        ++*(_DWORD *)(v16 + 20);
+        *(_QWORD *)(v16 + 32) = InterruptTimePrecise;
+        v11 = *(_DWORD *)(v12 + 36) - 1;
+        *(_WORD *)(v16 + 10) = a4;
+        *(_WORD *)(v16 + 12) = v5;
+      }
+      else
+      {
+        v18 = v11 % PciCfgAccessLogSize;
+        *(_DWORD *)(v12 + 36) = v11 + 1;
+        v30 = v18;
+        v16 = *(_QWORD *)(v12 + 40) + 48LL * v18;
+        *(_WORD *)(v16 + 4) = CurrentProcessorNumber;
+        *(_DWORD *)v16 = 3;
+        *(_WORD *)(v16 + 10) = a4;
+        *(_WORD *)(v16 + 12) = v5;
+        *(_QWORD *)(v16 + 40) = retaddr;
+        *(_WORD *)(v16 + 6) = CurrentProcessId;
+        *(_WORD *)(v16 + 8) = CurrentThreadId;
+        v19 = KeQueryInterruptTimePrecise(QpcTimeStamp);
+        *(_QWORD *)(v16 + 24) = v19;
+        *(_QWORD *)(v16 + 32) = v19;
+        *(_DWORD *)(v16 + 20) = 1;
+      }
+      *(_DWORD *)v16 &= ~4u;
+      KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)(v12 + 8));
+      KeLowerIrql(Sizeb);
+    }
+    v10 = a1;
+    v7 = a4;
+  }
+  v20 = 4096;
+  if ( (*(_BYTE *)(v10 + 728) & 0x10) == 0 )
+  {
+    v20 = 256;
+  }
+  if ( v7 + (unsigned int)v5 <= v20 )
+  {
+    Feature_Servicing_Pci_PreventArmCfgAccessD3Cold__private_IsEnabledDeviceUsage();
+    v21 = (*(__int64 (__fastcall **)(_QWORD, _QWORD, _QWORD, unsigned __int8 *, unsigned int, _DWORD))(*(_QWORD *)(*(_QWORD *)(v10 + 136) + 32LL) + 32LL))(
+            *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(v10 + 136) + 32LL) + 8LL),
+            *(unsigned int *)(v10 + 292),
+            (unsigned int)v9,
+            a3,
+            v7,
+            v5);
+    v22 = v21;
+    if ( v12 && v30 != -1 )
+    {
+      if ( a3 && v21 )
+      {
+        v23 = 0;
+        if ( v21 >= 4 )
+        {
+          v21 = 4;
+        }
+        v24 = v21;
+        do
+        {
+          v25 = *a3++;
+          v26 = v6;
+          v6 += 8;
+          v23 |= v25 << v26;
+          --v24;
+        }
+        while ( v24 );
+      }
+      else
+      {
+        v23 = 0;
+      }
+      v27 = KfRaiseIrql(0xFu);
+      KeAcquireSpinLockAtDpcLevel((PKSPIN_LOCK)(v12 + 8));
+      if ( *(_DWORD *)(v12 + 36) - v11 <= PciCfgAccessLogSize )
+      {
+        v28 = (_DWORD *)(*(_QWORD *)(v12 + 40) + 48LL * v30);
+        *v28 |= 4u;
+        v28[4] = v23;
+      }
+      KeReleaseSpinLockFromDpcLevel((PKSPIN_LOCK)(v12 + 8));
+      KeLowerIrql(v27);
+      v7 = a4;
+    }
+    if ( v22 != (_DWORD)v5 )
+    {
+      KeBugCheckEx(0xC0u, *(unsigned int *)(a1 + 292), v9, v7, 1uLL);
+    }
+  }
+  else
+  {
+    memset(a3, 255, v5);
+  }
+}

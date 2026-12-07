@@ -1,0 +1,76 @@
+/*
+ * XREFs of ??$MakeAndInitialize@VCAppointmentHostedWindowActivationInfo@@V1@AEAPEAUHWND__@@AEAURect@Foundation@Windows@@AEAW4Placement@Popups@UI@5@@Details@WRL@Microsoft@@YAJPEAPEAVCAppointmentHostedWindowActivationInfo@@AEAPEAUHWND__@@AEAURect@Foundation@Windows@@AEAW4Placement@Popups@UI@7@@Z
+ * Callers:
+ *     ??R_lambda_d8c49c8fa3285360fd222d9d6c5e0a24_@@QEAAJAEAV?$CBasicResult@E$0A@@Internal@Windows@@@Z
+ * Callees:
+ *     ??0CAppointmentHostedWindowActivationInfo@@QEAA@XZ
+ *     ??1?$MakeAllocator@VSttExperienceManagerFactory@@@Details@WRL@Microsoft@@QEAA@XZ
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ?Attach@?$ComPtr@VCAppointmentHostedWindowActivationInfo@@@WRL@Microsoft@@QEAAXPEAVCAppointmentHostedWindowActivationInfo@@@Z
+ *     ?InternalRelease@?$ComPtr@VCAppointmentHostedWindowActivationInfo@@@WRL@Microsoft@@IEAAKXZ
+ *     ?SafeUnknownIncrementReference@Details@WRL@Microsoft@@YAKAECJ@Z
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CAppointmentHostedWindowActivationInfo,CAppointmentHostedWindowActivationInfo,HWND__ * &,Windows::Foundation::Rect &,enum Windows::UI::Popups::Placement &>(
+        _QWORD *a1,
+        __int64 *a2,
+        __int128 *a3,
+        int *a4)
+{
+  CAppointmentHostedWindowActivationInfo *v8; // rax
+  CAppointmentHostedWindowActivationInfo *v10; // rax
+  __int64 v11; // rcx
+  int v12; // eax
+  __int64 v13; // rdx
+  __int128 v14; // xmm0
+  signed __int64 v15; // rax
+  signed __int64 v16; // rtt
+  CAppointmentHostedWindowActivationInfo *v17; // [rsp+20h] [rbp-18h] BYREF
+  __int64 v18; // [rsp+40h] [rbp+8h] BYREF
+
+  *a1 = 0LL;
+  v8 = (CAppointmentHostedWindowActivationInfo *)operator new(0xE0uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v17 = v8;
+  if ( v8 )
+  {
+    v10 = CAppointmentHostedWindowActivationInfo::CAppointmentHostedWindowActivationInfo(v8);
+    v18 = 0LL;
+    Microsoft::WRL::ComPtr<CAppointmentHostedWindowActivationInfo>::Attach(&v18, (__int64)v10);
+    v11 = v18;
+    v12 = *a4;
+    v13 = *a2;
+    *(_DWORD *)(v18 + 200) = 0;
+    *(_DWORD *)(v11 + 136) = 320;
+    *(_DWORD *)(v11 + 140) = 400;
+    v14 = *a3;
+    *(_DWORD *)(v11 + 160) = v12;
+    *(_QWORD *)(v11 + 96) = v13;
+    *(_OWORD *)(v11 + 144) = v14;
+    v15 = *(_QWORD *)(v11 + 192);
+    while ( v15 >= 0 )
+    {
+      if ( (_DWORD)v15 != 0x7FFFFFFF )
+      {
+        v16 = v15;
+        v15 = _InterlockedCompareExchange64((volatile signed __int64 *)(v11 + 192), v15 + 1, v15);
+        if ( v16 != v15 )
+        {
+          continue;
+        }
+      }
+      goto LABEL_9;
+    }
+    Microsoft::WRL::Details::SafeUnknownIncrementReference(
+      (Microsoft::WRL::Details *)(2 * v15 + 16),
+      (volatile int *)((unsigned __int64)v15 >> 63));
+LABEL_9:
+    *a1 = v18;
+    Microsoft::WRL::ComPtr<CAppointmentHostedWindowActivationInfo>::InternalRelease(&v18);
+    return 0LL;
+  }
+  else
+  {
+    Microsoft::WRL::Details::MakeAllocator<SttExperienceManagerFactory>::~MakeAllocator<SttExperienceManagerFactory>((__int64 *)&v17);
+    return 2147942414LL;
+  }
+}

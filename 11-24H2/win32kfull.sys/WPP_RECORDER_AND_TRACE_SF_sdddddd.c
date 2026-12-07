@@ -1,0 +1,149 @@
+/*
+ * XREFs of WPP_RECORDER_AND_TRACE_SF_sdddddd
+ * Callers:
+ *     ?MoveDragRect@@YA_NPEBUMOVESIZEDATA@@UtagPOINT@@_NPEAUtagRECT@@@Z
+ *     ?xxxApplyWindowAction@AdvancedWindowPos@@YA_NPEAUtagWND@@PEAUWindowAction@1@W4ApplyReason@1@@Z
+ *     ?xxxApplyWindowPos@AdvancedWindowPos@@YAXPEAUtagWND@@AEBUWINDOWPOSANDSTATE@1@@Z
+ *     ?xxxDrawDragRectEx@@YAXPEAUMOVESIZEDATA@@PEAUtagRECT@@I1@Z
+ *     ?xxxInterceptMigrateWindow@WindowActions@@YAXPEAUtagWND@@PEAUtagMONITOR@@AEBVCMonitorTopology@@PEBUtagRECT@@PEBV4@W4MigrateWindowOptions@@PEAK@Z
+ *     ?xxxMoveSize@@YAXPEAUtagWND@@IK@Z
+ *     ?xxxRestoreToPosAndState@AdvancedWindowPos@@YA_NPEAUtagWND@@AEBUMonitorData@CMonitorTopology@@W4State@1@UtagRECT@@3W4ApplyOption@1@PEAK@Z
+ * Callees:
+ *     _guard_dispatch_icall
+ */
+
+int WPP_RECORDER_AND_TRACE_SF_sdddddd(
+        __int64 a1,
+        char a2,
+        char a3,
+        void *a4,
+        UCHAR a5,
+        ULONG MessageFlags,
+        USHORT MessageNumber,
+        GUID *MessageGuid,
+        const char *a9,
+        ...)
+{
+  _UNKNOWN **v9; // rax
+  const char *v10; // rdi
+  __int64 v11; // rbx
+  __int64 v15; // rbx
+  __int64 v16; // rax
+  __int64 v17; // rax
+  const char *v18; // rcx
+  _UNKNOWN *retaddr; // [rsp+C0h] [rbp+1Fh] BYREF
+  __int64 v21; // [rsp+110h] [rbp+6Fh] BYREF
+  va_list va; // [rsp+110h] [rbp+6Fh]
+  __int64 v23; // [rsp+118h] [rbp+77h] BYREF
+  va_list va1; // [rsp+118h] [rbp+77h]
+  __int64 v25; // [rsp+120h] [rbp+7Fh] BYREF
+  va_list va2; // [rsp+120h] [rbp+7Fh]
+  __int64 v27; // [rsp+128h] [rbp+87h] BYREF
+  va_list va3; // [rsp+128h] [rbp+87h]
+  __int64 v29; // [rsp+130h] [rbp+8Fh] BYREF
+  va_list va4; // [rsp+130h] [rbp+8Fh]
+  va_list va5; // [rsp+138h] [rbp+97h] BYREF
+
+  va_start(va5, a9);
+  va_start(va4, a9);
+  va_start(va3, a9);
+  va_start(va2, a9);
+  va_start(va1, a9);
+  va_start(va, a9);
+  v21 = va_arg(va1, _QWORD);
+  va_copy(va2, va1);
+  v23 = va_arg(va2, _QWORD);
+  va_copy(va3, va2);
+  v25 = va_arg(va3, _QWORD);
+  va_copy(va4, va3);
+  v27 = va_arg(va4, _QWORD);
+  va_copy(va5, va4);
+  v29 = va_arg(va5, _QWORD);
+  v9 = &retaddr;
+  v10 = a9;
+  v11 = -1LL;
+  if ( a2 )
+  {
+    if ( a9 )
+    {
+      v16 = -1LL;
+      do
+      {
+        ++v16;
+      }
+      while ( a9[v16] );
+      v17 = v16 + 1;
+    }
+    else
+    {
+      v17 = 5LL;
+    }
+    v18 = a9;
+    if ( !a9 )
+    {
+      v18 = "NULL";
+    }
+    LODWORD(v9) = ((__int64 (__fastcall *)(__int64, __int64, GUID *, _QWORD, const char *, __int64, __int64 *, __int64, __int64 *, __int64, __int64 *, __int64, __int64 *, __int64, __int64 *, __int64, char *, __int64, _QWORD))pfnWppTraceMessage)(
+                    a1,
+                    43LL,
+                    MessageGuid,
+                    MessageNumber,
+                    v18,
+                    v17,
+                    (__int64 *)va,
+                    4LL,
+                    (__int64 *)va1,
+                    4LL,
+                    (__int64 *)va2,
+                    4LL,
+                    (__int64 *)va3,
+                    4LL,
+                    (__int64 *)va4,
+                    4LL,
+                    va5,
+                    4LL,
+                    0LL);
+  }
+  if ( a3 )
+  {
+    if ( a9 )
+    {
+      do
+      {
+        ++v11;
+      }
+      while ( a9[v11] );
+      v15 = v11 + 1;
+    }
+    else
+    {
+      v15 = 5LL;
+    }
+    if ( !a9 )
+    {
+      v10 = "NULL";
+    }
+    LODWORD(v9) = WppAutoLogTrace(
+                    a4,
+                    a5,
+                    MessageFlags,
+                    MessageGuid,
+                    MessageNumber,
+                    v10,
+                    v15,
+                    va,
+                    4LL,
+                    va1,
+                    4LL,
+                    va2,
+                    4LL,
+                    va3,
+                    4LL,
+                    va4,
+                    4LL,
+                    va5,
+                    4LL,
+                    0LL);
+  }
+  return (int)v9;
+}

@@ -1,0 +1,54 @@
+/*
+ * XREFs of ??0AppInstallService@Actions@CreativeFramework@@QEAA@PEB_W_N11100000@Z
+ * Callers:
+ *     ?MakeAppInstallService@Actions@CreativeFramework@@YA?AV?$shared_ptr@VIActionService@Actions@CreativeFramework@@@std@@AEBUActionContext@12@AEBV?$map@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V12@U?$less@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V12@@std@@@2@@4@@Z
+ * Callees:
+ *     ??0?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEAA@PEB_W@Z
+ *     ?assign@?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@QEAAAEAV12@PEB_W@Z
+ */
+
+// Hidden C++ exception states: #wind=9
+CreativeFramework::Actions::AppInstallService *__fastcall CreativeFramework::Actions::AppInstallService::AppInstallService(
+        CreativeFramework::Actions::AppInstallService *this,
+        wchar_t *a2,
+        char a3,
+        char a4,
+        bool a5,
+        bool a6,
+        wchar_t *a7,
+        wchar_t *a8,
+        wchar_t *a9,
+        wchar_t *a10,
+        wchar_t *a11)
+{
+  *(_QWORD *)this = &CreativeFramework::Actions::AppInstallService::`vftable';
+  *((_QWORD *)this + 4) = 7LL;
+  *((_QWORD *)this + 3) = 0LL;
+  *((_WORD *)this + 4) = 0;
+  *((_QWORD *)this + 8) = 7LL;
+  *((_QWORD *)this + 7) = 0LL;
+  *((_WORD *)this + 20) = 0;
+  *((_BYTE *)this + 72) = a3;
+  *((_BYTE *)this + 73) = a5;
+  *((_BYTE *)this + 74) = a4;
+  *((_BYTE *)this + 75) = a6;
+  std::wstring::wstring((__int64)this + 80, a2);
+  std::wstring::wstring((__int64)this + 112, a7);
+  *((_QWORD *)this + 21) = 7LL;
+  *((_QWORD *)this + 20) = 0LL;
+  *((_WORD *)this + 72) = 0;
+  *((_QWORD *)this + 25) = 7LL;
+  *((_QWORD *)this + 24) = 0LL;
+  *((_WORD *)this + 88) = 0;
+  std::wstring::wstring((__int64)this + 208, a10);
+  std::wstring::wstring((__int64)this + 240, a11);
+  if ( a8 )
+  {
+    std::wstring::assign((__int64)this + 144, a8);
+  }
+  if ( a9 )
+  {
+    std::wstring::assign((__int64)this + 176, a9);
+  }
+  return this;
+}

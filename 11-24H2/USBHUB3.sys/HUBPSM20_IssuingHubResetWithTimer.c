@@ -1,0 +1,13 @@
+/*
+ * XREFs of HUBPSM20_IssuingHubResetWithTimer
+ * Callers:
+ *     <none>
+ * Callees:
+ *     HUBMUX_CheckAndQueueIfResetHubIsEnabled
+ */
+
+__int64 __fastcall HUBPSM20_IssuingHubResetWithTimer(__int64 a1)
+{
+  HUBMUX_CheckAndQueueIfResetHubIsEnabled(**(_QWORD **)(a1 + 960));
+  return 3013LL;
+}

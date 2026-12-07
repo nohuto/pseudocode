@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??$_Get_size_of_n@$0HI@@std@@YA_K_K@Z
+ * Callers:
+ *     ??$_Emplace_reallocate@$$V@?$vector@UVailSuperWetStroke@CSuperWetInkManager@@V?$allocator@UVailSuperWetStroke@CSuperWetInkManager@@@std@@@std@@QEAAPEAUVailSuperWetStroke@CSuperWetInkManager@@QEAU23@@Z
+ * Callees:
+ *     ?_Throw_bad_array_new_length@std@@YAXXZ
+ */
+
+__int64 __fastcall std::_Get_size_of_n<120>(unsigned __int64 a1)
+{
+  if ( a1 > 0x222222222222222LL )
+  {
+    std::_Throw_bad_array_new_length();
+  }
+  return 120 * a1;
+}

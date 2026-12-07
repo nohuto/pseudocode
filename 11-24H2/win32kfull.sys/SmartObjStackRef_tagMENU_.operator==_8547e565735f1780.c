@@ -1,0 +1,47 @@
+/*
+ * XREFs of ??8?$SmartObjStackRef@UtagMENU@@@@QEBA_NH@Z
+ * Callers:
+ *     ?LockWndMenuWorker@@YAPEAXPEAUtagWND@@_NAEBV?$SmartObjStackRef@UtagMENU@@@@@Z
+ *     ?MNInitDrawItemStruct@@YAXPEAUHDC__@@IAEBV?$SmartObjStackRef@UtagMENU@@@@PEAUtagITEM@@HHPEAUtagDRAWITEMSTRUCT@@@Z
+ *     ?UnlockPopupMenuWindow@@YAXAEBV?$SmartObjStackRef@UtagMENU@@@@PEAUtagWND@@@Z
+ *     ?xxxGetScrollMenu@@YAPEAUtagMENU@@PEAUtagWND@@H@Z
+ *     ?xxxTA_AccelerateMenu@@YAIQEAUtagWND@@AEBV?$SmartObjStackRef@UtagMENU@@@@IQEAPEAUHMENU__@@@Z
+ *     LockDesktopMenu
+ *     LockPopupMenu
+ *     NtUserCheckMenuItem
+ *     NtUserCreateWindowEx
+ *     NtUserDeleteMenu
+ *     NtUserDestroyMenu
+ *     NtUserEnableMenuItem
+ *     NtUserGetMenuItemRect
+ *     NtUserHiliteMenuItem
+ *     NtUserMenuItemFromPoint
+ *     NtUserRemoveMenu
+ *     NtUserSetMenu
+ *     NtUserSetMenuContextHelpId
+ *     NtUserSetMenuDefaultItem
+ *     NtUserSetMenuFlagRtoL
+ *     NtUserSetSystemMenu
+ *     NtUserThunkedMenuInfo
+ *     NtUserThunkedMenuItemInfo
+ *     NtUserTrackPopupMenuEx
+ *     xxxCreateWindowEx
+ *     xxxDoScrollMenu
+ *     xxxDrawMenuBarUnderlines
+ *     xxxGetSysMenu
+ *     xxxGetSystemMenu
+ *     xxxMNDoubleClick
+ *     xxxMNInvertItem
+ *     xxxMNSetTop
+ *     xxxMNStartMenu
+ *     xxxRealDefWindowProc
+ *     xxxSetSysMenu
+ *     xxxSetWindowData
+ * Callees:
+ *     <none>
+ */
+
+bool __fastcall SmartObjStackRef<tagMENU>::operator==(__int64 a1)
+{
+  return !*(_QWORD *)(a1 + 16) && **(_QWORD **)a1 == 0LL;
+}

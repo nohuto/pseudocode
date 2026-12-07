@@ -1,0 +1,57 @@
+/*
+ * XREFs of _lambda_f5c7a19be5cc201203fc8ae0f408e847_::operator()
+ * Callers:
+ *     std::call_once__lambda_f5c7a19be5cc201203fc8ae0f408e847___
+ * Callees:
+ *     ??0XamlApplication_WASDK@implementation@WASDK@XamlExplorerHost@Shell@Internal@Windows@winrt@@QEAA@XZ
+ *     ??1ISnapLayoutManagerExtension@PlatformExtensions@Shell@Internal@Windows@winrt@@QEAA@XZ
+ *     ??2@YAPEAX_K@Z
+ *     ??4ShellViewCoordinator@Shell@UI@WindowsUdk@winrt@@QEAAAEAU01234@$$QEAU01234@@Z
+ *     ?Instance@WinUICohabitationFunctions@@SAPEAV1@XZ
+ *     ?WinAppSDKCohabitation_EnsureWASDKFrameworkPackageRegisteredWrapper@WinUICohabitationFunctions@@QEBAXXZ
+ *     ?WinAppSDKCohabitation_RegisterWASDKThreadWrapper@WinUICohabitationFunctions@@QEBAXXZ
+ *     ?WinAppSDKCohabitation_UnregisterWASDKThreadWrapper@WinUICohabitationFunctions@@QEBAXXZ
+ *     _Init_thread_footer
+ *     _Init_thread_header
+ *     memset_0
+ */
+
+// Hidden C++ exception states: #wind=3
+void __fastcall lambda_f5c7a19be5cc201203fc8ae0f408e847_::operator()(__int64 a1)
+{
+  HMODULE *v2; // rax
+  HMODULE *v3; // rax
+  _QWORD *v4; // rbx
+  __int64 v5; // rdx
+  HMODULE *v6; // rax
+  _QWORD *v7; // [rsp+40h] [rbp+8h] BYREF
+  _QWORD *v8; // [rsp+48h] [rbp+10h]
+
+  v2 = (HMODULE *)WinUICohabitationFunctions::Instance();
+  WinUICohabitationFunctions::WinAppSDKCohabitation_EnsureWASDKFrameworkPackageRegisteredWrapper(v2);
+  v3 = (HMODULE *)WinUICohabitationFunctions::Instance();
+  WinUICohabitationFunctions::WinAppSDKCohabitation_RegisterWASDKThreadWrapper(v3);
+  BYTE1(v7) = 1;
+  v4 = operator new(88LL);
+  v8 = v4;
+  memset_0(v4, 0, 0x58uLL);
+  winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK::XamlApplication_WASDK(
+    (volatile signed __int32 **)v4,
+    v5);
+  *v4 = &winrt::Windows::Internal::Shell::XamlExplorerHost::WASDK::implementation::XamlApplication_WASDK::`vftable';
+  v7 = v4 + 3;
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)(*(_QWORD *)a1 + 40LL), (__int64 *)&v7);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v7);
+  if ( dword_18094A8E8 > *(_DWORD *)(*((_QWORD *)NtCurrentTeb()->ThreadLocalStoragePointer + (unsigned int)tls_index)
+                                   + 16LL) )
+  {
+    Init_thread_header(&dword_18094A8E8);
+    if ( dword_18094A8E8 == -1 )
+    {
+      qword_18094A8F0 = (__int64)CreateThread(0LL, 0LL, WindowsXamlManagerThread::ThreadProc, &qword_18094A8F0, 0, 0LL);
+      Init_thread_footer(&dword_18094A8E8);
+    }
+  }
+  v6 = (HMODULE *)WinUICohabitationFunctions::Instance();
+  WinUICohabitationFunctions::WinAppSDKCohabitation_UnregisterWASDKThreadWrapper(v6);
+}

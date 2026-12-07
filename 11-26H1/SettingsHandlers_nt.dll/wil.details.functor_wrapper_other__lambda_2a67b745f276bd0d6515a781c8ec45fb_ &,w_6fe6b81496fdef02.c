@@ -1,0 +1,48 @@
+/*
+ * XREFs of ?Run@?$functor_wrapper_other@AEAV_lambda_2a67b745f276bd0d6515a781c8ec45fb_@@V?$cloud_store_data@UMultiTaskDesktop@MultiTasking@Settings@Data@Windows@@@wil@@@details@wil@@UEAAJXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$call_load@UMultiTaskDesktop@MultiTasking@Settings@Data@Windows@@@cloud_store@wil@@AEAA?AV?$cloud_store_data@UMultiTaskDesktop@MultiTasking@Settings@Data@Windows@@@1@AEBUvalidated_data_reference@01@W4cloud_store_load_options@1@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+ *     ??0runtime_init_wrapper@details@wil@@QEAA@W4RO_INIT_TYPE@@@Z
+ *     ??1?$com_ptr_t@VRadialControllerAvailableAppSetting@RadialControllerSettings@SystemSettings@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ
+ *     ??4?$com_ptr_t@UICloudStoreData@Cloud@Storage@Internal@Windows@@Uerr_exception_policy@wil@@@wil@@QEAAAEAV01@$$QEAV01@@Z
+ */
+
+__int64 __fastcall wil::details::functor_wrapper_other<_lambda_2a67b745f276bd0d6515a781c8ec45fb_ &,wil::cloud_store_data<Windows::Data::Settings::MultiTasking::MultiTaskDesktop>>::Run(
+        __int64 a1)
+{
+  __int64 v2; // rbx
+  wil::details::runtime_init_wrapper *v3; // rcx
+  __int64 v4; // rbx
+  __int16 v6; // [rsp+30h] [rbp-38h] BYREF
+  __int64 v7; // [rsp+38h] [rbp-30h]
+  __int64 v8; // [rsp+40h] [rbp-28h] BYREF
+  char v9; // [rsp+48h] [rbp-20h]
+  char v10; // [rsp+49h] [rbp-1Fh]
+  int v11; // [rsp+4Ch] [rbp-1Ch]
+  char v12; // [rsp+50h] [rbp-18h]
+  char v13; // [rsp+70h] [rbp+8h] BYREF
+
+  v2 = *(_QWORD *)(a1 + 8);
+  wil::details::runtime_init_wrapper::runtime_init_wrapper((__int64)&v13);
+  wil::cloud_store::call_load<Windows::Data::Settings::MultiTasking::MultiTaskDesktop>(
+    v2,
+    (__int64)&v6,
+    v2 + 40,
+    *(_DWORD *)(v2 + 136),
+    v2 + 144);
+  RoUninitialize(v3);
+  v4 = *(_QWORD *)(a1 + 16);
+  *(_WORD *)v4 = v6;
+  *(_QWORD *)(v4 + 8) = v7;
+  wil::com_ptr_t<Windows::Internal::Storage::Cloud::ICloudStoreData,wil::err_exception_policy>::operator=(
+    (__int64 *)(v4 + 16),
+    &v8);
+  *(_BYTE *)(v4 + 24) = v9;
+  *(_BYTE *)(v4 + 25) = v10;
+  *(_DWORD *)(v4 + 28) = v11;
+  *(_BYTE *)(v4 + 32) = v12;
+  wil::com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>::~com_ptr_t<SystemSettings::RadialControllerSettings::RadialControllerAvailableAppSetting,wil::err_returncode_policy>(&v8);
+  return 0LL;
+}

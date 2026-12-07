@@ -1,0 +1,19 @@
+/*
+ * XREFs of VerifierEngCreateBitmap
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?VerifierRandomFailure@@YAHK@Z
+ */
+
+HBITMAP __fastcall VerifierEngCreateBitmap(SIZEL sizl, LONG lWidth, ULONG iFormat, FLONG fl, PVOID pvBits)
+{
+  if ( (unsigned int)VerifierRandomFailure(sizl.cx, lWidth) )
+  {
+    return 0LL;
+  }
+  else
+  {
+    return EngCreateBitmap(sizl, lWidth, iFormat, fl, pvBits);
+  }
+}

@@ -1,0 +1,87 @@
+/*
+ * XREFs of ??0AppBackupListener@implementation@Shell@Internal@Windows@winrt@@QEAA@XZ
+ * Callers:
+ *     ??0?$heap_implements@V?$module_count_wrapper@UAppBackupListener@implementation@Shell@Internal@Windows@winrt@@@details@wil@@@impl@winrt@@QEAA@XZ
+ * Callees:
+ *     ??$_Allocate@$0BA@U_Default_allocate_traits@std@@@std@@YAPEAX_K@Z
+ *     ??$register_service_information@$$CBU_GUID@@@immersive_shell_component@winrt@@IEAAXAEBU_GUID@@@Z
+ *     ??0?$_Hash@V?$_Umap_traits@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@_JV?$_Uhash_compare@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@U?$hash@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@2@U?$equal_to@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@2@@2@V?$allocator@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@_J@std@@@2@$0A@@std@@@std@@IEAA@AEBV?$_Uhash_compare@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@U?$hash@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@2@U?$equal_to@V?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@@2@@1@AEBV?$allocator@U?$pair@$$CBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@_J@std@@@1@@Z
+ *     ??0?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAA@XZ
+ *     ??0?$producers_base@UAppBackupListener@implementation@Shell@Internal@Windows@winrt@@V?$tuple@UAppBackupListener@Shell@Internal@Windows@winrt@@@std@@@impl@winrt@@QEAA@XZ
+ *     ??0_Mutex_base@std@@QEAA@H@Z
+ *     ??0immersive_shell_component@winrt@@QEAA@XZ
+ *     ??1ISnapLayoutManagerExtension@PlatformExtensions@Shell@Internal@Windows@winrt@@QEAA@XZ
+ *     ??4ShellViewCoordinator@Shell@UI@WindowsUdk@winrt@@QEAAAEAU01234@$$QEAU01234@@Z
+ *     ?_Assign_grow@?$_Hash_vec@V?$allocator@V?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUhstring@winrt@@U12@@std@@@std@@@std@@@std@@@std@@@std@@QEAAX_KV?$_List_unchecked_iterator@V?$_List_val@U?$_List_simple_types@U?$pair@$$CBUhstring@winrt@@U12@@std@@@std@@@std@@@2@@Z
+ *     ?OpenForCurrentUser@PackageCatalog@ApplicationModel@Windows@winrt@@SA@XZ
+ */
+
+// Hidden C++ exception states: #wind=20
+winrt::Windows::Internal::Shell::implementation::AppBackupListener *__fastcall winrt::Windows::Internal::Shell::implementation::AppBackupListener::AppBackupListener(
+        winrt::Windows::Internal::Shell::implementation::AppBackupListener *this)
+{
+  _QWORD *v2; // rax
+  __int64 *v3; // rax
+  GUID v5; // [rsp+20h] [rbp-28h] BYREF
+  char *v6; // [rsp+58h] [rbp+10h] BYREF
+
+  winrt::impl::producers_base<winrt::Windows::Internal::Shell::implementation::AppBackupListener,std::tuple<winrt::Windows::Internal::Shell::AppBackupListener>>::producers_base<winrt::Windows::Internal::Shell::implementation::AppBackupListener,std::tuple<winrt::Windows::Internal::Shell::AppBackupListener>>((_QWORD *)this + 11);
+  winrt::immersive_shell_component::immersive_shell_component(this);
+  *(_QWORD *)this = &winrt::impl::heap_implements<wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::AppBackupListener>>::`vftable'{for `winrt::impl::producer_convert<winrt::immersive_shell_component,IObjectWithSite,void>'};
+  *((_QWORD *)this + 1) = &winrt::impl::heap_implements<wil::details::module_count_wrapper<winrt::Windows::Internal::Shell::implementation::DashboardTaskbarButtonSettingsManager>>::`vftable'{for `winrt::impl::producer_convert<winrt::immersive_shell_component,IServiceProvider,void>'};
+  *((_QWORD *)this + 2) = &winrt::Windows::Internal::Shell::implementation::CloudPCComponent::`vftable'{for `winrt::impl::producer_convert<winrt::immersive_shell_component,IImmersiveShellComponent,void>'};
+  *((_QWORD *)this + 4) = &winrt::Windows::Internal::Shell::implementation::AppBackupListener::`vftable';
+  *((_QWORD *)this + 12) = 0LL;
+  *((_QWORD *)this + 13) = 0LL;
+  *((_QWORD *)this + 14) = 0LL;
+  *((_QWORD *)this + 15) = 0LL;
+  *((_QWORD *)this + 16) = 0LL;
+  *((_QWORD *)this + 17) = 0LL;
+  *((_QWORD *)this + 18) = 0LL;
+  *((_QWORD *)this + 19) = 0LL;
+  *((_QWORD *)this + 20) = 0LL;
+  *((_QWORD *)this + 21) = 0LL;
+  *((_QWORD *)this + 22) = 0LL;
+  *((_QWORD *)this + 23) = 0LL;
+  *((_QWORD *)this + 24) = 0LL;
+  *((_QWORD *)this + 25) = 0LL;
+  *((_QWORD *)this + 26) = 0LL;
+  *((_QWORD *)this + 27) = 0LL;
+  *((_QWORD *)this + 28) = 0LL;
+  *((_QWORD *)this + 29) = 0LL;
+  *((_QWORD *)this + 30) = 0LL;
+  *((_QWORD *)this + 31) = 0LL;
+  *((_QWORD *)this + 32) = 0LL;
+  v6 = (char *)this + 264;
+  *((_DWORD *)this + 66) = 0;
+  *((_QWORD *)this + 34) = 0LL;
+  *((_QWORD *)this + 35) = 0LL;
+  v2 = std::_Allocate<16,std::_Default_allocate_traits>(112LL);
+  *v2 = v2;
+  v2[1] = v2;
+  *((_QWORD *)this + 34) = v2;
+  *((_QWORD *)this + 36) = 0LL;
+  *((_QWORD *)this + 37) = 0LL;
+  *((_QWORD *)this + 38) = 0LL;
+  *((_QWORD *)this + 39) = 7LL;
+  *((_QWORD *)this + 40) = 8LL;
+  *((_DWORD *)this + 66) = 1065353216;
+  std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<winrt::hstring const,winrt::hstring>>>>>>::_Assign_grow(
+    (__int64)this + 288,
+    0x10uLL,
+    *((_QWORD *)this + 34));
+  std::_Mutex_base::_Mutex_base((winrt::Windows::Internal::Shell::implementation::AppBackupListener *)((char *)this + 328));
+  *((_QWORD *)this + 51) = 0LL;
+  LODWORD(v6) = 0;
+  std::_Hash<std::_Umap_traits<std::wstring,__int64,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,__int64>>,0>>::_Hash<std::_Umap_traits<std::wstring,__int64,std::_Uhash_compare<std::wstring,std::hash<std::wstring>,std::equal_to<std::wstring>>,std::allocator<std::pair<std::wstring const,__int64>>,0>>(
+    (__int64)this + 416,
+    &v6);
+  std::wstring::wstring((__int64)this + 480);
+  std::wstring::wstring((__int64)this + 512);
+  v3 = winrt::Windows::ApplicationModel::PackageCatalog::OpenForCurrentUser(&v6);
+  winrt::WindowsUdk::UI::Shell::ShellViewCoordinator::operator=((__int64 *)this + 12, v3);
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v6);
+  v5 = GUID_2eea1178_e9d9_45a1_8d5c_aff70a8187f8;
+  winrt::immersive_shell_component::register_service_information<_GUID const>((__int64)this, (__int128 *)&v5);
+  return this;
+}

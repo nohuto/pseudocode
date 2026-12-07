@@ -1,0 +1,24 @@
+/*
+ * XREFs of CmpFindSubKeyByName
+ * Callers:
+ *     CmpFindGroupOrderList
+ *     CmpGetStateSepKeysRedirectionPathValue
+ *     CmpGetSystemControlValues
+ *     CmpIsLoadType
+ *     CmpLoadManufacturingModeNode
+ *     CmpLoadManufacturingProfileNode
+ *     CmpLoadManufacturingProfileServicesNode
+ *     CmpLoadServicesNode
+ *     CmpSortDriverList
+ * Callees:
+ *     CmpFindSubKeyByNameWithStatus
+ */
+
+__int64 __fastcall CmpFindSubKeyByName(ULONG_PTR a1, __int64 a2, __m128i *a3)
+{
+  unsigned int v4; // [rsp+48h] [rbp+20h] BYREF
+
+  v4 = 0;
+  CmpFindSubKeyByNameWithStatus(a1, a2, a3, &v4);
+  return v4;
+}

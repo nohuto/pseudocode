@@ -1,0 +1,15 @@
+/*
+ * XREFs of ?IsPrimaryViewInvokedBySystemButton@TabTipAdapterPolicy@KeyboardHosting@@UEAAJPEAE@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall KeyboardHosting::TabTipAdapterPolicy::IsPrimaryViewInvokedBySystemButton(
+        KeyboardHosting::TabTipAdapterPolicy *this,
+        unsigned __int8 *a2)
+{
+  *a2 = *((_BYTE *)this + 668);
+  return 0LL;
+}

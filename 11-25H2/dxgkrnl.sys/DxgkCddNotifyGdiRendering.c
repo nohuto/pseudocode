@@ -1,0 +1,71 @@
+/*
+ * XREFs of ?DxgkCddNotifyGdiRendering@@YAJPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0DXGALLOCATIONREFERENCE@@QEAA@PEAVDXGALLOCATION@@@Z
+ *     ??0DXGHANDLETABLELOCKSHARED@@QEAA@PEAVDXGPROCESS@@@Z
+ *     ??1DXGALLOCATIONREFERENCE@@QEAA@XZ
+ *     ??1DXGAUTOPUSHLOCK@@QEAA@XZ
+ *     DxgkLogInternalTriageEvent
+ */
+
+__int64 __fastcall DxgkCddNotifyGdiRendering(struct _KTHREAD **a1, unsigned int a2)
+{
+  __int64 v2; // rbx
+  unsigned int v4; // eax
+  struct _KTHREAD *v5; // r9
+  int v6; // edx
+  _EX_RUNDOWN_REF *v7; // rdx
+  ULONG_PTR Count; // rcx
+  unsigned int v9; // ebx
+  __int64 v11; // rdx
+  _BYTE v12[40]; // [rsp+50h] [rbp-28h] BYREF
+  _EX_RUNDOWN_REF *v13; // [rsp+80h] [rbp+8h] BYREF
+
+  v2 = a2;
+  DXGHANDLETABLELOCKSHARED::DXGHANDLETABLELOCKSHARED((DXGHANDLETABLELOCKSHARED *)v12, a1);
+  v4 = ((unsigned int)v2 >> 6) & 0xFFFFFF;
+  if ( v4 < *((_DWORD *)a1 + 74) )
+  {
+    v5 = a1[35];
+    if ( (((unsigned int)v2 >> 25) & 0x60) == (*((_BYTE *)v5 + 16 * v4 + 8) & 0x60)
+      && (*((_DWORD *)v5 + 4 * v4 + 2) & 0x2000) == 0 )
+    {
+      v6 = *((_DWORD *)v5 + 4 * v4 + 2) & 0x1F;
+      if ( v6 )
+      {
+        if ( v6 == 5 )
+        {
+          v7 = (_EX_RUNDOWN_REF *)*((_QWORD *)v5 + 2 * v4);
+          goto LABEL_7;
+        }
+        WdLogSingleEntry0(2LL);
+        WdLogGlobalForLineNumber = 318;
+        DxgkLogInternalTriageEvent(0LL, 0x40000LL, 0xFFFFFFFFLL, L"Handle type mismatch", 318LL, 0LL, 0LL, 0LL, 0LL);
+      }
+    }
+  }
+  v7 = 0LL;
+LABEL_7:
+  DXGALLOCATIONREFERENCE::DXGALLOCATIONREFERENCE((DXGALLOCATIONREFERENCE *)&v13, v7);
+  if ( v13 )
+  {
+    Count = v13[6].Count;
+    if ( Count )
+    {
+      *(_DWORD *)(Count + 4) &= ~0x400u;
+    }
+    v9 = 0;
+  }
+  else
+  {
+    v11 = v2;
+    v9 = -1073741811;
+    WdLogSingleEntry2(3LL, v11, -1073741811LL);
+    WdLogGlobalForLineNumber = 3750;
+  }
+  DXGALLOCATIONREFERENCE::~DXGALLOCATIONREFERENCE(&v13);
+  DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v12);
+  return v9;
+}

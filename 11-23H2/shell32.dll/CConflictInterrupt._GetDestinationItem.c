@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?_GetDestinationItem@CConflictInterrupt@@AEAAJKAEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     ?GetDestinationItem@CConflictInterrupt@@UEAAJAEBU_GUID@@PEAPEAX@Z
+ *     ?RequestConflictData@CConflictInterrupt@@UEAAJKPEAUINDIVIDUAL_CONFLICT_FAST_DATA@@PEAPEAUIShellItem@@1@Z
+ * Callees:
+ *     ??1?$CComPtr@UIUICommandWithBackgroundColor@@@ATL@@QEAA@XZ
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CConflictInterrupt::_GetDestinationItem(
+        CConflictInterrupt *this,
+        int a2,
+        const struct _GUID *a3,
+        void **a4)
+{
+  int v7; // ebx
+  __int64 v9; // [rsp+30h] [rbp-38h] BYREF
+
+  *a4 = 0LL;
+  v9 = 0LL;
+  v7 = (***((__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))this + 5))(
+         *((_QWORD *)this + 5),
+         &GUID_92ca9dcd_5622_4bba_a805_5e9f541bd8c9,
+         &v9);
+  if ( v7 >= 0 )
+  {
+    v7 = (*(__int64 (__fastcall **)(__int64, _QWORD, const struct _GUID *, void **))(*(_QWORD *)v9 + 32LL))(
+           v9,
+           (unsigned int)(2 * a2 + 1),
+           a3,
+           a4);
+  }
+  ATL::CComPtr<IUICommandWithBackgroundColor>::~CComPtr<IUICommandWithBackgroundColor>(&v9);
+  return (unsigned int)v7;
+}

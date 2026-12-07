@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?AddRef@CLanguageHandWritingCHStoCHTConversion@DataModel@SystemSettings@@WBI@EAAKXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?AddRef@DefenderProviderList@WindowsDefender@SystemSettings@@UEAAKXZ
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CLanguageHandWritingCHStoCHTConversion::AddRef(__int64 a1)
+{
+  return SystemSettings::WindowsDefender::DefenderProviderList::AddRef((SystemSettings::WindowsDefender::DefenderProviderList *)(a1 - 24));
+}

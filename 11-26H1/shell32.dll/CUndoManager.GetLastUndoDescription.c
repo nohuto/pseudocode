@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?GetLastUndoDescription@CUndoManager@@UEAAJPEAPEAG@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_PeekStack@CCommonParentUndoUnit@@AEAAPEAUIOleUndoUnit@@XZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CUndoManager::GetLastUndoDescription(CUndoManager *this, unsigned __int16 **a2)
+{
+  __int64 v3; // rcx
+  unsigned int (*GetDescription)(void); // rax
+  unsigned int v5; // ebx
+  struct IOleUndoUnit *v7; // rax
+
+  v3 = *((_QWORD *)this + 25);
+  if ( v3 )
+  {
+    GetDescription = *(unsigned int (**)(void))(*(_QWORD *)v3 + 96LL);
+  }
+  else
+  {
+    *a2 = 0LL;
+    v5 = -2147467259;
+    v7 = CCommonParentUndoUnit::_PeekStack((CUndoManager *)((char *)this + 16));
+    if ( !v7 )
+    {
+      return v5;
+    }
+    GetDescription = (unsigned int (*)(void))v7->lpVtbl->GetDescription;
+  }
+  return GetDescription();
+}

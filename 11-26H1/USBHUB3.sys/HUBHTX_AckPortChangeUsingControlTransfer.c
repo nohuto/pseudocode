@@ -1,0 +1,51 @@
+/*
+ * XREFs of HUBHTX_AckPortChangeUsingControlTransfer
+ * Callers:
+ *     HUBPSM20_AckingConnectChangeOnResume
+ * Callees:
+ *     _guard_dispatch_icall
+ *     HUBMISC_ControlTransfer
+ *     WPP_RECORDER_SF_d
+ *     WPP_RECORDER_SF_dL
+ */
+
+__int64 __fastcall HUBHTX_AckPortChangeUsingControlTransfer(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+{
+  char v5; // al
+  PVOID *v6; // rdi
+  __int64 result; // rax
+  int MessageGuid; // [rsp+20h] [rbp-38h]
+  char v9[8]; // [rsp+28h] [rbp-30h]
+
+  v5 = *(_BYTE *)(a1 + 168) & 0x1C;
+  *(_BYTE *)(a1 + 169) = 1;
+  *(_BYTE *)(a1 + 168) = v5 | 0x23;
+  *(_WORD *)(a1 + 170) = *(_WORD *)(a1 + 12);
+  *(_DWORD *)(a1 + 172) = *(unsigned __int16 *)(a1 + 200);
+  v6 = (PVOID *)(a1 + 1432);
+  if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  {
+    WPP_RECORDER_SF_dL(*v6, a2, a3, a4, MessageGuid);
+  }
+  result = HUBMISC_ControlTransfer(
+             *(_QWORD *)a1,
+             *(_QWORD *)(*(_QWORD *)a1 + 248LL),
+             a1,
+             (_QWORD *)(a1 + 16),
+             (__int64)HUBHTX_PortControlTransferComplete,
+             0LL,
+             0,
+             0,
+             *(_BYTE *)(*(_QWORD *)a1 + 2288LL));
+  *(_DWORD *)(a1 + 12) = 1000;
+  if ( (int)result < 0 )
+  {
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      *(_DWORD *)v9 = result;
+      WPP_RECORDER_SF_d(*v6, 2u, 4u, 0x2Du, &WPP_70469c384dd13630d566350a6f2705ad_Traceguids, *(_QWORD *)v9);
+    }
+    return (*(__int64 (__fastcall **)(__int64, __int64))(a1 + 1240))(a1, 3008LL);
+  }
+  return result;
+}

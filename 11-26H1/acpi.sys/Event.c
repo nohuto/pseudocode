@@ -1,0 +1,28 @@
+/*
+ * XREFs of Event
+ * Callers:
+ *     <none>
+ * Callees:
+ *     CreateNameSpaceObject
+ *     InitEvent
+ */
+
+__int64 __fastcall Event(__int64 a1, __int64 a2)
+{
+  __int64 *v2; // rdi
+  __int64 result; // rax
+
+  v2 = (__int64 *)(a2 + 64);
+  result = CreateNameSpaceObject(
+             *(void **)(a1 + 320),
+             *(unsigned __int8 **)(*(_QWORD *)(a2 + 80) + 32LL),
+             *(_QWORD *)(a1 + 80),
+             *(_EX_RUNDOWN_REF **)(a1 + 88),
+             (__int64 *)(a2 + 64),
+             0);
+  if ( !(_DWORD)result )
+  {
+    return InitEvent(a1, *(void **)(a1 + 320), *v2);
+  }
+  return result;
+}

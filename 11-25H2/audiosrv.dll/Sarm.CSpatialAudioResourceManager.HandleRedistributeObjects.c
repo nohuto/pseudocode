@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?HandleRedistributeObjects@CSpatialAudioResourceManager@Sarm@@AEAAXK@Z
+ * Callers:
+ *     std::_Func_impl_no_alloc__lambda_265141a58f10e95f36250ba261e75fde__void_::_Do_call
+ * Callees:
+ *     ?DistributeAvailableObjectsToOtherApps@CSpatialAudioResourceManager@Sarm@@AEAAXK@Z
+ *     ?GetFirstStream@CSpatialAudioResourceManager@Sarm@@AEAAPEAVCStreamResource@2@K@Z
+ *     ?GetNextStream@CSpatialAudioResourceManager@Sarm@@AEAAPEAVCStreamResource@2@K@Z
+ *     ?GrantAvailableObjects@CStreamResource@Sarm@@QEAAXXZ
+ *     ?SarmTraceLoggingTracer@@YAXPEBDI@Z
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall Sarm::CSpatialAudioResourceManager::HandleRedistributeObjects(
+        Sarm::CSpatialAudioResourceManager *this,
+        int a2)
+{
+  _RTL_CRITICAL_SECTION *v4; // rbx
+  Sarm::CStreamResource *i; // rax
+
+  v4 = (_RTL_CRITICAL_SECTION *)((char *)this + 64);
+  EnterCriticalSection((LPCRITICAL_SECTION)((char *)this + 64));
+  SarmTraceLoggingTracer("Sarm::CSpatialAudioResourceManager::HandleRedistributeObjects", 569);
+  for ( i = Sarm::CSpatialAudioResourceManager::GetFirstStream(this, a2);
+        i;
+        i = Sarm::CSpatialAudioResourceManager::GetNextStream(this) )
+  {
+    Sarm::CStreamResource::GrantAvailableObjects(i);
+  }
+  Sarm::CSpatialAudioResourceManager::DistributeAvailableObjectsToOtherApps(this, a2);
+  if ( v4 )
+  {
+    LeaveCriticalSection(v4);
+  }
+}

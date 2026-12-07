@@ -1,0 +1,29 @@
+/*
+ * XREFs of McTemplateU0di_EtwWriteTransfer
+ * Callers:
+ *     NtfsWriteZerosToPages
+ *     NtfsZeroDaxRange
+ *     NtfsZeroDaxRangeMultiThread
+ * Callees:
+ *     __security_check_cookie
+ *     McGenEventWrite_EtwWriteTransfer
+ */
+
+NTSTATUS McTemplateU0di_EtwWriteTransfer(__int64 a1, const EVENT_DESCRIPTOR *a2, int a3, ...)
+{
+  _EVENT_DATA_DESCRIPTOR v4; // [rsp+30h] [rbp-48h] BYREF
+  int *v5; // [rsp+40h] [rbp-38h]
+  __int64 v6; // [rsp+48h] [rbp-30h]
+  va_list v7; // [rsp+50h] [rbp-28h]
+  __int64 v8; // [rsp+58h] [rbp-20h]
+  int v9; // [rsp+90h] [rbp+18h] BYREF
+  va_list va; // [rsp+98h] [rbp+20h] BYREF
+
+  va_start(va, a3);
+  v9 = a3;
+  v6 = 4LL;
+  v5 = &v9;
+  v8 = 8LL;
+  va_copy(v7, va);
+  return McGenEventWrite_EtwWriteTransfer(&NtfsLog_Context, a2, 0LL, 3u, &v4);
+}

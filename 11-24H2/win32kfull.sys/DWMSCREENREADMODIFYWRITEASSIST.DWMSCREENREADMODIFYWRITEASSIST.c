@@ -1,0 +1,15 @@
+/*
+ * XREFs of ??0DWMSCREENREADMODIFYWRITEASSIST@@QEAA@AEAVXDCOBJ@@@Z
+ * Callers:
+ *     NtGdiPolyPatBlt
+ * Callees:
+ *     <none>
+ */
+
+DWMSCREENREADMODIFYWRITEASSIST *__fastcall DWMSCREENREADMODIFYWRITEASSIST::DWMSCREENREADMODIFYWRITEASSIST(
+        DWMSCREENREADMODIFYWRITEASSIST *this,
+        struct XDCOBJ *a2)
+{
+  *((_QWORD *)this + 3) = a2;
+  return this;
+}

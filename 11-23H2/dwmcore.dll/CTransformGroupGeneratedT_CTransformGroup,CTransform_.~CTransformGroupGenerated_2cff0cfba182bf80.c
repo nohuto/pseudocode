@@ -1,0 +1,27 @@
+/*
+ * XREFs of ??1?$CTransformGroupGeneratedT@VCTransformGroup@@VCTransform@@@@MEAA@XZ
+ * Callers:
+ *     ??1CTransformGroup@@MEAA@XZ
+ * Callees:
+ *     ??$_Deallocate@$0BA@$0A@@std@@YAXPEAX_K@Z
+ *     ??$UnRegisterNotifiers@VCTransform@@@CResource@@QEAAXPEAV?$vector@PEAVCTransform@@V?$allocator@PEAVCTransform@@@std@@@std@@@Z
+ *     ??1CResource@@MEAA@XZ
+ */
+
+void __fastcall CTransformGroupGeneratedT<CTransformGroup,CTransform>::~CTransformGroupGeneratedT<CTransformGroup,CTransform>(
+        struct CResource ***this)
+{
+  char *v1; // rdi
+
+  v1 = (char *)(this + 20);
+  CResource::UnRegisterNotifiers<CTransform>((CResource *)this, this + 20);
+  if ( *(_QWORD *)v1 )
+  {
+    std::_Deallocate<16,0>(*(void **)v1, (*((_QWORD *)v1 + 2) - *(_QWORD *)v1) & 0xFFFFFFFFFFFFFFF8uLL);
+    *(_QWORD *)v1 = 0LL;
+    *((_QWORD *)v1 + 1) = 0LL;
+    *((_QWORD *)v1 + 2) = 0LL;
+  }
+  *this = (struct CResource **)&CNotificationResource::`vftable';
+  CResource::~CResource((CResource *)this);
+}

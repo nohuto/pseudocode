@@ -1,0 +1,28 @@
+/*
+ * XREFs of HalpSaveProcessorState
+ * Callers:
+ *     HaliSaveProcessorContextAndSleep
+ * Callees:
+ *     KasanHibernationGetStackLow
+ */
+
+__int64 __fastcall HalpSaveProcessorState(__int64 a1)
+{
+  char *StackLow; // r9
+  _QWORD *v2; // rax
+  _UNKNOWN *retaddr; // [rsp+28h] [rbp+0h]
+  __int64 v5; // [rsp+30h] [rbp+8h] BYREF
+
+  v5 = a1;
+  if ( a1 )
+  {
+    ((void (*)(void))KeSaveStateForHibernate)();
+    StackLow = KasanHibernationGetStackLow();
+    v2 = (_QWORD *)(v5 + 272);
+    *(_QWORD *)(v5 + 520) = HalpResumePoint;
+    v2[19] = &v5;
+    v2[15] = retaddr;
+    v2[16] = StackLow;
+  }
+  return 0LL;
+}

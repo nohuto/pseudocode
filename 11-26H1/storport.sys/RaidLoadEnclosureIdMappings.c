@@ -1,0 +1,88 @@
+/*
+ * XREFs of RaidLoadEnclosureIdMappings
+ * Callers:
+ *     DllInitialize
+ * Callees:
+ *     __security_check_cookie
+ *     RaidAddEnclosureIdMapping
+ *     RaidAllocatePool
+ */
+
+void RaidLoadEnclosureIdMappings()
+{
+  ULONG Length; // esi
+  wchar_t *Pool; // rbx
+  ULONG v2; // edi
+  NTSTATUS v3; // eax
+  ULONG ResultLength; // [rsp+38h] [rbp-29h] BYREF
+  HANDLE KeyHandle; // [rsp+40h] [rbp-21h] BYREF
+  UNICODE_STRING GuidString; // [rsp+48h] [rbp-19h] BYREF
+  UNICODE_STRING DestinationString; // [rsp+58h] [rbp-9h] BYREF
+  OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+68h] [rbp+7h] BYREF
+  GUID Guid; // [rsp+98h] [rbp+37h] BYREF
+
+  *(&ObjectAttributes.Length + 1) = 0;
+  *(&ObjectAttributes.Attributes + 1) = 0;
+  KeyHandle = 0LL;
+  Guid = 0LL;
+  ResultLength = 0;
+  DestinationString = 0LL;
+  GuidString = 0LL;
+  RtlInitUnicodeString(
+    &DestinationString,
+    L"\\Registry\\Machine\\System\\CurrentControlSet\\Control\\StorPort\\EnclosureIdMappings");
+  ObjectAttributes.Length = 48;
+  ObjectAttributes.ObjectName = &DestinationString;
+  ObjectAttributes.RootDirectory = 0LL;
+  ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE;
+  *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+  if ( ZwOpenKey(&KeyHandle, KEY_READ, &ObjectAttributes) >= 0 )
+  {
+    Length = 20;
+    Pool = (wchar_t *)RaidAllocatePool(POOL_FLAG_NON_PAGED, 0x14uLL, 0x48536152u, 0LL);
+    if ( Pool )
+    {
+      v2 = 0;
+      while ( 1 )
+      {
+        while ( 1 )
+        {
+          v3 = ZwEnumerateValueKey(KeyHandle, v2, KeyValueFullInformation, Pool, Length, &ResultLength);
+          if ( v3 < 0 )
+          {
+            break;
+          }
+          if ( *((_DWORD *)Pool + 4) == 76 )
+          {
+            *(_DWORD *)&GuidString.Length = 4980812;
+            GuidString.Buffer = Pool + 10;
+            if ( RtlGUIDFromString(&GuidString, &Guid) >= 0 )
+            {
+              ExAcquireResourceExclusiveLite(&EnclosureIdListLock, 1u);
+              RaidAddEnclosureIdMapping((char *)Pool + *((unsigned int *)Pool + 2), *((unsigned int *)Pool + 3), &Guid);
+              ExReleaseResourceLite(&EnclosureIdListLock);
+            }
+          }
+          ++v2;
+        }
+        if ( v3 != STATUS_BUFFER_OVERFLOW && v3 != STATUS_BUFFER_TOO_SMALL )
+        {
+          break;
+        }
+        Length = ResultLength;
+        ExFreePoolWithTag(Pool, 'HSaR');
+        Pool = (wchar_t *)RaidAllocatePool(POOL_FLAG_NON_PAGED, Length, 0x48536152u, 0LL);
+        if ( !Pool )
+        {
+          goto LABEL_14;
+        }
+      }
+      ExFreePoolWithTag(Pool, 'HSaR');
+    }
+  }
+LABEL_14:
+  if ( KeyHandle )
+  {
+    ZwClose(KeyHandle);
+  }
+}

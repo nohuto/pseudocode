@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?SetPageSessionId@CSlideshowSourceManager@Personalization@SystemSettings@@UEAAJU_GUID@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall SystemSettings::Personalization::CSlideshowSourceManager::SetPageSessionId(
+        SystemSettings::Personalization::CSlideshowSourceManager *this,
+        struct _GUID *a2)
+{
+  __int64 result; // rax
+
+  result = 0LL;
+  xmmword_1803A8A98 = (__int128)*a2;
+  *((_OWORD *)this + 6) = xmmword_1803A8A98;
+  return result;
+}

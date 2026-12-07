@@ -1,0 +1,111 @@
+/*
+ * XREFs of NtDebugActiveProcess
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie
+ *     DbgkpPostFakeProcessCreateMessages
+ *     DbgkpSetProcessDebugObject
+ *     ExAcquireRundownProtection
+ *     ExReleaseRundownProtection_0
+ *     memset_0
+ *     ObfDereferenceObject
+ *     ObfDereferenceObjectWithTag
+ *     ObpReferenceObjectByHandleWithTag
+ *     ObReferenceObjectByHandle
+ *     PsTestProtectedProcessIncompatibility
+ *     VslpEnterIumSecureMode
+ */
+
+NTSTATUS NtDebugActiveProcess(HANDLE ProcessHandle, HANDLE DebugObjectHandle)
+{
+  char PreviousMode; // r14
+  NTSTATUS result; // eax
+  struct _KTHREAD *CurrentThread; // rax
+  _EX_RUNDOWN_REF *v6; // rbx
+  _KPROCESS *Process; // rsi
+  unsigned __int64 Count; // rdi
+  NTSTATUS v9; // edi
+  BOOLEAN v10; // al
+  _KEVENT *v11; // rsi
+  int v12; // eax
+  __int16 v13; // ax
+  __int16 v14; // ax
+  PVOID Object; // [rsp+40h] [rbp-59h] BYREF
+  __int64 v16; // [rsp+48h] [rbp-51h] BYREF
+  char v17[8]; // [rsp+50h] [rbp-49h] BYREF
+  unsigned __int64 v18; // [rsp+58h] [rbp-41h]
+  __int64 v19; // [rsp+60h] [rbp-39h]
+
+  PreviousMode = KeGetCurrentThread()->PreviousMode;
+  Object = 0LL;
+  v16 = 0LL;
+  result = ObpReferenceObjectByHandleWithTag(
+             (ULONG_PTR)ProcessHandle,
+             2048,
+             (__int64)PsProcessType,
+             PreviousMode,
+             'OgbD',
+             &Object,
+             0LL,
+             0LL);
+  if ( result >= 0 )
+  {
+    CurrentThread = KeGetCurrentThread();
+    v6 = (_EX_RUNDOWN_REF *)Object;
+    Process = CurrentThread->ApcState.Process;
+    if ( Object == Process || Object == PsInitialSystemProcess )
+    {
+      v9 = STATUS_ACCESS_DENIED;
+    }
+    else if ( PsTestProtectedProcessIncompatibility(
+                PreviousMode,
+                (PS_PROTECTION *)CurrentThread->ApcState.Process,
+                (PS_PROTECTION *)Object) )
+    {
+      v9 = STATUS_PROCESS_IS_PROTECTED;
+    }
+    else
+    {
+      Count = v6[46].Count;
+      if ( (Count & 1) == 0
+        || (memset_0(v17, 0, 0x68uLL),
+            v18 = Count,
+            v19 = 1LL,
+            v9 = VslpEnterIumSecureMode(2u, 12, 0, (__int64)v17),
+            v9 >= 0) )
+      {
+        if ( !Process[1].ReadyTime
+          || (v13 = WORD2(Process[3].PerProcessorCycleTimes), v13 != 332) && v13 != 452
+          || v6[98].Count && ((v14 = WORD2(v6[221].Ptr), v14 == 332) || v14 == 452) )
+        {
+          Object = 0LL;
+          v9 = ObReferenceObjectByHandle(DebugObjectHandle, 2u, DbgkDebugObjectType, PreviousMode, &Object, 0LL);
+          if ( v9 >= 0 )
+          {
+            v10 = ExAcquireRundownProtection(v6 + 61);
+            v11 = (_KEVENT *)Object;
+            if ( v10 )
+            {
+              v12 = DbgkpPostFakeProcessCreateMessages((_KPROCESS *)v6, (_KEVENT *)Object, &v16);
+              v9 = DbgkpSetProcessDebugObject((PRKPROCESS)v6, v11, v12, v16);
+              ExReleaseRundownProtection_0(v6 + 61);
+            }
+            else
+            {
+              v9 = STATUS_PROCESS_IS_TERMINATING;
+            }
+            ObfDereferenceObject(v11);
+          }
+        }
+        else
+        {
+          v9 = STATUS_NOT_SUPPORTED;
+        }
+      }
+    }
+    ObfDereferenceObjectWithTag(v6, 'OgbD');
+    return v9;
+  }
+  return result;
+}

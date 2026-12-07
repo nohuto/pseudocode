@@ -1,0 +1,29 @@
+/*
+ * XREFs of PopDripsWatchdogScheduleNextTimer
+ * Callers:
+ *     PopDripsWatchdogCallbackWorker
+ *     PopDripsWatchdogDiagnosticWorker
+ *     PopDripsWatchdogStartWatchdog
+ * Callees:
+ *     KeSetTimer2
+ *     PopOkayToQueueNextWorkItem
+ */
+
+__int64 __fastcall PopDripsWatchdogScheduleNextTimer(__int64 a1)
+{
+  __int64 v2; // rdx
+  __int64 result; // rax
+  _QWORD v4[3]; // [rsp+20h] [rbp-18h] BYREF
+
+  v4[0] = 0LL;
+  v4[1] = -1LL;
+  *(_QWORD *)(a1 + 184) = *(_QWORD *)&SharedUserData.InterruptTime.LowPart;
+  v2 = -10000000LL * *(unsigned int *)(a1 + 176);
+  if ( *(_DWORD *)(a1 + 168) )
+  {
+    PopOkayToQueueNextWorkItem(a1 + 136);
+  }
+  result = KeSetTimer2(a1, v2, 0LL, (__int64)v4);
+  *(_DWORD *)(a1 + 180) |= 2u;
+  return result;
+}

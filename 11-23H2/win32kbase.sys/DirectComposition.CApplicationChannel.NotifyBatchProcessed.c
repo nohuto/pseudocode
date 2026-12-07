@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?NotifyBatchProcessed@CApplicationChannel@DirectComposition@@QEAAXPEAVCBatch@2@@Z
+ * Callers:
+ *     ?ReturnToApplication@CBatch@DirectComposition@@QEAAX_N@Z
+ *     NtDCompositionConfirmFrame
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall DirectComposition::CApplicationChannel::NotifyBatchProcessed(
+        DirectComposition::CApplicationChannel *this,
+        struct DirectComposition::CBatch *a2)
+{
+  _ERESOURCE *v3; // rdi
+
+  if ( *((_DWORD *)a2 + 5) != 6 )
+  {
+    v3 = (_ERESOURCE *)*((_QWORD *)this + 46);
+    if ( v3 )
+    {
+      KeEnterCriticalRegion();
+      ExAcquireResourceExclusiveLite(v3, 1u);
+      if ( (*((_DWORD *)this + 56))-- == 1 )
+      {
+        KeSetEvent(*(PRKEVENT *)(*((_QWORD *)this + 45) + 8LL), 1, 0);
+      }
+      ExReleaseResourceLite(*((PERESOURCE *)this + 46));
+      KeLeaveCriticalRegion();
+    }
+  }
+}

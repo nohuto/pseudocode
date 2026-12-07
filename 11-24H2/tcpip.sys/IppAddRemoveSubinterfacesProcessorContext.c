@@ -1,0 +1,69 @@
+/*
+ * XREFs of IppAddRemoveSubinterfacesProcessorContext
+ * Callers:
+ *     IppAddRemoveInterfaceProcessorContext
+ * Callees:
+ *     McTemplateK0z_EtwWriteTransfer
+ *     RtlAcquireWriteLockAtDpcLevel
+ */
+
+__int64 __fastcall IppAddRemoveSubinterfacesProcessorContext(__int64 a1, unsigned int a2, int a3)
+{
+  __int64 v3; // r15
+  _QWORD *v4; // r14
+  unsigned int v5; // edi
+  _QWORD *i; // rbx
+  void **v8; // rax
+  void *v9; // rcx
+  __int64 v10; // r8
+  _QWORD *v11; // rax
+  _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-38h] BYREF
+
+  v3 = a2;
+  v4 = (_QWORD *)(a1 + 352);
+  memset(&LockHandle, 0, sizeof(LockHandle));
+  v5 = 0;
+  RtlAcquireWriteLockAtDpcLevel(a1 + 296, &LockHandle);
+  for ( i = (_QWORD *)*v4; i != v4; i = (_QWORD *)*i )
+  {
+    if ( a3 )
+    {
+      if ( a3 != 1 )
+      {
+        if ( a3 != 2 )
+        {
+          v5 = -1073741811;
+          break;
+        }
+        v8 = (void **)i[4];
+        v9 = v8[v3];
+        if ( v9 != *v8 )
+        {
+          ExFreePoolWithTag(v9, 0);
+          *(_QWORD *)(i[4] + 8 * v3) = *(_QWORD *)i[4];
+        }
+      }
+    }
+    else if ( *(_QWORD *)(i[4] + 8 * v3) == *(_QWORD *)i[4] )
+    {
+      *(_QWORD *)(i[4] + 8 * v3) = ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x80uLL, 'isPI');
+      v11 = (_QWORD *)i[4];
+      if ( !v11[v3] )
+      {
+        v5 = -1073741670;
+        v11[v3] = *v11;
+        if ( unk_1402339C3 < 0 )
+        {
+          McTemplateK0z_EtwWriteTransfer(
+            MICROSOFT_TCPIP_PROVIDER_Context,
+            &TCPIP_MEMORY_FAILURES,
+            v10,
+            L"subinterface statistics (IPNG)");
+        }
+        break;
+      }
+    }
+  }
+  KeReleaseInStackQueuedSpinLockFromDpcLevel(&LockHandle);
+  return v5;
+}

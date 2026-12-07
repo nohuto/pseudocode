@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??_GADAPTER_RENDER@@QEAAPEAXI@Z
+ * Callers:
+ *     ??1DXGADAPTER@@QEAA@XZ
+ *     ?CreateRenderCore@ADAPTER_RENDER@@SAJPEAVDXGADAPTER@@PEAPEAV1@@Z
+ * Callees:
+ *     ??1ADAPTER_RENDER@@QEAA@XZ
+ *     ??3?$DXGQUOTAALLOCATOR@$0BAA@$0GNGCEDEG@@@SAXPEAX@Z
+ */
+
+ADAPTER_RENDER *__fastcall ADAPTER_RENDER::`scalar deleting destructor'(ADAPTER_RENDER *this)
+{
+  ADAPTER_RENDER::~ADAPTER_RENDER(this);
+  DXGQUOTAALLOCATOR<256,1835156294>::operator delete(this);
+  return this;
+}

@@ -1,0 +1,176 @@
+/*
+ * XREFs of ??$SafeRelease@UIUnknown@@@@YAXPEAPEAUIUnknown@@@Z
+ * Callers:
+ *     ??1CAdvancedDlgEventListener@@UEAA@XZ
+ *     ??1CAppSuggestedLocationsFolder@@EEAA@XZ
+ *     ??1CAppSuggestedLocationsFolderEnum@@EEAA@XZ
+ *     ??1CAssocHandler@@EEAA@XZ
+ *     ??1CAssocHandlerInvoker@@EEAA@XZ
+ *     ??1CAssocListBase@@MEAA@XZ
+ *     ??1CAutoComplete@@MEAA@XZ
+ *     ??1CBackPropSheetPage@@UEAA@XZ
+ *     ??1CBandProxy@@EEAA@XZ
+ *     ??1CBaseShellFolderViewCB@@MEAA@XZ
+ *     ??1CBrowserProgressAggregator@@EEAA@XZ
+ *     ??1CBrowserProgressAggregatorConnector@@EEAA@XZ
+ *     ??1CBurnAudioCDExtension@@EEAA@XZ
+ *     ??1CCategoryEnum@@EEAA@XZ
+ *     ??1CCDBurn@@EEAA@XZ
+ *     ??1CCommandFolder@@EEAA@XZ
+ *     ??1CCommandFolderEnum@@EEAA@XZ
+ *     ??1CCommandModuleSite@@EEAA@XZ
+ *     ??1CCommandStateBase@@MEAA@XZ
+ *     ??1CCommandStoreShimBase@@UEAA@XZ
+ *     ??1CCommonPlaceFolder@@EEAA@XZ
+ *     ??1CConnectionPoint@@QEAA@XZ
+ *     ??1CContextMenuExtensionImpl@@MEAA@XZ
+ *     ??1CCopyAsPathMenu@@EEAA@XZ
+ *     ??1CCopyMoveToItem@@UEAA@XZ
+ *     ??1CCopyMoveToMenu@@EEAA@XZ
+ *     ??1CCtrlMouseWheelHandler@@UEAA@XZ
+ *     ??1CDefView@@EEAA@XZ
+ *     ??1CDefViewPersistHistory@@UEAA@XZ
+ *     ??1CDrivesBackgroundMenuCB@@EEAA@XZ
+ *     ??1CDUIViewFrame@@EEAA@XZ
+ *     ??1CEnumEntry@@IEAA@XZ
+ *     ??1CEnumExplorerCommandOverIContextMenu@@UEAA@XZ
+ *     ??1CEnumIDListBase@@MEAA@XZ
+ *     ??1CEnumNewItemSubCommands@@UEAA@XZ
+ *     ??1CEnumUICommand@@AEAA@XZ
+ *     ??1CExecuteCommandBase@@MEAA@XZ
+ *     ??1CExecuteItem@@QEAA@XZ
+ *     ??1CExeDropTarget@@EEAA@XZ
+ *     ??1CExplorerBrowser@@EEAA@XZ
+ *     ??1CExplorerCommandBase@@MEAA@XZ
+ *     ??1CExtractConstIcon@@AEAA@XZ
+ *     ??1CFilterControl@@EEAA@XZ
+ *     ??1CFolder@@EEAA@XZ
+ *     ??1CFolderInfoTip@@AEAA@XZ
+ *     ??1CFolderItems@@MEAA@XZ
+ *     ??1CFolderItemsMultiLevel@@MEAA@XZ
+ *     ??1CFolderItemVerbs@@EEAA@XZ
+ *     ??1CFolderMenu@@EEAA@XZ
+ *     ??1CFolderOptionsPsx@@EEAA@XZ
+ *     ??1CFSDropTarget@@EEAA@XZ
+ *     ??1CFSDropTargetHelper@@QEAA@XZ
+ *     ??1CIDLDropTarget@@MEAA@XZ
+ *     ??1CIncludeInLibraryContextMenu@@EEAA@XZ
+ *     ??1CISFMenuCallback@@EEAA@XZ
+ *     ??1CItemSetOperations@@EEAA@XZ
+ *     ??1CItemStore@@AEAA@XZ
+ *     ??1CItemStoreFilter@@AEAA@XZ
+ *     ??1CLayoutFolder@@EEAA@XZ
+ *     ??1CLayoutFolderEnum@@EEAA@XZ
+ *     ??1CLibraryBaseRibbonCommand@@MEAA@XZ
+ *     ??1CListViewHost@@EEAA@XZ
+ *     ??1CMCSearchJob@@UEAA@XZ
+ *     ??1CMenuData@@UEAA@XZ
+ *     ??1CMetadataElement@@MEAA@XZ
+ *     ??1CMVPEditControl@@UEAA@XZ
+ *     ??1CNavigationSite@@UEAA@XZ
+ *     ??1CNewItemCommand@@UEAA@XZ
+ *     ??1CNewItemSubCommand@@UEAA@XZ
+ *     ??1CObjectWithSite@@UEAA@XZ
+ *     ??1COpenFileLocationMenu@@EEAA@XZ
+ *     ??1COpenWithExplorerCommandEnumerator@@UEAA@XZ
+ *     ??1COperationStatusTile@@EEAA@XZ
+ *     ??1CProgressDialog@@EEAA@XZ
+ *     ??1CPropertyControlBase@@MEAA@XZ
+ *     ??1CPublishedItemsFolder@@EEAA@XZ
+ *     ??1CRatingsControl@@EEAA@XZ
+ *     ??1CReadingPaneCallback@@UEAA@XZ
+ *     ??1CRefCountedCriticalSection@@AEAA@XZ
+ *     ??1CRegistryVerbsContextMenu@@EEAA@XZ
+ *     ??1CRegTreeOptions@@MEAA@XZ
+ *     ??1CRemovePropertiesDropTarget@@EEAA@XZ
+ *     ??1CResultsMenuCB@@EEAA@XZ
+ *     ??1CRibbonDeleteCommand@@UEAA@XZ
+ *     ??1CRTFPreviewHandler@@AEAA@XZ
+ *     ??1CSendToMenu@@EEAA@XZ
+ *     ??1CSharePointView@@EEAA@XZ
+ *     ??1CShellDispatch@@MEAA@XZ
+ *     ??1CShellFolderSet@@EEAA@XZ
+ *     ??1CShellFolderView@@EEAA@XZ
+ *     ??1CShellMenuCallbackWrapper@@EEAA@XZ
+ *     ??1CShellSearchExt@@MEAA@XZ
+ *     ??1CSimpleUICommand@@MEAA@XZ
+ *     ??1CSplitButton@@UEAA@XZ
+ *     ??1CStaticPropertyControl@@EEAA@XZ
+ *     ??1CTasksFolder@@EEAA@XZ
+ *     ??1CThumbnail@@EEAA@XZ
+ *     ??1CToolBand@@MEAA@XZ
+ *     ??1CTopViewCommand@@EEAA@XZ
+ *     ??1CTopViewSubCommand@@EEAA@XZ
+ *     ??1CTryHarderItem@@MEAA@XZ
+ *     ??1CTypeAheadFramework@@EEAA@XZ
+ *     ??1CUICommand@@MEAA@XZ
+ *     ??1CUICommandObject@@MEAA@XZ
+ *     ??1CUndoRedoCommand@@UEAA@XZ
+ *     ??1CXElementModuleInner@@MEAA@XZ
+ *     ??1CXPContext@@QEAA@XZ
+ *     ??_ECObjectWithSite@@UEAAPEAXI@Z
+ *     ??_GCMenuStaticData@CMenuStaticToolbar@@QEAAPEAXI@Z
+ *     ?_CacheSubActiveBand@CMenuSite@@IEAAXPEAUIUnknown@@@Z
+ *     ?_DestroyView@CDefView@@AEAAJH@Z
+ *     ?_DialogProc@CProgressDialogUI@@AEAAHPEAUHWND__@@I_K_J@Z
+ *     ?_ExecuteItemCommand@@YAXPEAUIUnknown@@PEAUIShellItem@@PEAUHWND__@@PEBG3KAEBUExecuteItemCommandLaunchProperties@@@Z
+ *     ?_ExecutePathWithSite@CAutoPlayDirect@@AEAAJPEBG@Z
+ *     ?_FailGracefully@CXElementModuleInner@@IEAAXPEAVElement@DirectUI@@@Z
+ *     ?_FillDPA@CSFToolbar@@MEAAXK@Z
+ *     ?_FreeListItem@CACLMulti@@KAHPEAX0@Z
+ *     ?_NavigateNotifySuccess@CExplorerBrowser@@AEAAXXZ
+ *     ?_OnRename@CSFToolbar@@IEAAJPEBUtagPOINT@@H@Z
+ *     ?_PropagateOnViewChange@CDefView@@AEAAXKJ@Z
+ *     ?_RemoveBackReferenceCB@CBitBucket@@CAXPEAUIUnknown@@@Z
+ *     ?_StartEnumeration@CShellFolderSet@@AEAAJH@Z
+ *     ?_SwitchView@CExplorerBrowser@@AEAAJPEAUIShellFolder@@PEBU_ITEMIDLIST_ABSOLUTE@@HPEAVTelemetryCorrelationVectorServiceProvider@@@Z
+ *     ?_WndProcBS@CDesktopBrowser@@IEAA_JPEAUHWND__@@I_K_J@Z
+ *     ?CanInvoke@CTravelEntry@@QEAAHPEAUIUnknown@@H@Z
+ *     ?ClearAutoListInit@@YAXPEAUAUTOLISTINIT@@@Z
+ *     ?CreateItem@CFSTransfer@@UEAAJPEBGK_KKAEBU_GUID@@PEAPEAX23@Z
+ *     ?CreateItem@CTransferFallback@@UEAAJPEBGK_KKAEBU_GUID@@PEAPEAX23@Z
+ *     ?Destroy@CExplorerBrowser@@UEAAJXZ
+ *     ?Destroy@CTypeAheadLocalSettings@@SAXAEAUTYPEAHEAD_LOCAL_SETTINGS@@@Z
+ *     ?DestroyFrameWindow@CDUIViewFrame@@UEAAJXZ
+ *     ?DSA_ClearHandlerInfo@@YAHPEAUHANDLERINFO@@PEAX@Z
+ *     ?EndDialog@CProgressDialogUI@@QEAAXXZ
+ *     ?Execute@CExecuteVerbOnProperty@@UEAAJXZ
+ *     ?Execute@COpenDefaultLocationCommand@@UEAAJXZ
+ *     ?Invoke@CTravelEntry@@UEAAJPEAUIUnknown@@@Z
+ *     ?OnDestroy@CAppControlsModuleInner@@UEAAXXZ
+ *     ?OnDestroy@CDisplayElement@@UEAAXXZ
+ *     ?OnDestroy@CEditElement@@UEAAXXZ
+ *     ?OnDestroy@CSaveControlsModuleInner@@UEAAXXZ
+ *     ?Process@CProviderDelay@@UEAAJXZ
+ *     ?Release@CMVQueryEnumFactory@@UEAAKXZ
+ *     ?s_ClearEntry@CItemStore@@CAHPEAUITEMENTRY@@PEAX@Z
+ *     ?s_DoInvokeVerb@@YAKPEAX@Z
+ *     ?SetClient@CBaseBar@@UEAAJPEAUIUnknown@@@Z
+ *     ?SetDeskBarSite@CMenuSite@@UEAAJPEAUIUnknown@@@Z
+ *     ?SetShellView@CDUIViewFrame@@UEAAJPEAUIShellView@@PEAUHWND__@@PEAUIUnknown@@W4SETVIEWFLAGS@@@Z
+ *     ?SetSite@CAppControlsModuleInner@@QEAAJPEAUIUnknown@@@Z
+ *     ?SetSite@CMenuDeskBar@@UEAAJPEAUIUnknown@@@Z
+ *     ?SetSite@CRatingsControl@@UEAAJPEAUIUnknown@@@Z
+ *     ?SetSite@CSaveControlsModuleInner@@QEAAJPEAUIUnknown@@@Z
+ *     ?SetSite@CTrackShellMenu@@UEAAJPEAUIUnknown@@@Z
+ *     ?Unadvise@CConnectionPoint@@UEAAJK@Z
+ *     ?UpdateAutoListInitFromTopViewDesc@@YAJPEAUITopViewDescription@@PEAUIShellItem@@PEAUAUTOLISTINIT@@@Z
+ *     ?v_GetSubMenu@CMenuStaticToolbar@@MEAAJHPEBU_GUID@@AEBU2@PEAPEAX@Z
+ *     _lambda_91be8eede47307d3a23696fb9adad970_::_lambda_invoker_cdecl_
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall SafeRelease<IUnknown>(__int64 *a1)
+{
+  __int64 v1; // rdx
+  __int64 result; // rax
+
+  v1 = *a1;
+  *a1 = 0LL;
+  if ( v1 )
+  {
+    return (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v1 + 16LL))(v1);
+  }
+  return result;
+}

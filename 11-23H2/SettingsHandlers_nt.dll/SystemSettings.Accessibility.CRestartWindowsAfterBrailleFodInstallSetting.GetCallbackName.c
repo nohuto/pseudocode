@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?GetCallbackName@CRestartWindowsAfterBrailleFodInstallSetting@Accessibility@SystemSettings@@UEAAPEBGXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+const unsigned __int16 *__fastcall SystemSettings::Accessibility::CRestartWindowsAfterBrailleFodInstallSetting::GetCallbackName(
+        SystemSettings::Accessibility::CRestartWindowsAfterBrailleFodInstallSetting *this)
+{
+  return L"RestartWindowsAfterBrailleFodInstallHandler";
+}

@@ -1,0 +1,134 @@
+/*
+ * XREFs of ?CopySwitchUserLogonInfoIntoContiguousBuffer@CGlobalStore@@CAKPEAU_SWITCH_USER_LOGON_INFO@1@PEBG1PEAU_MSV1_0_INTERACTIVE_PROFILE@@_K1PEAU_CRED_PROV_CREDENTIAL@@PEAXPEAPEAU21@PEAK@Z
+ * Callers:
+ *     ?DeserializeSwitchUserLogonInfo@CGlobalStore@@SAKPEAEKPEAPEAU_SWITCH_USER_LOGON_INFO@1@@Z
+ *     ?SerializeSwitchUserLogonInfo@CGlobalStore@@SAKPEAU_SWITCH_USER_LOGON_INFO@1@PEAPEAEPEAK@Z
+ *     ?WLGeneric_Unlock_LogonUser_Execute@@YAKPEAU_StateMachineCallContext@@@Z
+ * Callees:
+ *     ?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_WinlogonCorrectnessFixes@@@details@wil@@QEAA_NXZ
+ *     ?GetCredentialBufferStartPointerIfContiguous@CGlobalStore@@CAPEAU_CRED_PROV_CREDENTIAL@@PEAU_SWITCH_USER_LOGON_INFO@1@@Z
+ *     ?GetCredentialContextStartPointerIfContiguous@CGlobalStore@@CAPEAGPEAU_SWITCH_USER_LOGON_INFO@1@@Z
+ *     ?GetLogonSidStringStartPointerIfContiguous@CGlobalStore@@CAPEAGPEAU_SWITCH_USER_LOGON_INFO@1@@Z
+ *     ?GetProfileBufferStartPointerIfContiguous@CGlobalStore@@CAPEAU_MSV1_0_INTERACTIVE_PROFILE@@PEAU_SWITCH_USER_LOGON_INFO@1@@Z
+ *     ?GetRandomTextStartPointerIfContiguous@CGlobalStore@@CAPEAGPEAU_SWITCH_USER_LOGON_INFO@1@@Z
+ *     ?GetSizeSwitchUserLogonInfo@CGlobalStore@@SAKPEAU_SWITCH_USER_LOGON_INFO@1@@Z
+ *     ?UpdateProfileBufferInternalPointers@CGlobalStore@@SAXPEAU_MSV1_0_INTERACTIVE_PROFILE@@_KK@Z
+ *     memcpy_0
+ *     MicrosoftTelemetryAssertTriggeredNoArgs
+ *     WlSecureDesktop_midl_user_allocate
+ *     WPP_SF_
+ */
+
+__int64 __fastcall CGlobalStore::CopySwitchUserLogonInfoIntoContiguousBuffer(
+        struct CGlobalStore::_SWITCH_USER_LOGON_INFO *a1,
+        const unsigned __int16 *a2,
+        const unsigned __int16 *a3,
+        struct _MSV1_0_INTERACTIVE_PROFILE *a4,
+        unsigned __int64 a5,
+        const unsigned __int16 *a6,
+        struct _CRED_PROV_CREDENTIAL *a7,
+        void *a8,
+        struct CGlobalStore::_SWITCH_USER_LOGON_INFO **a9,
+        unsigned int *a10)
+{
+  unsigned int SizeSwitchUserLogonInfo; // r12d
+  _DWORD *v14; // rax
+  _DWORD *v15; // rdi
+  unsigned __int16 *RandomTextStartPointerIfContiguous; // rbx
+  unsigned __int16 *LogonSidStringStartPointerIfContiguous; // rbx
+  struct _MSV1_0_INTERACTIVE_PROFILE *ProfileBufferStartPointerIfContiguous; // rbx
+  char IsEnabled; // al
+  int v21; // ecx
+  unsigned __int16 *CredentialContextStartPointerIfContiguous; // rbx
+  struct _CRED_PROV_CREDENTIAL *CredentialBufferStartPointerIfContiguous; // rax
+  __int64 v24; // rcx
+
+  if ( !*((_DWORD *)a1 + 21)
+    || !a2
+    || !*((_DWORD *)a1 + 24)
+    || !a3
+    || !*((_DWORD *)a1 + 28)
+    || !a4
+    || !*((_DWORD *)a1 + 38)
+    || !a7
+    || !a8
+    || !*((_DWORD *)a7 + 2) )
+  {
+    MicrosoftTelemetryAssertTriggeredNoArgs();
+    return 87LL;
+  }
+  SizeSwitchUserLogonInfo = CGlobalStore::GetSizeSwitchUserLogonInfo(a1);
+  v14 = WlSecureDesktop_midl_user_allocate(SizeSwitchUserLogonInfo);
+  v15 = v14;
+  if ( !v14 )
+  {
+    if ( WPP_GLOBAL_Control != (CMachine *)&WPP_GLOBAL_Control
+      && (*((_BYTE *)WPP_GLOBAL_Control + 28) & 0x40) != 0
+      && *((_BYTE *)WPP_GLOBAL_Control + 25) >= 2u )
+    {
+      WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 2), 0x1Du, (__int64)&WPP_bba41b86eff236b897a2824d2759dac3_Traceguids);
+    }
+    return 8LL;
+  }
+  *v14 = *(_DWORD *)a1;
+  v14[1] = *((_DWORD *)a1 + 1);
+  v14[2] = *((_DWORD *)a1 + 2);
+  v14[3] = *((_DWORD *)a1 + 3);
+  *((_QWORD *)v14 + 2) = *((_QWORD *)a1 + 2);
+  *((_QWORD *)v14 + 3) = *((_QWORD *)a1 + 3);
+  *((_OWORD *)v14 + 2) = *((_OWORD *)a1 + 2);
+  *((_OWORD *)v14 + 3) = *((_OWORD *)a1 + 3);
+  *((_OWORD *)v14 + 4) = *((_OWORD *)a1 + 4);
+  v14[20] = *((_DWORD *)a1 + 20);
+  v14[21] = *((_DWORD *)a1 + 21);
+  RandomTextStartPointerIfContiguous = CGlobalStore::GetRandomTextStartPointerIfContiguous((struct CGlobalStore::_SWITCH_USER_LOGON_INFO *)v14);
+  memcpy_0(RandomTextStartPointerIfContiguous, a2, *((unsigned int *)a1 + 21));
+  *((_QWORD *)v15 + 11) = RandomTextStartPointerIfContiguous;
+  v15[24] = *((_DWORD *)a1 + 24);
+  LogonSidStringStartPointerIfContiguous = CGlobalStore::GetLogonSidStringStartPointerIfContiguous((struct CGlobalStore::_SWITCH_USER_LOGON_INFO *)v15);
+  memcpy_0(LogonSidStringStartPointerIfContiguous, a3, *((unsigned int *)a1 + 24));
+  *((_QWORD *)v15 + 13) = LogonSidStringStartPointerIfContiguous;
+  v15[28] = *((_DWORD *)a1 + 28);
+  ProfileBufferStartPointerIfContiguous = CGlobalStore::GetProfileBufferStartPointerIfContiguous((struct CGlobalStore::_SWITCH_USER_LOGON_INFO *)v15);
+  memcpy_0(ProfileBufferStartPointerIfContiguous, a4, *((unsigned int *)a1 + 28));
+  *((_QWORD *)v15 + 16) = ProfileBufferStartPointerIfContiguous;
+  CGlobalStore::UpdateProfileBufferInternalPointers(ProfileBufferStartPointerIfContiguous, a5);
+  *((_QWORD *)v15 + 15) = *((_QWORD *)v15 + 16);
+  IsEnabled = wil::details::FeatureImpl<__WilFeatureTraits_Feature_WinlogonCorrectnessFixes>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_WinlogonCorrectnessFixes>::GetImpl'::`2'::impl);
+  v21 = *((_DWORD *)a1 + 34);
+  if ( IsEnabled )
+  {
+    if ( v21 && a6 )
+    {
+      goto LABEL_22;
+    }
+LABEL_23:
+    CredentialContextStartPointerIfContiguous = 0LL;
+    v15[34] = 0;
+    goto LABEL_24;
+  }
+  if ( !v21 )
+  {
+    goto LABEL_23;
+  }
+LABEL_22:
+  v15[34] = v21;
+  CredentialContextStartPointerIfContiguous = CGlobalStore::GetCredentialContextStartPointerIfContiguous((struct CGlobalStore::_SWITCH_USER_LOGON_INFO *)v15);
+  memcpy_0(CredentialContextStartPointerIfContiguous, a6, *((unsigned int *)a1 + 34));
+LABEL_24:
+  *((_QWORD *)v15 + 18) = CredentialContextStartPointerIfContiguous;
+  v15[38] = *((_DWORD *)a1 + 38);
+  CredentialBufferStartPointerIfContiguous = CGlobalStore::GetCredentialBufferStartPointerIfContiguous((struct CGlobalStore::_SWITCH_USER_LOGON_INFO *)v15);
+  v24 = -1LL;
+  *(_OWORD *)CredentialBufferStartPointerIfContiguous = *(_OWORD *)a7;
+  *((_QWORD *)v15 + 20) = CredentialBufferStartPointerIfContiguous;
+  if ( (struct _CRED_PROV_CREDENTIAL *)((char *)CredentialBufferStartPointerIfContiguous + 24) >= CredentialBufferStartPointerIfContiguous )
+  {
+    v24 = (__int64)CredentialBufferStartPointerIfContiguous + 24;
+  }
+  *((_QWORD *)CredentialBufferStartPointerIfContiguous + 2) = v24;
+  memcpy_0((void *)v24, a8, *((unsigned int *)a7 + 2));
+  *a9 = (struct CGlobalStore::_SWITCH_USER_LOGON_INFO *)v15;
+  *a10 = SizeSwitchUserLogonInfo;
+  return 0LL;
+}

@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?ProcessRequestFrame@CCaptureRenderTarget@@QEAAJPEAVCResourceTable@@PEBUtagMILCMD_CAPTURERENDERTARGET_REQUESTFRAME@@@Z
+ * Callers:
+ *     ?ProcessMessage@CGlobalComposition@@EEAAJW4MILCMD@@PEBXIPEAVCChannelContext@@PEAVCResourceTable@@@Z
+ * Callees:
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CCaptureRenderTarget::ProcessRequestFrame(
+        CCaptureRenderTarget *this,
+        struct CResourceTable *a2,
+        const struct tagMILCMD_CAPTURERENDERTARGET_REQUESTFRAME *a3)
+{
+  __int64 result; // rax
+
+  (*(void (__fastcall **)(char *, struct CResourceTable *, const struct tagMILCMD_CAPTURERENDERTARGET_REQUESTFRAME *))(*((_QWORD *)this + 12) + 48LL))(
+    (char *)this + 96,
+    a2,
+    a3);
+  result = 0LL;
+  *((_BYTE *)this + 2361) = 1;
+  return result;
+}

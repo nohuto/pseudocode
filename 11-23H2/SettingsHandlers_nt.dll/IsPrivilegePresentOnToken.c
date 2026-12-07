@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?IsPrivilegePresentOnToken@@YA_NPEAXU_LUID@@@Z
+ * Callers:
+ *     ?IsTokenPrivilegeAllowed@@YA_NPEAXU_LUID@@@Z
+ * Callees:
+ *     ??$SHQueryToken@U_TOKEN_PRIVILEGES@@@@YAJPEAXW4_TOKEN_INFORMATION_CLASS@@HPEAPEAU_TOKEN_PRIVILEGES@@@Z
+ */
+
+char __fastcall IsPrivilegePresentOnToken(void *a1, struct _LUID a2, DWORD a3)
+{
+  DWORD LowPart; // ebx
+  char v4; // di
+  __int64 i; // rdx
+  LONG HighPart; // [rsp+3Ch] [rbp+14h]
+  HLOCAL hMem; // [rsp+40h] [rbp+18h] BYREF
+
+  HighPart = a2.HighPart;
+  LowPart = a2.LowPart;
+  v4 = 0;
+  if ( SHQueryToken<_TOKEN_PRIVILEGES>(a1, *(_QWORD *)&a2, a3, &hMem) >= 0 )
+  {
+    for ( i = 0LL; (unsigned int)i < *(_DWORD *)hMem; i = (unsigned int)(i + 1) )
+    {
+      if ( __PAIR64__(HighPart, LowPart) == *(_QWORD *)((char *)hMem + 12 * i + 4) )
+      {
+        v4 = 1;
+        break;
+      }
+      v4 = 0;
+    }
+    LocalFree(hMem);
+  }
+  return v4;
+}

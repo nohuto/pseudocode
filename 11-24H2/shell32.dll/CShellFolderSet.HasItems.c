@@ -1,0 +1,45 @@
+/*
+ * XREFs of ?HasItems@CShellFolderSet@@UEAAJPEAH@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_StartEnumeration@CShellFolderSet@@AEAAJH@Z
+ */
+
+__int64 __fastcall CShellFolderSet::HasItems(CShellFolderSet *this, int *a2)
+{
+  int v2; // eax
+  unsigned int v3; // r8d
+  int *v4; // rax
+  int v5; // ecx
+
+  v2 = *((_DWORD *)this + 20);
+  v3 = 0;
+  if ( v2 )
+  {
+    *a2 = v2 == 1;
+  }
+  else if ( *((_DWORD *)this + 25) )
+  {
+    v4 = (int *)*((_QWORD *)this + 11);
+    if ( v4 )
+    {
+      v5 = *v4;
+    }
+    else
+    {
+      v5 = 0;
+    }
+    *a2 = v5 > 0;
+  }
+  else
+  {
+    *a2 = 1;
+    if ( !*((_DWORD *)this + 24) )
+    {
+      CShellFolderSet::_StartEnumeration((CShellFolderSet *)((char *)this - 16), 1);
+    }
+    return 1;
+  }
+  return v3;
+}

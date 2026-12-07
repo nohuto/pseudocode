@@ -1,0 +1,98 @@
+/*
+ * XREFs of RIMAllocateAsyncInputWorkItem
+ * Callers:
+ *     RIMDeviceClassNotifyUsingAsyncInputWork
+ *     RIMDeviceNotifyUsingAsyncInputWork
+ *     rimQueueHandleAnyPnpRemovePendingDevicesAsyncWorkItem
+ * Callees:
+ *     ?Win32AllocPoolZInitImpl@@YAPEAX_K0K@Z
+ *     GreDeleteFastMutex
+ *     memmove
+ *     MicrosoftTelemetryAssertTriggeredArgsKM
+ */
+
+char *__fastcall RIMAllocateAsyncInputWorkItem(
+        PVOID Object,
+        _QWORD *a2,
+        int a3,
+        _OWORD *a4,
+        _OWORD *a5,
+        PCUNICODE_STRING SourceString,
+        int a7,
+        int a8)
+{
+  char *v12; // rbx
+  PVOID v13; // rax
+  void *v14; // rcx
+  unsigned int v15; // eax
+  PVOID v17; // rax
+  char *v18; // rcx
+
+  v12 = (char *)Win32AllocPoolZInitImpl(256LL, 0x78uLL, 1886417746LL);
+  if ( !v12 )
+  {
+    return v12;
+  }
+  if ( SourceString )
+  {
+    v17 = Win32AllocPoolZInitImpl(256LL, SourceString->MaximumLength, 1886417746LL);
+    *((_QWORD *)v12 + 6) = v17;
+    if ( !v17 )
+    {
+      goto LABEL_19;
+    }
+    *((_WORD *)v12 + 21) = SourceString->MaximumLength;
+    RtlCopyUnicodeString((PUNICODE_STRING)(v12 + 40), SourceString);
+  }
+  if ( a8 == 3 )
+  {
+    v13 = Win32AllocPoolZInitImpl(256LL, a2[40], 1969377874LL);
+    *((_QWORD *)v12 + 13) = v13;
+    v14 = v13;
+    if ( v13 )
+    {
+      v15 = *((_DWORD *)a2 + 80);
+      *((_DWORD *)v12 + 25) = v15;
+      memmove(v14, *(const void **)(a2[67] + 24LL), v15);
+      goto LABEL_6;
+    }
+    v18 = (char *)*((_QWORD *)v12 + 6);
+    if ( v18 )
+    {
+      GreDeleteFastMutex(v18);
+      *((_QWORD *)v12 + 6) = 0LL;
+    }
+LABEL_19:
+    GreDeleteFastMutex(v12);
+    return 0LL;
+  }
+LABEL_6:
+  *((_QWORD *)v12 + 1) = v12;
+  *(_QWORD *)v12 = v12;
+  if ( ObReferenceObjectByPointer(Object, 3u, ExRawInputManagerObjectType, 0) < 0 )
+  {
+    MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 77);
+  }
+  *((_QWORD *)v12 + 3) = Object;
+  if ( a2 )
+  {
+    if ( ObReferenceObjectByPointer(a2, 3u, ExRawInputManagerObjectType, 0) < 0 )
+    {
+      MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 92);
+    }
+    *((_QWORD *)v12 + 7) = a2;
+  }
+  *((_DWORD *)v12 + 24) = a7;
+  *((_DWORD *)v12 + 8) = a3;
+  if ( a4 )
+  {
+    *((_OWORD *)v12 + 4) = *a4;
+  }
+  if ( a5 )
+  {
+    *((_OWORD *)v12 + 5) = *a5;
+  }
+  *((_DWORD *)v12 + 4) = a8;
+  *((_DWORD *)v12 + 28) = 0;
+  return v12;
+}

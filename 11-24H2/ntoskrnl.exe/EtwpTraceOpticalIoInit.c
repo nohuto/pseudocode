@@ -1,0 +1,84 @@
+/*
+ * XREFs of EtwpTraceOpticalIoInit
+ * Callers:
+ *     <none>
+ * Callees:
+ *     __security_check_cookie
+ *     EtwpGetScsiPassThroughCdb
+ *     EtwTraceKernelEvent
+ */
+
+void __fastcall EtwpTraceOpticalIoInit(__int64 a1)
+{
+  char v2; // dl
+  ULONG_PTR *ScsiPassThroughCdb; // rax
+  char v4; // cl
+  __int16 v5; // r9
+  __int64 v6; // rax
+  int v7; // ecx
+  __int64 v8; // [rsp+30h] [rbp-38h] BYREF
+  int v9; // [rsp+38h] [rbp-30h]
+  int v10; // [rsp+3Ch] [rbp-2Ch]
+  __int64 *v11; // [rsp+40h] [rbp-28h] BYREF
+  int v12; // [rsp+48h] [rbp-20h]
+  int v13; // [rsp+4Ch] [rbp-1Ch]
+
+  v10 = 0;
+  v2 = **(_BYTE **)(a1 + 184);
+  if ( v2 == 3 )
+  {
+    goto LABEL_11;
+  }
+  if ( v2 == 4 )
+  {
+    goto LABEL_10;
+  }
+  if ( v2 != 9 )
+  {
+    if ( v2 != 14 )
+    {
+      return;
+    }
+    ScsiPassThroughCdb = EtwpGetScsiPassThroughCdb((IRP *)a1);
+    if ( !ScsiPassThroughCdb )
+    {
+      return;
+    }
+    v4 = *(_BYTE *)ScsiPassThroughCdb;
+    if ( ((*(_BYTE *)ScsiPassThroughCdb - 40) & 0x7F) != 0 )
+    {
+      if ( ((v4 - 42) & 0x7F) != 0 )
+      {
+        if ( v4 != 53 )
+        {
+          return;
+        }
+        goto LABEL_9;
+      }
+LABEL_10:
+      v5 = 315;
+      goto LABEL_12;
+    }
+LABEL_11:
+    v5 = 314;
+    goto LABEL_12;
+  }
+LABEL_9:
+  v5 = 316;
+LABEL_12:
+  v6 = *(_QWORD *)(a1 + 152);
+  v8 = a1;
+  if ( v6 )
+  {
+    v7 = *(_DWORD *)(v6 + 1296);
+  }
+  else
+  {
+    v7 = -1;
+  }
+  v13 = 0;
+  v9 = v7;
+  v11 = &v8;
+  v12 = 12;
+  EtwTraceKernelEvent((char *)&v11, 1u, 0x80000002, v5, 6297859);
+}

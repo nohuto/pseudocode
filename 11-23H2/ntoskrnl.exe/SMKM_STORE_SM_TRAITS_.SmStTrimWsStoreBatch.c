@@ -1,0 +1,202 @@
+/*
+ * XREFs of ?SmStTrimWsStoreBatch@?$SMKM_STORE@USM_TRAITS@@@@SAXPEAU1@PEAKPEAPEAXKKPEA_K@Z
+ * Callers:
+ *     ?SmStTrimWsStore@?$SMKM_STORE@USM_TRAITS@@@@SAJPEAU1@_K@Z
+ * Callees:
+ *     ?SmStUnmapVirtualRegion@?$SMKM_STORE@USM_TRAITS@@@@SAXPEAU1@KKKPEAXK@Z
+ *     ExAcquirePushLockSharedEx
+ *     ExAllocatePool2
+ *     ExFreePoolWithTag
+ *     ExfReleasePushLockShared
+ *     KeAbPostRelease
+ *     KiCheckForKernelApcDelivery
+ *     ZwQueryVirtualMemory
+ *     ZwUnlockVirtualMemory
+ */
+
+void __fastcall SMKM_STORE<SM_TRAITS>::SmStTrimWsStoreBatch(
+        __int64 a1,
+        unsigned int *a2,
+        PVOID *a3,
+        unsigned int a4,
+        int a5,
+        _QWORD *a6)
+{
+  __int64 v6; // r13
+  __int64 v7; // rbx
+  unsigned int *v9; // r15
+  unsigned __int64 *v10; // r12
+  struct _KTHREAD *CurrentThread; // rax
+  bool v12; // zf
+  unsigned int v13; // r14d
+  __int64 v14; // rdi
+  unsigned int v15; // r14d
+  PVOID *Pool2; // rax
+  unsigned int v17; // r13d
+  unsigned int v18; // r10d
+  PVOID *v19; // r9
+  char *v20; // rcx
+  PVOID *v21; // r8
+  __int64 v22; // r11
+  unsigned int v23; // r15d
+  unsigned int v24; // r13d
+  unsigned int v25; // r12d
+  PVOID v26; // rcx
+  _BYTE *v27; // rdx
+  struct _KTHREAD *v28; // rax
+  __int64 v29; // r8
+  __int64 v30; // r9
+  int MemoryInformationLength; // [rsp+20h] [rbp-30h]
+  PVOID BaseAddress; // [rsp+30h] [rbp-20h] BYREF
+  PVOID P; // [rsp+38h] [rbp-18h]
+  ULONG_PTR RegionSize; // [rsp+40h] [rbp-10h] BYREF
+  unsigned __int64 *v35; // [rsp+48h] [rbp-8h]
+
+  v6 = a1;
+  v7 = a4;
+  v9 = a2;
+  BaseAddress = 0LL;
+  v10 = (unsigned __int64 *)(a1 + 6024);
+  v35 = (unsigned __int64 *)(a1 + 6024);
+  if ( _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 6024), 0LL, 17LL) != 17 )
+  {
+    ExfReleasePushLockShared((signed __int64 *)(a1 + 6024));
+  }
+  KeAbPostRelease(v6 + 6024);
+  CurrentThread = KeGetCurrentThread();
+  v12 = CurrentThread->SpecialApcDisable++ == -1;
+  if ( v12 && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)CurrentThread->ApcState.ApcListHead[0].Flink != &CurrentThread->152 )
+  {
+    KiCheckForKernelApcDelivery();
+  }
+  v13 = *(_DWORD *)(v6 + 6208);
+  RegionSize = v13;
+  if ( a6 )
+  {
+    v15 = v13 >> 12;
+    Pool2 = (PVOID *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 16 * v7 * v15, 'qWms');
+    P = Pool2;
+    if ( Pool2 )
+    {
+      v17 = 0;
+      v18 = 0;
+      if ( (_DWORD)v7 )
+      {
+        v19 = a3;
+        do
+        {
+          v20 = (char *)*v19;
+          ++v18;
+          BaseAddress = *v19;
+          if ( v17 < v15 * v18 )
+          {
+            v21 = &Pool2[2 * v17];
+            v22 = v15 * v18 - v17;
+            v17 = v15 * v18;
+            do
+            {
+              *v21 = v20;
+              v21 += 2;
+              v20 = (char *)BaseAddress + 4096;
+              BaseAddress = (char *)BaseAddress + 4096;
+              --v22;
+            }
+            while ( v22 );
+          }
+          ++v19;
+        }
+        while ( v18 < (unsigned int)v7 );
+        v10 = v35;
+      }
+      if ( ZwQueryVirtualMemory(
+             (HANDLE)0xFFFFFFFFFFFFFFFFLL,
+             *Pool2,
+             (MEMORY_INFORMATION_CLASS)4,
+             Pool2,
+             16 * v7 * v15,
+             0LL) >= 0 )
+      {
+        v23 = 0;
+        v24 = 0;
+        if ( (_DWORD)v7 )
+        {
+          v25 = v15;
+          do
+          {
+            v26 = 0LL;
+            BaseAddress = 0LL;
+            if ( v23 < v25 )
+            {
+              v27 = P;
+              do
+              {
+                if ( (v27[16 * v23 + 8] & 1) != 0 )
+                {
+                  v12 = (*a6)-- == 1LL;
+                  v26 = *a3;
+                  BaseAddress = *a3;
+                  if ( v12 )
+                  {
+                    break;
+                  }
+                }
+                ++v23;
+              }
+              while ( v23 < v25 );
+              v7 = a4;
+              if ( v26 )
+              {
+                ZwUnlockVirtualMemory((HANDLE)0xFFFFFFFFFFFFFFFFLL, &BaseAddress, &RegionSize, 1u);
+              }
+            }
+            if ( !*a6 )
+            {
+              break;
+            }
+            ++v24;
+            v25 += v15;
+            ++a3;
+          }
+          while ( v24 < (unsigned int)v7 );
+          v10 = v35;
+        }
+      }
+      else
+      {
+        *a6 = 0LL;
+      }
+      ExFreePoolWithTag(P, 0);
+      v6 = a1;
+    }
+    else
+    {
+      *a6 = 0LL;
+    }
+    v9 = a2;
+  }
+  else if ( (_DWORD)v7 )
+  {
+    v14 = v7;
+    do
+    {
+      BaseAddress = *a3;
+      ZwUnlockVirtualMemory((HANDLE)0xFFFFFFFFFFFFFFFFLL, &BaseAddress, &RegionSize, 1u);
+      ++a3;
+      --v14;
+    }
+    while ( v14 );
+    v10 = (unsigned __int64 *)(v6 + 6024);
+  }
+  v28 = KeGetCurrentThread();
+  --v28->SpecialApcDisable;
+  ExAcquirePushLockSharedEx(v10, 0);
+  if ( (_DWORD)v7 )
+  {
+    do
+    {
+      SMKM_STORE<SM_TRAITS>::SmStUnmapVirtualRegion(v6, *v9++, v29, v30, MemoryInformationLength, 2u);
+      --v7;
+    }
+    while ( v7 );
+  }
+}

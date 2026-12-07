@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?StDmIsCurrentRegion@?$ST_STORE@USM_TRAITS@@@@SAKPEAU_ST_DATA_MGR@1@K@Z
+ * Callers:
+ *     ?StDmDeviceIoCompletion@?$ST_STORE@USM_TRAITS@@@@SAJPEAU_ST_DATA_MGR@1@PEAU_ST_WORK_ITEM@1@@Z
+ *     ?StDmLazyRegionsWorker@?$ST_STORE@USM_TRAITS@@@@SAJPEAU_ST_DATA_MGR@1@KPEAU_ST_WORK_ITEM@1@@Z
+ *     ?StDmRegionRemove@?$ST_STORE@USM_TRAITS@@@@SAJPEAU_ST_DATA_MGR@1@PEAK@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall ST_STORE<SM_TRAITS>::StDmIsCurrentRegion(__int64 a1, unsigned int a2)
+{
+  unsigned int v2; // r8d
+
+  v2 = 0;
+  if ( !*(_BYTE *)(a1 + 776) )
+  {
+    v2 = *(unsigned __int16 *)(*(_QWORD *)(a1 + 1416) + 2LL * a2) >> 13;
+  }
+  if ( a2 != *(_DWORD *)(a1 + 16LL * v2 + 1640) )
+  {
+    return 8;
+  }
+  return v2;
+}

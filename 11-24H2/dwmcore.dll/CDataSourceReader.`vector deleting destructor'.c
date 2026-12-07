@@ -1,0 +1,26 @@
+/*
+ * XREFs of ??_ECDataSourceReader@@UEAAPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1CDataSourceReader@@UEAA@XZ
+ *     ??3@YAXPEAX@Z
+ *     ?FinalRelease@?$CMILRefCountBaseT@VIUnknownWeakRef@@VCMilObjectDeleter@@@@MEAAXXZ
+ */
+
+CDataSourceReader *__fastcall CDataSourceReader::`vector deleting destructor'(CDataSourceReader *this, char a2)
+{
+  CDataSourceReader::~CDataSourceReader(this);
+  if ( (a2 & 1) != 0 )
+  {
+    if ( (a2 & 4) != 0 )
+    {
+      CMILRefCountBaseT<IUnknownWeakRef,CMilObjectDeleter>::FinalRelease((__int64)this, 96LL);
+    }
+    else
+    {
+      operator delete(this);
+    }
+  }
+  return this;
+}

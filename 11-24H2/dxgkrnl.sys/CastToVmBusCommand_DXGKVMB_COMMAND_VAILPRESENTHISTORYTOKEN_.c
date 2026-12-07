@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??$CastToVmBusCommand@UDXGKVMB_COMMAND_VAILPRESENTHISTORYTOKEN@@@@YAPEAUDXGKVMB_COMMAND_VAILPRESENTHISTORYTOKEN@@PEAUDXGADAPTER_VMBUS_PACKET@@@Z
+ * Callers:
+ *     ?VmBusSubmitVailPresentHistoryToken@DXG_HOST_VIRTUALGPU_VMBUS@@SAEPEAUDXGADAPTER_VMBUS_PACKET@@@Z
+ * Callees:
+ *     ?LogPacketLengthError@@YAXPEAUDXGADAPTER_VMBUS_PACKET@@_K@Z
+ */
+
+__int64 __fastcall CastToVmBusCommand<DXGKVMB_COMMAND_VAILPRESENTHISTORYTOKEN>(__int64 a1)
+{
+  if ( *(_DWORD *)(a1 + 144) >= 0x488u )
+  {
+    return *(_QWORD *)(a1 + 136);
+  }
+  LogPacketLengthError((struct DXGADAPTER_VMBUS_PACKET *)a1, 1160LL);
+  return 0LL;
+}

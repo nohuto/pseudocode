@@ -1,0 +1,116 @@
+/*
+ * XREFs of RtlpReferenceCurrentDirectory
+ * Callers:
+ *     RtlGetCurrentDirectory_U
+ *     RtlGetFullPathName_Ustr
+ *     RtlpCheckForSameCurdir
+ *     RtlpDosPathNameToRelativeNtPathName
+ * Callees:
+ *     NtClose
+ *     RtlEnterCriticalSection
+ *     RtlFreeHeap
+ *     RtlLeaveCriticalSection
+ *     RtlpCreateNewDirectoryReference
+ *     RtlpResetDriveEnvironment
+ *     ZwFsControlFile
+ */
+
+unsigned __int16 *__fastcall RtlpReferenceCurrentDirectory(char a1)
+{
+  unsigned __int16 *v2; // rbx
+  int v3; // esi
+  NTSTATUS v5; // eax
+  char v6; // bp
+  __int64 v7; // rdx
+  PVOID v8; // rdi
+  _RTL_USER_PROCESS_PARAMETERS *ProcessParameters; // rsi
+  volatile signed __int32 *v10; // rcx
+  const void *v11[2]; // [rsp+50h] [rbp-48h] BYREF
+  _IO_STATUS_BLOCK IoStatusBlock; // [rsp+60h] [rbp-38h] BYREF
+  PVOID BaseAddress; // [rsp+A8h] [rbp+10h] BYREF
+
+  while ( 1 )
+  {
+    RtlEnterCriticalSection(&FastPebLock);
+    v2 = (unsigned __int16 *)RtlpCurDirRef;
+    if ( !RtlpCurDirRef )
+    {
+      return 0LL;
+    }
+    _InterlockedIncrement((volatile signed __int32 *)RtlpCurDirRef);
+    v3 = *((_DWORD *)v2 + 4);
+    RtlLeaveCriticalSection(&FastPebLock);
+    if ( !a1 || (v2[20] & 1) == 0 && SharedUserData.DismountCount == v3 )
+    {
+      return v2;
+    }
+    v5 = ZwFsControlFile(*((HANDLE *)v2 + 1), 0LL, 0LL, 0LL, &IoStatusBlock, 0x90028u, 0LL, 0, 0LL, 0);
+    if ( v5 >= 0 )
+    {
+      if ( (v2[20] & 1) == 0 )
+      {
+        RtlEnterCriticalSection(&FastPebLock);
+        *((_DWORD *)v2 + 4) = SharedUserData.DismountCount;
+        RtlLeaveCriticalSection(&FastPebLock);
+      }
+      return v2;
+    }
+    if ( v5 != STATUS_WRONG_VOLUME && v5 != STATUS_VOLUME_DISMOUNTED )
+    {
+      return v2;
+    }
+    v6 = 0;
+    if ( (int)RtlpCreateNewDirectoryReference((const void **)v2 + 3, v2[13], &BaseAddress) < 0 )
+    {
+      v7 = v2[13];
+      v11[1] = *((const void **)v2 + 4);
+      LOWORD(v11[0]) = 6;
+      if ( (int)RtlpCreateNewDirectoryReference(v11, v7, &BaseAddress) < 0 )
+      {
+        return v2;
+      }
+      v6 = 1;
+    }
+    v8 = BaseAddress;
+    ProcessParameters = NtCurrentPeb()->ProcessParameters;
+    *(_DWORD *)BaseAddress = 2;
+    RtlEnterCriticalSection(&FastPebLock);
+    if ( RtlpCurDirRef == v2 )
+    {
+      break;
+    }
+    RtlLeaveCriticalSection(&FastPebLock);
+    if ( _InterlockedExchangeAdd((volatile signed __int32 *)v2, 0xFFFFFFFF) == 1 )
+    {
+      NtClose(*((HANDLE *)v2 + 1));
+      RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, v2);
+    }
+    v10 = (volatile signed __int32 *)BaseAddress;
+    *(_DWORD *)BaseAddress = 1;
+    if ( _InterlockedExchangeAdd(v10, 0xFFFFFFFF) == 1 )
+    {
+      NtClose(*((HANDLE *)BaseAddress + 1));
+      RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, BaseAddress);
+    }
+  }
+  RtlpCurDirRef = v8;
+  ProcessParameters->CurrentDirectory.DosPath.Length = *((_WORD *)v8 + 12);
+  ProcessParameters->CurrentDirectory.DosPath.Buffer = (wchar_t *)*((_QWORD *)v8 + 4);
+  ProcessParameters->CurrentDirectory.Handle = (void *)*((_QWORD *)v8 + 1);
+  if ( v6 )
+  {
+    RtlpResetDriveEnvironment(**((_WORD **)v2 + 4));
+  }
+  RtlLeaveCriticalSection(&FastPebLock);
+  if ( _InterlockedExchangeAdd((volatile signed __int32 *)v2, 0xFFFFFFFF) == 1 )
+  {
+    NtClose(*((HANDLE *)v2 + 1));
+    RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, v2);
+  }
+  if ( _InterlockedExchangeAdd((volatile signed __int32 *)v2, 0xFFFFFFFF) == 1 )
+  {
+    NtClose(*((HANDLE *)v2 + 1));
+    RtlFreeHeap(NtCurrentPeb()->ProcessHeap, 0, v2);
+  }
+  return (unsigned __int16 *)BaseAddress;
+}

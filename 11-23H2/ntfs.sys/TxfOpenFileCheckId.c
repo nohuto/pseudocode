@@ -1,0 +1,254 @@
+/*
+ * XREFs of TxfOpenFileCheckId
+ * Callers:
+ *     TxfAddRemoveLinkOnAbortRecovery
+ *     TxfCLRAndUndoWriteFile
+ *     TxfDoSetShortNameWork
+ *     TxfOpenFileCheckId
+ *     TxfOpenFileCheckIdNoncached
+ *     TxfRebuildNamespaceIsolationDuringRecovery
+ *     TxfRedoAddTxfFileId
+ *     TxfRedoCreateAttr
+ *     TxfRedoCreateBackupFile
+ *     TxfRedoCreateNewFile
+ *     TxfRedoModifySecurityFile
+ *     TxfRedoMoveAttr
+ *     TxfRedoRemoveAttr
+ *     TxfRedoRenameStream
+ *     TxfRedoUndoFcbInfoUpdateFile
+ *     TxfRedoUndoFileRename
+ *     TxfRedoWriteFile
+ *     TxfRedoZeroUserRange
+ *     TxfTransSetAttrSizes
+ *     TxfUndoAddTxfFileId
+ *     TxfUndoCreateAttr
+ *     TxfUndoCreateBackupFile
+ *     TxfUndoModifySecurityFile
+ *     TxfUndoMoveAttr
+ *     TxfUndoRenameStream
+ *     TxfUndoTempBitChangeFile
+ * Callees:
+ *     __security_check_cookie
+ *     memmove
+ *     NtfsStatusTraceAndDebugInternal
+ *     TxfFindCachedHandleInTree
+ *     TxfOpenFileCheckId
+ *     TxfOpenFileCheckIdNoncached
+ *     TxfOpenNamedAttribute
+ */
+
+__int64 __fastcall TxfOpenFileCheckId(
+        _LIST_ENTRY *a1,
+        PRTL_AVL_TABLE *a2,
+        __int64 a3,
+        __int64 *a4,
+        unsigned __int16 *a5,
+        int a6,
+        char a7,
+        _BYTE *a8,
+        _QWORD *a9,
+        _QWORD *a10)
+{
+  __int64 v10; // r11
+  _LIST_ENTRY *v12; // r10
+  NTSTATUS v13; // ebx
+  int v14; // r15d
+  unsigned __int16 v15; // si
+  void *v16; // r14
+  __int128 *CachedHandleInTree; // rdi
+  BOOLEAN v18; // al
+  __int16 v19; // r9
+  _LIST_ENTRY *v20; // rsi
+  NTSTATUS v21; // eax
+  NTSTATUS v22; // ebx
+  BOOLEAN v24[4]; // [rsp+50h] [rbp-E8h] BYREF
+  NTSTATUS Status; // [rsp+54h] [rbp-E4h]
+  int v26[2]; // [rsp+60h] [rbp-D8h]
+  int v27[2]; // [rsp+68h] [rbp-D0h] BYREF
+  int v28[2]; // [rsp+70h] [rbp-C8h]
+  __int64 v29; // [rsp+78h] [rbp-C0h]
+  __int128 *v30; // [rsp+80h] [rbp-B8h]
+  _QWORD v31[2]; // [rsp+88h] [rbp-B0h] BYREF
+  _QWORD *v32; // [rsp+98h] [rbp-A0h]
+  _QWORD *v33; // [rsp+A0h] [rbp-98h]
+  __int128 v34; // [rsp+A8h] [rbp-90h] BYREF
+  __int128 v35; // [rsp+B8h] [rbp-80h] BYREF
+  _OWORD Buffer[2]; // [rsp+C8h] [rbp-70h] BYREF
+  __int64 v37; // [rsp+E8h] [rbp-50h]
+
+  v10 = (__int64)a4;
+  *(_QWORD *)v28 = a4;
+  v29 = a3;
+  v12 = a1;
+  *(_QWORD *)v26 = a1;
+  v31[1] = a2;
+  v32 = a9;
+  v33 = a10;
+  memset(Buffer, 0, sizeof(Buffer));
+  v37 = 0LL;
+  v34 = 0LL;
+  v35 = 0LL;
+  v24[0] = 0;
+  v13 = 0;
+  Status = 0;
+  v31[0] = 0LL;
+  *(_QWORD *)v27 = 0LL;
+  if ( a8 )
+  {
+    *a8 = 0;
+  }
+  v14 = 8;
+  if ( (a6 & 1) == 0 )
+  {
+    v14 = a6;
+  }
+  if ( a5 && (v15 = *a5) != 0 )
+  {
+    v16 = (void *)(a3 + a5[1]);
+  }
+  else
+  {
+    v16 = 0LL;
+    v15 = 0;
+  }
+  *a9 = 0LL;
+  if ( a10 )
+  {
+    *a10 = 0LL;
+  }
+  if ( (v14 & 6) != 0 )
+  {
+    CachedHandleInTree = (__int128 *)TxfFindCachedHandleInTree((__int64)a10, a2, a4, (__int64)v16, v15, Buffer, v24);
+    v30 = CachedHandleInTree;
+    v18 = v24[0];
+    v12 = *(_LIST_ENTRY **)v26;
+    a3 = v29;
+    v10 = *(_QWORD *)v28;
+  }
+  else
+  {
+    v18 = 1;
+    v24[0] = 1;
+    CachedHandleInTree = &v34;
+    v30 = &v34;
+  }
+  if ( !v18 )
+  {
+LABEL_40:
+    if ( v13 < 0 )
+    {
+      return (unsigned int)v13;
+    }
+    goto LABEL_41;
+  }
+  *((_WORD *)CachedHandleInTree + 12) &= ~0x80u;
+  if ( v15 )
+  {
+    if ( CachedHandleInTree != &v34 )
+    {
+      memmove((char *)CachedHandleInTree + 28, v16, 2LL * v15);
+    }
+    v13 = TxfOpenFileCheckId(v26[0], (_DWORD)a2, v29, v28[0], 0LL, 2, a7, 0LL, (__int64)v31, (__int64)v27);
+    Status = v13;
+    if ( v13 >= 0 )
+    {
+      v19 = v15;
+      v20 = *(_LIST_ENTRY **)v26;
+      v21 = TxfOpenNamedAttribute(
+              *(_LIST_ENTRY **)v26,
+              *(__int64 *)v27,
+              (WCHAR *)v16,
+              v19,
+              (HANDLE *)CachedHandleInTree + 1,
+              (PVOID *)CachedHandleInTree + 2);
+      v13 = v21;
+      Status = v21;
+      if ( v21 < 0 )
+      {
+        if ( a8 )
+        {
+          if ( v21 != STATUS_OBJECT_PATH_NOT_FOUND && v21 != STATUS_OBJECT_NAME_NOT_FOUND )
+          {
+            v22 = Status;
+            if ( NtfsStatusDebugFlags
+              && (unsigned int)Status < 0xFFFFFFED
+              && Status != STATUS_MORE_PROCESSING_REQUIRED
+              && Status != STATUS_END_OF_FILE
+              && (unsigned int)(Status + 2147483643) > 1
+              && Status != STATUS_CANT_WAIT )
+            {
+              NtfsStatusTraceAndDebugInternal(v20, Status, 0x270468u);
+            }
+            ExRaiseStatus(v22);
+          }
+          RtlDeleteElementGenericTableAvl(a2[27], Buffer);
+          CachedHandleInTree = &v34;
+          v30 = &v34;
+          v34 = 0LL;
+          v35 = 0LL;
+          if ( (v14 & 3) == 2 )
+          {
+            *a8 = 1;
+            *((_QWORD *)&v34 + 1) = v31[0];
+            *(_QWORD *)&v35 = *(_QWORD *)v27;
+            v13 = 0;
+            Status = 0;
+          }
+          else
+          {
+            v13 = TxfOpenFileCheckId(
+                    (_DWORD)v20,
+                    (_DWORD)a2,
+                    v29,
+                    v28[0],
+                    0LL,
+                    v14,
+                    0,
+                    0LL,
+                    (__int64)&v34 + 8,
+                    (__int64)&v35);
+            Status = v13;
+            if ( v13 >= 0 )
+            {
+              *a8 = 1;
+            }
+          }
+        }
+      }
+    }
+  }
+  else
+  {
+    v13 = TxfOpenFileCheckIdNoncached(
+            v12,
+            (__int64 *)a2,
+            a3,
+            v10,
+            a7,
+            (HANDLE *)CachedHandleInTree + 1,
+            (PVOID *)CachedHandleInTree + 2);
+    Status = v13;
+    if ( v13 >= 0 )
+    {
+      *((_WORD *)CachedHandleInTree + 12) = (*(_DWORD *)(*(_QWORD *)(*(_QWORD *)(*((_QWORD *)CachedHandleInTree + 2)
+                                                                               + 24LL)
+                                                                   + 176LL)
+                                                       + 176LL) & 0x10000000) != 0;
+    }
+  }
+  if ( v13 < 0 )
+  {
+    if ( CachedHandleInTree != &v34 )
+    {
+      RtlDeleteElementGenericTableAvl(a2[27], Buffer);
+    }
+    goto LABEL_40;
+  }
+LABEL_41:
+  *v32 = *((_QWORD *)CachedHandleInTree + 1);
+  if ( v33 )
+  {
+    *v33 = *((_QWORD *)CachedHandleInTree + 2);
+  }
+  return (unsigned int)v13;
+}

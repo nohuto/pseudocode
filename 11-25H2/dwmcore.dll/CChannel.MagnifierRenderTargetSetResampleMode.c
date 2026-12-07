@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?MagnifierRenderTargetSetResampleMode@CChannel@@UEAAJIW4Enum@CompositionResampleMode@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0CChannelLock@CChannel@@QEAA@PEAV1@@Z
+ *     ?CheckHandle@CChannel@@AEAAXIW4MIL_RESOURCE_TYPE@@@Z
+ *     ?SendCommand@CChannel@@QEAAJPEAXI@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CChannel::MagnifierRenderTargetSetResampleMode(struct CChannel *a1, unsigned int a2, int a3)
+{
+  unsigned int v6; // ebx
+  _DWORD v8[4]; // [rsp+20h] [rbp-28h] BYREF
+  _BYTE v9[8]; // [rsp+30h] [rbp-18h] BYREF
+  __int64 v10; // [rsp+38h] [rbp-10h]
+
+  CChannel::CChannelLock::CChannelLock((CChannel::CChannelLock *)v9, a1);
+  CChannel::CheckHandle((__int64)a1, a2, 102);
+  v8[0] = 243;
+  v8[1] = a2;
+  v8[2] = a3;
+  v6 = CChannel::SendCommand((void ***)a1, v8, 0xCu);
+  (*(void (__fastcall **)(__int64))(*(_QWORD *)v10 + 80LL))(v10);
+  return v6;
+}

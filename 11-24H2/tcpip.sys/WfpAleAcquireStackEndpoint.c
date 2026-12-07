@@ -1,0 +1,72 @@
+/*
+ * XREFs of WfpAleAcquireStackEndpoint
+ * Callers:
+ *     WfpAleEnumEndpoints
+ *     WfpAlepAuthorizeSendSecureCompletion
+ *     WfpReinjectTunnelPacketTL
+ * Callees:
+ *     AleAcquireEndpointLockEx
+ *     AleReleaseEndpointLock
+ *     InetInspectReferenceEndpoint
+ */
+
+volatile signed __int64 *__fastcall WfpAleAcquireStackEndpoint(_DWORD *SpinLock, int *a2)
+{
+  PKSPIN_LOCK v2; // rbp
+  volatile signed __int64 *v6; // rdi
+  int v7; // ebx
+  int v8; // eax
+  _KLOCK_QUEUE_HANDLE LockHandle; // [rsp+20h] [rbp-38h] BYREF
+
+  v2 = (PKSPIN_LOCK)(SpinLock + 32);
+  memset(&LockHandle, 0, sizeof(LockHandle));
+  if ( (SpinLock[32] & 1) == 0 )
+  {
+    return 0LL;
+  }
+  v6 = (volatile signed __int64 *)*((_QWORD *)SpinLock + 44);
+  if ( (SpinLock[12] & 0x10) != 0 )
+  {
+    v7 = 5;
+  }
+  else
+  {
+    v8 = SpinLock[10];
+    if ( v8 == 6 )
+    {
+      if ( v6 )
+      {
+        v7 = 3;
+        goto LABEL_8;
+      }
+      v7 = 2;
+      v6 = *(volatile signed __int64 **)(*((_QWORD *)SpinLock + 68) + 352LL);
+    }
+    else
+    {
+      v7 = 0;
+      if ( v8 == 17 )
+      {
+        v7 = 4;
+      }
+    }
+  }
+  if ( !v6 )
+  {
+    *a2 = v7;
+    return (volatile signed __int64 *)-1LL;
+  }
+LABEL_8:
+  AleAcquireEndpointLockEx((PKSPIN_LOCK)SpinLock, &LockHandle, (__int64)"WfpAleAcquireStackEndpoint");
+  if ( (*(_DWORD *)v2 & 1) != 0 )
+  {
+    InetInspectReferenceEndpoint(v6, v7);
+    *a2 = v7;
+  }
+  else
+  {
+    v6 = 0LL;
+  }
+  AleReleaseEndpointLock((__int64)SpinLock, &LockHandle);
+  return v6;
+}

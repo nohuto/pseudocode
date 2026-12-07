@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?WindowHasCompositionTarget@@YAHPEAUtagWND@@K@Z
+ * Callers:
+ *     ?TestWindowForCompositionTarget@@YAJPEAUHWND__@@K@Z
+ * Callees:
+ *     _GetProp
+ */
+
+__int64 __fastcall WindowHasCompositionTarget(struct tagWND *a1, int a2)
+{
+  __int64 v2; // rsi
+  __int64 UserSessionState; // rax
+  unsigned int v5; // edi
+  __int64 Prop; // rax
+
+  v2 = a2;
+  UserSessionState = W32GetUserSessionState(a1);
+  v5 = 1;
+  Prop = GetProp((__int64)a1, *(unsigned __int16 *)(UserSessionState + 43442), 1u);
+  if ( !Prop || !*(_QWORD *)(Prop + 16 * v2 + 24) )
+  {
+    return 0;
+  }
+  return v5;
+}

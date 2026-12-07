@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?BringToFocus@DesktopSingleViewShellExperiencePersonality@@UEAAJXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?WindowFromViewWrapper@ExperienceManagerUtils@@YAPEAUHWND__@@PEAUIViewWrapper@ViewManagerInterop@Shell@Internal@Windows@@@Z
+ */
+
+__int64 __fastcall DesktopSingleViewShellExperiencePersonality::BringToFocus(
+        DesktopSingleViewShellExperiencePersonality *this,
+        struct Windows::Internal::Shell::ViewManagerInterop::IViewWrapper *a2)
+{
+  HWND v2; // rax
+
+  v2 = (HWND)ExperienceManagerUtils::WindowFromViewWrapper(
+               *(__int64 (__fastcall ****)(__int64, int *, __int64))(*((_QWORD *)this + 1) + 24LL),
+               a2);
+  SetFocus(v2);
+  return 0LL;
+}

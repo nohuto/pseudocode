@@ -1,0 +1,33 @@
+/*
+ * XREFs of GetData
+ * Callers:
+ *     <none>
+ * Callees:
+ *     MicrosoftTelemetryAssertTriggeredArgsKM
+ */
+
+__int64 GetData()
+{
+  __int64 v0; // rdx
+  __int64 v1; // rcx
+  __int64 result; // rax
+  __int64 v3; // [rsp+48h] [rbp+10h] BYREF
+
+  v3 = 0LL;
+  if ( (int)PsTlsGetValue(0LL, (__int64)&v3) < 0 )
+  {
+    MicrosoftTelemetryAssertTriggeredArgsKM("IXPTelAssert", 0x20000, 1192);
+    goto LABEL_5;
+  }
+  result = v3;
+  if ( !v3 )
+  {
+    if ( PsGetCurrentThreadWin32Thread(v1, v0) )
+    {
+LABEL_5:
+      KeBugCheckEx(0x164u, 0x2CuLL, 0LL, 0LL, 0LL);
+    }
+    return v3;
+  }
+  return result;
+}

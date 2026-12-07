@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??_G_Task_impl_base@details@Concurrency@@UEAAPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1_Task_impl_base@details@Concurrency@@UEAA@XZ
+ */
+
+Concurrency::details::_Task_impl_base *__fastcall Concurrency::details::_Task_impl_base::`scalar deleting destructor'(
+        Concurrency::details::_Task_impl_base *this,
+        char a2)
+{
+  Concurrency::details::_Task_impl_base::~_Task_impl_base(this);
+  if ( (a2 & 1) != 0 )
+  {
+    operator delete((__int64)this);
+  }
+  return this;
+}

@@ -1,0 +1,27 @@
+/*
+ * XREFs of AcpiKsrCallback
+ * Callers:
+ *     <none>
+ * Callees:
+ *     AcpiKsrPreparePersistentContext
+ */
+
+void __fastcall AcpiKsrCallback(PVOID CallbackContext, PVOID Argument1, PVOID Argument2)
+{
+  int v3; // eax
+
+  if ( Argument1 )
+  {
+    if ( Argument1 == (PVOID)1 )
+    {
+      KsrFreePersistedMemory((__int64)&GUID_ACPI_KSR_CONTEXT, 0LL);
+      AcpiKsrInProgress = 0;
+    }
+  }
+  else
+  {
+    v3 = AcpiKsrPreparePersistentContext();
+    AcpiKsrInProgress = 1;
+    AcpiKsrUseFallback = v3 < 0;
+  }
+}

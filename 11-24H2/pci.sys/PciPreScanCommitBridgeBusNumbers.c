@@ -1,0 +1,33 @@
+/*
+ * XREFs of PciPreScanCommitBridgeBusNumbers
+ * Callers:
+ *     <none>
+ * Callees:
+ *     PciWriteBusNumsRaw
+ */
+
+__int64 __fastcall PciPreScanCommitBridgeBusNumbers(__int64 a1, __int64 a2, __int64 a3)
+{
+  __int64 result; // rax
+  unsigned __int8 v4; // r9
+
+  result = 0LL;
+  if ( !*(_BYTE *)(a1 + 120) )
+  {
+    if ( *(_QWORD *)(a1 + 40) )
+    {
+      v4 = *(_BYTE *)(a1 + 62);
+      if ( v4 || *(_BYTE *)(a1 + 63) || *(_BYTE *)(a1 + 64) )
+      {
+        return PciWriteBusNumsRaw(
+                 a3,
+                 *(_DWORD *)(a1 + 68),
+                 *(_DWORD *)(a1 + 52),
+                 v4,
+                 *(_BYTE *)(a1 + 63),
+                 *(_BYTE *)(a1 + 64));
+      }
+    }
+  }
+  return result;
+}

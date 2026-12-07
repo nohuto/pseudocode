@@ -1,0 +1,40 @@
+/*
+ * XREFs of IppInspectLookupNlClientFlags
+ * Callers:
+ *     WfpAlepAuthorizeSendSecureCompletion
+ *     WfpReinjectTunnelPacketTL
+ * Callees:
+ *     <none>
+ */
+
+char __fastcall IppInspectLookupNlClientFlags(int a1, unsigned int a2, char a3)
+{
+  unsigned int v3; // eax
+  _QWORD *v4; // rdx
+  __int64 v5; // rax
+
+  v3 = 257;
+  if ( !a3 )
+  {
+    v3 = a2;
+  }
+  if ( v3 > 0x104 )
+  {
+    return 0;
+  }
+  _mm_lfence();
+  v4 = &unk_14021ABD0;
+  if ( a1 )
+  {
+    v4 = &unk_1402215D0;
+  }
+  v5 = v4[9 * (int)v3];
+  if ( v5 )
+  {
+    return *(_BYTE *)(*(_QWORD *)(v5 + 40) + 14LL);
+  }
+  else
+  {
+    return 0;
+  }
+}

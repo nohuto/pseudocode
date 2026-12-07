@@ -1,0 +1,39 @@
+/*
+ * XREFs of IppStartNlp
+ * Callers:
+ *     <none>
+ * Callees:
+ *     IppInitializeLockedList
+ *     WPP_SF_sd
+ */
+
+__int64 __fastcall IppStartNlp(__int64 a1)
+{
+  NTSTATUS v2; // edi
+  NTSTATUS v4; // [rsp+20h] [rbp-18h]
+
+  IppInitializeLockedList(a1 + 464);
+  v2 = NmrRegisterProvider((PNPI_PROVIDER_CHARACTERISTICS)(a1 + 376), (PVOID)(a1 + 376), (PHANDLE)(a1 + 448));
+  if ( v2 >= 0 )
+  {
+    _InterlockedIncrement(&IpngpReferenceCount);
+    _InterlockedIncrement((volatile signed __int32 *)(a1 + 19860));
+    return 0LL;
+  }
+  else
+  {
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && WPP_GLOBAL_Control->Level >= 3u
+      && (WPP_GLOBAL_Control->Flags[0] & 0x40) != 0 )
+    {
+      v4 = v2;
+      WPP_SF_sd(
+        WPP_GLOBAL_Control->Logger,
+        0x10u,
+        (__int64)&WPP_a08b46dc6c9133112be15d78efb53d80_Traceguids,
+        *(const char **)(a1 + 8),
+        v4);
+    }
+    return (unsigned int)v2;
+  }
+}

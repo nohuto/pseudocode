@@ -1,0 +1,47 @@
+/*
+ * XREFs of ?UpdateLoggerState@CUserAssist@@UEAAJI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?CleanUpLogger@CUserAssist@@UEAAJPEBU_GUID@@@Z
+ *     ?UAIsTrackingEnabledInRegistry@@YAHPEBG@Z
+ *     __security_check_cookie
+ *     McGenEventWrite_EtwEventWriteTransfer
+ */
+
+__int64 __fastcall CUserAssist::UpdateLoggerState(CUserAssist *this, unsigned int a2, __int64 a3)
+{
+  __int64 v4; // rdi
+  unsigned int v5; // ebx
+  __int64 v6; // rdi
+  int v7; // eax
+  bool v8; // si
+  _EVENT_DATA_DESCRIPTOR v10; // [rsp+30h] [rbp-38h] BYREF
+
+  v4 = a2;
+  if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
+  {
+    McGenEventWrite_EtwEventWriteTransfer((__int64)this, &Shell32_UA_UpdateLoggerState_Start, a3, 1u, &v10);
+  }
+  v5 = -2147467259;
+  if ( (unsigned int)v4 < 9 )
+  {
+    v6 = 32 * v4;
+    v5 = 0;
+    v7 = UAIsTrackingEnabledInRegistry(*(PCWSTR *)((char *)&g_rgUALogInfo + v6 + 16));
+    v8 = v7 != 0;
+    if ( *((_BYTE *)&g_rgUALogInfo + v6 + 8) != (v7 != 0) )
+    {
+      if ( !v7 )
+      {
+        v5 = CUserAssist::CleanUpLogger(this, *(struct _GUID **)((char *)&g_rgUALogInfo + v6));
+      }
+      *((_BYTE *)&g_rgUALogInfo + v6 + 8) = v8;
+    }
+  }
+  if ( (Microsoft_Windows_Shell_CoreEnableBits & 1) != 0 )
+  {
+    McGenEventWrite_EtwEventWriteTransfer((__int64)this, &Shell32_UA_UpdateLoggerState_Stop, a3, 1u, &v10);
+  }
+  return v5;
+}

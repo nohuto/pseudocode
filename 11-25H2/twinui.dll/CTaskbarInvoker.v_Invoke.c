@@ -1,0 +1,125 @@
+/*
+ * XREFs of ?v_Invoke@CTaskbarInvoker@@MEAAJ_NUtagPOINT@@W4RAW_INPUT_TYPE@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$EdgeUiInvokedWithActiveCSource@AEA_N@EdgeUiTaskbarAccessTelemetry@@SAXAEA_N@Z
+ *     ?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_RLTM@@@details@wil@@QEAA_NXZ
+ *     ?EdgeUiInvokeTaskbar_@EdgeTelemetry@@QEBAXI@Z
+ *     ?get@?$static_lazy@VEdgeTelemetry@@@details@wil@@QEAAPEAVEdgeTelemetry@@P6AXXZ@Z
+ *     ?GetTrayWindowForMonitor@TaskbarHelpers@@YAPEAUHWND__@@PEAUIUnknown@@PEAUIImmersiveMonitor@@@Z
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     ?IsEnabled@EdgeTelemetry@@SA_NE_K@Z
+ *     ?IsShareWindowCommandSourceAvailable@ShareWindowHelpers@@YA_NXZ
+ *     ?IsTabletMode@TabletModeHelpers@@YA_NXZ
+ *     ?IsTabletModeAutoHideEnabled@TabletModeHelpers@@YA_NXZ
+ *     ?Tray_IsTaskbarVisible@@YAHPEAUHWND__@@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CTaskbarInvoker::v_Invoke(__int64 a1, struct IUnknown *a2, struct IImmersiveMonitor *a3, int a4)
+{
+  unsigned __int8 v5; // di
+  IUnknown *v7; // rcx
+  ShareWindowHelpers *v8; // rcx
+  const char *v9; // r9
+  HWND TrayWindowForMonitor; // r15
+  unsigned __int8 v11; // si
+  char IsShareWindowCommandSourceAvailable; // r14
+  TabletModeHelpers *v13; // rcx
+  TabletModeHelpers *v14; // rcx
+  __int64 v15; // rcx
+  __int64 v16; // rcx
+  EdgeTelemetry *v17; // rcx
+  __int64 result; // rax
+  wil::details::in1diag3 *retaddr; // [rsp+48h] [rbp+0h]
+  void *ppvOut; // [rsp+50h] [rbp+8h] BYREF
+
+  v5 = (unsigned __int8)a2;
+  v7 = *(IUnknown **)(a1 + 16);
+  try
+  {
+    TrayWindowForMonitor = TaskbarHelpers::GetTrayWindowForMonitor(v7, a2, a3);
+    if ( TrayWindowForMonitor )
+    {
+      v11 = 0;
+      IsShareWindowCommandSourceAvailable = 0;
+      if ( v5 )
+      {
+        IsShareWindowCommandSourceAvailable = ShareWindowHelpers::IsShareWindowCommandSourceAvailable(v8);
+        if ( *(_BYTE *)(a1 + 116)
+          || !wil::details::FeatureImpl<__WilFeatureTraits_Feature_RLTM>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_RLTM>::GetImpl'::`2'::impl)
+          && TabletModeHelpers::IsTabletMode(v13)
+          && TabletModeHelpers::IsTabletModeAutoHideEnabled(v14)
+          || IsShareWindowCommandSourceAvailable && *(_BYTE *)(a1 + 117) )
+        {
+          v11 = 1;
+        }
+        if ( Tray_IsTaskbarVisible(TrayWindowForMonitor) )
+        {
+          *(_BYTE *)(a1 + 80) = 1;
+          if ( *(_BYTE *)(a1 + 81) )
+          {
+            v5 = 0;
+          }
+        }
+      }
+      if ( PostMessageW(TrayWindowForMonitor, 0x5DBu, v5, v11) )
+      {
+        *(_BYTE *)(a1 + 80) = v5;
+        if ( v5 )
+        {
+          if ( EdgeTelemetry::IsEnabled(v15) )
+          {
+            wil::details::static_lazy<EdgeTelemetry>::get(
+              v16,
+              (void (__cdecl *)())_lambda_5a0013c50c148aff44cd9cb1457108f6_::_lambda_invoker_cdecl_);
+            EdgeTelemetry::EdgeUiInvokeTaskbar_(v17, a4);
+          }
+          ppvOut = 0LL;
+          Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvOut);
+          if ( IUnknown_QueryService(
+                 *(IUnknown **)(a1 + 16),
+                 (const GUID *const)&SID_EdgeUi,
+                 &GUID_6e6c3c52_5a5e_4b4b_a0f8_7fe12621a93e,
+                 &ppvOut) >= 0 )
+          {
+            (*(void (__fastcall **)(void *))(*(_QWORD *)ppvOut + 120LL))(ppvOut);
+          }
+          if ( IsShareWindowCommandSourceAvailable )
+          {
+            EdgeUiTaskbarAccessTelemetry::EdgeUiInvokedWithActiveCSource<bool &>((char *)(a1 + 117));
+          }
+          Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvOut);
+        }
+      }
+      if ( !*(_BYTE *)(a1 + 80) )
+      {
+        ppvOut = 0LL;
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvOut);
+        if ( IUnknown_QueryService(
+               *(IUnknown **)(a1 + 16),
+               (const GUID *const)&SID_EdgeUi,
+               &GUID_6e6c3c52_5a5e_4b4b_a0f8_7fe12621a93e,
+               &ppvOut) >= 0 )
+        {
+          (*(void (__fastcall **)(void *, __int64))(*(_QWORD *)ppvOut + 32LL))(ppvOut, 3LL);
+        }
+        *(_BYTE *)(a1 + 81) = 0;
+        *(_BYTE *)(a1 + 118) = 0;
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppvOut);
+      }
+    }
+    result = 0LL;
+  }
+  catch ( ... )
+  {
+    return (unsigned int)wil::details::in1diag3::Return_CaughtException(
+                           retaddr,
+                           (void *)0x7C,
+                           (__int64)"shell\\twinui\\edgeui\\lib\\desktopedgeinvoker.cpp",
+                           v9);
+  }
+  return result;
+}

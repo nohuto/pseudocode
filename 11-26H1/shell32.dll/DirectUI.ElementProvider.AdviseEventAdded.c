@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?AdviseEventAdded@ElementProvider@DirectUI@@UEAAJHPEAUtagSAFEARRAY@@@Z_0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+// attributes: thunk
+int __fastcall DirectUI::ElementProvider::AdviseEventAdded(
+        DirectUI::ElementProvider *this,
+        int a2,
+        struct tagSAFEARRAY *a3)
+{
+  return __imp_?AdviseEventAdded@ElementProvider@DirectUI@@UEAAJHPEAUtagSAFEARRAY@@@Z(this, a2, a3);
+}

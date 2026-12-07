@@ -1,0 +1,52 @@
+/*
+ * XREFs of ?_CompareIDListProperty@CLayoutFolder@@AEAAJAEBU_tagpropertykey@@PEFBU_ITEMIDLIST_RELATIVE@@1@Z
+ * Callers:
+ *     ?CompareIDs@CLayoutFolder@@UEAAJ_JPEFBU_ITEMIDLIST_RELATIVE@@1@Z
+ * Callees:
+ *     ?GetPropertyFromIDList@?$CItemIDFactory@UNSITEM@@$0LOOLOOAA@@@SAJPEFBU_ITEMIDLIST_RELATIVE@@AEBU_tagpropertykey@@PEAUtagVARIANT@@@Z
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall CLayoutFolder::_CompareIDListProperty(
+        CLayoutFolder *this,
+        const struct _tagpropertykey *a2,
+        const struct _ITEMIDLIST_RELATIVE *a3,
+        const struct _ITEMIDLIST_RELATIVE *a4)
+{
+  unsigned __int16 v6; // bx
+  int PropertyFromIDList; // edi
+  int v8; // eax
+  VARIANT var2; // [rsp+20h] [rbp-58h] BYREF
+  VARIANT var1; // [rsp+38h] [rbp-40h] BYREF
+
+  memset(&var1, 0, sizeof(var1));
+  HIBYTE(v6) = 0;
+  PropertyFromIDList = CItemIDFactory<NSITEM,3203132928>::GetPropertyFromIDList(
+                         (unsigned __int16 *)a3,
+                         (__int64)a2,
+                         &var1);
+  if ( PropertyFromIDList >= 0 )
+  {
+    memset(&var2, 0, sizeof(var2));
+    PropertyFromIDList = CItemIDFactory<NSITEM,3203132928>::GetPropertyFromIDList(
+                           (unsigned __int16 *)a4,
+                           (__int64)a2,
+                           &var2);
+    if ( PropertyFromIDList >= 0 )
+    {
+      v8 = VariantCompare(&var1, &var2);
+      if ( v8 >= 0 )
+      {
+        LOBYTE(v6) = v8 > 0;
+      }
+      else
+      {
+        v6 = -1;
+      }
+      PropertyFromIDList = v6;
+      VariantClear(&var2);
+    }
+    VariantClear(&var1);
+  }
+  return (unsigned int)PropertyFromIDList;
+}

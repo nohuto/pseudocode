@@ -1,0 +1,45 @@
+/*
+ * XREFs of SeQueryTrustedPlatformModuleInformation
+ * Callers:
+ *     ExpQuerySystemInformation
+ * Callees:
+ *     ExSystemExceptionFilter
+ */
+
+__int64 __fastcall SeQueryTrustedPlatformModuleInformation(int *a1, unsigned int a2, _DWORD *a3)
+{
+  unsigned int v4; // ecx
+  int v5; // eax
+
+  if ( KeGetCurrentThread()->PreviousMode )
+  {
+    return (unsigned int)-1073741790;
+  }
+  else
+  {
+    v4 = 0;
+    if ( a2 >= 4 )
+    {
+      *a1 = 0;
+      v5 = 0;
+      if ( SepOsLoaderTpmDriverLoaded )
+      {
+        v5 = 1;
+        *a1 = 1;
+      }
+      if ( PnpCoreDriverGroupLoadPhase > 2 )
+      {
+        *a1 = v5 | 2;
+      }
+    }
+    else
+    {
+      if ( a3 )
+      {
+        *a3 = 4;
+      }
+      return (unsigned int)-1073741820;
+    }
+  }
+  return v4;
+}

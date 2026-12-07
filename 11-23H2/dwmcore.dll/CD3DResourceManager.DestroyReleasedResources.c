@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?DestroyReleasedResources@CD3DResourceManager@@QEAAXXZ
+ * Callers:
+ *     ?DestroyDeviceResources@CD3DResourceManager@@QEAAXXZ
+ *     ?Trim@CD3DDevice@@QEAAXXZ
+ * Callees:
+ *     ?DestroyResource@CD3DResourceManager@@AEAAXPEAVCD3DResource@@@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+void __fastcall CD3DResourceManager::DestroyReleasedResources(CD3DResourceManager *this)
+{
+  _SLIST_HEADER *i; // rcx
+  PSLIST_ENTRY v3; // rdi
+  _SLIST_ENTRY *v4; // rbx
+  char *v5; // rcx
+
+  for ( i = (_SLIST_HEADER *)((char *)this + 16); ; i = (_SLIST_HEADER *)((char *)this + 16) )
+  {
+    v3 = InterlockedFlushSList(i);
+    if ( !v3 )
+    {
+      break;
+    }
+    do
+    {
+      v4 = v3 - 3;
+      v3 = v3->Next;
+      CD3DResourceManager::DestroyResource(this, (struct CD3DResource *)v4);
+      v5 = (char *)&v4->Next + *(int *)(*((_QWORD *)&v4->Next + 1) + 4LL) + 8;
+      (*(void (__fastcall **)(char *))(*(_QWORD *)v5 + 16LL))(v5);
+    }
+    while ( v3 );
+  }
+}

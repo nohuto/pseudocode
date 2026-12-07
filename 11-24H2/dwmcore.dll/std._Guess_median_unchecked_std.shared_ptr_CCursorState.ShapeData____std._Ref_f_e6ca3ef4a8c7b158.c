@@ -1,0 +1,53 @@
+/*
+ * XREFs of std::_Guess_median_unchecked_std::shared_ptr_CCursorState::ShapeData____std::_Ref_fn__lambda_39668c2dc6e40fe158f11373301c566a_____
+ * Callers:
+ *     std::_Partition_by_median_guess_unchecked_std::shared_ptr_CCursorState::ShapeData____std::_Ref_fn__lambda_39668c2dc6e40fe158f11373301c566a_____
+ * Callees:
+ *     std::_Med3_unchecked_std::shared_ptr_CCursorState::ShapeData____std::_Ref_fn__lambda_39668c2dc6e40fe158f11373301c566a_____
+ */
+
+char __fastcall std::_Guess_median_unchecked_std::shared_ptr_CCursorState::ShapeData____std::_Ref_fn__lambda_39668c2dc6e40fe158f11373301c566a_____(
+        __int64 *a1,
+        __int64 *a2,
+        __int64 *a3,
+        __int64 a4)
+{
+  __int64 *v5; // r15
+  __int64 v6; // rsi
+  __int64 *v7; // r12
+  __int64 v8; // r14
+  __int64 v9; // rsi
+  __int64 *v10; // rbp
+
+  v5 = a3;
+  v6 = ((char *)a3 - (char *)a1) >> 4;
+  v7 = a2;
+  if ( v6 > 40 )
+  {
+    v8 = (v6 + 1) >> 3;
+    v9 = 16 * v8;
+    v8 *= 32LL;
+    v10 = &a1[(unsigned __int64)v9 / 8];
+    std::_Med3_unchecked_std::shared_ptr_CCursorState::ShapeData____std::_Ref_fn__lambda_39668c2dc6e40fe158f11373301c566a_____(
+      a1,
+      &a1[(unsigned __int64)v9 / 8],
+      (__int64 *)((char *)a1 + v8));
+    std::_Med3_unchecked_std::shared_ptr_CCursorState::ShapeData____std::_Ref_fn__lambda_39668c2dc6e40fe158f11373301c566a_____(
+      &v7[v9 / 0xFFFFFFFFFFFFFFF8uLL],
+      v7,
+      &v7[(unsigned __int64)v9 / 8],
+      a4);
+    std::_Med3_unchecked_std::shared_ptr_CCursorState::ShapeData____std::_Ref_fn__lambda_39668c2dc6e40fe158f11373301c566a_____(
+      (__int64 *)((char *)v5 - v8),
+      &v5[v9 / 0xFFFFFFFFFFFFFFF8uLL],
+      v5,
+      a4);
+    a3 = &v5[v9 / 0xFFFFFFFFFFFFFFF8uLL];
+    a2 = v7;
+    a1 = v10;
+  }
+  return std::_Med3_unchecked_std::shared_ptr_CCursorState::ShapeData____std::_Ref_fn__lambda_39668c2dc6e40fe158f11373301c566a_____(
+           a1,
+           a2,
+           a3);
+}

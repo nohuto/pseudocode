@@ -1,0 +1,26 @@
+/*
+ * XREFs of ??0CPublishedItemEnumerator@@QEAA@PEAUHWND__@@KPEAVCPublishedItemsFolder@@@Z
+ * Callers:
+ *     ?EnumObjects@CPublishedItemsFolder@@UEAAJPEAUHWND__@@KPEAPEAUIEnumIDList@@@Z
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+CPublishedItemEnumerator *__fastcall CPublishedItemEnumerator::CPublishedItemEnumerator(
+        CPublishedItemEnumerator *this,
+        HWND a2,
+        int a3,
+        struct CPublishedItemsFolder *a4)
+{
+  *((_DWORD *)this + 4) = 1;
+  *(_QWORD *)this = &CPublishedItemEnumerator::`vftable'{for `IEnumIDList'};
+  *((_QWORD *)this + 3) = a2;
+  *((_QWORD *)this + 1) = &CPublishedItemEnumerator::`vftable'{for `IFolderFilter'};
+  *((_QWORD *)this + 7) = 0LL;
+  *((_QWORD *)this + 8) = 0LL;
+  *((_QWORD *)this + 9) = 0LL;
+  *((_DWORD *)this + 8) = a3;
+  *((_QWORD *)this + 6) = a4;
+  (*(void (__fastcall **)(_QWORD))(**((_QWORD **)a4 + 3) + 8LL))(*((_QWORD *)a4 + 3));
+  return this;
+}

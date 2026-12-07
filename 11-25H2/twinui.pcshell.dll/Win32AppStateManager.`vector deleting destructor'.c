@@ -1,0 +1,20 @@
+/*
+ * XREFs of ??_EWin32AppStateManager@@UEAAPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1Win32AppStateManager@@UEAA@XZ
+ *     ??3@YAXPEAXAEBUnothrow_t@std@@@Z
+ */
+
+Win32AppStateManager *__fastcall Win32AppStateManager::`vector deleting destructor'(
+        Win32AppStateManager *this,
+        char a2)
+{
+  Win32AppStateManager::~Win32AppStateManager(this);
+  if ( (a2 & 1) != 0 )
+  {
+    operator delete(this, (const struct std::nothrow_t *)0xD0);
+  }
+  return this;
+}

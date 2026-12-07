@@ -1,0 +1,42 @@
+/*
+ * XREFs of Device
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall
+ *     CreateNameSpaceObject
+ *     PushScope
+ */
+
+__int64 __fastcall Device(__int64 a1, __int64 *a2)
+{
+  __int64 *v2; // rdi
+  __int64 result; // rax
+
+  v2 = a2 + 8;
+  result = CreateNameSpaceObject(
+             *(void **)(a1 + 320),
+             *(unsigned __int8 **)(a2[10] + 32),
+             *(_QWORD *)(a1 + 80),
+             *(_EX_RUNDOWN_REF **)(a1 + 88),
+             a2 + 8,
+             0);
+  if ( !(_DWORD)result )
+  {
+    *(_WORD *)(*v2 + 66) = 6;
+    if ( ghCreate )
+    {
+      ghCreate(6LL, *v2 + 120);
+    }
+    return PushScope(
+             (_QWORD *)a1,
+             *(_QWORD *)(a1 + 120),
+             a2[5],
+             0LL,
+             *v2,
+             *(_QWORD *)(a1 + 88),
+             *(_QWORD *)(a1 + 320),
+             a2[11]);
+  }
+  return result;
+}

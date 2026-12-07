@@ -1,0 +1,19 @@
+/*
+ * XREFs of ??0?$produce@URemoteDesktopConnectedEventArgs@implementation@Shell@Internal@Windows@winrt@@UIRemoteDesktopConnectedEventArgs@3456@@impl@winrt@@QEAA@XZ
+ * Callers:
+ *     ??0?$producer@URemoteDesktopConnectedEventArgs@implementation@Shell@Internal@Windows@winrt@@UIRemoteDesktopConnectedEventArgs@3456@X@impl@winrt@@QEAA@XZ
+ * Callees:
+ *     ??0?$produce_base@UWindowsTracker@factory_implementation@Shell@Internal@Windows@winrt@@UIActivationFactory@Foundation@56@X@impl@winrt@@QEAA@XZ
+ */
+
+_QWORD *__fastcall winrt::impl::produce<winrt::Windows::Internal::Shell::implementation::RemoteDesktopConnectedEventArgs,winrt::Windows::Internal::Shell::IRemoteDesktopConnectedEventArgs>::produce<winrt::Windows::Internal::Shell::implementation::RemoteDesktopConnectedEventArgs,winrt::Windows::Internal::Shell::IRemoteDesktopConnectedEventArgs>(
+        _QWORD *a1)
+{
+  _QWORD *v1; // rcx
+  _QWORD *result; // rax
+
+  winrt::impl::produce_base<winrt::Windows::Internal::Shell::factory_implementation::WindowsTracker,winrt::Windows::Foundation::IActivationFactory,void>::produce_base<winrt::Windows::Internal::Shell::factory_implementation::WindowsTracker,winrt::Windows::Foundation::IActivationFactory,void>(a1);
+  result = v1;
+  *v1 = &winrt::impl::produce<winrt::Windows::Internal::Shell::implementation::RemoteDesktopConnectedEventArgs,winrt::Windows::Internal::Shell::IRemoteDesktopConnectedEventArgs>::`vftable';
+  return result;
+}

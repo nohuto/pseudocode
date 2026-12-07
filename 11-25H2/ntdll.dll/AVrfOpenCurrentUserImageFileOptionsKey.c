@@ -1,0 +1,65 @@
+/*
+ * XREFs of AVrfOpenCurrentUserImageFileOptionsKey
+ * Callers:
+ *     LdrpInitializeExecutionOptions
+ * Callees:
+ *     AVrfpFormatCurrentUserKeyPath
+ *     NtOpenKey
+ *     RtlAppendUnicodeStringToString
+ */
+
+NTSTATUS __fastcall AVrfOpenCurrentUserImageFileOptionsKey(unsigned __int16 *a1, __int64 a2, HANDLE *a3)
+{
+  NTSTATUS result; // eax
+  int v6; // eax
+  wchar_t *v7; // rcx
+  int v8; // edx
+  UNICODE_STRING Source; // [rsp+20h] [rbp-50h] BYREF
+  _UNICODE_STRING Destination; // [rsp+30h] [rbp-40h] BYREF
+  _OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+40h] [rbp-30h] BYREF
+
+  *(&ObjectAttributes.Attributes + 1) = 0;
+  *(&ObjectAttributes.Length + 1) = 0;
+  Source = 0LL;
+  Destination = 0LL;
+  result = AVrfpFormatCurrentUserKeyPath(&Destination);
+  if ( result >= 0 )
+  {
+    v6 = *a1;
+    v7 = (wchar_t *)(*((_QWORD *)a1 + 1) + *a1);
+    if ( *a1 )
+    {
+      do
+      {
+        if ( *(v7 - 1) == 92 )
+        {
+          break;
+        }
+        --v7;
+        v6 -= 2;
+      }
+      while ( v6 );
+    }
+    v8 = *a1 - v6;
+    Source.Buffer = v7;
+    Source.Length = v8;
+    if ( (unsigned __int16)v8 == v8 )
+    {
+      result = RtlAppendUnicodeStringToString(&Destination, &Source);
+      if ( result >= 0 )
+      {
+        ObjectAttributes.RootDirectory = 0LL;
+        ObjectAttributes.ObjectName = &Destination;
+        ObjectAttributes.Length = 48;
+        ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE;
+        *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+        return NtOpenKey(a3, 9u, &ObjectAttributes);
+      }
+    }
+    else
+    {
+      return STATUS_BUFFER_TOO_SMALL;
+    }
+  }
+  return result;
+}

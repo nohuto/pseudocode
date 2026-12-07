@@ -1,0 +1,14 @@
+/*
+ * XREFs of ?SetTraceLoggingProvider@CDeviceGraphObjectCacheManager@@UEAAXPEBU_tlgProvider_t@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CDeviceGraphObjectCacheManager::SetTraceLoggingProvider(
+        CDeviceGraphObjectCacheManager *this,
+        const struct _tlgProvider_t *a2)
+{
+  *((_QWORD *)this + 11) = a2;
+}

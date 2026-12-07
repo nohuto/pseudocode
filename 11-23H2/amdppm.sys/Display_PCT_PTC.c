@@ -1,0 +1,82 @@
+/*
+ * XREFs of Display_PCT_PTC
+ * Callers:
+ *     InitAcpiPerfStates
+ *     InitAcpiThrottleStates
+ * Callees:
+ *     DisplayGenAddr
+ *     WPP_RECORDER_SF_
+ *     WPP_RECORDER_SF_s
+ */
+
+NTSTATUS __fastcall Display_PCT_PTC(unsigned __int8 *a1, const char *a2, __int64 a3, __int64 a4)
+{
+  __int64 v6; // r8
+  __int64 v7; // r9
+  NTSTATUS result; // eax
+
+  if ( a1 )
+  {
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      if ( WPP_GLOBAL_Control->AutoLogVerboseEnabled )
+      {
+        WPP_RECORDER_SF_(
+          WPP_GLOBAL_Control->AutoLogContext,
+          5u,
+          (ULONG)2,
+          0x65u,
+          (LPGUID)&WPP_8ce74bd36e8a3de55b0fe4d3e246537d_Traceguids);
+      }
+      if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED
+        && WPP_GLOBAL_Control->AutoLogVerboseEnabled )
+      {
+        WPP_RECORDER_SF_s(
+          WPP_GLOBAL_Control->AutoLogContext,
+          5u,
+          (ULONG)2,
+          0x66u,
+          (LPGUID)&WPP_8ce74bd36e8a3de55b0fe4d3e246537d_Traceguids,
+          a2);
+      }
+    }
+    DisplayGenAddr(a1, "  ", a3, a4);
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      if ( WPP_GLOBAL_Control->AutoLogVerboseEnabled )
+      {
+        WPP_RECORDER_SF_(
+          WPP_GLOBAL_Control->AutoLogContext,
+          5u,
+          (ULONG)2,
+          0x67u,
+          (LPGUID)&WPP_8ce74bd36e8a3de55b0fe4d3e246537d_Traceguids);
+      }
+      if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED
+        && WPP_GLOBAL_Control->AutoLogVerboseEnabled )
+      {
+        WPP_RECORDER_SF_s(
+          WPP_GLOBAL_Control->AutoLogContext,
+          5u,
+          (ULONG)2,
+          0x68u,
+          (LPGUID)&WPP_8ce74bd36e8a3de55b0fe4d3e246537d_Traceguids,
+          a2);
+      }
+    }
+    result = DisplayGenAddr(a1 + 12, "  ", v6, v7);
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      if ( WPP_GLOBAL_Control->AutoLogVerboseEnabled )
+      {
+        return WPP_RECORDER_SF_(
+                 WPP_GLOBAL_Control->AutoLogContext,
+                 5u,
+                 (ULONG)2,
+                 0x69u,
+                 (LPGUID)&WPP_8ce74bd36e8a3de55b0fe4d3e246537d_Traceguids);
+      }
+    }
+  }
+  return result;
+}

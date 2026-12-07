@@ -1,0 +1,32 @@
+/*
+ * XREFs of zzzMoveShadow
+ * Callers:
+ *     ?xxxSendChangedMsgs@@YAXPEAUtagSMWP@@@Z
+ * Callees:
+ *     ??0?$Win32HMThreadLockBase@UtagWND@@$00$0A@@@QEAA@PEAUtagWND@@@Z
+ *     ??1?$Win32HMThreadLock@UtagCURSOR@@@@QEAA@XZ
+ *     ?FindShadow@@YAPEAUtagSHADOW@@PEAUtagWND@@@Z
+ *     zzzUpdateLayeredWindow
+ */
+
+struct tagSHADOW *__fastcall zzzMoveShadow(struct tagWND *a1, __int64 a2)
+{
+  struct tagSHADOW *result; // rax
+  struct tagSHADOW *v4; // rbx
+  __int64 v5; // rdx
+  ULONG_PTR BugCheckParameter3[3]; // [rsp+50h] [rbp-18h] BYREF
+  struct tagPOINT v7; // [rsp+78h] [rbp+10h] BYREF
+
+  result = FindShadow(a1, a2);
+  v4 = result;
+  if ( result )
+  {
+    v7 = *(struct tagPOINT *)(*((_QWORD *)a1 + 5) + 88LL);
+    Win32HMThreadLockBase<tagWND,1,0>::Win32HMThreadLockBase<tagWND,1,0>(BugCheckParameter3, *((_QWORD *)result + 1));
+    zzzUpdateLayeredWindow(*((struct tagWND **)v4 + 1), 0LL, &v7, 0LL, 0LL, 0LL, 0, 0LL, 0, 0LL);
+    return (struct tagSHADOW *)Win32HMThreadLock<tagCURSOR>::~Win32HMThreadLock<tagCURSOR>(
+                                 (__int64 *)BugCheckParameter3,
+                                 v5);
+  }
+  return result;
+}

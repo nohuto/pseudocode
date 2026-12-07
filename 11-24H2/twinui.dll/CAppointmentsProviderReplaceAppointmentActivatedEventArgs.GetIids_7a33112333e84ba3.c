@@ -1,0 +1,18 @@
+/*
+ * XREFs of ?GetIids@CAppointmentsProviderReplaceAppointmentActivatedEventArgs@@WKI@EAAJPEAKPEAPEAU_GUID@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GetIids@?$RuntimeClassImpl@U?$RuntimeClassFlags@$02@WRL@Microsoft@@$00$00$0A@VCActivatedEventArgsBase@@UIAppointmentsProviderActivatedEventArgs@Activation@ApplicationModel@Windows@@UIAppointmentsProviderReplaceAppointmentActivatedEventArgs@678@@Details@WRL@Microsoft@@UEAAJPEAKPEAPEAU_GUID@@@Z
+ */
+
+__int64 __fastcall CAppointmentsProviderReplaceAppointmentActivatedEventArgs::GetIids(
+        __int64 a1,
+        _DWORD *a2,
+        _QWORD *a3)
+{
+  return Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<3>,1,1,0,CActivatedEventArgsBase,Windows::ApplicationModel::Activation::IAppointmentsProviderActivatedEventArgs,Windows::ApplicationModel::Activation::IAppointmentsProviderReplaceAppointmentActivatedEventArgs>::GetIids(
+           a1 - 168,
+           a2,
+           a3);
+}

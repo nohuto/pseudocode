@@ -1,0 +1,20 @@
+/*
+ * XREFs of ??_Gimmersive_shell_component@winrt@@UEAAPEAXI@Z
+ * Callers:
+ *     ??_Eimmersive_shell_component@winrt@@WCA@EAAPEAXI@Z
+ * Callees:
+ *     ??1immersive_shell_component@winrt@@UEAA@XZ
+ *     ??3@YAXPEAX_K@Z
+ */
+
+winrt::immersive_shell_component *__fastcall winrt::immersive_shell_component::`scalar deleting destructor'(
+        winrt::immersive_shell_component *this,
+        char a2)
+{
+  winrt::immersive_shell_component::~immersive_shell_component(this);
+  if ( (a2 & 1) != 0 )
+  {
+    operator delete(this);
+  }
+  return this;
+}

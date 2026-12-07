@@ -1,0 +1,25 @@
+/*
+ * XREFs of ?VidSchInitializeComponentPowerManagement@VIDSCH_EXPORT@@QEAAJPEAU_VIDSCH_GLOBAL@@W4_DXGK_POWER_COMPONENT_TYPE@@IIIPEAE@Z
+ * Callers:
+ *     ?InitializePowerManagement@ADAPTER_RENDER@@QEAAJXZ
+ * Callees:
+ *     _guard_dispatch_icall
+ */
+
+__int64 __fastcall VIDSCH_EXPORT::VidSchInitializeComponentPowerManagement(
+        VIDSCH_EXPORT *this,
+        struct _VIDSCH_GLOBAL *a2,
+        unsigned int a3,
+        unsigned int a4,
+        unsigned int a5,
+        unsigned int a6,
+        unsigned __int8 *a7)
+{
+  return (*(__int64 (__fastcall **)(struct _VIDSCH_GLOBAL *, _QWORD, _QWORD, _QWORD, unsigned int, unsigned __int8 *))(*((_QWORD *)this + 1) + 824LL))(
+           a2,
+           a3,
+           a4,
+           a5,
+           a6,
+           a7);
+}

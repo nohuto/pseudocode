@@ -1,0 +1,41 @@
+/*
+ * XREFs of RtlRemovePropertyStore
+ * Callers:
+ *     <none>
+ * Callees:
+ *     bsearch
+ *     memmove
+ *     RtlAcquireSRWLockExclusive
+ *     RtlReleaseSRWLockExclusive
+ */
+
+NTSTATUS RtlRemovePropertyStore(ULONG_PTR Key, PULONG_PTR Context)
+{
+  NTSTATUS v4; // edi
+  unsigned __int64 *v5; // rax
+  unsigned int v6; // ebx
+  __int64 v7; // rcx
+
+  RtlAcquireSRWLockExclusive(&RtlpPropStoreLock);
+  v4 = 0;
+  if ( RtlpPropStoreEntries
+    && (v5 = (unsigned __int64 *)bsearch(
+                                   (const void *)Key,
+                                   RtlpPropStoreEntries,
+                                   (unsigned int)RtlpPropStoreEntriesActiveCount,
+                                   0x18uLL,
+                                   RtlpCompareProtectedPolicyEntry)) != 0LL )
+  {
+    v6 = RtlpPropStoreEntriesActiveCount;
+    v7 = (char *)v5 - (_BYTE *)RtlpPropStoreEntries;
+    *Context = v5[2];
+    memmove(v5, v5 + 3, 24 * (v6 - 0xAAAAAAAAAAAAAAABuLL * (v7 >> 3)) - 24);
+    LODWORD(RtlpPropStoreEntriesActiveCount) = v6 - 1;
+  }
+  else
+  {
+    v4 = STATUS_NOT_FOUND;
+  }
+  RtlReleaseSRWLockExclusive(&RtlpPropStoreLock);
+  return v4;
+}

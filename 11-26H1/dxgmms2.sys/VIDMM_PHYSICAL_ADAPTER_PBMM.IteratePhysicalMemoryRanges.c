@@ -1,0 +1,17 @@
+/*
+ * XREFs of ?IteratePhysicalMemoryRanges@VIDMM_PHYSICAL_ADAPTER_PBMM@@UEAAJPEAUVIDMM_PHYSICAL_ALLOC@@P6AJPEAUVIDMM_PHYSICAL_ADAPTER@@0PEBUVIDMM_ITERATE_PHYSICAL_MEMORY_RANGE_DESC@@PEAX@Z3III@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?PbmmIterateAllocationRanges@@YAJPEAUPBMM_ALLOCATOR@@PEAUPBMM_PHYSICAL_ALLOC@@P6AJPEAUVIDMM_PHYSICAL_ADAPTER@@PEAUVIDMM_PHYSICAL_ALLOC@@PEBUVIDMM_ITERATE_PHYSICAL_MEMORY_RANGE_DESC@@PEAX@Z5III@Z
+ */
+
+__int64 __fastcall VIDMM_PHYSICAL_ADAPTER_PBMM::IteratePhysicalMemoryRanges(
+        struct PBMM_ALLOCATOR **this,
+        struct PBMM_PHYSICAL_ALLOC **a2,
+        int (*a3)(struct VIDMM_PHYSICAL_ADAPTER *, struct VIDMM_PHYSICAL_ALLOC *, const struct VIDMM_ITERATE_PHYSICAL_MEMORY_RANGE_DESC *, void *),
+        void *a4,
+        char a5)
+{
+  return PbmmIterateAllocationRanges(this[236], a2[11], a3, a4, a5);
+}

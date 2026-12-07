@@ -1,0 +1,12 @@
+/*
+ * XREFs of __lambda_e1043892cf486e430539f943bd6d2289_::operator()_::_1_::dtor$2
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$ComPtr@UIApplicationAssociationRegistration@@@WRL@Microsoft@@QEAA@XZ
+ */
+
+void __fastcall _lambda_e1043892cf486e430539f943bd6d2289_::operator()_::_1_::dtor_2(__int64 a1, __int64 a2)
+{
+  Microsoft::WRL::ComPtr<IApplicationAssociationRegistration>::~ComPtr<IApplicationAssociationRegistration>((__int64 *)(a2 + 80));
+}

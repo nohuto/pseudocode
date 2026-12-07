@@ -1,0 +1,146 @@
+/*
+ * XREFs of FindNSObj
+ * Callers:
+ *     FindNSObj
+ *     FindNSObjMainNoLock
+ * Callees:
+ *     FindNSObj
+ *     GetObjectPathNoLock
+ *     HeapAlloc
+ *     HeapFree
+ *     memmove
+ *     memset
+ */
+
+__int64 __fastcall FindNSObj(int a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, int a6)
+{
+  int v6; // eax
+  int v7; // r15d
+  unsigned int v9; // esi
+  unsigned int v10; // ecx
+  unsigned int v11; // esi
+  void *v12; // r12
+  _BYTE *ObjectPathNoLock; // rax
+  size_t v14; // r14
+  _BYTE *v15; // rbp
+  __int64 v16; // rcx
+  char *v17; // r13
+  unsigned int v18; // eax
+  __int64 v19; // rdx
+  unsigned int v20; // eax
+  void *v21; // r8
+  __int64 v22; // rdx
+  __int64 v23; // rcx
+  __int64 v24; // rax
+  _QWORD *v25; // r14
+  _QWORD *v26; // rdi
+  unsigned int NSObj; // eax
+  unsigned int Size; // [rsp+30h] [rbp-48h]
+  int v30; // [rsp+80h] [rbp+8h]
+  int v31; // [rsp+90h] [rbp+18h]
+
+  v31 = a3;
+  v30 = a1;
+  v6 = a6;
+  v7 = a4;
+  if ( (a6 & 1) != 0 && a2 && a4 && a2 != a4 && *(_QWORD *)(a2 + 16) != a3 )
+  {
+    return 3221225524LL;
+  }
+  v9 = -1073741772;
+  if ( !a2 )
+  {
+    return v9;
+  }
+  if ( a1 != *(_DWORD *)(a2 + 40) && (a6 & 2) == 0 )
+  {
+LABEL_21:
+    v25 = (_QWORD *)(a2 + 24);
+    v26 = *(_QWORD **)(a2 + 24);
+    while ( v25 != v26 )
+    {
+      NSObj = FindNSObj(a1, (_DWORD)v26, a3, v7, a5, v6);
+      v9 = NSObj;
+      if ( NSObj != -1073741772 )
+      {
+        if ( NSObj )
+        {
+          break;
+        }
+      }
+      v26 = (_QWORD *)*v26;
+      v6 = a6;
+      LODWORD(a3) = v31;
+      a1 = v30;
+    }
+    return v9;
+  }
+  v10 = *(_DWORD *)(*(_QWORD *)(a5 + 8) + 24LL);
+  v11 = v10 + 1;
+  if ( v10 + 1 < v10 )
+  {
+    return 3221225621LL;
+  }
+  v12 = HeapAlloc(gpheapGlobal, 0x52545348u, v11);
+  ObjectPathNoLock = GetObjectPathNoLock(a2);
+  v14 = -1LL;
+  v15 = ObjectPathNoLock;
+  v16 = -1LL;
+  do
+  {
+    ++v16;
+  }
+  while ( ObjectPathNoLock[v16] );
+  Size = v16 + *(_DWORD *)(a5 + 24) + 1;
+  v17 = (char *)HeapAlloc(gpheapGlobal, 0x52545348u, Size);
+  if ( v17 && v12 )
+  {
+    memset(v12, 0, v11);
+    memset(v17, 0, Size);
+    v18 = *(_DWORD *)(a5 + 24);
+    if ( v18 )
+    {
+      memmove(v17, *(const void **)(a5 + 32), v18);
+    }
+    v19 = *(_QWORD *)(a5 + 8);
+    v20 = *(_DWORD *)(v19 + 24);
+    if ( v20 )
+    {
+      memmove(v12, *(const void **)(v19 + 32), v20);
+    }
+    do
+    {
+      ++v14;
+    }
+    while ( v15[v14] );
+    memmove(&v17[*(unsigned int *)(a5 + 24)], v15, v14);
+    v22 = *(unsigned int *)(*(_QWORD *)(a5 + 8) + 24LL);
+    *((_BYTE *)v12 + v22) = (*(_QWORD *)(a2 + 24) != a2 + 24) + 48;
+    if ( *(_DWORD *)(a5 + 24) )
+    {
+      HeapFree(*(HANDLE *)(a5 + 32), v22, v21);
+    }
+    v23 = *(_QWORD *)(a5 + 8);
+    if ( *(_DWORD *)(v23 + 24) )
+    {
+      HeapFree(*(HANDLE *)(v23 + 32), v22, v21);
+    }
+    ++*(_QWORD *)(a5 + 16);
+    *(_DWORD *)(a5 + 24) = Size;
+    v24 = *(_QWORD *)(a5 + 8);
+    *(_QWORD *)(a5 + 32) = v17;
+    *(_QWORD *)(v24 + 32) = v12;
+    *(_DWORD *)(*(_QWORD *)(a5 + 8) + 24LL) = v11;
+    v9 = 0;
+    ++*(_QWORD *)(*(_QWORD *)(a5 + 8) + 16LL);
+    if ( v15 )
+    {
+      ExFreePoolWithTag(v15, 0);
+    }
+    a1 = v30;
+    LODWORD(a3) = v31;
+    v6 = a6;
+    goto LABEL_21;
+  }
+  return 3221225626LL;
+}

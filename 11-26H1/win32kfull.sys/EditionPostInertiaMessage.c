@@ -1,0 +1,25 @@
+/*
+ * XREFs of EditionPostInertiaMessage
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _PostMessage
+ *     _PostThreadMessage
+ */
+
+__int64 __fastcall EditionPostInertiaMessage(
+        __int64 a1,
+        unsigned int a2,
+        unsigned __int64 a3,
+        __int64 a4,
+        struct tagTHREADINFO *a5)
+{
+  if ( a5 )
+  {
+    return PostThreadMessage(a5, a2, a3, a4);
+  }
+  else
+  {
+    return PostMessage(*(struct tagWND **)(a1 + 80), a2, a3, a4);
+  }
+}

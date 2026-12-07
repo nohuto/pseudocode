@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?v_ShouldHideMenu@CTaskbandPin@@MEAAHI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CTaskbandPin::v_ShouldHideMenu(CTaskbandPin *this)
+{
+  return 0LL;
+}

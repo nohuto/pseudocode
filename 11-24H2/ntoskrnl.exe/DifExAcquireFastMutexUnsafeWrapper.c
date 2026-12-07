@@ -1,0 +1,79 @@
+/*
+ * XREFs of DifExAcquireFastMutexUnsafeWrapper
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall_no_overrides
+ *     DifGetAPIThunkContextById
+ *     DifGetReturnAddressForWrappers
+ *     ExAcquireFastMutexUnsafe
+ *     ExAcquireRundownProtection
+ *     ExReleaseRundownProtection_0
+ */
+
+void __fastcall DifExAcquireFastMutexUnsafeWrapper(PFAST_MUTEX FastMutex)
+{
+  __int64 *APIThunkContextById; // rax
+  __int64 *v3; // rdi
+  int v4; // eax
+  BOOLEAN v5; // si
+  __int64 *i; // rbx
+  BOOLEAN v7; // si
+  _QWORD **v8; // rdi
+  _QWORD *j; // rbx
+  __int128 v10; // [rsp+20h] [rbp-18h] BYREF
+  _UNKNOWN *retaddr; // [rsp+38h] [rbp+0h]
+
+  v10 = 0LL;
+  APIThunkContextById = DifGetAPIThunkContextById(424);
+  v3 = APIThunkContextById;
+  if ( APIThunkContextById )
+  {
+    v4 = *((_DWORD *)APIThunkContextById + 3);
+    if ( (v4 & 0x18) != 0 )
+    {
+      *(_QWORD *)&v10 = retaddr;
+    }
+    else if ( (v4 & 4) != 0 )
+    {
+      *(_QWORD *)&v10 = DifGetReturnAddressForWrappers();
+    }
+    v5 = 0;
+    *((_QWORD *)&v10 + 1) = FastMutex;
+    if ( !VfDifRunningWithoutReboot && (VfOptionFlags & 0x800) == 0
+      || (v5 = ExAcquireRundownProtection(&DifRebootlessRundown)) != 0 )
+    {
+      for ( i = (__int64 *)v3[4]; i != v3 + 4; i = (__int64 *)*i )
+      {
+        if ( i != (__int64 *)16 )
+        {
+          guard_dispatch_icall_no_overrides(&v10);
+        }
+      }
+      if ( v5 )
+      {
+        ExReleaseRundownProtection_0(&DifRebootlessRundown);
+      }
+    }
+  }
+  ExAcquireFastMutexUnsafe(FastMutex);
+  if ( v3 )
+  {
+    if ( (v7 = 0, !VfDifRunningWithoutReboot) && (VfOptionFlags & 0x800) == 0
+      || (v7 = ExAcquireRundownProtection(&DifRebootlessRundown)) != 0 )
+    {
+      v8 = (_QWORD **)(v3 + 6);
+      for ( j = *v8; j != v8; j = (_QWORD *)*j )
+      {
+        if ( j != (_QWORD *)16 )
+        {
+          guard_dispatch_icall_no_overrides(&v10);
+        }
+      }
+      if ( v7 )
+      {
+        ExReleaseRundownProtection_0(&DifRebootlessRundown);
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+/*
+ * XREFs of ?HiddenProperties_GetPropStoreFromIDList@@YAJW4IDLHID@@PEBU_ITEMIDLIST_RELATIVE@@AEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     ?HiddenProperties_GetPropStoreFromItem@@YAJW4IDLHID@@PEAUIShellItem@@AEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     ?ILFindHiddenIDOn@@YAPEFBU_HIDDENITEMID@@PEFBU_ITEMIDLIST_RELATIVE@@W4IDLHID@@H@Z
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall HiddenProperties_GetPropStoreFromIDList(__int64 a1, const ITEMIDLIST *a2, void *a3, _QWORD *a4)
+{
+  const struct _HIDDENITEMID *v5; // rax
+  const struct _HIDDENITEMID *v6; // rsi
+  HRESULT v7; // ebx
+  __int16 v8; // di
+  unsigned __int16 v9; // di
+  void *ppv; // [rsp+40h] [rbp+18h] BYREF
+
+  ppv = a3;
+  *a4 = 0LL;
+  v5 = ILFindHiddenIDOn(a2, -1091633115);
+  v6 = v5;
+  if ( v5 )
+  {
+    v8 = *(_WORD *)v5;
+    if ( *(_WORD *)v5 < 8u )
+    {
+      return (unsigned int)-2147024362;
+    }
+    else
+    {
+      ppv = 0LL;
+      v9 = v8 - 8;
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppv);
+      v7 = PSCreateMemoryPropertyStore(&GUID_e318ad57_0aa0_450f_aca5_6fab7103d917, &ppv);
+      if ( v7 >= 0 )
+      {
+        v7 = (*(__int64 (__fastcall **)(void *, __int64, _QWORD))(*(_QWORD *)ppv + 32LL))(ppv, (__int64)v6 + 8, v9);
+        if ( v7 >= 0 )
+        {
+          v7 = (**(__int64 (__fastcall ***)(void *, GUID *, _QWORD *))ppv)(
+                 ppv,
+                 &GUID_886d8eeb_8cf2_4446_8d02_cdba1dbdcf99,
+                 a4);
+        }
+      }
+      Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppv);
+    }
+  }
+  else
+  {
+    return (unsigned int)-2147467259;
+  }
+  return (unsigned int)v7;
+}

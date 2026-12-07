@@ -1,0 +1,118 @@
+/*
+ * XREFs of ?TryDisplayNameAsResource@@YAJPEAUNewMenuEntry@@PEAPEAG@Z
+ * Callers:
+ *     ?GetShellNewInfoFromStateRepository@@YAJPEAUNewMenuEntry@@PEAUNEWOBJECTINFO@@PEA_N@Z
+ * Callees:
+ *     ??$AdaptFixedSizeToAllocatedResult@V?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@wil@@$0BAA@@wil@@YAJAEAV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@0@V?$function@$$A6AJPEAG_KPEA_K@Z@wistd@@@Z
+ *     ??$str_printf_nothrow@V?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@wil@@@wil@@YAJAEAV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@0@PEBGZZ
+ *     ??1?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAGP6AXPEAX@Z$1?CoTaskMemFree@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@@wil@@QEAA@XZ
+ *     ?IsResourceString@@YA_NPEBG@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?Return_HrMsg@in1diag3@details@wil@@YAXPEAXIPEBDJ1ZZ
+ *     __security_check_cookie
+ *     wistd::function_long___cdecl(unsigned_short___unsigned___int64_unsigned___int64__)_::function_long___cdecl(unsigned_short___unsigned___int64_unsigned___int64__)___lambda_f5f2add735d6fd55fba43591d71dfcaa__void_
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall TryDisplayNameAsResource(struct NewMenuEntry *a1, unsigned __int16 **a2)
+{
+  const WCHAR *v4; // rdi
+  int v5; // eax
+  int v6; // ebx
+  __int64 v7; // rax
+  int v8; // eax
+  int v9; // eax
+  __int64 v11; // rax
+  unsigned __int16 *v12; // rax
+  void *v13[2]; // [rsp+30h] [rbp-59h] BYREF
+  _BYTE v14[120]; // [rsp+40h] [rbp-49h] BYREF
+  char *v15; // [rsp+B8h] [rbp+2Fh] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+E8h] [rbp+5Fh]
+
+  *a2 = 0LL;
+  v4 = (const WCHAR *)*((_QWORD *)a1 + 1);
+  if ( IsResourceString(v4) )
+  {
+    v4 += 12;
+  }
+  v15 = 0LL;
+  v5 = wil::str_printf_nothrow<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
+         (void **)&v15,
+         L"@{%ws? %ws%ws/%ws}",
+         *((_QWORD *)a1 + 8),
+         L"ms-resource://",
+         *((_QWORD *)a1 + 9),
+         v4);
+  v6 = v5;
+  if ( v5 >= 0 )
+  {
+    v13[0] = 0LL;
+    v7 = wistd::function_long___cdecl_unsigned_short___unsigned___int64_unsigned___int64____::function_long___cdecl_unsigned_short___unsigned___int64_unsigned___int64______lambda_f5f2add735d6fd55fba43591d71dfcaa__void_(
+           (__int64)v14,
+           (__int64)&v15);
+    v8 = wil::AdaptFixedSizeToAllocatedResult<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>,256>(
+           v13,
+           v7);
+    v6 = v8;
+    if ( v8 == -2147023728 || v8 == -2147009769 )
+    {
+      v9 = wil::str_printf_nothrow<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>>(
+             (void **)&v15,
+             L"@{%ws? %ws%ws/resources/%ws}",
+             *((_QWORD *)a1 + 8),
+             L"ms-resource://",
+             *((_QWORD *)a1 + 9),
+             v4);
+      v6 = v9;
+      if ( v9 < 0 )
+      {
+        wil::details::in1diag3::Return_Hr(
+          retaddr,
+          317LL,
+          (__int64)"shell\\shell32\\unicpp\\newmenu.cpp",
+          (const char *)(unsigned int)v9);
+LABEL_9:
+        wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>(v13);
+        goto LABEL_10;
+      }
+      v11 = wistd::function_long___cdecl_unsigned_short___unsigned___int64_unsigned___int64____::function_long___cdecl_unsigned_short___unsigned___int64_unsigned___int64______lambda_f5f2add735d6fd55fba43591d71dfcaa__void_(
+              (__int64)v14,
+              (__int64)&v15);
+      v6 = wil::AdaptFixedSizeToAllocatedResult<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>,256>(
+             v13,
+             v11);
+      if ( v6 == -2147023728 )
+      {
+        goto LABEL_9;
+      }
+    }
+    if ( v6 != -2147024893 && v6 != -2147009769 && v6 != -2147009761 && v6 != -2147024809 )
+    {
+      if ( v6 >= 0 )
+      {
+        v12 = (unsigned __int16 *)v13[0];
+        v13[0] = 0LL;
+        *a2 = v12;
+        wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>(v13);
+        v6 = 0;
+        goto LABEL_10;
+      }
+      wil::details::in1diag3::Return_HrMsg(
+        retaddr,
+        (void *)0x148,
+        (__int64)"shell\\shell32\\unicpp\\newmenu.cpp",
+        (const char *)(unsigned int)v6,
+        (int)"%ws",
+        v15);
+    }
+    goto LABEL_9;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    284LL,
+    (__int64)"shell\\shell32\\unicpp\\newmenu.cpp",
+    (const char *)(unsigned int)v5);
+LABEL_10:
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(void *),&void CoTaskMemFree(void *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>>((void **)&v15);
+  return (unsigned int)v6;
+}

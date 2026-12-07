@@ -1,0 +1,186 @@
+/*
+ * XREFs of _lambda_923fb1053e2a51db2d6ef71cd6824ee5_::operator()
+ * Callers:
+ *     ?ShowIndividualConflictsDialog@@YA?AW4INDIVIDUAL_CONFLICT_DIALOG_RESULT@@PEAUHWND__@@W4OPERATION_TYPE@@PEAUIShellItem@@2PEAUIConflictInterrupt@@PEAVCollectedConflictTelemetry@@PEAPEAUOPERATION_INTERRUPT_RESPONSE_AGGREGATED@@@Z
+ * Callees:
+ *     ?Return_GetLastError@in1diag3@details@wil@@YAJPEAXIPEBD@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?StringCchPrintfW@@YAJPEAG_KPEBGZZ
+ *     __security_check_cookie
+ *     GetFixedFileInfo
+ *     GetVersionInfoData
+ *     memset_0
+ */
+
+// Hidden C++ exception states: #wind=4
+__int64 __fastcall lambda_923fb1053e2a51db2d6ef71cd6824ee5_::operator()(_DWORD **a1)
+{
+  __int64 v2; // rdx
+  const char *v3; // r9
+  int VersionInfoData; // eax
+  unsigned int v6; // ebx
+  HLOCAL v7; // rbx
+  int FixedFileInfo; // eax
+  unsigned int LastError; // edi
+  _DWORD *v10; // r14
+  const char *v11; // r9
+  int v12; // eax
+  __int64 v13; // rdx
+  int v14; // eax
+  HLOCAL v15; // rdi
+  int v16; // eax
+  unsigned int v17; // esi
+  LPVOID lpBuffer; // [rsp+20h] [rbp-E0h] BYREF
+  LPVOID v19; // [rsp+28h] [rbp-D8h] BYREF
+  HLOCAL hMem; // [rsp+30h] [rbp-D0h] BYREF
+  HLOCAL v21; // [rsp+38h] [rbp-C8h] BYREF
+  WCHAR pszPath[264]; // [rsp+40h] [rbp-C0h] BYREF
+  WCHAR Filename[264]; // [rsp+250h] [rbp+150h] BYREF
+  WCHAR Buffer[264]; // [rsp+460h] [rbp+360h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+698h] [rbp+598h]
+
+  memset_0(Filename, 0, 0x208uLL);
+  if ( !GetModuleFileNameW(g_hinst, Filename, 0x104u) )
+  {
+    return wil::details::in1diag3::Return_GetLastError(
+             retaddr,
+             (void *)0xDA6,
+             (__int64)"shell\\shell32\\individualconflictsdialog.cpp",
+             v3);
+  }
+  hMem = 0LL;
+  VersionInfoData = GetVersionInfoData(Filename, v2, &hMem);
+  v6 = VersionInfoData;
+  if ( VersionInfoData < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      3498LL,
+      (__int64)"shell\\shell32\\individualconflictsdialog.cpp",
+      (const char *)(unsigned int)VersionInfoData);
+    if ( hMem )
+    {
+      LocalFree(hMem);
+    }
+    return v6;
+  }
+  lpBuffer = 0LL;
+  v7 = hMem;
+  FixedFileInfo = GetFixedFileInfo(hMem, &lpBuffer);
+  LastError = FixedFileInfo;
+  if ( FixedFileInfo < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      3501LL,
+      (__int64)"shell\\shell32\\individualconflictsdialog.cpp",
+      (const char *)(unsigned int)FixedFileInfo);
+    if ( v7 )
+    {
+      LocalFree(v7);
+    }
+    return LastError;
+  }
+  v10 = *a1;
+  *v10 = *((_DWORD *)lpBuffer + 2);
+  v10[1] = *((_DWORD *)lpBuffer + 3);
+  memset_0(Buffer, 0, 0x208uLL);
+  if ( !GetWindowsDirectoryW(Buffer, 0x104u) )
+  {
+    LastError = wil::details::in1diag3::Return_GetLastError(
+                  retaddr,
+                  (void *)0xDB4,
+                  (__int64)"shell\\shell32\\individualconflictsdialog.cpp",
+                  v11);
+    if ( v7 )
+    {
+      LocalFree(v7);
+    }
+    return LastError;
+  }
+  memset_0(pszPath, 0, 0x208uLL);
+  v12 = StringCchPrintfW(pszPath, 260LL, L"%s\\SystemResources\\shell32.dll.mun", Buffer);
+  LastError = v12;
+  if ( v12 < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      3512LL,
+      (__int64)"shell\\shell32\\individualconflictsdialog.cpp",
+      (const char *)(unsigned int)v12);
+    if ( v7 )
+    {
+      LocalFree(v7);
+    }
+    return LastError;
+  }
+  if ( !PathFileExistsW(pszPath) )
+  {
+    LastError = -2147024894;
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      3515LL,
+      (__int64)"shell\\shell32\\individualconflictsdialog.cpp",
+      (const char *)0x80070002LL);
+    if ( v7 )
+    {
+      LocalFree(v7);
+    }
+    return LastError;
+  }
+  v21 = 0LL;
+  v14 = GetVersionInfoData(pszPath, v13, &v21);
+  LastError = v14;
+  if ( v14 < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      3518LL,
+      (__int64)"shell\\shell32\\individualconflictsdialog.cpp",
+      (const char *)(unsigned int)v14);
+    if ( v21 )
+    {
+      LocalFree(v21);
+    }
+    if ( v7 )
+    {
+      LocalFree(v7);
+    }
+    return LastError;
+  }
+  v19 = 0LL;
+  v15 = v21;
+  v16 = GetFixedFileInfo(v21, &v19);
+  v17 = v16;
+  if ( v16 >= 0 )
+  {
+    v10[2] = *((_DWORD *)v19 + 2);
+    v10[3] = *((_DWORD *)v19 + 3);
+    if ( v15 )
+    {
+      LocalFree(v15);
+    }
+    if ( v7 )
+    {
+      LocalFree(v7);
+    }
+    return 0LL;
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      3521LL,
+      (__int64)"shell\\shell32\\individualconflictsdialog.cpp",
+      (const char *)(unsigned int)v16);
+    if ( v15 )
+    {
+      LocalFree(v15);
+    }
+    if ( v7 )
+    {
+      LocalFree(v7);
+    }
+    return v17;
+  }
+}

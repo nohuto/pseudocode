@@ -1,0 +1,52 @@
+/*
+ * XREFs of VerifierKeAcquireInStackQueuedSpinLockForDpcCommon
+ * Callers:
+ *     VerifierKeAcquireInStackQueuedSpinLockForDpc
+ * Callees:
+ *     _guard_dispatch_icall_no_overrides
+ *     VfAvlCleanupLockContext
+ *     VfAvlInitializeLockContext
+ *     VfAvlLookupTreeNode
+ *     VfDriverIsKernelImageAddress
+ *     ViTargetUpdateTreeAllowed
+ */
+
+__int64 __fastcall VerifierKeAcquireInStackQueuedSpinLockForDpcCommon(__int64 a1, unsigned __int64 a2, __int64 a3)
+{
+  unsigned __int64 v4; // r8
+  int v6; // eax
+  unsigned int v7; // edx
+  unsigned __int64 v8; // r8
+  _QWORD *v9; // rax
+  __int64 v10; // rdx
+  __int64 v11; // rax
+  __int128 v13; // [rsp+20h] [rbp-28h] BYREF
+  __int64 v14; // [rsp+30h] [rbp-18h]
+
+  v4 = a2;
+  ++dword_140F045C8;
+  if ( (MmVerifierData & 0x1000) != 0 )
+  {
+    v13 = 0LL;
+    v14 = 0LL;
+    if ( ViTargetUpdateTreeAllowed(a1, a2, a2) )
+    {
+      LOBYTE(v6) = VfDriverIsKernelImageAddress(v4);
+      if ( !v6 )
+      {
+        VfAvlInitializeLockContext((__int64)&v13, 1);
+        v9 = VfAvlLookupTreeNode(&ViTargetDriversAvl, (__int64)&v13, v8, v7);
+        if ( v9 )
+        {
+          v11 = v9[8];
+          if ( v11 )
+          {
+            _InterlockedIncrement((volatile signed __int32 *)(v11 + 164));
+          }
+        }
+        VfAvlCleanupLockContext((__int64)&v13, v10);
+      }
+    }
+  }
+  return guard_dispatch_icall_no_overrides(a1, a3, v4);
+}

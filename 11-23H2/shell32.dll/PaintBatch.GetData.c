@@ -1,0 +1,32 @@
+/*
+ * XREFs of ?GetData@PaintBatch@@UEAAXPEAPEAXPEAUtagRECT@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?throw_hresult@winrt@@YAXUhresult@1@@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+void __fastcall PaintBatch::GetData(PaintBatch *this, void **a2, struct tagRECT *a3)
+{
+  __int64 (__fastcall ***v6)(_QWORD, __int64 *, void **); // rcx
+  void *v7; // rbx
+  signed int v8; // eax
+  void *v9; // [rsp+20h] [rbp-28h] BYREF
+
+  v6 = *(__int64 (__fastcall ****)(_QWORD, __int64 *, void **))(*((_QWORD *)this + 4) + 56LL);
+  v7 = 0LL;
+  if ( v6 )
+  {
+    v9 = 0LL;
+    v8 = (**v6)(v6, &winrt::impl::guid_v<winrt::Windows::Foundation::IInspectable>, &v9);
+    if ( v8 < 0 )
+    {
+      winrt::throw_hresult(v8);
+    }
+    v7 = v9;
+  }
+  *a2 = v7;
+  *a3 = *(struct tagRECT *)(*((_QWORD *)this + 4) + 76LL);
+}

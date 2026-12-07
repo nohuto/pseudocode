@@ -1,0 +1,14 @@
+/*
+ * XREFs of DxgkGetGlobalRawmodeFlag
+ * Callers:
+ *     ?DisableDWMVirtualModeOnVidPnSource@@YAJII@Z
+ *     ?PinPresentPathModalityFromMode@@YAJPEBU_DXGDMM_INTERFACE@@QEAXPEAUD3DKMDT_HVIDPN__@@QEBU_DXGDMM_VIDPN_INTERFACE@@PEAUD3DKMDT_HVIDPNTOPOLOGY__@@QEBU_DXGDMM_VIDPNTOPOLOGY_INTERFACE@@I_KPEAU_DXGK_DISPLAYMODE_INFO@@W4_D3DKMDT_VIDPN_PRESENT_PATH_SCALING@@EEPEAPEAU2@@Z
+ *     ?RetrievePersisted@CCD_TOPOLOGY@@QEAAJIPEAG@Z
+ * Callees:
+ *     ?Global@CCD_BTL@@SAAEAV1@XZ
+ */
+
+bool DxgkGetGlobalRawmodeFlag()
+{
+  return *((_BYTE *)CCD_BTL::Global() + 152) != 0;
+}

@@ -1,0 +1,23 @@
+/*
+ * XREFs of HAUDIOSRVDIAGNOSTICS_rundown
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?StartADGTerminationTimer@CAudioDGProcess@@AEAAJXZ
+ */
+
+void __fastcall HAUDIOSRVDIAGNOSTICS_rundown(__int64 a1)
+{
+  LPCRITICAL_SECTION v1; // rbx
+
+  v1 = g_ADGProcess;
+  if ( a1 == *(_QWORD *)&g_ADGProcess[2].LockCount )
+  {
+    EnterCriticalSection(g_ADGProcess);
+    if ( LODWORD(v1[1].DebugInfo)-- == 1 )
+    {
+      CAudioDGProcess::StartADGTerminationTimer((CAudioDGProcess *)v1);
+    }
+    LeaveCriticalSection(v1);
+  }
+}

@@ -1,0 +1,58 @@
+/*
+ * XREFs of ?OnDestroy@FlowUIBase@@UEAAXXZ
+ * Callers:
+ *     ?OnDestroy@DeviceHierarchy@@UEAAXXZ
+ *     ?OnDestroy@DevicesUI@@UEAAXXZ
+ *     ?OnDestroy@SharingUI@@UEAAXXZ
+ * Callees:
+ *     ??$SafeDestroy@VElement@DirectUI@@@@YAXPEAPEAVElement@DirectUI@@@Z
+ *     ?FreeSharableItemDescriptor@@YAXPEAUSHARABLE_ITEM_DESCRIPTOR@@@Z
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     ?InternalRelease@?$ComPtr@VAccountsSettingsController@@@WRL@Microsoft@@IEAAKXZ
+ *     ?InternalUnlock@SyncLockExclusive@Details@Wrappers@WRL@Microsoft@@AEAAXXZ
+ *     ?UninitThread@CDUIResourceManager@@QEAAXXZ
+ *     _guard_xfg_dispatch_icall_nop
+ *     WPP_SF_
+ */
+
+void __fastcall FlowUIBase::OnDestroy(FlowUIBase *this, __int64 a2)
+{
+  PVOID *v3; // rcx
+  RTL_SRWLOCK **v4; // r14
+  RTL_SRWLOCK *v5; // rdi
+  RTL_SRWLOCK *v6; // rbx
+  __int64 v7; // rdx
+  RTL_SRWLOCK *v8; // [rsp+30h] [rbp+8h] BYREF
+
+  v3 = (PVOID *)WPP_GLOBAL_Control;
+  if ( WPP_GLOBAL_Control != &WPP_GLOBAL_Control
+    && (*((_BYTE *)WPP_GLOBAL_Control + 108) & 1) != 0
+    && *((_BYTE *)WPP_GLOBAL_Control + 105) >= 4u )
+  {
+    WPP_SF_(*((_QWORD *)WPP_GLOBAL_Control + 12), 0xAu, (__int64)&WPP_12322ab774f73d0db76a30000e031099_Traceguids);
+    v3 = (PVOID *)WPP_GLOBAL_Control;
+  }
+  v4 = (RTL_SRWLOCK **)((char *)this + 304);
+  if ( *((_QWORD *)this + 38) )
+  {
+    if ( v3 != &WPP_GLOBAL_Control && (*((_BYTE *)v3 + 108) & 1) != 0 && *((_BYTE *)v3 + 105) >= 4u )
+    {
+      WPP_SF_((__int64)v3[12], 0xBu, (__int64)&WPP_12322ab774f73d0db76a30000e031099_Traceguids);
+    }
+    (*(void (__fastcall **)(_QWORD, _QWORD))(**((_QWORD **)this + 28) + 32LL))(
+      *((_QWORD *)this + 28),
+      *((unsigned int *)this + 78));
+    v5 = *v4;
+    v6 = *v4 + 6;
+    AcquireSRWLockExclusive(v6);
+    v8 = v6;
+    Microsoft::WRL::ComPtr<AccountsSettingsController>::InternalRelease((CSafeElementProxy **)&v5[7]);
+    Microsoft::WRL::Wrappers::Details::SyncLockExclusive::InternalUnlock(&v8);
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)this + 38);
+  }
+  SafeDestroy<DirectUI::Element>((__int64 *)this + 47, a2);
+  SafeDestroy<DirectUI::Element>((__int64 *)this + 48, v7);
+  DirectUI::Element::OnDestroy((__int64)this);
+  CDUIResourceManager::UninitThread(g_SharingAndDevicesDUILifetimeManager);
+  FreeSharableItemDescriptor((LPVOID *)this + 34);
+}

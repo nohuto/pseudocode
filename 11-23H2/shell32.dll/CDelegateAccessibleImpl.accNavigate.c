@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?accNavigate@CDelegateAccessibleImpl@@UEAAJJUtagVARIANT@@PEAU2@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CDelegateAccessibleImpl::accNavigate(
+        CDelegateAccessibleImpl *this,
+        __int64 a2,
+        struct tagVARIANT *a3,
+        struct tagVARIANT *a4)
+{
+  __int64 *v4; // rcx
+  __int64 v5; // rax
+  IRecordInfo *pRecInfo; // xmm1_8
+  __int128 v8; // [rsp+30h] [rbp-28h] BYREF
+  IRecordInfo *v9; // [rsp+40h] [rbp-18h]
+
+  v4 = (__int64 *)*((_QWORD *)this + 1);
+  if ( !v4 )
+  {
+    return 2147549183LL;
+  }
+  v5 = *v4;
+  pRecInfo = a3->pRecInfo;
+  v8 = *(_OWORD *)&a3->vt;
+  v9 = pRecInfo;
+  return (*(__int64 (__fastcall **)(__int64 *, __int64, __int128 *, struct tagVARIANT *))(v5 + 184))(v4, a2, &v8, a4);
+}

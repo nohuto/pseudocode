@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?ULongLongSub@@YAJ_K0PEA_K@Z
+ * Callers:
+ *     ?_GetNextTimerDuration@CSlideshowWorker@@AEAAKXZ
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall ULongLongSub(unsigned __int64 a1, unsigned __int64 a2, unsigned __int64 *a3)
+{
+  unsigned __int64 v3; // rax
+
+  if ( a1 < a2 )
+  {
+    v3 = -1LL;
+  }
+  else
+  {
+    v3 = a1 - a2;
+  }
+  *a3 = v3;
+  return a1 < a2 ? 0x80070216 : 0;
+}

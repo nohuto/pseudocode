@@ -1,0 +1,20 @@
+/*
+ * XREFs of ??_GNDIS_PD_MEM_BLOCK@@QEAAPEAXI@Z
+ * Callers:
+ *     ?NdisPDAllocateBufferSet@@YAJPEAUPD_BUFFER_MANAGEMENT_GROUP_HANDLE__@@KGPEAKKPEAPEAUPD_BUFFER_SET_HANDLE__@@@Z
+ *     ?NdisPDAllocateMemory@@YAJPEAUPD_BUFFER_MANAGEMENT_GROUP_HANDLE__@@KPEAKPEAT_LARGE_INTEGER@@PEAPEAXPEAPEAUPD_MEMORY_HANDLE__@@@Z
+ *     ?NdisPDFreeBufferSet@@YAXPEAUPD_BUFFER_SET_HANDLE__@@@Z
+ *     ?NdisPDFreeMemory@@YAXPEAUPD_MEMORY_HANDLE__@@@Z
+ * Callees:
+ *     ??1NDIS_PD_MEM_BLOCK@@QEAA@XZ
+ */
+
+NDIS_PD_MEM_BLOCK *__fastcall NDIS_PD_MEM_BLOCK::`scalar deleting destructor'(NDIS_PD_MEM_BLOCK *P)
+{
+  NDIS_PD_MEM_BLOCK::~NDIS_PD_MEM_BLOCK(P);
+  if ( P )
+  {
+    ExFreePoolWithTag(P, 'mADN');
+  }
+  return P;
+}

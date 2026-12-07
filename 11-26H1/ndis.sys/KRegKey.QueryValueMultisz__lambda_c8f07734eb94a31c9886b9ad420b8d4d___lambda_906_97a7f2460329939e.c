@@ -1,0 +1,156 @@
+/*
+ * XREFs of KRegKey::QueryValueMultisz__lambda_c8f07734eb94a31c9886b9ad420b8d4d___lambda_90693e01559ab5daa9d90de50bdb401e___
+ * Callers:
+ *     ?ReadStringArray@NetSetupPropertyBag@@QEAAJAEBU_NETSETUPPROPKEY@@AEAV?$KArray@V?$unique_ptr@UKString@Rtl@@U?$default_delete@UKString@Rtl@@@wistd@@@wistd@@$00@Rtl@@@Z
+ * Callees:
+ *     ??$reset@PEAE@?$unique_ptr@$$BY0A@EU?$default_delete@$$BY0A@E@wistd@@@wistd@@QEAAXPEAE@Z
+ *     ??_V@YAXPEAX@Z
+ *     ?Initialize@KString@Rtl@@SAPEAU12@PEB_W@Z
+ *     ?reset@?$unique_ptr@UKString@Rtl@@U?$default_delete@UKString@Rtl@@@wistd@@@wistd@@QEAAXPEAUKString@Rtl@@@Z
+ *     ?resize@?$KArray@V?$unique_ptr@UKString@Rtl@@U?$default_delete@UKString@Rtl@@@wistd@@@wistd@@$00@Rtl@@QEAA_N_K@Z
+ *     __security_check_cookie
+ *     memset
+ */
+
+NTSTATUS __fastcall KRegKey::QueryValueMultisz__lambda_c8f07734eb94a31c9886b9ad420b8d4d___lambda_90693e01559ab5daa9d90de50bdb401e___(
+        HANDLE *a1,
+        UNICODE_STRING *a2,
+        __int64 a3,
+        __int64 a4)
+{
+  HANDLE v8; // rcx
+  PVOID v9; // rbx
+  _BYTE *v10; // rbp
+  NTSTATUS result; // eax
+  PVOID Pool2; // rax
+  NTSTATUS v13; // ebp
+  void *v14; // rcx
+  __int64 v15; // rax
+  __int64 v16; // rdx
+  unsigned int v17; // eax
+  wchar_t *v18; // r14
+  _BYTE *v19; // rdx
+  _WORD *v20; // rcx
+  unsigned int v21; // ebp
+  wchar_t *v22; // rsi
+  struct Rtl::KString *v23; // rax
+  ULONG ResultLength; // [rsp+30h] [rbp-148h] BYREF
+  PVOID v25; // [rsp+38h] [rbp-140h] BYREF
+  _BYTE KeyValueInformation[256]; // [rsp+40h] [rbp-138h] BYREF
+
+  memset(KeyValueInformation, 0, sizeof(KeyValueInformation));
+  v8 = *a1;
+  v9 = 0LL;
+  ResultLength = 0;
+  v25 = 0LL;
+  v10 = KeyValueInformation;
+  result = ZwQueryValueKey(v8, a2, KeyValuePartialInformation, KeyValueInformation, 0x100u, &ResultLength);
+  if ( result == STATUS_BUFFER_OVERFLOW )
+  {
+    Pool2 = ExAllocatePool2(POOL_FLAG_PAGED, ResultLength, 'zSlM');
+    wistd::unique_ptr<unsigned char [0],wistd::default_delete<unsigned char [0]>>::reset<unsigned char *>(&v25, Pool2);
+    v9 = v25;
+    if ( !v25 )
+    {
+      return STATUS_INSUFFICIENT_RESOURCES;
+    }
+    v13 = ZwQueryValueKey(*a1, a2, KeyValuePartialInformation, v25, ResultLength, &ResultLength);
+    v14 = v9;
+    if ( v13 < 0 )
+    {
+      operator delete[](v9);
+      return v13;
+    }
+    v10 = v9;
+  }
+  else
+  {
+    v14 = 0LL;
+    if ( result < 0 )
+    {
+      return result;
+    }
+  }
+  if ( *((_DWORD *)v10 + 1) != -57326 )
+  {
+    if ( v14 )
+    {
+      operator delete[](v14);
+    }
+    return STATUS_OBJECT_TYPE_MISMATCH;
+  }
+  v15 = *((unsigned int *)v10 + 2);
+  if ( (v15 & 1) != 0 )
+  {
+    if ( v14 )
+    {
+      operator delete[](v14);
+    }
+    return STATUS_INVALID_PARAMETER;
+  }
+  v16 = v15 + 12;
+  v17 = 0;
+  v18 = (wchar_t *)(v10 + 12);
+  v19 = &v10[v16];
+  v20 = v10 + 12;
+LABEL_16:
+  if ( v20 >= (_WORD *)v19 )
+  {
+    goto LABEL_36;
+  }
+  if ( *v20 )
+  {
+    while ( ++v20 < (_WORD *)v19 )
+    {
+      if ( !*v20 )
+      {
+        ++v17;
+        ++v20;
+        goto LABEL_16;
+      }
+    }
+LABEL_36:
+    if ( v9 )
+    {
+      operator delete[](v9);
+    }
+    return STATUS_BUFFER_TOO_SMALL;
+  }
+  if ( !Rtl::KArray<wistd::unique_ptr<Rtl::KString,wistd::default_delete<Rtl::KString>>,1>::resize(a3, v17) )
+  {
+LABEL_30:
+    if ( v9 )
+    {
+      operator delete[](v9);
+    }
+    return STATUS_INSUFFICIENT_RESOURCES;
+  }
+  v21 = 0;
+  while ( *v18 )
+  {
+    v22 = v18;
+    do
+    {
+      ++v22;
+    }
+    while ( *v22 );
+    v23 = Rtl::KString::Initialize(v18);
+    if ( !v23 )
+    {
+      goto LABEL_30;
+    }
+    if ( v21 >= *(_DWORD *)(a4 + 4) )
+    {
+      __fastfail(5u);
+    }
+    wistd::unique_ptr<Rtl::KString,wistd::default_delete<Rtl::KString>>::reset(
+      (void **)(*(_QWORD *)(a4 + 8) + 8LL * v21++),
+      v23);
+    v18 = v22 + 1;
+  }
+  if ( v9 )
+  {
+    operator delete[](v9);
+  }
+  return 0;
+}

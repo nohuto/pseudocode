@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?_InternalInit@CQuickLinks@@AEAAJXZ
+ * Callers:
+ *     ?Load@CQuickLinks@@UEAAJPEAUIStream@@@Z
+ *     ?ShowDW@CQuickLinks@@UEAAJH@Z
+ * Callees:
+ *     ?_CreateQuickLinksFolder@CQuickLinks@@AEAAJPEAGK@Z
+ *     ?InitializeSFB@CISFBand@@UEAAJPEAUIShellFolder@@PEBU_ITEMIDLIST_ABSOLUTE@@@Z
+ *     __security_check_cookie
+ *     SHParseDisplayName
+ */
+
+__int64 __fastcall CQuickLinks::_InternalInit(CQuickLinks *this)
+{
+  LPITEMIDLIST ppidl; // [rsp+30h] [rbp-238h] BYREF
+  WCHAR pszName[264]; // [rsp+40h] [rbp-228h] BYREF
+
+  if ( (*((_BYTE *)this + 552) & 1) == 0
+    && !*((_QWORD *)this + 40)
+    && CQuickLinks::_CreateQuickLinksFolder(this, (char *)pszName) >= 0
+    && SHParseDisplayName(pszName, 0LL, &ppidl, 0, 0LL) >= 0 )
+  {
+    CISFBand::InitializeSFB((CQuickLinks *)((char *)this + 272), 0LL, ppidl);
+    CoTaskMemFree(ppidl);
+  }
+  *((_DWORD *)this + 138) |= 1u;
+  return 0LL;
+}

@@ -1,0 +1,27 @@
+/*
+ * XREFs of ??$?RAEAUstring_tag@tson@@@output_archive@tson@@QEAAAEAV01@AEAUstring_tag@1@@Z
+ * Callers:
+ *     ??$?RV?$nvp@AEAJ@tson@@V?$nvp@AEAUansistring_tag@tson@@@1@V?$nvp@AEAG@1@V21@V?$nvp@AEAI@1@V?$nvp@AEAUstring_tag@tson@@@1@V21@@output_archive@tson@@QEAAAEAV01@$$QEAV?$nvp@AEAJ@1@$$QEAV?$nvp@AEAUansistring_tag@tson@@@1@$$QEAV?$nvp@AEAG@1@1$$QEAV?$nvp@AEAI@1@$$QEAV?$nvp@AEAUstring_tag@tson@@@1@1@Z
+ *     ??$?RV?$nvp@Ustring_tag@tson@@@tson@@@output_archive@tson@@QEAAAEAV01@$$QEAV?$nvp@Ustring_tag@tson@@@1@@Z
+ * Callees:
+ *     ?write_string_bytes@output_archive@tson@@AEAAX_KPEAX0@Z
+ *     ?write_type@output_archive@tson@@AEAA_N_NW4archive_marker@details@2@@Z
+ */
+
+tson::output_archive *__fastcall tson::output_archive::operator()<tson::string_tag &>(
+        tson::output_archive *this,
+        __m128i *a2)
+{
+  void *v3; // rdi
+  __int64 v4; // xmm0_8
+  __m128i v6; // [rsp+20h] [rbp-38h]
+
+  v6 = *a2;
+  v3 = (void *)a2->m128i_i64[0];
+  if ( tson::output_archive::write_type((tson::write_buffer **)this, a2->m128i_i64[0] == 0, 24) )
+  {
+    v4 = _mm_srli_si128(v6, 8).m128i_u64[0];
+    tson::output_archive::write_string_bytes(this, v4, v3, 2 * v4);
+  }
+  return this;
+}

@@ -1,0 +1,41 @@
+/*
+ * XREFs of ?IsGpqForegroundAccessibleExplicit@@YAHHPEAUtagTHREADINFO@@UtagUIPI_INFO@@H@Z
+ * Callers:
+ *     ?EditionKeyEventLLHookV2@@YA_NPEAUtagTHREADINFO@@GGKEG_N1K_K1PEBUtagUIPI_INFO@@@Z
+ *     ?IsGpqForegroundAccessibleForPti@@YAHPEAUtagTHREADINFO@@H@Z
+ *     EditionIsGpqForegroundAccessibleExplicit
+ *     EditionKeyEventLLHook
+ * Callees:
+ *     ?IsForegroundShellFrameQueueAccessible@@YAHPEBUtagTHREADINFO@@@Z
+ */
+
+__int64 __fastcall IsGpqForegroundAccessibleExplicit(__int64 a1, const struct tagTHREADINFO *a2, __int64 a3, int a4)
+{
+  unsigned int v4; // ebx
+  __int64 v8; // rcx
+  __int64 UserSessionState; // rax
+
+  v4 = 0;
+  if ( !(_DWORD)a1 )
+  {
+    return 1;
+  }
+  if ( !*(_QWORD *)(W32GetUserSessionState(a1) + 20064) )
+  {
+    return 1;
+  }
+  if ( a4 )
+  {
+    return 1;
+  }
+  if ( (unsigned int)IsForegroundShellFrameQueueAccessible(a2) )
+  {
+    return 1;
+  }
+  UserSessionState = W32GetUserSessionState(v8);
+  if ( (unsigned __int8)UIPrivilegeIsolation::CheckAccess(a3, *(_QWORD *)(UserSessionState + 20064), 0LL) )
+  {
+    return 1;
+  }
+  return v4;
+}

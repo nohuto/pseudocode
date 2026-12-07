@@ -1,0 +1,81 @@
+/*
+ * XREFs of PciBus_WaitWakeCompletion
+ * Callers:
+ *     <none>
+ * Callees:
+ *     PciBus_PowerReference
+ *     WPP_RECORDER_SF_Dd
+ */
+
+void __fastcall PciBus_WaitWakeCompletion(
+        PDEVICE_OBJECT DeviceObject,
+        UCHAR MinorFunction,
+        POWER_STATE PowerState,
+        __int64 Context,
+        PIO_STATUS_BLOCK IoStatus)
+{
+  int Status; // eax
+  __int64 v7; // rcx
+  __int64 v8; // rcx
+  KIRQL v9; // al
+  _IRP *v10; // rcx
+  KIRQL v11; // bp
+  KIRQL v12; // bl
+  int v13; // [rsp+20h] [rbp-28h]
+
+  if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED && !PciSkipWppTracing[0] )
+  {
+    WPP_RECORDER_SF_Dd(*(PVOID *)(Context + 872), (IoStatus->Status >> 31) + 4, 5u, 0x11u, v13);
+  }
+  Status = IoStatus->Status;
+  if ( IoStatus->Status == -1073741536 )
+  {
+    *(_DWORD *)(Context + 636) = 0;
+  }
+  else
+  {
+    *(_DWORD *)(Context + 636) = Status;
+    if ( Status >= 0 )
+    {
+      v7 = *(_QWORD *)(Context + 144);
+      if ( v7 )
+      {
+        v8 = *(_QWORD *)(v7 + 992);
+        if ( v8 )
+        {
+          if ( ((*(_DWORD *)v8 - 4) & 0xFFFFFFFD) == 0 && *(_QWORD *)(v8 + 1800) )
+          {
+            IoInvalidateDeviceRelations(*(PDEVICE_OBJECT *)(Context + 280), BusRelations);
+          }
+        }
+      }
+    }
+  }
+  v9 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(Context + 560));
+  v10 = *(_IRP **)(Context + 416);
+  v11 = v9;
+  if ( v10 )
+  {
+    if ( IoStatus->Status >= 0 )
+    {
+      *(_BYTE *)(Context + 424) = PoGetSystemWake(v10);
+    }
+    *(_QWORD *)(Context + 416) = 0LL;
+  }
+  KeReleaseSpinLock((PKSPIN_LOCK)(Context + 560), v11);
+  if ( IoStatus->Status >= 0 )
+  {
+    v12 = KfRaiseIrql(2u);
+    PciBus_PowerReference(Context, 6);
+    _InterlockedOr64((volatile signed __int64 *)(Context + 728), 0x20000uLL);
+    KeLowerIrql(v12);
+  }
+  if ( (int)(IoStatus->Status + 0x80000000) < 0 || IoStatus->Status == -1073741536 )
+  {
+    ExInterlockedInsertTailList(
+      (PLIST_ENTRY)(*(_QWORD *)(Context + 136) + 1136LL),
+      (PLIST_ENTRY)(Context + 480),
+      (PKSPIN_LOCK)(*(_QWORD *)(Context + 136) + 1256LL));
+    KeSetEvent((PRKEVENT)(*(_QWORD *)(Context + 136) + 1312LL), 0, 0);
+  }
+}

@@ -1,0 +1,83 @@
+/*
+ * XREFs of ??1CSecondaryWindowRepresentation@@MEAA@XZ
+ * Callers:
+ *     ??_ECSecondaryWindowRepresentation@@MEAAPEAXI@Z
+ * Callees:
+ *     ??1?$DynArrayImpl@$0A@@@IEAA@XZ
+ *     ??1CBaseObject@@UEAA@XZ
+ *     ?Release@CBaseObject@@QEAAKXZ
+ *     ?ReleaseAllResources@CSecondaryWindowRepresentation@@AEAAXXZ
+ *     ?RemoveOwnedWindowRepresentation@CSecondaryWindowRepresentation@@AEAAXI@Z
+ *     ?RemoveSecondaryWindowRepresentation@CWindowData@@QEAAXPEAVCSecondaryWindowRepresentation@@@Z
+ *     McTemplateU0pp_EtwEventWriteTransfer
+ */
+
+void __fastcall CSecondaryWindowRepresentation::~CSecondaryWindowRepresentation(CSecondaryWindowRepresentation *this)
+{
+  CBaseObject *v2; // rcx
+  CBaseObject *v3; // rcx
+  CBaseObject *v4; // rcx
+  CBaseObject *v5; // rcx
+  unsigned int i; // edi
+  CBaseObject *v7; // rcx
+  CBaseObject *v8; // rcx
+  __int64 v9; // rax
+  __int64 v10; // r9
+
+  *(_QWORD *)this = &CSecondaryWindowRepresentation::`vftable'{for `CBaseObject'};
+  *((_QWORD *)this + 2) = &CSecondaryWindowRepresentation::`vftable'{for `ISecondaryWindowRepresentationChangedListener'};
+  CSecondaryWindowRepresentation::ReleaseAllResources(this);
+  v2 = (CBaseObject *)*((_QWORD *)this + 43);
+  if ( v2 )
+  {
+    CBaseObject::Release(v2);
+  }
+  v3 = (CBaseObject *)*((_QWORD *)this + 51);
+  if ( v3 )
+  {
+    CBaseObject::Release(v3);
+  }
+  v4 = (CBaseObject *)*((_QWORD *)this + 47);
+  if ( v4 )
+  {
+    CBaseObject::Release(v4);
+  }
+  v5 = (CBaseObject *)*((_QWORD *)this + 48);
+  if ( v5 )
+  {
+    CBaseObject::Release(v5);
+  }
+  for ( i = *((_DWORD *)this + 38); i; CSecondaryWindowRepresentation::RemoveOwnedWindowRepresentation(this, i) )
+  {
+    --i;
+  }
+  if ( (Microsoft_Windows_Dwm_UdwmEnableBits & 1) != 0 )
+  {
+    v9 = *((_QWORD *)this + 4);
+    if ( v9 )
+    {
+      v10 = *(_QWORD *)(v9 + 40);
+    }
+    else
+    {
+      v10 = 0LL;
+    }
+    McTemplateU0pp_EtwEventWriteTransfer((__int64)v5, &RemoveSecondaryWindowRepresentation_Destroy, this, v10);
+  }
+  if ( *((_BYTE *)this + 160) )
+  {
+    CWindowData::RemoveSecondaryWindowRepresentation(*((CWindowData **)this + 4), (__m128i *)this);
+  }
+  v7 = (CBaseObject *)*((_QWORD *)this + 6);
+  if ( v7 )
+  {
+    CBaseObject::Release(v7);
+  }
+  v8 = (CBaseObject *)*((_QWORD *)this + 7);
+  if ( v8 )
+  {
+    CBaseObject::Release(v8);
+  }
+  DynArrayImpl<0>::~DynArrayImpl<0>((void **)this + 16);
+  CBaseObject::~CBaseObject(this);
+}

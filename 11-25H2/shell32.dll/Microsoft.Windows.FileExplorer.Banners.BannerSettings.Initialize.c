@@ -1,0 +1,137 @@
+/*
+ * XREFs of ?Initialize@BannerSettings@Banners@FileExplorer@Windows@Microsoft@@QEAAJXZ
+ * Callers:
+ *     ?LayoutInitialized@BannerContainer@Banners@FileExplorer@Windows@Microsoft@@UEAAJXZ
+ *     ?LoadSchema@BannerDataModel@Banners@FileExplorer@Windows@Microsoft@@MEAAJXZ
+ *     ?Matches@BannerData@Banners@FileExplorer@Windows@Microsoft@@QEAA_NPEAUISyncRootManager@@PEBG1@Z
+ *     ?UpdateSettings@BannerData@Banners@FileExplorer@Windows@Microsoft@@AEAAJW4BANNER_NOTIFICATION_EVENT@@@Z
+ * Callees:
+ *     ??$_Add@$$QEAVBannerMetaData@Banners@FileExplorer@Windows@Microsoft@@@?$CTSimpleArray@VBannerMetaData@Banners@FileExplorer@Windows@Microsoft@@$0PPPPPPPO@V?$CTPolicyCoTaskMem@VBannerMetaData@Banners@FileExplorer@Windows@Microsoft@@@@V?$CSimpleArrayStandardCompareHelper@VBannerMetaData@Banners@FileExplorer@Windows@Microsoft@@@@V?$CSimpleArrayStandardMergeHelper@VBannerMetaData@Banners@FileExplorer@Windows@Microsoft@@@@@@QEAAJ$$QEAVBannerMetaData@Banners@FileExplorer@Windows@Microsoft@@PEA_K@Z
+ *     ??1?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@wil@@QEAA@XZ
+ *     ??1?$unique_storage@U?$resource_policy@PEAUHKEY__@@P6AJPEAU1@@Z$1?RegCloseKey@@YAJ0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@QEAA@XZ
+ *     ??1BannerMetaData@Banners@FileExplorer@Windows@Microsoft@@QEAA@XZ
+ *     ?_InitializeFromRegistry@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAJPEAUHKEY__@@PEBG_N@Z
+ *     ?put@?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAUHKEY__@@P6AJPEAU1@@Z$1?RegCloseKey@@YAJ0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@wil@@QEAAPEAPEAUHKEY__@@XZ
+ *     ?ReportUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_BannersCanTargetKnownFolders@@@details@wil@@QEAAX_NW4ReportingKind@3@_K@Z
+ *     ?SHRegGetDWORDWithDefault@@YAXPEAUHKEY__@@PEBG1KPEAK@Z
+ *     __security_check_cookie
+ */
+
+// Hidden C++ exception states: #wind=6
+__int64 __fastcall Microsoft::Windows::FileExplorer::Banners::BannerSettings::Initialize(
+        Microsoft::Windows::FileExplorer::Banners::BannerSettings *this)
+{
+  HKEY *phkResult; // rax
+  LSTATUS v3; // eax
+  unsigned int v4; // ebx
+  DWORD v5; // ebx
+  DWORD i; // edx
+  HKEY *v7; // rax
+  unsigned __int64 v8; // r8
+  RTL_SRWLOCK *v9; // [rsp+40h] [rbp-59h] BYREF
+  HKEY hkey; // [rsp+48h] [rbp-51h] BYREF
+  DWORD cchName; // [rsp+50h] [rbp-49h] BYREF
+  unsigned int v12; // [rsp+54h] [rbp-45h] BYREF
+  HKEY hKey; // [rsp+58h] [rbp-41h] BYREF
+  DWORD pcbData[4]; // [rsp+60h] [rbp-39h] BYREF
+  void *v15; // [rsp+70h] [rbp-29h] BYREF
+  void *v16[3]; // [rsp+78h] [rbp-21h] BYREF
+  _BYTE pvData[8]; // [rsp+90h] [rbp-9h] BYREF
+  unsigned int v18; // [rsp+98h] [rbp-1h] BYREF
+  void *v19[4]; // [rsp+A0h] [rbp+7h] BYREF
+  WCHAR SubKey[20]; // [rsp+C0h] [rbp+27h] BYREF
+
+  AcquireSRWLockExclusive(&stru_18075E180);
+  v9 = &stru_18075E180;
+  if ( byte_18075E178 )
+  {
+    ReleaseSRWLockExclusive(&stru_18075E180);
+    return 1LL;
+  }
+  else
+  {
+    hKey = 0LL;
+    phkResult = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>>::put(&hKey);
+    v3 = RegOpenKeyExW(
+           HKEY_CURRENT_USER,
+           L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\BannerSettings",
+           0,
+           0x20019u,
+           phkResult);
+    v4 = v3;
+    if ( v3 )
+    {
+      if ( v3 > 0 )
+      {
+        v4 = (unsigned __int16)v3 | 0x80070000;
+      }
+    }
+    else
+    {
+      wil::details::FeatureImpl<__WilFeatureTraits_Feature_BannersCanTargetKnownFolders>::ReportUsage(
+        `wil::Feature<__WilFeatureTraits_Feature_BannersCanTargetKnownFolders>::GetImpl'::`2'::impl,
+        1u,
+        0);
+      v5 = 0;
+      for ( i = 0; ; i = v5 )
+      {
+        cchName = 20;
+        if ( RegEnumKeyExW(hKey, i, SubKey, &cchName, 0LL, 0LL, 0LL, 0LL) )
+        {
+          break;
+        }
+        hkey = 0LL;
+        v7 = wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>>::put(&hkey);
+        if ( !RegOpenKeyExW(hKey, SubKey, 0, 0x20019u, v7) )
+        {
+          memset(v16, 0, sizeof(v16));
+          memset(v19, 0, 24);
+          v12 = 0;
+          SHRegGetDWORDWithDefault(hkey, 0LL, L"scenarioType", 0, &v12);
+          LODWORD(v15) = v12;
+          if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_InitializeFromRegistry(
+                      v19,
+                      hkey,
+                      L"BannerId") >= 0 )
+          {
+            if ( v19[0] )
+            {
+              if ( *(_WORD *)v19[0] )
+              {
+                if ( (int)Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_InitializeFromRegistry(
+                            v16,
+                            hkey,
+                            L"folderScope") >= 0 )
+                {
+                  if ( v16[0] )
+                  {
+                    if ( *(_WORD *)v16[0] )
+                    {
+                      pcbData[0] = 8;
+                      if ( !RegGetValueW(hkey, 0LL, L"LastShownTime", 8u, 0LL, pvData, pcbData) )
+                      {
+                        SHRegGetDWORDWithDefault(hkey, 0LL, L"Uptime", 0, &v18);
+                        CTSimpleArray<Microsoft::Windows::FileExplorer::Banners::BannerMetaData,4294967294,CTPolicyCoTaskMem<Microsoft::Windows::FileExplorer::Banners::BannerMetaData>,CSimpleArrayStandardCompareHelper<Microsoft::Windows::FileExplorer::Banners::BannerMetaData>,CSimpleArrayStandardMergeHelper<Microsoft::Windows::FileExplorer::Banners::BannerMetaData>>::_Add<Microsoft::Windows::FileExplorer::Banners::BannerMetaData &&>(
+                          qword_18075E188,
+                          (__int64)&v15,
+                          v8);
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+          Microsoft::Windows::FileExplorer::Banners::BannerMetaData::~BannerMetaData(&v15);
+        }
+        wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&hkey);
+        ++v5;
+      }
+      byte_18075E178 = 1;
+      v4 = 0;
+    }
+    wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&hKey);
+    wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockExclusive(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&v9);
+    return v4;
+  }
+}

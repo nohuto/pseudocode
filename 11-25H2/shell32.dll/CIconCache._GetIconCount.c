@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?_GetIconCount@CIconCache@@AEAAHXZ
+ * Callers:
+ *     ?AgeAndPrune@CIconCache@@QEAAHXZ
+ * Callees:
+ *     DSA_GetItemPtr
+ */
+
+__int64 __fastcall CIconCache::_GetIconCount(CIconCache *this)
+{
+  int *v1; // rax
+  unsigned int v2; // ebx
+  int v4; // esi
+  int i; // edi
+  bool v6; // zf
+  unsigned int v7; // eax
+
+  v1 = (int *)*((_QWORD *)this + 5);
+  v2 = 0;
+  if ( v1 )
+  {
+    v4 = *v1;
+    for ( i = 0; i < v4; v2 = v7 )
+    {
+      v6 = (*(_BYTE *)DSA_GetItemPtr(*((HDSA *)this + 5), i) & 3) == 0;
+      v7 = v2 + 1;
+      if ( v6 )
+      {
+        v7 = v2;
+      }
+      ++i;
+    }
+  }
+  return v2;
+}

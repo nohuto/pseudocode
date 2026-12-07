@@ -1,0 +1,22 @@
+/*
+ * XREFs of KeInsertQueueDpc
+ * Callers:
+ *     EtwInitialize
+ *     EtwpStopLoggerInstance
+ *     EtwpSynchronizeWithLogger
+ *     KdExitDebugger
+ *     KiCalibrateTimeAdjustment
+ *     ObpProcessRemoveObjectQueue
+ *     PnprQuiesceProcessors
+ *     PopEndMirroring
+ *     PopInvokeSystemStateHandler
+ *     PspProcessDelete
+ *     PspThreadDelete
+ * Callees:
+ *     KiInsertQueueDpc
+ */
+
+BOOLEAN __stdcall KeInsertQueueDpc(PRKDPC Dpc, PVOID SystemArgument1, PVOID SystemArgument2)
+{
+  return KiInsertQueueDpc((ULONG_PTR)Dpc, (__int64)SystemArgument1, (__int64)SystemArgument2, 0LL, 0);
+}

@@ -1,0 +1,52 @@
+/*
+ * XREFs of ??$MakeAndInitialize@VSwitchItem@@V1@AEAPEAUIApplicationView@@AEAW4GroupingType@@@Details@WRL@Microsoft@@YAJPEAPEAVSwitchItem@@AEAPEAUIApplicationView@@AEAW4GroupingType@@@Z
+ * Callers:
+ *     ?SwitchItem_CreateInstance@@YAJPEAUIApplicationView@@W4GroupingType@@AEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     ??0SwitchItem@@QEAA@XZ
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     ??3@YAXPEAX_K@Z
+ *     ?InternalRelease@?$ComPtr@VSwitchItem@@@WRL@Microsoft@@IEAAKXZ
+ *     ?RuntimeClassInitialize@SwitchItem@@QEAAJPEAUIApplicationView@@W4GroupingType@@@Z
+ *     ?SafeUnknownIncrementReference@Details@WRL@Microsoft@@YAKAECJ@Z
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<SwitchItem,SwitchItem,IApplicationView * &,enum GroupingType &>(
+        volatile int **a1,
+        int (__fastcall ****a2)(struct IApplicationView *, GUID *, __int64 *),
+        int *a3)
+{
+  volatile int *v6; // rax
+  int v7; // esi
+  volatile int *v8; // rdi
+  volatile int *v9; // rdx
+  volatile int *v11; // [rsp+40h] [rbp+8h] BYREF
+  __int64 v12; // [rsp+58h] [rbp+20h]
+
+  *a1 = 0LL;
+  v6 = (volatile int *)operator new(200LL, (const struct std::nothrow_t *)&std::nothrow);
+  v11 = v6;
+  if ( v6 )
+  {
+    v8 = (volatile int *)SwitchItem::SwitchItem((SwitchItem *)v6);
+    v11 = v8;
+    v12 = 0LL;
+    v7 = SwitchItem::RuntimeClassInitialize((__int64)v8, *a2, *a3);
+    if ( v7 >= 0 )
+    {
+      if ( v8 )
+      {
+        Microsoft::WRL::Details::SafeUnknownIncrementReference((Microsoft::WRL::Details *)(v8 + 23), v9);
+      }
+      *a1 = v8;
+      v7 = 0;
+    }
+    Microsoft::WRL::ComPtr<SwitchItem>::InternalRelease(&v11);
+  }
+  else
+  {
+    return (unsigned int)-2147024882;
+  }
+  return (unsigned int)v7;
+}

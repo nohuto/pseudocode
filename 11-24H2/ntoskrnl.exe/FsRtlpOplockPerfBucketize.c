@@ -1,0 +1,35 @@
+/*
+ * XREFs of FsRtlpOplockPerfBucketize
+ * Callers:
+ *     FsRtlpOplockPerfSendData
+ * Callees:
+ *     KeQueryPerformanceCounter
+ */
+
+signed __int64 __fastcall FsRtlpOplockPerfBucketize(_QWORD *a1)
+{
+  LARGE_INTEGER PerformanceCounter; // r8
+  unsigned __int16 v3; // ax
+  LONGLONG v4; // r8
+  unsigned __int16 i; // dx
+  __m128i *v6; // rdx
+
+  PerformanceCounter = KeQueryPerformanceCounter(0LL);
+  v3 = word_140E65DD8;
+  v4 = PerformanceCounter.QuadPart - *a1;
+  for ( i = 0; i < (unsigned __int16)word_140E65DD8; ++i )
+  {
+    if ( v4 < g_OplockPerfLatencyLevels[i] )
+    {
+      v3 = i;
+      break;
+    }
+  }
+  v6 = (__m128i *)(**(_QWORD **)g_OplockPerfData + 16LL * v3);
+  *v6 = _mm_add_epi64(_mm_unpacklo_epi64((__m128i)1uLL, (__m128i)(unsigned __int64)v4), _mm_loadu_si128(v6));
+  if ( v4 > *(_QWORD *)(*(_QWORD *)g_OplockPerfData + 16LL) )
+  {
+    *(_QWORD *)(*(_QWORD *)g_OplockPerfData + 16LL) = v4;
+  }
+  return _InterlockedIncrement64((volatile signed __int64 *)(g_OplockPerfData + 16));
+}

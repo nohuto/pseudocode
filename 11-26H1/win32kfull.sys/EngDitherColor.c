@@ -1,0 +1,65 @@
+/*
+ * XREFs of EngDitherColor
+ * Callers:
+ *     ?bGetRealizedBrush@@YAHPEAVBRUSH@@PEAVEBRUSHOBJ@@P6AHPEAU_BRUSHOBJ@@PEAU_SURFOBJ@@33PEAU_XLATEOBJ@@K@Z@Z
+ *     ?PanDitherColor@@YAKPEAUDHPDEV__@@KKPEAK@Z
+ * Callees:
+ *     ?vComputeSubspaces@@YAPEAU_VERTEX_DATA@@KPEAU1@@Z
+ *     ?vDitherColor4bpp@@YAXPEAKPEAU_VERTEX_DATA@@1K@Z
+ *     ?vDitherColor8bpp@@YAXPEAKPEAU_VERTEX_DATA@@1K@Z
+ *     __security_check_cookie
+ */
+
+ULONG __stdcall EngDitherColor(HDEV hdev, ULONG iMode, ULONG rgb, ULONG *pul)
+{
+  ULONG v6; // r8d
+  int v7; // edi
+  struct _VERTEX_DATA *v8; // rax
+  __int64 v9; // r9
+  unsigned int v10; // r9d
+  __int64 v11; // rdx
+  __int64 v12; // rcx
+  _BYTE v15[32]; // [rsp+28h] [rbp-30h] BYREF
+
+  v6 = 0;
+  if ( *((_WORD *)hdev + 1048) == 8 && *((_WORD *)hdev + 1049) == 8 )
+  {
+    if ( iMode == 2 )
+    {
+      *(_OWORD *)pul = 0LL;
+      *((_OWORD *)pul + 1) = 0LL;
+      v10 = ((unsigned int)(unsigned __int8)((unsigned __int16)(28 * BYTE2(rgb)
+                                                              + 77 * (unsigned __int8)rgb
+                                                              + 151 * BYTE1(rgb)) >> 8)
+           + 1) >> 2;
+      if ( v10 )
+      {
+        v11 = v10;
+        do
+        {
+          v12 = (unsigned __int8)byte_140374FE8[v11 + 23];
+          pul[v12] |= byte_140375040[--v11 + 128];
+          --v10;
+        }
+        while ( v10 );
+      }
+      return 1;
+    }
+    v7 = *((_DWORD *)hdev + 523);
+    if ( v7 == 3 || v7 == 2 )
+    {
+      v8 = vComputeSubspaces(rgb, (struct _VERTEX_DATA *)v15);
+      v9 = (v8 - (struct _VERTEX_DATA *)v15) >> 3;
+      if ( v7 == 3 )
+      {
+        vDitherColor8bpp(pul, (struct _VERTEX_DATA *)v15, v8, v9);
+      }
+      else
+      {
+        vDitherColor4bpp(pul, (struct _VERTEX_DATA *)v15, v8, v9);
+      }
+      return 1;
+    }
+  }
+  return v6;
+}

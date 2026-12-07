@@ -1,0 +1,155 @@
+/*
+ * XREFs of WPP_RECORDER_SF_qqqss
+ * Callers:
+ *     ACPIBusAndFilterIrpQueryEjectRelations
+ *     ACPIBusIrpQueryBusRelations
+ *     ACPIDeviceCancelWaitWakeIrp
+ *     ACPIDockIrpQueryEjectRelations
+ *     ACPIIsPowerNodeInTransition
+ * Callees:
+ *     _guard_dispatch_icall
+ */
+
+NTSTATUS __fastcall WPP_RECORDER_SF_qqqss(
+        PVOID AutoLogContext,
+        UCHAR a2,
+        ULONG a3,
+        unsigned __int16 a4,
+        LPGUID MessageGuid,
+        char a6,
+        char a7,
+        char a8,
+        const char *a9,
+        const char *a10)
+{
+  const char *v10; // rsi
+  const char *v12; // rdi
+  __int64 v13; // rbx
+  unsigned __int64 v15; // r14
+  unsigned int MessageNumber; // r12d
+  ULONG v18; // eax
+  unsigned __int8 v19; // cf
+  __int64 v20; // r8
+  __int64 v21; // rax
+  __int64 v22; // rax
+  __int64 v23; // rbx
+  __int64 v25; // r8
+  const char *v26; // r9
+  __int64 v27; // rdx
+  __int64 v28; // rdx
+  const char *v29; // rcx
+
+  v10 = a9;
+  v12 = a10;
+  v13 = -1LL;
+  v15 = (unsigned __int64)a3 >> 16;
+  MessageNumber = a4;
+  v18 = WPP_GLOBAL_Control[v15].Flags[((a3 - 1) >> 5) & 0x7FF];
+  v19 = _bittest((const int *)&v18, (a3 - 1) & 0x1F);
+  v20 = 5LL;
+  if ( v19 && WPP_GLOBAL_Control[v15].Level >= a2 )
+  {
+    if ( a10 )
+    {
+      v25 = -1LL;
+      do
+      {
+        ++v25;
+      }
+      while ( a10[v25] );
+      v20 = v25 + 1;
+    }
+    v26 = a10;
+    if ( !a10 )
+    {
+      v26 = "NULL";
+    }
+    if ( a9 )
+    {
+      v27 = -1LL;
+      do
+      {
+        ++v27;
+      }
+      while ( a9[v27] );
+      v28 = v27 + 1;
+    }
+    else
+    {
+      v28 = 5LL;
+    }
+    v29 = a9;
+    if ( !a9 )
+    {
+      v29 = "NULL";
+    }
+    ((void (__fastcall *)(__int64, __int64, LPGUID, _QWORD, char *, __int64, char *, __int64, char *, __int64, const char *, __int64, const char *, __int64, _QWORD))pfnWppTraceMessage)(
+      WPP_GLOBAL_Control[v15].Logger,
+      43LL,
+      MessageGuid,
+      MessageNumber,
+      &a6,
+      8LL,
+      &a7,
+      8LL,
+      &a8,
+      8LL,
+      v29,
+      v28,
+      v26,
+      v20,
+      0LL);
+  }
+  if ( v12 )
+  {
+    v21 = -1LL;
+    do
+    {
+      ++v21;
+    }
+    while ( v12[v21] );
+    v22 = v21 + 1;
+  }
+  else
+  {
+    v22 = 5LL;
+  }
+  if ( !v12 )
+  {
+    v12 = "NULL";
+  }
+  if ( v10 )
+  {
+    do
+    {
+      ++v13;
+    }
+    while ( v10[v13] );
+    v23 = v13 + 1;
+  }
+  else
+  {
+    v23 = 5LL;
+  }
+  if ( !v10 )
+  {
+    v10 = "NULL";
+  }
+  return WppAutoLogTrace(
+           AutoLogContext,
+           a2,
+           a3,
+           MessageGuid,
+           MessageNumber,
+           &a6,
+           8LL,
+           &a7,
+           8LL,
+           &a8,
+           8LL,
+           v10,
+           v23,
+           v12,
+           v22,
+           0LL);
+}

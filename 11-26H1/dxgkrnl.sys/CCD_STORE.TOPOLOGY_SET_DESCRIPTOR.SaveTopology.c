@@ -1,0 +1,197 @@
+/*
+ * XREFs of ?SaveTopology@TOPOLOGY_SET_DESCRIPTOR@CCD_STORE@@QEAAJPEBVCCD_TOPOLOGY@@_N@Z
+ * Callers:
+ *     _anonymous_namespace_::_SaveTopologySetCallback
+ * Callees:
+ *     ?_WritePath@TOPOLOGY_SET_DESCRIPTOR@CCD_STORE@@AEAAJPEAXIPEBUD3DKMT_PATHMODALITY_DESCRIPTOR@@@Z
+ *     ?GetBitsPerPixel@@YAIW4_D3DDDIFORMAT@@@Z
+ *     ?GetGlobal@DXGGLOBAL@@SAPEAV1@XZ
+ *     ?GetModalitySetId@CCD_TOPOLOGY@@QEBAAEBVCCD_SET_STRING_ID@@XZ
+ *     ?GetPathDescriptor@CCD_TOPOLOGY@@QEBAPEBUD3DKMT_PATHMODALITY_DESCRIPTOR@@I@Z
+ *     ?IsInternalVideoOutput@@YAEW4_D3DKMDT_VIDEO_OUTPUT_TECHNOLOGY@@@Z
+ *     ?QueryCloneInfo@CCD_SET_STRING_ID@@QEBAJIPEAI00@Z
+ *     ?RtlStringCbPrintfW@@YAJPEAG_KPEBGZZ
+ *     ?TouchTopology@TOPOLOGY_SET_DESCRIPTOR@CCD_STORE@@QEAAJXZ
+ *     __security_check_cookie
+ *     _CcdOpenRegistrySubkey
+ *     _CcdWriteRegistryValues
+ */
+
+__int64 __fastcall CCD_STORE::TOPOLOGY_SET_DESCRIPTOR::SaveTopology(
+        CCD_STORE::TOPOLOGY_SET_DESCRIPTOR *this,
+        const struct CCD_TOPOLOGY *a2)
+{
+  int v3; // eax
+  unsigned int v4; // edi
+  void **ModalitySetId; // rax
+  unsigned __int16 *v6; // r13
+  unsigned int v7; // r14d
+  int v8; // eax
+  __int64 v9; // rax
+  unsigned __int16 v10; // cx
+  __int64 v11; // rax
+  unsigned __int16 v12; // cx
+  const struct D3DKMT_PATHMODALITY_DESCRIPTOR *PathDescriptor; // rax
+  CCD_STORE::TOPOLOGY_SET_DESCRIPTOR *v14; // rcx
+  __int64 v15; // r12
+  __int64 v16; // rdi
+  int v17; // eax
+  NTSTATUS v18; // eax
+  int v19; // r12d
+  int v20; // edx
+  int v21; // eax
+  unsigned int BitsPerPixel; // eax
+  int v23; // edx
+  int v24; // eax
+  int v25; // eax
+  int v26; // eax
+  __int16 v27; // dx
+  unsigned int v29; // [rsp+30h] [rbp-40h] BYREF
+  unsigned int v30; // [rsp+34h] [rbp-3Ch] BYREF
+  HANDLE Handle; // [rsp+38h] [rbp-38h] BYREF
+  int v32; // [rsp+40h] [rbp-30h]
+  ULONG v33; // [rsp+44h] [rbp-2Ch] BYREF
+  int v34; // [rsp+48h] [rbp-28h]
+  _DWORD v35[3]; // [rsp+4Ch] [rbp-24h] BYREF
+  WCHAR SourceString; // [rsp+58h] [rbp-18h] BYREF
+
+  *(_QWORD *)&v35[1] = this;
+  v3 = CCD_STORE::TOPOLOGY_SET_DESCRIPTOR::TouchTopology(this);
+  v4 = v3;
+  if ( v3 < 0 )
+  {
+    WdLogSingleEntry4(2LL, v3, (__int64)a2, *((_QWORD *)a2 + 8), 1LL);
+    WdLogGlobalForLineNumber = 1610;
+    return v4;
+  }
+  ModalitySetId = CCD_TOPOLOGY::GetModalitySetId((void **)a2);
+  v6 = (unsigned __int16 *)ModalitySetId;
+  if ( *(int *)ModalitySetId < 0 || !*((_WORD *)ModalitySetId + 4) )
+  {
+    WdLogSingleEntry4(2LL, *(int *)ModalitySetId, (__int64)a2, *((_QWORD *)a2 + 8), 1LL);
+    WdLogGlobalForLineNumber = 1628;
+    return v4;
+  }
+  Handle = 0LL;
+  v7 = 0;
+  v32 = -1;
+  while ( v7 < v6[16] )
+  {
+    v30 = 0;
+    v29 = 0;
+    v8 = CCD_SET_STRING_ID::QueryCloneInfo((CCD_SET_STRING_ID *)v6, v7, &v30, 0LL, &v29);
+    if ( v8 < 0 )
+    {
+      WdLogSingleEntry4(1LL, v8, v7, (__int64)a2, *((_QWORD *)a2 + 8));
+      WdLogGlobalForLineNumber = 1651;
+      break;
+    }
+    if ( *(int *)a2 < 0
+      || !*((_WORD *)a2 + 4)
+      || ((v9 = *((_QWORD *)a2 + 8)) == 0 ? (v10 = 0) : (v10 = *(_WORD *)(v9 + 20)), v7 >= v10) )
+    {
+      WdLogSingleEntry4(1LL, -1073741823LL, v7, (__int64)a2, *((_QWORD *)a2 + 8));
+      WdLogGlobalForLineNumber = 1667;
+      break;
+    }
+    v11 = *((_QWORD *)a2 + 7);
+    if ( v11 )
+    {
+      v12 = *(_WORD *)(v11 + 2LL * v7);
+    }
+    else
+    {
+      v12 = v7;
+    }
+    PathDescriptor = CCD_TOPOLOGY::GetPathDescriptor(a2, v12);
+    v15 = v30;
+    v16 = (__int64)PathDescriptor;
+    if ( v32 != v30 )
+    {
+      v17 = RtlStringCbPrintfW(&SourceString, 6uLL, L"%02x", v30);
+      if ( v17 < 0 )
+      {
+        WdLogSingleEntry5(1LL, v17, v7, v15, (__int64)a2, *((_QWORD *)a2 + 8));
+        WdLogGlobalForLineNumber = 1690;
+        break;
+      }
+      if ( Handle )
+      {
+        ZwClose(Handle);
+      }
+      v33 = 0;
+      v18 = CcdOpenRegistrySubkey(&Handle, 0xF003Fu, *(void **)(*(_QWORD *)&v35[1] + 64LL), &SourceString, &v33);
+      if ( v18 < 0 )
+      {
+        WdLogSingleEntry5(2LL, v18, v7, v15, (__int64)a2, *((_QWORD *)a2 + 8));
+        WdLogGlobalForLineNumber = 1710;
+        break;
+      }
+      v32 = v15;
+      if ( !v29 )
+      {
+        v19 = *(_DWORD *)(v16 + 96);
+        v30 = *(_DWORD *)(v16 + 100);
+        v34 = *(_DWORD *)(v16 + 112);
+        if ( (*(_QWORD *)v16 & 0x20000LL) != 0 )
+        {
+          if ( (*(_QWORD *)v16 & 0x200LL) == 0 || ((*(_DWORD *)(v16 + 132) - 2) & 0xFFFFFFFD) != 0 )
+          {
+            v20 = *(_DWORD *)(v16 + 152);
+            v21 = *(_DWORD *)(v16 + 156);
+          }
+          else
+          {
+            v20 = *(_DWORD *)(v16 + 156);
+            v21 = *(_DWORD *)(v16 + 152);
+          }
+          *(_DWORD *)(v16 + 96) = v20;
+          *(_DWORD *)(v16 + 100) = v21;
+        }
+        BitsPerPixel = GetBitsPerPixel((enum _D3DDDIFORMAT)*(_DWORD *)(v16 + 116));
+        *(_DWORD *)(v16 + 112) = v23 * (BitsPerPixel >> 3);
+        v24 = CcdWriteRegistryValues((WCHAR *)Handle, 0LL, (__int64)&unk_140168C00, 8, v16);
+        if ( v24 < 0 )
+        {
+          WdLogSingleEntry4(2LL, v24, (__int64)Handle, 0LL, v7);
+          WdLogGlobalForLineNumber = 1762;
+          break;
+        }
+        *(_DWORD *)(v16 + 100) = v30;
+        *(_DWORD *)(v16 + 112) = v34;
+        *(_DWORD *)(v16 + 96) = v19;
+        v35[0] = 4;
+        v25 = CcdWriteRegistryValues((WCHAR *)Handle, 0LL, (__int64)&unk_140168DC0, 2, (__int64)v35);
+        if ( v25 < 0 )
+        {
+          WdLogSingleEntry4(2LL, v25, (__int64)Handle, 0LL, v7);
+          WdLogGlobalForLineNumber = 1790;
+          break;
+        }
+      }
+    }
+    v26 = CCD_STORE::TOPOLOGY_SET_DESCRIPTOR::_WritePath(
+            v14,
+            (WCHAR *)Handle,
+            v29,
+            (const struct D3DKMT_PATHMODALITY_DESCRIPTOR *)v16);
+    if ( v26 < 0 )
+    {
+      WdLogSingleEntry5(2LL, v26, v7, v29, (__int64)a2, *((_QWORD *)a2 + 8));
+      WdLogGlobalForLineNumber = 1811;
+      break;
+    }
+    if ( (*(_QWORD *)v16 & 0x800000000000LL) != 0
+      && IsInternalVideoOutput(*(enum _D3DKMDT_VIDEO_OUTPUT_TECHNOLOGY *)(v16 + 88))
+      && (v27 & 0x200) != 0 )
+    {
+      *((_DWORD *)DXGGLOBAL::GetGlobal() + 343) = *(_DWORD *)(v16 + 132);
+    }
+    ++v7;
+  }
+  if ( Handle )
+  {
+    ZwClose(Handle);
+  }
+  return 0LL;
+}

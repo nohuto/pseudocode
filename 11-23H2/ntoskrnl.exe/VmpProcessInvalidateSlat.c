@@ -1,0 +1,51 @@
+/*
+ * XREFs of VmpProcessInvalidateSlat
+ * Callers:
+ *     VmpFlushTbVaRange
+ *     VmpInvalidateSlatBatched
+ * Callees:
+ *     _tlgKeywordOn
+ *     VmpInvalidateSingleGpaRange
+ *     VmpLogTbFlushSlatInvalidate
+ */
+
+__int64 __fastcall VmpProcessInvalidateSlat(__int64 a1, __int64 a2, __int64 a3, unsigned __int64 a4)
+{
+  __int64 v7; // rcx
+  __int64 v8; // r10
+  unsigned __int64 v9; // rsi
+  unsigned __int64 v10; // rbx
+  __int64 result; // rax
+  unsigned __int64 v12; // r14
+
+  if ( VmpTraceLoggingProvider && *(_DWORD *)VmpTraceLoggingProvider && tlgKeywordOn(VmpTraceLoggingProvider, 2LL) )
+  {
+    VmpLogTbFlushSlatInvalidate(v7, v8, a2);
+  }
+  v9 = a4;
+  v10 = ((a2 + 511) & 0xFFFFFFFFFFFFFE00uLL) - a2;
+  result = v10 + 512;
+  if ( a4 < v10 + 512 )
+  {
+    v10 = 0LL;
+    v12 = 0LL;
+  }
+  else
+  {
+    v9 = ((_WORD)a4 - (_WORD)v10) & 0x1FF;
+    v12 = a4 - v9 - v10;
+    if ( v10 )
+    {
+      result = VmpInvalidateSingleGpaRange(*(_QWORD *)(a1 + 72), a2, ((a2 + 511) & 0xFFFFFFFFFFFFFE00uLL) - a2, 0);
+    }
+  }
+  if ( v12 )
+  {
+    result = VmpInvalidateSingleGpaRange(*(_QWORD *)(a1 + 72), v10 + a2, v12 >> 9, 1);
+  }
+  if ( v9 )
+  {
+    return VmpInvalidateSingleGpaRange(*(_QWORD *)(a1 + 72), a2 + v10 + v12, v9, 0);
+  }
+  return result;
+}

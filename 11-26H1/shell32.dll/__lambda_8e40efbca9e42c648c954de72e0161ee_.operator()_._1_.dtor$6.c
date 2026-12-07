@@ -1,0 +1,12 @@
+/*
+ * XREFs of __lambda_8e40efbca9e42c648c954de72e0161ee_::operator()_::_1_::dtor$6
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1HStringReference@Wrappers@WRL@Microsoft@@QEAA@XZ
+ */
+
+void __fastcall _lambda_8e40efbca9e42c648c954de72e0161ee_::operator()_::_1_::dtor_6(__int64 a1, __int64 a2)
+{
+  Microsoft::WRL::Wrappers::HStringReference::~HStringReference((Microsoft::WRL::Wrappers::HStringReference *)(a2 + 128));
+}

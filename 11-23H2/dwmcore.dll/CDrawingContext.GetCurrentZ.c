@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?GetCurrentZ@CDrawingContext@@UEBAHXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CDrawingContext::GetCurrentZ(CDrawingContext *this)
+{
+  return *((unsigned int *)this + 2016);
+}

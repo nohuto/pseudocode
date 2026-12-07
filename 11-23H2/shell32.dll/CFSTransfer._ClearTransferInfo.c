@@ -1,0 +1,52 @@
+/*
+ * XREFs of ?_ClearTransferInfo@CFSTransfer@@AEAAXXZ
+ * Callers:
+ *     ??1CFSTransfer@@EEAA@XZ
+ *     ?CopyItem@CFSTransfer@@UEAAJPEAUIShellItem@@0PEBGKW4COPY_ITEM_FLAGS@@PEAPEAU2@@Z
+ *     ?CreateItem@CFSTransfer@@UEAAJPEBGK_KKAEBU_GUID@@PEAPEAX23@Z
+ *     ?MoveItem@CFSTransfer@@UEAAJPEAUIShellItem@@0PEBGKPEAPEAU2@@Z
+ *     ?OpenItem@CFSTransfer@@UEAAJPEAUIShellItem@@KAEBU_GUID@@PEAPEAX@Z
+ *     ?RecycleItem@CFSTransfer@@UEAAJPEAUIShellItem@@0KPEAPEAU2@@Z
+ *     ?RemoveItem@CFSTransfer@@UEAAJPEAUIShellItem@@K@Z
+ * Callees:
+ *     ??$SafeRelease@UIShellItem@@@@YAXPEAPEAUIShellItem@@@Z
+ */
+
+void __fastcall CFSTransfer::_ClearTransferInfo(CFSTransfer *this)
+{
+  void *v2; // rcx
+  void *v3; // rcx
+  char *v4; // rcx
+  char *v5; // rcx
+
+  *((_QWORD *)this + 22) = 0LL;
+  *((_QWORD *)this + 21) = 0LL;
+  *((_BYTE *)this + 240) = 0;
+  *((_DWORD *)this + 46) = 0;
+  SafeRelease<IShellItem>((__int64 *)this + 26);
+  SafeRelease<IShellItem>((__int64 *)this + 32);
+  CoTaskMemFree(*((LPVOID *)this + 33));
+  v2 = (void *)*((_QWORD *)this + 27);
+  *((_QWORD *)this + 33) = 0LL;
+  CoTaskMemFree(v2);
+  v3 = (void *)*((_QWORD *)this + 34);
+  *((_QWORD *)this + 27) = 0LL;
+  CoTaskMemFree(v3);
+  *((_QWORD *)this + 34) = 0LL;
+  *((_BYTE *)this + 92) = 0;
+  *((_BYTE *)this + 136) = 0;
+  v4 = (char *)*((_QWORD *)this + 13);
+  *((_QWORD *)this + 13) = 0LL;
+  if ( (unsigned __int64)(v4 - 1) <= 0xFFFFFFFFFFFFFFFDuLL )
+  {
+    CloseHandle(v4);
+  }
+  v5 = (char *)*((_QWORD *)this + 14);
+  *((_QWORD *)this + 14) = 0LL;
+  if ( (unsigned __int64)(v5 - 1) <= 0xFFFFFFFFFFFFFFFDuLL )
+  {
+    CloseHandle(v5);
+  }
+  *((_QWORD *)this + 15) = 0LL;
+  *((_DWORD *)this + 32) = 0;
+}

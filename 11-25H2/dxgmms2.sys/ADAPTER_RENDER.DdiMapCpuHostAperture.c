@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?DdiMapCpuHostAperture@ADAPTER_RENDER@@QEAAJPEBU_DXGKARG_MAPCPUHOSTAPERTURE@@@Z
+ * Callers:
+ *     ?MapRange@VIDMM_CPU_HOST_APERTURE@@QEAAJPEAUVIDMM_CPU_HOST_APERTURE_RANGE@@PEAUVIDMM_PHYSICAL_ALLOC@@_K2@Z
+ * Callees:
+ *     _guard_dispatch_icall
+ */
+
+__int64 __fastcall ADAPTER_RENDER::DdiMapCpuHostAperture(
+        ADAPTER_RENDER *this,
+        const struct _DXGKARG_MAPCPUHOSTAPERTURE *a2)
+{
+  return ((__int64 (__fastcall *)(ADAPTER_RENDER *, const struct _DXGKARG_MAPCPUHOSTAPERTURE *))DxgCoreInterface[54])(
+           this,
+           a2);
+}

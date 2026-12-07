@@ -1,0 +1,15 @@
+/*
+ * XREFs of SharedFree
+ * Callers:
+ *     HMFreeObject
+ * Callees:
+ *     <none>
+ */
+
+BOOLEAN __fastcall SharedFree(PVOID BaseAddress, __int64 a2)
+{
+  __int64 UserSessionState; // rax
+
+  UserSessionState = W32GetUserSessionState(BaseAddress, a2);
+  return RtlFreeHeap(*(PVOID *)(UserSessionState + 21048), 0, BaseAddress);
+}

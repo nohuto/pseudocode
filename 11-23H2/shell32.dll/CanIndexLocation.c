@@ -1,0 +1,49 @@
+/*
+ * XREFs of ?CanIndexLocation@@YAHPEAUIShellItem@@PEAW4AIETYPE@@@Z
+ * Callers:
+ *     ?_CanIncludeInLibrary@@YAJPEAUIUnknown@@PEAUIShellItemArray@@HPEAH@Z
+ *     ?AutoIndexLocations@@YAJPEAUIShellItemArray@@@Z
+ *     ?CanIndexLocationCheckPolicy@@YAHPEAUIShellItem@@PEAW4AIETYPE@@@Z
+ *     CanIncludeInLibrary
+ * Callees:
+ *     ?IsIndexerSupportedDriveType@@YAHPEBG@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CanIndexLocation(struct IShellItem *a1, enum AIETYPE *a2)
+{
+  unsigned int v4; // edi
+  int v5; // ebx
+  LPCWSTR pszPath; // [rsp+20h] [rbp-38h] BYREF
+  int v8; // [rsp+28h] [rbp-30h] BYREF
+
+  v4 = 0;
+  v5 = 0;
+  if ( ((int (__fastcall *)(struct IShellItem *, __int64, int *))a1->lpVtbl->GetAttributes)(a1, 1077936128LL, &v8) >= 0
+    && v8 == 0x40000000
+    && ((int (__fastcall *)(struct IShellItem *, __int64, LPCWSTR *))a1->lpVtbl->GetDisplayName)(
+         a1,
+         2147844096LL,
+         &pszPath) >= 0 )
+  {
+    if ( PathIsNetworkPathW(pszPath) )
+    {
+      v5 = 1;
+    }
+    else if ( (unsigned int)IsIndexerSupportedDriveType(pszPath) )
+    {
+      v4 = 1;
+    }
+    else
+    {
+      v5 = 2;
+    }
+    CoTaskMemFree((LPVOID)pszPath);
+  }
+  if ( a2 )
+  {
+    *(_DWORD *)a2 = v5;
+  }
+  return v4;
+}

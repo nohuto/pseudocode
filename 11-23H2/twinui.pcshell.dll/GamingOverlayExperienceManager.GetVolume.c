@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?GetVolume@GamingOverlayExperienceManager@@UEAAJHPEAH@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GetVolume@AppList@GamingAudio@@QEAAJHPEAH@Z
+ */
+
+__int64 __fastcall GamingOverlayExperienceManager::GetVolume(GamingOverlayExperienceManager *this, int a2, int *a3)
+{
+  GamingAudio::AppList *v3; // rcx
+
+  v3 = (GamingAudio::AppList *)*((_QWORD *)this + 135);
+  if ( v3 )
+  {
+    return GamingAudio::AppList::GetVolume(v3, a2, a3);
+  }
+  else
+  {
+    return 0LL;
+  }
+}

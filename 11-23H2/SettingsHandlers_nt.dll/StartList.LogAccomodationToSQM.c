@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?LogAccomodationToSQM@StartList@@AEAAXPEAVAccommodation@@@Z
+ * Callers:
+ *     ?Start@StartList@@QEAAJPEAVAccommodation@@PEAXHH@Z
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall StartList::LogAccomodationToSQM(StartList *this, struct Accommodation *a2)
+{
+  const wchar_t *v3; // rbx
+  wchar_t *v4; // rax
+  __int64 v5; // [rsp+20h] [rbp-18h] BYREF
+  const wchar_t *v6; // [rsp+28h] [rbp-10h]
+
+  if ( (unsigned int)WinSqmIsOptedIn(this) )
+  {
+    v3 = (const wchar_t *)*((_QWORD *)a2 + 3);
+    if ( v3 )
+    {
+      v4 = wcsrchr(v3, 0x5Cu);
+      if ( v4 && (v3 = v4 + 1, v4 == (wchar_t *)-2LL) || !*v3 )
+      {
+        v6 = L"(null)";
+      }
+      else
+      {
+        v6 = v3;
+      }
+      LODWORD(v5) = 2;
+      WinSqmAddToStream(0LL, 4221LL, 1LL, (__int64)&v5, v5);
+    }
+  }
+}

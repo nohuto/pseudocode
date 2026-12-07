@@ -1,0 +1,12 @@
+/*
+ * XREFs of _TaskbarLayoutParser::ParsePinnedAppNode_::_1_::dtor$14
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1_bstr_t@@QEAA@XZ
+ */
+
+void __fastcall TaskbarLayoutParser::ParsePinnedAppNode_::_1_::dtor_14(__int64 a1, __int64 a2)
+{
+  _bstr_t::~_bstr_t((_bstr_t::Data_t **)(a2 + 64));
+}

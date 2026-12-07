@@ -1,0 +1,54 @@
+/*
+ * XREFs of SepRmReferenceFindCap
+ * Callers:
+ *     SeAccessCheckByType
+ *     SeAccessCheckWithHint
+ *     SeComputeCreatorDeniedRights
+ *     SepAccessCheckAndAuditAlarm
+ *     SepCommonAccessCheckEx
+ *     SeRmReferenceFindCapName
+ * Callees:
+ *     RtlEqualSid
+ *     RtlGetNextEntryHashTable
+ *     RtlLookupEntryHashTable
+ *     SepComputeSidSignature
+ *     SepRmDereferenceCapTable
+ *     SepRmReferenceCapTable
+ */
+
+__int64 __fastcall SepRmReferenceFindCap(PSID Sid1, PRTL_DYNAMIC_HASH_TABLE_ENTRY *a2)
+{
+  unsigned int v4; // esi
+  _RTL_DYNAMIC_HASH_TABLE *v5; // rdi
+  ULONG_PTR v6; // rax
+  PRTL_DYNAMIC_HASH_TABLE_ENTRY i; // rax
+  PRTL_DYNAMIC_HASH_TABLE_ENTRY v8; // rbx
+  _RTL_DYNAMIC_HASH_TABLE_CONTEXT Context; // [rsp+20h] [rbp-48h] BYREF
+
+  memset(&Context, 0, sizeof(Context));
+  *a2 = 0LL;
+  v4 = -1073741275;
+  v5 = (_RTL_DYNAMIC_HASH_TABLE *)SepRmReferenceCapTable();
+  if ( v5 )
+  {
+    if ( SepRmEnforceCap )
+    {
+      v6 = SepComputeSidSignature((__int64)Sid1);
+      for ( i = RtlLookupEntryHashTable(v5, v6, &Context); ; i = RtlGetNextEntryHashTable(v5, &Context) )
+      {
+        v8 = i;
+        if ( !i )
+        {
+          break;
+        }
+        if ( RtlEqualSid(Sid1, i[1].Linkage.Flink) == 1 )
+        {
+          *a2 = v8;
+          return 0;
+        }
+      }
+    }
+    SepRmDereferenceCapTable((__int64)v5);
+  }
+  return v4;
+}

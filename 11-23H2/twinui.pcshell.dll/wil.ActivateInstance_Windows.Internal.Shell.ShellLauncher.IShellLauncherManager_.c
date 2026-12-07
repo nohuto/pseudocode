@@ -1,0 +1,40 @@
+/*
+ * XREFs of ??$ActivateInstance@UIShellLauncherManager@ShellLauncher@Shell@Internal@Windows@@@wil@@YA?AV?$com_ptr_t@UIShellLauncherManager@ShellLauncher@Shell@Internal@Windows@@Uerr_exception_policy@wil@@@0@PEBG@Z
+ * Callers:
+ *     ?LoadShellLauncherConfiguration@KioskPositioner@@AEBA?AV?$optional@UKioskPositionerConfiguration@KioskPositioner@@@std@@XZ
+ * Callees:
+ *     ??$?0PEBG@HStringReference@Wrappers@WRL@Microsoft@@QEAA@AEBQEBGUDummy@Details@23@@Z
+ *     ??$query@UIShellLauncherManager@ShellLauncher@Shell@Internal@Windows@@@?$com_ptr_t@UIInspectable@@Uerr_exception_policy@wil@@@wil@@QEBA?AV?$com_ptr_t@UIShellLauncherManager@ShellLauncher@Shell@Internal@Windows@@Uerr_exception_policy@wil@@@1@XZ
+ *     ??1?$com_ptr_t@UIDataObject@@Uerr_exception_policy@wil@@@wil@@QEAA@XZ
+ *     ?Throw_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ */
+
+_QWORD *__fastcall wil::ActivateInstance<Windows::Internal::Shell::ShellLauncher::IShellLauncherManager>(_QWORD *a1)
+{
+  HSTRING_HEADER *v2; // rax
+  int v3; // eax
+  __int64 (__fastcall ***v5[2])(_QWORD, GUID *, _QWORD *); // [rsp+20h] [rbp-58h] BYREF
+  const WCHAR *v6; // [rsp+30h] [rbp-48h] BYREF
+  HSTRING_HEADER v7; // [rsp+48h] [rbp-30h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+0h]
+
+  v6 = L"Windows.Internal.Shell.ShellLauncher.ShellLauncherManager";
+  v5[0] = 0LL;
+  v2 = Microsoft::WRL::Wrappers::HStringReference::HStringReference(&v7, &v6);
+  v3 = RoActivateInstance((__int64)v2[1].Reserved.Reserved1, (__int64)v5);
+  if ( v3 < 0 )
+  {
+    wil::details::in1diag3::Throw_Hr(
+      retaddr,
+      1695LL,
+      (__int64)"onecore\\internal\\sdk\\inc\\wil\\opensource/wil/winrt.h",
+      (const char *)(unsigned int)v3,
+      (int)v5[0]);
+  }
+  wil::com_ptr_t<IInspectable,wil::err_exception_policy>::query<Windows::Internal::Shell::ShellLauncher::IShellLauncherManager>(
+    v5,
+    a1);
+  wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)v5);
+  return a1;
+}

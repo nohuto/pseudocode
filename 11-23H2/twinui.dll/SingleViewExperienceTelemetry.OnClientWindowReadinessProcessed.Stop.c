@@ -1,0 +1,128 @@
+/*
+ * XREFs of ?Stop@OnClientWindowReadinessProcessed@SingleViewExperienceTelemetry@@QEAAXI@Z
+ * Callers:
+ *     ?OnClientWindowReadyForPresentationChanged@CSingleViewShellExperience@@AEAAJPEAUIClientWindowState@ViewManagerInterop@Shell@Internal@Windows@@PEAUIClientWindowReadyForPresentationChangedEventArgs@3456@@Z
+ * Callees:
+ *     ??$Write@U?$_tlgWrapperByVal@$07@@U1@U?$_tlgWrapperByVal@$03@@U?$_tlgWrapSz@D@@U2@U3@U2@U?$_tlgWrapSz@G@@U2@U3@U2@U3@U4@U2@U3@U4@U2@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$07@@3AEBU?$_tlgWrapperByVal@$03@@AEBU?$_tlgWrapSz@D@@454AEBU?$_tlgWrapSz@G@@454564564@Z
+ *     ??$Write@U?$_tlgWrapperByVal@$07@@U?$_tlgWrapperByVal@$03@@U2@U2@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapperByVal@$07@@AEBU?$_tlgWrapperByVal@$03@@44@Z
+ *     ?get@?$static_lazy@VSingleViewExperienceLogging@@@details@wil@@QEAAPEAVSingleViewExperienceLogging@@P6AXXZ@Z
+ *     ?IgnoreCurrentThread@?$ActivityBase@VWindowManagementLogging@@$00$0CAAAAAAAAAAA@$04$0BAAAAAA@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAAXXZ
+ *     ?zInternalStop@?$ActivityBase@VWindowMessageServiceLogging@@$0A@$0A@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAAXXZ
+ *     _tlgKeywordOn
+ */
+
+void __fastcall SingleViewExperienceTelemetry::OnClientWindowReadinessProcessed::Stop(
+        SingleViewExperienceTelemetry::OnClientWindowReadinessProcessed *this,
+        int a2)
+{
+  int *v2; // rax
+  int v5; // ecx
+  int *v6; // rdi
+  __int64 v7; // rcx
+  _DWORD *v8; // rcx
+  __int64 v9; // rcx
+  __int64 v10; // r9
+  __int64 v11; // r8
+  __int64 v12; // rcx
+  __int64 *v13; // rax
+  _DWORD *v14; // rdi
+  DWORD CurrentThreadId; // eax
+  __int64 v16; // r8
+  int v17; // [rsp+B0h] [rbp-80h] BYREF
+  int v18; // [rsp+B4h] [rbp-7Ch] BYREF
+  int v19; // [rsp+B8h] [rbp-78h] BYREF
+  int v20; // [rsp+BCh] [rbp-74h] BYREF
+  __int64 v21; // [rsp+C0h] [rbp-70h] BYREF
+  __int64 v22; // [rsp+C8h] [rbp-68h] BYREF
+  __int64 v23; // [rsp+D0h] [rbp-60h] BYREF
+  __int64 v24; // [rsp+D8h] [rbp-58h] BYREF
+  __int64 v25; // [rsp+E0h] [rbp-50h] BYREF
+  __int64 v26; // [rsp+E8h] [rbp-48h] BYREF
+  __int64 v27; // [rsp+F0h] [rbp-40h] BYREF
+  __int64 v28; // [rsp+F8h] [rbp-38h] BYREF
+  __int64 v29; // [rsp+100h] [rbp-30h] BYREF
+  __int64 v30[3]; // [rsp+108h] [rbp-28h] BYREF
+  __int64 v31; // [rsp+130h] [rbp+0h] BYREF
+  __int64 v32; // [rsp+140h] [rbp+10h] BYREF
+  __int64 v33; // [rsp+148h] [rbp+18h] BYREF
+
+  v2 = (int *)*((_QWORD *)this + 6);
+  v5 = v2[19];
+  if ( v5 >= 0 || v5 != v2[22] || (v6 = v2 + 20, v2 == (int *)-80LL) )
+  {
+    wil::ActivityBase<WindowMessageServiceLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::zInternalStop((__int64)this);
+    v13 = wil::details::static_lazy<SingleViewExperienceLogging>::get(
+            v12,
+            (void (__cdecl *)())_lambda_06f5e94c872aa149ebfb08f8c984f403_::_lambda_invoker_cdecl_);
+    v14 = (_DWORD *)v13[1];
+    if ( *v14 > 5u && tlgKeywordOn(v13[1], 0x200000000000LL) )
+    {
+      LODWORD(v31) = a2;
+      CurrentThreadId = GetCurrentThreadId();
+      v16 = *((_QWORD *)this + 6);
+      LODWORD(v32) = CurrentThreadId;
+      LODWORD(v33) = *(_DWORD *)(v16 + 76);
+      v21 = 0x1000000LL;
+      _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
+        (__int64)v14,
+        byte_1804B21F5,
+        (const GUID *)(v16 + 8),
+        0LL,
+        (__int64)&v21,
+        (__int64)&v33,
+        (__int64)&v32,
+        (__int64)&v31);
+    }
+  }
+  else
+  {
+    wil::ActivityBase<WindowMessageServiceLogging,0,0,5,0,_TlgReflectorTag_Param0IsProviderType>::zInternalStop((__int64)this);
+    v8 = (_DWORD *)wil::details::static_lazy<SingleViewExperienceLogging>::get(
+                     v7,
+                     (void (__cdecl *)())_lambda_06f5e94c872aa149ebfb08f8c984f403_::_lambda_invoker_cdecl_)[1];
+    if ( *v8 > 5u && tlgKeywordOn((__int64)v8, 0x200000000000LL) )
+    {
+      v22 = *((_QWORD *)v6 + 15);
+      v11 = *((_QWORD *)this + 6);
+      v23 = *((_QWORD *)v6 + 14);
+      LODWORD(v32) = v6[26];
+      v24 = *((_QWORD *)v6 + 12);
+      v25 = *((_QWORD *)v6 + 11);
+      LODWORD(v33) = v6[20];
+      v26 = *((_QWORD *)v6 + 9);
+      v17 = v6[8];
+      v27 = *((_QWORD *)v6 + 3);
+      v18 = *v6;
+      v28 = *((_QWORD *)v6 + 16);
+      v19 = v6[16];
+      v29 = *((_QWORD *)v6 + 7);
+      v20 = v6[2];
+      v30[0] = 0x1000000LL;
+      v21 = 0x1000000LL;
+      LODWORD(v31) = a2;
+      _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapperByVal<8>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>,_tlgWrapSz<char>,_tlgWrapSz<unsigned short>,_tlgWrapperByVal<4>>(
+        v9,
+        (unsigned __int8 *)dword_1804B240C,
+        (const GUID *)(v11 + 8),
+        v10,
+        (__int64)&v21,
+        (__int64)v30,
+        (__int64)&v20,
+        (const char **)&v29,
+        (__int64)&v19,
+        (const char **)&v28,
+        (__int64)&v18,
+        (const WCHAR **)&v27,
+        (__int64)&v17,
+        (const char **)&v26,
+        (__int64)&v33,
+        (const char **)&v25,
+        (const WCHAR **)&v24,
+        (__int64)&v32,
+        (const char **)&v23,
+        (const WCHAR **)&v22,
+        (__int64)&v31);
+    }
+  }
+  wil::ActivityBase<WindowManagementLogging,1,35184372088832,5,16777216,_TlgReflectorTag_Param0IsProviderType>::IgnoreCurrentThread((__int64)this);
+}

@@ -1,0 +1,37 @@
+/*
+ * XREFs of ?ReleaseStoragePageGpuData@VIDMM_FENCE_STORAGE_PAGE@@QEAAXPEAUVIDMM_FENCE_STORAGE_PAGE_GPU_DATA@@@Z
+ * Callers:
+ *     ?MapGpuVA@VIDMM_FENCE_STORAGE_PAGE@@QEAAJPEAVVIDMM_DEVICE@@PEAUVIDMM_MONITORED_FENCE_STORAGE@@PEA_KI_N@Z
+ *     ?UnmapGpuVA@VIDMM_FENCE_STORAGE_PAGE@@QEAAXPEAVVIDMM_DEVICE@@PEAUVIDMM_MONITORED_FENCE_STORAGE@@I_N@Z
+ * Callees:
+ *     ?RemoveFenceGpuData@VIDMM_GLOBAL@@QEAAXPEAUVIDMM_FENCE_STORAGE_PAGE_GPU_DATA@@@Z
+ *     ?SysMmFreeLogicalMemory@@YAXPEAUSYSMM_ADAPTER@@PEAX@Z
+ */
+
+void __fastcall VIDMM_FENCE_STORAGE_PAGE::ReleaseStoragePageGpuData(
+        VIDMM_FENCE_STORAGE_PAGE *this,
+        struct VIDMM_FENCE_STORAGE_PAGE_GPU_DATA ***a2)
+{
+  struct VIDMM_FENCE_STORAGE_PAGE_GPU_DATA **v4; // rcx
+  struct VIDMM_FENCE_STORAGE_PAGE_GPU_DATA **v5; // rax
+  struct VIDMM_FENCE_STORAGE_PAGE_GPU_DATA **v6; // rdx
+
+  if ( (*((_DWORD *)a2 + 18))-- == 1 )
+  {
+    v4 = *a2;
+    if ( (*a2)[1] != (struct VIDMM_FENCE_STORAGE_PAGE_GPU_DATA *)a2
+      || (v5 = a2[1], *v5 != (struct VIDMM_FENCE_STORAGE_PAGE_GPU_DATA *)a2) )
+    {
+      __fastfail(3u);
+    }
+    *v5 = (struct VIDMM_FENCE_STORAGE_PAGE_GPU_DATA *)v4;
+    v4[1] = (struct VIDMM_FENCE_STORAGE_PAGE_GPU_DATA *)v5;
+    VIDMM_GLOBAL::RemoveFenceGpuData((VIDMM_GLOBAL *)a2[6], (struct VIDMM_FENCE_STORAGE_PAGE_GPU_DATA *)a2);
+    v6 = a2[8];
+    if ( v6 )
+    {
+      SysMmFreeLogicalMemory(*((struct SYSMM_ADAPTER **)a2[6][3] + 28), v6);
+    }
+    ExFreePoolWithTag(a2, 0);
+  }
+}

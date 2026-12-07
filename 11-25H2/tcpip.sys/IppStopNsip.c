@@ -1,0 +1,12 @@
+/*
+ * XREFs of IppStopNsip
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+NTSTATUS __fastcall IppStopNsip(__int64 a1)
+{
+  return NmrDeregisterProvider(*(HANDLE *)(a1 + 19512));
+}

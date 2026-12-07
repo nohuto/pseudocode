@@ -1,0 +1,151 @@
+/*
+ * XREFs of NtQuerySymbolicLinkObject
+ * Callers:
+ *     AdtpInitializeDriveLetters
+ *     IopReassignSystemRoot
+ *     IopStoreSystemPartitionInformation
+ * Callees:
+ *     ExAcquirePushLockExclusiveEx
+ *     ExRaiseAccessViolation
+ *     ExRaiseDatatypeMisalignment
+ *     ExReleasePushLockEx
+ *     KiCheckForKernelApcDelivery
+ *     memmove
+ *     ObfDereferenceObject
+ *     ObReferenceObjectByHandle
+ *     RtlInitUnicodeString
+ */
+
+NTSTATUS NtQuerySymbolicLinkObject(HANDLE LinkHandle, PUNICODE_STRING LinkTarget, PULONG ReturnedLength)
+{
+  KPROCESSOR_MODE PreviousMode; // r9
+  __int64 v7; // rcx
+  __int64 p_MaximumLength; // rcx
+  UNICODE_STRING v9; // xmm0
+  unsigned __int64 v10; // rax
+  unsigned __int64 v11; // rdx
+  unsigned __int64 v12; // rdx
+  __int64 v13; // rcx
+  struct _KTHREAD *CurrentThread; // rax
+  char *v15; // rdi
+  int v16; // edi
+  unsigned int MaximumLength; // eax
+  struct _KTHREAD *v18; // rcx
+  bool v19; // zf
+  PVOID Object; // [rsp+30h] [rbp-38h] BYREF
+  ULONG_PTR BugCheckParameter2; // [rsp+38h] [rbp-30h]
+  void *v23[2]; // [rsp+40h] [rbp-28h]
+  UNICODE_STRING Src; // [rsp+50h] [rbp-18h] BYREF
+  int v25; // [rsp+88h] [rbp+20h]
+
+  *(_OWORD *)v23 = 0LL;
+  Src = 0LL;
+  PreviousMode = KeGetCurrentThread()->PreviousMode;
+  if ( PreviousMode )
+  {
+    if ( ((unsigned __int8)LinkTarget & 1) != 0 )
+    {
+      ExRaiseDatatypeMisalignment();
+    }
+    v7 = (__int64)LinkTarget;
+    if ( (unsigned __int64)LinkTarget >= 0x7FFFFFFF0000LL )
+    {
+      v7 = 0x7FFFFFFF0000LL;
+    }
+    *(_WORD *)v7 = *(_WORD *)v7;
+    p_MaximumLength = (__int64)&LinkTarget->MaximumLength;
+    if ( (unsigned __int64)&LinkTarget->MaximumLength >= 0x7FFFFFFF0000LL )
+    {
+      p_MaximumLength = 0x7FFFFFFF0000LL;
+    }
+    *(_WORD *)p_MaximumLength = *(_WORD *)p_MaximumLength;
+    v9 = *LinkTarget;
+    *(UNICODE_STRING *)v23 = v9;
+    if ( v9.MaximumLength )
+    {
+      v10 = (unsigned __int64)v23[1];
+      v11 = (unsigned __int64)v23[1] + v9.MaximumLength - 1;
+      if ( v23[1] > (void *)v11 || v11 >= 0x7FFFFFFF0000LL )
+      {
+        ExRaiseAccessViolation();
+      }
+      v12 = (v11 & 0xFFFFFFFFFFFFF000uLL) + 4096;
+      do
+      {
+        *(_BYTE *)v10 = *(_BYTE *)v10;
+        v10 = (v10 & 0xFFFFFFFFFFFFF000uLL) + 4096;
+      }
+      while ( v10 != v12 );
+    }
+    if ( ReturnedLength )
+    {
+      v13 = (__int64)ReturnedLength;
+      if ( (unsigned __int64)ReturnedLength >= 0x7FFFFFFF0000LL )
+      {
+        v13 = 0x7FFFFFFF0000LL;
+      }
+      *(_DWORD *)v13 = *(_DWORD *)v13;
+    }
+  }
+  else
+  {
+    *(UNICODE_STRING *)v23 = *LinkTarget;
+  }
+  Object = 0LL;
+  v25 = ObReferenceObjectByHandle(LinkHandle, 1u, ObpSymbolicLinkObjectType, PreviousMode, &Object, 0LL);
+  if ( v25 >= 0 )
+  {
+    CurrentThread = KeGetCurrentThread();
+    --CurrentThread->KernelApcDisable;
+    v15 = (char *)Object;
+    BugCheckParameter2 = (ULONG_PTR)Object - 32;
+    ExAcquirePushLockExclusiveEx((PULONG_PTR)Object - 4, 0);
+    if ( (*((_DWORD *)v15 + 7) & 0x10) != 0 )
+    {
+      RtlInitUnicodeString(&Src, &word_14088DF10);
+    }
+    else
+    {
+      Src = *(UNICODE_STRING *)(v15 + 8);
+    }
+    v16 = *(_DWORD *)&Src.Length;
+    if ( ReturnedLength )
+    {
+      if ( Src.MaximumLength <= WORD1(v23[0]) )
+      {
+        MaximumLength = Src.MaximumLength;
+LABEL_25:
+        memmove(v23[1], Src.Buffer, MaximumLength);
+        LinkTarget->Length = v16;
+        if ( ReturnedLength )
+        {
+          *ReturnedLength = HIWORD(v16);
+        }
+LABEL_27:
+        ExReleasePushLockEx((_QWORD *)BugCheckParameter2, 0LL);
+        v18 = KeGetCurrentThread();
+        v19 = v18->KernelApcDisable++ == -1;
+        if ( v19
+          && ($BE8551F3C114A96E87D3A3CCB9AD3082 *)v18->ApcState.ApcListHead[0].Flink != &v18->152
+          && !v18->SpecialApcDisable )
+        {
+          KiCheckForKernelApcDelivery();
+        }
+        ObfDereferenceObject(Object);
+        return v25;
+      }
+    }
+    else if ( Src.Length <= WORD1(v23[0]) )
+    {
+      MaximumLength = Src.Length;
+      goto LABEL_25;
+    }
+    v25 = -1073741789;
+    if ( ReturnedLength )
+    {
+      *ReturnedLength = Src.MaximumLength;
+    }
+    goto LABEL_27;
+  }
+  return v25;
+}

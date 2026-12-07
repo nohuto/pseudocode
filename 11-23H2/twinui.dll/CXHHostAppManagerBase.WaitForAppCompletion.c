@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?WaitForAppCompletion@CXHHostAppManagerBase@@UEAAJK@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+__int64 __fastcall CXHHostAppManagerBase::WaitForAppCompletion(CXHHostAppManagerBase *this, DWORD a2)
+{
+  HRESULT v2; // eax
+  unsigned __int32 v3; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+  DWORD v6; // [rsp+40h] [rbp+8h] BYREF
+  HANDLE v7; // [rsp+50h] [rbp+18h] BYREF
+
+  v7 = (HANDLE)*((_QWORD *)this - 1);
+  v2 = CoWaitForMultipleHandles(0, a2, 1u, &v7, &v6);
+  v3 = v2;
+  if ( v2 >= 0 )
+  {
+    return 0;
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      129LL,
+      (__int64)"shell\\lib\\cloudexperiencehostappmanager\\appmanager.h",
+      (const char *)(unsigned int)v2);
+  }
+  return v3;
+}

@@ -1,0 +1,185 @@
+/*
+ * XREFs of ?vSpComputeClipEffective@@YAXPEAVSPRITE@@AEAVRGNOBJ@@@Z
+ * Callers:
+ *     ?vSpUpdateWndobjOverlap@@YAXPEAU_SPRITESTATE@@PEAVEWNDOBJ@@@Z
+ * Callees:
+ *     ??0RGNMEMOBJTMP@@QEAA@XZ
+ *     ??1RGNMEMOBJTMP@@QEAA@XZ
+ *     ?vSpAddOpaqueRects@@YAXJJJJJJAEAVRGNMEMOBJTMP@@0AEAVRGNOBJ@@@Z
+ *     ?vSpDeletePerPixelAlphaFromColorKey@@YAXPEAU_SURFOBJ@@KPEAU_RECTL@@PEAE@Z
+ *     ?vSpUpdatePerPixelAlphaFromColorKey@@YAXPEAU_SURFOBJ@@KPEAU_RECTL@@PEAPEAE@Z
+ */
+
+void __fastcall vSpComputeClipEffective(struct SPRITE *a1, struct RGNOBJ *a2)
+{
+  __int64 v4; // rdx
+  char v5; // si
+  _BYTE *v6; // rax
+  char v7; // cl
+  int v8; // r14d
+  __int64 v9; // rax
+  int v10; // edx
+  int v11; // r10d
+  __int64 v12; // r9
+  int v13; // r8d
+  int v14; // r12d
+  __int64 v15; // rcx
+  __int64 i; // rax
+  int v17; // [rsp+28h] [rbp-E0h]
+  __int64 v18; // [rsp+58h] [rbp-B0h] BYREF
+  int v19; // [rsp+60h] [rbp-A8h]
+  __int64 v20; // [rsp+68h] [rbp-A0h] BYREF
+  __int64 v21; // [rsp+70h] [rbp-98h] BYREF
+  int v22; // [rsp+78h] [rbp-90h]
+  int v23; // [rsp+7Ch] [rbp-8Ch]
+  int v24; // [rsp+80h] [rbp-88h]
+  int v25; // [rsp+84h] [rbp-84h]
+  int v26; // [rsp+88h] [rbp-80h]
+  int v27; // [rsp+8Ch] [rbp-7Ch]
+  int v28; // [rsp+90h] [rbp-78h]
+  int v29; // [rsp+94h] [rbp-74h]
+  __int64 v30; // [rsp+98h] [rbp-70h]
+  __int64 v31; // [rsp+A0h] [rbp-68h]
+  struct _RECTL v32; // [rsp+A8h] [rbp-60h] BYREF
+  unsigned __int8 *v33; // [rsp+B8h] [rbp-50h] BYREF
+  _QWORD v34[9]; // [rsp+C0h] [rbp-48h] BYREF
+
+  v34[0] = 0LL;
+  if ( *(_QWORD *)a2 )
+  {
+    if ( *((_DWORD *)a1 + 1) == 2 && (*(_DWORD *)a1 & 8) == 0 )
+    {
+      v4 = *((_QWORD *)a1 + 16);
+      if ( v4 )
+      {
+        if ( *(_DWORD *)(v4 + 72) == 6 && !*(_WORD *)(v4 + 76) && (unsigned int)SURFREFVIEW::bMap((__int64)v34, v4) )
+        {
+          if ( *((_DWORD *)a1 + 56) != 3 || (v5 = 1, *((_BYTE *)a1 + 231)) )
+          {
+            v5 = 0;
+          }
+          v6 = (char *)a1 + 202;
+          if ( (*((_BYTE *)a1 + 203) & 1) == 0 || (v7 = 1, *v6 != 0xFF) )
+          {
+            v7 = 0;
+          }
+          if ( v5 || v7 )
+          {
+            RGNMEMOBJTMP::RGNMEMOBJTMP((RGNMEMOBJTMP *)&v21);
+            RGNMEMOBJTMP::RGNMEMOBJTMP((RGNMEMOBJTMP *)&v18);
+            RGNMEMOBJTMP::RGNMEMOBJTMP((RGNMEMOBJTMP *)&v20);
+            if ( v21 && v18 && v20 )
+            {
+              RGNOBJ::vSet((__int64)&v20);
+              RGNOBJ::vSet((__int64)&v18);
+              RGNOBJ::vSet((__int64)&v21);
+              v33 = 0LL;
+              if ( v5 )
+              {
+                v32 = (struct _RECTL)*((_OWORD *)a1 + 6);
+                vSpUpdatePerPixelAlphaFromColorKey(*((struct _SURFOBJ **)a1 + 16), *((_DWORD *)a1 + 51), &v32, &v33);
+              }
+              v8 = 0;
+              v9 = *((_QWORD *)a1 + 16);
+              v10 = *(_DWORD *)(v9 + 32);
+              v23 = v10;
+              v28 = v10;
+              v11 = *(_DWORD *)(v9 + 36);
+              v26 = v11;
+              v29 = v11;
+              v12 = 0xFFFFFFFFLL;
+              v19 = -1;
+              v13 = -1;
+              v25 = *(_DWORD *)(v9 + 64);
+              v27 = v25;
+              v14 = 0;
+              v24 = 0;
+              v15 = *(_QWORD *)(v9 + 56);
+              while ( 1 )
+              {
+                *(_QWORD *)&v32.left = v15;
+                v31 = v15;
+                if ( v14 >= v11 )
+                {
+                  break;
+                }
+                v8 = 0;
+                v22 = 0;
+                for ( i = v15; ; i += 4LL )
+                {
+                  v30 = i;
+                  if ( v8 >= v10 )
+                  {
+                    break;
+                  }
+                  if ( *(_BYTE *)(i + 3) )
+                  {
+                    if ( v13 == -1 )
+                    {
+                      v13 = v8;
+                      v12 = (unsigned int)v14;
+                      v19 = v14;
+                    }
+                  }
+                  else if ( v13 != -1 )
+                  {
+                    vSpAddOpaqueRects(
+                      v8,
+                      v14,
+                      v13,
+                      v12,
+                      v10,
+                      v17,
+                      (struct RGNMEMOBJTMP *)&v18,
+                      (struct RGNMEMOBJTMP *)&v21,
+                      (struct RGNOBJ *)&v20);
+                    v13 = -1;
+                    v12 = 0xFFFFFFFFLL;
+                    v19 = -1;
+                    i = v30;
+                  }
+                  v22 = ++v8;
+                  v10 = v23;
+                }
+                v24 = ++v14;
+                v15 = v25 + v31;
+                v11 = v26;
+              }
+              if ( v13 != -1 )
+              {
+                vSpAddOpaqueRects(
+                  v8,
+                  v14,
+                  v13,
+                  v12,
+                  v10,
+                  v17,
+                  (struct RGNMEMOBJTMP *)&v18,
+                  (struct RGNMEMOBJTMP *)&v21,
+                  (struct RGNOBJ *)&v20);
+              }
+              if ( v5 )
+              {
+                v32 = (struct _RECTL)*((_OWORD *)a1 + 6);
+                vSpDeletePerPixelAlphaFromColorKey(*((struct _SURFOBJ **)a1 + 16), *((_DWORD *)a1 + 51), &v32, v33);
+              }
+              LOBYTE(v12) = 8;
+              if ( (unsigned int)RGNOBJ::bMerge((__int64)&v18, (__int64)&v20, (__int64)a2, v12) )
+              {
+                RGNOBJ::vSwap((__int64)&v18, (__int64)a2);
+              }
+            }
+            RGNMEMOBJTMP::~RGNMEMOBJTMP((RGNMEMOBJTMP *)&v20);
+            RGNMEMOBJTMP::~RGNMEMOBJTMP((RGNMEMOBJTMP *)&v18);
+            RGNMEMOBJTMP::~RGNMEMOBJTMP((RGNMEMOBJTMP *)&v21);
+          }
+          else if ( !*v6 )
+          {
+            RGNOBJ::vSet((__int64)a2);
+          }
+        }
+      }
+    }
+  }
+  SURFREFVIEW::bUnMap((__int64)v34);
+}

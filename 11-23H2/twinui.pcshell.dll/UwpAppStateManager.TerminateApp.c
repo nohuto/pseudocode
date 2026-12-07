@@ -1,0 +1,92 @@
+/*
+ * XREFs of ?TerminateApp@UwpAppStateManager@@UEAAXPEBGW4TerminationType@AppLimits@FamilySafety@Internal@Windows@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0?$shared_ptr@V?$test_merged_data@U_tip_DeactivateRemoteDesktopTipTest@@@details@tip@@@std@@QEAA@AEBV01@@Z
+ *     ?_Decref@_Ref_count_base@std@@QEAAXXZ
+ *     ?_Tidy@?$vector@V?$com_ptr_t@UIWinRTApplicationView@@Uerr_exception_policy@wil@@@wil@@V?$allocator@V?$com_ptr_t@UIWinRTApplicationView@@Uerr_exception_policy@wil@@@wil@@@std@@@std@@AEAAXXZ
+ *     ?CloseWinRTApplicationView@@YAXPEAUIWinRTApplicationView@@@Z
+ *     ?compare@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEBAHQEBG@Z
+ *     ?GetActiveViews@UwpAppPackageInfo@@QEAA?AV?$vector@V?$com_ptr_t@UIWinRTApplicationView@@Uerr_exception_policy@wil@@@wil@@V?$allocator@V?$com_ptr_t@UIWinRTApplicationView@@Uerr_exception_policy@wil@@@wil@@@std@@@std@@XZ
+ */
+
+// Hidden C++ exception states: #wind=3
+void __fastcall UwpAppStateManager::TerminateApp(RTL_SRWLOCK *a1, char *a2)
+{
+  RTL_SRWLOCK *v4; // rsi
+  char *Ptr; // r14
+  char *v6; // rbx
+  char *v7; // rdi
+  int v8; // eax
+  int v9; // eax
+  __int64 ActiveViews; // rbx
+  struct IWinRTApplicationView **v11; // rdi
+  struct IWinRTApplicationView **i; // rbx
+  __int64 v13; // [rsp+20h] [rbp-40h] BYREF
+  std::_Ref_count_base *v14; // [rsp+28h] [rbp-38h]
+  __int128 v15; // [rsp+30h] [rbp-30h] BYREF
+  __int64 v16; // [rsp+40h] [rbp-20h]
+  _BYTE v17[24]; // [rsp+48h] [rbp-18h] BYREF
+
+  v15 = 0LL;
+  v16 = 0LL;
+  v4 = a1 + 6;
+  AcquireSRWLockShared(a1 + 6);
+  Ptr = (char *)a1[7].Ptr;
+  v6 = (char *)*((_QWORD *)Ptr + 1);
+  v7 = Ptr;
+  while ( !v6[25] )
+  {
+    LOBYTE(v8) = std::wstring::compare(v6 + 32, a2);
+    if ( v8 >= 0 )
+    {
+      v7 = v6;
+      v6 = *(char **)v6;
+    }
+    else
+    {
+      v6 = (char *)*((_QWORD *)v6 + 2);
+    }
+  }
+  if ( v7[25] || (LOBYTE(v9) = std::wstring::compare(v7 + 32, a2), v9 > 0) || v7 == Ptr )
+  {
+    v11 = (struct IWinRTApplicationView **)*((_QWORD *)&v15 + 1);
+  }
+  else
+  {
+    std::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>::shared_ptr<tip::details::test_merged_data<_tip_DeactivateRemoteDesktopTipTest>>(
+      &v13,
+      (_QWORD *)v7 + 8);
+    ActiveViews = UwpAppPackageInfo::GetActiveViews(v13, (__int64)v17);
+    if ( &v15 == (__int128 *)ActiveViews )
+    {
+      v11 = (struct IWinRTApplicationView **)*((_QWORD *)&v15 + 1);
+    }
+    else
+    {
+      std::vector<wil::com_ptr_t<IWinRTApplicationView,wil::err_exception_policy>>::_Tidy((__int64)&v15);
+      *(_QWORD *)&v15 = *(_QWORD *)ActiveViews;
+      v11 = *(struct IWinRTApplicationView ***)(ActiveViews + 8);
+      *((_QWORD *)&v15 + 1) = v11;
+      v16 = *(_QWORD *)(ActiveViews + 16);
+      *(_QWORD *)ActiveViews = 0LL;
+      *(_QWORD *)(ActiveViews + 8) = 0LL;
+      *(_QWORD *)(ActiveViews + 16) = 0LL;
+    }
+    std::vector<wil::com_ptr_t<IWinRTApplicationView,wil::err_exception_policy>>::_Tidy((__int64)v17);
+    if ( v14 )
+    {
+      std::_Ref_count_base::_Decref(v14);
+    }
+  }
+  if ( v4 )
+  {
+    ReleaseSRWLockShared(v4);
+  }
+  for ( i = (struct IWinRTApplicationView **)v15; i != v11; ++i )
+  {
+    CloseWinRTApplicationView(*i);
+  }
+  std::vector<wil::com_ptr_t<IWinRTApplicationView,wil::err_exception_policy>>::_Tidy((__int64)&v15);
+}

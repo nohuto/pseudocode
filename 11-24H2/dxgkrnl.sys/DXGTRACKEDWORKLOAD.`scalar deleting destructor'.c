@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??_GDXGTRACKEDWORKLOAD@@QEAAPEAXI@Z
+ * Callers:
+ *     ?DestroyAllTrackedWorkloads@DXGDEVICE@@QEAAXXZ
+ *     ?Release@DXGTRACKEDWORKLOAD@@QEAA_JXZ
+ * Callees:
+ *     ??1DXGTRACKEDWORKLOAD@@QEAA@XZ
+ *     ??3?$DXGQUOTAALLOCATOR@$0BAA@$0GNGCEDEG@@@SAXPEAX@Z
+ */
+
+DXGTRACKEDWORKLOAD *__fastcall DXGTRACKEDWORKLOAD::`scalar deleting destructor'(DXGTRACKEDWORKLOAD *this)
+{
+  DXGTRACKEDWORKLOAD::~DXGTRACKEDWORKLOAD(this);
+  DXGQUOTAALLOCATOR<256,1835156294>::operator delete(this);
+  return this;
+}

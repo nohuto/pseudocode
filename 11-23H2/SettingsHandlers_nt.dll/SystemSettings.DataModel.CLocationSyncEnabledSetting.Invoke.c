@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?Invoke@CLocationSyncEnabledSetting@DataModel@SystemSettings@@MEAAJPEAUHWND__@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$unique_ptr@USetLocationSyncProcData@DataModel@SystemSettings@@U?$default_delete@USetLocationSyncProcData@DataModel@SystemSettings@@@std@@@std@@QEAA@XZ
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CLocationSyncEnabledSetting::Invoke(
+        SystemSettings::DataModel::CLocationSyncEnabledSetting *this,
+        HWND a2)
+{
+  _OWORD *v4; // rax
+  void *v5; // rbx
+  void *v7; // [rsp+40h] [rbp+18h] BYREF
+
+  v4 = operator new(24LL, (const struct std::nothrow_t *)&std::nothrow);
+  v5 = v4;
+  if ( v4 )
+  {
+    *v4 = 0LL;
+    *((_QWORD *)v4 + 2) = a2;
+    *v4 = *(_OWORD *)((char *)this + 184);
+    if ( TrySubmitThreadpoolCallback(SystemSettings::DataModel::SetLocationSyncProc, v4, 0LL) )
+    {
+      v5 = 0LL;
+    }
+    v7 = v5;
+    std::unique_ptr<SystemSettings::DataModel::SetLocationSyncProcData>::~unique_ptr<SystemSettings::DataModel::SetLocationSyncProcData>(&v7);
+    return 0LL;
+  }
+  else
+  {
+    v7 = 0LL;
+    std::unique_ptr<SystemSettings::DataModel::SetLocationSyncProcData>::~unique_ptr<SystemSettings::DataModel::SetLocationSyncProcData>(&v7);
+    return 2147942414LL;
+  }
+}

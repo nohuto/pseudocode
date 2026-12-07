@@ -1,0 +1,32 @@
+/*
+ * XREFs of bbr2_check_time_to_cruise
+ * Callers:
+ *     bbr_check_drain_AND_update_cycle_phase_AND_update_min_rtt
+ * Callees:
+ *     bbr2_has_elapsed_in_phase
+ *     bbr2_inflight_with_headroom
+ *     bbr_bdp
+ */
+
+bool __fastcall bbr2_check_time_to_cruise(unsigned int *a1, unsigned int a2)
+{
+  __int64 v3; // r9
+  unsigned int v4; // r10d
+  unsigned int v5; // edi
+  __int64 v6; // r9
+  bool result; // al
+  bool has_elapsed_in_phase; // al
+
+  if ( a2 > (unsigned int)bbr2_inflight_with_headroom(a1) )
+  {
+    return 0;
+  }
+  v5 = bbr_bdp(v3, v4, 256);
+  result = a2 <= v5;
+  if ( (*(_DWORD *)(v6 + 332) & 0x8000000) == 0 )
+  {
+    has_elapsed_in_phase = bbr2_has_elapsed_in_phase(v6, *(_DWORD *)(v6 + 208));
+    return a2 <= v5 || has_elapsed_in_phase;
+  }
+  return result;
+}

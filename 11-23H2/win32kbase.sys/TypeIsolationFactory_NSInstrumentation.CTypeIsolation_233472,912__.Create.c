@@ -1,0 +1,34 @@
+/*
+ * XREFs of ?Create@?$TypeIsolationFactory@V?$CTypeIsolation@$0DJAAA@$0DJA@@NSInstrumentation@@@@SA_NPEAPEAE@Z
+ * Callers:
+ *     ?Create@?$TypeIsolationFactory@V?$CTypeIsolation@$0IAAA@$0IA@@NSInstrumentation@@V?$CTypeIsolation@$0DJAAA@$0DJA@@2@@@SA_NPEAPEAE@Z
+ * Callees:
+ *     ??1?$CTypeIsolation@$0DJAAA@$0DJA@@NSInstrumentation@@IEAA@XZ
+ *     ?Initialize@?$CTypeIsolation@$0DJAAA@$0DJA@@NSInstrumentation@@IEAA_NXZ
+ */
+
+char __fastcall TypeIsolationFactory<NSInstrumentation::CTypeIsolation<233472,912>>::Create(__int64 a1)
+{
+  _QWORD *Pool2; // rax
+  void *v3; // rbx
+
+  Pool2 = ExAllocatePool2(POOL_FLAG_UNINITIALIZED|POOL_FLAG_SESSION|POOL_FLAG_PAGED, 0x28uLL, 'osiU');
+  v3 = Pool2;
+  if ( Pool2 )
+  {
+    Pool2[2] = 0LL;
+    Pool2[3] = 0LL;
+    *((_DWORD *)Pool2 + 8) = 0;
+    *((_BYTE *)Pool2 + 36) = 0;
+    Pool2[1] = Pool2;
+    *Pool2 = Pool2;
+    if ( NSInstrumentation::CTypeIsolation<233472,912>::Initialize((__int64)Pool2) )
+    {
+      *(_QWORD *)(a1 + 40) = v3;
+      return 1;
+    }
+    NSInstrumentation::CTypeIsolation<233472,912>::~CTypeIsolation<233472,912>((__int64)v3);
+    ExFreePoolWithTag(v3, 0);
+  }
+  return 0;
+}

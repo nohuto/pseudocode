@@ -1,0 +1,14 @@
+/*
+ * XREFs of EnumWindowsHelpers::LambdaEnumWindowsProc__lambda_8fda44886fd2153a186b4a4a7446e511___
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _lambda_8fda44886fd2153a186b4a4a7446e511_::operator()
+ */
+
+__int64 __fastcall EnumWindowsHelpers::LambdaEnumWindowsProc__lambda_8fda44886fd2153a186b4a4a7446e511___(
+        __int64 a1,
+        __int64 *a2)
+{
+  return (unsigned __int8)lambda_8fda44886fd2153a186b4a4a7446e511_::operator()(a2, a1);
+}

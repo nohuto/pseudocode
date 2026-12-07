@@ -1,0 +1,174 @@
+/*
+ * XREFs of IPSecTranslateUserModeFlags
+ * Callers:
+ *     IPSecAddOutboundSa
+ *     IPSecUpdateLarvalInboundSa
+ * Callees:
+ *     WPP_SF_qD
+ */
+
+__int64 __fastcall IPSecTranslateUserModeFlags(__int64 a1, int a2, _DWORD *a3)
+{
+  int v3; // eax
+  int v6; // edx
+  int v7; // eax
+  unsigned int v8; // edx
+  unsigned int v9; // ecx
+  int v10; // r10d
+  __int64 result; // rax
+  int v12; // r10d
+  unsigned int v13; // ecx
+
+  v3 = *(_DWORD *)(a1 + 40);
+  if ( (v3 & 1) != 0 )
+  {
+    a3[126] |= 0x4400u;
+  }
+  else if ( (v3 & 2) != 0 )
+  {
+    a3[126] |= 0x5000u;
+  }
+  v6 = a3[126];
+  if ( (v6 & 0x4000) != 0 )
+  {
+    if ( (*(_DWORD *)(a1 + 40) & 0x1000) != 0 )
+    {
+      v6 |= 0x2000u;
+    }
+    else
+    {
+      v6 |= 0x800u;
+    }
+    a3[126] = v6;
+  }
+  if ( (*(_DWORD *)(a1 + 44) & 1) != 0 )
+  {
+    v6 |= 0x100u;
+    a3[126] = v6;
+  }
+  if ( (*(_DWORD *)(a1 + 44) & 2) != 0 )
+  {
+    v6 |= 0x40000000u;
+    a3[126] = v6;
+  }
+  if ( (*(_DWORD *)(a1 + 44) & 4) != 0 )
+  {
+    a3[127] |= 0x80u;
+  }
+  if ( (*(_DWORD *)(a1 + 40) & 8) != 0 )
+  {
+    v6 |= 0x8000u;
+    a3[126] = v6;
+  }
+  if ( (*(_DWORD *)(a1 + 40) & 0x10) != 0 )
+  {
+    v6 |= 0x10000u;
+    a3[126] = v6;
+  }
+  if ( (*(_DWORD *)(a1 + 40) & 0x20) != 0 )
+  {
+    v6 |= 0x40000u;
+    a3[126] = v6;
+  }
+  if ( (*(_DWORD *)(a1 + 40) & 0x40) != 0 )
+  {
+    v6 |= 0x80000u;
+    a3[126] = v6;
+  }
+  v7 = v6 | 0x100000;
+  v8 = v6 & 0xFFEFFFFF;
+  if ( (*(_DWORD *)(a1 + 40) & 0x80u) == 0 )
+  {
+    v8 = v7;
+  }
+  a3[126] = v8;
+  if ( (*(_DWORD *)(a1 + 40) & 0x200) != 0 )
+  {
+    v8 |= 0x200000u;
+    a3[126] = v8;
+  }
+  if ( (*(_DWORD *)(a1 + 40) & 0x400) != 0 )
+  {
+    v8 |= 0x200u;
+    a3[126] = v8;
+  }
+  if ( (*(_DWORD *)(a1 + 40) & 0x800) != 0 )
+  {
+    v8 |= 0x400000u;
+    a3[126] = v8;
+  }
+  if ( (*(_DWORD *)(a1 + 40) & 0x2000) != 0 )
+  {
+    v8 |= 8u;
+    a3[126] = v8;
+  }
+  if ( (*(_DWORD *)(a1 + 40) & 0x4000) != 0 )
+  {
+    v8 |= 0x20u;
+    a3[126] = v8;
+  }
+  v9 = a3[127];
+  if ( (*(_DWORD *)(a1 + 40) & 0x8000) != 0 )
+  {
+    v9 |= 2u;
+    a3[127] = v9;
+  }
+  if ( (*(_DWORD *)(a1 + 40) & 0x10000) != 0 )
+  {
+    v9 |= 4u;
+    a3[127] = v9;
+  }
+  v10 = *(_DWORD *)(a1 + 40);
+  if ( (v10 & 0x20000) != 0 )
+  {
+    v9 |= 1u;
+    a3[127] = v9;
+    v10 = *(_DWORD *)(a1 + 40);
+  }
+  result = v9;
+  if ( a2 && (v10 & 0x180000) == 0x180000 )
+  {
+    result = v9 | 0x10;
+    a3[127] = result;
+  }
+  v12 = *(_DWORD *)(a1 + 40);
+  if ( (v12 & 0x40000) != 0 )
+  {
+    result = (unsigned int)result | 8;
+    a3[127] = result;
+    v12 = *(_DWORD *)(a1 + 40);
+  }
+  v13 = result;
+  if ( a2 && (v12 & 0x400000) != 0 )
+  {
+    v13 = result | 0x20;
+    a3[127] = result | 0x20;
+    a3[126] = v8 | 0x100;
+  }
+  if ( (*(_DWORD *)(a1 + 40) & 0x800000) != 0 )
+  {
+    v13 |= 0x400u;
+    a3[127] = v13;
+  }
+  if ( (v13 & 0x80u) != 0 )
+  {
+    result = *(_DWORD *)(a1 + 40) >> 28;
+    a3[263] = result;
+  }
+  if ( a3[263] )
+  {
+    result = (__int64)&WPP_GLOBAL_Control;
+    if ( WPP_GLOBAL_Control != (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+      && WPP_GLOBAL_Control->Level >= 4u
+      && (WPP_GLOBAL_Control->Flags[0] & 0x8000) != 0 )
+    {
+      return WPP_SF_qD(
+               WPP_GLOBAL_Control->Logger,
+               0x13u,
+               (__int64)&WPP_0fdae07fc5a33a6b3919493c6b65de19_Traceguids,
+               a3,
+               a3[263]);
+    }
+  }
+  return result;
+}

@@ -1,0 +1,130 @@
+/*
+ * XREFs of ?GetProperty@CDropShadow@@UEAAJIPEAVCExpressionValue@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?MilInstrumentationCheckHR_MaybeFailFast@@YAXKQEBJIJIPEAX@Z
+ *     ModuleFailFastForHRESULT
+ */
+
+__int64 __fastcall CDropShadow::GetProperty(CDropShadow *this, int a2, struct CExpressionValue *a3)
+{
+  const MIDL_STUBLESS_PROXY_INFO *v4; // rax
+  unsigned int v5; // ebx
+  PMIDL_STUB_DESC pStubDesc; // rcx
+  void *(__cdecl *pfnAllocate)(size_t); // rdx
+  int RpcInterfaceInformation_high; // ecx
+  int v10; // ecx
+  int v11; // ecx
+  int v12; // ecx
+  int v13; // ecx
+  int v14; // ecx
+  int v15; // ecx
+  int v16; // ecx
+  void *retaddr; // [rsp+38h] [rbp+0h]
+
+  v4 = (const MIDL_STUBLESS_PROXY_INFO *)&CDropShadow::k_rgAnimDef;
+  v5 = 0;
+  while ( 1 )
+  {
+    if ( v4 == &CSystemEventBrokerPublisher_ProxyInfo )
+    {
+      goto LABEL_3;
+    }
+    pStubDesc = v4->pStubDesc;
+    if ( a2 == LODWORD(v4->pStubDesc->RpcInterfaceInformation) )
+    {
+      break;
+    }
+    v4 = (const MIDL_STUBLESS_PROXY_INFO *)((char *)v4 + 8);
+  }
+  if ( pStubDesc )
+  {
+    pfnAllocate = pStubDesc->pfnAllocate;
+    RpcInterfaceInformation_high = HIDWORD(pStubDesc->RpcInterfaceInformation);
+    if ( RpcInterfaceInformation_high > 69 )
+    {
+      v13 = RpcInterfaceInformation_high - 70;
+      if ( v13 )
+      {
+        v15 = v13 - 1;
+        if ( v15 )
+        {
+          v16 = v15 - 33;
+          if ( !v16 )
+          {
+            *((_DWORD *)a3 + 18) = 104;
+            *(_OWORD *)a3 = *(_OWORD *)((char *)pfnAllocate + (_QWORD)this);
+            *((_QWORD *)a3 + 2) = *(_QWORD *)((char *)pfnAllocate + (_QWORD)this + 16);
+            return v5;
+          }
+          if ( v16 == 161 )
+          {
+            *((_DWORD *)a3 + 18) = 265;
+            *(_OWORD *)a3 = *(_OWORD *)((char *)pfnAllocate + (_QWORD)this);
+            *((_OWORD *)a3 + 1) = *(_OWORD *)((char *)pfnAllocate + (_QWORD)this + 16);
+            *((_OWORD *)a3 + 2) = *(_OWORD *)((char *)pfnAllocate + (_QWORD)this + 32);
+            *((_OWORD *)a3 + 3) = *(_OWORD *)((char *)pfnAllocate + (_QWORD)this + 48);
+            return v5;
+          }
+          goto LABEL_29;
+        }
+        *((_DWORD *)a3 + 18) = 71;
+      }
+      else
+      {
+        *((_DWORD *)a3 + 18) = 70;
+      }
+    }
+    else
+    {
+      if ( RpcInterfaceInformation_high != 69 )
+      {
+        v10 = RpcInterfaceInformation_high - 17;
+        if ( !v10 )
+        {
+          *(_BYTE *)a3 = *((_BYTE *)pfnAllocate + (_QWORD)this);
+          *((_DWORD *)a3 + 18) = 17;
+          return v5;
+        }
+        v11 = v10 - 1;
+        if ( !v11 )
+        {
+          *(_DWORD *)a3 = *(_DWORD *)((char *)pfnAllocate + (_QWORD)this);
+          *((_DWORD *)a3 + 18) = 18;
+          return v5;
+        }
+        v12 = v11 - 17;
+        if ( !v12 )
+        {
+          *((_DWORD *)a3 + 18) = 35;
+          *(_QWORD *)a3 = *(_QWORD *)((char *)pfnAllocate + (_QWORD)this);
+          return v5;
+        }
+        v14 = v12 - 7;
+        if ( !v14 )
+        {
+          *((_DWORD *)a3 + 18) = 42;
+          *(_DWORD *)a3 = *(_DWORD *)((char *)pfnAllocate + (_QWORD)this);
+          return v5;
+        }
+        if ( v14 == 10 )
+        {
+          *((_DWORD *)a3 + 18) = 52;
+          *(_QWORD *)a3 = *(_QWORD *)((char *)pfnAllocate + (_QWORD)this);
+          *((_DWORD *)a3 + 2) = *(_DWORD *)((char *)pfnAllocate + (_QWORD)this + 8);
+          return v5;
+        }
+LABEL_29:
+        ModuleFailFastForHRESULT(0x80070057, retaddr);
+      }
+      *((_DWORD *)a3 + 18) = 69;
+    }
+    *(_OWORD *)a3 = *(_OWORD *)((char *)pfnAllocate + (_QWORD)this);
+    return v5;
+  }
+LABEL_3:
+  v5 = -2147024809;
+  MilInstrumentationCheckHR_MaybeFailFast(20, 0LL, 0, 0x80070057, 0x5Du, 0LL);
+  return v5;
+}

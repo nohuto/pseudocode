@@ -1,0 +1,56 @@
+/*
+ * XREFs of HalpIumSetVariable
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall_no_overrides
+ *     ExAllocatePool2
+ *     ExFreePoolWithTag
+ *     memmove
+ */
+
+__int64 __fastcall HalpIumSetVariable(_WORD *Src, __int128 *a2, int a3, size_t a4, void *Srca)
+{
+  __int64 v9; // rax
+  size_t v10; // rsi
+  char *Pool2; // rax
+  _QWORD *v13; // rdi
+  void *v14; // rcx
+  __int128 v15; // xmm0
+  __int64 v16; // rbx
+
+  if ( !qword_140FC2090 || KeGetCurrentIrql() > 2u )
+  {
+    return 0x8000000000000003uLL;
+  }
+  v9 = -1LL;
+  do
+  {
+    ++v9;
+  }
+  while ( Src[v9] );
+  v10 = 2 * v9 + 2;
+  if ( ((v10 + a4 + 4151) & 0xFFFFFFFFFFFFF000uLL) > 0x1FA000 )
+  {
+    return 0x8000000000000004uLL;
+  }
+  Pool2 = (char *)ExAllocatePool2(POOL_FLAG_NON_PAGED, (v10 + a4 + 4151) & 0xFFFFFFFFFFFFF000uLL, 'wFkS');
+  v13 = Pool2;
+  if ( !Pool2 )
+  {
+    return 0x8000000000000009uLL;
+  }
+  *((_DWORD *)Pool2 + 8) = a3;
+  *(_QWORD *)Pool2 = Pool2 + 56;
+  memmove(Pool2 + 56, Src, v10);
+  v14 = (void *)(v10 + *v13);
+  v13[1] = v10;
+  v15 = *a2;
+  v13[6] = v14;
+  *((_OWORD *)v13 + 1) = v15;
+  memmove(v14, Srca, a4);
+  v13[5] = a4;
+  v16 = guard_dispatch_icall_no_overrides(5LL);
+  ExFreePoolWithTag(v13, 0);
+  return v16;
+}

@@ -1,0 +1,104 @@
+/*
+ * XREFs of ?IsAppxTheme@ThemeAppModelWrapper@@SAJV?$ComPtr@UITheme@@@WRL@Microsoft@@AEA_N@Z
+ * Callers:
+ *     ?GetDetailsForTelemetry@ThemeHelper@Personalization@SystemSettings@@QEAAJHPEAUTelemetryDetails@23@@Z
+ *     _lambda_6412df85636c76e6a383da067c1e6ce2_::operator()
+ * Callees:
+ *     ??1?$out_param_t@V?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAUHKEY__@@P6AJPEAU1@@Z$1?RegCloseKey@@YAJ0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@wil@@@details@wil@@QEAA@XZ
+ *     ??1?$unique_storage@U?$resource_policy@PEAGP6AXPEAG@Z$1?SysFreeString@@YAX0@ZU?$integral_constant@_K$0A@@wistd@@PEAGPEAG$0A@$$T@details@wil@@@details@wil@@IEAA@XZ
+ *     ??1?$unique_storage@U?$resource_policy@PEAUHKEY__@@P6AJPEAU1@@Z$1?RegCloseKey@@YAJ0@ZU?$integral_constant@_K$0A@@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@IEAA@XZ
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?Return_Win32@in1diag3@details@wil@@YAJPEAXIPEBDK@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=3
+__int64 __fastcall ThemeAppModelWrapper::IsAppxTheme(__int64 *a1, _BYTE *a2)
+{
+  __int64 *v4; // rcx
+  __int64 v5; // rax
+  int v6; // eax
+  unsigned int v7; // ebx
+  unsigned __int32 v8; // ebx
+  const char *v9; // r9
+  __int64 v10; // rdx
+  unsigned __int32 v11; // eax
+  HKEY hKey; // [rsp+50h] [rbp-B0h] BYREF
+  LPCWSTR lpValueName; // [rsp+58h] [rbp-A8h] BYREF
+  DWORD cbData; // [rsp+60h] [rbp-A0h] BYREF
+  HKEY *p_hKey; // [rsp+68h] [rbp-98h] BYREF
+  HKEY phkResult; // [rsp+70h] [rbp-90h] BYREF
+  char v18; // [rsp+78h] [rbp-88h]
+  __int64 *v19; // [rsp+80h] [rbp-80h]
+  BYTE Data[528]; // [rsp+90h] [rbp-70h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+2C8h] [rbp+1C8h]
+
+  v19 = a1;
+  *a2 = 0;
+  lpValueName = 0LL;
+  v4 = (__int64 *)*a1;
+  v5 = *v4;
+  lpValueName = 0LL;
+  v6 = (*(__int64 (__fastcall **)(__int64 *, LPCWSTR *))(v5 + 24))(v4, &lpValueName);
+  v7 = v6;
+  if ( v6 >= 0 )
+  {
+    cbData = 260;
+    hKey = 0LL;
+    p_hKey = &hKey;
+    phkResult = 0LL;
+    v18 = 1;
+    v8 = RegCreateKeyExW(
+           HKEY_CURRENT_USER,
+           L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\\ThemeAppxMapping",
+           0,
+           0LL,
+           0,
+           0xF003Fu,
+           0LL,
+           &phkResult,
+           0LL);
+    wil::details::out_param_t<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>>>::~out_param_t<wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>>>((__int64)&p_hKey);
+    if ( v8 )
+    {
+      v9 = (const char *)v8;
+      v10 = 569LL;
+LABEL_5:
+      v7 = wil::details::in1diag3::Return_Win32(
+             retaddr,
+             v10,
+             (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\themeappx\\lib\\themeappmodelwrapper.cpp",
+             v9);
+      wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&hKey);
+      goto LABEL_11;
+    }
+    v11 = RegQueryValueExW(hKey, lpValueName, 0LL, 0LL, Data, &cbData);
+    if ( v11 )
+    {
+      if ( v11 != 2 )
+      {
+        v9 = (const char *)v11;
+        v10 = 577LL;
+        goto LABEL_5;
+      }
+    }
+    else
+    {
+      *a2 = 1;
+    }
+    wil::details::unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<HKEY__ *,long (*)(HKEY__ *),&long RegCloseKey(HKEY__ *),wistd::integral_constant<unsigned __int64,0>,HKEY__ *,HKEY__ *,0,std::nullptr_t>>(&hKey);
+    v7 = 0;
+    goto LABEL_11;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    563LL,
+    (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\personalize\\themeappx\\lib\\themeappmodelwrapper.cpp",
+    (const char *)(unsigned int)v6);
+LABEL_11:
+  wil::details::unique_storage<wil::details::resource_policy<unsigned short *,void (*)(unsigned short *),&void SysFreeString(unsigned short *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>::~unique_storage<wil::details::resource_policy<unsigned short *,void (*)(unsigned short *),&void SysFreeString(unsigned short *),wistd::integral_constant<unsigned __int64,0>,unsigned short *,unsigned short *,0,std::nullptr_t>>((OLECHAR **)&lpValueName);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(a1);
+  return v7;
+}

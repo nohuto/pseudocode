@@ -1,0 +1,24 @@
+/*
+ * XREFs of ?SetOpacityInternal@CVisual@@QEAAXM@Z
+ * Callers:
+ *     ?SetOpacity@CVisual@@QEAAXM@Z
+ * Callees:
+ *     ?SetData@CSparseStorage@@QEAAXIIPEBX@Z
+ */
+
+void __fastcall CVisual::SetOpacityInternal(CVisual *this, float a2)
+{
+  CSparseStorage *v2; // rcx
+  float v3; // [rsp+38h] [rbp+10h] BYREF
+
+  v3 = a2;
+  v2 = (CVisual *)((char *)this + 224);
+  if ( LODWORD(a2) == `CVisual::SetOpacityInternal'::`2'::sc_defaultValue )
+  {
+    *(_DWORD *)(*(_QWORD *)v2 + 4LL) &= ~0x8000000u;
+  }
+  else
+  {
+    CSparseStorage::SetData(v2, 5, 4u, &v3);
+  }
+}

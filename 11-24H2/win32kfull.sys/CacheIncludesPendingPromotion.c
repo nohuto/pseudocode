@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?CacheIncludesPendingPromotion@@YAHAEAUtagMOUSE_PROMOTION_CACHE@@@Z
+ * Callers:
+ *     ?ResetMousePromotionInfo@@YAXGG@Z
+ * Callees:
+ *     ?HasPendingPromotion@@YAHXZ
+ */
+
+__int64 __fastcall CacheIncludesPendingPromotion(struct tagMOUSE_PROMOTION_CACHE *a1)
+{
+  __int64 UserSessionState; // rdi
+  __int64 v3; // rcx
+  __int64 *i; // rdx
+
+  UserSessionState = W32GetUserSessionState(a1);
+  if ( HasPendingPromotion(v3) && *(_WORD *)a1 == *(_WORD *)(UserSessionState + 17688) )
+  {
+    for ( i = (__int64 *)*((_QWORD *)a1 + 1); i && i != *((__int64 **)a1 + 2); i = (__int64 *)*i )
+    {
+      if ( *((_DWORD *)i + 8) == *(_DWORD *)(UserSessionState + 17692) )
+      {
+        return 1LL;
+      }
+    }
+  }
+  return 0LL;
+}

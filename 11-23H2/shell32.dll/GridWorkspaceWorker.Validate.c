@@ -1,0 +1,59 @@
+/*
+ * XREFs of ?Validate@GridWorkspaceWorker@@UEAAJPEAG_KPEA_N@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?FailValidation@@YAJPEBGPEAG_KPEA_N@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+__int64 __fastcall GridWorkspaceWorker::Validate(GridWorkspaceWorker *this, unsigned __int16 *a2, __int64 a3, bool *a4)
+{
+  float v4; // xmm0_4
+  float v5; // xmm0_4
+  int v7; // ebx
+  __int64 v8; // rdx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  if ( *((_DWORD *)this + 2) > 0x3E7u || *((_DWORD *)this + 3) > 0x3E7u )
+  {
+    v7 = FailValidation((char *)L"GridWorkspaceWorker has invalid Grid size", a2, a3, a4);
+    if ( v7 < 0 )
+    {
+      v8 = 27LL;
+      goto LABEL_15;
+    }
+  }
+  else
+  {
+    v4 = *((float *)this + 4);
+    if ( v4 < 0.0 || v4 >= 1.0 || (v5 = *((float *)this + 5), v5 < 0.0) || v5 >= 1.0 )
+    {
+      v7 = FailValidation((char *)L"GridWorkspaceWorker has invalid Gutter size", a2, a3, a4);
+      if ( v7 < 0 )
+      {
+        v8 = 32LL;
+        goto LABEL_15;
+      }
+    }
+    else
+    {
+      if ( (*((_DWORD *)this + 6) & 0xFFFFFFF8) == 0 )
+      {
+        return 0LL;
+      }
+      v7 = FailValidation((char *)L"GridWorkspaceWorker has invalid info flags", a2, a3, a4);
+      if ( v7 < 0 )
+      {
+        v8 = 37LL;
+LABEL_15:
+        wil::details::in1diag3::Return_Hr(
+          retaddr,
+          v8,
+          (__int64)"shell\\shell32\\iconlayoutengine\\datamodel\\gridworkspaceworker.cpp",
+          (const char *)(unsigned int)v7);
+      }
+    }
+  }
+  return (unsigned int)v7;
+}

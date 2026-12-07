@@ -1,0 +1,73 @@
+/*
+ * XREFs of ?_DoPopupMenu@CInfoBar@@AEAAJXZ
+ * Callers:
+ *     ?OnEvent@CInfoBar@@UEAAXPEAUEvent@DirectUI@@@Z
+ * Callees:
+ *     ?DUI_GetElementRootHWND@@YAJPEAVElement@DirectUI@@PEAPEAUHWND__@@@Z
+ *     ?DUI_GetElementScreenBounds@@YAJPEAVElement@DirectUI@@PEAUtagRECT@@@Z
+ *     ?IsBiDiLocalizedSystemEx@@YAHPEAG@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CInfoBar::_DoPopupMenu(CInfoBar *this)
+{
+  int ElementRootHWND; // edi
+  LONG left; // esi
+  LONG top; // r14d
+  unsigned __int16 *v5; // rcx
+  BOOL v6; // eax
+  UINT v7; // ebx
+  int v8; // eax
+  HWND v9; // r12
+  unsigned int v10; // edx
+  unsigned __int16 *v12; // [rsp+30h] [rbp-40h]
+  HWND hwnd; // [rsp+38h] [rbp-38h] BYREF
+  HMENU hMenu; // [rsp+40h] [rbp-30h] BYREF
+  tagPOINT Point; // [rsp+48h] [rbp-28h] BYREF
+  RECT rc; // [rsp+50h] [rbp-20h] BYREF
+
+  ElementRootHWND = 0;
+  if ( (*(int (__fastcall **)(_QWORD, HMENU *))(**((_QWORD **)this + 27) + 40LL))(*((_QWORD *)this + 27), &hMenu) >= 0 )
+  {
+    ElementRootHWND = DUI_GetElementRootHWND(this, &hwnd);
+    if ( ElementRootHWND >= 0 )
+    {
+      ElementRootHWND = DUI_GetElementScreenBounds(this, (LPPOINT)&rc);
+      if ( ElementRootHWND >= 0 )
+      {
+        left = rc.left;
+        top = rc.top;
+        v12 = *(unsigned __int16 **)&rc.left;
+        if ( GetCursorPos(&Point) )
+        {
+          v6 = PtInRect(&rc, Point);
+          v5 = v12;
+          if ( v6 )
+          {
+            v5 = (unsigned __int16 *)Point;
+          }
+          left = (int)v5;
+          top = HIDWORD(v5);
+        }
+        v7 = 386;
+        v8 = IsBiDiLocalizedSystemEx(v5);
+        v9 = hwnd;
+        if ( v8 )
+        {
+          v7 = 33154;
+        }
+        v10 = TrackPopupMenuEx(hMenu, v7, left, top, hwnd, 0LL);
+        if ( v10 )
+        {
+          ElementRootHWND = (*(__int64 (__fastcall **)(_QWORD, HWND, _QWORD))(**((_QWORD **)this + 27) + 48LL))(
+                              *((_QWORD *)this + 27),
+                              v9,
+                              v10);
+        }
+      }
+    }
+    DestroyMenu(hMenu);
+  }
+  return (unsigned int)ElementRootHWND;
+}

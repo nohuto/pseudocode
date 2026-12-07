@@ -1,0 +1,120 @@
+/*
+ * XREFs of ?SendWindowMessageOnInvocation@CopilotHotkeyManager@@AEAA_NHAEAPEAUHWND__@@@Z
+ * Callers:
+ *     ?HandlePenButtonAction@CopilotHotkeyManager@@AEAAXW4CopilotInvocationType@@AEBUPropertyDetails@@@Z
+ *     ?InvokeCopilotOrCustomOption@CopilotHotkeyManager@@QEAA_NW4IMMERSIVE_HOT_KEY_ID@@AEAV?$tip_test@V?$merged_data@U_tip_CopilotHardwareKeyInvokedTest@@U1@@details@tip2@@@tip2@@@Z
+ *     CopilotHotkeyManager::TrySendingCopilotHardwareKeyLongPressSignal$_ResumeCoro$1
+ * Callees:
+ *     ??$?9GU?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NAEBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z
+ *     ??0?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAA@AEBV01@@Z
+ *     ??1?$test_data_control@V?$merged_data@U_tip_CopilotHardwareKeyExtendedSignalsInvokedTest@@U1@@details@tip2@@@tip2@@QEAA@XZ
+ *     ??1?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockShared@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@wil@@QEAA@XZ
+ *     ??1CAutoSRWExclusiveLock@@QEAA@XZ
+ *     ??4?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAAAEAV01@AEBV01@@Z
+ *     ??C?$tip_test@V?$merged_data@U_tip_CopilotHardwareKeyExtendedSignalsInvokedTest@@U1@@details@tip2@@@tip2@@QEAA?AV?$test_data_control@V?$merged_data@U_tip_CopilotHardwareKeyExtendedSignalsInvokedTest@@U1@@details@tip2@@@1@XZ
+ *     ?_Log_GetLastError@in1diag3@details@wil@@YAXPEAXIPEBD@Z
+ *     ?_Tidy_deallocate@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AEAAXXZ
+ *     ?AcquireSRWLockExclusive@wil@@YA?AV?$unique_any_t@V?$unique_storage@U?$resource_policy@PEAU_RTL_SRWLOCK@@P6AXPEAU1@@Z$1?ReleaseSRWLockExclusive@@YAX0@ZU?$integral_constant@_K$00@wistd@@PEAU1@PEAU1@$0A@$$T@details@wil@@@details@wil@@@1@PEAU_RTL_SRWLOCK@@@Z
+ *     ?FindMessageWindow@CopilotHotkeyManager@@QEAA_NPEAUFastpathWindowProperty@@@Z
+ *     ?LockShared@SRWLock@Wrappers@WRL@Microsoft@@SA?AVSyncLockShared@Details@234@PEAU_RTL_SRWLOCK@@@Z
+ *     __security_check_cookie
+ */
+
+// Hidden C++ exception states: #wind=2
+char __fastcall CopilotHotkeyManager::SendWindowMessageOnInvocation(CopilotHotkeyManager *this, int a2, HWND *a3)
+{
+  WPARAM v4; // r12
+  bool MessageWindow; // si
+  int v7; // r15d
+  char v8; // di
+  HWND v9; // rcx
+  __int64 v10; // r8
+  const char *v11; // r9
+  RTL_SRWLOCK *dwProcessId; // [rsp+20h] [rbp-50h] BYREF
+  volatile signed __int32 *v14; // [rsp+28h] [rbp-48h] BYREF
+  LPARAM lParam[4]; // [rsp+30h] [rbp-40h] BYREF
+  UINT Msg; // [rsp+50h] [rbp-20h]
+  int v17; // [rsp+54h] [rbp-1Ch]
+  HWND hWnd; // [rsp+58h] [rbp-18h]
+  wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+38h]
+
+  v4 = a2;
+  std::wstring::wstring((__int64)lParam, (__int64)this + 208);
+  Msg = 0;
+  v17 = 0;
+  hWnd = 0LL;
+  Microsoft::WRL::Wrappers::SRWLock::LockShared(&dwProcessId, (RTL_SRWLOCK *)this + 25);
+  hWnd = (HWND)*((_QWORD *)this + 70);
+  Msg = *((_DWORD *)this + 138);
+  MessageWindow = *((_DWORD *)this + 128) == 2;
+  wil::unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>::~unique_any_t<wil::details::unique_storage<wil::details::resource_policy<_RTL_SRWLOCK *,void (*)(_RTL_SRWLOCK *),&void ReleaseSRWLockShared(_RTL_SRWLOCK *),wistd::integral_constant<unsigned __int64,1>,_RTL_SRWLOCK *,_RTL_SRWLOCK *,0,std::nullptr_t>>>(&dwProcessId);
+  if ( !hWnd && *((_DWORD *)this + 128) != 2 || !IsWindow(hWnd) )
+  {
+    MessageWindow = CopilotHotkeyManager::FindMessageWindow(
+                      (volatile signed __int32 **)this,
+                      (struct FastpathWindowProperty *)lParam);
+    if ( !MessageWindow )
+    {
+      MessageWindow = !EnumWindows(CopilotHotkeyManager::EnumWindowsCallback, (LPARAM)lParam);
+    }
+  }
+  v7 = *((_DWORD *)this + 128);
+  v8 = 1;
+  *((_DWORD *)this + 128) = !MessageWindow + 2;
+  if ( !MessageWindow )
+  {
+    goto LABEL_11;
+  }
+  if ( std::operator!=<unsigned short>(lParam, (unsigned __int16 *)this + 260)
+    || (v9 = hWnd, hWnd != *((HWND *)this + 70))
+    || Msg != *((_DWORD *)this + 138) )
+  {
+    wil::AcquireSRWLockExclusive(&dwProcessId, (RTL_SRWLOCK *)this + 25);
+    std::wstring::operator=((char *)this + 520, (char *)lParam, v10);
+    *((_DWORD *)this + 138) = Msg;
+    *((_QWORD *)this + 70) = hWnd;
+    CAutoSRWExclusiveLock::~CAutoSRWExclusiveLock(&dwProcessId);
+LABEL_11:
+    v9 = hWnd;
+  }
+  if ( MessageWindow && v9 )
+  {
+    LODWORD(dwProcessId) = 0;
+    GetWindowThreadProcessId(v9, (LPDWORD)&dwProcessId);
+    if ( (_DWORD)dwProcessId )
+    {
+      AllowSetForegroundWindow((DWORD)dwProcessId);
+    }
+    if ( PostMessageW(hWnd, Msg, v4, *((_QWORD *)this + 84)) )
+    {
+      *a3 = hWnd;
+      *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>>::operator->(
+                    (volatile signed __int32 **)this + 71,
+                    &v14)
+      + 320) = 1;
+      tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>>(&v14);
+      if ( v7 == 2 )
+      {
+        *((_BYTE *)*tip2::tip_test<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>>::operator->(
+                      (volatile signed __int32 **)this + 71,
+                      &v14)
+        + 332) = 1;
+        tip2::test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>>::~test_data_control<tip2::details::merged_data<_tip_CopilotHardwareKeyExtendedSignalsInvokedTest,_tip_CopilotHardwareKeyExtendedSignalsInvokedTest>>(&v14);
+      }
+    }
+    else
+    {
+      wil::details::in1diag3::_Log_GetLastError(
+        retaddr,
+        (void *)0xA6F,
+        (__int64)"pcshell\\twinui\\copilothotkeymanager\\lib\\copilothotkeymanager.cpp",
+        v11);
+    }
+  }
+  else
+  {
+    v8 = 0;
+  }
+  std::wstring::_Tidy_deallocate((void **)lParam);
+  return v8;
+}

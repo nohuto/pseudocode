@@ -1,0 +1,114 @@
+/*
+ * XREFs of ?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAX_K0@Z
+ * Callers:
+ *     ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@AEBV12@_K1@Z
+ *     ?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@PEBD_K@Z
+ * Callees:
+ *     ??2@YAPEAX_K@Z
+ *     ??3@YAXPEAX@Z_0
+ *     ?_Xbad_alloc@std@@YAXXZ
+ *     memcpy_0
+ */
+
+size_t *__fastcall std::string::_Copy(__int64 *Src, unsigned __int64 a2, size_t a3)
+{
+  size_t v3; // r14
+  __int64 *v4; // rbx
+  unsigned __int64 v5; // rdi
+  unsigned __int64 v6; // r8
+  unsigned __int64 v7; // rcx
+  void *v8; // rsi
+  const void *v9; // rdx
+  size_t *result; // rax
+  void *v11; // rax
+  _QWORD *v12; // rdx
+  _QWORD v13[11]; // [rsp+0h] [rbp-58h] BYREF
+  void *v17; // [rsp+78h] [rbp+20h]
+
+  v13[4] = -2LL;
+  v3 = a3;
+  v4 = Src;
+  v5 = a2 | 0xF;
+  if ( (a2 | 0xF) == 0xFFFFFFFFFFFFFFFFuLL )
+  {
+    v5 = a2;
+  }
+  else
+  {
+    v6 = Src[3];
+    v7 = v6 >> 1;
+    if ( v6 >> 1 > v5 / 3 )
+    {
+      v5 = v7 + v6;
+      if ( v6 > -2LL - v7 )
+      {
+        v5 = -2LL;
+      }
+    }
+  }
+  try
+  {
+    v8 = 0LL;
+    if ( v5 != -1LL )
+    {
+      v8 = operator new(v5 + 1);
+      if ( !v8 )
+      {
+        std::_Xbad_alloc();
+      }
+    }
+  }
+  catch ( ... )
+  {
+    try
+    {
+      v11 = 0LL;
+      if ( a2 != -1LL )
+      {
+        v11 = operator new(a2 + 1);
+        if ( !v11 )
+        {
+          std::_Xbad_alloc();
+        }
+      }
+      v17 = v11;
+    }
+    catch ( ... )
+    {
+      v12 = v13;
+      LOBYTE(v12) = 1;
+      std::string::_Tidy(Src, v12, 0LL);
+      throw;
+    }
+    v4 = Src;
+    v3 = a3;
+    v5 = a2;
+    v8 = v17;
+  }
+  if ( v3 )
+  {
+    if ( (unsigned __int64)v4[3] < 0x10 )
+    {
+      v9 = v4;
+    }
+    else
+    {
+      v9 = (const void *)*v4;
+    }
+    memcpy_0(v8, v9, v3);
+  }
+  if ( (unsigned __int64)v4[3] >= 0x10 )
+  {
+    operator delete(*v4);
+  }
+  result = (size_t *)(v4 + 2);
+  *v4 = (__int64)v8;
+  v4[3] = v5;
+  if ( v5 >= 0x10 )
+  {
+    v4 = (__int64 *)v8;
+  }
+  *result = v3;
+  *((_BYTE *)v4 + v3) = 0;
+  return result;
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?Release@CExtractConstIcon@@WBA@EAAKXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?Release@CExtractConstIcon@@UEAAKXZ
+ */
+
+__int64 __fastcall CExtractConstIcon::Release(__int64 a1)
+{
+  return CExtractConstIcon::Release((CExtractConstIcon *)(a1 - 16));
+}

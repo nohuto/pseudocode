@@ -1,0 +1,15 @@
+/*
+ * XREFs of ?get_IsCheckBoxEnabled@RemoteDesktopCheckBoxLinkHandler@RemoteDesktopHandlers@SystemSettings@@UEAAJPEAE@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall SystemSettings::RemoteDesktopHandlers::RemoteDesktopCheckBoxLinkHandler::get_IsCheckBoxEnabled(
+        SystemSettings::RemoteDesktopHandlers::RemoteDesktopCheckBoxLinkHandler *this,
+        unsigned __int8 *a2)
+{
+  *a2 = 0;
+  return 0LL;
+}

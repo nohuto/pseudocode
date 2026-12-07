@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?Close@BannerContainer@Banners@FileExplorer@Windows@Microsoft@@UEAAJXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$element_cast@VBannerBase@Banners@FileExplorer@Windows@Microsoft@@@@YAPEAVBannerBase@Banners@FileExplorer@Windows@Microsoft@@PEAVElement@DirectUI@@@Z
+ *     ?ClosePreviousBanner@BannerBase@Banners@FileExplorer@Windows@Microsoft@@QEAAXW4BannerVisibility@2345@@Z
+ *     ?GetBannerId@BannerContainer@Banners@FileExplorer@Windows@Microsoft@@AEAAPEBGW4TemplateVersion@2345@@Z
+ */
+
+__int64 __fastcall Microsoft::Windows::FileExplorer::Banners::BannerContainer::Close(
+        Microsoft::Windows::FileExplorer::Banners::BannerContainer *this)
+{
+  const unsigned __int16 *BannerId; // rax
+  unsigned __int16 v3; // ax
+  __int64 Descendent; // rax
+  __int64 v5; // rax
+  __int64 v6; // rcx
+
+  BannerId = Microsoft::Windows::FileExplorer::Banners::BannerContainer::GetBannerId(
+               (__int64)this,
+               *((_DWORD *)this + 8));
+  v3 = StrToID((__int64)BannerId);
+  Descendent = DirectUI::Element::FindDescendent((__int64)this - 248, v3);
+  v5 = element_cast<Microsoft::Windows::FileExplorer::Banners::BannerBase>(Descendent);
+  if ( v5 )
+  {
+    v6 = *(_QWORD *)(v5 + 208);
+    if ( v6 )
+    {
+      if ( *(_BYTE *)(v6 + 312) )
+      {
+        Microsoft::Windows::FileExplorer::Banners::BannerBase::ClosePreviousBanner(v5, 2);
+      }
+    }
+  }
+  return 0LL;
+}

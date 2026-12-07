@@ -1,0 +1,50 @@
+/*
+ * XREFs of _lambda_168a061ce3f6207c536de92699e6e87d_::operator()
+ * Callers:
+ *     DumpSettingsDataIfEnabled
+ * Callees:
+ *     ??0?$basic_stringstream@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAA@XZ
+ *     ??4?$ostream_iterator@HGU?$char_traits@G@std@@@std@@QEAAAEAV01@AEBH@Z
+ *     ??_D?$basic_stringstream@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAAXXZ
+ *     ?_Tidy_deallocate@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AEAAXXZ
+ *     ?Info@InputDialTraceProvider@InputDial@@SAXPEBD0I0ZZ
+ *     ?str@?$basic_stringbuf@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEBA?AV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@2@XZ
+ *     __security_check_cookie
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall lambda_168a061ce3f6207c536de92699e6e87d_::operator()(__int64 a1, __int64 a2, unsigned int **a3)
+{
+  unsigned int *v5; // rdi
+  unsigned int *v6; // rbx
+  __int64 *v7; // rax
+  _QWORD v9[2]; // [rsp+48h] [rbp-C0h] BYREF
+  char v10; // [rsp+58h] [rbp-B0h] BYREF
+  char v11[232]; // [rsp+60h] [rbp-A8h] BYREF
+  __int64 v12[4]; // [rsp+148h] [rbp+40h] BYREF
+
+  std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>(v9);
+  v5 = a3[1];
+  v6 = *a3;
+  v12[0] = (__int64)L", ";
+  v12[1] = (__int64)&v10;
+  while ( v6 != v5 )
+  {
+    std::ostream_iterator<int,unsigned short,std::char_traits<unsigned short>>::operator=(v12, v6++);
+  }
+  std::basic_stringbuf<unsigned short>::str((__int64)v11, (__int64)v12);
+  v7 = v12;
+  if ( v12[3] > 7uLL )
+  {
+    v7 = (__int64 *)v12[0];
+  }
+  InputDial::InputDialTraceProvider::Info(
+    "shell\\twinui\\inputdial\\experiencemanager\\inputdialcustomizedappstate.cpp",
+    "na",
+    235,
+    " |---- action=%ws, values=%ws",
+    a2,
+    v7);
+  std::wstring::_Tidy_deallocate((__int64)v12);
+  return std::basic_stringstream<unsigned short,std::char_traits<unsigned short>,std::allocator<unsigned short>>::`vbase destructor'((__int64)v9);
+}

@@ -1,0 +1,23 @@
+/*
+ * XREFs of ??1FxDeviceInterface@@QEAA@XZ
+ * Callers:
+ *     ??_GFxDeviceInterface@@QEAAPEAXI@Z
+ * Callees:
+ *     ?FxPoolFree@@YAXPEAX@Z
+ */
+
+void __fastcall FxDeviceInterface::~FxDeviceInterface(FxDeviceInterface *this)
+{
+  wchar_t *Buffer; // rcx
+
+  Buffer = this->m_ReferenceString.Buffer;
+  if ( Buffer )
+  {
+    FxPoolFree(Buffer);
+    this->m_ReferenceString = 0LL;
+  }
+  if ( this->m_SymbolicLinkName.Buffer )
+  {
+    RtlFreeUnicodeString(&this->m_SymbolicLinkName);
+  }
+}

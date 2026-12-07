@@ -1,0 +1,74 @@
+/*
+ * XREFs of ?_GetNextSubCommand@CCopyMoveToEnumeration@@AEAAJPEAPEAUIExplorerCommand@@@Z
+ * Callers:
+ *     ?Next@CCopyMoveToEnumeration@@UEAAJKPEAPEAUIExplorerCommand@@PEAK@Z
+ * Callees:
+ *     ??1?$com_ptr_t@UIDataObject@@Uerr_exception_policy@wil@@@wil@@QEAA@XZ
+ *     ?_DeDupKnownFolders@CCopyMoveToEnumeration@@AEAAJPEAUIShellItem@@@Z
+ *     ?_FailIfLocationIsBlocklisted@CCopyMoveToEnumeration@@AEAAJPEAUIShellItem@@@Z
+ *     ?_GetKnownFolderDestination@CCopyMoveToEnumeration@@AEAAJIPEAPEAUIExplorerCommand@@@Z
+ *     ?CCopyMoveToItem_CreateInstance@@YAJPEAUIShellItem@@_NAEBU_GUID@@PEAPEAX@Z
+ *     ?GetItemByIndex@CAutoDestItemsList@@QEAAJIPEAPEAUIShellItem@@@Z
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CCopyMoveToEnumeration::_GetNextSubCommand(
+        CCopyMoveToEnumeration *this,
+        struct IExplorerCommand **a2)
+{
+  __int64 v4; // rbp
+  unsigned int v5; // edx
+  int KnownFolderDestination; // edi
+  CCopyMoveToEnumeration *v7; // rcx
+  const struct _GUID *v8; // r8
+  struct IShellItem *v10; // [rsp+40h] [rbp+8h] BYREF
+
+  *a2 = 0LL;
+  v4 = (__int64)(*((_QWORD *)this + 5) - *((_QWORD *)this + 4)) >> 5;
+  v5 = *((_DWORD *)this + 22);
+  if ( v5 >= (unsigned int)v4 )
+  {
+LABEL_12:
+    KnownFolderDestination = CCopyMoveToEnumeration::_GetKnownFolderDestination(this, v5 - (unsigned int)v4, a2);
+    ++*((_DWORD *)this + 22);
+  }
+  else
+  {
+    KnownFolderDestination = -2147467259;
+    while ( KnownFolderDestination < 0 )
+    {
+      if ( v5 < (unsigned int)v4 )
+      {
+        *a2 = 0LL;
+        v10 = 0LL;
+        KnownFolderDestination = CAutoDestItemsList::GetItemByIndex(
+                                   (CCopyMoveToEnumeration *)((char *)this + 16),
+                                   v5,
+                                   &v10);
+        if ( KnownFolderDestination >= 0 )
+        {
+          KnownFolderDestination = CCopyMoveToEnumeration::_DeDupKnownFolders(v7, (struct IUnknown *)v10);
+          if ( KnownFolderDestination >= 0 )
+          {
+            KnownFolderDestination = CCopyMoveToEnumeration::_FailIfLocationIsBlocklisted(this, v10);
+            if ( KnownFolderDestination >= 0 )
+            {
+              KnownFolderDestination = CCopyMoveToItem_CreateInstance(v10, *((_BYTE *)this + 12), v8, (void **)a2);
+            }
+          }
+        }
+        wil::com_ptr_t<IDataObject,wil::err_exception_policy>::~com_ptr_t<IDataObject,wil::err_exception_policy>((__int64 *)&v10);
+      }
+      v5 = ++*((_DWORD *)this + 22);
+      if ( v5 >= (unsigned int)v4 )
+      {
+        if ( KnownFolderDestination >= 0 )
+        {
+          return (unsigned int)KnownFolderDestination;
+        }
+        goto LABEL_12;
+      }
+    }
+  }
+  return (unsigned int)KnownFolderDestination;
+}

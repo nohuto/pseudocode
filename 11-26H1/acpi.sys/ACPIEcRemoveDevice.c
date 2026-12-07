@@ -1,0 +1,34 @@
+/*
+ * XREFs of ACPIEcRemoveDevice
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ACPIBusIrpRemoveDevice
+ *     ACPIEcStopRemoveDeviceCommon
+ *     ACPIInternalGetDeviceExtension
+ *     AMLIDereferenceHandleEx
+ */
+
+__int64 __fastcall ACPIEcRemoveDevice(ULONG_PTR a1, _IRP *a2)
+{
+  __int64 DeviceExtension; // rbp
+  __int64 v5; // rsi
+  __int64 result; // rax
+  unsigned int v7; // ebx
+
+  DeviceExtension = ACPIInternalGetDeviceExtension(a1);
+  v5 = *(_QWORD *)(DeviceExtension + 184);
+  result = ACPIBusIrpRemoveDevice(a1, a2);
+  if ( (int)result >= 0 )
+  {
+    v7 = ACPIEcStopRemoveDeviceCommon(v5);
+    *(_QWORD *)v5 = 0LL;
+    if ( (*(_QWORD *)(DeviceExtension + 8) & 0x80000000080LL) != 0 )
+    {
+      AMLIDereferenceHandleEx(*(volatile signed __int32 **)(v5 + 56));
+      *(_QWORD *)(v5 + 56) = 0LL;
+    }
+    return v7;
+  }
+  return result;
+}

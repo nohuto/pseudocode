@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?Cleanup@CWaitForService@@QEAAXXZ
+ * Callers:
+ *     ?s_ServiceStarted@CWaitForService@@CAXPEAX@Z
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CWaitForService::Cleanup(SC_HANDLE *this)
+{
+  SC_HANDLE v2; // rcx
+
+  v2 = *this;
+  if ( v2 )
+  {
+    CloseServiceHandle(v2);
+    *this = 0LL;
+  }
+}

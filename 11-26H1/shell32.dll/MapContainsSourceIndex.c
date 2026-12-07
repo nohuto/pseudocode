@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?MapContainsSourceIndex@@YA_NPEBUMatchingWorkspaceMapping@@_K1@Z
+ * Callers:
+ *     ?FindClosestMatchingMonitor@DesktopIconLayoutMapper@@CAJPEBVWorkspaceData@@PEBVDesktopData@@PEBUMatchingWorkspaceMapping@@_KPEA_K@Z
+ *     ?FindExactMatchingMonitor@DesktopIconLayoutMapper@@CAJPEBVWorkspaceData@@PEBVDesktopData@@PEBUMatchingWorkspaceMapping@@_KPEA_K@Z
+ * Callees:
+ *     <none>
+ */
+
+char __fastcall MapContainsSourceIndex(const struct MatchingWorkspaceMapping *a1, unsigned __int64 a2, __int64 a3)
+{
+  unsigned __int64 i; // r9
+
+  for ( i = 0LL; i < a2; ++i )
+  {
+    if ( *((_QWORD *)a1 + 3 * i) == a3 )
+    {
+      return 1;
+    }
+  }
+  return 0;
+}

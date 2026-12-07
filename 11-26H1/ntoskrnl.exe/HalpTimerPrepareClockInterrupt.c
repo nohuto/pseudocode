@@ -1,0 +1,37 @@
+/*
+ * XREFs of HalpTimerPrepareClockInterrupt
+ * Callers:
+ *     HalpTimerClockActivate
+ * Callees:
+ *     HalpTimerConfigureInterrupt
+ */
+
+__int64 __fastcall HalpTimerPrepareClockInterrupt(__int64 a1, __int64 a2, __int64 a3, __int64 a4)
+{
+  unsigned int Number; // eax
+  ULONG_PTR v5; // rbx
+  unsigned int v6; // ecx
+  __int64 result; // rax
+  unsigned __int64 v8[3]; // [rsp+40h] [rbp-18h] BYREF
+
+  Number = KeGetPcr()->Prcb.Number;
+  v5 = HalpClockTimer;
+  *(_OWORD *)v8 = 0LL;
+  v6 = *((_DWORD *)KiGlobalState + Number);
+  v8[1] = (unsigned __int16)(v6 >> 6);
+  v8[0] = 1LL << v6;
+  result = HalpTimerConfigureInterrupt(
+             HalpClockTimer,
+             0xD1u,
+             13,
+             a4,
+             -3LL,
+             0,
+             v8,
+             (__int64 (__fastcall *)(struct _KINTERRUPT *, void *))HalpTimerClockInterruptStub);
+  if ( (int)result < 0 )
+  {
+    KeBugCheckEx(0x5Cu, 0x110uLL, v5, HalpTimerLastProblem, (int)result);
+  }
+  return result;
+}

@@ -1,0 +1,72 @@
+/*
+ * XREFs of ?SetPlaceModeIdleAnimationEnabled@WindowArrangementView@@AEAAX_N@Z
+ * Callers:
+ *     ?MovePlacement@WindowArrangementView@@UEAAXW4PlaceModeKey@@@Z
+ *     ?ShowPlaceModeFeedback@WindowArrangementView@@UEAAJW4PlaceModeFeedbackType@@PEAUtagPOINT@@_N@Z
+ *     ?TickPlaceModeIdleAnimation@WindowArrangementView@@AEAAJXZ
+ * Callees:
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?InternalAddRef@?$ComPtr@VWindowArrangementView@@@WRL@Microsoft@@IEBAXXZ
+ *     ?InternalRelease@?$ComPtr@UIUnknown@@@WRL@Microsoft@@IEAAKXZ
+ *     ?InternalRelease@?$ComPtr@VWindowArrangementView@@@WRL@Microsoft@@IEAAKXZ
+ *     Windows::Internal::ComTaskPool::QueueTaskWithDelay__lambda_4852e8c5575c21ffaf507ee455e63cdf___
+ */
+
+void __fastcall WindowArrangementView::SetPlaceModeIdleAnimationEnabled(WindowArrangementView *this, volatile int *a2)
+{
+  __int64 *v2; // rsi
+  volatile int *v4; // rdx
+  bool v5; // zf
+  unsigned int v6; // ebx
+  __int64 v7; // rcx
+  int v8; // eax
+  char v9; // bl
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  volatile int *v11; // [rsp+40h] [rbp+18h] BYREF
+  volatile int *v12; // [rsp+48h] [rbp+20h] BYREF
+
+  v2 = (__int64 *)((char *)this + 136);
+  if ( (_BYTE)a2 )
+  {
+    v12 = (volatile int *)this;
+    Microsoft::WRL::ComPtr<WindowArrangementView>::InternalAddRef((__int64 *)&v12, a2);
+    v5 = *((_DWORD *)this + 77) == 0;
+    v11 = (volatile int *)this;
+    v6 = 3000;
+    if ( v5 )
+    {
+      v6 = 1500;
+    }
+    Microsoft::WRL::ComPtr<WindowArrangementView>::InternalAddRef((__int64 *)&v11, v4);
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease(v2);
+    v8 = Windows::Internal::ComTaskPool::QueueTaskWithDelay__lambda_4852e8c5575c21ffaf507ee455e63cdf___(
+           v7,
+           v6,
+           (__int64)v2,
+           &v11);
+    if ( v8 >= 0 )
+    {
+      v9 = 1;
+    }
+    else
+    {
+      wil::details::in1diag3::_Log_Hr(
+        retaddr,
+        613LL,
+        (__int64)"pcshell\\twinui\\tabletmode\\lib\\windowarrangementview.cpp",
+        (const char *)(unsigned int)v8);
+      v9 = 0;
+    }
+    Microsoft::WRL::ComPtr<WindowArrangementView>::InternalRelease(&v11);
+    if ( v9 )
+    {
+      *((_DWORD *)this + 74) = 1;
+    }
+    Microsoft::WRL::ComPtr<WindowArrangementView>::InternalRelease(&v12);
+  }
+  else
+  {
+    Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 17);
+    *((_DWORD *)this + 74) = 0;
+  }
+}

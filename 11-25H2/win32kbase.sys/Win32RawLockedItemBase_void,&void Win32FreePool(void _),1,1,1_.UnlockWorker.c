@@ -1,0 +1,50 @@
+/*
+ * XREFs of ?UnlockWorker@?$Win32RawLockedItemBase@X$1?Win32FreePool@@YAXPEAX@Z$00$00$00@@AEAAX_N0@Z
+ * Callers:
+ *     NtUserToUnicodeEx
+ *     xxxCreateThreadInfo
+ * Callees:
+ *     _guard_dispatch_icall
+ */
+
+void __fastcall Win32RawLockedItemBase<void,&void Win32FreePool(void *),1,1,1>::UnlockWorker(
+        ULONG_PTR BugCheckParameter2,
+        char a2)
+{
+  __int64 *v3; // rax
+  __int64 v4; // rcx
+  ULONG_PTR BugCheckParameter4; // rbx
+  ULONG_PTR *CurrentThreadWin32Thread; // rax
+
+  if ( *(_QWORD *)(BugCheckParameter2 + 16) == -1LL )
+  {
+    BugCheckParameter4 = 0LL;
+    if ( !a2 )
+    {
+      CurrentThreadWin32Thread = (ULONG_PTR *)PsGetCurrentThreadWin32Thread(BugCheckParameter2);
+      if ( CurrentThreadWin32Thread )
+      {
+        BugCheckParameter4 = *CurrentThreadWin32Thread;
+      }
+      KeBugCheckEx(0x164u, 0x12uLL, BugCheckParameter2, 0LL, BugCheckParameter4);
+    }
+  }
+  else
+  {
+    v3 = (__int64 *)PsGetCurrentThreadWin32Thread(BugCheckParameter2);
+    if ( v3 )
+    {
+      v4 = *v3;
+    }
+    else
+    {
+      v4 = 0LL;
+    }
+    *(_QWORD *)(v4 + 384) = *(_QWORD *)BugCheckParameter2;
+    if ( *(_QWORD *)(BugCheckParameter2 + 8) )
+    {
+      (*(void (**)(void))(BugCheckParameter2 + 16))();
+    }
+    *(_QWORD *)(BugCheckParameter2 + 16) = -1LL;
+  }
+}

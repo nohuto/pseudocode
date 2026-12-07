@@ -1,0 +1,101 @@
+/*
+ * XREFs of ??0DXGHANDLETABLELOCKEXCLUSIVE@@QEAA@PEAVDXGPROCESS@@@Z
+ * Callers:
+ *     ??$OpenResourceFromGlobalHandleOrNtObject@U_D3DKMT_OPENRESOURCE@@@@YAJPEAU_D3DKMT_OPENRESOURCE@@IPEAU_DXGSHAREDALLOCOBJECT@@H@Z
+ *     ??$OpenResourceFromGlobalHandleOrNtObject@U_D3DKMT_OPENRESOURCEFROMNTHANDLE@@@@YAJPEAU_D3DKMT_OPENRESOURCEFROMNTHANDLE@@IPEAU_DXGSHAREDALLOCOBJECT@@H@Z
+ *     ??1DXGDEVICESYNCOBJECT@@QEAA@XZ
+ *     ??1DXGTRACKEDWORKLOAD@@QEAA@XZ
+ *     ?CloseFromDevice@DXGDXGIKEYEDMUTEX@@QEAAXXZ
+ *     ?CreateAllocation@DXGDEVICE@@QEAAJPEAU_D3DKMT_CREATEALLOCATION@@EEPEAU_DXGSHAREDALLOCOBJECT@@PEBU_D3DKM_CREATESTANDARDALLOCATION@@PEAVCOREDEVICEACCESS@@IPEAU_EPROCESS@@PEAIPEA_K6PEAU_D3DKMT_CREATESTANDARDALLOCATION@@PEAXIPEAPEAVDXGALLOCATION@@@Z
+ *     ?CreateStandardAllocation@DXGDEVICE@@QEAAJPEAU_D3DKM_CREATESTANDARDALLOCATION@@PEAVCOREDEVICEACCESS@@@Z
+ *     ?DestroyAllContexts@DXGDEVICE@@QEAAXPEAVDXGDEVICEACCESSLOCKEXCLUSIVE@@@Z
+ *     ?DestroyAllHwQueues@DXGCONTEXT@@QEAAXPEAVDXGDEVICEACCESSLOCKEXCLUSIVE@@@Z
+ *     ?DestroyAllocation@DXGCONTEXT@@QEAAJIPEAVCOREDEVICEACCESS@@@Z
+ *     ?DestroyAllPagingQueues@DXGDEVICE@@QEAAXPEAVDXGDEVICEACCESSLOCKEXCLUSIVE@@@Z
+ *     ?DestroyHandle@DXGKEYEDMUTEX@@SAEI@Z
+ *     ?DestroyLocal@DXGKEYEDMUTEX@@SAJI@Z
+ *     ?DestroyStagingBuffer@BLTQUEUE@@QEAAXXZ
+ *     ?DestroyStagingBuffer@DXGPRESENT@@QEAAXPEAVDXGDEVICE@@@Z
+ *     ?DestroyStagingSurface@DXGDEVICE@@QEAAXIIPEAVCOREDEVICEACCESS@@@Z
+ *     ?DestroySurfacesResourcesLocal@DXGSWAPCHAIN@@AEAAXW4SWAPCHAIN_CLIENT_TYPE@1@PEAUSWAPCHAIN_SURF_INFO@1@@Z
+ *     ?DxgEscapeEvictWorker@@YAJPEAU_D3DKMT_VIDMM_ESCAPE@@PEAVDXGPROCESS@@@Z
+ *     ?DxgkCddDestroyAllocation@@YAJII@Z
+ *     ?DxgkCreateAllocationInternal@@YAJPEAU_D3DKMT_CREATEALLOCATION@@PEAIPEA_K@Z
+ *     ?DxgkDestroyContextImpl@@YAJPEBU_D3DKMT_DESTROYCONTEXT@@E@Z
+ *     ?DxgkDestroyDeviceImpl@@YAJPEBU_D3DKMT_DESTROYDEVICE@@E@Z
+ *     ?DxgkDestroyPagingQueueInternal@@YAJPEAUD3DDDI_DESTROYPAGINGQUEUE@@H@Z
+ *     ?DxgkDestroySynchronizationObjectImpl@@YAJPEBU_D3DKMT_DESTROYSYNCHRONIZATIONOBJECT@@H@Z
+ *     ?DxgkpCreateSharedVmObjectsForExistingResource@@YAJPEAVDXGPROCESSVMWP@@PEAXPEAU_DXGSHAREDALLOCOBJECT@@PEAPEAVDXGSHAREDVMOBJECT@@PEAI@Z
+ *     ?FreeResourceHandleAndWaitForZeroReferences@ADAPTER_RENDER@@QEAAXPEAVDXGRESOURCE@@PEAVCOREDEVICEACCESS@@@Z
+ *     ?Initialize@DXGCONTEXT@@QEAAJPEAXI@Z
+ *     ?Initialize@DXGDEVICE@@QEAAJEE@Z
+ *     ?Initialize@DXGDEVICESYNCOBJECT@@QEAAJPEAVDXGSYNCOBJECT@@U_D3DDDI_SYNCHRONIZATIONOBJECT_FLAGS@@IPEAE@Z
+ *     ?InitializeForUserModeSubmission@DXGHWQUEUE@@IEAAJPEAU_D3DKMT_CREATEHWQUEUEFORUSERMODESUBMISSION@@@Z
+ *     ?InitializeOnHost@DXGHWQUEUE@@IEAAJPEAU_D3DKMT_CREATEHWQUEUE@@PEAX@Z
+ *     ?KnownEscapeBuildTestCommandBuffer@@YAJPEAVDXGPROCESS@@PEAVDXGADAPTER@@PEAXI@Z
+ *     ?Open@DXGKEYEDMUTEX@@QEAAJPEAIPEAXI_N@Z
+ *     ?Open@DXGPROTECTEDSESSION@@QEAAJPEAI@Z
+ *     ?Open@DXGSYNCOBJECT@@QEAAJPEAVADAPTER_RENDER@@PEAVDXGDEVICE@@PEAPEAVDXGDEVICESYNCOBJECT@@PEAIPEAPEAXPEA_KIPEAPEAVDXGADAPTERSYNCOBJECT@@_NU_D3DDDI_SYNCHRONIZATIONOBJECT_FLAGS@@PEAVDXGPAGINGQUEUE@@PEAE77I@Z
+ *     ?ValidateDestroyAllocation@@YAJPEAVDXGPROCESS@@PEAVDXGDEVICE@@IPEBIIPEAPEAVDXGALLOCATION@@PEAPEAVDXGRESOURCE@@@Z
+ *     ?VmBusCreateNtSharedObject@DXG_HOST_GLOBAL_VMBUS@@SAEPEAUDXGADAPTER_VMBUS_PACKET@@@Z
+ *     ?VmBusCreateProcess@DXG_HOST_GLOBAL_VMBUS@@SAEPEAUDXGADAPTER_VMBUS_PACKET@@@Z
+ *     ?VmBusDestroyNtSharedObject@DXG_HOST_GLOBAL_VMBUS@@SAEPEAUDXGADAPTER_VMBUS_PACKET@@@Z
+ *     ?VmBusDestroyProcess@DXG_HOST_GLOBAL_VMBUS@@SAEPEAUDXGADAPTER_VMBUS_PACKET@@@Z
+ *     DestroyOpenedSyncObjectIfStillOwned
+ *     DxgkDestroyHwQueueInternal
+ *     DxgkDestroyOverlay
+ *     NtDxgkDestroyTrackedWorkload
+ * Callees:
+ *     ?LogEvent@DXGPUSHLOCK@@IEAAXXZ
+ *     McTemplateK0zqqzxxxxx_EtwWriteTransfer
+ */
+
+DXGHANDLETABLELOCKEXCLUSIVE *__fastcall DXGHANDLETABLELOCKEXCLUSIVE::DXGHANDLETABLELOCKEXCLUSIVE(
+        DXGHANDLETABLELOCKEXCLUSIVE *this,
+        struct _KTHREAD **a2)
+{
+  DXGPUSHLOCK *v3; // rdi
+  __int64 v4; // rdx
+  __int64 v5; // r8
+  DXGHANDLETABLELOCKEXCLUSIVE *result; // rax
+  __int64 v7; // rdx
+  __int64 v8; // r8
+
+  *((_DWORD *)this + 4) = 0;
+  *((_QWORD *)this + 1) = a2 + 31;
+  if ( a2 != (struct _KTHREAD **)-248LL && a2[32] == KeGetCurrentThread() )
+  {
+    WdLogSingleEntry0(1LL);
+    WdLogGlobalForLineNumber = 1510;
+    if ( bTracingEnabled )
+    {
+      if ( (Microsoft_Windows_DxgKrnlEnableBits & 0x1000000000LL) != 0 )
+      {
+        McTemplateK0zqqzxxxxx_EtwWriteTransfer(
+          1510LL,
+          v7,
+          v8,
+          0LL,
+          2,
+          -1,
+          L"bAllowAcquireRecursive || pPushLock == NULL || !m_pPushLock->IsExclusiveOwner()",
+          230,
+          0,
+          0,
+          0,
+          0);
+      }
+    }
+  }
+  v3 = (DXGPUSHLOCK *)*((_QWORD *)this + 1);
+  KeEnterCriticalRegion();
+  if ( !ExTryAcquirePushLockExclusiveEx((PULONG_PTR)v3, 0) )
+  {
+    DXGPUSHLOCK::LogEvent(v3, v4, v5);
+    ExAcquirePushLockExclusiveEx((PULONG_PTR)v3, 0);
+  }
+  *((_QWORD *)v3 + 1) = KeGetCurrentThread();
+  result = this;
+  *((_DWORD *)this + 4) = 2;
+  return result;
+}

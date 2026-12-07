@@ -1,0 +1,78 @@
+/*
+ * XREFs of ?SetCofuncModeSet@DMMVIDPNTARGET@@QEAAJPEAVDMMVIDPNTARGETMODESET@@@Z
+ * Callers:
+ *     ?AssignTargetModeSet@DXGK_VIDPN_INTERFACE_V1_IMPL@@YAJQEAUD3DKMDT_HVIDPN__@@IQEAUD3DKMDT_HVIDPNTARGETMODESET__@@@Z
+ * Callees:
+ *     ?ContainsByReference@?$DoublyLinkedList@VDMMVIDPNTARGETMODESET@@U?$DoubleLinkedListElementDeleter@VDMMVIDPNTARGETMODESET@@@@@@QEAAEQEBVDMMVIDPNTARGETMODESET@@@Z
+ *     ?FindByValue@?$Set@VDMMVIDPNTARGETMODE@@@@QEBAPEAVDMMVIDPNTARGETMODE@@QEBV2@@Z
+ *     ?PinMode@DMMVIDPNTARGETMODESET@@QEAAJI@Z
+ *     ?reset@?$auto_rc@VDMMVIDPNTARGETMODESET@@@@QEAAXPEAVDMMVIDPNTARGETMODESET@@@Z
+ */
+
+__int64 __fastcall DMMVIDPNTARGET::SetCofuncModeSet(
+        struct DMMVIDPNTARGETMODESET **this,
+        struct DMMVIDPNTARGETMODESET **a2)
+{
+  __int64 *v4; // rbp
+  __int64 *v5; // rsi
+  __int64 v6; // rdx
+  __int64 result; // rax
+  __int64 v8; // rax
+  __int64 v9; // r11
+  __int64 v10; // rdi
+  __int64 v11; // r11
+  _QWORD *v12; // rdx
+  _QWORD *v13; // rax
+
+  if ( a2[6] == (struct DMMVIDPNTARGETMODESET *)(a2 + 6) )
+  {
+    WdLogSingleEntry2(2LL, (__int64)a2, *((unsigned int *)this + 6));
+    result = 3223192329LL;
+    WdLogGlobalForLineNumber = 953;
+    return result;
+  }
+  v4 = (__int64 *)(this + 14);
+  if ( a2 != (struct DMMVIDPNTARGETMODESET **)this[14] )
+  {
+    WdLogSingleEntry2(2LL, (__int64)a2, *((unsigned int *)this + 6));
+    result = 3223192368LL;
+    WdLogGlobalForLineNumber = 962;
+    return result;
+  }
+  v5 = (__int64 *)(this + 13);
+  v6 = *((_QWORD *)this[13] + 18);
+  if ( v6 )
+  {
+    v8 = Set<DMMVIDPNTARGETMODE>::FindByValue((__int64)(a2 + 3), v6);
+    if ( !v8 )
+    {
+      return 3223192338LL;
+    }
+    DMMVIDPNTARGETMODESET::PinMode((DMMVIDPNTARGETMODESET *)a2, *(_DWORD *)(v8 + 24));
+  }
+  *(_BYTE *)(*v5 + 136) = 0;
+  if ( *(_DWORD *)(*v5 + 96) > 1u )
+  {
+    v9 = (__int64)this[15];
+    v10 = *v5;
+    if ( !DoublyLinkedList<DMMVIDPNTARGETMODESET,DoubleLinkedListElementDeleter<DMMVIDPNTARGETMODESET>>::ContainsByReference(
+            v9,
+            *v5) )
+    {
+      v12 = *(_QWORD **)(v11 + 24);
+      v13 = (_QWORD *)(v10 + 8);
+      if ( *v12 != v11 + 16 )
+      {
+        __fastfail(3u);
+      }
+      *v13 = v11 + 16;
+      *(_QWORD *)(v10 + 16) = v12;
+      *v12 = v13;
+      *(_QWORD *)(v11 + 24) = v13;
+      ++*(_QWORD *)(v11 + 32);
+    }
+  }
+  auto_rc<DMMVIDPNTARGETMODESET>::reset(v5, (__int64)a2);
+  auto_rc<DMMVIDPNTARGETMODESET>::reset(v4, 0LL);
+  return 0LL;
+}

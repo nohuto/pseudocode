@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?complete@?$tip_test@V?$merged_data@U_tip_ResponsiveScreenRotationAnimationTest@Tip@Private@Transitions@Udwm@@U12345@@details@tip2@@@tip2@@QEAAXXZ
+ * Callers:
+ *     ?ReleaseTransitionState@ScreenRotationTransition@implementation@Private@Transitions@Udwm@winrt@@AEAAXXZ
+ * Callees:
+ *     ?complete_helper@?$shared_data@$0A@$0A@$0A@@details@tip2@@AEAAXW4TestQueryOptions@@@Z
+ */
+
+void __fastcall tip2::tip_test<tip2::details::merged_data<Udwm::Transitions::Private::Tip::_tip_ResponsiveScreenRotationAnimationTest,Udwm::Transitions::Private::Tip::_tip_ResponsiveScreenRotationAnimationTest>>::complete(
+        __int64 *a1)
+{
+  __int64 v1; // rbx
+
+  v1 = *a1;
+  if ( *a1 )
+  {
+    EnterCriticalSection((LPCRITICAL_SECTION)(v1 + 200));
+    *(_DWORD *)(v1 + 72) |= 0x300u;
+    if ( *(_QWORD *)(v1 + 248) )
+    {
+      tip2::details::shared_data<0,0,0>::complete_helper(v1 + 8, 2u);
+    }
+    if ( v1 != -200 )
+    {
+      LeaveCriticalSection((LPCRITICAL_SECTION)(v1 + 200));
+    }
+  }
+}

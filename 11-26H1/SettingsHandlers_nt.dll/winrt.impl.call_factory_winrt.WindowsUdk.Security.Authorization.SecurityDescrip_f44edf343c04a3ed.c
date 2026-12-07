@@ -1,0 +1,43 @@
+/*
+ * XREFs of ??$call_factory@USecurityDescriptorManager@Authorization@Security@WindowsUdk@winrt@@UISecurityDescriptorManagerStatics@2345@V_lambda_854d82a1e74abb924a7f571a93c2e7c9_@@@impl@winrt@@YA?A_P$$QEAV_lambda_854d82a1e74abb924a7f571a93c2e7c9_@@@Z
+ * Callers:
+ *     ?AddShellExperienceCapability@LockScreenHelper@Personalization@SystemSettings@@SAJXZ
+ * Callees:
+ *     ??$call@AEAV_lambda_854d82a1e74abb924a7f571a93c2e7c9_@@@?$factory_cache_entry@USecurityDescriptorManager@Authorization@Security@WindowsUdk@winrt@@UISecurityDescriptorManagerStatics@2345@@impl@winrt@@QEAA?A_PAEAV_lambda_854d82a1e74abb924a7f571a93c2e7c9_@@@Z
+ *     ?check_hresult@winrt@@YA?AUhresult@1@U21@AEBUslim_source_location@impl@1@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=1
+void __fastcall winrt::impl::call_factory<winrt::WindowsUdk::Security::Authorization::SecurityDescriptorManager,winrt::WindowsUdk::Security::Authorization::ISecurityDescriptorManagerStatics,_lambda_854d82a1e74abb924a7f571a93c2e7c9_>(
+        unsigned int **a1)
+{
+  signed int v1; // eax
+  unsigned int v2; // [rsp+30h] [rbp-28h] BYREF
+  __int128 v3; // [rsp+38h] [rbp-20h]
+  signed int v4; // [rsp+68h] [rbp+10h] BYREF
+  __int64 *v5; // [rsp+70h] [rbp+18h]
+
+  v5 = &qword_1803A1D58;
+  _InterlockedIncrement64(&qword_1803A1D58);
+  if ( winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::Security::Authorization::SecurityDescriptorManager,winrt::WindowsUdk::Security::Authorization::ISecurityDescriptorManagerStatics> )
+  {
+    v2 = 0;
+    v3 = 0LL;
+    v1 = (*(__int64 (__fastcall **)(__int64, _QWORD, _QWORD, _QWORD))(*(_QWORD *)winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::Security::Authorization::SecurityDescriptorManager,winrt::WindowsUdk::Security::Authorization::ISecurityDescriptorManagerStatics>
+                                                                    + 48LL))(
+           winrt::impl::factory_cache_entry_v<winrt::WindowsUdk::Security::Authorization::SecurityDescriptorManager,winrt::WindowsUdk::Security::Authorization::ISecurityDescriptorManagerStatics>,
+           **a1,
+           *(_QWORD *)a1[1],
+           *a1[2]);
+    winrt::check_hresult(&v4, v1, &v2);
+    _InterlockedDecrement64(&qword_1803A1D58);
+  }
+  else
+  {
+    _InterlockedDecrement64(&qword_1803A1D58);
+    winrt::impl::factory_cache_entry<winrt::WindowsUdk::Security::Authorization::SecurityDescriptorManager,winrt::WindowsUdk::Security::Authorization::ISecurityDescriptorManagerStatics>::call<_lambda_854d82a1e74abb924a7f571a93c2e7c9_ &>(
+      (__int64)a1,
+      a1);
+  }
+}

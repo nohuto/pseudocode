@@ -1,0 +1,39 @@
+/*
+ * XREFs of ?GetOverlayIconInformation@CFSIconOverlayManager@@CAJPEBV?$CDSA@U_GUID@@@@PEAV?$CDSA@UFSIconOverlay@@@@PEAU_DCA@@_N3@Z
+ * Callers:
+ *     ?LoadIconOverlayIdentifiers@CFSIconOverlayManager@@CAJPEBV?$CDSA@U_GUID@@@@PEAV?$CDSA@UFSIconOverlay@@@@@Z
+ * Callees:
+ *     ??$IconOverlayHandlers_SizeLimitExceed@H@CloudFilesTelemetry@@SAX$$QEAH@Z
+ *     ?CreateAndCacheIconOverlay@@YAJPEAV?$CDSA@UFSIconOverlay@@@@PEAU_DCA@@_N2HPEBU_GUID@@@Z
+ *     ?Search@?$CDSA_Base@U_GUID@@@@QEBAHPEBU_GUID@@HP6AH00_J@Z1I@Z
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall CFSIconOverlayManager::GetOverlayIconInformation(HDSA *a1, HDSA *a2, __int64 a3, char a4, char a5)
+{
+  int i; // ebx
+  struct _GUID *v11; // rdi
+  int v12[4]; // [rsp+30h] [rbp-98h] BYREF
+  _BYTE v13[80]; // [rsp+40h] [rbp-88h] BYREF
+
+  for ( i = 0; i < *(_DWORD *)a3; ++i )
+  {
+    if ( *a2 && *(int *)*a2 >= 11 )
+    {
+      v12[0] = *(_DWORD *)a3 - i;
+      CloudFilesTelemetry::IconOverlayHandlers_SizeLimitExceed<int>(v12);
+      return 0LL;
+    }
+    v11 = 0LL;
+    if ( i >= 0 )
+    {
+      v11 = (struct _GUID *)(*(_QWORD *)(a3 + 8) + (unsigned int)(*(_DWORD *)(a3 + 20) * i));
+    }
+    SHStringFromGUIDW((__int64)v11, (__int64)v13, 39LL);
+    if ( !a1 || (int)CDSA_Base<_GUID>::Search(a1, v11) < 0 )
+    {
+      CreateAndCacheIconOverlay(a2, a3, a4, a5, i, v11);
+    }
+  }
+  return 0LL;
+}

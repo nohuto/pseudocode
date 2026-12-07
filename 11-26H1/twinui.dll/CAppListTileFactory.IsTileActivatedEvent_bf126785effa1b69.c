@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?IsTileActivatedEvent@CAppListTileFactory@@UEAAHPEAUEvent@DirectUI@@PEAPEAUTileActivatedEvent@@@Z
+ * Callers:
+ *     ?IsTileActivatedEvent@CAppListTileFactory@@W7EAAHPEAUEvent@DirectUI@@PEAPEAUTileActivatedEvent@@@Z
+ *     ?IsTileActivatedEvent@CAppListTileFactory@@WBA@EAAHPEAUEvent@DirectUI@@PEAPEAUTileActivatedEvent@@@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall CAppListTileFactory::IsTileActivatedEvent(
+        CAppListTileFactory *this,
+        struct DirectUI::Event *a2,
+        struct TileActivatedEvent **a3)
+{
+  unsigned int v3; // r9d
+  struct TileActivatedEvent *v4; // rcx
+
+  if ( *((_UNKNOWN **)a2 + 1) == TileActivatedEvent::TileActivated )
+  {
+    v3 = 1;
+    v4 = (struct TileActivatedEvent *)(((unsigned __int64)a2 - 8) & -(__int64)(a2 != 0LL));
+  }
+  else
+  {
+    v3 = 0;
+    v4 = 0LL;
+  }
+  *a3 = v4;
+  return v3;
+}

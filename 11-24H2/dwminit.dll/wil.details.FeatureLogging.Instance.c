@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?Instance@FeatureLogging@details@wil@@KAPEAV123@XZ
+ * Callers:
+ *     ?FeatureLoggingHook@details@wil@@YAXIPEBUFEATURE_LOGGED_TRAITS@@PEBUFEATURE_ERROR@@HPEBW4wil_ReportingKind@@PEBW4wil_VariantReportingKind@@E_K@Z
+ * Callees:
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     atexit
+ *     TraceLoggingRegisterEx_EventRegister_EventSetInformation
+ */
+
+struct wil::details::FeatureLogging *wil::details::FeatureLogging::Instance(void)
+{
+  BOOL v1; // [rsp+30h] [rbp+8h] BYREF
+  __int64 *v2; // [rsp+38h] [rbp+10h] BYREF
+
+  v2 = 0LL;
+  v1 = 0;
+  if ( InitOnceBeginInitialize(&`wil::details::FeatureLogging::Instance'::`2'::wrapper, 0, &v1, (LPVOID *)&v2) && v1 )
+  {
+    qword_18001E770 = 0LL;
+    dword_18001E77C = 0;
+    v2 = &qword_18001E768;
+    qword_18001E768 = (__int64)&wil::details::FeatureLogging::`vftable';
+    byte_18001E778 = 0;
+    qword_18001E780 = &`wil::details::FeatureLogging::StaticHandle::StaticHandle'::`2'::__hInner;
+    atexit(_lambda_120d0c6b51dc644cb63ed5c7fc62f6c3_::_lambda_invoker_cdecl_);
+    qword_18001E770 = (__int64)qword_18001E780;
+    byte_18001E778 = 1;
+    TraceLoggingRegisterEx_EventRegister_EventSetInformation((char *)qword_18001E780);
+    dword_18001E77C = 1;
+    (*(void (__fastcall **)(__int64 *))(qword_18001E768 + 8))(&qword_18001E768);
+    InitOnceComplete(&`wil::details::FeatureLogging::Instance'::`2'::wrapper, 0, &qword_18001E768);
+  }
+  return (struct wil::details::FeatureLogging *)v2;
+}

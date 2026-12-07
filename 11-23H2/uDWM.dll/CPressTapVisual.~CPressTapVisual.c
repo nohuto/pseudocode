@@ -1,0 +1,36 @@
+/*
+ * XREFs of ??1CPressTapVisual@@MEAA@XZ
+ * Callers:
+ *     ??_GCPressTapVisual@@MEAAPEAXI@Z
+ * Callees:
+ *     ??1CRenderDataVisual@@MEAA@XZ
+ *     ?Release@CBaseObject@@QEAAKXZ
+ *     ?StopTimer@CPressTapVisual@@MEAAJXZ
+ */
+
+void __fastcall CPressTapVisual::~CPressTapVisual(CBaseObject **this)
+{
+  CBaseObject *v2; // rcx
+  CBaseObject *v3; // rcx
+  CBaseObject *v4; // rcx
+
+  *this = (CBaseObject *)&CPressTapVisual::`vftable';
+  CPressTapVisual::StopTimer((CPressTapVisual *)this);
+  v2 = this[38];
+  if ( v2 )
+  {
+    CBaseObject::Release(v2);
+  }
+  v3 = this[44];
+  if ( v3 )
+  {
+    CBaseObject::Release(v3);
+  }
+  v4 = this[45];
+  if ( v4 )
+  {
+    CBaseObject::Release(v4);
+  }
+  *this = (CBaseObject *)&CTouchVisual::`vftable';
+  CRenderDataVisual::~CRenderDataVisual(this);
+}

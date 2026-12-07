@@ -1,0 +1,17 @@
+/*
+ * XREFs of ?OnSingletonInit@CHighContrastHelper@DataModel@SystemSettings@@MEAAJXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GetInitResultWait@?$CSingletonHelper@H@DataModel@SystemSettings@@QEAAJXZ
+ *     ?Register@?$CSingletonHelper@W4KeyboardSettings@DataModel@SystemSettings@@@DataModel@SystemSettings@@QEAAXPEAVCCallback@123@@Z
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CHighContrastHelper::OnSingletonInit(
+        SystemSettings::DataModel::CHighContrastHelper *this)
+{
+  SystemSettings::DataModel::CSingletonHelper<enum SystemSettings::DataModel::KeyboardSettings>::Register(
+    (char *)&SystemSettings::DataModel::g_WorkerWindowSingletonSta,
+    ((unsigned __int64)this + 232) & -(__int64)(this != 0LL));
+  return SystemSettings::DataModel::CSingletonHelper<int>::GetInitResultWait((__int64)&SystemSettings::DataModel::g_WorkerWindowSingletonSta);
+}

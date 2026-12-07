@@ -1,0 +1,74 @@
+/*
+ * XREFs of ?ManageStage@AsyncWindowOperation@Internal@Windows@@QEAAJW4AsyncStage@23@JAEBVCResultBase@23@@Z
+ * Callers:
+ *     _lambda_4af098f92d5666742543a53418d89411_::operator()
+ * Callees:
+ *     ??$AsWeak@UIAsyncInfo@@@WRL@Microsoft@@YAJPEAUIAsyncInfo@@PEAVWeakRef@01@@Z
+ *     ??4WeakRef@WRL@Microsoft@@QEAAAEAV012@AEBV012@@Z
+ *     ??B?$ComPtrRef@VWeakRef@WRL@Microsoft@@@Details@WRL@Microsoft@@QEAAPEAVWeakRef@23@XZ
+ *     ?EnsureWindowData@AsyncWindowOperation@Internal@Windows@@AEAAJXZ
+ *     ?s_GetCallerOwnerWindow@AsyncWindowOperation@Internal@Windows@@CAJ_NPEAPEAUHWND__@@@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall Windows::Internal::AsyncWindowOperation::ManageStage(
+        __int64 a1,
+        int a2,
+        int a3,
+        __int64 (__fastcall ****a4)(_QWORD, GUID *, __int64 *))
+{
+  int v5; // esi
+  int CallerOwnerWindow; // ebx
+  __int64 *v9; // r14
+  __int64 *v10; // rax
+  __int64 v11; // rcx
+  __int64 v12; // rcx
+  __int64 *v14; // [rsp+40h] [rbp+8h] BYREF
+
+  v5 = *(_DWORD *)(a1 + 8) & 2;
+  CallerOwnerWindow = a3;
+  if ( a3 >= 0 && !a2 )
+  {
+    v9 = (__int64 *)(a1 + 24);
+    v14 = (__int64 *)(a1 + 24);
+    v10 = Microsoft::WRL::Details::ComPtrRef<Microsoft::WRL::WeakRef>::operator Microsoft::WRL::WeakRef *(&v14);
+    CallerOwnerWindow = Microsoft::WRL::AsWeak<IAsyncInfo>(*a4, v10);
+    if ( CallerOwnerWindow >= 0 )
+    {
+      v11 = *(_QWORD *)(a1 + 16);
+      if ( v11 )
+      {
+        Microsoft::WRL::WeakRef::operator=((__int64 *)(v11 + 88), v9);
+      }
+      if ( !*(_QWORD *)a1 )
+      {
+        CallerOwnerWindow = Windows::Internal::AsyncWindowOperation::s_GetCallerOwnerWindow(
+                              (*(_DWORD *)(a1 + 8) & 8) != 0,
+                              (HWND *)a1);
+        if ( CallerOwnerWindow < 0 )
+        {
+          if ( !v5 )
+          {
+            goto LABEL_13;
+          }
+          CallerOwnerWindow = 0;
+        }
+      }
+      if ( !v5 )
+      {
+        CallerOwnerWindow = Windows::Internal::AsyncWindowOperation::EnsureWindowData((Windows::Internal::AsyncWindowOperation *)a1);
+        if ( CallerOwnerWindow >= 0 )
+        {
+          CallerOwnerWindow = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)(*(_QWORD *)(a1 + 16) + 8LL) + 24LL))(*(_QWORD *)(a1 + 16) + 8LL);
+        }
+      }
+    }
+  }
+LABEL_13:
+  v12 = *(_QWORD *)(a1 + 16);
+  if ( v12 && (CallerOwnerWindow < 0 || a2 == 1) )
+  {
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v12 + 8) + 32LL))(v12 + 8);
+  }
+  return (unsigned int)CallerOwnerWindow;
+}

@@ -1,0 +1,85 @@
+/*
+ * XREFs of MiHonorExistingHotMemoryFlights
+ * Callers:
+ *     MiAllocateInitialMemoryBlocks
+ * Callees:
+ *     MiExtendMemoryBlocks
+ *     MiUnlinkHotAddFlight
+ */
+
+__int64 __fastcall MiHonorExistingHotMemoryFlights(__int64 a1)
+{
+  __int64 *v1; // rax
+  unsigned __int64 v3; // rcx
+  unsigned __int64 v4; // rdx
+  unsigned int v6; // ecx
+  __int64 *v7; // rax
+  __int64 *v8; // rdi
+  unsigned int v9; // r8d
+
+  v1 = (__int64 *)qword_140E2DB98;
+  if ( !qword_140E2DB98 )
+  {
+    v1 = &qword_140E2DB98;
+    qword_140E2DBA0 = (__int64)&qword_140E2DB98;
+    qword_140E2DB98 = (__int64)&qword_140E2DB98;
+  }
+  while ( v1 != &qword_140E2DB98 )
+  {
+    v3 = v1[2];
+    v4 = *(_QWORD *)(a1 + 16);
+    if ( v4 >= v3 )
+    {
+      if ( v4 < v1[3] )
+      {
+        return 3221225496LL;
+      }
+    }
+    else if ( *(_QWORD *)(a1 + 24) > v3 )
+    {
+      return 3221225496LL;
+    }
+    v1 = (__int64 *)*v1;
+  }
+  if ( dword_140E2DBA8 != -1 )
+  {
+    v6 = *(_DWORD *)(a1 + 152);
+    if ( v6 + dword_140E2DBAC >= v6 )
+    {
+      v7 = (__int64 *)qword_140E2DBA0;
+      ++dword_140E2DBA8;
+      dword_140E2DBAC += v6;
+      if ( (__int64 *)qword_140E2DB98 == &qword_140E2DB98 )
+      {
+        if ( *(__int64 **)qword_140E2DBA0 == &qword_140E2DB98 )
+        {
+          *(_QWORD *)a1 = &qword_140E2DB98;
+          *(_QWORD *)(a1 + 8) = v7;
+          *v7 = a1;
+          qword_140E2DBA0 = a1;
+          return 0LL;
+        }
+      }
+      else if ( *(__int64 **)qword_140E2DBA0 == &qword_140E2DB98 )
+      {
+        *(_QWORD *)a1 = &qword_140E2DB98;
+        *(_QWORD *)(a1 + 8) = v7;
+        *v7 = a1;
+        v8 = (__int64 *)qword_140E2DB98;
+        qword_140E2DBA0 = a1;
+        while ( v8 != &qword_140E2DB98 )
+        {
+          if ( (int)MiExtendMemoryBlocks((__int64)v8) < 0 )
+          {
+            MiUnlinkHotAddFlight((__int64 *)a1);
+            return v9;
+          }
+          v8 = (__int64 *)*v8;
+        }
+        return 0LL;
+      }
+      __fastfail(3u);
+    }
+  }
+  return 3221225626LL;
+}

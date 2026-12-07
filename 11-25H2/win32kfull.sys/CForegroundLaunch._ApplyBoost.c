@@ -1,0 +1,70 @@
+/*
+ * XREFs of ?_ApplyBoost@CForegroundLaunch@@AEAAXPEAUtagPROCESSINFO@@W4ForegroundPriorityClass@ForegroundBoost@@@Z
+ * Callers:
+ *     ?OnDaemonTimer@CForegroundLaunch@@QEAAXXZ
+ *     ?OnDaemonTimerRateChanged@CForegroundLaunch@@QEAAX_N@Z
+ *     ?OnFirstActivationAttempted@CForegroundLaunch@@QEAAXXZ
+ *     ?PushForegroundPolicy@CForegroundLaunch@@QEAAXPEAU_EPROCESS@@UtagProcessLaunchPolicy@@@Z
+ * Callees:
+ *     ?RequestLLP@CForegroundLaunch@@QEAAXW4LLP_REQUEST_REASON_INTERNAL@@@Z
+ *     Feature_SignalBAMUserInitiatedProcessLaunched__private_IsEnabledDeviceUsageNoInline
+ *     WPP_RECORDER_AND_TRACE_SF_D
+ */
+
+void __fastcall CForegroundLaunch::_ApplyBoost(__int64 a1, __int64 a2, unsigned int a3)
+{
+  char v6; // di
+  __int64 IOWinsta; // rax
+  __int64 v8; // rax
+  __int64 v9; // rdx
+  char v10; // si
+  int v11; // ebx
+  __int64 UserSessionState; // rax
+  _QWORD v13[2]; // [rsp+50h] [rbp-18h] BYREF
+
+  v6 = 1;
+  ForegroundBoost::SetForegroundPriority(a2, a3, 1LL);
+  if ( a3 == 1 )
+  {
+    if ( (unsigned int)Feature_SignalBAMUserInitiatedProcessLaunched__private_IsEnabledDeviceUsageNoInline() )
+    {
+      IOWinsta = tagWINDOWSTATION::GetIOWinsta();
+      if ( IOWinsta )
+      {
+        if ( (*(_DWORD *)(IOWinsta + 260) & 1) != 0 )
+        {
+          v13[0] = *(_QWORD *)a2;
+          v13[1] = 5LL;
+          PsSetProcessesWindowState(1LL, (__int64)v13);
+        }
+      }
+    }
+    v8 = tagWINDOWSTATION::GetIOWinsta();
+    if ( v8 && (*(_DWORD *)(v8 + 260) & 4) != 0 )
+    {
+      if ( WPP_GLOBAL_Control == (WPP_TRACE_CONTROL_BLOCK *)&WPP_GLOBAL_Control
+        || (WPP_GLOBAL_Control->Flags[0] & 2) == 0
+        || WPP_GLOBAL_Control->Level < 4u )
+      {
+        v6 = 0;
+      }
+      v10 = *(_QWORD *)&WPP_RECORDER_INITIALIZED != (_QWORD)&WPP_RECORDER_INITIALIZED;
+      if ( v6 || *(unsigned int **)&WPP_RECORDER_INITIALIZED != &WPP_RECORDER_INITIALIZED )
+      {
+        v11 = *(_DWORD *)(a2 + 56);
+        UserSessionState = W32GetUserSessionState(WPP_GLOBAL_Control, v9);
+        WPP_RECORDER_AND_TRACE_SF_D(
+          WPP_GLOBAL_Control->Logger,
+          v6,
+          v10,
+          *(void **)(UserSessionState + 56744),
+          4u,
+          2u,
+          0x48u,
+          (GUID *)&WPP_85736f40b7083e94f8cee85e500cf1a6_Traceguids,
+          v11);
+      }
+      CForegroundLaunch::RequestLLP(a1, 2);
+    }
+  }
+}

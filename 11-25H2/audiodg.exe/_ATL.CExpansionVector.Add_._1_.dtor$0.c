@@ -1,0 +1,12 @@
+/*
+ * XREFs of _ATL::CExpansionVector::Add_::_1_::dtor$0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$CAutoVectorPtr@G@ATL@@QEAA@XZ
+ */
+
+void __fastcall ATL::CExpansionVector::Add_::_1_::dtor_0(__int64 a1, __int64 a2)
+{
+  ATL::CAutoVectorPtr<unsigned short>::~CAutoVectorPtr<unsigned short>((void **)(a2 + 48));
+}

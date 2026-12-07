@@ -1,0 +1,396 @@
+/*
+ * XREFs of ?GetDefaultKeyboardSize@PositionAndSizeOptionsHelper@KeyboardHosting@@QEAA?AUKeyboardSize@2@PEAUHMONITOR__@@URect@Foundation@Windows@@W4DEVICE_SCALE_FACTOR@@_NNPEAN@Z
+ * Callers:
+ *     ?GetPositionAndSizeOptions@PositionAndSizeOptionsProvider@KeyboardHosting@@UEAAJURect@Foundation@Windows@@00_NPEAPEAU?$IVectorView@UCoreKeyboardPositionAndSizeOption@Core@Text@Internal@UI@Windows@@@Collections@45@@Z
+ * Callees:
+ *     ??$?0AEBUpiecewise_construct_t@std@@V?$tuple@AEBQEAUHMONITOR__@@@1@V?$tuple@$$V@1@@?$_Tree_temp_node@V?$allocator@U?$_Tree_node@U?$pair@QEAUHMONITOR__@@UScreenSizeAndDpi@KeyboardHosting@@@std@@PEAX@std@@@std@@@std@@QEAA@AEAV?$allocator@U?$_Tree_node@U?$pair@QEAUHMONITOR__@@UScreenSizeAndDpi@KeyboardHosting@@@std@@PEAX@std@@@1@PEAU?$_Tree_node@U?$pair@QEAUHMONITOR__@@UScreenSizeAndDpi@KeyboardHosting@@@std@@PEAX@1@AEBUpiecewise_construct_t@1@$$QEAV?$tuple@AEBQEAUHMONITOR__@@@1@$$QEAV?$tuple@$$V@1@@Z
+ *     ??$_Deallocate@$0BA@@std@@YAXPEAX_K@Z
+ *     ??$_Try_emplace@AEBQEAUHMONITOR__@@$$V@?$map@PEAUHMONITOR__@@UScreenSizeAndDpi@KeyboardHosting@@U?$less@PEAUHMONITOR__@@@std@@V?$allocator@U?$pair@QEAUHMONITOR__@@UScreenSizeAndDpi@KeyboardHosting@@@std@@@5@@std@@AEAA?AU?$pair@PEAU?$_Tree_node@U?$pair@QEAUHMONITOR__@@UScreenSizeAndDpi@KeyboardHosting@@@std@@PEAX@std@@_N@1@AEBQEAUHMONITOR__@@@Z
+ *     ??$Write@U?$_tlgWrapSz@D@@U?$_tlgWrapperByVal@$07@@U?$_tlgWrapperByVal@$03@@U3@@?$_tlgWriteTemplate@$$A6AJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2IPEAU_EVENT_DATA_DESCRIPTOR@@@Z$1?_tlgWriteTransfer_EventWriteTransfer@@YAJ0122I3@ZPEBU2@PEBU2@@@SAJPEBU_tlgProvider_t@@PEBXPEBU_GUID@@2AEBU?$_tlgWrapSz@D@@AEBU?$_tlgWrapperByVal@$07@@AEBU?$_tlgWrapperByVal@$03@@5@Z
+ *     ?_FailFast_Unexpected@in1diag3@details@wil@@YAXPEAXIPEBD@Z
+ *     ?_Insert_node@?$_Tree_val@U?$_Tree_simple_types@U?$pair@$$CBUhstring@winrt@@U12@@std@@@std@@@std@@QEAAPEAU?$_Tree_node@U?$pair@$$CBUhstring@winrt@@U12@@std@@PEAX@2@U?$_Tree_id@PEAU?$_Tree_node@U?$pair@$$CBUhstring@winrt@@U12@@std@@PEAX@std@@@2@QEAU32@@Z
+ *     ?_Throw_tree_length_error@std@@YAXXZ
+ *     ?Provider@TouchKeyboardExperienceTraceLogging@@SAPEBU_tlgProvider_t@@XZ
+ *     __security_check_cookie
+ *     _o_ceilf_0
+ *     memset_0
+ *     sqrt
+ */
+
+// Hidden C++ exception states: #wind=1
+_DWORD *__fastcall KeyboardHosting::PositionAndSizeOptionsHelper::GetDefaultKeyboardSize(
+        RTL_SRWLOCK *a1,
+        _DWORD *a2,
+        HMONITOR a3,
+        __int64 a4,
+        int a5,
+        char a6,
+        double a7,
+        double *a8)
+{
+  RTL_SRWLOCK *v11; // rbx
+  __m128i v12; // xmm8
+  int v13; // r15d
+  LONG v14; // edi
+  LONG v15; // ebx
+  double v16; // xmm6_8
+  double v17; // xmm7_8
+  bool v18; // cc
+  double v19; // xmm0_8
+  int v20; // eax
+  char v21; // dl
+  int v22; // r9d
+  __int64 Ptr; // r8
+  __int64 v24; // rcx
+  __int64 inserted; // rax
+  _QWORD *v26; // rax
+  __int64 v27; // rbx
+  double v28; // xmm1_8
+  double v29; // xmm2_8
+  float v30; // xmm4_4
+  float v31; // xmm7_4
+  float v32; // xmm3_4
+  int v33; // ecx
+  int v34; // ebx
+  int v35; // eax
+  float v36; // xmm3_4
+  float v37; // xmm0_4
+  float v38; // xmm3_4
+  int v39; // ecx
+  unsigned int v40; // eax
+  double v41; // xmm1_8
+  double v43; // xmm2_8
+  float v44; // xmm2_4
+  const struct _tlgProvider_t *v45; // rcx
+  __int64 v46; // r8
+  __int64 v47; // r9
+  __int64 v48; // rdx
+  char v49; // r9
+  __int64 *v50; // rax
+  float v51; // xmm1_4
+  HMONITOR hMonitor; // [rsp+40h] [rbp-C0h] BYREF
+  int v53; // [rsp+48h] [rbp-B8h] BYREF
+  HMONITOR *p_hMonitor; // [rsp+50h] [rbp-B0h] BYREF
+  __int128 v55; // [rsp+58h] [rbp-A8h] BYREF
+  __int128 v56; // [rsp+70h] [rbp-90h] BYREF
+  PSRWLOCK SRWLock; // [rsp+80h] [rbp-80h]
+  __int64 v58; // [rsp+88h] [rbp-78h] BYREF
+  void *v59; // [rsp+90h] [rbp-70h]
+  tagMONITORINFO mi; // [rsp+98h] [rbp-68h] BYREF
+  _BYTE v61[24]; // [rsp+C0h] [rbp-40h] BYREF
+  int v62; // [rsp+D8h] [rbp-28h]
+  int v63; // [rsp+DCh] [rbp-24h]
+  wil::details::in1diag3 *retaddr; // [rsp+1B8h] [rbp+B8h]
+
+  hMonitor = a3;
+  v11 = a1 + 2;
+  SRWLock = a1 + 2;
+  AcquireSRWLockExclusive(a1 + 2);
+  *(_QWORD *)&v56 = v11;
+  v12.m128i_i64[0] = 0LL;
+  v13 = 96;
+  memset(&mi, 0, sizeof(mi));
+  mi.cbSize = 40;
+  memset_0(v61, 0, 0x60uLL);
+  if ( GetMonitorInfoW(hMonitor, &mi) && (unsigned int)GetCurrentDpiInfo((__int64)hMonitor, (__int64)v61) )
+  {
+    v14 = mi.rcMonitor.left - mi.rcMonitor.right;
+    if ( mi.rcMonitor.left - mi.rcMonitor.right < 0 )
+    {
+      v14 = mi.rcMonitor.right - mi.rcMonitor.left;
+    }
+    v15 = mi.rcMonitor.top - mi.rcMonitor.bottom;
+    if ( mi.rcMonitor.top - mi.rcMonitor.bottom < 0 )
+    {
+      v15 = mi.rcMonitor.bottom - mi.rcMonitor.top;
+    }
+    if ( v14 > 0 && v15 > 0 && v62 > 0 && v63 > 0 )
+    {
+      v16 = (double)(100 * v62) / 2540.0;
+      v17 = (double)(100 * v63) / 2540.0;
+      v18 = v14 < v15;
+      if ( v14 > v15 )
+      {
+        if ( v17 > v16 )
+        {
+LABEL_97:
+          v16 = (double)(100 * v63) / 2540.0;
+          v17 = (double)(100 * v62) / 2540.0;
+LABEL_15:
+          v19 = sqrt(v17 * v17 + v16 * v16);
+          *(double *)v12.m128i_i64 = v19;
+          v20 = (int)((double)v15 / v17);
+          v13 = v20;
+          v21 = 1;
+          v22 = (int)((double)v14 / v16);
+          goto LABEL_16;
+        }
+        v18 = v14 < v15;
+      }
+      if ( !v18 || v16 <= v17 )
+      {
+        goto LABEL_15;
+      }
+      goto LABEL_97;
+    }
+  }
+  v21 = 0;
+  v20 = 96;
+  v22 = 96;
+  v19 = 0.0;
+LABEL_16:
+  Ptr = (__int64)a1->Ptr;
+  v24 = *((_QWORD *)a1->Ptr + 1);
+  if ( v21 )
+  {
+    *(double *)&v55 = v19;
+    *((_QWORD *)&v55 + 1) = __PAIR64__(v20, v22);
+    *(_QWORD *)&mi.cbSize = v24;
+    *(_QWORD *)&mi.rcMonitor.top = 0LL;
+    inserted = Ptr;
+    while ( !*(_BYTE *)(v24 + 25) )
+    {
+      *(_QWORD *)&mi.cbSize = v24;
+      if ( *(_QWORD *)(v24 + 32) < (unsigned __int64)hMonitor )
+      {
+        mi.rcMonitor.top = 0;
+        v24 += 16LL;
+      }
+      else
+      {
+        mi.rcMonitor.top = 1;
+        inserted = v24;
+      }
+      v24 = *(_QWORD *)v24;
+    }
+    if ( *(_BYTE *)(inserted + 25) || (unsigned __int64)hMonitor < *(_QWORD *)(inserted + 32) )
+    {
+      if ( a1[1].Ptr == (PVOID)0x492492492492492LL )
+      {
+        std::_Throw_tree_length_error();
+      }
+      p_hMonitor = &hMonitor;
+      v26 = std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<HMONITOR__ * const,KeyboardHosting::ScreenSizeAndDpi>,void *>>>::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<HMONITOR__ * const,KeyboardHosting::ScreenSizeAndDpi>,void *>>>(
+              &v58,
+              (__int64)a1,
+              Ptr);
+      v27 = v26[1];
+      v26[1] = 0LL;
+      if ( v59 )
+      {
+        std::_Deallocate<16>(v59, (struct std::nothrow_t *)0x38);
+      }
+      v56 = *(_OWORD *)&mi.cbSize;
+      inserted = std::_Tree_val<std::_Tree_simple_types<std::pair<winrt::hstring const,winrt::hstring>>>::_Insert_node(
+                   a1,
+                   (__int64)&v56,
+                   v27);
+    }
+    *(_OWORD *)(inserted + 40) = v55;
+  }
+  else
+  {
+    mi.rcMonitor.right = 0;
+    v48 = Ptr;
+    if ( !*(_BYTE *)(v24 + 25) )
+    {
+      do
+      {
+        if ( *(_QWORD *)(v24 + 32) < (unsigned __int64)hMonitor )
+        {
+          v49 = 1;
+        }
+        else
+        {
+          v49 = 0;
+          v48 = v24;
+        }
+        v50 = (__int64 *)(v24 + 16);
+        if ( !v49 )
+        {
+          v50 = (__int64 *)v24;
+        }
+        v24 = *v50;
+      }
+      while ( !*(_BYTE *)(*v50 + 25) );
+    }
+    if ( !*(_BYTE *)(v48 + 25) && (unsigned __int64)hMonitor >= *(_QWORD *)(v48 + 32) && v48 != Ptr )
+    {
+      v12 = *(__m128i *)(*(_QWORD *)std::map<HMONITOR__ *,KeyboardHosting::ScreenSizeAndDpi>::_Try_emplace<HMONITOR__ * const &,>(
+                                      (__int64 *)a1,
+                                      (__int64)&v58,
+                                      (unsigned __int64 *)&hMonitor)
+                       + 40LL);
+      v13 = _mm_cvtsi128_si32(_mm_srli_si128(v12, 12));
+    }
+  }
+  if ( *(double *)v12.m128i_i64 == 0.0 || *(float *)(a4 + 8) <= 0.0 || *(float *)(a4 + 12) <= 0.0 )
+  {
+    v45 = TouchKeyboardExperienceTraceLogging::Provider();
+    if ( *(_DWORD *)v45 > 5u )
+    {
+      v53 = *(_DWORD *)(a4 + 12);
+      LODWORD(p_hMonitor) = *(_DWORD *)(a4 + 8);
+      *(_QWORD *)&v55 = v12.m128i_i64[0];
+      *(_QWORD *)&v56 = "PositionAndSizeOptionsHelper::GetDefaultKeyboardSize: Monitor information is incorrect";
+      _tlgWriteTemplate<long (_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),&long _tlgWriteTransfer_EventWriteTransfer(_tlgProvider_t const *,void const *,_GUID const *,_GUID const *,unsigned int,_EVENT_DATA_DESCRIPTOR *),_GUID const *,_GUID const *>::Write<_tlgWrapSz<char>,_tlgWrapperByVal<8>,_tlgWrapperByVal<4>,_tlgWrapperByVal<4>>(
+        (__int64)v45,
+        byte_18085D740,
+        v46,
+        v47,
+        (const wchar_t **)&v56,
+        (__int64)&v55,
+        (__int64)&p_hMonitor,
+        (__int64)&v53);
+    }
+  }
+  if ( !a6 )
+  {
+    v28 = *(double *)v12.m128i_i64;
+LABEL_34:
+    v29 = DOUBLE_1_0;
+    goto LABEL_35;
+  }
+  v28 = a7;
+  if ( *(double *)v12.m128i_i64 == 0.0 )
+  {
+    goto LABEL_34;
+  }
+  v29 = *(double *)v12.m128i_i64 / a7;
+LABEL_35:
+  if ( v29 <= 0.0 )
+  {
+    wil::details::in1diag3::_FailFast_Unexpected(
+      retaddr,
+      60LL,
+      (__int64)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\positionandsizeoptionshelper.cpp",
+      (const char *)retaddr);
+  }
+  *a8 = v29;
+  if ( a6 )
+  {
+    v30 = *(float *)(a4 + 8) * v29;
+  }
+  else
+  {
+    v30 = *(float *)(a4 + 8);
+  }
+  if ( v30 <= 0.0 )
+  {
+    wil::details::in1diag3::_FailFast_Unexpected(
+      retaddr,
+      63LL,
+      (__int64)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\positionandsizeoptionshelper.cpp",
+      (const char *)retaddr);
+  }
+  v31 = *(float *)(a4 + 12);
+  if ( a6 )
+  {
+    v32 = v31 * v29;
+  }
+  else
+  {
+    v32 = *(float *)(a4 + 12);
+  }
+  if ( v32 <= 0.0 )
+  {
+    wil::details::in1diag3::_FailFast_Unexpected(
+      retaddr,
+      65LL,
+      (__int64)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\positionandsizeoptionshelper.cpp",
+      (const char *)retaddr);
+  }
+  if ( a6 )
+  {
+    v33 = (int)((double)v13 * v29);
+  }
+  else
+  {
+    v33 = v13;
+  }
+  if ( !v33 )
+  {
+    wil::details::in1diag3::_FailFast_Unexpected(
+      retaddr,
+      67LL,
+      (__int64)"pcshell\\twinui\\touchkeyboardexperiencemanager\\lib\\positionandsizeoptionshelper.cpp",
+      (const char *)retaddr);
+  }
+  if ( v28 != 0.0 && v28 >= 8.0 )
+  {
+    v30 = v30 * 0.89999998;
+  }
+  v34 = (int)v30;
+  *a2 = (int)v30;
+  if ( v28 == 0.0 || v28 < 8.0 )
+  {
+    v38 = v32 * 0.5;
+  }
+  else
+  {
+    if ( v28 >= 23.5 )
+    {
+      v43 = (double)v33;
+      if ( v28 >= 55.0 )
+      {
+        v51 = (float)(int)(v43 * 6.299212598425197);
+        if ( a5 )
+        {
+          v51 = (float)(v51 * 100.0) / (float)a5;
+        }
+        v37 = v51;
+      }
+      else
+      {
+        v44 = (float)(int)((v28 * 260.0 + 1700.0) / 2540.0 * v43);
+        if ( a5 )
+        {
+          v44 = (float)(v44 * 100.0) / (float)a5;
+        }
+        v37 = v44;
+      }
+    }
+    else
+    {
+      v35 = 1600;
+      if ( v28 >= 19.5 )
+      {
+        v35 = 1900;
+      }
+      v36 = (double)v35 / 2540.0 * 4.0 * (double)v33
+          + (double)v33 * 0.07874015748031496
+          + (double)v33 * ((double)v35 / 2540.0);
+      if ( a5 )
+      {
+        v36 = (float)(v36 * 100.0) / (float)a5;
+      }
+      v37 = v36;
+    }
+    v38 = o_ceilf_0(v37);
+  }
+  v39 = (int)v38;
+  a2[1] = (int)v38;
+  if ( (float)v34 > *(float *)(a4 + 8) )
+  {
+    *a2 = (int)*(float *)(a4 + 8);
+  }
+  v40 = (int)(float)(v31 * 0.5);
+  if ( v39 > v40 )
+  {
+    a2[1] = v40;
+    v39 = (int)(float)(v31 * 0.5);
+  }
+  if ( *(double *)v12.m128i_i64 > 8.0 && *(double *)v12.m128i_i64 < 23.5 )
+  {
+    v41 = v31 * 0.43;
+    if ( (double)v39 > v41 )
+    {
+      a2[1] = (int)v41;
+    }
+  }
+  if ( SRWLock )
+  {
+    ReleaseSRWLockExclusive(SRWLock);
+  }
+  return a2;
+}

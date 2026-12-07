@@ -1,0 +1,21 @@
+/*
+ * XREFs of ClientPrinterThunk
+ * Callers:
+ *     ?Thunk@UMPDOBJ@@QEAAKPEAXK0K@Z
+ * Callees:
+ *     ?IS_USERCRIT_OWNED_AT_ALL@@YA_NXZ
+ *     ?pppUserModeCallback@@YAJKPEAXK0K@Z
+ */
+
+__int64 __fastcall ClientPrinterThunk(_DWORD *a1, unsigned int a2, void *a3, unsigned int a4)
+{
+  __int64 v8; // rcx
+
+  if ( IS_USERCRIT_OWNED_AT_ALL() )
+  {
+    return 0xFFFFFFFFLL;
+  }
+  a1[3] = 0;
+  a1[2] = a4;
+  return (unsigned int)((int)pppUserModeCallback(v8, (__int64)a1, a2, a3, a4) >> 31);
+}

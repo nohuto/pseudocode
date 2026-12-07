@@ -1,0 +1,147 @@
+/*
+ * XREFs of ?FlattenHSTRINGVectorIntoExtensionList@@YAJPEAU?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@PEAPEAG@Z
+ * Callers:
+ *     ?_SetOpenFileTypes@CFilePickerController@@AEAAJPEAU?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@I@Z
+ *     ?_SetSaveFileTypes@CFilePickerController@@AEAAJPEAU?$IVector@PEAUIPickerFileType@Pickers@Storage@Windows@@@Collections@Foundation@Windows@@I@Z
+ * Callees:
+ *     ??1String@Internal@Windows@@QEAA@XZ
+ *     ?_Concat@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAJPEBG_K@Z
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ
+ *     ?FreeAndAssignOnSuccess@String@Internal@Windows@@CAJJPEAUHSTRING__@@PEAPEAU4@@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=3
+__int64 __fastcall FlattenHSTRINGVectorIntoExtensionList(__int64 a1, _QWORD *a2)
+{
+  HRESULT v4; // eax
+  int v5; // eax
+  unsigned int v6; // ebx
+  __int64 v7; // rdx
+  unsigned int v8; // edi
+  HSTRING v9; // rbx
+  int v10; // esi
+  char *StringRawBuffer; // rax
+  unsigned __int64 v12; // r8
+  __int64 v13; // rdx
+  HSTRING string2; // [rsp+20h] [rbp-20h] BYREF
+  _QWORD v16[3]; // [rsp+28h] [rbp-18h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+38h]
+  unsigned int v18; // [rsp+88h] [rbp+48h] BYREF
+  HSTRING string; // [rsp+90h] [rbp+50h] BYREF
+  HSTRING string1; // [rsp+98h] [rbp+58h] BYREF
+
+  *a2 = 0LL;
+  v18 = 0;
+  string2 = 0LL;
+  string = 0LL;
+  v4 = WindowsCreateString(L"*", 1u, &string);
+  v5 = Windows::Internal::String::FreeAndAssignOnSuccess(v4, string, &string2);
+  v6 = v5;
+  if ( v5 < 0 )
+  {
+    v7 = 54LL;
+    goto LABEL_5;
+  }
+  v5 = (*(__int64 (__fastcall **)(__int64, unsigned int *))(*(_QWORD *)a1 + 56LL))(a1, &v18);
+  v6 = v5;
+  if ( v5 < 0 )
+  {
+    v7 = 55LL;
+LABEL_5:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      v7,
+      (__int64)"shell\\twinui\\picker\\filepickercontroller.cpp",
+      (const char *)(unsigned int)v5);
+LABEL_28:
+    Windows::Internal::String::~String(&string2);
+    return v6;
+  }
+  memset(v16, 0, sizeof(v16));
+  v8 = 0;
+  v9 = string2;
+  while ( v8 < v18 )
+  {
+    string1 = 0LL;
+    v10 = (*(__int64 (__fastcall **)(__int64, _QWORD, HSTRING *))(*(_QWORD *)a1 + 48LL))(a1, v8, &string1);
+    if ( v10 < 0 )
+    {
+      v13 = 62LL;
+      goto LABEL_27;
+    }
+    LODWORD(string) = 0;
+    WindowsCompareStringOrdinal(string1, v9, (INT32 *)&string);
+    if ( (_DWORD)string )
+    {
+      v10 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Concat(
+              v16,
+              (char *)L"*",
+              1uLL);
+      if ( v10 < 0 )
+      {
+        v13 = 67LL;
+LABEL_27:
+        wil::details::in1diag3::Return_Hr(
+          retaddr,
+          v13,
+          (__int64)"shell\\twinui\\picker\\filepickercontroller.cpp",
+          (const char *)(unsigned int)v10);
+        Windows::Internal::String::~String(&string1);
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)v16);
+        v6 = v10;
+        goto LABEL_28;
+      }
+    }
+    StringRawBuffer = (char *)WindowsGetStringRawBuffer(string1, 0LL);
+    if ( StringRawBuffer )
+    {
+      v12 = -1LL;
+      do
+      {
+        ++v12;
+      }
+      while ( *(_WORD *)&StringRawBuffer[2 * v12] );
+    }
+    else
+    {
+      v12 = 0LL;
+    }
+    v10 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Concat(
+            v16,
+            StringRawBuffer,
+            v12);
+    if ( v10 < 0 )
+    {
+      v13 = 69LL;
+      goto LABEL_27;
+    }
+    if ( v18 )
+    {
+      if ( v8 != v18 - 1 )
+      {
+        v10 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Concat(
+                v16,
+                (char *)L";",
+                1uLL);
+        if ( v10 < 0 )
+        {
+          v13 = 72LL;
+          goto LABEL_27;
+        }
+      }
+    }
+    if ( string1 )
+    {
+      WindowsDeleteString(string1);
+    }
+    ++v8;
+  }
+  *a2 = v16[0];
+  if ( v9 )
+  {
+    WindowsDeleteString(v9);
+  }
+  return 0LL;
+}

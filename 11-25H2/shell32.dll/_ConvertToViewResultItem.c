@@ -1,0 +1,71 @@
+/*
+ * XREFs of ?_ConvertToViewResultItem@@YAJPEAUIShellItem@@HAEBU_GUID@@PEAPEAX@Z
+ * Callers:
+ *     ?_NavigateBrowserLayoutCallback@@YA_NPEAUIUnknown@@_J@Z
+ *     ?_RefreshTopView@CSaveLocationsTask@@IEAAXPEAUIShellItem@@H@Z
+ *     ?ConvertIDListEnumMode@@YAJW4FOLDER_ENUM_MODE@@PEBU_ITEMIDLIST_ABSOLUTE@@PEAPEAU2@@Z
+ *     GetRootLibraryFromItem
+ * Callees:
+ *     ?BindUpToInterface@@YAJPEAUIShellItem@@PEAPEAU_ITEMIDLIST_RELATIVE@@AEBU_GUID@@PEAPEAX@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall _ConvertToViewResultItem(IUnknown *a1, unsigned int a2, const struct _GUID *a3, void **a4)
+{
+  int v6; // edi
+  int v8; // ebx
+  LPITEMIDLIST pidl; // [rsp+30h] [rbp-30h] BYREF
+  void *v11; // [rsp+38h] [rbp-28h] BYREF
+  __int64 v12; // [rsp+40h] [rbp-20h] BYREF
+  int v13; // [rsp+48h] [rbp-18h] BYREF
+
+  *a4 = 0LL;
+  v6 = 0;
+  v11 = 0LL;
+  pidl = 0LL;
+  if ( (int)BindUpToInterface(
+              a1,
+              (struct _ITEMIDLIST_RELATIVE **)&pidl,
+              &GUID_50bc72da_9633_47cb_80ac_727661fb9b9f,
+              &v11) < 0 )
+  {
+    return ((unsigned int (__fastcall *)(IUnknown *, GUID *, void **))a1->lpVtbl->QueryInterface)(
+             a1,
+             &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
+             a4);
+  }
+  v12 = 0LL;
+  v8 = (**(__int64 (__fastcall ***)(void *, GUID *, __int64 *))v11)(
+         v11,
+         &GUID_6a9d9026_0e6e_464c_b000_42ecc07de673,
+         &v12);
+  if ( v8 >= 0 )
+  {
+    v13 = 0;
+    if ( (*(int (__fastcall **)(__int64, int *))(*(_QWORD *)v12 + 32LL))(v12, &v13) >= 0 && v13 )
+    {
+      v8 = (*(__int64 (__fastcall **)(void *, LPITEMIDLIST, _QWORD, GUID *, void **))(*(_QWORD *)v11 + 24LL))(
+             v11,
+             pidl,
+             a2,
+             &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
+             a4);
+    }
+    else
+    {
+      v6 = 1;
+    }
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v12 + 16LL))(v12);
+  }
+  ILFree(pidl);
+  (*(void (__fastcall **)(void *))(*(_QWORD *)v11 + 16LL))(v11);
+  if ( v6 )
+  {
+    return ((unsigned int (__fastcall *)(IUnknown *, GUID *, void **))a1->lpVtbl->QueryInterface)(
+             a1,
+             &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe,
+             a4);
+  }
+  return (unsigned int)v8;
+}

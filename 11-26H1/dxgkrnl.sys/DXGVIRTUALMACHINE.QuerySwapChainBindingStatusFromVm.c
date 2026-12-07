@@ -1,0 +1,49 @@
+/*
+ * XREFs of ?QuerySwapChainBindingStatusFromVm@DXGVIRTUALMACHINE@@QEAAJIPEAU_D3DKMT_PRESENTHISTORYTOKEN@@PEAK@Z
+ * Callers:
+ *     ?VmBusSubmitVailPresentHistoryToken@DXG_HOST_VIRTUALGPU_VMBUS@@SAEPEAUDXGADAPTER_VMBUS_PACKET@@@Z
+ * Callees:
+ *     ??0DXGAUTOMUTEX@@QEAA@QEAVDXGFASTMUTEX@@E@Z
+ *     ??0DXGAUTOPUSHLOCKEXCLUSIVE@@QEAA@QEAVDXGPUSHLOCK@@@Z
+ *     ??1DXGAUTOPUSHLOCK@@QEAA@XZ
+ *     ??1DXGPROCESSCOPYPROTECTIONMUTEX@@QEAA@XZ
+ *     ?Acquire@DXGAUTOMUTEX@@QEAAXXZ
+ *     ?QuerySwapChainBindingStatus@DXG_HOST_COMPOSITIONOBJECTCHANNEL@@QEAAJIPEAU_D3DKMT_PRESENTHISTORYTOKEN@@@Z
+ *     ?ReferenceVailObject@DXGVIRTUALMACHINE@@QEAAPEAVDXGVAILOBJECT@@XZ
+ *     ?Release@DxgkCompositionObject@@QEBA_JXZ
+ */
+
+__int64 __fastcall DXGVIRTUALMACHINE::QuerySwapChainBindingStatusFromVm(
+        struct _KTHREAD **this,
+        unsigned int a2,
+        struct _D3DKMT_PRESENTHISTORYTOKEN *a3,
+        unsigned int *a4)
+{
+  int SwapChainBindingStatus; // edi
+  struct DXGVAILOBJECT *v9; // rbx
+  DXG_HOST_COMPOSITIONOBJECTCHANNEL *v10; // rcx
+  _BYTE v12[16]; // [rsp+20h] [rbp-58h] BYREF
+  _BYTE v13[72]; // [rsp+30h] [rbp-48h] BYREF
+
+  SwapChainBindingStatus = -1073741823;
+  DXGAUTOPUSHLOCKEXCLUSIVE::DXGAUTOPUSHLOCKEXCLUSIVE((DXGAUTOPUSHLOCKEXCLUSIVE *)v13, this + 8);
+  v9 = DXGVIRTUALMACHINE::ReferenceVailObject(this);
+  DXGAUTOPUSHLOCK::~DXGAUTOPUSHLOCK((DXGAUTOPUSHLOCK *)v13);
+  if ( v9 )
+  {
+    DXGAUTOMUTEX::DXGAUTOMUTEX((DXGAUTOMUTEX *)v12, (struct DXGVAILOBJECT *)((char *)v9 + 40), 0);
+    DXGAUTOMUTEX::Acquire((DXGAUTOMUTEX *)v12);
+    v10 = (DXG_HOST_COMPOSITIONOBJECTCHANNEL *)*((_QWORD *)v9 + 16);
+    if ( v10 )
+    {
+      SwapChainBindingStatus = DXG_HOST_COMPOSITIONOBJECTCHANNEL::QuerySwapChainBindingStatus(v10, a2, a3);
+      if ( SwapChainBindingStatus >= 0 )
+      {
+        *a4 = *((_DWORD *)v9 + 34);
+      }
+    }
+    DxgkCompositionObject::Release(v9);
+    DXGPROCESSCOPYPROTECTIONMUTEX::~DXGPROCESSCOPYPROTECTIONMUTEX((DXGPROCESSCOPYPROTECTIONMUTEX *)v12);
+  }
+  return (unsigned int)SwapChainBindingStatus;
+}

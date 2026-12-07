@@ -1,0 +1,153 @@
+/*
+ * XREFs of ?UpdateFramePositionAndSize@CSharePickerExperienceManager@@AEAAJURect@Foundation@Windows@@@Z
+ * Callers:
+ *     ?PersistentShareShow@CSharePickerExperienceManager@@AEAAJPEAUISharingOperation@DataTransfer@Internal@ApplicationModel@Windows@@PEAUHWND__@@@Z
+ * Callees:
+ *     ??$open@V?$tip_test@V?$merged_data@U_tip_ShareSheetViewCreationTest@@U1@@details@tip2@@@tip2@@@tip2@@YA?AV?$tip_test@V?$merged_data@U_tip_ShareSheetViewCreationTest@@U1@@details@tip2@@@0@XZ
+ *     ??1?$com_ptr_t@V?$merged_data@U_tip_ShareSheetViewCreationTest@@U1@@details@tip2@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ
+ *     ??1?$test_data_control@V?$merged_data@U_tip_ShareSheetViewCreationTest@@U1@@details@tip2@@@tip2@@QEAA@XZ
+ *     ??B?$tip_test@V?$merged_data@U_tip_TwinuiGuidedTourAnchorValidationTest@@U1@@details@tip2@@@tip2@@QEBA_NXZ
+ *     ??C?$tip_test@V?$merged_data@U_tip_ShareSheetViewCreationTest@@U1@@details@tip2@@@tip2@@QEAA?AV?$test_data_control@V?$merged_data@U_tip_ShareSheetViewCreationTest@@U1@@details@tip2@@@1@XZ
+ *     ?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_UXETest@@@details@wil@@QEAA_NXZ
+ *     ?_GetMonitorScaleForWindow@CSharePickerExperienceManager@@AEAAJPEAUHWND__@@PEAW4DEVICE_SCALE_FACTOR@@@Z
+ *     ?_Log_GetLastError@in1diag3@details@wil@@YAXPEAXIPEBD@Z
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?complete@?$tip_test@V?$merged_data@U_tip_ShareSheetResizeTest@@U1@@details@tip2@@@tip2@@QEAAXXZ
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     tip_details_GetKernelBaseModuleHandle
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CSharePickerExperienceManager::UpdateFramePositionAndSize(__int64 a1, __int64 a2)
+{
+  int MonitorScaleForWindow; // eax
+  LONG v5; // ebx
+  LONG v6; // esi
+  const char *v7; // r9
+  LONG v8; // ecx
+  LONG v9; // r8d
+  int v10; // eax
+  int v11; // ebx
+  __int64 v12; // rdi
+  __int64 (__fastcall *v13)(__int64, __int64 *); // rbx
+  int v14; // eax
+  int v15; // eax
+  FARPROC ProcAddress; // rax
+  HMODULE KernelBaseModuleHandle; // rax
+  volatile signed __int32 *v19; // [rsp+20h] [rbp-40h] BYREF
+  enum DEVICE_SCALE_FACTOR v20; // [rsp+28h] [rbp-38h] BYREF
+  __int64 v21; // [rsp+30h] [rbp-30h] BYREF
+  volatile signed __int32 *v22; // [rsp+38h] [rbp-28h] BYREF
+  tagRECT Rect; // [rsp+40h] [rbp-20h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+78h] [rbp+18h]
+
+  v20 = DEVICE_SCALE_FACTOR_INVALID;
+  MonitorScaleForWindow = CSharePickerExperienceManager::_GetMonitorScaleForWindow(
+                            (CSharePickerExperienceManager *)a1,
+                            *(HWND *)(a1 + 96),
+                            &v20);
+  if ( MonitorScaleForWindow < 0 )
+  {
+    wil::details::in1diag3::_Log_Hr(
+      retaddr,
+      1509LL,
+      (__int64)"shell\\twinui\\experiencemanagers\\lib\\sharepickerexperiencemanager.cpp",
+      (const char *)(unsigned int)MonitorScaleForWindow);
+  }
+  v5 = *(_DWORD *)(a1 + 724);
+  v6 = *(_DWORD *)(a1 + 728);
+  if ( wil::details::FeatureImpl<__WilFeatureTraits_Feature_UXETest>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_UXETest>::GetImpl'::`2'::impl) )
+  {
+    v5 = *(_DWORD *)(a1 + 740);
+    v6 = *(_DWORD *)(a1 + 744);
+  }
+  Rect.left = 0;
+  Rect.top = 0;
+  Rect.right = v5;
+  Rect.bottom = v6;
+  if ( !GetWindowRect(*(HWND *)(a1 + 96), &Rect) )
+  {
+    wil::details::in1diag3::_Log_GetLastError(
+      retaddr,
+      (void *)0x5F6,
+      (__int64)"shell\\twinui\\experiencemanagers\\lib\\sharepickerexperiencemanager.cpp",
+      v7);
+  }
+  if ( *(_BYTE *)(a1 + 816) )
+  {
+    v8 = (Rect.bottom - v6 - Rect.top) / 2 + Rect.top;
+    v9 = (Rect.right - v5 - Rect.left) / 2 + Rect.left;
+  }
+  else
+  {
+    v8 = (int)*(float *)(a2 + 12);
+    v9 = (int)*(float *)(a2 + 8);
+  }
+  Rect.left = v9;
+  Rect.top = v8;
+  LODWORD(v19) = (int)(float)((float)(v20 * v5) / 100.0);
+  HIDWORD(v19) = (int)(float)((float)(v20 * v6) / 100.0);
+  v10 = (int)v19;
+  *(_QWORD *)(a1 + 708) = v19;
+  Rect.bottom = *(_DWORD *)(a1 + 712) + v8;
+  Rect.right = v9 + v10;
+  v11 = (*(__int64 (__fastcall **)(_QWORD, tagRECT *))(**(_QWORD **)(a1 + 664) + 64LL))(*(_QWORD *)(a1 + 664), &Rect);
+  if ( v11 < 0 )
+  {
+    tip2::open<tip2::tip_test<tip2::details::merged_data<_tip_ShareSheetViewCreationTest,_tip_ShareSheetViewCreationTest>>>(&v19);
+    if ( tip2::tip_test<tip2::details::merged_data<_tip_TwinuiGuidedTourAnchorValidationTest,_tip_TwinuiGuidedTourAnchorValidationTest>>::operator bool((__int64 *)&v19) )
+    {
+      tip2::tip_test<tip2::details::merged_data<_tip_ShareSheetResizeTest,_tip_ShareSheetResizeTest>>::complete((__int64 *)&v19);
+      ProcAddress = (FARPROC)`TestControlReporting'::`2'::s_pfnTestControlReporting;
+      if ( `TestControlReporting'::`2'::s_pfnTestControlReporting
+        || (KernelBaseModuleHandle = tip_details_GetKernelBaseModuleHandle(),
+            ProcAddress = GetProcAddress(KernelBaseModuleHandle, "TestControlReporting"),
+            (`TestControlReporting'::`2'::s_pfnTestControlReporting = (__int64)ProcAddress) != 0) )
+      {
+        ProcAddress(0LL);
+      }
+    }
+    wil::com_ptr_t<tip2::details::merged_data<_tip_ShareSheetViewCreationTest,_tip_ShareSheetViewCreationTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_ShareSheetViewCreationTest,_tip_ShareSheetViewCreationTest>,wil::err_returncode_policy>(&v19);
+    return (unsigned int)v11;
+  }
+  tip2::open<tip2::tip_test<tip2::details::merged_data<_tip_ShareSheetViewCreationTest,_tip_ShareSheetViewCreationTest>>>(&v19);
+  if ( tip2::tip_test<tip2::details::merged_data<_tip_TwinuiGuidedTourAnchorValidationTest,_tip_TwinuiGuidedTourAnchorValidationTest>>::operator bool((__int64 *)&v19) )
+  {
+    *(_BYTE *)(*tip2::tip_test<tip2::details::merged_data<_tip_ShareSheetViewCreationTest,_tip_ShareSheetViewCreationTest>>::operator->(
+                  &v19,
+                  (__int64 *)&v22)
+             + 279) = 1;
+    tip2::test_data_control<tip2::details::merged_data<_tip_ShareSheetViewCreationTest,_tip_ShareSheetViewCreationTest>>::~test_data_control<tip2::details::merged_data<_tip_ShareSheetViewCreationTest,_tip_ShareSheetViewCreationTest>>(&v22);
+  }
+  wil::com_ptr_t<tip2::details::merged_data<_tip_ShareSheetViewCreationTest,_tip_ShareSheetViewCreationTest>,wil::err_returncode_policy>::~com_ptr_t<tip2::details::merged_data<_tip_ShareSheetViewCreationTest,_tip_ShareSheetViewCreationTest>,wil::err_returncode_policy>(&v19);
+  v21 = 0LL;
+  v12 = *(_QWORD *)(a1 + 664);
+  v13 = *(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)v12 + 32LL);
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v21);
+  v14 = v13(v12, &v21);
+  v11 = v14;
+  if ( v14 < 0 )
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      1574LL,
+      (__int64)"shell\\twinui\\experiencemanagers\\lib\\sharepickerexperiencemanager.cpp",
+      (const char *)(unsigned int)v14);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v21);
+    return (unsigned int)v11;
+  }
+  v15 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v21 + 96LL))(v21);
+  if ( v15 < 0 )
+  {
+    wil::details::in1diag3::_Log_Hr(
+      retaddr,
+      1575LL,
+      (__int64)"shell\\twinui\\experiencemanagers\\lib\\sharepickerexperiencemanager.cpp",
+      (const char *)(unsigned int)v15);
+  }
+  Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v21);
+  return 0LL;
+}

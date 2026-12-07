@@ -1,0 +1,112 @@
+/*
+ * XREFs of ?PreCreate@CMVPEditControl@@UEAAJXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$_AllocStringWorker@VCTLocalAllocPolicy@@@@YAJPEAXKPEBG_K2PEAPEAG@Z
+ *     ?_CanShowMCComplete@CMVPEditControl@@AEAAJXZ
+ *     ?_GetCurrentSegmentRange@CMVPEditControl@@AEAAJPEAU_charrange@@H@Z
+ *     ?_GetEndOfTokenString@CMVPEditControl@@AEAAXPEBGJJPEAJ1PEAG@Z
+ *     ?_GetNextSegment@CMVPEditControl@@AEAAHPEBGPEAU_charrange@@@Z
+ *     ?_UpdateCurrentText@CMVPEditControl@@AEAAJXZ
+ *     ?CopyFrom@MVPTOKENDATA@@QEAAJPEBU1@@Z
+ *     ?Destroy@MVPTOKENDATA@@QEAAXXZ
+ *     ?Release@CMVPToken@@UEAAKXZ
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ *     memset_0
+ */
+
+__int64 __fastcall CMVPEditControl::PreCreate(CMVPEditControl *this)
+{
+  CMVPEditControl *v1; // rsi
+  unsigned int CanShowMCComplete; // r14d
+  __int64 v4; // rcx
+  int v5; // ebx
+  int v6; // r15d
+  __int64 v7; // rcx
+  const WCHAR *v8; // rbx
+  int v9; // eax
+  __int64 v10; // rcx
+  PWSTR v11; // rbx
+  struct _charrange v13; // [rsp+48h] [rbp-59h] BYREF
+  PWSTR psz; // [rsp+50h] [rbp-51h] BYREF
+  LPVOID v15[4]; // [rsp+58h] [rbp-49h] BYREF
+  struct _charrange v16; // [rsp+78h] [rbp-29h] BYREF
+  _DWORD v17[6]; // [rsp+88h] [rbp-19h] BYREF
+  __int64 v18; // [rsp+A0h] [rbp-1h]
+
+  v1 = (CMVPEditControl *)((char *)this - 328);
+  CanShowMCComplete = CMVPEditControl::_CanShowMCComplete((CMVPEditControl *)((char *)this - 328));
+  if ( !CanShowMCComplete )
+  {
+    v4 = *((_QWORD *)this + 16);
+    *((_BYTE *)this + 376) |= 2u;
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 64LL))(v4);
+    v5 = 0;
+    v6 = (*(__int64 (__fastcall **)(_QWORD))(**((_QWORD **)this + 8) + 32LL))(*((_QWORD *)this + 8));
+    if ( v6 > 0 )
+    {
+      do
+      {
+        memset_0(v17, 0, 0x48uLL);
+        v7 = *((_QWORD *)this + 8);
+        v17[0] = 72;
+        if ( (*(int (__fastcall **)(__int64, _QWORD, _DWORD *, __int64))(*(_QWORD *)v7 + 48LL))(
+               v7,
+               (unsigned int)v5,
+               v17,
+               1LL) >= 0 )
+        {
+          if ( (**(int (__fastcall ***)(__int64, GUID *, struct _charrange *))v18)(
+                 v18,
+                 &GUID_0437398f_f6d6_4749_b798_9a0838eb72c3,
+                 &v16) >= 0 )
+          {
+            if ( (int)MVPTOKENDATA::CopyFrom((MVPTOKENDATA *)v15, (const struct MVPTOKENDATA *)(*(_QWORD *)&v16 + 56LL)) >= 0 )
+            {
+              (*(void (__fastcall **)(_QWORD, LPVOID, __int64))(**((_QWORD **)this + 16) + 56LL))(
+                *((_QWORD *)this + 16),
+                v15[0],
+                1LL);
+              MVPTOKENDATA::Destroy(v15);
+            }
+            CMVPToken::Release(*(CMVPToken **)&v16);
+          }
+          (*(void (__fastcall **)(__int64))(*(_QWORD *)v18 + 16LL))(v18);
+        }
+        ++v5;
+      }
+      while ( v5 < v6 );
+    }
+    CMVPEditControl::_UpdateCurrentText(v1);
+    CMVPEditControl::_GetCurrentSegmentRange(v1, &v13, 0);
+    v8 = (const WCHAR *)*((_QWORD *)this + 37);
+    v9 = lstrlenW(v8);
+    v16.cpMin = 0;
+    CMVPEditControl::_GetEndOfTokenString((PCWSTR *)v1, v8, 0, v9 + 1, &v16.cpMax, 0LL, 0LL);
+    do
+    {
+      if ( v16.cpMin < v16.cpMax
+        && (v13.cpMin < v16.cpMin || v13.cpMax > v16.cpMax)
+        && (int)_AllocStringWorker<CTLocalAllocPolicy>(
+                  v10,
+                  (unsigned int)(v16.cpMax - v16.cpMin),
+                  (char *)(*((_QWORD *)this + 37) + 2LL * v16.cpMin),
+                  v16.cpMax - v16.cpMin,
+                  1LL,
+                  &psz) >= 0 )
+      {
+        v11 = psz;
+        StrTrimW(psz, L" \t");
+        (*(void (__fastcall **)(_QWORD, PWSTR, __int64))(**((_QWORD **)this + 16) + 56LL))(
+          *((_QWORD *)this + 16),
+          v11,
+          1LL);
+        LocalFree(v11);
+      }
+    }
+    while ( (unsigned int)CMVPEditControl::_GetNextSegment((PCWSTR *)v1, *((const unsigned __int16 **)this + 37), &v16) );
+  }
+  return CanShowMCComplete;
+}

@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?bMakeOpaque@@YAHPEAVSURFACE@@@Z
+ * Callers:
+ *     ??1REDIROPEN@@QEAA@XZ
+ *     ?bHookRedir@@YAHAEAVXDCOBJ@@@Z
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall bMakeOpaque(struct SURFACE *a1)
+{
+  __int64 result; // rax
+  __int64 v3; // rax
+
+  result = 0LL;
+  if ( !*((_WORD *)a1 + 50) )
+  {
+    Gre::Base::Globals(a1);
+    *((_DWORD *)a1 + 138) = *((unsigned __int16 *)a1 + 50);
+    *((_DWORD *)a1 + 139) = *((_DWORD *)a1 + 28);
+    *((_QWORD *)a1 + 68) = *((_QWORD *)a1 + 6);
+    *((_WORD *)a1 + 50) = 3;
+    v3 = *(_QWORD *)(*(_QWORD *)(W32GetSessionState() + 96) + 4728LL);
+    *((_DWORD *)a1 + 28) |= 0x23A5EFu;
+    *((_QWORD *)a1 + 6) = v3;
+    return 1LL;
+  }
+  return result;
+}

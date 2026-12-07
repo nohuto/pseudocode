@@ -1,0 +1,78 @@
+/*
+ * XREFs of ?get_IsApplicable@CBrailleModifyDeviceSetting@Accessibility@SystemSettings@@UEAAJPEAE@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1BrailleDeviceInfo@Accessibility@SystemSettings@@QEAA@XZ
+ *     ?_Equal@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEBA_NQEBG@Z
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?GetDeviceInfoForId@CBrailleLogicSingleton@Accessibility@SystemSettings@@QEAAJAEBV?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@AEAUBrailleDeviceInfo@23@@Z
+ *     ?GetInitResult@?$CSingletonHelper@AEAUBrailleSettingNotificationItem@Accessibility@SystemSettings@@@DataModel@SystemSettings@@QEAAJXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ */
+
+__int64 __fastcall SystemSettings::Accessibility::CBrailleModifyDeviceSetting::get_IsApplicable(
+        _RTL_CRITICAL_SECTION *this,
+        char *a2)
+{
+  int InitResult; // eax
+  __int64 v5; // rcx
+  int DeviceInfoForId; // eax
+  unsigned int v7; // edi
+  __int128 v9; // [rsp+20h] [rbp-49h] BYREF
+  __m128i si128; // [rsp+30h] [rbp-39h]
+  __int128 v11; // [rsp+40h] [rbp-29h]
+  __m128i v12; // [rsp+50h] [rbp-19h]
+  _OWORD v13[2]; // [rsp+60h] [rbp-9h] BYREF
+  __int128 v14; // [rsp+80h] [rbp+17h]
+  __m128i v15; // [rsp+90h] [rbp+27h]
+  wil::details::in1diag3 *retaddr; // [rsp+C8h] [rbp+5Fh]
+
+  *a2 = 0;
+  InitResult = SystemSettings::DataModel::CSingletonHelper<SystemSettings::Accessibility::BrailleSettingNotificationItem &>::GetInitResult(this);
+  if ( InitResult < 0 )
+  {
+    if ( InitResult != -2147483638 )
+    {
+      wil::details::in1diag3::_Log_Hr(
+        retaddr,
+        3385LL,
+        (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
+        (const char *)(unsigned int)InitResult);
+    }
+  }
+  else
+  {
+    si128 = _mm_load_si128((const __m128i *)&_xmm);
+    v9 = 0LL;
+    LOWORD(v9) = 0;
+    v11 = 0LL;
+    LOWORD(v11) = 0;
+    v13[0] = 0LL;
+    LOWORD(v13[0]) = 0;
+    v14 = 0LL;
+    LOWORD(v14) = 0;
+    v12 = si128;
+    v13[1] = si128;
+    v15 = si128;
+    DeviceInfoForId = SystemSettings::Accessibility::CBrailleLogicSingleton::GetDeviceInfoForId(
+                        v5,
+                        (__int64)&this[5].OwningThread,
+                        (char *)&v9);
+    v7 = DeviceInfoForId;
+    if ( DeviceInfoForId < 0 )
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        3381LL,
+        (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\accessibility\\lib\\braille.cpp",
+        (const char *)(unsigned int)DeviceInfoForId);
+      SystemSettings::Accessibility::BrailleDeviceInfo::~BrailleDeviceInfo((void **)&v9);
+      return v7;
+    }
+    *a2 = std::wstring::_Equal(v13, L"Serial");
+    SystemSettings::Accessibility::BrailleDeviceInfo::~BrailleDeviceInfo((void **)&v9);
+  }
+  return 0LL;
+}

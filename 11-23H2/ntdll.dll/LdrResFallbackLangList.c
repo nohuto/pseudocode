@@ -1,0 +1,324 @@
+/*
+ * XREFs of LdrResFallbackLangList
+ * Callers:
+ *     LdrpResSearchResourceHandle
+ *     LdrpResSearchResourceMappedFile
+ * Callees:
+ *     GetLCIDFromLangListNodeWithLICCheck
+ *     LdrpGetParentLangId
+ *     LdrpSetThreadPreferredLangList
+ *     LdrpTraceLoadMUIDll
+ *     NtQueryDefaultLocale
+ *     RtlCultureNameToLCID
+ *     RtlGetCurrentServiceSessionId
+ *     RtlInitUnicodeString
+ *     RtlpResUltimateFallbackInfo
+ */
+
+__int64 __fastcall LdrResFallbackLangList(void *a1, SIZE_T a2, unsigned __int16 a3, ULONG a4, unsigned __int16 *a5)
+{
+  int v5; // r15d
+  _BYTE *v6; // r12
+  _BYTE *v7; // rcx
+  unsigned __int8 *v8; // r14
+  unsigned __int16 *v9; // rdi
+  int v10; // r8d
+  unsigned int v11; // r13d
+  unsigned __int16 CurrentLocale; // bx
+  ULONG v13; // edx
+  int v14; // ecx
+  int v15; // esi
+  int v16; // ecx
+  int v17; // ecx
+  int v18; // ecx
+  int v19; // ecx
+  int v20; // ecx
+  int v21; // ecx
+  char v23; // al
+  unsigned int v24; // r10d
+  unsigned __int16 *MergedPrefLanguages; // rcx
+  __int64 v26; // rdx
+  unsigned int v27; // ecx
+  NTSTATUS v28; // eax
+  NTSTATUS v29; // eax
+  __int64 v30; // rcx
+  unsigned __int8 *v31; // rcx
+  _WORD v32[2]; // [rsp+38h] [rbp-51h] BYREF
+  int v33; // [rsp+3Ch] [rbp-4Dh]
+  unsigned int v34; // [rsp+40h] [rbp-49h]
+  unsigned __int16 v35; // [rsp+44h] [rbp-45h] BYREF
+  DWORD v36; // [rsp+48h] [rbp-41h] BYREF
+  DWORD DefaultLocaleId; // [rsp+4Ch] [rbp-3Dh] BYREF
+  DWORD Lcid; // [rsp+50h] [rbp-39h] BYREF
+  ULONG v39; // [rsp+54h] [rbp-35h] BYREF
+  PCWSTR SourceString; // [rsp+58h] [rbp-31h] BYREF
+  int v41; // [rsp+60h] [rbp-29h] BYREF
+  const wchar_t *v42; // [rsp+68h] [rbp-21h]
+  int v43; // [rsp+70h] [rbp-19h] BYREF
+  const wchar_t *v44; // [rsp+78h] [rbp-11h]
+  _UNICODE_STRING DestinationString; // [rsp+80h] [rbp-9h] BYREF
+
+  v41 = 3801144;
+  v42 = L"LdrResFallbackLangList Enter";
+  v43 = 3670070;
+  v44 = L"LdrResFallbackLangList Exit";
+  v5 = 0;
+  v6 = (_BYTE *)(&SharedUserData + 901);
+  if ( RtlGetCurrentServiceSessionId() )
+  {
+    v7 = (char *)NtCurrentPeb()->SharedData + 555;
+  }
+  else
+  {
+    v7 = (_BYTE *)(&SharedUserData + 901);
+  }
+  v8 = (_BYTE *)(&SharedUserData + 900);
+  if ( (*v7 & 1) != 0 )
+  {
+    if ( RtlGetCurrentServiceSessionId() )
+    {
+      v31 = (unsigned __int8 *)NtCurrentPeb()->SharedData + 554;
+    }
+    else
+    {
+      v31 = (_BYTE *)(&SharedUserData + 900);
+    }
+    LdrpTraceLoadMUIDll((unsigned __int16 *)&v41, *v31);
+  }
+  v9 = a5;
+  if ( !a5 )
+  {
+    v11 = -1073741811;
+    goto LABEL_15;
+  }
+  *a5 = 0;
+  v10 = 0;
+  *((_BYTE *)v9 + 516) = 0;
+  v11 = 0;
+  v34 = 0;
+  CurrentLocale = 0;
+  LOBYTE(a5) = 0;
+  v36 = 0;
+LABEL_6:
+  v13 = a4;
+  while ( 1 )
+  {
+    v14 = v10;
+    v15 = v10++;
+    v33 = v10;
+    if ( !v14 )
+    {
+      CurrentLocale = a3;
+      v5 = 1;
+      goto LABEL_26;
+    }
+    v16 = v14 - 1;
+    if ( !v16 )
+    {
+      break;
+    }
+    v17 = v16 - 1;
+    if ( v17 )
+    {
+      v18 = v17 - 1;
+      if ( !v18 )
+      {
+        if ( !a1 )
+        {
+          goto LABEL_39;
+        }
+        if ( RtlpResUltimateFallbackInfo(a1, a2, &SourceString, &v39, v13) < 0 )
+        {
+          goto LABEL_38;
+        }
+        RtlInitUnicodeString(&DestinationString, SourceString);
+        if ( !RtlCultureNameToLCID(&DestinationString, &Lcid) )
+        {
+          v11 = -1073020923;
+LABEL_38:
+          v10 = v33;
+LABEL_39:
+          CurrentLocale = -4370;
+          goto LABEL_6;
+        }
+        CurrentLocale = Lcid;
+        v32[0] = Lcid;
+        if ( (a4 & 0x100000) != 0 )
+        {
+          GetLCIDFromLangListNodeWithLICCheck(v30, (__int64)NtCurrentTeb()->MergedPrefLanguages, 0, v32, (bool *)&a5);
+          if ( (_BYTE)a5 )
+          {
+            CurrentLocale = -4370;
+          }
+          else
+          {
+            CurrentLocale = v32[0];
+          }
+        }
+        v10 = v33;
+        v5 = (v39 & 1) != 0 ? 10 : 4;
+        goto LABEL_26;
+      }
+      v19 = v18 - 1;
+      if ( v19 )
+      {
+        v20 = v19 - 1;
+        if ( v20 )
+        {
+          v21 = v20 - 1;
+          if ( v21 )
+          {
+            if ( v21 != 1 )
+            {
+              goto LABEL_15;
+            }
+            CurrentLocale = 1033;
+LABEL_27:
+            v26 = *v9;
+            v27 = 0;
+            if ( !*v9 )
+            {
+              goto LABEL_31;
+            }
+            do
+            {
+              if ( v9[4 * v27 + 2] == CurrentLocale )
+              {
+                break;
+              }
+              ++v27;
+            }
+            while ( v27 < (unsigned int)v26 );
+            if ( v27 >= (unsigned int)v26 )
+            {
+LABEL_31:
+              if ( (unsigned int)v26 >= 0x40 )
+              {
+                goto LABEL_15;
+              }
+              v9[4 * v26 + 2] = CurrentLocale;
+              *(_DWORD *)&v9[4 * (*v9)++ + 4] = v5;
+            }
+            goto LABEL_6;
+          }
+          CurrentLocale = -4370;
+          v28 = NtQueryDefaultLocale(0, &DefaultLocaleId);
+          v10 = v33;
+          v13 = a4;
+          v11 = v28;
+          if ( v28 >= 0 && DefaultLocaleId != v36 )
+          {
+            CurrentLocale = DefaultLocaleId;
+            goto LABEL_26;
+          }
+        }
+        else
+        {
+          CurrentLocale = -4370;
+          v29 = NtQueryDefaultLocale(1u, &v36);
+          v10 = v33;
+          v13 = a4;
+          v11 = v29;
+          if ( v29 >= 0 )
+          {
+            CurrentLocale = v36;
+            goto LABEL_26;
+          }
+        }
+      }
+      else
+      {
+        v32[0] = -4370;
+        if ( (~v13 & 0x80000) != 0 )
+        {
+          goto LABEL_15;
+        }
+        if ( NtCurrentTeb() )
+        {
+          CurrentLocale = NtCurrentTeb()->CurrentLocale;
+          goto LABEL_26;
+        }
+        CurrentLocale = v32[0];
+      }
+    }
+    else
+    {
+      CurrentLocale = 0;
+      v32[0] = 0;
+      v23 = LdrpSetThreadPreferredLangList();
+      v24 = v34;
+      if ( v23 )
+      {
+        MergedPrefLanguages = (unsigned __int16 *)NtCurrentTeb()->MergedPrefLanguages;
+        if ( v34 < MergedPrefLanguages[2] )
+        {
+          GetLCIDFromLangListNodeWithLICCheck(
+            (__int64)MergedPrefLanguages,
+            (__int64)NtCurrentTeb()->MergedPrefLanguages,
+            v34,
+            v32,
+            (bool *)&a5);
+          v24 = v34;
+        }
+        CurrentLocale = v32[0];
+      }
+      if ( !CurrentLocale )
+      {
+        v10 = v33;
+        CurrentLocale = -4370;
+        goto LABEL_6;
+      }
+      if ( (_BYTE)a5 && (a4 & 0x100000) != 0 )
+      {
+        CurrentLocale = -4370;
+      }
+      v5 = 3;
+      v34 = v24 + 1;
+      v10 = v15;
+LABEL_26:
+      v13 = a4;
+      if ( CurrentLocale != 0xEEEE )
+      {
+        goto LABEL_27;
+      }
+    }
+  }
+  if ( (v13 & 4) == 0 )
+  {
+    if ( (a3 & 0x3FF) != 0 )
+    {
+      *((_BYTE *)v9 + 516) = 1;
+      if ( (int)LdrpGetParentLangId(CurrentLocale, &v35) < 0 )
+      {
+        goto LABEL_15;
+      }
+      v10 = v15;
+      CurrentLocale = v35;
+      if ( !v35 )
+      {
+        v10 = -1;
+      }
+    }
+    else
+    {
+      CurrentLocale = -4370;
+    }
+    v5 = 2;
+    goto LABEL_26;
+  }
+  *((_BYTE *)v9 + 516) = 1;
+LABEL_15:
+  if ( RtlGetCurrentServiceSessionId() )
+  {
+    v6 = (char *)NtCurrentPeb()->SharedData + 555;
+  }
+  if ( (*v6 & 1) != 0 )
+  {
+    if ( RtlGetCurrentServiceSessionId() )
+    {
+      v8 = (unsigned __int8 *)NtCurrentPeb()->SharedData + 554;
+    }
+    LdrpTraceLoadMUIDll((unsigned __int16 *)&v43, *v8);
+  }
+  return v11;
+}

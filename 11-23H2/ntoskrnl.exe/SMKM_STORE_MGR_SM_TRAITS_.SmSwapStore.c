@@ -1,0 +1,33 @@
+/*
+ * XREFs of ?SmSwapStore@?$SMKM_STORE_MGR@USM_TRAITS@@@@SAJPEAU1@PEAU?$SMKM_STORE@USM_TRAITS@@@@W4_SM_STORE_SWAP_OPERATION@@@Z
+ * Callers:
+ *     SmSwapStore
+ * Callees:
+ *     ?SmPerformStoreMaintenance@?$SMKM_STORE_MGR@USM_TRAITS@@@@SAJPEAU1@PEAU?$SMKM_STORE@USM_TRAITS@@@@W4_ST_MAINTENANCE_TYPE@@@Z
+ *     ?SmStSwapStore@?$SMKM_STORE@USM_TRAITS@@@@SAJPEAU1@W4_SM_STORE_SWAP_OPERATION@@@Z
+ */
+
+__int64 __fastcall SMKM_STORE_MGR<SM_TRAITS>::SmSwapStore(__int64 a1, _DWORD *a2, unsigned int a3)
+{
+  __int64 result; // rax
+
+  if ( (*a2 & 0x40000) == 0 )
+  {
+    return 3221225659LL;
+  }
+  if ( a3 > 1
+    || (result = SMKM_STORE_MGR<SM_TRAITS>::SmPerformStoreMaintenance(a1, (__int64)a2, 1), (int)result >= 0)
+    && (a3 || (result = SMKM_STORE_MGR<SM_TRAITS>::SmPerformStoreMaintenance(a1, (__int64)a2, 2), (int)result >= 0)) )
+  {
+    result = SMKM_STORE<SM_TRAITS>::SmStSwapStore((__int64)a2, a3);
+    if ( (int)result >= 0 )
+    {
+      if ( a3 == 2 )
+      {
+        SMKM_STORE_MGR<SM_TRAITS>::SmPerformStoreMaintenance(a1, (__int64)a2, 3);
+      }
+      return 0LL;
+    }
+  }
+  return result;
+}

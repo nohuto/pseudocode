@@ -1,0 +1,14 @@
+/*
+ * XREFs of ?SetSegmentPowerState@VIDMM_PHYSICAL_ADAPTER_PBMM@@UEAAXII_N@Z
+ * Callers:
+ *     ??1VIDMM_LINEAR_POOL@@QEAA@XZ
+ *     ??_EVIDMM_DEVICE_COMMITMENT_INFO@@QEAAPEAXI@Z
+ *     ??_EVIDMM_PROCESS_COMMITMENT_INFO@@QEAAPEAXI@Z
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall VIDMM_PHYSICAL_ADAPTER_PBMM::SetSegmentPowerState(VIDMM_PHYSICAL_ADAPTER_PBMM *this)
+{
+  ;
+}

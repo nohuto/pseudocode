@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?SetIntensity@?$CAmbientLightGeneratedT@VCAmbientLight@@VCLight@@@@QEAAJM@Z
+ * Callers:
+ *     ?ProcessMessage@CGlobalComposition@@EEAAJW4MILCMD@@PEBXIPEAVCChannelContext@@PEAVCResourceTable@@@Z
+ *     ?SetProperty@?$CAmbientLightGeneratedT@VCAmbientLight@@VCLight@@@@MEAAJUDCOMPOSITION_PROPERTY_ID@@W4DCOMPOSITION_EXPRESSION_TYPE@@PEBX@Z
+ * Callees:
+ *     ?InvalidateConsumingAnimationsInternal@CResource@@AEAAXUDCOMPOSITION_PROPERTY_ID@@@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CAmbientLightGeneratedT<CAmbientLight,CLight>::SetIntensity(__int64 a1, float a2)
+{
+  if ( a2 != *(float *)(a1 + 248) )
+  {
+    *(float *)(a1 + 248) = a2;
+    if ( *(_QWORD *)(a1 + 48) )
+    {
+      CResource::InvalidateConsumingAnimationsInternal(a1, 4u);
+    }
+    (*(void (__fastcall **)(__int64, _QWORD, _QWORD))(*(_QWORD *)a1 + 80LL))(a1, 0LL, 0LL);
+  }
+  return 0LL;
+}

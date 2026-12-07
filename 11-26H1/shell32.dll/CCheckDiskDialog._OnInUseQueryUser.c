@@ -1,0 +1,45 @@
+/*
+ * XREFs of ?_OnInUseQueryUser@CCheckDiskDialog@@AEAAJPEAH@Z
+ * Callers:
+ *     ?_Callback@CCheckDiskDialog@@AEAAEW4_FMIFS_PACKET_TYPE@@KPEAX@Z
+ * Callees:
+ *     ?_LaunchTaskDialog@CCheckDiskDialog@@AEAAJPEBU_TASKDIALOGCONFIG@@PEAH11@Z
+ *     __security_check_cookie
+ *     memset_0
+ */
+
+__int64 __fastcall CCheckDiskDialog::_OnInUseQueryUser(HWND *this, int *a2)
+{
+  __int64 result; // rax
+  struct _TASKDIALOGCONFIG v5; // [rsp+30h] [rbp-D0h] BYREF
+  int v6[4]; // [rsp+D0h] [rbp-30h] BYREF
+  WCHAR String[128]; // [rsp+E0h] [rbp-20h] BYREF
+
+  *a2 = 0;
+  GetWindowTextW(this[2], String, 128);
+  memset_0(&v5, 0, sizeof(v5));
+  v5.hwndParent = this[2];
+  v5.hInstance = g_hinst;
+  v5.cbSize = 160;
+  v5.pszWindowTitle = String;
+  v5.pButtons = (const TASKDIALOG_BUTTON *)&unk_180660E58;
+  v5.pszMainInstruction = (PCWSTR)28839;
+  v5.pszContent = (PCWSTR)28840;
+  v5.cButtons = 2;
+  v5.dwCommonButtons = 8;
+  v5.nDefaultButton = 2;
+  v6[0] = 0;
+  result = CCheckDiskDialog::_LaunchTaskDialog((CCheckDiskDialog *)2, &v5, v6, 0LL);
+  if ( (int)result >= 0 )
+  {
+    if ( v6[0] == 6 )
+    {
+      *a2 = 1;
+    }
+    if ( v6[0] == 1003 )
+    {
+      *((_DWORD *)this + 22) = 1;
+    }
+  }
+  return result;
+}

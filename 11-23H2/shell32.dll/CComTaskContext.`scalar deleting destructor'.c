@@ -1,0 +1,17 @@
+/*
+ * XREFs of ??_GCComTaskContext@@UEAAPEAXI@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??3@YAXPEAX_K@Z
+ */
+
+CComTaskContext *__fastcall CComTaskContext::`scalar deleting destructor'(CComTaskContext *this, char a2)
+{
+  *(_QWORD *)this = &CComTaskContext::`vftable';
+  if ( (a2 & 1) != 0 )
+  {
+    operator delete(this);
+  }
+  return this;
+}

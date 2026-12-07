@@ -1,0 +1,49 @@
+/*
+ * XREFs of ?vSrcOpaqCopyS8D24@@YAXPEBEJJPEAEJJJJKKPEAVSURFACE@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0?$SEMOBJ@$0BI@@@QEAA@AEAUGLOBALS@Font@Gre@@@Z
+ *     ?GreGetCurrentThreadCrossSessionCheck@@YAPEAU_GRETHREAD@@XZ
+ *     ?vSrcOpaqCopyS8D24Unsafe@@YAXPEBEJJPEAEJJJJKKPEAVSURFACE@@@Z
+ */
+
+void __fastcall vSrcOpaqCopyS8D24(
+        const unsigned __int8 *a1,
+        int a2,
+        int a3,
+        unsigned __int8 *a4,
+        int a5,
+        int a6,
+        int a7,
+        int a8,
+        unsigned int a9,
+        unsigned int a10,
+        struct SURFACE *a11)
+{
+  __int64 SessionState; // rax
+  __int64 v16; // rbx
+  struct _GRETHREAD *v17; // rax
+  bool v18; // zf
+  __int64 v19; // [rsp+60h] [rbp-18h] BYREF
+
+  SessionState = W32GetSessionState(a1);
+  SEMOBJ<24>::SEMOBJ<24>(&v19, *(_QWORD *)(SessionState + 96) + 4872LL);
+  vSrcOpaqCopyS8D24Unsafe(a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11);
+  v16 = v19;
+  if ( v19 )
+  {
+    EtwTraceGreLockReleaseSemaphore((__int64)L"EUDC2", v19);
+    v17 = GreGetCurrentThreadCrossSessionCheck();
+    if ( v17 )
+    {
+      v18 = (*(_QWORD *)v17 & 0xFFFFFFFFFEFFFFFFuLL) == 0;
+      *(_QWORD *)v17 &= ~0x1000000uLL;
+      if ( v18 )
+      {
+        GrepOnAllLocksReleased();
+      }
+    }
+    GreReleaseSemaphoreExclusiveInternal(v16);
+  }
+}

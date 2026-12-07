@@ -1,0 +1,109 @@
+/*
+ * XREFs of ?v_GetCFDResults@CFilePickerController@@MEAAJPEAPEAUIShellItemArray@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$Shell_Desktop_Picker_Save_Error@AEAJ@FilePickerTelemetryDesktop@@SAXAEAJ@Z
+ *     ?GetOpenDialogResults@CFilePickerController@@AEAAJPEAUIObjectCollection@@@Z
+ *     ?GetSaveDialogResults@CFilePickerController@@AEAAJPEAUIObjectCollection@@@Z
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall CFilePickerController::v_GetCFDResults(CFilePickerController *this, struct IShellItemArray **a2)
+{
+  HRESULT Instance; // eax
+  int SaveDialogResults; // ebx
+  __int64 v6; // rdx
+  int v7; // edx
+  int v8; // edx
+  unsigned __int64 v9; // r9
+  wil::details::in1diag3 *retaddr; // [rsp+38h] [rbp+0h]
+  int v12; // [rsp+50h] [rbp+18h] BYREF
+  struct IObjectCollection *ppv; // [rsp+58h] [rbp+20h] BYREF
+
+  ppv = 0LL;
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppv);
+  Instance = CoCreateInstance(
+               &CLSID_ShellItemArrayAsCollection,
+               0LL,
+               3u,
+               &GUID_5632b1a4_e38a_400a_928a_d4cd63230295,
+               (LPVOID *)&ppv);
+  SaveDialogResults = Instance;
+  if ( Instance < 0 )
+  {
+    v6 = 837LL;
+LABEL_13:
+    v9 = (unsigned int)Instance;
+    goto LABEL_14;
+  }
+  v7 = **((_DWORD **)this + 38);
+  if ( !v7 )
+  {
+    Instance = CFilePickerController::GetOpenDialogResults(this, ppv);
+    SaveDialogResults = Instance;
+    if ( Instance < 0 )
+    {
+      v6 = 842LL;
+      goto LABEL_13;
+    }
+    Instance = (*(__int64 (__fastcall **)(char *))(*((_QWORD *)this + 6) + 168LL))((char *)this + 48);
+    SaveDialogResults = Instance;
+    if ( Instance < 0 )
+    {
+      v6 = 845LL;
+      goto LABEL_13;
+    }
+    goto LABEL_17;
+  }
+  v8 = v7 - 1;
+  if ( !v8 )
+  {
+    SaveDialogResults = CFilePickerController::GetSaveDialogResults(this, ppv);
+    v12 = SaveDialogResults;
+    FilePickerTelemetryDesktop::Shell_Desktop_Picker_Save_Error<long &>(&v12);
+    if ( SaveDialogResults < 0 )
+    {
+      v9 = (unsigned int)SaveDialogResults;
+      v6 = 852LL;
+LABEL_14:
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        v6,
+        (__int64)"shell\\twinui\\picker\\filepickercontroller.cpp",
+        (const char *)v9);
+      goto LABEL_20;
+    }
+    Instance = (*(__int64 (__fastcall **)(char *))(*((_QWORD *)this + 6) + 168LL))((char *)this + 48);
+    SaveDialogResults = Instance;
+    if ( Instance < 0 )
+    {
+      v6 = 855LL;
+      goto LABEL_13;
+    }
+LABEL_17:
+    Instance = ((__int64 (__fastcall *)(struct IObjectCollection *, GUID *, struct IShellItemArray **))ppv->lpVtbl->QueryInterface)(
+                 ppv,
+                 &GUID_b63ea76d_1f85_456f_a19c_48159efa858b,
+                 a2);
+    SaveDialogResults = Instance;
+    if ( Instance >= 0 )
+    {
+      SaveDialogResults = 0;
+      goto LABEL_20;
+    }
+    v6 = 866LL;
+    goto LABEL_13;
+  }
+  if ( v8 != 2 )
+  {
+    goto LABEL_17;
+  }
+  SaveDialogResults = -2147023728;
+LABEL_20:
+  Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&ppv);
+  return (unsigned int)SaveDialogResults;
+}

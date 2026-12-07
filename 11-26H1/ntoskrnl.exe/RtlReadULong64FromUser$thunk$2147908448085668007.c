@@ -1,0 +1,13 @@
+/*
+ * XREFs of RtlReadULong64FromUser$thunk$2147908448085668007
+ * Callers:
+ *     <none>
+ * Callees:
+ *     RtlReadULong64FromUser
+ */
+
+// attributes: thunk
+__int64 __fastcall RtlReadULong64FromUser_thunk_2147908448085668007(__int64 a1)
+{
+  return RtlReadULong64FromUser(a1);
+}

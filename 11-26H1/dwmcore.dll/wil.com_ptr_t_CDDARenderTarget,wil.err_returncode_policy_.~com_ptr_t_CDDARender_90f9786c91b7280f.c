@@ -1,0 +1,36 @@
+/*
+ * XREFs of ??1?$com_ptr_t@VCDDARenderTarget@@Uerr_returncode_policy@wil@@@wil@@QEAA@XZ
+ * Callers:
+ *     ??$destruct_range@V?$com_ptr_t@VCBackdropVisualImage@@Uerr_returncode_policy@wil@@@wil@@@detail@@YAXPEAV?$com_ptr_t@VCBackdropVisualImage@@Uerr_returncode_policy@wil@@@wil@@0@Z
+ *     ??1CCaptureRenderTarget@@MEAA@XZ
+ *     ??1CComposition@@MEAA@XZ
+ *     ??1CDDARenderTarget@@UEAA@XZ
+ *     ??1CDDisplayRenderTarget@@MEAA@XZ
+ *     ??1CLegacyRenderTarget@@MEAA@XZ
+ *     ??1CMagnifierRenderTarget@@EEAA@XZ
+ *     ??1CRemoteRenderTarget@@MEAA@XZ
+ *     ??1CSharedSectionWrapper@@MEAA@XZ
+ *     ?Create@CDDARenderTarget@@SAJPEAUIDXGIOutputDWM@@PEAVCDesktopTree@@AEBVRenderTargetInfo@@AEBVCMonitorTransform@@PEAPEAV1@@Z
+ *     ?CreateOrUpdateBVI@CVisual@@QEAAJAEBVCVisualTreePath@@AEBV?$TMilRect_@MUD2D_RECT_F@@UD3D_RECT_F@@UD2D_POINTANDSIZE_F@@UNotNeeded@RectUniqueness@@@@_NPEA_N@Z
+ *     ?EnsureShapeTree@CShapeVisual@@AEAAJPEAPEAVCShapeTree@@@Z
+ *     ?GenerateNineGridBrush@CProjectedShadow@@AEAAJPEAVCDrawingContext@@PEAVIBitmapResource@@AEBV?$TMilRect_@MUD2D_RECT_F@@UD3D_RECT_F@@UD2D_POINTANDSIZE_F@@UNotNeeded@RectUniqueness@@@@PEAPEAVCNineGridBrush@@@Z
+ *     ?OnInteractionUpdate@CManipulationManager@@IEAAXXZ
+ *     ?RevalidateMCTree@CManipulationContext@@AEAAXPEAUMCCollections@@@Z
+ *     ?s_HoverHittestRequest@CInputManager@@SAHPEBU_HOVER_INPUT_INFO@@@Z
+ * Callees:
+ *     ?InternalRelease@?$CMILCOMBaseWeakRefSource@VCResourceDeleter@@@@IEAAKXZ
+ */
+
+__int64 __fastcall wil::com_ptr_t<CDDARenderTarget,wil::err_returncode_policy>::~com_ptr_t<CDDARenderTarget,wil::err_returncode_policy>(
+        CResource **a1)
+{
+  CResource *v1; // rcx
+  __int64 result; // rax
+
+  v1 = *a1;
+  if ( v1 )
+  {
+    return CMILCOMBaseWeakRefSource<CResourceDeleter>::InternalRelease(v1);
+  }
+  return result;
+}

@@ -1,0 +1,65 @@
+/*
+ * XREFs of ?_OnStateTransition@Edgy@@YAQEAXAEAUtagEDGY_DATA@@W4tagEDGY_STATE@@AEBUtagARC_DATA@1@@Z
+ * Callers:
+ *     ?_OnInput@Edgy@@YA?AUtagSTATE_TRANSITION_DATA@1@AEAUtagEDGY_DATA@@PEAX@Z
+ * Callees:
+ *     ?_AdjustFrameHwnd@Edgy@@YAXQEAXPEAUHWND__@@@Z
+ *     ?_StoreLastUpDataAndPost@Edgy@@YAXAEAUtagEDGY_DATA@@QEAX@Z
+ *     ?Execute@ShellHangDetection@@YAXXZ
+ */
+
+__int64 __fastcall Edgy::_OnStateTransition(__int64 a1, int a2, __int64 a3)
+{
+  __int64 v4; // rbp
+  struct tagEDGY_DATA *v7; // rcx
+  HWND v8; // r8
+  __int64 v9; // rdx
+  Edgy *v10; // rcx
+
+  v4 = *(_QWORD *)(a1 + 224);
+  if ( *(_DWORD *)(a1 + 16) == 1 )
+  {
+    EtwTraceEdgyDetectionStop(*(unsigned int *)(a3 + 8));
+  }
+  if ( a2 )
+  {
+    if ( a2 == 1 )
+    {
+      EtwTraceEdgyDetectionStart();
+      v7 = *(struct tagEDGY_DATA **)a3;
+      *(_QWORD *)(a1 + 184) = *(_QWORD *)(a3 + 16);
+      *(_QWORD *)(a1 + 208) = *(_QWORD *)(a3 + 32);
+      *(_DWORD *)(a1 + 216) = *(_DWORD *)(a3 + 24);
+      *(_QWORD *)(a1 + 192) = *(_QWORD *)(a3 + 40);
+      *(_DWORD *)(a1 + 200) = *(_DWORD *)(a3 + 48);
+      *(_QWORD *)(a1 + 176) = *((_QWORD *)v7 + 8);
+      *(_QWORD *)(a1 + 224) = v7;
+    }
+    else if ( a2 == 2 )
+    {
+      ShellHangDetection::Execute((ShellHangDetection *)a1);
+      v9 = *(_QWORD *)(a3 + 16);
+      v10 = *(Edgy **)a3;
+      if ( *(_DWORD *)(a1 + 16) == 1 )
+      {
+        v9 = *(_QWORD *)(a1 + 184);
+        v10 = *(Edgy **)(a1 + 224);
+      }
+      Edgy::_AdjustFrameHwnd(v10, *(_QWORD *)(v9 + 8), v8);
+    }
+  }
+  else
+  {
+    Edgy::_StoreLastUpDataAndPost((Edgy *)a1, *(struct tagEDGY_DATA **)a3, (void *const)a3);
+    *(_QWORD *)(a1 + 176) = 0LL;
+    *(_QWORD *)(a1 + 184) = 0LL;
+    *(_QWORD *)(a1 + 208) = 0LL;
+    *(_DWORD *)(a1 + 216) = 0;
+    *(_DWORD *)(a1 + 192) = 0;
+    *(_DWORD *)(a1 + 196) = 0;
+    *(_DWORD *)(a1 + 200) = 0;
+    *(_QWORD *)(a1 + 224) = 0LL;
+  }
+  *(_DWORD *)(a1 + 16) = a2;
+  return v4;
+}

@@ -1,0 +1,44 @@
+/*
+ * XREFs of ?GetForCurrentThread@CoreWindow@Core@UI@Windows@@SAPE$AAV1234@XZ
+ * Callers:
+ *     ?OnContainerNavigate@?QIXamlSwitcherWindowInteractionEvents@@XamlAllUpViewController@@UE$AAAXI@Z
+ * Callees:
+ *     ?__abi_ThrowIfFailed@@YAXJ@Z
+ *     ?__abi_winrt_ptr_ctor@@YAPEAXQE$ADVObject@Platform@@@Z
+ *     ?__abi_winrt_ptr_dtor@@YAXQE$ADVObject@Platform@@@Z
+ *     ?__getActivationFactoryByPCWSTR@__winRT@@YAJPEAXAEAVGuid@Platform@@PEAPEAX@Z
+ *     ?GetForCurrentThread@ICoreWindowStatic@Core@UI@Windows@@UE$AAAPE$AAVCoreWindow@234@XZ
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall Windows::UI::Core::CoreWindow::GetForCurrentThread(__int64 a1, __int64 a2, __int64 a3, void **a4)
+{
+  int ActivationFactoryByPCWSTR; // eax
+  CWin32ApplicationView *v5; // rbx
+  CWin32ApplicationView *v6; // rdi
+  __int64 v7; // rbx
+  _DWORD v9[4]; // [rsp+20h] [rbp-10h] BYREF
+  CWin32ApplicationView *v10; // [rsp+40h] [rbp+10h] BYREF
+  CWin32ApplicationView *v11; // [rsp+48h] [rbp+18h]
+
+  v9[0] = 1294176261;
+  v9[1] = 1102134314;
+  v9[2] = 1800610448;
+  v9[3] = -1315713095;
+  v10 = 0LL;
+  ActivationFactoryByPCWSTR = __winRT::__getActivationFactoryByPCWSTR(
+                                L"Windows.UI.Core.CoreWindow",
+                                (struct Platform::Guid *)v9,
+                                (void **)&v10,
+                                a4);
+  __abi_ThrowIfFailed(ActivationFactoryByPCWSTR);
+  v5 = (CWin32ApplicationView *)Windows::UI::Core::ICoreWindowStatic::GetForCurrentThread((__int64)v10);
+  v11 = v5;
+  v6 = (CWin32ApplicationView *)__abi_winrt_ptr_ctor((__int64)v5);
+  v11 = v6;
+  __abi_winrt_ptr_dtor(v5);
+  v7 = __abi_winrt_ptr_ctor((__int64)v6);
+  __abi_winrt_ptr_dtor(v6);
+  __abi_winrt_ptr_dtor(v10);
+  return v7;
+}

@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?bIsZero@EFLOAT@@QEBAHXZ
+ * Callers:
+ *     ?bCalcEscapementP@RFONTOBJ@@QEAAHAEAVEXFORMOBJ@@J@Z
+ *     ?bCalcLayoutUnits@RFONTOBJ@@QEAAHAEAVUDCOBJ@@@Z
+ *     ?bGetNtoD_Win31@@YAHPEAU_FD_XFORM@@PEAUtagLOGFONTW@@AEAVIFIOBJ@@AEAVUDCOBJ@@KQEAU_POINTL@@H@Z
+ *     ?bGetNtoW_Win31@@YAHPEAUMATRIX@@PEAUtagLOGFONTW@@AEAVIFIOBJ@@AEAVUDCOBJ@@KH@Z
+ *     ?bGetNtoWScales@@YAHPEAVEPOINTFL@@AEAVUDCOBJ@@PEAU_FD_XFORM@@AEAVPFEOBJ@@PEAH@Z
+ *     ?bInit@RFONTOBJ@@QEAAHAEAVUDCOBJ@@HKAEBUTag@1@@Z
+ *     ?bOpaqueArea@ESTROBJ@@QEAAHPEAU_POINTFIX@@PEAU_RECTL@@@Z
+ *     ?bRoundRect@@YAHAEAVEPATHOBJ@@AEAVEBOX@@JJ@Z
+ *     ?BuildMapperParameters@@YAXAEAUPARAMETERS@MAPPER@@AEAVUDCOBJ@@_N2@Z
+ *     ?bWorldMatrixInRange@@YAHPEAUMATRIX@@@Z
+ *     ?ComputeEUDCLogfont@RFONTOBJ@@QEAAXPEAU_EUDCLOGFONT@@AEAVUDCOBJ@@@Z
+ *     ?flComputeWtoDAccelFlags@EXFORMOBJ@@SAKPEBUMATRIX@@@Z
+ *     ?GrepAngleArc@@YAHAEAVXDCOBJ@@HHKMM@Z
+ *     ?GrepGetTextExtentW@@YAHAEAVUDCOBJ@@PEAGHPEAUtagSIZE@@IW4EntryPoint@RFONTOBJ@@@Z
+ *     ?lGetQuadrant@@YAJAEAVEPOINTFL@@@Z
+ *     ?vGenWidths@@YAXPEAJ0AEAVEFLOAT@@1JJJJ@Z
+ * Callees:
+ *     <none>
+ */
+
+_BOOL8 __fastcall EFLOAT::bIsZero(EFLOAT *this)
+{
+  return *(float *)this == 0.0;
+}

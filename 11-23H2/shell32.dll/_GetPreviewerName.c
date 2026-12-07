@@ -1,0 +1,71 @@
+/*
+ * XREFs of ?_GetPreviewerName@@YAJAEBU_GUID@@PEAGI@Z
+ * Callers:
+ *     ?Dispatch@CReadingPaneUpdateWorkItem@@UEAAJXZ
+ *     ?OnEvent@CReadingPaneModuleInner@@UEAAXPEAUEvent@DirectUI@@@Z
+ * Callees:
+ *     ?StringCchCatW@@YAJPEAG_KPEBG@Z
+ *     __security_check_cookie
+ *     ResultFromKnownLastError
+ */
+
+__int64 __fastcall _GetPreviewerName(const struct _GUID *a1, unsigned __int16 *a2)
+{
+  __int64 v3; // r8
+  WCHAR *v4; // rcx
+  WCHAR v5; // ax
+  WCHAR *v6; // rax
+  signed int v7; // ebx
+  HKEY hKey; // [rsp+30h] [rbp-1C8h] BYREF
+  OLECHAR sz[40]; // [rsp+40h] [rbp-1B8h] BYREF
+  WCHAR SubKey[168]; // [rsp+90h] [rbp-168h] BYREF
+
+  if ( StringFromGUID2(a1, sz, 39) )
+  {
+    v3 = 167LL;
+    v4 = SubKey;
+    do
+    {
+      if ( v3 == -2147483479 )
+      {
+        break;
+      }
+      v5 = *(WCHAR *)((char *)v4 + (char *)L"Software\\Classes\\CLSID\\" - (char *)SubKey);
+      if ( !v5 )
+      {
+        break;
+      }
+      *v4++ = v5;
+      --v3;
+    }
+    while ( v3 );
+    v6 = v4 - 1;
+    if ( v3 )
+    {
+      v6 = v4;
+    }
+    *v6 = 0;
+    v7 = v3 == 0 ? 0x8007007A : 0;
+    if ( v3 )
+    {
+      v7 = StringCchCatW(SubKey, 167LL, (char *)sz);
+      if ( v7 >= 0 )
+      {
+        if ( RegOpenKeyExW(HKEY_LOCAL_MACHINE, SubKey, 0, 1u, &hKey) )
+        {
+          return (unsigned int)ResultFromKnownLastError();
+        }
+        else
+        {
+          v7 = SHLoadRegUIStringW((__int64)hKey, (__int64)L"DisplayName", (__int64)a2, 200LL);
+          RegCloseKey(hKey);
+        }
+      }
+    }
+  }
+  else
+  {
+    return (unsigned int)-2147467259;
+  }
+  return (unsigned int)v7;
+}

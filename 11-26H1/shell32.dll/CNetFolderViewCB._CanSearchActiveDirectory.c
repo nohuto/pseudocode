@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?_CanSearchActiveDirectory@CNetFolderViewCB@@SAJPEAUIUnknown@@PEAUIShellItemArray@@HPEAH@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?IsOS_OS_DOMAINMEMBER@@YAHXZ
+ */
+
+__int64 __fastcall CNetFolderViewCB::_CanSearchActiveDirectory(
+        struct IUnknown *a1,
+        struct IShellItemArray *a2,
+        __int64 a3,
+        int *a4)
+{
+  *a4 = 2;
+  if ( IsOS_OS_DOMAINMEMBER() && GetEnvironmentVariableW(L"USERDNSDOMAIN", 0LL, 0) )
+  {
+    *a4 = 0;
+  }
+  return 0LL;
+}

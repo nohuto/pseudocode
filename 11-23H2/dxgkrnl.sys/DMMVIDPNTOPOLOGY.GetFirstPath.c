@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?GetFirstPath@DMMVIDPNTOPOLOGY@@QEBAPEAVDMMVIDPNPRESENTPATH@@XZ
+ * Callers:
+ *     _BmlLogDiagnosticsPacket
+ * Callees:
+ *     <none>
+ */
+
+struct DMMVIDPNPRESENTPATH *__fastcall DMMVIDPNTOPOLOGY::GetFirstPath(DMMVIDPNTOPOLOGY *this)
+{
+  _QWORD *v1; // rcx
+
+  v1 = (_QWORD *)((char *)this + 24);
+  if ( (_QWORD *)*v1 == v1 )
+  {
+    return 0LL;
+  }
+  else
+  {
+    return (struct DMMVIDPNPRESENTPATH *)(*v1 - 8LL);
+  }
+}

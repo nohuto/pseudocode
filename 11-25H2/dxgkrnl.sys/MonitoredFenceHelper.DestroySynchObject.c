@@ -1,0 +1,20 @@
+/*
+ * XREFs of ?DestroySynchObject@MonitoredFenceHelper@@AEAAXXZ
+ * Callers:
+ *     ??1WorkloadInstancePair@DXGTRACKEDWORKLOAD@@QEAA@XZ
+ *     ?Update@MonitoredFenceHelper@@QEAAJPEAVDXGDEVICE@@_K1@Z
+ * Callees:
+ *     ??_GDXGDEVICESYNCOBJECT@@QEAAPEAXI@Z
+ */
+
+void __fastcall MonitoredFenceHelper::DestroySynchObject(MonitoredFenceHelper *this)
+{
+  DXGDEVICESYNCOBJECT *v2; // rcx
+
+  v2 = (DXGDEVICESYNCOBJECT *)*((_QWORD *)this + 4);
+  if ( v2 )
+  {
+    DXGDEVICESYNCOBJECT::`scalar deleting destructor'(v2);
+    *((_QWORD *)this + 4) = 0LL;
+  }
+}

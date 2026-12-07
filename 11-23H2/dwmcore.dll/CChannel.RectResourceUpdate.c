@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?RectResourceUpdate@CChannel@@UEAAJIAEBUMilRectF@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0CChannelLock@CChannel@@QEAA@PEAV1@@Z
+ *     ??1CChannelLock@CChannel@@QEAA@XZ
+ *     ?CheckHandle@CChannel@@AEAAXIW4MIL_RESOURCE_TYPE@@@Z
+ *     ?SendCommand@CChannel@@QEAAJPEAXI@Z
+ */
+
+__int64 __fastcall CChannel::RectResourceUpdate(CChannel *this, unsigned int a2, const struct MilRectF *a3)
+{
+  __int128 v6; // xmm0
+  unsigned int v7; // ebx
+  _BYTE v9[16]; // [rsp+20h] [rbp-38h] BYREF
+  int v10; // [rsp+30h] [rbp-28h] BYREF
+  _OWORD v11[2]; // [rsp+34h] [rbp-24h]
+
+  CChannel::CChannelLock::CChannelLock((CChannel::CChannelLock *)v9, this);
+  CChannel::CheckHandle((__int64)this, a2, 140);
+  v10 = 324;
+  v11[0] = 0LL;
+  v6 = *(_OWORD *)a3;
+  LODWORD(v11[0]) = a2;
+  *(_OWORD *)((char *)v11 + 4) = v6;
+  v7 = CChannel::SendCommand(this, &v10, 0x18u);
+  CChannel::CChannelLock::~CChannelLock((CChannel::CChannelLock *)v9);
+  return v7;
+}

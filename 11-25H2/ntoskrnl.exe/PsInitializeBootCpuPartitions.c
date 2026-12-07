@@ -1,0 +1,211 @@
+/*
+ * XREFs of PsInitializeBootCpuPartitions
+ * Callers:
+ *     Phase1InitializationDiscard
+ * Callees:
+ *     ExAllocatePool2
+ *     ExFreePoolWithTag
+ *     KeIsEmptyAffinityEx
+ *     KeOrAffinityEx2
+ *     memmove
+ *     memset_0
+ *     ObfDereferenceObjectWithTag
+ *     PsCpuPartitionMoveCpus
+ *     PsCreateCpuPartition
+ *     PspCopyNodeRelativeMaskToAffinityEx
+ *     RtlInitUnicodeString
+ *     RtlUnicodeStringToInteger
+ *     ZwClose
+ *     ZwEnumerateKey
+ *     ZwEnumerateValueKey
+ *     ZwOpenKey
+ */
+
+__int64 PsInitializeBootCpuPartitions()
+{
+  char *Pool2; // rax
+  char *v1; // rdi
+  NTSTATUS v2; // ebx
+  struct _KAFFINITY_EX *v3; // r13
+  _WORD *v4; // rsi
+  NTSTATUS v5; // eax
+  ULONG v6; // r14d
+  NTSTATUS v7; // eax
+  ULONG v8; // ebx
+  ULONG i; // edx
+  unsigned int v10; // eax
+  size_t v11; // r8
+  NTSTATUS v12; // eax
+  HANDLE KeyHandle; // [rsp+40h] [rbp-79h] BYREF
+  OBJECT_ATTRIBUTES ObjectAttributes; // [rsp+48h] [rbp-71h] BYREF
+  PVOID Object; // [rsp+78h] [rbp-41h] BYREF
+  UNICODE_STRING String; // [rsp+80h] [rbp-39h] BYREF
+  _QWORD v18[2]; // [rsp+90h] [rbp-29h] BYREF
+  _QWORD v19[2]; // [rsp+A0h] [rbp-19h] BYREF
+  _DWORD v20[2]; // [rsp+B0h] [rbp-9h] BYREF
+  char *v21; // [rsp+B8h] [rbp-1h]
+  UNICODE_STRING DestinationString; // [rsp+C0h] [rbp+7h] BYREF
+  ULONG ResultLength; // [rsp+120h] [rbp+67h] BYREF
+  ULONG Value; // [rsp+128h] [rbp+6Fh] BYREF
+  HANDLE v25; // [rsp+130h] [rbp+77h] BYREF
+  HANDLE Handle; // [rsp+138h] [rbp+7Fh] BYREF
+
+  v18[0] = 11665584LL;
+  Object = 0LL;
+  Value = 0;
+  v18[1] = L"\\Registry\\Machine\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel\\CPU Partitions";
+  ResultLength = 0;
+  v19[1] = L"Masks";
+  String = 0LL;
+  v20[1] = 0;
+  memset(&ObjectAttributes, 0, 44);
+  v19[0] = 786442LL;
+  KeyHandle = 0LL;
+  DestinationString = 0LL;
+  Handle = 0LL;
+  v25 = 0LL;
+  Pool2 = (char *)ExAllocatePool2(POOL_FLAG_NON_PAGED, 0x640uLL, 'PpsP');
+  v1 = Pool2;
+  if ( !Pool2 )
+  {
+    v2 = STATUS_INSUFFICIENT_RESOURCES;
+    goto LABEL_28;
+  }
+  v3 = (struct _KAFFINITY_EX *)(Pool2 + 536);
+  *((_QWORD *)Pool2 + 67) = 2097153LL;
+  memset_0(Pool2 + 544, 0, 0x100uLL);
+  v4 = v1 + 800;
+  *((_QWORD *)v1 + 100) = 2097153LL;
+  memset_0(v1 + 808, 0, 0x100uLL);
+  v20[0] = 256;
+  ObjectAttributes.ObjectName = (PUNICODE_STRING)v18;
+  v21 = v1;
+  ObjectAttributes.Length = 48;
+  ObjectAttributes.RootDirectory = 0LL;
+  *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+  ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE;
+  v5 = ZwOpenKey(&KeyHandle, KEY_ENUMERATE_SUB_KEYS, &ObjectAttributes);
+  if ( v5 >= 0 )
+  {
+    v6 = 0;
+    while ( 1 )
+    {
+      do
+      {
+        while ( 1 )
+        {
+          do
+          {
+            v7 = ZwEnumerateKey(KeyHandle, v6, KeyBasicInformation, v1 + 1064, 0x216u, &ResultLength);
+            if ( v7 == STATUS_NO_MORE_ENTRIES )
+            {
+              v2 = 0;
+              goto LABEL_27;
+            }
+            ++v6;
+          }
+          while ( v7 < 0 );
+          *(_WORD *)&v1[2 * ((unsigned __int64)*((unsigned int *)v1 + 269) >> 1) + 1080] = 0;
+          RtlInitUnicodeString(&DestinationString, (PCWSTR)v1 + 540);
+          ObjectAttributes.RootDirectory = KeyHandle;
+          ObjectAttributes.Length = 48;
+          ObjectAttributes.ObjectName = &DestinationString;
+          ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE;
+          *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+          v2 = ZwOpenKey(&Handle, KEY_ENUMERATE_SUB_KEYS, &ObjectAttributes);
+          if ( v2 < 0 )
+          {
+            goto LABEL_27;
+          }
+          ObjectAttributes.RootDirectory = Handle;
+          ObjectAttributes.Length = 48;
+          ObjectAttributes.ObjectName = (PUNICODE_STRING)v19;
+          ObjectAttributes.Attributes = OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE;
+          *(_OWORD *)&ObjectAttributes.SecurityDescriptor = 0LL;
+          v2 = ZwOpenKey(&v25, KEY_QUERY_VALUE, &ObjectAttributes);
+          if ( v2 < 0 )
+          {
+            goto LABEL_27;
+          }
+          v8 = 0;
+          for ( i = 0; ; i = v8 )
+          {
+            v12 = ZwEnumerateValueKey(v25, i, KeyValueFullInformation, v1 + 256, 0x118u, &ResultLength);
+            if ( v12 == STATUS_NO_MORE_ENTRIES )
+            {
+              break;
+            }
+            ++v8;
+            if ( v12 >= 0 )
+            {
+              *(_DWORD *)(&String.MaximumLength + 1) = 0;
+              String.Buffer = (wchar_t *)(v1 + 276);
+              String.Length = *((_WORD *)v1 + 136);
+              String.MaximumLength = String.Length;
+              if ( RtlUnicodeStringToInteger(&String, 0xAu, &Value) >= 0 )
+              {
+                memset_0(v1, 0, 0x100uLL);
+                v10 = *((_DWORD *)v1 + 67);
+                v11 = 256LL;
+                if ( v10 <= 0x100 )
+                {
+                  v11 = v10;
+                }
+                memmove(v1, &v1[*((unsigned int *)v1 + 66) + 256], v11);
+                PspCopyNodeRelativeMaskToAffinityEx(Value, (__int64)v20, &v3->Count);
+                KeOrAffinityEx2((struct _KAFFINITY_EX *)(v1 + 800), v3, (struct _KAFFINITY_EX *)(v1 + 800));
+              }
+            }
+          }
+          if ( !(unsigned int)KeIsEmptyAffinityEx((unsigned __int16 *)v1 + 400) )
+          {
+            break;
+          }
+LABEL_25:
+          ZwClose(Handle);
+          Handle = 0LL;
+          ZwClose(v25);
+          v25 = 0LL;
+        }
+        ObjectAttributes.RootDirectory = (HANDLE)PspCpuPartitionDirectoryHandle;
+        ObjectAttributes.ObjectName = &DestinationString;
+        ObjectAttributes.SecurityDescriptor = (PVOID)PsCpuPartitionDefaultSd;
+        ObjectAttributes.Length = 48;
+        ObjectAttributes.Attributes = OBJ_PERMANENT|OBJ_CASE_INSENSITIVE|OBJ_KERNEL_HANDLE;
+        ObjectAttributes.SecurityQualityOfService = 0LL;
+      }
+      while ( (int)PsCreateCpuPartition((__int64)&ObjectAttributes, 917511, 0, 1, PspSystemCpuPartition, &Object, 0LL) < 0 );
+      if ( (int)PsCpuPartitionMoveCpus(
+                  (__int64 *)Object,
+                  (__int64 *)PspSystemCpuPartition,
+                  (struct _KAFFINITY_EX *)(v1 + 800)) >= 0 )
+      {
+        memset_0(v1 + 808, 0, 8LL * (unsigned __int16)*v4);
+        *v4 = 1;
+        goto LABEL_25;
+      }
+      ObfDereferenceObjectWithTag(Object, 'tlfD');
+    }
+  }
+  v2 = 0;
+  if ( v5 != STATUS_OBJECT_NAME_NOT_FOUND )
+  {
+    v2 = v5;
+  }
+LABEL_27:
+  ExFreePoolWithTag(v1, 0);
+LABEL_28:
+  if ( v25 )
+  {
+    ZwClose(v25);
+  }
+  if ( Handle )
+  {
+    ZwClose(Handle);
+  }
+  if ( KeyHandle )
+  {
+    ZwClose(KeyHandle);
+  }
+  return (unsigned int)v2;
+}

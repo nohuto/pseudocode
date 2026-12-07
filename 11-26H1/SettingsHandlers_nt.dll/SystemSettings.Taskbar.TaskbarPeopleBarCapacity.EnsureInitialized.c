@@ -1,0 +1,90 @@
+/*
+ * XREFs of ?EnsureInitialized@TaskbarPeopleBarCapacity@Taskbar@SystemSettings@@AEAAJXZ
+ * Callers:
+ *     ?GetPossibleValues@TaskbarPeopleBarCapacity@Taskbar@SystemSettings@@UEAAJPEAPEAUIInspectable@@@Z
+ *     ?GetValue@TaskbarPeopleBarCapacity@Taskbar@SystemSettings@@UEAAJPEAPEAUIInspectable@@@Z
+ *     ?SetValue@TaskbarPeopleBarCapacity@Taskbar@SystemSettings@@UEAAJPEAUIPropertyValue@Foundation@Windows@@@Z
+ * Callees:
+ *     ?_Free@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAXXZ
+ *     ?_Initialize@?$NativeString@V?$CoTaskMemPolicy@G@Internal@Windows@@@Internal@Windows@@AEAAJPEBG_K@Z
+ *     ?ConvertUINTToString@TaskbarPeopleBarCapacity@Taskbar@SystemSettings@@AEAAJIPEAPEAUHSTRING__@@@Z
+ *     ?GetResourceStringById@DataModel@SystemSettings@@YAJPEBGPEAPEAG@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall SystemSettings::Taskbar::TaskbarPeopleBarCapacity::EnsureInitialized(
+        SystemSettings::Taskbar::TaskbarPeopleBarCapacity *this)
+{
+  unsigned int i; // edi
+  unsigned __int16 **v3; // r8
+  int ResourceStringById; // eax
+  unsigned int v5; // ebx
+  SystemSettings::Taskbar::TaskbarPeopleBarCapacity *v7; // rcx
+  int v8; // eax
+  char *StringRawBuffer; // rax
+  __int64 v10; // rdx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  HSTRING string; // [rsp+30h] [rbp+8h] BYREF
+
+  if ( !*((_BYTE *)this + 504) )
+  {
+    for ( i = 0; i <= 0xA; ++i )
+    {
+      if ( i )
+      {
+        string = 0LL;
+        WindowsDeleteString(0LL);
+        string = 0LL;
+        v8 = SystemSettings::Taskbar::TaskbarPeopleBarCapacity::ConvertUINTToString(v7, i, &string);
+        v5 = v8;
+        if ( v8 < 0 )
+        {
+          v10 = 567LL;
+LABEL_14:
+          wil::details::in1diag3::Return_Hr(
+            retaddr,
+            v10,
+            (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\taskbar\\lib\\settings.cpp",
+            (const char *)(unsigned int)v8);
+          WindowsDeleteString(string);
+          return v5;
+        }
+        StringRawBuffer = (char *)WindowsGetStringRawBuffer(string, 0LL);
+        v8 = Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Initialize(
+               (__int64)this + 24 * i + 240,
+               StringRawBuffer,
+               0xFFFFFFFFFFFFFFFFuLL);
+        v5 = v8;
+        if ( v8 < 0 )
+        {
+          v10 = 568LL;
+          goto LABEL_14;
+        }
+        WindowsDeleteString(string);
+      }
+      else
+      {
+        Windows::Internal::NativeString<Windows::Internal::CoTaskMemPolicy<unsigned short>>::_Free((__int64)this + 240);
+        *((_QWORD *)this + 31) = -1LL;
+        *((_QWORD *)this + 32) = -1LL;
+        ResourceStringById = SystemSettings::DataModel::GetResourceStringById(
+                               L"SystemSettings_Taskbar_PeopleBarCapacity_0",
+                               (char **)this + 30,
+                               v3);
+        v5 = ResourceStringById;
+        if ( ResourceStringById < 0 )
+        {
+          wil::details::in1diag3::Return_Hr(
+            retaddr,
+            562LL,
+            (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\taskbar\\lib\\settings.cpp",
+            (const char *)(unsigned int)ResourceStringById);
+          return v5;
+        }
+      }
+    }
+    *((_BYTE *)this + 504) = 1;
+  }
+  return 0LL;
+}

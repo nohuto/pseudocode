@@ -1,0 +1,123 @@
+/*
+ * XREFs of ?CompareIDs@CResultsFolder@@UEAAJ_JPEFBU_ITEMIDLIST_RELATIVE@@1@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?_GetFolderIndex@CResultsFolder@@CAIPEFBU_ITEMID_CHILD@@@Z
+ *     ?_GetPidlVersion@CResultsFolder@@CAIPEFBU_ITEMID_CHILD@@@Z
+ *     ?CompareIDsImpl@@YAJPEAUIShellFolder2@@_JPEFBU_ITEMIDLIST_RELATIVE@@2@Z
+ *     ?QueryFolderInterface@CResultsFolder@@UEAAJKAEBU_GUID@@PEAPEAX@Z
+ *     ?SHILCloneFirst@@YAJPEFBU_ITEMIDLIST_RELATIVE@@PEAPEAU_ITEMID_CHILD@@@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ *     ILExpungeRemovedHiddenIDs
+ *     ILRemoveHiddenID
+ */
+
+__int64 __fastcall CResultsFolder::CompareIDs(
+        unsigned __int64 this,
+        __int64 a2,
+        const ITEMIDLIST *a3,
+        const ITEMIDLIST *a4)
+{
+  unsigned __int16 v4; // si
+  __int64 v9; // r13
+  unsigned int FolderIndex; // ebp
+  int v11; // edx
+  unsigned __int16 v12; // cx
+  int v13; // ebx
+  int v14; // eax
+  LPITEMIDLIST v15; // rdi
+  LPITEMIDLIST v16; // rbp
+  int PidlVersion; // edi
+  int v18; // eax
+  int v19; // edi
+  LPITEMIDLIST v21; // [rsp+30h] [rbp-68h] BYREF
+  LPITEMIDLIST pidl; // [rsp+38h] [rbp-60h] BYREF
+  void *v23; // [rsp+40h] [rbp-58h] BYREF
+
+  v4 = -1;
+  v9 = a2 & 0x10000000;
+  if ( (a2 & 0x10000000) != 0 )
+  {
+    FolderIndex = CResultsFolder::_GetFolderIndex(a3);
+    v11 = FolderIndex - CResultsFolder::_GetFolderIndex(a4);
+    if ( v11 >= 0 )
+    {
+      v12 = v11 > 0;
+    }
+    else
+    {
+      v12 = -1;
+    }
+    v13 = v12;
+    if ( v12 )
+    {
+      return (unsigned int)v13;
+    }
+    v23 = 0LL;
+    v13 = CResultsFolder::QueryFolderInterface(
+            (CResultsFolder *)(this + 32),
+            FolderIndex,
+            &GUID_000214e6_0000_0000_c000_000000000046,
+            &v23);
+    if ( v13 >= 0 )
+    {
+      v21 = 0LL;
+      v13 = SHILCloneFirst(a3, (struct _ITEMID_CHILD **)&v21);
+      if ( v13 >= 0 )
+      {
+        pidl = 0LL;
+        v14 = SHILCloneFirst(a4, (struct _ITEMID_CHILD **)&pidl);
+        v15 = v21;
+        v13 = v14;
+        if ( v14 >= 0 )
+        {
+          if ( (unsigned int)ILRemoveHiddenID(v21, -1091633138) )
+          {
+            ILExpungeRemovedHiddenIDs(v15);
+          }
+          v16 = pidl;
+          if ( (unsigned int)ILRemoveHiddenID(pidl, -1091633138) )
+          {
+            ILExpungeRemovedHiddenIDs(v16);
+          }
+          v13 = (*(__int64 (__fastcall **)(void *, __int64, LPITEMIDLIST, LPITEMIDLIST))(*(_QWORD *)v23 + 56LL))(
+                  v23,
+                  a2,
+                  v15,
+                  v16);
+          ILFree(v16);
+        }
+        ILFree(v15);
+      }
+      (*(void (__fastcall **)(void *))(*(_QWORD *)v23 + 16LL))(v23);
+    }
+  }
+  else
+  {
+    v13 = CompareIDsImpl(
+            (struct IShellFolder2 *)(this & -(__int64)(this != 32)),
+            a2,
+            (const struct _ITEMIDLIST_RELATIVE *)a3,
+            (const struct _ITEMIDLIST_RELATIVE *)a4);
+  }
+  if ( !v13 && (a2 & 0x80000000) != 0 && !v9 )
+  {
+    PidlVersion = CResultsFolder::_GetPidlVersion(a3);
+    v18 = CResultsFolder::_GetPidlVersion(a4);
+    if ( PidlVersion )
+    {
+      if ( v18 )
+      {
+        v19 = PidlVersion - v18;
+        if ( v19 >= 0 )
+        {
+          return v19 > 0;
+        }
+        return v4;
+      }
+    }
+  }
+  return (unsigned int)v13;
+}

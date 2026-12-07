@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?_SetText@CDragVisual@@AEAAXPEBG@Z
+ * Callers:
+ *     ?SetAppLayout@CDragVisual@@UEAAJPEAUIAppLayout@@PEAUtagRECT@@@Z
+ * Callees:
+ *     __security_check_cookie
+ *     McGenEventWrite_EventWriteTransfer
+ */
+
+void __fastcall CDragVisual::_SetText(HWND *this, const unsigned __int16 *a2)
+{
+  __int64 v3; // r8
+  _EVENT_DATA_DESCRIPTOR v4; // [rsp+30h] [rbp-28h] BYREF
+
+  SetWindowTextW(this[19], a2);
+  if ( *((_BYTE *)this + 272) )
+  {
+    if ( (Microsoft_Windows_Immersive_ShellEnableBits & 8) != 0 )
+    {
+      McGenEventWrite_EventWriteTransfer(MICROSOFT_TWINUI_PUBLISHER_Context, &DragVisual_AppChange_Info, v3, 1u, &v4);
+    }
+  }
+}

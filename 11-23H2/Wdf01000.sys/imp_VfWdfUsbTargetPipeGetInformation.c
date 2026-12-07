@@ -1,0 +1,15 @@
+/*
+ * XREFs of imp_VfWdfUsbTargetPipeGetInformation
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall_nop
+ */
+
+void __fastcall imp_VfWdfUsbTargetPipeGetInformation(
+        _WDF_DRIVER_GLOBALS *DriverGlobals,
+        WDFUSBPIPE__ *Pipe,
+        _WDF_USB_PIPE_INFORMATION *PipeInformation)
+{
+  WdfVersion.Functions.pfnWdfUsbTargetPipeGetInformation(DriverGlobals, Pipe, PipeInformation);
+}

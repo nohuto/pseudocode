@@ -1,0 +1,18 @@
+/*
+ * XREFs of ?UnPairAndRelease@DXGCOMPOSITIONSURFACEPROXY@@UEAAXXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?CloseSelfHandle@DXGCOMPOSITIONSURFACEPROXY@@IEAAJXZ
+ *     ?Release@DXGCOMPOSITIONSURFACEPROXY@@QEAAJXZ
+ *     ?SendUnPairAndRelease@DXGCOMPOSITIONSURFACEPROXY@@IEAAJXZ
+ */
+
+void __fastcall DXGCOMPOSITIONSURFACEPROXY::UnPairAndRelease(DXGCOMPOSITIONSURFACEPROXY *this, __int64 a2)
+{
+  __int64 v3; // rdx
+
+  DXGCOMPOSITIONSURFACEPROXY::SendUnPairAndRelease(this, a2);
+  DXGCOMPOSITIONSURFACEPROXY::CloseSelfHandle(this, v3);
+  DXGCOMPOSITIONSURFACEPROXY::Release(this);
+}

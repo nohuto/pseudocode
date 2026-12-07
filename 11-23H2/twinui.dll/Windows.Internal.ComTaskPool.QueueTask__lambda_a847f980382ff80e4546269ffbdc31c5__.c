@@ -1,0 +1,40 @@
+/*
+ * XREFs of ??$QueueTask@V_lambda_a847f980382ff80e4546269ffbdc31c5_@@@ComTaskPool@Internal@Windows@@SAJW4TaskApartment@12@W4TaskOptions@12@K$$QEAV_lambda_a847f980382ff80e4546269ffbdc31c5_@@@Z
+ * Callers:
+ *     ?CancelPendingComTaskPoolTasks@@YAXK_N@Z
+ * Callees:
+ *     ??0?$RuntimeClass@U?$RuntimeClassFlags@$01@WRL@Microsoft@@UIComPoolTask@Internal@Windows@@@WRL@Microsoft@@QEAA@XZ
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall Windows::Internal::ComTaskPool::QueueTask<_lambda_a847f980382ff80e4546269ffbdc31c5_>(
+        __int64 a1,
+        unsigned int a2,
+        unsigned int a3,
+        _QWORD *a4)
+{
+  _QWORD *v7; // rax
+  _QWORD *v8; // rbx
+  unsigned int v9; // edi
+
+  v7 = operator new(0x18uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v8 = v7;
+  if ( v7 )
+  {
+    Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,Windows::Internal::IComPoolTask>((__int64)v7);
+    v8[2] = *a4;
+    *v8 = &Windows::Internal::ComTaskPool::CTaskWrapper<_lambda_a847f980382ff80e4546269ffbdc31c5_>::`vftable';
+  }
+  else
+  {
+    v8 = 0LL;
+  }
+  v9 = SHTaskPoolQueueTask(3LL, a2, a3, 0LL, (__int64)v8, 0LL);
+  if ( v8 )
+  {
+    (*(void (__fastcall **)(_QWORD *))(*v8 + 16LL))(v8);
+  }
+  return v9;
+}

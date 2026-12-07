@@ -1,0 +1,40 @@
+/*
+ * XREFs of ?_HandleKeyDown@CListViewHost@@AEAAXPEBUtagLVKEYDOWN@@@Z
+ * Callers:
+ *     ?_OnLVNotify@CListViewHost@@AEAA_JPEAUtagNMLISTVIEW@@@Z
+ * Callees:
+ *     ?QueryInterface@CDefView@@UEAAJAEBU_GUID@@PEAPEAX@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=2
+void __fastcall CListViewHost::_HandleKeyDown(CListViewHost *this, const struct tagLVKEYDOWN *a2)
+{
+  CDefView *v3; // r9
+  void *v4; // rcx
+  HRESULT (__fastcall *v5)(CDefView *, const struct _GUID *, void **); // rax
+  int v6; // eax
+  void *v7; // [rsp+20h] [rbp-18h] BYREF
+
+  v3 = (CDefView *)*((_QWORD *)this + 19);
+  v4 = 0LL;
+  v7 = 0LL;
+  if ( v3 )
+  {
+    v5 = **(HRESULT (__fastcall ***)(CDefView *, const struct _GUID *, void **))v3;
+    v6 = v5 == CDefView::QueryInterface
+       ? CDefView::QueryInterface(v3, &GUID_ca9a60fb_ec04_4b21_ae64_e8271f479bec, &v7)
+       : v5(v3, &GUID_ca9a60fb_ec04_4b21_ae64_e8271f479bec, &v7);
+    v4 = v7;
+    if ( v6 >= 0 )
+    {
+      (*(void (__fastcall **)(void *, _QWORD))(*(_QWORD *)v7 + 160LL))(v7, a2->wVKey);
+      v4 = v7;
+    }
+  }
+  if ( v4 )
+  {
+    (*(void (__fastcall **)(void *))(*(_QWORD *)v4 + 16LL))(v4);
+  }
+}

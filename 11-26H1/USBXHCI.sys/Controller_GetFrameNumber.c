@@ -1,0 +1,66 @@
+/*
+ * XREFs of Controller_GetFrameNumber
+ * Callers:
+ *     Controller_CheckForFrameOverlowEventFromIsr
+ *     Controller_DetectFrameMicroframeBoundary
+ *     Controller_TranslateFrameNumberToQpcValue
+ *     Isoch_ProcessTransferRingEmptyEvent
+ * Callees:
+ *     WPP_RECORDER_SF_D
+ */
+
+__int64 __fastcall Controller_GetFrameNumber(__int64 a1, int a2, unsigned int *a3, int *a4)
+{
+  signed __int64 v7; // rdx
+  unsigned int v8; // ebx
+  unsigned int v9; // ebx
+  unsigned int v10; // r8d
+  unsigned __int64 v11; // rax
+  unsigned __int64 v12; // rtt
+  int v13; // ecx
+  __int16 v14; // bx
+  unsigned int v15; // eax
+  unsigned int v16; // ebx
+
+  v7 = (signed __int64)(SharedUserData.TickCountQuad * *(unsigned int *)(a1 + 844)) / 10000;
+  v8 = a2 + **(_DWORD **)(*(_QWORD *)(a1 + 88) + 40LL);
+  if ( a4 )
+  {
+    *a4 = v8 & 7;
+  }
+  v9 = v8 >> 3;
+  v10 = v9 & 0x7FF;
+  if ( a3 )
+  {
+    *a3 = v10;
+  }
+  _m_prefetchw((const void *)(a1 + 832));
+  v11 = *(_QWORD *)(a1 + 832);
+  do
+  {
+    v12 = v11;
+    v11 = _InterlockedCompareExchange64((volatile signed __int64 *)(a1 + 832), v11, v11);
+  }
+  while ( v12 != v11 );
+  v13 = ((_DWORD)v11 << 11) - (v11 >> 21) + v7;
+  v14 = (((_WORD)v11 << 11) - (v11 >> 21) + v7) ^ v9;
+  v15 = (((_WORD)v11 << 11) - (unsigned __int16)(v11 >> 21) + (_WORD)v7) & 0x7FF;
+  v16 = v13 ^ v14 & 0x7FF;
+  if ( v15 < v10 )
+  {
+    if ( v10 - v15 > 0x400 )
+    {
+      v16 -= 2048;
+    }
+  }
+  else if ( v15 - v10 > 0x400 )
+  {
+    v16 += 2048;
+  }
+  _InterlockedExchange64((volatile __int64 *)(a1 + 832), ((unsigned __int64)v16 >> 11) | ((v7 - (v16 & 0x7FF)) << 21));
+  if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED && WPP_GLOBAL_Control->AutoLogVerboseEnabled )
+  {
+    WPP_RECORDER_SF_D(*(PVOID *)(a1 + 72), 5u, 4u, 0xD9u, (LPGUID)&WPP_718a992ea4b836d485a9fdb068624f6e_Traceguids, v16);
+  }
+  return v16;
+}

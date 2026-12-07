@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?UnregisterInputUsage@WindowManagementEvents@@UEAAJPEAUIWindowManagementInputUsageEvents@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIViewEventDispatcher@ViewManagerInterop@Shell@Internal@Windows@@@WRL@Microsoft@@IEAAKXZ
+ */
+
+__int64 __fastcall WindowManagementEvents::UnregisterInputUsage(
+        WindowManagementEvents *this,
+        struct IWindowManagementInputUsageEvents *a2)
+{
+  __int64 *v2; // rcx
+
+  v2 = (__int64 *)((char *)this + 96);
+  if ( (struct IWindowManagementInputUsageEvents *)*v2 != a2 )
+  {
+    return 2147500037LL;
+  }
+  Microsoft::WRL::ComPtr<Windows::Internal::Shell::ViewManagerInterop::IViewEventDispatcher>::InternalRelease(v2);
+  return 0LL;
+}

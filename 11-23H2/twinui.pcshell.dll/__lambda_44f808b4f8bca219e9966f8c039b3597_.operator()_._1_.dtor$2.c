@@ -1,0 +1,12 @@
+/*
+ * XREFs of __lambda_44f808b4f8bca219e9966f8c039b3597_::operator()_::_1_::dtor$2
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$ComPtr@UIShellRotationManager@@@WRL@Microsoft@@QEAA@XZ
+ */
+
+void __fastcall _lambda_44f808b4f8bca219e9966f8c039b3597_::operator()_::_1_::dtor_2(__int64 a1, __int64 a2)
+{
+  Microsoft::WRL::ComPtr<IShellRotationManager>::~ComPtr<IShellRotationManager>((__int64 *)(a2 + 40));
+}

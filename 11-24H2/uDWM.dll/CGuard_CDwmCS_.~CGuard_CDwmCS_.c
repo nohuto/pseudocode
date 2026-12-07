@@ -1,0 +1,165 @@
+/*
+ * XREFs of ??1?$CGuard@VCDwmCS@@@@QEAA@XZ
+ * Callers:
+ *     ??1CContactManager@@QEAA@XZ
+ *     ?_AddProjectionBorderForAllDisplays@CCaptureManager@@AEAAJPEAUCAPTURE_DISPLAY_MAP_ENTRY@1@@Z
+ *     ?_AddProjectionBorderForDisplay@CCaptureManager@@AEAAJPEAUHMONITOR__@@PEAUCAPTURE_DISPLAY_MAP_ENTRY@1@@Z
+ *     ?_GetCapturedItemRootVisual@CCaptureManager@@AEAAJPEAUHWND__@@PEAPEAVCVisualProxy@@PEAPEAVCapturedWindowRepresentation@@1@Z
+ *     ?_GetHostWindowHandle@CCaptureManager@@AEAAJPEAUHWND__@@PEAPEAU2@@Z
+ *     ?_GetProxyWindowHandle@CCaptureManager@@AEAAJPEAUHWND__@@PEAPEAU2@@Z
+ *     ?_GetWindowRootVisual@CCaptureManager@@AEAAJPEAUHWND__@@_NPEAPEAVCVisualProxy@@@Z
+ *     ?_RemoveVisuals@CCaptureManager@@AEAAXAEAV?$vector@V?$ComPtr@VCProjectionBorderVisualShim@@@WRL@Microsoft@@V?$allocator@V?$ComPtr@VCProjectionBorderVisualShim@@@WRL@Microsoft@@@std@@@std@@@Z
+ *     ?_SendBoundsToCaptureControllerFromWindow@CCaptureManager@@AEAAJPEAUHWND__@@_NPEAVCCaptureControllerProxy@@@Z
+ *     ?_SetProjectionBorderForWindow@CCaptureManager@@AEAAJPEAUHWND__@@_N@Z
+ *     ?_SetScreenCaptureForWindow@CCaptureManager@@AEAAJPEAUHWND__@@_N@Z
+ *     ?_UpdateCaptureControllerContentOffsetFromWindow@CCaptureManager@@AEAAJPEAUHWND__@@PEAVCCaptureControllerProxy@@@Z
+ *     ?_UpdateCaptureControllerDefaultSDRBoost@CCaptureManager@@AEAAJPEAUHWND__@@@Z
+ *     ?_UpdateCaptureControllerTransformFromWindow@CCaptureManager@@AEAAJPEAUHWND__@@_NPEAVCCaptureControllerProxy@@@Z
+ *     ?AddCasterFromSharedHandle@CProjectedShadowScene@@QEAAJPEAX0PEAVCTopLevelWindow@@@Z
+ *     ?AddProjectedShadowCaster@CWindowList@@QEAAJPEAUHWND__@@PEAX1@Z
+ *     ?AddRemoveWindowToFilteredDisplayCapture@CCaptureManager@@UEAAJPEAUHWND__@@HAEBUDWM_CAPTURE_TOKEN@@@Z
+ *     ?BlurBehindChange@CWindowList@@UEAAJPEAUIDwmWindow@@PEBU_DWM_BLURBEHIND@@@Z
+ *     ?BuildCaptureWindowVisualExclusionList@CCaptureManager@@UEAAJPEAXAEBV?$vector@PEAUHWND__@@V?$allocator@PEAUHWND__@@@std@@@std@@@Z
+ *     ?CaptureWindow@CWindowList@@UEAAJPEAUIDwmWindow@@MHHHH_KPEAW4DXGI_FORMAT@@PEAPEAX@Z
+ *     ?ClearTaggedWindowRect@CWindowList@@AEAAXPEBUMILCMD_DWM_REDIRECTION_CLEARTAGGEDWINDOWRECT@@@Z
+ *     ?ContentProtectionChange@CWindowList@@UEAAJPEAUIDwmWindow@@@Z
+ *     ?CreateWindow@CWindowList@@UEAAJPEAUIDwmWindow@@@Z
+ *     ?CreateWindowTarget@CWindowList@@UEAAJPEAUIDwmWindow@@PEAX@Z
+ *     ?DesktopFree@CWindowList@@AEAAXPEBUMILCMD_DWM_REDIRECTION_NOTIFYDESKTOPFREE@@@Z
+ *     ?DesktopThumbnailChange@CWindowList@@UEAAJPEAUIDwmWindow@@UtagRECT@@1EK@Z
+ *     ?DestroyWindow@CWindowList@@UEAAJPEAUIDwmWindow@@@Z
+ *     ?DestroyWindowTarget@CWindowList@@UEAAJPEAUIDwmWindow@@@Z
+ *     ?DisallowPeekChange@CWindowList@@UEAAJPEAUIDwmWindow@@@Z
+ *     ?DwmEventThreadProc@CDesktopManager@@CAKPEAX@Z
+ *     ?EndTransition@CAccent@@QEAAJXZ
+ *     ?FindTabWindowData@CWindowList@@QEAAPEAVCWindowData@@PEAUHWND__@@@Z
+ *     ?ForceActiveWindowAppearanceChange@CWindowList@@UEAAJPEAUIDwmWindow@@@Z
+ *     ?GetColorizationParameters@CWindowList@@AEAAXPEAUMILCMD_DWM_REDIRECTION_GETCOLORIZATIONPARAMETERS@@@Z
+ *     ?GetCommitHandle@CAnimationClock@@QEAAJKPEAPEAX@Z
+ *     ?GetGlobalState@CWindowList@@AEAAJPEAUMILCMD_DWM_REDIRECTION_GETGLOBALSTATE@@@Z
+ *     ?GetSharedLightByType@CGlobalLightSet@@QEAAJW4LightType@UI@Windows@@PEAPEAUICompositionLight@Composition@34@@Z
+ *     ?GetTime@CAnimationClock@@QEAAJW4DWMPANIMATION_CLOCK_TIME@@PEAT_LARGE_INTEGER@@@Z
+ *     ?GetWindowBounds@CWindowList@@UEAAJPEAUHWND__@@PEAUtagRECT@@@Z
+ *     ?GhostChange@CWindowList@@UEAAJPEAUIDwmWindow@@@Z
+ *     ?HandleScreenRotation@CWindowList@@QEAAJHH@Z
+ *     ?HandleThreadMessage@CDesktopManager@@CAXI_K_J@Z
+ *     ?Initialize@CGlobalLightSet@@AEAAJXZ
+ *     ?Initialize@CProjectedShadowScene@@QEAAJ_K@Z
+ *     ?IsInWindowMoveChange@CWindowList@@UEAAJPEAUIDwmWindow@@_NW4tagINPUT_MESSAGE_DEVICE_TYPE@@@Z
+ *     ?IsInWindowResizeChange@CWindowList@@UEAAJPEAUIDwmWindow@@_NIW4tagINPUT_MESSAGE_DEVICE_TYPE@@@Z
+ *     ?IsWindowCapturable@CWindowList@@AEAAJPEAUHWND__@@PEA_N@Z
+ *     ?MoveSize@CWindowList@@UEAAJPEAUIDwmWindow@@@Z
+ *     ?OnAnimationComplete@CAccentTransition@@UEAAJI@Z
+ *     ?OnContact@CContactManager@@QEAAJPEBUMILCMD_DWM_REDIRECTION_NATURALINPUTCONTACT@@@Z
+ *     ?OnDisableMoveSizeFeedbackChanged@CWindowList@@UEAAJPEAUIDwmWindow@@@Z
+ *     ?OnDwmShrinkMoveSizeWindowNotification@CWindowList@@AEAAJPEAUHWND__@@IUtagPOINT@@I@Z
+ *     ?OnFlick@CContactManager@@QEAAJPEBUMILCMD_DWM_REDIRECTION_RENDERFLICK@@@Z
+ *     ?OnMagnifierApiMessage@CMagnifierControl@@QEAAJW4DWMCMD@@PEBX_N@Z
+ *     ?OnProcessDisconnected@CCaptureManager@@UEAAJK@Z
+ *     ?OnProxyWindowUpdate@CWindowList@@AEAAJPEAUHWND__@@0@Z
+ *     ?OnTether@CContactManager@@QEAAJPEBUMILCMD_DWM_REDIRECTION_TETHERCONTACT@@@Z
+ *     ?OnTransparencyPolicyChanged@CWindowList@@AEAAJ_N@Z
+ *     ?OnWindowArrangementEnd@CWindowList@@AEAAJXZ
+ *     ?OnWindowArrangementStart@CWindowList@@AEAAJPEBUMILCMD_DWM_WINDOWARRANGEMENTNOTIFICATION@@@Z
+ *     ?OnWindowClientContentRectChange@CWindowPropertyTracker@@QEAAJPEBVCStoryboard@@PEBVCWindowData@@PEBUtagRECT@@2@Z
+ *     ?OnWindowPositionChange@CWindowPropertyTracker@@QEAAJPEBVCStoryboard@@PEBVCWindowData@@UtagPOINT@@@Z
+ *     ?OnWindowSizeChange@CWindowPropertyTracker@@QEAAJPEBVCStoryboard@@PEBVCWindowData@@UtagSIZE@@@Z
+ *     ?PostActivateLivePreview@CWindowList@@AEAAJPEBUMILCMD_DWM_REDIRECTION_ACTIVATELIVEPREVIEW@@@Z
+ *     ?ProcessAsyncDwmMessage@CWindowList@@UEAAJW4DWMCMD@@PEBXI_N@Z
+ *     ?ProcessSyncDwmMessage@CWindowList@@UEAAJW4DWMCMD@@PEAXI_NKPEBU_REMOTE_PORT_VIEW@@PEAJPEAI@Z
+ *     ?RAILModeChanged@CWindowList@@UEAAXXZ
+ *     ?RefreshDisplayCaptureRootVisuals@CCaptureManager@@UEAAJXZ
+ *     ?RegisterForSoftwareCursorChangeNotification@CWindowList@@QEAAJPEAUISoftwareCursorChangeListener@@@Z
+ *     ?RegisterIndirectSwapchainRenderTargetForWindow@CWindowList@@UEAAJPEAUIDwmWindow@@PEAX_NU_LUID@@@Z
+ *     ?RegisterSharedVirtualDesktopVisual@CWindowList@@UEAAJPEAUHWND__@@T_LARGE_INTEGER@@PEAX@Z
+ *     ?RegisterThumbnail@CWindowList@@AEAAJKPEAUMILCMD_DWM_REDIRECTION_REGISTERTHUMBNAIL@@@Z
+ *     ?RegisterWindowCloseEvent@CWindowList@@AEAAJPEAUHWND__@@PEAXUDWM_WINDOW_CLOSE_EVENT_TOKEN@@@Z
+ *     ?RemoveCaster@CProjectedShadowScene@@QEAAJPEAVCTopLevelWindow@@@Z
+ *     ?Reset@CAnimationClock@@QEAAJK@Z
+ *     ?RestoreRemoteAppRenderTargetState@CWindowList@@AEAAJXZ
+ *     ?RotationModeChange@CWindowList@@AEAAJPEBUMILCMD_DWM_REDIRECTION_NOTIFYROTATIONMODECHANGE@@@Z
+ *     ?s_ServiceStarted@CWaitForService@@CAXPEAX@Z
+ *     ?ScheduleStartAnimation@CAnimationEngine@@QEAAJHAEBV?$DynArray@PEAUIAnimatedVisual@@$0A@@@PEAI@Z
+ *     ?SetIconicBitmapBackgroundColor@CWindowList@@AEAAJPEBUMILCMD_DWM_REDIRECTION_SETIMMERSIVEICONICDEFAULTCOLOR@@@Z
+ *     ?SetIconicLivePreviewBitmap@CWindowList@@AEAAJKPEBUMILCMD_DWM_REDIRECTION_SETICONICLIVEPREVIEWBITMAP@@PEBU_REMOTE_PORT_VIEW@@@Z
+ *     ?SetRemoteAppPolicy@CWindowList@@UEAAJPEAUIDwmWindow@@W4DWM_REMOTEAPP_POLICY@@@Z
+ *     ?SetResizeCompSyncObject@CWindowList@@UEAAJPEAUIDwmWindow@@PEAX@Z
+ *     ?SetTime@CAnimationClock@@QEAAJW4DWMPANIMATION_CLOCK_TIME@@PEBT_LARGE_INTEGER@@@Z
+ *     ?SetupDisplayCapture@CCaptureManager@@UEAAJPEAUHMONITOR__@@PEAXAEBUDWM_CAPTURE_TOKEN@@@Z
+ *     ?SetupFilteredDisplayCapture@CCaptureManager@@UEAAJPEAUHMONITOR__@@PEAXAEBUDWM_CAPTURE_TOKEN@@@Z
+ *     ?SetupWindowCapture@CCaptureManager@@UEAAJPEAUHWND__@@PEAXAEBUDWM_CAPTURE_TOKEN@@@Z
+ *     ?StartAnimation@CAccentTransition@@QEAAJPEBUACCENT_POLICY@@PEAVCAccent@@@Z
+ *     ?StartAnimation@CThumbnailTransition@@QEAAJPEAVCThumbnailAnimatedVisual@@H@Z
+ *     ?StartDisplayCapture@CCaptureManager@@UEAAJAEBUDWM_CAPTURE_TOKEN@@@Z
+ *     ?StartFilteredDisplayCapture@CCaptureManager@@UEAAJAEBUDWM_CAPTURE_TOKEN@@@Z
+ *     ?StartWindowCapture@CCaptureManager@@UEAAJAEBUDWM_CAPTURE_TOKEN@@@Z
+ *     ?StopAnimation@CThumbnailTransition@@QEAAXXZ
+ *     ?StopCapturesForWindow@CCaptureManager@@UEAAJPEAUHWND__@@@Z
+ *     ?StopDisplayCapture@CCaptureManager@@UEAAJAEBUDWM_CAPTURE_TOKEN@@@Z
+ *     ?StopFilteredDisplayCapture@CCaptureManager@@UEAAJAEBUDWM_CAPTURE_TOKEN@@@Z
+ *     ?StopWindowCapture@CCaptureManager@@UEAAJAEBUDWM_CAPTURE_TOKEN@@@Z
+ *     ?StyleChange@CWindowList@@UEAAJPEAUIDwmWindow@@@Z
+ *     ?ToggleFindMyMouse@CWindowList@@AEAAJ_N0@Z
+ *     ?TransitionBitmap@CWindowList@@AEAAJPEBUMILCMD_DWM_REDIRECTION_TRANSITIONBITMAP@@PEBU_REMOTE_PORT_VIEW@@@Z
+ *     ?TransitionsForceDisabledChange@CWindowList@@UEAAJPEAUIDwmWindow@@@Z
+ *     ?UnregisterIndirectSwapchainRenderTargetFromWindow@CWindowList@@UEAAJPEAUIDwmWindow@@PEA_N@Z
+ *     ?UnregisterWindowCloseEvent@CWindowList@@AEAAJPEAUHWND__@@UDWM_WINDOW_CLOSE_EVENT_TOKEN@@@Z
+ *     ?UpdateAccentPolicy@CAccent@@QEAAJPEBUtagRECT@@PEBUACCENT_POLICY@@PEAVCBaseGeometryProxy@@@Z
+ *     ?UpdateCaptureBorderStyles@CCaptureManager@@UEAAJXZ
+ *     ?UpdateCaptureControllerPropertiesFromDisplays@CCaptureManager@@UEAAJXZ
+ *     ?UpdateCursorDecorations@CWindowList@@QEAAJPEA_N@Z
+ *     ?UpdateDisplayCaptureBorder@CCaptureManager@@UEAAJAEBUDWM_CAPTURE_TOKEN@@H@Z
+ *     ?UpdateFilteredDisplayCaptureBorder@CCaptureManager@@UEAAJAEBUDWM_CAPTURE_TOKEN@@H@Z
+ *     ?UpdateOutputDuplication@CProjectionBorderManager@@UEAAJPEBU_D3DKMT_OUTPUTDUPL_LOWBOX_CONTEXTS_@@@Z
+ *     ?UpdateProxyWindowForCapture@CCaptureManager@@UEAAJPEAUHWND__@@00@Z
+ *     ?UpdateWindowCaptureBorder@CCaptureManager@@UEAAJAEBUDWM_CAPTURE_TOKEN@@H@Z
+ *     ?WindowMinimizing@CWindowList@@UEAAJPEAUIDwmWindow@@@Z
+ *     ?WindowTransitionChange@CWindowList@@UEAAJPEAUIDwmWindow@@W4DWMTRANSITION_TARGET@@AEBUtagRECT@@2222@Z
+ *     ?WindowZOrderChanged@CProjectedShadowScene@@QEAAXXZ
+ *     __lambda_a4e0b699be4568f15aab4e0082333bca_::operator()_winrt::Windows::Foundation::IInspectable_const_&_winrt::Windows::UI::Composition::CompositionBatchCompletedEventArgs_const_&__::_1_::dtor$0
+ *     _CAnimationEngine::OnTick_::_1_::dtor$0
+ *     _CCaptureManager::StopCapturesForWindow_::_1_::dtor$0
+ *     _CCaptureManager::StopWindowCapture_::_1_::dtor$0
+ *     _CContactManager::ProcessPenContact_::_1_::dtor$0
+ *     _CGlobalLightSet::Initialize_::_1_::dtor$0
+ *     _CWindowList::DesktopCreate_::_1_::dtor$0
+ *     _CWindowList::PostActivateLivePreview_::_1_::dtor$0
+ *     _CWindowList::ProcessSyncDwmMessage_::_1_::dtor$0
+ *     _CWindowList::QueryThumbnailSourceSize_::_1_::dtor$0
+ *     _CWindowList::QueryWindowThumbnailSourceSize_::_1_::dtor$0
+ *     _CWindowList::SetUseDarkModeColors_::_1_::dtor$0
+ *     _CWindowList::ShowHide_::_1_::dtor$0
+ *     _CWindowList::ShowProjectionBorder_::_1_::dtor$0
+ *     _CWindowList::ToggleFindMyMouse_::_1_::dtor$0
+ *     _CWindowList::UnregisterIndirectSwapchainRenderTargetFromWindow_::_1_::dtor$0
+ *     _CWindowList::UpdateCursorDecorations_::_1_::dtor$0
+ *     _CWindowList::UpdateThumbnailProperties_::_1_::dtor$0
+ *     _CWindowList::ZOrder_::_1_::dtor$0
+ *     _CWindowList::ZorderBandChange_::_1_::dtor$0
+ *     _lambda_a4e0b699be4568f15aab4e0082333bca_::operator()_winrt::Windows::Foundation::IInspectable_const_&_winrt::Windows::UI::Composition::CompositionBatchCompletedEventArgs_const_&_
+ *     _std::_Func_impl_no_alloc__lambda_b4be3155bd0a0345349aa0201fe1e2ea__void_::_Do_call_::_1_::dtor$0
+ *     CCaptureManager::_ApplyToAllCaptureControllersForCapturedWindow__lambda_06dbc38f454482b3f785f3ab22bbac92___
+ *     CCaptureManager::_ApplyToAllCaptureControllersForCapturedWindow__lambda_0e878cb08f9f6849d625da16ef894f3a___
+ *     CCaptureManager::_ApplyToAllCaptureControllersForCapturedWindow__lambda_63c530f29295c4fcd068c17b51a4a914___
+ *     CCaptureManager::_ApplyToAllCaptureControllersForCapturedWindow__lambda_e1715200f7a5ce75f45c7d8367e647ad___
+ *     CWindowList::ForEachSoftwareCursorListener__lambda_6c08e6fc22a27dc52b5b917f7764058b___
+ *     CWindowList::ForEachSoftwareCursorListener__lambda_767b0072026fef5317467f2afcf76d8a___
+ *     CWindowList::ForEachSoftwareCursorListener__lambda_9aa0fab3a13d0ac5b197f83b5e5ca008___
+ *     CWindowList::ForEachSoftwareCursorListener__lambda_bd62004ce87943b7476579f2d40f654c___
+ *     std::_Func_impl_no_alloc__lambda_3bd0ecfb8112cd62e6b579cdfb274d67__void_::_Do_call
+ *     std::_Func_impl_no_alloc__lambda_b4be3155bd0a0345349aa0201fe1e2ea__void_::_Do_call
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall CGuard<CDwmCS>::~CGuard<CDwmCS>(_RTL_CRITICAL_SECTION **a1)
+{
+  _RTL_CRITICAL_SECTION *v2; // rcx
+
+  v2 = *a1;
+  if ( v2 )
+  {
+    LeaveCriticalSection(v2);
+    *a1 = 0LL;
+  }
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of VidMmInitializeAdapterPowerManagement
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?InitializeAdapterPowerManagement@VIDMM_GLOBAL@@QEAAXPEBU_DXGMMS_INIT_POWER_MANAGEMENT@@@Z
+ */
+
+void __fastcall VidMmInitializeAdapterPowerManagement(VIDMM_GLOBAL *a1, const struct _DXGMMS_INIT_POWER_MANAGEMENT *a2)
+{
+  VIDMM_GLOBAL::InitializeAdapterPowerManagement(a1, a2);
+}

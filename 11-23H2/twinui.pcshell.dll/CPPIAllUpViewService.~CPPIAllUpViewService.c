@@ -1,0 +1,16 @@
+/*
+ * XREFs of ??1CPPIAllUpViewService@@UEAA@XZ
+ * Callers:
+ *     ??_GCPPIAllUpViewService@@UEAAPEAXI@Z
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@UIUnknown@@@WRL@Microsoft@@IEAAKXZ
+ *     ?InternalRelease@?$ComPtr@UIVirtualDesktopControllerInternal@@@WRL@Microsoft@@IEAAKXZ
+ */
+
+void __fastcall CPPIAllUpViewService::~CPPIAllUpViewService(CPPIAllUpViewService *this)
+{
+  Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)this + 7);
+  Microsoft::WRL::ComPtr<IVirtualDesktopControllerInternal>::InternalRelease((__int64 *)this + 6);
+  *((_DWORD *)this + 11) = -1073741823;
+  Microsoft::WRL::ComPtr<IUnknown>::InternalRelease((__int64 *)this + 2);
+}

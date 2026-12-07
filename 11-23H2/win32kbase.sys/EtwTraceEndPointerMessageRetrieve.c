@@ -1,0 +1,39 @@
+/*
+ * XREFs of EtwTraceEndPointerMessageRetrieve
+ * Callers:
+ *     <none>
+ * Callees:
+ *     McTemplateK0pqq_EtwWriteTransfer
+ */
+
+NTSTATUS __fastcall EtwTraceEndPointerMessageRetrieve(__int64 a1, unsigned __int16 a2, __int64 a3)
+{
+  NTSTATUS result; // eax
+  int v4; // eax
+  const EVENT_DESCRIPTOR *v5; // rdx
+  int v6; // [rsp+20h] [rbp-18h]
+  int v7; // [rsp+28h] [rbp-10h]
+
+  result = a3 - 577;
+  if ( (_DWORD)a3 == 577 || (_DWORD)a3 == 581 )
+  {
+    if ( (Microsoft_Windows_Win32kEnableBits & 0x100000) == 0 )
+    {
+      return result;
+    }
+    v4 = a2;
+    v5 = (const EVENT_DESCRIPTOR *)&EndPointerUpdateMessageRetrieve;
+  }
+  else
+  {
+    if ( (Microsoft_Windows_Win32kEnableBits & 0x80000) == 0 )
+    {
+      return result;
+    }
+    v4 = a2;
+    v5 = (const EVENT_DESCRIPTOR *)&EndPointerMessageRetrieve;
+  }
+  v7 = a3;
+  v6 = v4;
+  return McTemplateK0pqq_EtwWriteTransfer(a1, v5, a3, a1, v6, v7);
+}

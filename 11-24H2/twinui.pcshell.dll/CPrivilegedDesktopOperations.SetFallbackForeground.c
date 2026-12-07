@@ -1,0 +1,36 @@
+/*
+ * XREFs of ?SetFallbackForeground@CPrivilegedDesktopOperations@@EEAAJPEAUHWND__@@K@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1SyncIamAccess@IamAccess@@QEAA@XZ
+ *     ?Return_GetLastError@in1diag3@details@wil@@YAJPEAXIPEBD@Z
+ *     ?TakeIamAccess@IamAccess@@QEAA?AVSyncIamAccess@1@XZ
+ */
+
+__int64 __fastcall CPrivilegedDesktopOperations::SetFallbackForeground(
+        CPrivilegedDesktopOperations *this,
+        __int64 a2,
+        unsigned int a3)
+{
+  const char *v5; // r9
+  unsigned int LastError; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+  RTL_SRWLOCK *v9; // [rsp+30h] [rbp+8h] BYREF
+
+  IamAccess::TakeIamAccess(*((_QWORD *)this + 6), &v9);
+  if ( (unsigned int)SetShellSpecialWindow(a2, a3) )
+  {
+    LastError = 0;
+  }
+  else
+  {
+    LastError = wil::details::in1diag3::Return_GetLastError(
+                  retaddr,
+                  (void *)0xAB,
+                  (__int64)"pcshell\\twinui\\privilegedoperations\\lib\\privilegedoperations.cpp",
+                  v5);
+  }
+  IamAccess::SyncIamAccess::~SyncIamAccess(&v9);
+  return LastError;
+}

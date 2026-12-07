@@ -1,0 +1,80 @@
+/*
+ * XREFs of ?_EnsureCapacity@?$CTSimpleArray@K$0PPPPPPPO@V?$CTPolicyCoTaskMem@K@@V?$CSimpleArrayStandardCompareHelper@K@@V?$CSimpleArrayStandardMergeHelper@K@@@@QEAAJ_K0@Z
+ * Callers:
+ *     ?_ConnectObjectNoLock@CImmersiveMonitor@@AEAAJPEAUIUnknown@@@Z
+ * Callees:
+ *     ?_CoTaskMemSize@CTCoAllocPolicy@@CA_KPEAX@Z
+ *     memset_0
+ */
+
+__int64 __fastcall CTSimpleArray<unsigned long,4294967294,CTPolicyCoTaskMem<unsigned long>,CSimpleArrayStandardCompareHelper<unsigned long>,CSimpleArrayStandardMergeHelper<unsigned long>>::_EnsureCapacity(
+        __int64 a1,
+        unsigned __int64 a2)
+{
+  unsigned int v3; // ebx
+  unsigned __int64 v4; // rdi
+  __int64 v5; // rcx
+  unsigned __int64 v7; // rax
+  unsigned __int64 v8; // rdi
+  unsigned __int64 v9; // r14
+  char *v10; // rax
+  char *v11; // rbp
+  unsigned __int64 v12; // rax
+
+  v3 = -2147024774;
+  if ( a2 <= 0xFFFFFFFE )
+  {
+    v4 = *(_QWORD *)(a1 + 24);
+    v3 = 0;
+    if ( a2 > v4 )
+    {
+      v5 = 2 * v4;
+      if ( !is_mul_ok(v4, 2uLL) )
+      {
+        return (unsigned int)-2147024362;
+      }
+      v7 = v4;
+      v8 = v4 + 4096;
+      if ( v7 <= 0x1000 )
+      {
+        v8 = v5;
+      }
+      if ( a2 <= v8 )
+      {
+        if ( v8 > 0xFFFFFFFE )
+        {
+          v8 = 4294967294LL;
+        }
+      }
+      else
+      {
+        v8 = a2;
+      }
+      v9 = 4 * v8;
+      if ( is_mul_ok(v8, 4uLL) )
+      {
+        v10 = (char *)CoTaskMemRealloc(*(LPVOID *)a1, 4 * v8);
+        v11 = v10;
+        if ( v10 )
+        {
+          v12 = CTCoAllocPolicy::_CoTaskMemSize(v10);
+          if ( v12 > v9 )
+          {
+            memset_0(&v11[v9], 0, v12 - v9);
+          }
+          *(_QWORD *)(a1 + 24) = v8;
+          *(_QWORD *)a1 = v11;
+        }
+        else
+        {
+          return (unsigned int)-2147024882;
+        }
+      }
+      else
+      {
+        return (unsigned int)-2147024362;
+      }
+    }
+  }
+  return v3;
+}

@@ -1,0 +1,23 @@
+/*
+ * XREFs of ?get_deleter@shared_count@detail@boost@@QEBAPEAXAEBVtype_info@@@Z
+ * Callers:
+ *     ??$allocate_array@DV?$allocator@D@std@@@sfl@@YA?AV?$shared_ptr@D@boost@@AEBV?$allocator@D@std@@_K@Z
+ * Callees:
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+void *__fastcall boost::detail::shared_count::get_deleter(
+        boost::detail::shared_count *this,
+        const struct type_info *a2)
+{
+  __int64 v2; // rcx
+  void *result; // rax
+
+  v2 = *(_QWORD *)this;
+  result = 0LL;
+  if ( v2 )
+  {
+    return (void *)(*(__int64 (__fastcall **)(__int64, const struct type_info *))(*(_QWORD *)v2 + 24LL))(v2, a2);
+  }
+  return result;
+}

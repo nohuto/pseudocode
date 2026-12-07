@@ -1,0 +1,44 @@
+/*
+ * XREFs of Windows::Internal::ComTaskPool::QueueTask__lambda_f538123c65f2852fce8cc86dd9a5d72d___
+ * Callers:
+ *     ?SetTaskbarSetting@TaskbarSettingsSingleton@Taskbar@SystemSettings@@QEAAJW4TaskbarSettingId@23@K@Z
+ * Callees:
+ *     ?Release@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UITabletModeAvailabilityChangeListener@@@Details@WRL@Microsoft@@UEAAKXZ
+ *     _guard_xfg_dispatch_icall_nop
+ *     Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_f538123c65f2852fce8cc86dd9a5d72d_____lambda_f538123c65f2852fce8cc86dd9a5d72d___
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall Windows::Internal::ComTaskPool::QueueTask__lambda_f538123c65f2852fce8cc86dd9a5d72d___(
+        __int64 a1,
+        __int128 *a2)
+{
+  __int64 *v2; // rax
+  volatile int *v3; // rdx
+  __int64 v4; // rbx
+  __int64 v5; // rcx
+  DWORD CurrentThreadId; // eax
+  unsigned int v7; // edi
+  __int64 v9; // [rsp+50h] [rbp+18h] BYREF
+
+  v2 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_f538123c65f2852fce8cc86dd9a5d72d_____lambda_f538123c65f2852fce8cc86dd9a5d72d___(
+         &v9,
+         a2);
+  v4 = *v2;
+  *v2 = 0LL;
+  v5 = v9;
+  if ( v9 )
+  {
+    v9 = 0LL;
+    Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,ITabletModeAvailabilityChangeListener>::Release(
+      v5,
+      v3);
+  }
+  CurrentThreadId = GetCurrentThreadId();
+  v7 = SHTaskPoolQueueTask(3LL, 0LL, CurrentThreadId, 0LL, v4, 0LL);
+  if ( v4 )
+  {
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v4 + 16LL))(v4);
+  }
+  return v7;
+}

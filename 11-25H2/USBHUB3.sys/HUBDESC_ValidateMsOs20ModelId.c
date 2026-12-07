@@ -1,0 +1,56 @@
+/*
+ * XREFs of HUBDESC_ValidateMsOs20ModelId
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall
+ *     WPP_RECORDER_SF_
+ *     WPP_RECORDER_SF_d
+ */
+
+char __fastcall HUBDESC_ValidateMsOs20ModelId(__int64 a1, int *a2, unsigned __int16 *a3)
+{
+  int v5; // edx
+  char v6; // bp
+  __int64 v7; // rdx
+
+  v5 = *a2;
+  v6 = 1;
+  if ( (v5 & 0x100) != 0 )
+  {
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      WPP_RECORDER_SF_(*((PVOID *)a2 + 12), 2u, 5u, 0x167u, &WPP_32a1c14241c83d81d93cf321e90e4e75_Traceguids);
+    }
+    v7 = 181LL;
+  }
+  else if ( *a3 == 20 )
+  {
+    if ( *(_QWORD *)(a3 + 2) != *(_QWORD *)&GUID_NULL.Data1 || *(_QWORD *)(a3 + 6) != *(_QWORD *)GUID_NULL.Data4 )
+    {
+      *((_QWORD *)a2 + 6) = a3;
+      *a2 = v5 | 0x100;
+      return v6;
+    }
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      WPP_RECORDER_SF_(*((PVOID *)a2 + 12), 2u, 5u, 0x169u, &WPP_32a1c14241c83d81d93cf321e90e4e75_Traceguids);
+    }
+    v7 = 183LL;
+  }
+  else
+  {
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      WPP_RECORDER_SF_d(*((PVOID *)a2 + 12), 2u, 5u, 0x168u, &WPP_32a1c14241c83d81d93cf321e90e4e75_Traceguids, *a3);
+    }
+    v7 = 182LL;
+  }
+  (*(void (__fastcall **)(_QWORD, __int64))(a1 + 24))(*(_QWORD *)(a1 + 40), v7);
+  v6 = 0;
+  if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+  {
+    WPP_RECORDER_SF_(*((PVOID *)a2 + 12), 2u, 5u, 0x16Au, &WPP_32a1c14241c83d81d93cf321e90e4e75_Traceguids);
+  }
+  return v6;
+}

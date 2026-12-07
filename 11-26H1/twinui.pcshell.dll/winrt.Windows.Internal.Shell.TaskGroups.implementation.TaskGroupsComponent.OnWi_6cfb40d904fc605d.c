@@ -1,0 +1,54 @@
+/*
+ * XREFs of ?OnWindowArrangementEvent@TaskGroupsComponent@implementation@TaskGroups@Shell@Internal@Windows@winrt@@AEAAXAEBUIWindowManagementEvents2@WindowManagementEvents@4567@AEBUWindowArrangementEventArgs@94567@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$?RUTaskGroupsComponent@implementation@TaskGroups@Shell@Internal@Windows@winrt@@UWindowSnapEventArgs@23456@@?$event@U?$TypedEventHandler@UITaskGroupHost@TaskGroups@Shell@Internal@Windows@winrt@@UWindowSnapEventArgs@23456@@Foundation@Windows@winrt@@@winrt@@QEAAXAEBUTaskGroupsComponent@implementation@TaskGroups@Shell@Internal@Windows@1@AEBUWindowSnapEventArgs@45671@@Z
+ */
+
+void __fastcall winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent::OnWindowArrangementEvent(
+        winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent *this,
+        const struct winrt::Windows::Internal::Shell::WindowManagementEvents::IWindowManagementEvents2 *a2,
+        const struct winrt::Windows::Internal::Shell::WindowManagementEvents::WindowArrangementEventArgs *a3)
+{
+  bool v4; // zf
+  RTL_SRWLOCK *v5; // rcx
+  int v6; // ecx
+  __int64 v7; // [rsp+20h] [rbp-18h] BYREF
+  int v8; // [rsp+28h] [rbp-10h]
+
+  LODWORD(v7) = *(_DWORD *)a3;
+  v8 = 0;
+  if ( *((_DWORD *)a3 + 2) == 1 )
+  {
+    v4 = *((_DWORD *)a3 + 4) == -1;
+    HIDWORD(v7) = 0;
+    if ( v4 )
+    {
+      return;
+    }
+    v8 = 1;
+    v5 = (RTL_SRWLOCK *)((char *)this + 472);
+  }
+  else
+  {
+    v6 = *((_DWORD *)a3 + 3);
+    HIDWORD(v7) = 1;
+    if ( v6 )
+    {
+      if ( v6 == 1 )
+      {
+        v8 = 3;
+      }
+    }
+    else
+    {
+      v8 = 2;
+    }
+    v5 = (RTL_SRWLOCK *)((char *)this + 472);
+  }
+  winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::Shell::TaskGroups::ITaskGroupHost,winrt::Windows::Internal::Shell::TaskGroups::WindowSnapEventArgs>>::operator()<winrt::Windows::Internal::Shell::TaskGroups::implementation::TaskGroupsComponent,winrt::Windows::Internal::Shell::TaskGroups::WindowSnapEventArgs>(
+    v5,
+    (__int64)this,
+    &v7);
+}

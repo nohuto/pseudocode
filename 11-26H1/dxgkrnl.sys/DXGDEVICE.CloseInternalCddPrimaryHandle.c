@@ -1,0 +1,37 @@
+/*
+ * XREFs of ?CloseInternalCddPrimaryHandle@DXGDEVICE@@QEAAXPEAVCOREDEVICEACCESS@@@Z
+ * Callers:
+ *     ?OpenCddPrimaryHandle@DXGDEVICE@@QEAAIIEI@Z
+ *     DxgkPresent
+ *     DxgkPresentMultiPlaneOverlay
+ *     DxgkPresentMultiPlaneOverlay2
+ *     DxgkPresentMultiPlaneOverlay3
+ *     DxgkSubmitPresentToHwQueue
+ * Callees:
+ *     ?DestroyAllocationInternal@DXGDEVICE@@QEAAXIPEAPEAVDXGALLOCATION@@PEAVDXGRESOURCE@@PEAVCOREDEVICEACCESS@@U_D3DDDICB_DESTROYALLOCATION2FLAGS@@@Z
+ */
+
+void __fastcall DXGDEVICE::CloseInternalCddPrimaryHandle(DXGDEVICE *this, PERESOURCE **a2)
+{
+  __int64 i; // rsi
+  struct DXGRESOURCE *v5; // r9
+
+  for ( i = 0LL; (unsigned int)i < *((_DWORD *)this + 476); i = (unsigned int)(i + 1) )
+  {
+    v5 = (struct DXGRESOURCE *)*((_QWORD *)this + i + 83);
+    if ( v5 )
+    {
+      if ( *((_BYTE *)this + i + 648) )
+      {
+        DXGDEVICE::DestroyAllocationInternal(
+          this,
+          0LL,
+          0LL,
+          v5,
+          a2,
+          (struct _D3DDDICB_DESTROYALLOCATION2FLAGS)DXGDEVICE::DestroyFlagsDefault.0);
+        *((_BYTE *)this + i + 648) = 0;
+      }
+    }
+  }
+}

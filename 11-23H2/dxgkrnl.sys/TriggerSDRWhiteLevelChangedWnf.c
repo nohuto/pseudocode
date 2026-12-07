@@ -1,0 +1,34 @@
+/*
+ * XREFs of TriggerSDRWhiteLevelChangedWnf
+ * Callers:
+ *     DxgkDisplayConfigDeviceInfo
+ *     MonitorSetSDRWhiteLevelOverride
+ * Callees:
+ *     DxgkLogInternalTriageEvent
+ */
+
+__int64 __fastcall TriggerSDRWhiteLevelChangedWnf(__int64 a1)
+{
+  NTSTATUS updated; // eax
+  __int64 v2; // rdi
+  SID ExplicitScope; // [rsp+60h] [rbp+8h] BYREF
+
+  *(_DWORD *)&ExplicitScope.Revision = PsGetCurrentProcessSessionId(a1);
+  updated = ZwUpdateWnfStateData(&WNF_DX_SDR_WHITE_LEVEL_CHANGED, 0LL, 0, 0LL, &ExplicitScope, 0, 0);
+  v2 = updated;
+  if ( updated < 0 )
+  {
+    WdLogSingleEntry1(2LL, updated);
+    DxgkLogInternalTriageEvent(
+      0LL,
+      0x40000LL,
+      0xFFFFFFFFLL,
+      L"Failed to trigger WNF_DX_SDR_WHITE_LEVEL_CHANGED WNF, Status = 0x%I64x",
+      v2,
+      0LL,
+      0LL,
+      0LL,
+      0LL);
+  }
+  return (unsigned int)v2;
+}

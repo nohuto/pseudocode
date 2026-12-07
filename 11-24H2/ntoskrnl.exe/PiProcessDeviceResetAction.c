@@ -1,0 +1,174 @@
+/*
+ * XREFs of PiProcessDeviceResetAction
+ * Callers:
+ *     PnpDeviceActionWorker
+ * Callees:
+ *     IoAddTriageDumpDataBlock
+ *     IopLogDeviceResetComplete
+ *     IopQueueDeviceResetEvent
+ *     KeBugCheckEx
+ *     McTemplateK0zq_EtwWriteTransfer
+ *     PnpTraceRequestDeviceRemovalForReset
+ */
+
+__int64 __fastcall PiProcessDeviceResetAction(__int64 a1)
+{
+  struct _DEVICE_OBJECT *v1; // rdi
+  PVOID DeviceNode; // r9
+  int v4; // esi
+  unsigned int v5; // ebx
+  __int64 v7; // rcx
+  _WORD *v8; // rcx
+  __int64 v9; // rcx
+  __int64 v10; // rax
+  __int64 v11; // rdi
+  __int64 v12; // rdx
+  __int64 v13; // rcx
+  __int64 v14; // r8
+  __int64 v15; // rcx
+  __int64 v16; // rcx
+  __int64 v17; // rdx
+  __int64 v18; // rcx
+  __int64 v19; // rdx
+  __int64 v20; // rcx
+  __int64 v21; // r8
+  __int64 v22; // rax
+  __int64 v23; // rcx
+  __int64 v24; // rcx
+  __int64 v25; // rdx
+  __int64 v26; // rcx
+  char v27; // [rsp+40h] [rbp+8h] BYREF
+
+  v1 = *(struct _DEVICE_OBJECT **)(a1 + 16);
+  if ( !v1 )
+  {
+    goto LABEL_42;
+  }
+  DeviceNode = v1->DeviceObjectExtension->DeviceNode;
+  if ( !DeviceNode || (*((_DWORD *)DeviceNode + 99) & 0x20000) != 0 )
+  {
+    IoAddTriageDumpDataBlock((__int64)v1, (PVOID)v1->Size);
+    v7 = *(_QWORD *)(*(_QWORD *)(a1 + 16) + 8LL);
+    if ( v7 )
+    {
+      IoAddTriageDumpDataBlock(v7, (PVOID)(unsigned int)*(__int16 *)(v7 + 2));
+      v8 = (_WORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 16) + 8LL) + 56LL);
+      if ( *v8 )
+      {
+        IoAddTriageDumpDataBlock((__int64)v8, (PVOID)2);
+        IoAddTriageDumpDataBlock(
+          *(_QWORD *)(*(_QWORD *)(*(_QWORD *)(a1 + 16) + 8LL) + 64LL),
+          (PVOID)*(unsigned __int16 *)(*(_QWORD *)(*(_QWORD *)(a1 + 16) + 8LL) + 56LL));
+      }
+    }
+    v9 = *(_QWORD *)(a1 + 16);
+    if ( v9 )
+    {
+      v10 = *(_QWORD *)(v9 + 312);
+      if ( *(_QWORD *)(v10 + 40) )
+      {
+        v11 = *(_QWORD *)(v10 + 40);
+        IoAddTriageDumpDataBlock(v11, (PVOID)0x388);
+        if ( *(_WORD *)(v11 + 40) )
+        {
+          IoAddTriageDumpDataBlock(v11 + 40, (PVOID)2);
+          IoAddTriageDumpDataBlock(*(_QWORD *)(v11 + 48), (PVOID)*(unsigned __int16 *)(v11 + 40));
+        }
+        v12 = *(_QWORD *)(a1 + 16);
+        v13 = v12 + 312;
+        if ( v12 )
+        {
+          v14 = *(_QWORD *)(*(_QWORD *)v13 + 40LL);
+        }
+        else
+        {
+          v14 = 0LL;
+        }
+        if ( *(_WORD *)(v14 + 56) )
+        {
+          if ( v12 )
+          {
+            v15 = *(_QWORD *)(*(_QWORD *)v13 + 40LL);
+          }
+          else
+          {
+            v15 = 0LL;
+          }
+          IoAddTriageDumpDataBlock(v15 + 56, (PVOID)2);
+          v16 = *(_QWORD *)(a1 + 16);
+          if ( v16 )
+          {
+            v17 = *(_QWORD *)(*(_QWORD *)(v16 + 312) + 40LL);
+            v18 = v17;
+          }
+          else
+          {
+            v17 = 0LL;
+            v18 = 0LL;
+          }
+          IoAddTriageDumpDataBlock(*(_QWORD *)(v18 + 64), (PVOID)*(unsigned __int16 *)(v17 + 56));
+        }
+        v19 = *(_QWORD *)(a1 + 16);
+        v20 = v19 + 312;
+        if ( v19 )
+        {
+          v21 = *(_QWORD *)(*(_QWORD *)v20 + 40LL);
+        }
+        else
+        {
+          v21 = 0LL;
+        }
+        if ( *(_QWORD *)(v21 + 16) )
+        {
+          v22 = v19 ? *(_QWORD *)(*(_QWORD *)v20 + 40LL) : 0LL;
+          if ( *(_WORD *)(*(_QWORD *)(v22 + 16) + 56LL) )
+          {
+            if ( v19 )
+            {
+              v23 = *(_QWORD *)(*(_QWORD *)v20 + 40LL);
+            }
+            else
+            {
+              v23 = 0LL;
+            }
+            IoAddTriageDumpDataBlock(*(_QWORD *)(v23 + 16) + 56LL, (PVOID)2);
+            v24 = *(_QWORD *)(a1 + 16);
+            if ( v24 )
+            {
+              v25 = *(_QWORD *)(*(_QWORD *)(v24 + 312) + 40LL);
+              v26 = v25;
+            }
+            else
+            {
+              v25 = 0LL;
+              v26 = 0LL;
+            }
+            IoAddTriageDumpDataBlock(
+              *(_QWORD *)(*(_QWORD *)(v26 + 16) + 64LL),
+              (PVOID)*(unsigned __int16 *)(*(_QWORD *)(v25 + 16) + 56LL));
+          }
+        }
+      }
+    }
+LABEL_42:
+    KeBugCheckEx(0xCAu, 2uLL, *(_QWORD *)(a1 + 16), 0LL, 0LL);
+  }
+  v4 = *(_DWORD *)(a1 + 40);
+  v27 = 0;
+  if ( (byte_140EF02C4 & 8) != 0 )
+  {
+    McTemplateK0zq_EtwWriteTransfer(
+      a1,
+      (const EVENT_DESCRIPTOR *)KMPnPEvt_DeviceReset_DevMgnt_Start,
+      0LL,
+      *((const wchar_t **)DeviceNode + 6),
+      v4);
+  }
+  v5 = IopQueueDeviceResetEvent(v1, &v27);
+  PnpTraceRequestDeviceRemovalForReset((__int64)v1, v4, v5);
+  if ( !v27 )
+  {
+    IopLogDeviceResetComplete((__int64)v1->DeviceObjectExtension->DeviceNode, v5);
+  }
+  return v5;
+}

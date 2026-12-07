@@ -1,0 +1,33 @@
+/*
+ * XREFs of ??$capture@A6AJPEAUIUnknown@@AEBU_GUID@@1PEAPEAX@ZAEAPEAUIServiceProvider@@AEBU2@@?$com_ptr@UIApplicationViewCollection@@@winrt@@QEAAXA6AJPEAUIUnknown@@AEBU_GUID@@1PEAPEAX@ZAEAPEAUIServiceProvider@@1@Z
+ * Callers:
+ *     ?Initialize@TouchEdgeGestureManager@@QEAAXPEAUIServiceProvider@@@Z
+ * Callees:
+ *     ?check_hresult@winrt@@YA?AUhresult@1@U21@AEBUslim_source_location@impl@1@@Z
+ *     ?unconditional_release_ref@?$com_ptr@UISnapComponent@@@winrt@@AEAAXXZ
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+signed int *winrt::com_ptr<IApplicationViewCollection>::capture<long (&)(IUnknown *,_GUID const &,_GUID const &,void * *),IServiceProvider * &,_GUID const &>(
+        __int64 *a1,
+        __int64 (__fastcall *a2)(_QWORD, GUID *, const IID *, __int64 *),
+        _QWORD *a3,
+        ...)
+{
+  bool v3; // zf
+  signed int v7; // eax
+  unsigned int v9; // [rsp+30h] [rbp-28h] BYREF
+  __int128 v10; // [rsp+38h] [rbp-20h]
+  va_list va; // [rsp+78h] [rbp+20h] BYREF
+
+  va_start(va, a3);
+  v3 = *a1 == 0;
+  v10 = 0LL;
+  v9 = 0;
+  if ( !v3 )
+  {
+    winrt::com_ptr<ISnapComponent>::unconditional_release_ref(a1);
+  }
+  v7 = a2(*a3, &GUID_1841c6d7_4f9d_42c0_af41_8747538f10e5, &winrt::impl::guid_v<IApplicationViewCollection>, a1);
+  return winrt::check_hresult((signed int *)va, v7, &v9);
+}

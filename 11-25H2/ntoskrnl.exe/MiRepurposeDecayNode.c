@@ -1,0 +1,41 @@
+/*
+ * XREFs of MiRepurposeDecayNode
+ * Callers:
+ *     MiLockStandbyOldestPage
+ * Callees:
+ *     ExAcquireSpinLockExclusiveAtDpcLevel
+ *     ExReleaseSpinLockExclusiveFromDpcLevel
+ *     MiUnlinkPageFromListEx
+ *     RtlpInterlockedPushEntrySList
+ */
+
+PSLIST_ENTRY __fastcall MiRepurposeDecayNode(PSLIST_ENTRY ListEntry)
+{
+  unsigned __int64 v2; // rsi
+  char v3; // di
+  PSLIST_ENTRY result; // rax
+  unsigned int Next; // [rsp+30h] [rbp+8h]
+
+  MiUnlinkPageFromListEx((ULONG_PTR)ListEntry, 1);
+  if ( ((__int64)ListEntry[2].Next & 0x8000000) != 0 )
+  {
+    Next = (unsigned int)ListEntry[2].Next;
+    HIBYTE(Next) &= ~8u;
+    result = (PSLIST_ENTRY)Next;
+    LODWORD(ListEntry[2].Next) = Next;
+  }
+  else
+  {
+    v2 = (unsigned __int64)(-1431655765 * (unsigned int)((__int64)&ListEntry[0x22000000000LL] >> 4)
+                          - (unsigned int)qword_140E35D80) >> 3;
+    v3 = -85 * ((__int64)&ListEntry[0x22000000000LL] >> 4) - qword_140E35D80;
+    if ( ((*(char *)(v2 + qword_140E35DB0) >> (v3 & 7)) & 1) != 0 )
+    {
+      ExAcquireSpinLockExclusiveAtDpcLevel(&dword_140E35DA0);
+      *(_BYTE *)(v2 + qword_140E35DB0) &= ~(1 << (v3 & 7));
+      ExReleaseSpinLockExclusiveFromDpcLevel(&dword_140E35DA0);
+    }
+    return RtlpInterlockedPushEntrySList(&stru_140E35D90, ListEntry);
+  }
+  return result;
+}

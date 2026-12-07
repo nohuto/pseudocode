@@ -1,0 +1,50 @@
+/*
+ * XREFs of RtlDeleteElementGenericTable
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall_no_overrides
+ *     RtlDelete
+ */
+
+BOOLEAN __stdcall RtlDeleteElementGenericTable(PRTL_GENERIC_TABLE Table, PVOID Buffer)
+{
+  PRTL_SPLAY_LINKS i; // rbx
+  int v5; // eax
+  _RTL_SPLAY_LINKS *Parent; // rdx
+  _RTL_SPLAY_LINKS *LeftChild; // rcx
+
+  for ( i = Table->TableRoot; ; i = i->RightChild )
+  {
+    while ( 1 )
+    {
+      if ( !i )
+      {
+        return 0;
+      }
+      v5 = guard_dispatch_icall_no_overrides((__int64)Table, Buffer, &i[1].RightChild);
+      if ( v5 )
+      {
+        break;
+      }
+      i = i->LeftChild;
+    }
+    if ( v5 != 1 )
+    {
+      break;
+    }
+  }
+  Table->TableRoot = RtlDelete(i);
+  Parent = i[1].Parent;
+  if ( Parent->LeftChild != &i[1] || (LeftChild = i[1].LeftChild, LeftChild->Parent != &i[1]) )
+  {
+    __fastfail(3u);
+  }
+  LeftChild->Parent = Parent;
+  Parent->LeftChild = LeftChild;
+  --Table->NumberGenericTableElements;
+  Table->OrderedPointer = &Table->InsertOrderList;
+  Table->WhichOrderedElement = 0;
+  guard_dispatch_icall_no_overrides((__int64)Table, i);
+  return 1;
+}

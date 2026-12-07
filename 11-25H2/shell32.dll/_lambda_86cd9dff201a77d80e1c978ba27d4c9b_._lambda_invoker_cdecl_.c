@@ -1,0 +1,17 @@
+/*
+ * XREFs of ?_lambda_invoker_cdecl_@_lambda_86cd9dff201a77d80e1c978ba27d4c9b_@@CA@AEBUIActivationFactory@Foundation@Windows@winrt@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??$ActivateInstance@UGeolocator@Geolocation@Devices@Windows@winrt@@@IActivationFactory@Foundation@Windows@winrt@@QEBA?AUGeolocator@Geolocation@Devices@23@XZ
+ */
+
+struct IUnknown *__fastcall _lambda_86cd9dff201a77d80e1c978ba27d4c9b_::_lambda_invoker_cdecl_(
+        struct IUnknown *a1,
+        __int64 *a2)
+{
+  winrt::Windows::Foundation::IActivationFactory::ActivateInstance<winrt::Windows::Devices::Geolocation::Geolocator>(
+    a2,
+    a1);
+  return a1;
+}

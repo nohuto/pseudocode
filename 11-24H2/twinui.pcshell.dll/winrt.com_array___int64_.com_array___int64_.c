@@ -1,0 +1,40 @@
+/*
+ * XREFs of ??$?0V?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@_J@std@@@std@@@std@@X@?$com_array@_J@winrt@@QEAA@V?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@_J@std@@@std@@@std@@0@Z
+ * Callers:
+ *     ?GetWindowInformation@SwitcherCommandingBridge@@AEAA?AUValueSet@Collections@Foundation@Windows@winrt@@XZ
+ * Callees:
+ *     __Platform_CoTaskMemAlloc
+ *     _CxxThrowException_0
+ *     memmove_0
+ */
+
+__int64 __fastcall winrt::com_array<__int64>::com_array<__int64>(__int64 a1, const void *a2, __int64 a3)
+{
+  void *v3; // rsi
+  size_t v4; // rbx
+  __int64 v5; // rbp
+  LPVOID v8; // rax
+  _QWORD pExceptionObject[5]; // [rsp+20h] [rbp-28h] BYREF
+
+  v3 = 0LL;
+  v4 = a3 - (_QWORD)a2;
+  *(_QWORD *)a1 = 0LL;
+  *(_DWORD *)(a1 + 8) = 0;
+  v5 = (a3 - (__int64)a2) >> 3;
+  if ( (_DWORD)v5 )
+  {
+    v8 = _Platform_CoTaskMemAlloc(8LL * (unsigned int)v5);
+    *(_QWORD *)a1 = v8;
+    if ( !v8 )
+    {
+      pExceptionObject[2] = 0LL;
+      pExceptionObject[1] = "bad allocation";
+      pExceptionObject[0] = &std::bad_alloc::`vftable';
+      throw (std::bad_alloc *)pExceptionObject;
+    }
+    *(_DWORD *)(a1 + 8) = v5;
+    v3 = v8;
+  }
+  memmove_0(v3, a2, v4);
+  return a1;
+}

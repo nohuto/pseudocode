@@ -1,0 +1,60 @@
+/*
+ * XREFs of ?OnDragPosition@CProperTreeHost@@UEAAJPEAUIShellItem@@PEAUIShellItemArray@@HH@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?EnsureNeededFolders@CProperTreeHost@@AEAAJXZ
+ *     ?IsValidDropPosition@CProperTreeHost@@AEAA_NHH@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall CProperTreeHost::OnDragPosition(
+        CProperTreeHost *this,
+        struct IShellItem *a2,
+        struct IShellItemArray *a3,
+        int a4,
+        int a5)
+{
+  CProperTreeHost *v5; // rsi
+  int v9; // eax
+  unsigned int v10; // ebx
+  _BYTE v12[8]; // [rsp+30h] [rbp-28h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+0h]
+
+  v5 = (CProperTreeHost *)((char *)this - 360);
+  v9 = CProperTreeHost::EnsureNeededFolders((CProperTreeHost *)((char *)this - 360));
+  v10 = v9;
+  if ( v9 >= 0 )
+  {
+    if ( a2 )
+    {
+      if ( ((unsigned int (__fastcall *)(struct IShellItem *, _QWORD, __int64, _BYTE *))a2->lpVtbl->Compare)(
+             a2,
+             *((_QWORD *)this + 21),
+             0x10000000LL,
+             v12) )
+      {
+        return 1LL;
+      }
+      else
+      {
+        return !CProperTreeHost::IsValidDropPosition(v5, a4, a5) ? 0x80070057 : 0;
+      }
+    }
+    else
+    {
+      return 2147942487LL;
+    }
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      2370LL,
+      (__int64)"shell\\SrcPkg\\FileExplorer\\ProperTreeHost\\src\\ProperTreeHost.cpp",
+      (const char *)(unsigned int)v9);
+    return v10;
+  }
+}

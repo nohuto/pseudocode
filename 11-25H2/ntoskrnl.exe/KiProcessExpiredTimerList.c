@@ -1,0 +1,292 @@
+/*
+ * XREFs of KiProcessExpiredTimerList
+ * Callers:
+ *     KiTimerExpiration
+ * Callees:
+ *     __security_check_cookie
+ *     _guard_dispatch_icall_no_overrides
+ *     EtwpGetHostPerfCounter
+ *     EtwpLogKernelEvent
+ *     EtwTraceKernelEvent
+ *     HvlNotifyLongSpinWait
+ *     KeBugCheckEx
+ *     KeQueryPerformanceCounter
+ *     KiCheckVpBackingLongSpinWaitHypercall
+ *     KiProcessThreadWaitList
+ *     KiTimerWaitTest
+ *     PfSnTraceTimerRoutine
+ *     PopFxResidentTimeoutDpcRoutine
+ *     PopPepIdleTimeoutDpcRoutine
+ *     RtlGetSystemTimePrecise
+ */
+
+__int64 __fastcall KiProcessExpiredTimerList(__int64 a1, _DWORD *a2, __int64 a3, unsigned int a4)
+{
+  __int64 v4; // r12
+  int v5; // r14d
+  unsigned int v7; // r13d
+  __int64 result; // rax
+  __int64 v9; // rbx
+  unsigned int v10; // esi
+  bool i; // zf
+  unsigned int *v12; // r14
+  unsigned int *v13; // r8
+  unsigned __int64 v14; // rsi
+  ULONG_PTR v15; // r15
+  char v16; // r12
+  __int64 HostPerfCounter; // rax
+  int v18; // ebx
+  unsigned int v19; // edx
+  __int64 v20; // rcx
+  __int64 v21; // rax
+  ULONG_PTR v22; // rdx
+  __int64 v23; // rcx
+  _QWORD *v24; // rbx
+  void (*v25)(__int64, __int64, __int64, __int64); // rax
+  __int64 v26; // r9
+  __int64 v27; // r8
+  char *v28; // rdx
+  __int64 v29; // rcx
+  unsigned int v30; // ebx
+  __int64 v31; // rcx
+  __int64 v32; // rax
+  int v33; // r8d
+  unsigned __int64 v34; // rax
+  int v35; // [rsp+30h] [rbp-99h]
+  _DWORD *v36; // [rsp+38h] [rbp-91h]
+  int v37; // [rsp+44h] [rbp-85h]
+  ULONG_PTR BugCheckParameter2; // [rsp+50h] [rbp-79h] BYREF
+  __int64 v39; // [rsp+58h] [rbp-71h]
+  __int64 v40; // [rsp+60h] [rbp-69h]
+  unsigned int v41; // [rsp+6Ch] [rbp-5Dh]
+  _BYTE v42[8]; // [rsp+70h] [rbp-59h] BYREF
+  __int128 v43; // [rsp+78h] [rbp-51h]
+  __int128 v44; // [rsp+88h] [rbp-41h]
+  _QWORD v45[2]; // [rsp+98h] [rbp-31h] BYREF
+  __int128 v46; // [rsp+A8h] [rbp-21h] BYREF
+  __int128 v47; // [rsp+B8h] [rbp-11h]
+  _QWORD v48[4]; // [rsp+C8h] [rbp-1h] BYREF
+
+  v4 = *(_QWORD *)(a1 + 8);
+  v41 = a4;
+  v5 = DWORD2(PerfGlobalGroupMask) & 0x20000;
+  v39 = a3;
+  v35 = DWORD2(PerfGlobalGroupMask) & 0x20000;
+  v36 = a2;
+  v7 = 0;
+  BugCheckParameter2 = 0LL;
+  v46 = 0LL;
+  v37 = BYTE4(PerfGlobalGroupMask) & 0x80;
+  v47 = 0LL;
+  v40 = v4;
+  v43 = 0LL;
+  v44 = 0LL;
+  do
+  {
+    result = v7++;
+    v9 = _InterlockedExchange64((volatile __int64 *)(a3 + 8 * result), 0LL);
+    if ( !v9 )
+    {
+      continue;
+    }
+    v10 = 0;
+    if ( _interlockedbittestandset((volatile signed __int32 *)v9, 7u) )
+    {
+      do
+      {
+        if ( (++v10 & HvlLongSpinCountMask) == 0
+          && (HvlEnlightenments & 0x40) != 0
+          && KiCheckVpBackingLongSpinWaitHypercall() )
+        {
+          HvlNotifyLongSpinWait(v10);
+        }
+        else
+        {
+          _mm_pause();
+        }
+      }
+      while ( (*(_DWORD *)v9 & 0x80u) != 0 || _interlockedbittestandset((volatile signed __int32 *)v9, 7u) );
+      a2 = v36;
+    }
+    i = v5 == 0;
+    v12 = a2 + 2;
+    v13 = a2 + 2;
+    if ( i )
+    {
+      result = KiTimerWaitTest(a1, v9, v13);
+      v14 = result;
+    }
+    else
+    {
+      *(_QWORD *)&v46 = *(_QWORD *)(v9 + 24);
+      v34 = KiWaitAlways ^ _byteswap_uint64(v9 ^ __ROL8__(KiWaitNever ^ *(_QWORD *)(v9 + 48), KiWaitNever));
+      if ( v34 )
+      {
+        *(_QWORD *)&v47 = *(_QWORD *)(v34 + 24);
+      }
+      else
+      {
+        *(_QWORD *)&v47 = 0LL;
+      }
+      v14 = KiTimerWaitTest(a1, v9, v13);
+      *((_QWORD *)&v46 + 1) = v9;
+      BYTE8(v47) = *(_BYTE *)(v9 + 1) >> 2;
+      v45[1] = 32LL;
+      v45[0] = &v46;
+      result = EtwTraceKernelEvent((int)v45, 1, 0x40020000u, 3921, 1538);
+    }
+    if ( v14 )
+    {
+      if ( *(_QWORD *)(a1 + 11528) )
+      {
+        KiProcessThreadWaitList(a1, 1LL, 0LL);
+      }
+      v15 = *(unsigned int *)(v4 + 484);
+      v16 = *(_BYTE *)(v4 + 562);
+      if ( !v37 )
+      {
+        goto LABEL_31;
+      }
+      HostPerfCounter = 0LL;
+      v18 = 0;
+      if ( qword_140FD0C80 )
+      {
+        v19 = *(_DWORD *)(qword_140FD0C80 + 4520);
+        i = !_BitScanForward((unsigned int *)&v20, v19);
+        if ( !i )
+        {
+          do
+          {
+            v19 &= v19 - 1;
+            v21 = qword_140FD0C80 + 32 * v20 + 4556;
+            if ( v21 && (*(_DWORD *)(v21 + 4) & 0x80u) != 0 )
+            {
+              v18 |= 1 << *(_BYTE *)(qword_140FD0C80 + 2 * v20 + 4505);
+            }
+            i = !_BitScanForward((unsigned int *)&v20, v19);
+          }
+          while ( !i );
+          HostPerfCounter = 0LL;
+        }
+        if ( (v18 & 2) == 0 )
+        {
+          *(_QWORD *)&v43 = 0LL;
+LABEL_24:
+          if ( (v18 & 4) != 0 )
+          {
+            *((_QWORD *)&v43 + 1) = RtlGetSystemTimePrecise();
+            HostPerfCounter = 0LL;
+          }
+          else
+          {
+            *((_QWORD *)&v43 + 1) = 0LL;
+          }
+          if ( (v18 & 8) != 0 )
+          {
+            *(_QWORD *)&v44 = __rdtsc();
+            HostPerfCounter = 0LL;
+          }
+          else
+          {
+            *(_QWORD *)&v44 = 0LL;
+          }
+          if ( (v18 & 0x10) != 0 )
+          {
+            HostPerfCounter = EtwpGetHostPerfCounter();
+          }
+          *((_QWORD *)&v44 + 1) = HostPerfCounter;
+LABEL_31:
+          BugCheckParameter2 = *(_QWORD *)(v14 + 24);
+          v22 = BugCheckParameter2;
+          v23 = (*v36)++ & 0xF;
+          v24 = &v36[6 * v23];
+          v24[2] = v22;
+          v24[3] = SharedUserData.TickCountQuad;
+          v24[4] = 0LL;
+          *(_DWORD *)(a1 + 34396) = 0;
+          v25 = (void (*)(__int64, __int64, __int64, __int64))BugCheckParameter2;
+          *(_BYTE *)(a1 + 14522) = 1;
+          v26 = (unsigned int)v36[3];
+          v27 = *v12;
+          v28 = *(char **)(v14 + 32);
+          if ( (char *)v25 == (char *)PfSnTraceTimerRoutine )
+          {
+            PfSnTraceTimerRoutine((struct _KDPC *)v14, v28, (PVOID)v27, (PVOID)v26);
+          }
+          else if ( (char *)v25 == (char *)PopFxResidentTimeoutDpcRoutine )
+          {
+            PopFxResidentTimeoutDpcRoutine(v14);
+          }
+          else if ( v25 == PopPepIdleTimeoutDpcRoutine )
+          {
+            PopPepIdleTimeoutDpcRoutine(v14, (__int64)v28, v27, v26);
+          }
+          else
+          {
+            guard_dispatch_icall_no_overrides(v14, v28, v27, v26);
+          }
+          v29 = v40;
+          *(_BYTE *)(a1 + 14522) = 0;
+          v24[4] = SharedUserData.TickCountQuad;
+          if ( (_DWORD)v15 != *(_DWORD *)(v29 + 484) )
+          {
+            KeBugCheckEx(0xC7u, 5uLL, BugCheckParameter2, v15, *(unsigned int *)(v29 + 484));
+          }
+          result = *(char *)(v29 + 562);
+          if ( v16 != (_BYTE)result )
+          {
+            KeBugCheckEx(0x1F9u, BugCheckParameter2, *(char *)(v29 + 562), 5uLL, 0LL);
+          }
+          if ( v37 )
+          {
+            v48[3] = 8LL;
+            v48[2] = &BugCheckParameter2;
+            result = EtwpHostSiloState;
+            v30 = *(_DWORD *)(EtwpHostSiloState + 4520);
+            for ( i = !_BitScanForward((unsigned int *)&v31, v30); !i; i = !_BitScanForward((unsigned int *)&v31, v30) )
+            {
+              v30 &= v30 - 1;
+              result = EtwpHostSiloState + 32LL * (unsigned int)v31 + 4556;
+              if ( result )
+              {
+                result = *(unsigned int *)(result + 4);
+                if ( (result & 0x80u) != 0LL )
+                {
+                  v32 = *(unsigned __int8 *)(EtwpHostSiloState + 2 * v31 + 4505);
+                  v33 = *(unsigned __int8 *)(EtwpHostSiloState + 2LL * (unsigned int)v31 + 4504);
+                  v48[1] = 8LL;
+                  v48[0] = &v42[8 * v32];
+                  result = EtwpLogKernelEvent((unsigned int)v48, EtwpHostSiloState, v33, 2, 3909, 5245442);
+                }
+              }
+            }
+            v4 = v40;
+          }
+          else
+          {
+            v4 = v29;
+          }
+          goto LABEL_7;
+        }
+      }
+      else
+      {
+        LOBYTE(v18) = 30;
+      }
+      *(LARGE_INTEGER *)&v43 = KeQueryPerformanceCounter(0LL);
+      HostPerfCounter = 0LL;
+      goto LABEL_24;
+    }
+LABEL_7:
+    a3 = v39;
+    a2 = v36;
+    v5 = v35;
+  }
+  while ( v7 < v41 );
+  *(_QWORD *)(a1 + 14432) = 0LL;
+  if ( *(_QWORD *)(a1 + 11528) )
+  {
+    return KiProcessThreadWaitList(a1, 1LL, 0LL);
+  }
+  return result;
+}

@@ -1,0 +1,52 @@
+/*
+ * XREFs of MiFindContiguousPagesRetry
+ * Callers:
+ *     MiFindContiguousPagesEx
+ * Callees:
+ *     __security_check_cookie
+ *     EtwTraceKernelEvent
+ *     MiTrimNoStealPagesFromWorkingSets
+ */
+
+__int64 __fastcall MiFindContiguousPagesRetry(__int64 *a1)
+{
+  __int64 v2; // rdi
+  char v3; // al
+  __int64 result; // rax
+  __int64 v5; // rcx
+  __int128 v6; // [rsp+30h] [rbp-38h] BYREF
+  _QWORD v7[2]; // [rsp+40h] [rbp-28h] BYREF
+
+  if ( !*((_BYTE *)a1 + 9) || !*((_BYTE *)a1 + 10) )
+  {
+    return 3221225495LL;
+  }
+  v2 = *a1;
+  if ( (DWORD1(PerfGlobalGroupMask) & 0x100000) != 0 )
+  {
+    v6 = 0LL;
+    v7[1] = 16LL;
+    v5 = *(_QWORD *)&KeGetCurrentThread()[1].CurrentRunTime;
+    *((_QWORD *)&v6 + 1) = *(_QWORD *)(v2 + 40) << 12;
+    *(_QWORD *)&v6 = v5;
+    v7[0] = &v6;
+    EtwTraceKernelEvent((unsigned int)v7, 1, 537919488, 625, 5249538);
+  }
+  _InterlockedIncrement(&dword_140EF9854);
+  if ( (*(_DWORD *)(v2 + 60) & 0x4000000) == 0 )
+  {
+    *((_DWORD *)a1 + 8) &= ~1u;
+  }
+  *((_DWORD *)a1 + 8) |= 2u;
+  v3 = MiTrimNoStealPagesFromWorkingSets(*(_QWORD *)v2, *((_DWORD *)a1 + 8));
+  *((_BYTE *)a1 + 10) = v3;
+  if ( !v3 )
+  {
+    return 3221225495LL;
+  }
+  *(_WORD *)((char *)a1 + 9) = 0;
+  result = 0LL;
+  *((_DWORD *)a1 + 8) = 0;
+  *(_QWORD *)(v2 + 80) = 0LL;
+  return result;
+}

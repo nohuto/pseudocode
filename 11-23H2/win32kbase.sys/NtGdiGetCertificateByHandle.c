@@ -1,0 +1,66 @@
+/*
+ * XREFs of NtGdiGetCertificateByHandle
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?GetCertificate@COPM@@QEAAJPEAXW4_DXGKMDT_CERTIFICATE_TYPE@@PEAEK@Z
+ *     ?GetCertificateSize@COPM@@QEAAJPEAXW4_DXGKMDT_CERTIFICATE_TYPE@@PEAK@Z
+ *     memmove
+ */
+
+__int64 __fastcall NtGdiGetCertificateByHandle(
+        unsigned __int64 a1,
+        enum _DXGKMDT_CERTIFICATE_TYPE a2,
+        void *a3,
+        unsigned int a4)
+{
+  unsigned int v8; // ebx
+  unsigned __int8 *Pool2; // rsi
+  int CertificateSize; // edi
+  SIZE_T NumberOfBytes; // [rsp+30h] [rbp-38h] BYREF
+  __int64 v13; // [rsp+38h] [rbp-30h]
+  unsigned __int8 *v14; // [rsp+40h] [rbp-28h]
+
+  v8 = 0;
+  LODWORD(NumberOfBytes) = 0;
+  Pool2 = 0LL;
+  v13 = *(_QWORD *)(SGDGetSessionState(a1) + 24);
+  CertificateSize = COPM::GetCertificateSize(*(void ***)(v13 + 3824), a1, a2, (unsigned int *)&NumberOfBytes);
+  if ( CertificateSize >= 0 )
+  {
+    if ( a4 >= (unsigned int)NumberOfBytes )
+    {
+      Pool2 = (unsigned __int8 *)ExAllocatePool2(
+                                   POOL_FLAG_UNINITIALIZED|POOL_FLAG_PAGED,
+                                   (unsigned int)NumberOfBytes,
+                                   'MPOG');
+      v14 = Pool2;
+      if ( Pool2 )
+      {
+        CertificateSize = COPM::GetCertificate(*(void ***)(v13 + 3824), a1, a2, Pool2, NumberOfBytes);
+        if ( CertificateSize >= 0 )
+        {
+          ProbeForWrite(a3, (unsigned int)NumberOfBytes, 1u);
+          memmove(a3, Pool2, (unsigned int)NumberOfBytes);
+        }
+      }
+      else
+      {
+        CertificateSize = -1073741801;
+      }
+    }
+    else
+    {
+      CertificateSize = -1071774450;
+    }
+  }
+  if ( Pool2 )
+  {
+    ExFreePoolWithTag(Pool2, 'MPOG');
+  }
+  if ( CertificateSize < 0 )
+  {
+    return (unsigned int)CertificateSize;
+  }
+  return v8;
+}

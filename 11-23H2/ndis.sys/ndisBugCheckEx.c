@@ -1,0 +1,96 @@
+/*
+ * XREFs of ?ndisBugCheckEx@@YAX_K000@Z
+ * Callers:
+ *     ?ndisBindRequest@@YAXPEAXAEAUBindEngine@Ndis@@AEAVBindState@2@PEBU_NET_PNP_EVENT_NOTIFICATION@@@Z
+ *     ?ndisCreateHandler@@YAJPEAU_DEVICE_OBJECT@@PEAU_NDIS_MINIPORT_BLOCK@@PEAU_IRP@@@Z
+ *     ?ndisDereferenceMiniport@@YAXPEAU_NDIS_MINIPORT_BLOCK@@W4_NDIS_MP_REFTAG@@@Z
+ *     ?ndisDereferenceMiniportForNsi@@YAXPEAU_NDIS_MINIPORT_BLOCK@@W4_NDIS_NSI_REFTAG@@W4_NDIS_MP_REFTAG@@@Z
+ *     ?ndisDereferenceWithTagCompact@@YAXPEAU_NDIS_REFCOUNT_BLOCK@@E@Z
+ *     ?ndisDeviceControlHandler@@YAJPEAU_DEVICE_OBJECT@@PEAU_NDIS_MINIPORT_BLOCK@@PEAU_IRP@@@Z
+ *     ?ndisDoDirectOidRequest@@YAHPEAU_NDIS_OID_REQUEST@@PEAU_NDIS_MINIPORT_BLOCK@@PEAU_NDIS_FILTER_BLOCK@@2@Z
+ *     ?ndisDoOidRequests@@YAXPEAX@Z
+ *     ?ndisExecuteRSSv2DirectOid@@YAXPEAU_NDIS_MINIPORT_BLOCK@@PEAU_NDIS_OID_REQUEST@@PEAU_NDIS_RSS_DPC_WORKER_CONTEXT@@U_PROCESSOR_NUMBER@@@Z
+ *     ?ndisFOidRequestCompleteInternal@@YAXPEAX@Z
+ *     ?ndisFreePerProcessorSlot@@YAXPEAUPNDIS_PER_PROCESSOR_SLOT__@@K@Z
+ *     ?ndisGetRWLockVerifierContext@@YAPEAUNDIS_VERIFY_RW_LOCK_EX@@PEAU_NDIS_RW_LOCK_EX@@@Z
+ *     ?ndisIfDereferenceMiniport@@YAXPEAU_NDIS_IF_BLOCK@@PEAU_NDIS_MINIPORT_BLOCK@@W4_NDIS_MPIF_REFTAG@@@Z
+ *     ?ndisInternalDeregisterMiniportDriver@@YAXPEAX@Z
+ *     ?ndisMIndicatePDConfigChange@@YAEPEAU_NDIS_MINIPORT_BLOCK@@HPEBXKE@Z
+ *     ?ndisMOidRequestCompleteInternal@@YAXPEAXPEAU_NDIS_OID_REQUEST@@H1@Z
+ *     ?ndisMTimerDpcX@@YAXPEAU_KDPC@@PEAX11@Z
+ *     ?ndisNblTrackerVerifyNoNblsHeld@@YAXPEAU_NDIS_NBL_TRACKER@@@Z
+ *     ?ndisNsiEnumerateAllInterfaceInformation@@YAJPEAU_NM_REQUEST_ENUMERATE_OBJECTS_ALL_PARAMETERS@@@Z
+ *     ?ndisNsiGetAllInterfaceInformation@@YAJPEAU_NM_REQUEST_GET_ALL_PARAMETERS@@@Z
+ *     ?ndisNsiGetInterfaceInformation@@YAJPEAU_NM_REQUEST_GET_PARAMETER@@@Z
+ *     ?ndisOidPostPDOpenProvider@@YAXPEAU_NDIS_REQ_TRACKER@@@Z
+ *     ?ndisOidPostRcvFilterClearFilter@@YAXPEAU_NDIS_REQ_TRACKER@@@Z
+ *     ?ndisOidRequestComplete@@YAXPEAU_NDIS_REQ_TRACKER@@@Z
+ *     ?NdisPDAssociateNotificationEvent@@YAXPEAU_NDIS_PD_QUEUE@@PEAU_KEVENT@@@Z
+ *     ?NdisPDDeleteBMGroup@@YAXPEAUPD_BUFFER_MANAGEMENT_GROUP_HANDLE__@@@Z
+ *     ?NdisPDPIRequestDrainNotification@@YAXPEAU_NDIS_PD_QUEUE@@@Z
+ *     ?NdisPDRemoveProviderFromBMGroup@@YAXPEAUNDIS_PD_PROVIDER_HANDLE__@@@Z
+ *     ?NdisPDReportECIteration@@YAXPEAUPD_EC_HANDLE__@@E@Z
+ *     ?NdisPDSetupBufferFromMemoryHandle@@YAXPEAU_PD_BUFFER@@PEAUPD_MEMORY_HANDLE__@@KK@Z
+ *     ?NdisPDSetupBufferFromPdBuffer@@YAXPEAU_PD_BUFFER@@PEBU1@KK@Z
+ *     ?NdisPDStopEC@@YAXPEAUPD_EC_HANDLE__@@@Z
+ *     ?ndisQueuedCheckForHang@@YAXPEAX@Z
+ *     ?ndisQueueOidRequest@@YAHPEAU_NDIS_OID_REQUEST@@PEAU_NDIS_MINIPORT_BLOCK@@PEAU_NDIS_FILTER_BLOCK@@2@Z
+ *     ?ndisRefCountBlockFromRefCountHandle@@YAPEAU_NDIS_REFCOUNT_BLOCK@@PEAUNDIS_REFCOUNT_HANDLE__@@@Z
+ *     ?ndisReferenceMiniportByHandleForNsi@@YAEPEAU_NDIS_MINIPORT_BLOCK@@W4_NDIS_NSI_REFTAG@@W4_NDIS_MP_REFTAG@@@Z
+ *     ?ndisSynchronousOidRequestInternal@@YAHPEAU_NDIS_OBJECT_HEADER@@PEAU_NDIS_MINIPORT_BLOCK@@PEAU_NDIS_FILTER_BLOCK@@PEAU_NDIS_OID_REQUEST@@@Z
+ *     ?ndisTriggerPDDrainNotification@@YAXPEAUNDIS_PD_QUEUE_TRACKER@@@Z
+ *     ?ndisVerifyNdisAcquireRWLockWrite@@YAXPEAU_NDIS_RW_LOCK_EX@@PEAU_LOCK_STATE_EX@@E@Z
+ *     ?ndisVerifyNdisFreeRWLock@@YAXPEAU_NDIS_RW_LOCK_EX@@@Z
+ *     ?ndisVerifyNdisReleaseRWLock@@YAXPEAU_NDIS_RW_LOCK_EX@@PEAU_LOCK_STATE_EX@@@Z
+ *     ?ndisVerifyNdisTryPromoteRWLockFromReadToWrite@@YAEPEAU_NDIS_RW_LOCK_EX@@PEAU_LOCK_STATE_EX@@@Z
+ *     ?ndisVerifyValidRWLockFlags@@YAXE@Z
+ *     ?ndisWaitForKernelObject@@YA_NPEAX_J@Z
+ *     ?ndisWaitForKernelObject@@YAXPEAX@Z
+ *     ?ndisWmiQuerySingleInstance@@YAJPEAU_NDIS_MINIPORT_BLOCK@@PEAU_NDIS_GUID@@PEAUtagWNODE_SINGLE_INSTANCE@@KPEAK@Z
+ *     datapathVerifierReportProblem
+ *     NdisAllocateNetBufferListPool
+ *     NdisAllocateNetBufferPool
+ *     NdisDereferenceWithTag
+ *     NdisDeregisterPoll
+ *     ndisFInvokeSynchronousOidRequestComplete
+ *     NdisFreeCloneNetBufferList
+ *     NdisFreeNetBuffer
+ *     NdisFreeNetBufferList
+ *     NdisFreeRefCount
+ *     NdisFRetryAttach
+ *     NdisFSynchronousOidRequest
+ *     NdisIfAddIfStackEntry
+ *     NdisIfDeregisterProvider
+ *     NdisIfUpdateInterface
+ *     NdisLWMDeregisterMiniportDriver
+ *     NdisLWMInitializeNetworkInterface
+ *     NdisLWMStartNetworkInterface
+ *     NdisLWMUninitializeNetworkInterface
+ *     NdisMAllocateNetBufferSGList
+ *     NdisMDeregisterMiniportDriver
+ *     ndisMInvokeSynchronousOidRequest
+ *     NdisMonitorReceiveDrop
+ *     NdisMPauseComplete
+ *     NdisMRestartComplete
+ *     NdisMTriggerPDDrainNotification
+ *     NdisReferenceWithTag
+ *     NdisRegisterPoll
+ *     ndisReportTimeoutWaitingForExternalDriver
+ *     NdisRequestPoll
+ *     NdisSetPollAffinity
+ *     NdisSynchronousOidRequest
+ *     ndisValidateSGDmaDescription
+ *     ndisVerifySynchronousOidAfterCompletion
+ *     ndisWaitForExternalDriver
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall __noreturn ndisBugCheckEx(
+        ULONG_PTR BugCheckParameter1,
+        ULONG_PTR BugCheckParameter2,
+        ULONG_PTR BugCheckParameter3,
+        ULONG_PTR BugCheckParameter4)
+{
+  KeBugCheckEx(0x7Cu, BugCheckParameter1, BugCheckParameter2, BugCheckParameter3, BugCheckParameter4);
+}

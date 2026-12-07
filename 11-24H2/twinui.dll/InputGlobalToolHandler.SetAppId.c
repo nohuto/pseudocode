@@ -1,0 +1,38 @@
+/*
+ * XREFs of ?SetAppId@InputGlobalToolHandler@@QEAAJPEBG@Z
+ * Callers:
+ *     ?_SetAppId@AppCustomizedMenuMap@@AEAAJPEBG@Z
+ * Callees:
+ *     ?assign@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@QEAAAEAV12@QEBG_K@Z
+ */
+
+__int64 __fastcall InputGlobalToolHandler::SetAppId(InputGlobalToolHandler *this, const unsigned __int16 *a2)
+{
+  unsigned __int64 v2; // r8
+  char *v3; // rcx
+  const char *v4; // r9
+  __int64 result; // rax
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  v2 = -1LL;
+  do
+  {
+    ++v2;
+  }
+  while ( a2[v2] );
+  v3 = (char *)this + 144;
+  try
+  {
+    std::wstring::assign(v3, a2, v2);
+    result = 0LL;
+  }
+  catch ( ... )
+  {
+    return (unsigned int)wil::details::in1diag3::Return_CaughtException(
+                           retaddr,
+                           (void *)0x3A4,
+                           (unsigned int)"shell\\twinui\\inputdial\\experiencemanager\\inputdialglobaltools.cpp",
+                           v4);
+  }
+  return result;
+}

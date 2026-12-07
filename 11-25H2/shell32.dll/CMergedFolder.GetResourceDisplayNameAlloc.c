@@ -1,0 +1,90 @@
+/*
+ * XREFs of ?GetResourceDisplayNameAlloc@CMergedFolder@@UEAAJPEFBU_ITEMID_CHILD@@PEAPEAGPEAH@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1?$out_param_t@V?$unique_ptr@U_ITEMID_CHILD@@U?$function_deleter@P6AXPEAX@Z$1?CoTaskMemFree@@YAX0@Z@wil@@@wistd@@@details@wil@@QEAA@XZ
+ *     ?_NamespaceForItem@CMergedFolder@@IEAAJPEFBU_ITEMID_CHILD@@KKPEAPEAUIShellFolder@@PEAPEAU2@PEAPEAVCMergedFldrNamespace@@H@Z
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?reset@?$unique_ptr@U_ITEMID_CHILD@@U?$function_deleter@P6AXPEAX@Z$1?CoTaskMemFree@@YAX0@Z@wil@@@wistd@@QEAAXPEAU_ITEMID_CHILD@@@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=2
+__int64 __fastcall CMergedFolder::GetResourceDisplayNameAlloc(
+        CMergedFolder *this,
+        const struct _ITEMID_CHILD *a2,
+        unsigned __int16 **a3,
+        int *a4)
+{
+  int v6; // ebx
+  __int64 (__fastcall ***v7)(_QWORD, GUID *, __int64 *); // rdi
+  __int64 (__fastcall *v8)(_QWORD, GUID *, __int64 *); // rbx
+  int v9; // eax
+  __int64 v10; // rdx
+  struct CMergedFldrNamespace *v12; // [rsp+40h] [rbp-40h] BYREF
+  void **v13; // [rsp+48h] [rbp-38h] BYREF
+  struct _ITEMID_CHILD *v14; // [rsp+50h] [rbp-30h] BYREF
+  char v15; // [rsp+58h] [rbp-28h]
+  __int64 v16; // [rsp+60h] [rbp-20h] BYREF
+  void *v17; // [rsp+68h] [rbp-18h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+A8h] [rbp+28h]
+
+  *a3 = 0LL;
+  *a4 = -1;
+  v12 = 0LL;
+  v17 = 0LL;
+  v13 = &v17;
+  v14 = 0LL;
+  v15 = 1;
+  v6 = CMergedFolder::_NamespaceForItem((CMergedFolder *)((char *)this - 64), a2, 256, 256, 0LL, &v14, &v12, 0);
+  wil::details::out_param_t<wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>::~out_param_t<wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>>((__int64)&v13);
+  if ( v6 >= 0 )
+  {
+    v16 = 0LL;
+    v7 = *(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))v12;
+    v8 = ***(__int64 (__fastcall ****)(_QWORD, GUID *, __int64 *))v12;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
+    v9 = v8(v7, &GUID_2536f9ac_2876_408a_9adf_1fe1c14c0e7f, &v16);
+    v6 = v9;
+    if ( v9 >= 0 )
+    {
+      v9 = (*(__int64 (__fastcall **)(__int64, void *, unsigned __int16 **, int *))(*(_QWORD *)v16 + 32LL))(
+             v16,
+             v17,
+             a3,
+             a4);
+      v6 = v9;
+      if ( v9 >= 0 )
+      {
+        Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
+        v6 = 0;
+        goto LABEL_9;
+      }
+      v10 = 3339LL;
+    }
+    else
+    {
+      v10 = 3338LL;
+    }
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      v10,
+      (__int64)"shell\\shell32\\mergfldr.cpp",
+      (const char *)(unsigned int)v9);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v16);
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      3336LL,
+      (__int64)"shell\\shell32\\mergfldr.cpp",
+      (const char *)(unsigned int)v6);
+  }
+LABEL_9:
+  wistd::unique_ptr<_ITEMID_CHILD,wil::function_deleter<void (*)(void *),&void CoTaskMemFree(void *)>>::reset(&v17, 0LL);
+  return (unsigned int)v6;
+}

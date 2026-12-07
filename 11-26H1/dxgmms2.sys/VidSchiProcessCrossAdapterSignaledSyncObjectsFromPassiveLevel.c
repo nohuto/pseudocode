@@ -1,0 +1,29 @@
+/*
+ * XREFs of ?VidSchiProcessCrossAdapterSignaledSyncObjectsFromPassiveLevel@@YAXPEAU_VIDSCH_GLOBAL@@@Z
+ * Callers:
+ *     VidSchFlushAdapter
+ * Callees:
+ *     ??0AcquireSpinLock@@QEAA@AEA_K_N1@Z
+ *     ??1HwQueueStagingList@@QEAA@XZ
+ *     ?Release@AcquireSpinLock@@QEAAXXZ
+ *     VidSchiProcessCrossAdapterSignaledSyncObjects
+ */
+
+void __fastcall VidSchiProcessCrossAdapterSignaledSyncObjectsFromPassiveLevel(struct _VIDSCH_GLOBAL *a1)
+{
+  _KEVENT *v2; // [rsp+20h] [rbp-50h] BYREF
+  _QWORD v3[2]; // [rsp+28h] [rbp-48h] BYREF
+  char v4; // [rsp+38h] [rbp-38h]
+  int v5; // [rsp+3Ch] [rbp-34h]
+  _BYTE v6[48]; // [rsp+40h] [rbp-30h] BYREF
+
+  AcquireSpinLock::AcquireSpinLock((AcquireSpinLock *)v6, (unsigned __int64 *)a1 + 252, 1, 0);
+  v2 = (_KEVENT *)a1;
+  v4 = 0;
+  v3[1] = v3;
+  v5 = 2;
+  v3[0] = v3;
+  VidSchiProcessCrossAdapterSignaledSyncObjects((HwQueueStagingList *)&v2, (__int64)a1);
+  HwQueueStagingList::~HwQueueStagingList(&v2);
+  AcquireSpinLock::Release((AcquireSpinLock *)v6);
+}

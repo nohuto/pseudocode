@@ -1,0 +1,12 @@
+/*
+ * XREFs of RtlZeroMemory
+ * Callers:
+ *     <none>
+ * Callees:
+ *     memset
+ */
+
+void __stdcall RtlZeroMemory(void *a1, SIZE_T Length)
+{
+  memset(a1, 0, Length);
+}

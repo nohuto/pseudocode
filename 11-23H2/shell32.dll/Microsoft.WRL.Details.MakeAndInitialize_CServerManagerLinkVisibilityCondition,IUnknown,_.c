@@ -1,0 +1,40 @@
+/*
+ * XREFs of ??$MakeAndInitialize@VCServerManagerLinkVisibilityCondition@@UIUnknown@@$$V@Details@WRL@Microsoft@@YAJPEAPEAUIUnknown@@@Z
+ * Callers:
+ *     ?CreateInstance@?$SimpleClassFactory@VCServerManagerLinkVisibilityCondition@@$0A@@WRL@Microsoft@@UEAAJPEAUIUnknown@@AEBU_GUID@@PEAPEAX@Z
+ * Callees:
+ *     ??0?$RuntimeClass@U?$RuntimeClassFlags@$01@WRL@Microsoft@@UIControlPanelVisibilityCondition@@@WRL@Microsoft@@QEAA@XZ
+ *     ??1?$MakeAllocator@VCreateObjectTaskServer@@@Details@WRL@Microsoft@@QEAA@XZ
+ *     ??2@YAPEAX_KAEBUnothrow_t@std@@@Z
+ *     _guard_xfg_dispatch_icall_nop
+ */
+
+__int64 __fastcall Microsoft::WRL::Details::MakeAndInitialize<CServerManagerLinkVisibilityCondition,IUnknown,>(
+        _QWORD *a1)
+{
+  void *v2; // rax
+  void *v3; // rdi
+  unsigned int v5; // ebx
+  void *v6; // [rsp+30h] [rbp+8h] BYREF
+
+  *a1 = 0LL;
+  v2 = operator new(0x10uLL, (const struct std::nothrow_t *)&std::nothrow);
+  v3 = v2;
+  v6 = v2;
+  if ( v2 )
+  {
+    Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IControlPanelVisibilityCondition>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,IControlPanelVisibilityCondition>((__int64)v2);
+    *(_QWORD *)v3 = &CServerManagerLinkVisibilityCondition::`vftable';
+    v5 = ((__int64 (__fastcall *)(void *, GUID *, _QWORD *))CServerManagerLinkVisibilityCondition::`vftable')(
+           v3,
+           &GUID_00000000_0000_0000_c000_000000000046,
+           a1);
+    (*(void (__fastcall **)(void *))(*(_QWORD *)v3 + 16LL))(v3);
+    return v5;
+  }
+  else
+  {
+    Microsoft::WRL::Details::MakeAllocator<CreateObjectTaskServer>::~MakeAllocator<CreateObjectTaskServer>(&v6);
+    return 2147942414LL;
+  }
+}

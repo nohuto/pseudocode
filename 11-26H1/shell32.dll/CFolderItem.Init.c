@@ -1,0 +1,28 @@
+/*
+ * XREFs of ?Init@CFolderItem@@QEAAJPEAVCFolder@@PEFBU_ITEMID_CHILD@@@Z
+ * Callers:
+ *     ?CFolderItem_Create@@YAJPEAVCFolder@@PEFBU_ITEMID_CHILD@@PEAPEAUFolderItem@@@Z
+ * Callees:
+ *     ?GetItemFolder@@YAJPEAVCFolder@@PEFBU_ITEMIDLIST_RELATIVE@@PEAPEAV1@@Z
+ *     ?SHILCloneFirst@@YAJPEFBU_ITEMIDLIST_RELATIVE@@PEAPEAU_ITEMID_CHILD@@@Z
+ */
+
+__int64 __fastcall CFolderItem::Init(CFolderItem *this, struct CFolder *a2, const ITEMIDLIST *a3)
+{
+  __int64 result; // rax
+
+  if ( *((_DWORD *)this + 26) )
+  {
+    return 2147549183LL;
+  }
+  result = GetItemFolder(a2, a3, (struct CFolder **)this + 11);
+  if ( (int)result >= 0 )
+  {
+    result = SHILCloneFirst(a3, (struct _ITEMID_CHILD **)this + 12);
+    if ( (int)result >= 0 )
+    {
+      *((_DWORD *)this + 26) = 1;
+    }
+  }
+  return result;
+}

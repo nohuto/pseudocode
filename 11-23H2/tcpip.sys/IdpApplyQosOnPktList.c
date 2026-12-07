@@ -1,0 +1,93 @@
+/*
+ * XREFs of IdpApplyQosOnPktList
+ * Callers:
+ *     IdpInboundInternetTrafficCalloutClassifyV4
+ *     IdpInboundInternetTrafficCalloutClassifyV6
+ * Callees:
+ *     __security_check_cookie
+ *     IdpQosSetFlowOnInboundPkt
+ *     WfpReportError
+ */
+
+__int64 __fastcall IdpApplyQosOnPktList(_QWORD *a1, __int64 a2, __int64 a3, __int128 *a4, int a5)
+{
+  __int64 v5; // rax
+  __int64 v6; // rbx
+  _OWORD *v8; // rsi
+  __int64 v9; // rdx
+  int v10; // eax
+  char v11; // cl
+  int v12; // eax
+  __int128 v13; // xmm0
+  __int64 v14; // rax
+  __int64 v16; // [rsp+20h] [rbp-50h] BYREF
+  int v17; // [rsp+28h] [rbp-48h]
+  __int128 v18; // [rsp+2Ch] [rbp-44h]
+  _OWORD v19[2]; // [rsp+40h] [rbp-30h] BYREF
+
+  v5 = *(_QWORD *)(a3 + 56);
+  v6 = 0LL;
+  v16 = 0LL;
+  v8 = 0LL;
+  v17 = a5;
+  v9 = *(_QWORD *)(v5 + 72);
+  v18 = 0LL;
+  memset(v19, 0, 28);
+  if ( a5 )
+  {
+    switch ( a5 )
+    {
+      case 1:
+        LOBYTE(v16) = *(_BYTE *)(v9 + 20);
+        v10 = *(_DWORD *)(v9 + 24);
+        break;
+      case 2:
+        LOBYTE(v16) = *(_BYTE *)(v9 + 28);
+        v10 = *(_DWORD *)(v9 + 32);
+        break;
+      case 3:
+        LOBYTE(v16) = *(_BYTE *)(v9 + 36);
+        v10 = *(_DWORD *)(v9 + 40);
+        break;
+      default:
+        LOBYTE(v16) = *(_BYTE *)(v9 + 44);
+        v10 = *(_DWORD *)(v9 + 48);
+        break;
+    }
+    HIDWORD(v16) = v10;
+  }
+  else
+  {
+    v11 = *(_BYTE *)(v9 + 8);
+    HIDWORD(v16) = *(_DWORD *)(v9 + 12);
+    v12 = *(_DWORD *)(v9 + 16);
+    LOBYTE(v16) = v11;
+    if ( v12 )
+    {
+      v13 = *a4;
+      LOBYTE(v19[0]) = v11;
+      v8 = v19;
+      DWORD1(v19[0]) = v12;
+      *(_OWORD *)((char *)v19 + 12) = v13;
+    }
+  }
+  if ( a1 )
+  {
+    while ( 1 )
+    {
+      v14 = IdpQosSetFlowOnInboundPkt((__int64)a1, &v16, v8);
+      v6 = v14;
+      if ( v14 )
+      {
+        break;
+      }
+      a1 = (_QWORD *)*a1;
+      if ( !a1 )
+      {
+        return v6;
+      }
+    }
+    WfpReportError(v14, "IdpApplyQosOnPktList");
+  }
+  return v6;
+}

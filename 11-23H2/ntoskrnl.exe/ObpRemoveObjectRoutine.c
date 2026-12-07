@@ -1,0 +1,48 @@
+/*
+ * XREFs of ObpRemoveObjectRoutine
+ * Callers:
+ *     NtSetInformationWorkerFactory
+ *     NtWaitForWorkViaWorkerFactory
+ *     ObfDereferenceObject
+ *     ObfDereferenceObjectWithTag
+ *     ObpProcessRemoveObjectQueue
+ * Callees:
+ *     _guard_dispatch_icall
+ *     KeBugCheckEx
+ *     ObpFreeObject
+ */
+
+void __fastcall ObpRemoveObjectRoutine(__int64 a1, char a2)
+{
+  ULONG_PTR v4; // rdi
+  __int64 v5; // [rsp+60h] [rbp+8h] BYREF
+
+  v4 = ObTypeIndexTable[(unsigned __int8)ObHeaderCookie ^ *(unsigned __int8 *)(a1 + 24) ^ (unsigned __int64)BYTE1(a1)];
+  if ( (PVOID)v4 == ObpTypeObjectType )
+  {
+    KeBugCheckEx(0xF4u, v4, a1 + 48, 0LL, 0LL);
+  }
+  v5 = *(_QWORD *)(a1 + 40);
+  if ( v5 )
+  {
+    (*(void (__fastcall **)(__int64, __int64, _QWORD, _QWORD, _QWORD, __int64 *, _DWORD, _QWORD, _BYTE))(v4 + 152))(
+      a1 + 48,
+      2LL,
+      0LL,
+      0LL,
+      0LL,
+      &v5,
+      0,
+      0LL,
+      0);
+  }
+  if ( *(_QWORD *)(v4 + 136) )
+  {
+    if ( !a2 )
+    {
+      *(_BYTE *)(a1 + 27) |= 0x80u;
+    }
+    (*(void (__fastcall **)(__int64))(v4 + 136))(a1 + 48);
+  }
+  ObpFreeObject(a1);
+}

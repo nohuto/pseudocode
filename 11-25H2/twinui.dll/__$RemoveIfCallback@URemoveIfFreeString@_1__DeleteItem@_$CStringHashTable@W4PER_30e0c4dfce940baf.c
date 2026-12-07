@@ -1,0 +1,43 @@
+/*
+ * XREFs of ??$RemoveIfCallback@URemoveIfFreeString@?1??DeleteItem@?$CStringHashTable@W4PERSISTED_APPLICATION_DATA_FLAGS@@VCStringHashPolicy@@VCStringCompare@@@@QEAAJAEBQEBG@Z@@?$CSimpleHashTable@PEBGW4PERSISTED_APPLICATION_DATA_FLAGS@@VCStringHashPolicy@@VCStringCompare@@VCDefaultResizePolicy@@VCDefaultRehashPolicy@@@@QEAAXAEAURemoveIfFreeString@?1??DeleteItem@?$CStringHashTable@W4PERSISTED_APPLICATION_DATA_FLAGS@@VCStringHashPolicy@@VCStringCompare@@@@QEAAJAEBQEBG@Z@@Z
+ * Callers:
+ *     ?ClearPerSessionApplicationFlags@CDataPersistence@DataPersistence@@UEAAJPEBGW4PERSISTED_APPLICATION_DATA_FLAGS@@@Z
+ * Callees:
+ *     ?CompareKey@CStringCompare@@SAHQEBG0@Z
+ */
+
+_UNKNOWN **__fastcall ___RemoveIfCallback_URemoveIfFreeString__1__DeleteItem___CStringHashTable_W4PERSISTED_APPLICATION_DATA_FLAGS__VCStringHashPolicy__VCStringCompare____QEAAJAEBQEBG_Z____CSimpleHashTable_PEBGW4PERSISTED_APPLICATION_DATA_FLAGS__VCStringHashPolicy__VCStringCompare__VCDefaultResizePolicy__VCDefaultRehashPolicy____QEAAXAEAURemoveIfFreeString__1__DeleteItem___CStringHashTable_W4PERSISTED_APPLICATION_DATA_FLAGS__VCStringHashPolicy__VCStringCompare____QEAAJAEBQEBG_Z__Z(
+        __int64 a1,
+        __int64 a2)
+{
+  _UNKNOWN **result; // rax
+  __int64 i; // rdi
+  __int64 v6; // rbp
+  _UNKNOWN *retaddr; // [rsp+28h] [rbp+0h] BYREF
+
+  result = &retaddr;
+  if ( *(_QWORD *)(a1 + 16) )
+  {
+    for ( i = 0LL; (unsigned int)i < *(_DWORD *)(a1 + 4); i = (unsigned int)(i + 1) )
+    {
+      v6 = *(_QWORD *)(a1 + 16);
+      if ( *(_DWORD *)(v6 + 24 * i) == 1 )
+      {
+        result = (_UNKNOWN **)CStringCompare::CompareKey(*(const WCHAR **)(v6 + 24 * i + 8), *(const WCHAR **)(a2 + 8));
+        if ( (_DWORD)result )
+        {
+          CoTaskMemFree(*(LPVOID *)(v6 + 24 * i + 8));
+          *(_BYTE *)a2 = 1;
+          result = *(_UNKNOWN ***)(a1 + 16);
+          if ( LODWORD(result[3 * i]) == 1 )
+          {
+            LODWORD(result[3 * i]) = 2;
+            ++*(_DWORD *)(a1 + 8);
+            --*(_DWORD *)a1;
+          }
+        }
+      }
+    }
+  }
+  return result;
+}

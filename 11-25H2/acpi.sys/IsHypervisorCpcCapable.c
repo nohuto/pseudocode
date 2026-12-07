@@ -1,0 +1,21 @@
+/*
+ * XREFs of IsHypervisorCpcCapable
+ * Callers:
+ *     ACPIRootInitialize
+ * Callees:
+ *     __security_check_cookie
+ */
+
+bool IsHypervisorCpcCapable()
+{
+  char v0; // bl
+  __int128 SystemInformation; // [rsp+20h] [rbp-28h] BYREF
+
+  v0 = 0;
+  SystemInformation = 0LL;
+  if ( ZwQuerySystemInformation(SystemHypervisorInformation, &SystemInformation, 0x10u, 0LL) >= 0 )
+  {
+    return (WORD4(SystemInformation) & 0x400) != 0LL;
+  }
+  return v0;
+}

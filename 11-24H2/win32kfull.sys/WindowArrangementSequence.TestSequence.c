@@ -1,0 +1,57 @@
+/*
+ * XREFs of ?TestSequence@WindowArrangementSequence@@YAXQEBUtagHOTKEY@@IIIH@Z
+ * Callers:
+ *     ?xxxDoHotKeyStuff@@YA_NE_NKPEAUtagINPUT_MESSAGE_SOURCE@@@Z
+ * Callees:
+ *     ?TestHotKey@WindowArrangementSequence@@YAXQEBUtagHOTKEY@@@Z
+ *     ?WindowArrangementSequenceFinished@WindowArrangementSequence@@YAXW4ARRANGEMENT_HOTKEY_DISAMBIGUATION@@@Z
+ */
+
+void __fastcall WindowArrangementSequence::TestSequence(
+        WindowArrangementSequence *this,
+        const struct tagHOTKEY *const a2,
+        int a3,
+        unsigned __int16 a4,
+        unsigned int a5)
+{
+  unsigned __int16 v7; // bp
+  __int64 v9; // rax
+  int v10; // ecx
+  __int64 UserSessionState; // rax
+  const struct tagHOTKEY *v12; // rdx
+
+  v7 = (unsigned __int16)a2;
+  if ( this )
+  {
+    UserSessionState = W32GetUserSessionState(this);
+    v12 = (const struct tagHOTKEY *)(a4 | (v7 << 16));
+    if ( (int)v12 != *(_QWORD *)(UserSessionState + 15016) )
+    {
+      WindowArrangementSequence::TestHotKey(this, v12);
+    }
+  }
+  else if ( a5 )
+  {
+    v9 = W32GetUserSessionState(0LL);
+    if ( !a3 )
+    {
+      if ( !*(_DWORD *)(v9 + 50944) )
+      {
+        return;
+      }
+      goto LABEL_12;
+    }
+    if ( *(_DWORD *)(v9 + 50944) && (a3 & 0xE) == 0 )
+    {
+LABEL_12:
+      v10 = 1;
+      goto LABEL_9;
+    }
+  }
+  else if ( a3 == 8 && *(_DWORD *)(W32GetUserSessionState(0LL) + 50944) )
+  {
+    v10 = 2;
+LABEL_9:
+    WindowArrangementSequence::WindowArrangementSequenceFinished(v10);
+  }
+}

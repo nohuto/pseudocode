@@ -1,0 +1,62 @@
+/*
+ * XREFs of ?CalculatePositionAnimationDuration@CInteractionTracker@@AEAAMAEBUD2DVector3@@@Z
+ * Callers:
+ *     ?ProcessMousewheelManipulation@CInteractionTracker@@AEAAXXZ
+ * Callees:
+ *     ?ClampValueToBoundary@CInteractionTracker@@QEAAMW4ScrollAxis@@M@Z
+ *     sqrtf_0
+ */
+
+float __fastcall CInteractionTracker::CalculatePositionAnimationDuration(
+        CInteractionTracker *this,
+        const struct D2DVector3 *a2)
+{
+  unsigned __int64 v3; // rcx
+  float v5; // xmm9_4
+  bool v6; // cl
+  float v7; // xmm8_4
+  bool v8; // al
+  float v9; // xmm9_4
+  float v10; // xmm8_4
+  float v11; // xmm7_4
+  float v12; // xmm3_4
+  _DWORD *v13; // rcx
+  float v14; // xmm0_4
+  float v15; // xmm0_4
+  __int64 v16; // [rsp+20h] [rbp-58h]
+  float v17; // [rsp+28h] [rbp-50h]
+
+  v3 = *((_QWORD *)this + 10) - *(_QWORD *)a2;
+  if ( !v3 )
+  {
+    v3 = *((unsigned int *)this + 22) - (unsigned __int64)*((unsigned int *)a2 + 2);
+  }
+  if ( !v3 )
+  {
+    return FLOAT_0_001;
+  }
+  v5 = *(float *)a2;
+  v6 = *(float *)a2 >= *((float *)this + 23) && *((float *)this + 26) >= v5;
+  v7 = *((float *)a2 + 1);
+  v8 = v7 >= *((float *)this + 24) && *((float *)this + 27) >= v7;
+  if ( v6 && v8 )
+  {
+    return *((float *)this + 32);
+  }
+  v9 = v5 - *((float *)this + 20);
+  v10 = v7 - *((float *)this + 21);
+  v11 = *((float *)a2 + 2) - *((float *)this + 22);
+  v16 = *(_QWORD *)a2;
+  v17 = *((float *)a2 + 2);
+  v12 = CInteractionTracker::ClampValueToBoundary(this, 0, COERCE_DOUBLE((unsigned __int64)(unsigned int)*(_QWORD *)a2)).m128_f32[0]
+      - *((float *)this + 20);
+  v14 = CInteractionTracker::ClampValueToBoundary(v13, 1, COERCE_DOUBLE((unsigned __int64)HIDWORD(v16))).m128_f32[0];
+  v15 = sqrtf_0(
+          (float)((float)((float)(v14 - *((float *)this + 21)) * (float)(v14 - *((float *)this + 21)))
+                + (float)(v12 * v12))
+        + (float)((float)(v17 - *((float *)this + 22)) * (float)(v17 - *((float *)this + 22))));
+  return fmaxf(
+           v15
+         / (float)(sqrtf_0((float)((float)(v10 * v10) + (float)(v9 * v9)) + (float)(v11 * v11)) / *((float *)this + 32)),
+           0.001);
+}

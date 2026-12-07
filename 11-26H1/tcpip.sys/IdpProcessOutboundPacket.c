@@ -1,0 +1,59 @@
+/*
+ * XREFs of IdpProcessOutboundPacket
+ * Callers:
+ *     IdpOutboundCorpnetTrafficCalloutClassifyV6
+ * Callees:
+ *     IdpProcessOutboundUdpPacket
+ *     IdpProcessStateLookup
+ *     IdpSkipIntermediateIPHdrs
+ *     NetioRetreatNetBuffer
+ *     WfpReportError
+ *     WfpReportSysErrorAsNtStatus
+ */
+
+__int64 __fastcall IdpProcessOutboundPacket(_LIST_ENTRY **a1, _QWORD *a2, _NET_BUFFER *a3, __int64 a4)
+{
+  ULONG DataOffset; // r15d
+  __int64 v9; // rbx
+  __int64 v10; // rcx
+  __int64 v11; // rax
+  __int64 v12; // rax
+  int v14; // [rsp+80h] [rbp+18h] BYREF
+
+  DataOffset = a3->DataOffset;
+  v14 = 0;
+  v9 = IdpSkipIntermediateIPHdrs(a3, &v14);
+  if ( !v9 )
+  {
+    if ( v14 == 17 )
+    {
+      v11 = IdpProcessOutboundUdpPacket(a1, a2, a3, a4);
+      goto LABEL_10;
+    }
+    if ( v14 == 50 )
+    {
+      v12 = IdpProcessStateLookup(a1, a2, 0, *(_DWORD **)(*(_QWORD *)(a4 + 56) + 72LL), 1, 1);
+      v9 = v12;
+      if ( v12 )
+      {
+        WfpReportError(v12, "IdpProcessOutboundEspPacket");
+      }
+    }
+    else if ( v14 != 58 )
+    {
+      v10 = *(_QWORD *)(*(_QWORD *)(a4 + 56) + 72LL);
+      if ( (*(_DWORD *)(v10 + 60) & 8) == 0 )
+      {
+        v11 = WfpReportSysErrorAsNtStatus(v10, "IdpProcessOutboundPacket", -1070170112);
+LABEL_10:
+        v9 = v11;
+      }
+    }
+  }
+  NetioRetreatNetBuffer(a3, a3->DataOffset - DataOffset, 0);
+  if ( v9 )
+  {
+    WfpReportError(v9, "IdpProcessOutboundPacket");
+  }
+  return v9;
+}

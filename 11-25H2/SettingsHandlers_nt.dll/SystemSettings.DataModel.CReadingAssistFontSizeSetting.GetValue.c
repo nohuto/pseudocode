@@ -1,0 +1,19 @@
+/*
+ * XREFs of ?GetValue@CReadingAssistFontSizeSetting@DataModel@SystemSettings@@MEAAKXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_ReadingAssist@@@details@wil@@QEAA_NW4ReportingKind@3@@Z
+ *     ?SHRegGetDWORD@@YAJPEAUHKEY__@@PEBG1PEAK@Z
+ */
+
+__int64 __fastcall SystemSettings::DataModel::CReadingAssistFontSizeSetting::GetValue(
+        SystemSettings::DataModel::CReadingAssistFontSizeSetting *this)
+{
+  unsigned int v3; // [rsp+30h] [rbp+8h] BYREF
+
+  wil::details::FeatureImpl<__WilFeatureTraits_Feature_ReadingAssist>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_ReadingAssist>::GetImpl'::`2'::impl);
+  v3 = *(_DWORD *)(*((_QWORD *)this + 11) + 32LL);
+  SHRegGetDWORD(HKEY_CURRENT_USER, L"Software\\Microsoft\\ReadingAssist", L"FontSize", &v3);
+  return v3;
+}

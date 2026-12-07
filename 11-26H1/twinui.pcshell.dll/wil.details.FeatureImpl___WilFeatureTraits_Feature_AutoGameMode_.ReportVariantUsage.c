@@ -1,0 +1,59 @@
+/*
+ * XREFs of ?ReportVariantUsage@?$FeatureImpl@U__WilFeatureTraits_Feature_AutoGameMode@@@details@wil@@QEAAX_NW4Variant_AutoGameMode@@W4VariantReportingKind@3@_K@Z
+ * Callers:
+ *     ?__private_GetVariant@?$FeatureImpl@U__WilFeatureTraits_Feature_AutoGameMode@@@details@wil@@QEAA?AW4Variant_AutoGameMode@@W4VariantReportingKind@3@_N@Z
+ * Callees:
+ *     ?GetCachedVariantState@?$FeatureImpl@U__WilFeatureTraits_Feature_AutoGameMode@@@details@wil@@AEAA?ATwil_details_FeatureStateCache@@XZ
+ *     ?ReportVariantUsageToService@details@wil@@YAXPEAUwil_details_FeatureReportingCache@@IHHPEBUFEATURE_LOGGED_TRAITS@@HEIW4wil_VariantReportingKind@@_K@Z
+ */
+
+_UNKNOWN **__fastcall wil::details::FeatureImpl<__WilFeatureTraits_Feature_AutoGameMode>::ReportVariantUsage(
+        volatile signed __int32 *a1,
+        unsigned __int8 a2,
+        unsigned __int8 a3,
+        int a4,
+        unsigned __int64 a5)
+{
+  unsigned int v7; // esi
+  unsigned int v9; // r8d
+  unsigned __int64 v10; // rax
+  unsigned __int64 v11; // rax
+  int v13; // [rsp+60h] [rbp+8h] BYREF
+  __int16 v14; // [rsp+64h] [rbp+Ch]
+
+  v7 = a2;
+  a5 = *(_QWORD *)Feature_AutoGameMode__descriptor;
+  v9 = a5;
+  if ( (a5 & 4) != 0 )
+  {
+    v10 = a5;
+  }
+  else
+  {
+    v10 = *(_QWORD *)wil::details::FeatureImpl<__WilFeatureTraits_Feature_AutoGameMode>::GetCachedVariantState(
+                       (wil::details *)a1,
+                       (__int64)&a5);
+    a5 = v10;
+    v9 = v10;
+  }
+  if ( a3 )
+  {
+    v11 = HIDWORD(v10);
+  }
+  else
+  {
+    LODWORD(v11) = 0;
+  }
+  v13 = 0;
+  v14 = 3;
+  return wil::details::ReportVariantUsageToService(
+           a1 + 2,
+           0xA8161Eu,
+           (v9 >> 10) & 1,
+           (v9 >> 11) & 1,
+           (__int64)&v13,
+           v7,
+           a3,
+           v11,
+           a4);
+}

@@ -1,0 +1,48 @@
+/*
+ * XREFs of ??0BackTracker@@QEAA@XZ
+ * Callers:
+ *     ??$MakeAndInitialize@VBackTracker@@UIUnknown@@$$V@Details@WRL@Microsoft@@YAJPEAPEAUIUnknown@@@Z
+ * Callees:
+ *     ??0?$ActivityBase@VWindowManagementLogging@@$00$0EAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA@PEBD_N@Z
+ *     ??0?$RuntimeClass@U?$RuntimeClassFlags@$01@WRL@Microsoft@@VCImmersiveShellComponentWithSite@@UIBackComponentService@@UIInAppBackHandlerNotifications@@UITabletModeChangeListener@@UIApplicationViewChangeListener@@UIShellTargetingChangeNotification@@UITabletModePositionerManagerNotification@@@WRL@Microsoft@@QEAA@XZ
+ */
+
+BackTracker *__fastcall BackTracker::BackTracker(BackTracker *this)
+{
+  Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CImmersiveShellComponentWithSite,IBackComponentService,IInAppBackHandlerNotifications,ITabletModeChangeListener,IApplicationViewChangeListener,IShellTargetingChangeNotification,ITabletModePositionerManagerNotification>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CImmersiveShellComponentWithSite,IBackComponentService,IInAppBackHandlerNotifications,ITabletModeChangeListener,IApplicationViewChangeListener,IShellTargetingChangeNotification,ITabletModePositionerManagerNotification>((__int64)this);
+  *(_QWORD *)this = &BackTracker::`vftable';
+  *((_QWORD *)this + 3) = &BackTracker::`vftable'{for `IImmersiveShellComponent'};
+  *((_QWORD *)this + 4) = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CImmersiveShellComponentWithSite,IBackComponentService,IInAppBackHandlerNotifications,ITabletModeChangeListener,IApplicationViewChangeListener,IShellTargetingChangeNotification,ITabletModePositionerManagerNotification>::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IServiceProvider>'};
+  *((_QWORD *)this + 11) = &BackTracker::`vftable'{for `IBackComponentService'};
+  *((_QWORD *)this + 12) = &BackTracker::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IInAppBackHandlerNotifications,ITabletModeChangeListener,IApplicationViewChangeListener,IShellTargetingChangeNotification,ITabletModePositionerManagerNotification>'};
+  *((_QWORD *)this + 13) = &BackTracker::`vftable'{for `ITabletModeChangeListener'};
+  *((_QWORD *)this + 14) = &BackTracker::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IApplicationViewChangeListener,IShellTargetingChangeNotification,ITabletModePositionerManagerNotification>'};
+  *((_QWORD *)this + 15) = &BackTracker::`vftable'{for `IShellTargetingChangeNotification'};
+  *((_QWORD *)this + 16) = &BackTracker::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,ITabletModePositionerManagerNotification>'};
+  *((_QWORD *)this + 18) = 0LL;
+  *((_QWORD *)this + 19) = 0LL;
+  *((_QWORD *)this + 20) = 0LL;
+  *((_QWORD *)this + 21) = 0LL;
+  *((_BYTE *)this + 176) = 0;
+  wil::ActivityBase<WindowManagementLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<WindowManagementLogging,1,70368744177664,5,0,_TlgReflectorTag_Param0IsProviderType>(
+    (BackTracker *)((char *)this + 184),
+    (__int64)"HandlingInvocation");
+  *((_QWORD *)this + 23) = &BackTelemetry::HandlingInvocation::`vftable';
+  *((_QWORD *)this + 63) = 0LL;
+  *((_QWORD *)this + 64) = 0LL;
+  *((_QWORD *)this + 65) = 0LL;
+  *((_DWORD *)this + 132) = 0;
+  *((_BYTE *)this + 532) = 0;
+  *((_DWORD *)this + 134) = 0;
+  *((_QWORD *)this + 68) = 0LL;
+  *((_QWORD *)this + 69) = 0LL;
+  *((_QWORD *)this + 70) = 0LL;
+  *((_QWORD *)this + 71) = 0LL;
+  *((_QWORD *)this + 72) = 0LL;
+  *((_QWORD *)this + 73) = 0LL;
+  *((_QWORD *)this + 74) = 0LL;
+  *((_QWORD *)this + 75) = 0LL;
+  *((_QWORD *)this + 76) = 0LL;
+  InitializeCriticalSection((LPCRITICAL_SECTION)((char *)this + 616));
+  return this;
+}

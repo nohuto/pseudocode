@@ -1,0 +1,23 @@
+/*
+ * XREFs of Feature_ID56287097__private_IsEnabledDeviceUsage
+ * Callers:
+ *     IconFileExists
+ *     PutIconsInList
+ * Callees:
+ *     Feature_ID56287097__private_IsEnabledFallback
+ */
+
+__int64 Feature_ID56287097__private_IsEnabledDeviceUsage()
+{
+  __int64 v1; // [rsp+8h] [rbp+8h]
+
+  LODWORD(v1) = Feature_ID56287097__private_featureState;
+  if ( (Feature_ID56287097__private_featureState & 0x10) != 0 )
+  {
+    return Feature_ID56287097__private_featureState & 1;
+  }
+  else
+  {
+    return Feature_ID56287097__private_IsEnabledFallback(v1, 3);
+  }
+}

@@ -1,0 +1,22 @@
+/*
+ * XREFs of ??0CImmersiveShellNotifier@@QEAA@XZ
+ * Callers:
+ *     ??$MakeAndInitialize@VCImmersiveShellNotifier@@UIUnknown@@$$V@Details@WRL@Microsoft@@YAJPEAPEAUIUnknown@@@Z
+ * Callees:
+ *     ??0?$RuntimeClass@U?$RuntimeClassFlags@$01@WRL@Microsoft@@VCImmersiveShellComponentWithSite@@UIImmersiveMonitorNotification@@UIDesktopVisibilityChangesNotification@@@WRL@Microsoft@@QEAA@XZ
+ */
+
+CImmersiveShellNotifier *__fastcall CImmersiveShellNotifier::CImmersiveShellNotifier(CImmersiveShellNotifier *this)
+{
+  Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CImmersiveShellComponentWithSite,IImmersiveMonitorNotification,IDesktopVisibilityChangesNotification>::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CImmersiveShellComponentWithSite,IImmersiveMonitorNotification,IDesktopVisibilityChangesNotification>((__int64)this);
+  *(_QWORD *)this = &CImmersiveShellNotifier::`vftable';
+  *((_QWORD *)this + 3) = &CImmersiveShellNotifier::`vftable'{for `IImmersiveShellComponent'};
+  *((_QWORD *)this + 4) = &Microsoft::WRL::RuntimeClass<Microsoft::WRL::RuntimeClassFlags<2>,CImmersiveShellComponentWithSite,IImmersiveMonitorNotification,IDesktopVisibilityChangesNotification>::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IServiceProvider>'};
+  *((_QWORD *)this + 11) = &CImmersiveShellNotifier::`vftable'{for `IImmersiveMonitorNotification'};
+  *((_QWORD *)this + 12) = &CImmersiveShellNotifier::`vftable'{for `Microsoft::WRL::Details::ImplementsHelper<Microsoft::WRL::RuntimeClassFlags<2>,1,IDesktopVisibilityChangesNotification>'};
+  *((_QWORD *)this + 14) = 0LL;
+  *((_QWORD *)this + 15) = 0LL;
+  *((_QWORD *)this + 16) = 0LL;
+  *((_BYTE *)this + 136) = 0;
+  return this;
+}

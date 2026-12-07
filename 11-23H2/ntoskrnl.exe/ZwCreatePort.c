@@ -1,0 +1,22 @@
+/*
+ * XREFs of ZwCreatePort
+ * Callers:
+ *     SeRmInitPhase1
+ * Callees:
+ *     KiServiceInternal
+ */
+
+NTSTATUS ZwCreatePort(
+        PHANDLE PortHandle,
+        POBJECT_ATTRIBUTES ObjectAttributes,
+        ULONG MaxConnectionInfoLength,
+        ULONG MaxMessageLength,
+        ULONG MaxPoolUsage)
+{
+  NTSTATUS result; // eax
+
+  _disable();
+  __readeflags();
+  KiServiceInternal();
+  return result;
+}

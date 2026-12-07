@@ -1,0 +1,23 @@
+/*
+ * XREFs of Use64KbPagesForTransfer
+ * Callers:
+ *     ?TransferMemoryForwardProgress@VIDMM_PARTITION_SEGMENT@@IEAAXPEAUVIDMM_PHYSICAL_ALLOC_LEGACY@@W4_DXGK_MEMORY_TRANSFER_DIRECTION@@PEB_K@Z
+ *     ?TransferMemorySlow@VIDMM_MEMORY_SEGMENT@@IEAAXPEAUVIDMM_PHYSICAL_ALLOC_LEGACY@@W4_DXGK_MEMORY_TRANSFER_DIRECTION@@T_LARGE_INTEGER@@@Z
+ *     ?TransferMemorySlow@VIDMM_PARTITION_SEGMENT@@IEAAXPEAUVIDMM_PHYSICAL_ALLOC_LEGACY@@W4_DXGK_MEMORY_TRANSFER_DIRECTION@@PEB_K@Z
+ *     ?TransferToSegment@VIDMM_MEMORY_SEGMENT@@QEAAJPEAUVIDMM_PHYSICAL_ALLOC_LEGACY@@PEAU_MDL@@_N@Z
+ *     ?TransferToSystem@VIDMM_MEMORY_SEGMENT@@QEAAXPEAUVIDMM_PHYSICAL_ALLOC_LEGACY@@_NPEAUVIDMM_LOCAL_ALLOC@@1@Z
+ * Callees:
+ *     <none>
+ */
+
+bool __fastcall Use64KbPagesForTransfer(__int64 a1, __int64 a2)
+{
+  char v2; // r9
+
+  v2 = 0;
+  if ( !*(_WORD *)(a1 + 32) && !*(_WORD *)(a1 + 16) )
+  {
+    return *(_DWORD *)(a2 + 132) == 0x10000;
+  }
+  return v2;
+}

@@ -1,0 +1,30 @@
+/*
+ * XREFs of ?add_SizeChanged@?$produce@USharedDesktopBackgroundVisualHost@@UISharedDesktopBackgroundVisualWindowProvider@Themes@UI@Internal@Windows@winrt@@@impl@winrt@@UEAAHPEAXPEAUevent_token@3@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?add@?$event@U?$TypedEventHandler@UISharedDesktopBackgroundVisualWindowProvider@Themes@UI@Internal@Windows@winrt@@USize@Foundation@56@@Foundation@Windows@winrt@@@winrt@@QEAA?AUevent_token@2@AEBU?$TypedEventHandler@UISharedDesktopBackgroundVisualWindowProvider@Themes@UI@Internal@Windows@winrt@@USize@Foundation@56@@Foundation@Windows@2@@Z
+ */
+
+__int64 __fastcall winrt::impl::produce<SharedDesktopBackgroundVisualHost,winrt::Windows::Internal::UI::Themes::ISharedDesktopBackgroundVisualWindowProvider>::add_SizeChanged(
+        __int64 a1,
+        IUnknown *a2,
+        _QWORD *a3)
+{
+  __int64 v5; // rcx
+  PVOID v7; // [rsp+30h] [rbp+8h] BYREF
+  IUnknown *v8; // [rsp+38h] [rbp+10h] BYREF
+
+  v8 = a2;
+  v5 = a1 + 80;
+  if ( !a1 )
+  {
+    v5 = 104LL;
+  }
+  winrt::event<winrt::Windows::Foundation::TypedEventHandler<winrt::Windows::Internal::UI::Themes::ISharedDesktopBackgroundVisualWindowProvider,winrt::Windows::Foundation::Size>>::add(
+    (RTL_SRWLOCK *)v5,
+    &v7,
+    &v8);
+  *a3 = v7;
+  return 0LL;
+}

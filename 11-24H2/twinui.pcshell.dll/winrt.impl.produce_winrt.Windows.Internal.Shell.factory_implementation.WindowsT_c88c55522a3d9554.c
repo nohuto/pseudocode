@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?Current@?$produce@UWindowsTracker@factory_implementation@Shell@Internal@Windows@winrt@@UIWindowsTrackerStatics@3456@@impl@winrt@@UEAAHPEAPEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1ISnapLayoutManagerExtension@PlatformExtensions@Shell@Internal@Windows@winrt@@QEAA@XZ
+ *     ?add_ref@IUnknown@Foundation@Windows@winrt@@AEBAXXZ
+ */
+
+__int64 __fastcall winrt::impl::produce<winrt::Windows::Internal::Shell::factory_implementation::WindowsTracker,winrt::Windows::Internal::Shell::IWindowsTrackerStatics>::Current(
+        __int64 a1,
+        winrt::impl::implements_delegate_base **a2)
+{
+  __int64 v3; // rax
+  winrt::impl::implements_delegate_base *v4; // rbx
+  winrt::impl::implements_delegate_base *v6; // [rsp+30h] [rbp+8h] BYREF
+
+  *a2 = 0LL;
+  v3 = a1 + 8;
+  if ( !a1 )
+  {
+    v3 = 32LL;
+  }
+  v6 = *(winrt::impl::implements_delegate_base **)v3;
+  v4 = v6;
+  winrt::Windows::Foundation::IUnknown::add_ref(&v6);
+  v6 = 0LL;
+  *a2 = v4;
+  winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension::~ISnapLayoutManagerExtension((winrt::Windows::Internal::Shell::PlatformExtensions::ISnapLayoutManagerExtension *)&v6);
+  return 0LL;
+}

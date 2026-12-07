@@ -1,0 +1,21 @@
+/*
+ * XREFs of ?DestroyTooltipBitmap@@YAXPEAUtagTOOLTIPWND@@@Z
+ * Callers:
+ *     ?CreateTooltipBitmap@@YAHPEAUtagTOOLTIPWND@@II@Z
+ *     xxxTooltipWndProc
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall DestroyTooltipBitmap(struct tagTOOLTIPWND *a1)
+{
+  __int64 StockObject; // rax
+
+  if ( *((_QWORD *)a1 + 3) )
+  {
+    StockObject = GreGetStockObject(21LL);
+    GreSelectBitmap(*((_QWORD *)a1 + 2), StockObject);
+    GreDeleteObject(*((_QWORD *)a1 + 3));
+    *((_QWORD *)a1 + 3) = 0LL;
+  }
+}

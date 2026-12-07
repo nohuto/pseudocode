@@ -1,0 +1,13 @@
+/*
+ * XREFs of ?TextSizeChanged@BannerV1@Banners@FileExplorer@Windows@Microsoft@@EEAAXXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     <none>
+ */
+
+void __fastcall Microsoft::Windows::FileExplorer::Banners::BannerV1::TextSizeChanged(
+        Microsoft::Windows::FileExplorer::Banners::BannerV1 *this)
+{
+  ;
+}

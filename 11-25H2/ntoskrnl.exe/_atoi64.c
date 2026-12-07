@@ -1,0 +1,20 @@
+/*
+ * XREFs of _atoi64
+ * Callers:
+ *     KiMatchLoadOption
+ *     RamdiskStart
+ * Callees:
+ *     _strtoi64
+ */
+
+__int64 __cdecl atoi64(const char *String)
+{
+  if ( String )
+  {
+    return strtoi64(String, 0LL, 10);
+  }
+  else
+  {
+    return 0LL;
+  }
+}

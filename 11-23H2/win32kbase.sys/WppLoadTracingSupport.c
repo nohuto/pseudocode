@@ -1,0 +1,43 @@
+/*
+ * XREFs of WppLoadTracingSupport
+ * Callers:
+ *     ?InitializeWppLogging@@YAJPEAU_DRIVER_OBJECT@@@Z
+ * Callees:
+ *     _guard_dispatch_icall_nop
+ */
+
+PVOID WppLoadTracingSupport()
+{
+  PVOID result; // rax
+  UNICODE_STRING DestinationString; // [rsp+30h] [rbp-10h] BYREF
+  unsigned int v2; // [rsp+50h] [rbp+10h] BYREF
+
+  v2 = 0;
+  DestinationString = 0LL;
+  RtlInitUnicodeString(&DestinationString, L"PsGetVersion");
+  pfnWppGetVersion = (__int64 (__fastcall *)(_QWORD, _QWORD, _QWORD, _QWORD))MmGetSystemRoutineAddress(&DestinationString);
+  RtlInitUnicodeString(&DestinationString, L"WmiTraceMessage");
+  pfnWppTraceMessage = MmGetSystemRoutineAddress(&DestinationString);
+  RtlInitUnicodeString(&DestinationString, L"WmiQueryTraceInformation");
+  pfnWppQueryTraceInformation = MmGetSystemRoutineAddress(&DestinationString);
+  result = pfnWppGetVersion;
+  WPPTraceSuite = 2;
+  if ( pfnWppGetVersion )
+  {
+    result = (PVOID)pfnWppGetVersion(&v2, 0LL, 0LL, 0LL);
+  }
+  if ( v2 >= 6 )
+  {
+    RtlInitUnicodeString(&DestinationString, L"EtwRegisterClassicProvider");
+    result = MmGetSystemRoutineAddress(&DestinationString);
+    pfnEtwRegisterClassicProvider = result;
+    if ( result )
+    {
+      RtlInitUnicodeString(&DestinationString, L"EtwUnregister");
+      result = MmGetSystemRoutineAddress(&DestinationString);
+      pfnEtwUnregister = result;
+      WPPTraceSuite = 4;
+    }
+  }
+  return result;
+}

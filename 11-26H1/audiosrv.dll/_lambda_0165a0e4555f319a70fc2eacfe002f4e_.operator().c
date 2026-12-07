@@ -1,0 +1,82 @@
+/*
+ * XREFs of _lambda_0165a0e4555f319a70fc2eacfe002f4e_::operator()
+ * Callers:
+ *     Microsoft::WRL::Details::DelegateArgTraits_long_(__cdecl_Windows::Foundation::ITypedEventHandler_impl_Windows::Foundation::Internal::AggregateType_Windows::ApplicationModel::PackageCatalog___Windows::ApplicationModel::IPackageCatalog____Windows::Foundation::Internal::AggregateType_Windows::ApplicationModel::PackageInstallingEventArgs___Windows::ApplicationModel::IPackageInstallingEventArgs_____::_)(Windows::ApplicationModel::IPackageCatalog___Windows::ApplicationModel::IPackageInstallingEventArgs__)_::DelegateInvokeHelper_Windows::Foundation::ITypedEventHandler_Windows::ApplicationModel::PackageCatalog___Windows::ApplicationModel::PackageInstallingEventArgs_____lambda_0165a0e4555f319a70fc2eacfe002f4e___1_Windows::ApplicationModel::IPackageCatalog___Windows::ApplicationModel::IPackageInstallingEventArgs___::Invoke
+ * Callees:
+ *     ?_Log_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?InternalRelease@?$ComPtr@UISpatialAudioPositionCalc@@@WRL@Microsoft@@IEAAKXZ
+ *     ?IsUsefulPackage@AtmosCheck@@AEAA_NPEAUIPackage@ApplicationModel@Windows@@@Z
+ *     ?PerformLicenseCheck@AtmosCheck@@QEAAJ_N@Z
+ *     ?RefreshSpatialAudioLicenseModelState@AtmosCheck@@AEAAJPEA_N@Z
+ *     ?Trace@AtmosCheck@@AEAAXPEBDJ@Z
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall lambda_0165a0e4555f319a70fc2eacfe002f4e_::operator()(AtmosCheck **a1, __int64 a2, __int64 a3)
+{
+  AtmosCheck *v5; // rcx
+  int v6; // edi
+  __int64 v7; // r9
+  int (__fastcall *v8)(__int64, struct Windows::ApplicationModel::IPackage **); // rbx
+  AtmosCheck *v9; // rcx
+  wil::details::in1diag3 *v10; // rcx
+  __int64 v11; // r9
+  int refreshed; // eax
+  struct Windows::ApplicationModel::IPackage *v14[2]; // [rsp+20h] [rbp-10h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+58h] [rbp+28h]
+  __int64 v16; // [rsp+68h] [rbp+38h] BYREF
+  bool v17; // [rsp+70h] [rbp+40h] BYREF
+  int v18; // [rsp+78h] [rbp+48h] BYREF
+
+  v16 = a2;
+  v18 = 0;
+  LOBYTE(v16) = 0;
+  v6 = (*(__int64 (__fastcall **)(__int64, __int64 *))(*(_QWORD *)a3 + 72LL))(a3, &v16);
+  if ( v6 < 0 )
+  {
+    goto LABEL_14;
+  }
+  v6 = (*(__int64 (__fastcall **)(__int64, int *))(*(_QWORD *)a3 + 80LL))(a3, &v18);
+  if ( v6 < 0 )
+  {
+    goto LABEL_14;
+  }
+  if ( (_BYTE)v16 && !v18 )
+  {
+    v14[0] = 0LL;
+    v8 = *(int (__fastcall **)(__int64, struct Windows::ApplicationModel::IPackage **))(*(_QWORD *)a3 + 56LL);
+    Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)v14);
+    if ( v8(a3, v14) < 0 || AtmosCheck::IsUsefulPackage(v9, v14[0]) )
+    {
+      *((_DWORD *)*a1 + 55) = 2;
+      v17 = 0;
+      refreshed = AtmosCheck::RefreshSpatialAudioLicenseModelState(*a1, &v17);
+      v10 = retaddr;
+      if ( refreshed < 0 )
+      {
+        wil::details::in1diag3::_Log_Hr(
+          retaddr,
+          2089LL,
+          (__int64)"avcore\\published\\audiocore\\lib\\atmoscheck\\atmoscheck.cpp",
+          (const char *)(unsigned int)refreshed);
+      }
+      if ( v17 || !*((_BYTE *)*a1 + 249) )
+      {
+        v10 = *a1;
+        if ( *((_BYTE *)*a1 + 248) )
+        {
+          v6 = AtmosCheck::PerformLicenseCheck(v10, 1);
+        }
+      }
+    }
+    AtmosCheck::Trace(v10, "AppInstall check result", (unsigned int)v6, v11);
+    Microsoft::WRL::ComPtr<ISpatialAudioPositionCalc>::InternalRelease((__int64 *)v14);
+    if ( v6 < 0 )
+    {
+LABEL_14:
+      AtmosCheck::Trace(v5, "AppInstall check result", (unsigned int)v6, v7);
+    }
+  }
+  return (unsigned int)v6;
+}

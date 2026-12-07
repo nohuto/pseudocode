@@ -1,0 +1,25 @@
+/*
+ * XREFs of ??1?$vector@URemoteSystem@RemoteSystemData@@V?$allocator@URemoteSystem@RemoteSystemData@@@std@@@std@@QEAA@XZ
+ * Callers:
+ *     _winrt::Windows::Internal::Shell::factory_implementation::RemoteSystemDataModel::RestoreRemoteSystemsDataAndNotifyOnLocal_::_1_::dtor$6
+ * Callees:
+ *     ??$_Deallocate@$0BA@@std@@YAXPEAX_K@Z
+ *     ??$_Destroy_range@V?$allocator@URemoteSystem@RemoteSystemData@@@std@@@std@@YAXPEAURemoteSystem@RemoteSystemData@@QEAU12@AEAV?$allocator@URemoteSystem@RemoteSystemData@@@0@@Z
+ */
+
+void __fastcall std::vector<RemoteSystemData::RemoteSystem>::~vector<RemoteSystemData::RemoteSystem>(__int64 a1)
+{
+  volatile signed __int32 **v2; // rcx
+
+  v2 = *(volatile signed __int32 ***)a1;
+  if ( v2 )
+  {
+    std::_Destroy_range<std::allocator<RemoteSystemData::RemoteSystem>>(v2, *(volatile signed __int32 ***)(a1 + 8));
+    std::_Deallocate<16>(
+      *(void **)a1,
+      (struct std::nothrow_t *)((*(_QWORD *)(a1 + 16) - *(_QWORD *)a1) & 0xFFFFFFFFFFFFFFE0uLL));
+    *(_QWORD *)a1 = 0LL;
+    *(_QWORD *)(a1 + 8) = 0LL;
+    *(_QWORD *)(a1 + 16) = 0LL;
+  }
+}

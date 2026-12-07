@@ -1,0 +1,20 @@
+/*
+ * XREFs of SystemSettings::DataModel::_anonymous_namespace_::GetFlagsFromBool
+ * Callers:
+ *     ?DoSetValue@CKeyboardAccessSPIBoolSetting@DataModel@SystemSettings@@MEAAJ_N@Z
+ *     SystemSettings::DataModel::_anonymous_namespace_::SetKeyFlag_tagFILTERKEYS_50_51_
+ * Callees:
+ *     <none>
+ */
+
+__int64 __fastcall SystemSettings::DataModel::_anonymous_namespace_::GetFlagsFromBool(unsigned int a1, int a2, char a3)
+{
+  if ( a3 )
+  {
+    return a2 | a1;
+  }
+  else
+  {
+    return a1 & ~a2;
+  }
+}

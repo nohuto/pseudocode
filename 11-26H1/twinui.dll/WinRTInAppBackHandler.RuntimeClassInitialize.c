@@ -1,0 +1,142 @@
+/*
+ * XREFs of ?RuntimeClassInitialize@WinRTInAppBackHandler@@QEAAJPEAUIApplicationView@@PEAUIInAppBackHandlerNotifications@@@Z
+ * Callers:
+ *     ??$MakeAndInitialize@VWinRTInAppBackHandler@@V1@AEAPEAUIApplicationView@@AEAPEAUIInAppBackHandlerNotifications@@@Details@WRL@Microsoft@@YAJPEAPEAVWinRTInAppBackHandler@@AEAPEAUIApplicationView@@AEAPEAUIInAppBackHandlerNotifications@@@Z
+ * Callees:
+ *     ??$MakeAndInitialize@VAsyncCallResult@WinRTInAppBackHandler@@V12@AEAPEAUIApplicationView@@PEAV2@@Details@WRL@Microsoft@@YAJPEAPEAVAsyncCallResult@WinRTInAppBackHandler@@AEAPEAUIApplicationView@@$$QEAPEAV4@@Z
+ *     ??0?$ActivityBase@VWindowManagementLogging@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA@$$QEAV01@_N@Z
+ *     ??0?$ActivityBase@VWindowManagementLogging@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAA@PEBD_N@Z
+ *     ??1InAppBackInvocation@BackTelemetry@@QEAA@XZ
+ *     ??4?$ActivityBase@VWindowManagementLogging@@$00$0CAAAAAAAAAAA@$04$0A@U_TlgReflectorTag_Param0IsProviderType@@@wil@@QEAAAEAV01@$$QEAV01@@Z
+ *     ??4?$ComPtr@UIBindableObservableVector@Interop@Xaml@UI@Windows@@@WRL@Microsoft@@QEAAAEAV012@PEAUIBindableObservableVector@Interop@Xaml@UI@Windows@@@Z
+ *     ?InitApartmentId@CObjectWithThreadUseDetection@@QEAAJXZ
+ *     ?InternalAddRef@?$ComPtr@UIWindowingEnvironmentConfig@@@WRL@Microsoft@@IEBAXXZ
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?InternalRelease@?$ComPtr@UIProjectCharmSession@@@WRL@Microsoft@@IEAAKXZ
+ *     ?Release@?$RuntimeClassImpl@U?$RuntimeClassFlags@$01@WRL@Microsoft@@$00$0A@$0A@UIAsyncCallbackDispatcher@@@Details@WRL@Microsoft@@UEAAKXZ
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?StartActivity@InAppBackInvocation@BackTelemetry@@QEAAXPEAUIApplicationView@@@Z
+ *     __security_check_cookie
+ *     _lambda_82ff5c0de56be9a203c7c0f87bfa8e01_::__lambda_82ff5c0de56be9a203c7c0f87bfa8e01_
+ *     Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_82ff5c0de56be9a203c7c0f87bfa8e01_____lambda_82ff5c0de56be9a203c7c0f87bfa8e01___
+ */
+
+__int64 __fastcall WinRTInAppBackHandler::RuntimeClassInitialize(
+        WinRTInAppBackHandler *this,
+        struct IApplicationView *a2,
+        struct IInAppBackHandlerNotifications *a3)
+{
+  int inited; // eax
+  int v7; // ebx
+  int v8; // eax
+  volatile signed __int32 **v9; // rax
+  __int64 v10; // rbx
+  volatile signed __int32 *v11; // rcx
+  DWORD CurrentThreadId; // eax
+  bool v13; // zf
+  struct IApplicationView *v15; // [rsp+30h] [rbp-D0h] BYREF
+  __int64 v16; // [rsp+38h] [rbp-C8h] BYREF
+  volatile signed __int32 *v17; // [rsp+40h] [rbp-C0h] BYREF
+  struct IApplicationView *v18; // [rsp+48h] [rbp-B8h] BYREF
+  __int64 v19; // [rsp+50h] [rbp-B0h] BYREF
+  __int64 v20; // [rsp+58h] [rbp-A8h] BYREF
+  volatile signed __int32 *v21[42]; // [rsp+60h] [rbp-A0h] BYREF
+  volatile signed __int32 *v22[42]; // [rsp+1B0h] [rbp+B0h] BYREF
+  volatile signed __int32 *v23[42]; // [rsp+300h] [rbp+200h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+488h] [rbp+388h]
+
+  v15 = a2;
+  inited = CObjectWithThreadUseDetection::InitApartmentId((WinRTInAppBackHandler *)((char *)this + 16));
+  v7 = inited;
+  if ( inited >= 0 )
+  {
+    wil::ActivityBase<WindowManagementLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<WindowManagementLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>((struct wil::details::IFailureCallback *)v21);
+    v21[0] = (volatile signed __int32 *)&BackTelemetry::InAppBackInvocation::`vftable';
+    BackTelemetry::InAppBackInvocation::StartActivity((BackTelemetry::InAppBackInvocation *)v21, a2);
+    Microsoft::WRL::ComPtr<Windows::UI::Xaml::Interop::IBindableObservableVector>::operator=(
+      (__int64 *)this + 8,
+      (__int64)a3);
+    v16 = 0LL;
+    v17 = (volatile signed __int32 *)this;
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v16);
+    v8 = Microsoft::WRL::Details::MakeAndInitialize<WinRTInAppBackHandler::AsyncCallResult,WinRTInAppBackHandler::AsyncCallResult,IApplicationView * &,WinRTInAppBackHandler *>(
+           &v16,
+           (__int64 *)&v15,
+           (__int64 *)&v17);
+    v7 = v8;
+    if ( v8 >= 0 )
+    {
+      v15 = a2;
+      Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v15);
+      v18 = a2;
+      Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef((__int64 *)&v18);
+      v19 = v16;
+      Microsoft::WRL::ComPtr<IWindowingEnvironmentConfig>::InternalAddRef(&v19);
+      v9 = Microsoft::WRL::Details::Make_Windows::Internal::ComTaskPool::CTaskWrapper__lambda_82ff5c0de56be9a203c7c0f87bfa8e01_____lambda_82ff5c0de56be9a203c7c0f87bfa8e01___(
+             &v17,
+             &v18);
+      v10 = (__int64)*v9;
+      *v9 = 0LL;
+      v11 = v17;
+      v20 = v10;
+      if ( v17 )
+      {
+        v17 = 0LL;
+        Microsoft::WRL::Details::RuntimeClassImpl<Microsoft::WRL::RuntimeClassFlags<2>,1,0,0,IAsyncCallbackDispatcher>::Release(v11);
+      }
+      CurrentThreadId = GetCurrentThreadId();
+      v7 = SHTaskPoolQueueTask(3LL, 0LL, CurrentThreadId, 0LL, v10, 0LL);
+      Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(&v20);
+      lambda_82ff5c0de56be9a203c7c0f87bfa8e01_::__lambda_82ff5c0de56be9a203c7c0f87bfa8e01_((__int64 *)&v18);
+      if ( v7 >= 0 )
+      {
+        wil::ActivityBase<WindowManagementLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<WindowManagementLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>(
+          (struct wil::details::IFailureCallback *)v22,
+          (__int64)v21,
+          0);
+        v13 = *((_DWORD *)this + 96) == 0;
+        v22[0] = (volatile signed __int32 *)&BackTelemetry::InAppBackInvocation::`vftable';
+        wil::ActivityBase<WindowManagementLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::ActivityBase<WindowManagementLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>(
+          (struct wil::details::IFailureCallback *)v23,
+          (__int64)this + 72,
+          !v13);
+        v23[0] = (volatile signed __int32 *)&BackTelemetry::InAppBackInvocation::`vftable';
+        wil::ActivityBase<WindowManagementLogging,1,35184372088832,5,0,_TlgReflectorTag_Param0IsProviderType>::operator=(
+          (_QWORD *)this + 9,
+          (__int64)v22);
+        BackTelemetry::InAppBackInvocation::~InAppBackInvocation(v23);
+        BackTelemetry::InAppBackInvocation::~InAppBackInvocation(v22);
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v15);
+        v7 = 0;
+      }
+      else
+      {
+        wil::details::in1diag3::Return_Hr(
+          retaddr,
+          93LL,
+          (__int64)"shell\\twinui\\shelltargetingtracker\\lib\\winrtinappbackhandler.cpp",
+          (const char *)(unsigned int)v7);
+        Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease((__int64 *)&v15);
+      }
+    }
+    else
+    {
+      wil::details::in1diag3::Return_Hr(
+        retaddr,
+        82LL,
+        (__int64)"shell\\twinui\\shelltargetingtracker\\lib\\winrtinappbackhandler.cpp",
+        (const char *)(unsigned int)v8);
+    }
+    Microsoft::WRL::ComPtr<IProjectCharmSession>::InternalRelease(&v16);
+    BackTelemetry::InAppBackInvocation::~InAppBackInvocation(v21);
+  }
+  else
+  {
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      76LL,
+      (__int64)"shell\\twinui\\shelltargetingtracker\\lib\\winrtinappbackhandler.cpp",
+      (const char *)(unsigned int)inited);
+  }
+  return (unsigned int)v7;
+}

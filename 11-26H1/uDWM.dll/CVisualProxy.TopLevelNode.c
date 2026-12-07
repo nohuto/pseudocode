@@ -1,0 +1,17 @@
+/*
+ * XREFs of ?TopLevelNode@CVisualProxy@@QEAAJPEAUHWND__@@_N@Z
+ * Callers:
+ *     ?SendTopLevelWindowCommand@CTopLevelWindow@@QEAAJPEAUHWND__@@PEAVCWindowData@@_N@Z
+ * Callees:
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall CVisualProxy::TopLevelNode(CVisualProxy *this, HWND a2, __int64 a3, __int64 a4)
+{
+  LOBYTE(a4) = 1;
+  return (*(__int64 (__fastcall **)(_QWORD, _QWORD, HWND, __int64))(**((_QWORD **)this + 2) + 216LL))(
+           *((_QWORD *)this + 2),
+           *((unsigned int *)this + 6),
+           a2,
+           a4);
+}

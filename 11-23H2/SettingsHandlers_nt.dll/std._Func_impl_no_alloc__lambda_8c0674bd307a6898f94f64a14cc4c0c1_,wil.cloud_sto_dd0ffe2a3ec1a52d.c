@@ -1,0 +1,27 @@
+/*
+ * XREFs of ?_Copy@?$_Func_impl_no_alloc@V_lambda_8c0674bd307a6898f94f64a14cc4c0c1_@@Vcloud_store_save_result@wil@@$$V@std@@EEBAPEAV?$_Func_base@Vcloud_store_save_result@wil@@$$V@2@PEAX@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??0_lambda_8c0674bd307a6898f94f64a14cc4c0c1_@@QEAA@AEBV0@@Z
+ *     ??1_Guard_type@?1???$_Global_new@V?$_Func_impl_no_alloc@V_lambda_8c0674bd307a6898f94f64a14cc4c0c1_@@Vcloud_store_save_result@wil@@$$V@std@@AEBV_lambda_8c0674bd307a6898f94f64a14cc4c0c1_@@@std@@YAPEAV?$_Func_impl_no_alloc@V_lambda_8c0674bd307a6898f94f64a14cc4c0c1_@@Vcloud_store_save_result@wil@@$$V@1@AEBV_lambda_8c0674bd307a6898f94f64a14cc4c0c1_@@@Z@QEAA@XZ
+ *     ??2@YAPEAX_K@Z
+ */
+
+// Hidden C++ exception states: #wind=1
+_QWORD *__fastcall std::_Func_impl_no_alloc<_lambda_8c0674bd307a6898f94f64a14cc4c0c1_,wil::cloud_store_save_result,>::_Copy(
+        __int64 a1)
+{
+  _QWORD *v2; // rdi
+  void *v4; // [rsp+40h] [rbp+18h] BYREF
+
+  v2 = operator new(384LL);
+  v4 = v2;
+  *v2 = &std::_Func_impl_no_alloc<_lambda_8c0674bd307a6898f94f64a14cc4c0c1_,wil::cloud_store_save_result,>::`vftable';
+  _lambda_8c0674bd307a6898f94f64a14cc4c0c1_::_lambda_8c0674bd307a6898f94f64a14cc4c0c1_(
+    (_lambda_8c0674bd307a6898f94f64a14cc4c0c1_ *)(v2 + 1),
+    (const struct _lambda_8c0674bd307a6898f94f64a14cc4c0c1_ *)(a1 + 8));
+  v4 = 0LL;
+  `std::_Global_new<std::_Func_impl_no_alloc<_lambda_8c0674bd307a6898f94f64a14cc4c0c1_,wil::cloud_store_save_result,>,_lambda_8c0674bd307a6898f94f64a14cc4c0c1_ const &>'::`2'::_Guard_type::~_Guard_type(&v4);
+  return v2;
+}

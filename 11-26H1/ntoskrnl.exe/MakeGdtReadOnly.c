@@ -1,0 +1,35 @@
+/*
+ * XREFs of MakeGdtReadOnly
+ * Callers:
+ *     Phase1InitializationDiscard
+ * Callees:
+ *     __security_check_cookie
+ *     KeRevertToUserGroupAffinityThread
+ *     KeSetSystemGroupAffinityThread
+ *     KeWriteProtectProcessorState
+ */
+
+void MakeGdtReadOnly()
+{
+  _GROUP_AFFINITY *p_PreviousAffinity; // rdi
+  __int64 v1; // rbx
+  unsigned int v2; // ecx
+  _GROUP_AFFINITY Affinity; // [rsp+20h] [rbp-38h] BYREF
+  _GROUP_AFFINITY PreviousAffinity; // [rsp+30h] [rbp-28h] BYREF
+
+  p_PreviousAffinity = &PreviousAffinity;
+  v1 = 0LL;
+  PreviousAffinity = 0LL;
+  for ( Affinity = 0LL; (unsigned int)v1 < (unsigned int)KeNumberProcessors_0; v1 = (unsigned int)(v1 + 1) )
+  {
+    v2 = *((_DWORD *)KiGlobalState + v1);
+    Affinity.Reserved[1] = 0;
+    Affinity.Reserved[2] = 0;
+    *(_DWORD *)&Affinity.Group = (unsigned __int16)(v2 >> 6);
+    Affinity.Mask = 1LL << v2;
+    KeSetSystemGroupAffinityThread(&Affinity, p_PreviousAffinity);
+    p_PreviousAffinity = 0LL;
+    KeWriteProtectProcessorState((__int64 *)&KeGetCurrentPrcb()[-1].PrcbPad141[472]);
+  }
+  KeRevertToUserGroupAffinityThread(&PreviousAffinity);
+}

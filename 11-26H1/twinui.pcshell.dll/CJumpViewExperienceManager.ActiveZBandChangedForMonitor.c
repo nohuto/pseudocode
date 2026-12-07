@@ -1,0 +1,35 @@
+/*
+ * XREFs of ?ActiveZBandChangedForMonitor@CJumpViewExperienceManager@@UEAAJKKPEAUIImmersiveMonitor@@W4MODE_CHANGE_REASON@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?DismissImpl@CJumpViewExperienceManager@@AEAAJ_N@Z
+ *     ?IsBelowImmersiveLauncher@ZBandHelpers@@YA_NW4ZBID@@@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ */
+
+__int64 __fastcall CJumpViewExperienceManager::ActiveZBandChangedForMonitor(__int64 a1, __int64 a2, int a3)
+{
+  int v4; // r8d
+  CJumpViewExperienceManager *v5; // r9
+  int v6; // eax
+  unsigned int v7; // ebx
+  wil::details::in1diag3 *retaddr; // [rsp+28h] [rbp+0h]
+
+  if ( *(_DWORD *)(a1 - 32 + 192) != 2 || !ZBandHelpers::IsBelowImmersiveLauncher(a3) && v4 != 13 )
+  {
+    return 0LL;
+  }
+  v6 = CJumpViewExperienceManager::DismissImpl(v5, 0);
+  v7 = v6;
+  if ( v6 >= 0 )
+  {
+    return 0LL;
+  }
+  wil::details::in1diag3::Return_Hr(
+    retaddr,
+    350LL,
+    (__int64)"pcshell\\twinui\\experiencemanagers\\lib\\jumpviewexperiencemanager.cpp",
+    (const char *)(unsigned int)v6);
+  return v7;
+}

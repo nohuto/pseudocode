@@ -1,0 +1,17 @@
+/*
+ * XREFs of CrmGlobalsPeriodicRundown
+ * Callers:
+ *     <none>
+ * Callees:
+ *     CrmGlobalsRundown
+ *     LookUpTableFlushComplete
+ */
+
+void __fastcall CrmGlobalsPeriodicRundown(PTP_CALLBACK_INSTANCE Instance, PVOID Context, PTP_TIMER Timer)
+{
+  if ( (void (__fastcall *)(const struct _GUID *, __int64, char, __int64, unsigned __int64, struct _EVENT_FILTER_DESCRIPTOR *, _QWORD *))qword_1800E8310 == TlgAggregateInternalRegisteredProviderEtwCallback )
+  {
+    LookUpTableFlushComplete(qword_1800E8318);
+  }
+  CrmGlobalsRundown();
+}

@@ -1,0 +1,12 @@
+/*
+ * XREFs of SmpConfigureDosDevices
+ * Callers:
+ *     <none>
+ * Callees:
+ *     SmpSaveRegistryValue
+ */
+
+__int64 __fastcall SmpConfigureDosDevices(const WCHAR *a1, __int64 a2, const WCHAR *a3, __int64 a4, int a5, __int64 a6)
+{
+  return SmpSaveRegistryValue(a6, a1, a3, 1, 0LL);
+}

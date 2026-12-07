@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?Release@?$produce_base@UTransitionState@implementation@Transitions@Udwm@winrt@@UITransitionState@345@X@impl@winrt@@UEAAIXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+__int64 __fastcall winrt::impl::produce_base<winrt::Udwm::Transitions::implementation::TransitionState,winrt::Udwm::Transitions::ITransitionState,void>::Release(
+        __int64 a1)
+{
+  __int64 v1; // rcx
+
+  v1 = (a1 - 16) & -(__int64)(a1 != 0);
+  return (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v1 + 16LL))(v1);
+}

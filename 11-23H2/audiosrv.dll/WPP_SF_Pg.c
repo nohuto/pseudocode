@@ -1,0 +1,28 @@
+/*
+ * XREFs of WPP_SF_Pg
+ * Callers:
+ *     ?UpdateMasterVolumeLevel@CVolumeHardware@@MEAAJXZ
+ * Callees:
+ *     <none>
+ */
+
+__int64 WPP_SF_Pg(__int64 a1, __int64 a2, __int64 a3, ...)
+{
+  __int64 v4; // [rsp+78h] [rbp+20h] BYREF
+  va_list va; // [rsp+78h] [rbp+20h]
+  va_list va1; // [rsp+80h] [rbp+28h] BYREF
+
+  va_start(va1, a3);
+  va_start(va, a3);
+  v4 = va_arg(va1, _QWORD);
+  return EtwTraceMessage(
+           a1,
+           43LL,
+           (__int64)&WPP_ae14f8769cc9386b95eddb3bc7f1f163_Traceguids,
+           38LL,
+           va,
+           8LL,
+           va1,
+           8LL,
+           0LL);
+}

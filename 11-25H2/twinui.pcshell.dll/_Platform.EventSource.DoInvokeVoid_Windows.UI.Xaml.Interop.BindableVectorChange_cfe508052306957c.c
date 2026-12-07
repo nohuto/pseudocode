@@ -1,0 +1,14 @@
+/*
+ * XREFs of _Platform::EventSource::DoInvokeVoid_Windows::UI::Xaml::Interop::BindableVectorChangedEventHandler__lambda_fa30a613036bcec23797998bf71b5136____::_1_::dtor$0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ??1_lambda_fa30a613036bcec23797998bf71b5136_@@QEAA@XZ
+ */
+
+void __fastcall Platform::EventSource::DoInvokeVoid_Windows::UI::Xaml::Interop::BindableVectorChangedEventHandler__lambda_fa30a613036bcec23797998bf71b5136____::_1_::dtor_0(
+        __int64 a1,
+        __int64 a2)
+{
+  _lambda_fa30a613036bcec23797998bf71b5136_::~_lambda_fa30a613036bcec23797998bf71b5136_(*(CWin32ApplicationView ***)(a2 + 160));
+}

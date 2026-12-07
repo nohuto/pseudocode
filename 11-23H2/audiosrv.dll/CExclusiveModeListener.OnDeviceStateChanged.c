@@ -1,0 +1,22 @@
+/*
+ * XREFs of ?OnDeviceStateChanged@CExclusiveModeListener@@EEAAJPEBGK@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?OnDeviceAdded@CExclusiveModeListener@@EEAAJPEBG@Z
+ */
+
+__int64 __fastcall CExclusiveModeListener::OnDeviceStateChanged(
+        CExclusiveModeListener *this,
+        const unsigned __int16 *a2,
+        int a3)
+{
+  if ( a3 == 1 )
+  {
+    return CExclusiveModeListener::OnDeviceAdded(this, a2);
+  }
+  else
+  {
+    return 0LL;
+  }
+}

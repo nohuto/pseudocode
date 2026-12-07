@@ -1,0 +1,31 @@
+/*
+ * XREFs of ?IsConnectedMonitorDisabled@DMMVIDEOPRESENTTARGET@@QEBAJAEAE@Z
+ * Callers:
+ *     ?NeedToBeActive@DMMVIDEOPRESENTTARGET@@QEBAEXZ
+ * Callees:
+ *     ?MonitorIsConnectedMonitorDisabled@@YAJPEAUHDXGMONITOR__@@PEAE@Z
+ */
+
+__int64 __fastcall DMMVIDEOPRESENTTARGET::IsConnectedMonitorDisabled(DMMVIDEOPRESENTTARGET *this, char *a2)
+{
+  struct HDXGMONITOR__ *v3; // rcx
+  int IsConnectedMonitorDisabled; // eax
+  unsigned int v5; // ebx
+  __int64 result; // rax
+
+  v3 = (struct HDXGMONITOR__ *)*((_QWORD *)this + 14);
+  if ( !v3 )
+  {
+    return 2147483685LL;
+  }
+  IsConnectedMonitorDisabled = MonitorIsConnectedMonitorDisabled(v3, a2);
+  v5 = IsConnectedMonitorDisabled;
+  if ( IsConnectedMonitorDisabled >= 0 )
+  {
+    return 0LL;
+  }
+  WdLogSingleEntry2(2LL, *((unsigned int *)this + 6), IsConnectedMonitorDisabled);
+  result = v5;
+  WdLogGlobalForLineNumber = 637;
+  return result;
+}

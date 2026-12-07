@@ -1,0 +1,90 @@
+/*
+ * XREFs of Controller_CheckHealth
+ * Callers:
+ *     Controller_WdfEvtWatchdogTimerFunc
+ * Callees:
+ *     Controller_HwVerifierBreakIfEnabled
+ *     Controller_ReportFatalError
+ *     Controller_SetControllerGone
+ *     Etw_ReportControllerHealthWithPortInfo
+ *     Etw_ReportControllerHealthWithPortInfoWithVelocityDisabled
+ *     Feature_ATFUR__private_IsEnabledDeviceUsageNoInline
+ *     RootHub_DetectLinkErrorState
+ *     WPP_RECORDER_SF_
+ *     WPP_RECORDER_SF_D
+ *     XilRegister_ReadUlong
+ */
+
+char __fastcall Controller_CheckHealth(__int64 a1, char a2)
+{
+  unsigned int Ulong; // eax
+  __int64 v5; // rbx
+  char v6; // di
+  int IsEnabledDeviceUsageNoInline; // eax
+  int v8; // r8d
+
+  Ulong = XilRegister_ReadUlong(*(_QWORD *)(a1 + 88), (unsigned int *)(*(_QWORD *)(*(_QWORD *)(a1 + 88) + 32LL) + 4LL));
+  v5 = Ulong;
+  if ( Ulong == -1 )
+  {
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      WPP_RECORDER_SF_(*(PVOID *)(a1 + 72), 3u, 4u, 0x142u, (LPGUID)&WPP_718a992ea4b836d485a9fdb068624f6e_Traceguids);
+    }
+    Controller_SetControllerGone((__int64 *)a1, 1, 4u);
+    return 0;
+  }
+  if ( (Ulong & 4) != 0 )
+  {
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      WPP_RECORDER_SF_D(
+        *(PVOID *)(a1 + 72),
+        1u,
+        4u,
+        0x143u,
+        (LPGUID)&WPP_718a992ea4b836d485a9fdb068624f6e_Traceguids,
+        Ulong);
+    }
+    v6 = 0;
+    Controller_HwVerifierBreakIfEnabled(a1, 0LL, 0LL, 2LL, "Controller reported Host System Error", 0LL, 0LL);
+    IsEnabledDeviceUsageNoInline = Feature_ATFUR__private_IsEnabledDeviceUsageNoInline();
+    v8 = 4097;
+LABEL_9:
+    Controller_ReportFatalError(a1, 2u, v8, v5 & -(__int64)(IsEnabledDeviceUsageNoInline != 0), 0LL, 0LL, 0LL);
+    return v6;
+  }
+  if ( (Ulong & 0x1000) != 0 )
+  {
+    if ( WPP_RECORDER_INITIALIZED != (_UNKNOWN *)&WPP_RECORDER_INITIALIZED )
+    {
+      WPP_RECORDER_SF_D(
+        *(PVOID *)(a1 + 72),
+        1u,
+        4u,
+        0x144u,
+        (LPGUID)&WPP_718a992ea4b836d485a9fdb068624f6e_Traceguids,
+        Ulong);
+    }
+    v6 = 0;
+    Controller_HwVerifierBreakIfEnabled(a1, 0LL, 0LL, 4LL, "Controller reported Host Controller Error", 0LL, 0LL);
+    IsEnabledDeviceUsageNoInline = Feature_ATFUR__private_IsEnabledDeviceUsageNoInline();
+    v8 = 4098;
+    goto LABEL_9;
+  }
+  RootHub_DetectLinkErrorState(*(_QWORD *)(a1 + 152));
+  if ( a2 && *(_BYTE *)(a1 + 872) )
+  {
+    if ( (unsigned int)Feature_ATFUR__private_IsEnabledDeviceUsageNoInline() )
+    {
+      Etw_ReportControllerHealthWithPortInfo(a1, 0, 0LL, 0);
+    }
+    else
+    {
+      Etw_ReportControllerHealthWithPortInfoWithVelocityDisabled(a1);
+    }
+    ++*(_DWORD *)(a1 + 1124);
+    *(_BYTE *)(a1 + 872) = 0;
+  }
+  return 1;
+}

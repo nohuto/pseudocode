@@ -1,0 +1,16 @@
+/*
+ * XREFs of ?BindableEventRemove@?QVectorChanged@IBindableObservableVector@Interop@Xaml@UI@Windows@@?$Vector@PE$AAUISwitchItemContextMenuMetadata@Switcher@Experiences@ComposableShell@WindowsInternal@@U?$equal_to@PE$AAUISwitchItemContextMenuMetadata@Switcher@Experiences@ComposableShell@WindowsInternal@@@std@@$00@Collections@Platform@@GCA@E$AAAXVEventRegistrationToken@Foundation@6@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?BindableEventRemove@?QVectorChanged@IBindableObservableVector@Interop@Xaml@UI@Windows@@?$Vector@PE$AAUISwitchItemContextMenuMetadata@Switcher@Experiences@ComposableShell@WindowsInternal@@U?$equal_to@PE$AAUISwitchItemContextMenuMetadata@Switcher@Experiences@ComposableShell@WindowsInternal@@@std@@$00@Collections@Platform@@EE$AAAXVEventRegistrationToken@Foundation@6@@Z
+ */
+
+__int64 __fastcall _BindableEventRemove__QVectorChanged_IBindableObservableVector_Interop_Xaml_UI_Windows____Vector_PE_AAUISwitchItemContextMenuMetadata_Switcher_Experiences_ComposableShell_WindowsInternal__U__equal_to_PE_AAUISwitchItemContextMenuMetadata_Switcher_Experiences_ComposableShell_WindowsInternal___std___00_Collections_Platform__GCA_E_AAAXVEventRegistrationToken_Foundation_6__Z(
+        __int64 a1,
+        __int64 a2)
+{
+  return _BindableEventRemove__QVectorChanged_IBindableObservableVector_Interop_Xaml_UI_Windows____Vector_PE_AAUISwitchItemContextMenuMetadata_Switcher_Experiences_ComposableShell_WindowsInternal__U__equal_to_PE_AAUISwitchItemContextMenuMetadata_Switcher_Experiences_ComposableShell_WindowsInternal___std___00_Collections_Platform__EE_AAAXVEventRegistrationToken_Foundation_6__Z(
+           a1 - 32,
+           a2);
+}

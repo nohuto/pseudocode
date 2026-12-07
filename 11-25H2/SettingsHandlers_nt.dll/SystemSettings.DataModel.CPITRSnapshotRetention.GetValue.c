@@ -1,0 +1,124 @@
+/*
+ * XREFs of ?GetValue@CPITRSnapshotRetention@DataModel@SystemSettings@@UEAAJPEAPEAUIInspectable@@@Z
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?__private_IsEnabled@?$FeatureImpl@U__WilFeatureTraits_Feature_Servicing_PointInTimeRestore_CFR2@@@details@wil@@QEAA_NW4ReportingKind@3@@Z
+ *     ?CreateString@PropValueHelper@DataModel@SystemSettings@@SAJPEBGPEAPEAUIInspectable@@@Z
+ *     ?GetResourceStringById@DataModel@SystemSettings@@YAJPEBGPEAPEAUHSTRING__@@@Z
+ *     ?Return_Hr@in1diag3@details@wil@@YAXPEAXIPEBDJ@Z
+ *     ?StringCchPrintfW@@YAJPEAG_KPEBGZZ
+ *     __security_check_cookie
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall SystemSettings::DataModel::CPITRSnapshotRetention::GetValue(
+        SystemSettings::DataModel::CPITRSnapshotRetention *this,
+        struct IInspectable **a2)
+{
+  int v4; // edi
+  _DWORD *i; // rsi
+  __int64 v6; // r14
+  __int64 v7; // rbx
+  HSTRING *v8; // r8
+  int ResourceStringById; // eax
+  unsigned int v10; // edi
+  HSTRING v11; // rbx
+  __int64 v12; // rdx
+  unsigned int v13; // edi
+  const unsigned __int16 *v14; // rax
+  HSTRING *v16; // r8
+  __int64 v17; // rdi
+  const unsigned __int16 *StringRawBuffer; // rax
+  HSTRING string[2]; // [rsp+20h] [rbp-258h] BYREF
+  wchar_t Buffer[264]; // [rsp+30h] [rbp-248h] BYREF
+  wil::details::in1diag3 *retaddr; // [rsp+278h] [rbp+0h]
+
+  wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_PointInTimeRestore_CFR2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_PointInTimeRestore_CFR2>::GetImpl'::`2'::impl);
+  v4 = 0;
+  for ( i = dword_1803895E8; ; ++i )
+  {
+    v6 = v4;
+    if ( (unsigned __int64)v4 >= 5 )
+    {
+      WindowsDeleteString(0LL);
+      string[0] = 0LL;
+      ResourceStringById = SystemSettings::DataModel::GetResourceStringById(
+                             (SystemSettings::DataModel *)L"SystemSettings_Misc_PointInTimeRestore_SnapshotRetention_DisabledValue",
+                             string,
+                             v16);
+      v10 = ResourceStringById;
+      v11 = string[0];
+      if ( ResourceStringById < 0 )
+      {
+        v12 = 922LL;
+        goto LABEL_11;
+      }
+      v17 = *(_QWORD *)(*((_QWORD *)this + 11) + 24LL);
+      wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_PointInTimeRestore_CFR2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_PointInTimeRestore_CFR2>::GetImpl'::`2'::impl);
+      LODWORD(v17) = *(_DWORD *)(v17 + 244);
+      StringRawBuffer = WindowsGetStringRawBuffer(v11, 0LL);
+      ResourceStringById = StringCchPrintfW(Buffer, 260LL, StringRawBuffer, (unsigned int)v17);
+      v10 = ResourceStringById;
+      if ( ResourceStringById < 0 )
+      {
+        v12 = 926LL;
+        goto LABEL_11;
+      }
+      ResourceStringById = SystemSettings::DataModel::PropValueHelper::CreateString(Buffer, a2);
+      v10 = ResourceStringById;
+      if ( ResourceStringById < 0 )
+      {
+        v12 = 929LL;
+        goto LABEL_11;
+      }
+      goto LABEL_19;
+    }
+    v7 = *(_QWORD *)(*((_QWORD *)this + 11) + 24LL);
+    wil::details::FeatureImpl<__WilFeatureTraits_Feature_Servicing_PointInTimeRestore_CFR2>::__private_IsEnabled((wil::details *)&`wil::Feature<__WilFeatureTraits_Feature_Servicing_PointInTimeRestore_CFR2>::GetImpl'::`2'::impl);
+    if ( 60 * *i == *(_DWORD *)(v7 + 244) )
+    {
+      break;
+    }
+    ++v4;
+  }
+  WindowsDeleteString(0LL);
+  string[0] = 0LL;
+  ResourceStringById = SystemSettings::DataModel::GetResourceStringById(
+                         (SystemSettings::DataModel *)L"SystemSettings_Misc_PointInTimeRestore_SnapshotRetention_HourlyValue",
+                         string,
+                         v8);
+  v10 = ResourceStringById;
+  v11 = string[0];
+  if ( ResourceStringById < 0 )
+  {
+    v12 = 906LL;
+LABEL_11:
+    wil::details::in1diag3::Return_Hr(
+      retaddr,
+      v12,
+      (__int64)"shell\\systemsettingsthreshold\\handlers\\internal\\restore\\pointintimerestore.cpp",
+      (const char *)(unsigned int)ResourceStringById);
+    WindowsDeleteString(v11);
+    return v10;
+  }
+  v13 = dword_1803895E8[v6];
+  v14 = WindowsGetStringRawBuffer(string[0], 0LL);
+  ResourceStringById = StringCchPrintfW(Buffer, 260LL, v14, v13);
+  v10 = ResourceStringById;
+  if ( ResourceStringById < 0 )
+  {
+    v12 = 910LL;
+    goto LABEL_11;
+  }
+  ResourceStringById = SystemSettings::DataModel::PropValueHelper::CreateString(Buffer, a2);
+  v10 = ResourceStringById;
+  if ( ResourceStringById < 0 )
+  {
+    v12 = 913LL;
+    goto LABEL_11;
+  }
+LABEL_19:
+  WindowsDeleteString(v11);
+  return 0LL;
+}

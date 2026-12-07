@@ -1,0 +1,77 @@
+/*
+ * XREFs of PciBus_S0D0
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ExpressDownstreamSwitchPortEnableInterrupts
+ *     Feature_Servicing_Pci_FpbClearBiosConfig__private_IsEnabledNoReporting
+ *     Feature_Servicing_Pci_WaitWakeReference__private_IsEnabledNoReporting
+ *     PciBus_ProcessDeferredPmeEvents
+ *     PciBus_SignalWorkerRetireD0Irps
+ *     PciUnconfigureTraditionalBusNumber
+ *     PciUnconfigureTraditionalMemoryWindows
+ */
+
+__int64 __fastcall PciBus_S0D0(__int64 a1)
+{
+  __int64 i; // rdi
+  __int64 v3; // rax
+  __int64 v4; // rcx
+  KIRQL v5; // di
+  __int64 *v6; // rcx
+  __int64 v7; // rax
+  __int64 **v8; // rdx
+
+  if ( (unsigned int)Feature_Servicing_Pci_FpbClearBiosConfig__private_IsEnabledNoReporting()
+    && (*(_DWORD *)(a1 + 1200) & 1) != 0 )
+  {
+    for ( i = *(_QWORD *)(a1 + 152); i; i = *(_QWORD *)(i + 152) )
+    {
+      if ( *(_BYTE *)(i + 48) == 1 )
+      {
+        PciUnconfigureTraditionalBusNumber(i);
+        PciUnconfigureTraditionalMemoryWindows(i);
+      }
+    }
+  }
+  v3 = *(_QWORD *)(a1 + 144);
+  if ( v3 )
+  {
+    v4 = *(_QWORD *)(v3 + 992);
+    if ( v4 )
+    {
+      ExpressDownstreamSwitchPortEnableInterrupts(v4);
+    }
+  }
+  _InterlockedAnd64((volatile signed __int64 *)(a1 + 728), 0xFFFFFFFFFFFFF7FFuLL);
+  *(_DWORD *)(*(_QWORD *)(a1 + 408) + 48LL) = 0;
+  IofCompleteRequest(*(PIRP *)(a1 + 408), 0);
+  *(_QWORD *)(a1 + 408) = 0LL;
+  _InterlockedOr64((volatile signed __int64 *)(a1 + 728), 0x100uLL);
+  v5 = KeAcquireSpinLockRaiseToDpc((PKSPIN_LOCK)(*(_QWORD *)(a1 + 136) + 1256LL));
+  if ( (*(_DWORD *)(a1 + 728) & 0x10000000) == 0
+    && (!(unsigned int)Feature_Servicing_Pci_WaitWakeReference__private_IsEnabledNoReporting()
+     || IoAcquireRemoveLockEx((PIO_REMOVE_LOCK)(a1 + 32), (PVOID)0x63507757, File, 1u, 0x20u) >= 0) )
+  {
+    _InterlockedOr64((volatile signed __int64 *)(a1 + 728), 0x10000000uLL);
+    v6 = (__int64 *)(a1 + 528);
+    v7 = *(_QWORD *)(a1 + 136) + 1216LL;
+    v8 = *(__int64 ***)(*(_QWORD *)(a1 + 136) + 1224LL);
+    if ( *v8 != (__int64 *)v7 )
+    {
+      __fastfail(3u);
+    }
+    *(_QWORD *)(a1 + 536) = v8;
+    *v6 = v7;
+    *v8 = v6;
+    *(_QWORD *)(v7 + 8) = v6;
+    KeSetEvent((PRKEVENT)(*(_QWORD *)(a1 + 136) + 1456LL), 0, 0);
+  }
+  KeReleaseSpinLock((PKSPIN_LOCK)(*(_QWORD *)(a1 + 136) + 1256LL), v5);
+  PciBus_ProcessDeferredPmeEvents(a1);
+  _InterlockedOr64((volatile signed __int64 *)(a1 + 728), 0x100uLL);
+  KeSetEvent((PRKEVENT)(a1 + 600), 0, 0);
+  PoFxReportDevicePoweredOn(*(POHANDLE *)(a1 + 848));
+  PciBus_SignalWorkerRetireD0Irps(a1);
+  return 12LL;
+}

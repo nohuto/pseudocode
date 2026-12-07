@@ -1,0 +1,90 @@
+/*
+ * XREFs of ?s_RemoveDarwinShortcut@CPinnedList@@KAJPEAUIPinnedList3@@PEBGW4PINNEDLISTMODIFYCALLER@@@Z
+ * Callers:
+ *     ?_RemoveDarwinShortcutFromTaskbarList@CStartMenuPin@@AEAAJPEBG@Z
+ *     ?RemoveFromList@CStartMenuPin@@UEAAJPEAUIShellItem@@@Z
+ *     ?RemoveFromList@CTaskbandPin@@UEAAJPEAUIShellItem@@@Z
+ * Callees:
+ *     ?InternalRelease@?$ComPtr@U?$IVector@PEAUHSTRING__@@@Collections@Foundation@Windows@@@WRL@Microsoft@@IEAAKXZ
+ *     ?s_GetDarwinLinkInfo@CPinnedList@@KAHPEAUIShellLinkW@@PEAHPEAGI@Z
+ *     __security_check_cookie
+ *     _guard_dispatch_icall$thunk$10345483385596137414
+ */
+
+// Hidden C++ exception states: #wind=1
+__int64 __fastcall CPinnedList::s_RemoveDarwinShortcut(
+        int (__fastcall ***a1)(_QWORD, GUID *, __int64 *),
+        const WCHAR *a2,
+        unsigned int a3)
+{
+  int v6; // ebx
+  ITEMIDLIST *v7; // rdi
+  int (__fastcall *v8)(_QWORD, GUID *, __int64 *); // rbx
+  int v9; // eax
+  LPCITEMIDLIST pidl; // [rsp+30h] [rbp-D0h] BYREF
+  struct IShellLinkW *v12; // [rsp+38h] [rbp-C8h] BYREF
+  void *ppv; // [rsp+40h] [rbp-C0h] BYREF
+  __int64 v14; // [rsp+48h] [rbp-B8h] BYREF
+  __int64 v15[2]; // [rsp+50h] [rbp-B0h] BYREF
+  WCHAR String2[264]; // [rsp+60h] [rbp-A0h] BYREF
+
+  v14 = 0LL;
+  v6 = ((__int64 (__fastcall *)(int (__fastcall ***)(_QWORD, GUID *, __int64 *), __int64 *))(*a1)[3])(a1, &v14);
+  if ( v6 >= 0 )
+  {
+    v7 = 0LL;
+    pidl = 0LL;
+    do
+    {
+      if ( (*(unsigned int (__fastcall **)(__int64, __int64, LPCITEMIDLIST *))(*(_QWORD *)v14 + 24LL))(v14, 1LL, &pidl) )
+      {
+        v6 = -2147023728;
+        goto LABEL_17;
+      }
+      ppv = 0LL;
+      if ( SHCreateItemFromIDList(pidl, &GUID_43826d1e_e718_42ee_bc55_a1e261c37bfe, &ppv) >= 0 )
+      {
+        v12 = 0LL;
+        if ( (*(int (__fastcall **)(void *, _QWORD, const GUID *, GUID *, struct IShellLinkW **))(*(_QWORD *)ppv + 24LL))(
+               ppv,
+               0LL,
+               &BHID_SFUIObject,
+               &GUID_000214f9_0000_0000_c000_000000000046,
+               &v12) >= 0 )
+        {
+          if ( (unsigned int)CPinnedList::s_GetDarwinLinkInfo(v12, 0LL, (char *)String2, 0x104u)
+            && CompareStringOrdinal(a2, -1, String2, -1, 1) == 2 )
+          {
+            v7 = (ITEMIDLIST *)pidl;
+            pidl = 0LL;
+          }
+          ((void (__fastcall *)(struct IShellLinkW *))v12->lpVtbl->Release)(v12);
+        }
+        (*(void (__fastcall **)(void *))(*(_QWORD *)ppv + 16LL))(ppv);
+      }
+      ILFree((LPITEMIDLIST)pidl);
+    }
+    while ( !v7 );
+    v15[0] = 0LL;
+    v8 = **a1;
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v15);
+    if ( v8(a1, &GUID_19aaf26d_f6e0_4736_b854_9a3def6f80f1, v15) < 0 )
+    {
+      v9 = ((__int64 (__fastcall *)(int (__fastcall ***)(_QWORD, GUID *, __int64 *), ITEMIDLIST *, _QWORD, _QWORD))(*a1)[16])(
+             a1,
+             v7,
+             0LL,
+             a3);
+    }
+    else
+    {
+      v9 = (*(__int64 (__fastcall **)(__int64, ITEMIDLIST *, _QWORD))(*(_QWORD *)v15[0] + 24LL))(v15[0], v7, a3);
+    }
+    v6 = v9;
+    ILFree(v7);
+    Microsoft::WRL::ComPtr<Windows::Foundation::Collections::IVector<HSTRING__ *>>::InternalRelease(v15);
+LABEL_17:
+    (*(void (__fastcall **)(__int64))(*(_QWORD *)v14 + 16LL))(v14);
+  }
+  return (unsigned int)v6;
+}

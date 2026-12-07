@@ -1,0 +1,12 @@
+/*
+ * XREFs of ?AddRef@?$CComObject@VCStreamInstance@@@ATL@@W7EAAKXZ
+ * Callers:
+ *     <none>
+ * Callees:
+ *     ?AddRef@?$CComObject@VCStreamInstance@@@ATL@@UEAAKXZ
+ */
+
+__int64 __fastcall ATL::CComObject<CStreamInstance>::AddRef(__int64 a1)
+{
+  return ATL::CComObject<CStreamInstance>::AddRef(a1 - 8);
+}
