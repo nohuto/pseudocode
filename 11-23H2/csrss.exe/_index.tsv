@@ -1,0 +1,16 @@
+name	rva	section	file	instruction_hash
+NtProcessStartup	0x1010	.text	NtProcessStartup.c	54d2350f153a4cab
+NtProcessStartup_AfterSecurityCookieInitialized	0x1030	.text	NtProcessStartup_AfterSecurityCookieInitialized.c	48e83146748f9d88
+main	0x1370	.text	main.c	ac89d0ed5092bec9
+__security_check_cookie	0x14B0	.text	__security_check_cookie.c	4917cd7ac77f520c
+__report_gsfailure	0x14E0	.text	__report_gsfailure.c	c4821a69ab7d6585
+__security_init_cookie	0x1630	.text	__security_init_cookie.c	d77352a4fe92696c
+__security_init_cookie_ex	0x167C	.text	__security_init_cookie_ex.c	4845fefdfc3fccd0
+NtTerminateProcess_0	0x16E0	.text	NtTerminateProcess_0.c	bb87f1e964598c37
+RtlCaptureContext_0	0x16EC	.text	RtlCaptureContext_0.c	938bb706dcabc787
+RtlLookupFunctionEntry_0	0x16F8	.text	RtlLookupFunctionEntry_0.c	750d841554bca60f
+RtlVirtualUnwind_0	0x1704	.text	RtlVirtualUnwind_0.c	a0a51ecc30330cb1
+RtlUnhandledExceptionFilter_0	0x1710	.text	RtlUnhandledExceptionFilter_0.c	e872a444a2baffeb
+_guard_check_icall_nop	0x1730	.text	_guard_check_icall_nop.c	b18472cd70672b4c
+_guard_dispatch_icall_nop	0x1750	.text	_guard_dispatch_icall_nop.c	7eccc1b45f65c7e8
+_guard_xfg_dispatch_icall_nop	0x1770	.text	_guard_xfg_dispatch_icall_nop.c	16a76d0e789b94ce
